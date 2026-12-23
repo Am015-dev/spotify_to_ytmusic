@@ -1,5 +1,5 @@
 // Shared by the tests of the add-on boxes: a small test runner and ways to set up a table.
-const T = require('./game/tlib.js'), HB = T.HB, X = HB._; require('./game/src/ai.js'); for (const e of HB.EXTRA) require('./game/src/' + e.box + '.js');
+const T = require('./game/tlib.js'), HB = T.HB, X = HB._; require('./game/src/ai.js'); for (const e of HB.EXTRA) require('./game/src/' + (e.file || e.box) + '.js');
 let n = 0, bad = 0;
 const B = module.exports = { T, HB, X };
 B.eq = (a, b, w) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((w || '') + ' expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a)); };

@@ -39,7 +39,7 @@ document.addEventListener('keydown',e=>{if(!placing()||!UI.pl||!UI.plDraw||/INPU
   e.preventDefault();e.stopPropagation();UI.plDraw()},true);
 // ---- a barrel roll stops anywhere along the side: one ghost left, one right, and a slider for how far forward or back ----
 function rollUI(kit,s,opts,pick){const b=B(s),mx=Math.max(...rollOffsets(b));if(UI.rollK!==s.id+'|'+G.round){UI.rollK=s.id+'|'+G.round;UI.rollOff=0}
-  const at=d=>opts.filter(o=>o.dir===d).sort((x,y)=>Math.abs(x.sh-UI.rollOff)-Math.abs(y.sh-UI.rollOff))[0];const parts=[-1,1].map(d=>({d,line:kit.pathW([],'bfp ghost'),it:at(d)?kit.item(d<0?'⇠':'⇢','bfm w',{x:0,y:0,label:d<0?'Roll left':'Roll right'}):null})).filter(p=>p.it);
+  const kind=o=>o.far?'f':o.bk||0,kinds=[...new Set(opts.map(kind))];/* a long roll or a banked one has its own spot */const at=d=>opts.filter(o=>o.dir===d[0]&&kind(o)===d[1]).sort((x,y)=>Math.abs(x.sh-UI.rollOff)-Math.abs(y.sh-UI.rollOff))[0];const parts=[-1,1].flatMap(d=>kinds.map(v=>[d,v])).map(d=>({d,line:kit.pathW([],'bfp ghost'),it:at(d)?kit.item((d[0]<0?'⇠':'⇢')+(d[1]===1?'↗':d[1]===-1?'↘':''),'bfm w',{x:0,y:0,label:(d[0]<0?'Roll left':'Roll right')+(d[1]==='f'?', far':d[1]?', banking':'')}):null})).filter(p=>p.it);
   const draw=()=>{for(const p of parts){const o=at(p.d),c=corners(o.p,b);p.line.pts=c.concat([c[0]]);p.it.x=o.p.x;p.it.y=o.p.y}const l=document.querySelector('.rollrow b');if(l)l.textContent=UI.rollOff?`${Math.abs(UI.rollOff)} mm ${UI.rollOff>0?'forward':'back'}`:'level'};
   for(const p of parts)p.it.el.addEventListener('click',e=>{e.stopPropagation();pick(at(p.d))});
   kit.setHint('Slide it, then tap a side');draw();
@@ -76,13 +76,17 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]){startMission(a);return}render()});
 // ---- what you fly in Play: one tap on the title. The ready squadrons, every ship class, or your own ----
 function fleetCount(all){const P=Object.keys(PILOTS).filter(k=>!PILOTS[k].tk&&(all||!PILOTS[k].ex));return {ships:new Set(P.map(k=>PILOTS[k].ship)).size,pilots:P.length,ups:Object.keys(UPGRADES).filter(u=>all||!UPGRADES[u].ex).length}}
-const FLEETS=[['ready','Ready squadrons','4 ships against 7'],['all','All ships'],['custom','Build my squadron','100 points']];
+const FLEETS=[['ready','Ready squadrons',()=>UI.fac.every(f=>READY[f])?`${READY[UI.fac[0]].length} ships against ${READY[UI.fac[1]].length}`:'100 points'],['all','All ships'],['custom','Build my squadron','100 points']];
 function fleetNow(){return UI.size==='ready'||UI.size==='custom'?UI.size:UI.size==='std'?'all':''}
-function fleetHTML(){const now=fleetNow();return `<div class="row fleet" role="group" aria-label="What you fly">${FLEETS.map(([k,n,d])=>{const c=fleetCount(k==='all');return `<button class="btn ${now===k?'on':''}" data-fleet="${k}" aria-pressed="${now===k}">${n}<small>${d||`${c.ships} classes, ${c.pilots} pilots`}</small></button>`}).join('')}</div>`}
+function fleetHTML(){const now=fleetNow();return `<div class="row fleet" role="group" aria-label="What you fly">${FLEETS.map(([k,n,d])=>{const c=fleetCount(k==='all');return `<button class="btn ${now===k?'on':''}" data-fleet="${k}" aria-pressed="${now===k}">${n}<small>${typeof d==='function'?d():d||`${c.ships} classes, ${c.pilots} pilots`}</small></button>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fleet]');if(!b)return;const k=b.dataset.fleet;sfx('click');UI.size=k==='all'?'std':k;if(k==='all')for(const w of EXPS)UI.ex[w.k]=true;if(k==='custom'){UI.squads=UI.squads||[[],[]];UI.build=0}saveSetup();render()});
 // ---- team play on one screen: whose ships are these? ----
 const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[0,1].some(k=>isHuman(k)&&seatsOf(k)>1));
 const passKey=()=>planSide()+':'+(planSide()>=0?planSeat(planSide()):0);
 const needPass=()=>!!G&&G.phase==='plan'&&UI.pass!=null&&planSide()>=0&&UI.pass!==passKey()&&sharedScreen();
 function playerName(side,own){let n=own||0;for(let k=0;k<side;k++)if(isHuman(k))n+=seatsOf(k);return 'Player '+(n+1)}
-function teamTag(side,s){if(!G||seatsOf(side)<2)return '';s=s||(G.phase==='plan'?null:G.q&&G.q.free&&G.q.free.id?ship(G.q.free.id):['dmod','damod'].includes(G.phase)&&G.atk?ship(G.atk.d):G.cur&&ship(G.cur));if(!s||s.side!==side)return '';return playerName(side,s.own)+': '}
+// the ship of this side that the open decision is about (null: nobody's in particular)
+function actShip(side){if(G.phase==='plan')return null;const A=G.atk,q=G.phase==='ask'&&G.q,s=q&&q.free&&q.free.id?ship(q.free.id):A&&['ask','dmod','damod'].includes(G.phase)?[ship(A.d),ship(A.a)].find(x=>x&&x.side===side):G.cur&&ship(G.cur);return s&&s.side===side?s:null}
+// online partners: a decision belongs to the partner who flies that ship; one about no ship in particular to the first of the two
+function actOwn(side){const s=actShip(side);return s?s.own||0:0}
+function teamTag(side,s){if(!G||seatsOf(side)<2)return '';s=s||actShip(side);if(!s||s.side!==side)return '';return (typeof netMate==='function'&&netMate(side,s.own)||playerName(side,s.own))+': '}

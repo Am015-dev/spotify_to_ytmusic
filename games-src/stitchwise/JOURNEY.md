@@ -99,3 +99,6 @@ A strong bot with the tool against the same bot without it, the better of its ha
 `node --test sim/*.test.js` | `node journey-play-test.js 402x724 6 [win|lose|any] [fabric|classic]` plays one stop from the title to its end card with taps |
 `node journey-screens-test.js 402x724` every screen, the stall by hand, an old save, a reload in the middle | `node journey-page-test.js 402x724` the marks on the table |
 `node journey-map-shot.js <dir>` pictures of the map
+
+## Where the extra boxes could come in (idea only, nothing of it is built; the journey knows neither box)
+Small ribbon: from stop 8 (The Loom House) on, when the 7x7 ribbon is known. Paper rival: a rest day between two lands, after stop 12 or 24, as a game without stars.

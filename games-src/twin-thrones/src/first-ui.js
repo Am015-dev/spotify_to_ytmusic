@@ -31,12 +31,13 @@ var TT_FG = (function () {
   function due(G) {
     var f = U.first, t = f.told, s = f.stage, own = function (k, text, sel) { return t[k] ? null : { k: k, text: text, sel: sel }; };
     if (f.quiet) return null;
-    if (!t.aim) return own('aim', AIM, ['#pts0', '#pts1', '#mil', '#tokrow .tok', '#bonusp', '#s0 .wt', '#s1 .wt'].concat(E.available(G).filter(function (x) { return BY[x.id].vp; }).map(function (x) { return '#c' + x.i; })));
+    if (!t.aim) return own('aim', AIM, null);
     var up = E.validMoves(G), link = cardOf(G, function (c) { return E.buildInfo(G, 0, c).chain; }), blue = cardOf(G, function (c) { return c.col === 'blue'; });
     if (!up.some(function (m) { return m.t !== 'discard'; })) { var b = own('broke', 'You cannot pay for any card, so sell one for ' + E.discardGain(G, 0) + ' coins.'); if (b) return b; }
     var r = link && own('link', 'Free: a card you own links to this one.', link) || up.some(function (m) { return m.t === 'wonder'; }) && own('wonder', "Any card can go under a wonder. You pay the wonder's price.", '#s0 .wrow');
     if (r) return r;
-    if (s === 1) return own('goods', 'Brown cards make goods. Own wood and you never pay for it.', cardOf(G, function (c) { return c.prod && c.prod.wood; })) || (blue && own('blue', 'Blue cards give the most points.', blue)) || own('sell', 'Selling pays ' + E.discardGain(G, 0) + ' coins, and your rival loses that card.') || own('coins', 'Coins count too: every 3 coins are worth 1 point.', '#coins0');
+    var br = E.available(G).filter(function (x) { return BY[x.id].col === 'brown' && BY[x.id].prod; })[0], res = br && Object.keys(BY[br.id].prod)[0];
+    if (s === 1) return (br && own('goods', BY[br.id].nm + ' makes ' + res + '. Then ' + res + ' is free for you.', '#c' + br.i)) || (blue && own('blue', 'Blue cards give the most points.', blue)) || own('sell', 'Selling pays ' + E.discardGain(G, 0) + ' coins, and your rival loses that card.') || own('coins', 'Coins count too: every 3 coins are worth 1 point.', '#coins0');
     if (s === 2) return own('war', 'Red cards push the pawn toward your rival. Nine steps win.', '#mil') || own('sci', 'Six different green symbols win at once. Pairs earn a bonus.', cardOf(G, function (c) { return c.sci; }));
     var gd = cardOf(G, function (c) { return c.guild; }); return gd && own('guild', 'Purple guilds count cards or coins in the richer city.', gd);
   }
@@ -63,7 +64,7 @@ var TT_FG = (function () {
     document.querySelectorAll('.lit').forEach(function (e) { e.classList.remove('lit'); });
     var sel = U.first && UI.canAct() && U.first.sel;   // one thing: a red ring; the first text names all ways to win: each of them gets a gold one
     if (sel && sel.join) document.querySelectorAll(sel.join()).forEach(function (e) { e.classList.add('lit'); }); else { var e = sel && document.querySelector(sel); if (e) e.classList.add('ruled'); }
-    var h = $('hintbtn'); if (h) h.hidden = !!U.first;   // help comes by itself here: the line, and the star after 8 idle seconds
+    var h = $('hintbtn'); if (h) h.hidden = !!U.first;   // help comes by itself here: the line only; the star never comes by itself
     var f = U.first, b = $('fgundo'), k = $('fgknow'), none = f && !f.quiet && !f.undo.length; b.hidden = !f; b.disabled = !canUndo(); b.classList.toggle('none', !!none); k.hidden = !none;   // a phone has one place for both
   }
 

@@ -362,3 +362,7 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 .stall b { font-size: 16px; line-height: 1.1; } .stall > span:last-child { font-size: 15px; line-height: 1.15; display: flex; align-items: center; gap: 4px; } .stall .g { width: 20px; height: 20px; }
 .fnote { grid-column: 1 / -1; min-height: 20px; display: flex; align-items: center; gap: 6px; font-size: 15px; } .fnote i { font-style: normal; display: inline-flex; align-items: center; } .fnote svg { width: 19px; height: 19px; }
 @media (min-width: 900px) { .fring.coast { grid-template-columns: repeat(5, 1fr); } .fring.coast .fplace { grid-row: var(--wr); grid-column: var(--wc); } }
+.track .cell { cursor: pointer; } .track .hit { fill: transparent; } .track .tlab { font: 700 14px 'Alegreya Sans', sans-serif; text-anchor: middle; fill: #2b2018; }
+.track .cell.glow .cellbg { stroke: #d08a00; stroke-width: 5; fill: #ffe9a8; }
+@media (min-width: 900px) { body.hastrack .zoom { bottom: auto; top: 72px; } }
+.moor { fill: none; stroke: #2f6f92; stroke-width: 2; stroke-dasharray: 2 4; opacity: .8; } .lab.sealab { font-style: italic; fill: #174a66; }

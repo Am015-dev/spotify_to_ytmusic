@@ -22,17 +22,17 @@
 | Supporters | 20 | 20 | in | BOOK |
 | Clash Markers | 3 | 3 | in | BOOK |
 | Favour disc with 3 uses | 1 | 1 | in | BOOK |
-| Solo: opponent faction cards (12 basic, 8 advanced) | 20 | 0 | missing | LIST |
-| Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12) | 8 | 0 | missing | PHOTO |
-| Solo: threat cards with a fog back | 24 | 0 | missing | LIST |
-| Solo: sides of the 30 two-sided difficulty cards | 60 | 0 | missing | LIST |
-| Solo: wish cards | 12 | 0 | missing | BOOK |
-| Solo: plan cards | 12 | 0 | missing | BOOK |
-| Solo: Herald | 1 | 0 | missing | BOOK |
-| Solo: Supporters | 10 | 0 | missing | BOOK |
-| Solo: board and site tile | 2 | 0 | missing | BOOK |
-| Solo: ready-made opponents | 5 | 0 | missing | BOOK |
-| Solo: trophies (8 kinds, 4 materials) | 32 | 0 | missing | BOOK |
+| Solo: opponent faction cards (12 basic, 8 advanced) | 20 | 20 | in | LIST |
+| Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12) | 8 | 8 | in | PHOTO |
+| Solo: threat cards with a fog back | 24 | 24 | in | LIST |
+| Solo: sides of the 30 two-sided difficulty cards | 60 | 60 | in | LIST |
+| Solo: wish cards | 12 | 12 | ours: the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them), the rest is our even spread | BOOK |
+| Solo: plan cards | 12 | 12 | ours: the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them, 3 backs that lie), the rest is our even spread | BOOK |
+| Solo: Herald | 1 | 1 | in | BOOK |
+| Solo: Supporters | 10 | 10 | in | BOOK |
+| Solo: board and site tile | 2 | 2 | in | BOOK |
+| Solo: ready-made opponents | 5 | 5 | in | BOOK |
+| Solo: trophies (8 kinds, 4 materials) | 32 | 32 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -59,20 +59,25 @@
 | Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban |  | in | game/rules-test.js Reed Ambush is a move, not a steal |
 | The Tactic that pays for Eliminating pays once for each Clash |  | in | game/rules-test.js Hot Iron pays once per Clash |
 | Advanced Set-up with one mulligan |  | in | logic-test.js 154-155 |
-| Solo S1 Set-up of the opponent |  | missing |  |
-| Solo S2 Start of the Year: threats |  | missing |  |
-| Solo S3 Spring: bid tokens, wish card, steal or take, suit bonus |  | missing |  |
-| Solo S3 Spring: Herald, tiers, plan card, fog, Supporters |  | missing |  |
-| Solo S4 Summer: Clash order, Day texts, ties always played on |  | missing |  |
-| Solo S4 Summer: its own six Location Rewards |  | missing |  |
-| Solo S5 Autumn: texts, Govern with tokens, two Councils, Journey |  | missing |  |
-| Solo S6 Winter: cellar effect, 3 Supporters back, decks |  | missing |  |
-| Solo S6 End, length, advanced set-up |  | missing |  |
-| Solo S7 Difficulty cards and the difficulty number |  | missing |  |
-| Solo S7 Ready-made, random and self-made opponents |  | missing |  |
-| Solo S7 Trophies and scores |  | missing |  |
-| Solo S8 As a rival in a game of 2 or 3 players |  | missing |  |
-| Solo S8 Together against it |  | missing |  |
+| Solo S1 Set-up of the opponent |  | in | game/solo-test.js setup splits 20 distinct ids |
+| Solo S2 Start of the Year: threats |  | in | game/solo-test.js year: with the Favour reveals one more Thorn |
+| Solo S3 Spring: bid tokens, wish card, steal or take, suit bonus |  | in | game/solo-test.js bid: takes by suit order |
+| Solo S3 Spring: Herald, tiers, plan card, fog, Supporters |  | in | game/solo-test.js spring: Supporters spread round |
+| Solo S3 Spring: cards are placed in turn order |  | in | game/solo-test.js PLACE ORDER first, PLACE ORDER last |
+| Solo S4 Summer: Clash order, Day texts, ties always played on |  | in | game/solo-test.js tie: draws a card face-down |
+| Solo S4 Summer: its own six Location Rewards |  | in | game/solo-test.js loc 0 to loc 5 |
+| Solo S2-S5 Every threat card does what its text says |  | in | game/solo-thorns-test.js, game/solo-test.js Thorn 1 to Thorn 24 |
+| Solo S5 Autumn: texts, Govern with tokens, two Councils, Journey |  | in | game/solo-test.js autumn: Ram, Governing, Secrets, Oaths |
+| Solo S6 Winter: cellar effect, 3 Supporters back, decks |  | in | game/solo-test.js winter, cleanup |
+| Solo S6 End, length, advanced set-up |  | in | game/solo-options-test.js O advanced |
+| Solo S7 Difficulty cards and the difficulty number |  | in | game/solo-grafts-test.js G1a to G30b |
+| Solo S7 Ready-made, random and self-made opponents |  | in | game/solo-options-test.js O preset, O random |
+| Solo S7 Trophies and scores |  | in | game/solo-options-test.js O trophy, O score |
+| Solo S8 As a rival in a game of 2 or 3 players |  | in | game/solo-options-test.js O rival |
+| Solo S8 Together against it |  | in | game/solo-options-test.js O coop |
+| Solo: cards of the players that touch the opponent |  | in | game/solo-players-test.js |
+| Solo S1.7 Several texts of the opponent at one moment: the player picks the order |  | ours: fixed order: added cards, Supporters, Eliminations, tokens, Influence and Lore | game/solo-thorns-test.js Thorns 5, 3, 14 open |
+| Solo S8 with 2 or 3 players: a choice in the set-up screen |  | part: the rules run and are tested; the set-up screen offers the opponent for 1 player only |  |
 
 ### The first expansion: Strange Season (2025, one switch for each of its 7 parts, off by default): not started
 

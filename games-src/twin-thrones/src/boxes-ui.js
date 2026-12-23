@@ -34,6 +34,7 @@ var TT_BOXUI = (function () {
         h += '<button class="gp' + (can ? ' can' : '') + (!id ? ' free' : up ? '' : ' down') + (put && !id ? ' put' : '') + (hint && hint.t === 'god' && hint.g === i && U.hintShow ? ' hint' : '') + '" data-gp="' + i + '" aria-label="' + (!id ? 'Empty god place' : up ? esc(d.nm) : 'Face-down ' + TT.FAM[fam].nm + ' god') + ', costs ' + n + '">' +
           (id ? up ? slot(d.stem) + '<span class="gn">' + esc(d.nm.replace(/^The /, '')) + '</span>' : slot((exp('back-' + fam) ? 'back-' : 'mark-') + fam) : '') + '<span class="gc">' + coin(n) + '</span></button>';
       });
+      if (h) h = '<p class="gpnote">Price to call a god</p>' + h;
     }
     if (el.ttHtml === h) return; el.ttHtml = h; el.innerHTML = h; UI.fillArt(el);
   }
@@ -97,8 +98,9 @@ var TT_BOXUI = (function () {
   function mayAct() { var G = U.G; return UI.canAct() && G.phase === 'play' && !G.pend.length; }
   // the first pyramid while the wonders are chosen
   function seeAge() {
-    var G = U.G, xm = 0, n = 0; G.pyr.forEach(function (c) { xm = Math.max(xm, Math.abs(c.x)); n = Math.max(n, c.r); }); var W = Math.min(innerWidth - 60, 700), u = W / (2 * xm + 2), w = u * 1.9, h = Math.max(74, w * 1.15);
+    var G = U.G, xm = 0, n = 0; G.pyr.forEach(function (c) { xm = Math.max(xm, Math.abs(c.x)); n = Math.max(n, c.r); }); var W = Math.min(innerWidth - 72, 700), u = W / (2 * xm + 2), w = u * 1.9, h = Math.max(74, w * 1.15);
     UI.peek('<h3>Age I</h3><p>' + (G.gods ? 'Free a marked card and you choose a god of that family.' : 'These cards wait after the wonders are chosen.') + '</p><div id="seep" style="position:relative;width:' + W + 'px;height:' + h * (n * .72 + 1) + 'px"></div>');
+    document.querySelector('#peek .pk').style.maxWidth = (W + 36) + 'px';
     G.pyr.forEach(function (c) { var e; if (c.up) e = UI.cardEl(BY[c.id], w); else { e = document.createElement('div'); e.className = 'card v4 down a1'; var bo = UI.backOf(BY[c.id]); if (bo) e.classList.add('own', 'b-' + bo.k); e.innerHTML = slot('back-age1') + (bo ? '<div class="bk">' + bo.svg + '</div>' : '') + badge(c); UI.fillArt(e); } e.style.cssText += ';position:absolute;width:' + w + 'px;height:' + h + 'px;left:' + (W / 2 + c.x * u - w / 2) + 'px;top:' + c.r * h * .72 + 'px;z-index:' + c.r; $('seep').appendChild(e); });
     if (G.halls) $('seep').insertAdjacentHTML('afterend', '<h3>The halls</h3>' + G.halls.map(function (H, i) { var e = H.ed[0]; return '<div class="bl"><span class="he big">' + (e.up ? icon(BY[e.id]) : '<b class="hq">?</b>') + '</span><p><b>Hall ' + NUM[i] + ', ' + UI.plural(TT.HALLVP[i], 'point') + '.</b> ' + (e.up ? esc(BY[e.id].text) : 'Hidden edict') + '.</p></div>'; }).join('')); UI.fillArt($('peek'));
   }

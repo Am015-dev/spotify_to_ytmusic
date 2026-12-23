@@ -268,71 +268,71 @@
 | With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | in | rules-test.js x4, leaders, mimic, ember, x4all |
 | Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | in | x4-test.js i47, i48, i50, i57, i58, a41 |
 
-### The second story and two more temples (2023, off by default): not started
+### The second story and two more temples (2023, off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together); The second story (own entry)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Item cards | 21 | 0 | missing: functions mostly not public | BOOK |
-| Artifact cards | 13 | 0 | missing: functions mostly not public | BOOK |
-| Guardian tiles | 3 | 0 | missing: two are birds used in story chapter 1 | BOOK |
-| Helper tiles | 4 | 0 | missing | BOOK |
-| Idol tiles | 8 | 0 | missing | BOOK |
-| Ruin tiles level 1 that draw encounter cards | 4 | 0 | missing | BOOK |
-| Deep ruin tile that draws an encounter card | 1 | 0 | missing | BOOK |
-| Research overlay board with two tracks (cascade, root) | 1 | 0 | missing | BOOK |
-| Waterfall tiles (cascade prices) | 2 | 0 | missing | BOOK |
-| Encounter cards (6 story decks: 10, 10, 8, 10, 10, 8) | 56 | 0 | missing | BOOK |
-| Function of the new cards, helpers, idols, guardians and encounters | None | 0 | not public: rule book and story book give names and a few notes only; web search found no list; the hobby database refused access (403) | BOOK |
-| Leader boards (reporter, tinkerer) | 2 | 0 | missing | BOOK |
-| Leader starting cards | 8 | 0 | missing | BOOK |
-| Monkey helper of the tinkerer | 1 | 0 | missing | BOOK |
-| Gold cogs | 8 | 0 | missing | BOOK |
-| Newspaper tiles | 4 | 0 | missing | BOOK |
-| Article tokens | 15 | 0 | missing | BOOK |
-| Random leader tokens | 2 | 0 | missing | BOOK |
-| Story: message birds | 2 | 0 | missing | BOOK |
-| Story: chapter overview cards (solo and two-player) | 12 | 0 | missing | BOOK |
-| Story: rival figures in red | 4 | 0 | missing | BOOK |
-| Story: score sheet pad | 1 | 0 | missing | BOOK |
-| Story: fog / tide tile | 1 | 0 | missing | BOOK |
-| Story: track reward overlay tiles | None | 0 | not public: shown in the component picture without a number; chapters 2 and 4 use one each | BOOK |
-| Story: achievement cards (3 per chapter, among the new cards) | 18 | 0 | missing | BOOK |
-| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 0 | missing | BOOK |
+| Item cards | 21 | 21 | in: test x5-test.js V-i59 to V-i79, i59 to i79 | BOOK |
+| Artifact cards | 13 | 13 | in: test x5-test.js V-a48 to V-a60, a48 to a60 | BOOK |
+| Guardian tiles | 3 | 3 | in: test x5-test.js g21-g23 | BOOK |
+| Helper tiles | 4 | 4 | in: test x5-test.js H1 | BOOK |
+| Idol tiles | 8 | 8 | in: test x5-test.js I1, I2 | BOOK |
+| Ruin tiles level 1 that draw encounter cards | 4 | 4 | in: test x5-test.js S1, E1 | BOOK |
+| Deep ruin tile that draws an encounter card | 1 | 1 | in: test x5-test.js S1 | BOOK |
+| Research overlay board with two tracks (cascade, root) | 1 | 1 | in: test x5-test.js C1 to C11, R1 to R11 | BOOK |
+| Waterfall tiles (cascade prices) | 2 | 2 | in: test x5-test.js C5 | BOOK |
+| Encounter cards (6 story decks: 10, 10, 8, 10, 10, 8) | 56 | 56 | in: test x5-test.js E1 to E20; deck 6 is for the story | BOOK |
+| Function of the new cards, helpers, idols, guardians and encounters | 109 | 109 | in: read one by one from scans of the pieces (22 Dec 2026); test x5-test.js, a rule each; encounters: E4 to E20 | PHOTO |
+| Leader boards (reporter, tinkerer) | 2 | 2 | in: test x5-test.js N1 to N9, K1 to K8 | BOOK |
+| Leader starting cards | 8 | 8 | in: test x5-test.js N1, N4, N8, K2, K6, K7 | BOOK |
+| Monkey helper of the tinkerer | 1 | 1 | in: test x5-test.js K5 | BOOK |
+| Gold cogs | 8 | 8 | in: test x5-test.js K3, K4 | BOOK |
+| Newspaper tiles | 4 | 4 | in: test x5-test.js N5, N6 | BOOK |
+| Article tokens | 15 | 15 | in: test x5-test.js N3, N4 | BOOK |
+| Random leader tokens | 2 | 2 | ours: the program draws a leader ("Draw one"), no token to see | BOOK |
+| Story: message birds | 2 | 0 | missing: the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it | BOOK |
+| Story: chapter overview cards (solo and two-player) | 12 | 6 | part: the six solo cards are in (chapter card on the table); the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it | BOOK |
+| Story: rival figures in red | 4 | 4 | ours: the crew uses its grey figures as in the base solo game, as many as it needs | BOOK |
+| Story: score sheet pad | 1 | 1 | in | BOOK |
+| Story: fog / tide tile | 1 | 1 | in | BOOK |
+| Story: track reward overlay tiles | 2 | 2 | in | BOOK |
+| Story: achievement cards (3 per chapter, among the new cards) | 18 | 18 | in | BOOK |
+| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 14 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| New cards and tiles | adds: for a standard game mix all into the base decks (1 to 4 players); they stay usable for the story | missing |  |
-| Ruin stacks | adds: 5 new ruin tiles make you draw from an encounter deck: choose the left effect now or keep the card for the right effect (free action if marked, else your main action), then discard; story marks have no effect in a standard game; chapter 6 cards are story only | missing |  |
-| New idols | adds: mixed with the old ones; needed for the root track; one gift: take a 2-point temple tile free (nothing if none) | missing |  |
-| Leaders | adds: two more leaders, combinable with x4 leaders; without x4 two simple leaders (panner: base deck with a pan and a hat card; walker: with boots and a watch card, base board) fill 3 to 4 players | missing |  |
-| Notebook never above the magnifier | exception: Reporter: may be one row higher; notebook starts on top | missing |  |
-| Reporter: articles | adds: one article token under each level 1 and deep ruin space; 2 (two players: 3) feature articles on the board; write = free action: pay one of the site trip signs while standing there; feature articles only by the investigate card | missing |  |
-| Reporter: newspapers | adds: draw 2 of 4 tiles, random side; spend a written article on an action (free or main as marked), each once; rows fill top down; a full row of 4 articles opens a blue idol slot (values 2,3,4) | missing |  |
-| Reporter: cards | replaces: coin and may move a top supply helper under its stack; reporting by written articles: 0-1 coin, 2+ coin or tablet, 5+ coin and tablet; a compass card; investigate: compass and may pay a sign to write a feature. Blue gift: tablet and Plane sign | missing |  |
-| Tinkerer: wheel | adds: wheel with 4 fixed silver cogs and 4 empty gold places; silver turn = rotate 90 degrees, pick 1 of the 2 silver effects on the right; gold turn = rotate, then if the right gold place is filled use that gold cog or both neighbouring silver ones, else one silver | missing |  |
-| Tinkerer: gold cogs | adds: 8 cogs in 4 pairs; 3 pairs on rounds I, III, V (pick 1, place in any empty place, box the other), 1 pair for the teamwork card | missing |  |
-| Tinkerer: monkey helper | exception: joins at round III; may make 3 helpers; refreshable but never exchanged or dropped | missing |  |
-| Tinkerer: cards | replaces: tinkering by gold cogs: 1 coin; 2 adds silver turn; 3+ adds gold turn; other 3 cards include a teamwork card that adds a spare cog; blue gift: coin, compass, silver turn (values 1,2,3,4) | missing |  |
-| Draw from the top | adds: new effect: draw from the bottom of your deck | missing |  |
-| Cascade track | adds: shortcut bridge straight to the temple, paid with an unused idol | missing |  |
-| Cascade track | adds: one level 1 ruin tile per player lies face down on a hidden space: only the magnifier goes there, looks, uses one, puts it under the stack; notebook goes around (may pass it); solo: rival discards the top one | missing |  |
-| Cascade track | replaces: two waterfall tiles cover two prices; each time the space above is researched the tile slides, changing the price; temple arrival 20, 18, 17, 16 | missing |  |
-| Root track | adds: two stacks of 1 idol per player face down; a notebook arriving picks one, gains gift and idol | missing |  |
-| Root track | adds: two idol chambers: a magnifier arriving may put an unused idol on a free slot for its reward, else loses the chance; extra temple-tile rows before the top; one price exiles an artifact; rewards include refresh a used guardian, use an undiscovered idol gift, discounted item then bottom draw; arrival 27, 25, 24, 23 | missing |  |
-| Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | not public: text of the book has no numbers |  |
-| Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | missing |  |
-| Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | missing |  |
-| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | missing |  |
-| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | missing |  |
-| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing |  |
-| Story: achievements and paths | adds: 3 achievement cards per chapter go on top of your deck when earned; story marks from encounters and achievements are filled on 3 paths; reaching a point gives a card at the bottom of the next chapter deck | missing |  |
-| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | missing |  |
-| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | missing |  |
-| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | missing |  |
-| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | missing |  |
-| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | missing |  |
-| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | missing |  |
-| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | missing |  |
+| New cards and tiles | adds: for a standard game mix all into the base decks (1 to 4 players); they stay usable for the story | in | x5-test.js V-count |
+| Ruin stacks | adds: 5 new ruin tiles make you draw from an encounter deck: choose the left effect now or keep the card for the right effect (free action if marked, else your main action), then discard; story marks have no effect in a standard game; chapter 6 cards are story only | in | x5-test.js S1, E1 to E3, E20 |
+| New idols | adds: mixed with the old ones; needed for the root track; one gift: take a 2-point temple tile free (nothing if none) | in | x5-test.js I1, I2 |
+| Leaders | adds: two more leaders, combinable with x4 leaders; without x4 two simple leaders (panner: base deck with a pan and a hat card; walker: with boots and a watch card, base board) fill 3 to 4 players | in | x5-test.js K9, K10 |
+| Notebook never above the magnifier | exception: Reporter: may be one row higher; notebook starts on top | in | x5-test.js N2 |
+| Reporter: articles | adds: one article token under each level 1 and deep ruin space; 2 (two players: 3) feature articles on the board; write = free action: pay one of the site trip signs while standing there; feature articles only by the investigate card | in | x5-test.js N3, N4 |
+| Reporter: newspapers | adds: draw 2 of 4 tiles, random side; spend a written article on an action (free or main as marked), each once; rows fill top down; a full row of 4 articles opens a blue idol slot (values 2,3,4) | in | x5-test.js N5 to N7 |
+| Reporter: cards | replaces: coin and may move a top supply helper under its stack; reporting by written articles: 0-1 coin, 2+ coin or tablet, 5+ coin and tablet; a compass card; investigate: compass and may pay a sign to write a feature. Blue gift: tablet and Plane sign | in | x5-test.js N1, N8, N9 |
+| Tinkerer: wheel | adds: wheel with 4 fixed silver cogs and 4 empty gold places; silver turn = rotate 90 degrees, pick 1 of the 2 silver effects on the right; gold turn = rotate, then if the right gold place is filled use that gold cog or both neighbouring silver ones, else one silver | in | x5-test.js K1, K2 |
+| Tinkerer: gold cogs | adds: 8 cogs in 4 pairs; 3 pairs on rounds I, III, V (pick 1, place in any empty place, box the other), 1 pair for the teamwork card | in | x5-test.js K3, K4, K7 |
+| Tinkerer: monkey helper | exception: joins at round III; may make 3 helpers; refreshable but never exchanged or dropped | in | x5-test.js K5 |
+| Tinkerer: cards | replaces: tinkering by gold cogs: 1 coin; 2 adds silver turn; 3+ adds gold turn; other 3 cards include a teamwork card that adds a spare cog; blue gift: coin, compass, silver turn (values 1,2,3,4) | in | x5-test.js K6 to K8 |
+| Draw from the top | adds: new effect: draw from the bottom of your deck | in | x5-test.js i60 |
+| Cascade track | adds: shortcut bridge straight to the temple, paid with an unused idol | in | x5-test.js C8 |
+| Cascade track | adds: one level 1 ruin tile per player lies face down on a hidden space: only the magnifier goes there, looks, uses one, puts it under the stack; notebook goes around (may pass it); solo: rival discards the top one | in | x5-test.js C6, C7, C11 |
+| Cascade track | replaces: two waterfall tiles cover two prices; each time the space above is researched the tile slides, changing the price; temple arrival 20, 18, 17, 16 | in | x5-test.js C2, C5 |
+| Root track | adds: two stacks of 1 idol per player face down; a notebook arriving picks one, gains gift and idol | in | x5-test.js R4, R5 |
+| Root track | adds: two idol chambers: a magnifier arriving may put an unused idol on a free slot for its reward, else loses the chance; extra temple-tile rows before the top; one price exiles an artifact; rewards include refresh a used guardian, use an undiscovered idol gift, discounted item then bottom draw; arrival 27, 25, 24, 23 | in | x5-test.js R3, R6, R7, R8, R10 |
+| Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | in | x5-test.js C1 to C4, C9, R1 to R4, R9 |
+| Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | in | x5-test.js R11 |
+| Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | in | x5-test.js i71, a51, i78, a56, i77 |
+| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | in | tale-test G1-G7, C1-C8 |
+| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | in | tale-test G1-G5 |
+| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing: the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it |  |
+| Story: achievements and paths | adds: 3 task cards per chapter go on top of your deck when earned; story signs from meetings and tasks are marked on 8 paths; reaching a plot point gives a card at the bottom of the next chapter deck | in | tale-test 1m 2i 3i 4l 5h 6n, C2-C5 |
+| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | in | tale-test G7 C6 C7 |
+| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | in | tale-test 1a-o |
+| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | in | tale-test 2a-k |
+| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | in | tale-test 3a-n |
+| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | in | tale-test 4a-n |
+| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | in | tale-test 5a-j |
+| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | in | tale-test 6a-o |
 
 ### Extra card of 2024 (2024, off by default): not started
 

@@ -272,3 +272,8 @@ html body .gxc-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px
 #setd .gx-row-l small{font-size:16px!important}
 .gxj-puck.next .rim{fill:var(--line)}.gxj-puck.next .in{fill:#ff9a80}
 html body .hb.hG{background:var(--G)}html body .hb.hW{background:var(--W)}
+/* the acted story: same sizes as the shared stage (shell/gx-story.css), which lies in the old layer and loses to the rule at the top */
+.gxs-root .gxs-text{font-size:21px}.gxs-root .gxs-name,.gxs-root .gxs-go,.gxs-root .gxs-skip{font-size:16px}
+@media (min-width:760px) and (min-height:560px){.gxs-root .gxs-text{font-size:28px}.gxs-root .gxs-name,.gxs-root .gxs-go,.gxs-root .gxs-skip{font-size:20px}}
+@media (min-width:1500px) and (min-height:800px){.gxs-root .gxs-text{font-size:34px}.gxs-root .gxs-name{font-size:22px}}
+@media (max-height:520px){.gxs-root .gxs-text{font-size:18px}}

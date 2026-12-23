@@ -7,6 +7,47 @@ const hex=(t,x)=>{const e=hexEl(t,{size:84,col:x});return e};
 /* one field of two Building spaces: a Beacon stands, the Mint is going on the 3 */
 const exField=()=>{const space=h('span',{style:'position:relative;display:inline-block'},[hex(null,'bld'),h('b',{text:'3',style:'position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#1d140a'})]);
   return h('div',{style:'display:flex;align-items:center;justify-content:center;gap:4px;padding:16px 8px;--hex:84px'},[h('img',{src:tile(VB.tileStem({t:'bld',k:'tower'})),alt:'',style:'width:96px'}),space,h('span',{style:'width:24px'}),die(4),h('b',{text:'\u2192',style:'font-size:30px;padding:0 6px'}),die(3)]);};
+const CR=n=>()=>crestEl(n,60),FR=(a,b)=>()=>pairEl({a,b},29),ST=()=>h('div.stone',{style:'position:static;transform:none;--z:44px'});
+/* the add-on boxes: what each one changes, one page each */
+const BOXPAGES=[
+ {id:'boxes',title:'Add-ons',blocks:[
+  ['line','Switch them on before a full game. Leave them off while you learn.'],
+  ['step','[[box-x1|More estates]], [[box-x4|Boundary stones]]'],['step','[[box-x2|Odd tiles, pale halls, waystations]]'],['step','[[box-x8|Pedlar\u2019s road]], [[box-x11|Crests]]'],['step','[[box-x13|Orchard terraces]]'],['step','[[box-x9|Two on one estate]], [[box-x10|Lone steward]], [[box-x14|Paper steward]]'],
+  ['note','Most of them go together. The page says when two do not.']]},
+ {id:'box-x1',title:'More estates',blocks:[
+  ['line','Eight more estates. Everybody is dealt one of them. The two contest estates are chosen like the first ten.'],
+  ['heading','Keep ties (a choice)'],['line','A new tile must touch a keep, or reach one over built spaces of its own colour. A new keep goes anywhere next to your land.'],
+  ['row',T('castle'),'Fetch a keep','Both dice and 5 points bring a keep nobody took into your storage.']]},
+ {id:'box-x4',title:'Boundary stones',blocks:[
+  ['row',ST,'Three stones','They stand at three corners of your estate.'],
+  ['line','Join two of them with built spaces: 10, 8, 6, 4 or 2 points, by season. Join the third: the same again.'],
+  ['line','First to join all three: 5, 6 or 7 points more with 2, 3 or 4 players. Second: 2, 3 or 4.'],
+  ['note','You are dealt one of eight estates made for the stones. Seven of those are our own drawings.']]},
+ {id:'box-x2',size:[68,68],title:'Odd tiles and halls',blocks:[
+  ['row',T('bld','hoist'),'Hoist','Use any building\u2019s effect at once. At the end it counts as any one building.'],['row',T('pas','flock',2),'Swans','2 points and one other herd in the field. 2 again for every later pasture there.'],
+  ['row',T('know','k27'),'Front Bench','Level on the banner track, you go first.'],['row',T('know','k28'),'Hiring Bell','1 silver buys 2 workers, any time in your turn.'],
+  ['row',T('bld','pale'),'Pale Hall','An action with the white die. Workers may change its number.'],['row',T('way'),'Waystation','2 silver, beside the back lane. Fits any colour, one in a field. The field counts one larger.']]},
+ {id:'box-x8',title:'Pedlar\u2019s road',blocks:[
+  ['line','You get 5, 4 or 3 road tiles with 2, 3 or 4 players. Each has three spaces.'],
+  ['step','Sell crates: they go on your road one by one, from the left.'],['step','A crate with the number of its space earns the reward at once.'],['step','Road full? The rest is sold as always.'],
+  ['row',D(4,'#8a7f68'),'An example','The space says 4 and 4 workers. A crate of 4 brings them.'],['note','Lay it yourself: move your tiles before your first move.']]},
+ {id:'box-x11',title:'Crests',blocks:[
+  ['row',CR(12),'Doubles','Two equal dice may fetch a crest from that stall instead of two actions. Workers may help.'],
+  ['row',T('castle'),'On a keep','Each crest needs a keep of yours. A new one may replace an old one.'],['row',silver,'The price','1 silver a crest at the end of every season, before the mines pay. Or it is gone.'],
+  ['line','Crests are worth 12, 8 or 4 points at the end. The strongest rules are worth the least. Touch one to read it.']]},
+ {id:'box-x13',title:'Orchard terraces',blocks:[
+  ['row',FR(0,3),'Pairs of trees','A die takes the pair with its number. A pair fills two places in storage.'],['line','A die plants a pair on a space with its number. Start on the lowest layer, then touch your trees.'],
+  ['line','You get both rewards of the space, in any order. Silver buys a pair from the store instead of a back-lane tile.'],['line','A full layer brings a bonus fruit of your choice. At the end each bonus fruit scores one area:'],
+  ['table',[['Trees','1','2','3','4','5','6'],['Points','1','3','6','10','15','21']]]]},
+ {id:'box-x9',title:'Two on one estate',blocks:[
+  ['line','Four players. Partners sit across and build one estate of 73 spaces.'],['step','Shared: land, silver, workers, crates, lore and two storage places.'],['step','Your own: dice, points, banner and two storage places.'],
+  ['line','Each team starts with 2 silver and 3 crates. The first team has 3 workers, the other 5.'],['line','Both partners\u2019 points count together. A tie goes to the team with more empty spaces.']]},
+ {id:'box-x10',title:'Lone steward',blocks:[
+  ['line','Fill all 37 spaces in 25 rounds. Only barge spaces lead across the river.'],['step','Each round one tile leaves the stall of the white die.'],['step','A barge loads one stall; all other crates are lost. Then 5 crates may buy a turned tile for any colour.'],
+  ['step','A whole colour lets you build a back-lane tile at once.'],['step','Reach the target: back to 0, a free action, and the next target is 5 lower.'],['note','End lore scores when built. Silver may buy the last missing points.']]},
+ {id:'box-x14',title:'Paper steward',blocks:[
+  ['line','It has two cards. The white die picks one, its own die picks a stall. It takes the first tile that fits.'],['line','A full card scores. It also sells, buys in the back lane and wins colour bonuses. It hires nobody and reads no lore.'],
+  ['line','At the end: 4 a lore tile, 1 a crate, silver and reserve tile, 2 a tile on open cards. You need more points than it has.'],['note','Not with waystations, one estate for two, or the lone steward.']]}];
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','You look after an estate of 37 spaces. Fill it with tiles. <b>Most points after five seasons wins.</b>'],
@@ -90,8 +131,8 @@ const PAGES=[
   ['note','Then the most points wins.']]},
  {id:'setup',title:'Setting up',blocks:[
   ['line','Everyone starts with 1 silver, 3 random crates and a Keep on their start space. The first in turn order gets 1 worker, the next 2, and so on.'],
-  ['heading','Nine estates'],
-  ['line','Number 1 is the first-game estate: everybody plays it and starts in the middle. Or choose another before the game, and which dark green space you start on.'],
+  ['heading','Ten estates'],
+  ['line','Number 1 is the first-game estate: everybody plays it and starts in the middle. Or choose another and your start keep; the computer players draw theirs.'],
   ['heading','Stalls'],
   ['line','With 2, 3 or 4 players each stall holds 2, 3 or 4 tiles.']]},
  {id:'special',title:'Special cases',blocks:[
@@ -102,12 +143,13 @@ const PAGES=[
  {id:'modes',title:'Ways to play',blocks:[
   ['heading','Against the computer'],['line','Gentle, Easy, Normal or Hard. Friends can share the screen.'],
   ['heading','Solo'],['line','25 rounds. You start with 2 workers and may hold any number of crate kinds. Win by filling all 37 spaces.'],
-  ['heading','Teams'],['line','With 4 players, 2 against 2. Partners share silver, workers and crates.'],
+  ['heading','Teams'],['line','With 4 players, 2 against 2. Partners share silver, workers and crates.'],['heading','More'],['line','See the [[boxes|add-ons]].'],
   ['heading','Learning'],['line','Try the First game on the title, or Lessons in the menu.']]},
+ ...BOXPAGES,
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow the first edition of a published dice and tiles game.'],
   ['line','All names, words and pictures are ours. So are these choices: which 6 of the 26 Lore tiles are sold only in the back lane, and how many animals each pasture tile shows (2, 3 or 4).'],
-  ['line','Solo play is our own. The later edition\u2019s add-on tiles and extra estates are left out.'],
+  ['line','In the [[boxes|add-ons]] ours are: seven stone estates, the harder river land, 3 of 12 road tiles, most cards of the paper steward.'],
   ['line','Pictures: Kenney, Quaternius, Poly Haven (CC0).']]}];
 GXR.init({key:'vale-of-banners',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fbf6ea',ink:'#2a2014',soft:'#5a4c37',line:'#ddd0b0',head:'#2f5d3a',go:'#e0a92a',goInk:'#1d140a'}});

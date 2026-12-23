@@ -1564,9 +1564,9 @@
      "change": "Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces",
      "kind": "combination",
      "state": "part",
-     "test": "x9-test.js",
+     "test": "x9-test.js, x11-test.js",
      "source": "BOOK",
-     "note": "champion on a tower, abbot and champion can be taken, mason and hog not: in; cart, reeve and granary come with x11, keeps with x17"
+     "note": "all in except bridge followers and keeps (x17), shepherd (x34) and the capital (x5)"
     },
     {
      "rule": "With x41",
@@ -1615,42 +1615,47 @@
    "id": "x11",
    "name": "Abbeys and reeves",
    "year": 2007,
-   "switch": "off by default",
+   "switch": "off by default (More players and boxes)",
    "items": [
     {
      "what": "Land tiles",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces read from public pictures; x11-test.js"
     },
     {
      "what": "Abbey tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one abbey tile for each of up to six players; x11-test.js"
     },
     {
      "what": "Reeve figures",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one reeve for each of up to six players; x11-test.js"
     },
     {
      "what": "Cart figures",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one cart for each of up to six players; x11-test.js"
     },
     {
      "what": "Granary figures",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "one granary for each of up to six players; x11-test.js"
     }
    ],
    "rules": [
@@ -1658,80 +1663,81 @@
      "rule": "Set-up",
      "change": "Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Draw a tile",
      "change": "Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery scoring",
      "change": "The abbey scores like a monastery",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Majority",
      "change": "Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Place a follower",
      "change": "Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Farmers score only at the end",
      "change": "Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Each granary: 4 per finished town of its field; several granaries all score",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Returned follower",
      "change": "Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "in",
+     "test": "x11-test.js",
+     "source": "BOOK",
+     "note": "the cart follows the annotated rule book: only places directly connected on the same tile, or across an abbey side"
     },
     {
      "rule": "With x3",
      "change": "Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x7",
      "change": "Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "BOOK"
     },
     {
@@ -1746,8 +1752,8 @@
      "rule": "With x3 abbey",
      "change": "An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x11-test.js",
      "source": "LIST"
     }
    ]

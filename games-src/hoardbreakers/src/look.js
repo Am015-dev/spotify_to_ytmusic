@@ -1,18 +1,18 @@
 /* Hoardbreakers, thinking ahead: the companion tries its best plans on shuffled copies of the table, one round far, and asks a small judge (judge.js) how good the end looks.
    It never sees the order of a deck: hide() mixes everything that lies face down. HBL.think(G) at once, or HBL.start(G) and HBL.step(job, ms) in small bites, so that the table never stops. */
 (function (root) { 'use strict';
-var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./data.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, A = N ? require('./ai.js') : root.HBAI, J = N ? require('./judge.js') : root.HBJ, L = { K: 6, M: 8 }, seed = 1;   // K plans, M copies
+var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./dusk.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, A = N ? require('./ai.js') : root.HBAI, J = N ? require('./judge.js') : root.HBJ, L = { K: 6, M: 8 }, seed = 1;   // K plans, M copies
 function toss() { seed = (seed * 48271) % 2147483647; return seed / 2147483647; }
 function mix(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(toss() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 var tileAt = function (o) { return E.key(o.x, o.y); }, sum = function (a, f) { return a.reduce(function (s, x) { return s + f(x); }, 0); };
 L.hide = function (G, no) {   // a copy with everything unknown shuffled; what the rules tell the players stays: the candle on top, the range of the goal tile
   seed = (no * 7907 + 13) % 2147483646 + 1; var C = E.clone(G), c = C.c, top; C.rng = Math.floor(toss() * 2147483647) | 0; [C.mon, C.tr, C.tokD || [], C.doors || [], C.roomD || []].forEach(mix); for (var k in C.rooms) mix(C.rooms[k]);
   top = C.encD.length && D.E[C.encD[C.encD.length - 1]].back === 1 ? C.encD.pop() : null; mix(C.encD); if (top) C.encD.push(top);
-  var special = C.stack.filter(function (t) { return D.TILE[t].kind; }), rest = special.slice(); C.stack = mix(C.stack.filter(function (t) { return !D.TILE[t].kind; }));
+  var goal = function (t) { return D.TILE[t].kind || t === c.tile || t === c.tile2; }, special = C.stack.filter(goal), rest = special.slice(); C.stack = mix(C.stack.filter(function (t) { return !goal(t); }));
   [[c.tile, c.at], [c.tile2, c.at2]].filter(function (q) { return q[0] && special.indexOf(q[0]) >= 0; }).sort(function (a, b) { return a[1][0] - b[1][0]; }).forEach(function (q) { var lo = Math.max(0, q[1][0] - 1 - C.laid), hi = Math.max(lo, q[1][1] - 1 - C.laid); C.stack.splice(lo + Math.floor(toss() * (hi - lo + 1)), 0, q[0]); rest.splice(rest.indexOf(q[0]), 1); });
   C.stack = C.stack.concat(rest); return C; };
 // ---------- the judge: what is on the table as numbers, then a small net trained on finished games
-var BITE = {}; Object.keys(D.MON).forEach(function (k) { var o = D.MON[k].o.filter(function (q) { return q.b; })[0]; BITE[k] = o ? o.b[1] + (o.b[3] ? .4 : 0) : 1.2; });
+var BITE = {}; Object.keys(D.MON).forEach(function (k) { var o = D.MON[k].o.filter(function (q) { return q.b; })[0]; BITE[k] = o ? (+o.b[1] || 1.5) + (o.b[3] ? .4 : 0) : 1.2; });
 L.facts = function (G) {
   var n = G.heroes.length, H = G.heroes.filter(function (h) { return h.off !== 'left'; }), S = function (f) { return sum(H, f) / Math.max(1, H.length); }, hp = H.map(function (h) { return h.hp; }).sort(function (a, b) { return a - b; }), c = G.c, at = c.at ? (c.at[0] + c.at[1]) / 2 : 0, inS = c.tile && G.stack.indexOf(c.tile) >= 0;
   var M = G.mons.filter(function (x) { return !D.MON[x.k].villain; }), V = G.mons.filter(function (x) { return D.MON[x.k].villain && !D.MON[x.k].obj; }), O = G.mons.filter(function (x) { return D.MON[x.k].obj; }), goal = G.mons.filter(function (x) { return A.aimAt(G, x); }), is = function (k) { return V.some(function (x) { return x.k === k; }) ? 1 : 0; };

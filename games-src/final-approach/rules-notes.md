@@ -114,11 +114,12 @@ that kerosene below 0 (not 0) is the loss, that the third reroll token sits in t
 8. Space-by-space strip data is complete for the box but was transcribed by someone else; a typo in one space would change one scenario's difficulty. The test `rules-test.js` checks plane totals and shapes. A person with the box should spot-check at least the Grand Crossing green strip (4 traffic icons on space 1), the Castlemoor yellow strip (12 planes) and the corridor tabs on the black Twin Spires and red Bowlrock strips.
 9. Last-round speed against the brakes: the booklet says the speed must be "less than" the brake marker, but the marker stands between two numbers (after the 4 it sits between 4 and 5), so it is the same as "no more than the last brake value reached". All texts in the app say "no more than"; the digital implementation agrees.
 
-## 9. Later phase: the 2025 expansion (not built)
+## 9. The add-on boxes (built 22 and 23 Dec 2026)
 
-Researched only from the digital implementation's data, so only partly reliable: about 20 more scenarios with new airports, and new modules: alarms (six alarm tokens: concentration, brakes, landing gear, flaps, pilot radio, co-pilot radio),
-total trust (a round with no briefing), turbulence, bad visibility (two dice set aside), stuck landing gear, penguins on the runway, a shortened altitude track, head-on wind, and engine loss (engine spaces blocked, auto-advance one space).
-Each is a flag on top of this engine (`G.mods`), so the expansion is a data and rule-hook job, not a rewrite. Website extras (Ready-to-Play remixes, promo airports) are also later.
+Three boxes, each behind its own switch in the flight picker, off by default: `game/src/boxes.js` (data), `game/src/engine.js` (rules), `game/boxes-test.js` (one test per rule row), `game/boxes-tap.js` (flown by taps).
+Rules, sources and what is ours: `EXPANSION-RULES.md`; every row: `coverage.json`.
 
 ## 22 Dec 2026
 The symbols on the approach strips (planes, traffic, turns) were searched again: only the number of airports (11) and flights (21) is public as text. The rules page says that they are unchecked and that talk is a list of phrases.
+Later the same day, printed pictures were found after all: two box strips are equal space by space (Port Alder green, Bowlrock yellow), four more as far as they are visible (Grand Crossing green, Palmreach red, Castlemoor green, Seabright red).
+Flight r2 (Seabright red) has the fuel module and one plane less at the airport since the second printing: the publisher found it too easy. The game uses this corrected version; the older flight card shows the trainee only.

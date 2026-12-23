@@ -161,9 +161,14 @@ function seed(){
 function open(){
   const sim=TB.internal.G.sim;
   if(!sim)return;
-  if(sim.cw<0)sim.cw=sim.will.shift();
-  if(has(14,'a')&&sim.cr<0)sim.cr=sim.root.shift();
+  if(sim.cw<0)sim.cw=takeWill();
+  if(has(14,'a')&&sim.cr<0)sim.cr=takeRoot();
 }
+
+// The next Will card comes from the end of the pile with graft 13b, else from the front.
+function takeWill(){const sim=TB.internal.G.sim;return has(13,'b')?sim.will.pop():sim.will.shift();}
+// The next Root card comes from the end of the pile with graft 14b, else from the front.
+function takeRoot(){const sim=TB.internal.G.sim;return has(14,'b')?sim.root.pop():sim.root.shift();}
 
 // The bid: take a Kingdom Card by steal (Will cards with st) or from the road, then place it or use the seed.
 function bid(){
@@ -260,6 +265,15 @@ function bonus(){
 // The Herald goes to the first Region of the Will card, on its arrow's side.
 function herald(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
+  if(has(21,'a')){
+    // Fair Wind: the player last on the Order Track places the Herald.
+    const q=G.order.filter(x=>x!==s).pop();
+    if(q===undefined)return;
+    const opts=[];
+    for(let l=0;l<6;l++)opts.push({k:'l'+l,loc:l,label:I.locName(l)});
+    I.askPick(q,'sol21','Fair Wind: where does its Herald go?',opts,'sol21',{});
+    return;
+  }
   const W=S.WILL[sim.cw];
   P.herald=2*W.r[0]+(W.a==='R'?1:0);
   I.lg('The Bramble\'s Herald goes to '+I.locName(P.herald)+'.',s);
@@ -278,7 +292,7 @@ function place(){
 // Spring: Briars grow in the Root card's Regions, then Supporters move to the board's Regions.
 function spring(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  if(sim.cr<0)sim.cr=sim.root.shift();
+  if(sim.cr<0)sim.cr=takeRoot();
   const R=S.ROOT[sim.cr];
   let n=S.THORNS[sim.main-1].briars;
   if(has(2,'a'))n=Math.min(n,Math.max(1,n-1));
@@ -298,6 +312,11 @@ function spring(){
       I.lg('The Bramble moves a Supporter to '+I.regionName(r)+'.',s);
       i+=1;
     }
+  }
+  // Fair Wind (21b): the Herald goes to the first Region of the Root card, on the open Will card's arrow side.
+  if(has(21,'b')){
+    P.herald=2*R.r[0]+(S.WILL[sim.cw].a==='R'?1:0);
+    I.lg('Fair Wind: the Bramble\'s Herald goes to '+I.locName(P.herald)+'.',s);
   }
 }
 
@@ -538,6 +557,7 @@ function decided(w){
 
 // Location reward for l: Influence, then the Toll Bridges, then the Location's own effect.
 function loc(l){
+  if(gate(l,true))return;
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
   I.gainInf(s,S.LOC[l][0],I.locName(l));
   for(const e of G.loc[l].kc)if(e.n===11)I.gainInf(e.o,1,'Toll Bridge');
@@ -586,6 +606,11 @@ function loc(l){
 // Registers the Wishing Well step and answer with the engine. Idempotent.
 function init(){
   const I=TB.internal;
+  I.PICKH.sol21=(seat,opt)=>{
+    const s=TB.internal.G.sim.s,P=TB.internal.G.pl[s];
+    P.herald=opt.loc;
+    I.lg('Fair Wind: the Bramble\'s Herald goes to '+I.locName(opt.loc)+'.',s);
+  };
   I.AG.solWell=d=>wellStep(d);
   I.PICKH.solWell=(seat,opt,ctx)=>wellPick(seat,opt,ctx);
   I.AG.solTorn=d=>tornStep(d);
@@ -848,9 +873,10 @@ function cleanup(){
   sim.main=0;
   sim.side=[];
   sim.briar=[0,0,0];
-  sim.will.push(sim.cw);
+  // Graft 13b / 14b: the used card goes back to the front of its pile (it was taken from the end).
+  if(has(13,'b'))sim.will.unshift(sim.cw);else sim.will.push(sim.cw);
   sim.cw=-1;
-  sim.root.push(sim.cr);
+  if(has(14,'b'))sim.root.unshift(sim.cr);else sim.root.push(sim.cr);
   sim.cr=-1;
 }
 
@@ -858,6 +884,24 @@ function cleanup(){
 
 // Graft n is on side: false when there is no Bramble.
 function has(n,side){const G=TB.internal.G;return !!(G&&G.sim&&G.sim.g[n]===side);}
+
+// Graft 12: three Locations are gates. gate(l,own): true when l is a gate and the Location reward is blocked for this owner
+// (12a: the Bramble's own claim; 12b: a player's claim). A gate that opens is removed and gives no reward.
+function gate(l,own){
+  const I=TB.internal,G=I.G,sim=G.sim;
+  if(!sim||!sim.gates||!sim.gates.includes(l))return false;
+  if(!((has(12,'a')&&own)||(has(12,'b')&&!own)))return false;
+  sim.gates.splice(sim.gates.indexOf(l),1);
+  I.lg('The gate at '+I.locName(l)+' opens. No Location Reward.',sim.s);
+  return true;
+}
+
+// Graft 27: the first bid of a round. 27a: each player gets 1 Influence (Found Coins); 27b: the Bramble gets 1 (Broken Vaults).
+function first(seat){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
+  if(has(27,'a')&&seat!==s)I.gainInf(seat,1,'Found Coins');
+  if(has(27,'b')&&seat===s)I.gainInf(s,1,'Broken Vaults');
+}
 
 // The Order Track with the Bramble first (graft 9a) or last (graft 9b).
 function sortOrder(){
@@ -897,6 +941,8 @@ function start(){
       for(const i of I.shuffle(T.map((_,k)=>k)).slice(0,sim.sab))T[i].ex=true;
     }
   }
+  // Graft 12: three different random Locations are gates.
+  if(has(12,'a')||has(12,'b'))sim.gates=I.shuffle([0,1,2,3,4,5]).slice(0,3);
 }
 
 // Seed value with graft 30: 3 less (at least 1, side a) or 3 more (side b). The printed value is kept for seedUsed.
@@ -929,10 +975,33 @@ function view(sim,deck,downs){
   const J=JSON.parse(JSON.stringify(sim));
   J.will=z(sim.will);J.root=z(sim.root);J.seeds=z(sim.seeds);J.deck=z(sim.deck);J.mark=0;
   J.briar=sim.briar.map(x=>x?1:0);
-  J.nextWill=next(sim);J.nextRoot=back(sim);
+  J.nextWill=has(13,'b')?null:next(sim);J.nextRoot=has(14,'b')?null:back(sim);
   const tier=id=>S.CARDS[id%100].tier;
-  J.tiers={next:deck.slice(0,3).map(tier),down:downs.map(a=>a.map(tier))};
+  J.tiers={next:deck.slice(0,1).map(tier),down:downs.map(a=>a.map(tier))};
   return J;
+}
+
+// TB.poison for the Bramble's seat: mixes what nobody sees and keeps what the backs show (tier of the top card and of its face-down cards, first wish, Root back). map gets old id -> new id.
+function scramble(P,sh,map){
+  const sim=P.sim,Q=P.pl[sim.s],s=sim.s,mine=id=>Math.floor(id/100)===s&&id%100<50,tier=id=>S.CARDS[id%100].tier;
+  const slots=[];                                                        // [list, index, back is seen]
+  for(const R of P.reg)R.down.forEach((id,i)=>{if(mine(id))slots.push([R.down,i,true]);});
+  P.limbo.forEach((id,i)=>{if(mine(id))slots.push([P.limbo,i,true]);});
+  Q.deck.forEach((id,i)=>slots.push([Q.deck,i,i===0]));
+  const pool=sh(slots.map(([a,i])=>a[i]).sort((x,y)=>x-y)),olds=slots.map(([a,i])=>a[i]);
+  slots.forEach(([a,i,seen],n)=>{                                        // seen backs come first in slots or are matched before the rest of the Deck
+    const j=seen?pool.findIndex(id=>tier(id)===tier(olds[n])):0;
+    const id=pool.splice(j,1)[0];map[olds[n]]=id;a[i]=id;
+  });
+  const adv=Q.site.concat(P.burned.filter(id=>mine(id)&&id%100>=12)).sort((x,y)=>x-y);sh(adv);
+  let k=0;Q.site=Q.site.map(()=>adv[k++]);P.burned=P.burned.map(id=>mine(id)&&id%100>=12?adv[k++]:id);
+  const hid=Q.bid!=null&&!P.bidRev;                                      // a seed lies face-down: in the pile, as the bid, as the mark on the Order Track
+  const seeds=sh(sim.seeds.concat(sim.mark,hid?[Q.bid%100-50]:[]).sort((x,y)=>x-y));
+  sim.seeds=sim.seeds.map(()=>seeds.pop());sim.mark=seeds.pop();if(hid)Q.bid=s*100+50+seeds.pop();
+  const back=(a,f,keep)=>{const at=keep==='last'?a.length-1:0,want=f(a[at]);sh(a.sort((x,y)=>x-y));if(keep==='first'){const j=a.findIndex(x=>f(x)===want);[a[0],a[j]]=[a[j],a[0]];}};
+  if(sim.will.length)back(sim.will,x=>S.WILL[x].r[0],has(13,'b')?'':'first');
+  if(sim.root.length)back(sim.root,x=>S.ROOT[x].back,has(14,'b')?'':'first');
+  sh(sim.deck.sort((x,y)=>x-y));
 }
 
 // The result against the Bramble, at the end of the game (null without a Bramble). Stored by the engine as G.over.solo.
@@ -959,9 +1028,9 @@ function result(){
   return out;
 }
 
-TB.solo={setup,has,start,options,bite,result,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,open,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
+TB.solo={scramble,setup,has,start,options,bite,result,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,open,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side,tie15,rank15,heirReturn,solFallen};
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side,tie15,rank15,heirReturn,solFallen,gate,first};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
