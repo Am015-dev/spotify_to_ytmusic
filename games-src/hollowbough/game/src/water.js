@@ -18,6 +18,9 @@ const partPts = o => S().fl.reduce((n, f) => n + f.by.reduce((m, b, i) => m + (b
 function kept(s, k) {
   const q = W.promises[k];
   if (q.color) return Math.min(1, colour(s, q.color) / q.n);
+  if (q.kind) return Math.min(1, P(s).city.filter(e => X.def(e.id).kind === q.kind).length / q.n);
+  if (q.events) return Math.min(1, gs().bev.concat(gs().sev).filter(e => e.o === s).length / q.events);
+  if (q.hulls) return Math.min(1, S().fl.filter(f => f.by[0] === s).length / q.hulls);
   if (q.floats) return Math.min(1, floatsOf(s) / q.floats);
   if (q.lantern) return Math.min(1, me(s).lan / q.lantern);
   return Math.min(1, X.cityCount(P(s)) / q.city);
@@ -26,7 +29,7 @@ const lantern = (s, n) => { me(s).lan += n; };
 
 HB.BOX.water = {
   setup() {
-    const g0 = gs(), idx = n => X.shuffle(Array.from({ length: n }, (_, i) => i)), pr = idx(W.promises.length);
+    const g0 = gs(), idx = n => X.shuffle(Array.from({ length: n }, (_, i) => i)), pr = X.shuffle(W.promises.map((_, i) => i).filter(i => X.inBox(W.promises[i])));
     Object.assign(S(), { land: idx(W.landings.length).slice(0, W.laid), fl: idx(W.floats.length).slice(0, W.floatsLaid).map(k => ({ k, by: [-1, -1, -1] })), pl: g0.players.map((_, i) => ({ pos: -1, n: W.sails, lan: 0, offer: [pr[2 * i], pr[2 * i + 1]], promise: null })) });
     g0.players.forEach((_, i) => X.later('wPromise', { seat: i }));
   },

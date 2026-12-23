@@ -126,7 +126,7 @@ scen('monastery + cemetery with second slot', (G, ctx) => {
 });
 
 // forest, basic, haven, journey
-D.forest.forEach((f, i) => scen('forest ' + f.key, (G, ctx) => {
+D.forest.forEach((f, i) => f.x || scen('forest ' + f.key, (G, ctx) => {
   G.forest = [i, (i + 1) % 11, (i + 2) % 11]; T.hand(G, 0, ['bramble_allotment', 'flintpit', 'stonecrown_keep', 'ballad_finch', 'footsore_drifter']); T.meadow(G, 0, 'flintpit'); T.meadow(G, 1, 'bramble_allotment');
   A(G, 0, x => x.type === 'worker' && x.k === 'forest' && x.i === 0, ctx);
 }));
@@ -137,7 +137,7 @@ D.journey.forEach((j, i) => scen('journey ' + j.points, (G, ctx) => { G.players[
 const BASICSET = { bev_harvest_gathering: ['bramble_allotment', 'flintpit', 'amber_still', 'kindling_raft'], bev_wayfarers_fair: ['lantern_rest', 'candlewick_shrine', 'spyglass_perch'], bev_elders_council: ['chronicle_owl', 'pulley_lift', 'mosswood_assize'], bev_wanderers_moot: ['ballad_finch', 'footsore_drifter', 'trailwarden_fox'] };
 D.basicEvents.forEach((e, i) => scen('basic event ' + e.key, (G, ctx) => { T.city(G, 0, BASICSET[e.key]); A(G, 0, x => x.type === 'worker' && x.k === 'event' && x.e === 'b' && x.i === i, ctx); }));
 // special events
-D.specialEvents.forEach((e, i) => scen('special event ' + e.key, (G, ctx) => {
+D.specialEvents.forEach((e, i) => e.x || scen('special event ' + e.key, (G, ctx) => {
   G.sev = [{ k: i, o: -1, tuck: [], hid: false, stock: { twig: 0, resin: 0, pebble: 0, berry: 0 } }];
   const need = e.req.slice(); if (e.colors) need.push('bramble_allotment', 'flintpit', 'ballad_finch', 'footsore_drifter', 'chronicle_owl', 'pulley_lift', 'stonecrown_keep', 'gildenfern_court', 'lantern_rest', 'candlewick_shrine');
   T.city(G, 0, need);
@@ -159,11 +159,11 @@ for (const k of FX) req('fx:' + k, 'effect of ' + k);
 for (const k of ['lantern_rest', 'dovecote_depot', 'thistle_regent', 'mossgrave_glade', 'candlewick_shrine', 'spyglass_perch', 'quietstone_cloister', 'lorewood_college', 'hoard_cellar']) req('visit:' + k, 'visit ' + k);
 for (const k of ['master_lathwright', 'stonecrown_keep', 'elderheart_oak', 'bramble_sovereign', 'gildenfern_court', 'acorn_academy', 'glowworm_playhouse', 'goodwife_vole']) req('score:' + k, 'end-game bonus of ' + k);
 for (const h of ['pay', 'occupy', 'hostler_hedgehog', 'pulley_lift', 'thornhold_cells', 'gavel_marten', 'lantern_rest', 'bazaar', 'free']) req('how:' + h, 'ability/way: ' + h);
-for (const f of D.forest) req('forest:' + f.key, 'forest ' + f.name);
+for (const f of D.forest) if (!f.x) req('forest:' + f.key, 'forest ' + f.name);
 D.basic.forEach((b, i) => req('basic:' + i, 'basic ' + b.name));
 req('haven', 'haven'); D.journey.forEach((j, i) => req('journey:' + i, 'journey ' + j.points));
 for (const e of D.basicEvents) req('bev:' + e.key, 'basic event ' + e.name);
-for (const e of D.specialEvents) req('sev:' + e.key, 'special event ' + e.name);
+for (const e of D.specialEvents) if (!e.x) req('sev:' + e.key, 'special event ' + e.name);
 [1, 2, 3].forEach(s => req('season:' + s, 'season change ' + s)); req('solo:roll', 'automa roll'); req('solo:fool', 'solo fool');
 const missing = need.filter(([t]) => !tally[t]);
 const covered = need.length - missing.length;
