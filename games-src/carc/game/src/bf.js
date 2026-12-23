@@ -22,6 +22,7 @@ const XPBOX=[
   {k:'lb',pic:'house',n:'Little buildings',t:'Houses that make a tile worth 1 more.',l:'Houses'},
   {k:'go',pic:'gold',n:'Gold',t:'8 tiles, 16 bars. Finish something to take its gold.',l:'Gold'},
   {k:'fl',pic:'glider',n:'Gliders',t:'8 tiles. A follower flies up to three tiles.',l:'Gliders'},
+  {k:'bigbl',pic:'minitower',n:'Unequal houses',t:'With little buildings: tower 3, house 2, shed 1.',l:'big houses',r:1},
   {k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.',l:'no farmers',r:1},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
