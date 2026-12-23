@@ -150,7 +150,7 @@ var TT_BOXUI = (function () {
   var hall = function (v) { var k = v.split(':'), t = k[1] && k[1].split('>'); return [null, v === 'stop' ? 'Done' : k[0] === 'mv' ? 'Move ' + NUM[+t[0]] + ' \u2192 ' + NUM[+t[1]] : (k[0] === 'put' ? 'Place in ' : k[0] === 'out' ? 'Remove from ' : 'To hall ') + NUM[+k[1]], '']; };
   var ASK = {
     speak: { t: 'Your speaker acts', s: function (q) { return UI.plural(q.n, 'action') + ' left. Place a piece.'; }, y: hall, grid: 1, quick: 1 },
-    hallput: { t: 'Place a piece', s: 'Tap a hall to place a piece.', y: hall, grid: 1, quick: 1 }, hallout: { t: 'Remove a rival piece', s: 'Pick a hall: remove one rival piece.', y: hall, grid: 1, quick: 1 }, hallmove: { t: 'Move a piece', s: 'Move a piece one hall, or stop.', y: hall, grid: 1, quick: 1 },
+    hallput: { t: 'Place a piece', s: 'Pick a hall number for your piece.', y: hall, grid: 1, quick: 1 }, hallout: { t: 'Remove a rival piece', s: 'Pick a hall: remove one rival piece.', y: hall, grid: 1, quick: 1 }, hallmove: { t: 'Move a piece', s: 'Move a piece one hall, or stop.', y: hall, grid: 1, quick: 1 },
     plotter: { t: 'Your plotter acts', s: 'Place a piece, or draw two plots.', y: function (v) { return v === 'hall' ? ['icon-vp', 'Place a piece', 'In any hall'] : ['plotback', 'Draw plots', 'See two, keep one']; }, quick: 1 },
     plotkeep: { t: 'Keep one plot', s: 'Keep one plot. The other goes back.', y: bonus },
     plotnow: { t: 'Use a plot now?', s: 'Use a plot now, or keep it.', y: plotA },
@@ -274,7 +274,7 @@ var TT_BOXUI = (function () {
   // ---- a new thing is explained once on this device: at most 12 words on the line, for the turn in which it first matters. A tap on the line opens its page
   var TIPS = [
     ['x5', 'x5turn', function (G) { return G.lead; }, 'The leader builds free, by his cards. Take a card.'],
-    ['marks', 'x3', function (G) { return G.x.x3 && G.age === 1 && G.pyr.some(function (c) { return c.tk; }); }, 'Free a marked card: take its mark, place a god.'],
+    ['marks', 'x3', function (G) { return G.x.x3 && G.age === 1 && G.pyr.some(function (c) { return c.tk; }); }, 'Take a glowing card. Marks bring you gods.'],
     ['ready', 'x6plots', function (G, P) { return P.plots && P.plots.some(function (q) { return q.card && !q.done; }); }, 'Your plot is ready: tap it in your city to use it.'],
     ['plot', 'x6plots', function (G, P) { return P.plots && P.plots.some(function (q) { return !q.card && !q.done; }); }, 'You have a secret plot. Lay any free card under it.'],
     ['halls', 'x6cards', function (G) { return G.halls && E.validMoves(G).some(function (m) { return m.i != null && BY[G.pyr[m.i].id].col === 'senate'; }); }, 'Take a card. Speakers put pieces in halls.'],
