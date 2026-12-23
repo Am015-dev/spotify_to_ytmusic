@@ -63,13 +63,14 @@
       if (G.rev[G.hex[p.k].room]) return;
       if (p.L.m) { if ((s.hard || {})[p.L.m]) return; var st = D.monStats(p.L.m, G.L, p.elite), e2 = st.hp * (1 + 0.3 * (st.shd || 0)); if (!s.drink) { left += e2 * (first['*'] || 1); v -= (first[p.L.m] || first['*'] || 1) * T.foe * e2 + T.kill; } }
       else if (p.L.boss) { var bh = D.bossHp(p.L.boss, G.L, G.np) * (1 + 0.3 * (D.bossStats(p.L.boss, G.L, G.np).shd || 0)); left += bh; v -= (s.drink ? 2.2 : 1) * T.foe * bh + T.kill; }
-      else if (p.L.obj) { var oh = typeof p.L.obj.hp === 'function' ? p.L.obj.hp(G.L, G.np) : p.L.obj.hp || 0; left += oh; v -= (first.obj || 1.4) * T.foe * oh; }
+      else if (p.L.obj) { var oh = p.L.obj.hp || 0; left += oh; v -= (first.obj || 1.4) * T.foe * oh; }
     });
     var A0 = ahead(G); left += A0.hp; v -= T.foe * A0.hp + T.kill * A0.n;
     if (s.drink && boss) v -= T.whole * Math.max(0, 4 * G.np - (boss.max - boss.hp));
     var clear = T.door * 14 + T.dist * 6;   // what each hero gains when a room is won. Opening the next door shows a room still to win, so it costs nothing but the danger
-    var rooms = {}; G.figs.forEach(function (f) { if (f.team === 'm' && f.pos && (f.born || f.rm) && !(s.hard || {})[f.type]) rooms[f.born ? 'b' + f.born : 'r' + f.rm] = 1; }); v -= clear * live.length * Object.keys(rooms).length;
+    var rooms = {}; G.figs.forEach(function (f) { if (f.team !== 'm' || !f.pos || (s.hard || {})[f.type]) return; var n = f.born || f.rm != null && Object.keys(G.rm || {}).filter(function (x) { return G.rm[x].indexOf(f.rm) >= 0; })[0]; if (n) rooms[n] = 1; }); v -= clear * live.length * Object.keys(rooms).length;
     v -= ((first.shut || T.shut) + clear * live.length) * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length;   // standing before a door wins nothing
+    if (s.hard) { var QQ = W.pub.Q(G); [1, 2, 3].forEach(function (n) { if (QQ.fired(n - 1) && [2, 3, 4].some(function (m) { return m > n && !QQ.fired(m - 1); })) v -= 800; }); }   // a front room down while there is work behind it: the way is cut
     if (P) v += 26 * Object.keys(P.f).length + 16 * P.looked.length + 14 * P.chests.length + 26 * P.pulled.length; if (G.goalMet) v += 400;
     // stamina: turns count as long as there is work for them
     var need = Math.max(3, left / Math.max(1, live.length) / T.rate + 1.5 * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length + 1);
@@ -77,7 +78,7 @@
     E.heroes(G).forEach(function (h) {
       if (h.exh) { v -= T.out * last; return; }
       var t = turns(h.hand.length, h.disc.length), low = Math.min(h.hp, 5);
-      v += T.turn * Math.min(t, need) + 0.6 * Math.max(0, t - need) + all * (T.hp * h.hp + T.low * low) + T.pers * h.pers.length;
+      v += T.turn * Math.min(t, need) + T.spare * Math.max(0, t - need) + all * (T.hp * h.hp + T.low * low) + T.pers * h.pers.length;
       if (A0.sh > 1) v += T.save * h.hand.concat(h.disc).filter(big).length;   // a shelled foe is still to come: keep them for it
       if (h.cond.poi) v -= 3; if (h.cond.wnd) v -= 3; if (h.cond.stn) v -= 8; if (h.cond.dis) v -= 4; if (h.cond.imm) v -= 2; if (h.cond.mud) v -= 1.5; if (h.cond.str) v += 1.5; if (h.cond.inv) v += 2;
       h.items.forEach(function (it) { if (it.st === 'ok') v += 1; });
@@ -95,7 +96,7 @@
     live.forEach(function (h) { v += 0.4 * h.coins; });
     return v;
   }
-  PL.W = { foe: 2, kill: 4, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1, save: 6 };
+  PL.W = { foe: 2, kill: 4, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1, save: 6, spare: 0.6 };
 
   // ---------- one hero's turn: every sensible way to play it ----------
   function mine(G, id) { return !G.done && G.phase === 'turns' && G.cur === id && G.ask && G.ask.id === id && G.ask.h !== 'block' && G.ask.h !== 'guard'; }

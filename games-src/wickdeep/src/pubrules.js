@@ -38,13 +38,14 @@
       var at = keys(G, function (h) { return h.spot === c; }).sort(reading);
       R.foes(s.foes[c], G.np).forEach(function (x, i) { G.place.push({ k: at[i], L: { m: x.m, born: no(c) }, elite: x.e }); });
     });
+    G.place.forEach(function (p) { var o = p.L.obj; if (o && typeof o.hp === 'function') p.L = Object.assign({}, p.L, { obj: Object.assign({}, o, { hp: o.hp(G.L, G.np), set: 1 }) }); });   // a number from the start: a saved game and an undo go through JSON, which drops functions
     keys(G, function (h) { return h.spot || h.rm; }).forEach(function (k) { delete G.hex[k].spot; delete G.hex[k].rm; });
     (looted || []).forEach(function (n) { keys(G, function (h) { return h.tr === n; }).forEach(function (k) { G.hex[k].tr = 0; }); });
   };
   R.order = function (G, list) { return on(G) ? list.sort(function (a, b) { return (b.elite ? 1 : 0) - (a.elite ? 1 : 0); }) : list; };   // when figures run short, the elites come first
   R.full = function (G, kind) { if (!on(G) || !D.MON[kind]) return false; var b = base(kind); return G.figs.filter(function (f) { return f.kind === 'mon' && base(f.type) === b; }).length >= D.MON[b].cnt; };
   R.deck = function (G, kind) { return (sc(G).deck || {})[kind] || D.MON[kind].deck; };
-  R.thing = function (G, L, f) { if (typeof L.obj.hp !== 'function') return f; f.hp = f.max = L.obj.hp(G.L, G.np); f.tag = L.obj.tag; ['melee', 'hides', 'ours'].forEach(function (p) { if (L.obj[p]) f[p] = L.obj[p]; }); if (f.ours) f.team = 'h'; f.rm = G.hex[f.pos].room; return f; };
+  R.thing = function (G, L, f) { if (!L.obj.set) return f; f.hp = f.max = L.obj.hp; f.tag = L.obj.tag; ['melee', 'hides', 'ours'].forEach(function (p) { if (L.obj[p]) f[p] = L.obj[p]; }); if (f.ours) f.team = 'h'; f.rm = G.hex[f.pos].room; return f; };
 
   // ---------- damage ----------
   // what of n damage really counts

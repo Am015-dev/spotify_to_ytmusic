@@ -157,7 +157,7 @@
     outro: ['Morning comes in through the holes they made. One tunnel goes further down than the rest.'],
     lines: { start: ['Warden: Backs together. Eat something. They are coming.', 'Ratter: One round to choose your ground. Use it.'] },
     foes: {}, legend: { 1: { rm: 1 } },
-    map: ['A.B....C.A', '..B..A....', '.C..oo..B.', 'E........B', '.oo..o.oo.', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
+    map: ['A.B....C.A', '..B..A....', '.C......B.', 'E........B', '####..####', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
     rules: [{ on: 'start', say: 'The first wave.', if: function (Q) { return Q.round >= 2; }, do: function (Q) { Q.place('mother 0 / 3n / 3e', 'A'); Q.place('mother 4n / 4e / 4n', 'B'); Q.place('mother 2e / 0 / 2e', 'C'); Q.place('mother 0 / 1n / 1e', 'E'); } },
       { on: 'start', say: 'The second wave. Something flutters inside them.', if: function (Q) { return Q.fired(0) && Q.round > 2 && !Q.foes(); }, do: function (Q) { Q.place('motherC1 0 / 3e / 3n', 'A'); Q.place('motherC1 4n / 0 / 4e', 'B'); Q.place('motherC1 0 / 2n / 0', 'C'); Q.place('motherC1 1e / 1n / 1n', 'E'); } },
       { on: 'start', say: 'The last wave. These burst, and then it is quiet.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
@@ -247,7 +247,7 @@
     outro: ['Dust, a long groan, and then a very nice view of the harbour.', 'The monks go up with the dust. One of them waves.'],
     lines: { start: ['Ratter: Twelve pillars. Start at the back, or you will be under it.', 'Warden: Nobody stands about when it cracks.'], door: [['Lamp: They cannot be hurt. They are part of the house.'], ['Ringer: How many more rooms? Lovely!'], ['Ratter: This is the back. We start here.']] },
     foes: { a: 'monk 1n / 2n / 2n', b: 'monk 1n / 1n / 2n; bandit 1n / 2n / 2n; rat 2n+1e / 5n / 2n+3e', c: 'monk 1e / 1n+1e / 2n+1e', d: 'monk 1n / 1n / 2n; rat 2n+1e / 1n+3e / 4e' }, legend: { g: thing('Pillar', 'pillar', function (L, C) { return L + C; }) },
-    map: ['  XXXXX  ', ' .SSSSS. ', ' g..a..g ', '...o..a. ', '###D#####', ' .g.g.b. ', '.b.g.gb..', '..b.b.b. ', '.b.o..b.b', '####D####', ' .cg.gc. ', '...oc... ', '###D#####', ' .gg.gg. ', '.d..o..d.', '..d.d.dd '],
+    map: ['  XXXXX  ', ' .SSSSS. ', ' g.a.a.g ', '####D####', ' .g.g.bb ', 'b..g.g..b', ' bb.b.bb ', '####D####', ' .gc.cg. ', '....c....', '####D####', ' .gg.gg. ', 'd.d...d.d', ' .d...d. '],
     rules: [1, 2, 3, 4].map(function (n) { return { say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.gone('pillar') >= 12 && Q.allOut(); }, unlock: [], reward: { item: 'i36' } });
 

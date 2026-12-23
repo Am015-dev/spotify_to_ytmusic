@@ -30,7 +30,7 @@ function start(id, np, seed, diff, fresh) {
   return E.newScenario(id, P, { seed: seed * 7919 + id, hands: 1, diff, teach: s.pub < 3 ? s.pub : 0 });
 }
 // hit points still standing between the party and the end: how close a lost game was
-const work = G => PLAN.ahead(G).hp + G.figs.reduce((a, f) => a + (f.team === 'm' && f.pos ? f.hp : 0), 0) + G.place.reduce((a, p) => a + (G.rev[G.hex[p.k].room] ? 0 : p.L.m ? D.monStats(p.L.m, G.L, p.elite).hp : p.L.boss ? D.bossHp(p.L.boss, G.L, G.np) : p.L.obj ? p.L.obj.hp(G.L, G.np) : 0), 0);
+const work = G => PLAN.ahead(G).hp + G.figs.reduce((a, f) => a + (f.team === 'm' && f.pos ? f.hp : 0), 0) + G.place.reduce((a, p) => a + (G.rev[G.hex[p.k].room] ? 0 : p.L.m ? D.monStats(p.L.m, G.L, p.elite).hp : p.L.boss ? D.bossHp(p.L.boss, G.L, G.np) : p.L.obj ? p.L.obj.hp : 0), 0);
 function play(id, np, seed, diff, bot, fresh, opt) {
   const G = start(id, np, seed, diff, fresh); let n = 0, r = seed * 31 + 7, lv = G.figs.filter(f => f.kind === 'hero').map(f => f.lvl).join(''); const w0 = work(G);
   while (!G.done && n++ < 9000 && G.round < 60) {
