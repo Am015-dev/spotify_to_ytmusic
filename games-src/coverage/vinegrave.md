@@ -156,17 +156,26 @@
 | Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones |  | in | logic-test.js K12 |
 | Player counts 1 to 4 (alone against the rival crew, or 2 to 4) |  | in | rules-test.js: whole games alone and with 2, 3 and 4 players |
 
-### The lost scholar (free solo story) (2021, not built: its cards are not public): not started
+### The lost scholar (free solo story) (2021, on by default: The lost scholar, at the choice Alone (also under More for the table when alone)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Solo story chapters | 4 | 0 | missing | BOOK |
-| Story cards and tiles to print | None | 0 | not public: count not found: the official address now redirects to the publisher shop page; a file-share copy did not load; web search gave only the chapter count | FORUM |
+| Solo story chapters | 4 | 4 | in: test scholar-test.js A1 to 4q, screens scholar-ui.js | BOOK |
+| Story cards (two choices each) | None | 23 | ours: the printed cards are not public: our own cards of the published kind, marked ours (8 for chapter 1, 6 for chapter 2, 3 for chapter 3, 6 for chapter 4) | OWN |
+| Story markers on ruins (chapter 1) | 8 | 8 | in: test 1b, 1h; chapter 3 uses three of them in the tunnels, test 3c | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One solo game, no chapters | adds: four chapters played in order, each with its own set-up, goal and special rules | missing |  |
-| Chapter set-ups and goals | replaces: not public: see the note | not public: searched the official campaign address, publisher page, file-share copy, web search; its content was rebuilt as the six-chapter story of x5 |  |
+| One solo game, no chapters | adds: four chapters played in order, each with its own set-up, goal and special rules | in | scholar-test.js: A1, C1 |
+| Levels 0 to 10 | replaces: start goods by strength; or strength 10 with a purse of 15 coins for the whole story | in | scholar-test.js: A2, A3, C7 |
+| Most points win | replaces: every goal of the chapter reached wins, also with fewer points; else play it again | in | scholar-test.js: A6, A7, C1 |
+| Chapter 1 | replaces: a find opens a step, pick 1 of 2 places, the heron on step 6 for 3 tablets, the plane for 5 coins, no idols, no deep ruins, crew takes random idols | in | scholar-test.js: 1a to 1o |
+| Chapter 2 | replaces: items on the near ruins, deep ruins open at step 4, a beaten guardian pays a step, temple before the crew, last 11 tile, 2 idols | in | scholar-test.js: 2a to 2n |
+| Chapter 3 | replaces: three tunnels with 1, 2, 3 guardians and an 11 tile, one more helper, tunnel guardians without points | in | scholar-test.js: 3a to 3k |
+| Chapter 4 | replaces: rising water, lost camps, the wreck, three artifacts under small tiles, notebook into the temple, 2-point tile back for a compass | in | scholar-test.js: 4a to 4q |
+| Presents between chapters | adds: cards and helpers carried over, a better choice with more tasks | in | scholar-test.js: C2 to C5 |
+| End of the story | adds: sum of four scores, four endings | in | scholar-test.js: C6 |
+| Ours: texts and gifts of the story cards | adds: two choices, or a gift instead of the temple extra | ours: our own cards; the kind and the moments are published | scholar-test.js: 1h, 2i, 2j, 3g |
 
 ### Three extra cards of 2021 (2021, not built: their texts are not public): not started
 

@@ -8,9 +8,9 @@ const example=()=>{const box=(pic,w,name)=>`<span style="display:flex;flex-direc
 // what lies on the table: the running game, or the choice on the title. A page or a line about a box that is off is not shown
 const on=k=>{const st=document.getElementById('start'),run=typeof G!=='undefined'&&G&&st&&st.hidden,b=BOXES(),any=(...L)=>L.some(on);
   if(k==='climb4')return any('mimic','ember');if(k==='climb5')return any('cascade','root');if(k==='climb7')return any('night','day');if(k==='second')return any('x5','lead5','climb5');
-  if(run){const x=G.x||{},lead=L=>G.p.some(p=>p.lead&&L.includes(p.lead));return k==='lead'?lead(V.LEADS):k==='lead5'?lead(V.LEADS5):k==='goals'?!!G.goals:k==='fierce'?!!(G.rival&&G.rival.fierce):k==='tale'?!!VG.ST.on(G):['x4','x5','x7','red','swap'].includes(k)?!!x[k]||(k==='x5'&&!!VG.ST.on(G)):G.track===k}
+  if(run){const x=G.x||{},lead=L=>G.p.some(p=>p.lead&&L.includes(p.lead));return k==='lead'?lead(V.LEADS):k==='lead5'?lead(V.LEADS5):k==='goals'?!!G.goals:k==='fierce'?!!(G.rival&&G.rival.fierce):k==='tale'||k==='saga1'?!!VG.ST.on(G)&&(VG.ST.on(G).ch>10)===(k==='saga1'):['x4','x5','x7','red','swap'].includes(k)?!!x[k]||(k==='x5'&&!!VG.ST.on(G)&&VG.ST.on(G).ch<11):G.track===k}
   if(k==='swap')k='lead';
-  return k==='goals'||k==='fierce'||k==='tale'?alone():V.CLIMBS[k]?b.track===k||b.track==='any':!!b[k]};
+  if(k==='saga1')return alone()&&s1On();return k==='goals'||k==='fierce'||k==='tale'?alone():V.CLIMBS[k]?b.track===k||b.track==='any':!!b[k]};
 window.tableHas=on;const pair=(a,b,both)=>on(a)&&on(b)?both:V.CLIMBS[on(a)?a:b].name;const lines=L=>L.filter(Boolean);
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
@@ -133,6 +133,11 @@ const PAGES=[
   ['line','<b>Three tasks</b> bring cards on top of your deck. Tasks and encounters bring signs for your paths; a gold ring there is a card for the next chapter.'],
   ['line','Your score minus the crew\'s is the chapter score. Paths and total decide one of twelve endings.'],
   ['line','You start rounds 1, 3 and 5. The chapter card beside your finds shows the goal, the tasks and the rules.']]},
+ {id:'saga1',on:()=>on('saga1'),title:'The lost scholar',blocks:[
+  ['line','Four chapters alone against a crew, with the pieces of the base box. The crew starts every round.'],
+  ['line','Reach <b>every goal</b> of a chapter within 5 rounds to go on, also with fewer points. Else play it again.'],
+  ['line','Your points and tasks minus the crew\'s are the chapter score. The sum of four decides the ending.'],
+  ['line','The chapter card beside your finds shows goals, tasks and the rules. What you carry over depends on your tasks.']]},
  {id:'enc',on:()=>on('x5'),title:'Encounters',blocks:[
   ['line','An encounter has two sides. Take the left one <b>now</b>, and the card is gone.'],
   ['line','Or <b>keep it</b>: it lies among your finds. With a bolt it is free, even at once. Without one it is your main action. Then it is gone.'],
