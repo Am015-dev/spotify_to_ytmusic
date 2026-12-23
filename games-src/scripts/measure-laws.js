@@ -188,7 +188,7 @@ const SELF = bad => `<!DOCTYPE html><meta name=viewport content="width=device-wi
 const SELFCFG = win => ({ line: '#line', lit: '.sq.lit', can: '.sq', skip: '^menu', start: [], mine: 'true', move: 'Math.floor(G.n/3)', over: 'false', sim: { init: 'return {n:0,w:0}', mine: 'true', legal: win ? '[1]' : '[0,0,0,1]', hint: win ? '1' : 'S.n%2', apply: 'S.n++; S.w+=m; return 0', over: 'S.n>=9', won: win ? 'S.w>0' : 'S.w>=7' } });
 
 (async () => {
-  const map = JSON.parse(fs.readFileSync(path.join(__dirname, 'laws-map.json'), 'utf8')), exe = process.env.GX_CHROMIUM || '/opt/pw-browsers/chromium', self = opt('self-test'), list = self ? ['bad', 'good'] : slugs;
+  const map = JSON.parse(fs.readFileSync(process.env.LAWS_MAP || path.join(__dirname, 'laws-map.json'), 'utf8')), exe = process.env.GX_CHROMIUM || '/opt/pw-browsers/chromium', self = opt('self-test'), list = self ? ['bad', 'good'] : slugs;
   if (!list.length || !self && list.some(s => !map[s])) { console.error('usage: measure-laws.js <slug>...; in laws-map.json: ' + Object.keys(map).join(' ')); process.exit(2); }
   let stage = opt('stage') ? path.resolve(opt('stage')) : fs.mkdtempSync(path.join(os.tmpdir(), 'laws-'));
   if (self) for (const s of list) { fs.mkdirSync(path.join(stage, s), { recursive: true }); fs.writeFileSync(path.join(stage, s, 'index.html'), SELF(s === 'bad')); }
