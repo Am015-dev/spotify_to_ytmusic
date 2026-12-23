@@ -583,5 +583,40 @@
    "over": "!!S.G.over",
    "won": "S.G.winner===0"
   }
+ },
+ "wickdeep": {
+  "play": "Play: a new campaign with two heroes (Warden and Ringer), the first adventure on Normal, the guide as offered (Auto)",
+  "start": [
+   "?#storyskip",
+   "#playbtn0",
+   ".hpick[data-h=warden]",
+   ".hpick[data-h=ringer]",
+   "#startcamp",
+   "?#storyskip",
+   "#enterbtn",
+   "?#packnext",
+   "?#storyskip"
+  ],
+  "line": "#nstrip,#prompt",
+  "lit": "#hot .hot.glow,#tray .cd.play .half.can,#tray .cd.play .basic button.can,body:not(.nx-quiet) .nx-t",
+  "can": "#tray .cd[data-c],#tray button.itm",
+  "canIf": "!!G&&!!G.ask",
+  "go": "#pbtns button,#endbtn,#readybtn,#lrbtn,#finbtn,#clapbtn,#usechip,#usebtn,#mycard,#srb,#tray .rtile,#skipmine,#wdnote button,#inspx",
+  "goWaits": false,
+  "pop": "#story:not([hidden]),.gx-modal.on",
+  "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip to|stop|restart|zoom|table)",
+  "mine": "typeof G!=='undefined'&&!!G&&!!G.ask&&!G.done&&!UI.busy&&UI.mode==='play'",
+  "move": "[G&&G.round,G&&G.phase,G&&G.ti,G&&Object.keys(G.sel||{}).length,G&&G.act&&G.act.used&&G.act.used.length]",
+  "over": "typeof G!=='undefined'&&!!G&&!!G.done",
+  "sim": {
+   "init": "var c=WDC.newRoad(['warden','ringer'],0);c.diff=level==='easy'?-1:0;var p=WDC.roadParty(c,301);return {G:WD.newScenario(301,p,{seed:seed,diff:c.diff,flags:{},hands:true,teach:1,pickStart:true,looted:c.looted,start:[]})}",
+   "mine": "true",
+   "legal": "WD.validMoves(S.G)",
+   "hint": "WDPLAN.choose(S.G,{ms:700})",
+   "apply": "WD.apply(S.G,m);S.G.ev=[];return 0",
+   "over": "!!S.G.done",
+   "won": "!!S.G.done.won",
+   "note": "First adventure of the road, Warden and Ringer. A co-op: every decision is the player's, foes move by the rules. Easy is the game's 'Easier'."
+  }
  }
 }
