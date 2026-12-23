@@ -5,7 +5,8 @@ var WHAI = (function () {
   var CFG = {
     easy: { noise: 0.1, roll: 3, cand: 10, depth: 5, look: 1, cand2: 6, plan: true },   // challenge pass: Easy is the same player with a little noise and shallow look-ahead (was near-random: random clicks won 25%; 10 Dec: 20% -> 10% noise, random won 3/40 quick games vs Easy, now 1/150)
     loose: { noise: 0.55, roll: 3, cand: 6, depth: 3, look: 0, cand2: 4 },   // only for journey rivals
-    normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
+    story: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },   // the old Normal: the journey was tuned on it
+    normal: { noise: 0, roll: 8, cand: 40, depth: 12, fin: true, look: 4, cand2: 12, plan: true, zoo: true, wb: true },   // Hard's advice may not beat it 6 times in 10 (39 of 80)
     hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true, wb: true },
   };
   function hash(G) { var h = (G.seed * 2654435761 + G.turn * 40503 + G.pend.length * 977 + G.log.length * 131) >>> 0; return h; }
@@ -261,7 +262,7 @@ var WHAI = (function () {
     var junk = L.filter(function (m) { return m.t === 'pep' && C[m.c].type !== 'project' && !(C[m.c].type === 'animal' && WH_.reqOk(G, s, C[m.c]) && C[m.c].cost <= p.money + 8); });
     return junk.length && p.hand.length > p.handLimit ? junk[0] : null;
   }
-  var LEVEL = ['loose', 'easy', 'normal', 'hard'];   // a rival with skill 1.6 plays 60 % of the decisions as normal, 40 % as easy
+  var LEVEL = ['loose', 'easy', 'story', 'hard'];   // a rival with skill 1.6 plays 60 % of the decisions as story, 40 % as easy
   function choose(G, level) {
     var who = G.pend.length && G.pend[G.pend.length - 1].seat, sk = G.seats && G.seats[who] ? G.seats[who].skill : null;
     if (sk != null && G.viewOf !== who) { var lo = Math.floor(sk), dice = (hash(G) || 1) * 16807 % 2147483647 / 2147483647; level = LEVEL[Math.min(3, dice < sk - lo ? lo + 1 : lo)]; }

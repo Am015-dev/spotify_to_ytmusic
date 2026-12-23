@@ -121,10 +121,10 @@
     setup: function () { var G = base(10); var id = small()[0]; give(G, id); G.pl[0].money = 30; setSlot(G, 'animals', 2); WH.apply(G, { t: 'act', a: 'animals', x: 0 }); go(G); },
     checks: [{ kind: 'play', name: 'tap a playable hand card -> card zoom with a Play button, the card is still in hand and not picked', snap: function () { return { h: P0().hand.length, z: P0().zoo.length }; },
       steps: [{ sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 300 }],
-      idle: function () { return !!document.querySelector('.gx-drawer.on .wh-zoom .wht-liftgo'); },
+      idle: function () { return !!document.querySelector('.gx-drawer.on .wht-liftgo'); },
       verify: function (b) { return (P0().hand.length === b.h && P0().zoo.length === b.z && !WHP.ui().card && top().k === 'animals') || 'consumed: hand ' + P0().hand.length + ' ui ' + JSON.stringify(WHP.ui()); } },
       { kind: 'play', name: 'close the zoom -> still nothing played; tap again + Play this animal -> picked', snap: function () { return { z: P0().zoo.length }; },
-      steps: [{ sel: '.gx-drawer.on .gx-x, .gx-drawer.on [aria-label="Close"]', after: 300 }, { sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 300 }, { sel: GO, after: 300 }],
+      steps: [{ sel: '.gx-drawer.on .wht-footx', after: 300 }, { sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 300 }, { sel: GO, after: 300 }],
       idle: function () { return idle() && !!WHP.ui().card; },
       verify: function (b) { return (P0().zoo.length === b.z && !!WHP.ui().card && !!document.querySelector('#wht .wh-hex.wh-legal')) || 'not picked ' + JSON.stringify(WHP.ui()); } }] });
   GXS.add({ id: pre('seats'), name: 'Seats: look at every rival zoo and come back', ask: 'Tap a rival seat, then yours', ls: LS, when: when,

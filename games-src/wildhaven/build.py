@@ -26,7 +26,7 @@ SRC = [(n, p, n in OPTIONAL) for n, p in SHELL_JS] + [(f, os.path.join(S, f), Fa
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-stage-end.css', 'gx-rules.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
-if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<style>\n' + rd(os.path.join(S, 'table.css')) + '\n' + rd(os.path.join(S, 'middle.css')) + '\n' + rd(os.path.join(S, 'journey.css')) + '\n' + rd(os.path.join(S, 'plots.css')) + '\n</style>\n</head>')
+if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<style>\n' + rd(os.path.join(S, 'table.css')) + '\n' + rd(os.path.join(S, 'middle.css')) + '\n' + rd(os.path.join(S, 'journey.css')) + '\n' + rd(os.path.join(S, 'plots.css')) + '\n' + rd(os.path.join(S, 'order.css')) + '\n</style>\n</head>')
 
 h = re.sub(r'@@([\w-]+)@@', lambda m: __import__('base64').b64encode(open(os.path.join(D, 'fonts', m.group(1) + '.woff2'), 'rb').read()).decode(), h)   # Lilita One (heads) and Nunito (text), both OFL
 
