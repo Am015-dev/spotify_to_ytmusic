@@ -42,6 +42,8 @@ button { font: inherit; }
 .land .card.mini .suits { display: flex; }
 .card.hand { z-index: 5; box-shadow: 0 4px 8px rgba(10,8,4,.5); }
 .card.tgt.on { transform: translateY(-10px); }
+/* my turn: the hand is what I touch */
+.card.hand.can { box-shadow: 0 0 0 2.5px var(--gold), 0 4px 8px rgba(10,8,4,.5); }
 .card.hand.on { box-shadow: 0 0 0 3px var(--gold), 0 8px 14px rgba(0,0,0,.5); }
 
 .pile.none { background: rgba(255,250,240,.35); border: 2px dashed var(--frame); box-shadow: none; }
@@ -117,12 +119,12 @@ button { font: inherit; }
 .slot.tgt.fill { background: #f2b90f; border: 3px solid #fff8e6; } .slot.tgt.fill .say { color: #2a1d12; }
 .slot.rs.tgt.dead { background: #f4c4b8; }
 .cue { z-index: 3; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 0 1px 0 3px; pointer-events: none; color: #4a3206; font: 700 calc(15px * var(--tz, 1))/1.04 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; letter-spacing: -.02em; background: #fff3cd; border-radius: 0 9px 9px 0; }
-.cue em { font-style: normal; } .cue.one { padding: 0; letter-spacing: -.045em; } .cue.one em { display: none; } .port .slot .say { letter-spacing: -.04em; }
+.cue em { font-style: normal; } .cue u { text-decoration: none; white-space: nowrap; } .cue q { quotes: none; display: block; } .cue.two q { display: none; } .cue.one { padding: 0; letter-spacing: -.045em; } .cue.one em { display: none; } .port .slot .say { letter-spacing: -.04em; }
 .cue.dead { color: #8a1f14; background: #fbe0d8; }
 .cue .dot { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; vertical-align: -3px; margin-left: 2px; } .cue .dot svg { width: 13px; height: 13px; fill: #fff; color: #fff; }
 .slot.held { align-items: start; padding-top: 4px; }
 .land .cue { font-size: calc(18px * var(--tz, 1)); gap: 3px; padding-left: 8px; } .land .cue .dot { width: 20px; height: 20px; } .land .slot .say { font-size: calc(17px * var(--tz, 1)); }
-.cue.plan.plan { align-self: start; justify-content: center; width: fit-content !important; height: 20px !important; margin-top: 12px; padding: 0 5px; border-radius: 6px; background: #fdf8ea; white-space: nowrap; color: var(--sc); font-size: calc(14.2px * var(--tz, 1)); z-index: 2; }
+.cue.plan.plan { justify-content: center; width: fit-content !important; padding: 0 6px 0 8px; border-radius: 0 8px 8px 0; background: var(--sc); color: #fff; white-space: nowrap; }
 
 /* the chain: fill a row, a Sleeper wakes, a Gem, a Star. The step we are at is lit */
 .chain { display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: var(--deep); font: 700 calc(15px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; letter-spacing: -.015em; white-space: nowrap; border-radius: 13px; background: rgba(255,250,240,.5); }

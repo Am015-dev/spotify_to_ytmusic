@@ -91,6 +91,7 @@
     if (sel) return '';
     var M = G.seats[1], few = M && M.hand.length + M.deck.length <= 3;
     if (few && G.favors && S.hand.length + S.deck.length > 5) return once('give', 'Wren has few cards. Pick one of yours, then tap Wren.') || '';
+    if (!/wake a Sleeper|^Fill a row/.test(U.clear.line(G))) return '';   // something more pressing than a tip
     return once('talk', 'Nobody may say their cards. The stone shows Wren’s plan.') || once('stone', 'Put your own stone on a row to show your plan.') || once('ways', 'Tap the Stars to see all six ways to win one.') || '';
   }
 
