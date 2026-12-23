@@ -193,7 +193,12 @@ const PAGES=[
             ['line','You have two score markers. Points move one of them.'],
             ['line','On your turn, if a marker stops on a number that ends in 5 or 0, a royal message comes.'],
             ['line','Do what it says, or take 2 points instead. The points may bring one more message.'],
-            ['line','The game moves the marker that brings a message, else the lower one.']]},
+             ['line','The game moves the marker that brings a message, else the lower one.']]},
+            {id:'small9',title:'Orchards',blocks:[
+             ['line','Four fruit tokens lie on each tree tile, worth 5, 4, 3 and 2.'],
+             ['line','Put a follower on the tree tile or on a tile beside it, and you may pick one token or sell.'],
+             ['line','Picking pays its value, and you keep the token. Selling 1, 2, 3 or 4 different kinds pays 3, 6, 10 or 15.'],
+             ['line','A token you still hold at the end pays 1.']]},
            {id:'small3',title:'Gold and gliders',blocks:[
            ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
            ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],

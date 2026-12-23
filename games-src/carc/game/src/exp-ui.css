@@ -94,6 +94,26 @@
 #robp .rbb .fi{width:22px;height:22px;object-fit:contain}
 #robp .bzb{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
 #robp .rbb:focus-visible,#robp .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
+/* the fruit panel (switch tr): like the robber's, with the picks and the fruit toggles */
+#frup{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,380px);max-height:50vh;overflow-y:auto;box-sizing:border-box;z-index:6;padding:8px 10px 10px;background:#f6ead2;border:2px solid #3a1a10;border-radius:14px;box-shadow:0 6px 16px rgba(58,26,16,.4);color:#3a1a10;font:16px var(--ff);text-align:center}
+#frup .bzh{margin:0 0 4px;font-size:20px;line-height:1.2}
+#frup .bzl{margin:4px 0;font-size:16px;line-height:1.3}
+#frup .bzbtns{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+#frup .bzbtns+.bzbtns{margin-top:8px}
+#frup .frb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;min-height:44px;padding:4px 8px;border:2px solid #3a1a10;border-radius:10px;background:#fff8e0;color:#3a1a10;font:700 14px var(--ff);cursor:pointer}
+#frup .frb svg{display:block;width:34px;height:34px}
+#frup .frb small{display:block;font-size:12px;font-weight:400}
+#frup .frt{flex-direction:row;gap:4px;padding:4px 10px}
+#frup .frt svg{width:28px;height:28px}
+#frup .frt[aria-pressed=true]{background:#fff0c0;border-color:#d2461e;box-shadow:0 0 0 2px #d2461e inset}
+#frup .bzb{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
+#frup .bzb:disabled{opacity:.5;cursor:default}
+#frup .bzb.pri{background:#fff0c0}
+#frup .frb:focus-visible,#frup .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
+/* the stack of fruit tokens on a tree tile (switch tr): a small token and its count, beside the tree */
+.npc.fruit-stack{width:calc(var(--sc,.6)*34px);min-width:28px;display:flex;align-items:center;gap:2px;filter:drop-shadow(0 2px 2px rgba(58,26,16,.4))}
+.npc.fruit-stack svg{width:22px;height:22px;flex:0 0 22px}
+.npc.fruit-stack b{font-size:12px;line-height:1;color:#3a1a10;background:#fff6e0;border-radius:6px;padding:1px 3px;white-space:nowrap}
 #msgp{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,470px);max-height:50vh;overflow-y:auto;box-sizing:border-box;z-index:6;padding:8px 10px 10px;background:#f6ead2;border:2px solid #3a1a10;border-radius:14px;box-shadow:0 6px 16px rgba(58,26,16,.4);color:#3a1a10;font:16px var(--ff);text-align:center}
 #msgp .bzh{margin:0 0 4px;font-size:20px;line-height:1.2}
 #msgp .bzl{margin:4px 0;font-size:16px;line-height:1.3}

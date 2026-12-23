@@ -2,6 +2,8 @@
 // Everything here does nothing when the expansion state is missing (G.wyr for the wyrm, sprite, lady and gate; G.kr for the crown and outlaw).
 
 // painted pictures, 64x64: dark #3a1a10 outline, warm fills, soft shadow under each
+// the cream disc and brown rim under each orchard token (switch tr)
+const FRD='<circle cx="32" cy="32" r="29" fill="#fbf1d6" stroke="#7a4a22" stroke-width="3.5"/>';
 function xpSvg(n){
   const sh='<ellipse cx="32" cy="59" rx="18" ry="3.5" fill="#3a1a10" opacity=".25"/>';
   const S={
@@ -141,7 +143,14 @@ function xpSvg(n){
       '<path d="M22 33 H42" stroke="#d99a22" stroke-width="2"/>',
     glider:'<path d="M32 6 L56 30 L32 54 L8 30 Z" fill="#ffd23f" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
       '<path d="M32 6 V54 M8 30 H56" stroke="#3a1a10" stroke-width="1.4"/>'+
-      '<path d="M32 54 V62" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>'
+      '<path d="M32 54 V62" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>',
+    // the orchard tokens (switch tr): one round token, cream disc with a brown rim, and its fruit
+    fruit1:FRD+'<path d="M32 22 C22 14 12 20 14 34 C16 48 26 50 32 46 C38 50 48 48 50 34 C52 20 42 14 32 22Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 22 C32 16 34 12 38 10" fill="none" stroke="#5a3a20" stroke-width="2"/><path d="M36 14 C42 8 48 10 48 10 C46 16 40 18 36 14Z" fill="#4a8a3a" stroke="#3a1a10" stroke-width="1.2"/>',
+    fruit2:FRD+'<path d="M32 20 V12" stroke="#5a3a20" stroke-width="2"/><circle cx="24" cy="26" r="6" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.4"/><circle cx="40" cy="26" r="6" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.4"/><circle cx="32" cy="38" r="6" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.4"/><circle cx="22" cy="45" r="5" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.2"/><circle cx="42" cy="45" r="5" fill="#4b2a5c" stroke="#3a1a10" stroke-width="1.2"/>',
+    fruit3:FRD+'<path d="M22 28 Q30 14 34 12 M42 36 Q40 26 34 12" fill="none" stroke="#3a6a2a" stroke-width="2"/><circle cx="22" cy="40" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/><circle cx="42" cy="38" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/>',
+    fruit4:FRD+'<ellipse cx="32" cy="34" rx="16" ry="18" fill="#5b5fb8" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 16 Q34 10 40 10" fill="none" stroke="#5a3a20" stroke-width="2"/>',
+    fruit5:FRD+'<ellipse cx="32" cy="34" rx="16" ry="16" fill="#f0902e" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V50" stroke="#b0561a" stroke-width="1.6"/>',
+    fruit6:FRD+'<path d="M32 18 C20 18 16 30 18 38 C20 50 46 50 46 38 C48 30 44 18 32 18Z" fill="#e8c930" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V12" stroke="#5a3a20" stroke-width="2"/>'
   };
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
@@ -170,6 +179,7 @@ function renderNeutrals(){
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
   if(G.fer)renderFerries();
+  if(G.ex&&G.ex.tr)renderFruit();
   if(G.ex&&G.ex.go)renderGold();
   if(G.ex&&G.ex.sc)renderTeacher();
 }
@@ -819,7 +829,9 @@ function xpAI(m,s,end){
     bid:`${who(s)} bids ${m.b}.`,
     nobid:`${who(s)} passes.`,
     take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
-    sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    sell:G&&G.step==='fruit'?`${who(s)} sells fruit.`:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    fruit:`${who(s)} picks fruit.`,
+    nofruit:`${who(s)} leaves the fruit.`,
     capacro:`${who(s)} takes a prisoner.`,
     sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
     sadd:`${who(s)} adds a follower.`,
@@ -932,6 +944,35 @@ function robPanel(){
   p.innerHTML=`<h3 class="bzh">Robber</h3><p class="bzl">Put your robber beside a rival. He takes half of their next points.</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+
+// ---------- orchards, table side (switch ex.tr): a small stack of fruit tokens on each tree tile, and the fruit panel on step 'fruit' ----------
+// the stack: the top token's picture and the count left on the tile; no pointer events
+function renderFruit(){
+  const ov=$('#ov');if(!ov||!G||!G.fru)return;
+  ov.querySelectorAll('.fruit-stack').forEach(e=>e.remove());
+  for(const k in G.fru){const F=G.fru[k];if(!F.v.length)continue;const [x,y]=unkey(k),e=document.createElement('div');
+    e.className='npc fruit-stack';e.style.pointerEvents='none';e.setAttribute('aria-hidden','true');
+    e.innerHTML=xpSvg('fruit'+F.f)+'<b>×'+F.v.length+'</b>';addOv(e,x*100+6,y*100+60)}}
+// the fruit panel (like the robber's): pick a token from a tree tile, or sell a set of different kinds
+const FR_SELL_PTS=[3,6,10,15];
+function fruitPanel(){
+  let p=$('#frup');
+  if(!G||!G.ex||!G.ex.tr||G.step!=='fruit'||G.over||UI.show||!myTurn('fruit')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='frup';p.setAttribute('role','group');p.setAttribute('aria-label','Fruit');document.body.appendChild(p)}
+  const s=sideToAct(),held=P(s).frt;
+  if(UI.frKey!==G.turn){UI.frKey=G.turn;UI.frSel=[1,2,3,4,5,6].filter(f=>held[f-1]>0).slice(0,4)}
+  UI.frSel=(UI.frSel||[]).filter(f=>held[f-1]>0);
+  const picks=validMoves(s).filter(m=>m.act==='fruit').map(m=>`<button type="button" class="frb" data-k="${m.k}" aria-label="Pick a fruit token, 2 to 5 points">${xpSvg('fruit'+G.fru[m.k].f)}<span>Pick<small>2 to 5 points</small></span></button>`).join('');
+  const kinds=[1,2,3,4,5,6].filter(f=>held[f-1]>0);
+  const n=UI.frSel.length;
+  const tog=kinds.map(f=>`<button type="button" class="frb frt" data-f="${f}" aria-pressed="${UI.frSel.includes(f)}" aria-label="Fruit ${f}, ${held[f-1]} held">${xpSvg('fruit'+f)}<b>×${held[f-1]}</b></button>`).join('');
+  const sell=kinds.length?`<div class="bzbtns">${tog}</div><div class="bzbtns"><button type="button" class="bzb pri" data-sell="1" ${n?'':'disabled'}>${n?`Sell ${n} for ${FR_SELL_PTS[n-1]}`:'Choose fruit to sell'}</button></div>`:'';
+  p.innerHTML=`<h3 class="bzh">Fruit</h3><p class="bzl">Pick one, or sell different kinds.</p>${picks?`<div class="bzbtns">${picks}</div>`:''}${sell}<div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
+  p.querySelectorAll('.frb[data-k]').forEach(b=>b.onclick=()=>performMove({act:'fruit',k:b.dataset.k},s));
+  p.querySelectorAll('.frt').forEach(b=>b.onclick=()=>{const f=+b.dataset.f;UI.frSel=UI.frSel.includes(f)?UI.frSel.filter(x=>x!==f):UI.frSel.length<4?[...UI.frSel,f].sort((a,c)=>a-c):UI.frSel;fruitPanel()});
+  const sb=p.querySelector('[data-sell]');if(sb)sb.onclick=()=>performMove({act:'sell',set:[...UI.frSel]},s);
+  p.querySelector('[data-no]').onclick=()=>performMove({act:'nofruit'},s);
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 
 // ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
