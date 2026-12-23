@@ -43,7 +43,7 @@ const XPBOX=[
   {k:'gi',pic:'giftbox',n:'Gifts',t:'25 cards. Help a rival’s road or town and get a gift.',l:'Gifts'},
   {k:'pl',pic:'rat',n:'The fever',t:'6 outbreak tiles. The fever spreads by one tile each turn.',l:'Fever'},
   {k:'sl',pic:'sling',n:'The fair and the sling',t:'12 fair tiles. After each, everybody throws once.',l:'Fair'},
-  {k:'da',pic:'hall',n:'City festival',t:'3 tiles. A hall and two churches bring 3 more.',l:'Festival'},
+  {k:'da',pic:'hall',n:'City festival',t:'3 tiles. A hall and two churches bring 3 more.',l:'City hall'},
   {k:'be',pic:'chip',n:'Wagers',t:'10 tiles. Bet on the size of a road or town.',l:'Wagers'},
   {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
   {k:'cp',pic:'overseer',n:'The walled capital',t:'A city of 12 tiles starts the map. Helpers wait inside.',l:'Capital'},
@@ -519,7 +519,7 @@ const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchan
 // boxes with a start of their own (XSTART) forbid the rivers and each other: the rivers are on by default; switching one on switches the others off
 function startPick(o,k){if(o[k]&&XSTART.includes(k))for(const q of ['river','r2','r3',...XSTART])if(q!==k)o[q]=false;if(k==='river'&&!o.river)o.r3=false;if(k==='r3'&&o.r3)o.river=true;if(o[k]&&(k==='river'||k==='r2'||k==='r3'))for(const q of XSTART)o[q]=false}
 const xOn=o=>Object.keys(XTRA).filter(k=>o[k]);
-const xLine=o=>{const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}: ${xOn(o).map(k=>XTRA[k]).join(', ')}`:'Base box only'};
+const xLine=o=>{const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}`+(n>8?'. Tap one below to switch it off.':': '+xOn(o).map(k=>XTRA[k]).join(', ')):'Base box only'};
 function setExtras(all){const o=UI.setup;for(const k in XTRA)o[k]=all&&XDONE.includes(k);setupSave()}
 function setupClamp(){const o=UI.setup,cap=o.ic?6:5;if(o.r3)o.river=true;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
 function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
