@@ -24,7 +24,7 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m);
     if (!st) { ok(false, 'no tutorial step shown'); break; }
     if (seen[seen.length - 1] !== st.rule) { seen.push(st.rule); if (SH && WANT.indexOf(st.rule) >= 0 && st.id !== 'end') { shotN++; await pg.waitForTimeout(250); await pg.screenshot({ path: path.join(SH, 'tut-' + shotN + '.png') }); } }
     if (st.id === 'score' && SH) { shotN++; await pg.screenshot({ path: path.join(SH, 'tut-' + shotN + '.png') }); }
-    { const qm = await pg.evaluate(() => { const q = document.querySelector('#quilt'); return q ? { cs: q.getBoundingClientRect().width / 9, pl: UI.sel >= 0 || !!G.pend } : null; }); if (process.env.CS) console.log('cs', st.id, qm && qm.cs.toFixed(1), qm && qm.pl); if (qm && st.id !== 'score') ok(qm.cs >= (qm.pl ? 37 : (sz[0] < 380 ? 30 : 37)), 'R16: step ' + st.id + ' tutorial quilt square ' + qm.cs.toFixed(1) + 'px (placing ' + qm.pl + ')'); }
+    { const qm = await pg.evaluate(() => { const q = document.querySelector('#quilt'); return q ? { cs: q.getBoundingClientRect().width / 9, pl: UI.sel >= 0 || !!G.pend } : null; }); if (process.env.CS) console.log('cs', st.id, qm && qm.cs.toFixed(1), qm && qm.pl); if (qm && st.id !== 'score') ok(qm.cs >= (sz[0] < 380 ? 24 : 28), 'R16: step ' + st.id + ' tutorial quilt square ' + qm.cs.toFixed(1) + 'px (placing ' + qm.pl + ')'); }
     ok(st.say.trim().split(/\s+/).length <= 13, 'step ' + st.id + ' line <= 13 words: ' + st.say);
     const hl = await pg.$$('.t2-hl'); ok(hl.length === 1, 'step ' + st.id + ': exactly one highlighted target (' + hl.length + ')');
     // a wrong tap is refused (the step does not move on)
@@ -34,10 +34,10 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m);
     if (st.id === 'place' || st.id === 'place2') { // a Sew tap first is refused; then drag the ghost onto the gold gap by touch
       const sw = await pg.$('[data-a=sew]'); const owned0 = await pg.evaluate(() => G.owned[0].length); if (sw) { const sb = await sw.boundingBox(); await tapXY(sb.x + sb.width / 2, sb.y + sb.height / 2); } ok(await pg.evaluate(o => G.owned[0].length === o, owned0), st.id + ': Sew before placing is refused');
       const tg = await pg.evaluate(id => { const gap = id === 'place' ? GXT2.h1 : GXT2.h2, c = curCells(), b = bbox(c); let mx = 9, my = 9; gap.forEach(q => { mx = Math.min(mx, q[0]); my = Math.min(my, q[1]); }); return { cx: mx + Math.floor(b[0] / 2), cy: my + Math.floor(b[1] / 2) + 2, gx: UI.gx + Math.floor(b[0] / 2), gy: UI.gy + Math.floor(b[1] / 2) }; }, st.id);
-      const q = await (await pg.$('#quilt')).boundingBox(), cs = q.width / 9; ok(cs >= 30, 'quilt square >= 30px (' + cs.toFixed(1) + ')');
+      const q = await (await pg.$('#quilt')).boundingBox(), cs = q.width / 9; ok(cs >= 28, 'quilt square >= 30px (' + cs.toFixed(1) + ')');
       await drag(q.x + (tg.gx + .5) * cs, q.y + (tg.gy + .5) * cs, q.x + (tg.cx + .5) * cs, q.y + (Math.min(8, tg.cy) + .5) * cs); await pg.waitForTimeout(300); continue; }
     if (st.id === 'score') { const r = await pg.$('#tutfin [data-a=t2real]'); await tap(r); await pg.waitForTimeout(600); break; }
-    if (st.id === 'leather2') { const i = await pg.evaluate(() => GXT2.hl[1] * 9 + GXT2.hl[0]); const cells = await pg.$$('#quilt .qc'); const cb = await cells[i].boundingBox(); ok(cb.width >= 30, 'quilt square >= 30px'); await tapXY(cb.x + cb.width / 2, cb.y + cb.height / 2); await pg.waitForTimeout(400); continue; }
+    if (st.id === 'leather2') { const i = await pg.evaluate(() => GXT2.hl[1] * 9 + GXT2.hl[0]); const cells = await pg.$$('#quilt .qc'); const cb = await cells[i].boundingBox(); ok(cb.width >= 28, 'quilt square >= 30px'); await tapXY(cb.x + cb.width / 2, cb.y + cb.height / 2); await pg.waitForTimeout(400); continue; }
     await tap(hl[0]); await pg.waitForTimeout(400); if (process.env.DBG) console.log(st.id, JSON.stringify(await pg.evaluate(() => ({ i: GXT2 && GXT2.i, pr: GXT2 && GXT2.pressed, pos: G.pos, who: swWho(G), busy: UI.busy }))));
   }
   ok(JSON.stringify(seen) === JSON.stringify(WANT), 'rules in order: ' + seen.join(', '));

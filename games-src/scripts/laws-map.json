@@ -135,7 +135,18 @@
   }
  },
  "stitchwise": {
-  "start": [],
+  "play": "Play: the base game against one computer player on Normal, no extra box",
+  "start": ["[data-a=start]", "#start .menu .btn.go"],
+  "line": "#rvrest,#prompt",
+  "lit": "#offers .offer.can,#quilt .qc.lg,#quilt .qc.tgt",
+  "go": "[data-a=adv],[data-a=rot],[data-a=flip],[data-a=sew],#rvrest",
+  "pri": "[data-a=sew],#rvrest",
+  "pop": "#goalcard",
+  "popline": "h2",
+  "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&!UI.goal&&!UI.busy&&!UI.rest&&isHuman(swWho(G))",
+  "move": "[G&&G.turns]",
+  "state": "[G,UI.sel,UI.o,UI.gx,UI.gy]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "return {G:swNew({seed:seed,first:seed%2})}",
    "mine": "swWho(S.G)===0",

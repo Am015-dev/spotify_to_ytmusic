@@ -25,7 +25,7 @@ yes = measured and kept. Everything else says what breaks it.
 | sands-of-qamar | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | shipwreck-isle | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The Survey Ship" half built: write offered true or false |
 | short-fuse | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "Upright wires and end wires kit" half built: write offered true or false |
-| stitchwise | laptop: 46 jumps over 700 px, median 1125 px; phone: 22 jumps over 362 px, median 241 px | **yes** | **yes** | **yes** |
+| stitchwise | **yes** | **yes** | touches without a choice: 27.5 % (under 25) | **yes** |
 | sunglaze | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | thornbound | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | 25 of 66 rows of the base box open, first: Solo: opponent faction cards (12 basic, 8 advanced) |
 | tidewake | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
