@@ -6,6 +6,14 @@
 - Players for testing: `test/pubsim.js` (quick player and random), `test/road.js` (grown parties, easy to hard, played by the Hint helper of src/plan.js), `tap-play.js <w> <h> <out> <id> <heroes>` (real taps).
 - Open: floor plans of the maps are ours; goals of 10, 13, 14, 16, 17, 18, 23 are read off the public data (no text found); two extra adventures (2021, 2023) have no public rules. Photos of those pages would close all of it.
 
+## Helper and balance of the road (23 Dec)
+- `src/plan.js` = the player behind the Hint button and the test parties. For a hero's cards it plays candidate pairs (and resting) through the round on copies of the game, on his turn every sensible line; it shuffles
+  all face-down piles first, so it never peeks (test/plan.test.js). `PL.W` = what a position is worth, `FIRST` = whom to beat first in ten adventures. Browser: 0.7 s at most (`ms`). `src/ai.js` stays the quick player inside the copies.
+- `node test/road.js 7 309,313 2,3,4 -1 plan` = tries with parties that have grown as the campaign lets them (levels, cards, perks, things, gold). `WEIGHTS='{"turn":6}'` tries other weights. `LOG=1` prints every game.
+- `PLAN=1 LEVEL=-1 node tap-play.js 402 724 <out> 301 warden,ringer` = real taps, played by the planner.
+- Fixed: undo and saved games lost the hit points and marks of things in rooms not opened yet (6, 12, 15, 19, 21, 25 could not be won any more); adventure 4 was won before the last foes had come.
+- Our floor plans of 9, 13, 15, 16, 17, 19, 23, 25 are new (foes, numbers, goals as published). Results per adventure: ../REVIEWS/publish/wickdeep-balance.md.
+
 # Wickdeep handoff (8 Dec 2026, 14:30 UTC, owner stop order)
 
 Done: fidelity audit. RULES-TRUTH.md (329 rules, independent), RULES-DIFF.md (baseline basic 78%, overall 70%), engine fixes, truth-test.js
