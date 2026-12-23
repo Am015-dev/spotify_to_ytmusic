@@ -27,6 +27,7 @@ async function open(b, speed) {
   };
   const myMove = async () => {               // a wonder in the draft, else a glowing card, then Sell it (always legal)
     if (await pg.evaluate(() => TT_TEST.U.G.phase === 'draft')) { await tapSel('#draft [data-pick]:not([disabled])'); return; }
+    if (await pg.evaluate(() => { const G = TT_TEST.U.G; if (!G.pend.length) return false; TT_UI.step(TT_TEST.E.validMoves(G)[0]); return true; })) return;   // a question of an add-on box
     await pg.locator('#pyr .card.av').first().waitFor({ timeout: 15000 });
     await tapSel('#pyr .card.av');
     await pg.waitForSelector('#zoom:not([hidden]) [data-a="discard"]', { timeout: 5000 });
@@ -115,6 +116,12 @@ async function open(b, speed) {
     check('my move clears the rings', await pg2.evaluate(() => !document.querySelector('.rvnew') && !document.getElementById('again')));
     check('no page errors (run 2)', C.errs.length === 0, C.errs.slice(0, 2).join('|'));
     await C.ctx.close();
+    })(), (async () => {
+    // ---- run 3: the rival answers a question with "stop": nothing to tell, and the game goes on (it stood still: "reading 'tag'")
+    const D = await open(b, ''), p3 = D.pg; check('stop: start my turn', await D.settle());
+    await p3.evaluate(() => { const pick = TT.AI.pick; TT.AI.pick = function (G) { return G.pend[0] && G.pend[0].k === 'hallput' ? { t: 'ans', v: 'stop' } : pick.apply(this, arguments); }; TT_UI.reset(); TT_TEST.newGame('cpu', 5, null, { x6: 1 }); TT_TEST.toPlay(4); const G = TT_TEST.U.G; G.pend = [{ type: 'ask', k: 'hallput', pl: 1 }]; TT_UI.after(); });
+    let on = false; for (let k = 0; k < 80 && !on; k++) { await sleep(150); on = await p3.evaluate(() => TT_UI.canAct() && !TT_TEST.U.G.pend.some(q => q.pl === 1)); }
+    check('the game goes on after a rival "stop"', on); check('no page errors (run 3)', D.errs.length === 0, D.errs.slice(0, 2).join('|')); await D.ctx.close();
     })()]);
   } catch (e) {
     failed = true; console.log('FAIL exception ' + e.message);
