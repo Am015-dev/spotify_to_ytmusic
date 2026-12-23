@@ -242,3 +242,97 @@ function betShow(x){
   x.l.filter(e=>e.pts>0).forEach((e,j)=>{const el=document.createElement('div');el.className='pop still';el.style.setProperty('--c',PCOL[e.p]);el.textContent='+'+e.pts;addOv(el,tx*100+50,ty*100+50,{dy:-30-j*46});pops.push(el)});
   placeOverlay();
   setTimeout(()=>{lay.remove();pops.forEach(el=>el.remove())},1600)}
+
+// ---------- the market city (switch fm): a walled town of 4 by 2 tiles, four trade quarters, their figures, and the panel of step 'mkt' ----------
+const MKTMID={wagon:[118,68],mint:[282,68],binder:[118,134],tanner:[282,134]};   // the middle of each quarter (world units)
+const MKTNM={wagon:'Wagons',mint:'Mint',binder:'Books',tanner:'Tannery'};
+const MKTNMY={wagon:50,mint:50,binder:118,tanner:118};   // the name baseline, above the building
+const MKTBOFF={wagon:4,mint:4,binder:6,tanner:6};        // the building's offset from the middle (y)
+const MKTBOX={wagon:[40,40,154,54,'#d9a53a'],mint:[206,40,154,54,'#7f9fc2'],binder:[40,106,154,54,'#6a9a3a'],tanner:[206,106,154,54,'#c0392b']};   // quarter tints
+const MKTTXT={wagon:'Wagons: 1 more for each road tile',mint:'Mint: 3 for each banner',binder:'Books: 4 for each finished priory',tanner:'Tannery: at the end 2 for each town by your fields'};
+const MKTPOLY=[[60,34],[340,34],[366,60],[366,140],[340,166],[60,166],[34,140],[34,60]];   // the town with cut corners
+const MKTTOW=[[47,47],[353,47],[353,153],[47,153],[200,34],[200,166],[34,100],[366,100]];
+const mktIn=(x,y)=>{let c=false;for(let i=0,j=MKTPOLY.length-1;i<MKTPOLY.length;j=i++){const [xi,yi]=MKTPOLY[i],[xj,yj]=MKTPOLY[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+// the house spots along the outer wall of a quarter: tested against the town, the streets, the name, the building and the figure row
+function mktHouses(q){const [mx,my]=MKTMID[q],[x0,y0,w,h]=MKTBOX[q],by=my+MKTBOFF[q],ny=MKTNMY[q],out=[];
+  const rows=y0<100?[48]:[152];
+  for(const gy of rows)for(let gx=x0+14;gx<=x0+w-14;gx+=26){
+    if(Math.abs(gx-200)<14||Math.abs(gy-100)<14)continue;
+    if(!mktIn(gx-8,gy-8)||!mktIn(gx+8,gy-8)||!mktIn(gx-8,gy+8)||!mktIn(gx+8,gy+8))continue;
+    const hb=[gx-6,gy-4,gx+6,gy+4];
+    if(capOver(hb,[mx-30,ny-11,mx+30,ny+3])||capOver(hb,[mx-26,by-14,mx+26,by+14])||capOver(hb,[mx+24,by-14,mx+24+104,by+14]))continue;
+    out.push([gx,gy])}
+  return out}
+// the buildings, painted from above, centred on (0,0): a barn with a wheel, a stone house with a coin sign, a house with a book sign, a shed with hides and a vat
+const MKTBLD={
+  wagon:SHD(-23,-6,46,16)+`<rect x="-23" y="-6" width="46" height="16" fill="#b8502f" stroke="${BS}" stroke-width="1.2"/>`+
+    roof(0,-4,48,10,0,['#7a3e26','#5a2a18'])+
+    `<rect x="-5" y="2" width="10" height="8" fill="#5a3a1a"/><path d="M-23 -6 L-5 2 M23 -6 L5 2" stroke="#f3e2b8" stroke-width=".8" opacity=".6"/>`+
+    `<circle cx="-33" cy="-2" r="10" fill="none" stroke="#5a3a1a" stroke-width="3"/><circle cx="-33" cy="-2" r="2" fill="#5a3a1a"/><path d="M-33 -12 V8 M-43 -2 H-23 M-39 -8 L-27 4 M-27 -8 L-39 4" stroke="#7a5a3a" stroke-width="1"/>`,
+  mint:SHD(-20,-8,40,18)+`<rect x="-20" y="-8" width="40" height="18" fill="#e3dccb" stroke="${BS}" stroke-width="1.2"/>`+
+    roof(0,-6,42,11,0,['#7f9fc2','#5b7ea6'])+
+    `<rect x="-4" y="2" width="8" height="8" fill="#6b4a2a"/><rect x="-16" y="-3" width="5" height="4" fill="#9fb3c8"/><rect x="11" y="-3" width="5" height="4" fill="#9fb3c8"/>`+
+    `<path d="M16 -10 V-20" stroke="${BS}" stroke-width="1"/><circle cx="16" cy="-20" r="6" fill="#e8c23a" stroke="#8a6a10" stroke-width="1.2"/><circle cx="16" cy="-20" r="3.2" fill="none" stroke="#b8901a" stroke-width=".9"/>`,
+  binder:SHD(-20,-6,40,16)+`<rect x="-20" y="-6" width="40" height="16" fill="#f0e6cf" stroke="${BS}" stroke-width="1.2"/>`+
+    roof(0,-4,42,10,0,['#a8583a','#7a3e26'])+
+    `<rect x="-4" y="2" width="8" height="8" fill="#6b4a2a"/>`+
+    `<path d="M-30 -12 Q-24 -16 -18 -12 Q-12 -16 -6 -12 V6 Q-12 2 -18 6 Q-24 2 -30 6Z" fill="#fff8e0" stroke="#6a3a1a" stroke-width="1.2"/><path d="M-18 -12 V6" stroke="#6a3a1a" stroke-width=".9"/>`,
+  tanner:SHD(-23,-4,46,12)+`<rect x="-23" y="-4" width="46" height="12" fill="#a88a5a" stroke="${BS}" stroke-width="1.2"/>`+
+    `<path d="M-23 -4 L0 -12 L23 -4Z" fill="#7a5a3a" stroke="${BS}" stroke-width="1"/>`+
+    `<path d="M-20 -14 H20" stroke="#6b4a2a" stroke-width="1.2"/>`+
+    [-15,-4,7].map(x=>`<rect x="${x}" y="-14" width="6" height="7" fill="#d9b98a" stroke="#6b4a2a" stroke-width=".8"/>`).join('')+
+    `<ellipse cx="28" cy="6" rx="8" ry="6" fill="#6b4a2a" stroke="${BS}" stroke-width="1"/><ellipse cx="28" cy="4" rx="6" ry="3" fill="#7a9a4a"/>`
+};
+// the market city: one svg over world x 34..366, y 34..166 (the four quarters, the wall, the streets and the square), the figures as overlays
+function renderMarket(){
+  if(!G||!G.mkt)return;
+  const SV='http://www.w3.org/2000/svg',Q=G.mkt.q||{};
+  document.querySelectorAll('.mkt-svg,.mkt-fig').forEach(e=>e.remove());
+  TXR=0;const poly=polyD(MKTPOLY);
+  let g=`<clipPath id="mktclip"><path d="${poly}"/></clipPath>`;
+  g+=`<path d="${poly}" fill="${TX('town',PAL.town)}"/><path d="${poly}" fill="#f3d9a6" opacity=".42"/>`;
+  for(const q in MKTBOX){const [x,y,w,h,c]=MKTBOX[q];g+=`<rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="${c}" opacity=".16" clip-path="url(#mktclip)"/>`}
+  // one street along the middle, one across, meeting in the small square with the fountain
+  g+=`<path d="M200 34 V166 M34 100 H366" stroke="${PAL.roadEdge}" stroke-width="13.5" fill="none"/><path d="M200 34 V166 M34 100 H366" stroke="${TX('road',PAL.road)}" stroke-width="10" fill="none"/>`;
+  g+=`<circle cx="200" cy="100" r="14" fill="${TX('road',PAL.road)}" stroke="${PAL.roadEdge}" stroke-width="1.5"/><circle cx="200" cy="100" r="6" fill="#8fc3d8" stroke="#5a7a8a" stroke-width="1.5"/><circle cx="200" cy="100" r="2" fill="#dff4ff"/>`;
+  // the wall with its towers
+  g+=`<path d="${poly}" fill="none" stroke="${BS}" stroke-width="11.4" stroke-linejoin="round"/><path d="${poly}" fill="none" stroke="${TX('wall','#8a7f70')}" stroke-width="9" stroke-linejoin="round"/>`;
+  for(const [x,y] of MKTTOW)g+=`<circle cx="${x}" cy="${y}" r="7" fill="#a8a39a" stroke="${BS}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="4.5" fill="#b9502c" stroke="${BS}" stroke-width=".9"/>`;
+  for(const q in MKTMID){const [mx,my]=MKTMID[q],by=my+MKTBOFF[q];
+    mktHouses(q).forEach(([hx,hy],i)=>{g+=roof(hx,hy,11,8,(hx+hy)%2?0:90,ROOFS[i%3])});
+    g+=`<text x="${mx}" y="${MKTNMY[q]}" text-anchor="middle" font-size="11" font-weight="700" fill="${BS}" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">${MKTNM[q]}</text>`;
+    g+=`<g transform="translate(${mx} ${by})">${MKTBLD[q]}</g>`;
+    const L=Q[q]||[];if(L.length>4)g+=`<text x="${mx+26+4*26+4}" y="${by+4}" text-anchor="start" font-size="11" font-weight="700" fill="${BS}" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">+${L.length-4}</text>`}
+  const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','34 34 332 132');s.setAttribute('class','mkt-svg');
+  s.style.cssText='position:absolute;left:34px;top:34px;width:332px;height:132px;pointer-events:none;z-index:2';
+  s.innerHTML=g;$('#world').appendChild(s);
+  // the figures of each quarter: the first four, in a row to the right of the building
+  for(const q in MKTMID){const [mx,my]=MKTMID[q],by=my+MKTBOFF[q],L=Q[q]||[];
+    L.slice(0,4).forEach((f,i)=>{const el=document.createElement('div');el.className='cap-fig mkt-fig';el.style.cssText='width:26px;height:26px;pointer-events:none';el.innerHTML=pcHtml(FIGICON[f.k]||'meeple',f.p);addOv(el,mx+26+i*26,by-13)})}
+  placeOverlay()}
+// the camera for step 'mkt': the tiles of the road that may be scored or sent from
+function mktStepCam(){
+  if(!G||!G.cur||!G.cur.mq||!G.cur.mq.length)return;
+  const F=G.fd[find(G.cur.mq[0].r)];if(!F)return;
+  const cells=F.tiles?F.tiles.map(unkey):[[F.x,F.y]];tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),400)}
+// step 'mkt': the panel of the seat asked. The first button scores the road (its tiles as points), then one button per quarter that a follower may go to;
+// small kind buttons above choose the figure when several kinds can go
+function marketPanel(){
+  let p=$('#mktp');
+  if(!G||!G.cur||!G.mkt||G.step!=='mkt'||G.over||UI.show||!myTurn('mkt')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='mktp';p.setAttribute('role','group');p.setAttribute('aria-label','The market city');document.body.appendChild(p)}
+  const s=sideToAct(),all=validMoves(s),ms=all.filter(m=>m.act==='mkt'),sc=all.find(m=>m.act==='mktno');
+  const F=G.cur.mq&&G.cur.mq[0]?G.fd[find(G.cur.mq[0].r)]:null,N=F&&F.tiles?F.tiles.length:0;
+  const kinds=[...new Set(ms.map(m=>m.k))];
+  if(!UI.mktK||!kinds.includes(UI.mktK))UI.mktK=kinds[0];
+  const kb=kinds.length>1?`<div class="bzbtns">${kinds.map(k=>`<button type="button" class="rbb" data-kk="${k}" aria-pressed="${k===UI.mktK}">${fi(FIGICON[k]||'meeple',s)}<span>${FIGN[k]||k}</span></button>`).join('')}</div>`:'';
+  const qs=[...new Set(ms.map(m=>m.q))];
+  const btns=qs.map(q=>{const k=ms.some(m=>m.q===q&&m.k===UI.mktK)?UI.mktK:ms.find(m=>m.q===q).k;
+    return `<button type="button" class="rbb" data-q="${q}" data-k="${k}">${fi(FIGICON[k]||'meeple',s)}<span>${MKTTXT[q]||MKTNM[q]}</span></button>`}).join('');
+  const scb=sc?`<div class="bzbtns"><button type="button" class="bzb" data-sc="1">Score ${N} points</button></div>`:'';
+  const title=G.pl.filter(q=>q.human).length>1?esc(shortName(s)):'The market city';
+  p.innerHTML=`<h3 class="bzh">${title}</h3><p class="bzl">Score the road, or send a follower to a trade?</p>${scb}${kb}<div class="bzbtns">${btns}</div>`;
+  p.querySelectorAll('[data-kk]').forEach(b=>b.onclick=()=>{UI.mktK=b.dataset.kk;marketPanel()});
+  p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const m=ms.find(x=>x.q===b.dataset.q&&x.k===b.dataset.k)||ms.find(x=>x.q===b.dataset.q);if(m)performMove(m,s)});
+  const scBtn=p.querySelector('[data-sc]');if(scBtn)scBtn.onclick=()=>performMove({act:'mktno'},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
