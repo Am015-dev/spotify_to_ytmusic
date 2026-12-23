@@ -136,18 +136,18 @@ function renderCircus(){
   let tent=ov.querySelector('.npc.tent');
   if(at!=null){
     const [x,y]=unkey(at);
-    if(!tent){tent=document.createElement('div');tent.className='npc tent';tent.setAttribute('role','img');tent.setAttribute('aria-label','The circus tent');tent.style.width='40px';tent.style.height='40px';tent.innerHTML=xpSvg('tent')}
-    xpPlace(tent,x*100+50,y*100+50,{dx:-20,dy:-20});
+    if(!tent){tent=document.createElement('div');tent.className='npc tent';tent.setAttribute('role','img');tent.setAttribute('aria-label','The circus tent');tent.innerHTML=xpSvg('tent')}
+    xpPlace(tent,x*100+50,y*100+50,{});
   }else if(tent)tent.remove();
   const acr=G.acr||{},have={};
   for(const e of ov.querySelectorAll('.npc.acro'))have[e._id]=e;
   for(const k in acr){
     const [x,y]=unkey(k);
     (acr[k]||[]).slice(0,3).forEach((seat,i)=>{
-      const id=k+'|'+i+'|'+seat,[sx,sy]=i===0?[44,50]:i===1?[58,50]:[51,36];
+      const id=k+'|'+i+'|'+seat,[sx,sy]=i===0?[38,50]:i===1?[62,50]:[50,31];
       let el=have[id];
-      if(!el){el=document.createElement('div');el.className='npc acro';el.setAttribute('role','img');el.setAttribute('aria-label','Acrobat');el.style.setProperty('--c',PCOL[seat]);el.style.width='24px';el.style.height='24px';el.innerHTML=pcHtml('meeple',seat);el._id=id}
-      xpPlace(el,x*100+sx,y*100+sy,{dx:-12,dy:-12});delete have[id];
+      if(!el){el=document.createElement('div');el.className='npc acro';el.setAttribute('role','img');el.setAttribute('aria-label','Acrobat');el.style.setProperty('--c',PCOL[seat]);el.innerHTML=pcHtml('meeple',seat);el._id=id}
+      xpPlace(el,x*100+sx,y*100+sy,{});delete have[id];
     });
   }
   for(const id in have)have[id].remove();
@@ -584,7 +584,7 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'ci',pic:'circus',n:'Circus and acrobats',t:'20 tiles. Followers near the tent score. Stack acrobats.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
