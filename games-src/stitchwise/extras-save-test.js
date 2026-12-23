@@ -36,6 +36,10 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } };
   // a save from before the boxes, and a broken memory of the switches
   await pg.evaluate(s => { localStorage.sw_save = s; localStorage.sw_extras = '{"five":"x","solo":1,"lvl":99,"deck":"?"}'; }, plain); await open();
   ok(await pg.evaluate(() => !XT.on.five && !XT.on.solo && XT.on.lvl === 1 && XT.on.deck === 'plain'), 'a broken memory means off'); await tap('[data-a=resume]'); ok(await pg.evaluate(() => !!G && !('five' in G) && !swCheck(G)), 'an old save loads');
+  // the rival's caption never lies over the track: upright, turned sideways while it waits, and turned back
+  await pg.evaluate(() => localStorage.setItem('gns-prefs', JSON.stringify({ anim: 'fast', ai: 'fast' }))); await open();
+  await pg.evaluate(() => { newGame('vs', { lvl: 'easy', seed: 11, first: 1 }); }); await pg.waitForSelector('#rvrest', { timeout: 8000 });
+  for (const [w, h] of [[402, 724], [844, 390], [402, 724], [724, 402]]) { await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(500); const r = await pg.evaluate(() => { const a = document.querySelector('#rvrest').getBoundingClientRect(), b = document.querySelector('#track').getBoundingClientRect(); return { over: a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top, out: a.left < 0 || a.right > innerWidth || a.bottom > innerHeight }; }); ok(!r.over && !r.out, 'the caption at ' + w + 'x' + h + ' ' + JSON.stringify(r)); }
   ok(!errs.length, 'page errors ' + errs.slice(0, 2));
   console.log((fails ? 'FAIL' : 'PASS') + ' extras-save (' + n + ' checks)'); await b.close(); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('FAIL extras-save stopped:', e.message.slice(0, 300)); process.exit(1); });
