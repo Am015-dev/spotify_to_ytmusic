@@ -31,8 +31,8 @@ function renderHand(){const el=$('#handw');if(!el)return;const s=vs();
 // bid resolution: the Great Road lies where the hand was; tap a glowing Kingdom Card to take it (a steal asks first)
 const roadX=()=>{const x=innerHeight<820?0:40;document.documentElement.style.setProperty('--roadx',x+'px');return x}; // extra height the kingdom-card row gets on a portrait phone, so the paintings and names can be read
 // a Kingdom Card on the Great Road: its picture, its Council and its name
-const kcTile=n=>{const k=TB.kingdomInfo(n);return '<span class="kt" style="background-image:url('+((typeof PA!=='undefined'&&PA['kc'+String(n).padStart(2,'0')])||'')+')"><i class="ks s-'+k.suit+'">'+SUIT_N[k.suit]+'</i></span><span class="kn">'+esc(k.name)+'</span><span class="ke">'+esc(kcShort(n))+'</span>'};
-const kcShort=n=>(TBSTORY.kc||{})[n]||'',kcImg=n=>(typeof PA!=='undefined'&&PA['kc'+String(n).padStart(2,'0')])||'';
+const kcTile=n=>{const k=TB.kingdomInfo(n);return '<span class="kt" style="background-image:url('+kcImg(n)+')"><i class="ks s-'+k.suit+'">'+SUIT_N[k.suit]+'</i></span><span class="kn">'+esc(k.name)+'</span><span class="ke">'+esc(kcShort(n))+'</span>'};
+const kcShort=n=>n>51?XKC[n]:(TBSTORY.kc||{})[n]||'',kcImg=n=>n>51?xkcImg(n):(typeof PA!=='undefined'&&PA['kc'+String(n).padStart(2,'0')])||'';
 // moves I can make right now with a Kingdom Card I hold (they act from the card on the table)
 const kcMoves=n=>{const s=viewSeatForQ();return s==null||UI.card||!G.q||G.q.t!=='menu'?[]:visibleActs(legal(s)).filter(m=>m.t==='act'&&new RegExp('^kc'+n+'(\\D|$)').test(m.a))};
 // a seat's place on the table: the cards it took lie open there. big = picture tiles (laptop, two players), else a small picture beside the words

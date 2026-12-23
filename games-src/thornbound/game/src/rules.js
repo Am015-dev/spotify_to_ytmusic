@@ -196,6 +196,11 @@ const PAGES=[
   ['step','<b>Top.</b> Pay 1 Influence. Take three. Then discard two of your charms.'],
   ['step','<b>Move it.</b> Put the Light on a place in another region.'],
   ['line','<b>Charms</b> go on your own hidden cards in Spring, at most two on a card. They work when the card is turned up, and leave with it.']],size:[56,64]},
+ {id:'strange',title:'Strange Kingdom Cards',blocks:[
+  ['row',road(57),'A new deck','30 cards: 5, 10 or 15 strange ones, the rest from the 51 you know. All shuffled.'],
+  ['row',road(52),'Stronger, wilder','They change rules: more road cards, burned bids, blank regions. Read a card before you bid for it.'],
+  ['line','More strange cards make a wilder game. Start with 5.'],
+  ['line','A card you take from a rival with them becomes your <b>Ally</b>: it is yours for the rest of the game.']],size:[60,86]},
  {id:'beasts',title:'Great Creatures',blocks:[
   ['row',X('nobility'),'A second Herald','Place it after your Herald, on another place. It earns and loses like a Herald.'],
   ['row',X('uprising'),'Its card','Lose a Clash where it stands, and its card comes to your hand. Strength 13.'],
