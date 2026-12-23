@@ -229,8 +229,8 @@ Things and rules: how many are in with the published number and function. A box 
 | via-tessera | Partners | 11 of 12 | 17 of 17 | 0 | 0 | 0 | 1 | incomplete |
 | via-tessera | Fish market | 5 of 5 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Lone rival | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
-| via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
-| via-tessera | Ships only | 0 of 4 | 0 of 5 | 0 | 0 | 9 | 0 | not started |
+| via-tessera | City and volcano | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
+| via-tessera | Ships only | 4 of 4 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | The base game | 20 of 22 | 126 of 126 | 0 | 2 | 0 | 0 | incomplete |
 | vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
