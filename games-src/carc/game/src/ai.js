@@ -217,6 +217,25 @@ function backBest(s,lv){if(lv==='easy'||!G.ex.fe||tilesLeft()<=0)return null;con
   if(!best)return null;let v=p.sup.f===0?1.2:p.sup.f===1?.6:0;
   if(bw<1.5&&tilesLeft()>4*G.np)v+=1.5-bw;
   return v>0?{m:best,v}:null}
+// figure acts the code below knows (by name, or handled elsewhere: esc by escMove, bridge by the place step); any other act is judged by simBest
+const KNOWN_ACTS=['fig','skip','abb','barn','bridge','esc','back','lady','gate','spr','acro','pyr','tower','top'];
+// the worth of the position G for seat s: each seat's score, plus for every open feature with a figure of p whose shares include p its worth (normal level) times the chance (1 for priories and fields), plus 0.5 per follower in supply (at most 4); s minus the best rival
+function posVal(s){const V={};for(const q of G.pl)V[q.i]=q.score;
+  for(const r of Object.keys(G.fd)){const F=G.fd[r];if(!F||F.done)continue;const fs=figsIn(+r);if(!fs.length)continue;const sh=shares(fs);const d=descRoot(+r,'normal');const w=worth(d,'normal')*(d.p!=null?d.p:1);for(const k in sh)V[k]+=w}
+  for(const q of G.pl)V[q.i]+=.5*Math.min(4,q.sup.f);
+  let rival=-Infinity;for(const q of G.pl)if(q.i!==s)rival=Math.max(rival,V[q.i]);return V[s]-rival}
+// one ply on copies of G: each move (at most 40, every n-th when there are more) is played for seat s on a copy whose hidden order (stack, cir bag, die) is fixed by a constant; value = posVal(s) of the copy. G, UI.sim, FITC, AIPLAN, UI.fx and UI.mv are restored afterwards; a move that throws or is refused is left out
+function simBest(s,moves){const snap=JSON.stringify(G),orig=G,simSave=UI.sim,fxSave=UI.fx,mvSave=UI.mv,planSave=AIPLAN,fitSave=FITC;
+  const step=Math.max(1,Math.ceil(moves.length/40));const cand=moves.filter((_,i)=>i%step===0);const all=[];
+  UI.sim=1;
+  try{for(const m of cand){let v;
+      try{G=JSON.parse(snap);const canon=a=>a.slice().sort((x,y)=>x<y?-1:x>y?1:0);   // the hidden tiles in a fixed order first, so the bag's current order does not matter
+        G.rng=0x2545F491;G.stack=shuffle(canon(G.stack));if(G.rstack)G.rstack=shuffle(canon(G.rstack));if(G.cir&&G.cir.bag)G.cir.bag=shuffle(canon(G.cir.bag));G.rng=0x6A09E667;FITC={key:'',m:{}};UI.fx=[];
+        const r=performMove(m,s);if(!r||!r.success)continue;v=posVal(s)}
+      catch(e){continue}
+      all.push({m,v})}}
+  finally{G=orig;UI.sim=simSave;UI.fx=fxSave;UI.mv=mvSave;AIPLAN=planSave;FITC=fitSave}
+  if(!all.length)return null;let best=all[0];for(const a of all)if(a.v>best.v)best=a;return {m:best.m,v:best.v,all}}
 // the best lady / gate / sprite / tower move for seat s (null when there is none)
 function extraFig(s,lv){const cache={};let best=null;
   for(const m of figMoves(s)){let v;
@@ -238,6 +257,7 @@ function extraFig(s,lv){const cache={};let best=null;
       for(const f of G.figs){if(f.p!==s||!isFol(f.k))continue;const [fx_,fy_]=unkey(G.sk[f.s]);if(Math.max(Math.abs(fx_-tx),Math.abs(fy_-ty))<=W.h+2)sum+=figWorth(f,lv)}
       v=.5*sum-2.5}
     else if(m.act==='fig'&&m.k==='shp'){const T=G.tiles[G.cur.k],r=find(T.s0+m.l);if(figsIn(r).some(f=>f.k==='shp'))continue;v=figValue('shp',{ty:'F',roots:[r],virt:null},[],s,lv)}   // hills box: a shepherd on a field (see shepVal)
+    else if(!KNOWN_ACTS.includes(m.act)){const sb=simBest(s,[m,{act:'skip'}]);const a=sb&&sb.all.find(q=>q.m===m),b=sb&&sb.all.find(q=>q.m.act==='skip');if(!a||!b)continue;v=a.v-b.v}   // a new act: its value minus the value of skip
     else if(m.act==='barn'){// granary at a corner: 4 per finished town of its field (expected ones count), farmers decide who gets the points
       const q=barnCorners(G.cur.k).find(z=>z.x===m.x&&z.y===m.y);if(!q)continue;const r=find(q.parts.find(z=>z.k===G.cur.k).seg[0]);const F=G.fd[r],d=descRoot(r,lv);
       const n=fieldCities(F).size,mm=d.cities.reduce((a,b)=>a+b,0),sh=majority(figsIn(r).filter(f=>isFol(f.k)));
@@ -254,7 +274,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
     if(G.ex.sg||G.ex.sk){const es=escMove(s,lvOf(s));if(es)return es}   // the escape comes before the figure; the step stays 'fig'
-    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
+    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe||figMoves(s).some(m=>!KNOWN_ACTS.includes(m.act))){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
       // easy: an acrobat or pyramid only when no other figure is chosen, one time in three
       const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
       if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
@@ -263,7 +283,10 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);
   if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return {act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
-  return null}
+  // a step with no rule of its own: one legal move is that one; easy picks by rnd; otherwise the best one-ply value
+  const moves=validMoves(s);if(!moves.length)return null;if(moves.length===1)return moves[0];
+  if(lvOf(s)==='easy')return moves[rnd(moves.length)];
+  const b=simBest(s,moves);return b?b.m:null}
 // is it time to call the abbot home? When little more can come and there is still time to use him again
 function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r=abbotOut(s),F=G.fd[r],n=nbrCount(F.x,F.y),left=tilesLeft();if(left<G.np*5||lvOf(s)==='easy')return null;
   let hard=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(!G.tiles[key(F.x+dx,F.y+dy)]&&fitCount(F.x+dx,F.y+dy)<=2)hard++;return n>=7&&hard||n>=8?{act:'abb'}:null}
