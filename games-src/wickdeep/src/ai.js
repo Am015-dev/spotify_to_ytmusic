@@ -220,5 +220,12 @@
     }
     return mv[0];
   }
-  g.WDAI = { choose: choose, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, goalHexes: goalHexes };
+  // the Hint button: a sound plan anybody could say at the table (the two earliest cards, the nearest foe), not the best move (that is plan.js, the test parties' player)
+  function plan(G) {
+    var m = choose(G), A = G.ask; if (!m) return m;
+    if (m.t === 'sel') { var I = function (x) { return x.cards.map(function (c) { return D.CARD[c].i; }).sort(function (a, b) { return a - b; }); }; return E.validMoves(G).filter(function (x) { return x.t === 'sel' && x.id === m.id; }).sort(function (a, b) { var p = I(a), q = I(b); return p[0] - q[0] || p[1] - q[1]; })[0]; }
+    if (m.t === 'tgt' && A.h === 'target') { var f = E.fig(G, A.id); return { t: 'tgt', id: A.ids.slice().sort(function (a, b) { return E.dist(f.pos, E.fig(G, a).pos) - E.dist(f.pos, E.fig(G, b).pos); })[0] }; }
+    return m;
+  }
+  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, goalHexes: goalHexes };
 })(typeof window !== 'undefined' ? window : globalThis);

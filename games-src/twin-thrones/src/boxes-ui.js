@@ -149,31 +149,31 @@ var TT_BOXUI = (function () {
   var bonus = function (v) { return [BY[v].stem, BY[v].nm, BY[v].text]; }, plotA = function (v) { return v === 'stop' ? [null, 'No, not now', ''] : [BY[v].stem, BY[v].nm, BY[v].text]; };
   var hall = function (v) { var k = v.split(':'), t = k[1] && k[1].split('>'); return [null, v === 'stop' ? 'Done' : k[0] === 'mv' ? 'Move ' + NUM[+t[0]] + ' \u2192 ' + NUM[+t[1]] : (k[0] === 'put' ? 'Place in ' : k[0] === 'out' ? 'Remove from ' : 'To hall ') + NUM[+k[1]], '']; };
   var ASK = {
-    speak: { t: 'Your speaker acts', s: function (q) { return UI.plural(q.n, 'action') + ' left. Tap a glowing hall.'; }, y: hall, grid: 1, quick: 1 },
-    hallput: { t: 'Place a piece', s: 'Tap any hall, or stop.', y: hall, grid: 1, quick: 1 }, hallout: { t: 'Remove a rival piece', s: 'From which hall?', y: hall, grid: 1, quick: 1 }, hallmove: { t: 'Move a piece', s: 'One hall to the side, if you like.', y: hall, grid: 1, quick: 1 },
-    plotter: { t: 'Your plotter acts', s: 'One of the two.', y: function (v) { return v === 'hall' ? ['icon-vp', 'Place a piece', 'In any hall'] : ['plotback', 'Draw plots', 'See two, keep one']; }, quick: 1 },
-    plotkeep: { t: 'Keep one plot', s: 'The other goes back.', y: function (v, q) { v = v.split('@'); return [BY[v[0]].stem, BY[v[0]].nm, BY[v[0]].text + '. The other: ' + (v[1] === 'top' ? 'on top' : 'to the bottom')]; } },
-    plotnow: { t: 'Use a plot now?', s: 'It needs no card under it.', y: plotA },
-    burnblue: { t: 'Throw away a blue card', s: 'From the rival\'s city.', y: card }, burnyellow: { t: 'Throw away a yellow card', s: 'From the rival\'s city.', y: card },
-    lock: { t: 'Lock away a bonus', s: 'Nobody can use it any more.', y: bonus },
-    back: { t: 'Build from the far row', s: 'Free, even if it is covered.', y: function (v, q, G) { return card(G.pyr[v].id); } }, raid: { t: 'Build from the box', s: 'Free. These cards were left out.', y: card },
-    lots: { t: 'Three cards were left out', s: 'Build one free.', y: card }, lotsout: { t: 'Throw one away', s: 'The rival builds the other one.', y: card }, echo: { t: 'Which plot again?', s: 'It works for you now.', y: plotA },
-    uproar: { t: 'Throw away a free card', s: 'Tap a card that nothing covers.', board: 1 }, uproar2: { t: 'Throw away one more?', s: 'Or stop here.', y: function (v, q, G) { return v === 'stop' ? [null, 'Stop here', ''] : card(G.pyr[v].id); } },
-    swap: { t: 'Take a card', s: 'You give one of the same colour.', y: card }, swapgive: { t: 'Give a card', s: 'It moves to the rival.', y: card },
-    edict: { t: 'Move an edict', s: 'Which one?', y: function (v, q, G) { var h = 0, up = 1; G.halls.forEach(function (H, i) { H.ed.forEach(function (e) { if (e.id === v) { h = i; up = e.up; } }); }); return [null, 'Hall ' + NUM[h], up ? BY[v].text : 'Hidden edict']; } }, edictto: { t: 'To which hall?', s: 'It lies under the edict there.', y: hall, grid: 1, quick: 1 },
-    wreck: { t: 'Wreck a wonder', s: 'It leaves the game.', y: wonder },
-    place: { t: 'Choose a god', s: 'Pick one, then a place for it.' },
-    copy: { t: 'Copy a symbol', s: 'Which rival symbol counts for you too?', y: card },
-    take: { t: 'Take a card', s: 'It moves to your city.', y: card },
+    speak: { t: 'Your speaker acts', s: function (q) { return UI.plural(q.n, 'action') + ' left. Place a piece.'; }, y: hall, grid: 1, quick: 1 },
+    hallput: { t: 'Place a piece', s: 'Pick a hall number for your piece.', y: hall, grid: 1, quick: 1 }, hallout: { t: 'Remove a rival piece', s: 'Pick a hall: remove one rival piece.', y: hall, grid: 1, quick: 1 }, hallmove: { t: 'Move a piece', s: 'Move a piece one hall, or stop.', y: hall, grid: 1, quick: 1 },
+    plotter: { t: 'Your plotter acts', s: 'Place a piece, or draw two plots.', y: function (v) { return v === 'hall' ? ['icon-vp', 'Place a piece', 'In any hall'] : ['plotback', 'Draw plots', 'See two, keep one']; }, quick: 1 },
+    plotkeep: { t: 'Keep one plot', s: 'Keep one plot. The other goes back.', y: bonus },
+    plotnow: { t: 'Use a plot now?', s: 'Use a plot now, or keep it.', y: plotA },
+    burnblue: { t: 'Throw away a blue card', s: 'Pick a rival blue card to throw away.', y: card }, burnyellow: { t: 'Throw away a yellow card', s: 'Pick a rival yellow card to throw away.', y: card },
+    lock: { t: 'Lock away a bonus', s: 'Pick a bonus to lock away.', y: bonus },
+    back: { t: 'Build from the far row', s: 'Pick a card to build free.', y: function (v, q, G) { return card(G.pyr[v].id); } }, raid: { t: 'Build from the box', s: 'Pick a left out card. Build it free.', y: card },
+    lots: { t: 'Three cards were left out', s: 'Build one free.', y: card }, lotsout: { t: 'Throw one away', s: 'Throw one away. The rival builds the other.', y: card }, echo: { t: 'Which plot again?', s: 'Pick a used plot to use again.', y: plotA },
+    uproar: { t: 'Throw away a free card', s: 'Tap a card that nothing covers.', board: 1 }, uproar2: { t: 'Throw away one more?', s: 'Pick one more card, or stop here.', y: function (v, q, G) { return v === 'stop' ? [null, 'Stop here', ''] : card(G.pyr[v].id); } },
+    swap: { t: 'Take a card', s: 'Take a card. Then give the same colour.', y: card }, swapgive: { t: 'Give a card', s: 'Give the rival one of these cards.', y: card },
+    edict: { t: 'Move an edict', s: 'Pick an edict to move.', y: function (v, q, G) { var h = 0, up = 1; G.halls.forEach(function (H, i) { H.ed.forEach(function (e) { if (e.id === v) { h = i; up = e.up; } }); }); return [null, 'Hall ' + NUM[h], up ? BY[v].text : 'Hidden edict']; } }, edictto: { t: 'To which hall?', s: 'Pick a hall for the edict.', y: hall, grid: 1, quick: 1 },
+    wreck: { t: 'Wreck a wonder', s: 'Pick a rival wonder to wreck.', y: wonder },
+    place: { t: 'Choose a god', s: 'Pick a god, then a place for it.' },
+    copy: { t: 'Copy a symbol', s: 'Pick a rival symbol to copy.', y: card },
+    take: { t: 'Take a card', s: 'Take a card into your city.', y: card },
     sweep: { t: 'Throw away any card', s: 'Tap any card of the pyramid.', board: 1 },
-    unmake: { t: 'Undo a wonder', s: 'The card under it is thrown away.', y: wonder },
-    mend: { t: 'Raise a wonder free', s: 'Which one?', y: wonder }, mendcard: { t: 'Under which card?', s: 'It does nothing else.', y: card },
-    claim: { t: 'Take a rival wonder', s: 'You can raise it later.', y: wonder },
-    guard: { t: 'Place the barrier', s: 'The pawn stops in front of it, once.', y: function (v) { return [null, steps(v), '']; }, grid: 1 },
-    lootout: { t: 'Remove a war marker', s: 'It leaves the game unused.', y: marker }, lootuse: { t: 'Use a war marker', s: 'The rival loses these coins now.', y: marker },
-    door: { t: 'Call one of these free', s: 'The others go back, face down.', y: god }, house: { t: 'Call one of these free', s: 'The others go back, face down.', y: god },
-    family: { t: 'Look at one family', s: 'You see all its gods, then call one free.', y: function (v) { return ['mark-' + v, TT.FAM[v].nm, '']; } },
-    order: { t: 'Which god goes on top?', s: 'Nobody else sees them.', y: god }
+    unmake: { t: 'Undo a wonder', s: 'Pick a wonder to undo.', y: wonder },
+    mend: { t: 'Raise a wonder free', s: 'Pick a wonder to raise free.', y: wonder }, mendcard: { t: 'Under which card?', s: 'Pick a card to put under it.', y: card },
+    claim: { t: 'Take a rival wonder', s: 'Take a wonder. You can raise it later.', y: wonder },
+    guard: { t: 'Place the barrier', s: 'Place the barrier. It stops the pawn once.', y: function (v) { return [null, steps(v), '']; }, grid: 1 },
+    lootout: { t: 'Remove a war marker', s: 'Remove a war marker from the game.', y: marker }, lootuse: { t: 'Use a war marker', s: 'Pick a marker to use now.', y: marker },
+    door: { t: 'Call one of these free', s: 'Call one god free. The others go back.', y: god }, house: { t: 'Call one of these free', s: 'Call one god free. The others go back.', y: god },
+    family: { t: 'Look at one family', s: 'Pick a family. Then call one god free.', y: function (v) { return ['mark-' + v, TT.FAM[v].nm, '']; } },
+    order: { t: 'Which god goes on top?', s: 'Put one god on top.', y: god }
   };
   function board(G) { var q = G && G.pend[0]; return !!(q && q.type === 'ask' && ASK[q.k].board); }
   // on the table: may this card be the answer
@@ -184,6 +184,9 @@ var TT_BOXUI = (function () {
     if (q.k === 'place') {
       var gods = V.map(function (v) { return v.split('@')[0]; }).filter(function (x, i, L) { return L.indexOf(x) === i; }), at = V.filter(function (v) { return v.split('@')[0] === gods[0]; }).map(function (v) { return +v.split('@')[1]; }); if (gods.indexOf(U.askPick) < 0) U.askPick = hv ? hv.split('@')[0] : gods[0];
       h = '<div class="picker">' + gods.map(function (id) { var y = god(id); return '<button class="tk' + (U.askPick === id ? ' arm' : '') + '" data-askpick="' + id + '">' + slot(y[0]) + '<b>' + esc(y[1]) + '</b><small class="ds">' + esc(y[2]) + '</small></button>'; }).join('') + '</div><p class="askp">Your price in Age II:</p><div class="ats">' + at.map(function (i) { return '<button class="btn' + (hv === U.askPick + '@' + i ? ' hint' : ' alt') + '" data-ans="' + i + '" data-at="1" aria-label="Place at price ' + TT.PLACES[i][p] + '">' + coin(TT.PLACES[i][p]) + '<small>rival ' + TT.PLACES[i][1 - p] + '</small></button>'; }).join('') + '</div>';
+    } else if (q.k === 'plotkeep') {
+      if (q.two.indexOf(U.askPick) < 0) U.askPick = hv ? hv.split('@')[0] : q.two[0];
+      h = '<div class="picker">' + q.two.map(function (id) { var y = bonus(id); return '<button class="tk' + (U.askPick === id ? ' arm' : '') + '" data-askpick="' + id + '">' + slot(y[0]) + '<b>' + esc(y[1]) + '</b><small class="ds">' + esc(y[2]) + '</small></button>'; }).join('') + '</div><p class="askp">Keep it. The other goes:</p><div class="ats">' + [['top', 'On top'], ['bottom', 'To the bottom']].map(function (w) { return '<button class="btn' + (hv === U.askPick + '@' + w[0] ? ' hint' : ' alt') + '" data-ans="' + w[0] + '" data-at="1">' + w[1] + '</button>'; }).join('') + '</div>';
     } else h = '<div class="' + (a.grid ? 'askg' : 'picker') + '">' + V.map(function (v, i) { var y = a.y(v, q, G), on = U.askArm === i; return '<button class="' + (a.grid ? 'btn alt' : 'tk') + (on ? ' arm' : '') + (hv === v ? ' hint' : '') + '" data-ans="' + i + '">' + (y[0] ? slot(y[0]) : '') + '<b>' + esc(y[1]) + '</b>' + (y[2] ? '<small class="ds">' + esc(y[2]) + '</small>' : '') + (on ? '<small class="go">Tap again to choose it</small>' : '') + '</button>'; }).join('') + '</div>';
     acts.innerHTML = h; UI.fillArt(acts); row();
   }
@@ -204,7 +207,7 @@ var TT_BOXUI = (function () {
     if (q('#instr') && !q('button') && !U.narr && tipPage()) { GXR.open(tipPage()); return true; }
     if ((b = q('[data-callgod]'))) { $('peek').hidden = true; if (mayCall()) { var use = b.dataset.use ? b.dataset.use.split(',').map(Number) : null; UI.step(use ? { t: 'god', g: +b.dataset.callgod, use: use } : { t: 'god', g: +b.dataset.callgod }); } return true; }
     if ((b = q('[data-askpick]'))) { U.askPick = b.dataset.askpick; UI.snd('tick'); UI.dock(); return true; }
-    if ((b = q('[data-ans]'))) { if (UI.canAct()) answer(+b.dataset.ans, b.dataset.at); return true; }
+    if ((b = q('[data-ans]'))) { if (UI.canAct()) answer(b.dataset.at ? b.dataset.ans : +b.dataset.ans, b.dataset.at); return true; }
     if ((b = q('[data-hall]'))) { if (b.dataset.go && UI.canAct()) { U.askArm = null; UI.step({ t: 'ans', v: b.dataset.go }); } else hallWindow(+b.dataset.hall); return true; }
     if ((b = q('[data-doplot]'))) { $('peek').hidden = true; if (mayAct()) UI.step({ t: 'plot', id: b.dataset.doplot }); return true; }
     if ((b = q('[data-plot]'))) { plotWindow(b.dataset.plot); return true; }
@@ -271,12 +274,12 @@ var TT_BOXUI = (function () {
   // ---- a new thing is explained once on this device: at most 12 words on the line, for the turn in which it first matters. A tap on the line opens its page
   var TIPS = [
     ['x5', 'x5turn', function (G) { return G.lead; }, 'The leader builds free, by his cards. Take a card.'],
-    ['marks', 'x3', function (G) { return G.x.x3 && G.age === 1 && G.pyr.some(function (c) { return c.tk; }); }, 'Free a marked card: take its mark, place a god.'],
+    ['marks', 'x3', function (G) { return G.x.x3 && G.age === 1 && G.pyr.some(function (c) { return c.tk; }); }, 'Take a glowing card. Marks bring you gods.'],
     ['ready', 'x6plots', function (G, P) { return P.plots && P.plots.some(function (q) { return q.card && !q.done; }); }, 'Your plot is ready: tap it in your city to use it.'],
     ['plot', 'x6plots', function (G, P) { return P.plots && P.plots.some(function (q) { return !q.card && !q.done; }); }, 'You have a secret plot. Lay any free card under it.'],
-    ['halls', 'x6cards', function (G) { return G.halls && E.validMoves(G).some(function (m) { return m.i != null && BY[G.pyr[m.i].id].col === 'senate'; }); }, 'Speakers put pieces in halls: most pieces hold one.'],
+    ['halls', 'x6cards', function (G) { return G.halls && E.validMoves(G).some(function (m) { return m.i != null && BY[G.pyr[m.i].id].col === 'senate'; }); }, 'Take a card. Speakers put pieces in halls.'],
     ['call', 'x3call', function (G) { return G.x.x3 && G.gods.up && E.validMoves(G).some(function (m) { return m.t === 'god'; }); }, 'Take a card, or call a god: tap one for its price.'],
-    ['shrine', 'x3shrine', function (G) { return G.x.x3 && G.age === 3; }, 'Great shrines, no guilds: one gives 5, three 21.']
+    ['shrine', 'x3shrine', function (G) { return G.x.x3 && G.age === 3; }, 'Take a card. One shrine gives 5, three 21.']
   ], shown = { G: null, n: -1, tip: null };
   function moment(G) { return G.age * 100 + G.pyr.filter(function (c) { return c.taken; }).length; }
   function tip(p) {

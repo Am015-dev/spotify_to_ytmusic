@@ -299,7 +299,7 @@ function aiFairMove(s){const lv=lvOf(s);
     const sg=lv==='easy'?.55:lv==='hard'?.22:.35,[z1,z2]=fairGauss(),c={act:'throw',x:base.x+sg*z1,y:base.y+sg*z2};
     return throwIn(c)?c:base}
   if(G.step==='swapw'){const T=G.fair.tgt,r=find(T.s);
-    if(G.fd[r].tiles.length>1){const sup=validMoves(s).find(m=>m.from==='sup');if(sup)return sup}
+    if(!G.fd[r].tiles||G.fd[r].tiles.length>1){const sup=validMoves(s).find(m=>m.from==='sup');if(sup)return sup}
     return {act:'swapw',no:1}}
   if(G.step==='toss')return {act:'toss',d:50+2*rnd(23)};
   if(G.step==='grab'){const mean=lv==='easy'?55:lv==='hard'?78:68,[z]=fairGauss();return {act:'grab',h:Math.min(100,Math.max(0,Math.round(mean+15*z)))}}

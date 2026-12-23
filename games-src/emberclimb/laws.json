@@ -1,13 +1,13 @@
 {
  "slug": "emberclimb",
- "commit": "fc090533",
+ "commit": "653ba184",
  "eye": {
   "laptop": {
-   "touches": 32,
-   "median": 514,
-   "far": 2,
-   "worst": 1155,
-   "jumps": 48,
+   "touches": 35,
+   "median": 319,
+   "far": 0,
+   "worst": 669,
+   "jumps": 51,
    "scrolled": 0
   },
   "phone": {
@@ -15,18 +15,18 @@
    "median": 200,
    "far": 0,
    "worst": 340,
-   "jumps": 51,
+   "jumps": 52,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 70,
+  "waits": 73,
   "silent": 0,
-  "right": 10,
-  "who": "a fresh agent without the code or the game; the right touch (or: nothing, not my move) named in all ten, unsure in one (phone, first fight: a hint lay over energy and End turn; repaired after this)"
+  "right": 9,
+  "who": "a small model that saw only the ten pictures; on the tower map it took the coach tip for a cover over the ringed room (the ring is in plain sight); unsure only about tactics in two others"
  },
- "emptyTouch": 10,
+ "emptyTouch": 11,
  "random": {
   "games": 40,
   "unfinished": 0,

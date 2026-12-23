@@ -75,7 +75,7 @@ const HELP = `window.LAWS = (function () {
 })();`;
 const RND = `(() => { let s = 1; window.__seed = n => { s = (n >>> 0) || 1; }; Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; __seed(${SEED}); })();`;
 const HIDE = '.gxdev-btn,.gxdev{display:none!important}';
-let rs = SEED * 7919; const rnd = () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const dice = rs => () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const med = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return Math.round(s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2); };
 const pct = (n, of) => of ? Math.round(1000 * n / of) / 10 : 0;
 
@@ -87,7 +87,7 @@ async function open(b, base, slug, cfg, ctx) {
 
 // ---------------- laws 1 and 2: one normal game with real touches
 async function play(b, base, slug, cfg, size) {
-  const Z = SIZES[size], R = { size, steps: [], rival: [], stalls: 0, dead: 0, errs: [], note: '' }, p = await open(b, base, slug, cfg, Z.ctx), wait = ms => p.waitForTimeout(ms);
+  const rnd = dice(SEED * 7919 + (size === 'phone' ? 1 : 0)), Z = SIZES[size], R = { size, steps: [], rival: [], stalls: 0, dead: 0, errs: [], note: '' }, p = await open(b, base, slug, cfg, Z.ctx), wait = ms => p.waitForTimeout(ms);
   const tap = async at => size === 'phone' ? p.touchscreen.tap(at.x, at.y) : p.mouse.click(at.x, at.y), snap = () => p.evaluate(() => LAWS.snap()), pic = () => p.screenshot({ type: 'jpeg', quality: 70, scale: 'css', animations: 'allow' });
   const goOn = s => s.go.some(x => /^\W*(continue|go on|next|ok\b|got it)|tap to go on/i.test(x.name)), good = s => s.line && !s.line.covered && tells(s.line.text, s.go.length, goOn(s)) && s.lit.concat(s.go).some(x => x.on);
   const begin = async () => { for (const S of cfg.start) { const s = S.replace(/^\?/, ''); let at = null; for (let i = 0; i < (S === s ? 25 : 5) && !at; i++) { at = await p.evaluate(t => LAWS.press(t), s); if (!at) await wait(400); } if (!at) { if (S !== s) continue; R.note = `start: "${s}" not found`; break; } await wait(300); at = await p.evaluate(t => LAWS.press(t), s) || at; await tap(at); await wait(1500); } }; await begin();
@@ -177,7 +177,7 @@ function folder(slug) { const hit = []; const walk = (d, n) => { for (const e of
 
 async function measure(b, base, slug, cfg) {
   const t0 = Date.now(), runs = [], out = {}; let rn = null;
-  if (ONLY !== 'random') for (const z of ['laptop', 'phone']) if (!process.env.W || process.env.W === z) { const R = await play(b, base, slug, cfg, z); runs.push(R); console.log(`${slug} ${z}: ${JSON.stringify(R.eye)}, waits ${R.steps.length}, silent ${R.steps.filter(s => s.silent).length}${R.note ? ', STOPPED: ' + R.note : ''} (${Math.round((Date.now() - t0) / 1000)} s)`); }
+  if (ONLY !== 'random') runs.push(...await Promise.all(['laptop', 'phone'].filter(z => !process.env.W || process.env.W === z).map(async z => { const R = await play(b, base, slug, cfg, z); console.log(`${slug} ${z}: ${JSON.stringify(R.eye)}, waits ${R.steps.length}, silent ${R.steps.filter(s => s.silent).length}${R.note ? ', STOPPED: ' + R.note : ''} (${Math.round((Date.now() - t0) / 1000)} s)`); return R; })));   // both sizes at the same time, each with its own dice
   if (ONLY !== 'eye') rn = await random(b, base, slug, cfg);
   if (runs.length) { const S = runs.flatMap(R => R.steps); out.eye = Object.fromEntries(runs.map(R => [R.size, R.eye])); out.next = { waits: S.length, silent: S.filter(s => s.silent).length }; out.emptyTouch = pct(S.filter(s => s.only).length, S.length); }
   if (rn) out.random = rn; return { out, runs, rn };

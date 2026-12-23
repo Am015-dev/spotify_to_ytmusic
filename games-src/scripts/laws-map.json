@@ -36,10 +36,10 @@
   "line": "#t2bt .bline,#t2say",
   "lit": ".tgt,.can",
   "can": "#t2tray .t2d[data-i]:not(.used),.trf",
-  "go": "#twActs .twr,#dkPop button,#t2bt .bbt,#t2bag,#t2roll,#t2cup",
+  "go": "#dkWhere button,#twActs .twr,#dkPop button,#t2bt .bbt,#t2bag,#t2roll,#t2cup",
   "pri": ".phdo,.gold,.pri",
-  "pop": "#t2zoom",
-  "skip": "^(menu|hint|rules|the war|set it aside)",
+  "pop": "#t2zoom,body.slipat #twActs",
+  "skip": "^(menu|hint|rules|the war|set it aside|change$)",
   "mine": "G&&T2.myTurn()&&!T2.auto()&&!DIR.busy()||DIR.waiting&&!DIR.auto(DIR.waiting)",
   "move": "[G.turn,(G.log||[]).length]",
   "over": "!!G.win",
@@ -85,25 +85,23 @@
    "Play"
   ],
   "line": "#tray .say",
-  "lit": ".lit",
+  "lit": ".lit:not(#bids .stone):not(.sel),.tile.soft,#stay button,#tray .hp",
   "go": "#tray .btn",
   "mine": "sideToAct()===0&&!UI.modal",
   "move": "[G.round,G.phase,G.phase==='bid'?G.bidQueue.length:G.turnIdx]",
   "over": "!!G.over",
   "sim": {
    "init": "UI.sim=1;AIPLAN=null;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:['hard',level],mode:'x'});return {}",
-   "mine": "sideToAct()===0",
+   "mine": "sideToAct()===0&&!autoMove()",
    "legal": "validMoves(0)",
-   "rival": "aiMove(sideToAct())",
+   "rival": "sideToAct()===0?autoMove():aiMove(sideToAct())",
    "hint": "aiMove(0)",
    "apply": "var r=performMove(m,sideToAct());if(m.act==='start'&&G.cur===0&&!AIPLAN)AIPLAN=null;return r",
    "over": "!!G.over",
    "won": "!!G.over&&G.over.win.length===1&&G.over.win[0]===0"
   },
   "goWaits": false,
-  "can": "#brd .tile",
-  "canIf": "G.phase==='turn'&&!document.querySelector('.lit')",
-  "skip": "^(menu|hint|rules|show again|skip|faster|stop|by hand)"
+  "skip": "^(menu|hint|rules|show again|skip|faster|stop|undo|put back|back|cancel|another tile)"
  },
  "rampart-and-vine": {
   "play": "Play vs computer (one rival, Easy)",
@@ -422,7 +420,7 @@
   }
  },
  "thornbound": {
-  "play": "Play: the full game against one computer player, as offered (every switch off)",
+  "play": "Play: the full game against one computer player, as offered (every extra on)",
   "start": [
    "[data-a=play]",
    "[data-a=np][data-v=\"2\"]",
@@ -598,8 +596,8 @@
    "?#packnext",
    "?#storyskip"
   ],
-  "line": "#nstrip,#prompt",
-  "lit": "#hot .hot.glow,#tray .cd.play .half.can,#tray .cd.play .basic button.can,body:not(.nx-quiet) .nx-t",
+  "line": "#bline,#nstrip,#prompt",
+  "lit": "#hot .hot.glow,.gx-dock.sel #tray .fan:not(:has(.cd.sel~.cd.sel)) .cd[data-c]:not(.sel),#tray .cd.play .half.can,#tray .cd.play .basic button.can,body:not(.nx-quiet) .nx-t",
   "can": "#tray .cd[data-c],#tray button.itm",
   "canIf": "!!G&&!!G.ask",
   "go": "#pbtns button,#endbtn,#readybtn,#lrbtn,#finbtn,#clapbtn,#usechip,#usebtn,#mycard,#srb,#tray .rtile,#skipmine,#wdnote button,#inspx",
@@ -613,7 +611,7 @@
    "init": "var c=WDC.newRoad(['warden','ringer'],0);c.diff=level==='easy'?-1:0;var p=WDC.roadParty(c,301);return {G:WD.newScenario(301,p,{seed:seed,diff:c.diff,flags:{},hands:true,teach:1,pickStart:true,looted:c.looted,start:[]})}",
    "mine": "true",
    "legal": "WD.validMoves(S.G)",
-   "hint": "WDPLAN.choose(S.G,{ms:700})",
+   "hint": "WDAI.plan(S.G)",
    "apply": "WD.apply(S.G,m);S.G.ev=[];return 0",
    "over": "!!S.G.done",
    "won": "!!S.G.done.won",
@@ -650,10 +648,12 @@
    "[data-a=start]",
    "?[data-a=begin]"
   ],
-  "line": "#say .gd,#say .sx h3,#say h3",
-  "lit": "#tray .pw:not(.held),body.holding #isle [data-id],body.holding #camp [data-id]",
+  "line": "#now,#say .ord,#say .sx:not(:has(.ord)) h3,#say>h3",
+  "lit": "button.pw.glow,body.holding #board .cell.lit>.pl,body.holding #isle .hex.lit>.hb,body.holding #isle .srcw.lit>.src",
+  "can": "#tray button.pw:not(.glow):not(.held)",
   "go": "#say button,#go button.start:not(.wait),[data-a=nextday],[data-a=begin]",
-  "pop": "#story .ov,.ov,dialog[open]",
+  "pop": "#story .ov,.ov,dialog[open],#sheet[data-k=work]:not([hidden]) .shw",
+  "popline": ".shb>p",
   "pri": ".start,.b1,[data-a=nextday]",
   "skip": "^(menu|hint|rules|help|faster|skip|stop|take all|cancel|back|close|read|log|undo|show again)|✕",
   "mine": "typeof G!=='undefined'&&!!G&&!G.over&&(planning()||!!(T.ask&&G.q))",
@@ -734,7 +734,7 @@
    "?[data-a=told]",
    "?[data-a=told]"
   ],
-  "line": "#say,#stage .bigc p,#stage .odds b,#stage .hintl,#tale p",
+  "line": "#say,#stage .hintl,#tale p",
   "lit": ".cell,.ghost,.spot,.fig.tgt,#hand .card.can,#pack .it.can,.pile.lit,.deal .pc",
   "go": "#die,#stage .btns button,#acts button,#tale [data-a=told]",
   "pop": "#tale,#peek",
@@ -745,15 +745,15 @@
   "over": "!!window.HB&&!!HB.state()&&!!HB.state().over",
   "sim": {
    "init": "var k=HBE.stops({}).filter(function(a){return !(HBD.ADV[a].max<2)})[0];return {G:HBE.newGame({seed:seed,lvl:level,adv:k,askDaily:1,guest:true,heroes:['fighter','cleric'].map(function(id,i){return {id:id,ctl:i?'ai':'me',deck:HBD.HEROES[id].strong.slice()}})})}",
-   "mine": "var a=HBE.actor(S.G);return a>=0&&S.G.heroes[a].ctl==='me'",
+   "mine": "var a=HBE.actor(S.G);return a>=0&&S.G.heroes[a].ctl==='me'&&!HBAI.forced(S.G,S.w)",
    "legal": "HBE.legal(S.G)",
-   "rival": "HBE.actor(S.G)===-2?{t:'go'}:HBL.think(S.G).m",
-   "hint": "HBL.think(S.G).m",
-   "apply": "HBE.apply(S.G,m);return 0",
+   "rival": "HBE.actor(S.G)===-2?{t:'go'}:HBAI.forced(S.G,S.w)||HBAI.think(S.G).m",
+   "hint": "HBAI.hint(S.G).m",
+   "apply": "S.w=m.t==='move';HBE.apply(S.G,m);return 0",
    "over": "!!S.G.over",
    "won": "!!(S.G.over&&S.G.over.win)",
    "ms": 180000,
-   "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. The companion and the hint are the game's own look-ahead advisor."
+   "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. What leaves no choice the table does by itself (HBAI.forced). The hint is the game's own advice, the companion its quick brain."
   }
  }
 }

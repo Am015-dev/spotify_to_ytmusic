@@ -116,7 +116,7 @@
   function Q(G) {
     var P = G.pr, q = {
       C: G.np, L: G.L, round: G.round,
-      open: function (n) { return rooms(G, n).some(function (r) { return G.rev[r]; }); }, fired: function (i) { return P.f[i] != null; }, now: function (i) { return P.f[i] === G.round; },
+      open: function (n) { return rooms(G, n).some(function (r) { return G.rev[r]; }); }, fired: function (i) { return P.f[i] != null; }, now: function (i) { return P.f[i] === G.round; }, since: function (i) { return P.f[i] == null ? -1 : G.round - P.f[i]; },
       gone: function (t) { return P.gone[t] || 0; }, left: function (t) { return things(G, t).length + (G.place.filter(function (p) { return p.L.obj && (!t || p.L.obj.tag === t) && !G.rev[G.hex[p.k].room]; }).length); },
       leftIn: function (t, n) { return things(G, t).filter(function (f) { return rooms(G, n).indexOf(f.rm) >= 0; }).length; },
       foes: function (k) { return G.figs.filter(function (f) { return foe(f) && (!k || f.type === k); }).length; },

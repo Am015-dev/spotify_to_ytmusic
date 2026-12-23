@@ -17,12 +17,12 @@ const LIB = module.exports.LIB = () => {
     if (['djinn', 'item', 'thief', 'q', 'undo'].includes(m.act) || m.dj || m.take || m.work || m.thief) want = null; st(m, s);
     if (want && P(s).human && G.cur === s && G.step === 'sell') { const d = scoreOf(P(s)).total - want.t; if (d !== want.pts) window.__lies.push(`promised ${want.pts}, gave ${d}: ${want.say}`); window.__told = (window.__told || 0) + 1; want = null; } };
   window.__t = {
-    sig: () => [G.logN, G.step, G.phase, G.move ? G.move.path.length + '' + G.move.hand.length : '', UI.dropAt, UI.qt, UI.pend && JSON.stringify(UI.pend), UI.mk.join(), UI.sell && UI.sell.join(), UI.shot && JSON.stringify(UI.shot[0]), UI.modal, UI.sheet, '', '', G.q ? G.q.title : '', UI.info].join('|'),
+    sig: () => [G.logN, G.step, G.phase, G.move ? G.move.path.length + '' + G.move.hand.length : '', UI.dropAt, UI.qt, UI.pend && JSON.stringify(UI.pend), UI.mk.join(), UI.sell && UI.sell.join(), UI.shot && JSON.stringify(UI.shot[0]), UI.modal, UI.sheet, UI.djp, '', G.q ? G.q.title : '', UI.info].join('|'),
     touch() {   // what a player may touch now: [x, y, label]
       window.__els = []; const o = [], add = (e, k) => { if (!vis(e) || e.disabled) return; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, t = document.elementFromPoint(x, y); window.__els.push(e); o.push({ x, y, k, l: lab(e), go: e.classList.contains('go'), cov: '' }); };
       if (UI.modal) { document.querySelectorAll('#modal [data-do]').forEach(e => add(e, 'btn')); return o; }
       const stay = document.querySelectorAll('#stay:not([hidden]) button'); stay.forEach(e => add(e, 'stay')); document.querySelectorAll('.tile.lit,.tile.soft').forEach(e => { if (UI.sheet || stay.length) return; add(e, 'tile'); });
-      document.querySelectorAll('.zone [data-do],.zone [data-card],#tray [data-do],#tray [data-card],#tray [data-ui=read],#tray [data-ui=sheet],#tray [data-ui=sell],#tray [data-ui=pay],#tray [data-ui=choose],#tray [data-pow],#tray [data-item],.mat [data-pow],.mat [data-item],.mat [data-foe]').forEach(e => add(e, e.dataset.ui || 'btn'));
+      document.querySelectorAll('.zone [data-do],.zone [data-card],#tray [data-do],#tray [data-card],#tray [data-ui=read],#tray [data-ui=pickdj],#tray [data-ui=sheet],#tray [data-ui=sell],#tray [data-ui=pay],#tray [data-ui=choose],#tray [data-pow],#tray [data-item],.mat [data-pow],.mat [data-item],.mat [data-foe]').forEach(e => add(e, e.dataset.ui || 'btn'));
       return o; },
     audit() {
       const bad = [], W = innerWidth, H = innerHeight, pc = UI.mode === 'pc';

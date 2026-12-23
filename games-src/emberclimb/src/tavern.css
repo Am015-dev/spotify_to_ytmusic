@@ -255,7 +255,9 @@ html body .gx-set :is(button)[aria-pressed=true],html body .gx-set :is(button)[a
 @media (min-width:1024px){.ov.tdw .picks:has(.card:nth-child(5)){--cw:min(272px,15vw,27vh)!important;gap:14px;max-width:98vw}.ov.tdw{gap:14px}}
 @media (min-width:700px) and (max-height:500px){:is(.reward,.ov.tdw) .picks:has(.card){--cw:92px!important}.ov.tdw{padding-top:44px;gap:5px}}
 /* big laptop: End turn stands beside the last card, not in the far corner */
-@media (min-width:1701px) and (min-height:881px){.tray.r .endc{position:fixed;left:calc(50% + 580px);bottom:142px;flex-direction:column-reverse;gap:14px}}
+@media (min-width:1701px) and (min-height:881px){.tray.r .endc{position:fixed;left:calc(50% + 580px);bottom:142px;flex-direction:column-reverse;gap:14px}
+  /* the end of my turn stands beside the line, over the middle of the hand: no card is far from it */
+  .endc .w485end{position:fixed;left:calc(50% + 86px);bottom:calc(max(338px,31vh) + 6px);height:66px;z-index:13}.w7now:has(~.tray.r .w485end){left:calc(50% + 72px);transform:translateX(-100%);min-width:376px;max-width:560px}}
 .rwact{align-items:center}.rwact .sub{align-self:center;flex:0 1 auto}
 
 /* the tower map fills the screen: the bar behind it is out of reach for fingers, keys and screen readers */

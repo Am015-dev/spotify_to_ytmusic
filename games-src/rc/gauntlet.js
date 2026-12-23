@@ -1,6 +1,6 @@
 // headless games: node gauntlet.js N [scen] [chars] ; env SEED, MODE=standard|easy|late|kind|hard (the modes of the title), RAND=1 random legal plans, GREEDY=1 no lookahead, X=all|beasts,mys,crew:artist,... parts of the added boxes
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','survey-sea.js','survey-tribes.js','survey-fever.js','ai.js'];
 const src=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+'\n;globalThis.__={get G(){return G},newGame,setSeed,checkInvariants,aiPlan,aiPlanBest,startActions,planOpen,answer,aiChoose,render_game_to_text,UI,CHARS};';
 // the modes and the arranged piles exactly as the title starts them (ui.js)
 const MODEJS=(t=>t.slice(t.indexOf('const MODES='),t.indexOf('UI.setup={'))+t.slice(t.indexOf('function tutDeal('),t.indexOf('function clearTable(')))(fs.readFileSync(__dirname+'/ui.js','utf8'));

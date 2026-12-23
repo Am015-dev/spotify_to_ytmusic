@@ -54,7 +54,7 @@ function riskOf(type,tgt,k,a){const n=actNeed(a||{type,tgt,alt:0,pw:[]});const d
   if(k<n.need)return {short:`${n.need-k} more`,text:`Needs ${pl(n.need-k,'more pawn')}.`,need:n.need-k};
   if(!n.roll||k>=n.max)return {sure:1,short:'sure',text:'Sure: no dice.'};
   const o=diceOdds(dt),oS=type==='special'&&SPEC(tgt).onlyS,w=o.s>=5?'Probably works':o.s===4?'More likely works than not':'May work';
-  return {odds:o,short:frac(o.s),text:oS?`${w}, ${frac(o.s)}. No other danger.`:`${w}, ${frac(o.s)}. May get hurt, ${frac(o.w)}. A surprise card, ${frac(o.q)}.`}}
+  return {odds:o,short:frac(o.s),text:oS?`${w}, ${frac(o.s)}. No other danger.`:type==='special'&&SPEC(tgt).advWound?`${w}, ${frac(o.s)}. May get hurt, ${frac(o.w)}. Rough water may cost 1 more life, ${frac(o.q)}.`:`${w}, ${frac(o.s)}. May get hurt, ${frac(o.w)}. A surprise card, ${frac(o.q)}.`}}
 // everything the table says about one job
 function jobWords(type,tgt,alt){const a=findAct(type,tgt)||{id:-1,type,tgt,alt:alt||0,pw:[],pay:'wood'};const n=actNeed(a);const c=a.id>=0||type==='build'||type==='threat'?actCost(a):{};
   const base=targetWhy(type,tgt,a.alt,null);let why=base&&!(base==='already planned'&&a.id>=0)?base:null;
@@ -108,7 +108,7 @@ function tonight0(){const o=[];const add=(k,st,t,life,id)=>o.push({k,st,t,life:l
   else if(have>=need)add('food','ok',`Food: we eat ${need} of our ${have}.`);
   else if(have+may>=need)add('food','maybe',`Food for all only if the dice help. We have ${have} of ${need}.`,2*(need-have)*.4,'food');
   else{const h=need-have-may;add('food','bad',`Food ${Math.max(0,have)} of ${need}${rot?` (the weather spoils ${rot} first)`:''}: ${n===1?'you go hungry and lose':h===1?'one goes hungry and loses':(h===2&&n===2?'both':h)+' go hungry and lose'} 2 life${h>1&&n>1?' each':''}.`,2*h,'food')}
-  if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe','Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
+  if(wx.includes('animals')||G.wx.animals)add('animals',G.weapon>=3&&G.camp.pal?'ok':'maybe',SC().animalW||'Hungry animals may come: they take food, break the palisade or bite.',.5*all,'b_weapon');
   if(G.wx.storm){const pal=G.camp.pal+planned(a=>a.type==='build'&&a.tgt.k==='pal'&&jobSure(a)===1).length,h=Math.max(0,G.wx.storm-pal);add('storm',h?'bad':'ok',h?`Storm tonight, palisade ${pal}: each loses ${h} life.`:'Storm tonight: our palisade holds.',h*all,'b_pal')}
   const bn=(G.night.bad||[]).reduce((n,b)=>n+b.n,0);if(bn)add('bad','bad',`A bad night: each loses ${bn} life.`,bn*all);
   const mk=(G.night.fever||[]).length*2*living().length;if(mk)add('fever','bad',`Fever tonight: ${mk} life lost.`,mk);
