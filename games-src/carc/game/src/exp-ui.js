@@ -575,7 +575,11 @@ function xpAI(m,s,end){
     nobid:`${who(s)} passes.`,
     take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
     sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
-    capacro:`${who(s)} takes a prisoner.`
+    capacro:`${who(s)} takes a prisoner.`,
+    sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
+    sadd:`${who(s)} adds a follower.`,
+    stake:`${who(s)} takes a follower home.`,
+    house:`${who(s)} puts up a house.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
   if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
@@ -634,7 +638,7 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
   const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=cap-o.people);
-  const rows=XPBOX.map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
+  const rows=XPBOX.filter(b=>!b.h).map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
   $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>More players and boxes</h1>
     <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
     <p class="sub xpl">Computer rivals</p><div class="opts">${chips('rivals',rivalVals)}</div>

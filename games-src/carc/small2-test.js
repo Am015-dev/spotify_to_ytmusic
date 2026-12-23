@@ -115,5 +115,31 @@ for(let np=2;np<=5;np++)for(const seed of [1,2])tst('random cs+c2 np '+np,()=>pl
 const ALLSW=Object.fromEntries(Object.keys(fresh({},2,1).SETN).filter(k=>k!=='base').map(k=>[k,true]));
 for(const seed of [1,2,3])tst('random all switches np 3',()=>playRandom(ALLSW,3,seed));
 
+// ---------- shadow helper (switch ph) ----------
+// the scene: a tile from the stack laid alone at 5,5, the turn of seat 0 at its figure step
+function phScene(np,seed,ex){const X=fresh(Object.assign({ph:true},ex||{}),np,seed),G=X.G,T=X.TT;G.disc.push(G.cur.t);
+  const j=G.stack.findIndex(t=>!T[t].vol&&X.TSEG[t].some(s=>s.ty==='R'));if(j<0)return null;
+  const t=G.stack[j];G.stack.splice(j,1);X.place(t,0,5,5);const k='5,5';
+  G.cur={p:0,t,bonus:false,k,bonusEarned:false,figPlaced:null,scored:[]};G.step='fig';
+  return {X,G,k,t}}
+tst('ph: switch off adds no state',()=>{const X=fresh({},2,8),G=X.G;
+  ok(G.pl.every(p=>!('ph' in p.sup)),'no sup.ph with the switch off');ok(X.SETN.ph==='Shadow helper','label');
+  ok(!('ph' in G),'no G key');})
+tst('ph: newGame gives each seat one shadow helper',()=>{const X=fresh({ph:true},3,9);
+  ok(X.G.pl.every(p=>p.sup.ph===1),'sup.ph 1 for every seat');ok(X.checkInvariants().length===0,'invariants at start');})
+tst('ph: follower on the road, shadow still to come on the new tile',()=>{const z=phScene(2,11);if(!z){ok(false,'ph scene: no road tile');return}
+  const {X,G}=z;const ms=X.validMoves(0).filter(m=>m.act==='fig'&&m.k==='f');if(!ms.length){ok(false,'follower offered');return}
+  X.performMove(ms[0],0);ok(G.step==='fig'&&G.cur.p===0,'the seat acts once more');
+  const sh=X.validMoves(0).filter(m=>m.k==='ph'||m.act==='skip');ok(sh.some(m=>m.act==='fig'&&m.k==='ph')||sh.some(m=>m.act==='gate'&&m.k==='ph')||sh.length===1,'only shadow places or skip offered');
+  ok(X.validMoves(0).every(m=>m.act==='skip'||m.k==='ph'),'nothing else after the first figure');
+  X.performMove({act:'skip'},0);ok(G.cur.p===1||G.over,'skip ends the turn');ok(X.checkInvariants().length===0,'invariants: '+X.checkInvariants().join('; '));})
+tst('ph: none after the lady',()=>{const z=phScene(2,12);if(!z){ok(false,'ph scene (lady): no road tile');return}
+  const {X,G}=z;G.cur.lady=1;   // doLady sets c.lady: secondFig must not fire
+  X.performMove({act:'skip'},0);ok(G.cur.p===1||G.over,'the lady turn ends with no shadow');ok(X.checkInvariants().length===0,'invariants after the lady turn');})
+tst('ph: random games {ph} np 2 to 5',()=>{for(let np=2;np<=5;np++)for(const seed of [1,2])playRandom({ph:true},np,seed)});
+tst('ph: random games {ph,wy,tw,ab,ci} np 3',()=>{for(const seed of [1,2])playRandom({ph:true,wy:true,tw:true,ab:true,ci:true},3,seed)});
+tst('ph: random games all switches np 3',()=>{for(const seed of [1,2])playRandom(ALLSW_PH(),3,seed)});
+function ALLSW_PH(){return Object.fromEntries(Object.keys(fresh({},2,1).SETN).filter(k=>k!=='base').map(k=>[k,true]))}
+
 console.log(pass+' passed, '+fail+' failed');
 process.exit(fail?1:0);

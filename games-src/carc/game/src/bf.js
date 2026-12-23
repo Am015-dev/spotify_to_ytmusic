@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#c8372d','#2d62b8','#e2ae22','#3b8a45','#34323b','#a064c0'];
 const MINC=30,MAXC=118;// cell size in screen pixels
-// the added boxes of the "More players and boxes" page, one row each: k switch in G.ex (r:1 = a house rule in G.rules instead), pic picture in xpSvg, n name, t text, l label on the start card
+// the added boxes of the "More players and boxes" page, one row each: k switch in G.ex (r:1 = a house rule in G.rules instead), pic picture in xpSvg, n name, t text, l label on the start card, h:1 = not offered yet (the switch works, the row is not shown)
 const XPBOX=[
   {k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.',l:'Crown'},
   {k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.',l:'Wyrm'},
@@ -16,6 +16,10 @@ const XPBOX=[
   {k:'sk',pic:'camp',n:'Camps',t:'6 more tiles for besieged towns.',l:'Camps'},
   {k:'sh',pic:'shrine',n:'Shrines',t:'5 tiles. A shrine and a priory race for the points.',l:'Shrines'},
   {k:'fe',pic:'firework',n:'Festival',t:'10 tiles. Take any figure of yours back home.',l:'Festival'},
+  {k:'cs',pic:'meeple',n:'Field signs',t:'6 tiles. All players add a follower, or all take one home.',l:'Signs',h:1},
+  {k:'c2',pic:'meeple',n:'More field signs',t:'6 more tiles with signs.',l:'More signs',h:1},
+  {k:'ph',pic:'meeple',n:'Shadow helper',t:'A second follower on the same turn.',l:'Shadow',h:1},
+  {k:'lb',pic:'tower',n:'Little buildings',t:'Houses that make a tile worth 1 more.',l:'Houses',h:1},
   {k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.',l:'no farmers',r:1},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster'};
