@@ -267,7 +267,7 @@ const SEL={};
 SEL.discardDown=(S,seat,q)=>{const P=S.pl[seat];return q.items.map(it=>it.v).sort((a,b)=>keepValue(S,seat,a)-keepValue(S,seat,b)).slice(0,q.min)};
 SEL.discardPick=SEL.discardDown;
 SEL.give=SEL.want=SEL.dealHand=(S,seat,q)=>TB.x.tableSel(S,seat,q);
-SEL.lightDrop=(S,seat,q)=>q.items.map(it=>it.v).sort((a,b)=>CHV[a]-CHV[b]).slice(0,q.min);
+SEL.lightDrop=(S,seat,q)=>q.items.map(it=>it.v).sort((a,b)=>CHV[a.slice(2)]-CHV[b.slice(2)]).slice(0,q.min);
 SEL.balm=(S,seat,q)=>q.items.map(it=>it.v).sort((a,b)=>cd(S,b).s-cd(S,a).s).slice(0,3);
 SEL.rivet=(S,seat,q)=>{const p=clashPic(S,seat);return p&&p.me<p.best?q.items.map(it=>it.v):[]};
 SEL.siteBuy=(S,seat,q)=>{const P=S.pl[seat];const cap=P.lore;const ids=q.items.map(it=>it.v);const val=id=>{const d=cd(S,id);return (d.kind==='hq'?3.2:d.kind==='advanced'?2.8:0)+d.s*0.12+d.lc*0.05-(d.id==='cln_hq1'?1.5:0)};

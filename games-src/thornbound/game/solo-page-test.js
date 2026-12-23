@@ -1,7 +1,7 @@
 // The solo page in the built game: one player against the Bramble, played to the end through the UI path (humanMove).
 //   node solo-page-test.js        Exit code 1 on any failure. Last line 'solo page: ok'.
 // Checks: no page error, G.over, the rival chip shows 'Bramble'. Under 60 s.
-const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})();
+const PW=(()=>{try{return require('/opt/node-tools/node_modules/playwright')}catch(e){return require('playwright')}})();
 const fs=require('fs');const html=fs.readFileSync(__dirname+'/thornbound.html');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fails=[];const check=(ok,t)=>{if(!ok)fails.push(t)};

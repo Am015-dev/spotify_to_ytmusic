@@ -1,6 +1,6 @@
 // Saved games: an old save (game/old-save.json, made with the page from before solo and the expansion) and saves of the new kinds come back
 // after a reload with nothing lost, and play on to the end.   node save-test.js     node save-test.js make <old page.html>  makes the old save again
-const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})(),fs=require('fs');
+const PW=(()=>{try{return require('/opt/node-tools/node_modules/playwright')}catch(e){return require('playwright')}})(),fs=require('fs');
 const OLD=__dirname+'/old-save.json',make=process.argv[2]==='make',html=fs.readFileSync(make?process.argv[3]:__dirname+'/thornbound.html');let bad=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),ok=(c,m)=>{console.log((c?'ok   ':'BAD  ')+m);if(!c)bad++};
 (async()=>{const b=await PW.chromium.launch({args:['--no-sandbox']});

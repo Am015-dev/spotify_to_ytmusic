@@ -175,10 +175,10 @@ function init(){const I=TB.internal;
     C.own[seat].push(...C.fl[2].splice(0));
     const k=Math.min(2,C.own[seat].length);
     if(k>0)I.askSel(seat,'lightDrop','Leaning Light: discard two of your charms.',
-      C.own[seat].map(n=>({v:n,label:cnm(n)+': '+cdata(n).txt})),'lightDrop',{seat},{min:k,max:k});
+      C.own[seat].map(n=>({v:'ch'+n,label:cnm(n)+': '+cdata(n).txt})),'lightDrop'  /* a word, not a number: numbers are card ids */,{seat},{min:k,max:k});
     else endVisit(seat);
   };
-  I.SELH.lightDrop=(seat,vals)=>{const C=chOf();
+  I.SELH.lightDrop=(seat,vals)=>{const C=chOf();vals=vals.map(v=>+String(v).replace('ch',''));
     for(const n of vals){const i=C.own[seat].indexOf(n);if(i>=0)C.own[seat].splice(i,1);C.used.push(n)}
     if(vals.length)I.lg(I.nm(seat)+' discards '+vals.length+' charm'+(vals.length>1?'s':'')+'.',seat);
     endVisit(seat);
