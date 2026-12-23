@@ -353,5 +353,59 @@
    "over": "S.G.phase==='end'",
    "won": "VT.winner(S.G)===0"
   }
+ },
+ "ochre-horizon": {
+  "play": "Play: the full game, as offered (you and one computer player on Normal, no extra box)",
+  "start": [
+   "[data-do=\"quick\"]",
+   "[data-do=\"start\"]"
+  ],
+  "line": "#lt",
+  "lit": "#hand .card.can,#map .hex.tgt,#mat .well.ready,#right [data-std]:not(.gone),#left [data-mile].ready",
+  "litjs": "[].slice.call(document.querySelectorAll('#right [data-mine]')).filter(function(e){return e.querySelector('.ac')&&!e.classList.contains('used')&&!UI.win})",
+  "go": "#lb button",
+  "pop": "#win",
+  "pri": ".go,[data-play],[data-act],[data-claim],[data-fund],[data-stdgo],.dc,.opt",
+  "skip": "^(menu|hint|ask for|undo|rules|close|table|look at|show again|back|not yet|the plain|plan)",
+  "mine": "UI.on&&!UI.busy&&OH.sideToAct()===0&&!OH.G.over",
+  "move": "[OH.G.gen,OH.G.phase,OH.G.acts,OH.G.pl[0].passed]",
+  "over": "OH.G.over",
+  "state": "OH.G",
+  "sim": {
+   "init": "OH.newGame({seed:seed,players:2});return {}",
+   "mine": "OH.sideToAct()===0",
+   "legal": "var P=OH.G.pl[0],L=OH.validMoves(),pick=function(a,n){return a.filter(function(){return Math.random()<.45}).slice(0,Math.max(0,n))};if(L[0].t==='buy'){var o=[];for(var i=0;i<6;i++)o.push({t:'buy',ids:pick(P.research,Math.floor(P.mc/3))});return o}if(L[0].t==='setup')return L.concat(L).map(function(m){return Object.assign({},m,{buy:pick(P.offer.cards,6)})});return L",
+   "rival": "OHAI.decide(level)",
+   "hint": "OHAI.suggest()",
+   "apply": "return OH.performMove(m)",
+   "over": "OH.G.over",
+   "won": "OH.G.winners.indexOf(0)>=0"
+  }
+ },
+ "eternal-decks": {
+  "play": "Play, 2 players, Beginner",
+  "start": [
+   "[data-go=\"quick\"]"
+  ],
+  "line": "#bd .line span",
+  "lit": "#bd .tgt,#bd .card.hand.can",
+  "go": "#bd .line .go",
+  "pop": ".win-bg .win",
+  "pri": "[data-do],.big",
+  "skip": "^(menu|hint|undo|rules|close|i know)",
+  "mine": "!!(EDUI.G&&!EDUI.G.over&&(EDUI.rest||EDUI.ask||EDUI.h.myTurn()))",
+  "state": "[EDUI.G,EDUI.sel,EDUI.pend,EDUI.flip]",
+  "move": "EDUI.G.turn",
+  "over": "!!EDUI.G.over",
+  "sim": {
+   "init": "return {G:ED.newGame({players:2,seed:seed,gentle:level==='easy'})}",
+   "mine": "S.G.cur===0",
+   "legal": "ED.legalMoves(S.G)",
+   "rival": "EDBOT.teamMove(S.G)||EDBOT.best(S.G)",
+   "hint": "EDBOT.best(S.G)",
+   "apply": "ED.play(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.over==='win'"
+  }
  }
 }

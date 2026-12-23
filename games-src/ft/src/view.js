@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#33302e','#0f827c','#c93f7e','#83502a','#5b6b80'];
-Object.assign(UI,{modal:null,setup:{np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','normal','normal','normal','normal'],ex:{artisans:false,sultan:false,thieves:false,promos:false}},fxSeen:0,
+Object.assign(UI,{modal:null,setup:{np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','normal','normal','normal','normal'],ex:{artisans:true,sultan:true,thieves:true,promos:true}},fxSeen:0,
   dropAt:null,pend:null,mk:[],sell:null,shot:null,sheet:null,say:'',rings:[],rep:[],rest:0,undo:null,last:null,overFor:null,mine:[],holdLine:null,hint:null,mode:''});
 // ---------- signs: one shape, one colour and one sign per tribe, the same everywhere ----------
 const SIGN={vizier:'M4 19h16l1.500-11-5.500 4L12 4l-4 8-5.500-4z',elder:'M3 5c3.500-1.200 7-.8 9 1.200C14 4.200 17.500 3.800 21 5v14c-3.500-1.200-7-.8-9 1.200C10 18.200 6.500 17.800 3 19z',merchant:'M9 3h6l-1.600 3.600C18 9 20.500 13 20.500 16.500 20.500 20 18 21 12 21s-8.500-1-8.500-4.500C3.500 13 6 9 10.600 6.600z',
@@ -114,7 +114,7 @@ function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx
   put('#round',`Round ${G.round}${JR.on&&JR.st&&JR.st.tw.limit?' of '+JR.st.tw.limit:''}${G.endTrig&&!G.over?' <b>last round</b>':''}`);put('#goal',JR.on&&JR.st?`<b>${jName(JR.st)}</b> ${esc(jGoalShort(JR.st))}`:'');
   $('#foes').dataset.n=G.pl.length-1;put('#foes',G.pl.filter(p=>p!==mp).map(p=>matHtml(p,L)).join(''));put('#mine',matHtml(mp,L,UI.mode==='pc'));
   put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);renderTray(L);
-  document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep();newSlip()}
+  document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep()}
 function renderTray(L){const t=tray(L||lights());$('#tray').classList.toggle('two',!!t.two);$('#tray').classList.toggle('col',t.two===2);put('#tray',`<div class="say${t.cls?' '+t.cls:''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts${t.pts<0?' less':''}">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}</div>${t.btns?`<div class="btns">${t.btns}</div>`:''}`)}
 // tile size from the room that is left; it only changes when the window does
 function layout(){const W=innerWidth,H=document.documentElement.clientHeight||innerHeight,m=W>=1200&&H>=640?'pc':W>H?'side':'ph';UI.mode=m;const R=document.documentElement;if(R.dataset.mode!==m)R.dataset.mode=m;const key=[W,H,m,G.W,G.H].join();if(UI.lkey===key)return;UI.lkey=key;

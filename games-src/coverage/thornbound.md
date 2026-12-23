@@ -58,7 +58,7 @@
 | Every Kingdom Card, Tactic, Favour and advanced card does what its text says |  | in | game/rules-test.js card tests |
 | Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban |  | in | game/rules-test.js Reed Ambush is a move, not a steal |
 | The Tactic that pays for Eliminating pays once for each Clash |  | in | game/rules-test.js Hot Iron pays once per Clash |
-| Advanced Set-up with one mulligan |  | in | logic-test.js 154-155 |
+| Advanced Set-up with one mulligan, a switch in the set-up |  | in | logic-test.js 154-155, game/advanced-test.js |
 | Solo S1 Set-up of the opponent |  | in | game/solo-test.js setup splits 20 distinct ids |
 | Solo S2 Start of the Year: threats |  | in | game/solo-test.js year: with the Favour reveals one more Thorn |
 | Solo S3 Spring: bid tokens, wish card, steal or take, suit bonus |  | in | game/solo-test.js bid: takes by suit order |
@@ -77,7 +77,7 @@
 | Solo S8 Together against it |  | in | game/solo-options-test.js O coop |
 | Solo: cards of the players that touch the opponent |  | in | game/solo-players-test.js |
 | Solo S1.7 Several texts of the opponent at one moment: the player picks the order |  | ours: fixed order: added cards, Supporters, Eliminations, tokens, Influence and Lore | game/solo-thorns-test.js Thorns 5, 3, 14 open |
-| Solo S8 with 2 or 3 players: a choice in the set-up screen |  | part: the rules run and are tested; the set-up screen offers the opponent for 1 player only |  |
+| Solo S8 with 2 or 3 players: a choice in the set-up screen |  | in | game/src/ui7.js joinRow; played to the end at 402x724 |
 
 ### The first expansion: Strange Season (2025, one switch for each of its 7 parts, off by default): not started
 

@@ -12,7 +12,7 @@ async function run(b,W,H){const tag=W+'x'+H,ph=W<900,say=m=>{bad++;console.log('
   const t0=Date.now(),kinds={},cards=new Set();let taps=0,last='',lastT=Date.now(),ends=null;
   while(Date.now()-t0<330000){
     const s=await p.evaluate(()=>{if(G.over)return {over:1};const vis=e=>{if(!e)return null;const r=e.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return null;const x=r.left+r.width/2,y=r.top+r.height/2,h=document.elementFromPoint(x,y);return h&&(e.contains(h)||h.contains(e)||h.closest('[data-reg]'))?[x,y]:null},q=l=>{for(const c of l.split('||'))for(const e of document.querySelectorAll(c)){const v=vis(e);if(v)return v}return null};
-      const sig=[UI.nMoves,G.logN,UI.hand,G.round,UI.card&&UI.card.kind,G.q&&JSON.stringify(G.q.chosen||0),document.querySelector('#ppop')&&!document.querySelector('#ppop').hidden].join('|');
+      const sig=[UI.nMoves,G.logN,UI.hand,G.round,UI.card&&UI.card.kind,UI.card&&UI.card.items&&UI.card.items[0]&&UI.card.items[0].text,(UI.evq||[]).length,G.q&&JSON.stringify(G.q.chosen||0),document.querySelector('#ppop')&&!document.querySelector('#ppop').hidden].join('|');
       const got=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Got it'&&vis(e));if(got)return {to:vis(got),k:'window',sig};
       if(UI.card)return {wait:UI.card.kind,sig};const k=G.q&&viewSeatForQ()!=null&&G.q.kind;if(!k)return {wait:'rival',sig};
       const f=document.querySelector('#finger'),pl=(!f||f.hidden)?null:fingerPlan();if(pl)return {from:pl.from&&[pl.from.x,pl.from.y],to:[pl.to.x,pl.to.y],k,sig};

@@ -347,9 +347,9 @@
      "source": "FORUM"
     },
     {
-     "rule": "Advanced Set-up with one mulligan",
+     "rule": "Advanced Set-up with one mulligan, a switch in the set-up",
      "state": "in",
-     "test": "logic-test.js 154-155",
+     "test": "logic-test.js 154-155, game/advanced-test.js",
      "source": "BOOK"
     },
     {
@@ -463,10 +463,9 @@
     },
     {
      "rule": "Solo S8 with 2 or 3 players: a choice in the set-up screen",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "the rules run and are tested; the set-up screen offers the opponent for 1 player only"
+     "state": "in",
+     "test": "game/src/ui7.js joinRow; played to the end at 402x724",
+     "source": "BOOK"
     }
    ]
   },

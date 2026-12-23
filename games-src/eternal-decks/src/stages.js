@@ -47,7 +47,7 @@
     return o.join('');
   }
   var X = U.stage = { STAGES: STAGES, DUSK: DUSK, MODES: MODES };
-  X.title = function (G) { return G.mode === 'practice' ? 'Practice' : STAGES[G.stage || 'A'].name + (G.plus ? ' at Dusk' : ''); };
+  X.title = function (G) { return G.mode === 'practice' ? 'Practice' : (G.story ? 'Story: ' : '') + STAGES[G.stage || 'A'].name + (G.plus ? ' at Dusk' : ''); };
   X.strip = function (G, L, T, pos) {
     var g = L.goal, left = G.stage ? (L.port ? '' : '<b>Keys ' + G.keys + ' of 4</b>') + keys(G) : '<b>' + (G.mode === 'practice' ? 'Awake ' + G.woke.length + ' of 9' : 'Stars ' + ED.nStars(G) + ' of 4') + '</b>' + (G.mode === 'practice' ? '' : [0, 1, 2, 3].map(function (k) { return H.starIcon(k < ED.nStars(G), 'goal'); }).join(''));
     var P = pieces(G, T, !L.port), o = '<div class="starboard sstrip" style="' + pos(g.x, g.y, g.w, g.h) + '"><span class="skeys" data-sx="' + (G.stage ? 'keys' : 'stars') + '">' + left + '</span>' + (L.port ? P : '') + '</div>';
@@ -61,7 +61,7 @@
   };
   X.recipes = function (G, L, T, pos, h) {
     if (G.mode === 'practice') return true; if (G.stage !== 'F') return false;
-    var g = L.gems, port = L.port, per = port ? 5 : 2, st = port ? 79 : g.step, w = port ? 77 : g.w, hh = port ? g.h : 42, rs = port ? g.rowStep : 46;
+    var g = Object.assign({}, L.gems, { x: L.gems.fx, y: L.gems.fy }), port = L.port, per = port ? 5 : 2, st = port ? 79 : g.step, w = port ? 77 : g.w, hh = port ? g.h : 42, rs = port ? g.rowStep : 46;
     ['any3', 'trip', 'r159', 'rv1', 'rv2', 'rv3', 'rv4', 'rkey', 'rstar', 'rdisc'].forEach(function (id, i) {
       var rv = !!ED.RIVER[id], used = rv ? G.usedr[id] : G.used[id];
       h.push('<div class="rec f' + (used ? ' used' : '') + (T.recs[id] ? ' tgt' : '') + '" style="' + pos(g.x + (i % per) * st, g.y + Math.floor(i / per) * rs, w, hh) + '" ' + (rv ? 'data-sx="rv" data-rv="' + id + '" data-rec="' + id + '"' : 'data-rec="' + id + '"') + '>' + (RVL[id] ? five(RVL[id]) : '<span>' + (H.REC_LABEL[id] || { rkey: '5 / 7', rstar: '33 888', rdisc: 'Stone' }[id]) + '</span>') + (used ? svg('<path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3"/>', 0, 'done') : '') + '</div>');
@@ -69,8 +69,8 @@
     return true;
   };
   X.mine = function (G, L, pos) {   // Solo: the stones are free draws
-    if (!G.solo) return ''; var q = L.stones, n = me().draws;
-    return '<button class="sdraw" data-sx="draw" style="' + pos(q.x - 4, q.y + (L.port ? 8 : -8), 48, 76) + '"><b>' + n + '</b><span>Draw</span></button>';
+    if (!G.solo) return ''; var q = L.stones, n = G.story ? me().st : me().draws;
+    return '<button class="sdraw' + (me().hand.length ? '' : ' tgt') + '" data-sx="draw" style="' + pos(q.x - 4, q.y + (L.port ? 8 : -8), 48, 76) + '"><b>' + n + '</b><span>' + (G.story ? 'Stones' : 'Draw') + '</span></button>';
   };
 
   // ------------------------------------------------------------ choices and the two-card turn
@@ -79,8 +79,7 @@
   X.line = function (G) {
     if (G.asks && G.asks.length) return ASK[G.asks[0].k];
     if (G.half) return G.half.must ? 'The Fair: now a second card' : 'A second card, or stop here';
-    if (G.solo) return H.NAMES[U.me] + (me().hand.length ? ': tap a card' : ' has no card: draw with a stone');
-    if (!G.turn && G.stage) return STAGES[G.stage].win;
+    if (G.solo) return H.NAMES[U.me] + (me().hand.length ? (G.free ? ': tap a card, it passes all curses' : ': tap a card') : ' has no card: draw with a stone');
     return null;
   };
   X.press = function () { var G = U.G; if (G.asks && G.asks.length) return X.askWin(); if (G.half) U.act({ t: 'stop' }); };
@@ -110,6 +109,11 @@
     var c = h.c0;
     if (m.t === 'cover') { var sk = A.rows[m.row].cards[m.idx].card; h.step(h.vb('lays ') + h.cname(c) + ' on ' + h.cname(sk) + '.', h.cid.concat(h.seat), function (v) { h.drop(v); var x = v.rows[m.row].cards[m.idx]; x.under = (x.under || []).concat([x.card]); x.card = c; x.flip = !!m.flip; x.by = h.s; }, 'card'); return true; }
     if (m.t === 'stop') return true;
+    if (m.t === 'st' || m.t === 'store' || m.t === 'extra') {   // M3
+      var full = function (v) { ['seats', 'river', 'drift', 'rows', 'discard', 'story'].forEach(function (k) { if (B[k]) v[k] = ED.clone(B[k]); }); };
+      if (m.t !== 'extra') h.step(m.t === 'store' ? h.who + ' stores ' + h.cname(c) + (m.seat === h.s ? '.' : ' under ' + H.NAMES[m.seat] + '.') + (A.stage === 'E' ? ' It brings a Gem.' : '') : { draw: 'draws ' + (m.own + m.drift) + (m.own + m.drift === 1 ? ' card.' : ' cards.'), give: 'gives ' + H.NAMES[m.to] + ' ' + ((m.cards || []).length > 1 ? m.cards.length + ' cards.' : 'a card.'), free: 'may play past all curses now.', river: 'takes a card from the River.', pass: 'hands over a stone.', fill: 'draws back to 4 cards from now on.', last: 'takes a card off the row.' }[m.a].replace(/^/, h.who + ' '), ['.sdraw', '.pile.mine'], full, 'card');
+      return true;
+    }
     if (m.t === 'draw') { h.step('Seat ' + (m.seat + 1) + ' draws with a stone.', ['[data-seat="' + m.seat + '"]'], function (v) { v.seats = ED.clone(B.seats); }, 'card'); return true; }
     if (m.t === 'pick') { if (m.k === 'colour' || m.k === 'task' || (m.k === 'river' && m.v !== 'none')) h.step(m.k === 'colour' ? 'The Doorkeeper stone stands for ' + m.v + '.' : m.k === 'task' ? 'A new task.' : 'The River makes: ' + ED.RIVER[m.v].name + '.', [h.seat], function (v) { sync(v, B, ['stones', 'usedr']); }, 'gem'); return true; }
     if (m.t !== 'ab' || !(c.k === 'dk' || c.ab === 'heart' || (c.ab === 'crown' && A.stage))) return false;
@@ -149,6 +153,7 @@
   // ------------------------------------------------------------ sheets
   function sheet(name, rows, html, now) { H.win('<h3>' + name + '</h3>' + rows.map(function (r) { return '<p>' + (r[0] ? '<b>' + r[0] + '</b> ' : '') + r[1] + '</p>'; }).join('') + (html || '') + (now ? '<p class="now"><b>Now:</b> ' + now + '</p>' : ''), 'sheet'); return true; }
   X.sheet = function (k) {
+    if (k === 'draw' && U.G.story) return U.story.seat();
     var G = U.view || U.G, S = STAGES[G.stage || 'A'], li = function (a) { return '<ul class="slist">' + a.map(function (x) { return '<li class="' + (x[1] ? 'lit' : '') + '">' + (x[2] || H.starIcon(x[1])) + '<span>' + x[0] + '</span></li>'; }).join('') + '</ul>'; };
     if (k === 'own' && U.pend && U.pend.k === 'gemTo') { var gm = U.pend.opts.filter(function (m) { return typeof m.to === 'string'; })[0]; if (gm) { U.act(gm); return true; } }
     if (k === 'keys') {
@@ -173,14 +178,15 @@
 
   // ------------------------------------------------------------ start and end of a chapter
   X.intro = function (force) {
-    var G = U.G, id = (G.mode || '') + (G.solo ? 'solo' : '') + (G.stage || 'A') + (G.plus ? '+' : ''), S = G.mode === 'practice' ? MODES.practice : STAGES[G.stage || 'A']; if (!force && ls('ed2-intro-' + id)) return;
+    var G = U.G, id = (G.mode || '') + (G.story ? 'story' : G.solo ? 'solo' : '') + (G.stage || 'A') + (G.plus ? '+' : ''), S = G.mode === 'practice' ? MODES.practice : STAGES[G.stage || 'A']; if (!force && ls('ed2-intro-' + id)) return;
     ls('ed2-intro-' + id, '1');
-    var w = H.win('<h3>' + X.title(G) + '</h3><p><b>Goal:</b> ' + S.win + '</p>' + S.lines.concat(G.plus ? [DUSK[G.stage || 'A']] : []).concat(G.solo ? MODES.solo.lines : []).map(function (l) { return '<p>' + l + '</p>'; }).join('') + '<p>Tap any piece to read what it does.</p><button class="btn big" data-ok="1">Play</button>', 'small');
+    var w = H.win('<h3>' + X.title(G) + '</h3><p><b>Goal:</b> ' + S.win + '</p>' + S.lines.concat(G.plus ? [DUSK[G.stage || 'A']] : []).concat(G.story ? ['All six Gems must be made and given too.', 'Tap Stones to draw, give, store a card or grow.'].concat(G.stage === 'B' ? ['The Cat wakes last. It brings the 4th Key and no cards.'] : /[CDE]/.test(G.stage || '') ? ['The Cat keeps one Gem for you. It works once in chapters C to E.'] : []) : G.solo ? MODES.solo.lines : []).map(function (l) { return '<p>' + l + '</p>'; }).join('') + '<p>Tap any piece to read what it does.</p><button class="btn big" data-ok="1">Play</button>', 'small');
     w.querySelector('[data-ok]').addEventListener('click', H.closeWin);
   };
   X.end = function (G) {
+    if (G.story) return U.story.end(G);
     var win = G.over === 'win', st = G.stage || 'A', next = 'ABCDEF'['ABCDEF'.indexOf(st) + 1], plain = !G.plus && !G.mode && !G.solo; if (win && plain) ls('ed2-won' + st, '1');
-    var w = H.win(H.endPic(G) + '<h3>' + (win ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p><p>' + X.title(G) + (G.stage ? '. Keys: ' + G.keys + ' of 4' : G.mode ? '. Awake: ' + G.woke.length + ' of 9' : '. Stars: ' + ED.nStars(G) + ' of 4') + '.</p>' + (win && st === 'F' ? '<p>New: the Doorkeeper’s own starting cards, purple 1 to 5. Choose them under “Chapter and level”.</p>' : '') + '<button class="btn big" data-again="1">Play again</button>' + (win && plain && next ? '<button class="btn big" data-next="' + next + '">Next: ' + STAGES[next].name + '</button>' : ''), 'small end');
+    var w = H.win(H.endPic(G) + '<h3>' + (win ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p>' + U.record(G) + '<p>' + X.title(G) + (G.stage ? '. Keys: ' + G.keys + ' of 4' : G.mode ? '. Awake: ' + G.woke.length + ' of 9' : '. Stars: ' + ED.nStars(G) + ' of 4') + '.</p>' + (win && st === 'F' ? '<p>New: the Doorkeeper’s own starting cards, purple 1 to 5. Choose them under “Chapter and level”.</p>' : '') + '<button class="btn big" data-again="1">Play again</button>' + (win && plain && next ? '<button class="btn big" data-next="' + next + '">Next: ' + STAGES[next].name + '</button>' : ''), 'small end');
     H.sfx(win ? 'star' : 'low');
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-again],[data-next]'); if (!b) return; H.closeWin(); if (b.dataset.next) { U.stageId = b.dataset.next; ls('ed2-stage', U.stageId); } U.newGame(U.players); U.stage.intro(); });
   };

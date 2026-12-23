@@ -15,20 +15,20 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | River (first set) | 4 of 5 | 6 of 7 | 0 | 1 | 0 | 1 | incomplete |
 | rampart-and-vine | Taverns and basilicas | 6 of 8 | 8 of 8 | 0 | 2 | 0 | 0 | incomplete |
 | rampart-and-vine | Merchants and masons | 7 of 8 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
-| rampart-and-vine | Crown and outlaw | 3 of 3 | 3 of 5 | 1 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | Crown and outlaw | 3 of 3 | 4 of 5 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | The wyrm and the lady | 7 of 7 | 11 of 13 | 0 | 0 | 2 | 0 | incomplete |
+| rampart-and-vine | The wyrm and the lady | 7 of 7 | 12 of 13 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Watch keeps and hostages | 2 of 3 | 4 of 6 | 1 | 1 | 1 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| rampart-and-vine | Abbeys and reeves | 5 of 5 | 11 of 12 | 0 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
 | rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Spans, keeps and market auctions | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 10 of 13 | 2 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
@@ -77,7 +77,7 @@ Things and rules: how many are in with the published number and function. A box 
 | eternal-decks | Base box: stage E | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: stage F | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: Dusk versions of A to E | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
-| eternal-decks | Base box: Practice, Solo, story, titles | 2 of 3 | 2 of 4 | 0 | 0 | 3 | 0 | incomplete |
+| eternal-decks | Base box: Practice, Solo, story, titles | 3 of 3 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | final-approach | The base game | 53 of 55 | 33 of 36 | 0 | 4 | 0 | 1 | incomplete |
 | final-approach | Postcard Airports | 15 of 15 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | final-approach | Return Visits | 5 of 5 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
@@ -97,7 +97,7 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
-| hoardbreakers | Duskholm (box B) | 12 of 26 | 20 of 31 | 2 | 0 | 22 | 1 | incomplete |
+| hoardbreakers | Duskholm (box B) | 17 of 30 | 39 of 45 | 3 | 0 | 14 | 2 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
 | hollowbough | Old schemer cards | 0 of 8 | 0 of 9 | 0 | 17 | 0 | 0 | not started |
 | hollowbough | Fairground news cards | 0 of 14 | 0 of 10 | 0 | 24 | 0 | 0 | not started |
@@ -192,7 +192,7 @@ Things and rules: how many are in with the published number and function. A box 
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
-| thornbound | The base game | 27 of 29 | 40 of 42 | 1 | 3 | 0 | 0 | incomplete |
+| thornbound | The base game | 27 of 29 | 41 of 42 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
 | thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
@@ -239,7 +239,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | Leaders and two temples | 18 of 19 | 40 of 40 | 0 | 1 | 0 | 0 | incomplete |
 | vinegrave | The second story and two more temples | 22 of 26 | 31 of 32 | 1 | 2 | 2 | 0 | incomplete |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
+| vinegrave | Night and day temples | 11 of 13 | 19 of 19 | 1 | 1 | 0 | 0 | incomplete |
 | wickdeep | The base game | 19 of 24 | 382 of 402 | 10 | 14 | 1 | 0 | incomplete |
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
