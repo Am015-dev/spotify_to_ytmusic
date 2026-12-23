@@ -49,6 +49,7 @@
       { key: 'thanks', name: 'Short and Sweet', text: '3 points.', flat: 3 }
     ]
   };
+  R.lists = [['Ledge', R.ledges, function (l) { return l.high ? 'Step 3 or 4' : 'Step 1 or 2'; }], ['Sky', R.skies, '4 of the 7 are used, one per season'], ['Song', R.songs, 'Players + 2 lie by the bell']];
   HB.EXTRA = (HB.EXTRA || []).concat([{ box: 'ridge', cards: R.cards }]);
   if (typeof module === 'object' && module.exports) module.exports = R;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

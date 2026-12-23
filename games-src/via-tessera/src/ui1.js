@@ -8,7 +8,7 @@ function el(tag, attrs, parent) { var e = document.createElementNS(SVGNS, tag); 
 function icon(name, cls) { return '<svg viewBox="0 0 512 512" class="ic ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
 function gIcon(g, extra) { return '<span class="g ' + g + (extra ? ' ' + extra : '') + '" title="' + D.GOOD_NAME[g] + '">' + icon(g) + '</span>'; }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-var GOOD_COL = { brick: '#a8451f', food: '#e0b040', tool: '#55636f', wine: '#6e2a5e', cloth: '#2765a5', salt: '#f4f1ea' };
+var GOOD_COL = { brick: '#a8451f', food: '#e0b040', tool: '#55636f', wine: '#6e2a5e', cloth: '#2765a5', salt: '#f4f1ea', fish: '#2b7d92' };
 var PCOL = ['#c0301f', '#0f6b5f', '#2f4fa8', '#e3b016', '#3b3733', '#8d5a9b'], PDARK = ['#6e1509', '#053a33', '#152556', '#7a5a00', '#0d0b0a', '#3f1f4a'];
 var PDOT = { house: [0, 0.2], cart: [0, -0.06], ship: [0.14, -0.08] };   // where the mark sits: every seat but the first has its own, so colour is never the only sign
 var PMARK = ['', 'M0-46A46 46 0 1 1 0 46A46 46 0 1 1 0-46Z', 'M-70-22H70V22H-70Z', 'M-22-66H22V66H-22Z', 'M-20-64H20V-20H64V20H20V64H-20V20H-64V-20H-20Z', 'M0-72L62 42H-62Z'];   // dot, bar, post, plus, wedge (512 units)
@@ -20,6 +20,7 @@ var OWN_ICONS = {
   brick: 'M146 110H366V240H146ZM40 270H246V400H40ZM266 270H472V400H266Z',
   tool: 'M92 76H352L436 150H352V208H284V452H214V208H92Z',
   cloth: 'M176 60Q256 124 336 60L456 126L416 236L364 214V452H148V214L96 236L56 126Z',
+  fish: 'M40 256Q150 130 290 178Q330 192 366 232L472 150Q440 256 472 362L366 280Q330 320 290 334Q150 382 40 256ZM138 222A18 18 0 1 0 138 258A18 18 0 1 0 138 222Z',
   salt: 'M176 44H336L306 112H206ZM204 134H308Q438 226 438 350Q438 472 256 472Q74 472 74 350Q74 226 204 134Z',
   coins: 'M256 36A220 220 0 1 1 256 476A220 220 0 1 1 256 36ZM256 86A170 170 0 1 0 256 426A170 170 0 1 0 256 86ZM256 122A134 134 0 1 1 256 390A134 134 0 1 1 256 122Z',
   rose: 'M256 96A84 84 0 0 1 404 156A84 84 0 0 1 392 312A84 84 0 0 1 256 408A84 84 0 0 1 120 312A84 84 0 0 1 108 156A84 84 0 0 1 256 96ZM256 200A56 56 0 1 0 256 312A56 56 0 1 0 256 200Z',
@@ -48,6 +49,8 @@ function cardHTML(id, cls, extra) {
 function cardWhat(c) {
   if (c.act === 'spec') return 'Your ' + D.GOOD_NAME[c.spec] + ' cities make ' + D.GOOD_NAME[c.spec];
   if (c.acts) return dualWhat(c);
+  if (c.act === 'dipl' && lone() && G.lone.mode !== 'third') return 'Use one of Nemo’s open cards';
+  if (c.pm) return 'A region produces, 2 bonus goods, or taxes';
   if (c.act === 'merc') return 'Take ' + (c.coins || 3) + ' coins, then trade';
   return D.ACTS[c.act].what;
 }
@@ -64,7 +67,8 @@ var LPOS = {};  // city names (centre)
 function plaqueW(pv) { return 38 + pv.n.length * 9; }
 function hitArea(a, b) { var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h : 0; }
 function boxAt(x, y, w, h) { return [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; }
-function many() { return !!G && G.np > 2; }
+function seats() { return G ? G.pl.length : 2; }   // with Nemo one more than the players
+function many() { return seats() > 2; }
 // piles at a city, carts above ships. Two players: yours left, the rival's right. More: smaller pieces in columns, the fifth seat below
 function capSpot(pi, t) {
   if (!many()) return { x: pi ? 53 : -53, y: t === 'L' ? -19 : 23 };
@@ -75,14 +79,14 @@ var PLOT = [[-31, -17], [31, -17], [0, -31], [-37, 10], [37, 10], [0, -57]];   /
 function plot(pi) { return many() ? { x: PLOT[pi][0], y: PLOT[pi][1], s: 30 } : { x: pi ? 21 : -21, y: -28, s: 41 }; }
 // where stops and names go so that nothing covers anything else (greedy, a few passes; same result every time)
 function layoutBoard() {
-  var key = D.map + (many() ? G.np : 2); if (GEO.done === key) return;
+  var key = D.map + (many() ? seats() : 2); if (GEO.done === key) return;
   GEO = {}; PPOS = {}; LPOS = {};
   var solid = [];
   D.CITIES.forEach(function (c) {
-    if (isCap(c)) { solid.push(boxAt(c.x, c.y, 60, 60)); if (!many()) [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); else { solid.push(boxAt(c.x, c.y, G.np > 3 ? 200 : 180, 76)); if (G.np > 4) solid.push(boxAt(c.x, c.y + 50, 78, 36)); } return; }
+    if (isCap(c)) { solid.push(boxAt(c.x, c.y, 60, 60)); if (!many()) [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); else { solid.push(boxAt(c.x, c.y, seats() > 3 ? 200 : 180, 76)); if (seats() > 4) solid.push(boxAt(c.x, c.y + 50, 78, 36)); } return; }
     if (c.sq) { solid.push(boxAt(c.x, c.y, 110, 76)); return; }
     if (c.fort) { solid.push(boxAt(c.x, c.y - 2, 44, 50)); return; }
-    solid.push(boxAt(c.x, c.y, 44, 44), many() ? boxAt(c.x, c.y - 12, G.np > 3 ? 112 : 96, 68) : boxAt(c.x, c.y - 28, 80, 36));   // plate, house plots
+    solid.push(boxAt(c.x, c.y, 44, 44), many() ? boxAt(c.x, c.y - 12, seats() > 3 ? 112 : 96, 68) : boxAt(c.x, c.y - 28, 80, 36));   // plate, house plots
   });
   if (D.M.legend) { var lg0 = D.M.legend, lr = Math.ceil(D.PROVS.length / lg0[2]); solid.push([lg0[0] - 62, lg0[1] - 20, lg0[0] + (lg0[2] - 1) * lg0[3] + 62, lg0[1] + (lr - 1) * lg0[4] + 20]); }   // the signs stand in a corner of the board
   var stops = {}, box = !!D.M.np, SP = box ? 44 : 40, SW = box ? 150 : 40;   // the maps of the boxes are denser: stops may slide further to keep apart
@@ -231,10 +235,11 @@ function renderMap() {
     el('rect', { 'class': 'mkring', x: -w / 2 - 4, y: -20, width: w + 8, height: 40, rx: 11 }, g);
     el('rect', { 'class': 'mk', x: -w / 2, y: -16, width: w, height: 32, rx: 8 }, g);
     if (!mine && UI.selProv !== pv.id) g.lastChild.style.fill = VTART.tint(D, pn);   // the sign has the colour of its land
-    if (st.up && !st.g) { el('circle', { cx: -w / 2 + 16, r: 12.5, fill: '#fff8ec', stroke: '#2b2018', 'stroke-width': 1.5 }, g); el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = '?'; }
+    if (G.mk) { goodSVG('fish', -w / 2 + 16, 0, 25, g); if (st.f !== 1) { el('circle', { cx: -w / 2 + 5, cy: -11, r: 10, fill: st.f ? '#2b2018' : '#8a7a66', stroke: '#fff8ec', 'stroke-width': 1.5 }, g); el('text', { x: -w / 2 + 5, y: -10.5, 'class': 'num lt' }, g).textContent = st.f; } }
+    else if (st.up && !st.g) { el('circle', { cx: -w / 2 + 16, r: 12.5, fill: '#fff8ec', stroke: '#2b2018', 'stroke-width': 1.5 }, g); el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = '?'; }
     else goodSVG(st.up ? st.g : 'coins', -w / 2 + 16, 0, 25, g);
     if (D.M.flood && D.M.flood[G.flood] === pv.id) { el('circle', { cx: w / 2, cy: -14, r: 14, fill: '#4f9cc0', stroke: '#fff8ec', 'stroke-width': 1.5 }, g); goodSVG('food', w / 2, -14, 17, g); }
-    if (!st.up) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = D.BONUS_COIN[st.g];
+    if (!st.up && !G.mk) el('text', { x: -w / 2 + 16, y: 1, 'class': 'num' }, g).textContent = D.BONUS_COIN[st.g];
     el('text', { 'class': 'pl', x: 14, y: 1 }, g).textContent = pv.n;
     if (mine) { pieceSVG('house', me, w / 2 + 2, -16, 30, g); el('text', { x: w / 2 + 2, y: -14, 'class': 'num lt' }, g).textContent = mine; }
     el('rect', { 'class': 'hit', x: -w / 2 - 4, y: -23, width: w + 8, height: 46 }, g);
@@ -258,7 +263,7 @@ function renderMap() {
     el('circle', { 'class': 'ring', r: (cap ? CAP_R : CITY_R) + 4 }, g);
     el('circle', { r: cap ? CAP_R : CITY_R, cy: 2.5, fill: '#6b5236' }, g);
     el('circle', { 'class': 'disc', r: cap ? CAP_R : CITY_R }, g);
-    if (cap) el('use', { href: '#i-gate', x: -19, y: -20, width: 38, height: 38, fill: '#3b2416' }, g); else goodSVG(st.g, 0, 0, 27, g);
+    if (cap) el('use', { href: c.sail ? '#i-ship' : '#i-gate', x: -19, y: -20, width: 38, height: 38, fill: '#3b2416' }, g); else goodSVG(st.g, 0, 0, 27, g);
     if (st) st.h.forEach(function (pi) { var q = plot(pi), h = pieceSVG('house', pi, q.x, q.y, q.s, g); h.classList.add('house'); h.setAttribute('data-own', pi); });
     el('circle', { 'class': 'hit', r: 25 }, g);
     if (tg.city[c.id] && tg.city[c.id].cost) costBadge(g, tg.city[c.id].cost, c, priced);
@@ -314,7 +319,7 @@ function targets() {
     ms.forEach(function (m) { t.city[m.c] = {}; });
   } else if (pd.h === 'pref') {
     ms.forEach(function (m) { if (m.t === 'prov') t.prov[m.p] = 1; });
-  } else if (pd.h === 'colo' || pd.h === 'trib') {
+  } else if (pd.h === 'colo' || pd.h === 'trib' || pd.h === 'crew') {
     ms.forEach(function (m) { if (m.t === 'place' || m.t === 'fort') t.city[m.c] = t.city[m.c] || {}; });
   }
   return t;
@@ -389,7 +394,7 @@ function zoomBy(f, cx, cy) {
   setView({ x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k, w: w });
 }
 // first view: the whole board on a big screen; on a phone, leaning over the capital (drag to look around)
-function homeView() { var w = homeW(), bb = boardBox(), c = VT.CITY[D.CAPITAL]; animView({ x: c.x - w / 2, y: c.y - w * bb.h / bb.w / 2, w: w }); }
+function homeView() { var w = homeW(), bb = boardBox(), c = D.M.SAIL ? { x: VTART.W / 2, y: VTART.H / 2 } : VT.CITY[D.CAPITAL]; animView({ x: c.x - w / 2, y: c.y - w * bb.h / bb.w / 2, w: w }); }
 // follow: bring the glowing targets (and the picked piece) into view
 function frameTargets() {
   var t = targets(), pts = [], pi = VT.sideToAct(G);
@@ -438,11 +443,11 @@ function renderRace() {
   var h = '', cur = G.phase === 'play' ? VT.sideToAct(G) : -1;
   G.pl.forEach(function (p, i) {
     var turn = cur === i;
-    h += '<button type="button" class="strip pl' + i + (turn ? ' turn' : '') + '" data-pl="' + i + '" aria-label="' + esc(p.name) + ': ' + VT.score(G, i).total + ' points. Open details">' + pIcon('house', i) + '<span class="nm">' + esc(p.name) + (teamed() ? '<small> team ' + teamTotal(i) + '</small>' : '') + '</span><b class="sc" data-engine-score="' + i + '">' + VT.score(G, i).total + '</b>' +
-      '<span class="cnt"><span title="Coins">' + COIN + p.coins + '</span><span title="Houses built">' + icon('house') + p.houses.length + '</span><span title="Carts and ships on the map">' + icon('cart') + VT.onBoard(p) + '</span><span title="Cards in hand">' + icon('cards') + p.hand.length + '</span></span>' +
+    h += '<button type="button" class="strip pl' + i + (turn ? ' turn' : '') + '" data-pl="' + i + '" aria-label="' + esc(p.name) + ': ' + VT.score(G, i).total + ' points. Open details">' + pIcon('house', i) + '<span class="nm">' + esc(p.name) + (teamed() && !lone() ? '<small> team ' + teamTotal(i) + '</small>' : '') + '</span><b class="sc" data-engine-score="' + i + '">' + VT.score(G, i).total + '</b>' +
+      '<span class="cnt"><span title="Coins">' + COIN + p.coins + '</span>' + (G.mk ? '<span title="Fish">' + icon('fish') + p.fish + '</span>' : '') + '<span title="Houses built">' + icon('house') + p.houses.length + '</span><span title="Carts and ships on the map">' + icon('cart') + VT.onBoard(p) + '</span><span title="Cards in hand">' + icon('cards') + p.hand.length + '</span></span>' +
       (UI.recaps && UI.recaps[i] ? '<span class="rc">' + esc(UI.recaps[i]) + '</span>' : '') + '</button>';
   });
-  $('#race').innerHTML = h; $('#race').style.setProperty('--np', G.np); document.body.classList.toggle('many', G.np > 2); document.body.classList.toggle('five', G.np > 4); renderPts();
+  $('#race').innerHTML = h; $('#race').style.setProperty('--np', seats()); document.body.classList.toggle('many', many()); document.body.classList.toggle('five', seats() > 4); renderPts();
   var mleft = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   $('#mktn').textContent = mleft; $('#mktb').setAttribute('aria-label', 'Market: ' + mleft + ' cards left, the game ends at 0'); $('#mktb').classList.toggle('low', mleft <= 3);
 }
@@ -452,6 +457,7 @@ function renderStore() {
   function pile(tok, n, tip) { return '<span class="sl' + (n ? '' : ' none') + '" data-tip="' + esc(tip) + '">' + tok + '<b>' + n + '</b></span>'; }
   var h = '<button type="button" class="storebtn" id="storeb" aria-label="Your storehouse: ' + used + ' of ' + VT.slots(p) + ' spaces used">';
   VT.goodsOf(p).forEach(function (g) { h += pile(gIcon(g), p.goods[g], cap1(D.GOOD_NAME[g]) + ': you hold ' + p.goods[g] + (g === 'salt' ? '. It stands for any other good' : '. Worth ' + D.PRICE[g] + ' coins each')); });
+  if (G.mk) h += pile(gIcon('fish'), p.fish, 'You hold ' + word(p.fish, 'fish', 'fish') + '. Pay with them at the fish market, before your card. 2 fish share a space');
   [['L', 'cart', 'carts'], ['S', 'ship', 'ships']].forEach(function (k) { var n = p.cols.filter(function (c) { return !c.at && c.t === k[0]; }).length; h += pile(pIcon(k[1], pi), n, word(n, k[1], k[2]) + ' waiting. The Settler puts them on the map'); });
   h += '<span class="room" data-tip="' + used + ' of ' + VT.slots(p) + ' storehouse spaces used"><b>' + used + '/' + VT.slots(p) + '</b>full</span><span class="coins" data-engine="G.pl[' + pi + '].coins" data-tip="You have ' + word(p.coins, 'coin', 'coins') + '">' + COIN + '<b>' + p.coins + '</b></span></button>';
   $('#store').innerHTML = h;

@@ -70,7 +70,7 @@ T('G4b',()=>{
 // ---- Graft 8b: two Thorns at set-up, one more in year().
 T('G8b',()=>{
   const G=fresh({});const p=human(G);
-  G.sim.g={8:'b'};G.sim.main=0;G.sim.side=[];G.sim.deck=[11,12,13];G.fav.h=p;
+  G.sim.g={8:'b'};G.sim.main=11;G.sim.side=[];G.sim.deck=[12,13];G.fav.h=p;
   TB.solo.start();
   ok(G.sim.main===11,'main is '+G.sim.main+', want 11');
   ok(G.sim.side.join()==='12','side is '+G.sim.side.join()+', want 12');
@@ -211,7 +211,7 @@ T('G8a',()=>{
   ok(G.fav.h===h,'the Favour moved to '+G.fav.h);
 });
 
-// Graft 11: a draw that reshuffles loses one random tier-3 card (a), or tier 2 (else tier 1) (b).
+// Graft 11: a draw that reshuffles loses one random tier-3 card (a), or tier 1 (else tier 2) (b).
 T('G11a',()=>{
   const G=fresh({});const s=G.sim.s,P=G.pl[s];
   G.sim.g={11:'a'};
@@ -226,15 +226,15 @@ T('G11b',()=>{
   const G=fresh({});const s=G.sim.s,P=G.pl[s];
   G.sim.g={11:'b'};
   const t2=tierIds(2),t1=tierIds(1),t3=tierIds(3);ok(t2.length&&t1.length&&t3.length,'missing tier card');
-  // A tier-2 card goes to the Lost Pile.
-  P.deck=[];P.disc=[s*100+t2[0],s*100+t1[0]];
+  // A tier-1 card goes to the Lost Pile.
+  P.deck=[];P.disc=[s*100+t1[0],s*100+t2[0]];
   const got=TB.solo.draw();
-  ok(G.lost.includes(s*100+t2[0]),'the tier-2 card is not in the Lost Pile');
-  ok(got===s*100+t1[0],'draw returned '+got+', want the tier-1 card');
-  // With no tier-2 card, a tier-1 card goes to the Lost Pile.
-  P.deck=[];P.disc=[s*100+t1[0],s*100+t3[0]];
-  const got2=TB.solo.draw();
   ok(G.lost.includes(s*100+t1[0]),'the tier-1 card is not in the Lost Pile');
+  ok(got===s*100+t2[0],'draw returned '+got+', want the tier-2 card');
+  // With no tier-1 card, a tier-2 card goes to the Lost Pile.
+  P.deck=[];P.disc=[s*100+t2[0],s*100+t3[0]];
+  const got2=TB.solo.draw();
+  ok(G.lost.includes(s*100+t2[0]),'the tier-2 card is not in the Lost Pile');
   ok(got2===s*100+t3[0],'second draw returned '+got2+', want the tier-3 card');
 });
 
@@ -319,6 +319,124 @@ T('G30b',()=>{
   const G=fresh({});const s=G.sim.s;G.sim.g={30:'b'};
   const id=s*100+50+5;
   ok(I.cdef(id).s===8,'seed value '+I.cdef(id).s+', want 8');
+});
+
+// ---- Graft 15: a tie of a player and the Bramble (a: first tied player on the Order Track, b: the Bramble); equal Influence ranks likewise.
+T('G15a',()=>{
+  const G=fresh({});const s=G.sim.s,p=human(G);
+  G.sim.g={15:'a'};G.order=[s,p];
+  const w=TB.solo.tie15([s,p]);
+  ok(w.length===1&&w[0]===p,'tie winners '+w.join()+', want the player '+p);
+  ok(TB.solo.rank15(p,s)<0,'equal Influence: the player does not rank first');
+});
+T('G15b',()=>{
+  const G=fresh({});const s=G.sim.s,p=human(G);
+  G.sim.g={15:'b'};G.order=[p,s];
+  const w=TB.solo.tie15([p,s]);
+  ok(w.length===1&&w[0]===s,'tie winners '+w.join()+', want the Bramble '+s);
+  ok(TB.solo.rank15(p,s)>0,'equal Influence: the Bramble does not rank after the player');
+});
+
+// ---- Graft 17: Supporters count 2 each for players (a) or the Bramble (b).
+function strengthScene(){
+  const G=fresh({});const s=G.sim.s,p=human(G);
+  G.clash={r:0,parts:[p,s],cards:{[p]:[],[s]:[]},bonus:{}};
+  return {G,s,p};
+}
+T('G17a',()=>{
+  const {G,p}=strengthScene();
+  G.sim.g={17:'a'};G.pl[p].supp.r[0]=2;
+  const v=I.clashStrength(p);
+  ok(v===4,'player strength '+v+', want 4 (2 Supporters at 2 each)');
+});
+T('G17b',()=>{
+  const {G,s}=strengthScene();
+  G.sim.g={17:'b'};G.pl[s].supp.r[0]=2;
+  const v=I.clashStrength(s);
+  ok(v===4,'Bramble strength '+v+', want 4 (2 Supporters at 2 each)');
+});
+
+// ---- Graft 18: Heirs are Invulnerable (a: players' Heirs; b: the Bramble's Heirs, which go back to the deck top without a token at Winter).
+T('G18a',()=>{
+  const G=fresh({});const p=human(G);
+  G.sim.g={18:'a'};TB.test.put(G,p*100+13,'up',0);
+  ok(I.eff(p*100+13).tr.has('inv'),'the player Heir is not Invulnerable');
+});
+T('G18b',()=>{
+  const G=fresh({});const s=G.sim.s;
+  G.sim.g={18:'b'};TB.test.put(G,s*100+109-100,'up',0);
+  ok(I.eff(s*100+9).tr.has('inv'),'the Bramble Heir is not Invulnerable');
+  G.pl[s].deck=[];
+  TB.solo.heirReturn();
+  ok(G.pl[s].deck[0]===s*100+9,'the Heir without a token is not on top of the deck');
+  ok(!G.reg[0].up.includes(s*100+9),'the Heir is still Active');
+});
+
+// ---- Graft 19: Heirs are Deadly (a: players' Heirs; b: the Bramble's Heirs).
+T('G19a',()=>{
+  const G=fresh({});const p=human(G);
+  G.sim.g={19:'a'};TB.test.put(G,p*100+13,'up',0);
+  ok(I.eff(p*100+13).cm.deadly,'the player Heir is not Deadly');
+});
+T('G19b',()=>{
+  const G=fresh({});const s=G.sim.s;
+  G.sim.g={19:'b'};TB.test.put(G,s*100+9,'up',0);
+  ok(I.eff(s*100+9).cm.deadly,'the Bramble Heir is not Deadly');
+});
+
+// ---- Graft 22: a: the Bramble's cards lose Resilient; b: with Deadly, a card is Invulnerable.
+T('G22a',()=>{
+  const G=fresh({});const s=G.sim.s;
+  G.sim.g={22:'a'};TB.test.put(G,s*100+9,'up',0);
+  ok(!I.eff(s*100+9).tr.has('res'),'the Bramble card is still Resilient');
+});
+T('G22b',()=>{
+  const G=fresh({});const s=G.sim.s;
+  G.sim.g={22:'b'};TB.test.put(G,s*100+8,'up',0);
+  const e=I.eff(s*100+8);
+  ok(e.cm.deadly,'precondition: the card is not Deadly');
+  ok(e.tr.has('inv'),'the Deadly Bramble card is not Invulnerable');
+});
+
+// ---- Graft 23: the Herald reward is nothing (a) or twice (b).
+function heraldScene(){
+  const G=fresh({});const s=G.sim.s,P=G.pl[s];
+  G.sim.cw=3;G.sim.co={relics:0,secrets:0,oaths:0};
+  P.herald=0;G.agI=0;
+  return {G,P};
+}
+T('G23a',()=>{
+  const {G,P}=heraldScene();
+  G.sim.g={23:'a'};
+  const before=P.inf;
+  TB.solo.heraldReward(0);
+  ok(P.inf-before===0,'gained '+(P.inf-before)+', want 0');
+});
+T('G23b',()=>{
+  const {G,P}=heraldScene();
+  G.sim.g={23:'b'};
+  const before=P.inf;
+  TB.solo.heraldReward(0);
+  ok(P.inf-before===2,'gained '+(P.inf-before)+', want 2');
+});
+
+// ---- Graft 28: after a Night with an Eliminated card (a: each player chooses; b: by the wish suit).
+T('G28a',()=>{
+  const G=fresh({});const s=G.sim.s,p=human(G);
+  G.sim.g={28:'a'};G.sim.cw=3;G.agI=0;
+  TB.solo.solFallen();
+  const asks=G.ag.filter(x=>x.h==='sol28');
+  ok(asks.length===1&&asks[0].d.seat===p,'queued '+asks.length+' sol28 steps, want one for the player');
+  void s;
+});
+T('G28b',()=>{
+  const G=fresh({});const s=G.sim.s,P=G.pl[s];
+  G.sim.g={28:'b'};G.sim.cw=3;G.agI=0;
+  P.lore=0;const before=P.inf;
+  TB.solo.solFallen();
+  // Will card 3's top wish is secrets: the Bramble gains 1 Lore, no Influence.
+  ok(P.lore===1,'lore is '+P.lore+', want 1');
+  ok(P.inf===before,'Influence changed by '+(P.inf-before)+', want 0');
 });
 
 console.log(pass+' passed, '+fail+' failed');
