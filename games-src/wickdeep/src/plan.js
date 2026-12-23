@@ -84,7 +84,7 @@
       h.items.forEach(function (it) { if (it.st === 'ok') v += 1; });
     });
     var on = live.filter(function (h) { return h.pos && !h.cond.inv; }), fear = 0;
-    foes.forEach(function (f) { if (f.cond.stn || f.cond.dis) return; var d = 99; on.forEach(function (h) { d = Math.min(d, E.rdist(G, f.pos, h.pos)); }); if (d < 20) fear += threat(G, f.type, f.elite, f.kind === 'boss', f.cond.imm ? d + 3 : d); });
+    G.figs.forEach(function (f) { if (f.team !== 'm' || f.kind === 'obj' || !f.pos || f.cond.stn || f.cond.dis) return; var d = 99; on.forEach(function (h) { d = Math.min(d, E.rdist(G, f.pos, h.pos)); }); if (d < 20) fear += threat(G, f.type, f.elite, f.kind === 'boss', f.cond.imm ? d + 3 : d); });
     G.place.forEach(function (p) { if (p.L.m && !G.rev[G.hex[p.k].room] && !(s.hard || {})[p.L.m]) fear += 0.8 * threat(G, p.L.m, p.elite, 0, 4); }); v -= T.fear * fear;
     // where to: foes in sight, else the goal and the doors
     var A = AI.foes(G, live[0] || { team: 'h' }), run = /escape|reach|loot|look|pull|light|free/.test(aim.t), goal = AI.goalHexes(G);
@@ -96,7 +96,7 @@
     live.forEach(function (h) { v += 0.4 * h.coins; });
     return v;
   }
-  PL.W = { foe: 2, kill: 4, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1, save: 6, spare: 0.6 };
+  PL.W = { foe: 2, kill: 9, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1, save: 6, spare: 1.5 };
 
   // ---------- one hero's turn: every sensible way to play it ----------
   function mine(G, id) { return !G.done && G.phase === 'turns' && G.cur === id && G.ask && G.ask.id === id && G.ask.h !== 'block' && G.ask.h !== 'guard'; }

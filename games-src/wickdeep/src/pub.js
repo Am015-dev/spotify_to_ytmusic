@@ -157,7 +157,7 @@
     outro: ['Morning comes in through the holes they made. One tunnel goes further down than the rest.'],
     lines: { start: ['Warden: Backs together. Eat something. They are coming.', 'Ratter: One round to choose your ground. Use it.'] },
     foes: {}, legend: { 1: { rm: 1 } },
-    map: ['A.B....C.A', '..B..A....', '.C......B.', 'E........B', '####..####', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
+    map: ['A.B....C.A', '..B..A....', '.C..^^.B..', 'E..^..^..B', '####^^####', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
     rules: [{ on: 'start', say: 'The first wave.', if: function (Q) { return Q.round >= 2; }, do: function (Q) { Q.place('mother 0 / 3n / 3e', 'A'); Q.place('mother 4n / 4e / 4n', 'B'); Q.place('mother 2e / 0 / 2e', 'C'); Q.place('mother 0 / 1n / 1e', 'E'); } },
       { on: 'start', say: 'The second wave. Something flutters inside them.', if: function (Q) { return Q.fired(0) && Q.round > 2 && !Q.foes(); }, do: function (Q) { Q.place('motherC1 0 / 3e / 3n', 'A'); Q.place('motherC1 4n / 0 / 4e', 'B'); Q.place('motherC1 0 / 2n / 0', 'C'); Q.place('motherC1 1e / 1n / 1n', 'E'); } },
       { on: 'start', say: 'The last wave. These burst, and then it is quiet.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
