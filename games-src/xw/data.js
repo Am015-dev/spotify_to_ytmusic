@@ -2,7 +2,7 @@
 // Dial rows are speeds 0..5, columns: turn L, bank L, straight, bank R, turn R, K-turn. 0 = none, 1 white, 2 green, 3 red.
 const FACTIONS=[{n:'Free Compact',col:0},{n:'Iron Armada',col:1}];
 const COLKEY=['w','w','g','r'];
-function dialFrom(rows){const out=[];const T=[['T',-1],['B',-1],['S',0],['B',1],['T',1],['K',0],['L',-1],['L',1]];rows.forEach((r,sp)=>r.forEach((v,j)=>{if(v&&T[j])out.push({s:sp,t:T[j][0],d:T[j][1],c:['','w','g','r'][v]})}));return out}
+function dialFrom(rows){const out=[];const T=[['T',-1],['B',-1],['S',0],['B',1],['T',1],['K',0],['L',-1],['L',1],['H',-1],['H',1]];rows.forEach((r,sp)=>r.forEach((v,j)=>{if(v&&T[j])out.push({s:sp,t:T[j][0],d:T[j][1],c:['','w','g','r'][v]})}));return out}
 const SHIPS={
   lancer:{n:'Lancer heavy fighter',model:'lance',atk:3,agi:2,hull:3,sh:2,acts:['F','TL'],dial:dialFrom([[0,0,0,0,0,0],[0,2,2,2,0,0],[1,1,2,1,1,0],[1,1,1,1,1,0],[0,0,1,0,0,3]])},
   talon:{n:'Talon light fighter',model:'shard',atk:2,agi:3,hull:3,sh:0,acts:['F','BR','E'],dial:dialFrom([[0,0,0,0,0,0],[1,0,0,0,1,0],[1,2,2,2,1,0],[1,1,2,1,1,3],[0,0,1,0,0,3],[0,0,1,0,0,0]])}};
@@ -42,7 +42,7 @@ const DAMAGE={
   flare:{n:'Thruster Flare',tr:'Ship',k:'thrust',t:'Receive 1 stress token at once. Then flip this card facedown.',x:2},
   glitch:{n:'Weapon Glitch',tr:'Ship',k:'weak',t:'Reduce your primary weapon value by 1 (minimum 0). Action: roll 1 attack die; on a hit or crit, flip this card facedown.',x:2,fix:'hitcrit'}};
 const DAMAGE_TOTAL=Object.values(DAMAGE).reduce((a,d)=>a+d.x,0);
-function buildDamageDeck(){const d=[];for(const k in DAMAGE)for(let i=0;i<DAMAGE[k].x;i++)d.push(k);return d}
+function buildDamageDeck(){const d=[];const n=G&&G.ex&&G.ex.x13?'x2':'x';for(const k in DAMAGE)for(let i=0;i<(DAMAGE[k][n]||0);i++)d.push(k);return d}
 const EXPS=[];// filled by exp.js
 function pilotCost(e){return PILOTS[e.p].pts+(e.u||[]).reduce((a,u)=>a+UPGRADES[u].pts,0)}
 function squadCost(sq){return sq.reduce((a,e)=>a+pilotCost(e),0)}

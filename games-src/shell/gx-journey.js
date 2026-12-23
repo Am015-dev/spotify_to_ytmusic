@@ -96,11 +96,11 @@
     W = { L: L, wide: isW, svg: svg, world: world, map: map, head: head, back: back, put: put, sg: sg, off: off, at: at, o: o };
     signs(); if (!isW) map.scrollTop = L.stops[at][1] / L.h * svg.getBoundingClientRect().height - map.clientHeight * .6;
     if (o.at == null) callout(cur);
-    SHOWN = { w: root.innerWidth, h: root.innerHeight };
+    SHOWN = { w: root.innerWidth, h: root.innerHeight, l: world.offsetWidth };
   };
 
   // where a point of the drawing is, in pixels of the world element
-  function px(x, y) { var m = W.svg.getScreenCTM(), b = W.world.getBoundingClientRect(); return [x * m.a + m.e - b.left, y * m.d + m.f - b.top, m.a]; }
+  function px(x, y) { var m = W.svg.getScreenCTM(), b = W.world.getBoundingClientRect(), z = b.width / W.world.offsetWidth || 1; return [(x * m.a + m.e - b.left) / z, (y * m.d + m.f - b.top) / z, m.a / z]; }   // z: the root zoom of gx-wide.js
   function signs() {
     A.data().acts.forEach(function (a, i) {
       var q = W.L.signs[i], p = px(q[0], q[1]), e = el('div', 'gxj-sign', '<b>' + esc(a.title) + '</b>'); W.world.appendChild(e);
@@ -205,7 +205,7 @@
   }
 
   if (root && root.addEventListener) root.addEventListener('resize', function () {
-    if (!W || !W.svg.isConnected || !SHOWN || (SHOWN.w === root.innerWidth && SHOWN.h === root.innerHeight) || W.map.parentNode.querySelector('.gxj-scrim')) return;
+    if (!W || !W.svg.isConnected || !SHOWN || (SHOWN.w === root.innerWidth && SHOWN.h === root.innerHeight && SHOWN.l === W.world.offsetWidth) || W.map.parentNode.querySelector('.gxj-scrim')) return;
     GXJ.map(W.o);
   });
   if (doc) root.GXJ = GXJ;

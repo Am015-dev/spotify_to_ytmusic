@@ -21,7 +21,7 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   if(G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o))))sc-=9;
   else{const tp=tplPoints(s,b,m,6);if(G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)}))sc-=4.5}
   for(const f of friends)if(polyOverlap(corners(p,b),corners(f.p,B(f.s))))sc-=f.now?7:4;// wingmen still sitting where we'll end, or ending there first
-  if(m.c==='r')sc-=s.stress?8:1.6;if(m.c==='g'&&s.stress)sc+=1.8;if((m.t==='K'||m.t==='L')&&!s.stress)sc+=.4;
+  if(m.c==='r')sc-=s.stress?8:1.6;if(m.c==='g'&&s.stress)sc+=1.8;if('KLH'.includes(m.t)&&!s.stress)sc+=.4;
   const ed=Math.min(p.x,p.y,MAT-p.x,MAT-p.y),lim=b/2+50;if(ed<lim)sc-=(lim-ed)/12;// big bases need more room from the edge
   let off=0,def=0,near=1e9;
   for(const [e,poses] of enemyPoses){let o=0,d=0;for(const ep of poses){o+=threatTo(s,p,e,ep)*(1+1.4/Math.max(1,remaining(e)));d+=threatTo(e,ep,s,p);near=Math.min(near,len(sub(ep,p)))}off+=o/poses.length;def+=d/poses.length}
@@ -99,7 +99,7 @@ function aiFerro(s){return !weaponsFor(s).length&&enemiesOf(s).some(e=>threatTo(
 function aiPrey(s,d){return remaining(d)<=3}// stress is worth it when the extra die may finish the target
 function aiOrrin(y,s){return y.stress===0}// take a friend's stress only while unstressed
 function aiBrakk(d,c,faceup){const D=DAMAGE[c];if(hullDmg(d)+(faceup&&D.k==='direct'?2:1)>=d.hull)return true;return faceup&&critRank(c)>=2}// save it for a nasty crit or a killing blow
-function critRank(c){return ({direct:5,cockpit:4,blinded:3,weak:3,engine:2,frame:2,fire:2,noact:2,wounded:2,breach:2,stunned:1}[DAMAGE[c].k]||1)}
+function critRank(c){return ({direct:5,cockpit:4,noatk:4,faceup:3,weak2:3,noact2:3,loose:2,shaken:1,stunned2:1,blinded:3,weak:3,engine:2,frame:2,fire:2,noact:2,wounded:2,breach:2,stunned:1}[DAMAGE[c].k]||1)}
 function aiMaarek(three){let b=0;three.forEach((c,i)=>{if(critRank(c)>critRank(three[b]))b=i});return b}
 // dice the computer rerolls: blanks, and focus results it can't turn into anything
 function aiRerollAtk(s,pool,max){const A=G.atk,d=ship(A.d);const canF=(s.focus>0&&!pilotHas(d,'hex'))||(s.flags.dead&&!A.used.includes('dead'));
@@ -119,10 +119,12 @@ function aiAmod(){const A=G.atk,s=ship(A.a);const mods=atkMods();const has=k=>mo
   for(const k of ['horace','wailer','joren','krell','iveth','hunter','lone','dorn'])if(has(k)&&aiRerollAtk(s,rerollPool(k),rerollMax(k)).length)return k;
   if(has('jax')&&cnt(A.dice,'hit')+cnt(A.dice,'crit')<A.dice.length/3)return 'jax';
   if(has('tl')&&aiRerollAtk(s,rerollPool('tl'),99).length)return 'tl';
-  for(const k of ['harrow','vika','halden','ansel','gutter','hired','h2c','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
-  if(has('esme')&&!has('focus'))return 'esme';if(has('calc')&&cnt(A.dice,'focus')===1)return 'calc';if(has('focus'))return 'focus';return 'done'}
+  if(has('omend')&&cnt(A.dice,'hit')+cnt(A.dice,'crit')<A.dice.length)return 'omend';
+  if(has('wired')&&!has('focus')&&!has('rafe'))return 'wired';
+  for(const k of ['rafe','harrow','vika','halden','ansel','gutter','hired','h2c','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
+  if(has('guide')&&!has('focus'))return 'guide';if(has('esme')&&!has('focus'))return 'esme';if(has('calc')&&cnt(A.dice,'focus')===1)return 'calc';if(has('focus'))return 'focus';return 'done'}
 function aiDmod(){const A=G.atk,d=ship(A.d);const mods=defMods();const r=preview(A);if(r.hits+r.crits===0)return 'done';
-  for(const k of ['instr','ibtd','lone','dorn','ophel'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='dust'))return 'dust';if(mods.find(m=>m.k==='reflex'))return 'reflex';if(mods.find(m=>m.k==='kael'))return 'kael';
+  if(mods.find(m=>m.k==='rafe'))return 'rafe';if(mods.find(m=>m.k==='wired')&&!d.focus)return 'wired';for(const k of ['instr','ibtd','lone','dorn','ophel'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='dust'))return 'dust';if(mods.find(m=>m.k==='reflex'))return 'reflex';if(mods.find(m=>m.k==='kael'))return 'kael';
   const incoming=r.hits+r.crits;
   if(mods.find(m=>m.k==='focus')&&(d.fired||incoming>=1))return 'focus';if(mods.find(m=>m.k==='evade'))return 'evade';return 'done'}
 function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const k=sideToAct();if(k<0||isHuman(k))return;

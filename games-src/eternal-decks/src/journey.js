@@ -39,7 +39,7 @@
   }
   if (window.GXC && CA) {
     migrate();
-    var FIG = {}, BG = {}, THING = {};
+    var FIG = {}, BG = {}, THING = {}, WOKEN = true;
     ['you', 'wren', 'owl', 'dark', 'tide', 'ash', 'salt', 'crown', 'fox', 'bones', 'brew', 'count', 'mirror', 'maze', 'dust', 'ruff', 'ember', 'snow', 'lantern', 'clay'].forEach(function (w) {
       var kid = w === 'you' || w === 'wren', src = function (m) { return ART + 'f-' + w + '-' + m + '.webp'; }, f = FIG[w] = { box: [212, 314], size: kid ? .94 : w === 'dark' ? 1.12 : w === 'tide' ? 1.1 : 1, hand: [160, 210], glides: w === 'tide' || w === 'lantern' };
       if (kid) { f.moods = ['sad', 'oh', 'cross', 'flat', 'glad']; f.src = { '': src('calm'), glad: src('happy'), sad: src('sad'), oh: src('oh'), cross: src('grump'), flat: src('sad') }; }
@@ -50,7 +50,8 @@
     FIG.soft = Object.assign({}, FIG.dark, { src: Object.assign({}, FIG.dark.src, { '': FIG.dark.src.sad }) });   // the Long Dark once he has told the truth: sad when he says nothing
     JMAP.IDS.concat('morning').forEach(function (r) { BG[r] = { box: [420, 190], src: ART + 'r-' + r + '.webp' }; });
     ['list', 'fold', 'mug', 'candle', 'key', 'arm', 'blanket', 'horn', 'duck', 'zz', 'note', 'drop', 'star'].forEach(function (t) { THING[t] = { box: [104, 108], src: ART + 't-' + t + '.webp', size: t === 'blanket' || t === 'horn' ? 1.3 : 1.1 }; });
-    if (window.GXStory && window.JSTORY) GXStory.init({ story: JSTORY, figures: FIG, things: THING, backdrops: BG, theme: 'ed-story', frame: 'none',
+    if (window.GXStory && window.JSTORY) GXStory.init({ story: JSTORY, lines: function (id, phase) { WOKEN = phase === 'won'; },   // before a stop and after a loss the Sleeper is still cross, also while others speak
+      figures: function (w) { var f = FIG[w]; return !f || WOKEN || /^(you|wren|bones|dark|soft)$/.test(w) ? f : Object.assign({}, f, { src: Object.assign({}, f.src, { '': f.src.cross }) }); }, things: THING, backdrops: BG, theme: 'ed-story', frame: 'none',
       colours: { you: '#a83a34', wren: '#2f6288', bones: '#5a5268', dark: '#5f568f', soft: '#5f568f', tide: '#1f5f7c', owl: '#5e4538', ash: '#a94c45', salt: '#2f7276', crown: '#7d2436', fox: '#8a2f6a', brew: '#5f7748', count: '#4a3a68', mirror: '#85507a', maze: '#6b4030', dust: '#6d5a34', ruff: '#94600f', ember: '#a8481c', snow: '#33658c', lantern: '#4a5a80', clay: '#8a4630' } });
     var story = window.GXStory && window.JSTORY ? GXStory.hooks({ how: function (d, r) { return U.G && U.G.bonus.length === 0 && !U.G.plus && d.setup.mode !== 'practice' ? 'close' : r.stars === 3 ? 'big' : ''; } }) : {};
     // the mug of cocoa: what a won stop earns

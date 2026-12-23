@@ -73,6 +73,8 @@ document.addEventListener('click',e=>{
    case 'mode':sv.mode=t.dataset.v;if(t.dataset.go){startFromSetup();break}renderStart();break;
     case 'np':sv.np=+t.dataset.v;UI.soloList=0;renderStart();break;
     // solo: the Bramble as the opponent (choice kept in tb_solo, own list in tb_solo_own)
+    case 'adv':try{localStorage.setItem('tb_adv',t.dataset.v)}catch(e){}renderStart();break;
+    case 'join':try{localStorage.setItem('tb_join',t.dataset.v)}catch(e){}UI.soloList=0;renderStart();break;
     case 'solop':soloSet(t.dataset.v);UI.soloList=0;renderStart();break;
     case 'solob':UI.soloList=1;renderStart();break;
     case 'soloback':UI.soloList=0;UI.soloOpen=0;renderStart();break;

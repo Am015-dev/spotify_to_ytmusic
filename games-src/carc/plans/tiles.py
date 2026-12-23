@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tiles of the added boxes, read from public tile pictures. Writes ../game/src/exp-data.js.
-hill = tie-breaker hill, vin = vineyard, split = one side shared by two pieces (1 = side 1 by both towns, 2 = side 1 by both fields), own = our own face (the published one is not public).
+hill = tie-breaker hill, vin = vineyard, split = one side shared by two pieces (1 = side 1 by both towns, 2 = side 1 by both fields), own = our own face (the published one is not public). cir = circus ring, acr = acrobat spots: all faces of set ci are our own, only the counts are published.
 Line: id | set | name | copies | edges NESW | towns | roads | fields | flags. Sides 0..3 = N,E,S,W; halves 0..7 clockwise from the NW corner.
 Towns "01p" = sides 0 and 1 with a banner, "02pp" two banners; roads "23"; fields "4567" or "in01" = no half edge, touches towns 0 and 1."""
 import json, os
@@ -95,6 +95,24 @@ HI_F_v|hi|Vineyard in the fields|1|FFFF|||01234567|vin=1 own=1
 HI_C_v|hi|Town edge and a vineyard|1|CFFF|0||234567|vin=1 own=1
 HI_Rr_v|hi|Bend round a vineyard|1|FFRR||23|012347 56|vin=1 own=1
 HI_CRR_v|hi|Town edge, straight road, vineyard|1|CRFR|0|13|27 3456|vin=1 own=1
+CI_C|ci|Ring by a town edge|1|CFFF|0||234567|cir=1
+CI_Cc|ci|Ring by a corner town|1|CCFF|01||4567|cir=1
+CI_CFc|ci|Ring between two towns|1|CFCF|0 2||23 67|cir=1
+CI_Ccc|ci|Ring before a town of three sides|1|CCCF|012||67|cir=1
+CI_CFR|ci|Road from a ring by a town edge|1|CFRF|0|2|234 567|cir=1
+CI_CcR|ci|Corner town and a road to the ring|1|CCRF|01|2|4 567|cir=1
+CI_CRR|ci|Town edge, two roads meet at the ring|1|CRRF|0|1 2|2 34 567|cir=1
+CI_CRFR|ci|Town edge, roads from both sides to the ring|1|CRFR|0|1 3|2 3456 7|cir=1
+CI_R|ci|A road ends at the ring|1|FFRF||2|01234567|cir=1
+CI_RR|ci|Two roads meet at the ring|1|FFRR||2 3|012347 56|cir=1
+CI_RFR|ci|A road runs into the ring from both sides|1|FRFR||1 3|0127 3456|cir=1
+CI_RRR|ci|Three roads meet at the ring|1|FRRR||1 2 3|0127 34 56|cir=1
+CI_aF|ci|Acrobats in the fields|1|FFFF|||01234567|acr=1
+CI_aR|ci|A road ends at the acrobats|2|FFRF||2|01234567|acr=1
+CI_aRR|ci|Two roads end at the acrobats|2|FFRR||2 3|012347 56|acr=1
+CI_aRFR|ci|A road runs into the acrobats from both sides|1|FRFR||1 3|0127 3456|acr=1
+CI_aRRR|ci|Three roads end at the acrobats|1|FRRR||1 2 3|0127 34 56|acr=1
+CI_aRRRR|ci|Four roads end at the acrobats|1|RRRR||0 1 2 3|07 12 34 56|acr=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -125,12 +143,13 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
 assert cnt('baz', 'sp') == 8
 assert (cnt('hill', 'hi'), cnt('vin', 'hi'), cnt('mon', 'hi')) == (8, 8, 2)
+assert (cnt('cir', 'ci'), cnt('acr', 'ci')) == (12, 8)
 assert (cnt('vol'), cnt('wyr'), cnt('gate'), cnt('lady')) == (6, 12, 6, 6)
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))

@@ -174,13 +174,13 @@ TB.newGame=function(o){o=o||{};let pls=o.players||[];
   if(G.sim)TB.solo.start();later('roundStart');flow();return G};
 // ---- Advanced Setup: one optional mulligan, keep 1 of the 5 Kingdom Cards under a Hand card, shuffle the other 4 back, acquire in turn order, redraw
 AG.advMull=d=>{if(d.i>=G.order.length)return;const s=G.order[d.i];now('advMull',{i:d.i+1});if(isSim(s))return;
-  askYN(s,'advMull','Advanced Setup: mulligan once? (Hand cards except the Heir go into your Deck. It is reshuffled, then you redraw.)','Mulligan','Keep my Hand','advMull',{seat:s})};
+  askYN(s,'advMull','Shuffle your hand back once and draw a new one? Your Heir stays.','Draw a new hand','Keep my hand','advMull',{seat:s})};
 PICKH.advMull=(seat,opt)=>{if(!opt.yes)return;const P=G.pl[seat],heir=seat*100+13;const back=P.hand.filter(id=>id!==heir);P.hand=[heir];P.deck=shuffle(P.deck.concat(back));
   while(P.hand.length<P.hs&&P.deck.length)P.hand.push(P.deck.shift());lg(nm(seat)+' takes a mulligan.',seat)};
 AG.advPick=d=>{if(d.i>=G.order.length)return;const s=G.order[d.i];now('advPick',{i:d.i+1});if(isSim(s))return;
-  askPick(s,'advPick','Advanced Setup: choose the Kingdom Card you keep. The other four are shuffled back.',G.adv.deal[s].map(kc=>({k:'k'+kc,kc,label:kname(kc)+': '+KCD(kc).txt})),'advPick',{seat:s})};
+  askPick(s,'advPick','Choose the Kingdom Card you start with.',G.adv.deal[s].map(kc=>({k:'k'+kc,kc,label:kname(kc)+': '+KCD(kc).txt})),'advPick',{seat:s})};
 PICKH.advPick=(seat,opt)=>{G.adv.keep[seat]=opt.kc;
-  askPick(seat,'advOcc','Advanced Setup: choose the Hand card that occupies '+kname(opt.kc)+'.',G.pl[seat].hand.map(id=>({k:'c'+id,id,label:cardLbl(id)})),'advOcc',{seat})};
+  askPick(seat,'advOcc','Choose the hand card that goes under '+kname(opt.kc)+'.',G.pl[seat].hand.map(id=>({k:'c'+id,id,label:cardLbl(id)})),'advOcc',{seat})};
 PICKH.advOcc=(seat,opt)=>{G.adv.occ[seat]=opt.id};
 AG.advFinish=()=>{const back=[];for(const s of G.order)for(const kc of G.adv.deal[s])if(kc!==G.adv.keep[s]){back.push(kc);removeFrom(G.klimbo,kc)}
   G.kdeck=shuffle(G.kdeck.concat(back));now('advAcquire',{i:0})};
