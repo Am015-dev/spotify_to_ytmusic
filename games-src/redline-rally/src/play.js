@@ -81,13 +81,14 @@ function drawPlan() {
   var q = UI.sel.length ? planInfo() : null, stall = need < UI.gear;
   drawMat({ gear: UI.gear, from: c.gear, opts: opts, cards: h, sum: q ? (q.nx ? q.base + '+?' : q.speed) : '', paid: cost, acts: '<button class="btn go" id="goB"' + (full ? '' : ' disabled') + '>' + (full ? 'Ready' : 'Lay ' + (need - UI.sel.length) + (UI.sel.length ? ' more' : '')) + '</button>' });
   if (UI.hint) { var hb = $('#gears .g' + UI.hint.gear); if (hb) hb.classList.add('hint'); }
-  drawHand({ sel: UI.sel, live: true }); where();
+  drawHand({ sel: UI.sel, live: true, lit: !full }); where();
+  opts.forEach(function (o) { var b = $('#gears .g' + o.g); if (b) b.classList.toggle('lit', !UI.touched && !UI.hint); });   /* what I can touch now glows: gears and cards first, then the cards still missing, then Ready */
   if (q && full && !stall) { ghost({ i: c.i, from: c.pos, to: q.rest }); setTags(q.tags); peek(c.pos, q.rest); }
   else { ghost(null); var nc = nextCorner(c.pos), kk = nc && T(G).list.filter(function (z) { return z.idx === (c.pos + nc.d) % T(G).N; })[0]; setTags(kk && c.pos + nc.d <= total(G) ? [cornerTag(kk, 'Limit ' + nc.limit + ', ' + nc.d + ' ahead', 'name')] : []); }
   if (UI.note) { say(UI.note, 'warn'); UI.note = ''; }
   else if (UI.read) { say(UI.read); UI.read = ''; }
-  else if (stall && full) say('Too few cards: you would not move, and drop to gear 1.', 'warn');
-  else if (full && q) say('Speed ' + q.about + q.speed + (q.spin ? ': too fast for the corner. You would spin.' : q.paid ? ': you pay ' + q.paid + ' heat in the corner' + (q.short ? '. Cool ' + q.short + ' first, or you spin.' : '.') : q.rest >= total(G) ? ': over the finish line!' : c.pos + nextCorner(c.pos).d > total(G) ? ': ' + (total(G) - q.rest) + ' short of the finish line.' : q.ks.length ? ': you take the corner safely.' : ': you stop before the corner.') + (q.must ? ' Also ' + q.must + '.' : ''), q.spin || q.paid ? 'warn' : 'good');
+  else if (stall && full) say('Press Ready, or choose a lower gear. Too few cards: you would not move, and drop to gear 1.', 'warn');
+  else if (full && q) say('Press Ready, or change your cards. Speed ' + q.about + q.speed + (q.spin ? ': too fast for the corner. You would spin.' : q.paid ? ': you pay ' + q.paid + ' heat in the corner' + (q.short ? '. Cool ' + q.short + ' first, or you spin.' : '.') : q.rest >= total(G) ? ': over the finish line!' : c.pos + nextCorner(c.pos).d > total(G) ? ': ' + (total(G) - q.rest) + ' short of the finish line.' : q.ks.length ? ': you take the corner safely.' : ': you stop before the corner.') + (q.must ? ' Also ' + q.must + '.' : ''), q.spin || q.paid ? 'warn' : 'good');
   else say(UI.sel.length ? 'Lay ' + plural(need - UI.sel.length, 'more card').replace('more cards', 'more cards') + '.' : UI.touched ? 'Gear ' + UI.gear + ': lay ' + plural(need, 'card') + '.' : UI.stage ? (UI.stage.say(UI.stRound === G.round, c) + (UI.stRound === G.round ? '' : ' ' + newRule(c))).trim() : ['Choose a gear, then lay that many cards.', G.round > 1 ? gapLine() : UI.cmpDef ? UI.cmpDef.goal.text : 'First over the line wins.', G.round > 1 && newRule(c)].filter(Boolean).join(' '));
   $('#goB').onclick = commit; wirePlan(c, opts);
 }
@@ -303,7 +304,7 @@ function askDiscard() {   /* throw away cards I do not want, then draw back to s
   return new Promise(function (res) {
     var fin = function () { drawMat({ acts: '' }); drawHand(); res(pick); };
     (function paint(note) {
-      say(note || (most === 1 ? 'You may throw away one card.' : 'Tap cards you do not want' + (may ? ', ' + cardName(may) + ' too' : '') + '. You draw back to ' + handSize(G) + '.'), note ? 'warn' : ''); drawMat({ acts: '<button class="btn go slipq" id="discB">' + (pick.length ? 'Throw ' + pick.length + ' away' : 'Keep all') + '</button>' }); drawHand({ sel: pick, raise: true, live: true, may: may });
+      say(note || (most === 1 ? 'Tap one card to throw away, or keep all.' : 'Tap cards you do not want' + (may ? ', ' + cardName(may) + ' too' : '') + '. You draw back to ' + handSize(G) + '.'), note ? 'warn' : ''); drawMat({ acts: '<button class="btn go slipq" id="discB">' + (pick.length ? 'Throw ' + pick.length + ' away' : 'Keep all') + '</button>' }); drawHand({ sel: pick, raise: true, live: true, may: may, lit: true });
       $('#discB').onclick = fin; document.querySelectorAll('#hand .cd').forEach(function (b) { b.onclick = function () { var j = +b.dataset.i, x = c.hand[j], k = pick.indexOf(j); if ((x === 'H' || x === 'X') && x !== may) return paint(cardName(x) + ' cards must stay in your hand.'); if (k < 0 && pick.length >= most) pick.shift(); sfx('card'); if (k >= 0) pick.splice(k, 1); else pick.push(j); paint(); }; });
     })();
     if (UI.fast) setTimeout(fin, 10);

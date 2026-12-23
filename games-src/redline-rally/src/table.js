@@ -70,11 +70,12 @@ function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or 
   o = o || {}; var v = UI.vis[UI.seat], sel = o.sel || [], h = '', j = -1, ids = handPlaces(v.hand || []);
   ids.forEach(function (x) {
     if (x != null) j++; if (x == null || (sel.indexOf(j) >= 0 && !o.raise)) { h += '<span class="gap"></span>'; return; }
-    h += '<button class="cd ' + cardKind(x) + (o.live ? ((x === 'H' || (o.raise && x === 'X')) && !(o.raise && x === o.may) ? ' dead' : '') : ' still') + (sel.indexOf(j) >= 0 ? ' up' : '') + (o.hint && o.hint.indexOf(j) >= 0 ? ' hint' : '') + '" data-i="' + j + '" aria-label="' + esc(cardText(x)) + '">' + cardFace(x) + '</button>';
+    h += '<button class="cd ' + cardKind(x) + (o.live ? ((x === 'H' || (o.raise && x === 'X')) && !(o.raise && x === o.may) ? ' dead' : '') : ' still') + (o.lit && !(x === 'H' || (o.raise && x === 'X')) || o.raise && x === o.may ? ' lit' : '') + (sel.indexOf(j) >= 0 ? ' up' : '') + (o.hint && o.hint.indexOf(j) >= 0 ? ' hint' : '') + '" data-i="' + j + '" aria-label="' + esc(cardText(x)) + '">' + cardFace(x) + '</button>';
   });
   $('#hand').style.setProperty('--n', Math.max(7, ids.length)); $('#hand').innerHTML = h;
 }
-function say(t, cls) { var m = $('#msg'); if (m.textContent !== t) m.textContent = t; m.className = cls || ''; signsClear(); }
+function say(t, cls) {   /* the first sentence is the order (or the news), what follows stands small under it */
+  var m = $('#msg'), k = /^(.+?[.!?]) (.+)$/.exec(t || ''); if (m.textContent !== t) m.innerHTML = k ? '<span>' + esc(k[1]) + ' <small>' + esc(k[2]) + '</small></span>' : esc(t); m.className = cls || ''; signsClear(); }
 function signsClear() {   /* a corner sign whose number lies behind the message is not drawn half: the note on the road says the limit */
   var m = $('#msg').getBoundingClientRect(); document.querySelectorAll('#mSigns .sign[data-idx]').forEach(function (e) { var r = e.querySelector('.sh text').getBoundingClientRect(); e.style.visibility = m.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom ? 'hidden' : ''; });
 }
