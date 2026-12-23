@@ -316,7 +316,7 @@ function renderMarket() {
       var lg = litBy('take', function (m) { return m.v === d && m.slot === k; });
       tl.appendChild(tileBtn('mt-' + d + '-' + k, t, { glow: lg.length, give: give, idx: d * 10 + k, drag: mt && !top ? 'mtile' : null, aria: 'Stall ' + d + ', ' + VB.tileName(t), tap: function (e) { e.stopPropagation(); tapMarket(d, k); } }));
     });
-    st.appendChild(tl); if (row) st.addEventListener('click', function () { tapStall(d); }); mk.appendChild(st);
+    st.appendChild(tl); if (row) st.addEventListener('click', function () { tapStall(d); }); if (row && open !== d) closedBtn(st, tl, 'Stall ' + d + ': ' + G.depots[d].map(tnm).join(', ') + '. Touch to open', function () { tapStall(d); }); mk.appendChild(st);
   })(d);
   if (G.noBlack && !G.black.some(Boolean)) { if (row) mk.appendChild(h('div.stall.lane.shut', { id: 'lane' }, [h('div.sth', { text: 'Closed' })])); return; }
   var cost = VB.blackCost(G.P[a] || G.P[0]), buy = litBy('buy').length, lane = h('div.stall.lane' + (row && open === 's' ? '.open' : '') + (buy ? '.on' : ''), { id: 'lane' }), lt = h('div.sttiles');
@@ -328,6 +328,12 @@ function renderMarket() {
   if (G.way) { var wt = tileBtn('bl-w', { id: 'way', t: 'way' }, { glow: litBy('buy', function (m) { return m.slot === 'w'; }).length, give: give, aria: 'Waystation beside the back lane, ' + G.way + ' left', tap: function (e) { e.stopPropagation(); tapBlack('w'); } }); if (G.way > 1) wt.appendChild(h('span.nway', { text: '\u00d7' + G.way })); lt.appendChild(wt); }
   if (!row && !G.black.some(Boolean)) lt.appendChild(h('span.tip', { text: 'Sold out until next season.' }));
   if (row) lane.addEventListener('click', function () { tapStall('s'); }); lane.appendChild(lt); mk.appendChild(lane);
+  if (row && open !== 's') closedBtn(lane, lt, 'Back lane, ' + cost + ' silver: ' + G.black.map(tnm).concat(G.way ? ['Waystation'] : []).join(', ') + '. Touch to open', function () { tapStall('s'); });
+}
+function tnm(t) { return t ? VB.tileName(t) : 'empty'; }
+function closedBtn(el, tiles, label, fn) {   /* a closed phone stall is one touch target: its miniature tiles are inert, Enter and Space act like a click */
+  tiles.setAttribute('inert', ''); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', label);
+  el.addEventListener('keydown', function (e) { if (e.target !== el || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); fn(); });
 }
 function coin() { return h('span.coin', { 'aria-hidden': 'true', style: ART.img['token-silver'] ? 'background-image:url(media/token-silver.webp)' : null }); }
 function renderEstate(box, seat, s) {

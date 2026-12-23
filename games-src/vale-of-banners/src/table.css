@@ -85,6 +85,8 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .row .pip{width:20px;height:20px;font-size:14px;border-radius:5px}.row .pip.my{border-width:3px}
 .row .wdie{display:none}.row .md{width:17px;height:17px;border-width:2px;font-size:14px;border-radius:4px}
 .row .stgoods{padding:0;flex-direction:column}.row .stgoods .crate{width:20px;height:20px}.row .stgoods .crate b{display:none}.row .stgoods .crate+.crate{margin:-12px 0 0}
+/* closed phone stall: header spans the stall; crates sit in its lower right corner, out of the header row */
+.row .stall:not(.open):not(.lane) .sth{bottom:0}.row .stall:not(.open) .stgoods{position:absolute;right:1px;bottom:1px}
 .row .stall:not(.open) .sttiles{flex-direction:column;gap:0;padding-top:4px}
 .row.four .stall:not(.open) .sttiles,.row .lane:not(.open) .sttiles{display:grid;grid-template-columns:auto auto;gap:1px}
 .row .stall:not(.open) .tilebtn{min-width:0;min-height:0;pointer-events:none}.row .stall:not(.open) .tlab{display:none}
