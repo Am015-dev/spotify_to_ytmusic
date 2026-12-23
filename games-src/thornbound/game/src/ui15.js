@@ -16,7 +16,7 @@ function xPieces(l){const X=G.x,o=[];if(!X)return o;const at=X.at||{};
   if(at.light===l)o.push({k:'light',nm:'The Leaning Light',col:'#c5bde8',txt:'Claim this place and you must climb it for charms. Then you move it.'});
   for(const p of G.pl)if(p.b===l)o.push({k:p.fac,nm:beastNm(p.seat),col:fcol(p.seat),txt:(p.seat===vs()?'Your':shortName(p.seat)+'\'s')+' second Herald.'});
   return o}
-function xOverlay(f,m,V,fs,F){if(!G.x)return;xShip(f,fs,F);
+function xOverlay(f,m,V,fs,F){if(!G.x)return;xShip(f,fs,F);xGems(f,V,F);
   for(let l=0;l<6;l++){const p=m.locPos(LOCID[l]),side=l%2?1:-1,L=xPieces(l),x0=p.x-side*78;
     L.forEach((q,i)=>f.push('<g class="xpiece" data-x="'+q.k+'" transform="translate('+(x0-side*Math.floor(i/2)*56)+' '+(p.y+6+(i%2)*60)+')"><circle r="29" fill="'+q.col+'" stroke="#2a1608" stroke-width="3"/><circle r="25" fill="none" stroke="#fff3c4" stroke-width="2"/><g transform="scale(.86)">'+XICON[q.k]+'</g>'+(q.n?'<g transform="translate('+(-side*24)+' -22)"><circle r="17" fill="#f0c860" stroke="#4a3208" stroke-width="3"/><text y="9" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="26" fill="#2a1608">'+q.n+'</text></g>':'')+'</g>'));
     const n=G.x.li&&G.x.li[l];if(n)f.push('<g transform="translate('+(p.x+side*8)+' '+(p.y+30)+')"><circle r="19" fill="#f0c860" stroke="#7c1b2c" stroke-width="4"/><text y="10" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="28" fill="#2a1608">'+n+'</text></g>')}}
@@ -33,5 +33,16 @@ function xKingdom(){const X=G.x;if(!X)return '';let h='';
   if(X.mk)h+='<h5>The Walking Market</h5><p class="lc-h">At '+esc(LOCN[LK(X.at.market)])+', '+X.mkInf+' Influence on its card.</p><div class="road4">'+X.mk.map(m=>m?'<button class="kcth" data-a="kc" data-n="'+m.kc+'" aria-label="'+esc(TB.kingdomInfo(m.kc).name)+'">'+kcEl(m.kc,52).outerHTML+'<small>'+esc(shortName(m.o))+'</small></button>':'<span class="kcth empty"></span>').join('')+'</div>';
   return h}
 function xRival(s){const P=G.pl[s];let h='';if(P.sup2)h+='<p class="lc-h"><b>'+esc(beastNm(s))+':</b> '+(P.b>=0?'stands on '+esc(LOCN[LK(P.b)]):'at home')+'. Its card (13) is '+(P.sup2.length?'waiting':'in play')+'.</p>';
+  if(G.x&&G.x.ch){const L=xMyCharms(s);h+='<p class="lc-h"><b>Charms:</b> '+(s===vs()?(L.length?'</p>'+L.map(n=>'<p class="lc-x"><b>'+esc(charmOf(n).nm)+'.</b> '+esc(charmOf(n).txt)+'</p>').join('')+'<p class="hint">In Spring, put them on your hidden cards (Powers).':'<em>none</em>'):L.length+' hidden')+'</p>'}
   if(G.x&&G.x.ship===s)h+='<p class="lc-h"><b>The Sky Ferry</b> is '+(G.x.shipR<0?'at home':'in '+esc(REG[G.x.shipR]))+': a Supporter with 3 Strength.</p>';
   const c=xCards(s);if(c.length)h+='<p class="lc-h"><b>On the Market:</b> '+c.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+'</button>').join(', ')+'</p>';return h}
+// ---- the Leaning Light: charms
+const charmOf=n=>TB.X1.CHARMS[n-1],GEM='<path d="M0 -17L15 -4L8 16H-8L-15 -4Z" fill="#8f7fd0" stroke="#fff3c4" stroke-width="3" stroke-linejoin="round"/>';
+// charms seat s has on its cards in Region r: {n how many, open [numbers I may know]}
+function charmsOn(V,r,s){const X=V.x,o={n:0,open:[]};if(!X||!X.ch)return o;for(const id of V.reg[r].up.concat(V.reg[r].down))if(ownerOf(id)===s&&X.on&&X.on[id]){o.n+=X.on[id].length;o.open.push(...X.on[id])}
+  o.n+=X.onDown?X.onDown[r][s]:0;return o}
+function xGems(f,V,F){if(!V.x||!V.x.ch)return;for(let r=0;r<3;r++)for(let s=0;s<G.np;s++){const c=charmsOn(V,r,s);if(c.n)f.push('<g class="gem" transform="translate('+Math.round(seatX(s)-52)+' '+(cardY(r)+34)+') scale(1.25)">'+GEM+'<text y="8" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="22" fill="#fff">'+c.n+'</text></g>')}}
+function xRegion(r){const V=UI.V;if(!V.x||!V.x.ch)return '';return V.pl.map(p=>{const c=charmsOn(V,r,p.seat);if(!c.n)return '';return '<p class="lc-x"><b>Charms of '+esc(p.seat===vs()?'yours':shortName(p.seat))+':</b> '+(c.open.length?c.open.map(n=>'<b>'+esc(charmOf(n).nm)+'</b>: '+esc(charmOf(n).txt)).join(' '):'')+(c.n>c.open.length?' '+(c.n-c.open.length)+' hidden':'')+'</p>'}).join('')}
+function xMyCharms(s){return G.x&&G.x.ch?G.x.ch.own[s]:[]}
+// a chip beside my Kingdom Cards
+function xChip(s){const L=s===vs()?xMyCharms(s):[];return L.length?'<button class="mk" data-a="rival" data-s="'+s+'" style="--fc:#8f7fd0" aria-label="'+L.length+' charms. Tap to read them"><span class="kt gemt"><svg viewBox="-20 -20 40 40">'+GEM+'</svg></span><span class="mt"><b>'+L.length+' charm'+(L.length>1?'s':'')+'</b><span>'+esc(L.length>1?'Tap to read them':charmOf(L[0]).nm)+'</span></span></button>':''}
