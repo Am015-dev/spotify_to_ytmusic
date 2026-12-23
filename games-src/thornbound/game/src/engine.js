@@ -135,7 +135,8 @@ function seatsFrom(list){return list.slice().sort((a,b)=>pos(a)-pos(b))}
 const others=s=>G.order.filter(x=>x!==s);
 const cardsOfSeatActive=s=>{const o=[];for(let r=0;r<NREG;r++)for(const id of G.reg[r].up)if(own(id)===s)o.push(id);return o};
 const regionName=r=>D.RNAMES[r];
-const locName=l=>D.LOCS[l][1];
+const lt=l=>G.map?G.map[l]:l;   // the kind of place l (what stands there); identity without a Night Map
+const locName=l=>D.LOCS[lt(l)][1];
 const councilName=c=>D.COUNCIL_NAMES[c];
 const vtxt=n=>n+' vote'+(n===1?'':'s');   // label text: 1 vote, 2 votes
 const votesOf=id=>eff(id).v;
@@ -164,6 +165,11 @@ TB.newGame=function(o){o=o||{};let pls=o.players||[];
     for(let k=14;k<19;k++)P.site.push(i*100+k);
     const deck=[];for(let k=0;k<13;k++)deck.push(i*100+k);shuffle(deck);P.deck=deck;P.hand=[i*100+13];
     while(P.hand.length<6)P.hand.push(P.deck.shift())}
+  if(o.x){const nt=o.x.night;   // Night Map: which Location kind stands on each place (x:{night:1} random, or x:{night:[six numbers 0..5]})
+    if(nt===1)G.map=shuffle([0,1,2,3,4,5]);
+    else if(Array.isArray(nt)&&nt.length===6&&[...nt].sort((a,b)=>a-b).every((v,i)=>v===i))G.map=nt.slice();
+    else if(nt!==undefined)throw new Error('bad Night Map');
+    if(nt!==undefined)G.x={night:nt===1?1:nt.slice()}}
   G.order=o.order?o.order.slice():(G.sim?[G.sim.s].concat(shuffle([...Array(np-1).keys()])):shuffle([...Array(np).keys()]));
   G.kdeck=shuffle([...Array(51).keys()].map(x=>x+1));
   for(let i=3;i>=0;i--)G.road[i]=G.kdeck.shift();
@@ -444,13 +450,13 @@ AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
   const w=c.winner;if(G.sim)TB.solo.decided(w);if(isSim(w)){TB.solo.win();return}
   for(const id of R.up)if(own(id)===w&&cdef(id).fx.includes('skyrun')&&eff(id).fx.has('skyrun')){gainInf(w,1,'Heron Lancers');stat('cln_a3')}
   if(holds(w,17)&&R.up.some(id=>own(id)===w&&eff(id).ar==='heir')){gainInf(w,1,'Crown Signet');stat('kc17')}
-  const l0=2*r;askPick(w,'location','Choose a Location in '+regionName(r)+' to claim.',[l0,l0+1].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[l][2]+' Influence'+(D.LOCS[l][3]?' and '+D.LOCS[l][3].replace(/\.$/,''):'')})),'location',{})};
+  const l0=2*r;askPick(w,'location','Choose a Location in '+regionName(r)+' to claim.',[l0,l0+1].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[lt(l)][2]+' Influence'+(D.LOCS[lt(l)][3]?' and '+D.LOCS[lt(l)][3].replace(/\.$/,''):'')})),'location',{})};
 PICKH.location=(seat,opt)=>{lg(nm(seat)+' claims '+locName(opt.loc)+'.',seat);now('heraldRw',{seat,l:opt.loc});now('locReward',{seat,l:opt.loc,noInf:false});now('regionDone')};
 AG.regionDone=()=>{const c=G.clash;if(!c)return;G.reg[c.r].done=true;endClashMods();G.clash=null};
-AG.locReward=d=>{const {seat,l}=d;if(G.sim&&TB.solo.blocked(d.seat,d.l)){lg('Overgrown Paths: no Location Reward here.',d.seat,'warn');return}if(G.sim&&TB.solo.gate(l,false))return;stat('loc'+l);if(!d.noInf)gainInf(seat,D.LOCS[l][2],locName(l));
+AG.locReward=d=>{const {seat,l}=d;if(G.sim&&TB.solo.blocked(d.seat,d.l)){lg('Overgrown Paths: no Location Reward here.',d.seat,'warn');return}if(G.sim&&TB.solo.gate(l,false))return;stat('loc'+lt(l));if(!d.noInf)gainInf(seat,D.LOCS[lt(l)][2],locName(l));
   for(const k of G.loc[l].kc)if(k.n===11){gainInf(k.o,1,'Toll Bridge');stat('kc11')}
   locText(seat,l)};
-function locText(seat,l){const P=G.pl[seat];
+function locText(seat,l){const P=G.pl[seat];l=lt(l);
   if(l===0){const src=P.hand.concat(cardsOfSeatActive(seat)).filter(id=>votesOf(id)>=1);if(!src.length)return;const o=[];
     for(const id of src)for(const c of COUNCILS)o.push({k:'g'+id+c,id,c,label:cname(id)+' ('+vtxt(votesOf(id))+') \u2192 '+councilName(c)});
     o.push({k:'skip',skip:1,label:'Skip the Bell Tower'});askPick(seat,'castle','Bell Tower: Govern with one Active or hand card?',o,'castle',{})}
@@ -586,7 +592,7 @@ SIM.joust={ans(q,seat,opt){q.pl[seat]=opt.id;detach(opt.id);G.limbo.push(opt.id)
     for(const s of keep){const id=q.pl[s];removeFrom(G.limbo,id);if(isSim(s))G.pl[s].deck.unshift(id);else G.pl[s].hand.push(id)}
     if(win<0){lg('Melee Trial: every card was discarded; nobody wins.');return}
     lg(nm(win)+' wins the Melee Trial.',win,'big');if(isSim(win)){now('solLoc',{l:TB.solo.side()});return}
-    askPick(win,'joustLoc','Melee Trial: choose any Location Reward to claim.',[0,1,2,3,4,5].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[l][2]+' Influence'+(D.LOCS[l][3]?' and '+D.LOCS[l][3].replace(/\.$/,''):'')})),'joustLoc',{})}};
+    askPick(win,'joustLoc','Melee Trial: choose any Location Reward to claim.',[0,1,2,3,4,5].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[lt(l)][2]+' Influence'+(D.LOCS[lt(l)][3]?' and '+D.LOCS[lt(l)][3].replace(/\.$/,''):'')})),'joustLoc',{})}};
 PICKH.joustLoc=(seat,opt)=>{now('locReward',{seat,l:opt.loc,noInf:false})};
 act('kc47','spring',seat=>{const j=slotOf(seat,47);if(j<0||usedK(seat,'kc47'))return[];return [0,1,2].map(r=>({id:r,p:{r},label:'Stopped Clock: place it on '+regionName(r)+'. Discard its occupier. No Day or Night steps there this Round'}))},
   (seat,p)=>{useK(seat,'kc47');stat('kc47');const j=slotOf(seat,47),P=G.pl[seat],T=P.ks[j];P.ks[j]=null;kcLeave(seat,47);if(T.occ!=null){P.disc.push(T.occ);rmLog(nm(seat)+'\'s '+cname(T.occ)+' (under Stopped Clock) goes to the Discard Pile.',seat,[T.occ],'disc','Stopped Clock')}G.reg[p.r].kc.push({n:47,o:seat});lg(nm(seat)+' places Stopped Clock on '+regionName(p.r)+'. No Day or Night steps there this Round.',seat,'big')});
@@ -848,6 +854,7 @@ TB.invariants=function(Gx){const E=[];G=Gx;const np=Gx.np;
   if(Gx.road.length!==4)E.push('road size');
   if(Gx.sim){const sim=Gx.sim,P=Gx.pl[sim.s];const n=sim.seeds.length+sim.used.length+1+(P.bid!=null?1:0)+P.ks.filter(T=>T&&T.occ!=null).length;if(n!==8)E.push('seeds')}
   if(Gx.fav.u<1||Gx.fav.u>3)E.push('favour uses');
+  if(Gx.map&&(Gx.map.length!==6||[...Gx.map].sort((a,b)=>a-b).some((v,i)=>v!==i)))E.push('bad Night Map');
   return E};
 // ---------------------------------------------------------------- UI helpers
 TB.cardInfo=function(Gx,id){G=Gx;if(id<0)return {hidden:true,owner:-id-1};const e=eff(id),d=cdef(id);return {id,name:cname(id),owner:own(id),kind:d.kind,strength:e.s,archetype:e.ar,traits:[...e.tr],commands:Object.keys(e.cm),cmp:JSON.parse(JSON.stringify(e.cm)),fx:[...e.fx],votes:e.v,lore:e.l,cost:d.lc,text:d.txt,tokens:(Gx.cmod[id]&&Gx.cmod[id].tok)||0}};
@@ -886,6 +893,7 @@ TB.test={
   answer(Gx,seat,m){const mv=TB.moves(Gx,seat);const f=typeof m==='function'?mv.find(m):mv.find(x=>x.k===m||x.label===m||(x.t===m));if(!f)throw new Error('no such move for seat '+seat+': '+m+' among '+mv.map(x=>x.k).join(','));const r=TB.apply(Gx,f);if(!r.ok)throw new Error('apply failed: '+r.err+(r.stack?'\n'+r.stack:''));return f},
   info:{eff:id=>eff(id),cdef:id=>cdef(id),cname:id=>cname(id)}
 };
-TB.ACT=ACT;TB.internal={endGame,eff:id=>eff(id),clashStrength,setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,lg,nm,isSim,toDeckTop,toDeckBottom,seedUsed,stealInf,shuffle,cm,attrition,drawUp,kcLeave,councilName,get G(){return G}};
+TB.locType=(Gx,l)=>Gx.map?Gx.map[l]:l;
+TB.ACT=ACT;TB.internal={endGame,eff:id=>eff(id),clashStrength,setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,lt,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,lg,nm,isSim,toDeckTop,toDeckBottom,seedUsed,stealInf,shuffle,cm,attrition,drawUp,kcLeave,councilName,get G(){return G}};
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
