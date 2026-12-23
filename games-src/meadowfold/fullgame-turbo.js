@@ -5,7 +5,7 @@ async function run(W, H) {
   const t0 = Date.now(), stop = budget(60000, 'meadowfold full game ' + W), touch = W < 600, b = await chromium.launch();
   const c = await b.newContext({ viewport: { width: W, height: H }, hasTouch: touch, isMobile: touch }); await turbo(c);
   const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-  const tap = async s => { const e = await p.$(s); if (!e) return false; touch ? await e.tap() : await e.click(); return true; };
+  const tap = async s => { const e = await p.$(s); if (!e) return false; try { touch ? await e.tap({ timeout: 4000 }) : await e.click({ timeout: 4000 }); } catch (x) { throw new Error(s + ': ' + x.message.split('\n')[0]); } return true; };
   await p.goto('file://' + path.join(__dirname, 'meadowfold.html')); await tick(p, 300);
   await p.evaluate(() => { document.getElementById('goB').click(); }); await tick(p, 300);
   let taps = 0, cardsTaken = 0;
@@ -13,10 +13,11 @@ async function run(W, H) {
     const s = await p.evaluate(() => ({ over: G.over, mine: myTurn(), took: G.turn.took, hand: G.turn.hand.length, tookCard: G.turn.tookCard, ms: E.moves().map(m => m.t) }));
     if (s.over) break;
     if (!s.mine) { await tap('#goOn'); await tick(p, 500); continue; }   // the rival plays by itself, one Continue at the end of its turn
+    if (await p.evaluate(() => !!E.seat().offer)) { await tick(p, 300); await tap('[data-sp="0"]:visible'); await tick(p, 100); taps++; continue; }   // spirit cards are on by default: keep one first
     if (s.took < 0) { await tap('.pocket.glow'); taps++; continue; }
     if (!s.tookCard && s.ms.includes('card') && cardsTaken < 6 && await p.$('#strip .acard.playable')) { await tap('#strip .acard.playable'); await tick(p, 50); if (await tap('#takeB')) cardsTaken++; else await tap('#strip .acard.sel'); taps++; continue; }
     if (s.hand) { await tap('.htok'); await tap('#map .hx.glow'); taps++; continue; }
-    if (s.ms.includes('cube') && await p.$('#strip .acard.ready')) { await tap('#strip .acard.ready'); await tap('#map .hx.glow'); taps++; continue; }
+    if (s.ms.includes('cube') && await p.$('#map .hx.glow')) { await tap('#map .hx.glow'); taps++; continue; }
     await tap('#endB'); taps++; await tick(p, 50);
   }
   const r = await p.evaluate(() => ({ over: G.over, sc: G.seats.map(s => E.score(s).total) }));

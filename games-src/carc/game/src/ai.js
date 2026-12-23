@@ -22,14 +22,22 @@ function pDone(oe,lv,virt){if(!oe.length)return 1;const left=tilesLeft();if(left
   if(LVL[lv].slots){// one-ply look at the bag: can each open side still be filled by some tile that is left?
     let q=1;for(const c of cells){const [x,y]=unkey(c);const f=fitCount(x,y,virt);if(!f)return 0.02;q*=Math.min(1,.55+f/left*3)}return base*q}
   return base}
+// the small-set helpers: little buildings (switch lb) on keys, bars (switch go) on keys, the mage and witch (switch mg, G.mag) on roots
+function hbOf(keys){return G.ex.lb?houseSum(keys):0}
+function hbOfG(g,virt){return G.ex.lb?houseSum(gKeys(g,virt)):0}
+function barsOn(keys){let n=0;for(const k of keys)n+=G.gold&&G.gold[k]||0;return n}
+function mgBonus(roots,n){if(!G.ex.mg||!G.mag)return 0;const on=s=>s!=null&&roots.includes(find(s));return on(G.mag.w)?-1:on(G.mag.m)?n:0}   // -1: the witch halves it (see worth)
+// the keys a feature covers for bars and buildings: a town or road its tiles, a priory its 3x3 (at = its centre)
+function gKeys(g,virt){if(g.ty==='M'||g.ty==='G'){const at=g.roots.length?G.fd[g.roots[0]]:virt;return at?houseKeys({ty:'M',x:at.x,y:at.y}):[]}
+  return g.roots.reduce((a,r)=>a.concat(G.fd[r].tiles),virt?[key(virt.x,virt.y)]:[])}
 // summary of a feature for valuing: from a board root or a probe group
-function descRoot(r,lv){const F=G.fd[r];if(F.ty==='C'||F.ty==='R')return {ty:F.ty,tiles:F.tiles.length,oe:F.oe,pen:F.pen||0,cat:F.cat,inn:F.inn,done:F.done,p:F.done?1:pDone(F.oe,lv),sg:!!F.sg};
-  if(F.ty==='M'||F.ty==='G'){const nb=nbrCount(F.x,F.y);return {ty:'M',nb,done:F.done,vin:F.ty==='M'&&G.ex&&G.ex.hi?priVin(F.x,F.y):0,duel:F.done?1:duelMul(F.x,F.y)}}
+function descRoot(r,lv){const F=G.fd[r];if(F.ty==='C'||F.ty==='R')return {ty:F.ty,tiles:F.tiles.length,oe:F.oe,pen:F.pen||0,cat:F.cat,inn:F.inn,done:F.done,p:F.done?1:pDone(F.oe,lv),sg:!!F.sg,mg:mgBonus([r],F.tiles.length),hb:hbOf(F.tiles)};
+   if(F.ty==='M'||F.ty==='G'){const nb=nbrCount(F.x,F.y);return {ty:'M',nb,done:F.done,vin:F.ty==='M'&&G.ex&&G.ex.hi?priVin(F.x,F.y):0,duel:F.done?1:duelMul(F.x,F.y),hb:hbOf(houseKeys(F))}}
   const cs=[],sgc=[];const seen=new Set();for(const c of F.ct){const q=find(c);if(seen.has(q))continue;seen.add(q);const C=G.fd[q];cs.push(C.done?1:pDone(C.oe,lv));sgc.push(!!C.sg)}return {ty:'F',cities:cs,sgc,roots:[r]}}
 // the hills box: a group of the new tile with the new tile on a hill sets hillNew (see shares)
 function descGroup(g,pr,lv,virt){const d=descGroup0(g,pr,lv,virt);if(virt&&G.ex&&G.ex.hi&&TT[virt.t].hill)d.hillNew=1;return d}
-function descGroup0(g,pr,lv,virt){if(g.ty==='C'||g.ty==='R')return {ty:g.ty,tiles:g.tiles,oe:g.oe,pen:g.pen||0,cat:g.cat,inn:g.inn,done:g.done,p:g.done?1:pDone(g.oe,lv,virt),sg:g.ty==='C'&&sgOf(g,virt)};
-  if(g.ty==='M'||g.ty==='G'){let vin=0;if(g.ty==='M'&&G.ex&&G.ex.hi){if(g.roots.length){const F=G.fd[g.roots[0]];vin=priVin(F.x,F.y,virt)}else if(virt)vin=priVin(virt.x,virt.y)}const at=g.roots.length?G.fd[g.roots[0]]:virt;return {ty:'M',nb:g.nb,done:g.done,vin,duel:g.done||!at?1:duelMul(at.x,at.y,virt)}}
+function descGroup0(g,pr,lv,virt){  if(g.ty==='C'||g.ty==='R')return {ty:g.ty,tiles:g.tiles,oe:g.oe,pen:g.pen||0,cat:g.cat,inn:g.inn,done:g.done,p:g.done?1:pDone(g.oe,lv,virt),sg:g.ty==='C'&&sgOf(g,virt),mg:mgBonus(g.roots,g.tiles),hb:hbOfG(g,virt)};
+  if(g.ty==='M'||g.ty==='G'){let vin=0;if(g.ty==='M'&&G.ex&&G.ex.hi){if(g.roots.length){const F=G.fd[g.roots[0]];vin=priVin(F.x,F.y,virt)}else if(virt)vin=priVin(virt.x,virt.y)}const at=g.roots.length?G.fd[g.roots[0]]:virt;return {ty:'M',nb:g.nb,done:g.done,vin,duel:g.done||!at?1:duelMul(at.x,at.y,virt),hb:hbOfG(g,virt)}}
   // field: its towns after this placement (a town joined by this tile is looked up in its new group)
   const rootToG={};pr.groups.forEach((q,j)=>{if(q.ty==='C')for(const r of q.roots)rootToG[r]=j});const seen=new Set();const cs=[],sgc=[];
   const addG=j=>{if(seen.has('g'+j))return;seen.add('g'+j);const q=pr.groups[j];cs.push(q.done?1:pDone(q.oe,lv,virt));sgc.push(sgOf(q,virt))};
@@ -47,7 +55,9 @@ function duelMul(x,y,virt){if(!G.ex.sh)return 1;const kb=duelKind2(x,y,virt);if(
     const own=near(x,y),riv=near(qx,qy);return own/Math.max(1,own+riv)}
   return 1}
 // expected final points of a feature for whoever holds the majority there
-function worth(d,lv){const left=tilesLeft(),prog=1-left/Math.max(1,G.total);
+// the mage adds 1 per tile, the witch halves, the little buildings come on top (both are 0 with their switches off)
+function worth(d,lv){const b=worthBase(d,lv);return (d.mg===-1?b/2:b+(d.mg||0))+(d.hb||0)}
+function worthBase(d,lv){const left=tilesLeft(),prog=1-left/Math.max(1,G.total);
   if(d.ty==='C'){const n=d.tiles,pen=d.pen,m=d.oe.length;if(d.sg){return d.done?(d.cat?2:1)*(n+pen):0}   // besieged: 1 per tile and banner (2 with a basilica) when finished, 0 while open (callers multiply by the chance to close)
     if(d.done)return (d.cat?3:2)*(n+pen);return d.p*((d.cat?3:2)*(n+pen+m*.6))+(1-d.p)*(d.cat?0:n+pen)}
   if(d.ty==='R'){const n=d.tiles;if(d.done)return d.inn?2*n:n;return d.p*(d.inn?2:1)*(n+.8)+(1-d.p)*(d.inn?0:n)}
@@ -85,7 +95,14 @@ function figValue(k,d,figs,s,lv,wt,disc,at){const p=P(s),left=tilesLeft(),prog=1
   if(k==='bld'){if(d.done||left<G.np*2)return -1;return (d.p<.05?.5:3.2)*Math.min(1,left/20)+.3}
   if(k==='pig'){const sh=shares(figs);if(!sh[s])return -1;return d.cities.reduce((a,q)=>a+(q>=1?1:q*.6),0)-.3}
   if(k==='shp')return d.roots?shepVal(d.roots,d.virt,s):-1;
+  // the shadow helper (switch ph): judged as a follower, but its cost is only .3
+  if(k==='ph'){const mine=(valueMap(d,figs,lv,{[s]:1})[s]||0)*sty(p,d.ty);if(d.done)return mine+.5+(disc||0);return mine-.3+(disc||0)}
   return 0}
+// the wind rose bonus (switch wr): a quarter tile laid in its own quarter of the rose, as roseLaid counts it
+function roseGain(q,t){const R=G.rose,T=TT[t];if(!G.ex.wr||!R||T.rose==null||T.rose>3)return 0;let dx=q.x-R.x,dy=q.y-R.y;for(let i=0;i<R.r;i++){const z=dx;dx=dy;dy=-z}return inQuarter(T.rose,dx,dy)?3:0}
+// the bars (switch go): a finished feature I win pays 1.5 per bar on its tiles; a growing one half of that times its chance
+function goldGain(pr,virt,s,lv){if(!G.ex.go)return 0;let g=0;for(const q of pr.groups){if(q.ty==='F')continue;const b=barsOn(gKeys(q,virt));if(!b)continue;if(!shares(q.figs)[s])continue;
+  if(q.done)g+=1.5*b;else if(q.roots.length){const d=descGroup(q,pr,lv,virt);g+=.75*b*(d.p!=null?d.p:1)}}return g}
 // the hills box helpers. priVin: vineyards round a priory (the new tile counts when it is a vineyard beside it); vinBeside: a vineyard laid beside a priory
 function priVin(x,y,virt){let n=vinAround(x,y);if(virt&&TT[virt.t].vin&&Math.max(Math.abs(virt.x-x),Math.abs(virt.y-y))===1)n++;return n}
 function vinBeside(q,t,s){if(!(G.ex&&G.ex.hi)||!TT[t].vin)return 0;const ch=Math.min(.9,tilesLeft()/(G.np*6));let v=0;
@@ -155,7 +172,8 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlac
     // wyrm era: a lady on this tile is worth calling when a rival leads her town and I do not; a closed road or town that beats the crown
     let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
     if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
-                       const tot=pv.v+bonus+wb+bfv+vb+cr-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+                       const rb=roseGain(q,t),gb=goldGain(pr,virt,s,lv);
+                       const tot=pv.v+bonus+wb+bfv+vb+cr+rb+gb-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer; bridge spots only when no other spot exists
@@ -221,7 +239,10 @@ function backBest(s,lv){if(lv==='easy'||!G.ex.fe||tilesLeft()<=0)return null;con
 const KNOWN_ACTS=['fig','skip','abb','barn','bridge','esc','back','lady','gate','spr','acro','pyr','tower','top'];
 // the worth of the position G for seat s: each seat's score, plus for every open feature with a figure of p whose shares include p its worth (normal level) times the chance (1 for priories and fields), plus 0.5 per follower in supply (at most 4); s minus the best rival
 function posVal(s){const V={};for(const q of G.pl)V[q.i]=q.score;
-  for(const r of Object.keys(G.fd)){const F=G.fd[r];if(!F||F.done)continue;const fs=figsIn(+r);if(!fs.length)continue;const sh=shares(fs);const d=descRoot(+r,'normal');const w=worth(d,'normal')*(d.p!=null?d.p:1);for(const k in sh)V[k]+=w}
+  if(G.ex.go)for(const q of G.pl)V[q.i]+=goldPts(q.bars);
+  for(const r of Object.keys(G.fd)){const F=G.fd[r];if(!F||F.done)continue;const fs=figsIn(+r);if(!fs.length)continue;const sh=shares(fs);const d=descRoot(+r,'normal');const w=worth(d,'normal')*(d.p!=null?d.p:1);for(const k in sh)V[k]+=w;
+    // bars on an open feature: 1.5 each times the chance, to the seats it is shared with
+    if(G.ex.go&&F.ty!=='F'){const bs=barsOn(F.ty==='M'||F.ty==='G'?houseKeys(F):F.tiles);if(bs)for(const k in sh)V[k]+=1.5*bs*(d.p!=null?d.p:1)}}
   for(const q of G.pl)V[q.i]+=.5*Math.min(4,q.sup.f);
   let rival=-Infinity;for(const q of G.pl)if(q.i!==s)rival=Math.max(rival,V[q.i]);return V[s]-rival}
 // one ply on copies of G: each move (at most 40, every n-th when there are more) is played for seat s on a copy whose hidden order (stack, cir bag, die) is fixed by a constant; value = posVal(s) of the copy. G, UI.sim, FITC, AIPLAN, UI.fx and UI.mv are restored afterwards; a move that throws or is refused is left out
@@ -241,6 +262,7 @@ function extraFig(s,lv){const cache={};let best=null;
   for(const m of figMoves(s)){let v;
     if(m.act==='lady'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f||f.p===s)continue;v=figWorth(f,lv);const F=G.fd[find(f.s)];if(F&&F.oe&&F.oe.length===0)v*=1.2}
     else if(m.act==='gate'&&m.ac!=null){v=acroVal(m.ac,s,lv);if(v<=0)continue}   // a gate onto a stack: like an acrobat there
+    else if(m.act==='gate'&&m.k==='ph'){if(lv==='easy'&&rnd(2)!==0)continue;const r=find(m.s),ck=r+'|ph';if(!(ck in cache))cache[ck]=figValue('ph',descRoot(r,lv),[],s,lv);v=cache[ck];if(v<=.8)continue}
     else if(m.act==='gate'){const r=find(m.s),ck=r+'|'+m.k;if(!(ck in cache))cache[ck]=figValue(m.k,descRoot(r,lv),[],s,lv);v=cache[ck]}
     else if(m.act==='spr'&&m.ac!=null){v=1}   // the sprite to a stack: worth 1
     else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
@@ -272,9 +294,9 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='cart')return aiCart(s);
   if(G.step==='wyrm')return aiWyrm(s);
   if(G.step==='cap')return aiCap(s);
-  if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
+  if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&!(G.ex.ph&&G.cur.ph)&&isLegal(AIPLAN.plan.fig,s);
     if(G.ex.sg||G.ex.sk){const es=escMove(s,lvOf(s));if(es)return es}   // the escape comes before the figure; the step stays 'fig'
-    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe||figMoves(s).some(m=>!KNOWN_ACTS.includes(m.act))){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
+    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe||G.ex.ph||figMoves(s).some(m=>!KNOWN_ACTS.includes(m.act))){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
       // easy: an acrobat or pyramid only when no other figure is chosen, one time in three
       const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
       if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
@@ -291,8 +313,14 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
 function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r=abbotOut(s),F=G.fd[r],n=nbrCount(F.x,F.y),left=tilesLeft();if(left<G.np*5||lvOf(s)==='easy')return null;
   let hard=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(!G.tiles[key(F.x+dx,F.y+dy)]&&fitCount(F.x+dx,F.y+dy)<=2)hard++;return n>=7&&hard||n>=8?{act:'abb'}:null}
 // follower choice on an already placed tile (used when no plan exists, e.g. a human asks the advisor after placing)
+// the shadow in the first figure step (switch ph): only when seat s has no other follower in supply
+function phFirstOk(s){const p=P(s);return !(p.sup.f>0||p.sup.big>0||p.sup.abb>0||p.sup.may>0||p.sup.car>0||p.sup.shw>0)}
 function bestFigNow(s,lvIn){const lv=lvIn||lvOf(s);const T=G.tiles[G.cur.k];let best={act:'skip'},bv=0;
-  for(const m of figMoves(s)){if(m.act!=='fig')continue;const r=find(T.s0+m.l);const v=figValue(m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
+  // the shadow helper's second step (switch ph): judged as a follower with a cost of .3, placed above .8, one time in two on easy
+  const ph2=G.ex.ph&&G.cur.ph;
+  // first step: the shadow only when no other follower is in supply (see phFirstOk)
+  for(const m of figMoves(s)){if(m.act!=='fig'||(m.k==='ph'&&!(G.ex.ph&&!ph2&&phFirstOk(s))))continue;const r=find(T.s0+m.l);const v=figValue(m.k==='ph'?'f':m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
+  if(ph2){for(const m of figMoves(s)){if(m.act!=='fig'||m.k!=='ph')continue;const r=find(T.s0+m.l);const v=figValue('ph',descRoot(r,lv),figsIn(r),s,lv);if(v>.8&&v>bv&&(lv!=='easy'||rnd(2)===0)){bv=v;best=m}}}
   if(G.wyr||G.tow||G.ex.ab||G.ex.fe){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
   return best.act==='skip'?abbotHome(s)||best:best}
 // ---------- the abbey box: the abbey, the cart (the granary is in extraFig) ----------
@@ -338,6 +366,7 @@ function aiBaz(s){const b=G.baz,lv=lvOf(s),W={};const wt=t=>bazWorth(t,s,W);cons
   if(b.pick==null){if(lv==='easy')return {act:'pick',i:rnd(b.tiles.length),b:0};
     let bi=0,bw=-Infinity;b.tiles.forEach((t,i)=>{const w=wt(t);if(w>bw){bw=w;bi=i}});
     const mo=mean(b.tiles.filter((_,i)=>i!==bi).map(wt));
+    if(G.rules&&G.rules.nobid)return {act:'pick',i:bi,b:0};
     return {act:'pick',i:bi,b:Math.max(0,Math.min(6,Math.floor((bw-mo)/2),sc))}}
   const lim=Math.min(sc,Math.floor((wt(b.pick.t)-mean(b.tiles.map(wt)))/2));
   if(b.ask.length){if(lv==='easy')return {act:'nobid'};const amt=b.bid+1;return amt<=lim&&amt<=99?{act:'bid',b:amt}:{act:'nobid'}}

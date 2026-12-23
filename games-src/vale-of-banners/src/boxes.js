@@ -75,7 +75,7 @@
 
   /* ---- crests: [points at the end, name, what it does] by number ---- */
   V.CRESTS = [null, [12, 'Open Gates', 'All your pastures count as one meadow.'], [12, 'Hired Hands', 'Whenever another player gains workers, you take 1.'], [12, 'Paid in Sweat', 'Workers may pay the season price of your crests.'], [12, 'Deep Cellars', 'Your storage has no limit.'],
-    [12, 'Harbour Lord', 'A barge also takes all crates of one kind, from every stall.'], [12, 'Borrowed Books', 'The lore of one other player also works for you.'], [8, 'Twice Proud', 'New colour bonuses count double.'], [8, 'Deep Veins', 'Your mines pay double.'],
+    [12, 'Harbour Lord', 'A barge also takes all crates of one kind, from every stall.'], [12, 'Borrowed Books', 'The lore of one other player also works for you. Choose whose at any time.'], [8, 'Twice Proud', 'New colour bonuses count double.'], [8, 'Deep Veins', 'Your mines pay double.'],
     [8, 'Fair Coin', 'A sale brings 1 silver per crate.'], [8, 'Long Memory', 'Your end-of-game lore scores double.'], [8, 'Herald', 'Building a keep: you may take a crest instead of the free action.'], [8, 'Market King', 'Crates sell for double points.'],
     [4, 'Double Seal', 'At the end your crests count double.'], [4, 'Late Cart', 'Season end: build a tile from a stall at once.'], [4, 'Night Cart', 'Season end: build a tile from the back lane at once.'], [4, 'Loaded Die', 'Once a turn one die may be any number.'],
     [4, 'Tall Tales', 'A closed field scores one size larger.'], [4, 'Far Land', 'Build anywhere, touching or not.']];

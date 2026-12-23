@@ -75,3 +75,6 @@ test('teaching steps: no losing cards for damage in the first, no long rest in t
   assert.deepStrictEqual(at(1), [true, false, false]); assert.deepStrictEqual(at(2), [true, false, true]); assert.deepStrictEqual(at(0), [true, true, true]);
 });
 test('49 things to break stand on the maps', () => { let n = 0; D.PUB_LIST.forEach(s => { n += start(s.pub).place.filter(p => p.L.obj).length; }); assert.equal(n, 49); });
+test('undo and a saved game keep the things of rooms nobody has opened: hit points, marks, what they hide', () => {
+  D.PUB_LIST.forEach(s => { const a = start(s.pub), b = JSON.parse(JSON.stringify(a)), all = G => { Object.keys(G.hex).forEach(k => { const h = G.hex[k]; if (h.t === 'door') h.rooms.forEach(r => T.reveal(G, r)); }); return G.figs.filter(f => f.kind === 'obj').map(f => [f.pos, f.hp, f.max, f.tag, f.hides, f.melee, f.ours]); }; assert.deepStrictEqual(all(b), all(a), s.n); });
+});
