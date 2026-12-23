@@ -494,17 +494,27 @@
 | One rule for all | adds: Several dungeons can be open; when two contradict each other, the newest counts | in | more-test.js h: contradiction: the newest price counts; the double door opens two |
 | A door card goes to the hand | adds: Portals and the exit for four cards work as in the first cellar box | in | x-test.js four cards of your choice for a dungeon; extras-check-test.js games |
 
-### Tooth and Fossil (2018, off by default): not started
+### Tooth and Fossil (2018, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Door cards | 67 | 0 | not public: names are listed, levels and effects not | LIST |
-| Treasure cards | 45 | 0 | not public: names are listed, bonuses and effects not | LIST |
+| Copies of cards from the base box and earlier sets | 22 | 22 | in | LIST |
+| Curses | 7 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Steeds | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Hirelings | 5 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monster boosts | 6 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monsters | 26 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Boosters for steeds and items | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Level cards | 6 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Items, one-shots and other treasures | 33 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Hirelings are never items | exception: One of them is and may be traded | missing |  |
-| Steed boosters go on steeds only | exception: One booster goes on a steed or on an item | missing |  |
+| Hirelings are never items | exception: One of them has a price: he is an item and may be traded and sold; the others may not | in | more-test.js i: one hireling is an item: he may be given away; he may be swapped for a thing, the other says yes; he may be sold; no other hireling can be traded or sold |
+| Steed boosters go on steeds only | exception: One booster goes on steeds only, the other on a steed or on an item; neither moves once played | in | more-test.js i: one booster for steeds only, one for a steed or an item; it stays: lost with the steed, never moved |
+| A door card goes to the hand | adds: A steed behind the door may be fought: level twice its bonus, one level, one treasure; monster boosts count | in | more-test.js i: a steed behind the door as a monster: twice its bonus, boosts count |
+| Races and classes of the base box | adds: The box holds one card of every race and class of the earlier sets, with their rules | in | more-test.js i: 67 doors and 45 treasures with the published kinds; i alone: a Centaur and a Scalefolk card with their rules |
 
 ### Out of Time (2022, off by default): not started
 
