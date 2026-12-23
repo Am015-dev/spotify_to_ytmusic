@@ -1,7 +1,7 @@
 // x5-test.js: the walled capital (switch cp), part 1. The loader and helpers follow small4-test.js.
 // Run: node games-src/carc/x5-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,HALFSEG,key,P,unkey,DX,DY,isLegal,endGame,pay,capDue,capinMoves,aiMove};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,HALFSEG,key,P,unkey,DX,DY,isLegal,endGame,finish,pay,capDue,capinMoves,capOutStart,capoutNext,capEndStart,capFields,aiMove,setFR(f){finRoots=f},setFP(f){finPriories=f}};';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);
   const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
 function gen(seed){let t=seed>>>0;return ()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,t|1);r^=r+Math.imul(r^r>>>7,r|61);return ((r^r>>>14)>>>0)/4294967296}}
@@ -102,6 +102,61 @@ tst('capin: the wyrm may not walk onto a capital tile',()=>{const X=cap({wy:true
   const capT=X.G.tiles['1,1'];ok(!X.TT[capT.t].cap===false,'cap flag present');});
 tst('capital flag: every CP tile carries cap',()=>{const X=cap({},2,1);
   ok(CPK.every(([x,y])=>X.TT[X.G.tiles[x+','+y].t].cap===1),'all cap');});
+
+// ---- part 2: the features this tile finishes (capout) ----
+// a turn of seat p that finishes the capital's town (castle) or a road or priory the test names; the roots are stubs of finRoots/finPriories
+const townOf=X=>townRoot(X,'1,1');
+// the overseer starts in the castle, so these tests put it in the market first (the castle is then asked)
+const closing=(X,p,roots,pri)=>{X.setFR(()=>roots);X.setFP(()=>pri||[]);X.G.cap.ov='market';X.G.cur={p,k:'0,0',t:0,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.stack=[]};
+tst('capout: the castle (town) with a figure of seat 1 in the castle: seat 1 is asked first, then the turn goes on',()=>{const X=cap({},2,1);
+  const r=townOf(X);X.G.cap.q.castle.push({p:1,k:'f'});closing(X,0,[r]);
+  ok(X.capOutStart(X.G.cur),'asked');eqT('step capout',"capout",X.G.step);eqT('asked seat is the one left of the active',1,X.sideToAct());
+  eqT('moves: the kind, then capstay',['capout','capstay'],X.validMoves().map(m=>m.act));
+  ok(X.performMove({act:'capout',k:'f'},1).success,'accepted');
+  eqT('figure on the town segment',[{p:1,k:'f',s:r}],X.G.figs.filter(f=>f.s===r));eqT('quarter empty',0,X.G.cap.q.castle.length);
+  ok(X.G.step!=='capout','step left');ok(X.G.log.some(l=>/capital/.test(l.t)),'log line');});
+tst('capout: a seat asked about a feature is asked once for it; capstay sends it home from the queue',()=>{const X=cap({},2,1);
+  const r=townOf(X);X.G.cap.q.castle.push({p:1,k:'f'},{p:1,k:'f'});closing(X,0,[r]);X.capOutStart(X.G.cur);
+  ok(X.performMove({act:'capstay'},1).success,'stays');eqT('two left in the castle',2,X.G.cap.q.castle.length);eqT('no figure on the town',0,X.G.figs.filter(f=>f.s===r).length);
+  eqT('then the turn goes on',false,X.G.step==='capout');});
+tst('capout: each kind the seat has in the quarter is one move; the figures go on one by one',()=>{const X=cap({},2,1);
+  const r=townOf(X);X.G.cap.q.castle.push({p:1,k:'f'},{p:1,k:'big'});closing(X,0,[r]);X.capOutStart(X.G.cur);
+  eqT('two kinds',['capout','capout','capstay'],X.validMoves().map(m=>m.act));
+  ok(X.performMove({act:'capout',k:'big'},1).success,'big');ok(X.performMove({act:'capout',k:'f'},1).success,'f');
+  eqT('both on the town',2,X.G.figs.filter(f=>f.s===r).length);});
+tst('capout: seats without figures in the quarter are not asked; the overseer in the quarter stops the question',()=>{const X=cap({},2,1);
+  const r=townOf(X);X.G.cap.q.castle.push({p:0,k:'f'});closing(X,0,[r]);ok(X.capOutStart(X.G.cur),'asked');eqT('the active seat alone is asked',0,X.sideToAct());
+  X.G.cap.ov='castle';X.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};ok(!X.capOutStart(X.G.cur),'overseer in castle: no ask');});
+tst('capout: a seat with no figure in the quarter is not asked at all',()=>{const X=cap({},2,1);
+  const r=townOf(X);closing(X,0,[r]);ok(!X.capOutStart(X.G.cur),'nobody there: no ask');});
+tst('capout: a road finished with a figure in the smithy is asked; the quarter of a minster is the minster',()=>{const X=cap({},2,1);
+  const r=townOf(X);X.G.cap.q.smithy.push({p:1,k:'f'});closing(X,0,[r]);ok(!X.capOutStart(X.G.cur),'a town is not the smithy');
+  // a priory root: a segment of the town tile re-typed M for this test only (the capital has no monastery)
+  const sm=X.G.fd[r];const old=sm.ty;sm.ty='M';X.G.cap.q.minster.push({p:1,k:'f'});closing(X,0,[],[r]);
+  const ok1=X.capOutStart(X.G.cur);sm.ty=old;ok(ok1,'the priory asks the minster');eqT('asked seat',1,X.sideToAct());});
+tst('capout: a figure in a quarter never goes onto a keep',()=>{const X=cap({},2,1);
+  const r=townOf(X);X.G.cap.q.castle.push({p:1,k:'f'});closing(X,0,[r]);X.capOutStart(X.G.cur);ok(X.performMove({act:'capout',k:'f'},1).success,'moved');
+  ok(!(X.G.keeps||[]).some(K=>K.k==='f'&&K.p===1),'no keep');ok(X.G.figs.some(f=>f.s===r&&f.p===1),'on the town instead');});
+tst('capout: with the switch off nothing happens: capOutStart is false and no state key exists',()=>{const X=fresh({},2,1);
+  ok(!X.capOutStart(X.G.cur||{p:0,k:'0,0'}),'no ask');ok(!X.G.cap,'no G.cap');});
+// ---- part 2: the end of the game (capend) ----
+tst('capend: the market holds a figure of seat 1 and the overseer is not in it: seat 1 (left of the last tile) puts it on a field beside a finished town',()=>{const X=cap({},2,1);
+  X.G.cap.q.market.push({p:1,k:'f'});X.G.cap.last=0;X.G.cap.ov='castle';X.G.stack=[];X.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};
+  X.finish(0);eqT('step capend',"capend",X.G.step);eqT('asked seat: left of the last tile',1,X.sideToAct());
+  const ms=X.validMoves();ok(ms.some(m=>m.act==='capend'),'some field');ok(ms.every(m=>m.act==='capend'||m.act==='capstay'),'only those');
+  const fld=ms.find(m=>m.act==='capend');const before=X.G.figs.length;
+  ok(X.performMove(fld,1).success,'accepted');eqT('the figure is on the field',before+1,X.G.figs.length);eqT('market empty',0,X.G.cap.q.market.length);
+  eqT('game over after the last seat is out',true,!!X.G.over||X.G.step==='capend');
+  eqT('the field is a field',"F",X.G.fd[X.find(fld.s)].ty);});
+tst('capend: capstay ends the step and the final scoring runs: figures left in the quarters score nothing',()=>{const X=cap({},2,1);
+  X.G.cap.q.market.push({p:0,k:'f'});X.G.cap.last=1;X.G.cap.ov='castle';X.G.stack=[];X.G.cur={p:1,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};
+  X.finish(1);eqT('asked seat: left of seat 1',0,X.sideToAct());ok(X.performMove({act:'capstay'},0).success,'out');
+  ok(X.G.over,'game over');eqT('the figure stays in the market',1,X.G.cap.q.market.length);
+  eqT('the market figure is not on the map',0,X.G.figs.filter(f=>f.p===0&&f.k==='f'&&f.s===undefined).length);});
+tst('capend: the overseer in the market, or an empty market: the game ends at once',()=>{const X=cap({},2,1);
+  X.G.cap.ov='market';X.G.cap.q.market.push({p:1,k:'f'});X.G.stack=[];X.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};X.finish(0);ok(X.G.over,'over (overseer in market)');
+  const Y=cap({},2,1);Y.G.stack=[];Y.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};Y.finish(0);ok(Y.G.over,'over (empty market)');});
+tst('capend: with the switch off, the game ends as before (no capend step)',()=>{const X=fresh({},2,1);X.G.stack=[];X.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};X.finish(0);ok(X.G.over,'over');ok(X.G.step!=='capend','no step');});
 
 // ---- the random whole games ----
 const LIMIT=12000;

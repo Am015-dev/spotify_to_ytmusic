@@ -609,7 +609,14 @@ function finishTurn(){if(secondFig())return;if(fleaDue())return;if(ferryDue())re
   if(G.cap)G.cap.last=c.p;
   if(capOutStart(c))return;
   scoreDone()}
-function capOutStart(c){return false}   // part 2 of the capital: written by the next job
+// part 2 of the capital (switch cp): figures in a quarter go onto the features this tile finishes, before their scoring (see capoutMoves)
+const CAPQ={C:'castle',R:'smithy',M:'minster',G:'minster'};   // the quarter that answers for each feature type
+function capOutStart(c){if(!G.cap)return false;
+  const roots=[...finRoots(c),...finPriories(c)].filter(r=>CAPQ[G.fd[r].ty]);
+  const coq=[];for(const r of roots){const q=CAPQ[G.fd[r].ty];if(G.cap.ov===q)continue;
+    for(let i=1;i<=G.np;i++){const p=(c.p+i)%G.np;if(G.cap.q[q].some(f=>f.p===p))coq.push({r,q,p})}}
+  if(!coq.length)return false;
+  c.coq=coq;G.step='capout';lg('The capital’s figures may go onto the features this tile finishes.','big');capoutNext();return true}
 // the scoring of the turn, after the capital's questions about the figures that leave the quarters (see capOutStart)
 function scoreDone(){const c=G.cur;scoreAfter();if(capDue(c))return;
   // a finished two-tile town may be covered by a keep first (one question per entry, see doKeep)
@@ -1240,6 +1247,7 @@ function abAdvance(){const q=G.abq.length?G.abq.shift():null;
 // the game ends, unless a seat with an abbey gets one more chance first (the seat that found no tile starts)
 function finish(p){if(G.over)return;if(G.baz)return;if((G.bazQ&&G.bazQ.length)||G.bazDue){turnsOver();return}   // the bazaar still has tiles: it goes first
   if(G.ex.ab&&G.abq==null&&!G.abDone&&p!=null){const seats=[];for(let i=0;i<G.np;i++){const q=(p+i)%G.np;if(P(q).abbey)seats.push(q)}if(seats.length&&holes().length){G.abq=seats;abAdvance();return}}
+  if(G.cap&&capEndStart())return;
   endGame()}
 function endGame(){G.step=null;
   // the circus: the tent's value is scored once more (see finish); the tent leaves the board
@@ -1283,7 +1291,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&nbrCount(x+dx,y+dy)===8)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -1301,6 +1309,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='flock')return [{act:'flock',go:1},{act:'flock',go:0}];
   if(G.step==='flea')return fleaMoves();
   if(G.step==='capin')return capinMoves();if(G.step==='capov')return CPQ.map(q=>({act:'capov',q}));
+  if(G.step==='capout')return capoutMoves();if(G.step==='capend')return capEndMoves(G.cap.eq[0]);
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
   if(G.step==='msg1'){const o=[],seen=new Set();for(const f of m1Own(G.cur.p)){const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'msg1',s:f.s,k:f.k})}}return o}
   if(G.step==='ferry')return ferryMoves();
@@ -1360,6 +1369,9 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'capin':doCapin(m);break;
     case 'capov':doCapov(m);break;
     case 'capno':doCapno();break;
+    case 'capout':doCapout(m);break;
+    case 'capend':doCapend(m);break;
+    case 'capstay':doCapstay();break;
     case 'msg':doMsg(m);break;
     case 'msg1':doMsg1(m);break;
     case 'wplag':doWplag(m);break;
@@ -1577,6 +1589,26 @@ function doCapin(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.cap.q[m.q].push({p:c.p
 function doCapno(){lg(`${P(G.cur.p).nm} puts no figure in the capital.`);G.step=null;capEnd()}
 function doCapov(m){const c=G.cur;G.cap.ov=m.q;lg(`${P(c.p).nm}’s overseer is in the ${m.q}.`,'good');fx('capov',{q:m.q});G.step=null;capEnd()}
 function capEnd(){const c=G.cur;if(c.keepQ&&c.keepQ.length){G.step='keep';return}afterKeeps()}
+// step capout: the head of c.coq is the seat asked about one feature and quarter; it moves its figures one by one or says capstay
+function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>f.p===c.coq[0].p))c.coq.shift();
+  if(c.coq.length)return;c.coq=null;G.step=null;scoreDone()}
+function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>f.p===e.p).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
+function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);G.figs.push({p:e.p,k:m.k,s:e.r});
+  lg(`${P(e.p).nm}’s ${FIGN[m.k]} leaves the ${e.q} of the capital for the feature.`,'good');fx('capout',{p:e.p,q:e.q,k:m.k,r:e.r});capoutNext()}
+// step capend (the end of the game, when the market holds figures and the overseer is not in it): one figure at a time, round the table
+function capEndStart(){if(!G.cap||G.cap.ov==='market'||!G.cap.q.market.length)return false;
+  const L=G.cap.last==null?0:G.cap.last;G.cap.eq=[];for(let i=1;i<=G.np;i++)G.cap.eq.push((L+i)%G.np);
+  G.step='capend';lg('The last tile is down: the figures in the capital’s market go onto the fields beside a finished town.','big');capEndNext();return true}
+// the fields that touch a finished town, by their lowest segment number
+function capFields(){const low=new Map();for(let i=0;i<G.par.length;i++){const r=find(i);if(!low.has(r))low.set(r,i)}
+  return [...low].filter(([r])=>G.fd[r]&&G.fd[r].ty==='F'&&fieldCities(G.fd[r]).size>0).map(([r,s])=>s)}
+function capEndMoves(p){const o=[];for(const k of new Set(G.cap.q.market.filter(f=>f.p===p).map(f=>f.k)))for(const s of capFields())o.push({act:'capend',k,s});return o.concat([{act:'capstay'}])}
+function capEndNext(){const q=G.cap.eq;while(q.length&&!capEndMoves(q[0]).some(m=>m.act==='capend'))q.shift();if(q.length)return;G.cap.eq=null;endGame()}
+function doCapend(m){const p=G.cap.eq[0],i=G.cap.q.market.findIndex(f=>f.p===p&&f.k===m.k);G.cap.q.market.splice(i,1);G.figs.push({p,k:m.k,s:m.s});
+  lg(`${P(p).nm}’s ${FIGN[m.k]} goes from the market onto a field.`,'good');fx('capend',{p,k:m.k,s:m.s});G.cap.eq.push(G.cap.eq.shift());capEndNext()}
+// capstay: the seat asked is out of the step (capout: this feature and quarter; capend: the game's market)
+function doCapstay(){if(G.step==='capout'){const p=G.cur.coq[0].p;G.cur.coq.shift();lg(`${P(p).nm} leaves the rest of the capital’s figures where they are.`);capoutNext();return}
+  const p=G.cap.eq.shift();lg(`${P(p).nm} leaves the market’s figures in the capital.`);capEndNext()}
 
 // ---------- the wheel of luck (switch wf) ----------
 // the 16 tiles WB_xy lie at (x,y); the inner four are town on all sides, so the wheel is one closed town (done at once, no points, no crown; F.whb).
@@ -1619,7 +1651,7 @@ function doWplag(m){const s=G.wq[0],f=G.figs.find(q=>q.p===s&&q.s===m.s&&q.k===m
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
 function heldOff(pi,k){let n=0;if(G.whl)for(const c of G.whl.cr)for(const q of c)if(q.p===pi&&q.k===k)n++;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;if(G.cap)for(const q of CPQ)for(const f of G.cap.q[q])if(f.p===pi&&f.k===k)n++;if(k==='f')for(const q in G.acr||{})n+=G.acr[q].filter(s=>s===pi).length;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
 // steps that come before the scoring of the turn: a road or town closed by the new tile is still unscored in them
-const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit','flea'];
+const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit','flea','capout'];
 function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   // every tile counted exactly once
   const HOLD={place:1,gcash:1,gtwo:2,gsyn:1,gswp:1,glie:1,wplag:1};const inHand=G.cur?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);

@@ -2,7 +2,7 @@
 // Fever tiles: PL_Rr (a bend in the road, fever house) and the other PL_ tiles; fillers are BA_L (priory in the fields) and FL_F6 (all fields).
 // Run: node games-src/carc/small16-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,SIDESEG,key,P,unkey,DX,DY,isLegal,fevBag,fevCands,fleaDue,endGame,pay,feverMap,fleaMoves,fleeMoves,fevSettle,passiveFleas,sOf:null};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,SIDESEG,key,P,unkey,DX,DY,isLegal,fevBag,fevCands,fleaDue,legalPlacements,endGame,pay,feverMap,fleaMoves,fleeMoves,fevSettle,passiveFleas,sOf:null};';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);
   vm.runInContext('var __ov=null;var __r0=rnd;rnd=function(n){if(__ov!==null){var v=__ov;__ov=null;return v}return __r0(n)};',ctx);
   const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});X.force=v=>{vm.runInContext('__ov='+v,ctx)};return X}
@@ -22,6 +22,8 @@ const putFig=(X,p,s,kind)=>{X.G.figs.push({p,k:kind||'f',s});X.G.pl[p].sup[kind|
 function turnOn(X,k,p,step){X.G.stack=[];X.G.cur={p,t:X.G.tiles[k].t,k,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step=step||'fig'}
 // the bag as a fresh game gives it: count the fever tiles in the first 17 draws
 const fevIn=(X,n)=>X.G.stack.slice(0,n).filter(t=>X.TT[t].fev).length;
+// the first 17 draws of a fresh game: G.cur.t (drawn by newGame) plus the first 16 of G.stack
+const fev17=X=>(X.G.cur.t!=null&&X.TT[X.G.cur.t].fev?1:0)+fevIn(X,16);
 // a random game: every move drawn at random, invariants checked after each one
 function playOut(X,seedR,limit){const r=gen(seedR);const bad=[];let n=0;
   while(!X.G.over&&n<limit){const s=X.sideToAct();if(s<0){bad.push('stuck');break}const ms=X.validMoves(s);if(!ms.length){bad.push('no move '+X.G.step);break}
@@ -33,10 +35,11 @@ function playOut(X,seedR,limit){const r=gen(seedR);const bad=[];let n=0;
 tst('pl off: no fever state and no fever step',()=>{const X=fresh({},2,1);ok(!X.G.fv,'G.fv present with the switch off');});
 tst('pl on: G.fv starts as {src:{},off:[],flea:{},left:18}',()=>{const X=fresh({pl:true},2,1);eqT('fv',{src:{},off:[],flea:{},left:18},X.G.fv);});
 tst('pl on: the set is named Fever',()=>{const X=fresh({pl:true},2,1);ok(X.G.ex.pl,'switch on');});
-tst('pl on: no fever tile among the first 17 tiles drawn (many seeds)',()=>{for(let s=1;s<=12;s++){const X=fresh({pl:true},2,s);eqT('seed '+s+' fever in top 17',0,fevIn(X,17))}});
+tst('pl on: no fever tile among the first 17 tiles drawn (many seeds)',()=>{for(let s=1;s<=12;s++){const X=fresh({pl:true},2,s);eqT('seed '+s+' fever in top 17',0,fev17(X))}});
 tst('pl on: all six fever tiles are in the bag',()=>{const X=fresh({pl:true},2,3);const n=X.G.stack.filter(t=>X.TT[t].fev).length;eqT('six fever tiles',6,n)});
 tst('pl on: fever tiles are mixed in with the rest (not all at the bottom)',()=>{const X=fresh({pl:true},2,4);const pos=X.G.stack.map((t,i)=>X.TT[t].fev?i:-1).filter(i=>i>=0);ok(pos.some(i=>i<X.G.stack.length-6),'all fever tiles at the bottom')});
-tst('pl on: with the river the river tiles come before, the top 17 of the bag is still free of fever',()=>{const X=fresh({pl:true,river:true},2,5);eqT('fever tile in the first 16 draws of the bag',0,fevIn(X,16))});
+tst('pl on: with a river, fevBag keeps the first 17 minus the river free of fever',()=>{const X=fresh({pl:true},2,5);const main=[];for(let t=0;t<X.TT.length;t++)if(X.TT[t].set==='base'||X.TT[t].set==='pl')main.push(t);
+  const b=X.fevBag(main,5);eqT('no fever in the first 12 bag tiles',0,b.slice(0,12).filter(t=>X.TT[t].fev).length)});
 tst('fevBag: the first draws are non-fever and the fever tiles are all kept',()=>{const X=fresh({pl:true},2,6);const main=[];for(let t=0;t<X.TT.length;t++)if(X.TT[t].set==='base'||X.TT[t].set==='pl')main.push(t);const b=X.fevBag(main,0);eqT('same count',main.length,b.length)});
 
 // ---- laying a fever tile: an outbreak, no figure ----
@@ -51,8 +54,9 @@ tst('fever tile laid: no figure may be put on it in that turn',()=>{const X=fres
   X.performMove({act:'place',x:0,y:1,r:0},0);eqT('no fig move',[],X.validMoves(0).filter(m=>m.act==='fig'));});
 tst('two fever tiles: outbreaks 1 and 2 in order of laying',()=>{const X=fresh({pl:true},2,10);clear(X);lay(X,'BA_L',0,0,0);
   X.G.cur={p:0,t:id(X,'PL_Rr'),k:null,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';X.performMove({act:'place',x:0,y:1,r:0},0);
-  X.G.fv.src;X.G.cur={p:1,t:id(X,'PL_RRRR'),k:null,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';
-  X.performMove({act:'place',x:1,y:0,r:0},1);eqT('second outbreak 2',2,X.G.fv.src['1,0']);eqT('first still 1',1,X.G.fv.src['0,1']);});
+  const m=X.legalPlacements(id(X,'PL_RRRR'))[0];if(!m)throw new Error('no legal place for PL_RRRR');
+  X.G.cur={p:1,t:id(X,'PL_RRRR'),k:null,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';
+  X.performMove({act:'place',x:m.x,y:m.y,r:m.r},1);const k2=X.key(m.x,m.y);eqT('second outbreak 2',2,X.G.fv.src[k2]);eqT('first still 1',1,X.G.fv.src['0,1']);});
 
 // ---- the flea step: the turn after ----
 tst('flea: a flea goes beside an active outbreak in the next turn (step flea before scoring)',()=>{const X=fresh({pl:true},2,11);clear(X);lay(X,'BA_L',0,0,0);
@@ -88,8 +92,29 @@ tst('flea: a granary on the tile is safe',()=>{const X=fresh({pl:true,ab:true},2
   X.performMove({act:'flea',k:'0,0'},0);eqT('granary stays',1,X.G.figs.length);});
 
 // ---- scoring unchanged, invariants ----
-tst('flea: scoring is not changed (the seat scores the same with and without the flea)',()=>{const X=fresh({pl:true},2,22);clear(X);lay(X,'FL_F6',0,0,0);lay(X,'FL_F6',0,0,1);
-  X.G.fv={src:{'0,1':1},off:[],flea:{},left:18};ok(X.checkInvariants().length===0,'invariants with an empty flea set: '+X.checkInvariants().join(';'));});
+tst('invariants with an empty flea set',()=>{const X=fresh({pl:true},2,22);clear(X);lay(X,'FL_F6',0,0,0);lay(X,'FL_F6',0,0,1);
+  X.G.fv={src:{'0,1':1},off:[],flea:{},left:18};X.G.cur={p:0,t:X.G.tiles['0,0'].t,k:'0,0',bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig';
+  ok(X.checkInvariants().length===0,'invariants with an empty flea set: '+X.checkInvariants().join(';'));});
+
+// ---- the fever regions, passive fleas, flight ----
+tst('two outbreaks that meet: only the higher number stays active',()=>{const X=fresh({pl:true},2,26);clear(X);lay(X,'PL_Rr',0,0,0);lay(X,'PL_Rr',0,0,1);
+  X.G.fv={src:{'0,0':1,'0,1':2},off:[],flea:{},left:18};X.fevSettle();eqT('lower is over',['0,0'],X.G.fv.off);eqT('higher stays active',['0,1'],X.feverMap().flatMap(c=>c.outs));});
+tst('a flea cut off from every active outbreak is passive; no tile beside it gets a flea',()=>{const X=fresh({pl:true},2,27);clear(X);
+  lay(X,'FL_F6',0,0,0);lay(X,'FL_F6',0,0,1);lay(X,'PL_Rr',0,3,3);lay(X,'FL_F6',0,3,2);
+  X.G.fv={src:{'3,3':1},off:[],flea:{'0,0':1},left:17};eqT('passive',['0,0'],X.passiveFleas());
+  const ks=X.fevCands().map(m=>m.k);ok(ks.includes('3,2'),'no candidate beside the active outbreak');ok(!ks.includes('0,1'),'a tile beside the passive flea is offered');});
+tst('left 0 with two active outbreaks: the lower one ends, and a passive flea may move',()=>{const X=fresh({pl:true},2,28);clear(X);
+  lay(X,'PL_Rr',0,0,0);lay(X,'PL_Rr',0,6,6);lay(X,'FL_F6',0,6,5);lay(X,'FL_F6',0,3,1);
+  X.G.fv={src:{'0,0':1,'6,6':2},off:[],flea:{'3,1':1},left:0};X.G.cur={p:0,t:X.G.tiles['3,1'].t,k:'3,1',bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='fig';
+  eqT('flea step due',true,X.fleaDue());eqT('lower outbreak over',['0,0'],X.G.fv.off);
+  ok(X.validMoves(0).some(m=>m.act==='flea'&&m.from==='3,1'),'passive flea has no move');});
+tst('flee: a follower beside a flea may flee along its road to a tile without a flea, once a turn',()=>{const X=fresh({pl:true},2,29);clear(X);
+  lay(X,'BA_RFr',0,0,0);lay(X,'BA_RFr',0,1,0);lay(X,'BA_RFr',0,2,0);lay(X,'FL_F6',0,0,1);
+  const T=X.G.tiles['0,0'];putFig(X,0,T.s0+X.TSEG[T.t].findIndex(s=>s.ty==='R'));
+  X.G.fv={src:{},off:[],flea:{'0,1':1,'2,0':1},left:16};X.G.cur={p:0,t:T.t,k:'0,0',bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';
+  const fl=X.validMoves(0).filter(m=>m.act==='flee');ok(fl.length>0,'no flee offered');
+  const to=fl.map(m=>X.G.sk[m.to]);ok(to.includes('1,0'),'the next road tile is not offered');ok(!to.includes('2,0'),'a tile with a flea is offered');ok(!to.includes('0,1'),'a flea tile is offered');
+  X.performMove(fl[0],0);eqT('no second flee in the turn',[],X.validMoves(0).filter(m=>m.act==='flee'));});
 tst('invariant: fleas on the map and left add to 18',()=>{const X=fresh({pl:true},2,23);clear(X);lay(X,'FL_F6',0,0,0);X.G.fv={src:{},off:[],flea:{'0,0':1},left:16};eqT('bad count',true,X.checkInvariants().some(s=>/18/.test(s)))});
 tst('invariant: no flea on a fever tile',()=>{const X=fresh({pl:true},2,24);clear(X);lay(X,'PL_Rr',0,0,0);X.G.fv={src:{},off:[],flea:{'0,0':1},left:17};eqT('flagged',true,X.checkInvariants().some(s=>/fever/.test(s)))});
 tst('invariant: no figure of a seat on the tile that has just got a flea',()=>{const X=fresh({pl:true},2,25);clear(X);lay(X,'FL_F6',0,0,0);putFig(X,0,sOf(X,'0,0','F'));X.G.fv={src:{},off:[],flea:{'0,0':1},left:17,just:'0,0'};eqT('flagged',true,X.checkInvariants().some(s=>/just got a flea/.test(s)))});

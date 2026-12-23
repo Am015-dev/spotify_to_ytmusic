@@ -2,7 +2,7 @@
 // The board is the sixteen WB_xy tiles (x,y 0 to 3); the hog walks the outer twelve; the events are luck, tax, famine, storm, inquisition.
 // Run: node games-src/carc/x15-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,SIDESEG,key,unkey,P,DX,DY,isLegal,fieldCities,wheelTurn,wheelPts,wheelLay,wyrmDirs,startTurn,drawTurn,pay,endGame,isFol,HALFSEG};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,SIDESEG,key,unkey,P,DX,DY,isLegal,fieldCities,wheelTurn,wheelPts,wheelLay,wyrmDirs,startTurn,drawTurn,pay,endGame,isFol,HALFSEG,wheelCrowns,crownMoves,wplagMoves};';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);
   const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
 function gen(seed){let t=seed>>>0;return ()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,t|1);r^=r+Math.imul(r^r>>>7,r|61);return ((r^r>>>14)>>>0)/4294967296}}
@@ -45,12 +45,12 @@ tst('luck: the active seat gets 3, the others nothing',()=>{const X=fresh({wf:tr
   X.wheelTurn(0,1);eqT('active seat 3',s0+3,X.G.pl[0].score);eqT('other seat 0',s1,X.G.pl[1].score);eqT('hog on luck',0,X.G.whl.at);eqT('extra logged',3,X.G.pl[0].sc.extra);});
 tst('luck: pay with the reason wheel',()=>{const X=fresh({wf:true},2,1);X.G.whl.at=5;X.wheelTurn(1,1);eqT('active seat 1 gets 3',3,X.G.pl[1].sc.extra);});
 // a real tile laid on the first legal square of the frontier (the wheel's own squares are full)
-const layFree=(X,tid)=>{const t=id(X,tid);for(const k in X.G.frontier){const [x,y]=X.unkey(k);for(const r of X.TT[t].e?[0,1,2,3]:[0,1,2,3])if(X.G.tiles[k]===undefined&&canPlaceX(X,t,r,x,y)){X.place(t,r,x,y);X.G.total++;return k}}throw new Error('no square for '+tid)};
-const canPlaceX=(X,t,r,x,y)=>X.legalPlacements?X.legalPlacements(t).some(q=>q.x===x&&q.y===y&&q.r===r):false;
+// a tile laid by hand far from the wheel (x 10 and up, one tile per column, so no two touch): the stack is untouched
+let farX=10;const layFar=(X,tid)=>{const t=id(X,tid),x=farX++,y=0;X.place(t,0,x,y);X.G.total++;return X.key(x,y)};
 const townAt=(X,k)=>{const T=X.G.tiles[k];return T.s0+X.TSEG[T.t].findIndex(s=>s.ty==='C')};
 const priAt=(X,k)=>{const T=X.G.tiles[k];return T.s0+X.TSEG[T.t].findIndex(s=>s.ty==='M')};
 tst('tax: each follower of a town counts its followers plus the banners of that town',()=>{const X=fresh({wf:true},2,1);
-  const k=layFree(X,'WF_Cc'),t=townAt(X,k),pen=X.G.fd[X.find(t)].pen||0;putFig(X,0,t);putFig(X,0,t);
+  const k=layFar(X,'WF_Cc'),t=townAt(X,k),pen=X.G.fd[X.find(t)].pen||0;putFig(X,0,t);putFig(X,0,t);
   eqT('tax pts for seat 0 (two followers, n*(n+pen))',2*(2+pen),X.wheelPts(0,1,0));});
 tst('tax: a finished town holds no tax',()=>{const X=fresh({wf:true},2,1);const t=X.find(townOf(X,1,1));
   putFig(X,0,t);eqT('none (the wheel town is done)',0,X.wheelPts(0,1,0));});
@@ -60,9 +60,25 @@ tst('famine: a farmer scores 1 per finished town beside its field',()=>{const X=
 tst('storm: 1 per follower in the supply, every kind',()=>{const X=fresh({wf:true,ab:true},2,1);
   const sup=X.G.pl[0].sup;const n=Object.keys(sup).filter(k=>X.isFol(k)).reduce((a,k)=>a+sup[k],0);eqT('storm pts',n,X.wheelPts(0,3,0));});
 tst('inquisition: 2 per own follower on a priory',()=>{const X=fresh({wf:true},2,1);
-  const k=X.key(0,1);const kid=X.G.tiles[k];const m=kid.s0+X.TSEG[kid.t].findIndex(s=>s.ty==='M');
+  const k=layFar(X,'BA_L');const kid=X.G.tiles[k];const m=kid.s0+X.TSEG[kid.t].findIndex(s=>s.ty==='M');
   eqT('none yet',0,X.wheelPts(0,4,0));putFig(X,0,m);eqT('two',2,X.wheelPts(0,4,0));});
 tst('plague: nothing for now',()=>{const X=fresh({wf:true},2,1);eqT('no points',0,X.wheelPts(0,5,0));X.G.whl.at=4;X.wheelTurn(0,1);eqT('hog on plague',5,X.G.whl.at);});
+// the crown spaces: a lone figure on a one-space sector gets 3, alone in a two-space sector 6, two in it 3 each; then they go home
+tst('crown: a lone figure on a single-space sector scores 3 and goes home',()=>{const X=fresh({wf:true},2,1);stageEmpty(X);X.G.whl.at=0;
+  X.G.whl.cr[0]=[{p:0,k:'f'}];X.G.pl[0].sup.f--;const s0=X.G.pl[0].score;X.wheelCrowns(0);
+  eqT('crown space left empty',[],X.G.whl.cr[0]);eqT('three points',s0+3,X.G.pl[0].score);eqT('follower back in supply',7,X.G.pl[0].sup.f);});
+tst('crown: a lone figure in a two-space sector scores 6',()=>{const X=fresh({wf:true},2,1);stageEmpty(X);
+  X.G.whl.cr[1]=[{p:0,k:'f'}];X.G.pl[0].sup.f--;const s0=X.G.pl[0].score;X.wheelCrowns(1);eqT('six points',s0+6,X.G.pl[0].score);});
+tst('crown: two figures in a two-space sector score 3 each',()=>{const X=fresh({wf:true},2,1);stageEmpty(X);
+  X.G.whl.cr[1]=[{p:0,k:'f'},{p:1,k:'f'}];X.G.pl[0].sup.f--;X.G.pl[1].sup.f--;const s0=X.G.pl[0].score,s1=X.G.pl[1].score;X.wheelCrowns(1);
+  eqT('seat 0 three',s0+3,X.G.pl[0].score);eqT('seat 1 three',s1+3,X.G.pl[1].score);eqT('both home',[],X.G.whl.cr[1]);});
+tst('crown: a full sector offers no crown move',()=>{const X=fresh({wf:true},2,1);stageEmpty(X);
+  X.G.whl.cr[0]=[{p:1,k:'f'}];const o=[];X.crownMoves(0,o);eqT('no crown move on the full one-space sector',[],o.filter(m=>m.i===0));
+  X.G.whl.cr[1]=[{p:1,k:'f'},{p:1,k:'f'}];const o2=[];X.crownMoves(0,o2);eqT('no crown move on the full two-space sector',[],o2.filter(m=>m.i===1));});
+// the plague asks each seat with a follower, from the active seat on
+tst('plague: each seat with a follower is asked, from the active seat on',()=>{const X=fresh({wf:true},3,1);stageEmpty(X);
+  putFig(X,0,townOf(X,1,1));putFig(X,2,townOf(X,1,1));X.G.whl.at=4;X.wheelTurn(1,1);
+  eqT('asked seats from the active seat (1)',[2,0],X.G.wq);eqT('step plague',true,X.G.step==='wplag');});
 
 // ---- the wyrm stays off the wheel's inner four ----
 tst('wyrm: the inner four wheel tiles are no step for the wyrm',()=>{const X=fresh({wf:true},2,1);

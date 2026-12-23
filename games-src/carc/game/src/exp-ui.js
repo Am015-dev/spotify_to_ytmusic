@@ -208,6 +208,7 @@ function renderNeutrals(){
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
   if(G.fer)renderFerries();
+  if(G.tun)renderTunnels();
   if(G.ex&&G.ex.tr)renderFruit();
   if(G.ex&&G.ex.go)renderGold();
   if(G.ex&&G.ex.sc)renderTeacher();
@@ -479,6 +480,25 @@ function protSpots(p,FM){
   for(const m of FM){
     if(m.act==='prot'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===p);if(!f)continue;const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,p,wx,wy,pcHtml(FIGICON[m.k]||'meeple',p),'−2','Protect this follower for 2 points',()=>protAns(m))}
   }
+  placeOverlay()}
+// ---------- tunnels (switch tu): a token on a tunnel mouth, in the tray (data-k 'tun') ----------
+// the mouth of road segment l: 26 units in from the road's side, towards the middle of the tile
+function tunPos(k,l){const T=G.tiles[k],[x,y]=unkey(k),E=TSEG[T.t][l].e.map(i=>rotP(MID[i],T.r));const ex=E.reduce((a,p)=>a+p[0],0)/E.length,ey=E.reduce((a,p)=>a+p[1],0)/E.length,dx=ex-50,dy=ey-50,d=Math.hypot(dx,dy)||1;return [x*100+ex-dx/d*26,y*100+ey-dy/d*26]}
+function tunTap(){if(!G||!myTurn('fig'))return;UI.tun=!UI.tun;sfx('click');renderFigSpots();renderHand();renderStatus();
+  // the camera shows the new tile and the mouths that can take a token (the 9 nearest)
+  if(UI.tun){const [cx,cy]=unkey(G.cur.k),near=figMoves(G.cur.p).filter(m=>m.act==='tun').sort((a,b)=>Math.hypot(unkey(a.k)[0]-cx,unkey(a.k)[1]-cy)-Math.hypot(unkey(b.k)[0]-cx,unkey(b.k)[1]-cy)).slice(0,9).map(m=>unkey(m.k));
+    tweenView(frameCells([[cx,cy],...near],GLOWMIN(),CAMMAX()),400)}}
+function tunAns(m){if(UI.moved||!myTurn('fig'))return;buzz(10);UI.tun=false;performMove(m,sideToAct());markSeen()}
+// the tunnel mode: a glow on each mouth named by a 'tun' move (label 'Tunnel')
+function tunSpots(p){
+  for(const m of figMoves(p)){if(m.act!=='tun')continue;const [wx,wy]=tunPos(m.k,m.l);xpGlowBtn(m,p,wx,wy,xpSvg('tunnel'),'Tunnel','Put a tunnel token on this mouth',()=>tunAns(m))}
+  placeOverlay()}
+// the claimed mouths on the map: a disc in the seat's colour on the arch; a joined pair shows a white dot (no pointer events)
+function renderTunnels(){
+  for(const e of [...$('#ov').children])if(e.classList.contains('tun-disc'))e.remove();
+  if(!G||!G.tun)return;
+  for(const mk in G.tun){const a=mk.split(','),k=a[0]+','+a[1],l=+a[2],joined=(G.tunJ||[]).some(([p,q])=>p===mk||q===mk);
+    const [wx,wy]=tunPos(k,l),e=document.createElement('div');e.className='tun-disc';e.setAttribute('aria-hidden','true');e.style.setProperty('--c',PCOL[G.tun[mk]]);e.innerHTML=joined?'<i></i>':'';addOv(e,wx,wy)}
   placeOverlay()}
 // ---------- field signs (switches cs and c2): a sign calls on the followers of its kind ----------
 function signAns(m){if(UI.moved||!myTurn('sign'))return;buzz(10);performMove(m,sideToAct());markSeen()}
@@ -866,6 +886,7 @@ function xpAI(m,s,end){
     keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
     flock:`${who(s)} ${m.go?'draws for the flock.':'drives the flock home.'}`,
     prot:`${who(s)} protects a follower.`,
+    tun:`${who(s)} marks a tunnel.`,
     cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
     pick:`${who(s)} picks a tile and bids ${m.b}.`,
     bid:`${who(s)} bids ${m.b}.`,
