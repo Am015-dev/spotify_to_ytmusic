@@ -936,6 +936,7 @@ html:not(.bf-land) #bf .bf-table{flex:none;height:var(--th);margin:4px 6px 0}
 html:not(.bf-land) #bf .bf-side{padding:0 4px 4px}
 html:not(.bf-land) #bf .bf-line,html:not(.bf-land) #bf .bf-line:has(.bf-bossb){position:static;height:50px;pointer-events:auto}
 html:not(.bf-land) #bf .bf-line .bf-bw{position:static}
+html:not(.bf-land) #bf .bf-line:has(.bf-flb) .bf-did{display:none}html:not(.bf-land) #bf .bf-line:has(.bf-flb) .bf-sayw{min-height:42px}
 #bf .bf-sayw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:0 1 auto;min-width:0;background:rgba(10,20,50,.84);border-radius:14px;padding:2px 12px}
 #bf .bf-sayw .bf-say,html.bf-land #bf .bf-line .bf-say{background:none;padding:0;max-width:100%}
 #bf .bf-did{font-weight:700!important;font-size:14px!important;line-height:1.15!important;color:#dfe8ff;max-width:100%;text-align:center;overflow-wrap:anywhere}
@@ -955,7 +956,7 @@ html.bf-wide #bf .bf-table{grid-area:1/1;margin:0;height:var(--th);min-width:0}
 html.bf-wide #bf .bf-side{grid-area:2/1;padding:0;justify-content:flex-start}
 html.bf-wide #bf .bf-riv{grid-area:1/2/3/3;align-self:start;align-content:start;height:calc(var(--rc)*6 + 178px);overflow:hidden;margin:0;width:auto;box-sizing:border-box;grid-template-rows:auto auto minmax(60px,auto)}
 html.bf-wide #bf .bf-line{height:64px;justify-content:flex-start;width:calc(var(--cs)*10.45 + 40px)}
-html.bf-wide #bf .bf-did{font-size:17px!important}html.bf.bf-wide #bf .bf-say{font-size:23px}
+html.bf-wide #bf .bf-flb{height:52px;font-size:21px}html.bf-wide #bf .bf-did{font-size:17px!important}html.bf.bf-wide #bf .bf-say{font-size:23px}
 html.bf-wide #bf .bf-sunlbl{transform:translate(-50%,-50%);box-sizing:border-box}
 html.bf-wide #bf .rv-say{width:calc(var(--rc)*10 + 30px)}
 html:not(.bf-land) #bf .bf-me{align-self:stretch;box-sizing:border-box}
@@ -5290,7 +5291,7 @@ html.gray .bf-wall .bf-c{background:#bdb5a8}
 .bf-floor .bf-c{background:#ecd3c7;box-shadow:inset 0 0 0 2px #a8493a}
 .bf-floor .bf-c span{position:absolute;inset:0;display:grid;place-items:center;font:900 max(15px,calc(var(--cs)*.5)) var(--ff);color:#8f2118}
 .bf-floor{padding:3px 4px;background:rgba(168,73,58,.14);border-radius:10px}
-.bf-floor.ok .bf-fl{box-shadow:0 0 0 3px #ff7a4a,0 0 12px 2px rgba(255,110,70,.7)}
+.bf-flb{flex:none;height:44px;padding:0 12px;border:2px solid #ff7a4a;border-radius:14px;background:rgba(10,20,50,.84);color:#ffd6c4;font:800 16px var(--ff);cursor:pointer}/* the floor as an answer beside the question; the floor row still takes a tap or a drop */
 .bf-floor{position:relative}.bf-bd.fbd{left:auto;right:2px}.bf-bd.fbr{left:auto;right:34px}
 .bf-fll{font:800 14px var(--ff);color:#8a3a22}
 .bf-t.cr::after{content:'';position:absolute;inset:0;background:no-repeat center/100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M18 0 L44 38 L30 56 L58 100 M44 38 L82 26 L100 34 M30 56 L6 70' stroke='%23fff' stroke-width='6' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M18 0 L44 38 L30 56 L58 100 M44 38 L82 26 L100 34 M30 56 L6 70' stroke='%23000' stroke-opacity='.5' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
@@ -5687,13 +5688,14 @@ function bfHintHTML(S,hp){let say='',chip='',tg='',thk='';const live=!BF.busy;
   else if(hp&&G.phase==='wall'){const x2=validMoves(hp.i).find(m=>m.x2);{const q=G.wt&&G.wt.q,lc=q?lineColour(hp.lines[q.r]):-1,w=lc>=0?TNAME[lc].toLowerCase():'prism';say=x2?`Tap the space for your ${w} tile`:`Tap a glowing space for your ${w} tile`}if(x2)tg=`<button class="bf-pz bf-dbl${UI.dbl?' on':''}" data-gxh-avoid data-bf="dbl" aria-pressed="${!!UI.dbl}" aria-label="Use your one doubling chip">${bfUse(chipCol(hp,x2.r,x2.c))}${UI.dbl?'×2 ✓':'Use ×2'}</button>`}
   else if(hp&&G.go&&G.go.t==='share')say=`Send ${TNAME[shareMoves(G)[0].c].toLowerCase()}: tap a glowing kiln`;
   else if(hp&&G.go&&G.go.t==='mix')say='Place the next tile';
-  else if(hp&&UI.sel){const a=UI.sel.src<0?G.ctr:G.fac[UI.sel.src]||[];const n=kindOf(G,UI.sel.src)==='mix'?1:a.filter(t=>t===UI.sel.c||(t===PRISM&&UI.sel.j)).length;chip=`<span class="bf-n">${bfUse(UI.sel.c)}<b>×${n}</b></span>`;say=movesFor(UI.sel).every(m=>m.line===5)?(hp.floor&&hp.floor.length>=7?'Floor full: tap it to discard':'No room: tap the floor'):'Tap a glowing rack';
+  else if(hp&&UI.sel){const a=UI.sel.src<0?G.ctr:G.fac[UI.sel.src]||[];const n=kindOf(G,UI.sel.src)==='mix'?1:a.filter(t=>t===UI.sel.c||(t===PRISM&&UI.sel.j)).length;chip=`<span class="bf-n">${bfUse(UI.sel.c)}<b>×${n}</b></span>`;say=movesFor(UI.sel).every(m=>m.line===5)?(hp.floor&&hp.floor.length>=7?'Floor full: tap Floor to discard':'No room: tap Floor'):'Tap a glowing rack';
     const nj=a.filter(t=>t===PRISM).length;if(UI.sel.c<NC&&nj)tg=`<button class="bf-pz${UI.sel.j?' on':''}" data-gxh-avoid data-bf="prism" aria-pressed="${!!UI.sel.j}" aria-label="Also take the prism tiles">${bfUse(PRISM)}${UI.sel.j?'✓':'✗'}</button>`}
   else if(hp){const allBad=!legalTakes(G,hp.i).some(m=>m.line<5);/* asks the rules, not the drawing */say=(G.pl.filter(q=>q.human).length>1&&!NET.on?hp.nm+': ':'')+(allBad?'No rack fits. Tap a tile: it goes to the floor':'Your turn: tap a colour');}
   else{const s=sideToAct();say=s>=0?(NET.on&&P(s).human?'Waiting for '+P(s).nm+'…':P(s).nm+' is choosing…'):'';if(s>=0&&!P(s).human)thk=' thk'}
+  let flb='';if(live&&hp&&UI.sel&&!UI.toolm){const m5=movesFor(UI.sel).find(m=>m.line===5);if(m5){let q='';try{q=' '+String(preview(m5,hp.i).pen).replace('-','−')}catch(e){}flb=`<button type="button" class="bf-flb" data-gxh-avoid data-bfrow="5" aria-label="Floor: break them">Floor${q}</button>`}}
   if(UI.toolm&&BF.tip){say=BF.tip;chip='';tg=''}
   const did=G.over?'':BF.tip&&!UI.toolm?BF.tip:live&&BF.did&&BF.did.length?BF.did.join(' '):'';   // the small line above: a word of help, or what the rival did; the line itself always says what to do now
-  return `<span class="bf-sayw">${did?`<small class="bf-did${BF.tip?' help':''}">${esc(did)}</small>`:''}<span class="bf-say${thk}">${chip}<span>${esc(say)}</span></span></span>${tg}${!G.over&&typeof jyChip==='function'?jyChip(S,live&&hp):''}${live&&hp&&!G.over&&!UI.tut?`<span class="bf-bw" data-gxh-avoid><button class="bf-ib bf-bulb gxh-bulb" id="bulbbtn" data-help type="button" aria-label="Hint: what should I do?"></button></span>`:''}${live&&G.over&&BF.resHide&&!UI.tut?`<button class="bf-b" data-gxh-avoid data-bf="res">Result</button>`:''}`}
+  return `<span class="bf-sayw">${did?`<small class="bf-did${BF.tip?' help':''}">${esc(did)}</small>`:''}<span class="bf-say${thk}">${chip}<span>${esc(say)}</span></span></span>${tg}${flb}${!G.over&&typeof jyChip==='function'?jyChip(S,live&&hp):''}${live&&hp&&!G.over&&!UI.tut?`<span class="bf-bw" data-gxh-avoid><button class="bf-ib bf-bulb gxh-bulb" id="bulbbtn" data-help type="button" aria-label="Hint: what should I do?"></button></span>`:''}${live&&G.over&&BF.resHide&&!UI.tut?`<button class="bf-b" data-gxh-avoid data-bf="res">Result</button>`:''}`}
 // the end card: where the points came from, one line on what decided it, one thing to try (the lines and buttons live in journey-ui.js)
 const bfCat=()=>{const B=bonusOf(null),e=k=>G.pl.some(p=>p.tool)?'':' (+'+B[k]+' each)';/* a tool changes what they pay for its owner */return [['place','Wall tiles'],['rows','Full rows'+e('row')],['cols','Full columns'+e('col')],['colours','Whole colours'+e('colour')],['extra','Rule of this game'],['order','Orders'],['floor','Floor']].filter(([k])=>k!=='extra'&&k!=='order'||(k==='extra'?G.rule&&(G.rule.pat||G.rule.sunpay||G.rule.clean):G.pl.some(p=>p.order)))};
 function bfResHTML(L,you){const w=jyWhy(L,you);const ord=L.slice().sort((x,y)=>(isYou(y.p)?1:0)-(isYou(x.p)?1:0)||x.p-y.p);const n=ord.length;
@@ -7110,7 +7112,7 @@ GXR.init({key:'sunglaze',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>s
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '83fde7d07f3360a5ab7ed54b3d5a374a', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'f2cc20c4969be8e9924a920b9d8faf68', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

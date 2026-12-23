@@ -1643,7 +1643,7 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){
   .gxj-head{flex-wrap:wrap;gap:6px 10px;padding:7px 10px 8px}
-  .gxj-t{flex:1 1 0}.gxj-t h2{font-size:18px;letter-spacing:0;white-space:nowrap}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
+  .gxj-t{flex:1 1 0;min-width:0}.gxj-t h2{font-size:18px;letter-spacing:0}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
   .gxj-lv{order:5;flex:1 1 100%;padding:2px}.gxj-lv button{flex:1;min-width:0;min-height:44px;font-size:16px}
   .gxc.gxj-on .gxj-ib,.gxj-bx button{min-height:44px;min-width:44px;font-size:16px;padding:4px 10px}
   .gxj-bx{gap:6px}
@@ -2285,6 +2285,16 @@ html:not(.ph) #ob #obown{left:252px;right:auto;top:16px;max-width:300px}html:not
 /* the result: dark ink on the newspaper, no empty tray on the table */
 
 html.cc-over:not(.ph) #ob #obact{display:none}
+/* the eye stays (law 1, 23 Dec): on a tall screen Roll and SMASH stand right under the dice, not at the far end of a long row */
+@media (min-width:1024px) and (min-height:900px){
+html:not(.ph) #ob{--dw:92px;flex-flow:column nowrap;align-items:center;justify-content:flex-end;row-gap:6px}
+html:not(.ph) #ob#ob>#obmkt,html:not(.ph) #ob#ob>#btip,html:not(.ph) #ob#ob>#obline{flex:0 0 auto;width:100%}
+html:not(.ph) #ob #dicewrap,html:not(.ph) body:not(.three) #ob #dicewrap{padding:18px 26px!important}
+html:not(.ph) #ob #obact{padding:0}html.sk-tray:not(.ph) #ob #obact::before{display:none}
+html:not(.ph) #ob #pacts>.btn,html:not(.ph) #ob #pacts [data-act="resolve"],html:not(.ph) #ob #pacts [data-act="resolve"].pulse{height:auto;min-height:66px}
+html:not(.ph) #ob #pacts [data-act="resolve"]{width:190px}html:not(.ph) #ob #pacts [data-act="reroll"]{min-width:190px}
+html:not(.ph) #ob:has(#pacts>.btn) #dicewrap #preview{left:50%!important}
+}
 
 /* ===== Phone look (owner 21 Dec: "the purple with dark font is restrictive"). Loaded last by build.py, phones only (html.ph).
    One system: ink on warm paper, yellow = the one main button, white on red = SMASH!, the city art always behind.
@@ -2496,6 +2506,19 @@ html.ph .bm.you,html.ph .bm.who{transform:translate(-50%,30px)}   /* below the s
 html.ph.gxst-dock-top #bline{display:none}
 html.sk.ph.ph.ph #ob #pacts .btn,html.sk.ph.ph.ph #ob #pacts .btn *{text-shadow:none!important}
 html.ph .dlg.start .xts>p{margin-left:8px}
+/* a question is open: the curse never lies over its headline (law 2) */
+html.ph body:has(#ob #choice:not(.hidden)) #curse{visibility:hidden}
+/* the eye stays (law 1): what I can play besides stands right under the dice (onboard.js obExtras), and a card read during the roll opens over the dice, its OK near those buttons */
+#obxa{display:none}html.ph-p:not(.ph-l) #ob #obxa:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;order:1;pointer-events:auto}
+#obxa .btn{margin:0;width:100%;min-height:46px;padding:4px 8px;box-sizing:border-box;display:block;font-size:15px;line-height:1.15;color:var(--ink);text-shadow:none;max-width:none}#obxa .btn:only-child{grid-column:1/-1}
+#obxa .btn small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--ink);background:none;padding:0}
+#ob:has(#choice:not(.hidden)) #obxa{visibility:hidden}
+html.ph.ph.ph #ob #choice:not(:has(.intro))>h2{position:sticky;top:-14px;z-index:2;background:#fff6e0;padding:6px 0 4px}   /* a long question scrolls under its headline */
+html.ph-p #obcard.look{align-items:flex-end;padding-bottom:128px!important}
+/* a question never sticks out over the top of the board; one with pictures lies over the dice, which are used by then */
+html.ph-p.ph.ph #ob #obmid:not(:has(.intro)){top:6px;transform:none;align-items:flex-end}html.ph-p.ph.ph #ob:not(.ondice) #obmid:not(:has(.intro)){bottom:10px;align-items:center}
+html.ph-p.ph.ph #ob #obmid #choice:not(:has(.intro)){max-height:100%}
+html.ph-p.ph.ph #ob#ob #obmid:has(.evopic){bottom:10px}html.ph-p.ph.ph #ob:has(#choice:not(.hidden) .evopic) #dicewrap{visibility:hidden}
 
 /* ===== First game (first.js): what is not taught yet is not on the table; one line; one window at the end of a stage ===== */
 html.fg1 #pacts [data-act="sweep"],html.fg2 #pacts [data-act="sweep"]{display:none!important}
@@ -3084,12 +3107,12 @@ const MONS=[
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -7822,7 +7845,7 @@ const chText=p=>{const c=CHAL[p.ch];return `Your card: ${c.n}, strength ${c.s}. 
 function chPay(p,r){if(r.v)gainVP(p,r.v);if(r.h)heal(p,r.h);if(r.e)gainE(p,r.e)}
 function challengeStep(p,R,done){if(!exOn('mask')||R.inT||!p.alive||p.hp<=0){done();return}
   const L=R.stay.filter(q=>q.hp>0&&inCity(q.i));if(!L.length||G.bayOn&&!(L.length===2&&G.city>=0&&G.bay>=0)){done();return}
-  ask(p.i,'Challenge?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)} The winner takes a mask (2 ★).`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
+  ask(p.i,'Challenge a monster?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)} The winner takes a mask (2 ★).`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
     const q=P(+k),ally={};cov('challenge');lg(p.i,`${mname(p)} challenges ${mname(q)}!`);
     /* the caller may ask for help; the others say if they would; the caller picks one */
     const help=(c,foe,next)=>{const T=others(p).filter(x=>x!==q&&!Object.values(ally).includes(x));if(!T.length){next();return}
@@ -9436,7 +9459,7 @@ function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.ma
   const cast=names.slice(0,-1).join(', ')+' and '+names[names.length-1];
   return `<div class="intro"><h2> Dawn over Crown City</h2>
    ${q?`<p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span></p>`:G.mode==='hot'?'<p>Pass the screen to whoever’s turn it is.</p>':'<p>Sit back and watch the computer play.</p>'}
-   <div class="goal nocut"><p class="aim">Be first to <b>${GOAL()} ★</b>, or the last monster standing.</p>
+   <div class="goal nocut"><p class="aim">Get <b>${GOAL()} ★</b> first, or be the last monster standing.</p>
    <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
    <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn&&q?'<small>First you pick a secret power</small>':''}</button>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</div></div>`}
 
@@ -9723,7 +9746,8 @@ function renderChoice(on){const el=document.getElementById('choice'),dk=document
   if(!c){el.classList.add('hidden');el.innerHTML='';if(dk)dk.classList.remove('choosing');UI.choiceShown=null;return}
   const dice=c.dice&&G?`<div class="mdice">${G.dice.map(d=>`<span class="die sm ${d.t?'sp-'+d.t:''}">${faceSVG(d.f)}</span>`).join('')}</div>`:'';
   el.classList.remove('hidden');if(dk)dk.classList.add('choosing');el.setAttribute('aria-label',c.title);
-  el.innerHTML=`<h2>${esc(c.title)}</h2>${G&&c.who!==undefined&&G.mode==='hot'?`<p class="pass"> Pass the device to <b>${esc(mname(P(c.who)))}</b>: this one is for you.</p>`:''}<p class="nocut ctext">${esc(c.text)}</p>${dice}<div class="acts">${(()=>{const hp=c.options.some(o=>o.primary);return c.options.map(o=>{const pr=o.primary||!hp&&UI.hints&&(o.rec||/Recommended\./.test(o.d||''));return `<button class="btn ${pr?'primary':''} ${o.rec?'rec':''}" data-opt="${esc(o.k)}">${!o.primary&&/^\d+$/.test(o.k)&&/secret power|Evolution!/.test(c.title)&&typeof cardPic==='function'?cardPic(+o.k,'evopic'):''}${o.rec&&hp?'<span class="recchip">★ Recommended</span>':''}${esc(o.l)}${o.g?`<b class="gist">${esc(o.g)}</b>`:''}${o.d?`<small>${esc(UI.hints?o.d:o.d.replace(/ ?Recommended\./,''))}</small>`:''}</button>`}).join('')})()}${c.cancel?'<button class="btn" data-opt="x">Close</button>':''}</div>`;
+  const asks=/\?|^Pick /.test(c.title);   // the headline asks, else the line under it (the headline is only the name of a card)
+  el.innerHTML=`<h2${asks?' class="cask"':''}>${esc(c.title)}</h2>${G&&c.who!==undefined&&G.mode==='hot'?`<p class="pass"> Pass the device to <b>${esc(mname(P(c.who)))}</b>: this one is for you.</p>`:''}<p class="nocut ctext${asks?'':' cask'}">${esc(c.text)}</p>${dice}<div class="acts">${(()=>{const hp=c.options.some(o=>o.primary);return c.options.map(o=>{const pr=o.primary||!hp&&UI.hints&&(o.rec||/Recommended\./.test(o.d||''));return `<button class="btn ${pr?'primary':''} ${o.rec?'rec':''}" data-opt="${esc(o.k)}">${!o.primary&&/^\d+$/.test(o.k)&&/secret power|Evolution!/.test(c.title)&&typeof cardPic==='function'?cardPic(+o.k,'evopic'):''}${o.rec&&hp?'<span class="recchip">★ Recommended</span>':''}${esc(o.l)}${o.g?`<b class="gist">${esc(o.g)}</b>`:''}${o.d?`<small>${esc(UI.hints?o.d:o.d.replace(/ ?Recommended\./,''))}</small>`:''}</button>`}).join('')})()}${c.cancel?'<button class="btn" data-opt="x">Close</button>':''}</div>`;
   const key=c.title+'|'+c.text;if(UI.choiceShown!==key){UI.choiceShown=key;if(window.GX&&GX.app){GX.showDock();if(GX.open)GX.close()}const b=document.getElementById('dockbody');if(b)b.scrollTop=0;const f=el.querySelector('button');if(f&&document.activeElement&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))try{f.focus({preventScroll:true})}catch(e){}}}
 /* the extras of the box in the open: name, how many cards, a switch (the long texts stay under Options) */
 const exOnSetup=e=>e.k==='evo'?UI.evo:!!UI.ex[e.k];
@@ -10163,7 +10187,7 @@ function bfFinger(){const f=$bf('bfinger');if(!f)return;let el=null;
 // ---- the opening card on a portrait phone: who you are, the goal, one button ----
 {const _ih=introHTML;introHTML=function(){if(!(phOn()&&!PHONE.land))return _ih.apply(this,arguments);const me=meSeat(),q=me>=0?G.pl[me]:null;if(!q)return _ih.apply(this,arguments);
   return `<div class="intro bfintro"><p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</p>
-   <div class="goal nocut"><p class="aim">Be first to <b>${GOAL()} ★</b>, or the last monster standing.</p>
+   <div class="goal nocut"><p class="aim">Get <b>${GOAL()} ★</b> first, or be the last monster standing.</p>
    <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
    <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn?'<small>First you pick a secret power</small>':''}</button></div></div>`}}
 // ---- render hook ----
@@ -10309,9 +10333,9 @@ bfTapCard=obTapCard;
 // ---- hold to read: the big card ----
 function obPin(k){const p=cur(),id=G.market[k];if(id===undefined)return;obShowCard(id,canBuy(p,k)?'':(whyNot(p,id)||''),{k,ok:canBuy(p,k)});OB.pin=1;OB.pinK=k;const v=$ob('obcard');if(v){v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',CARDS[base(id)].n)}}
 function obShowCard(id,extra,o){const C=CARDS[base(id)];if(!C)return;const v=$ob('obcard');if(!v)return;const p=cur(),c=costOf(p,id);
-  v.innerHTML=`<div class="obbig ${C.t}"><span class="cost">${c}</span><div class="bart">${cardIcon(id)}</div><h3>${esc(C.n)}</h3><p class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</p><p>${cx(C.x)}</p>${extra?`<p class="ex">${esc(extra)}</p>`:''}${o?`<div class="obbtns dlg">${o.ok?`<button class="btn obbuy dlg" data-obbuy="${o.k}">Buy for ${c} ${pnIcon('E')}</button>`:''}<button class="btn obx dlg" data-obclose="1">${o.ok?'Not now':'OK'}</button></div>`:''}</div>`;
+  v.innerHTML=`<div class="obbig ${C.t}"><span class="cost">${c}</span><div class="bart">${cardIcon(id)}</div><h3>${esc(C.n)}</h3><p class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</p><p>${cx(C.x)}</p>${extra?`<p class="ex">${esc(extra)}</p>`:''}${o&&o.ok?'<p class="ex obask">Buy it, or keep your ⚡?</p>':''}${o?`<div class="obbtns dlg">${o.ok?`<button class="btn obbuy dlg" data-obbuy="${o.k}">Buy for ${c} ${pnIcon('E')}</button>`:''}<button class="btn obx dlg" data-obclose="1">${o.ok?'Not now':'OK'}</button></div>`:''}</div>`;
   // the card sits above the shop row (its Buy / Not now buttons must never lie over a shop card: the next tap on it has to reach it)
-  const ob=$ob('ob'),sh=$ob('pshop');let pb=0;if(o&&ob&&sh&&sh.firstElementChild){pb=Math.max(0,Math.round(ob.getBoundingClientRect().bottom-sh.getBoundingClientRect().top+22))}v.style.paddingBottom=pb?pb+'px':'';v.style.boxSizing='border-box';
+  const ob=$ob('ob'),sh=$ob('pshop');let pb=0;if(o&&ob&&sh&&sh.firstElementChild){pb=Math.max(0,Math.round(ob.getBoundingClientRect().bottom-sh.getBoundingClientRect().top+22))}v.style.paddingBottom=pb?pb+'px':'';v.style.boxSizing='border-box';v.classList.toggle('look',!!OB.look);
   v.classList.add('on');v.setAttribute('aria-hidden','false');OB.shown=String(id)}
 function obHideCard(){const v=$ob('obcard');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true');v.removeAttribute('role');v.removeAttribute('aria-modal')}const was=OB.pinK;OB.look=0;OB.shown='';OB.pin=0;OB.pinK=-1;if(was>=0&&G)setTimeout(()=>{obShop();if(phOn())phRender()},0)}
 function obCardOf(t){const s=t.closest&&t.closest('#ob [data-shop]');if(s&&G&&G.market[+s.dataset.shop]!==undefined){const id=G.market[+s.dataset.shop];const p=cur();return {id,extra:canBuy(p,+s.dataset.shop)?'':(whyNot(p,id)||'')}}
@@ -10352,14 +10376,22 @@ document.addEventListener('pointerdown',e=>{const c=$ob('curse');if(c&&c.open&&!
 function obSync(){const ob=$ob('ob'),dk=document.querySelector('.gx-dock');if(!ob)return;const v=dk&&dk.dataset.bf;if(v)ob.dataset.bf=v;else delete ob.dataset.bf}
 // one place for every line of the turn: between the dice (or the cards) and the buttons
 function obLine(){const w=$ob('obline');if(w)['bsub','bpcln','bline','fgline','pppreview'].forEach(id=>{const e=$ob(id);if(e&&e.parentNode!==w)w.appendChild(e)})}
-function obLabels(){const pa=$ob('pacts');if(!pa||!G||!humanTurn())return;
-  const d=pa.querySelector('[data-act="resolve"]');if(d){const more=G.rolls>0&&G.dice.some(x=>!x.k);d.innerHTML=`<span class="bl"> SMASH!</span><small>${more?'stop and score':'score the dice'}</small>`;d.setAttribute('aria-label','Smash: stop and score these dice');d.classList.toggle('quiet',more);d.classList.toggle('pulse',G.rolls<=0||!G.dice.some(x=>!x.k))}
-  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':obIdleEnd()?'or wait a moment':'save your ⚡'}</small>`}
+// portrait phone: evolutions and card actions stand under the dice, above the line, so the line, Roll, SMASH and End turn never leave their place
+function obExtras(){const pa=$ob('pacts'),ob=$ob('ob');if(!pa||!ob)return;let xa=$ob('obxa');if(!xa){xa=document.createElement('div');xa.id='obxa';ob.insertBefore(xa,$ob('dicewrap'))}
+  if(pa.dataset.xm&&pa.querySelector('[data-xm]'))return;xa.innerHTML='';const main=pa.querySelector('[data-act="resolve"],[data-act="end"]');if(!main||!phOn()||PHONE.land||!humanTurn())return;
+  main.dataset.xm=pa.dataset.xm='1';xa.append(...[...pa.querySelectorAll(':scope>.btn[data-act]')].filter(b=>!['reroll','resolve','end','sweep','hint','again'].includes(b.dataset.act)))}
+function obLabels(){obExtras();const pa=$ob('pacts');if(!pa||!G||!humanTurn())return;
+  const d=pa.querySelector('[data-act="resolve"]');if(d){const more=G.rolls>0&&G.dice.some(x=>!x.k);d.innerHTML=`<span class="bl"> SMASH!</span><small>${more?'stop and score':obIdle()?'or wait a moment':'score the dice'}</small>`;d.setAttribute('aria-label','Smash: stop and score these dice');d.classList.toggle('quiet',more);d.classList.toggle('pulse',G.rolls<=0||!G.dice.some(x=>!x.k))}
+  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':obIdle()?'or wait a moment':'save your ⚡'}</small>`}
 }
-// nothing to buy, to swap or to play: a turn without a choice ends by itself after a moment to read the result (a tap on End turn is faster)
-function obIdleEnd(){const p=G&&cur();if(!G||G.winner||G.tut||G.bug||G.phase!=='buy'||!humanTurn()||UI.busy||UI.choice||UI.info||OB.pin||NET.on||G.mode!=='solo'||/[?&]scn=/.test(location.search)||typeof FG!=='undefined'&&FG.on()||window.GXST&&GXST.active&&GXST.active())return false;
-  if(p.vp>=GOAL()||p.cards.length||p.evo.length||p.hand.length||p.mb||p.cult||G.market.some((_,k)=>canBuy(p,k)))return false;const b=[...document.querySelectorAll('#pacts .btn:not([disabled])')];return b.length===1&&b[0].dataset.act==='end'}
-setInterval(()=>{try{if(!obIdleEnd()||document.querySelector('.gx-drawer.on,.gxh-rules')){OB.idle=0;return}const id=G.tid+':'+G.phase;if(OB.idleId!==id||!OB.idle){OB.idleId=id;OB.idle=Date.now();return}if(Date.now()-OB.idle>3200){OB.idle=0;uiAct({act:'end'})}}catch(e){}},300);
+// the one thing left on this turn ('resolve' or 'end'), or '' while there is a choice
+function obOnly(p){if(!p||G.winner||G.bug||actionsFor(p).some(a=>!a.dis))return '';
+  if(G.phase==='roll')return G.dice.length&&G.rolls<=0?'resolve':'';
+  return G.phase==='buy'&&p.vp<GOAL()&&(p.en<2||!G.market.length)&&!G.market.some((_,k)=>canBuy(p,k))?'end':''}
+// a step without a choice (no rolls left, or nothing to buy, to swap or to play) goes on by itself after a moment to read (a tap is faster)
+function obIdle(){if(!G||G.winner||G.tut||!humanTurn()||UI.busy||UI.choice||UI.info||OB.pin||NET.on||G.mode!=='solo'||/[?&]scn=/.test(location.search)||typeof FG!=='undefined'&&FG.on()||window.GXST&&GXST.active&&GXST.active())return '';
+  const a=obOnly(cur()),b=[...document.querySelectorAll('#pacts .btn:not([disabled])')];return a&&b.length===1&&b[0].dataset.act===a?a:''}
+setInterval(()=>{try{const act=obIdle();if(!act||document.querySelector('.gx-drawer.on,.gxh-rules')){OB.idle=0;return}const id=G.tid+':'+G.phase+G.rollId;if(OB.idleId!==id||!OB.idle){OB.idleId=id;OB.idle=Date.now();return}if(Date.now()-OB.idle>3200){OB.idle=0;uiAct({act})}}catch(e){}},300);
 function obRender(){if(!obBuild())return;const ob=$ob('ob');
   ob.dataset.ph=G&&!G.winner?(humanTurn()?G.phase:'watch'):'';
   if(!phOn()){obShop();try{if(typeof bfRollWatch==='function'){bfRollWatch();bfDice()}}catch(e){}}

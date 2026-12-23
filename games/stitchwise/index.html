@@ -1440,12 +1440,12 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -4532,7 +4532,7 @@ ac.appendChild(h('button.btn.alt.sm.wide', { type: 'button', 'data-a': 'cancel' 
 } else {
 var nCan = off.filter(function (pid) { var q = PATCHES[pid]; return G.btn[s] >= q.cost && swPlacements(G.board[s], q).length > 0; }).length;
 var fitOff = off.filter(function (pid) { return swPlacements(G.board[s], PATCHES[pid]).length > 0; }), needN = fitOff.length ? Math.min.apply(null, fitOff.map(function (pid) { return PATCHES[pid].cost - G.btn[s]; })) : 0; /* the real reason: short of buttons, or nothing fits the quilt */
-var noBuy = fitOff.length ? 'Need ' + needN + ' more button' + (needN === 1 ? '' : 's') + ': tap Advance' : 'Nothing fits: tap Advance';
+var noBuy = fitOff.length ? 'Need ' + needN + ' more button' + (needN === 1 ? '' : 's') + ': tap Advance' : 'Nothing fits: tap Advance'; if (autoAdv()) noBuy += ', or wait';
 pr.textContent = !nCan ? noBuy : !G.owned[s].length ? 'Tap a glowing patch to buy it' : UI.news ? UI.news : UI.again ? UI.again : 'Tap a glowing patch, or tap Advance';
 var st = swAdvSteps(G, s), o = nameOf(1 - s);
 if (UI.hints && !UI.coach) ac.appendChild(h('button.btn.alt.sm.wide', { type: 'button', 'data-a': 'whatdo' }, 'What should I do?'));
@@ -4738,10 +4738,16 @@ if (!again) { banner(nm, UI.lastWho >= 0 ? (hum ? 'You are behind now' : nameOf(
 if (UI.coach) { if (!hum && !hot) coachSay('who_next'); if (UI.again) coachSay('again'); else if (!hum && again && !hot) coachSay('again_opp'); }
 UI.lastWho = w; renderDock();
 }
+function onlyAdv(g) { var m = swMoves(g, true); return m.length === 1 && m[0].t === 'adv'; }
+function autoAdv() { return UI.mode !== 'hot' && !UI.tutorial && !UI.coach && !T2 && AIDELAY >= 100 && onlyAdv(G); }  
+function waitAdv() {
+if (!autoAdv()) return; var t = G.turns;
+UI.tm.adv = later(3200, function go() { if (!G || G.turns !== t || !isHuman(swWho(G)) || !autoAdv()) return; if (UI.busy || UI.goal || GX.open || window.GXR && GXR.isOpen()) { UI.tm.adv = later(1500, go); return; } doAdvance(); });
+}
 function schedule() {
-clearTimeout(UI.tm.ai); if (!G) return; if (G.over) { return later(amt(500), finish); }
+clearTimeout(UI.tm.ai); clearTimeout(UI.tm.adv); if (!G) return; if (G.over) { return later(amt(500), finish); }
 turnCheck();
-var s = swWho(G); if (UI.tutorial && !UI.tutAi) return; if (isHuman(s)) { if (typeof hlpPhaseUpdate === 'function') hlpPhaseUpdate(); return; }
+var s = swWho(G); if (UI.tutorial && !UI.tutAi) return; if (isHuman(s)) { if (typeof hlpPhaseUpdate === 'function') hlpPhaseUpdate(); waitAdv(); return; }
 if (UI.goal || window.GXR && GXR.isOpen()) return; UI.tm.ai = later(Math.max(80, Math.min(AIDELAY, sp(150))), aiStep); /* R1: about 2 s per rival move, tap to skip */
 }
 function aiStep() {
@@ -6208,7 +6214,7 @@ GXR.init({key:'stitchwise',title:'How to play',pages:PAGES,drawer:'rulesd',onClo
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '749da47a64a0a3908a235f177cd801e2', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '04060a371dcace9cc4a2a61cb7449174', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

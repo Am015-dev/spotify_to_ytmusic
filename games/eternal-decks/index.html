@@ -245,7 +245,7 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){
   .gxj-head{flex-wrap:wrap;gap:6px 10px;padding:7px 10px 8px}
-  .gxj-t{flex:1 1 0}.gxj-t h2{font-size:18px;letter-spacing:0;white-space:nowrap}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
+  .gxj-t{flex:1 1 0;min-width:0}.gxj-t h2{font-size:18px;letter-spacing:0}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
   .gxj-lv{order:5;flex:1 1 100%;padding:2px}.gxj-lv button{flex:1;min-width:0;min-height:44px;font-size:16px}
   .gxc.gxj-on .gxj-ib,.gxj-bx button{min-height:44px;min-width:44px;font-size:16px;padding:4px 10px}
   .gxj-bx{gap:6px}
@@ -792,6 +792,10 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 /* phone: Undo stays in reach beside the button that gives a card */
 .fend { z-index: 5; }
 
+.land .line.twoline { flex-wrap: wrap; justify-content: center; align-content: space-around; } .land .line.twoline > span:first-child { flex: 1 0 100%; text-align: center; }
+.land .line:not(.nearby):not(.rest) { padding-right: 166px; }   /* the words stand over the hand */
+.land .line:has([data-ask]) { justify-content: center; } .land .line:has([data-ask]) > span:first-child { flex: 0 1 auto; margin-right: 24px; }   /* yes and no beside the question */
+
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -1212,12 +1216,12 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -2714,7 +2718,8 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     F4: '-0.7 -3.5 3.6 53.8 4.3 -0.5 67.1 0 0.2 8.3 79 33.5 5.9 5 65.5 -3.3 26.1 27.1 3.1 7.9 1.8 1.4 17.2 2.8 27.5 8 6.6 1.8 8.7 9.8 -0.3 12.3 -5.3 19.7 -1.4 11.3 0.4 52.7 3.6 28.6 25.2 21.4 -14.4 46.3 -5.3 0.6 -4.8 -1.8 -0.4 2.1 -10.6 17.2 3.8 9.6 13.2 1.5 6 20 3.6 105.3 0.6 2 25.2 -14.1 120.7 1 0.4 -3 -4.2 7.4 -14.7 5.3 9.3 3.5 4.5 6.4 0.9 -1 -4.2 -3.2 -1.2 5.8 5.2 10.3 16.7 -5.2 3.9 2.9 7.7 -5.7 1.8 -2.7 -1.2 4.6 -0.2 -0.5 0.8 1.1'
   };
   Object.keys(TUNE).forEach(function (k) { var o = JSON.parse(SHAPE), a = TUNE[k].split(' '); Object.keys(W0).forEach(function (q, i) { o[q] = a[i] == null ? W0[q] : +a[i]; }); TUNE[k] = o; });
-  function weights(G) { var k = G.stage + (G.solo ? 3 : G.np); return G.stage && (G.stage === 'F' && G.keys >= 3 && TUNE[k + 'z'] || TUNE[k]) || W0; }   // chapter F: other habits once three Keys are won
+  function weights(G) { var W = weights0(G); return W === W0 && own ? OWN : W; }
+  function weights0(G) { var k = G.stage + (G.solo ? 3 : G.np); return G.stage && (G.stage === 'F' && G.keys >= 3 && TUNE[k + 'z'] || TUNE[k]) || W0; }   // chapter F: other habits once three Keys are won
   function lastNum(row) { for (var i = row.cards.length - 1; i >= 0; i--) if (!ED.isPrism(row.cards[i].card)) return row.cards[i].card.n; return null; }
   function byId(S, id) { for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
   function curseOf(id) { return ED.ETERNALS[id].curse; }
@@ -2878,6 +2883,9 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     if (G.half && (m.t === 'field' || m.t === 'river' || m.t === 'cover')) v -= W.half;   // B4: a second card of a half turn
     return v - keep;
   }
+  // the bulb: what is good for my own cards. What the others need (who runs dry, whose stone lies where) is mine to see
+  var own = false, OWN = Object.assign({}, W0, { low: 0, low3: 0, lowO: 0, w1: 0, starve: 0, two: 0, two2: 0, two3: 0, two4: 0, disc: 0 });
+  function hint(G) { own = true; try { return best(G); } finally { own = false; } }
   function best(G, rnd, noise) {
     var M = ED.legalMoves(G), b = null, bv = -1e9;
     M.forEach(function (m) { var v = score(G, m) + (rnd ? rnd() * (noise || 0.5) : 0); if (v > bv) { bv = v; b = m; } });
@@ -2985,7 +2993,7 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : o.policy === 'smart' ? think(G, o) : o.policy === 'team' ? teamMove(G) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
     return G;
   }
-  var B = { W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, think: think, teamMove: teamMove, signal: signal, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
+  var B = { W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, hint: hint, think: think, teamMove: teamMove, signal: signal, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
   if (typeof module !== 'undefined' && module.exports) module.exports = B; else root.EDBOT = B;
 })(this);
 
@@ -3093,28 +3101,28 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
       L.seat = { x: 4, y: y + g / 2, w: 346, h: 45, gap: 4, col: false }; L.fav = { x: 360, y: y + g / 2, s: 29 };
       y += 49 + g; L.board = { x: 2, y: y, w: 396 }; y += 9;
       L.wake = { x: 11, y: y, sw: 32, sh: 48, step: 34, gap: 24 }; y += 54;
-      L.ch = 64 + a; L.cw = 44; L.cx = 58; L.cstep = 47.6; L.plaq = { x: 9, w: 45 };
+      L.ch = 56 + a; L.cw = 44; L.cx = 58; L.cstep = 47.6; L.plaq = { x: 9, w: 45 };
       L.rows = three.map(function (r) { return { y: y + r * (L.ch + 4), h: L.ch }; }); y += 3 * (L.ch + 4) + 2;
-      L.ph = 58 + a; L.river = { y: y, h: L.ph }; L.rstep = 43; L.rw = 40; L.piles = { x: 277, step: 39, w: 34, h: 41 + a };
+      L.ph = 52 + a; L.river = { y: y, h: L.ph }; L.rstep = 43; L.rw = 40; L.piles = { x: 277, step: 39, w: 34, h: 36 + a };
       y += L.ph + 10; L.board.h = y - L.board.y; y += 4 + g / 2;
-      L.chain = { x: 2, y: y, w: 396, h: 24 }; y += 27 + g / 2;
-      L.ghead = { x: 4, y: y, w: 66, h: 68 }; L.gems = { x: 74, y: y, w: 78, h: 33, step: 81.4, perRow: 4, rowStep: 35, fx: 4, fy: y }; y += 71 + g;
-      L.line = { x: 4, y: y, w: 392, h: 60 }; y += 63 + g;
-      var hh = Math.min(128, H - y - 8);
-      L.hand = { x: 70, y: y, w: 270, cw: 84, ch: hh, up: 7 }; L.deck = { x: 6, y: y + (hh - 84) / 2, w: 58, h: 84 }; L.stones = { x: 350, y: y + hh / 2 - 38, s: 44, dx: 0, dy: 48 };
+      L.line = { x: 4, y: y, w: 392, h: 60 }; y += 63 + g;   // board, order, hand: the three things of a turn touch each other; the chain and the Gems stand below
+      var hh = Math.min(112 + a, H - y - 132 - g);
+      L.hand = { x: 70, y: y, w: 270, cw: 84, ch: hh, up: 7 }; L.deck = { x: 6, y: y + (hh - 84) / 2, w: 58, h: 84 }; L.stones = { x: 350, y: y + hh / 2 - 38, s: 44, dx: 0, dy: 48 }; y += hh + 14 + g / 2;
+      L.chain = { x: 2, y: y, w: 396, h: 24 }; y += 34 + g / 2;
+      L.ghead = { x: 4, y: y, w: 66, h: 68 }; L.gems = { x: 74, y: y, w: 78, h: 33, step: 81.4, perRow: 4, rowStep: 35, fx: 4, fy: y };
     } else {
       L.btn = [[12, 4], [60, 4], [W - 52, 4]]; L.goal = { x: 430, y: 4, w: 420, h: 40 };
       L.seat = { x: 12, y: 50, w: 264, h: 514, gap: 14, col: true };
-      L.board = { x: 288, y: 50, w: 704, h: 488 };
+      L.board = { x: 288, y: 50, w: 704, h: 425 };
       L.wake = { x: 304, y: 64, sw: 50, sh: 64, step: 56, gap: 44 };
-      L.ch = 92; L.cw = 74; L.cx = 390; L.cstep = 85; L.plaq = { x: 304, w: 76 };
-      L.rows = three.map(function (r) { return { y: 135 + r * 97, h: 92 }; });
-      L.ph = 90; L.river = { y: 435, h: 90 }; L.rstep = 78; L.rw = 72; L.piles = { x: 790, step: 65, w: 56, h: 72 };
-      L.chain = { x: 288, y: 542, w: 704, h: 28 };
+      L.ch = 78; L.cw = 74; L.cx = 390; L.cstep = 85; L.plaq = { x: 304, w: 76 };
+      L.rows = three.map(function (r) { return { y: 135 + r * 82, h: 78 }; });
+      L.ph = 80; L.river = { y: 383, h: 80 }; L.rstep = 78; L.rw = 72; L.piles = { x: 790, step: 65, w: 56, h: 62 };
+      L.chain = { x: 288, y: 644, w: 704, h: 28 };
       L.ghead = { x: 1008, y: 58, w: 252, h: 30 }; L.gems = { x: 1013, y: 90, w: 118, h: 45, step: 124, perRow: 2, rowStep: 51, fx: 1013, fy: 63 }; L.tray = { x: 1000, y: 50, w: 268, h: 336 };
       L.fav = { x: 1108, y: 303, s: 52 };
-      L.line = { x: 288, y: 570, w: 704, h: 38 };
-      L.hand = { x: 400, y: 612, w: 480, cw: 78, ch: 104, up: 5 }; L.deck = { x: 300, y: 614, w: 72, h: 98 }; L.stones = { x: 890, y: 642, s: 44, dx: 52, dy: 0 };
+      L.line = { x: 288, y: 481, w: 704, h: 38 };
+      L.hand = { x: 372, y: 525, w: 370, cw: 74, ch: 100, up: 5 }; L.deck = { x: 296, y: 526, w: 72, h: 98 }; L.stones = { x: 890, y: 555, s: 44, dx: 52, dy: 0 };
     }
     return L;
   }
@@ -3250,7 +3258,8 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
   function mark(k) { return svg(MARK[k] || '<circle cx="10" cy="10" r="1.6"/>', 0, 'mark'); }
   function tagHTML(x, y, w) { return '<span class="who" style="left:' + (x + w / 2 - 40) + 'px;top:' + (y - 15) + 'px;background:' + COL[(U.view || U.G).seats[U.tagBy].color] + '">' + NAMES[U.tagBy] + '</span>'; }
   function lay(G) {   // wide table: the Gem box stands at the height of the hand; in the later chapters their own panel has that place
-    if (L.port) return; var d = G.stage ? 0 : 152; L.tray.y = 50 + d; L.ghead.y = 58 + d; L.gems.y = 90 + d; L.gems.fy = 63 + d; L.fav.y = 303 + d;
+    if (L.port) return; var d = G.stage ? 0 : 230; L.tray.y = 50 + d; L.ghead.y = 58 + d; L.gems.y = 90 + d; L.gems.fy = 63 + d; L.fav.y = 303 + d;
+    var two = U.pend && U.pend.k === 'wake' ? 24 : 0; L.line.h = 38 + two; L.hand.y = 525 + two; L.deck.y = 526 + two; L.stones.y = 555 + two; L.chain.y = 644 + two;   // three long answers: the question stands above them, in the middle
   }
   function render() {
     if (!U.view) U.me = U.G.solo && !U.G.over ? U.G.cur : U.G.solo ? U.me : 0;
@@ -3371,7 +3380,7 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     var said = prompt();   // before the chain: both speak of the same step
     if (!U.show && L.chain) h.push(U.clear.chain(G, pos(L.chain.x, L.chain.y, L.chain.w, L.chain.h)));
     var nb = nearHTML(), can = {}; if (myTurn() && !U.sel.length && !U.pend) moves().forEach(function (m) { (m.cards || [m.card]).forEach(function (id) { can[id] = 1; }); });
-    h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest || U.ask || stageBtn() ? ' rest' : '') + (nb ? ' nearby' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + said + '</span>' + nb + (U.rest ? '<button class="go" data-go="1">Go on</button>' : stageBtn() ? '<button class="go" data-sb="1">' + stageBtn() + '</button>' : U.ask ? '<button class="go" data-ask="1">Yes</button><button class="go no" data-ask="0">No</button>' : '') + '</div>');
+    h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest || U.ask || stageBtn() ? ' rest' : '') + (nb ? ' nearby' : '') + (!L.port && U.pend && U.pend.k === 'wake' ? ' twoline' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + said + '</span>' + nb + (U.rest ? '<button class="go" data-go="1">Go on</button>' : stageBtn() ? '<button class="go" data-sb="1">' + stageBtn() + '</button>' : U.ask ? '<button class="go" data-ask="1">Yes</button><button class="go no" data-ask="0">No</button>' : '') + '</div>');
     // my seat: deck, stones, hand
     var mylf = U.clear.left(S0);
     h.push('<div class="pile mine' + (mylf <= U.clear.LOW && !G.over ? ' low' : '') + (S0.deck.length ? '' : ' none') + (T.decks[U.me] ? ' tgt' : '') + '" style="' + pos(L.deck.x, L.deck.y, L.deck.w, L.deck.h) + ';--n:' + Math.min(6, S0.deck.length) + ';--sc:' + COL[S0.color] + '" data-pile="' + U.me + '"><span class="pn"><small>' + NAMES[U.me] + '</small>' + mylf + '<small>' + (mylf === 1 ? 'card' : 'cards') + '<br>left</small></span></div>');
@@ -3687,7 +3696,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   }
   // one suggestion, on the line and ringed on the table
   function hint() {
-    if (!myTurn() || U.pend || (U.G.asks && U.G.asks.length)) return; if ((U.G.seats[U.me].gf || {}).nohint) { U.tip = 'Your title gives no hints.'; return render(); } U.G.hint = 1; var M = moves(), m = null, bv = -1e9; M.forEach(function (x) { var v = BOT.score(U.G, x); if (v > bv) { bv = v; m = x; } }); if (!m) return;
+    if (!myTurn() || U.pend || (U.G.asks && U.G.asks.length)) return; if ((U.G.seats[U.me].gf || {}).nohint) { U.tip = 'Your title gives no hints.'; return render(); } U.G.hint = 1; var m = BOT.hint(U.G); if (!m) return;
     var ids = m.cards || [m.card], c = hcard(ids[0]); U.sel = []; if (m.t === 'field' && m.flip) U.flip[c.id] = true;
     if (m.t === 'st' || m.t === 'store' || m.t === 'extra' || m.stones) { U.tip = 'Tap Stones: ' + U.story.say(m) + '.'; U.hl = ['.sdraw']; return render(); }
     if (m.t === 'draw' || m.t === 'cover') { U.tip = m.t === 'draw' ? 'Draw a card with a signal stone.' : cname(c) + ' covers the skull.'; U.hl = m.t === 'draw' ? ['.sdraw'] : ['[data-fc="' + m.row + ':' + m.idx + '"]', '[data-hand="' + c.id + '"]']; U.tip = U.tip.charAt(0).toUpperCase() + U.tip.slice(1); if (m.flip) U.flip[c.id] = true; return render(); }
@@ -4478,7 +4487,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       else if (un || F.aim() && !U.sel.length && !U.pend) h.push('<div class="fend" style="' + pos(L.line.x + L.line.w - 64, L.line.y + 2, 64, 44) + '">' + (un ? U1 : K1) + '</div>');   // a phone has one place for both
     } else h.push('<div class="starboard" style="' + pos(L.goal.x, L.goal.y, L.goal.w, L.goal.h) + '"><b>Practise: ' + F.practise.name + '</b></div>');
     if (F.card) {
-      var c = F.card, y = P ? L.gems.y : L.line.y - 4, x = P ? 4 : L.board.x;
+      var c = F.card, y = L.line.y - 4, x = P ? 4 : L.board.x;
       h.push('<div class="scard" role="dialog" style="' + pos(x, y, P ? 392 : L.board.w, L.H - y - 6) + '"><h4>' + c.t + '</h4><p>' + c.p + '</p>' + (c.n ? '<p><b>New:</b> ' + c.n + '</p>' : '') + '<div class="sbtns">' + (c.btns || [['next', 'Go on']].concat(F.stage < 3 ? [['know', 'I know this']] : [])).map(function (b, i) { return '<button class="btn' + (i ? '' : ' pri') + '" data-card="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div></div>');
     }
     return h.join('');

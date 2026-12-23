@@ -576,7 +576,8 @@ html.ph-p .gx-dock{grid-row:3;grid-column:1}html.ph-l .gx-dock{grid-column:2;gri
 .ps-for{display:inline-flex;gap:6px;flex-wrap:nowrap;align-items:center}
 html .ps-for .pb{border-image:none;box-shadow:none;border:2px solid var(--brass);border-radius:22px;background:var(--cream);padding:0 12px;min-height:44px;font-size:17px;filter:none}
 html .ps-for .pb.on{background:var(--lamp);border-color:#fff}
-.ppop:has(.ph-start){inset:auto 0 0 0;padding:0 8px 8px;overflow:visible;background:linear-gradient(#0000,var(--wood2) 14px)}.ph-start{background:none;box-shadow:none;padding:8px 0 0}
+.gx-dock .ppop:has(.ph-start),html.ph-w .gx-dock .ppop:has(.ph-start){position:static;padding:0;background:none;box-shadow:none;overflow:visible}
+.ppop .ph-start{position:fixed;z-index:20;padding:10px 12px;border-radius:14px;background:#164a52;box-shadow:0 0 0 3px #d9a441,0 8px 16px rgba(10,4,0,.5);width:max-content}
 .mymat{display:contents}
 .ps-goal{font:500 16px/1.3 var(--fb);text-align:center;color:var(--cream);background:none;border:0;padding:0}
 .ps-slot{height:var(--slot,124px)}html.twl .tray{min-height:52px}
@@ -601,8 +602,7 @@ html.ph-w #ps{padding:14px 28px 26px;gap:clamp(12px,2.2vh,26px);}
 .mat.now{outline:4px solid var(--lamp)}.mat.sunk{background:#cbbd98}.mat.sunk .face{filter:grayscale(1)}.mat .gone{font:700 19px/1 var(--fb);color:var(--red)}
 .ps-rivals:has(.mat:nth-child(4)){flex-wrap:wrap;gap:10px}.ps-rivals:has(.mat:nth-child(4)) .mat{flex:1 1 210px;padding:8px 10px}.ps-rivals:has(.mat:nth-child(4)) .face{width:56px;height:56px}.ps-rivals:has(.mat:nth-child(4)) .backs{min-height:34px}.ps-rivals:has(.mat:nth-child(4)) .backs .cardart{width:28px;height:34px}
 /* the sea-cloth in front of me: tray, tiles and buttons lie on it */
-html.ph-w .mymat{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;padding:12px 30px;border-radius:22px;background:#164a52;box-shadow:inset 0 0 0 5px #123b42,inset 0 0 0 7px #d9a441,0 8px 16px rgba(10,4,0,.45)}
-html.ph-w .ppop:has(.ph-start){inset:auto 28px 26px;padding:0 30px 26px;background:none;box-shadow:none}html.ph-w .ppop:has(.ph-start) .ph-start{background:#164a52}
+html.ph-w .mymat{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:12px 30px;border-radius:22px;background:#164a52;box-shadow:inset 0 0 0 5px #123b42,inset 0 0 0 7px #d9a441,0 8px 16px rgba(10,4,0,.45)}
 html.ph-w .tray{min-height:clamp(92px,13vh,140px);padding:12px 22px;gap:26px;border-radius:18px;border-width:5px}
 html.ph-w .die{width:66px;height:66px}html.ph-w .tray .felt{gap:12px}html.ph-w .tray .cap{font-size:clamp(20px,2.6vh,27px)}
 html.ph-w .ps-main{gap:22px}html.ph-w .ps-tiles{gap:24px}
@@ -747,6 +747,16 @@ html.twl:not(.ph-w) .pcard [data-qkind]>p{display:none}html.twl:not(.ph-w) .pcar
 .tart{display:none}@media (min-width:1000px) and (orientation:landscape){.tart{display:block;position:absolute;inset:0;width:100%;height:100%}}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
 #optbody small{font-size:16px!important}
+/* choosing a start: order and answer stand on the chart, beside the square (law 1) */
+#sealine{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;white-space:nowrap;padding:8px 20px;border-radius:12px;background:#123b42;color:#fff;font:500 24px/1.2 var(--fb);box-shadow:0 4px 10px rgba(10,4,0,.45)}#sealine[hidden]{display:none}
+.ph-start p{margin:0 0 8px;color:#fff;font:700 17px/1.2 var(--fb);text-align:center}html.ph-w .ph-start p{font-size:22px}
+html:not(.ph-w) .ppop .ph-start{padding:7px 8px}html:not(.ph-w) .ph-start p{margin-bottom:5px}html:not(.ph-w) .ph-start .ps-ctl .pb{width:128px;min-width:0;padding:0;font-size:17px;min-height:44px}html:not(.ph-w) .ph-start .ps-ctl{flex-direction:column;gap:6px}html:not(.ph-w) .ph-start [data-ph=pclose]{display:none}
+html.ph-w .ph-start .ps-ctl .pb{min-width:120px}html.ph-w .ph-start .ps-ctl .pb.pri{min-width:170px}
+.onum{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffc53d;color:#10262d;border:1px solid #10262d;font:800 13px/16px var(--fb);text-align:center;box-sizing:border-box}html.ph-w .onum{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:21px;line-height:32px}
+[data-qkind=gateWake] .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}[data-qkind=gateWake] .opts .btn{padding:4px 2px;line-height:1.1}
+[data-qkind=gatePlace] .opts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}[data-qkind=gatePlace] .opts .btn{padding:0;border:0!important;background:none!important;box-shadow:none;min-height:0}[data-qkind=gatePlace] .opts img{display:block;width:100%;max-width:92px;margin:auto;border-radius:8px}
+html:not(.ph-w) #sealine{white-space:normal;width:190px;padding:7px 10px;text-align:center;font-size:17px}
+@media (max-height:619px) and (orientation:portrait){html:not(.ph-w) #sealine{width:156px;font-size:16px;padding:5px 8px}}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -4676,10 +4686,10 @@ QH.gPlace=d=>{const h=G.hands[d.seat];const c=h.splice(d.i,1)[0];G.bd[d.ty*BW+d.
   for(const s of G.ships)if(s.alive&&s.i!==d.seat&&s.x===d.tx&&s.y===d.ty)now('moveShip',{seat:s.i});now('gateWakeAsk',{seat:d.seat,tx:d.tx,ty:d.ty})};
 AG.gateWakeAsk=d=>{if(G.ships[d.seat].alive)gateWake(d.seat,d.tx,d.ty)};
 function gateWake(seat,tx,ty){const taken=new Set(G.ships.filter(s=>s.alive&&s.i!==seat&&s.x!=null).map(s=>s.x+','+s.y+','+s.e));
-  const all=[],good=[];for(let p=0;p<8;p++){const r=follow(G,tx,ty,p);const o={l:`Ride the wake from port ${p} (${r.st==='ok'?'to the open end':r.st==='gate'?'into a Rift Gate':r.st==='edge'?'off the board':'into a leviathan'})`,h:'gWake',d:{seat,tx,ty,p}};
+  const all=[],good=[];for(let p=0;p<8;p++){const r=follow(G,tx,ty,p);const o={l:`${p+1}: ${r.st==='ok'?'open sea':r.st==='gate'?'Rift Gate':r.st==='edge'?'off the chart':'leviathan'}`,h:'gWake',d:{seat,tx,ty,p}};
     all.push(o);if(r.st==='gate'&&(G.ships[seat].gc||0)>=2)continue;if(!(r.st==='ok'&&taken.has(r.x+','+r.y+','+r.e)))good.push(o)}
   const fin=good.length?good:all.filter(o=>follow(G,tx,ty,o.d.p).st!=='gate'||(G.ships[seat].gc||0)<2);
-  ask(seat,'gateWake','Choose which wake to follow, and in which direction.',fin.length?fin:all,{tx,ty})}
+  ask(seat,'gateWake','Pick a numbered wake on the chart.',fin.length?fin:all,{tx,ty})}
 QH.gWake=d=>{const r=follow(G,d.tx,d.ty,d.p);G.ships[d.seat].tp=null;applyRes(d.seat,r,{});now('collide',{})};
 function applyRes(seat,r,o){const s=G.ships[seat];s.moved=true;
   if(r.st==='ok'){s.x=r.x;s.y=r.y;s.e=r.e;s.on=r.on;s.tp=null;if(r.path.length>=2)stat('chain')}
@@ -4721,7 +4731,8 @@ const mkey=m=>!m?'':m.a==='q'?'q'+m.i:m.a==='start'?`s${m.x},${m.y},${m.e}`:m.a=
 function legal(m,seat){if(!G)return 'no game';if(G.phase==='over')return 'The game is over.';if(seat!==sideToAct())return 'It is not your turn.';
   const k=mkey(m);for(const x of genMoves(G,seat))if(mkey(x)===k)return '';return 'That move is not allowed.'}
 function performMove(m,seat){if(seat==null)seat=sideToAct();const err=legal(m,seat);if(err)return {success:false,error:err};
-  G.agI=0;
+  runMove(m,seat);if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
+function runMove(m,seat){G.agI=0;   // the move itself, already known to be legal
   switch(m.a){
     case 'start':{const s=G.ships[seat];s.x=m.x;s.y=m.y;s.e=m.e;lg(`${G.seats[seat].nm} sets out from column ${m.x+1}, row ${m.y+1}.`);G.sp++;
       if(G.sp>=G.np){G.phase='play';G.cur=(G.first+G.np-1)%G.np;later('turnStart',{})}break}
@@ -4730,7 +4741,7 @@ function performMove(m,seat){if(seat==null)seat=sideToAct();const err=legal(m,se
     case 'gate':G.step=null;AG.gatePlay(m);break;
     case 'cannon':G.step=null;AG.cannonPlay(m);break;
     case 'pass':G.step=null;lg(`${G.seats[seat].nm} has nothing to play.`);now('afterPlace',{});break}
-  flow();if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
+  flow()}
 function validMoves(seat){return G?genMoves(G,seat):[]}
 // ---------- knowledge: the view a seat is allowed to see ----------
 function knowledge(seat){const K={seat,np:G.np,variant:G.variant,exp:G.exp,opts:G.opts,phase:G.phase,step:G.step,turn:G.turn,cur:G.cur,first:G.first,order:G.order.slice(),sp:G.sp,team:G.team?G.team.slice():null,
@@ -4785,10 +4796,12 @@ function loadGame(){try{const s=localStorage.getItem(SAVE);if(s){G=JSON.parse(s)
 //    over the rolls that happen before my next turn; a held Deck Cannon / Rift Gate softens the risk
 //  * edges are avoided; safe options for the next turn are counted from my remaining tiles (normal) and, for hard, also the odds that the tile I
 //    draw gives a safe option, plus a one-turn look-ahead and a push on rivals toward the edge
-// easy: often picks a random non-suicidal move, ignores monster risk. normal: 1-ply. hard: adds the look-ahead and rival pressure.
+// easy: often picks a random non-suicidal move, ignores monster risk, few guessed futures. normal and hard: the best tiles tried in 72 and 96 guessed futures.
 const AILV={easy:{noise:30,rnd:.45,rk:0,mob:2,look:0,kill:250,push:0,draw:0},normal:{noise:4,rnd:.2,rk:420,mob:7,look:0,kill:320,push:0,draw:1},hard:{noise:0,rnd:0,rk:420,mob:7,look:0,kill:380,push:0,draw:1,mc:40}};
 // careless captains: 'c35' plans like the hard computer, but in 35 of 100 moves it lays the poorest tile it is allowed to lay
 for(let c=0;c<=100;c+=5)AILV['c'+c]=Object.assign({},AILV.hard,{noise:3,mc:c<=10?40:0,bl:c/100});
+// plays ahead (playAhead below): roll guessed futures for the top tiles, each far rounds long. Set after the c levels, so the Journey's captains stay as they were
+Object.assign(AILV.easy,{rnd:.3,roll:8,top:12,far:3});Object.assign(AILV.normal,{rnd:0,noise:0,kill:380,roll:72,top:12,far:2});Object.assign(AILV.hard,{mc:0,roll:96,top:12,far:2});
 let AISALT=12345;function setAiSeed(s){AISALT=s>>>0}
 function mkRng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function kHash(K){let h=AISALT^(K.seat*2654435761);const mix=x=>{h=Math.imul(h^x,2246822519)>>>0;h^=h>>>13};mix(K.turn);mix(K.sp);mix(K.mons.length);
@@ -4886,12 +4899,34 @@ let CAMP_PUSH=null;  // campaign twist 'harrier': {seat,v} makes that seat steer
 function decide(K,seat,lv){const L0=AILV[lv]||AILV.normal,L=CAMP_PUSH&&seat===CAMP_PUSH.seat?Object.assign({},L0,{push:CAMP_PUSH.v}):L0;const rng=mkRng(kHash(K));CUR_RNG=rng;MCC={};
   if(K.q){if(K.q.who!==seat)return null;return {a:'q',i:aiAnswer(K,seat,L,rng)}}
   const mv=genMoves(K,seat);if(!mv.length)return null;
-  if(K.phase==='setup'){let best=mv[0],bs=-1e9;for(const m of mv){const sc=startScore(K,seat,m,L,rng);if(sc>bs){bs=sc;best=m}}return best}
+  if(K.phase==='setup'){if(L.roll&&!K.variant&&mv.length>1)return playAhead(K,seat,mv,mv.map(m=>startScore(K,seat,m,L,rng)),L,rng);let best=mv[0],bs=-1e9;for(const m of mv){const sc=startScore(K,seat,m,L,rng);if(sc>bs){bs=sc;best=m}}return best}
   if(mv.length===1)return mv[0];
   const slip=L.bl&&rng()<L.bl;
   const sc=mv.map(m=>scoreMove(K,seat,m,L)+(L.noise?(rng()-.5)*L.noise:0));
   if(L.rnd&&rng()<L.rnd){const ok=mv.filter((m,i)=>sc[i]>-500);if(ok.length)return ok[Math.floor(rng()*ok.length)]}
+  if(L.roll&&K.phase==='play'&&!K.variant)return playAhead(K,seat,mv,sc,L,rng);
   let bi=0;for(let i=1;i<mv.length;i++)if(slip?sc[i]<sc[bi]&&mv[i].a==='place':sc[i]>sc[bi])bi=i;return mv[bi]}
+// ---------- plays ahead: the best few tiles are each tried in L.roll guessed futures (unknown tiles and dice shuffled, everybody lays any tile that
+// does not sink itself) and the one that stays afloat longest against the others wins. The guess is made from knowledge(seat) only, never from G.
+function guess(K,rng){const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const seen=new Set(K.gone.concat(K.pool,K.hands[K.seat]));for(const c of K.bd)if(c)seen.add(c[0]);
+  const un=[];for(let i=0;i<NCUR;i++)un.push(i);if(K.exp.rift)un.push(GATE_ID);if(K.exp.cannon)un.push(...CANNON_IDS);
+  const deck=mix(un.filter(c=>!seen.has(c)&&!(isGate(c)&&K.gates.length)));
+  return Object.assign({},clone(K),{hands:K.hands.map((h,i)=>i===K.seat?h.slice():h.map(()=>deck.pop())),deck,mdeck:mix(K.mdeck.slice()),
+    rng:Math.floor(rng()*4294967296),q:null,limbo:null,mq:[],placeElim:[],bq:null,batch:[],ag:[],agI:0,log:[],logN:0,stats:{}})}
+function anyMove(rng){const s=sideToAct();if(G.q)return {a:'q',i:Math.floor(rng()*G.q.opts.length)};const S=G.ships[s],h=G.hands[s];let calm=null;
+  if(!G.team&&S.x!=null){const near=G.ships.some(o=>o.alive&&o.i!==s&&o.x===S.x&&o.y===S.y);   // somebody shares my square: my tile moves that junk too, so look for one that sinks it
+    for(let k=0;k<10;k++){const t=Math.floor(rng()*h.length),r=Math.floor(rng()*4);if(!isCur(h[t]))continue;const w=simPlace(G,S.x,S.y,h[t],r),o=w.res[s];
+      if(!o||o.st==='edge'||o.st==='mon'||w.coll.includes(s))continue;const m={a:'place',t,r,s};if(!near)return m;
+      for(const i in w.res)if(+i!==s&&(w.res[i].st==='edge'||w.res[i].st==='mon'))return m;calm=calm||m}}
+  if(calm)return calm;const l=genMoves(G,s);return l[Math.floor(rng()*l.length)]}
+function playAhead(K,seat,mv,sc,L,rng){const top=mv.map((m,i)=>i).sort((a,b)=>sc[b]-sc[a]).slice(0,L.top),won=top.map(()=>0),real=G,script=TUT,near=K.turn+L.far*K.np,rolls=Math.max(8,Math.round(L.roll*3/Math.max(3,K.np)));let go=top.map((m,k)=>k);
+  const rec=UI.rec,sail=UI.sailInfo;TUT=null;UI.rec=null;UI.sailInfo=null;   // a guess uses up no scripted dice of a lesson and shows nothing on the chart
+  try{for(let n=0;n<rolls;n++){const w=JSON.stringify(guess(K,rng));if(n===Math.ceil(rolls/3))go=go.sort((a,b)=>won[b]-won[a]).slice(0,5);   // the clearly worse tiles drop out
+    go.forEach(k=>{const mi=top[k];G=JSON.parse(w);runMove(mv[mi],seat);let g=0;while(!G.over&&G.ships[seat].alive&&G.turn<near&&g++<200)runMove(anyMove(rng),sideToAct());
+      const up=G.ships.filter(s=>s.alive&&!mineTeam(K,s.i)).length;won[k]+=G.over?((G.over.win||[]).includes(seat)?1:0):G.ships[seat].alive?1/(up+1):0})}}
+  finally{G=real;TUT=script;UI.rec=rec;UI.sailInfo=sail}
+  let b=go[0];for(const k of go)if(won[k]>won[b])b=k;return mv[top[b]]}
 function aiMove(seat,lv){return decide(knowledge(seat),seat,lv||(G&&G.seats[seat]&&G.seats[seat].lv)||'normal')}
 function aiStep(force){if(!G||G.phase==='over')return null;const s=sideToAct();if(s<0)return null;if(G.seats[s].human&&!force)return null;const m=aiMove(s);return m?{seat:s,m}:null}
 // ---------- honest risk: the chance a leviathan sinks or blocks this junk before its next turn ----------
@@ -6904,7 +6939,7 @@ function questionHTML(d,K){const q=G.q;let extra='';const you=d===viewSeat()||hu
   if(q.kind==='cannonDraw'){const n=G.hands[d].filter(isCannon).length;extra=`<p>It shoots a leviathan that would sink you. Keep it, or swap it for a new tile?${n?` You hold ${n}.`:''}</p>`}
   if(q.kind==='doom')extra=`<p class="warn-l">If you do nothing, your junk sinks. Pick a rescue below, or accept.</p>`+extra;
   if(q.kind==='doom'&&q.opts.some(o=>o.h==='dReloc'))return relocHTML(d,q,you,timed);
-  return `<div class="prompt ${q.kind==='doom'?'alert':'ask'}" data-qkind="${q.kind}"><h4>${q.kind==='doom'?(timed?'Quick: ':'')+(you?timed?'your':'Your':esc(nm(d))+"'s")+' junk is in danger!':q.kind==='cannonDraw'?(you?'You':esc(nm(d)))+' drew a Deck Cannon':'Choose'}</h4>${q.kind==='cannonDraw'?'':`<p>${esc(capText(title))}</p>`}${extra}<div class="opts${q.kind==='bonus'?' bopts':''}">${qOrder(q).map(i=>{const o=q.opts[i];return `<button class="btn${/Accept/.test(o.l)?' warn':''}${o.h==='bSwap'?' bswap':''}" data-a="q" data-i="${i}"${o.h==='bSwap'?` aria-label="${esc(o.l)}"`:''}>${o.h==='bSwap'?bonusPair(d,o.d):esc(o.l)}</button>`}).join('')}</div>${timed?`<div class="qtimer" title="Time left"><i id="qbar"></i></div><p class="cd" id="qtxt" data-short="1">${UI.qTime>0?UI.qTime:25} s left, then the best choice is made.</p>`:''}</div>`}
+  return `<div class="prompt ${q.kind==='doom'?'alert':'ask'}" data-qkind="${q.kind}"><h4>${q.kind==='doom'?(timed?'Quick: ':'')+(you?timed?'your':'Your':esc(nm(d))+"'s")+' junk is in danger!':q.kind==='cannonDraw'?(you?'You':esc(nm(d)))+' drew a Deck Cannon':'Choose'}</h4>${q.kind==='cannonDraw'?'':`<p>${esc(capText(title))}</p>`}${extra}<div class="opts${q.kind==='bonus'?' bopts':''}">${qOrder(q).map(i=>{const o=q.opts[i];return `<button class="btn${/Accept/.test(o.l)?' warn':''}${o.h==='bSwap'?' bswap':''}" data-a="q" data-i="${i}"${o.h==='bSwap'?` aria-label="${esc(o.l)}"`:''}>${o.h==='bSwap'?bonusPair(d,o.d):o.h==='gPlace'?`<img alt="${esc(o.l)}" src="${TWKit.cardURL(BASE_PATHS[CUR_TYPE[G.hands[d][o.d.i]]],{rot:o.d.r,uid:'gp'+i,size:96})}">`:esc(o.l)}</button>`}).join('')}</div>${timed?`<div class="qtimer" title="Time left"><i id="qbar"></i></div><p class="cd" id="qtxt" data-short="1">${UI.qTime>0?UI.qTime:25} s left, then the best choice is made.</p>`:''}</div>`}
 function placeHTML(d,K){const mv=validMoves(d);const pl=mv.filter(m=>m.a==='place'),gts=mv.filter(m=>m.a==='gate'),cns=mv.filter(m=>m.a==='cannon'),pas=mv.find(m=>m.a==='pass');
   const hand=K.hands[d];let sel=UI.sel;const fronts=[...new Set(pl.map(m=>m.s))];
   if(pl.length){if(!sel||!(pl.some(m=>m.t===sel.t)||hand[sel.t]!=null&&!isCur(hand[sel.t]))||!fronts.includes(sel.s)){/* a Gate or a Cannon can be picked up like any tile */const own=pl.filter(m=>m.s===d);let f=own[0]||pl[0];
@@ -6941,7 +6976,7 @@ function overHTML(){const o=G.over,w=o.win||[];const me=viewSeat();const hs=huma
   else if(meWin){head=w.length>1?'Shared victory!':'You win!'}else{head='You sank';cls='alert'}
   const names=w.map(i=>dot(i)+' <b>'+esc(nm(i))+'</b>').join(', ');
   const why=(meWin&&!watch&&!multi)?String(o.why||'').split(nm(me)+' is the last').join('Yours is the last'):o.why;
-  let h=`<div class="prompt ${cls}" data-over="1"><h4>${head}</h4><p>${esc(why)}</p>`;
+  let h=`<div class="prompt ${cls}" data-over="1"><h4>${head}</h4><p>${esc(why)}${isClient()?'':' <b>Play again?</b>'}</p>`;
   h+=`<p class="tiny" data-stats="1">${G.turn} turns, ${(n=>n+(n===1?' junk':' junks'))(G.ships.filter(s=>s.alive).length)} afloat, ${G.stats.levMove||0} leviathan moves.</p>`;   // high on the card: at 375 the button row covered it at the bottom
   if(me>=0&&!watch&&!multi&&!G.ships[me].alive){const c=causeOf(G.ships[me].out);h+=`<p class="warn-l"><b>Your junk sank:</b> ${esc(c.t)}</p>`}
   h+=`<p>${w.length?(solo||(meWin&&w.length===1&&!watch&&!multi)?'':(w.length>1?'Winners: ':'Winner: ')+names):'Nobody survived.'}</p>`;
@@ -7280,6 +7315,7 @@ function ovUpdate(){if(!G||!UI.started||!kitOk()){TWLOOK.arrow(null);ovApply([])
       for(const k in Q){const q=Q[k];if(!q.pk)continue;const a=k.split(',').map(Number),w=sqW(a[0],a[1]);D.push({k:'pip',sq:1,id:'q'+k+(q.best?'b':''),wx:w[0],wz:w[1],t:q.t.join(' / '),best:q.best,pk:true,mx:a[0],my:a[1],me:q.me})}}}
   TWLOOK.arrow(UI.arrow);
   for(const m of UI.marks||[])D.push({k:'mark',id:'mk'+m.id+m.seat,wx:m.at[0],wz:m.at[1],t:nm(m.seat)+' sunk'});
+  if(myTurn&&G.q&&G.q.kind==='gateWake')for(const o of G.q.opts){const w=pw(o.d.tx,o.d.ty,o.d.p),c=sqW(o.d.tx,o.d.ty);D.push({k:'num',id:'gw'+o.d.p,wx:w[0]+(w[0]-c[0])*.2,wz:w[1]+(w[1]-c[1])*.2,t:String(o.d.p+1)})}   // the wakes I may ride carry the numbers of the buttons
   if(PH.pop==='info'){const I=phInfoData(PH.pd);if(I&&I.at)D.push({k:'ring',id:'ri',wx:I.at[0]-BC,wz:I.at[1]-BC})}
   {const seen={};for(const t of D){if(t.k!=='tag')continue;const k=t.wx.toFixed(1)+','+t.wz.toFixed(1);const n=seen[k]=(seen[k]||0)+1;if(n>1)t.wy+=.28*(n-1)}}
   ovApply(D)}
@@ -7296,6 +7332,7 @@ function ovApply(D){const sig=JSON.stringify(D);if(sig===OV.sig&&OV.items.length
       else if(ds.k==='ring')e.className='oring focus';
       else if(ds.k==='tok'){e.className='otok'+(ds.me?' me':'');e.innerHTML=tokSVG(ds.ci)+(ds.me?'<b>You</b>':'')}
       else if(ds.k==='pip'){e.className='opip'+(ds.sq?' osq':'')+(ds.best?' best':'')+(ds.dim?' dim':'');if(!ds.dim&&ds.pk){e.className+=' pickable';e.setAttribute('role','button');e.setAttribute('aria-label','Start here: '+ds.t);try{const pe=TWKit.portEdge(ds.mx,ds.my,ds.me);if(pe&&pe.edge)e.className+=' e-'+pe.edge;if(pe&&(pe.edge==='left'||pe.edge==='right'))e.className+=' pv'}catch(_){}if(UI.tut||PH.on)e.dataset.ph='pip';else e.dataset.a='startmark';e.dataset.x=ds.mx;e.dataset.y=ds.my;e.dataset.e=ds.me}e.innerHTML=`<b>${esc(ds.t)}</b>${ds.best?'<u>best</u>':''}`}
+      else if(ds.k==='num'){e.className='onum';e.textContent=ds.t}
       else if(ds.k==='mark'){e.className='omark';e.innerHTML=`<b>&#10006;</b><span>${esc(ds.t)}</span>`}
       root.appendChild(e);it.el=e}
     OV.items.push(it)}
@@ -7396,7 +7433,7 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   if(UI.charmAsk&&!UI.busy)return out(trayHTML('',{log:false}));if(UI.fg&&UI.fg.win&&!UI.busy)return mats+'<div class="mymat"></div>';const fg=UI.fg&&FG.line();
   if(G.over&&!UI.busy)return out(trayHTML('<b>The voyage is over.</b>'),`<div class="ps-main"><div class="ps-ctl">${PH.ovHide===G.over?'<button class="pb pri" data-ph="showover">See the result</button>':''}<button class="pb" data-a="again">Play again</button></div></div>`);
   if(UI.busy){const meOut=humans().length===1&&!NET.on&&me>=0&&G.ships[me]&&!afloat(me),mineNow=UI.curTurn===me;
-    if(UI.rollWait)return out(trayHTML(fg||'<b>Your turn.</b> A 6, 7 or 8 wakes the leviathans.',{log:false}),phIdleHand()+'<div class="ps-ctl solo"><button class="pb pri" data-a="roll">Roll the dice</button></div>');
+    if(UI.rollWait)return out(trayHTML(fg||'<b>Roll the dice.</b> 6 to 8 wakes leviathans.',{log:false}),phIdleHand()+'<div class="ps-ctl solo"><button class="pb pri" data-a="roll">Roll the dice</button></div>');
     return out(trayHTML(said||'The sea moves.',{bad}),phIdleHand()+`<div class="ps-ctl solo"><button class="pb" data-a="skip">${meOut?'See the result':humans().length===1&&!NET.on&&!mineNow?'Skip to my turn':'Skip'}</button></div>`)}
   if(d<0)return out(trayHTML('The sea moves.'));
   const dh=G.seats[d].human,name=`<b>${esc(nm(d))}</b>`;
@@ -7405,8 +7442,9 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   if(!dh)return out(trayHTML(name+(G.phase==='setup'?' picks a start.':' picks a tile.'),{who:d}),phIdleHand()+`<div class="ps-ctl solo">${UI.pause||!humans().length?`<button class="pb" data-a="pause">${UI.pause?'Resume':'Pause'}</button>`:humans().length===1&&!NET.on?'<button class="pb" data-a="skip">Skip to my turn</button>':''}</div>`);
   const who=hotSeat()?name+': ':'';
   if(G.q)return out(trayHTML(PH.toast?esc(PH.toast):who+'Answer the card.',{who:d}));
-  if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'<b>Start here?</b> Tap again: other mark.',{who:d,log:false}),(slot&&!wide()?'':phIdleHand())+'<div class="ps-ctl solo"></div>');
-    return out(trayHTML(PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.',{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
+  if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'Your junk waits on its mark.',{who:d,log:false}),(slot&&!wide()?'':phIdleHand())+'<div class="ps-ctl solo"></div>');
+    const ask=PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.';if(!lessonOn())PH.sea=ask;
+    return out(trayHTML(PH.sea?'':ask,{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
   const c=phPlaceCtx();if(!c)return out(trayHTML('The sea moves.'));
   const {d:dd,K,hand,sel,pl}=c,can=pl.length>0&&!!sel;let tiles='';
   hand.forEach((card,t)=>{const on=can&&sel.t===t;
@@ -7427,7 +7465,8 @@ const lessonOn=()=>{try{return !!(typeof GXST!=='undefined'&&GXST.active())}catc
 // the other captains' mats across the table: who they are, afloat or sunk, and their tiles face down
 function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,up=afloat(i),now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
     return `<button type="button" class="mat${up?'':' sunk'}${now?' now':''}" data-gx="crewd"><img class="face${f?'':' boat'}" alt="" src="${pic}"><span class="who">${dot(i)}<b>${esc(nm(i))}</b>${G.team&&me>=0?`<em>${G.team[i]===G.team[me]?'Your partner':'Rival'}</em>`:''}</span>${up?`<span class="backs" aria-label="${n} tiles">${Array(n).fill(cardBack()).join('')}</span>`:'<span class="gone">Sunk</span>'}</button>`}).join('')}</div>`}
-function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}}
+function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}PH.sea='';const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}
+  let e=$('#sealine');if(!e){if(!PH.sea)return;e=document.createElement('div');e.id='sealine';$('#board').appendChild(e)}e.hidden=!PH.sea;if(PH.sea&&e.innerHTML!==PH.sea)e.innerHTML=PH.sea}   // choosing a start: the order stands on the chart, among the squares it speaks of
 // "safe now, but...": a leviathan whose own arrows can bring it onto the square in front of where you stop, or onto your tile, on its next wake roll
 function phRisk(K,A){if(!A||A.bad||!A.end)return null;const sq=[A.end];if(A.on)sq.push(A.on);const out=[];let safe=1;for(const id of A.mons||[]){const m=K.mons.find(x=>x.id===id&&x.k==='L');const f=m?monHits(m,sq):[];if(f.length){out.push({id,f});safe*=1-f.length/6}}
   if(!out.length)return null;out.pct=Math.round(16/36*(1-safe)*100);return out.pct>=14?out:null}
@@ -7501,7 +7540,7 @@ function phInfoData(pd){if(!G||!pd)return null;
 function phInfoHTML(){const I=phInfoData(PH.pd);if(!I)return null;return `<div class="ph-head"><b>${esc(I.t)}</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div><div class="ph-body">${I.h}</div>`}
 function phStartHTML(){const d=sideToAct(),pd=PH.pd;let info=[];try{info=startInfo(d).filter(o=>o.m.x===pd.x&&o.m.y===pd.y)}catch(e){}if(!info.length)return null;
   if(!info.some(o=>o.m.e===pd.e))pd.e=info[0].m.e;
-  const o=info.find(q=>q.m.e===pd.e);return `<div class="ph-start"><div class="ps-ctl"><button class="pb pri" data-a="startmark" data-x="${o.m.x}" data-y="${o.m.y}" data-e="${o.m.e}">Start here</button>${info.length>1?'<button class="pb" data-ph="othermark">Other mark</button>':''}<button class="pb" data-ph="pclose">Back</button></div></div>`}
+  const o=info.find(q=>q.m.e===pd.e);return `<div class="ph-start"><p>Start here?</p><div class="ps-ctl"><button class="pb pri" data-a="startmark" data-x="${o.m.x}" data-y="${o.m.y}" data-e="${o.m.e}">Start here</button>${info.length>1?'<button class="pb" data-ph="othermark">Other mark</button>':''}<button class="pb" data-ph="pclose">Back</button></div></div>`}
 function otherMark(){const l=startInfo(sideToAct()).filter(o=>o.m.x===PH.pd.x&&o.m.y===PH.pd.y);if(!l.length)return;PH.pd.e=l[(l.findIndex(o=>o.m.e===PH.pd.e)+1)%l.length].m.e;phPopup();startGhost()}
 // the junk you are about to set down, drawn on its mark
 function startGhost(){const R=TWKit.R2,g=R&&R.gGhost;if(!g)return;const old=g.querySelector('.stg');if(old)old.remove();if(PH.pop!=='start'||!PH.pd||PH.pd.e==null||!G||G.phase!=='setup')return;const d=sideToAct();if(d<0)return;
@@ -7513,7 +7552,13 @@ function phPopup(){const el=$('#ppop');if(!el)return;let h=null;
     else if(PH.pop==='info')h=phInfoHTML();
     else if(PH.pop==='start'){const d=sideToAct();h=d>=0&&G.seats[d].human&&G.phase==='setup'&&!G.q&&!UI.busy&&!mustPass(d)?phStartHTML():null}}
   if(!h){if(PH.pop){PH.pop=null;PH.pd=null}if(!el.hidden){el.hidden=true;el.innerHTML='';PH.pop_h=''}return}
-  if(h!==PH.pop_h){const fresh=el.hidden;PH.pop_h=h;el.innerHTML=h;el.hidden=false;el.classList.toggle('in',fresh);try{oskPlace()}catch(e){}}}
+  if(h!==PH.pop_h){const fresh=el.hidden;PH.pop_h=h;el.innerHTML=h;el.hidden=false;el.classList.toggle('in',fresh);try{oskPlace()}catch(e){}}startPlace()}
+// the start question stands on the chart beside the square I tapped, on its inner side, so no gold square is covered
+function startPlace(){const p=$('#ppop .ph-start'),q=PH.pop==='start'&&PH.pd&&document.querySelector(`#ov .osq[data-x="${PH.pd.x}"][data-y="${PH.pd.y}"]`),B=$('#board').getBoundingClientRect();if(!p||!q)return;
+  const r=q.getBoundingClientRect(),c=Math.abs(OV_CELL()),x=r.left+r.width/2,y=r.top+r.height/2,w=p.offsetWidth,h=p.offsetHeight,m=BW-1,X=PH.pd.x,Y=PH.pd.y,g=c*.5+8,x0=x-X*c,y0=y-Y*c;
+  let L=X===0?x+g:X===m?x-g-w:x-w/2,T=Y===0&&X>0&&X<m?y+g:Y===m&&X>0&&X<m?y-g-h:y-h/2;
+  L=Math.max(x0+g,Math.min(x0+m*c-g-w,L));T=Math.max(y0+g,Math.min(y0+m*c-g-h,T));p.style.left=Math.round(L)+'px';p.style.top=Math.round(T)+'px'}
+const OV_CELL=()=>{const P=ovMakeProj(),a=P&&P(0,.05,0),b=P&&P(1,.05,0);return a&&b?b[0]-a[0]:60}
 function phClose(){PH.pop=null;PH.pd=null;PH.toast='';phPopup();phStrip();try{ovUpdate();startGhost()}catch(e){}}
 function phOpen(kind,pd){PH.pop=kind;PH.pd=pd||null;PH.toast='';phPopup();phStrip();try{ovUpdate();startGhost()}catch(e){}}
 // ---------- cards: coach tips, wake roll, Sunk!, interrupts, pass screen, end card ----------
@@ -7587,7 +7632,7 @@ function pgNear(x,y,m){for(const r of pgRects())if(x>=r.left-m&&x<=r.right+m&&y>
 const pgBoard=t=>!!(t&&t.closest&&t.closest('#ov,#board,canvas')&&!t.closest('button:not(.opip),.gx-bar,.gx-dock,#ps'));
 function pgClip(){try{const R=pgRects();for(const e of document.querySelectorAll('#ov .opip')){let near=false;if(R.length){const q=e.getBoundingClientRect(),cx=(q.left+q.right)/2,cy=(q.top+q.bottom)/2;
   near=R.some(r=>cx>=r.left-36&&cx<=r.right+36&&cy>=r.top-36&&cy<=r.bottom+36)}e.classList.toggle('nearbub',near)}}catch(e){}}
-let pgSig='';setInterval(()=>{if(PH.on&&G&&G.phase==='setup'){pgClip();try{const s=[...document.querySelectorAll('#ov .opip')].map(e=>{const q=e.getBoundingClientRect();return (q.left|0)+','+(q.top|0)}).join(';');if(s!==pgSig){pgSig=s;GXH.relayout()}}catch(_){}}},250);   // the help bubble is placed again whenever the start marks move
+let pgSig='';setInterval(()=>{if(PH.on&&G&&G.phase==='setup'){pgClip();try{const s=[...document.querySelectorAll('#ov .opip')].map(e=>{const q=e.getBoundingClientRect();return (q.left|0)+','+(q.top|0)}).join(';');if(s!==pgSig){pgSig=s;startPlace();GXH.relayout()}}catch(_){}}},250);   // the help bubble is placed again whenever the start marks move
 document.addEventListener('pointerdown',e=>{const t=e.target,inG=!!(t&&t.closest&&t.closest(PG_SEL))||(pgBoard(t)&&pgNear(e.clientX,e.clientY,12));
   const ch=!inG&&PG.up>0&&Date.now()-PG.up<600;PG.on=inG||ch;PG.ch=ch;PG.chain=ch&&!(Math.abs(e.clientX-PG.x)<30&&Math.abs(e.clientY-PG.y)<30);PG.up=0;if(inG)PH.closeT=Date.now();if(PG.on&&!ch){PG.x=e.clientX;PG.y=e.clientY}},true);
 // every press that started on a bubble/card (it may close it) blocks board picks for a short while after it ends (R42: PH.closeT was no longer set)
@@ -8545,7 +8590,7 @@ GXR.init({key:'tidewake',title:'How to play',pages:PAGES,drawer:'rulesd',onClose
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'a4cc5e3b8789999bb4fa36ac33626265', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '10b60a668343572a6650ab76bdce536d', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

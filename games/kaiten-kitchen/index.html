@@ -882,7 +882,7 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){
   .gxj-head{flex-wrap:wrap;gap:6px 10px;padding:7px 10px 8px}
-  .gxj-t{flex:1 1 0}.gxj-t h2{font-size:18px;letter-spacing:0;white-space:nowrap}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
+  .gxj-t{flex:1 1 0;min-width:0}.gxj-t h2{font-size:18px;letter-spacing:0}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
   .gxj-lv{order:5;flex:1 1 100%;padding:2px}.gxj-lv button{flex:1;min-width:0;min-height:44px;font-size:16px}
   .gxc.gxj-on .gxj-ib,.gxj-bx button{min-height:44px;min-width:44px;font-size:16px;padding:4px 10px}
   .gxj-bx{gap:6px}
@@ -989,8 +989,8 @@ html.sk .gxh-set button.btn[aria-pressed=true],html.sk .btn.on{background-color:
 #prompt .kt{font-size:15px;line-height:1.2;font-weight:800;color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
 #prompt.kpop .kb{animation:kkpop .5s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes kkpop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
-html.ph.ph-p #beltz .lab{min-height:56px}
-html.ph.ph-p #labmid #prompt.kk2{display:flex;white-space:normal;overflow:visible;font-size:15px;background:#2a1710;color:#fff3d6;border-radius:12px;padding:6px 10px;line-height:1.2}
+html.ph.ph-p #beltz .lab{min-height:48px}html.ph.ph-p #beltw{padding-top:2px}   /* the dishes close under the line */
+html.ph.ph-p #labmid #prompt.kk2{display:flex;justify-content:center;white-space:normal;overflow:visible;font-size:15px;background:#2a1710;color:#fff3d6;border-radius:12px;padding:6px 10px;line-height:1.2}
 html.ph.ph-p #labmid #prompt.kk2.mine{color:#fff3d6;box-shadow:0 0 0 2px #ffd23a}
 html.ph.ph-p #labmid #prompt.kk2 .kt{-webkit-line-clamp:2}
 @media (max-width:389px){html.ph.ph-p #labmid #prompt.kk2 .kt{font-size:14px;line-height:1.08;-webkit-line-clamp:3}}
@@ -1071,7 +1071,7 @@ html.ph #setbody>div.mrow:has(.gxt-menu){margin-top:40px}
 #barstat[tabindex]{cursor:pointer;text-decoration:underline dotted rgba(255,240,210,.55);text-underline-offset:3px}
 #toast{pointer-events:none;font-size:16px;padding:10px 16px;bottom:calc(18px + var(--sab,env(safe-area-inset-bottom,0px)));line-height:1.3;text-align:center}
 #toast.on{pointer-events:auto;cursor:pointer}
-html.ph.ph-p #toast{bottom:auto;top:37%}   /* over my tray, never over the dishes I choose from */
+html:not(.ph) #toast{bottom:auto;top:5px}html.ph.ph-p #toast{bottom:auto;top:37%}   /* over my tray, never over the dishes I choose from */
 .sh .av .sc,html.ph .sh .av .sc{font-size:20px!important;min-width:34px;height:34px;line-height:28px;border-radius:17px;top:-10px;right:-12px}
 html.sk-kki .sh .av .sc{min-width:38px;height:38px;line-height:38px;top:-12px;right:-14px}
 /* phone text floor (feel gate d): nothing under 14px */
@@ -1156,6 +1156,7 @@ html body #kkgoal h2#kkgoalt{font-family:inherit!important;font-variant:normal;l
 /* few dishes left: one row in the middle of the zone */
 #belt.few{align-items:center;align-content:center}
 #belt.two{align-content:center;row-gap:27px}
+html.ph.ph-p #belt.few{padding-top:28px;align-items:flex-start;align-content:flex-start}   /* the last dishes lie right under the line, where the first row lay */
 /* the paper score sheet */
 #kkpad{position:absolute;left:10px;right:10px;top:4px;z-index:4;max-width:640px;margin:0 auto;background:#fff8e6;color:#3a1f17;border:2px solid #4a2a22;border-radius:6px;padding:6px 12px 8px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #kkpad .kph{display:flex;justify-content:space-between;font-size:16px;font-weight:900;border-bottom:2px solid #4a2a22;padding-bottom:3px}
@@ -1213,6 +1214,7 @@ html:not(.ph) #promptDock,html:not(.ph) #roster{display:none}
 html:not(.ph) #beltz .lab{min-height:58px;padding:6px 14px 0}
 html:not(.ph) #beltTo,html:not(.ph) #beltFrom{flex:0 0 auto}
 html:not(.ph) #labmid{display:flex;justify-content:center}
+html:not(.ph) #rs:not(.kkfin){right:var(--gx-dock-w)}   /* Next round lies under the score sheet, not beside it */
 html:not(.ph) #labmid #prompt{background:#2a1710;color:#fff3d6;border-radius:14px;padding:8px 18px;font-size:20px;min-width:0}
 html:not(.ph) #labmid #prompt:empty{display:none}
 html:not(.ph) #labmid #prompt.mine{color:#fff3d6;box-shadow:0 0 0 3px #ffd23a}
@@ -1222,6 +1224,7 @@ html:not(.ph) .lbtn{font-size:16px;padding:0 18px}
 .seat{align-self:stretch}.ctr{align-content:center;align-items:center}
 html:not(.ph) .ctr{gap:10px 16px;padding:8px 18px}
 html:not(.ph) .seat.me .ctr{gap:10px 20px;padding:10px 20px}
+html:not(.ph) .seat.me .ctr>.grp:first-child:not(.shelf){margin-left:auto}   /* my dishes stand over my belt, in the middle */
 html:not(.ph) .ctr>.none{font-size:18px}
 #cheat .aidn{margin:8px 0 0;font-weight:700}
 @media (min-width:1024px) and (min-height:900px){#cheat{gap:clamp(10px,2.2vh,26px)}#cheat h3{font-size:18px}#cheat .aid{grid-template-columns:64px 1fr;gap:0 14px;font-size:18px;grid-template-rows:auto auto}#cheat .aid>svg{grid-row:1/3}#cheat .aid b{align-self:end;font-size:18px}#cheat .aid span{text-align:left;align-self:start}}
@@ -4246,12 +4249,12 @@ fn mainFragment(
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -8762,8 +8765,9 @@ KK.STORY = {
   // the live-turn instruction line (banner | text, 8 words at most together: gate rule 5); %N = next diner, %R = a rival
   say: {
     mine: 'Your turn|Tap a dish to take it.',
-    twin: 'Your turn|Tap two dishes.',
-    twin2: 'Your turn|Tap a second dish.',
+    mineTwin: 'Your turn|Tap Sticks, or take a dish.',
+    twin: 'Your turn|Now tap two dishes.',
+    twin2: 'Your turn|Now tap a second dish.',
     tap2: 'Your turn|Tap it again.',
     wait: '%R\'s turn|Waiting for %R.',
     cover: 'Picks are in|Everyone has chosen.',
@@ -9760,7 +9764,7 @@ function seatEl(s, tab, info, pcs, isMe, dm) {
   el.appendChild(sh);
   const ctr = h('div.ctr');
   const land = UI.land || new Set();
-  const gl = gs.list.slice(); if (isMe && twinReady()) gl.sort((x, y) => (y.k === 'chop') - (x.k === 'chop'));   // the glowing Twin Sticks come first, never scrolled out of the tray
+  const gl = gs.list.slice(); if (isMe && twinReady()) { gl.sort((x, y) => (y.k === 'chop') - (x.k === 'chop')); if (!isPh()) gl.splice(gl.length >> 1, 0, gl.shift()); }   // the glowing Twin Sticks: phone first (never scrolled out of the tray), laptop in the middle, over the belt
   for (const g of gl) ctr.appendChild(grpEl(g, dm.pd, land.has(s + '|' + g.k)));
   if (shelfOn(pcs[s])) ctr.appendChild(shelfEl(s, pcs[s], dm.pd, land.has(s + '|pud')));   // phones: the custard spot appears with the first cup (the dock lists custard)
   if (!gs.list.length && !pcs[s] && !(s === viewSeat() && (G.players[s].picked || UI.busy))) ctr.insertBefore(h('span.none', G.phase === 'pick' ? 'Nothing served yet' : ''), ctr.firstChild);   // your tray drops the label once your dish is on its way
@@ -9907,7 +9911,7 @@ function promptText() {
     if (serving()) return (nm ? pname(v) : 'You') + (giving() ? '|Now tap one dish for the third table.' : UI.twin ? '|Tap two dishes for yourself.' : '|Tap a dish for yourself, then one for the third table.');
     if (UI.twin) return nm ? nm + (UI.sel.length ? 'Now tap a second dish' : 'Twin Sticks: tap two dishes') : sayT(UI.sel.length ? 'twin2' : 'twin');
     if (UI.sel.length && UI.prefs.grab1 === false) return nm ? nm + (UI.prefs.tap2 ? 'Tap it again to serve' : 'Press Serve to grab it') : sayT('tap2');
-    return nm ? nm + 'Tap a dish to grab it' : fgOn() && canPick() ? '|' + FG.line : sayT('mine');
+    return nm ? nm + 'Tap a dish to grab it' : fgOn() && canPick() ? '|' + FG.line : sayT(twinReady() ? 'mineTwin' : 'mine');
   }
   return '';
 }
@@ -10346,7 +10350,7 @@ async function runTally(sc, last, tok) {
   markCur(null);
   const tot = G.players.map((p, s) => bankedOf(s) + F.tally[s]), mx = Math.max(...tot), top = tot.map((t, s) => s).filter(s => tot[s] === mx);
   top.forEach(s => { const r = padRow(s); if (r) r.classList.add('w'); });
-  F.lead = top.length > 1 ? 'A tie for the lead with ' + mx + '.' : (top[0] === viewSeat() ? 'You lead with ' : pname(top[0]) + ' leads with ') + mx + '.';
+  F.lead = top.length > 1 ? 'A tie.' : top[0] === viewSeat() ? 'You lead.' : pname(top[0]) + ' leads.';
   return true;
 }
 function rsBar(btns) {
@@ -10374,7 +10378,7 @@ function showRound(sc, ge) {
       return;
     }
     if (fgOn() && FG.stage < 4) { fgWindow(); return; }
-    say('Round ' + sc.round + ' scored|' + (F.lead || 'Ready for the next round?'));
+    say('Round ' + sc.round + ' scored|' + (F.lead ? F.lead + ' ' : '') + 'Tap Next round.');
     rsBar([{ label: 'Next round', a: 'rsnext', cls: 'go' }]);
     try { document.querySelector('#rs [data-a=rsnext]').focus({ preventScroll: true }); } catch (e) { }
   })();
@@ -12096,7 +12100,7 @@ GXR.init({ key: 'kaiten-kitchen', title: 'How to play', pages: PAGES, drawer: 'r
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '9f248bdf14e221fe016238e7df11b702', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'c2c89db8cfc82b1a664a9def6ea0ec2e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

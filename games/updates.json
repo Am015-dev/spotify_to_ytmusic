@@ -1,6 +1,136 @@
 [
  {
   "date": "2026-12-23",
+  "game": "meadowfold",
+  "title": "Clearer table",
+  "items": [
+   "Your valley never leaves its place",
+   "The rival plays on its own",
+   "Echo cards",
+   "A told journey: Eleven Rooms",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "eternal-decks",
+  "title": "Clearer table",
+  "items": [
+   "23 painted Sleepers, asleep, cross and happy",
+   "Each place says what your card leads to",
+   "The way to a Star is always in view",
+   "Six chapters, solo and practice",
+   "A journey through the sleeping house, 18 stops",
+   "One tap gives Wren a card when Wren runs short",
+   "Touch any star to see all six ways to win one",
+   "Each waking choice says what its curse stops",
+   "It says when and why you would lose",
+   "Board, order and hand lie together"
+  ],
+  "check": "Touch a star"
+ },
+ {
+  "date": "2026-12-23",
+  "game": "kaiten-kitchen",
+  "title": "Clearer table",
+  "items": [
+   "Dipping Bowls",
+   "Set-up is one tap away",
+   "A told journey: 20 stops through town",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "vinegrave",
+  "title": "Clearer table",
+  "items": [
+   "Leaders, climbs, new temples",
+   "Six chapters to play alone",
+   "The board stays readable",
+   "A new story to play alone: the lost scholar",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "hollowbough",
+  "title": "Clearer table",
+  "items": [
+   "Eight extra boxes, each with its own switch",
+   "Three small packs",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "Further Upstream",
+   "Ridge Companions",
+   "Six Stray Cards",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "tidewake",
+  "title": "Clearer table",
+  "items": [
+   "Four extra pieces",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "A told journey: The Far Light",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "crown-city-smash",
+  "title": "Clearer table",
+  "items": [
+   "Seven single gift cards",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "sunglaze",
+  "title": "Clearer table",
+  "items": [
+   "Prism tiles and four odd kilns",
+   "The hint knows your boxes",
+   "The story is acted at every stop",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "stitchwise",
+  "title": "Clearer table",
+  "items": [
+   "Buttons and boards look like fabric",
+   "One move happens in one place",
+   "A told journey: 30 stops on a quilt",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "short-fuse",
+  "title": "Clearer table",
+  "items": [
+   "The fuse flame no longer flickers",
+   "Tap a wire: that one is cut",
+   "Extra jobs 67 to 71",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "hoardbreakers",
   "title": "Clearer table",
   "items": [
@@ -55,18 +185,6 @@
    "A told journey: the story of two cities",
    "No more freeze after a rival answer",
    "What to do stands beside your cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "vinegrave",
-  "title": "A story to play alone",
-  "items": [
-   "Leaders, climbs, new temples",
-   "Six chapters to play alone",
-   "The board stays readable",
-   "A new story to play alone: the lost scholar"
   ],
   "check": ""
  },
@@ -213,20 +331,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "hollowbough",
-  "title": "Three small boxes",
-  "items": [
-   "Eight extra boxes, each with its own switch",
-   "Three small packs",
-   "The finished extras are on; \"Base box only\" is one tap",
-   "Further Upstream",
-   "Ridge Companions",
-   "Six Stray Cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "rampart-and-vine",
   "title": "Fair, sling, festival and wagers",
   "items": [
@@ -280,17 +384,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "sunglaze",
-  "title": "Prism tiles and odd kilns",
-  "items": [
-   "Prism tiles and four odd kilns",
-   "The hint knows your boxes",
-   "The story is acted at every stop"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "redline-rally",
   "title": "Rain, tunnels and gravel",
   "items": [
@@ -313,17 +406,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "tidewake",
-  "title": "Four extra pieces, The Far Light",
-  "items": [
-   "Four extra pieces",
-   "The finished extras are on; \"Base box only\" is one tap",
-   "A told journey: The Far Light"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "via-tessera",
   "title": "More maps, fish market, a lone rival",
   "items": [
@@ -331,61 +413,6 @@
    "Nemo, a rival for solo games",
    "Team play for 4 or 6",
    "The finished extras are on; \"Base box only\" is one tap"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "meadowfold",
-  "title": "Clearer table and a journey",
-  "items": [
-   "Your valley never leaves its place",
-   "The rival plays on its own",
-   "Echo cards",
-   "A told journey: Eleven Rooms"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "crown-city-smash",
-  "title": "Extras on, gift cards",
-  "items": [
-   "Seven single gift cards",
-   "The finished extras are on; \"Base box only\" is one tap"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "stitchwise",
-  "title": "Fabric look and a cloth journey",
-  "items": [
-   "Buttons and boards look like fabric",
-   "One move happens in one place",
-   "A told journey: 30 stops on a quilt"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "kaiten-kitchen",
-  "title": "Dipping Bowls and a journey",
-  "items": [
-   "Dipping Bowls",
-   "Set-up is one tap away",
-   "A told journey: 20 stops through town"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "short-fuse",
-  "title": "Steady fuse, clearer turns",
-  "items": [
-   "The fuse flame no longer flickers",
-   "Tap a wire: that one is cut",
-   "Extra jobs 67 to 71"
   ],
   "check": ""
  },
@@ -400,23 +427,6 @@
    "A told journey: water the tree"
   ],
   "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "eternal-decks",
-  "title": "Nine Sleepers: easier to understand",
-  "items": [
-   "23 painted Sleepers, asleep, cross and happy",
-   "Each place says what your card leads to",
-   "The way to a Star is always in view",
-   "Six chapters, solo and practice",
-   "A journey through the sleeping house, 18 stops",
-   "One tap gives Wren a card when Wren runs short",
-   "Touch any star to see all six ways to win one",
-   "Each waking choice says what its curse stops",
-   "It says when and why you would lose"
-  ],
-  "check": "Touch a star"
  },
  {
   "date": "2026-12-22",

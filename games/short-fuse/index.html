@@ -694,7 +694,7 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){
   .gxj-head{flex-wrap:wrap;gap:6px 10px;padding:7px 10px 8px}
-  .gxj-t{flex:1 1 0}.gxj-t h2{font-size:18px;letter-spacing:0;white-space:nowrap}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
+  .gxj-t{flex:1 1 0;min-width:0}.gxj-t h2{font-size:18px;letter-spacing:0}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
   .gxj-lv{order:5;flex:1 1 100%;padding:2px}.gxj-lv button{flex:1;min-width:0;min-height:44px;font-size:16px}
   .gxc.gxj-on .gxj-ib,.gxj-bx button{min-height:44px;min-width:44px;font-size:16px;padding:4px 10px}
   .gxj-bx{gap:6px}
@@ -1811,6 +1811,8 @@ html #tb.up .stand::before{display:none}   /* no rack: thick tiles that stand on
 @media (min-width:1500px) and (min-height:850px){#tb #tray .chip,#tb #tray .chip.sm{min-width:56px;min-height:56px;font-size:22px}#tb #mine .chip{min-height:52px;font-size:20px}}
 @media (min-width:1500px) and (min-height:850px){#tb #say{align-self:center;width:min(1190px,96%);min-height:54px}#tb #crew .stand,#tb #mine .stand{margin-inline:auto}}
 html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe flex-end;gap:10px;padding-bottom:8px}html:not(.lesson) #tb #crew.two{align-content:safe end;row-gap:10px;padding-bottom:8px}   /* the crew sits down at the line, the free space is above them */
+/* upright phone: my buttons lie under my wires, so line, crew wires and my wires stay close together */
+@media (max-width:600px) and (orientation:portrait){#tb #mine .sg.me{padding-top:10px}#tb #mine .sg.me .mh{order:9;margin-top:2px}}
 
 /* the journey's look: night blue, lamplight, cream paper (shell/gx-journey.css and gx-story.css have the layout) */
 .gxc.gxj-on{--gxj-card:#fdf6e4;--gxj-ink:#1a1f42;--gxj-dim:#4a4f78;--gxj-line:#e0d3b4;--gxj-go:#b8432c;--gxj-road:#7f88c0;--gxj-road-edge:#2c3566;--gxj-walk:#ffd05a;--gxj-walk-edge:#a86f14;--gxj-ahead:#fdf0d2;--gxj-next:#e0604a;--gxj-done:#c98a2a;--gxj-head:#232b5c}
@@ -2267,12 +2269,12 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -7007,6 +7009,9 @@ function factWhy(K,si,k,v){const w=factStand(K,si).slots,f=factKnown(w[k]);if(f)
   if(r&&!l&&r.s-v>=0&&r.s-v<=2)return `it is left of the ${n(r)}`;if(l&&!r&&v-l.s>=0&&v-l.s<=2)return `it is right of the ${n(l)}`;
   if(k===0&&v<=3)return 'it is the lowest wire';if(k===w.length-1&&v>=K.blueMax-2)return 'it is the highest wire';
   return 'a guess from the order and their own wires'}
+// the cut a careful person would try: the best odds from factRead alone, staying off wires that may explode. The hint and careful-sim.js use it
+function factOdds(K,si,k,v){const r=factRead(K,si,k),sum=r.vals.reduce((a,c)=>a+(r.w[c]||0),0),p=c=>r.vals.includes(c)&&sum?(r.w[c]||0)/sum:0;return {p:p(factCode(v)),red:p(14)+(K.ew===2?p(15):0)}}
+function factPick(K){let best=null,bs=-Infinity;for(const m of K.legal.plain||[]){const o=factOdds(K,m.st,m.ks[0],m.v),s=o.p-3*o.red;if(s>bs){bs=s;best=m}}return best}
 
 </script>
 <script>
@@ -7498,7 +7503,7 @@ function hlpPlan(){const V=UI.V;if(!V||V.seat<0||!G||G.over||UI.brief||passTo()>
     if(o.d.seat!=null)return {kind:'q',to:{seat:o.d.seat},why:'The crew advisor\'s best pick here.'};
     const n=TBL.items&&TBL.items.findIndex(it=>it.t==='q'&&it.i===i);if(n>=0)return {kind:'q',to:{chip:n},why:'The crew advisor\'s best pick here.'};return null}
   if(!V.legal||decider()!==me||V.q)return null;
-  const W=wwk(V);const sg=W&&W.suggestion,m=sg&&sg.m;if(!m||legal(m,me))return null;const why=hlpWhy((typeof scHint==='function'&&scHint(V,m))||'The best move now.',24);   // plain words from the visible clues, never oddsif(!why)return null;
+  const sg=scBest(V),m=sg&&sg.m;if(!m||legal(m,me))return null;const why=hlpWhy((typeof scHint==='function'&&scHint(V,m))||'The best move now.',24);   // plain words from the visible clues, never oddsif(!why)return null;
   const tgt=m.a==='dual'?(G.st[m.st]&&G.st[m.st].w[m.ks[0]]):null;
   if(m.a==='dual'&&!m.tool&&!m.two&&m.ks.length===1&&!m.own&&tgt){const mine=hlpMine(V,m.v);if(!mine)return null;
     if(!sel)return {kind:'dual',from:{u:mine.u},to:{u:tgt.u},why};
@@ -7512,8 +7517,8 @@ function hlpPlan(){const V=UI.V;if(!V||V.seat<0||!G||G.over||UI.brief||passTo()>
   if(m.a==='eq'&&EQUIP[m.id]&&eqMovesFor(V,m.id).length)return {kind:'eq',to:{eq:m.id},why:hlpWhy(EQUIP[m.id].n+' is worth using now.',15)};
   return null}
 function hlpEl(r){if(!r)return null;if(r.u!=null)return document.querySelector('#tb .tile[data-u="'+r.u+'"]');if(r.seat!=null)return document.querySelector('#tb .plate[data-seat="'+r.seat+'"]');if(r.eq!=null)return document.querySelector('#tb .eqk[data-eq="'+r.eq+'"]');if(r.chip!=null)return document.querySelector('#tb .chip[data-chip="'+r.chip+'"]');return null}
-function hlpSuggest(){if(UI.tut||UI.coach)return null;let p=null;try{p=hlpPlan()}catch(e){console.error(e)}if(!p||!hlpEl(p.to))return null;
-  return {why:p.why,target:()=>hlpEl(p.to),from:p.from?()=>hlpEl(p.from):null}}
+function hlpSuggest(){if(UI.tut||UI.coach)return null;let p=null;try{p=hlpPlan()}catch(e){console.error(e)}if(!p||!hlpEl(p.to)||p.kind==='dual'&&UI.sel)return null;   // a guess: only the crew's wire is shown, my number is mine to find
+  return {why:p.why,target:()=>hlpEl(p.to),from:null}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
@@ -9151,19 +9156,15 @@ function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.qu
 // ===================== scorecard.js: the job and turn chip in the top bar, and the words of a hint (asked for with the bulb, clues.js) =====================
 // the value of a crew wire that is already known (an info token or a visible value), else null
 function scKnown(V,st,k){const S=V.stands.find(s=>s.i===st);const x=S&&S.slots[k];if(!x)return null;if(x.v!=null)return x.v;const t=x.tok&&x.tok.find(t=>t.t==='n');return t?t.v:null}
-// the best move now, for the hint
-function scBest(V){if(V.seat<0||!V.legal||decider()!==V.seat||G.q)return null;const W=wwk(V);if(!W||!W.suggestion||!W.suggestion.m)return null;return {m:W.suggestion.m}}
+// the move behind the hint: a sure solo cut or gear as the crew adviser sees it; for a guess only what a careful person can read, not the best move
+function scBest(V){if(V.seat<0||!V.legal||decider()!==V.seat||G.q)return null;const W=wwk(V);if(!W||!W.suggestion||!W.suggestion.m)return null;const m=W.suggestion.m;return {m:m.a==='dual'&&m.ks.length===1&&!m.tool&&!m.two&&!m.own&&factPick(V)||m}}
 const scOrd=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
 // ONE plain sentence from what is on screen (tokens, cut wires, the sort order). Never a number of odds.
 function scHint(V,m){if(!m)return '';if(m.a==='solo')return `You hold every ${VN(m.v)} left: cut them alone, no risk.`;
   if(m.a==='eq')return `Play ${(EQUIP[m.id]||{}).n||'a gear card'} now: it helps more than a guess.`;
   if(m.a!=='dual')return 'Make the move the glow shows.';
-  const ow=ownerOf(m.st),who=ow===V.seat?'Your':nm(ow)+"'s",k=m.ks[0],kn=scKnown(V,m.st,k),v=VN(m.v);
-  if(kn!=null)return `${who} token says ${VN(kn)}: say ${v} on that wire.`;
-  const S=V.stands.find(x=>x.i===m.st);let nb=null;
-  if(S)for(let d=1;d<S.slots.length&&!nb;d++)for(const j of [k-d,k+d]){if(j<0||j>=S.slots.length)continue;const kv=scKnown(V,m.st,j);if(kv!=null&&kv!=='R'&&kv!=='Y'){nb={v:kv,d,left:j<k};break}}
-  if(nb)return `${ow===V.seat?'You':nm(ow)} showed a ${VN(nb.v)} ${nb.d===1?'right next to':'near'} it: ${who.toLowerCase()==='your'?'your':who} ${scOrd(k+1)} wire is likely a ${v}.`;
-  return `Wires run low to high: ${who.toLowerCase()==='your'?'your':who} ${scOrd(k+1)} wire is likely a ${v}.`}
+  const ow=ownerOf(m.st),who=ow===V.seat?'Your':nm(ow)+"'s",k=m.ks[0],kn=scKnown(V,m.st,k);
+  return kn!=null?`${who} token says ${VN(kn)}: do you hold one?`:`${who} ${scOrd(k+1)} wire: which of your numbers fits?`}   // never the number to say
 // ---------- the job chip ----------
 function scPaint(){const jc=document.getElementById('jobchip');if(!jc||!G||!UI.V)return;jc.hidden=!UI.started;const t=(G.mission>90?'Lesson':'Job '+G.mission)+(G.over?' \u00b7 Done':G.phase==='turn'?' \u00b7 Turn '+Math.max(1,G.turn||1):' \u00b7 Setup');if(jc.textContent!==t)jc.textContent=t}
 (function(){const o=refresh;refresh=function(){o();try{if(G&&UI.started)scPaint()}catch(e){console.error(e)}}})();
@@ -10064,7 +10065,7 @@ GXR.init({key:'short-fuse',title:'How to play',pages:PAGES,drawer:'rulesd',onClo
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '4f1b98b47a64f9ce9c1fc49c851b9969', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '17aa61a5ed0c036c6cf378226d07defa', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

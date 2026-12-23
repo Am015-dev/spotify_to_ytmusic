@@ -673,6 +673,296 @@
    "mut": 0
   }
  ],
+ "eternal-decks": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-board",
+   "name": "Stage A table",
+   "ask": "Can you see where a card can go?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "ed-hint",
+   "name": "Hint",
+   "ask": "Does the bulb point at one card and say why?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-info",
+   "name": "Info on my turn",
+   "ask": "Tap any piece: does a sheet explain it?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-info-picked",
+   "name": "Info with a card picked",
+   "ask": "Is the card still picked after reading a sheet?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-info-mate",
+   "name": "Info while a teammate’s move rests",
+   "ask": "Can you read a piece, then go on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-place",
+   "name": "Play a card to the Any row",
+   "ask": "Tap a card, then the glowing Any-row space.",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-refuse",
+   "name": "Illegal card refused",
+   "ask": "Does the table say why a card cannot go there?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-wake",
+   "name": "Wake a Sleeper",
+   "ask": "Fill the row, then pick who wakes.",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-gem",
+   "name": "Make a Gem",
+   "ask": "Pick the pair, tap Pair, then the Sleeper.",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-river",
+   "name": "Fifth River card",
+   "ask": "Drop a card: does a Prism come?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-standard",
+   "name": "Standard: a changing bottom row",
+   "ask": "Can you read the rule of the bottom row?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-top-done",
+   "name": "Top row filled a fourth time",
+   "ask": "Where does the Any card go?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-dust",
+   "name": "Dustwrap draws from decks",
+   "ask": "Tap the power card, Used, then three decks.",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-give",
+   "name": "Give a card",
+   "ask": "Give your 6 to Wren.",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-ai",
+   "name": "Teammates play",
+   "ask": "Do teammates move one card at a time?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-b-board",
+   "name": "Ghost Quarter",
+   "ask": "Do you see the Keys, the Stage card and the rule of the top row?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "ed-b-pick",
+   "name": "A Star brings a card",
+   "ask": "Is it clear that you choose a purple card?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-b-two",
+   "name": "Two cards at the Fair",
+   "ask": "Is it clear that a second card may follow?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-c-puzzle",
+   "name": "Mirror Maze: the last card of a puzzle",
+   "ask": "Do you see which card finishes the puzzle?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-d-cover",
+   "name": "The Doorkeeper: cover a skull",
+   "ask": "Where does the red 6 hurt the Doorkeeper?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-e-tasks",
+   "name": "The Hush: tasks",
+   "ask": "Can you read your own tasks?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-f-own",
+   "name": "The Old Egg: wake at your own place",
+   "ask": "Do you see that you may keep its curse to yourself?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-solo",
+   "name": "Solo: draw with a stone",
+   "ask": "Do you see whose hand you hold?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-near",
+   "name": "Places above the hand",
+   "ask": "Is it clear where the picked card may go, without looking up?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-title",
+   "name": "A title: face down as a Prism",
+   "ask": "Do you see how a blue 4 becomes a Prism?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-story",
+   "name": "Solo story: stones",
+   "ask": "Do you see what this seat can do with its stones?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "ed-win",
+   "name": "Fourth Star",
+   "ask": "Does the win show?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-lose",
+   "name": "Out of cards",
+   "ask": "Is the loss clear?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ed-first-1",
+   "name": "First game, stage 1",
+   "ask": "The whole table: is the aim clear, and what to do first?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-first-2",
+   "name": "First game, stage 2",
+   "ask": "Do you see whose curse is on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-first-3",
+   "name": "First game, stage 3",
+   "ask": "Do you see what a Gem and the River are for?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-first-4",
+   "name": "First game, I know this",
+   "ask": "Does it only stop the explaining?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-practise",
+   "name": "Practise one rule",
+   "ask": "Does the right card end the exercise, and is my game back afterwards?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-journey",
+   "name": "Journey stop 1",
+   "ask": "Does the Journey open a 2-player practice table with Wren?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  }
+ ],
  "final-approach": [
   {
    "id": "menu",
