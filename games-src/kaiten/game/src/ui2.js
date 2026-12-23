@@ -117,7 +117,7 @@ function seatEl(s, tab, info, pcs, isMe, dm) {
   el.appendChild(sh);
   const ctr = h('div.ctr');
   const land = UI.land || new Set();
-  const gl = gs.list.slice(); if (isMe && twinReady()) gl.sort((x, y) => (y.k === 'chop') - (x.k === 'chop'));   // the glowing Twin Sticks come first, never scrolled out of the tray
+  const gl = gs.list.slice(); if (isMe && twinReady()) { gl.sort((x, y) => (y.k === 'chop') - (x.k === 'chop')); if (!isPh()) gl.splice(gl.length >> 1, 0, gl.shift()); }   // the glowing Twin Sticks: phone first (never scrolled out of the tray), laptop in the middle, over the belt
   for (const g of gl) ctr.appendChild(grpEl(g, dm.pd, land.has(s + '|' + g.k)));
   if (shelfOn(pcs[s])) ctr.appendChild(shelfEl(s, pcs[s], dm.pd, land.has(s + '|pud')));   // phones: the custard spot appears with the first cup (the dock lists custard)
   if (!gs.list.length && !pcs[s] && !(s === viewSeat() && (G.players[s].picked || UI.busy))) ctr.insertBefore(h('span.none', G.phase === 'pick' ? 'Nothing served yet' : ''), ctr.firstChild);   // your tray drops the label once your dish is on its way

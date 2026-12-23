@@ -797,7 +797,7 @@
   "skip": "^(menu|hint|undo|again|show the last)",
   "mine": "UI.started&&!!G&&G.phase==='pick'&&!UI.busy&&!UI.rsOpen&&canPick()",
   "move": "[G&&G.round,G&&G.turn]",
-  "over": "!!G&&G.phase==='over'&&!UI.busy",
+  "over": "!!G&&G.phase==='over'&&!!document.querySelector('#rs.kkfin')",
   "state": "[G,UI.sel,UI.twin]",
   "sim": {
    "init": "return KK.newGame({players:3,seed:seed,ai:[null,level,level],soy:1})",

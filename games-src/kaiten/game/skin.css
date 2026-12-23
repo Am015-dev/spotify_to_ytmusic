@@ -232,7 +232,7 @@ html body #kkgoal h2#kkgoalt{font-family:inherit!important;font-variant:normal;l
 /* few dishes left: one row in the middle of the zone */
 #belt.few{align-items:center;align-content:center}
 #belt.two{align-content:center;row-gap:27px}
-html.ph.ph-p #belt.few{align-items:flex-start;align-content:flex-start}   /* the last dishes lie right under the line, where the first row lay */
+html.ph.ph-p #belt.few{padding-top:44px;align-items:flex-start;align-content:flex-start}   /* the last dishes lie right under the line, where the first row lay */
 /* the paper score sheet */
 #kkpad{position:absolute;left:10px;right:10px;top:4px;z-index:4;max-width:640px;margin:0 auto;background:#fff8e6;color:#3a1f17;border:2px solid #4a2a22;border-radius:6px;padding:6px 12px 8px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #kkpad .kph{display:flex;justify-content:space-between;font-size:16px;font-weight:900;border-bottom:2px solid #4a2a22;padding-bottom:3px}
@@ -300,6 +300,7 @@ html:not(.ph) .lbtn{font-size:16px;padding:0 18px}
 .seat{align-self:stretch}.ctr{align-content:center;align-items:center}
 html:not(.ph) .ctr{gap:10px 16px;padding:8px 18px}
 html:not(.ph) .seat.me .ctr{gap:10px 20px;padding:10px 20px}
+html:not(.ph) .seat.me .ctr>.grp:first-child:not(.shelf){margin-left:auto}   /* my dishes stand over my belt, in the middle */
 html:not(.ph) .ctr>.none{font-size:18px}
 #cheat .aidn{margin:8px 0 0;font-weight:700}
 @media (min-width:1024px) and (min-height:900px){#cheat{gap:clamp(10px,2.2vh,26px)}#cheat h3{font-size:18px}#cheat .aid{grid-template-columns:64px 1fr;gap:0 14px;font-size:18px;grid-template-rows:auto auto}#cheat .aid>svg{grid-row:1/3}#cheat .aid b{align-self:end;font-size:18px}#cheat .aid span{text-align:left;align-self:start}}
