@@ -120,7 +120,7 @@
   }
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
   function shareOut(p, q) {   /* what partners own together besides silver, workers and crates */
-    ['estate', 'regDone', 'colDone', 'know', 'kinds', 'cr', 'link'].forEach(function (k) { if (p[k] != null) q[k] = copy(p[k]); }); q.sold = p.sold; q.bonus = p.bonus;
+    ['estate', 'regDone', 'colDone', 'know', 'kinds', 'cr', 'link', 'copy', 'borrowed'].forEach(function (k) { if (p[k] != null) q[k] = copy(p[k]); }); q.sold = p.sold; q.bonus = p.bonus;
     q.store = q.store.filter(function (t) { return !t.sh; }).concat(copy(p.store.filter(function (t) { return t.sh; })));
   }
   function dealRoad(G) {
@@ -241,6 +241,7 @@
       if (G.way) M.push({ k: 'buy', slot: 'w' }); if (G.ostore) G.ostore.forEach(function (t, k) { if (t) M.push({ k: 'buy', slot: 'o' + k }); });
     }
     if (p.know['buyWk'] && p.silver > 0) M.push({ k: 'wk' });
+    if (cr(p, 6) && p.copy == null && G.n > 1) for (var o = 0; o < G.n; o++) if (o !== s) M.push({ k: 'copy', p: o });   /* Borrowed Books: chosen when it is taken or at any later time */
     if (!p.used[0] && !p.used[1]) {
       if (G.crests) crestMoves(G, p, M);
       if (G.box.x1o && p.chain && p.vp >= 5 && G.aside.length) M.push({ k: 'fetch' });
@@ -283,7 +284,7 @@
     var M = [];
     if (top.t === 'discard') { for (var di = 0; di < p.store.length - (top.trim ? 0 : 1); di++) if (top.part == null || !!p.store[di].sh === !!top.part) M.push({ k: 'discard', s: di }); return M; }   /* room is made first: the new tile stays */
     if (top.t === 'where') return [{ k: 'put', to: 0 }, { k: 'put', to: 1 }];
-    if (top.t === 'copy') { for (var i = 0; i < G.n; i++) if (G.P[i] !== p) M.push({ k: 'copy', p: i }); return M; }
+    if (top.t === 'copy') { for (var i = 0; i < G.n; i++) if (G.P[i] !== p) M.push({ k: 'copy', p: i }); M.push({ k: 'skip' }); return M; }
     if (top.t === 'tbonus') { Object.keys(G.opool).forEach(function (f) { if (G.opool[f] > 0) M.push({ k: 'tbonus', id: +f }); }); return M; }
     if (top.t === 'give') { V.goodsTypes(p).forEach(function (g) { M.push({ k: 'give', v: g }); }); return M; }
     if (top.t === 'pair') return [{ k: 'gain', i: 0 }, { k: 'gain', i: 1 }];
@@ -392,15 +393,15 @@
         all.forEach(function (g) { if (addGoods(p, g)) got.push(g); else left.push(g); });
         G.goodsAt[m.v] = left;
         ev.push({ e: 'goods', p: s, from: m.v, goods: got, lost: 0, left: left.length });
-        if (G.x10 && !road && !near) { for (var x = 1; x <= 6; x++) if (x !== m.v && G.goodsAt[x].length && !p.know['ship2']) G.goodsAt[x] = []; }
-        if (p.know['ship2'] && !near && !road) G.pend.push({ t: 'ship', near: m.v });   /* Twin Moorings: now a neighbouring stall */
-        if (G.x10 && near) for (x = 1; x <= 6; x++) if (x !== m.v) G.goodsAt[x] = [];
+        var more = p.know['ship2'] && !near && !road && [1, 2, 3, 4, 5, 6].some(function (x) { return V.dist(x, m.v) === 1 && G.goodsAt[x].length; });
+        if (more) G.pend.push({ t: 'ship', near: m.v });   /* Twin Moorings: now a neighbouring stall */
+        else if (G.x10 && !road) for (var x = 1; x <= 6; x++) if (x !== m.v) G.goodsAt[x] = [];   /* alone: all other crates leave the game */
         break;
       case 'skip': if (!hadPend && G.wait && G.wait.length) G.wait[0].done = 1; break;
       case 'end': endTurn(G); ev.push({ e: 'end', p: s }); break;
     }
     if (G.box.x11) refreshLore(G);
-    settleTable(G);
+    settleTable(G, ev);
     G.log.push({ k: 'move', p: s, m: m });
     if (G.log.length > 400) G.log.splice(0, G.log.length - 400);
     return { ok: true, ev: ev };
@@ -420,15 +421,16 @@
       p.know = k; p.borrowed = cr(p, 6) ? 1 : 0;
     });
   }
-  function autoPop(G) {   /* drop optional questions that cannot be answered */
+  function autoPop(G, ev) {   /* drop optional questions that cannot be answered */
     while (G.pend.length) {
       var p = G.P[V.actor(G)], top = G.pend[G.pend.length - 1], mv = pendMoves(G, p, top);
+      if (top.t === 'due') { G.pend.pop(); closeField(G, V.actor(G), top.cell, ev); continue; }
       if (!mv.length || mv.length === 1 && mv[0].k === 'skip') { G.pend.pop(); continue; }
       break;
     }
   }
-  function settleTable(G) {   /* questions first, then the season end seat by seat, then the season turns */
-    autoPop(G);
+  function settleTable(G, ev) {   /* questions first, then the season end seat by seat, then the season turns */
+    autoPop(G, ev);
     while (G.wait && !G.pend.length) {
       var w = G.wait[0]; if (!w) { G.wait = null; seasonDone(G); return; }
       if (w.done) { G.wait.shift(); continue; } var p = G.P[w.s];
@@ -478,11 +480,8 @@
     var best = 0; for (var c = 1; c <= n; c++) best = Math.max(best, V.STONES.filter(function (s) { return s.some(function (x) { return comp[x] === c; }); }).length); return best < 2 ? 0 : best;
   }
   V.linked = linked;
-  function place(G, s, t, ci, ev, chained) {
-    var p = G.P[s], M = V.mapOf(p), CELLS = M.CELLS, c = CELLS[ci], blank = t.t === 'way' || t.t === 'wild'; p.estate[ci] = t;
-    ev.push({ e: 'place', p: s, tile: t, cell: ci, chain: !!chained });
-    if (chained) p.stat.chain++;
-    if (G.rule && G.rule.gift && G.rule.gift[t.t]) score(G, s, G.rule.gift[t.t], 'gift', ci, ev);
+  function closeField(G, s, ci, ev) {
+    var p = G.P[s], M = V.mapOf(p), CELLS = M.CELLS, c = CELLS[ci];
     /* region complete */
     var reg = M.REGIONS[c.reg];
     if (!p.regDone[reg.id] && reg.cells.every(function (x) { return p.estate[x]; })) {
@@ -495,6 +494,13 @@
       var tb = V.COLOUR_BONUS[Math.max(2, G.n)]; if (tb[rank]) p.bonus = (p.bonus || 0) + 1;
       if (G.x10) G.pend.push({ t: 'gift' }); else score(G, s, (tb[rank] || 0) * (cr(p, 7) ? 2 : 1), 'colour', ci, ev);
     }
+  }
+  function place(G, s, t, ci, ev, chained) {
+    var p = G.P[s], M = V.mapOf(p), CELLS = M.CELLS, c = CELLS[ci], reg = M.REGIONS[c.reg], blank = t.t === 'way' || t.t === 'wild'; p.estate[ci] = t;
+    ev.push({ e: 'place', p: s, tile: t, cell: ci, chain: !!chained });
+    if (chained) p.stat.chain++;
+    if (G.rule && G.rule.gift && G.rule.gift[t.t]) score(G, s, G.rule.gift[t.t], 'gift', ci, ev);
+    if (G.x10) G.pend.push({ t: 'due', cell: ci }); else closeField(G, s, ci, ev);   /* alone: everything the tile gives comes first, then its field */
     /* boundary stones: every new link scores the season, the first and second to join all three a bonus */
     if (G.box.x4) { var now = linked(p), was = p.link || 0, links = Math.max(0, now - 1) - Math.max(0, was - 1); if (links > 0) { p.link = now; score(G, s, links * V.PHASE_BONUS[Math.min(4, G.phase)], 'stones', ci, ev); if (now === 3) { var k3 = G.stoneTaken = (G.stoneTaken || 0) + 1; score(G, s, V.COLOUR_BONUS[Math.max(2, G.n)][k3 - 1] || 0, 'stonebonus', ci, ev); } } }
     if (blank) return;
@@ -510,8 +516,8 @@
         score(G, s, sum, 'animals', ci, ev); break;
       case 'ship':
         p.pos = G.t9 ? Math.min(6, p.pos + 1) : p.pos + 1; p.arr = ++G.arrc; ev.push({ e: 'track', p: s, pos: p.pos });
-        if (G.x10) G.pend.push({ t: 'swap' }); if (cr(p, 5)) G.pend.push({ t: 'kind' });
-        G.pend.push({ t: 'ship' }); break;
+        if (G.x10) G.pend.push({ t: 'swap' }); if (cr(p, 5) && !G.x10) G.pend.push({ t: 'kind' });
+        G.pend.push({ t: 'ship' }); if (cr(p, 5) && G.x10) G.pend.push({ t: 'kind' }); break;   /* alone: the other stalls are emptied after the barge, so the Harbour Lord comes first */
       case 'bld': bldFx(G, s, t.k, ci, ev); break;
     }
   }
@@ -568,14 +574,14 @@
   };
   function finalScore(G) {
     G.over = true;
-    G.P.forEach(function (p, i) { var b = p.stew ? V.stewEnd(G, p) : V.endBreakdown(G, p); if (G.teams && i >= 2) { b.silver = 0; b.workers = 0; b.goods = 0; if (G.t9) b.lore = b.crest = 0; }   /* the shared pool counts once per team */
+    G.P.forEach(function (p, i) { var b = p.stew ? V.stewEnd(G, p) : V.endBreakdown(G, p); if (G.teams && i >= 2) { b.silver = 0; b.workers = 0; b.goods = 0; if (G.t9) { b.lore = 0; if (b.crest) b.crest = 0; } }   /* the shared pool counts once per team */
       p.end = b; p.vpPlay = p.vp; if (!G.x10) for (var k in b) p.vp += b[k]; });
     if (G.solo) {   /* solo: you win by filling all 37 spaces of your estate */
       G.rank = [0]; G.soloFilled = V.estateFilled(G.P[0]); G.winner = G.soloFilled >= V.mapOf(G.P[0]).CELLS.length ? 0 : -1; G.log.push({ k: 'over', winner: G.winner }); return; }
     if (G.teams) G.teamVP = V.TEAMS.map(function (tm) { return G.P[tm[0]].vp + G.P[tm[1]].vp; });
     var best = -1; G.rank = [];
     for (var i = 0; i < G.n; i++) G.rank.push(i);
-    G.rank.sort(function (a, b) { return (G.teams ? G.teamVP[b % 2] - G.teamVP[a % 2] : 0) || (G.t9 ? V.estateFilled(G.P[a]) - V.estateFilled(G.P[b]) : 0) || (G.P[b].vp - G.P[a].vp) || (G.P[a].stew ? -1 : G.P[b].stew ? 1 : 0) || (V.estateFilled(G.P[a]) - V.estateFilled(G.P[b])) || (G.P[a].pos - G.P[b].pos) || (G.P[a].arr - G.P[b].arr); });   /* tie: more empty spaces (corrected rule), then the one later in turn order */
+    G.rank.sort(function (a, b) { return (G.teams ? G.teamVP[b % 2] - G.teamVP[a % 2] : 0) || (G.t9 ? V.estateFilled(G.P[a]) - V.estateFilled(G.P[b]) : 0) || (G.P[b].vp - G.P[a].vp) || (G.P[a].stew ? -1 : G.P[b].stew ? 1 : 0) || (V.estateFilled(G.P[a]) - V.estateFilled(G.P[b])) || -V.ahead(G, a, b); });   /* tie: more empty spaces (corrected rule), then the one later in turn order */
     G.winner = G.rank[0];
     G.log.push({ k: 'over', winner: G.winner });
   }
