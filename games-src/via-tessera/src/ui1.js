@@ -49,6 +49,8 @@ function cardHTML(id, cls, extra) {
 function cardWhat(c) {
   if (c.act === 'spec') return 'Your ' + D.GOOD_NAME[c.spec] + ' cities make ' + D.GOOD_NAME[c.spec];
   if (c.acts) return dualWhat(c);
+  if (c.act === 'dipl' && lone() && G.lone.mode !== 'third') return 'Use one of Nemo’s open cards';
+  if (c.pm) return 'A region produces, 2 bonus goods, or taxes';
   if (c.act === 'merc') return 'Take ' + (c.coins || 3) + ' coins, then trade';
   return D.ACTS[c.act].what;
 }
@@ -65,7 +67,8 @@ var LPOS = {};  // city names (centre)
 function plaqueW(pv) { return 38 + pv.n.length * 9; }
 function hitArea(a, b) { var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h : 0; }
 function boxAt(x, y, w, h) { return [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; }
-function many() { return !!G && G.np > 2; }
+function seats() { return G ? G.pl.length : 2; }   // with Nemo one more than the players
+function many() { return seats() > 2; }
 // piles at a city, carts above ships. Two players: yours left, the rival's right. More: smaller pieces in columns, the fifth seat below
 function capSpot(pi, t) {
   if (!many()) return { x: pi ? 53 : -53, y: t === 'L' ? -19 : 23 };
@@ -76,14 +79,14 @@ var PLOT = [[-31, -17], [31, -17], [0, -31], [-37, 10], [37, 10], [0, -57]];   /
 function plot(pi) { return many() ? { x: PLOT[pi][0], y: PLOT[pi][1], s: 30 } : { x: pi ? 21 : -21, y: -28, s: 41 }; }
 // where stops and names go so that nothing covers anything else (greedy, a few passes; same result every time)
 function layoutBoard() {
-  var key = D.map + (many() ? G.np : 2); if (GEO.done === key) return;
+  var key = D.map + (many() ? seats() : 2); if (GEO.done === key) return;
   GEO = {}; PPOS = {}; LPOS = {};
   var solid = [];
   D.CITIES.forEach(function (c) {
-    if (isCap(c)) { solid.push(boxAt(c.x, c.y, 60, 60)); if (!many()) [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); else { solid.push(boxAt(c.x, c.y, G.np > 3 ? 200 : 180, 76)); if (G.np > 4) solid.push(boxAt(c.x, c.y + 50, 78, 36)); } return; }
+    if (isCap(c)) { solid.push(boxAt(c.x, c.y, 60, 60)); if (!many()) [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); else { solid.push(boxAt(c.x, c.y, seats() > 3 ? 200 : 180, 76)); if (seats() > 4) solid.push(boxAt(c.x, c.y + 50, 78, 36)); } return; }
     if (c.sq) { solid.push(boxAt(c.x, c.y, 110, 76)); return; }
     if (c.fort) { solid.push(boxAt(c.x, c.y - 2, 44, 50)); return; }
-    solid.push(boxAt(c.x, c.y, 44, 44), many() ? boxAt(c.x, c.y - 12, G.np > 3 ? 112 : 96, 68) : boxAt(c.x, c.y - 28, 80, 36));   // plate, house plots
+    solid.push(boxAt(c.x, c.y, 44, 44), many() ? boxAt(c.x, c.y - 12, seats() > 3 ? 112 : 96, 68) : boxAt(c.x, c.y - 28, 80, 36));   // plate, house plots
   });
   if (D.M.legend) { var lg0 = D.M.legend, lr = Math.ceil(D.PROVS.length / lg0[2]); solid.push([lg0[0] - 62, lg0[1] - 20, lg0[0] + (lg0[2] - 1) * lg0[3] + 62, lg0[1] + (lr - 1) * lg0[4] + 20]); }   // the signs stand in a corner of the board
   var stops = {}, box = !!D.M.np, SP = box ? 44 : 40, SW = box ? 150 : 40;   // the maps of the boxes are denser: stops may slide further to keep apart
@@ -440,11 +443,11 @@ function renderRace() {
   var h = '', cur = G.phase === 'play' ? VT.sideToAct(G) : -1;
   G.pl.forEach(function (p, i) {
     var turn = cur === i;
-    h += '<button type="button" class="strip pl' + i + (turn ? ' turn' : '') + '" data-pl="' + i + '" aria-label="' + esc(p.name) + ': ' + VT.score(G, i).total + ' points. Open details">' + pIcon('house', i) + '<span class="nm">' + esc(p.name) + (teamed() ? '<small> team ' + teamTotal(i) + '</small>' : '') + '</span><b class="sc" data-engine-score="' + i + '">' + VT.score(G, i).total + '</b>' +
+    h += '<button type="button" class="strip pl' + i + (turn ? ' turn' : '') + '" data-pl="' + i + '" aria-label="' + esc(p.name) + ': ' + VT.score(G, i).total + ' points. Open details">' + pIcon('house', i) + '<span class="nm">' + esc(p.name) + (teamed() && !lone() ? '<small> team ' + teamTotal(i) + '</small>' : '') + '</span><b class="sc" data-engine-score="' + i + '">' + VT.score(G, i).total + '</b>' +
       '<span class="cnt"><span title="Coins">' + COIN + p.coins + '</span>' + (G.mk ? '<span title="Fish">' + icon('fish') + p.fish + '</span>' : '') + '<span title="Houses built">' + icon('house') + p.houses.length + '</span><span title="Carts and ships on the map">' + icon('cart') + VT.onBoard(p) + '</span><span title="Cards in hand">' + icon('cards') + p.hand.length + '</span></span>' +
       (UI.recaps && UI.recaps[i] ? '<span class="rc">' + esc(UI.recaps[i]) + '</span>' : '') + '</button>';
   });
-  $('#race').innerHTML = h; $('#race').style.setProperty('--np', G.np); document.body.classList.toggle('many', G.np > 2); document.body.classList.toggle('five', G.np > 4); renderPts();
+  $('#race').innerHTML = h; $('#race').style.setProperty('--np', seats()); document.body.classList.toggle('many', many()); document.body.classList.toggle('five', seats() > 4); renderPts();
   var mleft = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   $('#mktn').textContent = mleft; $('#mktb').setAttribute('aria-label', 'Market: ' + mleft + ' cards left, the game ends at 0'); $('#mktb').classList.toggle('low', mleft <= 3);
 }
