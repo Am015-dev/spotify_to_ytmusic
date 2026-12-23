@@ -10,3 +10,4 @@ Sources read by the checker: the publisher's rule sheet of the solo cards (whole
 - **Page, by taps at 402x724 and 2048x1085:** 28 checks (switches one tap from the title, four mixes, reload, running game, two people).
 - **Off on purpose:** the paper rival is another way to play (alone), offered in the set-up. The button box (looks only) is not built.
 - Tests: `stitchwise/extras-check-test.js`, `stitchwise/extras-page-test.js`. Picture: `stitchwise-extras-check.jpg`.
+- **Quick gate:** 53 of 56; the other three only miss their reference pictures (not in this container).

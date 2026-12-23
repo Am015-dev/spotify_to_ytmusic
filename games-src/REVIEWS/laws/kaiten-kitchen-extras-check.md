@@ -10,3 +10,4 @@ Sources read by the checker: the publisher's rule book of the later stand-alone 
 - **Page, by taps at 402x724 and 2048x1085:** 26 checks (first visit, off, reload, running game keeps its extras both ways, 108 / 112 cards, no word of the bowls while off).
 - **Small, not repaired:** at 2048x1085 the one-line note of the bowl lies over two dish names for a moment.
 - Tests: `kaiten/game/extras-check-test.js`, `kaiten/game/extras-page-test.js`. Picture: `kaiten-kitchen-extras-check.jpg`.
+- **Quick gate:** 13 of 16; the other three only miss their reference pictures (not in this container).

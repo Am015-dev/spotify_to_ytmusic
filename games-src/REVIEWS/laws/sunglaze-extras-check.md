@@ -12,3 +12,4 @@ Sources read by the checker: the published sheets of the odd kilns with the doub
 - **Off, with a good reason:** gold, mixed and big kiln (one special kiln set at a time, the set-up says so); glass boards (a board side, chosen under Wall and part of "Surprise me").
 - **Small, not repaired:** on the phone the switches lie one scroll below the top of the set-up.
 - Tests: `azul/game/sim/extras-check.test.js`, `azul/game/extras-page-test.js`. Picture: `sunglaze-extras-check.jpg`.
+- **Quick gate:** 14 of 19; three miss their reference pictures, two failed in the same way before this check: `menu` (one line in a foreign font), `sg-board` (a line of 9 words, "nothing fits" line).
