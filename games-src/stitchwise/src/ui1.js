@@ -215,7 +215,7 @@ function renderDock() {
   } else {
     var nCan = off.filter(function (pid) { var q = PATCHES[pid]; return G.btn[s] >= q.cost && swPlacements(G.board[s], q).length > 0; }).length;
     var fitOff = off.filter(function (pid) { return swPlacements(G.board[s], PATCHES[pid]).length > 0; }), needN = fitOff.length ? Math.min.apply(null, fitOff.map(function (pid) { return PATCHES[pid].cost - G.btn[s]; })) : 0; /* the real reason: short of buttons, or nothing fits the quilt */
-    var noBuy = fitOff.length ? 'Need ' + needN + ' more button' + (needN === 1 ? '' : 's') + ': tap Advance' : 'Nothing fits: tap Advance';
+    var noBuy = fitOff.length ? 'Need ' + needN + ' more button' + (needN === 1 ? '' : 's') + ': tap Advance' : 'Nothing fits: tap Advance'; if (autoAdv()) noBuy += ', or wait';
     pr.textContent = !nCan ? noBuy : !G.owned[s].length ? 'Tap a glowing patch to buy it' : UI.news ? UI.news : UI.again ? UI.again : 'Tap a glowing patch, or tap Advance';
     var st = swAdvSteps(G, s), o = nameOf(1 - s);
     if (UI.hints && !UI.coach) ac.appendChild(h('button.btn.alt.sm.wide', { type: 'button', 'data-a': 'whatdo' }, 'What should I do?'));

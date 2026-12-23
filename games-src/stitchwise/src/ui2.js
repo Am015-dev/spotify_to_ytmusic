@@ -111,10 +111,17 @@ function turnCheck() { // banner + plain line when the turn changes (or stays: t
   if (UI.coach) { if (!hum && !hot) coachSay('who_next'); if (UI.again) coachSay('again'); else if (!hum && again && !hot) coachSay('again_opp'); }
   UI.lastWho = w; renderDock();
 }
+// nothing to buy, to sew or to use: the only move is Advance. It is made by itself after a moment to read (a tap is faster)
+function onlyAdv(g) { var m = swMoves(g, true); return m.length === 1 && m[0].t === 'adv'; }
+function autoAdv() { return UI.mode !== 'hot' && !UI.tutorial && !UI.coach && !T2 && AIDELAY >= 100 && onlyAdv(G); }   // AIDELAY < 100 = automated tests
+function waitAdv() {
+  if (!autoAdv()) return; var t = G.turns;
+  UI.tm.adv = later(3200, function go() { if (!G || G.turns !== t || !isHuman(swWho(G)) || !autoAdv()) return; if (UI.busy || UI.goal || GX.open || window.GXR && GXR.isOpen()) { UI.tm.adv = later(1500, go); return; } doAdvance(); });
+}
 function schedule() {
-  clearTimeout(UI.tm.ai); if (!G) return; if (G.over) { return later(amt(500), finish); }
+  clearTimeout(UI.tm.ai); clearTimeout(UI.tm.adv); if (!G) return; if (G.over) { return later(amt(500), finish); }
   turnCheck();
-  var s = swWho(G); if (UI.tutorial && !UI.tutAi) return; if (isHuman(s)) { if (typeof hlpPhaseUpdate === 'function') hlpPhaseUpdate(); return; }
+  var s = swWho(G); if (UI.tutorial && !UI.tutAi) return; if (isHuman(s)) { if (typeof hlpPhaseUpdate === 'function') hlpPhaseUpdate(); waitAdv(); return; }
   if (UI.goal || window.GXR && GXR.isOpen()) return; UI.tm.ai = later(Math.max(80, Math.min(AIDELAY, sp(150))), aiStep); /* R1: about 2 s per rival move, tap to skip */
 }
 function aiStep() { // the rival's turn, one visible step at a time (caption, flash, then the move on their quilt)

@@ -224,7 +224,7 @@
   "over": "!!G&&!!G.over",
   "sim": {
    "init": "return {G:swNew({seed:seed,first:seed%2})}",
-   "mine": "swWho(S.G)===0",
+   "mine": "swWho(S.G)===0&&!onlyAdv(S.G)",
    "legal": "var o=[];swMoves(S.G).forEach(function(m){if(m.t!=='buy'){o.push(m);return}swPlacements(S.G.board[0],PATCHES[m.pid]).forEach(function(p){o.push({t:'buy',k:m.k,pid:m.pid,o:p[0],x:p[1],y:p[2]})})});return o",
    "rival": "aiMove(S.G,level)",
    "hint": "aiMove(S.G,'hard')",
