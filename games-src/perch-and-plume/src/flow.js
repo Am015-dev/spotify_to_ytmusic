@@ -16,6 +16,8 @@ function boxOf(q) {
   var me = q.seat === UI.view, el = null, tab = null;
   if (q.k === 'die') { el = $('.die[data-p="' + q.i + '"]'); tab = 'fdr'; } else if (q.k === 'fdr') { el = $('#fdr .tray5'); tab = 'fdr'; }
   else if (q.k === 'tray') { el = $('#shop .bird[data-i="' + q.i + '"]'); tab = 'shop'; } else if (q.k === 'deck') { el = $('#shop .deck'); tab = 'shop'; }
+  else if (q.k === 'gar') { el = $('#humbig .gdn>[data-g="' + q.g + '"]'); if (!seen(el)) el = $('#garden .gdn>[data-g="' + q.g + '"]'); tab = 'garden'; }
+  else if (q.k === 'mini') { el = me ? $('#mat .mini[data-h="' + q.h + '"]') : UI.rv === q.seat ? $('#rvl .rr[data-h="' + q.h + '"] .ri') : $('#rvl .rp[data-s="' + q.seat + '"]'); tab = me ? null : 'rvl'; }
   else if (q.k === 'space') { el = $('#mapbig .ms[data-i="' + q.i + '"]'); if (!seen(el)) el = $('#goals .ms[data-i="' + q.i + '"]'); tab = 'goals'; }
   else if (q.k === 'ebox') el = seen($('#ebox')) ? $('#ebox') : $('#mat .mhd[data-h="1"]');
   else if (q.k === 'place') { el = $('#goals .gr[data-r="' + q.r + '"] .gp'); tab = 'goals'; } else if (q.k === 'pad') { el = $('#pad td[data-s="' + q.seat + '"]'); tab = 'pad'; }
@@ -135,6 +137,10 @@ function step(e, A) {
       sfx('dice'); show(Z); say(UI.actor == null ? UI.view : UI.actor, e.why ? 'All 5 dice are thrown again.' : 'The feeder is empty: all 5 dice are thrown again.');
       $$('#fdr .die').forEach(function (d, k) { d.style.animationDelay = k * 50 + 'ms'; d.classList.add('rolling'); }); return rest(900).then(function () { $$('#fdr .rolling').forEach(function (d) { d.classList.remove('rolling'); }); return rest(600); });
     }
+    case 'humIn': case 'humOut': { var g0 = { k: 'gar', g: e.g }, m0 = { k: 'mini', seat: e.seat, h: e.h }, inn = e.k === 'humIn', hw = isPhone() ? 40 : 84; sfx('chirp'); say(e.seat, n + (me ? (inn ? ' attract ' : ' return ') : inn ? ' attracts ' : ' returns ') + B[e.id].n + (inn ? ': it ' + GIFT[B[e.id].ben] : '') + '.');
+      return flyAll([{ from: inn ? g0 : m0, to: inn ? m0 : g0, html: miniHTML(e.id, ''), w: hw, h: hw * 1.25 }], 620).then(function () { show(Z); return rest(me ? 350 : 800); }); }
+    case 'step': show(Z); sfx('goal'); say(e.seat, (me ? 'Your ' : n + "'s ") + e.g + ' token goes up to ' + PP.TRKPTS[e.n] + '.'); if (me) bump('.trk .tl[data-k="' + e.g + '"] .tok'); return rest(me ? 500 : 700);
+    case 'moved': show(Z); say(e.seat, B[e.id].n + ' moves to the ' + HABN[e.h] + '.'); UI.cube = { seat: e.seat, h: e.h, c: e.c }; render(); return rest(700);
     case 'mark': if (e.i < 0) { show(Z); say(e.seat, n + (me ? ' keep' : ' keeps') + ' the token for new dice or new birds.'); return rest(900); }
       sfx('play'); return flyAll([{ from: { k: 'heap', seat: e.seat }, to: { k: 'space', i: e.i }, html: tokenSVG(e.seat), w: isPhone() ? 28 : 44 }], 560).then(function () { show(Z); say(e.seat, n + (me ? ' put' : ' puts') + ' a token on the map.'); bump('.pmap .ms[data-i="' + e.i + '"]'); return rest(me ? 450 : 900); });
     case 'left': say(e.seat, B[e.id].n + ' moves away.'); return flyAll(e.to >= 0 ? [{ from: { k: 'cell', seat: e.seat, h: e.h, c: e.c }, to: { k: 'cell', seat: e.to, h: e.th, c: Math.max(0, Z.pl[e.to].board[e.th].length - 1) }, html: birdHTML(e.id, ''), card: 1, w: 120, h: 150 }] : [], 760).then(function () { show(Z); return rest(700); });

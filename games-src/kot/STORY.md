@@ -12,11 +12,8 @@ A night in Crown City: a portal cracks open over the skyline and giant monsters 
 | **Shroomhulk** | Chapter 1 opponent: slow, sleepy spore brute |
 | Boltbox, Baron Magmaw, Glacyx, Bramblebat, Cortexa | later chapters and bosses (see `campaign.json`) |
 
-## Arc in 4 regions (20 stops, `campaign.json`)
-1. **Old Downtown**: you climb out, learn to roll, hold Downtown and shop. (stops 1-5, boss Baron Magmaw)
-2. **The Harbor**: evolutions, a storm, a second city space on the water, tremors. (6-10, boss Glacyx)
-3. **Spire Hill**: stolen rolls, curses and the one who opened the portal. (11-16, boss Cortexa)
-4. **Beyond the Portal**: thin air, tax and the engine behind it all. (17-20, boss Clampede)
+## The journey
+"This Way to the Crown": people, twists, stops and win rates are on one page in `JOURNEY.md`, every word of the scenes in `journey-story.json`.
 
 ## The tutorial is the prologue (W386; now a coached free-play game, see TUTORIAL-COVERAGE.md)
 Four short chapters, one real game against Squidrik and Shroomhulk, ending at 20 stars and the result screen. Dot gives the story reason, the

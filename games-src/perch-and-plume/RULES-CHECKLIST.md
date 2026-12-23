@@ -363,3 +363,30 @@ Source tags: **RB** official rulebook text (checked 8 Nov 2026), **APP** appendi
 - B144 Solo on the pair map: the rival puts a token down after a bird and after cards, at most 15, and gets no bonus.
 - B145 With nectar: stored on a bird it is not thrown away at the end of a round.
 - B146 An egg on a whole group of neighbours with the same nest; an egg on both sides; one for each bird to the left.
+- B151 Set-up: 5 hummingbirds lie open in the garden, one waits in the grassland of every player without its gift, five tokens stand at the start.
+- B152 After the row and its birds I must attract a hummingbird to the empty place at the end of that row, or return the one that is there.
+- B153 The gifts: a card, a nectar, an egg, a step on any track, or what the row gives: a die, an egg or a card.
+- B154 Attract from the garden or blind from the pile; the garden is filled at the end of the turn and new at the end of a round.
+- B155 A returned hummingbird lies on top of another one; I step up the track of the one I returned or of the one it covers.
+- B156 A step with a hummingbird gives one more action, in any row; the bird I returned in this turn cannot come back.
+- B157 A track that is full passes the step on to another token of my choice.
+- B158 Final score: every token counts where it stands, from -3 at the start over 0, 1, 2, 3, 4, 6, 8 to 10.
+- B159 A hummingbird on my mat is a bird: it counts for rows, all birds, birds worth 3 or less, beaks, birds without an egg and names; it has no nest.
+- B160 Three hummingbirds make one more full column; an empty place counts as an empty space for a power, not for the next bird.
+- B161 Nectar stands for any food here too; without box x2 it is not lost at the end of a round and spent nectar brings no points.
+- B162 With box x2 its own nectar rules stay: what is left is thrown away when a round ends.
+- B163 The shorter game: one turn less in every round.
+- B164 Without the hummingbirds the birds, bonus cards and goals that need them stay in the box; the big table always plays like that.
+- B165 On the pair map a hummingbird brings no token.
+- B166 Powers attract or return in any row they name: another row, any row, the forest, this row, two groups only.
+- B167 Every player may take a hummingbird; I say who starts.
+- B168 A token down 1 for 2 tucked cards.
+- B169 Another bird in the same column: only where the next free space of a row lies in that column.
+- B170 A bird that is last in its row moves on with the cube: the powers and the hummingbird of the new row follow.
+- B171 Three eggs wait on the first empty space of each row: each pays 1 egg of the bird played there and counts for nothing else.
+- B172 When a rival has thrown new dice: a grub there gives me a grub, a rodent is stored, an egg is laid.
+- B173 After a rival has played a bird without a brown power I draw a card, at the end of that turn; not after one with a brown power.
+- B174 Goals and bonus cards of the tracks: steps of one token, points of all, tokens at 4 or more, steps with a bird, tokens close together.
+- B175 Goals: all the room for eggs on my birds, and how many different points stand on them (a hummingbird is a 0).
+- B176 Solo: after each of its cards the rival moves a bird in the garden and its token goes up, or it rains; it may look for hummingbird friends.
+- B177 All boxes together: 547 birds, no card twice, a game to its end.

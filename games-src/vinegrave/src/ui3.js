@@ -3,7 +3,7 @@ const RIVALS = ['Tamsin Reed', 'Dr Okoro Bell', 'Mira Holt'], LIKES = { 'Tamsin 
 function startGame(mode, o) {
   o = o || {}; clearTimeout(wait.t); wait.fn = null; const np = o.np || 2, seats = [];
   for (let i = 0; i < np; i++) seats.push(mode === 'hot' ? { name: 'Player ' + (i + 1) } : i === 0 ? { name: 'You' } : { name: (o.names && o.names[i - 1]) || RIVALS[(i - 1) % 3], ai: o.lvl || 'normal' }); seats.forEach(s => { if (s.ai) s.style = LIKES[s.name] || 'mixed'; }); if (o.seats) seats.splice(0, 9, ...o.seats);
-  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce });
+  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce });
   UI.mode = mode; UI.humans = seats.map((s, i) => s.ai ? -1 : i).filter(i => i >= 0); UI.view = UI.humans[0] || 0; UI.camp = o.camp || null; UI.resDone = false;
   if (o.setup) o.setup(G); enterGame(); return G;
 }
@@ -27,7 +27,7 @@ function showTitle() {
 }
 UIACT.tset = () => { UI.tset = !UI.tset; showTitle(); };
 UIACT.opt = t => { const k = t.dataset.k, v = t.dataset.v; UI.opts[k] = k === 'lvl' ? v : +v; if (k === 'hot') UI.opts.hot = !!+v; if (k === 'opp') UI.opts.hot = false; UI.prefs.side = UI.opts.side; savePrefs(); showTitle(); };
-UIACT.quick = () => { if (BOXES().lead && !UI.led) { const n = UI.opts.hot ? Math.max(2, UI.opts.opp + 1) : 1; return pickLeaders(Array.from({ length: n }, (x, i) => 'Player ' + (i + 1)), L => { UI.led = L; $('#start').hidden = true; UIACT.quick(); }); }
+UIACT.quick = () => { if ((BOXES().lead || BOXES().lead5) && !UI.led) { const n = UI.opts.hot ? Math.max(2, UI.opts.opp + 1) : 1; return pickLeaders(Array.from({ length: n }, (x, i) => 'Player ' + (i + 1)), L => { UI.led = L; $('#start').hidden = true; UIACT.quick(); }); }
   const more = Object.assign(boxOpts(), UI.led ? { leaders: UI.led } : {}); UI.led = null; const o = UI.opts, side = o.side || 1; if (o.hot) return startGame('hot', Object.assign({ side, first: 'draw', np: Math.max(2, o.opp + 1) }, more)); if (o.opp === 0) return startGame('solo', Object.assign({ side, np: 1, solo: true, rivalLevel: o.solo, rivalName: 'Vane\'s crew' }, more)); startGame('vs', Object.assign({ side, first: 'draw', np: o.opp + 1, lvl: o.lvl }, more)); };
 UIACT.start = UIACT.quick; UIACT.again = () => { closeRes(); UIACT.quick(); }; UIACT.story = () => storyOpen(); UIACT.first = () => { if (!hasSave(FIRSTKEY) || !loadSave(FIRSTKEY)) startFirst(); };
 UIACT.loadsave = () => { if (!loadSave()) { try { localStorage.removeItem(SAVEKEY); } catch (e) { } showTitle(); } };
@@ -79,11 +79,13 @@ function refInit() {
   ];
   const X = V.X4, into = (id, L, f) => { S.find(s => s.id === id).items.push(...L.map(f).map(it => Object.assign(it, { tags: it.tags.concat('Leaders box') }))); };
   into('items', X.ITEMS, cardItem); into('arts', X.ARTS.concat('twin-idols2'), cardItem); into('help', X.HELPERS.concat('h-digger2'), helpItem); into('guards', X.GUARDS, guardItem); into('ruins', X.S1.concat(X.S2), siteItem); into('idols', X.IDOLS, idolItem);
-  S.push({ id: 'lead', title: 'Leaders and their cards', items: [].concat(...V.LEADS.map(k => { const D = V.LEAD[k]; return [{ id: 'l-' + k, name: D.name, text: D.say + ' Own gift: ' + D.blue.map(V.opText).join('; or: ') + '.', tags: ['Leader', 'Leaders box'], meta: D.ex + (D.ex > 1 ? ' explorers' : ' explorer'), pic: { help: k } }].concat(D.deck.map(cardItem).map(it => Object.assign(it, { tags: it.tags.concat(D.name, 'Leaders box') }))); })) });
+  { const Y = V.X5, L = S.map(s => s.items.length); into('items', Y.ITEMS, cardItem); into('arts', Y.ARTS, cardItem); into('help', Y.HELPERS.concat('h-rusty'), helpItem); into('guards', Y.GUARDS, guardItem); into('ruins', Y.S1.concat(Y.S2), siteItem); into('idols', Y.IDOLS, idolItem); S.forEach((s, i) => s.items.slice(L[i]).forEach(it => { it.tags = it.tags.map(t => t === 'Leaders box' ? 'Second box' : t); }));
+    S.push({ id: 'enc', title: 'Encounters', items: Object.keys(V.ENC).filter(k => V.ENC[k].deck < 6).map(k => { const E = V.ENC[k]; return { id: k, name: E.name, text: 'Now: ' + V.opText(E.l) + '. Or later' + (E.free ? ', free' : '') + ': ' + V.opText(E.r) + '.', tags: ['Encounter', 'Second box'], meta: 'deck ' + E.deck, pic: { enc: k } }; }) }); }
+  S.push({ id: 'lead', title: 'Leaders and their cards', items: [].concat(...V.LEADS.concat(V.LEADS5).map(k => { const D = V.LEAD[k]; return [{ id: 'l-' + k, name: D.name, text: D.say + (D.blue.length ? ' Own gift: ' + D.blue.map(V.opText).join('; or: ') + '.' : ''), tags: ['Leader', D.x5 ? 'Second box' : 'Leaders box'], meta: D.ex + (D.ex > 1 ? ' explorers' : ' explorer'), pic: { help: k } }].concat(D.deck.filter(c => V.CARDS[c].lead).map(cardItem).map(it => Object.assign(it, { tags: it.tags.concat(D.name, D.x5 ? 'Second box' : 'Leaders box') }))); })) });
   GX.reference(S, { id: 'refd', title: 'All cards', label: 'Cards', button: false,
     picture: (it, big) => { const w = big ? 170 : 64, P = it.pic;
       if (P.card) return big ? `<div class="refc">${cardHTML(P.card, { big: 1 })}</div>` : `<div style="width:${w}px">${PIC.obj(P.card)}</div>`;
-      return `<div style="width:${w}px">${P.help ? PIC.help(P.help) : P.guard ? PIC.guard(P.guard) : P.site ? PIC.site(P.site) : PIC.idol(P.idol)}</div>`; },
+      return `<div style="width:${w}px">${P.enc ? PIC.enc(P.enc) : P.help ? PIC.help(P.help) : P.guard ? PIC.guard(P.guard) : P.site ? PIC.site(P.site) : PIC.idol(P.idol)}</div>`; },
     inGame: it => !!G && it.pic && it.pic.card && (G.row.indexOf(it.pic.card) >= 0 || G.p.some(p => p.hand.concat(p.deck, p.play).indexOf(it.pic.card) >= 0)) });
 }
 UIACT.cards = () => { try { GX.show('refd'); } catch (e) { } };
