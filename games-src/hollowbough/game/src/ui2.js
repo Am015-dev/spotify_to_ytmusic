@@ -497,7 +497,7 @@ function renderActs(mm, qm, qShown) {
 }
 function renderPrompt() {
   const pr = $('#prompt'); if (!pr || !G) return;
-  pr.textContent = promptText();
+  pr.textContent = promptText(); const nw = boxNew(); if (nw) pr.appendChild(h('small.bxnew', nw.t + ' ', h('button', { type: 'button', 'data-gxr-open': nw.page }, 'Rules')));
   pr.classList.toggle('flintpit', !!(G.phase !== 'over' && !G.players[HB.actor(G)].ai && (!NET.on || HB.actor(G) === viewSeat())));
 }
 function renderBar() { }

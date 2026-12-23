@@ -3,10 +3,10 @@
 EXPS.push({k:'x19',n:'Desert war',d:'Tall Shuttle, Grappler, Hatchet and Dropship: backing up, command actions, conditions and swinging wings.'});
 titleSlot('talon');
 Object.assign(SHIPS,{
-  tallsh:{n:'Tall Shuttle',model:'tallsh',ex:'x19',fac:1,base:'L',atk:4,agi:1,hull:6,sh:6,acts:['F','TL','CO'],title:1,dial:dialFrom([[0,0,3,0,0,0],[3,1,2,1,3,0],[1,2,2,2,1,0],[3,1,1,1,3,0]])},
-  grappler:{n:'Grappler tug',model:'grappler',ex:'x19',fac:2,atk:2,agi:2,hull:5,sh:0,acts:['F','BR'],dial:dialFrom([[0,0,0,0,0,0],[1,0,1,0,1,0,0,0,0,0,3,3,3],[1,2,2,2,1,0,3,3],[0,1,2,1,0,0]])},
-  hatchet:{n:'Hatchet striker',model:'hatchet',ex:'x19',fac:1,atk:3,agi:2,hull:4,sh:0,acts:['F','BR','E'],title:1,dial:dialFrom([[0,0,0,0,0,0],[1,2,2,2,1,0],[1,1,2,1,1,3,3,3],[0,1,2,1,0,0]])},
-  dropship:{n:'Dropship',model:'dropship',ex:'x19',fac:0,base:'L',atk:3,agi:1,hull:4,sh:4,acts:['F','TL'],title:1,dial:dialFrom([[0,0,3,0,0,0],[0,2,2,2,0,0],[1,2,2,2,1,0],[0,1,1,1,0,0],[0,0,1,0,0,0]])}});
+  tallsh:{n:'Tall Shuttle',model:'tallsh',ex:'x19',nw:'large, hits hard, commands friends',fac:1,base:'L',atk:4,agi:1,hull:6,sh:6,acts:['F','TL','CO'],title:1,dial:dialFrom([[0,0,3,0,0,0],[3,1,2,1,3,0],[1,2,2,2,1,0],[3,1,1,1,3,0]])},
+  grappler:{n:'Grappler tug',model:'grappler',ex:'x19',nw:'a tug that can fly backwards',fac:2,atk:2,agi:2,hull:5,sh:0,acts:['F','BR'],dial:dialFrom([[0,0,0,0,0,0],[1,0,1,0,1,0,0,0,0,0,3,3,3],[1,2,2,2,1,0,3,3],[0,1,2,1,0,0]])},
+  hatchet:{n:'Hatchet striker',model:'hatchet',ex:'x19',nw:'cheap, with three attack dice',fac:1,atk:3,agi:2,hull:4,sh:0,acts:['F','BR','E'],title:1,dial:dialFrom([[0,0,0,0,0,0],[1,2,2,2,1,0],[1,1,2,1,1,3,3,3],[0,1,2,1,0,0]])},
+  dropship:{n:'Dropship',model:'dropship',ex:'x19',nw:'large, its wings swing',fac:0,base:'L',atk:3,agi:1,hull:4,sh:4,acts:['F','TL'],title:1,dial:dialFrom([[0,0,3,0,0,0],[0,2,2,2,0,0],[1,2,2,2,1,0],[0,1,1,1,0,0],[0,0,1,0,0,0]])}});
 addBox('x19',{
   sannat:{n:'Sanna Quick',ship:'talon',fac:0,ps:5,pts:15,u:['T'],uniq:1,uid:'sanna',ab:'sanna',t:'Just before you reveal your maneuver, you may take a free boost or barrel roll.'},
   serra:{n:'Serra Lunn',ship:'talon',fac:0,ps:7,pts:17,u:['T'],uniq:1,ab:'serra',t:'At the start of combat, you may spend a focus token: another friendly ship at range 1 may take 1 free action.'},
@@ -75,7 +75,8 @@ on('endCombat',s=>{const c=hasCond(s,'pinned'),b=c&&ship(c.by);if(b&&!b.fired&&!
 on('deployed',(s,k)=>{if(!upT(s,'u_score'))return k();const go=o=>{giveCond(o,'debt',s.id);k()},l=enemiesOf(s).filter(o=>!o.token);if(isHuman(s.side))return askShip(s.side,'score','Old Score','Which enemy owes you?',l.map(o=>o.id),null,go);go(l.sort((a,b)=>b.cost-a.cost)[0])});
 const owes=(s,d)=>upT(s,'u_score')&&(c=>c&&c.by===s.id)(hasCond(d,'debt'))||(c=>c&&c.by===d.id)(hasCond(s,'debt'));
 // ---- the command action, and what crews do with their action ----
-const cmdTargets=(s,w)=>nearF(s,2).filter(o=>freeActs(o,a=>a.a!=='CO').length&&(!w||shotsNow(o).length&&!o.focus&&!o.acted));
+// asked while another ship's command is being weighed it says nobody: two shuttles would ask each other for ever
+let cmdBusy=false;const cmdTargets=(s,w)=>{if(cmdBusy)return [];cmdBusy=true;try{return nearF(s,2).filter(o=>freeActs(o,a=>a.a!=='CO').length&&(!w||shotsNow(o).length&&!o.focus&&!o.acted))}finally{cmdBusy=false}};
 on('acts',(s,o)=>{const me=!isHuman(s.side),done=a=>(s.doneR||[]).includes(a),idle=me&&!shotsNow(s).length;
   if(onBar(s,'CO')&&!done('CO')&&!crit(s,'noact')){const t=cmdTargets(s);if(t.length)o.push({a:'CO',l:'Command',d:'Another friendly ship at range 1-2 takes 1 free action.',targets:t.map(x=>x.id),ai:idle&&cmdTargets(s,1).length?cmdTargets(s,1)[0].id:null})}
   if(up(s,'u_kestan')){const t=enemiesOf(s).filter(e=>!e.token&&within(e,s,3));if(t.length)o.push({a:'KO',l:'Dark Omen',d:UPGRADES.u_kestan.t,targets:t.map(x=>x.id),ai:idle&&!hasCond(t[0],'omen')?t[0].id:null})}
@@ -141,7 +142,7 @@ on('amods',(o,A,s,d)=>{const f=cnt(A.dice,'focus');if(upT(s,'u_expert')&&!s.stre
 AMOD.expert=(A,s,d,k)=>{A.used.pop();A.dice=A.dice.map(f=>f==='focus'?'hit':f);lg(s.side,`${sname(s)} knows the craft: ${diceText(A.dice)}.`);k()};AMOD.debt=(A,s,d,k)=>{A.dice[A.dice.indexOf('focus')]='crit';lg(s.side,`${sname(s)} settles a debt: ${diceText(A.dice)}.`);k()};AMOD.hardl=(A,s,d,k)=>{A.dice[A.dice.indexOf('hit')]='crit';lg(s.side,`${sname(s)} modifies the attack: ${diceText(A.dice)}.`);k()};
 on('flown',(s,m,green,k)=>{if(!s.bumped||!up(s,'u_plonk')||!canAct(s))return k();const p=G.touch.filter(p=>p[0]===s.id).pop(),e=p&&ship(p[1]);if(!e||e.side===s.side)return k();may(s,'plonkc',UPGRADES.u_plonk.n,'Suffer 1 damage to take 1 free action?','Take the hit','No',remaining(s)>4&&shotsNow(s).length>0,()=>{mark('plonkc');dealDamage(s,1,0,null,()=>offerFree(s,()=>true,'plonkc',`${s.name}: free action`,'Take 1 free action.',()=>k()))},k)});
 on('lateCombat',(s,k)=>{if(!up(s,'t_flag')||once(s,'flag'))return k();setOnce(s,'flag');const l=enemiesOf(s).filter(o=>!o.stress&&!o.token&&within(o,s,2));if(!l.length)return k();const hit=o=>{mark('flag');lg(o.side,`${sname(o)} feels the shadow of ${sname(s)}: 1 stress.`);addStress(o);flushStress(k)},own=o=>{if(l.length<2)return hit(o);if(isHuman(o.side))return askShip(o.side,'flag2',UPGRADES.t_flag.n,`${o.name} is chosen. Which of your ships takes the stress token?`,l.map(x=>x.id),null,hit);hit(l.slice().sort((a,b)=>a.cost-b.cost)[0])};if(isHuman(s.side))return askShip(s.side,'flag',UPGRADES.t_flag.n,'Which unstressed enemy at range 1-2?',l.map(o=>o.id),null,own);own(l.sort((a,b)=>b.cost-a.cost)[0])});
-READYX.x19=[rdy('azureesc+t_wingup+u_early+u_jessa+u_brenn sannat+t_mural+u_monk+u_crane serra+u_expert+m_seized bollt brock'),rdy('escort+t_flag+u_harsk baroness+t_flaps highcard+t_flaps impcad+t_flaps'),rdy('zevik+m_tug+u_quake digger+m_tug plonk+m_tug junker+m_tug+u_emp+u_mines junker')];
+READYX.x19=[rdy('azureesc+t_wingup+u_early+u_jessa+u_brenn sannat+t_mural+u_monk+u_crane serra+u_expert+m_seized bollt brock'),rdy('escort+t_flag+u_harsk baroness+t_flaps highcard+t_flaps+u_adren impcad+t_flaps'),rdy('zevik+m_tug+u_quake digger+m_tug+u_adren plonk+m_tug junker+m_tug+u_emp+u_mines junker')];
 BOXPAGES.push((mv,pic,H)=>[{id:'x19',title:'Expansion: Desert war',size:[112,56],blocks:[
   ['row',pic('dropship'),'Dropship','Free Compact. Large. Its swinging wings turn it on the spot or make it harder to hit.'],['row',pic('hatchet'),'Hatchet','Iron Armada. Cheap, with three attack dice.'],
   ['row',pic('tallsh'),'Tall Shuttle','Iron Armada. Large, four attack dice, and it commands others.'],['row',pic('grappler'),'Grappler','Outlaws. A tug that can back up.'],

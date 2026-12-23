@@ -36,7 +36,7 @@ DESIGN.prowler=K=>{K.add('hull',plate([[2.9,.3],[1.3,1],[-1.6,1.2],[-2.4,.7],[-2
   for(const sd of [1,-1]){engine(K,[-2.6,-.05,1.8*sd],.3);K.fx.push({k:'lamp',p:[.6,.2,2*sd],c:0x7dffb0,blink:1,ph:sd})}engine(K,[-2.5,0,0],.42)};
 // Armada "Tall Shuttle" (large base): a low armoured cabin between two towering upright wings
 DESIGN.tallsh=K=>{K.add('hull',plate([[2.3,.4],[1.5,.95],[-1.7,1.05],[-2.2,.6],[-2.2,-.6],[-1.7,-1.05],[1.5,-.95],[2.3,-.4]],.75,.14));K.add('hull2',box(1.6,.4,1.2),[-.8,.5,0]);K.add('glass',box(.12,.16,.9),[2.05,.2,0]);
-  K.pair('hull',()=>plate([[1.1,0],[-1.5,0],[-1.9,2.6],[-1.1,3.6],[.3,3],[1,1.2]],.18,.05),[0,.2,1.35],[PI/2,0,0]);K.pair('trim',()=>plate([[.2,2.6],[-1.2,3.2],[-1.5,2.7],[.4,2.2]],.05,0),[0,.2,1.48],[PI/2,0,0]);K.pair('hull2',()=>box(1.6,.3,.5),[-.4,.1,1.15]);
+  K.pair('hull',sd=>plate([[1.1,0],[-1.5,0],[-1.9,2.6*sd],[-1.1,3.6*sd],[.3,3*sd],[1,1.2*sd]],.18,.05),[0,.2,1.35],[PI/2,0,0]);K.pair('trim',sd=>plate([[.2,2.6*sd],[-1.2,3.2*sd],[-1.5,2.7*sd],[.4,2.2*sd]],.05,0),[0,.2,1.48],[PI/2,0,0]);K.pair('hull2',()=>box(1.6,.3,.5),[-.4,.1,1.15]);
   K.pair('metal',()=>cyl(.08,.06,1.2,8),[2.2,-.15,.5]);for(let i=0;i<4;i++)K.add('metal',box(.16,.12,.9),[-.2-i*.4,.73,0]);for(const sd of [1,-1]){engine(K,[-2.3,0,.5*sd],.38);K.fx.push({k:'lamp',p:[-1,3.7,1.35*sd],c:0xff3040,blink:1,ph:sd})}};
 // Outlaw "Grappler": a squat tug with four fat drums and a pair of open pincers
 DESIGN.grappler=K=>{K.add('hull',plate([[1.1,.45],[.5,.75],[-.8,.75],[-1.2,.4],[-1.2,-.4],[-.8,-.75],[.5,-.75],[1.1,-.45]],.6,.12));K.add('glass',canopyG(.8,.7,.42),[.5,.28,0]);K.add('hull2',box(.9,.24,1),[-.5,.4,0]);

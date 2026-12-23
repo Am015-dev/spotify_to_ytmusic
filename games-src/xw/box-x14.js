@@ -173,7 +173,7 @@ on('afterAttack',(s,d,A,k)=>{if(!(d.alive&&s.alive&&up(s,'u_masked')&&d.dmg.slic
   if(isHuman(s.side))return ask(s.side,'masked','Dorn Falk',`Discard this card to discard 1 upgrade of ${d.name}?`,l.map(u=>({k:u.id,l:UPGRADES[u.id].n})).concat([{k:'-',l:'Keep the card'}]),a=>go(l.find(u=>u.id===a)));const b=l.sort((a,c)=>UPGRADES[c.id].pts-UPGRADES[a.id].pts)[0];go(UPGRADES[b.id].pts>=3?b:null)});
 // this box brings its own Talon II and Lancer II, so these pilots fly without the second core box too
 for(const k of ['dirge','spotless','riposte','lorne','neva'])PILOTS[k].own=1;
-READYX.x14=[rdy('homest+t_nest+u_roof evin+t_pup cadet cadet'),rdy('examiner+t_proto ulric+t_proto dirge+u_breath spotless drill'),rdy('krull+u_minds+u_prophet telk+u_minds+u_hoard lurkvet+u_minds+t_fog+u_tow+u_sink+u_mantle+u_masked')];
+READYX.x14=[rdy('homest+t_nest+u_roof evin+t_pup cadet cadet'),rdy('examiner+t_proto ulric+t_proto dirge+u_breath spotless drill'),rdy('krull+u_minds+u_prophet telk+u_minds+u_hoard lurkvet+u_minds+t_fog+u_tow+u_sink+u_mantle+u_hired')];
 TOKW.push(s=>s.tractor?`tractor ${s.tractor}: ${s.tractor} agility less this round`:'',s=>s.alive&&shuttleOf(s)?`${shuttleOf(s).name} docked: fires to the rear too`:'');
 BOXPAGES.push((mv,pic,H)=>[{id:'x14',title:'Expansion: Night work',size:[112,56],blocks:[
   ['row',pic('homestead'),'Homestead','Free Compact. Large, four attack dice, sixteen hull and shields, no agility.'],['row',pic('skiff'),'Skiff','Free Compact. A small shuttle that can ride on the Homestead.'],

@@ -249,7 +249,7 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
       if(sug===i&&(pick==null||(pick!==sug&&typeof tutStaged==='function'&&tutStaged())))BF.fingT=it.el});
     BF.mark[s.id]=GOLD;legend('<b class="g">●</b> easy <b class="r">●</b> hard · '+SHOOT+' enemy ahead · <b class="rk">!</b> rock · <b class="rk">off mat!</b> lost');
     setHint(pick==null?`Tap where ${esc(shortName(s))} flies`:all?'Ready? Tap <b>Fly</b>':'Tap your next ship')}
-  else setHint(all?'Ready? Tap <b>Fly</b>':`Round ${G.round}: tap ${my.length>1?'a glowing':'your'} ship`);
+  else setHint(all?'Ready? Tap <b>Fly</b>':`Round ${G.round}: tap ${my.length>1?'a glowing':'your'} ship`+newShip());
   setBtns(`<button class="btn" data-bf="auto" aria-label="Suggested moves for every ship">★ Auto</button><button class="btn primary big" data-bf="fly" ${all?'':'disabled'}>Fly ▶</button>`);
   if(all&&!BF.sel)BF.fingT=btns.querySelector('[data-bf="fly"]');if(typeof tutPlanHook==='function'){const f=tutPlanHook();if(f)BF.fingT=f}finger(BF.fingT)}
 // ---- the secret dial: a grid of the moves (row = speed). Nothing is picked for you; a picked move is shown on the mat with what it gives and what it risks ----
