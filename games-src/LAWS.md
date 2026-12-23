@@ -9,7 +9,7 @@ yes = measured and kept. Everything else says what breaks it.
 | doorkick-dungeon | laptop: 4 jumps over 700 px, median 319 px; phone: 5 jumps over 362 px, median 167 px | stranger right 7 of 10 | **yes** | **yes** |
 | emberclimb | phone: 0 jumps over 362 px, median 200 px | stranger right 9 of 10 | **yes** | **yes** |
 | eternal-decks | laptop: 4 jumps over 700 px, median 354 px; phone: 3 jumps over 362 px, median 231 px | 1 of 70 waits without a clear line or a lit thing | always the hint wins: 65 % (under 60) | **yes** |
-| final-approach | laptop: 52 jumps over 700 px, median 549 px; phone: 49 jumps over 362 px, median 102 px | **yes** | **yes** | **yes** |
+| final-approach | **yes** | **yes** | **yes** | **yes** |
 | gloamwar | laptop: 12 jumps over 700 px, median 372 px; phone: 8 jumps over 362 px, median 191 px | stranger right 9 of 10 | **yes** | **yes** |
 | hoardbreakers | laptop: 24 jumps over 700 px, median 728 px; phone: 3 jumps over 362 px, median 174 px | stranger right 7 of 10; 46 of 71 waits without a clear line or a lit thing | random taps win on Normal: 10 % (under 10); random taps win on Easy: 30 % (under 20); always the hint wins: 90 % (under 60); touches without a choice: 40.3 % (under 25) | box "Duskholm (box B)" half built: write offered true or false |
 | hollowbough | laptop: 28 jumps over 700 px, median 724 px; phone: 36 jumps over 362 px, median 312 px | stranger right 9 of 10; 31 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
