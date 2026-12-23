@@ -15,6 +15,8 @@ function crestCard(no, acts, note) { var c = VB.CRESTS[no]; card(c[1], [h('div.t
    New estates (x1, x3, x4, x7) are then in the choice of the estate; the team estate, the lone steward and the paper steward (WAYS) are chosen with the players. */
 var BOXSET = null, WAYS = ['x9', 'x10', 'x14'], MIX = VB.BOXES.map(function (b) { return b.id; }).filter(function (id) { return WAYS.indexOf(id) < 0; });
 try { BOXSET = JSON.parse(localStorage.getItem('vob_extras')); } catch (e) { } if (!BOXSET) boxAll(1);
+/* a device whose saved choice came before the third collection: that box is on once, unless no add-on was on at all. The marker makes it a one-time step; after it the player's choice counts */
+try { if (!localStorage.getItem('vob_x12')) { if (BOXSET && MIX.some(function (id) { return BOXSET[id] || BOXSET['p' + id]; })) { BOXSET.x12 = 1; boxSave(); } localStorage.setItem('vob_x12', '1'); } } catch (e) { }
 function boxAll(on) { var o = BOXSET || {}; MIX.forEach(function (id) { var k = BOXSET ? boxKey(id) : id; if (on) o[k] = 1; else delete o[k]; }); BOXSET = o; }
 /* crests and the orchard bring the paper steward 30 points each (tools/mix-balance.js: the hint wins 3 to 5 % instead of 30 %): beside him they have a switch of their own, off until chosen */
 function boxKey(id) { return boxWay() === 'x14' && /^x1[13]$/.test(id) ? 'p' + id : id; }
@@ -49,7 +51,6 @@ function showBoxes() {
     var b = VB.BOXBY[id], no = VB.boxNo(id, now, SET.n); L.appendChild(sw(id, b.name, boxKey(id) === id ? b.line : 'Makes the paper steward much harder to beat.', no)); if (no || !BOXSET[boxKey(id)]) return;
     (b.opts || []).forEach(function (q) { L.appendChild(sw(q.id, q.name, q.line, '', 1)); });
   });
-  L.appendChild(sw('x12', 'Third-collection extras', '', 'Two more estates. Not finished yet.'));
   c.appendChild(L); c.appendChild(h('button.btn.big', { type: 'button', id: 'bxOk', text: 'Done', onclick: showSetup })); st.appendChild(c); L.scrollTop = at;
 }
 

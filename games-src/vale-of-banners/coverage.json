@@ -1570,13 +1570,13 @@
    "id": "x12",
    "name": "Third-collection extras",
    "year": 2023,
-   "switch": "off: not finished yet",
+   "switch": "on by default (estates in the choice of the estate; the figures are on the table)",
    "items": [
     {
      "what": "Estate layouts 21 and 22",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK",
      "pic": {
       "kind": "none"
@@ -1585,24 +1585,32 @@
     {
      "what": "Castle miniatures (look only)",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "look only: a drawn castle figure (4 shapes) stands on every built keep, as many as are built; a keep with a crest shows the crest instead",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Score-marker figures (look only)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "look only: 4 drawn busts, one for each seat, beside the points (the narrow phone bar has no room for a colour mark, with or without the box)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
-     "what": "Plans of estates 21 and 22",
+     "what": "Plan of estate 22, all but its right edge",
      "published": null,
-     "ours": 0,
-     "state": "not public",
+     "ours": 1,
+     "state": "ours",
      "source": "PHOTO",
-     "note": "21 can be read in the book, 22 only at its right edge; this box was not ordered",
+     "note": "21 is read space by space from the picture in the public rule book (colour counts and numbers fit). Of 22 only the right edge can be seen there (13 of 37 spaces, on two copies): kept; the other 24 are dealt by tools/make-estates.js",
      "pic": {
       "kind": "none"
      }
@@ -1611,14 +1619,14 @@
    "rules": [
     {
      "rule": "Set-up",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/box-test.js x12 R0, R1",
      "source": "BOOK",
      "change": "two extra layouts and figures; no rule change",
      "kind": "adds"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x13",

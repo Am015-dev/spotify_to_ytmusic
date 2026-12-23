@@ -103,7 +103,7 @@
     if (B.x10) return [B.x10b ? 34 : 33];
     var own = V.MAPS.filter(function (m) { return B.x1 && m.box === 'x1' || B.x4 && m.box === 'x4'; }).map(function (m) { return m.no; });
     if (own.length) { own = shuffle(G, own); var draw = function (w) { var k = own.indexOf(w); return k >= 0 ? own.splice(k, 1)[0] : own.pop(); }; for (i = 0; i < n; i++) out.push(draw(want[i] || (i ? 0 : o.map))); return out; }
-    var extra = [B.x3 && 19, B.x7 && 20].filter(Boolean); if (V.MAPS[mine - 1] && V.MAPS[mine - 1].box && extra.indexOf(mine) < 0) mine = 1;
+    var extra = V.contestNos(B); if (V.MAPS[mine - 1] && V.MAPS[mine - 1].box && extra.indexOf(mine) < 0) mine = 1;
     var rest = shuffle(G, [2, 3, 4, 5, 6, 7, 8, 9].concat(extra).filter(function (x) { return x !== mine; })); out.push(want[0] || mine);
     for (i = 1; i < n; i++) {
       if (want[i]) { out.push(want[i]); continue; } if (mine === 1 && !want.some(Boolean) || G.sameMap) { out.push(mine); continue; }

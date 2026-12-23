@@ -24,6 +24,8 @@ Die numbers are V.NUMS unless given. Our numbers: 1-9 first printing, 10 the ext
 | 18 | x1 | BBBB BBCSS PPPCSS MMMCBBB SSCKKB KKPPB KKPB | READ |
 | 19 | x3 | BPBC PPPKM CPMSMB KKBSSBS KBBKBS BPBKC CBBS | READ |
 | 20 | x7 | BBBC CBBMM KKPMKK SSPBKPP BSBPPC BCSBB BSSK, own numbers 2543 61654 543123 6123541 254612 61256 3413 | READ |
+| 21 | x12 | CMMS CBBMS BBBKBP BBCPBBP SPPKCP KBBKS KSKS | READ |
+| 22 | x12 | KKBB KSMCB MSCMSB CPBBSSB KBBSKP KBPCP BBPP | OURS (edge READ: `??BB ???CB ????SB ?????SB ????KP ???CP ??PP`) |
 | 23 | x4 | CBBC KKKKK SPBBSP BSBBBPM BSBBPM CSKPC MSPB | READ |
 | 24-30 | x4 | seven more, found by `tools/make-estates.js` with fixed counts, no field over 8; the visible right edges of 26, 27 and 30 are kept | OURS (edges READ) |
 | 31, 32 | x9 | the two sides of the team estate, section 5 | READ |
@@ -31,7 +33,7 @@ Die numbers are V.NUMS unless given. Our numbers: 1-9 first printing, 10 the ext
 | 34 | x10 | the harder solo estate | OURS |
 Visible edges, `?` = unknown: 26 `???B ???BB ?????B ?????KK ????BK ???KB ??KC`; 27 `??KK ???SB ????SC ?????BM ????BB ????B ??CB`; 30 `??KM ???KS ????BC ?????PP ????BC ???KB ??SM`.
 
-`V.MAPS` stays an array with index = number - 1 (holes for 21, 22). Every map gets `cells`-like data as now plus `box`, `w`, `h`, `cx`, `cy` (size and middle in space widths / rows) for drawing.
+`V.MAPS` stays an array with index = number - 1 (no holes since x12 is in). Every map gets `cells`-like data as now plus `box`, `w`, `h`, `cx`, `cy` (size and middle in space widths / rows) for drawing.
 Irregular maps are given as rows of `[start, letters, numbers]`: `start` = doubled x of the first letter, each letter 2 further, `.` = no space. `q = (x2 - r) / 2`, `r = row - middle row`; when x2 - r is odd in the first row, add 1 to every start of that map.
 
 ## 3. Drawing seats' estates (base box, closes the gap "every seat chooses")
