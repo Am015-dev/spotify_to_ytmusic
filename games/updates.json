@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-23",
+  "game": "cauldron-fair",
+  "title": "Two big boxes and a small one",
+  "items": [
+   "The Hedge Aunts",
+   "The Night Distillers",
+   "Eight more fortune cards",
+   "A told journey: The One That Worked, 20 stops"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "final-approach",
   "title": "Three extra boxes and a journey",
   "items": [
