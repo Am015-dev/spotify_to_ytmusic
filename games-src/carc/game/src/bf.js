@@ -217,7 +217,7 @@ function renderMeeples(){const live={},seen={};
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
   for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
-  UI.figs=[];keepSpots();signSpots();giftSpots();mageSpots();msgSpots();goldSpots();landSpots();feverSpots();fleeSpots();wplagSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
+  UI.figs=[];keepSpots();signSpots();giftSpots();mageSpots();msgSpots();goldSpots();landSpots();feverSpots();fleeSpots();wplagSpots();capSpotsIn();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
   {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
     if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
   const moves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&!m.ab),abMoves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&m.ab);   // abbot moves (ab:1) show as a pair beside the monk move, see below
@@ -268,6 +268,24 @@ function flyHome(e){const chip=document.querySelector(`.seat[data-i="${e._p}"]`)
     setTimeout(()=>{bumpSeat(e._p);e.remove()},560)},300)}
 function bumpSeat(i){const e=document.querySelector(`.seat[data-i="${i}"]`);if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
 function hname(t,p){return '';const mine=P(p).human;return `<div class="hname"><b>${mine?'Your tile':esc(P(p).nm)+'’s tile'}</b><span>${esc(TT[t].n)}</span></div>`}
+// the walled capital's glows: step capin (a quarter's middle, for the figure kind UI.capK), capov (Here), capend (Farmer on the fields)
+function capKinds(){return [...new Set(validMoves(sideToAct()).filter(m=>m.act==='capin').map(m=>m.k))]}
+function capKind(){const ks=capKinds();return ks.includes(UI.capK)?UI.capK:ks.includes('f')?'f':ks[0]}
+function capSpotsIn(){
+  if(!G||!G.cap||!G.cur)return;
+  if(G.step==='capin'&&myTurn('capin')){
+    const s=sideToAct(),k=capKind();
+    for(const m of validMoves(s).filter(m=>m.act==='capin'&&m.k===k)){const [wx,wy]=CAPMID[m.q];
+      xpGlowBtn(m,s,wx,wy,xpSvg('overseer'),CAPNM[m.q],'Put a '+FIGN[m.k]+' in the '+CAPNM[m.q],()=>performMove(m,s))}}
+  else if(G.step==='capov'&&myTurn('capov')){
+    const s=sideToAct();
+    for(const m of validMoves(s).filter(m=>m.act==='capov')){const [wx,wy]=CAPMID[m.q];
+      xpGlowBtn(m,s,wx,wy,xpSvg('overseer'),'Here','The overseer goes to the '+CAPNM[m.q],()=>performMove(m,s))}}
+  else if(G.step==='capend'&&myTurn('capend')){
+    const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='capend'),k=ms.length?ms[0].k:null;
+    for(const m of ms.filter(m=>m.k===k)){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+      xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Farmer','Send a farmer to this field',()=>performMove(m,s))}}
+  placeOverlay()}
 function renderHand(){const h=$('#hand');
   if(UI.show&&!G.over){UI.handKey=null;h.classList.remove('hassel');h.innerHTML='<div class="slot" aria-hidden="true"></div>';return}
   if(G.over||!G.cur){h.innerHTML=`<div id="hinfo"><span class="big">Valley complete</span></div>`;return}
@@ -294,6 +312,14 @@ function renderHand(){const h=$('#hand');
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='cap'){UI.handKey=null;
     if(myTurn()){h.innerHTML='<button id="hskip">Take nobody</button>';$('#hskip').addEventListener('click',()=>performMove({act:'nocap'},sideToAct()))}
+    else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend'){UI.handKey=null;
+    if(!myTurn(G.step)){h.innerHTML='<div class="slot" aria-hidden="true"></div>';return}
+    if(G.step==='capin'){const ks=capKinds(),s=sideToAct();
+      h.innerHTML=(ks.length>1?ks.map(k=>`<button type="button" class="capk" data-k="${k}" aria-pressed="${k===capKind()}" aria-label="${FIGN[k]}">${fi(FIGICON[k]||'meeple',s)}</button>`).join(''):'')+'<button id="hskip" type="button">Not now</button>';
+      h.querySelectorAll('.capk').forEach(b=>b.onclick=()=>{UI.capK=b.dataset.k;render()});
+      $('#hskip').onclick=()=>performMove({act:'capno'},s)}
+    else if(G.step==='capend'){h.innerHTML='<button id="hskip" type="button">Stay</button>';$('#hskip').onclick=()=>performMove({act:'capstay'},sideToAct())}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}}
 function holdFig(k){if(k==='crown'){crownTap();return}if(k==='prot'){protTap();return}if(k==='tun'){tunTap();return}if(k==='fly'){flyTap();return}if(UI.figK===k||!myTurn('fig'))return;if(k.startsWith('house-')){if(!UI.moved)performMove({act:'house',b:k.slice(6)},sideToAct());return}UI.figK=k;UI.gateR=null;if(G.wyr||G.tow)xpCam();sfx('click');renderFigSpots();renderHand();renderStatus();updateGhost()}   // tray: choose which piece to place
 // ---------- drag the real tile from the tray onto a glowing square (a tap still turns it) ----------
@@ -313,6 +339,12 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   else if(sc){tn='Scoring';t=c}
   else if(G.over){tn='Final count';t='Unfinished roads, towns and fields score.'}
   else if(G.step==='rob'){tn=shortName(sideToAct());t='Where does the robber go?'}
+  else if(G.cap&&(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend')){const s=sideToAct();
+    if(!myTurn()){tn=shortName(s);t='Is in the capital.'}
+    else if(G.step==='capin'){tn='The capital';t='Rivals scored. Put a follower inside?'}
+    else if(G.step==='capov'){tn='The overseer';t='Where does he go? He blocks that quarter.'}
+    else if(G.step==='capout'){tn='The capital';t='Send help before it scores?'}
+    else {tn='The market opens';t='Send a farmer to a field?'}}
   else if(G.step==='wplag'){tn=myTurn()?'The plague':shortName(sideToAct());t=myTurn()?'Which follower goes home?':'Takes a follower home.';if(myTurn()&&G.pl.filter(q=>q.human).length>1)tn=shortName(sideToAct())+': the plague'}
   else if(G.fv&&G.step==='flea'){tn='The fever';t=myTurn()?'Which tile gets the flea?':'The fever spreads.'}
   else if(G.ex&&G.ex.tr&&G.step==='fruit'){tn=myTurn('fruit')?'Fruit':shortName(sideToAct());t=myTurn('fruit')?'Pick one, or sell different kinds.':'Looks at the fruit.'}
@@ -357,10 +389,11 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
-function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.step==='wplag'?G.wq[0]:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
+function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.step==='wplag'?G.wq[0]:'')+(G.step==='capout'&&G.cur.coq?':'+G.cur.coq.length:'')+(G.step==='capend'&&G.cap.eq?':'+G.cap.eq.length:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
   if(G.ex.gi&&isGiftStep()){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn())UI.camDue=()=>giftCam();return}
   if(G.step==='rob'||G.ex.tr&&G.step==='fruit'||G.ex.sp&&G.step==='baz'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;return}
   if(G.step==='wplag'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn('wplag'))UI.camDue=()=>plagueCam();return}
+  if(G.cap&&(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn(G.step))UI.camDue=()=>capStepCam();return}
   if(G.fv&&G.step==='flea'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn('flea'))UI.camDue=()=>fleaCam();return}
   if(myTurn('place')){UI.legal=legalPlacements(G.cur.t);if(G.ex.sp)UI.legal=UI.legal.concat(bridgeLegal());UI.rots=[...new Set(UI.legal.map(g=>g.r))].sort();UI.hint=null;
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;
@@ -382,7 +415,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
 // ---------- the main render ----------
-function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();ferryRing();renderStatus();bazPanel();robPanel();fruitPanel();giftPanel();msgPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
+function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();ferryRing();renderStatus();bazPanel();robPanel();capoutPanel();fruitPanel();giftPanel();msgPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
 function save(){if(UI.tut||UI.coach||UI.lesson)return;try{if(G&&!G.over&&G.pl.some(p=>p.human)&&!UI.camp)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
 function refresh(){if(UI.sim||!G)return;const mv=UI.mv,ev=UI.fx.slice(UI.fxSeen),keep=UI.step;UI.mv=null;const fl=UI.flown;stopShow();UI.flown=fl;UI.step=keep;const L=showOn()?showSteps(ev,mv):[];
   if(!L.length){settle();return}

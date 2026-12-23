@@ -230,6 +230,7 @@ function renderNeutrals(){
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
   if(G.fer)renderFerries();
+  if(G.cap)renderCapital();
   if(G.whl)renderWheel();
   if(G.fv)renderFever();
   if(G.tun)renderTunnels();
@@ -655,6 +656,59 @@ function renderFerries(){
     // quay to quay on the lake: a straight raft for opposite sides, a quarter bend for neighbours (control point 50,50)
     const d=`M${A[0].toFixed(1)} ${A[1].toFixed(1)} Q50 50 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`;
     ferryLayer(k,`<path d="${d}" fill="none" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
+
+// ---------- the walled capital (switch cp): a stone ring, four quarters with their buildings, the figures and the overseer; no pointer events ----------
+const CAPMID={minster:[120,95],castle:[280,95],smithy:[120,205],market:[280,205]};   // the middle of each quarter (world units)
+const CAPNM={castle:'Castle',minster:'Minster',smithy:'Smithy',market:'Market'};
+const CAPBOX={castle:[200,40,160,110,'#e8d9a8'],minster:[40,40,160,110,'#d6e4b0'],smithy:[40,150,160,110,'#d9cfb8'],market:[200,150,160,110,'#f0e2b8']};   // x, y, width, height, ground
+const CAPBOFF={castle:-8,minster:-8,smithy:4,market:4};   // the building's offset from the middle (y)
+// the buildings, painted from above, centred on (0,0)
+const CAPBLD={
+  castle:'<rect x="-20" y="-6" width="40" height="28" fill="#d8c9a3" stroke="#3a1a10" stroke-width="2"/><rect x="-9" y="-18" width="18" height="14" fill="#8c2a22" stroke="#3a1a10" stroke-width="1.6"/><rect x="-4" y="12" width="8" height="10" fill="#6b4a2a"/>'+
+    [[-20,-6],[20,-6],[-20,22],[20,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#c9b48a" stroke="#3a1a10" stroke-width="1.8"/>`).join(''),
+  minster:'<rect x="-26" y="-8" width="52" height="16" fill="#e9e0cc" stroke="#3a1a10" stroke-width="2"/><rect x="-26" y="-8" width="52" height="6" fill="#7a5a3a"/><path d="M0 -24 V-6 M-6 -18 H6" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
+  smithy:'<rect x="-18" y="-4" width="36" height="22" fill="#b8a58a" stroke="#3a1a10" stroke-width="2"/><path d="M-22 -4 L0 -18 L22 -4 Z" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.8"/><rect x="8" y="-26" width="7" height="16" fill="#6b4a3a" stroke="#3a1a10" stroke-width="1.4"/><circle cx="11" cy="-32" r="4" fill="#ddd9d0"/><circle cx="15" cy="-39" r="5" fill="#ddd9d0" opacity=".8"/><circle cx="-4" cy="8" r="5" fill="#e0603a" stroke="#3a1a10" stroke-width="1.2"/>',
+  market:[0,1,2].map(i=>{const x=-26+i*18;return `<rect x="${x}" y="-2" width="16" height="20" fill="#f4efe2" stroke="#3a1a10" stroke-width="1.6"/><rect x="${x-1}" y="-10" width="18" height="9" fill="${i===1?'#fff8e0':'#c9482f'}" stroke="#3a1a10" stroke-width="1.4"/><path d="M${x+5} -10 V-1 M${x+11} -10 V-1" stroke="${i===1?'#c9482f':'#fff8e0'}" stroke-width="2"/>`}).join('')
+};
+// the ring, the quarters, their names, buildings, the overseer and the figure row (a '+n' label from the 5th on); the figures are overlays
+function renderCapital(){
+  if(!G||!G.cap)return;
+  const SV='http://www.w3.org/2000/svg',C=G.cap;
+  document.querySelectorAll('.cap-svg,.cap-fig').forEach(e=>e.remove());
+  let g='<rect x="40" y="40" width="320" height="220" fill="#8d8478"/>';
+  for(const q in CAPBOX){const [x,y,w,h,c]=CAPBOX[q];g+=`<rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="${c}"/>`}
+  g+='<path d="M200 40 V260 M40 150 H360" stroke="#7d7468" stroke-width="5"/>';
+  g+='<rect x="44" y="44" width="312" height="212" fill="none" stroke="#7d7468" stroke-width="9" stroke-dasharray="14 4"/><rect x="40" y="40" width="320" height="220" fill="none" stroke="#3a3530" stroke-width="3"/>';
+  for(const q in CAPMID){const [mx,my]=CAPMID[q],[x,y]=CAPBOX[q],L=C.q[q]||[];
+    g+=`<text x="${mx}" y="${y+16}" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a10" stroke="#fbf1d6" stroke-width="3" paint-order="stroke">${CAPNM[q]}</text>`;
+    g+=`<g transform="translate(${mx} ${my+CAPBOFF[q]})">${CAPBLD[q]}</g>`;
+    if(C.ov===q){const ox=mx<200?mx-74:mx+30;g+=xpSvg('overseer').replace('<svg viewBox="0 0 64 64"',`<svg x="${ox}" y="${my-26}" width="44" height="44" viewBox="0 0 64 64"`)}
+    if(L.length>4)g+=`<text x="${mx+60}" y="${my+45}" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a10">+${L.length-4}</text>`}
+  const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','40 40 320 220');s.setAttribute('class','cap-svg');
+  s.style.cssText='position:absolute;left:40px;top:40px;width:320px;height:220px;pointer-events:none;z-index:2';
+  s.innerHTML=g;$('#world').appendChild(s);
+  // the figures in each quarter: the first four, in a row under the building
+  for(const q in CAPMID){const [mx,my]=CAPMID[q],L=C.q[q]||[];
+    L.slice(0,4).forEach((f,i)=>{const el=document.createElement('div');el.className='cap-fig';el.style.cssText='width:34px;height:34px;pointer-events:none';el.innerHTML=fi(FIGICON[f.k]||'meeple',f.p);addOv(el,mx+(i-2)*30,my+40)})}
+  placeOverlay()}
+// the camera for the capital's own steps: the whole town (capin, capov), the feature's tiles (capout), the farmers' fields (capend)
+function capBoardCam(){boardCam(4,3,150)}
+function capStepCam(){
+  if(!G||!G.cur)return;
+  if(G.step==='capout'&&G.cur.coq&&G.cur.coq.length){const F=G.fd[find(G.cur.coq[0].r)];if(!F)return;const cells=F.tiles?F.tiles.map(unkey):[[F.x,F.y]];tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),400);return}
+  if(G.step==='capend'&&G.cap&&G.cap.eq){const cells=validMoves(sideToAct()).filter(m=>m.act==='capend').map(m=>unkey(G.sk[m.s]));if(cells.length)tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),400);return}
+  capBoardCam()}
+// step capout: the panel of the seat asked, one button per figure kind (Send) and Stay; the same css as the robber panel
+function capoutPanel(){
+  let p=$('#capp');
+  if(!G||!G.cur||!G.cur.coq||G.step!=='capout'||G.over||UI.show||!myTurn('capout')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='capp';p.setAttribute('role','group');p.setAttribute('aria-label','The capital');document.body.appendChild(p)}
+  const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='capout');
+  const btns=ms.map(m=>`<button type="button" class="rbb" data-k="${m.k}">${fi(FIGICON[m.k]||'meeple',s)}<span>Send</span></button>`).join('');
+  p.innerHTML=`<h3 class="bzh">The capital</h3><p class="bzl">Send a follower to the finished town (road, priory) before it scores?</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Stay</button></div>`;
+  p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>performMove({act:'capout',k:b.dataset.k},s));
+  p.querySelector('[data-no]').onclick=()=>performMove({act:'capstay'},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 
 // ---------- the wheel of luck (switch wf): a wooden wheel over the middle tiles, the hog on its sector, no pointer events ----------
 // the crown spaces sit on the rim (radius 140 from the centre 200,200): one space at the middle of a sector, two at 20 and 40 degrees into it
