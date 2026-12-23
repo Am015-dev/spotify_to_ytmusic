@@ -165,7 +165,18 @@ function xpSvg(n){
     fruit3:FRD+'<path d="M22 28 Q30 14 34 12 M42 36 Q40 26 34 12" fill="none" stroke="#3a6a2a" stroke-width="2"/><circle cx="22" cy="40" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/><circle cx="42" cy="38" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/>',
     fruit4:FRD+'<ellipse cx="32" cy="34" rx="16" ry="18" fill="#5b5fb8" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 16 Q34 10 40 10" fill="none" stroke="#5a3a20" stroke-width="2"/>',
     fruit5:FRD+'<ellipse cx="32" cy="34" rx="16" ry="16" fill="#f0902e" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V50" stroke="#b0561a" stroke-width="1.6"/>',
-    fruit6:FRD+'<path d="M32 18 C20 18 16 30 18 38 C20 50 46 50 46 38 C48 30 44 18 32 18Z" fill="#e8c930" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V12" stroke="#5a3a20" stroke-width="2"/>'
+    fruit6:FRD+'<path d="M32 18 C20 18 16 30 18 38 C20 50 46 50 46 38 C48 30 44 18 32 18Z" fill="#e8c930" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V12" stroke="#5a3a20" stroke-width="2"/>',
+    // the tunnel (switch tu): a round stone arch with a dark hole
+    tunnel:'<path d="M8 58 V34 C8 14 56 14 56 34 V58 Z" fill="#8a8478" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M16 58 V36 C16 22 48 22 48 36 V58 Z" fill="#2a2420" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M10 34 C12 18 52 18 54 34" fill="none" stroke="#b5ae9f" stroke-width="2.4" stroke-linecap="round"/>'+
+      '<path d="M22 30 V58 M32 26 V58 M42 30 V58" stroke="#6a655a" stroke-width="1.2"/>',
+    // the second river (switch r2): a blue river that forks in two on green
+    river2:'<rect x="0" y="0" width="64" height="64" rx="8" fill="#6fae4f" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
+      '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
+      '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>'
   };
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
