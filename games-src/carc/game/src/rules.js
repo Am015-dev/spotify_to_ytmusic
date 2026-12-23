@@ -251,6 +251,11 @@ const PAGES=[
                 ['line','Luck: 3 points for you. Tax: each follower in a town brings 1 for each of your followers and each banner there. Famine: each farmer brings 1 for each finished town of its field.'],
                 ['line','Storm: 1 for each follower at home. Inquisition: 2 for each monk. Plague: everybody takes one follower home.'],
                 ['line','Instead of a follower on the tile you may put one on a crown space. When the hog stops there it brings 3, or 6 when it is alone in a sector with two spaces.']]},
+ {id:'capital',title:'The walled capital',blocks:[
+  ['line','When your tile gives points to others and none to you, put a follower in one of four quarters and move the overseer.'],
+  ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],
+  ['line','Nobody leaves the quarter where the overseer stands.'],
+  ['line','At the end the market sends farmers to the fields.']]},
 
 
 

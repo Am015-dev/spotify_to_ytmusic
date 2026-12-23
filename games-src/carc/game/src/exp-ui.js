@@ -196,7 +196,12 @@ function xpSvg(n){
       '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
       '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>'+
       '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
-      '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>'
+      '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>',
+    overseer:'<ellipse cx="32" cy="50" rx="16" ry="6" fill="#5a4a3a" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M22 50 L22 30 Q22 26 32 26 Q42 26 42 30 L42 50 Z" fill="#2f3a6a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
+      '<path d="M22 16 L42 16 L40 2 L24 2 Z" fill="#141414" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="20" y="15" width="24" height="3" fill="#141414"/>'
   };
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
@@ -967,6 +972,10 @@ function xpAI(m,s,end){
     gate:`${who(s)} steps through the magic gate.`,
     spr:`${who(s)} calls the sprite.`,
     acro:`${who(s)} puts an acrobat up.`,
+    capin:`${who(s)} puts a follower in the capital.`,
+    capov:`${who(s)} moves the overseer.`,
+    capout:`${who(s)} sends a follower from the capital.`,
+    capend:`${who(s)} sends a follower from the capital.`,
     crown:`${who(s)} puts a follower on the wheel.`,
     wplag:`${who(s)} takes a follower home.`,
     pyr:`${who(s)} scores an acrobat stack.`,

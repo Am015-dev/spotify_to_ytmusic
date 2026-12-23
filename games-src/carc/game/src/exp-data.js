@@ -302,7 +302,7 @@ TT.push({"id":"WY_CcCc_l","set":"wy","n":"Two corner towns, a lady (banner)","c"
 {"id":"SL_Ccp","set":"sl","n":"Corner town, a fair at its wall (banner)","c":1,"e":["C","F","F","C"],"C":[{"e":[0,3],"p":1}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[0]}],"fair":1},
 {"id":"SL_CC","set":"sl","n":"A fair between two towns","c":1,"e":["C","F","C","F"],"C":[{"e":[0]},{"e":[2]}],"R":[],"V":[],"F":[{"h":[2,3],"ac":[0,1]},{"h":[6,7],"ac":[0,1]}],"fair":1},
 {"id":"SL_C","set":"sl","n":"Town edge, a fair before the gate","c":1,"e":["C","F","F","F"],"C":[{"e":[0]}],"R":[],"V":[],"F":[{"h":[2,3,4,5,6,7],"ac":[0]}],"fair":1},
-{"id":"SL_Ce","set":"sl","n":"Town in the east, a fair below its wall","c":1,"e":["F","C","F","F"],"C":[{"e":[1]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]},{"h":[4,5,6,7],"ac":[0]}],"fair":1},
+{"id":"SL_Ce","set":"sl","n":"Town from the east to a corner, a fair inside","c":1,"e":["F","C","F","F"],"C":[{"e":[1]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]},{"h":[4,5,6,7],"ac":[0]}],"fair":1},
 {"id":"SL_F","set":"sl","n":"A fair in the fields","c":1,"e":["F","F","F","F"],"C":[],"R":[],"V":[],"F":[{"h":[0,1,2,3,4,5,6,7],"ac":[]}],"fair":1},
 {"id":"SL_L","set":"sl","n":"Priory, a fair beside it","c":1,"e":["F","F","F","F"],"C":[],"R":[],"V":[],"F":[{"h":[7,0,1,2],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"mon":1,"fair":1},
 {"id":"SL_RR","set":"sl","n":"Two roads to the fair, west and south","c":1,"e":["F","F","R","R"],"C":[],"R":[{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"fair":1},

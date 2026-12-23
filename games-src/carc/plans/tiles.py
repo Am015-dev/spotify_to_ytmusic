@@ -308,7 +308,7 @@ SL_C4|sl|Town all round, a fair inside|1|CCCC|0123|||fair=1
 SL_Ccp|sl|Corner town, a fair at its wall (banner)|1|CFFC|03p||2345|fair=1
 SL_CC|sl|A fair between two towns|1|CFCF|0 2||23 67|fair=1
 SL_C|sl|Town edge, a fair before the gate|1|CFFF|0||234567|fair=1
-SL_Ce|sl|Town in the east, a fair below its wall|1|FCFF|1||01 4567|fair=1
+SL_Ce|sl|Town from the east to a corner, a fair inside|1|FCFF|1||01 4567|fair=1
 SL_F|sl|A fair in the fields|1|FFFF|||01234567|fair=1
 SL_L|sl|Priory, a fair beside it|1|FFFF|||7012 3456|mon=1 fair=1
 SL_RR|sl|Two roads to the fair, west and south|1|FFRR||2 3|012347 56|fair=1
