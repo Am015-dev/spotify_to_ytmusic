@@ -385,7 +385,7 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
 // "Snapshot Eye" (Deadeye): an Attack (target lock) weapon may use focus instead; "Hex" stops attackers spending focus, so neither a
 // focus-cost weapon nor paying a lock cost with focus works against him [#18]
 function eyeOK(s,o,w){return !quelled(s)&&s.base!=='L'&&upT(s,'u_snapeye')&&s.focus>0&&!(w.spend==='TL'&&pilotHas(o,'hex'))}
-function exWeaponNeedOK(s,w,o){if(w.need==='TL')return !!lockBy(s,o)||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
+function exWeaponNeedOK(s,w,o){if(w.need==='SNAP')return !!G.bonus&&G.bonus.only==='T';if(w.need==='TL')return !!lockBy(s,o)||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
 function exRange(s,w){if(w.k!=='P'&&pilotHas(s,'rhane'))return [Math.max(1,w.rmin-1),Math.min(3,w.rmax+1)];return [w.rmin,w.rmax]}
 function exTouchOK(s,o){return pilotHas(s,'arlo')||hkAny('touchOK',s,o)}
 // "Shiv": outside the defender's printed firing arc; a turret ship's firing arc is its front arc [#16]
@@ -492,9 +492,9 @@ function exDMods(out){const A=G.atk,d=ship(A.d),s=ship(A.a);
 function exApplyDMod(k,sel,back){const A=G.atk,d=ship(A.d);if(k==='rafe'){A.used.push('rafedef');mark('dmod:rafe');A.def[A.def.indexOf('focus')]='evade';lg(d.side,`${sname(d)} reads the shot: ${diceText(A.def)}.`);return back()}
   if(k==='dust'){mark('dmod:dust');A.def=A.def.map(f=>f==='focus'?'evade':f);lg(d.side,`${sname(d)} sees it coming: ${diceText(A.def)}.`);return back()}
   if(k==='reflex'){A.used.push('reflex');mark('dmod:reflex');A.def[A.def.indexOf('blank')]='evade';lg(d.side,`${sname(d)}'s thrusters kick in: ${diceText(A.def)}.`);return back()}
-  if(!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=defPool(k),max=k==='dorn'?nearFoes(d):k==='wired'?9:1;
+  const dr=DRER[k]&&DRER[k](A,ship(A.a),d);if(!dr&&!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=dr?dr.pool:defPool(k),max=dr?dr.max:k==='dorn'?nearFoes(d):k==='wired'?9:1;
   if(!sel){if(isHuman(d.side))return pickDice(d.side,'def',k==='instr'?'Flight Instructor: reroll 1 die':k==='lone'?'Lone Hunter: reroll 1 blank':`${d.name}: reroll ${max>1?'dice':'1 die'}`,pool,max,x=>{if(x)return exApplyDMod(k,x,back);G.phase='dmod';refresh()});sel=aiRerollDef(d,pool,max)}
-  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
+  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':dr||k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
 // how many hits get through, with uncancellable results [R11]
 function exPreview(A){const s=ship(A.a),U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{};let hits=cnt(A.dice,'hit'),crits=cnt(A.dice,'crit'),ev=cnt(A.def||[],'evade');
   if(U.hard){const c=Math.min(ev,crits);crits-=c;ev-=c;A.critCancelled=c>0;return {hits,crits}}// Rapid Blaster: hits can't be cancelled, crits can (so Kira Scald still triggers) [#21]

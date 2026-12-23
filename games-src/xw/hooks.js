@@ -8,6 +8,8 @@ function hkFold(name,v,...a){for(const f of HK[name]||[])v=f(v,...a);return v}
 function hkSeq(name,k,...a){const L=HK[name]||[];let i=0;const nx=()=>i<L.length?L[i++](...a,nx):k();return nx()}
 // rule pages of a box: BOXPAGES.push((mv,pic,H)=>[pages]), taken in by rules.js; the words of a token on a ship: TOKW.push(s=>text or '')
 const BOXPAGES=[],TOKW=[],TOKWORD=s=>TOKW.map(f=>f(s)).filter(Boolean);
+// rerolls of a box: ARER / DRER[k]=(A,s,d)=>({max,pool}) for attack and defence dice
+const ARER={},DRER={};
 const AMOD={},DMOD={},DAMOD={},ACTS={},HITFX={},BOMBFX={};
 function once(s,key){return !!s.once&&s.once[key]===G.round}
 function setOnce(s,key){(s.once=s.once||{})[key]=G.round}
