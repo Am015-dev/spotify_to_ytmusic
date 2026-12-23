@@ -66,7 +66,7 @@ const counterURL = s => { const seat = chefOf(s); return KIT.ART.counter ? 'line
 const SOY_TAGS = {}; for (const k in D.colour) SOY_TAGS[k] = D.colourHex[D.colour[k]];
 let soyOn = false;
 function soyTags() { const on = !!(G && G.soy); if (on === soyOn) return; soyOn = on; KIT.tags(on ? SOY_TAGS : null); _art.clear(); _nodes.clear(); const b = $('#belt'); if (b) b.replaceChildren(); }
-const soyWanted = () => lsGet('kk_x1') === '1';
+const soyWanted = () => lsGet('kk_x1v2') !== '0';   // on by default; the key is new so that an old stored 'off' does not count
 const colN = n => n + (n === 1 ? ' colour' : ' colours');
 function cardNode(type, w, on) { return KIT.cardEl(type, on ? { w, variant: 'nigiri', on } : { w }); }
 function cardDiv(type, w, on) { const d = h('div.cd'); d.style.width = w + 'px'; d.style.height = Math.round(w * 1.4) + 'px'; d.appendChild(cardNode(type, w, on)); return d; }

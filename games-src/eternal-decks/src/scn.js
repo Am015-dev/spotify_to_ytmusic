@@ -1,6 +1,7 @@
 // Nine Sleepers scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE moment of Stage A directly. Each differs visibly from the plain board (MISTAKES #28).
 (function () {
   if (!window.GXS) return;
+  if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Grandstander');   // this game's own title face, inlined by build.py; the check still proves that it loads
   var ready = function () { return !!window.EDREADY && window.EDUI && EDUI.G; };
   var uid = 0, N = function (n, c, c2) { return { id: 'z' + (uid++), k: 'n', n: n, c: c2 ? [c, c2] : [c || 'red'] }; };
   function base(o) {
@@ -16,7 +17,7 @@
   GXS.add({ id: 'ed-board', name: 'Stage A table', ask: 'Can you see where a card can go?', when: ready,
     setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); },
     checks: [{ kind: 'visible', sel: '.plaque.up', name: 'Up row' }, { kind: 'visible', sel: '.plaque.river', name: 'River' }, { kind: 'visible', sel: '.starboard', name: 'Star board' },
-      { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /Fill a row/i, name: 'one line' },
+      { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
       { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || 'no glow'; } }] });
 
   GXS.add({ id: 'ed-hint', name: 'Hint', ask: 'Does the bulb point at one card and say why?', when: ready,
@@ -101,7 +102,7 @@
   var K = function (c) { return { id: 'z' + (uid++), k: 's', c: [c] }; }, two = { players: 2 }, say = function (re) { return { kind: 'text', sel: '.line', re: re, name: 'the one line' }; };
   GXS.add({ id: 'ed-b-board', name: 'Ghost Quarter', ask: 'Do you see the Keys, the Stage card and the rule of the top row?', when: ready,
     setup: function () { base({ stage: 'B', players: 2, f: function (g) { g.rows[0].ghost = 'keep'; } }); },
-    checks: [{ kind: 'fn', name: 'four Sleepers with Keys', fn: function () { var n = document.querySelectorAll('.eternal.haskey').length; return n === 4 || n + ' Keys'; } }, { kind: 'visible', sel: '[data-sx="bstage"]', name: 'Stage card' }, { kind: 'text', sel: '[data-plaque="0"]', re: /Keep/, name: 'rule name' }, say(/Hollow Sleepers/),
+    checks: [{ kind: 'fn', name: 'four Sleepers with Keys', fn: function () { var n = document.querySelectorAll('.eternal.haskey').length; return n === 4 || n + ' Keys'; } }, { kind: 'visible', sel: '[data-sx="bstage"]', name: 'Stage card' }, { kind: 'text', sel: '[data-plaque="0"]', re: /Keep/, name: 'rule name' }, say(/holds the Keys/),
       { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || a + ' to ' + b; } }] });
   GXS.add({ id: 'ed-b-pick', name: 'A Star brings a card', ask: 'Is it clear that you choose a purple card?', when: ready,
     setup: function () { base({ stage: 'B', players: 2, f: function (g) { g.asks = [{ k: 'star' }]; } }); }, checks: [say(/Choose a purple card/),
@@ -125,6 +126,16 @@
   GXS.add({ id: 'ed-solo', name: 'Solo: draw with a stone', ask: 'Do you see whose hand you hold?', when: ready,
     setup: function () { base({ mode: 'solo' }); }, checks: [say(/Seat 1/), { kind: 'play', name: 'one more card', snap: function () { return G().seats[0].hand.length; }, steps: [{ sel: '.sdraw' }, { sel: '[data-dr="0"]' }], idle: idle, verify: function (a, b) { return b === a + 1 || b; } }] });
 
+  GXS.add({ id: 'ed-near', name: 'Places above the hand', ask: 'Is it clear where the picked card may go, without looking up?', when: ready,
+    setup: function () { base({ hand: [N(6, 'red'), N(2, 'red')] }); },
+    checks: [{ kind: 'fn', name: 'my cards are lit', fn: function () { var n = document.querySelectorAll('.card.hand.can').length; return n === 2 || n + ' lit'; } },
+      { kind: 'play', name: 'a place in the line plays the card', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-near^="[data-row=\\"2"]' }], idle: idle, verify: function (a, b) { return b === a + 1 || 'row ' + b; } }] });
+  GXS.add({ id: 'ed-title', name: 'A title: face down as a Prism', ask: 'Do you see how a blue 4 becomes a Prism?', when: ready,
+    setup: function () { base({ players: 2, hand: [N(4, 'blue'), N(2, 'red')] }); G().seats[0].gf = { fdblue: 1 }; EDUI.render(); },
+    checks: [{ kind: 'play', name: 'tap again to lay it face down', snap: function () { var c = G().rows[0].cards; return (c[c.length - 1] || { card: {} }).card.k; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-hand]' }, { sel: '[data-row="0"].tgt' }], idle: idle, verify: function (a, b) { return b === 'p' || b; } }] });
+  GXS.add({ id: 'ed-story', name: 'Solo story: stones', ask: 'Do you see what this seat can do with its stones?', when: ready,
+    setup: function () { base({ mode: 'story' }); },
+    checks: [say(/Clay One/), { kind: 'play', name: 'a stone draws a card', snap: function () { return G().seats[0].st; }, steps: [{ sel: '.sdraw' }, { sel: '.win [data-mv]' }], idle: idle, verify: function (a, b) { return b === a - 1 || a + ' to ' + b; } }] });
   GXS.add({ id: 'ed-win', name: 'Fourth Star', ask: 'Does the win show?', when: ready,
     setup: function () { base({ hand: [N(1, 'red')], f: function (g) { g.stars = { crown3: 1, g46: 1, lap4: 1 }; g.woke = [{ id: 'mirror', gem: 'x', by: 1 }, { id: 'coil', gem: 'y', by: 1 }]; g.used = { x: 1, y: 1 }; g.woke.push({ id: 'ash', gem: null, by: 2 }); } });
       var c = G().seats[0].hand[0]; EDUI.act({ t: 'gem', rec: 'n19', cards: [c.id], to: 2 }); return new Promise(function (r) { setTimeout(r, 1500); }); },
