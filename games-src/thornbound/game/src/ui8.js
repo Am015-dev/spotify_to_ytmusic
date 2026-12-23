@@ -145,7 +145,7 @@ function reasonFor(s,m){const q=G.q,k=q.kind;
   if(k==='castle'||k==='wilderness'){if(m.skip)return 'Keep the card. It is worth more in your hand than this bonus.';return whyFor(s,m)}
   if(k==='harvest')return m.yes?'The Favour lets you use '+DD.FAVOUR[G.pl[s].fac].nm+' up to three times. It also breaks a tie at the end.':'';
   if(k==='helm')return m.yes?'Your eliminated card comes back to your hand instead of staying lost.':'';
-  if(k==='placeLoc')return 'Whenever anyone claims '+LOCN[m.loc]+', you gain 1 Influence.';
+  if(k==='placeLoc')return 'Whenever anyone claims '+LOCN[LK(m.loc)]+', you gain 1 Influence.';
   if(k==='flank'){const r=m.r;return 'The card moves to '+REG[r]+'. It has not fought yet. Its Strength still counts there.'}
   if(q.t==='sel'&&(k==='rally'||k==='brine')){if(m.t==='seldone')return 'That is enough cards back in your hand.';return cinfo(m.v).name+' ('+cinfo(m.v).strength+') returns to your hand now, not the discard pile.'}
   if(q.t==='sel'&&(k==='shrine'||k==='ossuary')&&m.t==='seldone')return 'Keep your cards: nothing here needs to go.';

@@ -336,7 +336,7 @@
    "id": "x2",
    "name": "The small ribbon card (promo)",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Five-by-five bonus card",

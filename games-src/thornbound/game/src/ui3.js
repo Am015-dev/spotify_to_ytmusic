@@ -68,12 +68,12 @@ function whyFor(s,mv){if(!mv)return '';const q=G.q,k=q.kind;
     return i.strength>=hand[Math.min(1,hand.length-1)]?'A high bid ('+i.strength+') chooses early. But this card then sits under the Kingdom Card and cannot fight.':
       rank>=hand.length-1?'A cheap bid ('+i.strength+') keeps your strong cards for the Clashes. You may choose late. You can always take your card back.':
       'A middle bid ('+i.strength+') can still win a good Kingdom Card. Your strongest cards stay free for the Clashes.'}
-  if(k==='herald'){const l=mv.loc,inf=DD.LOCS[l][2];const riv=G.pl.filter(p=>p.seat!==s&&p.herald===l).map(p=>shortName(p.seat));
-    return LOCN[l]+' pays +'+inf+' Influence'+(DD.LOCS[l][3]?' and '+lcFirst(DD.LOCS[l][3]):'')+'. '+(riv.length?riv.join(', ')+(riv.length>1?' have':' has')+' a Herald here: win here and you take 1 Influence from each.':'Win this region and claim it, and your Herald earns +1.')}
+  if(k==='herald'){const l=mv.loc,inf=DD.LOCS[LK(l)][2];const riv=G.pl.filter(p=>p.seat!==s&&p.herald===l).map(p=>shortName(p.seat));
+    return LOCN[LK(l)]+' pays +'+inf+' Influence'+(DD.LOCS[LK(l)][3]?' and '+lcFirst(DD.LOCS[LK(l)][3]):'')+'. '+(riv.length?riv.join(', ')+(riv.length>1?' have':' has')+' a Herald here: win here and you take 1 Influence from each.':'Win this region and claim it, and your Herald earns +1.')}
   if(k==='place'||k==='tie'){if(mv.pass)return 'Passing keeps your cards. If everyone passes, nobody wins this region.';const i=cinfo(mv.id);const r=mv.r!=null?REG[mv.r]:'the tied region';
     const hr=G.pl[s].herald>=0?G.pl[s].herald>>1:-1;return 'Strength '+i.strength+' in '+r+(mv.r===hr?' (your Herald waits here)':'')+(i.strength>=7?': a strong card where the prize is worth it.':i.strength<=2?': a cheap card, a bluff that saves better ones.':': a solid middle card.')}
   if(k==='bidRes'){if(mv.t==='return')return 'Nothing on offer is worth a card? Take it back and keep your hand full.';if(mv.t==='steal')return 'Stealing takes a Kingdom Card from a rival. Their card under it goes back to their hand.';const kk=TB.kingdomInfo(mv.kc);return 'It works for you every round you keep it: '+lcFirst(kk.text)+'.'}
-  if(k==='location'){return LOCN[mv.loc]+' pays +'+DD.LOCS[mv.loc][2]+' Influence'+(DD.LOCS[mv.loc][3]?' and '+lcFirst(DD.LOCS[mv.loc][3]):'')+'.'+(G.pl[s].herald===mv.loc?' Your Herald is here: +1 more. You also take 1 from each rival Herald here.':'')}
+  if(k==='location'){return LOCN[LK(mv.loc)]+' pays +'+DD.LOCS[LK(mv.loc)][2]+' Influence'+(DD.LOCS[LK(mv.loc)][3]?' and '+lcFirst(DD.LOCS[LK(mv.loc)][3]):'')+'.'+(G.pl[s].herald===mv.loc?' Your Herald is here: +1 more. You also take 1 from each rival Herald here.':'')}
   if(k==='clashOrder')return 'Your strongest region fights first.';
   if(G.q.t==='menu')return menuWhy(mv);
   if(G.q.t==='sel'){if(mv.t==='seldone')return 'Nothing more here is worth it right now.';
@@ -120,10 +120,10 @@ function thumbFor(m){if(G.q&&G.q.kind==='sirens')return '';if(m.id!=null&&m.id>=
 const pbtn=(m,txt,pulse)=>'<button class="btn pri'+(pulse?' pulse':'')+'" data-a="mv" data-k="'+esc(m.k)+'">'+esc(trim8(String(txt).trim().split(/\s+/)))+'</button>';
 function recBtnText(m){const k=G.q.kind;if(!m)return '';
   if(k==='bid')return 'Bid '+cinfo(m.id).name+' ('+cinfo(m.id).strength+')';
-  if(k==='herald')return 'Herald to '+LOCN[m.loc];
+  if(k==='herald')return 'Herald to '+LOCN[LK(m.loc)];if(k==='beast')return 'Creature to '+LOCN[LK(m.loc)];
   if(k==='place')return 'Play '+cinfo(m.id).name+' ('+cinfo(m.id).strength+') at '+REG[m.r].replace('The ','');
   if(k==='tie')return m.pass?'Pass':'Play '+cinfo(m.id).name;
-  if(k==='location')return 'Claim '+LOCN[m.loc];
+  if(k==='location')return 'Claim '+LOCN[LK(m.loc)];
   if(k==='bidRes')return m.t==='return'?'Take my card back':(m.t==='steal'?'Steal ':'Take ')+TB.kingdomInfo(m.kc).name;
   if(m.t==='done')return doneText();if(m.t==='seldone')return m.label;
   if(G.q.t==='menu'&&m.a==='supp')return 'Send '+m.p.n+' to '+REG[m.p.r].replace('The ','');
@@ -175,7 +175,7 @@ function renderMain(){const el=$('#main'),ft=$('#act');if(!el||!ft)return;const 
 function moreCue(){const el=$('#main');if(!el)return;const on=el.scrollHeight>el.clientHeight+8&&el.scrollTop+el.clientHeight<el.scrollHeight-8;el.classList.toggle('more-below',on)}
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='main')moreCue()},true);
 function menuTitle(q){const ph=menuPhase(q);if(ph==='Day')return G.clash?'Before the Clash in '+REG[G.clash.r]:'Day';return ph?'Your options this '+ph:'Your options'}
-const QNAME={discardPick:'Discard a card',discardDown:'Too many cards',applause:'Set the turn order',flank:'Flank',castle:'Govern',wilderness:'Journey',siteBuy:'Spend Lore',ossuary:'Ash Heap bonus',shrine:'Wishing Well bonus',harvest:'The Favour',rally:'Rally',retreat:'Retreat',ambushCard:'Ambush',occupier:'Choose the occupier',solWell:'Wishing Well',solTorn:'Torn Coats',solTorn2:'Torn Coats',sol11:'Whispering Leaves',sol15:'Black Night',sol21:'Fair Wind',sol28:'Graft 28',slot:'Choose a slot',placeRegion:'Choose a region',placeLoc:'Choose a location',journeyDest:'Journey',brine:'Cards Come Home',edict:'A Tactic',relics:'Purse Council',order:'Turn order'};
+const QNAME={lightUp:'The Leaning Light',lightKeep:'Keep one charm',lightGive:'Who gets the other?',lightTop:'To the top?',lightDrop:'Discard two charms',lightMove:'Move the Light',lightNow:'Lamp Key',charmPlace:'Second Key',ferryGift:'The Sky Ferry',crew:'Choose one of the crew',ferryTac:'Ready a Tactic',ostra:'Captain Ostra',balm:'Sister Balm',rivet:'Rivet flies along',beast:'Place your creature',visit:'Visit or reward?',market:'Take a road card',marketSlot:'The Market is full',advMull:'A new hand?',advPick:'Your first Kingdom Card',advOcc:'Under the card',discardPick:'Discard a card',discardDown:'Too many cards',applause:'Set the turn order',flank:'Flank',castle:'Govern',wilderness:'Journey',siteBuy:'Spend Lore',ossuary:'Ash Heap bonus',shrine:'Wishing Well bonus',harvest:'The Favour',rally:'Rally',retreat:'Retreat',ambushCard:'Ambush',occupier:'Choose the occupier',solWell:'Wishing Well',solTorn:'Torn Coats',solTorn2:'Torn Coats',sol11:'Whispering Leaves',sol15:'Black Night',sol21:'Fair Wind',sol28:'Graft 28',slot:'Choose a slot',placeRegion:'Choose a region',placeLoc:'Choose a location',journeyDest:'Journey',brine:'Cards Come Home',edict:'A Tactic',relics:'Purse Council',order:'Turn order'};
 function titleOf(q){if(q.t==='menu'){const ph=menuPhase(q);return ph?ph+' actions':'Your actions'}if(QNAME[q.kind])return QNAME[q.kind];const t=(q.title||'').replace(/^[^:]*:\s*/,'');return t.length>28?'Your choice':t}
 function promptText(q,s){const t=q.title||'';
   switch(q.kind){case 'bid':return 'Pick a secret bid';
@@ -191,7 +191,7 @@ function shortT(x){x=String(x||'').trim().replace(/\s+/g,' ');const w=x.split(' 
 function placeProgress(){const me=vs();let n=0;for(const R of UI.V.reg)for(const id of R.down)if(id>=0&&ownerOf(id)===me)n++;
   const mv=me>=0?legal(me):[];const rs=[...new Set(mv.map(m=>m.r))];return 'card '+Math.min(3,n+1)+' of 3'+(rs.length===1?', for '+REG[rs[0]]:'')}
 function recLine(s,rm){if(!rm)return '';return '<p class="rec-l">'+ico('star')+'<span><b>Suggested:</b> '+esc(shortRec(rm))+' <span class="why2">'+gloss(UI._recWhy||'')+'</span></span></p>'}
-function shortRec(m){const q=G.q;if(q.kind==='bid')return cinfo(m.id).name+' ('+cinfo(m.id).strength+').';if(q.kind==='herald')return LOCN[m.loc]+'.';if(q.kind==='place'||q.kind==='tie')return m.pass?'pass.':cinfo(m.id).name+(m.r!=null?' at '+REG[m.r]:'')+'.';if(q.kind==='location')return LOCN[m.loc]+'.';if(m.t==='done')return 'finish this step.';if(m.t==='act'&&m.a!=='supp')return m.label.replace(/:.*$/,'')+'.';if(m.t==='act')return m.label+'.';return m.label.replace(/\.$/,'')+'.'}
+function shortRec(m){const q=G.q;if(q.kind==='bid')return cinfo(m.id).name+' ('+cinfo(m.id).strength+').';if(q.kind==='herald')return LOCN[LK(m.loc)]+'.';if(q.kind==='place'||q.kind==='tie')return m.pass?'pass.':cinfo(m.id).name+(m.r!=null?' at '+REG[m.r]:'')+'.';if(q.kind==='location')return LOCN[LK(m.loc)]+'.';if(m.t==='done')return 'finish this step.';if(m.t==='act'&&m.a!=='supp')return m.label.replace(/:.*$/,'')+'.';if(m.t==='act')return m.label+'.';return m.label.replace(/\.$/,'')+'.'}
 function heraldDots(l){const o=G.pl.filter(p=>p.herald===l);return o.length?'<span class="hd">'+o.map(p=>'<i style="background:'+fcol(p.seat)+'" title="'+esc(p.name)+'"></i>').join('')+'</span>':''}
 function orderChips(o){return '<span class="oc">'+o.map((r,i)=>'<i>'+['I','II','III'][i]+'</i>'+esc(REG[r].replace('The ',''))).join('<em>›</em>')+'</span>'}
 // Kingdom Card offers (bid resolution)

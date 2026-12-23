@@ -152,7 +152,7 @@ body.wide #line{padding:7px 12px}body.wide #lt{font-size:1.1em}
 body.wide .krows{overflow-y:auto;max-height:100%}
 #turn{display:none;position:fixed;inset:0;z-index:99;background:#4a281d;place-items:center;font:400 24px/1.3 var(--hd);text-align:center;padding:20px}body.side #turn{display:grid}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
-body.tall .comp .dc{display:grid;grid-template-columns:126px 1fr;column-gap:12px;--cw:122px;align-content:center}body.tall .comp .card{grid-row:1/3}body.tall .comp .say{align-self:center}
+body.tall .comp .dc{display:grid;grid-template-columns:86px 1fr;column-gap:10px;--cw:82px;padding:3px 5px;row-gap:3px;align-content:center}body.tall .comp .card{grid-row:1/3}body.tall .comp .say{align-self:center}
 body.tall #rt{top:9px}body.tall #ro{top:9px}
 #lt.sm{font-size:14px;line-height:1.14}
 body.tall .roll{font-size:25px}
@@ -162,8 +162,10 @@ body.tall #win .row{min-height:44px}
 .slim .pt td,.slim .pt th{padding:2px}.slim .ch{padding:0 4px;font-size:14px}
 body.wide .many .rs{display:grid;grid-template-columns:repeat(3,auto);gap:4px 10px}body.wide .many .r1 br{display:none}body.wide .many .r1 em{margin-left:4px}
 body.t.w #title{visibility:hidden}
+body.tall #title{gap:9px;padding-bottom:0}body.tall #title .tp{font-size:16px;padding:7px 12px}body.tall #title .tp.known{display:none}@media (max-height:700px){body.tall #title .tp{display:none}}body.tall #title .btn{min-height:52px}
 /* ten first cards on the big laptop: words beside the card, both rows and all buttons in view */
-body.wide .ten .dc{display:grid;grid-template-columns:var(--cw) 1fr;column-gap:12px;align-items:center;--cw:calc(var(--dw)*.52)}body.wide .ten .card{grid-row:1/3}
+body.wide .ten{gap:10px}body.wide .ten .dc{--cw:158px;gap:4px;padding:6px 9px}body.wide .ten .pick{padding:6px}
+body.tall .comp.small{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}body.tall .small .dc{display:block;padding:3px;--cw:84px}body.tall .small .card{height:118px;width:100%}body.tall .small .dc.on{outline:3px solid #ffc861;outline-offset:-1px}body.tall .small .dc{position:relative}body.tall .comp .card .nm{display:none}body.tall .small .dc.on::after{content:'Kept';position:absolute;left:50%;top:44%;transform:translateX(-50%);padding:2px 9px;border-radius:7px;background:#ffc861;color:var(--ink);font-weight:700;font-size:15px}body.tall .small .say,body.tall .small .pick{display:none}.rdg{min-height:5.200em;margin:8px 2px 0}
 /* a window is modal: the table behind it takes no taps */
 body.w :is(#pl,#bar,#riv,#left,#right,#line,#mat,#hand) *{pointer-events:none}
 .dc .nm,.big .nm,body.wide #hand .nm{white-space:normal;font-size:1.02em}.dc .say{font-size:max(15px,1em)}
@@ -176,6 +178,10 @@ body.wide #lt.sm{font-size:15px;line-height:1.15}
 /* laptop: the boards stand on posts in the ground, they do not hang in the sky */
 .post{position:absolute;top:24px;bottom:4px;width:16px;border-radius:3px;background:linear-gradient(90deg,#7a4a33,#5a3324 55%,#33190f);z-index:-1}.post::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-7px;height:14px;border-radius:50%;background:rgba(40,12,14,.45);z-index:-1}
 #left,#right{isolation:isolate}
+/* the eye stays: the boards stand low, near the line and the hand; a window's words, cards and buttons share one middle */
+#todo{flex:0 0 42%;display:flex;flex-direction:column;gap:8px;max-height:100%;pointer-events:none}#todo #acts{flex:0 1 auto;min-height:0;overflow-y:auto}#todo h4{margin-top:0}
+body.wide #left.low,body.wide #right.low{align-items:flex-end;padding-bottom:34px}.low .post{top:calc(100% - 150px)}body.wide #lt{text-align:center;flex:1}
+body.wide #win .hd h2,body.wide #win .bd>p{text-align:center}body.wide #win .bd>p{margin-left:auto;margin-right:auto}body.wide #win .ft{justify-content:center;gap:22px}body.wide #win .ft .sp{flex:0 1 auto;min-width:0}
 /* four rivals: everything they own still fits on their mats */
 body.wide .many.n4 .rm{gap:7px;padding:6px 8px}body.wide .n4 .por{width:42px;height:42px}body.wide .n4 .r1{font-size:1em}body.wide .n4 .r1 .cu{font-size:14px}body.wide .n4 .rs{gap:4px 6px}body.wide .n4 .who{min-width:78px}body.wide .n4 .r1 em{margin-left:1px}
 body.tall .n4 .rm{padding:3px;gap:4px;border-left-width:4px!important}body.tall .n4 .por{width:28px;height:28px}body.tall .n4 .who b{font-size:14px}

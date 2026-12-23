@@ -6,7 +6,7 @@ function bfModel(s,mv,rm){const q=G.q,k=q.kind;const M={s,q,mv,rec:rm,kind:'othe
   for(const m of mv){if(m.id!=null&&m.id>=0)M.use.add(m.id);if(typeof m.v==='number'&&m.v>=0&&m.v<10000)M.use.add(m.v)}
   if(q.t==='menu'){M.kind='menu';M.use=new Set();M.regs=[...new Set(mv.filter(m=>m.t==='act'&&m.a==='supp'&&m.p&&m.p.n===1).map(m=>m.p.r))];M.powers=visibleActs(mv).filter(m=>m.t==='act'&&m.a!=='supp')}
   else if(k==='bid'||k==='bidRes'||k==='place'||k==='tie'||k==='clashOrder')M.kind=k;
-  else if(k==='herald'||k==='location'||k==='sol21'){M.kind=k==='sol21'?'location':k;M.locs=mv.filter(m=>m.loc!=null).map(m=>m.loc)}   // sol21 (Fair Wind): the Locations glow and a tap on one chooses it
+  else if(k==='herald'||k==='location'||k==='sol21'||k==='beast'||k==='lightMove'||k==='charmPlace'){M.kind=k==='herald'||k==='location'?k:'location';M.locs=mv.filter(m=>m.loc!=null).map(m=>m.loc)}   // sol21 (Fair Wind): the Locations glow and a tap on one chooses it
   if(M.kind!=='bid'&&M.kind!=='place'&&M.kind!=='tie'&&M.kind!=='other')M.use=new Set();
   // Autumn on the table: the hand cards that can Govern or Journey glow; tap one for its choices (UI.cfg.oldAutumn = the Powers list only)
   if(autOn()&&M.kind==='menu'&&menuPhase(q)==='Autumn'){M.aut=true;for(const m of mv)if(m.t==='act'&&(m.a==='govern'||m.a==='journey')&&m.p&&m.p.id!=null)M.use.add(m.p.id);M.powers=M.powers.filter(m=>m.a!=='govern'&&m.a!=='journey')}
@@ -96,7 +96,7 @@ function locRect(l){try{const p=MAP.m.locPos(LOCID[l]);const c=mapToClient(p.x,p
 function regionRect(r){const b=REGBOX[r];const a=mapToClient(b.x,b.y),c=mapToClient(b.x+b.w,b.y+b.h);return {left:a.x,top:a.y,width:c.x-a.x,height:c.y-a.y}}
 function mapToClient(x,y){const el=MAP.m.el,M=el.getScreenCTM&&el.getScreenCTM();if(!M)return {x:0,y:0};return {x:M.a*x+M.e,y:M.d*y+M.f}}
 function mapPt(cx,cy){try{const M=MAP.m.el.getScreenCTM();return M?{x:(cx-M.e)/M.a,y:(cy-M.f)/M.d}:null}catch(e){return null}}
-function locFromText(t){for(let l=0;l<6;l++)if(t.indexOf(LOCN[l])>=0)return l;return -1}
+function locFromText(t){for(let l=0;l<6;l++)if(t.indexOf(LOCN[LK(l)])>=0)return l;return -1}
 function bfNews(c){if(!ANIM)return;
   for(const it of c.items){const m=it.m;if(!m||(m.k!=='inf'&&m.k!=='steal'))continue;
     const doPop=(seat,n)=>{if(!n)return;let rect=null;const l=locFromText(it.text||'');if(l>=0)rect=locRect(l);else if(G.clash&&G.clash.r!=null)try{const R=regionRect(G.clash.r);rect={left:R.left+R.width/2,top:R.top+R.height/2,width:0,height:0}}catch(e){}
@@ -170,7 +170,7 @@ document.addEventListener('pointerdown',e=>{if(!G||!UI.started)return;const tg=e
 // ---------------------------------------------------------------- long-press: a small tooltip near the thing (8 words or fewer)
 const LOC_SHORT=['Govern','Journey','Favour','','Deck bottom','Recover cards'];
 function tipFor(kind,arg){const V=UI.V;if(!V)return '';
-  if(kind==='loc'){const l=arg;const hd=G.pl.filter(p=>p.herald===l).map(p=>'<i class="td" style="background:'+fcol(p.seat)+'"></i>').join('');return '<b>'+esc(LOCN[l])+'</b> <em>+'+DD.LOCS[l][2]+'</em> '+esc(LOC_SHORT[l])+(hd?' '+hd:'')}
+  if(kind==='loc'){const l=arg;const hd=G.pl.filter(p=>p.herald===l).map(p=>'<i class="td" style="background:'+fcol(p.seat)+'"></i>').join('');return '<b>'+esc(LOCN[LK(l)])+'</b> <em>+'+DD.LOCS[LK(l)][2]+'</em> '+esc(LOC_SHORT[LK(l)])+(hd?' '+hd:'')}
   if(kind==='region'){const r=arg;const bk=UI.clashBrk&&UI.clashBrk[r];
     if(bk&&UI.clashRes[r])return '<b>'+esc(REG[r].replace('The ',''))+'</b> '+youFirst(bk.parts).map(s=>esc(s===vs()?'You':sideName(s))+' <b>'+bk.tot[s]+'</b>'+(bk.brk&&bk.brk[s]&&bk.brk[s].length?' = '+bk.brk[s].map(x=>x.n).join('+').replace(/\+-/g,'−'):'')).join(' · ');
     const R=V.reg[r];const parts=youFirst(V.pl.map(p=>p.seat)).map(s=>{let known=0,unk=0;for(const id of R.up)if(ownerOf(id)===s)known+=cinfo(id).strength;for(const id of R.down)if(ownerOf(id)===s){if(id>=0)known+=cinfo(id).strength;else unk++}

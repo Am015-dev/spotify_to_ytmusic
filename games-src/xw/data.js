@@ -46,23 +46,29 @@ function buildDamageDeck(){const d=[];const n=G&&G.ex&&G.ex.x13?'x2':'x';for(con
 const EXPS=[];// filled by exp.js
 function pilotCost(e){return PILOTS[e.p].pts+(e.u||[]).reduce((a,u)=>a+UPGRADES[u].pts,0)}
 function squadCost(sq){return sq.reduce((a,e)=>a+pilotCost(e),0)}
-function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk||P.pod)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||P.fac===2&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
-const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot);// one slot may take three kinds of card
+function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk||P.pod)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||(P.fac===2||P.own)&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
+const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot)||sl==='Tb'&&!!U.tow||sl==='C4'&&U.slot==='C'&&U.pts<=4;// one slot may take three kinds of card
 function upgradesFor(pk,ex){const P=PILOTS[pk];return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return P.u.includes(U.slot)&&(!U.ex||(ex&&ex[U.ex]))&&(!U.only||U.only(P))})}
 // a random legal squadron up to the point limit (unique names only once)
 // unique cards: a pilot and a crew card of the same character share one name (uid) and can't both be fielded [#8]
 const uname=X=>X.uid||X.n;
+// a refit that takes slots away (rm) also takes the cards in them
+const lostSlots=us=>us.flatMap(u=>UPGRADES[u]&&UPGRADES[u].rm||[]),keptUps=us=>{const r=lostSlots(us);return us.filter(u=>!r.includes(UPGRADES[u].slot))};
 // a random legal squadron up to the point limit (unique names only once)
 function randomSquad(f,limit,ex,r){r=r||(n=>Math.floor(Math.random()*n));const pool=factionPilots(f,ex);const sq=[],used=new Set();let cost=0,guard=0;
   while(guard++<60){const opts=pool.filter(k=>PILOTS[k].pts+cost<=limit&&!(PILOTS[k].uniq&&used.has(uname(PILOTS[k]))));if(!opts.length)break;const k=opts[r(opts.length)];const e={p:k,u:[]};cost+=PILOTS[k].pts;if(PILOTS[k].uniq)used.add(uname(PILOTS[k]));sq.push(e)}
   // spend leftover points on upgrades, one per slot (a title that adds a slot adds it to the list)
-  for(const e of sq){const slots=PILOTS[e.p].u.slice();for(const s of slots){const ups=upgradesFor(e.p,ex).filter(k=>slotFits(s,UPGRADES[k])&&!e.u.includes(k)&&!(UPGRADES[k].uniq&&used.has(uname(UPGRADES[k])))&&UPGRADES[k].pts+cost<=limit);if(ups.length&&r(3)){const u=ups[r(ups.length)];e.u.push(u);cost+=UPGRADES[u].pts;if(UPGRADES[u].uniq)used.add(uname(UPGRADES[u]));slots.push(...addedSlots(UPGRADES[u]))}}}
+  for(const e of sq){const slots=PILOTS[e.p].u.slice();for(const s of slots){const ups=upgradesFor(e.p,ex).filter(k=>slotFits(s,UPGRADES[k])&&!e.u.includes(k)&&!(UPGRADES[k].uniq&&used.has(uname(UPGRADES[k])))&&UPGRADES[k].pts+(UPGRADES[k].must?UPGRADES[UPGRADES[k].must].pts:0)+cost<=limit);if(ups.length&&r(3)){const u=ups[r(ups.length)];e.u.push(u);cost+=UPGRADES[u].pts;if(UPGRADES[u].uniq)used.add(uname(UPGRADES[u]));slots.push(...addedSlots(UPGRADES[u]));if(UPGRADES[u].rm){const kept=keptUps(e.u);cost-=e.u.filter(x=>!kept.includes(x)).reduce((a,x)=>a+UPGRADES[x].pts,0);e.u=kept}const w=UPGRADES[u].must;if(w){e.u.push(w);cost+=UPGRADES[w].pts}}}}
   return sq}
 const CORE_DUEL=[[{p:'kael',u:['u_plasma','u_tinker']}],[{p:'knife',u:[]},{p:'slate',u:[]}]];// the core-set learning battle: one heavy fighter against two light fighters
 // the learning game behind "First game" (bench-first.js): one heavy fighter against two light fighters, no upgrades, normal start; no round limit (base rules: fight to destruction)
 const FIRST_GAME={sq:[[{p:'ember',u:[]}],[{p:'nightjar',u:[]},{p:'drill',u:[]}]],ex:{}};
 // the standard game's squadrons, ready to fly: exactly 100 points a side
 const READY=[[{p:'kael',u:[]},{p:'brink',u:[]},{p:'ember',u:['u_juke']},{p:'cadet',u:[]}],['knife','hex','nightjar','onyx','slate','slate','drill'].map(p=>({p,u:[]}))];
+// ready-made 100-point squadrons that show one box each: READYX[box][side], filled by the box files
+// no box picked: readySquad (boxes.js) draws a pair from the boxes that are on
+const readyOf=(f,ex)=>ex&&ex.ready&&ex[ex.ready]&&READYX[ex.ready]?READYX[ex.ready][f]:readySquad(f,G.fac,ex||{},G.seed);
+const READYX={},rdy=t=>t.split(' ').map(x=>{const [p,...u]=x.split('+');return {p,u}});
 function defaultSquad(f){return f===0?CORE_DUEL[0]:CORE_DUEL[1]}
 // the three core-set missions (names are ours). sq: default squadrons per faction; win: objective text per faction
 const MISSIONS={
@@ -70,7 +76,7 @@ const MISSIONS={
   drive:{n:'Broken Drive',d:'A crippled ship hides among rocks until its drive works again.',win:['Survive, then leave over either player\'s edge from round 5 on.','Destroy the disabled ship.'],sq:{f0:[{p:'kael',u:['u_will']}],f1:[{p:'nightjar',u:[]},{p:'knife',u:['u_dead']}]}},
   relay:{n:'Silent Relay',d:'Raiders scan satellites and run home with the data.',win:['Destroy every raider before the data gets home.','Scan every satellite, then fly a carrier off your own edge.'],sq:{f0:[{p:'ember',u:['u_plasma','u_juke']}],f1:[{p:'onyx',u:['u_will']},{p:'slate',u:[]}]}}};
 const SIZES=[
-  {k:'ready',n:'Ready squadrons 100',d:'a fixed squadron for each side',squad:(f,ex)=>READY[f]?readySquad(f,G.fac,ex,G.seed).map(e=>({p:e.p,u:e.u.slice()})):randomSquad(f,100,ex,n=>rnd(n))},
+  {k:'ready',n:'Ready squadrons 100',d:'a fixed squadron for each side',squad:(f,ex)=>READY[f]?readyOf(f,ex).map(e=>({p:e.p,u:e.u.slice()})):randomSquad(f,100,ex,n=>rnd(n))},
   {k:'core',n:'Core duel',d:'1 heavy fighter vs 2 light fighters',squad:(f,ex)=>f===0?CORE_DUEL[0].map(e=>({p:e.p,u:e.u.slice()})):f===1?CORE_DUEL[1].map(e=>({p:e.p,u:[]})):randomSquad(f,36,ex,n=>rnd(n))},
   {k:'sk60',n:'Skirmish 60',d:'random 60-point squadrons',squad:(f,ex)=>randomSquad(f,60,ex,n=>rnd(n))},
   {k:'std',n:'Standard 100',d:'random 100-point squadrons',squad:(f,ex)=>randomSquad(f,100,ex,n=>rnd(n))},

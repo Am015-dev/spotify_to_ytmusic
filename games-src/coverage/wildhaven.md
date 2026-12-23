@@ -210,7 +210,7 @@
 | Several rivals tie for the highest appeal (or conservation): the attacker chooses which one is hit |  | in | logic-test.js R770 |
 | Double token: the second action may be declined, the token is spent either way |  | in | logic-test.js R769 |
 
-### Ravine Maps (2022, off by default): not started
+### Ravine Maps (2022, on by default: our two own maps are in the deal (New maps)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -225,7 +225,7 @@
 | Zone rewards | combination: a left-edge project bonus completes one zone; a reptile house or aquarium across two zones counts twice | missing: Not copied by decision; our maps have their own power (tests/sea-test.js M2). |  |
 | Cards are in the zoo only when played | exception: map 10: 3 dig bonuses; a dug-out animal slid under the map counts for its top icons only and cannot be released | missing: Not copied by decision; our maps have their own power (tests/sea-test.js M2). |  |
 
-### Sea Wing (2023, off by default): not started
+### Sea Wing (2023, on by default (Sea Wing, our own design, finished as designed; the missing rows are published parts we do not copy, nobody meets them)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -280,7 +280,7 @@
 | Turn order, end, final score, player counts | combination: unchanged | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. unchanged | tests/sea-test.js S27 |
 | Map boxes used together with this one | combination: all maps stay usable; on map 9 a two-zone aquarium counts twice | missing: Not copied by decision; our box has no such rule. |  |
 
-### Five Plots (2024, off by default): not started
+### Five Plots (2024, not built, not finished yet): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -296,7 +296,7 @@
 | Sponsors need the Sponsors action | exception: map 14: bonuses search for sponsors and play one free | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
 | Strength is raised only with X-tokens | adds: map 15: after the top project reward, discard a card to raise it | missing: Not built: published boards are not traced; five more own maps are still to be designed. |  |
 
-### Guest Cards (2024, off by default): not started
+### Guest Cards (2024, on by default (Guests)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -309,7 +309,7 @@
 | Petting animal: +3 appeal per petting icon | adds: this one gives 2 more when the petting yard touches water | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. the hen draws a card | tests/sea-test.js G2 |
 | No trigger on person sponsors | adds: each one played anywhere pays 2 money and 1 appeal; 5 in your zoo: 1 conservation at the end | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip pays per animal kind and each break | tests/sea-test.js G3 |
 
-### Game Hall (2026, off by default): not started
+### Game Hall (2026, on by default (Guests)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -319,7 +319,7 @@
 |---|---|---|---|
 | 15 unique buildings | adds: one more building; function not public | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. end: 1 conservation when 4 other buildings touch it | tests/sea-test.js G4 |
 
-### Redrawn Maps (2026, off by default): not started
+### Redrawn Maps (2026, nothing public to build): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
