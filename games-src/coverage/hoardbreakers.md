@@ -104,13 +104,13 @@
 | Treasures: things | 20 | 20 | in | LIST |
 | Treasures: luck, works at once | 20 | 20 | in | LIST |
 | Treasures: blessings | 5 | 5 | in | LIST |
-| Treasures of the adventures | 10 | 0 | missing: Comes with the stops that need it | LIST |
-| Villains | 8 | 5 | part: In: the Host, Doctor Thimble, Kasper, Old Mould, Rattlewing. Missing: Aunt Mirre, the Forester, Patch | LIST |
+| Treasures of the adventures | 10 | 6 | part: In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public | LIST |
+| Villains | 8 | 8 | in | LIST |
 | Heroes, two levels each | 5 | 0 | missing: The five heroes of the first box play here until then | LIST |
 | Power cards, ten a hero | 50 | 0 | missing | LIST |
 | Tiles of the stack | 40 | 40 | in | BOOK |
 | Walls and arrow of each tile | 40 | 0 | not public: Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows | BOOK |
-| Adventures of the box | 13 | 7 | part: In: 1 to 6 and 10 | BOOK |
+| Adventures of the box | 13 | 9 | part: In: 1 to 6, 10, 12 and 13 | BOOK |
 | Extra adventures, published on the web and in a contest | 6 | 0 | missing | BOOK |
 | Adventures for this box and the first together | 3 | 0 | missing | BOOK |
 | Promo villain cards | 2 | 0 | missing | LIST |
@@ -120,10 +120,11 @@
 | The jar with the heart | 1 | 1 | in | BOOK |
 | Cold breath marker | 1 | 1 | in | BOOK |
 | The lamp | 1 | 1 | in | BOOK |
-| Coffin tokens | 10 | 0 | missing: Comes with the stops that need it | BOOK |
+| Coffin tokens | 10 | 10 | in | BOOK |
+| How many coffins are his | 1 | 0 | not public: Searched book, index, photos. Ours: 3 of 10 | BOOK |
 | Time tokens | 5 | 0 | missing: Comes with the stops that need it | BOOK |
 | Monster number tokens | 40 | 0 | missing: Comes with the stops that need it | BOOK |
-| Item tokens | 17 | 0 | missing: Comes with the stops that need it | BOOK |
+| Item tokens | 17 | 6 | part: The six of stop 12 | BOOK |
 | Reaction tokens | 6 | 0 | missing: Comes with the stops that need it | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -158,12 +159,18 @@
 | Stop 10: experience of all monsters buys encounters off | exception: Not that of undead; it still counts for level 2 | in | dusk-test.js: The Way Out Is Shut |
 | Stop 10: a shuffled encounter deck | replaces: Ten named cards go into the top twenty | in | dusk-test.js: The Way Out Is Shut |
 | Stop 10: one special tile | adds: Two: the nook as tile 6 to 10, the stair as 11 to 14; all leave by the stair | in | dusk-test.js: The Way Out Is Shut |
+| Heroes are pushed away from the figure | adds: Aunt Mirre: to a corner crypt by lot, without one a neighbour tile; the Forester 2 tiles; Patch deeper | in | dusk-test.js: Aunt Mirre; The Forester; Patch |
+| A figure never heals by itself | exception: The Forester heals 1 every time he acts, until the silver knife strikes at him | in | dusk-test.js: The Forester |
+| Stop 12: one villain | adds: Two: a guard drawn from five in the circle (tile 5 to 8), then the Host by the stair (9 to 12); his crypt stays out | in | dusk-test.js: First night: circle |
+| Stop 12: treasures come from beaten monsters | adds: Each new black arrow also brings one of six things; who ends a move next to it has it | in | dusk-test.js: First night: a black arrow |
+| A treasure works at once and is gone | adds: Knife, stake, shackles leave a mark on the figure that stays | in | dusk-test.js: things against the Host |
+| Stop 13: a new tile brings a monster | adds: A hidden coffin as well: end a move next to it to look, then a blow breaks it | in | dusk-test.js: Last night |
+| Stop 13: hit points do not come back | exception: 2 at the start of every villain phase on a tile with a whole coffin; all of them when his crypt is found | in | dusk-test.js: Last night |
+| Stop 13: beat the villain | adds: And no coffin left on the table | in | dusk-test.js: Last night |
 | Stop 4: no clock | adds: After the seventh white arrow an encounter every turn | in | dusk-test.js: Robbing the Host |
 | Stop 7: the usual goal | adds: One hero after the other, three villains, no surges | missing |  |
 | Stop 8: the usual goal | adds: Five by five field with number tokens | missing |  |
 | Stop 9: the usual goal | adds: Tiles laid before the start, monsters walk to the village, 5 lives | missing |  |
 | Stop 11: the usual goal | adds: Calm the sewn man three times with hidden things | missing |  |
-| Stop 12: the usual goal | adds: A guard by lot, then the Host; useful things at black arrows | missing |  |
-| Stop 13: the usual goal | adds: Ten coffins, the Host heals beside whole ones | missing |  |
 | Stops 14 to 19: the usual goal | adds: Six extra adventures | missing |  |
 | Both boxes: the usual goal | combination: Three adventures with a mixed deck of both, five surges for all three | missing |  |

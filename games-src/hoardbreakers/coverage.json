@@ -627,18 +627,17 @@
     {
      "what": "Treasures of the adventures",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "part",
      "source": "LIST",
-     "note": "Comes with the stops that need it"
+     "note": "In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public"
     },
     {
      "what": "Villains",
      "published": 8,
-     "ours": 5,
-     "state": "part",
-     "source": "LIST",
-     "note": "In: the Host, Doctor Thimble, Kasper, Old Mould, Rattlewing. Missing: Aunt Mirre, the Forester, Patch"
+     "ours": 8,
+     "state": "in",
+     "source": "LIST"
     },
     {
      "what": "Heroes, two levels each",
@@ -673,10 +672,10 @@
     {
      "what": "Adventures of the box",
      "published": 13,
-     "ours": 7,
+     "ours": 9,
      "state": "part",
      "source": "BOOK",
-     "note": "In: 1 to 6 and 10"
+     "note": "In: 1 to 6, 10, 12 and 13"
     },
     {
      "what": "Extra adventures, published on the web and in a contest",
@@ -744,10 +743,17 @@
     {
      "what": "Coffin tokens",
      "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "How many coffins are his",
+     "published": 1,
      "ours": 0,
-     "state": "missing",
+     "state": "not public",
      "source": "BOOK",
-     "note": "Comes with the stops that need it"
+     "note": "Searched book, index, photos. Ours: 3 of 10"
     },
     {
      "what": "Time tokens",
@@ -768,10 +774,10 @@
     {
      "what": "Item tokens",
      "published": 17,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "part",
      "source": "BOOK",
-     "note": "Comes with the stops that need it"
+     "note": "The six of stop 12"
     },
     {
      "what": "Reaction tokens",
@@ -1024,6 +1030,70 @@
      "source": "BOOK"
     },
     {
+     "rule": "Heroes are pushed away from the figure",
+     "change": "Aunt Mirre: to a corner crypt by lot, without one a neighbour tile; the Forester 2 tiles; Patch deeper",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Aunt Mirre; The Forester; Patch",
+     "source": "LIST"
+    },
+    {
+     "rule": "A figure never heals by itself",
+     "change": "The Forester heals 1 every time he acts, until the silver knife strikes at him",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: The Forester",
+     "source": "LIST"
+    },
+    {
+     "rule": "Stop 12: one villain",
+     "change": "Two: a guard drawn from five in the circle (tile 5 to 8), then the Host by the stair (9 to 12); his crypt stays out",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: First night: circle",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 12: treasures come from beaten monsters",
+     "change": "Each new black arrow also brings one of six things; who ends a move next to it has it",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: First night: a black arrow",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A treasure works at once and is gone",
+     "change": "Knife, stake, shackles leave a mark on the figure that stays",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: things against the Host",
+     "source": "LIST"
+    },
+    {
+     "rule": "Stop 13: a new tile brings a monster",
+     "change": "A hidden coffin as well: end a move next to it to look, then a blow breaks it",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Last night",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 13: hit points do not come back",
+     "change": "2 at the start of every villain phase on a tile with a whole coffin; all of them when his crypt is found",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: Last night",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 13: beat the villain",
+     "change": "And no coffin left on the table",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Last night",
+     "source": "BOOK"
+    },
+    {
      "rule": "Stop 4: no clock",
      "change": "After the seventh white arrow an encounter every turn",
      "kind": "adds",
@@ -1058,22 +1128,6 @@
     {
      "rule": "Stop 11: the usual goal",
      "change": "Calm the sewn man three times with hidden things",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
-    },
-    {
-     "rule": "Stop 12: the usual goal",
-     "change": "A guard by lot, then the Host; useful things at black arrows",
-     "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
-    },
-    {
-     "rule": "Stop 13: the usual goal",
-     "change": "Ten coffins, the Host heals beside whole ones",
      "kind": "adds",
      "state": "missing",
      "test": "",

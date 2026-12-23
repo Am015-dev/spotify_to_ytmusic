@@ -6,7 +6,7 @@ function toss() { seed = (seed * 48271) % 2147483647; return seed / 2147483647; 
 function mix(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(toss() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 var tileAt = function (o) { return E.key(o.x, o.y); }, sum = function (a, f) { return a.reduce(function (s, x) { return s + f(x); }, 0); };
 L.hide = function (G, no) {   // a copy with everything unknown shuffled; what the rules tell the players stays: the candle on top, the range of the goal tile
-  seed = (no * 7907 + 13) % 2147483646 + 1; var C = E.clone(G), c = C.c, top; C.rng = Math.floor(toss() * 2147483647) | 0; [C.mon, C.tr, C.tokD || [], C.doors || [], C.roomD || []].forEach(mix); for (var k in C.rooms) mix(C.rooms[k]);
+  seed = (no * 7907 + 13) % 2147483646 + 1; var C = E.clone(G), c = C.c, top; C.rng = Math.floor(toss() * 2147483647) | 0; [C.mon, C.tr, C.tokD || [], C.doors || [], C.roomD || []].forEach(mix); for (var k in C.rooms) mix(C.rooms[k]); if (c.box) E.AT.veil(C, mix);
   top = C.encD.length && D.E[C.encD[C.encD.length - 1]].back === 1 ? C.encD.pop() : null; mix(C.encD); if (top) C.encD.push(top);
   var goal = function (t) { return D.TILE[t].kind || t === c.tile || t === c.tile2; }, special = C.stack.filter(goal), rest = special.slice(); C.stack = mix(C.stack.filter(function (t) { return !goal(t); }));
   [[c.tile, c.at], [c.tile2, c.at2]].filter(function (q) { return q[0] && special.indexOf(q[0]) >= 0; }).sort(function (a, b) { return a[1][0] - b[1][0]; }).forEach(function (q) { var lo = Math.max(0, q[1][0] - 1 - C.laid), hi = Math.max(lo, q[1][1] - 1 - C.laid); C.stack.splice(lo + Math.floor(toss() * (hi - lo + 1)), 0, q[0]); rest.splice(rest.indexOf(q[0]), 1); });
