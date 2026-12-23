@@ -63,7 +63,7 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   if(UI.charmAsk&&!UI.busy)return out(trayHTML('',{log:false}));if(UI.fg&&UI.fg.win&&!UI.busy)return mats+'<div class="mymat"></div>';const fg=UI.fg&&FG.line();
   if(G.over&&!UI.busy)return out(trayHTML('<b>The voyage is over.</b>'),`<div class="ps-main"><div class="ps-ctl">${PH.ovHide===G.over?'<button class="pb pri" data-ph="showover">See the result</button>':''}<button class="pb" data-a="again">Play again</button></div></div>`);
   if(UI.busy){const meOut=humans().length===1&&!NET.on&&me>=0&&G.ships[me]&&!afloat(me),mineNow=UI.curTurn===me;
-    if(UI.rollWait)return out(trayHTML(fg||'<b>Your turn.</b> A 6, 7 or 8 wakes the leviathans.',{log:false}),phIdleHand()+'<div class="ps-ctl solo"><button class="pb pri" data-a="roll">Roll the dice</button></div>');
+    if(UI.rollWait)return out(trayHTML(fg||'<b>Roll the dice.</b> 6 to 8 wakes leviathans.',{log:false}),phIdleHand()+'<div class="ps-ctl solo"><button class="pb pri" data-a="roll">Roll the dice</button></div>');
     return out(trayHTML(said||'The sea moves.',{bad}),phIdleHand()+`<div class="ps-ctl solo"><button class="pb" data-a="skip">${meOut?'See the result':humans().length===1&&!NET.on&&!mineNow?'Skip to my turn':'Skip'}</button></div>`)}
   if(d<0)return out(trayHTML('The sea moves.'));
   const dh=G.seats[d].human,name=`<b>${esc(nm(d))}</b>`;
@@ -72,8 +72,9 @@ function phStripHTML(){if(!G||!UI.started)return '';for(const e of document.quer
   if(!dh)return out(trayHTML(name+(G.phase==='setup'?' picks a start.':' picks a tile.'),{who:d}),phIdleHand()+`<div class="ps-ctl solo">${UI.pause||!humans().length?`<button class="pb" data-a="pause">${UI.pause?'Resume':'Pause'}</button>`:humans().length===1&&!NET.on?'<button class="pb" data-a="skip">Skip to my turn</button>':''}</div>`);
   const who=hotSeat()?name+': ':'';
   if(G.q)return out(trayHTML(PH.toast?esc(PH.toast):who+'Answer the card.',{who:d}));
-  if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'<b>Start here?</b> Tap again: other mark.',{who:d,log:false}),(slot&&!wide()?'':phIdleHand())+'<div class="ps-ctl solo"></div>');
-    return out(trayHTML(PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.',{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
+  if(G.phase==='setup'){if(PH.pop==='start')return out(trayHTML(PH.toast?esc(PH.toast):'Your junk waits on its mark.',{who:d,log:false}),(slot&&!wide()?'':phIdleHand())+'<div class="ps-ctl solo"></div>');
+    const ask=PH.toast?esc(PH.toast):fg||who+'<b>Tap a square on the edge</b> to start there.';if(wide()&&!lessonOn())PH.sea=ask;
+    return out(trayHTML(PH.sea?'':ask,{who:d,log:false}),phIdleHand()+'<div class="ps-ctl solo"></div>')}
   const c=phPlaceCtx();if(!c)return out(trayHTML('The sea moves.'));
   const {d:dd,K,hand,sel,pl}=c,can=pl.length>0&&!!sel;let tiles='';
   hand.forEach((card,t)=>{const on=can&&sel.t===t;
@@ -94,7 +95,8 @@ const lessonOn=()=>{try{return !!(typeof GXST!=='undefined'&&GXST.active())}catc
 // the other captains' mats across the table: who they are, afloat or sunk, and their tiles face down
 function matsHTML(){const me=youSeat();return `<div class="ps-rivals">${G.order.filter(i=>i!==me||hotSeat()).map(i=>{const S=G.ships[i],n=(G.hands[i]||[]).length,up=afloat(i),now=(UI.busy&&UI.curTurn===i&&G.phase!=='setup')||(!UI.busy&&sideToAct()===i),f=faceOf(nm(i)),pic=f||junkURL(colIx(i),{uid:'mt'+i});
     return `<button type="button" class="mat${up?'':' sunk'}${now?' now':''}" data-gx="crewd"><img class="face${f?'':' boat'}" alt="" src="${pic}"><span class="who">${dot(i)}<b>${esc(nm(i))}</b>${G.team&&me>=0?`<em>${G.team[i]===G.team[me]?'Your partner':'Rival'}</em>`:''}</span>${up?`<span class="backs" aria-label="${n} tiles">${Array(n).fill(cardBack()).join('')}</span>`:'<span class="gone">Sunk</span>'}</button>`}).join('')}</div>`}
-function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}}
+function phStrip(){const el=$('#ps');if(!el)return;{const b=$('#bulbbtn');if(b&&G){b.hidden=hardGame()||lessonOn();b.disabled=!hintOn()}}PH.sea='';const h=phStripHTML()+(G&&UI.started&&(G.variant==='solo'||G.variant==='easysolo')&&!G.over?phGoal():'');if(h!==PH.strip){PH.strip=h;el.innerHTML=h}
+  let e=$('#sealine');if(!e){if(!PH.sea)return;e=document.createElement('div');e.id='sealine';$('#board').appendChild(e)}e.hidden=!PH.sea;if(PH.sea&&e.innerHTML!==PH.sea)e.innerHTML=PH.sea}   // wide screen, choosing a start: the order stands on the chart, among the squares it speaks of
 // "safe now, but...": a leviathan whose own arrows can bring it onto the square in front of where you stop, or onto your tile, on its next wake roll
 function phRisk(K,A){if(!A||A.bad||!A.end)return null;const sq=[A.end];if(A.on)sq.push(A.on);const out=[];let safe=1;for(const id of A.mons||[]){const m=K.mons.find(x=>x.id===id&&x.k==='L');const f=m?monHits(m,sq):[];if(f.length){out.push({id,f});safe*=1-f.length/6}}
   if(!out.length)return null;out.pct=Math.round(16/36*(1-safe)*100);return out.pct>=14?out:null}
@@ -168,7 +170,7 @@ function phInfoData(pd){if(!G||!pd)return null;
 function phInfoHTML(){const I=phInfoData(PH.pd);if(!I)return null;return `<div class="ph-head"><b>${esc(I.t)}</b><button class="ph-x" data-ph="pclose" aria-label="Close">&times;</button></div><div class="ph-body">${I.h}</div>`}
 function phStartHTML(){const d=sideToAct(),pd=PH.pd;let info=[];try{info=startInfo(d).filter(o=>o.m.x===pd.x&&o.m.y===pd.y)}catch(e){}if(!info.length)return null;
   if(!info.some(o=>o.m.e===pd.e))pd.e=info[0].m.e;
-  const o=info.find(q=>q.m.e===pd.e);return `<div class="ph-start"><div class="ps-ctl"><button class="pb pri" data-a="startmark" data-x="${o.m.x}" data-y="${o.m.y}" data-e="${o.m.e}">Start here</button>${info.length>1?'<button class="pb" data-ph="othermark">Other mark</button>':''}<button class="pb" data-ph="pclose">Back</button></div></div>`}
+  const o=info.find(q=>q.m.e===pd.e);return `<div class="ph-start"><p>Start here?</p><div class="ps-ctl"><button class="pb pri" data-a="startmark" data-x="${o.m.x}" data-y="${o.m.y}" data-e="${o.m.e}">Start here</button>${info.length>1?'<button class="pb" data-ph="othermark">Other mark</button>':''}<button class="pb" data-ph="pclose">Back</button></div></div>`}
 function otherMark(){const l=startInfo(sideToAct()).filter(o=>o.m.x===PH.pd.x&&o.m.y===PH.pd.y);if(!l.length)return;PH.pd.e=l[(l.findIndex(o=>o.m.e===PH.pd.e)+1)%l.length].m.e;phPopup();startGhost()}
 // the junk you are about to set down, drawn on its mark
 function startGhost(){const R=TWKit.R2,g=R&&R.gGhost;if(!g)return;const old=g.querySelector('.stg');if(old)old.remove();if(PH.pop!=='start'||!PH.pd||PH.pd.e==null||!G||G.phase!=='setup')return;const d=sideToAct();if(d<0)return;
@@ -180,7 +182,13 @@ function phPopup(){const el=$('#ppop');if(!el)return;let h=null;
     else if(PH.pop==='info')h=phInfoHTML();
     else if(PH.pop==='start'){const d=sideToAct();h=d>=0&&G.seats[d].human&&G.phase==='setup'&&!G.q&&!UI.busy&&!mustPass(d)?phStartHTML():null}}
   if(!h){if(PH.pop){PH.pop=null;PH.pd=null}if(!el.hidden){el.hidden=true;el.innerHTML='';PH.pop_h=''}return}
-  if(h!==PH.pop_h){const fresh=el.hidden;PH.pop_h=h;el.innerHTML=h;el.hidden=false;el.classList.toggle('in',fresh);try{oskPlace()}catch(e){}}}
+  if(h!==PH.pop_h){const fresh=el.hidden;PH.pop_h=h;el.innerHTML=h;el.hidden=false;el.classList.toggle('in',fresh);try{oskPlace()}catch(e){}}startPlace()}
+// the start question stands on the chart beside the square I tapped, on its inner side, so no gold square is covered
+function startPlace(){const p=$('#ppop .ph-start'),q=PH.pop==='start'&&PH.pd&&document.querySelector(`#ov .osq[data-x="${PH.pd.x}"][data-y="${PH.pd.y}"]`),B=$('#board').getBoundingClientRect();if(!p||!q)return;
+  const r=q.getBoundingClientRect(),c=Math.abs(OV_CELL()),x=r.left+r.width/2,y=r.top+r.height/2,w=p.offsetWidth,h=p.offsetHeight,m=BW-1,X=PH.pd.x,Y=PH.pd.y,g=c*.5+8,x0=x-X*c,y0=y-Y*c;
+  let L=X===0?x+g:X===m?x-g-w:x-w/2,T=Y===0&&X>0&&X<m?y+g:Y===m&&X>0&&X<m?y-g-h:y-h/2;
+  L=Math.max(x0+g,Math.min(x0+m*c-g-w,L));T=Math.max(y0+g,Math.min(y0+m*c-g-h,T));p.style.left=Math.round(L)+'px';p.style.top=Math.round(T)+'px'}
+const OV_CELL=()=>{const P=ovMakeProj(),a=P&&P(0,.05,0),b=P&&P(1,.05,0);return a&&b?b[0]-a[0]:60}
 function phClose(){PH.pop=null;PH.pd=null;PH.toast='';phPopup();phStrip();try{ovUpdate();startGhost()}catch(e){}}
 function phOpen(kind,pd){PH.pop=kind;PH.pd=pd||null;PH.toast='';phPopup();phStrip();try{ovUpdate();startGhost()}catch(e){}}
 // ---------- cards: coach tips, wake roll, Sunk!, interrupts, pass screen, end card ----------
@@ -254,7 +262,7 @@ function pgNear(x,y,m){for(const r of pgRects())if(x>=r.left-m&&x<=r.right+m&&y>
 const pgBoard=t=>!!(t&&t.closest&&t.closest('#ov,#board,canvas')&&!t.closest('button:not(.opip),.gx-bar,.gx-dock,#ps'));
 function pgClip(){try{const R=pgRects();for(const e of document.querySelectorAll('#ov .opip')){let near=false;if(R.length){const q=e.getBoundingClientRect(),cx=(q.left+q.right)/2,cy=(q.top+q.bottom)/2;
   near=R.some(r=>cx>=r.left-36&&cx<=r.right+36&&cy>=r.top-36&&cy<=r.bottom+36)}e.classList.toggle('nearbub',near)}}catch(e){}}
-let pgSig='';setInterval(()=>{if(PH.on&&G&&G.phase==='setup'){pgClip();try{const s=[...document.querySelectorAll('#ov .opip')].map(e=>{const q=e.getBoundingClientRect();return (q.left|0)+','+(q.top|0)}).join(';');if(s!==pgSig){pgSig=s;GXH.relayout()}}catch(_){}}},250);   // the help bubble is placed again whenever the start marks move
+let pgSig='';setInterval(()=>{if(PH.on&&G&&G.phase==='setup'){pgClip();try{const s=[...document.querySelectorAll('#ov .opip')].map(e=>{const q=e.getBoundingClientRect();return (q.left|0)+','+(q.top|0)}).join(';');if(s!==pgSig){pgSig=s;startPlace();GXH.relayout()}}catch(_){}}},250);   // the help bubble is placed again whenever the start marks move
 document.addEventListener('pointerdown',e=>{const t=e.target,inG=!!(t&&t.closest&&t.closest(PG_SEL))||(pgBoard(t)&&pgNear(e.clientX,e.clientY,12));
   const ch=!inG&&PG.up>0&&Date.now()-PG.up<600;PG.on=inG||ch;PG.ch=ch;PG.chain=ch&&!(Math.abs(e.clientX-PG.x)<30&&Math.abs(e.clientY-PG.y)<30);PG.up=0;if(inG)PH.closeT=Date.now();if(PG.on&&!ch){PG.x=e.clientX;PG.y=e.clientY}},true);
 // every press that started on a bubble/card (it may close it) blocks board picks for a short while after it ends (R42: PH.closeT was no longer set)

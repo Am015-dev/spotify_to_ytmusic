@@ -101,7 +101,8 @@ html.ph-p .gx-dock{grid-row:3;grid-column:1}html.ph-l .gx-dock{grid-column:2;gri
 .ps-for{display:inline-flex;gap:6px;flex-wrap:nowrap;align-items:center}
 html .ps-for .pb{border-image:none;box-shadow:none;border:2px solid var(--brass);border-radius:22px;background:var(--cream);padding:0 12px;min-height:44px;font-size:17px;filter:none}
 html .ps-for .pb.on{background:var(--lamp);border-color:#fff}
-.ppop:has(.ph-start){inset:auto 0 0 0;padding:0 8px 8px;overflow:visible;background:linear-gradient(#0000,var(--wood2) 14px)}.ph-start{background:none;box-shadow:none;padding:8px 0 0}
+.gx-dock .ppop:has(.ph-start),html.ph-w .gx-dock .ppop:has(.ph-start){position:static;padding:0;background:none;box-shadow:none;overflow:visible}
+.ppop .ph-start{position:fixed;z-index:20;padding:10px 12px;border-radius:14px;background:#164a52;box-shadow:0 0 0 3px #d9a441,0 8px 16px rgba(10,4,0,.5);width:max-content}
 .mymat{display:contents}
 .ps-goal{font:500 16px/1.3 var(--fb);text-align:center;color:var(--cream);background:none;border:0;padding:0}
 .ps-slot{height:var(--slot,124px)}html.twl .tray{min-height:52px}
@@ -126,8 +127,7 @@ html.ph-w #ps{padding:14px 28px 26px;gap:clamp(12px,2.2vh,26px);}
 .mat.now{outline:4px solid var(--lamp)}.mat.sunk{background:#cbbd98}.mat.sunk .face{filter:grayscale(1)}.mat .gone{font:700 19px/1 var(--fb);color:var(--red)}
 .ps-rivals:has(.mat:nth-child(4)){flex-wrap:wrap;gap:10px}.ps-rivals:has(.mat:nth-child(4)) .mat{flex:1 1 210px;padding:8px 10px}.ps-rivals:has(.mat:nth-child(4)) .face{width:56px;height:56px}.ps-rivals:has(.mat:nth-child(4)) .backs{min-height:34px}.ps-rivals:has(.mat:nth-child(4)) .backs .cardart{width:28px;height:34px}
 /* the sea-cloth in front of me: tray, tiles and buttons lie on it */
-html.ph-w .mymat{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;padding:12px 30px;border-radius:22px;background:#164a52;box-shadow:inset 0 0 0 5px #123b42,inset 0 0 0 7px #d9a441,0 8px 16px rgba(10,4,0,.45)}
-html.ph-w .ppop:has(.ph-start){inset:auto 28px 26px;padding:0 30px 26px;background:none;box-shadow:none}html.ph-w .ppop:has(.ph-start) .ph-start{background:#164a52}
+html.ph-w .mymat{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:12px 30px;border-radius:22px;background:#164a52;box-shadow:inset 0 0 0 5px #123b42,inset 0 0 0 7px #d9a441,0 8px 16px rgba(10,4,0,.45)}
 html.ph-w .tray{min-height:clamp(92px,13vh,140px);padding:12px 22px;gap:26px;border-radius:18px;border-width:5px}
 html.ph-w .die{width:66px;height:66px}html.ph-w .tray .felt{gap:12px}html.ph-w .tray .cap{font-size:clamp(20px,2.6vh,27px)}
 html.ph-w .ps-main{gap:22px}html.ph-w .ps-tiles{gap:24px}
@@ -272,3 +272,11 @@ html.twl:not(.ph-w) .pcard [data-qkind]>p{display:none}html.twl:not(.ph-w) .pcar
 .tart{display:none}@media (min-width:1000px) and (orientation:landscape){.tart{display:block;position:absolute;inset:0;width:100%;height:100%}}
 /* reading windows: 45 to 75 letters a line, 18 px on a wide screen */
 #optbody small{font-size:16px!important}
+/* choosing a start: order and answer stand on the chart, beside the square (law 1) */
+#sealine{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;white-space:nowrap;padding:8px 20px;border-radius:12px;background:#123b42;color:#fff;font:500 24px/1.2 var(--fb);box-shadow:0 4px 10px rgba(10,4,0,.45)}#sealine[hidden]{display:none}
+.ph-start p{margin:0 0 8px;color:#fff;font:700 17px/1.2 var(--fb);text-align:center}html.ph-w .ph-start p{font-size:22px}
+html:not(.ph-w) .ppop .ph-start{padding:7px 8px}html:not(.ph-w) .ph-start p{margin-bottom:5px}html:not(.ph-w) .ph-start .ps-ctl .pb{width:128px;min-width:0;padding:0;font-size:17px;min-height:44px}html:not(.ph-w) .ph-start .ps-ctl{flex-direction:column;gap:6px}html:not(.ph-w) .ph-start [data-ph=pclose]{display:none}
+html.ph-w .ph-start .ps-ctl .pb{min-width:120px}html.ph-w .ph-start .ps-ctl .pb.pri{min-width:170px}
+.onum{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffc53d;color:#10262d;border:1px solid #10262d;font:800 13px/16px var(--fb);text-align:center;box-sizing:border-box}html.ph-w .onum{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:21px;line-height:32px}
+[data-qkind=gateWake] .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}[data-qkind=gateWake] .opts .btn{padding:4px 2px;line-height:1.1}
+[data-qkind=gatePlace] .opts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}[data-qkind=gatePlace] .opts .btn{padding:0;border:0!important;background:none!important;box-shadow:none;min-height:0}[data-qkind=gatePlace] .opts img{display:block;width:100%;max-width:92px;margin:auto;border-radius:8px}
