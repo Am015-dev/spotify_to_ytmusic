@@ -108,11 +108,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 function ringStrip() {
   var box = $('#offers'); if (!box || !G || G.over || G.pend || box.style.display === 'none' || box.classList.contains('placing')) return;
   var L = G.ring.length; box.classList.add('ring');
-  box.insertBefore(h('span.ntok', { title: 'The spool: only the 3 patches after it are for sale', 'aria-label': 'Spool. The 3 patches after it are for sale' }, h('i')), box.firstChild); if (FAB) FAB.marker(box.firstChild);
-  if (L <= 3) return; /* W767: one 'Up next' chip instead of a scrolling strip of every patch; the full ring lives in the All patches window */
-  var nx = h('button.upchip', { type: 'button', 'data-a': 'upnext', 'aria-label': 'Up next: ' + (L - 3) + ' more patches. Open all patches' }, h('span.upl', 'Next'));
-  for (var k = 3; k < Math.min(L, document.documentElement.classList.contains('lap') ? 9 : 5); k++) { var pid = G.ring[(G.start + k) % L], bb = bbox(PATCHES[pid].cells); nx.appendChild(patchShape(pid, '', Math.max(5, Math.min(9, Math.floor(40 / bb[0]), Math.floor(30 / bb[1]))))); }
-  nx.appendChild(h('span.upn', '+' + (L - 3))); box.appendChild(nx);
+  box.insertBefore(h('span.ntok', { title: 'The spool: only the ' + swOffer(G).length + ' patches after it are for sale', 'aria-label': 'Spool. The ' + swOffer(G).length + ' patches after it are for sale' }, h('i')), box.firstChild); if (FAB) FAB.marker(box.firstChild);
+  var n3 = swOffer(G).length; if (L <= n3) return; /* W767: one 'Up next' chip instead of a scrolling strip of every patch; the full ring lives in the All patches window */
+  var nx = h('button.upchip', { type: 'button', 'data-a': 'upnext', 'aria-label': 'Up next: ' + (L - n3) + ' more patches. Open all patches' }, h('span.upl', 'Next'));
+  for (var k = n3; k < Math.min(L, document.documentElement.classList.contains('lap') ? 9 : 5); k++) { var pid = G.ring[(G.start + k) % L], bb = bbox(PATCHES[pid].cells); nx.appendChild(patchShape(pid, '', Math.max(5, Math.min(9, Math.floor(40 / bb[0]), Math.floor(30 / bb[1]))))); }
+  nx.appendChild(h('span.upn', '+' + (L - n3))); box.appendChild(nx);
 }
 document.addEventListener('click', function (e) {
   if (e.target.closest && e.target.closest('header [data-gx="patchd"]')) buildPatchList();   // W767: the window shows the current sale order
