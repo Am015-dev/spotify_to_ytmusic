@@ -96,7 +96,10 @@
 #robp .rbb:focus-visible,#robp .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
 .tchm{display:inline-block;width:20px;height:20px;vertical-align:middle}
 .tchm svg{display:block;width:100%;height:100%}
-.npc.school-fig{width:calc(var(--sc,.6)*40px);min-width:28px;transform:translate(-50%,-50%)}
+.npc.school-fig{width:calc(var(--sc,.6)*56px);min-width:36px;transform:translate(-50%,-50%)}
+.seat .badges{position:absolute;bottom:-9px;right:6px;display:flex;gap:2px;z-index:3;pointer-events:none}
+.seat .badges>span{display:flex;align-items:center;justify-content:center;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:#f6ead2;border:1.5px solid #3a1a10;overflow:visible}
+.seat .badges>span svg,.seat .badges>span img{width:22px;height:22px;display:block}
 .npc.school-fig svg{display:block;width:100%;height:100%}
 .rbm{display:inline-block;width:20px;height:20px;vertical-align:middle}
 .rbm svg{display:block;width:100%;height:100%}

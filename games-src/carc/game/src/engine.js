@@ -82,6 +82,7 @@ const SETN={
   sc:'Schoolhouse',
   mg:'Spellcasters',
   ms:'Messages',
+  fr:'Ferries',
   };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -93,6 +94,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
+  if(ex.fr){G.fer={};G.ferL=8}   // ferries (switch fr): G.fer maps a lake tile's key to its two road segments (local numbers), see roadsAnew
   if(ex.wr)G.rose=null;   // the wind roses (switch ex.wr): the last full rose laid, {k:5,r,x,y}; see roseLaid
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
    if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
@@ -493,7 +495,8 @@ function crownCheck(F,p){const K=G.kr;if(!K)return;
     if(first||ch){lg(`${P(p).nm} takes the crown: a town of ${F.tiles.length} tiles.`,'good');fx('crown',{p,k:'crown'})}}
   if(F.ty==='R'&&F.tiles.length>K.os){const first=K.outlaw==null;const ch=K.outlaw!==p;K.outlaw=p;K.os=F.tiles.length;
     if(first||ch){lg(`${P(p).nm} takes the outlaw: a road of ${F.tiles.length} tiles.`,'good');fx('crown',{p,k:'outlaw'})}}}
-function finishTurn(){if(secondFig())return;const c=G.cur;
+function finishTurn(){if(secondFig())return;if(ferryDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
+ 
   if(G.wyr&&c.k&&TT[G.tiles[c.k].t].wyr&&G.wyr.at!=null&&!c.walked){c.walked=1;G.wyr.mv={seen:[G.wyr.at],left:6,p:c.p};if(wyrmDirs().length){G.step='wyrm';lg('The wyrm is loose. Six steps.','big');return}G.wyr.mv=null}
   // the hills box: the shepherd's flock. Once a turn, after the figure step: a seat whose shepherd (put down before this turn) stands in a field the new tile touches is asked to draw again or drive home
   if(G.ex.hi&&!c.flkDone&&c.k){c.flkDone=1;   // the question is asked once a turn
@@ -865,6 +868,8 @@ function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const 
   TSEG[T.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(T.s0+i))});
   // the roads of tiles bridged this turn
   for(const bk of c.br||[]){const B=G.tiles[bk];TSEG[B.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(B.s0+i))})}
+  // ferries (switch fr): a road that a ferry joined or reopened may be finished anywhere on the map: every road is looked at
+  if(G.ex.fr)for(const r in G.fd)if(G.fd[r].ty==='R')roots.add(+r);
   // the abbey closes the roads and towns of its neighbours: check them too
   if(T.t===ABX)for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;for(const q of sideOwn(N.t,N.s0,(OPP(s)-N.r+4)%4))roots.add(find(q))}
   for(const r of roots){const F=G.fd[r];if(!F.done&&F.oe.length===0)complete(r)}
@@ -1039,6 +1044,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='sign')return signMoves(s);
   if(G.step==='flock')return [{act:'flock',go:1},{act:'flock',go:0}];
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
+  if(G.step==='ferry')return ferryMoves();
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
@@ -1084,6 +1090,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'flock':doFlock(m);break;
     case 'msg':doMsg(m);break;
     case 'fly':doFly(m);break;
+    case 'ferry':doFerry(m);break;
     case 'land':flyLand(m.s);break;
     case 'sign':doSign(m);break;
     case 'sadd':doSadd(m);break;
@@ -1093,6 +1100,36 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
   UI.mv={p:s,m,k:before.k};
   if(typeof onMoveDone==='function')onMoveDone(m,s,before);
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
+// ---------- ferries (switch ex.fr): a follower on a road of a new lake tile lets a ferry join two of its roads ----------
+// every pair a<b of the road segments (local numbers) of tile k
+function ferryPairs(k){const T=G.tiles[k],R=[];segsOf(T.t).forEach((s,i)=>{if(s.ty==='R')R.push(i)});const o=[];for(const a of R)for(const b of R)if(a<b)o.push([a,b]);return o}
+function ferryMoves(){const c=G.cur;return ferryPairs(c.k).map(([a,b])=>({act:'ferry',k:c.k,a,b}))}
+// the step 'ferry' follows the figure step of every new lake tile, with or without a follower on it (see finishTurn)
+function ferryDue(){const c=G.cur;if(!G.ex.fr||c.ferDone||!c.k||!TT[G.tiles[c.k].t].lakef)return false;
+  c.ferDone=1;if(G.ferL<=0||!ferryPairs(c.k).length)return false;G.step='ferry';lg('A ferry must be laid across the lake.','big');return true}
+// the ferry joins the two roads: G.fer, G.ferL down by one, all road roots rebuilt; then the turn goes on (scoring)
+function doFerry(m){const c=G.cur,p=P(c.p);G.fer[m.k]=[m.a,m.b];G.ferL--;
+  lg(`${p.nm} lays a ferry across the lake: two roads become one.`,'good');
+  G.step='fig';roadsAnew();finishTurn()}
+// every road on the map as a string of its sorted segment numbers, with its root: {set:root}
+function roadSets(){const m={};for(let i=0;i<G.par.length;i++){const k=G.sk[i];if(k==null||!G.tiles[k])continue;const s=TSEG[G.tiles[k].t][G.sl[i]];if(!s||s.ty!=='R')continue;const r=find(i);(m[r]=m[r]||[]).push(i)}
+  const o={};for(const r in m)o[m[r].join(',')]=+r;return o}
+// the roads of the map from scratch: each segment of type R is its own root, the matching road sides are merged (bridge roads too), then the ferries are merged.
+// Open edges are the road sides that face an empty square. A road is done only when it was scored already as the same set and has no open edge.
+function roadsAnew(){
+  const was=roadSets(),done=new Set(Object.keys(was).filter(q=>G.fd[was[q]].done));
+  for(const r in G.fd)if(G.fd[r].ty==='R')delete G.fd[r];
+  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);segsOf(T.t).forEach((s,i)=>{if(s.ty!=='R')return;const g=T.s0+i;G.par[g]=g;G.fd[g]=initFd(T.t,T.r,i,x,y);G.fd[g].oe=[]})}
+  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;
+    if(edgeT(T.t,T.r,s)!=='R'||edgeT(N.t,N.r,OPP(s))!=='R')continue;
+    const mine=sideOwn(T.t,T.s0,(s-T.r+4)%4),nb=sideOwn(N.t,N.s0,(OPP(s)-N.r+4)%4);
+    for(const a of mine)for(const b of nb)merge(a,b)}}
+  // the segments of one road stay in its set; the open edges below are rebuilt from scratch
+  for(const k in G.fer){const T=G.tiles[k],[a,b]=G.fer[k];merge(T.s0+a,T.s0+b)}
+  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);segsOf(T.t).forEach((s,i)=>{if(s.ty!=='R')return;const g=T.s0+i;
+    for(const e of segWorld(T.t,T.r,i))if(!G.tiles[key(x+DX[e],y+DY[e])])G.fd[find(g)].oe.push(k+','+e)})}
+  // a road stays done only when it is closed and the same set of segments was scored before
+  const now=roadSets();for(const q in now){const F=G.fd[now[q]];F.done=!F.oe.length&&done.has(q)?1:0}}
 // ---------- invariants and test hooks ----------
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
 function heldOff(pi,k){let n=0;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;if(k==='f')for(const q in G.acr||{})n+=G.acr[q].filter(s=>s===pi).length;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
@@ -1146,6 +1183,9 @@ function checkInvariants(){const v=[];if(!G)return v;
   // the robbers (switch rb): a seat's robber is in stock (null) or on a score; the step's asked seats only in step 'rob'
   if(G.ex.rb){for(const p of G.pl)if(p.rob!==null&&!Number.isInteger(p.rob))v.push(`${p.nm} robber ${p.rob}`)}
   if(G.rq!=null&&G.step!=='rob')v.push('asked seats outside the rob step');
+  // ferries (switch fr): the ferries on the map and the supply make up 8; each joins two different road segments of a lake tile
+  if(G.ex.fr){const ks=Object.keys(G.fer);if(ks.length+G.ferL!==8)v.push(`ferries ${ks.length}+${G.ferL} != 8`);
+    for(const k of ks){const T=G.tiles[k],[a,b]=G.fer[k],S=T?segsOf(T.t):[];if(!T||!TT[T.t].lakef||a===b||!S[a]||S[a].ty!=='R'||!S[b]||S[b].ty!=='R')v.push('ferry off a lake road '+k)}}
   if(!G.over&&sideToAct()<0)v.push('stuck');if(!G.over&&!validMoves().length)v.push('no legal move in '+G.step);return v}
 // rebuild the whole feature graph from the placed tiles and compare (slow; used by the tests)
 function rebuildCheck(){const save=G;const v=[];const H=JSON.parse(JSON.stringify(G));G=Object.assign({},H,{tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},stats:{placed:0,scored:{}}});
