@@ -58,7 +58,9 @@ function placeValue(pr,s,lv,virt){const dl={};for(const p of G.pl)dl[p.i]=0;cons
   const o=LVL[lv].opp*sty(P(s),'opp');let worst=0;for(const p of G.pl)if(p.i!==s){const lead=p.score>=Math.max(...G.pl.map(q=>q.score))&&lv==='hard'?1.2:1;worst=Math.max(worst,dl[p.i]*lead)}
   return {v:dl[s]-o*worst,why,dl}}
 // value of putting a figure on group/root desc d (already holding figs)
-function figValue(k,d,figs,s,lv,wt,disc){const p=P(s),left=tilesLeft(),prog=1-left/Math.max(1,G.total);
+function figValue(k,d,figs,s,lv,wt,disc,at){const p=P(s),left=tilesLeft(),prog=1-left/Math.max(1,G.total);
+  // showmaster: a follower's value plus the showmaster's points on the tile (at = {k,t}) times the chance the feature closes (at least .6 on a late field)
+  if(k==='shw'){const base=figValue('f',d,figs,s,lv,wt,disc);if(!at)return base;const pts=showAt(at.k,at.t);if(!pts)return base;let ch=d.done?1:(d.p!=null?d.p:.5);if(d.ty==='F'&&left<=G.total/2)ch=Math.max(ch,.6);return base+pts*ch}
   // reeve: a follower with the town's banners as strength, a little cheaper than a farmer; cart: a farmer's value, more when the feature closes
   if(k==='may'){if(d.ty!=='C'||!(d.pen>0)||figs.some(f=>isFol(f.k)))return -1;return figValue('f',d,figs,s,lv,d.pen,.6)}   // cost .6 less than a farmer
   if(k==='car'){if(!(d.ty==='C'||d.ty==='R'||d.ty==='M')||figs.some(f=>isFol(f.k)))return -1;return figValue('f',d,figs,s,lv,1)+((d.done||d.p>.4)?.8:0)}
@@ -95,10 +97,31 @@ function aiFlock(s,lv){const newS=G.cur.figPlaced&&G.cur.figPlaced.k==='shp'?G.t
   const rival=shs.some(f=>f.p!==s);const gain=n?(n-w)/n*(S+avg):0;
   const draw=gain>S+.5+(rival?1:0)&&tilesLeft()>2*G.np;
   return {act:'flock',go:draw?1:0}}
+// ---------- the circus box (switch ex.ci): the showmaster, the tent, the acrobats ----------
+// the sixteen circus values are public as a set; the mean of those still to show is (sum of all - sum of out) / count left.
+// The hidden token (G.cir.val) and the bag order are never read here.
+const CIR_ALL=[7,6,6,5,5,5,4,4,4,4,4,3,3,3,3,1];
+function ciMean(){const out=G.cir.out;return (CIR_ALL.reduce((a,b)=>a+b,0)-out.reduce((a,b)=>a+b,0))/Math.max(1,CIR_ALL.length-out.length)}
+// a follower on a tile of the tent's nine squares, or on a new ring tile: the tent may still come to it
+function ciNearBonus(k,t){const C=G.cir;if(!C)return 0;const near=C.at!=null&&ciNine(C.at).includes(k);if(!near&&!(TT[t]&&TT[t].cir))return 0;return (tilesLeft()>8?.35:.6)*ciMean()}
+// a new ring tile while the tent stands: the mean times my followers minus the best rival's in the tent's nine squares
+function ciRingVal(s,t){const C=G.cir;if(!C||!(TT[t]&&TT[t].cir)||C.at==null)return 0;const near=ciNine(C.at),cnt={};
+  for(const f of G.figs){if(isFol(f.k)&&near.includes(G.sk[f.s]))cnt[f.p]=(cnt[f.p]||0)+1}
+  let rv=0;for(const p in cnt)if(+p!==s)rv=Math.max(rv,cnt[p]);return ciMean()*((cnt[s]||0)-rv)}
+// the showmaster's points at a tile key: the tile itself counts when it is a circus or acrobat tile and not yet laid
+function showAt(k,t){return showPts(k)+(G.tiles[k]||!(TT[t].cir||TT[t].acr)?0:2)}
+// the acrobat on tile k: 3.2, the tent bonus, minus what a plain follower costs there; a third place is worth 1 more; 0 when sup.f is 1 unless nearly over
+function acroVal(k,s,lv){const p=P(s),left=tilesLeft(),N=G.tiles[k];if(!N)return -1;
+  if(p.sup.f<=1&&left>=G.np*2)return 0;
+  const cost=.9+(p.sup.f<=1?3:p.sup.f<=3?1.2:0);const n=acrOn(k).length;
+  return 3.2+ciNearBonus(k,N.t)-cost+(n===2?1:0)}
+// the pyramid on stack k: 5 times (my acrobats minus .6 times the rivals'); only above 3; never near the end
+function pyrVal(k,s){if(tilesLeft()<G.np*2)return -1;const L=acrOn(k);let mine=0,rival=0;for(const q of L){if(q===s)mine++;else rival++}
+  return 5*(mine-.6*rival)}
 function figOptionsFromProbe(pr,s){if(G.cur&&TT[G.cur.t].vol)return [];const p=P(s),o=[];pr.groups.forEach(g=>{const i=g.segs[0];if(G.rules&&G.rules.nofield&&g.ty==='F')return;
      if(G.ex&&G.ex.hi&&g.ty==='F'&&!g.figs.some(f=>f.k==='shp')&&p.sup.shp>0)o.push({k:'shp',l:i,g});   // a shepherd on a field without another one (see shepVal)
     if(!g.figs.length&&p.sup.abb>0&&(g.ty==='G'||g.ty==='M'))o.push({k:'abb',l:i,g});
-    if(!g.figs.length&&g.ty!=='G'){if(p.sup.f>0)o.push({k:'f',l:i,g});if(p.sup.big>0)o.push({k:'big',l:i,g})}
+    if(!g.figs.length&&g.ty!=='G'){if(p.sup.f>0)o.push({k:'f',l:i,g});if(p.sup.big>0)o.push({k:'big',l:i,g});if(p.sup.shw>0)o.push({k:'shw',l:i,g})}
          if(!g.figs.some(f=>isFol(f.k))&&g.ty==='C'&&p.sup.may>0)o.push({k:'may',l:i,g});
      if(!g.figs.some(f=>isFol(f.k))&&p.sup.car>0&&(g.ty==='C'||g.ty==='R'||g.ty==='M'))o.push({k:'car',l:i,g});
      const mine=g.figs.some(f=>f.p===s&&(f.k==='f'||f.k==='big'));if(mine&&(g.ty==='C'||g.ty==='R')&&p.sup.bld>0)o.push({k:'bld',l:i,g});if(mine&&g.ty==='F'&&p.sup.pig>0)o.push({k:'pig',l:i,g})});return o}
@@ -111,12 +134,16 @@ function aiPlan(s,lvIn){const lv=lvIn||lvOf(s),t0=G.cur.t;const places=legalPlac
   let best=null;const all=[];
   for(const q of places){const t=q.tt;const virt={x:q.x,y:q.y,t,r:q.r};const pr=probe(t,q.r,q.x,q.y);const pv=placeValue(pr,s,lv,virt);
     let bonus=0;if(G.ex.tb&&!G.cur.bonus){const b=G.figs.find(f=>f.p===s&&f.k==='bld');if(b){const br=find(b.s);if(pr.groups.some(g=>(g.ty==='C'||g.ty==='R')&&g.roots.includes(br)))bonus=G.stack.length>1?4:0}}
-      let bf=null,bfv=0;for(const op of figOptionsFromProbe(pr,s)){if(op.k==='shp'&&lv==='easy'&&rnd(3)!==0)continue;const d=descGroup(op.g,pr,lv,virt);const v=figValue(op.k,d,op.g.figs,s,lv);if(v>bfv){bfv=v;bf=op}}
+      let bf=null,bfv=0;const ci=!!(G.ex&&G.ex.ci);const at=ci?{k:key(q.x,q.y),t}:null;
+      for(const op of figOptionsFromProbe(pr,s)){if(op.k==='shp'&&lv==='easy'&&rnd(3)!==0)continue;const d=descGroup(op.g,pr,lv,virt);const v=figValue(op.k,d,op.g.figs,s,lv,undefined,undefined,at);if(v>bfv){bfv=v;bf=op}}
+      // circus: a follower on the tent's nine squares or on a new ring tile (see ciNearBonus)
+      if(ci&&bf&&bf.k!=='shp'&&bf.k!=='abb')bfv+=ciNearBonus(at.k,t);
       const vb=G.ex&&G.ex.hi?vinBeside(q,t,s):0;
+      const cr=ci?ciRingVal(s,t):0;
     // wyrm era: a lady on this tile is worth calling when a rival leads her town and I do not; a closed road or town that beats the crown
     let wb=0;if(G.wyr&&TT[t].lady!=null){const g=pr.groups[pr.segGroup[TT[t].lady]];if(g){const sh=shares(g.figs);if(!sh[s]&&Object.keys(sh).length)wb+=.6*worth(descGroup(g,pr,lv,virt),lv)}}
     if(G.kr)for(const g of pr.groups){if(!g.done)continue;if((g.ty==='C'&&g.tiles>G.kr.cs)||(g.ty==='R'&&g.tiles>G.kr.os))wb+=Math.min(6,1+tilesLeft()/10)}
-           const tot=pv.v+bonus+wb+bfv+vb-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
+                       const tot=pv.v+bonus+wb+bfv+vb+cr-(q.br?3:0);const c={q,v:tot,pv,bf,bfv,bonus,pr};all.push(c);if(!best||tot>best.v)best=c}
   if(lv==='hard'&&all.length>1&&tilesLeft()>1)best=lookAhead(s,all)||best;
   if(lv==='easy'&&all.length){// mostly random, nudged toward points
     // a beatable first rival: mostly a random spot, one claim now and then, never a farmer; bridge spots only when no other spot exists
@@ -158,9 +185,10 @@ function aiWyrm(s){const lv=lvOf(s),w=G.wyr,dirs=wyrmDirs();if(!dirs.length)retu
 function towTiles(q,h){const [x,y]=unkey(q),t=[q];for(let d=0;d<4;d++)for(let j=1;j<=h;j++){const k=key(x+DX[d]*j,y+DY[d]*j);if(G.tiles[k])t.push(k)}return t}
 // the cap step after a floor: the best rival figure (or tower top) the new floors reach; {act:'nocap'} when none
 function aiCap(s){const lv=lvOf(s),top=Math.max(...G.pl.map(q=>q.score));let best=null,bv=-Infinity;
-  for(const m of validMoves(s)){if(m.act!=='cap'&&m.act!=='captop')continue;
+  for(const m of validMoves(s)){if(m.act!=='cap'&&m.act!=='captop'&&m.act!=='capacro')continue;
     let v,o;
-    if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;o=f.p;v=figWorth(f,lv)}
+    if(m.act==='capacro'){if(m.p===s)continue;o=m.p;v=5}
+    else if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;o=f.p;v=figWorth(f,lv)}
     else{const f=G.tow[m.q].f;if(!f)continue;o=f.p;v=2.5}
     if(o===s)continue;
     if(P(o).pris.some(q=>q.p===s))v+=2;
@@ -171,9 +199,13 @@ function aiCap(s){const lv=lvOf(s),top=Math.max(...G.pl.map(q=>q.score));let bes
 function extraFig(s,lv){const cache={};let best=null;
   for(const m of figMoves(s)){let v;
     if(m.act==='lady'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f||f.p===s)continue;v=figWorth(f,lv);const F=G.fd[find(f.s)];if(F&&F.oe&&F.oe.length===0)v*=1.2}
+    else if(m.act==='gate'&&m.ac!=null){v=acroVal(m.ac,s,lv);if(v<=0)continue}   // a gate onto a stack: like an acrobat there
     else if(m.act==='gate'){const r=find(m.s),ck=r+'|'+m.k;if(!(ck in cache))cache[ck]=figValue(m.k,descRoot(r,lv),[],s,lv);v=cache[ck]}
+    else if(m.act==='spr'&&m.ac!=null){v=1}   // the sprite to a stack: worth 1
     else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
       const cur=G.spr&&G.spr.id&&G.figs.find(q=>q.p===s&&q.s+q.k+q.p===G.spr.id);if(cur)v-=sv(cur)}   // already with me: only the gain counts
+    else if(m.act==='acro'){v=acroVal(m.k,s,lv);if(v<=0)continue}
+    else if(m.act==='pyr'){v=pyrVal(m.k,s);if(v<=3)continue}
     else if(m.act==='tower'){const W=G.tow[m.q],tl=towTiles(m.q,W.h+1),top=Math.max(...G.pl.map(q=>q.score));let rb=null,rv=0,own=0;
       for(const f of G.figs){if(!tl.includes(G.sk[f.s])||!isFol(f.k))continue;const fw=figWorth(f,lv);
         if(f.p!==s){const val=fw*(P(f.p).score===top?1.2:1)+(P(f.p).pris.some(q=>q.p===s)?2:0);if(!rb||val>rv){rb=f;rv=val}}
@@ -198,7 +230,10 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='wyrm')return aiWyrm(s);
   if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
-    if(G.wyr||G.tow||G.ex.ab||G.ex.hi){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||rnd(3)===0))return e.m}
+    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
+      // easy: an acrobat or pyramid only when no other figure is chosen, one time in three
+      const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
+      if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
     if(ok&&AIPLAN.plan.pr)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}   // no pr: the bridge-only placement, its figure is chosen now
   if(G.step==='keep')return aiKeep(s,lvOf(s));
   if(G.step==='flock')return aiFlock(s,lvOf(s));

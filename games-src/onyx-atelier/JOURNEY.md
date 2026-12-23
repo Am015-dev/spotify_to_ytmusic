@@ -58,28 +58,28 @@ Own rules hold for both sides. Difficulty is only how well the rival plays (`opp
 stops before its place count as done.
 
 ## How hard
-`node journey-sim.js 120`: a sensible beginner (skill 0.55: sees the good plans and a rival about to win, but two turns in five plays a so-so plan) against the rival's
-skill. 120 games per number (240 at stops 2, 4, 10, 11, 16 and 17), so each is right within about 9 (6) points; the script's limits leave 2 points for that. Aim on Medium: from 82 % at stop 1 to 40 % at stop 20; Easy 15 up, Hard 15 down.
+`node journey-sim.js 200`: a sensible beginner (skill 0.55: sees the good plans and a rival about to win, but two turns in five plays a so-so plan) against the rival's
+skill. 200 games per number, so each is right within about 7 points; the script's limits leave 2 points for that. Aim on Medium: from 82 % at stop 1 to 40 % at stop 20; Easy 15 up, Hard 15 down.
 
 | # | Stop | Easy | Medium | Hard | Turns (both) |
 |--:|---|--:|--:|--:|--:|
-| 1 | The Mine Gate | 94 % | 75 % | 64 % | 60 |
-| 2 | The Lamp Room | 90 % | 80 % | 66 % | 53 |
-| 3 | The Gold Seam | 90 % | 83 % | 63 % | 59 |
-| 4 | The Short Shift | 91 % | 77 % | 64 % | 42 |
-| 5 | The Deep Vein | 87 % | 70 % | 61 % | 59 |
-| 6 | The Fast Cart | 85 % | 72 % | 64 % | 59 |
-| 7 | A Favour for a Favour | 84 % | 72 % | 51 % | 61 |
-| 8 | Tea with the Duchess | 79 % | 65 % | 50 % | 53 |
-| 9 | Full Drawers | 79 % | 60 % | 47 % | 64 |
-| 10 | The Hoarder | 81 % | 62 % | 40 % | 60 |
-| 11 | Low Tide | 70 % | 56 % | 44 % | 59 |
-| 12 | Customs | 72 % | 55 % | 39 % | 61 |
-| 13 | Seasick | 69 % | 60 % | 43 % | 66 |
-| 14 | The Gold Fare | 74 % | 56 % | 40 % | 58 |
-| 15 | Rule Six | 63 % | 47 % | 36 % | 59 |
-| 16 | One Colour at Court | 66 % | 51 % | 39 % | 55 |
-| 17 | The Palace Guard | 56 % | 43 % | 30 % | 75 |
-| 18 | The Cloakroom | 61 % | 42 % | 29 % | 60 |
-| 19 | The Last Evening | 57 % | 43 % | 33 % | 60 |
-| 20 | The Guild Throne | 53 % | 38 % | 20 % | 60 |
+| 1 | The Mine Gate | 94 % | 87 % | 69 % | 60 |
+| 2 | The Lamp Room | 96 % | 82 % | 64 % | 53 |
+| 3 | The Gold Seam | 95 % | 84 % | 61 % | 60 |
+| 4 | The Short Shift | 92 % | 77 % | 63 % | 43 |
+| 5 | The Deep Vein | 89 % | 72 % | 55 % | 60 |
+| 6 | The Fast Cart | 90 % | 80 % | 63 % | 59 |
+| 7 | A Favour for a Favour | 88 % | 77 % | 55 % | 60 |
+| 8 | Tea with the Duchess | 85 % | 69 % | 54 % | 53 |
+| 9 | Full Drawers | 76 % | 63 % | 53 % | 64 |
+| 10 | The Hoarder | 81 % | 58 % | 48 % | 61 |
+| 11 | Low Tide | 79 % | 65 % | 48 % | 58 |
+| 12 | Customs | 77 % | 60 % | 40 % | 62 |
+| 13 | Seasick | 70 % | 56 % | 45 % | 66 |
+| 14 | The Gold Fare | 67 % | 50 % | 32 % | 58 |
+| 15 | Rule Six | 66 % | 56 % | 34 % | 59 |
+| 16 | One Colour at Court | 64 % | 51 % | 33 % | 55 |
+| 17 | The Palace Guard | 58 % | 50 % | 34 % | 73 |
+| 18 | The Cloakroom | 53 % | 41 % | 23 % | 60 |
+| 19 | The Last Evening | 61 % | 45 % | 24 % | 59 |
+| 20 | The Guild Throne | 54 % | 45 % | 25 % | 60 |

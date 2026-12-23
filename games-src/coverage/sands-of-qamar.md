@@ -75,7 +75,7 @@
 | Score: goods as sets of different kinds; Mystics nothing |  | in | logic-test.js 92, 93, 94 |
 | Highest total wins; a tie is shared |  | in | logic-test.js 95, 96 |
 
-### Three more djinns (promo cards) (2014, off by default): incomplete
+### Three more djinns (promo cards) (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -91,7 +91,7 @@
 | A djinn scores its printed points | adds: every djinn of the holder, this one included, scores 5 more at the end | in | rules-ext-test.js X17 |
 | Ending on a market tile affects only the mover | adds: each time a rival ends a move on a market tile the holder takes the top goods card of the pile | in | rules-ext-test.js P3 |
 
-### The Crafters (2015, off by default): incomplete
+### The Crafters (2015, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@
 | Steps go to a side by side tile | exception: rug: the last person may go to any tile except that of the second to last drop; colour rule stays; mountains ignored | in | rules-ext-test.js A15 |
 | Deck of 22 djinns | replaces: 2 new djinns, 2 djinns replaced by new versions (all four show 6) | in | rules-ext-test.js A1, A9, A12 |
 
-### The Cutpurses (mini box) (2015, off by default): incomplete
+### The Cutpurses (mini box) (2015, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -167,7 +167,7 @@
 | With the Crafters | combination: the purple cutpurse is in only with the Crafters | in | rules-ext-test.js T2 |
 | (silent) a red cutpurse sends back the last camel that ended the game | exception: the round still ends the game | ours: no text found; written on the rules page |  |
 
-### Wonder Cities (2017, off by default): incomplete
+### Wonder Cities (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
