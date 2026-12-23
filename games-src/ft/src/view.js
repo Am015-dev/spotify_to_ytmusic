@@ -45,18 +45,21 @@ function tileSay(t){const o=owner(t),n=handCounts(t.m);return `${TILEDEF[t.k].n}
 function cols(){const a=Math.max(G.W,G.H),b=Math.min(G.W,G.H);return UI.mode==='ph'?b:a}
 // the engine's grid is W wide; a tall screen shows it turned, neighbours stay neighbours
 function slots(){const C=cols(),turn=C!==G.W,o=[];if(!turn){for(let i=0;i<G.W*G.H;i++)o.push(i);return o}for(let c=0;c<G.W;c++)for(let r=0;r<G.H;r++)o.push(r*G.W+c);return o}
+// the line stands in the middle of the land: as near as can be to every tile. These rows lie below it
+const cutRow=()=>UI.mode==='side'?99:Math.ceil(G.W*G.H/cols()/2),lo=k=>k>=cutRow()*cols();
 function renderGrid(L){const g=$('#grid'),order=slots();g.style.setProperty('--C',cols());g.style.setProperty('--R',order.length/cols());
   if(g.children.length!==order.length||g.dataset.o!==order.join()){g.innerHTML=order.map(i=>`<div class="tile" data-tile="${i}" role="button" tabindex="0"></div>`).join('');g.dataset.o=order.join()}
   for(const e of g.children){const t=G.board[+e.dataset.tile],own=owner(t);
-    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',L.point===t.i?'hint':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':UI.mine.includes(t.i)?'ring me':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
+    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',L.point===t.i?'hint':'',lo(order.indexOf(t.i))?'lo':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':UI.mine.includes(t.i)?'ring me':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
     if(e.className!==cls)e.className=cls;const oc=own!=null?PCOL[own]:'';if(e.style.getPropertyValue('--oc')!==oc)e.style.setProperty('--oc',oc);
     const h=tileIn(t,L);if(e._h!==h){e.innerHTML=h;e._h=h;e.setAttribute('aria-label',tileSay(t));e.title=tileSay(t)}}
   // mountains (Crafters) stand between two tiles
   for(const e of g.children)e.classList.remove('wr','wb');for(const k in G.walls){let [a,b]=k.split('_').map(Number);const turn=cols()!==G.W;const e=g.querySelector(`[data-tile="${a}"]`);if(e)e.classList.add((b-a===1)!==turn?'wr':'wb')}
   drawStay()}
 // who stays on the touched tile, or whom my Shadows take there: the people themselves, above it, so its own people stay in sight
-function drawStay(){const s=$('#stay'),i=G.move?UI.dropAt:UI.shot?UI.shot[0].kill.tile:null,e=i!=null&&$(`#grid [data-tile="${i}"]`);s.hidden=!e;if(!e)return;s.innerHTML=!G.move?shotBtns():sortP(dropsOn(i)).map(c=>`<button type="button" class="hp" data-drop="${c}" aria-label="${MNAME[c]} stays">${pawn(c)}</button>`).join('');
-  const w=s.offsetWidth,h=s.offsetHeight,g=$('#grid');s.style.left=Math.max(0,Math.min(g.offsetWidth-w,e.offsetLeft+e.offsetWidth/2-w/2))+'px';s.style.top=(e.offsetTop>=h?e.offsetTop-h+4:e.offsetTop+e.offsetHeight-4)+'px'}
+const stayBtns=i=>sortP(dropsOn(i)).map(c=>`<button type="button" class="hp" data-drop="${c}" aria-label="${MNAME[c]} stays">${pawn(c)}</button>`).join('');
+function drawStay(){const s=$('#stay'),i=G.move?UI.dropAt:UI.shot?UI.shot[0].kill.tile:null,e=i!=null&&$(`#grid [data-tile="${i}"]`);s.hidden=!e;if(!e)return;s.innerHTML=!G.move?shotBtns():stayBtns(i);
+  const w=s.offsetWidth,h=s.offsetHeight,g=$('#grid');s.style.left=Math.max(0,Math.min(g.offsetWidth-w,e.offsetLeft+e.offsetWidth/2-w/2))+'px';s.style.top=(e.offsetTop>=h&&Math.floor([...g.children].indexOf(e)/cols())!==cutRow()?e.offsetTop-h+4:e.offsetTop+e.offsetHeight-4)+'px'}
 // ---------- the bid path ----------
 // places of one price: the last to come stands first, exactly as on the real track
 function track(){const st=G.track.map((t,s)=>({s,cost:t.cost,b:G.bids.find(b=>b.spot===s)||null}));for(const c of new Set(st.map(x=>x.cost))){const z=st.filter(x=>x.cost===c),zb=z.map(x=>x.b).filter(Boolean).sort((a,b)=>b.n-a.n);z.forEach((x,i)=>{x.b=zb[i]||null})}
@@ -70,7 +73,7 @@ function bidsHtml(L){const nx=G.phase==='turn'?G.nextBid.concat(G.order.slice(G.
 const head=(t,k,x)=>`<header><h2>${t}</h2>${x||''}<button type="button" class="back" data-sheet="${k}">Back to the board</button></header>`;
 // ---------- the market ----------
 function goodCard(r,a,cls,at){return `<button type="button" class="good ${cls||''}" data-r="${r}" ${a} aria-label="${esc(RNAME[r])}${at?`, place ${at} in the row`:''}">${pic('good-'+r)}<span>${esc(RNAME[r])}</span></button>`}
-function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c=(L.cards.has(j)?'lit ':'')+(UI.mk.includes(j)?'on ':'')+(j<3?'g3 ':j<6?'g6 ':'');
+function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c=(L.cards.has(j)&&UI.mode!=='pc'?'lit ':'')+(UI.mk.includes(j)?'on ':'')+(j<3?'g3 ':j<6?'g6 ':'');
     h+=r?goodCard(r,L.cards.has(j)?`data-card="${j}"`:`data-info="good:${r}"`,c,j+1):`<span class="good none ${c}"></span>`}
   const n=G.rdeck.length;
   return head('Market','market',`<span class="deck">${pic('back-default')}<b>${n}</b></span>`)+`<div class="goods"><span class="band b3">A Stall sells 1 of these 3 for 3 coins</span>${h}<span class="band b6">A Grand Bazaar sells 2 of the first 6 for 6 coins</span></div>`}
@@ -85,7 +88,7 @@ const thCard=(k,x)=>`<article class="dj th ${x.cls||''}"><button type="button" c
 const payTxt=p=>[p.el?`${p.el} Sage${p.el>1?'s':''}`:'',p.fk?`${p.fk} Mystic${p.fk>1?'s':''}`:''].filter(Boolean).join(' + ');
 const doBtn=(m,l,c)=>`<button type="button" class="btn ${c||''}" data-do='${esc(JSON.stringify(m))}'>${l}</button>`;
 function djinnsHtml(L){const pays=(f)=>{const ms=L.dj.filter(f);return ms.length&&bigTray()?' ':ms.length?`<div class="pay">${ms.map(m=>doBtn(m,m.act==='item'?'Take it free':`Summon <span class="pp" role="img" aria-label="for ${payTxt(m.pay)}">${pawn('elder').repeat(m.pay.el)}${pic('good-fakir').repeat(m.pay.fk)}</span>`,'go')).join('')}</div>`:''};
-  return head('Djinns','djinns',`<span class="deck">${pic('back-lamp')}<b>${G.djDeck.length}</b></span>`)+`<p class="note">Summon one at a Shrine for 2 Sages, or 1 Sage and 1 Mystic.</p><div class="djs">${G.djRow.map(k=>{const b=pays(m=>m.dj===k);return djCard(k,{cls:b?'lit':'',btn:b})}).join('')}${G.djRow.length<3?`<p class="gap">New djinns come when everyone has played.</p>`:''}${(G.thRow||[]).map(k=>{const b=pays(m=>m.thief===k);return thCard(k,{cls:b?'lit':'',btn:b})}).join('')}</div>`}
+  return head('Djinns','djinns',`<span class="deck">${pic('back-lamp')}<b>${G.djDeck.length}</b></span>`)+`<p class="note">Summon one at a Shrine for 2 Sages, or 1 Sage and 1 Mystic.</p><div class="djs">${G.djRow.map(k=>{const b=pays(m=>m.dj===k);return djCard(k,{cls:b.trim()?'lit':'',btn:b})}).join('')}${G.djRow.length<3?`<p class="gap">New djinns come when everyone has played.</p>`:''}${(G.thRow||[]).map(k=>{const b=pays(m=>m.thief===k);return thCard(k,{cls:b.trim()?'lit':'',btn:b})}).join('')}</div>`}
 function pilesHtml(){const s=SUP();return `<button type="button" class="pile" data-info="palm">${pic('token-palm')}<b>${s.palm}</b><span>palms<em>, 3 points each</em></span></button><button type="button" class="pile" data-info="palace">${pic('token-palace')}<b>${s.pal}</b><span>palaces<em>, 5 points each</em></span></button>${G.ex.artisans?`<button type="button" class="pile" data-info="items">${pic('back-copper')}<b>${G.items.length}</b><span>items</span></button>`:''}${G.ex.sultan&&G.wishDeck?`<button type="button" class="pile" data-info="wishes"><span class="wback">${pic('icon-star')}</span><b>${G.wishDeck.length}</b><span>wishes</span></button>`:''}`}
 // ---------- mats ----------
 function sets(res){const c={};for(const r of res)c[r]=(c[r]||0)+1;const o=[];while(true){const k=Object.keys(c).filter(x=>c[x]>0);if(!k.length)return o;o.push(k);k.forEach(x=>c[x]--)}}
@@ -104,9 +107,9 @@ function matHtml(p,L,big){const act=sideToAct()===p.i&&!G.over,tot=`<b class="to
   return `<div class="mat${big?' big':''}${G.ex.artisans?' six':''}${big&&tight&&p.dj.length>2?' crowd':''}${act?' act':''}${UI.hot===p.i?' hot':''}" data-seat="${p.i}" style="--pc:${PCOL[p.i]}">${who}<span class="base">${base}</span>${goods?`<span class="gs">${goods}</span>`:''}${djs||it?`<span class="ds">${djs}${it}</span>`:''}${empty}</div>`}
 // ---------- phone: three clear edges with the live state as small pictures ----------
 function edgesHtml(L){const b=track().filter(x=>x.b);
-  return `<button type="button" data-sheet="bids" class="${L.spots.length?'lit':''}"><span>${b.length?b.map(x=>`<img class="mk${x.done?' done':''}${x.now?' now':''}" src="media/token-camel-${x.b.mk.p}.webp" alt="">`).join(''):G.bidQueue.map(m=>`<img class="mk done" src="media/token-camel-${m.p}.webp" alt="">`).join('')}</span><b>Bids</b></button>
-   <button type="button" data-sheet="market" class="${L.cards.size?'lit':''}"><span>${G.market.slice(0,3).map(r=>pic('good-'+r)).join('')}</span><b>Market</b></button>
-   <button type="button" data-sheet="djinns" class="${L.dj.length?'lit':''}"><span>${G.djRow.map(k=>`<img class="por" src="media/djinn-${k}.webp" alt="">`).join('')}</span><b>Djinns</b></button>`}
+  return `<button type="button" data-sheet="bids"><span>${b.length?b.map(x=>`<img class="mk${x.done?' done':''}${x.now?' now':''}" src="media/token-camel-${x.b.mk.p}.webp" alt="">`).join(''):G.bidQueue.map(m=>`<img class="mk done" src="media/token-camel-${m.p}.webp" alt="">`).join('')}</span><b>Bids</b></button>
+   <button type="button" data-sheet="market"><span>${G.market.slice(0,3).map(r=>pic('good-'+r)).join('')}</span><b>Market</b></button>
+   <button type="button" data-sheet="djinns" class="${L.dj.some(m=>m.act==='item')?'lit':''}"><span>${G.djRow.map(k=>`<img class="por" src="media/djinn-${k}.webp" alt="">`).join('')}</span><b>Djinns</b></button>`}
 // ---------- put it on screen ----------
 function put(s,h){const e=$(s);if(e&&e._h!==h){e.innerHTML=h;e._h=h}}
 function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx-wide','off');else document.documentElement.removeAttribute('data-gx-wide');   // the table fills a wide screen by itself
@@ -115,10 +118,12 @@ function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx
   $('#foes').dataset.n=G.pl.length-1;put('#foes',G.pl.filter(p=>p!==mp).map(p=>matHtml(p,L)).join(''));put('#mine',matHtml(mp,L,UI.mode==='pc'));
   put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);renderTray(L);
   document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep()}
-function renderTray(L){const t=tray(L||lights());$('#tray').classList.toggle('two',!!t.two);$('#tray').classList.toggle('col',t.two===2);put('#tray',`<div class="say${t.cls?' '+t.cls:''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts${t.pts<0?' less':''}">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}</div>${t.btns?`<div class="btns">${t.btns}</div>`:''}`)}
+function renderTray(L){const t=tray(L||lights()),home=$(UI.mode==='side'||(UI.mode==='ph'&&UI.sheet)?'#tbl':'#brd');if($('#tray').parentNode!==home)home.append($('#tray'));   // under an open sheet the line goes below it
+  $('#tray').classList.toggle('two',!!t.two);$('#tray').classList.toggle('col',t.two===2);put('#tray',`<div class="say${t.cls?' '+t.cls:''}${UI.mode==='ph'&&UI.sheet?' low':''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts${t.pts<0?' less':''}">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}${t.ok||''}</div>${t.btns?`<div class="btns">${t.pre||''}${t.btns}</div>`:''}`)}
 // tile size from the room that is left; it only changes when the window does
 function layout(){const W=innerWidth,H=document.documentElement.clientHeight||innerHeight,m=W>=1200&&H>=640?'pc':W>H?'side':'ph';UI.mode=m;const R=document.documentElement;if(R.dataset.mode!==m)R.dataset.mode=m;const key=[W,H,m,G.W,G.H].join();if(UI.lkey===key)return;UI.lkey=key;
-  const C=cols(),Rw=G.W*G.H/C;const b=$('#bwrap');const w=b.clientWidth,h=b.clientHeight,gap=m==='pc'?6:3;let tw=(w-gap*(C-1))/C,th=(h-gap*(Rw-1))/Rw;
+  const C=cols(),Rw=G.W*G.H/C;const gap=m==='pc'?6:3,th0=m==='pc'?(W>=1700?78:H<=900?72:66):H<=690?92:98,band=m==='side'?0:th0+gap;R.style.setProperty('--trh',th0+'px');R.style.setProperty('--band',band+'px');R.style.setProperty('--cut',m==='side'?0:cutRow());
+  const b=$('#bwrap');const w=b.clientWidth,h=b.clientHeight-band;let tw=(w-gap*(C-1))/C,th=(h-gap*(Rw-1))/Rw;
   if(m!=='ph'){const s=Math.min(tw,th);tw=Math.min(tw,s*1.12);th=s}else th=Math.min(th,tw*1.25);
   if(m==='pc'){R.style.setProperty('--bw',Math.floor(tw*C+gap*(C-1))+'px')}
   R.style.setProperty('--tw',Math.floor(tw)+'px');R.style.setProperty('--th',Math.floor(th)+'px')}

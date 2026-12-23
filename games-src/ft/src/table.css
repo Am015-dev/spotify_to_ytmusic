@@ -37,11 +37,15 @@ button{font:inherit;color:inherit}button:focus-visible,.tile:focus-visible{outli
 .own{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:var(--sh);z-index:1}.ppl:not([data-n="0"])~.own{left:3px;top:3px;width:34%;transform:none;z-index:2}
 .built{position:absolute;right:2px;bottom:2px;display:flex;align-items:center;z-index:2;background:rgba(255,250,240,.94);border-radius:10px;padding:0 2px}.built .pc{width:calc(var(--tw)*.27);height:calc(var(--tw)*.27)}.built b{padding:0 3px}.ppl:not([data-n="0"])~.built{bottom:auto;top:30px}
 .blk{cursor:default}.wr::before,.wb::before{content:'';position:absolute;z-index:4;background:#5b3d20;border-radius:4px}.wr::before{right:-6px;top:4%;bottom:4%;width:9px}.wb::before{bottom:-6px;left:4%;right:4%;height:9px}
-.tile.soft::after{box-shadow:inset 0 0 0 3px #fff3c9,0 0 0 1px rgba(120,80,20,.35)}.tile.soft.held::after{box-shadow:inset 0 0 0 5px var(--oc),inset 0 0 0 7px #fff3c9}
+.tile.soft::after{box-shadow:inset 0 0 0 3px var(--pick),0 0 0 1px rgba(120,80,20,.5)}.tile.soft.held::after{box-shadow:inset 0 0 0 5px var(--oc),inset 0 0 0 8px var(--pick)}
 .tile.lit::after{box-shadow:inset 0 0 0 4px var(--pick),0 0 0 2px #7a4d06}.tile.sel::after{box-shadow:inset 0 0 0 5px var(--go),0 0 0 2px var(--paper)}
 .tile.dim .land{opacity:.3}.tile.dim .ppl,.tile.dim .val,.tile.dim .does{opacity:.75}
 .tile.ring::before{content:'';position:absolute;inset:-3px;border:3px dashed var(--foe);border-radius:11px;z-index:3;pointer-events:none}.tile.ring.me::before{border-color:var(--go)}
 .tile.at::after{box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 9px #fffaf0}.tile.hint::after{box-shadow:inset 0 0 0 5px var(--go);animation:hintp 1.6s ease-in-out infinite alternate}@keyframes hintp{from{opacity:.35}}@media (prefers-reduced-motion:reduce){.tile.hint::after{animation:none}}
+/* the line lies across the land; dotted ways show that the rows above and below it touch */
+html:not([data-mode=side]) #grid{padding-bottom:var(--band)}.tile.lo{top:var(--band)}#brd>#tray{position:absolute;z-index:5;left:0;right:0;top:calc(var(--cut)*(var(--th) + var(--tg,3px)));height:var(--trh)}.say p{text-align:center}.say p small{display:block;font-size:16px;color:var(--soft)}
+html:not([data-mode=side]) #brd::before{content:'';position:absolute;left:0;right:0;top:calc(var(--cut)*(var(--th) + var(--tg,3px)) - var(--tg,3px));height:calc(var(--trh) + var(--tg,3px)*2);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--tw)/2 - 12px),#d09a3c calc(var(--tw)/2 - 12px) calc(var(--tw)/2 + 12px),transparent calc(var(--tw)/2 + 12px) calc(var(--tw) + var(--tg,3px)))}
+html[data-mode=ph] #tbl>#tray{position:absolute;z-index:21;left:var(--g);right:var(--g);bottom:calc(46px + var(--g)*2 + var(--sab,0px));height:var(--trh)}
 /* zones */
 .zone{background:var(--paper);border-radius:12px;box-shadow:var(--sh);padding:8px 10px;min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}.zone header{display:flex;align-items:center;gap:10px;flex:none}.zone h2{font-size:20px;flex:1}
 .deck{position:relative;display:inline-flex}.deck .pc{width:32px;height:42px;object-fit:cover;border-radius:4px}.deck b{position:absolute;inset:auto 0 2px;text-align:center;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
@@ -73,7 +77,7 @@ html:not([data-mode=pc]) .zone{position:absolute;z-index:20;left:var(--g);right:
 html:not([data-mode=pc]) #piles{display:none}
 body[data-sheet=bids] #bids,body[data-sheet=market] #market,body[data-sheet=djinns] #djinns{display:flex!important}
 .back{appearance:none;border:0;background:var(--ink);color:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;flex:none}
-html[data-mode=ph] #tbl{grid-template:"foes" 46px "board" minmax(0,1fr) "edges" 52px "mine" 46px "tray" 98px/minmax(0,1fr)}html[data-mode=ph] .zone{bottom:calc(98px + 46px + var(--g)*3 + var(--sab,0px))}
+html[data-mode=ph] #tbl{grid-template:"foes" 46px "board" minmax(0,1fr) "edges" 52px "mine" 46px/minmax(0,1fr)}html[data-mode=ph] .zone{bottom:calc(98px + 46px + var(--g)*3 + var(--sab,0px))}
 html[data-mode=ph] #bar h1{display:none}html[data-mode=ph] .mat{gap:2px 8px;padding:0 6px;height:46px}html[data-mode=ph] .base{flex-wrap:nowrap;gap:6px;--p:0}html[data-mode=ph] .mat .pc,html[data-mode=ph] .mat .cnt .pc{width:20px;height:20px}html[data-mode=ph] .cnt{--pw:16px;gap:1px}html[data-mode=ph] .face{width:32px;height:32px}html[data-mode=ph] .tot em{display:none}html[data-mode=ph] .who strong{font-size:15px}
 html[data-mode=ph] .cnt.lit{min-height:38px;padding:2px 6px}html[data-mode=ph] .mat .gs{overflow:hidden}html[data-mode=ph] .mat .mini{width:34px;height:34px}
 html[data-mode=ph] #foes:not([data-n="1"]) .cnt:not([data-k=coin]):not([data-k=camel]):not(.lit),html[data-mode=ph] #foes:not([data-n="1"]) .gs,html[data-mode=ph] #foes:not([data-n="1"]) .ds{display:none}html[data-mode=ph] #foes:not([data-n="1"]) .face{display:none}html[data-mode=ph] #foes[data-n="4"] .cnt[data-k=coin]{display:none}
@@ -81,7 +85,7 @@ html[data-mode=ph] .stone{width:40px;height:42px;flex:0 0 40px}html[data-mode=ph
 html[data-mode=side] #tbl{grid-template:"board foes" auto "board edges" 50px "board mine" 46px "board tray" minmax(0,1fr)/minmax(0,1.25fr) minmax(330px,1fr)}html[data-mode=side] .zone{bottom:var(--g);left:auto;width:min(620px,96%)}html[data-mode=side] #foes{flex-wrap:wrap}html[data-mode=side] .mat{height:46px;padding:0 6px;gap:2px 8px;flex:1 1 46%}html[data-mode=side] .base{flex-wrap:nowrap;gap:6px}html[data-mode=side] .cnt{--pw:16px;gap:1px}html[data-mode=side] .cnt .pc{width:20px;height:20px}html[data-mode=side] .face{width:32px;height:32px}html[data-mode=side] .tot em{display:none}html[data-mode=side] #foes:not([data-n="1"]) .cnt:not([data-k=coin]):not(.lit),html[data-mode=side] #foes:not([data-n="1"]) .gs{display:none}html[data-mode=side] #tbl{overflow:hidden}html[data-mode=side] .btns{flex-wrap:wrap}html[data-mode=side] .stone{width:36px}
 /* laptop: everything at once */
 html[data-mode=pc]{--fs:17px;--g:8px;--tg:6px;--bw:700px}html[data-mode=pc] #edges,html[data-mode=pc] .back{display:none}
-html[data-mode=pc] #tbl{grid-template:"foes foes foes" 74px "bids board djinns" auto "market board djinns" minmax(0,1fr) "market tray piles" 66px "mine mine mine" 132px/minmax(0,1fr) var(--cw,calc(var(--bw) + 8px)) minmax(0,1fr)}
+html[data-mode=pc] #tbl{grid-template:"foes foes foes" 74px "bids board djinns" auto "market board djinns" minmax(0,1fr) "market board piles" 66px "mine mine mine" 132px/minmax(0,1fr) var(--cw,calc(var(--bw) + 8px)) minmax(0,1fr)}
 html[data-mode=pc]{--cw:min(48vw,calc((100vh - 370px)*1.36))}
 #bids{grid-area:bids}#market{grid-area:market}#djinns{grid-area:djinns}
 html[data-mode=pc] #tray{flex-direction:row;align-items:center;padding:6px 12px;gap:12px;font-size:19px}html[data-mode=pc] .say{flex:1}html[data-mode=pc] .btns{flex:none;overflow:visible}html[data-mode=pc] .tag{font-size:16px}
@@ -121,7 +125,7 @@ html[data-mode=pc] .stone.has b,html[data-mode=pc] .pn b,html[data-mode=pc] .hp 
 body[data-frame=dunes] #brd{--fr:#d9822b}body[data-frame=salt] #brd{--fr:#f3f0e6}body[data-frame=copper] #brd{--fr:#b4532a}body[data-frame=night] #brd{--fr:#2b2a4a}body[data-frame=lakes] #brd{--fr:#2c9c86}body[data-frame=lamp] #brd{--fr:#8d4bb5}body[data-frame=mirage] #brd{--fr:#e2a03f}body[data-frame=throne] #brd{--fr:#c9a227}body.jr[data-frame]:not([data-frame=sand]):not([data-frame=""]) #brd{outline:6px solid var(--fr);outline-offset:-3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){.pop{animation-duration:.01s}}
 .vp i{font-style:normal;font-weight:500}
-@media (max-height:690px){html[data-mode=ph] #tbl{grid-template-rows:42px minmax(0,1fr) 48px 42px 92px}html[data-mode=ph] .mat{height:42px}html[data-mode=ph] .who{min-height:40px}html[data-mode=ph] #bar{min-height:40px}html[data-mode=ph] #bar .ib{min-height:40px}html[data-mode=ph] .zone{bottom:calc(92px + 42px + var(--g)*3 + var(--sab,0px))}}
+@media (max-height:690px){html[data-mode=ph] #tbl{grid-template-rows:42px minmax(0,1fr) 48px 42px}html[data-mode=ph] .mat{height:42px}html[data-mode=ph] .who{min-height:40px}html[data-mode=ph] #bar{min-height:40px}html[data-mode=ph] #bar .ib{min-height:40px}html[data-mode=ph] .zone{bottom:calc(92px + 42px + var(--g)*3 + var(--sab,0px))}}
 @media (max-width:1699px){html[data-mode=pc] #tray{font-size:17px;padding:4px 8px;gap:8px}html[data-mode=pc] #tray .btn{padding:4px 10px}html[data-mode=pc] #tray .pts{font-size:20px}}
 .sg:last-of-type{margin-right:0}.pile em{font-style:normal}@media (max-width:1699px){.pile em{display:none}}
 html[data-mode=pc] .set.many .sg{width:50px;height:62px;margin-right:-24px}html[data-mode=pc] .set.many .sg:last-of-type{margin-right:0}html[data-mode=pc] .mat.big .gs{flex:0 1 auto}html[data-mode=pc] .mat.big .ds{flex:1 1 auto}
@@ -172,3 +176,8 @@ html[data-mode=pc] #tray.col{flex-direction:column;align-items:stretch;justify-c
 .pts.less{color:#8c2f1c}html[data-mode=pc] #bids .stone.lit{background:var(--sand);box-shadow:none;animation:none}
 @media (max-width:899px){.gxj-on .gxj-t h2{font-size:16px;white-space:nowrap}}
 .newl{display:block;background:none;border:0;padding:2px 0;margin:0;font:inherit;font-weight:700;text-decoration:underline;color:inherit;text-align:left;cursor:pointer}
+/* phone: every djinn I can pay for on one sheet, price at its side */
+html[data-mode=ph] #djinns:has(.dj.lit) .note{display:none}html[data-mode=ph] .dj.lit{min-height:104px;max-height:124px}html[data-mode=ph] .dj.lit .djp{flex-basis:74px}html[data-mode=ph] .dj.lit .djt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:center}html[data-mode=ph] .dj.lit h3{grid-column:1/3}html[data-mode=ph] .dj.lit .pay{align-self:center}html[data-mode=ph] .dj.lit .djt p{font-size:15px;line-height:1.1}
+html:not([data-mode=pc]) .shop{flex:1 1 0;min-width:0;justify-content:center}html:not([data-mode=pc]) .shop .hp{flex:0 1 44px;min-width:0}html:not([data-mode=pc]) .shop .dj1{flex:0 0 52px;overflow:hidden}html:not([data-mode=pc]) .dj1 .dface{width:100%;height:100%;border-radius:0}html[data-mode=ph] .say p{line-height:1.08}html[data-mode=ph] .say p small{font-size:15px}.say .btn{flex:none}
+html[data-mode=ph] #tray .btns{flex:none}html[data-mode=ph] #tray.col{padding:2px 8px;gap:2px}html[data-mode=ph] #tray.col .btn,html[data-mode=ph] #tray.col .hp{height:40px;min-height:40px}
+html[data-mode=pc] #tray.two .say p small{display:inline;margin-left:8px}
