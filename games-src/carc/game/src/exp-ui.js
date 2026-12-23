@@ -204,6 +204,9 @@ function xpSvg(n){
       '<path d="M22 16 L42 16 L40 2 L24 2 Z" fill="#141414" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
       '<rect x="20" y="15" width="24" height="3" fill="#141414"/>'
   };
+  // the city festival: a white-grey hall with a blue lily; the wager chip: cream cloth, two red stripes, a 4
+  S.hall='<rect x="12" y="30" width="40" height="22" fill="#b9b6b2" stroke="#3a1a10" stroke-width="2"/><path d="M8 31 L32 12 L56 31 Z" fill="#9a9793" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="27" y="40" width="10" height="12" fill="#6f6b68"/><path d="M32 22 Q27 17 32 13 Q37 17 32 22 Z" fill="#2d62b8" stroke="#1d3f7a" stroke-width="1"/>';
+  S.chip='<rect x="10" y="16" width="44" height="32" rx="6" fill="#f6ead2" stroke="#3a1a10" stroke-width="2.2"/><rect x="10" y="24" width="44" height="4" fill="#c8372d"/><rect x="10" y="36" width="44" height="4" fill="#c8372d"/><text x="32" y="34" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#3a1a10">4</text>';
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
 }
@@ -231,6 +234,7 @@ function renderNeutrals(){
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
   if(G.fer)renderFerries();
+  if(G.bets)renderBets();
   if(G.cap)renderCapital();
   if(G.whl)renderWheel();
   if(G.fv)renderFever();
@@ -1092,6 +1096,8 @@ function xpAI(m,s,end){
     capend:`${who(s)} sends a follower from the capital.`,
     crown:`${who(s)} puts a follower on the wheel.`,
     wplag:`${who(s)} takes a follower home.`,
+    bet:m.no?`${who(s)} lays no chip.`:`${who(s)} lays a chip.`,
+    betw:`${who(s)} picks what counts.`,
     fairk:`${who(s)} picks a fair game.`,
     throw:`${who(s)} throws a stone.`,
     swapw:m.no?`${who(s)} does not swap.`:`${who(s)} swaps a follower.`,
@@ -1250,6 +1256,60 @@ function fairPanel(){
   p.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>performMove({act:'fairk',kind:b.dataset.kind},s));
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 
+// ---------- wagers, table side (switch be): the panel on step 'bet', the spots on step 'betw', the piles on the tiles, the settle pop-up ----------
+// the label of a chip on its button: '2/6', '4 for 8', '4/7+'
+function chipLabel(c){const ch=CHIPS[c];return ch.x2?ch.n[0]+' for 8':ch.n.join('/')+(ch.plus?'+':'')}
+// the chip panel of one seat (robPanel's copy). With more than one person at this screen the seat first sees only 'choose in secret'
+function betPanel(){
+  let p=$('#betp');
+  if(!G||!G.bets||G.step!=='bet'||G.over||UI.show||!myTurn('bet')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='betp';p.setAttribute('role','group');p.setAttribute('aria-label','Wagers');document.body.appendChild(p)}
+  const s=sideToAct(),key=G.turn+':'+s,hidden=G.pl.filter(q=>q.human).length>1&&UI.betOpen!==key;
+  if(hidden){
+    p.innerHTML=`<h3 class="bzh">Wagers</h3><p class="bzl">${esc(shortName(s))}, choose in secret.</p><div class="bzbtns"><button type="button" class="bzb" data-show="1">Show my chips</button></div>`;
+    p.querySelector('[data-show]').onclick=()=>{UI.betOpen=key;betPanel()};
+  }else{
+    const btns=P(s).chips.map(c=>`<button type="button" class="betc" data-c="${c}" style="--c:${PCOL[s]}" aria-label="Chip ${chipLabel(c)}"><i class="bst"></i><b>${chipLabel(c)}</b><i class="bst"></i></button>`).join('');
+    p.innerHTML=`<h3 class="bzh">Wagers</h3><p class="bzl">How many tiles will this road or town have in the end?</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
+    p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>performMove({act:'bet',c:+b.dataset.c},s));
+    p.querySelector('[data-no]').onclick=()=>performMove({act:'bet',no:1},s);
+  }
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+// step 'betw': a glow on each road or town the wager may count for; label 'Town' or 'Road'
+function betSpots(){
+  if(!G||!G.cur||!myTurn('betw'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s).filter(m=>m.act==='betw'&&m.s!=null&&G.sk[m.s]!=null)){
+    const k=G.sk[m.s],l=G.sl[m.s],[wx,wy]=spotWorld(k,l),town=TSEG[G.tiles[k].t][l].ty==='C';
+    xpGlowBtn(m,s,wx,wy,xpSvg('chip'),town?'Town':'Road',(town?'Town':'Road')+': the wager counts for it',()=>performMove(m,s))}
+  placeOverlay()}
+// the camera: step 'bet' shows the bet tile and the largest open feature of it; step 'betw' frames the spots
+function betCam(){
+  if(!G||!G.cur)return;
+  if(G.step==='betw'){const ks=validMoves(sideToAct()).filter(m=>m.act==='betw'&&m.s!=null&&G.sk[m.s]!=null).map(m=>unkey(G.sk[m.s]));if(ks.length)tweenView(frameCells(ks,GLOWMIN(),CAMMAX()),400);return}
+  if(G.step!=='bet'||!G.bets||!G.bets[G.cur.k])return;
+  let F=null;for(const g of G.bets[G.cur.k].open){const f=G.fd[find(g)];if(f&&(!F||(f.tiles||[]).length>(F.tiles||[]).length))F=f}
+  const cells=(F&&F.tiles?F.tiles.map(unkey):[]).concat([unkey(G.cur.k)]);tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),400)}
+// where a pile lies on its tile (tile units): the betting place, turned with the tile as spotWorld does
+function betPos(k){const T=G.tiles[k],g=buildGeo(T.t).bet;if(!g)return null;const p=rotP([g.x,g.y],T.r);return p}
+// the piles on the map: one chip per chip laid, in the seat's colour, blank side up, 3 units higher each; a count from 4 on; no pointer events
+function renderBets(){
+  for(const e of document.querySelectorAll('.bet-pile'))e.remove();
+  if(!G||!G.bets)return;
+  for(const k in G.bets){const B=G.bets[k],p=G.tiles[k]&&betPos(k);if(!p||!B.l.length)continue;
+    const [px,py]=p,n=B.l.length;let inner='';
+    B.l.forEach((e,i)=>{inner+=`<rect x="${(px-10).toFixed(1)}" y="${(py-6-3*i).toFixed(1)}" width="20" height="8" rx="2.5" fill="${PCOL[e.p]}" stroke="#3a1a10" stroke-width="1"/>`});
+    if(n>=4)inner+=`<text x="${px.toFixed(1)}" y="${(py-12-3*(n-1)).toFixed(1)}" text-anchor="middle" font-size="7" font-weight="700" fill="#3a1a10">${n}</text>`;
+    ferryLayer(k,inner,'bet-pile')}}
+// fx 'bet': a settled pile shows its chips with the numbers and the points ('+4') on its tile for 1.6 s; no movement
+function betShow(x){
+  if(!G||!x||x.k==null||!G.tiles[x.k])return;
+  const [tx,ty]=unkey(x.k),p=betPos(x.k)||[50,50];let inner='';
+  x.l.forEach((e,i)=>{inner+=`<rect x="${(p[0]-10).toFixed(1)}" y="${(p[1]-6-3*i).toFixed(1)}" width="20" height="8" rx="2.5" fill="${PCOL[e.p]}" stroke="#3a1a10" stroke-width="1"/><text x="${p[0].toFixed(1)}" y="${(p[1]-0.5-3*i).toFixed(1)}" text-anchor="middle" font-size="5.5" font-weight="700" fill="#fff8e0">${chipLabel(e.c)}</text>`});
+  const lay=ferryLayer(x.k,inner,'bet-pile bet-show'),pops=[];
+  x.l.filter(e=>e.pts>0).forEach((e,j)=>{const el=document.createElement('div');el.className='pop still';el.style.setProperty('--c',PCOL[e.p]);el.textContent='+'+e.pts;addOv(el,tx*100+50,ty*100+50,{dy:-30-j*46});pops.push(el)});
+  placeOverlay();
+  setTimeout(()=>{lay.remove();pops.forEach(el=>el.remove())},1600)}
 // ---------- the fever (switch pl): outbreak and flea tokens on the map, the flea step, the flee tray button ----------
 // an outbreak tile: a cream token with the rat and its number (over: green-grey, no number); a flea tile: a flea at its upper right, red when its region is active
 function renderFever(){
