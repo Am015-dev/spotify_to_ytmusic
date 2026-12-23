@@ -690,30 +690,30 @@
 | At most one of each bomb card effect | adds: a rack title gives 3 spare charges | in | box-x24-test.js u_silos |
 | No damage from upkeep | adds: a condition makes bomb hits worse | in | box-x24-test.js Rattled |
 
-### Wave 14 (2018, off: not finished yet): not started
+### Wave 14 (2018, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Talon Ferry | 1 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
-| New pilot cards, Lancer | 4 | 0 | missing | LIST |
-| New pilot cards, Talon Ferry | 4 | 0 | missing | LIST |
-| New pilot cards, Dropship | 4 | 0 | missing | LIST |
-| New system upgrade cards | 2 | 0 | missing | LIST |
-| New crew upgrade cards | 6 | 0 | missing | LIST |
-| New torpedo upgrade cards | 1 | 0 | missing | LIST |
-| New modification upgrade cards | 3 | 0 | missing | LIST |
-| New title upgrade cards | 1 | 0 | missing | LIST |
-| New condition cards | 2 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 0 | missing | LIST |
+| New ship classes (model, stats): Talon Ferry | 1 | 1 | in | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 1 | 1 | in | LIST |
+| New pilot cards, Lancer | 4 | 4 | in | LIST |
+| New pilot cards, Talon Ferry | 4 | 4 | in | LIST |
+| New pilot cards, Dropship | 4 | 4 | in | LIST |
+| New system upgrade cards | 2 | 2 | in | LIST |
+| New crew upgrade cards | 6 | 6 | in | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New modification upgrade cards | 3 | 3 | in | LIST |
+| New title upgrade cards | 1 | 1 | in | LIST |
+| New condition cards | 2 | 2 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Ship abilities fixed | adds: wing configuration upgrades: flip between open and closed at start of Activation | missing |  |
-| Coordinate and jam on huge or few ships | exception: crew give coordinate; small ships jam | missing |  |
-| Lock stays until replaced | exception: a modification may shed an enemy lock when placed | missing |  |
+| Ship abilities fixed | adds: wing configuration upgrades: flip between open and closed at start of Activation | in | box-x25-test.js Folding Wings |
+| Coordinate and jam on huge or few ships | exception: crew give coordinate; small ships jam | in: reach of the small ship jam: range 1-2, from common knowledge | box-x25-test.js Jam; u_tacoff |
+| Lock stays until replaced | exception: a modification may shed an enemy lock when placed | in | box-x25-test.js m_baffler |
 
 ### Combinations of expansions (2018, some of them play already, with the boxes that are on): incomplete
 

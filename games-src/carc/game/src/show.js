@@ -24,7 +24,7 @@ function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');
 // ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
 function showAI(m,s){UI.aiFly=true;
   const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
-  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','capacro','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell','acro','pyr','sign','sadd','stake','house'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','capacro','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell','acro','pyr','sign','mage','sadd','stake','house','gold','fly','land','rob'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
 function aiPlace(m,s,end){const t=G.cur.t;showCap(s,m.b?`${who(s)} lays a ${tileWord(t)} tile and a bridge.`:`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
   const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
@@ -48,6 +48,7 @@ function showSteps(ev,mv){const L=[];
     else if(f.t==='bridge')L.push(n=>{showCap(G.cur?G.cur.p:0,'A bridge carries the road.','Bridge');beat(STEP,n)});
     else if(f.t==='esc'||f.t==='back'){const k=mv&&mv.m&&mv.m.s!=null?G.sk[mv.m.s]:null;L.push(n=>{showCap(f.x.p,f.t==='esc'?`${who(f.x.p)} slips a follower out of the town.`:`${who(f.x.p)} takes a figure home.`,f.t==='esc'?'Siege':'Festival');if(k!=null)vanishHome(k);beat(STEP,n)})}
     else if(f.t==='sign')L.push(n=>{showCap(f.x.p,f.x.add?`${who(f.x.p)} lets everyone add a follower.`:`${who(f.x.p)} sends one follower of each player home.`,'Field sign');beat(STEP,n)});
+    else if(f.t==='fly')L.push(n=>{showCap(G.cur?G.cur.p:0,`${f.x.n} ${f.x.n===1?'tile':'tiles'} far.`,'Glider');beat(STEP,n)});
     else if(f.t==='keep')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} builds a keep.`,'Keep');vanishHome(f.x.ks[0]);beat(STEP,n)})
     else if(f.t==='flock'&&f.x.n>0)L.push(n=>{showCap(f.x.p,`${f.x.n} sheep join the flock.`,'Shepherd');sfx('fig');beat(STEP,n)});
     else if(f.t==='flock')L.push(n=>{showCap(f.x.p,'A wolf! The flock runs off.','Wolf');sfx('bad');vanishHome(f.x.k);beat(STEP,n)})
@@ -80,7 +81,7 @@ function showScore(d,next,final){const cells=featCells(d.r,d.k),w=d.win.length?d
 function finalSteps(){const L=[];
   for(const d of finalScores().det){let by1=null,pts=d.pts;
     if(d.ty==='F'){by1=d.ptsBy;pts=by1[d.win[0]]}
-    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
+    const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='H'?`${who(d.win[0])} +${d.pts}: the showmaster`:d.ty==='A'?`${who(d.win[0])} +${d.pts}: the acrobats`:d.ty==='G$'?`${who(d.win[0])} +${d.pts}: gold bars`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':d.k==='rob'?'the robber':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
     if(pts)L.push(n=>showScore({r:d.r,pts,by1,win:d.win,n:d.n,cap},n,true))}
   for(const p of G.pl)if(p.end.goods)L.push(n=>showScore({r:-1,pts:p.end.goods,win:[p.i],cap:`${who(p.i)} +${p.end.goods}: most goods`},n,true));
   return L}

@@ -634,7 +634,7 @@ AG.croneRefill=()=>{refillRoad(0)};
 kcact(30,'spring','',seat=>G.pl.some(p=>p.herald>=0)?[0,1,2,3,4,5].map(l=>({id:l,p:{l},label:'Lure Song: move Heralds to '+locName(l)+' (then discard this card)'})):[],(seat,p,ctx,j)=>{
   dropKC(seat,j,'hand','kdisc');const items=G.pl.flatMap(q=>pieces(q.seat)).filter(x=>x.l!==p.l&&x.o!==p.l).map(x=>({v:x.v,label:x.label+' (at '+locName(x.l)+')'}));
   if(items.length)askSel(seat,'sirens','Lure Song: choose which Heralds move to '+locName(p.l)+'.',items,'sirens',{l:p.l},{min:0})});
-SELH.sirens=(seat,ch,d)=>{for(const s of ch){if(s<10)G.pl[s].herald=d.l;else if(G.pl[s-10].herald!==d.l)G.pl[s-10].b=d.l}if(ch.length)lg(nm(seat)+' moves '+ch.length+' Herald'+(ch.length>1?'s':'')+' to '+locName(d.l)+'.',seat)};
+SELH.sirens=(seat,ch,d)=>{for(const s of ch.slice().sort((a,b)=>a-b)){if(s<10)G.pl[s].herald=d.l;else if(G.pl[s-10].herald!==d.l)G.pl[s-10].b=d.l}if(ch.length)lg(nm(seat)+' moves '+ch.length+' Herald'+(ch.length>1?'s':'')+' to '+locName(d.l)+'.',seat)};
 kcact(38,'spring','',seat=>G.order.some(s=>G.pl[s].hand.length)?[{label:'Melee Trial: every player secretly plays a card. Highest unique Strength claims any Location Reward'}]:[],(seat,p,ctx,j)=>{
   dropKC(seat,j,'hand','kdisc');const seats=G.order.filter(s=>G.pl[s].hand.length);const q=mkq('joust','Melee Trial: choose a card from your hand to play (secret).',seats,true);q.t='simul';q.h='joust';
   for(const s of seats)q.o[s]=G.pl[s].hand.map(id=>({t:'bid',k:'b:'+id,id,label:'Play '+cardLbl(id)}));q.pl={};if(G.sim){const id=TB.solo.draw();if(id!=null){q.pl[G.sim.s]=id;G.limbo.push(id)}}G.q=q});

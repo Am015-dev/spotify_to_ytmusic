@@ -195,6 +195,12 @@ WR_Cc|wr|Corner town, northeast rose|1|CFFC|03||2345|rose=1
 WR_CFc|wr|Town band, northwest rose|1|CFCF|02||23 67|rose=0
 WR_CC|wr|Two town edges, southeast rose|1|CFFC|0 3||2345|rose=2
 WR_CRr|wr|Town edge, bending road, southwest rose|1|CFRR|0|23|2347 56|rose=3
+TU_CRr|tu|Tunnel below a town edge|1|CRFR|0|1 3|27 3456|tun=13
+TU_CRRR|tu|Three tunnels below a town edge|1|CRRR|0|1 2 3|27 34 56|tun=123
+TU_RR|tu|Two tunnels under a rock|1|FRRF||1 2|012567 34|tun=12
+TU_RRRR|tu|A village road and three tunnels|1|RRRR||0 1 2 3|0127 34 56|tun=123
+SC_W|sc|Schoolhouse, west wing|0|RFRR||0 2 3|07 12 34 56|school=1
+SC_E|sc|Schoolhouse, east wing|0|RFRF||0 2|07 1234 56|school=2
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -225,7 +231,7 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
