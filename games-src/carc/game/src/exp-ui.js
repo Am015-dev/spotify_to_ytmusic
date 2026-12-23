@@ -495,7 +495,7 @@ function msgSpots(){
     if(m.s==null||m.s<0||G.sk[m.s]==null)continue;
     const r=find(m.s),pts=majority(figsIn(r)).includes(s)?featPoints(G.fd[r],false):0;
     const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
-    xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+' pts','Score this follower alone: '+pts+' points',()=>performMove(m,s));
+    xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+(pts===1?' pt':' pts'),'Score this follower alone: '+pts+(pts===1?' point':' points'),()=>performMove(m,s));
   }
   placeOverlay()}
 // the camera frames the cells of the follower spots (at most 9)
@@ -515,35 +515,41 @@ function renderMage(){
 // the lake tile of the step: the tile of the first ferry move
 function ferryKey(){const ms=validMoves(sideToAct()).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);return ms.length?ms[0].k:G.cur.k}
 // a road's end on its tile: the middle of its edge points, turned with the tile
-function ferryEnd(T,seg){const pts=TSEG[T.t][seg].e.map(i=>rotP(MID[i],T.r));return [pts.reduce((a,p)=>a+p[0],0)/pts.length,pts.reduce((a,p)=>a+p[1],0)/pts.length]}
+// the quay of a road: the point 14 units from the tile's middle (50,50) towards the road's side
+function ferryEnd(T,seg){const pts=TSEG[T.t][seg].e.map(i=>rotP(MID[i],T.r));const x=pts.reduce((a,p)=>a+p[0],0)/pts.length-50,y=pts.reduce((a,p)=>a+p[1],0)/pts.length-50,d=Math.hypot(x,y)||1;return [50+x*14/d,50+y*14/d]}
 function ferrySide(T,seg){return SIDE[(TSEG[T.t][seg].e[0]+T.r)%4]}
-// one spot per pair, in world units: halfway between the lake middle and the road ends; a spot on another spot moves 20 right
-function ferryPlaces(ms){const used=[];return ms.map(m=>{const [x,y]=unkey(m.k),T=G.tiles[m.k],A=ferryEnd(T,m.a),B=ferryEnd(T,m.b);
-  let px=(50+(A[0]+B[0])/2)/2,py=(50+(A[1]+B[1])/2)/2;
-  while(used.some(u=>Math.hypot(u[0]-(x*100+px),u[1]-(y*100+py))<14))px+=20;
-  used.push([x*100+px,y*100+py]);return {m,T,A,B,wx:x*100+px,wy:y*100+py}})}
 // a small svg layer over one tile on the map (world units, no pointer events)
 function ferryLayer(k,inner,cls){const [x,y]=unkey(k),s=document.createElementNS('http://www.w3.org/2000/svg','svg');
   s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class',cls);s.style.cssText=`position:absolute;left:${x*100}px;top:${y*100}px;width:100px;height:100px;overflow:visible;pointer-events:none;z-index:2`;
   s.innerHTML=inner;$('#world').appendChild(s);return s}
-// the spots: one round button per pair on the lake tile, with a thin dashed line between its two road ends
-function ferrySpots(){
-  document.querySelectorAll('.ferry-guide').forEach(e=>e.remove());
-  if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;
-  const s=sideToAct(),ms=validMoves(s).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);
-  for(const q of ferryPlaces(ms)){
-    ferryLayer(q.m.k,`<line x1="${q.A[0]}" y1="${q.A[1]}" x2="${q.B[0]}" y2="${q.B[1]}" stroke="#fff6dc" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/>`,'ferry-guide');
-    const b=document.createElement('button');b.type='button';b.className='fglow xp ferry-btn';b.style.setProperty('--c',PCOL[s]);
-    b.setAttribute('aria-label',`Ferry from ${ferrySide(q.T,q.m.a)} to ${ferrySide(q.T,q.m.b)}`);b.innerHTML=xpSvg('ferry');
-    b.addEventListener('click',()=>ferryAns(q.m));addOv(b,q.wx,q.wy)}
-  placeOverlay()}
-function ferryAns(m){if(UI.moved||!(myTurn('ferry')||myTurn('fmove')))return;buzz(10);performMove(m,sideToAct());markSeen()}
-// the big button in the hand for the step 'fmove': 'Leave it' (the ferry stays where it is)
-function fmoveHand(h){
+// the lake tile as a 100 by 100 picture for one move: green ground, lake, road stubs, the raft and the two roads it joins (yellow)
+function ferryPic(m){const T=G.tiles[m.k],SV='http://www.w3.org/2000/svg';
+  const edge=i=>rotP(MID[i],T.r);
+  let g=`<rect width="100" height="100" fill="#7fb35a"/>`;
+  for(const q of TSEG[T.t].map((s,i)=>({s,i})).filter(q=>q.s.ty==='R'))for(const i of q.s.e){const E=edge(i);g+=`<line x1="${E[0]}" y1="${E[1]}" x2="50" y2="50" stroke="#e3c58a" stroke-width="12"/>`}
+  for(const j of [m.a,m.b])for(const i of TSEG[T.t][j].e){const E=edge(i);g+=`<line x1="${E[0]}" y1="${E[1]}" x2="50" y2="50" stroke="#f6c945" stroke-width="12"/>`}
+  g+=`<circle cx="50" cy="50" r="17" fill="#4d93c2" stroke="#2f6f99" stroke-width="1.6"/>`;
+  const A=ferryEnd(T,m.a),B=ferryEnd(T,m.b),d=`M${A[0]} ${A[1]} Q50 50 ${B[0]} ${B[1]}`;
+  g+=`<path d="${d}" fill="none" stroke="#e9c79a" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6b3f1e" stroke-width="13" stroke-linecap="round"/>`;
+  const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('width','100');s.setAttribute('height','100');s.innerHTML=g;return s}
+// the moves of the step as picture buttons in the hand (52 by 52 px); 'fmove' adds 'Leave it' after them
+function ferryHand(h){
   h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;
+  const row=document.createElement('div');row.className='ferryrow';
+  const ms=validMoves(sideToAct()).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);
+  for(const m of ms){const T=G.tiles[m.k];const b=document.createElement('button');b.type='button';b.className='ferry-btn';
+    b.setAttribute('aria-label',`Ferry from ${ferrySide(T,m.a)} to ${ferrySide(T,m.b)}`);b.appendChild(ferryPic(m));
+    b.addEventListener('click',()=>ferryAns(m));row.appendChild(b)}
+  h.appendChild(row);
+  if(myTurn('fmove')){const b=document.createElement('button');b.id='hleave';b.type='button';b.className='btn big';b.textContent='Leave it';
+    b.addEventListener('click',()=>{if(UI.moved||!myTurn('fmove'))return;buzz(10);performMove({act:'fkeep'},sideToAct());markSeen()});h.appendChild(b)}}
+function ferryAns(m){if(UI.moved||!(myTurn('ferry')||myTurn('fmove')))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// step 'fmove': a ring in the seat's colour on the lake tile whose ferry may move (no pointer events)
+function ferryRing(){
+  for(const e of document.querySelectorAll('.ferry-ring'))e.remove();
   if(!G||!G.cur||!myTurn('fmove'))return;
-  const b=document.createElement('button');b.id='hleave';b.type='button';b.className='btn big';b.textContent='Leave it';
-  b.addEventListener('click',()=>{if(UI.moved||!myTurn('fmove'))return;buzz(10);performMove({act:'fkeep'},sideToAct());markSeen()});h.appendChild(b)}
+  const [x,y]=unkey(ferryKey()),r=document.createElement('div');r.className='spotring ferry-ring';r.style.pointerEvents='none';r.style.setProperty('--c',PCOL[sideToAct()]);addOv(r,x*100+50,y*100+50);placeOverlay()}
 // the camera frames the lake tile large
 function ferryCam(){if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;const [x,y]=unkey(ferryKey());tweenView(frameCells([[x,y]],GLOWMIN(),CAMMAX()),400)}
 // the ferries on the map (switch fr): a brown wooden raft between the two road ends, no pointer events, under the figures
@@ -551,7 +557,9 @@ function renderFerries(){
   if(!G||!G.fer)return;
   document.querySelectorAll('.ferry-line').forEach(e=>e.remove());
   for(const k in G.fer){const T=G.tiles[k];if(!T)continue;const [a,b]=G.fer[k],A=ferryEnd(T,a),B=ferryEnd(T,b);
-    ferryLayer(k,`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
+    // quay to quay on the lake: a straight raft for opposite sides, a quarter bend for neighbours (control point 50,50)
+    const d=`M${A[0].toFixed(1)} ${A[1].toFixed(1)} Q50 50 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`;
+    ferryLayer(k,`<path d="${d}" fill="none" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
 
 // ---------- gold and gliders (switches go and fl) ----------
 // the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
