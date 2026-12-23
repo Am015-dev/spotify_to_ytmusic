@@ -104,3 +104,4 @@
 .npc.acro{width:calc(var(--sc,.6)*30px);min-width:16px}
 .npc.acro .pc{display:block;width:100%;height:100%;object-fit:contain}
 @media (max-width:600px){#modal .xpcard h1{white-space:normal!important;font-size:24px!important;line-height:1.1;overflow-wrap:break-word}}
+@media (max-width:600px){#hand:has(.btn.big + .btn.big) .btn.big{font-size:16px!important;padding-left:10px!important;padding-right:10px!important;min-width:0!important}}
