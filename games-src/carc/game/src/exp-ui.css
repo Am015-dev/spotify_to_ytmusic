@@ -88,15 +88,15 @@
 #baz .bzb.pri{background:var(--terra);border-color:var(--terra);color:#fff8ec}
 #baz .bzb:focus-visible,#baz .bzt:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
 @media (max-width:699px){#baz .bzt{width:60px;height:60px}}
-#robp,#fairp,#betp,#capp{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,470px);max-height:50vh;overflow-y:auto;box-sizing:border-box;z-index:6;padding:8px 10px 10px;background:#f6ead2;border:2px solid #3a1a10;border-radius:14px;box-shadow:0 6px 16px rgba(58,26,16,.4);color:#3a1a10;font:16px var(--ff);text-align:center}
-#robp .bzh,#fairp .bzh,#betp .bzh,#capp .bzh{margin:0 0 4px;font-size:20px;line-height:1.2}
-#robp .bzl,#fairp .bzl,#betp .bzl,#capp .bzl{margin:4px 0;font-size:16px;line-height:1.3}
-#robp .bzbtns,#fairp .bzbtns,#betp .bzbtns,#capp .bzbtns{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
-#robp .bzbtns+.bzbtns,#fairp .bzbtns+.bzbtns,#betp .bzbtns+.bzbtns,#capp .bzbtns+.bzbtns{margin-top:8px}
-#robp .rbb,#fairp .rbb,#betp .rbb,#capp .rbb{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
-#robp .rbb .fi,#fairp .rbb .fi,#capp .rbb .fi{width:22px;height:22px;object-fit:contain}
-#robp .bzb,#fairp .bzb,#betp .bzb,#capp .bzb{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
-#robp .rbb:focus-visible,#robp .bzb:focus-visible,#fairp .rbb:focus-visible,#betp .rbb:focus-visible,#fairp .bzb:focus-visible,#betp .bzb:focus-visible,#capp .rbb:focus-visible,#capp .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
+#robp,#fairp,#betp,#capp,#mktp{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,470px);max-height:50vh;overflow-y:auto;box-sizing:border-box;z-index:6;padding:8px 10px 10px;background:#f6ead2;border:2px solid #3a1a10;border-radius:14px;box-shadow:0 6px 16px rgba(58,26,16,.4);color:#3a1a10;font:16px var(--ff);text-align:center}
+#robp .bzh,#fairp .bzh,#betp .bzh,#capp .bzh,#mktp .bzh{margin:0 0 4px;font-size:20px;line-height:1.2}
+#robp .bzl,#fairp .bzl,#betp .bzl,#capp .bzl,#mktp .bzl{margin:4px 0;font-size:16px;line-height:1.3}
+#robp .bzbtns,#fairp .bzbtns,#betp .bzbtns,#capp .bzbtns,#mktp .bzbtns{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+#robp .bzbtns+.bzbtns,#fairp .bzbtns+.bzbtns,#betp .bzbtns+.bzbtns,#capp .bzbtns+.bzbtns,#mktp .bzbtns+.bzbtns{margin-top:8px}
+#robp .rbb,#fairp .rbb,#betp .rbb,#capp .rbb,#mktp .rbb{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
+#robp .rbb .fi,#fairp .rbb .fi,#capp .rbb .fi,#mktp .rbb .fi{width:22px;height:22px;object-fit:contain}
+#robp .bzb,#fairp .bzb,#betp .bzb,#capp .bzb,#mktp .bzb{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
+#robp .rbb:focus-visible,#robp .bzb:focus-visible,#fairp .rbb:focus-visible,#betp .rbb:focus-visible,#fairp .bzb:focus-visible,#betp .bzb:focus-visible,#capp .rbb:focus-visible,#capp .bzb:focus-visible,#mktp .rbb:focus-visible,#mktp .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
 .cap-svg,.cap-fig{pointer-events:none}
 /* gift cards (switch gi): the gift button in the tray, the panel 'gifp' and its buttons (44 px or more) */
 @media(max-width:1023px){#hand:has(#hgift){position:relative}}
@@ -157,7 +157,7 @@
 .rbm svg path:first-child{fill:var(--c,#3a1a10)}
 
 /* the phone strip has no room for these two counts: the tray shows them */
-@media (max-width:600px){.seat .xpheld[data-w]{display:none}}
+@media (max-width:1023px){.seat .xpheld[data-w]{display:none}}
 /* five or six seats on a phone: the follower with its count on top, the score below it */
 @media(max-width:699px){
 #seats:is([data-n="5"],[data-n="6"]){gap:4px!important}
@@ -217,3 +217,12 @@ html #hand .supply:has(button:nth-child(5)){gap:4px}html #hand .supply:has(butto
 .betc{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;min-width:54px;min-height:56px;padding:4px 3px;border:2px solid #3a1a10;border-radius:9px;background:#f6ead2;color:#3a1a10;font:800 17px/1 var(--ff);cursor:pointer}
 .betc .bst{display:block;height:5px;border-radius:2px;background:var(--c)}
 .betc:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+
+/* more than six pieces: no words under the icons; on a phone on its side the tray is a column that scrolls, Skip stays at its foot */
+#hand.many .supply button span:not(.pc){font-size:0}
+#hand.many .supply button.protb>span,#hand.many .supply button.tunb>span{display:none}
+@media(orientation:landscape) and (max-height:560px){html.sk #hand:has(.supply button:nth-child(5)){justify-content:flex-start;max-height:100%;overflow:hidden}html #hand:has(.supply button:nth-child(5)) .supply{flex:1 1 0;min-height:0;overflow-y:auto;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:4px 6px;padding:6px 0}}
+/* the name and the score come first: the small tokens beside them give way */
+html .seat:has(.xpheld) .sl1{flex:0 0 auto}html .seat:has(.xpheld) .sl2{min-width:0;flex:0 1 auto;overflow:hidden}
+#hand .supply:has(button:nth-child(4)) .protb b{display:none}
+@media (min-width:700px){html .seat:has(.xpheld) .sl1{margin-left:9px;min-width:56px}}

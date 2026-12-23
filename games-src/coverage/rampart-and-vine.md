@@ -174,7 +174,7 @@
 | With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | part: no extra for basilica or tavern: in; the capital is not built yet | x7-test.js |
 | With x17 | combination: A keep is not a finished town for the crown | in | x17-test.js |
 
-### The walled capital (2004, off by default): complete
+### The walled capital (2004, own start: off, the river stays on): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -239,7 +239,7 @@
 | With x17 | combination: The wyrm cannot eat keep figures; the sprite may not stand in a keep (official clarification) | in | x17-test.js |
 | With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | in | x41-test.js |
 
-### River (second set) (2005, off by default): complete
+### River (second set) (2005, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -274,16 +274,16 @@
 | With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except the capital (x5) | x9-test.js, x11-test.js |
 | With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | in | x41-test.js |
 
-### Magazine river set (second publisher) (2006, off by default): not started
+### Magazine river set (second publisher) (2006, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles, 1 source included | 12 | 0 | missing | LIST |
-| Tile functions (mirrored or plain versions of known tiles; a source with a road) | not public | 0 | not public: fan compilation gives pictures only; it says the set had no rule sheet | LIST |
+| Land tiles, 1 source included | 12 | 12 | ours: the faces are ours: the published ones are not public | LIST |
+| Tile functions (mirrored or plain versions of known tiles; a source with a road) | not public | 12 | not public: ours: a spring with a road, bends, bridges, towns, a priory | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| River | replaces: The source has a road leaving it, so it cuts the field; use only one source | missing |  |
+| River | replaces: The source has a road leaving it, so it cuts the field; use only one source | in | small19-test.js |
 
 ### Abbeys and reeves (2007, on by default): complete
 
@@ -338,25 +338,25 @@
 | Besieged town | replaces: As x6, but the escape monastery may touch any tile of the besieged town | part: played by the rule of x6: the priory must touch a siege tile | small-test.js |
 | Shrines | adds: As x12 | in | small-test.js |
 
-### The fair and the sling (2008, off by default): not started
+### The fair and the sling (2008, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles with a fair | 12 | 0 | missing | BOOK |
-| Throwing tokens, 4 kinds for 6 colours | 24 | 0 | missing | BOOK |
-| Sling | 1 | 0 | missing | BOOK |
-| Measuring board | 1 | 0 | missing | BOOK |
+| Land tiles with a fair | 12 | 12 | in | BOOK |
+| Throwing tokens, 4 kinds for 6 colours | 24 | 24 | in: drawn as stones in the seat colour; the game chosen applies to the whole round | BOOK |
+| Sling | 1 | 1 | in | BOOK |
+| Measuring board | 1 | 1 | in: distances are measured by the game | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Turn | adds: After a turn with a fair tile, a round: the active player picks a token kind, each throws once in turn order | missing |  |
-| Knock-down | adds: Every follower the token touches (and followers they hit) goes home, the thrower's too | missing |  |
-| Swap | adds: Token lying on the map: the thrower may trade one own follower (supply or map) for the nearest opponent follower | missing |  |
-| Aim | adds: Closest token to the new fair tile: 5 points, ties all 5 | missing |  |
-| Catch | adds: Each in turn throws to the left neighbour: caught 5 to catcher; far enough but missed 5 to thrower; too short 5 to catcher; touched not held 5 to thrower | missing |  |
-| Hand skill | replaces: A screen needs our own aiming gesture | missing: design decision before building |  |
+| Turn | adds: After a turn with a fair tile, a round: the active player picks a token kind, each throws once in turn order | in | x14-test.js |
+| Knock-down | adds: Every follower the token touches (and followers they hit) goes home, the thrower's too | in | x14-test.js |
+| Swap | adds: Token lying on the map: the thrower may trade one own follower (supply or map) for the nearest opponent follower | in | x14-test.js |
+| Aim | adds: Closest token to the new fair tile: 5 points, ties all 5 | in | x14-test.js |
+| Catch | adds: Each in turn throws to the left neighbour: caught 5 to catcher; far enough but missed 5 to thrower; too short 5 to catcher; touched not held 5 to thrower | in | x14-test.js |
+| Hand skill | replaces: A screen needs our own aiming gesture | in: our own gesture: tap a target, a ring swings round it, tap again to let go; toss and catch stop a swinging marker | x14-test.js |
 
-### Wheel of luck (stand-alone set) (2009, off by default): complete
+### Wheel of luck (stand-alone set) (2009, own start: off, the river stays on): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -378,7 +378,7 @@
 | Place a follower | adds: Or on a free crown space of the wheel | in | x15-test.js |
 | Crown spaces | adds: When the pig stops on a sector: single space 3; in a 2-space sector a lone follower 6, two followers 3 each; then they go home | in | x15-test.js |
 
-### Underpasses (magazine set) (2009, off by default): complete
+### Underpasses (magazine set) (2009, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -429,7 +429,7 @@
 | Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | in | small2-test.js |
 | Shapes | adds: The shapes cut roads and fields and take no follower | in | small2-test.js |
 
-### The fever (magazine set) (2010, off by default): complete
+### The fever (magazine set) (2010, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -477,7 +477,7 @@
 | One figure per turn | adds: You may place the shadow as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse | in | small2-test.js |
 | With x3/x7/x21 | combination: It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate | in | small2-test.js |
 
-### The schoolhouse (2011, on by default): complete
+### The schoolhouse (2011, own start: off, the river stays on): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -526,7 +526,7 @@
 | With x2 | combination: Tavern road/basilica town unfinished count 0 in messages; champion counts 1 in messages 6 and 7 | in | small5-test.js |
 | With x3 | combination: Each half of a double turn may draw | in | small5-test.js |
 
-### River crossings by ferry (2012, off: not finished yet): incomplete
+### River crossings by ferry (2012, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -556,7 +556,7 @@
 | Scoring | adds: Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first | in | small3-test.js |
 | Final scoring | adds: Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+) | in | small3-test.js |
 
-### The two spellcasters (2012, off: not finished yet): incomplete
+### The two spellcasters (2012, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -598,7 +598,7 @@
 | Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | in | small2-test.js |
 | Shapes | adds: The shapes cut roads and fields and take no follower | in | small2-test.js |
 
-### Compass roses (2012, on by default): incomplete
+### Compass roses (2012, own start: off, the river stays on): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -669,7 +669,7 @@
 | With x11 | combination: No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards | in | x34-test.js |
 | With x17 | combination: Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing | in | x34-test.js |
 
-### Famous monasteries (first country set) (2014, off by default): complete
+### Famous monasteries (first country set) (2014, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -681,7 +681,7 @@
 | Final scoring | exception: Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game | in | small14-test.js |
 | With x17/x12 | combination: An abbot monastery never counts as finished (no keep pay, no duel) | in | small14-test.js |
 
-### Famous monasteries (second country set) (2014, off by default): complete
+### Famous monasteries (second country set) (2014, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -697,26 +697,26 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Triangle tiles, magazine set | 12 | 0 | missing | LIST |
-| Triangle tiles, shop set | 12 | 0 | missing | LIST |
+| Triangle tiles, magazine set | 12 | 0 | missing: two tiles in one square need a new board grid; not built | BOOK |
+| Triangle tiles, shop set | 12 | 0 | missing: two tiles in one square need a new board grid; not built | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Each player holds 2 triangle tiles | missing |  |
-| Draw a tile | replaces: Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile | missing |  |
-| Monastery | exception: Triangles count as tiles; two in one square count once | missing |  |
-| Game end | replaces: After the turn with the last square tile; unplayed triangles are lost | missing |  |
+| Set-up | adds: Each player holds 2 triangle tiles | missing: two tiles in one square need a new board grid; not built |  |
+| Draw a tile | replaces: Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile | missing: two tiles in one square need a new board grid; not built |  |
+| Monastery | exception: Triangles count as tiles; two in one square count once | missing: two tiles in one square need a new board grid; not built |  |
+| Game end | replaces: After the turn with the last square tile; unplayed triangles are lost | missing: two tiles in one square need a new board grid; not built |  |
 
-### City festival promo (2014, off by default): not started
+### City festival promo (2014, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 3 | 0 | missing | LIST |
+| Land tiles | 3 | 3 | in: the publisher advises 2 priories fewer when only the base box is played; we leave all in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Finished town | adds: With the congress hall: majority +3 | missing |  |
-| Churches | adds: Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all) | missing |  |
+| Finished town | adds: With the congress hall: majority +3 | in | small17-test.js |
+| Churches | adds: Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all) | in | small17-test.js |
 
 ### Fair promo tile (2014, off by default): not started
 
@@ -728,7 +728,7 @@
 |---|---|---|---|
 | Rules | adds: No rules of its own | not public: compilation: the tile came without rules |  |
 
-### Lookout towers (2014, off by default): complete
+### Lookout towers (2014, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -769,18 +769,22 @@
 | With x2/x3/x11 | combination: Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not | in | x41-test.js |
 | With x17 | combination: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17 | in | x41-test.js |
 
-### Fair-city markets (2017, off by default): not started
+### Fair-city markets (2017, own start: off, the river stays on): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Double-size tiles | 4 | 0 | missing | LIST |
-| Rules | not public | 0 | not public: searched the web (shop listings only) | LIST |
+| Double-size tiles | 4 | 4 | ours: laid as 8 squares; the four roads and four trades are as published, the outer faces are ours | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Final scoring | adds: Followers moved to market quarters score at game end | not public: only a one-line summary found |  |
+| Start tile | replaces: The four double tiles form a closed town that starts the map; a finished town for fields | in | x42-test.js |
+| Finished road | adds: Linked with the city: each scoring seat may give up the points and send one follower from it to a trade; one a seat in each; it stays | in | x42-test.js |
+| Wagon makers | adds: 1 more for each tile of every finished road the seat scores | in | x42-test.js |
+| Mint | adds: 3 for each banner of a finished town in which the seat has a follower | in | x42-test.js |
+| Book binders | adds: 4 for each finished priory of anybody | in | x42-test.js |
+| Tanners | adds: At the end 2 for each farm building in fields with the majority | ours: our tiles have no farm buildings: 2 for each finished town beside the field | x42-test.js |
 
-### Orchards (2018, off by default): complete
+### Orchards (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -818,7 +822,7 @@
 | 7 followers | replaces: 9 per player suggested | missing |  |
 | Scoring | adds: Extra per-country rules with markers | not public: per-map sheets not opened |  |
 
-### Peasant risings (2020, off by default): complete
+### Peasant risings (2020, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -833,7 +837,7 @@
 | Draw | adds: A rising tile: from the active player on, each sends home all own unprotected followers on that feature kind and scores 2 per protected one; stops after the first player who had to return one | in | small10-test.js |
 | Place a follower | adds: May lie down to be protected; farmers are never hit; protection ends when scored | in | small10-test.js |
 
-### Gift cards (2020, off by default): complete
+### Gift cards (2020, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -848,7 +852,7 @@
 | Cards: cash out | adds: Take back one of your followers and score 2 per follower on that feature | in | small12-test.js |
 | Cards: change of front and take two | adds: Effects are on the second page (German/English) | in | small12-test.js |
 
-### Way markers (2021, off by default): complete
+### Way markers (2021, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -860,16 +864,20 @@
 | Final scoring | adds: 1 per correct sign on your roads | in | small11-test.js |
 | Combinations | exception: None official | in | small11-test.js |
 
-### Wagers (2022, off by default): not started
+### Wagers (2022, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Bookmaker tiles | 10 | 0 | missing | LIST |
-| Chips | 36 | 0 | missing | LIST |
+| Bookmaker tiles | 10 | 10 | ours: 3 faces as pictured on the rule sheet, 7 are ours | BOOK |
+| Chips | 36 | 36 | ours: 5 of the 6 chip kinds are on the sheet; the sixth (3/5) is ours | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Turn | adds: Betting | not public: searched the web; rule sheet exists, not found |  |
+| After scoring | adds: After the complete turn with a betting tile each player may lay one chip face down on it; none if every road and town of the tile is finished, none on the last tile | in | small18-test.js |
+| Settling | adds: When a road or town of that tile is finished, after the usual scoring: a chip with the number of its tiles brings that number; the single 4 brings 8; a plus counts for more tiles too | in | small18-test.js |
+| Two at once | adds: The player whose turn it is decides which feature the chips count for, before they are turned | in | small18-test.js |
+| Chips | adds: Go back to their owners after settling | in | small18-test.js |
+| Game end | adds: All chips left are settled first in the final scoring, with the tiles laid so far | in | small18-test.js |
 
 ### Fog and ghosts (stand-alone) (2023, off by default): not started
 

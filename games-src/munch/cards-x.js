@@ -177,7 +177,7 @@ l('l6','swagger','Pour a Golden Drink');l('l1','rich','Dance in Coins');
 
 X='e';// ---- Shifting Cellars: portals (door cards). The dungeons themselves are a deck of their own, below. ----
 const p=(pic,ref,pk,n,x,pub)=>reg(Object.assign({ref,pic,d:'door',t:'special',sp:'portal',pk,n,cp:2,x},pub?{pub}:{}));
-p('m:back-door','red','new','The Red Door','Everyone walks into a new dungeon.');
+p('m:back-door','red','solo','The Red Door','Only you walk into a new dungeon. The others follow at the start of their own turn. Until then: no help, no trade between you.');
 p('rod','rubble','cave','Rubble Slide','Pick a rival to lose a level. Then a new dungeon.',2);
 p('twin','mirror','loot','The Mirror Door','You draw a treasure. A new dungeon opens beside the old one: both count.');
 p('pole','tunnel','low','The Long Tunnel','The lowest-level players go up a level. Then a new dungeon.',1);

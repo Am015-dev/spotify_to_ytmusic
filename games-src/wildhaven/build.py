@@ -17,16 +17,16 @@ SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn-table.
             ('gx-tutor.js', os.path.join(SH, 'gx-tutor.js')), ('gx-story.js', os.path.join(SH, 'gx-story.js')), ('gx-journey.js', os.path.join(SH, 'gx-journey.js')), ('gx-campaign.js', os.path.join(SH, 'gx-campaign.js')), ('gx-stage-end.js', os.path.join(SH, 'gx-stage-end.js')),
             ('gameaudio.js', os.path.join(SP, 'audio', 'gameaudio.js')), ('gx-music.js', os.path.join(SH, 'gx-music.js')),
             ('gx-rules.js', os.path.join(SH, 'gx-rules.js'))]
-TOY_JS = ['toykit.js', 'toyzoo.js', 'toysea.js', 'toybox.js', 'toyworld.js']   # the picture book: every picture of the game is drawn here
-ENGINE_JS = ['data.js', 'sea.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
-UI_JS = ['art.js', 'sfx.js', 'render.js', 'design.js', 'play.js', 'windows.js', 'lessons.js', 'valley.js', 'stagezoo.js', 'journey.js', 'fx.js', 'zoo.js', 'middle.js', 'table.js', 'dev.js', 'rules.js']
+TOY_JS = ['toykit.js', 'toyzoo.js', 'toysea.js', 'toyshore.js', 'toybox.js', 'toyworld.js']   # the picture book: every picture of the game is drawn here
+ENGINE_JS = ['data.js', 'sea.js', 'plots.js', 'tide.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
+UI_JS = ['art.js', 'sfx.js', 'render.js', 'plotsui.js', 'design.js', 'play.js', 'windows.js', 'lessons.js', 'valley.js', 'stagezoo.js', 'journey.js', 'fx.js', 'zoo.js', 'middle.js', 'table.js', 'dev.js', 'rules.js']
 OPTIONAL = {'scn-table.js', 'scn-journey.js'} | set(UI_JS)
 
 SRC = [(n, p, n in OPTIONAL) for n, p in SHELL_JS] + [(f, os.path.join(S, f), False) for f in ENGINE_JS + TOY_JS] + [(f, os.path.join(S, f), True) for f in UI_JS]
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-stage-end.css', 'gx-rules.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
-if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<style>\n' + rd(os.path.join(S, 'table.css')) + '\n' + rd(os.path.join(S, 'middle.css')) + '\n' + rd(os.path.join(S, 'journey.css')) + '\n</style>\n</head>')
+if os.path.exists(os.path.join(S, 'table.css')): h = h.replace('</head>', '<style>\n' + rd(os.path.join(S, 'table.css')) + '\n' + rd(os.path.join(S, 'middle.css')) + '\n' + rd(os.path.join(S, 'journey.css')) + '\n' + rd(os.path.join(S, 'plots.css')) + '\n</style>\n</head>')
 
 h = re.sub(r'@@([\w-]+)@@', lambda m: __import__('base64').b64encode(open(os.path.join(D, 'fonts', m.group(1) + '.woff2'), 'rb').read()).decode(), h)   # Lilita One (heads) and Nunito (text), both OFL
 

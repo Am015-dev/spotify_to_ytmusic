@@ -24,8 +24,9 @@ var WHAI = (function () {
     return free;
   }
   // keep the map for real enclosures: 1-hex fillers only while there is room to spare, 1-hex enclosures only for a hand animal that needs one
+  var ASIDE = { dock: 1, pep: 1, saved: 1 };
   function prune(G, s, L) {
-    if (L.some(function (m) { return m.t === 'dock'; })) L = L.filter(function (m) { return m.t !== 'dock'; });   // selling is decided by dockSale only
+    if (L.some(function (m) { return ASIDE[m.t]; })) L = L.filter(function (m) { return !ASIDE[m.t]; });   // selling is decided by dockSale only, kept tiles and the ring by aside
     if (!L.some(function (m) { return m.t === 'build'; })) return L;
     var p = G.pl[s], free = freeCells(G, s), v = WH_.vp(G, s), late = v > -22;
     var need1 = p.hand.some(function (c) { var a = WH_.CARD[c]; return a.type === 'animal' && a.std && a.size <= 1 && !WH_.homes(G, s, a).length; });
@@ -98,11 +99,12 @@ var WHAI = (function () {
     var tl = G.solo ? G.soloLeft + Math.max(0, 5 - G.soloRound) * 3 : Math.max(1, -worst / W.pace);
     var sc = Math.min(1, tl / W.urg), left = G.solo ? Math.max(0, 5 - G.soloRound) : Math.min(Math.max(0, 7 - G.breaks), tl / 6);
     var inc = WH_.incomeOf(G, s) + WH_.kioskIncome(G, s) + WH_.kitchenIncome(G, s) + WH_.kioskLane(G, s);
-    var st = Math.min(p.money, 30) * W.m + Math.max(0, p.money - 30) * W.m2 + inc * W.inc * left + p.x * W.x;
+    var st = Math.min(p.money, 30) * W.m + Math.max(0, Math.min(p.money, 100) - 30) * W.m2 + inc * W.inc * left + p.x * W.x;   // money above 100 counts nothing: a hoard made it afraid to end the game (23 Dec, a game of 470 turns)
     var dur = p.rep * W.rep + upVal(p) + p.wTotal * W.wk + p.partners.length * W.pz + p.unis.length * W.un;   // lasting engine: not discounted near the end
     var occN = 0; p.bld.forEach(function (b) { if (b.occ) occN += (b.an ? b.an.length : 1); });
     dur += occN * W.occ;
     if (/^(harbour|institute|kiosks|patrons)$/.test((WH_.MAP.info(p.map).m.ability) || '') && WH_.mapPower(G, s).on) dur += W.mp;   // a zoo map power that has to be connected first
+    dur += WH_.PLOTS.worth(p) + (p.saved ? p.saved.length * 1.5 : 0);
     var ha = 0;   // hand: an animal that already has a home and can be paid is nearly points
     p.hand.forEach(function (c) {
       var a = WH_.CARD[c];
@@ -114,7 +116,7 @@ var WHAI = (function () {
     st += Math.min(ha, W.fitCap * 1.5);
     st += Math.min(freeCells(G, s), 24) * W.cell;
     if (W.pp) st += projPot(G, s);   // free map hexes are room for enclosures
-    st -= Math.max(0, p.hand.length - p.handLimit) * 0.4;
+    st -= Math.max(0, WH_.over(G, s)) * 0.4;
     for (var i = 0; i < 5; i++) st += (i + 1) * W.sl * (p.slots[i] === 'animals' ? 1.4 : p.slots[i] === 'cards' ? 0.5 : 1);
     v = v * W.vpw + st * sc + dur;
     if (G.seats && G.seats[s].taste) v += TASTE[G.seats[s].taste](p);
@@ -246,8 +248,18 @@ var WHAI = (function () {
     var D = L.filter(function (m) { return m.t === 'dock'; }), p = G.pl[s]; if (!D.length) return null;
     var val = function (c) { var a = WH_.CARD[c]; if (a.type !== 'animal') return 4; return (WH_.reqOk(G, s, a) ? 5 : 0) + (WH_.homes(G, s, a).length ? 6 : 0) + apOf(p, a) - a.cost / 4; };
     var home = p.hand.some(function (c) { var a = WH_.CARD[c]; if (a.type !== 'animal' || !WH_.reqOk(G, s, a) || !WH_.homes(G, s, a).length) return false; var k = WH_.animalCost(G, s, a, 0); return k > p.money && k <= p.money + 3; });
-    if (p.hand.length <= p.handLimit && !(home && p.hand.length > 1)) return null;
+    if (WH_.over(G, s) <= 0 && !(home && p.hand.length > 1)) return null;
     return D.sort(function (a, b) { return val(a.c) - val(b.c) || (a.c < b.c ? -1 : 1); })[0];
+  }
+  // before the action: a hand card nobody will play makes it 1 stronger (Show Ring); a kept tile is used when it does something real
+  function aside(G, s, L) {
+    var p = G.pl[s], C = WH_.CARD, find = function (o) { return L.filter(function (m) { return m.t === 'saved' && m.o === o; })[0]; }, t;
+    if ((t = find('kwork')) && !p.wFree && slot(p, 'assoc') >= 3) return t;
+    if ((t = find('kcond')) && slot(p, 'animals') >= 2 && p.hand.some(function (c) { var a = C[c]; return a.type === 'animal' && a.ap >= 4 && !WH_.reqOk(G, s, a) && WH_.reqOk(G, s, a, { miss: 2 }) && WH_.homes(G, s, a).length && WH_.animalCost(G, s, a, 0) <= p.money; })) return t;
+    if ((t = find('kspon')) && p.money >= 12) return t;
+    if ((t = find('kslot')) && slot(p, 'cards') >= 4) return t;
+    var junk = L.filter(function (m) { return m.t === 'pep' && C[m.c].type !== 'project' && !(C[m.c].type === 'animal' && WH_.reqOk(G, s, C[m.c]) && C[m.c].cost <= p.money + 8); });
+    return junk.length && p.hand.length > p.handLimit ? junk[0] : null;
   }
   var LEVEL = ['loose', 'easy', 'normal', 'hard'];   // a rival with skill 1.6 plays 60 % of the decisions as normal, 40 % as easy
   function choose(G, level) {
@@ -255,6 +267,7 @@ var WHAI = (function () {
     if (sk != null && G.viewOf !== who) { var lo = Math.floor(sk), dice = (hash(G) || 1) * 16807 % 2147483647 / 2147483647; level = LEVEL[Math.min(3, dice < sk - lo ? lo + 1 : lo)]; }
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.some(function (m) { return m.t === 'dock'; })) { var ds = dockSale(G, G.pend[G.pend.length - 1].seat, L); if (ds) return ds; L = L.filter(function (m) { return m.t !== 'dock'; }); }
+    if (L.some(function (m) { return ASIDE[m.t]; })) { var as = aside(G, G.pend[G.pend.length - 1].seat, L); if (as) return as; L = L.filter(function (m) { return !ASIDE[m.t]; }); }
     if (L.length === 1) return L[0];
     var e = G.pend[G.pend.length - 1], s = e.seat;
     // fair play: think on what this seat may know (deck order, rivals' hands and final cards hidden), then answer with the same move
