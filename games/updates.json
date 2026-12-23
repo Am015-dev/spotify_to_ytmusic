@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-23",
+  "game": "vale-of-banners",
+  "title": "Third collection",
+  "items": [
+   "All add-ons, each with its own switch",
+   "Your hand lies beside your estate",
+   "A told journey: Who Took the Well?, 14 stops",
+   "Estates 21 and 22",
+   "Castle and score figures",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "hoardbreakers",
   "title": "Rare guests and new adventures",
   "items": [
@@ -315,17 +329,6 @@
    "All four extras, rules follow your choice",
    "Walk tile by tile",
    "The number before a move is what it gives"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "vale-of-banners",
-  "title": "Add-ons and a journey",
-  "items": [
-   "All add-ons, each with its own switch",
-   "Your hand lies beside your estate",
-   "A told journey: Who Took the Well?, 14 stops"
   ],
   "check": ""
  },
