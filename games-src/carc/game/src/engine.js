@@ -176,11 +176,12 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   else if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
   else if(scOn){place(start,0,0,0);place(TT.findIndex(d=>d.id==='SC_W'),0,1,0);place(TT.findIndex(d=>d.id==='SC_E'),0,2,0);G.tea={at:'school',done:0}}
   else if(cpOn){G.cap={q:{castle:[],market:[],smithy:[],minster:[]},ov:'castle'};cpLay()}
+  else if(wfOn){G.whl={at:0,cr:[[],[],[],[],[],[]]};wheelLay()}
   else place(start,0,0,0);
   if(ex.wr)G.rose=!ex.river&&!r2&&TT[start].rose===5?{k:5,r:0,x:0,y:0}:null;   // WR_CR at the start is the first full rose (its own turn is 0)
   G.first=o.first!=null?o.first:o.draw?rnd(np):0;   // a normal game draws who starts; lessons, story and tests start with seat 1
   G.cur={p:G.first};lg(`A new game for ${np} players${exList()}.`,'big');if(o.draw)lg(`${P(G.first).nm} is drawn to start.`,'big');nextPlayer(true);if(typeof refresh==='function')refresh()}
-function exList(){const l=Object.keys(G.ex).filter(k=>G.ex[k]&&(k!=='cp'||G.cap)).map(k=>SETN[k]);return l.length?' with '+l.join(', '):''}
+function exList(){const l=Object.keys(G.ex).filter(k=>G.ex[k]&&(k!=='cp'||G.cap)&&(k!=='wf'||G.whl)).map(k=>SETN[k]);return l.length?' with '+l.join(', '):''}
 // ---------- union-find over segments ----------
 function find(a){let r=a;while(G.par[r]!==r)r=G.par[r];while(G.par[a]!==r){const n=G.par[a];G.par[a]=r;a=n}return r}
 function segWorld(t,r,i){const s=TSEG[t][i];return s.e?s.e.map(e=>(e+r)%4):null}
@@ -278,6 +279,7 @@ function drawTurn(p,bonus){let t;
     if(isRiver(t)&&G.rstack.length&&G.rstack.some(x=>x!==t)){G.rstack.push(t);lg(`The river tile “${TT[t].n}” fits nowhere yet. It goes back in the river pile.`);continue}
     G.disc.push(t);G.stats.discards++;lg(`“${TT[t].n}” fits nowhere. It is set aside and you draw again.`,'bad');fx('discard')}
   if(G.ex.hi&&TT[t].hill)hillTake();G.turn++;G.cur={p,t,bonus:!!bonus,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='place';
+  if(G.whl&&TT[t].whl)wheelTurn(p,TT[t].whl);
   if(!G.halfway&&tilesLeft()<=Math.floor(G.total/2)){G.halfway=true;storyBeat('half')}
   lg(`${P(p).nm} draws “${TT[t].n}”${bonus?' (extra turn)':''}.`,'turn');fx('turn',p);if(G.ex.ri&&TT[t].rise)riseDo(t,p)}
 function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv&&!G.rvs?riverTurn(t,m.r):null;const rvI=G.rvs&&isRiver(t)?rvFit(t,m.r,m.x,m.y):-1;
@@ -846,7 +848,7 @@ function doCart(m){const c=G.cur,q=c.carts.shift(),p=P(q.p);
   else{G.figs.push({p:q.p,k:'car',s:m.s});lg(`${p.nm} drives a cart onto the ${FEAT[TSEG[G.tiles[G.sk[m.s]].t][G.sl[m.s]].ty]}.`);fx('cart',{p:q.p,k:G.sk[m.s]})}
   nextCart()}
 // the wyrm walks up to six tiles, each to a neighbour it has not visited; the seats take turns to steer it
-function wyrmDirs(){const w=G.wyr;if(!w||!w.mv)return[];const [x,y]=unkey(w.at);return [0,1,2,3].filter(d=>{const k=key(x+DX[d],y+DY[d]);return G.tiles[k]&&!TT[G.tiles[k].t].cap&&!w.mv.seen.includes(k)&&!(G.spr&&G.spr.k===k)})}
+function wyrmDirs(){const w=G.wyr;if(!w||!w.mv)return[];const [x,y]=unkey(w.at);return [0,1,2,3].filter(d=>{const k=key(x+DX[d],y+DY[d]);return G.tiles[k]&&!TT[G.tiles[k].t].cap&&!(G.whl&&WHEEL_INNER.includes(TT[G.tiles[k].t].id))&&!w.mv.seen.includes(k)&&!(G.spr&&G.spr.k===k)})}
 function doWyrm(m){const w=G.wyr,mv=w.mv;const [x,y]=unkey(w.at);const k=key(x+DX[m.d],y+DY[m.d]);  w.at=k;mv.seen.push(k);mv.left--;fx('wyrm',k);
   if(G.tow&&G.tow[k]&&G.tow[k].f){const t=G.tow[k].f;G.tow[k].f=null;P(t.p).sup[t.k]++;lg(`The wyrm knocks the ${FIGN[t.k]} off the tower top: it goes home to ${P(t.p).nm}.`,'bad');fx('eaten',{k,fs:[[t.p,t.k]]})}
   const eaten=G.figs.filter(f=>G.sk[f.s]===k&&f.k!=='brn');   // a granary is not a figure the wyrm can eat
@@ -1122,7 +1124,7 @@ function storyBeat(kind,d){let t='';
   if(kind==='bigtown')t=`A big town is finished. ${d.win.map(w=>P(w).nm).join(' and ')} score ${d.pts} points.`;
   G.story.push({t,n:G.turn});lg('📜 '+t,'story');fx('story',t)}
 // ---------- final scoring ----------
-function fieldCities(F){const s=new Set();for(const c of F.ct){const r=find(c);if(G.fd[r].done)s.add(r)}return s}
+function fieldCities(F){const s=new Set();for(const c of F.ct){const r=find(c);if(G.fd[r].done&&!G.fd[r].whb)s.add(r)}return s}
 // a keep (bridge box) is not a finished town for the crown; it counts as one finished town for fields
 function isKeepRoot(r){return !!(G.fd[r]&&G.fd[r].keep)}
 // a field's finished towns: n of them, q of those are keeps (each keep adds 1 to every farmer and granary of the field)
@@ -1146,7 +1148,7 @@ function finalScores(){// returns {per player breakdown} without changing G
   for(const k in G.acr||{})for(const s of G.acr[k]){add[s].extra+=5;det.push({ty:'A',r:-1,pts:5,win:[s],k:'acro',at:k})}
   if(G.spr&&G.spr.id&&G.spr.id.startsWith('acro:')){const sd=+G.spr.id.split(':')[2];add[sd].extra+=3;det.push({ty:'S',r:-1,pts:3,win:[sd]})}
   // the crown holder scores 1 per closed town, the outlaw holder 1 per closed road
-  if(G.kr){const K=G.kr;const nC=Object.keys(G.fd).filter(r=>G.fd[r].ty==='C'&&G.fd[r].done&&!isKeepRoot(+r)).length,nR=Object.keys(G.fd).filter(r=>G.fd[r].ty==='R'&&G.fd[r].done).length;
+  if(G.kr){const K=G.kr;const nC=Object.keys(G.fd).filter(r=>G.fd[r].ty==='C'&&G.fd[r].done&&!G.fd[r].whb&&!isKeepRoot(+r)).length,nR=Object.keys(G.fd).filter(r=>G.fd[r].ty==='R'&&G.fd[r].done).length;
     if(K.crown!=null&&nC>0){add[K.crown].extra+=nC;det.push({ty:'K',r:-1,pts:nC,win:[K.crown],k:'crown'})}
     if(K.outlaw!=null&&nR>0){add[K.outlaw].extra+=nR;det.push({ty:'K',r:-1,pts:nR,win:[K.outlaw],k:'outlaw'})}}
   // the fruit tokens the seats still hold pay 1 point each (switch tr)
@@ -1504,6 +1506,28 @@ function doCapin(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.cap.q[m.q].push({p:c.p
 function doCapno(){lg(`${P(G.cur.p).nm} puts no figure in the capital.`);G.step=null;capEnd()}
 function doCapov(m){const c=G.cur;G.cap.ov=m.q;lg(`${P(c.p).nm}’s overseer is in the ${m.q}.`,'good');fx('capov',{q:m.q});G.step=null;capEnd()}
 function capEnd(){const c=G.cur;if(c.keepQ&&c.keepQ.length){G.step='keep';return}afterKeeps()}
+
+// ---------- the wheel of luck (switch wf) ----------
+// the 16 tiles WB_xy lie at (x,y); the inner four are town on all sides, so the wheel is one closed town (done at once, no points, no crown; F.whb).
+// The field segments round it are joined by hand (WHEEL_FIELDS). G.whl.at is the sector of the hog; the sectors run clockwise from 0 (luck).
+function wheelLay(){for(let x=0;x<4;x++)for(let y=0;y<4;y++)place(TT.findIndex(t=>t.id==='WB_'+x+y),0,x,y);
+  const C=G.tiles[key(1,1)],r=find(C.s0+TSEG[C.t].findIndex(s=>s.ty==='C'));G.fd[r].done=1;G.fd[r].whb=1;
+  for(const L of WHEEL_FIELDS){const [a,...rest]=L.map(([id,h])=>{const N=G.tiles[key(+id[3],+id[4])];return N.s0+HALFSEG[N.t][h]});for(const b of rest)merge(a,b)}}
+// the points of seat s when the hog stops on sector at (the active seat p): luck 3, tax, famine, storm, inquisition; plague is for part 2
+function wheelPts(s,at,p){
+  if(at===0)return s===p?3:0;
+  if(at===1){let v=0;for(const r in G.fd){const F=G.fd[r];if(F.ty!=='C'||F.done)continue;const n=figsIn(+r).filter(f=>f.p===s&&isFol(f.k)).length;if(n)v+=n*(n+F.pen)}return v}
+  if(at===2){let v=0;for(const f of G.figs){const F=G.fd[find(f.s)];if(f.p===s&&isFol(f.k)&&F.ty==='F')v+=fieldCities(F).size}return v}
+  if(at===3)return Object.keys(P(s).sup).filter(isFol).reduce((a,k)=>a+P(s).sup[k],0);
+  if(at===4)return 2*G.figs.filter(f=>f.p===s&&isFol(f.k)&&(G.fd[find(f.s)].ty==='M'||G.fd[find(f.s)].ty==='G')).length;
+  return 0}
+const WHEEL_TXT=['the luck: the active seat gets 3','the tax: 1 per follower and banner of each town of the seat, times its followers','the famine: 1 per finished town beside each farmer','the storm: 1 per follower in supply','the inquisition: 2 per follower on a priory','the plague: nothing yet'];
+// a tile with the wheel mark (flag n) is drawn: the hog walks n sectors clockwise, then the event of the sector it stops on
+function wheelTurn(p,n){const W=G.whl;W.at=(W.at+n)%6;const at=W.at;
+  lg(`The hog walks ${n} sector${n>1?'s':''} to ${WHEEL_NAMES[at]}: ${WHEEL_TXT[at]}.`,'big');
+  const pts=[];for(let s=0;s<G.np;s++)pts.push(wheelPts(s,at,p));
+  pts.forEach((v,s)=>{if(v>0){pay(s,v,'extra','wheel');lg(`${P(s).nm} gets ${v} from the wheel.`,'good')}});
+  fx('wheel',{at,pts})}
 
 // ---------- invariants and test hooks ----------
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
