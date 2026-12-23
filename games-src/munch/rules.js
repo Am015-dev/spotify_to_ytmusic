@@ -107,9 +107,9 @@ const PAGES=[
   ['row',back('tr'),'4 treasure cards','Dealt to each hero.'],
   ['line','Before the first turn you may play any races, classes and items from your hand. Then tap <b>Ready</b>.'],
   ['note','3 to 6 heroes. Choose computer skill and expansions under <b>Play</b>.']]},
- {id:'exp',on:x('abcde'),title:'Expansions',blocks:[
+ {id:'exp',on:x('abcdefghi'),title:'Expansions',blocks:[
   ['line','Each one is a switch under Play. Their cards carry a coloured letter.'],
-  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]')])],
+  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]'),w(x('f'),'Stacked Decks','D','[[stacked|More of everything]]')])],
   ['line','With a switch on, every hero starts with at least one new door card. The first doors (two for each hero) hold new cards from every expansion that is on.'],
   ['note','Rivals get the same deal. After that the deck is an ordinary shuffle.']]},
  {id:'orc',on:x('abcd'),size:[88,88],title:'Added races and classes',blocks:[
@@ -127,8 +127,8 @@ const PAGES=[
   ['row',art('xc-guide'),'They hold an item','Some hold one item that their own race or class may use. It counts for you and leaves with them. If they are fired, you keep it.'],
   ['row',art('horde'),'Monsters see them','A plus or minus against a race, class or sex also counts for your hireling. Send him away and it stops. A Mishap ignores him.'],
   ['row',art('loophole'),'Loophole','It may also give you a second steed or hireling, or let a hireling hold a forbidden item. Never the Budget Goblin.']]},
- {id:'boost',on:x('abcd'),title:'Boosters',blocks:[
-  w(x('abcd'),'line','Fix one to an item you have in play. It stays there for good and is sold, stolen, looted or lost with it.'),
+ {id:'boost',on:x('abcdf'),title:'Boosters',blocks:[
+  w(x('abcdf'),'line','Fix one to an item you have in play. It stays there for good and is sold, stolen, looted or lost with it.'),
   w(x('cd'),'line','Some go on the steed you ride, in the same way.'),
   w(x('ad'),'heading','Lasting curses (O, W)'),
   w(x('ad'),'line','A few curses stay on you. The Ring of Undoing takes them off.')]},
@@ -137,6 +137,13 @@ const PAGES=[
   ['line','A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight.'],
   ['line','Some portals open a second dungeon beside the first. All open ones count. Where two say different things, the newer one wins.'],
   ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.']]},
+ {id:'stacked',on:x('f'),title:'Stacked Decks',blocks:[
+  ['line','Your deck holds a third of its doors, or half when another expansion is on. Which ones changes every game.'],
+  ['row',art('xf-three'),'More races and classes','Three at once with one card, any number with the rarest. One such card at a time. You may swap it for another.'],
+  ['row',art('xf-very'),'Boosts on boosts','Only on a monster that has a boost. A stronger one gets stronger, a weaker one weaker.'],
+  ['row',art('xf-bus'),'Several guests','Send in up to 2 or 3 monsters from your hand.'],
+  ['row',art('xf-twohands'),'Bigger cheats','They are cheat cards too. One adds 2 to the item. One also works in a fight.'],
+  ['row',art('xf-gifted'),'Gifted Child','The epic powers of your race and class, at any level. See [[epic1|races]] and [[epic2|classes]].']]},
  {id:'epic',on:x('z'),title:'Beyond Level Ten',blocks:[
   ['line','A switch of its own under Play, off at first. Play to <b>level 20</b>. Level 10 needs no kill, levels 19 and 20 do.'],
   ['step','From level 10 on you kick open <b>two doors</b>.'],
@@ -144,14 +151,14 @@ const PAGES=[
   ['step','Then the monsters, all together. A boost goes on the monster.'],
   ['line','From level 10 on your race and class can do more: [[epic1|races]], [[epic2|classes]]. Fall below 10 and it is gone.'],
   w(x('cd'),'line','Your steed carries one more Big item.')]},
- {id:'epic1',on:x('z'),size:[88,88],title:'Epic races',blocks:[
+ {id:'epic1',on:x('zf'),size:[88,88],title:'Epic races',blocks:[
   ['row',H('hero'),'Human','Keep a monster of level 5 or less as a pet instead of fighting it. Use it once: its level for a hero, or as a guest monster.'],
   ['row',art('elf'),'Elf','Two arrows a turn into a fight of others: pay a card, -2 for either side.'],
   ['row',art('dwarf'),'Dwarf','No hand limit.'],
   ['row',art('halfling'),'Halfling','Two items a turn for double.'],
   w(x('abcd'),'row',art('orc'),'Orc (O)','Eat a monster of level 1. It counts as a kill.'),
   w(x('bcd'),'row',art('gnome'),'Gnome (S)','Two treasures when you get away from a fight.')]},
- {id:'epic2',on:x('z'),size:[88,88],title:'Epic classes',blocks:[
+ {id:'epic2',on:x('zf'),size:[88,88],title:'Epic classes',blocks:[
   ['row',art('warrior'),'Warrior','Two-handed things need one hand. Two Big items.'],
   ['row',art('wizard'),'Wizard','Pay a card and roll to outrun a curse, again and again.'],
   ['row',art('thief'),'Thief','Once on your turn: pay a card, take a random card from a rival’s hand. No roll.'],
@@ -160,7 +167,7 @@ const PAGES=[
   w(x('d'),'row',art('ranger'),'Ranger (W)','A monster is thrown away? Give up your whole hand (3 cards or more) and ride it.')]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card texts and art are our own. The rules follow the card game it is based on.'],
-  w(x('abcde'),'line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'),
+  w(x('abcdefghi'),'line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'),
   ['line','Out of turn you play in set moments: fights, and before a rival kicks the door.'],
   ['line','Left out: listening at the door and shared victory.'],
   w(x('e'),'line','Also left out: heroes who are in two different dungeons.')]}];

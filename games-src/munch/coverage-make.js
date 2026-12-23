@@ -1,9 +1,9 @@
 // node coverage-make.js  -> coverage.json (then: python3 ../scripts/coverage.py)
 // Counts "ours" from the card files: a card counts only when it carries pub:2 (published function AND numbers). Published numbers: card lists and card pictures, read 22 Dec.
 const fs=require('fs'),vm=require('vm');const c=vm.createContext({console});
-vm.runInContext(['cards.js','cards-x.js','cards-y.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';globalThis.Q={CARDS,DUNS,XCOPY,DEF}',c);const {CARDS,DUNS,XCOPY,DEF}=c.Q;
+vm.runInContext(['cards.js','cards-x.js','cards-y.js','cards-f.js','cards-g.js','cards-h.js','cards-i.js'].filter(f=>fs.existsSync(__dirname+'/'+f)).map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';globalThis.Q={CARDS,DUNS,XCOPY,DEF}',c);const {CARDS,DUNS,XCOPY,DEF}=c.Q;
 const n=f=>CARDS.filter(f).reduce((a,x)=>a+x.cp,0);
-const kind=x=>x.blank?'blank':x.steed?'steed':x.t==='race'||x.t==='class'?'trait':x.sp==='hire'?'hire':(x.att&&!x.over)||x.gear?'boost':x.t==='special'?(x.d==='door'?'door':'treasure'):x.t;
+const kind=x=>x.up?'up':x.sp==='wander'?'guest':x.sp==='half'||x.sp==='super'?'dual':x.sp==='junior'?'junior':x.sp==='rank'?'rank':x.sp==='cheat'?'cheat':x.x3>='f'&&x.d==='tr'&&!x.att&&!x.gear&&x.t!=='level'?'loot':x.blank?'blank':x.steed?'steed':x.t==='race'||x.t==='class'?'trait':x.sp==='hire'?'hire':(x.att&&!x.over)||x.gear?'boost':x.t==='special'?(x.d==='door'?'door':'treasure'):x.t;
 const row=(what,published,ours,source,note)=>{const r={what,published,ours,state:ours===published?'in':'ours',source};if(r.state!=='in')r.note=note||'the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one';return r};
 const miss=(what,published,source,state,note)=>Object.assign({what,published,ours:0,state,source},note?{note}:{});
 const R=(rule,test,source,z)=>Object.assign({rule,state:test?'in':'missing',test:test||'',source:source||'BOOK'},z||{});
@@ -22,10 +22,10 @@ const base={id:'base',name:'The base box',year:2001,switch:'always',items:[
 const over=T.base.over||{};for(const l of fs.readFileSync(__dirname+'/RULES-CHECKLIST.md','utf8').split('\n')){const m=l.match(/^(\d+)\. (.*)$/);if(m)base.rules.push(R(m[2],'logic-test.js '+m[1],'BOOK',over[m[1]]))}
 base.rules.push(...T.base.rules);
 // ---- the numbered sets: [kind, published number, words] ----
-const SETS=T.sets.map(s=>{const p=x=>x.x3===s.k&&x.pub===2,b={id:s.id,name:s.name,year:s.year,switch:'off by default',items:[],rules:s.rules};
+const SETS=T.sets.map(s=>{const p=x=>x.x3===s.k&&x.pub===2,b={id:s.id,name:s.name,year:s.year,switch:s.rules.every(r=>r.state==='in')||s.id==='x5'?'on by default':'off by default',items:[],rules:s.rules};
   if(s.copies)b.items.push(row('Copies of cards from the base box and earlier sets',s.copies,(XCOPY[s.k]||[]).length,'LIST'));
   for(const [k,num,words] of s.kinds)b.items.push(row(words,num,k==='dungeon'?DUNS.filter(d=>d.pub===2&&(d.box||'e')===s.k).length:n(x=>p(x)&&kind(x)===k),'PHOTO'));
-  if(s.total)b.items.push(row('All cards of the set',s.total,n(x=>x.x3===s.k)+(XCOPY[s.k]||[]).length+(s.k==='e'?DUNS.length:0),'LIST'));
+  if(s.total)b.items.push(row('All cards of the set',s.total,n(x=>x.x3===s.k)+(XCOPY[s.k]||[]).length+DUNS.filter(d=>(d.box||'e')===s.k&&d.only!=='short').length,'LIST'));
   return b});
 const LATER=T.later.map(s=>({id:s.id,name:s.name,year:s.year,switch:s.sw||'off by default',items:s.items.map(i=>Object.assign(miss(i[0],i[1],i[2],i[3]||'missing',i[4]),i[3]==='in'?{ours:i[1]}:{})),rules:s.rules}));
 const out={slug:'doorkick-dungeon',boxes:[base,...SETS,...LATER].sort((a,b)=>a.year-b.year)};
