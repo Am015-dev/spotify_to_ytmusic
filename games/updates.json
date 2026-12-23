@@ -1,6 +1,38 @@
 [
  {
   "date": "2026-12-23",
+  "game": "hoardbreakers",
+  "title": "Clearer table",
+  "items": [
+   "Heroes against monsters, card by card",
+   "The second box, Duskholm, with 13 stops",
+   "Told roads with a story",
+   "Rare guests can join",
+   "Three adventures for both boxes",
+   "You choose in a tie",
+   "The hint helps, it does not win for you",
+   "What to do stands over your hand"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wickdeep",
+  "title": "Clearer table",
+  "items": [
+   "25 adventures as one campaign",
+   "22 town events",
+   "A helper that finishes rooms",
+   "Real goals for 17, 18 and 23",
+   "Three kinds of traps",
+   "Every modifier card",
+   "Tiles first, then cards: one thing glows",
+   "Card orders always stay in sight"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "lantern-dive",
   "title": "Clearer table",
   "items": [
@@ -223,20 +255,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "hoardbreakers",
-  "title": "Rare guests and new adventures",
-  "items": [
-   "Heroes against monsters, card by card",
-   "The second box, Duskholm, with 13 stops",
-   "Told roads with a story",
-   "Rare guests can join",
-   "Three adventures for both boxes",
-   "You choose in a tie"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "perch-and-plume",
   "title": "Moving eggs works again",
   "items": [
@@ -245,20 +263,6 @@
    "A told journey: The Lesser Smudge, 15 stops",
    "No more freeze when eggs are moved",
    "Copied powers follow the book"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "wickdeep",
-  "title": "Goals and traps by the book",
-  "items": [
-   "25 adventures as one campaign",
-   "22 town events",
-   "A helper that finishes rooms",
-   "Real goals for 17, 18 and 23",
-   "Three kinds of traps",
-   "Every modifier card"
   ],
   "check": ""
  },

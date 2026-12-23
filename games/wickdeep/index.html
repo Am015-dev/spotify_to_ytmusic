@@ -1802,6 +1802,16 @@ html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(3)) .plan .slot :
 html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(4)) .htabs{gap:0!important}html:not(.desk) #tray.hand3 .planrow:has(.htabs .itm:nth-child(4)) .htabs .itm{width:40px!important;min-width:40px!important}
 #camp .menu .btn:has(>.sback){display:block;height:auto;padding:10px 14px;text-align:left;white-space:normal}#camp .sback{display:block;margin-top:3px;font-size:15px;font-weight:400;white-space:normal}   /* a story choice: the answer, and below it what it leads to */
 @media (max-width:699px) and (orientation:portrait){html:not(.desk) #rs.win .rshead,html:not(.desk) #rs.lose .rshead{margin-top:min(22vw,13vh)}html:not(.desk) #wdsay{bottom:56px}}   /* the rewards show above Continue; who speaks stands above the board's buttons */
+/* the line stands beside what it asks for. PC: under the map for tiles and foes (#bstrip), between Go and the cards while I pick; phone: right above my hand */
+#bstrip{position:absolute;left:62%;bottom:12px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 230px);padding:8px;border-radius:14px;background:rgba(20,10,5,.92);box-shadow:0 0 0 2px #d9ae62,0 6px 14px rgba(0,0,0,.6)}#bstrip[hidden]{display:none}#bstrip.up{bottom:auto;top:100px}
+#bline{background:#fff4d6;color:#1d1408;font:700 20px/1.2 var(--tx);padding:12px 20px;border-radius:8px;text-align:center}#bstrip #pbtns{flex:none!important}#bstrip #pbtns:empty{display:none!important}#bstrip #pbtns .btn{flex:none!important;min-height:48px;padding:0 18px}
+html.desk #bstrip #mycard{width:60px;height:84px;flex:none;font-size:16px}html.desk #bstrip .aimt{font-size:16px;line-height:19px;gap:1px;max-width:300px}#bstrip .aimt b{font-size:18px;line-height:21px}
+html.desk .gx-dock.sel #nstrip:not([hidden]){position:relative;top:80px;border-radius:10px;border:0;margin:0;min-height:48px;z-index:30}html.desk .gx-dock.sel #tray.hand3 .planrow{position:relative;top:-56px}
+html.desk #tray.playrow .cd.wc .art{height:clamp(70px,11vh,126px)}
+.gx-dock.sel #tray .fan:not(:has(.cd.sel~.cd.sel)) .cd[data-c]:not(.sel){outline:3px solid #ffc83d;outline-offset:-3px;box-shadow:0 0 0 3px #ffd76a,0 0 14px 2px rgba(255,215,106,.75)}
+@media (max-width:700px){#board>#nstrip{top:auto;bottom:0;border-bottom:0;border-top:3px solid #1d1408}html.gx-play #order,html.gx-play #goalchip{top:4px!important}#myrow{bottom:calc(var(--nsh,40px) + 6px)}#zoombox{bottom:calc(var(--nsh,40px) + 6px)!important}#again{bottom:calc(var(--nsh,40px) + 6px)}#wdsay{bottom:calc(var(--nsh,40px) + 10px)!important}}
+html.desk #wdsay{bottom:88px!important}html.desk #board:has(#bstrip.up) #wdsay{bottom:18px!important}
+@media (max-width:700px){#board:has(#wdsay:not([hidden])) #zoombox{bottom:140px!important}}   /* the zoom buttons wait above a hero's words, not under them */
 
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
@@ -6380,7 +6390,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       { on: 'end', every: 1, if: function (Q) { return Q.foes('acolyte') > 0; }, do: function (Q) { Q.swallow('acolyte', 'hush', 3, 'bat'); } }],
     win: function (Q) { return Q.open(3) && !Q.left() && Q.clear(); }, unlock: [316], reward: { gold: 10, shop: D.SHOP_AT[15].slice() } });
 
-  add(16, { n: 'Three Waves', act: 4, look: 'market', place: 'The old corn hall', kind: 'Hold against three waves', mins: 35, goal: { t: 'pub', text: 'Beat all three waves' },
+  add(16, { n: 'Three Waves', act: 4, look: 'market', place: 'The old corn hall', kind: 'Hold against three waves', mins: 35, goal: { t: 'pub', text: 'Beat two waves, then hold the last for two rounds' }, note: 'The last wave is gone at daylight, two rounds after it came.',
     intro: ['The corn hall has one door, and you are on the wrong side of it.', 'It is quiet. Then the walls begin to scratch.'],
     outro: ['Morning comes in through the holes they made. One tunnel goes further down than the rest.'],
     lines: { start: ['Warden: Backs together. Eat something. They are coming.', 'Ratter: One round to choose your ground. Use it.'] },
@@ -6388,8 +6398,8 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     map: ['....AB....', '...BACB...', '...ACEB...', '..^.^^.^..', '####^^####', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
     rules: [{ on: 'start', say: 'The first wave.', if: function (Q) { return Q.round >= 2; }, do: function (Q) { Q.place('mother 0 / 3n / 3e', 'A'); Q.place('mother 4n / 4e / 4n', 'B'); Q.place('mother 2e / 0 / 2e', 'C'); Q.place('mother 0 / 1n / 1e', 'E'); } },
       { on: 'start', say: 'The second wave. Something flutters inside them.', if: function (Q) { return Q.fired(0) && Q.round > 2 && !Q.foes(); }, do: function (Q) { Q.place('motherC1 0 / 3e / 3n', 'A'); Q.place('motherC1 4n / 0 / 4e', 'B'); Q.place('motherC1 0 / 2n / 0', 'C'); Q.place('motherC1 1e / 1n / 1n', 'E'); } },
-      { on: 'start', say: 'The last wave. These burst, and then it is quiet.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
-    win: function (Q) { return Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
+      { on: 'start', say: 'The last wave. Hold until daylight, two rounds.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
+    win: function (Q) { return Q.since(2) > 1 || Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
 
   add(17, { n: 'The Unlit', act: 4, boss: 'unlit', look: 'void', place: 'The bottom of everything', kind: 'Boss', mins: 40, goal: { t: 'pub', text: 'Defeat the Unlit' }, note: 'The last door is a gap: it costs 4 moves to cross. Once it is open, a ghoul comes every round.', toll: 3,
     intro: ['The stair ends where the light does. Nobody built this part.', 'Seven missing people, a hundred lost monks, and one thing that ate them all.'],
@@ -7256,7 +7266,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   function Q(G) {
     var P = G.pr, q = {
       C: G.np, L: G.L, round: G.round,
-      open: function (n) { return rooms(G, n).some(function (r) { return G.rev[r]; }); }, fired: function (i) { return P.f[i] != null; }, now: function (i) { return P.f[i] === G.round; },
+      open: function (n) { return rooms(G, n).some(function (r) { return G.rev[r]; }); }, fired: function (i) { return P.f[i] != null; }, now: function (i) { return P.f[i] === G.round; }, since: function (i) { return P.f[i] == null ? -1 : G.round - P.f[i]; },
       gone: function (t) { return P.gone[t] || 0; }, left: function (t) { return things(G, t).length + (G.place.filter(function (p) { return p.L.obj && (!t || p.L.obj.tag === t) && !G.rev[G.hex[p.k].room]; }).length); },
       leftIn: function (t, n) { return things(G, t).filter(function (f) { return rooms(G, n).indexOf(f.rm) >= 0; }).length; },
       foes: function (k) { return G.figs.filter(function (f) { return foe(f) && (!k || f.type === k); }).length; },
@@ -9126,7 +9136,14 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     }
     return mv[0];
   }
-  g.WDAI = { choose: choose, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, goalHexes: goalHexes };
+  // the Hint button: a sound plan anybody could say at the table (the two earliest cards, the nearest foe), not the best move (that is plan.js, the test parties' player)
+  function plan(G) {
+    var m = choose(G), A = G.ask; if (!m) return m;
+    if (m.t === 'sel') { var I = function (x) { return x.cards.map(function (c) { return D.CARD[c].i; }).sort(function (a, b) { return a - b; }); }; return E.validMoves(G).filter(function (x) { return x.t === 'sel' && x.id === m.id; }).sort(function (a, b) { var p = I(a), q = I(b); return p[0] - q[0] || p[1] - q[1]; })[0]; }
+    if (m.t === 'tgt' && A.h === 'target') { var f = E.fig(G, A.id); return { t: 'tgt', id: A.ids.slice().sort(function (a, b) { return E.dist(f.pos, E.fig(G, a).pos) - E.dist(f.pos, E.fig(G, b).pos); })[0] }; }
+    return m;
+  }
+  g.WDAI = { choose: choose, plan: plan, halfValue: halfValue, pairValue: pairValue, foes: foes, field: field, goalHexes: goalHexes };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -10978,7 +10995,7 @@ function renderDock0() {
 // the question behind a glowing figure or hex, in a few words
 function askWords(A) {
   var a = A.a, w = a.who && E.fig(G, a.who), n = w ? figName(w) : '';
-  if (a.t === 'aff' && A.h === 'cmd') { var t = [a.v ? a.v + ' damage' : '', a.push ? 'push ' + a.push : '', a.pull ? 'pull ' + a.pull : '', condWords(a.cond), a.shd ? 'Shield ' + a.shd : '', a.full ? 'heal all damage' : '', a.crack ? 'no Shield this round' : ''].filter(Boolean).join(', '); return t + (a.friend ? ': for which friend?' : ': on which foe?'); }
+  if (a.t === 'aff' && A.h === 'cmd') { var t = [a.v ? a.v + ' damage' : '', a.push ? 'push ' + a.push : '', a.pull ? 'pull ' + a.pull : '', condWords(a.cond), a.shd ? 'Shield ' + a.shd : '', a.full ? 'heal all damage' : '', a.crack ? 'no Shield this round' : ''].filter(Boolean).join(', '); return t + (a.friend ? ': tap a friend' : ': tap a foe'); }
   if (A.h === 'cmd') return { give: 'who attacks for ' + a.v + '?', force: 'which foe strikes for ' + a.v + '?', fmove: 'which foe do you walk?', gmove: 'which friend moves ' + a.v + '?' }[a.t];
   if (A.h === 'cmdtgt') return a.t === 'mtrap' ? 'under which foe?' : n + ' hits for ' + a.v + '. Whom?';
   return { aff: 'tap a broken obstacle', mktrap: 'tap where the trap goes', mtrap: 'tap the trap to push', token: a.k === 'ward' ? 'tap where the Black Lantern stands' : 'tap where the Soot Whirl starts', devil: 'move the Soot Whirl, 2 hexes at most' }[a.t] || 'walk ' + (w === E.fig(G, A.id) ? '' : n + ' ') + 'to a glowing hex' + (a.t === 'fmove' ? '. Traps count' : '');
@@ -11007,7 +11024,7 @@ function dockSelect() {
   if (canRest) btns.push({ t: 'Rest', id: 'lrbtn', fn: function () { UI.sel[f.id] = []; doMove({ t: 'lrest', id: f.id }); } });
   if (picked.length < 2 && canPlay) btns.push({ t: 'Hint', id: 'hintbtn', fn: function () { var h = hintSel(f); if (h) { UI.sel[f.id] = h.slice(); toast('Suggested: ' + h.map(function (c) { return D.CARD[c].n; }).join(' + ')); renderDock(); } } });
   btns.push({ t: 'Ready', cls: 'go', id: 'readybtn', dis: picked.length !== 2, fn: function () { var p = UI.sel[f.id]; UI.sel[f.id] = []; doMove({ t: 'sel', id: f.id, cards: p.slice() }); } });
-  setPrompt(!canPlay ? H.n + ': must rest' : picked.length === 2 ? H.n + ': ready?' : H.n + ': pick ' + (2 - picked.length) + ' card' + (picked.length ? '' : 's'), btns);
+  setPrompt(!canPlay ? H.n + ': must rest' : picked.length === 2 ? H.n + ': tap Go' : H.n + ': pick ' + (2 - picked.length) + ' card' + (picked.length ? '' : 's'), btns);
   var tabs = heroTabs();
   var phone = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
   if (phone) {
@@ -11031,10 +11048,10 @@ function dockSelect() {
   st.innerHTML = '<span class="chip">HP ' + f.hp + '/' + f.max + '</span><span class="chip">Played ' + f.disc.length + '</span><span class="chip">Lost ' + f.lost.length + '</span>';
   tray.appendChild(st);
 }
-// the helper's pick for one hero: it plays the round ahead (plan.js, also the test parties' player)
+// the helper's pick for one hero
 function hintSel(f, quick) {   // quick: nobody asked, only the line of text needs a card
   var save = G.sel, m; if (quick) { G.sel = {}; E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; }); }
-  try { m = quick ? AI.choose(G) : window.WDPLAN.choose(G, { id: f.id, ms: 700 }); } catch (e) { m = null; }
+  try { if (!quick) { G.sel = Object.assign({}, G.sel); E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; }); } m = quick ? AI.choose(G) : AI.plan(G); } catch (e) { m = null; }
   G.sel = save; return m && m.t === 'sel' ? m.cards : null;
 }
 // a half whose attack would find nobody while another half would do something: the first tap says so, a second tap plays it
@@ -11051,7 +11068,7 @@ function dockPlay(f) {
   var pk = UI.pick;
   var txt = A.h === 'first' ? H.n + ': tap a top or bottom' : H.n + ': tap the other half';
   var btns = [];
-  if (!pk) btns.push({ t: 'Hint', id: 'hintbtn', fn: function () { var m = window.WDPLAN.choose(G, { ms: 700 }); if (m && m.t === 'half') { UI.pick = { c: m.c, h: m.h, basic: m.basic }; refresh(); } } });
+  if (!pk) btns.push({ t: 'Hint', id: 'hintbtn', fn: function () { var m = AI.plan(G); if (m && m.t === 'half') { UI.pick = { c: m.c, h: m.h, basic: m.basic }; refresh(); } } });
   if (pk) btns.push({ t: 'Play', cls: 'go', id: 'playbtn', fn: function () { var m = { t: 'half', c: pk.c, h: pk.h }; if (pk.basic) m.basic = 1; playChecked(m); } });
   setPrompt(pk ? (pk.basic ? (pk.h === 'top' ? 'Attack 2' : 'Move ' + plainMove(f)) : halfWords(D.CARD[pk.c][pk.h])) : txt, btns);
   f.sel.forEach(function (c) {
@@ -11275,6 +11292,7 @@ async function say(t, a, b, o) {
   UI.cap = t; UI.capMs = Math.max(o.ms || 1200, npc ? 1200 : 0); UI.hl = a || b ? { a: a, t: b, path: o.path } : null;
   UI.focus = [a, b].map(function (id) { var f = id && (vf(id) || E.fig(G, id)); return f && f.pos; }).concat(o.path || []).filter(Boolean);
   var s = $('nstrip'); if (s) { s.textContent = t; s.hidden = false; s.style.visibility = ''; document.documentElement.style.setProperty('--nsh', (s.offsetHeight || 40) + 'px'); } $('toast').classList.remove('on');
+  document.querySelectorAll('#tray .can').forEach(function (e) { e.classList.remove('can'); });   // the game plays: nothing of mine looks as if it waits for me
   draw(); if (UI.focus.length && window.camShow) await camShow();
 }
 function nm(id) { return figName(vf(id) || E.fig(G, id)); }
@@ -11461,14 +11479,6 @@ var TURN = (function () {
     var d = G.md[t], cur = G.phase === 'turns' && d.cur != null ? D.MDECK[d.fam][d.cur] : null, f = shown(), l = f && G.phase === 'select' ? lead(f) : null, w = function (c) { return '<li' + (l != null && c.i < l ? ' class="fast"' : '') + '><b>' + c.i + '</b> ' + esc(foeWords(t, c)) + '</li>'; };
     showInsp(foe(t).n + (cur ? ' acts at ' + cur.i : (foeCards(t).length > 1 ? ' turns over one of these' : ' acts at ' + foeCards(t)[0].i)), cur ? '<ul class="fcl">' + w(cur) + '</ul>' : '<ul class="fcl">' + foeCards(t).map(w).join('') + '</ul>' + (l != null ? '<p>Red: faster than your ' + l + '.</p>' : ''));
   }
-  // where I would stand with the card that leads
-  function standLine(f) {
-    var l = lead(f); if (l == null) return ''; var a = [], b = [], c = [];
-    typesSeen().forEach(function (t) { var cs = foeCards(t), n = cs.filter(function (x) { return x.i < l; }).length / (cs.length || 1); (n >= 0.625 ? a : n <= 0.375 ? b : c).push(foe(t).n); });
-    if (!a.length && !b.length && !c.length) return hn(f) + ' acts at ' + l + '.';
-    return 'At ' + l + '.' + (a.length ? ' Likely before you: ' + a.join(', ') + '.' : '') + (c.length ? ' Even chance: ' + c.join(', ') + '.' : '') + (b.length ? ' Likely after: ' + b.join(', ') + '.' : '');
-  }
-
   // ---------- 5. two heroes fit together ----------
   function uses(c) { var C = D.CARD[c]; return E.parse(C.top).concat(E.parse(C.bot)).map(function (a) { return a.use && a.use.e; }).filter(Boolean); }
   function makes(c) { var C = D.CARD[c]; return E.parse(C.top).concat(E.parse(C.bot)).map(function (a) { return a.t === 'infuse' && a.e; }).filter(Boolean); }
@@ -11498,7 +11508,7 @@ var TURN = (function () {
   var rw = function (n) { return n + (n === 1 ? ' round' : ' rounds'); };
   function restDock(f) {
     var d = f.disc.length, h = f.hand.length, tr = $('tray'); tr.innerHTML = ''; tr.className = 'restt';
-    setPrompt(hn(f) + ': how do you rest?', [{ t: 'Back', fn: function () { UI.restA = null; renderDock(); } }]); $('prompt').textContent = hn(f) + ': how do you rest?';
+    setPrompt(hn(f) + ': choose how you rest.', [{ t: 'Back', fn: function () { UI.restA = null; renderDock(); } }]); $('prompt').textContent = hn(f) + ': choose how you rest.';
     [['srb', 'Short rest', ['Lose 1 of ' + d + ' played cards, at random', 'Take ' + (d - 1) + ' back and act this round', 'Cards last ' + rw(rounds(h + d - 1, 0))], { t: 'srest', id: f.id }],
       ['lrbtn', 'Long rest', ['Miss this turn, act last', 'Lose 1 played card that you choose', 'Heal 2, used items are ready again'], { t: 'lrest', id: f.id }]].filter(function (x) { return E.validMoves(G).some(function (m) { return m.t === x[3].t && m.id === f.id; }); }).forEach(function (x) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'rtile'; b.id = x[0]; b.innerHTML = '<b>' + x[1] + '</b>' + x[2].map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
@@ -11516,7 +11526,7 @@ var TURN = (function () {
     if (!UI.aim && A.ids.length === 1) UI.aim = A.ids[0];
     if (A.ids.indexOf(UI.aim) < 0) UI.aim = null; if (!A.ids.length) return;
     var t = UI.aim && E.fig(G, UI.aim), h = t && hitSum(f, t, A.a), items = q('#tray>.side'), b = document.createElement('button'), w = document.createElement('div');
-    if (!t) { UI.hl = null; setPrompt(hn(f) + ': who do you hit?' + (A.left > 1 ? ' (' + A.left + ' hits)' : ''), [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return; }
+    if (!t) { UI.hl = null; setPrompt(hn(f) + ': tap a red foe' + (A.left > 1 ? ' (' + A.left + ' hits)' : ''), [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return; }
     UI.hl = { a: f.id, t: t.id };
     setPrompt('Turn your card to hit ' + figName(t) + '.', (E.canClap(G, f) ? [{ t: 'Throw the Clapper +3', id: 'clapbtn', fn: function () { var keep = UI.aim; doMove({ t: 'clap' }); UI.aim = keep; if (!UI.busy) renderDock(); } }] : []).concat([{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]));
     tr.innerHTML = ''; tr.className = 'aimp'; b.type = 'button'; b.id = 'mycard'; b.className = 'mback'; b.innerHTML = '<span>Turn</span>'; b.setAttribute('aria-label', 'Turn your modifier card to hit ' + figName(t)); b.addEventListener('click', turnCard);
@@ -11535,16 +11545,17 @@ var TURN = (function () {
     if (!mine() && UI.hl && !UI.busy) UI.hl = null;
     row.innerHTML = ''; row.hidden = true; if (!mine()) return; var A = G.ask, f = curFig(), left = G.act && G.act.more ? G.act.more.v : 0, steps = left ? ' ' + left + (left > 1 ? ' steps' : ' step') + ' left.' : '';
     if (A.h !== 'target') { UI.hl = null; UI.aim = null; }
-    if (A.h === 'sel') { var s = shown(); if (UI.restA === s.id && s.disc.length > 1) return restDock(s); var ln = standLine(s); if (ln) $('prompt').textContent = ln; markCards(s); var rb = $('lrbtn'); if (rb) { var n = rb.cloneNode(true); rb.replaceWith(n); n.addEventListener('click', function () { UI.restA = s.id; renderDock(); }); } swapSlots(s); }
-    else if (A.h === 'end') { setPrompt(hn(f) + ':' + (steps || '') + ' Anything else?', [{ t: 'End turn', cls: 'go', id: 'endbtn', fn: function () { doMove({ t: 'endturn' }); } }]); itemsCol(f); }
+    if (A.h === 'sel') { var s = shown(); if (UI.restA === s.id && s.disc.length > 1) return restDock(s); markCards(s); var rb = $('lrbtn'); if (rb) { var n = rb.cloneNode(true); rb.replaceWith(n); n.addEventListener('click', function () { UI.restA = s.id; renderDock(); }); } swapSlots(s); }
+    else if (A.h === 'end') { setPrompt(hn(f) + (steps ? ': walk on, or end your turn.' : ': end your turn.'), [{ t: 'End turn', cls: 'go', id: 'endbtn', fn: function () { doMove({ t: 'endturn' }); } }]); itemsCol(f); }
     else if (A.h === 'srest2') $('prompt').textContent = 'By chance you lose ' + D.CARD[A.pick].n + (E.validMoves(G).length > 1 ? '. Or pay 1 HP for another.' : '.');
-    else if (A.h === 'place') { UI.hl = { a: A.m, t: A.foc }; setPrompt(figName(E.fig(G, A.m)) + ' can stop on any lit tile. You decide.', []); if (UI.foeT && !isDeskUI()) foeCard(); }
+    else if (A.h === 'place') { UI.hl = { a: A.m, t: A.foc }; setPrompt('Tap the tile where ' + figName(E.fig(G, A.m)) + ' stops.', []); if (UI.foeT && !isDeskUI()) foeCard(); }
     else if (A.h === 'mtie') setPrompt('Both foe groups act at ' + G.order[A.at].init + '. Who goes first?', A.ts.map(function (t) { return { t: foe(t).n, fn: function () { doMove({ t: 'mt', mt: t }); } }; }));
-    else if (A.h === 'target') { if (!A.ids.length) $('prompt').textContent = hn(f) + ': nobody in reach.' + steps; aimDock(f); }
+    else if (A.h === 'target') { if (!A.ids.length) $('prompt').textContent = hn(f) + (steps ? ': nobody in reach. Walk closer, or skip.' : ': nobody in reach. Skip.'); aimDock(f); }
     else if (A.h === 'push') $('prompt').textContent = (A.dir > 0 ? 'Push ' : 'Pull ') + figName(E.fig(G, A.t)) + ': choose the tile' + (A.n > 1 ? ', ' + A.n + ' steps.' : '.');
-    else if (A.h === 'first') { $('prompt').textContent = hn(f) + ': one top, one bottom, your order.'; markCards(f); }
-    else if (A.h === 'second') { var hf = G.act.firstHalf === 'top' ? 'bottom' : 'top'; $('prompt').textContent = hn(f) + ': now a ' + hf + '.' + steps; markCards(f); }
+    else if (A.h === 'first') { $('prompt').textContent = hn(f) + ': tap a top or a bottom.'; markCards(f); }
+    else if (A.h === 'second') { var hf = G.act.firstHalf === 'top' ? 'bottom' : 'top'; $('prompt').textContent = hn(f) + ': now tap a ' + hf + '.'; markCards(f); }
     else if (A.h === 'block' && !UI.b2) { var i0 = q('#tray>.info'), h = f.hand.length, d = f.disc.length, a = rounds(h, d); $('prompt').textContent = A.ward ? 'A ward lamp is hit for ' + A.n + '. ' + hn(f) + ' may lose a card.' : hn(f) + ' is hit for ' + A.n + '. Take it, or lose a card?'; var tb = q('#pbtns .btn'); if (tb) tb.textContent = 'Take it: ' + (A.n >= f.hp ? 'knocked out' : 'HP ' + f.hp + ' to ' + (f.hp - A.n)); if (i0) i0.textContent = 'Or lose a card: no damage, ' + rounds(Math.max(0, h - 1), d) + ' rounds of cards left, not ' + a + '.'; }
+    if (left && /^(first|second)$/.test(A.h) && UI.stay !== A) { UI.walk = A; setPrompt(hn(f) + ': walk on, or stop here.', [{ t: 'Stop here', id: 'staybtn', fn: function () { UI.stay = A; refresh(); } }]); all('#tray .can').forEach(function (e) { e.classList.remove('can'); }); } else UI.walk = null;   // tiles and cards are asked one after the other, never at both ends of the table
     // on every step of my turn: an idea, take back, and my items, always in the same corner
     if (E.validMoves(G).some(function (m) { return m.t === 'finish'; })) { $('prompt').textContent = 'Goal met and no foe left. Play on, or finish the round.'; $('pbtns').appendChild(btn('Finish the round', 'go', function () { doMove({ t: 'finish' }); }, 'finbtn')); }
     var pb = $('pbtns'), hero = f && f.kind === 'hero' && /^(first|second|move|target|heal|aoe|end|push|consume|summon|recover|cmd|cmdtgt|cmdhex|dig|heap)$/.test(A.h), ph = PH() || A.h === 'sel', old = $('hintbtn'), side = q('#tray>.side'), add = [];
@@ -11559,7 +11570,7 @@ var TURN = (function () {
   function glow() {
     if (!mine()) return; var A = G.ask;
     if (A.h === 'place') A.hexes.forEach(function (k) { UI.glow[k] = 'mv'; });
-    if (G.act && G.act.more && !UI.pick) E.validMoves(G).forEach(function (m) { if (m.t === 'more' && !UI.glow[m.k]) UI.glow[m.k] = 'mv'; });
+    if (G.act && G.act.more && !UI.pick && (!/^(first|second)$/.test(A.h) || UI.stay !== A)) E.validMoves(G).forEach(function (m) { if (m.t === 'more' && !UI.glow[m.k]) UI.glow[m.k] = 'mv'; });
   }
   // a tap that answers one of my questions; false = not mine, the board goes on
   function tap(k) {
@@ -11575,7 +11586,7 @@ var TURN = (function () {
   var bn = document.createElement('div'); bn.id = 'turnb'; bn.hidden = true; bn.setAttribute('aria-hidden', 'true'); $('board').appendChild(bn);
   async function show(e) {
     if (e.e === 'turn' && !instant() && !UI.replay) {
-      var f = E.fig(G, e.id); if (f && f.kind === 'hero') { bn.style.setProperty('--hc', D.HERO[f.cls].col); bn.innerHTML = '<img alt="" src="' + P_OF(f.cls) + '"><b>' + esc(hn(f)) + '</b><span>Your turn</span>'; bn.hidden = false; bn.classList.remove('go'); void bn.offsetWidth; bn.classList.add('go'); setTimeout(function () { bn.hidden = true; }, 1250); }
+      var f = E.fig(G, e.id); if (f && f.kind === 'hero') { bn.style.setProperty('--hc', D.HERO[f.cls].col); bn.innerHTML = '<img alt="" src="' + P_OF(f.cls) + '"><b>' + esc(hn(f)) + '</b>'; bn.hidden = false; bn.classList.remove('go'); void bn.offsetWidth; bn.classList.add('go'); setTimeout(function () { bn.hidden = true; }, 1250); }
     }
     if (e.e === 'atk' && $('flipc')) { UI.cap = nm(e.a) + ' turns a card'; var c = $('flipc'), m = modHTML(e.mod[e.mod.length - 1]); q('.mface', c).textContent = m.t; q('.mface', c).className = 'mface ' + m.cls; void c.offsetWidth; c.classList.add('turned'); await sleep(speed(650)); }
   }
@@ -12093,7 +12104,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
   function lesson() { return window.GXST && GXST.active && GXST.active(); }
   function aiMove() {
     var think = guideOn() && !lesson(), key = think + JSON.stringify(G.ask) + '|' + G.round + '|' + (G.act && G.act.used ? G.act.used.join() : '') + '|' + G.figs.map(function (f) { return f.pos + ':' + f.hp; }).join();
-    if (NX.ask !== key) { NX.ask = key; try { NX.mv = think ? window.WDPLAN.choose(G, { ms: 700 }) : AI.choose(G); } catch (e) { NX.mv = null; } }
+    if (NX.ask !== key) { NX.ask = key; try { NX.mv = think ? AI.plan(G) : AI.choose(G); } catch (e) { NX.mv = null; } }
     var L = lesson(), vm = L && L.play ? E.validMoves(G) : [], own = null;   // a lesson points at its own goal, not at the helper's favourite move
     if (L && L.play && (G.ask.h === 'first' || G.ask.h === 'second')) L.play.some(function (c) { return own = vm.filter(function (m) { return m.t === 'half' && !m.basic && m.c === c[0] && m.h === c[1]; })[0]; });
     if (L && L.hex && G.ask.h === 'move') own = vm.filter(function (m) { return m.t === 'hex' && m.k === L.hex(); })[0];
@@ -12208,7 +12219,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
     if (n.say) n = Object.assign({}, n, { say: n.say.charAt(0).toUpperCase() + n.say.slice(1) });
     strip.textContent = n.say || ''; strip.hidden = !n.say || UI.mode !== 'play' || !!(window.GXST && GXST.active && GXST.active());
     document.documentElement.style.setProperty('--nsh', (strip.offsetHeight || 40) + 'px');   // the turn order and goal sit under the strip, however many lines it has
-    if (!el) { ring.style.display = 'none'; return; }
+    if (window.WDSEAT) WDSEAT(); if (!el) { ring.style.display = 'none'; return; }
     var r = el.getBoundingClientRect(), p = el.closest && el.closest('.fan.grid') ? 2 : el.classList.contains('hot') ? 9 : 4;   // grid cards sit 5 px apart: the ring hugs the card instead of covering its neighbours
     ring.style.display = 'block'; ring.style.left = (r.left - p) + 'px'; ring.style.top = (r.top - p) + 'px'; ring.style.width = (r.width + 2 * p) + 'px'; ring.style.height = (r.height + 2 * p) + 'px';
     ring.classList.toggle('round', el.classList.contains('hot'));
@@ -12718,18 +12729,29 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     return { x0: x0, x1: x1, y0: y0, y1: y1, w: x1 - x0 + SQ3 + 0.3, h: y1 - y0 + 2.3 };
   }
   function inLesson() { return !!(window.GXST && GXST.active && GXST.active()); }
+  // the line stands on the side of the map where my heroes begin, the whole adventure long
+  var side = { k: '', up: false };
+  function lineUp() { if (!isDesk() || !G || !G.starts || !G.starts.length) return side.up; var k = G.sc; if (side.k !== k) { var ys = Object.keys(G.hex).map(function (h) { return hexWorld(h).y; }), m = G.starts.reduce(function (a, h) { return a + hexWorld(h).y; }, 0) / G.starts.length; side = { k: k, up: m < (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2 }; } return side.up; }
   function topRes() {   // board px kept free for the guide line (or the lesson card) and the order row: a fixed number, so a longer sentence never moves the map
-    if (isDesk()) return 104; if (PH()) return (inLesson() ? 118 : 44) + 48;
+    if (isDesk()) return 104 + (lineUp() ? 66 : 0); if (PH()) return (inLesson() ? 118 : 0) + 48;
     var b = $('board').getBoundingClientRect(), t = 0;
     ['nstrip', 'order', 'goalchip'].forEach(function (id) { var e = $(id); if (!e || e.hidden || !e.offsetParent || !b.height || !$('board').contains(e)) return; var r = e.getBoundingClientRect(); if (r.height && r.top < b.top + b.height * 0.4) t = Math.max(t, r.bottom - b.top); });
     return t;
   }
+  function botRes() { return isDesk() ? lineUp() ? 0 : 84 : PH() ? (G.hands ? 46 : 0) + (inLesson() ? 0 : 44) : 0; }   // and below the map: the line, my small buttons
+  // PC: what is answered on the board (a tile, a foe) is asked on the board: the line, its buttons and my modifier card stand under the map. Everything about cards stays over the cards
+  var bs = document.createElement('div'), bl = document.createElement('div'); bs.id = 'bstrip'; bl.id = 'bline'; bs.hidden = true; bs.appendChild(bl); $('board').appendChild(bs);
+  window.WDSEAT = function () {
+    var ns = $('nstrip'), pb = $('pbtns'), on = isDesk() && !!G && !G.done && !UI.busy && !UI.insp && UI.mode === 'play' && !!G.ask && !ns.hidden && /^(start|move|target|place|push|summon|heal|cmd|cmdtgt|cmdhex|aoe|dig|end)$/.test(UI.walk === G.ask ? 'move' : G.ask.h), home = on ? bs : $('promptrow');
+    if (bl.textContent !== ns.textContent) bl.textContent = ns.textContent; if (bs.hidden === on) bs.hidden = !on; bs.classList.toggle('up', lineUp()); ns.style.visibility = on ? 'hidden' : ''; if (pb.parentNode !== home) home.appendChild(pb);
+    var c = q('#tray #mycard'), t = q('#tray .aimt'); if (c && on || !UI.aim || !on) bs.querySelectorAll('#mycard,.aimt').forEach(function (e) { e.remove(); }); if (c && on) { bs.insertBefore(c, pb); if (t) bs.insertBefore(t, pb); }
+  };
   var M = function () { return BW < 500 ? 8 : 12; };
   var ZROOM = 20.5, ZMIN = 23, held = '';   // hex radius. ZROOM: the whole open map shows as long as a piece stays 32 px
   fitCam = function (force) {
     if (!G || (!CAM.fit && !force)) return;
     var r = roomBox(); if (!r) return;
-    var dk = isDesk(), top = topRes() + 4, bot = underDock() + M() + (PH() && G.hands ? 46 : 0), aw = dk ? BW * 0.92 : BW - 2 * M(), ah = dk ? (BH - top) * 0.95 : BH - top - bot, yc = dk ? top + (BH - top) / 2 : top + ah / 2, cap = BW >= 800 || dk ? 84 : 60;
+    var dk = isDesk(), top = topRes() + 4, bot = underDock() + M() + botRes(), aw = dk ? BW * 0.92 : BW - 2 * M(), ah = dk ? (BH - top - botRes()) * 0.97 : BH - top - bot, yc = dk ? top + (BH - top - botRes()) / 2 : top + ah / 2, cap = BW >= 800 || dk ? 84 : 60;
     var key = [G.sc, Object.keys(G.rev || {}).join(), BW, BH, top].join('|'), z = Math.min(cap, aw / r.w, ah / r.h), off = (yc - BH / 2 - 18);
     if (z >= ZROOM) { CAM.z = z; CAM.x = (r.x0 + r.x1) / 2; CAM.y = (r.y0 + r.y1) / 2 - off / z; held = key; return; }
     // the open rooms do not fit at a readable size: one zoom for this map, and a pan only when the actor or a lit hex is off the screen
@@ -12767,7 +12789,7 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
   }
   function figKeys() { var ks = G.figs.filter(function (f) { return f.pos && f.hp > 0 && E.seen(G, f.pos); }).map(function (f) { return f.pos; }); return ks; }
   function figScreenBox(ks) { var b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, R = CAM.z; ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * 0.95); b.r = Math.max(b.r, s.x + R * 0.95); b.t = Math.min(b.t, s.y - R * 1.15); b.b = Math.max(b.b, s.y + R * 1.05); }); return b; }
-  function figsOff() { if (!G || G.done || !BH) return false; var ks = needKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2 - (PH() && G.hands ? 46 : 0); return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
+  function figsOff() { if (!G || G.done || !BH) return false; var ks = needKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2 - botRes(); return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
   var userAt = 0, pd = null, bd0 = $('board');   // a real pan, pinch or zoom (not a tap to speed turns up): leave the player's view alone for a while
   if (bd0) { bd0.addEventListener('pointerdown', function (e) { pd = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true });
     bd0.addEventListener('pointermove', function (e) { if (pd && Math.abs(e.clientX - pd.x) + Math.abs(e.clientY - pd.y) > 10) userAt = Date.now(); }, { passive: true, capture: true });
@@ -12855,7 +12877,7 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
   // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
   var _to = toast; toast = function (t) { if (UI.busy && UI.cap) return; _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP() || isDesk())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; el.style.setProperty('height', 'auto', 'important'); el.style.setProperty('min-height', Math.round(Math.max(nr.height, ns.scrollHeight)) + 'px', 'important'); ns.style.visibility = 'hidden'; clearTimeout(ns._tt); ns._tt = setTimeout(function () { ns.style.visibility = ''; }, 1700); } else if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
   var _rd = renderDock; renderDock = function () {
-    _rd(); toBar(); goInPlan(); pickGrid(); dockMode(); fitHand(); if (window.renderFoePlan && isDesk()) renderFoePlan();
+    _rd(); WDSEAT(); toBar(); goInPlan(); pickGrid(); dockMode(); fitHand(); if (window.renderFoePlan && isDesk()) renderFoePlan();
   };
   addEventListener('resize', function () { toBar(); fitHand(); });
   var _rs = window.resize; if (typeof _rs === 'function') resize = function () { glide(_rs); fitHand(); };
