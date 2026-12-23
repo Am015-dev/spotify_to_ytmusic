@@ -5,7 +5,7 @@ const DEG=Math.PI/180;
 function placing(){return !!(G&&G.phase==='ask'&&G.q&&G.q.free&&humanTurn())}
 function placePoly(F,p){return F.kind==='rock'?rockPoly(Object.assign({},F.rock,{x:p.x,y:p.y,rot:p.h})):F.kind==='sat'?satPoly(p):corners(p,F.b)}
 function placeNow(){const q=G.q,k=q.kid+'|'+G.seed;if(!UI.pl||UI.pl.k!==k){const r=recOpt(q).o||q.opts[0],p=(r&&r.p)||{x:MATX/2,y:MAT/2,h:0};UI.pl={k,x:p.x,y:p.y,h:p.h}}return UI.pl}
-function placeWhat(q){return q.free.kind==='rock'?'the asteroid':q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
+function placeWhat(q){return q.free.kind==='rock'?'the '+rockName(q.free.rock):q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
 // kit = the board layer's own helpers (board.js)
 function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.pathW(pts.concat([pts[0]]),c);
   for(const z of F.zones||[])line([{x:z[0],y:z[1]},{x:z[2],y:z[1]},{x:z[2],y:z[3]},{x:z[0],y:z[3]}],'bfzone');
@@ -28,7 +28,7 @@ function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.
 // the real model stands where the piece will stand; ships still waiting to be placed stay off the mat
 function placeShow(F,P){if(typeof V3==='undefined'||!V3.on)return;
   if(F.kind==='ship'){const m=V3.ships[F.id];if(m){m.visible=true;m.position.copy(W(P.x,P.y));m.rotation.y=P.h}const l=V3.labels[F.id];if(l)l.style.display='none';return}
-  if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?rockMesh(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
+  if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?(F.rock.wreck?wreckMesh:rockMesh)(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
   V3.plM.position.copy(W(P.x,P.y,V3.plM.position.y));V3.plM.rotation.y=P.h-V3.plR}
 function placeTap(g){if(!placing()||!UI.pl||!UI.plDraw)return false;UI.pl.x=Math.max(0,Math.min(MATX,g.x));UI.pl.y=Math.max(0,Math.min(MAT,g.y));sfx('click');UI.plDraw();return true}
 function placeGo(){const P=UI.pl;if(!placing()||!P||placeWhy(G.q,P.x,P.y,P.h))return;sfx('token');uiAct({act:'place',x:P.x,y:P.y,h:P.h})}

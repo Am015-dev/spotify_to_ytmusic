@@ -74,11 +74,13 @@ const tired=()=>MAP[G.camp.pos].adj.filter(p=>tileAt(p)).flatMap(p=>Object.keys(
 FN.chestPut=fr=>{const o=chestAt(fr.pw),got=kindsIn();if(fr.n<1||!o.length)return;o.sort((a,b)=>got.has(a.s)-got.has(b.s)||way(b.p)-way(a.p));ask(fr.who>=0?fr.who:'team','Which spot gets a chest?',o.map(x=>({l:`${{wood:'Wood',fish:'Fish',parrot:'Birds'}[x.s]} at place ${x.p+1}${got.has(x.s)?' (we have this kind)':''}`,frames:[{f:'fn',k:'chestOn',p:x.p,i:x.i},Object.assign({},fr,{n:fr.n-1})]})).concat([{l:'No more chests today',frames:[]}]),{kind:'heal'})};
 FN.chestOn=fr=>{(G.map[fr.p].box=G.map[fr.p].box||{})[fr.i]=1;G.sc.chests--;lg(`A chest stands on place ${fr.p+1}. ${kindsIn().size===3?'All three kinds are covered: book signs now fill sets.':`We cover ${kindsIn().size} of 3 kinds.`}`,'good')};
 FN.mended=fr=>{delete G.map[fr.p].exh[fr.i];lg('A used-up spot recovers.','good')};
-SCEN.survey1={
- setup(){
-  const c={i:G.chars.length,k:'naturalist',nm:'Naturalist',nat:1,w:0,det:0,dead:false,used:{},sp:{},cov:[],human:G.chars.some(hum),lv:'normal',pawnMinus:0,only:null,noSkills:false,out:null,rr:0,rrNext:0,pmNext:0};G.chars.push(c);
+function addNat(){const c={i:G.chars.length,k:'naturalist',nm:'Naturalist',nat:1,w:0,det:0,dead:false,used:{},sp:{},cov:[],human:G.chars.some(hum),lv:'normal',pawnMinus:0,only:null,noSkills:false,out:null,rr:0,rrNext:0,pmNext:0};G.chars.push(c);return c}
+function natDeck(){
   const half=G.ev.deck.filter(k=>CARD[k].icon!=='book'),pool=shuffle(EVENTS.concat(XEVENTS.filter(e=>X(e.x)),NATEV).filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));   // the same number of cards, his six among them
-  G.ev.deck=shuffle(G.ev.deck.filter(k=>CARD[k].icon==='book').concat(pool.slice(0,half.length)));
+  G.ev.deck=shuffle(G.ev.deck.filter(k=>CARD[k].icon==='book').concat(pool.slice(0,half.length)));}
+function mendNight(){if(!G.sc.mend)return;G.sc.mend=0;const o=tired();ask('team','Which spot recovers?',o.map(x=>({l:`${tileAt(x.p).src[x.i]==='wood'?'Wood':'Food'} at place ${x.p+1}`,frames:[{f:'fn',k:'mended',p:x.p,i:x.i}]})),{kind:'heal'})}
+SCEN.survey1={
+ setup(){addNat();natDeck();
   G.sc={plants:0,beasts:0,sets:0,fossils:0,cages:0,chests:0,rare:[],beds:[],pdeck:shuffle(PLANTS.map(p=>p.k)),finder:-1}},
  points:haulPts,
  goal(){return `Points ${haulPts()}/${SCENARIOS.survey1.goalPts}`},
@@ -94,7 +96,7 @@ SCEN.survey1={
  note:p=>`${G.sc.beds.includes(p)?' A rare plant grows here.':''}${G.sc.rare.includes(p)?' A rare animal lives here.':''}${G.map[p].box?' A chest covers a spot here.':''}`,
  prod(){if(G.sc.hungry){G.sc.hungry=0;if(G.sc.plants)ops([['feedPlant',2]],{})}},
  afterActions(){if(G.sc.wild){G.sc.wild=0;const c=firstC();if(!c.out&&!c.dead){c.out={after:[],pos:null,box:{}};lg(`${c.nm} spends the night in the wild.`,'bad')}}
-  if(G.sc.mend){G.sc.mend=0;const o=tired();ask('team','Which spot recovers?',o.map(x=>({l:`${tileAt(x.p).src[x.i]==='wood'?'Wood':'Food'} at place ${x.p+1}`,frames:[{f:'fn',k:'mended',p:x.p,i:x.i}]})),{kind:'heal'})}},
+  mendNight()},
  nightKids(){if(!G.sc.eat2)return;G.sc.eat2=0;const n=natC();if(!n||n.out)return;if(food()>0)pay('food',1,[],true);else wound(n,2,'hunger')},
  tonight(add){if(G.sc.eat2)add('nat',food()-committed().food>living().length?'ok':'bad','The Naturalist needs 1 more food tonight, or loses 2 life.',2,'food')},
  specials:Object.assign({},JOBS1,...ISLE10.map(p=>({['r'+p]:rareSpec(p),['f'+p]:fossilSpec(p),['p'+p]:plantFind(p)}))),

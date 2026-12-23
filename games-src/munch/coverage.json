@@ -2703,70 +2703,166 @@
    "id": "x7",
    "name": "Hooves and Scales",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
-     "what": "Door cards",
-     "published": 77,
-     "ours": 0,
-     "state": "missing",
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
-     "what": "Treasure cards",
-     "published": 35,
+     "what": "Centaur and Scalefolk cards",
+     "published": 14,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Titles for races and classes",
+     "published": 9,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Curses",
+     "published": 14,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Steeds",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Hirelings",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monsters",
+     "published": 23,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Boosters for steeds",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Level cards",
+     "published": 6,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Items, one-shots and other treasures",
+     "published": 23,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
      "source": "LIST"
     }
    ],
    "rules": [
     {
      "rule": "Races",
-     "change": "Two new races, seven and eight cards: one may ride any number of steeds, one with scales",
+     "change": "Two new races, seven cards each: one may ride any number of steeds, one with scales (what the scales do is ours)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: a Centaur rides every steed, no cheat card; anybody else has one steed; no Centaur any more: the best steed stays; scales give +2 with no armor on; Scalefolk leave an item behind",
      "source": "BOOK"
     },
     {
      "rule": "A race or class card stands alone",
      "change": "Boosters for races and classes; never two with the same name",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: titles add up, never two with the same name, not even on two classes; a title needs its race or class and leaves with it",
      "source": "BOOK"
     },
     {
      "rule": "A small mix",
-     "change": "Take out some of the new race cards when few sets are in",
+     "change": "Take out some of the new race cards when few sets are in (the book gives no number; ours: 3, 5 or 7 of each)",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: a small mix: 3 of each new race alone, 5 with one or two sets, 7 with three",
      "source": "BOOK"
     },
     {
      "rule": "Items belong to the hero",
      "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: a hireling holds an item its own race may use, it counts for you",
      "source": "BOOK"
     },
     {
      "rule": "Items belong to the hero",
      "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: he takes the fall or a curse takes him: the item goes too; he is killed: you keep the item",
      "source": "BOOK"
     },
     {
      "rule": "A monster looks at your race and class",
      "change": "It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: hates see the race of your hireling, until you send him away; fears see him too, the mishap does not",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One steed each",
+     "change": "Boosters for steeds go on steeds only, boosters for items never",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js g: things for steeds go on steeds only, item boosters never",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card goes to the hand",
+     "change": "A steed behind the door may be fought: level twice its bonus, one level, one treasure, mishap a level",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js; extras-check-test.js games",
      "source": "BOOK"
     }
    ]

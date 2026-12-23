@@ -102,7 +102,7 @@ Rules:
 - replaces: "Asteroid: skip action, 1 die" -> huge ship takes 1 faceup card and removes the obstacle [BOOK]
 - replaces: "One damage deck" -> each huge ship section has its own damage deck (20 cards in this box) [BOOK]
 - adds: "One copy of a card may be doubled" -> Limited trait: one per ship [BOOK]
-- adds: "Obstacles are asteroids" -> optional: a huge ship token as one big obstacle instead of 3 asteroids [BOOK]
+- adds: "Obstacles are asteroids" -> optional: a huge ship token as one big obstacle instead of 3 asteroids [BOOK] (built: switch "Drifting wreck", `xw/box-wreck.js`)
 Set-up, turn order, end and scoring: unchanged unless a line above says so. Players: 2 or two teams.
 
 Ships:
