@@ -1,0 +1,18 @@
+{
+ "box": "x7",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Flat mosaic board game icon art, bold simple shapes, thick dark round outline, warm terracotta, cream, deep blue and ochre, an old Mediterranean trade world. No text, no letters, no numbers, no logos.",
+ "wired": true,
+ "cards": [
+  [
+   "exp-x7-good-fish",
+   "Flat mosaic board game icon art, bold simple shapes, thick dark round outline, warm terracotta, cream, deep blue and ochre, an old Mediterranean trade world. No text, no letters, no numbers, no logos. One plump silver-blue sea bream seen from the side, with a small ochre fin. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ],
+ "skipped": [
+  "fish master tile: rule tile",
+  "fish market boards: rule sheets with prices",
+  "three islands map: mosaic, drawn from the map list"
+ ]
+}

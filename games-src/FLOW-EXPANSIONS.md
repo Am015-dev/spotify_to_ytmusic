@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1154 rows of the box lists need pictures (**FLOW**), 268 are not clear from their name (**?**, the builder decides), 793 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1107 rows of the box lists need pictures (**FLOW**), 264 are not clear from their name (**?**, the builder decides), 794 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -197,16 +197,16 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | vale-of-banners | Third-collection extras | x12 |  |  |  |  |  |
 | vale-of-banners | Orchard terraces | x13 | 2 | 2 token picture |  | 6 |  |
 | vale-of-banners | Paper steward (printed opponent) | x14 |  |  |  |  |  |
-| via-tessera | Two northern maps | x1 | 4 | 4 board or map |  |  |  |
-| via-tessera | Salt and forum | x2 | 11 | 8 board or map, 3 tile | 1 | 1 |  |
-| via-tessera | Two western maps | x3 | 5 | 5 board or map |  |  |  |
-| via-tessera | Eight more forum tiles | x4 | 2 | 2 tile |  |  |  |
-| via-tessera | Great river and bull island | x5 | 3 | 3 board or map |  |  |  |
-| via-tessera | Partners | x6 | 11 | 6 board or map, 5 card picture | 1 |  |  |
-| via-tessera | Fish market | x7 | 4 | 3 board or map, 1 tile |  |  |  |
-| via-tessera | Lone rival | x8 | 4 | 4 card picture |  |  |  |
-| via-tessera | City and volcano | x9 | 3 | 3 board or map |  |  |  |
-| via-tessera | Ships only | x10 | 2 | 2 tile | 2 |  |  |
+| via-tessera | Two northern maps | x1 |  |  |  |  |  |
+| via-tessera | Salt and forum | x2 | 1 | 1 token picture |  | 1 |  |
+| via-tessera | Two western maps | x3 |  |  |  |  |  |
+| via-tessera | Eight more forum tiles | x4 |  |  |  |  |  |
+| via-tessera | Great river and bull island | x5 |  |  |  |  |  |
+| via-tessera | Partners | x6 |  |  |  |  |  |
+| via-tessera | Fish market | x7 | 1 | 1 token picture |  | 1 |  |
+| via-tessera | Lone rival | x8 |  |  |  |  |  |
+| via-tessera | City and volcano | x9 |  |  |  |  |  |
+| via-tessera | Ships only | x10 |  |  |  |  |  |
 | vinegrave | The lost scholar (free solo story) | x1 | 1 | 1 card picture | 1 |  |  |
 | vinegrave | Three extra cards of 2021 | x2 | 3 | 3 card picture |  |  |  |
 | vinegrave | Two solo add-ons: crew goals and fierce crew | x3 | 2 | 1 card picture, 1 tile |  |  |  |
