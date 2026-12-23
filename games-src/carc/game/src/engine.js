@@ -120,14 +120,18 @@ function drawTurn(p,bonus){let t;
   while(true){t=drawNext();if(t==null){finish(p);return}
     if(G.wyr&&TT[t].wyr&&G.wyr.at==null){G.wyr.aside.push(t);lg('The wyrm still sleeps. The tile is put aside; draw again.');continue}
     if(G.rules&&G.rules.noturn){const sr=symRots(t);G.fix={t,r:sr[rnd(sr.length)]}}
-    if(legalPlacements(t).length)break;
+    if(legalPlacements(t).length||bridgePlacements(t,p,false).length)break;
     if(isRiver(t)&&G.rstack.length&&G.rstack.some(x=>x!==t)){G.rstack.push(t);lg(`The river tile “${TT[t].n}” fits nowhere yet. It goes back in the river pile.`);continue}
     G.disc.push(t);G.stats.discards++;lg(`“${TT[t].n}” fits nowhere. It is set aside and you draw again.`,'bad');fx('discard')}
   G.turn++;G.cur={p,t,bonus:!!bonus,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='place';
   if(!G.halfway&&tilesLeft()<=Math.floor(G.total/2)){G.halfway=true;storyBeat('half')}
   lg(`${P(p).nm} draws “${TT[t].n}”${bonus?' (extra turn)':''}.`,'turn');fx('turn',p)}
 function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?riverTurn(t,m.r):null;
+  // a bridge with the placement: on a neighbour it comes first (the new tile is not linked to it yet); on the new tile right after place()
+  const bk=m.b?m.b[0]:null,onNb=bk!==null&&bk!==key(m.x,m.y);
+  if(onNb)doBridge({k:bk,a:m.b[1]});
   place(t,m.r,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';
+  if(m.b&&!onNb)doBridge({k:bk,a:m.b[1]});
   if(G.wyr&&TT[t].vol){G.wyr.at=c.k;if(G.wyr.aside.length){G.stack=shuffle(G.stack.concat(G.wyr.aside));G.wyr.aside=[]}lg('The wyrm wakes on the fire hill.','big');fx('wyrm',c.k)}
   if(wasRv){if(TT[t].V[0].length===1)G.rv=null;else G.rv={x:m.x,y:m.y,d:wasRv.nd,lt:wasRv.lt||G.rv.lt}}
   if(TT[t].lake){lg('The river ends at the pond. Normal tiles come next.','big')}
@@ -158,6 +162,28 @@ function canBridge(k,a){const T=G.tiles[k];if(!T||TT[T.t].br||isRiver(T.t))retur
   if(!BRV[T.t+'~'+la]||d.e[la]!=='F'||d.e[la+2]!=='F')return false;
   const [x,y]=unkey(k);for(const s of [a,a+2]){const N=G.tiles[key(x+DX[s],y+DY[s])];if(N&&edgeT(N.t,N.r,OPP(s))!=='R')return false}
   return true}
+// bridge while placing (switch ex.sp): the tile fails only where a road meets a field, and ONE bridge cures it.
+// The bridge goes on the new tile or on the neighbour it touches. Gives {x,y,r,b:[key of the bridged tile, axis]}.
+function bridgePlacements(t,pi,bridged){const o=[];
+  if(!G.ex.sp||bridged||isRiver(t)||!(P(pi).brg>0))return o;
+  for(const fk in G.frontier){const [x,y]=unkey(fk);if(G.tiles[fk])continue;
+    for(const r of symRots(t)){
+      if(G.fix&&G.fix.t===t&&r!==G.fix.r)continue;
+      if(canPlace(t,r,x,y))continue;
+      // every touching side must be road against field: any other mismatch cannot be cured by a bridge
+      let fine=true,nb=0;
+      for(let s=0;s<4&&fine;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;nb++;const a=edgeT(t,r,s),b=edgeT(N.t,N.r,OPP(s));
+        if(a!==b&&a!=='A'&&b!=='A'&&!((a==='R'&&b==='F')||(a==='F'&&b==='R')))fine=false}
+      if(!fine||!nb)continue;
+      // a) the bridge on the new tile, along either axis (canPlace checks the ends and every touching side after it)
+      for(let a=0;a<2;a++){const bt=brKind(t,(a-r+4)%2);if(bt!=null&&canPlace(bt,r,x,y))o.push({x,y,r,b:[fk,a]})}
+      // b) the bridge on the one neighbour whose field faces my road: its axis runs through that side
+      for(let s=0;s<4;s++){const nk=key(x+DX[s],y+DY[s]),N=G.tiles[nk];
+        if(!N||edgeT(t,r,s)!=='R'||edgeT(N.t,N.r,OPP(s))!=='F')continue;
+        const a=s%2;if(!canBridge(nk,a))continue;
+        const saved=N.t;N.t=brKind(N.t,(a-N.r+4)%2);const ok=canPlace(t,r,x,y);N.t=saved;
+        if(ok)o.push({x,y,r,b:[nk,a]})}}}
+  return o}
 function doBridge(m){const c=G.cur,p=P(c.p),T=G.tiles[m.k],[x,y]=unkey(m.k);const la=(m.a-T.r+4)%2,n=segsOf(T.t).length;
   T.t=brKind(T.t,la);p.brg--;c.bridged=1;(c.br=c.br||[]).push(m.k);
   G.fd[T.s0+n]=initFd(T.t,T.r,n,x,y);
@@ -437,14 +463,18 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
 // ---------- the move list ----------
 function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
-  if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));if(G.tow)o.push(...buyMoves());return o}
+  if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
+    o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
+    if(G.tow)o.push(...buyMoves());return o}
   if(G.step==='pre'){const h=holes().map(([x,y])=>({act:'abbey',x,y}));return G.abq?h.concat([{act:'pass'}]):[{act:'draw'}].concat(h)}
   if(G.step==='fig')return figMoves(s);
   if(G.step==='cap')return capMoves(G.cur.cap).concat([{act:'nocap'}]);
   if(G.step==='wyrm')return wyrmDirs().map(d=>({act:'wyrm',d}));
   if(G.step==='cart')return G.cur.carts[0].to.map(s=>({act:'cart',s})).concat([{act:'cart',s:-1}]);return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
-function isLegal(m,s){if(m.act==='place')return G.step==='place'&&TT[G.cur.t]&&symRots(G.cur.t).includes(m.r)&&canPlace(G.cur.t,m.r,m.x,m.y);return validMoves(s).some(x=>same(x,m))}
+function isLegal(m,s){if(m.act==='place'){if(G.step!=='place'||!TT[G.cur.t]||!symRots(G.cur.t).includes(m.r))return false;
+  if(m.b)return bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).some(q=>q.x===m.x&&q.y===m.y&&q.r===m.r&&q.b[0]===m.b[0]&&q.b[1]===m.b[1]);
+  return canPlace(G.cur.t,m.r,m.x,m.y)}return validMoves(s).some(x=>same(x,m))}
 function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==sideToAct()||!m||!isLegal(m,s))return {success:false,error:'illegal move '+JSON.stringify(m)};
   const before=G.cur;
   switch(m.act){case 'place':doPlace(m);break;case 'fig':doFig(m);break;case 'abb':doAbbot();break;case 'skip':finishTurn();break;case 'wyrm':doWyrm(m);break;

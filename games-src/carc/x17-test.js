@@ -1,7 +1,7 @@
 // x17-test.js: the bridge box (switch ex.sp), part 1: the bridge of choice on a field tile.
 // Run: node games-src/carc/x17-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,canBridge,BRV}';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,canBridge,BRV,isLegal,drawTurn}';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
 function gen(seed){let t=seed>>>0;return ()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,t|1);r^=r+Math.imul(r^r>>>7,r|61);return ((r^r>>>14)>>>0)/4294967296}}
 let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}};
@@ -79,13 +79,60 @@ tst('a follower can be placed on the bridge road',()=>{const X=fresh({sp:true},2
   const m=X.validMoves(0).find(q=>q.act==='fig'&&q.k==='f'&&q.l===n);ok(!!m,'a follower on the bridge road is offered');
   if(m){X.performMove(m,0);const f=X.G.figs.find(q=>q.k==='f');ok(!!f&&f.s===brSeg(X,'0,0'),'the follower stands on the bridge');}
   eqT('invariants',[],X.checkInvariants());});
+// ---- bridge while placing (bridgePlacements): the tile fails only at a road against a field, one bridge cures it ----
+// tile helpers: a base tile (not a river, abbey or bridge kind) matching a predicate on its sides at rotation 0
+const baseTiles=X=>X.TT.map((d,t)=>t).filter(t=>{const d=X.TT[t];return !d.V.length&&d.id!=='ABX'&&d.set!=='brv'&&!d.br});
+const pickT=(X,pred,what)=>{const t=baseTiles(X).find(t=>pred(X.TT[t].e));if(t==null)throw new Error('no tile for '+what);return t};
+// the placements of tile t at k (bridged or not), from the move list of the placing side
+const placesAt=(X,x,y,withB)=>X.validMoves(0).filter(m=>m.act==='place'&&m.x===x&&m.y===y&&(withB?!!m.b:!m.b));
+// a neighbour at (0,-1) and the new tile at (0,0): the neighbour is the only placed tile
+tst('bridge while placing: my road runs into a neighbour field: refused without, legal with a bridge there',()=>{const X=fresh({sp:true},2,1);clear(X);
+  const nT=pickT(X,e=>e[0]==='F'&&e[2]==='F','field-field neighbour');
+  const mT=pickT(X,e=>e.includes('R')&&!e.includes('F'),'road tile with no field');
+  lay(X,X.TT[nT].id,0,0,-1);X.G.cur={p:0,t:mT,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';
+  eqT('no plain placement at 0,0',0,placesAt(X,0,0,false).length);
+  const bm=placesAt(X,0,0,true);ok(bm.length>0,'a bridged placement is offered');
+  ok(bm.some(m=>m.b[0]==='0,-1'&&m.b[1]===0),'the bridge is on the neighbour, north-south');
+  ok(X.isLegal({act:'place',x:0,y:0,r:bm[0].r,b:['0,-1',0]},0)||bm.every(m=>X.isLegal(m,0)),'legal with the bridge');
+  const m=bm.find(q=>q.b[0]==='0,-1'&&q.b[1]===0);const r=X.performMove(m,0);ok(r.success,'the move is performed');
+  ok(!!X.TT[X.G.tiles['0,-1'].t].br,'the neighbour now has the bridge kind');eqT('one bridge used',2,X.P(0).brg);
+  eqT('the new tile is placed',true,!!X.G.tiles['0,0']);eqT('my road joins the bridge road',X.find(brSeg(X,'0,-1')),X.find(roadOf(X,'0,0',0)));});
+tst('bridge while placing: a neighbour road runs into my field: legal with a bridge on my tile',()=>{const X=fresh({sp:true},2,1);clear(X);
+  const nT=pickT(X,e=>e[2]==='R','neighbour with a road on its south');
+  const mT=pickT(X,e=>e[0]==='F'&&e[2]==='F'&&!e.includes('R'),'field-field tile with no road');
+  lay(X,X.TT[nT].id,0,0,-1);X.G.cur={p:0,t:mT,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';
+  eqT('no plain placement',0,placesAt(X,0,0,false).length);
+  const bm=placesAt(X,0,0,true).filter(m=>m.b[0]==='0,0'&&m.b[1]===0);ok(bm.length>0,'a bridge on my tile, north-south');
+  if(bm.length){ok(X.performMove(bm[0],0).success,'performed');ok(!!X.TT[X.G.tiles['0,0'].t].br,'my tile has the bridge kind');eqT('bridge used',2,X.P(0).brg)}});
+tst('bridge while placing: not when the far end would hit a town',()=>{const X=fresh({sp:true},2,1);clear(X);
+  const nT=pickT(X,e=>e[2]==='R','neighbour with a road on its south');
+  const mT=pickT(X,e=>e[0]==='F'&&e[2]==='F'&&!e.includes('R'),'field-field tile with no road');
+  const tw=pickT(X,e=>e[0]==='C','town tile with a town on its north');
+  lay(X,X.TT[nT].id,0,0,-1);lay(X,X.TT[tw].id,0,0,1);X.G.cur={p:0,t:mT,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';
+  eqT('no bridged placement at 0,0',0,placesAt(X,0,0,true).length);});
+tst('bridge while placing: not with 0 bridges',()=>{const X=fresh({sp:true},2,1);clear(X);
+  const nT=pickT(X,e=>e[2]==='R','neighbour with a road on its south');
+  const mT=pickT(X,e=>e[0]==='F'&&e[2]==='F'&&!e.includes('R'),'field-field tile with no road');
+  lay(X,X.TT[nT].id,0,0,-1);X.G.cur={p:0,t:mT,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';X.P(0).brg=0;
+  eqT('no bridged placement',0,placesAt(X,0,0,true).length);});
+tst('bridge while placing: a tile that fits only with a bridge is not set aside',()=>{const X=fresh({sp:true},2,1);clear(X);
+  const nT=pickT(X,e=>e[2]==='R','neighbour with a road on its south');
+  const mT=pickT(X,e=>e[0]==='F'&&e[2]==='F'&&!e.includes('R'),'field-field tile with no road');
+  lay(X,X.TT[nT].id,0,0,-1);X.G.stack=[mT];X.G.rstack=[];X.G.lake=null;X.G.disc=[];X.G.step='draw';
+  X.drawTurn(0,false);eqT('the tile is drawn',mT,X.G.cur.t);eqT('not discarded',[],X.G.disc);});
+tst('bridge while placing: a tile with no legal placement at all is still set aside',()=>{const X=fresh({sp:true},2,1);clear(X);
+  const nT=pickT(X,e=>e[2]==='F','neighbour with a field on its south');
+  const mT=pickT(X,e=>e.every(s=>s==='C'),'town-only tile');
+  lay(X,X.TT[nT].id,0,0,-1);X.G.stack=[mT];X.G.rstack=[];X.G.lake=null;X.G.disc=[];X.G.step='draw';
+  X.drawTurn(0,false);eqT('discarded',[mT],X.G.disc);});
 // ---- whole random games ----
 const SETS=[{sp:true},{sp:true,ic:true,tb:true,wy:true,tw:true,kr:true,ab:true}];
-let gi=0;for(const ex of SETS)for(const np of [2,4,5]){if(gi++>=6)break;
+let gi=0,nbp=0;for(const ex of SETS)for(const np of [2,4,5]){if(gi++>=6)break;
   tst(`random game ${gi} ${JSON.stringify(Object.keys(ex))} ${np} players`,()=>{const X=fresh(ex,np,100+gi);const rnd=gen(7+gi);let steps=0,bad=null,nb=0;
     while(!X.G.over&&steps<6000){const s=X.sideToAct();const ms=X.validMoves(s);if(!ms.length){bad='no move';break}
-      const m=ms[Math.floor(rnd()*ms.length)];if(m.act==='bridge')nb++;const r=X.performMove(m,s);if(!r.success){bad='move refused '+JSON.stringify(m);break}
+      const m=ms[Math.floor(rnd()*ms.length)];if(m.act==='bridge')nb++;if(m.act==='place'&&m.b)nbp++;const r=X.performMove(m,s);if(!r.success){bad='move refused '+JSON.stringify(m);break}
       const v=X.checkInvariants();if(v.length){bad='after move '+steps+': '+v.join('; ');break}steps++}
     ok(!bad,'random game: '+bad);ok(!!X.G.over,'game ends (steps '+steps+')');eqT('rebuild clean',[],X.rebuildCheck());});
 }
+tst('random games: bridged placements are picked',()=>{ok(nbp>0,'bridged placements chosen in the random games: '+nbp)});
 console.log(`${pass} passed, ${fail} failed`);process.exit(fail?1:0);
