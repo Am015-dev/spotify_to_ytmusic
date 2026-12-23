@@ -23,8 +23,8 @@ never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next st
   copy, list, wire known ids, data-table edits). SONNET = well-specified code, bugs, tuning to a measurable gate, research.
   OPUS = open design/feel, cross-system changes, reviewer scoring, anything a cheaper tier failed twice. Escalate one tier after a
   failed attempt; never Opus for chores.
-- Push only what passes: phone-check + the change's key ?scn= tests on a full build before push; unfinished work is switched off
-  by default (flag), so nothing gets reverted.
+- TEST ONCE (owner, 23 Dec; PLAYBOOK-MISTAKES 6.13): never run a test again that passed on the same code; only the test of what changed, the full set one time
+  before the push, publishing = one `--deploy` run. Unfinished work is switched off by default (flag), so nothing gets reverted.
 - Done = the independent audit passes (games-src/scripts/ui-audit.spec.js), never a worker's self-report.
 - Orchestrator: deploys at most every 30 min, stays under 100k tokens of context (hand off with a HANDOFF note), reports to the
   owner once per round with live times in UTC.
