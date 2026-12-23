@@ -422,23 +422,23 @@
     { "rule": "Turret or fixed rear arc", "change": "movable arc in one of four quarters, turned by the rotate-arc action", "kind": "adds", "state": "in", "test": "box-x17-test.js the turning arc, the arc is chosen at the start", "source": "FORUM" },
     { "rule": "Rear arc on one large ship", "change": "rear arcs on small ships", "kind": "adds", "state": "in", "test": "box-x17-test.js rear arcs on small ships", "source": "LIST" }
    ] },
-  { "id": "x18", "name": "Compact heroes pack", "year": 2016, "switch": "off: not finished yet", "items": [
-    { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Lancer II", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Longhaul", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New illicit upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New tech upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New talent upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New mech upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 28, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x18", "name": "Compact heroes pack", "year": 2016, "switch": "on by default", "offered": true, "items": [
+    { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Lancer II", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Longhaul", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New illicit upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New tech upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New talent upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New mech upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 28, "ours": 20, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Deploy within range 1 of own edge", "change": "one pilot deploys anywhere beyond range 3 of enemies", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Stressed: no actions", "change": "a tech allows boost/roll with up to 2 stress", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Stress check right after the move", "change": "a tech moves it after the action", "kind": "replaces", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Deploy within range 1 of own edge", "change": "one pilot deploys anywhere beyond range 3 of enemies", "kind": "exception", "state": "in", "test": "box-x18-test.js hal", "source": "LIST" },
+    { "rule": "Stressed: no actions", "change": "a tech allows boost/roll with up to 2 stress", "kind": "exception", "state": "in", "test": "box-x18-test.js u_warm", "source": "LIST" },
+    { "rule": "Stress check right after the move", "change": "a tech moves it after the action", "kind": "replaces", "state": "in", "test": "box-x18-test.js u_record", "source": "LIST" }
    ] },
   { "id": "x19", "name": "Wave 10", "year": 2016, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Tall shuttle, Grappler, Hatchet, Dropship", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
