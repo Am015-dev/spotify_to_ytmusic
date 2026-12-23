@@ -35,7 +35,7 @@
     return { html: '<span>' + nx + t + '</span>' + (need > 0 ? '<span><q>too few numbers: </q>' + pl(need, 'Prism') + ' to fill it</span>' : '') };
   };
   C.sign = function (G, r) {   // printed small in the next free space, whether a card is picked or not
-    var row = G.rows[r], N = row.cards.length ? C.next(G, r) : null; if (!N) return null;
+    var row = G.rows[r], N = row.cards.length && ED.openSkull(row) < 0 ? C.next(G, r) : null; if (!N) return null;   // an open skull is covered first
     if (!N.nums.length) return { dead: 1, html: N.prism ? '<small>only</small>' + H.svg(H.svgPrism, 0, 'pz') : '<small>nothing fits</small>' };
     return N.rule === 'free' || N.nums.length === 9 ? null : { html: numbers(N.nums) };
   };
@@ -53,7 +53,7 @@
   C.targets = function (G) { return ED.gemTargets(G); };
   C.pay = function (G) {   // recipes my hand can pay right now
     var o = {}, S = G.seats[U.me], h = S.hand; if (!ED.gemTargets(G).length || G.mode === 'practice') return o;
-    (function go(i, cs) { if (cs.length) G.recipes.forEach(function (r) { if (!G.used[r] && !o[r] && ED.recipeOk(r, cs)) o[r] = 1; }); if (cs.length < 3) for (var j = i; j < h.length; j++) go(j + 1, cs.concat([h[j]])); })(0, []);
+    (function go(i, cs) { if (cs.length) G.recipes.forEach(function (r) { if (!G.used[r] && !o[r] && ED.recipeFor(G, r, cs)) o[r] = 1; }); if (cs.length < 3) for (var j = i; j < h.length; j++) go(j + 1, cs.concat([h[j]])); })(0, []);
     return o;
   };
   C.blocked = function (G, c) {   // which awake Sleeper keeps this card off the rows
@@ -89,7 +89,7 @@
     if (star && ED.nStars(G) === 3) return [4, 'One more Star wins! Tap the Stars to see what is open.'];
     if (nr) return [1, 'The ' + H.ruleName(nr) + ' needs one card, but yours do not fit.'];
     if (star && best != null) return [3, 'A Gem on ' + nm + ' wins a Star. Your cards pay none yet.'];
-    if (G.stage) return [1, U.stage.STAGES[G.stage].win];
+    if (G.stage) return [1, { B: 'Tap a card. The top row holds the Keys.', C: 'Tap a card. Lay the colours of a puzzle on the rows.', D: 'Tap a card. Numbers on skulls hurt the Doorkeeper.', E: 'Tap a card. Work on your tasks.', F: 'Tap a card. Each Key needs another way.' }[G.stage]];
     if (star && G.stars.g13 && G.woke.length === 3) return [1, 'Next Star: wake a 4th Sleeper, then put a Gem on it.'];
     if (cl) return [1, 'The ' + H.ruleName(cl) + ': ' + ED.openSpaces(cl) + ' more cards wake a Sleeper. Pick a card.'];
     return [1, 'Fill a row: its Sleeper wakes and brings 8 new cards.'];

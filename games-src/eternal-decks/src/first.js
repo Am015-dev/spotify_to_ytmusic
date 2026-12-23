@@ -101,7 +101,7 @@
     if (!F.practise) {
       var un = F.undo.length && !F.card && !U.busy, U1 = '<button class="fbtn" data-undo="1">Undo</button>', K1 = '<button class="fbtn" data-know="1">I know this</button>';
       if (!P) h.push('<div data-help class="fgoal side" style="' + pos(L.seat.x, L.seat.y + 212, L.seat.w, 302) + '">' + (F.quiet ? '' : '<b>First game, stage ' + n + ' of 4</b>') + '<p>' + GOAL + '</p>' + '<div class="frow">' + (un ? U1 : '') + (n < 4 && !F.card ? K1 : '') + '</div></div>');
-      else if (un || F.aim() && !U.sel.length) h.push('<div class="fend" style="' + pos(L.line.x + L.line.w - 64, L.line.y + 2, 64, 44) + '">' + (un ? U1 : K1) + '</div>');   // a phone has one place for both
+      else if (un || F.aim() && !U.sel.length && !U.pend) h.push('<div class="fend" style="' + pos(L.line.x + L.line.w - 64, L.line.y + 2, 64, 44) + '">' + (un ? U1 : K1) + '</div>');   // a phone has one place for both
     } else h.push('<div class="starboard" style="' + pos(L.goal.x, L.goal.y, L.goal.w, L.goal.h) + '"><b>Practise: ' + F.practise.name + '</b></div>');
     if (F.card) {
       var c = F.card, y = P ? L.gems.y : L.line.y - 4, x = P ? 4 : L.board.x;

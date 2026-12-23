@@ -215,17 +215,17 @@
 | P4 D+: Keys at 10, 5, 0, 0 (10, 15, 20, 20 damage), one per colour in the order red, blue, green, yellow. Only the player of that colour can take it (unused colours: anyone at 3; at 2 each player has both start colours). Someone else |  | in | rules-test.js P4 |
 | P5 E+: one stone each, only on rows or the River, after Star 1. Stars 2 and 3: all Favors come back. Star 4: hands open. Summit power: one Favor back. No Prisms in the Drift deck. `late` and `hold` are out. Your number and general ta |  | in | rules-test.js P5 |
 
-### Base box: Practice, Solo, story, titles (2025, mode choice): incomplete
+### Base box: Practice, Solo, story, titles (2025, mode choice): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Clay Sleepers | 3 | 3 | in | BOOK |
 | Doorkeeper starting cards (purple 1-5, reward after the last stage) | 5 | 5 | in | BOOK |
-| Record sheets (story, titles) | 2 | 0 | missing | BOOK |
+| Record sheets (story, titles) | 2 | 2 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | M1 Practice (stage A): wake all nine. No Stars, no power cards, no Gem action, giving is free, rows close after lap 3. Bottom row: Clay One, Two, Three with 8 Drift cards each; waking one puts its Gem on a woken Sleeper of choice (no |  | in | rules-test.js M1 |
 | M2 Solo: one person plays three seats, all hands open, 3 player set-up. First seat refills to 3, the others to 2. Each seat has two stones; a stone is a free draw of one card for that seat, at any time, once each. "Show hands" become |  | in | rules-test.js M2 |
-| M3 Solo story (NOT BUILT): stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. |  | missing |  |
-| M4 Titles and achievements (NOT BUILT): personal gifts and limits, goals for all, a tick sheet. |  | missing |  |
+| M3 Solo story: stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box. |  | in: The price of each growth step: two are published, the others are ours (STAGES.md) | rules-test.js M3 |
+| M4 Titles and achievements: personal gifts and limits, goals for all, a tick sheet. |  | in | rules-test.js M4 |
