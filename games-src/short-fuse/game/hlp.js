@@ -91,7 +91,7 @@ function hlpPlan(){const V=UI.V;if(!V||V.seat<0||!G||G.over||UI.brief||passTo()>
     if(o.d.seat!=null)return {kind:'q',to:{seat:o.d.seat},why:'The crew advisor\'s best pick here.'};
     const n=TBL.items&&TBL.items.findIndex(it=>it.t==='q'&&it.i===i);if(n>=0)return {kind:'q',to:{chip:n},why:'The crew advisor\'s best pick here.'};return null}
   if(!V.legal||decider()!==me||V.q)return null;
-  const W=wwk(V);const sg=W&&W.suggestion,m=sg&&sg.m;if(!m||legal(m,me))return null;const why=hlpWhy((typeof scHint==='function'&&scHint(V,m))||'The best move now.',24);   // plain words from the visible clues, never oddsif(!why)return null;
+  const sg=scBest(V),m=sg&&sg.m;if(!m||legal(m,me))return null;const why=hlpWhy((typeof scHint==='function'&&scHint(V,m))||'The best move now.',24);   // plain words from the visible clues, never oddsif(!why)return null;
   const tgt=m.a==='dual'?(G.st[m.st]&&G.st[m.st].w[m.ks[0]]):null;
   if(m.a==='dual'&&!m.tool&&!m.two&&m.ks.length===1&&!m.own&&tgt){const mine=hlpMine(V,m.v);if(!mine)return null;
     if(!sel)return {kind:'dual',from:{u:mine.u},to:{u:tgt.u},why};
@@ -105,8 +105,8 @@ function hlpPlan(){const V=UI.V;if(!V||V.seat<0||!G||G.over||UI.brief||passTo()>
   if(m.a==='eq'&&EQUIP[m.id]&&eqMovesFor(V,m.id).length)return {kind:'eq',to:{eq:m.id},why:hlpWhy(EQUIP[m.id].n+' is worth using now.',15)};
   return null}
 function hlpEl(r){if(!r)return null;if(r.u!=null)return document.querySelector('#tb .tile[data-u="'+r.u+'"]');if(r.seat!=null)return document.querySelector('#tb .plate[data-seat="'+r.seat+'"]');if(r.eq!=null)return document.querySelector('#tb .eqk[data-eq="'+r.eq+'"]');if(r.chip!=null)return document.querySelector('#tb .chip[data-chip="'+r.chip+'"]');return null}
-function hlpSuggest(){if(UI.tut||UI.coach)return null;let p=null;try{p=hlpPlan()}catch(e){console.error(e)}if(!p||!hlpEl(p.to))return null;
-  return {why:p.why,target:()=>hlpEl(p.to),from:p.from?()=>hlpEl(p.from):null}}
+function hlpSuggest(){if(UI.tut||UI.coach)return null;let p=null;try{p=hlpPlan()}catch(e){console.error(e)}if(!p||!hlpEl(p.to)||p.kind==='dual'&&UI.sel)return null;   // a guess: only the crew's wire is shown, my number is mine to find
+  return {why:p.why,target:()=>hlpEl(p.to),from:null}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;

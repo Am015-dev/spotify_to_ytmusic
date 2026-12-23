@@ -111,15 +111,15 @@ async function fullAsk() {
   if (UI.fast) return slipChoice(G, false);
   if (p.t === 'disc') { id = await askDiscard(); return discardChoice(G, c.i, id); }
   if (p.t === 'value') {
-    say(UPG[p.id].name + ': choose the speed. The rest makes ' + p.speed + '.'); id = await strip(p.vals.map(function (v) { o = valCost(c, v); return { id: v, t: 'Speed ' + (p.speed + v), s: o.txt, cls: o.spin ? 'warnb' : '' }; }), null); return fullValue(G, +id);
+    say('Choose the speed of ' + UPG[p.id].name + '. The rest makes ' + p.speed + '.'); id = await strip(p.vals.map(function (v) { o = valCost(c, v); return { id: v, t: 'Speed ' + (p.speed + v), s: o.txt, cls: o.spin ? 'warnb' : '' }; }), null); return fullValue(G, +id);
   }
   if (p.t === 'slip') {   /* only asked when it is possible; every length is offered, also the ones that would spin */
     var far = p.opts[p.opts.length - 1], fo = outcome(c, p.from, far.L, p.speed, p.lim, c.eng, ''), so = costAt(c, 0);
     ghost({ i: c.i, from: p.L0, to: far.L }); setTags(fo.ks.length ? fo.tags : []); peek(p.L0, far.L); var ld = G.cars.filter(function (o) { return o.i !== c.i && !gone(G, o) && (o.pos === p.L0 || o.pos === p.L0 + 1); })[0], more = fo.paid - so.paid, n1 = far.L - p.L0;
-    say((ld ? 'You are ' + (ld.pos === p.L0 ? 'beside ' : 'behind ') + nameOf(ld.i) : 'You are in a slipstream') + ': go ' + (p.opts.length > 1 ? 'up to ' : '') + plural(n1, 'space') + ' further ' + (fo.spin ? 'and spin' : more > 0 ? 'for ' + more + ' heat more' : 'for nothing') + ', or stay.', fo.spin || more > 0 ? 'warn' : '');
+    say('Go ' + (p.opts.length > 1 ? 'up to ' : '') + plural(n1, 'space') + ' further, or stay. You are ' + (ld ? (ld.pos === p.L0 ? 'beside ' : 'behind ') + nameOf(ld.i) : 'in a slipstream') + ': ' + (fo.spin ? 'you would spin.' : more > 0 ? 'it costs ' + more + ' heat more.' : 'it costs nothing.'), fo.spin || more > 0 ? 'warn' : '');
     id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : 'free' }; }), [{ id: 'end', t: 'Stay', s: 'where you are' }]); return fullSlip(G, id === 'end' ? 0 : +id);
   }
-  if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : UPG[upgId(p.cards[0])].name + ' may come straight back to your hand.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, [{ id: 'end', t: 'Discard' }]); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
+  if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : 'Take back ' + UPG[upgId(p.cards[0])].name + ', or discard it.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, [{ id: 'end', t: 'Discard' }]); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
   /* reactions, in any order. The button on the dashboard does what is still open (cool, pay, scrap, throw stress away) and drives on */
   var q = c.pl2, has = function (k) { return p.opts.filter(function (y) { return y.id === k; })[0]; }, list = [], o2;
   p.opts.forEach(function (y) {

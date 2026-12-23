@@ -853,6 +853,14 @@
    "mut": 0
   },
   {
+   "id": "gw-did",
+   "name": "What he did",
+   "ask": "Is it clear what the rival just did, where, and what to touch now?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "gw-small",
    "name": "Smaller table",
    "ask": "Chapter 2: is the rest of the map folded away, two dice faces in play?",

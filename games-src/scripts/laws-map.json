@@ -62,7 +62,7 @@
   ],
   "line": ".bf-line .bf-say",
   "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
-  "go": ".bf-floor.ok,.bf-line button.big",
+  "go": ".bf-line .bf-flb,.bf-line button.big",
   "can": ".bf-table .bf-t.nofit",
   "pop": ".mbox",
   "mine": "typeof G!=='undefined'&&!!G&&!UI.modal&&!BF.busy&&!!me()",
@@ -133,7 +133,7 @@
   "start": [
    "[data-a=\"start\"]"
   ],
-  "play": "Play: job 1, a crew of three (you and two computer mates on Normal)",
+  "play": "Laws 1 and 2: Play, job 1, a crew of three (you and two computer mates on Normal). Law 3: jobs 9 to 66, 40 of them spread evenly, the box after its eight training jobs",
   "line": "#say",
   "lit": "#tb .tile.glow,#tb .plate.glow",
   "can": "#tb .eqk.glow",
@@ -146,15 +146,15 @@
   "move": "[G.turn,(G.hist||[]).length]",
   "over": "!!G&&!!G.over",
   "sim": {
-   "init": "setSeed(seed);newGame({np:3,mission:1,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});return {}",
+   "init": "setSeed(seed);newGame({np:3,mission:9+seed*13%58,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});UI.wwk=null;return {}",
    "mine": "sideToAct()===0",
    "legal": "validMoves(0)",
    "rival": "aiStep()",
-   "hint": "aiStep()",
+   "hint": "UI.V=knowledge(0);var b=G.q?null:scBest(UI.V);return b?{m:b.m,seat:0}:aiStep()",
    "apply": "return m.m?performMove(m.m,m.seat):performMove(m,0)",
    "over": "!!G.over",
    "won": "!!G.over.win",
-   "note": "The crew wins or loses together. The two computer mates play on the level, my seat plays at random or as the advisor."
+   "note": "The crew wins or loses together. The two computer mates play on the level, my seat plays at random or follows the bulb: its wire, and the number that fits it best by what lies open."
   }
  },
  "meadowfold": {
@@ -163,9 +163,9 @@
    "#goB"
   ],
   "line": "#line",
-  "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
-  "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
-  "can": "#strip .acard.playable,.htok:not(.sel):not(:disabled)",
+  "lit": ".pocket.glow,#map .hx.glow,#central .htok.homeb:not(.sel)",
+  "go": "#goOn,#takeB,#spB,#endB:not([aria-disabled=true])",
+  "can": "#strip [data-row].playable,#strip [data-refuge].playable,.htok:not(.sel):not(:disabled)",
   "pop": ".gx-drawer.on",
   "mine": "typeof G!=='undefined'&&!!G&&(myTurn()||!!UI.go)",
   "move": "[G.round,G.cur,!!UI.busy]",
@@ -323,8 +323,8 @@
   "line": [
    "#prompt"
   ],
-  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
   "lit": [
+   "#hand .cd.glow",
    "#map .colhit.glow",
    "#map .slothit",
    "#map .city.glow .hit",
@@ -335,8 +335,10 @@
    "#acts .btn"
   ],
   "pop": [
-   "#sheet:not([hidden])"
+   "#sheet:not([hidden])",
+   "#drawer:not([hidden])"
   ],
+  "goWaits": false,
   "pri": ".glow,.pri",
   "skip": [
    "Rules",
@@ -351,7 +353,7 @@
    "#tvs"
   ],
   "play": "two players, small map, Normal, all five boxes on as offered",
-  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "mine": "!!G&&G.phase==='play'&&(UI._tapw&&UI.busy||VT.sideToAct(G)===0&&!UI.busy)",
   "move": "G.turn",
   "over": "!!G&&G.phase!=='play'",
   "sim": {
@@ -534,7 +536,7 @@
    "[data-a=start]"
   ],
   "line": "#prompt",
-  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow",
+  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow,#stallB.glow",
   "can": "#map .site,#track,#hand .cd,#row .cd,#stallB",
   "go": "#slip [data-a=mv],#slip [data-a=chain],#slip [data-a=chpick],#slip [data-a=keep],#slip [data-a=passgo],#slip [data-a=freepass],#passw button",
   "goWaits": false,
@@ -783,5 +785,33 @@
    "note": "The hint is what \"What should I do?\" rings (hlpPlan in ui10.js)."
   },
   "can": "#pz .slot.legal"
+ },
+ "redline-rally": {
+  "play": "Race: two laps of the first circuit against three rivals on Normal",
+  "start": [
+   "#playB"
+  ],
+  "line": "#msg",
+  "lit": "#hand .cd.lit,#gears .gb.lit,#mat .place.lit",
+  "can": "#hand .cd:not(.dead):not(.up),#gears .gb:not(.on):not(.far)",
+  "canIf": "G.phase==='plan'&&!UI.busy",
+  "go": "#goB,#react .btn,#discB",
+  "pop": "#modal:not([hidden]) .sheet",
+  "pri": ".go",
+  "skip": "^(menu|hint|rules|show again|whole track|my car|✕)",
+  "mine": "!!G&&!G.over&&document.getElementById('title').hidden&&(UI.asking&&(!document.getElementById('react').hidden||!!document.getElementById('discB'))||G.phase==='plan'&&!UI.busy&&!UI.asking)",
+  "move": "[G.round]",
+  "over": "!!G&&!!G.over",
+  "sim": {
+   "init": "G=newGame({track:'canyon',n:4,humans:1,seed:seed,diff:level});return {G:G}",
+   "mine": "return S.G.phase==='plan'?!S.G.cars[0].plan&&!S.G.cars[0].fin:!!S.G.pend",
+   "legal": "var g=S.G,c=g.cars[0],p=g.pend;if(g.phase==='plan'){var play=c.hand.map(function(x,j){return j}).filter(function(j){return c.hand[j]!=='H'}),L=[];gearOpts(c,g).forEach(function(o){combos(play,needCards(c,o.g)).forEach(function(i){L.push({k:'plan',v:{gear:o.g,idx:i,boost:false}})})});return L}if(p.t==='react')return p.opts.filter(function(q){return q.ok}).map(function(q){return {k:'do',v:q.id,j:q.id==='dig'?[0]:q.j}}).concat(p.end?[{k:'do',v:'end'}]:[]);if(p.t==='slip')return [{k:'slip',v:0}].concat(p.opts.map(function(q){return {k:'slip',v:q.n}}));if(p.t==='value')return p.vals.map(function(v){return {k:'value',v:v}});if(p.t==='back')return [{k:'back',v:p.cards},{k:'back',v:[]}];return [{k:'disc',v:[]}].concat(c.hand.map(function(x,j){return j}).filter(function(j){return c.hand[j]!=='H'&&c.hand[j]!=='X'}).map(function(j){return {k:'disc',v:[j]}}))",
+   "rival": "{k:'on'}",
+   "hint": "var g=S.G,c=g.cars[0],p=g.pend;if(g.phase==='plan'){var a=suggestPlan(g,c);return {k:'plan',v:{gear:a.gear,idx:a.idx,boost:false}}}if(p.t==='react'){var r=suggestReact(g,c);r=[].concat(r||(p.end?'end':'heat'));return {k:'do',v:r[0],j:r[1]}}if(p.t==='slip'){var h=JSON.parse(JSON.stringify(g));h.cars[0].lvl='pro';return {k:'slip',v:aiSlipN(h,h.cars[0],h.pend.opts)||0}}return {k:'disc',v:[]}",
+   "apply": "var g=S.G,r;if(m.k==='on'){if(g.phase==='plan'){commitRivals(g);r=startResolve(g)}else r=resolveNext(g)}else r=m.k==='plan'?submitPlan(g,0,m.v):m.k==='do'?fullDo(g,m.v,m.j):m.k==='slip'?fullSlip(g,m.v):m.k==='value'?fullValue(g,m.v):m.k==='back'?fullBack(g,m.v):discardChoice(g,0,m.v);if(r&&typeof r==='string')return {ok:false,error:r}",
+   "over": "!!S.G.over",
+   "won": "!!S.G.over&&S.G.rank[0]===0",
+   "note": "Won = first over the line. The hint is the planner behind the lit gear and cards of the first game."
+  }
  }
 }

@@ -1,5 +1,5 @@
 // Real-input smoke: from the title tap Quick game > Start, play 3 turns by tapping (pair, spot, Place, token), force the end, reach the result screen.
-// Phone portrait (touch) and PC (mouse). Usage: node smoke.js [page url]   (default: the local build, ?fast=1)
+// Phone portrait (touch) and PC (mouse). Usage: node smoke.js [page url]   (default: the local build with its pictures from games/wildmark, ?fast=1)
 const { chromium } = require('playwright');
 const EXE = require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
 // one human turn with real taps. smart = follow the normal computer's plan (pair, spot, rotation, token), else the first legal choice
@@ -17,10 +17,10 @@ async function humanTurn(p, tap, smart) {
 }
 module.exports = { humanTurn, EXE };
 if (require.main === module) (async () => {
-  const url = process.argv[2] || 'file://' + __dirname + '/wildmark.html?fast=1', b = await chromium.launch(EXE); let fails = 0;
+  const url = process.argv[2] || await require('../scripts/gx-serve.js').url('wildmark', { file: __dirname + '/wildmark.html', query: '?fast=1' }), b = await chromium.launch(EXE); let fails = 0;
   for (const [name, vp, touch] of [['phone', { width: 390, height: 763 }, true], ['pc', { width: 1440, height: 860 }, false]]) {
     const ctx = await b.newContext({ viewport: vp, hasTouch: touch, isMobile: touch }), p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.location().url)) errs.push(m.text() + ' ' + m.location().url); });
     await p.goto(url); await p.waitForSelector('#quickB');
     const tap = s => touch ? p.locator(s).first().tap() : p.locator(s).first().click();
     await tap('#quickB'); await tap('[data-act="xbase"]'); await tap('#goB');
