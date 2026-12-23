@@ -1,5 +1,5 @@
 /* ---- expansions: card marks, the dungeon beside the door, the steed's and the hireling's places, the switches ---- */
-.x-a{--xc:#356b25}.x-b{--xc:#8a3d86}.x-c{--xc:#1f6a9a}.x-d{--xc:#8a5a12}.x-e{--xc:#a02f3c}.x-ep{--xc:#5b3fa0}.x-ep .xm{font-size:13px}
+.x-a{--xc:#356b25}.x-b{--xc:#8a3d86}.x-c{--xc:#1f6a9a}.x-d{--xc:#8a5a12}.x-e{--xc:#a02f3c}.x-f{--xc:#0f6b66}.x-g{--xc:#7a3b12}.x-h{--xc:#3d4a6c}.x-i{--xc:#655a10}.x-ep{--xc:#5b3fa0}.x-ep .xm{font-size:13px}
 .askf{display:flex;flex:1 1 auto;margin:0!important}.askf .btn{width:100%}
 .gear .gchip.kid{margin-left:-6px;border-style:dashed}
 .xm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--xc);color:#fff;font:900 16px/1 var(--title);border:2px solid #fff3d2;box-sizing:border-box;flex:none}

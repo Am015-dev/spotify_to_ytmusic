@@ -371,7 +371,7 @@
 | Two hands | exception: A three-handed weapon, extra hands and a lost hand | in | x-test.js a third hand for a three-handed wheel; a hurt hand is one less |
 | No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 
-### Beyond Level Ten (2007, off: offered as A longer game (twice as long)): complete
+### Beyond Level Ten (2007, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -421,22 +421,34 @@
 | Base box only | combination: Eight portals, one of each kind; with any other set all sixteen | in | x-test.js 16 portals with another set, 8 with the base box alone, 20 dungeons |
 | Epic rules | combination: One dungeon switches the epic powers on for every level | in | x-test.js epic: one dungeon gives everybody the epic powers, only with the epic rules |
 
-### Stacked Decks (2014, off by default): not started
+### Stacked Decks (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Door cards | 70 | 0 | missing | LIST |
-| Treasure cards | 42 | 0 | missing | LIST |
+| Copies of cards from the base box and earlier sets | 18 | 18 | in | LIST |
+| Cards for three or more races or classes | 8 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Guest cards for several monsters | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Early epic cards | 3 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monsters | 11 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Monster boosts | 20 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Boosts of boosts | 6 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Curses | 2 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Item boosters | 11 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Stronger cheat cards | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Level cards | 4 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| Items, one-shots and other treasures | 21 | 0 | ours: the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one | PHOTO |
+| All cards of the set | 112 | 112 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Two races or two classes at most | replaces: Three with one card, any number with another; one such card at a time; it may be swapped for a better one | missing |  |
-| A boost goes on a monster | adds: A new kind goes only on a boosted monster and makes the boost stronger | missing |  |
-| One guest monster | adds: Some guest cards bring several monsters | missing |  |
-| A cheat card goes on one item | adds: Stronger cheat cards; everything said about cheating counts for them too | missing |  |
-| Epic powers start at level 10 | exception: One card gives them to a hero of any level | missing |  |
-| How many doors to mix in | combination: A third with the base box alone, half with one set, all with more | missing |  |
-| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | missing |  |
+| Two races or two classes at most | replaces: Three with one card, any number with another; one such card at a time; it may be swapped for a better one | in | more-test.js f: three races with the new card, the fourth pushes the oldest out; any number of races, any number of classes; one such card at a time, swapped for a better one; the curse takes the card, another from the hand saves the races |
+| The two-race card needs a race | adds: All its limits count for the new cards: a race (class) first, gone with the last one, one at a time | in | more-test.js f: these cards need a race or class first; the last race takes the card with it |
+| A boost goes on a monster | adds: A new kind goes only on a boosted monster and makes the boost stronger | in | more-test.js f: a boost of a boost needs a boost; it makes a weaker monster weaker, no extra treasure; when the boosts go, the boost of the boost goes too |
+| One guest monster | adds: Some guest cards bring several monsters | in | more-test.js f: guests: up to 2, one at a time; guests: up to 3, or enough earlier |
+| A cheat card goes on one item | adds: Stronger cheat cards; everything said about cheating counts for them too | in | more-test.js f: the bold cheat; the late cheat works in the middle of a fight; cheats allow a second steed and a second hireling; the fine print takes every cheat |
+| Epic powers start at level 10 | exception: One card gives them to a hero of any level | in | more-test.js f: epic powers early, without the long game: one door, level 10 wins; with the long game still one door below level 10 |
+| How many doors to mix in | combination: A third with the base box alone, half with one or more expansions; two thirds or all only with a second base box, which we do not have | in | more-test.js f: a third of the doors alone, half with another set, all treasures; anew each game |
+| No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | more-test.js f: a booster for any item with a bonus, not for steeds or boosters; the booster is lost and sold with its item |
 
 ### Hooves and Scales (2016, off by default): not started
 
