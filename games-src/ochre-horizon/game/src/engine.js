@@ -12,7 +12,8 @@
   var EXT = DATA.ext || {}, BOXES = Object.keys(EXT);
   BOXES.forEach(function (k) { EXT[k].cards.concat(EXT[k].openers).forEach(function (c) { CARDS[c.id] = c; }); EXT[k].corps.forEach(function (c) { CORPS[c.id] = c; }); });
   var EVENTS = {}; ((EXT.x6 || {}).events || []).forEach(function (e) { EVENTS[e.id] = e; });
-  function fromBoxes(what) { return BOXES.reduce(function (l, k) { return G.x[k] ? l.concat(EXT[k][what].filter(function (c) { return (c.need || []).every(function (b) { return G.x[b]; }); })) : l; }, []); }   // cards that need another box stay out without it
+  var MORE = {};   // engine-more.js: steps, questions and conditions of the later boxes {op, can, ask, per, req}
+  function fromBoxes(what) { return BOXES.reduce(function (l, k) { return G.x[k] ? l.concat(EXT[k][what].filter(function (c) { return !c.gone && (c.need || []).every(function (b) { return G.x[b]; }); })) : l; }, []); }   // cards that need another box stay out without it
   var RES = ['mc', 'steel', 'ti', 'plant', 'energy', 'heat'];
   var TAGS = ['building', 'space', 'science', 'power', 'earth', 'jovian', 'plant', 'microbe', 'animal', 'city', 'Zohra', 'wild'];
   var TEMP_MIN = -30, TEMP_MAX = 8, OXY_MAX = 14, OCEAN_MAX = 9, SIS_MAX = 30;
@@ -56,7 +57,8 @@
     if (o.x10) { G.x.x10 = tenAndTen(o.x10); pls.forEach(function (P) { P.seas = 0; P.warm = 0; }); }
     useMap(); if (G.x.x3) G.sister = 0;
     G.gens = openersOn() ? 12 : 14;
-    G.deck = shuffle(DATA.cards.filter(inPlay).concat(fromBoxes('cards')).map(function (c) { return c.id; }));
+    var gone = G.x.x1 ? EXT.x1.replaces : [];   // three cards of the base box come in another version
+    G.deck = shuffle(DATA.cards.filter(function (c) { return inPlay(c) && gone.indexOf(c.id) < 0; }).concat(fromBoxes('cards')).map(function (c) { return c.id; }));
     G.total = G.deck.length;
     var corps = shuffle(DATA.corps.filter(function (c) { return !c.beginner && inPlay(c); }).concat(fromBoxes('corps')).map(function (c) { return c.id; }));
     if (fromBoxes('openers').length) G.openDeck = shuffle(fromBoxes('openers').map(function (c) { return c.id; }));
@@ -74,6 +76,7 @@
       G.pl[p].offer = { corps: oc, cards: draw(10) };
       if (openersOn()) G.pl[p].offer.openers = G.openDeck.splice(G.x.x7 === 'wide' ? -6 : -4);
     }
+    if (G.x.x1 && openersOn()) G.corpPile = corps;   // one head start brings a second company
     log(-1, 'Generation 1 begins.');
     return G;
   }
@@ -104,13 +107,14 @@
   // ---------- derived values ----------
   // a wild tag counts as any tag for requirements, card effects, actions and goals (not strict); never for prizes and points (strict)
   function tagCount(p, tag, strict) { return rawTags(p, tag) + (strict || tag === 'wild' ? 0 : rawTags(p, 'wild')); }
+  function corpsOf(p) { var P = G.pl[p]; return [P.corp, P.corp2].filter(Boolean); }
   function rawTags(p, tag) {
     var P = G.pl[p], n = 0;
     P.played.forEach(function (id) { var c = CARDS[id]; if (c && c.type !== 'event') (c.tags || []).forEach(function (t) { if (t === tag) n++; }); });
-    if (P.corp) (CORPS[P.corp].tags || []).forEach(function (t) { if (t === tag) n++; });
+    corpsOf(p).forEach(function (k) { (CORPS[k].tags || []).forEach(function (t) { if (t === tag) n++; }); });
     return n;
   }
-  function effects(p) { var P = G.pl[p], out = []; var ids = P.played.slice(); if (P.corp) ids.unshift(P.corp); ids.forEach(function (id) { var c = card(id); if (c && c.effect && (c.type === 'active' || c.type === 'opener' || CORPS[id])) c.effect.forEach(function (e) { out.push({ e: e, src: id }); }); }); return out; }
+  function effects(p) { var P = G.pl[p], out = []; var ids = P.played.slice(); ids = corpsOf(p).concat(ids); ids.forEach(function (id) { var c = card(id); if (c && c.effect && (c.type === 'active' || c.type === 'opener' || CORPS[id])) c.effect.forEach(function (e) { out.push({ e: e, src: id }); }); }); return out; }
   function effSum(p, kind) { var s = 0; effects(p).forEach(function (x) { if (x.e.e === kind) s += x.e.n || 0; }); return s; }
   function kindOf(e) { return e.e; }
   function has(p, kind) { return effects(p).some(function (x) { return x.e.e === kind; }); }
@@ -123,8 +127,9 @@
   function spend(p, n) { var P = G.pl[p], a = Math.min(P.mc, n); P.mc -= a; if (n > a) P.heat -= n - a; }
   function cardCost(p, id) {
     var c = CARDS[id], d = 0;
-    effects(p).forEach(function (x) { if (kindOf(x.e) === 'disc') { var t = x.e.tag; if (!t || (c.tags || []).indexOf(t) >= 0 || (t === 'event' && c.type === 'event')) d += x.e.n; } });
+    effects(p).forEach(function (x) { if (kindOf(x.e) === 'disc') { var t = x.e.tag; if (!t || t === 'req' && c.req || (c.tags || []).indexOf(t) >= 0 || (t === 'event' && c.type === 'event')) d += x.e.n; } });
     if (G.pl[p].next && G.pl[p].next.disc) d += G.pl[p].next.disc;
+    if (G.pl[p].tuck && G.pl[p].tuck[id]) d += G.pl[p].tuck[id];   // cubes on a card that waits under another
     return Math.max(0, c.cost - d);
   }
   function stdCost(p, k) { var d = 0; effects(p).forEach(function (x) { if (kindOf(x.e) === 'stdDisc' && (!x.e.which || x.e.which === k)) d += x.e.n; }); return Math.max(0, STD[k] - d); }
@@ -137,6 +142,7 @@
     if (m[0] === 'pair') { var pa = m[1].split(',').map(function (t) { return rawTags(p, t); }), pw = rawTags(p, 'wild'); return Math.min(pa[0] + pw, pa[1] + pw, Math.floor((pa[0] + pa[1] + pw) / 2)); }
     if (m[0] === 'tags') return m[1].split(',').reduce(function (n, t) { return n + rawTags(p, t); }, rawTags(p, 'wild'));
     if (m[0] === 'tagOthers') return others(p).reduce(function (n, i) { return n + rawTags(i, m[1]); }, 0);
+    if (MORE.per && MORE.per[per]) return MORE.per[per](p);
     if (per === 'here') return 0;   // counted where the card is known (run)
     if (m[0] === 'tagAll') return tagCount(p, m[1]) + others(p).reduce(function (n, i) { return n + rawTags(i, m[1]); }, 0);
     if (per === 'parties') return G.co ? Object.keys(MAP.PARTY).filter(function (k) { return G.co.par[k].n[p]; }).length : 0;
@@ -169,6 +175,7 @@
       else if (k === 'tr') { if (G.pl[p].tr < q) return false; }
       else if (k === 'citiesAll') { if (cities(p, true) < q) return false; }
       else if (k === 'greeneries') { if (greeneries(p) < q) return false; }
+      else if (MORE.req && MORE.req[k] && !MORE.req[k](p, q)) return false;
     }
     return true;
   }
@@ -299,7 +306,7 @@
   }
   function heatBy(p, n, k, x) { var P = G.pl[p]; if (k) { P.res[x.src] -= k; ev({ k: 'res', p: p, id: x.src, n: -k }); } P.heat -= Math.max(0, n - k * x.e.n); }
   function floaters(p) { var n = 0, R = G.pl[p].res; for (var id in R) if (card(id).res === 'floater') n += R[id]; return n; }
-  function mineAll(p) { var P = G.pl[p]; return P.corp ? P.played.concat([P.corp]) : P.played; }   // my cards and my company
+  function mineAll(p) { var P = G.pl[p]; return P.corp ? P.played.concat(corpsOf(p)) : P.played; }   // my cards and my company
   // cards of mine that can take a resource: of that kind, or ('used') that already hold something
   function holders(p, o, c, tgt) {
     var P = G.pl[p], kind = o.kind;
@@ -320,7 +327,7 @@
     return out;
   }
   function metal(s) { return ['steel', 'ti'].filter(function (r) { return sp(s).bonus.indexOf(r) >= 0; }); }
-  function copyable(p, c) { var P = G.pl[p]; return P.played.concat(P.corp ? [P.corp] : []).filter(function (id) { if (id === c || (card(id).tags || []).indexOf('building') < 0 || card(id).type === 'event') return false; var l = prodOps(p, id); return l.length && opsPossible(p, l, id); }); }
+  function copyable(p, c, not) { var P = G.pl[p]; return P.played.concat(corpsOf(p)).filter(function (id) { if (id === c || not && not.indexOf(id) >= 0 || (card(id).tags || []).indexOf('building') < 0 || card(id).type === 'event') return false; var l = prodOps(p, id); return l.length && opsPossible(p, l, id); }); }
   // can these steps be done and paid at all? own production gained by an earlier step counts
   // a price that falls with my tags, as it is now
   function priced(p, o) { return o.less ? { op: o.op, r: o.r, n: Math.max(0, o.n - perCount(p, o.less)) } : o; }
@@ -334,7 +341,7 @@
       if (o.op === 'rprod' && !G.solo && !targets(p, o).length && P.prod[o.r] + (add[o.r] || 0) - o.n < fl) return false;
       if (o.op === 'useres' && (P.res[c] || 0) < o.n) return false;
       if (o.op === 'tile' && !legalSpaces(p, o.t, o.where).length) return false;   // no legal space: the card cannot be played
-      if (o.op === 'claim' && !legalSpaces(p, 'claim').length) return false;
+      if (o.op === 'claim' && !legalSpaces(p, 'claim', o.near && 'near').length) return false;
       if (o.op === 'swap' && (o.what === 'prod' ? P.prod[o.r] : P[o.r]) < 1) return false;
       if (o.op === 'spend' && holding(p, o.kind).reduce(function (n, id) { return n + P.res[id]; }, 0) < o.n) return false;
       if ((o.op === 'cashres' || o.op === 'cashany') && !(P.res[c] > 0)) return false;
@@ -348,7 +355,8 @@
       if (o.op === 'sellprod' && !RES.some(function (r) { return P.prod[r] > (r === 'mc' ? -5 : 0); })) return false;
       if (o.op === 'settle' && !settleable(p, o.any).length) return false;
       if (o.op === 'freetrade' && !(G.out && tradeable(p).length)) return false;
-      if (o.op === 'copyprod' && !copyable(p, c).length) return false;
+      if (o.op === 'copyprod' && !o.free && !copyable(p, c).length) return false;
+      if (MORE.can && MORE.can[o.op] && !MORE.can[o.op](p, o, c)) return false;
       if (o.op === 'take' && !G.solo && !lootable(p, o, c).length) return false;
       if (o.op === 'addres' && o.to === 'used' && !holders(p, o, c).length) return false;
     }
@@ -368,10 +376,10 @@
   // who can be hit: a production loss must be taken in full, by anyone (me too); removing resources only hits others who hold some
   function targets(p, o) {
     if (o.op === 'rprod') { var fl = o.r === 'mc' ? -5 : 0; return others(p).concat([p]).filter(function (q) { return G.pl[q].prod[o.r] - o.n >= fl; }); }
-    return (o.who || others(p)).filter(function (q) { return (!o.tag || rawTags(q, o.tag)) && G.pl[q][o.r] > 0 && !(o.r === 'plant' && has(q, 'protect')); });
+    return (o.who || others(p)).filter(function (q) { return (!o.tag || rawTags(q, o.tag)) && G.pl[q][o.r] > 0 && !(o.r === 'plant' && (has(q, 'protect') || has(q, 'protectPlants'))); });
   }
   function hit(p, q, o) {
-    var T = G.pl[q];
+    var T = G.pl[q]; if (MORE.hurt) MORE.hurt(p, q, o);
     if (o.op === 'rprod') { T.prod[o.r] -= o.n; ev({ k: 'prod', p: q, r: o.r, n: -o.n, by: p }); log(p, who(q) + ' lost ' + o.n + ' ' + prodName(o.r) + ' production.'); }
     else { var c = Math.min(o.n, T[o.r]); T[o.r] -= c; ev({ k: 'gain', p: q, r: o.r, n: -c, by: p }); log(p, who(q) + ' lost ' + c + ' ' + (c === 1 && o.r === 'plant' ? 'plant' : RW[o.r]) + '.'); if (o.op === 'steal') { G.pl[p][o.r] += c; ev({ k: 'gain', p: p, r: o.r, n: c }); } }
   }
@@ -385,9 +393,10 @@
     return pay;
   }
   // things lying on my cards that may pay for this card: {id, n: worth of each, have}
-  function payers(p, c) { return effects(p).filter(function (x) { return x.e.e === 'pays' && (c.tags || []).indexOf(x.e.tag) >= 0 && G.pl[p].res[x.src] > 0; }).map(function (x) { return { id: x.src, n: x.e.n, have: G.pl[p].res[x.src] }; }); }
+  function payers(p, c) { return effects(p).filter(function (x) { return x.e.e === 'pays' && (c.tags || []).some(function (t) { return [].concat(x.e.tag).indexOf(t) >= 0; }) && G.pl[p].res[x.src] > 0; }).map(function (x) { return { id: x.src, n: x.e.n, have: G.pl[p].res[x.src] }; }).concat(G.pl[p].plant && (c.tags || []).indexOf('building') >= 0 && has(p, 'plantPay') ? [{ id: 'plant', n: 3, have: G.pl[p].plant }] : []); }
   function canAffordCard(p, id) { var c = CARDS[id], P = G.pl[p], pay = maxPay(p, c, cardCost(p, id)); return pay.mc + toll(c.play) <= P.mc && pay.heat + heatNeed(c) <= heatLike(p); }
   function heatNeed(c) { return (c.play || []).reduce(function (n, o) { return n + (o.op === 'lose' && o.r === 'heat' ? o.n : 0); }, 0); }   // heat the card itself wants after it was paid
+  function inHand(p) { var P = G.pl[p]; return P.tuck ? P.hand.concat(Object.keys(P.tuck)) : P.hand; }   // my hand, and cards that wait under another card
   function playable(p, id) {
     var c = CARDS[id]; if (!c) return false;
     return reqOk(p, c.req) && canAffordCard(p, id) && opsPossible(p, c.play, id);
@@ -399,18 +408,20 @@
   function legalSpaces(p, t, where) {
     where = where || 'default';
     var m = where.split(':');
-    if (t === 'claim') return MAP.order.filter(function (s) { return !sp(s).ocean && !sp(s).reserved && !G.tiles[s] && G.claims[s] === undefined; });
+    var camp = G.camp || {};
+    if (t === 'claim') return MAP.order.filter(function (s) { return !sp(s).ocean && !sp(s).reserved && !G.tiles[s] && G.claims[s] === undefined && camp[s] === undefined && (where !== 'near' || sp(s).adj.some(function (a) { return G.tiles[a] && G.tiles[a].o === p || G.claims[a] === p; })); });
     if (m[0] === 'offmap') return G.tiles[m[1]] ? [] : [m[1]];
     if ((m[0] === 'reserved' || where === 'noctis') && MAP.order.some(function (s) { return sp(s).reserved; })) { var r = MAP.order.filter(function (s) { return sp(s).reserved && !G.tiles[s]; }); return r; }
     var out = [], fire = /^volcanic/.test(where) && MAP.order.some(function (s) { return sp(s).volcanic; });   // a map without volcanoes or without the kept site: those cards may build on any land
     MAP.order.forEach(function (s) {
-      var S = sp(s); if (G.tiles[s] || S.reserved || cash(p) < siteCost(p, s) || G.claims[s] !== undefined && G.claims[s] !== p) return;
+      var S = sp(s); if (G.tiles[s] || camp[s] !== undefined || S.reserved || cash(p) < siteCost(p, s) || G.claims[s] !== undefined && G.claims[s] !== p) return;
       if (t === 'ocean') { if (S.ocean === (where === 'land')) return; out.push(s); return; }
       if (where === 'ocean') { if (!S.ocean) return; } else if (S.ocean) return;
       if (fire && !S.volcanic) return;
       if (where === 'isolated' && S.adj.some(function (a) { return G.tiles[a]; })) return;
       var by = function (t) { return S.adj.filter(function (a) { return G.tiles[a] && G.tiles[a].t === t; }).length; };
       if (where === 'volcanicAny' ? false : where === 'twoCities' ? by('city') < 2 : t === 'city' && by('city')) return;
+      if (where === 'noCity' && by('city') || where === 'nextToSea' && !by('ocean')) return;
       if (/^bonus/.test(where) && !metal(s).length || where === 'bonusOwn' && !adjOwn(p, s) || where === 'nextToCity' && !by('city') || where === 'nextToGreen' && !by('greenery')) return;
       out.push(s);
     });
@@ -421,7 +432,7 @@
   function siteCost(p, s) { var b = sp(s).bonus[0]; return b === 'pole' ? 6 : b === 'warm' ? G.temp < TEMP_MAX ? 4 : 0 : b === 'post' ? G.out && settleable(p).length ? 5 : 0 : 0; }
   function placeTile(p, t, s, src, d) {
     var S = sp(s), P = G.pl[p];
-    G.tiles[s] = { t: t, o: t === 'ocean' ? -1 : p }; if (src) G.tiles[s].card = src; if (t === 'ocean' && !S.ocean) G.tiles[s].land = true; delete G.claims[s];
+    G.tiles[s] = { t: t, o: t === 'ocean' ? -1 : p }; if (src) G.tiles[s].card = src; if (t === 'ocean' && !S.ocean) G.tiles[s].land = true; if (G.claims[s] === p) effects(p).forEach(function (x) { if (x.e.e === 'markPay') { P.mc += x.e.n; ev({ k: 'gain', p: p, r: 'mc', n: x.e.n }); } }); delete G.claims[s];
     if (d && d.gov) { G.oceans++; ev({ k: 'tile', p: -1, s: s, t: t, gains: [] }); log(-1, 'The government placed an ocean.'); watchTile(p, t, S); return; }   // no bonus and no rating, but whoever watches the seas is paid
     var gains = [], front = [], printed = S.bonus, toPay = siteCost(p, s); for (var ag = d && !/^(pole|warm|post)$/.test(S.bonus[0]) ? d.again || 0 : 0; ag > 0; ag--) printed = printed.concat(S.bonus);
     printed.forEach(function (b) { if (b === 'card') { P.hand = P.hand.concat(draw(1)); gains.push('card'); } else if (/^(pole|warm|post)$/.test(b)) { if (toPay) { spend(p, toPay); ev({ k: 'gain', p: p, r: 'mc', n: -toPay }); if (b !== 'pole') front.push({ p: p, op: b === 'warm' ? { op: 'temp', n: 1 } : { op: 'settle' }, src: 'site' }); } }
@@ -439,6 +450,7 @@
     if (d && d.flood) { var by = []; S.adj.forEach(function (a) { var T = G.tiles[a]; if (T && T.o >= 0 && T.o !== p && by.indexOf(T.o) < 0) by.push(T.o); }); if (by.length) front.push({ p: p, op: { op: 'rres', r: 'mc', n: d.flood, who: by, may: true }, src: d.src }); }
     if (d && d.mine) metal(s).forEach(function (r) { front.push({ p: p, op: { op: 'prod', r: r, n: 1 }, src: src }); });
     if (metal(s).length) effects(p).forEach(function (x) { if (x.e.e === 'onBonus') x.e.do.forEach(function (o) { front.push({ p: p, op: o, src: x.src }); }); });
+    if (MORE.placed) MORE.placed(p, s, front);
     watchTile(p, t, S, front);
   }
 
@@ -458,7 +470,7 @@
     for (var i = 0; i < n; i++) {
       if (k === 'temp') {
         if (G.temp >= TEMP_MAX) break;
-        G.temp += 2; step(p); ev({ k: 'temp', p: p, v: G.temp }); log(p, who(p) + ' raised the temperature to ' + G.temp + '°C.');
+        G.temp += 2; step(p); effects(p).forEach(function (x) { if (x.e.e === 'onWarm') queueOps(p, x.e.do, x.src); }); ev({ k: 'temp', p: p, v: G.temp }); log(p, who(p) + ' raised the temperature to ' + G.temp + '°C.');
         if (P.warm !== undefined) P.warm++;
         var gift = MAP.LIM.t[G.temp];
         if (gift === 'heat') { addProd(p, 'heat', 1); log(p, 'Bonus: +1 heat production.'); }
@@ -486,14 +498,14 @@
   // ---------- op queue ----------
   function items(p, ops, src, tgt) { return (ops || []).map(function (o) { var x = { p: p, op: o, src: src }; if (tgt) x.tgt = tgt; return x; }); }
   function queueOps(p, ops, src, tgt) { G.q = G.q.concat(items(p, ops, src, tgt)); }
-  function give(p, id, n) { var P = G.pl[p]; P.res[id] = (P.res[id] || 0) + n; ev({ k: 'res', p: p, id: id, n: n }); effects(p).forEach(function (x) { if (x.e.e === 'onGive' && x.src === id) for (var i = 0; i < n; i++) queueOps(p, x.e.do, id); }); }
+  function give(p, id, n) { var P = G.pl[p]; P.res[id] = (P.res[id] || 0) + n; ev({ k: 'res', p: p, id: id, n: n }); effects(p).forEach(function (x) { if (x.e.e === 'onAdd' && x.e.kind === card(id).res) for (var a = 0; a < n; a++) queueOps(p, x.e.do, x.src); if (x.e.e === 'onGive' && x.src === id) for (var i = 0; i < n; i++) queueOps(p, x.e.do, id); }); }
   function run() {
     while (!G.pending && G.q.length) {
       var it = G.q.shift(), p = it.p, o = it.op, P = G.pl[p];
       switch (o.op) {
         case 'prod': addProd(p, o.r, o.n); break;
         case 'gain': P[o.r] += o.n; ev({ k: 'gain', p: p, r: o.r, n: o.n }); break;
-        case 'lose': o = priced(p, o); if (o.r === 'mc') spend(p, o.n); else if (o.r === 'heat') payHeat(p, Math.min(o.n, heatLike(p))); else P[o.r] = Math.max(0, P[o.r] - o.n); break;
+        case 'lose': o = priced(p, o); if (o.r === 'mc') { if (o.pay) { var op1 = actPay(p, o); P[o.pay] -= op1[o.pay]; spend(p, op1.mc); } else spend(p, o.n); } else if (o.r === 'heat') payHeat(p, Math.min(o.n, heatLike(p))); else P[o.r] = Math.max(0, P[o.r] - o.n); break;
         case 'rprod': case 'rres': case 'steal': {
           if (G.solo) { log(p, 'The neutral company takes the loss.'); if (o.op === 'steal') { P[o.r] += o.n; ev({ k: 'gain', p: p, r: o.r, n: o.n }); } break; }
           var tg = targets(p, o);
@@ -508,12 +520,12 @@
         case 'trper': rate(p, o.n * perCount(p, o.per)); break;
         case 'ocean': {
           var left = o.n;
-          for (var i = 0; i < left; i++) { if (G.oceans + (G.q.filter(function (x) { return x.op.op === 'oceanPlace'; }).length) >= OCEAN_MAX) break; G.q.unshift({ p: p, op: { op: 'oceanPlace', where: o.where, flood: o.flood }, src: it.src }); }
+          for (var i = 0; i < left; i++) { if (G.oceans + (G.q.filter(function (x) { return x.op.op === 'oceanPlace'; }).length) >= OCEAN_MAX) break; G.q.unshift({ p: p, op: { op: 'oceanPlace', where: o.where, flood: o.flood, first: o.first }, src: it.src }); }
           break;
         }
-        case 'oceanPlace': { if (G.oceans >= OCEAN_MAX) break; var ls = legalSpaces(p, 'ocean', o.where); if (!ls.length) break; G.pending = { p: p, h: 'place', d: { t: 'ocean', spaces: ls, src: it.src, flood: o.flood } }; break; }
+        case 'oceanPlace': { if (G.oceans >= OCEAN_MAX) break; var ls = legalSpaces(p, 'ocean', o.where); if (!ls.length) break; G.pending = { p: o.first ? G.first : p, h: 'place', d: { t: 'ocean', spaces: ls, src: it.src, flood: o.flood } }; if (o.first) G.pending.d.as = p; break; }
         case 'tile': { var l2 = legalSpaces(p, o.t, o.where); if (!l2.length) break; G.pending = { p: p, h: 'place', d: { t: o.t, spaces: l2, src: it.src, mine: !!o.mine, again: o.again || 0 } }; break; }
-        case 'claim': { var l3 = legalSpaces(p, 'claim'); if (l3.length) G.pending = { p: p, h: 'place', d: { t: 'claim', spaces: l3, src: it.src } }; break; }
+        case 'claim': { var l3 = legalSpaces(p, 'claim', o.near && 'near'); if (l3.length) G.pending = { p: p, h: 'place', d: { t: 'claim', spaces: l3, src: it.src } }; break; }
         case 'draw': { var dd = draw(o.n); P.hand = P.hand.concat(dd); ev({ k: 'draw', p: p, n: dd.length }); break; }
         case 'look': { var lk = draw(o.n); if (!lk.length) break; G.pending = { p: p, h: 'keep', d: { cards: lk, keep: Math.min(o.keep, lk.length), pay: o.pay ? buyPrice(p) : 0, src: it.src } }; break; }
         case 'reveal': { var rv = draw(1)[0]; if (!rv) break; G.discard.push(rv); var hitTag = (CARDS[rv].tags || []).indexOf(o.tag) >= 0; ev({ k: 'reveal', p: p, id: rv, ok: hitTag }); log(p, who(p) + ' turned over ' + CARDS[rv].name + (hitTag ? ': a find!' : ': nothing.')); if (hitTag) G.q = items(p, o.do, it.src).concat(G.q); break; }
@@ -569,11 +581,11 @@
           if (lt.length === 1 && !rd.may) loot(p, lt[0], rd); else G.pending = { p: p, h: 'rescard', d: rd };
           break;
         }
-        case 'copyprod': { var cp = copyable(p, it.src); if (cp.length === 1) { G.q = items(p, prodOps(p, cp[0]), cp[0]).concat(G.q); log(p, who(p) + ' repeated ' + card(cp[0]).name + '.'); } else if (cp.length) G.pending = { p: p, h: 'copy', d: { cards: cp, src: it.src } }; break; }
+        case 'copyprod': { var cp = copyable(p, it.src, o.not); if (o.free) { if (cp.length) G.pending = { p: p, h: 'copy', d: { cards: cp, src: it.src, twice: o.twice, may: true } }; break; } if (cp.length === 1) { G.q = items(p, prodOps(p, cp[0]), cp[0]).concat(G.q); log(p, who(p) + ' repeated ' + card(cp[0]).name + '.'); } else if (cp.length) G.pending = { p: p, h: 'copy', d: { cards: cp, src: it.src } }; break; }
         case 'swap': { var mx = o.what === 'prod' ? P.prod[o.r] : P[o.r]; if (mx === 1) swap(p, o, 1); else if (mx > 1) G.pending = { p: p, h: 'amount', d: { max: mx, what: o.what, r: o.r, to: o.to, src: it.src } }; break; }
         case 'iftags': G.q = items(p, tagCount(p, o.tag) >= o.n ? o.then : o.other, it.src).concat(G.q); break;
         case 'next': P.next = o.disc ? { disc: o.disc } : { slack: o.slack }; break;
-        case 'gainper': { var g = Math.floor((o.per === 'here' ? Math.min(o.max || 999, P.res[it.src] || 0) : perCount(p, o.per)) / (o.div || 1)) * o.n; P[o.r] += g; if (g) ev({ k: 'gain', p: p, r: o.r, n: g }); break; }
+        case 'gainper': { var g = Math.floor((o.per === 'here' ? Math.min(o.max || 999, (P.res[it.src] || 0) + (o.plus || 0)) : perCount(p, o.per)) / (o.div || 1)) * o.n; P[o.r] += g; if (g) ev({ k: 'gain', p: p, r: o.r, n: g }); break; }
         case 'prodper': { var g2 = Math.floor(perCount(p, o.per) / (o.div || 1)) * o.n; if (g2) addProd(p, o.r, g2); break; }
         case 'choose': {
           var okOpts = o.opts.map(function (l, i) { return opsPossible(p, l, it.src, it.tgt) && l.every(function (x) { return useful(p, x, it.src, it.tgt); }) ? i : -1; }).filter(function (i) { return i >= 0; });
@@ -581,13 +593,15 @@
           if (okOpts.length === 1) { G.q = items(p, o.opts[okOpts[0]], it.src, it.tgt).concat(G.q); break; }
           G.pending = { p: p, h: 'choose', d: { opts: o.opts, ok: okOpts, src: it.src, tgt: it.tgt } }; break;
         }
+        default: if (MORE.op && MORE.op[o.op]) MORE.op[o.op](p, o, it, P); break;
         case 'useres': P.res[it.src] = Math.max(0, (P.res[it.src] || 0) - o.n); break;
       }
     }
   }
 
-  function loot(p, x, d) { var P = G.pl[x.p], n = Math.min(d.n, P.res[x.id]); P.res[x.id] -= n; ev({ k: 'loot', p: x.p, id: x.id, n: n, by: p }); log(p, who(x.p) + ' lost ' + n + ' ' + d.kind + (n === 1 ? '' : 's') + ' from ' + card(x.id).name + '.'); if (d.op === 'take') give(p, d.src, n); }
+  function loot(p, x, d) { if (MORE.hurt) MORE.hurt(p, x.p, d); var P = G.pl[x.p], n = Math.min(d.n, P.res[x.id]); P.res[x.id] -= n; ev({ k: 'loot', p: x.p, id: x.id, n: n, by: p }); log(p, who(x.p) + ' lost ' + n + ' ' + d.kind + (n === 1 ? '' : 's') + ' from ' + card(x.id).name + '.'); if (d.op === 'take') give(p, d.src, n); }
   function swap(p, d, n) {
+    if (MORE.swap && MORE.swap[d.what]) { MORE.swap[d.what](p, d, n); return; }
     if (d.what === 'cubes') { G.pl[p].res[d.src] -= n; ev({ k: 'res', p: p, id: d.src, n: -n }); G.q.unshift({ p: p, op: { op: 'anyres', n: n }, src: d.src }); return; }
     if (d.what === 'heat') { heatBy(p, d.need, n, { src: d.src, e: { n: 2 } }); return; }
     if (d.what === 'card') { G.pl[p].res[d.src] -= n; G.pl[p][d.to] += n * d.each; ev({ k: 'gain', p: p, r: d.to, n: n * d.each }); return; }
@@ -622,10 +636,11 @@
     G.phase = 'production';
     for (var p = 0; p < np(); p++) {
       var P = G.pl[p];
+      if (P.energy && has(p, 'keepWatt')) P.watt = P.energy;
       P.heat += P.energy; P.energy = 0;
       P.mc += P.prod.mc + P.tr; P.steel += P.prod.steel; P.ti += P.prod.ti; P.plant += P.prod.plant; P.energy += P.prod.energy; P.heat += P.prod.heat;
       if (!P.raised) effects(p).forEach(function (x) { if (x.e.e === 'calm') { give(p, x.src, 1); more(p, 'mc', x.e.n); } });
-      P.skipped = false; P.used = {}; P.passed = false; P.raised = false; P.next = null;
+      P.skipped = false; P.used = {}; P.passed = false; P.raised = false; P.next = null; if (P.hurt) P.hurt = []; if (P.eaten) P.eaten = false;
     }
     ev({ k: 'production' });
     log(-1, 'Production: everyone gets income.');
@@ -633,7 +648,7 @@
     solar();
   }
   // the solar phase of the extra boxes: with x3 the first player raises one track for the government, nobody is paid for it
-  function solar() { G.solar = 0; solarNext(); }
+  function solar() { G.solar = 0; G.phase = 'solar'; if (MORE.dusk) MORE.dusk(); run(); solarNext(); }
   // 1 government (x3), 2 ships and markers (x5), 3 rating loss and event, 4 new government (x6), then the next generation. A step that asks something waits here
   function solarNext() {
     while (!G.pending) {
@@ -763,7 +778,7 @@
       var at = null; for (var s in G.tiles) if (G.tiles[s].card === id) at = s;
       if (!at) return 0;
       base = sp(at).adj.filter(function (a) { return G.tiles[a] && G.tiles[a].t === (v.per === 'adjOcean' ? 'ocean' : 'city'); }).length;
-    } else if (v.per === 'citiesAll') base = cities(p, true);
+    } else if (v.per === 'spires') { for (var sq in G.tiles) if (G.tiles[sq].spire) base++; } else if (v.per === 'citiesAll') base = cities(p, true);
     else if (v.per === 'outpostsAll') base = outposts(-1);
     return Math.floor(base / every) * n;
   }
@@ -785,8 +800,9 @@
       if (T.t === 'greenery') s.green++;
       if (T.t === 'city') s.city += sp(t).adj.filter(function (a) { return G.tiles[a] && G.tiles[a].t === 'greenery'; }).length;
     }
-    var ids = P.played.slice(); if (P.corp) ids.push(P.corp);
+    var ids = P.played.concat(corpsOf(p));
     ids.forEach(function (id) { s.cards += cardVP(p, id); });
+    if (MORE.score) MORE.score(p, s);
     s.total = s.tr + s.mile + s.award + s.green + s.city + s.cards + (s.council || 0);
     return s;
   }
@@ -801,7 +817,8 @@
       else if (G.pending.h === 'choose') d.ok.forEach(function (i) { out.push({ t: 'choose', i: i }); });
       else if (G.pending.h === 'target') { d.who.forEach(function (q) { out.push({ t: 'target', p: q }); }); if (d.may) out.push({ t: 'target', p: -1 }); }
       else if (G.pending.h === 'rescard') { d.list.forEach(function (x) { out.push({ t: 'rescard', p: x.p, id: x.id }); }); if (d.may) out.push({ t: 'rescard', p: -1, id: '' }); }
-      else if (G.pending.h === 'copy') d.cards.forEach(function (id) { out.push({ t: 'copy', id: id }); });
+      else if (G.pending.h === 'copy') { d.cards.forEach(function (id) { out.push({ t: 'copy', id: id }); }); if (d.may) out.push({ t: 'copy', id: null }); }
+      else if (MORE.ask && MORE.ask[G.pending.h]) out = MORE.ask[G.pending.h].moves(p, d, P);
       else if (G.pending.h === 'hand') { P.hand.forEach(function (id) { out.push({ t: 'hand', id: id }); }); if (!d.must) out.push({ t: 'hand', id: null }); }
       else if (G.pending.h === 'gov') d.opts.forEach(function (k) { out.push({ t: 'gov', k: k }); });
       else if (G.pending.h === 'party') d.list.forEach(function (k) { out.push({ t: 'party', k: k }); });
@@ -830,7 +847,7 @@
     }
     if (G.phase !== 'action') return out;
     if (P.first) return [{ t: 'first' }];   // the company's first action comes before anything else
-    P.hand.forEach(function (id) { if (playable(p, id)) out.push({ t: 'play', id: id }); });
+    inHand(p).forEach(function (id) { if (playable(p, id)) out.push({ t: 'play', id: id }); });
     ['power', 'asteroid', 'aquifer', 'greenery', 'city', 'rating', 'air', 'settle'].forEach(function (k) { if (stdOk(p, k)) out.push({ t: 'std', k: k }); });
     if (P.hand.length) out.push({ t: 'sell', ids: [P.hand[0]] });
     if (P.plant >= greenCost(p) && legalSpaces(p, 'greenery').length && cash(p) >= toll([{ op: 'tile', t: 'greenery' }])) out.push({ t: 'green' });
@@ -844,11 +861,11 @@
     out.push({ t: 'pass' });
     return out;
   }
-  function actionSources(p) { var P = G.pl[p], ids = P.played.filter(function (id) { return (CARDS[id].type === 'active' || CARDS[id].type === 'opener') && CARDS[id].action && CARDS[id].action.length; }); if (P.corp && CORPS[P.corp].action && CORPS[P.corp].action.length) ids.unshift(P.corp); return ids; }
+  function actionSources(p) { var P = G.pl[p], ids = P.played.filter(function (id) { return (CARDS[id].type === 'active' || CARDS[id].type === 'opener') && CARDS[id].action && CARDS[id].action.length; }); return corpsOf(p).filter(function (k) { return CORPS[k].action && CORPS[k].action.length; }).concat(ids); }
   function actOk(p, id, i) {
     var P = G.pl[p], c = card(id); if (P.used[id] || !c.action || !c.action[i]) return false;
     var a = c.action[i];
-    if (a.need === 'raised' && !P.raised) return false;
+    if (a.need === 'raised' && !P.raised || a.need === 'dark' && P.energy > 0) return false;
     if (!opsPossible(p, a.cost || [], id)) return false;
     // an action that only raises a maxed global (and nothing else) is not useful but still legal; keep it legal
     if (toll(a.do) && cash(p) < toll(a.do) + (a.cost || []).reduce(function (n, o) { return n + (o.op === 'lose' && o.r === 'mc' && !o.pay ? priced(p, o).n : 0); }, 0)) return false;
@@ -858,10 +875,10 @@
   function policyOk(p) { return !!G.co && (rules('F') || rules('R') && !G.pl[p].used.policy) && cash(p) >= 10; }
   function tradeOk(p, k, r) { return !!G.out && TRADE[r] !== undefined && tradeable(p).indexOf(k) >= 0 && (r === 'mc' ? cash(p) : G.pl[p][r]) >= tradeCost(p, r); }
   // things on a company that pay for projects: {id, n: worth, have}
-  function stdPayer(p) { var x = effects(p).filter(function (y) { return y.e.e === 'paysStd'; })[0]; return x && G.pl[p].res[x.src] > 0 ? { id: x.src, n: x.e.n, have: G.pl[p].res[x.src] } : null; }
-  function stdCubes(p, k) { var x = stdPayer(p), c = stdCost(p, k), n; if (!x) return 0; n = Math.min(x.have, Math.floor(c / x.n)); while (n < x.have && cash(p) < c - n * x.n) n++; return n; }
+  function stdPayer(p, k) { var x = effects(p).filter(function (y) { return y.e.e === 'paysStd' && (!y.e.only || y.e.only.indexOf(k) >= 0) && G.pl[p].res[y.src] > 0; })[0]; return x && G.pl[p].res[x.src] > 0 ? { id: x.src, n: x.e.n, have: G.pl[p].res[x.src] } : null; }
+  function stdCubes(p, k) { var x = stdPayer(p, k), c = stdCost(p, k), n; if (!x) return 0; n = Math.min(x.have, Math.floor(c / x.n)); while (n < x.have && cash(p) < c - n * x.n) n++; return n; }
   function stdOk(p, k) {
-    var c = Math.max(0, stdCost(p, k) - stdCubes(p, k) * (stdPayer(p) || { n: 0 }).n);
+    var c = Math.max(0, stdCost(p, k) - stdCubes(p, k) * (stdPayer(p, k) || { n: 0 }).n);
     if (cash(p) < c + toll({ asteroid: [{ op: 'temp', n: 1 }], aquifer: [{ op: 'ocean', n: 1 }], greenery: [{ op: 'tile', t: 'greenery' }], air: [{ op: 'sister', n: 1 }], rating: [{ op: 'tr', n: 1 }] }[k]) || k === 'rating' && !G.opts.goal63 || k === 'air' && !(G.x.x3 && G.sister < SIS_MAX)) return false;
     if (k === 'settle') return !!G.out && settleable(p).length > 0;
     if (k === 'asteroid') return G.temp < TEMP_MAX;
@@ -869,6 +886,16 @@
     if (k === 'greenery') return legalSpaces(p, 'greenery').length > 0;
     if (k === 'city') return legalSpaces(p, 'city').length > 0;
     return true;
+  }
+  function stdDo(p, k) {   // what a project from the board does
+    if (k === 'rating') rate(p, 1);
+    if (k === 'settle') queueOps(p, [{ op: 'settle' }], 'std');
+    if (k === 'air') queueOps(p, [{ op: 'sister', n: 1 }], 'std');
+    if (k === 'power') queueOps(p, [{ op: 'prod', r: 'energy', n: 1 }], 'std');
+    if (k === 'asteroid') queueOps(p, [{ op: 'temp', n: 1 }], 'std');
+    if (k === 'aquifer') queueOps(p, [{ op: 'ocean', n: 1 }], 'std');
+    if (k === 'greenery') queueOps(p, [{ op: 'tile', t: 'greenery' }], 'std');
+    if (k === 'city') queueOps(p, [{ op: 'tile', t: 'city' }, { op: 'prod', r: 'mc', n: 1 }], 'std');
   }
   function goalCost(p, w, k) { var dear = w === 'mile' && MAP.MILESTONES.filter(function (m) { return m.k === k && m.cost; })[0]; return has(p, 'freeGoals') ? dear ? dear.cost - 8 : 0 : w === 'mile' ? dear ? dear.cost : 8 : AWARD_COST[G.awards.length]; }
   function mileOk(p, k) { if (G.solo || G.milestones[k] !== undefined || Object.keys(G.milestones).length >= 3 || cash(p) < goalCost(p, 'mile', k)) return false; var m = MAP.MILESTONES.filter(function (x) { return x.k === k; })[0]; return mileMetric(p, m.m) >= m.need; }
@@ -885,8 +912,8 @@
   }
   function playCard(p, id, pay) {
     var P = G.pl[p], c = CARDS[id];
-    P.next = null; P.mc -= pay.mc || 0; P.steel -= pay.steel || 0; P.ti -= pay.ti || 0; P.heat -= pay.heat || 0; for (var r in pay) if (/^on:/.test(r)) P.res[r.slice(3)] -= pay[r];
-    P.hand.splice(P.hand.indexOf(id), 1); P.played.push(id); G.stats.cards++;
+    P.next = null; P.mc -= pay.mc || 0; P.steel -= pay.steel || 0; P.ti -= pay.ti || 0; P.heat -= pay.heat || 0; for (var r in pay) if (r === 'on:plant') P.plant -= pay[r]; else if (/^on:/.test(r)) P.res[r.slice(3)] -= pay[r];
+    if (P.hand.indexOf(id) >= 0) P.hand.splice(P.hand.indexOf(id), 1); else delete P.tuck[id]; P.played.push(id); G.stats.cards++;
     ev({ k: 'play', p: p, id: id }); log(p, who(p) + ' played ' + c.name + '.');
     queueOps(p, c.play, id); watch(p, id); openTiles();
   }
@@ -898,7 +925,7 @@
       if (e.e === 'onTag' && (x.src !== id || e.self) && (q2 === p || e.any)) {
         var l = [].concat(e.tag), n = (c.tags || []).filter(function (t) { return l.indexOf(t) >= 0; }).length + (l.indexOf('event') >= 0 && c.type === 'event' ? 1 : 0);
         if (e.event) n = n && c.type === 'event' ? 1 : 0;
-        for (var j = 0; j < n; j++) queueOps(q2, e.do, x.src, id);
+        for (var j = 0; j < n; j++) { queueOps(q2, e.do, x.src, id); if (e.them) queueOps(p, e.them, x.src, id); }
       }
       if (e.e === 'newKind' && q2 === p && c.type !== 'event') { var had = mineAll(p).filter(function (y) { return y !== id && card(y).type !== 'event'; }).reduce(function (l, y) { return l.concat(card(y).tags || []); }, ['wild']); (c.tags || []).filter(function (t, i, a) { return a.indexOf(t) === i && had.indexOf(t) < 0; }).forEach(function () { queueOps(p, e.do, x.src); }); }
       if (e.e === 'onPay' && q2 === p && x.src !== id && c.cost >= e.min) queueOps(q2, e.do, x.src);
@@ -909,7 +936,7 @@
   function playOpener(p, id) {
     var P = G.pl[p], c = CARDS[id];
     if (!opsPossible(p, c.play, id)) { P.mc += 15; ev({ k: 'gain', p: p, r: 'mc', n: 15 }); log(p, who(p) + ' could not use ' + c.name + ' and took 15 credits.'); return; }
-    P.played.push(id); ev({ k: 'play', p: p, id: id }); log(p, who(p) + ' opened with ' + c.name + '.'); queueOps(p, c.play, id); watch(p, id); openTiles();
+    P.played.push(id); ev({ k: 'play', p: p, id: id }); log(p, who(p) + ' opened with ' + c.name + '.'); queueOps(p, c.play, id); if (P.echo && id !== 'eo04') { P.echo = false; queueOps(p, c.play, id); } watch(p, id); openTiles();
   }
   function keepOk(p, d, ids) { return Array.isArray(ids) && ids.every(function (id, i) { return d.cards.indexOf(id) >= 0 && ids.indexOf(id) === i; }) && (ids.length === d.keep || d.any || d.pay > 0 && !ids.length) && d.pay * ids.length <= cash(p); }
   function performMove(m) {
@@ -917,14 +944,15 @@
     var P = G.pl[p];
     if (G.pending) {
       var pd = G.pending, d = pd.d;
-      if (m.t === 'place' && pd.h === 'place' && d.spaces.indexOf(m.s) >= 0) { G.pending = null; if (d.t === 'claim') { G.claims[m.s] = p; ev({ k: 'claim', p: p, s: m.s }); log(p, who(p) + ' marked a space.'); } else placeTile(p, d.t, m.s, d.t === 'special' || d.src && card(d.src) && card(d.src).vp && card(d.src).vp.per === 'adjOcean' ? d.src : null, d); }
+      if (m.t === 'place' && pd.h === 'place' && d.spaces.indexOf(m.s) >= 0) { G.pending = null; if (d.t === 'claim') { G.claims[m.s] = p; ev({ k: 'claim', p: p, s: m.s }); log(p, who(p) + ' marked a space.'); } else placeTile(d.as === undefined ? p : d.as, d.t, m.s, d.t === 'special' || d.src && card(d.src) && card(d.src).vp && card(d.src).vp.per === 'adjOcean' ? d.src : null, d); }
       else if (m.t === 'choose' && pd.h === 'choose' && d.ok.indexOf(m.i) >= 0) { G.pending = null; G.q = items(p, d.opts[m.i], d.src, d.tgt).concat(G.q); }
       else if (m.t === 'pickres' && pd.h === 'pickres' && d.cards.indexOf(m.id) >= 0) { G.pending = null; give(p, m.id, d.n); if (d.left) G.q.unshift({ p: p, op: { op: 'spread', n: d.left, not: d.not.concat([m.id]) }, src: d.src }); }
       else if (m.t === 'board' && pd.h === 'board' && (!m.play || cash(p) >= 12 && P.res[d.src] > 0)) { G.pending = null; if (m.play) { spend(p, 12); P.res[d.src]--; ev({ k: 'res', p: p, id: d.src, n: -1 }); playOpener(p, d.id); } else log(p, who(p) + ' dropped ' + CARDS[d.id].name + '.'); }
       else if (m.t === 'sellhand' && pd.h === 'sellhand' && Array.isArray(m.ids) && m.ids.length && m.ids.every(function (id, i) { return P.hand.indexOf(id) >= 0 && m.ids.indexOf(id) === i; })) { G.pending = null; m.ids.forEach(function (id) { P.hand.splice(P.hand.indexOf(id), 1); G.discard.push(id); }); more(p, 'mc', d.each * m.ids.length); }
       else if (m.t === 'target' && pd.h === 'target' && (d.who.indexOf(m.p) >= 0 || d.may && m.p === -1)) { if (m.n !== undefined && !(m.n >= 1 && m.n <= d.n && m.n === Math.floor(m.n) && (d.op !== 'rprod' || m.n === d.n))) return false; G.pending = null; if (m.p >= 0) hit(p, m.p, m.n ? { op: d.op, r: d.r, n: m.n } : d); }
       else if (m.t === 'rescard' && pd.h === 'rescard' && (d.may && m.p === -1 || d.list.some(function (x) { return x.p === m.p && x.id === m.id; }))) { if (m.n !== undefined && !(m.n >= 1 && m.n <= d.n && m.n === Math.floor(m.n))) return false; G.pending = null; if (m.p >= 0) loot(p, m, m.n ? { op: d.op, kind: d.kind, n: m.n, src: d.src } : d); }
-      else if (m.t === 'copy' && pd.h === 'copy' && d.cards.indexOf(m.id) >= 0) { G.pending = null; G.q = items(p, prodOps(p, m.id), m.id).concat(G.q); log(p, who(p) + ' repeated ' + card(m.id).name + '.'); }
+      else if (m.t === 'copy' && pd.h === 'copy' && d.may && m.id === null) G.pending = null;
+      else if (m.t === 'copy' && pd.h === 'copy' && d.cards.indexOf(m.id) >= 0) { G.pending = null; G.q = items(p, prodOps(p, m.id), m.id).concat(d.twice ? [{ p: p, op: { op: 'copyprod', free: 1, not: [m.id] }, src: d.src }] : [], G.q); log(p, who(p) + ' repeated ' + card(m.id).name + '.'); }
       else if (m.t === 'party' && pd.h === 'party' && d.list.indexOf(m.k) >= 0) { G.pending = null; send(p, m.k); if (d.same) for (var dn = 1; dn < d.n; dn++) send(p, m.k); else if (d.n > 1 && P.del) G.pending = { p: p, h: 'party', d: { list: d.list, n: d.n - 1, same: false, src: d.src } }; }
       else if (m.t === 'deleg' && pd.h === 'deleg' && d.list.some(function (x) { return x.k === m.k && x.o === m.o; })) { G.pending = null; home(m.k, m.o); if (d.swap) send(p, m.k); whoLeads(m.k); whoDominates(); log(p, who(p) + (d.swap ? ' replaced' : ' sent home') + ' a delegate of ' + MAP.PARTY[m.k].name + '.'); }
       else if (m.t === 'dry' && pd.h === 'dry' && d.spaces.indexOf(m.s) >= 0) { G.pending = null; delete G.tiles[m.s]; G.oceans--; ev({ k: 'dry', p: -1, s: m.s }); log(-1, 'An ocean dried up.'); }
@@ -942,7 +970,7 @@
       else if (m.t === 'amount' && pd.h === 'amount' && m.n >= (d.min === undefined ? 1 : d.min) && m.n <= d.max && m.n === Math.floor(m.n)) { G.pending = null; swap(p, d, m.n); }
       else if (m.t === 'hand' && pd.h === 'hand' && (m.id === null && !d.must || P.hand.indexOf(m.id) >= 0)) { G.pending = null; if (d.must) { P.hand.splice(P.hand.indexOf(m.id), 1); G.discard.push(m.id); if (d.left > 1 && P.hand.length) G.pending = { p: p, h: 'hand', d: { src: d.src, must: true, left: d.left - 1 } }; } else if (m.id) { P.hand.splice(P.hand.indexOf(m.id), 1); G.discard.push(m.id); var nw = draw(1); P.hand = P.hand.concat(nw); ev({ k: 'draw', p: p, n: nw.length }); } }
       else if (m.t === 'keep' && pd.h === 'keep' && keepOk(p, d, m.ids)) { G.pending = null; spend(p, d.pay * m.ids.length); d.cards.forEach(function (id) { (m.ids.indexOf(id) >= 0 ? P.hand : G.discard).push(id); }); if (m.ids.length) ev({ k: 'draw', p: p, n: m.ids.length }); }
-      else return false;
+      else if (!(MORE.ask && MORE.ask[pd.h] && m.t === pd.h && MORE.ask[pd.h].go(p, m, d, P))) return false;
       run();
       if (!G.pending && G.phase === 'solar') { solarNext(); return true; }
       if (!G.pending && G.q.length === 0 && G.resume) { var r = G.resume; G.resume = null; afterAction(r.p, r.pass); }
@@ -1003,23 +1031,16 @@
     switch (m.t) {
       case 'first': { if (!P.first) return false; var fo = P.first; P.first = null; log(p, who(p) + ' opened with ' + CORPS[P.corp].name + '.'); queueOps(p, fo, P.corp); break; }
       case 'play': {
-        var hi = P.hand.indexOf(m.id); if (hi < 0 || !playable(p, m.id)) return false;
+        if (inHand(p).indexOf(m.id) < 0 || !playable(p, m.id)) return false;
         var pay = m.pay || maxPay(p, CARDS[m.id], cardCost(p, m.id)); if (!payOk(p, m.id, pay)) return false;
         playCard(p, m.id, pay); break;
       }
       case 'std': {
         if (!stdOk(p, m.k)) return false;
-        var sx = stdPayer(p), sn = !sx ? 0 : m.on === undefined ? stdCubes(p, m.k) : m.on, sl = Math.max(0, stdCost(p, m.k) - sn * (sx ? sx.n : 0)); if (sn < 0 || sn !== Math.floor(sn) || sn && (sn > sx.have || (sn - 1) * sx.n >= stdCost(p, m.k)) || sl > cash(p)) return false;
+        var sx = stdPayer(p, m.k), sn = !sx ? 0 : m.on === undefined ? stdCubes(p, m.k) : m.on, sl = Math.max(0, stdCost(p, m.k) - sn * (sx ? sx.n : 0)); if (sn < 0 || sn !== Math.floor(sn) || sn && (sn > sx.have || (sn - 1) * sx.n >= stdCost(p, m.k)) || sl > cash(p)) return false;
         if (sn) { P.res[sx.id] -= sn; ev({ k: 'res', p: p, id: sx.id, n: -sn }); } spend(p, sl); G.stats.std++;
         log(p, who(p) + ' used ' + STD_NAME[m.k] + '.');
-        if (m.k === 'rating') rate(p, 1);
-        if (m.k === 'settle') queueOps(p, [{ op: 'settle' }], 'std');
-        if (m.k === 'air') queueOps(p, [{ op: 'sister', n: 1 }], 'std');
-        if (m.k === 'power') queueOps(p, [{ op: 'prod', r: 'energy', n: 1 }], 'std');
-        if (m.k === 'asteroid') queueOps(p, [{ op: 'temp', n: 1 }], 'std');
-        if (m.k === 'aquifer') queueOps(p, [{ op: 'ocean', n: 1 }], 'std');
-        if (m.k === 'greenery') queueOps(p, [{ op: 'tile', t: 'greenery' }], 'std');
-        if (m.k === 'city') queueOps(p, [{ op: 'tile', t: 'city' }, { op: 'prod', r: 'mc', n: 1 }], 'std');
+        stdDo(p, m.k);
         onProject(p, m.k); break;
       }
       case 'sell': {
@@ -1048,7 +1069,7 @@
         queueOps(p, cost2.concat(a.do), m.id); break;
       }
       case 'end': if (G.acts !== 1) return false; nextTurn(p); return true;
-      case 'pass': P.passed = true; pass = true; log(p, who(p) + ' passed.'); break;
+      case 'pass': pass = true; if (G.extra) break; P.passed = true; log(p, who(p) + ' passed.'); break;
       default: return false;
     }
     run();
@@ -1057,6 +1078,8 @@
     return true;
   }
   function afterAction(p, pass) {
+    if (G.extra) {   // two actions taken in the middle of the head starts
+      if (G.extra.fresh) { G.extra.fresh = false; return; } if (--G.extra.left && !pass) return; delete G.extra; G.phase = 'openers'; G.turn = p; }
     if (G.phase === 'openers') { if (!G.pl[p].openers.length) { do { p = next(p); } while (p !== G.first && !(G.pl[p].openers || []).length); if (p === G.first) startActions(); else G.turn = p; } return; }
     if (G.phase !== 'action') return;
     if (pass || G.pl[p].passed) { nextTurn(p); return; }
@@ -1069,7 +1092,7 @@
     var errs = [];
     if (G.temp < TEMP_MIN || G.temp > TEMP_MAX || (G.temp % 2)) errs.push('temp ' + G.temp);
     if (G.oxy < 0 || G.oxy > OXY_MAX) errs.push('oxy ' + G.oxy);
-    var oc = 0; for (var s in G.tiles) { if (G.tiles[s].t === 'ocean') { oc++; if (!sp(s).ocean && !G.tiles[s].land) errs.push('ocean on land ' + s); } else if (sp(s).ocean && G.tiles[s].t === 'city') errs.push('city on ocean ' + s); }
+    var oc = 0; for (var s in G.tiles) { if (G.tiles[s].t === 'ocean') { oc++; if (!sp(s).ocean && !G.tiles[s].land) errs.push('ocean on land ' + s); } else if (sp(s).ocean && G.tiles[s].t === 'city' && !G.tiles[s].moved) errs.push('city on ocean ' + s); }
     if (G.x.x3 && !(G.sister >= 0 && G.sister <= SIS_MAX && (G.sister > 30 || G.sister % 2 === 0))) errs.push('sister ' + G.sister);
     G.pl.forEach(function (P, i) { for (var id in P.res) if (P.res[id] < 0) errs.push('p' + i + ' ' + id + '<0'); });
     if (G.co) { var nd = G.co.neutral + (G.co.chair < 0 ? 1 : 0), K = Object.keys(MAP.PARTY); K.forEach(function (k) { nd += G.co.par[k].n[-1] || 0; if (size(k) ? G.co.par[k].lead === null || !(G.co.par[k].n[G.co.par[k].lead] > 0) : G.co.par[k].lead !== null) errs.push('leader ' + k); }); if (nd !== 14) errs.push('neutral delegates ' + nd); if (size(G.co.dom) !== Math.max.apply(null, K.map(size))) errs.push('dominant ' + G.co.dom); G.pl.forEach(function (P, i) { var n = P.del + (G.co.chair === i ? 1 : 0); K.forEach(function (k) { n += G.co.par[k].n[i] || 0; }); if (n !== 7) errs.push('delegates ' + i + ' ' + n); }); }
@@ -1080,7 +1103,8 @@
       if (P.prod.mc < -5) errs.push('p' + i + ' mc prod < -5');
     });
     var cnt = G.deck.length + G.discard.filter(function (x) { return x.indexOf('corp:') !== 0; }).length;
-    G.pl.forEach(function (P) { cnt += P.hand.length + P.played.filter(function (id) { return CARDS[id].type !== 'opener'; }).length + P.research.length + (P.offer ? P.offer.cards.length : 0); });
+    G.pl.forEach(function (P) { cnt += P.hand.length + (P.tuck ? Object.keys(P.tuck).length : 0) + P.played.filter(function (id) { return CARDS[id].type !== 'opener'; }).length + P.research.length + (P.offer ? P.offer.cards.length : 0); });
+    if (MORE.count) cnt += MORE.count();
     if (G.pending && G.pending.h === 'keep') cnt += G.pending.d.cards.length;
     if (G.draft) G.draft.hands.concat(G.draft.picked).forEach(function (x) { cnt += x.length; });
     if (cnt !== (G.total || DATA.cards.length)) errs.push('card count ' + cnt);
@@ -1095,8 +1119,10 @@
     legalSpaces: legalSpaces, tagCount: tagCount, greenCost: greenCost, mileOk: mileOk, awardOk: awardOk, actOk: actOk, actionSources: actionSources,
     mileMetric: mileMetric, awardMetric: awardMetric, cities: cities, greeneries: greeneries, steelVal: steelVal, tiVal: tiVal, opsPossible: opsPossible,
     card: card, CARDS: CARDS, CORPS: CORPS, MAP: MAP, STD: STD, STD_NAME: STD_NAME, AWARD_COST: AWARD_COST, TAGS: TAGS, RES: RES,
-    TEMP_MIN: TEMP_MIN, get TEMP_MAX() { return TEMP_MAX; }, get OXY_MAX() { return OXY_MAX; }, get OCEAN_MAX() { return OCEAN_MAX; }, get SIS_MAX() { return SIS_MAX; }, sisSteps: sisSteps, siteCost: siteCost,
+    TEMP_MIN: TEMP_MIN, get TEMP_MAX() { return TEMP_MAX; }, get OXY_MAX() { return OXY_MAX; }, get OCEAN_MAX() { return OCEAN_MAX; }, get SIS_MAX() { return SIS_MAX; }, sisSteps: sisSteps, siteCost: siteCost, inHand: inHand, corpsOf: corpsOf,
     targets: targets, others: others, awardVP: awardVP, alive: alive, who: who, goalCost: goalCost, stdPayer: stdPayer, stdCubes: stdCubes, priced: priced, EVENTS: EVENTS, influence: influence, rules: rules, leads: leads, policyOk: policyOk, toll: toll, size: size, resolveEvent: resolveEvent, send: send, run: run, outposts: outposts, outTile: outTile, settleable: settleable, freeShips: freeShips, tradeable: tradeable, tradeCost: tradeCost, tradeStep: tradeStep, tradeOk: tradeOk, buyPrice: buyPrice, heatLike: heatLike, TRADE: TRADE, floaters: floaters, holding: holding, usedActs: usedActs, gens: gens, payers: payers, EXT: EXT, openersOn: openersOn, get G() { return G; }, set G(v) { G = v; if (G && !G.x) G.x = {}; if (G) useMap(); }, effects: effects, kindOf: kindOf, cash: cash, spend: spend, prodOps: prodOps, perCount: perCount, holders: holders, lootable: lootable, actPay: actPay, worth: worth, useful: useful, metal: metal
   };
-  if (isNode) module.exports = OH;
+  // what engine-more.js needs from in here
+  OH.more = function (f) { Object.assign(MORE, f({ sp: sp, items: items, queueOps: queueOps, give: give, addProd: addProd, more: more, fewer: fewer, rate: rate, spend: spend, draw: draw, ev: ev, log: log, legalSpaces: legalSpaces, placeTile: placeTile, watchTile: watchTile, raise: raise, playOpener: playOpener, openTiles: openTiles, has: has, corpsOf: corpsOf, stdDo: stdDo, onProject: onProject, adjOwn: adjOwn, shuffle: shuffle, goalMetric: goalMetric, rawTags: rawTags })); };
+  if (isNode) { module.exports = OH; require('./engine-more.js'); }
 })(typeof window !== 'undefined' ? window : globalThis);

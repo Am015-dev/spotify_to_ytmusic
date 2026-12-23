@@ -1,6 +1,14 @@
 // The extra boxes as the player meets them: the switches of a new game, their page in the rules, their first word at the table. Rules live in engine.js.
 // Every box is off until the player turns it on; the choice is remembered (oh3_ng) and the title says what is on.
 var BOX = [
+  { k: 'x1', name: 'Extra cards', line: '73 projects from ten years.', opts: [[false, 'Off'], [true, 'On']],
+    rules: ['73 more projects and 10 companies are shuffled in. With the box Head start there are 11 more head starts too.',
+      'Three cards of the base box make room for versions that also put a special tile on the map.',
+      '<b>Machines.</b> One card holds other cards from your hand, open, with cubes on them. Each cube makes such a card 1 cheaper. You play it like a card from your hand.',
+      '<b>Bell towers</b> stand in cities, one in each. <b>The camp</b> is no tile: nobody can build there, and it moves.',
+      '<b>Asteroids, cubes and diseases</b> lie on cards like microbes. Only cards that name them can take or use them.',
+      'Two companies on one door: a head start brings a second company. Both work, and their tags count.',
+      'A court case goes only against somebody who took something from you in the same generation.'] },
   { k: 'x2', name: 'Two more maps', line: 'Another side of the planet.', opts: [[false, 'Off'], ['a', 'Deep Basin'], ['b', 'High Peaks']],
     rules: ['Another map lies on the table, with its own spaces, five goals and five prizes. Everything else stays as you know it.',
       '<b>Deep Basin.</b> Some spaces give heat. A tile on the pole costs 6 credits and brings an ocean with its rating; without 6 credits you cannot build there. There are no volcanoes and no kept city site, so cards that need them may build on any land.',
@@ -129,7 +137,7 @@ function ngVal(v) { return v === 'true' ? true : v === 'false' ? false : v; }
 function boxesOn(o) { return BOX.filter(function (b) { return o && o[b.k]; }); }
 function boxNames(o) { return boxesOn(o).map(function (b) { return b.name; }).join(', '); }
 function boxPick(o) { return BOX.reduce(function (r, b) { if (o[b.k]) r[b.k] = o[b.k] === 'pick' ? o.tiles || true : o[b.k]; return r; }, o.fresh ? { fresh: true } : {}); }
-function boxRows() { return '<h3 style="margin-top:16px">Extra boxes</h3><p>Each adds new cards and rules. Best one at a time.</p>' + BOX.map(function (b) { return '<div class="bx"><span><b>' + b.name + '</b><br>' + b.line + '</span><span class="seg" role="group" aria-label="' + b.name + '">' + b.opts.map(function (x) { return '<button class="btn' + ((NG[b.k] || false) === x[0] ? ' on' : '') + '" data-ng="' + b.k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>'; }).join('') + (NG.players && ['x3', 'x4', 'x5', 'x6', 'x7'].some(function (k) { return NG[k]; }) ? '<div class="bx"><span><b>New companies</b><br>Choose from the piles, or one new one for sure.</span><span class="seg" role="group" aria-label="New companies">' + [[false, 'Mixed in'], [true, 'One each']].map(function (x) { return '<button class="btn' + ((NG.fresh || false) === x[0] ? ' on' : '') + '" data-ng="fresh,' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>' : ''); }
+function boxRows() { return '<h3 style="margin-top:16px">Extra boxes</h3><p>Each adds new cards and rules. Best one at a time.</p>' + BOX.map(function (b) { return '<div class="bx"><span><b>' + b.name + '</b><br>' + b.line + '</span><span class="seg" role="group" aria-label="' + b.name + '">' + b.opts.map(function (x) { return '<button class="btn' + ((NG[b.k] || false) === x[0] ? ' on' : '') + '" data-ng="' + b.k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>'; }).join('') + (NG.players && ['x1', 'x3', 'x4', 'x5', 'x6', 'x7'].some(function (k) { return NG[k]; }) ? '<div class="bx"><span><b>New companies</b><br>Choose from the piles, or one new one for sure.</span><span class="seg" role="group" aria-label="New companies">' + [[false, 'Mixed in'], [true, 'One each']].map(function (x) { return '<button class="btn' + ((NG.fresh || false) === x[0] ? ' on' : '') + '" data-ng="fresh,' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>' : ''); }
 // their pages in the rules book: at most 80 words a page
 function boxPages() {
   var out = [], words = function (t) { return t.split(' ').length; };
