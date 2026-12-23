@@ -148,6 +148,15 @@ const PAGES = [
     ['note', 'Two unused wisps score 1 point.']] },
   { id: 'fog2', title: 'The Quiet Fog: its cards, and solo', blocks: HB.FOG.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear takes the cheapest open wonder. He scores its price and 2 more.']]), size: CARD },
+  { id: 'packs', title: 'Three small packs', blocks: [
+    ['line', 'Each has its own switch at the title and goes with every box.'],
+    ['heading', 'Three Odd Lodgers'], ['line', 'Three single cards join the deck.']].concat(HB.LODGERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text]), [
+    ['heading', 'The Travelling Players'], ['line', 'Fifteen cards join the deck, 3 of each kind.']], HB.PLAYERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])), size: CARD },
+  { id: 'plans', title: 'Small pack: Master Plans', blocks: [
+    ['line', 'Everybody gets 2 secret plans at the start.'],
+    ['step', '<b>Finish a plan</b>, instead of a worker or a card, while what it asks for is true. You pay nothing and keep everything.'],
+    ['line', 'Its points are yours, and you get its gift at once.'],
+    ['note', 'A plan you never finish scores nothing. Solo: the bear gets 3 points for each one you leave.']] },
   { id: 'about', title: 'About this version', blocks: [
     ['line', 'This is the base game with solo play. The extra boxes are our own design and can be mixed as you like.'],
     ['line', 'Names, pictures, texts and the story are ours.'],

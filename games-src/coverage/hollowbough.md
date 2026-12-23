@@ -308,69 +308,96 @@
 | Toppled Hall may be played in a full city; no other card may be discarded just to make room. |  | in | logic-test.js R102, R222 |
 | Meadow cards numbered 1 to 8 for the solo die, top left to bottom right. |  | in | logic-test.js R171, R223 |
 
-### Old schemer cards (2018, off by default): not started
+### Old schemer cards (2018, off by default (Three Odd Lodgers, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Cards in the pack | 3 | 0 | missing | BOOK |
-| X1 card 1: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand) | 1 | 0 | missing | BOOK |
-| X1 card 2: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs) | 1 | 0 | missing | BOOK |
-| X1 card 3: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card | 1 | 0 | missing | BOOK |
-| Cost and points of the three cards | None | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
+| Cards in the pack | 3 | 0 | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js | BOOK |
+| X1 card 1: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand) | 1 | 0 | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js | BOOK |
+| X1 card 2: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs) | 1 | 0 | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js | BOOK |
+| X1 card 3: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card | 1 | 0 | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js | BOOK |
+| Cost and points of the three cards | None | 0 | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js | BOOK |
+| Ours: Attic Moth | 0 | 1 | ours: our own piece | OWN |
+| Ours: Crooked House | 0 | 1 | ours: our own piece | OWN |
+| Ours: Long Table | 0 | 1 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Deck of 128 | adds: the 3 cards may be shuffled in | missing |  |
-| A card is always played into your own city | exception: schemer card 3 moves into the robbed opponent city after its theft | missing |  |
-| A rival city card stays put | exception: one card can be taken from a rival city | missing |  |
-| Solo with the spider queen (x10) | combination: Card 3 used by her takes your highest-value green card even with a full city, goes to your city, you discard 2; if you play card 3 into her city it takes one green card, she discards 2 (1 pt token per card discarded) and it never fires again; card 1: she first discards down to 8 at random, renowned cards go back to her; card 2 counts in her score | missing |  |
+| Deck of 128 | adds: the 3 cards may be shuffled in | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js |  |
+| A card is always played into your own city | exception: schemer card 3 moves into the robbed opponent city after its theft | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js |  |
+| A rival city card stays put | exception: one card can be taken from a rival city | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js |  |
+| Solo with the spider queen (x10) | combination: Card 3 used by her takes your highest-value green card even with a full city, goes to your city, you discard 2; if you play card 3 into her city it takes one green card, she discards 2 (1 pt token per card discarded) and it never fires again; card 1: she first discards down to 8 at random, renowned cards go back to her; card 2 counts in her score | ours: not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js |  |
+| Ours: 3 cards join the deck |  | ours: our own rule | packs-test.js: each pack has its own switch |
+| Ours: Attic Moth: 1 of the last 6 discards into the hand |  | ours: our own rule | packs-test.js: Attic Moth |
+| Ours: Crooked House: 1 point per empty space, at most 6 |  | ours: our own rule | packs-test.js: Crooked House |
+| Ours: Long Table: 1 berry for every 4 cards, at most 3 |  | ours: our own rule | packs-test.js: Long Table |
+| Ours: may be mixed with every other extra box |  | ours: our own rule | packs-test.js: 6 computer games with everything on |
 
-### Fairground news cards (2019, off by default): not started
+### Fairground news cards (2019, off by default (The Travelling Players, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Cards in the set | 15 | 0 | missing | BOOK |
-| Distinct cards | 6 | 0 | missing | BOOK |
-| Copies, cost, colour and points of each | None | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself) | None | 0 | missing | BOOK |
-| X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more | None | 0 | missing | BOOK |
-| X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them | None | 0 | missing | BOOK |
-| X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18) | None | 0 | missing | BOOK |
-| X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards | None | 0 | missing | BOOK |
-| X2 card 6: green: may give 2 cards to an opponent for 3 point tokens | None | 0 | missing | BOOK |
+| Cards in the set | 15 | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| Distinct cards | 6 | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| Copies, cost, colour and points of each | None | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself) | None | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more | None | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them | None | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18) | None | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards | None | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| X2 card 6: green: may give 2 cards to an opponent for 3 point tokens | None | 0 | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js | BOOK |
+| Ours: Juggling Otter | 0 | 3 | ours: our own piece | OWN |
+| Ours: Puppet Wagon | 0 | 3 | ours: our own piece | OWN |
+| Ours: Drum Rabbit | 0 | 3 | ours: our own piece | OWN |
+| Ours: Ticket Booth | 0 | 3 | ours: our own piece | OWN |
+| Ours: Grand Finale | 0 | 3 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Deck of 128 | adds: 15 cards are shuffled in (advised for experienced players) | missing |  |
-| One city space per card | exception: all champion cards share one space | missing |  |
-| Solo with the spider queen (x10) | combination: she ignores their text | missing |  |
+| Deck of 128 | adds: 15 cards are shuffled in (advised for experienced players) | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js |  |
+| One city space per card | exception: all champion cards share one space | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js |  |
+| Solo with the spider queen (x10) | combination: she ignores their text | ours: not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js |  |
+| Ours: 15 cards join the deck |  | ours: our own rule | packs-test.js: each pack has its own switch |
+| Ours: Juggling Otter: 1 point token per kind of good held |  | ours: our own rule | packs-test.js: Juggling Otter |
+| Ours: Puppet Wagon: 2 cards with 3 or fewer in hand, else 1 twig |  | ours: our own rule | packs-test.js: Puppet Wagon |
+| Ours: Drum Rabbit: 1 point token, 2 when a rival has more cards |  | ours: our own rule | packs-test.js: Drum Rabbit |
+| Ours: Ticket Booth: 1 card after a shared basic place |  | ours: our own rule | packs-test.js: Ticket Booth |
+| Ours: Grand Finale: 1 point per colour with 2 cards or more |  | ours: our own rule | packs-test.js: Grand Finale |
+| Ours: may be mixed with every other extra box |  | ours: our own rule | packs-test.js: 6 computer games with everything on |
 
-### Renowned cards, first set (2019, off by default): not started
+### Renowned cards, first set (2019, off by default (Master Plans, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Renowned cards (5 critters, 5 buildings) | 10 | 0 | missing | BOOK |
-| X3 card 1: on play: play 1 card from hand or Meadow worth up to 3 pts free | 1 | 0 | missing | BOOK |
-| X3 card 2: draw 2 after you play a critter; 1 good after you play a building | 1 | 0 | missing | BOOK |
-| X3 card 3: worker spot: achieve an event without its requirements; no second worker on the event | 1 | 0 | missing | BOOK |
-| X3 card 4: green: discard any hand cards, then draw to your hand limit | 1 | 0 | missing | BOOK |
-| X3 card 5: end: 2 pts per basic event and 3 per special event you achieved | 1 | 0 | missing | BOOK |
-| X3 card 6: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded | 1 | 0 | missing | BOOK |
-| X3 card 7: green: gain 2 goods of any kind | 1 | 0 | missing | BOOK |
-| X3 card 8: end: 2 pts per unique critter in your city | 1 | 0 | missing | BOOK |
-| X3 card 9: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded | 1 | 0 | missing | BOOK |
-| X3 card 10: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens | 1 | 0 | missing | BOOK |
-| Cost, points and named home card of each | None | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
+| Renowned cards (5 critters, 5 buildings) | 10 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 1: on play: play 1 card from hand or Meadow worth up to 3 pts free | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 2: draw 2 after you play a critter; 1 good after you play a building | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 3: worker spot: achieve an event without its requirements; no second worker on the event | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 4: green: discard any hand cards, then draw to your hand limit | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 5: end: 2 pts per basic event and 3 per special event you achieved | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 6: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 7: green: gain 2 goods of any kind | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 8: end: 2 pts per unique critter in your city | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 9: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| X3 card 10: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens | 1 | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| Cost, points and named home card of each | None | 0 | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js | BOOK |
+| Ours: plans, 2 for each player | 0 | 10 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| No such cards | adds: setup: split into buildings and critters, deal each player 1 of each face down; rest to the box unseen; they are not in your hand and ignore the hand limit | missing |  |
-| Pay the printed cost to play | adds: or discard the named card from your city and play it free; from then on no more copies of the named card for you | missing |  |
-| A card leaves its worker/occupied token | exception: when upgrading, the token or worker moves onto the renowned card (worker blocks, no activation) | missing |  |
-| Card identity | exception: counts as the named card for events and free plays; the great tree cannot give a free renowned critter | missing |  |
-| City holds 15 | adds: each renowned card opens one extra space but still uses a space | missing |  |
-| Cards can be discarded or removed | exception: renowned cards can never leave your city | missing |  |
-| Solo rival plays 1 card after yours | replaces: when you play a renowned card give him 3 point tokens and he plays 2 cards | missing |  |
+| No such cards | adds: setup: split into buildings and critters, deal each player 1 of each face down; rest to the box unseen; they are not in your hand and ignore the hand limit | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js |  |
+| Pay the printed cost to play | adds: or discard the named card from your city and play it free; from then on no more copies of the named card for you | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js |  |
+| A card leaves its worker/occupied token | exception: when upgrading, the token or worker moves onto the renowned card (worker blocks, no activation) | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js |  |
+| Card identity | exception: counts as the named card for events and free plays; the great tree cannot give a free renowned critter | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js |  |
+| City holds 15 | adds: each renowned card opens one extra space but still uses a space | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js |  |
+| Cards can be discarded or removed | exception: renowned cards can never leave your city | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js |  |
+| Solo rival plays 1 card after yours | replaces: when you play a renowned card give him 3 point tokens and he plays 2 cards | ours: not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js |  |
+| Ours: everybody gets 2 secret plans |  | ours: our own rule | packs-test.js: each pack has its own switch; a rival never sees my plans |
+| Ours: finishing a plan is a turn, costs nothing, gives points and a gift |  | ours: our own rule | packs-test.js: plan |
+| Ours: Early Roof only before Summer |  | ours: our own rule | packs-test.js: Early Roof |
+| Ours: an unfinished plan scores nothing |  | ours: our own rule | packs-test.js: a rival never sees my plans |
+| Ours: solo rival gets 3 points for each plan left |  | ours: our own rule | packs-test.js: solo |
+| Ours: may be mixed with every other extra box |  | ours: our own rule | packs-test.js: 6 computer games with everything on |
 
 ### The river box (2019, off by default (High Water, our own design in its place)): not started
 
