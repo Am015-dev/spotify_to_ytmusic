@@ -20,6 +20,130 @@ function T(name,fn){
   catch(e){fail++;console.log('FAIL '+name+': '+e.message);}
 }
 
+// ---- Grafts 12, 13, 14, 16, 21, 27 (side a / side b): scene with a known Will card (3: Regions 0,1,2, arrow R).
+(function(){
+function scene(o){const G=TB.newGame(Object.assign({players:[{faction:'clans',name:'Reedfolk'}],seed:5},o||{}));I.setG(G);G.q=null;G.ag=[];G.sim.main=2;G.sim.side=[];G.sim.briar=[0,0,0];G.sim.cw=3;G.sim.cr=0;return G}
+
+// Graft 12: gates. 12a: the Bramble's own claim is blocked; 12b: a player's claim is blocked.
+T('G12a',()=>{
+  const G=scene();G.sim.g={12:'a'};G.sim.gates=[4,5,0];
+  ok(TB.solo.gate(4,true),'own claim at gate 4 not blocked');
+  ok(!G.sim.gates.includes(4),'gate 4 not removed');
+  ok(!TB.solo.gate(5,false),'player claim blocked under 12a');
+  ok(TB.solo.gate(0,true),'gate 0 not blocked');
+});
+T('G12b',()=>{
+  const G=scene();G.sim.g={12:'b'};G.sim.gates=[4,5,0];
+  ok(TB.solo.gate(4,false),'player claim at gate 4 not blocked');
+  ok(!G.sim.gates.includes(4),'gate 4 not removed');
+  ok(!TB.solo.gate(5,true),'own claim blocked under 12b');
+});
+
+// Graft 13: the Will card. Without 13b the front card is taken; 13b takes the end.
+T('G13a',()=>{
+  const G=scene();G.sim.g={13:'a'};G.sim.cw=-1;G.sim.will=[5,6,7];
+  TB.solo.open();
+  ok(G.sim.cw===5,'cw is '+G.sim.cw+', want 5');
+  ok(G.sim.will.join()==='6,7','will is '+G.sim.will.join());
+});
+T('G13b',()=>{
+  const G=scene();G.sim.g={13:'b'};G.sim.cw=-1;G.sim.will=[5,6,7];
+  TB.solo.open();
+  ok(G.sim.cw===7,'cw is '+G.sim.cw+', want 7');
+  ok(G.sim.will.join()==='5,6','will is '+G.sim.will.join());
+  TB.solo.cleanup();
+  ok(G.sim.will[0]===7,'cleanup puts the card at the front, will is '+G.sim.will.join());
+  const v=TB.solo.view(G.sim,[],[[],[],[]]);
+  ok(v.nextWill===null,'nextWill is not null with 13b');
+});
+
+// Graft 14: the Root card. 14a opens it with the Will card; 14b takes it from the end in spring.
+T('G14a',()=>{
+  const G=scene();G.sim.g={14:'a'};G.sim.cr=-1;G.sim.root=[4,5];
+  TB.solo.open();
+  ok(G.sim.cr===4,'cr is '+G.sim.cr+', want 4');
+});
+T('G14b',()=>{
+  const G=scene();G.sim.g={14:'b'};G.sim.cr=-1;G.sim.root=[4,5,6];
+  TB.solo.spring();
+  ok(G.sim.cr===6,'cr is '+G.sim.cr+', want 6');
+  TB.solo.cleanup();
+  ok(G.sim.root[0]===6,'cleanup puts the card at the front, root is '+G.sim.root.join());
+  const v=TB.solo.view(G.sim,[],[[],[],[]]);
+  ok(v.nextRoot===null,'nextRoot is not null with 14b');
+});
+
+// Graft 16a: the action sol:stores readies one used Tactic, +2 cache, once a Round.
+T('G16a',()=>{
+  const G=scene();G.sim.g={16:'a'};G.sim.cache=0;
+  const h=human(G),P=G.pl[h];
+  P.tac[0].ex=true;
+  TB.test.run(G,[['menus',{step:'spring',i:G.order.indexOf(h)}]]);
+  const m=TB.moves(G,h).find(x=>x.a==='sol:stores');
+  ok(m,'sol:stores not offered');
+  TB.apply(G,m);
+  ok(G.sim.cache===2,'cache is '+G.sim.cache+', want 2');
+  ok(!TB.moves(G,h).some(x=>x.a==='sol:stores'),'sol:stores offered twice in a Round');
+});
+
+// Graft 21: Fair Wind. 21a: the last player places the Herald; 21b: the Herald follows the Root card.
+T('G21a',()=>{
+  const G=scene();G.sim.g={21:'a'};
+  const h=human(G),P=G.pl[G.sim.s];
+  TB.solo.herald();
+  const m=TB.moves(G,h).find(x=>x.k==='l3');
+  ok(m,'Herald location 3 not offered to the last player');
+  TB.apply(G,m);
+  ok(P.herald===3,'herald is '+P.herald+', want 3');
+});
+T('G21b',()=>{
+  const G=scene();G.sim.g={21:'b'};
+  const P=G.pl[G.sim.s];
+  TB.solo.spring();
+  const want=2*TB.SOLO.ROOT[0].r[0]+(TB.SOLO.WILL[3].a==='R'?1:0);
+  ok(P.herald===want,'herald is '+P.herald+', want '+want);
+});
+
+// Graft 27: the first bid. 27a: each player gets 1 Influence; 27b: the Bramble gets 1.
+T('G27a',()=>{
+  const G=scene();G.sim.g={27:'a'};const s=G.sim.s,h=human(G);
+  const before=G.pl[h].inf,bs=G.pl[s].inf;
+  TB.solo.first(h);
+  ok(G.pl[h].inf===before+1,'player inf is '+G.pl[h].inf+', want '+(before+1));
+  TB.solo.first(s);
+  ok(G.pl[s].inf===bs,'the Bramble gained Influence under 27a');
+});
+T('G27b',()=>{
+  const G=scene();G.sim.g={27:'b'};const s=G.sim.s,h=human(G);
+  const bs=G.pl[s].inf,before=G.pl[h].inf;
+  TB.solo.first(s);
+  ok(G.pl[s].inf===bs+1,'the Bramble inf is '+G.pl[s].inf+', want '+(bs+1));
+  TB.solo.first(h);
+  ok(G.pl[h].inf===before,'a player gained Influence under 27b');
+});
+
+// Whole games: 60 seeds, factions in turn, the AI on both sides; the invariants hold after every move.
+T('GRAFT GAMES',()=>{
+  const FAC=['nobility','clans','uprising','gathering'];
+  let a=0,b=0;
+  for(let seed=1;seed<=60;seed++){
+    const fac=FAC[(seed-1)%FAC.length];
+    const G=TB.newGame({players:[{faction:fac,name:'Test'}],seed,sim:{random:4}});
+    I.setG(G);
+    let guard=0;
+    while(G.phase!=='over'){
+      const seat=TB.pending(G).seats[0];
+      TB.apply(G,TB.AI.choose(G,seat,'normal'));
+      const inv=TB.invariants(G);
+      ok(!inv||inv.length===0,'seed '+seed+': invariants '+JSON.stringify(inv));
+      if(++guard>20000)throw new Error('seed '+seed+': game does not end');
+    }
+    a+=G.pl[human(G)].inf;b+=G.pl[G.sim.s].inf;
+  }
+  console.log('average Influence: player '+(a/60).toFixed(1)+', Bramble '+(b/60).toFixed(1));
+});
+})();
+
 // ---- Graft 1: the Bramble's board of Supporters (a: 1, b: 5).
 T('G1a',()=>{
   const G=fresh({grafts:['1a']});const P=G.pl[G.sim.s];

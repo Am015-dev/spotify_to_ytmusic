@@ -167,5 +167,6 @@ const backCard=k=>{const hid=H[k]?k:null,d=hid?'power':k,e=BK[d],c=hid?HC[hid]:e
 /* tokens, 60 x 60: thick painted counters, each with its own outline as well as its colour */
 const TK={surge:['#3fa58a',()=>heart('#fffaf0',.94)+L('M0 -7V6M-6.5 -.5H6.5','#3fa58a',4)],xp:['#7d4fc0',()=>star(0,0,16,GOLD)],poison:['#5f9a3a',()=>drop(0,3,.8,'#c8f07a')],daze:['#c9a02c',()=>spark(0,-2,15,'#fff6d0')+spark(-11,9,7,'#fff6d0')+spark(12,8,7,'#fff6d0')]};
 const token=id=>{const fg=H[id]||X[id]||V[id],e=TK[id];return out('token-'+id,()=>make(60,60,()=>E(31,35,26,25,'rgba(12,8,34,.4)')+(fg?E(30,33,26,25,dark(HC[id]||'#7a2438',.3))+E(30,29,26,25,HC[id]||'#7a2438')+`<svg x="8" y="7" width="44" height="44" viewBox="0 0 44 44"><clipPath id="~fc"><circle cx="22" cy="22" r="20"/></clipPath><g clip-path="url(#~fc)">${face(id).replace(/hb[0-9a-z]+_/g,'~f').replace(/^<svg /,'<svg x="0" y="0" ').replace('width="100" height="100"','width="44" height="44"')}</g></svg>`:E(30,33,26,25,dark(e[0],.45))+E(30,29,26,25,e[0])+`<ellipse cx="30" cy="29" rx="21" ry="20" fill="none" stroke="${lite(e[0],.5)}" stroke-width="2" opacity=".6"/>`+G(30,29,0,e[1](),.95))))};
+Object.assign(HBART.pen,{LAIR,NIGHT,HALL,ENC,TK});
 Object.assign(HBART,{card,back:backCard,token});
 })(window);
