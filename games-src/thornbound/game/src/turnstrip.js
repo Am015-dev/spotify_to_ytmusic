@@ -148,7 +148,7 @@ setInterval(()=>{try{if(typeof GXT==='undefined')return;const st=GXT.active()?GX
 // the result line comes from the ONE source of truth the result panel uses (G.over.winner / G.over.ranking): it can never name a different winner
 function resultLine(){const Q=ST().quick||{};const o=G&&G.over;if(!o)return '';const me=vs(),w=o.winner;const top=G.pl[w].inf;
   const tied=G.pl.some((p,s)=>s!==w&&p.inf===top);if(w===me)return tied?Q.tie||Q.win:Q.win;
-  return String(Q.lose||'').replace('{W}',(typeof DD!=='undefined'&&DD.FNAME?DD.FNAME[G.pl[w].fac]:shortName(w)))}
+  return String(Q.lose||'').replace('{W}',G.sim&&w===G.sim.s?'The Bramble and its thorns':(typeof DD!=='undefined'&&DD.FNAME?DD.FNAME[G.pl[w].fac]:shortName(w)))}
 window.tbResultLine=resultLine;
 // ---- quick game: a one-line flavour intro; the result line in the game's voice on the result card
 (function(){const o=newGame;newGame=function(mode,opt){const r=o.apply(this,arguments);

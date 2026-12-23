@@ -301,39 +301,8 @@ const DESIGN={
     K.add('metal',cyl(.42,.42,.3,16),[-.1,.75,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.4,16,8,0,PI*2,0,PI/2),[-.1,.9,0]);K.pair('metal',()=>cyl(.06,.06,1.2,8),[.6,1.,.16]);
     K.pair('metal',()=>cyl(.1,.08,.9,10),[3.5,0,1.5]);for(let i=0;i<5;i++)K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,1.8]),K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,-1.8]);
     for(const sd of [1,-1]){engine(K,[-3.45,0,.7*sd],.45);K.fx.push({k:'lamp',p:[2.6,.65,1.95*sd],c:0xff3040,blink:1,ph:sd})}}};
-// Outlaw "Adder": a slim spine between two long upright blades that open like a jaw
-DESIGN.adder=K=>{K.add('hull',latheX([[0,1.9],[.18,1.6],[.38,.9],[.42,0],[.36,-1.1],[.22,-1.6]],14,.75,1));K.add('glass',canopyG(.9,.44,.28),[.75,.24,0]);K.add('hull2',plate([[.5,-.16],[.5,.16],[-1.7,.1],[-1.7,-.1]],.14),[0,.32,0]);
-  K.pair('hull2',()=>box(.5,.14,.7),[-.4,0,.6]);K.pair('hull',()=>plate([[2.1,.05],[.9,.5],[-1.3,.62],[-2.1,.3],[-2.1,-.3],[-1.3,-.62],[.9,-.5],[2.1,-.05]],.13,.05),[0,0,1.05],[PI/2+.28,0,0]);
-  K.pair('trim',()=>plate([[1.9,.05],[.8,.3],[-1.2,.36],[-1.2,.22],[.8,.16]],.03,0),[0,.03,1.15],[PI/2+.28,0,0]);K.pair('metal',()=>cyl(.05,.04,1.1,8),[1.6,-.12,.3]);
-  for(const sd of [1,-1]){engine(K,[-2.05,0,1.05*sd],.2);K.fx.push({k:'lamp',p:[-1.6,.62,1.2*sd],c:0x7dffb0,s:.5,blink:1,ph:sd})}engine(K,[-1.6,0,0],.24)};
-// Outlaw "Gnat": one round pod hung under a single tall blade wing
-DESIGN.gnat=K=>{K.add('hull',latheX([[0,1.1],[.35,.9],[.56,.3],[.55,-.4],[.35,-1.1]],14),[0,0,0]);K.add('glass',canopyG(.9,.7,.42),[.4,.3,0]);K.add('hull2',plate([[.9,-.12],[.9,.12],[-1.3,.12],[-1.3,-.12]],.2),[0,.5,0]);
-  K.pair('hull2',sd=>plate([[.5,.4*sd],[.1,1.7*sd],[-.35,2.2*sd],[-.75,2.15*sd],[-.9,.4*sd]],.09),[0,.12,0],[-.2,0,0]);K.pair('trim',sd=>plate([[.02,1.62*sd],[-.38,2.08*sd],[-.68,2.04*sd],[-.6,1.55*sd]],.03,0),[0,.2,0],[-.2,0,0]);
-  K.pair('metal',()=>cyl(.05,.045,1.3,8),[.75,.42,1.62]);K.add('hull',plate([[-.4,0],[-1.6,0],[-1.9,.85],[-1.35,.85]],.08),[0,.45,0],[PI/2,0,0]);engine(K,[-1.15,0,0],.34);
-  for(const sd of [1,-1])K.fx.push({k:'lamp',p:[-.6,.55,2.1*sd],c:0x7dffb0,s:.45,blink:1,ph:sd})};
-// Outlaw "Reaver" drone (large base): no cockpit; a ring-backed skull with three forward claws and one sensor eye
-DESIGN.reaver=K=>{K.add('hull',plate([[1.6,.7],[.9,1.5],[-1.2,1.9],[-2.5,1.2],[-2.2,0],[-2.5,-1.2],[-1.2,-1.9],[.9,-1.5],[1.6,-.7]],.6,.14));K.add('hull2',latheX([[0,2.1],[.4,1.8],[.75,1],[.7,0],[.4,-1]],14,.7,1),[0,.2,0]);
-  K.pair('hull',sd=>plate([[.6,1.35*sd],[2.2,1.75*sd],[3.7,1.05*sd],[3.75,.85*sd],[2.2,1.25*sd],[.9,.85*sd]],.32,.08),[0,-.05,0]);K.pair('trim',sd=>plate([[1.2,1.42*sd],[2.2,1.62*sd],[3.3,1.12*sd],[2.2,1.4*sd]],.03,0),[0,.2,0]);
-  K.add('hull',plate([[.4,0],[1.2,.6],[3.1,.25],[3.15,.05]],.2,.05),[0,.45,.1],[PI/2,0,0]);K.add('hot',sphere(.2,12,8),[2.05,.25,0]);K.add('metal',new THREE.TorusGeometry(1.15,.12,8,28),[-.9,.45,0],[PI/2,0,0]);
-  K.pair('metal',()=>cyl(.07,.06,1.4,8),[2.4,-.25,.45]);for(let i=0;i<6;i++)K.add('metal',box(.22,.12,.5),[-.5-(i%3)*.5,.4,i<3?1.1:-1.1]);
-  for(const sd of [1,-1]){engine(K,[-2.45,0,.8*sd],.38);K.fx.push({k:'lamp',p:[-1.2,.35,1.8*sd],c:0x7dffb0,blink:1,ph:sd})}engine(K,[-2.2,0,0],.26)};
-// Outlaw "Barge" (large base): a tall slab of a transport, wide shoulders and a stepped tower at the back
-DESIGN.barge=K=>{K.add('hull',plate([[2.6,.8],[2.2,1.5],[-1.6,2.2],[-2.5,1.8],[-2.5,-1.8],[-1.6,-2.2],[2.2,-1.5],[2.6,-.8]],.9,.14));K.add('hull2',box(1.7,.7,2.4),[-1.3,.8,0]);K.add('hull2',box(.9,.5,1.3),[-1.5,1.35,0]);K.add('glass',box(.1,.2,1),[-1.02,1.45,0]);
-  K.pair('hull2',sd=>plate([[1.6,1.4*sd],[-1.2,2.05*sd],[-1.2,2.75*sd],[.6,2.4*sd]],.3,.08),[0,-.1,0]);K.pair('trim',sd=>plate([[1.9,.5*sd],[-.3,.7*sd],[-.3,1*sd],[1.8,.9*sd]],.04,0),[0,.48,0]);K.pair('metal',()=>cyl(.09,.07,1.3,8),[2.6,0,.45]);for(let i=0;i<4;i++)K.add('metal',box(.2,.12,1),[.9-i*.35,.5,0]);
-  for(const sd of [1,-1]){engine(K,[-2.55,0,1*sd],.45);K.fx.push({k:'lamp',p:[.4,.1,2.4*sd],c:0x7dffb0,blink:1,ph:sd})}engine(K,[-2.55,.5,0],.3)};
-// Outlaw "Jackal": a snub nose, four short swept wings in an X and one fat engine
-DESIGN.jackal=K=>{K.add('hull',latheX([[0,1.7],[.2,1.5],[.4,.8],[.46,-.2],[.4,-1.4]],14,.85,1));K.add('glass',canopyG(.95,.46,.3),[.5,.3,0]);K.add('nozzle',cyl(.42,.46,.4,16),[-1.4,0,0]);engine(K,[-1.6,0,0],.38);
-  for(const up of [1,-1]){K.pair('hull2',sd=>plate([[.3,.3*sd],[-.5,1.6*sd],[-1.2,1.6*sd],[-1.1,.3*sd]],.09),[0,.05*up,0],[-.42*up,0,0]);K.pair('trim',sd=>plate([[-.35,1.35*sd],[-.5,1.62*sd],[-1.2,1.62*sd],[-1.18,1.35*sd]],.11,0),[0,.05*up,0],[-.42*up,0,0]);K.pair('metal',()=>cyl(.045,.04,1.2,8),[.1,.62*up,1.45])}
-  for(const sd of [1,-1])K.fx.push({k:'lamp',p:[-1.1,.65,1.5*sd],c:0x7dffb0,s:.5,blink:1,ph:sd})};
-// Compact "Mule" bomber: a blunt cab, a dorsal ball turret and three fat engine drums on stub wings
-DESIGN.mule=K=>{K.add('hull',plate([[1.7,.35],[1.2,.6],[-1.2,.7],[-1.7,.4],[-1.7,-.4],[-1.2,-.7],[1.2,-.6],[1.7,-.35]],.65,.12));K.add('glass',canopyG(1,.7,.4),[1,.3,0]);K.add('hull2',box(1.4,.2,2.6),[-.6,.05,0]);
-  K.pair('hull2',()=>latheX([[.3,.9],[.44,.6],[.44,-.7],[.36,-1]],14),[-.7,0,1.35]);K.pair('trim',()=>cyl(.46,.46,.25,14),[-.2,0,1.35]);K.add('metal',cyl(.34,.34,.2,16),[-.3,.42,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.32,14,8,0,PI*2,0,PI/2),[-.3,.52,0]);K.pair('metal',()=>cyl(.045,.045,.9,8),[.2,.62,.12]);
-  for(let i=0;i<3;i++)K.add('metal',box(.28,.16,.5),[.5-i*.5,-.4,0]);for(const sd of [1,-1]){engine(K,[-1.7,0,1.35*sd],.32);K.fx.push({k:'lamp',p:[-.7,.45,1.35*sd],c:sd>0?0x6fff9a:0xff5050,s:.5,blink:1,ph:sd})}engine(K,[-1.75,0,0],.3)};
-// Armada "Bulwark" bomber: three armoured pods side by side between thick bent end plates
-DESIGN.bulwark=K=>{K.add('hull',latheX([[0,1.2],[.4,1],[.5,.3],[.48,-.8],[.3,-1.2]],14),[0,0,0]);K.add('glass',canopyG(.7,.6,.25),[.65,.32,0]);K.pair('hull2',()=>latheX([[.1,1.35],[.34,1.1],[.4,.2],[.38,-1],[.2,-1.3]],14),[0,-.05,.95]);K.add('dark',box(.9,.16,2.6),[-.1,.1,0]);
-  K.pair('hull',sd=>plate([[1.3,0],[.8,.55],[-.9,.55],[-1.4,0]],.1,.03),[0,.1,1.65],[PI/2-.35,0,0]);K.pair('hull',sd=>plate([[1.3,0],[.8,-.55],[-.9,-.55],[-1.4,0]],.1,.03),[0,.1,1.65],[PI/2+.35,0,0]);K.pair('trim',()=>box(1.8,.08,.12),[-.1,.1,1.72]);K.pair('metal',()=>cyl(.05,.05,.7,8),[1.4,-.2,.95]);
-  for(const sd of [1,-1]){engine(K,[-1.3,-.05,.95*sd],.24);K.fx.push({k:'lamp',p:[.9,.1,1.7*sd],c:0xff3040,s:.5,blink:1,ph:sd})}engine(K,[-1.2,0,0],.28)};
-const MODELS={};for(const k in DESIGN)MODELS[k]=c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
+const modelOf=k=>c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
+const MODELS={};for(const k in DESIGN)MODELS[k]=modelOf(k);
 // ---- bases: glossy black plastic with a printed pilot token (name, skill, firing arc), a lit faction rim and a clear acrylic peg ----
 function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{};return canvasTex(512,512,(x,w,h)=>{
   const g=x.createRadialGradient(w/2,h/2,40,w/2,h/2,w*.75);g.addColorStop(0,'#1d2130');g.addColorStop(1,'#07080d');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -414,7 +383,7 @@ function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine
 // ---- sync the scene with G ----
 function sync3D(){if(!V3.on||!G)return;if(PH)PH.wake();
   const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
-    G.rocks.forEach((o,i)=>{const m=rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
+    G.rocks.forEach((o,i)=>{const m=o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
   for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}

@@ -1,6 +1,6 @@
-// One whole battle per expansion box by real taps, from a legal random 60-point squad of that box to the winner: node box-play.js [x4,x7,x8,x9,x10,x12] [402x724,2048x1085] [folder for pictures]
+// One whole battle per expansion box by real taps, from a legal random 60-point squad of that box to the winner: node box-play.js [x4,x7,x8,x9,x10,x12,x13] [402x724,2048x1085] [folder for pictures]
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const BOX=(process.argv[2]||'x4,x7,x8,x9,x10,x12').split(','),SIZES=(process.argv[3]||'402x724,2048x1085').split(',').map(s=>s.split('x').map(Number)),DIR=process.argv[4],LIVE=path.join(__dirname,'../../games/nebula-aces');
+const BOX=(process.argv[2]||'x4,x7,x8,x9,x10,x12,x13').split(','),SIZES=(process.argv[3]||'402x724,2048x1085').split(',').map(s=>s.split('x').map(Number)),DIR=process.argv[4],LIVE=path.join(__dirname,'../../games/nebula-aces');
 const MT={'.webp':'image/webp','.js':'text/javascript','.json':'application/json','.glb':'model/gltf-binary'};
 const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=u==='/'?path.join(__dirname,'nebula.html'):path.join(LIVE,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':u==='/'?'text/html; charset=utf-8':MT[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
 async function one(b,box,W,H){const touch=W<600,c=await b.newContext({viewport:{width:W,height:H},hasTouch:touch,isMobile:touch}),p=await c.newPage(),errs=[];let taps=0,last='',same=0,shot=0,win=null;p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>localStorage.setItem('na_tour','1'));

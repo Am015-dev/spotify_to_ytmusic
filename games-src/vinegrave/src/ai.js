@@ -17,7 +17,7 @@
       if (o.fd) v += o.tw ? 4.4 : 1.2; if (o.mv != null) v += 2 + o.mv * 0.5; if (o.act) v += o.act > 1 ? 4.6 : o.l ? 3.2 : 2.4; if (o.own) v += 2.8; if (o.go) v += 1 + 0.8 * o.go.length + (o.cp || 0) * 0.6; if (o.bk) v += 1.3; if (o.wild) v += 0.7; if (o.brave) v += 0.6; if (o.cr) v += 3; if (o.off) v += 2.2; if (o.sw) v += 1; if (o.beat) v += 2.4; if (o.up) v += 1.2; if (o.rf) v += 0.9 * o.rf; if (o.use) v += o.use === 'g' ? 1.7 : 1.1;
       if (o.xr) v += 0.15; if (o.gr) v += 0.9; if (o.gx) v -= 1; if (o.unset) v -= 1; if (o.net) v += 0.7; if (o.rider) v += 0.4; if (o.pick) v += 1.7; if (o.aid) v += 1.5; if (o.bor) v += 2.2; if (o.alone) v += 2; if (o.slot) v += 1.8; if (o.burn) v -= 0.6;
       if (o.tier) v += opVal(o.of[1], w); if (o.bird) v += 1; if (o.cs) v += 0.85 * (o.cs.compass || 0) * w.compass + 0.7 * (o.cs.tablet || 0) * w.tablet; if (o.swa) v += 0.2; if (o.sn) v -= 1.2; if (o.idf) v += 1; if (o.dbl) v += 0.2; if (o.blind) v += 0.2; if (o.rit) v += 1.6; if (o.so) v += 1.6; if (o.vol) v += 3; if (o.mart) v += 1.5;
-      if (o.fb) v += 0.3; if (o.sig) v += 0.4 * opVal(o.of, w); if (o.spec) v += 0.6; if (o.lamp) v += 0.5; if (o.load) { for (var k3 in o.g) v += 0.85 * w[k3] * o.g[k3]; } if (o.stick) v += 2.6; if (o.ups) v += 1.6; if (o.tale) v += 0.6; if (o.bare) v += opVal(o.bare[1], w); if (o.sift) v += 2; if (o.gxc) v += 1.6; if (o.ifb) v += Math.min(opVal(o.ifb[0], w), opVal(o.ifb[1], w)) + 0.2; if (o.plus) v += 1.1;
+      if (o.dark) v += w.tablet + 0.3; if (o.fb) v += 0.3; if (o.sig) v += 0.4 * opVal(o.of, w); if (o.spec) v += 0.6; if (o.lamp) v += 0.5; if (o.load) { for (var k3 in o.g) v += 0.85 * w[k3] * o.g[k3]; } if (o.stick) v += 2.6; if (o.ups) v += 1.6; if (o.tale) v += 0.6; if (o.bare) v += opVal(o.bare[1], w); if (o.sift) v += 2; if (o.gxc) v += 1.6; if (o.ifb) v += Math.min(opVal(o.ifb[0], w), opVal(o.ifb[1], w)) + 0.2; if (o.plus) v += 1.1;
       if (o.enc) v += 2; if (o.peekg) v += 0.4; if (o.strew) v += 0.8; if (o.twice) v += 1.4; if (o.crate) v += 2.9; if (o.gw) v -= 0.2; if (o.tire) v -= 0.9; if (o.slate) v += 0.6 * w.tablet * o.slate; if (o.flint) v += 0.8 * w.arrow * o.flint; if (o.take2) v += 2; if (o.gid) v += 4; if (o.feat) v += 1.3; if (o.shove) v += 0.1; if (o.gear) v += o.gear === 'g' ? 2 : 1.15; if (o.cog) v += 3; if (o.cham) v += 0.6; if (o.idp) v += 4.4; if (o.hid) v += 2.6; if (o.xa) v -= 2;
       if (o.two) v += w.compass + w.tablet; if (o.or) v += Math.max.apply(null, o.or.map(function (x) { return opVal(x, w); })) + 0.15;
     }); return v;
@@ -27,14 +27,14 @@
   // the far shore: its climb pays late, so everybody there looks for idols and guardians a little more
   var FAR = { guardVP: 1.5, foundVP: 1.2 }, WS = {}, wOf = function (style, side) { var k = style + (side || 1), w; if (!WS[k]) { w = WS[k] = weights(style); if (side === 2 && style !== 'explore') { for (var x in FAR) w[x] += FAR[x]; w.cardVP *= 0.3; } } return WS[k]; };
   function value(G, s, w) {
-    if (typeof w === 'string' || !w) w = wOf(G.p[s].style, G.side); var p = G.p[s], sc = VG.score(G, s), v = sc.total + w.guardVP * p.guards.length + w.foundVP * p.idols.length + w.cardVP * (p.deck.length + p.play.length + p.hand.length - 6) * 0.5; if (G.phase === 'over') return sc.total;
+    if (typeof w === 'string' || !w) w = wOf(G.p[s].style, G.side); var p = G.p[s], sc = VG.score(G, s), v = sc.total + w.guardVP * p.guards.length + w.foundVP * p.idols.length + w.cardVP * (p.deck.length + p.play.length + p.hand.length - 6) * 0.5; var sto = VG.ST.on(G); if (G.phase === 'over') return sc.total + (sto ? (G.winner === 0 ? 40 : -60) : 0); if (sto) v += VG.ST.worth(G, s);
     var left = G.rounds - G.round, on = !p.passed, f = left >= 1 ? 1 - (left === 1 ? 0.12 : 0) - (on ? 0 : 0.05) : on ? w.end : 0, k, rem = left + (on ? 0.5 : 0);
     for (k in p.res) { var n = p.res[k], m = Math.min(n, 4), x = n - m; v += w[k] * f * (m + x * 0.45); }
     // markers: the way up is an investment that pays when rounds are left to finish it
     var t = Math.min(1, rem / 2.5), B = V.bd(G), TOP = B.TOP, SUNK = sunk(G), gl = B.GLASS_VP[p.glass];
     if (p.glass < TOP) v += Math.max(0, w.climb * SUNK[p.glass] - gl) * t * (p.glass + rem * 2.6 >= TOP - 2 ? 1 : 0.6);
     v += Math.max(0, w.book * SUNK[p.note] - V.bd(G).NOTE_VP[p.note]) * t; if (p.glass >= TOP && rem > 0) v += 1.2 * t;
-    if (G.tiles && p.glass < TOP) { var ahead = 0; VG.steps(G, s, 'g').forEach(function (z) { if (z.tile != null) ahead = w.tile; }); v += ahead * f; }
+    if (G.tiles && p.glass < TOP) { var ahead = 0; if (V.bd(G).x7) { var LN = p.z && p.z.lan; if (LN) v += Math.max(0, w.climb * SUNK[LN.r] - B.GLASS_VP[LN.r]) * t * (LN.r + rem * 2.6 >= 7 ? 1 : 0.6); v += 0.25 * (p.z && p.z.dk || 0) + (p.z && p.z.dt % 2 ? 0.5 : 0); } VG.steps(G, s, 'g').forEach(function (z) { if (z.tile != null) ahead = w.tile; }); v += ahead * f; }
     // cards: later draws of each card, and the hand now
     var size = p.deck.length + p.play.length + p.hand.length, draws = left * 5 / Math.max(5, size), cv = 0; [p.deck, p.play].forEach(function (L) { L.forEach(function (id) { cv += w.CV[id]; }); });
     p.hand.forEach(function (id) { cv += w.CV[id]; if (on) v += (id === 'dread' ? (p.ex ? 0.55 : 0.05) : w.hand * Math.max(w.CV[id], p.ex ? 0.95 : 0.3)); }); v += cv * draws * w.card;
@@ -59,7 +59,7 @@
   }
   // the thinker does not see hidden things: every stack, its own deck and the other hands are mixed anew before it looks ahead
   function blind(G, s) { var H = VG.sim(G); H.rng = (G.rng ^ 0x5bd1e995) >>> 0; ['s1', 's2', 'guards', 'items', 'arts', 'rescue'].concat(G.x ? ['spare'] : []).forEach(function (k) { VG.shuf(H, H[k]); }); if (!G.q || G.q.seat !== s || !OPENQ[G.q.h] || (G.q.h === 'look' && !G.q.d.ord && !G.q.d.keep)) VG.shuf(H, H.p[s].deck);
-    if (H.z && !(G.q && /^(enc|hid|idp)$/.test(G.q.h))) { var z = {}, mix = function (o) { var r = {}; for (var k in o) r[k] = VG.shuf(H, o[k].slice()); return r; }; if (H.z.enc) z.enc = mix(H.z.enc); if (H.z.idp) z.idp = mix(H.z.idp); if (H.z.hid) z.hid = VG.shuf(H, H.z.hid.slice()); VG.setz(H, z); } return H; }
+    if (H.z && !(G.q && /^(enc|hid|idp)$/.test(G.q.h))) { var z = {}, mix = function (o) { var r = {}; for (var k in o) r[k] = VG.shuf(H, o[k].slice()); return r; }; if (H.z.enc) z.enc = mix(H.z.enc); if (H.z.idp) z.idp = mix(H.z.idp); if (H.z.hid) z.hid = VG.shuf(H, H.z.hid.slice()); VG.setz(H, z); if (H.z.st) VG.ST.blind(H); } return H; }
   var OPENQ = { sift: 1, aid: 1, order: 1, look: 1 };   // here the own deck is being looked at: no mixing
   function settle(G, s, w) { var n = 0; while (G.q && G.q.seat === s && G.phase === 'play' && n++ < 9) { VG.apply(G, pickAnswer(G, s, w)); } }
   function pickAnswer(G, s, w) {
@@ -105,7 +105,7 @@
     }
     return out;
   }
-  function tag(G, s, m) { var p = G.p[s]; return { t: m.t, k: m.k, site: m.s, guard: m.t === 'beat' ? (m.s === 't' ? G.tg.id : G.sites[m.s].guard) : null, card: m.t === 'play' ? p.hand[m.i] : m.t === 'buy' ? (typeof m.r === 'string' ? (m.r[0] === 'x' ? VG.gone5(G) : p.shelf)[+m.r.slice(1)] : G.row[m.r]) : null, row: m.t === 'res' ? VG.nextRow(G, m.k, m.k === 'g' ? p.glass : p.note) : null, b: m.b, alt: m.alt, wait: m.t === 'camp' ? G.helpers[m.k][0] : null, n: m.n, vp: m.t === 'temple' ? V.bd(G).TEMPLE[m.k].vp : 0, help: m.t === 'asst' ? p.helpers[m.k].id : null, boon: m.t === 'boon' ? p.guards[m.k].id : null, idol: m.t === 'idol' ? m.sh : null }; }
+  function tag(G, s, m) { var p = G.p[s]; return { t: m.t, k: m.k, site: m.s, guard: m.t === 'beat' ? (m.s === 't' ? G.tg.id : VG.ST.guardAt(G, m.s).id) : null, card: m.t === 'play' ? p.hand[m.i] : m.t === 'buy' ? (typeof m.r === 'string' ? (m.r[0] === 'y' ? [G.z.st.side] : m.r[0] === 'x' ? VG.gone5(G) : p.shelf)[+m.r.slice(1)] : G.row[m.r]) : null, row: m.t === 'res' ? VG.nextRow(G, m.k, VG.posOf(G, s, m.k).r) : m.t === 'gate' ? VG.ST.gateAt(G, s) : null, b: m.b, alt: m.alt, wait: m.t === 'camp' ? G.helpers[m.k][0] : null, n: m.n, vp: m.t === 'temple' ? (typeof m.k === 'string' ? G.z.tt[m.k] : V.bd(G).TEMPLE[m.k].vp) : 0, help: m.t === 'asst' ? p.helpers[m.k].id : null, boon: m.t === 'boon' ? p.guards[m.k].id : null, idol: m.t === 'idol' ? m.sh : null }; }
   var VAI = { choose: choose, value: value, plan: plan, think: think, opVal: function (o) { return opVal(o, wOf('mixed')); }, weights: weights, W0: W0, STYLE: STYLE, FAR: FAR, blind: blind, sunk: sunk };
   if (typeof module !== 'undefined' && module.exports) module.exports = VAI; else root.VAI = VAI;
 })(typeof window !== 'undefined' ? window : this);

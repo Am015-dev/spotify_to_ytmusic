@@ -1,7 +1,7 @@
 # Vinegrave: what each add-on changes (own words; read before coding)
 
 Made 22 Dec 2026 from public rule books (BOOK), publisher and database pages (LIST), board pictures in the books (PHOTO) and player pages (FORUM).
-Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Built so far: x4 (switches on the title under "More for the table"). Correction, 22 Dec: the functions of the x3, x4, x5 and x7 pieces ARE public, on scans of the pieces made for a virtual table; each function is transcribed from them.
+Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Built so far: the base box, x3, x4, x5 (its story for one player) and x7, each with switches on the title under "More for the table", all off by default. Correction, 22 Dec: the functions of the x3, x4, x5 and x7 pieces ARE public, on scans of the pieces made for a virtual table; each function is transcribed from them.
 
 Build order (smallest first where the facts are complete): x3, x4 (leaders, then tracks), x5 (standard game, then story), x7. x1, x2 and x6 wait for card facts.
 

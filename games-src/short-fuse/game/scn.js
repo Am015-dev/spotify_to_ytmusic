@@ -20,8 +20,8 @@
   }
   // the shared menu test's "board" surface (shell/gx-scenario.js): the play screen right after a game starts, tutorial tips on
   GXS.boardOpen = function () { if (!booted()) return; return table(51).then(function () { try { GXH.setEnabled(true); } catch (e) { } try { render(); } catch (e) { } return idle(600); }); };
-  var cuts = function () { return G.st.reduce(function (a, s) { return a + s.w.filter(function (x) { return x.cut; }).length; }, 0); };
-  var total = function () { return G.st.reduce(function (a, s) { return a + s.w.length; }, 0); };
+  var cuts = function () { return G.st.reduce(function (a, s) { return a + s.w.filter(function (x) { return x.cut && !isRed(x.id); }).length; }, 0); };
+  var total = function () { return G.st.reduce(function (a, s) { return a + s.w.filter(function (x) { return !isRed(x.id); }).length; }, 0); };
 
   GXS.add({
     id: 'sf-board', name: 'Start of game board', ask: 'Are the wires and fuse clear?', seed: 11, when: booted,

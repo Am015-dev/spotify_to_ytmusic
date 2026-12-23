@@ -9,7 +9,7 @@ const URL = 'file://' + (process.argv[2] || __dirname) + '/wildmark.html', OUT =
     const tap = s => p.locator(s).first().tap();
     try {
       await p.goto(URL); await p.evaluate(() => { UI.prefs.hints = true; UI.prefs.played = 1; });
-      await tap('#quickB'); await tap('#goB'); await p.waitForTimeout(400);
+      await tap('#quickB'); await tap('[data-act="xbase"]'); await tap('#goB'); await p.waitForTimeout(400);
       const g = p.locator('#goalGo'); if (await g.count() && await g.isVisible()) await g.tap();
       let cover = 0, autos = 0;
       for (let t = 0; t < 20; t++) {

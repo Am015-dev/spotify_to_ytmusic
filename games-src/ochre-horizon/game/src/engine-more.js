@@ -84,7 +84,7 @@
       },
       // a new tile: rivals' tiles next to it
       placed: function (p, s, front) {
-        var g = G(), T = g.tiles[s]; if (!T || T.o < 0 || !g.x.x1) return;
+        var g = G(), T = g.tiles[s]; if (!T || T.o < 0) return; if (g.tree && E.sp(s).adj.indexOf(g.tree) >= 0) front.push({ p: p, op: { op: 'gain', r: 'plant', n: 2 }, src: 'tree' }); if (!g.x.x1) return;   // the last stop of the journey: the apple tree gives its neighbours 2 plants
         E.sp(s).adj.forEach(function (a) { var q = g.tiles[a] ? g.tiles[a].o : -1; if (q < 0 || q === p) return; [p, q].forEach(function (z) { if (E.has(z, 'neighbour')) front.push({ p: z, op: { op: 'anyres', n: 1 }, src: 'site' }); }); });
       },
       // somebody loses something through somebody else

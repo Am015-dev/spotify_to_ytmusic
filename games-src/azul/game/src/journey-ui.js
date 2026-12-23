@@ -40,27 +40,36 @@ function titleHtml(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}c
   return `<div class="mbox start jy-title"><h2>Sunglaze</h2><p class="lede">Take tiles, fill your wall. Most points wins.</p>
    ${sv?`<button type="button" class="jy-b go bigb" data-ui="continue">Continue ${sv.jy?'stop '+(sv.jy.i+1):'your game'}</button>`:''}
    <button type="button" class="jy-b${sv?'':' go bigb'} lg" data-ui="journey"><b>Journey</b><span>${nx<0?'The sun is set. Play any stop again':nx===0?'Build the great sun, in 24 games':`Stop ${nx+1} of ${N}: ${J.stops[nx].name}`}</span></button>
-   <div class="jy-two"><button type="button" class="jy-b lg" data-ui="start"><b>Quick game</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
+   <div class="jy-two"><button type="button" class="jy-b lg" data-ui="start"><b>Quick game</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}, ${(n=>n?n+' extra'+(n>1?'s':''):'base box')(exNames(o.ex).length)}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
    <button type="button" class="jy-b" data-a="tutorial">Learn by playing</button></div>`}
-let kilnsOpen=false;// the More options panel stays open after a kilns tap
+const EXNAME={odd:'Odd kilns',gold:'Gold kilns',mix:'Mixed kiln',big:'Big kiln'},GLASSNAME={x2:'Glass doubling',bonus:'Glass bonus'};
+// the extras of a player's ex: prism, one special kiln, a glass board (the unmarked wall is part of the base box)
+const exNames=ex=>[ex.prism&&'Prism tiles',ex.kilns&&EXNAME[ex.kilns],GLASSNAME[ex.glass]].filter(Boolean);
+function exBlock(ex){const names=exNames(ex),n=names.length;
+  const sw=(k,t,d,on)=>`<button type="button" class="jy-sw${on?' on':''}" aria-pressed="${on?'true':'false'}" data-jy="sw:${k}"><b>${t}</b><span>${d}</span></button>`;
+  return `<section class="jy-ex" aria-label="Extras"><p class="jy-exh">${n?`With ${n} extra${n>1?'s':''}: ${names.join(', ')}`:'Base box only'}</p>
+    <div class="jy-exq">${jbtn('base','Base box only',n?'':'on')}${jbtn('allx','All extras',ex.prism&&ex.kilns==='odd'?'on':'')}</div>
+    <div class="jy-sws">${sw('prism','Prism tiles','A prism tile stands for any colour.',!!ex.prism)}${sw('odd','Odd kilns','Two kilns: one keeps, one shares.',ex.kilns==='odd')}${sw('gold','Gold kilns','Kilns that pull and add tiles.',ex.kilns==='gold')}${sw('mix','Mixed kiln','One tile of each colour.',ex.kilns==='mix')}${sw('big','Big kiln','Six tiles, and it opens last.',ex.kilns==='big')}</div>
+    <p class="jy-exn">One special kiln set at a time.</p></section>`}
 function quickHtml(){const o=UI.setup,RO=sgRoster(),cur=o.rival||'tamsin',s=J.styles[cast(cur).style],R=st.rec,seg=(n,v,c)=>`<div class="qrow"${c||''}><span>${n}</span><div class="seg">${v.map(([a,t,on])=>`<button type="button" class="${on?'on':''}" ${a}>${t}</button>`).join('')}</div></div>`;
   return `<div class="mbox start jy-quick"><div class="jy-hd"><h2>Quick game</h2><button type="button" class="jy-back" data-jy="title">Back</button></div>
    <div class="sg-rivals" role="radiogroup" aria-label="Rival">${RO.map(r=>`<button type="button" class="sg-rv${r.id===cur?' on':''}" data-rival="${r.id}" role="radio" aria-checked="${r.id===cur}" aria-label="${r.nm}"><img src="media/${r.pic}" alt=""></button>`).join('')}</div>
    <div class="jy-st">${face(cur,'l')}<div><b>${fn(cur)}: ${s.name.toLowerCase()}</b><p>${s.does}</p><p class="b">To win: ${s.beat.charAt(0).toLowerCase()+s.beat.slice(1)}</p><small>${rec(cur)}</small></div></div>
    ${seg('Players',[2,3,4].map(n=>[`data-np="${n}"`,n,o.np===n]))}${seg('Strength',['easy','normal','hard'].map(l=>[`data-alv="${l}"`,l==='normal'?'medium':l,(o.lv[1]||'easy')===l]))}
-       ${seg('Wall',[['data-jy="gray:0"','Painted',!o.ex.gray],['data-jy="gray:1"','Unmarked',o.ex.gray]],o.ex.glass?' style="opacity:.4"':'')}${seg('Prism tiles',[['data-jy="prism:0"','Without',!o.ex.prism],['data-jy="prism:1"','With',o.ex.prism]])}
+       ${seg('Wall',(w=>[['painted','Painted'],['unmarked','Unmarked'],['x2','Glass ×2'],['bonus','Glass bonus']].map(([k,t])=>[`data-jy="wall:${k}"`,t,w===k]))(o.ex.glass||(o.ex.gray?'unmarked':'painted')),' data-wall')}
+   ${exBlock(o.ex)}
    <div class="jy-go2"><button type="button" class="jy-b go" data-ui="start">Play</button>${jbtn('sur','Surprise me')}</div>
    ${R.best?`<p class="jy-rec">Your records: best score ${R.best}, biggest win ${R.margin}, best tile +${R.big}${R.clean!=null?`, cleanest win ${R.clean} broken`:''}.</p>`:''}
-     <details class="more"${kilnsOpen?' open':''}><summary>${(on=>on.length?'More options: '+on.join(', '):'More options')([o.ex.kilns&&KILNBOX[o.ex.kilns],o.ex.glass&&GLASSBOX[o.ex.glass]].filter(Boolean))}</summary>${seg('Kilns',[['data-jy="kilns:"','Normal',!o.ex.kilns],...Object.keys(KILNBOX).map(k=>[`data-jy="kilns:${k}"`,KILNBOX[k],o.ex.kilns===k])])}${seg('Glass boards',[['data-jy="glass:"','Without',!o.ex.glass],...Object.keys(GLASSBOX).map(k=>[`data-jy="glass:${k}"`,GLASSBOX[k],o.ex.glass===k])])}${looks()}
+      <details class="more"><summary>More options</summary>${looks()}
    <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seat" style="--pc:${PCOL[i]}"><i></i><b>${PNAMES[i]}</b><button class="btn sm" data-seat="${i}">${o.seats[i]==='human'?IC('person')+' you / a friend':IC('cpu')+' computer'}</button></div>`).join('')}</div>
    <div class="exs"><label class="chk"><input type="checkbox" data-coach="1" ${UI.coach?'checked':''}> <b>Guided game</b> <small>the panel explains each step</small></label></div>${onlineBlock()}</details></div>`}
 function looks(){const o=UI.setup,row=(n,v,a,cur,p)=>`<div class="qrow sg-look"><span>${n}</span><div class="sg-thumbs">${v.map(([k,t])=>`<button class="sg-th${a==='back'?' sq':''}${k===cur?' on':''}" data-${a}="${k}" aria-pressed="${k===cur}" aria-label="${t}" title="${t}"><img src="media/${p}-${k}.webp" alt=""></button>`).join('')}</div></div>`;
   return row('Table',[['default','Workshop'],['prism-light','Prism light'],['unmarked-slate','Slate'],['sun-palace','Sun palace']],'tbl',o.table||'default','table')+row('Tile back',[['default','Clay'],['guild-seal','Guild seal'],['lamplight','Lamplight']],'back',o.back||'default','back')}
 // ---- surprise me: a fair mix of the stop rules, shown before it is played
-function mixUp(){UI.sur=C.surprise(rnd);UI.modal='orders';UI.ord=null;render()}
+function mixUp(){UI.sur=C.surprise(rnd,UI.setup.ex);UI.modal='orders';UI.ord=null;render()}
 function surHtml(){const s=UI.sur;return `<div class="mbox jy-ord"><div class="jy-hd"><h2>A surprise mix</h2><button type="button" class="jy-back" data-jy="quick">Back</button></div><div class="jy-rv">${s.rivals.map(id=>`<div>${face(id)}<span><b>${fn(id)}</b><span>${J.styles[cast(id).style].does}</span></span></div>`).join('')}</div>
    <div class="jy-neu"><b>For everyone</b>${s.text.map(t=>`<p>${t}</p>`).join('')}</div><div class="jy-go2">${jbtn('surgo','Play this','go')}${jbtn('sur','Another mix')}</div></div>`}
-function surGo(){const s=UI.sur,L=UI.setup.lv[1]||'easy',ai=v=>[null].concat(s.rivals.map(v));start({np:s.np,seats:['human'].concat(s.rivals.map(()=>'ai')),names:['You'].concat(s.rivals.map(fn)),lv:['normal'].concat(s.rivals.map(()=>L)),ex:s.ex,rule:s.rule,style:ai(id=>cast(id).style)},{sur:1,riv:s.rivals,rtext:s.text})}
+function surGo(){const s=UI.sur,L=UI.setup.lv[1]||'easy',ai=v=>[null].concat(s.rivals.map(v));start({np:s.np,seats:['human'].concat(s.rivals.map(()=>'ai')),names:['You'].concat(s.rivals.map(fn)),lv:['normal'].concat(s.rivals.map(()=>L)),ex:Object.assign({},s.ex),rule:s.rule,style:ai(id=>cast(id).style)},{sur:1,riv:s.rivals,rtext:s.text})}
 // ---- the map and the windows over it
 const el=()=>{let e=$('#jy');if(!e){e=document.createElement('div');e.id='jy';e.hidden=true;document.body.appendChild(e);e.addEventListener('keydown',v=>{if((v.key==='Enter'||v.key===' ')&&v.target.closest('.jstop')){v.preventDefault();act(v.target.closest('[data-jy]').dataset.jy)}if(v.key==='Escape')act('shut')})}return e};
 let pop=-1;
@@ -111,8 +120,13 @@ function dress(){const v=st.look.tile?st.look.tile.split('-')[1]:'',H=document.d
 // ---- every tap on the new screens
 function act(a){const [k,v]=a.split(':'),i=+v;if(k!=='tool')sfx('click');
   if(k==='title'){shut(true);return openStart()}if(k==='map')return map();if(k==='quick'){UI.modal='quick';return render()}
-  if(k==='gray'||k==='prism'){UI.setup.ex[k]=!!i;return render()}
-  if(k==='kilns'||k==='glass'){kilnsOpen=true;const f=k==='kilns'?'kilns':'glass';if(v)UI.setup.ex[f]=v;else delete UI.setup.ex[f];localStorage.setItem('sgz_boxes',JSON.stringify({kilns:UI.setup.ex.kilns||'',glass:UI.setup.ex.glass||''}));return render()}if(k==='sur')return mixUp();if(k==='surgo')return surGo();
+  if(k==='wall'||k==='sw'||k==='base'||k==='allx'){const e=UI.setup.ex;   // the extras: every change is saved
+    if(k==='base'){e.prism=false;delete e.kilns;delete e.glass;e.gray=false}
+    else if(k==='allx'){e.prism=true;e.kilns='odd'}
+    else if(k==='wall'){delete e.glass;e.gray=v==='unmarked';if(v==='x2'||v==='bonus'){e.glass=v;e.gray=true}}
+    else if(v==='prism')e.prism=!e.prism;
+    else if(e.kilns===v)delete e.kilns;else e.kilns=v;   // one special kiln at a time: tapping the on one turns it off
+    saveExtras();const q=()=>$('.jy-quick'),y=q()?q().scrollTop:0;render();if(q())q().scrollTop=y;return}if(k==='sur')return mixUp();if(k==='surgo')return surGo();
   if(k==='ord'){const o=UI.ord,L=[pay(o.mine[i])].concat(o.riv.map(pay));return o.stop!=null?go2(o.stop,L):begin(L)}
   if(k==='shut'){if($('#jy .jy-over')){shut();return $('#jy .jy-map')?map():null}return act('title')}
   if(k==='card')return card(i);if(k==='tale')return SGTALE.again(i,st.done[i],st.end);if(k==='play')return play(i);if(k==='market')return market();

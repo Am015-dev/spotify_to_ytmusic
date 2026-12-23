@@ -57,7 +57,7 @@ function tutSelect(id){if(UI.hand===id)return true;if(!UI.bf||UI.bf.kind!=='plac
 const mvOf=a=>a.what==='move'?a:null;
 const isMove=(a,kind)=>a.what==='move'&&a.kind===kind;
 const myInf=()=>G.pl[0].inf, rivInf=()=>G.pl[1].inf;
-const locOf=m=>m&&m.loc!=null?LOCN[m.loc]:'';
+const locOf=m=>m&&m.loc!=null?LOCN[LK(m.loc)]:'';
 // one sentence (12 words or fewer) and one glowing thing per step, in the order the table game is learned:
 // goal -> your one action each season (bid, Herald, hidden cards, Supporters) -> the Clash and scoring -> Autumn -> round end -> a real game
 const tutAutCard=want=>{try{const M=UI.bf;if(!M||!M.aut)return null;const ids=[...M.use].filter(id=>autMoves(id).some(m=>m.a===want)).sort((a,b)=>(cinfo(a).lore-cinfo(b).lore)*(want==='journey'?-1:1));return ids.length?ids[0]:null}catch(e){return null}};
