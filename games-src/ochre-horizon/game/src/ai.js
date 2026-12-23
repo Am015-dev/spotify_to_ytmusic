@@ -27,8 +27,11 @@
     return Math.min(gl, Math.max(.3, steps - stock / 8 * .8) / (n / 8 + .35 * G.pl.length));
   }
   function opsVal(l, c, U, p) { return (l || []).reduce(function (v, o) { return v + opVal(o, c, U, p) * (o.op === 'lose' || o.op === 'useres' ? -1 : 1); }, 0); }
+  // steps of the extra cards (x1): a rough worth in credits
+  var RARE = { nothing: 0, tuck: 3, tuckmore: 3, wattlook: 4, buywatt: 1, sue: 3, gardencity: 12, camp: 2, campstep: 2.4, showhand: 5, backevents: 6, cathedral: 6, merge: 14, echo: 14, twoacts: 3, twostd: 6, heal: 5, closedown: -6, rivalprod: 6, keepwatt: 0 };
   function opVal(o, c, U, p) {   // rough worth of one step, in credits; lose and useres give the worth of what is paid
     var n = o.n || 1, res = function (k) { return c.vp && c.vp.per === 'res' ? U.vp * (c.vp.n || 1) / (c.vp.every || 1) : k; };
+    if (RARE[o.op] !== undefined) return RARE[o.op];
     switch (o.op) {
       case 'gain': case 'lose': return n * U.st[o.r]; case 'steal': return n * U.st[o.r] * 1.4; case 'prod': return n * U.pr[o.r] * U.gl;
       case 'temp': case 'oxy': case 'ocean': case 'tr': return n * U.tr; case 'trper': return n * U.tr * OH.perCount(p, o.per);
@@ -45,7 +48,7 @@
   function effVal(x, G, p, U) {   // a lasting effect: its worth in one generation
     var e = x.e, c = OH.card(x.src), N = G.pl.length, w = e.do ? opsVal(e.do, c, U, p) : 0;
     switch (e.e) {
-      case 'disc': return e.n * (e.tag ? OFTEN[e.tag] : 1.9); case 'onTag': return w * [].concat(e.tag).reduce(function (n, t) { return n + OFTEN[t]; }, 0) * (e.event ? .4 : 1) * (e.any ? 1 + (N - 1) * .7 : 1);
+      case 'disc': return e.n * (e.tag === 'req' ? 1 : e.tag ? OFTEN[e.tag] : 1.9); case 'onAdd': return w * .8; case 'onWarm': return w * .6; case 'plantPay': return 1.2; case 'keepWatt': return .5; case 'vermin': return 1; case 'markPay': return 1.5; case 'neighbour': return 1.8; case 'payVictim': return .6; case 'protectPlants': return N > 1 ? .7 : 0; case 'onTag': return w * [].concat(e.tag).reduce(function (n, t) { return n + OFTEN[t]; }, 0) * (e.event ? .4 : 1) * (e.any ? 1 + (N - 1) * .7 : 1);
       case 'onTile': return w * (e.t === 'ocean' ? .7 : .4) * (e.any ? N === 1 ? 1 : 1.7 : 1); case 'steelVal': return .8 + G.pl[p].prod.steel; case 'tiVal': return .8 + G.pl[p].prod.ti; case 'reqSlack': return e.n * 1.2;
       case 'onPay': case 'onStd': return w * .5; case 'onBonus': return w * .25; case 'heatAsMc': return .8 + G.pl[p].prod.heat * .2; case 'protect': return N > 1 ? 1 : 0; case 'pays': return e.n * .5; case 'onStep': return w * 1.2; case 'tradeDisc': return e.n; case 'onLead': return w * .5; case 'onGive': return w * .8; case 'onAct': return w; case 'onTR': return w * 1.8; case 'onTrade': return w; case 'freeGoals': return 2.5; case 'onPlain': return 1.4; case 'onTwo': return 1.4; case 'paysStd': return 0; case 'influence': return 2.5; case 'seaBonus': return 1.2; case 'calm': return 2; case 'tradeStep': return e.n * 1.3; case 'newKind': return 1.5; case 'cardPrice': return (3 - e.n) * 1.6; case 'onSettle': return w * .4; case 'heatFrom': return .8; case 'prodGain': return 2; case 'sisterSlack': return 1; case 'onVP': return w * .9;
     }
@@ -71,6 +74,7 @@
     for (r in P.res) if (P.res[r]) { var h = OH.card(r); (h.action || []).forEach(function (a) { var use = a.cost.filter(function (o) { return o.op === 'useres'; })[0]; if (use) v += Math.min(P.res[r] / use.n, U.gl + 1) * opsVal(a.do, h, U, p) * .7; }); if (h.id === 'p059') v += Math.min(2, P.res[r]) * 2; }   // what lies there waits for its step
     if (G.co) { var D = G.co.par[G.co.dom], dl = 0; for (var pk in G.co.par) dl += G.co.par[pk].n[p] || 0; v += OH.influence(p) * 1.8 * Math.min(1.5, U.gl) + OH.leads(p) * (.25 + .5 / (1 + U.gl)) * U.vp + (G.co.chair === p ? U.vp * .6 : 0) + (D.lead === p ? U.tr * .6 : 0) + dl * .5; }
     if (G.out) v += OH.outposts(p) * 1.3 * U.gl + ((P.ships || 1) - 1) * 3.5 * U.gl;
+    if (P.tuck) for (r in P.tuck) v += 2.4 + Math.min(P.tuck[r], OH.CARDS[r].cost) * .8;   // cards waiting under a machine
     if (P.next) v += P.next.disc ? Math.min(P.next.disc, Math.max.apply(null, [0].concat(P.hand.map(function (id) { return OH.CARDS[id].cost; })))) * .8 : 2;
     if (W.tags) for (r in W.tags) v += Math.min(8, OH.tagCount(p, r)) * W.tags[r] * Math.min(1, U.gl / 3);
     var room = Math.min(1, U.gl / 4), n = 0;
@@ -120,9 +124,10 @@
     var h = G.pending.h, d = G.pending.d, U, b, bs;
     if (h === 'place') return bestPlace(G, p, mv); if (h === 'target') return bestTarget(G, p, mv);
     var top = function (f) { b = mv[0]; bs = -1e9; mv.forEach(function (m) { var v = f(m); if (v > bs) { bs = v; b = m; } }); return b; };
-    if (h === 'copy') { U = units(G, p); return top(function (m) { return opsVal(OH.prodOps(p, m.id), OH.card(m.id), U, p); }); }
+    if (h === 'copy') { U = units(G, p); return top(function (m) { return m.id === null ? 0 : opsVal(OH.prodOps(p, m.id), OH.card(m.id), U, p); }); }
     if (h === 'rescard') return top(function (m) { if (m.p < 0) return -1e5; var c = OH.card(m.id); return (m.p === p ? -1e6 : OH.score(m.p).total * .2) + (c.vp && c.vp.per === 'res' ? 10 / (c.vp.every || 1) : 1); });
-    if (h === 'amount') { var need = 0; if (d.what === 'card') return { t: 'amount', n: OH.card(d.src).vp && !real ? 1 : d.max }; if (d.what === 'res') OH.actionSources(p).forEach(function (id) { if (!G.pl[p].used[id]) OH.card(id).action.forEach(function (a) { a.cost.forEach(function (o) { if (o.op === 'lose' && o.r === d.r && G.pl[p][d.r] >= o.n) need += o.n; }); }); }); return { t: 'amount', n: Math.max(1, d.max - need) }; }
+    if (h === 'amount' && d.what === 'keepwatt') return { t: 'amount', n: left(G) && G.temp < OH.TEMP_MAX ? 0 : d.max };
+    if (h === 'amount') { var need = 0; if (d.what === 'card') return { t: 'amount', n: OH.card(d.src).vp && !real ? 1 : d.max }; if (d.what === 'buywatt') return { t: 'amount', n: Math.min(d.max, 4) }; if (d.what === 'res') OH.actionSources(p).forEach(function (id) { if (!G.pl[p].used[id]) OH.card(id).action.forEach(function (a) { a.cost.forEach(function (o) { if (o.op === 'lose' && o.r === d.r && G.pl[p][d.r] >= o.n) need += o.n; }); }); }); return { t: 'amount', n: Math.max(1, d.max - need) }; }
     if (h === 'hand') { if (d.must) return top(function (m) { return real ? -cardWorth(p, m.id) : -OH.CARDS[m.id].cost; }); if (!real) return { t: 'hand', id: null }; var w = 0, id = null; G.pl[p].hand.forEach(function (x) { var v = cardWorth(p, x); if (v < w) { w = v; id = x; } }); return { t: 'hand', id: id }; }
     if (h === 'sellhand') { var bad = real ? G.pl[p].hand.filter(function (x) { return cardWorth(p, x) < d.each - 1; }) : []; return { t: 'sellhand', ids: bad.length ? bad : [G.pl[p].hand.slice().sort(function (a, z) { return OH.CARDS[a].cost - OH.CARDS[z].cost; })[0]] }; }
     if (h === 'keep') { if (!real) return d.pay ? { t: 'keep', ids: [] } : mv[0]; var W = {}; d.cards.forEach(function (x) { W[x] = cardWorth(p, x) - d.pay; }); return top(function (m) { return m.ids.reduce(function (n, x) { return n + W[x]; }, 0); }); }
@@ -149,7 +154,7 @@
     return w;
   }
   // what a head start is worth to me: play it on a copy
-  function openerWorth(p, id) { return onCopy(function (G) { var P = G.pl[p], b; P.mc += 40; P.offer = null; G.pl.forEach(function (Q) { Q.openers = []; }); P.openers = [id]; G.phase = 'openers'; G.turn = p; G.pending = null; G.q = []; b = value(G, p); if (!OH.performMove({ t: 'opener', id: id })) return -99; settle(p, 1); return value(G, p) - b; }); }
+  function openerWorth(p, id) { return onCopy(function (G) { var P = G.pl[p], b; P.mc += 40; P.offer = null; G.pl.forEach(function (Q) { Q.openers = []; }); P.openers = [id]; delete G.extra; G.phase = 'openers'; G.turn = p; G.pending = null; G.q = []; b = value(G, p); if (!OH.performMove({ t: 'opener', id: id })) return -99; settle(p, 1); return value(G, p) - b; }); }
   function chooseOpeners(p, ids) { return ids.map(function (id) { return { id: id, w: openerWorth(p, id) }; }).sort(function (a, b) { return b.w - a.w; }).slice(0, 2).map(function (x) { return x.id; }); }
   function chooseBuys(p, ids, budget, level, price) {
     price = price || OH.buyPrice(p);
@@ -169,6 +174,7 @@
   }
   function decide2(G, p, level) {
     var mv = OH.validMoves(), P = G.pl[p]; if (!mv.length) return null;
+    if (OH.isBot(p) && !G.pending) return G.phase === 'draft' ? { t: 'draft', id: OH.bot.pick(G.draft.hands[p]) } : mv[mv.length - 1];   // its cards decide, not the look ahead
     if (G.pending) return answer(G, p, mv, true) || pickBest(mv, p, 1).m; if (mv[0].t === 'first') return mv[0];
     if (G.phase === 'openers') return pickBest(mv, p, 0).m;
     if (G.phase === 'setup') {

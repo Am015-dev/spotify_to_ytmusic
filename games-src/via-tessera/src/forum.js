@@ -59,6 +59,7 @@ function openGrab() {
 }
 // a list of moves, one button each
 function moveLabel(m) {
+  if (m.t === 'sail') return 'Take ' + gn(m.g, 1);
   var g = m.g && cap1(gn(m.g, 1));
   var fl = fishLabel(m); if (fl) return fl;
   if (m.t === 'prov') { var b = m.g || G.prov[m.p].g; return m.sell ? 'Sell 1 ' + gn(b, 1) + ' for ' + D.PRICE[b] : 'Take ' + gn(b, 1); }

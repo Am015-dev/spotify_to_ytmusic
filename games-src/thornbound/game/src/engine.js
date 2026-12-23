@@ -62,7 +62,7 @@ function eff(id){const sd=own(id),m=G.cmod[id]||NOMOD,d=cdef(id),src=m.copy!=nul
   if(hqHas(P,'nob_hq')&&d.v===0)v+=1;
   if(a==='follower'&&holds(sd,3))v+=(G.order[0]===sd?1:2);
   if(holds(sd,8)&&d.l===1&&!bl)l+=1;
-  if(a==='heir'&&!isSim(sd)){if(TB.solo.has(18,'a'))tr.add('inv');if(TB.solo.has(19,'a'))addCm({n:'deadly'})}
+  if(G.sim&&a==='heir'&&!isSim(sd)){if(TB.solo.has(18,'a'))tr.add('inv');if(TB.solo.has(19,'a'))addCm({n:'deadly'})}
   if(r>=0&&isSim(sd))TB.solo.mods(id,r,tr,addCm,cmd);
   return {s,ar:a,tr,cm:cmd,fx,v,l,fol:a==='follower'||(isSim(sd)&&r>=0&&TB.solo.on(24,r))}}
 const strOf=id=>eff(id).s;
@@ -416,7 +416,7 @@ PICKH.helm=(seat,opt,d)=>{if(opt.yes){stat('kc33');toHand(seat,d.id)}};
 PICKH.cellar=(seat,opt)=>{stat('cellar');if(opt.inf)gainInf(seat,1,'Blast Charge');else gainLore(seat,1,'Blast Charge')};
 // total Strength of a side in the current Clash; brk (optional array) receives the labelled parts, which always add up to the total
 function clashStrength(seat,brk){const c=G.clash;let t=0;const B=brk||[];for(const id of (c.cards[seat]||[])){const v=strOf(id);t+=v;const m=G.cmod[id];B.push({l:cname(id)+(m&&m.add&&m.add.length?' (with '+m.add.map(cname).join(', ')+')':''),n:v,id})}
-  const sp=G.pl[seat].supp.r[c.r];if(sp){stat('supporterStrength');t+=sp;B.push({l:sp+' Supporter'+(sp>1?'s':''),n:sp,k:'sup'});const dbl=isSim(seat)?TB.solo.has(17,'b'):TB.solo.has(17,'a');if(dbl){t+=sp;B.push({l:isSim(seat)?'Thick Stems':'Veterans',n:sp,k:'vet'})}if(G.rm.masonry.includes(seat)){t+=sp;B.push({l:'Salt Levy: +1 per Supporter',n:sp,k:'masonry'})}}
+  const sp=G.pl[seat].supp.r[c.r];if(sp){stat('supporterStrength');t+=sp;B.push({l:sp+' Supporter'+(sp>1?'s':''),n:sp,k:'sup'});const dbl=!!G.sim&&TB.solo.has(17,isSim(seat)?'b':'a');if(dbl){t+=sp;B.push({l:isSim(seat)?'Thick Stems':'Veterans',n:sp,k:'vet'})}if(G.rm.masonry.includes(seat)){t+=sp;B.push({l:'Salt Levy: +1 per Supporter',n:sp,k:'masonry'})}}
   if(c.bonus[seat]){t+=c.bonus[seat];B.push({l:'Dream Blade',n:c.bonus[seat],k:'bonus'})}
   if(isSim(seat)){const x=TB.solo.strength(c.r);if(x){t+=x;B.push({l:'Thorns',n:x,k:'thorn'})}}
   for(const k of G.reg[c.r].kc)if(k.n===43&&k.o!==seat){const h=Math.ceil(t/2);B.push({l:'Ice Wall ('+nm(k.o)+') halves it',n:h-t,k:'half'});t=h;stat('kc43')}return t}
@@ -806,7 +806,8 @@ TB.view=TB.stripView;
 TB.poison=function(Gx,seat,rngf){const P=clone(Gx);const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rngf()*(i+1));const x=a[i];a[i]=a[j];a[j]=x}return a};
   const seen=new Set(Gx.peek[seat]||[]);const map={};
   // pool per owner of hidden faction cards: other hands, other decks, others' unrevealed bids, others' unseen face-down cards and secret Joust cards
-  for(let o=0;o<P.np;o++){if(o===seat)continue;const pool=[];const slots=[];
+  if(P.sim)TB.solo.scramble(P,sh,map);
+  for(let o=0;o<P.np;o++){if(o===seat||P.sim&&o===P.sim.s)continue;const pool=[];const slots=[];
     const pl=P.pl[o];for(let i=0;i<pl.hand.length;i++){pool.push(pl.hand[i]);slots.push(['hand',i])}for(let i=0;i<pl.deck.length;i++){pool.push(pl.deck[i]);slots.push(['deck',i])}
     if(pl.bid!=null&&!P.bidRev){pool.push(pl.bid);slots.push(['bid',0])}
     for(let r=0;r<NREG;r++)for(let i=0;i<P.reg[r].down.length;i++){const id=P.reg[r].down[i];if(own(id)===o&&!seen.has(id)){pool.push(id);slots.push(['down',r,i])}}

@@ -133,6 +133,8 @@ button{font:inherit}
 #start .tgrid .gxt-menu{max-width:none;box-shadow:none}
 #start .snd{position:static}
 .card.hint{box-shadow:0 0 0 3px #6fe38a,0 2px 4px rgba(0,0,0,.45)}
+.emptycity{margin:0;padding:10px 14px;font-size:16px;font-weight:700;color:#fff3d2;text-align:center}
+#gods .gpnote{grid-column:1/-1;margin:0;font-size:15px;font-weight:700;color:#fff3d2;text-align:center;text-shadow:0 1px 2px #000}
 /* shared kit overrides (game folder only): readable sizes and contrast on the story map, dark panels */
 :root{--gx-panel:#12262b;--gx-ink:#f3e7c9;--gx-line:rgba(255,255,255,.2);--gxc-a1:#2c6a3a;--gxc-a2:#1f5a46;--gxc-a3:#24407a}
 .gxc-act b{font-size:max(var(--fmin),14px)}.gxc-act small{font-size:max(var(--fmin),13px)}.gxc-lab{font-size:max(var(--fmin),13.5px);opacity:1}
@@ -848,4 +850,29 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 #mil.left .mm{left:67%}
 .card.face.lap .pr{visibility:hidden}
 .gx-app .art{pointer-events:none}   /* pictures only decorate: a tap belongs to the card, chip or token under them */
+
+/* one line, beside the cards: under the pyramid (laptop: in the slip below it; phone: between the pyramid and my city) */
+#bd .wt .wx{display:none}
+.strip .wt .ws{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;gap:2px;background:var(--paper);--tk:13px;font-size:14px;line-height:15px;color:var(--ink)}
+.strip .wt .ws>i{font-style:normal;font-weight:900}
+@media (max-width:999px){#bd:not(.drafting)>#s1{order:1}#bd:not(.drafting)>.milrow{order:2}#bd:not(.drafting)>#xbd{order:3}#bd:not(.drafting)>#pyr{order:4}#bd:not(.drafting)>#instr{order:5}#bd:not(.drafting)>#slip{order:6}#bd:not(.drafting)>#s0{order:7}}
+@media (min-width:1000px){
+#bd:not(.drafting){grid-template:"m m m" auto "a p b" minmax(0,1fr) "a l b" auto/minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}
+#bd.xg:not(.drafting){grid-template:"m m m" auto "a g b" auto "a p b" minmax(0,1fr) "a l b" auto/minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}
+#bd:not(.drafting)>#instr{grid-area:l;align-self:start;margin:6px 8px 0;z-index:2}
+#bd:not(.drafting)>#slip{height:124px;align-items:flex-end;padding-bottom:8px}#bd:not(.drafting)>#slip>span:not([id]){display:none}
+#bd:not(.drafting)>.strip .wrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1 1 100%}
+#bd:not(.drafting)>.strip .wrow .wt{width:auto;height:96px;text-align:left;background:var(--paper);overflow:visible}
+#bd:not(.drafting)>.strip .wt .art{inset:2px auto 2px 2px;width:76px;background-size:contain!important;background-repeat:no-repeat;background-position:center}
+#bd:not(.drafting)>.strip .wt .wn{position:absolute;left:84px;right:4px;top:4px;bottom:auto;font:800 16px/17px inherit;font-family:inherit;white-space:normal;color:var(--ink);background:none;text-align:left;display:block}
+#bd:not(.drafting)>.strip .wt .wx{position:absolute;left:84px;right:4px;top:30px;display:block;background:none!important;padding:0;border-radius:0;font-size:16px;font-weight:600;line-height:17px;color:var(--ink)}
+#bd:not(.drafting)>.strip .wt .ws{display:none}
+#bd.drafting>.strip .wt{flex-basis:150px;width:150px;height:52px}#bd.drafting>.strip .wt .ws{display:none}#bd.drafting>.strip .wt .wn{white-space:normal;line-height:15px}
+#bd.drafting #draft,#bd.drafting #draft[data-n]{display:grid!important;grid-template-columns:repeat(2,minmax(0,400px))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;justify-content:center;align-content:stretch;gap:12px}
+#bd.drafting #draft .wcard>.art{background-size:contain!important}
+#bd.drafting #draft .wcard .wb{padding:6px 12px 8px!important;gap:3px!important}
+#bd.drafting #draft .wcard b{font-size:20px}#bd.drafting #draft .wcard small{font-size:16px!important}
+#bd .strip .wt .wc{left:2px;top:auto;bottom:2px;right:auto}
+}
+@media (min-width:1000px){#peek .pk:has([data-box]){max-width:860px;padding:24px 28px}#peek .pk:has([data-box]) *{font-size:20px}#peek .pk:has([data-box]) h3{font-size:30px}}
 </style></head>

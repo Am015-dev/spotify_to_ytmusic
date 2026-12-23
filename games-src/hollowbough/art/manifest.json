@@ -166,7 +166,25 @@
   "wonder_night_map": "fog_wonder_night_map",
   "wonder_lost_key": "fog_wonder_lost_key",
   "wonder_owl_feather": "fog_wonder_owl_feather",
-  "wonder_hush_stone": "fog_wonder_hush_stone"
+  "wonder_hush_stone": "fog_wonder_hush_stone",
+  "attic_moth": "packs_attic_moth",
+  "crooked_house": "packs_crooked_house",
+  "long_table": "packs_long_table",
+  "juggling_otter": "packs_juggling_otter",
+  "puppet_wagon": "packs_puppet_wagon",
+  "drum_rabbit": "packs_drum_rabbit",
+  "ticket_booth": "packs_ticket_booth",
+  "grand_finale": "packs_grand_finale",
+  "plan_herb_kitchen": "packs_plan_herb_kitchen",
+  "plan_gate_house": "packs_plan_gate_house",
+  "plan_town_band": "packs_plan_town_band",
+  "plan_long_wall": "packs_plan_long_wall",
+  "plan_quiet_library": "packs_plan_quiet_library",
+  "plan_treasure_room": "packs_plan_treasure_room",
+  "plan_rainbow_roof": "packs_plan_rainbow_roof",
+  "plan_twin_doors": "packs_plan_twin_doors",
+  "plan_crown_room": "packs_plan_crown_room",
+  "plan_early_roof": "packs_plan_early_roof"
  },
  "size": {
   "master_lathwright": [

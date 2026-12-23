@@ -6,9 +6,8 @@
 // a slot label / seat badge / icon / marker that overlaps another (bounding boxes, every slot, every scenario), on-screen gauges that differ from the engine
 // (needle, dial, brakes, coffee, rerolls, planes, altitude, plane marker, dice in slots), a status line or any visible text over 8 words, horizontal scroll,
 // the cockpit under 55 % of a portrait screen, a missing end banner, a tip / advice card.
-// Help kit (gx-help): tips ON from a fresh profile in 4 of 5 landings (each first-time bubble appears once, points at its target, never covers the target or a glowing
-// thing, is short, dismisses on a tap) and OFF in the 5th (no bubble). The lightbulb is tapped with a finger: its finger must equal the computer crew's move
-// (hlpPlan), be legal, why <= 15 words, a tap must not change the game; the rules cards (2-4, <= 20 words, a picture each) open from "How does this work?".
+// Help: no coach bubble in a real flight (they belong to the first flight); the bulb only switches the hints on and off; hints ON in 4 of 5 landings (ghost finger), OFF in the 5th;
+// "What should I do?" names a legal move in at most 26 words, on the screen, with its space lit, and does not move the game; the rules cards of the moment are 2-4, <= 20 words, a picture each.
 const { chromium } = require('playwright');
 const path = require('path');
 const gx = require('../../scripts/gx-serve.js');   // one shared http server (build-all passes GX_URL); never file://
@@ -63,14 +62,14 @@ const PAGE = `(() => {
       else if (H > W) { const r = bd.getBoundingClientRect(), pct = 100 * Math.min(r.right, W) * Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) / (W * H); if (pct < 55) bad.push('board ' + pct.toFixed(1) + '%'); }
       for (const o of this.overlaps()) bad.push(o);
       // status line and any visible text block over 8 words (tips, advice, reports)
-      const pr = words(document.getElementById('prompt').textContent); if (pr.length > 8) bad.push('status ' + pr.length + ' words: ' + pr.join(' '));
+      const pr = words(document.getElementById('prompt').textContent); if (pr.length > 8 && !UI.askWhy) bad.push('status ' + pr.length + ' words: ' + pr.join(' '));
       const tip = document.getElementById('pc'); if (tip && vis(tip)) bad.push('a tip card is visible');
       const toast = document.getElementById('toast'); if (toast && toast.classList.contains('on') && words(toast.textContent).length > 8) bad.push('toast over 8 words: ' + toast.textContent);
       for (const e of document.body.querySelectorAll('*')) {
         if (/^(SCRIPT|STYLE|NOSCRIPT|SVG|TEXT|TSPAN|PATH)$/i.test(e.tagName) || !vis(e) || getComputedStyle(e).display.startsWith('inline')) continue;
         if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
         if (e.closest('[class*=drawer],[class*=rules],[id$=log],[aria-modal=true],#rs,#start,.gx-camp,[class*=gxc],[data-help]')) continue;
-        const w = words(e.innerText); if (w.length > 8) bad.push('text block ' + w.length + ' words: ' + w.slice(0, 6).join(' '));
+        const w = words(e.innerText); if (w.length > 8 && !(UI.askWhy && (e.id === 'prompt' || e.id === 'fprev' || e.contains(document.getElementById('prompt'))))) bad.push('text block ' + w.length + ' words: ' + w.slice(0, 6).join(' '));
       }
       // help kit: bubbles stay on the screen, never cover their target or a glowing thing; with tips off no coach bubble appears
       { const hb = [...document.querySelectorAll('.gxh-bub.on')]; if (!GXH.enabled() && hb.some(b => b.dataset.phase)) bad.push('a coach bubble with tips off');
@@ -87,7 +86,7 @@ const PAGE = `(() => {
         if (!document.querySelector('.pv svg')) bad.push('no plane picture'); }
       { const pg = document.querySelector('.pv .pvt'); if (pg && !UI.pvA) { const m = /rotate\\((-?[\\d.]+)deg/.exec(pg.getAttribute('style') || ''); if (!m || Math.abs(+m[1] - Math.max(-3, Math.min(3, G.pl.axis)) * 10) > .5) bad.push('plane picture tilt ' + (m && m[1]) + ' vs axis ' + G.pl.axis); }
         const gearN = document.querySelectorAll('.pv #pvp path[stroke-width="3.500"]').length; if (document.querySelector('.pv #pvp') && gearN !== G.pl.sw.lg.reduce((a, x) => a + x, 0)) bad.push('plane picture gear legs ' + gearN + ' vs ' + G.pl.sw.lg.join('')); }
-      { const pw = document.querySelectorAll('#pz .slot.legal .pw').length; if (typeof UI.sel === 'number' && UI.sel >= 0 && !G.pend && !UI.busy) { const leg = selectedLegal().filter(k => ['axis', 'engines', 'radio', 'gear', 'flaps', 'brakes', 'conc'].includes(FA.SLOT[k].grp)).length; if (pw !== leg) bad.push('slot previews ' + pw + ' vs ' + leg + ' glowing slots'); } else if (pw) bad.push('a slot preview without a picked die'); }
+      { const pw = document.querySelectorAll('#pz .slot.legal .pw').length; if (typeof UI.sel === 'number' && UI.sel >= 0 && !G.pend && !UI.busy && hintsMode()) { const leg = selectedLegal().filter(k => ['axis', 'engines', 'radio', 'gear', 'flaps', 'brakes', 'conc'].includes(FA.SLOT[k].grp)).length; if (pw !== leg) bad.push('slot previews ' + pw + ' vs ' + leg + ' glowing slots'); } else if (pw) bad.push('a slot preview without a picked die'); }
       { const ch = document.querySelector('#pz .rchip'); if (ch && words(ch.textContent).length > 8) bad.push('reason chip over 8 words: ' + ch.textContent); }
       // the panel shows what the engine says
       if (!UI.started || !G) return bad;
@@ -100,10 +99,10 @@ const PAGE = `(() => {
       }
       const bk = document.querySelector('#pz .badge.brk b'); if (bk && +bk.textContent !== FA.brakeVal(G)) bad.push('brakes ' + bk.textContent + ' vs engine ' + FA.brakeVal(G));
       const cf = document.querySelectorAll('#pz .chipr .tk:not(.off)').length; if (document.querySelector('#pz .chipr') && cf !== G.coffee) bad.push('coffee tokens ' + cf + ' vs engine ' + G.coffee);
-      const rb = document.querySelector('#pz .badge.rrb b'); if (rb && rb.textContent !== '×' + G.rrHand) bad.push('rerolls ' + rb.textContent + ' vs ' + G.rrHand);
+      const rb = document.querySelector('#pz .badge.rrb b'); if (rb && rb.textContent.replace('Reroll ', '') !== '×' + G.rrHand) bad.push('rerolls ' + rb.textContent + ' vs ' + G.rrHand);
       const sps = [...document.querySelectorAll('#pz .sp')]; sps.forEach((sp, i) => { const n = sp.querySelectorAll('.pl').length; if (n !== G.planes[i]) bad.push('planes on space ' + (i + 1) + ': ' + n + ' vs engine ' + G.planes[i]); });
       const you = sps.findIndex(sp => sp.classList.contains('you')); if (sps.length && !hold && you + 1 !== G.pl.pos) bad.push('plane marker on space ' + (you + 1) + ' vs engine ' + G.pl.pos);
-      const an = document.querySelector('#pz .altnow b'); if (an) { const R = D.alt[G.alt][G.round + G.row0]; if (parseInt(an.textContent) !== R[0]) bad.push('altitude ' + an.textContent + ' vs ' + R[0]); }
+      const an = document.querySelector('#pz .altnow b'); if (an) { const R = D.alt[G.alt][G.round + G.row0]; if (an.textContent !== 'R' + (G.round + 1) + '/' + (D.alt[G.alt].length - G.row0) + ' · ' + R[0] + ' ft') bad.push('altitude ' + an.textContent + ' vs ' + R[0]); }
       for (const k of Object.keys(G.slots)) { const el = document.querySelector('#pz .slot[data-slot="' + k + '"] .dv'); if (!el) bad.push('placed die missing in ' + k); else if (+el.textContent !== G.slots[k].v) bad.push('slot ' + k + ' shows ' + el.textContent + ' vs ' + G.slots[k].v); }
       // glowing spaces = the engine's legal spaces for the picked die
       if (!UI.busy && typeof UI.sel === 'number' && UI.sel >= 0 && !G.pend && mayAct(actSeat())) { const want = selectedLegal().sort().join(','), have = [...document.querySelectorAll('#pz .slot.legal')].map(e => e.dataset.slot).sort().join(','); if (want !== have) bad.push('glowing spaces ' + have + ' vs legal ' + want); }
@@ -137,7 +136,7 @@ async function playGame(browser, size, gi) {
     const drag = gi % 3 === 1, rot = gi % 4 === 2;
     await page.evaluate(`AIDELAY=160;UI.seed=${gi * 977 + 13};` + (lad ? `campStart(window.CAMPAIGN.chapters[${lad - 1}])` : `newGame('vs',{scenario:'${sc}',role:${role},level:'${level}'})`));
     await sleep(500);
-    const tipsOn = lad ? true : gi % 5 !== 4; if (!tipsOn) await page.evaluate('GXH.setEnabled(false)');
+    const tipsOn = lad ? true : gi % 5 !== 4; if (!tipsOn) await page.evaluate('UI.prefs.hints = false; hintsSync(); render()'); else await page.evaluate('UI.prefs.hints = true; hintsSync(); render()');
     const seenPh = new Set(); let bulbN = 0; const wc = t => String(t || '').replace(/[^a-zA-Z0-9'’+]+/g, ' ').trim().split(' ').filter(Boolean).length; const NEUTRAL = [W - 30, 22];
     const ctrOf = async sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? [r.left + r.width / 2, r.top + r.height / 2] : null; }, sel);
     const rulesCheck = async ph => { stats.rules++;
@@ -151,45 +150,33 @@ async function playGame(browser, size, gi) {
       await page.evaluate(() => document.querySelector('.gxh-rules .gxh-x').click()); await sleep(100);
       if (await page.evaluate(() => !!document.querySelector('.gxh-rules'))) issues.add('rules cards did not close'); };
     const helpFlow = async () => {
-      const hs = await page.evaluate(() => ({ ph: hlpPhase(), step: !!HLP_STEPS[hlpPhase()], st: GXH.state() }));
-      if (hs.st.rules) { issues.add('rules overlay stuck open'); await page.evaluate('GXH.hide()'); return false; }
+      const hs = await page.evaluate(() => ({ ph: hlpPhase(), rules: !!document.querySelector('.gxh-rules'), bub: !!document.querySelector('.gxh-bub[data-phase]') }));
+      if (hs.bub) issues.add('a coach bubble in a real flight (they belong to the first flight only)');
+      if (hs.rules) { issues.add('rules overlay stuck open'); await page.evaluate('GXH.hide()'); return false; }
       if (!hs.ph) return false;
-      // 1) the first-time bubble of this phase: once, short, points at the board, never covers its target, dismisses on a tap
-      if (tipsOn && hs.step && !seenPh.has(hs.ph)) { seenPh.add(hs.ph); let b = null; const t1 = Date.now();
-        while (Date.now() - t1 < 2500) { b = await page.evaluate(ph => { const e = document.querySelector('.gxh-bub.on[data-phase]'); if (!e) return null; const te = HLP_STEPS[ph].target(), tq = te && te.getBoundingClientRect(), r = e.getBoundingClientRect();
-            return { id: e.dataset.phase, title: e.querySelector('.gxh-tt').textContent, text: e.querySelector('.gxh-tx').textContent, arrow: !!e.querySelector('.gxh-arr'), ok: !!e.querySelector('.gxh-ok'), r: [r.left, r.top, r.right, r.bottom], T: tq && { left: tq.left, top: tq.top, right: tq.right, bottom: tq.bottom } }; }, hs.ph).catch(() => null); if (b) break; await sleep(80); }
-        if (!b) issues.add('no coach bubble for phase ' + hs.ph);
-        else { stats.bubbles[hs.ph] = (stats.bubbles[hs.ph] || 0) + 1;
-          if (b.id !== hs.ph) issues.add('bubble for ' + b.id + ' shown in phase ' + hs.ph);
-          if (wc(b.title) > 4) issues.add('bubble title over 4 words: ' + b.title); if (wc(b.text) > 20) issues.add('bubble text over 20 words (' + wc(b.text) + '): ' + b.text);
-          if (!b.arrow || !b.ok) issues.add('bubble without arrow or Got it (' + hs.ph + ')');
-          if (b.T) { const [l, t, r, bt] = b.r; if (l < b.T.right && r > b.T.left && t < b.T.bottom && bt > b.T.top) issues.add('bubble covers its target (' + hs.ph + ')'); }
-          const bad = await page.evaluate('__sw.audit()'); for (const x of bad) if (/help bubble/.test(x)) { issues.add(x + ' (' + hs.ph + ')'); await shot('help-bubble'); }
-          await page.touchscreen.tap(...NEUTRAL); await sleep(120);
-          if (await page.evaluate(() => !!document.querySelector('.gxh-bub'))) issues.add('bubble did not dismiss on a tap (' + hs.ph + ')');
-          return true; } }
-      // 2) the lightbulb: the first time in every phase, then now and then. Its finger must be the computer crew's move; a tap must not change the game
-      if ((!seenPh.has('bulb:' + hs.ph) || Math.random() < .2) && bulbN < 12) { seenPh.add('bulb:' + hs.ph); bulbN++; stats.bulbs++;
-        const pre = await page.evaluate(() => { const p = hlpPlan(); const v = actSeat(); const rc = f => { const e = f && f(); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
-          let legal = null; if (p) { const mv = FA.validMoves(G, v); legal = mv.some(x => x.t === p.m.t && (p.m.t !== 'place' || (x.to === p.m.to && x.d === p.m.d && !!x.c === !!p.m.c)) && (p.m.t !== 'say' || x.c === p.m.c) && (p.m.t !== 'toss' || x.d === p.m.d)); }
-          return { has: !!p, to: p && rc(p.to), from: p && rc(p.from), why: p && p.why, legal, t: p && p.m.t, sig: __sw.own() }; });
+      const own = () => page.evaluate('__sw.own()');
+      // 1) the bulb switches the hints on and off, says so, and never touches the game; the rules cards of this moment are complete
+      if (!seenPh.has(hs.ph)) { seenPh.add(hs.ph); stats.bulbs++;
         const bb = await ctrOf('#bulbbtn'); if (!bb) { issues.add('no bulb button'); return false; }
-        await page.touchscreen.tap(...bb); await sleep(380);
-        const r = await page.evaluate(() => { const f = document.querySelector('.gxh-finger'), b = document.querySelector('.gxh-bub.on'), ru = document.querySelector('.gxh-rules');
-          return { f: f && { ...f.dataset }, ring: document.querySelectorAll('.gxh-ring').length, why: b && b.querySelector('.gxh-tx').textContent, link: !!(b && b.querySelector('.gxh-link')), rules: !!ru }; });
-        if (pre.has && pre.to) {
-          if (!pre.legal) issues.add('bulb suggestion is not a legal move (' + pre.t + ')');
-          if (!r.f) issues.add('bulb tapped, no finger (' + hs.ph + ')');
-          else { if (Math.abs(+r.f.tx - pre.to.x) > 3 || Math.abs(+r.f.ty - pre.to.y) > 3) issues.add('bulb finger target ' + r.f.tx + ',' + r.f.ty + ' != the suggestion ' + Math.round(pre.to.x) + ',' + Math.round(pre.to.y) + ' (' + hs.ph + ')');
-            if (pre.from && (!r.f.fx || Math.abs(+r.f.fx - pre.from.x) > 3 || Math.abs(+r.f.fy - pre.from.y) > 3)) issues.add('bulb finger does not start on the suggested die (' + hs.ph + ')'); }
-          if (!r.ring) issues.add('bulb: nothing glows at the suggestion');
-          if (!r.why || wc(r.why) > 15) issues.add('bulb why ' + wc(r.why) + ' words: ' + r.why); if (!r.link) issues.add('bulb bubble has no "How does this work?"');
-          const bad = await page.evaluate('__sw.audit()'); for (const x of bad) if (/help bubble/.test(x)) { issues.add(x + ' (bulb ' + hs.ph + ')'); await shot('help-bulb'); }
-          if (Math.random() < .5 && r.link) { const lk = await ctrOf('.gxh-bub .gxh-link'); if (lk) { await page.touchscreen.tap(...lk); await sleep(250); await rulesCheck(hs.ph); } } else { await page.touchscreen.tap(...NEUTRAL); await sleep(150); }
-        } else { stats.bulbNull++; if (r.f) issues.add('bulb with no suggestion still pointed a finger (' + hs.ph + ')'); if (!r.rules) issues.add('bulb with no suggestion did not open the rules (' + hs.ph + ')'); else await rulesCheck(hs.ph); }
-        await page.evaluate('GXH.hide()');
-        const a = await page.evaluate(() => ({ g: !!document.querySelector('.gxh-bub,.gxh-ring,.gxh-finger,.gxh-rules'), sig: __sw.own() }));
-        if (a.g) issues.add('help still on screen after a tap (' + hs.ph + ')'); if (a.sig !== pre.sig) issues.add('tapping the bulb changed the game (' + hs.ph + ')');
+        const sig = await own(), hint = () => page.evaluate(() => [!!UI.prefs.hints, document.querySelector('#bulbbtn').getAttribute('aria-pressed') === 'true']);
+        const h0 = await hint(); await page.touchscreen.tap(...bb); await sleep(120); const h1 = await hint(); await page.touchscreen.tap(...bb); await sleep(120); const h2 = await hint();
+        if (h1[0] === h0[0] || h2[0] !== h0[0]) issues.add('the bulb did not switch the hints (' + hs.ph + ')'); if ([h0, h1, h2].some(x => x[0] !== x[1])) issues.add('the bulb does not show whether hints are on (' + hs.ph + ')');
+        if (await own() !== sig) issues.add('tapping the bulb changed the game (' + hs.ph + ')');
+        await page.evaluate(ph => GXH.rules(ph), hs.ph); await sleep(150); await rulesCheck(hs.ph);
+        return true; }
+      // 2) "What should I do?": the first time in every kind of moment, then now and then. Its answer is legal, short, on the screen, and lit; the game does not move
+      const ask = hs.ph === 'brief' ? null : await ctrOf('#acts [data-a=ask]');
+      if (!ask) { if (hs.ph !== 'brief' && await page.evaluate(() => { const v = actSeat(); return FA.pending(G).includes(v) && !UI.hold && (!G.pend || G.pend.h === 'rr') && !document.querySelector('#acts [data-a=ask]'); })) issues.add('no "What should I do?" button (' + hs.ph + ')'); return false; }
+      if ((!seenPh.has('ask:' + hs.ph) || Math.random() < .2) && bulbN < 12) { seenPh.add('ask:' + hs.ph); bulbN++;
+        const pre = await page.evaluate(() => { const p = hlpPlan(true), v = actSeat(); return { has: !!p, t: p && p.m.t, to: p && p.m.to, c: p && p.m.c || 0, sig: __sw.own(),
+          legal: !!p && (p.m.t === 'rrpick' || FA.validMoves(G, v).some(x => x.t === p.m.t && (p.m.t !== 'place' || (x.to === p.m.to && x.d === p.m.d && (x.c || 0) === (p.m.c || 0))) && (p.m.t !== 'toss' || x.d === p.m.d))) }; });
+        await page.touchscreen.tap(...ask); await sleep(250);
+        const r = await page.evaluate(() => { const seen = e => e && !e.hidden && e.getBoundingClientRect().height > 3 && e.innerText.trim(); return { why: UI.askWhy || '', text: [seen(document.querySelector('#prompt')), seen(document.querySelector('#fprev')), seen(document.querySelector('#barprompt'))].filter(Boolean).join(' | '), lit: [...document.querySelectorAll('#pz .slot.cpt')].map(e => e.dataset.slot).join(','), cut: (e => isPh() && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2))(document.querySelector('#prompt')), sig: __sw.own() }; });
+        if (r.cut) issues.add('the advice is cut off: ' + r.why);
+        if (pre.has && !pre.legal) issues.add('the advice is not a legal move (' + pre.t + ')');
+        if (!r.why || wc(r.why) > 26) issues.add('advice of ' + wc(r.why) + ' words: ' + r.why); if (!r.text.includes(r.why)) issues.add('the advice is not on the screen (' + hs.ph + '): ' + r.why + ' / ' + r.text);
+        if (pre.t === 'place' && r.lit !== pre.to) issues.add('the advice names ' + pre.to + ' but ' + (r.lit || 'nothing') + ' is lit');
+        if (r.sig !== pre.sig) issues.add('asking changed the game (' + hs.ph + ')');
         return true; }
       return false; };
     let last = '', lastAt = Date.now(), audits = 0, overAt = 0, ghostChecked = false, rotated = false, tries = {}, rrTaps = 0;
@@ -206,8 +193,8 @@ async function playGame(browser, size, gi) {
       if (st.over) { await sleep(200); continue; }
       if (st.must && st.ph === 'place' && !ghostChecked && firstMoveWanted && st.round === 0 && st.placed < 2 && st.sel === -1) {
         // the ghost finger must show the first move, and point at the right die
-        let g = null; for (let k = 0; k < 12 && !g; k++) { g = await page.evaluate('__sw.finger()'); if (!g) await sleep(200); }
-        ghostChecked = true; if (!g) { if (await page.evaluate('__sw.aim()')) issues.add('no ghost finger on the first move'); } else if (g !== 'ok') issues.add(g);
+        let g = null; for (let k = 0; k < (tipsOn ? 12 : 3) && !g; k++) { g = await page.evaluate('__sw.finger()'); if (!g) await sleep(200); }
+        ghostChecked = true; if (!tipsOn) { if (g) issues.add('a ghost finger although hints are off'); } else if (!g) { if (await page.evaluate('!!ghostPlan()')) issues.add('no ghost finger on the first move'); } else if (g !== 'ok') issues.add(g);
       }
       const tH = Date.now(); const hf = st.must && !st.hold && !st.over && await helpFlow(); tm.help = Math.max(tm.help, Date.now() - tH); if (hf) { lastAt = Date.now(); lastHelp++; continue; }
       const cs = all.cs;
@@ -252,7 +239,7 @@ async function playGame(browser, size, gi) {
     if (!fin.over) issues.add('landing did not finish in 420 s: ' + JSON.stringify(await page.evaluate('({r:G.round,ph:G.phase,sel:UI.sel,cof:UI.cof,pend:G.pend&&G.pend.h,turn:G.turn,coffee:G.coffee,rr:G.rrHand,dice:G.dice.map(d=>d.map(x=>x.u?"-":x.v).join("")).join("/"),legal:selectedLegal(),moves:FA.validMoves(G,actSeat()).map(m=>m.t).filter((x,i,a)=>a.indexOf(x)===i)})')));
     else if (!camp) {
       const e = await page.evaluate(`(() => { const b = document.querySelector('#fx .endb'); const r = document.getElementById('rs'); return { banner: b ? b.innerText.trim() : null, again: !!document.querySelector('#acts [data-a=again]'), modal: !r.hidden }; })()`);
-      if (!e.banner) { issues.add('no end banner on the board'); await shot('no-banner'); } else if (e.banner.split(/\s+/).length > 8) issues.add('end banner over 8 words: ' + e.banner);
+      if (!e.banner) { issues.add('no end banner on the board'); await shot('no-banner'); } else if (e.banner.split('\n')[0].split(/\s+/).length > 8 || e.banner.split(/\s+/).length > 20) issues.add('end banner too long (headline 8 words, with the crew line 20): ' + e.banner);
       if (!e.again) issues.add('no Fly again button at the end'); if (e.modal) issues.add('a report panel opened at the end');
     }
   } catch (e) { issues.add('crash ' + String(e.message).slice(0, 120)); }
