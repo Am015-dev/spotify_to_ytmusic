@@ -67,6 +67,7 @@ function renderBoxRow() {
   if (p.cr) { var ids = Object.keys(p.cr); if (ids.length) r.appendChild(h('span.crs', {}, ids.map(function (no) { return h('button.crb', { type: 'button', 'aria-label': VB.CRESTS[no][1], onclick: function () { crestCard(+no, []); } }, [crestEl(no, 38)]); }))); }
   if (bx('x13') && !p.stew && !L.orchBeside) { var lt = mt && (litBy('otake').length || litBy('oplace').length || UI.die === 's' && M.some(function (m) { return m.k === 'buy' && /^o/.test(m.slot); })); r.appendChild(h('button.btn.obtn' + (lt ? '.glow' : ''), { type: 'button', id: 'orchB', 'aria-pressed': orchOpen() ? 'true' : 'false', text: orchOpen() ? 'Estate' : 'Orchard', onclick: function () { UI.orch = !orchOpen(); UI.orchAt = G.seq; if (!UI.orch && UI.sel != null) UI.sel = null; render(); } })); }
   if (has('wk')) r.appendChild(h('button.btn.sbtn', { type: 'button', id: 'wkB', text: '1 silver: 2 workers', onclick: function () { doMove({ k: 'wk' }); } }));
+  if (has('copy') && !pend()) r.appendChild(h('button.btn.sbtn', { type: 'button', id: 'copyB', text: 'Borrow lore', onclick: function () { var q = askList({ t: 'copy' }, p); card(q.title, [h('h2', { text: q.title }), h('p', { text: q.text })], q.opts.map(function (o) { return { label: o[0], fn: function () { doMove(o[1]); } }; })); document.querySelectorAll('#tv .acts .btn').forEach(function (e, i) { if (q.opts[i]) e.setAttribute('data-ask', JSON.stringify(q.opts[i][1])); }); } }));
   if (has('fetch')) r.appendChild(h('button.btn.sbtn', { type: 'button', id: 'fetchB', text: 'Fetch a keep', onclick: function () { card('Fetch a keep', [h('h2', { text: 'Fetch a keep' }), h('p', { text: 'A keep nobody took comes into your storage. It costs both dice and 5 points.' })], [{ label: 'Fetch it', fn: function () { doMove({ k: 'fetch' }); } }]); } }));
   if (!r.firstChild) r.appendChild(h('span.tip', { text: bx('x11') ? 'No crest yet. Doubles fetch one.' : boxNames(G.box).join(', ') }));
 }
@@ -167,7 +168,7 @@ function ask() {   /* after every drawing: a question that is a choice of words 
   clearTimeout(ask.t); if (!anyBox()) return; ask.t = setTimeout(function () {
     if (!myTurn() || UI.askOff === G.seq || G.over || !$('#start').hidden) return; var top = pend(); if (!top) return coachBox(); var p = G.P[VB.actor(G)], q = askList(top, p); if (!q || !q.opts.length) return;
     var skip = legalNow().some(function (m) { return m.k === 'skip'; });
-    card(q.title, [h('h2', { text: q.title }), h('p', { text: q.text })], q.opts.map(function (o) { return { label: o[0], fn: function () { doMove(o[1]); } }; }).concat(skip ? [{ label: 'Skip it', alt: 1, fn: function () { doMove({ k: 'skip' }); } }] : [], [{ label: 'See the table', alt: 1, fn: function () { UI.askOff = G.seq; render(); } }]), false);
+    card(q.title, [h('h2', { text: q.title }), h('p', { text: q.text })], q.opts.map(function (o) { return { label: o[0], fn: function () { doMove(o[1]); } }; }).concat(skip ? [{ label: top.t === 'copy' ? 'Choose later' : 'Skip it', alt: 1, fn: function () { doMove({ k: 'skip' }); } }] : [], [{ label: 'See the table', alt: 1, fn: function () { UI.askOff = G.seq; render(); } }]), false);
     var B = document.querySelectorAll('#tv .acts .btn'); q.opts.forEach(function (o, i) { B[i].setAttribute('data-ask', JSON.stringify(o[1])); });
   }, still() ? 0 : 120);
 }
@@ -189,6 +190,7 @@ function tapCrest(d, no) {
 }
 /* what to touch next to make move m (the bulb and the touching player use it): a selector */
 function touchFor(m) {
+  if (m.k === 'copy' && !pend() && !tvOpen()) return '#copyB';
   if (/^(put|copy|tbonus|gain|use|kind|vp|pay|drop)$/.test(m.k) && !tvOpen()) return UI.askOff === G.seq ? '#askB' : null;
   var A = document.querySelectorAll('#tv:not([hidden]) [data-ask]'); for (var i = 0; i < A.length; i++) if (VB.same(JSON.parse(A[i].getAttribute('data-ask')), m)) return '#tv .acts .btn:nth-child(' + (i + 1) + ')'; if (tvOpen()) return null;
   var orch = function (sel) { return L.orchBeside || orchOpen() ? sel : '#orchB'; }, stall = function (v, sel) { return L.row && !document.querySelector('.stall[data-stall="' + v + '"].open') ? '.stall[data-stall="' + v + '"]' : sel; }, lane = function (sel) { return L.row && !$('#lane').classList.contains('open') ? '#lane' : sel; }, home = function (sel) { return $('#es').hidden ? '#orchB' : sel; };

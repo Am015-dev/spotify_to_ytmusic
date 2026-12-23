@@ -120,11 +120,11 @@ Object.assign(UPGRADES,{
   m_engine:{n:'Engine Upgrade',slot:'Mo',pts:4,ex:'w2',t:'Your action bar gains boost.',addAct:'BO'},
   m_apl:{n:'Rear Sweep Lasers',slot:'Mo',pts:2,ex:'w3',large:1,t:'After an enemy maneuver makes it overlap you, roll 1 attack die: on a hit or crit, that ship suffers 1 damage.'}});
 // restrictions: title to its ship, size-limited cards, faction crew; slots added by a title (the gunship title's torpedo slot) count too [#7]
-upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P.fac:T.fac,fits=U=>(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(!U.minPs||P.ps>=U.minPs)&&(U.fac==null||U.fac===fac)&&(!U.needAct||T.acts.includes(U.needAct))&&(!U.needSlots||U.needSlots.every(x=>P.u.includes(x)));const slots=P.u.slice();
+upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P.fac:T.fac,fits=U=>(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(!U.minPs||P.ps>=U.minPs)&&(U.fac==null||U.fac===fac)&&(!U.needAct||T.acts.includes(U.needAct))&&(!U.needSlots||U.needSlots.every(x=>P.u.includes(x)))&&!U.back&&!U.huge&&(!U.maxHull||T.hull<=U.maxHull)&&(!U.only||U.only(P,T));const slots=P.u.slice();
   for(const k in UPGRADES){const U=UPGRADES[k];if((!U.ex||(ex&&ex[U.ex]))&&fits(U)&&slots.includes(U.slot))slots.push(...addedSlots(U))}
   return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return slots.some(sl=>slotFits(sl,U))&&(!U.ex||(ex&&ex[U.ex]))&&fits(U)&&(!U.small||T.base!=='L')&&(!U.large||T.base==='L')})};
 // ---------- rules hooks ----------
-const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
+const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone)||hkAny('lent',s,id);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
 const within=(a,b,r)=>baseDist(a,B(a),b,B(b))<=r*RANGE;
 function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s)}
@@ -236,7 +236,7 @@ const rockOn=(s,m)=>{const p=finalPose(s,B(s),m),tp=tplPoints(s,B(s),m,6);return
 function aiValue(s,m){const enemyPoses=enemiesOf(s).map(e=>[e,[{x:e.x,y:e.y,h:e.h}]]);return scorePose(s,finalPose(s,B(s),m),exColor(s,m),enemyPoses,[],{noise:0})}
 function aiBetter(s,a,b){return aiValue(s,a)>aiValue(s,b)+.3}
 function aiWantsBomb(s){return enemiesOf(s).some(e=>within(e,s,2))}
-function useUp(s,id){const u=s.ups.find(u=>u.id===id&&!u.gone);if(u){u.gone=true;hkEach('usedUp',s,u)}}
+function useUp(s,id){const u=s.ups.find(u=>u.id===id&&!u.gone);if(u){if(u.spare&&UPGRADES[id].slot==='Il')return void spendCard(u);u.gone=true;hkEach('usedUp',s,u)}}
 // ---- Spotter: at the start of the Activation phase, look at the dial of an enemy at range 1-2 [#14] ----
 function exIntel(s,k){if(!s.alive)return k();const es=enemiesOf(s).filter(e=>within(e,s,2)&&e.dial!=null&&!isIonized(e));if(!es.length)return k();
   const see=e=>{if(!e)return k();mark('intel');s.flags.peek={id:e.id,m:e.dial};lg(s.side,`${sname(s)}'s spotter reads ${sname(e)}'s dial.`);
@@ -319,7 +319,7 @@ function exFlip(s,m,k){if(!(upT(s,'u_flip')&&s.alive&&m.c!=='r'))return k();cons
 function exTally(s,green,k){if(!(green&&up(s,'u_tally')))return k();const t=lockTargets(s);if(!t.length)return k();const go=o=>{if(!o)return k();mark('tally');lg(s.side,`${sname(s)}'s droid locks onto ${sname(o)}.`);acquireLock(s,o,k)};
   if(isHuman(s.side))return askShip(s.side,'tally','Security Droid','Lock onto which ship?',t,'No lock',go);go(s.tl&&ship(s.tl).alive&&within(s,ship(s.tl),3)?null:aiLockPick(s,t))}
 // Hesta Drey: 1 stress for a new lock right after she spent one
-function exLockSpent(s,k){if(!pilotHas(s,'hesta'))return k();const t=lockTargets(s);if(!t.length)return k();const go=o=>{if(!o)return k();mark('hesta');addStress(s);lg(s.side,`${sname(s)} takes 1 stress and locks onto ${sname(o)}.`);acquireLock(s,o,k)};
+function exLockSpent(s,k0){const k=()=>hkSeq('lockSpent',k0,s);if(!pilotHas(s,'hesta'))return k();const t=lockTargets(s);if(!t.length)return k();const go=o=>{if(!o)return k();mark('hesta');addStress(s);lg(s.side,`${sname(s)} takes 1 stress and locks onto ${sname(o)}.`);acquireLock(s,o,k)};
   if(isHuman(s.side))return askShip(s.side,'hesta',s.name,'Take 1 stress token to lock again?',t,'No',go);go(s.stress?null:aiLockPick(s,t))}
 // a focus token spent in an attack: the salvaged mech "Follow-Up" may lock the defender
 function attackFocus(s,d,k){spendFocus(s,()=>{if(!up(s,'u_agro')||lockOn(s,d)||!lockTargets(s).includes(d.id))return k();const go=()=>{mark('agro');lg(s.side,`${sname(s)}'s mech locks onto ${sname(d)}.`);acquireLock(s,d,k)};
@@ -497,7 +497,7 @@ function exApplyDMod(k,sel,back){const A=G.atk,d=ship(A.d);if(k==='rafe'){A.used
   if(k==='reflex'){A.used.push('reflex');mark('dmod:reflex');A.def[A.def.indexOf('blank')]='evade';lg(d.side,`${sname(d)}'s thrusters kick in: ${diceText(A.def)}.`);return back()}
   const dr=DRER[k]&&DRER[k](A,ship(A.a),d);if(!dr&&!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=dr?dr.pool:defPool(k),max=dr?dr.max:k==='dorn'?nearFoes(d):k==='wired'?9:1;
   if(!sel){if(isHuman(d.side))return pickDice(d.side,'def',k==='instr'?'Flight Instructor: reroll 1 die':k==='lone'?'Lone Hunter: reroll 1 blank':`${d.name}: reroll ${max>1?'dice':'1 die'}`,pool,max,x=>{if(x)return exApplyDMod(k,x,back);G.phase='dmod';refresh()});sel=aiRerollDef(d,pool,max)}
-  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':dr||k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
+  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':dr||k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);if(dr&&dr.after)dr.after(sel.length);back()}
 // how many hits get through, with uncancellable results [R11]
 function exPreview(A){const s=ship(A.a),U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{};let hits=cnt(A.dice,'hit'),crits=cnt(A.dice,'crit'),ev=cnt(A.def||[],'evade');
   if(U.hard){const c=Math.min(ev,crits);crits-=c;ev-=c;A.critCancelled=c>0;return {hits,crits}}// Rapid Blaster: hits can't be cancelled, crits can (so Kira Scald still triggers) [#21]

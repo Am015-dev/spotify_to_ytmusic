@@ -623,7 +623,8 @@ function peekText(e) {
 function placeSay(m) {   /* the result of the build I am holding */
   var c = VB.fclone(G), s = VB.actor(G), t = G.P[s].store[m.s], r = VB.performMove(c, m), n = 0, why = []; if (!r.ok) return null;
   r.ev.forEach(function (ev) { if (ev.e === 'score' && ev.p === s) { n += ev.n; why.push(WHY[ev.why] || ev.why); } });
-  var f = VB.fields(c, s).filter(function (x) { return x.id === VB.mapOf(G.P[s]).CELLS[m.cell].reg; })[0], g = { castle: 1, ship: 1, bld: 1, know: 1, mine: 1 }[t.t] && t.k !== 'tower' ? ', ' + gives(t) : '';
+  var M = VB.mapOf(G.P[s]), R = M.REGIONS[M.CELLS[m.cell].reg]; if (c.pend.some(function (q) { return q.t === 'due'; }) && R.cells.every(function (x) { return c.P[s].estate[x]; })) { n += VB.fieldPts(c.P[s], R) + VB.PHASE_BONUS[Math.min(4, G.phase)]; why.push(WHY.region); }   /* alone: the field pays after the tile's question */
+  var f = VB.fields(c, s).filter(function (x) { return x.id === R.id; })[0], g = { castle: 1, ship: 1, bld: 1, know: 1, mine: 1 }[t.t] && t.k !== 'tower' ? ', ' + gives(t) : '';
   return 'Build the ' + tlabel(t) + ' here: ' + (n ? pl(n, 'point') + ', ' + why.join(' and ') : 'field ' + f.have + ' of ' + f.size) + g + '.';
 }
 
@@ -711,7 +712,7 @@ function doMove(m) {
     if (m.k === 'end' || m.k === 'stew' || waited && !G.wait) return onTurnChange();
     if (G.wait && isHuman(VB.actor(G))) { UI.across = null; UI.quick = false; }
     render(); schedule();
-    if (sold && sold.length) lineSay('Sold: ' + sold.join(', ') + '.' + (!myTurn() || pend() ? '' : G.P[VB.actor(G)].used[0] && G.P[VB.actor(G)].used[1] ? ' End your turn.' : ' Touch a die.'));
+    if (sold && sold.length) lineSay('Sold: ' + sold.join(', ') + '.' + (!myTurn() || pend() || sold.length > 3 ? '' : G.P[VB.actor(G)].used[0] && G.P[VB.actor(G)].used[1] ? ' End your turn.' : ' Touch a die.'));
   });
 }
 function V_early(n) { var b = VB.PHASE_BONUS[Math.min(4, G.phase)]; return (n - b) + ' for its size, ' + b + ' for ' + VB.PHASES[Math.min(4, G.phase)]; }

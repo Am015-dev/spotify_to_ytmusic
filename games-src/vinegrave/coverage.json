@@ -947,7 +947,7 @@
    "id": "x1",
    "name": "The lost scholar (free solo story)",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "not built: its cards are not public",
    "items": [
     {
      "what": "Solo story chapters",
@@ -989,7 +989,7 @@
    "id": "x2",
    "name": "Three extra cards of 2021",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "not built: their texts are not public",
    "items": [
     {
      "what": "Extra card A (first crowdfunding extra)",
@@ -1032,7 +1032,7 @@
    "id": "x3",
    "name": "Two solo add-ons: crew goals and fierce crew",
    "year": 2021,
-   "switch": "off by default: Alone, then More for the table: goals (2, 3 or 4), first goal worth 4, fierce crew",
+   "switch": "offered at the choice Alone (another way to play): goals (2, 3 or 4), first goal worth 4, fierce crew",
    "items": [
     {
      "what": "Crew goal cards",
@@ -1146,7 +1146,7 @@
    "id": "x4",
    "name": "Leaders and two temples",
    "year": 2021,
-   "switch": "off by default: New finds, Leaders, Which climb, Red moon (each alone or together)",
+   "switch": "on by default: New finds, Leaders, Red moon; its two climbs are in the choice of the climb and in Surprise me",
    "items": [
     {
      "what": "Item cards",
@@ -1628,7 +1628,7 @@
    "id": "x5",
    "name": "The second story and two more temples",
    "year": 2023,
-   "switch": "off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together); The second story (own entry)",
+   "switch": "on by default: More finds, More leaders; its two climbs are in the choice of the climb and in Surprise me; the second story is offered at the choice Alone",
    "items": [
     {
      "what": "Item cards",
@@ -2098,7 +2098,7 @@
    "id": "x6",
    "name": "Extra card of 2024",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "not built: its text is not public",
    "items": [
     {
      "what": "Extra card D (2024 fair extra): retrieves a placed explorer",
@@ -2125,7 +2125,7 @@
    "id": "x7",
    "name": "Night and day temples",
    "year": 2025,
-   "switch": "off by default: More for the table: New pieces, Night temple, Day temple (each alone or together)",
+   "switch": "on by default: New pieces; the night and day temples are in the choice of the climb and in Surprise me",
    "items": [
     {
      "what": "Double-sided island board (night temple / day temple), larger",

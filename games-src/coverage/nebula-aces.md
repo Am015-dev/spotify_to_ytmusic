@@ -168,7 +168,7 @@
 |---|---|---|---|
 | 1 modification per ship | exception: one title allows 2 different modifications on its ship (pilot skill above 4) | in | boxes-test.js t_bare |
 
-### Large ship: transport (2014, off: not finished yet): not started
+### Large ship: transport (2014, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -176,10 +176,10 @@
 | Ship models in the box set | 2 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
 | New pilot cards, Ox transport | 1 | 0 | missing | LIST |
-| New pilot cards, Lancer | 4 | 0 | missing | LIST |
+| New pilot cards, Lancer | 4 | 4 | in | LIST |
 | New cargo upgrade cards | 9 | 0 | missing | LIST |
-| New torpedo upgrade cards | 1 | 0 | missing | LIST |
-| New mech upgrade cards | 4 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New mech upgrade cards | 4 | 4 | in | LIST |
 | New crew upgrade cards | 4 | 0 | missing | LIST |
 | New title upgrade cards | 3 | 0 | missing | LIST |
 | New modification upgrade cards | 1 | 0 | missing | LIST |
@@ -204,7 +204,7 @@
 | One copy of a card may be doubled | adds: Limited trait: one per ship | missing |  |
 | Obstacles are asteroids | adds: optional: a huge ship token as one big obstacle instead of 3 asteroids | missing |  |
 
-### Large ship: frigate (2014, off: not finished yet): not started
+### Large ship: frigate (2014, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -213,7 +213,7 @@
 | New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
 | New pilot cards, Bastion frigate, fore | 1 | 0 | missing | LIST |
 | New pilot cards, Bastion frigate, aft | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 6 | 0 | missing | LIST |
+| New crew upgrade cards | 6 | 4 | part: the others belong to the huge ship | LIST |
 | New hardpoint upgrade cards | 2 | 0 | missing | LIST |
 | New cargo upgrade cards | 1 | 0 | missing | LIST |
 | New team upgrade cards | 3 | 0 | missing | LIST |
@@ -329,20 +329,20 @@
 | Mech slot | adds: salvaged mech and illicit slots | in | boxes-test.js side-bound cards, u_loose, u_hotshot |
 | Bearings: straight, bank, turn, K-turn | adds: loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship | in | boxes-test.js loop (3 tests) |
 
-### Large ship: raider frigate (2015, off: not finished yet): not started
+### Large ship: raider frigate (2015, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft | 2 | 0 | missing | LIST |
 | Ship models in the box set | 3 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
-| New pilot cards, Talon Prime | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Prime | 4 | 4 | in | LIST |
 | New pilot cards, Marauder frigate, fore | 1 | 0 | missing | LIST |
 | New pilot cards, Marauder frigate, aft | 1 | 0 | missing | LIST |
-| New system upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 1 | in | LIST |
 | New hardpoint upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 5 | 0 | missing | LIST |
-| New title upgrade cards | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 5 | 1 | part: the others belong to the huge ship | LIST |
+| New title upgrade cards | 4 | 1 | part: the others belong to the huge ship | LIST |
 | Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
 | Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
@@ -444,7 +444,7 @@
 | Cloak only on ships with the icon | exception: an illicit upgrade gives cloak, can break at end of round | in | box-x14-test.js u_mantle |
 | Bomb tokens | adds: thermal token: 1 damage and 1 stress at R1 | in | box-x14-test.js u_thermal |
 
-### Large ship: brood carrier (2015, off: not finished yet): not started
+### Large ship: brood carrier (2015, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -452,8 +452,8 @@
 | Ship models in the box set | 3 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
 | New pilot cards, Brood carrier | 1 | 0 | missing | LIST |
-| New pilot cards, Talon | 4 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New pilot cards, Talon | 4 | 4 | in | LIST |
+| New crew upgrade cards | 3 | 1 | part: the others belong to the huge ship | LIST |
 | New team upgrade cards | 1 | 0 | missing | LIST |
 | New modification upgrade cards | 3 | 0 | missing | LIST |
 | New cargo upgrade cards | 3 | 0 | missing | LIST |
@@ -566,7 +566,7 @@
 | Set-up in own band | exception: some cards place friends anywhere near one ship or change placing order | in | box-x19-test.js dorne, u_hyper |
 | Attack on your turn only | exception: one talent lets an ally spend the lock, one card guesses enemy dials | in | box-x19-test.js u_sync, u_tamor |
 
-### Large ship: trader cruiser (2017, off: not finished yet): not started
+### Large ship: trader cruiser (2017, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -574,13 +574,13 @@
 | Ship models in the box set | 2 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
 | New pilot cards, Trader cruiser | 1 | 0 | missing | LIST |
-| New pilot cards, Gnat | 4 | 0 | missing | LIST |
+| New pilot cards, Gnat | 4 | 4 | in | LIST |
 | New hardpoint upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
-| New title upgrade cards | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 2 | part: the others belong to the huge ship | LIST |
+| New title upgrade cards | 4 | 1 | part: the others belong to the huge ship | LIST |
 | New cargo upgrade cards | 2 | 0 | missing | LIST |
-| New modification upgrade cards | 1 | 0 | missing | LIST |
-| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| New cannon upgrade cards | 2 | 2 | in | LIST |
 | New team upgrade cards | 1 | 0 | missing | LIST |
 | Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
 | Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
@@ -589,7 +589,7 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Bombs are the only dropped tokens | adds: container and cargo tokens | missing: token rules not public (web search) |  |
-| Upgrades fixed after squad building | exception: some crew swap an equipped card during play | missing |  |
+| Upgrades fixed after squad building | exception: some crew swap an equipped card during play | part: the second such crew card belongs to a huge ship | box-x20-test.js u_fence |
 
 ### Wave 11 (2017, on by default): incomplete
 
