@@ -487,8 +487,20 @@ function renderDock() {
 }
 function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'On grey, trunk or red. 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
 var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'On grey, trunk or red. 3 colours around: 5.' };
+// the first time (once per device) a new kind of piece from an extra can be taken: one short line, kept for that turn
+function newExtra() {
+  if (!G) return '';
+  var key = G.turn && JSON.stringify([G.cur, G.seats[G.cur].board]);
+  if (UI.newX && UI.newX.key === key) return UI.newX.t;
+  var seen = {}; try { seen = JSON.parse(localStorage.getItem('mf_seen_extras') || '{}'); } catch (e) { }
+  var k = G.refuge && !seen.refuge ? 'refuge' : !seen.echo && E.on('echo') && G.row.some(function (id) { return id && E.card(id).echo; }) ? 'echo' : '';
+  if (!k) return '';
+  seen[k] = 1; try { localStorage.setItem('mf_seen_extras', JSON.stringify(seen)); } catch (e) { }
+  UI.newX = { key: key, t: k === 'refuge' ? 'New: refuge tiles. Build one for more points.' : 'New: echo cards. 5 points beside an animal.' };
+  return UI.newX.t;
+}
 function renderLine() {   // one instruction (bold) and one short reason; during a rival's turn: what it does, then the result
-  var b = '', t = '', T = G.turn, s = E.seat(), c = T.hand[UI.sel && UI.sel.kind === 'tok' ? UI.sel.h : 0] || T.hand[0];
+  var b = '', t = '', T = G.turn, s = E.seat(), c = T.hand[UI.sel && UI.sel.kind === 'tok' ? UI.sel.h : 0] || T.hand[0], nw = !s.ai && UI.mode !== 'journey' && UI.mode !== 'tut' && UI.mode !== 'first' && !UI.say && T.took < 0 ? newExtra() : '';
   if (G.over) b = 'The valley is finished';
   else if (UI.say) { b = UI.say.b; t = UI.say.s; }
   else if (s.ai) b = s.name + '\'s turn';
@@ -503,7 +515,7 @@ function renderLine() {   // one instruction (bold) and one short reason; during
     var gl = $$('#map .glow').length, pl = $$('#map .plan').length, sc = UI.sel.ci === 'S' ? s.spirit.id : s.cards[UI.sel.ci].id, nm = E.card(sc).echo ? 'echo' : E.card(sc).name.split(' ').pop().toLowerCase();
     b = gl ? 'The ' + nm + ' can move in: tap a yellow hex' : pl ? 'Build the faded tokens first' : 'This habitat no longer fits'; t = gl ? (T.took >= 0 && !T.hand.length ? 'It scores and stays. End turn leaves it out.' : 'It scores and stays there.') : pl ? 'Tap the card again to go on.' : 'Tap another card or a token.';
   }
-  else if (T.took < 0) { b = 'Tap a pocket: take 3 tokens'; var ei = endInfo(); t = UI.said || (window.FG && FG.text()) || (!s.turns ? G.side === 'C' ? 'Buildings pay 8 with 4 colours around. Nothing fits in the city hole.' : G.side === 'D' ? 'Dry land pays only once water lies beside it.' : 'Most points win: landscapes and animals.' : ei ? ei.t : UI.recap || (E.active(s) >= 4 ? '' : !T.tookCard ? G.refuge && !T.tookRefuge ? 'You may also invite an animal and take a refuge.' : 'You may also invite one animal.' : '')); }
+  else if (T.took < 0) { b = 'Tap a pocket: take 3 tokens'; var ei = endInfo(); t = UI.said || (window.FG && FG.text()) || nw || (!s.turns ? G.side === 'C' ? 'Buildings pay 8 with 4 colours around. Nothing fits in the city hole.' : G.side === 'D' ? 'Dry land pays only once water lies beside it.' : 'Most points win: landscapes and animals.' : ei ? ei.t : UI.recap || (E.active(s) >= 4 ? '' : !T.tookCard ? G.refuge && !T.tookRefuge ? 'You may also invite an animal and take a refuge.' : 'You may also invite one animal.' : '')); }
   else if (T.hand.length) { b = 'Place ' + A1[c] + ' on a yellow hex'; t = $$('#map .refg').length ? 'The hex with the blue ring builds your refuge.' : UI.said || tokenTip(c); }
   else { b = 'All placed. End your turn'; t = UI.said; }
   var ln = $('#line'); ln.classList.remove('long'); ln.innerHTML = '<b>' + esc(b) + '</b>' + (t ? ' <span>' + esc(t) + '</span>' : ''); if (ln.offsetHeight > $('#trow').clientHeight - 6) ln.classList.add('long'); $('#tray').classList.toggle('rv', !!((UI.busy || s.ai) && !G.over));
@@ -729,41 +741,49 @@ function showResults() {
 function showTitle() {
   clearTimeout(UI.aiT); UI.go = UI.next = UI.say = UI.look = UI.recap = UI.actor = null; UI.said = ''; UI.busy = false; UI.foeOpen = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
   var st = $('#start'); st.hidden = false; var hasSave = false; try { hasSave = !!localStorage.getItem('mf_save'); } catch (e) { }
-  var c = UI.setup || (UI.setup = Object.assign({ mode: 'quick', ai: 'easy', side: 'A', spirits: false, np: 2 }, boxesLoad()));
+  var c = UI.setup || (UI.setup = Object.assign({ mode: 'quick', ai: 'easy', np: 2 }, boxesLoad()));
   var deco = '<svg class="tdeco" viewBox="0 0 360 170" aria-hidden="true">' + ART.defs('t') +
     '<path d="M0,120 C60,80 120,130 180,95 C240,60 300,110 360,80 L360,170 L0,170Z" fill="#cfe5c4" filter="url(#tsh2)"/>' +
     '<path d="M0,140 C80,115 150,150 220,125 C280,105 320,135 360,120 L360,170 L0,170Z" fill="#a9d39a" filter="url(#tsh2)"/>' +
     ART.terrain(['mount', 'mount', 'mount'], 62, 104, 42, 't') + ART.terrain(['trunk', 'trunk', 'leaf'], 300, 104, 42, 't') + ART.terrain(['mount', 'build'], 226, 118, 38, 't') + ART.terrain(['water'], 146, 122, 38, 't') +
     ART.cube('heron', 104, 146, 34, null, 't') + ART.cube('fox', 186, 150, 34, null, 't') + '</svg>';
   var seg = function (name, vals, cur) { return '<div class="seg" role="group" aria-label="' + name + '">' + vals.map(function (v) { return '<button type="button" data-set="' + name + '" data-v="' + v[0] + '" class="' + (String(cur) === String(v[0]) ? 'on' : '') + '">' + v[1] + '</button>'; }).join('') + '</div>'; };
-  var known = FG.done(), first = '<button type="button" class="btn big' + (known ? '' : ' primary') + '" id="tutB">First game<small>' + (FG.saved() ? 'Go on where you stopped' : 'Learn while you play') + '</small></button>', play = '<button type="button" class="btn big' + (known ? ' primary' : '') + '" id="goB">Play<small>The full game</small></button>';   // the real game is lit once the first game is done
+  var ex = extrasOf(c), nxTxt = ex.length ? 'With ' + ex.length + ' extra' + (ex.length > 1 ? 's' : '') : 'Base box only';
+  var known = FG.done(), first = '<button type="button" class="btn big' + (known ? '' : ' primary') + '" id="tutB">First game<small>' + (FG.saved() ? 'Go on where you stopped' : 'Learn while you play') + '</small></button>', play = '<button type="button" class="btn big' + (known ? ' primary' : '') + '" id="goB">Play<small>' + nxTxt + '</small></button>';   // the real game is lit once the first game is done
   st.innerHTML = '<div class="tcard">' + deco + '<h1>Meadowfold</h1><p class="sub">Build a valley, invite its animals. Most points win.</p>' +
     '<div class="tbtns">' + (hasSave ? '<button type="button" class="btn big" id="resB">Continue game</button>' : '') + (known ? play + '<div class="twob">' + first : first + '<div class="twob">' + play) + (window.JY ? '<button type="button" class="btn big" id="joB">Journey<small>' + JY.where() + '</small></button>' : '') + '</div></div>' +
-    '<details class="opts"' + (UI.optOpen ? ' open' : '') + '><summary>Game options: ' + esc(optSum(c)) + '</summary><div class="setup"><label>Players</label>' + seg('mode', [['quick', 'Vs computer'], ['solo', 'Solo'], ['hot', 'Pass & play']], c.mode) +
+    '<details class="opts"' + (UI.optOpen ? ' open' : '') + '><summary>Game options: ' + esc(optSum(c)) + '</summary><div class="setup">' +
+    '<div class="xsum"><p>' + esc(ex.length ? 'With ' + ex.length + ' extra' + (ex.length > 1 ? 's' : '') + ': ' + ex.join(', ') : 'Base box only') + '</p><div class="xbtns"><button type="button" class="btn" id="baseB">Base box only</button><button type="button" class="btn" id="allB">All extras</button></div></div>' +
+    '<label>Players</label>' + seg('mode', [['quick', 'Vs computer'], ['solo', 'Solo'], ['hot', 'Pass & play']], c.mode) +
     (c.mode === 'quick' ? '<label>Computer</label>' + seg('ai', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) + '<label>Rivals</label>' + seg('np', [[2, '1'], [3, '2'], [4, '3']], c.np) : '') +
     (c.mode === 'hot' ? '<label>Players</label>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], c.np) : '') +
-    '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands']], c.valley ? '' : c.side) +
+    '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands'], ['C', 'C: city'], ['D', 'D: dry land'], ['S', 'Surprise me']], c.side) +
     '<label>Spirit cards</label>' + seg('spirits', [['false', 'Off'], ['true', 'On']], c.spirits) +
     '<h3 class="xh">Extra boxes</h3>' + BOXES.map(function (b) { return '<label>' + b.name + '</label>' + seg(b.k, b.opts, c[b.k] || b.opts[0][0]); }).join('') +
     '<div class="optgo"><button type="button" class="btn primary big" id="goO">Play with these</button></div></div></details></div>';
-  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'side') c.valley = ''; if (k === 'gift' && v) c.spirits = true; if (k === 'spirits' && !c.spirits) c.gift = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; var at = $('.setup').scrollTop; showTitle(); $('.setup').scrollTop = at; if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
+  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'gift' && v) c.spirits = true; if (k === 'spirits' && !c.spirits) c.gift = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; var at = $('.setup').scrollTop; showTitle(); $('.setup').scrollTop = at; if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
   $('#goB').onclick = $('#goO').onclick = function () { startFromSetup(); };
+  var setAll = function (on) { BOXES.forEach(function (b) { c[b.k] = on ? '1' : ''; }); c.spirits = on; boxesSave(c); UI.optOpen = true; showTitle(); };
+  $('#baseB').onclick = function () { setAll(false); };
+  $('#allB').onclick = function () { setAll(true); };
   if (window.JY) $('#joB').onclick = function () { JY.map(); };
   $('#tutB').onclick = function () { FG.start(); };
   var rb = $('#resB'); if (rb) rb.onclick = function () { if (!load()) newGame(); };
 }
-function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & play' }[c.mode]; return m + (c.mode === 'quick' ? ', ' + c.ai.toLowerCase() + ', ' + (c.np - 1) + (c.np > 2 ? ' rivals' : ' rival') : c.mode === 'hot' ? ', ' + c.np + ' players' : '') + ', side ' + (c.valley || c.side) + (c.spirits ? ', spirits' : '') + BOXES.map(function (b) { return b.k !== 'valley' && c[b.k] ? ', ' + b.short : ''; }).join(''); }
-// the extra boxes: one switch each, all off at first, the choice is remembered
-var BOXES = [{ k: 'valley', name: 'New valleys', opts: [['', 'Off'], ['C', 'C: city'], ['D', 'D: dry land']] },
-  { k: 'three', name: 'Three-colour homes', short: 'three-colour homes', opts: [['', 'Off'], ['1', 'On: 10 animals']] },
+function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & play' }[c.mode]; return m + (c.mode === 'quick' ? ', ' + c.ai.toLowerCase() + ', ' + (c.np - 1) + (c.np > 2 ? ' rivals' : ' rival') : c.mode === 'hot' ? ', ' + c.np + ' players' : '') + ', side ' + (c.side === 'S' ? 'surprise' : c.side) ; }
+// the extra boxes: one switch each. On by default; the whole choice (spirits and side too) is remembered once the player changes a switch.
+var BOXES = [{ k: 'three', name: 'Three-colour homes', short: 'three-colour homes', opts: [['', 'Off'], ['1', 'On: 10 animals']] },
   { k: 'refuge', name: 'Refuges', short: 'refuges', opts: [['', 'Off'], ['1', 'On: 10 tiles']] },
   { k: 'echo', name: 'Echo cards', short: 'echoes', opts: [['', 'Off'], ['1', 'On: 10 cards']] },
   { k: 'gift', name: 'Launch gift', short: 'launch gift', opts: [['', 'Off'], ['1', 'On: 1 more spirit']] }];
-function boxesOn(c) { var o = {}; BOXES.forEach(function (b) { if (b.k !== 'valley' && c[b.k]) o[b.k] = true; }); return o; }
-function boxesLoad() { try { var d = JSON.parse(localStorage.getItem('mf_boxes') || '{}'), o = {}; BOXES.forEach(function (b) { if (b.opts.some(function (x) { return x[0] && x[0] === d[b.k]; })) o[b.k] = d[b.k]; }); if (o.gift) o.spirits = true; return o; } catch (e) { return {}; } }
-function boxesSave(c) { var o = {}; BOXES.forEach(function (b) { if (c[b.k]) o[b.k] = c[b.k]; }); try { localStorage.setItem('mf_boxes', JSON.stringify(o)); } catch (e) { } }
+var BOX_DEF = { three: '1', refuge: '1', echo: '1', gift: '1', spirits: true, side: 'A' };
+// what is on, in the order the summary lists it: the four boxes, then spirit cards
+function extrasOf(c) { var on = []; if (c.three) on.push('three-colour homes'); if (c.refuge) on.push('refuges'); if (c.echo) on.push('echoes'); if (c.gift) on.push('launch gift'); if (c.spirits) on.push('spirits'); return on; }
+function boxesOn(c) { var o = {}; BOXES.forEach(function (b) { if (c[b.k]) o[b.k] = true; }); return o; }
+function boxesLoad() { var o = Object.assign({}, BOX_DEF); try { var d = JSON.parse(localStorage.getItem('mf_boxes2') || 'null'); if (d && typeof d === 'object') { BOXES.forEach(function (b) { if (d[b.k] === '' || d[b.k] === '1') o[b.k] = d[b.k]; }); if (typeof d.spirits === 'boolean') o.spirits = d.spirits; if (/^[ABCDS]$/.test(d.side)) o.side = d.side; } } catch (e) { } return o; }
+function boxesSave(c) { var o = { spirits: !!c.spirits, side: c.side }; BOXES.forEach(function (b) { o[b.k] = c[b.k] ? '1' : ''; }); try { localStorage.setItem('mf_boxes2', JSON.stringify(o)); } catch (e) { } }
 function startFromSetup() {
-  var c = UI.setup, side = c.valley || c.side; UI.mode = c.mode;
+  var c = UI.setup, side = c.side === 'S' ? 'ABCD'.charAt(Math.floor(Math.random() * 4)) : c.side; UI.mode = c.mode;
   if (c.mode === 'solo') return newGame(Object.assign(boxesOn(c), { np: 1, humans: 1, side: side, spirits: c.spirits }));
   if (c.mode === 'hot') return newGame(Object.assign(boxesOn(c), { np: c.np, humans: c.np, side: side, spirits: c.spirits, seats: Array.apply(null, Array(c.np)).map(function (x, i) { return { name: 'Player ' + (i + 1), ai: null }; }) }));
   var names = ['You', 'Wren', 'Basil', 'Juniper'];

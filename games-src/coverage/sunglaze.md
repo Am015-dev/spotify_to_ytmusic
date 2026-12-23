@@ -62,7 +62,7 @@
 | Marker taken when the floor is already full (not covered by the book) |  | ours: last floor tile goes to the lid, the marker takes its space | sim/boxes.test.js B3 |
 | Blank side: two rounds with no tile set end the game (not in the book) |  | ours: our guard against an endless game | sim/rules.test.js "two rounds without a tile set end the game" |
 
-### Prism tiles (wild tiles promo) (2017, off by default): incomplete
+### Prism tiles (wild tiles promo) (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@
 | +10 per colour with all 5 tiles | exception: a wild tile never counts as a colour, so a covered colour space loses that bonus | in | sim/boxes.test.js P6 |
 | Blank wall side with wild tiles (book only speaks of the painted side for the colour space) | combination: we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour | ours: the sheet only speaks of the painted side: a prism from a colour rack counts as that colour, one from an all-prism rack as none | sim/boxes.test.js P7 |
 
-### The two odd kilns and doubling chips (2018, off by default): complete
+### The two odd kilns and doubling chips (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@
 | Wall-tiling may be simultaneous | replaces: it is done in turn order, clockwise from the first player | in | sim/boxes.test.js O7 |
 | A placed tile scores its lines | adds: once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip | in | sim/boxes.test.js O5 O6 |
 
-### Glass-frame boards (2020, off by default): incomplete
+### Glass-frame boards (2020, off: a board side, chosen under Wall; part of Surprise me): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@
 | Bonus side: end bonuses 2 / 7 / 10 | replaces: 3 per row, 10 per column, 12 per colour; no x2 spaces | in | sim/boxes.test.js G4 |
 | End, winner and tie-break | adds: unchanged | in | logic-test.js R58 R59 R60; sim/boxes.test.js G7 |
 
-### Five gold kilns (from a later special edition of the base game) (2022, off by default): incomplete
+### Five gold kilns (from a later special edition of the base game) (2022, off: one special kiln set at a time, odd kilns are on): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -143,7 +143,7 @@
 | Two gold kilns act on each other at set-up | combination: order is not stated | not public: searched the edition rule book and a reference site; ours: first the extra tile, then the pulls in ring order | sim/boxes.test.js K2 |
 | Keeping and sharing kilns | combination: same function as the two kilns of x2; using both boxes together is not stated | not public: searched both rule sheets; ours: one kiln box at a time, so they never meet |  |
 
-### Two festival kilns (promo set) (2026, off by default): incomplete
+### Two festival kilns (promo set) (2026, off: one special kiln set at a time, odd kilns are on): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -159,7 +159,7 @@
 | Any kiln may be taken from | exception: big kiln may not be taken from while any other kiln still has tiles (the middle does not block it) | in | sim/boxes.test.js M3 |
 | Both special kilns in one game | combination: the sheet speaks of replacing one kiln with one of your choice; two at once is not stated | not public: searched the promo rule sheet; ours: one of the two at a time, as the sheet words it |  |
 
-### Cosmetic extras (not public, off by default): not started
+### Cosmetic extras (not public, off: not finished yet): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

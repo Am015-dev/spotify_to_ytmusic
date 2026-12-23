@@ -154,7 +154,7 @@ function reasonFor(s,m){const q=G.q,k=q.kind;
 function adviseOrder(s,mv){const me=s,V=UI.V;const known=r=>{let t=0;for(const id of V.reg[r].down)if(id>=0&&ownerOf(id)===me)t+=cinfo(id).strength;for(const id of V.reg[r].up)if(ownerOf(id)===me)t+=cinfo(id).strength;return t+V.pl[me].supp.r[r]};
   const rs=[0,1,2].sort((a,b)=>known(b)-known(a));const m=mv.find(x=>x.order&&x.order.join()===rs.join());if(!m)return null;
   return {m,why:'Your strongest region fights first ('+rs.map(r=>REG[r].replace('The ','')+' '+known(r)).join(', then ')+'), so a win there comes before rivals can move cards.'}}
-function tacUses(seat,id){const i=DD.TACTICS[G.pl[seat].fac].findIndex(t=>t.id===id);if(i<0)return '';const def=DD.TACTICS[G.pl[seat].fac][i],t=G.pl[seat].tac[i];return def.mk>0?t.mk+' use'+(t.mk===1?'':'s')+' left, once a round':'once per game'}
+function tacUses(seat,id){const i=TB.tacs(G,seat).findIndex((t,i)=>t.id===id&&!G.pl[seat].tac[i].gone);if(i<0)return '';const def=TB.tacs(G,seat)[i],t=G.pl[seat].tac[i];return def.mk>0?t.mk+' use'+(t.mk===1?'':'s')+' left, once a round':'once per game'}
 // one short line per Council for the Govern rows (<= 8 words)
 const CSHORT={relics:'Its votes become Influence at a Herald Reward.',secrets:'Its votes place markers that claim location bonuses.',oaths:'Its votes bring Supporters home in Autumn.'};
 const CPLAIN={relics:'claim your Herald Reward to cash in your cards here. You get 1 Influence per vote, at most 3.',secrets:'in Autumn you place markers on locations. Five on one location claim its bonus.',oaths:'in Autumn you bring Supporters back to your board, one per vote, at least two.'};

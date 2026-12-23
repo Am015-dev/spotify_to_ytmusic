@@ -43,7 +43,7 @@ const me_ = () => G.pl.findIndex(p => p.human), myTurn_ = () => G.active === me_
 const cnt_ = () => { const c = {}; G.dice.forEach(d => { c[d.f] = (c[d.f] || 0) + 1 }); return c };
 const COACH_TIPS = [
   { id: 'goal', rules: ['setup', 'goal', 'roll3'], head: 'How you win (real games: 20 ★)', ms: 14000, say: 'Be first to 6 ★, or the last one standing.', html: '<ul class="ppaim nocut"><li>Three of a kind scores: three 3s = 3 ★.</li><li>Holding Downtown pays +2 ★ a turn.</li><li>HIT dice knock hearts off rivals.</li></ul>', when: () => myTurn_() && G.phase === 'roll' && G.dice.length },
-  { id: 'faces', rules: ['faces'], say: 'Each die says what it does. STAR, ENERGY, HEAL or HIT.', when: () => myTurn_() && G.phase === 'roll' && G.dice.length && G.rolls <= 2 },
+  { id: 'faces', rules: ['faces'], say: 'A die shows 1, 2, 3, energy, a heart or claws.', when: () => myTurn_() && G.phase === 'roll' && G.dice.length && G.rolls <= 2 },
   { id: 'preview', rules: ['preview'], say: 'The yellow line shows what these dice would score now.', when: () => myTurn_() && G.phase === 'roll' && G.dice.length && G.rolls <= 2 },
   { id: 'keep', rules: ['keep', 'rekeep'], say: 'Tap dice to keep them. Then Roll the rest.', when: () => myTurn_() && G.phase === 'roll' && G.rolls >= 1 && G.dice.length },
   { id: 'pair', rules: ['pair', 'triple'], say: 'A pair scores nothing. Three of a kind scores stars.', when: () => myTurn_() && G.phase === 'roll' && ['1', '2', '3'].some(f => cnt_()[f] === 2) },

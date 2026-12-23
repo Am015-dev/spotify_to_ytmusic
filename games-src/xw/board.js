@@ -9,8 +9,8 @@ const R=document.documentElement;
 const v3=()=>typeof V3!=='undefined'&&V3.on&&!!V3.camera;
 const net=()=>typeof NET!=='undefined'&&NET.on;
 const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO],L:[LICO(-1),LICO(1)],H:[HICO(-1),HICO(1)]};
-const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
-const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
+const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',RA:'⟳',CC:'▣',QT:'✹',CK:tok('evade'),EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
+const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',RA:'Turn arc',CC:'Cargo',QT:'Quake',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
 const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',SA:'fly again, no attack',PR:'a dodge for the shuttle',skip:'do nothing'};   // what it gives, in a few words
 const off=/[?&]bf=0/.test(location.search||'');// ?bf=0: the older dock interface
 function want(){return !off&&!!(window.PHN&&PHN.on&&(!PHN.land||(typeof tutOn==='function'&&tutOn()))&&v3())}   // the lesson keeps the board-first layer in landscape too: every step points at the board
@@ -222,8 +222,8 @@ const WIDE=()=>innerWidth>=1200&&innerWidth>innerHeight*1.4;
 function sideMats(k){let e=$('bfside');const wide=WIDE();R.classList.toggle('bf-wide',wide);const on=wide||!!G&&(k==='target'||k==='fly'||k==='watch'||k==='sub'||k==='plan'&&!BF.sel)&&!PHN.pop;   // on a phone the pilot cards lie in the tray whenever the dial, the dice or the actions do not need it
   if(!on){if(e)e.hidden=true;return}
   if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;e.className=wide?'':'strip';if(!wide)e.style.maxHeight=(reserve()-(bar?bar.offsetHeight:90)-6)+'px',e.style.setProperty('--y',G.ships.filter(s=>s.side===me()).length),e.style.setProperty('--e',G.ships.filter(s=>s.side!==me()).length);
-  const k0=me(),card=s=>{const art=typeof paintedShip==='function'&&paintedShip(s)||typeof shipArt==='function'&&shipArt(s),hp=Math.max(0,s.hull-hullDmg(s)),tk=[s.stress?tok('stress')+s.stress:'',s.focus?tok('focus')+s.focus:'',s.evade?tok('evade')+s.evade:'',s.cloak?'cloaked':'',s.tl&&ship(s.tl)?tok('lock')+esc(shortName(ship(s.tl))):''].filter(Boolean).join(' ');
-    return `<button type="button" class="scard${s.alive?'':' dead'}${G.cur===s.id&&G.phase!=='plan'?' on':''}" data-card-ship="${s.id}" aria-label="${esc(s.name)}: open the ship card"><b>${esc(shortName(s))}</b>${wide&&art?`<img src="${art}" alt="">`:''}<span>${s.alive?`${tok('hull')}${hp}/${s.hull}${s.shMax?` ${tok('shield')}${s.sh}/${s.shMax}`:''}`:'destroyed'}</span><span>${die('hit','atk')}${primary(s)} ${die('evade','def')}${agility(s)} <small>skill ${psOf(s)}</small></span>${tk?`<span>${tk}</span>`:''}</button>`};
+  const k0=me(),card=s=>{const art=typeof paintedShip==='function'&&paintedShip(s)||typeof shipArt==='function'&&shipArt(s),hp=Math.max(0,s.hull-hullDmg(s)),tk=[s.stress?tok('stress')+s.stress:'',s.focus?tok('focus')+s.focus:'',s.evade?tok('evade')+s.evade:'',s.cloak?'cloaked':'',...TOKWORD(s).map(t=>`<small>${esc(t.split(':')[0])}</small>`),s.tl&&ship(s.tl)?tok('lock')+esc(shortName(ship(s.tl))):''].filter(Boolean).join(' ');
+    return `<button type="button" class="scard${s.alive||s.docked?'':' dead'}${G.cur===s.id&&G.phase!=='plan'?' on':''}" data-card-ship="${s.id}" aria-label="${esc(s.name)}: open the ship card"><b>${esc(shortName(s))}</b>${wide&&art?`<img src="${art}" alt="">`:''}<span>${s.alive?`${tok('hull')}${hp}/${s.hull}${s.shMax?` ${tok('shield')}${s.sh}/${s.shMax}`:''}`:s.docked?'docked':'destroyed'}</span><span>${die('hit','atk')}${primary(s)} ${die('evade','def')}${agility(s)} <small>skill ${psOf(s)}</small></span>${tk?`<span>${tk}</span>`:''}</button>`};
   const h=[k0,1-k0].map((k,i)=>`<section class="${i?'e':'y'}"><h3>${i?'Rival':mineS({side:k0})?'You':'Side 1'}</h3>${G.ships.filter(s=>s.side===k).map(card).join('')}</section>`).join('');if(e._h!==h){e._h=h;e.innerHTML=h}}
 function topLine(k){sideMats(k);if(!G||G.round<1){top.innerHTML='';top._h='';return}const k0=me();
   const n=side=>alive().filter(s=>s.side===side).length,sum=(side,f)=>alive().filter(s=>s.side===side).reduce((a,s)=>a+f(s),0);
@@ -249,7 +249,7 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
       if(sug===i&&(pick==null||(pick!==sug&&typeof tutStaged==='function'&&tutStaged())))BF.fingT=it.el});
     BF.mark[s.id]=GOLD;legend('<b class="g">●</b> easy <b class="r">●</b> hard · '+SHOOT+' enemy ahead · <b class="rk">!</b> rock · <b class="rk">off mat!</b> lost');
     setHint(pick==null?`Tap where ${esc(shortName(s))} flies`:all?'Ready? Tap <b>Fly</b>':'Tap your next ship')}
-  else setHint(all?'Ready? Tap <b>Fly</b>':`Round ${G.round}: tap ${my.length>1?'a glowing':'your'} ship`);
+  else setHint(all?'Ready? Tap <b>Fly</b>':`Round ${G.round}: tap ${my.length>1?'a glowing':'your'} ship`+newShip());
   setBtns(`<button class="btn" data-bf="auto" aria-label="Suggested moves for every ship">★ Auto</button><button class="btn primary big" data-bf="fly" ${all?'':'disabled'}>Fly ▶</button>`);
   if(all&&!BF.sel)BF.fingT=btns.querySelector('[data-bf="fly"]');if(typeof tutPlanHook==='function'){const f=tutPlanHook();if(f)BF.fingT=f}finger(BF.fingT)}
 // ---- the secret dial: a grid of the moves (row = speed). Nothing is picked for you; a picked move is shown on the mat with what it gives and what it risks ----

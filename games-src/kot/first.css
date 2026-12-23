@@ -1,6 +1,6 @@
 /* ===== First game (first.js): what is not taught yet is not on the table; one line; one window at the end of a stage ===== */
-html.fg1 #obmkt,html.fg2 #obmkt,html.fg1 #pacts [data-act="sweep"],html.fg2 #pacts [data-act="sweep"]{display:none!important}
-html.fg #bline,html.fg #bpc,html.fg #bsub,html.fg #docktitle,html.fg #preview .pairnote{display:none!important}
+html.fg1 #pacts [data-act="sweep"],html.fg2 #pacts [data-act="sweep"]{display:none!important}
+html.fg #bline,html.fg #bpc,html.fg #bpcln,html.fg #bsub,html.fg #docktitle,html.fg #preview .pairnote{display:none!important}
 #fgline{position:fixed;left:50%;top:calc(var(--sat,0px) + var(--ph-bar,52px) + 8px);transform:translateX(-50%);z-index:30;box-sizing:border-box;width:max-content;max-width:calc(100vw - 16px);padding:8px 16px;
   border-radius:12px;background:#fff8e6;color:#1f1730;border:2px solid #1f1730;box-shadow:0 3px 10px rgba(31,23,48,.35);font:700 16px/1.3 Nunito,sans-serif;text-align:center;text-wrap:balance;pointer-events:none}
 html:not(.ph) #fgline{top:72px;font-size:22px;padding:12px 26px;max-width:900px}
