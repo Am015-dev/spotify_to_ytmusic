@@ -1035,6 +1035,64 @@
    "mut": 0
   }
  ],
+ "meadowfold": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "mf-board",
+   "name": "Your turn: the pockets",
+   "ask": "Can you see pockets, valley and cards?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "mf-place",
+   "name": "Place a token",
+   "ask": "Do hexes glow and does placing work?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "mf-stack",
+   "name": "Stack a mountain",
+   "ask": "Can grey go on grey, not on water?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "mf-animal",
+   "name": "Settle an animal",
+   "ask": "Does the duck move in and score?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "mf-zoom",
+   "name": "Read an animal card",
+   "ask": "Is the big card clear?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "mf-rival",
+   "name": "Rival plays a turn",
+   "ask": "Does the rival play and pass back?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  }
+ ],
  "nebula-aces": [
   {
    "id": "menu",
