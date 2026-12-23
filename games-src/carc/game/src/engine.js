@@ -77,6 +77,7 @@ const SETN={
   go:'Gold',
   lb:'Little buildings',
   fl:'Gliders',
+  wr:'Wind roses',
   };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -88,6 +89,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
+  if(ex.wr)G.rose=null;   // the wind roses (switch ex.wr): the last full rose laid, {k:5,r,x,y}; see roseLaid
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
   if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
   if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
@@ -109,14 +111,17 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
    // the gold switch (ex.go): 16 bars; G.gold maps a tile key to its bars on the map, p.bars are the bars a seat holds (see goldShare)
    if(ex.go){G.gold={};G.goldLeft=16;for(const p of G.pl)p.bars=0}
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
+  // the wind roses (switch ex.wr) with no river: WR_CR starts the game in place of the normal start tile, which stays in the box
+  const wrStart=!!ex.wr&&!ex.river;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
-  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&start<0){start=t;continue}main.push(t)}}
+  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
     if(d.set==='river'&&ex.river){if(d.spring)spring=t;else if(d.lake)lake=t;else for(let c=0;c<d.c;c++)river.push(t)}});
   G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:1);
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
   else place(start,0,0,0);
+  if(ex.wr)G.rose=!ex.river&&TT[start].rose===5?{k:5,r:0,x:0,y:0}:null;   // WR_CR at the start is the first full rose (its own turn is 0)
   G.first=o.first!=null?o.first:o.draw?rnd(np):0;   // a normal game draws who starts; lessons, story and tests start with seat 1
   G.cur={p:G.first};lg(`A new game for ${np} players${exList()}.`,'big');if(o.draw)lg(`${P(G.first).nm} is drawn to start.`,'big');nextPlayer(true);if(typeof refresh==='function')refresh()}
 function exList(){const l=Object.keys(G.ex).filter(k=>G.ex[k]).map(k=>SETN[k]);return l.length?' with '+l.join(', '):''}
@@ -207,6 +212,7 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   const bk=m.b?m.b[0]:null,onNb=bk!==null&&bk!==key(m.x,m.y);
   if(onNb)doBridge({k:bk,a:m.b[1]});
   place(t,m.r,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';
+  if(G.ex.wr)roseLaid(t,m.r,m.x,m.y,c.p);
   if(m.b&&!onNb)doBridge({k:bk,a:m.b[1]});
   if(G.wyr&&TT[t].vol){G.wyr.at=c.k;if(G.wyr.aside.length){G.stack=shuffle(G.stack.concat(G.wyr.aside));G.wyr.aside=[]}lg('The wyrm wakes on the fire hill.','big');fx('wyrm',c.k)}
   if(wasRv){if(TT[t].V[0].length===1)G.rv=null;else G.rv={x:m.x,y:m.y,d:wasRv.nd,lt:wasRv.lt||G.rv.lt}}
@@ -219,6 +225,14 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   // the circus box: a circus tile laid after the first one is scored at the end of the turn (see endTurn); the first one puts the tent down
   if(G.cir&&TT[t].cir){if(G.cir.at==null&&!G.cir.out.length)moveTent(c.k);else if(G.cir.at!=null)c.circ=c.k}   // the first one: the tent; a later one: scored at the end of the turn (endTurn)
   preFig()}
+// the wind roses (switch ex.wr): a full rose (flag 5) laid becomes G.rose with its own turn r. A quarter tile (flag 0 NW, 1 NE, 2 SE, 3 SW)
+// laid in its own quarter pays its placer 3 at once. The offset from the rose is turned back by the rose's r quarter turns; the row and column count for both quarters.
+const inQuarter=(k,dx,dy)=>k===0?dx<=0&&dy<=0:k===1?dx>=0&&dy<=0:k===2?dx>=0&&dy>=0:dx<=0&&dy>=0;
+function roseLaid(t,r,x,y,p){if(TT[t].rose===5){G.rose={k:5,r,x,y};return}
+  const R=G.rose;if(!R||TT[t].rose==null||TT[t].rose>3)return;
+  let dx=x-R.x,dy=y-R.y;for(let i=0;i<R.r;i++){const z=dx;dx=dy;dy=-z}   // one quarter turn back per step
+  if(!inQuarter(TT[t].rose,dx,dy))return;
+  const o=P(p);o.score+=3;o.sc.extra+=3;lg(`${o.nm} lays “${TT[t].n}” in its own quarter of the wind rose: 3 points.`,'good');fx('score',{r:-1,pts:3,win:[p],by:p,fs:[],extra:'rose',k:key(x,y)})}
 // the questions before the figure step, asked one after the other (flags c.goldDone; the mage and robber switches do not exist here).
 // With no switch on it is the figure step alone: G.step='fig', or finishTurn when no figure can be placed.
 function preFig(){const c=G.cur;
@@ -995,6 +1009,8 @@ function checkInvariants(){const v=[];if(!G)return v;
     if(!G.tiles[k]||!TT[G.tiles[k].t].acr)v.push('acrobats off an acrobat tile '+k);else if(TT[G.tiles[k].t].br||G.tiles[k].t===ABX)v.push('acrobats on a bridged tile '+k)}
   if(G.spr&&G.spr.id&&G.spr.id.startsWith('acro:')){if(!acrOn(G.spr.k).includes(+G.spr.id.split(':')[2]))v.push('sprite names no acrobat on its tile')}
   else if(G.spr&&G.spr.id&&!G.figs.some(f=>f.s+f.k+f.p===G.spr.id&&G.sk[f.s]===G.spr.k))v.push('sprite names no figure on its tile');
+  // the wind roses: the last full rose is on the board
+  if(G.ex.wr&&G.rose&&!G.tiles[key(G.rose.x,G.rose.y)])v.push('rose off the board');
   if(!G.over&&sideToAct()<0)v.push('stuck');if(!G.over&&!validMoves().length)v.push('no legal move in '+G.step);return v}
 // rebuild the whole feature graph from the placed tiles and compare (slow; used by the tests)
 function rebuildCheck(){const save=G;const v=[];const H=JSON.parse(JSON.stringify(G));G=Object.assign({},H,{tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},stats:{placed:0,scored:{}}});

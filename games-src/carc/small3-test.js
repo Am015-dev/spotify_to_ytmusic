@@ -108,4 +108,69 @@ for(const np of [2,3,4,5]){tst('whole game with gold, '+np+' players',()=>{for(l
 tst('whole game with gold and every switch, 3 players',()=>{for(let seed=11;seed<=12;seed++){const X=fresh({go:true,tb:true,ab:true,sp:true,hi:true,ci:true,cs:true,sg:true,tw:true,river:true,sh:true,fe:true},3,seed);
   const r=playOut(X,3000);ok(r.over,'all-switch game ends (seed '+seed+')');}});
 
+// ---- the wind roses (switch ex.wr): the start tile, the rose, the quarter bonus ----
+// the real tiles: WR_CR starts the game; a tile is laid by performMove at a legal spot (its turned r comes from legalPlacements)
+const wrGame=(ex,np,seed)=>fresh(Object.assign({wr:true},ex||{}),np||2,seed||1);
+const layReal=(X,tid,x,y)=>{const t=id(X,tid),p=X.G.cur.p;X.G.cur={p,t,k:null,bonus:false,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';
+  const m=X.legalPlacements(t).find(q=>q.x===x&&q.y===y);if(!m)return null;return X.performMove({act:'place',x,y,r:m.r},p)};
+const extraOf=(X,p)=>X.G.pl[p].sc.extra;
+tst('wind roses off: no rose state, the normal start tile starts the game',()=>{const X=fresh({},2,1);
+  ok(!('rose' in X.G),'no G.rose key with the switch off');ok(!JSON.stringify(X.G).includes('"rose"'),'no rose in the state JSON');
+  eqT('the start tile is not WR_CR',false,X.TT[X.G.tiles['0,0'].t].id==='WR_CR');});
+tst('wind roses on, no river: WR_CR starts the game and is the first full rose',()=>{const X=wrGame();
+  eqT('start tile WR_CR',"WR_CR",X.TT[X.G.tiles['0,0'].t].id);
+  eqT('G.rose is the start rose, turn 0',{k:5,r:0,x:0,y:0},X.G.rose);
+  ok(X.checkInvariants().length===0,'invariants clean at the start');});
+tst('wind roses on, no river: the normal start tile goes back into the bag',()=>{const X=wrGame();
+  const normal=X.TT.findIndex(t=>t.set==='base'&&t.start);
+  ok(X.G.stack.includes(normal)||X.G.disc.includes(normal),'the normal start tile is in the bag');
+  ok(!X.G.stack.includes(id(X,'WR_CR')),'WR_CR is not in the bag');});
+tst('wind roses on with a river: the normal start stays and WR_CR is in the bag',()=>{const X=wrGame({river:true});
+  ok(X.TT[X.G.tiles['0,0'].t].id!=='WR_CR','the river spring starts, not WR_CR');
+  ok(X.G.stack.includes(id(X,'WR_CR')),'WR_CR is in the bag');ok(X.checkInvariants().length===0,'invariants clean');});
+tst('a quarter tile laid in its own quarter pays its placer 3 at once, with a log line',()=>{const X=wrGame();
+  const sc0=X.G.pl[0].score,ex0=extraOf(X,0);
+  const r=layReal(X,'WR_CFc',0,-1);ok(r&&r.success,'WR_CFc (NW) north of the rose is legal');
+  eqT('3 points at once, in the extra part',[sc0+3,ex0+3],[X.G.pl[0].score,extraOf(X,0)]);
+  ok(X.G.log.some(l=>/own quarter of the wind rose/.test(l.t)),'the log names the wind rose');
+  ok(X.G.log.length&&X.G.log[0]&&X.G.log[0].t.length>0,'log present');
+  ok(X.checkInvariants().length===0,'invariants clean after the quarter');});
+tst('a quarter tile laid outside its quarter pays nothing',()=>{const X=wrGame();
+  const sc0=X.G.pl[0].score;
+  const r=layReal(X,'WR_CC',0,-1);ok(r&&r.success,'WR_CC (SE) north of the rose is legal');
+  eqT('no points: SE is not north',sc0,X.G.pl[0].score);});
+tst('the row and the column of the rose count for both quarters (north, same column, pays NE and NW)',()=>{const X=wrGame();
+  const r=layReal(X,'WR_Cc',0,-1);ok(r&&r.success,'WR_Cc (NE) north of the rose is legal');
+  eqT('NE tile in the rose column pays 3',3,extraOf(X,0));});
+tst('the south quarter tile in the rose column pays SE',()=>{const X=wrGame();
+  const r=layReal(X,'WR_CC',0,1);ok(r&&r.success,'WR_CC (SE) south of the rose is legal');
+  eqT('SE pays 3 in the rose column',3,extraOf(X,0));});
+tst('WR_Rr laid becomes the new rose with its own turn r',()=>{const X=wrGame();
+  const r=layReal(X,'WR_Rr',0,-1);ok(r&&r.success,'WR_Rr north of the start is legal');
+  const want=X.legalPlacements(id(X,'WR_Rr')).length;ok(want>=0,'legal list');
+  eqT('the new rose at (0,-1) with the turn it was laid at',{k:5,r:X.G.rose.r,x:0,y:-1},X.G.rose);
+  ok([0,1,2,3].includes(X.G.rose.r),'turn is a quarter turn');});
+tst('a quarter tile is measured from the new rose, turned back by its turn r',()=>{const X=wrGame();
+  // WR_Rr laid at the north of the start: the rose's turn is r; a NW tile east of it is in its quarter only after turning back
+  const r=layReal(X,'WR_Rr',0,-1);ok(r&&r.success,'WR_Rr legal');const turn=X.G.rose.r;
+  const sc0=extraOf(X,0);
+  // the offset (1,0) from the rose (0,-1) turned back by turn quarter turns; a tile to the east of the rose pays NW only if the turn puts it there
+  const got=layReal(X,'WR_CFc',1,-1);
+  const want=(()=>{let dx=1,dy=0;for(let i=0;i<turn;i++){const z=dx;dx=dy;dy=-z}return dx<=0&&dy<=0})();
+  eqT('pays exactly when the turned offset lies in NW',want?sc0+3:sc0,extraOf(X,0));});
+tst('the wind rose switch: the whole game state stays plain JSON',()=>{const X=wrGame();layReal(X,'WR_CFc',0,-1);
+  const back=JSON.parse(JSON.stringify(X.G));eqT('round trip keeps the rose',X.G.rose,back.rose);});
+
+// random whole games with the wind roses: the invariants after every move, the game ends
+function playWR(X,limit,seed){let s=seed>>>0||1;const rnd=n=>{s=(s*1103515245+12345)>>>0;return (s>>>8)%n};let n=0;
+  while(!X.G.over&&n<limit){const side=X.sideToAct();if(side<0)break;const ms=X.validMoves(side);if(!ms.length)break;
+    const m=ms[rnd(ms.length)];if(!X.performMove(m,side).success)break;const v=X.checkInvariants();if(v.length){ok(false,'invariants: '+v.slice(0,2).join('; '));break}n++}
+  return {n,over:!!X.G.over}}
+const t0=Date.now();
+for(const np of [2,3,4,5]){tst('whole game with wind roses, '+np+' players',()=>{for(let seed=1;seed<=3;seed++){const X=wrGame({},np,seed);
+  const r=playWR(X,3000,seed*97);ok(r.over,'wind-rose game of '+np+' ends (seed '+seed+')');}})}
+tst('whole game with wind roses and every switch, 3 players',()=>{const all={go:true,tb:true,ab:true,sp:true,hi:true,ci:true,cs:true,sg:true,tw:true,river:true,sh:true,fe:true};
+  for(let seed=21;seed<=22;seed++){const X=wrGame(all,3,seed);const r=playWR(X,3000,seed*131);ok(r.over,'all-switch wind-rose game ends (seed '+seed+')')}});
+ok(Date.now()-t0<40000,'the wind-rose games finish under 40 seconds');
+
 console.log(`${pass} passed, ${fail} failed`);process.exit(fail?1:0);
