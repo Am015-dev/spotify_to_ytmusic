@@ -45,14 +45,14 @@ Object.assign(XVAL,{badFate:-1.5,huntTrade:.8,nearTok:-1,nearOff:.6,exhaustOurs:
 Object.assign(XTEXT,{badFate:()=>'the next old injury or trouble in the pile comes back now, if there is one',huntTrade:()=>'the first animal of the hunting grounds, if there is one, goes away for 1 food and 1 fur',nearTok:()=>'on 3 lands next to our camp the next good throw must be thrown again',nearOff:()=>'these marks are gone',
  exhaustOurs:()=>'one source of our own land is used up',luck3:()=>'a treasure, a trap and a creature wait on 3 lands next to our camp, and nobody knows which is where',look2:()=>'we look at 2 of the hidden marks',cloudNow:()=>'a rain cloud comes right now',mysOff:([,a])=>`nothing waits any more the next time we ${VERB[a]}`,mysRnd:([,a])=>tokText(a,'hid'),animalNow:()=>'we throw the animals die right now',noFinds:([,n])=>n===1?'the next new land gives no finds':`the next ${n} new lands give no finds`});
 // ---------- the crew of the ship: they never count as castaways ----------
-const boyUp=()=>X('boy')&&G.boy<5,onHorse=a=>X('horse')&&a.pw.includes('horse');
-const boyWx=(n,why)=>{if(!boyUp()||n<1)return;G.boy+=n;lg(G.boy>=5?`The Ship’s Boy dies (${why}). The others carry on.`:`The Ship’s Boy takes ${pl2(n)} (${why}).`,'bad')};
+const boyUp=()=>X('boy')&&G.boy<6,onHorse=a=>X('horse')&&(a.pw||[]).includes('horse');
+const boyWx=(n,why)=>{if(!boyUp()||n<1)return;G.boy+=n;lg(G.boy>=6?`The Ship’s Boy dies (${why}). The others carry on.`:`The Ship’s Boy takes ${pl2(n)} (${why}).`,'bad')};
 const pl2=n=>`${n} wound${n===1?'':'s'}`;
 const nextLand=()=>X('lookout')&&G.tileDeck.length?landWords(G.tileDeck[0]):'';
 FN.surgeon=()=>{if(!X('surgeon'))return;if(!G.herbS){G.herbS=1;lg('The Ship’s Surgeon picks a healing herb today.');return}const hurt=inCamp().some(c=>c.w)||G.fri&&!G.fri.dead&&G.fri.w;if(!hurt)return;G.herbS=0;healWho(1,'The Ship’s Surgeon has a herb. Who gets 1 life back?')};
 // ---------- the Missionary ----------
 INVENTIONS.mdiary={n:'Diary',kind:'personal',owner:'missionary',r:{fur:1},x:'In each morale phase the first player gains 1 extra determination.'};
-CHARS.missionary={n:'Missionary',x3:'sfolk',die:10,arrows:[9],up:[4],inv:'mdiary',skills:[
+CHARS.missionary={n:'Missionary',x3:'sfolk',die:11,arrows:[9],up:[4],inv:'mdiary',skills:[
  {k:'fresh',n:'Bless the Food',c:2,x:'No food spoils tonight.'},{k:'share',n:'A Good Word',c:1,x:'One castaway gives another any number of determination.'},
  {k:'mercy',n:'Mercy',c:3,x:'Throw one waiting morning card away. Nothing happens.'},{k:'calm',n:'Do Not Worry',c:2,x:'After a throw with a “?”: the surprise card does not come.'}]};
 PLANSKILLS.push('fresh','share','mercy');
@@ -62,6 +62,6 @@ Object.assign(XSKILL,{fresh:{why:()=>G.night.fresh?'already active':null,use(){G
 const ifLeft=te=>te&&te.length?`If it stays: ${opsText(te)}`:'It would do nothing.';
 FN.shareN=fr=>{const a=P(fr.a);ask(a.i,`How much does the ${a.nm} give?`,Array.from({length:a.det},(_,i)=>({l:`${a.det-i} determination`,frames:[{f:'fn',k:'shareGo',a:fr.a,b:fr.b,n:a.det-i}]})),{kind:'heal'})};
 FN.shareGo=fr=>{P(fr.a).det-=fr.n;P(fr.b).det+=fr.n;lg(`The ${P(fr.a).nm} gives ${fr.n} determination to the ${P(fr.b).nm}.`,'good')};
-FN.mercyGo=fr=>{const k=G.ev.threat[fr.i];G.ev.threat[fr.i]=null;if(k){G.ev.disc.push(k);lg(`${cname(k)} is gone. Nothing happens.`,'good')}};
+FN.mercyGo=fr=>{const k=G.ev.threat[fr.i];G.ev.threat[fr.i]=null;G.plan.acts=G.plan.acts.filter(a=>!(a.type==='threat'&&a.tgt===fr.i));if(k){G.ev.disc.push(k);lg(`${cname(k)} is gone. Nothing happens.`,'good')}};
 FN.calm=fr=>{const c=P(fr.c);c.det-=2;c.used.calm=1;fr.fr.d.q=false;fr.fr.forced=1;lg(`${c.nm}: “Do not worry.” No surprise card comes.`,'good');push(fr.fr)};
 XSKILL_AI.push(['mercy',()=>G.ev.threat[0]&&opsValue(CARD[G.ev.threat[0]].te)<-3],['fresh',c=>c.det>=5&&G.res.food-eatersNeed()>=2&&!has('cellar')]);
