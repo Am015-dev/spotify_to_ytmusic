@@ -15,7 +15,7 @@ const URL = 'file://' + __dirname + '/wildmark.html?fast=1';
       return best; }, sel); if (!r) return null; if (process.env.DBG) console.log(JSON.stringify(r)); await p.touchscreen.tap(r.cx, r.cy); return r; };
     let minSpot = 1e9, minTok = 1e9, noTap = 0;
     try {
-      await p.goto(URL); await p.locator('#playB').tap();
+      await p.goto(URL); for (const s of ['#quickB', '[data-act="xbase"]', '#backT', '#playB']) await p.locator(s).tap();
       const lvl = await p.evaluate(() => G.seats[1].ai); if (lvl !== 'gentle') { fails++; console.log(name, 'FAIL default rival is', lvl); }
       for (let t = 0; t < 20; t++) {
         await p.waitForFunction(() => window.G && !G.over && !G.seats[G.cur].ai && G.stage === 'pick' && document.querySelector('#mk .mt:not([disabled])'), null, { timeout: 30000 });
