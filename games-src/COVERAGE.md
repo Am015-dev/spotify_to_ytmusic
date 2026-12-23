@@ -155,9 +155,9 @@ Things and rules: how many are in with the published number and function. A box 
 | ochre-horizon | Moon outposts | 7 of 7 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The council | 10 of 11 | 13 of 13 | 0 | 1 | 0 | 0 | incomplete |
 | ochre-horizon | Head start, second helping | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
-| ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
-| ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
-| ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| ochre-horizon | The wide plain and the north sea | 6 of 7 | 5 of 5 | 0 | 0 | 0 | 1 | incomplete |
+| ochre-horizon | The north flats and the southern heights | 3 of 3 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
+| ochre-horizon | Goals and prizes box | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The lone rival | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
