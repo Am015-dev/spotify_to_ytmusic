@@ -107,7 +107,9 @@ function topSafe(){const s=$('#status'),b=boardEl();if(!s||!b||!s.offsetHeight)r
 const LESSON_BAND=156;   // phone: the lesson card lives in the band just above the hand (lessons.js phoneSlot), so the camera frames the target above it
 function lessonBand(){return innerWidth<700&&window.GXST&&GXST.active&&GXST.active()?Math.max(LESSON_BAND,(($('.gxst-inslot.gxst-win,.gxst-inslot.gxst-fail')||{}).offsetHeight||0)+8):0}   // the closing card is taller
 function botSafe(){const h=$('#hand'),rc=$('#recentre'),rh=rc&&rc.offsetHeight&&getComputedStyle(rc).bottom!=='auto'?rc.offsetHeight+14:0;if(!h||getComputedStyle(h).position!=='absolute')return rh+lessonBand();return h.offsetHeight+18+rh+lessonBand()}   // keep glows clear of the Recentre button too
-function frameCells(cells,cmin,cmax){UI.camBot=botSafe();const m=measure();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+// the spots of an extra step can lie far apart on a big map: then the view takes those round the first one, the arrows lead to the others
+function nearCells(cells,c){const o=[],a=cells[0];for(const q of cells.slice().sort((p,q)=>Math.hypot(p[0]-a[0],p[1]-a[1])-Math.hypot(q[0]-a[0],q[1]-a[1]))){o.push(q);if(!fitsAt(o,c)){const x=o.pop();if(o.length<2)return [x];break}}return o}
+function frameCells(cells,cmin,cmax){if(G&&!['place','fig'].includes(G.step)&&cells.length>1&&!fitsAt(cells,cmin))cells=nearCells(cells,cmin);UI.camBot=botSafe();const m=measure();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   if(innerWidth>=1024&&G&&G.order.length>1&&!UI.free){cmax=Math.min(cmax,UI.view.s*100);cmin=Math.min(cmin,cmax)}   // the board never zooms in by itself
   const top=topSafe(),bot=botSafe(),aw=m.W-24,ah=m.H-top-bot-12,c=Math.max(cmin,Math.min(cmax,Math.min(aw/(x1-x0+1),ah/(y1-y0+1)))),s=c/100;return {s,x:m.W/2-(x0+x1+1)/2*100*s,y:top+ah/2-(y0+y1+1)/2*100*s}}
 function aimCells(){const last=unkey(G.order[G.order.length-1]);const g=UI.legal.filter(q=>q.r===UI.rot).map(q=>{let rk=0;try{rk=pvRank(prevCalc(q.x,q.y,UI.rot))}catch(e){}return {q,rk,d:Math.hypot(q.x-last[0],q.y-last[1])}}).sort((a,b)=>a.d-b.d);
@@ -188,8 +190,12 @@ function edgeArrows(){const bd=boardEl();if(!bd)return;let box=bd.querySelector(
   const on=G&&!G.over&&myTurn('place')&&!UI.aiFly&&!UI.sel;const m=measure(),c=UI.view.s*100,top=Math.max(34,topSafe()),bot=m.H-botSafe(),side={l:[],r:[],t:[],b:[]};
   if(on)for(const g of $('#world').querySelectorAll('.glow')){if(g.style.visibility!=='hidden')continue;const gx=+g.dataset.x,gy=+g.dataset.y,x=gx*c+UI.view.x,y=gy*c+UI.view.y;
     const o={l:-x,r:x+c-m.W,t:top-y,b:y+c-bot};let k='l';for(const q in o)if(o[q]>o[k])k=q;side[k].push([gx,gy,x+c/2,y+c/2])}
+  // the choices of an extra step (buttons with class xp) that lie outside the view get the same arrows
+  const xr=[];if(G&&!G.over&&!on&&G.step!=='place'&&myTurn()&&!UI.aiFly&&!UI.show)for(const e of $('#ov').children){const q=e._o;if(!q||!e.classList.contains('fglow')||!e.classList.contains('xp'))continue;const [ox,oy]=toScreen(q.wx,q.wy),x=ox+q.dx,y=oy+q.dy;
+    if(x>=22&&x<=m.W-22&&y>=top+22&&y<=bot-22){xr.push({l:x-28,t:y-28,r:x+28,b:y+44});continue}
+    const o={l:-x,r:x-m.W,t:top-y,b:y-bot};let k='l';for(const z in o)if(o[z]>o[k])k=z;side[k].push([q.wx/100-.5,q.wy/100-.5,x,y])}
   box._side=side;
-  const br=bd.getBoundingClientRect(),avoid=[];if(on){for(const g of $('#world').querySelectorAll('.glow'))if(g.style.visibility!=='hidden'){const x=+g.dataset.x*c+UI.view.x,y=+g.dataset.y*c+UI.view.y;avoid.push({l:x,t:y,r:x+c,b:y+c})}
+  const br=bd.getBoundingClientRect(),avoid=xr;if(on||xr.length||Object.values(side).some(L=>L.length)){if(on)for(const g of $('#world').querySelectorAll('.glow'))if(g.style.visibility!=='hidden'){const x=+g.dataset.x*c+UI.view.x,y=+g.dataset.y*c+UI.view.y;avoid.push({l:x,t:y,r:x+c,b:y+c})}
     for(const r of fixedRects())avoid.push({l:r.left-br.left,t:r.top-br.top,r:r.right-br.left,b:r.bottom-br.top})}
   for(const k in side){let e=box.querySelector('[data-s='+k+']');const L=side[k];if(!L.length){if(e)e.hidden=true;continue}
     if(!e){e=document.createElement('button');e.type='button';e.className='gedge';e.dataset.s=k;e.addEventListener('click',ev=>{ev.stopPropagation();edgeGo(e.dataset.s)});box.appendChild(e)}
@@ -201,7 +207,7 @@ function edgeArrows(){const bd=boardEl();if(!bd)return;let box=bd.querySelector(
     for(let d=0;d<=Math.max(m.W,m.H);d+=12){for(const sg of d?[1,-1]:[1]){const x=vert?X:X+sg*d,y=vert?Y+sg*d:Y;if(x<4||x+w>m.W-4||y<top+2||y+h>bot-2)continue;if(!hit(x,y)){best=[x,y];break}}if(best)break}
     if(!best){e.hidden=true;continue}[X,Y]=best;avoid.push({l:X-4,t:Y-4,r:X+w+4,b:Y+h+4});e.style.transform='translate('+Math.round(X)+'px,'+Math.round(Y)+'px)'}}
 // goes to a square this very arrow counted (another set made two arrows send the view back and forth)
-function edgeGo(k){if(!myTurn('place'))return;sfx('click');const m=measure(),c=UI.view.s*100,cx=(m.W/2-UI.view.x)/c,cy=((topSafe()+m.H-botSafe())/2-UI.view.y)/c;
+function edgeGo(k){if(!myTurn())return;sfx('click');const m=measure(),c=UI.view.s*100,cx=(m.W/2-UI.view.x)/c,cy=((topSafe()+m.H-botSafe())/2-UI.view.y)/c;
   const L=(($('.gedges')||{})._side||{})[k]||[];if(!L.length)return;
   L.sort((a,b)=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy)-Math.hypot(b[0]+.5-cx,b[1]+.5-cy));UI.user=true;tweenView(focusView(L[0][0]+.5,L[0][1]+.5,c),380)}
 function spotWorld(k,l){const T=G.tiles[k],[x,y]=unkey(k),sp=rotP(buildGeo(T.t).spots[l],T.r);if(TSEG[T.t][l].ty==='M')return [x*100+80,y*100+70];return [x*100+sp[0],y*100+sp[1]]}   // on a priory the follower stands beside the church, not on it

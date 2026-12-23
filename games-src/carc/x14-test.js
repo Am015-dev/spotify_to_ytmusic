@@ -39,7 +39,7 @@ tst('endTurn: a fair tile that is not the last, and the turn goes on after the r
 
 // ---- step fairk ----
 tst('fairk: aim is always a move',()=>{const X=fresh({sl:true},2,7);fairOn(X,'SL_F',0);const m=X.validMoves(0);ok(m.some(x=>x.act==='fairk'&&x.kind==='aim'),'aim');});
-tst('fairk: knock is not a move with no figure on the map',()=>{const X=fresh({sl:true},2,8);fairOn(X,'SL_F',0);const m=X.validMoves(0);ok(!m.some(x=>x.act==='fairk'&&x.kind==='knock'),'no knock');eqT('only aim',1,m.length);});
+tst('fairk: knock is not a move with no figure on the map',()=>{const X=fresh({sl:true},2,8);fairOn(X,'SL_F',0);const m=X.validMoves(0);ok(!m.some(x=>x.act==='fairk'&&x.kind==='knock'),'no knock');eqT('aim and catch',2,m.length);});
 tst('fairk: knock is a move when a figure stands on the map',()=>{const X=fresh({sl:true},2,9);clear(X);lay(X,'SL_F',0,0,0);putFig(X,1,sOf(X,'0,0','F'));X.G.pl[1].sup.f--;
   X.G.tiles['0,0'];turnOn(X,'0,0',0);X.ev('endTurn()');const m=X.validMoves(0);ok(m.some(x=>x.act==='fairk'&&x.kind==='knock'),'knock');});
 tst('fairk: a granary (brn) alone does not make knock a move',()=>{const X=fresh({sl:true},2,10);clear(X);lay(X,'SL_F',0,0,0);X.G.figs.push({p:0,k:'brn',s:sOf(X,'0,0','F')});turnOn(X,'0,0',0);X.ev('endTurn()');
@@ -117,9 +117,10 @@ tst('swap: a throw on a laid tile with a rival follower opens swapw for the thro
   eqT('step swapw',"swapw",X.G.step);eqT('seat stays thrower',0,X.sideToAct());eqT('target',{s:X.G.figs[0].s,p:1,k:'f'},X.G.fair.tgt);});
 tst('swap: the throw picks the rival follower nearest the point, not the thrower own',()=>{const X=fresh({sl:true},2,45);clear(X);lay(X,'SL_F',0,0,0);putFig(X,0,sOf(X,'0,0','F'));putFig(X,1,sOf(X,'0,0','F'));turnOn(X,'0,0',0);X.ev('endTurn()');
   X.performMove({act:'fairk',kind:'swap'},0);const xy=X.figXY(X.G.figs[1]);X.performMove({act:'throw',x:xy[0],y:xy[1]},0);eqT('target seat 1',1,X.G.fair.tgt.p);});
-tst('swap: a throw off the laid tiles misses: a log line and the next seat',()=>{const X=fresh({sl:true},2,46);X.UI.sim=0;fairOn(X,'SL_F',0);X.performMove({act:'fairk',kind:'swap'},0);
-  eqT('ok',true,X.performMove({act:'throw',x:9.5,y:9.5},0).success);ok(X.G.step==='throw','still throw');eqT('seat 1 throws',1,X.sideToAct());ok(X.G.log.some(l=>/misses/.test(l.t)),'miss log');});
-tst('swap: a point on a laid tile with no rival follower misses',()=>{const X=fresh({sl:true},2,47);fairOn(X,'SL_F',0);X.performMove({act:'fairk',kind:'swap'},0);X.performMove({act:'throw',x:.5,y:.5},0);eqT('seat 1 throws',1,X.sideToAct());});
+tst('swap: a throw off the laid tiles misses: a log line and the next seat',()=>{const X=fresh({sl:true},2,46);X.UI.sim=0;clear(X);lay(X,'SL_F',0,0,0);putFig(X,1,sOf(X,'0,0','F'));turnOn(X,'0,0',0);X.ev('endTurn()');X.performMove({act:'fairk',kind:'swap'},0);
+  eqT('ok',true,X.performMove({act:'throw',x:2.5,y:2.5},0).success);ok(X.G.step==='throw','still throw');eqT('seat 1 throws',1,X.sideToAct());ok(X.G.log.some(l=>/misses/.test(l.t)),'miss log');});
+tst('swap: a point on a laid tile with no rival follower misses',()=>{const X=fresh({sl:true},2,47);clear(X);lay(X,'SL_F',0,0,0);putFig(X,0,sOf(X,'0,0','F'));turnOn(X,'0,0',0);X.ev('endTurn()');
+  X.performMove({act:'fairk',kind:'swap'},0);X.performMove({act:'throw',x:.5,y:.5},0);eqT('seat 1 throws',1,X.sideToAct());ok(X.G.step==='throw','still throw');});
 tst('swapw: sup moves for each follower kind of the supply that the feature allows, and no',()=>{const X=fresh({sl:true},2,48);clear(X);lay(X,'SL_F',0,0,0);putFig(X,1,sOf(X,'0,0','F'));turnOn(X,'0,0',0);X.ev('endTurn()');
   X.performMove({act:'fairk',kind:'swap'},0);const xy=X.figXY(X.G.figs[0]);X.performMove({act:'throw',x:xy[0],y:xy[1]},0);const ms=X.validMoves(0);
   ok(ms.some(m=>m.act==='swapw'&&m.from==='sup'&&m.k==='f'),'sup f');ok(ms.some(m=>m.act==='swapw'&&m.no===1),'no');ok(!ms.some(m=>m.k==='abb'),'no abbot on a field');ok(!ms.some(m=>m.k==='ph'),'no shadow helper');});
@@ -134,6 +135,7 @@ tst('swapw from supply: rival follower goes home with no points, the thrower fig
   X.performMove({act:'fairk',kind:'swap'},0);const xy=X.figXY(X.G.figs[0]),s0=X.G.figs[0].s,rv0=X.G.pl[1].sup.f,me0=X.G.pl[0].sup.f,sc0=X.G.pl[1].score;
   X.performMove({act:'throw',x:xy[0],y:xy[1]},0);const r=X.performMove({act:'swapw',from:'sup',k:'f'},0);eqT('ok',true,r.success);
   eqT('one figure',1,X.G.figs.length);eqT('thrower owns it',0,X.G.figs[0].p);eqT('at the place',s0,X.G.figs[0].s);eqT('rival back',rv0+1,X.G.pl[1].sup.f);eqT('thrower used one',me0-1,X.G.pl[0].sup.f);eqT('no points',sc0,X.G.pl[1].score);
+  ok(X.G.step==='throw','seat 1 still throws');X.performMove({act:'throw',x:2.5,y:2.5},1);
   eqT('round over',null,X.G.fair);});
 tst('swapw from map: the own figure leaves its place, not to the supply',()=>{const X=fresh({sl:true},2,53);clear(X);lay(X,'SL_F',0,0,0);lay(X,'SL_F',0,1,0);putFig(X,1,sOf(X,'0,0','F'));putFig(X,0,sOf(X,'1,0','F'));turnOn(X,'0,0',0);X.ev('endTurn()');
   X.performMove({act:'fairk',kind:'swap'},0);const rival=X.G.figs[0],xy=X.figXY(rival),own=X.G.figs[1],rs=rival.s,os=own.s;const me0=X.G.pl[0].sup.f,rv0=X.G.pl[1].sup.f;
@@ -143,7 +145,7 @@ tst('swapw from map: the own figure leaves its place, not to the supply',()=>{co
 tst('swapw: a move the thrower cannot make is refused',()=>{const X=fresh({sl:true},2,54);clear(X);lay(X,'SL_F',0,0,0);putFig(X,1,sOf(X,'0,0','F'));turnOn(X,'0,0',0);X.ev('endTurn()');
   X.performMove({act:'fairk',kind:'swap'},0);const xy=X.figXY(X.G.figs[0]);X.performMove({act:'throw',x:xy[0],y:xy[1]},0);eqT('abbot refused',false,X.performMove({act:'swapw',from:'sup',k:'abb'},0).success);});
 tst('swapw: the turn goes on to the next seat, with the figures count invariant',()=>{const X=fresh({sl:true},3,55);clear(X);lay(X,'SL_F',0,0,0);putFig(X,1,sOf(X,'0,0','F'));turnOn(X,'0,0',0);X.ev('endTurn()');
-  X.performMove({act:'fairk',kind:'swap'},0);const xy=X.figXY(X.G.figs[0]);X.performMove({act:'throw',x:xy[0],y:xy[1]},0);X.performMove({act:'swapw',no:1},0);eqT('seat 1 next',1,X.sideToAct());eqT('invariants clean',[],X.checkInvariants());});
+  X.performMove({act:'fairk',kind:'swap'},0);const xy=X.figXY(X.G.figs[0]);X.performMove({act:'throw',x:xy[0],y:xy[1]},0);X.performMove({act:'swapw',no:1},0);eqT('seat 1 next',1,X.sideToAct());X.G.total=X.G.stack.length+X.G.rstack.length+(X.G.lake!=null?1:0)+X.G.order.length;eqT('invariants clean',[],X.checkInvariants());});
 
 // ---- catch ----
 tst('toss: validMoves lists d in 20, 60, 90',()=>{const X=fresh({sl:true},3,60);fairOn(X,'SL_F',0);X.performMove({act:'fairk',kind:'catch'},0);eqT('d moves',[{act:'toss',d:20},{act:'toss',d:60},{act:'toss',d:90}],X.validMoves(0));});
@@ -171,16 +173,17 @@ function chainFind(X){const segs=[];for(const k of ['0,0','1,0']){const T=X.G.ti
     for(let x=-.5;x<=1.5001;x+=.02)for(let y=-.5;y<=1.5001;y+=.02){const P=[x,y];
       if(dist(a.xy,P)<=.35&&dist(b.xy,P)>.35&&dist(c.xy,P)>.35)return {P,a,b,c}}}}
   return null}
-tst('knock chain: a figure within .28 of a hit one goes home too, a third within .28 of that one too',()=>{const X=fresh({sl:true},2,70);clear(X);lay(X,'SL_RR',0,0,0);lay(X,'SL_F',0,1,0);
-  const ch=chainFind(X);ok(!!ch,'a chain geometry exists');if(!ch)return;
-  const s1=X.G.pl[1].sup.f;for(const seg of [ch.a,ch.b,ch.c])putFig(X,1,seg.s);turnOn(X,'0,0',0);X.ev('endTurn()');
-  X.performMove({act:'fairk',kind:'knock'},0);const r=X.performMove({act:'throw',x:ch.P[0],y:ch.P[1]},0);eqT('ok',true,r.success);
+tst('knock chain: a figure within .28 of a hit one goes home too, a third within .28 of that one too',()=>{const X=fresh({sl:true},2,70);clear(X);lay(X,'SL_F',0,0,0);
+  // figure spots set by hand: the throw point P, a within .35 of P, b beyond .35 but within .28 of a, c beyond .35 but within .28 of b
+  X.ev('figXY=function(f){return f.pt}');const P=[.5,.5],pts=[[.84,.5],[1.11,.5],[1.38,.5]];
+  const s1=X.G.pl[1].sup.f;for(const pt of pts){putFig(X,1,sOf(X,'0,0','F'));X.G.figs[X.G.figs.length-1].pt=pt}turnOn(X,'0,0',0);X.ev('endTurn()');
+  X.performMove({act:'fairk',kind:'knock'},0);const r=X.performMove({act:'throw',x:P[0],y:P[1]},0);eqT('ok',true,r.success);
   eqT('all three home',0,X.G.figs.length);eqT('rival supply full again',s1,X.G.pl[1].sup.f);});
 
 // ---- the computer ----
 tst('aiMove fairk: knock if rivals have at least 2 more figures on the map, else aim',()=>{const X=fresh({sl:true},2,71);fairOn(X,'SL_F',0);
   eqT('none: aim',{act:'fairk',kind:'aim'},X.aiMove(0));
-  const Y=fresh({sl:true},2,72);clear(Y);lay(Y,'SL_F',0,0,0);putFig(Y,1,sOf(Y,'0,0','F'));putFig(Y,1,sOf(Y,'0,0','F'));putFig(Y,0,sOf(Y,'0,0','F'));turnOn(Y,'0,0',0);Y.ev('endTurn()');
+  const Y=fresh({sl:true},2,72);clear(Y);lay(Y,'SL_F',0,0,0);putFig(Y,1,sOf(Y,'0,0','F'));putFig(Y,1,sOf(Y,'0,0','F'));putFig(Y,1,sOf(Y,'0,0','F'));putFig(Y,0,sOf(Y,'0,0','F'));turnOn(Y,'0,0',0);Y.ev('endTurn()');
   eqT('rivals 2 more: knock',{act:'fairk',kind:'knock'},Y.aiMove(0));});
 tst('aiMove throw aim: the fair middle plus an offset inside throwIn',()=>{const X=fresh({sl:true},2,73);fairOn(X,'SL_F',0);X.performMove({act:'fairk',kind:'aim'},0);const m=X.aiMove(0);
   ok(m.act==='throw','throw');ok(X.isLegal(m,0),'legal');ok(Math.hypot(m.x-.5,m.y-.5)<=4,'near the middle');});
@@ -212,6 +215,13 @@ function playAI(X,label){let n=0,bad=null;
 const T0=Date.now();
 for(let seed=1;seed<=6;seed++){for(const np of [2,3,5]){tst('ai game seed '+seed+' np '+np,()=>{playAI(fresh({sl:true},np,seed),'ai sl seed'+seed+' np'+np)})}}
 for(let seed=1;seed<=6;seed++){tst('ai game np 3 mixed seed '+seed,()=>{playAI(fresh({sl:true,ic:true,tb:true,wy:true,tw:true,ab:true,hi:true,ph:true},3,seed),'ai mixed seed'+seed)})}
-for(const kd of ['aim','knock','swap','catch'])ok(KINDS[kd]>0,'a fair round of kind '+kd+' happened ('+KINDS[kd]+')');
+// random games: each move is a random pick from validMoves; the fair kinds are counted here
+const RKINDS={aim:0,knock:0,swap:0,catch:0};
+for(let seed=1;seed<=12;seed++){tst('random game sl seed '+seed,()=>{const X=fresh({sl:true},2+seed%3,100+seed),r=gen(seed);let n=0,bad=null;
+  while(!X.G.over&&n<20000){const ms=X.validMoves();if(!ms.length){bad='no move at '+X.G.step;break}
+    const m=ms[Math.floor(r()*ms.length)];if(m.act==='fairk')RKINDS[m.kind]++;const res=X.performMove(m,X.sideToAct());n++;
+    if(!res.success){bad='move refused '+JSON.stringify(m);break}}
+  ok(!bad,'random sl seed'+seed+' '+(bad||''));})}
+for(const kd of ['aim','knock','swap','catch'])ok(RKINDS[kd]>0,'a fair round of kind '+kd+' happened in random games ('+RKINDS[kd]+')');
 const secs=(Date.now()-T0)/1000;ok(secs<40,'under 40 seconds ('+secs+')');
 console.log(`${pass} passed, ${fail} failed`);process.exit(fail?1:0);
