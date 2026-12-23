@@ -23,9 +23,11 @@
   function step(G, m) { E.apply(G, m); G.ev.length = 0; G.log.length = 0; }
 
   // ---------- what a position is worth ----------
-  // whom to beat first where the place itself sends more foes: 1 = as usual
+  // turns are worth something as long as there is work for them; lately = how many the last position looked at still needed
+  var lately = 12; function stamina(t, need) { return PL.W.turn * Math.min(t, need) + 0.6 * Math.max(0, t - need); }
+  // whom to beat first where the place itself sends more foes: 1 = as usual. A, B, C = things that send foes from 2, 3, 4 heroes on
   // '*' = every other foe: where only things or the boss count, the rest is only in the way
-  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.8, shut: 60 }, 313: { ooze: 1.7, shut: 55 }, 315: { obj: 2.6, hush: 0.6 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6, shut: 80 }, 322: { matron: 1.8, spider: 0.7 } };
+  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.8 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 }, 322: { matron: 1.8, spider: 0.7 } };
   // turns a hero still has with h cards in hand and d played ones, one card lost per rest
   function turns(h, d) { var t = h >> 1, n = (h % 2) + (h >> 1) * 2 + d - 1; for (; n >= 2; n--) t += n >> 1; return t; }
   // the waves still to come, as the adventure page tells them: they are work ahead, so ending a wave never looks like a loss
@@ -52,7 +54,7 @@
     if (s.hard) { var wise = AI.foes(G, { team: 'h' }); back = 1; }   // the house falls room by room: only the pillars at the back count in full
     G.figs.forEach(function (f) {
       if (f.team === 'h') { if (f.ours) v += 6 * f.hp; return; } if (!f.pos) return;
-      var sh = E.shieldOf(G, f), hard = (s.hard || {})[f.type], w = f.kind === 'obj' ? (first.obj || 1.4) * (back && wise.indexOf(f) < 0 ? 0.3 : 1) : hard ? 0 : s.drink && f !== boss ? 0.15 : s.drink ? 2.2 : first[f.type] || first['*'] || 1, eff = f.hp * (1 + 0.3 * Math.min(4, f.kind === 'obj' ? 0 : sh));
+      var sh = E.shieldOf(G, f), hard = (s.hard || {})[f.type], w = f.kind === 'obj' ? (first[f.tag] && G.np >= 2 + 'ABC'.indexOf(f.tag) ? first[f.tag] : first.obj || 1.4) * (back && wise.indexOf(f) < 0 ? 0.3 : 1) : hard ? 0 : s.drink && f !== boss ? 0.15 : s.drink ? 2.2 : first[f.type] || first['*'] || 1, eff = f.hp * (1 + 0.3 * Math.min(4, f.kind === 'obj' ? 0 : sh));
       left += eff * Math.min(1, w < 0.3 ? 0 : w); v -= w * T.foe * eff; if (f.kind !== 'obj' && !hard) { v -= (s.drink && f !== boss ? 0.3 : 1) * T.kill; foes.push(f); if (f.cond.stn) v += 3; if (f.cond.dis) v += 2; if (f.cond.imm) v += 1; if (f.cond.poi) v += 1.5; if (f.cond.wnd) v += 1.5; if (f.cond.mud) v += 0.7; }
     });
     var crowd = foes.reduce(function (n, f) { return n + (f.elite ? 1.4 : 1); }, 0); v -= T.crowd * crowd * crowd / Math.max(1, live.length);   // one room after the other
@@ -64,15 +66,17 @@
     });
     var A0 = ahead(G); left += A0.hp; v -= T.foe * A0.hp + T.kill * A0.n;
     if (s.drink && boss) v -= T.whole * Math.max(0, 4 * G.np - (boss.max - boss.hp));
-    v -= (first.shut || T.shut) * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length;   // standing before a door wins nothing
+    var clear = T.door * 14 + T.dist * 6;   // what each hero gains when a room is won. Opening the next door shows a room still to win, so it costs nothing but the danger
+    var rooms = {}; G.figs.forEach(function (f) { if (f.team === 'm' && f.pos && (f.born || f.rm) && !(s.hard || {})[f.type]) rooms[f.born ? 'b' + f.born : 'r' + f.rm] = 1; }); v -= clear * live.length * Object.keys(rooms).length;
+    v -= (T.shut + clear * live.length) * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length;   // standing before a door wins nothing
     if (P) v += 26 * Object.keys(P.f).length + 16 * P.looked.length + 14 * P.chests.length + 26 * P.pulled.length; if (G.goalMet) v += 400;
     // stamina: turns count as long as there is work for them
     var need = Math.max(3, left / Math.max(1, live.length) / T.rate + 1.5 * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length + 1);
-    var last = /311|313|325/.test(s.id) || s.solo ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
+    lately = need; var last = /311|313|325/.test(s.id) || s.solo ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
     E.heroes(G).forEach(function (h) {
       if (h.exh) { v -= T.out * last; return; }
       var t = turns(h.hand.length, h.disc.length), low = Math.min(h.hp, 5);
-      v += T.turn * Math.min(t, need) + 0.6 * Math.max(0, t - need) + all * (T.hp * h.hp + T.low * low) + T.pers * h.pers.length;
+      v += stamina(t, need) + all * (T.hp * h.hp + T.low * low) + T.pers * h.pers.length;
       if (h.cond.poi) v -= 3; if (h.cond.wnd) v -= 3; if (h.cond.stn) v -= 8; if (h.cond.dis) v -= 4; if (h.cond.imm) v -= 2; if (h.cond.mud) v -= 1.5; if (h.cond.str) v += 1.5; if (h.cond.inv) v += 2;
       h.items.forEach(function (it) { if (it.st === 'ok') v += 1; });
     });
@@ -84,12 +88,12 @@
     if (run && goal.length) { var GF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= (aim.t === 'escape' ? 7 : 3) * near(G, GF, h.pos); }); }
     if (!(run && aim.t === 'escape')) {
       if (A.length) { var F = AI.field(G, A.map(function (o) { return o.pos; })); live.forEach(function (h) { if (h.pos) v -= T.dist * Math.max(0, near(G, F, h.pos) - (h.cls === 'warden' || h.cls === 'ratter' ? 1 : 2)); }); }
-      else if (!run && goal.length) { var DF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= T.door * near(G, DF, h.pos) + T.dist * 6; }); }   // + 6: the foes behind the door are not nearer because nobody sees them
+      else if (!run && goal.length) { var DF = AI.field(G, goal); live.forEach(function (h) { if (h.pos) v -= T.door * Math.min(14, near(G, DF, h.pos)) + T.dist * 6; }); }   // never worse than with the last foe still standing: a cleared room is a gain
     }
     live.forEach(function (h) { v += 0.4 * h.coins; });
     return v;
   }
-  PL.W = { foe: 2, kill: 4, rate: 3, turn: 5, hp: 1.3, low: 1.6, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 40, rest: 5, crowd: 2.5, whole: 3, fear: 1 };
+  PL.W = { foe: 2, kill: 4, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1 };
 
   // ---------- one hero's turn: every sensible way to play it ----------
   function mine(G, id) { return !G.done && G.phase === 'turns' && G.cur === id && G.ask && G.ask.id === id && G.ask.h !== 'block' && G.ask.h !== 'guard'; }
@@ -147,14 +151,14 @@
     out.sort(function (a, b) { return b.v - a.v; }); return out;
   }
   function finish(G, round, stop) {   // everybody else plays the round out
-    var n = 0; if (PL.W.deep2) round++; while (!G.done && G.ask && G.round <= round && n++ < 400) step(G, quick(G)); return G;
+    var n = 0; while (!G.done && G.ask && G.round === round && n++ < 400) step(G, quick(G)); return G;
   }
   // the boss that drinks every wound: what n damage to anybody else gives him, and how close he is to being whole again
   function drunk(G, n) { var b = D.SCEN[G.sc].drink && G.figs.filter(function (f) { return f.kind === 'boss' && f.pos; })[0]; if (!b) return 0; return b.hp + n >= b.max ? 1000 : 2.2 * PL.W.foe * n; }
   // hit: take it, or lose cards. Compared with the same measure as everything else.
   function block(G) {
     var A = G.ask, f = E.fig(G, A.id), mv = E.validMoves(G), q = AI.choose(G); if (q.t === 'item' || A.ward) return q;
-    var T = PL.W, h = f.hand.length, d = f.disc.length, val = function (hp, a, b) { return hp <= 0 ? -T.out : T.turn * Math.min(12, turns(a, b)) + 0.5 * T.turn * Math.max(0, turns(a, b) - 12) + T.hp * hp + T.low * Math.min(5, hp); };
+    var T = PL.W, h = f.hand.length, d = f.disc.length, val = function (hp, a, b) { return hp <= 0 ? -T.out : stamina(turns(a, b), lately) + T.hp * hp + T.low * Math.min(5, hp); };
     var one = mv.filter(function (m) { return m.t === 'block'; }), two = mv.filter(function (m) { return m.t === 'block2'; }), used = f.sel && G.phase === 'turns' && f.hand.indexOf(f.sel[0]) >= 0 ? 2 : 0;
     var worst = function (c) { var C = D.CARD[c]; return AI.halfValue(G, f, C.top, 1) + AI.halfValue(G, f, C.bot, 0); }, o = [[val(f.hp - A.n, h, d) - drunk(G, A.n), { t: 'take' }]];
     if (one.length) o.push([val(f.hp, h - 1, d), top(one, 1, function (m) { return -worst(m.c); })[0]]);
@@ -188,11 +192,10 @@
     var tally = c.map(function (m) { return { m: m, s: 0, n: 0 }; }), play = function (t, k) {
       var g2 = peek(G, seed + k * 991, 1), r0 = g2.round, n = 0; step(g2, t.m); if (t.m.t === 'srest') { var g3 = 0; while (g2.ask && g2.ask.h !== 'sel' && g3++ < 5) step(g2, AI.choose(g2)); }
       while (!g2.done && g2.ask && g2.round === r0 && n++ < 400) {
-        if (g2.ask.h === 'sel' && o.mates) { var nx = (E.validMoves(g2)[0] || {}).id, fx = o.mates[nx]; if (fx && legal(g2, fx)) { step(g2, fx); continue; } }
         if (g2.ask.h === 'first' && g2.ask.id === id && g2.act && !g2.act.used.length) { var l = lines(copy(g2), id, SLIM)[0]; if (l) { g2 = l.G; continue; } }
         step(g2, quick(g2));
       }
-      if (PL.W.deep) finish(g2, r0 + 1); t.s += value(g2) - (t.m.t === 'lrest' ? PL.W.rest : 0); t.n++;
+      t.s += value(g2) - (t.m.t === 'lrest' ? PL.W.rest : 0); t.n++;
     };
     var K = o.samples || 2, out = 0;
     tally.forEach(function (t) { if (out) return; play(t, 0); if (stop && now() > stop) out = 1; });
@@ -205,20 +208,13 @@
   function look(G) { return JSON.stringify([G.sc, G.round, G.cur, G.ask, G.act && G.act.used, G.figs.map(function (f) { return [f.id, f.pos, f.hp, f.cond]; })]); }
   var kept = {};
   function keep(G, line) { kept = {}; var c = peek(G, 1, 1); for (var i = 0; i < line.length; i++) { if (!mine(c, G.ask.id)) return; kept[look(c)] = line[i]; step(c, line[i]); } }
-  // the whole party at once: everybody picks, then everybody picks again knowing what the others mean to play
-  var party = {};
-  function together(G, o) {
-    var ids = E.liveHeroes(G).filter(function (h) { return !G.sel[h.id]; }).map(function (h) { return h.id; }), at = [G.sc, G.round, G.rs].join();
-    if (party.at !== at) { party = { at: at, mates: {} }; for (var p = 0; p < 2; p++) ids.forEach(function (id) { party.mates[id] = pick(G, id, Object.assign({}, o, { mates: party.mates })); }); }
-    var m = party.mates[ids[0]]; return m && legal(G, m) || pick(G, ids[0], o);
-  }
-  // the answer to the question on the table. o: { ms: time to think, id: which hero picks cards, together: plan for all heroes, pairs, samples, seed }
+  // the answer to the question on the table. o: { ms: time to think, id: which hero picks cards, pairs, samples, seed }
   PL.choose = function (G, o) {
     o = o || {}; var A = G.ask; if (!A || G.done) return null;
-    if (A.h === 'sel') { var id = o.id || (E.validMoves(G)[0] || {}).id; return !id ? null : o.together ? together(G, o) : pick(G, id, o); }
+    if (A.h === 'sel') { var id = o.id || (E.validMoves(G)[0] || {}).id; return id ? pick(G, id, o) : null; }
     if (A.h === 'block') return block(G);
     if (mine(G, A.id) && /^(first|second|move|target|aoe|cmd|cmdtgt|cmdhex|heal|consume|push|summon|dig)$/.test(A.h)) { var k = kept[look(G)]; if (k && legal(G, k)) return k; var l = turn(G, o); if (l && legal(G, l.m)) { keep(G, l.line); return l.m; } }
     return AI.choose(G);
   };
-  PL.value = value; PL.turns = turns; PL.peek = peek; g.WDPLAN = PL;
+  PL.value = value; PL.ahead = ahead; PL.turns = turns; PL.peek = peek; g.WDPLAN = PL;
 })(typeof window !== 'undefined' ? window : globalThis);
