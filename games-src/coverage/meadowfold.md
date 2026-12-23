@@ -100,15 +100,15 @@
 | Spirit bonuses count landscapes | adds: this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each | in | boxes-test.js: gift spirit: 2 for each animal block on a hex next to it |
 | Solo suns: spirit adds +1 or +0 | adds: not stated | ours: the sun value stands on the card, which we have not seen; it counts pieces, not groups, so +0 like the other counting spirits | boxes-test.js: gift spirit, alone: no sun of its own |
 
-### Second picture for one base card (promo) (2025, off by default): not started
+### Second picture for one base card (promo) (2025, a look the player can choose (Settings: Second pictures), off by default: it changes no rule): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Same card with another picture (matches base card 13) | 1 | 0 | missing: art only | LIST |
+| Same card with another picture (matches base card 13) | 1 | 1 | in: our own second drawing: a sitting rabbit | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Animal card 13 | replaces: same habitat and track, other picture; no rule change | missing |  |
+| Animal card 13 | replaces: same habitat and track, other picture; no rule change | in | meadowfold/pics-test.js |
 
 ### Three-colour habitats (mini expansion) (2026, on by default): incomplete
 
@@ -202,12 +202,12 @@
 | Token on an echo cube, tie-break, solo | adds: not stated | ours: not in the book; read like the animal blocks for stacking, and "animal cubes" literally for the tie-break; solo suns unchanged | boxes-test.js: our reading: nothing stacks on a hex with an echo; echoes do not count when tied |
 | With spirits and refuges | combination: a spirit cube also makes the 5-point pair; echo cubes never go on tiles | in | boxes-test.js: a spirit block makes the 5 too; an echo never goes on a refuge |
 
-### Second picture for one card (event promo) (2026, off by default): not started
+### Second picture for one card (event promo) (2026, a look the player can choose (Settings: Second pictures), off by default: it changes no rule): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| One card with another picture, usable instead of the original | 1 | 0 | missing: art only; it is base spirit 39 (4 for each mountain of height 2 or 3), found on a database page | LIST |
+| One card with another picture, usable instead of the original | 1 | 1 | in: our own second drawing: an owl in flight, base spirit 39 (4 for each mountain of height 2 or 3), found on a database page | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One base card | replaces: other picture only; no rule change | missing |  |
+| One base card | replaces: other picture only; no rule change | in | meadowfold/pics-test.js |
