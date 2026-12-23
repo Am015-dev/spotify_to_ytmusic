@@ -42,7 +42,7 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
   const sig = () => p.evaluate(() => JSON.stringify([G.round, G.ti, G.ask, G.log.length])); let last = '', idle = 0, over = '';
   while (Date.now() - t0 < 400000) {
     if (await tap(await p.$('#wdnote button')) || await tap(await p.$('#goon'))) continue;
-    const s = await p.evaluate(() => { if (G.done) return { done: G.done.won ? 'WON' : 'lost', busy: UI.busy }; if (UI.busy) return { busy: 1 }; const k = JSON.stringify([G.round, G.ti, G.ask, G.sel, G.log.length]); if (window.__k !== k) { window.__k = k; window.__m = window.__plan ? WDPLAN.choose(G) : AI.choose(G); } return { ask: G.ask.h, m: window.__m, r: G.round }; });
+    const s = await p.evaluate(() => { if (G.done) return { done: G.done.won ? 'WON' : 'lost', busy: UI.busy }; if (UI.busy) return { busy: 1 }; const k = JSON.stringify([G.round, G.ti, G.ask, G.sel, G.log.length, G.act && G.act.i, G.figs.map(f => (f.items || []).map(o => o.st))]); if (window.__k !== k) { window.__k = k; window.__m = window.__plan ? WDPLAN.choose(G) : AI.choose(G); } return { ask: G.ask.h, m: window.__m, r: G.round }; });
     if (s.done && !s.busy) { over = s.done; break; } if (s.busy) { await p.waitForTimeout(60); continue; }
     const now = await sig(); idle = now === last ? idle + 1 : 0; last = now;
     if (idle === 0) { n++; asks[s.ask + ':' + s.m.t] = (asks[s.ask + ':' + s.m.t] || 0) + 1; if (EVERY && n % EVERY === 0) await snap('r' + s.r + '-' + s.ask); }

@@ -1,6 +1,6 @@
 /* The masters of Duskholm and the people of the village (box B). Villains look to the right here, villagers stand. Same measures as heroes.js. */
 (function(root){'use strict';
-const {FOLK,G,L,R,RIM,TORN,V,VO,at,b,bat,brad,brow,c,chunk,dots,e,f,flame,flat,foot,glow,limb,maw,mir,p,potion,rod,spark,star,up}=HBART.pen;
+const {FOLK,G,L,R,RIM,TORN,V,VO,X,at,b,bat,brad,brow,c,chunk,dots,e,f,flame,flat,foot,glow,limb,maw,mir,p,potion,rod,spark,star,up}=HBART.pen;
 const INK='#2a1a38',hole='#5a1c30';
 Object.assign(VO,{host:{rim:'#8e2d38',rx:60},thimble:{rim:'#37908a',rx:56},machine:{rim:'#6c6880',rx:80,lean:0,back:0,flat:.5},kasper:{rim:'#45456f',rx:52},boy:{rim:c.blue,rx:46},mould:{rim:'#6f8a4a',rx:88},heart:{rim:'#a18bc6',rx:54,lean:0,back:0},mirre:{rim:'#8f7ab8',rx:60},forester:{rim:'#b07a3a',rx:66},patch:{rim:'#6f8f8a',rx:76},coffin:{rim:'#6c6880',rx:60,lean:0,back:0}});
 /* the perfect landlord: polite, pale, and always holding the door for you */
@@ -54,6 +54,7 @@ V.rattle=q=>{const s=q==='strike',h=q==='hurt',d=q==='down',B0=c.cream,B1=c.sand
   return wing(290,-1,1)+wing(196,1)+chain(tail,15,7)+p([[4,316],[14,282],[26,300],[34,290],[28,322]],SK,TORN+up(2))+leg(170,-1)+leg(270,1)+`<g transform="translate(0 ${by})">`+`<ellipse cx="200" cy="286" rx="62" ry="46" fill="#33285a" data-g=""/>`+`<circle cx="204" cy="286" r="54" fill="${glow('#7ff0e0',34)}"/>`+[0,1,2,3,4].map(i=>L([[136+i*29,244-i*3],[126+i*30,282],[142+i*28,324-i*4],[162+i*25,334-i*5]],i%2?B0:c.white,10,up(2.8))).join('')+chain([[124,292],[136,266],[158,248],[184,238],[210,232],[236,230]],15,16)+'</g>'+chain(nk,16,13)+head
     +G(200,300+by,-6,p([[-15,-10],[15,-10],[15,10],[-15,10]],c.cream,up(2))+L('M-9 -3H9M-9 4H3',INK,2.6)+L('M0 -10V-28',c.kraft,2.6))};
 /* she used to sing in the choir. They asked her to stop */
+X.hag=(q,x,y)=>V.mirre(q,x,y).split(c.pale).join('#d8f0a8').split(c.lilac).join(c.teal).split(c.violet).join(c.sea);   /* a rare guest: her sister, who came by lightning */
 V.mirre=(q,x,y)=>{const s=q==='strike',h=at([[150,140],[170,86],[148,112],[150,162]],q),l=at([[50,150],[30,92],[46,124],[50,168]],q),SK='#c8cfc0',H1=c.pale;
   const strands=(s?[[60,60,10,20],[56,80,0,64],[64,100,12,120],[140,60,190,20],[144,80,200,64],[136,100,188,120]]:[[62,66,34,96],[58,84,30,136],[66,100,44,170],[138,66,166,96],[142,84,170,136],[134,100,156,170]]).map((z,i)=>p([[z[0]-7,z[1]-4],[z[0]+7,z[1]+6],[(z[0]+z[2])/2+8,(z[1]+z[3])/2],[z[2],z[3]],[(z[0]+z[2])/2-7,(z[1]+z[3])/2-4]],i%2?H1:c.white,f(z[0],z[1],z[2],z[3])+up(1.8))).join('');
   return strands+p([[70,112],[130,112],[146,160],[160,204],[136,192],[122,y+4],[104,194],[88,y+4],[72,192],[44,204],[56,158]],c.plum,TORN+f(100,112,100,204)+up(3))+p([[84,114],[116,114],[122,160],[112,186],[100,176],[88,186],[78,160]],c.violet,TORN+f(100,114,100,186)+up(1.6))+[[74,176,8],[128,170,9]].map(z=>p([[z[0]-z[2],z[1]-z[2]],[z[0]+z[2],z[1]-z[2]+2],[z[0]+z[2]-2,z[1]+z[2]],[z[0]-z[2]+2,z[1]+z[2]-2]],c.teal,up(1.2))).join('')+L('M66 172h16M120 166h16',c.white,1.8,' stroke-dasharray="3 3"')

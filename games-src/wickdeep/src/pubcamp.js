@@ -31,7 +31,7 @@
   C.roadParty = function (c, id, goals) {
     var s = pub(id), l = C.partyFor(c, C.noGoals(id) ? null : goals); if (!s) return l;
     l.forEach(function (p, i) { if (c.road && s.pub <= 3) p.cards = D.stageHand(p.cls, s.pub); if (c.road && s.pub < 3) p.items = []; p.slot = i; });
-    return s.solo ? l.filter(function (p) { return p.cls === s.hero; }) : l;
+    return l;
   };
 
   // ---------- after an adventure ----------
@@ -42,7 +42,7 @@
   var rs = C.result; C.result = function (c, id, done) {
     var s = pub(id); if (!s) { if (!c.road) return rs(c, id, done); var t0 = JSON.stringify([c.town.pros, c.town.rep]), o = rs(c, id, done); var t1 = JSON.parse(t0); c.town.pros = t1[0]; c.town.rep = t1[1]; c.town.pending = null; o.quests = []; return o; }
     if (done.casual) { var oc = rs(c, id, done); return oc; }
-    var before = c.party, who = s.solo ? before.filter(function (h) { return h.cls === s.hero; }) : before, R = s.reward || {}, out = { won: done.won, heroes: [], unlocked: [], shop: [], items: [], quests: [], road: 1 };
+    var before = c.party, who = before, R = s.reward || {}, out = { won: done.won, heroes: [], unlocked: [], shop: [], items: [], quests: [], road: 1 };
     c.tries[id] = (c.tries[id] || 0) + 1; var bonus = done.won ? D.bonusXp(done.L == null ? 1 : done.L) : 0;
     done.res.forEach(function (r, i) {
       var h = who[i]; if (!h) return; var lv = C.lvl(h), xp = r.xp - (done.won && R.noXp ? r.xp - (r.sxp || 0) : 0), gold = R.noGold ? r.gold - (r.coins || 0) * D.goldPerCoin(done.L == null ? 1 : done.L) : r.gold, goal = r.goal && !C.noGoals(id) && D.GOAL_BY[r.goal], got = !!(done.won && goal && goal.test(r));

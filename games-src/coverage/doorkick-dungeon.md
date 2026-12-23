@@ -242,7 +242,7 @@
 | The sousaphone: +3 to run and a treasure for getting away |  | in | rules-test.js sousaphone: +3 to run, a treasure when you get away |
 | The ring that cancels a curse also takes off one that already sits on you, at any time |  | in | x-test.js the ring takes off a curse that already sits on you, at any time |
 
-### Orcs at the Door (2002, off by default): incomplete
+### Orcs at the Door (2002, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -269,7 +269,7 @@
 | A removed card goes to the discards | exception: One card takes any card in play out of the game for good | in | x-test.js Struck Off the List: a rival’s item leaves the game for good |
 | A mood goes on any monster | combination: Sleepy, furious and friendly shut each other out in one fight | in | x-test.js sleepy, furious and friendly shut each other out |
 
-### Songs and Small Folk (2003, off by default): incomplete
+### Songs and Small Folk (2003, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -296,7 +296,7 @@
 | No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 | Two heads, two boots | combination: Some gear goes over other gear and is lost together with it | in | x-test.js gear over other gear: a hat over a hat, lost together |
 
-### Saddle Up (2006, off by default): incomplete
+### Saddle Up (2006, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -332,7 +332,7 @@
 | Item boosters go on any item | adds: Steed boosters stay on one steed and leave with it; item boosters never go on them | in | x-test.js steed boosters need a steed, stay on it and leave with it; item boosters never go on it |
 | No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 
-### Wild Things (2007, off by default): incomplete
+### Wild Things (2007, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -371,7 +371,7 @@
 | Two hands | exception: A three-handed weapon, extra hands and a lost hand | in | x-test.js a third hand for a three-handed wheel; a hurt hand is one less |
 | No boosters for items | adds: An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it | in | x-test.js a booster goes on one item in play, never without one, and leaves with it; a booster cannot be moved, sold, stolen or thrown away apart from its item; a stolen item brings its booster along; a booster is looted with its item |
 
-### Beyond Level Ten (2007, off by default): complete
+### Beyond Level Ten (2007, off: offered as A longer game (twice as long)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -399,7 +399,7 @@
 | Below level 10 again | exception: All epic powers are gone | in | x-test.js epic: below level 10 all of it is gone, the pet too |
 | Steed | adds: An epic steed carries one more Big item | in | x-test.js epic steed: one more Big item, gone below level 10 |
 
-### Shifting Cellars (2008, off by default): incomplete
+### Shifting Cellars (2008, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

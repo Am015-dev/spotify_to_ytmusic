@@ -1,5 +1,15 @@
 # Wickdeep: complete the base box (22 Dec)
 
+**23 Dec, evening: the last eleven rows. Seven are closed, four goals are truly not public. The four laws are NOT measured: this game has no entry in `scripts/laws-map.json`.**
+
+## The last rows (23 Dec)
+1. **In:** the modifier cards (179 of 179; two perks had been swapped); goals of 17, 18 and 23; the sand of 24 and the falling rooms of 25 with their real numbers. New on the way: the hurting great pillars of 12, the gap of 17, the three kinds of traps of 10, the crowd of 23. Each has a test. `coverage.json`: 392 of 409 rules, 20 of 24 kinds of things.
+2. **Not public:** the goals of 10, 13, 14 and 16 (ours: beat every foe or wave), a sinking lift in 16 (not built), how many fans stand round the ring in 23 (ours: 8), which half of 24 is sand. Places searched: in `coverage.json`. Heroes of the bigger box: not built on purpose, they need cards of another box.
+3. **Really played** by real taps to the end, no page error, nothing untappable: phone 402x724: 317 (six times), 318, 323, 324, 325; laptop 2048x1085: 310, 312, 317, 318, 323. All lost: the helper that plays is weak.
+4. **Not proven:** that a party can win these adventures. The simple bot wins about 1 % of them. A person should play them. Tests: all pass; 3 picture comparisons have no baseline on this machine.
+5. **Photos wanted:** `PHOTOS-WANTED.md`.
+
+## Before that (22 Dec; points 2 and 5 are out of date)
 1. **In:** the 25 published adventures, in order, on their own map ("the road"): the published foes of every room for 2, 3 and 4 heroes, things to break, rules, losses, rewards, links and the two forks; the first five teach step by step as the box does. Also the 22 town events with their effects, the 32 secret goals, the campaign rules and all 16 chests. Our 34 old adventures are behind **Extra adventures**. The official parts list confirms our counts: 144 hero cards, 108 foe cards, 97 figures, 52 item cards. `coverage.json`: 382 of 402 rules and 19 of 24 kinds of things are in.
 2. **Missing, and why:** the floor plans of the maps are ours (only the first has a public picture). The goals of 10, 13, 14, 16, 17, 18 and 23 are read off the public data, because no text of them is public. Two numbers are ours: the sand in 24 (half the level), and in 25 the doors cannot be broken. Two extra adventures (2021, 2023) exist, but their rules are not public, so they are not built. Heroes of the bigger box cannot join.
 3. **Really played:** about 1,000 computer games, 0 errors. By real taps to the end: 301, 302, 323, 325 on the phone and 311, 324 on the laptop, clean, all lost. 304, 305, 315, 318, 320 also ran to the end, but the script made 1 to 3 moves itself; by hand at normal speed the same taps work on both sizes. The way from win to story, map, event and next adventure was tapped through on both sizes, with the wins set by hand. The repo's runner: 31 of 31 scenarios pass; 3 picture comparisons have no baseline here. Tests: 16 of 16 groups.

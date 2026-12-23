@@ -10,6 +10,8 @@ const lizard=(q,o)=>{const s=q==='strike',C=o.c,D=o.d,fr=o.fr,sp=at([[144,158],[
     +e(101,95,11,11.6,c.butter)+(q==='stand'||s?`<ellipse cx="103" cy="96" rx="3" ry="8" fill="#2a1a38" data-g=""/>`:dots(98,106,95,4,q))+p([[86,84],[116,88],[115,94],[88,91]],D)+`<circle cx="153" cy="104" r="2.4" fill="#2a1a38" data-g=""/>`+limb(80,152,58,168,.2,12,C,C,6.8)+(o.hat||'')+G(sp[0],sp[1],sa,o.wpn||W.spear(),.86)+limb(122,150,sp[0],sp[1],-.2,12,C,C,7.4)+brad(121,150,3.8)};
 const LZ=[{c:c.green,d:c.pine,fr:c.red,fr2:c.orange},{c:c.teal,d:c.sea,fr:c.orange,fr2:c.gold},{c:c.moss,d:c.green,fr:c.violet,fr2:c.lilac}];
 X.newt=(q,x,y,v)=>lizard(q,LZ[v]);
+/* a rare guest: the chief's cousin, in a violet coat, with the shield of a much larger family */
+X.champ=(q,x,y,v)=>lizard(q,{c:c.sand,d:c.kraft,fr:c.violet,fr2:c.lilac,hat:p([[78,84],[84,56],[100,40],[118,56],[124,84],[100,76]],c.gold,f(100,40,100,84)+up(2))+p([[100,42],[128,18],[134,34],[112,48]],c.wine,up(1.6)),back:p([[72,122],[126,122],[150,206],[116,208],[76,207],[40,204]],c.violet,f(98,122,98,206)+up(2))});
 /* a robe that somebody forgot to put a person into */
 X.cultist=(q,x,y,v)=>{const C=[c.plum,c.deep,c.wine][v],D=[c.plumd,c.night,'#57392f'][v],m=[c.pale,c.butter,c.white][v],s=q==='strike',a=at([[146,152],[164,130],[142,118],[146,158]],q),aw=at([20,84,-30,20],q),l=at([[52,156],[48,140],[50,130],[52,158]],q);
   return p([[84,104],[116,104],[156,210],[140,204],[124,211],[106,204],[90,211],[72,204],[44,210]],C,f(100,104,100,210)+up(3))+p([[92,122],[108,122],[116,206],[100,200],[86,206]],D,up(1))+L('M74 158L127 156',c.gold,6)+p([[92,158],[99,158],[98,184],[94,180],[90,186]],c.gold)

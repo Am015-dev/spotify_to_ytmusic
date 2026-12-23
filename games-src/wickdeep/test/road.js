@@ -11,7 +11,7 @@ const BEFORE = n => { const main = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 15, 16, 
 const WISH = { warden: ['i03', 'i05', 'i11', 'i02', 'i07', 'i09', 'i17', 'i12'], ringer: ['i01', 'i05', 'i12', 'i08', 'i04', 'i13', 'i21', 'i11'], ratter: ['i04', 'i05', 'i11', 'i09', 'i02', 'i12', 'i20', 'i07'], lamp: ['i04', 'i05', 'i12', 'i08', 'i15', 'i11', 'i19', 'i13'] };
 const EARN = { cardXp: 7, coins: 3 };   // per hero and won adventure: averages of the games this file plays (printed as xp and coins)
 function camp(id, np, seed, diff) {
-  const s = D.SCEN[id], c = C.newRoad(classes(s, s.solo ? 2 : np, seed), diff); c.town.next = [];
+  const s = D.SCEN[id], c = C.newRoad(classes(s, np, seed), diff); c.town.next = [];
   BEFORE(s.pub).forEach(n => {
     const q = D.SCEN[300 + n], L = level(c, diff), res = c.party.map((h, i) => ({ xp: EARN.cardXp + D.bonusXp(L), sxp: EARN.cardXp, gold: EARN.coins * D.goldPerCoin(L), coins: EARN.coins, goal: null, check: n >= 4 && (n + i + seed) % 3 ? 1 : 0 }));
     C.result(c, q.id, { won: true, L, res, looted: [], items: [], round: 12 }); c.town.pending = null; c.town.next = []; c.town.off = 0; grow(c, seed);
@@ -26,7 +26,7 @@ function grow(c, seed) {
   });
 }
 function start(id, np, seed, diff, fresh) {
-  const s = D.SCEN[id], c = fresh ? C.newRoad(classes(s, s.solo ? 2 : np, seed), diff) : camp(id, np, seed, diff), P = C.roadParty(c, id, null);
+  const s = D.SCEN[id], c = fresh ? C.newRoad(classes(s, np, seed), diff) : camp(id, np, seed, diff), P = C.roadParty(c, id, null);
   return E.newScenario(id, P, { seed: seed * 7919 + id, hands: 1, diff, teach: s.pub < 3 ? s.pub : 0 });
 }
 // hit points still standing between the party and the end: how close a lost game was
@@ -45,7 +45,7 @@ if (!isMainThread && workerData && workerData.road) {
   parentPort.postMessage({ hi: 1 });
 } else if (require.main === module) {
   const a = process.argv, N = +a[2] || 6, ids = a[3] && a[3] !== 'all' ? a[3].split(',').map(Number) : D.PUB_LIST.map(s => s.id), NP = (a[4] || '2,3,4').split(',').map(Number), diff = +a[5] || 0, bot = a[6] || 'plan', opt = process.env.OPT ? JSON.parse(process.env.OPT) : {}, from = +process.env.FROM || 1, jobs = [], out = {};
-  for (let i = from; i < from + N; i++) ids.forEach(id => (D.SCEN[id].solo ? [2] : NP).forEach(np => jobs.push({ id, np, seed: i, diff, bot, fresh: a[7] === 'fresh', opt })));
+  for (let i = from; i < from + N; i++) ids.forEach(id => NP.forEach(np => jobs.push({ id, np, seed: i, diff, bot, fresh: a[7] === 'fresh', opt })));
   const W = Math.min(jobs.length, require('os').cpus().length), t0 = Date.now(); let left = W, done = 0;
   for (let i = 0; i < W; i++) { const w = new Worker(__filename, { workerData: { road: 1 } }); w.on('message', m => { if (!m.hi) { done++; if (m.err) console.log('ERROR', m.id, m.np, m.seed, m.err); else ((out[m.id] = out[m.id] || {})[m.np] = out[m.id][m.np] || []).push(m); if (process.env.LOG) console.log(m.id, m.np, m.seed, m.won ? 'WON' : 'lost', 'r' + m.r, 'left', m.left, m.prog, m.ms + 'ms', m.why); } w.postMessage(jobs.shift() || null); }).on('exit', () => { if (--left) return;
     let sw = 0, sn = 0, far = 0, xp = 0, co = 0; ids.forEach(id => { const o = out[id] || {}, all = Object.values(o).flat(), wn = all.reduce((x, m) => x + m.won, 0); sw += wn; sn += all.length; all.forEach(m => { far += m.far; xp += m.xp; co += m.coins; }); const why = {}; all.forEach(m => { if (!m.won) why[m.why || 'all out'] = (why[m.why || 'all out'] || 0) + 1; }); console.log(id, D.SCEN[id].n.padEnd(26), String(wn).padStart(3) + '/' + String(all.length).padEnd(3), String(Math.round(100 * wn / (all.length || 1))).padStart(3) + '%', Object.keys(o).map(n => n + ': ' + o[n].reduce((x, m) => x + m.won, 0) + '/' + o[n].length + ' r' + Math.round(o[n].reduce((x, m) => x + m.r, 0) / o[n].length) + ' lv' + o[n][0].lv + ' L' + o[n][0].L).join('  '), JSON.stringify(why), 'left', [...new Set(all.filter(m => !m.won).map(m => m.prog))].slice(0, 4).join(' | ')); });

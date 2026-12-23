@@ -155,6 +155,30 @@
    "mut": 0
   },
   {
+   "id": "cc-camp-map",
+   "name": "Journey map: 20 stops, 4 regions",
+   "ask": "Does it look like a road through a city, and is it clear where I go next?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "cc-camp-sheet",
+   "name": "Journey stop card: rival, goal, the new thing, Play",
+   "ask": "Do I know who, the goal and what is new, at one look?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "cc-camp-twist",
+   "name": "Journey stop with a special rule in play (Tremor Town)",
+   "ask": "Is the tremor stop running with its rule, and does nobody start ahead?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
@@ -731,6 +755,40 @@
    "mut": 0
   }
  ],
+ "hoardbreakers": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "hb-board",
+   "name": "Table: my first turn",
+   "ask": "Can you see where to walk?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "hb-strike",
+   "name": "Strike a viper",
+   "ask": "Do you know your chance before you throw?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "hb-edge",
+   "name": "Lay a tile",
+   "ask": "Does the new tile land where you stand?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  }
+ ],
  "hollowbough": [
   {
    "id": "menu",
@@ -887,6 +945,38 @@
    "mut": 0
   },
   {
+   "id": "kk-story-map",
+   "name": "Journey map at stop 11",
+   "ask": "Does the map look like a place, with my restaurant at its start?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "kk-story-c1",
+   "name": "Journey stop c1",
+   "ask": "Are the rivals and the goal clear?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "kk-story-c10",
+   "name": "Journey stop c10",
+   "ask": "Are the rivals and the goal clear?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "kk-story-c20",
+   "name": "Journey stop c20",
+   "ask": "Are the rivals and the goal clear?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
@@ -998,6 +1088,72 @@
    "id": "nb-tail",
    "name": "Coach bubble has the painted tail",
    "ask": "Does the speech bubble have its painted tail?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  }
+ ],
+ "ochre-horizon": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oh-board",
+   "name": "The table in generation 6",
+   "ask": "Is my side of the table open?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "oh-play",
+   "name": "Play a card and choose the payment",
+   "ask": "Pay 2 steel, then play",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "oh-place",
+   "name": "Plant a greenery",
+   "ask": "Tap the plants, then a lit space",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oh-target",
+   "name": "Choose who loses production",
+   "ask": "Rival or myself?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oh-buy",
+   "name": "New cards: nothing is chosen for me",
+   "ask": "Which would you buy?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "oh-four",
+   "name": "Four players",
+   "ask": "Can you read three rivals?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -1244,74 +1400,98 @@
   },
   {
    "id": "sq-board",
-   "name": "Start of game board",
-   "ask": "Is the bazaar clear and filled?",
+   "name": "Start: the bid",
+   "ask": "Can you see the bid path, the market and the djinns?",
    "sizes": "all",
-   "group": "Board",
+   "group": "Table",
    "mut": 0
   },
   {
    "id": "sq-uibar",
-   "name": "UI bar: bar, line, panels, text sizes",
-   "ask": "Is every screen clean and readable?",
+   "name": "My turn: ideas on the land",
+   "ask": "Do you know what to touch?",
    "sizes": "all",
-   "group": "UI",
+   "group": "Table",
    "mut": 0
   },
   {
    "id": "sq-zoom",
-   "name": "Djinn card list",
-   "ask": "Are the djinn cards readable?",
+   "name": "The djinns, readable",
+   "ask": "Can you read name, points and power?",
    "sizes": "all",
-   "group": "Cards",
-   "mut": 0
-  },
-  {
-   "id": "sq-feel",
-   "name": "Plates, words and no overlap on the painted board",
-   "ask": "Can you read the numbers on the tiles and the seat counters?",
-   "sizes": "all",
-   "group": "Board",
-   "mut": 0
-  },
-  {
-   "id": "sq-take",
-   "name": "Buying two goods: the finger moves on to the next card",
-   "ask": "Does the hint stop pointing at a card you already picked?",
-   "sizes": "all",
-   "group": "Board",
-   "mut": 0
-  },
-  {
-   "id": "sq-chips",
-   "name": "Bid chips and score chips",
-   "ask": "Are the bid numbers big enough?",
-   "sizes": "all",
-   "group": "Board",
+   "group": "Table",
    "mut": 0
   },
   {
    "id": "sq-help",
-   "name": "Rules cards",
-   "ask": "Can you read the rules card?",
+   "name": "Rules",
+   "ask": "Can you read the rules?",
    "sizes": "all",
-   "group": "UI",
+   "group": "Windows",
    "mut": 0
   },
   {
-   "id": "sq-art",
-   "name": "Painted plates and glyphs",
-   "ask": "Are the painted pieces sharp and in place?",
+   "id": "end-win",
+   "name": "Result: you win",
+   "ask": "Is it clear who won and why?",
    "sizes": "all",
-   "group": "Art",
+   "group": "Windows",
    "mut": 0
   },
   {
-   "id": "story-scene",
-   "name": "Story scene: speech bubble",
-   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "id": "end-lose",
+   "name": "Result: you lose",
+   "ask": "Is it clear who won and why?",
    "sizes": "all",
-   "group": "Story",
+   "group": "Windows",
+   "mut": 0
+  },
+  {
+   "id": "sq-jend-win1",
+   "name": "Journey: one star",
+   "ask": "Is it clear what you reached and what comes next?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sq-jend-win3",
+   "name": "Journey: three stars",
+   "ask": "Is it clear what you reached and what comes next?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sq-jend-lose",
+   "name": "Journey: lost",
+   "ask": "Is it clear what you reached and what comes next?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sq-jend-locked",
+   "name": "Journey: won, goal missed",
+   "ask": "Is it clear what you reached and what comes next?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sq-jend-last",
+   "name": "Journey: complete",
+   "ask": "Is it clear what you reached and what comes next?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sq-jstart",
+   "name": "Journey: a stop with the whole table",
+   "ask": "Is everything on the table at the first stop?",
+   "sizes": "all",
+   "group": "Journey",
    "mut": 0
   }
  ],
@@ -1457,6 +1637,14 @@
    "mut": 1
   },
   {
+   "id": "sw-mid",
+   "name": "Middle of a game, 8 patches on my quilt",
+   "ask": "Can you read every patch on both quilts?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "sw-place",
    "name": "Pick a patch and sew it on",
    "ask": "Tap a patch, then Sew it on",
@@ -1505,6 +1693,262 @@
    "mut": 1
   },
   {
+   "id": "sw-ribbon",
+   "name": "Small ribbon: four patches to choose from",
+   "ask": "Can you choose from 4 patches?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-paper",
+   "name": "Paper rival plays a card",
+   "ask": "Tap Advance. What did Paper Pat do, and why?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "sw-j1",
+   "name": "Journey stop 1",
+   "ask": "Can you see the quilt and an offer for stop 1?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j2",
+   "name": "Journey stop 2",
+   "ask": "Can you see the quilt and an offer for stop 2?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j3",
+   "name": "Journey stop 3",
+   "ask": "Can you see the quilt and an offer for stop 3?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j4",
+   "name": "Journey stop 4",
+   "ask": "Can you see the quilt and an offer for stop 4?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j5",
+   "name": "Journey stop 5",
+   "ask": "Can you see the quilt and an offer for stop 5?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j6",
+   "name": "Journey stop 6",
+   "ask": "Can you see the quilt and an offer for stop 6?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j7",
+   "name": "Journey stop 7",
+   "ask": "Can you see the quilt and an offer for stop 7?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j8",
+   "name": "Journey stop 8",
+   "ask": "Can you see the quilt and an offer for stop 8?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j9",
+   "name": "Journey stop 9",
+   "ask": "Can you see the quilt and an offer for stop 9?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j10",
+   "name": "Journey stop 10",
+   "ask": "Can you see the quilt and an offer for stop 10?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j11",
+   "name": "Journey stop 11",
+   "ask": "Can you see the quilt and an offer for stop 11?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j12",
+   "name": "Journey stop 12",
+   "ask": "Can you see the quilt and an offer for stop 12?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j13",
+   "name": "Journey stop 13",
+   "ask": "Can you see the quilt and an offer for stop 13?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j14",
+   "name": "Journey stop 14",
+   "ask": "Can you see the quilt and an offer for stop 14?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j15",
+   "name": "Journey stop 15",
+   "ask": "Can you see the quilt and an offer for stop 15?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j16",
+   "name": "Journey stop 16",
+   "ask": "Can you see the quilt and an offer for stop 16?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j17",
+   "name": "Journey stop 17",
+   "ask": "Can you see the quilt and an offer for stop 17?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j18",
+   "name": "Journey stop 18",
+   "ask": "Can you see the quilt and an offer for stop 18?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j19",
+   "name": "Journey stop 19",
+   "ask": "Can you see the quilt and an offer for stop 19?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j20",
+   "name": "Journey stop 20",
+   "ask": "Can you see the quilt and an offer for stop 20?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j21",
+   "name": "Journey stop 21",
+   "ask": "Can you see the quilt and an offer for stop 21?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j22",
+   "name": "Journey stop 22",
+   "ask": "Can you see the quilt and an offer for stop 22?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j23",
+   "name": "Journey stop 23",
+   "ask": "Can you see the quilt and an offer for stop 23?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j24",
+   "name": "Journey stop 24",
+   "ask": "Can you see the quilt and an offer for stop 24?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j25",
+   "name": "Journey stop 25",
+   "ask": "Can you see the quilt and an offer for stop 25?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j26",
+   "name": "Journey stop 26",
+   "ask": "Can you see the quilt and an offer for stop 26?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j27",
+   "name": "Journey stop 27",
+   "ask": "Can you see the quilt and an offer for stop 27?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j28",
+   "name": "Journey stop 28",
+   "ask": "Can you see the quilt and an offer for stop 28?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j29",
+   "name": "Journey stop 29",
+   "ask": "Can you see the quilt and an offer for stop 29?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-j30",
+   "name": "Journey stop 30",
+   "ask": "Can you see the quilt and an offer for stop 30?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "sw-torn",
    "name": "Torn squares twist",
    "ask": "See 3 torn squares in your quilt?",
@@ -1514,10 +1958,82 @@
   },
   {
    "id": "story-scene",
-   "name": "Story scene: speech bubble",
-   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "name": "Story scene: the longest line",
+   "ask": "Can you read who says what, and go on?",
    "sizes": "all",
    "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "sw-jmap0",
+   "name": "Journey map, new player",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "sw-jmap",
+   "name": "Journey map, 12 stops walked",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "sw-jquilt",
+   "name": "The quilt and the level",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-jcard",
+   "name": "Stop card",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "sw-jwon",
+   "name": "A stop won",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-jlost2",
+   "name": "A stop lost for the second time",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-jlast",
+   "name": "The last stop won",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sw-jlooks",
+   "name": "Everything bought is on the table",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "sw-jstall",
+   "name": "The fabric stall",
+   "ask": "Can you read everything and go on?",
+   "sizes": "all",
+   "group": "UI",
    "mut": 0
   }
  ],
@@ -1793,6 +2309,30 @@
    "mut": 0
   },
   {
+   "id": "tt-hud",
+   "name": "Play screen: only the essentials",
+   "ask": "Is the screen calm: board, your city, scores, one line?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "tt-journey",
+   "name": "Journey: the map half way",
+   "ask": "Is it a place you want to travel through?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "tt-story",
+   "name": "Journey: the opening",
+   "ask": "Do you want to know why we are one behind?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
    "id": "tt-result",
    "name": "Result: how the duel ended",
    "ask": "Can you read who won and why?",
@@ -1813,7 +2353,7 @@
   {
    "id": "vb-board",
    "name": "Turn: take a tile",
-   "ask": "Tap a glowing stall tile, then Take",
+   "ask": "Take a die in your hand, then touch a lit tile",
    "sizes": "all",
    "group": "Board",
    "mut": 0
@@ -1830,6 +2370,14 @@
    "id": "vb-result",
    "name": "Result: scores",
    "ask": "Can you read the final scores?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "vb-x8",
+   "name": "Add-on: a crate hits its road space",
+   "ask": "Sell the crates: one pays a reward",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -1944,16 +2492,16 @@
   },
   {
    "id": "wm-story",
-   "name": "Story: the region map",
-   "ask": "Can you open region 1?",
+   "name": "Journey: the drawn road",
+   "ask": "Can you open stop 1?",
    "sizes": "all",
    "group": "Story",
    "mut": 0
   },
   {
    "id": "wm-boss",
-   "name": "Boss: Bram starts with acorns",
-   "ask": "Does the goal say Beat Bram?",
+   "name": "Boss: Bram goes for the gold rims",
+   "ask": "Does the goal say what Bram goes for?",
    "sizes": "all",
    "group": "Bosses",
    "mut": 0

@@ -66,10 +66,10 @@
     {
      "what": "Modifier cards",
      "published": 179,
-     "ours": 181,
-     "state": "part",
+     "ours": 179,
+     "state": "in",
      "source": "BOOK",
-     "note": "base decks, blessings and curses as published; the class cards are made from the perk list, 2 more than the box, because the box shares two cards between perks"
+     "note": "Base decks, blessings, curses, and 49 class cards (11, 13, 12, 13) as counted in public lists. Two perks had been swapped: they take out a -2 and a +1"
     },
     {
      "what": "Elements on the board",
@@ -2284,10 +2284,10 @@
     },
     {
      "rule": "Adventure 10, goal: every foe",
-     "state": "part",
+     "state": "not public",
      "test": "test/pub.test.js: 10 traps",
      "source": "LIST",
-     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 10 (goal and special rules)"
     },
     {
      "rule": "Adventure 10: a sprung trap hurts everybody beside it",
@@ -2299,6 +2299,12 @@
      "rule": "Adventure 10: traps walk each round, one kind down the map and round again, one toward the nearest hero",
      "state": "in",
      "test": "test/pub.test.js: 10 traps",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 10: the traps of the first platform hurt neighbours, those of the second poison, those of the third follow the heroes",
+     "state": "in",
+     "test": "test/pub.test.js: 10 the first room hurts",
      "source": "FORUM"
     },
     {
@@ -2338,11 +2344,17 @@
      "source": "LIST"
     },
     {
+     "rule": "Adventure 12: who strikes a great pillar suffers 1 + half the level, rounded up",
+     "state": "in",
+     "test": "test/pub.test.js: 12 the great pillars hurt",
+     "source": "FORUM"
+    },
+    {
      "rule": "Adventure 13, goal: every foe",
-     "state": "part",
+     "state": "not public",
      "test": "test/pub.test.js: 13 a bat",
      "source": "LIST",
-     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 13 (goal and special rules)"
     },
     {
      "rule": "Adventure 13: a bat comes each round while a slime of the last room lives",
@@ -2358,10 +2370,10 @@
     },
     {
      "rule": "Adventure 14, goal: every foe",
-     "state": "part",
+     "state": "not public",
      "test": "test/pub.test.js: 14 spiders",
      "source": "LIST",
-     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. One video text says all enemies are beaten; no wording of the book. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 14 (goal and special rules)"
     },
     {
      "rule": "Adventure 14: from round 2 a spider beside an acolyte turns into elite bats, two for an elite",
@@ -2401,10 +2413,10 @@
     },
     {
      "rule": "Adventure 16, goal: all three waves",
-     "state": "part",
+     "state": "not public",
      "test": "test/pub.test.js: 16 three waves",
      "source": "LIST",
-     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: all three waves beaten. Photo wanted: adventure book, first page of adventure 16 (goal and special rules)"
     },
     {
      "rule": "Adventure 16: the waves by party size; the second leaves bats, the third elite floaters",
@@ -2413,11 +2425,17 @@
      "source": "LIST"
     },
     {
+     "rule": "Adventure 16: a lift: the middle of the map sinks one floor each round past a fixed platform",
+     "state": "not public",
+     "test": "",
+     "source": "FORUM",
+     "note": "One garbled public text only: which hexes sink and what stands there is not in it, so it is not in the game. Photo wanted: adventure book, pages of adventure 16"
+    },
+    {
      "rule": "Adventure 17, goal: the boss",
-     "state": "part",
+     "state": "in",
      "test": "test/pub.test.js: 17 a ghoul",
-     "source": "LIST",
-     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+     "source": "FORUM"
     },
     {
      "rule": "Adventure 17: a foe comes each round, by odd and even rounds",
@@ -2426,11 +2444,17 @@
      "source": "LIST"
     },
     {
-     "rule": "Adventure 18, goal: C chests, then out",
-     "state": "part",
+     "rule": "Adventure 17: any figure may cross the gap before the boss for 4 movement",
+     "state": "in",
+     "test": "test/pub.test.js: 17 the gap",
+     "source": "FORUM",
+     "note": "One way or both is not said; ours: toward the boss and back"
+    },
+    {
+     "rule": "Adventure 18, goal: loot C treasure tiles, then all heroes on a way out at the same time; one hero down is lost",
+     "state": "in",
      "test": "test/pub.test.js: 18 each chest",
-     "source": "LIST",
-     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+     "source": "FORUM"
     },
     {
      "rule": "Adventure 18: each chest wakes an elite guard, the last needed one two more",
@@ -2512,16 +2536,34 @@
     },
     {
      "rule": "Adventure 23, goal: three fights",
-     "state": "part",
-     "test": "test/pub.test.js: 23 one hero",
-     "source": "LIST",
-     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+     "state": "in",
+     "test": "test/pub.test.js: 23 three fights",
+     "source": "FORUM"
     },
     {
-     "rule": "Adventure 23: one hero alone; the second and third fight come when the board is empty",
+     "rule": "Adventure 23: one hero fights, the others sit in the stands; the second and third fight come when the board is empty",
      "state": "in",
      "test": "test/pub.test.js: 23 one hero",
      "source": "LIST"
+    },
+    {
+     "rule": "Adventure 23: the bigger half of the crowd gives its side half the difference, rounded up, on every attack",
+     "state": "in",
+     "test": "test/pub.test.js: 23 fans: half for each side",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 23: 2 x (C - 1) damage or healing wins a grey fan; a hurt hero or a friend who interferes loses the nearest blue one",
+     "state": "in",
+     "test": "test/pub.test.js: 23 fans: 2 x (heroes - 1)",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 23: how many fans stand round the ring",
+     "state": "not public",
+     "test": "test/pub.test.js: 23 fans: half for each side",
+     "source": "FORUM",
+     "note": "Searched as for adventure 10. Ours: 8, half and half. Photo wanted: the map of adventure 23"
     },
     {
      "rule": "Adventure 24, goal: every wave",
@@ -2548,11 +2590,11 @@
      "source": "LIST"
     },
     {
-     "rule": "Adventure 24: standing on the black sand at the end of a round hurts",
-     "state": "part",
-     "test": "test/pub.test.js: 24 the sand",
+     "rule": "Adventure 24: black sand at the end of a round costs 1 + half the level, rounded up",
+     "state": "in",
+     "test": "test/pub.test.js: 24 the black sand",
      "source": "FORUM",
-     "note": "the public text says \"by level\" without the number: half the level is ours"
+     "note": "Which half of the map is sand is not public: ours. Photo wanted: the map of adventure 24"
     },
     {
      "rule": "Adventure 25, goal: twelve pillars, then out",
@@ -2579,11 +2621,11 @@
      "source": "LIST"
     },
     {
-     "rule": "Adventure 25: a room falls when its pillars and its door are broken",
-     "state": "part",
+     "rule": "Adventure 25: a room falls at the end of the round in which its last pillar breaks, door and all",
+     "state": "in",
      "test": "test/pub.test.js: 25 pillars",
      "source": "FORUM",
-     "note": "our doors cannot be broken: the pillars alone bring the room down"
+     "note": "The public text names pillars; a door that breaks on its own is not in it"
     },
     {
      "rule": "Contents of the 16 numbered chests",
@@ -2600,8 +2642,9 @@
     },
     {
      "rule": "Heroes of the bigger box may join from the fourth adventure on with 40 gold, 10 XP and a perk",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "Needs the hero cards of another box, which are not part of this one: not built on purpose"
     }
    ]
   },

@@ -12,7 +12,7 @@
 | Foe variants for single adventures (hard spider, archer, two rat mothers, shrinking matron) | 5 | 5 | in | LIST |
 | Foe ability cards (12 decks of 8, 3 starter decks of 4) | 108 | 108 | in | BOOK |
 | Foe figures: how many of each kind can stand on the board | 97 | 97 | in | BOOK |
-| Modifier cards | 179 | 181 | part: base decks, blessings and curses as published; the class cards are made from the perk list, 2 more than the box, because the box shares two cards between perks | BOOK |
+| Modifier cards | 179 | 179 | in: Base decks, blessings, curses, and 49 class cards (11, 13, 12, 13) as counted in public lists. Two perks had been swapped: they take out a -2 and a +1 | BOOK |
 | Elements on the board | 6 | 6 | in | BOOK |
 | Conditions (the tokens show 7, bless, curse and invisible are cards or effects) | 10 | 10 | in | BOOK |
 | Item cards | 52 | 52 | in | BOOK |
@@ -381,30 +381,34 @@
 | Adventure 8: the boss starts with 2 x C damage and drinks every wound; whole again is lost |  | in | test/pub.test.js: 8 the Engine |
 | Adventure 9, goal: every acolyte, then the boss |  | in | test/pub.test.js: 9 the Abbot |
 | Adventure 9: nothing hurts the boss while an acolyte lives; he raises them |  | in | test/pub.test.js: 9 the Abbot |
-| Adventure 10, goal: every foe |  | part: no public text of the goal found; read off its rooms and rules in the open data | test/pub.test.js: 10 traps |
+| Adventure 10, goal: every foe |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 10 (goal and special rules) | test/pub.test.js: 10 traps |
 | Adventure 10: a sprung trap hurts everybody beside it |  | in | test/pub.test.js: 10 traps |
 | Adventure 10: traps walk each round, one kind down the map and round again, one toward the nearest hero |  | in | test/pub.test.js: 10 traps |
+| Adventure 10: the traps of the first platform hurt neighbours, those of the second poison, those of the third follow the heroes |  | in | test/pub.test.js: 10 the first room hurts |
 | Adventure 11, goal: pull the lever, all heroes to the ledge |  | in | test/pub.test.js: 11 lever |
 | Adventure 11: the lever opens the gate and sends in spiders |  | in | test/pub.test.js: 11 lever |
 | Adventure 11: then everybody drifts one hex down each round |  | in | test/pub.test.js: 11 lever |
 | Adventure 11: lost when any hero drops out |  | in | test/pub.test.js: 11 lever |
 | Adventure 12, goal: the two last pillars |  | in | test/pub.test.js: 12 pillars |
 | Adventure 12: four pillars (1 + L) x C, two (3 + L) x C; a wight comes for each of the first four; the fourth opens the second room |  | in | test/pub.test.js: 12 pillars |
-| Adventure 13, goal: every foe |  | part: no public text of the goal found; read off its rooms and rules in the open data | test/pub.test.js: 13 a bat |
+| Adventure 12: who strikes a great pillar suffers 1 + half the level, rounded up |  | in | test/pub.test.js: 12 the great pillars hurt |
+| Adventure 13, goal: every foe |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 13 (goal and special rules) | test/pub.test.js: 13 a bat |
 | Adventure 13: a bat comes each round while a slime of the last room lives |  | in | test/pub.test.js: 13 a bat |
 | Adventure 13: lost when any hero drops out |  | in | test/pub.test.js: 13 a bat |
-| Adventure 14, goal: every foe |  | part: no public text of the goal found; read off its rooms and rules in the open data | test/pub.test.js: 14 spiders |
+| Adventure 14, goal: every foe |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. One video text says all enemies are beaten; no wording of the book. Ours: every foe beaten. Photo wanted: adventure book, first page of adventure 14 (goal and special rules) | test/pub.test.js: 14 spiders |
 | Adventure 14: from round 2 a spider beside an acolyte turns into elite bats, two for an elite |  | in | test/pub.test.js: 14 spiders |
 | Adventure 14: lost when the thrower drops out |  | in | test/pub.test.js: 14 spiders |
 | Adventure 15, goal: every table and every foe |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: tables (2 + L) x C / 2 rounded up; which of them send foes depends on C |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: an acolyte swallows one of them at the end of the round, an elite bat comes, the acolyte is stunned |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: three tables open four doors |  | in | test/pub.test.js: 15 tables |
-| Adventure 16, goal: all three waves |  | part: no public text of the goal found; read off its rooms and rules in the open data | test/pub.test.js: 16 three waves |
+| Adventure 16, goal: all three waves |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: all three waves beaten. Photo wanted: adventure book, first page of adventure 16 (goal and special rules) | test/pub.test.js: 16 three waves |
 | Adventure 16: the waves by party size; the second leaves bats, the third elite floaters |  | in | test/pub.test.js: 16 three waves |
-| Adventure 17, goal: the boss |  | part: no public text of the goal found; read off its rooms and rules in the open data | test/pub.test.js: 17 a ghoul |
+| Adventure 16: a lift: the middle of the map sinks one floor each round past a fixed platform |  | not public: One garbled public text only: which hexes sink and what stands there is not in it, so it is not in the game. Photo wanted: adventure book, pages of adventure 16 |  |
+| Adventure 17, goal: the boss |  | in | test/pub.test.js: 17 a ghoul |
 | Adventure 17: a foe comes each round, by odd and even rounds |  | in | test/pub.test.js: 17 a ghoul |
-| Adventure 18, goal: C chests, then out |  | part: no public text of the goal found; read off its rooms and rules in the open data | test/pub.test.js: 18 each chest |
+| Adventure 17: any figure may cross the gap before the boss for 4 movement |  | in: One way or both is not said; ours: toward the boss and back | test/pub.test.js: 17 the gap |
+| Adventure 18, goal: loot C treasure tiles, then all heroes on a way out at the same time; one hero down is lost |  | in | test/pub.test.js: 18 each chest |
 | Adventure 18: each chest wakes an elite guard, the last needed one two more |  | in | test/pub.test.js: 18 each chest |
 | Adventure 19, goal: break four nests and take what they hide |  | in | test/pub.test.js: 19 nests |
 | Adventure 19: nests (1 + L) x C; a chest lies where each stood |  | in | test/pub.test.js: 19 nests |
@@ -418,21 +422,24 @@
 | Adventure 22, goal: every foe |  | in | test/pub.test.js: 22 the Matron |
 | Adventure 22: she loses half of C and drops two spiders each round |  | in | test/pub.test.js: 22 the Matron |
 | Adventure 22: lost when her hero drops out |  | in | test/pub.test.js: 22 the Matron |
-| Adventure 23, goal: three fights |  | part: no public text of the goal found; read off its rooms and rules in the open data | test/pub.test.js: 23 one hero |
-| Adventure 23: one hero alone; the second and third fight come when the board is empty |  | in | test/pub.test.js: 23 one hero |
+| Adventure 23, goal: three fights |  | in | test/pub.test.js: 23 three fights |
+| Adventure 23: one hero fights, the others sit in the stands; the second and third fight come when the board is empty |  | in | test/pub.test.js: 23 one hero |
+| Adventure 23: the bigger half of the crowd gives its side half the difference, rounded up, on every attack |  | in | test/pub.test.js: 23 fans: half for each side |
+| Adventure 23: 2 x (C - 1) damage or healing wins a grey fan; a hurt hero or a friend who interferes loses the nearest blue one |  | in | test/pub.test.js: 23 fans: 2 x (heroes - 1) |
+| Adventure 23: how many fans stand round the ring |  | not public: Searched as for adventure 10. Ours: 8, half and half. Photo wanted: the map of adventure 23 | test/pub.test.js: 23 fans: half for each side |
 | Adventure 24, goal: every wave |  | in | test/pub.test.js: 24 wards |
 | Adventure 24: three wards 2 x L + 4 that foes attack; heroes may lose cards for them |  | in | test/pub.test.js: 24 wards |
 | Adventure 24: two more waves |  | in | test/pub.test.js: 24 wards |
 | Adventure 24: lost when a ward breaks or its hero drops out |  | in | test/pub.test.js: 24 wards |
-| Adventure 24: standing on the black sand at the end of a round hurts |  | part: the public text says "by level" without the number: half the level is ours | test/pub.test.js: 24 the sand |
+| Adventure 24: black sand at the end of a round costs 1 + half the level, rounded up |  | in: Which half of the map is sand is not public: ours. Photo wanted: the map of adventure 24 | test/pub.test.js: 24 the black sand |
 | Adventure 25, goal: twelve pillars, then out |  | in | test/pub.test.js: 25 pillars |
 | Adventure 25: pillars L + C; a room without pillars falls: 10 damage and out to the nearest hex |  | in | test/pub.test.js: 25 pillars |
 | Adventure 25: the monks only die with their room |  | in | test/pub.test.js: 25 pillars |
 | Adventure 25: lost when any hero drops out |  | in | test/pub.test.js: 25 pillars |
-| Adventure 25: a room falls when its pillars and its door are broken |  | part: our doors cannot be broken: the pillars alone bring the room down | test/pub.test.js: 25 pillars |
+| Adventure 25: a room falls at the end of the round in which its last pillar breaks, door and all |  | in: The public text names pillars; a door that breaks on its own is not in it | test/pub.test.js: 25 pillars |
 | Contents of the 16 numbered chests |  | in | test/pub.test.js: 16 chests |
 | One person plays alone: leads two or more heroes |  | ours: the books have no rule for one player; the screen asks for 2 to 4 heroes | test/start.test.js |
-| Heroes of the bigger box may join from the fourth adventure on with 40 gold, 10 XP and a perk |  | missing |  |
+| Heroes of the bigger box may join from the fourth adventure on with 40 gold, 10 XP and a perk |  | ours: Needs the hero cards of another box, which are not part of this one: not built on purpose |  |
 
 ### Extra adventure of 2021 (2021, not built): not started
 

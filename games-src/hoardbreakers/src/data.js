@@ -105,6 +105,7 @@ D.MON = {
   murmur: { nm: 'Murmur', ac: 14, hp: 2, xp: 3, fam: 'odd', o: [{ at: 1, do: 'all', b: [8, 1, 0, 'daze'], t: 'Within 1 tile: babbles at all heroes. +8, 1 damage, dazed' }] },
   fiend: { nm: 'Ember Fiend', ac: 16, hp: 1, xp: 3, fam: 'deep', trio: 1, o: [{ at: 1, do: 'step', b: [11, 1], t: 'Comes as three. Within 1 tile: steps up and cuts. +11, 1 damage' }] },
   bear: { nm: 'Cave Bear', ac: 14, hp: 2, xp: 2, fam: 'beast', o: [{ at: 'tile', do: 'all', b: [6, 2], t: 'On a hero\'s tile: claws at all there. +6, 2 damage' }, { at: 1, do: 'step', b: [8, 2, 0, 'daze'], t: 'Within 1 tile: leaps. +8, 2 damage, dazed' }] },
+  champ: { nm: 'Skrit\'s Cousin', ac: 16, hp: 3, xp: 4, fam: 'scale', guest: 1, roams: 1, o: [{ at: 1, do: 'step', b: [8, 2, 1], t: 'A rare guest. Within 1 tile: steps up and stabs. +8, 2 damage, miss 1. Then the card goes on to the second player on the left' }] },
   viper: { nm: 'Coal Viper', ac: 13, hp: 1, xp: 1, fam: 'scale', o: [{ at: 1, do: 'step', b: [7, 0, 0, 'poison'], t: 'Within 1 tile: slides up and bites. +7, poison' }] },
   // villains, armour, hit points, experience and orders as printed. most = walks to (or strikes) the hero with most hit points, all others go to the closest. A blow's 6th word moves the hero who is hit
   chief: { nm: 'Chief Skrit', ac: 17, hp: 6, xp: 5, fam: 'scale', villain: 1, most: 1, o: [{ at: 'adj', do: 'hit', b: [8, 2], slip: 1, t: 'Next to a hero: stabs and slips away. +8, 2 damage' }, { at: 1, do: 'step', b: [8, 2], t: 'Within 1 tile: steps up and stabs. +8, 2 damage' }] },

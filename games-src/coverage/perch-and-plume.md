@@ -115,7 +115,7 @@
 | Solo: what the rival gets or gives when your power involves other players | : the rival takes no part in brown powers, gains nothing and loses every comparison | in | logic-test.js R184 |
 | Solo tie: rival wins if it holds more tokens than your unused food |  | in | logic-test.js R178 |
 
-### Old World birds (2019, off by default): incomplete
+### Old World birds (2019, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@
 | Base word lists | adds: Name-word bonus cards gain words (place, body and colour words of the new birds) | in | tests/box-rules.js B41 |
 | Round end order | combination: With x2: round-end powers come first, then unused nectar is thrown away, then the goal | in | tests/box-rules.js B85 |
 
-### Southern Isles (2020, off by default): incomplete
+### Southern Isles (2020, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -234,7 +234,7 @@
 | Round end order | combination: With x1: round-end powers, discard nectar, score goal, remove cubes, new tray, then game-end powers or pass first player | in | tests/box-rules.js B85 |
 | One deck | combination: Old decks mix with this one or any two decks may be chosen; all are balanced for base bonus cards | in | tests/box-rules.js B5 B6 |
 
-### Eastern birds, pairs and big table (2022, off by default; the pair map has its own switch (2 players); 6 and 7 players appear when it is on): incomplete
+### Eastern birds, pairs and big table (2022, on by default (6 and 7 players in the choice of players); the pair map is a choice for 1 or 2, off): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -289,7 +289,7 @@
 | Solo rival | adds: Solo variant: rival hoard tokens per resource (other weights) instead of the token store | part: the stored tokens are in; the other count (hoard) is not offered | tests/box-rules.js B143 |
 | Unused nectar is discarded | combination: With x2: nectar may be stored where a bird stores any food and is not thrown away | in | tests/box-rules.js B145 |
 
-### Guest painters pack (2023, off by default): not started
+### Guest painters pack (2023, art only, nothing to switch): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -299,7 +299,7 @@
 |---|---|---|---|
 | Card art | replaces: Only the pictures change; each card plays exactly like the bird it shows | ours: our pictures are our own, so this box may stay out |  |
 
-### Six region promo packs (2025, off by default; one switch for the six packs): incomplete
+### Six region promo packs (2025, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -323,7 +323,7 @@
 | Bonus cards score at game end | adds: One bonus card may lie open and score for every player; one bird counts twice for each bonus card that it fits | in | tests/box-rules.js B216 B229 |
 | Between-turns powers | adds: New triggers: a rival trades for one more, draws bonus cards, stores food, gains a named food, tucks behind a flocking bird | in | tests/box-rules.js B204 B205 B206 B207 B210 |
 
-### Southern Garden hummingbirds (2026, off by default; two switches of its own: without the hummingbirds, one turn less per round): incomplete
+### Southern Garden hummingbirds (2026, on by default; playing without the hummingbirds or a shorter game are choices, off; 6 and 7 players play without the hummingbirds): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

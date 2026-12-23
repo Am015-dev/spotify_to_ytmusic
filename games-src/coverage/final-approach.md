@@ -99,7 +99,7 @@
 | A die with no legal space (books silent) |  | ours: our ruling: thrown away as the turn | rules-test.js: no legal place |
 | Player count: exactly 2; no solo mode in the box |  | ours: we add a computer crew mate (easy, normal, hard), pass-the-device and online play | logic-test.js |
 
-### Postcard Airports (2023, off by default): complete
+### Postcard Airports (2023, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@
 | Start at 6000 ft with a reroll token | exception: P7 red starts at 5000 ft, so no starting reroll and one round less | in | boxes-test.js x1 start at 5000 |
 | Engines are mandatory and move the plane | replaces: P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used | in | boxes-test.js x1 engines out (4 tests) |
 
-### Return Visits (2024, off by default): complete
+### Return Visits (2024, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@
 | Planes are only those printed on the strip | adds: set-up may add planes to named spaces | in | boxes-test.js x2: extra planes |
 | Altitude starts at 6000 | exception: one flight starts at 5000 (no starting reroll) | in | boxes-test.js x2: a start at 5000 feet |
 
-### Rough Air (2024, off by default): incomplete
+### Rough Air (2024, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

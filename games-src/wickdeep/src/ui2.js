@@ -77,7 +77,7 @@ function actText(a, mon) {
       case 'token': return { txt: a.k === 'ward' ? 'Set the Black Lantern beside you: an obstacle. Foes that step beside it: Poison. Foes within 3: worse of two' : 'Set the Soot Whirl beside you. Each turn it moves 2 and may carry a foe. It or who meets it: 1 damage, Muddle', s: a.k === 'ward' ? 'Lantern' : 'Whirl' };
       case 'mbless': return { txt: 'The foes get a Bless', s: 'Foes: Bless' };
       case 'devil': return { txt: 'Move the Soot Whirl' };
-      case 'rnd': case 'turn': x = (a.t === 'turn' ? TMOODS : MOODS)[a.k] || ''; if (mon) x = x.replace('attacks you', 'attacks it'); return { txt: x.replace('v', function () { return v; }).replace(/\+v/g, '+' + v), s: { dis: 'Hard to hit', dbl: 'Next ×2', atk: 'All +' + v, matk: 'Melee +' + v, xshd: 'Shield per foe', imm: 'All: Stuck', bait: 'Bait', ally: '+' + v, grant: 'Order +' + v }[a.k] };
+      case 'rnd': case 'turn': x = (a.t === 'turn' ? TMOODS : MOODS)[a.k] || ''; if (mon) x = x.replace('attacks you', 'attacks it'); return { txt: x.replace(/\bv\b/g, function () { return v; }), s: { dis: 'Hard to hit', dbl: 'Next ×2', atk: 'All +' + v, matk: 'Melee +' + v, xshd: 'Shield per foe', imm: 'All: Stuck', bait: 'Bait', ally: '+' + v, grant: 'Order +' + v }[a.k] };
       case 'pers': return { txt: LASTS[a.k].replace(/\bn\b/, a.n).replace(/(\+| |^)v\b/, '$1' + v), s: { fav: 'Clapper', fv2: 'Great Clapper', spk: 'Barbs', mch: '+' + v + ' HP' }[a.k] || 'Lasts' };
       case 'recover': return { txt: 'Take back ' + v + ' played card' }; case 'blessall': return { txt: 'Bless the party' }; case 'special': return { txt: 'Special ' + v };
       case 'eye': return { txt: 'The nearest hero it sees, however far, suffers ' + (G ? Math.ceil(1 + G.L / 2) : '1 + half the level') }; case 'leap': case 'raise': return { txt: '' };
@@ -405,7 +405,7 @@ function showFig(f) {
   if (st) D.statTraits(Object.assign({}, st, { shd: 0 })).forEach(function (x) { lines.push(x); });
   if (f.kind === 'boss') { if (D.BOSS[f.type].imm.length) lines.push('Immune: ' + condWords(D.BOSS[f.type].imm)); (D.BOSS[f.type].sp || []).forEach(function (s, i) { lines.push('Special ' + (i + 1) + ': ' + s.text); }); }
   var md = G.md[f.type]; if (md && md.cur != null) { var mc = D.MDECK[md.fam][md.cur]; lines.push('This round (' + mc.i + '): ' + monCardText(f.type, mc)); }
-  var tip = f.kind === 'mon' ? D.MON[f.type].tip : f.kind === 'boss' ? D.BOSS[f.type].tip : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
+  var tip = f.kind === 'mon' ? D.MON[f.type].tip : f.kind === 'boss' ? D.BOSS[f.type].tip : f.tag === 'fan' ? f.team === 'h' ? 'Shouts for the Bellringer.' : 'Shouts for the foes. Strike or heal him ' + f.hp + ' more, and he changes sides.' : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
   showInsp(figName(f), lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + (conds.length ? '<p>' + conds.map(esc).join('<br>') + '</p>' : '') + '<p style="color:var(--dim)">' + esc(tip) + '</p>');
 }
 // what a lasting card still does: its lasting half, and how many uses are left

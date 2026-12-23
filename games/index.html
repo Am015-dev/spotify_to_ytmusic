@@ -807,6 +807,14 @@ const GAMES=[
    blurb:'Lead an expedition into an overgrown jungle temple. Drag your explorers onto sites, buy cards with coins and compasses, dig up idols and face guardians. Most points after five rounds wins.',
    stats:[['1–4','players'],['45','minutes'],['10+','ages'],['5','rounds']],
    chips:['Preview','Vs computer','Guided first game','Deck building','Drag your explorers']},
+  {id:'hoardbreakers',cover:'covers/hoardbreakers.jpg',name:'Hoardbreakers',src:'hoardbreakers/index.html',ribbon:'Co-op dungeon adventure',isNew:true,
+   blurb:'Five heroes go down into the mountain and bring back what the wyrm has taken. Lay the dungeon tile by tile, fight what waits in the dark and help each other home. Every adventure has its own goal, and Duskholm opens a second road.',
+   stats:[['1–5','players'],['40','minutes'],['12+','ages'],['5','heroes']],
+   chips:['Preview','Co-op','Solo','Guided first game','Tile by tile','Two campaigns']},
+  {id:'vale',cover:'covers/vale-of-banners.jpg',name:'Vale of Banners',src:'vale-of-banners/index.html',ribbon:'Dice and tile estate building',isNew:true,
+   blurb:'Turn a river valley into a flourishing estate. Two dice a turn decide which tiles you may take and where they may lie. Close whole fields early, load your barges and build a town. Most points after five seasons wins.',
+   stats:[['1–4','players'],['60','minutes'],['12+','ages'],['5','seasons']],
+   chips:['Preview','Vs computer','Guided first game','Dice placing','Tile laying','10 extras']},
   {id:'stitchwise',cover:'covers/stitchwise.jpg',name:'Stitchwise',src:'stitchwise/index.html',ribbon:'Two-player patchwork quilting',isNew:true,
    blurb:'Two quilters race to sew the best quilt. Buy patches with buttons and time, rotate and flip them into your quilt, and earn button income as you go. Most points wins: your buttons, minus 2 per empty square.',
    stats:[['2','players'],['20','minutes'],['8+','ages'],['33','patches']],
@@ -833,11 +841,11 @@ const GAMES=[
    chips:['4 circuits + mirror','4 weathers','Crash cam & wrecks','Baustelle smash','6-event career','Zone survival','Arena · 3 lives','Demolition derby','Crash Junction','Aftertouch','Ghost duel','Daily challenge','Traffic & near misses','Takedowns','Gamepad & touch','Settings']}
 ];
 /* box look: colour and size (em) per game; deterministic */
-const LOOK={tessera:{c:'#a0522d',W:13.4,H:11.0,D:3.0},onyx:{c:'#2a2a3a',W:12.8,H:10.8,D:3.0},meadowfold:{c:'#6a9a4a',W:13.4,H:11.0,D:3.0},gloamwar:{c:'#4a2a2a',W:14.0,H:11.4,D:3.2},wildhaven:{c:'#3f6e3a',W:13.6,H:11.0,D:3.0},eternal:{c:'#5a3a1e',W:13.0,H:10.8,D:3.0},vinegrave:{c:'#6b2a3c',W:12.6,H:10.6,D:2.8},stitchwise:{c:'#a0527a',W:12.6,H:10.4,D:2.8},perch:{c:'#5b6b57',W:13.4,H:11.0,D:3.0},wildmark:{c:'#4a7a45',W:13.8,H:11.2,D:3.0},ochre:{c:'#b5502c',W:13.6,H:11.0,D:3.0},wickdeep:{c:'#4a3320',W:13.6,H:11.4,D:3.2},crown:{c:'#8c3f5e',W:14.6,H:11.8,D:3.4},nebula:{c:'#3c3a78',W:13.4,H:11.6,D:3.0},doorkick:{c:'#b5622a',W:13.8,H:11.0,D:3.6},shipwreck:{c:'#4f7a58',W:14.4,H:11.2,D:3.4},sands:{c:'#b8683c',W:13.6,H:11.6,D:3.0},
+const LOOK={hoardbreakers:{c:'#5a2f7a',W:11.4,H:10.2,D:2.8},vale:{c:'#3f6b8a',W:11.4,H:10.2,D:2.8},tessera:{c:'#a0522d',W:13.4,H:11.0,D:3.0},onyx:{c:'#2a2a3a',W:12.8,H:10.8,D:3.0},meadowfold:{c:'#6a9a4a',W:13.4,H:11.0,D:3.0},gloamwar:{c:'#4a2a2a',W:14.0,H:11.4,D:3.2},wildhaven:{c:'#3f6e3a',W:13.6,H:11.0,D:3.0},eternal:{c:'#5a3a1e',W:13.0,H:10.8,D:3.0},vinegrave:{c:'#6b2a3c',W:12.6,H:10.6,D:2.8},stitchwise:{c:'#a0527a',W:12.6,H:10.4,D:2.8},perch:{c:'#5b6b57',W:13.4,H:11.0,D:3.0},wildmark:{c:'#4a7a45',W:13.8,H:11.2,D:3.0},ochre:{c:'#b5502c',W:13.6,H:11.0,D:3.0},wickdeep:{c:'#4a3320',W:13.6,H:11.4,D:3.2},crown:{c:'#8c3f5e',W:14.6,H:11.8,D:3.4},nebula:{c:'#3c3a78',W:13.4,H:11.6,D:3.0},doorkick:{c:'#b5622a',W:13.8,H:11.0,D:3.6},shipwreck:{c:'#4f7a58',W:14.4,H:11.2,D:3.4},sands:{c:'#b8683c',W:13.6,H:11.6,D:3.0},
  sunglaze:{c:'#2a5fa8',W:14.4,H:11.4,D:3.4},rampart:{c:'#7a8a3c',W:13.6,H:11.0,D:3.0},shortfuse:{c:'#c9372c',W:14.2,H:10.8,D:3.0},tidewake:{c:'#2f6b66',W:14.6,H:11.2,D:2.8},hollowbough:{c:'#7a5a2c',W:14.4,H:11.8,D:3.2},
  thornbound:{c:'#3b2a4f',W:14.0,H:11.8,D:3.4},kaiten:{c:'#c2502e',W:13.2,H:10.6,D:3.0},lantern:{c:'#c99a2e',W:13.8,H:11.4,D:3.2},cauldron:{c:'#2e9c8f',W:14.2,H:11.0,D:3.4},approach:{c:'#7aa0c4',W:12.8,H:10.6,D:2.6},mainhattan:{c:'#6a1f6e',W:13.4,H:10.8,D:2.8},overdrive:{c:'#4a3f9a',W:14.4,H:11.4,D:3.4},redline:{c:'#2b4f8a',W:11.4,H:10.0,D:2.6},emberclimb:{c:'#8a3a22',W:11.2,H:10.2,D:2.6},twinthrones:{c:'#2f7a80',W:11.2,H:10.0,D:2.6}};
 /* board games only; video games (kind:'video') live on the TV */
-const BAYS=[['crown','nebula',['doorkick','spine'],'shipwreck','sands','redline'],['sunglaze','rampart',['shortfuse','tidewake'],'hollowbough','emberclimb'],['thornbound','kaiten',['lantern','spine'],'cauldron','approach','twinthrones'],['vinegrave','stitchwise','perch','wildmark','ochre','wickdeep'],['tessera','onyx','meadowfold','gloamwar','eternal','wildhaven']];
+const BAYS=[['crown','nebula',['doorkick','spine'],'shipwreck','sands','redline'],['sunglaze','rampart',['shortfuse','tidewake'],'hollowbough','emberclimb'],['thornbound','kaiten',['lantern','spine'],'cauldron','approach','twinthrones'],['vinegrave','stitchwise','perch','wildmark','ochre',['wickdeep','hoardbreakers']],['tessera','onyx','meadowfold',['gloamwar','vale'],'eternal','wildhaven']];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const $=(s,r=document)=>r.querySelector(s);
 const root=document.documentElement;

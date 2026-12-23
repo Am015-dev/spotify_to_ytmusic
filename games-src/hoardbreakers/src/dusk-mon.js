@@ -1,8 +1,8 @@
 /* The people of the night of Duskholm (box B), cut from paper like the others: ten kinds, v 0..2 = the three figures of a kind. They look to the right here; monster() turns them round. */
 (function(root){'use strict';
 const {G,L,R,TORN,W,X,at,b,brad,brow,c,chunk,dots,e,f,flame,flat,foot,glow,limb,maw,mir,p,rod,up,FC,XO}=HBART.pen;
-Object.assign(FC,{spider:[102,150,92],rats:[134,130,84],wolf:[146,108,92],cinder:[101,70,96],wraith:[100,66,92],ghoul:[114,74,104],spearling:[108,88,104],rattler:[101,60,100],zombie:[102,68,100],gargoyle:[100,68,100]});
-Object.assign(XO,{gargoyle:{rx:62,lean:3},rats:{rx:70,lean:0,flat:.6,back:6},spider:{rx:56,lean:0,flat:.62,back:6},wolf:{rx:74,lean:0,flat:.6,back:5}});
+Object.assign(FC,{champ:[112,100,104],hag:[101,74,110],spider:[102,150,92],rats:[134,130,84],wolf:[146,108,92],cinder:[101,70,96],wraith:[100,66,92],ghoul:[114,74,104],spearling:[108,88,104],rattler:[101,60,100],zombie:[102,68,100],gargoyle:[100,68,100]});
+Object.assign(XO,{champ:{rx:54},hag:{rx:58},gargoyle:{rx:62,lean:3},rats:{rx:70,lean:0,flat:.6,back:6},spider:{rx:56,lean:0,flat:.62,back:6},wolf:{rx:74,lean:0,flat:.6,back:5}});
 const one=(x,y,r,q)=>q==='down'?L(`M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}`,'#2a1a38',2.4):q==='hurt'?L([[x+r,y-r,1],[x-r,y,1],[x+r,y+r,1]],'#2a1a38',2.6):ey(x,y,r);   /* the eye of a head seen from the side */
 const INK='#2a1a38',hole='#5a1c30';
 const ey=(x,y,r,col)=>`<ellipse cx="${x}" cy="${y}" rx="${r*.8}" ry="${r}" fill="${col||INK}" data-g=""/>`;
