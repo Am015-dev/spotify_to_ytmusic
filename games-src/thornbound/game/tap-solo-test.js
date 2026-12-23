@@ -17,6 +17,7 @@ async function run(b,W,H){const tag=W+'x'+H,ph=W<900,say=m=>{bad++;console.log('
       const got=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Got it'&&vis(e));if(got)return {to:vis(got),k:'window',sig};
       if(UI.card)return {wait:UI.card.kind,sig};const k=G.q&&viewSeatForQ()!=null&&G.q.kind;if(!k)return {wait:'rival',sig};
       const f=document.querySelector('#finger'),pl=(!f||f.hidden)?null:fingerPlan();if(pl)return {from:pl.from&&[pl.from.x,pl.from.y],to:[pl.to.x,pl.to.y],k,sig};
+      const pp=document.querySelector('#ppop'),px=pp&&!pp.hidden&&!pp.querySelector('[data-a=mv]')&&[...pp.querySelectorAll('button')].find(e=>/close/i.test(e.getAttribute('aria-label')||''));if(px&&vis(px))return {to:vis(px),k:'reading window',sig};   // a card opened by a stray tap: a player closes it
       const rec=UI.bf&&UI.bf.rec;return {k,sig,to:(rec&&q('[data-a=mv][data-k="'+rec.k+'"]'))||q('#ppop [data-a=mv]||#act [data-a=mv].pri||#handw .hc.glow||#act [data-a=mv]||#main [data-a=mv]||.tb-loc.glow .tb-ring||.tbx-pan g.rglow rect||#handw .kcb.glow')}});
     if(s.over)break;if(s.sig!==last){last=s.sig;lastT=Date.now()}else if(Date.now()-lastT>12000){say('stuck 12 s at '+(s.k||s.wait));await p.screenshot({path:'/tmp/solo-tap-'+tag+'.png'});require('fs').writeFileSync('/tmp/solo-tap-'+tag+'.json',await p.evaluate(()=>JSON.stringify({save:localStorage.getItem('tb_save'),q:G.q})));console.log('last answer '+JSON.stringify(s));break}
     if(!s.to){await sleep(60);continue}if(!kinds[s.k])kinds[s.k]=0;kinds[s.k]++;

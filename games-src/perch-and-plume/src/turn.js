@@ -110,7 +110,7 @@ function xPick(Q) {   // cards shown for this question only: birds, or bonus car
 }
 function drawLine() {
   var l = lineNow(), Q = myTurn() && G.q;
-  setH($('#line'), '<span class="lt" role="status" aria-live="polite">' + esc(l.t) + '</span><span class="lb">' + l.b + '</span>');
+  setH($('#line'), '<span class="lt' + (l.t.length > 80 ? ' long' : '') + '" role="status" aria-live="polite">' + esc(l.t) + '</span><span class="lb">' + l.b + '</span>');
   $('#line').classList.toggle('mine', myTurn());
   // two cards to choose from (a bonus card, a turned-up bird) are laid over my hand, never over a mat
   setH($('#pick'), !Q ? '' : Q.h === 'x' ? xPick(Q) : Q.h === 'bonusPick' ? Q.d.opts.map(function (id, i) { var bc = PP.BON[id]; return '<button type="button" class="bon" data-a="mv" data-m="' + esc(JSON.stringify({ t: 'pickb', i: i })) + '"><b>' + esc(bc.n) + '</b><span>' + esc(bc.txt) + '</span><span>' + bonusTiers(bc) + '</span><u>You have ' + PP.bonusScore(G.pl[UI.view], id).n + '</u></button>'; }).join('') :
