@@ -33,7 +33,7 @@ var WHM = (function () {
       }
       var d = el('div', 'whm-disp');
       G.disp.forEach(function (id, j) {
-        var near = j < max, x = part('button', 'whm-card' + (near ? '' : ' whm-out') + (j === max && max > 0 ? ' whm-rope' : '') + (P.disp && P.disp[j] ? ' whm-lit' : '')); x.setAttribute('data-md', j);
+        var near = j < max, x = part('button', 'whm-card' + (near ? '' : ' whm-out') + (j === max && max > 0 ? ' whm-rope' : '')); x.setAttribute('data-md', j);
         if (id) { x.appendChild(WHT.cardFace(id)); x.setAttribute('aria-label', 'Display card ' + (j + 1) + ': ' + WHR.nm(id) + (near ? ', in your reach' : ', out of your reach')); }
         x.appendChild(el('i', 'whm-num', String(j + 1))); d.appendChild(x);
       });

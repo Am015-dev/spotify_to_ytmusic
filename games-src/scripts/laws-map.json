@@ -467,7 +467,7 @@
    "mine": "(S.auto(),S.G.cur===0)",
    "legal": "WM.moves(S.G)",
    "rival": "WM.AI.choose(S.G,level)",
-   "hint": "WM.AI.choose(S.G,'hard')",
+   "hint": "var G=S.G,s=G.seats[0],a=s.acorns,p;if(G.stage!=='pick')return WM.AI.choose(G,'normal');s.acorns=0;try{p=WM.AI.plan(G,'normal')}finally{s.acorns=a}G._plan=p;return p.pick",
    "apply": "WM.apply(S.G,m);S.auto();return 0",
    "over": "!!S.G.over",
    "won": "S.G.winner===0"
@@ -480,14 +480,15 @@
    "#wh-qstart"
   ],
   "line": "body:not(:has(#wht-turnpill)) .wht-line,#wht-turnpill .wht-pilltx",
-  "lit": ".wht-lit,[data-legal],.wht-liftgo",
-  "go": "#wht-turnpill,.wh-evopt",
+  "lit": ".wht-lit:not(.wht-tok),.wht-choicecard,[data-legal]",
+  "go": "#wht-turnpill,.wh-evopt,.wht-tok:not(.wht-choicecard)",
   "can": ".wht-board .wh-ghost",
-  "pop": ".gx-drawer.on",
+  "pop": ".gx-drawer.on,#wh-brkpay",
+  "popline": ".wht-ask",
   "pri": ".wht-prim,.wht-liftgo,.wh-primary",
   "skip": "^(menu|hint|rules|words|undo|advisor)",
   "mine": "!!window.WHP&&!!WHP.game()&&!WHP.game().over&&(WHP.idle()||WHP.state().aiTap)",
-  "move": "[WHP.game().turn,(WHP.game().log||[]).length]",
+  "move": "[WHP.game().turn,(WHP.game().log||[]).length,(WHP.game().pend.slice(-1)[0]||{}).k,(WHP.game().pend.slice(-1)[0]||{}).seat]",
   "over": "!!window.WHP&&!!WHP.game()&&!!WHP.game().over",
   "sim": {
    "init": "return {G:WH.newGame({players:2,seats:[{ai:null,name:'You'},{ai:level,name:'Juniper'}],seed:seed,first:seed%2,map:'A',maps:['A','A'],sets:{sea:1,guests:1,maps:1}})}",
@@ -506,11 +507,11 @@
    "#quickgo",
    "#startbtn"
   ],
-  "line": "#pc:not([hidden]) h4, #ps .ps-line",
+  "line": "#sealine:not([hidden]), #pc:not([hidden]) h4, #ps .ps-line",
   "lit": "#ov .opip.pickable, #ps .pt.sel[data-a=card]",
   "can": "#ps .pt[data-a=card]",
   "go": "#ps [data-a=roll], #ps [data-a=place], #ps [data-a=rot], #ps [data-a=cannon], #ps [data-a=gate], #ps [data-a=pass], #ps [data-a=target], #ps [data-ph=showover], #ppop [data-a=startmark], #ppop [data-ph=othermark], #ppop [data-a=place], #ppop [data-a=rot], #ppop [data-a=card]",
-  "pop": "#twgoal, #pc:not([hidden])",
+  "pop": "#twgoal, #pc:not([hidden]), #ppop .ph-start",
   "pri": ".pri",
   "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|faster|stop|set it aside|a plan|take my move back|close|×|new game|see board)",
   "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&(!!UI.rollWait||!UI.busy&&sideToAct()>=0&&G.seats[sideToAct()].human)",
@@ -595,8 +596,8 @@
    "?#packnext",
    "?#storyskip"
   ],
-  "line": "#nstrip,#prompt",
-  "lit": "#hot .hot.glow,#tray .cd.play .half.can,#tray .cd.play .basic button.can,body:not(.nx-quiet) .nx-t",
+  "line": "#bline,#nstrip,#prompt",
+  "lit": "#hot .hot.glow,.gx-dock.sel #tray .fan:not(:has(.cd.sel~.cd.sel)) .cd[data-c]:not(.sel),#tray .cd.play .half.can,#tray .cd.play .basic button.can,body:not(.nx-quiet) .nx-t",
   "can": "#tray .cd[data-c],#tray button.itm",
   "canIf": "!!G&&!!G.ask",
   "go": "#pbtns button,#endbtn,#readybtn,#lrbtn,#finbtn,#clapbtn,#usechip,#usebtn,#mycard,#srb,#tray .rtile,#skipmine,#wdnote button,#inspx",
@@ -610,7 +611,7 @@
    "init": "var c=WDC.newRoad(['warden','ringer'],0);c.diff=level==='easy'?-1:0;var p=WDC.roadParty(c,301);return {G:WD.newScenario(301,p,{seed:seed,diff:c.diff,flags:{},hands:true,teach:1,pickStart:true,looted:c.looted,start:[]})}",
    "mine": "true",
    "legal": "WD.validMoves(S.G)",
-   "hint": "WDPLAN.choose(S.G,{ms:700})",
+   "hint": "WDAI.plan(S.G)",
    "apply": "WD.apply(S.G,m);S.G.ev=[];return 0",
    "over": "!!S.G.done",
    "won": "!!S.G.done.won",
@@ -699,7 +700,7 @@
   }
  },
  "lantern-dive": {
-  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive",
+  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive; law 3 on dives 17 to 32, the second half of the logbook",
   "start": [
    "[data-a=\"play\"]",
    "[data-a=\"start\"][data-m=\"vs\"]"
@@ -715,7 +716,7 @@
   "move": "[G.att,G.phase,G.tricks.length,G.players[0].hand.length,G.pings.length,G.tasks.filter(function(t){return t.owner>=0}).length]",
   "over": "typeof G!=='undefined'&&!!G&&G.phase==='over'&&!UI.goon",
   "sim": {
-   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],s=seed,n=0,g;do{g=LD.newGame({players:4,seed:s,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:1}});s=(s+7919)|0}while(g.tasks.some(function(t){return FAST_JOBS.includes(t.id)})&&++n<20);g.share=1;return {G:g}",
+   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],g=LD.newGame({players:4,seed:seed,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:17+seed%16}});g.share=1;return {G:g}",
    "mine": "return LD.pending(S.G).includes(0)&&!LD.AI.talkDue(S.G)&&!(S.G.phase==='play'&&!S.G.trick.plays.length&&S.G.players.some(function(p){return p.ai&&LD.AI.pingChoice(S.G,p.seat)}))",
    "legal": "LD.moves(S.G,0)",
    "rival": "'crew'",
@@ -733,7 +734,7 @@
    "?[data-a=told]",
    "?[data-a=told]"
   ],
-  "line": "#say,#stage .bigc p,#stage .odds b,#stage .hintl,#tale p",
+  "line": "#say,#stage .hintl,#tale p",
   "lit": ".cell,.ghost,.spot,.fig.tgt,#hand .card.can,#pack .it.can,.pile.lit,.deal .pc",
   "go": "#die,#stage .btns button,#acts button,#tale [data-a=told]",
   "pop": "#tale,#peek",
@@ -744,15 +745,15 @@
   "over": "!!window.HB&&!!HB.state()&&!!HB.state().over",
   "sim": {
    "init": "var k=HBE.stops({}).filter(function(a){return !(HBD.ADV[a].max<2)})[0];return {G:HBE.newGame({seed:seed,lvl:level,adv:k,askDaily:1,guest:true,heroes:['fighter','cleric'].map(function(id,i){return {id:id,ctl:i?'ai':'me',deck:HBD.HEROES[id].strong.slice()}})})}",
-   "mine": "var a=HBE.actor(S.G);return a>=0&&S.G.heroes[a].ctl==='me'",
+   "mine": "var a=HBE.actor(S.G);return a>=0&&S.G.heroes[a].ctl==='me'&&!HBAI.forced(S.G,S.w)",
    "legal": "HBE.legal(S.G)",
-   "rival": "HBE.actor(S.G)===-2?{t:'go'}:HBL.think(S.G).m",
-   "hint": "HBL.think(S.G).m",
-   "apply": "HBE.apply(S.G,m);return 0",
+   "rival": "HBE.actor(S.G)===-2?{t:'go'}:HBAI.forced(S.G,S.w)||HBAI.think(S.G).m",
+   "hint": "HBAI.hint(S.G).m",
+   "apply": "S.w=m.t==='move';HBE.apply(S.G,m);return 0",
    "over": "!!S.G.over",
    "won": "!!(S.G.over&&S.G.over.win)",
    "ms": 180000,
-   "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. The companion and the hint are the game's own look-ahead advisor."
+   "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. What leaves no choice the table does by itself (HBAI.forced). The hint is the game's own advice, the companion its quick brain."
   }
  },
  "final-approach": {

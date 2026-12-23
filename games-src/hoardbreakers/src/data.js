@@ -281,7 +281,7 @@ D.GOLD = { sword1: 1000, sword2: 1500, amulet: 1000, banner: 2000, boots: 1000, 
 D.ITEM = {}; D.ITEMS.concat(D.EXTRA.items).forEach(function (c) { D.ITEM[c.id] = c; c.gp = D.GOLD[c.id]; });
 // ---- levels: surges are the published dial, everything else that differs stands in the adventure (tune)
 // Easy is a stated help in the published places: the book only gives a third surge. help = what we add there
-D.LEVELS = { easy: { nm: 'Easy', surges: 3, help: { surges: 1, lvl: 2, buy: 3, txt: 'Easy: 4 surges, all start at level 2, and 3 experience buy off an encounter.' } }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
+D.LEVELS = { easy: { nm: 'Easy', surges: 3, help: { surges: 0, lvl: 2, buy: 4, txt: 'Easy: 3 surges, all start at level 2, and 4 experience buy off an encounter.' } }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
 // ---- the four encounters that only their adventure brings. sure = cannot be bought off (as published)
 D.ENCA = [
   C('song', 'event', 'They Sing Louder', 'The gate opens wider: it must be closed once more, but never more than four times.', { fx: 'song', sure: 1 }), C('flare', 'event', 'The Gate Flares', 'Every hero within 1 tile of the gate loses 1. Gate not found yet: a monster comes to the nearest open edge.', { fx: 'flare', sure: 1 }),

@@ -128,7 +128,7 @@
   function lesson() { return window.GXST && GXST.active && GXST.active(); }
   function aiMove() {
     var think = guideOn() && !lesson(), key = think + JSON.stringify(G.ask) + '|' + G.round + '|' + (G.act && G.act.used ? G.act.used.join() : '') + '|' + G.figs.map(function (f) { return f.pos + ':' + f.hp; }).join();
-    if (NX.ask !== key) { NX.ask = key; try { NX.mv = think ? window.WDPLAN.choose(G, { ms: 700 }) : AI.choose(G); } catch (e) { NX.mv = null; } }
+    if (NX.ask !== key) { NX.ask = key; try { NX.mv = think ? AI.plan(G) : AI.choose(G); } catch (e) { NX.mv = null; } }
     var L = lesson(), vm = L && L.play ? E.validMoves(G) : [], own = null;   // a lesson points at its own goal, not at the helper's favourite move
     if (L && L.play && (G.ask.h === 'first' || G.ask.h === 'second')) L.play.some(function (c) { return own = vm.filter(function (m) { return m.t === 'half' && !m.basic && m.c === c[0] && m.h === c[1]; })[0]; });
     if (L && L.hex && G.ask.h === 'move') own = vm.filter(function (m) { return m.t === 'hex' && m.k === L.hex(); })[0];
@@ -243,7 +243,7 @@
     if (n.say) n = Object.assign({}, n, { say: n.say.charAt(0).toUpperCase() + n.say.slice(1) });
     strip.textContent = n.say || ''; strip.hidden = !n.say || UI.mode !== 'play' || !!(window.GXST && GXST.active && GXST.active());
     document.documentElement.style.setProperty('--nsh', (strip.offsetHeight || 40) + 'px');   // the turn order and goal sit under the strip, however many lines it has
-    if (!el) { ring.style.display = 'none'; return; }
+    if (window.WDSEAT) WDSEAT(); if (!el) { ring.style.display = 'none'; return; }
     var r = el.getBoundingClientRect(), p = el.closest && el.closest('.fan.grid') ? 2 : el.classList.contains('hot') ? 9 : 4;   // grid cards sit 5 px apart: the ring hugs the card instead of covering its neighbours
     ring.style.display = 'block'; ring.style.left = (r.left - p) + 'px'; ring.style.top = (r.top - p) + 'px'; ring.style.width = (r.width + 2 * p) + 'px'; ring.style.height = (r.height + 2 * p) + 'px';
     ring.classList.toggle('round', el.classList.contains('hot'));

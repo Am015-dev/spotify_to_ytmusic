@@ -1,43 +1,40 @@
 {
  "slug": "wildhaven",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "91e18213",
+ "commit": "e482739b",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 758,
-   "far": 37,
-   "worst": 1400,
-   "jumps": 67,
+   "median": 143,
+   "far": 0,
+   "worst": 520,
+   "jumps": 51,
    "scrolled": 0
   },
   "phone": {
-   "touches": 17,
-   "median": 207,
-   "far": 6,
-   "worst": 546,
-   "jumps": 31,
+   "touches": 35,
+   "median": 137,
+   "far": 1,
+   "worst": 411,
+   "jumps": 55,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 54,
-  "silent": 7,
+  "waits": 70,
+  "silent": 0,
   "right": 9,
-  "who": "a fresh reader who saw only the ten pictures"
+  "who": "a second fresh reader (small model) who saw only ten pictures; the ninth doubt, a Skip button beside 'Tap to go on', was removed afterwards; first reader 9"
  },
- "emptyTouch": 3.7,
- "stopped": [
-  "phone: nothing left to touch after 17 touches"
- ],
+ "emptyTouch": 30,
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 67.5,
-  "empty": 22.5,
-  "decisions": 3935
+  "hint": 50,
+  "empty": 21.9,
+  "decisions": 3948
  }
 }

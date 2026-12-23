@@ -48,7 +48,7 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}
 #logd.on,#jobd.on{bottom:auto;height:auto;max-height:calc(100% - 16px)}
 #logd .gx-drawer-body,#jobd .gx-drawer-body{height:auto;flex:0 1 auto;max-height:100%}
 /* UI-BAR 4: tablet top bar keeps room for the one line */
-@media (max-width:1023px){.gx-bar .gx-ibtn span{display:none}.gx-bar .gx-ibtn{min-width:44px}#barprompt{min-width:0}.gx-bar .gx-sp{display:none}}
+@media (max-width:1023px){.gx-bar .gx-ibtn span{display:none}.gx-bar .gx-ibtn{min-width:44px}#barprompt{min-width:0}}
 /* UI-BAR 1/8 (owner, desktop): every text >= 16px at >= 1024px wide */
 @media (min-width:1024px){
 .jc,.jc .t,#felttxt,#bossbar b,#bossbar span,.gx-bar h1,.gx-bar .gx-ibtn span,#netst,#netst .nl{font-size:16px}
@@ -257,7 +257,6 @@ html .gxst-list{background:linear-gradient(var(--gxst-bg) 30%,rgba(255,250,240,0
   #start[data-v=title] .ttl-in .logo{font-size:30px!important}#start[data-v=title] .ttl-in .logo span{font-size:inherit!important}
   #start[data-v=title] .tbtns{margin-top:0}
 }
-@media (max-width:1023px){#barprompt{margin-right:6px}}
 /* the finished trick waits for a tap: small tag on the table's lower left edge */
 /* the winner tag stands where the name label was, so it covers no other name */
 /* the dev Bug button (bottom left, ?dev=1) must not cover the dock */
@@ -288,8 +287,6 @@ html body #pool .tjob b{white-space:normal;line-height:1.2}
 .talk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.talk .btn{min-height:44px;font-size:16px}.talk .btn[disabled]{opacity:.65}
 html.dlgup #pool,html.dlgup #acts{visibility:hidden}html.dlgup #dlg{background:none}
 
-/* laptop: what I must do now stands large in the middle of the top bar, not small in its corner */
-@media (min-width:1200px){.gx-bar #barprompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;max-width:36vw}.gx-bar #prompt{font-size:22px;text-align:center;padding:4px 18px;border-radius:12px;background:#0b1f3a}.gx-bar #prompt:empty{display:none}}
 /* the last trick: one button at a time, never Result under "Tap to go on" */
 html:has(#tapon) #acts [data-a="result"]{visibility:hidden}
 /* the jobs sheet is cream: dark names; the menu shows which choice is on */

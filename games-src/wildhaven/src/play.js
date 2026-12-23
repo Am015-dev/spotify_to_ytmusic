@@ -203,15 +203,14 @@ var WHP = (function () {
       if (sug) {   // first-time friendly: one suggested starting hand (AI pick), one tap; picking your own is opt-in
         P.only = P.kept.concat(sug);
         P.prompt = 'Your starting hand';
-        var fi = firstIn(P.only).slice(0, narrow() ? 1 : 2);   // phone: one line, so the buttons stay on the screen
-        P.sub = P.keepWhy = fi.length ? 'Marked: ' + fi.map(function (c) { return WHR.nm(c); }).join(' and ') + ' can move in first' : 'Marked: cards you can play early';
+        P.sub = P.keepWhy = 'Tap Keep, or choose your own cards';
         P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { if (window.WH_ORACLE) { sug.forEach(function (c) { WH_ORACLE({ t: 'keep', c: c }); }); return; } sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
         P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });
       } else {
         multi(km, left, 'keep', function (n) { return n === 1 ? 'Keep this one' : 'Keep these ' + n; });
         P.prompt = 'Pick ' + left + ' cards to keep';
         var np = (U.picks || []).length, fs = U.sug && U.sug === (U.picks || []).join() ? firstIn(U.picks).slice(0, narrow() ? 1 : 2) : [];
-        P.keepWhy = fs.length ? 'Marked: ' + fs.map(function (c) { return WHR.nm(c); }).join(' and ') + ' can move in first' : np ? np + ' of ' + left + ' picked' + (np === left ? ': tap Keep' : ': tap ' + (left - np) + ' more hand card' + (left - np > 1 ? 's' : '')) : 'Tap ' + left + ' of your ' + km.length + ' hand cards to keep';
+        P.keepWhy = fs.length ? 'Tap Keep, or change the marked cards' : np ? np + ' of ' + left + ' picked' + (np === left ? ': tap Keep' : ': tap ' + (left - np) + ' more hand card' + (left - np > 1 ? 's' : '')) : 'Tap ' + left + ' of your ' + km.length + ' hand cards to keep';
         if (!G.scn) P.alt.push({ label: 'Suggest', fn: function () { U.picks = suggestKeep(left) || []; U.sug = U.picks.join(); sfx('select'); render(); } });   // advice only when asked; the row keeps its place, so the map keeps its size
         P.sub = 'Tap to pick, tap again to put back.';
       }
@@ -320,7 +319,7 @@ var WHP = (function () {
         if (typeof i === 'number') { use(m); P.disp[i] = function () { act(m); }; }
         else if (m.t === 'take' && m.from === 'deck') { use(m); P.primary = { label: 'Take from the deck', fn: function () { act(m); } }; }
       });
-      P.showDisp = true; P.prompt = k === 'dig' ? 'Throw away a display card' : 'Take a lit card';
+      P.showDisp = true; P.prompt = k === 'dig' ? 'Discard a display card' : 'Take a lit card';
     } else {
       // every other decision: a plain list of choices with their previews
       L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), card: m.t === 'keepOf' ? m.c : null, sub: (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
@@ -693,6 +692,7 @@ var WHP = (function () {
   // ------------------------------------------------------------------ windows
   function openWin(title, body, wide) {
     var id = wide ? 'whwide' : 'whw';
+    var old = document.getElementById(id); if (old) { old.classList.remove('wht-lifted', 'wht-atmkt'); [].forEach.call(old.querySelectorAll('.wht-foot'), function (f) { f.remove(); }); }
     var d = GX.drawer(id, title, body, wide); d.classList.add('wh-drawer');
     GX.show(id); return d;
   }
