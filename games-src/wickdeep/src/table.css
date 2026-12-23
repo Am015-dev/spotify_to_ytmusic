@@ -163,3 +163,4 @@ html.desk #tray.playrow .cd.wc .art{height:clamp(70px,11vh,126px)}
 .gx-dock.sel #tray .fan:not(:has(.cd.sel~.cd.sel)) .cd[data-c]:not(.sel){outline:3px solid #ffc83d;outline-offset:-3px;box-shadow:0 0 0 3px #ffd76a,0 0 14px 2px rgba(255,215,106,.75)}
 @media (max-width:700px){#board>#nstrip{top:auto;bottom:0;border-bottom:0;border-top:3px solid #1d1408}html.gx-play #order,html.gx-play #goalchip{top:4px!important}#myrow{bottom:calc(var(--nsh,40px) + 6px)}#zoombox{bottom:calc(var(--nsh,40px) + 6px)!important}#again{bottom:calc(var(--nsh,40px) + 6px)}#wdsay{bottom:calc(var(--nsh,40px) + 10px)!important}}
 html.desk #wdsay{bottom:88px!important}html.desk #board:has(#bstrip.up) #wdsay{bottom:18px!important}
+@media (max-width:700px){#board:has(#wdsay:not([hidden])) #zoombox{bottom:140px!important}}   /* the zoom buttons wait above a hero's words, not under them */

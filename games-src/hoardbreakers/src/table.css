@@ -215,3 +215,4 @@ body:has(.spot) .mark{pointer-events:none}.spot{position:absolute;width:400px;he
 @media(max-width:899px){.way p{display:none}.tall .stop{max-width:min(172px,43.5vw)}.ware{width:112px;font-size:16px}.ware .thing{height:62px}.ware{padding-bottom:30px}.trade h1{font-size:26px}.trade{gap:10px}.wares{margin-top:150px}.crew img{height:74px}.trade .btn{padding:8px 12px;font-size:17px}}
 /* menu, settings and rules windows: words on flat buttons, one left edge */
 #peek .menu .btn{background:#2f3f86;background-image:none;border-image:none;color:#fff;align-items:flex-start;text-align:left}#peek .menu .btn:not(.quiet){background:#f0c04a;color:#241a12}
+@media(max-width:899px){#hb:has(#stage .find) .myhp{visibility:hidden}}/* a found thing lies over the hearts: no sliver of them stays touchable */
