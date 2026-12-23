@@ -677,7 +677,7 @@
    "id": "x1",
    "name": "Postcard Airports",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Printable promo airport strips (double-sided)",
@@ -885,7 +885,7 @@
    "id": "x2",
    "name": "Return Visits",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Remix flights on box strips",
@@ -975,7 +975,7 @@
    "id": "x3",
    "name": "Rough Air",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Approach strips (double-sided)",

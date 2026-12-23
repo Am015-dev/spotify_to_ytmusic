@@ -24,7 +24,7 @@ const A = Object.fromEntries(process.argv.slice(2).map(x => x.split('='))), SZ =
     if (m.t === 'card') { await page('row', `.acard[data-row="${m.i}"]`); await tap(`.acard[data-row="${m.i}"]:visible`); await once('card'); await tap('#takeB'); }
     if (m.t === 'refuge') { await page('refuge', `[data-refuge="${m.i}"]`); await once('refuge-tab'); await tap(`[data-refuge="${m.i}"]:visible`); await once('refuge'); await tap('#takeB'); }
     if (m.t === 'cube') { await page('mine', `.acard[data-ci="${m.ci}"]`); await tap(`.acard[data-ci="${m.ci}"]:visible`); await once('cube' + (m.cid > 60 ? '-echo' : '')); await tap(`#map .hx[data-k="${m.k}"]`); }
-    if (m.t === 'end') { turns++; if (turns === 7) { await tap(touch ? '#strip [data-pp="score"]' : '.pill[data-seat="0"]'); await once('5-scoring'); await tap('#scorep .ppx'); } await tap('#endB'); }
+    if (m.t === 'end') { turns++; if (turns === 7) { await tap(touch ? '#strip [data-pp="score"]' : '.pill[data-seat="0"]'); await tick(p, 400); await once('5-scoring'); await tap('#scorep .ppx'); } await tap('#endB'); }
     kinds[m.t] = (kinds[m.t] || 0) + 1;
   }
   await shot('8-last'); await tick(p, 1500); await shot('9-result');

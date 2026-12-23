@@ -279,6 +279,6 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 11 | 14 of 16 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Outlaw aces pack | 7 of 9 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 12 | 14 of 16 | 4 of 4 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
+| nebula-aces | Wave 13 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
-| nebula-aces | Combinations of expansions | 0 of 0 | 5 of 8 | 0 | 0 | 3 | 0 | incomplete |
+| nebula-aces | Combinations of expansions | 0 of 0 | 6 of 8 | 0 | 0 | 2 | 0 | incomplete |
