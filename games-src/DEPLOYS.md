@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 23 Dec 07:29 | wildhaven emberclimb rampart-and-vine hollowbough shipwreck-isle nebula-aces, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 07:17 | vale-of-banners, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 06:02 | hoardbreakers, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 06:00 | perch-and-plume, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
