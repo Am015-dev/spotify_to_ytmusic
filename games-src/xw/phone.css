@@ -8,8 +8,8 @@ html.ph.ph-p .gx-bar{grid-row:1;height:calc(44px + var(--sat,0px));min-height:0;
 html.ph.ph-p .gx-board{grid-row:2;width:var(--bs);height:var(--bs)}
 html.ph.ph-p .gx-dock{grid-row:3}
 /* landscape: the board is full height on the left, the dock is the rail, the icon bar is a thin column on the right */
-html.ph.ph-l .gx-app{grid-template-columns:var(--bs,100vh) minmax(0,1fr) 48px;grid-template-rows:minmax(0,1fr);padding-top:var(--sat,0px)}
-html.ph.ph-l .gx-bar{grid-column:3;grid-row:1;flex-direction:column;width:48px;height:100%;padding:4px 2px;gap:4px;overflow:hidden;border-bottom:0;border-left:2px solid var(--gold);align-items:center}
+html.ph.ph-l .gx-app{grid-template-columns:var(--bs,100vh) minmax(0,1fr) 56px;grid-template-rows:minmax(0,1fr);padding-top:var(--sat,0px)}
+html.ph.ph-l .gx-bar{grid-column:3;grid-row:1;flex-direction:column;width:56px;height:100%;padding:4px 2px;gap:4px;overflow:hidden;border-bottom:0;border-left:2px solid var(--gold);align-items:center}
 html.ph.ph-l .gx-board{grid-column:1;grid-row:1;width:var(--bs);height:var(--bs)}
 html.ph.ph-l .gx-dock{grid-column:2;grid-row:1}
 html.ph .gx-bar .gx-sp{flex:1 1 0}
@@ -24,7 +24,7 @@ html.ph.ph-l .ph-chip{flex-direction:column;gap:1px;font-size:13px;text-align:ce
 html.ph.ph-l .ph-chip i.you{padding:0 4px;font-size:13px}
 html.ph .gx-more{max-height:calc(100dvh - 16px);overflow:auto}
 html.ph.ph-p .gx-more{top:calc(var(--sat,0px) + 48px);right:calc(var(--sar,0px) + 6px)}
-html.ph.ph-l .gx-more{top:calc(var(--sat,0px) + 6px);right:calc(var(--sar,0px) + 54px);bottom:auto;max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 12px)}
+html.ph.ph-l .gx-more{top:calc(var(--sat,0px) + 6px);right:calc(var(--sar,0px) + 62px);bottom:auto;max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 12px)}
 html.ph .gx-more .btn{min-height:44px}
 /* the board */
 html.ph .gx-board{overflow:hidden;background:#05040f}
@@ -218,7 +218,7 @@ html.sk .dlg :is(h1,h2,h3,p,label,.lead){padding-left:10px;padding-right:10px}
 html.sk.ph .btn.gx-gear{border-width:10px;border-image-width:10px;padding:0}
 html.sk .dlg h4{padding-left:10px;padding-right:10px}
 html.sk.ph .btn.gx-gear:not(.sm):not(.ghost){border-width:10px;border-image-width:10px;padding:0}
-html.sk.ph .btn#phcam{border-width:10px;border-image-width:10px;padding:0}
+html.sk.ph .btn#phcam{border-width:10px;border-image-width:4px 10px;padding:0}
 /* owner rule (8 Nov): no phone text under 14 px. Ship tags, the score strip, maneuver cards and the legend */
 html.ph #tags .tag,html.ph #tags .tag *,html.ph #bftop,html.ph #bftop *,html.ph .bfleg,html.ph .bfleg *,html.ph .ph-chip i.you,html.ph .bfm,html.ph .bfm *,html.ph .bfd-h i{font-size:14px!important}
 html.ph .bfm em.st{top:-8px;right:-7px}

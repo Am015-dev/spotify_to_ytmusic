@@ -16,9 +16,10 @@ var FAC = {
   heath: { id: 'heath', name: 'The Reedfolk', short: 'Reedfolk', blurb: 'Marsh riders', main: '#4e6c33', dark: '#1d2c15', light: '#88a85a', accent: '#e8dfc4', accent2: '#a9a083', paper: '#eee5c9', ink: '#1f2a15', glyph: '#efe6c9' },
   lantern: { id: 'lantern', name: 'The Ember Guild', short: 'Ember Guild', blurb: 'Forge conspirators', main: '#d9622a', dark: '#2b2422', light: '#f49a52', accent: '#ffd079', accent2: '#8d8178', paper: '#f2e3c2', ink: '#2a1b12', glyph: '#fff0c0' },
   choir: { id: 'choir', name: 'The Hollow Synod', short: 'Hollow Synod', blurb: 'A silent order', main: '#7f72b4', dark: '#171230', light: '#c5bde8', accent: '#d9dcea', accent2: '#8c90ad', paper: '#ece6dc', ink: '#1a1530', glyph: '#e9e8f6' },
-  neutral: { id: 'neutral', name: 'The Market', short: 'Market', blurb: 'Neutral wares', main: '#7b5b37', dark: '#33220f', light: '#b48c57', accent: '#cfa84e', accent2: '#8a6f3a', paper: '#efe0bd', ink: '#2a1c0e', glyph: '#f0dba0' }
+  neutral: { id: 'neutral', name: 'The Market', short: 'Market', blurb: 'Neutral wares', main: '#7b5b37', dark: '#33220f', light: '#b48c57', accent: '#cfa84e', accent2: '#8a6f3a', paper: '#efe0bd', ink: '#2a1c0e', glyph: '#f0dba0' },
+  bramble: { id: 'bramble', name: 'The Bramble', short: 'Bramble', blurb: 'It only grows', main: '#5f6b2e', dark: '#1f2410', light: '#9aa85a', accent: '#c9b26a', accent2: '#8a7f4a', paper: '#e9e6c8', ink: '#23260f', glyph: '#eef0c4' }
 };
-var FIDS = ['gilded', 'heath', 'lantern', 'choir', 'neutral'];
+var FIDS = ['gilded', 'heath', 'lantern', 'choir', 'neutral', 'bramble'];
 function fac(f) { return FAC[f] || FAC.neutral; }
 TB.FACTIONS = FAC;
 
@@ -154,6 +155,7 @@ function emblem(f, fill, stroke) {
     case 'heath': return '<circle r="14" fill="none" stroke="' + (fill.indexOf('url') === 0 ? '#d9d0b4' : fill) + '" stroke-width="3"/><rect x="-4" y="-13" width="8" height="26" rx="3"' + o + '/><rect x="-14" y="-3" width="5" height="12" rx="2"' + o + '/><rect x="9" y="-3" width="5" height="12" rx="2"' + o + '/>';
     case 'lantern': return '<path d="M-3 -17 A4 4 0 0 1 3 -17" fill="none" stroke="' + fill + '" stroke-width="1.6"/><path d="M-9 -9 L0 -16 L9 -9Z"' + o + '/><path d="M-7.5 -9 H7.5 L9.5 9 H-9.5Z" fill="rgba(255,190,90,.55)" stroke="' + (fill.indexOf('url') === 0 ? '#d9b24f' : fill) + '" stroke-width="2"/><path d="M0 7 C-4 4 -4 -1 0 -6 C4 -1 4 4 0 7Z" fill="#ffcf5a"/><rect x="-11" y="9" width="22" height="4.5" rx="1.5"' + o + '/>';
     case 'choir': return '<path d="M5 -16 A16 16 0 1 0 5 16 A12 12 0 1 1 5 -16Z"' + o + '/><path d="M12 -6 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8Z"' + o + '/>';
+    case 'bramble': return '<path d="M0 -15 Q-4 -6 0 4 Q4 -6 0 -15Z"' + o + '/><path d="M0 -2 Q-9 -8 -12 -15 M0 3 Q8 -3 11 -10 M0 -6 Q6 -12 9 -17" fill="none" stroke="' + (fill.indexOf('url') === 0 ? '#c9b26a' : fill) + '" stroke-width="1.8" stroke-linecap="round"/><path d="M-12 -15 l-2 -2.5 M11 -10 l2.2 -2 M9 -17 l1.5 -2.6" stroke="' + stroke + '" stroke-width="1.2" stroke-linecap="round"/><path d="M-3 9 H3" stroke="' + (fill.indexOf('url') === 0 ? '#c9b26a' : fill) + '" stroke-width="2" stroke-linecap="round"/>';
     default: return '<circle r="14"' + o + '/><circle r="10.5" fill="none" stroke="' + stroke + '" stroke-width=".8"/>' + [0, 1, 2, 3, 4].map(function (i) { var a = i * 72 - 90; return '<circle cx="' + n2(Math.cos(a * Math.PI / 180) * 5) + '" cy="' + n2(Math.sin(a * Math.PI / 180) * 5) + '" r="3.3" fill="rgba(110,60,30,.55)"/>'; }).join('') + '<circle r="2.4" fill="rgba(110,60,30,.7)"/>';
   }
 }

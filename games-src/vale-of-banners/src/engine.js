@@ -22,7 +22,7 @@
       reg.cells.sort(function (a, b) { return a - b; }); REGIONS.push(reg);
     });
     /* size and middle for drawing, in spaces */
-    var xs = CELLS.map(function (c) { return c.q + c.r / 2; }), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs); M.w = hi - lo + 1; M.h = rows.length; M.cx = (lo + hi) / 2;
+    var xs = CELLS.map(function (c) { return c.q + c.r / 2; }), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs); M.w = hi - lo + 1; M.h = rows.length; M.cx = (lo + hi) / 2; if (M.cx) CELLS.forEach(function (c) { c.cx = M.cx; });
     if (box === 'x10') M.river = CELLS.filter(function (c) { return c.col === 'ship'; }).map(function (c) { return c.i; });   /* the river joins all landings */
     /* the start keep when nobody chooses: the keep space with the most different colours around it (the middle one on estates 1 and 10 and on the team estate) */
     var kinds = function (k) { var o = {}; CELLS[k].nb.forEach(function (n) { if (CELLS[n].col !== 'castle') o[CELLS[n].col] = 1; }); return Object.keys(o).length * 10 + CELLS[k].nb.length; };
