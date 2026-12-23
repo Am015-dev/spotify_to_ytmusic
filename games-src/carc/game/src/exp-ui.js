@@ -47,6 +47,18 @@ function xpSvg(n){
       '<path d="M6 34 L32 10 L58 34 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect x="22" y="38" width="20" height="18" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M32 38 V56" stroke="#3a1a10" stroke-width="1.4"/>',
+    signpost:sh+'<path d="M29 58 V14 H35 V58 Z" fill="#a9743f" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 18 H42 L50 25 L42 32 H10 Z" fill="#e8cf9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M54 36 H22 L14 43 L22 50 H54 Z" fill="#e8cf9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M16 22 H36 M16 26 H30 M18 40 H46" stroke="#3a1a10" stroke-width="1.6"/>',
+    lookout:sh+'<path d="M16 58 L24 26 H40 L48 58" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="M18 26 H46 L42 16 H22 Z" fill="#a9743f" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="22" y="30" width="20" height="12" fill="#d8bd86" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 16 V4 M32 5 L44 8 L32 12 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.6"/>',
+    abbey2:sh+'<rect x="10" y="34" width="44" height="22" fill="#e9dcc0" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M6 36 L20 22 L34 36 Z M30 36 L44 22 L58 36 Z" fill="#3b6fc4" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M20 56 V44 Q20 40 26 40 Q32 40 32 44 V56" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 14 L38 20 L32 26 L26 20 Z" fill="#3b6fc4" stroke="#3a1a10" stroke-width="1.4"/>',
     abbey:'<ellipse cx="32" cy="52" rx="29" ry="9" fill="#9cc476" stroke="#3a1a10" stroke-width="2.2"/>'+
       '<rect x="16" y="32" width="26" height="20" fill="#ece4d2" stroke="#3a1a10" stroke-width="2"/>'+
       '<rect x="38" y="14" width="14" height="38" fill="#d8cfbb" stroke="#3a1a10" stroke-width="2"/>'+
@@ -71,6 +83,9 @@ function xpSvg(n){
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
       '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
     sign:'<circle cx="32" cy="32" r="22" fill="#e8cf74" stroke="#3a1a10" stroke-width="2"/><path d="M32 46 V20 M23 20 V28 Q23 33 32 33 Q41 33 41 28 V20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
+    fork:'<path d="M24 8 V30 M18 8 V20 Q18 26 24 26 Q30 26 30 20 V8 M24 30 V56" fill="none" stroke="#5a4a3a" stroke-width="3" stroke-linecap="round"/>'+
+      '<path d="M44 6 Q52 14 50 24 L44 30 L40 24 Q38 16 44 6 Z" fill="#e8892c" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M46 14 V56" stroke="#3a1a10" stroke-width="4" stroke-linecap="round"/>',
     ferry:'<rect x="6" y="30" width="52" height="16" rx="3" fill="#a06a36" stroke="#3a1a10" stroke-width="2"/><path d="M14 31 V45 M24 31 V45 M34 31 V45 M44 31 V45" stroke="#6b4324" stroke-width="1.6"/><path d="M52 38 Q58 26 48 16" fill="none" stroke="#c9a36a" stroke-width="2.4" stroke-linecap="round"/>',
     mage:'<path d="M32 4 L44 26 H20 Z" fill="#6a3d9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#7d4fb8" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
     teacher:'<circle cx="32" cy="16" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M24 14 Q32 6 40 14 Z" fill="#3a2a1a" stroke="#3a1a10" stroke-width="1.2"/><path d="M18 60 Q18 30 32 28 Q46 30 46 60 Z" fill="#2e5e3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="38" width="16" height="12" rx="1.5" fill="#f4ecd8" stroke="#3a1a10" stroke-width="1.4"/><path d="M32 38 V50" stroke="#3a1a10" stroke-width="1"/>',
@@ -439,6 +454,18 @@ function keepCam(){
   const F=G.fd[G.cur.keepQ[0].r];
   tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
 
+// ---------- peasant risings (switch ri): protect a follower, in the tray (data-k 'prot') ----------
+function protTap(){if(!G||!myTurn('fig'))return;UI.prot=!UI.prot;sfx('click');renderFigSpots();renderHand();renderStatus();
+  // the camera shows the new tile and the followers that can be protected (the 9 nearest)
+  if(UI.prot){const [cx,cy]=unkey(G.cur.k),near=[...new Set(figMoves(G.cur.p).filter(m=>m.act==='prot').map(m=>G.sk[m.s]))].map(unkey).sort((a,b)=>Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy)).slice(0,9);
+    tweenView(frameCells([[cx,cy],...near],GLOWMIN(),CAMMAX()),400)}}
+function protAns(m){if(UI.moved||!myTurn('fig'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the protect mode: 'pr' moves on the new tile (label -4), and a glow on each figure named by a 'prot' move (label -2)
+function protSpots(p,FM){
+  for(const m of FM){
+    if(m.act==='prot'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===p);if(!f)continue;const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,p,wx,wy,pcHtml(FIGICON[m.k]||'meeple',p),'−2','Protect this follower for 2 points',()=>protAns(m))}
+  }
+  placeOverlay()}
 // ---------- field signs (switches cs and c2): a sign calls on the followers of its kind ----------
 function signAns(m){if(UI.moved||!myTurn('sign'))return;buzz(10);performMove(m,sideToAct());markSeen()}
 // the sign step: a glow on each spot where a follower may be added, or taken home (the big buttons are in the hand)
@@ -824,6 +851,7 @@ function xpAI(m,s,end){
     back:`${who(s)} takes a figure home.`,
     keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
     flock:`${who(s)} ${m.go?'draws for the flock.':'drives the flock home.'}`,
+    prot:`${who(s)} protects a follower.`,
     cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
     pick:`${who(s)} picks a tile and bids ${m.b}.`,
     bid:`${who(s)} bids ${m.b}.`,

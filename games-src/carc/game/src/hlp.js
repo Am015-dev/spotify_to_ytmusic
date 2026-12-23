@@ -20,7 +20,7 @@ function hpics(items){return '<div class="gxh-pics">'+items.map(it=>it==='>'?'<s
 // ---------------------------------------------------------------- the phase (null when the player has nothing to decide)
 function hlpPhase(){try{if(!hintsOn()||!G||G.over||UI.sim||UI.tut||UI.coach||!G.cur||!myTurn())return null;if(document.querySelector('#modal .scrim,.gxc,#menu'))return null;
   if(G.step==='place')return G.cur.bonus?'bonus':isRiver(G.cur.t)?'river':'place';
-  if(G.step==='fig'){const ms=figMoves(G.cur.p).filter(m=>m.act==='fig');if(!ms.length)return 'nofig';return ms.some(m=>m.k==='bld'||m.k==='pig')?'figx':'fig'}}catch(e){}return null}
+  if(G.step==='fig'){const ms=figMoves(G.cur.p).filter(m=>m.act==='fig'&&!m.pr);if(!ms.length)return 'nofig';return ms.some(m=>m.k==='bld'||m.k==='pig')?'figx':'fig'}}catch(e){}return null}
 // ---------------------------------------------------------------- where each bubble points
 const hGlow=(x,y)=>{const e=document.querySelector(`#world .glow[data-x="${x}"][data-y="${y}"]`);return e&&e.style.visibility!=='hidden'?e:null};
 function hAnyGlow(){const b=boardEl().getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;let best=null,bd=1e9;
