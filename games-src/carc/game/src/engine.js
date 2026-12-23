@@ -97,7 +97,14 @@ const SETN={
   gi:'Gifts',
   pl:'Fever',
   cp:'Capital',
+  wf:'Wheel of luck',
   };
+// the wheel of luck (switch wf): the inner four board tiles the hog never enters; the base tiles that the wheel's tiles replace in the bag
+const WHEEL_INNER=['WB_11','WB_21','WB_12','WB_22'];
+const WHEEL_REP={BA_Cc_1:2,BA_Rr:8,BA_RFr:7,BA_RFrG:1,BA_RRRR:1};
+// the field segments round the wheel: each list is one field (tile id and one of its half edges)
+const WHEEL_FIELDS=[[['WB_10',1],['WB_20',0],['WB_30',0],['WB_31',2],['WB_32',2]],[['WB_32',3],['WB_33',2],['WB_23',4]],[['WB_23',5],['WB_13',4],['WB_03',6],['WB_02',6],['WB_01',6]],[['WB_01',7],['WB_00',6],['WB_10',0]]];
+const WHEEL_NAMES=['luck','tax','famine','storm','inquisition','plague'];
 const GOODS=['wine','grain','cloth'];
 // the gift cards (switch gi): five of each kind; each kind is offered only when it can do something (see giftOK)
 const GIFTK=['synod','sweep','lie','cash','two'];
@@ -151,15 +158,18 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const cpOn=!!ex.cp&&!ex.river&&!ex.r2&&!ex.sc&&!ex.wr;
   // the second river (switch r2): its tiles are all river tiles (never in the bag); the fork comes first, R2_v last (see G.rvs)
   const r2=!!ex.r2;const r2Mid=[];let r2s=-1,r2f=-1,r2v=-1;
+  // the wheel of luck (switch wf) only with no river, second river, schoolhouse, wind roses or cp: else the switch does nothing
+  const wfOn=!!ex.wf&&!ex.river&&!r2&&!ex.sc&&!ex.wr&&!ex.cp;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
   // with an abbey set on, the base priories are not in the bag (the abbey tiles replace them)
-  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&ex[d.set])){for(let c=0;c<d.c;c++){if(cpOn&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&d.set!=='wf'&&ex[d.set])){for(let c=0;c<d.c-(wfOn&&d.set==='base'?WHEEL_REP[d.id]||0:0);c++){if(cpOn&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&!wfOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+    if(wfOn&&d.set==='wf')for(let c=0;c<d.c;c++)main.push(t);
     if(d.set==='river'&&ex.river){if(d.spring){if(!r2)spring=t}else if(d.lake){if(!r2)lake=t}else for(let c=0;c<d.c;c++)river.push(t)}
     if(d.set==='r2'&&r2){if(d.spring)r2s=t;else if(d.fork)r2f=t;else if(d.vol)r2v=t;else for(let c=0;c<d.c;c++)r2Mid.push(t)}});
   // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
   const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
+  if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(r2?rp.length+1:ex.river?river.length+2:scOn?3:cpOn?12:wfOn?16:1);
   if(ex.pl){G.stack=fevBag(main,rp?rp.length:ex.river?river.length+1:0);G.fv={src:{},off:[],flea:{},left:18}}   // the fever (switch pl): see the fever block (the river and the lake are drawn first)
-  if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(r2?rp.length+1:ex.river?river.length+2:scOn?3:cpOn?12:1);
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(r2){G.rstack=rp;place(r2s,0,0,0);G.rvs=[{x:0,y:0,d:TT[r2s].V[0][0],lt:0}];G.rv=G.rvs[0];lg('The second river rises at its spring. The fork comes first. Each river tile must continue an open end. A river tile may not touch the other branch.','big')}
