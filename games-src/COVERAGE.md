@@ -18,9 +18,9 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Crown and outlaw | 3 of 3 | 4 of 5 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | The wyrm and the lady | 7 of 7 | 12 of 13 | 0 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
-| rampart-and-vine | Watch keeps and hostages | 2 of 3 | 4 of 6 | 1 | 1 | 1 | 0 | incomplete |
+| rampart-and-vine | Watch keeps and hostages | 2 of 3 | 5 of 6 | 1 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
@@ -28,7 +28,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
 | rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 10 of 13 | 2 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 12 of 13 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
@@ -45,14 +45,14 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Camped armies | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Hills, flocks and vineyards | 10 of 10 | 12 of 13 | 1 | 0 | 0 | 0 | incomplete |
+| rampart-and-vine | Hills, flocks and vineyards | 10 of 10 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
 | rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Lookout towers | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
-| rampart-and-vine | The big tent | 0 of 12 | 0 of 9 | 0 | 0 | 21 | 0 | not started |
+| rampart-and-vine | The big tent | 12 of 12 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
 | rampart-and-vine | Orchards | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |

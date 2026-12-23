@@ -1,13 +1,17 @@
 /* The table before the war: how many players, which seat is mine, which boxes are on. And at the table: whose turn it is, the card of the round, the swap (party.js has the rules).
-   The choice is kept (localStorage gw-table = {mp, seat, x}); it counts for the full war. The first game, the short wars and the chapters are the war for two without boxes. */
+   The choice is kept (localStorage gw-table = {v, mp, seat, x}; every finished box is on until the player switches it off, v 2 = has seen that); it counts for the full war. The first game, the short wars and the chapters are the war for two without boxes. */
 var SEATS = {};
 SEATS.NAT = { D1: ['au', 'gr'], D2: ['va', 'hl', 'df'], G1: ['pt'], G2: ['cv', 'sh'] };
 SEATS.names = function (l) { l = l.map(function (n) { return NATIONS[n].short; }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
-SEATS.opt = function () { var o = ls('gw-table') || {}; return { mp: o.mp === 3 || o.mp === 4 ? o.mp : 0, seat: o.seat || 'D1', x: o.x || {} }; };
+SEATS.all = function () { var x = {}; Object.keys(XBOX).forEach(function (k) { x[k] = 1; (XBOX[k].opts || []).forEach(function (q) { if (!q.fun) x[q.k] = 1; }); }); return x; };   // the joke cards never join by themselves
+SEATS.opt = function () { var o = ls('gw-table') || {}; var mp = o.mp === 3 || o.mp === 4 ? o.mp : 0, own = o.v === 2 && !!o.x; return { mp: mp, seat: o.seat || 'D1', own: own, x: own ? o.x : SEATS.std(mp) }; };   // an "off" from before v 2 was only the old default
+SEATS.std = function (mp) { var x = SEATS.all(); if (mp === 3) { delete x.smithy; delete x.towns; } return x; };   // what is on until I choose: with three players the smithy gives the Empire 8 wars of 10 (200 played), without it 7, as in the base box
+SEATS.boxes = function (x) { return Object.keys(XBOX).filter(function (k) { return x[k]; }).map(function (k) { return XBOX[k].n; }); };
+SEATS.with = function () { var n = SEATS.boxes(SEATS.opt().x).length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; };
 SEATS.start = function () {   // what startGame needs
   var o = SEATS.opt(), r = { x: Object.assign({}, o.x) }; if (o.mp) { r.mp = o.mp; r.seat = o.mp === 3 && o.seat[0] === 'D' ? 'D1' : o.seat; r.side = r.seat[0]; } return r;
 };
-SEATS.words = function () { var o = SEATS.opt(), w = o.mp ? [o.mp + ' players'] : [], b = Object.keys(XBOX).filter(function (k) { return o.x[k]; }).map(function (k) { return XBOX[k].n; }); return w.concat(b).join(', '); };
+SEATS.words = function () { var o = SEATS.opt(); return (o.mp || 2) + ' players, ' + SEATS.with(); };
 SEATS.map = function () {   // a box may change the map: draw it anew when the map of this war is another one
   useMap(G); if (SEATS.xk === XKEY) return; SEATS.xk = XKEY; MV._ed = null; if (window.PH && PH.wide()) MV.laid = null; MV.draw();
 };
@@ -16,14 +20,17 @@ SEATS.open = function () {
   var o = SEATS.opt(), three = o.mp === 3, seats = three ? ['D1', 'G1', 'G2'] : ['D1', 'D2', 'G1', 'G2'];
   if (three && o.seat === 'D2') o.seat = 'D1';
   var bt = function (k, v, on, t, s) { return '<button type="button" class="stb' + (on ? ' on' : '') + '" aria-pressed="' + !!on + '" data-' + k + '="' + v + '"><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</button>'; };
-  var h = '<div class="scard dkwin sttab"><h3>Players and boxes</h3><p>For the full war. The computer plays the other places.</p><div class="strow">' + [2, 3, 4].map(function (n) { return bt('n', n, (o.mp || 2) === n, n + ' players', ''); }).join('') + '</div>';
+  var h = '<div class="scard dkwin sttab"><h3>Players and boxes</h3><p><b>' + SEATS.with().replace(/^./, function (c) { return c.toUpperCase(); }) + (SEATS.boxes(o.x).length ? ':</b> ' + SEATS.boxes(o.x).join(', ') + '.' : '.</b>') + '</p><p>For the full war. The computer plays the other places.</p><div class="strow">' + [2, 3, 4].map(function (n) { return bt('n', n, (o.mp || 2) === n, n + ' players', ''); }).join('') + '</div>';
   if (o.mp) h += '<h4>Your place</h4><div class="strow two">' + seats.map(function (s) { return bt('s', s, o.seat === s, s === 'D1' && three ? 'The Empire' : MPNAMES[s], three && s === 'D1' ? 'All five nations' : SEATS.names(SEATS.NAT[s])); }).join('') + '</div>';
-  h += '<h4>Boxes</h4><div class="strow two">' + Object.keys(XBOX).map(function (k) { var b = XBOX[k]; return bt('x', k, o.x[k], b.n, b.line || ''); }).join('') + Object.keys(XBOX).map(function (k) { return o.x[k] ? (XBOX[k].opts || []).map(function (q) { return bt('x', q.k, o.x[q.k], q.n, q.line); }).join('') : ''; }).join('') + '</div><button type="button" class="phdo" id="stGo">Done</button></div>';
+  var on = SEATS.boxes(o.x), fun = [], same = Object.keys(SEATS.all()).every(function (k) { return o.x[k]; });
+  h += '<h4>Boxes</h4><div class="strow two">' + bt('a', 'none', !on.length, 'Base box only', '') + bt('a', 'all', same, 'All extras', '') + '</div><div class="strow two">' + Object.keys(XBOX).map(function (k) { var b = XBOX[k]; return bt('x', k, o.x[k], b.n, b.line || ''); }).join('')
+    + Object.keys(XBOX).map(function (k) { return (XBOX[k].opts || []).map(function (q) { if (q.fun) { fun.push(bt('x', q.k, o.x[q.k], q.n, q.line)); return ''; } return o.x[k] ? bt('x', q.k, o.x[q.k], q.n, q.line) : ''; }).join(''); }).join('') + '</div><h4>For a laugh</h4><div class="strow two">' + fun.join('') + '</div>' + (three && !o.x.smithy ? '<p>The fallen smithy is off with 3 players: it makes the Empire too strong.</p>' : '') + '<p>Not finished yet: The five governors, Towers and catapults.</p><button type="button" class="phdo" id="stGo">Done</button></div>';
   T2.zoom(h, null); var z = document.getElementById('t2zoom');
   z.querySelectorAll('.stb').forEach(function (b) { b.onclick = function (e) {
     e.stopPropagation(); T2.sfx('card'); if (b.dataset.n) o.mp = +b.dataset.n > 2 ? +b.dataset.n : 0; if (b.dataset.s) o.seat = b.dataset.s;
-    if (b.dataset.x) { o.x[b.dataset.x] = o.x[b.dataset.x] ? 0 : 1; Object.keys(XBOX).forEach(function (k) { if (!o.x[k]) (XBOX[k].opts || []).forEach(function (q) { delete o.x[q.k]; }); }); }
-    ls('gw-table', { mp: o.mp, seat: o.seat, x: o.x }); SEATS.open(); FG.title(); }; });
+    if (b.dataset.a) o.own = true; if (b.dataset.a) o.x = b.dataset.a === 'all' ? SEATS.all() : {};
+    if (b.dataset.x) { o.own = true; var k0 = b.dataset.x; o.x[k0] = o.x[k0] ? 0 : 1; if (o.x[k0]) Object.keys(XBOX).forEach(function (k) { if ((XBOX[k].opts || []).some(function (q) { return q.k === k0; })) o.x[k] = 1; }); Object.keys(XBOX).forEach(function (k) { if (!o.x[k]) (XBOX[k].opts || []).forEach(function (q) { delete o.x[q.k]; }); }); }
+    ls('gw-table', { v: 2, mp: o.mp, seat: o.seat, x: o.own ? o.x : null }); SEATS.open(); FG.title(); }; });
   document.getElementById('stGo').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); };
 };
 // ---------------------------------------------------------------- at the table
@@ -73,5 +80,5 @@ SEATS.note = function () {
   if (F.id !== n[0] || F.at !== k) { t[n[0]] = 1; ls('gw-boxnote', t); F.id = n[0]; F.at = k; }
   if (n[4]) document.querySelectorAll(n[4]).forEach(function (e) { e.classList.add('ckring'); }); return typeof n[3] === 'function' ? n[3]() : n[3];
 };
-XBOX.smithy.notes = [['shammer', 'D', function () { return G.turn === 1 && G.phase === 'company'; }, function () { return rn('hammerdeep') + ' belongs to the Throne here: 2 points for you if you take it.'; }, '#t2goal']];
+XBOX.smithy.notes = [['stowns', 'DG', function () { return !!G.x.towns && G.turn === 2 && FG.idle(); }, function () { return rn('westdelve') + ' and ' + rn('steppegate') + ' count as cities here: 1 point each for the Court.'; }, ''], ['shammer', 'D', function () { return G.turn === 1 && G.phase === 'company'; }, function () { return rn('hammerdeep') + ' is his in this war: 2 points if you take it.'; }, '#t2goal']];
 XBOX.oak.notes = [['ooak', 'D', function () { return FG.lift() === 'M' && !!heroOK(G, 'oak'); }, function () { return 'This Levy can wake the old oak in ' + rn('whisperwood') + '.'; }, '']];

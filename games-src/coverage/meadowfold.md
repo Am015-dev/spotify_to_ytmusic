@@ -86,7 +86,7 @@
 | Solo suns: +1 on side A; +2 without spirit, +1 group-type spirit, +0 count-type |  | in | rules-test.js: rulebook example = 7 suns; count-type spirit adds no sun |
 | 1 to 4 players |  | in | rules-test.js: gauntlet 1-4 players |
 
-### Launch gift set (promo) (2024, off by default): incomplete
+### Launch gift set (promo) (2024, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@
 |---|---|---|---|
 | Animal card 13 | replaces: same habitat and track, other picture; no rule change | missing |  |
 
-### Three-colour habitats (mini expansion) (2026, off by default): incomplete
+### Three-colour habitats (mini expansion) (2026, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -129,7 +129,7 @@
 | Turn, end, scoring, players | exception: no other change: same turn, end, scoring, 1-4 players | in | boxes-test.js: the box plays alone and with spirits, set-up otherwise unchanged; 40 games |
 | Mirroring with other modules | combination: the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included | in | boxes-test.js: the 42 base cards mirrored fit as before; all boxes on sides A, B, C and D, 40 games each |
 
-### Refuge tiles (module) (2026, off by default): incomplete
+### Refuge tiles (module) (2026, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@
 | Pouch, end trigger, solo | adds: not stated | ours: not in the book; pouch, end and solo suns stay as in the base game | boxes-test.js: 40 games |
 | With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | in | boxes-test.js: all boxes on sides A, B, C and D, 40 games each; an echo never goes on a refuge |
 
-### New valleys, sides C and D (module) (2026, off by default): incomplete
+### New valleys, sides C and D (module) (2026, in the side choice and Surprise me; side A first): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -182,7 +182,7 @@
 | Placing on dry spaces | adds: assume placing and habitats work as usual | in | boxes-test.js: side D: dry hexes take any token |
 | With the other modules | combination: any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B | in | boxes-test.js: all boxes on sides A, B, C and D, 40 games each |
 
-### Echo cards (module) (2026, off by default): incomplete
+### Echo cards (module) (2026, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

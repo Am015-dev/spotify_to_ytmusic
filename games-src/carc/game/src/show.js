@@ -24,7 +24,7 @@ function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');
 // ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
 function showAI(m,s){UI.aiFly=true;
   const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
-  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell','acro','pyr'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','capacro','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','flock','pick','bid','nobid','take','sell','acro','pyr'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
 function aiPlace(m,s,end){const t=G.cur.t;showCap(s,m.b?`${who(s)} lays a ${tileWord(t)} tile and a bridge.`:`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
   const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
@@ -60,7 +60,7 @@ function circusPops(c,next){const seats=Object.keys(c.pts||{}).map(Number).filte
 function vanishHome(k){const home=Object.entries(UI.mp).filter(([id,e])=>!G.figs.some(f=>f.s+f.k+f.p===id)&&G.sk[e._f.s]===k);for(const [id,e] of home){delete UI.mp[id];flyHome(e)}return home.length}
 function runSteps(L,done){UI.show=true;let i=0;const run=()=>{if(i<L.length)L[i++](run);else{UI.show=false;done()}};run()}
 const goneFrom=r=>Object.entries(UI.mp).filter(([id,e])=>!G.figs.some(f=>f.s+f.k+f.p===id)&&(r==null||find(e._f.s)===r));
-function showScore(d,next,final){const cells=featCells(d.r),w=d.win.length?d.win:[d.by||0];
+function showScore(d,next,final){const cells=featCells(d.r,d.k),w=d.win.length?d.win:[d.by||0];
   const m=measure(),c=UI.view.s*100,off=([x,y])=>{const [sx,sy]=toScreen(x*100,y*100);return sx<0||sy<topSafe()||sx+c>m.W||sy+c>m.H-botSafe()};
   if(!final&&!UI.user&&cells.some(off))tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),pace(400));
   showCap(w[0],d.cap||scoreCap(d,final),'Points');sfx('score');

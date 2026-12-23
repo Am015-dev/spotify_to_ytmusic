@@ -203,6 +203,10 @@ PICK.lightGive=(S,seat,q,mv)=>mv.slice().sort((a,b)=>S.pl[a.s].inf-S.pl[b.s].inf
 PICK.lightTop=(S,seat,q,mv)=>mv.find(m=>!!m.yes===(roundsLeft(S)>1&&S.pl[seat].inf>2))||mv[0];
 PICK.lightMove=(S,seat,q,mv)=>{const v=m=>S.pl.reduce((t,o)=>t+(o.seat!==seat&&(o.herald===m.loc||o.b===m.loc)?1:0),0)+LOCV[lt(S,m.loc)]*0.3-(S.pl[seat].herald===m.loc?1:0);return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 PICK.charmPlace=(S,seat,q,mv)=>mv.slice().sort((a,b)=>locValue(S,seat,b.loc)-locValue(S,seat,a.loc))[0];
+PICK.allyBid=(S,seat,q,mv)=>{const L=mv.filter(m=>!m.pass).sort((a,b)=>cd(S,a.id).s-cd(S,b.id).s);return S.pl[seat].hand.length-L.length<1&&L.length?L[0]:mv.find(m=>m.pass)};   // Allies fight, they do not bid
+PICK.allyPlace=(S,seat,q,mv)=>{const v=m=>m.pass?1.2:cd(S,m.id).s*0.35+regionValue(S,seat,m.r)*0.6+(S.pl[seat].b>=0&&(S.pl[seat].b>>1)===m.r?0.4:0);return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
+PICK.allyWin=(S,seat,q,mv)=>mv[0];
+PICK.allyOk=(S,seat,q,mv)=>mv[0];
 PICK.ferryGift=(S,seat,q,mv)=>mv.find(m=>m.k===(S.pl[seat].site.length&&roundsLeft(S)>0?'lore':'inf'));
 PICK.crew=(S,seat,q,mv)=>{const v=m=>[11,8,4,9][m.c];return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 PICK.ferryTac=(S,seat,q,mv)=>mv[0];
@@ -288,7 +292,7 @@ function policy(S,seat,lv,rng){const q=S.q;const mv=TB.moves(S,seat);if(mv.lengt
   else if(k==='menu')m=menuPick(S,seat,mv,lv,rng);
   else if(PICK[k])m=PICK[k](S,seat,q,mv,lv,rng);
   return m||mv[0]}
-function placeStep(S,seat,mv,lv,rng){const q=S.q,st=q.st[seat];const r2=mkRng(viewSeed(S,seat,17));const plan=planPlacement(S,seat,r2,lv,S.pl[seat].hand.concat(myDownAll(S,seat)));
+function placeStep(S,seat,mv,lv,rng){const q=S.q,st=q.st[seat];const r2=mkRng(viewSeed(S,seat,17));const plan=planPlacement(S,seat,r2,lv,S.pl[seat].hand.filter(id=>id%100<21||S.sim&&S.sim.s===seat).concat(myDownAll(S,seat).filter(id=>id%100<21)));
   if(st.small){let b=null,bs=-1e9;for(const m of mv){const s=cd(S,m.id).s*regionValue(S,seat,m.r)+rng()*0.1;if(s>bs){bs=s;b=m}}return b}
   const want=plan[st.n];return mv.find(m=>m.id===want)||mv.slice().sort((a,b)=>cd(S,b.id).s-cd(S,a.id).s)[0]}
 function myDownAll(S,seat){const o=[];for(let r=0;r<NREG;r++)o.push(...myDown(S,seat,r));return o}

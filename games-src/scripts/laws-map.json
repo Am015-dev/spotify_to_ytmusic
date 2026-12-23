@@ -267,7 +267,7 @@
   "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
   "go": "#pacts .btn",
   "pop": "#choice:not(.hidden),#obcard.on",
-  "popline": ".aim,h2,h3",
+  "popline": ".aim,.ctext",
   "skip": "^(menu|hint|undo|new here)",
   "pri": ".primary",
   "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
