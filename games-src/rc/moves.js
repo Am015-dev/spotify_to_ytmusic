@@ -54,7 +54,7 @@ function startActions(){if(!planOpen())return 'not planning now';const pr=planPr
 // ---------- skills ----------
 const PLANSKILLS=['noob','nerd','currents','dig','salted','elder','thrifty','idea','hands','remedy','broth','peptalk','keeneye','recon','track','fortify','drive'];
 function skillWhy(ci,k){const c=P(ci);if(!c||c.dead)return 'not here';const s=skillsOf(c).find(x=>x.k===k);if(!s)return 'not this character';if(c.noSkills)return "can't use skills this round";if(c.used[k])return c.used[k]===2?'switched off for today':'already used this round';if(c.det<s.c)return `needs ${s.c} determination`;
-  if(!PLANSKILLS.includes(k))return s.reroll?'offered when you roll the dice':k==='rage'?'offered when you fight':k==='moonshine'?'offered in the weather phase':'not now';
+  if(!PLANSKILLS.includes(k))return s.reroll?'offered when you roll the dice':k==='rage'||k==='knows'?'offered when you fight':k==='moonshine'?'offered in the weather phase':'not now';
   if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';if(XSKILL[k])return XSKILL[k].why();
   switch(k){case 'thrifty':return thriftyTarget()?null:'plan a job that costs wood first';case 'idea':return G.inv.deck.length?null:'no inventions left in the deck';case 'hands':return G.plan.hands?'already active':null;
   case 'remedy':return food()-(planOpen()?committed().food:0)<1?'needs 1 spare food (the plan uses the rest)':living().some(x=>x.w>0)?null:'nobody is wounded';case 'keeneye':return G.discs.length?null:'no tokens left';case 'recon':return G.tileDeck.length>1?null:'no tiles left';

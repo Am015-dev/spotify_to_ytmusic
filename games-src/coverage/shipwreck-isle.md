@@ -100,7 +100,7 @@
 | Jobs of one kind are done in the order we like |  | in | logic-test.js PB61 |
 | Saving 1 wood (carpenter) when planning or when the job is resolved |  | in | logic-test.js P5, PB62 |
 
-### The Survey Ship (2013, on by default (mornings, Missionary); crew helpers off, they make it easier; campaign not finished, not offered): incomplete
+### The Survey Ship (2013, on by default (mornings, Missionary); crew helpers off, they make it easier; the first linked island is in the choice of islands; islands 2 to 5 not finished, not offered): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -109,21 +109,21 @@
 | Crew cards | 5 | 5 | in | PHOTO |
 | The Missionary, a castaway for every island | 1 | 1 | in | PHOTO |
 | Sack and basket tokens | 2 | 2 | in: our board shows who uses them without a token | BOOK |
-| The Naturalist, castaway of the campaign (2 sides) | 1 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Morning cards of the Naturalist | 6 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Plant cards | 7 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Cages, chests and red numbers | 13 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | BOOK |
-| Ship board (2 sides) and 6 part tiles | 7 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Barrels, big trees, oars and protection tokens | 16 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | BOOK |
+| The Naturalist, castaway of the campaign (2 sides) | 1 | 1 | part: the side for the first island is in, with all skills; the second side belongs to island 2 | PHOTO |
+| Morning cards of the Naturalist | 6 | 6 | part: all 6 with their effects; which job sign each one has is not public, so we share the signs 2, 2 and 2 | PHOTO |
+| Plant cards | 7 | 7 | in | PHOTO |
+| Cages, chests and red numbers | 13 | 13 | in: 4 cages, 3 chests; the board shows the numbers itself | BOOK |
+| Ship board (2 sides) and 6 part tiles | 7 | 0 | missing: not built yet; it belongs to islands 2 to 5 | PHOTO |
+| Barrels, big trees, oars and protection tokens | 16 | 0 | missing: not built yet; it belongs to islands 2 to 5 | BOOK |
 | Tools of the sea that turn into threats | 6 | 0 | missing: threat sides read, the building costs of the tool sides are not in the open pictures | PHOTO |
-| Risk cards at sea | 3 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
+| Risk cards at sea | 3 | 0 | missing: not built yet; it belongs to islands 2 to 5 | PHOTO |
 | Encounters at sea (11 kinds) | 16 | 0 | missing: the 11 kinds are known, how many of each is not public | PHOTO |
-| Islets, turn token, ship pawn, six-sided die | 6 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | BOOK |
-| Tribe table | 1 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Disease cards | 5 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Beach cards (4 pairs and 1) | 9 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Cabin board | 1 | 0 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows | PHOTO |
-| Linked scenarios | 5 | 0 | missing: the winning conditions stand on a page of the campaign book that no public source shows; searched the rule book, open pictures and two web searches on 22 Dec 2026 | PHOTO |
+| Islets, turn token, ship pawn, six-sided die | 6 | 0 | missing: not built yet; it belongs to islands 2 to 5 | BOOK |
+| Tribe table | 1 | 0 | missing: not built yet; it belongs to islands 2 to 5 | PHOTO |
+| Disease cards | 5 | 0 | missing: not built yet; it belongs to islands 2 to 5 | PHOTO |
+| Beach cards (4 pairs and 1) | 9 | 0 | missing: not built yet; it belongs to islands 2 to 5 | PHOTO |
+| Cabin board | 1 | 1 | part: the four tracks that count on the first island are in the goal line; soundings and tribe secrets come with islands 3 and 4 | PHOTO |
+| Linked scenarios | 5 | 1 | part: island 1 is playable by itself, with a goal of our own (16 points); islands 2 to 5 are not built | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -136,46 +136,46 @@
 | A threat card is dealt with by a job | exception: The Missionary (3 determination) discards one without its action or effect | in | logic-test.js X1-33 |
 | A ? on the die brings an adventure card | exception: The Missionary (2 determination) stops it before the card is drawn | in | logic-test.js X1-34 |
 | Work far away needs 1 pawn more for each land walked over | exception: The Horse makes every land count as next to the camp | in | logic-test.js X1-21 |
-| One scenario is one game | adds: Five scenarios in a row, same castaways, a lost one is played again | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Who plays | adds: The Naturalist always plays too: 1 pawn, eats, sleeps, collects; not counted for costs or for the number of players | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| How we win | replaces: Goal of each of the five scenarios | not public: the winning conditions stand on a page of the campaign book that no public source shows; searched the rule book, open pictures and two web searches on 22 Dec 2026 |  |
-| A win is a win | adds: Knowledge points for plants, beasts, sets and fossils; bonus table for the next scenario; 0 to 15 points end the campaign | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 1: jobs | adds: Catch rare beasts, gather fossils, find plants, place chests; a book card fills a set when all three kinds of source are under chests | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 1: a beast lair on new land | adds: The hunting card as always, and a rare beast on the land | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 2: set-up | replaces: Goes on from the end of scenario 1: a storm takes roof, palisade, tokens, treasures and half of the tools, then the ship comes and heals | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 2: jobs | adds: Six ship parts, small or best repair; barrels, big trees, searching for beasts | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 3: the island | replaces: No island: 12 sea places, a ship that sails 1 place each night in the direction it looks | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 3: the jobs | replaces: Only Tidy and Rest stay as they are; hunt, build, gather and explore are replaced by jobs of the ship | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 3: weather | replaces: Two ship dice a day damage two of six parts; damage beyond the last space sinks the ship | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 3: fighting | replaces: Three wound dice minus the weapon, then the weapon drops by 1 | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 3: food spoils | removes: Nothing spoils at sea | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 4: a day | adds: Tribes move each morning; ideas can be bought; at night the camp moves, we trade, give gifts and the tribes react | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 4: the animal die | replaces: Lowers the mood of one tribe instead of hurting us | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 5: weather | replaces: A six-sided die with six troubles; a herb stops it | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 5: morning cards | adds: A disease works at once and another card is drawn | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Scenario 5: the finds of the campaign | replaces: Lose their worth and must be healed, restored or fed again by the Naturalist | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Campaign only in a row | adds: Each scenario alone, with a table of set-up values for easy, normal and hard | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
-| Together with the Driftwood Box | combination: The trait of the Moaner cannot be used in this campaign | missing: not built: the campaign can only be played with the goals of its five scenarios, and those stand on a page no public source shows |  |
+| One scenario is one game | adds: Five scenarios in a row, same castaways, a lost one is played again | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Who plays | adds: The Naturalist always plays too: 1 pawn, eats, sleeps, collects; not counted for costs or for the number of players | in | logic-test.js X1-42 to 47 |
+| How we win | replaces: Goal of each of the five scenarios | ours: the published goals stand on a page no public source shows. Island 1: 16 points on the evening of day 10, the lowest line of the published bonus table that is not a defeat. Islands 2 to 5: not built | logic-test.js X1-60 |
+| A win is a win | adds: Knowledge points for plants, beasts, sets and fossils; bonus table for the next scenario; 0 to 15 points end the campaign | part: the points of island 1 are in; the bonus for the next island comes with island 2 | logic-test.js X1-57, 60 |
+| Scenario 1: jobs | adds: Catch rare beasts, gather fossils, find plants, place chests; a book card fills a set when all three kinds of source are under chests | in | logic-test.js X1-48, 50 to 52, 56, 57 |
+| Scenario 1: a beast lair on new land | adds: The hunting card as always, and a rare beast on the land | in | logic-test.js X1-49 |
+| Scenario 2: set-up | replaces: Goes on from the end of scenario 1: a storm takes roof, palisade, tokens, treasures and half of the tools, then the ship comes and heals | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 2: jobs | adds: Six ship parts, small or best repair; barrels, big trees, searching for beasts | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 3: the island | replaces: No island: 12 sea places, a ship that sails 1 place each night in the direction it looks | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 3: the jobs | replaces: Only Tidy and Rest stay as they are; hunt, build, gather and explore are replaced by jobs of the ship | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 3: weather | replaces: Two ship dice a day damage two of six parts; damage beyond the last space sinks the ship | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 3: fighting | replaces: Three wound dice minus the weapon, then the weapon drops by 1 | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 3: food spoils | removes: Nothing spoils at sea | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 4: a day | adds: Tribes move each morning; ideas can be bought; at night the camp moves, we trade, give gifts and the tribes react | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 4: the animal die | replaces: Lowers the mood of one tribe instead of hurting us | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 5: weather | replaces: A six-sided die with six troubles; a herb stops it | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 5: morning cards | adds: A disease works at once and another card is drawn | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Scenario 5: the finds of the campaign | replaces: Lose their worth and must be healed, restored or fed again by the Naturalist | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Campaign only in a row | adds: Each scenario alone, with a table of set-up values for easy, normal and hard | missing: not built yet; it belongs to islands 2 to 5 |  |
+| Together with the Driftwood Box | combination: The trait of the Moaner cannot be used in this campaign | missing: not built yet; it belongs to islands 2 to 5 |  |
 
 ### The Whispering Dark (2019, not finished yet, not offered): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Castaways as cards, with a helper side | 9 | 0 | missing | BOOK |
-| Surprise cards | 60 | 0 | missing | BOOK |
-| Madness cards | 27 | 0 | missing | BOOK |
-| Morning cards of the horror mode | 48 | 0 | missing | BOOK |
-| Morning cards of the campaign | 34 | 0 | missing | BOOK |
-| Mystery cards (curse, spell, magic beast, clue) | 24 | 0 | missing | BOOK |
-| Cultist cards | 10 | 0 | missing | BOOK |
-| Condition cards | 8 | 0 | missing | BOOK |
-| Equipment cards | 17 | 0 | missing | BOOK |
+| Castaways as cards, with a helper side | 9 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: all 9 helper sides can be read; of the player sides 6 first skills and 3 second skills are hidden behind other cards | BOOK |
+| Surprise cards | 60 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 9 of 60 can be read | BOOK |
+| Madness cards | 27 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 27 can be read | BOOK |
+| Morning cards of the horror mode | 48 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 2 of 48 can be read | BOOK |
+| Morning cards of the campaign | 34 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 5 of 34 can be read | BOOK |
+| Mystery cards (curse, spell, magic beast, clue) | 24 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 4 of 24 can be read, one of each kind | BOOK |
+| Cultist cards | 10 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 10 can be read | BOOK |
+| Condition cards | 8 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 8 can be read | BOOK |
+| Equipment cards | 17 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 17 can be read | BOOK |
 | Wreck cards | 3 | 0 | missing | BOOK |
-| Native cards | 2 | 0 | missing | BOOK |
-| Local guide (2 sides) | 1 | 0 | missing | BOOK |
-| New ideas | 3 | 0 | missing | BOOK |
+| Native cards | 2 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: both can be read | BOOK |
+| Local guide (2 sides) | 1 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: one side can be read (3 castaways) | BOOK |
+| New ideas | 3 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: all 3 can be read | BOOK |
 | Lair cards | 5 | 0 | missing | BOOK |
-| Convict cards | 9 | 0 | missing | BOOK |
+| Convict cards | 9 | 0 | missing: not built. Public pictures looked at on 23 Dec 2026: 3 of 9 can be read | BOOK |
 | New lands (2 sides) | 10 | 0 | missing | BOOK |
 | Die stickers | 5 | 0 | missing | BOOK |
 | Tokens: madness, breakdown, delusion, stone, danger, determination, torch, amulet, paint, numbers, finds | 70 | 0 | missing | BOOK |

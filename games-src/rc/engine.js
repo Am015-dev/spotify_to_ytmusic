@@ -76,7 +76,7 @@ function dist(from,to){if(from===to)return 0;const seen={[from]:0},q=[from];whil
 function wood(){return G.res.wood}
 function food(){return G.res.food+G.res.pfood}
 // weapon with permanent items is just G.weapon (items add to it when built)
-function srcs(pos){const t=tileAt(pos);if(!t)return[];const m=G.map[pos];const o=t.src.map((s,i)=>({s,i,ex:!!m.exh[i]}));if(m.tok.food&&!t.src.some(s=>s!=='wood'))o.push({s:'parrot',i:9,ex:!!m.exh[9],tok:1});return o}
+function srcs(pos){const t=tileAt(pos);if(!t)return[];const m=G.map[pos];const o=t.src.map((s,i)=>({s,i,ex:!!(m.exh[i]||m.box&&m.box[i])}));if(m.tok.food&&!t.src.some(s=>s!=='wood'))o.push({s:'parrot',i:9,ex:!!m.exh[9],tok:1});return o}
 // ---------- the frame interpreter ----------
 function run(){let n=0;while(!G.q&&!G.over&&G.stk.length&&n++<5000){const fr=G.stk.pop();const h=FR[fr.f];if(!h){console.error('no frame '+fr.f);continue}h(fr)}if(n>=5000){console.error('frame loop limit '+JSON.stringify(G.stk.slice(-3)).slice(0,400));G.stk=[]}}
 function push(...frs){for(let i=frs.length-1;i>=0;i--)G.stk.push(frs[i])}   // push so the first runs first
@@ -136,7 +136,7 @@ function opWhy(ctx){const c=ctx&&ctx.card&&typeof CARD!=='undefined'&&CARD[ctx.c
 function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   switch(k){
   case 'res':gain(a,b,ctx);break;
-  case 'resPer':gain(a,living().filter(c=>!c.npc).length,ctx);break;
+  case 'resPer':gain(a,living().filter(c=>!c.npc&&!c.nat).length,ctx);break;
   case 'lose':pay(a,b,payers(ctx),!!c2,ctx.card&&CARD[ctx.card]?`${opWhy(ctx)}: no ${RNAME[a]} to pay`:null);break;
   case 'loseAllRes':for(const r of RES){if(G.res[r])lg(`Lose all ${RNAME[r]} (${G.res[r]}).`,'bad');G.res[r]=0}break;
   case 'wound':if(a==='actor'&&ctx.actor===-1){friWound(b);break}for(const c of who(a))wound(c,b,opWhy(ctx));break;
