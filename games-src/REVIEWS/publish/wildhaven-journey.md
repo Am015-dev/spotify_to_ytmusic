@@ -1,7 +1,7 @@
 # Wildhaven: the journey "The Night Visitors" (22 Dec)
 - Law 1, the eye stays: NOT MEASURED here (the table belongs to the rules builder; the journey did not change it).
 - Law 2, always clear what next: NOT MEASURED here (no stranger was shown ten pictures).
-- Law 3, random taps lose: random taps win 0 of 40 full games on Normal and 0 of 40 on Easy. In the journey at most 17 % on Easy and about 10 % on Medium (stop 1). "Always the hint" and touches without a choice: not measured.
+- Law 3, random taps lose: random taps win 0 of 40 full games on Normal and 0 of 40 on Easy. In the journey at most 17 % on Easy and about 10 % on Medium (stop 1; ten of the 15 stops measured). "Always the hint" and touches without a choice: not measured.
 - Law 4, nothing missing: see `coverage.json` (rules builder); the journey uses the base box only.
 
 1. **READY for the coordinator's look**, not deployed. 45 stops were too many (estimated 8 to 107 minutes each, mostly the same task with another number, on a zig-zag road): now 15 on the same drawn valley, one road, 5 regions. A told story with a question from the first minute, acted by the people and animals of the cards; every stop won brings an animal and its note. Pictures: `wildhaven/proof/journey/sheet.jpg`.

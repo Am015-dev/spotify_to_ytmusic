@@ -173,19 +173,19 @@ TB.newGame=function(o){o=o||{};let pls=o.players||[];
     later('advMull',{i:0});later('advPick',{i:0});later('advFinish')}
   if(G.sim)TB.solo.start();later('roundStart');flow();return G};
 // ---- Advanced Setup: one optional mulligan, keep 1 of the 5 Kingdom Cards under a Hand card, shuffle the other 4 back, acquire in turn order, redraw
-AG.advMull=d=>{if(d.i>=G.order.length)return;const s=G.order[d.i];now('advMull',{i:d.i+1});
+AG.advMull=d=>{if(d.i>=G.order.length)return;const s=G.order[d.i];now('advMull',{i:d.i+1});if(isSim(s))return;
   askYN(s,'advMull','Advanced Setup: mulligan once? (Hand cards except the Heir go into your Deck. It is reshuffled, then you redraw.)','Mulligan','Keep my Hand','advMull',{seat:s})};
 PICKH.advMull=(seat,opt)=>{if(!opt.yes)return;const P=G.pl[seat],heir=seat*100+13;const back=P.hand.filter(id=>id!==heir);P.hand=[heir];P.deck=shuffle(P.deck.concat(back));
   while(P.hand.length<P.hs&&P.deck.length)P.hand.push(P.deck.shift());lg(nm(seat)+' takes a mulligan.',seat)};
-AG.advPick=d=>{if(d.i>=G.order.length)return;const s=G.order[d.i];now('advPick',{i:d.i+1});
+AG.advPick=d=>{if(d.i>=G.order.length)return;const s=G.order[d.i];now('advPick',{i:d.i+1});if(isSim(s))return;
   askPick(s,'advPick','Advanced Setup: choose the Kingdom Card you keep. The other four are shuffled back.',G.adv.deal[s].map(kc=>({k:'k'+kc,kc,label:kname(kc)+': '+KCD(kc).txt})),'advPick',{seat:s})};
 PICKH.advPick=(seat,opt)=>{G.adv.keep[seat]=opt.kc;
   askPick(seat,'advOcc','Advanced Setup: choose the Hand card that occupies '+kname(opt.kc)+'.',G.pl[seat].hand.map(id=>({k:'c'+id,id,label:cardLbl(id)})),'advOcc',{seat})};
 PICKH.advOcc=(seat,opt)=>{G.adv.occ[seat]=opt.id};
 AG.advFinish=()=>{const back=[];for(const s of G.order)for(const kc of G.adv.deal[s])if(kc!==G.adv.keep[s]){back.push(kc);removeFrom(G.klimbo,kc)}
   G.kdeck=shuffle(G.kdeck.concat(back));now('advAcquire',{i:0})};
-AG.advAcquire=d=>{if(d.i>=G.order.length){for(const s of G.order)drawUp(s);return}const s=G.order[d.i];
-  acquireKC(s,G.adv.keep[s],G.adv.occ[s]);now('advAcquire',{i:d.i+1})};
+AG.advAcquire=d=>{if(d.i>=G.order.length){if(G.sim){const P=G.pl[G.sim.s];P.ks[0]={kc:G.kdeck.pop(),occ:TB.solo.seed()}}for(const s of G.order)drawUp(s);return}const s=G.order[d.i];
+  if(!isSim(s))acquireKC(s,G.adv.keep[s],G.adv.occ[s]);now('advAcquire',{i:d.i+1})};
 // ---------------------------------------------------------------- API
 function setG(x){G=x}
 TB.pending=function(Gx){return Gx.q?{seats:Gx.q.seats.slice(),kind:Gx.q.kind,title:Gx.q.title,simul:Gx.q.simul,type:Gx.q.t}:null};
@@ -256,7 +256,7 @@ function bidOpts(seat){const o=[];G.road.forEach((kc,i)=>{if(kc)o.push({t:'take'
   o.push({t:'return',k:'ret',label:'Take your bidding card back to your hand'});return o}
 AG.solBid=()=>TB.solo.bid();
 AG.bidNext=()=>{if(!G.bq.length)return;const seat=G.bq.shift();
-  if(G.bfirst){G.bfirst=false;if(holds(seat,5)){gainInf(seat,1,'Ward Towers: first to resolve a Bid');stat('kc5')}}
+  if(G.bfirst){G.bfirst=false;if(G.sim)TB.solo.first(seat);if(holds(seat,5)){gainInf(seat,1,'Ward Towers: first to resolve a Bid');stat('kc5')}}
   if(isSim(seat)){now('solBid');now('bidNext',{});return}
   now('bidNext',{});
   askPick(seat,'bidRes',nm(seat)+', resolve your Bid ('+cname(G.pl[seat].bid)+', Strength '+G.bstr[seat]+').',bidOpts(seat),'bidRes',{})};
@@ -446,7 +446,7 @@ AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
   const l0=2*r;askPick(w,'location','Choose a Location in '+regionName(r)+' to claim.',[l0,l0+1].map(l=>({k:'l'+l,loc:l,label:locName(l)+': '+D.LOCS[l][2]+' Influence'+(D.LOCS[l][3]?' and '+D.LOCS[l][3].replace(/\.$/,''):'')})),'location',{})};
 PICKH.location=(seat,opt)=>{lg(nm(seat)+' claims '+locName(opt.loc)+'.',seat);now('heraldRw',{seat,l:opt.loc});now('locReward',{seat,l:opt.loc,noInf:false});now('regionDone')};
 AG.regionDone=()=>{const c=G.clash;if(!c)return;G.reg[c.r].done=true;endClashMods();G.clash=null};
-AG.locReward=d=>{const {seat,l}=d;if(G.sim&&TB.solo.blocked(d.seat,d.l)){lg('Overgrown Paths: no Location Reward here.',d.seat,'warn');return}stat('loc'+l);if(!d.noInf)gainInf(seat,D.LOCS[l][2],locName(l));
+AG.locReward=d=>{const {seat,l}=d;if(G.sim&&TB.solo.blocked(d.seat,d.l)){lg('Overgrown Paths: no Location Reward here.',d.seat,'warn');return}if(G.sim&&TB.solo.gate(l,false))return;stat('loc'+l);if(!d.noInf)gainInf(seat,D.LOCS[l][2],locName(l));
   for(const k of G.loc[l].kc)if(k.n===11){gainInf(k.o,1,'Toll Bridge');stat('kc11')}
   locText(seat,l)};
 function locText(seat,l){const P=G.pl[seat];
@@ -780,7 +780,7 @@ AG.cleanup=()=>{G.step='cleanup';
   if(G.round>=G.rounds)endGame();else later('roundStart')};
 function ranking(){const idx=s=>pos(s);return G.pl.map(p=>p.seat).sort((a,b)=>G.pl[b].inf-G.pl[a].inf||(G.sim?TB.solo.rank15(a,b):0)||((G.fav.h===b)-(G.fav.h===a))||idx(a)-idx(b))}
 function endGame(){const bonus={};for(const P of G.pl){if(P.site.length===0&&P.lore>=2&&!isSim(P.seat)){const b=Math.floor(P.lore/2);P.inf+=b;bonus[P.seat]=b;stat('loreToInfluence');book(P.seat,'Leftover Lore (empty Site of Power)',b);lg(nm(P.seat)+' has emptied their Site of Power: '+P.lore+' Lore becomes '+b+' Influence.',P.seat,'big',{k:'inf',s:P.seat,n:b,why:'Leftover Lore (empty Site of Power)'})}}
-  const rk=ranking();G.over={winner:rk[0],ranking:rk,scores:G.pl.map(p=>p.inf),bonus,tieBreak:null};if(G.sim)G.over.solo=TB.solo.result();
+  const rk=ranking();G.over={winner:rk[0],ranking:rk,scores:G.pl.map(p=>p.inf),bonus,tieBreak:null};if(G.sim&&G.sim.mode==='coop'){const s=G.sim.s,B=G.pl[s].inf,g15=TB.solo.has(15,'a');const won=G.order.filter(q=>q!==s).every(q=>g15?G.pl[q].inf>=B:G.pl[q].inf>B);G.over.coop={won};G.over.winner=won?rk.find(q=>q!==s):s}if(G.sim)G.over.solo=TB.solo.result();
   const top=G.pl[rk[0]].inf,tied=rk.filter(s=>G.pl[s].inf===top);if(tied.length>1)G.over.tieBreak=(G.fav.h>=0&&tied.includes(G.fav.h))?'favour':'order';
   G.phase='over';G.step='';G.q=null;G.ag=[];lg('The game ends. '+nm(rk[0])+' ('+FN(rk[0])+') wins with '+top+' Influence.',rk[0],'big')}
 TB.scores=Gx=>{G=Gx;return Gx.pl.map(p=>({seat:p.seat,name:p.name,faction:p.fac,inf:p.inf,lore:p.lore,rank:ranking().indexOf(p.seat)+1}))};
@@ -884,6 +884,6 @@ TB.test={
   answer(Gx,seat,m){const mv=TB.moves(Gx,seat);const f=typeof m==='function'?mv.find(m):mv.find(x=>x.k===m||x.label===m||(x.t===m));if(!f)throw new Error('no such move for seat '+seat+': '+m+' among '+mv.map(x=>x.k).join(','));const r=TB.apply(Gx,f);if(!r.ok)throw new Error('apply failed: '+r.err+(r.stack?'\n'+r.stack:''));return f},
   info:{eff:id=>eff(id),cdef:id=>cdef(id),cname:id=>cname(id)}
 };
-TB.ACT=ACT;TB.internal={eff:id=>eff(id),clashStrength,setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,lg,nm,isSim,toDeckTop,toDeckBottom,seedUsed,stealInf,shuffle,cm,attrition,drawUp,kcLeave,councilName,get G(){return G}};
+TB.ACT=ACT;TB.internal={endGame,eff:id=>eff(id),clashStrength,setG,cdef,cname,own,rnd,shuffle,clone,detach,toHand,gainInf,gainLore,AG,PICKH,SELH,flow,now,later,holds,cvotes,regOf,strOf,locName,regionName,kname,KCD,bidOpts,acquireKC,placeOnSlot,dropKC,askPick,askSel,refillRoad,toCouncil,toLost,toDisc,toBurn,leaveCouncil,doJourney,moveSupporters,slotOf,newRM,lg,nm,isSim,toDeckTop,toDeckBottom,seedUsed,stealInf,shuffle,cm,attrition,drawUp,kcLeave,councilName,get G(){return G}};
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

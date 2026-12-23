@@ -22,7 +22,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Watch keeps and hostages | 2 of 3 | 4 of 6 | 1 | 1 | 1 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| rampart-and-vine | Abbeys and reeves | 0 of 5 | 0 of 12 | 0 | 0 | 17 | 0 | not started |
+| rampart-and-vine | Abbeys and reeves | 5 of 5 | 11 of 12 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
@@ -107,7 +107,7 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | The mountain box | 0 of 61 | 0 of 22 | 0 | 83 | 0 | 0 | not started |
 | hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
 | hollowbough | The railway box | 0 of 94 | 0 of 28 | 0 | 122 | 0 | 0 | not started |
-| hollowbough | The misty wood box | 0 of 92 | 0 of 28 | 0 | 0 | 117 | 3 | not started |
+| hollowbough | The misty wood box | 0 of 96 | 0 of 37 | 0 | 133 | 0 | 0 | not started |
 | hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 28 of 31 | 0 | 3 | 0 | 1 | incomplete |
@@ -236,7 +236,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
 | vinegrave | Two solo add-ons: crew goals and fierce crew | 2 of 2 | 11 of 11 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | Leaders and two temples | 18 of 19 | 40 of 40 | 0 | 1 | 0 | 0 | incomplete |
-| vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
+| vinegrave | The second story and two more temples | 17 of 26 | 21 of 32 | 0 | 1 | 18 | 1 | incomplete |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
 | wickdeep | The base game | 19 of 24 | 382 of 402 | 10 | 14 | 1 | 0 | incomplete |

@@ -56,12 +56,12 @@ function aimScene(id,infP,infS){
 {const {G}=aimScene('weed',10,0);G.sim.cache=2;check('O preset weed: no aim with Secret Stores',TB.solo.result().aim===false);}
 {const {G,p}=aimScene('oak',10,0);G.pl[p].site=[];check('O preset oak: no aim with an empty Site',TB.solo.result().aim===false);}
 {const {G,p}=aimScene('oak',10,0);G.pl[p].site=[12];check('O preset oak: aim with a card on the Site',TB.solo.result().aim===true);}
-{const {G}=aimScene('shade',10,0);check('O preset shade: no aim without Votes',TB.solo.result().aim===false);}
+{const {G}=aimScene('shade',10,0);check('O preset shade: no aim without Votes',TB.solo.result().aim===false);G.sim.co={relics:1,secrets:0,oaths:0};TB.test.put(G,1,'council','relics');check('O preset shade: more Votes in all than tokens reach it, one Council is enough',TB.solo.result().aim===true,TB.votes(G,0,'relics'));}
 {const {G}=aimScene('seed',10,0);check('O preset seed: aim at lead 10 or more',TB.solo.result().aim===true);}
 {const {G}=aimScene('seed',9,0);check('O preset seed: no aim below lead 10',TB.solo.result().aim===false);}
 
 // Bite: Thorns and advanced cards.
-check('O bite: 7 Thorns above 6 give +4 (at most 4)',SO.bite({thorns:[7,8,9,10,11,12,13]})===4,SO.bite({thorns:[7,8,9,10,11,12,13]}));
+check('O bite: 7 Thorns +1, 12 Thorns +4 (at most), 4 Thorns -2, 6 Thorns 0',SO.bite({thorns:[1,2,3,4,5,6,7]})===1&&SO.bite({thorns:[1,2,3,4,5,6,7,8,9,10,11,12]})===4&&SO.bite({thorns:[21,22,23,24]})===-2&&SO.bite({thorns:[19,20,21,22,23,24]})===0);
 check('O bite: 5 adv give +2 (at most 2)',SO.bite({adv:[12,13,14,15,16]})===2,SO.bite({adv:[12,13,14,15,16]}));
 check('O bite: 2 adv give -2',SO.bite({adv:[12,13]})===-2,SO.bite({adv:[12,13]}));
 check('O bite: graft 29a ignores the adv count (its own -4 only)',SO.bite({grafts:['29a'],adv:[12,13]})===S.GRAFTS[28].a.bite,SO.bite({grafts:['29a'],adv:[12,13]}));
@@ -119,6 +119,68 @@ check('O bite: graft 16b adds 2*sab',SO.bite({grafts:['16b'],sab:2})===S.GRAFTS[
   G.sim.bite=10;G.sim.cache=0;G.pl[p].inf=0;G.pl[s].inf=12;
   G.over={winner:s,ranking:[s,p],scores:[],bonus:{},tieBreak:null};
   check('O score: a loss gives 0',TB.solo.result().score===0);
+}
+
+// ---- Advanced set-up, more players against the Bramble, coop.
+const FACT=['clans','nobility','uprising','gathering'];
+const humans=n=>Array.from({length:n},(_,i)=>({faction:FACT[i%4],name:'P'+i}));
+// Play on with the computer for every human seat; invariants are checked after every move.
+function playChecked(G){
+  let n=0;const bad=[];
+  while(!G.over&&G.q&&n<20000){
+    n++;let moved=false;
+    for(const s of G.q.seats.slice()){
+      const mv=TB.AI.choose(G,s,'easy');
+      if(mv){TB.apply(G,mv);moved=true;const E=TB.invariants(G);if(E&&E.length)bad.push(E);break}
+    }
+    if(!moved)break;
+  }
+  return {over:!!G.over,bad};
+}
+
+// Advanced set-up: the Bramble is skipped in every step and gets a Kingdom Card with a seed.
+{
+  const G=TB.newGame({players:humans(1),seed:7,advanced:true,sim:{}});
+  const s=G.sim.s,B=G.pl[s];
+  let asked=false,n=0,atRound=null;
+  while(G.round===0&&!G.over&&G.q&&n<2000){
+    n++;
+    if(G.q.seats.includes(s))asked=true;
+    const who=G.q.seats.find(x=>x!==s);
+    if(who===undefined)break;
+    const mv=TB.AI.choose(G,who,'easy');
+    if(!mv)break;
+    TB.apply(G,mv);
+  }
+  atRound=B.ks[0];
+  check('O advanced: the Bramble is never asked in set-up',!asked);
+  check('O advanced: the Bramble holds a Kingdom Card with a seed',!!atRound&&typeof atRound.kc==='number'&&atRound.occ>=s*100+50&&atRound.occ<s*100+100,atRound);
+  check('O advanced: the Bramble card is from the Kingdom deck',!!atRound&&!G.kdeck.includes(atRound.kc));
+}
+
+// Rival mode with 2 and 3 players (one Bramble seat added, 3 or 4 seats in all).
+{const G=TB.newGame({players:humans(2),seed:3,sim:{mode:'rival'}});check('O rival 2: 3 seats, rival mode',G.pl.length===3&&G.sim.mode==='rival'&&G.order.includes(G.sim.s),G.pl.length);}
+{const G=TB.newGame({players:humans(3),seed:3,sim:{mode:'rival'}});check('O rival 3: 4 seats, rival mode',G.pl.length===4&&G.sim.mode==='rival'&&G.order.includes(G.sim.s),G.pl.length);}
+
+// Coop end: won only if every player has more Influence than the Bramble (Graft 15a: at least as much).
+function coopEnd(n,bram,others,g15){
+  const G=TB.newGame({players:humans(n),seed:4,sim:{mode:'coop'}});I.setG(G);
+  const s=G.sim.s;G.pl.forEach(P=>{P.inf=0});G.pl[s].inf=bram;
+  G.order.filter(q=>q!==s).forEach((q,i)=>{G.pl[q].inf=others[i]});
+  if(g15)G.sim.g[15]=g15;
+  I.endGame();
+  return {G,s};
+}
+{const {G,s}=coopEnd(2,5,[10,9]);check('O coop won',G.over.coop.won===true&&G.over.winner!==s,G.over);}
+{const {G,s}=coopEnd(2,5,[9,5]);check('O coop lost',G.over.coop.won===false&&G.over.winner===s,G.over);}
+{const {G,s}=coopEnd(3,5,[9,4]);check('O coop lost: one player behind is enough',G.over.coop.won===false&&G.over.winner===s,G.over);}
+{const {G,s}=coopEnd(2,5,[9,5],'a');check('O coop won: Graft 15a allows a tie',G.over.coop.won===true&&G.over.winner!==s,G.over);}
+
+// Whole games: 10 seeds each with 2 and 3 players in both modes; invariants clean after every move.
+for(const mode of ['rival','coop'])for(const n of [2,3])for(let seed=1;seed<=10;seed++){
+  const G=TB.newGame({players:humans(n),seed,sim:{mode}});
+  const r=playChecked(G);
+  check(`O ${mode} ${n}p game ${seed}: finishes, invariants clean`,r.over&&r.bad.length===0,{over:r.over,bad:r.bad.length});
 }
 
 console.log(pass+' passed, '+fail+' failed');

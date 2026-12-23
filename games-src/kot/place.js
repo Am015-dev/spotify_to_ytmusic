@@ -141,5 +141,6 @@ window.CC_PLACE=(function(){
       out.push(...lots(o,[60,150,360,500],44,36,53,(x,y,q)=>{const c=FAR[Math.floor(q[0]*4)];return f.clear(x,y-6,x+26,y+4,22)&&!f.clear(x+8,y-8,x+18,y,42)?[{x,y,w:26,h:32,s:q[1]>.5?tree(x+13,y,.62,dark(c,.06)):crystal(x+13,y,.5,c)}]:[]}));
       [[20,2350,'#3a6fae'],[230,2340,'#d8472c'],[340,2110,'#ffc93c'],[20,1190,'#fffaf0']].forEach(q=>put(o,out,q[1],q[0],q[1]-20,q[0]+34,q[1]+4,car(...q)));
       return s+crack(62,2620,1.1)+paint(out)}});
+  window.CC_ART={S,P,R,E,L,rng,dark,lite,box,house,tree,pine,car,cloud,boat,sail,stack,crane,light,floe,crystal,fountain,crack,ringS,spire,TOWN,FAR};   // the same drawings build the stage (stage-city.js)
   return {wide,tall};
 })();

@@ -76,7 +76,7 @@ Win rate in % of a simulated beginner (`node journey-sim.js all 80`: the Easy pl
 | 14 Eleven Lamps | 70 | 55 | 40 |
 | 15 Beat Me, Please | 75 | 37 | 23 |
 
-Whoever only taps at random (`TAPS=1` in front): 17 % on Easy and about 10 % on Medium at stop 1, 8 % on Easy at stop 5, 0 % at stops 4 and 10. Medium jumps by 14 at stop 9 and by 18 at the last boss: Juniper on purpose.
+Whoever only taps at random (`TAPS=1` in front): 17 % on Easy and about 10 % on Medium at stop 1, 17 % and 3 % at stop 3, 13 % and 8 % at stop 2, 8 % and 0 % at stop 5, 0 % at stops 4, 6, 8, 10 and 14; the other five were not measured. Medium jumps by 14 at stop 9 and by 18 at the last boss: Juniper on purpose.
 
 ## Files and tests
 `gen-journey.js` writes the stops into `campaign.json`. `journey-story.json` all words. `src/scenarios.js` set-up and goals, `src/journey.js` map, notes, tools, old saves, `src/stagezoo.js` figures, things, backdrops,

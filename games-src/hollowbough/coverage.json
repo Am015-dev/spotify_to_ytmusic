@@ -6027,654 +6027,1067 @@
    "id": "x10",
    "name": "The misty wood box",
    "year": 2022,
-   "switch": "off by default",
+   "switch": "off by default (The Quiet Fog, our own design in its place)",
    "items": [
     {
      "what": "Founder cards",
      "published": 5,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New allotment cards (replace the 8)",
      "published": 8,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "More renowned cards",
      "published": 10,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Player power cards",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Critter figures (4 new kinds)",
      "published": 26,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Activity cards of the spider queen",
      "published": 20,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Plot cards",
      "published": 33,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Plan cards",
      "published": 13,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Personality cards",
      "published": 8,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Her scoring cards (levels 0-4)",
      "published": 5,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Her boards",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Spider queen figure",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Spider workers",
      "published": 8,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "12-sided die",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Season tokens (double-sided)",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Web tokens",
      "published": 14,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Function of each of the 8 new allotment cards",
      "published": 8,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "face values not public: searched the publisher rule sheets (public copies), a fan data project and web search"
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Actions printed on each of the 20 activity cards",
      "published": 20,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "face values not public: searched the publisher rule sheets (public copies), a fan data project and web search"
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Cost, points and named home card of the 10 renowned cards and 5 founder cards",
      "published": 15,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "face values not public: searched the publisher rule sheets (public copies), a fan data project and web search"
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 7: on play and production 3 berries + 1 good per allotment",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 14: end 2 pts per common building",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 card 15: 1 good after playing a critter; up to 2 cards after a building",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 temper card 8: adjacent cards cost 1 extra berry, even free plays",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 long plan card 13: each purple card you play gives her its base points",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 1: blue card played: level tokens",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 5: 3 random hand cards to her; 1 good each to keep",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 6: 3 hand cards turned, unusable",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 8: 4 exclusive basic places closed to you",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 10: 2 tokens to her per hand card; discard first to reduce",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 12: each red card played or visited: level tokens",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 13: forest visits give her 2; blocks her spiders",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 16: destination visits cost 2 goods/cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 18: your critters face down, as closed shop",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 21: 2 discards before a free play by occupied token",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 23: purple played: level tokens",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 25: green play costs 2 cards/goods, not reducible",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 26: forest visit costs 1 good or card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 27: like berry jam for resin places",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 31: green played: level tokens",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: city cards, 5 kinds",
+     "published": 0,
+     "ours": 13,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: wonders, 4 open",
+     "published": 0,
+     "ours": 10,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "tile"
+     }
+    },
+    {
+     "what": "Ours: fog patches, at most 5",
+     "published": 0,
+     "ours": 5,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "token"
+     }
+    },
+    {
+     "what": "Ours: wisps",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "token"
+     }
     }
    ],
    "rules": [
@@ -6682,227 +7095,328 @@
      "rule": "Deck",
      "change": "founder cards: 5 shuffled in (experienced players)",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "8 allotment cards",
      "change": "replaced by 8 new allotments, often with a choice of 1 of 2 effects and other costs",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Renowned cards (x3)",
      "change": "10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Spring Prepare gives +1 worker",
      "change": "with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one)",
      "kind": "removes",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Solo opponent or 2 players",
      "change": "new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Seat order",
      "change": "she starts; solo alternates",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Opponent rules",
      "change": "she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Giving to an opponent",
      "change": "cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Turn",
      "change": "her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare)",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market)",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Game ends when all pass",
      "change": "ends when all people passed and she finishes autumn; trophy cards go into her city even when full (jester discarded); one last free basic event",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Win by more points; tie break by events",
      "change": "you must score more; a tie loses",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Scoring",
      "change": "she: card base values, tokens, journey, events, plus level bonuses: per 0-value card 0,1,1,1,2; per purple/renowned/railway card 0,0,1,2,3; each special event 3,4,5,6,6; keepsake 3,4,5,6,7; activity point gain = level 0-4",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Modules",
      "change": "personalities; plans and plots are solo only, never both, no other boxes with them",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Plots",
      "change": "new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "Solo rival (old schemer)",
      "change": "not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "With river box",
      "change": "river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "With mountain box",
      "change": "remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "With jubilee box",
      "change": "2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "With railway box",
      "change": "12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
     },
     {
      "rule": "With the river, mountain, renowned, fairground, schemer cards",
      "change": "renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js"
+    },
+    {
+     "rule": "Ours: set-up: fog on 2 places, 4 open wonders",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: off by default; on"
+    },
+    {
+     "rule": "Ours: a foggy place works as always; a candle for any 1 good gives 2 wisps and clears it",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: a worker in the fog; fog on a forest place"
+    },
+    {
+     "rule": "Ours: the candle may be left, then the fog stays",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: the candle may be left"
+    },
+    {
+     "rule": "Ours: at every Prepare fog settles on one more place, never on more than 5",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: at every Prepare"
+    },
+    {
+     "rule": "Ours: taking a wonder is a turn, paid in wisps, one of each",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: taking a wonder"
+    },
+    {
+     "rule": "Ours: each wonder does what it says",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: wonder; Lost Key; gifts at once"
+    },
+    {
+     "rule": "Ours: two unused wisps score 1 point",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: two unused wisps"
+    },
+    {
+     "rule": "Ours: solo rival takes the cheapest wonder at each Prepare",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: solo"
+    },
+    {
+     "rule": "Ours: may be mixed with the other extra boxes",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fog-test.js: 6 computer games with all boxes"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x11",
