@@ -96,3 +96,68 @@ addBox('x9',{
   m_quick:{n:'Quick Hands',slot:'Mo',pts:3,uniq:1,t:'Once per round, after an action, you may take a free action printed on one of your cards. Then take 1 stress token.'},
   m_flares:{n:'Flare Launcher',slot:'Mo',pts:3,large:1,t:'At the start of combat you may discard this card: +1 agility this round, and you may remove 1 enemy lock from you.'},
   m_bulk:{n:'Interposing Bulk',slot:'Mo',pts:1,large:1,t:'Your ship obstructs enemy attacks that cross it.'}});
+
+// ---------- x10: Rim Outlaws, the third side ----------
+EXPS.push({k:'x10',n:'Rim Outlaws',d:'A third side: Adder, Gnat and the big Reaver drone, five old hulls under a new flag, loops, salvaged mechs and illicit gear.'});
+FACTIONS.push({n:'Rim Outlaws',col:2});Object.assign(SLOTN,{Il:'Illicit',SM:'Salvaged mech',Wp:'Cannon, torpedo or missile'});
+// dial columns 7 and 8 are the loops, left and right
+Object.assign(SHIPS,{
+  adder:{n:'Adder assault fighter',model:'adder',ex:'x10',fac:2,atk:3,agi:3,hull:4,sh:1,acts:['F','TL','BR','BO'],title:1,dial:dialFrom([[0,0,0,0,0,0],[1,2,2,2,1,0],[1,1,2,1,1,0],[0,1,2,1,0,0,3,3],[0,0,1,0,0,0]])},
+  gnat:{n:'Gnat interceptor',model:'gnat',ex:'x10',fac:2,atk:2,agi:3,hull:2,sh:1,acts:['F','TL','BR','E'],title:1,dial:dialFrom([[0,0,0,0,0,0],[1,2,0,2,1,0],[1,2,2,2,1,0],[0,1,2,1,0,3],[0,0,1,0,0,0],[0,0,0,0,0,3]])},
+  reaver:{n:'Reaver drone',model:'reaver',ex:'x10',fac:2,base:'L',atk:3,agi:3,hull:4,sh:4,acts:['F','TL','BO','E'],title:1,dial:dialFrom([[0,0,0,0,0,0],[1,2,2,2,1,0],[1,2,2,2,1,0],[0,2,2,2,0,0,3,3],[0,0,0,0,0,3]])}});
+titleSlot('anvil');
+{const F2=o=>{for(const k in o)o[k].fac=2;return o};addBox('x10',F2({
+  dorn:{n:'Dorn Falk',ship:'warden',ps:8,pts:39,u:['T','Ca','Bo','C','Ms','Il'],uniq:1,ab:'dorn',t:'When attacking or defending, you may reroll 1 of your dice for each enemy ship at range 1.'},
+  selka:{n:'Selka Rune',ship:'warden',ps:7,pts:38,u:['T','Ca','Bo','C','Ms','Il'],uniq:1,ab:'selka',t:'When attacking a ship in your rear arc, roll 1 more attack die.'},
+  tovik:{n:'Tovik Brant',ship:'warden',ps:6,pts:36,u:['Ca','Bo','C','Ms','Il'],uniq:1,ab:'tovik',t:'You may drop bombs along a turn 3 or a straight 3 instead of a straight 1.'},
+  gunhand:{n:'Rim Gunhand Pilot',ship:'warden',ps:5,pts:35,u:['T','Ca','Bo','C','Ms','Il']},
+  vesna:{n:'Vesna Kyl',ship:'adder',ps:7,pts:31,u:['T','Tp'],uniq:1,ab:'vesna',t:'When defending, a friendly ship at range 1 may suffer 1 uncancelled hit or crit instead of you.'},
+  ilsa:{n:'Ilsa Vane',ship:'adder',ps:5,pts:30,u:['T','Tp'],uniq:1,ab:'ilsa',t:'At the start of combat, with an enemy at range 1, you may take 1 focus token.'},
+  coilvet:{n:'Coil Squadron Guard',ship:'adder',ps:3,pts:27,u:['Tp']},
+  coil:{n:'Venom Squadron Pilot',ship:'adder',ps:1,pts:25,u:['Tp']},
+  ophel:{n:'Ophel Tarn',ship:'gnat',ps:8,pts:20,u:['T'],uniq:1,ab:'ophel',t:'When another friendly ship at range 1 defends, it may reroll 1 defense die.'},
+  pip:{n:'"Pip"',ship:'gnat',ps:6,pts:18,u:[],uniq:1,ab:'pip',t:'After an attack against you misses, you may take 1 evade token.'},
+  gnatvet:{n:'Hive Squadron Veteran',ship:'gnat',ps:5,pts:17,u:['T']},
+  gnatling:{n:'Swarmling Squadron Pilot',ship:'gnat',ps:2,pts:14,u:[]},
+  reava:{n:'Alpha Reaver',ship:'reaver',ps:6,pts:36,u:['T','Sy','Ca','Ca','Bo','Il'],uniq:1,ab:'reava',t:'After your attack destroys the defender, you may recover 1 shield.'},
+  reavb:{n:'Beta Reaver',ship:'reaver',ps:6,pts:36,u:['T','Sy','Ca','Ca','Bo','Il'],uniq:1,ab:'reavb',t:'Once per round, after your attack misses, you may attack with one of your cannons.'},
+  reavg:{n:'Gamma Reaver',ship:'reaver',ps:6,pts:36,u:['T','Sy','Ca','Ca','Bo','Il'],uniq:1,ab:'reavg',t:'After you take a boost action, you may take a free evade action.'},
+  reavd:{n:'Delta Reaver',ship:'reaver',ps:6,pts:36,u:['T','Sy','Ca','Ca','Bo','Il'],uniq:1,ab:'reavd',t:'When you reveal a loop 3, you may fly it along the turn 3 instead of the bank 3.'},
+  nils:{n:'Nils Harrak',ship:'midge',ps:7,pts:17,u:['T','Ms','Il'],uniq:1,ab:'nils',t:'When attacking with no other friendly ship at range 1-2, roll 1 more attack die.'},
+  maro:{n:'Maro Quell',ship:'midge',ps:5,pts:15,u:['T','Ms','Il'],uniq:1,ab:'maro',t:'At the start of combat, you may take 1 focus or evade token from another friendly ship at range 1-2.'},
+  marauder:{n:'Dusk Squadron Marauder',ship:'midge',ps:3,pts:13,u:['Ms','Il']},
+  bandit:{n:'Bandit Squadron Pilot',ship:'midge',ps:1,pts:12,u:['Ms','Il']},
+  kessa:{n:'Kessa Thorn',ship:'anvil',ps:7,pts:24,u:['T','Tu','Tp','Tp','SM'],uniq:1,ab:'kessa',t:'When attacking a ship outside your firing arc, roll 1 more attack die.'},
+  hesta:{n:'Hesta Drey',ship:'anvil',ps:5,pts:22,u:['Tu','Tp','Tp','SM'],uniq:1,ab:'hesta',t:'After you spend a target lock, you may take 1 stress token to acquire a target lock.'},
+  syndic:{n:'Syndicate Squadron Pilot',ship:'anvil',ps:4,pts:20,u:['Tu','Tp','Tp','SM']},
+  scrapper:{n:'Scrapper Squadron Pilot',ship:'anvil',ps:2,pts:18,u:['Tu','Tp','Tp','SM']},
+  orla:{n:'Orla Finch',ship:'kestrel',ps:7,pts:23,u:['T','Tu','C','Il'],uniq:1,ab:'orla',t:'When an enemy at range 1-3 gets an ion token, if you have no stress, you may take 1 stress token: that ship suffers 1 damage.'},
+  pella:{n:'Pella Wick',ship:'kestrel',ps:5,pts:20,u:['T','Tu','C','Il'],uniq:1,ab:'pella',t:'At the start of combat, you may move 1 focus or evade token from an enemy at range 1-2 to yourself.'},
+  morrow:{n:'Quint Morrow',ship:'kestrel',ps:3,pts:19,u:['Tu','C','Il'],uniq:1,ab:'morrow',t:'At the end of the Activation phase, choose an enemy at range 1-2: its pilot skill is 0 until the end of combat.'},
+  cutter:{n:'Moonless Runner',ship:'kestrel',ps:1,pts:16,u:['Tu','C','Il']}}),{
+  u_quickdraw:{n:'Quickdraw Partner',slot:'C',pts:1,uniq:1,fac:2,t:'The first time you attack and the first time you defend each round, the first damage card dealt is dealt faceup.'},
+  u_corr:{n:'Shot Corrector',slot:'Sy',pts:3,t:'When attacking, you may cancel all of your dice and add 2 hits. Your dice cannot be changed again in this attack.'},
+  u_brake:{n:'Dead Stop Drive',slot:'Il',pts:1,t:'When you reveal your maneuver, you may discard this card to stand still instead (white, speed 0). Then take 1 stress token.'},
+  u_cover:{n:'Covering Call',slot:'T',pts:2,uniq:1,fac:2,t:'At the start of combat, you may spend a focus token: a friendly ship at range 1 with higher pilot skill has +1 agility this round.'},
+  u_loose:{n:'Salvaged Mech "Loose Wire"',slot:'SM',pts:1,t:'All your speed 3 maneuvers count as green.'},
+  u_tumble:{n:'Salvaged Mech "Tumbler"',slot:'SM',pts:0,uniq:1,t:'You may drop a bomb after your maneuver instead of when you reveal it, unless you overlapped a ship.'},
+  u_load:{n:'Bomb Rack',slot:'Tp',pts:0,ship:'anvil',addSlot:'Bo',lim:1,t:'Your upgrade bar gains a bomb slot.'},
+  u_buffer:{n:'Salvaged Mech "Buffer"',slot:'SM',pts:2,t:'When you are dealt a faceup Ship damage card, you may discard it before it takes effect. Then discard this card.'},
+  u_deadman:{n:'Last Word Charge',slot:'Il',pts:2,t:'When you are destroyed, each ship at range 1 suffers 1 damage.'},
+  u_feed:{n:'Feedback Rig',slot:'Il',pts:2,t:'In combat, instead of attacking, you may take 1 ion token and suffer 1 damage: 1 enemy at range 1 suffers 1 damage.'},
+  u_hotshot:{n:'Hot Shot Pistol',slot:'Il',pts:3,t:'Attack: discard this card. Attack 3, range 1-2, any direction.',wpn:WPN(3,[1,2],{arc:'T',discard:1})},
+  u_autotur:{n:'Rapid Turret',slot:'Tu',pts:2,t:'Attack 2, range 1, any direction. Your hits cannot be cancelled by defense dice.',wpn:WPN(2,[1,1],{arc:'T',hard:1})},
+  u_agro:{n:'Salvaged Mech "Follow-Up"',slot:'SM',pts:2,t:'When attacking, after you spend a focus token, you may lock the defender.'},
+  u_rattle:{n:'Salvaged Mech "Rattler"',slot:'SM',pts:3,uniq:1,t:'When attacking, you may spend your lock on the defender and choose defense dice: the defender must reroll them.'},
+  u_cutcrew:{n:'Outlaw Mechanic',slot:'C',pts:2,fac:2,lim:1,t:'After you fly a red maneuver, take 1 focus token.'},
+  u_tally:{n:'Security Droid',slot:'C',pts:3,fac:2,t:'After you fly a green maneuver, you may acquire a target lock.'},
+  u_shard:{n:'Shard Cannon',slot:'Ca',pts:2,t:'Attack 3, range 1-3. On a hit: 1 damage, and 1 stress token if the defender has none. Then cancel all dice.',wpn:WPN(3,[1,3],{shard:1})},
+  u_mangle:{n:'Mangler Cannon',slot:'Ca',pts:4,t:'Attack 3, range 1-3. You may change 1 hit to a crit.',wpn:WPN(3,[1,3],{h2c:1})},
+  u_calc:{n:'Cold Calculation',slot:'T',pts:1,t:'When attacking, you may spend a focus token to change 1 focus result to a crit.'},
+  t_heavy:{n:'Heavy Gnat',slot:'Ti',pts:2,ship:'gnat',addSlot:'Wp',onAdd:s=>{s.hull++},t:'+1 hull value, and your upgrade bar gains a cannon, torpedo or missile slot.'},
+  t_link:{n:'Shared Mind',slot:'Ti',pts:0,ship:'reaver',fac:2,t:'You also have the pilot ability of every other friendly ship with Shared Mind.'},
+  t_errand:{n:'Night Errand',slot:'Ti',pts:1,ship:'adder',uniq:1,minPs:4,addSlots:['Sy','Il'],t:'Your upgrade bar gains a system slot and an illicit slot. Pilot skill 4 or higher only.'},
+  t_hold:{n:'Deep Hold',slot:'Ti',pts:0,ship:'warden',uniq:1,addSlots:['Bo','Bo'],t:'Your upgrade bar gains two more bomb slots.'},
+  t_trigger:{n:'Second Trigger',slot:'Ti',pts:0,ship:'anvil',t:'You cannot attack outside your firing arc. After a primary weapon attack you may attack once more with a turret card.'},
+  m_reflex:{n:'Reflex Thrusters',slot:'Mo',pts:2,needAct:'BO',t:'When defending beyond range 2 or outside the attacker\'s firing arc, you may change 1 blank to an evade. Only for ships with boost on their action bar.'}})}
+READY[2]=['dorn','pip','nils','gnatling','bandit'].map(p=>({p,u:[]}));// 100 points
