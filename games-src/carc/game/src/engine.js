@@ -61,7 +61,7 @@ const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
 const SETN={
   base:'Base game',
   river:'River',
-  r2:'Second river',
+  r2:'Second river',r3:'Third river',
   ic:'Taverns',
   tb:'Merchants',
   abb:'Abbots',
@@ -100,6 +100,8 @@ const SETN={
   pl:'Fever',
   cp:'Capital',
   wf:'Wheel of luck',
+  da:'City festival',
+  be:'Wagers',
   };
 // the wheel of luck (switch wf): the inner four board tiles the hog never enters; the base tiles that the wheel's tiles replace in the bag
 const WHEEL_INNER=['WB_11','WB_21','WB_12','WB_22'];
@@ -114,7 +116,7 @@ const GOODS=['wine','grain','cloth'];
 const GIFTK=['synod','sweep','lie','cash','two'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
-function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const ex=Object.assign({river:false,ic:false,tb:false,abb:false},o.ex||{});
+function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const ex=Object.assign({river:false,ic:false,tb:false,abb:false},o.ex||{});if(ex.r3)ex.river=true;   // the third river (switch r3) adds its tiles to the river; its spring takes the place of the other one
   let np=o.np||(o.seats?o.seats.length:2);if(np>5&&!ex.ic)np=5;
   G={v:1,rng:seed,seed,np,ex,rules:o.rules||{},turn:0,pl:[],log:[],logN:0,over:null,winner:null,winText:'',tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},figs:[],
     stack:[],rstack:[],lake:null,disc:[],rv:null,cur:null,step:null,total:0,halfway:false,stats:{placed:0,discards:0,bonus:0,scored:{}},story:[]};
@@ -146,6 +148,8 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.lb){G.bl={};const n=Math.floor(18/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
   // orchards (switch tr): G.fru maps a laid tree tile's key to its fruit tokens (see trInit); each seat's p.frt counts its harvested tokens per fruit
   if(ex.tr){G.fru={};G.frS=0;for(const p of G.pl)p.frt=[0,0,0,0,0,0]}
+  // wagers (switch be): six chips a seat, G.bets the piles on the tiles (see betInit)
+  if(ex.be)betInit();
   if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
    G.figTotal=G.pl.map(p=>Object.assign({},p.sup));
@@ -166,9 +170,9 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const wfOn=!!ex.wf&&!ex.river&&!r2&&!ex.sc&&!ex.wr&&!ex.cp;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
   // with an abbey set on, the base priories are not in the bag (the abbey tiles replace them)
-  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&d.set!=='wf'&&ex[d.set])){for(let c=0;c<d.c-(wfOn&&d.set==='base'?WHEEL_REP[d.id]||0:0);c++){if(cpOn&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&!wfOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&d.set!=='r3'&&d.set!=='wf'&&ex[d.set])){for(let c=0;c<d.c-(wfOn&&d.set==='base'?WHEEL_REP[d.id]||0:0);c++){if(cpOn&&d.start)break;if(d.start&&!ex.river&&!wrStart&&!r2&&!wfOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
     if(wfOn&&d.set==='wf')for(let c=0;c<d.c;c++)main.push(t);
-    if(d.set==='river'&&ex.river){if(d.spring){if(!r2)spring=t}else if(d.lake){if(!r2)lake=t}else for(let c=0;c<d.c;c++)river.push(t)}
+    if((d.set==='river'&&ex.river)||(d.set==='r3'&&ex.r3)){if(d.spring){if(!r2)spring=t}else if(d.lake){if(!r2)lake=t}else for(let c=0;c<d.c;c++)river.push(t)}
     if(d.set==='r2'&&r2){if(d.spring)r2s=t;else if(d.fork)r2f=t;else if(d.vol)r2v=t;else for(let c=0;c<d.c;c++)r2Mid.push(t)}});
   // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
   const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
@@ -428,6 +432,8 @@ function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;
   if(F.ty==='M'&&abbotAt(key(F.x,F.y)))return abbotPts(F.x,F.y);   // an abbot's abbey: never finished, it pays only at the end
   if(F.ty==='M'||F.ty==='G')return complete?9+(F.ty==='M'&&G.ex.hi?3*vinAround(F.x,F.y):0):nbrCount(F.x,F.y);return 0}
 function scoreAfter(){const c=G.cur;
+  // city festival (switch da): the lily priories pay their followers' seats before any monk goes home (see festLily)
+  if(G.ex.da){festHall(c);festLily(c)}
   if(G.ex.lo){c.lookS={};for(const k of G.order)if(TT[G.tiles[k].t].look)c.lookS[k]=lookPts(k)}
   for(const r of finRoots(c))if(!G.fd[r].done)complete(r);
   barnScore(c);
@@ -513,6 +519,8 @@ function abAdvance(){const q=G.abq.length?G.abq.shift():null;
 // the game ends, unless a seat with an abbey gets one more chance first (the seat that found no tile starts)
 function finish(p){if(G.over)return;if(G.baz)return;if((G.bazQ&&G.bazQ.length)||G.bazDue){turnsOver();return}   // the bazaar still has tiles: it goes first
   if(G.ex.ab&&G.abq==null&&!G.abDone&&p!=null){const seats=[];for(let i=0;i<G.np;i++){const q=(p+i)%G.np;if(P(q).abbey)seats.push(q)}if(seats.length&&holes().length){G.abq=seats;abAdvance();return}}
+  // wagers (switch be): the piles left settle before the final scoring (see betEnd)
+  if(G.bets)betEnd();
   if(G.cap&&capEndStart())return;
   endGame()}
 function endGame(){G.step=null;
@@ -557,7 +565,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&nbrCount(x+dx,y+dy)===8)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw')return G.fair.q[0];if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='bet')return G.cur.betQ[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -585,12 +593,17 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='gtwo')return G.cur.two.map((t,i)=>({act:'gtwo',i})).filter(m=>giftPlaceable(G.cur.two[m.i]));
   if(G.step==='gsyn')return synodCands(G.cur.p);if(G.step==='gswp')return sweepCands();if(G.step==='glie')return lieCands(G.cur.p);
   if(G.step==='wplag')return wplagMoves();
-  if(G.step==='fairk')return fairkMoves();if(G.step==='throw')return throwMoves(s);
+  if(G.step==='fairk')return fairkMoves();if(G.step==='throw')return throwMoves(s);if(G.step==='swapw')return swapwMoves();
+  if(G.step==='toss')return [20,60,90].map(d=>({act:'toss',d}));if(G.step==='grab')return [20,60,90].map(h=>({act:'grab',h}));
+  if(G.step==='bet')return betMoves(s);if(G.step==='betw')return betwMoves();
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
   // the fair: a throw may name any point inside the map's box plus 2 tiles on each side (see throwIn)
   if(G.fair&&G.step==='throw'&&m.act==='throw')return s===G.fair.q[0]&&throwIn(m);
+  // the catch: a toss or a grab may name any finite number 0 to 100
+  if(G.fair&&G.step==='toss'&&m.act==='toss')return s===G.fair.q[0]&&Number.isFinite(m.d)&&m.d>=0&&m.d<=100;
+  if(G.fair&&G.step==='grab'&&m.act==='grab')return s===(G.fair.q[0]+1)%G.pl.length&&Number.isFinite(m.h)&&m.h>=0&&m.h<=100;
   // the auction: a pick may name any whole price 0 to 99, a bid any whole price above the top bid up to 99
   if(G.step==='baz'&&m.act==='pick'&&G.baz.pick==null)return Number.isInteger(m.i)&&m.i>=0&&m.i<G.baz.tiles.length&&Number.isInteger(m.b)&&m.b>=0&&m.b<=99&&(!(G.rules&&G.rules.nobid)||m.b===0);
   if(G.step==='baz'&&m.act==='bid'&&G.baz.ask.length)return Number.isInteger(m.b)&&m.b>G.baz.bid&&m.b<=99;
@@ -644,8 +657,13 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'msg':doMsg(m);break;
     case 'msg1':doMsg1(m);break;
     case 'wplag':doWplag(m);break;
+    case 'bet':doBet(m);break;
+    case 'betw':doBetw(m);break;
     case 'fairk':doFairk(m);break;
     case 'throw':doThrow(m);break;
+    case 'swapw':doSwapw(m);break;
+    case 'toss':doToss(m);break;
+    case 'grab':doGrab(m);break;
     case 'crown':doCrown(m);break;
     case 'fly':doFly(m);break;
     case 'ferry':doFerry(m);break;
@@ -686,6 +704,8 @@ function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   if(G.cir){const n=G.cir.bag.length+G.cir.out.length+(G.cir.at!=null?1:0);if(n!==16)v.push(`circus ${n} != 16`);if(G.cir.at!=null&&!TT[G.tiles[G.cir.at].t].cir)v.push('tent off the circus tile')}
   // the hills box: the sheep bag and the tokens of all shepherds make up the 18 sheep; at most one shepherd per seat
   if(G.bag){let n=G.bag.length;for(const f of G.figs)if(f.k==='shp'){n+=(f.sh||[]).length}if(n!==18)v.push(`sheep ${n} != 18`);for(const p of G.pl)if(G.figs.filter(f=>f.p===p.i&&f.k==='shp').length>1)v.push('two shepherds of one seat')}
+  // wagers (switch be): every seat keeps its six chips, in hand or in a pile (see betInv)
+  if(G.bets)betInv(v);
   // tunnels (switch tu): the tokens in hand and claimed make up the whole supply
   if(G.ex.tu){const held=G.pl.reduce((a,p)=>a+p.tun,0),on=Object.keys(G.tun).length;if(held+on!==G.tunTotal)v.push(`tunnel tokens ${held}+${on} != ${G.tunTotal}`)}
   for(const f of G.figs){const r=find(f.s),F=G.fd[r];if(!F)v.push('figure on a dead root');else{if(F.done&&F.ty!=='F'&&!(G.step==='keep'&&(G.cur.keepQ||[]).some(e=>e.r===r)))v.push(`figure left in a finished ${F.ty}`);

@@ -246,11 +246,25 @@ const PAGES=[
                ['line','Figures on that tile go home without points.'],
                ['line','Before you lay a tile, one follower beside the fever may flee along its road, town or field.'],
                 ['line','When regions meet, only the newest outbreak stays alive. When the 18 fleas are used up, the oldest outbreak ends.']]},
-               {id:'wheel',title:'Wheel of luck',blocks:[
+                {id:'wheel',title:'Wheel of luck',blocks:[
                 ['line','A tile with a wheel mark moves the hog 1, 2 or 3 sectors. The sector where it stops counts at once.'],
                 ['line','Luck: 3 points for you. Tax: each follower in a town brings 1 for each of your followers and each banner there. Famine: each farmer brings 1 for each finished town of its field.'],
                 ['line','Storm: 1 for each follower at home. Inquisition: 2 for each monk. Plague: everybody takes one follower home.'],
                 ['line','Instead of a follower on the tile you may put one on a crown space. When the hog stops there it brings 3, or 6 when it is alone in a sector with two spaces.']]},
+ {id:'fair',title:'The fair and the sling',blocks:[
+                 ['line','After a turn with a fair tile the player picks a game. Everybody throws once.'],
+                 ['line','Aim: the stone nearest to the tent brings 5.'],
+                 ['line','Knock down: every figure hit goes home, your own too.'],
+                 ['line','Swap: your follower may take the place of the nearest rival.'],
+                 ['line','Catch: throw to the next player. A catch brings them 5, a miss brings you 5. Too short brings them 5.']]},
+ {id:'festival',title:'City festival',blocks:[
+  ['line','A finished town with the hall gives 3 more.'],
+  ['line','A finished church with the lily gives 3 more to the player with most followers on its nine tiles. Ties all get them.']]},
+ {id:'wagers',title:'Wagers',blocks:[
+  ['line','After a tile with a betting table everybody may lay one chip face down.'],
+  ['line','When its road or town is finished, count the tiles. A chip with that number brings that many points. The single 4 brings 8.'],
+  ['line','A plus means that number or more.'],
+  ['line','All chips go back to their owners.']]},
  {id:'capital',title:'The walled capital',blocks:[
   ['line','When your tile gives points to others and none to you, put a follower in one of four quarters and move the overseer.'],
   ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],

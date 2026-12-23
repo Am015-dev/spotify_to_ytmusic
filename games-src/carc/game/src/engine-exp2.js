@@ -335,15 +335,20 @@ function doWplag(m){const s=G.wq[0],f=G.figs.find(q=>q.p===s&&q.s===m.s&&q.k===m
 function figXY(f){const k=G.sk[f.s],l=G.sl[f.s],T=G.tiles[k],[x,y]=unkey(k);const sp=rotP(buildGeo(T.t).spots[l],T.r);return [x+sp[0]/100,y+sp[1]/100]}
 function fairMid(){const [x,y]=unkey(G.fair.k);return [x+.5,y+.5]}
 function fairStart(k,p){G.fair={k,by:p,kind:null,q:G.pl.map((_,i)=>(p+i)%G.pl.length),res:[]};G.step='fairk';lg(`${P(p).nm} lays the fair. Each seat throws once.`,'big');fx('fair',{k})}
-function fairkMoves(){const o=[{act:'fairk',kind:'aim'}];if(G.figs.some(f=>f.k!=='brn'))o.push({act:'fairk',kind:'knock'});return o}
-function doFairk(m){G.fair.kind=m.kind;G.step='throw';lg(m.kind==='aim'?'The fair: each seat aims at its middle.':'The fair: each seat throws at a place; the figures there go home.','big')}
+function fairkMoves(){const o=[{act:'fairk',kind:'aim'}];if(G.figs.some(f=>f.k!=='brn'))o.push({act:'fairk',kind:'knock'});if(G.figs.some(f=>isFol(f.k)))o.push({act:'fairk',kind:'swap'});if(G.pl.length>=2)o.push({act:'fairk',kind:'catch'});return o}
+function doFairk(m){G.fair.kind=m.kind;G.step=m.kind==='catch'?'toss':'throw';
+  lg({aim:'The fair: each seat aims at its middle.',knock:'The fair: each seat throws at a place; the figures there go home.',swap:'The fair: each seat throws at a place; the nearest rival follower there may be swapped for one of its own.',catch:'The fair: each seat tosses the fair to the next seat, who must catch it.'}[m.kind],'big')}
 function throwMoves(s){const F=G.fair,M=fairMid();if(F.kind==='aim')return [{act:'throw',x:M[0],y:M[1]}];
-  const o=G.figs.filter(f=>f.p!==s&&f.k!=='brn').map(f=>({xy:figXY(f),d:Math.hypot(figXY(f)[0]-M[0],figXY(f)[1]-M[1])})).sort((a,b)=>a.d-b.d).slice(0,12).map(q=>({act:'throw',x:q.xy[0],y:q.xy[1]}));
+  const rivalOK=F.kind==='swap'?(f=>f.p!==s&&isFol(f.k)):(f=>f.p!==s&&f.k!=='brn');
+  const o=G.figs.filter(rivalOK).map(f=>({xy:figXY(f),d:Math.hypot(figXY(f)[0]-M[0],figXY(f)[1]-M[1])})).sort((a,b)=>a.d-b.d).slice(0,12).map(q=>({act:'throw',x:q.xy[0],y:q.xy[1]}));
   return o.length?o:[{act:'throw',x:M[0],y:M[1]}]}
 // a throw may name any finite point inside the map's box plus 2 tiles on each side
 function throwIn(m){if(!Number.isFinite(m.x)||!Number.isFinite(m.y))return false;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const k of Object.keys(G.tiles)){const [x,y]=unkey(k);a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}return m.x>=a-2&&m.x<=c+3&&m.y>=b-2&&m.y<=d+3}
 function doThrow(m){const F=G.fair,s=F.q[0];
   if(F.kind==='aim'){const M=fairMid(),d=Math.hypot(m.x-M[0],m.y-M[1]);F.res.push({p:s,x:m.x,y:m.y,d});lg(`${P(s).nm} throws at the fair.`);fx('throw',{p:s,x:m.x,y:m.y,kind:'aim',home:[]})}
+  else if(F.kind==='swap'){const hit=swapTarget(s,m);
+    if(hit){F.tgt=hit;G.step='swapw';lg(`${P(s).nm} throws at the fair: ${P(hit.p).nm}’s ${FIGN[hit.k]} is in reach.`,'big');fx('throw',{p:s,x:m.x,y:m.y,kind:'swap',home:[]});return}
+    lg(`${P(s).nm} throws at the fair and misses.`);fx('throw',{p:s,x:m.x,y:m.y,kind:'swap',home:[]})}
   else{const all=G.figs.filter(f=>f.k!=='brn').map(f=>({f,xy:figXY(f)})),hit=new Set();
     let front=all.filter(q=>Math.hypot(q.xy[0]-m.x,q.xy[1]-m.y)<=0.35);front.forEach(q=>hit.add(q));
     while(front.length){const nf=all.filter(q=>!hit.has(q)&&front.some(h=>Math.hypot(q.xy[0]-h.xy[0],q.xy[1]-h.xy[1])<=0.28));nf.forEach(q=>hit.add(q));front=nf}
@@ -351,6 +356,37 @@ function doThrow(m){const F=G.fair,s=F.q[0];
     if(list.length){list.forEach(q=>sprGone(q.f));sendHome(list.map(q=>q.f))}
     lg(`${P(s).nm} throws at the fair: ${list.length} figure${list.length===1?'':'s'} go home.`,'bad');fx('throw',{p:s,x:m.x,y:m.y,kind:'knock',home})}
   F.q.shift();if(!F.q.length)fairEnd()}
+// swap: the kinds that may stand on the feature r (as figMoves); never a shadow helper, never on a field with a granary
+function swapKindOK(k,r){const F=G.fd[r];if(!F||k==='ph'||figsIn(r).some(q=>q.k==='brn'))return false;const ty=F.ty;
+  if(k==='abb')return ty==='G'||ty==='M';if(k==='may')return ty==='C';if(k==='car')return ty==='R'||ty==='C'||ty==='M';
+  return (k==='f'||k==='big'||k==='shw')&&ty!=='G'}
+// the rival follower nearest the point, if the point lies on a laid tile
+function swapTarget(s,m){if(!G.tiles[key(Math.floor(m.x),Math.floor(m.y))])return null;let best=null,bd=1e9;
+  for(const f of G.figs){if(f.p===s||!isFol(f.k))continue;const xy=figXY(f),d=Math.hypot(xy[0]-m.x,xy[1]-m.y);if(d<bd){bd=d;best=f}}
+  return best?{s:best.s,p:best.p,k:best.k}:null}
+function swapwMoves(){const s=G.fair.q[0],r=find(G.fair.tgt.s),o=[];
+  for(const k of Object.keys(P(s).sup))if(isFol(k)&&P(s).sup[k]>0&&swapKindOK(k,r))o.push({act:'swapw',from:'sup',k});
+  const seen=new Set();for(const f of G.figs){if(f.p!==s||!isFol(f.k)||!swapKindOK(f.k,r))continue;const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'swapw',from:'map',s:f.s,k:f.k})}}
+  o.push({act:'swapw',no:1});return o}
+// masons and hogs left on these roots without a follower of their owner go home
+function dropMasons(roots){for(const r of roots)for(const g of figsIn(r).slice()){if(g.k!=='bld'&&g.k!=='pig')continue;if(figsIn(r).some(q=>q.p===g.p&&isFol(q.k)))continue;P(g.p).sup[g.k]++;G.figs.splice(G.figs.indexOf(g),1)}}
+function doSwapw(m){const F=G.fair,s=F.q[0],T=F.tgt,rv=G.figs.find(q=>q.p===T.p&&q.s===T.s&&q.k===T.k&&isFol(q.k));
+  if(m.no||!rv){lg(`${P(s).nm} does not swap.`);fx('swapw',{p:s,s:T.s,k:null,q:T.p})}
+  else{let old=null;if(m.from==='map'){old=G.figs.find(q=>q.p===s&&q.s===m.s&&q.k===m.k&&isFol(q.k));sprGone(old);G.figs.splice(G.figs.indexOf(old),1)}else P(s).sup[m.k]--;
+    sendHome([rv]);G.figs.push({p:s,k:m.k,s:T.s});
+    lg(`${P(T.p).nm}’s ${FIGN[rv.k]} goes home; ${P(s).nm}’s ${FIGN[m.k]} stands in its place.`,'bad');fx('swapw',{p:s,s:T.s,k:m.k,q:T.p});
+    dropMasons(old?[find(old.s),find(T.s)]:[find(T.s)])}
+  F.tgt=null;G.step='throw';F.q.shift();if(!F.q.length)fairEnd()}
+// catch: the thrower's next seat in turn order catches
+function catcherOf(){return (G.fair.q[0]+1)%G.pl.length}
+function tossNext(){const F=G.fair;F.q.shift();if(!F.q.length)fairEnd()}
+function doToss(m){const F=G.fair,s=F.q[0],to=catcherOf();
+  if(m.d<50){pay(to,5,'extra','fair');lg(`${P(s).nm}’s toss falls short; ${P(to).nm} takes 5 points.`,'good');fx('toss',{p:s,to,d:m.d,h:null,win:to});tossNext();return}
+  F.toss=m.d;G.step='grab';lg(`${P(s).nm} tosses the fair to ${P(to).nm}.`)}
+function doGrab(m){const F=G.fair,s=F.q[0],to=catcherOf(),caught=m.h>=70,win=caught?to:s;
+  pay(win,5,'extra','fair');
+  lg(caught?`${P(to).nm} catches the fair: 5 points.`:`${P(to).nm} drops the fair: ${P(s).nm} gets 5 points.`,'good');
+  fx('toss',{p:s,to,d:F.toss,h:m.h,win});F.toss=null;G.step='toss';tossNext()}
 function fairEnd(){const F=G.fair,R=F.res;let win=[];
   if(R.length){const mn=Math.min(...R.map(r=>r.d));win=R.filter(r=>r.d-mn<0.001).map(r=>r.p);for(const p of win)pay(p,5,'extra','fair');lg(`The fair: nearest the middle ${win.map(p=>P(p).nm).join(', ')}, 5 points each.`,'good')}
   fx('fairend',{k:F.k,win});G.fair=null;G.step=null;endTurn()}

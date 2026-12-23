@@ -287,6 +287,23 @@ function extraFig(s,lv){const cache={};let best=null;
     else continue;
     if(!best||v>best.v)best={m,v}}
   return best}
+// the fair (switch sl): the computer's kind, throw, swap, toss and grab; all draws come from the game's rnd, so a seed repeats
+// two uniform numbers from rnd, Box-Muller: two normal numbers
+function fairGauss(){const u1=(rnd(1e9)+1)/(1e9+1),u2=rnd(1e9)/1e9,r=Math.sqrt(-2*Math.log(u1));return [r*Math.cos(2*Math.PI*u2),r*Math.sin(2*Math.PI*u2)]}
+function aiFairMove(s){const lv=lvOf(s);
+  if(G.step==='fairk'){const mine=G.figs.filter(f=>f.p===s&&f.k!=='brn').length,rival=G.figs.filter(f=>f.p!==s&&f.k!=='brn').length;
+    return {act:'fairk',kind:rival-mine>=2?'knock':'aim'}}
+  if(G.step==='throw'){const kind=G.fair.kind,ms=validMoves(s);if(!ms.length)return null;
+    let base=ms[0];
+    if(kind==='knock'){let bv=-1e9;for(const m of ms){let v=0;for(const f of G.figs){if(f.k==='brn')continue;const xy=figXY(f);if(Math.hypot(xy[0]-m.x,xy[1]-m.y)<=.35)v+=f.p===s?-1:1}if(v>bv){bv=v;base=m}}}
+    const sg=lv==='easy'?.55:lv==='hard'?.22:.35,[z1,z2]=fairGauss(),c={act:'throw',x:base.x+sg*z1,y:base.y+sg*z2};
+    return throwIn(c)?c:base}
+  if(G.step==='swapw'){const T=G.fair.tgt,r=find(T.s);
+    if(G.fd[r].tiles.length>1){const sup=validMoves(s).find(m=>m.from==='sup');if(sup)return sup}
+    return {act:'swapw',no:1}}
+  if(G.step==='toss')return {act:'toss',d:50+2*rnd(23)};
+  if(G.step==='grab'){const mean=lv==='easy'?55:lv==='hard'?78:68,[z]=fairGauss();return {act:'grab',h:Math.min(100,Math.max(0,Math.round(mean+15*z)))}}
+  return null}
 function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='place'){if(G.tow&&lvOf(s)!=='easy'&&P(s).score>=6&&tilesLeft()>G.np*4){const b=buyMoves().find(m=>P(s).sup.f<=1||m.k==='big');if(b)return b}
     const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
@@ -301,10 +318,20 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
       const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
       if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
     if(ok&&AIPLAN.plan.pr)return AIPLAN.plan.fig.act==='skip'?abbotHome(s)||AIPLAN.plan.fig:AIPLAN.plan.fig;return bestFigNow(s)}   // no pr: the bridge-only placement, its figure is chosen now
+  if(G.step==='bet'){const ch=P(s).chips,B=G.bets[G.cur.k];if(!ch.length||tilesLeft()<6||!B)return {act:'bet',no:1};
+    const N=G.tiles[G.cur.k],open=B.open.map(g=>G.fd[find(g)]).filter(F=>!F.done);if(!open.length)return {act:'bet',no:1};
+    const guess=Math.max(...open.map(F=>F.tiles.length))+2;let best=ch[0],bd=Infinity;
+    for(const c of ch){const d=Math.min(...CHIPS[c].n.map(v=>Math.abs(v-guess)));if(d<bd){bd=d;best=c}}
+    return {act:'bet',c:best}}
+  if(G.step==='betw'){const segs=G.cur.betW.segs,ch=P(s).chips.map(c=>CHIPS[c]);
+    const fit=segs.find(g=>{const n=G.fd[find(g)].tiles.length;return ch.some(x=>x.n.includes(n)||(x.plus&&n>x.n[x.n.length-1]))});
+    return {act:'betw',s:fit!=null?fit:segs[0]}}
   if(G.step==='keep')return aiKeep(s,lvOf(s));
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);
   if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return {act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
+  if(G.step==='fairk'||G.step==='throw'||G.step==='swapw'||G.step==='toss'||G.step==='grab'){const fm=aiFairMove(s);if(fm)return fm}
+  if(['capin','capov','capout','capend'].includes(G.step)){const cm=capMove(s,lvOf(s));if(cm)return cm}
   // a step with no rule of its own: one legal move is that one; easy picks by rnd; otherwise the best one-ply value
   const moves=validMoves(s);if(!moves.length)return null;if(moves.length===1)return moves[0];
   if(lvOf(s)==='easy')return moves[rnd(moves.length)];
@@ -346,6 +373,38 @@ function aiCart(s){const lv=lvOf(s);let best=null,bv=-Infinity;
   for(const m of validMoves(s)){if(m.act!=='cart'||m.s<0)continue;const d=descRoot(find(m.s),lv);const v=worth(d,lv)*(d.p!=null?d.p:1);if(v>bv){bv=v;best=m}}
   return best&&bv>2.5?{act:'cart',s:best.s}:{act:'cart',s:-1}}
 // the keep question (switch ex.sp): build a keep over the finished two-tile town when an open feature touching its six squares promises more than the town pays now
+// the walled capital (switch cp): the four steps capin, capov, capout, capend. Null: no rule here (the default runs).
+// Values: capin puts a follower in the quarter worth most (castle: largest open town a rival holds; smithy: longest open road a rival holds; minster: 3 per open priory of a rival with 6+ tiles; market, late only: 3 per finished town beside the best field).
+const figsOn=r=>G.figs.filter(f=>f.s!=null&&find(f.s)===r);
+const capRoots=()=>{const o=[];for(let r=0;r<G.par.length;r++)if(find(r)===r&&G.fd[r])o.push(r);return o};
+const capWins=(fs,s)=>majority(fs).includes(s);
+function capPts(r){const F=G.fd[r];if(!F)return 0;if(F.ty==='C')return (F.tiles.length+(F.pen||0))*(F.cat?2:1);if(F.ty==='R')return F.tiles.length*(F.inn?2:1);if(F.ty==='M')return 9;if(F.ty==='F')return 3*fieldCities(F).size;return 0}
+function capQVal(q,s){const left=tilesLeft(),R=capRoots();let v=0;
+  if(q==='castle'){for(const r of R){const F=G.fd[r];if(F.ty!=='C'||F.done)continue;const fs=figsOn(r),w=majority(fs);if(w.some(p=>p!==s)&&!w.includes(s))v=Math.max(v,F.tiles.length+(F.pen||0))}}
+  else if(q==='smithy'){for(const r of R){const F=G.fd[r];if(F.ty!=='R'||F.done)continue;const w=majority(figsOn(r));if(w.some(p=>p!==s)&&!w.includes(s))v=Math.max(v,F.tiles.length)}}
+  else if(q==='minster'){for(const r of R){const F=G.fd[r];if(F.ty!=='M'||F.done)continue;const w=majority(figsOn(r));if(w.some(p=>p!==s)&&!w.includes(s)&&nbrCount(F.x,F.y)>=6)v+=3}}
+  else if(q==='market'){if(left>=30)return 0;for(const r of R){const F=G.fd[r];if(F.ty==='F')v=Math.max(v,3*fieldCities(F).size)}}
+  if(G.cap.q[q].filter(f=>f.p===s).length>=2)v/=2;return v}
+function capMove(s,lv){if(!G.cap)return null;if(lv==='easy'&&rnd(2)===0)return null;
+  const ms=validMoves(s);if(!ms.length)return null;const find1=pred=>ms.find(pred)||null;
+  if(G.step==='capin'){const left=tilesLeft(),need=left<=G.total/4?1:2;if(P(s).sup.f<need)return find1(m=>m.act==='capno');
+    let best=null,bv=-Infinity;for(const q of CPQ){const v=capQVal(q,s);if(v>bv){bv=v;best=q}}
+    if(bv<3)return find1(m=>m.act==='capno');return find1(m=>m.act==='capin'&&m.q===best&&m.k==='f')||find1(m=>m.act==='capno')}
+  if(G.step==='capov'){const own=q=>G.cap.q[q].some(f=>f.p===s);let best=null,bv=-Infinity;
+    for(const q of CPQ){if(own(q))continue;const rivals=G.cap.q[q].filter(f=>f.p!==s).length;const v=rivals>0?100+rivals:capQVal(q,s);if(v>bv){bv=v;best=q}}
+    return find1(m=>m.act==='capov'&&m.q===best)||ms[0]}
+  if(G.step==='capout'){const e=G.cur.coq[0],r=e.r,pts=capPts(r),own=G.cap.q[e.q].filter(f=>f.p===s);
+    if(!own.length)return find1(m=>m.act==='capstay');
+    if(capWins(figsOn(r),s))return find1(m=>m.act==='capstay');
+    const kinds=[...new Set(own.map(f=>f.k))].sort((a,b)=>(a==='f'?0:1)-(b==='f'?0:1));
+    for(const k of kinds){if(capWins(figsOn(r).concat([{p:s,k,s:r}]),s)&&pts>=3)return find1(m=>m.act==='capout'&&m.k===k);
+      if(own.length>=2&&capWins(figsOn(r).concat([{p:s,k,s:r},{p:s,k,s:r}]),s)&&pts>=8)return find1(m=>m.act==='capout'&&m.k===k)}
+    return find1(m=>m.act==='capstay')}
+  if(G.step==='capend'){let best=null,bv=-1;
+    for(const m of ms){if(m.act!=='capend')continue;const r=find(m.s);if(!G.fd[r])continue;
+      if(!capWins(figsOn(r).concat([{p:s,k:m.k,s:m.s}]),s))continue;const v=3*fieldCities(G.fd[r]).size;if(v>bv){bv=v;best=m}}
+    return best||find1(m=>m.act==='capstay')}
+  return null}
 function aiKeep(s,lv){const r=G.cur.keepQ[0].r;if(lv==='easy'||tilesLeft()<=4*G.np)return {act:'keep',yes:0};
   const ks=G.fd[r].tiles.slice();const ay=unkey(ks[0])[1],by=unkey(ks[1])[1];
   const perp=ay===by?[[0,-1],[0,1]]:[[-1,0],[1,0]];const area=ks.slice();

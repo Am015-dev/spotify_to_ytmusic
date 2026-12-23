@@ -115,5 +115,26 @@ for(const flag of ['tree','rise','way','look']){
   check(n===12,`set sl has ${n} tiles, want 12`);
 }
 function cell(x,y){return Math.min(49,Math.max(0,Math.floor(y*50/100)))*50+Math.min(49,Math.max(0,Math.floor(x*50/100)))}
+// the flag pictures (set da, be): the betting table lies on field with its disc clear of roads and towns; follower spots, trees and
+// houses keep 15 from it; the hall tile has its hall, a town all round and the follower spot at [22,78]; the lily is on the flag tiles
+{const old=[];X.TT.forEach((d,t)=>{if(d.set==='da'||d.set==='be')return;old.push(JSON.stringify(X.buildGeo(t).spots)+X.tileSVG(t))});
+  const h=crypto.createHash('md5').update(old.join('\n')).digest('hex');check(h==='9d009134297a74f4cdb7eb73bedf7795',`non-flag tiles changed: md5 ${h}`);}
+X.TT.forEach((d,t)=>{if(d.set!=='be')return;
+  const g=X.buildGeo(t),svg=X.tileSVG(t);const b=g.bet;
+  check(!!b&&svg.includes('class="bet"'),`${d.id} has no betting table`);if(!b)return;
+  for(let a=0;a<360;a+=10)for(const r of [0,4,7,9.5]){const x=b.x+Math.cos(a*Math.PI/180)*r,y=b.y+Math.sin(a*Math.PI/180)*r;
+    if(x<0||y<0||x>=100||y>=100)continue;check(g.lab[cell(x,y)]===-1,`${d.id} betting table point ${x.toFixed(1)},${y.toFixed(1)} is not on field`)}
+  g.spots.forEach((p,i)=>check(dist(p,[b.x,b.y])>=15,`${d.id} follower spot ${i} only ${dist(p,[b.x,b.y]).toFixed(1)} from the betting table`));
+  if(d.bet&&!BET_OK(d.id))check(false,`${d.id} betting table not set`);
+});
+function BET_OK(id){return ['BE_CcR','BE_CcRp','BE_CR','BE_RFR','BE_RR','BE_C','BE_CC','BE_RRR','BE_CCC','BE_CRF'].includes(id)}
+{const h=X.TT.findIndex(d=>d.hall);check(h>=0,'no hall tile');if(h>=0){const g=X.buildGeo(h),svg=X.tileSVG(h);
+  check(svg.includes('class="hall"'),'hall drawing missing');check(svg.includes('class="lily"'),'hall tile lily missing');
+  check(g.spots[0][0]===22&&g.spots[0][1]===78,`hall follower spot at ${g.spots[0]}, want 22,78`);
+  check(g.hall&&g.hall.x===50,'hall geometry missing');}}
+for(const id of ['DA_RRRR','DA_RR']){const t=X.TT.findIndex(d=>d.id===id);const g=X.buildGeo(t),svg=X.tileSVG(t);
+  check(svg.includes('class="church"'),`${id} church drawing missing`);check(svg.includes('class="lily"'),`${id} lily missing`);
+  check(!svg.includes('class="abbey"'),`${id} shows the priory/abbey picture`);
+  check(g.mon&&g.mon.r===13,`${id} priory radius changed`);}
 console.log(fail?`geo-exp-test: ${fail} failure(s)`:'geo-exp-test: ok');
 process.exitCode=fail?1:0;
