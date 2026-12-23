@@ -308,7 +308,7 @@ SL_C4|sl|Town all round, a fair inside|1|CCCC|0123|||fair=1
 SL_Ccp|sl|Corner town, a fair at its wall (banner)|1|CFFC|03p||2345|fair=1
 SL_CC|sl|A fair between two towns|1|CFCF|0 2||23 67|fair=1
 SL_C|sl|Town edge, a fair before the gate|1|CFFF|0||234567|fair=1
-SL_Ce|sl|Town in the east, a fair below its wall|1|FCFF|1||01 4567|fair=1
+SL_Ce|sl|Town from the east to a corner, a fair inside|1|FCFF|1||01 4567|fair=1
 SL_F|sl|A fair in the fields|1|FFFF|||01234567|fair=1
 SL_L|sl|Priory, a fair beside it|1|FFFF|||7012 3456|mon=1 fair=1
 SL_RR|sl|Two roads to the fair, west and south|1|FFRR||2 3|012347 56|fair=1
@@ -316,6 +316,19 @@ SL_RFR|sl|Two roads to the fair, north and south|1|RFRF||0 2|1234 0567|fair=1
 SL_RRr|sl|A road to the fair, a bend beside it|1|FRRR||3 12|701256 34|fair=1
 SL_RRRR|sl|Four roads meet round the fair|1|RRRR||0 1 2 3|07 12 34 56|fair=1
 SL_RrR|sl|A bend in the northeast, a road to the fair|1|RRFR||01 3|034567 12|fair=1
+DA_C4|da|Town all round, a festival hall|1|CCCC|0123|||hall=1
+DA_RRRR|da|Round church, four roads end at it|1|RRRR||0 1 2 3|07 12 34 56|mon=1 lily=1
+DA_RR|da|Church with golden domes, two roads end at it|1|FRRF||1 2|34 567012|mon=1 lily=1
+BE_CcR|be|Corner town, a bend round a betting tent|1|CRRC|03|12|25 34|bet=1
+BE_CcRp|be|Corner town with a banner, a bend round a betting tent|1|CRRC|03p|12|25 34|bet=1
+BE_CR|be|Town edge, a bend round a betting tent|1|RRCF|2|01|12 0367|bet=1
+BE_RFR|be|Straight road past a betting tent|1|FRFR||13|7012 3456|bet=1
+BE_RR|be|Bend round a betting tent|1|FFRR||23|56 701234|bet=1
+BE_C|be|Town edge, a betting tent before it|1|CFFF|0||234567|bet=1
+BE_CC|be|Two towns, a betting tent between them|1|CFCF|0 2||2367|bet=1
+BE_RRR|be|Three roads, a betting tent at the fork|1|FRRR||1 2 3|7012 34 56|bet=1
+BE_CCC|be|Town on three sides, a betting tent before it|1|CCFC|013||45|bet=1
+BE_CRF|be|Town edge, a straight road past a betting tent|1|CRFR|0|13|27 3456|bet=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -351,7 +364,7 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0, 'wb': 0, 'wf': 19, 'sl': 12}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0, 'wb': 0, 'wf': 19, 'sl': 12, 'da': 3, 'be': 10}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)

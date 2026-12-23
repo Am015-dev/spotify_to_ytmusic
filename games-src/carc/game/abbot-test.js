@@ -1,6 +1,6 @@
 // abbot-test.js: gardens, the abbot and the drawn start player, against the published supplement sheet. node abbot-test.js [games]
 const fs=require('fs'),vm=require('vm'),D=__dirname+'/src/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,legalPlacements,figMoves,aiMove,sideToAct,checkInvariants,rebuildCheck,find,key,TT,TSEG,UI,buildGeo,abbotOut,finalScores,nbrCount,place}';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,legalPlacements,figMoves,aiMove,sideToAct,checkInvariants,rebuildCheck,find,key,TT,TSEG,UI,buildGeo,abbotOut,finalScores,nbrCount,place}';
 const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.UI.sim=1;
 let bad=0,n=0;const ok=(c,t)=>{n++;if(!c){bad++;console.log('FAIL',t)}};
 const id=s=>X.TT.findIndex(t=>t.id===s);

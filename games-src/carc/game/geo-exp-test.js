@@ -88,6 +88,32 @@ for(const flag of ['tree','rise','way','look']){
   });
   check(n>0,'no r2 tiles found');
 }
+// the fair tiles (set sl): each builds with no drawing errors, its svg holds the tent and the yellow ground; each follower spot of a field,
+// a road and a town lies in its piece, and no spot lies on the yellow ground (a disc, or a band across the field)
+{let n=0;
+  X.TT.forEach((d,t)=>{if(d.set!=='sl')return;n++;
+    let g,svg;
+    try{g=X.buildGeo(t);svg=X.tileSVG(t)}catch(e){check(false,`${d.id} threw ${e.message}`);return}
+    check(g.err.length===0,`${d.id} drawing errors: ${g.err.join('; ')}`);
+    check(svg.includes('#c8372d')&&svg.includes('#f0c23c')&&svg.includes('#d9b64a'),`${d.id} svg has no tent or yellow ground`);
+    check(!!g.fair,`${d.id} has no fair geometry`);
+    if(!g.fair)return;
+    const f=g.fair,onGround=p=>f.kind==='disc'?dist(p,[f.x,f.y])<=f.r:(p[0]>=f.band[0]&&p[0]<=f.band[2]&&p[1]>=f.band[1]&&p[1]<=f.band[3]);
+    const nC=d.C.length,nR=d.R.length;
+    d.F.forEach((_,k)=>{const p=g.spots[nC+nR+k];const c=g.comp[cell(p[0],p[1])];
+      check(c===g.fieldComp[k]&&c>=0,`${d.id} follower spot of field ${k} at ${p} is not in that field`);
+      check(!onGround(p),`${d.id} follower spot of field ${k} at ${p} is on the yellow ground`)});
+    d.R.forEach((_,j)=>{const p=g.spots[nC+j];
+      check(ctx.dLine(p[0],p[1],g.roads.find(R=>R.seg===nC+j).pts)<=6,`${d.id} road spot ${j} at ${p} is not on its road`);
+      check(!onGround(p),`${d.id} road spot ${j} at ${p} is on the yellow ground`)});
+    d.C.forEach((_,i)=>{const p=g.spots[i];
+      check(g.towns.some(T=>T.seg===i&&ctx.inPoly(p[0],p[1],T.poly)),`${d.id} town spot ${i} at ${p} is not in its town`);
+      check(!onGround(p),`${d.id} town spot ${i} at ${p} is on the yellow ground`)});
+    // the roads that end in the middle end at the rim of the ground (no village dot there)
+    if(f.kind==='disc')g.roads.forEach(R=>{const e=R.pts[R.pts.length-1];if(R.pts.length===2&&Math.abs(dist(R.pts[1],[f.x,f.y])-f.rim)<0.5)check(Math.abs(dist(e,[f.x,f.y])-f.rim)<0.5,`${d.id} road does not end at the fair rim`)});
+  });
+  check(n===12,`set sl has ${n} tiles, want 12`);
+}
 function cell(x,y){return Math.min(49,Math.max(0,Math.floor(y*50/100)))*50+Math.min(49,Math.max(0,Math.floor(x*50/100)))}
 console.log(fail?`geo-exp-test: ${fail} failure(s)`:'geo-exp-test: ok');
 process.exitCode=fail?1:0;

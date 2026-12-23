@@ -241,3 +241,6 @@ sailhaven: Limanos, lanternvale: Lychnia, silverbough: Argyra, oakthrone: Dendro
 | Kiln | Furnace |
 | Dawn | Empire |
 | Hunt | Watch |
+
+## Box: the five governors, and Towers and catapults
+Governors: Anthimos (Dendropolis, Monks), Petros (Sideros, Smiths), Nikephoros (Chrysopolis, Golden City), Andronikos (Hydrea, Anatol), Romanos (Agrinia, Thrakans). Dark warlords (never the old word): The Night Wing (Throne), The Red Scorpion (Corsairs), Drakos the Runner (Cult). The tile with a sign that counts nothing is a diadem tile. Extra die = the governor's die, its faces keep the words of the other dice. Siege: siege tower, catapult, despair marker, brave deed (strike, shield, sacrifice).

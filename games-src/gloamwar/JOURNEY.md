@@ -11,5 +11,5 @@
 | Straight to the Furnace | after the end | joke cards that can end a war at once |
 | Three and four players | after the first full war | the same rules, shared between seats |
 
-Not placed: The five governors, Towers and catapults. Most of their cards and rules are not public (see coverage.json).
+Not placed in a chapter: The five governors, Towers and catapults. They join the full war only (EXPANSION-RULES.md).
 Open for whoever owns the journey: challenge-test.js reports c05 won by random play in 2 of 6 games.

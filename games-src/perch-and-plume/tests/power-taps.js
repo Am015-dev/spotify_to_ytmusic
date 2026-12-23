@@ -22,7 +22,7 @@ const { chromium } = require('playwright'), path = require('path');
           } });
           await sleep(30); log0 = G.log.length; const T0 = G.turn, click = async s => { const e = typeof s === 'string' ? $q(s) : s; if (!e) throw new Error('nothing to touch: ' + s); if (!seen(e) && !e.closest('#hand')) throw new Error('not in sight: ' + s); e.click(); clicks++; await sleep(6); };
           if (c === 'brown') { await click('#mat .mhd[data-h="' + h + '"]'); await click('#line [data-a="go"]'); }
-          else if (c === 'white') { await click('#hand .bird[data-id="' + id + '"]'); if (UI.sel.h == null) await click('#mat .cell>[data-legal]'); await click('#line [data-a="go"]'); }
+          else if (c === 'white') { await click('#hand .bird[data-id="' + id + '"]'); if (UI.sel.h == null) await click('#line [data-a="put"]'); await click('#line [data-a="go"]'); }
           else { await click('#mat .mhd[data-h="2"]'); await click('#line [data-a="go"]'); }
           let guard = 0, armed = c !== 'pink';
           while (guard++ < 60) {
@@ -36,8 +36,8 @@ const { chromium } = require('playwright'), path = require('path');
             if (G.turn > T0 + (c === 'pink' ? 1 : 0)) break;
             if (!myTurn()) { await sleep(12); continue; }
             if (!G.q) { if (c === 'pink') break; await sleep(8); if (!G.q && G.turn === T0) { why = 'my turn hangs'; break; } continue; }
-            const opt = [].slice.call(document.querySelectorAll('#pick>*,#line .btn.pri,#fdr [data-legal],#shop [data-legal],#mat [data-legal],#line [data-a="mv"]')).filter(seen).concat([].slice.call(document.querySelectorAll('#hand [data-legal]')));
-            if (G.q.h === 'play2') { if (!UI.sel) { const y = $q('#hand .bird.can'); await click(y); if (UI.sel && UI.sel.h == null) await click('#mat .cell>[data-legal]'); await click('#line [data-a="go"]'); } continue; }
+            const opt = [].slice.call(document.querySelectorAll('#pick>:not(.none),#line .btn.pri,#fdr [data-legal],#line [data-legal],#shop [data-legal],#mat [data-legal],#line [data-a="mv"]')).filter(seen).concat([].slice.call(document.querySelectorAll('#hand [data-legal]')));
+            if (G.q.h === 'play2') { if (!UI.sel) { const y = $q('#hand .bird.can'); await click(y); if (UI.sel && UI.sel.h == null) await click('#line [data-a="put"]'); await click('#line [data-a="go"]'); } continue; }
             if (!opt.length) { why = 'nothing answers ' + G.q.h; break; } if (!$q('#line .lt').textContent) { why = 'no words for ' + G.q.h; break; } await click(opt.find(o => !/^No/.test(o.textContent)) || opt[0]);
           }
           if (guard >= 60) why = 'never ends'; const inv = PP.checkInvariants(G); if (inv && inv.length) why = 'broken: ' + inv[0];

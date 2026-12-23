@@ -6,7 +6,7 @@ const URL = process.argv[2] || 'file://' + path.join(__dirname, '..', 'onyx-atel
 const PHONE = { viewport: { width: 402, height: 724 }, isMobile: true, hasTouch: true }, PC = { viewport: { width: 2048, height: 1085 } };
 const BAIZE = [20, 170];   // empty table left of the top jewels
 let b;
-const table = () => ({ marks: [...document.querySelectorAll('.got.theirs')].map(e => (e.id || e.className) + '|' + (e.dataset.c || '') + '|' + ((e.querySelector(':scope>.dl') || {}).textContent || '')).sort(), ghosts: document.querySelectorAll('.gh').length, line: document.querySelector('#recap').textContent });
+const table = () => ({ marks: [...document.querySelectorAll('.got.theirs')].map(e => (e.id || e.className.replace(' glow', '')) + '|' + (e.dataset.c || '') + '|' + ((e.querySelector(':scope>.dl') || {}).textContent || '')).sort(), ghosts: document.querySelectorAll('.gh').length, line: document.querySelector('#recap').textContent });
 const mine = () => OA_TEST.U.G.turn === 0 && !OA_TEST.U.busy;
 async function open(scn, vp = PHONE) {
   const p = await (await b.newContext(vp)).newPage(); p.errs = []; p.setDefaultTimeout(9000); p.on('pageerror', e => p.errs.push(String(e)));

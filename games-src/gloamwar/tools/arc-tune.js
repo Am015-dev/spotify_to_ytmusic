@@ -3,7 +3,7 @@
 // >= 25% and no strategy dominates. Writes tools/arc-tune.json and prints a table. node tools/arc-tune.js sim0.json [sim1.json ...]
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
-['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), { filename: f }));
+['names.js', 'map.js', 'data.js', 'cards.js', 'boxes.js', 'engine.js', 'combat.js', 'effects.js', 'party.js', 'keepers.js', 'peoples.js', 'small.js', 'gov.js', 'siege.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), { filename: f }));
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'campaign.json'), 'utf8'));
 const sims = {}; process.argv.slice(2).forEach(f => Object.assign(sims, JSON.parse(fs.readFileSync(f, 'utf8'))));
 const OUTF = path.join(__dirname, 'arc-tune.json'), TUNE = fs.existsSync(OUTF) ? JSON.parse(fs.readFileSync(OUTF, 'utf8')) : {};

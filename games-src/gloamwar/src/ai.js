@@ -318,7 +318,7 @@ WAR.fight = function (A, D, n1, n2, storm, C) {   // A, D = [regular, elite, lea
 };
 WAR.side = function (G, rid, a, side, warOnly) {
   var x = [0, 0, 0, 0]; for (var n in a || {}) { if (!warOnly || G.pol[n].s === 0) { x[0] += a[n][0]; x[1] += a[n][1]; } if (!warOnly || G.pol[n].s === 0 || n === 'pt') x[2] += a[n][2]; }
-  charsAt(G, rid, side).forEach(function (c) { x[2] += CHARS[c].ld; if (c === 'orrin' || c === 'kestrel' || c === 'queen') x[3] = 1; }); x[2] = Math.min(5, x[2]); return x;
+  charsAt(G, rid, side).forEach(function (c) { x[2] += CHARS[c].ld; if (c === 'orrin' || c === 'kestrel' || c === 'queen') x[3] = 1; }); if (G.sg && side === 'G' && sgHere(G, rid)) x[2] += sgHere(G, rid).t; x[2] = Math.min(5, x[2]); return x;
 };
 WAR.odds = function (G, s, from, to) {   // an attack from the board as it lies: {p, la, ld, ua, ud, siege, walls}
   var siege = from === to, def = siege ? G.IN[to] : G.A[to], held = controller(G, to) !== s, set = REG[to].set; if (siege && !(def && armySide(def) !== s)) { siege = 0; }
@@ -344,11 +344,11 @@ WAR.nation = function (G, n) {   // what a nation adds the day it goes to war
 };
 WAR.call = function (G, n) { var p = G.pol[n]; return WAR.nation(G, n) * (p.s === 1 ? 1 : p.s === 2 ? 0.62 : 0.42) * (p.a || p.s > 1 && natSide(n) === 'G' ? 1 : 0.4) * WAR.W.pol * 1.7 * WAR.mul(G, natSide(n), 'off'); };
 WAR.raise1 = function (G, s, rid, k, n) {   // one troop more at this place
-  n = n || REG[rid].nat; var a = G.A[rid] && armySide(G.A[rid]) === s ? G.A[rid] : null, b = {}, m; for (m in a || {}) b[m] = a[m].slice(); b[n] = b[n] || [0, 0, 0]; b[n][k === 'r' ? 0 : k === 'e' ? 1 : 2]++;
+  if (k === 't' || k === 'c') return sgWorth(G, rid, k); n = n || G.gv && gvHand(G, rid) && s === 'G' && 'cv' || REG[rid].nat; var a = G.A[rid] && armySide(G.A[rid]) === s ? G.A[rid] : null, b = {}, m; for (m in a || {}) b[m] = a[m].slice(); b[n] = b[n] || [0, 0, 0]; b[n][k === 'r' ? 0 : k === 'e' ? 1 : 2]++;
   var v0 = (a ? WAR.army(G, s, rid, a) : 0) - WAR.danger(G, s, rid), ch = {}, d = WAR._d; ch[rid] = b; return WAR.swap(G, ch, function () { WAR._d = d; return WAR.army(G, s, rid, b) - WAR.danger(G, s, rid); }) - v0 + (k === 'e' ? 0.3 : k === 'r' ? 0.17 : 0.1);
 };
 WAR.raise = function (G, s, evt, d) {   // the best muster: {v, k}
-  var best = { v: -1 }; ['e', 'r', 'l'].forEach(function (k) { var x = recruitSpots(G, s, k, evt).map(function (r) { return WAR.raise1(G, s, r, k); }).sort(function (a, b) { return b - a; }), v = (x[0] || 0) + (k === 'e' ? 0 : x[1] || 0); v *= WAR.W.raise[s]; if (x.length && v > best.v) best = { v: v, k: k }; }); return best;
+  var best = { v: -1 }; ['e', 'r', 'l'].forEach(function (k) { var x = recruitSpots(G, s, k, evt).map(function (r) { return WAR.raise1(G, s, r, k); }).sort(function (a, b) { return b - a; }), v = (x[0] || 0) + (k === 'e' ? 0 : x[1] || 0); v *= WAR.W.raise[s]; if (x.length && v > best.v) best = { v: v, k: k }; }); if (G.sg && s === 'G' && !evt) { var en = sgBest(G), rr = Math.max.apply(null, [0].concat(recruitSpots(G, s, 'r').map(function (r) { return WAR.raise1(G, s, r, 'r'); }))) * WAR.W.raise[s]; if (en && en.v + rr > best.v) best = { v: en.v + rr, k: en.k }; } return best;
 };
 WAR.taint = function (G) { return WAR.W.taint * (0.75 + G.F.taint / 12); };
 WAR.walk = function (G, free) {
@@ -357,7 +357,7 @@ WAR.walk = function (G, free) {
 };
 WAR.post = function (G, c, to) {   // what a hero does at a place
   if (to === 'F' || !REG[to]) return 0; var v = 0, n = REG[to].nat, h = dawnHold(G, to), a = armyAt(G, to, 'D'); if (h && !G.pol[n].a && (!CHARS[c].nat || CHARS[c].nat === n)) v += 0.5 + WAR.nation(G, n) * 0.35;
-  if (c === 'kestrel' && G.C.queen === 'out' && ['citadel', 'seawatch', 'brinemouth'].indexOf(to) >= 0 && controller(G, to) === 'D') v += 1.5; if (c === 'orrin' && G.C.kindled === 'out') v += 0.9; if (G.C.oak === 'out' && to === 'whisperwood' && G.C.kindled !== 'dead') v += isOnMap(G, 'kindled') ? 1.2 : 0.3; if (G.pp) v += ppPost(G, c, to); if (a) v += Math.min(6, WAR.st(G, a)) * 0.05; else if (!h) v -= 0.3; return v;
+  if (c === 'kestrel' && G.C.queen === 'out' && ['citadel', 'seawatch', 'brinemouth'].indexOf(to) >= 0 && controller(G, to) === 'D') v += 1.5; if (c === 'orrin' && G.C.kindled === 'out') v += 0.9; if (G.C.oak === 'out' && to === 'whisperwood' && G.C.kindled !== 'dead') v += isOnMap(G, 'kindled') ? 1.2 : 0.3; if (G.pp) v += ppPost(G, c, to); if (G.gv) v += gvPost(G, c, to); if (a) v += Math.min(6, WAR.st(G, a)) * 0.05; else if (!h) v -= 0.3; return v;
 };
 WAR.send = function (G) { var cs = companions(G), b = null; if (cs.length < 3) return { v: -1 }; cs.forEach(function (c) { sepTargets(G, [c]).forEach(function (to) { var v = WAR.post(G, c, to) - 0.45 - (6 - cs.length) * 0.12 - (c === guideOf(G) ? 0.35 : 0); if (!b || v > b.v) b = { v: v, c: c, to: to }; }); }); return b || { v: -1 }; };
 WAR.moveHero = function (G, done) { var b = null; HEROES.forEach(function (c) { if (!isOnMap(G, c) || done && done.indexOf(c) >= 0) return; var v0 = WAR.post(G, c, G.C[c]); charTargets(G, c).forEach(function (to) { var v = WAR.post(G, c, to) - v0; if (!b || v > b.v) b = { v: v, c: c, to: to }; }); }); return b || { v: -1 }; };
@@ -365,7 +365,7 @@ WAR.wraith = function (G) { var F = G.F; return F.road < 0 && F.hid && riderRegi
 WAR.card = function (G, s, cid) { return cardWorth(G, s, cid); };   // effects.js knows the cards
 WAR.keep = function (G, s, cid) { return WAR.card(G, s, cid) + (cardPre(G, s, CARD[cid]) ? 0.2 : 0); };
 WAR.score = function (G, s, m) {   // one die action
-  var x; if (G.sp) { x = kpScore(G, s, m); if (x != null) return x; } if (G.pp) { x = ppScore(G, s, m); if (x != null) return x; }
+  var x; if (G.gv) { x = gvScore(G, s, m); if (x != null) return x; } if (G.sg) { x = sgScore(G, m); if (x != null) return x; } if (G.sp) { x = kpScore(G, s, m); if (x != null) return x; } if (G.pp) { x = ppScore(G, s, m); if (x != null) return x; }
   switch (m.a) {
     case 'skip': return -0.3; case 'cmove': return WAR.walk(G); case 'chide': return WAR.W.hide * WAR.mul(G, 'D', 'step') * (left(G, 'D') > 1 || G.F.road >= 0 ? 1 : 0.8) + (G.F.road >= 0 ? 0.6 : 0); case 'csep': return WAR.send(G).v; case 'charmove': return WAR.moveHero(G).v; case 'nzmove': return WAR.wraith(G);
     case 'cult': return m.k === 'arms' ? 0.55 : cultSpots(G).length * 0.17; case 'dropt': return CARD[m.c].tab === 'seer' ? 0.9 : CARD[m.c].tab === 'folly' ? 0.4 : 0.25;
@@ -407,7 +407,7 @@ WAR.battle = function (G, s, ms, L) {
       var w = { hit: 2, cancel: 1.2, shield: 1.4, plus: 1.6, dice: 1.2, reroll: 1.3, lead: 0.8, minus: 1.4, nolead: 0.8, charge: 1.2, stop: s === B.ds && o.p > 0.5 ? 2.2 : -2, siege: 2.4 }; cards.forEach(function (m) { m._v = (w[CARD[m.c].cb.op] || 0) * (pts ? 0.75 : 0.45) - Math.max(0, WAR.keep(G, s, m.c)); }); cards.sort(function (a, b) { return b._v - a._v; }); return cards[0]._v > 0.25 ? { t: 'bcard', c: cards[0].c } : { t: 'bcard', c: null };
     case 'cont': return { t: me > 0 && B.round < 12 && (o.p > (pts ? 0.33 : 0.45) || foe <= 1 && me > 1) ? 'cont' : 'cease' };
     case 'retreat': var rt = ms.filter(function (m) { return m.t === 'retreat'; }), wl = ms.some(function (m) { return m.t === 'walls'; }); if (wl && o.p > 0.4) return { t: 'walls' }; if (!pts && o.p > 0.7 && rt.length) { WAR.fresh(); return rt.map(function (m) { var a = WAR.st(G, ar.def, 1); return { m: m, v: (armyAt(G, m.to, s) ? 1 : 0) + (dawnHold(G, m.to) ? 1 : 0) - adj(m.to).filter(function (x) { return armyAt(G, x, other(s)); }).length * 0.4 + a * 0 }; }).sort(function (a, b) { return b.v - a.v; })[0].m; } return { t: 'stand' };
-    case 'cas': return casPick(ms); case 'extend': return me > foe && foe <= 2 && o.p > 0.2 && ms.filter(function (m) { return m.t === 'extend'; })[0] || { t: 'stop' };
+    case 'cas': return casPick(ms); case 'extend': var fr = ms.filter(function (m) { return m.free > 2; })[0]; if (fr && me >= foe && (o.p > 0.12 || o.ld > o.la * 0.5)) return fr; return me > foe && foe <= 2 && o.p > 0.2 && ms.filter(function (m) { return m.t === 'extend'; })[0] || { t: 'stop' };
     case 'advance': if (inAt(G, B.to) && armySide(G.IN[B.to]) !== s) return { t: me < units(G.IN[B.to]) ? 'stay' : 'adv' }; WAR.fresh(); var ba = null, bv = 0; if (!canEnter(G, s, B.to)) return { t: 'stay' };
       ms.forEach(function (m) { if (m.t !== 'adv') return; var v = WAR.march(G, s, B.from, B.to, m.u || copyArmy(G.A[B.from])); if (v > bv) { bv = v; ba = m; } }); return ba || { t: 'stay' };
   }
@@ -444,7 +444,7 @@ WAR.pick = function (G, s, ms, L) {
   if (G.phase === 'hunt') {
     WAR.think(G); var hr = huntRange(G), n = diceCount(G, 'G'), want = F.road >= 0 ? 3 : WAR.plan(G, 'G') === 'hunt' ? 4 : F.taint >= 7 || gateDist(F.loc) - F.prog <= 2 ? 3 : 2; if (L === 'easy') want--; return { t: 'hunt', n: Math.max(hr[0], Math.min(hr[1], Math.floor(n / 2), want)) };
   }
-  var R = WAR.rank(G, s, ms), lamp = L === 'easy' ? null : WAR.lamp(G, s, ms, R); if (lamp) return lamp; R.forEach(function (x) { x.v += WAR.noise(G, L); }); var ps = ms.filter(function (m) { return m.t === 'pass'; })[0]; if (ps) R.push({ m: ps, v: 0.12 }); if (G.sp) ms.forEach(function (m) { if (m.t === 'token') R.push({ m: m, v: m.k === 'step' ? 1.5 : WAR.wraith(G) + 0.6 }); });
+  var R = WAR.rank(G, s, ms), lamp = L === 'easy' ? null : WAR.lamp(G, s, ms, R); if (lamp) return lamp; R.forEach(function (x) { x.v += WAR.noise(G, L); }); var ps = ms.filter(function (m) { return m.t === 'pass'; })[0]; if (ps) R.push({ m: ps, v: 0.12 }); if (G.gv) R = R.concat(gvTop(G, s, ms)); if (G.sp) ms.forEach(function (m) { if (m.t === 'token') R.push({ m: m, v: m.k === 'step' ? 1.5 : WAR.wraith(G) + 0.6 }); });
   R.sort(function (a, b) { return b.v - a.v; }); return L === 'hard' && !WAR.deep && aiRand(G) < WAR.AH.often ? WAR.ahead(G, s, R) : R[0].m;
 };
 WAR.AH = { often: 0.3, n: 2, k: 4, gap: 1.2, turns: 1 };

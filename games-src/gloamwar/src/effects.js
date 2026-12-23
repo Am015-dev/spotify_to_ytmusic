@@ -123,7 +123,7 @@ function cardPre(G, side, c, die) {
     case 'tribes': return atWar(G, 'cv') && tribeSpots(G).length > 0;
     case 'forge': return atWar(G, 'pt') && forgeSpots(G).length > 0;
     case 'queen': return isOnMap(G, 'queen');
-    case 'pp': return ppPre(G, side, k); case 'holdcap': return controller(G, 'citadel') === 'G';
+    case 'pp': return ppPre(G, side, k); case 'holdcap': return controller(G, 'citadel') === 'G' || !!G.gv && gvBad(G, 'au'); case 'gvking': return isOnMap(G, 'queen') || !!G.gv && gvAwake(G, 'au');
     case 'tame': return G.C.tame === 'F';
     case 'captain': return isOnMap(G, 'marshal') && G.C.wretch !== 'F';
     case 'black': return ridersAt(G, a) > 0 || G.C.marshal === a;
@@ -243,7 +243,7 @@ var OPS = {
   nzmove: { run: function (G, s, op) { if (riderList(G).length) G.pend = { h: 'nzmove', side: s, d: { moved: {}, arrived: {}, done: [], only: op.only, back: G.pend } }; } },
   willdie: { run: function (G) { for (var i = 0; i < G.dice.D.length; i++) if (G.dice.D[i] === 'C' && !G.used.D[i] && !(G.sp && isSp(G, 'D', i))) { G.dice.D[i] = 'W'; log(G, 'D', 'An Envoy die turns to Any', 'lamp'); return; } } },
   eyes: { may: true, opts: function (G, s, op, d) { return d.got.length >= op.n ? [] : G.dice.G.map(function (f, i) { return { f: f, i: i }; }).filter(function (x) { return !G.used.G[x.i] && !(G.sp && isSp(G, 'G', x.i)); }).map(function (x) { return { t: 'eopt', v: x.i, w: FACE_NAME[x.f] + ' die to the Watch' }; }); },
-    take: function (G, s, op, d, m) { d.got.push(1); G.dice.G.splice(m.v, 1); G.used.G.splice(m.v, 1); if (G.sp && G.sp.eye > m.v) G.sp.eye--; G.hb.g++; log(G, 'G', 'A die goes to the watch box', 'hunt'); } },
+    take: function (G, s, op, d, m) { d.got.push(1); G.dice.G.splice(m.v, 1); G.used.G.splice(m.v, 1); dieGone(G, 'G', m.v); if (G.sp && G.sp.eye > m.v) G.sp.eye--; G.hb.g++; log(G, 'G', 'A die goes to the watch box', 'hunt'); } },
   challenge: { run: function (G) {
     var ts = [], h = heir(G); while (ts.length < 3 && G.pool.length) ts.push(G.pool.splice(Math.floor(rngNext(G) * G.pool.length), 1)[0]); var eyes = ts.filter(function (t) { return t.v === 'eye'; });
     log(G, 'D', 'Tiles drawn: ' + ts.map(tileName).join(', '), 'tile'); if (ts.length === 3 && eyes.length === 3) { G.pool = G.pool.concat(ts); killChar(G, h, 'challenge'); return; }
@@ -378,7 +378,7 @@ function tileqMove(G, mv) {
   resume(G);
 }
 function huntRoll(G, need, asked) {   // the Watch looks for the Relic: one die per Court die in the box, at most five
-  var n = Math.min(5, G.hb.g), hits = 0, rolls = []; need = need == null ? 6 - G.hb.d : need;
+  var n = Math.min(5, G.hb.g), hits = 0, rolls = []; need = need == null ? 6 - G.hb.d : need; if (G.gv && G.gd.hush && !asked) { need++; G.gd.hush = 0; }
   if (n > 0 && !asked && tableHas(G, 'crows')) { G.pend = { h: 'tileq', side: 'G', d: { k: 'crows', need: need, back: G.pend } }; return; }
   if (n > 0) { var rr = rerollReasons(G).length; for (var i = 0; i < n; i++) { var r = d6(G), ok = r !== 1 && r >= need; if (!ok && rr > 0) { rr--; r = d6(G); ok = r !== 1 && r >= need; } rolls.push(r); if (ok) hits++; } G.stats.hunts++; }
   ev(G, { k: 'hunt', rolls: rolls, need: need, hits: hits });
@@ -396,7 +396,7 @@ function tableHuntMods(G, t, dmg) { return dmg; }
 function inBattle(G, B, side) {   // the units of a side that fight (the rearguard is out of G.A while the battle lasts)
   var ar = bArmies(G, B), a = side === B.as ? ar.att : ar.def, x = { r: 0, e: 0, l: 0, pt: 0, cv: 0, cvE: 0, shE: 0, grE: a && a.gr ? a.gr[1] : 0 };
   for (var n in a || {}) { x.r += a[n][0]; x.e += a[n][1]; if (n === 'pt') x.pt += a[n][2]; else x.l += a[n][2]; if (n === 'cv') { x.cv += a[n][0] + a[n][1]; x.cvE = a[n][1]; } if (n === 'sh') x.shE += a[n][1]; }
-  x.u = x.r + x.e; return x;
+  if (side === 'D' && B.deed) x.l = Math.max(0, x.l - B.deed.l); x.u = x.r + x.e; return x;
 }
 function bMute(B, c) { return B.r && B.r.mute === c; }
 function bComps(G, B) { return bChars(G, B, 'D').filter(function (c) { return !bMute(B, c); }); }
@@ -404,7 +404,7 @@ function wraithLead(G, B) { if (B.white) return 0; var x = inBattle(G, B, 'G'), 
 function leadOf(G, B, side) {   // leadership now: leaders, wraiths, champions, and the Cult's cataphracts while Hierax is in play
   var x = inBattle(G, B, side), r = B.r || { restC: {}, restW: 0 };
   if (side === 'D' && r.lcut) { var lc = r.lcut, full; r.lcut = 0; full = leadOf(G, B, 'D'); r.lcut = lc; return Math.max(0, full - lc); }
-  if (side === 'D') return x.l + (G.sp && x.grE && bChars(G, B, 'D').indexOf('abbot') >= 0 ? x.grE : 0) + bComps(G, B).reduce(function (t, c) { return t + (r.restC[c] || c === 'kindled' && B.white ? 0 : CHARS[c].ld); }, 0);
+  if (side === 'D') return x.l + (G.sp && x.grE && bChars(G, B, 'D').indexOf('abbot') >= 0 ? x.grE : 0) + bComps(G, B).reduce(function (t, c) { return t + (r.restC[c] || c === 'kindled' && B.white ? 0 : CHARS[c].ld); }, 0) + (G.gv ? gvLead(G, B) : 0);
   return x.l + wraithLead(G, B) + bChars(G, B, 'G').reduce(function (t, c) { return t + (c === 'marshal' || r.restC[c] ? 0 : CHARS[c].ld); }, 0) + (isOnMap(G, 'vael') ? (x.cvE || 0) + (G.mp ? x.shE || 0 : 0) : 0);
 }
 var CAPTAINS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'queen'];   // +1 combat strength each
@@ -421,7 +421,7 @@ function cbNeed(G, B, side, k) {   // may this battle half be played now
     case 'cruel': return w >= 2; case 'dread': case 'terror': case 'stench': return w >= 1; case 'breath': case 'words': return wraithsIn(G, B) > 0;
     case 'bane': return dist(B.to, 2)[AT.mine] != null; case 'engine': return x.cv > 0 && B.siege;   // the defender is inside a stronghold
     case 'beasts': return x.shE > 0;
-    case 'banner': return cs.indexOf('queen') >= 0; case 'vain': return w >= 1; case 'withdraw': return ld && !B.siege; case 'masters': return bChars(G, B, 'G').length > 0; case 'servant': return leadersG(G, B).length > 0; case 'bane2': return dist(B.to, 2)[AT.mine] != null || bChars(G, B, 'G').indexOf('below') >= 0;
+    case 'banner': return cs.indexOf('queen') >= 0 || !!G.gv && !!gvBanner(G, cs); case 'vain': return w >= 1; case 'withdraw': return ld && !B.siege; case 'masters': return bChars(G, B, 'G').length > 0; case 'servant': return leadersG(G, B).length > 0; case 'bane2': return dist(B.to, 2)[AT.mine] != null || bChars(G, B, 'G').indexOf('below') >= 0;
   }
   return true;
 }
@@ -442,10 +442,10 @@ function cbHurt(G, B, side, n, what) { log(G, other(side), what + ': ' + n + ' h
 function cbRound(G, B) {
   B.r = { i: 0, op: {}, cancel: {}, x: { D: 0, G: 0 }, restC: {}, restW: 0, mute: null, plus: { D: 0, G: 0 }, lplus: { D: 0, G: 0 }, less: { D: 0, G: B.less || 0 }, max: { D: 5, G: 5 }, nolead: { D: 0, G: 0 }, auto: { D: 0, G: 0 }, hit: { D: 0, G: 0 }, cut: { D: 0, G: 0 } };
   ['att', 'def'].forEach(function (r) { if (B.cards[r]) B.r.op[r === 'att' ? B.as : B.ds] = CARD[B.cards[r]].cb.op; }); B.r.used = { att: B.cards.att || null, def: B.cards.def || null }; if (/^(roots|dusk|thorn)$/.test(B.r.op.D) && isOnMap(G, 'oak')) oakWakes(G);
-  B.last = null; cbGo(G, B);
+  B.last = null; if (G.gv && gvRound(G, B)) return; cbGo(G, B);
 }
 function cbNext(G, B) { B.r.i++; cbGo(G, B); }
-function cbSteps(B) { var a = B.ds, b = B.as, s = []; s.push(['white']); [0, 1, 2, 3].forEach(function (i) { s.push([i, a], [i, b]); }); s.push(['roll']); s.push([4, a], [4, b]); s.push(['reroll']); s.push([5, a], [5, b], [6, a], [6, b]); s.push(['loss'], [7, a], [7, b], [8, a], [8, b]); return s; }
+function cbSteps(B) { var a = B.ds, b = B.as, s = []; s.push(['white']); [0, 1, 2, 3].forEach(function (i) { s.push([i, a], [i, b]); }); s.push(['roll']); s.push([4, a], [4, b]); s.push(['reroll']); if (B.sg) s.push(['doom'], ['deed']); s.push([5, a], [5, b], [6, a], [6, b]); s.push(['loss'], [7, a], [7, b], [8, a], [8, b]); return s; }
 function cbGo(G, B) {
   var S = cbSteps(B), guard = 0;
   while (guard++ < 40) {
@@ -472,10 +472,12 @@ var CBSTEP = {
     var r = B.r; ['D', 'G'].forEach(function (s) {
       var d = r['d' + s], need = r['n' + s], ok = function (x, p) { return x === 6 || x !== 1 && x + p >= need; }, panic = s === 'G' && r.op.D === 'panic' && !r.cancel.D, hits = d.map(function (x) { return ok(x, r.plus[s]); }), ones = panic ? d.filter(function (x) { return x === 1; }).length : 0;
       for (var a = 0, j = 0; j < d.length && a < r.auto[s]; j++) if (!hits[j] && !(panic && d[j] === 1)) { hits[j] = 2; a++; }   // a miss turned into a hit
-      var L = r.nolead[s] ? 0 : Math.min(5, leadOf(G, B, s)), rr = [], rh = 0; for (var k = 0; k < d.length && L > 0; k++) if (!hits[k] && !(panic && d[k] === 1)) { d[k] = d6(G); rr.push(k); L--; if (ok(d[k], r.lplus[s])) { hits[k] = 1; rh++; } }
+      var L = r.nolead[s] ? 0 : Math.min(5, leadOf(G, B, s) + (B.sg && s === 'G' ? sgTowers(G, B) : 0)), rr = [], rh = 0; for (var k = 0; k < d.length && L > 0; k++) if (!hits[k] && !(panic && d[k] === 1)) { d[k] = d6(G); rr.push(k); L--; if (ok(d[k], r.lplus[s])) { hits[k] = 1; rh++; } }
       if (B.luck === s) { d = r['d' + s] = d.map(function () { return 6; }); hits = d.map(function () { return 1; }); rr = []; } else if (B.luck && !r.masters) { var seen = 0; hits.forEach(function (x, q) { if (x && ++seen > 1) { hits[q] = false; d[q] = 2; } }); }   // the player's first battle of all (set by the screen only)
       if (r.masters && s === 'D') { var six = d.filter(function (x) { return x === 6; }).length; r.hit.D += six; if (six) log(G, 'D', CB.masters.t + ': ' + six + ' more hit' + (six > 1 ? 's' : '') + ' on the Court', 'round'); }
-      r['h' + s] = hits.filter(Boolean).length; r['rr' + s] = rr; r['rh' + s] = rh; r['lead' + s] = r.nolead[s] ? 0 : Math.min(5, leadOf(G, B, s)); if (ones) { r.hit.D += ones; log(G, 'D', CB.panic.t + ': ' + ones + ' die' + (ones > 1 ? 's' : '') + ' hit the Court', 'round'); } }); return false; },
+      r['h' + s] = hits.filter(Boolean).length; r['rr' + s] = rr; r['rh' + s] = rh; r['lead' + s] = r.nolead[s] ? 0 : Math.min(5, leadOf(G, B, s) + (B.sg && s === 'G' ? sgTowers(G, B) : 0)); if (ones) { r.hit.D += ones; log(G, 'D', CB.panic.t + ': ' + ones + ' die' + (ones > 1 ? 's' : '') + ' hit the Court', 'round'); } }); return false; },
+  doom: function (G, B) { var n = sgOnes(G, B); if (!n) return false; var o = []; for (var i = n; i >= 0; i--) o.push({ v: i, w: i ? 'Spend ' + i + ': ' + (i > 1 ? i + ' ones become sixes' : 'a 1 becomes a 6') : 'Keep the markers' }); return cbQ(G, B, 'G', 'doom', o); },
+  deed: function (G, B) { return B.deed ? sgDeedRoll(G, B) : false; },
   loss: function (G, B) {
     var r = B.r, hD = r.hD + r.hit.D, hG = r.hG + r.hit.G; cbShow(G, B, hD, hG); B.hits = { att: 0, def: 0 }; B.hits[roleOf(B, 'G')] = Math.max(0, hD - r.cut.G); B.hits[roleOf(B, 'D')] = Math.max(0, hG - r.cut.D); B.last.takenA = B.hits.att; B.last.takenD = B.hits.def;
     ev(G, { k: 'round', B: JSON.parse(JSON.stringify(B.last)), to: B.to, from: B.from, as: B.as }); casualties(G, B); return true; }
@@ -499,7 +501,8 @@ function cbOp(G, B, step, s) {   // the card of side s at this step; true = wait
     case 'scouts': var w = scoutWays(G, B); return w.length ? cbQ(G, B, 'D', k, w) : false;
     case 'words': var cs = bChars(G, B, 'D'); if (cs.length === 1) { r.mute = cs[0]; return false; } return cs.length ? cbQ(G, B, 'G', k, cs.map(function (h) { return { v: h, w: CHARS[h].short }; })) : false;
     case 'sudden': return first(Math.min(5, leadOf(G, B, 'D')), baseNeed(G, B, 'D')); case 'charge': return first(Math.min(5, x.e), baseNeed(G, B, 'D')); case 'bane': case 'bane2': return first(3, 4);
-    case 'banner': r.restC.queen = 1; r.nolead.G = 1; return false; case 'vain': var vw = Math.min(5, wraithLead(G, B)); return vw ? cbQ(G, B, 'G', k, nums(1, vw, function (i) { return i + ' of leadership'; })) : false;
+    case 'gvred': case 'gvbat': case 'gvrun': return gvFight(G, B, k);
+    case 'banner': var bc = bChars(G, B, 'D'); r.restC[bc.indexOf('queen') >= 0 && !(G.gv && gvBanner(G, bc)) ? 'queen' : G.gv && gvBanner(G, bc) || 'queen'] = 1; r.nolead.G = 1; return false; case 'vain': var vw = Math.min(5, wraithLead(G, B)); return vw ? cbQ(G, B, 'G', k, nums(1, vw, function (i) { return i + ' of leadership'; })) : false;
     case 'masters': r.nolead.G = 1; r.plus.G += 2; r.masters = 1; return false;
     case 'servant': var sv = leadersG(G, B); if (sv.length > 1) return cbQ(G, B, 'G', k, sv.map(function (h) { return { v: h, w: CHARS[h].short + ' rests: ' + CHARS[h].ld + ' Empire ' + (CHARS[h].ld > 1 ? 'dice' : 'die') + ' less' }; })); serve(G, B, sv[0]); return false;
     case 'pcall': return ppFight(G, B, step, s, r.used[roleOf(B, s)], x);
@@ -536,7 +539,9 @@ function cbTake(G, B, k, v) {
 }
 function cbAnswer(G, B, mv) {
   var q = B.q, r = B.r, v = mv.v, s = q.side; B.q = null; B.stage = 'round';
+  if (q.k === 'gvcapt' || q.k === 'gvstop') { gvRoundA(G, B, q, v); if (!gvRound(G, B)) cbGo(G, B); return; }
   switch (q.k) {
+    case 'doom': sgSpend(G, B, v); break; case 'deedfall': sgFall(G, B, v); if (B.deed && B.r.falls && sgDeedRoll(G, B)) return; break;
     case 'white': B.white = v ? 1 : 0; break; case 'scouts': B.gone = v; cbEnd(G, B); return; case 'words': r.mute = v; break;
     case 'vain': r.restW += v; r.lcut = v; break; case 'servant': serve(G, B, v); break; case 'pcall': if (ppFightA(G, B, v)) return; break;
     case 'dread': r.restW += v; r.less.D += v; break; case 'mighty': r.restC[v] = 1; r.auto.D++; break;
@@ -551,6 +556,7 @@ function cbLoseThen(G, B, s, n) {   // 'onslaught': first throw for the hits one
 function cbPick(G, B, L) {   // a sound answer for the computer player
   var q = B.q, o = q.o, r = B.r, me = inBattle(G, B, q.side).u, foe = inBattle(G, B, other(q.side)).u, hi = o[o.length - 1], byLv = function (l) { return l.slice().sort(function (a, b) { return (CHARS[b.v] ? CHARS[b.v].lv + CHARS[b.v].ld : 0) - (CHARS[a.v] ? CHARS[a.v].lv + CHARS[a.v].ld : 0); }); }, v;
   switch (q.k) {
+    case 'gvcapt': case 'gvstop': v = gvCbPick(G, B, q); break; case 'doom': v = o[0].v; break; case 'deedfall': var dh = r.hG + r.hit.G - r.cut.D, du = inBattle(G, B, 'D'); v = dh >= du.r + 2 * du.e || dh >= 2 && o.some(function (x) { return x.v === 'l'; }) ? o[1].v : ''; break;
     case 'white': v = wraithLead(G, B) >= 2 ? 1 : 0; break; case 'scouts': v = (o.filter(function (x) { return x.v === 'walls'; })[0] || o.filter(function (x) { return armyAt(G, x.v, 'D') || dawnHold(G, x.v); })[0] || o[0]).v; break;
     case 'dread': v = Math.min(3, hi.v); break; case 'relent': v = me >= foe + 3 ? hi.v : me > foe ? Math.min(1, hi.v) : 0; break; case 'onslaught': v = me >= foe + 2 ? Math.min(hi.v, foe * 2, me - foe) : 0; break;
     case 'death': var hits = r.hG + r.hit.G - r.cut.D, u = inBattle(G, B, 'D'); v = hits >= u.r + 2 * u.e && o.length > 1 ? byLv(o.filter(function (x) { return x.v && x.v !== 'l'; }))[0] || o[1] : o.filter(function (x) { return x.v === 'l'; })[0] && u.l > 1 ? { v: 'l' } : o[0]; v = v.v; break;
@@ -612,16 +618,16 @@ function cardWorth(G, s, cid) {   // what the event half is worth now, in the un
       case 'far': case 'woses': v += 0.35; break; case 'ride': v += 0.4; break; case 'command': v += 0.4; break; case 'fleet': x = fleetOpts(G).filter(function (m) { return m.t === 'eatk'; }).map(function (m) { return WAR.attack(G, s, m.from, m.to); }); v += x.length ? Math.max(0.3, Math.max.apply(null, x)) : 0.6; break;
       case 'hunttile': v += t * (o.mode === 'taint' ? 1.5 : 1.2); break; case 'taintroll': v += t * (w ? 0.5 : 1.5); break; case 'wound': v += t * (F.taint <= 3 ? 2 : 1); break; case 'lure': v += 1.2 * t; break; case 'breakup': v += 0.7; break; case 'frost': v += 0.4; break; case 'eyes': v += F.road >= 0 ? 0.6 : 0.2; break; case 'dawnless': v += G.dice.D.filter(function (f, i) { return f === 'W' && !G.used.D[i]; }).length * 1.1 - 0.3; break; case 'crow': v += 0.8; break;
       case 'glass': v += 0.7; break; case 'spyhand': v += G.hand.D.length ? 0.6 : -1; break; case 'anydraw': if (!G.pp) v += 0.42; break;
-      default: if (G.sp) v += kpWorth(G, s, o); if (G.pp) v += ppWorth(G, s, o);
+      default: if (G.gv) v += gvWorth(G, s, o); if (G.sp) v += kpWorth(G, s, o); if (G.pp) v += ppWorth(G, s, o);
     }
   }); return v - 0.22;
 }
 function cardAnswer(G, s, ms) {   // the computer player's answer to a question a card or a guide asks; null = not one of mine
   var p = G.pend, d = p.d, F = G.F, val = function (l) { return CHARS[l].lv + CHARS[l].ld; }, best = function (f) { var b = null, bv = -1e9; ms.forEach(function (m) { var v = f(m) + aiRand(G) * 0.01; if (v > bv) { bv = v; b = m; } }); return b; };
-  if (G.sp) { var kq = kpPick(G, s, ms, best); if (kq) return kq; } if (G.pp) { var pq = ppPick(G, s, ms, best); if (pq) return pq; }
+  if (G.gv) { var gq = gvPick(G, s, ms, best); if (gq) return gq; } if (G.sp) { var kq = kpPick(G, s, ms, best); if (kq) return kq; } if (G.pp) { var pq = ppPick(G, s, ms, best); if (pq) return pq; }
   if (p.h === 'effect' && G.x && G.x.glass && /^(glass1|glass2|spyhand|anydraw)$/.test(d.cur.o)) return best(function (m) { return CARD[m.v] ? cardWorth(G, CARD[m.v].deck[0], m.v) : 0; });
   if (p.h === 'battle' && d.stage === 'cbq') return cbPick(G, d);
-  if (p.h === 'battle' && (d.stage === 'acard' || d.stage === 'dcard')) { var pts = VP[REG[d.to].set] || 0, me = inBattle(G, d, s).u, foe = inBattle(G, d, other(s)).u, low = AI._lv === 'easy' ? 0.5 : 0; if (low && aiRand(G) < low) return { t: 'bcard', c: null }; return best(function (m) { return !m.c ? 0.3 : (CALL[m.c] ? ppCallWorth(G, d, s, m.c) : cbWorth(G, d, s, CARD[m.c].cb.op)) * (pts ? 0.8 : 0.5) - Math.max(0, cardWorth(G, s, m.c) + (cardPre(G, s, CARD[m.c]) ? 0.2 : -0.3)) * 0.7 - (me + foe < 3 ? 0.6 : 0); }); }
+  if (p.h === 'battle' && (d.stage === 'acard' || d.stage === 'dcard')) { var pts = VP[REG[d.to].set] || 0, me = inBattle(G, d, s).u, foe = inBattle(G, d, other(s)).u, low = AI._lv === 'easy' ? 0.5 : 0; if (low && aiRand(G) < low) return { t: 'bcard', c: null }; var worth = function (m) { return !m.c ? 0.3 : (CALL[m.c] ? ppCallWorth(G, d, s, m.c) : cbWorth(G, d, s, CARD[m.c].cb.op)) * (pts ? 0.8 : 0.5) - Math.max(0, cardWorth(G, s, m.c) + (cardPre(G, s, CARD[m.c]) ? 0.2 : -0.3)) * 0.7 - (me + foe < 3 ? 0.6 : 0); }; if (G.sg) { var dp = s === 'D' && sgDeedPick(G, d, ms, Math.max.apply(null, ms.filter(function (m) { return m.t === 'bcard'; }).map(worth))); if (dp) return dp; ms = ms.filter(function (m) { return m.t !== 'deed'; }); } return best(worth); }
   if (p.h === 'tileq') { if (d.k === 'staff') return ms[d.why === 'road' || F.taint >= 3 ? 0 : 1]; return d.k === 'sorrow' ? ms[0] : ms[0]; }
   if (p.h === 'damage') {
     var has = function (t) { return ms.filter(function (m) { return m.t === t; })[0]; }, tb = ms.filter(function (m) { return m.t === 'htab'; }), soft = tb.filter(function (m) { return CARD[m.c].tab !== 'mail'; })[0], mail = tb.filter(function (m) { return CARD[m.c].tab === 'mail'; })[0];

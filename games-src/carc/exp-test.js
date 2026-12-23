@@ -1,7 +1,7 @@
 // exp-test.js: experimental checks for river, ic, tb sets and fresh() setup.
 // Run: node games-src/carc/exp-test.js   -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,canPlace,legalPlacements,find,figsIn,finalScores,finish,TT,TSEG,UI,key,checkInvariants,startTurn,tilesLeft,symRots,aiMove,featPoints}';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,canPlace,legalPlacements,find,figsIn,finalScores,finish,TT,TSEG,UI,key,checkInvariants,startTurn,tilesLeft,symRots,aiMove,featPoints}';
 function fresh(ex,np){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(5);X.UI.sim=1;X.newGame({np:np||2,mode:'ai',ex:ex||{}});return X}
 const id=(X,s)=>{const i=X.TT.findIndex(t=>t.id===s);if(i<0)throw new Error('no tile '+s);return i};
 function put(X,p,tid,x,y,r){const G=X.G;G.cur={p,t:id(X,tid),bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='place';return X.performMove({act:'place',x,y,r},p)}
