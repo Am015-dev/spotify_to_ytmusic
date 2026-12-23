@@ -18,6 +18,7 @@
     var phase = Math.min(1, (G.turn / G.np) / 24);      // 0 at the start, 1 late
     var future = 0;
     var wealth = p.coins; VT.goodsOf(p).forEach(function (g) { wealth += p.goods[g] * PRICE[g]; });
+    if (p.fish) { wealth += p.fish * D.FISH_COINS; future += Math.min(p.fish, 6) * 0.6; }   // fish buy stalls later
     future += Math.min(wealth, 40) * 0.22 + Math.max(0, wealth - 40) * 0.06;   // goods and coins trade at par, so value them as one pile
     future += Math.min(p.goods.brick, 3) * 1.4 + Math.min(p.goods.food, 2) * 0.6 + Math.min(p.goods.tool, 2) * 0.4;   // what houses and new colonists need
     if (p.goods.salt) future += Math.min(p.goods.salt, 3) * 1.5;   // salt fits every bill
@@ -32,6 +33,7 @@
     if (!hasTrib) future -= 1.2;
     if (p.hand.length === 0) future -= 6;
     if (G.deck.length === 0) future += needBonus(G, pi);
+    if (G.lone && G.lone.mode !== 'third' && pi < G.np) s -= VT.score(G, G.np).total * 0.7;   // against Nemo his points count as well
     return s * (0.6 + 0.4 * phase) + future * (1 - 0.5 * phase) * w.look;
   };
 
@@ -56,6 +58,7 @@
     if (pd.h === 'start') {   // teams: a first town with good towns around it
       var bs = null, bsv = -1; ms.forEach(function (m) { var s = 0; D.ROUTES.forEach(function (r) { var o = r.a === m.c ? r.b : r.b === m.c ? r.a : null; if (o && G.city[o]) s += PRICE[G.city[o].g] + 2; }); s += PRICE[G.city[m.c].g]; if (s > bsv) { bsv = s; bs = m; } }); return bs;
     }
+    if (pd.h === 'god') return ms.slice().sort(function (a, b) { return b.pts - a.pts; })[0];
     if (pd.h === 'legat') {   // name the card the partner would do best with
       var c0 = deepCopy(G); VT.performMove(c0, { t: 'done' }); if (VT.sideToAct(c0) !== VT.mate(G, pi) || c0.pend) return { t: 'done' };
       var pm = VAI.choose(c0, 'easy'); return pm && pm.t === 'play' ? { t: 'suggest', i: pm.i } : { t: 'done' };
@@ -71,12 +74,12 @@
   }
   // moves: aim colonists at the best city they can build in this turn or next
   function archMove(G, pi, lvl, ms) {
-    var moves = ms.filter(function (m) { return m.t === 'mv'; });
+    var moves = ms.filter(function (m) { return m.t === 'mv' || m.t === 'sail' || m.t === 'prize'; });
     if (!moves.length) return { t: 'mdone' };
-    var base = deepCopy(G); base.pend = { h: 'arch-build', card: G.pend.card };
+    var base = deepCopy(G); base.pend = VT.toBuild(base.pend);
     var bv = buildValue(base, pi, lvl), best = { t: 'mdone' };
     moves.forEach(function (m) {
-      var c = deepCopy(G); VT.performMove(c, m); var c2 = deepCopy(c); c2.pend = { h: 'arch-build', card: G.pend.card };
+      var c = deepCopy(G); VT.performMove(c, m); if (c.pend.h === 'buy') VT.performMove(c, VAI.choose(c, lvl)); var c2 = deepCopy(c); c2.pend = VT.toBuild(c2.pend);
       var v = buildValue(c2, pi, lvl) + 0.05 * c.pend.steps + spotValue(c, pi);
       if (v > bv + 0.01) { bv = v; best = m; }
     });
@@ -106,7 +109,7 @@
   // goods that unlock a build next to my colonists or a market card are worth more than their price
   function needBonus(G, pi) {
     var p = G.pl[pi], b = 0;
-    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && p.houses.length < D.HOUSES) { if (VT.canPay(G, pi, VT.buildCost(G, pi, cid))) b += 1.2; } });
+    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && VT.built(p) < D.HOUSES && VT.stage(G, VT.CITY[cid].p) < 3) { if (VT.canPay(G, pi, VT.buildCost(G, pi, cid))) b += 1.2; } });
     // late game: the market must empty for the game to end, so the leader wants goods for the last cards
     var lead = G.pl.every(function (q, o) { return o === pi || VT.score(G, pi).total >= VT.score(G, o).total; }), cardB = G.deck.length === 0 ? (lead || G.turn > 80 * G.np ? 4 : 1.5) : 0.5;
     G.disp.forEach(function (id, s) { if (id != null && VT.canBuyCard(G, pi, s, false)) b += cardB; });
@@ -119,7 +122,7 @@
     var top = list.sort(function (a, b) { return b.v - a.v; }).slice(0, 2);
     if (top.length < 2) return top[0].m;
     top.forEach(function (x) {
-      var c = deepCopy(x.c); c.rs = 12345;
+      var c = deepCopy(x.c); c.rs = 12345; c.nofish = 1;
       for (var i = c.deck.length - 1; i > 0; i--) { var j = Math.floor(VT.rnd(c) * (i + 1)), t = c.deck[i]; c.deck[i] = c.deck[j]; c.deck[j] = t; }   // it does not know the hidden cards: a made-up order
       if (c.forum) c.forum.stack.sort(function () { return VT.rnd(c) - 0.5; });
       for (var k = 0; k < 2 && c.phase === 'play'; k++) { var p = VT.sideToAct(c); VT.performMove(c, VAI.choose(c, 'normal')); finish(c, p, 'normal', 0); }
@@ -152,6 +155,8 @@
   VAI.choose = function (G, lvl) {
     var pi = VT.sideToAct(G), w = W[lvl] || W.normal;
     if (G.auc) return auction(G, lvl);
+    if (G.lone && !G.dice0) { G = deepCopy(G); G.rs = (G.rs ^ 0x5bd1e995) >>> 0; G.dice0 = 1; }   // it does not know Nemo's next dice
+    if (G.pend && G.pend.h === 'veto') return { t: 'keep' };
     if (G.pend || (G.drop && G.drop.length)) return bestStep(G, pi, lvl, lvl === 'easy' ? 0 : 1);
     var ms = VT.validMoves(G), best = null, bv = -1e9, seen = {}, list = [], tiles = ms.filter(function (m) { return m.t === 'tile'; });
     if (tiles.length) {   // a forum tile first, if it is worth more used than kept
@@ -159,6 +164,13 @@
       tiles.forEach(function (m) { var c = deepCopy(G); VT.performMove(c, m); if (c.pend && c.pend.free) finish(c, pi, lvl, 0); var v = VAI.value(c, pi, lvl); if (v > tv) { tv = v; tb = m; } });
       if (tb) return tb;
       ms = ms.filter(function (m) { return m.t !== 'tile'; });
+    }
+    var stalls = ms.filter(function (m) { return m.t === 'stall'; });
+    if (stalls.length) {   // a walk through the fish market first, if it beats keeping the fish
+      var fv = VAI.value(G, pi, lvl) + 0.5, fb = null;
+      stalls.forEach(function (m) { var c = deepCopy(G); VT.performMove(c, m); finish(c, pi, lvl, 0); var v = VAI.value(c, pi, lvl); if (v > fv) { fv = v; fb = m; } });
+      if (fb) return fb;
+      ms = ms.filter(function (m) { return m.t !== 'stall'; });
     }
     ms.forEach(function (m) {
       var cd = D.CARDS[G.pl[pi].hand[m.i]], key = cd.act + cd.god + cd.spec + cd.coins; if (seen[key]) return; seen[key] = 1;   // two equal cards: look once

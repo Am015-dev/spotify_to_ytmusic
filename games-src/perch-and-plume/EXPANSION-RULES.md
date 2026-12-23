@@ -1,7 +1,7 @@
 # Perch & Plume: rule changes of the other boxes (own words, written before any code)
 
 x1.. are our names, in order of year. Table form and states: coverage.json. Sources: BOOK rule book or publisher page, LIST component or store list, FORUM review or fan article.
-Built: x1, x2, x7 (its 10 birds are in the base deck). Next: x3, x6, x5 (x4 is art only). State of every row: coverage.json.
+Built: x1, x2, x3, x6, x7 (its 10 birds are in the base deck). Next: x5 (x4 is art only). State of every row: coverage.json.
 
 ## x1: Old World birds (2019)
 

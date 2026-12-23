@@ -85,4 +85,8 @@ const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[
 const passKey=()=>planSide()+':'+(planSide()>=0?planSeat(planSide()):0);
 const needPass=()=>!!G&&G.phase==='plan'&&UI.pass!=null&&planSide()>=0&&UI.pass!==passKey()&&sharedScreen();
 function playerName(side,own){let n=own||0;for(let k=0;k<side;k++)if(isHuman(k))n+=seatsOf(k);return 'Player '+(n+1)}
-function teamTag(side,s){if(!G||seatsOf(side)<2)return '';s=s||(G.phase==='plan'?null:G.q&&G.q.free&&G.q.free.id?ship(G.q.free.id):['dmod','damod'].includes(G.phase)&&G.atk?ship(G.atk.d):G.cur&&ship(G.cur));if(!s||s.side!==side)return '';return playerName(side,s.own)+': '}
+// the ship of this side that the open decision is about (null: nobody's in particular)
+function actShip(side){if(G.phase==='plan')return null;const A=G.atk,q=G.phase==='ask'&&G.q,s=q&&q.free&&q.free.id?ship(q.free.id):A&&['ask','dmod','damod'].includes(G.phase)?[ship(A.d),ship(A.a)].find(x=>x&&x.side===side):G.cur&&ship(G.cur);return s&&s.side===side?s:null}
+// online partners: a decision belongs to the partner who flies that ship; one about no ship in particular to the first of the two
+function actOwn(side){const s=actShip(side);return s?s.own||0:0}
+function teamTag(side,s){if(!G||seatsOf(side)<2)return '';s=s||actShip(side);if(!s||s.side!==side)return '';return (typeof netMate==='function'&&netMate(side,s.own)||playerName(side,s.own))+': '}

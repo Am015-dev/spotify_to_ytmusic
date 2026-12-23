@@ -6,19 +6,9 @@ Ids are the save, so they never change. Four stops that added nothing new are in
 Rooftop Brawl (hearts goal, again in Tremor Town), Fog Horn (the clock, again), Through the Portal (Stolen Rolls again), The Magmaw Gambit (only a handicap).
 The Fan Club perk moved from Fog Horn to Tremor Town.
 
-## Difficulty (measured: `node campsim.js 20 all normal <level>`, the normal computer plays my seat, with the perks earned by then)
-| Stop | 1 | 2 | 3 | 4 | 5 boss | 6 | 7 | 8 | 9 | 10 boss | 11 | 12 | 13 | 14 | 15 | 16 boss | 17 | 18 | 19 | 20 boss |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Easy, win % | 100 | 95 | 65 | 80 | 85 | 90 | 75 | 85 | 75 | 100 | 95 | 90 | 65 | 65 | 70 | 90 | 95 | 95 | 95 | 90 |
-| Medium | 100 | 95 | 65 | 80 | 85 | 65 | 55 | 50 | 65 | 50 | 30 | 45 | 30 | 15 | 30 | 10 | 35 | 40 | 30 | 30 |
-| Hard | 95 | 93 | 48 | 85 | 85 | 35 | 35 | 25 | 50 | 30 | 40 | 40 | 25 | 30 | 10 | 10 | 40 | 25 | 25 | 15 |
-
-20 games per cell (Hard 1-5: 40), so about 10 to 20 points either way. Easy = gentle rivals to the end. Medium = the stops as written.
-Hard = rivals one level up from region 2 on (they are already the best in 3 and 4) and no head start for anyone.
-Open: region 4 is not harder than region 3 on any level (the perks add up), and Mind of the Portal is the hardest stop. The perks are strength (playbook 3.10
-says never strength); they were kept because the order was to keep the stops' rules. Every head start is said on the stop card.
-Handicaps live in `setup` (`youHp youEn youVp youCard rivalHp rivalsHp rivalsEn rivalsVp`). After two losses the card offers an easier game: one level down, no
-special rule, at most 2 crowns.
+## Now: `JOURNEY.md`
+The story, the stops, the rules that hold for everybody and the measured win rates (22 Dec) are in `JOURNEY.md`. Head starts, handicaps and perks are gone.
+What follows is history; twists `boss-energy`, `boss-stars`, `boss-card`, `extra-brainjack` and the head-start keys no longer exist.
 
 ## Older notes (numbered by the first 10 chapters, ids c1 to c10)
 ## Rivals and bosses

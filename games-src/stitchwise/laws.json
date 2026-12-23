@@ -1,0 +1,10 @@
+{
+ "slug": "stitchwise",
+ "eye": {
+  "laptop": {"touches": 65, "median": 1125, "far": 46},
+  "phone": {"touches": 69, "median": 241, "far": 22},
+  "how": "node extras-play-test.js <size> none fabric, one whole game each, 22 Dec 2026; a way counts from one touch of mine to the next, also across the rival's turn"
+ },
+ "next": {"pictures": 10, "right": 10, "waits": 16, "silent": 0, "who": "another AI that had seen neither the game nor its rules, not a person; the waits from the laptop game"},
+ "random": {"games": 200, "normal": 1, "easy": 5, "hint": 52, "empty": 16, "how": "node sim/extras.sim.js 200; empty from 80 games"}
+}

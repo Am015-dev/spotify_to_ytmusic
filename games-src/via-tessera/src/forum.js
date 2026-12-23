@@ -11,7 +11,7 @@ function usable(pi) { return G.phase === 'play' && !UI.busy && VT.sideToAct(G) =
 function canSalt(pi) { return G.phase === 'play' && !UI.busy && VT.sideToAct(G) === pi && isHuman(pi) && !(G.drop && G.drop.length) && G.pl[pi].goods.salt > 0; }
 // the button beside Market: only in games with the forum
 function renderForum() {
-  var b = $('#forumb'), on = !!(G && G.forum); document.body.classList.toggle('hasforum', on); document.body.classList.toggle('hassalt', !!(G && G.salt));
+  var b = $('#forumb'), on = !!(G && G.forum); document.body.classList.toggle('hasforum', on); document.body.classList.toggle('hassalt', !!(G && (G.salt || G.mk)));
   if (!b && on) { b = document.createElement('button'); b.type = 'button'; b.className = 'ib'; b.id = 'forumb'; b.innerHTML = '<span class="tl">Forum</span><b id="forumn"></b>'; b.onclick = openForum; $('#mktb').parentNode.insertBefore(b, $('#mktb').nextSibling); }
   if (!b) return; b.hidden = !on; if (!on) return;
   var pi = humanSeat(), n = G.pl[pi].tiles.length; $('#forumn').textContent = n; b.setAttribute('aria-label', 'Forum: you hold ' + word(n, 'tile', 'tiles')); b.classList.toggle('low', usable(pi).length > 0);
@@ -25,7 +25,7 @@ function openForum() {
   if ($('#fsalt')) $('#fsalt').onclick = function () { $('#drawer').hidden = true; openSalt(); };
 }
 function withTiles(list) {
-  if (!G || !G.pl) return list; var pi = G.phase === 'play' ? VT.sideToAct(G) : -1; if (pi < 0 || !isHuman(pi) || UI.busy) return list;
+  if (!G || !G.pl) return list; list = withFish(list); var pi = G.phase === 'play' ? VT.sideToAct(G) : -1; if (pi < 0 || !isHuman(pi) || UI.busy) return list;
   if (G.forum && usable(pi).length) list = list.concat([{ t: 'Tiles', alt: true, f: openForum }]);
   return canSalt(pi) ? list.concat([{ t: 'Use salt', alt: true, f: openSalt }]) : list;
 }
@@ -59,7 +59,9 @@ function openGrab() {
 }
 // a list of moves, one button each
 function moveLabel(m) {
+  if (m.t === 'sail') return 'Take ' + gn(m.g, 1);
   var g = m.g && cap1(gn(m.g, 1));
+  var fl = fishLabel(m); if (fl) return fl;
   if (m.t === 'prov') { var b = m.g || G.prov[m.p].g; return m.sell ? 'Sell 1 ' + gn(b, 1) + ' for ' + D.PRICE[b] : 'Take ' + gn(b, 1); }
   if (m.id === 'found') return VT.CITY[m.c].n; if (m.id === 'recruit') return (m.k === 'L' ? 'Cart' : 'Ship') + ' in ' + VT.CITY[m.c].n;
   if (m.id === 'grain') return m.n + ' grain for ' + 2 * m.n; if (m.id === 'quarter') return cap1(gn(G.prov[m.p].g, 1)) + ' (' + D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ')';

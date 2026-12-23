@@ -201,8 +201,7 @@ function tgOf(m) {
     if (m.k === 'dest') return 'd:' + m.c;
   }
   if (m.type === 'play') return 'p:' + m.from + ':' + m.card;
-  if (m.type === 'sail') return 'sail:' + m.to;
-  if (m.type === 'float') return 'float:' + m.i;
+  if (m.box) return m.type + ':' + (m.to != null ? m.to : m.i);
   if (m.type === 'prepare') return 'prep';
   if (m.type === 'pass') return 'pass';
   if (m.type === 'choose') return 'q:' + m.i;
@@ -626,6 +625,11 @@ function pvNeed(cost, res) { const a = []; for (const r of RESK) { const d = (co
 // what a card does, in a line short enough for its face (the whole text is in the big card); the word in front says when it works
 const PV_WHEN = { traveler: 'Once', production: 'Produces', destination: 'Visit', governance: 'Always', prosperity: 'At the end' };
 const PV_DOES = {
+  attic_moth: 'take 1 of the last 6 discards', crooked_house: '1 pt per empty space, up to 6', long_table: '1 berry per 4 cards, up to 3', juggling_otter: '1 pt per kind of good', puppet_wagon: 'draw 2, or 1 twig', drum_rabbit: '1 pt, 2 if you are behind', ticket_booth: 'shared place: draw 1', grand_finale: '1 pt per colour with 2 cards',
+  candle_hut: '1 wisp', dew_snail: '1 wisp: 2 pts, or 1 berry', mist_tower: '2 pts per wonder, up to 6', lantern_bat: 'clear 1 fog, 2 wisps', fog_cricket: 'candles are free',
+  signal_box: 'drive 3 times a season', stoker_shrew: 'drive the train free', acorn_depot: '1 twig, a berry with a parcel', whistle_wren: 'draw 1, 1 pt with a parcel', platform_stork: '1 pt per parcel, up to 5',
+  ribbon_loom: '1 twig, 1 pt with 3 contests', toffee_toad: 'enter a card, gain 1 berry', jury_bench: '1 pt per contest entered', pumpkin_boar: 'draw 1, enter 1 card free',
+  rope_bridge: 'climbs cost 1 good less', ledge_porter: 'climb 1 step free', herb_terrace: '1 berry, 2 from step 2 on', weather_hare: '1 good you have none of', bell_foundry: '2 pts per bell rung, up to 4', cairn_marmot: 'stack a cairn, draw 1',
   reedlamp_pier: 'gain 1 lantern', lamplighter_newt: 'sail, then draw 1', skiffwrights_shed: 'sail 3 times a season', towpath_heron: '1 lantern, sail once more', regatta_stand: '1 pt per float part, up to 5', crayfish_cook: '1 lantern: 2 berries, 1 token',
   master_lathwright: '1 pt a resin or pebble, max 6', ballad_finch: 'discard up to 5 cards, 1 pt each', reedpunt_toad: '2 twigs per Allotment', tinder_chipmunk: 'repeat 1 green card',
   poultice_badger: 'pay up to 3 berries, 1 pt each', mudpie_jester: 'goes to a rival: -2 pts', chronicle_owl: 'play a card, draw 1', goodman_vole: 'any 1, with Goodwife and Allotment',
@@ -669,6 +673,7 @@ function pvSetTab(v, quiet) {
   if (!quiet) { const p = bd.querySelector('.pv-panel.on'); if (p) { p.classList.remove('pvin'); void p.offsetWidth; p.classList.add('pvin'); } }
   try { const p = bd.querySelector('.pv-panel.on'); if (p) pvFitWords(p); } catch (e) { }   // labels in a panel that was hidden at render are fitted now
   try { meadFix(); } catch (e) { }
+  bd.querySelectorAll('.wpan .wbox').forEach(b => { const g = b.querySelector('.glow'); if (!g || !b.clientHeight) return; const q = b.getBoundingClientRect(), r = g.getBoundingClientRect(); if (r.top < q.top || r.bottom > q.bottom) b.scrollTop += r.bottom - q.bottom + 8; });   // what can be tapped in a box is in view
   pvRects(); if (!quiet) { try { placeFinger(); } catch (e) { } }
 }
 // the meadow row scrolls sideways: bring the card the finger points at (else the first glowing one) fully into view, moving the row as little as possible
@@ -740,11 +745,35 @@ function lapWood(w, h, pts, ph) {
 // ---- the add-on box High Water on the table (rules: water.js, looks: water.css)
 const lanternIc = px => h('span.wlan', { 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24" width="${px}" height="${px}"><path d="M12 1.5v3" stroke="#3b2618" stroke-width="1.6"/><path d="M5 8.5 12 4l7 4.5z" fill="#8a4b2a" stroke="#3b2618" stroke-width="1.3"/><path d="M7 8.5h10l1.2 10H5.8z" fill="#ffd45e" stroke="#3b2618" stroke-width="1.3"/><path d="M4.6 18.5h14.8v3H4.6z" fill="#8a4b2a" stroke="#3b2618" stroke-width="1.3"/></svg>` });
 const skiffIc = (s, px) => h('span.wskiff', { title: pname(s), html: `<svg viewBox="0 0 40 30" width="${px}" height="${Math.round(px * .75)}"><path d="M20 3v16" stroke="#3b2618" stroke-width="1.8"/><path d="M21 4 34 16H21z" fill="#fbf0d0" stroke="#3b2618" stroke-width="1.3"/><path d="M3 18q17 5 34 0-3 10-10 10H13Q6 28 3 18z" fill="${pcolor(s).c}" stroke="#3b2618" stroke-width="1.6"/></svg>` });
-// laptop: the map and the stream share one place on the table; two buttons turn it over, a dot says the other side has a move
+// laptop: the map and the boxes share one place on the table; buttons turn it over, a dot says another side has a move
 function mapSwitch(bd, pPl, okw, mm) {
-  const water = mm.some(m => m.box === 'water'), on = !!UI.wStream; bd.classList.toggle('wshow', on);
-  const b = (k, t, dot) => h('button.wsw' + ((k === 'stream') === on ? '.on' : '') + (dot && (k === 'stream') !== on ? '.hot' : ''), { type: 'button', 'aria-pressed': (k === 'stream') === on ? 'true' : 'false', 'data-a': 'wsw', 'data-v': k }, t);
-  pPl.parentNode.insertBefore(h('div.wsws', b('map', 'Map', okw.size > 0), b('stream', 'Stream', water)), pPl);
+  if (!boxTabs().some(t => t[0] === UI.wPan)) UI.wPan = 'map';
+  const b = (k, t, dot) => { const on = UI.wPan === k; return h('button.wsw' + (on ? '.on' : dot ? '.hot' : ''), { type: 'button', 'aria-pressed': on ? 'true' : 'false', 'data-a': 'wsw', 'data-v': k }, t); };
+  bd.classList.toggle('wshow', UI.wPan !== 'map');
+  pPl.parentNode.insertBefore(h('div.wsws', b('map', 'Map', okw.size > 0), boxTabs().map(([k, t, , box]) => b(k, t, mm.some(m => m.box === box)))), pPl);
+}
+// the add-on boxes in play: [panel, word on its button, the number on it, box]
+const boxView = (b, s) => HB._.withG(G, () => HB.BOX[b].view(s));
+function boxTabs() { return G && G.x ? Object.keys(G.x).filter(b => b === 'water' || HB.BOX[b].view).map(b => { if (b === 'water') return ['stream', 'Stream', G.x.water.pl[focusSeat()].lan, b]; const w = boxView(b, focusSeat()); return [b, w.tab, w.count, b]; }) : []; }
+// one panel for every other box: its rules file says what lies there (HB.BOX[b].view), this draws it
+function boxPanel(p, b, o) {
+  const w = boxView(b, o.fs), moves = new Set(o.mm.map(tgOf)), box = h('div.wbox.pv-scrolly.b-' + b); p.appendChild(box); UI.boxWhy = UI.boxWhy || {};
+  const pawns = l => h('span.wsk', l.map(s => s === 'G' ? h('i.wbear', 'Bear') : pawn(s, 24)));
+  box.appendChild(h('div.whead', w.head.map(x => typeof x === 'string' ? h('span', x) : x.pawns.length ? h('span', x.t, pawns(x.pawns)) : null)));
+  if (w.note) box.appendChild(h('div.wprom', h('b', w.note.h), h('span', w.note.t)));
+  w.groups.forEach(g => {
+    if (!g.rows.length) return; const wrap = h('div.wgrp' + (g.cols === 2 ? '.two' : ''));
+    if (g.h) box.appendChild(h('div.wgh', g.h));
+    g.rows.forEach(r => {
+      const u = r.pic && HBKit.paintedHref(r.pic), e = h((r.tg ? 'button.wland' : 'div.wland.wflat') + (r.on ? '.won' : ''), r.tg ? { type: 'button', 'aria-label': [r.name, r.tag, r.text].filter(Boolean).join(', ') } : {});
+      if (u) e.style.setProperty('--pa', 'url("' + u + '")');
+      if (r.pic || (r.pawns && r.pawns.length)) e.appendChild(h('span.wpic', pawns(r.pawns || [])));
+      e.appendChild(h('span.wtx', h('b', r.name), h('span', r.text), r.tag ? h('span.wtag', r.tag, r.mark ? h('i.wmark' + (r.own != null ? '.built' : ''), r.own != null ? pawns([r.own]) : null, r.mark) : null) : null));
+      if (r.tg && moves.has(r.tg)) { e.classList.add('glow'); o.regTg(r.tg, e); } else if (r.tg) { UI.boxWhy['x:' + r.tg] = r.why; e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'x:' + r.tg); }
+      wrap.appendChild(e);
+    });
+    box.appendChild(wrap);
+  });
 }
 // the five landings from the spring to the lake, the three floats, my promise and my lanterns
 function streamPanel(p, o) {
@@ -820,8 +849,8 @@ function pvRender() {
   // ---- tabs (phone)
   const tabs = h('div.pv-tabs', { role: 'tablist' }); if (tall) col.appendChild(tabs);
   const tabEl = {};
-  const TABS = G.x && G.x.water ? PV_TABS.concat([['stream', 'Stream']]) : PV_TABS;
-  for (const [k, l] of TABS) { const t = h('button.pv-tab', { 'data-a': 'pvtab', 'data-v': k, type: 'button', role: 'tab' }, h('span', l), k === 'stream' ? h('b.pv-tn', G.x.water.pl[fs].lan) : k === 'city' ? h('b.pv-tn', HB.cityCount(G, fs) + '/15') : k === 'meadow' ? h('b.pv-tn', G.meadow.filter(x => x >= 0).length) : k === 'goals' ? h('b.pv-tn', G.bev.concat(G.sev).filter(x => x.o === -1 || x.o == null).length) : h('b.pv-tn', availW(me))); tabEl[k] = t; tabs.appendChild(t); }
+  const BT = boxTabs(), TABS = PV_TABS.concat(BT);
+  for (const [k, l] of TABS) { const t = h('button.pv-tab', { 'data-a': 'pvtab', 'data-v': k, type: 'button', role: 'tab' }, h('span', l), BT.some(t => t[0] === k) ? h('b.pv-tn', BT.find(t => t[0] === k)[2]) : k === 'city' ? h('b.pv-tn', HB.cityCount(G, fs) + '/15') : k === 'meadow' ? h('b.pv-tn', G.meadow.filter(x => x >= 0).length) : k === 'goals' ? h('b.pv-tn', G.bev.concat(G.sev).filter(x => x.o === -1 || x.o == null).length) : h('b.pv-tn', availW(me))); tabEl[k] = t; tabs.appendChild(t); }
   const stage = h('div.pv-stage'); col.appendChild(stage);
   const lap = !tall && !short, side = lap ? h('div.lap-side') : null;   // laptop: city and goals share the right column (lap.css)
   const panel = (k, title) => { const p = h('section.pv-panel', { 'data-p': k, 'aria-label': title }); if (!tall) p.appendChild(h('h2.pv-h', title)); (side && (k === 'city' || k === 'goals') ? side : stage).appendChild(p); return p; };
@@ -847,6 +876,7 @@ function pvRender() {
     else if (tg && qLoc.has(tg)) { e.classList.add('glow'); regTg('q:' + qLoc.get(tg), e); qShown.add(qLoc.get(tg)); }
     else if (tg) { e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'x:' + tg); if (mine) e.classList.add('no'); }
     if (UI.sel && UI.sel.tg === tg) e.classList.add('sel');
+    if (G.x) for (const b in G.x) { const t = HB.BOX[b].mark && HB._.withG(G, () => HB.BOX[b].mark(kind, i)); if (t) { e.classList.add('m-' + b); e.appendChild(h('span.wveil')); e.appendChild(h('span.wmarked', t)); } }   // what an add-on box laid on this place
     if (kind === 'bev' || kind === 'sev') { const ev = (kind === 'bev' ? G.bev : G.sev)[i]; if (ev.o !== -1 && ev.o != null) { e.classList.add('done'); e.appendChild(h('div.pw', pawn(ev.o, 22))); } }
     else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, 4).forEach(s => pw.appendChild(pawn(s, tall ? 30 : !plates ? 26 : big ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
     return e;
@@ -868,7 +898,10 @@ function pvRender() {
   if (tall) gl.appendChild(h('div.pv-sub', 'Cards fit a goal? Send a worker.'));
   const gcell = e => gl.appendChild(h('div.pv-cell', e));
   gcell(tile('journey', 0, true)); G.bev.forEach((x, i) => gcell(tile('bev', i, true))); G.sev.forEach((x, i) => gcell(tile('sev', i, true)));
-  if (G.x && G.x.water) { bd.classList.add('water'); if (!tall) mapSwitch(bd, pPl, okw, mm); streamPanel(panel('stream', 'Stream: sail your skiff'), { fs, v, mm, regTg, lap, qm, qShown }); }
+  if (BT.length) {
+    bd.classList.add('water'); bd.classList.toggle('manybox', BT.length > 1); if (!tall) mapSwitch(bd, pPl, okw, mm);
+    for (const [k, , , b] of BT) { const p = panel(k, b === 'water' ? 'Stream: sail your skiff' : boxView(b, fs).title); p.classList.add('wpan'); if (!tall && UI.wPan === k) p.classList.add('front'); if (b === 'water') streamPanel(p, { fs, v, mm, regTg, lap, qm, qShown }); else boxPanel(p, b, { fs, mm, regTg }); }
+  }
   // ---- meadow: a swipeable row of big readable cards
   const pMe = panel('meadow', 'Meadow: cards anyone can build'), mead = h('div.pv-mead.hscroll'); pMe.appendChild(mead);
   const blocked = G.grim ? G.grim.mb : [];

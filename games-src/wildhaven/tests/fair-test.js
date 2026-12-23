@@ -48,7 +48,7 @@ console.log(`4 head starts: ${n4}/${camp.chapters.length} chapters give the riva
 // 5 beginner scenarios only remove things: the scenario filter returns a SUBSET of the engine's legal moves, in every scenario
 let n5 = 0, n5m = 0;
 camp.chapters.filter(c => /^s\d+$/.test(c.id)).forEach(c => {
-  const G = SC.start(c.id, {}, {}, {}); let k = 0; const r = rng(77 + n5);
+  const G = SC.start(c.id, {}); let k = 0; const r = rng(77 + n5);
   while (!G.over && k++ < 400) { const L = WH.legal(G), F = SC.filter(G, L), ks = new Set(L.map(key)); if (F.some(m => !ks.has(key(m)))) { bad(`scenario ${c.id} filter adds a move`); break; } n5m++; const t = G.pend[G.pend.length - 1]; WH.apply(G, t.seat === 0 ? F[Math.floor(r() * F.length)] : AI.choose(G, 'easy')); }
   n5++; });
 console.log(`5 smaller tables: ${n5} scenarios, ${n5m} positions: the scenario filter only removes moves (never adds or changes one)`);

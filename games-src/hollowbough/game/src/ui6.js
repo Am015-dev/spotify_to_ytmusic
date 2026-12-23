@@ -37,6 +37,7 @@ function renderDrawers() {
 }
 // ---- start screen
 // the add-on boxes switched on at the title (remembered on this device)
+const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
 function boxesOn() { try { return JSON.parse(localStorage.getItem('hb_boxes') || '{}') || {}; } catch (e) { return {}; } }
 function renderStart() {
   const s = $('#start'); s.hidden = false; s.innerHTML = '';
@@ -54,7 +55,7 @@ function renderStart() {
     first ? learn('First game', 'A whole game, explained as you play', true) : null,
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
-      h('div.seg', h('span.lbl', 'Extra box'), h('button.chipb' + (boxesOn().water ? '.on' : ''), { 'data-a': 'box', 'data-v': 'water', type: 'button', 'aria-pressed': boxesOn().water ? 'true' : 'false' }, 'High Water: ' + (boxesOn().water ? 'on' : 'off')))),
+      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', 'Extra boxes: ' + (HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]).join(', ') || 'all off')), h('div.seg', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')))))),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
       first ? null : learn('Learn to play', 'A whole game, explained as you play'),
@@ -98,9 +99,9 @@ document.addEventListener('click', ev => {
     case 'play': { const m = (UI.opt && UI.opt.mode) || (firstTime() ? 'guided' : 'vs'); if (m === 'guided') { if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break; } if (m === 'story') { storyOpen(); break; } if (m !== 'ai' && tutOffer(() => newGame(m))) break; newGame(m); break; }
     case 'learn': tutStart(); break;
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
-    case 'opt': { const mo = $('#start details.more'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
-    case 'wsw': UI.wStream = d.v === 'stream'; snd('click', { vol: .4 }); render(); break;
-    case 'box': { const mo = $('#start details.more'); UI.moreOpen = !!(mo && mo.open); const b = boxesOn(); b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
+    case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
+    case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
+    case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = boxesOn(); b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;
