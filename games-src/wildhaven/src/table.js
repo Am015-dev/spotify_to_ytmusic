@@ -1016,7 +1016,6 @@ var WHT = (function () {
       else if (atHand) { if (R.hand.nextSibling !== R.mat) hh.insertBefore(R.mat, R.hand.nextSibling); }   // the order and its answers stand where I touch: over the hand, under the map ...
       else if (R.mat.previousSibling !== R.acts) R.right.insertBefore(R.mat, R.acts.nextSibling); }   // ... or between the action cards and what they offer
     var th = atHand ? R.mat : R.dock; if (R.tray.parentNode !== th) th.insertBefore(R.tray, atHand ? null : R.purse);
-    R.line.classList.toggle('wht-athand', atHand);
     // (the mat moves first: phone -> PC put the scenario card 'after the mat' while the mat was still outside the left column, which threw and left the PC table half laid out)
     if (ph) { if (R.scn.parentNode !== R.ledge) R.ledge.appendChild(R.scn); } else if (R.scn.parentNode !== R.left) R.left.insertBefore(R.scn, R.mat.parentNode === R.left ? R.mat.nextSibling : R.left.firstChild);
     if (ph) { if (R.seats.parentNode !== R.center || R.center.firstChild !== R.seats) R.center.insertBefore(R.seats, R.center.firstChild); } else if (R.seats.parentNode !== R.left || R.left.firstChild !== R.seats) R.left.insertBefore(R.seats, R.left.firstChild);
@@ -1024,6 +1023,7 @@ var WHT = (function () {
     if (ph && swapped && motion() && big.animate) big.animate([{ transform: 'translateX(' + (view === 'rival' ? 100 : -100) + '%)' }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.2,.8,.25,1)' });   // another park comes in from its owner's side: never a silent swap
     R.boardwrap.classList.toggle('wht-big', big === R.boardwrap); R.rival.classList.toggle('wht-big', big === R.rival);
     trayFill(G, P, mine);
+    [R.line, R.tray.querySelector('.wht-pilltx')].forEach(function (e) { if (e) e.classList.toggle('wht-athand', atHand); });
     drawBoard(G, P, H, true, R.boardwrap, { top: R.ptop, bot: R.pbot }, view !== 'rival');
     drawActs(G, P, H, mine, R.acts); drawDisp(G, P, mine); drawBreak(G); drawScn(G);
     var rivalMap = drawRival(G, P); drawSeats(G, P);
