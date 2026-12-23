@@ -29,7 +29,7 @@ function renderSetup(st) {
   opt('Play the normal computer', 'Tidy quilts and sensible timing', '', function () { UI.lvl = 'normal'; newGame('vs', { lvl: 'normal' }); showGoal(); });
   opt('Play the hard computer', 'Looks ahead at your replies. Beats a naive player about 9 in 10', '', function () { UI.lvl = 'hard'; newGame('vs', { lvl: 'hard' }); showGoal(); });
   }
-  opt('Two players', 'Pass the screen: both quilts stay in the open', '.alt', function () { newGame('hot', {}); showGoal(); });
+  opt('Two players', 'Pass the screen: both quilts stay in the open' + (XT.on.solo ? '. Without the paper rival' : ''), '.alt', function () { newGame('hot', {}); showGoal(); });
   opt('Back', '', '.alt', function () { showStart(); });
   card.appendChild(m); card.insertBefore(xr, XT.on.solo ? m : m.nextSibling); st.innerHTML = ''; st.appendChild(card);
 }

@@ -289,7 +289,7 @@ function doAbbot(){const c=G.cur,p=P(c.p),r=abbotOut(c.p),F=G.fd[r],pts=nbrCount
   lg(`${p.nm} takes the abbot back from the ${FEAT[F.ty]}: ${pts} points.`,'good');fx('score',{r,pts,win:[c.p],by:c.p,fs:fs.map(f=>[f.p,f.k]),early:1});
   for(const f of fs){if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;P(f.p).sup[f.k]++;G.figs.splice(G.figs.indexOf(f),1)}fx('home',r);G.stats.scored['abbot-early']=(G.stats.scored['abbot-early']||0)+1;c.scored.push({r,pts,win:[c.p],ty:F.ty});finishTurn()}
 function figsIn(root){return G.figs.filter(f=>find(f.s)===root)}
-function isFol(k){return k==='f'||k==='big'||k==='abb'||k==='may'||k==='car'||k==='shw'}
+function isFol(k){return k==='f'||k==='big'||k==='abb'||k==='may'||k==='car'||k==='shw'||k==='ph'}
 // figures in the list go home; then masons and hogs left on the same roots without a follower of their owner go home too
 function sendHome(list){const roots=new Set(list.map(f=>find(f.s)));for(const f of list){P(f.p).sup[f.k]++;shepHome(f);G.figs.splice(G.figs.indexOf(f),1)}
   for(const r of roots)for(const g of figsIn(r).slice()){if(g.k!=='bld'&&g.k!=='pig')continue;if(figsIn(r).some(q=>q.p===g.p&&isFol(q.k)))continue;P(g.p).sup[g.k]++;G.figs.splice(G.figs.indexOf(g),1)}}
