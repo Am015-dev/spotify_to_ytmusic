@@ -42,8 +42,7 @@ on('flown',(s,m,green,k)=>{if(!up(s,'t_loop')||!m||m.t!=='B'||m.s!==3||s.stress|
 on('acted',(s,a,was,k)=>{if((a!=='BO'&&a!=='BR'&&a!=='EH')||!up(s,'t_arrow'))return k();const l=[s].concat(friendsOf(s)).filter(o=>within(o,s,1)).flatMap(o=>enemiesOf(s).filter(e=>lockOn(e,o)).map(e=>({k:o.id+'|'+e.id,l:`${o.name}: lose ${e.name}'s lock`,o,e})));if(!l.length)return k();const go=x=>{if(x){dropLock(x.e,x.o);mark('arrow');lg(s.side,`${sname(s)} breaks ${sname(x.e)}'s lock on ${sname(x.o)}.`)}k()};
   if(isHuman(s.side))return ask(s.side,'arrow','Black Arrow','Remove which enemy lock?',l.map(x=>({k:x.k,l:x.l})).concat([{k:'-',l:'None'}]),a=>go(l.find(x=>x.k===a)));go(l[0])});
 on('acted',(s,a,was,k)=>{if(a==='SA'&&up(s,'u_burnout')&&!SHIPS[s.type].acts.includes('SA')){useUp(s,'u_burnout');mark('burnout');lg(s.side,`${sname(s)}'s booster burns out.`)}k()});
-on('actStress',s=>up(s,'u_warm')&&s.stress<=2?'move':false);
-on('actList',(l,s)=>s.stress>0&&!pilotHas(s,'tamsin')&&!HK.actStress.some(f=>f(s)===true)&&up(s,'u_warm')&&s.stress<=2?l.filter(a=>a.a==='BO'||a.a==='BR'):l);
+on('stressOK',s=>up(s,'u_warm')&&s.stress<=2?['BO','BR']:[]);
 on('lateStress',s=>up(s,'u_record')&&!s.bumped&&!s.rockHit);
 on('endStart',s=>{const u=s.ups.find(u=>u.id==='u_suri'&&!u.gone);if(u&&s.focus>0){s.focus--;u.store=(u.store||0)+1;mark('suristore');lg(s.side,`${sname(s)} saves a focus token on ${UPGRADES.u_suri.n}.`)}});// the token would be lost otherwise: always saved
 on('startCombat',(s,k)=>{const u=s.ups.find(u=>u.id==='u_suri'&&!u.gone);if(!u||!u.store)return k();may(s,'surib','Suri Dunn',`Take a saved focus token? ${u.store} left.`,'Take 1','Save it',!s.focus,()=>{u.store--;mark('suritake');gainFocus(s,1);k()},k)});

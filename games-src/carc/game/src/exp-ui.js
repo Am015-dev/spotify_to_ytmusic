@@ -628,7 +628,6 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'ci',pic:'circus',n:'Circus and acrobats',t:'20 tiles. Followers near the tent score. Stack acrobats.'},{k:'sg',pic:'camp',n:'Besieged towns',t:'4 tiles. These towns pay half, but their farmers double.'},{k:'sk',pic:'camp',n:'Camps',t:'6 more tiles for besieged towns.'},{k:'sh',pic:'shrine',n:'Shrines',t:'5 tiles. A shrine and a priory race for the points.'},{k:'fe',pic:'firework',n:'Festival',t:'10 tiles. Take any figure of yours back home.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);

@@ -37,12 +37,42 @@ const isRiver=t=>TT[t].V.length>0;
 // the garden is a feature only when the abbots play: without them its segment does not exist (old saves count on that)
 const TSEG0=TSEG.map(a=>a.filter(s=>s.ty!=='G'));const segsOf=t=>G&&G.ex.abb?TSEG[t]:TSEG0[t];
 const ring=t=>TT[t].mon||(TT[t].gar&&G.ex.abb);   // a tile that waits for eight neighbours
-const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster'};
+const FIGN={
+  f:'follower',
+  big:'champion',
+  bld:'mason',
+  pig:'hog',
+  abb:'abbot',
+  may:'reeve',
+  car:'cart',
+  brn:'granary',
+  shp:'shepherd',
+  shw:'showmaster',
+  };
 // the hills box (switch ex.hi): the sheep bag; 0 is the wolf. A shepherd draws one token at random when he is put down (see doShepherd).
 const SHEEP_BAG=[1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,0,0];
 const ROLE={C:'follower',R:'follower',M:'follower',F:'farmer',G:'abbot'};
 const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
-const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys',sp:'Bridges',hi:'Hills',ci:'Circus',sg:'Sieges',sk:'Camps',sh:'Shrines',fe:'Festival'};
+const SETN={
+  base:'Base game',
+  river:'River',
+  ic:'Taverns',
+  tb:'Merchants',
+  abb:'Abbots',
+  wy:'Wyrm',
+  kr:'Crown',
+  tw:'Towers',
+  ab:'Abbeys',
+  sp:'Bridges',
+  hi:'Hills',
+  ci:'Circus',
+  sg:'Sieges',
+  sk:'Camps',
+  sh:'Shrines',
+  fe:'Festival',
+  cs:'Field signs',
+  c2:'More field signs',
+  };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
@@ -54,6 +84,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
+  if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
   if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
    if(ex.hi)G.bag=SHEEP_BAG.slice();   // the hills box: the sheep bag (see drawSheep)
    // the circus box (switch ex.ci): the ring tile holds the tent; the bag gives each circus tile its value (see scoreCircus)
@@ -212,11 +243,11 @@ function escOpen(r){const F=G.fd[r];for(const k of F.tiles){const T=G.tiles[k];i
   return false}
 // the escape: the follower goes home without points; the step stays 'fig' (no figure of the turn)
 function doEsc(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);
-  if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;
+  sprGone(f);
   c.esc=1;lg(`${p.nm}’s ${FIGN[f.k]} slips out of the besieged town and goes home.`,'good');fx('esc',{p:c.p});sendHome([f])}
 // the festival: a figure of mine goes home from the map, without points; it is the figure of the turn
 function doBack(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);
-  if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;
+  sprGone(f);
   lg(`${p.nm}’s ${FIGN[f.k]} goes home for the festival.`,'big');fx('back',{p:c.p});sendHome([f]);finishTurn()}
 // a bridge over a field: the tile k gets the bridge kind on world axis a (0 north-south, 1 east-west)
 function canBridge(k,a){const T=G.tiles[k];if(!T||TT[T.t].br||isRiver(T.t))return false;if(acrOn(k).length)return false;const d=TT[T.t],la=(a-T.r+4)%2;
@@ -330,7 +361,7 @@ function doFlock(m){const c=G.cur,f=G.figs.find(q=>q.p===c.p&&q.k==='shp'),r=fin
 // wyrm-era choices: the lady calls a follower home; a follower steps through the magic gate; a follower becomes the sprite
 function doLady(m){const c=G.cur,f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p),o=P(f.p);
   lg(`${P(c.p).nm} lets the lady call ${f.p===c.p?'an own knight':'a knight of '+o.nm} home.`,'good');fx('ladyhome',{k:G.sk[f.s],fs:[[f.p,f.k]]});
-  if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;sendHome([f]);finishTurn()}
+  sprGone(f);sendHome([f]);finishTurn()}
 function doGate(m){if(m.ac!=null){const c=G.cur,p=P(c.p);p.sup.f--;(G.acr[m.ac]=G.acr[m.ac]||[]).push(c.p);c.figPlaced={k:'acro',ac:m.ac};lg(`${p.nm} steps through the magic gate onto an acrobat tile.`);fx('acro',{k:m.ac,p:c.p});finishTurn();return}
   const c=G.cur,p=P(c.p),ty=TSEG[G.tiles[G.sk[m.s]].t][G.sl[m.s]].ty;p.sup[m.k]--;G.figs.push({p:c.p,k:m.k,s:m.s});c.figPlaced={k:m.k,s:m.s};
   lg(`${p.nm} steps through the magic gate onto the ${FEAT[ty]}.`);fx('fig',G.sk[m.s]);finishTurn()}
@@ -356,6 +387,7 @@ function finishTurn(){const c=G.cur;
   afterKeeps()}
 function afterKeeps(){const c=G.cur;
   payKeeps();
+  const sk=signDue(c);if(sk){c.sgn=1;G.sq={kind:sk,add:null,ask:[]};G.step='sign';lg(`The sign on “${TT[G.tiles[c.k].t].n}” calls on the ${SIGNW[sk]}.`,'big');return}
   if(c.carts&&c.carts.length){c.carts.sort((a,b)=>(a.p-c.p+G.np)%G.np-(b.p-c.p+G.np)%G.np);nextCart();return}
   endTurn()}
 // keeps pay out: a keep built in an earlier turn scores once, from the best finished feature of this turn that touches its six squares
@@ -376,6 +408,35 @@ function doKeep(m){const c=G.cur,e=c.keepQ[0],r=e.r;
   else{e.win.shift();if(!e.win.length){c.keepQ.shift();completeNow(r)}}
   if(c.keepQ.length)return;
   G.step=null;afterKeeps()}
+// ---------- field signs (switches cs and c2) ----------
+// A tile with a sign (TT[t].sign: 's' shield, 'f' fork, 'c' club) lying on the map at the end of the turn calls on the followers of its kind:
+// 's' a town, 'f' a field, 'c' a road (the ty of the feature a follower stands on). G.sq={kind,add,ask}: add null until the mover chooses;
+// add 1: each asked seat may add a follower (k 'f') on a feature where it has one of the kind; add 0: each asked seat takes one such follower home.
+const SGK={C:'s',F:'f',R:'c'},SIGNW={s:'towns',f:'fields',c:'roads'};
+const sgKind=f=>{const F=G.fd[find(f.s)];return F?SGK[F.ty]:undefined};
+const sgFigs=(p,kind)=>G.figs.filter(f=>f.p===p&&isFol(f.k)&&sgKind(f)===kind);
+// the sign step is due once per turn: the turn's tile has a sign, and some follower of its kind stands on the map
+function signDue(c){if(!(G.ex.cs||G.ex.c2)||c.sgn||c.k==null||!G.tiles[c.k])return null;const kind=TT[G.tiles[c.k].t].sign;
+  if(!kind||!G.figs.some(f=>isFol(f.k)&&sgKind(f)===kind))return null;return kind}
+// a sprite names a figure by s+k+p: it leaves with the figure only when no other figure of that id stays on the map
+function sprGone(f){const id=''+f.s+f.k+f.p;if(G.spr&&G.spr.id===id&&!G.figs.some(q=>q!==f&&q.s+q.k+q.p===id))G.spr.id=null}
+function signMoves(s){const q=G.sq;if(q.add==null)return [{act:'sign',add:1},{act:'sign',add:0}];
+  const mine=sgFigs(s,q.kind),o=[];
+  if(q.add===0){const seen=new Set();for(const f of mine){const id=f.s+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'stake',s:f.s,k:f.k})}}return o}
+  if(P(s).sup.f>0)for(const seg of [...new Set(mine.map(f=>f.s))])o.push({act:'sadd',s:seg,k:'f'});
+  return o.concat([{act:'spass'}])}
+function doSign(m){const q=G.sq,c=G.cur;q.add=m.add;q.ask=[];
+  for(let i=1;i<=G.np;i++){const p=(c.p+i)%G.np;if(!sgFigs(p,q.kind).length)continue;if(m.add===1&&!(P(p).sup.f>0))continue;q.ask.push(p)}
+  lg(m.add===1?`${P(c.p).nm} lets the seats with a follower there add one more.`:`${P(c.p).nm} lets the seats with a follower there take one home.`,'big');
+  fx('sign',{p:c.p,add:m.add,kind:q.kind});
+  if(!q.ask.length)signDone()}
+function doSadd(m){const pi=G.sq.ask[0],p=P(pi),ty=G.fd[find(m.s)].ty;p.sup.f--;G.figs.push({p:pi,k:'f',s:m.s});
+  lg(`${p.nm} adds a follower to the ${FEAT[ty]}.`,'good');fx('fig',G.sk[m.s]);signAnswer()}
+function doStake(m){const pi=G.sq.ask[0],p=P(pi),f=G.figs.find(q=>q.p===pi&&q.s===m.s&&q.k===m.k);
+  sprGone(f);   // the sprite leaves with the figure it names, unless another figure of that id stays
+  lg(`${p.nm}’s ${FIGN[f.k]} goes home.`,'bad');fx('home',find(f.s));sendHome([f]);signAnswer()}
+function signAnswer(){const q=G.sq;q.ask.shift();if(!q.ask.length)signDone()}
+function signDone(){G.sq=null;G.step=null;afterKeeps()}
 // a bridge-box keep: a finished town of exactly two tiles, each side of it a single open edge
 function isHamlet(r){const F=G.fd[r];if(!F||F.ty!=='C'||F.tiles.length!==2)return false;
   for(let g=0;g<G.par.length;g++){if(find(g)!==r)continue;const t=G.tiles[G.sk[g]].t;const s=TSEG[t][G.sl[g]];if(s&&s.e.length!==1)return false;if(SIDESEG2[t].some(x=>x>=0))return false}
@@ -563,7 +624,7 @@ function capMoves(q){const [x,y]=unkey(q),W=G.tow[q],tiles=[q],o=[];
 // a figure leaves the map: a rival's goes to the captor's prisoners, anyone else's goes home; masons and hogs left alone go home too
 function retire(owner,k,by){if(by!=null&&owner!==by)P(by).pris.push({p:owner,k});else P(owner).sup[k]++}
 function leaveMap(list,by){const roots=new Set(list.map(f=>find(f.s)));
-  for(const f of list){if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;shepHome(f);G.figs.splice(G.figs.indexOf(f),1);retire(f.p,f.k,by)}
+  for(const f of list){sprGone(f);shepHome(f);G.figs.splice(G.figs.indexOf(f),1);retire(f.p,f.k,by)}
   for(const r of roots)for(const g of figsIn(r).slice()){if(g.k!=='bld'&&g.k!=='pig')continue;if(figsIn(r).some(q=>q.p===g.p&&isFol(q.k)))continue;P(g.p).sup[g.k]++;G.figs.splice(G.figs.indexOf(g),1)}}
 function doCap(m){const c=G.cur,f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p),k=G.sk[f.s];
   lg(f.p===c.p?`${P(c.p).nm} calls own ${FIGN[f.k]} back from the feature.`:`${P(c.p).nm} takes a ${FIGN[f.k]} of ${P(f.p).nm} prisoner.`,'good');
@@ -749,7 +810,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&nbrCount(x+dx,y+dy)===8)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;if(G.step==='keep')return G.cur.keepQ[0].win[0];return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -760,6 +821,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='wyrm')return wyrmDirs().map(d=>({act:'wyrm',d}));
   if(G.step==='cart')return G.cur.carts[0].to.map(s=>({act:'cart',s})).concat([{act:'cart',s:-1}]);
   if(G.step==='keep')return [{act:'keep',yes:1},{act:'keep',yes:0}];if(G.step==='baz')return bazMoves();
+  if(G.step==='sign')return signMoves(s);
   if(G.step==='flock')return [{act:'flock',go:1},{act:'flock',go:0}];return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
@@ -771,10 +833,39 @@ function isLegal(m,s){
   return canPlace(G.cur.t,m.r,m.x,m.y)}return validMoves(s).some(x=>same(x,m))}
 function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==sideToAct()||!m||!isLegal(m,s))return {success:false,error:'illegal move '+JSON.stringify(m)};
   const before=G.cur;
-  switch(m.act){case 'place':doPlace(m);break;case 'fig':doFig(m);break;case 'abb':doAbbot();break;case 'skip':finishTurn();break;case 'wyrm':doWyrm(m);break;
-     case 'lady':doLady(m);break;case 'gate':doGate(m);break;case 'spr':doSpr(m);break;
-      case 'acro':doAcro(m);break;case 'pyr':doPyr(m);break;case 'capacro':doCapAcro(m);break;
-     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break;case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}case 'abbey':doAbbey(m);break;case 'pass':abAdvance();break;case 'cart':doCart(m);break;case 'barn':doBarn(m);break;case 'bridge':doBridge(m);break;case 'esc':doEsc(m);break;case 'back':doBack(m);break;case 'keep':doKeep(m);break;case 'flock':doFlock(m);break;case 'pick':case 'bid':case 'nobid':case 'take':case 'sell':doBaz(m);break}
+  switch(m.act){
+    case 'place':doPlace(m);break;
+    case 'fig':doFig(m);break;
+    case 'abb':doAbbot();break;
+    case 'skip':finishTurn();break;
+    case 'wyrm':doWyrm(m);break;
+    case 'lady':doLady(m);break;
+    case 'gate':doGate(m);break;
+    case 'spr':doSpr(m);break;
+    case 'acro':doAcro(m);break;
+    case 'pyr':doPyr(m);break;
+    case 'capacro':doCapAcro(m);break;
+    case 'tower':doTower(m);break;
+    case 'top':doTop(m);break;
+    case 'cap':doCap(m);break;
+    case 'captop':doCaptop(m);break;
+    case 'nocap':doNocap(m);break;
+    case 'buy':doBuy(m);break;
+    case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}
+    case 'abbey':doAbbey(m);break;
+    case 'pass':abAdvance();break;
+    case 'cart':doCart(m);break;
+    case 'barn':doBarn(m);break;
+    case 'bridge':doBridge(m);break;
+    case 'esc':doEsc(m);break;
+    case 'back':doBack(m);break;
+    case 'keep':doKeep(m);break;
+    case 'flock':doFlock(m);break;
+    case 'sign':doSign(m);break;
+    case 'sadd':doSadd(m);break;
+    case 'stake':doStake(m);break;
+    case 'spass':signAnswer();break;
+    case 'pick':case 'bid':case 'nobid':case 'take':case 'sell':doBaz(m);break}
   UI.mv={p:s,m,k:before.k};
   if(typeof onMoveDone==='function')onMoveDone(m,s,before);
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
@@ -805,7 +896,7 @@ function checkInvariants(){const v=[];if(!G)return v;
   // granaries: a field with a granary holds no follower once the turn is scored
   // (checked once the turn is scored: while a figure is chosen or the wyrm walks, a joined field may still hold farmers)
   if(G.ex.sp){const kp=G.pl.reduce((a,p)=>a+p.kee,0)+G.keeps.length;if(kp!==G.keepTotal)v.push(`keeps ${kp} != ${G.keepTotal}`)}
-  if(G.ex.ab&&!['fig','wyrm','cap','keep'].includes(G.step)){for(const f of G.figs)if(f.k==='brn'&&figsIn(find(f.s)).some(q=>isFol(q.k)))v.push('follower on a field with a granary')}
+  if(G.ex.ab&&!['fig','wyrm','cap','keep','flock'].includes(G.step)){for(const f of G.figs)if(f.k==='brn'&&figsIn(find(f.s)).some(q=>isFol(q.k)))v.push('follower on a field with a granary')}
   if(G.wyr&&G.wyr.at!=null&&G.step!=='wyrm'){for(const f of G.figs)if(f.k!=='brn'&&G.sk[f.s]===G.wyr.at&&!(G.cur&&G.cur.k===G.wyr.at&&G.step==='fig'))v.push('figure on the wyrm tile '+G.wyr.at)}
   // the acrobats: at most three per stack, only on open acrobat tiles
   if(G.acr)for(const k in G.acr){const L=G.acr[k];if(!L.length)continue;if(L.length>3)v.push('more than three acrobats on '+k);
