@@ -89,8 +89,8 @@
     win: function (Q) { return Q.clear(); }, unlock: [310], reward: { xp: 20, shop: D.SHOP_AT[9].slice() } });
 
   // ----- the drains -----
-  var R1 = { t: 'trap', mark: 'A' }, R2 = { t: 'trap', mark: 'B' };
-  add(10, { n: 'The Clockwork Garden', act: 3, look: 'belfry', blast: 1, place: 'A rich man\'s garden', kind: 'Cross it alive', mins: 35, goal: { t: 'kill', text: 'Defeat every foe' }, note: 'The traps walk. Whoever sets one off, everybody beside it is hurt too.',
+  var R1 = { t: 'trap', tc: 'poi', td: 0, mark: 'A' }, R2 = { t: 'trap', mark: 'B' };
+  add(10, { n: 'The Clockwork Garden', act: 3, look: 'belfry', blast: 1, place: 'A rich man\'s garden', kind: 'Cross it alive', mins: 35, goal: { t: 'kill', text: 'Defeat every foe' }, note: 'Traps in the first room hurt everybody beside them too. The poison in the second walks down. The traps in the third follow you.',
     intro: ['Hedges, statues, a little orchestra. The host waves from a balcony, far away.', 'The paving stones click. Then they start to move.'],
     outro: ['The balcony is empty. A card on the chair: Well played. The town drowns all the same.', 'At home the watch is waiting. Robes have been seen in the drains.'],
     lines: { start: ['Ratter: Who builds this? I want to shake his hand. Then his neck.', 'Warden: Count the traps. Every round, count them again.'], door: [['Ratter: These walk in rows. Stand between.'], ['Lamp: These follow us.']] },
@@ -109,7 +109,7 @@
       { on: 'end', every: 1, if: function (Q) { return Q.fired(0); }, do: function (Q) { Q.current(); } }],
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.fired(0) && Q.allOut(); }, unlock: [313, 319], reward: { item: 'i28' } });
 
-  add(12, { n: 'Six Pillars', act: 3, look: 'chapel', place: 'The dry drain', kind: 'Break the pillars', mins: 35, goal: { t: 'pub', text: 'Break all 6 pillars' }, closes: [311],
+  add(12, { n: 'Six Pillars', act: 3, look: 'chapel', place: 'The dry drain', kind: 'Break the pillars', mins: 35, goal: { t: 'pub', text: 'Break all 6 pillars' }, note: 'The two great pillars hurt whoever strikes them, from near or far.', closes: [311], thorns: { c1: 1, c2: 1 },
     intro: ['The other branch is dry, and swept. Somebody keeps house down here.', 'The pillars are warm. There are faces in them, just under the wax.'],
     outro: ['The roof holds. The song does not. In the quiet you hear a cart, not far, and a lot of glass.'],
     lines: { start: ['Lamp: Someone stands inside each one.', 'Warden: Then we will meet them. Swing.'], door: [['Ringer: They rehearse in there. All of them.']] },
@@ -163,7 +163,7 @@
       { on: 'start', say: 'The last wave. These burst, and then it is quiet.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
     win: function (Q) { return Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
 
-  add(17, { n: 'The Unlit', act: 4, boss: 'unlit', look: 'void', place: 'The bottom of everything', kind: 'Boss', mins: 40, goal: { t: 'pub', text: 'Defeat the Unlit' }, note: 'Once you stand before it, a ghoul comes every round.',
+  add(17, { n: 'The Unlit', act: 4, boss: 'unlit', look: 'void', place: 'The bottom of everything', kind: 'Boss', mins: 40, goal: { t: 'pub', text: 'Defeat the Unlit' }, note: 'The last door is a gap: it costs 4 moves to cross. Once it is open, a ghoul comes every round.', toll: 3,
     intro: ['The stair ends where the light does. Nobody built this part.', 'Seven missing people, a hundred lost monks, and one thing that ate them all.'],
     outro: ['It goes out the way a candle does. A thread of smoke, and then nothing at all.', 'You climb for an hour. At the top it is a perfectly ordinary Tuesday.'],
     lines: { start: ['Lamp: My flame bends that way. So we go that way.', 'Warden: Whatever it says, keep walking.'], door: [['Ringer: They wear chains. Somebody was afraid of them.'], ['Lamp: There. Do not look for its face. It has not got one.']], boss: 'Unlit: You carried your little fires so far. Put them down.' },
@@ -173,14 +173,14 @@
     win: function (Q) { return Q.killed('unlit') > 0; }, unlock: [], reward: { gold: 30, xp: 25 } });
 
   // ----- off the road -----
-  add(18, { n: 'The Strongrooms', act: 3, side: 1, look: 'salt', place: 'Under a rich man\'s house', kind: 'Rob it and run', mins: 25, goal: { t: 'pub', text: 'Open one chest for each hero, then all to the EXIT' }, note: 'Every chest wakes a stone guard.',
+  add(18, { n: 'The Strongrooms', act: 3, side: 1, look: 'salt', place: 'Under a rich man\'s house', kind: 'Rob it and run', mins: 25, goal: { t: 'pub', text: 'Open one chest for each hero, then all to the EXIT' }, note: 'Every chest wakes a stone guard. All must stand on the EXIT at the same time. If any hero drops out, you lose.',
     intro: ['The dry drain runs under the finest house on the hill. Four strongrooms, no watchmen.', 'No watchmen that you can see.'],
     outro: ['You count it twice on the way home. The statues at the gate have turned to look after you.'],
     lines: { start: ['Ratter: One each. Then we leave. I mean it. I never mean it, but I mean it.', 'Warden: This is stealing. From a thief. Fine.'], door: [['Ratter: Hello, beautiful.'], ['Ringer: Did that statue just sneeze?'], ['Warden: That is enough. Is that enough?'], ['Ratter: Last one. Probably.']] },
     foes: {}, legend: { 1: { rm: 1 }, 2: { rm: 2 }, t: { tr: 7 }, u: { tr: 6 }, v: { tr: 2 }, w: { tr: 13 } },
     map: ['  .XXXX.   ', ' ..SSSS..  ', '..1.B...o. ', '####.######', '.t#.....#u.', '..D..A..D..', '.^#.o.o.#..', '###.....###', '..#..^..#^.', 'v.D.....D..', '..#..o..#.w'],
     rules: [2, 6, 7, 13].map(function (n) { return { if: function (Q) { return Q.opened(n); }, do: function (Q) { Q.place('ogre 1e', 'A'); } }; }).concat([{ say: 'The gate guards wake as well. Run.', if: function (Q) { return Q.chests() >= Q.C; }, do: function (Q) { Q.place('ogre 1n / 1n / 1e', 'B'); Q.place('ogre 1n / 1e / 1e', 'B'); } }]),
-    win: function (Q) { return Q.chests() >= Q.C && Q.allOut(); }, unlock: [], reward: { xp: 10 } });
+    lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.chests() >= Q.C && Q.allOut(); }, unlock: [], reward: { xp: 10 } });
 
   add(19, { n: 'Four Nests', act: 3, side: 1, look: 'kennel', place: 'The oldest drain', kind: 'Break the nests, take what is in them', mins: 40, goal: { t: 'pub', text: 'Break all 4 nests and take what they hide' },
     intro: ['Behind the lever an older drain runs on, narrow and lined with fur.', 'They have been stealing for years. They are proud of it.'],
@@ -222,16 +222,16 @@
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.round > 1 && Q.foes('matron') > 0; }, do: function (Q) { Q.wound('matron', Math.floor(Q.C / 2)); Q.place('spider 2n / 1n+1e / 2e', '#matron'); } }],
     lose: function (Q) { return Q.out('warden') && 'The Wickwarden is down.'; }, unlock: [], reward: { item: 'i33' } });
 
-  add(23, { n: 'The Ring', act: 3, side: 1, hero: 'ringer', solo: 1, look: 'belfry', place: 'The market square', kind: 'One hero alone', mins: 20, goal: { t: 'pub', text: 'Beat all three rounds of the contest' }, note: 'The Bellringer fights alone. The others may shout.',
+  add(23, { n: 'The Ring', act: 3, side: 1, hero: 'ringer', arena: 7, look: 'belfry', place: 'The market square', kind: 'One fights, the others cheer', mins: 25, goal: { t: 'pub', text: 'Beat all three rounds of the contest' }, note: 'The side with more fans hits harder: half the difference. A foe that hurts the Bellringer turns a fan away. The others stand behind the fans: strike or heal a red fan to win him back. If they hurt a foe themselves, a fan turns away. If the Bellringer drops out, you lose.',
     intro: ['A contest in the square: one fighter, three rounds, one prize. The Bellringer\'s name is on the list already.', 'It is on the list four times.'],
     outro: ['The crowd carries the Bellringer twice round the fountain and drops them only once.'],
-    lines: { start: ['Ringer: Hello, everyone! Hold my drink. No, you. No, you!'] },
-    foes: { a: 'mother 2n+2e' },
-    map: [' ...S... ', '..S...S..', '...o.o...', '.........', '..o...o..', '.a.....a.', '..C.o.C..', ' .aBEa.. '],
+    lines: { start: ['Ringer: Hello, everyone! Hold my drink. No, you. No, you!', 'Ratter: We are up here with the pies. Hit him left!'] },
+    foes: { a: 'mother 2n+2e' }, legend: { R: { rm: 1, me: 1 }, F: { fan: 1 } },
+    map: [' .aBEa.. ', '..C.o.C..', '.a.....a.', '..o...o..', '.........', '...o.o...', '  ..R..  ', 'oFFFFFFFFo', '.S.S..S.S.', ' ........ '],
     rules: [{ on: 'start', say: 'Second round!', if: function (Q) { return !Q.foes(); }, do: function (Q) { Q.place('spider 2n', 'C'); Q.place('bandit 1e', 'B'); } }, { on: 'start', say: 'Last round. It is made of stone.', if: function (Q) { return Q.fired(0) && !Q.now(0) && !Q.foes(); }, do: function (Q) { Q.place('ogre 1e', 'E'); } }],
-    win: function (Q) { return Q.fired(1) && !Q.foes(); }, unlock: [], reward: { item: 'i34' } });
+    lose: function (Q) { return Q.out('ringer') && 'The Bellringer is down.'; }, win: function (Q) { return Q.fired(1) && !Q.foes(); }, unlock: [], reward: { item: 'i34' } });
 
-  add(24, { n: 'Three Wards', act: 3, side: 1, hero: 'lamp', look: 'void', place: 'Black sand by the sea', kind: 'Guard the wards', mins: 35, goal: { t: 'pub', text: 'Keep the 3 wards standing. Beat every wave' }, note: 'If one ward falls, or the Lamplighter drops out, you lose. The sand hurts when a round ends. You may lose cards to save a ward.',
+  add(24, { n: 'Three Wards', act: 3, side: 1, hero: 'lamp', look: 'void', place: 'Black sand by the sea', kind: 'Guard the wards', mins: 35, goal: { t: 'pub', text: 'Keep the 3 wards standing. Beat every wave' }, note: 'If one ward falls, or the Lamplighter drops out, you lose. Whoever stands on the black sand when a round ends is hurt. You may lose cards to save a ward.', sand: 4,
     intro: ['There is a beach where the sand is black and the wind has teeth. The Lamplighter plants three lamps in it.', 'Then the wind stands up.'],
     outro: ['The wind lies down. The Lamplighter stays behind a while, to be sure, or to say goodbye.'],
     lines: { start: ['Lamp: Three lamps. If one goes out, this all comes to town.', 'Warden: Then none goes out. Take a side.'] },
@@ -239,16 +239,16 @@
     map: ['A...a..C..B', '..a....a...', '..o.....o..', '.a..SS..a..', '...g..g....', '..S....S...', '....SgS....', 'E.o....o..E', '...a.a.....', 'A.........B'],
     rules: [{ on: 'start', say: 'The wind stands up again.', if: function (Q) { return Q.round > 1 && !Q.foes(); }, do: function (Q) { Q.place('hush 2n / 2n / 2e', 'A'); Q.place('hush 2n / 2e / 2e', 'B'); Q.place('thrall 1n / 1e / 1e', 'C'); } },
       { on: 'start', say: 'One last time.', if: function (Q) { return Q.fired(0) && !Q.now(0) && !Q.foes('thrall'); }, do: function (Q) { Q.place('thrall 1n / 1e / 1e', 'C'); Q.place('thrall 2n / 2n / 2e', 'E'); } },
-      { on: 'end', every: 1, if: function () { return true; }, do: function (Q) { Q.hurtAll(Math.floor(Q.L / 2)); } }],
+      { on: 'end', every: 1, if: function () { return true; }, do: function (Q) { Q.sand(1 + Math.ceil(Q.L / 2)); } }],
     lose: function (Q) { return Q.gone('ward') ? 'A ward lamp went out.' : Q.out('lamp') && 'The Lamplighter is down.'; }, win: function (Q) { return Q.fired(1) && !Q.foes(); }, unlock: [], reward: { item: 'i35' } });
 
-  add(25, { n: 'Bring the House Down', act: 3, side: 1, hero: 'ratter', hard: { monk: 1 }, look: 'foundry', place: 'A condemned house', kind: 'Wreck it and get out', mins: 40, goal: { t: 'pub', text: 'Break all 12 pillars, then every hero to the EXIT' }, note: 'When a room\'s pillars are gone, it falls: 10 damage to every hero inside. Monks only die with their room. If any hero drops out, you lose.',
+  add(25, { n: 'Bring the House Down', act: 3, side: 1, hero: 'ratter', hard: { monk: 1 }, look: 'foundry', place: 'A condemned house', kind: 'Wreck it and get out', mins: 40, goal: { t: 'pub', text: 'Break all 12 pillars, then every hero to the EXIT' }, note: 'When a room\'s pillars are gone, it falls at the end of the round, doors and all: 10 damage to every hero inside. Monks only die with their room. If any hero drops out, you lose.',
     intro: ['The Ratcatcher\'s old boss has a house that needs to stop being a house.', 'Three crews have tried. They all say the walls sang.'],
     outro: ['Dust, a long groan, and then a very nice view of the harbour.', 'The monks go up with the dust. One of them waves.'],
     lines: { start: ['Ratter: Twelve pillars. Start at the back, or you will be under it.', 'Warden: Nobody stands about when it cracks.'], door: [['Lamp: They cannot be hurt. They are part of the house.'], ['Ringer: How many more rooms? Lovely!'], ['Ratter: This is the back. We start here.']] },
     foes: { a: 'monk 1n / 2n / 2n', b: 'monk 1n / 1n / 2n; bandit 1n / 2n / 2n; rat 2n+1e / 5n / 2n+3e', c: 'monk 1e / 1n+1e / 2n+1e', d: 'monk 1n / 1n / 2n; rat 2n+1e / 1n+3e / 4e' }, legend: { g: thing('Pillar', 'pillar', function (L, C) { return L + C; }) },
     map: ['  XXXXX  ', ' .SSSSS. ', ' g.a.a.g ', '####D####', ' .g.g.bb ', 'b..g.g..b', ' bb.b.bb ', '####D####', ' .gc.cg. ', '....c....', '####D####', ' .gg.gg. ', 'd.d...d.d', ' .d...d. '],
-    rules: [1, 2, 3, 4].map(function (n) { return { say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
+    rules: [1, 2, 3, 4].map(function (n) { return { on: 'end', say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.gone('pillar') >= 12 && Q.allOut(); }, unlock: [], reward: { item: 'i36' } });
 
   // what each of the first five adds, in the order of the published learning book; the engine leaves out what is not taught yet (pubcamp.js)

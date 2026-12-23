@@ -54,6 +54,7 @@
     else if (h.t === 'trap') { n = 'Trap'; t.push((h.td != null ? h.td : D.trapDmg(G.L)) + ' damage' + (h.tc ? ' and ' + D.COND_NAME[h.tc] : '') + ', then it is gone.'); }
     else if (h.t === 'haz') { n = D.SCEN[G.sc].reg === 'foundry' ? 'Molten copper' : 'Brine'; t.push(Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you step in.'); }
     else if (h.t === 'diff') { n = 'Rubble'; t.push('Costs 2 moves.'); }
+    if (h.cost) { n = 'The gap'; t.push('Costs ' + h.cost + ' moves, for everybody.'); } if (h.sand) { n = 'Black sand'; t.push('A hero who stands here when the round ends takes ' + (1 + Math.ceil(G.L / 2)) + ' damage.'); }
     else if (h.t === 'door') { n = 'Door'; t.push(h.open ? 'Open.' : 'Step in to open it.'); }
     if (R.wet(G, h)) { n = 'Water'; t.push('Costs 2 moves. Standing in it at the end of a round costs 1 HP.'); } else if (h.lo) t.push(h.lo === (G.water || 0) + 1 ? 'Floods next.' : 'Floods later.');
     if (h.cur != null) { n = 'Current'; t.push('Carries you 2 hexes at the end of the round.'); } if (h.web) { n = 'Web'; t.push('End your turn here and you are stuck for the next one.'); } if (h.hi) { n = 'Ledge'; t.push('Shots from here do 1 more.'); }

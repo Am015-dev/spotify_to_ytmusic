@@ -275,10 +275,10 @@
   // party: [{cls, lvl, xp, gold, cards:[ids in hand], perks:[perk index], items:[item ids]}]
   function newScenario(scId, party, o) {
     o = o || {};
-    var sc = W.pub.scene(D.SCEN[scId]), np = sc.solo ? 1 : Math.max(2, party.length);
+    var sc = W.pub.scene(D.SCEN[scId]), np = Math.max(2, party.length);
     if (o.tut && sc.map) { sc = Object.assign({}, sc, { map: sc.map.map(function (r, i) { return i === 3 ? '...o.a.' : r; }) }); }  // tutorial: a rat in the first room, two steps away
     var avg = party.reduce(function (s, p) { return s + (p.lvl || 1); }, 0) / party.length;
-    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 && !sc.solo ? 1 : 0)));   // the published rule; tune.js never touches it
+    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0)));   // the published rule; tune.js never touches it
     X.init(); var G = { v: 2, sc: scId, np: np, nh: party.length, flags: o.flags || {}, L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
     if (o.teach) G.teach = o.teach;   // the first two adventures leave out what is not taught yet: 1 = no losing cards for damage, 1 and 2 = no long rest
     if (o.hands) G.hands = 1;   // the player answers every open question himself (end of turn, foes' ties, order of targets, rests while picking cards)
@@ -296,14 +296,14 @@
     });
     // place heroes on the first start hexes
     heroes(G).forEach(function (f, i) { f.pos = G.starts[i] || G.starts[0]; });
-    var r0 = G.hex[G.starts[0]].room; reveal(G, r0);
+    W.pub.seat(G); var r0 = G.hex[G.starts[0]].room; reveal(G, r0);
     if (sc.goal.t === 'survive' || sc.goal.t === 'protect') Object.keys(G.hex).forEach(function (k) { if (G.hex[k].t === 'door') { G.hex[k].open = true; G.hex[k].rooms.forEach(function (r) { reveal(G, r); }); } });   // hold-outs: the doors are already open
     if (o.knock) G.knock = firstDoor(G);   // the page and balance.js
     // start penalties and gifts: the scenario's own (sc.start) and what the last town event left behind (o.start)
     G.startFx = (sc.start || []).concat(o.start || []);
     G.startFx.forEach(function (x) { heroes(G).forEach(function (f) { if (x.who && x.who !== f.cls) return; if (x.dmg) { f.hp = Math.max(1, f.hp - x.dmg); f.minhp = f.hp; } if (x.crs) for (var i = 0; i < x.crs; i++) addTmp(G, f.amd, 'curse'); if (x.bless) for (var j = 0; j < x.bless; j++) addTmp(G, f.amd, 'bless'); if (x.cond) f.cond[x.cond] = TIMED[x.cond] ? 'go' : 1; }); });
     G.ev = [];
-    if (o.pickStart && G.starts.length > heroes(G).length) { heroes(G).forEach(function (f) { f.pos = null; }); G.round = 0; G.phase = 'start'; G.ask = { h: 'start', id: 'h0' }; return G; }
+    if (o.pickStart && !sc.arena && G.starts.length > heroes(G).length) { heroes(G).forEach(function (f) { f.pos = null; }); G.round = 0; G.phase = 'start'; G.ask = { h: 'start', id: 'h0' }; return G; }
     beginSelect(G);
     return G;
   }
@@ -686,7 +686,7 @@
   // ---------- movement ----------
   function passable(G, k, f, o) {
     var h = G.hex[k]; if (!h) return false;
-    if (!seen(G, k)) return false;
+    if (!seen(G, k) || W.pub.apart(G, k, f)) return false;
     if (!stand(h) && (W.solid(h) || !(o && (o.jump || o.fly)))) return false;
     if (h.t === 'door' && !h.open && (f.team !== 'h' || h.lock)) return false;
     return true;
@@ -711,7 +711,7 @@
         var occ = at[k];
         if (occ && occ.team !== f.team && !fly) return;
         if (occ && occ.kind === 'obj' && !fly) return;
-        var h = G.hex[k], step = o.smash && h.t === 'o' && !h.ob ? 0 : (!fly && !o.free && (h.t === 'diff' || W.slow(G, h, f))) ? 2 : 1, pen = cur.p;
+        var h = G.hex[k], step = o.smash && h.t === 'o' && !h.ob ? 0 : h.cost ? h.cost : (!fly && !o.free && (h.t === 'diff' || W.slow(G, h, f))) ? 2 : 1, pen = cur.p;
         if (!fly && (h.t === 'trap' || h.t === 'haz') || G.devil && G.devil.k === k) pen += o.over || o.grab ? 20 : 1;
         if (o.over && !(occ && occ.team !== f.team) || o.grab && !h.coin && !h.tr) pen += 1;   // same length: rather over a foe, or past a coin
         if (h.t === 'door' && !h.open && f.team === 'h') { /* a hero may step into a closed door: it opens */ }
@@ -839,7 +839,7 @@
     if (hi && att.rnd.dbl) { base *= 2; att.rnd.dbl--; }
     if (foe) base += tgt.rnd.bait || 0;
     if (tgt.cond.poi) base += 1;
-    base += W.bonus(G, att, tgt);
+    base += W.bonus(G, att, tgt) + W.pub.cheer(G, att);
     var od = X.odds(G, att, tgt, s), adv = !!att.cond.str || !!s.adv || od.adv || (hi && itemBonus(att, 'adv') > 0);
     var dis = !!att.cond.mud || od.dis || (a.r && dist(att.pos, tgt.pos) === 1);
     if (adv && dis) adv = dis = false;
@@ -849,7 +849,7 @@
     ev(G, { e: 'atk', a: att.id, t: tgt.id, base: base, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, near: dis && a.r && dist(att.pos, tgt.pos) === 1 ? 1 : 0, dk: a.deck || null, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 });
     if (hi) att.dealt += dmg;
     if (tgt.asleep) W.wake(G, tgt);
-    W.struck(G, att);
+    W.struck(G, att); W.pub.struck(G, att, tgt);
     m.elems.forEach(function (x) { (G.infq = G.infq || []).push(x); });
     if (m.more.push) s.push = (s.push || 0) + m.more.push;
     var rest = { a: att.id, t: tgt.id, spec: s, conds: m.conds, heal: m.heal, more: m.more, dmg: dmg, hp0: tgt.hp, k: tgt.pos, poi: !!tgt.cond.poi, thorn: foe ? tgt.rnd.thorn || 0 : 0 }, C = G.act;
@@ -901,7 +901,7 @@
         return true;
       }
     }
-    W.pub.hurt(G, t, n);
+    W.pub.hurt(G, t, n, src);
     if (t.asleep) W.wake(G, t);
     if (t.rnd.lull) G.figs.forEach(function (x) { if (x.rnd.lull) { delete x.rnd.lull; delete x.cond.stn; } });   // the lullaby holds only while nobody is hurt
     t.hp -= n; if (t.kind === 'hero') { if (t.lrest && src && src.team === 'm') up(t, 'woken'); t.taken = (t.taken || 0) + n; t.minhp = Math.min(t.minhp == null ? t.max : t.minhp, Math.max(0, t.hp)); } ev(G, { e: 'dmg', id: t.id, n: n, hp: t.hp }); if (t.kind === 'boss') W.fire(G, 'bosshp', t.hp * 100 / t.max);
@@ -926,6 +926,7 @@
     var dk = t.pos; removeFig(G, t); W.pub.died(G, t, dk); if (G.pend && G.pend.h === 'push' && G.pend.t === t.id) G.pend = null; X.kill(G, t, by);
   }
   function healFig(G, t, n, src) {
+    if (t.tag === 'fan') return damage(G, t, n, src, true);
     if (t.rnd.noheal) { ev(G, { e: 'heal', id: t.id, n: 0 }); return; }
     if (t.cond.wnd || t.cond.poi) { var had = !!t.cond.poi; delete t.cond.wnd; delete t.cond.poi; ev(G, { e: 'cure', id: t.id }); if (had) { if (t.kind === 'hero' && liveHeroes(G).some(function (h) { return X.has(h, 'psn'); })) addCond(G, t, 'str'); ev(G, { e: 'heal', id: t.id, n: 0 }); return; } }
     var h = Math.min(n, t.max - t.hp); t.hp += h; ev(G, { e: 'heal', id: t.id, n: h }); if (src && h) tally(G, { e: 'healed', id: src.id, n: h });
