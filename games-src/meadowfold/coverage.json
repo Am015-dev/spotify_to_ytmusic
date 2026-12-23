@@ -526,7 +526,7 @@
    "id": "x1",
    "name": "Launch gift set (promo)",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Extra spirit card: +2 per animal cube next to the spirit cube",
@@ -610,7 +610,7 @@
    "id": "x3",
    "name": "Three-colour habitats (mini expansion)",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "New animal cards",
@@ -705,7 +705,7 @@
    "id": "x4a",
    "name": "Refuge tiles (module)",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Double-sided tiles (in progress / complete), each with 2 token colours and one special stack",
@@ -882,7 +882,7 @@
    "id": "x4b",
    "name": "New valleys, sides C and D (module)",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "in the side choice and Surprise me; side A first",
    "items": [
     {
      "what": "Double-sided valley boards",
@@ -1018,7 +1018,7 @@
    "id": "x4c",
    "name": "Echo cards (module)",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Echo cards (2 cube spaces each, one habitat)",

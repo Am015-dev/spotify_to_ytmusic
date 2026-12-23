@@ -128,7 +128,7 @@ const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
 const within=(a,b,r)=>baseDist(a,B(a),b,B(b))<=r*RANGE;
 function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s)}
-const lockOn=(s,o)=>s.tl===o.id||s.tl2===o.id;
+const lockOn=(s,o)=>s.tl===o.id||s.tl2===o.id,lockBy=(s,o)=>lockOn(s,o)?s:hkFold('lender',null,s,o);// whose lock s may spend on o: its own, or one a friend lends
 function dropLock(s,o){if(s.tl===o.id){s.tl=s.tl2;s.tl2=null}else if(s.tl2===o.id)s.tl2=null}
 function exPS(s){return (upT(s,'u_oldinst')?2:0)+hkSum('ps',s)}
 function exExtraBar(s){let out=[];s.ups.forEach(u=>{const U=UPGRADES[u.id];if(U&&U.addAct&&!u.gone)out.push(U.addAct)});out=s.flags.grant?out.concat(s.flags.grant):out;hkEach('bar',s,out);return out}
@@ -145,7 +145,7 @@ function sidePose(s,dir,sh,m){const a=dir<0?Math.PI/2:-Math.PI/2,q=add(s,mul(fwd
 function exRollBanks(s){if(!pilotHas(s,'lira'))return [];const out=[];for(const dir of [-1,1])for(const bk of [1,-1])for(const sh of [0,10,-10]){const p=sidePose(s,dir,sh,{s:1,t:'B',d:-dir*bk});if(poseFree(s,p))out.push({dir,sh,bk,p})}return out}
 // ---- cloak: a cloaked ship may decloak before the first ship moves: sideways or ahead along a straight 2 (Sidle: a bank 2). No maneuver, no action; stress does not matter ----
 function decloakOptions(s){const out=[],bank=pilotHas(s,'sidle');const put=(k,l,p,clear)=>{if(poseFree(s,p)&&clear!==false)out.push({k,l,p,b:B(s)})};
-  const clear=m=>!tplPoints(s,B(s),m,4).some(q=>G.rocks.some(o=>polyPointDist(q,rockPoly(o))<=TPL_W/2));
+  const clear=m=>hkAny('rockOK',s)||!tplPoints(s,B(s),m,4).some(q=>G.rocks.some(o=>polyPointDist(q,rockPoly(o))<=TPL_W/2));
   for(const m of bank?[{s:2,t:'B',d:-1},{s:2,t:'B',d:1}]:[{s:2,t:'S',d:0}])put('a'+m.d,`Ahead, ${mText(m)}`,finalPose(s,B(s),m),clear(m));
   for(const dir of [-1,1])for(const bk of bank?[1,-1]:[0])for(const sh of [0,10,-10])put(['r',dir,bk,sh].join('_'),`${dir<0?'Left':'Right'}${bk?bk>0?', leaning forward':', leaning back':''}${sh?sh>0?', nose ahead':', nose behind':''}`,sidePose(s,dir,sh,bk?{s:2,t:'B',d:-dir*bk}:{s:2,t:'S',d:0}));
   return out}
@@ -167,7 +167,7 @@ function isIonized(s){return s.base==='L'?s.ion>=2:s.ion>=1}// large ships need 
 function orrinFor(s){return friendsOf(s).find(o=>pilotHas(o,'orrin')&&o.stress<=2&&within(o,s,2))}
 // every focus token gained and every stress token removed goes through these two, so "after you gain / remove" powers trigger; their choices wait in G.pendF for the next flushStress
 function gainFocus(s,n,act){s.focus+=n;if(pilotHas(s,'perrin')||friendsOf(s).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
-function dropStress(s){s.stress--;if(up(s,'u_koa')){mark('koa');lg(s.side,`${sname(s)}'s engineer turns the relief into a focus token.`);gainFocus(s,1)}}
+function dropStress(s){s.stress--;hkEach('stressOff',s);if(up(s,'u_koa')){mark('koa');lg(s.side,`${sname(s)}'s engineer turns the relief into a focus token.`);gainFocus(s,1)}}
 // ion tokens go through here: Orla Finch may answer each one at the next safe point
 function giveIon(s,n){s.ion+=n;if(hkAny('ionIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'ionised'});if(enemiesOf(s).some(o=>pilotHas(o,'orla')))(G.pendF=G.pendF||[]).push({id:s.id,ion:1})}
 function flushIon(s,k){const o=enemiesOf(s).find(o=>pilotHas(o,'orla')&&!o.stress&&within(o,s,3));if(!o)return k();
@@ -189,7 +189,7 @@ function flushStress(k){if(G.pendF&&G.pendF.length)return flushFocus(G.pendF.shi
 function exReveal(s,m,k){const human=isHuman(s.side);const yn=(key,title,text,yes,no,fn)=>ask(s.side,key,title,text,[{k:'y',l:yes},{k:'n',l:no}],a=>{G.phase='activate';fn(a==='y')});
   // Early Warning Sensors: a free action just before the reveal, then no action step [the computer keeps its action for after the move]
   const ews=nx=>{if(!(up(s,'u_early')&&human&&canAct(s)))return nx();offerFree(s,()=>true,'early','Early Warning Sensors',`${s.name} may take 1 free action before revealing its dial. If it does, it skips its action step this round.`,ok=>{if(ok){s.flags.skipAct=true;mark('early')}G.phase='activate';nx()})};
-  const bomb=nx=>exBomb(s,nx);
+  const bomb=nx=>hkAny('ownBomb',s,m)?nx():exBomb(s,nx);
   const brake=nx=>{const st={s:0,t:'S',d:0,c:'w'};if(!up(s,'u_brake')||!dialOK(s,st))return nx();const go=()=>{useUp(s,'u_brake');mark('brake');s.flags.brake=true;lg(s.side,`${sname(s)} slams on the brakes and stands still.`);k(st)};
     if(human)return yn('brake','Dead Stop Drive',`Discard this card to stand still instead of flying ${mText(m)}? Then take 1 stress token.`,'Stand still','Fly on',y=>y?go():nx());
     const p=finalPose(s,B(s),m);if(offBoard(p,B(s))||G.rocks.some(o=>polyOverlap(corners(p,B(s)),rockPoly(o)))||s.stress&&exColor(s,m).c==='r')return go();nx()};
@@ -217,11 +217,11 @@ function exReveal(s,m,k){const human=isHuman(s.side);const yn=(key,title,text,ye
     if(human)return ask(s.side,'swerve','Last-Second Swerve',`Switch ${mText(m)} to another speed ${m.s} maneuver? It counts as red.`,[{k:'-',l:'Keep '+mText(m)}].concat(o.map(x=>({k:dialOf(s).indexOf(x)+'',l:mText(x)+' (red)',p:finalPose(s,B(s),x),b:B(s)}))),a=>{G.phase='activate';if(a!=='-')take(dialOf(s)[+a]);nx()});
     const best=o.map(x=>Object.assign({},x,{c:'r',hard:1})).map(x=>({x,v:aiValue(s,x)})).sort((a,b)=>b.v-a.v)[0];if(best.v>aiValue(s,m)+1)take(best.x);nx()};
   const extra=nx=>{const R={m};hkSeq('reveal',()=>{G.phase='activate';m=R.m;nx()},s,R)};
-  hkSeq('before',()=>{G.phase='activate';ews(()=>sweep(()=>bomb(()=>brake(()=>bram(()=>fins(()=>nav(()=>swerve(()=>dace(()=>delta(()=>extra(()=>adren(()=>roller(()=>k(m))))))))))))))},s)}
+  const d0=s.dial;hkSeq('before',()=>{G.phase='activate';if(!s.alive)return endActivation(s);if(s.dial!==d0)m=dialOf(s)[s.dial];ews(()=>sweep(()=>bomb(()=>brake(()=>bram(()=>fins(()=>nav(()=>swerve(()=>dace(()=>delta(()=>extra(()=>adren(()=>roller(()=>k(m))))))))))))))},s)}
 // dropping a bomb: at the reveal, or after the maneuver with the salvaged mech "Tumbler". Bombs behind the ship: along a straight 1, Tovik Brant may use longer templates
 // where a bomb may be put: behind along a straight 1; crew and pilots add longer templates or the front
 function dropWays(s){const o=[{k:'y',l:'Drop it'}];if(up(s,'u_bay'))o.push({k:'b',l:'Drop it further back',m:{s:2,t:'S',d:0}});if(pilotHas(s,'tovik'))o.push({k:'1',l:'Drop it far back',m:{s:3,t:'S',d:0}},{k:'2',l:'Drop it far, to the right',m:{s:3,t:'T',d:-1}},{k:'3',l:'Drop it far, to the left',m:{s:3,t:'T',d:1}});
-  if(pilotHas(s,'deke'))o.push({k:'f',l:'Drop it in front',m:{s:1,t:'S',d:0,front:1}});return o}
+  hkEach('ways',o,s);if(pilotHas(s,'deke'))o.push({k:'f',l:'Drop it in front',m:{s:1,t:'S',d:0,front:1}});return o}
 // drop one card's bomb; t = the way (undefined: ask when there is a choice). A mine dropped onto a ship goes off at once
 function exDrop(s,u,k,t){if(t===undefined){const w=dropWays(s);if(w.length>1&&isHuman(s.side))return ask(s.side,'dropway',UPGRADES[u.id].n,'Where do you drop it?',w,a=>exDrop(s,u,k,w.find(x=>x.k===a).m||null));t=null}
   if(t)mark(t.front?'deke':t.s===2?'bay':'tovik');G.dropT=t;dropBomb(s,u);const b=G.bombs[G.bombs.length-1];if(b.k==='clus'){const l=leftOf(s.h);for(const d of [-32,32])G.bombs.push({id:'b'+(++G.nb),k:'clus',x:b.x+l.x*d,y:b.y+l.y*d,by:s.side})}
@@ -245,17 +245,20 @@ function exIntel(s,k){if(!s.alive)return k();const es=enemiesOf(s).filter(e=>wit
   see(es.sort((a,b)=>psOf(b)-psOf(a))[0])}// the computer reads the most skilled enemy in reach, the one that moves after it
 // ---- bombs and mines ----
 const BOMBN={quake:'a quake charge',plasma:'a plasma bomb',ionb:'an ion charge',mine:'a contact mine',net:'a snare net',clus:'scatter mines'},FUSED=['quake','plasma','ionb'];// these go off at the end of the Activation phase, the others when a ship touches them
-function dropBomb(s,u){const U=UPGRADES[u.id];mark('bomb:'+u.id);spendCard(u);s.flags.bombed=true;const b=B(s),far=G.dropT;G.dropT=null;/* Tovik Brant's long templates: the bomb lies at their far end */const p=far&&far.front?tplAt(s,b,far,tplLen(far)-12):far?tplAt({x:s.x,y:s.y,h:s.h+Math.PI},b,far,tplLen(far)-12):sub(s,mul(fwd(s.h),b/2+GEO.straight/2+8));const t={id:'b'+(++G.nb),k:U.bomb||{u_mines:'mine',u_net:'net',u_scatter:'clus'}[u.id],x:p.x,y:p.y,by:s.side};
+function dropBomb(s,u){const U=UPGRADES[u.id];mark('bomb:'+u.id);if(!U.keep)spendCard(u);s.flags.bombed=true;const b=B(s),far=G.dropT;G.dropT=null;/* Tovik Brant's long templates: the bomb lies at their far end */const p=far&&far.front?tplAt(s,b,far,tplLen(far)-12):far?tplAt({x:s.x,y:s.y,h:s.h+Math.PI},b,far,tplLen(far)-12):sub(s,mul(fwd(s.h),b/2+GEO.straight/2+8));const t={id:'b'+(++G.nb),k:U.bomb||{u_mines:'mine',u_net:'net',u_scatter:'clus'}[u.id],x:p.x,y:p.y,by:s.side};
   G.bombs.push(t);lg(s.side,`${sname(s)} drops ${BOMBN[t.k]}.`);fx('bomb',{b:t.id})}
 const BOMB_R=12;
+// dice rolled against a ship by a bomb token; a crew card may make them worse
+function bombDice(s,t,n){return hkFold('bombDice',rollN(ATK_FACES,n),s,t)}
 function bombPoly(t){const out=[];for(let i=0;i<8;i++){const a=i/8*2*Math.PI;out.push(V(t.x+Math.cos(a)*BOMB_R,t.y+Math.sin(a)*BOMB_R))}return out}
-function detonateBombs(k){seqEach(G.bombs.filter(t=>FUSED.includes(t.k)),(t,next)=>{lg(t.by,`The ${BOMBN[t.k].replace(/^an? /,'')} detonates!`);fx('blast',{x:t.x,y:t.y});
-    seqEach(alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE)return nx();if(BOMBFX[t.k])return BOMBFX[t.k](s,nx,t);if(t.k==='ionb'){giveIon(s,2);lg(s.side,`${sname(s)} gets 2 ion tokens.`);return flushStress(nx)}if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},()=>hkSeq('bombGone',next,t))},
-  ()=>{G.bombs=G.bombs.filter(t=>!FUSED.includes(t.k));G.phase='combat';k()})}
-function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,nx)=>{const P=bombPoly(t);const hit=polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2);
+function detonateBombs(k){seqEach(G.bombs.filter(t=>FUSED.includes(t.k)),(t,next)=>hkSeq('bombStop',()=>blowUp(t,next),t,next),
+  ()=>{G.bombs=G.bombs.filter(t=>!FUSED.includes(t.k)||t.held===G.round);G.phase='combat';k()})}
+function blowUp(t,next){lg(t.by,`The ${BOMBN[t.k].replace(/^an? /,'')} detonates!`);fx('blast',{x:t.x,y:t.y});
+    seqEach(alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE||hkAny('bombSafe',s,t))return nx();if(BOMBFX[t.k])return BOMBFX[t.k](s,nx,t);if(t.k==='ionb'){giveIon(s,2);lg(s.side,`${sname(s)} gets 2 ion tokens.`);return flushStress(nx)}if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},()=>hkSeq('bombGone',next,t))}
+function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,nx)=>{const P=bombPoly(t);const hit=(polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2))&&!hkAny('bombSafe',s,t);
     if(hit&&s.alive&&t.k==='net'){mark('net');lg(s.side,`${sname(s)} flies into a snare net: 1 damage, 2 ion tokens, no action.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);s.flags.skipAct=true;giveIon(s,2);return dealDamage(s,1,0,null,()=>hkSeq('bombGone',()=>flushStress(nx),t))}
-    if(hit&&s.alive&&t.k==='clus'){mark('clus');const d=rollN(ATK_FACES,2);lg(s.side,`${sname(s)} triggers a scatter mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit')+cnt(d,'crit'),0,null,()=>hkSeq('bombGone',nx,t))}
-    if(hit&&s.alive){mark('mine');const d=rollN(ATK_FACES,3);lg(s.side,`${sname(s)} triggers a contact mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null,()=>hkSeq('bombGone',nx,t))}nx()},k)}
+    if(hit&&s.alive&&t.k==='clus'){mark('clus');const d=bombDice(s,t,2);lg(s.side,`${sname(s)} triggers a scatter mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit')+cnt(d,'crit'),0,null,()=>hkSeq('bombGone',nx,t))}
+    if(hit&&s.alive){mark('mine');const d=bombDice(s,t,3);lg(s.side,`${sname(s)} triggers a contact mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null,()=>hkSeq('bombGone',nx,t))}nx()},k)}
 // ---- after a maneuver ----
 function exAfterMove(s,m,bumpedInto,tp,k10){const k9=()=>s.alive?hkSeq('moved',k10,s,m,bumpedInto):k10();const k0=()=>s.alive&&!bumpedInto&&up(s,'u_tumble')&&!s.flags.ionMove?exBomb(s,k9,true):k9();const k=()=>{if(s.alive&&bumpedInto&&bumpedInto.alive&&bumpedInto.side!==s.side&&pilotHas(s,'grane')){mark('grane');lg(s.side,`${sname(s)} grinds into ${sname(bumpedInto)}: 1 damage.`);return dealDamage(bumpedInto,1,0,s,k0)}k0()};checkMines(s,tp,()=>{
   if(bumpedInto&&bumpedInto.side!==s.side&&up(bumpedInto,'m_apl')&&s.alive){mark('apl');const f=ATK_FACES[rnd(8)];lg(bumpedInto.side,`${sname(bumpedInto)}'s rear sweep lasers fire: ${f}.`);if(f==='hit'||f==='crit')return dealDamage(s,1,0,bumpedInto,k)}
@@ -286,7 +289,7 @@ function exDoAction(s,act,arg,rec,k){if(ACTS[act])return ACTS[act](s,arg,rec,k);
   // Wing Leader (Squad Leader): the chosen ship may take any 1 free action [#12]
   if(act==='SL'){const t=ship(arg);if(!t)return false;rec();mark('lead');lg(s.side,`${sname(s)} orders ${sname(t)} to act.`);offerFree(t,a=>a.a!=='SL','lead',`${t.name}: free action`,`${s.name} (Wing Leader) lets ${t.name} take 1 free action.`,()=>k());return true}
   // Snap Roll: a free barrel roll (large bases too), stress without the icon, then the owner may remove 1 enemy lock
-  if(act==='EH'){const o=rollOptions(s)[arg];if(!o)return false;rec();s.doneR.push('BR');mark('eh');const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(!onBar(s,'BR'))addStress(s);if(o.bk){mark('lira');addStress(s)}
+  if(act==='EH'){const o=rollOptions(s)[arg];if(!o)return false;rec();s.doneR.push('BR');mark('eh');const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(!onBar(s,'BR'))addStress(s);if(o.bk&&!o.free){mark('lira');addStress(s)}
     lg(s.side,`${sname(s)} snap-rolls.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});
     const ls=enemiesOf(s).filter(e=>e.tl===s.id||e.tl2===s.id);const drop=e=>{if(e){if(e.tl===s.id)e.tl=null;else e.tl2=null;lg(s.side,`${sname(s)} shakes ${sname(e)}'s lock.`)}k()};
     if(!ls.length){k();return true}
@@ -325,10 +328,10 @@ function attackFocus(s,d,k){spendFocus(s,()=>{if(!up(s,'u_agro')||lockOn(s,d)||!
 function exRattle(s,d,k9){const A=G.atk,k=()=>hkSeq('defRolled',k9,s,d,A);if(!up(s,'u_rattle')||!lockOn(s,d)||!A.def.length)return k();const go=l=>{if(!l||!l.length)return k();mark('rattle');dropLock(s,d);for(const i of l){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} must reroll ${l.length} (${diceText(A.def)}).`);exLockSpent(s,k)};
   if(isHuman(s.side))return pickDice(s.side,'def','Rattler: spend your lock, reroll their dice',A.def.map((f,i)=>i),99,go);
   go(cnt(A.dice,'hit')+cnt(A.dice,'crit')?A.def.map((f,i)=>i).filter(i=>A.def[i]==='evade'||A.def[i]==='focus'&&d.focus):null)}
-// Crack Shot: the last word before the dice are compared
+// Parting Word: the last word before the dice are compared
 function exCrack(k){const A=G.atk,s=ship(A.a),d=ship(A.d);if(!(upT(s,'u_crack')&&cnt(A.def,'evade')&&arcReach(s,B(s),d,B(d),'F')))return k();const sum=()=>{const r=preview(A);return r.hits+r.crits},a=sum(),i=A.def.indexOf('evade');A.def[i]='blank';const gain=sum()>a;A.def[i]='evade';if(!gain)return k();
-  const go=()=>{useUp(s,'u_crack');mark('crack');A.def.splice(A.def.indexOf('evade'),1);lg(s.side,`${sname(s)} cancels 1 dodge with a crack shot.`);k()};
-  if(isHuman(s.side))return ask(s.side,'crack','Crack Shot',`Discard this card to cancel 1 dodge of ${d.name}?`,[{k:'y',l:'Cancel 1 dodge'},{k:'n',l:'Keep the card'}],x=>x==='y'?go():k());go()}
+  const go=()=>{useUp(s,'u_crack');mark('crack');A.def.splice(A.def.indexOf('evade'),1);lg(s.side,`${sname(s)} cancels 1 dodge with a parting word.`);k()};
+  if(isHuman(s.side))return ask(s.side,'crack','Parting Word',`Discard this card to cancel 1 dodge of ${d.name}?`,[{k:'y',l:'Cancel 1 dodge'},{k:'n',l:'Keep the card'}],x=>x==='y'?go():k());go()}
 // Grosh Varl: 1 crit becomes 2 hits
 function exGrosh(s,r,k){if(!pilotHas(s,'grosh')||r.crits<1)return k();const go=()=>{r.crits--;r.hits+=2;mark('grosh');lg(s.side,`${sname(s)} trades 1 crit for 2 hits.`);k()};
   if(isHuman(s.side))return ask(s.side,'grosh',s.name,'Cancel 1 crit to add 2 hits?',[{k:'y',l:'2 hits instead'},{k:'n',l:'Keep the crit'}],a=>a==='y'?go():k());go()}
@@ -385,7 +388,7 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
 // "Snapshot Eye" (Deadeye): an Attack (target lock) weapon may use focus instead; "Hex" stops attackers spending focus, so neither a
 // focus-cost weapon nor paying a lock cost with focus works against him [#18]
 function eyeOK(s,o,w){return !quelled(s)&&s.base!=='L'&&upT(s,'u_snapeye')&&s.focus>0&&!(w.spend==='TL'&&pilotHas(o,'hex'))}
-function exWeaponNeedOK(s,w,o){if(w.need==='TL')return s.tl===o.id||s.tl2===o.id||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
+function exWeaponNeedOK(s,w,o){if(w.need==='SNAP')return !!G.bonus&&G.bonus.only==='T';if(w.need==='TL')return !!lockBy(s,o)||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
 function exRange(s,w){if(w.k!=='P'&&pilotHas(s,'rhane'))return [Math.max(1,w.rmin-1),Math.min(3,w.rmax+1)];return [w.rmin,w.rmax]}
 function exTouchOK(s,o){return pilotHas(s,'arlo')||hkAny('touchOK',s,o)}
 // "Shiv": outside the defender's printed firing arc; a turret ship's firing arc is its front arc [#16]
@@ -398,7 +401,7 @@ function exPreRoll(s,d,w,t,again,k){const P={extra:0,lockSpent:false};
   if(pilotHas(s,'arlo')&&G.touch.some(p=>p.includes(s.id)&&p.includes(d.id)))mark('arlo');if(w.k!=='P'&&pilotHas(s,'rhane')){const U=UPGRADES[s.ups[w.ui].id].wpn;if(t.rg<U.r[0]||t.rg>U.r[1])mark('rhane')}
   if(!again&&up(d,'u_captive')&&!d.flags.captive){d.flags.captive=true;mark('captive');addStress(s);lg(d.side,`${sname(d)}'s informant rattles ${sname(s)}: 1 stress.`)}
   const pay=nx=>{if(again)return nx();
-    if(w.spend==='TL'){const lock=s.tl===d.id||s.tl2===d.id,eye=eyeOK(s,d,w);const byLock=()=>{if(s.tl===d.id)s.tl=null;else s.tl2=null;P.lockSpent=true;exLockSpent(s,nx)};
+    if(w.spend==='TL'){const lk=lockBy(s,d),lock=!!lk,eye=eyeOK(s,d,w);const byLock=()=>{if(lk!==s){mark('lender');dropLock(lk,d)}else if(s.tl===d.id)s.tl=null;else s.tl2=null;P.lockSpent=true;exLockSpent(s,nx)};
       const byFocus=()=>{mark('snapeye');lg(s.side,`${sname(s)} spends focus in place of a lock.`);attackFocus(s,d,nx)};
       if(lock&&eye&&isHuman(s.side))return ask(s.side,'pay',w.n,`Pay for ${w.n} with your target lock, or spend a focus token instead (Snapshot Eye)?`,[{k:'l',l:'Spend the target lock'},{k:'f',l:'Spend a focus token'}],a=>a==='l'?byLock():byFocus());
       return lock?byLock():eye?byFocus():nx()}
@@ -451,7 +454,7 @@ function exAMods(out){const A=G.atk,s=ship(A.a),d=ship(A.d);const hex=pilotHas(d
   if(pilotHas(s,'halden')&&s.stress>0&&cnt(A.dice,'focus'))out.push({k:'halden',l:`${s.name}: focus → hits`,d:'Remove 1 stress token: all focus results become hits.'});
   if(!hex&&pilotHas(s,'dorn')&&!A.used.includes('dorn')&&any&&nearFoes(s))out.push({k:'dorn',l:`${s.name}: reroll ${nearFoes(s)>1?'up to '+nearFoes(s):'1 die'}`,d:'Reroll 1 die for each enemy at range 1.'});
   if(!hex&&upT(s,'u_calc')&&s.focus>0&&!quelled(s)&&cnt(A.dice,'focus')&&!A.used.includes('calc'))out.push({k:'calc',l:'Cold Calculation: focus → crit',d:'Spend a focus token: 1 focus result becomes a crit.'});
-  if(!hex&&upT(s,'u_wired')&&s.stress&&!A.used.includes('wired')&&rerollPool('wired').length)out.push({k:'wired',l:'Wired: reroll focus results',d:'While stressed, reroll any focus results.'});
+  if(!hex&&upT(s,'u_wired')&&s.stress&&!A.used.includes('wired')&&rerollPool('wired').length)out.push({k:'wired',l:'Live Nerves: reroll focus results',d:'While stressed, reroll any focus results.'});
   if(!hex&&up(s,'u_guide')&&s.focus>0&&!quelled(s)&&blanks&&!A.used.includes('guide'))out.push({k:'guide',l:'Weapon Guidance: blank → hit',d:'Spend a focus token: 1 blank becomes a hit.'});
   if(pilotHas(s,'rafe')&&s.focus>0&&cnt(A.dice,'focus')&&!A.used.includes('rafe'))out.push({k:'rafe',l:`${s.name}: focus → hit`,d:'Free while you hold a focus token.'});
   if(!hex&&pilotHas(s,'omend')&&s.focus>0&&lockOn(s,d)&&!quelled(s)&&A.dice.length)out.push({k:'omend',l:`${s.name}: all crits`,d:'Spend focus and lock: all results become crits.'});
@@ -482,7 +485,7 @@ function defPool(k){const A=G.atk,s=ship(A.a);const n=A.defN!=null?A.defN:A.def.
 function exDMods(out){const A=G.atk,d=ship(A.d),s=ship(A.a);
   if(pilotHas(d,'dorn')&&nearFoes(d)&&!A.used.includes('dorndef')&&defPool('dorn').length)out.push({k:'dorn',l:`${d.name}: reroll ${nearFoes(d)>1?'up to '+nearFoes(d):'1 die'}`,d:'Reroll 1 die for each enemy at range 1.'});
   {const o=friendsOf(d).find(o=>pilotHas(o,'ophel')&&within(o,d,1));if(o&&!A.used.includes('ophel')&&defPool('ophel').length)out.push({k:'ophel',l:`${o.name}: reroll 1 die`,d:'Reroll 1 defense die.'})}
-  if(upT(d,'u_wired')&&d.stress&&!A.used.includes('wireddef')&&defPool('wired').length)out.push({k:'wired',l:'Wired: reroll focus results',d:'While stressed, reroll any focus results.'});
+  if(upT(d,'u_wired')&&d.stress&&!A.used.includes('wireddef')&&defPool('wired').length)out.push({k:'wired',l:'Live Nerves: reroll focus results',d:'While stressed, reroll any focus results.'});
   if(pilotHas(d,'rafe')&&d.focus>0&&cnt(A.def,'focus')&&!A.used.includes('rafedef'))out.push({k:'rafe',l:`${d.name}: focus → evade`,d:'Free while you hold a focus token.'});
   if(d.flags.dust&&cnt(A.def,'focus'))out.push({k:'dust',l:'Star Dust: focus → evades',d:'All focus results become evades.'});
   if(up(d,'m_reflex')&&!A.used.includes('reflex')&&cnt(A.def,'blank')&&(A.rg>2||!arcReach(s,B(s),d,B(d),s.arc==='T'?'F':s.arc)))out.push({k:'reflex',l:'Reflex Thrusters: blank → evade',d:'Change 1 blank to an evade.'});
@@ -492,13 +495,13 @@ function exDMods(out){const A=G.atk,d=ship(A.d),s=ship(A.a);
 function exApplyDMod(k,sel,back){const A=G.atk,d=ship(A.d);if(k==='rafe'){A.used.push('rafedef');mark('dmod:rafe');A.def[A.def.indexOf('focus')]='evade';lg(d.side,`${sname(d)} reads the shot: ${diceText(A.def)}.`);return back()}
   if(k==='dust'){mark('dmod:dust');A.def=A.def.map(f=>f==='focus'?'evade':f);lg(d.side,`${sname(d)} sees it coming: ${diceText(A.def)}.`);return back()}
   if(k==='reflex'){A.used.push('reflex');mark('dmod:reflex');A.def[A.def.indexOf('blank')]='evade';lg(d.side,`${sname(d)}'s thrusters kick in: ${diceText(A.def)}.`);return back()}
-  if(!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=defPool(k),max=k==='dorn'?nearFoes(d):k==='wired'?9:1;
+  const dr=DRER[k]&&DRER[k](A,ship(A.a),d);if(!dr&&!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=dr?dr.pool:defPool(k),max=dr?dr.max:k==='dorn'?nearFoes(d):k==='wired'?9:1;
   if(!sel){if(isHuman(d.side))return pickDice(d.side,'def',k==='instr'?'Flight Instructor: reroll 1 die':k==='lone'?'Lone Hunter: reroll 1 blank':`${d.name}: reroll ${max>1?'dice':'1 die'}`,pool,max,x=>{if(x)return exApplyDMod(k,x,back);G.phase='dmod';refresh()});sel=aiRerollDef(d,pool,max)}
-  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
+  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':dr||k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
 // how many hits get through, with uncancellable results [R11]
 function exPreview(A){const s=ship(A.a),U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{};let hits=cnt(A.dice,'hit'),crits=cnt(A.dice,'crit'),ev=cnt(A.def||[],'evade');
   if(U.hard){const c=Math.min(ev,crits);crits-=c;ev-=c;A.critCancelled=c>0;return {hits,crits}}// Rapid Blaster: hits can't be cancelled, crits can (so Kira Scald still triggers) [#21]
-  let lockC=pilotHas(s,'oren')&&crits?1:0;crits-=lockC;if(hkAny('critFirst',ship(A.d),s)){const c=Math.min(ev,crits);crits-=c;hits-=Math.min(ev-c,hits);A.critCancelled=c>0;return {hits,crits:crits+lockC}}const c1=Math.min(ev,hits);hits-=c1;ev-=c1;const cancelled=Math.min(ev,crits);crits-=cancelled;A.critCancelled=cancelled>0;return {hits,crits:crits+lockC}}
+  let lockC=pilotHas(s,'oren')&&crits?1:0;const lockH=A.sure&&hits?1:0;hits-=lockH;crits-=lockC;if(hkAny('critFirst',ship(A.d),s)){const c=Math.min(ev,crits);crits-=c;hits-=Math.min(ev-c,hits);A.critCancelled=c>0;return {hits:hits+lockH,crits:crits+lockC}}const c1=Math.min(ev,hits);hits-=c1;ev-=c1;const cancelled=Math.min(ev,crits);crits-=cancelled;A.critCancelled=cancelled>0;return {hits:hits+lockH,crits:crits+lockC}}
 // ---- after an attack: automatic effects, the second Swarm Missiles attack, then the optional ones (Tracking Computer, Inquisitor Vell,
 // Tarn Vessor's free move) and finally a gunner's bonus attack [H: order among "after attacking" effects]
 function exAfterAttack(s,d,A){const U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{};const hit=!!A.hit;
@@ -545,7 +548,7 @@ function exAfterAttack(s,d,A){const U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{}
 // ---- damage cards ----
 function exKeepFocus(s){return up(s,'t_kite')||hkAny('keepFocus',s)}
 // Mech "Scrapper": in the end phase the owner may flip 1 faceup Ship-trait card facedown [#29]
-function exEndPhase(k9){const k=()=>seqEach(alive(),(s,nx)=>s.alive?hkSeq('endPhase',nx,s):nx(),k9);seqEach(alive().filter(s=>up(s,'u_scrap')&&s.dmg.some(x=>x.up&&DAMAGE[x.c].tr==='Ship')),(s,nx)=>{const cs=s.dmg.filter(x=>x.up&&DAMAGE[x.c].tr==='Ship');
+function exEndPhase(k9){const k=()=>seqEach(alive(),(s,nx)=>s.alive?hkSeq('endPhase',nx,s):nx(),()=>{for(const s of alive())hkEach('cleanup',s);k9()});seqEach(alive().filter(s=>up(s,'u_scrap')&&s.dmg.some(x=>x.up&&DAMAGE[x.c].tr==='Ship')),(s,nx)=>{const cs=s.dmg.filter(x=>x.up&&DAMAGE[x.c].tr==='Ship');
     const flip=x=>{if(x){mark('scrap');x.up=false;lg(s.side,`${sname(s)}'s mech flips ${DAMAGE[x.c].n} facedown.`)}nx()};
     if(isHuman(s.side))return ask(s.side,'scrap','Mech "Scrapper"','You may flip 1 of your faceup Ship damage cards facedown.',cs.map((x,i)=>({k:''+i,l:`${DAMAGE[x.c].n}: ${DAMAGE[x.c].t}`})).concat([{k:'-',l:'Leave them'}]),a=>flip(a==='-'?null:cs[+a]));
     flip(cs.sort((a,b)=>critRank(b.c)-critRank(a.c))[0])},k)}

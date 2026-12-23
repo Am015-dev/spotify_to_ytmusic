@@ -143,14 +143,34 @@ const PAGES=[
        ['row',()=>xpSvg('hill'),'Hill','A tie for the most followers? A follower on a hill tile wins it, and scores alone. This works for towns, roads and fields.'],
        ['line','Each hill tile hides one more tile under it. That tile is out of the game.'],
        ['row',()=>xpSvg('vine'),'Vineyard','A finished priory pays 3 more points for each vineyard on the eight tiles round it.'],
-       ['note','An unfinished priory gets nothing for vineyards.']]},
+        ['note','An unfinished priory gets nothing for vineyards.']]},
+       {id:'circus',title:'Circus',blocks:[
+        ['row',()=>xpSvg('tent'),'Circus','The first ring tile gets the tent, with a hidden animal under it.'],
+        ['line','Someone lays the next ring tile? First finished towns, roads and priories score. Then the animal is shown.'],
+        ['line','Every follower on the tent tile or the eight tiles round it brings its owner the value of the animal, 1 to 7 points. The followers stay.'],
+        ['line','Then the tent moves to the new ring with a new animal.'],
+        ['note','The last animal scores once more at the end of the game. A ring ends roads and parts fields.']]},
+       {id:'acrobats',title:'Acrobats',blocks:[
+        ['row',()=>xpSvg('acro'),'Acrobats','Lay an acrobat tile, or any tile beside one, corners too. Then you may put a follower up there. Two stand below, the third goes on top.'],
+        ['line','Is a stack full? On a later turn anyone may score it instead of placing a follower. Each acrobat brings its owner 5 points and goes home.'],
+        ['note','At the end every acrobat still out brings 5 points. Only plain followers can be acrobats.']]},
+       {id:'showmaster',title:'Showmaster',blocks:[
+        ['row',()=>xpSvg('showmaster'),'Showmaster','He works like any follower, but not as an acrobat.'],
+        ['line','When his town, road, priory or field scores, you also get 2 points for each ring or acrobat tile on his tile and the eight round it. You get them even without the most followers.']]},
+        {id:'small1',title:'Sieges, shrines, festival',blocks:[
+         ['row',()=>xpSvg('camp'),'Besieged town','Pays 1 per tile and banner when finished, 0 at the end if open. For farmers it counts double.'],
+         ['line','A priory beside a siege tile, corners too, lets one follower a turn slip out of the town.'],
+         ['row',()=>xpSvg('shrine'),'Shrine','Works like a priory. No tile may put two shrines beside one priory, or two priories beside one shrine.'],
+         ['line','Followers on a shrine and a priory side by side race. The first finished scores 9, the other gets nothing.'],
+         ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home.']]},
+
       {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
    ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box and the hills box are in.'],
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box, the hills box, the circus box and the first small sets are in.'],
    ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],
