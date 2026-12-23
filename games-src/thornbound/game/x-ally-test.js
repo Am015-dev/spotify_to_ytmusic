@@ -1,0 +1,9 @@
+// First expansion, Allies in a hand: bid and placed first, in turn order (EXPANSION-RULES.md, base rules that change).
+const {TB,I,T,ok,eq,game,games,same,run,pick,done}=require('./x-base.js');
+const sc=(np,order)=>{const G=game(np||3,{ferry:1},7,{order:order||[0,1,2].slice(0,np||3)});I.setG(G);G.q=null;G.ag=[];return G};
+const ally=(G,s,c)=>{const id=TB.x.ally(s,{c});G.x.crew=G.x.crew.filter(x=>x!==c);G.pl[s].hand.push(id);return id};
+T('ALLY BID: seats with an Ally decide first in turn order, then the rest bid together without Allies',()=>{const G=sc(3,[2,0,1]);for(const P of G.pl)P.hand.length=4;const a=ally(G,0,1),b=ally(G,2,3);run(G,[['bidPlace',{}]]);eq([G.q.kind,G.q.seats],['allyBid',[2]]);pick(G,m=>m.pass);eq(G.q.seats,[0]);pick(G,m=>m.id===a);eq([G.q.kind,G.q.seats],['bid',[2,1]]);ok(!TB.moves(G,2).some(m=>m.id===b));eq(G.pl[0].bid,a);ok(TB.stripView(G,1).pl[0].bid<0,'the bid stays hidden')});
+T('ALLY PLACE: at most one for each Region, then normal cards beside the other Regions',()=>{const G=sc(3,[1,0,2]);for(const P of G.pl)P.hand.length=4;const a=ally(G,0,1),b=ally(G,0,3);run(G,[['placeCards',{}]]);eq([G.q.kind,G.q.seats],['allyPlace',[0]]);pick(G,m=>m.id===a&&m.r===1);ok(TB.moves(G,0).every(m=>m.pass||m.id===b&&m.r!==1));pick(G,m=>m.pass);eq(G.q.kind,'place');eq([...new Set(TB.moves(G,0).map(m=>m.r))],[0]);ok(!TB.moves(G,0).some(m=>m.id===b));let k=0;while(G.q&&k++<20)pick(G,()=>true);eq(G.reg.map(R=>R.down.filter(i=>i<100).length),[1,1,1]);ok(G.reg[1].down.includes(a))});
+T('ALLY PLACE short hand: places before the others',()=>{const G=sc(2,[0,1]);G.pl[0].hand.length=1;G.pl[1].hand.length=5;const a=ally(G,1,1);run(G,[['placeCards',{}]]);eq(G.q.kind,'allyPlace');pick(G,m=>m.id===a&&m.r===0);eq([G.q.kind,G.q.seats],['place',[0]]);pick(G,()=>true);eq(G.q.seats,[1]);eq([...new Set(TB.moves(G,1).map(m=>m.r))],[1])});
+T('OFF move for move the same game',()=>same(3));
+done();
