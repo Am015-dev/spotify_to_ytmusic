@@ -70,6 +70,9 @@ const together=(a,b)=>behind(a)===behind(b);
 function dnOld(f){let v=0;for(const k of G.split.keys){const w=DUN[k][f]||0;if(!DUN1.includes(f))v+=w;else if(!v)v=w}return v}
 function follow(p){const s=G.split;if(!s||!s.who.includes(p.i))return;s.who.splice(s.who.indexOf(p.i),1);lg(p.i,`${p.nm} follows into the new dungeon.`);for(const k of s.keys)dunEffect(DUN[k].leave,[p]);for(const k of dunKeys())dunEffect(DUN[k].enter,[p]);
   if(!s.who.length){G.dunX.push(...s.keys);G.split=null;lg(-1,'The party is together again.')}topWins()}
+// what one hero sees: the dungeons of the place they are in (the newest first)
+const viewKeys=p=>behind(p)?G.split.keys:dunKeys();
+const viewDun=p=>behind(p)?DUN[G.split.keys[0]]||null:dunNow();
 function soloDoor(p){const k=dunDraw();if(!k)return;const sp=G.split;if(sp)for(const i of sp.who.slice())if(G.split)follow(P(i));
   const old=dunKeys(),who=alive().filter(o=>o!==p).map(o=>o.i);G.xd=G.xd||[];if(!G.xd.includes(k))G.xd.push(k);G.split={keys:old,who};for(const d of old)dunEffect(DUN[d].leave,[p]);G.dun=k;G.dun2=[];fx('dungeon',k);
   lg(-1,`New dungeon: ${DUN[k].n}. ${DUN[k].x}`);lg(p.i,`Only ${p.nm} is there. The others follow on their own turn: no help and no trade until then.`);dunEffect(DUN[k].enter,[p]);topWins()}
