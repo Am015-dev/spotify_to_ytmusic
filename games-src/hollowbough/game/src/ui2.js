@@ -625,6 +625,8 @@ function pvNeed(cost, res) { const a = []; for (const r of RESK) { const d = (co
 // what a card does, in a line short enough for its face (the whole text is in the big card); the word in front says when it works
 const PV_WHEN = { traveler: 'Once', production: 'Produces', destination: 'Visit', governance: 'Always', prosperity: 'At the end' };
 const PV_DOES = {
+  attic_moth: 'take 1 of the last 6 discards', crooked_house: '1 pt per empty space, up to 6', long_table: '1 berry per 4 cards, up to 3', juggling_otter: '1 pt per kind of good', puppet_wagon: 'draw 2, or 1 twig', drum_rabbit: '1 pt, 2 if you are behind', ticket_booth: 'shared place: draw 1', grand_finale: '1 pt per colour with 2 cards',
+  candle_hut: '1 wisp', dew_snail: '1 wisp: 2 pts, or 1 berry', mist_tower: '2 pts per wonder, up to 6', lantern_bat: 'clear 1 fog, 2 wisps', fog_cricket: 'candles are free',
   signal_box: 'drive 3 times a season', stoker_shrew: 'drive the train free', acorn_depot: '1 twig, a berry with a parcel', whistle_wren: 'draw 1, 1 pt with a parcel', platform_stork: '1 pt per parcel, up to 5',
   ribbon_loom: '1 twig, 1 pt with 3 contests', toffee_toad: 'enter a card, gain 1 berry', jury_bench: '1 pt per contest entered', pumpkin_boar: 'draw 1, enter 1 card free',
   rope_bridge: 'climbs cost 1 good less', ledge_porter: 'climb 1 step free', herb_terrace: '1 berry, 2 from step 2 on', weather_hare: '1 good you have none of', bell_foundry: '2 pts per bell rung, up to 4', cairn_marmot: 'stack a cairn, draw 1',
@@ -752,7 +754,7 @@ function mapSwitch(bd, pPl, okw, mm) {
 }
 // the add-on boxes in play: [panel, word on its button, the number on it, box]
 const boxView = (b, s) => HB._.withG(G, () => HB.BOX[b].view(s));
-function boxTabs() { return G && G.x ? Object.keys(G.x).map(b => { if (b === 'water') return ['stream', 'Stream', G.x.water.pl[focusSeat()].lan, b]; const w = boxView(b, focusSeat()); return [b, w.tab, w.count, b]; }) : []; }
+function boxTabs() { return G && G.x ? Object.keys(G.x).filter(b => b === 'water' || HB.BOX[b].view).map(b => { if (b === 'water') return ['stream', 'Stream', G.x.water.pl[focusSeat()].lan, b]; const w = boxView(b, focusSeat()); return [b, w.tab, w.count, b]; }) : []; }
 // one panel for every other box: its rules file says what lies there (HB.BOX[b].view), this draws it
 function boxPanel(p, b, o) {
   const w = boxView(b, o.fs), moves = new Set(o.mm.map(tgOf)), box = h('div.wbox.pv-scrolly.b-' + b); p.appendChild(box); UI.boxWhy = UI.boxWhy || {};
@@ -874,6 +876,7 @@ function pvRender() {
     else if (tg && qLoc.has(tg)) { e.classList.add('glow'); regTg('q:' + qLoc.get(tg), e); qShown.add(qLoc.get(tg)); }
     else if (tg) { e.setAttribute('data-a', 't'); e.setAttribute('data-t', 'x:' + tg); if (mine) e.classList.add('no'); }
     if (UI.sel && UI.sel.tg === tg) e.classList.add('sel');
+    if (G.x) for (const b in G.x) { const t = HB.BOX[b].mark && HB._.withG(G, () => HB.BOX[b].mark(kind, i)); if (t) { e.classList.add('m-' + b); e.appendChild(h('span.wveil')); e.appendChild(h('span.wmarked', t)); } }   // what an add-on box laid on this place
     if (kind === 'bev' || kind === 'sev') { const ev = (kind === 'bev' ? G.bev : G.sev)[i]; if (ev.o !== -1 && ev.o != null) { e.classList.add('done'); e.appendChild(h('div.pw', pawn(ev.o, 22))); } }
     else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, 4).forEach(s => pw.appendChild(pawn(s, tall ? 30 : !plates ? 26 : big ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
     return e;

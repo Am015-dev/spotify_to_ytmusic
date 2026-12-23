@@ -233,5 +233,247 @@
    "station_view_point": "a lookout tower with a brass telescope on a curving mountain track",
    "station_meadow_end": "the end of the rails in a meadow full of flowers, a red buffer and a blank sign"
   }
+ },
+ "fog": {
+  "about": "fog on the places of the map, wisps caught by candlelight, one-off wonders",
+  "items": [
+   [
+    "city cards, 5 kinds",
+    13,
+    "card"
+   ],
+   [
+    "wonders, 4 open",
+    10,
+    "tile"
+   ],
+   [
+    "fog patches, at most 5",
+    5,
+    "token"
+   ],
+   [
+    "wisps",
+    1,
+    "token"
+   ]
+  ],
+  "rules": [
+   [
+    "set-up: fog on 2 places, 4 open wonders",
+    "off by default; on"
+   ],
+   [
+    "a foggy place works as always; a candle for any 1 good gives 2 wisps and clears it",
+    "a worker in the fog; fog on a forest place"
+   ],
+   [
+    "the candle may be left, then the fog stays",
+    "the candle may be left"
+   ],
+   [
+    "at every Prepare fog settles on one more place, never on more than 5",
+    "at every Prepare"
+   ],
+   [
+    "taking a wonder is a turn, paid in wisps, one of each",
+    "taking a wonder"
+   ],
+   [
+    "each wonder does what it says",
+    "wonder; Lost Key; gifts at once"
+   ],
+   [
+    "two unused wisps score 1 point",
+    "two unused wisps"
+   ],
+   [
+    "solo rival takes the cheapest wonder at each Prepare",
+    "solo"
+   ],
+   [
+    "may be mixed with the other extra boxes",
+    "6 computer games with all boxes"
+   ]
+  ],
+  "pics": {
+   "candle_hut": "a small thatched hut at night with lit windows, candles of all sizes burning in front of it",
+   "dew_snail": "a smiling snail at night, its blue-grey shell covered in dewdrops",
+   "mist_tower": "a slender stone lookout tower rising out of night mist with a glowing top room",
+   "lantern_bat": "a friendly purple bat carrying a small lantern through the fog",
+   "fog_cricket": "a green cricket playing a tiny fiddle on a grass stem, little lights in the air",
+   "wonder_starlit_jar": "a glass jar full of small stars standing on a tree stump at night",
+   "wonder_glass_acorn": "an acorn made of pale green and blue glass on a tree stump by moonlight",
+   "wonder_silver_thread": "a wooden spool of shining silver thread, its end floating up towards the moon",
+   "wonder_moon_pool": "a small round pool ringed with stones, the moon mirrored in it, reeds and lights around",
+   "wonder_whisper_shell": "a large pale pink snail shell on a stump, soft sound waves coming out of it",
+   "wonder_frost_flower": "a white flower with six icy petals glowing in a dark wood",
+   "wonder_night_map": "an unfolded old map on a stump with a red dotted way, a moon and a mountain, no writing",
+   "wonder_lost_key": "a big golden key with a little leaf in its ring lying on a stump",
+   "wonder_owl_feather": "one large brown and cream owl feather standing on a stump in moonlight",
+   "wonder_hush_stone": "three stacked grey stones, the top one with a sleeping face, quiet rings in the air"
+  }
+ },
+ "lodgers": {
+  "about": "three single cards that bend a habit of the game",
+  "items": [
+   [
+    "Attic Moth",
+    1,
+    "card"
+   ],
+   [
+    "Crooked House",
+    1,
+    "card"
+   ],
+   [
+    "Long Table",
+    1,
+    "card"
+   ]
+  ],
+  "rules": [
+   [
+    "3 cards join the deck",
+    "each pack has its own switch"
+   ],
+   [
+    "Attic Moth: 1 of the last 6 discards into the hand",
+    "Attic Moth"
+   ],
+   [
+    "Crooked House: 1 point per empty space, at most 6",
+    "Crooked House"
+   ],
+   [
+    "Long Table: 1 berry for every 4 cards, at most 3",
+    "Long Table"
+   ],
+   [
+    "may be mixed with every other extra box",
+    "6 computer games with everything on"
+   ]
+  ],
+  "pics": {
+   "attic_moth": "a big friendly brown moth with eye spots under the roof beams of an attic, light falling through a small window, old trunks below",
+   "crooked_house": "a tall crooked little house leaning to one side with a purple roof, propped up by a wooden pole",
+   "long_table": "five small animals of different kinds sitting side by side at one very long wooden table with bowls of fruit"
+  }
+ },
+ "players": {
+  "about": "a company of travelling players, five kinds of cards",
+  "items": [
+   [
+    "Juggling Otter",
+    3,
+    "card"
+   ],
+   [
+    "Puppet Wagon",
+    3,
+    "card"
+   ],
+   [
+    "Drum Rabbit",
+    3,
+    "card"
+   ],
+   [
+    "Ticket Booth",
+    3,
+    "card"
+   ],
+   [
+    "Grand Finale",
+    3,
+    "card"
+   ]
+  ],
+  "rules": [
+   [
+    "15 cards join the deck",
+    "each pack has its own switch"
+   ],
+   [
+    "Juggling Otter: 1 point token per kind of good held",
+    "Juggling Otter"
+   ],
+   [
+    "Puppet Wagon: 2 cards with 3 or fewer in hand, else 1 twig",
+    "Puppet Wagon"
+   ],
+   [
+    "Drum Rabbit: 1 point token, 2 when a rival has more cards",
+    "Drum Rabbit"
+   ],
+   [
+    "Ticket Booth: 1 card after a shared basic place",
+    "Ticket Booth"
+   ],
+   [
+    "Grand Finale: 1 point per colour with 2 cards or more",
+    "Grand Finale"
+   ],
+   [
+    "may be mixed with every other extra box",
+    "6 computer games with everything on"
+   ]
+  ],
+  "pics": {
+   "juggling_otter": "an otter in a blue scarf juggling a berry, a pebble, a twig and a drop of amber",
+   "puppet_wagon": "a red wooden wagon with a yellow roof and a tiny puppet stage, two string puppets performing",
+   "drum_rabbit": "a rabbit in a red jacket beating a big white drum with red cords",
+   "ticket_booth": "a small blue ticket booth with a red and white awning, a mouse looking out, blank tickets fluttering",
+   "grand_finale": "a purple open-air stage at night with four small animals taking a bow under fireworks"
+  }
+ },
+ "plans": {
+  "about": "two secret plans for everybody, finished as a turn while they are true",
+  "items": [
+   [
+    "plans, 2 for each player",
+    10,
+    "tile"
+   ]
+  ],
+  "rules": [
+   [
+    "everybody gets 2 secret plans",
+    "each pack has its own switch; a rival never sees my plans"
+   ],
+   [
+    "finishing a plan is a turn, costs nothing, gives points and a gift",
+    "plan"
+   ],
+   [
+    "Early Roof only before Summer",
+    "Early Roof"
+   ],
+   [
+    "an unfinished plan scores nothing",
+    "a rival never sees my plans"
+   ],
+   [
+    "solo rival gets 3 points for each plan left",
+    "solo"
+   ],
+   [
+    "may be mixed with every other extra box",
+    "6 computer games with everything on"
+   ]
+  ],
+  "pics": {
+   "plan_herb_kitchen": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a small kitchen with herbs hanging and a steaming pot",
+   "plan_gate_house": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: two towers with a gate between them",
+   "plan_town_band": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: two little musicians with notes in the air",
+   "plan_long_wall": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a long stone wall with battlements",
+   "plan_quiet_library": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a tall bookcase full of books",
+   "plan_treasure_room": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a round-lidded chest with coins above it",
+   "plan_rainbow_roof": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a house with a roof of five arches",
+   "plan_twin_doors": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: two equal round-topped doors side by side",
+   "plan_crown_room": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a crown with three points and two gems",
+   "plan_early_roof": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a new house under a bright sun"
+  }
  }
 }
