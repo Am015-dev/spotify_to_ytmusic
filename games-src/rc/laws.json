@@ -1,36 +1,33 @@
 {
  "slug": "shipwreck-isle",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "7530bae7",
+ "commit": "9f48deda",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 527,
-   "far": 18,
-   "worst": 1636,
-   "jumps": 60,
+   "median": 237,
+   "far": 1,
+   "worst": 773,
+   "jumps": 55,
    "scrolled": 0
   },
   "phone": {
-   "touches": 26,
-   "median": 271,
-   "far": 11,
-   "worst": 520,
-   "jumps": 43,
-   "scrolled": 4
+   "touches": 35,
+   "median": 119,
+   "far": 0,
+   "worst": 346,
+   "jumps": 58,
+   "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 99,
-  "silent": 36,
-  "right": 7,
-  "who": "a small model that saw only the ten pictures; wrong: took Hint instead of taking a pawn; closed the \"Tidy the camp\" card; tapped the already filled Explore hex"
+  "waits": 71,
+  "silent": 1,
+  "right": 10,
+  "who": "a small model that saw only the ten pictures and knows nothing of the game; in picture 4 it touched a lit place, but took Friday for the owner of the hammer"
  },
- "emptyTouch": 0,
- "stopped": [
-  "phone: the game stood still: nothing to press after 40 touches"
- ],
+ "emptyTouch": 8.5,
  "random": {
   "games": 40,
   "unfinished": 0,

@@ -111,7 +111,6 @@ body.tb-bubturn #tbturn{visibility:hidden}
 @media (max-width:520px){.gxc .gxc-head{flex-wrap:wrap;justify-content:space-between;row-gap:4px}.gxc .gxc-htitle{order:-1;flex:1 0 100%;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:20px}}
 .gxc .gxc-act{height:auto;min-height:38px;padding:3px 0;margin-top:0}
 /* F16b: PC, a pick list (Ossuary, Pledges...) fills the right column: the Great Road cards must not show in the gap under the list / above "Choose none" */
-html.desk:has(#main .opts) #road>*{visibility:hidden}
 /* F16b: round summary: one line per Region (who won, the Strength on each side) */
 .cd-sum .regs{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:.95rem;line-height:1.25;text-align:left;max-width:34em}
 .cd-sum .regs li{padding:3px 8px;border-left:3px solid var(--line,#5a4a30);background:rgba(255,255,255,.05);border-radius:4px}
@@ -194,7 +193,7 @@ html.bf-w:not(.desk) #handw{height:calc(var(--ch,72px) + 24px)}
 #rivals .four .rv{padding:2px 3px;gap:2px;justify-content:space-between}html:not(.desk) #rivals .four .rv-e svg{width:25px;height:25px}html:not(.desk) #rivals .four .rv-n{margin-left:0;min-width:31px;height:31px;line-height:27px!important;padding:0 2px!important}html:not(.desk) #rivals .four .bidc{width:22px;height:34px}
 html.desk.bf-w body .gx-main{background:linear-gradient(rgba(8,18,12,.45),rgba(8,18,12,.45)),#16331f var(--tbl-img,none) center/cover!important}
 html.desk #road,html.desk #act,html.desk #handw,html.desk #tbturn{background:transparent!important;border-color:transparent!important}
-html.desk body #tbturn{background:#2a1712!important;border-radius:10px;margin:10px 12px 0}
+html.desk body #tbturn{background:#2a1712!important;border-radius:10px;margin:4px 12px 0}
 html.desk .kcb{height:auto;max-height:none;aspect-ratio:1/1.25}
 html.desk .dk-h{color:#fff3c4;text-shadow:0 1px 3px #000}
 /* title and setup: names big enough to read at a glance, one gold button on each screen */
@@ -219,7 +218,7 @@ html.desk #rivals .rv{min-height:60px!important}
 html.desk .gxh-bub{left:12px!important;top:auto!important;bottom:calc(var(--ch,100px) + 64px)!important;width:calc(var(--sidew) - 24px);max-width:none!important;font-size:16px}
 html.desk .gxh-bub [class*=arr],html.desk .gxh-bub::before,html.desk .gxh-bub::after{display:none!important}
 html.desk .gxh-bub .gxh-tt{font-size:18px}html.desk .gxh-bub .gxh-tx{font-size:16px}
-html.desk #road{align-self:start!important;justify-content:flex-start!important}
+html.desk #road{align-self:end!important;align-items:flex-start!important;justify-content:flex-end!important;padding-bottom:0!important}   /* the four cards lie by the line and the hand, close to the board */
 body:has(.gx-drawer.on) #tbturn,body:has(.gx-drawer.on) #tbgoal.side{visibility:hidden}
 /* lesson card docked under the top bar (portrait phone, lessons.js dock:'top'): compact. Play state <= 100px tall with or without a hint:
    the hint replaces the goal line, Hint/Restart stack small beside the text; the title bar is slimmer; close/minimise keep 40px tap width.
@@ -346,3 +345,6 @@ html:not(.desk) #handw .hcb b{font-family:"TB Body",Georgia,serif;font-size:15px
 
 /* phone: the rules book fills the screen, so the top bar behind it is out of reach for fingers, keys and screen readers */
 html.ph.gxr-on .gx-bar{visibility:hidden}
+
+html:not(.bf-w) #main{bottom:calc(100% + var(--tbh,52px))}
+html.desk #road .roadrow{display:grid!important;grid-template-columns:repeat(2,max-content)}   /* two and two, as deskKcW counts them */

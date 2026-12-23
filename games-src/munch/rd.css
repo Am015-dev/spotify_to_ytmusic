@@ -242,7 +242,7 @@ html.rd.ph .bfrev:not(.own) .bfrc .card{--w:160px!important;width:160px!importan
 html.rd.ph .bfrev .bfban{font-size:34px!important}
 /* PC: a question in the bottom bar is ONE row (the words, then the answers), so the table keeps its height */
 html.rd:not(.ph) #prompt.bfq{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:14px!important;padding:4px 16px!important}
-html.rd:not(.ph) #prompt.bfq>:is(.order,.who,.bfline,.fightnote,.tip){display:none!important}
+html.rd:not(.ph) #prompt.bfq>:is(.order,.who,.fightnote,.tip){display:none!important}
 html.rd:not(.ph) #prompt.bfq>.say{margin:0!important;flex:1 1 auto;font-size:17px!important}
 html.rd:not(.ph) #prompt.bfq>.acts{display:flex!important;flex-direction:row!important;flex:none!important;gap:10px!important;margin:0!important;width:auto!important}
 html.rd:not(.ph) #prompt.bfq>.acts .btn{width:auto!important;flex:none!important;min-height:44px!important;padding:0 26px!important;font-size:17px!important}

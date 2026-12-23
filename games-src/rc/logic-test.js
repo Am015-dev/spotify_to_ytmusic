@@ -4,7 +4,7 @@
 // usage: node logic-test.js            (quiet: failures + one summary line)
 //        node logic-test.js --md       (rewrite RULES-CHECKLIST.md from this table)
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','survey-sea.js','survey-tribes.js','survey-fever.js','ai.js'];
 const SRC=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';UI.pause=true;';
 // helpers that run inside the engine context
 const PRE=`
@@ -31,6 +31,7 @@ function NA(id,sec,rule,why){nas.push({id,sec,rule,why})}
 require('./logic-driftwood.js')(R,NA);
 require('./logic-ship.js')(R,NA);
 require('./logic-survey.js')(R,NA);
+require('./logic-isles.js')(R,NA);
 
 // ======================================================================= A. SETUP
 const A='Setup';
@@ -104,7 +105,7 @@ R('PB39',PB,'Smoking Mountain: 6, 7 or 8 new lands; the one we start on does not
 R('PB40',PB,'Raiders: the canoe needs a river and 1 wood.','river, 1 wood',()=>eq([SCENARIOS.raiders.invs.canoe.t,SCENARIOS.raiders.invs.canoe.r],['river',{wood:1}]));
 R('PB41',PB,'Settlers: fence gives palisade 1, garden gives 4 food.','pal 1, food 4',()=>{mk({scen:'settlers'});G.camp.shelter=true;doInv('fence');doInv('garden');return eq([G.camp.pal,G.res.food],[1,4])});
 R('PB42',PB,'Settlers: the home must stand through the night; more than one +1 food marker works in camp.','no win after the actions, win at the end; food 3',()=>{mk({scen:'settlers'});G.camp.shelter=true;G.camp.roof=G.camp.pal=G.weapon=1;for(const k of G.sc.goals)G.inv.built[k]=1;FN.afterActs({});const a=G.over;SCEN.settlers.endRound();const b=!!(G.over&&G.over.win);mk({scen:'settlers'});G.prod={};G.map[8].tok.c_food=G.map[8].tok.c_food2=1;FN.prod({});run();return eq([a,b,G.res.food],[null,true,3])});
-R('PB43',PB,'The island has 10 places in rows of 3, 4 and 3 in every scenario.','10 each',()=>eq(Object.keys(SCENARIOS).map(k=>{mk({scen:k});return G.map.filter(m=>m.down!=='sea').length}),Object.keys(SCENARIOS).map(()=>10)));
+R('PB43',PB,'The island has 10 places in rows of 3, 4 and 3 in every scenario; at sea there is no island.','10 each, 0 at sea',()=>eq(Object.keys(SCENARIOS).map(k=>{mk({scen:k});return G.map.filter(m=>m.down!=='sea').length}),Object.keys(SCENARIOS).map(k=>k==='survey3'?0:10)));
 R('PB44',PB,'A slow, dangerous, foggy or ash-covered camp: every job in the camp takes 1 more pawn, or hurts without a weapon.','rest needs 2; 1 wound',()=>{mk();G.map[8].tok.time=1;G.map[8].tok.beast=1;const n=actNeed({type:'rest',pw:[]}).need;pl('rest',null,['c0_0','c0_1']);go(true);return eq([n,P(0).w],[2,0+0])});
 R('PB45',PB,'Everything out of reach: no item works until the actions are over.','map gives no pawn, afterwards it does',()=>{mk();G.inv.built.map=1;G.itemsAway=1;const a=extraPawns().length;push({f:'fn',k:'endActions'});run();return eq([a,extraPawns().length],[0,1])});
 R('PB46',PB,'Prayer book with 4 castaways: 1 more determination and 1 life with either choice, and a use is spent.','morale choice: det 1, heal 1, 1 use left',()=>{mk({human:true,chars:['carpenter','cook','explorer','soldier']});G.items=[{k:'bible',uses:2}];P(0).w=1;pl('camp',null,['c0_0']);go(true);answer(1);return eq([P(0).det,P(0).w,G.morale,G.items[0].uses],[1,0,1,1])});
