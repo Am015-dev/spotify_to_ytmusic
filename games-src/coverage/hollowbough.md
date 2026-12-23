@@ -662,121 +662,135 @@
 |---|---|---|---|
 | Needs the mountain box | adds: more find cards and beasts join its piles | missing |  |
 
-### The railway box (2022, off by default): not started
+### The railway box (2022, off by default (The Acorn Line, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Station board | 1 | 0 | missing | BOOK |
-| Guest cards | 32 | 0 | missing | BOOK |
-| Forest places | 3 | 0 | missing | BOOK |
-| New deck cards | 59 | 0 | missing | BOOK |
-| New special events | 9 | 0 | missing | BOOK |
-| New basic events | 2 | 0 | missing | BOOK |
-| Train car reward tiles | 18 | 0 | missing | BOOK |
-| Station bag | 1 | 0 | missing | BOOK |
-| Golden occupied tokens | 18 | 0 | missing | BOOK |
-| Reservation tokens | 6 | 0 | missing | BOOK |
-| Train tickets | 6 | 0 | missing | BOOK |
-| 6-point tokens | 20 | 0 | missing | BOOK |
-| Player power cards | 4 | 0 | missing | BOOK |
-| Critter figures | 24 | 0 | missing | BOOK |
-| Rewards on the 18 car tiles | 18 | 0 | not public: pictures only; not listed in book or web search | BOOK |
-| X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | 0 | missing | LIST |
-| X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 0 | missing | LIST |
-| X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 0 | missing | LIST |
-| X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 0 | missing | LIST |
-| X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
-| X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 0 | missing | LIST |
-| X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
-| X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 0 | missing | LIST |
-| X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | 0 | missing | LIST |
-| X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 0 | missing | LIST |
-| X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 0 | missing | LIST |
-| X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 0 | missing | LIST |
-| X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 0 | missing | LIST |
-| X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 0 | missing | LIST |
-| X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 0 | missing | LIST |
-| X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 0 | missing | LIST |
-| X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 0 | missing | LIST |
-| X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 0 | missing | LIST |
-| X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 0 | missing | LIST |
-| X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 0 | missing | LIST |
-| X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 0 | missing | LIST |
-| X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | missing | LIST |
-| X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | missing | LIST |
-| X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | missing | LIST |
-| Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | missing | BOOK |
-| Basic event: high flight: 3 purple cards: 3 pts | 1 | 0 | missing | BOOK |
-| X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | missing | LIST |
-| X9 special event 2: needs 9 buildings; 5 pts | 1 | 0 | missing | LIST |
-| X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 0 | missing | LIST |
-| X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 0 | missing | LIST |
-| X9 special event 5: needs 9 critters; 5 pts | 1 | 0 | missing | LIST |
-| X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 0 | missing | LIST |
-| X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 0 | missing | LIST |
-| X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 0 | missing | LIST |
-| X9 special event 9: needs 3 events achieved; 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 destination cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 2 of each colour: 9 pts | 1 | 0 | missing | LIST |
-| Guest: 15 cards: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 2 pebble left: 6 pts | 1 | 0 | missing | LIST |
-| Guest: more buildings than critters: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 unique cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 4 destination cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 purple cards: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 4 travelers: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 1 of each colour: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 4 resin left: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 4 purple cards: 4 pts | 1 | 0 | missing | LIST |
-| Guest: 6 travelers: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 5 green cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 2 workers on journey: 6 pts | 1 | 0 | missing | LIST |
-| Guest: more critters than buildings: 5 pts | 1 | 0 | missing | LIST |
-| Guest: at most 2 green cards: 10 pts | 1 | 0 | missing | LIST |
-| Guest: 5 twigs left: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 4 governance cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 6 critters and 6 buildings: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 3 basic events: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 6 governance cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 2 special events: 8 pts | 1 | 0 | missing | LIST |
-| Guest: 6 common cards: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 1 of each good left: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 10 point tokens: 5 pts | 1 | 0 | missing | LIST |
-| Guest: 2 basic + 1 special event: 8 pts | 1 | 0 | missing | LIST |
-| Guest: 6 cards of one non-green colour: 6 pts | 1 | 0 | missing | LIST |
-| Guest: 7 unique cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 9 common cards: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 7 travelers: 7 pts | 1 | 0 | missing | LIST |
-| Guest: 3 berries left: 6 pts | 1 | 0 | missing | LIST |
-| Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded | 1 | 0 | missing | BOOK |
-| Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned | 1 | 0 | missing | BOOK |
-| Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned | 1 | 0 | missing | BOOK |
-| Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) | 1 | 0 | missing | BOOK |
-| Forest place I: 4 twigs | 1 | 0 | missing | LIST |
-| Forest place J: 2 twigs and 1 resin | 1 | 0 | missing | LIST |
-| Forest place K: copy any forest place | 1 | 0 | missing | LIST |
+| Station board | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Guest cards | 32 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Forest places | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| New deck cards | 59 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| New special events | 9 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| New basic events | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Train car reward tiles | 18 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Station bag | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Golden occupied tokens | 18 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Reservation tokens | 6 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Train tickets | 6 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| 6-point tokens | 20 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Player power cards | 4 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Critter figures | 24 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Rewards on the 18 car tiles | 18 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Basic event: fifteen-card city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Basic event: high flight: 3 purple cards: 3 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 2: needs 9 buildings; 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 5: needs 9 critters; 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| X9 special event 9: needs 3 events achieved; 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 destination cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 of each colour: 9 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 15 cards: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 pebble left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: more buildings than critters: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 unique cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 destination cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 purple cards: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 travelers: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 1 of each colour: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 resin left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 purple cards: 4 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 travelers: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 5 green cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 workers on journey: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: more critters than buildings: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: at most 2 green cards: 10 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 5 twigs left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 4 governance cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 critters and 6 buildings: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 3 basic events: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 governance cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 special events: 8 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 common cards: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 1 of each good left: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 10 point tokens: 5 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 2 basic + 1 special event: 8 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 6 cards of one non-green colour: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 7 unique cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 9 common cards: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 7 travelers: 7 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Guest: 3 berries left: 6 pts | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Bat power: after each card, may move 1 Meadow card to a face-down private archive; play archive cards later as hand, Meadow or station cards; cannot be discarded | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Cat power: your worker may share an occupied basic, forest or red card (rival ones too, open or not; open owner still gets a token); not rival shrine, pirate ship, cellar, renowned | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Bee power: after a non-green card, discard 1 to activate one of your green cards; not in autumn, not renowned | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Snail power: 7 unseen cards in a stack; after a rival plays a green card give them 1 of these to use its effect yourself (rival city values) | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | BOOK |
+| Forest place I: 4 twigs | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Forest place J: 2 twigs and 1 resin | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Forest place K: copy any forest place | 1 | 0 | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js | LIST |
+| Ours: city cards, 5 kinds | 0 | 13 | ours: our own piece | OWN |
+| Ours: stations, 6 of 9 in play | 0 | 9 | ours: our own piece | OWN |
+| Ours: parcels, 4 open | 0 | 18 | ours: our own piece | OWN |
+| Ours: the train | 0 | 1 | ours: our own piece | OWN |
+| Ours: lamp posts, 3 for each player | 0 | 12 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Setup | adds: station board right of the board; guest deck split into 2 face-up piles; 3 deck cards face up on the station; 3 car tiles drawn onto the cars; 3 golden tokens, 1 ticket (outbound up), 1 reservation per player | missing |  |
-| Deck | adds: 59 new cards shuffled in | missing |  |
-| Critter free by occupied token on its named building | replaces: new cards use only golden tokens, placed on a building of the stated colour / unique / common; max 3 per game; lost with the card; only exception: the great tree may host a new critter with a normal token | missing |  |
-| Play from hand or Meadow | adds: also from the station; then take the car tile reward after the card is fully resolved, draw a new tile, refill from the deck | missing |  |
-| Meadow abilities (e.g. Lantern Rest) | exception: do not apply to station cards | missing |  |
-| (no base rule) | adds: hill spot: shared, 1 of yours; discard any 3 from Meadow/station, refill those from the deck, draw any 3 from Meadow/station into hand, may take 1 car tile reward, refill | missing |  |
-| (no base rule) | adds: station spot: shared, 1 of yours; discard 1 face-up guest, take one of the 2 face-up guests, take 1 car tile reward | missing |  |
-| (no base rule) | adds: guest points only if met at end; leftover goods may serve a guest and another bonus; empty guest pile: shuffle discards, split again; used tiles return only when the bag is empty | missing |  |
-| 4 basic events | adds: 2 more basic events (not with the river box) | missing |  |
-| 4 special events | replaces: new ones: shuffle all, or 2 new + 2 base, or only new; advised to drop card-dependent base events | missing |  |
-| A turn is worker, card or Prepare | adds: ticket actions: flip outbound ticket to move 1 deployed worker anywhere legal and activate it; after summer Prepare discard inbound ticket for one more move; not frog, great beast or permanent workers | missing |  |
-| A turn is worker, card or Prepare | adds: reserve action: put a Meadow or station card under your token; play it later for 1 good less (a card-playing ability, only one ability); flip to season side, usable again after Prepare; at Prepare may discard a held reservation; reserved card is in no zone | missing |  |
-| Spring Prepare gives +1 worker | removes: with player powers none; 4 new powers mix into the power deck (deal 2 keep 1, or 1 each if alone); not with great beasts | missing |  |
-| Solo rival | adds: gets no tokens, ticket, reservation; at his Prepare takes the highest face-up guest (you break ties) and scores it in full | missing |  |
-| Solo rival | adds: you play a station card: he gets 1 token and plays a card | missing |  |
-| Solo rival | adds: your golden tokens: 1st nothing, 2nd 2 tokens, 3rd 3 tokens | missing |  |
-| Solo rival | adds: you use a ticket, die: 1 nothing, 2-3 1 token, 4-5 2, 6-7 he plays a card, 8 1 token and a card | missing |  |
-| Solo rival | adds: you play a reserved card: he plays a card, then reveal 4 deck cards, he also plays one matching its colour, discard the rest | missing |  |
-| Modules | combination: tickets, reservations, or the new cards alone (then remove both copies of the station-discount building, still 3 golden tokens) may be used without the station; full box advised without the river or mountain box | missing |  |
+| Setup | adds: station board right of the board; guest deck split into 2 face-up piles; 3 deck cards face up on the station; 3 car tiles drawn onto the cars; 3 golden tokens, 1 ticket (outbound up), 1 reservation per player | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Deck | adds: 59 new cards shuffled in | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Critter free by occupied token on its named building | replaces: new cards use only golden tokens, placed on a building of the stated colour / unique / common; max 3 per game; lost with the card; only exception: the great tree may host a new critter with a normal token | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Play from hand or Meadow | adds: also from the station; then take the car tile reward after the card is fully resolved, draw a new tile, refill from the deck | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Meadow abilities (e.g. Lantern Rest) | exception: do not apply to station cards | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| (no base rule) | adds: hill spot: shared, 1 of yours; discard any 3 from Meadow/station, refill those from the deck, draw any 3 from Meadow/station into hand, may take 1 car tile reward, refill | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| (no base rule) | adds: station spot: shared, 1 of yours; discard 1 face-up guest, take one of the 2 face-up guests, take 1 car tile reward | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| (no base rule) | adds: guest points only if met at end; leftover goods may serve a guest and another bonus; empty guest pile: shuffle discards, split again; used tiles return only when the bag is empty | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| 4 basic events | adds: 2 more basic events (not with the river box) | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| 4 special events | replaces: new ones: shuffle all, or 2 new + 2 base, or only new; advised to drop card-dependent base events | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| A turn is worker, card or Prepare | adds: ticket actions: flip outbound ticket to move 1 deployed worker anywhere legal and activate it; after summer Prepare discard inbound ticket for one more move; not frog, great beast or permanent workers | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| A turn is worker, card or Prepare | adds: reserve action: put a Meadow or station card under your token; play it later for 1 good less (a card-playing ability, only one ability); flip to season side, usable again after Prepare; at Prepare may discard a held reservation; reserved card is in no zone | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Spring Prepare gives +1 worker | removes: with player powers none; 4 new powers mix into the power deck (deal 2 keep 1, or 1 each if alone); not with great beasts | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: gets no tokens, ticket, reservation; at his Prepare takes the highest face-up guest (you break ties) and scores it in full | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: you play a station card: he gets 1 token and plays a card | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: your golden tokens: 1st nothing, 2nd 2 tokens, 3rd 3 tokens | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: you use a ticket, die: 1 nothing, 2-3 1 token, 4-5 2, 6-7 he plays a card, 8 1 token and a card | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Solo rival | adds: you play a reserved card: he plays a card, then reveal 4 deck cards, he also plays one matching its colour, discard the rest | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Modules | combination: tickets, reservations, or the new cards alone (then remove both copies of the station-discount building, still 3 golden tokens) may be used without the station; full box advised without the river or mountain box | ours: not rebuilt: The Acorn Line is our own box (one shared train on a ring of six stations, parcels to deliver, lamp posts), tested in rails-test.js |  |
+| Ours: set-up: 6 stations in a ring, 4 open parcels, one train |  | ours: our own rule | rails-test.js: off by default; on |
+| Ours: driving is a turn: 1 to 3 stations on, the driver uses the station |  | ours: our own rule | rails-test.js: driving is a turn; station |
+| Ours: the first station is free, each further one costs any 1 good |  | ours: our own rule | rails-test.js: the first station is free |
+| Ours: two drives a season |  | ours: our own rule | rails-test.js: two drives a season |
+| Ours: the driver may take 1 open parcel, at most 2 in care |  | ours: our own rule | rails-test.js: after the stop |
+| Ours: a parcel is delivered whoever drives, the thank-you is for its driver only |  | ours: our own rule | rails-test.js: a parcel is delivered |
+| Ours: lamp post: any 2 goods, 2 points, 1 berry when a rival stops there, at most 3 |  | ours: our own rule | rails-test.js: lamp post |
+| Ours: solo rival drives 1 station and delivers the dearest open parcel at each Prepare |  | ours: our own rule | rails-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | rails-test.js: 6 computer games with all boxes |
 
 ### The misty wood box (2022, off by default): not started
 

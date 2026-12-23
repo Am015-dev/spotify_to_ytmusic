@@ -131,6 +131,15 @@ const PAGES = [
     ['note', 'A card that is worth little in your city can still win at the fair.']] },
   { id: 'fair2', title: 'The Harvest Fair: its cards, and solo', blocks: HB.FAIR.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear adds 1 to 3 at every contest. He takes prizes like a player.']]), size: CARD },
+  { id: 'rails', title: 'Extra box: The Acorn Line', blocks: [
+    ['line', 'Switch it on at the title. One train runs round six stations, and 13 more cards join the deck.'],
+    ['step', '<b>Drive the train</b>, instead of a worker or a card: 1 station is free, 2 cost any 1 good, 3 cost any 2. Twice a season. Take what the station gives.'],
+    ['step', 'Then you may put your <b>lamp post</b> there for any 2 goods: 2 points at the end, and 1 berry each time a rival stops there. At most 3 posts.'],
+    ['step', 'Then you may take <b>1 parcel</b> along. You carry at most 2.'],
+    ['line', 'When the train stops at the right station, the parcel is delivered, no matter who drives. The points are yours.'],
+    ['note', 'Look where the rivals must go. A clever stop pays you and not them.']] },
+  { id: 'rails2', title: 'The Acorn Line: its cards, and solo', blocks: HB.RAILS.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+    ['line', 'Solo: at each of his Prepares the bear drives 1 station on and delivers the dearest open parcel.']]), size: CARD },
   { id: 'about', title: 'About this version', blocks: [
     ['line', 'This is the base game with solo play. The extra boxes are our own design and can be mixed as you like.'],
     ['line', 'Names, pictures, texts and the story are ours.'],
