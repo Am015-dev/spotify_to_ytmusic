@@ -2614,6 +2614,9 @@
      "test": "small5-test.js",
      "source": "BOOK",
      "note": "the game picks the marker for you: the one that brings a message, else the lower one"
+     "state": "in",
+     "test": "small5-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Scoring",

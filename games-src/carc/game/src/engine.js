@@ -88,6 +88,7 @@ const SETN={
   ri:'Risings',
   mo:'Great abbeys',
   m2:'Pilgrim abbeys',
+  lo:'Lookouts',
   };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -920,6 +921,7 @@ function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;
   if(F.ty==='M'&&abbotAt(key(F.x,F.y)))return abbotPts(F.x,F.y);   // an abbot's abbey: never finished, it pays only at the end
   if(F.ty==='M'||F.ty==='G')return complete?9+(F.ty==='M'&&G.ex.hi?3*vinAround(F.x,F.y):0):nbrCount(F.x,F.y);return 0}
 function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const roots=new Set();
+  if(G.ex.lo){c.lookS={};for(const k of G.order)if(TT[G.tiles[k].t].look)c.lookS[k]=lookPts(k)}
   TSEG[T.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(T.s0+i))});
   // the roads of tiles bridged this turn
   for(const bk of c.br||[]){const B=G.tiles[bk];TSEG[B.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(B.s0+i))})}
@@ -947,7 +949,22 @@ function complete(r){// a hamlet whose winner still has a keep may cover it inst
     if(win.length){const c=G.cur,T=[];for(let i=0;i<G.np;i++){const q=(c.p+i)%G.np;if(win.includes(q))T.push(q)}
       G.fd[r].done=1;(c.keepQ=c.keepQ||[]).push({r,win:T});return}}
   completeNow(r)}
-function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs);let pts=featPoints(F,true);const c=G.cur;
+// ---------- lookout towers (switch lo) ----------
+// a lookout tile (TT look 1 to 5) pays its seats when a road or town of that tile is finished and a follower of the seat stands on that tile's own segment of it (lookDo, before the feature pays)
+// lookPts(k): the points of the lookout on tile k, counted over the 3x3 squares round it (its own square included), before anyone goes home
+function lookPts(k){const T=G.tiles[k];if(!T||!TT[T.t].look)return 0;const L=TT[T.t].look,ks=ciNine(k).filter(q=>G.tiles[q]);
+  if(L===1)return 2*G.figs.filter(f=>isFol(f.k)&&ks.includes(G.sk[f.s])).length;
+  if(L===2)return 2*ks.reduce((a,q)=>a+TT[G.tiles[q].t].C.reduce((b,c)=>b+(c.p||0),0),0);
+  if(L===3)return 3*ks.filter(q=>TT[G.tiles[q].t].mon).length;
+  if(L===4)return ks.filter(q=>TSEG[G.tiles[q].t].some(s=>s.ty==='R')).length;
+  return ks.filter(q=>TSEG[G.tiles[q].t].some(s=>s.ty==='C')).length}
+// scoreAfter snapshots the points of every lookout on the board first (G.cur.lookS), so that two features finished in one turn both count the followers before either goes home
+function lookDo(F,r){if(!G.ex.lo||(F.ty!=='C'&&F.ty!=='R'))return;
+  for(const k of F.tiles){if(!TT[G.tiles[k].t].look)continue;
+    const seats=[...new Set(G.figs.filter(f=>isFol(f.k)&&find(f.s)===r&&G.sk[f.s]===k).map(f=>f.p))];if(!seats.length)continue;
+    const pts=G.cur.lookS&&k in G.cur.lookS?G.cur.lookS[k]:lookPts(k);
+    for(const p of seats){lg(`${P(p).nm}’s follower on the lookout tower scores ${pts} point${pts===1?'':'s'}.`,'good');if(!pts)continue;pay(p,pts,'extra','look');fx('score',{r,pts,win:[p],by:G.cur.p,fs:[],extra:'look',k})}}}
+function completeNow(r){const F=G.fd[r];lookDo(F,r);F.done=1;const fs=figsIn(r),win=majority(fs);let pts=featPoints(F,true);const c=G.cur;
   if(G.ex.si&&F.ty==='R'&&win.length){const w=waySigns(F);if(w.n)lg(`Way signs on the road: ${w.n} correct, ${w.k} kind${w.k>1?'s':''}: +${w.n*w.k}.`,'good')}
   // the mage and the witch on a finished road or town: they pay after the taverns and basilicas, then leave the map (see magPts)
   if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length){const on=magOn(r);if(win.length)pts=magPts(pts,F,on);lg(`The ${on.map(w=>MAGN[w]).join(' and ')} leaves the ${FEAT[F.ty]}.`);magLeave(r)}
