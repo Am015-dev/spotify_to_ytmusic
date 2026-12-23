@@ -53,7 +53,7 @@
 | Variant for two: no custard points are lost in a two-player game |  | in: rule sheet read again: with two players nobody loses points; no exception for the variant. Corrected. | rules-test.js third table: two diners |
 | Variant for two: Twin Sticks on the third table, and whether it can win |  | not public: sheet does not say; ours never uses them and never wins |  |
 
-### Dipping Bowl promo (2014, off by default): incomplete
+### Dipping Bowl promo (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

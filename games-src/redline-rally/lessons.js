@@ -87,7 +87,7 @@
       goal: 'Refill your engine to full heat.',
       setup: function () { return setup({ pos: 14, gear: 1, eng: 3, hand: ['H', 'H', 'H', '2', '3', '1', '4'], rivals: [{ pos: 12, cards: ['1', '1'] }, { pos: 11, cards: ['1', '1'] }] }); },
       success: function () { return settled() && L.n > 0 && me().eng >= 6; },
-      fail: function () { return settled() && L.n > 0 && me().eng < 6 ? 'Gear 1 cools 3 heat, gear 2 cools 1. Tap Cool after your car has moved, before Done.' : false; },
+      fail: function () { return settled() && L.n > 0 && me().eng < 6 ? 'Gear 1 cools 3 heat, gear 2 cools 1. Tap Cool after your car has moved, before you finish.' : false; },
       hints: ['Which gear cools the most heat back into the engine?', { say: 'Stay in gear 1 and play the 4. When your car has moved, tap Cool 3.', target: gearBtn(1) }],
       debrief: 'Gear 1 pulled all 3 heat cards back into the engine. Full heat again.' },
     { id: 'slip', title: 'Slipstream', par: 1, moves: plays,

@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), path = require('path'), URL = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, 'twin-thrones.html')), probs = []; let cards = 0;
 async function run(b, [W, H]) {
   const p = await (await b.newContext({ viewport: { width: W, height: H }, isMobile: W < 700, hasTouch: true })).newPage(), min = W < 700 ? 14 : 16; p.on('pageerror', e => probs.push(W + ' ' + e.message));
-  await p.goto(URL); await p.waitForTimeout(400); await p.evaluate(() => { window.AIDELAY = 10; });
+  await p.addInitScript(() => localStorage.setItem('tt_extras', '{}')); await p.goto(URL); await p.waitForTimeout(400); await p.evaluate(() => { window.AIDELAY = 10; });
   const states = [['stage 1', () => TT_TEST.first(1, 5)], ['stage 2', () => TT_TEST.first(2, 5)], ['stage 3', () => TT_TEST.first(3, 5)], ['age I', () => { TT_TEST.newGame('cpu', 5); TT_TEST.toPlay(9); }], ['age II', () => { TT_TEST.newGame('cpu', 5); TT_TEST.toPlay(30); }], ['age III', () => { TT_TEST.newGame('cpu', 5); TT_TEST.toPlay(50); }]];
   for (const [name, set] of states) {
     await p.evaluate(set); await p.waitForTimeout(120);

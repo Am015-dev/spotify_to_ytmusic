@@ -152,9 +152,9 @@ Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 t
 Five choices, ten answers, six of them the boon cards; each changes a later adventure (`D.GIFTS`). What the published boon cards do is not public to us: ours are gifts from the story.
 
 ## Duskholm, the second box (published goals, set-up, special rules, monsters, encounters, treasures; names, pictures, tile drawings ours)
-Data `src/dusk.js`, rules `src/duskrules.js`, tests `dusk-test.js`, what is in and missing: `coverage.json`. Rows with `box: 'b'` never enter the decks of the mountain. Stops 1 to 4 are in.
+Data `src/dusk.js`, rules `src/duskrules.js`, tests `dusk-test.js`, what is in and missing: `coverage.json`. Rows with `box: 'b'` never enter the decks of the mountain. All 13 stops of the book are in, in its order. Kasper is a figure nobody can strike (`calm`) until he turns; a coffin is one until somebody has looked into it.
 Slowed = `h.web`, held = `h.held`, both until the end of the hero phase. Luck works at once, a blessing (`G.bless`) until the end of the next hero phase. White arrows move `G.sun`.
-Ours, because it is not public: walls and arrow of each tile (22 black, 18 white).
+Ours, because it is not public: walls and arrow of each tile (22 black, 18 white), how many of the ten coffins are his (3). Where the players may choose a tile (the monster of the fountain, a guest at an edge) the game takes the one farthest from all heroes. The same for a new hidden group in stop 9, and the group that creeps is the farthest from the way in. Three of Patch's six things calm him (not public). Stop 7: the first hero is chosen, not thrown for; Easy gives 2 surges there.
 
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).

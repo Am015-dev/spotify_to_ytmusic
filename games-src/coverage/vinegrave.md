@@ -268,7 +268,7 @@
 | With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | in | rules-test.js x4, leaders, mimic, ember, x4all |
 | Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | in | x4-test.js i47, i48, i50, i57, i58, a41 |
 
-### The second story and two more temples (2023, off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together)): incomplete
+### The second story and two more temples (2023, off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together); The second story (own entry)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -290,14 +290,14 @@
 | Newspaper tiles | 4 | 4 | in: test x5-test.js N5, N6 | BOOK |
 | Article tokens | 15 | 15 | in: test x5-test.js N3, N4 | BOOK |
 | Random leader tokens | 2 | 2 | ours: the program draws a leader ("Draw one"), no token to see | BOOK |
-| Story: message birds | 2 | 0 | missing | BOOK |
-| Story: chapter overview cards (solo and two-player) | 12 | 0 | missing | BOOK |
-| Story: rival figures in red | 4 | 0 | missing | BOOK |
-| Story: score sheet pad | 1 | 0 | missing | BOOK |
-| Story: fog / tide tile | 1 | 0 | missing | BOOK |
-| Story: track reward overlay tiles | None | 0 | not public: shown in the component picture without a number; chapters 2 and 4 use one each | BOOK |
-| Story: achievement cards (3 per chapter, among the new cards) | 18 | 0 | missing | BOOK |
-| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 0 | missing | BOOK |
+| Story: message birds | 2 | 0 | missing: the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it | BOOK |
+| Story: chapter overview cards (solo and two-player) | 12 | 6 | part: the six solo cards are in (chapter card on the table); the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it | BOOK |
+| Story: rival figures in red | 4 | 4 | ours: the crew uses its grey figures as in the base solo game, as many as it needs | BOOK |
+| Story: score sheet pad | 1 | 1 | in | BOOK |
+| Story: fog / tide tile | 1 | 1 | in | BOOK |
+| Story: track reward overlay tiles | 2 | 2 | in | BOOK |
+| Story: achievement cards (3 per chapter, among the new cards) | 18 | 18 | in | BOOK |
+| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 14 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -322,17 +322,17 @@
 | Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | in | x5-test.js C1 to C4, C9, R1 to R4, R9 |
 | Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | in | x5-test.js R11 |
 | Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | in | x5-test.js i71, a51, i78, a56, i77 |
-| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | missing |  |
-| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | missing |  |
-| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing |  |
-| Story: achievements and paths | adds: 3 achievement cards per chapter go on top of your deck when earned; story marks from encounters and achievements are filled on 3 paths; reaching a point gives a card at the bottom of the next chapter deck | missing |  |
-| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | missing |  |
-| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | missing |  |
-| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | missing |  |
-| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | missing |  |
-| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | missing |  |
-| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | missing |  |
-| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | missing |  |
+| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | in | tale-test G1-G7, C1-C8 |
+| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | in | tale-test G1-G5 |
+| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing: the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it |  |
+| Story: achievements and paths | adds: 3 task cards per chapter go on top of your deck when earned; story signs from meetings and tasks are marked on 8 paths; reaching a plot point gives a card at the bottom of the next chapter deck | in | tale-test 1m 2i 3i 4l 5h 6n, C2-C5 |
+| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | in | tale-test G7 C6 C7 |
+| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | in | tale-test 1a-o |
+| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | in | tale-test 2a-k |
+| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | in | tale-test 3a-n |
+| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | in | tale-test 4a-n |
+| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | in | tale-test 5a-j |
+| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | in | tale-test 6a-o |
 
 ### Extra card of 2024 (2024, off by default): not started
 
@@ -344,42 +344,42 @@
 |---|---|---|---|
 | Market decks as in the box | adds: shuffled into its deck | not public: not written on the pages read |  |
 
-### Night and day temples (2025, off by default): not started
+### Night and day temples (2025, off by default: More for the table: New pieces, Night temple, Day temple (each alone or together)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Double-sided island board (night temple / day temple), larger | 1 | 0 | missing | BOOK |
-| Ruin tiles level 1 | 2 | 0 | missing: rewards not public | BOOK |
-| Deep ruin tiles level 2 | 2 | 0 | missing: rewards not public | BOOK |
-| Guardian tiles | 4 | 0 | missing: prices and gifts not public | BOOK |
-| Helper tiles | 8 | 0 | missing: skills not public | BOOK |
-| Idol tiles | 10 | 0 | missing: gifts not public | BOOK |
-| Day temple tiles (1, 5, 10 points) | 24 | 0 | missing | BOOK |
-| Research bonus tiles | 6 | 0 | missing | BOOK |
-| Lantern markers | 4 | 0 | missing | BOOK |
-| Dark tablets | 28 | 0 | missing | BOOK |
-| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 0 | missing | BOOK |
-| Crew goal cards (from x3) | 5 | 0 | missing | BOOK |
-| Card dividers | 4 | 0 | missing: storage only | BOOK |
+| Double-sided island board (night temple / day temple), larger | 1 | 1 | in | PHOTO |
+| Ruin tiles level 1 | 2 | 2 | in | PHOTO |
+| Deep ruin tiles level 2 | 2 | 2 | in | PHOTO |
+| Guardian tiles | 4 | 4 | in | PHOTO |
+| Helper tiles | 8 | 8 | in | PHOTO |
+| Idol tiles | 10 | 10 | in | PHOTO |
+| Day temple tiles (1, 5, 10 points) | 24 | 24 | in | PHOTO |
+| Research bonus tiles | 6 | 6 | in | PHOTO |
+| Lantern markers | 4 | 4 | in | PHOTO |
+| Dark tablets | 28 | 28 | in | PHOTO |
+| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 7 | part: all 7 work by the book; the arrow on the back of the two temple tiles is not public, we gave the night tile left and the day tile right | BOOK |
+| Crew goal cards (from x3) | 5 | 5 | in | PHOTO |
+| Card dividers | 4 | 0 | ours: storage only; the program sorts the cards itself | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base island board | replaces: replaced by the new board; old board stays in the box; new tracks are not to be used with x4 or x5 track overlays; made for leaders, hard without | missing |  |
-| Night: tablets | adds: 1 dark tablet per player on each dark supply space | missing |  |
-| Gaining a tablet | adds: dark tablet from the leftmost filled space, else a normal one; works as a tablet; spent ones refill right to left | missing |  |
-| Night: four ruins with a dark effect | adds: after digging, relocating or discovering there with a figure you may take it (not on remote activation) | missing |  |
-| Night: altars | adds: 5 altar places for artifacts; main action: with a dark tablet and a marker above the altar, pay the tablet under it: empty altar takes a row (or scholar shelf) artifact, may use it at once; filled altar uses its artifact; max 3 per player per altar | missing |  |
-| Night scoring | adds: unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points | missing |  |
-| Night supply values | adds: the points per supply space and per altar are printed on the board only | not public: rule book example shows -3/-4 and 2/3 only |  |
-| Temple tiles as in the box | replaces: day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players) | missing |  |
-| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more | missing |  |
-| All new idols usable | removes: day: two x5 idol kinds are removed | missing |  |
-| Day: secret passages | adds: 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player | missing |  |
-| Day: buying tiles | replaces: a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing | missing |  |
-| Day: tile power | adds: two day tiles make an extra idol slot (five normal gifts only, no minus points) | missing |  |
-| Temple arrival and rows | replaces: day scores the magnifier, notebook and lantern positions; tie: research plus tile points; row numbers on the board only | missing |  |
-| Day and night numbers | replaces: all track prices and points are on the board; not in the rule book text | not public: rule book mirror, publisher page |  |
-| Solo night | adds: one extra rival tile (11 in all): invoke the highest filled altar and/or put a row artifact (arrow) on the lowest empty altar below its magnifier; no minus points but majority points; 2-player set-up | missing |  |
-| Solo day | adds: one extra rival tile: takes the lowest temple tile on the track (1: then magnifier +1; 5: take; 10: first marks it and moves 2, later takes); enters a passage when arrow and position allow and then moves a lantern | missing |  |
-| Solo add-ons of x3 | combination: in this box; with the day temple, spare base tiles are needed for goal rewards; rambler snacks count as figures | missing |  |
-| With x4 / x5 | combination: leaders and new cards combine; track overlays do not (at own risk); Scholar may use the shelf on altars | missing |  |
+| Base island board | replaces: replaced by the new board; old board stays in the box; new tracks are not to be used with x4 or x5 track overlays; made for leaders, hard without | in | x7-test N1-N4 D1-D4 |
+| Night: tablets | adds: 1 dark tablet per player on each dark supply space | in | x7-test N7 |
+| Gaining a tablet | adds: dark tablet from the leftmost filled space, else a normal one; works as a tablet; spent ones refill right to left | in | x7-test N7 N8 |
+| Night: four ruins with a dark effect | adds: after digging, relocating or discovering there with a figure you may take it (not on remote activation) | in | x7-test N9 N10 |
+| Night: altars | adds: 5 altar places for artifacts; main action: with a dark tablet and a marker above the altar, pay the tablet under it: empty altar takes a row (or scholar shelf) artifact, may use it at once; filled altar uses its artifact; max 3 per player per altar | in | x7-test N11-N15 |
+| Night scoring | adds: unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points | in | x7-test N16 N17 |
+| Night supply values | adds: the points per supply space and per altar are printed on the board only | in | x7-test N16 N17 |
+| Temple tiles as in the box | replaces: day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players) | in | x7-test D6 D7 D18 |
+| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more | in | x7-test D2 |
+| All new idols usable | removes: day: two x5 idol kinds are removed | in | x7-test D3 |
+| Day: secret passages | adds: 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player | in | x7-test D13-D17 |
+| Day: buying tiles | replaces: a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing | in | x7-test D8-D10 |
+| Day: tile power | adds: two day tiles make an extra idol slot (five normal gifts only, no minus points) | in | x7-test D11 D12 |
+| Temple arrival and rows | replaces: day scores the magnifier, notebook and lantern positions; tie: research plus tile points; row numbers on the board only | in | x7-test D5 D16 D19 |
+| Day and night numbers | replaces: all track prices and points are on the board; read from the public board pictures | in | x7-test N4 N5 D4 D5 |
+| Solo night | adds: one extra rival tile (11 in all): invoke the highest filled altar and/or put a row artifact (arrow) on the lowest empty altar below its magnifier; no minus points but majority points; 2-player set-up | in | x7-test S1-S4 |
+| Solo day | adds: one extra rival tile: takes the lowest temple tile on the track (1: then magnifier +1; 5: take; 10: first marks it and moves 2, later takes); enters a passage when arrow and position allow and then moves a lantern | in | x7-test S1 S5-S8 |
+| Solo add-ons of x3 | combination: in this box; with the day temple, spare base tiles are needed for goal rewards; rambler snacks count as figures | in | x7-test S9 |
+| With x4 / x5 | combination: leaders and new cards combine; track overlays do not (at own risk); Scholar may use the shelf on altars | in | x7-test N15 D3 D17, rules-test x7all |

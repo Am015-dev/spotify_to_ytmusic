@@ -16,6 +16,9 @@
   "tide": {
    "name": "The Ebb"
   },
+  "tide2": {
+   "name": "The Ebb"
+  },
   "crown": {
    "name": "Hollow Crown"
   },
@@ -96,16 +99,23 @@
    "opponent": {
     "name": "Foxglove",
     "cast": "fox",
-    "personality": "",
+    "personality": "Nine Sleepers, one long night. Fill a row and somebody wakes up.",
+    "taunt": "Not yet.",
+    "praise": "Foxglove is up, and so are eight more.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
-    "mode": "practice"
+    "mode": "practice",
+    "gentle": true
    },
    "levels": {
-    "easy": {},
-    "hard": {}
+    "easy": {
+     "prisms": 4
+    },
+    "hard": {
+     "prisms": 2
+    }
    },
    "twist": null,
    "goal": {
@@ -130,11 +140,11 @@
      }
     },
     {
-     "text": "Win in 70 turns or fewer",
+     "text": "Win in 56 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 70
+      "v": 56
      }
     }
    ],
@@ -142,7 +152,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": [
     {
@@ -168,7 +178,9 @@
    "opponent": {
     "name": "Sunruff",
     "cast": "ruff",
-    "personality": "",
+    "personality": "Awake is good, but awake and cross is a curse. Cocoa helps.",
+    "taunt": "Not yet.",
+    "praise": "Sunruff has cocoa in his whiskers.",
     "aiLevel": "normal"
    },
    "setup": {
@@ -206,11 +218,11 @@
      }
     },
     {
-     "text": "Win in 46 turns or fewer",
+     "text": "Win in 50 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 46
+      "v": 50
      }
     }
    ],
@@ -218,7 +230,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -239,7 +251,9 @@
    "opponent": {
     "name": "Claybound",
     "cast": "clay",
-    "personality": "",
+    "personality": "Rattlebones comes along. Watch the stones: they show where your friends want to play.",
+    "taunt": "Not yet.",
+    "praise": "Claybound has a flower on top.",
     "aiLevel": "normal"
    },
    "setup": {
@@ -249,83 +263,6 @@
    "levels": {
     "easy": {
      "prisms": 4
-    },
-    "hard": {
-     "prisms": 2
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Win 4 Stars together."
-   },
-   "hints": true,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 46 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 46
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows and a fuller River."
-   },
-   "unlock": [
-    {
-     "type": "table",
-     "id": "moss",
-     "text": "Table: Moss felt"
-    }
-   ]
-  },
-  {
-   "id": "c3",
-   "act": 1,
-   "title": "The Pond",
-   "boss": true,
-   "stop": {
-    "line": "The Ebb drinks every card that falls into the water.",
-    "new": "A thin River: one Prism fewer.",
-    "after": "The Ebb gives the garden back."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "The Ebb",
-    "cast": "tide",
-    "personality": "",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "gentle": true,
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 3
     },
     "hard": {
      "prisms": 1
@@ -354,11 +291,11 @@
      }
     },
     {
-     "text": "Win in 46 turns or fewer",
+     "text": "Win in 48 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 46
+      "v": 48
      }
     }
    ],
@@ -366,7 +303,86 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "moss",
+     "text": "Table: Moss felt"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Pond",
+   "boss": true,
+   "stop": {
+    "line": "The Ebb drinks every card that falls into the water.",
+    "new": "A thin River: a single Prism is left.",
+    "after": "The Ebb gives the garden back."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "The Ebb",
+    "cast": "tide",
+    "personality": "The Ebb drinks every card that falls into the water.",
+    "taunt": "Not yet.",
+    "praise": "The Ebb gives the garden back.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "gentle": true,
+    "prisms": 1
+   },
+   "levels": {
+    "easy": {
+     "prisms": 2
+    },
+    "hard": {
+     "gentle": false
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Win 4 Stars together."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 44 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 44
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": [
     {
@@ -392,7 +408,9 @@
    "opponent": {
     "name": "Hollow Crown",
     "cast": "crown",
-    "personality": "",
+    "personality": "The Hollow Crown guards the longest carpet in the house.",
+    "taunt": "Not yet.",
+    "praise": "The king waves you through.",
     "aiLevel": "normal"
    },
    "setup": {
@@ -441,7 +459,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -461,7 +479,9 @@
    "opponent": {
     "name": "Brewmother",
     "cast": "brew",
-    "personality": "",
+    "personality": "Somebody keeps changing Brewmother's recipe.",
+    "taunt": "Not yet.",
+    "praise": "The kitchen smells of cocoa.",
     "aiLevel": "normal"
    },
    "setup": {
@@ -500,11 +520,11 @@
      }
     },
     {
-     "text": "Win in 48 turns or fewer",
+     "text": "Win in 52 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 48
+      "v": 52
      }
     }
    ],
@@ -512,7 +532,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": [
     {
@@ -539,11 +559,244 @@
    "opponent": {
     "name": "Snowmaul",
     "cast": "snow",
-    "personality": "",
+    "personality": "Snowmaul wears ear muffs and hears nothing. Lay your cards open.",
+    "taunt": "Not yet.",
+    "praise": "Snowmaul takes off the ear muffs.",
     "aiLevel": "normal"
    },
    "setup": {
     "mode": "solo"
+   },
+   "levels": {
+    "easy": {
+     "gentle": true
+    },
+    "hard": {
+     "prisms": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Win 4 Stars together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 55 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows or a Favor more, and a fuller River."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "The Mirror Room",
+   "boss": false,
+   "stop": {
+    "line": "Mirrorveil only wakes for people who can lay what they see.",
+    "new": "Puzzles: lay their colours on the rows, each wins a Key.",
+    "after": "Four Keys and a compliment."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "Mirrorveil",
+    "cast": "mirror",
+    "personality": "Mirrorveil only wakes for people who can lay what they see.",
+    "taunt": "Not yet.",
+    "praise": "Four Keys and a compliment.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "C",
+    "prisms": 4
+   },
+   "levels": {
+    "easy": {
+     "prisms": 5
+    },
+    "hard": {
+     "prisms": 2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Make 4 puzzles on the rows, one of each level."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 58 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 58
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows or a Favor more, and a fuller River."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "ember",
+     "text": "Table: Ember felt"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "The Bathroom",
+   "boss": true,
+   "stop": {
+    "line": "The Ebb is back. He came in through the tap.",
+    "new": "One Favor fewer. The Ebb has it, and the fourth Prism too.",
+    "after": "The Ebb gives you the duck."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "The Ebb",
+    "cast": "tide2",
+    "personality": "The Ebb is back. He came in through the tap.",
+    "taunt": "Not yet.",
+    "praise": "The Ebb gives you the duck.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "C",
+    "favors": 2
+   },
+   "levels": {
+    "easy": {
+     "prisms": 4,
+     "favors": 3
+    },
+    "hard": {
+     "prisms": 2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Make 4 puzzles on the rows, one of each level."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 54 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 54
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows or a Favor more, and a fuller River."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "night",
+     "text": "Card back: Night"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "act": 3,
+   "title": "The Linen Cupboard",
+   "boss": false,
+   "stop": {
+    "line": "Two of the good blankets are missing.",
+    "new": "A row that changes its rule, now at full length.",
+    "after": "Dustwrap is folded again."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "Dustwrap",
+    "cast": "dust",
+    "personality": "Two of the good blankets are missing.",
+    "taunt": "Not yet.",
+    "praise": "Dustwrap is folded again.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "level": "standard"
    },
    "levels": {
     "easy": {
@@ -576,11 +829,11 @@
      }
     },
     {
-     "text": "Win in 60 turns or fewer",
+     "text": "Win in 58 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 60
+      "v": 58
      }
     }
    ],
@@ -588,233 +841,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
-   },
-   "unlock": []
-  },
-  {
-   "id": "c5",
-   "act": 2,
-   "title": "The Mirror Room",
-   "boss": false,
-   "stop": {
-    "line": "Mirrorveil only wakes for people who can lay what they see.",
-    "new": "Puzzles: lay their colours on the rows, each wins a Key.",
-    "after": "Four Keys and a compliment."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "Mirrorveil",
-    "cast": "mirror",
-    "personality": "",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "C",
-    "gentle": true
-   },
-   "levels": {
-    "easy": {
-     "prisms": 4
-    },
-    "hard": {
-     "gentle": false
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Make 4 puzzles on the rows, one of each level."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 48 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 48
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows and a fuller River."
-   },
-   "unlock": [
-    {
-     "type": "table",
-     "id": "ember",
-     "text": "Table: Ember felt"
-    }
-   ]
-  },
-  {
-   "id": "c6",
-   "act": 2,
-   "title": "The Bathroom",
-   "boss": true,
-   "stop": {
-    "line": "The Ebb is back. He came in through the tap.",
-    "new": "Puzzles on full rows, and a thin River.",
-    "after": "The Ebb gives you the duck."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "The Ebb",
-    "cast": "tide",
-    "personality": "",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "C",
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 3,
-     "gentle": true
-    },
-    "hard": {
-     "prisms": 1
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Make 4 puzzles on the rows, one of each level."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 50 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 50
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows and a fuller River."
-   },
-   "unlock": [
-    {
-     "type": "cardback",
-     "id": "night",
-     "text": "Card back: Night"
-    }
-   ]
-  },
-  {
-   "id": "n10",
-   "act": 3,
-   "title": "The Linen Cupboard",
-   "boss": false,
-   "stop": {
-    "line": "Two of the good blankets are missing.",
-    "new": "A changing row and a thin River at once.",
-    "after": "Dustwrap is folded again."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "Dustwrap",
-    "cast": "dust",
-    "personality": "",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "level": "standard",
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 3
-    },
-    "hard": {
-     "prisms": 1
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Win 4 Stars together."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 50 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 50
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -834,20 +861,22 @@
    "opponent": {
     "name": "Saltsinger",
     "cast": "salt",
-    "personality": "",
+    "personality": "Not a word in here. Everybody has a secret task.",
+    "taunt": "Not yet.",
+    "praise": "Saltsinger sings again.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
     "stage": "E",
-    "gentle": true
+    "prisms": 2
    },
    "levels": {
     "easy": {
      "prisms": 4
     },
     "hard": {
-     "gentle": false
+     "level": "standard"
     }
    },
    "twist": null,
@@ -873,11 +902,11 @@
      }
     },
     {
-     "text": "Win in 60 turns or fewer",
+     "text": "Win in 54 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 60
+      "v": 54
      }
     }
    ],
@@ -885,7 +914,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -905,20 +934,23 @@
    "opponent": {
     "name": "Mazehorn",
     "cast": "maze",
-    "personality": "",
+    "personality": "Nobody has ever found the way out of this library.",
+    "taunt": "Not yet.",
+    "praise": "Mazehorn finds your book.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
     "stage": "C",
-    "level": "standard"
+    "level": "standard",
+    "prisms": 5
    },
    "levels": {
     "easy": {
-     "gentle": true
+     "level": "beginner"
     },
     "hard": {
-     "prisms": 2
+     "prisms": 3
     }
    },
    "twist": null,
@@ -944,11 +976,11 @@
      }
     },
     {
-     "text": "Win in 50 turns or fewer",
+     "text": "Win in 60 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 50
+      "v": 60
      }
     }
    ],
@@ -956,7 +988,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": [
     {
@@ -982,20 +1014,22 @@
    "opponent": {
     "name": "The Doorkeeper",
     "cast": "owl",
-    "personality": "",
+    "personality": "The Doorkeeper lets nobody up. He has orders.",
+    "taunt": "Not yet.",
+    "praise": "The attic door is open.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
     "stage": "D",
-    "gentle": true
+    "prisms": 2
    },
    "levels": {
     "easy": {
      "prisms": 4
     },
     "hard": {
-     "gentle": false
+     "prisms": 1
     }
    },
    "twist": null,
@@ -1021,11 +1055,11 @@
      }
     },
     {
-     "text": "Win in 50 turns or fewer",
+     "text": "Win in 54 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 50
+      "v": 54
      }
     }
    ],
@@ -1033,7 +1067,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -1043,36 +1077,39 @@
    "title": "The Toy Corner",
    "boss": false,
    "stop": {
-    "line": "Embertail wants to play. She chooses the game.",
-    "new": "Puzzles with three players.",
+    "line": "Embertail wants to play. She chooses the game: statues.",
+    "new": "Secret tasks, and a bottom row that changes its rule.",
     "after": "The toys are tidy. Almost."
    },
    "crew": [
-    "wren",
     "bones"
    ],
    "opponent": {
     "name": "Embertail",
     "cast": "ember",
-    "personality": "",
+    "personality": "Embertail wants to play. She chooses the game: statues.",
+    "taunt": "Not yet.",
+    "praise": "The toys are tidy. Almost.",
     "aiLevel": "normal"
    },
    "setup": {
-    "players": 3,
-    "stage": "C",
-    "gentle": true
+    "players": 2,
+    "stage": "E",
+    "level": "standard"
    },
    "levels": {
-    "easy": {},
+    "easy": {
+     "prisms": 5
+    },
     "hard": {
-     "gentle": false
+     "prisms": 1
     }
    },
    "twist": null,
    "goal": {
     "type": "survive",
     "value": null,
-    "text": "Make 4 puzzles on the rows, one of each level."
+    "text": "Bring all 4 Keys home, without talking."
    },
    "hints": false,
    "stars": [
@@ -1091,11 +1128,11 @@
      }
     },
     {
-     "text": "Win in 50 turns or fewer",
+     "text": "Win in 54 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 50
+      "v": 54
      }
     }
    ],
@@ -1103,7 +1140,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -1123,20 +1160,23 @@
    "opponent": {
     "name": "Pale Lantern",
     "cast": "lantern",
-    "personality": "",
+    "personality": "Three sheets and one real ghost.",
+    "taunt": "Not yet.",
+    "praise": "Pale Lantern burns again.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
     "stage": "B",
-    "gentle": true
+    "gentle": true,
+    "prisms": 2
    },
    "levels": {
     "easy": {
      "prisms": 4
     },
     "hard": {
-     "prisms": 2
+     "gentle": false
     }
    },
    "twist": null,
@@ -1162,11 +1202,11 @@
      }
     },
     {
-     "text": "Win in 50 turns or fewer",
+     "text": "Win in 58 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 50
+      "v": 58
      }
     }
    ],
@@ -1174,7 +1214,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": [
     {
@@ -1200,20 +1240,23 @@
    "opponent": {
     "name": "Night Count",
     "cast": "count",
-    "personality": "",
+    "personality": "Night Count has counted to four thousand and six.",
+    "taunt": "Not yet.",
+    "praise": "Ten hooks. Nine names.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
     "level": "expert",
-    "gentle": true
+    "gentle": true,
+    "prisms": 2
    },
    "levels": {
     "easy": {
      "prisms": 4
     },
     "hard": {
-     "gentle": false
+     "prisms": 1
     }
    },
    "twist": null,
@@ -1239,11 +1282,11 @@
      }
     },
     {
-     "text": "Win in 50 turns or fewer",
+     "text": "Win in 56 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 50
+      "v": 56
      }
     }
    ],
@@ -1251,7 +1294,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -1272,7 +1315,9 @@
    "opponent": {
     "name": "Ashwing",
     "cast": "ash",
-    "personality": "",
+    "personality": "Quiet now. Somebody up here is sniffing.",
+    "taunt": "Not yet.",
+    "praise": "Wren climbs the last ladder.",
     "aiLevel": "normal"
    },
    "setup": {
@@ -1281,9 +1326,11 @@
     "gentle": true
    },
    "levels": {
-    "easy": {},
+    "easy": {
+     "prisms": 5
+    },
     "hard": {
-     "gentle": false
+     "prisms": 1
     }
    },
    "twist": null,
@@ -1309,11 +1356,11 @@
      }
     },
     {
-     "text": "Win in 60 turns or fewer",
+     "text": "Win in 56 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 60
+      "v": 56
      }
     }
    ],
@@ -1321,7 +1368,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": []
   },
@@ -1332,7 +1379,7 @@
    "boss": true,
    "stop": {
     "line": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
-    "new": "Everything you know, without a word.",
+    "new": "Secret tasks, a changing row and a thin River, without a word.",
     "after": "Good night, Long Dark. Good morning, everybody."
    },
    "crew": [
@@ -1341,19 +1388,23 @@
    "opponent": {
     "name": "The Long Dark",
     "cast": "dark",
-    "personality": "",
+    "personality": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
+    "taunt": "Not yet.",
+    "praise": "Good night, Long Dark. Good morning, everybody.",
     "aiLevel": "normal"
    },
    "setup": {
     "players": 2,
-    "stage": "E"
+    "stage": "E",
+    "level": "standard",
+    "prisms": 2
    },
    "levels": {
     "easy": {
-     "gentle": true
+     "prisms": 4
     },
     "hard": {
-     "prisms": 2
+     "level": "expert"
     }
    },
    "twist": null,
@@ -1379,11 +1430,11 @@
      }
     },
     {
-     "text": "Win in 64 turns or fewer",
+     "text": "Win in 56 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 64
+      "v": 56
      }
     }
    ],
@@ -1391,7 +1442,7 @@
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows and a fuller River."
+    "text": "Shorter rows or a Favor more, and a fuller River."
    },
    "unlock": [
     {

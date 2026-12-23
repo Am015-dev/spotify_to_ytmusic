@@ -560,7 +560,7 @@
    "id": "x1",
    "name": "The far-row wonder (small gift card)",
    "year": 2015,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Wonder card, 2 points",
@@ -602,7 +602,7 @@
    "id": "x2",
    "name": "The set-aside wonder (small gift card)",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Wonder card, 5 points",
@@ -652,7 +652,7 @@
    "id": "x3",
    "name": "The High Gods",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Upper board with 6 god places, two prices each",
@@ -668,7 +668,8 @@
      "ours": 15,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B1"
+     "test": "boxes-test.js B1",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Open Door card",
@@ -676,7 +677,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B4 B9"
+     "test": "boxes-test.js B4 B9",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Great shrine cards (purple)",
@@ -684,7 +686,8 @@
      "ours": 5,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B2 B27"
+     "test": "boxes-test.js B2 B27",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Wonder cards (Refuge, Playhouse)",
@@ -692,7 +695,8 @@
      "ours": 2,
      "state": "in",
      "source": "PHOTO",
-     "test": "boxes-test.js B30 B31"
+     "test": "boxes-test.js B30 B31",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Family marks (2 per family)",
@@ -700,7 +704,8 @@
      "ours": 10,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B1"
+     "test": "boxes-test.js B1",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Gift tokens worth 2, 3 and 4 coins off",
@@ -716,7 +721,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B13"
+     "test": "boxes-test.js B13",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Barrier pawn",
@@ -724,7 +730,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B24"
+     "test": "boxes-test.js B24",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Progress tokens (Inner Rite, Siege Craft, Shortcut Craft)",
@@ -732,7 +739,8 @@
      "ours": 3,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B32 B33 B34"
+     "test": "boxes-test.js B32 B33 B34",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Score pad",
@@ -764,7 +772,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B10 B11"
+     "test": "boxes-test.js B10 B11",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God learning: the Star Lady: gives the law symbol",
@@ -772,7 +781,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B12"
+     "test": "boxes-test.js B12",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God learning: the Copyist: put the copy mark on a rival green card; counts as that symbol for you",
@@ -780,7 +790,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B13"
+     "test": "boxes-test.js B13",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God trade: the Hoard Keeper: 7 bank coins on the card, safe from loss, spendable; each left is 1 point",
@@ -788,7 +799,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B14"
+     "test": "boxes-test.js B14",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God trade: the Taker: take a rival brown or grey card into your city",
@@ -796,7 +808,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B15"
+     "test": "boxes-test.js B15",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God trade: the Gold Giver: 12 coins",
@@ -804,7 +817,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B16"
+     "test": "boxes-test.js B16",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God civic: the Fair One: 9 points",
@@ -812,7 +826,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B16"
+     "test": "boxes-test.js B16",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God civic: the Finder: look through the discard pile, build one card free",
@@ -820,15 +835,17 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B17"
+     "test": "boxes-test.js B17",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
-     "what": "God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it",
+     "what": "God civic: the Sweeper: discard any card of the structure, face up or down, and take the token on it",
      "published": 1,
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B18"
+     "test": "boxes-test.js B18",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again",
@@ -836,7 +853,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B19"
+     "test": "boxes-test.js B19",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God works: the Mender: build one of your wonders free using a card from the discard pile",
@@ -844,7 +862,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B20"
+     "test": "boxes-test.js B20",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God works: the Claimant: take a rival unbuilt wonder",
@@ -852,7 +871,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B21"
+     "test": "boxes-test.js B21",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God war: the Spear: 2 shields",
@@ -860,7 +880,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B23"
+     "test": "boxes-test.js B23",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God war: the Sentinel: place the barrier pawn on any space; the conflict pawn stops on entering it, then the barrier is gone",
@@ -868,7 +889,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B24"
+     "test": "boxes-test.js B24",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "God war: the Sapper: discard one loot token unused, then apply and discard another (either side)",
@@ -876,7 +898,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js B25"
+     "test": "boxes-test.js B25",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Great shrine costs (5 cards)",
@@ -884,7 +907,8 @@
      "ours": 5,
      "state": "in",
      "source": "PHOTO",
-     "test": "boxes-test.js B29"
+     "test": "boxes-test.js B29",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Card backs: 5 god families",
@@ -1102,7 +1126,7 @@
    "id": "x4",
    "name": "Two picture variants of wonders (small gift cards)",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "First alternate picture, same as the 9-point tomb wonder",
@@ -1136,7 +1160,7 @@
    "id": "x5",
    "name": "Playing alone (free print-at-home set)",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "a way to play: Play alone on the title (not with x3, x6, x7)",
    "items": [
     {
      "what": "Leader cards",
@@ -1144,7 +1168,8 @@
      "ours": 5,
      "state": "in",
      "source": "FORUM",
-     "test": "boxes-test.js S1"
+     "test": "boxes-test.js S1",
+     "checked": "23 Dec, second reader: a public helper program for the leaflet, read against boxes-data.js"
     },
     {
      "what": "Decision cards",
@@ -1152,7 +1177,8 @@
      "ours": 12,
      "state": "in",
      "source": "FORUM",
-     "test": "boxes-test.js S1 S12"
+     "test": "boxes-test.js S1 S12",
+     "checked": "23 Dec, second reader: a public helper program for the leaflet, read against boxes-data.js"
     },
     {
      "what": "Leaflet",
@@ -1260,7 +1286,7 @@
    "id": "x6",
    "name": "The Assembly",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Assembly board with 6 halls",
@@ -1276,7 +1302,8 @@
      "ours": 24,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C1"
+     "test": "boxes-test.js C1",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Speaker cards (2 left, 3 middle, 2 right)",
@@ -1284,7 +1311,8 @@
      "ours": 7,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C1"
+     "test": "boxes-test.js C1",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Plotter cards",
@@ -1292,7 +1320,8 @@
      "ours": 6,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C1"
+     "test": "boxes-test.js C1",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Wonder cards (Plot House, Council Isle)",
@@ -1300,7 +1329,8 @@
      "ours": 2,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C3 C19 C20"
+     "test": "boxes-test.js C3 C19 C20",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Plot cards",
@@ -1308,7 +1338,8 @@
      "ours": 16,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C1"
+     "test": "boxes-test.js C1",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict tokens",
@@ -1316,7 +1347,8 @@
      "ours": 16,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C2"
+     "test": "boxes-test.js C2",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Progress tokens (Open Purse, Wide Net)",
@@ -1324,7 +1356,8 @@
      "ours": 2,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C4 C21"
+     "test": "boxes-test.js C4 C21",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Loot tokens with hall actions",
@@ -1332,7 +1365,8 @@
      "ours": 4,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C14"
+     "test": "boxes-test.js C14",
+     "checked": "23 Dec, second reader: published leaflet and FAQ, extras-check-test.js"
     },
     {
      "what": "Score pad",
@@ -1380,7 +1414,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C22"
+     "test": "boxes-test.js C22",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 2 squeeze: take half the rival coins, rounded up; move 1 piece",
@@ -1388,7 +1423,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C22"
+     "test": "boxes-test.js C22",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 3 seize a civic work: rival blue card to the discard; move 1 piece",
@@ -1396,7 +1432,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C22"
+     "test": "boxes-test.js C22",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 4 seize a market: rival yellow card to the discard; move 1 piece",
@@ -1404,7 +1441,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C22"
+     "test": "boxes-test.js C22",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 5 silence: lock away any progress token (board, rival or box) for the game",
@@ -1412,7 +1450,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C23"
+     "test": "boxes-test.js C23",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 6 sudden rising: 2 shields",
@@ -1420,7 +1459,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C24"
+     "test": "boxes-test.js C24",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 7 back door: take a building from the far end of the structure and build it free; no speaker or plotter cards",
@@ -1428,7 +1468,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C24"
+     "test": "boxes-test.js C24",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 8 raid the box: choose from the cards left out so far (3 / 6 / 9 by Age) and build one free",
@@ -1436,7 +1477,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C24"
+     "test": "boxes-test.js C24",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 9 manoeuvre: place 1 piece, remove 1 rival piece, move 1 piece",
@@ -1444,7 +1486,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C25"
+     "test": "boxes-test.js C25",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 10 spies: look at all boxed progress tokens, take one",
@@ -1452,7 +1495,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C25"
+     "test": "boxes-test.js C25",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 11 upheaval: discard 1 free card of the structure, then may do it again; move 1 piece",
@@ -1460,7 +1504,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C25"
+     "test": "boxes-test.js C25",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 12 skim: gain coins equal to your pieces in the halls; rival loses coins equal to theirs",
@@ -1468,7 +1513,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C25"
+     "test": "boxes-test.js C25",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 13 foreclose: take a rival brown or grey card into your city",
@@ -1476,7 +1522,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C26"
+     "test": "boxes-test.js C26",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 14 forced swap: take a rival blue or green card, give one of yours of the same colour; move 1 piece",
@@ -1484,7 +1531,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C26"
+     "test": "boxes-test.js C26",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 15 inside hand: move an edict under the edict of another hall; move 1 piece",
@@ -1492,7 +1540,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C27"
+     "test": "boxes-test.js C27",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Plot 16 wreck: a rival built wonder goes back to the box; its points and production are lost, coins and shields already received stay",
@@ -1500,7 +1549,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C26"
+     "test": "boxes-test.js C26",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edicts: each time anyone builds a blue / green / yellow / red card, holder gets 1/2/3 coins by Age",
@@ -1508,7 +1558,8 @@
      "ours": 4,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C15"
+     "test": "boxes-test.js C15",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edicts: one cost symbol ignored for yellow / red / green cards",
@@ -1516,7 +1567,8 @@
      "ours": 3,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C16"
+     "test": "boxes-test.js C16",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict: wonders 1 resource less",
@@ -1524,7 +1576,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C16"
+     "test": "boxes-test.js C16",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict: coins by Age whenever anyone builds a wonder",
@@ -1532,7 +1585,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C15"
+     "test": "boxes-test.js C15",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edicts: bought brown / grey goods 1 coin cheaper, never below 1",
@@ -1540,7 +1594,8 @@
      "ours": 2,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-test.js C17"
+     "test": "boxes-test.js C17",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict: +2 blue cards when counting hall actions",
@@ -1548,7 +1603,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C18"
+     "test": "boxes-test.js C18",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict: 1 shield while held",
@@ -1556,7 +1612,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C13"
+     "test": "boxes-test.js C13",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict: discarding pays 2 more",
@@ -1564,7 +1621,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C18"
+     "test": "boxes-test.js C18",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict: you may use the rival links",
@@ -1572,7 +1630,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C18"
+     "test": "boxes-test.js C18",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     },
     {
      "what": "Edict: recruiting a plotter gives another turn",
@@ -1580,7 +1639,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "boxes-test.js C18"
+     "test": "boxes-test.js C18",
+     "checked": "23 Dec, second reader: published leaflet pages 14 to 19 read against boxes.js"
     }
    ],
    "rules": [
@@ -1823,7 +1883,7 @@
    "id": "x7",
    "name": "One extra plot (small gift card, needs The Assembly)",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Plot card: repeat a plot already revealed, yours or the rival’s",

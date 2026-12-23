@@ -7,7 +7,9 @@ Stats are attack/agility/hull/shields. Dials: speed[colour:bearings]; TL turn le
 
 Waves 1-3 are in the code already (x1-x3): counts, points, slots, dials and ship stats were compared by script with the list and all match (12 classes, 57 pilots, 57 upgrades).
 Card functions were read side by side; differences found are listed under "Base box and waves 1-3: gaps".
-Not public anywhere reached: physical token counts per box, mission sheets of each box, the damage decks of the last three huge ships and of the first frigate, promo cards with their own rules (none in the list; alternate-art promos change nothing).
+Not public anywhere reached: physical token counts per box, mission sheets of each box, promo cards with their own rules (none in the list; alternate-art promos change nothing).
+
+Found on 23 Dec: a second public card list (LIST 2) has the damage decks of ALL huge ships, fore and aft, with full effects; its address is in the worker's last message. Rows marked "not public" for those decks can be filled from it.
 
 ## Base box and waves 1-3: gaps (close these first)
 - Initiative: closed 23 Dec (the lower total chooses)

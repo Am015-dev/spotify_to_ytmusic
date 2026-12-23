@@ -368,18 +368,6 @@ html[data-pp] #pscrim{opacity:1;pointer-events:auto}
 .lad{display:inline-flex;gap:5px;background:#f3ead8;border-radius:999px;padding:2px 9px;font-size:14px}
 .lad b{font-weight:700;color:var(--soft)}
 .sctab tr.tot td{border-top:2px solid #d9c9ad;font-size:16px}
-@media (min-width:760px){
-  #board{display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top rail" "map rail" "tray rail"}
-  #rail{flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:8px 10px 8px 4px}
-  .rb{flex:0 0 auto;width:76px;min-height:76px;border-radius:50%;padding:0}
-  .rb span{font-size:14px}
-  #endw{flex:1 1 auto;order:0;max-width:420px}
-  #tray{max-width:640px;width:100%;justify-self:center}
-  .pp{left:auto;right:108px;top:calc(var(--gx-bar-h) + 10px);bottom:12px;height:auto;width:min(430px,46vw);border-radius:22px;transform:translateX(120%);box-shadow:0 10px 40px rgba(60,40,20,.3)}
-  .pp.on{transform:none}
-  #pscrim{display:none}
-  .pp .acard{width:calc(50% - 4px)}
-}
 /* phone text floor: nothing under 13px */
 .rdy,.ahead .nm,.slot,.slot i,.tab em,.pouch,.pouch b,.anyo,.htok span,.donec,.hn,.acard .track.sp{font-size:14px!important}
 .htok{width:62px!important}
@@ -387,11 +375,6 @@ html[data-pp] #pscrim{opacity:1;pointer-events:auto}
 .pouch{line-height:1.1}
 #rail{position:relative;z-index:31}
 #topbar{position:relative;z-index:31}
-@media (min-width:760px){
-  #board{transition:right .2s ease}
-  html[data-pp] #board{right:min(446px,47vw)}
-  .pp{right:8px}
-}
 /* floating tutorial: never dims, never blocks; only its own window and labels take taps */
 #twin{position:fixed;z-index:70;width:min(340px,calc(100vw - 16px));box-sizing:border-box;background:#fffaf0;color:#3d3026;border:2px solid #4a3b2e;border-radius:14px;box-shadow:0 8px 22px rgba(60,40,20,.28);font-size:15px;line-height:1.35;touch-action:none}
 #twin.min{width:auto;background:none;border:0;box-shadow:none}
@@ -468,32 +451,6 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
 #undoB{flex:0 0 auto;min-width:56px;height:56px;padding:0 16px 0 12px;gap:6px;border-radius:28px;background:#fffaf0;border:2px solid #e6d6bd;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--ink)}
 #undoB svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #undoB:disabled{cursor:default;background:#f1e8d8;border-style:dashed;color:var(--soft)}#undoB:disabled svg{stroke:var(--soft)}
-@media (max-width:759px){
-  #topbar{padding-right:4px}
-  #barstat{flex-direction:row;flex-wrap:wrap}
-  .pill{min-width:0;padding-left:16px}
-  .pill span{max-width:64px;overflow:hidden;text-overflow:ellipsis}
-  #rail{position:absolute;top:58px;left:6px;padding:0;gap:5px;z-index:31}
-  .gx-bar{top:54px;min-height:0;padding:4px 6px 0 0;gap:5px;overflow:visible}
-  .gx-bar .gx-ibtn{width:44px;height:44px;min-width:44px;min-height:44px}
-  .rb{flex:0 0 auto;width:44px;min-height:44px;height:44px;border-radius:50%;padding:0;border-width:2px}
-  .rb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .rb svg{width:24px;height:24px}.rb svg.an{width:36px;height:36px}
-  #topbar{min-height:108px;padding:6px 6px 0 0;align-content:flex-start;flex-wrap:nowrap}
-  #barstat{flex:0 0 auto;gap:6px}
-  .pill{gap:6px;padding:0 3px 0 14px;font-size:15px}.pill span{max-width:46px}.pill .badge{min-width:42px;height:34px;font-size:17px}
-  #endw{flex:0 1 auto;min-width:0;align-self:flex-start;margin-top:4px;line-height:1.2;padding:6px 10px;max-width:none}
-  #endw .ed{display:none}
-  .handrow .anyo{display:none}
-  #endB{padding:8px 16px}
-  .htok{width:56px!important;height:56px;min-height:56px}
-}
-@media (min-width:760px){
-  #topbar{padding:10px 220px 0 10px;min-height:56px}
-  .pocket{max-width:84px}.htok{width:70px!important;height:70px;min-height:70px}.htok svg{width:52px;height:52px}
-  #endw{max-width:380px}
-  .rb span{font-size:14px}
-}
 @media (prefers-reduced-motion:reduce){#map .hx.glow .cell,.htok.fresh,.badge.tick{animation:none}}
 /* text floor: 13px on phones (title art numbers), 16px from 1024 wide (audit rule A) */
 .tdeco text{font-size:14px!important}
@@ -526,29 +483,10 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
 #strip .rdy,#strip .acard .track.sp{font-size:14px!important}
 #strip .hn,#strip .donec{font-size:14px!important;color:#3d3026;background:#fffaf0;border-radius:10px;padding:8px 10px;align-self:center}
 .slot i{color:#5e4e40}
-@media (max-width:759px){
-  #topbar{min-height:104px}
-}
-@media (min-width:760px) and (max-width:1099px){
-  #board{grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top rail" "strip rail" "map rail" "tray rail"}
-}
-@media (min-width:1100px){
-  #board{grid-template-columns:624px minmax(0,1fr) 96px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top rail" "strip map rail" "strip tray rail"}
-  #topbar{padding-right:10px}
-  #strip{flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:6px 6px 10px 12px;gap:8px}
-  #strip .sg-mine{order:0}
-  #strip .srow{flex-wrap:wrap}
-  #strip .acard{width:146px}
-  #strip .acard .pat{width:130px;height:62px}
-  #strip h3,#strip .ahead .nm,#strip .hn,#strip .donec{font-size:16px!important}
-  #strip h3 em,#strip .rdy,#strip .acard .track.sp{font-size:16px!important}
-  #strip .slot,#strip .slot i{font-size:16px!important}
-}
 #strip h3{align-self:flex-start}
 #strip .spg{flex:0 0 auto;align-self:stretch;margin-top:21px;width:48px;min-height:44px;border-radius:14px;border:2px solid #fff;background:#fffaf0;color:#3d3026;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:var(--sh)}
 #strip .spg b{font-size:14px}
 #strip .spg svg{width:24px;height:24px;fill:none;stroke:#3d3026;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:759px){#strip{justify-content:center}#strip .acard{width:150px}#strip .acard .pat{width:136px;height:60px}#strip .srow{min-height:150px}}
 @media (min-width:760px){.pp:not(.on),.gx-drawer:not(.on){display:none}}   /* closed side panels leave the layout (were parked off-canvas) */
 
 /* W748 pc layout (>= 1024 px only): bigger start card; phone untouched */
@@ -559,92 +497,17 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
   .opts summary{font-size:17px}
 }
 
-/* W748r pc layout (>= 1100 px wide): info column left (scores, cards, pockets), the valley gets the full height on the right */
-@media (min-width:1100px){
-  #board{grid-template-columns:clamp(440px,34vw,560px) minmax(0,1fr) 96px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top map rail" "strip map rail" "tray map rail"}
-  #tray{max-width:none;justify-self:stretch;border-radius:0 18px 0 0}
-  #strip .acard{width:136px}
-  #strip .acard .pat{width:120px;height:58px}
-  #mapw{padding:8px 0}
-}
 
 /* ===== R3: phone top row = 4 icons max, rail beside the valley, banner in flow, landscape phone layout ===== */
 .gx-bar .gxst-q{width:46px;height:46px;min-width:46px;padding:0;border-radius:50%;background:#fffaf0}
 .gx-bar .gxst-q svg{width:24px;height:24px;fill:none;stroke:#3d3026;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-@media (max-width:759px){
-  #rail{position:absolute;flex-direction:column;top:auto;gap:8px}
-  #vbanner{position:static;transform:none;align-self:center;margin:2px 0 0;padding-right:14px;flex:0 0 auto;max-width:calc(100% - 12px)}
-}
-@media (orientation:landscape) and (max-height:520px){
-  .gx-bar{top:4px;padding:0 6px 0 0}
-  #board{display:grid;grid-template-columns:minmax(290px,40vw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top map" "strip map" "tray map"}
-  #topbar{min-height:0;padding:4px 6px 0;flex-wrap:wrap;align-content:flex-start}
-  #barstat{flex-direction:row;gap:6px}
-  #endw{flex:1 1 auto;margin:0;padding:2px 8px;font-size:14px}
-  #strip{padding:2px 6px 4px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}
-  #strip .acard{width:112px}#strip .acard .pat{width:100px;height:50px}#strip .srow{min-height:0}
-  #tray{max-width:none;width:auto;border-radius:0 18px 0 0;padding:0 6px calc(4px + env(safe-area-inset-bottom,0px))}
-  #tray #line{font-size:14px;padding:2px 4px;min-height:0}
-  #mapw{padding:52px 6px 6px 56px}
-  #rail{position:absolute;flex-direction:column;gap:8px;padding:0;grid-area:auto;z-index:31}
-  .rb{width:44px;min-height:44px;height:44px;border-radius:50%;padding:0}
-  .rb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  #vbanner{position:absolute;top:6px;left:60px;transform:none;margin:0}
-}
 
 @media (min-width:1024px){
 
   #map .gain rect{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
 }
-@media (min-width:1100px){
-  #strip .srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;width:100%}
-  #strip .sgrp{width:100%}
-  #strip .acard{width:auto;min-width:0;min-height:0;padding:4px 5px 6px}
-  #strip .acard .pat{width:100%;height:48px}
-  #strip{gap:4px}
-}
-@media (min-width:1100px) and (min-height:860px){
-  #strip .srow{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  #strip .acard{min-height:200px;padding:6px 6px 8px}
-  #strip .acard .pat{height:84px}
-  #strip .ahead .nm,#strip .slot,#strip .slot i{font-size:17px!important}
-  #strip .slot,#strip .slot i{min-width:26px;height:26px;line-height:26px}
-  .pocket{max-width:100px;min-height:84px}
-  #tray #line{font-size:18px!important}
-}
 #tray .hn,.anyo{color:#4a3b2e}
-@media (min-width:760px) and (min-height:521px){#vbanner:not([hidden]) + #mapw{padding-top:44px}}
-@media (min-width:1100px){#strip{scrollbar-width:thin;scrollbar-color:#7d6a58 transparent}}
-@media (min-width:1100px) and (max-height:800px){#tray #line{font-size:16px!important;padding:2px 6px}.pocket{min-height:56px}#central{height:60px;min-height:60px}}
 
-/* ===== fix2 D1+D2: portrait phones: rail in its own grid column (never over the valley); short phones get a compact card strip so the valley is >= 60% of the width ===== */
-@media (max-width:759px) and (orientation:portrait){
-  #board{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top top" "strip strip" "ban ban" "rail map" "tray tray"}
-  #topbar{grid-area:top}
-  #strip{grid-area:strip}
-  #vbanner{grid-area:ban;justify-self:center}
-  #rail{position:static;grid-area:rail;align-self:center;padding:0 0 0 6px;gap:8px}
-  #mapw{grid-area:map;min-width:0}
-  #tray{grid-area:tray}
-}
-@media (max-width:759px) and (max-height:600px) and (orientation:portrait){
-  #topbar{min-height:96px}
-  .gx-bar{top:50px}
-  #strip .acard{min-height:0;width:150px;padding:4px 6px}
-  #strip .acard .pat,#strip .acard .track:not(.sp){display:none}
-  #strip .srow{min-height:0}
-  #strip .spg{margin-top:19px}
-  #tray #line{min-height:20px;padding:2px 6px}
-  html.mfls #strip{min-height:150px}
-}
-/* fix2 D3: during a lesson the card strip is hidden (its band holds the lesson card, see lessons.js) */
-@media (max-width:699px){html.mfls #strip>*{visibility:hidden}html.mfls #strip{min-height:150px}}
-/* fix2 D4: the rival's turn recap card over the tray (what it took, placed, invited, scored); a tap closes it */
-#tray{position:relative}
-
-
-#rcap b{font-size:16px}#rcap .rcp{font-weight:800;color:#fde9a8}
-@media (min-width:1024px){#rcap,#rcap b{font-size:16px}}
 html:not(.mf-play) #rail{visibility:hidden}   /* nothing to open before a game starts (it sat under the title card) */
 /* fix2 D5: the lessons button hides while a sheet (rules, menu, totals, card) is open, so it never cuts the sheet header */
 html:has(.gx-drawer.on) .gxst-q{visibility:hidden}
@@ -665,7 +528,6 @@ html:has(.gx-drawer.on) .gxst-q{visibility:hidden}
 :root{--ink:#33291c;--soft:#54452f;--paper:#fffaf0;--wood:#d3ad7c;--wood2:#c0966184;--edge:#7a4d22;--go:#a83c28;--pick:#ffd23f;--foe:#1f5f8f;--sh:0 1px 0 #cdb389,0 3px 6px rgba(70,45,15,.3)}
 body,.gx-app{background:#d3ad7c repeating-linear-gradient(91deg,rgba(122,77,34,.10) 0 2px,transparent 2px 23px,rgba(122,77,34,.07) 23px 24px,transparent 24px 61px)}
 .gx-app::before{display:none}
-.gx-board.rivalv{background:#aac3d3 repeating-linear-gradient(91deg,rgba(31,70,110,.08) 0 2px,transparent 2px 23px,rgba(31,70,110,.06) 23px 24px,transparent 24px 61px)}
 html:not(.mf-play) #board>*{visibility:hidden}   /* the title card stands alone on the table */
 #strip h3,.pph h2,.bigc h3,.gx-drawer-body h3,.rsc h2,.passc h2{font-family:'Alegreya Sans','Trebuchet MS',system-ui,sans-serif!important;font-variant:normal;letter-spacing:0;text-transform:none}
 /* the valley board */
@@ -710,7 +572,6 @@ html:not(.mf-play) #board>*{visibility:hidden}   /* the title card stands alone 
 #strip .acard.spirit,.acard.spirit{background:#f1e6fb}
 .acard.ready,#strip .acard.ready{background:#fff0b0;border-color:#e09a00}
 .acard.sel,.acard.hint,#strip .acard.sel,#strip .acard.hint{box-shadow:0 0 0 4px var(--go),var(--sh);transform:none;animation:none}
-.gx-board.rivalv #strip .acard.hint{box-shadow:0 0 0 5px var(--foe),var(--sh)}
 .slot,.slot i,#strip .slot i{background:#eadbbd;color:var(--ink)}
 .slot,#strip .slot{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px #b79c6c}
 .slot.now{background:var(--pick);box-shadow:inset 0 0 0 2px var(--edge)}
@@ -762,83 +623,6 @@ html:not(.mf-play) #board>*{visibility:hidden}   /* the title card stands alone 
 #start{background:none}
 .tcard{border-radius:16px}
 .tcard .sub{font-size:18px}
-@media (max-width:759px){
-  #topbar{min-height:0;padding:6px 8px 4px;flex-wrap:wrap;gap:4px}
-  #barstat{flex:0 0 calc(100vw - 214px);flex-wrap:nowrap;gap:8px;min-height:44px}
-  .pill,.pill.cur{flex:1 1 0;min-width:0!important;gap:4px;padding:0 3px 0 5px}.pill .stab{width:12px;height:12px}.pill span{flex:1 1 auto;text-align:left;max-width:none;min-width:0}.pill .badge{min-width:2ch;height:auto;font-size:19px;padding:0;justify-content:flex-end}
-  .gx-bar{top:2px;padding:4px 8px 0 0;gap:4px}
-  #board:has(.pill:nth-child(3)) #topbar{padding-top:54px}
-  #board:has(.pill:nth-child(3)) #barstat{flex:1 1 100%}#board:has(.pill:nth-child(3)) .pill{flex:1 1 0}
-  #endw{flex:1 1 100%;margin:0;padding:4px 10px}#endw .ed{display:inline}
-  #strip,#strip .srow{display:flex}
-  #strip{flex-direction:column;gap:6px;padding:2px 8px 6px;overflow:visible}
-  .shead{display:flex;gap:8px;min-height:44px;align-items:stretch}
-  .shead .tab{flex:1 1 auto;padding:0 8px;white-space:nowrap}.shead .tab.sc{flex:0 1 auto}
-  .shead.foe{background:var(--foe);color:#fff;border-radius:10px;padding:0 0 0 12px;align-items:center;justify-content:space-between;font-size:18px}
-  #strip .srow{gap:8px;min-height:104px;align-items:stretch}
-  #strip .acard{flex:1 1 0;width:auto;max-width:calc(50% - 26px);min-width:0;min-height:104px;display:grid;grid-template-columns:minmax(0,1fr) 68px;grid-template-rows:1fr auto;gap:2px 4px;padding:4px 6px;align-items:center}
-  #strip .acard .ahead{grid-area:1/1;gap:1px;flex-direction:column;align-items:flex-start}#strip .acard .ahead svg{width:30px;height:30px}
-  #strip .ahead .nm{overflow-wrap:normal;font-size:15px!important;line-height:1.05}
-  #strip .acard .pat{grid-area:1/2;width:68px;height:68px}
-  #strip .acard .track{grid-area:2/1/3/3;justify-self:start;gap:2px}
-  #strip .slot,#strip .slot i{min-width:18px;font-size:15px!important}
-  #strip .rdy{grid-area:2/1/3/3;justify-self:end;align-self:center;margin:0;padding:2px 5px;font-size:14px!important}
-  #strip .rdy i{display:none}#strip .rdy.farb,#strip .rdy.nob{padding:2px 0}
-  #strip .acard .track.sp{font-size:14px!important;text-align:left}
-  #strip .spg{margin:0;width:44px;border-radius:10px}
-  #strip .hn,#strip .donec{font-size:16px!important}
-  .htok,.htok:disabled{width:62px!important;height:76px;min-height:76px}
-  .handrow{gap:6px}
-  #tray{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
-}
-@media (max-width:759px) and (orientation:portrait){
-  #board{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "strip" "ban" "map" "tray"}
-  #rail{display:none}
-}
-@media (max-width:480px){#undoB{flex-direction:column;gap:0;height:56px;padding:0 8px;font-size:14px}#endB{padding:6px 10px;font-size:16px}}
-@media (prefers-reduced-motion:reduce){#map .land *,.htok.fresh svg,.badge.tick,.btn.go,.settlefx{animation:none!important}}
-@media (max-width:399px){.pill .stab{display:none}.pill{border-left:6px solid var(--sc)}.pill,.pill.cur{border-left:6px solid var(--sc)}.shead .tab{font-size:15px}#strip .acard .track{gap:1px}#strip .slot,#strip .slot i{min-width:16px}}
-/* short phones: everything stays, only smaller */
-@media (max-width:759px) and (max-height:600px) and (orientation:portrait){
-  #strip .srow,html.mfls #strip .srow{min-height:0}
-  #strip .acard{width:auto;min-height:78px;padding:3px 6px;grid-template-columns:minmax(0,1fr) 52px}
-  #strip .acard .pat{display:block;width:52px;height:50px}#strip .acard .ahead svg{width:20px;height:20px}#strip .acard .track:not(.sp){display:flex}
-  #strip .spg{margin:0}
-  #tray{padding-top:5px}#trow{min-height:42px;padding:2px 6px 2px 10px}#tray #line{font-size:17px;padding:0}
-  #central{height:auto;min-height:62px;padding-top:6px}.pocket{aspect-ratio:auto;height:60px;min-height:0}.pocket svg{height:100%}
-  .htok,.htok:disabled{height:60px;min-height:60px;width:58px!important}.htok svg{width:38px;height:42px}.handrow{min-height:60px}
-  #undoB,#endB{height:52px;min-height:52px}
-}
-@media (min-width:760px){
-  #tray #line{font-size:18px!important}#line b{font-size:18px}
-  #central{height:auto;min-height:92px}
-  .rb{border-radius:14px!important;background:var(--paper);font-size:16px}.rb span{font-size:16px!important}
-}
-/* tablet: both card rows in full, nothing cut at the side */
-@media (min-width:760px) and (max-width:1099px) and (min-height:700px){
-  #strip{flex-direction:column;overflow:visible}#strip .srow .acard{flex:1 1 0;max-width:140px;min-width:0;width:auto}
-  #barstat{flex-direction:row}#topbar{padding-right:0}
-}
-/* phone on its side */
-@media (orientation:landscape) and (max-height:520px){
-  .htok,.htok:disabled{width:54px!important;height:62px;min-height:62px}.htok svg{width:40px;height:44px}
-  .handrow{gap:5px;min-height:62px}.handrow .sp{flex:1 1 0}
-  #central{min-height:70px;padding-top:6px}
-  #undoB{flex-direction:column;gap:0;min-width:0;padding:0 8px;height:52px;font-size:14px}#endB{padding:4px 8px;min-height:52px;font-size:16px}
-}
-/* PC: cards on the left with a habitat you can read, the valley fills the rest */
-@media (min-width:1100px){
-  #board{grid-template-columns:clamp(500px,41vw,660px) minmax(0,1fr) 104px}
-  #barstat{flex-direction:row}
-  #mapw{padding:58px 0 10px}
-  #strip .srow{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-  #strip .acard,#strip .acard .pat{min-height:0}
-  #strip .acard{padding:6px 3px;gap:5px}#strip .acard .pat{height:clamp(60px,10.5vh,130px)}
-  #strip .ahead .nm{font-size:16px!important;line-height:1.05;overflow-wrap:normal}#strip .acard .ahead{gap:2px;min-height:34px}
-  #strip .slot,#strip .slot i{min-width:18px;font-size:16px!important;height:24px;line-height:24px}#strip .acard .track{gap:2px}
-  #strip .rdy{padding:2px 4px}
-  .pocket{max-width:104px}
-}
 .pat{overflow:visible}
 
 /* laptop: the lesson list opens centred and large, the page behind dimmed; the floating shared button (a cut black half) is never needed */
@@ -869,3 +653,140 @@ html body .gxst-q.gxst-qfix{display:none}
 .acard.ekc{background:#e3f6f3!important;border-top:5px solid #2b9a8f!important}
 .track.ek{display:flex;align-items:center;justify-content:center;gap:3px;font-size:15px;white-space:nowrap}.track.ek .slot i{color:#2b9a8f}
 #strip .donec{min-width:max-content}
+.setup .xsum{grid-column:1/-1;text-align:center}
+.xsum p{margin:0 0 6px;font-size:16px;font-weight:700}
+.xbtns{display:flex;gap:8px}
+.xbtns .btn{flex:1;min-height:44px}
+.twob .btn small{display:block;font-size:14px;font-weight:600}
+
+/* ===== v5 ONE TABLE: my valley, under it the tray (line and tokens), under that the cards. The rival's valley has its own place. Nothing changes size during a turn. =====
+   wide (1100 px and more): my cards | valley + tray | rival, the offered animals below. Everything else: one column; the rival's valley opens over tokens and cards. */
+#rail{display:none}
+#tally{display:none}
+#board{display:grid;--tr:66px;--ch:92px;--sh2:160px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) calc(var(--tr) + var(--ch) + 10px) var(--sh2);grid-template-areas:"top" "map" "tray" "strip"}
+#mapw{min-width:0;padding:0 8px 4px}
+#trow{height:var(--tr);box-sizing:border-box;overflow:hidden}#line.long,#tray #line.long b{line-height:1.05}#tray #line.long{font-size:16px}#line.long b{font-size:16px!important}#line.long span{font-size:14.5px;line-height:1.08}.pouch i{font-style:normal}
+#central{height:var(--ch);min-height:0;box-sizing:border-box}
+#tside{align-items:center}#tside .btn{white-space:nowrap}
+.endc{min-height:44px;border:0;border-radius:10px;background:#ffe08a;padding:0 10px;cursor:pointer}.endc.last{background:var(--go)}.endc.last b{color:#fff}
+#endB.pale{background:var(--paper);color:var(--ink)}
+.inv{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:10px;background:var(--go);color:#fff;font-size:17px;font-weight:800;margin-top:auto;box-shadow:0 0 0 2px #fff}
+#fgame{display:flex;align-items:center;gap:10px;min-height:44px;background:#fff0b0;border:2px solid #fff;border-radius:10px;padding:0 4px 0 12px;font-size:16px;box-shadow:var(--sh);box-sizing:border-box}#fgame[hidden]{display:none}#fgame span{flex:1 1 auto}#fgame .btn{min-height:44px;padding:0 10px;border:0;background:none;box-shadow:none;text-decoration:underline;font-size:16px}
+html.mf-f #jrow{display:block}
+.pill.on{box-shadow:0 0 0 4px var(--foe),var(--sh)}
+.tbtns .btn small{display:block;font-weight:500;font-size:15px;line-height:1.2}
+/* the rival's place: a blue cloth with its valley, tokens and cards */
+#foe{display:none;gap:8px;min-width:0;min-height:0}
+.fo{background:#2b5f86;border-radius:16px;padding:8px;box-sizing:border-box;min-width:0;min-height:0;display:grid;gap:4px 8px;overflow:hidden}
+.fo.act{box-shadow:0 0 0 4px var(--pick)}
+.fo h3{margin:0;color:#fff;font-size:17px;line-height:1.2}.fo h3 em{font-style:normal;font-weight:500;font-size:16px}
+.fomap{width:100%;height:100%;min-width:0;min-height:0;display:block}
+.fomap .cell{fill:#e9efcf;stroke:#6f9143;stroke-width:1.5}.fomap .rmark{fill:none;stroke:#1668b8;stroke-width:8;stroke-linejoin:round}
+.fomap .aim .cell{fill:#ffe9ad;stroke:var(--pick);stroke-width:7}.fomap .hx.dry .cell{fill:#cbb391;stroke:#a98c66}
+.fomap .land .top,.fomap .land .hbadge,.fomap .land .cub{animation:mfhide .48s linear 1}
+.fside{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
+.fhand{display:flex;gap:6px;height:58px;flex:0 0 auto}.fhand .htok,.fhand .htok:disabled{width:52px!important;height:58px;min-height:58px;padding:0;display:flex;align-items:center;justify-content:center}.fhand .htok svg{width:44px;height:48px}
+.fcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0;align-content:start}
+.fcards .acard{width:auto;min-width:0;min-height:0;height:auto;padding:4px;gap:2px;opacity:1}.fcards .acard .pat{width:100%;height:48px}.fcards .hn{color:#fff;padding:4px 0;font-size:16px;grid-column:1/-1}.fcards .rdy,.fcards .ahead svg{display:none}
+.fcards .ahead .nm{max-height:none;text-align:center;flex:1}.fcards .slot,.fcards .slot i{min-width:17px}
+#toast{bottom:auto;top:64px}
+
+/* one column: phones and tablets */
+@media (max-width:1099px),(max-height:520px){
+  #topbar{padding:6px 8px 4px;flex-wrap:wrap;gap:4px}
+  #barstat{flex:0 0 calc(100vw - 214px);flex-direction:row;flex-wrap:nowrap;gap:8px;min-height:44px}
+  .pill,.pill.cur{flex:1 1 0;min-width:0!important;gap:4px;padding:0 3px 0 5px}.pill .stab{width:12px;height:12px}.pill span{flex:1 1 auto;text-align:left;max-width:none;min-width:0;overflow:hidden;text-overflow:ellipsis}.pill .badge{min-width:2ch;height:auto;font-size:19px;padding:0;justify-content:flex-end}
+  .gx-bar{top:2px;padding:4px 8px 0 0;gap:4px;min-height:0;overflow:visible}.gx-bar .gx-ibtn{width:44px;height:44px;min-width:44px;min-height:44px}
+  #board:has(.pill:nth-child(3)) #topbar{padding-top:54px}#board:has(.pill:nth-child(3)) #barstat{flex:1 1 100%}
+  #jrow{flex:1 1 100%}
+  #tray{padding:6px 8px 0;border-radius:16px 16px 0 0;box-shadow:none;max-width:none;width:auto}
+  #strip{display:flex;flex-direction:column;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));overflow:hidden;background:#8d5d33;box-sizing:border-box}
+  .shead{display:flex;gap:6px;height:44px;flex:0 0 44px;align-items:stretch}
+  .shead .tab{flex:1 1 auto;padding:0 6px;white-space:nowrap;min-height:0}.shead .tab.sc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;vertical-align:middle}
+  #strip .srow{display:flex;gap:8px;flex:1 1 auto;min-height:0;align-items:stretch;justify-content:center}
+  #strip .acard{flex:1 1 0;width:auto;max-width:calc(50% - 26px);min-width:0;min-height:0;height:auto;display:grid;grid-template-columns:minmax(0,1fr) 68px;grid-template-rows:minmax(0,1fr) auto;gap:2px 4px;padding:3px 6px;align-items:center}
+  #strip .acard .ahead{grid-area:1/1;gap:1px;flex-direction:column;align-items:flex-start}#strip .acard .ahead svg{width:28px;height:28px}
+  #strip .ahead .nm{overflow-wrap:normal;font-size:15px!important;line-height:1.05}
+  #strip .acard .pat{grid-area:1/2;width:68px;height:62px}
+  #strip .acard .track{grid-area:2/1/3/3;justify-self:start;gap:2px}
+  #strip .slot,#strip .slot i{min-width:18px;font-size:15px!important}
+  #strip .rdy{grid-area:2/1/3/3;justify-self:end;align-self:center;margin:0;padding:2px 5px;font-size:14px!important}
+  #strip .rdy i{display:none}#strip .rdy.farb,#strip .rdy.nob{padding:2px 0}
+  #strip .inv{grid-area:2/1/3/3;min-height:44px;margin:0}#strip .acard:has(.inv) .ahead svg{display:none}#strip .acard:has(.inv) .pat{height:46px}#strip .acard:has(.inv) .track{display:none}
+  #strip .acard.tile .track{justify-self:start}
+  #strip .spg{margin:0;width:44px;border-radius:10px}
+  #strip .hn,#strip .donec{font-size:16px!important;align-self:center}
+  .pocket{max-width:none;aspect-ratio:auto;height:80px;min-width:0}.pocket svg{height:100%}
+  .htok,.htok:disabled{width:66px!important}.htok span{letter-spacing:-.3px}.handrow{gap:6px}
+  #undoB{flex-direction:column;gap:0;height:56px;padding:0 8px;font-size:14px;min-width:0}#endB{padding:6px 10px;font-size:16px}
+  /* the rival plays (or I look at it): its valley opens under the line, mine stays above */
+  #board.foeon #foe{display:block;grid-area:tray/1/strip/2;margin-top:calc(var(--tr) + 8px);z-index:6;background:#2b5f86;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  .fo{height:100%;padding:0;border-radius:0;box-shadow:none!important;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto minmax(0,1fr)}
+  .fo h3{grid-area:1/2}.fomap{grid-area:1/1/3/2}.fside{grid-area:2/2;overflow:hidden}
+  .fcards .acard .pat{height:40px}.fcards .track{display:none}
+  .fcards .acard:only-child{grid-column:1/-1}.fcards .acard:only-child .track{display:flex}.fcards .acard:only-child .pat{height:56px}
+}
+@media (max-width:759px){#board:has(.tab:nth-child(5)) .shead .tab{font-size:15px;padding:0 4px}#board:has(.tab:nth-child(5)) .shead .tab em{padding:1px 3px;margin:0}}
+@media (max-width:759px){.pouch i{display:none}#tray #line{font-size:17px}.pill .stab{display:none}.pill,.pill.cur{border-left:6px solid var(--sc);padding:0 4px}.pill .badge{min-width:0}}
+@media (max-width:399px){.shead .tab{font-size:15px}#strip .acard .track{gap:1px}#strip .slot,#strip .slot i{min-width:16px}}
+@media (min-width:760px) and (max-width:1099px) and (min-height:521px){#strip .acard{max-width:230px}.pocket{max-width:110px}}
+/* short phones: everything stays, only smaller */
+@media (max-width:759px) and (max-height:700px) and (orientation:portrait){
+  #board{--tr:56px;--ch:72px;--sh2:142px}.pocket{height:62px}.htok,.htok:disabled{height:62px;min-height:62px;width:58px!important}.htok svg{width:40px;height:44px}.handrow{min-height:62px}#undoB,#endB{height:52px;min-height:52px}
+  #strip .acard .pat{height:52px}#strip .acard .ahead svg{width:22px;height:22px}
+}
+/* phone on its side: my valley left, line, tokens and cards right */
+@media (orientation:landscape) and (max-height:520px){
+  #board{--sh2:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto calc(var(--tr) + var(--ch) + 10px) var(--sh2);grid-template-areas:"map top" "map tray" "map strip"}
+  #mapw{padding:6px}#barstat{flex:1 1 100%}#topbar{padding-top:52px}
+  .htok,.htok:disabled{width:52px!important}.handrow .sp{flex:1 1 0}
+  #board.foeon #foe{grid-area:tray/2/strip/3}
+}
+/* laptop: all beside each other, close together, in the middle of the table */
+@media (min-width:1100px) and (min-height:521px){
+  #board{--tr:66px;--ch:100px;--rh:clamp(150px,20vh,214px);--bh:min(calc(100dvh - 56px - var(--tr) - var(--ch) - var(--rh) - 74px),550px);--mw:max(440px,calc(var(--bh)*var(--ar,.8)));--side:minmax(200px,440px);
+    grid-template-columns:var(--side) var(--mw) var(--side);grid-template-rows:56px var(--bh) calc(var(--tr) + var(--ch) + 20px) var(--rh);grid-template-areas:"top top top" "mine map foe" "mine tray foe" "row row row";gap:0 18px;justify-content:center;align-content:center;padding:0 14px}
+  #topbar{padding:8px 240px 0 0;align-items:center}#barstat{flex-direction:row}
+  #mapw{padding:0 0 6px}
+  #tray #line{text-align:center}#central .htok{width:78px!important}#tray{border-radius:14px;padding:8px;width:auto;max-width:none;box-shadow:var(--sh)}#central{gap:8px}.pocket{max-width:none;aspect-ratio:auto;height:92px}.pocket svg{height:100%}
+  #strip{display:contents}
+  #strip .sgrp{min-width:0;min-height:0}
+  #strip .sg-row,#strip .sg-ref{grid-area:row;margin-top:10px}
+  #board:not(.hasref) #strip .sg-row .srow.srow{align-self:center;width:calc(5*clamp(150px,12vw,216px) + 40px);justify-content:flex-start}
+  #strip .sg-row .srow,#strip .sg-ref .srow{display:flex;justify-content:center;gap:10px;flex:1 1 auto;min-height:0}#strip .sg-row h3,#strip .sg-ref h3{align-self:center;margin-bottom:4px}
+  .hasref #strip .sg-row{margin-right:36%}#strip .sg-ref{margin-left:65%}#strip .sg-ref .acard{width:120px}#strip .sg-ref h3{align-self:center}
+  #strip .sg-mine{grid-area:mine;justify-content:flex-end;order:0}
+  #strip .sg-mine h3{align-self:flex-end}#strip .sg-mine .srow{display:grid;grid-template-columns:repeat(2,clamp(96px,calc(50% - 5px),210px));gap:10px;justify-content:end;direction:rtl}#strip .sg-mine .srow>*{direction:ltr}#strip .sg-mine .acard{width:auto;height:var(--rh);height:calc(var(--rh) - 34px)}#strip .sg-mine .donec,#strip .sg-mine .hn{grid-column:1/-1;justify-self:start}
+  #strip .acard{width:clamp(150px,12vw,216px);padding:6px 8px 7px;gap:4px;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:center}#strip .acard>*{grid-column:1/-1}#strip .acard .pat{width:100%;height:100%;min-height:0}#strip .acard .track{grid-column:1;grid-row:3;justify-content:flex-start}#strip .acard .rdy{grid-column:2;grid-row:3;justify-self:end}#strip .rdy i{display:none}#strip .inv{grid-row:3}#strip .acard .track.sp,#strip .acard .track.ek{grid-column:1/-1}
+  #strip .acard .track:has(.slot:nth-child(5)) .slot,#strip .acard .track:has(.slot:nth-child(5)) .slot i{min-width:19px}
+  #strip .ahead .nm{font-size:16px!important;line-height:1.05;overflow-wrap:normal}#strip .acard .ahead{gap:5px;min-height:34px}#strip .acard .ahead svg{width:32px;height:32px}
+  #strip h3,#strip .hn,#strip .donec,#strip h3 em,#strip .rdy,#strip .slot,#strip .slot i,#strip .acard .track.sp{font-size:16px!important}
+  #strip .slot,#strip .slot i{min-width:24px;height:24px;line-height:24px}#strip .rdy{margin:0}#strip .inv{width:100%;box-sizing:border-box}#strip .acard:has(.inv) .track{display:none}
+  #foe{grid-area:foe;display:grid;grid-auto-rows:minmax(0,1fr);align-self:stretch}#board.alone #foe{display:none}
+  .fo{grid-template-rows:auto minmax(0,1fr) auto}.fo .fside{height:176px}#foe.n1 .fcards{grid-template-columns:repeat(auto-fit,minmax(76px,132px))}#foe.n1 .fcards .acard .pat{height:52px}#foe.n1 .fcards .slot,#foe.n1 .fcards .slot i{min-width:15px}.fcards .slot,.fcards .slot i,.fcards .ahead .nm{font-size:16px!important}
+  #foe:not(.n1) .fo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#foe:not(.n1) .fo h3{grid-column:1/-1}#foe:not(.n1) .fside{height:auto;overflow:auto}
+  #tally{display:table;grid-area:mine;align-self:start;justify-self:end;width:min(100%,430px);border-collapse:collapse;font-size:16px;line-height:1.15;margin-top:4px}#tally th{text-align:left;font-weight:800;padding:0 6px 4px;border-bottom:2px solid #8d5d33}#tally td{padding:3px 6px;border-bottom:1px solid #a9814f}#tally .ic{width:30px;padding-right:0}#tally .ic svg{width:28px;height:28px;display:block}#tally .n{text-align:right;font-weight:800;min-width:38px}#tally td span{display:block;color:#3d2f1c}
+  #jpile{display:none!important}
+  .pp{left:auto;right:12px;top:64px;bottom:12px;height:auto;width:min(430px,46vw);border-radius:22px;transform:translateX(120%);box-shadow:0 10px 40px rgba(60,40,20,.3)}.pp.on{transform:none}#pscrim{display:none}
+}
+@media (min-width:760px){#tray #line{font-size:18px}#line b{font-size:18px}
+  #spd .spick .acard{width:210px;min-height:200px;padding:12px}#spd .spick .acard .pat{width:100%;height:110px}
+  #bigd,#spd{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;height:auto!important;max-height:92dvh;width:min(620px,92vw)!important;transform:translate(-50%,-50%)!important;border-radius:18px!important}}
+.pat{overflow:visible}
+@media (min-width:1100px) and (max-height:899px){#tally{display:none}
+  #central .htok{width:64px!important}#endB{padding:6px 14px}#undoB{padding:0 10px 0 6px}#strip .slot,#strip .slot i{min-width:20px}#strip .acard .track:has(.slot:nth-child(4)){gap:1px}#strip .acard .track:has(.slot:nth-child(4)) .slot,#strip .acard .track:has(.slot:nth-child(4)) .slot i{min-width:16px;padding:0}#strip .acard{grid-template-columns:minmax(0,1fr) 72px}#strip .acard:not(.tile) .pat{grid-column:2;grid-row:1/3}#strip .acard:not(.tile) .ahead{grid-column:1;grid-row:1/3;flex-direction:column;align-items:flex-start}#strip .acard .track{grid-column:1/-1;justify-self:start}#strip .acard .rdy{grid-column:1/-1}}
+/* the options open over the title card: the page keeps its size */
+.opts{position:relative}.optgo{position:sticky;bottom:-16px;margin:8px -16px -16px;padding:10px 16px 14px;background:var(--paper);box-shadow:0 -6px 12px rgba(60,40,15,.15);grid-column:1/-1}
+.opts[open] .setup{position:absolute;left:0;right:0;bottom:100%;max-height:min(58dvh,560px);overflow-y:auto;overscroll-behavior:contain;overscroll-behavior:contain;scroll-padding:8px 0 92px;background:var(--paper);border-radius:14px;box-shadow:0 0 0 2px #cdb389,0 -8px 30px rgba(60,40,15,.35);padding:12px 16px 16px;box-sizing:border-box;z-index:3}
+/* the list of single rules: the same wood and paper as the table, in the middle at every size */
+:root{--gxst-head:#6b4221;--gxst-on:#fffaf0;--gxst-bg:#fffaf0;--gxst-ink:#33291c;--gxst-mute:#54452f;--gxst-acc:#a83c28;--gxst-ok:#2f6b36;--gxst-bad:#a83c28}
+html body .gxst-card{border:0;border-radius:14px;box-shadow:0 8px 24px rgba(60,35,10,.4)}html body .gxst-hd{border-radius:14px 14px 0 0;background:#8d5d33}html body .gxst-win .gxst-hd{background:var(--gxst-ok)}html body .gxst-fail .gxst-hd{background:var(--gxst-bad)}
+html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn.pri{background:var(--go);border-color:#fff;color:#fff}
+@media (max-width:899px){html body .gxst-card.gxst-picker{left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(380px,94vw);box-shadow:0 0 0 100vmax rgba(40,26,10,.6),0 8px 24px rgba(0,0,0,.4)}}
+@media (max-width:1099px),(max-height:520px){html.mfls #strip>*{visibility:hidden}}html.mfls #tally{visibility:hidden}
+/* all extras on, laptop: the refuges never lie on the offered animals, and the score table gives way (short rows) once my cards take two rows */
+@media (min-width:1100px) and (min-height:521px){
+  .hasref #strip .sg-row .srow.srow{width:auto;justify-content:center}.hasref #strip .sg-row .acard{width:auto;flex:1 1 0;max-width:216px;min-width:0}
+  #board:has(#strip .sg-mine .acard:nth-child(3)) #tally td span{display:none}
+  .hasref #strip .sg-row .acard .slot,.hasref #strip .sg-row .acard .slot i{min-width:19px!important}.hasref #strip .sg-row .acard .track{gap:1px}
+}
