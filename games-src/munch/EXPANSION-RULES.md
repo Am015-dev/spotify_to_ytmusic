@@ -16,7 +16,7 @@ Switch letters: `ep` is the epic rules, the tests write it `z`. A set that is of
 
 ## x6 Stacked Decks (f)
 Kinds, doors 70: copies of base cards 16 (two-race 3, two-class 3, cheat 6, guest 4); three-race 3, any-number-of-races 1, three-class 3, any-number-of-classes 1; guest cards for several monsters 4; early epic 3; curses 2; monster boosts 20; boosts of boosts 6; monsters 11.
-Treasures 42: copies 2 (the loaded die); item boosters 11; level cards 4; stronger cheats 4; items 8; one-shots 4; other 9.
+Treasures 42: copies 2 (the weighted die); item boosters 11; level cards 4; stronger cheats 4; items 8; one-shots 4; other 9.
 
 1. **Races and classes.** Two at most with the base card; three with the new card; any number with the rarest. All limits of the base card count: you need at least one race (class) to play it, it goes when the last race (class) goes, one such card at a time. You may swap the one in play for another from your hand at any calm moment. When something takes the card and you hold another one, you may play that at once and keep what it allows.
 2. **Boosts of boosts.** Only on a monster that already has a boost. They push the way the boosts already push: a stronger monster gets stronger (and 1 more treasure), a weaker one weaker. They go when the boosts go.
@@ -29,7 +29,7 @@ Treasures 42: copies 2 (the loaded die); item boosters 11; level cards 4; strong
 
 ## x7 Hooves and Scales (g)
 Kinds, doors 77: copies 4 (two-race 2, two-class 1, cheat 1); two new races 7 and 7; race boosters 3; class boosters 3 and 3; curses 14; steeds 4; hirelings 4; monster boosts 5; monsters 23.
-Treasures 35: copies 2 (loaded die, ring); level cards 6; items and steed boosters 18; one-shots 5; other 4.
+Treasures 35: copies 2 (weighted die, ring); level cards 6; items and steed boosters 18; one-shots 5; other 4.
 
 1. **Centaur** rides any number of steeds, no cheat needed. Ours: +1 to run away on foot (a steed's own number replaces it, as for every rider). Who stops being a Centaur keeps the best steed.
 2. **Scalefolk.** Ours: with no armor on, the scales give +2. Caught while running, once a fight: leave an item behind like a tail and get away.
@@ -56,7 +56,7 @@ One portal takes only the hero who opens it into the new dungeon. The others fol
 
 ## x9 Tooth and Fossil (i)
 Kinds, doors 67: copies 18 (7 races, 6 classes, two-race, two-class, cheat, guest 2); curses 7; steeds 5; hirelings 5; monster boosts 6; monsters 26.
-Treasures 45: copies 4 (loaded die 2, ring 2); items 18; one-shots 10; boosters 2; level cards 6; other 5.
+Treasures 45: copies 4 (weighted die 2, ring 2); items 18; one-shots 10; boosters 2; level cards 6; other 5.
 
 1. **One hireling is an item.** It has a price: it may be traded and sold. All others may not.
 2. **Two boosters for steeds.** One goes on steeds only, the other on a steed or on any item with a bonus. Neither moves once played.

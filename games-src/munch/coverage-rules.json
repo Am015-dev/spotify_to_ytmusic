@@ -1172,6 +1172,90 @@
      "source": "BOOK"
     }
    ]
+  },
+  {
+   "id": "x9",
+   "k": "i",
+   "name": "Tooth and Fossil",
+   "year": 2018,
+   "copies": 22,
+   "total": 112,
+   "kinds": [
+    [
+     "curse",
+     7,
+     "Curses"
+    ],
+    [
+     "steed",
+     5,
+     "Steeds"
+    ],
+    [
+     "hire",
+     5,
+     "Hirelings"
+    ],
+    [
+     "enh",
+     6,
+     "Monster boosts"
+    ],
+    [
+     "monster",
+     26,
+     "Monsters"
+    ],
+    [
+     "boost",
+     2,
+     "Boosters for steeds and items"
+    ],
+    [
+     "level",
+     6,
+     "Level cards"
+    ],
+    [
+     "loot",
+     33,
+     "Items, one-shots and other treasures"
+    ]
+   ],
+   "rules": [
+    {
+     "rule": "Hirelings are never items",
+     "change": "One of them has a price: he is an item and may be traded and sold; the others may not",
+     "kind": "exception",
+     "state": "in",
+     "test": "more-test.js i: one hireling is an item: he may be given away; he may be swapped for a thing, the other says yes; he may be sold; no other hireling can be traded or sold",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Steed boosters go on steeds only",
+     "change": "One booster goes on steeds only, the other on a steed or on an item; neither moves once played",
+     "kind": "exception",
+     "state": "in",
+     "test": "more-test.js i: one booster for steeds only, one for a steed or an item; it stays: lost with the steed, never moved",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card goes to the hand",
+     "change": "A steed behind the door may be fought: level twice its bonus, one level, one treasure; monster boosts count",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js i: a steed behind the door as a monster: twice its bonus, boosts count",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Races and classes of the base box",
+     "change": "The box holds one card of every race and class of the earlier sets, with their rules",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js i: 67 doors and 45 treasures with the published kinds; i alone: a Centaur and a Scalefolk card with their rules",
+     "source": "LIST"
+    }
+   ]
   }
  ],
  "later": [
@@ -1335,45 +1419,6 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js epic steed: one more Big item, gone below level 10",
-     "source": "BOOK"
-    }
-   ]
-  },
-  {
-   "id": "x9",
-   "name": "Tooth and Fossil",
-   "year": 2018,
-   "items": [
-    [
-     "Door cards",
-     67,
-     "LIST",
-     "not public",
-     "names are listed, levels and effects not"
-    ],
-    [
-     "Treasure cards",
-     45,
-     "LIST",
-     "not public",
-     "names are listed, bonuses and effects not"
-    ]
-   ],
-   "rules": [
-    {
-     "rule": "Hirelings are never items",
-     "change": "One of them is and may be traded",
-     "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
-    },
-    {
-     "rule": "Steed boosters go on steeds only",
-     "change": "One booster goes on a steed or on an item",
-     "kind": "exception",
-     "state": "missing",
-     "test": "",
      "source": "BOOK"
     }
    ]

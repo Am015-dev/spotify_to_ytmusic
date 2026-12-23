@@ -1,3 +1,18 @@
+# Emberclimb: engine split, both extras in (23 Dec, evening)
+
+**Laws, not measured again:** the shared tool plays the First game, which never uses extras; its screens did not change, the numbers of the morning (below) stand. With all extras on: random touches won 0 of 40 climbs on Easy.
+
+1. **In:**
+   - `engine.js` split into 10 files by subject, 123 to 14 KB; the split changed no line of the joined code. With "Base box only" 8 climbs of random moves are state for state those of the old engine.
+   - Four switches, two touches from the title, remembered: **the claw pack** (9 claw cards, claw die), **shiny pieces** (28 foils, clear keys, mats, bag, metal coins; look only), **fallen bosses** (Ooze King, Sentinel, Wraith, Gunner; 132 different cards, two new tokens), all three on; **the Giver's climb** (6 new bosses, then the Giver) is offered under Options, How long.
+2. **Missing, and why:** no card text, die face, hero number, boss or token rule of the two boxes is public (searched again twice). Of the 31 rows of both boxes 26 are "ours", 3 "in", 2 "not public", 0 "missing". Not public and not built: new relics, potions, events, encounters and maps of the second box. Not built on purpose: blank cards, 92 acrylic tokens. Cards and figures borrow pictures; 158 prompts are ready.
+3. **Really played by touches:** All extras on, Easy. Phone 402x724: the Wraith won a whole climb of three acts (543 touches). Laptop 2048x1085: the Sentinel played four climbs to the end and lost all four, in act 1, 2, 2 and at the boss of act 3 (1,216 touches), so the tap tool says FAIL there; no error, nothing stuck, no broken state. Both on a build a few card texts and two card effects older; 11 touches in all had to wait 7 to 9 s until a boss sign or the enlarged picture was gone. The switches at both sizes. The Giver's climb was only started by touch; the computer played it. A fault found this way and repaired: on the phone the extras button lay under the bottom row once all was switched off.
+4. **Numbers:** 598 rule checks and 120 games, 65 checks of the extras, 130 games with extras and 40 with random touches, 3,267 forced runs, 10 lessons at two sizes, smoke: all pass. Wins of the simple computer player on Easy, 40 climbs each: Ooze King 70 %, Sentinel 70 %, Wraith 80 %, Gunner 75 % (Automaton with the claw pack 60 %); the Giver's climb 33 to 79 %, 24 each. Real rules with extras: 0 of 20 mixes won. The new heroes are a little stronger than the old ones (38 to 73 %).
+5. **The owner could photograph:** if he has the crowdfunding pack, the 9 claw cards front side, the six faces of the claw die and the foil cards; then our versions can be replaced by the printed ones. The second box is not out before 2027.
+**Open:** build-all.py was not run (the publishing run has it). On a phone on its side the extras button needs a scroll. Humans have not played this.
+
+---
+
 # Emberclimb: base box complete, monk, phone table, first choice (23 Dec)
 
 **Law 1, the eye stays: kept on the phone except the median, not kept on the laptop, by the shared measurement.** `scripts/measure-laws.js` (random touches, from the middle of the line): phone 402x724 median 200 px (aim 181), 0 far, longest 340; laptop 2048x1146 median 514 px (aim 350), 2 far (I lift the card at the far left, then press End turn). A player who plays to win (own tool, whole act 1, measured from the edge of the line): phone median 94 px (one hero) and 132 (two), laptop 141 and 174, 0 far in all four games.

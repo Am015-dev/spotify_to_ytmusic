@@ -151,12 +151,20 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x9: Tooth and Fossil
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+8 rows need pictures. Prompts ready: 90. Pictures in: 0. Prompt cards: `xi-amber`, `xi-arms`, `xi-aunt3`, `xi-babies`, `xi-backwards`, `xi-behind`, `xi-bigfeet`, `xi-bighead`, `xi-bill`, `xi-bitey`, `xi-bookdino`, `xi-boom`, `xi-box2`, `xi-branch2`, `xi-camo`, `xi-cave`, `xi-cellar`, `xi-choir`, `xi-climb`, `xi-colada`, `xi-comet`, `xi-costume2`, `xi-curl`, `xi-die3`, `xi-digger`, `xi-dire`, `xi-docile`, `xi-dome`, `xi-eater`, `xi-eggs`, `xi-evolve`, `xi-extinct`, `xi-four`, `xi-graa`, `xi-hair2`, `xi-horn2`, `xi-horns2`, `xi-hostile`, `xi-house`, `xi-inflate`, `xi-joke2`, `xi-juice`, `xi-junior2`, `xi-kid`, `xi-king`, `xi-leather`, `xi-lens`, `xi-longneck`, `xi-mammal`, `xi-mean`, `xi-necro`, `xi-pail`, `xi-pink`, `xi-plastic`, `xi-plates`, `xi-plush`, `xi-prints`, `xi-quick`, `xi-rapper`, `xi-rex`, `xi-ring2`, `xi-roar`, `xi-rock`, `xi-skewer`, `xi-skullmace`, `xi-species`, `xi-spiky`, `xi-spine`, `xi-spinebow`, `xi-stilts`, `xi-stone2`, `xi-stones`, `xi-sweet`, `xi-tail`, `xi-tailclub`, `xi-talons`, `xi-tar`, `xi-threehorn`, `xi-tiny2`, `xi-tooth`, `xi-typo2`, `xi-umbrella`, `xi-unknown`, `xi-vine`, `xi-volcano`, `xi-walnut`, `xi-watt`, `xi-wings`, `xi-wishbone`, `xi-worm2`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Door cards | 67 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Treasure cards | 45 | card picture, 5:7 (Flow 3:4) | not public |
+| **FLOW** | Copies of cards from the base box and earlier sets | 22 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Curses | 7 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | Steeds | 5 |  | ours |
+| ? | Hirelings | 5 |  | ours |
+| **FLOW** | Monster boosts | 6 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Monsters | 26 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Boosters for steeds and items | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Level cards | 6 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Items, one-shots and other treasures | 33 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | All cards of the set | 112 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x10: Out of Time
 
