@@ -281,18 +281,18 @@
 | Crest 18 | adds: place anywhere, no touching needed; worth 4 points at game end | in | test/box-test.js x11 R20 |
 | Combination | combination: paper steward: crest 2 removed; crest 6 copies abilities only; it collects crests without using them and scores 8/15/25/40 for 1/2/3/4+ | in | test/box-test.js x11 R21 |
 
-### Third-collection extras (2023, off: not finished yet): not started
+### Third-collection extras (2023, on by default (estates in the choice of the estate; the figures are on the table)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Estate layouts 21 and 22 | 2 | 0 | missing | BOOK |
-| Castle miniatures (look only) | 16 | 0 | missing | BOOK |
-| Score-marker figures (look only) | 4 | 0 | missing | BOOK |
-| Plans of estates 21 and 22 | None | 0 | not public: 21 can be read in the book, 22 only at its right edge; this box was not ordered | PHOTO |
+| Estate layouts 21 and 22 | 2 | 2 | in | BOOK |
+| Castle miniatures (look only) | 16 | 4 | ours: look only: a drawn castle figure (4 shapes) stands on every built keep, as many as are built; a keep with a crest shows the crest instead | BOOK |
+| Score-marker figures (look only) | 4 | 4 | ours: look only: 4 drawn busts, one for each seat, beside the points (the narrow phone bar has no room for a colour mark, with or without the box) | BOOK |
+| Plan of estate 22, all but its right edge | None | 1 | ours: 21 is read space by space from the picture in the public rule book (colour counts and numbers fit). Of 22 only the right edge can be seen there (13 of 37 spaces, on two copies): kept; the other 24 are dealt by tools/make-estates.js | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: two extra layouts and figures; no rule change | missing |  |
+| Set-up | adds: two extra layouts and figures; no rule change | in | test/box-test.js x12 R0, R1 |
 
 ### Orchard terraces (2023, on by default): complete
 

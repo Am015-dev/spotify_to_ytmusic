@@ -62,7 +62,7 @@ function helpOffers(me,act){act=act||'ask';const cb=G.cb;const asks=validMoves(m
     let yes=null;if(wins&&!o.human){for(const n of ns){const ok=sim(()=>{apply({act,tgt:i,opt:n},me);if(!G.q)return G.cb&&G.cb.help===i;if(G.q.who!==i)return false;const a=aiMove(i);return !!a&&a.opt==='yes'});if(ok){yes=n;break}}}
     out.push({i,str:pStr(o),wins,yes,human:o.human})}return out}
 function cardFixes(me){const cb=G.cb;const vm=validMoves(me);const seen=new Set();const out=[];
-  for(const m of vm){if(!['play','berserk','turn','skip','shoo','bribe','charm','phantom','tame','pet','petuse'].includes(m.act)||m.act==='petuse'&&m.tgt!=='p')continue;if(m.act==='play'){const c=cd(m.card);if(m.tgt==='m'||c.t==='curse'||c.t==='level'||(c.t==='enh'&&c.b>0)||c.sp==='transfer'||c.sp==='wander'||c.sp==='steal'||c.sp==='hire'||c.sp==='divine')continue}
+  for(const m of vm){if(!['play','berserk','turn','skip','shoo','bribe','charm','phantom','tame','pet','petuse'].includes(m.act)||m.act==='petuse'&&m.tgt!=='p')continue;if(m.act==='play'){const c=cd(m.card);if(m.tgt==='m'||c.t==='curse'||c.t==='level'||(c.t==='enh'&&enhB(G.cb.mons[m.tgt],c)>0)||c.sp==='transfer'||c.sp==='wander'||c.sp==='steal'||c.sp==='hire'||c.sp==='divine')continue}
     const k=m.act==='play'?mvKey(m):m.act;if(seen.has(k))continue;
     const r=sim(()=>{apply(norm(m),me);if(!G.q)runOps();if(G.winner)return 'win';if(!G.cb)return 'gone';return G.cb.who===me&&winning(G.cb)?'win':null});
     if(r){seen.add(k);out.push({m,r,v:m.act==='tame'?6:m.card!=null?cardValue(P(me),m.card):0})}}

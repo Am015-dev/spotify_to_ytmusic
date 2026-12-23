@@ -331,4 +331,12 @@ TT.push({"id":"WY_CcCc_l","set":"wy","n":"Two corner towns, a lady (banner)","c"
 {"id":"R3_RIIR","set":"r3","n":"River bend, a road bend across from it","c":1,"e":["R","V","V","R"],"C":[],"R":[{"e":[0,3]}],"V":[[1,2]],"F":[{"h":[7,0],"ac":[]},{"h":[1,2,5,6],"ac":[]},{"h":[3,4],"ac":[]}]},
 {"id":"R3_CcII","set":"r3","n":"River bend by a corner town","c":1,"e":["C","C","V","V"],"C":[{"e":[0,1]}],"R":[],"V":[[3,2]],"F":[{"h":[4,7],"ac":[0]},{"h":[5,6],"ac":[]}]},
 {"id":"R3_MII","set":"r3","n":"A priory in the river bend","c":1,"e":["F","F","V","V"],"C":[],"R":[],"V":[[3,2]],"F":[{"h":[7,0,1,2,3,4],"ac":[]},{"h":[5,6],"ac":[]}],"mon":1},
-{"id":"R3_CIFI","set":"r3","n":"River past a town","c":1,"e":["C","V","F","V"],"C":[{"e":[0]}],"R":[],"V":[[3,1]],"F":[{"h":[2,7],"ac":[0]},{"h":[3,4,5,6],"ac":[]}]});
+{"id":"R3_CIFI","set":"r3","n":"River past a town","c":1,"e":["C","V","F","V"],"C":[{"e":[0]}],"R":[],"V":[[3,1]],"F":[{"h":[2,7],"ac":[0]},{"h":[3,4,5,6],"ac":[]}]},
+{"id":"FM_00","set":"fm","n":"The market city, northwest corner","c":0,"e":["F","C","C","F"],"C":[{"e":[1,2]}],"R":[],"V":[],"F":[{"h":[6,7,0,1],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_10","set":"fm","n":"The market city, north gate","c":0,"e":["R","C","C","C"],"C":[{"e":[1,2,3]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0],"ac":[0]},{"h":[1],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_20","set":"fm","n":"The market city, north wall","c":0,"e":["F","C","C","C"],"C":[{"e":[1,2,3]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_30","set":"fm","n":"The market city, east gate","c":0,"e":["F","R","C","C"],"C":[{"e":[2,3]}],"R":[{"e":[1]}],"V":[],"F":[{"h":[0,1,2],"ac":[0]},{"h":[3],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_01","set":"fm","n":"The market city, west gate","c":0,"e":["C","C","F","R"],"C":[{"e":[0,1]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[4,5,6],"ac":[0]},{"h":[7],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_11","set":"fm","n":"The market city, south wall","c":0,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_21","set":"fm","n":"The market city, south gate","c":0,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}],"cap":1,"own":1},
+{"id":"FM_31","set":"fm","n":"The market city, southeast corner","c":0,"e":["C","F","F","C"],"C":[{"e":[0,3]}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[0]}],"cap":1,"own":1});

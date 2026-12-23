@@ -23,7 +23,9 @@
  "next": {
   "pictures": 10,
   "waits": 68,
-  "silent": 5
+  "silent": 5,
+  "right": 10,
+  "who": "a small model that saw only the ten pictures; right next step in all ten"
  },
  "emptyTouch": 11.8,
  "stopped": [

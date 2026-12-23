@@ -1,0 +1,76 @@
+{
+ "box": "x2",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text.",
+ "cards": [
+  [
+   "exp-x2-hero-o",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Fat green ooze with a crown of mud."
+  ],
+  [
+   "exp-x2-hero-g",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Round brass sentinel with a winding key in its back."
+  ],
+  [
+   "exp-x2-hero-f",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Pale wraith inside a ring of six small flames."
+  ],
+  [
+   "exp-x2-hero-h",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Tired gunner in a long coat and a wide hat."
+  ],
+  [
+   "exp-x2-foe-shade-blade",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Grey shade of an armoured warrior."
+  ],
+  [
+   "exp-x2-foe-shade-knife",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Grey shade of a hooded rogue."
+  ],
+  [
+   "exp-x2-foe-shade-cog",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Grey shade of a small automaton."
+  ],
+  [
+   "exp-x2-foe-shade-still",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Grey shade of a monk."
+  ],
+  [
+   "exp-x2-foe-gift-herald",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Tall herald in white with an empty mask."
+  ],
+  [
+   "exp-x2-foe-bell-keeper",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Giant carrying a cracked bell."
+  ],
+  [
+   "exp-x2-foe-gift-giver",
+   "Small carved and painted wooden game figure on a round wooden base, warm tavern candle light, seen slightly from above, whole figure, plain light background, no text. Huge gentle face behind a curtain of ribbons."
+  ],
+  [
+   "exp-x2-relic-mud-crown",
+   "One small real object as it would lie on a tavern table, warm candle light, seen slightly from above, plain light background, no text. Crown of mud."
+  ],
+  [
+   "exp-x2-relic-winding-key",
+   "One small real object as it would lie on a tavern table, warm candle light, seen slightly from above, plain light background, no text. Big brass winding key."
+  ],
+  [
+   "exp-x2-relic-pale-wick",
+   "One small real object as it would lie on a tavern table, warm candle light, seen slightly from above, plain light background, no text. Pale candle that never burns down."
+  ],
+  [
+   "exp-x2-relic-bent-sight",
+   "One small real object as it would lie on a tavern table, warm candle light, seen slightly from above, plain light background, no text. Bent iron gun sight."
+  ],
+  [
+   "exp-x2-token-gear",
+   "One small real object as it would lie on a tavern table, warm candle light, seen slightly from above, plain light background, no text. Small brass toothed wheel."
+  ],
+  [
+   "exp-x2-token-flame",
+   "One small real object as it would lie on a tavern table, warm candle light, seen slightly from above, plain light background, no text. Single small flame on a short wick."
+  ]
+ ]
+}

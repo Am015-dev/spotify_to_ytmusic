@@ -21,11 +21,11 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | River (second set) | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Watch keeps and hostages | 2 of 3 | 5 of 6 | 1 | 1 | 0 | 0 | incomplete |
-| rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 1 of 1 | 0 | 1 | 0 | 1 | incomplete |
 | rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines and heretics | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 1 of 4 | 1 of 2 | 2 | 0 | 2 | 0 | incomplete |
-| rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | The fair and the sling | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Wheel of luck (stand-alone set) | 4 of 4 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Underpasses (magazine set) | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
@@ -49,18 +49,18 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Famous monasteries (first country set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Famous monasteries (second country set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
-| rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | City festival promo | 1 of 1 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Lookout towers | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The big tent | 12 of 12 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
+| rampart-and-vine | Fair-city markets | 0 of 1 | 5 of 6 | 0 | 2 | 0 | 0 | incomplete |
 | rampart-and-vine | Orchards | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
 | rampart-and-vine | Peasant risings | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Gift cards | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Way markers | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Wagers | 0 of 2 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | cauldron-fair | The base game | 28 of 30 | 28 of 29 | 0 | 2 | 0 | 1 | incomplete |
@@ -68,8 +68,8 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 8 of 10 | 18 of 18 | 0 | 1 | 0 | 1 | incomplete |
 | emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
-| emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
-| emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| emberclimb | Crowdfunding extras | 0 of 9 | 0 of 3 | 0 | 11 | 0 | 1 | not started |
+| emberclimb | The bosses' climb | 0 of 9 | 3 of 10 | 0 | 15 | 0 | 1 | incomplete |
 | eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: levels, Keys and stage B | 5 of 5 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: stage C | 2 of 2 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
@@ -142,10 +142,10 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Saddle Up | 2 of 12 | 16 of 16 | 0 | 10 | 0 | 0 | incomplete |
 | doorkick-dungeon | Wild Things | 4 of 13 | 18 of 18 | 0 | 9 | 0 | 0 | incomplete |
 | doorkick-dungeon | Beyond Level Ten | 3 of 3 | 17 of 17 | 0 | 0 | 0 | 0 | complete |
-| doorkick-dungeon | Shifting Cellars | 1 of 3 | 10 of 11 | 0 | 2 | 1 | 0 | incomplete |
-| doorkick-dungeon | Stacked Decks | 0 of 2 | 0 of 7 | 0 | 0 | 9 | 0 | not started |
-| doorkick-dungeon | Hooves and Scales | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
-| doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 11 of 11 | 0 | 2 | 0 | 0 | incomplete |
+| doorkick-dungeon | Stacked Decks | 2 of 13 | 8 of 8 | 0 | 11 | 0 | 0 | incomplete |
+| doorkick-dungeon | Hooves and Scales | 2 of 12 | 8 of 8 | 0 | 10 | 0 | 0 | incomplete |
+| doorkick-dungeon | Deeper Cellars | 1 of 3 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
@@ -172,7 +172,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
-| shipwreck-isle | The Survey Ship | 5 of 20 | 9 of 29 | 0 | 0 | 34 | 1 | incomplete |
+| shipwreck-isle | The Survey Ship | 8 of 20 | 15 of 29 | 8 | 1 | 17 | 0 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -218,7 +218,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Two against two on one estate | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Lone steward | 2 of 3 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
 | vale-of-banners | Crests | 1 of 1 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
-| vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
+| vale-of-banners | Third-collection extras | 1 of 4 | 1 of 1 | 0 | 3 | 0 | 0 | incomplete |
 | vale-of-banners | Orchard terraces | 7 of 7 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Paper steward (printed opponent) | 3 of 6 | 10 of 10 | 0 | 3 | 0 | 0 | incomplete |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
@@ -244,9 +244,9 @@ Things and rules: how many are in with the published number and function. A box 
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |
-| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 4 | 3 | 0 | not started |
-| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 25 | 22 | 0 | not started |
-| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 7 | 0 | 0 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 44 | 3 | 0 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 8 | 0 | 0 | not started |
 | wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 5 | 0 | 0 | not started |
 | wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -260,7 +260,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 2 | 14 of 16 | 7 of 7 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 3 | 16 of 18 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Armada aces pack | 5 of 7 | 1 of 1 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Large ship: transport | 12 of 14 | 13 of 14 | 0 | 1 | 1 | 1 | incomplete |
+| nebula-aces | Large ship: transport | 12 of 14 | 14 of 14 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: frigate | 10 of 13 | 4 of 4 | 0 | 2 | 0 | 1 | incomplete |
 | nebula-aces | Wave 4 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Compact aces pack | 8 of 10 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |

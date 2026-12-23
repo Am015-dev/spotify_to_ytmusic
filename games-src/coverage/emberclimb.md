@@ -198,44 +198,49 @@
 | Sequential turns (optional): one player turn at a time from the bottom row, die rolled once |  | in | rules-test.js "Sequential turns: one hero at a time from the bottom row" |
 | Choose your relic (optional) |  | in | rules-test.js "choose your relic: the first hero may take the second relic" |
 
-### Crowdfunding extras (2024, off by default): not started
+### Crowdfunding extras (2024, on by default, two switches: the claw pack, shiny pieces (look only)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra copies/variants of one 0-cost automaton attack (pack) | 9 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request); other sellers say 8 | LIST |
-| Special die for that pack | 1 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request); its faces are not public | LIST |
-| Foil versions of cards (look only) | 28 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request); another listing says 32 | LIST |
-| Acrylic key pieces (look only) | 3 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Merchant playmat (look only) | 1 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Blank cards | 10 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Deluxe edition: hero mats | 4 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Deluxe edition: deck mat, merchant bag | 2 | 0 | missing: from a search summary of a fan database listing (the page itself refused the request) | LIST |
-| Deluxe edition: metal coins | None | 0 | not public: number not public; from a search summary of a fan database listing (the page itself refused the request) | LIST |
+| Extra copies/variants of one 0-cost automaton attack (pack) | 9 | 9 | ours: 9 different 0-cost claw cards of our own: names, functions and upgrades ours, the printed texts are not public; from a search summary of a fan database listing (the page itself refused the request); other sellers say 8 | LIST |
+| Special die for that pack | 1 | 1 | ours: the claw die, faces 0 1 1 2 2 3 are ours; from a search summary of a fan database listing (the page itself refused the request); its faces are not public | LIST |
+| Foil versions of cards (look only) | 28 | 28 | ours: 28 cards shine; which ones is not public, ours: the first 7 rares of each hero; from a search summary of a fan database listing (the page itself refused the request); another listing says 32 | LIST |
+| Acrylic key pieces (look only) | 3 | 3 | ours: the three keys lie beside the gold as clear coloured keys once won; a drawing by code, looked at on 23 Dec; one shop listing calls the 3 pieces heart tokens; from a search summary of a fan database listing (the page itself refused the request) | LIST |
+| Merchant playmat (look only) | 1 | 1 | ours: a mat under the wares of the market, drawn by code; its picture is not public; from a search summary of a fan database listing (the page itself refused the request) | LIST |
+| Blank cards | 10 | 0 | ours: not built: spare cards for lost ones, nothing gets lost on a screen; from a search summary of a fan database listing (the page itself refused the request) | LIST |
+| Deluxe edition: hero mats | 4 | 4 | ours: a mat under every hero in play, drawn by code, the same for all heroes; from a search summary of a fan database listing (the page itself refused the request) | LIST |
+| Deluxe edition: deck mat, merchant bag | 2 | 2 | ours: a mat under both piles, the bag on the sign of the market, drawn by code; from a search summary of a fan database listing (the page itself refused the request) | LIST |
+| Deluxe edition: metal coins | None | 0 | not public: coins shine like metal with the look switch on; number not public; from a search summary of a fan database listing (the page itself refused the request) | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base: the automaton reward deck holds its printed copies of that 0-cost attack | replaces: the pack's cards are used in their place or beside them; how, and what each does, is not public (searched: web search, publisher rule book; crowdfunding and fan database pages refused) | not public: one fan guide swaps out the 2 base copies for 2 to 4 pack copies; not an official rule |  |
+| Base: the automaton reward deck holds its printed copies of that 0-cost attack | replaces: the pack's cards are used in their place or beside them; how, and what each does, is not public (searched: web search, publisher rule book; crowdfunding and fan database pages refused) | ours: ours: the 9 cards take the place of the 2 base copies (deck 60 to 67). one fan guide swaps out the 2 base copies for 2 to 4 pack copies; not an official rule | extras-test.js X2, X6 |
+| Only the die of the round is rolled | adds: a claw card with the die rolls the claw die; no relic or potion sees it or changes it | ours: the die is listed, its use is not public | extras-test.js X3 |
+| A party without the Automaton | exception: the pack stays in the box | ours: follows from the deck it joins | extras-test.js X6 |
 
-### The bosses' climb (2027, off by default): not started
+### The bosses' climb (2027, on by default (4 more heroes); the Giver's climb is offered beside the other climbs, never forced): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New playable heroes (ooze king, clockwork sentinel, flame wraith, exiled gunner) | 4 | 0 | missing: press reports of the campaign | LIST |
-| New hero miniatures | 4 | 0 | missing: press reports of the campaign | LIST |
-| New hero boards | 4 | 0 | missing: press reports of the campaign | LIST |
-| New hero cards (starter, common, uncommon, rare, upgrades) | None | 0 | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
-| New bosses | None | 0 | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
+| New playable heroes (ooze king, clockwork sentinel, flame wraith, exiled gunner) | 4 | 4 | ours: all four can be played; HP, starting relics and rules are ours, not public; press reports of the campaign | LIST |
+| New hero miniatures | 4 | 4 | ours: until painted figures come, the figure of the matching boss in its own tint; press reports of the campaign | LIST |
+| New hero boards | 4 | 4 | ours: each hero has its place on the table and its tile in the set-up; the printed boards are not public; press reports of the campaign | LIST |
+| New hero cards (starter, common, uncommon, rare, upgrades) | None | 196 | ours: 49 per hero: 10 starters, 10 commons twice, 12 uncommons, 7 rares (132 different), and 2 Gilded Tokens each; number and functions ours; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
+| New bosses | None | 7 | ours: 2 per act and the last one with two lives; number, HP and moves ours; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
 | New relics, potions, events, blessings, encounters, elites, maps | None | 0 | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | LIST |
-| New token kind of the clockwork sentinel | None | 0 | not public: number and use not public | LIST |
-| New token kind of the flame wraith | None | 0 | not public: number and use not public | LIST |
-| Acrylic tokens (deluxe edition) | 92 | 0 | missing: trade press report; look only | LIST |
+| New token kind of the clockwork sentinel | None | 8 | ours: Gears, 8 at most, kept for the fight; number and use not public | LIST |
+| New token kind of the flame wraith | None | 6 | ours: Flames, the sixth bursts for 4 on a row; number and use not public | LIST |
+| Acrylic tokens (deluxe edition) | 92 | 0 | ours: not built: look only, and every token here is already a thing of the tavern; trade press report; look only | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| The base box is played alone | adds: needs the base game | missing |  |
-| Players pick 1 of 4 heroes | adds: 4 boss heroes can be played | missing |  |
-| The climb is against the tower's foes and bosses | replaces: the party climbs to defeat the figure who gives the blessings; new bosses stand in the way | missing: how the run ends and what happens to acts and the finale is not public |  |
-| 1 to 4 players | exception: 1 to 4 players, unchanged | missing |  |
-| Set-up and turn order | exception: changes not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
-| Scoring, unlock sheet, ascension | exception: changes not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
-| Mixing old and new heroes in one party; use with the crowdfunding extras | combination: not public | not public: not public: searched press articles, publisher news page, campaign pages (403), store pages, web search |  |
+| The base box is played alone | adds: needs the base game | in | extras-test.js X1, X10 |
+| Players pick 1 of 4 heroes | adds: 4 boss heroes can be played | in | extras-test.js X10 |
+| The climb is against the tower's foes and bosses | replaces: the party climbs to defeat the figure who gives the blessings; new bosses stand in the way | ours: the Giver's climb: goal as announced, its acts, end and bosses are ours; how the run ends and what happens to acts and the finale is not public | extras-test.js X20, X21, X22 |
+| 1 to 4 players | exception: 1 to 4 players, unchanged | in | extras-test.js X24 and the games with 1 to 4 heroes |
+| Set-up and turn order | exception: changes not public | ours: ours: set-up and turn order stay as in the base box, only the starting relics are new; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | extras-test.js X18, X20, X28 |
+| Scoring, unlock sheet, ascension | exception: changes not public | ours: ours: nothing of the new heroes is locked; ascension 10, 11 and 13 work on the new bosses; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | extras-test.js X23, X25 |
+| Mixing old and new heroes in one party; use with the crowdfunding extras | combination: not public | ours: ours: every mix is allowed, tokens follow their own rule on any hero; events and Many Colours keep the four printed decks; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search | extras-test.js X10, X26, X27 and 20 mixes |
+| Slimed costs 1 and does nothing | exception: for the Ooze King it is free and deals 1 damage; the 36 Status cards stay one supply | ours: his printed rule is not public | extras-test.js X12, X13 |
+| A Burn in hand costs 1 HP | exception: in the Flame Wraith's hand it lights a Flame instead | ours: the printed rule is not public | extras-test.js X16 |
+| The round die moves foes and relics | adds: the Exiled Gunner's cards read it too | ours: the printed rule is not public | extras-test.js X17 |

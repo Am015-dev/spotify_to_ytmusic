@@ -1,6 +1,6 @@
 {
  "slug": "emberclimb",
- "note": "Counted 22 Dec 2026, open rows closed 23 Dec against the full text and pictures of a public copy of the rule book and its public questions and answers. Every test named here was run.",
+ "note": "Counted 22 Dec 2026, open rows closed 23 Dec against the full text and pictures of a public copy of the rule book and its public questions and answers. Every test named here was run. 23 Dec 2026, evening: x1 and x2 built. Searched again (web search, once thorough): no card text, die face, boss or token rule is public, so their functions are ours.",
  "boxes": [
   {
    "id": "base",
@@ -1281,71 +1281,99 @@
    "id": "x1",
    "name": "Crowdfunding extras",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default, two switches: the claw pack, shiny pieces (look only)",
    "items": [
     {
      "what": "Extra copies/variants of one 0-cost automaton attack (pack)",
      "published": 9,
-     "ours": 0,
-     "state": "missing",
+     "ours": 9,
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request); other sellers say 8"
+     "note": "9 different 0-cost claw cards of our own: names, functions and upgrades ours, the printed texts are not public; from a search summary of a fan database listing (the page itself refused the request); other sellers say 8",
+     "test": "extras-test.js X2, X5",
+     "pic": {
+      "kind": "card",
+      "count": 9
+     }
     },
     {
      "what": "Special die for that pack",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request); its faces are not public"
+     "note": "the claw die, faces 0 1 1 2 2 3 are ours; from a search summary of a fan database listing (the page itself refused the request); its faces are not public",
+     "test": "extras-test.js X3, X4",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Foil versions of cards (look only)",
      "published": 28,
-     "ours": 0,
-     "state": "missing",
+     "ours": 28,
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request); another listing says 32"
+     "note": "28 cards shine; which ones is not public, ours: the first 7 rares of each hero; from a search summary of a fan database listing (the page itself refused the request); another listing says 32",
+     "test": "extras-test.js X7",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Acrylic key pieces (look only)",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+     "note": "the three keys lie beside the gold as clear coloured keys once won; a drawing by code, looked at on 23 Dec; one shop listing calls the 3 pieces heart tokens; from a search summary of a fan database listing (the page itself refused the request)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Merchant playmat (look only)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+     "note": "a mat under the wares of the market, drawn by code; its picture is not public; from a search summary of a fan database listing (the page itself refused the request)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Blank cards",
      "published": 10,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+     "note": "not built: spare cards for lost ones, nothing gets lost on a screen; from a search summary of a fan database listing (the page itself refused the request)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Deluxe edition: hero mats",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+     "note": "a mat under every hero in play, drawn by code, the same for all heroes; from a search summary of a fan database listing (the page itself refused the request)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Deluxe edition: deck mat, merchant bag",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "ours",
      "source": "LIST",
-     "note": "from a search summary of a fan database listing (the page itself refused the request)"
+     "note": "a mat under both piles, the bag on the sign of the market, drawn by code; from a search summary of a fan database listing (the page itself refused the request)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Deluxe edition: metal coins",
@@ -1353,7 +1381,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "number not public; from a search summary of a fan database listing (the page itself refused the request)"
+     "note": "coins shine like metal with the look switch on; number not public; from a search summary of a fan database listing (the page itself refused the request)"
     }
    ],
    "rules": [
@@ -1361,10 +1389,28 @@
      "rule": "Base: the automaton reward deck holds its printed copies of that 0-cost attack",
      "change": "the pack's cards are used in their place or beside them; how, and what each does, is not public (searched: web search, publisher rule book; crowdfunding and fan database pages refused)",
      "kind": "replaces",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "extras-test.js X2, X6",
      "source": "FORUM",
-     "note": "one fan guide swaps out the 2 base copies for 2 to 4 pack copies; not an official rule"
+     "note": "ours: the 9 cards take the place of the 2 base copies (deck 60 to 67). one fan guide swaps out the 2 base copies for 2 to 4 pack copies; not an official rule"
+    },
+    {
+     "rule": "Only the die of the round is rolled",
+     "change": "a claw card with the die rolls the claw die; no relic or potion sees it or changes it",
+     "kind": "adds",
+     "state": "ours",
+     "test": "extras-test.js X3",
+     "source": "LIST",
+     "note": "the die is listed, its use is not public"
+    },
+    {
+     "rule": "A party without the Automaton",
+     "change": "the pack stays in the box",
+     "kind": "exception",
+     "state": "ours",
+     "test": "extras-test.js X6",
+     "source": "LIST",
+     "note": "follows from the deck it joins"
     }
    ]
   },
@@ -1372,47 +1418,69 @@
    "id": "x2",
    "name": "The bosses' climb",
    "year": 2027,
-   "switch": "off by default",
+   "switch": "on by default (4 more heroes); the Giver's climb is offered beside the other climbs, never forced",
    "items": [
     {
      "what": "New playable heroes (ooze king, clockwork sentinel, flame wraith, exiled gunner)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "ours",
      "source": "LIST",
-     "note": "press reports of the campaign"
+     "note": "all four can be played; HP, starting relics and rules are ours, not public; press reports of the campaign",
+     "test": "extras-test.js X10 to X19",
+     "pic": {
+      "kind": "portrait",
+      "count": 4
+     }
     },
     {
      "what": "New hero miniatures",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "ours",
      "source": "LIST",
-     "note": "press reports of the campaign"
+     "note": "until painted figures come, the figure of the matching boss in its own tint; press reports of the campaign",
+     "pic": {
+      "kind": "3d",
+      "count": 4
+     }
     },
     {
      "what": "New hero boards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "ours",
      "source": "LIST",
-     "note": "press reports of the campaign"
+     "note": "each hero has its place on the table and its tile in the set-up; the printed boards are not public; press reports of the campaign",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New hero cards (starter, common, uncommon, rare, upgrades)",
      "published": null,
-     "ours": 0,
-     "state": "not public",
+     "ours": 196,
+     "state": "ours",
      "source": "LIST",
-     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+     "note": "49 per hero: 10 starters, 10 commons twice, 12 uncommons, 7 rares (132 different), and 2 Gilded Tokens each; number and functions ours; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search",
+     "test": "extras-test.js X11; force-test.js",
+     "pic": {
+      "kind": "card",
+      "count": 132
+     }
     },
     {
      "what": "New bosses",
      "published": null,
-     "ours": 0,
-     "state": "not public",
+     "ours": 7,
+     "state": "ours",
      "source": "LIST",
-     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+     "note": "2 per act and the last one with two lives; number, HP and moves ours; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search",
+     "test": "extras-test.js X20 to X23; force-test.js",
+     "pic": {
+      "kind": "portrait",
+      "count": 7
+     }
     },
     {
      "what": "New relics, potions, events, blessings, encounters, elites, maps",
@@ -1425,26 +1493,39 @@
     {
      "what": "New token kind of the clockwork sentinel",
      "published": null,
-     "ours": 0,
-     "state": "not public",
+     "ours": 8,
+     "state": "ours",
      "source": "LIST",
-     "note": "number and use not public"
+     "note": "Gears, 8 at most, kept for the fight; number and use not public",
+     "test": "extras-test.js X14",
+     "pic": {
+      "kind": "token",
+      "count": 1
+     }
     },
     {
      "what": "New token kind of the flame wraith",
      "published": null,
-     "ours": 0,
-     "state": "not public",
+     "ours": 6,
+     "state": "ours",
      "source": "LIST",
-     "note": "number and use not public"
+     "note": "Flames, the sixth bursts for 4 on a row; number and use not public",
+     "test": "extras-test.js X15",
+     "pic": {
+      "kind": "token",
+      "count": 1
+     }
     },
     {
      "what": "Acrylic tokens (deluxe edition)",
      "published": 92,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
      "source": "LIST",
-     "note": "trade press report; look only"
+     "note": "not built: look only, and every token here is already a thing of the tavern; trade press report; look only",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1452,61 +1533,88 @@
      "rule": "The base box is played alone",
      "change": "needs the base game",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "extras-test.js X1, X10",
      "source": "LIST"
     },
     {
      "rule": "Players pick 1 of 4 heroes",
      "change": "4 boss heroes can be played",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "extras-test.js X10",
      "source": "LIST"
     },
     {
      "rule": "The climb is against the tower's foes and bosses",
      "change": "the party climbs to defeat the figure who gives the blessings; new bosses stand in the way",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "extras-test.js X20, X21, X22",
      "source": "LIST",
-     "note": "how the run ends and what happens to acts and the finale is not public"
+     "note": "the Giver's climb: goal as announced, its acts, end and bosses are ours; how the run ends and what happens to acts and the finale is not public"
     },
     {
      "rule": "1 to 4 players",
      "change": "1 to 4 players, unchanged",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "extras-test.js X24 and the games with 1 to 4 heroes",
      "source": "LIST"
     },
     {
      "rule": "Set-up and turn order",
      "change": "changes not public",
      "kind": "exception",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "extras-test.js X18, X20, X28",
      "source": "LIST",
-     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+     "note": "ours: set-up and turn order stay as in the base box, only the starting relics are new; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
     },
     {
      "rule": "Scoring, unlock sheet, ascension",
      "change": "changes not public",
      "kind": "exception",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "extras-test.js X23, X25",
      "source": "LIST",
-     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+     "note": "ours: nothing of the new heroes is locked; ascension 10, 11 and 13 work on the new bosses; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
     },
     {
      "rule": "Mixing old and new heroes in one party; use with the crowdfunding extras",
      "change": "not public",
      "kind": "combination",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "extras-test.js X10, X26, X27 and 20 mixes",
      "source": "LIST",
-     "note": "not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+     "note": "ours: every mix is allowed, tokens follow their own rule on any hero; events and Many Colours keep the four printed decks; not public: searched press articles, publisher news page, campaign pages (403), store pages, web search"
+    },
+    {
+     "rule": "Slimed costs 1 and does nothing",
+     "change": "for the Ooze King it is free and deals 1 damage; the 36 Status cards stay one supply",
+     "kind": "exception",
+     "state": "ours",
+     "test": "extras-test.js X12, X13",
+     "source": "LIST",
+     "note": "his printed rule is not public"
+    },
+    {
+     "rule": "A Burn in hand costs 1 HP",
+     "change": "in the Flame Wraith's hand it lights a Flame instead",
+     "kind": "exception",
+     "state": "ours",
+     "test": "extras-test.js X16",
+     "source": "LIST",
+     "note": "the printed rule is not public"
+    },
+    {
+     "rule": "The round die moves foes and relics",
+     "change": "the Exiled Gunner's cards read it too",
+     "kind": "adds",
+     "state": "ours",
+     "test": "extras-test.js X17",
+     "source": "LIST",
+     "note": "the printed rule is not public"
     }
    ]
   }

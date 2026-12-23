@@ -1,7 +1,7 @@
   // Part of engine.js (same closure, put in by build.py at /*PART:engine-play.js*/): playing a card, the die window, potions.
   // ---------- play
   function cost(h, c) {
-    var e = eff(c); if (e.cost === 'X') return h.tn.nc != null ? h.tn.nc : h.en; if (e.cost < 0) return e.cost; if (h.tn.nc != null) return h.tn.nc; if (c.free) return 0; if (h.pw.corrupt && e.type === 'S') return 0; if (h.tn.nf && e.type === 'A') return 0; var n = e.cost, m = e.cm;
+    var e = eff(c); if (e.cost === 'X') return h.tn.nc != null ? h.tn.nc : h.en; if (e.cost < 0) return e.cost; if (h.tn.nc != null) return h.tn.nc; if (c.free || ownSlime(h, c)) return 0; if (h.pw.corrupt && e.type === 'S') return 0; if (h.tn.nf && e.type === 'A') return 0; var n = e.cost, m = e.cm;
     if (m) { if (m[0] === 'powers') n -= Object.keys(h.pw).length; else if (h.fl.lost) n = m[1]; } if (h.pw.patient && c.kept) n -= h.pw.patient; return Math.max(0, n);
   }
   function req(h, c, e) { var o = h.hand.filter(function (x) { return x !== c; }); return !e.req || (e.req === 'allatk' ? o.every(function (x) { return D.CARDS[x.id].type === 'A'; }) : e.req === 'onlyatk' ? o.every(function (x) { return D.CARDS[x.id].type !== 'A'; }) : e.req === 'emptydraw' ? !h.draw.length : h.en > 0); }
@@ -18,7 +18,7 @@
    
     var T = h.tn, q = T['tw' + e.type], times = tw || 0, i, fr = function (o) { return Object.assign({ t: t, X: X, c: c, paid: paid, cd: 1, ty: e.type, tg: e.tgt }, o); }; if (e.type === 'A') { if (!/copyatk/.test(JSON.stringify(e.ops))) G.b.la = { c: { id: c.id, u: c.u }, X: X, h: G.hs.indexOf(h) }; } if (!times && q && q.length) times = q.shift(); if (!times && h.pw.echo && /A|S/.test(e.type) && !T.ec) { T.ec = 1; times = 1; }
     if (/A|S/.test(e.type) && !/copylast/.test(JSON.stringify(e.ops))) G.b.lc = { c: { id: c.id, u: c.u }, X: X, cost: Math.max(0, paid), t: t };
-    run(h, e.ops.length ? e.ops : [['nop']], fr({ fin: 1, exh: exh, n2: times || ain ? 1 : 0 })); for (i = 0; i < times; i++) run(h, e.ops, fr({ n2: i < times - 1 || ain ? 1 : 0 }));
+    run(h, ownSlime(h, c) ? [['foe', ['raw', 1 + (h.pw.acid || 0)]]] : e.ops.length ? e.ops : [['nop']], fr({ fin: 1, exh: exh, n2: times || ain ? 1 : 0 })); for (i = 0; i < times; i++) run(h, e.ops, fr({ n2: i < times - 1 || ain ? 1 : 0 }));
     if (e.type === 'P') { h.tn.pp = 1; if (own(h, 'feather-urn')) after(h, [['relfx', 'feather-urn'], ['blk', 1]]); if (h.pw.heat) after(h, [['draw', h.pw.heat]]); }
   }
   function finish(h, f) {

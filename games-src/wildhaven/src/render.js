@@ -65,7 +65,7 @@ var WHR = (function () {
     var r = (CARD[id] || {}).req || {}, p = G && G.pl[seat], c = p && WH.icons(G, seat);
     return Object.keys(r).map(function (k) {
       var have = !p ? null : k === 'a2' ? +!!p.up.animals : k === 's2' ? +!!p.up.sponsors : k === 'pz' ? WH.zoosFor(G, seat, id) : k === 'rep' ? p.rep : k === 'maxAppeal' ? p.appeal : c[k] || 0;
-      return { k: k, need: r[k], have: have, name: k === 'pz' && (CARD[id].cont || []).length ? 'Partner zoo ' + iconName(CARD[id].cont[0]) : REQN[k] || iconName(k), ic: function () { return REQI[k] ? ic(REQI[k]) : picIcon(k); }, flag: k === 'a2' || k === 's2', max: k === 'maxAppeal', bad: have != null && (k === 'maxAppeal' ? have > r[k] : have < r[k]) };
+      return { k: k, need: k === 'maxAppeal' && p ? WH.limit(G, r[k]) : r[k], have: have, name: k === 'pz' && (CARD[id].cont || []).length ? 'Partner zoo ' + iconName(CARD[id].cont[0]) : REQN[k] || iconName(k), ic: function () { return REQI[k] ? ic(REQI[k]) : picIcon(k); }, flag: k === 'a2' || k === 's2', max: k === 'maxAppeal', bad: have != null && (k === 'maxAppeal' ? have > WH.limit(G, r[k]) : have < r[k]) };
     });
   }
   function reqChips(id, G, seat) {   // small card: picture and number, red until I have it
@@ -206,10 +206,9 @@ var WHR = (function () {
     E: 'The spaces around the lake pay back 2 money each.', F: 'Trade dock: build beside it, then sell 1 hand card a turn for 3 money.',
     G: 'Garden kitchen: every built space around it pays 1 money at each break.', H: 'Study house: build beside it, then every animal may miss 1 condition.',
     I: 'Three spaces give a free kiosk. Cover all three: every kiosk pays 1 more.', J: 'Three patron spaces each find you a sponsor. Cover all three: sponsors count 1 level lower.' };
-  MAPTX.K = 'Ferry steps: a building beside water brings 1 money.'; MAPTX.L = 'Old quarry: a building beside 2 or more rock spaces brings 1 appeal.';
-  function mapInfo(id) { var m = D.maps.concat(D.newMaps).filter(function (x) { return x.id === id; })[0]; return m ? { id: id, name: m.name, text: MAPTX[id], tag: m.tag } : null; }
+  function mapInfo(id) { var m = D.everyMap.filter(function (x) { return x.id === id; })[0]; return m ? { id: id, name: m.name, text: MAPTX[id], tag: m.tag } : null; }
   function mapPreview(id) {   // the bare map, for choosing one
-    var m = D.maps.concat(D.newMaps).filter(function (x) { return x.id === id; })[0], b = m.kiosk ? [{ type: 'kiosk', cells: [m.kiosk], an: [], printed: true }, { type: 'enc3', cells: m.enc3.slice(), an: [] }] : [];
+    var m = D.everyMap.filter(function (x) { return x.id === id; })[0], b = m.kiosk ? [{ type: 'kiosk', cells: [m.kiosk], an: [], printed: true }, { type: 'enc3', cells: m.enc3.slice(), an: [] }] : [];
     var s = map({ pl: [{ map: id, bld: b, got: {} }] }, 0, {}); s.setAttribute('aria-label', m.name); return s;
   }
   /* ground: a tile picture (tile-grass / tile-water / tile-rock / tile-path) when present, else a drawn texture; any image size fits
@@ -314,6 +313,7 @@ var WHR = (function () {
       g.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 0.98), fill: 'transparent', class: 'wh-hit' }));
       s.appendChild(g);
     });
+    if (window.WH_PUI) WH_PUI.ground(s, I, p, { sv: sv, center: center, hexK: hexK, fenceD: fenceD, upright: upright, name: iconName });
     // buildings: ONE fenced outline per pen, pictures and animals each centred in their own cell
     p.bld.forEach(function (b, bi) {
       var cx = 0, cy = 0, cc = b.cells.map(function (k) { var c = I.cells[k], xy = center(c.r, c.c); cx += xy[0]; cy += xy[1]; return { k: k, x: xy[0], y: xy[1] }; });
@@ -525,13 +525,14 @@ var WHR = (function () {
       case 'drive': return 'Push ' + actName(mv.a) + plusX(mv);
       case 'driveX': return 'Push ' + actName(mv.a) + ' (X-token)';
       case 'waza': return mv.o === 'small' ? 'Small animals' : 'Large animals';
-      default: return t;
+      default: return WH_PUI.describe(G, mv);
     }
   }
   function plusX(mv) { return mv.x ? ' with ' + mv.x + ' X-token' + (mv.x > 1 ? 's' : '') : ''; }
   function unis(u) { var x = (D.unis || []).concat(D.sea.schools).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
   function chooseName(o) {
     var M = { m5: '+5 money', m10: '+10 money', enc3: 'Free size 3 enclosure', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', rep2: '+2 reputation', x3: '+3 X-tokens', card: 'Draw a card', worker: 'Wake a helper', tileOrMoney: 'Bonus tile or money', upgrade: 'Upgrade an action card', cp1: '+1 conservation', cp2: '+2 conservation', kiosk: 'Free kiosk', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', house: 'Free reptile house or aviary' };
+    if (/^(k(work|cond|icon|slot|spon)|gear|pocket|goal|a1)$/.test(o)) return BONUS[o][1] + ': ' + BONUS[o][2];
     if (BONUS[o] && INCOME.test(o)) return BONUS[o][1] + ', now and at every break';
     if (!M[o] && BONUS[o]) return BONUS[o][1];
     return M[o] || String(o);
@@ -544,6 +545,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, iconName: iconName, BONUS: BONUS, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, iconName: iconName, BONUS: BONUS, MAPTX: MAPTX, bonusG: bonusG, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

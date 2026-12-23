@@ -71,10 +71,10 @@ var WH_SEA = (function () {
       { id: 's652', n: 652, name: 'Merry-Go-Round', lvl: 5, req: {}, rock: 0, water: 0, icons: [], ap: 3, cp: 0, rp: 0, text: 'Build it in your zoo. End: 1 conservation if 4 of your other buildings touch it.', kinds: ['ENDGAME'], bld: true, house: [] }]
   };
   D.newMaps = [
-    { id: 'K', name: 'Ferry Steps', tag: 'advanced', ability: 'ferry', rows: ['..R...WW.', '.....WW..', '..2.WW...', '.......R.', '.2WW..R..', '..W....2.', '-.-.-R-.-'], bonus: { '0,4': 'card', '1,8': 'x', '3,0': 'm5', '2,7': 'rep', '5,4': 'clever', '4,8': 'x', '5,0': 'card', '1,1': 'm5', '6,7': 'kiosk' },
-      left: ['isnap', 'ienc2', 'im5', 'rep2', 'worker', 'm12', 'x3'], zooBonus: ['upgrade', 'worker', 'cp1'], uniBonus: ['upgrade', 'cp1'], helperBonus: 'cp1' },
-    { id: 'L', name: 'Old Quarry', tag: 'advanced', ability: 'quarry', rows: ['W........', '.W..RR...', '....R.R..', '..2.RR...', '.....2..W', '.R.....WW', '-R-.-.-.-'], bonus: { '0,3': 'x', '2,1': 'm5', '2,5': 'cp1', '1,7': 'card', '4,3': 'rep', '3,8': 'm5', '5,5': 'clever', '4,0': 'card', '6,5': 'x' },
-      left: ['isnap', 'ienc2', 'im5', 'card3', 'worker', 'm12', 'x3'], zooBonus: ['upgrade', 'worker', 'cp1'], uniBonus: ['upgrade', 'cp1'], helperBonus: 'cp1' }];
+    { id: 'K', name: 'Ferry Steps', tag: 'advanced', ability: 'ferry', rows: ['..R...WW.', '.....WW..', '..2.WW...', '.......R.', '.2WW..R..', '..W....2.', '-.-.-R-.-'], zones: ['aaammmsss', 'aaammmsss', 'aaammmsss', 'uuummmsss', 'uuuueeess', 'uuuueeeee', '-u-u-e-e-'], bonus: { '0,4': 'card', '1,8': 'x', '3,0': 'm5', '2,7': 'rep', '5,4': 'clever', '4,8': 'x', '5,0': 'card', '1,1': 'm5', '6,7': 'kiosk' },
+      left: ['isnap', 'ienc2', 'im5', 'zone', 'worker', 'm12', 'x3'], zooBonus: ['upgrade', 'worker', 'cp1'], uniBonus: ['upgrade', 'cp1'], helperBonus: 'cp1' },
+    { id: 'L', name: 'Old Quarry', tag: 'advanced', ability: 'quarry', rows: ['W........', '.W..RR...', '....R.R..', '..2.RR...', '.....2..W', '.R.....WW', '-R-.-.-.-'], bonus: { '0,3': 'x', '2,1': 'm5', '2,5': 'card', '1,7': 'rescue', '4,3': 'rep', '3,8': 'm5', '5,5': 'clever', '4,0': 'm5', '6,5': 'x' },
+      left: ['isnap', 'ienc2', 'im5', 'rep2', 'worker', 'm12', 'x3'], zooBonus: ['upgrade', 'worker', 'cp1'], uniBonus: ['upgrade', 'cp1'], helperBonus: null }];
   D.buildings.tank2 = { size: 2, cost: 4, side: 1, cap: 2, once: true, set: 'sea' };
   D.buildings.tank5 = { size: 5, cost: 10, side: 1, cap: 6, once: true, set: 'sea' };
   D.shapes.tank2 = [[0, 0], [1, 0]]; D.shapes.tank5 = [[0, 0], [1, 0], [-1, 0], [0, 1], [-1, 1]]; D.shapes.s603 = [[0, 0], [1, 0], [2, -1]]; D.shapes.s652 = [[0, 0], [1, 0], [0, 1]];
