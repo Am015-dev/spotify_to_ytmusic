@@ -67,6 +67,7 @@ function eff(id){const sd=own(id),m=G.cmod[id]||NOMOD,d=cdef(id),src=m.copy!=nul
   if(a==='follower'&&holds(sd,3))v+=(G.order[0]===sd?1:2);
   if(holds(sd,8)&&d.l===1&&!bl)l+=1;
   if(G.sim&&a==='heir'&&!isSim(sd)){if(TB.solo.has(18,'a'))tr.add('inv');if(TB.solo.has(19,'a'))addCm({n:'deadly'})}
+  if(G.x&&G.x.on&&G.x.on[id]&&!isSim(sd)){const h=TB.x.charmEff(id);if(h){s+=h.s;for(const q of h.cm)addCm(q);if(h.inv)tr.add('inv')}}
   if(r>=0&&isSim(sd))TB.solo.mods(id,r,tr,addCm,cmd);
   return {s,ar:a,tr,cm:cmd,fx,v,l,fol:a==='follower'||(isSim(sd)&&r>=0&&TB.solo.on(24,r))}}
 const strOf=id=>eff(id).s;
@@ -133,7 +134,7 @@ function buildSel(q,seat){const o=[];const spent=q.budget?q.chosen.reduce((t,c)=
 // a yes/no style helper
 function askYN(seat,kind,title,yes,no,h,ctx){return askPick(seat,kind,title,[{k:'yes',label:yes,yes:1},{k:'no',label:no,yes:0}],h,ctx)}
 AG.solPick=d=>PICKH[d.h](d.seat,TB.solo.pick(d,G)||d.opts[0],d.ctx);AG.solSel=d=>SELH[d.h](d.seat,TB.solo.sel(d,G)||d.items.slice(0,d.min).map(x=>x.v),d.ctx);
-function flow(){let n=0;while(G&&G.phase!=='over'&&!G.q&&G.ag.length){if(n++>6000)throw new Error('agenda runaway');const x=G.ag.shift();G.agI=0;if(!AG[x.h])throw new Error('no agenda handler '+x.h);AG[x.h](x.d)}G.agI=0}
+function flow(){let n=0;if(G&&G.x&&G.x.ch)TB.x.charmTidy();while(G&&G.phase!=='over'&&!G.q&&G.ag.length){if(n++>6000)throw new Error('agenda runaway');const x=G.ag.shift();G.agI=0;if(!AG[x.h])throw new Error('no agenda handler '+x.h);AG[x.h](x.d);if(G.x&&G.x.ch)TB.x.charmTidy()}G.agI=0}
 // ---------------------------------------------------------------- order helpers
 const pos=s=>G.order.indexOf(s);
 function seatsFrom(list){return list.slice().sort((a,b)=>pos(a)-pos(b))}
@@ -360,7 +361,7 @@ function act(name,step,gen,run,card){ACT[name]={name,step,gen,run,card:!!card}}
 const usedK=(seat,k)=>!!G.used[seat+':'+k];
 const useK=(seat,k)=>{G.used[seat+':'+k]=1};
 function menuOpts(seat,d){const o=[];const ctx={step:d.step,seat};
-  for(const name in ACT){const A=ACT[name];if(A.step!==d.step)continue;if(d.restrict&&!A.card)continue;
+  for(const name in ACT){const A=ACT[name];if(A.step!==d.step)continue;if(d.restrict&&!A.card)continue;if(d.step==='day'&&name.slice(0,4)==='cmd:'&&G.x&&G.x.ch&&TB.x.charmBlocks(seat))continue;
     let rs=A.gen(seat,ctx)||[];if(d.restrict)rs=rs.filter(r=>r.p&&d.restrict.includes(r.p.card));if(G.sim)rs=rs.filter(r=>TB.solo.allows(seat,name,r.p||{}));
     rs.forEach((r,i)=>o.push({t:'act',k:name+'|'+(r.id!=null?r.id:i),a:name,p:r.p||{},label:r.label}))}
   o.push({t:'done',k:'done',label:'End my '+({spring:'Spring',day:'Day',autumn:'Autumn'}[d.step])+' actions'});return o}
@@ -383,12 +384,13 @@ AG.clashReveal=()=>{const c=G.clash,R=G.reg[c.r];G.phase='summer';G.step='reveal
   for(const id of R.down.splice(0)){R.up.push(id);stat('reveal:'+G.pl[own(id)].fac+':'+cdef(id).id);for(const s in G.peek)removeFrom(G.peek[s],id)}
   for(const s of c.parts)c.cards[s]=R.up.filter(id=>own(id)===s&&!R.took.includes(id));
   for(const s of c.parts)lg(nm(s)+' reveals '+(c.cards[s].length?c.cards[s].map(cardLbl).join(', '):'no cards')+(G.pl[s].supp.r[c.r]?' and has '+G.pl[s].supp.r[c.r]+' Supporter'+(G.pl[s].supp.r[c.r]>1?'s':''):'')+'.',s);
+  if(G.x&&G.x.ch)TB.x.charmReveal(R.up.filter(id=>!R.took.includes(id)));
   now('clashDay')};
 AG.clashDay=()=>{const c=G.clash;G.step='day';if(c.skip){lg('The Day and Night steps are skipped in '+regionName(c.r)+'.');now('clashTally');return}now('dayRound',{restrict:null})};
 AG.dayRound=d=>{const c=G.clash;now('menus',{step:'day',i:0,list:seatsFrom(c.parts),restrict:d.restrict});now('afterDay')};
 AG.afterDay=()=>{const c=G.clash,R=G.reg[c.r];
   if(c.added.length){const nw=c.added.slice();c.added=[];for(const id of nw){if(removeFrom(R.down,id)){R.up.push(id);const s=own(id);(c.cards[s]=c.cards[s]||[]).push(id);for(const x in G.peek)removeFrom(G.peek[x],id)}}
-    lg('Added cards are revealed: '+nw.map(id=>nm(own(id))+' - '+cardLbl(id)).join('; ')+'.');now('dayRound',{restrict:nw})}
+    lg('Added cards are revealed: '+nw.map(id=>nm(own(id))+' - '+cardLbl(id)).join('; ')+'.');if(G.x&&G.x.ch)TB.x.charmReveal(nw);now('dayRound',{restrict:nw})}
   else now('clashNight')};
 // Night: who eliminates whom, and why (pure; used by the Night step and by TB.clashPreview)
 function nightMarks(all){const E={};const mark=(t,src,why,with_)=>{(E[t]=E[t]||[]).push({src,why,w:with_})};const opp=(a,b)=>own(a)!==own(b);
@@ -412,6 +414,7 @@ function elimWhy(id,marks){const sd=own(id),who=nm(sd)+'\'s '+cname(id)+' ('+str
   return {t:who+' is eliminated',why:'eliminated',by:[]}}
 AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(const s of c.parts)for(const id of (c.cards[s]||[]))all.push(id);
   const E=nightMarks(all);
+  if(G.x&&G.x.ch)for(const id in E){E[id]=E[id].filter(x=>x.why!=='deadly'||!TB.x.charmBlocks(own(x.src)));if(!E[id].length)delete E[id]}   // Wax Seal: no rival Command, Deadly included
   const dead=[],kills={};
   for(const id of all){if(!E[id])continue;if(eff(id).tr.has('inv')){stat('invulnerable');const W=elimWhy(id,E[id]);lg(nm(own(id))+'\'s '+cname(id)+' is Invulnerable: '+W.t.replace(/ eliminates .*$/,'').replace(/ (eliminates itself|is eliminated).*$/,'')+' cannot remove it.',own(id),'',{k:'inv',ids:[id],by:W.by,why:W.why,r:c.r});continue}
     dead.push(id);for(const x of E[id])if(x.src!==id)kills[x.src]=(kills[x.src]||0)+1}
@@ -461,6 +464,7 @@ PICKH.tie=(seat,opt)=>{const c=G.clash;if(opt.pass){lg(nm(seat)+' passes.',seat)
 AG.tieEnd=()=>{const c=G.clash;if(c.tp>0){stat('reclash');const parts=c.tied.slice();endClashMods();beginClash(c.r,parts,false)}else{lg('Nobody breaks the tie: '+regionName(c.r)+' is resolved with no rewards.');now('preRewards',{tie:true})}};
 function endClashMods(){for(const id in G.cmod){const m=G.cmod[id];if(m.gc)m.gc=m.gc.filter(x=>x.u!=='clash');if(m.gt)m.gt=m.gt.filter(x=>x.u!=='clash');if(m.ret){delete m.ret}if(m.cg){delete m.cg}}}
 AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
+  if(G.x&&G.x.ch&&!d.cd){TB.x.charmDone(r,d.tie?-1:c.winner);now('preRewards',Object.assign({},d,{cd:1}));return}   // charms: after the Region is decided, before the rewards
   if(G.rm.tempests>=0){const s=G.rm.tempests;const sup=G.pl.map(p=>p.supp.r[r]+p.supp.x[r]+(G.x&&G.x.ship===p.seat&&G.x.shipR===r?1:0));const mx=Math.max(...sup);
     if(sup[s]>0&&sup[s]===mx&&sup.filter(x=>x===mx).length===1){gainInf(s,1,'Big Crowd','most Supporters in '+regionName(r));}
     const act=G.pl.map((p,i)=>R.up.filter(id=>own(id)===i).length);const ma=Math.max(...act);
@@ -834,6 +838,7 @@ TB.stripView=function(Gx,seat){const V=clone(Gx);V.me=seat;delete V.rng;V.seed=0
   if(V.clash)V.clash.added=V.clash.added.map(id=>own(id)===seat?id:hide(id));
   for(const id in V.cmod){const k=+id;const hiddenCard=V.pl[own(k)].hand.includes(k)&&own(k)!==seat||V.pl[own(k)].deck.includes(k)&&own(k)!==seat;if(hiddenCard)delete V.cmod[id]}
   if(Gx.sim){const S=Gx.sim;V.pl[S.s].site=V.pl[S.s].site.map(hide);V.burned=V.burned.map(x=>own(x)===S.s&&x%100>=12?hide(x):x);V.sim=TB.solo.view(S,Gx.pl[S.s].deck,Gx.reg.map(R=>R.down.filter(id=>own(id)===S.s)))}
+  if(V.x&&V.x.ch)TB.x.charmHide(V,Gx,seat);
   if(V.x&&V.x.crew&&!(V.q&&V.q.kind==='crew'&&V.q.seats.includes(seat)))V.x.crew=V.x.crew.map(()=>-1);
   if(V.q){const q=V.q;if(!q.seats.includes(seat)){q.o={};q.ctx={};q.items=q.items?[]:undefined;q.chosen=q.chosen?[]:undefined;q.budget=undefined}else{for(const s in q.o)if(+s!==seat)delete q.o[s]}
     if(q.pl){const np={};for(const s in q.pl)np[s]=+s===seat?q.pl[s]:hide(q.pl[s]);q.pl=np}q.got={};if(q.st){const st={};if(q.st[seat])st[seat]=q.st[seat];q.st=st}
@@ -852,6 +857,7 @@ TB.poison=function(Gx,seat,rngf){const P=clone(Gx);const sh=a=>{for(let i=a.leng
     for(let i=0;i<P.limbo.length;i++){const id=P.limbo[i];if(own(id)===o){pool.push(id);slots.push(['limbo',i])}}
     const olds=pool.slice();pool.sort((a,b)=>a-b);sh(pool);let k=0;
     for(const sl of slots){const id=pool[k];map[olds[k]]=id;k++;if(sl[0]==='hand')pl.hand[sl[1]]=id;else if(sl[0]==='deck')pl.deck[sl[1]]=id;else if(sl[0]==='bid')pl.bid=id;else if(sl[0]==='limbo')P.limbo[sl[1]]=id;else P.reg[sl[1]].down[sl[2]]=id}}
+  if(P.x&&P.x.ch)TB.x.charmMix(P,seat,map,sh);
   if(P.clash)P.clash.added=P.clash.added.map(id=>map[id]!=null?map[id]:id);
   if(P.q&&P.q.pl)for(const s in P.q.pl)if(map[P.q.pl[s]]!=null)P.q.pl[s]=map[P.q.pl[s]];
   // own deck order is not known either
@@ -874,7 +880,7 @@ TB.invariants=function(Gx){const E=[];G=Gx;const np=Gx.np;
   const kseen={};const kput=(n,w)=>{if(kseen[n])E.push('KC '+n+' twice: '+kseen[n]+' and '+w);else kseen[n]=w};
   for(const n of Gx.kdeck)kput(n,'deck');for(const n of Gx.klimbo)kput(n,'limbo');for(const n of Gx.road)if(n)kput(n,'road');for(const n of Gx.kdisc)kput(n,'disc');for(const n of Gx.kburn)kput(n,'burn');
   for(const P of Gx.pl){P.ks.forEach((T,j)=>{if(T)kput(T.kc,P.seat+'slot'+j)});for(const n of P.sup)kput(n,P.seat+'sup');for(const n of P.gd||[])kput(n,P.seat+'garden')}
-  if(Gx.x){(Gx.x.mk||[]).forEach((m,i)=>{if(m)kput(m.kc,'market'+i)});if((Gx.x.li||[]).some(n=>n<0)||Gx.x.mkInf<0)E.push('market Influence below 0')}
+  if(Gx.x){(Gx.x.mk||[]).forEach((m,i)=>{if(m)kput(m.kc,'market'+i)});if(Gx.x.ch)E.push(...TB.x.charmCheck(Gx));if((Gx.x.li||[]).some(n=>n<0)||Gx.x.mkInf<0)E.push('market Influence below 0')}
   for(const R of Gx.reg)for(const k of R.kc)kput(k.n,'region');for(const L of Gx.loc)for(const k of L.kc)kput(k.n,'loc');
   for(let n=1;n<=51;n++)if(!kseen[n])E.push('KC '+n+' is nowhere');
   const q=Gx.q;const pendingDiscard=(Gx.ag.some(x=>x.h==='enforceHand'))||(q&&q.kind==='discardDown');
