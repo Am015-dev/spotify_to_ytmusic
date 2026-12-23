@@ -75,19 +75,19 @@ const PAGES=[
   ['row',gaps,'Keep edges tidy','Gaps of 1 or 2 squares are hard to fill later.'],
   ['row',clock,'Watch the time','It is your real money.'],
   ['row',money,'Short of buttons?','Advance to earn some.']]},
- {id:'ribbon',title:'Extra: small ribbon',blocks:[
+ {id:'ribbon',title:'Extra: small ribbon',on:()=>XT.shown('five'),blocks:[
   ['row',()=>XT.ribbon(),'A full 5×5 square','The first player who fills one takes the small ribbon. More filled squares around it are fine.'],
   ['line','From then on its holder chooses from the next <b>four</b> patches, not three, until the end.'],
   ['line','It gives no points. The 7×7 bonus stays as it is: one player can hold both.'],
-  ['note','Switch it on under Play.']]},
- {id:'paper',title:'Extra: paper rival',blocks:[
+  ['note','The switch is under Play.']]},
+ {id:'paper',title:'Extra: paper rival',on:()=>XT.shown('solo'),blocks:[
   ['row',()=>XT.back(),'A deck of 12 cards','You start. On its turn the rival shows a card. It says what it can pay.'],
   ['step','It can pay for no patch: it advances, without buttons for the way.'],
   ['step','For one: it takes it.'],
   ['step','For more: the three rules of the card, from the top, leave one. A rule that leaves none is skipped.'],
   ['line','It never spends buttons and has no quilt. A gold spot pays it the income on the card.'],
   ['line','Leather it passes is gone.']]},
- {id:'paper2',title:'Paper rival: points',blocks:[
+ {id:'paper2',title:'Paper rival: points',on:()=>XT.shown('solo'),blocks:[
   ['row',prize,'The 7×7 bonus','It takes it when its token reaches the 7 on the track, unless you filled 7×7 first.'],
   ['table',[['Level','7 on space, and it scores'],['1','52: the bonus only'],['2','44: also its buttons'],['3','41: also 1 for each patch with buttons'],['4','38: buttons, 1 for each button on patches'],['5','35: all of these']]],
   ['line','Hidden cards surprise you. Open cards show what it can pay next.'],

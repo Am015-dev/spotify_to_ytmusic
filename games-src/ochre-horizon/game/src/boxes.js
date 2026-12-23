@@ -1,5 +1,6 @@
 // The extra boxes as the player meets them: the switches of a new game, their page in the rules, their first word at the table. Rules live in engine.js.
-// Every box is off until the player turns it on; the choice is remembered (oh3_ng) and the title says what is on.
+// Every box is on until the player turns it off; the choice is remembered (oh3_ng2; the old oh3_ng meant "off by default": of it only players, level and draft are read) and the title says what is on.
+// New maps are then in the choice of the map (NG.map), and part of Surprise me; the first map stays first. The lone rival is a way to play alone.
 var BOX = [
   { k: 'x1', name: 'Extra cards', line: '73 projects from ten years.', opts: [[false, 'Off'], [true, 'On']],
     rules: ['73 more projects and 10 companies are shuffled in. With the box Head start there are 11 more head starts too.',
@@ -9,7 +10,7 @@ var BOX = [
       '<b>Asteroids, cubes and diseases</b> lie on cards like microbes. Only cards that name them can take or use them.',
       'Two companies on one door: a head start brings a second company. Both work, and their tags count.',
       'A court case goes only against somebody who took something from you in the same generation.'] },
-  { k: 'x2', name: 'Two more maps', line: 'Another side of the planet.', opts: [[false, 'Off'], ['a', 'Deep Basin'], ['b', 'High Peaks']],
+  { k: 'x2', name: 'Two more maps', line: 'In the choice of the map.', maps: [['a', 'Deep Basin'], ['b', 'High Peaks']], opts: [[false, 'Off'], [true, 'On']],
     rules: ['Another map lies on the table, with its own spaces, five goals and five prizes. Everything else stays as you know it.',
       '<b>Deep Basin.</b> Some spaces give heat. A tile on the pole costs 6 credits and brings an ocean with its rating; without 6 credits you cannot build there. There are no volcanoes and no kept city site, so cards that need them may build on any land.',
       '<b>Deep Basin goals:</b> 8 different tags; 5 cards that needed something; 3 tiles on the two bottom rows; 6 energy production; 3 jovian tags. <b>Prizes:</b> greeneries, one-time projects, space tags, things on cards, building tags.',
@@ -47,7 +48,7 @@ var BOX = [
       'These head starts can have actions and effects that last. They work like blue cards but never count as blue cards.',
       'Many cards belong to the sister planet, the outposts or the council. A card whose box is not in play stays out.',
       'A head start you cannot carry out is dropped for 15 credits.', '<b>Wide choice:</b> you choose from three companies and six head starts instead of two and four, and keep one and two as always.'] },
-  { k: 'x8', name: 'The wide plain and the north sea', line: 'Two more maps, one of them big.', opts: [[false, 'Off'], ['c', 'Wide Plain'], ['d', 'North Sea']],
+  { k: 'x8', name: 'The wide plain and the north sea', line: 'In the choice of the map. One is big.', maps: [['c', 'Wide Plain'], ['d', 'North Sea']], opts: [[false, 'Off'], [true, 'On']],
     rules: ['Another map with its own spaces, five goals and five prizes.',
       '<b>Wide Plain.</b> 91 spaces, best with four or five players. The planet needs more: 14 degrees, 18 % oxygen, 11 oceans, and Zohra goes to 33 %, in steps of 1 above 30.',
       '<b>Gifts on its tracks:</b> heat production at -24 and -20 degrees, a plant at -12, an ocean at 0; a card at 7 % oxygen, a temperature step at 11 %; on Zohra a card at 8 %, an outpost at 16 %, 1 more rating at 22 %.',
@@ -55,7 +56,7 @@ var BOX = [
       '<b>Wide Plain goals:</b> 5 earth tags; a city, a greenery and a special tile; 3 of each resource after paying; 3 cards priced 20 or more; with the council, all 7 delegates out. <b>Prizes:</b> kinds of resources, cards played, outposts and cities, steel and heat production, science and space tags.',
       '<b>North Sea.</b> A tile on the thin ice in the middle costs 4 credits and warms the planet a step. Two spaces give a delegate.',
       '<b>North Sea goals:</b> 4 plant tags; 10 energy and heat production; 4 space tags; 3 tiles on or beside volcanoes; 5 animals and microbes. <b>Prizes:</b> jovian and earth tags, biggest connected group, tiles away from oceans, events, steel and titanium production.'] },
-  { k: 'x9', name: 'The north flats and the southern heights', line: 'Two more maps.', opts: [[false, 'Off'], ['e', 'North Flats'], ['f', 'Southern Heights']],
+  { k: 'x9', name: 'The north flats and the southern heights', line: 'In the choice of the map.', maps: [['e', 'North Flats'], ['f', 'Southern Heights']], opts: [[false, 'Off'], [true, 'On']],
     rules: ['Another map with its own spaces, five goals and five prizes.',
       '<b>North Flats.</b> No volcanoes: cards that need one may build on any land. Two spaces give 2 cards.',
       '<b>North Flats goals:</b> 3 special tiles; 3 kinds of things on cards; 6 steel and titanium production; 4 science tags; with the outposts, 3 outposts. <b>Prizes:</b> tiles at the edge, earth tags, plant production, cards priced 10 or less, cities.',
@@ -145,13 +146,35 @@ function outTap(d) {   // true when the touch was for the outposts
 }
 function sisterWin() { var G = OH.G, Z = OH.MAP.LIM.z, gift = { card: 'a card', tr: '1 more rating', outpost: G.out ? 'an outpost' : 'an outpost, if that box is in play' }; openWin('Zohra, the sister planet', '<div class="hc" style="align-items:center"><svg viewBox="-48 -48 96 96" style="width:min(230px,60vw);flex:none">' + sisterNow(true) + '</svg><div class="tx"><p style="font-size:1.12em"><b>' + G.sister + ' of ' + OH.SIS_MAX + ' %.</b> Each step is +1 rating.</p><p>' + Object.keys(Z).map(function (v) { return 'At ' + v + ' %: ' + gift[Z[v]] + '.'; }).join(' ') + '</p>' + ['v1', 'v2', 'v3', 'v4'].filter(function (k) { return G.tiles[k]; }).map(function (k) { return '<p>' + chip(G.tiles[k].o, who(G.tiles[k].o)) + ' ' + OH.MAP.OFFMAP[k].name + '</p>'; }).join('') + '</div></div>', '', { w: 640 }); }
 function ngVal(v) { return v === 'true' ? true : v === 'false' ? false : v; }
-function boxesOn(o) { return BOX.filter(function (b) { return o && o[b.k] && (!b.alone || o.players === 1); }); }
-function boxNames(o) { return boxesOn(o).map(function (b) { return b.name; }).join(', '); }
-function boxPick(o) { return BOX.reduce(function (r, b) { if (o[b.k] && !b.alone) r[b.k] = o[b.k] === 'pick' ? o.tiles || true : o[b.k]; return r; }, o.fresh ? { fresh: true } : {}); }
-function boxRows() { return '<h3 style="margin-top:16px">Extra boxes</h3><p>Each adds new cards and rules. Best one at a time.</p>' + BOX.filter(function (b) { return !b.alone; }).map(function (b) { return '<div class="bx"><span><b>' + b.name + '</b><br>' + b.line + '</span><span class="seg" role="group" aria-label="' + b.name + '">' + b.opts.map(function (x) { return '<button class="btn' + ((NG[b.k] || false) === x[0] ? ' on' : '') + '" data-ng="' + b.k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>'; }).join('') + (NG.players && ['x1', 'x3', 'x4', 'x5', 'x6', 'x7'].some(function (k) { return NG[k]; }) ? '<div class="bx"><span><b>New companies</b><br>Choose from the piles, or one new one for sure.</span><span class="seg" role="group" aria-label="New companies">' + [[false, 'Mixed in'], [true, 'One each']].map(function (x) { return '<button class="btn' + ((NG.fresh || false) === x[0] ? ' on' : '') + '" data-ng="fresh,' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>' : ''); }
+function boxesOn(o) { return BOX.filter(function (b) { return !b.alone && o[b.k]; }); }
+function boxLine(o) { var n = boxesOn(o).length, all = BOX.length - 1; return n ? 'With ' + (n === all ? 'all ' : '') + n + ' extra box' + (n > 1 ? 'es' : '') : 'Base box only'; }
+function boxAll(o, on) { BOX.forEach(function (b) { if (!b.alone) o[b.k] = on; }); if (!on) o.map = ''; return o; }
+// the maps one can choose now; what the letter of a map means for the engine: {x2: 'a'}
+function maps(o) { return BOX.reduce(function (l, b) { return b.maps && o[b.k] ? l.concat(b.maps) : l; }, []); }
+function mapPick(o) { var r = {}; BOX.forEach(function (b) { if (b.maps && o[b.k]) b.maps.forEach(function (m) { if (m[0] === o.map) r[b.k] = m[0]; }); }); return r; }
+function mapAny(o) { var l = [''].concat(maps(o).map(function (m) { return m[0]; })); return l[Math.floor(Math.random() * l.length)]; }
+function mapRow() { var l = maps(NG); return l.length ? '<h3 style="margin-top:16px">Map</h3><p>' + (NG.map === 'any' ? 'One of ' + (l.length + 1) + ', drawn when you start.' : NG.map === 'c' ? 'The big one: best with four or five players.' : NG.map ? 'Its own spaces, goals and prizes.' : 'The first map. Start here.') + '</p><div class="seg" role="group" aria-label="Map">' + [['', 'First map'], ['any', 'Surprise me']].concat(l).map(function (x) { return '<button class="btn' + ((NG.map || '') === x[0] ? ' on' : '') + '" data-ng="map,' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' : ''; }
+// what the rules book speaks of: the boxes of the game on the table, or on the title what is switched on
+function boxMix() {
+  if (UI.on && OH.G) { var x = Object.assign({}, OH.G.x); if (OH.G.lone) x.x11 = true; return x; } var o = {}; boxesOn(NG).forEach(function (b) { o[b.k] = true; }); o.x11 = true; return o;
+}
+function boxPick(o) { return BOX.reduce(function (r, b) { if (o[b.k] && !b.alone && !b.maps) r[b.k] = o[b.k] === 'pick' ? o.tiles || true : o[b.k]; return r; }, Object.assign(o.fresh ? { fresh: true } : {}, mapPick(o))); }
+function boxRows() { var on = boxesOn(NG), all = BOX.length - 1; return '<h3 style="margin-top:16px">Extra boxes</h3><p id="bxline">' + (on.length ? 'With ' + on.length + ': ' + on.map(function (b) { return b.name; }).join(', ') + '.' : 'Base box only.') + '</p><div class="seg" role="group" style="margin-bottom:10px"><button class="btn' + (on.length ? '' : ' on') + '" data-ng="boxes,false">Base box only</button><button class="btn' + (on.length === all ? ' on' : '') + '" data-ng="boxes,true">All extra boxes</button></div>' + BOX.filter(function (b) { return !b.alone; }).map(function (b) { return '<div class="bx"><span><b>' + b.name + '</b><br>' + b.line + '</span><span class="seg" role="group" aria-label="' + b.name + '">' + b.opts.map(function (x) { return '<button class="btn' + ((NG[b.k] || false) === x[0] ? ' on' : '') + '" data-ng="' + b.k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>'; }).join('') + (NG.players && ['x1', 'x3', 'x4', 'x5', 'x6', 'x7'].some(function (k) { return NG[k]; }) ? '<div class="bx"><span><b>New companies</b><br>Choose from the piles, or one new one for sure.</span><span class="seg" role="group" aria-label="New companies">' + [[false, 'Mixed in'], [true, 'One each']].map(function (x) { return '<button class="btn' + ((NG.fresh || false) === x[0] ? ' on' : '') + '" data-ng="fresh,' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</span></div>' : ''); }
+// a new thing is told once on this device, on the line, in the turn in which it first matters; a tap on it opens its page
+var FRESH = [
+  ['x5', function () { return OH.G.out; }, 'Moon outposts: your ship can trade with one each generation.'],
+  ['x6', function () { return OH.G.co && P0().lobby; }, 'The council: send one delegate to a party, free.'],
+  ['x3', function () { return OH.G.x.x3 && OH.cash(0) >= 15; }, 'Zohra wants air too: raise it a step for 15 credits.'],
+  ['x11', function () { return OH.G.lone; }, 'The lone rival turns over one card a turn. Touch it.'],
+  ['x10', function () { return OH.G.x.x10 && !OH.G.solo; }, 'Goals and prizes were drawn for this game: touch a sign.'],
+  ['x2', function () { return OH.G.x.x2; }, 'This map has its own spaces, goals and prizes.'], ['x8', function () { return OH.G.x.x8; }, 'This map has its own spaces, goals and prizes.'], ['x9', function () { return OH.G.x.x9; }, 'This map has its own spaces, goals and prizes.']];
+function freshLine() {
+  var at = [OH.G.seed, OH.G.gen, OH.G.acts, P0().played.length].join(); if (UI.jr) return ''; if (UI.fresh && UI.fresh.at === at) return UI.fresh.t; UI.fresh = { at: at, t: '' };
+  var seen = LS.get('oh3_new') || {}, n = FRESH.filter(function (x) { return !seen[x[0]] && x[1](); })[0]; if (!n) return ''; seen[n[0]] = 1; LS.set('oh3_new', seen); return UI.fresh.t = '<span data-gxr-open="box-' + n[0] + '" style="cursor:pointer">' + n[2] + '</span>';
+}
 // their pages in the rules book: at most 80 words a page
 function boxPages() {
   var out = [], words = function (t) { return t.split(' ').length; };
-  BOX.forEach(function (b) { var pg = null, n = 0, k = 0; b.rules.forEach(function (r) { if (!pg || n + words(r) > 80) { pg = { id: 'box-' + b.k + (k ? '-' + k : ''), title: 'Extra box: ' + b.name + (k ? ' (' + (k + 1) + ')' : ''), blocks: [] }; k++; n = 0; out.push(pg); } n += words(r); pg.blocks.push(['line', r]); }); });
+  BOX.forEach(function (b) { var pg = null, n = 0, k = 0; b.rules.forEach(function (r) { if (!pg || n + words(r) > 80) { pg = { id: 'box-' + b.k + (k ? '-' + k : ''), box: b.k, title: 'Extra box: ' + b.name + (k ? ' (' + (k + 1) + ')' : ''), blocks: [] }; k++; n = 0; out.push(pg); } n += words(r); pg.blocks.push(['line', r]); }); });
   return out;
 }

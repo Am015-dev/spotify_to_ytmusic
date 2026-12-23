@@ -445,7 +445,7 @@
    "id": "x1",
    "name": "Extra cards",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "offered": true,
    "items": [
     {
@@ -520,7 +520,7 @@
    "id": "x2",
    "name": "Two more maps",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default (its maps are in the choice of the map)",
    "offered": true,
    "items": [
     {
@@ -587,7 +587,7 @@
    "id": "x3",
    "name": "The sister planet",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default",
    "offered": true,
    "items": [
     {
@@ -718,7 +718,7 @@
    "id": "x4",
    "name": "Head start",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "on by default",
    "offered": true,
    "items": [
     {
@@ -793,7 +793,7 @@
    "id": "x5",
    "name": "Moon outposts",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "on by default",
    "offered": true,
    "items": [
     {
@@ -908,7 +908,7 @@
    "id": "x6",
    "name": "The council",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "on by default",
    "offered": true,
    "items": [
     {
@@ -1111,7 +1111,7 @@
    "id": "x7",
    "name": "Head start, second helping",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default",
    "offered": true,
    "items": [
     {
@@ -1186,7 +1186,7 @@
    "id": "x8",
    "name": "The wide plain and the north sea",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default (its maps are in the choice of the map)",
    "offered": true,
    "items": [
     {
@@ -1319,7 +1319,7 @@
    "id": "x9",
    "name": "The north flats and the southern heights",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default (its maps are in the choice of the map)",
    "offered": true,
    "items": [
     {
@@ -1389,7 +1389,7 @@
    "id": "x10",
    "name": "Goals and prizes box",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default",
    "offered": true,
    "items": [
     {
@@ -1439,7 +1439,7 @@
    "id": "x11",
    "name": "The lone rival",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "a way to play: alone, aim \"The lone rival\"",
    "offered": true,
    "items": [
     {

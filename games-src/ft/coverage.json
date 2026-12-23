@@ -553,7 +553,8 @@
      "ours": 3,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X5"
+     "test": "rules-ext-test.js X5",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Chasm tile",
@@ -561,7 +562,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X5"
+     "test": "rules-ext-test.js X5",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Crafters (purple people)",
@@ -569,7 +571,8 @@
      "ours": 15,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X5"
+     "test": "rules-ext-test.js X5",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Tents for 2-4 players",
@@ -577,7 +580,8 @@
      "ours": 4,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X5"
+     "test": "rules-ext-test.js X5",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Mountains (two per Workshop)",
@@ -585,7 +589,8 @@
      "ours": 6,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X6"
+     "test": "rules-ext-test.js X6",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Precious items worth 5",
@@ -593,7 +598,8 @@
      "ours": 6,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9"
+     "test": "rules-ext-test.js X9",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Precious items worth 7",
@@ -601,7 +607,8 @@
      "ours": 3,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9"
+     "test": "rules-ext-test.js X9",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Precious items worth 9",
@@ -609,7 +616,8 @@
      "ours": 2,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9"
+     "test": "rules-ext-test.js X9",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Magic item: blade",
@@ -617,7 +625,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9, X26"
+     "test": "rules-ext-test.js X9, X26",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Magic item: lamp",
@@ -625,7 +634,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9, X24"
+     "test": "rules-ext-test.js X9, X24",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Magic item: ring",
@@ -633,7 +643,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9, X25"
+     "test": "rules-ext-test.js X9, X25",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Magic item: charm (move a camel)",
@@ -641,7 +652,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9, X27"
+     "test": "rules-ext-test.js X9, X27",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Magic item: horn",
@@ -649,7 +661,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js X9, X28"
+     "test": "rules-ext-test.js X9, X28",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "4-gold market tiles, red, value 10",
@@ -657,7 +670,8 @@
      "ours": 2,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js A1"
+     "test": "rules-ext-test.js A1",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Magic item: pipe (pull people to a tile)",
@@ -665,7 +679,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js A13, A14"
+     "test": "rules-ext-test.js A13, A14",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Magic item: rug (long last step)",
@@ -673,7 +688,8 @@
      "ours": 1,
      "state": "in",
      "source": "LIST",
-     "test": "rules-ext-test.js A15, A16"
+     "test": "rules-ext-test.js A15, A16",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "New djinn: more for each precious item (ours Jawhar): points on the card",
@@ -681,7 +697,8 @@
      "ours": 6,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js A1, X18, X19"
+     "test": "rules-ext-test.js A1, X18, X19",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "New djinn: more for each Crafter (ours San'a): points on the card",
@@ -689,7 +706,8 @@
      "ours": 6,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js A1, X18, X19"
+     "test": "rules-ext-test.js A1, X18, X19",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Replaced djinn: protection (ours Sadim): points",
@@ -697,7 +715,8 @@
      "ours": 6,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js A1, A9"
+     "test": "rules-ext-test.js A1, A9",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Replaced djinn: keep what Shadows remove (ours Sirra): points",
@@ -705,7 +724,8 @@
      "ours": 6,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js A1, A12"
+     "test": "rules-ext-test.js A1, A12",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Summary sheets and new score pad",
@@ -875,7 +895,8 @@
      "ours": 6,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js T2, T7-T12"
+     "test": "rules-ext-test.js T2, T7-T12",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Points on a cutpurse card (all six)",
@@ -1054,7 +1075,8 @@
      "ours": 3,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X11"
+     "test": "rules-ext-test.js X11",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Wonder City tiles, red, value 5",
@@ -1062,7 +1084,8 @@
      "ours": 2,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X11"
+     "test": "rules-ext-test.js X11",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Great Lake tile",
@@ -1070,7 +1093,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X11"
+     "test": "rules-ext-test.js X11",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Extra people, 3 of each of the five base colours",
@@ -1078,7 +1102,8 @@
      "ours": 15,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X11"
+     "test": "rules-ext-test.js X11",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Fifth player: camels",
@@ -1086,7 +1111,8 @@
      "ours": 8,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X3"
+     "test": "rules-ext-test.js X3",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "5-player turn order track (spots)",
@@ -1094,7 +1120,8 @@
      "ours": 12,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js X3"
+     "test": "rules-ext-test.js X3",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Fifth player: turn marker",
@@ -1102,7 +1129,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X3"
+     "test": "rules-ext-test.js X3",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Fifth player: tent",
@@ -1110,7 +1138,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js W27"
+     "test": "rules-ext-test.js W27",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "5-player bid order track",
@@ -1118,7 +1147,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js X3, W24"
+     "test": "rules-ext-test.js X3, W24",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Wish cards in all",
@@ -1126,7 +1156,8 @@
      "ours": 22,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js W3"
+     "test": "rules-ext-test.js W3",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Wish cards: own 2 of one common good (3 kinds), 10 gold",
@@ -1255,7 +1286,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "rules-ext-test.js W22"
+     "test": "rules-ext-test.js W22",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Wish card: your Shadows remove a blue person",
@@ -1281,7 +1313,8 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js W25"
+     "test": "rules-ext-test.js W25",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "New djinn: gold for wish cards (card worth 6)",
@@ -1289,7 +1322,8 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "test": "rules-ext-test.js W26"
+     "test": "rules-ext-test.js W26",
+     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
      "what": "Gold coins of value 5",

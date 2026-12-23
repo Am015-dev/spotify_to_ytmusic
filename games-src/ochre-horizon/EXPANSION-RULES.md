@@ -1,6 +1,6 @@
 # Ochre Horizon: what every extra box changes (research before building, 22 Dec 2026)
 
-Nothing here is built. Our names only; all wording is our own. Sources: BOOK = publisher rule book or rule sheet; LIST = public card database (a public code
+All of x1 to x11 are built (`game/src/boxes.js`: switches and pages) and on by default since 23 Dec (key `oh3_ng2`); new maps are in the choice of the map, the lone rival is a way to play alone. Mixes: `game/mixes-test.js`, the page: `game/switches-test.js`. Our names only; all wording is our own. Sources: BOOK = publisher rule book or rule sheet; LIST = public card database (a public code
 repository of the published cards). x1..x11 as in coverage.json. Where BOOK and LIST differ it is said.
 
 ## Notation (card lists)
