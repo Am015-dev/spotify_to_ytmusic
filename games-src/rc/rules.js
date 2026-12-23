@@ -4,6 +4,8 @@ const M=k=>'media/'+k+'.webp',res=k=>M('icon-res-'+k),act=k=>M('icon-act-'+k),A=
 const goal=k=>()=>GOALP[k],S=k=>SCENARIOS[k];
 const exNight=()=>`<div style="display:flex;justify-content:space-around;align-items:flex-start;padding:14px 8px;font-weight:700">${[['cloud','2 rain'],['snow','1 snow'],['paw','palisade −1']].map(([f,t])=>`<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><span style="display:block;width:72px;height:72px">${DFACE(f).replace('<svg ','<svg style="width:72px;height:72px" ')}</span>${t}</span>`).join('')}<span style="display:grid;justify-items:center;gap:6px;width:112px;text-align:center"><img alt="" src="${res('roof')}" style="width:72px;height:72px;object-fit:contain">roof 1</span></div>`;
 const scen=(k,title,blocks,id)=>({id:id||k,title,blocks});
+// a page or a row of an added box is there only while that part is on (mixOn: ui.js)
+const x=(k,b)=>Object.assign(b,{x:k}),any=l=>()=>l.split(' ').some(mixOn);
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','You are castaways on a wild island. Everyone wins or loses together.'],
@@ -108,30 +110,37 @@ const PAGES=[
   ['heading','Ours, on Marooned'],['line','<b>Late storms</b> and <b>Gentle island</b>.'],
   ['note','It is a hard game. Most games by the book are lost.'],
   ['line','<b>Journey</b> tells one story in 15 stops, from the first night to the way home.']]},
- {id:'driftwood',title:'The Driftwood Box',blocks:[
-  ['line','More cards for any island. Off at first: tap <b>Change</b> under Play and switch on all of it, or single parts. The rules of the island stay.'],
-  ['row',act('hunt'),'New animals and stories','They lie among the beasts. A hunt can find a story: do what it says. A card that asks for a beast skips the stories.'],
-  ['row',M('icon-act-threat'),'New mornings','Seven more event cards. Some switch off Rest, tidying or skills for a day.'],
-  ['row',M('back-default'),'New mystery cards','The chart marks the next new land: one exploring job there digs for 3 treasures.'],
-  ['row',act('explore'),'New finds','Bandage and grog help after a throw, the pistol in a fight.']]},
- {id:'driftwood2',title:'Driftwood: camp and tools',blocks:[
-  ['row',res('shelter'),'Better shelters','With a shelter, the workshop offers one more job for the land under our camp. It stays behind when we move to other land.'],
-  ['row',A('inv-pot'),'Glass','Make Glass first. Eight new tools need it.'],
-  ['row',act('gather'),'Beach, garden and pen','Search the beach once a day. Plains bring herbs that heal. Birds can go into the pen: two give 1 food a day.'],
-  ['line','On The Smoking Mountain we can climb the volcano on days 1 to 3.']]},
- {id:'driftwood3',title:'Driftwood: people',blocks:[
-  ['row',()=>XFACE('gamer'),'Gamer and Sailor','Two more castaways, with their own skills and life.'],
-  ['row',()=>XFACE('artist'),'The crew','One may come along, or a hunting dog. They make the game easier and do not count as castaways.'],
-  ['row',M('camp-log'),'Traits','Each castaway gets one: something harder, something easier. Tap a castaway to read it.'],
-  ['row',M('camp-whisper'),'Secrets','A trouble or a hope until it is settled. At one table, read only your own.']]},
- {id:'ship',title:'The Survey Ship',blocks:[
-  ['line','Pieces for every island. Off at first: tap <b>Change</b> under Play.'],
-  ['row',M('icon-act-threat'),'14 more mornings','Some leave a mystery mark on a job or a land. After the next job there, good or bad, a mystery card of that kind comes. Often nobody knows which kind.'],
-  ['row',()=>XFACE('missionary'),'The Missionary','One more castaway. His first morale mark lifts morale. He keeps food fresh, stops surprise cards and throws a waiting card away.']]},
- {id:'ship2',title:'The crew of the ship',blocks:[
+ {id:'driftwood',title:'The Driftwood Box',on:any('beasts hadv events mys finds'),blocks:[
+  ['line','More cards for any island. You switch each part on or off with <b>Change</b> under Play. The rules of the island stay.'],
+  x('beasts',['row',act('hunt'),'New animals','Seven more lie among the beasts. Some bring a surprise.']),
+  x('hadv',['row',act('hunt'),'Stories on the hunt','They lie among the beasts: do what the story says. A card that asks for a beast skips them, then the pile is shuffled.']),
+  x('events',['row',M('icon-act-threat'),'New mornings','Seven more event cards. Some switch off Rest, tidying or skills for a day.']),
+  x('mys',['row',M('back-default'),'New mystery cards','The chart marks the next new land: one exploring job there digs for 3 treasures.']),
+  x('finds',['row',act('explore'),'New finds','Bandage and grog help after a throw, the pistol in a fight.'])]},
+ {id:'driftwood2',title:'Driftwood: camp and tools',on:any('homes glass beach garden trail spy'),blocks:[
+  x('homes',['row',res('shelter'),'Better shelters','With a shelter, the workshop offers one more job for the land under our camp. It stays behind when we move to other land.']),
+  x('glass',['row',A('inv-pot'),'Glass','Make Glass first. Eight new tools need it.']),
+  x('beach',['row',act('gather'),'Beach','Search the beach once a day.']),
+  x('garden',['row',act('gather'),'Garden and pen','Plains bring herbs that heal. Birds can go into the pen: two give 1 food a day.']),
+  x('trail',['line','On The Smoking Mountain we can climb the volcano on days 1 to 3.']),
+  x('spy',['line','Three spyglasses: break one for 5 determination.'])]},
+ {id:'driftwood3',title:'Driftwood: people',on:any('folk crew hdog traits secrets'),blocks:[
+  x('folk',['row',()=>XFACE('gamer'),'Gamer and Sailor','Two more castaways, with their own skills and life.']),
+  x('crew',['row',()=>XFACE('artist'),'The crew','One came along. It makes the game easier and does not count as a castaway.']),
+  x('hdog',['line','The hunting dog is one more pawn for the hunt: weapon +1 there and 1 wound less.']),
+  x('traits',['row',M('camp-log'),'Traits','Each castaway gets one: something harder, something easier. Tap a castaway to read it.']),
+  x('secrets',['row',M('camp-whisper'),'Secrets','A trouble or a hope until it is settled. At one table, read only your own.'])]},
+ {id:'ship',title:'The Survey Ship',on:any('sevents sfolk'),blocks:[
+  ['line','Pieces for every island. You switch each part on or off with <b>Change</b> under Play.'],
+  x('sevents',['row',M('icon-act-threat'),'14 more mornings','Some leave a mystery mark on a job or a land. After the next job there, good or bad, a mystery card of that kind comes. Often nobody knows which kind.']),
+  x('sfolk',['row',()=>XFACE('missionary'),'The Missionary','One more castaway. His first morale mark lifts morale. He keeps food fresh, stops surprise cards and throws a waiting card away.'])]},
+ {id:'ship2',title:'The crew of the ship',on:any('boy horse surgeon parrot lookout'),blocks:[
   ['line','They make the game easier: two for an easy game, one for a normal one, none for a hard one. They are not castaways and do not eat.'],
-  ['row',()=>XFACE('boy'),'Boy and horse','Each is one more pawn that helps on any job. The boy is hurt by the weather and has 5 life. With the horse no land is far away.'],
-  ['row',()=>XFACE('surgeon'),'Surgeon, parrot, lookout','The surgeon picks a herb one day and heals 1 life the next. The parrot gives the first castaway 2 determination each morning. The lookout sees the next land.']]},
+  x('boy',['row',()=>XFACE('boy'),'Boy','One more pawn that helps on any job. The weather hurts him. He has 5 life.']),
+  x('horse',['row',()=>XFACE('horse'),'Horse','One more pawn that helps on any job. With the horse no land is far away.']),
+  x('surgeon',['row',()=>XFACE('surgeon'),'Surgeon','He picks a herb one day and heals 1 life the next.']),
+  x('parrot',['line','The parrot gives the first castaway 2 determination each morning.']),
+  x('lookout',['line','The lookout sees the next land.'])]},
  scen('marooned','Marooned',[
   ['example',goal('marooned'),'1. Marooned, 12 days.'],
   ['line','Make <b>Fire</b>, and build a <b>signal pile</b> of 15 wood.'],
@@ -231,6 +240,6 @@ const PAGES=[
   ['line','Six scenarios, and more in the Driftwood Box. Sheet 7 is a licensed bonus and is not offered.'],
   ['line','You pick who plays under <b>Change</b>. The Soldier is of less use with one or two castaways.'],
   ['line','Healing and moving camp at night are offered to you then.']]}];
-GXR.init({key:'shipwreck-isle',title:'Rules',pages:PAGES,opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
+GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.x||mixOn(b.x))})),opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},
   colors:{paper:'#fffaf0',ink:'#43342a',soft:'#6a5748',line:'#d9c6a5',head:'#43342a',headInk:'#fffaf0',go:'#a83c28',goInk:'#ffffff'}});
 })();

@@ -142,56 +142,56 @@
    ], "rules": [
     { "rule": "1 modification per ship", "change": "one title allows 2 different modifications on its ship (pilot skill above 4)", "kind": "exception", "state": "in", "test": "boxes-test.js t_bare", "source": "LIST" }
    ] },
-  { "id": "x5", "name": "Large ship: transport", "year": 2014, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
-    { "what": "New ship classes (model, stats): Ox transport", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Ox transport", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x5", "name": "Large ship: transport", "year": 2014, "switch": "on by default; the huge ship flies in the Epic battle (battle size on the title)", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Ox transport", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Ox transport", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Lancer", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
-    { "what": "New cargo upgrade cards", "published": 9, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New cargo upgrade cards", "published": 9, "ours": 9, "state": "in", "source": "LIST" },
     { "what": "New torpedo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
     { "what": "New mech upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 31, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Transport damage decks fore and aft", "published": 20, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 31, "ours": 28, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
+    { "what": "Transport damage decks fore and aft", "published": 20, "ours": 20, "state": "in", "source": "LIST", "note": "names and effects from a second public list; the copies of each card are not public: two of each" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Standard play 100 points, small and large ships", "change": "Epic play: 300 points, huge ships allowed, 6 x 3 ft table, at most 5 epic points", "kind": "adds", "state": "missing", "test": "", "source": "FORUM" },
-    { "rule": "Activation: all ships by pilot skill", "change": "huge ships activate after all small and large ships", "kind": "exception", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Normal templates, dial gives bearing and difficulty", "change": "huge template for straight and bank; dial also shows energy gained", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "No energy", "change": "huge ships gain, allocate and use energy each activation; limited per card", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Actions focus, evade, lock and so on", "change": "recover (energy into shields), reinforce fore or aft (+1 E, removed in End phase), coordinate (friend at R1-2 does a free action), jam (enemy at R1-2 is filled up to 2 stress)", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Tokens affect every ship", "change": "huge ships ignore focus, evade, stress; ion lowers next energy gain by 1 each; no free actions; agility 0", "kind": "exception", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "A ship is one target", "change": "huge ship: target one section, centre-to-centre line may not cross the middle line; lock names a section", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Range 1-3", "change": "ruler extended to 4 and 5 (defender +2, +3 dice for primary)", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "One attack per round", "change": "huge ship: primary once and each secondary weapon once", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Overlapping ships stop", "change": "a huge ship destroys small/large ships it ends on (then 1 die per small, 2 per large against its fore); two huge ships each take a faceup card", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Asteroid: skip action, 1 die", "change": "huge ship takes 1 faceup card and removes the obstacle", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "One damage deck", "change": "each huge ship section has its own damage deck (20 cards in this box)", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "One copy of a card may be doubled", "change": "Limited trait: one per ship", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Obstacles are asteroids", "change": "optional: a huge ship token as one big obstacle instead of 3 asteroids", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" }
+    { "rule": "Standard play 100 points, small and large ships", "change": "Epic play: 300 points, huge ships allowed, 6 x 3 ft table, at most 5 epic points", "kind": "adds", "state": "in", "test": "huge-test.js epic battle", "source": "FORUM" },
+    { "rule": "Activation: all ships by pilot skill", "change": "huge ships activate after all small and large ships", "kind": "exception", "state": "in", "test": "huge-test.js huge ships move after", "source": "BOOK" },
+    { "rule": "Normal templates, dial gives bearing and difficulty", "change": "huge template for straight and bank; dial also shows energy gained", "kind": "adds", "state": "in", "test": "huge-test.js maneuver; bank", "source": "BOOK", "note": "lengths and angles of the huge templates and the energy of each speed are not public: ours" },
+    { "rule": "No energy", "change": "huge ships gain, allocate and use energy each activation; limited per card", "kind": "adds", "state": "in", "test": "huge-test.js energy goes to cards", "source": "BOOK" },
+    { "rule": "Actions focus, evade, lock and so on", "change": "recover (energy into shields), reinforce fore or aft (+1 E, removed in End phase), coordinate (friend at R1-2 does a free action), jam (enemy at R1-2 is filled up to 2 stress)", "kind": "adds", "state": "in", "test": "huge-test.js recover; reinforce; jam", "source": "BOOK" },
+    { "rule": "Tokens affect every ship", "change": "huge ships ignore focus, evade, stress; ion lowers next energy gain by 1 each; no free actions; agility 0", "kind": "exception", "state": "in", "test": "huge-test.js no focus, evade or stress", "source": "BOOK" },
+    { "rule": "A ship is one target", "change": "huge ship: target one section, centre-to-centre line may not cross the middle line; lock names a section", "kind": "replaces", "state": "in", "test": "huge-test.js one section is the target", "source": "BOOK" },
+    { "rule": "Range 1-3", "change": "ruler extended to 4 and 5 (defender +2, +3 dice for primary)", "kind": "adds", "state": "in", "test": "huge-test.js range 4 and 5", "source": "BOOK" },
+    { "rule": "One attack per round", "change": "huge ship: primary once and each secondary weapon once", "kind": "replaces", "state": "in", "test": "huge-test.js primary at range 3 to 5", "source": "BOOK" },
+    { "rule": "Overlapping ships stop", "change": "a huge ship destroys small/large ships it ends on (then 1 die per small, 2 per large against its fore); two huge ships each take a faceup card", "kind": "replaces", "state": "in", "test": "huge-test.js crushing; two huge ships", "source": "BOOK" },
+    { "rule": "Asteroid: skip action, 1 die", "change": "huge ship takes 1 faceup card and removes the obstacle", "kind": "replaces", "state": "in", "test": "huge-test.js an obstacle", "source": "BOOK" },
+    { "rule": "One damage deck", "change": "each huge ship section has its own damage deck (20 cards in this box)", "kind": "replaces", "state": "in", "test": "huge-test.js decks; damage cards", "source": "BOOK", "note": "cards from a second public list; copies of each card are not public: two of each" },
+    { "rule": "One copy of a card may be doubled", "change": "Limited trait: one per ship", "kind": "adds", "state": "in", "test": "huge-test.js epic battle", "source": "BOOK", "note": "one of each card per ship" },
+    { "rule": "Obstacles are asteroids", "change": "optional: a huge ship token as one big obstacle instead of 3 asteroids", "kind": "adds", "state": "missing", "test": "", "source": "BOOK", "note": "optional rule of the book: not built" }
    ] },
-  { "id": "x6", "name": "Large ship: frigate", "year": 2014, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
-    { "what": "New ship classes (model, stats): Bastion frigate, fore, Bastion frigate, aft", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Bastion frigate, fore", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Bastion frigate, aft", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 6, "ours": 4, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
-    { "what": "New hardpoint upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New cargo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New team upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 26, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Damage decks of this huge ship", "published": "not public", "ours": 0, "state": "not public", "source": "LIST", "note": "not in the card list; searched web" },
+  { "id": "x6", "name": "Large ship: frigate", "year": 2014, "switch": "on by default; the huge ship flies in the Epic battle (battle size on the title)", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Bastion frigate, fore, Bastion frigate, aft", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Bastion frigate, fore", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Bastion frigate, aft", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 6, "ours": 6, "state": "in", "source": "LIST" },
+    { "what": "New hardpoint upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New cargo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New team upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 26, "ours": 15, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
+    { "what": "Damage decks of this huge ship", "published": "not public", "ours": "all cards", "state": "ours", "source": "LIST", "note": "names and effects from a second public list; the copies of each card are not public: two of each" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "One ship card", "change": "a huge ship may have two cards, fore and aft, each with slots, energy, damage and its own action", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "One action per activation", "change": "two-card ship: one action from fore, then one from aft", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Destroyed at hull", "change": "a section at hull is crippled (card flipped, fewer slots, cannot be targeted); ship lost when both are", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Primary range 1-3", "change": "this primary works at R3-5 only, four side arcs", "kind": "exception", "state": "missing", "test": "", "source": "BOOK" }
+    { "rule": "One ship card", "change": "a huge ship may have two cards, fore and aft, each with slots, energy, damage and its own action", "kind": "adds", "state": "in", "test": "huge-test.js two cards", "source": "BOOK" },
+    { "rule": "One action per activation", "change": "two-card ship: one action from fore, then one from aft", "kind": "replaces", "state": "in", "test": "huge-test.js two actions", "source": "BOOK" },
+    { "rule": "Destroyed at hull", "change": "a section at hull is crippled (card flipped, fewer slots, cannot be targeted); ship lost when both are", "kind": "replaces", "state": "in", "test": "huge-test.js two cards", "source": "BOOK", "note": "what a crippled section keeps is not public: ours loses its cards" },
+    { "rule": "Primary range 1-3", "change": "this primary works at R3-5 only, four side arcs", "kind": "exception", "state": "in", "test": "huge-test.js primary at range 3 to 5", "source": "BOOK" }
    ] },
   { "id": "x7", "name": "Wave 4", "year": 2014, "switch": "on by default", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Midge, Trident, Heron, Shade", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
@@ -273,22 +273,22 @@
     { "rule": "Mech slot", "change": "salvaged mech and illicit slots", "kind": "adds", "state": "in", "test": "boxes-test.js side-bound cards, u_loose, u_hotshot", "source": "LIST" },
     { "rule": "Bearings: straight, bank, turn, K-turn", "change": "loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship", "kind": "adds", "state": "in", "test": "boxes-test.js loop (3 tests)", "source": "BOOK" }
    ] },
-  { "id": "x11", "name": "Large ship: raider frigate", "year": 2015, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
-    { "what": "New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x11", "name": "Large ship: raider frigate", "year": 2015, "switch": "on by default; the huge ship flies in the Epic battle (battle size on the title)", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Talon Prime", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
-    { "what": "New pilot cards, Marauder frigate, fore", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Marauder frigate, aft", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New pilot cards, Marauder frigate, fore", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Marauder frigate, aft", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
     { "what": "New system upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
-    { "what": "New hardpoint upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 5, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
-    { "what": "New title upgrade cards", "published": 4, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 40, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Damage decks of this huge ship", "published": "not public", "ours": 0, "state": "not public", "source": "LIST", "note": "not in the card list; searched web" },
+    { "what": "New hardpoint upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 5, "ours": 5, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 40, "ours": 17, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
+    { "what": "Damage decks of this huge ship", "published": "not public", "ours": "all cards", "state": "ours", "source": "LIST", "note": "names and effects from a second public list; the copies of each card are not public: two of each" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Epic ships of one faction", "change": "the second faction gets a huge ship; its deck is in the box", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Epic ships of one faction", "change": "the second faction gets a huge ship; its deck is in the box", "kind": "adds", "state": "in", "test": "huge-test.js five ships", "source": "LIST" }
    ] },
   { "id": "x12", "name": "Wave 7", "year": 2015, "switch": "on by default", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Barge, Jackal, Mule, Bulwark", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
@@ -368,23 +368,23 @@
     { "rule": "Cloak only on ships with the icon", "change": "an illicit upgrade gives cloak, can break at end of round", "kind": "exception", "state": "in", "test": "box-x14-test.js u_mantle", "source": "LIST" },
     { "rule": "Bomb tokens", "change": "thermal token: 1 damage and 1 stress at R1", "kind": "adds", "state": "in", "test": "box-x14-test.js u_thermal", "source": "FORUM" }
    ] },
-  { "id": "x15", "name": "Large ship: brood carrier", "year": 2015, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
-    { "what": "New ship classes (model, stats): Brood carrier", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Brood carrier", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x15", "name": "Large ship: brood carrier", "year": 2015, "switch": "on by default; the huge ship flies in the Epic battle (battle size on the title)", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Brood carrier", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Brood carrier", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Talon", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 3, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
-    { "what": "New team upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New cargo upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New hardpoint upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 39, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Damage decks of this huge ship", "published": "not public", "ours": 0, "state": "not public", "source": "LIST", "note": "not in the card list; searched web" },
+    { "what": "New crew upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New team upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New cargo upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New hardpoint upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 39, "ours": 19, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
+    { "what": "Damage decks of this huge ship", "published": "not public", "ours": "all cards", "state": "ours", "source": "LIST", "note": "names and effects from a second public list; the copies of each card are not public: two of each" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Docking for one small ship", "change": "carrier holds up to 4 small ships of one type and deploys 2 a round", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Docking for one small ship", "change": "carrier holds up to 4 small ships of one type and deploys 2 a round", "kind": "adds", "state": "in", "test": "huge-test.js brood", "source": "LIST" }
    ] },
   { "id": "x16", "name": "Armada veterans pack", "year": 2016, "switch": "on by default", "offered": true, "items": [
     { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
@@ -465,25 +465,25 @@
     { "rule": "Set-up in own band", "change": "some cards place friends anywhere near one ship or change placing order", "kind": "exception", "state": "in", "test": "box-x19-test.js dorne, u_hyper", "source": "LIST" },
     { "rule": "Attack on your turn only", "change": "one talent lets an ally spend the lock, one card guesses enemy dials", "kind": "exception", "state": "in", "test": "box-x19-test.js u_sync, u_tamor", "source": "LIST" }
    ] },
-  { "id": "x20", "name": "Large ship: trader cruiser", "year": 2017, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
-    { "what": "New ship classes (model, stats): Trader cruiser", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Trader cruiser", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x20", "name": "Large ship: trader cruiser", "year": 2017, "switch": "on by default; the huge ship flies in the Epic battle (battle size on the title)", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Trader cruiser", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Trader cruiser", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Gnat", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
-    { "what": "New hardpoint upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 3, "ours": 2, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
-    { "what": "New title upgrade cards", "published": 4, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
-    { "what": "New cargo upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New hardpoint upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New cargo upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "New modification upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
     { "what": "New cannon upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
-    { "what": "New team upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 40, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Damage decks of this huge ship", "published": "not public", "ours": 0, "state": "not public", "source": "LIST", "note": "not in the card list; searched web" },
+    { "what": "New team upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 40, "ours": 20, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
+    { "what": "Damage decks of this huge ship", "published": "not public", "ours": "all cards", "state": "ours", "source": "LIST", "note": "names and effects from a second public list; the copies of each card are not public: two of each" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Bombs are the only dropped tokens", "change": "container and cargo tokens", "kind": "adds", "state": "missing", "test": "", "source": "LIST", "note": "token rules not public (web search)" },
-    { "rule": "Upgrades fixed after squad building", "change": "some crew swap an equipped card during play", "kind": "exception", "state": "part", "test": "box-x20-test.js u_fence", "source": "LIST", "note": "the second such crew card belongs to a huge ship" }
+    { "rule": "Bombs are the only dropped tokens", "change": "container and cargo tokens", "kind": "adds", "state": "in", "test": "huge-test.js u_container", "source": "LIST", "note": "token rules are not public: ours works like a debris cloud" },
+    { "rule": "Upgrades fixed after squad building", "change": "some crew swap an equipped card during play", "kind": "exception", "state": "in", "test": "huge-test.js u_quarter; box-x20-test.js u_fence", "source": "LIST" }
    ] },
   { "id": "x21", "name": "Wave 11", "year": 2017, "switch": "on by default", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber", "published": 3, "ours": 3, "state": "in", "source": "LIST", "note": "the wide arc of the Bulldog, and that one captain flies the Raptor for the Free Compact and all others for the outlaws: not in the card list, ours" },
@@ -591,8 +591,8 @@
     { "rule": "Combination x7+x14", "change": "tractor lowers agility after the +2 of cloak (all modifiers add up, floor 0)", "kind": "combination", "state": "in", "test": "box-x14-test.js tractor counts after the +2 of a cloak", "source": "BOOK" },
     { "rule": "Combination x10+x23", "change": "loop bearings may be turned into half rolls by one pilot only", "kind": "combination", "state": "in", "test": "box-x22-test.js ecke", "source": "LIST", "note": "the pilot comes with x22" },
     { "rule": "Combination x13+base", "change": "use one damage deck: the newer one replaces the first", "kind": "combination", "state": "in", "test": "boxes-test.js second damage deck", "source": "BOOK" },
-    { "rule": "Combination x5/x6/x11/x15/x20", "change": "huge ships only in Epic or missions, never in 100-point play", "kind": "combination", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Combination x5+x12", "change": "bombs and huge ships: an effect that hits both sections, the opponent picks one", "kind": "combination", "state": "missing", "test": "", "source": "BOOK" },
+    { "rule": "Combination x5/x6/x11/x15/x20", "change": "huge ships only in Epic or missions, never in 100-point play", "kind": "combination", "state": "in", "test": "huge-test.js epic battle; ready-test.js", "source": "BOOK" },
+    { "rule": "Combination x5+x12", "change": "bombs and huge ships: an effect that hits both sections, the opponent picks one", "kind": "combination", "state": "in", "test": "huge-test.js a bomb hits one section", "source": "BOOK" },
     { "rule": "Combination any", "change": "a squad never mixes factions; unique names once across pilots and upgrades", "kind": "combination", "state": "in", "test": "boxes-test.js third side; unit.js unique character", "source": "BOOK" }
    ] }
 ] }

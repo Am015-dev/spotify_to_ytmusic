@@ -1,0 +1,37 @@
+{
+ "slug": "thornbound",
+ "commit": "aa6419a6",
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 10,
+  "hint": 57.5,
+  "empty": 8.1,
+  "decisions": 3828
+ },
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 813,
+   "far": 32,
+   "worst": 1422,
+   "jumps": 48,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 366,
+   "far": 23,
+   "worst": 567,
+   "jumps": 44,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 29
+ },
+ "emptyTouch": 48.6
+}
