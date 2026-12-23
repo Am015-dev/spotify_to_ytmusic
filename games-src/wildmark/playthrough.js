@@ -10,7 +10,7 @@ const URL = 'file://' + __dirname + '/wildmark.html';
     const tap = s => touch ? p.locator(s).first().tap() : p.locator(s).first().click();
     try {
       // 1) full game vs 2 rivals
-      await p.goto(URL + '?fast=1'); await tap('#quickB'); await tap('.seg[data-k="opp"] .sg[data-v="2"]'); await tap('#goB');
+      await p.goto(URL + '?fast=1'); await tap('#quickB'); await tap('[data-act="xbase"]'); await tap('.seg[data-k="opp"] .sg[data-v="2"]'); await tap('#goB');
       for (let t = 0; t < 20; t++) await humanTurn(p, tap);
       await p.waitForSelector('#againB', { timeout: 30000 }); await p.screenshot({ path: `shots/full-${name}.png` });
       log(name, 'PASS full game', await p.evaluate(() => G.res.map(r => r.total).join('/')));

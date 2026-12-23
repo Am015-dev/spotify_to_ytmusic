@@ -7,7 +7,7 @@ const URL = 'file://' + (process.argv[2] || __dirname) + '/wildmark.html', OUT =
     const ctx = await b.newContext({ viewport: vp, hasTouch: true, isMobile: true }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
     await p.goto(URL); await p.evaluate(() => { UI.prefs.hints = true; UI.prefs.played = 1; });
-    await p.locator('#quickB').tap(); await p.locator('#goB').tap(); await p.waitForTimeout(400);
+    await p.locator('#quickB').tap(); await p.locator('[data-act="xbase"]').tap(); await p.locator('#goB').tap(); await p.waitForTimeout(400);
     await p.waitForTimeout(900); const g = p.locator('#goalGo'); if (await g.count() && await g.isVisible()) await g.tap(); await p.waitForTimeout(300);
     for (let t = 0; t < 4; t++) {
       await p.waitForFunction(() => G && myTurn() && G.stage === 'pick' && !UI.showAI, null, { timeout: 30000 }).catch(async e => { console.log('STATE', JSON.stringify(await p.evaluate(() => ({ cur: G.cur, stage: G.stage, view: UI.view, ai: !!UI.showAI, pass: document.getElementById('pass').hidden, over: G.over, line: document.getElementById('line').textContent })))); await p.screenshot({ path: OUT + '/stuck.png' }); throw e; });

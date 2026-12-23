@@ -1,7 +1,7 @@
 # Sands of Qamar: what each expansion changes (read before coding)
 
 Rows and states: `coverage.json`. Sources: publisher booklets and summary sheets (BOOK, PHOTO), listings (LIST). Words are ours.
-Everything is off by default; with all boxes off the game must play as now.
+All four are on by default in Play ("Base box only" is one tap); with all boxes off the game plays as the base game.
 
 ## The faults of the count: all fixed 22 Dec
 
