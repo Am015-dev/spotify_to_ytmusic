@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "game": "lantern-dive",
+  "title": "All dives as one descent",
+  "items": [
+   "A told journey: 32 dives through five depths",
+   "Two extra dives",
+   "Signal and Ready stay on the screen"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "vinegrave",
   "title": "Every added box, checked",
   "items": [

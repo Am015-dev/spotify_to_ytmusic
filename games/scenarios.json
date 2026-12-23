@@ -1003,6 +1003,14 @@
    "mut": 0
   },
   {
+   "id": "ld-predict",
+   "name": "Predict step",
+   "ask": "Can you pick your number straight away?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "ld-zoom",
    "name": "Job card zoom",
    "ask": "Is the big job card readable?",
@@ -1014,6 +1022,22 @@
    "id": "ld-help",
    "name": "Rules cards",
    "ask": "Can you read the rules card?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ld-lesson",
+   "name": "Lesson card on the board",
+   "ask": "Does the lesson card stay off the cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ld-end",
+   "name": "End of dive sheet",
+   "ask": "Is the whole result sheet reachable?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
