@@ -534,7 +534,7 @@
    "[data-a=start]"
   ],
   "line": "#prompt",
-  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow",
+  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow,#stallB.glow",
   "can": "#map .site,#track,#hand .cd,#row .cd,#stallB",
   "go": "#slip [data-a=mv],#slip [data-a=chain],#slip [data-a=chpick],#slip [data-a=keep],#slip [data-a=passgo],#slip [data-a=freepass],#passw button",
   "goWaits": false,
