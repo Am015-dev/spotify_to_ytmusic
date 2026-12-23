@@ -735,7 +735,7 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 @media (max-height: 519px) and (orientation: landscape) {
   .wh-zoom { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 14px; row-gap: 10px; align-items: start; }
   .wh-zoom > .wh-card.wh-big { grid-column: 1; grid-row: 1 / span 9; --cardw: 210px; --cardh: 200px; --arth: 44px; --ctext: var(--t1); min-width: 0; }
-  .wh-zoom > .wht-liftgo, .wh-zoom > .wh-zwords { grid-column: 2; margin: 0; }
+  .wh-zoom > .wh-zwords { grid-column: 2; margin: 0; }
   .gx-drawer:has(.wh-zoom) { top: calc(6px + var(--sat, env(safe-area-inset-top, 0px))); bottom: 6px; }   /* modal: it may take the bar's height too */
   .gx-drawer:has(.wh-zoom) .gx-drawer-head { padding-top: 2px; padding-bottom: 2px; }
 }

@@ -467,7 +467,7 @@
    "mine": "(S.auto(),S.G.cur===0)",
    "legal": "WM.moves(S.G)",
    "rival": "WM.AI.choose(S.G,level)",
-   "hint": "WM.AI.choose(S.G,'hard')",
+   "hint": "var G=S.G,s=G.seats[0],a=s.acorns,p;if(G.stage!=='pick')return WM.AI.choose(G,'normal');s.acorns=0;try{p=WM.AI.plan(G,'normal')}finally{s.acorns=a}G._plan=p;return p.pick",
    "apply": "WM.apply(S.G,m);S.auto();return 0",
    "over": "!!S.G.over",
    "won": "S.G.winner===0"
@@ -480,14 +480,15 @@
    "#wh-qstart"
   ],
   "line": "body:not(:has(#wht-turnpill)) .wht-line,#wht-turnpill .wht-pilltx",
-  "lit": ".wht-lit,[data-legal],.wht-liftgo",
-  "go": "#wht-turnpill,.wh-evopt",
+  "lit": ".wht-lit:not(.wht-tok),.wht-choicecard,[data-legal]",
+  "go": "#wht-turnpill,.wh-evopt,.wht-tok:not(.wht-choicecard)",
   "can": ".wht-board .wh-ghost",
-  "pop": ".gx-drawer.on",
+  "pop": ".gx-drawer.on,#wh-brkpay",
+  "popline": ".wht-ask",
   "pri": ".wht-prim,.wht-liftgo,.wh-primary",
   "skip": "^(menu|hint|rules|words|undo|advisor)",
   "mine": "!!window.WHP&&!!WHP.game()&&!WHP.game().over&&(WHP.idle()||WHP.state().aiTap)",
-  "move": "[WHP.game().turn,(WHP.game().log||[]).length]",
+  "move": "[WHP.game().turn,(WHP.game().log||[]).length,(WHP.game().pend.slice(-1)[0]||{}).k,(WHP.game().pend.slice(-1)[0]||{}).seat]",
   "over": "!!window.WHP&&!!WHP.game()&&!!WHP.game().over",
   "sim": {
    "init": "return {G:WH.newGame({players:2,seats:[{ai:null,name:'You'},{ai:level,name:'Juniper'}],seed:seed,first:seed%2,map:'A',maps:['A','A'],sets:{sea:1,guests:1,maps:1}})}",
@@ -506,11 +507,11 @@
    "#quickgo",
    "#startbtn"
   ],
-  "line": "#pc:not([hidden]) h4, #ps .ps-line",
+  "line": "#sealine:not([hidden]), #pc:not([hidden]) h4, #ps .ps-line",
   "lit": "#ov .opip.pickable, #ps .pt.sel[data-a=card]",
   "can": "#ps .pt[data-a=card]",
   "go": "#ps [data-a=roll], #ps [data-a=place], #ps [data-a=rot], #ps [data-a=cannon], #ps [data-a=gate], #ps [data-a=pass], #ps [data-a=target], #ps [data-ph=showover], #ppop [data-a=startmark], #ppop [data-ph=othermark], #ppop [data-a=place], #ppop [data-a=rot], #ppop [data-a=card]",
-  "pop": "#twgoal, #pc:not([hidden])",
+  "pop": "#twgoal, #pc:not([hidden]), #ppop .ph-start",
   "pri": ".pri",
   "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|faster|stop|set it aside|a plan|take my move back|close|×|new game|see board)",
   "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&(!!UI.rollWait||!UI.busy&&sideToAct()>=0&&G.seats[sideToAct()].human)",
@@ -699,7 +700,7 @@
   }
  },
  "lantern-dive": {
-  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive",
+  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive; law 3 on dives 17 to 32, the second half of the logbook",
   "start": [
    "[data-a=\"play\"]",
    "[data-a=\"start\"][data-m=\"vs\"]"
@@ -715,7 +716,7 @@
   "move": "[G.att,G.phase,G.tricks.length,G.players[0].hand.length,G.pings.length,G.tasks.filter(function(t){return t.owner>=0}).length]",
   "over": "typeof G!=='undefined'&&!!G&&G.phase==='over'&&!UI.goon",
   "sim": {
-   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],s=seed,n=0,g;do{g=LD.newGame({players:4,seed:s,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:1}});s=(s+7919)|0}while(g.tasks.some(function(t){return FAST_JOBS.includes(t.id)})&&++n<20);g.share=1;return {G:g}",
+   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],g=LD.newGame({players:4,seed:seed,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:17+seed%16}});g.share=1;return {G:g}",
    "mine": "return LD.pending(S.G).includes(0)&&!LD.AI.talkDue(S.G)&&!(S.G.phase==='play'&&!S.G.trick.plays.length&&S.G.players.some(function(p){return p.ai&&LD.AI.pingChoice(S.G,p.seat)}))",
    "legal": "LD.moves(S.G,0)",
    "rival": "'crew'",

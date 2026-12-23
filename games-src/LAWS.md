@@ -14,7 +14,7 @@ yes = measured and kept. Everything else says what breaks it.
 | hoardbreakers | laptop: 5 jumps over 700 px, median 428 px; phone: 3 jumps over 362 px, median 147 px | stranger right 9 of 10; 4 of 70 waits without a clear line or a lit thing | **yes** | box "Duskholm (box B)" half built: write offered true or false |
 | hollowbough | laptop: 28 jumps over 700 px, median 724 px; phone: 36 jumps over 362 px, median 312 px | stranger right 9 of 10; 31 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
 | kaiten-kitchen | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
-| lantern-dive | laptop: 33 jumps over 700 px, median 734 px; phone: 29 jumps over 362 px, median 429 px | 6 of 70 waits without a clear line or a lit thing | random taps win on Normal: 75 % (under 10); random taps win on Easy: 50 % (under 20); always the hint wins: 82.5 % (under 60); touches without a choice: 25 % (under 25) | **yes** |
+| lantern-dive | **yes** | stranger right 9 of 10 | random taps win on Normal: 11.9 % (under 10) | **yes** |
 | meadowfold | laptop: 5 jumps over 700 px, median 345 px; phone: 7 jumps over 362 px, median 244 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | nebula-aces | laptop: 3 jumps over 700 px, median 270 px; phone: 1 jumps over 362 px, median 166 px | 1 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
 | ochre-horizon | **yes** | **yes** | **yes** | **yes** |
@@ -34,5 +34,5 @@ yes = measured and kept. Everything else says what breaks it.
 | via-tessera | laptop: 19 jumps over 700 px, median 386 px; phone: 4 jumps over 362 px, median 173 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | vinegrave | laptop: 29 jumps over 700 px, median 585 px; phone: 2 jumps over 362 px, median 171 px | stranger right 9 of 10; 58 of 70 waits without a clear line or a lit thing | **yes** | box "The second story and two more temples" half built: write offered true or false; box "Night and day temples" half built: write offered true or false |
 | wickdeep | laptop: 2 jumps over 700 px, median 287 px; phone: 1 jumps over 362 px, median 187 px | stranger right 8 of 10 | **yes** | **yes** |
-| wildhaven | laptop: 37 jumps over 700 px, median 758 px; phone not measured (30 touches) | stranger right 9 of 10; 7 of 54 waits without a clear line or a lit thing | always the hint wins: 67.5 % (under 60) | **yes** |
-| wildmark | laptop: 11 jumps over 700 px, median 451 px; phone: 12 jumps over 362 px, median 243 px | **yes** | always the hint wins: 72.5 % (under 60) | **yes** |
+| wildhaven | phone: 1 jumps over 362 px, median 137 px | stranger right 9 of 10 | **yes** | **yes** |
+| wildmark | laptop: 1 jumps over 700 px, median 316 px; phone: 8 jumps over 362 px, median 213 px | stranger right 9 of 10 | **yes** | **yes** |
