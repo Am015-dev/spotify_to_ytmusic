@@ -404,7 +404,7 @@
    "id": "x1",
    "name": "Rare Visitors (small card pack)",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "on by default (the two cards that are not public are left out and named on its rule page)",
    "items": [
     {
      "what": "Card P: salmon, hawk, fox",
@@ -497,7 +497,7 @@
    "id": "x3",
    "name": "Waymarks (the big box)",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "on by default; quick rules = another way to play, offered in the set-up, off",
    "items": [
     {
      "what": "Tiles",
@@ -835,7 +835,7 @@
    "id": "x4",
    "name": "Far Waymarks (small card pack)",
    "year": 2024,
-   "switch": "off by default, needs Waymarks",
+   "switch": "on by default, needs Waymarks (the card that is not public is left out and named on its rule page)",
    "items": [
     {
      "what": "Waymark cards P1",

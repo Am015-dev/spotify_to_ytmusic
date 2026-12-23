@@ -1,0 +1,8 @@
+# Onyx Atelier: extras on by default (23 Dec 2026)
+
+1. **On:** The Glassworks (4 glass, 17 workshop cards, 8 patrons), from the first visit; one switch on the title, one touch away, remembered under a new key (`oa_extras`). Play says "With 1 extra: The Glassworks" or "Base box only". The start window is gone: glass is explained once on the line of the table, a tap on that line opens its page. The rules book follows the game on the table: 14 pages change or appear with the box, none of them speaks of it without.
+2. **Off, and why:** nothing. The second patron pictures change no rule and stay a choice in Settings. First game, lessons and journey: base box as before; the 12 recorded base games replay move for move.
+3. **Rules checked:** 134 checks for the box, 509 for the base box. There is one box, so there are two mixes; both were played. One real fault found and repaired: with the box the tray could be refilled while it was full, again and again in one turn; 1 of 40 computer games never ended because of it. Now a refill needs an empty space.
+4. **Played:** 180 computer games with the box after the repair, all ended; two whole games by real taps on the final build (402x724, 2048x1146), one base game by taps at 402x724. Title and table looked at in 402x724, 724x402 and 2048x1085. Taps followed the computer's hint, not a person.
+5. **Win rates with the box:** random against Normal 0 of 40, against Easy 0 of 60; hint against Normal 40 % of 40 (the same player on both sides, so this is chance around 50); Easy against Easy 43 %.
+6. **Open:** `build-all.py --quick` stays red as it was before this work, 22 of 27: three missing comparison pictures, and two faults of the journey map (text at the edge of a card, map under its head line).

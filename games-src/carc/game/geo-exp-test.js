@@ -5,8 +5,8 @@ const ctx={console,Math,JSON};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(D+'data.js','utf8')+fs.readFileSync(D+'exp-data.js','utf8')+fs.readFileSync(D+'geo.js','utf8')+';globalThis.__X={TT,buildGeo,tileSVG}',ctx);
 const X=ctx.__X;let fail=0;const check=(ok,msg)=>{if(!ok){fail++;console.log('FAIL',msg)}};
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-const COUNT={wy:30,kr:5,tw:18};
-for(const set of ['wy','kr','tw']){
+const COUNT={wy:30,kr:5,tw:18,hi:18,ci:20};
+for(const set of ['wy','kr','tw','hi','ci']){
   let n=0;
   X.TT.forEach((d,t)=>{if(d.set!==set)return;n+=d.c;
     let g,svg;
@@ -17,7 +17,7 @@ for(const set of ['wy','kr','tw']){
     for(let i=0;i<fs2.length;i++)for(let j=i+1;j<fs2.length;j++)check(dist(fs2[i],fs2[j])>=14,`${d.id} follower spots ${i},${j} only ${dist(fs2[i],fs2[j]).toFixed(1)} apart`);
     check(typeof svg==='string'&&svg.length>0,`${d.id} empty svg`);
     // marks: one per flag, away from the follower spots and inside the tile
-    const want=['vol','wyr','gate','lady','base'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:!!d[k]);
+    const want=['vol','wyr','gate','lady','base','hill','vin'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:!!d[k]);
     const got=(g.marks||[]).map(m=>m.k);
     check(want.every(k=>got.includes(k))&&got.length===want.length,`${d.id} marks ${got} want ${want}`);
     for(const m of g.marks||[]){
