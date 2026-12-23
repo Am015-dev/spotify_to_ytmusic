@@ -1,5 +1,5 @@
 // Shared by the x-*-test.js files (first expansion): loads the engine, small helpers, whole games.
-const TB=require('./src/data.js');for(const f of ['solo-data','x1-data','engine','solo','x1','ai'])try{require('./src/'+f+'.js')}catch(e){if(f!=='x1'||e.code!=='MODULE_NOT_FOUND')throw e}
+const TB=require('./src/data.js');for(const f of ['solo-data','x1-data','engine','solo','x1','x1-ferry','x1-light','x1-kc','x1-table','ai'])if(require('fs').existsSync(__dirname+'/src/'+f+'.js'))require('./src/'+f+'.js');
 const I=TB.internal,F=['nobility','clans','uprising','gathering'];let pass=0,fail=0;
 const T=(n,f)=>{try{f();pass++;console.log('ok   '+n)}catch(e){fail++;console.log('FAIL '+n+': '+(e.message||e)+(process.env.V?'\n'+e.stack:''))}};
 const ok=(c,m)=>{if(!c)throw new Error(m||'not true')},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),(m||'')+' got '+JSON.stringify(a)+', want '+JSON.stringify(b));

@@ -223,7 +223,6 @@ html.bf-wide #bf .rv-pen{font-size:15px}
 #bf .bf-c em.soon{opacity:.8;font-size:max(13px,calc(var(--cs)*.36))!important}
 #bf .bf-c em.soon.on{opacity:1;color:#145c28}
 #bf .bf-lvup{text-align:center;font:800 15px var(--ff);color:#7a4a10;margin:6px 0 2px}
-html:not(.bf-land) #bf.hasrv .bf-sack{top:calc(var(--sat,0px) + 61px);right:12px;padding:1px 6px 1px 3px;font-size:13px}html:not(.bf-land) #bf.hasrv .bf-sack .sg-back{width:18px;height:18px}
 #bf .bf-chip .rv-bd.rv-mini{padding:1px;gap:1px;border-radius:3px;margin:0 2px;flex:none;box-shadow:none}#bf .bf-chip .rv-mini .rv-row{gap:2px}
 #bf .rv-rk .rv-c{background:#c9ad7c}#bf .rv-rk .rv-c.no{background:none;box-shadow:none}
 #bf .rv-row.could{box-shadow:0 0 0 2px rgba(232,162,0,.85)}
@@ -238,21 +237,11 @@ html body .gxt-bub:is([data-step=goal],[data-step=slide],[data-step=keep],[data-
 html body .gxt-bub.gxt-shake .gxh-tx::after{content:none}
 html body .gxt-bub.gxt-nobtn .gxh-tx{padding-right:0}
 
-/* F5: phones keep the rival as one compact row (name, stars, start token); tap it to open the mini board */
-html:not(.bf-wide) #bf .bf-riv:not(.open){padding:2px 10px;margin-top:2px;grid-template-columns:1fr;grid-template-rows:auto;min-height:30px}
-html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-bd,html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-say{display:none}
-html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-hd{grid-column:1;grid-row:1}
-html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-hd::after{content:'▾ board';margin-left:auto;font-size:13px;color:#e9dcc0}
-/* R5: the top chip already says the rival's name and score (UI-BAR 5): the closed row is just the board opener */
-html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-hd>:is(i,b,span){display:none}
-html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-hd::after{content:'▾ Rival board';margin-left:0;order:-1;font-size:14px;color:#fff1c8}
 
 /* IPH: phone playability. Bigger invisible hit areas on table tiles, no overlap between hint, sun label and sack counter, 44px rival row */
 html:not(.bf-wide) #bf .bf-table>.bf-t[data-k]::before{content:'';position:absolute;inset:-4px;border-radius:8px}
 html:not(.bf-wide) #bf .bf-table>.bf-t[data-k^="c_"]::before{inset:-9px}
 html:not(.bf-land) .bf-sunlbl{display:none}
-html:not(.bf-wide) #bf .bf-riv:not(.open){min-height:44px;cursor:pointer}
-html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-hd{padding-right:56px}
 #bf .bf-top{z-index:3}
 /* scenario lessons (lessons.js): the play card is two rows (title bar, then goal beside the buttons) so it fits over the score bar and keeps off the kilns */
 .gxst-card.gxst-play{display:grid;grid-template-columns:1fr auto;grid-template-areas:"hd hd" "goal ft" "hint hint";align-items:center;width:min(312px,calc(100vw - 16px))}
@@ -278,7 +267,7 @@ html.bf-short.bf-land .bf-res .bf-btns{margin-top:8px;flex-direction:column}
 /* the lesson card has its own Hint, minimise and close: no floating Lessons pill over the floor row, no second bulb */
 html.sg-tut .gxst-q.gxst-qfix,html.sg-tut #bf .bf-bw{display:none}
 /* lesson card in its slot (lsnSlot): big text beside the kilns on wide screens, a bottom sheet for kiln results on phones */
-.gxst-card.gxst-inslot{overflow:visible;transition:none!important}   /* docks at once: never drawn a frame at its old spot */
+.gxst-card.gxst-inslot{overflow:visible;transition:none!important}.gxst-card *{transition:none!important}   /* docks at once: never drawn a frame at its old spot */
 .gxst-inslot .gxst-hd{cursor:default}.gxst-inslot .gxst-ib{width:44px;height:44px}.gxst-inslot .gxst-btn{min-height:44px}
 .gxst-inslot .gxst-rule,.gxst-inslot .gxst-msg,.gxst-inslot .gxst-hint{font-size:15px}
 .gxst-card.gxst-inslot.gxst-win{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"hd hd" "say say" "rule rule" "st ft";align-items:center}
@@ -290,23 +279,19 @@ html.bf-wide .gxst-inslot :is(.gxst-goal,.gxst-say){font-size:calc(var(--lf)*1.0
 html.bf-wide .gxst-inslot :is(.gxst-rule,.gxst-msg,.gxst-hint){font-size:var(--lf);margin:2px 16px 6px}
 html.bf-wide .gxst-inslot .gxst-btn{font-size:var(--lf);padding:0 16px}
 html.bf-wide .gxst-inslot.gxst-play .gxst-ft{padding:8px 12px 8px 0;gap:8px}
-html.sg-tut.bf-wide .bf-side{justify-content:flex-end;padding-bottom:14px}   /* room above the board for the card */
 @media (min-width:1024px){.gxst-inslot.gxst-picker{--lf:clamp(17px,1.1vw,23px);font-size:var(--lf)}.gxst-inslot.gxst-picker :is(.gxst-hd b,.gxst-say){font-size:var(--lf)}.gxst-inslot.gxst-picker .gxst-list{max-height:none}.gxst-inslot.gxst-picker .gxst-pick{font-size:var(--lf);min-height:min(56px,7vh)}.gxst-inslot.gxst-picker .gxst-n{font-size:16px}}
 /* the arrow: the first tap of every lesson is on the kiln table to the left */
 html.bf-wide .gxst-inslot.gxst-play::before{content:'';position:absolute;right:100%;top:50%;margin-top:-14px;border:14px solid transparent;border-left-width:0;border-right-color:var(--gxst-head)}
 /* the picker shows all nine lessons */
 @media (max-width:600px) and (min-height:640px){.gxst-list{max-height:min(70vh,480px)}.gxst-pick{margin:1px 0}}
 /* a message banner is small and sits by the rival, not over the kilns: on phones over the rival row, on wide screens above the rival's board */
-.bf-ban.msg{top:-50px}
 #bf .bf-ban.msg b{font-size:19px;padding:4px 14px;max-width:calc(100% - 16px);box-sizing:border-box}.bf-ban.msg small{margin-top:2px;font-size:14px!important}
 html:not(.bf-wide) #bf:not(.hasrv) .bf-ban.msg{top:4px}
-html.bf-wide .bf-ban.msg{left:auto;right:calc(100% + 10px);top:9%;width:calc(var(--rc)*10 + 62px)}
 html.bf-wide #bf .bf-ban.msg b{font-size:22px}
 /* rival wall: the same faded glyphs as yours, so colour slots are told apart by symbol too */
 #bf .rv-c .pr{position:absolute;inset:0;opacity:.55}#bf .rv-c .pr svg{width:100%;height:100%;display:block}#bf .rv-mini .pr{display:none}
 /* the bulb reads over the painted table */
 #bf .bf-bulb{background:#14234d;border-radius:50%;box-shadow:0 0 0 2px #e8c36a,0 2px 6px rgba(0,0,0,.45)}
-html:not(.bf-land) #bf .bf-line .bf-bw{top:-22px}
 /* title: one rival row; the ten portraits live under More options */
 .mbox.start .sg-rvone{display:flex;align-items:center;gap:10px;min-height:48px;padding:2px 14px 2px 4px;border:2px solid #c99a3e;border-radius:26px;background:#fff8e6;color:#3a1a0a;font:700 1rem var(--ff);cursor:pointer}
 .sg-rvone img{width:40px;height:40px;border-radius:50%;object-fit:cover}.sg-rvone span{color:#1f4fa0;text-decoration:underline;font-weight:700}
@@ -314,3 +299,45 @@ html:not(.bf-land) #bf .bf-line .bf-bw{top:-22px}
 @media (min-width:1024px){html.bf-wide #bf .bf-res{max-width:min(560px,100%);padding:20px 24px;font-size:18px}html.bf-wide #bf .bf-res :is(.bf-rs,.bf-rs-h b,.bf-rs-why,.bf-rs-tip,.bf-go){font-size:18px}html.bf-wide #bf .bf-res .bf-rs-t .t{font-size:22px}html.bf-wide #bf .bf-res :is(.bf-rs-h,.bf-rs-r){grid-template-columns:1fr repeat(var(--n),92px)}}
 /* very wide screens: text grows with the board */
 @media (min-width:1600px){html.bf.bf-land .bf-say{font-size:27px}html.bf .bf-chip,html.bf .bf-chip .bf-sc{font-size:23px}html.bf-wide #bf .rv-hd{font-size:22px}html.bf-wide #bf .rv-say,html.bf-wide #bf .rv-say b,html.bf-wide #bf .bf-pl,html.bf-land .bf-sunlbl{font-size:19px}html.bf-wide #bf .bf-rn,html.bf-wide #bf .bf-fll{font-size:21px}}
+
+/* ===== one table (23 Dec): kilns in two rows, right under them the line, right under it my racks. The rival's board is always open: above the kilns on a phone, at the right on a laptop.
+   Sizes come from bfSizes (ui9.js): --cs my cells, --rc the rival's cells, --th the kiln table. Nothing changes size during a turn. */
+html:not(.bf-land) #bf .bf-mid{justify-content:flex-start}
+html:not(.bf-land) #bf .bf-table{flex:none;height:var(--th);margin:4px 6px 0}
+html:not(.bf-land) #bf .bf-side{padding:0 4px 4px}
+html:not(.bf-land) #bf .bf-line,html:not(.bf-land) #bf .bf-line:has(.bf-bossb){position:static;height:50px;pointer-events:auto}
+html:not(.bf-land) #bf .bf-line .bf-bw{position:static}
+#bf .bf-sayw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:0 1 auto;min-width:0;background:rgba(10,20,50,.84);border-radius:14px;padding:2px 12px}
+#bf .bf-sayw .bf-say,html.bf-land #bf .bf-line .bf-say{background:none;padding:0;max-width:100%}
+#bf .bf-did{font:700 14px/1.15 var(--ff)!important;color:#dfe8ff;max-width:100%;text-align:center;overflow-wrap:anywhere}
+#bf .bf-did.help{color:#ffd98a}
+html:not(.bf-wide) #bf .bf-riv{margin:4px 6px 0;padding:5px 8px;column-gap:10px;height:calc(var(--rc)*6 + 28px);box-sizing:border-box;overflow:hidden}
+html:not(.bf-wide) #bf .rv-hd{font-size:16px}html:not(.bf-wide) #bf .rv-say,html:not(.bf-wide) #bf .rv-say b{font-size:14px}
+html:not(.bf-land):not(.bf-short) #bf .bf-me :is(.bf-row,.bf-rack,.bf-floor,.bf-fl){min-height:41px}
+html.bf-short:not(.bf-land) #bf .bf-me :is(.bf-row,.bf-rack,.bf-floor,.bf-fl){min-height:38px}
+html:not(.bf-land) #bf .bf-sack{top:calc(var(--sat,0px) + 52px);right:12px;padding:1px 6px 1px 3px;font-size:14px}html:not(.bf-land) #bf .bf-sack .sg-back{width:18px;height:18px}
+#bf .rv-row.new{box-shadow:0 0 0 2px #ff9d2e,0 0 8px #ff9d2e}
+/* the glow of rack 5 lies over its wooden frame */
+#bf .bf-row.ok .bf-rack{outline:3px solid #ffc63a;outline-offset:1px;z-index:1}#bf .bf-row.ok:last-of-type .bf-rack,#bf .bf-row.ok .bf-rack:not(:has(>.bf-c.no)){outline-width:4px;outline-offset:4px;box-shadow:0 0 16px 7px rgba(255,198,58,.9)}
+.bf-ban.msg{top:-46px}
+html.bf-wide .bf-ban.msg{left:calc(100% + 22px);right:auto;top:-6px;width:calc(var(--rc)*10 + 40px)}
+html.bf-wide #bf .bf-mid{display:grid;grid-template-columns:auto auto;grid-template-rows:var(--th) auto;justify-content:center;align-content:center;gap:0 22px}
+html.bf-wide #bf .bf-table{grid-area:1/1;margin:0;height:var(--th);min-width:0}
+html.bf-wide #bf .bf-side{grid-area:2/1;padding:0;justify-content:flex-start}
+html.bf-wide #bf .bf-riv{grid-area:1/2/3/3;align-self:start;align-content:start;height:calc(var(--rc)*6 + 178px);overflow:hidden;margin:0;width:auto;box-sizing:border-box;grid-template-rows:auto auto minmax(60px,auto)}
+html.bf-wide #bf .bf-line{height:64px;justify-content:flex-start;width:calc(var(--cs)*10.45 + 40px)}
+html.bf-wide #bf .bf-did{font-size:17px!important}html.bf.bf-wide #bf .bf-say{font-size:23px}
+html.bf-wide #bf .bf-sunlbl{transform:translate(-50%,-50%);box-sizing:border-box}
+html.bf-wide #bf .rv-say{width:calc(var(--rc)*10 + 30px)}
+html:not(.bf-land) #bf .bf-me{align-self:stretch;box-sizing:border-box}
+#bf .bf-pool .bf-pl{top:-11px;bottom:auto;z-index:3}
+#bf .rv-say .bf-chs{position:static;display:flex;gap:5px;margin-top:6px}#bf .rv-say .bf-chs i{color:#fff}
+html.bf-wide #bf .bf-table .bf-chs{grid-template-columns:repeat(3,36px);gap:8px 6px}
+.jy-sg span{display:block;font-weight:500}.mbox .jy-sg{display:block;text-align:center}
+@media (min-width:900px) and (min-height:600px){html body .mbox.start.jy-quick{height:calc(100dvh - 56px);max-height:calc(100dvh - 56px);box-sizing:border-box;margin:auto}}   /* the page of options keeps its size when More options opens */
+html.bf-land:not(.bf-wide) #bf .bf-line{padding-right:74px;box-sizing:border-box;height:44px}
+/* the lesson windows: the same paper, navy and gold as the game */
+:root{--gxst-head:#1b2f63;--gxst-on:#fff1c8;--gxst-bg:#fff8e6;--gxst-ink:#3a1a0a;--gxst-mute:#6a4a2a;--gxst-acc:#c99a3e;--gxst-ok:#2f7d46;--gxst-bad:#a8431f}
+html body .gxst-card{border:2px solid #c99a3e;box-shadow:0 0 0 2px #12204a,0 10px 28px rgba(0,0,0,.5)}
+html body .gxst-btn{border-color:#c99a3e}html body .gxst-btn.pri{background:#a8391a;border-color:#a8391a;color:#fff8ec}
+@media (max-width:1023px){html body .gxst-card.gxst-picker{left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(380px,94vw)}}

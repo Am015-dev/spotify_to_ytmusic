@@ -211,7 +211,7 @@
 | Farmers 3 per finished town | exception: A besieged finished town pays double (6, with hog 8) | missing |  |
 | Followers stay until scoring | adds: At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home | missing |  |
 
-### The wyrm and the lady (2005, off by default (More players and boxes)): incomplete
+### The wyrm and the lady (2005, off by default (More players and boxes)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -237,7 +237,7 @@
 | With x3 | combination: Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog | in | x7-test.js |
 | With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | in | x9-test.js |
 | With x17 | combination: The wyrm cannot eat keep figures; the sprite may not stand in a keep (official clarification) | in | x17-test.js |
-| With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | missing |  |
+| With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | in | x41-test.js |
 
 ### River (second set) (2005, off by default): not started
 
@@ -271,8 +271,8 @@
 | Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | in | x9-test.js |
 | Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | in | x9-test.js |
 | Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | in | x9-test.js |
-| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except the shepherd (x34) and the capital (x5) | x9-test.js, x11-test.js |
-| With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | missing |  |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except the capital (x5) | x9-test.js, x11-test.js |
+| With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | in | x41-test.js |
 
 ### Magazine river set (second publisher) (2006, off by default): not started
 
@@ -412,10 +412,10 @@
 | Final scoring | adds: Unpaid keep 0; a keep is worth 4 to farmers and cuts fields | in | x17-test.js |
 | Draw | adds: A bazaar tile: after your turn draw as many tiles as players (skip if too few left); left neighbour picks one and bids, others raise or pass once; picker buys from or sells to the top bidder; winner of a tile is out; last tile free; then place in order from the first buyer. No follower on the bazaar; an auctioned bazaar starts no new auction; scores may go below 0 | in | x17-test.js |
 | Bazaar variant | adds: No bidding: from the left each takes and places one of the drawn tiles | missing |  |
-| With x2/x3/x11/x41 | combination: Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5 | part: all in except the showmaster (x41) and vineyard extras (x34) | x17-test.js |
+| With x2/x3/x11/x41 | combination: Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5 | in | x17-test.js |
 | With x3 | combination: The extra turn comes first, then the auction (the annotated rule book, clarified 2013) | in | x17-test.js |
 | With x7 | combination: A wyrm tile placed during an auction moves the wyrm at once | in | x17-test.js |
-| With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | part: hills and vineyards; the circus is still to come | x17-test.js |
+| With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | in | x41-test.js |
 
 ### Field signs (first set) (2010, off by default): not started
 
@@ -638,36 +638,36 @@
 | Farmers | exception: A finished besieged town pays double | missing |  |
 | Turn | adds: A monastery touching a besieger tile lets one knight go home at turn end | missing |  |
 
-### Hills, flocks and vineyards (2014, off by default): not started
+### Hills, flocks and vineyards (2014, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 18 | 0 | missing | BOOK |
-| of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary | 18 | 0 | missing | LIST |
-| Flock tokens | 18 | 0 | missing | BOOK |
-| of these: 1 sheep | 4 | 0 | missing | BOOK |
-| of these: 2 sheep | 5 | 0 | missing | BOOK |
-| of these: 3 sheep | 5 | 0 | missing | BOOK |
-| of these: 4 sheep | 2 | 0 | missing | BOOK |
-| of these: wolf | 2 | 0 | missing | BOOK |
-| Bag | 1 | 0 | missing | BOOK |
-| Shepherds | 6 | 0 | missing | BOOK |
+| Land tiles | 18 | 18 | in: 8 faces from the public rules, 10 faces ours | BOOK |
+| of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary | 18 | 18 | in | LIST |
+| Flock tokens | 18 | 18 | in | BOOK |
+| of these: 1 sheep | 4 | 4 | in | BOOK |
+| of these: 2 sheep | 5 | 5 | in | BOOK |
+| of these: 3 sheep | 5 | 5 | in | BOOK |
+| of these: 4 sheep | 2 | 2 | in | BOOK |
+| of these: wolf | 2 | 2 | in | BOOK |
+| Bag | 1 | 1 | in: the draw is random | BOOK |
+| Shepherds | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Place a follower | adds: Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home | missing |  |
-| Turn | adds: When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown | missing |  |
-| Joined flocks | adds: Wolf empties all; driving home pays every shepherd of the field the whole total | missing |  |
-| Closed field | adds: A field fully closed by roads and towns drives home at once | missing |  |
-| Final scoring | adds: Flocks still out score 0 | missing |  |
-| Draw a tile | adds: A hill tile gets a second unseen tile under it (that tile is out of the game) | missing |  |
-| Majority | exception: Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too) | missing |  |
-| Monastery 9 | adds: +3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot | missing |  |
-| With x2/x3/x11/x41 | combination: Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills | missing |  |
-| With x7 | combination: Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd | missing |  |
-| With x9 | combination: Shepherds cannot be captured | missing |  |
-| With x11 | combination: No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards | missing |  |
-| With x17 | combination: Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing | missing |  |
+| Place a follower | adds: Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home | in | x34-test.js |
+| Turn | adds: When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown | in | x34-test.js |
+| Joined flocks | adds: Wolf empties all; driving home pays every shepherd of the field the whole total | in | x34-test.js |
+| Closed field | adds: A field fully closed by roads and towns drives home at once | in | x34-test.js |
+| Final scoring | adds: Flocks still out score 0 | in | x34-test.js |
+| Draw a tile | adds: A hill tile gets a second unseen tile under it (that tile is out of the game) | in | x34-test.js |
+| Majority | exception: Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too) | in | x34-test.js |
+| Monastery 9 | adds: +3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot | in | x34-test.js |
+| With x2/x3/x11/x41 | combination: Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills | in | x41-test.js |
+| With x7 | combination: Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd | in | x34-test.js |
+| With x9 | combination: Shepherds cannot be captured | in | x34-test.js |
+| With x11 | combination: No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards | in | x34-test.js |
+| With x17 | combination: Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing | in | x34-test.js |
 
 ### Famous monasteries (first country set) (2014, off by default): not started
 
@@ -740,34 +740,34 @@
 | Place a follower | adds: On the tower tile as road, town or field follower, never on the tower | missing |  |
 | Scoring | adds: When your road or town with a follower on the tower tile finishes, you also score the tower over its 3x3: 2 per follower, or 2 per banner, or 3 per monastery, or 1 per tile with a road, or 1 per tile with town; farmers never trigger | missing |  |
 
-### The big tent (2017, off by default): not started
+### The big tent (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 20 | 0 | missing | LIST |
-| of these: circus tiles | 12 | 0 | missing | LIST |
-| of these: acrobat tiles | 8 | 0 | missing | LIST |
-| Animal tokens | 16 | 0 | missing | LIST |
-| of these: worth 7 | 1 | 0 | missing | LIST |
-| of these: worth 6 | 2 | 0 | missing | LIST |
-| of these: worth 5 | 3 | 0 | missing | LIST |
-| of these: worth 4 | 5 | 0 | missing | LIST |
-| of these: worth 3 | 4 | 0 | missing | LIST |
-| of these: worth 1 | 1 | 0 | missing | LIST |
-| Tent | 1 | 0 | missing | LIST |
-| Showmaster figures | 6 | 0 | missing | LIST |
+| Land tiles | 20 | 20 | in: faces ours, only the counts are published | BOOK |
+| of these: circus tiles | 12 | 12 | in: faces ours, only the counts are published | BOOK |
+| of these: acrobat tiles | 8 | 8 | in: faces ours, only the counts are published | BOOK |
+| Animal tokens | 16 | 16 | in | BOOK |
+| of these: worth 7 | 1 | 1 | in | BOOK |
+| of these: worth 6 | 2 | 2 | in | BOOK |
+| of these: worth 5 | 3 | 3 | in | BOOK |
+| of these: worth 4 | 5 | 5 | in | BOOK |
+| of these: worth 3 | 4 | 4 | in | BOOK |
+| of these: worth 1 | 1 | 1 | in | BOOK |
+| Tent | 1 | 1 | in | BOOK |
+| Showmaster figures | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Animal tokens stacked face down; each player gets a showmaster | missing |  |
-| Circus tile | adds: First one gets a hidden token and the tent; no follower on the circus spot; spots close roads and cut fields | missing |  |
-| Turn | adds: Next circus tile: score finished features, reveal the token, each figure on the 3x3 round the tent scores its value and stays; tent moves to the new tile with a new token; once more before final scoring | missing |  |
-| Place a follower | adds: Acrobat tile has 2 spots; also usable when you later place next to it; a third on top completes the stack (mixed colours, followers only) | missing |  |
-| Turn | adds: Instead of placing, score any full stack: 5 per acrobat to its owner | missing |  |
-| Final scoring | adds: Every acrobat 5 | missing |  |
-| Majority | adds: Showmaster works as a follower; when scored or at the end also 2 per circus/acrobat tile on or round it, even without the majority; never an acrobat | missing |  |
-| With x2/x3/x11 | combination: Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not | missing |  |
-| With x17 | combination: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17 | missing |  |
+| Set-up | adds: Animal tokens stacked face down; each player gets a showmaster | in | x41-test.js |
+| Circus tile | adds: First one gets a hidden token and the tent; no follower on the circus spot; spots close roads and cut fields | in | x41-test.js |
+| Turn | adds: Next circus tile: score finished features, reveal the token, each figure on the 3x3 round the tent scores its value and stays; tent moves to the new tile with a new token; once more before final scoring | in | x41-test.js |
+| Place a follower | adds: Acrobat tile has 2 spots; also usable when you later place next to it; a third on top completes the stack (mixed colours, followers only) | in | x41-test.js |
+| Turn | adds: Instead of placing, score any full stack: 5 per acrobat to its owner | in | x41-test.js |
+| Final scoring | adds: Every acrobat 5 | in | x41-test.js |
+| Majority | adds: Showmaster works as a follower; when scored or at the end also 2 per circus/acrobat tile on or round it, even without the majority; never an acrobat | in | x41-test.js |
+| With x2/x3/x11 | combination: Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not | in | x41-test.js |
+| With x17 | combination: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17 | in | x41-test.js |
 
 ### Fair-city markets (2017, off by default): not started
 

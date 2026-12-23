@@ -250,10 +250,13 @@
   var MARK = { up: '<path d="M5 13l5-6 5 6"/>', down: '<path d="M5 7l5 6 5-6"/>', river: '<path d="M3 10c2.300-3 4.600 3 7 0s4.600 3 7 0"/>' };
   function mark(k) { return svg(MARK[k] || '<circle cx="10" cy="10" r="1.6"/>', 0, 'mark'); }
   function tagHTML(x, y, w) { return '<span class="who" style="left:' + (x + w / 2 - 40) + 'px;top:' + (y - 15) + 'px;background:' + COL[(U.view || U.G).seats[U.tagBy].color] + '">' + NAMES[U.tagBy] + '</span>'; }
+  function lay(G) {   // wide table: the Gem box stands at the height of the hand; in the later chapters their own panel has that place
+    if (L.port) return; var d = G.stage ? 0 : 152; L.tray.y = 50 + d; L.ghead.y = 58 + d; L.gems.y = 90 + d; L.gems.fy = 63 + d; L.fav.y = 303 + d;
+  }
   function render() {
     if (!U.view) U.me = U.G.solo && !U.G.over ? U.G.cur : U.G.solo ? U.me : 0;
     names();
-    var G = U.view || U.G, T = targets(), h = [], S0 = G.seats[U.me], ord = [], k, x5 = X();
+    lay(U.G); var G = U.view || U.G, T = targets(), h = [], S0 = G.seats[U.me], ord = [], k, x5 = X();
     for (var s = 1; s < G.np; s++) ord.push((U.me + s) % G.np);
     // the printed board
     var bz = L.board, r0 = U.show ? U.show.rows[0] : 0, by = shows('wake') ? bz.y : L.rows[r0].y - 9, be = shows('river') ? bz.y + bz.h : L.rows[2].y + L.ch + 9;
@@ -273,7 +276,7 @@
     if (shows('mates')) ord.forEach(function (s, i) {
       var S = G.seats[s], x = zs.x + (zs.col ? 0 : i * (mw + zs.gap)), y = zs.y + (zs.col ? i * (mh + zs.gap) : 0), P = L.port;
       var reveal = G.solo || (G.reveal >= 0 && G.turn - G.reveal <= 1), cw = P ? 22 : 54, ch = P ? 32 : 78, hy = P ? 3.5 : Math.max(66, mh / 2 - 30), span = P ? 20 : 54, wide = mw > 200, hx = !P ? 12 : wide ? 190 : Math.max(58, mw - 82), lf = U.clear.left(S);
-      h.push('<div class="seat' + (G.cur === s && !G.over && !U.cap ? ' active' : '') + (T.seats[s] ? ' tgt soft' : T.decks[s] ? ' tgt' : '') + '" style="' + pos(x, y, mw, mh) + ';--sc:' + COL[S.color] + '" data-seat="' + s + '"><span class="sname">' + NAMES[s] + '</span><span class="left' + (lf <= U.clear.LOW ? ' low' : '') + (wide ? ' w' : '') + '">' + (T.seats[s] ? (wide ? 'Give it: 1 Favor' : 'give it') : lf + (lf === 1 ? ' card' : ' cards') + (wide ? ' left' : '')) + '</span>');
+      h.push('<div class="seat' + (G.cur === s && !G.over && !U.cap ? ' active' : '') + (T.seats[s] ? ' give' : T.decks[s] ? ' tgt' : '') + '" style="' + pos(x, y, mw, mh) + ';--sc:' + COL[S.color] + '" data-seat="' + s + '"><span class="sname">' + NAMES[s] + '</span><span class="left' + (lf <= U.clear.LOW ? ' low' : '') + (wide ? ' w' : '') + '">' + (T.seats[s] ? (wide ? 'Give it: 1 Favor' : 'give it') : lf + (lf === 1 ? ' card' : ' cards') + (wide ? ' left' : '')) + '</span>');
       var hs = S.hand.length, st = hs > 1 ? Math.min(P ? 8 : 27, span / (hs - 1)) : 0;
       if (!P || wide || reveal) S.hand.forEach(function (c, q) { h.push(cardHTML(c, hx + q * (reveal && P ? Math.min(23, 46 / Math.max(1, hs - 1)) : st), hy, cw, ch, { back: !reveal, cls: 'mini' })); });
       if (!(reveal && P)) {
@@ -355,7 +358,7 @@
       var j = 0, by1 = null, R = d === 3 ? null : G.rows[d], at = R ? Math.min(R.w - 1, R.cards.length) : Math.min(4, G.river.length), sx = L.cx + at * (R ? (R.w > 7 ? L.cstep * 7 / R.w : L.cstep) : L.rstep), sy = (R ? L.rows[d].y + L.ch : ry + L.ph) - 32;
       G.seats.forEach(function (S, s) { S.discs.forEach(function (v, k) { if (v !== d) return; h.push(stoneHTML(s, k, sx - 3 + (j % 2) * 24, sy - Math.floor(j / 2) * 30, 32, { cls: 'placed' })); if (s !== U.me && by1 == null) by1 = s; j++; }); });
       var sp = R ? R.w - R.et.length - R.cards.length - 1 : 4 - G.river.length, sw = R ? (R.w > 7 ? L.cstep * 7 / R.w : L.cstep) : L.rstep;
-      if (by1 != null && sp > 0 && !U.sel.length && (!R || !R.closed)) h.push('<div class="cue plan" style="--sc:' + COL[G.seats[by1].color] + ';' + pos(sx + 27 + (j > 1 ? 24 : 0), sy + 5, sp * sw, 22) + '">' + NAMES[by1] + '’s plan</div>');
+      if (by1 != null && sp > (L.port ? 1 : 0) && !U.sel.length && (!R || !R.closed)) h.push('<div class="cue plan" style="--sc:' + COL[G.seats[by1].color] + ';' + pos(sx + 27 + (j > 1 ? 24 : 0), sy + 5, sp * sw, 22) + '">' + NAMES[by1] + '’s plan</div>');
     });
     // Gem recipes: paper slips, each with its cut gem until it is made
     if (x5 && x5.recipes(G, L, T, pos, h)) { }
@@ -409,7 +412,7 @@
     var can = [T.river && 'River', gem && 'Gem', seat != null && NAMES[+seat]].filter(Boolean);
     if (c.k === 'w') return 'Lay it on a coloured skull';
     if (curse) { var cw = U.clear.blocked(G, c); why = ED.ETERNALS[ED.gemAt(G, cw.w).id].name + ' stops ' + curseShort(ED.gemAt(G, cw.w).id).replace(/^no /, '').replace(' or ', ' and '); }
-    return why + '. ' + (can.length ? 'Still open: ' + can.join(', ') + '.' : 'Pick another card.');
+    return why + '. ' + (can.length ? 'Use ' + can.join(', ').replace(/, ([^,]*)$/, ' or $1') + '.' : 'Pick another card.');
   }
   function prompt() { U.clear.picked = 0;
     var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';

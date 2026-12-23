@@ -56,18 +56,16 @@
   "litjs": "T2.myTurn()&&!DIR.busy()?Object.keys(T2.tg&&T2.tg.r||{}).map(function(r){return [].slice.call(document.querySelectorAll('[data-tap=\"r:'+r+'\"]')).pop()}):[]"
  },
  "sunglaze": {
-  "play": "Quick game against Tamsin (Easy), without orders",
-  "start": [
-   "Quick game",
-   "Play without"
-  ],
-  "line": ".bf-say",
-  "lit": ".bf-row.ok,.bf-fl.ok,.bf-slot.glow,.glow,[data-bfrow].ok",
-  "can": ".bf-t[data-k^=\"f\"],.bf-t[data-k^=\"c\"]:not(.cr)",
-  "canIf": "!UI.sel&&G.phase==='offer'",
-  "mine": "!BF.busy&&!!me()",
-  "move": "[G.round,G.logN]",
-  "over": "!!G.over",
+  "play": "Play: the box game against one computer player on Easy, extras as offered",
+  "start": ["[data-ui=\"start\"]"],
+  "line": ".bf-line .bf-say",
+  "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
+  "go": ".bf-floor.ok,.bf-line button.big",
+  "can": ".bf-table .bf-t.nofit",
+  "pop": ".mbox",
+  "mine": "typeof G!=='undefined'&&!!G&&!UI.modal&&!BF.busy&&!!me()",
+  "move": "[G.logN]",
+  "over": "G&&!!G.over",
   "sim": {
    "init": "UI.sim=1;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:[level,level],ex:UI.setup.ex});return {}",
    "mine": "sideToAct()===0",
@@ -160,16 +158,16 @@
   }
  },
  "meadowfold": {
-  "play": "Play now (one rival)",
-  "start": [
-   "Play now"
-  ],
-  "line": "#line b,#line",
-  "lit": ".glow,.acard.playable,.acard.ready,.htok",
-  "go": "#goOn,#takeB,#endB",
-  "mine": "myTurn()||!!UI.go",
-  "move": "[G.cur,G.seats[0].turns]",
-  "over": "!!G.over",
+  "play": "Play now: you and one computer player on Easy, base box or as offered",
+  "start": ["#goB"],
+  "line": "#line",
+  "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
+  "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
+  "can": "#strip .acard.playable,.htok:not(.sel):not(:disabled)",
+  "pop": ".gx-drawer.on",
+  "mine": "typeof G!=='undefined'&&!!G&&(myTurn()||!!UI.go)",
+  "move": "[G.round,G.cur,!!UI.busy]",
+  "over": "G&&G.over",
   "sim": {
    "init": "E.newGame({np:2,seats:[{human:true},{ai:level}]});return {}",
    "mine": "G.cur===0",
@@ -267,7 +265,7 @@
   "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
   "go": "#pacts .btn",
   "pop": "#choice:not(.hidden),#obcard.on",
-  "popline": ".aim,h2,h3",
+  "popline": ".aim,.ctext",
   "skip": "^(menu|hint|undo|new here)",
   "pri": ".primary",
   "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
@@ -289,7 +287,7 @@
   "query": "&gfx=low"
  },
  "hollowbough": {
-  "play": "Play: a whole game against one computer player, all extra boxes off",
+  "play": "Play: a whole game against one computer player, the four extras as offered",
   "start": [
    "[data-a=\"play\"]"
   ],
@@ -302,7 +300,7 @@
   "move": "[G.turn,G.cur]",
   "over": "G&&G.phase==='over'",
   "sim": {
-   "init": "({G:HB.newGame({players:[{name:'A',ai:level},{name:'B',ai:level}],seed:seed}),me:seed%2})",
+   "init": "({G:HB.newGame({players:[{name:'A',ai:level},{name:'B',ai:level}],seed:seed,boxes:{ridge:true,lodgers:true,players:true,plans:true}}),me:seed%2})",
    "mine": "HB.actor(S.G)===S.me",
    "legal": "var a=HB.moves(S.G,S.me),b=a.filter(function(m){return m.type!=='pass'});return b.length?b:a",
    "rival": "HB.AI.choose(S.G,1-S.me,level)",
@@ -343,12 +341,12 @@
   "start": [
    "#tvs"
   ],
-  "play": "two players, small map, Normal",
+  "play": "two players, small map, Normal, all five boxes on as offered",
   "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
   "move": "G.turn",
   "over": "!!G&&G.phase!=='play'",
   "sim": {
-   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2})}",
+   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2,salt:1,forum:1,forum8:1,fish:1,venus:1})}",
    "mine": "VT.sideToAct(S.G)===0",
    "legal": "return VT.validMoves(S.G)",
    "rival": "VAI.choose(S.G,level)",
