@@ -28,7 +28,7 @@ function optsOn() { return OPTS.filter(function (o) { return UI.opt[o.k] && !shu
 function seatChoices() { return [1, 2, 3, 4, 5, 6]; }
 function mapList() { return D.mapsFor(UI.np).filter(function (m) { return !D.MAPS[m].SEAS || !(UI.opt.lone || UI.opt.third); }); }   // Nemo has no rules for the Open Sea
 function mapNow() { var m = mapList(); return m.indexOf(UI.map) >= 0 ? UI.map : m[0]; }   // a surprise shows the first map until the game starts
-function mapPick() { var m = mapList(); return UI.map === 'any' ? m[Math.floor(Math.random() * m.length)] : mapNow(); }
+function drawMap() { var m = mapList(); return UI.map === 'any' ? m[Math.floor(Math.random() * m.length)] : mapNow(); }
 function boxLine() {
   var on = optsOn(), b = on.filter(function (o) { return o.box || o.alt; }), r = on.filter(function (o) { return !o.box && !o.alt; }), low = function (o) { return o.n.toLowerCase(); };
   return (b.length ? 'With ' + word(b.length, 'extra', 'extras') + ': ' + b.map(low).join(', ') + '.' : 'Base box only.') + (r.length ? ' Rules: ' + r.map(low).join(', ') + '.' : '');
@@ -59,12 +59,11 @@ var FIRSTS = [
   { k: 'tile', p: 'forum', t: 'New: you own a forum tile. The Forum button shows it.', on: function (pi) { return !G.pend && G.forum && !G.auc && (G.pl[pi].tiles || []).length; } },
   { k: 'again', p: 'partners', t: 'New: the Scholar. He repeats the card you played last.', on: function (pi) { return !G.pend && G.pl[pi].disc.length && G.pl[pi].hand.indexOf(D.SCHOLAR) >= 0; } },
   { k: 'salt', p: 'salt', t: 'New: salt. It stands for any good you lack.', on: function (pi) { return G.pl[pi].goods.salt > 0; } }];
-var _rpBoxes = renderPrompt;
-renderPrompt = function () {
-  _rpBoxes(); if (!G || G.phase !== 'play' || UI.learn || UI.busy || testing() || UI.sel != null || window.GXST_LESSON()) return; var pi = VT.sideToAct(G); if (!isHuman(pi)) return;
+function firstNote() {   // called by renderPrompt (ui3.js)
+  if (!G || G.phase !== 'play' || UI.learn || UI.busy || testing() || UI.sel != null || window.GXST_LESSON()) return; var pi = VT.sideToAct(G); if (!isHuman(pi)) return;
   var at = G.seed + ':' + G.turn, f = UI._first && UI._first.at === at ? UI._first.f : null, seen = (LS.get('firsts') || '').split(',');
   if (!f) { f = FIRSTS.filter(function (x) { return seen.indexOf(x.k) < 0 && x.on(pi); })[0]; if (!f) return; UI._first = { at: at, f: f }; LS.set('firsts', seen.concat(f.k).filter(Boolean).join(',')); }
   else if (!f.on(pi)) return;
   ['#prompt small', '#ptrow'].forEach(function (q) { var e = $(q); if (e) e.remove(); });   // it takes the place of the other small line and of the points row
   $('#prompt').insertAdjacentHTML('beforeend', '<small class="first">' + f.t + ' <button type="button" class="lnk" data-gxr-open="' + f.p + '">Rule</button></small>');
-};
+}

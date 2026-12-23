@@ -121,7 +121,7 @@ const PAGES = [
     ['line', 'Songs score at the end. When the last song is gone, nobody climbs any more.'],
     ['note', 'All four skies lie open from the start. The sky of your own season changes your climbs.']] },
   { id: 'ridge2', title: 'The Bell Ridge: its cards, and solo', blocks: HB.RIDGE.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
-    ['line', 'Solo: at each of his Prepares the bear stacks a cairn on the lowest free ledge.']]), size: CARD },
+    ['line', 'Solo: at each of his Prepares the bear stacks a cairn on the lowest free ledge and sings: 5 more points.']]), size: CARD },
   { id: 'fair', title: 'Extra box: The Harvest Fair', blocks: [
     ['line', 'Switch it on at the title. Four contests stand at the fair, and 10 more cards join the deck.'],
     ['step', '<b>Enter a card</b>, instead of a worker or a card: give 1 hand card to a contest and take its gift. Twice a season, at most 3 cards at one contest.'],
@@ -158,7 +158,7 @@ const PAGES = [
     ['line', 'Its points are yours, and you get its gift at once.'],
     ['note', 'A plan you never finish scores nothing. Solo: the bear gets 3 points for each one you leave.']] },
   { id: 'about', title: 'About this version', blocks: [
-    ['line', 'This is the base game with solo play. The extra boxes are our own design and can be mixed as you like.'],
+    ['line', 'This is the base game with solo play. The extra boxes are our own design and can be mixed as you like. The title says which ones are on.'],
     ['line', 'Names, pictures, texts and the story are ours.'],
     ['heading', 'Changes in this version'],
     ['line', 'Resources never run out. Mossgrave Glade and Quietstone Cloister take a second worker with their critter.'],

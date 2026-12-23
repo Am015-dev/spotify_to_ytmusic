@@ -36,9 +36,25 @@ function renderDrawers() {
   if (GX.open === 'rivald') renderRival();
 }
 // ---- start screen
-// the add-on boxes switched on at the title (remembered on this device)
+// the add-on boxes in play, chosen on the title and remembered on this device (key hb_boxes2). All boxes at once double the length of a game (144 turns, not 69) and need
+// more tabs than a phone shows, so a new player starts with what we would put on a real table: one big box and the three small packs (86 turns)
+const BOXPICK = ['ridge', 'lodgers', 'players', 'plans'], BIGBOX = ['water', 'ridge', 'fair', 'rails', 'fog'];
 const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
-function boxesOn() { try { return JSON.parse(localStorage.getItem('hb_boxes') || '{}') || {}; } catch (e) { return {}; } }
+const boxSet = l => Object.fromEntries(HB.EXTRA.map(e => [e.box, l.includes(e.box)]));
+function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return b; } catch (e) { } return boxSet(BOXPICK); }
+function boxLine() { const on = HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
+function boxWhy() { const n = BIGBOX.filter(b => boxesOn()[b]).length; return n > 1 ? n + ' big boxes: a longer game, more tabs to look at.' : 'One big box at a time keeps the game short. All extras take twice as long.'; }
+// the first time something of a box can be used: one line under the prompt, once on this device, one per turn; its rules are one tap away
+const BOXNEW = { plans: 'New: two secret Plans. Meet them for points.', ridge: 'New: Ridge. Pay goods, climb, score.', water: 'New: Stream. Sail to landings for rewards.', fair: 'New: Fair. Enter spare cards for points.', rails: 'New: Train. Deliver parcels for points.', fog: 'New: Fog. Catch wisps, buy wonders.' };
+function boxNew() {
+  if (!G || !G.x || UI.cards.length || G.q || UI.hold || !UI.cfg || !UI.cfg.boxes || /[?&]scn=/.test(location.search)) return null;
+  const s = HB.actor(G), at = G.turn + ':' + s; if (s < 0 || G.players[s].ai) return null; if (UI.boxNote && UI.boxNote.at === at) return UI.boxNote;
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem('hb_seen') || '{}'); } catch (e) { }
+  const mm = myMoves(), own = G.players[s].hand.concat(G.meadow.filter(c => c != null && c >= 0)), k = Object.keys(BOXNEW).concat('lodgers', 'players').filter(b => UI.cfg.boxes[b] && !seen[b]).find(b => b === 'plans' || (BOXNEW[b] ? mm.some(m => m.box === b) : own.some(c => cdef(c).box === b)));
+  if (!k) return null; seen[k] = 1; try { localStorage.setItem('hb_seen', JSON.stringify(seen)); } catch (e) { }
+  return UI.boxNote = { at, t: BOXNEW[k] || 'New: ' + cdef(own.find(c => cdef(c).box === k)).name + ', a pack card.', page: BOXNEW[k] ? k : 'packs' };
+}
+
 function renderStart() {
   const s = $('#start'); s.hidden = false; s.innerHTML = '';
   if (NET.on) { netStartScreen(s); return; }
@@ -46,7 +62,7 @@ function renderStart() {
   const seg = (l, key, vals, fmt) => h('div.seg', h('span.lbl', l), vals.map(v => h('button.chipb' + (o[key] === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': key, 'data-v': v, type: 'button' }, fmt ? fmt(v) : v)));
   // one way in, one way to play, one journey; everything else waits under More
   const first = firstTime() && !tutDone() && typeof GXT !== 'undefined', learn = (t, sub, big) => h('button.sbtn' + (big ? '.big' : ''), { 'data-a': 'learn', type: 'button' }, h('b', t), sub ? h('span', sub) : null);
-  const play = h('button.sbtn' + (first ? '' : '.big'), { 'data-start': 'play', 'data-a': 'play', type: 'button' }, h('b', 'Play'), h('span', 'A whole game against the computer'));
+  const play = h('button.sbtn' + (first ? '' : '.big'), { 'data-start': 'play', 'data-a': 'play', type: 'button' }, h('b', 'Play'), h('span', boxLine().replace(/:.*/, '') + ', against the computer'));
   const more = (t, m, sub) => h('button.sbtn', { 'data-a': 'start', 'data-m': m, type: 'button' }, h('b', t), h('span', sub));
   const card = h('div.scard',
     h('h1', h('span', { html: ICO.tree }), 'Hollowbough'),
@@ -55,7 +71,7 @@ function renderStart() {
     first ? learn('First game', 'A whole game, explained as you play', true) : null,
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
-      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', 'Extra boxes: ' + (HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]).join(', ') || 'all off')), h('div.seg', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')))))),
+      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')))))),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
       first ? null : learn('Learn to play', 'A whole game, explained as you play'),
@@ -96,12 +112,12 @@ document.addEventListener('click', ev => {
     case 'story': storyOpen(); break;
     case 'campfin': campFinish(); break;
     case 'start': if (d.m !== 'ai' && tutOffer(() => newGame(d.m))) break; newGame(d.m); break;
-    case 'play': { const m = (UI.opt && UI.opt.mode) || (firstTime() ? 'guided' : 'vs'); if (m === 'guided') { if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break; } if (m === 'story') { storyOpen(); break; } if (m !== 'ai' && tutOffer(() => newGame(m))) break; newGame(m); break; }
+    case 'play': { const m = (UI.opt && UI.opt.mode) || 'vs'; if (m === 'guided') { if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break; } if (m === 'story') { storyOpen(); break; } if (m !== 'ai' && tutOffer(() => newGame(m))) break; newGame(m); break; }
     case 'learn': tutStart(); break;
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
     case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
-    case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = boxesOn(); b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
+    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? HB.EXTRA.map(e => e.box) : d.v === 'pick' ? BOXPICK : []); if (a === 'box') b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;

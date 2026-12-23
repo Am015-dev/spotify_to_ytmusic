@@ -19,7 +19,7 @@ function startGame(mode, o) {
 var TIPS = { 'arch-move': 'Steps = your carts and ships on the map', 'arch-build': 'Build next to your carts and ships', pref: 'Every house in the region makes one good', merc: 'Sell spare goods, buy what you need', buy: 'Each card adds points at the end', colo: 'More carts and ships, more steps', trib: 'Your played cards come back to hand', dipl: 'Use a rival’s last card as yours', forum: 'More cards taken back open more tiles' };
 function tip(t, a) { if (!UI.learn) return; banner(t, a || '#acts .btn'); }
 var _rp = renderPrompt;
-renderPrompt = function () { _rp(); if (UI.learn && G && G.pend && isHuman(VT.sideToAct(G)) && !UI.busy && TIPS[G.pend.h] && !UI.tipsSeen[G.pend.h]) { UI.tipsSeen[G.pend.h] = 1; UI.tipFor = { h: G.pend.h, t: TIPS[G.pend.h] }; setTimeout(function () { if (typeof placeFinger === 'function') placeFinger(); }, 40); } };
+renderPrompt = function () { _rp(); firstNote(); if (UI.learn && G && G.pend && isHuman(VT.sideToAct(G)) && !UI.busy && TIPS[G.pend.h] && !UI.tipsSeen[G.pend.h]) { UI.tipsSeen[G.pend.h] = 1; UI.tipFor = { h: G.pend.h, t: TIPS[G.pend.h] }; setTimeout(function () { if (typeof placeFinger === 'function') placeFinger(); }, 40); } };
 
 // ---------- title ----------
 function showTitle() {
@@ -45,8 +45,8 @@ function showTitle() {
   $('#tlvl').onclick = function () { var L = ['easy', 'normal', 'hard']; UI.lvl = L[(L.indexOf(UI.lvl) + 1) % 3]; LS.set('lvl', UI.lvl); showTitle(); };
   var c = $('#tcont'); if (c) c.onclick = function () { var o = JSON.parse(LS.get('save')); G = o.G; VT.useMap(G.map); UI.recaps = []; UI.mode = o.mode; UI.lvl = o.lvl; UI.learn = o.learn; UI.tipsSeen = {}; s.hidden = true; buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); if (!isHuman(VT.sideToAct(G))) setTimeout(runAI, 600); };
   $('#tlearn').onclick = function () { GXST.picker(); };
-  $('#tvs').onclick = function () { UI.fast = false; startGame('vs', { lvl: UI.lvl, np: UI.np, map: mapPick() }); };
-  if ($('#thot')) $('#thot').onclick = function () { UI.fast = false; startGame('hot', { np: UI.np, map: mapPick() }); };
+  $('#tvs').onclick = function () { UI.fast = false; startGame('vs', { lvl: UI.lvl, np: UI.np, map: drawMap() }); };
+  if ($('#thot')) $('#thot').onclick = function () { UI.fast = false; startGame('hot', { np: UI.np, map: drawMap() }); };
   $('#trules').onclick = function () { showRules(); };
 }
 
@@ -70,7 +70,7 @@ function showResult() {
     '<p class="small">' + (le && le.p ? le.p : sc.filter(function (s) { return s.total === sc[w].total; }).length > 1 ? 'Tie: the Grand Governor tile decides.' : 'Each patron scores once per card showing it.') + '</p>' +
     '<button type="button" class="btn" id="ragain">Play again</button><button type="button" class="btn alt" id="rmap">See the map</button><button type="button" class="btn alt" id="rhome">Title</button></div>';
   r.hidden = false; sfx(youWin ? 'win' : 'card');
-  $('#ragain').onclick = function () { startGame(UI.mode, { lvl: UI.lvl, np: G.np, map: UI.map === 'any' ? mapPick() : G.map }); };
+  $('#ragain').onclick = function () { startGame(UI.mode, { lvl: UI.lvl, np: G.np, map: UI.map === 'any' ? drawMap() : G.map }); };
   $('#rmap').onclick = function () { r.hidden = true; };
   $('#rhome').onclick = function () { r.hidden = true; showTitle(); };
   LS.set('save', '');

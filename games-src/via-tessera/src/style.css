@@ -369,3 +369,4 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 .moor { fill: none; stroke: #2f6f92; stroke-width: 2; stroke-dasharray: 2 4; opacity: .8; } .lab.sealab { font-style: italic; fill: #174a66; }
 /* boxes on: a phone on its side keeps the prompt and every good whole */
 @media (max-height: 520px) and (orientation: landscape) { .prow:has(#ptrow) { flex-wrap: wrap; } body.hassalt #store { --tok: 20px; gap: 2px; } body.hassalt .storebtn { padding: 0 2px; font-size: 14px; } body.hassalt .coins, body.hassalt .room { font-size: 14px; gap: 1px; } body.hassalt .sl { gap: 1px; } }
+#hand.paged .cd.off { visibility: hidden; } #hand .hmore { position: sticky; right: -3px; z-index: 3; flex: none; box-sizing: border-box; align-self: stretch; margin: 6px 0 2px; padding: 0; border: 2px solid var(--grout); border-radius: 8px; background: var(--marble); color: var(--ink); font: 700 16px/1.1 inherit; font-family: inherit; }
