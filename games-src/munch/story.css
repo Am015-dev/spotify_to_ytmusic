@@ -221,3 +221,5 @@ html:not(.ph) #dkCard.near{left:var(--nx);right:auto;top:var(--ny)}
 /* phone: the main button stands on the right, where Continue and the pop-up's X are */
 html.ph-p #prompt:not(.bfq) .acts.main .btn:is(.primary,.pulse){order:2}
 html.rd.ph-p #prompt .fbtns{flex-direction:row-reverse!important}
+/* a card is picked: only its targets are lit, the main button waits */
+html.rd.bf-holding #prompt .acts.main .btn{opacity:.5;filter:saturate(.4)}
