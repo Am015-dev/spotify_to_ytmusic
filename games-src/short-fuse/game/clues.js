@@ -51,7 +51,7 @@ function clExample(){if(CL.ex||G.mission!==1||!clCan()||!clMine()||lsGet('sf_exa
     const lo=r.l?r.l.s:1,hi=r.r?r.r.s:V.blueMax;const gone=[];for(let v=lo;v<=hi;v++)if(!r.vals.includes(v))gone.push(v);if(!r.vals.length||gone.length>1)return;   // the order, and at most one number that is used up
     const near=Math.min(r.l?k-r.l.k:9,r.r?r.r.k-k:9),s=Math.abs(r.vals.length-2)*2+near+gone.length*3;if(s<bs){bs=s;best={u:x.u,r,gone,who:nm(st.owner)+"'s"}}});
   if(!best)return;lsSet('sf_example',1);noteSet(best.u,best.r.vals.slice());
-  CL.ex={at:clMoment(),u:best.u,until:Date.now()+6000,txt:`Example: ${clWhere(best.r,best.who)}, ${best.gone.length?`and every ${best.gone[0]} is known. `:'so '}${best.gone.length?'So ':''}${factList(best.r.vals)}: noted.`};setTimeout(()=>{if(G&&UI.started)refresh()},6050)}
+  CL.ex={at:clMoment(),u:best.u,txt:`Your turn: tap a crew wire you can guess. The ringed one, ${clWhere(best.r,best.who)}, is ${factList(best.r.vals)}.`}}
 const exOn=()=>!!(CL.ex&&G&&CL.ex.at===clMoment()&&clMine());
 // ---------- drawing: strips and rings on the wires ----------
 function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.querySelectorAll('.nte').forEach(e=>e.remove());tb.querySelectorAll('.hring,.npick').forEach(e=>e.classList.remove('hring','npick'));
@@ -67,5 +67,5 @@ function clDecorate(){const tb=document.getElementById('tb');if(!tb)return;tb.qu
   if(CL.noting)return CL.pad?'Tap every number it could be.':'Notes: tap a crew wire, then its numbers.';
   const s=UI.sel,on=u=>!s||(s.mode==='dual'&&s.v==null&&s.tg.length===1&&G.st[s.tg[0].st].w[s.tg[0].k].u===u);
   if(hintOn()&&(!s||on(CL.hint.us[0])))return CL.hint.txt;
-  if(exOn()&&!s)return Date.now()<CL.ex.until?CL.ex.txt:'Now you: work out a wire, then tap it.';
+  if(exOn()&&!s)return CL.ex.txt;
   return t}})();
