@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1107 rows of the box lists need pictures (**FLOW**), 268 are not clear from their name (**?**, the builder decides), 818 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1107 rows of the box lists need pictures (**FLOW**), 268 are not clear from their name (**?**, the builder decides), 825 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -230,22 +230,22 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | nebula-aces | Wave 2 | x2 | 12 | 11 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Wave 3 | x3 | 14 | 13 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Armada aces pack | x4 | 5 | 4 card picture, 1 figure (3D source) |  |  |  |
-| nebula-aces | Large ship: transport | x5 | 9 | 8 card picture, 1 figure (3D source) | 3 |  |  |
-| nebula-aces | Large ship: frigate | x6 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: transport | x5 | 9 | 8 card picture, 1 figure (3D source) | 3 | 1 |  |
+| nebula-aces | Large ship: frigate | x6 | 8 | 7 card picture, 1 figure (3D source) | 3 | 2 |  |
 | nebula-aces | Wave 4 | x7 | 10 | 9 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Compact aces pack | x8 | 8 | 7 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 5 | x9 | 8 | 7 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Wave 6, third side | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 | 3 |  |
-| nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 | 2 |  |
 | nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 | 4 |  |
 | nebula-aces | Second core set | x13 | 6 | 5 card picture, 1 figure (3D source) | 3 | 2 |  |
 | nebula-aces | Wave 8 | x14 | 21 | 20 card picture, 1 figure (3D source) | 2 | 5 |  |
-| nebula-aces | Large ship: brood carrier | x15 | 9 | 8 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: brood carrier | x15 | 9 | 8 card picture, 1 figure (3D source) | 3 | 1 |  |
 | nebula-aces | Armada veterans pack | x16 | 6 | 5 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 9 | x17 | 14 | 13 card picture, 1 figure (3D source) | 2 | 4 |  |
 | nebula-aces | Compact heroes pack | x18 | 10 | 9 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 10 | x19 | 13 | 12 card picture, 1 figure (3D source) | 2 | 4 |  |
-| nebula-aces | Large ship: trader cruiser | x20 | 10 | 9 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: trader cruiser | x20 | 10 | 9 card picture, 1 figure (3D source) | 3 | 1 |  |
 | nebula-aces | Wave 11 | x21 | 12 | 11 card picture, 1 figure (3D source) | 2 | 3 |  |
 | nebula-aces | Outlaw aces pack | x22 | 7 | 6 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 12 | x23 | 12 | 11 card picture, 1 figure (3D source) | 2 | 3 |  |

@@ -1,5 +1,5 @@
-// ---------- x15: The brood. Four Talon pilots; the huge Brood carrier of this box is not built yet ----------
-EXPS.push({k:'x15',n:'The brood',d:'Four Talon pilots who fly best in a swarm, and an agent on the hunt.'});
+// ---------- x15: The brood. Four Talon pilots; the huge Brood carrier is in huge-cards.js ----------
+EXPS.push({k:'x15',n:'The brood',d:'The huge Brood carrier for the epic battle, four Talon pilots who fly best in a swarm, and an agent on the hunt.'});
 addBox('x15',{
   maw:{n:'"Mauler"',ship:'talon',ps:7,pts:17,u:['T'],uniq:1,ab:'meng',t:'When attacking a ship with damage cards, roll 1 more attack die.'},
   yearling:{n:'"Yearling"',ship:'talon',ps:6,pts:15,u:['T'],uniq:1,ab:'yearling',t:'Friendly Talons at range 1-3 may use the action on your talent card.'},
@@ -16,4 +16,4 @@ TOKW.push(s=>s.alive&&G.ships.some(o=>o.quarry===s.id&&o.alive)?'hunted':'');
 on('amods',(o,A,s,d)=>{if(s.quarry===d.id&&up(s,'u_quarry')&&!A.used.includes('hunt')&&A.dice.includes('focus')&&!pilotHas(d,'hex'))o.push({k:'hunt',l:'Agent of the Hunt: focus → hit',d:'Change 1 focus result.',ai:!isHuman(s.side)})});AMOD.hunt=(A,s,d,k)=>{A.dice[A.dice.indexOf('focus')]='hit';lg(s.side,`${sname(s)} knows its prey: ${diceText(A.dice)}.`);k()};
 on('dmods',(o,A,s,d)=>{if(d.quarry===s.id&&up(d,'u_quarry')&&!A.used.includes('huntd')&&A.def.includes('focus'))o.push({k:'huntd',l:'Agent of the Hunt: focus → evade',d:'Change 1 focus result.',ai:!isHuman(d.side)})});DMOD.huntd=(A,s,d,k)=>{A.def[A.def.indexOf('focus')]='evade';lg(d.side,`${sname(d)} knows its prey: ${diceText(A.def)}.`);k()};
 READYX.x15=[READY[0],rdy('maw+u_dead yearling+u_hairpin snowbear chaser knife+u_adren hex'),READY[2]];
-BOXPAGES.push((mv,pic,H)=>[{id:'x15',title:'Expansion: The brood',size:[112,56],blocks:[['row',pic('talon'),'Talon','Four pilots of the Iron Armada who help the swarm.'],['line','<b>Yearling</b>: other Talons at range 1-3 may use the action on its talent card.'],['line','<b>Agent of the Hunt</b>: choose 1 enemy at the start. In fights with it, 1 focus result may become a hit or evade.']]}]);
+BOXPAGES.push((mv,pic,H)=>[{id:'x15',title:'Expansion: The brood',size:[112,56],blocks:[['row',pic('brood'),'Brood carrier','Iron Armada. Carries up to 4 docked Talons into battle.'],['row',pic('talon'),'Talon','Four pilots of the Iron Armada who help the swarm.'],['line','<b>Yearling</b>: other Talons at range 1-3 may use the action on its talent card.'],['line','<b>Agent of the Hunt</b>: choose 1 enemy at the start. In fights with it, 1 focus result may become a hit or evade.']]}]);

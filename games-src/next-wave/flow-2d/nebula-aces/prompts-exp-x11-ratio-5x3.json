@@ -1,0 +1,16 @@
+{
+ "box": "x11",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x11-marf",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. The sharp dagger bow of a war frigate with gun turrets. Black and dark grey hull, white edges, red lamps."
+  ],
+  [
+   "exp-x11-mara",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. The wide stern of a war frigate with raised bridge and two lower fins. Black and dark grey hull, white edges, red lamps."
+  ]
+ ]
+}

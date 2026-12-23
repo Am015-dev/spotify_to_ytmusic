@@ -9,7 +9,9 @@ Waves 1-3 are in the code already (x1-x3): counts, points, slots, dials and ship
 Card functions were read side by side; differences found are listed under "Base box and waves 1-3: gaps".
 Not public anywhere reached: physical token counts per box, mission sheets of each box, promo cards with their own rules (none in the list; alternate-art promos change nothing).
 
-Found on 23 Dec: a second public card list (LIST 2) has the damage decks of ALL huge ships, fore and aft, with full effects; its address is in the worker's last message. Rows marked "not public" for those decks can be filled from it.
+Second public card list (LIST 2, read 23 Dec): the damage decks of all huge ships, bow and stern, names and effects (DAMAGE h_* and HDECK in huge.js). Not in it: copies of each card, energy on the dials, gun arcs.
+Epic regulations 1.0 of January 2018 (REG, read 23 Dec): 300 points; huge ships worth 2 to 5 epic points; at most 8 small ships and 4 large ships of a type, 4 copies of a weapon or talent; play area 6 x 3 ft, the long edges belong to the players; 12 obstacles in pairs (the first beyond range 2 of every edge, the second within range 1 of it, not within range 1 of earlier ones); huge ships are placed first, at least part of the base on the own edge, then the others by skill; huge ships and their weapons start with full energy; frigates count 3 epic points, the other three 2. Teams of two: 200 points each, 3 to 6 epic points together (not built).
+Ours, because not public: base size of huge ships (two squares of 80 mm), lengths and angles of the huge templates, energy per speed (3, 2, 1, 0), arcs of primary weapons and hardpoints, what a crippled section keeps, containers (like a debris cloud).
 
 ## Base box and waves 1-3: gaps (close these first)
 - Initiative: closed 23 Dec (the lower total chooses)

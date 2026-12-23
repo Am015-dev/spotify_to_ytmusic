@@ -38,13 +38,14 @@
       var at = keys(G, function (h) { return h.spot === c; }).sort(reading);
       R.foes(s.foes[c], G.np).forEach(function (x, i) { G.place.push({ k: at[i], L: { m: x.m, born: no(c) }, elite: x.e }); });
     });
+    G.place.forEach(function (p) { var o = p.L.obj; if (o && typeof o.hp === 'function') p.L = Object.assign({}, p.L, { obj: Object.assign({}, o, { hp: o.hp(G.L, G.np), set: 1 }) }); });   // a number from the start: a saved game and an undo go through JSON, which drops functions
     keys(G, function (h) { return h.spot || h.rm; }).forEach(function (k) { delete G.hex[k].spot; delete G.hex[k].rm; });
     (looted || []).forEach(function (n) { keys(G, function (h) { return h.tr === n; }).forEach(function (k) { G.hex[k].tr = 0; }); });
   };
   R.order = function (G, list) { return on(G) ? list.sort(function (a, b) { return (b.elite ? 1 : 0) - (a.elite ? 1 : 0); }) : list; };   // when figures run short, the elites come first
   R.full = function (G, kind) { if (!on(G) || !D.MON[kind]) return false; var b = base(kind); return G.figs.filter(function (f) { return f.kind === 'mon' && base(f.type) === b; }).length >= D.MON[b].cnt; };
   R.deck = function (G, kind) { return (sc(G).deck || {})[kind] || D.MON[kind].deck; };
-  R.thing = function (G, L, f) { if (typeof L.obj.hp !== 'function') return f; f.hp = f.max = L.obj.hp(G.L, G.np); f.tag = L.obj.tag; ['melee', 'hides', 'ours'].forEach(function (p) { if (L.obj[p]) f[p] = L.obj[p]; }); if (f.ours) f.team = 'h'; f.rm = G.hex[f.pos].room; return f; };
+  R.thing = function (G, L, f) { if (!L.obj.set) return f; f.hp = f.max = L.obj.hp; f.tag = L.obj.tag; ['melee', 'hides', 'ours'].forEach(function (p) { if (L.obj[p]) f[p] = L.obj[p]; }); if (f.ours) f.team = 'h'; f.rm = G.hex[f.pos].room; return f; };
 
   // ---------- damage ----------
   // what of n damage really counts
@@ -160,7 +161,9 @@
   };
   var flush = W.flush; W.flush = function (G) { flush(G); R.run(G, 'now'); };
   var lost = W.lost; W.lost = function (G, gl) { if (on(G) && sc(G).lose) { var why = sc(G).lose(Q(G)); if (why) { G.why = why; return true; } } return lost(G, gl); };
-  var reached = W.reached; W.reached = function (G, gl) { return gl.t === 'pub' ? !!sc(G).win(Q(G)) : reached(G, gl); };
+  // a rule that is due but not read yet comes before the goal: the blow that breaks the last stone also calls the last foes
+  function due(G, q) { return (sc(G).rules || []).some(function (r, i) { return (r.on || 'now') === 'now' && !r.every && G.pr.f[i] == null && r.if(q); }); }
+  var reached = W.reached; W.reached = function (G, gl) { if (gl.t !== 'pub') return reached(G, gl); var q = Q(G); return !!sc(G).win(q) && !due(G, q); };
   // the goal chip: a few words and a number
   R.prog = function (G) {
     if (!on(G)) return ''; var q = Q(G), P = G.pr, n = sc(G).pub, b = G.figs.filter(function (f) { return f.kind === 'boss'; })[0], hp = function (w) { return b ? w + ' ' + b.hp + '/' + b.max : 'Find ' + w; }, of = function (w, a, z) { return w + ' ' + a + '/' + z; };
@@ -176,9 +179,12 @@
   R.wise = function (G, list) {
     if (!on(G)) return list; var s = sc(G), only = function (f) { var l = list.filter(f); return l.length ? l : list; };
     if (s.drink && list.some(function (o) { return o.kind === 'boss'; })) return only(function (o) { return o.kind === 'boss'; });
-    if (s.ward) return only(function (o) { return !s.ward[o.type]; });
+    if (s.ward) { var shut = keys(G, function (h) { return h.t === 'door' && !h.open; }).length; return shut || list.some(function (o) { return !s.ward[o.type]; }) ? list.filter(function (o) { return !s.ward[o.type]; }) : list; }   // nothing hurts him yet: leave him, open the next door
     if (s.hard) { var P = things(G, 'pillar'), back = Math.max.apply(null, [0].concat([1, 2, 3, 4].filter(function (n) { return Q(G).left('pillar') && (!Q(G).open(n) || P.some(function (o) { return rooms(G, n).indexOf(o.rm) >= 0; })); }))); return list.filter(function (o) { return !s.hard[o.type] && (o.kind !== 'obj' || rooms(G, back).indexOf(o.rm) >= 0); }); }
-    if (s.id === 317 || s.id === 306 || s.id === 312) return only(function (o) { return o.kind === 'boss' || o.kind === 'obj' || E.liveHeroes(G).some(function (h) { return h.pos && E.dist(h.pos, o.pos) <= 2; }); });
+    if (s.id === 317 || s.id === 306 || s.id === 312 || s.id === 319) {   // only the boss or the things count: the rest only when it stands in the way. None in sight: on to the next door
+      var l = list.filter(function (o) { return o.kind === 'boss' || o.kind === 'obj' || E.liveHeroes(G).some(function (h) { return h.pos && E.dist(h.pos, o.pos) <= 2; }); });
+      return l.length || keys(G, function (h, k) { return h.t === 'door' && !h.open && !h.lock && E.seen(G, k); }).length ? l : list;
+    }
     return list;
   };
   // what the helper heads for when no foe is near: the goal in the words of the older goals

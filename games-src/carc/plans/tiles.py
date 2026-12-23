@@ -201,6 +201,84 @@ TU_RR|tu|Two tunnels under a rock|1|FRRF||1 2|012567 34|tun=12
 TU_RRRR|tu|A village road and three tunnels|1|RRRR||0 1 2 3|0127 34 56|tun=123
 SC_W|sc|Schoolhouse, west wing|0|RFRR||0 2 3|07 12 34 56|school=1
 SC_E|sc|Schoolhouse, east wing|0|RFRF||0 2|07 1234 56|school=2
+TR_F|tr|Open field, apples|1|FFFF|||01234567|tree=1 own=1
+TR_C|tr|Town edge, elder|1|CFFF|0||234567|tree=2 own=1
+TR_Rr|tr|Bend in the road, cherries|1|FFRR||23|012347 56|tree=3 own=1
+TR_RFR|tr|Straight road, plums|1|RFRF||02|1234 0567|tree=4 own=1
+TR_CFc|tr|Town band, apricots|1|CFCF|02||23 67|tree=5 own=1
+TR_CRr|tr|Town edge, bending road, quinces|1|CRRF|0|12|2567 34|tree=6 own=1
+RI_C|ri|Town edge, town rising|1|CFFF|0||234567|rise=1 own=1
+RI_CFc|ri|Town band, town rising|1|CFCF|02||23 67|rise=1 own=1
+RI_Cc|ri|Corner town, town rising|1|CCFF|01||4567|rise=1 own=1
+RI_CcRr|ri|Corner town, bending road, town rising|1|CCRR|01|23|47 56|rise=1 own=1
+RI_CRl|ri|Town edge, bend to the west, town rising|1|CFRR|0|23|2347 56|rise=1 own=1
+RI_Rr|ri|Bend in the road, road rising|1|FFRR||23|012347 56|rise=2 own=1
+RI_RFR|ri|Straight road, road rising|1|RFRF||02|1234 0567|rise=2 own=1
+RI_RRR|ri|Three roads meet, road rising|1|FRRR||1 2 3|0127 34 56|rise=2 own=1
+RI_CRr|ri|Town edge, bending road, road rising|1|CRRF|0|12|2567 34|rise=2 own=1
+RI_F|ri|Open field, priory rising|1|FFFF|||01234567|rise=3 own=1
+RI_CC|ri|Two town edges, priory rising|1|CCFF|0 1||4567|rise=3 own=1
+RI_CRs|ri|Road below a town edge, priory rising|1|CRFR|0|13|27 3456|rise=3 own=1
+SI_Rr|si|Bend in the road, signs left and ahead|1|FFRR||23|012347 56|way=1 own=1
+SI_RFR|si|Straight road, signs left and ahead|1|RFRF||02|1234 0567|way=1 own=1
+SI_CRr|si|Town edge, bending road, signs left and ahead|1|CRRF|0|12|2567 34|way=1 own=1
+SI_CcRr|si|Corner town, bending road, signs left and ahead|1|CCRR|01|23|47 56|way=1 own=1
+SI_RFR2|si|Straight road, signs left and right|1|RFRF||02|1234 0567|way=2 own=1
+SI_Rr2|si|Bend in the road, signs left and right|1|FFRR||23|012347 56|way=2 own=1
+SI_CRl|si|Town edge, bend to the west, signs left and right|1|CFRR|0|23|2347 56|way=2 own=1
+SI_CRs|si|Road below a town edge, signs left and right|1|CRFR|0|13|27 3456|way=2 own=1
+SI_RFR3|si|Straight road, signs ahead and right|1|RFRF||02|1234 0567|way=3 own=1
+SI_Rr3|si|Bend in the road, signs ahead and right|1|FFRR||23|012347 56|way=3 own=1
+SI_CRr2|si|Town edge, bending road, signs ahead and right|1|CRRF|0|12|2567 34|way=3 own=1
+SI_CRl2|si|Town edge, bend to the west, signs ahead and right|1|CFRR|0|23|2347 56|way=3 own=1
+LO_Rr|lo|Bend in the road, lookout tower (followers)|1|FFRR||23|012347 56|look=1 own=1
+LO_Cc|lo|Corner town, lookout tower (followers)|1|CCFF|01||4567|look=1 own=1
+LO_CFc|lo|Town band, lookout tower (followers)|1|CFCF|02||23 67|look=1 own=1
+LO_Ccp|lo|Corner town with a banner, lookout tower (banners)|1|CCFF|01p||4567|look=2 own=1
+LO_CRr|lo|Town edge, bending road, lookout tower (banners)|1|CRRF|0|12|2567 34|look=2 own=1
+LO_C|lo|Town edge, lookout tower (banners)|1|CFFF|0||234567|look=2 own=1
+LO_RFR|lo|Straight road, lookout tower (priories)|1|RFRF||02|1234 0567|look=3 own=1
+LO_CRl|lo|Town edge, bend to the west, lookout tower (priories)|1|CFRR|0|23|2347 56|look=3 own=1
+LO_CRRR|lo|Town edge, three roads meet, lookout tower (roads)|1|CRRR|0|1 2 3|27 34 56|look=4 own=1
+LO_CcRr|lo|Corner town, bending road, lookout tower (roads)|1|CCRR|01|23|47 56|look=4 own=1
+LO_RRR|lo|Three roads meet, lookout tower (towns)|1|FRRR||1 2 3|0127 34 56|look=5 own=1
+LO_Cp|lo|Town edge with a banner, lookout tower (towns)|1|CFFF|0p||234567|look=5 own=1
+MO_F|mo|The great abbey|1|FFFF|||01234567|mon=1 mona=1 own=1
+MO_F2|mo|The abbey on the rock|1|FFFF|||01234567|mon=1 mona=1 own=1
+MO_R|mo|The abbey at the lane|1|FFFR||3|01234567|mon=1 mona=1 own=1
+MO_C|mo|The abbey by the town|1|CFFF|0||234567|mon=1 mona=1 own=1
+MO_Rr|mo|The abbey at the bend|1|FFRR||23|012347 56|mon=1 mona=1 own=1
+MO_F3|mo|The abbey in the woods|1|FFFF|||01234567|mon=1 mona=1 own=1
+M2_F|m2|The abbey on the river|1|FFFF|||01234567|mon=1 mona=1 own=1
+M2_R|m2|The pilgrim abbey|1|FFFR||3|01234567|mon=1 mona=1 own=1
+M2_R2|m2|The hill abbey|1|FFFR||3|01234567|mon=1 mona=1 own=1
+M2_CFc|m2|The abbey between towns|1|CFCF|02||23 67|mon=1 mona=1 own=1
+M2_RFR|m2|The abbey on the highway|1|RFRF||02|1234 0567|mon=1 mona=1 own=1
+M2_F2|m2|The old abbey|1|FFFF|||01234567|mon=1 mona=1 own=1
+R2_s|r2|Second river, spring in the hills|1|FFFV|||01234567|riv=3 spring=1
+R2_fork|r2|The river forks round a rock|1|FVVV|||7012 34 56|riv=123 fork=1
+R2_Ce|r2|Town by the lake where a branch ends|1|CFVF|0||234 567|riv=2 rend=1
+R2_v|r2|River lake below the fire hill|1|FFFV|||01234567|riv=3 lake=1 vol=1
+R2_CcIIp|r2|River bend by a corner town (banner)|1|CCVV|01p||47 56|riv=32
+R2_CIRI|r2|Town gate and a bridge over the river|1|CVRV|0|2|2 7 34 56|riv=31
+R2_II|r2|River bend with an islet|1|FFVV|||701234 56|riv=32
+R2_CIcI|r2|Town bridge over the river|1|CVCV|02||2 3 6 7|riv=31
+R2_IIh|r2|River bend with a hog herd|1|FFVV|||701234 56|riv=32 herd=1
+R2_LIFI|r2|Priory above the river|1|FVFV|||7012 3456|riv=31 mon=1
+R2_RrII|r2|River bend and a road bend|1|RRVV||01|7034 12 56|riv=32
+R2_RIrI|r2|Road bridge over the river, a tavern|1|RVRV||02|70 12 34 56|riv=31 inn=0
+CP_00|cp|The capital, northwest corner|0|FCCR|12|3|701 6|cap=1
+CP_10|cp|The capital, north wall|0|FCCC|123||01|cap=1
+CP_20|cp|The capital, the castle|0|FCCC|123||01|cap=1
+CP_30|cp|The capital, north gate|0|RFCC|23|0|0 123|cap=1
+CP_01|cp|The capital, west wall|0|CCCF|012||67|cap=1
+CP_11|cp|The capital, the minster|0|CCCC|0123|||cap=1
+CP_21|cp|The capital, the smithy|0|CCCC|0123|||cap=1
+CP_31|cp|The capital, the market|0|CFCC|023||23|cap=1
+CP_02|cp|The capital, southwest corner by a town|0|CCCF|01 2||67|cap=1
+CP_12|cp|The capital, south wall|0|CCFC|013||45|cap=1
+CP_22|cp|The capital, south gate|0|CCRC|013|2|4 5|cap=1
+CP_32|cp|The capital, southeast corner by a town|0|CCFC|03 1||45|cap=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -224,14 +302,17 @@ for l in T.strip().split('\n'):
     if i in ('KR_CcRR', 'TW_CcRF'):   # the corner town reaches the far corner of the tile, so every field beside a lane touches it
         for f in o['F']: f['ac'] = [0]
     for q in fl.split():
-        k, v = q.split('='); o[k] = int(v) if v.isdigit() else v
+        k, v = q.split('=')
+        if k == 'riv': o['V'] = [[int(x) for x in v]]; continue   # river sides
+        if k == 'inn': o['R'][int(v)]['inn'] = 1; continue   # a tavern on road number v
+        o[k] = int(v) if v.isdigit() else v
     # checks: every side in exactly one piece, every free half edge in exactly one field
     for sd in range(4):
         k = sum(sd in d['e'] for d in o['C' if e[sd] == 'C' else 'R']) if e[sd] in 'CR' else 0
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)

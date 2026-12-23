@@ -90,9 +90,9 @@ function makeEnv(){const r=V3.r;const es=new THREE.Scene();
   const pm=new THREE.PMREMGenerator(r);V3.env=pm.fromScene(es,.03).texture;pm.dispose();es.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});V3.scene.environment=V3.env}
 const PQV='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 // ---- the play mat: a calm light star mat with a thin grid and the two deployment lines, on a plain dark table ----
-function playMat(){const g=new THREE.Group();const M=91.4;
-  const plate=new THREE.Mesh(new THREE.BoxGeometry(M+1.2,.6,M+1.2),new THREE.MeshStandardMaterial({color:0x93a6c4,roughness:1,metalness:0,envMapIntensity:0}));
-  plate.position.set(M/2,-.32,M/2);V3.plate=plate;plate.renderOrder=-3;plate.receiveShadow=true;g.add(plate);
+function playMat(){const g=new THREE.Group();const M=91.4,X=MATX/10;V3.matW=MATX;// an epic battle is played on a mat twice as wide
+  const plate=new THREE.Mesh(new THREE.BoxGeometry(X+1.2,.6,M+1.2),new THREE.MeshStandardMaterial({color:0x93a6c4,roughness:1,metalness:0,envMapIntensity:0}));
+  plate.position.set(X/2,-.32,M/2);V3.plate=plate;plate.renderOrder=-3;plate.receiveShadow=true;g.add(plate);
   const grid=V3.gridMat=new THREE.ShaderMaterial({uniforms:{c0:{value:new THREE.Color(0x1457d9)},c1:{value:new THREE.Color(0xd3182c)}},transparent:true,depthWrite:false,
     vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`uniform vec3 c0,c1;varying vec2 vP;
@@ -107,12 +107,13 @@ function playMat(){const g=new THREE.Group();const M=91.4;
         #include <colorspace_fragment>
       }`});
   grid.extensions={derivatives:true};
-  const gp=new THREE.Mesh(new THREE.PlaneGeometry(M,M),grid);gp.rotation.x=-Math.PI/2;
+  const gp=new THREE.Mesh(new THREE.PlaneGeometry(X,M),grid);gp.rotation.x=-Math.PI/2;
   // PlaneGeometry is centred: shift its positions so vP runs 0..M along x and 0..M from the far edge (board y = MAT - z)
-  gp.geometry.translate(M/2,M/2,0);gp.position.set(0,.03,M);gp.renderOrder=-1;g.add(gp);
+  gp.geometry.translate(X/2,M/2,0);gp.position.set(0,.03,M);gp.renderOrder=-1;g.add(gp);
   const fm=new THREE.MeshStandardMaterial({color:0x34415c,roughness:.9,metalness:0,envMapIntensity:0});
-  for(const [x,z,w,d] of [[M/2,-1.1,M+3.4,1.6],[M/2,M+1.1,M+3.4,1.6],[-1.1,M/2,1.6,M+3.4],[M+1.1,M/2,1.6,M+3.4]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
+  for(const [x,z,w,d] of [[X/2,-1.1,X+3.4,1.6],[X/2,M+1.1,X+3.4,1.6],[-1.1,M/2,1.6,M+3.4],[X+1.1,M/2,1.6,M+3.4]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
   return g}
+function matFit(){if(!V3.mat||V3.matW===MATX)return;V3.scene.remove(V3.mat);V3.mat.traverse(o=>{if(o.geometry)o.geometry.dispose()});V3.scene.add(V3.mat=playMat());const c=MATX/20,k=V3.key;if(k){k.target.position.x=c;k.position.x=c-55.7;const d=MATX>MAT?100:58;Object.assign(k.shadow.camera,{left:-d,right:d});k.shadow.camera.updateProjectionMatrix()}V3.fitDist=0;fitCam(V3.view)}
 function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(sideCol3(k).trim);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1)}
 // world position of a board point (mm): board y maps to -z so the board's "up" is away from the first player
 const W=(x,y,hgt)=>new THREE.Vector3(S3(x),hgt||0,S3(MAT-y));
@@ -381,7 +382,7 @@ function rockMesh(o,idx){const seed=Math.round(o.x*7+o.y*13)+idx*101;const gr=gl
 // the engine hum (GA sample 'engine_loop') plays while any ship flies a maneuver; one copy at most, faded in and out
 function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine==='function')sndEngine(on)}
 // ---- sync the scene with G ----
-function sync3D(){if(!V3.on||!G)return;if(PH)PH.wake();
+function sync3D(){if(!V3.on||!G)return;matFit();if(PH)PH.wake();
   const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
     G.rocks.forEach((o,i)=>{const m=o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
@@ -503,8 +504,8 @@ const maxDist=()=>Math.max(220,V3.fitDist*1.6);
 function placeCam(sx,sy,C){C=C||V3.cam;V3.camera.position.set(C.tx+Math.sin(C.yaw)*Math.cos(C.pitch)*C.dist+(sx||0),Math.sin(C.pitch)*C.dist+(sy||0),C.tz+Math.cos(C.yaw)*Math.cos(C.pitch)*C.dist);V3.camera.lookAt(C.tx,0,C.tz)}
 // fit the camera so the whole 91.4 x 91.4 mat (plus the height of the ships' name plates) fills the board at any aspect ratio
 function fitCam(k){if(!V3.camera)return;const C=V3.cam,cam=V3.camera,top=k==='top';const asp=V3.camera.aspect||1.6;// online, side 1 sees the mat from its own edge
-  const yaw=typeof NET!=='undefined'&&NET.on&&NET.mySide===1?Math.PI:0,sg=Math.cos(yaw);const phn=window.PHN&&PHN.on;Object.assign(C,{yaw,pitch:phn?1.14:top?1.45:.98+Math.max(0,Math.min(1,(1.45-asp)/.5))*.22,tx:45.7,tz:45.7,dist:C.dist||122});
-  const pts=[];for(const x of [0,91.4])for(const z of [0,91.4])for(const y of (top?[0]:[0,9]))pts.push(new THREE.Vector3(x,y,z));const lim=phn?.985:.95;
+  const yaw=typeof NET!=='undefined'&&NET.on&&NET.mySide===1?Math.PI:0,sg=Math.cos(yaw);const phn=window.PHN&&PHN.on;Object.assign(C,{yaw,pitch:phn?1.14:top?1.45:.98+Math.max(0,Math.min(1,(1.45-asp)/.5))*.22,tx:MATX/20,tz:45.7,dist:C.dist||122});
+  const pts=[];for(const x of [0,MATX/10])for(const z of [0,91.4])for(const y of (top?[0]:[0,9]))pts.push(new THREE.Vector3(x,y,z));const lim=phn?.985:.95;
   for(let it=0;it<60;it++){placeCam();cam.updateMatrixWorld();let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const p of pts){const q=p.clone().project(cam);a=Math.min(a,q.x);b=Math.max(b,q.x);c=Math.min(c,q.y);d=Math.max(d,q.y)}
     const ext=Math.max((b-a)/2,(d-c)/2)/lim;C.dist*=1+(ext-1)*.8;C.tz-=sg*(c+d)/2*25;C.tx+=sg*(a+b)/2*25;if(Math.abs(ext-1)<.002&&Math.abs(c+d)<.004)break}
   V3.fitDist=C.dist}
