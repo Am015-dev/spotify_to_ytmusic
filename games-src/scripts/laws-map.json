@@ -275,14 +275,14 @@
   "over": "!!G&&!!G.winner",
   "sim": {
    "setup": "window.__Q=[];window.setTimeout=function(f){__Q.push(f);return 0};window.clearTimeout=function(){};window.setInterval=function(){return 0};schedule=function(){};aiWait=function(){return false};render=function(){};try{ANIM=0;AIDELAY=0}catch(e){}",
-   "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {}",
-   "mine": "!__Q.length&&(UI.choice?UI.choice.who===0:!!cur().human)",
+   "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {me:G.pl.findIndex(function(p){return p.human})}",
+   "mine": "!__Q.length&&(UI.choice?UI.choice.who===S.me:!!cur().human)",
    "legal": "if(UI.choice)return UI.choice.options.map(function(o){return {opt:o.k}});var p=cur();if(G.phase==='roll'){var R=function(){return {roll:G.dice.map(function(){return Math.random()<.5})}};return G.rolls>0?[{done:1},R(),R()]:[{done:1}]}var L=[{end:1}];G.market.forEach(function(id,k){if(canBuy(p,k))L.push({buy:k})});return L",
    "rival": "'step'",
    "hint": "if(UI.choice){var o=UI.choice.options;return {opt:(o.find(function(x){return x.rec||/Recommended/.test(x.d||'')})||o[0]).k}}var p=cur();if(G.phase==='roll'){if(G.rolls>0){var m=suggestMask(p);if(!m.every(Boolean))return {roll:m}}return {done:1}}var k=suggestCard(p);return k>=0&&canBuy(p,k)?{buy:k}:{end:1}",
    "apply": "if(m==='step'){if(__Q.length){__Q.shift()();return 0}if(UI.choice){var c=UI.choice;UI.choice=null;var o=c.options,k=c.ai?c.ai():o[0].k;if(!o.some(function(x){return x.k===k}))k=o[0].k;c.cb(k);return 0}UI.busy=false;UI.pending=false;aiStep();return 0}UI.busy=false;UI.pending=false;if(m.opt!==undefined){var d=UI.choice;UI.choice=null;d.cb(m.opt)}else if(m.roll){G.dice.forEach(function(x,k){x.d=0;x.k=!!m.roll[k]});if(G.dice.every(function(x){return x.k}))resolve();else doReroll('roll')}else if(m.done)resolve();else if(m.buy!==undefined)buy(m.buy);else endTurn();return 0",
    "over": "!!G.winner",
-   "won": "G.winner==='P1'",
+   "won": "G.winner==='P'+(S.me+1)",
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
   },
   "can": "#pshop .obm",
