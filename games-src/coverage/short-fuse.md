@@ -150,7 +150,7 @@
 | Sound jobs can be played with the recording (web code on the card) |  | ours: told by the page itself, no phone or code needed; our own words and sounds | logic-test.js R168 |
 | Solo play (not in the rule book) |  | ours: computer teammates fill empty seats; a one-person variant is mentioned by listings only |  |
 
-### Extra job A: marked reds (job 67) (2024, off by default): complete
+### Extra job A: marked reds (job 67) (2024, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -165,7 +165,7 @@
 | Opening info token per player | exception: Still placed, chosen from the tokens left in the supply | in | game/x-test.js x1-4 |
 | A miss or the note card places a token | exception: If no token of that value is left, the value is said aloud and no token is placed | in | game/x-test.js x1-5 x1-6 |
 
-### Three pencil jobs (68-70) (2024, off by default): complete
+### Three pencil jobs (68-70) (2024, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -191,7 +191,7 @@
 | 70: finishing a node | adds: The player draws one more link from the start without consulting; cups and bonus spots become usable when joined to a finished node; a bonus spot gives one extra link | in | game/x-test.js x2-17 |
 | 70: solo cut of four | exception: Both boxes of that value must be reachable | in | game/x-test.js x2-18 |
 
-### Pair job for two (71) (2025, off by default): incomplete
+### Pair job for two (71) (2025, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -233,7 +233,7 @@
 | Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
 | Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
 
-### Upright wires and end wires kit (2026, off by default): incomplete
+### Upright wires and end wires kit (2026, off: not finished yet (the kit jobs are not public)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

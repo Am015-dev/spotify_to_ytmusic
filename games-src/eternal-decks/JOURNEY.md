@@ -37,8 +37,8 @@ Tables and card backs are won at the same nights as before. No market: a list of
 Percent of games won by the computer team: every seat looks ahead, nobody sees hidden cards. `node journey-sim.js 30 stops`, 30 games per stop and level, so a number can be off by about 9 to 15.
 This team plays better than somebody new to the game; a person will win less often. How much less, no test can say.
 - The teammates play equally well on every level. Levels, players, rows and chapters are the published ones. Our own helps hold for the whole table and stand on the card:
-  Gentle rows (one space shorter), one River Prism or Favor more or fewer.
-- After two losses: Easier game (shorter rows or a Favor more, and a fuller River; two mugs at most) or Go on.
+  Gentle rows (one space shorter), more or fewer River Prisms, fewer Favors (never more than three: when Favors come back the rules set them to three).
+- After two losses: Easier game (two River Prisms more, shorter rows except in the Mirror Maze, all three Favors; two mugs at most) or Go on.
 - Left out: the Dusk versions (won by the team in 0 to 4 of 100 games here) and chapter F, The Old Egg. Both stay under "Chapter and level".
 
 ## Files
