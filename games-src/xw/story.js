@@ -20,7 +20,7 @@ const PILOT_BIO={kael:'veteran Lancer pilot who slips shots at the last second',
   miro:'trades armour for firepower and back',deke:'throws bombs forwards, for fun',sten:'never locks on just once',brisa:'takes corners others would not',rafe:'the calmest hands in the fleet',slide:'slides twice as far as you expect',muster:'keeps nervous wings together',omend:'one clean shot is enough'};
 function pilotBio(s){return PILOT_BIO[s.pilot]||SHIP_BIO[s.type]||''}
 // short names for tags and chatter: "Knifepoint", "Slate #1", "Varro"
-function shortName(s){const raw=s.name.replace(/"/g,'');if(/Squadron|Pilot|Wing|Group|Runner|Operative|Tracker/.test(raw)){const same=G.ships.filter(o=>o.side===s.side&&o.name===s.name);return raw.split(' ')[0]+(same.length>1?' #'+(same.indexOf(s)+1):'')}
+function shortName(s){const raw=s.name.replace(/"/g,'').replace(/^(Captain|Lieutenant|Marshal|Sergeant|Major|Colonel|Lord|Lady|Countess) (?=\S+)/,'').replace(/,.*/,'');if(/Squadron|Pilot|Wing|Group|Runner|Operative|Tracker|Hand$|Trainee|Recruit|Veteran$|Pirate|Raider|Regular|Scout$|Hunter$/.test(raw)){const same=G.ships.filter(o=>o.side===s.side&&o.name===s.name);return raw.split(' ')[0]+(same.length>1?' #'+(same.indexOf(s)+1):'')}
   return raw.length<=12?raw:raw.split(' ')[0]}
 function callSign(s){const raw=s.name.replace(/"/g,'');if(/"/.test(s.name))return raw;if(/Squadron|Pilot|Wing|Group|Runner|Operative|Tracker/.test(raw))return raw.split(' ')[0]+' '+(shortName(s).split('#')[1]||'Lead');const w=raw.split(' ');return w[w.length-1]}
 // what a faceup damage card does, in plain words, for the ship that has it

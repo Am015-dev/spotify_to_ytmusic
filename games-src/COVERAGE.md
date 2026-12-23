@@ -276,7 +276,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Compact heroes pack | 10 of 12 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 10 | 15 of 17 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
-| nebula-aces | Wave 11 | 0 of 16 | 0 of 3 | 0 | 0 | 18 | 1 | not started |
+| nebula-aces | Wave 11 | 14 of 16 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Outlaw aces pack | 0 of 9 | 0 of 2 | 0 | 0 | 10 | 1 | not started |
 | nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
 | nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |

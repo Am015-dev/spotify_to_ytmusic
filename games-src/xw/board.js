@@ -9,8 +9,8 @@ const R=document.documentElement;
 const v3=()=>typeof V3!=='undefined'&&V3.on&&!!V3.camera;
 const net=()=>typeof NET!=='undefined'&&NET.on;
 const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO],L:[LICO(-1),LICO(1)],H:[HICO(-1),HICO(1)],V:['↙','↘']};
-const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',RA:'⟳',CO:'✪',TG:'⇲',CC:'▣',QT:'✹',CK:tok('evade'),EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
-const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',RA:'Turn arc',CO:'Command',TG:'Tug',CC:'Cargo',QT:'Quake',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
+const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',RA:'⟳',CO:'✪',RF:'◗',TG:'⇲',CC:'▣',QT:'✹',CK:tok('evade'),EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
+const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',RA:'Turn arc',CO:'Command',RF:'Brace',TG:'Tug',CC:'Cargo',QT:'Quake',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
 const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',SA:'fly again, no attack',PR:'a dodge for the shuttle',skip:'do nothing'};   // what it gives, in a few words
 const off=/[?&]bf=0/.test(location.search||'');// ?bf=0: the older dock interface
 function want(){return !off&&!!(window.PHN&&PHN.on&&(!PHN.land||(typeof tutOn==='function'&&tutOn()))&&v3())}   // the lesson keeps the board-first layer in landscape too: every step points at the board

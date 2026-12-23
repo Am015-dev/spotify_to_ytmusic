@@ -435,25 +435,25 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x21: Wave 11
 
-12 rows need pictures. Prompts ready: 0. Pictures in: 0.
+12 rows need pictures. Prompts ready: 3. Pictures in: 0. Prompt cards: `exp-x21-brute`, `exp-x21-bulldog`, `exp-x21-raptor`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 |  | missing |
-| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 3 |  | missing |
-| **FLOW** | New pilot cards, Raptor bomber | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Talon Brute | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Bulldog gunship | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New missile upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New turret upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New bomb upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New system upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New salvaged mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| ? | New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 |  | in |
+| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 3 |  | in |
+| **FLOW** | New pilot cards, Raptor bomber | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Talon Brute | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Bulldog gunship | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New missile upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New turret upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New bomb upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New system upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New salvaged mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x22: Outlaw aces pack
