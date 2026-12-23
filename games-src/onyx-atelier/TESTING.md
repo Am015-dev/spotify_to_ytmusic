@@ -19,6 +19,8 @@ RNG kept in the game state (`G.seed`), so the same seed and the same moves alway
 | `test/hint.js` | At every decision point of N games the hint plan is legal step by step, applies without error, and its words name the same gems, board spaces (row, column) and jewel the move uses. |
 | `test/rival-turn.js` | Browser, real speed, about 60 s: the rival's turn plays without any stop, each move is said with its reason and rests; his changes stay marked with the real differences until my first move; Show again changes nothing in the game; tap, Skip, the three speeds. |
 
+| `test/extras-ui.js [outdir]` | Browser, 4 sizes, about 40 s: The Glassworks is on at the first visit (an old "off" is not read), the switch is remembered, a running game keeps its box, the rules book never speaks of a box that is off, the first-time lines come once. |
+
 Other browser use: a smoke test at phone size (load, start, one tap move, no page errors, no overlaps).
 
 ## The journey

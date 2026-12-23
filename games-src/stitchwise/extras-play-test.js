@@ -53,6 +53,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
     }
     if (st.over) break;
     if (st.pend) {
+      ok(await pg.evaluate(() => [...document.querySelectorAll('#quilt .qc')].every((e, i) => e.classList.contains('tgt') === swPendOk(G, 0, i, G.pend.tool))), 'exactly the squares for the free patch are lit');
       const p = await pg.evaluate(() => { const m = aiMove(G, 'hard', swRng(1)), r = document.querySelectorAll('#quilt .qc')[m.y * 9 + m.x].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
       await at(p[0], p[1], true); await pg.waitForTimeout(120); continue;
     }
@@ -72,7 +73,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
       const p = (x, y) => [q.left + Q.clientLeft + (x + hx) * UI.cs, q.top + Q.clientTop + (y + hy) * UI.cs];
       return { a: p(UI.gx, UI.gy), b: p(m.x, m.y) };
     }, m);
-    see(d.b); n++; await pg.mouse.move(d.a[0], d.a[1]); await pg.mouse.down(); await pg.mouse.move((d.a[0] + d.b[0]) / 2, (d.a[1] + d.b[1]) / 2); await pg.mouse.move(d.b[0], d.b[1]); await pg.mouse.up();
+    if (Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]) > 1) { see(d.b); n++; await pg.mouse.move(d.a[0], d.a[1]); await pg.mouse.down(); await pg.mouse.move((d.a[0] + d.b[0]) / 2, (d.a[1] + d.b[1]) / 2); await pg.mouse.move(d.b[0], d.b[1]); await pg.mouse.up(); }   // it lies there already: a tap would turn it
     ok(await pg.evaluate(m => UI.o === m.o && UI.gx === m.x && UI.gy === m.y, m), 'turned and dragged to its place'); await tap('[data-a=sew]', true); await pg.waitForTimeout(60);
   }
 
