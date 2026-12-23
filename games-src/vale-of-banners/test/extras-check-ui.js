@@ -2,7 +2,7 @@
 // Every switch in two touches from the title, off and on, kept after a reload; a running game keeps its add-ons; rules book, table, hint line and score sheet follow the mix.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), PL = require('./player'), html = fs.readFileSync(path.join(__dirname, '../vale-of-banners.html')), MEDIA = path.join(__dirname, '../../../games/vale-of-banners'), DIR = process.argv[2];
 const WORD = { x2: /hoist|swans|front bench|hiring bell/i, x4: /boundary stone/i, x5: /pale hall/i, x6: /waystation/i, x8: /pedlar|\broad\b/i, x11: /\bcrests?\b/i, x13: /orchard|terrace|\btrees\b/i, x14: /paper steward/i, x10: /river land/i };
-let bad = 0, n = 0; const IDS = ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x11', 'x13'];
+let bad = 0, n = 0; const IDS = ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x11', 'x12', 'x13'];
 async function run(b, name, w, h) {
   const ok = (t, c, x) => { n++; if (!c) { bad++; console.log('FAIL ' + name + ' ' + t + (x ? ': ' + x : '')); } }, ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: w < 500, deviceScaleFactor: 1 }), p = await ctx.newPage(); p.on('pageerror', e => ok('page error', 0, e.stack.split('\n').slice(0, 5).join(' ')));
   await ctx.route('**/*', r => { const q = new URL(r.request().url()).pathname, f = path.join(MEDIA, q); if (q === '/') return r.fulfill({ contentType: 'text/html', body: html }); if (/^\/media\//.test(q) && fs.existsSync(f)) return r.fulfill({ contentType: 'image/webp', body: fs.readFileSync(f) }); return r.fulfill({ status: 404, body: '' }); });

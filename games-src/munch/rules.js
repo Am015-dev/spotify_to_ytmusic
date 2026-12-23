@@ -109,7 +109,7 @@ const PAGES=[
   ['note','3 to 6 heroes. Choose computer skill and expansions under <b>Play</b>.']]},
  {id:'exp',on:x('abcdefghi'),title:'Expansions',blocks:[
   ['line','Each one is a switch under Play. Their cards carry a coloured letter.'],
-  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]'),w(x('f'),'Stacked Decks','D','[[stacked|More of everything]]'),w(x('g'),'Hooves and Scales','H','[[hooves|Centaurs, Scalefolk, titles]]')])],
+  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]'),w(x('f'),'Stacked Decks','D','[[stacked|More of everything]]'),w(x('g'),'Hooves and Scales','H','[[hooves|Centaurs, Scalefolk, titles]]'),w(x('h'),'Deeper Cellars','P','[[dungeon|More dungeons, portals]]')])],
   ['line','With a switch on, every hero starts with at least one new door card. The first doors (two for each hero) hold new cards from every expansion that is on.'],
   ['note','Rivals get the same deal. After that the deck is an ordinary shuffle.']]},
  {id:'orc',on:x('abcd'),size:[88,88],title:'Added races and classes',blocks:[
@@ -132,10 +132,12 @@ const PAGES=[
   w(x('cdgi'),'line','Some go on the steed you ride, in the same way.'),
   w(x('adg'),'heading','Lasting curses (O, W)'),
   w(x('adg'),'line','A few curses stay on you. The Ring of Undoing takes them off.')]},
- {id:'dungeon',on:x('e'),title:'Dungeons and portals',blocks:[
+ {id:'dungeon',on:x('eh'),title:'Dungeons and portals',blocks:[
   ['line','The big card beside the door is a rule for everybody.'],
   ['line','A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight.'],
   ['line','Some portals open a second dungeon beside the first. All open ones count. Where two say different things, the newer one wins.'],
+  w(x('e'),'line','The Red Door lets only you in. The others follow at the start of their own turn. Until then each place has its own rules, with no help and no trade between them.'),
+  w(x('h'),'line','Deeper Cellars adds 20 dungeons and 8 kinds of portal. With both cellars on there are 40 dungeons in one pile.'),
   ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.']]},
  {id:'stacked',on:x('f'),title:'Stacked Decks',blocks:[
   ['line','Your deck holds a third of its doors, or half when another expansion is on. Which ones changes every game.'],
@@ -174,8 +176,7 @@ const PAGES=[
   ['line','Names, card texts and art are our own. The rules follow the card game it is based on.'],
   w(x('abcdefghi'),'line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'),
   ['line','Out of turn you play in set moments: fights, and before a rival kicks the door.'],
-  ['line','Left out: listening at the door and shared victory.'],
-  w(x('e'),'line','Also left out: heroes who are in two different dungeons.')]}];
+  ['line','Left out: listening at the door and shared victory.']]}];
 GXR.init({key:'doorkick-dungeon',title:'How to play',pages:()=>PAGES.filter(p=>!p.on||p.on()).map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.on||b.on()).map(b=>b[0]==='table'?['table',b[1].filter(r=>!r.on||r.on())]:b)})),drawer:'dkRules',opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f8f0dc',ink:'#2a1a0a',soft:'#553d22',line:'#d8c49a',head:'#3a2210',headInk:'#fbf1d2',go:'#7a1f31',goInk:'#fff6dc',tile:'#efe0bd'}});
 })();

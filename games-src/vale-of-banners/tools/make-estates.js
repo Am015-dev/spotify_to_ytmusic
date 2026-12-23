@@ -11,7 +11,7 @@ function anneal(C, cost) {
   return { L, v };
 }
 const text = (C, L) => { const o = {}; C.forEach((c, i) => (o[c.r] = o[c.r] || []).push(L[i])); return Object.keys(o).map(r => o[r].join('')).join(' '); };
-const HEX = [-3, -4, -5, -6, -5, -4, -3], EDGE = { 26: '???B ???BB ?????B ?????KK ????BK ???KB ??KC', 27: '??KK ???SB ????SC ?????BM ????BB ????B ??CB', 30: '??KM ???KS ????BC ?????PP ????BC ???KB ??SM' };
+const HEX = [-3, -4, -5, -6, -5, -4, -3], EDGE = { 22: '??BB ???CB ????SB ?????SB ????KP ???CP ??PP', 26: '???B ???BB ?????B ?????KK ????BK ???KB ??KC', 27: '??KK ???SB ????SC ?????BM ????BB ????B ??CB', 30: '??KM ???KS ????BC ?????PP ????BC ???KB ??SM' };
 // fields like the read ones: `want` of them, none over 8, keeps mostly apart, not everything in singles
 const plan = want => (C, L) => { const F = fields(C, L), big = F.filter(f => f.length > 8).length, one = F.filter(f => f.length === 1).length, keeps = F.filter(f => L[f[0]] === 'C' && f.length > 1).length; return Math.abs(F.length - want) + big * 5 + Math.max(0, one - 7) + keeps * 2; };
 for (let no = 24; no <= 30; no++) { const C = shape((EDGE[no] || '???? ????? ?????? ??????? ?????? ????? ????').split(' ').map((w, i) => [HEX[i], w])), cost = plan(14 + no % 4); let b = null; for (let t = 0; t < 6 && (!b || b.v); t++) { const r = anneal(C, L => cost(C, L)); if (!b || r.v < b.v) b = r; } console.log(no, 'rest', b.v, 'fields', fields(C, b.L).length, text(C, b.L)); }
@@ -20,3 +20,7 @@ for (let no = 24; no <= 30; no++) { const C = shape((EDGE[no] || '???? ????? ???
   const r = anneal(C, L => { let v = 0; P.forEach(f => { const n = q => f.filter(i => L[i] === q).length; v += Math.abs(n('S') - 1) * 5 + Math.max(0, n('C') - 1) * 5 + Math.max(0, n('M') - 1) * 2; }); return v + Math.max(0, fields(C, L).filter(f => f.length === 1).length - 16); });
   const N = C.map(() => 0); for (let t = 0; ; t++) { const bag = mix([1, 2, 3, 4, 5, 6].flatMap(n => [n, n, n, n, n, n]).concat(1 + t % 6)); C.forEach((c, i) => { const j = bag.findIndex(n => !c.nb.some(q => N[q] === n && q < i)); N[i] = j < 0 ? 0 : bag.splice(j, 1)[0]; }); if (!N.includes(0)) break; }
   let i = 0, j = 0; console.log(34, 'rest', r.v, JSON.stringify(S.map(([s, w]) => [s, w.replace(/\?/g, () => r.L[i++]), w.replace(/\?/g, () => N[j++])]))); }
+{ // estate 22 (box x12): right edge as seen in pictures, the rest dealt; 15 fields. After everything above, so the old rows stay the same
+  const C = shape(EDGE[22].split(' ').map((w, i) => [HEX[i], w])), cost = plan(15); let b = null;
+  for (let t = 0; t < 6 && (!b || b.v); t++) { const r = anneal(C, L => cost(C, L)); if (!b || r.v < b.v) b = r; }
+  console.log(22, 'rest', b.v, 'fields', fields(C, b.L).length, text(C, b.L)); }

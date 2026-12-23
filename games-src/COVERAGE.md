@@ -142,10 +142,10 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Saddle Up | 2 of 12 | 16 of 16 | 0 | 10 | 0 | 0 | incomplete |
 | doorkick-dungeon | Wild Things | 4 of 13 | 18 of 18 | 0 | 9 | 0 | 0 | incomplete |
 | doorkick-dungeon | Beyond Level Ten | 3 of 3 | 17 of 17 | 0 | 0 | 0 | 0 | complete |
-| doorkick-dungeon | Shifting Cellars | 1 of 3 | 10 of 11 | 0 | 2 | 1 | 0 | incomplete |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 11 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | doorkick-dungeon | Stacked Decks | 2 of 13 | 8 of 8 | 0 | 11 | 0 | 0 | incomplete |
 | doorkick-dungeon | Hooves and Scales | 2 of 12 | 8 of 8 | 0 | 10 | 0 | 0 | incomplete |
-| doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Deeper Cellars | 1 of 3 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
@@ -218,7 +218,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Two against two on one estate | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Lone steward | 2 of 3 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
 | vale-of-banners | Crests | 1 of 1 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
-| vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
+| vale-of-banners | Third-collection extras | 1 of 4 | 1 of 1 | 0 | 3 | 0 | 0 | incomplete |
 | vale-of-banners | Orchard terraces | 7 of 7 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Paper steward (printed opponent) | 3 of 6 | 10 of 10 | 0 | 3 | 0 | 0 | incomplete |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |

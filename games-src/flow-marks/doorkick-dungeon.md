@@ -141,12 +141,13 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x8: Deeper Cellars
 
-0 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 29. Pictures in: 0. Prompt cards: `xh-double`, `xh-dun-attic`, `xh-dun-bank`, `xh-dun-barber`, `xh-dun-chapel`, `xh-dun-cloak2`, `xh-dun-forge`, `xh-dun-gymroom`, `xh-dun-hatch`, `xh-dun-hats`, `xh-dun-junk`, `xh-dun-larder`, `xh-dun-library`, `xh-dun-morgue`, `xh-dun-movers`, `xh-dun-nursery`, `xh-dun-slide`, `xh-dun-stage`, `xh-dun-swamp`, `xh-dun-taproom`, `xh-dun-throne`, `xh-dun-zoo`, `xh-home2`, `xh-kids`, `xh-luck`, `xh-plain`, `xh-return`, `xh-shower2`, `xh-turnstile`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | Dungeons | 20 |  | not public |
-| ? | Portals (8 kinds, 2 each) | 16 |  | not public |
+| ? | Dungeons | 20 |  | ours |
+| ? | Portals (8 kinds, 2 each) | 16 |  | ours |
+| **FLOW** | All cards of the set | 36 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x9: Tooth and Fossil
 

@@ -42,7 +42,7 @@ function aiPick(p,why,opts,cont){const worth=id=>id==='hand'?3:itemWorth(p,id)+c
   case 'handOr':return p.hand.length<=2||(p.lvl<=2)?'hand':(p.hand.reduce((a,id)=>a+cardValue(p,id),0)>14?'lvl':'hand');
   case 'take':case 'loot':case 'dowse':return opts.slice().sort((a,b)=>(b==='hand'?3:cardValue(p,b))-(a==='hand'?3:cardValue(p,a)))[0];
   }return opts[0]}
-const DUNV=k=>({vault:5,tavern:4,office:3,slab:3,wind:2,party:2,glue:-1,pool:-2,smoke:-3,spring:-1})[k]||0;
+const DUNV=k=>({vault:5,tavern:4,office:3,slab:3,wind:2,party:2,glue:-1,pool:-2,smoke:-3,spring:-1,nursery:4,zoo:3,taproom:4,chapel:1,hatch:2,bank:2,slide:2,larder:2,attic:2,cloak2:2,forge:2,hats:1,swamp:-1,gymroom:-2,morgue:-1})[k]||0;
 function aiWantsWindow(o){const cur=curPl();if(!cur||cur===o)return false;const vm=playsFor(o.i).filter(m=>{const c=cd(m.card);return c.t==='curse'||c.t==='level'||c.sp==='steal'||c.sp==='hire'});
   return !!aiWindowPick(o,vm)}
 function aiWindowPick(p,vm){const cur=curPl();
