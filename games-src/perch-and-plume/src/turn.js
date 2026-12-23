@@ -34,7 +34,7 @@ function slotWhy(id, h) {
 // ---------------- the one line: what to do now, and its buttons. Always here, directly above my hand.
 function mvBtn(m, label, cls) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="mv" data-m="' + esc(JSON.stringify(m)) + '">' + label + '</button>'; }
 function aBtn(a, label, cls, more) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="' + a + '" ' + (more || '') + '>' + label + '</button>'; }
-function foodIcons(pay) { return PP.PURSE.map(function (f) { return new Array((pay[f] || 0) + 1).join(foodIcon(f)); }).join('') + new Array((pay.cards || 0) + 1).join('<i class="cardback"></i>'); }
+function foodIcons(pay) { return PP.PURSE.map(function (f) { return new Array((pay[f] || 0) + 1).join(foodIcon(f === 'nectar' && !PP.hasNec(G) ? 'any' : f)); }).join('') + new Array((pay.cards || 0) + 1).join('<i class="cardback"></i>'); }
 function lineNow() {   // {t: text, b: buttons}
   if (G.phase === 'over') return { t: 'The year is over.', b: '' };
   if (UI.cap) return { t: UI.cap, b: UI.capB || '' };
@@ -54,7 +54,9 @@ function lineNow() {   // {t: text, b: buttons}
     if (!rs.length && !ov.length) return { t: whyCant(x.id), b: aBtn('read', 'Read card') + aBtn('cancel', 'Back') };
     if (!inf) return { t: ov.length ? 'Touch a lit bird to lay it on top' + (rs.length ? ', or a lit space.' : '.') : 'Touch a lit space: ' + b.n + ' can live there.', b: aBtn('read', 'Read card') + aBtn('cancel', 'Cancel') };
     var pay = inf.pays[x.n % inf.pays.length], sum = function (y) { return PP.PURSE.reduce(function (a, f) { return a + (y[f] || 0); }, y.cards || 0); }, few = sum(inf.pays[0]);
-    var other = inf.pays.map(function (y, j) { return j !== x.n % inf.pays.length && (x.all || sum(y) === few || y.cards) ? aBtn('payset', foodIcons(y), 'sm pay', 'data-k="' + j + '" aria-label="Pay with ' + PP.PURSE.filter(function (f) { return y[f]; }).map(function (f) { return y[f] + ' ' + f; }).concat(y.cards ? [y.cards + ' hand cards'] : []).join(', ') + ' instead"') : ''; }).join('');
+    var np = inf.pays.length, now = x.n % np, ways = inf.pays.map(function (y, j) { return j; }).filter(function (j) { return j !== now && (x.all || sum(inf.pays[j]) === few || inf.pays[j].cards); }).sort(function (a, c) { return (a - now + np) % np - (c - now + np) % np; });
+    if (ways.length > 5) ways = ways.slice(0, 5).sort(function (a, c) { return a - c; }); else ways.sort(function (a, c) { return a - c; });   // more than 5: the next 5, so touching one shows others
+    var other = ways.map(function (j) { var y = inf.pays[j]; return aBtn('payset', foodIcons(y), 'sm pay', 'data-k="' + j + '" aria-label="Pay with ' + PP.PURSE.filter(function (f) { return y[f]; }).map(function (f) { return y[f] + ' ' + f; }).concat(y.cards ? [y.cards + ' hand cards'] : []).join(', ') + ' instead"'); }).join('');
     if (!x.all && inf.pays.some(function (y) { return sum(y) > few; })) other += aBtn('paymore', 'Pay with 2 for 1', 'sm');
     return { t: b.n + (inf.eggs && other ? '' : ': ' + pl(b.p, 'point')) + (x.over != null ? '. ' + B[p.board[x.h][x.over].id].n + ' goes under it.' : inf.eggs ? '. Another egg? Touch that bird.' : other ? '. Or pay with:' : '. The lifted food pays.'),
       b: aBtn('go', 'Play it: ' + (foodIcons(pay) || 'free') + (inf.eggs ? ' + ' + inf.eggs + eggIcon() : ''), 'pri') + other + aBtn('read', 'Read card', 'laptop') + aBtn('cancel', 'Cancel') };
@@ -88,7 +90,7 @@ function qLine(Q, p) {
     case 'pwCopy': return { t: nm + 'touch a lit bird to use its power again.', b: skip };
     case 'pwPick': return { t: nm + 'keep one card.', b: '' };
     case 'bonusPick': return { t: 'Keep one bonus card.', b: '' };
-    case 'play2': return { t: 'You may play another bird' + (Q.d.hab == null ? '' : ' in your ' + HABN[Q.d.hab]) + (Q.d.off ? ', for ' + (Q.d.off > 2 ? 'no eggs' : '1 egg less') : Q.d.less ? ', for 1 ' + Q.d.less + ' less' : '') + (Q.d.col != null ? ' in column ' + (Q.d.col + 1) : '') + '.', b: skip };
+    case 'play2': return { t: 'You may play another bird' + (Q.d.hab == null ? '' : ' in your ' + HABN[Q.d.hab]) + (Q.d.off ? ', for ' + (Q.d.off > 2 ? 'no eggs' : '1 egg less') : Q.d.less ? ', for 1 ' + Q.d.less + ' less' : '') + (Q.d.col != null ? ' in column ' + (Q.d.col + 1) : '') + (Q.d.free ? ', for free' : '') + '.', b: Q.d.must ? '' : skip };
   }
   return { t: '', b: '' };
 }

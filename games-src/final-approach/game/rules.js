@@ -8,10 +8,13 @@
   const line = list => () => strip(list.length * 68 - 4, list.map((s, i) => put(HP[s[0]](s[1], s[2]), i * 68)).join(''));
   // a worked example's dice, not blown up to the full page
   const small = list => () => strip(330, list.map((x, i) => put(HP[x[0]](x[1], x[2]), i * 72)).join(''));
-  const rowsOf = (from, to) => FD.scenarios.filter(s => !s.lad && s.col === from).slice(to[0], to[1]).map(s => {
-    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(s.mods.map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : []);
+  const rowOf = s => {
+    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(flightMods(s).map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : [], s.start ? ['starts at ' + s.start + ' feet'] : [], s.add ? ['one more plane on ' + s.add.join(' and ')] : []);
     return [FD.airports[s.ap].name + ': ' + s.title, x.join(', ')];
-  });
+  };
+  const rowsOf = (from, to) => FD.scenarios.filter(s => !s.lad && s.col === from).slice(to[0], to[1]).map(rowOf);
+  const boxRows = (id, from, to) => FA.BOXES.find(b => b.id === id).scenarios.slice(from, to).map(rowOf);
+  const boxFlights = (id, n, title, from, to) => ({ id: id + 'f' + n, title, blocks: [['table', [['Flight', 'What it has']].concat(boxRows(id, from, to))]] });
   const flights = (id, title, col, from, to) => ({ id, title, blocks: [['table', [['Flight', 'What it has']].concat(rowsOf(col, [from, to]))]] });
   const WIDE = [132, 64];
   const PAGES = () => [
@@ -151,15 +154,45 @@
     flights('green', 'Routine landings 1', 'green', 0, 3), flights('green2', 'Routine landings 2', 'green', 3, 6),
     flights('yellow', 'Exceptional conditions 1', 'yellow', 0, 4), flights('yellow2', 'Exceptional conditions 2', 'yellow', 4, 7),
     flights('red', 'Elite pilots only 1', 'red', 0, 3), flights('red2', 'Elite pilots only 2', 'red', 3, 5), flights('black', 'Heroic landings', 'black', 0, 3),
+    { id: 'x1', title: 'Box: Postcard Airports', blocks: [
+      ['line', 'Switch it on under <b>More boxes</b> when you choose a flight.'],
+      ['row', hp('stop'), FD.mods.glide.name, 'Nobody uses the engines. Each of you rolls 4 dice and places 3. After every round the plane glides 1 space: tabs and planes count as always.'],
+      ['line', 'You land without a speed, but all four icy columns must be done.'],
+      ['row', hp('gauge'), FD.mods.head.name, 'The wind dial starts at −3 and lowers your speed. The tilt turns it as usual.'],
+      ['line', 'A flight that starts at 5000 feet has one round less and no reroll token at the start.']] },
+    boxFlights('x1', 1, 'Postcard flights 1', 0, 5), boxFlights('x1', 2, 'Postcard flights 2', 5, 10), boxFlights('x1', 3, 'Postcard flights 3', 10, 14),
+    { id: 'x2', title: 'Box: Return Visits', blocks: [
+      ['line', 'Four harder flights to airports of the base game. The strip is the one you know, the extras are new.'],
+      ['line', 'All four use the altitude side of the red and black flights: one reroll token at 6000 feet, none at 2000.'],
+      ['row', hp('plane'), 'More planes', 'Some flights add a plane to the first spaces before you start.'],
+      ['row', hp('alt'), 'Late start', 'One flight starts at 5000 feet: one round less, no reroll token at the start.']] },
+    boxFlights('x2', 1, 'Return visits', 0, 4),
+    { id: 'x3a', title: 'Box: Rough Air, alarms', blocks: [
+      ['line', 'The alarm board holds 6 closed tokens. If a round starts with a bell on your space, one opens.'],
+      ['line', 'That system stops: a die there does nothing. The die shown on the token resets it at once, and the system works again in the same round.'],
+      ['table', [['Alarm', 'Reset with'], ['Coffee', '1, either of you'], ['Brakes', 'orange 2'], ['Gear', 'orange 3'], ['Flaps', 'blue 4'], ['Pilot radio', 'orange 5'], ['Co-pilot radio', 'blue 6']]],
+      ['line', 'You may land with open alarms. Without the coffee system you earn none, but you may spend yours.']] },
+    { id: 'x3b', title: 'Box: Rough Air, weather', blocks: [
+      ['line', 'Some altitude rows carry a sign. It counts for that round.'],
+      ['row', hp('dice2'), FD.mods.turb.name, 'After each die you place, roll all your other dice again.'],
+      ['row', hp('die', 2), FD.mods.vis.name, 'Roll 2 dice, 2 wait. After each of your next two dice, roll one waiting die into your hand. The other keeps its number.'],
+      ['row', hp('reroll'), 'Both signs', 'Also 2 and 2, but when a waiting die comes in, roll both dice in your hand.']] },
+    { id: 'x3c', title: 'Box: Rough Air, the rest', blocks: [
+      ['row', hp('mute'), FD.mods.trust.name, 'A crossed speaker under your plane when a round ends: no talk before the next one.'],
+      ['row', hp('gear'), FD.mods.belly.name, 'Gear spaces are closed and you need no gear to land. With alarms, only the flaps, co-pilot radio and coffee tokens are used.'],
+      ['line', 'Engines Out and Head Wind work as in the box Postcard Airports.'],
+      ['line', 'On the ice, penguins stand in for planes: 6 tokens, same rules.'],
+      ['note', 'Several strips and rows of this box are our own: no public picture shows them.']] },
+    boxFlights('x3', 1, 'Rough air: green and yellow', 0, 5), boxFlights('x3', 2, 'Rough air: yellow and red', 5, 10), boxFlights('x3', 3, 'Rough air: red', 10, 15), boxFlights('x3', 4, 'Rough air: black', 15, 20),
     { id: 'journey', title: 'First flight and Journey', blocks: [
       ['line', '<b>First flight</b> teaches as you play, in four rounds.'],
       ['line', '<b>Journey</b> is our story of the 21 flights in order, one stop each.'],
       ['line', 'A stop may have its own rule, for both seats. The card says it before you fly.'],
       ['line', 'Help from the ground may be on offer. The normal game never changes.']] },
     { id: 'about', title: 'About this version', blocks: [
-      ['line', 'All 11 airports and 21 flights are in. The newer expansion is not included.'],
+      ['line', 'All 11 airports and 21 flights are in. More boxes bring more flights.'],
       ['line', 'On a real table you may talk freely before the dice. Here you pick set phrases.'],
-      ['line', 'The planes, traffic and turns on each strip could not be checked against the real strips.'],
+      ['line', 'Two strips are checked space by space against the real ones, four in part. The others we could not check.'],
       ['line', 'Trainee tokens are placed at once: our reading.'],
       ['line', 'Names, pictures and story are ours.']] }
   ];
