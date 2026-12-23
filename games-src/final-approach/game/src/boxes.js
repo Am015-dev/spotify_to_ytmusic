@@ -1,4 +1,4 @@
-// The add-on boxes: every box has its own switch in the flight picker (off by default); the 21 flights of D.scenarios are the base box and never change.
+// The add-on boxes: every box has its own switch in the flight picker (on by default); the 21 flights of D.scenarios are the base box and never change.
 // Strips and flights in the format of data.js. Extra fields of a flight: start (feet; a later start on the altitude track), add (spaces that get one more plane at set-up). Names, text and art are original.
 (function (g) {
 var FA = g.FA = g.FA || {}, D = FA.DATA || (typeof require === 'function' ? require('./data.js') : null);

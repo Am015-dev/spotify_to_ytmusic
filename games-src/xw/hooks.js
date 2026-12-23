@@ -1,5 +1,8 @@
 // ---------- hook registry: the expansion boxes plug into the rules here (exp.js, engine.js, ai.js call these; no box registered = no change) ----------
 const HK={};
+// the width of the mat follows the battle; huge ships move after everybody else (the rest of an epic battle is in huge.js)
+function syncMat(){MATX=G&&G.epic?2*MAT:MAT;if(G&&G.epic)for(const s of G.ships)if(s.huge&&!s.aft&&!s.body)showBody(s)}
+const hugeLast=l=>G.epic?l.filter(s=>!s.huge).concat(l.filter(s=>s.huge&&!s.aft)):l;
 function on(name,fn){(HK[name]=HK[name]||[]).push(fn)}
 function hkSum(name,...a){let t=0;for(const f of HK[name]||[])t+=f(...a)||0;return t}
 function hkAny(name,...a){for(const f of HK[name]||[])if(f(...a))return true;return false}

@@ -21,9 +21,14 @@ Object.assign(QINFO, {
   camel: ['Camel Back', p => 'A ruby space! You have ' + p.ess + ' essence'],
   t5: ['Take-back bell', () => 'One coloured chip may go back in the bag'],
   nose: ['The Best Nose', () => 'You have the most essence tonight'],
-  pennyw: ['A Penny\'s Worth', () => 'Hand in a penny for any chip?']
+  pennyw: ['A Penny\'s Worth', () => 'Hand in a penny for any chip?'],
+  givetake: ['Give and Get', p => 'You have ' + p.rubies + (p.rubies === 1 ? ' ruby' : ' rubies') + '. Pay for a chip, or take 2'],
+  basket: ['Full Basket', () => 'Pick one of the ' + (G.round > 1 ? 'three' : 'two')],
+  strong: ['Strong Drop', p => 'Your droplet is on ' + p.droplet + '. Move it back for a chip?'],
+  trade: ['Better Trade', () => 'Swap one chip of your pot for good?'],
+  penback: ['Penny Back', () => 'Which penny comes back?']
 });
-['ess', 'nose'].forEach(k => { EVAL_Q[k] = 1; });
+['ess', 'nose', 'penback'].forEach(k => { EVAL_Q[k] = 1; });
 // ---- the distilling board of the maker you look at: 10 glasses, the marker, the prizes
 const glassPic = (id, n) => CF.PAT[id].glass[n].split(' ').filter(Boolean).map(x => x === 'rat' ? ico('rat', 17) : x === 'ruby' ? ico('ruby', 17) : x === 'ruby3' ? '<b>3</b>' + ico('ruby', 13) : x === 'flask' ? ico('flask', 17, true) : x === 'drop2' ? '<b>2</b>' + ico('drop', 14) : /^die/.test(x) ? '<b>' + x[3] + '</b>' + ico('die', 15) : /^vp/.test(x) ? '<b>' + x[2] + '</b>' + ico('vp', 13) : /^[OR]1$/.test(x) ? chipHTML(x, 20) : x === 'up2' ? '<b>1›2</b>' : x === 'up4' ? '<b>1›4</b>' : id === 'tooth' ? '<b>' + x.slice(1) + '</b>' + ico('coin', 12) : '<b>' + x.slice(1) + '</b>' + ico('bag', 13)).join('');
 function stillEl(p) {
@@ -56,6 +61,9 @@ function x3Extras(legal, p) {
 }
 function stillChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.still === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'still', 'data-v': v, type: 'button', 'aria-pressed': !!o.still === !!v ? 'true' : 'false', 'aria-label': 'The Night Distillers ' + n }, n)); }
 // the title: both boxes in one line, each a switch of its own
-function boxChips(o) { return [['aunts', 'Hedge Aunts'], ['still', 'Distillers']].map(([k, n]) => h('button.chipb' + (o[k] ? '.on' : ''), { 'data-a': 'opt', 'data-k': k, 'data-v': o[k] ? 0 : 1, type: 'button', 'aria-pressed': o[k] ? 'true' : 'false' }, n)); }
-function setStill(o, on) { o.still = on ? 1 : 0; UI.prefs.still = o.still; try { savePrefs(); } catch (e) { } }
-const boxNames = o => (o.aunts ? ' · Hedge Aunts' : '') + (o.still ? ' · Night Distillers' : '');
+function boxChips(o) { return [['aunts', 'Hedge Aunts'], ['still', 'Distillers'], ['rack', 'Rack']].map(([k, n]) => h('button.chipb' + (o[k] ? '.on' : ''), { 'data-a': 'opt', 'data-k': k, 'data-v': o[k] ? 0 : 1, type: 'button', 'aria-pressed': o[k] ? 'true' : 'false' }, n)); }
+function setStill(o, on) { o.still = on ? 1 : 0; UI.prefs.still2 = o.still; try { savePrefs(); } catch (e) { } }
+// the Exchange Rack: it shares the second droplet with the test tubes, so one of the two is off
+function rackChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.rack === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'rack', 'data-v': v, type: 'button', 'aria-pressed': !!o.rack === !!v ? 'true' : 'false', 'aria-label': 'The Exchange Rack ' + n }, n)); }
+function setRack(o, on) { o.rack = on ? 1 : 0; if (o.rack && o.tubes) { o.tubes = 0; say('The test tubes are off: the rack uses the same droplet.'); } UI.prefs.rack1 = o.rack; try { savePrefs(); } catch (e) { } }
+const boxNames = o => (o.aunts ? ' · Hedge Aunts' : '') + (o.still ? ' · Night Distillers' : '') + (o.rack ? ' · Exchange Rack' : '');

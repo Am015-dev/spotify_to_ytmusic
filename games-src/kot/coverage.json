@@ -350,7 +350,7 @@
    "id": "x1",
    "name": "Gift cards of the first year",
    "year": 2011,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Gift card: use at once, cost 6: gain 4 stars",
@@ -457,7 +457,7 @@
    "id": "x2",
    "name": "Secret powers",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Secret power cards of Glacyx (5 permanent, 3 one-shot)",
@@ -641,7 +641,7 @@
    "id": "x3",
    "name": "Costume Party",
    "year": 2013,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Costume cards",
@@ -790,7 +790,7 @@
    "id": "x4",
    "name": "Cult pack",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Double-sided tiles (cult side used here; other side only in the sister game)",
@@ -882,7 +882,7 @@
    "id": "x5",
    "name": "Spire pack",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Spire with 3 levels",
@@ -982,7 +982,7 @@
    "id": "x6",
    "name": "Curse pack",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Curse cards",
@@ -1098,7 +1098,7 @@
    "id": "x7",
    "name": "Rampage pack",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Rampage die",
@@ -1229,7 +1229,7 @@
    "id": "x8",
    "name": "Anniversary crate",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Young lizard's part: Emberling (board, figure, counter)",
@@ -1280,7 +1280,7 @@
    "id": "x9",
    "name": "Menace gauge",
    "year": 2022,
-   "switch": "off by default",
+   "switch": "on by default (first sides; the second and mixed sides stay a switch)",
    "items": [
     {
      "what": "Gauge board",
@@ -1373,7 +1373,7 @@
    "id": "x10",
    "name": "Mask pack",
    "year": 2025,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Masks with clips",
@@ -1513,7 +1513,7 @@
    "id": "x11",
    "name": "Brainjack",
    "year": 2025,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Brainjack monster Cortexa: board and figure",
@@ -1692,7 +1692,7 @@
    "id": "x12",
    "name": "Stray gifts (later promo cards and monsters)",
    "year": 2019,
-   "switch": "off by default (1 card)",
+   "switch": "on by default (its 1 finished card)",
    "items": [
     {
      "what": "Gift card: keep, cost 5, 3 or more claws: draw 2 secret cards, keep 1 (needs Secret powers)",

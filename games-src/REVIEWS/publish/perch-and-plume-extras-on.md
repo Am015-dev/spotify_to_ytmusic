@@ -1,0 +1,5 @@
+On: Old World birds, Southern Isles, Eastern birds, Regional birds and Hummingbird Garden (5 boxes); 6 and 7 players in the choice of players; "Base box only" and "All extras"; saved settings start with the five on once.
+Off and why: pair map (another way for 1 or 2), without-hummingbirds and shorter game (choices); 6 and 7 play without the hummingbirds, as the set-up says; guest painters pack is art only. Open coverage rows are solo cards and one goal tile.
+Played: whole games by taps with the default on at 402x724 and 2048x1085; game tests pass; repaired: 6-7 players crashed on two bird powers, one round goal broke the table, the hummingbird picker ran off a phone on its side; quick build 6/12, the same 6 failures as before.
+Win rates, hint vs easy, 40 games, 1-7 players: 38, 58, 45, 33, 28, 23, 23 % (base 3: 40 %, 5: 28 %); random 0 % everywhere; no errors, none stuck; no plan gains more than 9 points with all boxes (2 players).
+Open: hint under 40 % at 1 and 4-7 players; at 724x402 the test still reports Undo under the hummingbird picker (the picker has its own Undo); the set-up's Start and Back stay over the lower part of the scrolling list.

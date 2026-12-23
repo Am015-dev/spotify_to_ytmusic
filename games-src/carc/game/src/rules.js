@@ -66,7 +66,10 @@ const PAGES=[
   ['row',tl('RI_s'),'Spring','It takes the place of the start tile.'],
   ['row',tl('RI_1_II'),'River tiles first','Each one carries the river on from its open end. The lake comes last.'],
   ['row',tl('RI_1_II',1),'No double turns','The river may not bend the same way twice in a row.'],
-  ['line','Then the normal tiles follow. Followers go on roads, towns, priories and fields as usual.']]},
+  ['line','Then the normal tiles follow. Followers go on roads, towns, priories and fields as usual.'],
+  ['line','The second river forks. Lay river tiles on either branch. The branches never meet.'],
+  ['line','Whoever lays the lake below the fire hill takes another turn.'],
+  ['line','A hog herd on a field pays its farmers 1 more per town.']]},
  {id:'taverns',title:'Taverns and Basilicas',blocks:[
   ['row',tl('IC_RRR_i'),'Tavern road','2 per tile when finished. Nothing if unfinished.'],
   ['row',tl('IC_Cccc_c'),'Basilica town','3 per tile and 3 per banner when finished. Nothing if unfinished.'],
@@ -179,13 +182,67 @@ const PAGES=[
           {id:'small5',title:'Robbers',blocks:[
            ['row',()=>xpSvg('robber'),'Robbers','After a money bag tile you may put your robber beside a rival on the score track. The next player with a robber may do the same.'],
            ['line','When that rival scores, you get half of it, rounded up, and your robber comes home. The rival loses nothing.'],
-           ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
-          {id:'small3',title:'Gold and gliders',blocks:[
+            ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
+           {id:'small6',title:'Schoolhouse',blocks:[
+            ['row',()=>xpSvg('teacher'),'Schoolhouse','The two school tiles lie beside the start tile. Five roads leave the school.'],
+            ['line','Finish one of them and take the teacher.'],
+            ['line','The next feature that pays anybody pays you the same points. Then the teacher goes back to school.'],
+            ['line','When all five roads are finished, the teacher stays at school. Not with the river or the wind roses.']]},
+           {id:'small7',title:'Ferries',blocks:[
+            ['row',()=>xpSvg('ferry'),'Ferries','Roads end at the lake. After laying a lake tile, lay a ferry: it joins two of the roads.'],
+            ['line','Make a road with a ferry longer, and you may turn the first ferry on it.'],
+            ['line','A mason left alone by a ferry comes home. Moving a ferry gives no extra turn.']]},
+           {id:'small8',title:'Royal messages',blocks:[
+            ['line','You have two score markers. Points move one of them.'],
+            ['line','On your turn, if a marker stops on a number that ends in 5 or 0, a royal message comes.'],
+            ['line','Do what it says, or take 2 points instead. The points may bring one more message.'],
+             ['line','The game moves the marker that brings a message, else the lower one.']]},
+            {id:'small9',title:'Orchards',blocks:[
+             ['line','Four fruit tokens lie on each tree tile, worth 5, 4, 3 and 2.'],
+             ['line','Put a follower on the tree tile or on a tile beside it, and you may pick one token or sell.'],
+             ['line','Picking pays its value, and you keep the token. Selling 1, 2, 3 or 4 different kinds pays 3, 6, 10 or 15.'],
+             ['line','A token you still hold at the end pays 1.']]},
+            {id:'small10',title:'Peasant risings',blocks:[
+             ['line','When a rising tile is drawn, the drawer looks at his followers on towns, roads or priories, as the sign shows.'],
+             ['line','Unprotected ones go home without points. Protected ones bring 2 points each.'],
+             ['line','If he loses nobody, the next player is hit, and so on.'],
+             ['line','Protect a follower when you put it down for 4 points, or later for 2 points instead of putting one. Farmers are never hit.']]},
+            {id:'small3',title:'Gold and gliders',blocks:[
            ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
            ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],
            ['line','At the end 1 to 3 bars pay 1 each, 4 to 6 pay 2, 7 to 9 pay 3, 10 or more pay 4.'],
            ['row',()=>xpSvg('glider'),'Gliders','Instead of placing a follower, send it off the glider tile. A die says 1 to 3 tiles along the arrow.'],
-           ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
+            ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
+            {id:'small11',title:'Way markers',blocks:[
+             ['row',()=>xpSvg('signpost'),'Way markers','Each marker shows two of three ways: left, ahead, right.'],
+             ['line','When your road is finished, look where it goes on the tile after a marker. If that is a way the sign shows, the sign counts.'],
+             ['line','Signs of one kind pay 1 each, of two kinds 2 each, of all three kinds 3 each.'],
+             ['line','The road must not end on that next tile. An open road pays 1 per sign at the end.']]},
+            {id:'small13',title:'Lookout towers',blocks:[
+             ['row',()=>xpSvg('lookout'),'Lookout towers','Put your follower on the road or town of a tower tile, never on the tower.'],
+             ['line','When that road or town is finished, the tower scores first: count the nine squares round it.'],
+             ['line','The shield shows what counts: 2 per follower, 2 per banner, 3 per priory, 1 per tile with a road, or 1 per tile with town.'],
+             ['line','Farmers never score a tower.']]},
+            {id:'small14',title:'Abbeys',blocks:[
+             ['row',()=>xpSvg('abbey2'),'Abbeys','An abbey takes a monk or an abbot. You choose when you put him down.'],
+             ['line','A monk scores as in a priory.'],
+              ['line','An abbot stays to the end: 1 point for the abbey and 1 for each tile in the four straight lines from it, up to the first gap.']]},
+             {id:'small12',title:'Tunnels',blocks:[
+              ['line','A road that ends at a tunnel mouth is open.'],
+              ['line','Once a turn you may lay one of your tokens on a free mouth.'],
+              ['line','Your second token joins the two mouths: the roads are one road, for everybody.'],
+              ['line','Only the tiles you see count. 2 players have 3 pairs of tokens, 3 have 2, more have 1.']]},
+              {id:'small15',title:'Gifts',blocks:[
+               ['line','Lay a tile that makes a rival’s road or town longer, and you draw a gift.'],
+               ['line','Before you lay a tile you may open one gift.'],
+               ['line','Synod: a follower onto any open priory.'],
+               ['line','Road sweeper: score any open road now.'],
+               ['line','Change of side: lie down or stand up on the same tile.'],
+               ['line','Cash out: a follower comes home, 2 points for each one there.'],
+               ['line','Take two: draw another tile and choose.'],
+               ['line','An unopened gift pays 2 points at the end.']]},
+
+
 
       {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],

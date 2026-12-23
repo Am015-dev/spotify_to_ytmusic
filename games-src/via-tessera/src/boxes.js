@@ -4,7 +4,7 @@
 var OPTS = [
   { k: 'salt', box: 1, n: 'Salt', t: 'Salt cities. Salt stands for any other good.' },
   { k: 'forum', box: 1, n: 'Forum tiles', t: 'Start with a blue tile. Each Herald takes one more.' },
-  { k: 'forum8', box: 1, n: 'Eight more tiles', t: 'The small forum box, alone or mixed in.' },
+  { k: 'forum8', box: 1, n: 'Eight more tiles', t: 'Mixed into the forum. Alone: one blue tile each, or both green ones.' },
   { k: 'fish', box: 1, n: 'Fish market', t: 'Regions give fish. Pay fish at the harbour stalls before your card.' },
   { k: 'venus', box: 1, n: 'Partner cards', t: 'The Scholar, two-in-one cards and the seventh patron.' },
   { k: 'hill', alt: 1, n: 'Hillside market', t: 'The other side of the fish market board. Only one side can be used.' },
@@ -60,7 +60,7 @@ function showBoxes() {
 // the first time a piece of a box matters: one line under the prompt, once on this device, one per turn; its rule page is one tap away
 var FIRSTS = [
   { k: 'fish', p: 'fish', t: 'New: fish. Pay it at the market stalls.', on: function (pi) { return !G.pend && G.mk && stallsNow(pi).length; } },
-  { k: 'tile', p: 'forum', t: 'New: you own a forum tile. The Forum button shows it.', on: function (pi) { return !G.pend && G.forum && !G.auc && (G.pl[pi].tiles || []).length; } },
+  { k: 'tile', p: 'forum2', t: 'New: you own a forum tile. The Forum button shows it.', on: function (pi) { return !G.pend && G.forum && !G.auc && (G.pl[pi].tiles || []).length; } },
   { k: 'again', p: 'partners', t: 'New: the Scholar. He repeats the card you played last.', on: function (pi) { return !G.pend && G.pl[pi].disc.length && G.pl[pi].hand.indexOf(D.SCHOLAR) >= 0; } },
   { k: 'salt', p: 'salt', t: 'New: salt. It stands for any good you lack.', on: function (pi) { return G.pl[pi].goods.salt > 0; } }];
 function firstNote() {   // called by renderPrompt (ui3.js)

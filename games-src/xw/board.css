@@ -272,3 +272,4 @@ button.mv{position:relative}
 @keyframes bffade{from{opacity:0}}
 html.bf #bftap{pointer-events:auto;display:flex;gap:14px;align-items:center;justify-content:center;width:100%;white-space:nowrap;font:700 15px "Exo 2",sans-serif;color:#ffe2a8}
 html.bf #bftap button{pointer-events:auto;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #7a6fb0;background:#1a1640;color:#fff2cf;font:inherit}
+.ditem .den{font-size:13px;margin-left:4px;color:#7a4d00;font-weight:700}

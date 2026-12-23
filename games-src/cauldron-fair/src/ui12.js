@@ -7,7 +7,20 @@ const unl = t => { try { const w = campRead('cf_wagon'); if (w && w[t]) return w
 const IMG_OK = {};
 const preImg = f => { if (IMG_OK[f] !== undefined) return; IMG_OK[f] = 0; const i = new Image(); i.onload = () => { IMG_OK[f] = 1; }; i.src = MEDIA + f + '.webp'; };
 // ---- fortune cards: the painting on every place a fortune card is shown (the picture hides itself if the file is missing)
-function fortImg(c, cls) { const i = h('img.' + cls, { src: MEDIA + 'fortune-' + c.id + '.webp', alt: '', draggable: 'false' }); i.onerror = () => i.remove(); return i; }
+// the cards of the Night Distillers have no painting yet: a small drawing, until media/exp-x3-fortune-<id>.webp is there
+const FORT_DRAW = (() => {
+  const S = 'stroke="#3a2416" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"', P = (d, f) => `<path d="${d}" fill="${f || 'none'}" ${S}/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S}/>`, T = (x, y, t, f) => `<text x="${x}" y="${y}" font-family="Inter,sans-serif" font-weight="900" font-size="20" text-anchor="middle" fill="${f || '#3a2416'}">${t}</text>`;
+  const drop = (x, y, f) => P(`M${x} ${y - 20}Q${x + 17} ${y + 2} ${x + 13} ${y + 11}Q${x} ${y + 24} ${x - 13} ${y + 11}Q${x - 17} ${y + 2} ${x} ${y - 20}z`, f || '#6cc4ea'), coin = (x, y) => C(x, y, 15, '#f2c14a') + P(`M${x - 9} ${y + 5}h18M${x - 5} ${y + 5}L${x} ${y - 9}L${x + 5} ${y + 5}`, '#7a5a9a'), ruby = (x, y) => P(`M${x - 13} ${y - 5}l6 -9h14l6 9l-13 17z`, '#e0455a'), flask = (x, y) => P(`M${x - 6} ${y - 20}h12v12l13 21q2 7 -6 7h-26q-8 0 -6 -7l13 -21z`, '#9be08a');
+  const back = P('M74 64Q80 38 54 30M54 30l12 -6M54 30l10 9');
+  return { lastdrop: drop(50, 46, '#9be08a') + P('M34 72h32'), bestnose: flask(50, 46) + P('M50 14l3 7h7l-6 5l3 7l-7 -4l-7 4l3 -7l-6 -5h7z', '#f2c14a'), pennyworth: coin(34, 50) + P('M52 50h12M60 44l7 6l-7 6') + C(78, 50, 10, '#e8862e'),
+    whiteluck: C(50, 48, 22, '#f8f4ea') + T(50, 55, '3') + P('M50 12v7M22 26l6 5M78 26l-6 5'), softland: P('M24 60Q22 42 40 44Q46 28 60 40Q80 38 78 58Q76 70 60 68H36Q26 70 24 60z', '#fff') + P('M50 14l-5 13h9l-5 12', '#f2c14a'), bettertrade: C(30, 40, 14, '#3b82d6') + T(30, 47, '2', '#fff') + C(70, 58, 14, '#d6392f') + T(70, 65, '2', '#fff') + P('M48 30Q64 26 70 38M70 38l-9 -2M52 68Q36 72 30 60M30 60l9 2'),
+    pennyback: coin(42, 52) + back, givetake: ruby(30, 46) + P('M46 40h14M54 34l7 6l-7 6M60 56H46M52 50l-7 6l7 6') + C(76, 48, 12, '#3fa04a'), fullbasket: P('M24 48h52l-7 26H31z', '#c98a4a') + P('M32 48Q34 20 50 20Q66 20 68 48') + C(40, 42, 8, '#e8862e') + C(58, 41, 8, '#3fa04a') + P('M28 60h44'), smallgift: P('M28 44h44v30H28z', '#7ab8d8') + P('M24 34h52v11H24z', '#d6392f') + P('M50 34v40M50 34Q34 18 32 28Q34 35 50 34Q66 18 68 28Q66 35 50 34', '#f2c14a'), strongdrop: drop(42, 50) + back };
+})();
+function fortSrc(c) {
+  if (!FORT_DRAW[c.id]) return MEDIA + 'fortune-' + c.id + '.webp'; const f = window.gxExp && gxExp('fortune-' + c.id); if (f) return f;
+  return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="' + (c.kind === 'blue' ? '#2f5f9e' : '#5a2f86') + '"/><circle cx="50" cy="47" r="42" fill="' + (c.kind === 'blue' ? '#cfe6fa' : '#e8d6f7') + '" stroke="#3a2416" stroke-width="3"/><path d="M20 90Q50 72 80 90V100H20z" fill="#c9973a" stroke="#3a2416" stroke-width="3"/>' + FORT_DRAW[c.id] + '</svg>');
+}
+function fortImg(c, cls) { const i = h('img.' + cls, { src: fortSrc(c), alt: '', draggable: 'false' }); i.onerror = () => i.remove(); return i; }
 // ---- bag skins: the campaign unlocks moss-bag and ember-bag replace the painted bag (files bag-moss / bag-ember)
 const BAGFILE = { 'moss-bag': 'bag-moss', 'ember-bag': 'bag-ember' };
 let bagCur = '';

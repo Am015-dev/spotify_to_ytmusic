@@ -1,6 +1,6 @@
 // Whole games with the extras by real taps, from the set-up page to the result, at 402x724 (touch) and 2048x1146. node x-play.js [names] ; names: default base promo tiles cards way far quick all limits scen slow
 const { chromium } = require('playwright'), { EXE } = require('./smoke.js'), only = (process.argv[2] || 'default,promo,cards,way,far,quick,all,lim6,lim10,scen26,slow').split(',');
-const ON = { promo: ['promo'], tiles: ['tiles'], cards: ['cards'], way: ['way'], far: ['way', 'far'], quick: ['quick'], all: ['promo', 'cards', 'way', 'far', 'quick'], slow: ['way', 'quick'], base: [] };   // default = Play as it stands on the title
+const ON = { promo: ['promo'], duo: ['duo'], tiles: ['tiles'], cards: ['cards'], way: ['way'], far: ['way', 'far'], quick: ['quick'], all: ['promo', 'duo', 'cards', 'way', 'far', 'quick'], slow: ['way', 'quick'], base: [] };   // default = Play as it stands on the title
 (async () => {
   const b = await chromium.launch(EXE), bad = [];
   const one = async (name, sz, w, h, touch) => {

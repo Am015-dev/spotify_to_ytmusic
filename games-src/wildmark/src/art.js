@@ -4,8 +4,8 @@
 var ART = { items: {}, img: {}, have: window.WM_HAVE || [] };
 (window.WM_ASSETS && WM_ASSETS.items || []).forEach(function (it) { ART.items[it.stem] = it; });
 function artHas(stem) { return !!ART.img[stem]; }
-// expansion pictures (exp-x1-..., shell list gxExp): card sets E F G P and the waymarks take the painted file when it is there
-function expName(s) { var m = /^card-(\w+)-([EFGP])$/.exec(s); return m ? 'card-' + m[1] + (m[2] === 'P' ? '' : '-' + m[2].toLowerCase()) : s; }
+// expansion pictures (exp-x1-..., shell list gxExp): card sets E F G P T and the waymarks take the painted file when it is there
+function expName(s) { var m = /^card-(\w+)-([EFGPT])$/.exec(s); return m ? 'card-' + m[1] + (m[2] === 'P' ? '' : '-' + m[2].toLowerCase()) : s; }
 function artUrl(stem) { return window.gxExp && gxExp(expName(stem)) || 'media/' + stem + '.webp'; }
 function artFit(stem) { var it = ART.items[stem]; return it && (it.kind === 'bg' || it.kind === 'board') ? 'cover' : 'contain'; }
 // SVG: an <image> filling (x,y,w,h) at the slot's aspect (cover = slice, contain = meet) or '' when the file is absent
@@ -25,7 +25,7 @@ ART.codeFirst = [];   // W404 redoes the art from real packs: every slot loads m
 function artCodeFirst(s) { var real = window.WM_REAL_ART || []; return real.indexOf(s) < 0 && ART.codeFirst.some(function (p) { return s.indexOf(p) === 0 && real.indexOf(p) < 0; }); }
 function artLoad() {
   ART.have = ART.have.filter(function (s) { return !artCodeFirst(s); });
-  if (window.gxExp) { var x = []; ['bear', 'elk', 'salmon', 'hawk', 'fox'].forEach(function (a) { 'EFGP'.split('').forEach(function (l) { x.push('card-' + a + '-' + l); }); }); ['peak', 'forest', 'meadow', 'marsh', 'river'].forEach(function (t) { x.push('way-' + t); }); x.forEach(function (s) { if (gxExp(expName(s)) && ART.have.indexOf(s) < 0) ART.have.push(s); }); }
+  if (window.gxExp) { var x = []; ['bear', 'elk', 'salmon', 'hawk', 'fox'].forEach(function (a) { 'EFGPT'.split('').forEach(function (l) { x.push('card-' + a + '-' + l); }); }); ['peak', 'forest', 'meadow', 'marsh', 'river'].forEach(function (t) { x.push('way-' + t); }); x.forEach(function (s) { if (gxExp(expName(s)) && ART.have.indexOf(s) < 0) ART.have.push(s); }); }
   ART.have.forEach(function (s) { var im = new Image(); im.onload = function () { ART.img[s] = im; artApply(); if (window.UI && UI.redraw) UI.redraw(); }; im.src = artUrl(s); });
 }
 // ---- placeholders (code-drawn, in the palette). Animal icons are simple silhouettes; no letters inside pictures.

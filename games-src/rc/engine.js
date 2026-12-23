@@ -53,7 +53,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const its=shuffle(Object.keys(ITEMS));G.items=its.slice(0,o.items!=null?o.items:2).map(k=>({k,uses:2}));
   if(o.tutorial&&typeof tutDeal==='function')tutDeal();   // the staged tutorial game (tutor.js): fixed decks
   if(G.x)xSetup();
-  G.first=0;SC().setup&&SC().setup();if(o.cmp)campSetup(o.cmp);UI.beats.length=0;UI.shown=-1;const fl=typeof FLAVOR!=='undefined'&&FLAVOR.scen&&FLAVOR.scen[sk];if(!o.noIntro){const ip=(fl&&fl.intro||[S.x]);beat('intro',{page:0,of:1,text:ip.join('\n\n')})};
+  G.first=0;SC().setup&&SC().setup();if(o.cmp)campSetup(o.cmp);if(crewIs('quarter'))for(const i of G.items)i.uses=4;UI.beats.length=0;UI.shown=-1;const fl=typeof FLAVOR!=='undefined'&&FLAVOR.scen&&FLAVOR.scen[sk];if(!o.noIntro){const ip=(fl&&fl.intro||[S.x]);beat('intro',{page:0,of:1,text:ip.join('\n\n')})};
   lg(`Shipwrecked! ${G.chars.map(c=>c.nm).join(', ')}${G.fri?' and Friday':''}${G.dog?' (with the dog)':''} wash up on the beach. Scenario: ${S.n}.`,'big');
   G.stk.push({f:'round'});run();refresh()}
 // ---------- helpers ----------
@@ -181,7 +181,7 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'buildFree':{const o=a.filter(x=>!G.inv.built[x]&&!(G.inv.pending||[]).some(q=>q.k===x)).map(x=>({l:INVENTIONS[x].n,frames:[{f:'fn',k:'freeBuild',key:x,fut:!!ctx.fut}]}));if(o.length)ask('team','Make one for free',o,{kind:'inv'});break}
   case 'mystery':push({f:'fn',k:'mystery',spec:Object.assign({},a),ctx:Object.assign({},ctx,{card:undefined}),drawn:0,res:{},got:[]});break;
   case 'disc':drawDiscs(a,ctx);break;
-  case 'startItem':{const all=Object.keys(ITEMS).filter(x=>!G.items.some(y=>y.k===x));if(all.length){const k2=all[rnd(all.length)];const us=crewIs('quarter')?4:2;G.items.push(ctx.fut?{k:k2,uses:us,fut:1}:{k:k2,uses:us});lg(`Found: ${ITEMS[k2].n}.`,'good')}break}
+  case 'startItem':{const all=Object.keys(ITEMS).filter(x=>!G.items.some(y=>y.k===x));if(all.length){const k2=all[rnd(all.length)];G.items.push(ctx.fut?{k:k2,uses:itemUses(),fut:1}:{k:k2,uses:itemUses()});lg(`Found: ${ITEMS[k2].n}.`,'good')}break}
   case 'fight':push({f:'fn',k:'fight',beast:Object.assign({n:'the beast'},a),who:b==='first'?G.first:(ctx.actor!=null?ctx.actor:G.first),ctx});break;
   case 'huntDiscard':for(let i=0;i<a;i++)if(G.hunt.length){const x=G.hunt.shift();lg(`${cname(x)} leaves the hunting grounds.`)}break;
   case 'huntTopBottom':if(G.hunt.length>1){G.hunt.push(G.hunt.shift());lg('The top beast of the hunting deck goes to the bottom.')}break;
