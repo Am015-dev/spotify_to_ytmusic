@@ -291,7 +291,8 @@
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
   },
   "can": "#pshop .obm",
-  "query": "&gfx=low"
+  "query": "&gfx=low",
+  "after": "UI.speed=2"
  },
  "hollowbough": {
   "play": "Play: a whole game against one computer player, the four extras as offered",
