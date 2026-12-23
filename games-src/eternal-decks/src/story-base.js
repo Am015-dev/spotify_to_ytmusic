@@ -10,6 +10,7 @@
   function note(x, y, r, c) { return g(L('M4 6 V-14 q8 2 10 9', 3.2, c, 1) + pa(E(-1, 7, 6, 4.6), c), 'translate(' + x + ' ' + y + ') rotate(' + r + ')'); }
   function cuddle(F, D, f, sh, mc, ms) { return sleeves(f, sh) + mug(100, 194, mc, ms) + hand(80, 199, F, D) + hand(120, 199, F, D) + steam(100, 172); }
   function crossed(F, D, f, sh) { return sleeves(f, sh, 'fold') + hand(128, 197, F, D) + hand(74, 191, F, D); }
+  STORY.h = { both: both, tilt: tilt, glow: glow, grin: grin, frown: frown, snore: snore, cuddle: cuddle, crossed: crossed };   // for story-later.js
 
   STORY.add('salt', { night: ['#2f4a72', '#4f6f98', '#223759'], day: ['#f8d9a8', '#fcebcb', '#efb287'], late: ['#cfe4ee', '#e8f3f5', '#a5c6d6'], wood: ['#a07a63', '#755445'], pil: ['#fdf0e2', '#dcb9b4'], q: ['#4d9aa6', '#f3c9bd', '#8ec7bd', '#f0e3c4', '#e58d83'],
     back: function (m) {

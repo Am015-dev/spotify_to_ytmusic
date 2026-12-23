@@ -7216,5 +7216,3058 @@
     "text": "+2 rating. Draw 1 card. Action: raise one track a step, or place an ocean, without rating or bonus."
    }
   ]
+ },
+ "x1": {
+  "cards": [
+   {
+    "id": "e01",
+    "x": "x1",
+    "name": "Ice Shelf Waddlers",
+    "type": "active",
+    "cost": 7,
+    "tags": [
+     "animal"
+    ],
+    "play": [],
+    "req": {
+     "ocean": {
+      "min": 8
+     }
+    },
+    "res": "animal",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res"
+    },
+    "pic": "ice|berg@-14,1|bird@24,.9",
+    "text": "Action: add 1 animal to this card. 1 point per animal here."
+   },
+   {
+    "id": "e02",
+    "x": "x1",
+    "name": "Machines that Make Machines",
+    "type": "active",
+    "cost": 7,
+    "tags": [],
+    "play": [],
+    "req": {
+     "tags": {
+      "science": 2
+     }
+    },
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "tuck",
+        "n": 2
+       }
+      ]
+     },
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "tuckmore"
+       }
+      ]
+     }
+    ],
+    "pic": "night|machine@-14,1|machine@24,.7",
+    "text": "Action: put a space or building card from your hand here, open, with 2 cubes on it. You may play it from here: each cube makes it 1 cheaper, or double the cubes on a card here."
+   },
+   {
+    "id": "e03",
+    "x": "x1",
+    "name": "Stone in the Shoe",
+    "type": "event",
+    "cost": 10,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "temp",
+      "n": 1
+     },
+     {
+      "op": "rres",
+      "r": "plant",
+      "n": 2
+     }
+    ],
+    "pic": "space|meteors@0,.8|crater@0,.7",
+    "text": "Raise the temperature 1 step. You may remove up to 2 plants from a player."
+   },
+   {
+    "id": "e04",
+    "x": "x1",
+    "name": "Pink Snow",
+    "type": "auto",
+    "cost": 12,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 1
+     }
+    ],
+    "req": {
+     "ocean": {
+      "min": 2
+     }
+    },
+    "pic": "ice|snow@0,1.1|moss@20,.6",
+    "text": "+1 plant production. +1 heat production."
+   },
+   {
+    "id": "e05",
+    "x": "x1",
+    "name": "Evening Shift Laser Pit",
+    "type": "auto",
+    "cost": 8,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 4
+     }
+    ],
+    "req": {
+     "tags": {
+      "science": 2
+     }
+    },
+    "pic": "dusk|drill@-12,1|rays@22,.8",
+    "text": "-1 energy production. +1 titanium production. Gain 4 titanium."
+   },
+   {
+    "id": "e06",
+    "x": "x1",
+    "name": "Morning World Alloys",
+    "type": "active",
+    "cost": 3,
+    "tags": [
+     "space"
+    ],
+    "play": [],
+    "req": {
+     "tags": {
+      "science": 2
+     }
+    },
+    "effect": [
+     {
+      "e": "tiVal",
+      "n": 1
+     }
+    ],
+    "pic": "space|globe@16,.7,26|ladle@-20,.9",
+    "text": "Your titanium is worth 1 more."
+   },
+   {
+    "id": "e07",
+    "x": "x1",
+    "name": "Red Dust Plastics",
+    "type": "active",
+    "cost": 10,
+    "tags": [
+     "building"
+    ],
+    "play": [],
+    "effect": [
+     {
+      "e": "steelVal",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "dusk|crates@-12,1|anvil@26,.8",
+    "text": "Your steel is worth 1 more. Worth 1 point."
+   },
+   {
+    "id": "e08",
+    "x": "x1",
+    "name": "Everybody Buys Something",
+    "type": "auto",
+    "cost": 27,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prodper",
+      "r": "mc",
+      "n": 1,
+      "per": "kinds"
+     }
+    ],
+    "vp": 1,
+    "pic": "space|port@0,1|shuttle@22,.6,26",
+    "text": "+1 credit production per different tag you have in play. Worth 1 point."
+   },
+   {
+    "id": "e09",
+    "x": "x1",
+    "name": "Orbit Sweepers",
+    "type": "active",
+    "cost": 14,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": -2
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "gainper",
+        "r": "mc",
+        "n": 1,
+        "per": "tag:science"
+       }
+      ]
+     }
+    ],
+    "vp": 2,
+    "pic": "space|net@-10,1|sat@26,.7,24",
+    "text": "-2 credit production. Action: gain 1 credit per science tag you have. Worth 2 points."
+   },
+   {
+    "id": "e10",
+    "x": "x1",
+    "name": "Second Look Inspection",
+    "type": "event",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "again"
+     }
+    ],
+    "pic": "room|lens@0,1.3|",
+    "text": "Use an action once more that you already used this generation."
+   },
+   {
+    "id": "e11",
+    "x": "x1",
+    "name": "Very Clean Laboratory",
+    "type": "active",
+    "cost": 17,
+    "tags": [
+     "science",
+     "building"
+    ],
+    "play": [],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "wattlook"
+       }
+      ]
+     }
+    ],
+    "vp": 1,
+    "pic": "room|tubes@-12,1.1|scope@28,.8",
+    "text": "Action: spend any amount of energy, look at as many cards and keep 1. Worth 1 point."
+   },
+   {
+    "id": "e12",
+    "x": "x1",
+    "name": "Power Exchange",
+    "type": "active",
+    "cost": 3,
+    "tags": [
+     "power"
+    ],
+    "play": [],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "buywatt",
+        "n": 2
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "prod",
+        "r": "energy",
+        "n": -1
+       }
+      ],
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 8
+       }
+      ]
+     }
+    ],
+    "pic": "night|pylon@-14,1|coins@26,.9",
+    "text": "Action: pay 2 credits for each energy you want, or give up 1 energy production to gain 8 credits."
+   },
+   {
+    "id": "e13",
+    "x": "x1",
+    "name": "See You in Court",
+    "type": "event",
+    "cost": 2,
+    "tags": [
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "sue",
+      "n": 3
+     }
+    ],
+    "vp": -1,
+    "pic": "room|hall@-14,.9|stamp@28,.9",
+    "text": "Take 3 credits from a player who took something from you this generation. This card goes to that player. Costs that player 1 point at the end."
+   },
+   {
+    "id": "e14",
+    "x": "x1",
+    "name": "Ring Garden",
+    "type": "auto",
+    "cost": 12,
+    "tags": [
+     "space",
+     "city"
+    ],
+    "play": [
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "offmap:m3"
+     }
+    ],
+    "vp": 2,
+    "pic": "space|ringed@0,1.2,26|domes@0,.6,22",
+    "text": "Place a city on the Sky Ring, off the map. Worth 2 points."
+   },
+   {
+    "id": "e15",
+    "x": "x1",
+    "name": "Hollow Rock Works",
+    "type": "active",
+    "cost": 16,
+    "tags": [
+     "space"
+    ],
+    "play": [],
+    "res": "asteroid",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "ti",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       },
+       {
+        "op": "prod",
+        "r": "mc",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res",
+     "every": 2
+    },
+    "pic": "space|meteors@0,1.1|drill@22,.7",
+    "text": "Action: pay 1 titanium to add 1 asteroid to this card and get +1 credit production. 1 point per 2 asteroids here."
+   },
+   {
+    "id": "e16",
+    "x": "x1",
+    "name": "Who Owns the Rocks",
+    "type": "active",
+    "cost": 10,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "self"
+     }
+    ],
+    "res": "asteroid",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "asteroid",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "choose",
+        "opts": [
+         [
+          {
+           "op": "prod",
+           "r": "mc",
+           "n": 1
+          }
+         ],
+         [
+          {
+           "op": "gain",
+           "r": "ti",
+           "n": 2
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "pic": "space|meteors@-10,1|papers@28,.8",
+    "text": "Add 2 asteroids to this card. Action: pay 1 credit to add 1 asteroid to any card of yours, or take 1 asteroid from here to choose: get +1 credit production, or gain 2 titanium."
+   },
+   {
+    "id": "e17",
+    "x": "x1",
+    "name": "Good Aim Bureau",
+    "type": "active",
+    "cost": 17,
+    "tags": [
+     "space"
+    ],
+    "play": [],
+    "res": "asteroid",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "ti",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "asteroid",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "ocean",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|comet@0,1.2,14|scope@-34,.6",
+    "text": "Action: pay 1 titanium to add 1 asteroid to any card of yours, or take 1 asteroid from here to place an ocean."
+   },
+   {
+    "id": "e18",
+    "x": "x1",
+    "name": "Early Adopters Club",
+    "type": "active",
+    "cost": 12,
+    "tags": [
+     "science"
+    ],
+    "play": [],
+    "effect": [
+     {
+      "e": "disc",
+      "n": 2,
+      "tag": "req"
+     }
+    ],
+    "vp": 1,
+    "pic": "room|people@-12,1|machine@26,.7",
+    "text": "Cards that need something cost you 2 less. Worth 1 point."
+   },
+   {
+    "id": "e19",
+    "x": "x1",
+    "name": "Crash Site Pickers",
+    "type": "event",
+    "cost": 4,
+    "tags": [],
+    "play": [
+     {
+      "op": "choose",
+      "opts": [
+       [
+        {
+         "op": "gain",
+         "r": "ti",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "op": "gain",
+         "r": "steel",
+         "n": 2
+        }
+       ]
+      ]
+     }
+    ],
+    "req": {
+     "eaten": 1
+    },
+    "vp": 1,
+    "pic": "dusk|crater@0,1|truck@22,.7",
+    "text": "Choose: gain 1 titanium, or gain 2 steel. Worth 1 point."
+   },
+   {
+    "id": "e20",
+    "x": "x1",
+    "name": "Nudge the Rock",
+    "type": "active",
+    "cost": 8,
+    "tags": [
+     "space"
+    ],
+    "play": [],
+    "res": "asteroid",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 6,
+        "pay": "ti"
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "asteroid",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "temp",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|rocket@-18,.8,30|meteors@20,.9",
+    "text": "Action: pay 6 credits (titanium counts too) to add 1 asteroid to any card of yours, or take 1 asteroid from here to raise the temperature 1 step."
+   },
+   {
+    "id": "e21",
+    "x": "x1",
+    "name": "Umbrella Town",
+    "type": "auto",
+    "cost": 29,
+    "tags": [
+     "city",
+     "building",
+     "power"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 3
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     }
+    ],
+    "pic": "green|domes@0,1.2|skyline@0,.7",
+    "text": "+2 credit production. +1 energy production. Gain 3 plants. Place a city."
+   },
+   {
+    "id": "e22",
+    "x": "x1",
+    "name": "Shield Against the Sun",
+    "type": "auto",
+    "cost": 24,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 4
+     }
+    ],
+    "req": {
+     "tags": {
+      "power": 3
+     }
+    },
+    "pic": "space|globe@0,1.3,18|aurora@0,1",
+    "text": "+4 rating."
+   },
+   {
+    "id": "e23",
+    "x": "x1",
+    "name": "Slow Heat Smelter",
+    "type": "active",
+    "cost": 4,
+    "tags": [
+     "building"
+    ],
+    "play": [],
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "heat",
+        "n": 5
+       }
+      ],
+      "do": [
+       {
+        "op": "gain",
+        "r": "steel",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "pic": "dusk|kiln@-14,1.1|crates@26,.8",
+    "text": "Action: pay 5 heat to gain 3 steel."
+   },
+   {
+    "id": "e24",
+    "x": "x1",
+    "name": "Deep Warm Lake",
+    "type": "active",
+    "cost": 31,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 3
+     },
+     {
+      "op": "temp",
+      "n": 1
+     },
+     {
+      "op": "ocean",
+      "n": 1
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "choose",
+        "opts": [
+         [
+          {
+           "op": "addres",
+           "n": 1,
+           "to": "any",
+           "kind": "microbe",
+           "other": 1,
+           "mine": 1
+          }
+         ],
+         [
+          {
+           "op": "addres",
+           "n": 1,
+           "to": "any",
+           "kind": "animal",
+           "other": 1,
+           "mine": 1
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "pic": "sea|geyser@-14,1|kelp@24,.9",
+    "text": "Gain 3 plants. Raise the temperature 1 step. Place an ocean. Action: choose: add 1 microbe to another card, or add 1 animal to another card."
+   },
+   {
+    "id": "e25",
+    "x": "x1",
+    "name": "A Bit of Everything Grant",
+    "type": "event",
+    "cost": 1,
+    "tags": [],
+    "play": [
+     {
+      "op": "tr",
+      "n": 1
+     }
+    ],
+    "req": {
+     "resKinds": 9
+    },
+    "pic": "room|shelf@0,1.1|coins@28,.7",
+    "text": "+1 rating."
+   },
+   {
+    "id": "e26",
+    "x": "x1",
+    "name": "Giant Moon Embassy",
+    "type": "auto",
+    "cost": 14,
+    "tags": [
+     "jovian",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 1
+     }
+    ],
+    "vp": 1,
+    "pic": "space|giant@16,1,30|flags@-20,.8,22",
+    "text": "+1 rating. Worth 1 point."
+   },
+   {
+    "id": "e27",
+    "x": "x1",
+    "name": "Black Soil Contract",
+    "type": "active",
+    "cost": 8,
+    "tags": [
+     "microbe",
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 3
+     }
+    ],
+    "effect": [
+     {
+      "e": "onAdd",
+      "kind": "microbe",
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "green|rows@0,1|papers@28,.7",
+    "text": "Gain 3 plants. Each microbe you put on any card: gain 1 credit."
+   },
+   {
+    "id": "e28",
+    "x": "x1",
+    "name": "Crate of Good Dirt",
+    "type": "event",
+    "cost": 14,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 4
+     },
+     {
+      "op": "addres",
+      "n": 4,
+      "to": "any",
+      "kind": "microbe",
+      "other": 1,
+      "mine": 1
+     }
+    ],
+    "pic": "dusk|crates@-10,1|sprout@28,1",
+    "text": "Gain 4 plants. Add 4 microbes to another card."
+   },
+   {
+    "id": "e29",
+    "x": "x1",
+    "name": "Rock Watchers",
+    "type": "active",
+    "cost": 13,
+    "tags": [
+     "space",
+     "earth",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     }
+    ],
+    "res": "asteroid",
+    "effect": [
+     {
+      "e": "protectPlants"
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "reveal",
+        "tag": "space",
+        "do": [
+         {
+          "op": "addres",
+          "n": 1,
+          "to": "self"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "res"
+    },
+    "pic": "night|telescope@-12,1.1|meteors@22,.8",
+    "text": "-1 energy production. Others cannot remove your plants. Action: turn over the top card. If it has a space tag, add 1 asteroid to this card. 1 point per asteroid here."
+   },
+   {
+    "id": "e30",
+    "x": "x1",
+    "name": "Long Drill Survey",
+    "type": "active",
+    "cost": 20,
+    "tags": [
+     "science",
+     "building",
+     "earth"
+    ],
+    "play": [],
+    "req": {
+     "tags": {
+      "science": 2
+     }
+    },
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "vp": 2,
+    "pic": "dusk|drill@-8,1.2|book@32,.7",
+    "text": "Action: draw 1 card. Worth 2 points."
+   },
+   {
+    "id": "e31",
+    "x": "x1",
+    "name": "Nothing but Tubers",
+    "type": "auto",
+    "cost": 2,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "lose",
+      "r": "plant",
+      "n": 2
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     }
+    ],
+    "pic": "green|rows@0,1.1|bags@26,.6,8",
+    "text": "Pay 2 plants. +2 credit production."
+   },
+   {
+    "id": "e32",
+    "x": "x1",
+    "name": "Butcher and Sons",
+    "type": "active",
+    "cost": 5,
+    "tags": [
+     "building"
+    ],
+    "play": [],
+    "effect": [
+     {
+      "e": "onAdd",
+      "kind": "animal",
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "pic": "day|stall@-10,1.1|goat@30,.7",
+    "text": "Each animal you put on any card: gain 2 credits."
+   },
+   {
+    "id": "e33",
+    "x": "x1",
+    "name": "Loud Posters",
+    "type": "active",
+    "cost": 4,
+    "tags": [
+     "earth"
+    ],
+    "play": [],
+    "effect": [
+     {
+      "e": "onPay",
+      "min": 20,
+      "cards": 1,
+      "do": [
+       {
+        "op": "prod",
+        "r": "mc",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "night|mural@0,1.1|lamp@36,.6",
+    "text": "Each time you play a card priced 20 or more: +1 credit production."
+   },
+   {
+    "id": "e34",
+    "x": "x1",
+    "name": "Moonlet with a Landing Place",
+    "type": "event",
+    "cost": 31,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "temp",
+      "n": 3
+     },
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 4
+     },
+     {
+      "op": "tile",
+      "t": "special",
+      "where": "noCity"
+     },
+     {
+      "op": "rres",
+      "r": "plant",
+      "n": 6
+     }
+    ],
+    "pic": "space|moon@0,1.8,2|crater@0,.6",
+    "text": "Raise the temperature 3 steps. Gain 4 steel. Place a special tile beside no city. You may remove up to 6 plants from a player."
+   },
+   {
+    "id": "e35",
+    "x": "x1",
+    "name": "Big Wall by the Sea",
+    "type": "auto",
+    "cost": 15,
+    "tags": [
+     "power",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 2
+     },
+     {
+      "op": "tile",
+      "t": "special",
+      "where": "nextToSea"
+     }
+    ],
+    "req": {
+     "ocean": {
+      "min": 4
+     }
+    },
+    "vp": 1,
+    "pic": "sea|pump@-10,1.1|wave@22,.8",
+    "text": "+2 energy production. Place a special tile beside an ocean. Worth 1 point."
+   },
+   {
+    "id": "e36",
+    "x": "x1",
+    "name": "Humming Towers",
+    "type": "auto",
+    "cost": 22,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -4
+     },
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 2
+     },
+     {
+      "op": "tr",
+      "n": 3
+     },
+     {
+      "op": "tile",
+      "t": "special"
+     }
+    ],
+    "pic": "night|coil@-16,1.1|coil@20,.9",
+    "text": "-4 energy production. +2 plant production. +3 rating. Place a special tile."
+   },
+   {
+    "id": "e37",
+    "x": "x1",
+    "name": "Ring Riders",
+    "type": "active",
+    "cost": 13,
+    "tags": [
+     "jovian",
+     "earth"
+    ],
+    "play": [
+     {
+      "op": "addres",
+      "n": 1,
+      "to": "self",
+      "per": "tag:earth"
+     }
+    ],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "gainper",
+        "r": "mc",
+        "n": 1,
+        "per": "here",
+        "max": 5,
+        "plus": 1
+       }
+      ]
+     }
+    ],
+    "vp": 1,
+    "pic": "space|ringed@0,1.3,28|glider@-24,.6,20",
+    "text": "Add 1 floater here per earth tag you have. Action: take 1 floater from here to gain 1 credit for each floater here, the paid one too, at most 5. Worth 1 point."
+   },
+   {
+    "id": "e38",
+    "x": "x1",
+    "name": "Print a Goat",
+    "type": "active",
+    "cost": 7,
+    "tags": [
+     "building"
+    ],
+    "play": [],
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "energy",
+        "n": 2
+       }
+      ],
+      "do": [
+       {
+        "op": "choose",
+        "opts": [
+         [
+          {
+           "op": "gain",
+           "r": "plant",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "op": "addres",
+           "n": 1,
+           "to": "any",
+           "kind": "animal",
+           "other": 1,
+           "mine": 1
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "pic": "room|machine@-14,1|goat@26,.8",
+    "text": "Action: pay 2 energy to choose: gain 2 plants, or add 1 animal to another card."
+   },
+   {
+    "id": "e39",
+    "x": "x1",
+    "name": "Friendly Germs Study",
+    "type": "auto",
+    "cost": 10,
+    "tags": [
+     "microbe",
+     "science"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 1
+     },
+     {
+      "op": "addper",
+      "n": 1,
+      "per": "tag:science",
+      "kind": "microbe"
+     }
+    ],
+    "pic": "teal|cells@-10,1.2|flask@30,.8",
+    "text": "Draw 1 card. Add 1 microbe per science tag you have to one card of yours."
+   },
+   {
+    "id": "e40",
+    "x": "x1",
+    "name": "First Harvest Fair",
+    "type": "event",
+    "cost": 4,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 12
+     }
+    ],
+    "req": {
+     "greeneries": 3
+    },
+    "pic": "day|rows@0,1|flags@0,.9,18",
+    "text": "Gain 12 credits."
+   },
+   {
+    "id": "e41",
+    "x": "x1",
+    "name": "Beach Ball League",
+    "type": "auto",
+    "cost": 8,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     }
+    ],
+    "req": {
+     "shoreCity": "any"
+    },
+    "vp": 1,
+    "pic": "sea|people@-8,1|flags@20,.8",
+    "text": "+2 credit production. Worth 1 point."
+   },
+   {
+    "id": "e42",
+    "x": "x1",
+    "name": "Metal Heart Asteroid",
+    "type": "auto",
+    "cost": 31,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 2
+     },
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 3
+     }
+    ],
+    "vp": 2,
+    "pic": "space|meteors@0,1.3|port@24,.5",
+    "text": "+2 titanium production. Gain 3 titanium. Worth 2 points."
+   },
+   {
+    "id": "e43",
+    "x": "x1",
+    "name": "Clockwork Bees",
+    "type": "auto",
+    "cost": 9,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "gainper",
+      "r": "plant",
+      "n": 1,
+      "per": "tag:plant"
+     }
+    ],
+    "req": {
+     "oxy": {
+      "min": 4
+     }
+    },
+    "pic": "green|flowers@-8,1.1|moth@26,.8",
+    "text": "+1 plant production. Gain 1 plant per plant tag you have."
+   },
+   {
+    "id": "e44",
+    "x": "x1",
+    "name": "Keep It for Later Cells",
+    "type": "active",
+    "cost": 4,
+    "tags": [
+     "power",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 1
+     }
+    ],
+    "effect": [
+     {
+      "e": "keepWatt"
+     }
+    ],
+    "pic": "night|battery@0,1.3|",
+    "text": "+1 credit production. At each harvest you choose how much energy turns into heat."
+   },
+   {
+    "id": "e45",
+    "x": "x1",
+    "name": "Long Water Bridge",
+    "type": "auto",
+    "cost": 9,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "find",
+      "n": 3,
+      "tag": "building"
+     }
+    ],
+    "req": {
+     "shoreCity": "mine"
+    },
+    "vp": 1,
+    "pic": "day|arches@0,1.2|",
+    "text": "Turn over cards until you find 3 with a building tag. Keep those, drop the rest. Worth 1 point."
+   },
+   {
+    "id": "e46",
+    "x": "x1",
+    "name": "Try That Again Institute",
+    "type": "auto",
+    "cost": 7,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "backevents",
+      "n": 2
+     }
+    ],
+    "pic": "room|hall@-14,.9|wheel@26,.8",
+    "text": "Take back up to 2 events you played, none that placed a special tile."
+   },
+   {
+    "id": "e47",
+    "x": "x1",
+    "name": "Bell Tower Mission",
+    "type": "active",
+    "cost": 7,
+    "tags": [],
+    "play": [],
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 5,
+        "pay": "steel"
+       }
+      ],
+      "do": [
+       {
+        "op": "cathedral"
+       }
+      ]
+     }
+    ],
+    "vp": {
+     "per": "spires"
+    },
+    "pic": "day|cathedral@0,1.2|",
+    "text": "Action: pay 5 credits (steel counts too) to build a bell tower in a city without one. Its owner may pay 2 credits for a card. 1 point per city with a bell tower."
+   },
+   {
+    "id": "e48",
+    "x": "x1",
+    "name": "Thin Black Sheets",
+    "type": "active",
+    "cost": 14,
+    "tags": [
+     "science",
+     "building"
+    ],
+    "play": [],
+    "res": "cube",
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "science",
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ],
+      "self": true
+     },
+     {
+      "e": "pays",
+      "tag": [
+       "space",
+       "city"
+      ],
+      "n": 4
+     }
+    ],
+    "vp": 1,
+    "pic": "night|net@-8,1.1|atom@28,.8",
+    "text": "Each time you play a science tag, this card too: add 1 cube to this card. When you pay for a card with a space or city tag, each cube here is worth 4 credits. Worth 1 point."
+   },
+   {
+    "id": "e49",
+    "x": "x1",
+    "name": "Do It Like They Do",
+    "type": "auto",
+    "cost": 16,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "copyprod",
+      "twice": 1,
+      "free": 1
+     }
+    ],
+    "pic": "dusk|machine@-14,1|machine@26,.9",
+    "text": "+1 steel production. Repeat the production of up to two of your building cards."
+   },
+   {
+    "id": "e50",
+    "x": "x1",
+    "name": "Order of the Empty Map",
+    "type": "auto",
+    "cost": 10,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "gainper",
+      "r": "mc",
+      "n": 1,
+      "per": "bare"
+     }
+    ],
+    "req": {
+     "oxy": {
+      "max": 4
+     }
+    },
+    "pic": "dusk|obelisk@-14,1.1|paper@26,.9",
+    "text": "+2 credit production. Gain 1 credit per empty space beside your tiles."
+   },
+   {
+    "id": "e51",
+    "x": "x1",
+    "name": "Office of Nice Weather",
+    "type": "active",
+    "cost": 16,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": 2
+     }
+    ],
+    "effect": [
+     {
+      "e": "onWarm",
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "pic": "day|tower@-16,1|cloud@20,1",
+    "text": "+2 heat production. Each temperature step you raise: gain 3 credits."
+   },
+   {
+    "id": "e52",
+    "x": "x1",
+    "name": "From Garden to Street",
+    "type": "auto",
+    "cost": 10,
+    "tags": [
+     "city",
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1
+     },
+     {
+      "op": "gardencity"
+     }
+    ],
+    "pic": "green|skyline@-6,1|trees@28,.7",
+    "text": "+2 credit production. Draw 1 card. Turn one of your greeneries into a city, whatever lies around it. You get the bonus of the space again."
+   },
+   {
+    "id": "e53",
+    "x": "x1",
+    "name": "Tents on the Move",
+    "type": "active",
+    "cost": 13,
+    "tags": [],
+    "play": [
+     {
+      "op": "camp"
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "campstep"
+       }
+      ]
+     }
+    ],
+    "pic": "dusk|tents@-8,1.1|rover@30,.7",
+    "text": "Put a camp on a free land space. No tile can go there. Action: move the camp to a free space next to it and take what that space gives."
+   },
+   {
+    "id": "e54",
+    "x": "x1",
+    "name": "Water Always Wins",
+    "type": "active",
+    "cost": 14,
+    "tags": [
+     "power"
+    ],
+    "play": [],
+    "res": "cube",
+    "effect": [
+     {
+      "e": "onTile",
+      "t": "ocean",
+      "do": [
+       {
+        "op": "choose",
+        "opts": [
+         [
+          {
+           "op": "lose",
+           "r": "mc",
+           "n": 5,
+           "pay": "steel"
+          },
+          {
+           "op": "prod",
+           "r": "energy",
+           "n": 1
+          },
+          {
+           "op": "addres",
+           "n": 1,
+           "to": "self"
+          }
+         ],
+         [
+          {
+           "op": "nothing"
+          }
+         ]
+        ]
+       }
+      ],
+      "any": true
+     }
+    ],
+    "vp": {
+     "per": "res"
+    },
+    "pic": "sea|mill@-12,1|wave@20,.9",
+    "text": "Each time anyone places an ocean: choose: pay 5 credits (steel counts too) and +1 energy production and add 1 cube to this card, or do nothing. 1 point per cube here."
+   },
+   {
+    "id": "e55",
+    "x": "x1",
+    "name": "Tall Tree Timber",
+    "type": "active",
+    "cost": 6,
+    "tags": [
+     "building",
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     }
+    ],
+    "req": {
+     "greeneries": 2
+    },
+    "effect": [
+     {
+      "e": "plantPay",
+      "tag": "building",
+      "n": 3
+     }
+    ],
+    "pic": "green|pines@0,1.1|cart@28,.6",
+    "text": "+1 plant production. When you pay for a card with a building tag, each plant is worth 3 credits."
+   },
+   {
+    "id": "e56",
+    "x": "x1",
+    "name": "Red Sail Line",
+    "type": "active",
+    "cost": 2,
+    "tags": [],
+    "play": [],
+    "req": {
+     "oxy": {
+      "min": 4
+     }
+    },
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "gainper",
+        "r": "mc",
+        "n": 1,
+        "per": "shore"
+       }
+      ]
+     }
+    ],
+    "pic": "sea|sail@0,1.3|",
+    "text": "Action: gain 1 credit per city or special tile of yours beside an ocean."
+   },
+   {
+    "id": "e57",
+    "x": "x1",
+    "name": "Sun Road Freight",
+    "type": "active",
+    "cost": 20,
+    "tags": [
+     "earth",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "ti",
+      "n": 2
+     }
+    ],
+    "effect": [
+     {
+      "e": "disc",
+      "n": 2,
+      "tag": "earth"
+     },
+     {
+      "e": "onTag",
+      "tag": "space",
+      "do": [
+       {
+        "op": "draw",
+        "n": 1
+       }
+      ],
+      "event": true,
+      "any": true
+     }
+    ],
+    "vp": 1,
+    "pic": "space|fleet@0,1.1,20|rays@-20,.7",
+    "text": "Gain 2 titanium. Your earth cards cost 2 less. Each time anyone plays a space event: draw 1 card. Worth 1 point."
+   },
+   {
+    "id": "e58",
+    "x": "x1",
+    "name": "Glowing Cube",
+    "type": "active",
+    "cost": 14,
+    "tags": [
+     "power",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "tr",
+      "n": 1
+     }
+    ],
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "prod",
+        "r": "energy",
+        "n": -1
+       }
+      ],
+      "do": [
+       {
+        "op": "prod",
+        "r": "plant",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "pic": "night|lantern@0,1.3|",
+    "text": "+1 rating. Action: give up 1 energy production to get +1 plant production."
+   },
+   {
+    "id": "e59",
+    "x": "x1",
+    "name": "Warm Pipe Everything",
+    "type": "active",
+    "cost": 1,
+    "tags": [],
+    "play": [],
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "heat",
+        "n": 3
+       }
+      ],
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 4
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "heat",
+        "n": 3
+       }
+      ],
+      "do": [
+       {
+        "op": "gain",
+        "r": "plant",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "pic": "room|kettle@-14,1|coil@26,.8",
+    "text": "Action: pay 3 heat to gain 4 credits, or pay 3 heat to gain 2 plants."
+   },
+   {
+    "id": "e60",
+    "x": "x1",
+    "name": "Snowball Delivery",
+    "type": "active",
+    "cost": 15,
+    "tags": [
+     "space"
+    ],
+    "play": [],
+    "res": "asteroid",
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 10,
+        "pay": "ti"
+       }
+      ],
+      "do": [
+       {
+        "op": "addres",
+        "n": 2,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "ocean",
+        "n": 1,
+        "first": 1
+       }
+      ]
+     }
+    ],
+    "pic": "space|comet@-10,1.1,14|snow@22,.7",
+    "text": "Action: pay 10 credits (titanium counts too) to add 2 asteroids to this card, or take 1 asteroid from here to place an ocean: the first player says where."
+   },
+   {
+    "id": "e61",
+    "x": "x1",
+    "name": "Feed the Soil",
+    "type": "event",
+    "cost": 6,
+    "tags": [
+     "microbe",
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "spend",
+      "n": 1,
+      "kind": "microbe"
+     },
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 5
+     }
+    ],
+    "pic": "green|sprout@-8,1.3|cells@26,.8",
+    "text": "Take 1 microbe from any card of yours. Gain 5 plants."
+   },
+   {
+    "id": "e62",
+    "x": "x1",
+    "name": "Bench under a Tree",
+    "type": "auto",
+    "cost": 7,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 2
+     }
+    ],
+    "req": {
+     "citiesMine": 3
+    },
+    "vp": 2,
+    "pic": "green|tree@-10,1.2|people@26,.7",
+    "text": "Gain 2 plants. Worth 2 points."
+   },
+   {
+    "id": "e63",
+    "x": "x1",
+    "name": "Everything on Shelves",
+    "type": "auto",
+    "cost": 9,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 2
+     }
+    ],
+    "req": {
+     "citiesAll": 2
+    },
+    "vp": 1,
+    "pic": "day|shelf@-8,1.1|trays@28,.7",
+    "text": "+2 credit production. Worth 1 point."
+   },
+   {
+    "id": "e64",
+    "x": "x1",
+    "name": "House of Healing",
+    "type": "active",
+    "cost": 8,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     }
+    ],
+    "res": "disease",
+    "effect": [
+     {
+      "e": "onTile",
+      "t": "city",
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ],
+      "any": true
+     }
+    ],
+    "action": [
+     {
+      "cost": [
+       {
+        "op": "spend",
+        "n": 1,
+        "kind": "disease"
+       }
+      ],
+      "do": [
+       {
+        "op": "gainper",
+        "r": "mc",
+        "n": 1,
+        "per": "citiesAll"
+       }
+      ]
+     }
+    ],
+    "vp": 1,
+    "pic": "day|hall@0,1.1|",
+    "text": "-1 energy production. Each time anyone places a city: add 1 disease to this card. Action: take 1 disease from any cards of yours to gain 1 credit per city in play. Worth 1 point."
+   },
+   {
+    "id": "e65",
+    "x": "x1",
+    "name": "House Always Wins",
+    "type": "auto",
+    "cost": 5,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": -1
+     },
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     }
+    ],
+    "req": {
+     "citiesMine": 1
+    },
+    "pic": "night|bank@-10,1|coins@24,1",
+    "text": "-1 energy production. +4 credit production."
+   },
+   {
+    "id": "e66",
+    "x": "x1",
+    "name": "Warm Pools for All",
+    "type": "auto",
+    "cost": 6,
+    "tags": [
+     "building"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 6
+     }
+    ],
+    "req": {
+     "ocean": {
+      "min": 6
+     }
+    },
+    "vp": 1,
+    "pic": "sea|domes@0,1|people@14,.7",
+    "text": "Gain 6 credits. Worth 1 point."
+   },
+   {
+    "id": "e67",
+    "x": "x1",
+    "name": "Lamp Over the Seedbed",
+    "type": "event",
+    "cost": 2,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "gainper",
+      "r": "plant",
+      "n": 1,
+      "per": "tag:power"
+     }
+    ],
+    "req": {
+     "oxy": {
+      "max": 7
+     }
+    },
+    "pic": "night|trays@-6,1.1|lamp@28,.9",
+    "text": "Gain 1 plant per power tag you have."
+   },
+   {
+    "id": "e68",
+    "x": "x1",
+    "name": "Uninvited Guests",
+    "type": "active",
+    "cost": 8,
+    "tags": [
+     "microbe",
+     "animal"
+    ],
+    "play": [],
+    "res": "animal",
+    "effect": [
+     {
+      "e": "onTile",
+      "t": "city",
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ],
+      "any": true
+     },
+     {
+      "e": "vermin",
+      "n": 10
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "microbe",
+        "other": 1,
+        "mine": 1
+       }
+      ]
+     }
+    ],
+    "pic": "night|hare@-12,1|crates@24,.8",
+    "text": "Each time anyone places a city: add 1 animal to this card. With 10 animals here at the end, every player loses 1 point for each own city. Action: add 1 animal to this card, or add 1 microbe to another card."
+   },
+   {
+    "id": "e69",
+    "x": "x1",
+    "name": "Open Book Meeting",
+    "type": "event",
+    "cost": 7,
+    "tags": [],
+    "play": [
+     {
+      "op": "showhand"
+     }
+    ],
+    "vp": 1,
+    "pic": "room|table@-6,1|papers@24,.9",
+    "text": "Show your hand: 1 credit for each card. Worth 1 point."
+   },
+   {
+    "id": "e70",
+    "x": "x1",
+    "name": "Socks and Static",
+    "type": "auto",
+    "cost": 5,
+    "tags": [
+     "power"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     },
+     {
+      "op": "gainper",
+      "r": "mc",
+      "n": 1,
+      "per": "tag:building"
+     }
+    ],
+    "req": {
+     "ocean": {
+      "max": 3
+     }
+    },
+    "pic": "dusk|bolt@-8,1.2|fan@26,.8",
+    "text": "+1 energy production. Gain 1 credit per building tag you have."
+   },
+   {
+    "id": "e71",
+    "x": "x1",
+    "name": "Balloons with Opinions",
+    "type": "active",
+    "cost": 11,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ],
+    "res": "floater",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "gainper",
+        "r": "mc",
+        "n": 1,
+        "per": "citiesPlanet"
+       }
+      ]
+     }
+    ],
+    "pic": "day|bags@0,1.1,14|dish@-34,.5",
+    "text": "Draw 1 card. Action: add 1 floater to this card, or take 1 floater from here to gain 1 credit per city on the planet."
+   },
+   {
+    "id": "e72",
+    "x": "x1",
+    "name": "Steam from the Hill",
+    "type": "auto",
+    "cost": 5,
+    "tags": [
+     "power",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "heat",
+      "n": -2
+     },
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 2
+     }
+    ],
+    "vp": 1,
+    "pic": "dusk|vents@-8,1.2|pump@28,.7",
+    "text": "-2 heat production. +2 energy production. Worth 1 point."
+   },
+   {
+    "id": "e73",
+    "x": "x1",
+    "name": "Parcel for the Old World",
+    "type": "event",
+    "cost": 17,
+    "tags": [
+     "space"
+    ],
+    "play": [
+     {
+      "op": "lose",
+      "r": "plant",
+      "n": 3
+     },
+     {
+      "op": "lose",
+      "r": "steel",
+      "n": 3
+     },
+     {
+      "op": "tr",
+      "n": 3
+     },
+     {
+      "op": "gainper",
+      "r": "mc",
+      "n": 2,
+      "per": "tag:earth"
+     }
+    ],
+    "pic": "space|shuttle@-8,1.1,24|globe@28,.7,20",
+    "text": "Pay 3 plants. Pay 3 steel. +3 rating. Gain 2 credits per earth tag you have."
+   }
+  ],
+  "corps": [
+   {
+    "id": "ef1",
+    "x": "x1",
+    "name": "Quiet Claim Settlers",
+    "tags": [],
+    "mc": 40,
+    "flavor": "Here is good. And here.",
+    "start": [
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 10
+     }
+    ],
+    "first": [
+     {
+      "op": "claim"
+     }
+    ],
+    "effect": [
+     {
+      "e": "markPay",
+      "n": 3
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "claim",
+        "near": 1
+       }
+      ]
+     }
+    ],
+    "pic": "dusk|flags@-6,1.1,16|tents@20,.7",
+    "text": "Start: gain 10 steel. Your first action: mark a free land space: only you may build there. Each tile you place on a mark of yours: gain 3 credits. Action: mark a free land space beside a tile or a mark of yours: only you may build there."
+   },
+   {
+    "id": "ef2",
+    "x": "x1",
+    "name": "Bright Bit Drilling",
+    "tags": [
+     "space"
+    ],
+    "mc": 35,
+    "flavor": "Everything is a rock if you look long enough.",
+    "start": [
+     {
+      "op": "addres",
+      "n": 3,
+      "to": "self"
+     }
+    ],
+    "res": "asteroid",
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "any",
+        "kind": "asteroid",
+        "mine": 1
+       }
+      ]
+     },
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "anyres",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "cost": [
+       {
+        "op": "useres",
+        "n": 1
+       }
+      ],
+      "do": [
+       {
+        "op": "gain",
+        "r": "ti",
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "pic": "space|drill@-8,1.1|meteors@24,.8",
+    "text": "Start: add 3 asteroids to this card. Action: add 1 asteroid to any card of yours, or gain 1 cube of one kind you choose, or take 1 asteroid from here to gain 3 titanium."
+   },
+   {
+    "id": "ef3",
+    "x": "x1",
+    "name": "Honest Gears Limited",
+    "tags": [
+     "power",
+     "building"
+    ],
+    "mc": 37,
+    "flavor": "Turn it off. Then on.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "prod",
+        "r": "energy",
+        "n": 1
+       }
+      ],
+      "need": "dark"
+     },
+     {
+      "cost": [
+       {
+        "op": "lose",
+        "r": "mc",
+        "n": 3
+       }
+      ],
+      "do": [
+       {
+        "op": "find",
+        "n": 1,
+        "tag": "building"
+       }
+      ]
+     }
+    ],
+    "pic": "dusk|factory@-6,1.1|wheel@30,.7",
+    "text": "Start: +1 steel production. Action: +1 energy production, only if you have no energy, or pay 3 credits to turn over cards until you find 1 with a building tag. Keep those, drop the rest."
+   },
+   {
+    "id": "ef4",
+    "x": "x1",
+    "name": "Night Pharmacy",
+    "tags": [],
+    "mc": 54,
+    "flavor": "We are open. We should not be.",
+    "start": [
+     {
+      "op": "find",
+      "n": 1,
+      "tag": "science"
+     }
+    ],
+    "res": "disease",
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "microbe",
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self"
+       },
+       {
+        "op": "fine",
+        "n": 4
+       }
+      ],
+      "any": true
+     },
+     {
+      "e": "onTag",
+      "tag": "science",
+      "do": [
+       {
+        "op": "heal"
+       }
+      ]
+     }
+    ],
+    "pic": "night|flask@-10,1.2|lamp@28,.8",
+    "text": "Start: turn over cards until you find 1 with a science tag. Keep those, drop the rest. Each time anyone plays a microbe tag: add 1 disease to this card. Lose 4 credits. Each time you play a science tag: take 1 disease from here for +1 rating. If none is here you may close this company for +3 rating."
+   },
+   {
+    "id": "ef5",
+    "x": "x1",
+    "name": "Good Fences Estate",
+    "tags": [
+     "building"
+    ],
+    "mc": 47,
+    "flavor": "Our garden ends where yours begins.",
+    "first": [
+     {
+      "op": "tile",
+      "t": "greenery"
+     }
+    ],
+    "effect": [
+     {
+      "e": "neighbour"
+     }
+    ],
+    "pic": "green|hall@-14,.9|net@22,.8",
+    "text": "Your first action: place a greenery. Each time a tile of yours and a tile of a rival become neighbours: gain 1 cube of any kind."
+   },
+   {
+    "id": "ef6",
+    "x": "x1",
+    "name": "Fair Play Insurance",
+    "tags": [],
+    "mc": 48,
+    "flavor": "Accidents happen. To others.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 4
+     },
+     {
+      "op": "rivalprod",
+      "r": "mc",
+      "n": 2
+     }
+    ],
+    "effect": [
+     {
+      "e": "payVictim",
+      "n": 3
+     }
+    ],
+    "pic": "room|stamp@-12,1.1|coins@24,1",
+    "text": "Start: +4 credit production. Each rival loses 2 credit production. Whoever makes another player lose something pays that player 3 credits."
+   },
+   {
+    "id": "ef7",
+    "x": "x1",
+    "name": "Old Bricks Reborn",
+    "tags": [
+     "microbe",
+     "building"
+    ],
+    "mc": 38,
+    "flavor": "Nothing is rubbish yet.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     },
+     {
+      "op": "addres",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "res": "microbe",
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "building",
+      "do": [
+       {
+        "op": "choose",
+        "opts": [
+         [
+          {
+           "op": "addres",
+           "n": 1,
+           "to": "self"
+          }
+         ],
+         [
+          {
+           "op": "useres",
+           "n": 2
+          },
+          {
+           "op": "prod",
+           "r": "plant",
+           "n": 1
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "pic": "green|crates@-10,1|cells@26,.9",
+    "text": "Start: +1 steel production. Add 1 microbe to this card. Each time you play a building tag: choose: add 1 microbe to this card, or take 2 microbes from here and +1 plant production."
+   },
+   {
+    "id": "ef8",
+    "x": "x1",
+    "name": "Helix and Friends",
+    "tags": [
+     "microbe"
+    ],
+    "mc": 44,
+    "flavor": "Whoever grows, we grow.",
+    "start": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 4
+     }
+    ],
+    "first": [
+     {
+      "op": "find",
+      "n": 1,
+      "tag": "microbe"
+     }
+    ],
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "microbe",
+      "any": true,
+      "do": [
+       {
+        "op": "gain",
+        "r": "mc",
+        "n": 2
+       }
+      ],
+      "them": [
+       {
+        "op": "choose",
+        "opts": [
+         [
+          {
+           "op": "gain",
+           "r": "mc",
+           "n": 2
+          }
+         ],
+         [
+          {
+           "op": "addres",
+           "n": 1,
+           "to": "played"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "pic": "teal|cells@0,1.3|",
+    "text": "Start: gain 4 credits. Your first action: turn over cards until you find 1 with a microbe tag. Keep those, drop the rest. Each time anyone plays a microbe tag: that player gains 2 credits or adds 1 microbe to that card, and you gain 2 credits."
+   },
+   {
+    "id": "ef9",
+    "x": "x1",
+    "name": "North Pole Magnetics",
+    "tags": [
+     "power",
+     "science"
+    ],
+    "mc": 42,
+    "flavor": "It points somewhere. We follow.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 1
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "wattlook"
+       }
+      ]
+     }
+    ],
+    "pic": "ice|coil@-10,1.1|aurora@10,1",
+    "text": "Start: +1 energy production. Action: spend any amount of energy, look at as many cards and keep 1."
+   },
+   {
+    "id": "ef10",
+    "x": "x1",
+    "name": "Belt Neighbours Co-op",
+    "tags": [
+     "space",
+     "space"
+    ],
+    "mc": 33,
+    "flavor": "One rock each, that is fair.",
+    "start": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 1
+     }
+    ],
+    "res": "asteroid",
+    "effect": [
+     {
+      "e": "paysStd",
+      "n": 1,
+      "only": [
+       "asteroid",
+       "aquifer"
+      ]
+     }
+    ],
+    "action": [
+     {
+      "cost": [],
+      "do": [
+       {
+        "op": "addres",
+        "n": 1,
+        "to": "self",
+        "per": "tag:space"
+       }
+      ]
+     }
+    ],
+    "pic": "space|meteors@0,1.2|port@-26,.6",
+    "text": "Start: +1 titanium production. When you buy an ocean or a temperature step, each asteroid here is worth 1 credit. Action: add 1 asteroid here per space tag you have."
+   },
+   {
+    "id": "ef4x",
+    "x": "x1",
+    "name": "Night Pharmacy, closed",
+    "tags": [],
+    "mc": 0,
+    "flavor": "Gone for good.",
+    "gone": true,
+    "pic": "night|flask@-10,1.2|lamp@28,.8",
+    "text": "This company is closed."
+   }
+  ],
+  "openers": [
+   {
+    "id": "eo01",
+    "x": "x1",
+    "name": "A Friend Who Knows Friends",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "prod",
+      "r": "mc",
+      "n": 1
+     },
+     {
+      "op": "openers",
+      "n": 2
+     }
+    ],
+    "pic": "room|hands@0,1.2|",
+    "text": "+1 credit production. Draw 2 head starts, play 1, drop the others."
+   },
+   {
+    "id": "eo02",
+    "x": "x1",
+    "name": "Two Signs on One Door",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "merge",
+      "n": 4,
+      "pay": 42
+     }
+    ],
+    "pic": "night|tower@-14,1|tower@18,1",
+    "text": "Look at 4 companies and take one as a second company, with its credits. Then pay 42 credits."
+   },
+   {
+    "id": "eo03",
+    "x": "x1",
+    "name": "Old Files in the Basement",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "science"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 13
+     },
+     {
+      "op": "look",
+      "n": 7,
+      "keep": 2,
+      "pay": 0
+     }
+    ],
+    "pic": "room|shelf@-8,1.2|book@30,.8",
+    "text": "Gain 13 credits. Look at 7 cards, keep 2."
+   },
+   {
+    "id": "eo04",
+    "x": "x1",
+    "name": "Same Again, Please",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "echo"
+     }
+    ],
+    "pic": "room|mirror@0,1.2|",
+    "text": "Your other head start works a second time."
+   },
+   {
+    "id": "eo05",
+    "x": "x1",
+    "name": "First Out of the Gate",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "steel",
+      "n": 2
+     },
+     {
+      "op": "gainper",
+      "r": "mc",
+      "n": 2,
+      "per": "hand"
+     },
+     {
+      "op": "twoacts"
+     }
+    ],
+    "pic": "dusk|rover@-8,1.2|flag@30,.8",
+    "text": "Gain 2 steel. Gain 2 credits per card in your hand. Take 2 actions at once."
+   },
+   {
+    "id": "eo06",
+    "x": "x1",
+    "name": "Green Belt Crew",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "microbe",
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 3
+     },
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "prod",
+      "r": "steel",
+      "n": 1
+     }
+    ],
+    "pic": "green|people@-8,1|moss@24,.9",
+    "text": "Gain 3 credits. +1 plant production. +1 steel production."
+   },
+   {
+    "id": "eo07",
+    "x": "x1",
+    "name": "By the Book",
+    "type": "opener",
+    "cost": 0,
+    "tags": [],
+    "play": [
+     {
+      "op": "gain",
+      "r": "mc",
+      "n": 30
+     },
+     {
+      "op": "twostd",
+      "n": 2
+     }
+    ],
+    "pic": "room|book@-8,1.2|stamp@28,.8",
+    "text": "Gain 30 credits. Now buy 2 projects from the board. If you cannot pay for the second, lose 10 credits instead."
+   },
+   {
+    "id": "eo08",
+    "x": "x1",
+    "name": "Giant Sun Bowl",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "power",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "energy",
+      "n": 2
+     },
+     {
+      "op": "sister",
+      "n": 1
+     }
+    ],
+    "pic": "space|dishes@0,1.1,30|rays@20,.8",
+    "need": [
+     "x3"
+    ],
+    "text": "+2 energy production. Raise Zohra 1 step."
+   },
+   {
+    "id": "eo09",
+    "x": "x1",
+    "name": "Head Office and Branch",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "city",
+     "building",
+     "space"
+    ],
+    "play": [
+     {
+      "op": "lose",
+      "r": "mc",
+      "n": 3
+     },
+     {
+      "op": "tile",
+      "t": "city"
+     },
+     {
+      "op": "settle"
+     }
+    ],
+    "pic": "night|skyline@-12,.9|moon@28,.7,30",
+    "need": [
+     "x5"
+    ],
+    "text": "Pay 3 credits. Place a city. Settle an outpost."
+   },
+   {
+    "id": "eo10",
+    "x": "x1",
+    "name": "White Leaves",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "plant"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "plant",
+      "n": 1
+     },
+     {
+      "op": "gain",
+      "r": "plant",
+      "n": 1
+     }
+    ],
+    "effect": [
+     {
+      "e": "onTag",
+      "tag": "plant",
+      "do": [
+       {
+        "op": "gain",
+        "r": "heat",
+        "n": 3
+       }
+      ],
+      "self": true
+     }
+    ],
+    "pic": "green|fern@0,1.2|",
+    "text": "+1 plant production. Gain 1 plant. Each time you play a plant tag, this card too: gain 3 heat."
+   },
+   {
+    "id": "eo11",
+    "x": "x1",
+    "name": "Town in Two Weeks",
+    "type": "opener",
+    "cost": 0,
+    "tags": [
+     "city",
+     "building"
+    ],
+    "play": [
+     {
+      "op": "prod",
+      "r": "ti",
+      "n": 2
+     },
+     {
+      "op": "tile",
+      "t": "city",
+      "where": "bonusCity"
+     }
+    ],
+    "effect": [
+     {
+      "e": "tiVal",
+      "n": -1
+     }
+    ],
+    "pic": "dusk|crane@-14,1|domes@24,.8",
+    "text": "+2 titanium production. Place a city on a steel or titanium space. Your titanium is worth 1 less."
+   }
+  ],
+  "replaces": [
+   "p156",
+   "p038",
+   "p166"
+  ]
  }
 }

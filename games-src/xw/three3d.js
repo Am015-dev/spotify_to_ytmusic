@@ -301,6 +301,22 @@ const DESIGN={
     K.add('metal',cyl(.42,.42,.3,16),[-.1,.75,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.4,16,8,0,PI*2,0,PI/2),[-.1,.9,0]);K.pair('metal',()=>cyl(.06,.06,1.2,8),[.6,1.,.16]);
     K.pair('metal',()=>cyl(.1,.08,.9,10),[3.5,0,1.5]);for(let i=0;i<5;i++)K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,1.8]),K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,-1.8]);
     for(const sd of [1,-1]){engine(K,[-3.45,0,.7*sd],.45);K.fx.push({k:'lamp',p:[2.6,.65,1.95*sd],c:0xff3040,blink:1,ph:sd})}}};
+// Outlaw "Adder": a slim spine between two long upright blades that open like a jaw
+DESIGN.adder=K=>{K.add('hull',latheX([[0,1.9],[.18,1.6],[.38,.9],[.42,0],[.36,-1.1],[.22,-1.6]],14,.75,1));K.add('glass',canopyG(.9,.44,.28),[.75,.24,0]);K.add('hull2',plate([[.5,-.16],[.5,.16],[-1.7,.1],[-1.7,-.1]],.14),[0,.32,0]);
+  K.pair('hull2',()=>box(.5,.14,.7),[-.4,0,.6]);K.pair('hull',()=>plate([[2.1,.05],[.9,.5],[-1.3,.62],[-2.1,.3],[-2.1,-.3],[-1.3,-.62],[.9,-.5],[2.1,-.05]],.13,.05),[0,0,1.05],[PI/2+.28,0,0]);
+  K.pair('trim',()=>plate([[1.9,.05],[.8,.3],[-1.2,.36],[-1.2,.22],[.8,.16]],.03,0),[0,.03,1.15],[PI/2+.28,0,0]);K.pair('metal',()=>cyl(.05,.04,1.1,8),[1.6,-.12,.3]);
+  for(const sd of [1,-1]){engine(K,[-2.05,0,1.05*sd],.2);K.fx.push({k:'lamp',p:[-1.6,.62,1.2*sd],c:0x7dffb0,s:.5,blink:1,ph:sd})}engine(K,[-1.6,0,0],.24)};
+// Outlaw "Gnat": one round pod hung under a single tall blade wing
+DESIGN.gnat=K=>{K.add('hull',latheX([[0,1.1],[.35,.9],[.56,.3],[.55,-.4],[.35,-1.1]],14),[0,0,0]);K.add('glass',canopyG(.9,.7,.42),[.4,.3,0]);K.add('hull2',plate([[.9,-.12],[.9,.12],[-1.3,.12],[-1.3,-.12]],.2),[0,.5,0]);
+  K.pair('hull2',sd=>plate([[.5,.4*sd],[.1,1.7*sd],[-.35,2.2*sd],[-.75,2.15*sd],[-.9,.4*sd]],.09),[0,.12,0],[-.2,0,0]);K.pair('trim',sd=>plate([[.02,1.62*sd],[-.38,2.08*sd],[-.68,2.04*sd],[-.6,1.55*sd]],.03,0),[0,.2,0],[-.2,0,0]);
+  K.pair('metal',()=>cyl(.05,.045,1.3,8),[.75,.42,1.62]);K.add('hull',plate([[-.4,0],[-1.6,0],[-1.9,.85],[-1.35,.85]],.08),[0,.45,0],[PI/2,0,0]);engine(K,[-1.15,0,0],.34);
+  for(const sd of [1,-1])K.fx.push({k:'lamp',p:[-.6,.55,2.1*sd],c:0x7dffb0,s:.45,blink:1,ph:sd})};
+// Outlaw "Reaver" drone (large base): no cockpit; a ring-backed skull with three forward claws and one sensor eye
+DESIGN.reaver=K=>{K.add('hull',plate([[1.6,.7],[.9,1.5],[-1.2,1.9],[-2.5,1.2],[-2.2,0],[-2.5,-1.2],[-1.2,-1.9],[.9,-1.5],[1.6,-.7]],.6,.14));K.add('hull2',latheX([[0,2.1],[.4,1.8],[.75,1],[.7,0],[.4,-1]],14,.7,1),[0,.2,0]);
+  K.pair('hull',sd=>plate([[.6,1.35*sd],[2.2,1.75*sd],[3.7,1.05*sd],[3.75,.85*sd],[2.2,1.25*sd],[.9,.85*sd]],.32,.08),[0,-.05,0]);K.pair('trim',sd=>plate([[1.2,1.42*sd],[2.2,1.62*sd],[3.3,1.12*sd],[2.2,1.4*sd]],.03,0),[0,.2,0]);
+  K.add('hull',plate([[.4,0],[1.2,.6],[3.1,.25],[3.15,.05]],.2,.05),[0,.45,.1],[PI/2,0,0]);K.add('hot',sphere(.2,12,8),[2.05,.25,0]);K.add('metal',new THREE.TorusGeometry(1.15,.12,8,28),[-.9,.45,0],[PI/2,0,0]);
+  K.pair('metal',()=>cyl(.07,.06,1.4,8),[2.4,-.25,.45]);for(let i=0;i<6;i++)K.add('metal',box(.22,.12,.5),[-.5-(i%3)*.5,.4,i<3?1.1:-1.1]);
+  for(const sd of [1,-1]){engine(K,[-2.45,0,.8*sd],.38);K.fx.push({k:'lamp',p:[-1.2,.35,1.8*sd],c:0x7dffb0,blink:1,ph:sd})}engine(K,[-2.2,0,0],.26)};
 const MODELS={};for(const k in DESIGN)MODELS[k]=c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
 // ---- bases: glossy black plastic with a printed pilot token (name, skill, firing arc), a lit faction rim and a clear acrylic peg ----
 function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{};return canvasTex(512,512,(x,w,h)=>{
@@ -380,7 +396,7 @@ function rockMesh(o,idx){const seed=Math.round(o.x*7+o.y*13)+idx*101;const gr=gl
 function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine==='function')sndEngine(on)}
 // ---- sync the scene with G ----
 function sync3D(){if(!V3.on||!G)return;if(PH)PH.wake();
-  if(V3.gid!==G.seed+':'+G.ships.length+':'+G.rocks.length){V3.gid=G.seed+':'+G.ships.length+':'+G.rocks.length;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
+  const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
     G.rocks.forEach((o,i)=>{const m=rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
@@ -480,7 +496,7 @@ function drawGuides(){clearGuides();if(!G)return;const sel=UI.sel&&ship(UI.sel);
   if(G.phase==='action'&&sel&&G.cur===sel.id&&UI.hoverAct){const a=actionsFor(sel).find(x=>x.a===UI.hoverAct.a);if(a&&a.opts)a.opts.forEach((o,i)=>{if(UI.hoverAct.i!=null&&UI.hoverAct.i!==i)return;V3.guide.add(outline(o.p,B(sel),0x1457d9,.9))})}
   if(G.phase==='ask'&&G.q&&!G.q.free)G.q.opts.forEach((o,i)=>{if(!o.p||o.sh!=null)return;const on=UI.hoverAct&&UI.hoverAct.a==='Q'&&UI.hoverAct.i===i;V3.guide.add(outline(o.p,o.b||40,0x1457d9,on?.95:.35))});
   if(G.phase==='target'&&G.cur){const s=ship(G.cur);for(const w of weaponsFor(s))for(const t of w.targets){V3.guide.add(laneMesh(W(t.q.x,t.q.y,2),W(t.p.x,t.p.y,2),t.obstructed?0xffcc55:0xff5566))}}}
-function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSide()}
+function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSide()&&planShips(s.side).includes(s)}
 // ---- labels ----
 function tags3D(){const box=document.getElementById('tags');if(!box)return;for(const s of G.ships){let el=V3.labels[s.id];if(!el){el=V3.labels[s.id]=document.createElement('div');el.className='tag';box.appendChild(el)}
     if(!s.alive){el.style.display='none';continue}const hp=s.hull-hullDmg(s);
@@ -580,7 +596,7 @@ function dieMesh(kind,face){const col=kind==='atk'?['#e1283c','#7a0a18','#fff4ea
 function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=true;if(V3.soft&&!V3.pinned)return;/* software GL: each readback blocks ~0.25 s and delays the first taps */
   // ship art for the pilot cards (one per model and faction colour set)
   V3.art={};const scam=new THREE.PerspectiveCamera(28,1,.1,80);scam.position.set(4.2,3.4,8.2);scam.lookAt(0,-.2,0);
-  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1])todo.push([t,col])}
+  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1])todo.push([t,col]);if(Object.values(PILOTS).some(P=>P.ship===t&&P.fac===2))todo.push([t,2])}
   const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=(MODELS[T.model]||MODELS.lance)(FACCOL[col]);const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
       V3.art[t+':'+col]=portrait(m,scam,160)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}

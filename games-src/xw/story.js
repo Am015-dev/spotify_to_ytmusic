@@ -1,8 +1,8 @@
 // ---------- story and guidance texts: bios, briefing, radio chatter, sorties, crit explanations (no rules here) ----------
-const FACTION_BIO=['Tough, shielded ships flown by veterans.','Swarms of fast, unshielded fighters.'];
+const FACTION_BIO=['Tough, shielded ships flown by veterans.','Swarms of fast, unshielded fighters.','Hired guns with odd gear and dirty tricks.'];
 const SHIP_BIO={lancer:'a sturdy, shielded Lancer heavy fighter',talon:'a fast Talon light fighter with no shields',anvil:'a slow, armoured Anvil bomber',talonx:'a shielded Talon Prime',
   needle:'a nimble Needle interceptor',razor:'a hard-hitting Razor interceptor',hauler:'a big Longhaul freighter with a turret',warden:'a Warden gunship with a rear arc',
-  keel:'a heavily shielded Keel strike fighter',kestrel:'a Kestrel courier with a turret',maul:'a Talon Maul bomber loaded with ordnance',herald:'a heavy Herald shuttle'};
+  keel:'a heavily shielded Keel strike fighter',kestrel:'a Kestrel courier with a turret',maul:'a Talon Maul bomber loaded with ordnance',herald:'a heavy Herald shuttle',adder:'a sleek Adder that loops back at you',gnat:'a cheap, slippery Gnat',reaver:'a pilotless Reaver drone, big and fast',midge:'a small Midge patrol fighter'};
 const PILOT_BIO={kael:'veteran Lancer pilot who slips shots at the last second',brink:'loyal wingman who draws fire away from friends',knife:'fast, fragile, deadly up close',
   hex:'a jinx: attackers can’t use focus or rerolls against her',nightjar:'rides green lines and turns them into focus',wren:'squadron ace whose shots strip an enemy’s agility',
   garrick:'shares his focus with nearby wingmates',brannoc:'bomber lead who shares his target locks',horace:'patient gunner who rerolls blanks at long range',
@@ -14,7 +14,9 @@ const PILOT_BIO={kael:'veteran Lancer pilot who slips shots at the last second',
   krell:'gunship brute with a steady cannon hand',oren:'strike pilot whose crits always land',iveth:'thrives under pressure: rerolls while stressed',
   quill:'courier who lets a friend shoot first',kellan:'passes his focus to a friend in need',juno:'takes stress so a friend rolls an extra die',
   joren:'bomber captain who guides his wing’s missiles',rhane:'missile expert who stretches every range',kade:'draws every enemy lock onto himself',
-  varek:'hands his lock to a nearby wingmate',orrin:'soaks up stress for his squadron'};
+  varek:'hands his lock to a nearby wingmate',orrin:'soaks up stress for his squadron',dorn:'the hunter other hunters fear; worst when surrounded',selka:'shoots better backwards than most do forwards',tovik:'bomb smith with a long throw',
+  vesna:'lets others bleed for her',ilsa:'calm and exact at knife range',ophel:'teaches her wing to dodge',pip:'laughs at every miss',reava:'a drone that feeds on wrecks',reavb:'a drone that never fires only once',reavg:'a drone that jinks as it burns',
+  reavd:'a drone that turns inside its own length',nils:'flies alone and likes it',maro:'borrows from friends, forgets to give back',kessa:'trusts her turret more than her nose',hesta:'never lets a target go',orla:'turns a spark into a fire',pella:'picks pockets at full speed',morrow:'plays with your clock'};
 function pilotBio(s){return PILOT_BIO[s.pilot]||SHIP_BIO[s.type]||''}
 // short names for tags and chatter: "Knifepoint", "Slate #1", "Varro"
 function shortName(s){const raw=s.name.replace(/"/g,'');if(/Squadron|Pilot|Wing|Group|Runner|Operative|Tracker/.test(raw)){const same=G.ships.filter(o=>o.side===s.side&&o.name===s.name);return raw.split(' ')[0]+(same.length>1?' #'+(same.indexOf(s)+1):'')}

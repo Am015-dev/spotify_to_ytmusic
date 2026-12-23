@@ -155,6 +155,11 @@
     if (w === 'push') return o.no ? 0 : [0, .6, -.2][q.t.v.got.length] == null ? -1 : [0, .6, -.2][q.t.v.got.length];   // one lucky throw: go on; two: keep them
     if (w === 'pushw') return q.sum < 45 ? 1 : -1;
     if (w === 'bank') return o.y ? (T > 2 && n[q.t.x[1]] > .8 ? 1 : 0) : .5;
+    if (w === 'swapit') return o.y ? 1.4 - cardVal(G, seat, q.t.v.id, T) : 0;
+    if (w === 'eats') return .8 + 2 * PP.countFood(B[o.id], [q.t.x[0]]) - cardVal(G, seat, o.id, T);
+    if (w === 'same') return G.feeder.filter(function (d) { return d === G.feeder[o.d]; }).length;
+    if (w === 'noeggs') return -1;
+    if (w === 'weak' || w === 'fish3') { var wv = PP.bonusScore(p, o.b); return (w === 'weak' ? 2 : 2.4) - wv.pts - wv.n * .4 * Math.min(1, T / 6); }
     if (w === 'keep1') return cardVal(G, seat, o.id, T);
     if (w === 'drop') return cardVal(G, seat, o.id, T) < 1 ? .5 : -.5;
     if (w === 'first') return o.s === seat ? 1 : 0;

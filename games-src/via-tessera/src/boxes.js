@@ -17,10 +17,11 @@ var OPTS = [
 function loadOpts() { try { UI.opt = JSON.parse(LS.get('opt')) || {}; } catch (e) { UI.opt = {}; } UI.map = LS.get('map') || null; }
 function optsOn() { return OPTS.filter(function (o) { return UI.opt[o.k]; }); }
 function seatChoices() { return UI.opt && UI.opt.lone ? [1, 2] : UI.opt && UI.opt.third ? [2] : UI.opt && UI.opt.team ? [4, 6] : [2, 3, 4, 5]; }
-function mapNow() { var m = D.mapsFor(UI.np); return m.indexOf(UI.map) >= 0 ? UI.map : m[0]; }
+function mapList() { return D.mapsFor(UI.np).filter(function (m) { return !D.MAPS[m].SEAS || !(UI.opt.lone || UI.opt.third); }); }   // Nemo has no rules for the Open Sea
+function mapNow() { var m = mapList(); return m.indexOf(UI.map) >= 0 ? UI.map : m[0]; }
 function boxLine() { var on = optsOn(); return on.length ? 'With: ' + on.map(function (o) { return o.n.toLowerCase(); }).join(', ') + '.' : ''; }
 function showBoxes() {
-  var maps = D.mapsFor(UI.np), now = mapNow();
+  var maps = mapList(), now = mapNow();
   drawer('Boxes and maps', '<h3 class="ph">Map for ' + UI.np + ' players</h3><div class="bxs" role="radiogroup" aria-label="Map">' + maps.map(function (m) {
     return '<button type="button" class="bx" role="radio" data-map="' + m + '" aria-checked="' + (m === now) + '"><b>' + D.mapName(m) + '</b><span>' + D.MAPS[m].PROVS.length + ' regions, ' + D.MAPS[m].CITIES.filter(function (c) { return c.L; }).length + ' cities' + (D.MAPS[m].t ? '. ' + D.MAPS[m].t : '') + '</span></button>'; }).join('') + '</div>' +
     '<h3 class="ph">Boxes and extra rules</h3><div class="bxs">' + OPTS.map(function (o) {
