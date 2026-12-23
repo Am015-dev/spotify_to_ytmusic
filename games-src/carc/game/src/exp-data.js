@@ -260,4 +260,16 @@ TT.push({"id":"WY_CcCc_l","set":"wy","n":"Two corner towns, a lady (banner)","c"
 {"id":"R2_IIh","set":"r2","n":"River bend with a hog herd","c":1,"e":["F","F","V","V"],"C":[],"R":[],"V":[[3,2]],"F":[{"h":[7,0,1,2,3,4],"ac":[]},{"h":[5,6],"ac":[]}],"herd":1},
 {"id":"R2_LIFI","set":"r2","n":"Priory above the river","c":1,"e":["F","V","F","V"],"C":[],"R":[],"V":[[3,1]],"F":[{"h":[7,0,1,2],"ac":[]},{"h":[3,4,5,6],"ac":[]}],"mon":1},
 {"id":"R2_RrII","set":"r2","n":"River bend and a road bend","c":1,"e":["R","R","V","V"],"C":[],"R":[{"e":[0,1]}],"V":[[3,2]],"F":[{"h":[7,0,3,4],"ac":[]},{"h":[1,2],"ac":[]},{"h":[5,6],"ac":[]}]},
-{"id":"R2_RIrI","set":"r2","n":"Road bridge over the river, a tavern","c":1,"e":["R","V","R","V"],"C":[],"R":[{"e":[0,2],"inn":1}],"V":[[3,1]],"F":[{"h":[7,0],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}]});
+{"id":"R2_RIrI","set":"r2","n":"Road bridge over the river, a tavern","c":1,"e":["R","V","R","V"],"C":[],"R":[{"e":[0,2],"inn":1}],"V":[[3,1]],"F":[{"h":[7,0],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}]},
+{"id":"CP_00","set":"cp","n":"The capital, northwest corner","c":0,"e":["F","C","C","R"],"C":[{"e":[1,2]}],"R":[{"e":[3]}],"V":[],"F":[{"h":[7,0,1],"ac":[0]},{"h":[6],"ac":[0]}],"cap":1},
+{"id":"CP_10","set":"cp","n":"The capital, north wall","c":0,"e":["F","C","C","C"],"C":[{"e":[1,2,3]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]}],"cap":1},
+{"id":"CP_20","set":"cp","n":"The capital, the castle","c":0,"e":["F","C","C","C"],"C":[{"e":[1,2,3]}],"R":[],"V":[],"F":[{"h":[0,1],"ac":[0]}],"cap":1},
+{"id":"CP_30","set":"cp","n":"The capital, north gate","c":0,"e":["R","F","C","C"],"C":[{"e":[2,3]}],"R":[{"e":[0]}],"V":[],"F":[{"h":[0],"ac":[0]},{"h":[1,2,3],"ac":[0]}],"cap":1},
+{"id":"CP_01","set":"cp","n":"The capital, west wall","c":0,"e":["C","C","C","F"],"C":[{"e":[0,1,2]}],"R":[],"V":[],"F":[{"h":[6,7],"ac":[0]}],"cap":1},
+{"id":"CP_11","set":"cp","n":"The capital, the minster","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"cap":1},
+{"id":"CP_21","set":"cp","n":"The capital, the smithy","c":0,"e":["C","C","C","C"],"C":[{"e":[0,1,2,3]}],"R":[],"V":[],"F":[],"cap":1},
+{"id":"CP_31","set":"cp","n":"The capital, the market","c":0,"e":["C","F","C","C"],"C":[{"e":[0,2,3]}],"R":[],"V":[],"F":[{"h":[2,3],"ac":[0]}],"cap":1},
+{"id":"CP_02","set":"cp","n":"The capital, southwest corner by a town","c":0,"e":["C","C","C","F"],"C":[{"e":[0,1]},{"e":[2]}],"R":[],"V":[],"F":[{"h":[6,7],"ac":[0,1]}],"cap":1},
+{"id":"CP_12","set":"cp","n":"The capital, south wall","c":0,"e":["C","C","F","C"],"C":[{"e":[0,1,3]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0]}],"cap":1},
+{"id":"CP_22","set":"cp","n":"The capital, south gate","c":0,"e":["C","C","R","C"],"C":[{"e":[0,1,3]}],"R":[{"e":[2]}],"V":[],"F":[{"h":[4],"ac":[0]},{"h":[5],"ac":[0]}],"cap":1},
+{"id":"CP_32","set":"cp","n":"The capital, southeast corner by a town","c":0,"e":["C","C","F","C"],"C":[{"e":[0,3]},{"e":[1]}],"R":[],"V":[],"F":[{"h":[4,5],"ac":[0,1]}],"cap":1});

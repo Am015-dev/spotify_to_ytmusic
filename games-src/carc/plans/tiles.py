@@ -267,6 +267,18 @@ R2_IIh|r2|River bend with a hog herd|1|FFVV|||701234 56|riv=32 herd=1
 R2_LIFI|r2|Priory above the river|1|FVFV|||7012 3456|riv=31 mon=1
 R2_RrII|r2|River bend and a road bend|1|RRVV||01|7034 12 56|riv=32
 R2_RIrI|r2|Road bridge over the river, a tavern|1|RVRV||02|70 12 34 56|riv=31 inn=0
+CP_00|cp|The capital, northwest corner|0|FCCR|12|3|701 6|cap=1
+CP_10|cp|The capital, north wall|0|FCCC|123||01|cap=1
+CP_20|cp|The capital, the castle|0|FCCC|123||01|cap=1
+CP_30|cp|The capital, north gate|0|RFCC|23|0|0 123|cap=1
+CP_01|cp|The capital, west wall|0|CCCF|012||67|cap=1
+CP_11|cp|The capital, the minster|0|CCCC|0123|||cap=1
+CP_21|cp|The capital, the smithy|0|CCCC|0123|||cap=1
+CP_31|cp|The capital, the market|0|CFCC|023||23|cap=1
+CP_02|cp|The capital, southwest corner by a town|0|CCCF|01 2||67|cap=1
+CP_12|cp|The capital, south wall|0|CCFC|013||45|cap=1
+CP_22|cp|The capital, south gate|0|CCRC|013|2|4 5|cap=1
+CP_32|cp|The capital, southeast corner by a town|0|CCFC|03 1||45|cap=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -300,7 +312,7 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
