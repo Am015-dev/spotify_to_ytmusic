@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1255 rows of the box lists need pictures (**FLOW**), 286 are not clear from their name (**?**, the builder decides), 431 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1197 rows of the box lists need pictures (**FLOW**), 278 are not clear from their name (**?**, the builder decides), 712 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -135,7 +135,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | doorkick-dungeon | Deeper Cellars | x8 |  |  | 2 |  |  |
 | doorkick-dungeon | Tooth and Fossil | x9 | 2 | 2 card picture |  |  |  |
 | doorkick-dungeon | Out of Time | x10 | 1 | 1 card picture |  |  |  |
-| ochre-horizon | Extra cards | x1 | 4 | 4 card picture |  |  |  |
+| ochre-horizon | Extra cards | x1 | 3 | 3 card picture |  | 94 |  |
 | ochre-horizon | Two more maps | x2 | 3 | 3 board or map |  |  |  |
 | ochre-horizon | The sister planet | x3 | 5 | 3 card picture, 1 board or map, 1 tile | 1 | 54 |  |
 | ochre-horizon | Head start | x4 | 3 | 3 card picture |  | 47 |  |
@@ -148,13 +148,13 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | ochre-horizon | The lone rival | x11 | 3 | 2 card picture, 1 board or map |  |  |  |
 | onyx-atelier | Alternate patron pictures (early-order extra) | x1 | 1 | 1 card picture |  | 4 |  |
 | onyx-atelier | The Glassworks | x2 | 22 | 9 tile, 7 person or creature, 5 card picture, 1 token picture |  | 27 |  |
-| perch-and-plume | Old World birds | x1 | 14 | 7 card picture, 3 person or creature, 2 tile, 2 token picture | 2 |  |  |
-| perch-and-plume | Southern Isles | x2 | 11 | 4 card picture, 2 tile, 2 board or map, 2 token picture, 1 person or creature | 2 |  |  |
-| perch-and-plume | Eastern birds, pairs and big table | x3 | 17 | 8 card picture, 4 board or map, 3 token picture, 2 tile | 2 |  |  |
-| perch-and-plume | Guest painters pack | x4 | 1 | 1 card picture |  |  |  |
-| perch-and-plume | Six region promo packs | x5 | 3 | 2 person or creature, 1 card picture | 1 |  |  |
-| perch-and-plume | Southern Garden hummingbirds | x6 | 17 | 9 card picture, 4 board or map, 2 tile, 2 token picture |  |  |  |
-| perch-and-plume | Learner pack | x7 | 1 | 1 card picture | 1 |  |  |
+| perch-and-plume | Old World birds | x1 | 1 | 1 person or creature |  | 26 |  |
+| perch-and-plume | Southern Isles | x2 | 1 | 1 person or creature |  | 48 |  |
+| perch-and-plume | Eastern birds, pairs and big table | x3 | 2 | 1 person or creature, 1 board or map |  | 28 |  |
+| perch-and-plume | Guest painters pack | x4 |  |  |  |  |  |
+| perch-and-plume | Six region promo packs | x5 | 1 | 1 person or creature |  | 27 |  |
+| perch-and-plume | Southern Garden hummingbirds | x6 | 2 | 2 person or creature |  | 55 |  |
+| perch-and-plume | Learner pack | x7 |  |  |  |  |  |
 | shipwreck-isle | The Survey Ship | x1 | 12 | 7 card picture, 3 token picture, 2 board or map | 7 |  |  |
 | shipwreck-isle | The Whispering Dark | x2 | 14 | 13 card picture, 1 token picture | 6 |  |  |
 | shipwreck-isle | The Driftwood Box | x3 | 9 | 6 card picture, 1 person or creature, 1 tile, 1 token picture | 11 |  |  |
@@ -235,7 +235,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | nebula-aces | Wave 4 | x7 | 10 | 9 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Compact aces pack | x8 | 8 | 7 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 5 | x9 | 8 | 7 card picture, 1 figure (3D source) | 2 |  |  |
-| nebula-aces | Wave 6 | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 |  |  |
+| nebula-aces | Wave 6, third side | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 | 3 |  |
 | nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
 | nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Second core set | x13 | 6 | 5 card picture, 1 figure (3D source) | 3 |  |  |

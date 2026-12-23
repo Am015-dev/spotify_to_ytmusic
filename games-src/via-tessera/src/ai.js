@@ -58,6 +58,7 @@
     if (pd.h === 'start') {   // teams: a first town with good towns around it
       var bs = null, bsv = -1; ms.forEach(function (m) { var s = 0; D.ROUTES.forEach(function (r) { var o = r.a === m.c ? r.b : r.b === m.c ? r.a : null; if (o && G.city[o]) s += PRICE[G.city[o].g] + 2; }); s += PRICE[G.city[m.c].g]; if (s > bsv) { bsv = s; bs = m; } }); return bs;
     }
+    if (pd.h === 'god') return ms.slice().sort(function (a, b) { return b.pts - a.pts; })[0];
     if (pd.h === 'legat') {   // name the card the partner would do best with
       var c0 = deepCopy(G); VT.performMove(c0, { t: 'done' }); if (VT.sideToAct(c0) !== VT.mate(G, pi) || c0.pend) return { t: 'done' };
       var pm = VAI.choose(c0, 'easy'); return pm && pm.t === 'play' ? { t: 'suggest', i: pm.i } : { t: 'done' };
@@ -73,12 +74,12 @@
   }
   // moves: aim colonists at the best city they can build in this turn or next
   function archMove(G, pi, lvl, ms) {
-    var moves = ms.filter(function (m) { return m.t === 'mv'; });
+    var moves = ms.filter(function (m) { return m.t === 'mv' || m.t === 'sail' || m.t === 'prize'; });
     if (!moves.length) return { t: 'mdone' };
-    var base = deepCopy(G); base.pend = { h: 'arch-build', card: G.pend.card, fish: G.pend.fish };
+    var base = deepCopy(G); base.pend = VT.toBuild(base.pend);
     var bv = buildValue(base, pi, lvl), best = { t: 'mdone' };
     moves.forEach(function (m) {
-      var c = deepCopy(G); VT.performMove(c, m); var c2 = deepCopy(c); c2.pend = { h: 'arch-build', card: G.pend.card, fish: G.pend.fish };
+      var c = deepCopy(G); VT.performMove(c, m); if (c.pend.h === 'buy') VT.performMove(c, VAI.choose(c, lvl)); var c2 = deepCopy(c); c2.pend = VT.toBuild(c2.pend);
       var v = buildValue(c2, pi, lvl) + 0.05 * c.pend.steps + spotValue(c, pi);
       if (v > bv + 0.01) { bv = v; best = m; }
     });
@@ -108,7 +109,7 @@
   // goods that unlock a build next to my colonists or a market card are worth more than their price
   function needBonus(G, pi) {
     var p = G.pl[pi], b = 0;
-    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && p.houses.length < D.HOUSES) { if (VT.canPay(G, pi, VT.buildCost(G, pi, cid))) b += 1.2; } });
+    VT.nearCities(G, pi).forEach(function (cid) { if (G.city[cid].h.indexOf(pi) < 0 && VT.built(p) < D.HOUSES && VT.stage(G, VT.CITY[cid].p) < 3) { if (VT.canPay(G, pi, VT.buildCost(G, pi, cid))) b += 1.2; } });
     // late game: the market must empty for the game to end, so the leader wants goods for the last cards
     var lead = G.pl.every(function (q, o) { return o === pi || VT.score(G, pi).total >= VT.score(G, o).total; }), cardB = G.deck.length === 0 ? (lead || G.turn > 80 * G.np ? 4 : 1.5) : 0.5;
     G.disp.forEach(function (id, s) { if (id != null && VT.canBuyCard(G, pi, s, false)) b += cardB; });

@@ -67,7 +67,7 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 8 of 10 | 17 of 18 | 1 | 1 | 0 | 1 | incomplete |
-| emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
+| emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
@@ -149,7 +149,7 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
-| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Extra cards | 4 of 4 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Two more maps | 3 of 3 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The sister planet | 7 of 7 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Head start | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
@@ -163,12 +163,12 @@ Things and rules: how many are in with the published number and function. A box 
 | onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | onyx-atelier | The Glassworks | 24 of 24 | 36 of 38 | 0 | 0 | 0 | 2 | incomplete |
-| perch-and-plume | The base game | 58 of 65 | 37 of 42 | 7 | 5 | 0 | 0 | incomplete |
-| perch-and-plume | Old World birds | 11 of 18 | 30 of 31 | 3 | 5 | 0 | 0 | incomplete |
+| perch-and-plume | The base game | 58 of 65 | 41 of 42 | 0 | 8 | 0 | 0 | incomplete |
+| perch-and-plume | Old World birds | 11 of 18 | 31 of 31 | 2 | 5 | 0 | 0 | incomplete |
 | perch-and-plume | Southern Isles | 13 of 18 | 35 of 36 | 2 | 4 | 0 | 0 | incomplete |
 | perch-and-plume | Eastern birds, pairs and big table | 13 of 24 | 22 of 23 | 3 | 9 | 0 | 0 | incomplete |
 | perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
-| perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
+| perch-and-plume | Six region promo packs | 3 of 4 | 11 of 12 | 0 | 0 | 0 | 2 | incomplete |
 | perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
@@ -230,8 +230,8 @@ Things and rules: how many are in with the published number and function. A box 
 | via-tessera | Partners | 11 of 12 | 17 of 17 | 0 | 0 | 0 | 1 | incomplete |
 | via-tessera | Fish market | 5 of 5 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Lone rival | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
-| via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
-| via-tessera | Ships only | 0 of 4 | 0 of 5 | 0 | 0 | 9 | 0 | not started |
+| via-tessera | City and volcano | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
+| via-tessera | Ships only | 4 of 4 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | The base game | 20 of 22 | 126 of 126 | 0 | 2 | 0 | 0 | incomplete |
 | vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
@@ -255,9 +255,9 @@ Things and rules: how many are in with the published number and function. A box 
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | Waymarks (the big box) | 9 of 11 | 30 of 31 | 3 | 0 | 0 | 0 | incomplete |
 | wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 3 | 0 | 0 | 0 | incomplete |
-| nebula-aces | The base game | 12 of 14 | 41 of 46 | 4 | 1 | 0 | 2 | incomplete |
+| nebula-aces | The base game | 12 of 14 | 45 of 46 | 0 | 1 | 0 | 2 | incomplete |
 | nebula-aces | Wave 1 | 11 of 13 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 2 | 14 of 16 | 6 of 7 | 1 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 2 | 14 of 16 | 7 of 7 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 3 | 16 of 18 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Armada aces pack | 5 of 7 | 1 of 1 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: transport | 0 of 14 | 0 of 14 | 0 | 0 | 27 | 1 | not started |
@@ -265,7 +265,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 4 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Compact aces pack | 8 of 10 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 5 | 10 of 12 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
+| nebula-aces | Wave 6, third side | 20 of 22 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
 | nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
 | nebula-aces | Second core set | 0 of 11 | 0 of 5 | 0 | 0 | 15 | 1 | not started |
@@ -281,4 +281,4 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
 | nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
 | nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
-| nebula-aces | Combinations of expansions | 0 of 0 | 1 of 8 | 2 | 0 | 5 | 0 | incomplete |
+| nebula-aces | Combinations of expansions | 0 of 0 | 3 of 8 | 0 | 0 | 5 | 0 | incomplete |

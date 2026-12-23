@@ -61,5 +61,6 @@
     if (!(C.on && tick())) tips();
   }, 400);
   // after a good or a poor play (ui.js calls this), only while learning
-  UI.coachReact = function (kind, info) { if (!C.on || T) return; var k = kind + ':' + info, t = CO[kind][info]; if (!t || C.last[k]) return; C.last[k] = 1; show(kind === 'good' && info !== 'blocked' ? '.w7now' : '.lh .tvslab', '', t); };
+  UI.coachReact = function (kind, info) { if (!C.on || T || g().scr !== 'battle' || g().b.pk) return;   // a word about the last blow never lies on the reward
+    var k = kind + ':' + info, t = CO[kind][info]; if (!t || C.last[k]) return; C.last[k] = 1; show(kind === 'good' && info !== 'blocked' ? '.w7now' : '.lh .tvslab', '', t); };
 })();

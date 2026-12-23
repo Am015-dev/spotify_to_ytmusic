@@ -72,19 +72,19 @@
 | Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
 | Solo: last greenery after generation 14 does not raise oxygen |  | in | rules-test.js: solo: a greenery after the last harvest does not raise oxygen |
 
-### Extra cards (2016, off by default): not started
+### Extra cards (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 0 | missing | LIST |
-| Extra opener cards | 11 | 0 | missing | LIST |
-| Extra companies | 10 | 0 | missing | LIST |
-| Tiles for the 3 replacement cards | 3 | 0 | missing | LIST |
+| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 73 | in | LIST |
+| Extra opener cards | 11 | 11 | in | LIST |
+| Extra companies | 10 | 10 | in: a closed company is set aside; in the book it lies with the played events | LIST |
+| Tiles for the 3 replacement cards | 3 | 3 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
-| Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
+| Card pool | adds: the extra cards are shuffled in; openers only with x4 | in | boxes-more-test.js x1: they are shuffled in |
+| Three base cards | replaces: replaced by versions that put a tile on the map | in | boxes-more-test.js x1: three base cards make room for versions with a tile |
 
 ### Two more maps (2017, off by default): complete
 

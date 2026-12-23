@@ -18,10 +18,10 @@
     { "rule": "Play area 3 ft square; small base, range bands", "state": "in", "test": "logic-test.js R1", "source": "BOOK" },
     { "rule": "Squad cost is pilots plus upgrades; 100 points standard", "state": "in", "test": "logic-test.js R2", "source": "BOOK" },
     { "rule": "Upgrade slots, unique names once per squad, one faction per squad", "state": "in", "test": "unit.js (unique character pilot+crew)", "source": "BOOK" },
-    { "rule": "Initiative: lower total has it", "state": "part", "test": "logic-test.js R3", "source": "BOOK", "note": "the later reference lets the lower player CHOOSE who has it" },
+    { "rule": "Initiative: lower total has it", "state": "in", "test": "place-test.js fewer points chooses", "source": "BOOK", "note": "asked in every game set up from Play or online; lessons, the first game and the story skip the question" },
     { "rule": "Initiative tie: an attack die decides who chooses", "state": "ours", "test": "logic-test.js R4", "source": "BOOK", "note": "owner decision W391: second-named side, no die" },
     { "rule": "Six obstacles, players in turn, beyond range 1 of each other and range 1-2 of edges", "state": "in", "test": "logic-test.js R5, R6", "source": "BOOK" },
-    { "rule": "After the obstacles the player without initiative chooses the edge", "state": "part", "test": "", "source": "BOOK", "note": "not seen in our set-up; not checked" },
+    { "rule": "After the obstacles the player without initiative chooses the edge", "state": "in", "test": "place-test.js picks its edge", "source": "BOOK", "note": "the far edge turns the asteroid field half round, the same thing on the table" },
     { "rule": "Deploy in ascending pilot skill within range 1 of own edge", "state": "in", "test": "logic-test.js R7, R8", "source": "BOOK" },
     { "rule": "Shields set to shield value, no tokens at start", "state": "in", "test": "logic-test.js R9", "source": "BOOK" },
     { "rule": "Planning: one secret dial per ship", "state": "in", "test": "logic-test.js R16, R17", "source": "BOOK" },
@@ -58,9 +58,9 @@
     { "rule": "Core pilot abilities (5)", "state": "in", "test": "logic-test.js R113-R117", "source": "BOOK" },
     { "rule": "Core upgrade functions (5)", "state": "in", "test": "logic-test.js R118-R124", "source": "BOOK" },
     { "rule": "Missions: three scenarios with own objectives", "state": "in", "test": "missions-test.js", "source": "BOOK" },
-    { "rule": "Optional: teams of players, each plans own ships", "state": "part", "test": "", "source": "BOOK", "note": "two against two on one screen only; no online teams; no test named" },
+    { "rule": "Optional: teams of players, each plans own ships", "state": "in", "test": "net-test.js three, teams; place-test.js partners", "source": "BOOK", "note": "on one screen and online; a partner's dial stays secret; a partner covers for a pilot who leaves" },
     { "rule": "Optional: round or time limit, score by destroyed points, tie = draw", "state": "in", "test": "cards-test.js timed game", "source": "BOOK" },
-    { "rule": "Player counts: 2, or two teams", "state": "part", "test": "", "source": "BOOK", "note": "solo against computer and hot seat; teams as above" }
+    { "rule": "Player counts: 2, or two teams", "state": "in", "test": "net-test.js duel, three, teams", "source": "BOOK", "note": "2, 3 or 4 people, online or on one screen, or against the computer" }
    ] },
   { "id": "x1", "name": "Wave 1", "year": 2012, "switch": "on by default", "items": [
     { "what": "New ship classes (model, stats): Anvil, Talon Prime", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
@@ -99,7 +99,7 @@
     { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 52, "ours": 42, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Small ships only", "change": "large ships: 80 mm base, two ion tokens to ionise (R126), barrel roll with the long side, may overhang the set-up band", "kind": "adds", "state": "part", "test": "", "source": "BOOK", "note": "ion and roll built (R126, unit.js); set-up overhang not checked" },
+    { "rule": "Small ships only", "change": "large ships: 80 mm base, two ion tokens to ionise (R126), barrel roll with the long side, may overhang the set-up band", "kind": "adds", "state": "in", "test": "logic-test.js R126; place-test.js large ship", "source": "BOOK" },
     { "rule": "Primary weapon needs the front arc", "change": "turret primary: any direction; secondary weapons still need the arc", "kind": "exception", "state": "in", "test": "logic-test.js R60", "source": "BOOK" },
     { "rule": "Front arc only", "change": "rear auxiliary arc for the primary weapon only", "kind": "adds", "state": "in", "test": "logic-test.js R61", "source": "BOOK" },
     { "rule": "Actions on the bar", "change": "boost: straight 1 or bank 1 (logic-test.js R52)", "kind": "adds", "state": "in", "test": "logic-test.js R52; cards-test.js no boost or roll", "source": "BOOK" },
@@ -245,33 +245,33 @@
     { "rule": "Obstacles affect every ship", "change": "some cards ignore obstacles or shoot from on them", "kind": "exception", "state": "in", "test": "boxes-test.js mirel, u_steady", "source": "LIST" },
     { "rule": "Large ships block nothing", "change": "a modification lets a large ship obstruct", "kind": "exception", "state": "in", "test": "boxes-test.js m_bulk", "source": "LIST" }
    ] },
-  { "id": "x10", "name": "Wave 6", "year": 2015, "switch": "off by default", "items": [
-    { "what": "New ship classes (model, stats): Adder, Gnat, Reaver drone", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 6, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Warden", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Adder", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Midge", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Gnat", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Reaver drone", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Anvil", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Kestrel", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New system upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New illicit upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New talent upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New salvaged mech upgrade cards", "published": 5, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New torpedo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New turret upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New cannon upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 5, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 77, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x10", "name": "Wave 6, third side", "year": 2015, "switch": "off by default", "items": [
+    { "what": "New ship classes (model, stats): Adder, Gnat, Reaver drone", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 6, "ours": 6, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Warden", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Adder", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Midge", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Gnat", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Reaver drone", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Anvil", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Kestrel", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New system upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New illicit upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New talent upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New salvaged mech upgrade cards", "published": 5, "ours": 5, "state": "in", "source": "LIST" },
+    { "what": "New torpedo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New turret upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New cannon upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 5, "ours": 5, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 77, "ours": 53, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Two factions", "change": "third faction; a squad still takes one faction; mirror matches allowed", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Mech slot", "change": "salvaged mech and illicit slots", "kind": "adds", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Bearings: straight, bank, turn, K-turn", "change": "loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" }
+    { "rule": "Two factions", "change": "third faction; a squad still takes one faction; mirror matches allowed", "kind": "adds", "state": "in", "test": "boxes-test.js third side, side-bound cards", "source": "BOOK" },
+    { "rule": "Mech slot", "change": "salvaged mech and illicit slots", "kind": "adds", "state": "in", "test": "boxes-test.js side-bound cards, u_loose, u_hotshot", "source": "LIST" },
+    { "rule": "Bearings: straight, bank, turn, K-turn", "change": "loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship", "kind": "adds", "state": "in", "test": "boxes-test.js loop (3 tests)", "source": "BOOK" }
    ] },
   { "id": "x11", "name": "Large ship: raider frigate", "year": 2015, "switch": "off by default", "items": [
     { "what": "New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
@@ -584,15 +584,16 @@
     { "rule": "Coordinate and jam on huge or few ships", "change": "crew give coordinate; small ships jam", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Lock stays until replaced", "change": "a modification may shed an enemy lock when placed", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "combos", "name": "Combinations of expansions", "year": 2018, "switch": "off by default", "items": [], "rules": [
-    { "rule": "Combination x1+x2", "change": "turret primary ship with turret upgrade: both ignore the arc; large ship needs 2 ion", "kind": "combination", "state": "part", "test": "", "source": "BOOK", "note": "built; R126" },
+  { "id": "combos", "name": "Combinations of expansions", "year": 2018, "switch": "off by default", "items": [
+
+   ], "rules": [
+    { "rule": "Combination x1+x2", "change": "turret primary ship with turret upgrade: both ignore the arc; large ship needs 2 ion", "kind": "combination", "state": "in", "test": "logic-test.js R126; boxes-test.js x1+x2", "source": "BOOK", "note": "built; R126" },
     { "rule": "Combination x2+x7", "change": "a large ion-immune-to-one ship and 2-token ion missile: ionised at once", "kind": "combination", "state": "in", "test": "boxes-test.js ion missile", "source": "BOOK" },
     { "rule": "Combination x7+x14", "change": "tractor lowers agility after the +2 of cloak (all modifiers add up, floor 0)", "kind": "combination", "state": "missing", "test": "", "source": "BOOK" },
     { "rule": "Combination x10+x23", "change": "loop bearings may be turned into half rolls by one pilot only", "kind": "combination", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Combination x13+base", "change": "use one damage deck: the newer one replaces the first", "kind": "combination", "state": "missing", "test": "", "source": "BOOK" },
     { "rule": "Combination x5/x6/x11/x15/x20", "change": "huge ships only in Epic or missions, never in 100-point play", "kind": "combination", "state": "missing", "test": "", "source": "BOOK" },
     { "rule": "Combination x5+x12", "change": "bombs and huge ships: an effect that hits both sections, the opponent picks one", "kind": "combination", "state": "missing", "test": "", "source": "BOOK" },
-    { "rule": "Combination any", "change": "a squad never mixes factions; unique names once across pilots and upgrades", "kind": "combination", "state": "part", "test": "", "source": "BOOK", "note": "built for two factions (unit.js)" }
+    { "rule": "Combination any", "change": "a squad never mixes factions; unique names once across pilots and upgrades", "kind": "combination", "state": "in", "test": "boxes-test.js third side; unit.js unique character", "source": "BOOK" }
    ] }
- ]
-}
+] }
