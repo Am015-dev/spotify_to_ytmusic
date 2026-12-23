@@ -36,7 +36,7 @@ function instrInfo() {
   }
   if (G.phase === 'brew' && me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 };   // R28: once decided it is never "YOUR TURN" (day 9)
   if (me.q && !evalQ(me)) {
-    const FQ = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, restart: 1 };   // fortune choices: the card name is already on the NOW chip and the sheet title, so the bar says only what to do
+    const FQ = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, restart: 1, givetake: 1, basket: 1, strong: 1, trade: 1 };   // fortune choices: the card name is already on the NOW chip and the sheet title, so the bar says only what to do
     const t = FQ[me.q.h] && QINFO[me.q.h] ? QINFO[me.q.h][1](me, me.q.d) : promptInfo().text; return { who: 'YOUR TURN', text: t || 'Make your choice.' };
   }
   if (cur && cur.seat !== v && (G.phase === 'prep' || G.phase === 'brew')) return say(cur);
