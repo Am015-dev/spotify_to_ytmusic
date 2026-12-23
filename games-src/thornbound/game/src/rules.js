@@ -142,11 +142,37 @@ const PAGES=[
   ['row',H('crown'),'Seven steps','The dots in the top bar show where the round is.'],
   ['row',H('star'),'Suggestion','The gold button is what a strong computer player would do. The line above says why.'],
   ['note','Underlined words explain themselves when tapped.']],size:[56,80]},
+ {id:'advanced',title:'Advanced start',blocks:[
+  ['line','A choice in the set-up, for players who know the cards.'],
+  ['step','<b>New hand.</b> Once, you may shuffle your hand back and draw again. Your Heir stays.'],
+  ['step','<b>Five cards.</b> Look at five Kingdom Cards. Keep one.'],
+  ['step','<b>Tuck.</b> One hand card goes under it, as after a bid.'],
+  ['step','<b>Refill.</b> Draw back to your hand size. Round 1 starts.'],
+  ['note','The Bramble gets one unknown Kingdom Card.']]},
+ {id:'solo',title:'Solo: the Bramble',blocks:[
+  ['line','Play alone against the Bramble. It has no hand. Cards decide what it does.'],
+  ['row',m('camp-stag'),'Beat it','End with more Influence than the Bramble.'],
+  ['row',back,'Its card backs','Dots show how strong a hidden card is: 3 is strong, 1 is weak.'],
+  ['row',H('herald'),'Its wish','Each Spring it wants three regions in order. Its Herald and best card go to the first.'],
+  ['row',H('supp'),'Its Supporters','They go to one region, or one by one to all three.'],
+  ['note','Tap its name at the top to read its plans.']],size:[56,80]},
+ {id:'solothorns',title:'Solo: Thorns and Briars',blocks:[
+  ['line','Every round one Thorn opens. It is a rule that hurts you.'],
+  ['line','It works only in regions with a <b>Briar</b>, the green sign beside the name. Tap the sign to read it.'],
+  ['line','With the Kingdom\'s Favour the Bramble opens one more Thorn. Take the Favour from it.'],
+  ['line','In a tied Clash it always plays the top card of its deck.'],
+  ['line','It Governs with tokens. Each is one Vote. What clears a Council clears them too.'],
+  ['line','With 3 Lore it buys a strong card from its cellar.']]},
+ {id:'solobite',title:'Solo: Bite and trophies',blocks:[
+  ['line','<b>Bite</b> says how hard it is. The Practice Hedge has -13, the First Seed 15.'],
+  ['line','Build your own: 30 Grafts, each with an easier and a harder side.'],
+  ['line','Win, and you get a trophy. The Bite sets its kind. Your lead sets its metal: 10 bronze, 15 silver, 20 gold.'],
+  ['line','Score: your lead times the Bite, when the Bite is 1 or more.'],
+  ['line','With 2 or 3 players it can join as a rival. Or all play against it: then everybody must end ahead of it.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Every place, Council, faction card and Kingdom Card has the published function and numbers.'],
   ['line','The names, sentences and pictures are our own.'],
-  ['line','Our own reading, where nothing is public: a starting hand of 6, what the trait icons mean, and that Reed Ambush counts as a steal.'],
-  ['line','Not included: a solo mode against a dummy, and the advanced setup. Play alone against computer players instead.'],
+  ['line','Our own reading, where nothing is public: a starting hand of 6 and what the trait icons mean. The Bramble\'s wish and root cards are spread evenly.'],
   ['note','Credits for fonts, art and music are in the Menu.']]}];
 GXR.init({key:'thornbound',title:'How to play',pages:PAGES,opens:'[data-a="rules"]',drawer:'rulesd',onClose:()=>pump(),
   colors:{paper:'#fbf4df',ink:'#231a10',soft:'#55412a',line:'#d8c596',head:'#5a1626',headInk:'#fff3c4',go:'#e8c867',goInk:'#231a10',tile:'#eadcb4'}});
