@@ -178,13 +178,12 @@ function bfTeach(me){bfFinger(null);return;if(!G||!G.learn||me<0||G.winner||side
   bfFinger(null)}
 // ---- one short line for "what to do now" (≤ 8 words) ----
 // the first time a new kind of card is in your hand, the one guidance line explains it (while you have a legal move with it)
-const XTELL={orc:'Play the Orc: trade curses for a level.',gnome:'Play the Gnome: monster cards add their level.',bard:'Play the Bard: roll high, get free help.',ranger:'Play the Ranger: pay cards, ride a monster.',steed:'Put the steed on your hero.',gear:'Put the booster on your steed.',boost:'Put the booster on one of your items.',hire:'Play the hireling: he falls for you once.',centaur:'Play the Centaur: ride every steed you find.',scale:'Play the Scalefolk: no armor gives you +2.',rank:'Put the title on your race or class.',junior:'Play the epic card: new powers for you.',portal:'Put the portal on the door.',dungeon:'Tap the big card: it rules everybody.'};
+const XTELL={orc:'Play the Orc: trade curses for a level.',gnome:'Play the Gnome: monster cards add their level.',bard:'Play the Bard: roll high, get free help.',ranger:'Play the Ranger: pay cards, ride a monster.',steed:'Tap the steed card, then your hero.',gear:'Tap the booster card, then your steed.',boost:'Tap the booster card, then an item.',hire:'Play the hireling: he falls for you once.',centaur:'Play the Centaur: ride every steed you find.',scale:'Play the Scalefolk: no armor gives you +2.',rank:'Tap the title card, then your hero.',junior:'Play the epic card: new powers for you.',portal:'Tap the glowing portal card, then the door.'};
 const xKind=c=>!c.x3?'':c.t==='race'?c.race:c.t==='class'?c.cls:c.steed?'steed':c.gear?'gear':c.att?'boost':c.sp==='hire'?'hire':['portal','rank','junior'].includes(c.sp)?c.sp:'';
 function xTell(me){if(!UI.xk||UI.xk.gid!==G.gid)UI.xk={gid:G.gid,told:{},cur:null};const K=UI.xk;if(K.cur&&K.cur.ln!==G.ln){K.told[K.cur.k]=1;K.cur=null}
   const live=!!G&&!G.winner&&['setup','main','post'].includes(G.phase)&&me>=0&&sideToAct()===me&&P(me).human&&!G.q&&!PB.cur&&!G.les&&!G.tut&&!(typeof tutOn==='function'&&tutOn());
   if(!live)return null;if(K.cur)return K.cur;const vm=validMoves(me);let k=null,x3=null;
   for(const id of P(me).hand){const c=cd(id),kk=xKind(c);if(kk&&XTELL[kk]&&!K.told[kk]&&vm.some(m=>m.card===id)){k=kk;x3=c.x3;break}}
-  if(!k&&G.dun&&!K.told.dungeon){k='dungeon';x3=DUN[G.dun].box||'e'}
   if(!k)return null;K.cur={k,x3,ln:G.ln};return K.cur}
 function bfNow(me){const xt=xTell(me);return xt&&BF.pick==null?XTELL[xt.k]:bfLine(me)}
 // a question: the order itself (the card's own text stands below it on a laptop)
