@@ -16,17 +16,17 @@ function patSVG(id, size) {
 Object.assign(QINFO, {
   patient: ['Your patient', () => 'Pick one patient for the whole game'],
   ess: ['Your essence', (p, d) => 'You reached glass ' + d.max + '. Take that prize or a lower one'],
-  kite: ['Kite Ears', p => 'You have ' + p.ess + ' essence. What about this white chip?'],
+  kite: ['Kite Ears', p => 'You have ' + p.ess + ' essence. Use it on this white chip?'],
   root: ['Root Nose', p => 'You have ' + p.ess + ' essence. Send it to the ruby space?'],
   camel: ['Camel Back', p => 'A ruby space! You have ' + p.ess + ' essence. Pick one'],
   t5: ['Take-back bell', () => 'Put one coloured chip back in the bag?'],
   nose: ['The Best Nose', () => 'Most essence tonight! Pick your prize'],
-  pennyw: ['A Penny\'s Worth', () => 'Hand in a penny for any chip?'],
+  pennyw: ['A Penny\'s Worth', () => 'Pay a penny for any chip?'],
   givetake: ['Give and Get', p => 'You have ' + p.rubies + (p.rubies === 1 ? ' ruby' : ' rubies') + '. Pay for a chip, or take 2'],
   basket: ['Full Basket', () => 'Pick one of the ' + (G.round > 1 ? 'three' : 'two')],
   strong: ['Strong Drop', p => 'Your droplet is on ' + p.droplet + '. Move it back for a chip?'],
   trade: ['Better Trade', () => 'Swap one chip of your pot for good?'],
-  penback: ['Penny Back', () => 'Which penny comes back?']
+  penback: ['Penny Back', () => 'Pick the penny that comes back']
 });
 ['ess', 'nose', 'penback'].forEach(k => { EVAL_Q[k] = 1; });
 // ---- the distilling board of the maker you look at: 10 glasses, the marker, the prizes

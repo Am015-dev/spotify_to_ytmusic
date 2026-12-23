@@ -821,7 +821,7 @@
   "lit": "#acts .bagb:not(.off):not(.rbag),#acts .stopb:not(.off),#acts .flb,#qbox [data-a=mv],#ratchip .ratb,#patsheet .patpick,#x2act button,.dec [data-a=mv],.dpick,#rs .tok.tglow:not([disabled]),#rs .rtg.tglow:not(.here),#rs .rbt.tglow",
   "go": "#ratchip .ratrow button",
   "pop": "#goalcard,#patsheet,#auntsheet,#rs:not([hidden])",
-  "popline": ".dsheet .dec .sm,.sord,.rhelp,.drhl,#goalcard h3,#patsheet h3,#auntsheet h3",
+  "popline": ".dord,.dsheet .dec .sm,.sord,.rhelp,.drhl,#goalcard h3,#patsheet h3,#auntsheet h3",
   "pri": ".go,.gcok,.stopb",
   "skip": "^(menu|hint|undo|rules|close|×|back|log|speed|exchange rack|distilling|the three aunts|patient)",
   "mine": "UI.started&&!!G&&G.phase!=='over'&&!UI.rsOpen&&!BF.pulling&&Date.now()>BF.fxUntil&&(!!G.players[0].q||G.phase==='brew'&&G.players[0].st==='draw'&&!G.players[0].lock)",

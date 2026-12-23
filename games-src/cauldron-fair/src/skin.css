@@ -459,6 +459,7 @@ html body .mkt .smid .sinfo{flex:0 0 auto;height:88px;max-height:none!important;
   html:not(.ph) body .mkt .stalls{max-width:900px}html body .mkt .stalls .stall{min-height:200px}html body .mkt .stalls .tok svg.chip{width:88px;height:88px}html body .mkt .stalls .tok{min-height:124px}
 }
 @media (min-width:1024px){.smid .shopfoot .sbuy{flex-basis:200px}.smid .shopfoot .btn.go.confirm{flex-basis:220px}html body .mkt .smid .sinfo .sord{font-size:20px!important}}
+.dord{background:#2b1a12;color:#ffe9a8;font-weight:800;font-size:18px;text-align:center;border:2px solid #f2b83a;border-radius:12px;padding:7px 10px}
 /* a patient is one big button */
 .patpick{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;margin:0 0 8px;padding:7px 10px;background:#fff;border:3px solid #f2b81e;border-radius:14px;cursor:pointer}.patpick .atx>*{display:block}.patpick .atx>span{font-size:15px;line-height:1.25}
 @media (min-width:1024px){.stg .dsheet{width:min(100%,860px);box-sizing:border-box;margin-inline:auto}}

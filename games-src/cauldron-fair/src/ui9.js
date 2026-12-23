@@ -195,7 +195,7 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
   const body = h('div.rsbody'); box.appendChild(body);
   if (kind === 'market' || kind === 'ruby') body.appendChild(sd.body);
   else {
-    if (!hotPriv) { const tab = h('div.dtable'); (kind === 'sheet' && isPh() ? ds.filter(d => d.p.seat === v) : ds).forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
+    if (!hotPriv) { const tab = h('div.dtable'); if (dec && myq.h === 'de') tab.appendChild(h('div.dord', 'Take the points, or go shopping.')); (kind === 'sheet' && isPh() ? ds.filter(d => d.p.seat === v) : ds).forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
     if (!hotPriv && kind === 'tally' && ds.length) body.appendChild(stgRace(ds, v, play, R));
     if (kind === 'sheet') { const sh = h('div.dsheet'); sh.appendChild(sd.body); body.appendChild(sh); }
     if (hotShared) body.appendChild(h('div.dwait', 'Next: private choices'));
@@ -243,7 +243,7 @@ function marketEl(p, q) {
     });
     st.appendChild(row); stalls.appendChild(st);
   }
-  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight <= 760 && innerHeight > innerWidth ? stalls.children[1] : null); UI.rubyShown = true; } else UI.rubyShown = false;
+  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight <= 760 && innerHeight > innerWidth ? stalls.children[3] : null); UI.rubyShown = true; } else UI.rubyShown = false;
   const more = h('button.smore', { type: 'button', hidden: true, 'aria-label': 'Scroll down to more stalls' });
   more.addEventListener('click', ev => { ev.stopPropagation(); stalls.scrollBy({ top: stalls.clientHeight * .8, behavior: 'smooth' }); });
   wrap.appendChild(h('div.stw', stalls, more)); stalls.addEventListener('scroll', () => smoreUpd(stalls, more), { passive: true });

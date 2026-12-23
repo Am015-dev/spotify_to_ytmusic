@@ -14,7 +14,7 @@ Object.assign(QINFO, {
   y6: ['Ruby leap', p => 'You have ' + plural(p.rubies, 'ruby', 'rubies') + '. Pay 1 for 3 more spaces?'],
   g5: ['Early start', (p, d) => 'Pick a chip up to ' + d.max + ' for tomorrow\'s pot'],
   gold: ['The gold aunt', (p, d) => 'Pay the penny? ' + D.X2.aunts.g[d.k].text],
-  coins: ['The bronze aunt', (p, d) => d.own ? 'You took the points. Shop with ' + d.n + ' coins for a penny?' : 'You have ' + p.res.coins + ' coins. ' + d.n + ' more for a penny?'],
+  coins: ['The bronze aunt', (p, d) => d.own ? 'Pay a penny to shop with ' + d.n + ' coins?' : 'You have ' + p.res.coins + ' coins. Pay a penny for ' + d.n + ' more?'],
   polish: ['Aunt Polish', () => 'Swap chips of today\'s pot for bigger ones'],
   again: ['Aunt Again', () => 'Take one of today\'s chips again, free?']
 });
