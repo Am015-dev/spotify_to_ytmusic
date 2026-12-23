@@ -1,6 +1,11 @@
 // ===================== part 3: title, quick-game setup, starting hand, result, drawers, menu =====================
 var NAMES = ['Fern', 'Rowan', 'Hazel', 'Linnet', 'Bram', 'Wren'], FACES = ['pip', 'mags', 'tobias', 'pip', 'mags', 'tobias'];
 var BOXES = [['x1', 'Old World birds', '81 birds. Some work when a round ends.'], ['x2', 'Southern Isles', '95 birds, nectar, new dice and mats.'], ['x3', 'Eastern birds', '90 birds. Also for 6 or 7 players.'], ['x5', 'Regional birds', '150 birds from six parts of the world.'], ['x6', 'Hummingbird Garden', '111 birds, hummingbirds and five tracks.']];   // the add-on boxes, in order of year
+// is this box on the table: of the running game, or of the choice before it (rules pages and the card list follow it)
+function boxOn(k) {
+  var run = !!G && $('#title').hidden && $('#setup').hidden, b = (run ? G.box : CFG.box) || {}, n = run ? G.pl.length : CFG.n;
+  return k === 'big' ? n > 5 : k === 'pair' ? !!b.pair && n === 2 : !!b[k];
+}
 function boxNames(b) { return BOXES.filter(function (x) { return b && b[x[0]]; }).map(function (x) { return x[1]; }); }
 var DEFBOX = { x1: 1, x2: 1, x3: 1, x5: 1, x6: 1 };   // every finished box starts on (owner, 23 Dec 2026); v: 2 = the player has seen that default
 var CFG = { v: 2, box: null, n: 2, kinds: ['human', 'ai', 'ai', 'ai', 'ai'], lvl: 'easy', side: 'green', first: 'random' };
@@ -27,6 +32,7 @@ function openStory() { if (window.GXC && window.CAMPAIGN) { $('#title').hidden =
 function showConfig() { 
   var el = $('#setup');
   function draw() {
+    try { localStorage.setItem('pp-cfg', JSON.stringify(CFG)); } catch (e) { }
     if (!CFG.box.x3) CFG.n = Math.min(CFG.n, 5);
     var on = boxNames(CFG.box), all = BOXES.every(function (x) { return CFG.box[x[0]]; });
     var h = '<h2>Play: the full game</h2><div class="cfg"><p class="xline"><b>' + (on.length ? 'With ' + on.length + (on.length > 1 ? ' extra boxes: ' : ' extra box: ') + esc(on.join(', ')) + '.' : 'The base box only.') + '</b>' + (CFG.n > 5 && CFG.box.x6 ? ' Six or seven play without the hummingbirds.' : '') + '</p><div class="seg"><button type="button" class="btn' + (on.length ? '' : ' on') + '" data-all="0">Base box only</button><button type="button" class="btn' + (all ? ' on' : '') + '" data-all="1">All extras</button></div><div class="lab">Players</div><div class="seg">' + [1, 2, 3, 4, 5].concat(CFG.box.x3 ? [6, 7] : []).map(function (n) { return '<button type="button" class="btn' + (CFG.n === n ? ' on' : '') + '" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>';
@@ -50,7 +56,7 @@ function showConfig() {
     $$('[data-first]', el).forEach(function (b) { b.onclick = function () { CFG.first = b.dataset.first; draw(); }; });
     $$('[data-box]', el).forEach(function (b) { b.onclick = function () { CFG.box[b.dataset.box] = CFG.box[b.dataset.box] ? 0 : 1; if (CFG.box.x2) CFG.box.mats = 0; var at = el.scrollTop; draw(); el.scrollTop = at; }; });
     $('[data-back]', el).onclick = function () { el.hidden = true; showTitle(); };
-    $('[data-go]', el).onclick = function () { try { localStorage.setItem('pp-cfg', JSON.stringify(CFG)); } catch (e) { } quickStart(); };
+    $('[data-go]', el).onclick = quickStart;
   }
   $('#title').hidden = true; el.hidden = false; draw();
 }
@@ -168,11 +174,13 @@ function bootDrawers() {
       about: { name: 'Perch & Plume', version: '1.0', text: 'Original birds and names. Food, egg and cube icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.' } });
   } catch (e) { }
   try {
-    var one = function (k) { var o = {}; o[k] = 1; return o; }, xs = function (w) { return BOXES.reduce(function (a, x) { return a.concat(PP.DATAX[x[0]][w]); }, []); };
-    GX.reference([
+    var one = function (k) { var o = {}; o[k] = 1; return o; }, xs = function (w) { return BOXES.reduce(function (a, x) { return a.concat(boxOn(x[0]) ? PP.DATAX[x[0]][w] : []); }, w === 'goals' && boxOn('pair') ? PP.DATAX.x3.pair.goals : []); };
+    var cards = function () { return [
       { id: 'birds', title: 'Birds', items: PP.DATA.birds.concat(xs('birds')).map(function (b) { var pw = PP.power(b.id); return { id: b.id, name: b.n, count: 1, text: pw.txt, tags: (b.box ? [boxNames(one(b.box))[0]] : []).concat(b.h.split('').map(function (x) { return HABN['FGW'.indexOf(x)]; }), [(b.nest === 'none' ? 'no' : b.nest === 'star' ? 'any' : b.nest) + ' nest', (pw.col || 'no') + ' power']), meta: b.p + ' points · eggs ' + b.e + ' · ' + (b.ws ? b.ws + ' cm' : 'cannot fly') }; }) },
       { id: 'bonus', title: 'Bonus cards', items: PP.DATA.bonus.concat(xs('bonus')).map(function (bc) { return { id: 'bonus-' + bc.id, name: bc.n, count: 1, text: bc.txt + '. ' + bonusTiers(bc) + '.', tags: ['bonus'] }; }) },
       { id: 'goals', title: 'Round goals', items: PP.DATA.goals.concat(xs('goals')).map(function (g) { return { id: 'goal-' + g.id, name: g.n, count: 1, text: 'Scored at the end of a round: most wins.', tags: ['goal'] }; }) }
-    ], { title: 'All cards', label: 'Cards', button: false, picture: function (it, big) { return PP.B[it.id] ? '<div style="position:relative;width:' + (big ? 200 : 52) + 'px;height:' + (big ? 200 : 52) + 'px;border-radius:8px;overflow:hidden" class="bc">' + artHTML('bird-' + it.id) + '</div>' : null; } });
+    ]; };
+    GX.beforeShow(function (id) { if (id === 'gx-refd') GX.refData(cards()); });
+    GX.reference(cards(), { title: 'All cards', label: 'Cards', button: false, picture: function (it, big) { return PP.B[it.id] ? '<div style="position:relative;width:' + (big ? 200 : 52) + 'px;height:' + (big ? 200 : 52) + 'px;border-radius:8px;overflow:hidden" class="bc">' + artHTML('bird-' + it.id) + '</div>' : null; } });
   } catch (e) { }
 }

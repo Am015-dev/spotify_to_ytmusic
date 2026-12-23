@@ -570,7 +570,7 @@
         ev.txt = low.map(function (i) { return nameOf(G, i); }).join(' and ') + (x[1] === 'card' ? ' draws 1' : ' takes 1 die'); break;
       case 'sift': G.work.unshift({ k: 'draw', seat: t.seat, n: +x[0] }); G.owe = (G.owe || 0) + 1; ev.txt = 'draws ' + x[0] + ', discards 1 later'; break;
       case 'roam': { var to = roamTo(G, t.seat, t.h, t.c); if (to.length) { ask('pwMove', { opts: to }); return; } ev.txt = 'stays'; break; }
-      case 'echo': { var cp = copyable(G, t.seat, t.h, t.c, pw); if (cp.length) { ask('pwCopy', { opts: cp }); return; } ev.txt = 'no power to copy'; break; }
+      case 'echo': { var cp = copyable(G, t.seat, t.h, t.c, pw, t.as); if (cp.length) { ask('pwCopy', { opts: cp }); return; } ev.txt = 'no power to copy'; break; }
     }
     if (PPX.AUT && PPX.AUT[pw.k]) autoGift(G, PPX.AUT[pw.k]);
     log(G, nameOf(G, t.seat) + ': ' + B[s.id].n + ' - ' + ev.txt + '.');
@@ -583,10 +583,10 @@
   }
   function seatsFrom(G, seat, all) { return G.pl.map(function (q, i) { return (seat + i) % G.pl.length; }).filter(function (i) { return all || !G.pl[i].auto; }); }   // in turn order; the solo rival has no birds, food or hand
   function fewestIn(G, h) { var s = seatsFrom(G, G.cur), lo = Math.min.apply(null, s.map(function (i) { return G.pl[i].board[h].length; })); return s.filter(function (i) { return G.pl[i].board[h].length === lo; }); }
-  function roamTo(G, seat, h, c) { var p = G.pl[seat]; if (c !== p.board[h].length - 1) return []; return [0, 1, 2].filter(function (n) { return n !== h && p.board[n].length < 5 && B[p.board[h][c].id].h.indexOf(HK[n]) >= 0; }); }
+  function roamTo(G, seat, h, c) { var p = G.pl[seat]; if (c !== p.board[h].length - 1) return []; return [0, 1, 2].filter(function (n) { return n !== h && p.board[n].length < 5; }); }
   // the brown powers a repeating bird may use: another bird of its own row (echo:hunt = hunting powers only). Repeating birds never repeat each other.
-  function copyable(G, seat, h, c, pw) {
-    return G.pl[seat].board[h].map(function (s, i) { return { c: i, id: s.id }; }).filter(function (o) { var w = power(o.id); return w.col === 'brown' && w.k !== 'echo' && o.c !== c && (pw.x[0] !== 'hunt' || w.k === 'hunt' || w.k === 'huntDie'); });
+  function copyable(G, seat, h, c, pw, as) {
+    return G.pl[seat].board[h].map(function (s, i) { return { c: i, id: s.id }; }).filter(function (o) { var w = power(o.id); return w.col === 'brown' && w.k !== 'echo' && o.c !== c && !(as && COPIES.test(w.k)) && (pw.x[0] !== 'hunt' || isHunter(B[o.id])); });
   }
   function white(G, t) {
     var p = G.pl[t.seat], s = cell(G, t.seat, t.h, t.c); if (!s) return;
@@ -722,7 +722,7 @@
       tuckMini: function () { tuckAt(G, t.seat, s, 1); }, tuckAtBird: function (id, bird) { var y = birds(p).filter(function (z) { return z.s.id === bird; })[0]; if (y) tuckAt(G, t.seat, y.s, 1); else G.disc.push(id); },
       rivalFoods: function () { var o = {}; G.pl.forEach(function (q, i) { if (i === t.seat) return; if (q.auto) G.feeder.forEach(function (d) { dieFoods(d).forEach(function (f) { o[f] = 1; }); }); else PURSE.forEach(function (f) { if (q.food[f] > 0) o[f] = 1; }); }); return Object.keys(o); },
       uncache: function (a) { var y = p.board[a.h][a.c], f = y.cf && Object.keys(y.cf).filter(function (k) { return y.cf[k] > 0; })[0]; y.cache--; if (f) { y.cf[f]--; if (y.lend && y.lend[f] > 0) y.lend[f]--; } }, swapTray: function (a, b) { var i = G.tray.indexOf(a); out(b); G.tray[i] = b; p.hand.push(a); },
-      goOn: function (h) { var old = t.h, me = p.board[t.h].splice(t.c, s.w || 1)[0]; delete me.w; p.board[h].push(me); G.work = G.work.filter(function (w) { return !(w.seat === t.seat && ((w.k === 'pw' && w.h === old) || (w.k === 'hum' && w.end))); }); for (var c = p.board[h].length - 2; c >= 0; c--) if (!p.board[h][c].fill && power(p.board[h][c].id).col === 'brown') sub.push({ k: 'pw', seat: t.seat, h: h, c: c }); if (G.hb) sub.push({ k: 'hum', seat: t.seat, h: h, mode: 'any', end: 1 }); fx(G, { k: 'moved', seat: t.seat, h: h, c: p.board[h].length - 1, id: s.id }); t.h = h; t.c = p.board[h].length - 1; },
+      goOn: function (h) { var old = t.h, me = p.board[t.h].splice(t.c, s.w || 1)[0]; delete me.w; if (p.spent[old]) { p.spent[old]--; p.spent[h]++; } p.board[h].push(me); G.work = G.work.filter(function (w) { return !(w.seat === t.seat && ((w.k === 'pw' && w.h === old) || (w.k === 'hum' && w.end))); }); for (var c = p.board[h].length - 2; c >= 0; c--) if (!p.board[h][c].fill && power(p.board[h][c].id).col === 'brown') sub.push({ k: 'pw', seat: t.seat, h: h, c: c }); if (G.hb) sub.push({ k: 'hum', seat: t.seat, h: h, mode: 'any', end: 1 }); fx(G, { k: 'moved', seat: t.seat, h: h, c: p.board[h].length - 1, id: s.id }); t.h = h; t.c = p.board[h].length - 1; },
       canCopy: canCopy, count2: function (i) { var q = G.pl[i]; return q.auto ? q.auto.marks : foodN(q); }, fullCols: function () { return Math.min(p.board[0].length, p.board[1].length, p.board[2].length); }, rnd: function () { return rnd(G); },
       flip: function (d) { var l = faces(G), i = l.indexOf(d); return l[(i + l.length / 2) % l.length]; }, isFlock: isFlock, isBonus: function (b) { return b.pw === 'wBonus' || !!(XK[b.pw] && XK[b.pw].bonus); },
       act: function () { var h = t.h; if (p.spent) { p.spent[3]--; p.spent[h]++; } G.got = {}; rowTasks(G, t.seat, h, rowYield(p, h, G)).forEach(function (w) { sub.push(w); }); queuePinks(G, t.seat, ['food', 'eggs', 'cards'][h]); },
@@ -732,7 +732,8 @@
       power: function (id) { return power(id); }, did: function (id) { G.did.push(id); }, use: function (h, c) { sub.push({ k: 'late', seat: t.seat, h: h, c: c }); } };
     return C;
   }
-  function canCopy(id) { var k = power(id); return k.col === 'brown' && ['echo', 'echoNear', 'copy', 'roam', 'roamOn', 'tuckCopy', 'moveOut', 'topCopy', 'trayCopy', 'tuckBrown'].indexOf(k.k) < 0; }
+  var COPIES = /^(echoNear|(tuck|top|tray)?[cC]opy|tuckBrown)$/;
+  function canCopy(id) { var k = power(id); return k.col === 'brown' && !COPIES.test(k.k); }
   function isFlock(b) { return ['tuckDraw', 'tuckEgg', 'tuckFood', 'payTuck', 'pTuck'].indexOf(b.pw) >= 0 || !!(XK[b.pw] && XK[b.pw].flock); }
   function isHunter(b) { return b.pw === 'hunt' || b.pw === 'huntDie' || !!b.hu || !!(XK[b.pw] && XK[b.pw].hunt); }
   function offerX(G, t, pw) {
