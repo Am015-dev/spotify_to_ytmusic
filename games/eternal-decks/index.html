@@ -406,7 +406,7 @@ button { font: inherit; }
 .slot.tgt.fill { background: #f2b90f; border: 3px solid #fff8e6; } .slot.tgt.fill .say { color: #2a1d12; }
 .slot.rs.tgt.dead { background: #f4c4b8; }
 .cue { z-index: 3; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 0 1px 0 3px; pointer-events: none; color: #4a3206; font: 700 calc(15px * var(--tz, 1))/1.04 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; letter-spacing: -.02em; background: #fff3cd; border-radius: 0 9px 9px 0; }
-.cue em { font-style: normal; } .cue u { text-decoration: none; white-space: nowrap; } .cue q { quotes: none; display: block; } .cue.two q { display: none; } .cue.one { padding: 0; letter-spacing: -.045em; } .cue.one em { display: none; } .port .slot .say { letter-spacing: -.04em; }
+.cue em { font-style: normal; } .cue u { text-decoration: none; white-space: nowrap; }  .cue.one { padding: 0; letter-spacing: -.045em; } .cue.one em { display: none; } .port .slot .say { letter-spacing: -.04em; }
 .cue.dead { color: #8a1f14; background: #fbe0d8; }
 .cue .dot { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; vertical-align: -3px; margin-left: 2px; } .cue .dot svg { width: 13px; height: 13px; fill: #fff; color: #fff; }
 .slot.held { align-items: start; padding-top: 4px; }
@@ -439,7 +439,6 @@ button { font: inherit; }
 .pile.mine.low { background: #b3261e; animation: low 1.4s ease-in-out 3; } .pile.mine.low .pn { color: #a3201a; }
 @keyframes low { 50% { box-shadow: 0 0 0 7px rgba(179,38,30,.35); } }
 @media (prefers-reduced-motion: reduce) { .pile.mine.low { animation: none; } }
-.seat.give .left { font-weight: 700; }   /* quiet: a touch opens its sheet; the button above the hand is the answer */
 .wcap { z-index: 1; text-align: center; color: #6b4a34; font: 700 calc(14.2px * var(--tz, 1))/16px 'Alegreya Sans', sans-serif; letter-spacing: -.03em; white-space: nowrap; pointer-events: none; background: #fdf8ea; border-radius: 4px; }
 .slot.wk { align-items: start; padding-top: 7px; } .slot.wk b { font-weight: 400; }
 
@@ -775,6 +774,23 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .port .seat .stone em { right: -8px; bottom: -9px; padding: 0 2px; }
 /* wide: the answer stands right beside the words, not at the far end of the line */
 .land .line.rest { justify-content: center; } .land .line.rest > span:first-child { flex: 0 1 auto; margin-right: 14px; }
+/* waking: each choice shows its picture and what its curse will stop */
+.nb .art, .nb .emb { width: 30px; height: 34px; object-fit: cover; object-position: 50% 45%; border-radius: 5px; flex: none; }
+.nb:has(.art), .nb:has(.emb) { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.nb i { font-style: normal; display: block; color: #a3201a; } .nb span { line-height: 1.05; text-align: left; white-space: nowrap; }
+.port .nb:has(i) { padding: 0 3px; letter-spacing: -.03em; font-size: calc(14.2px * var(--tz, 1)); }
+.land .nb i { display: inline; margin-left: 5px; } .land .nb .art, .land .nb .emb { width: 26px; height: 28px; }
+.eternal.sleep.tgt .curse { opacity: 1; filter: none; } .eternal.sleep.tgt .curse .no { filter: none; }
+.pile.mine .pn { font-size: 24px; } .pile.mine .pn small:first-child { line-height: 1; }
+.port .chain { font-size: calc(14.2px * var(--tz, 1)); letter-spacing: -.02em; } .port .chain span { padding: 0 6px; }
+.port #bd.fg:not(:has(.fend)) .line, #bd.fg.port:not(:has(.fend)) .line { padding-right: 2px; }
+.nb em { font-style: normal; } .land .nb em { display: none; } .land .line.nearby:has(.nb i) { gap: 4px; padding: 0 2px; }
+.cue.one u { white-space: normal; } .cue.one { line-height: 1; }
+.land .nb:has(i) { padding: 0 5px; }
+/* a picture that does not load is swapped for the drawn sign: the piece itself takes the tap, never the picture */
+:is(.eternal, .nb, .abe) :is(.art, .emb) { pointer-events: none; }
+/* phone: Undo stays in reach beside the button that gives a card */
+.fend { z-index: 5; }
 
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
@@ -3171,7 +3187,8 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
   function near() {
     if (!myTurn() || U.why || U.tip || U.rest || (U.G.asks && U.G.asks.length)) return [];
     var G = U.G, T = targets(), o = [], own = [], p = U.pend, sn = function (id) { return ED.ETERNALS[id].name; };
-    if (p && p.k === 'wake') return Object.keys(T.eternals).map(function (id) { return [sn(id), '.eternal.sleep.tgt[data-eid="' + id + '"]']; });
+    if (!U.sel.length && !p && U.clear.give != null && moves().some(function (m) { return m.t === 'give' && m.to === U.clear.give; })) return [['Give ' + NAMES[U.clear.give] + ' a card', 'gift']];
+    if (p && p.k === 'wake') return Object.keys(T.eternals).map(function (id) { var st = U.clear.stops(id); return [emblem(id) + '<span>' + sn(id) + (st ? '<i><em>then </em>' + st + '</i>' : '') + '</span>', '.eternal.sleep.tgt[data-eid="' + id + '"]']; });
     if (p && p.k === 'gemTo') { p.opts.forEach(function (m) { o.push(typeof m.to === 'string' ? ['My own ' + sn(ED.gemAt(G, m.to).id), '[data-own="' + m.to + '"]'] : [sn(G.woke[m.to].id), '[data-woke="' + m.to + '"]']); }); return o; }
     if (p && p.k === 'draw') return Object.keys(T.decks).map(function (s) { return [+s === U.me ? 'My deck' : NAMES[s], +s === U.me ? '[data-pile="' + s + '"]' : '[data-seat="' + s + '"]']; });
     if (p && p.k === 'coil') return [];
@@ -3189,6 +3206,11 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     var G = U.G, M = moves().filter(function (m) { return m.t === 'ab' && m.card === U.sel[0]; });
     var w = win('<h3>Take which card?</h3><p>Mazehorn takes its place and counts as a Prism.</p>' + [0, 1, 2].map(function (r) { var L = M.filter(function (m) { return m.row === r; }); return L.length ? '<p><b>' + ruleName(G.rows[r]) + '</b></p><div class="hrow asks">' + L.map(function (m) { return '<button class="askc" data-sw="' + M.indexOf(m) + '">' + cardHTML(G.rows[r].cards[m.idx].card, 0, 0, 48, 68, { cls: 'seen', nocap: 1 }).replace('data-cid', 'data-z') + '</button>'; }).join('') + '</div>' : ''; }).join(''), 'sheet');
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-sw]'); if (b) { closeWin(); act(M[+b.dataset.sw]); } });
+  }
+  function giftWin(to) {   // a teammate is short of cards: choose one of mine
+    var G = U.G, M = moves().filter(function (m) { return m.t === 'give' && m.to === to; });
+    var w = win('<h3>Give ' + NAMES[to] + ' which card?</h3><p>' + (G.favors ? 'It costs 1 of ' + G.favors + ' Favors and is your whole turn.' : 'It is your whole turn.') + '</p><div class="hrow asks">' + M.map(function (m, i) { return '<button class="askc" data-gc="' + i + '">' + cardHTML(hcard(m.card), 0, 0, 72, 104, { cls: 'seen' }).replace('data-cid', 'data-z') + '</button>'; }).join('') + '</div>', 'small');
+    w.addEventListener('click', function (e) { var b = e.target.closest('[data-gc]'); if (b) { closeWin(); act(M[+b.dataset.gc]); } });
   }
   function giveWin() {   // whom? with what they have left
     var G = U.G, c = hcard(U.sel[0]), M = moves().filter(function (m) { return m.t === 'give' && m.card === c.id; });
@@ -3253,7 +3275,7 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     if (shows('mates')) ord.forEach(function (s, i) {
       var S = G.seats[s], x = zs.x + (zs.col ? 0 : i * (mw + zs.gap)), y = zs.y + (zs.col ? i * (mh + zs.gap) : 0), P = L.port;
       var reveal = G.solo || (G.reveal >= 0 && G.turn - G.reveal <= 1), cw = P ? 22 : 54, ch = P ? 32 : 78, hy = P ? 3.5 : Math.max(66, mh / 2 - 30), span = P ? 20 : 54, wide = mw > 200, hx = !P ? 12 : wide ? 190 : Math.max(58, mw - 82), lf = U.clear.left(S);
-      h.push('<div class="seat' + (G.cur === s && !G.over && !U.cap ? ' active' : '') + (T.seats[s] ? ' give' : T.decks[s] ? ' tgt' : '') + '" style="' + pos(x, y, mw, mh) + ';--sc:' + COL[S.color] + '" data-seat="' + s + '"><span class="sname">' + NAMES[s] + '</span><span class="left' + (lf <= U.clear.LOW ? ' low' : '') + (wide ? ' w' : '') + '">' + (T.seats[s] ? (wide ? 'Give it: 1 Favor' : 'give it') : lf + (lf === 1 ? ' card' : ' cards') + (wide ? ' left' : '')) + '</span>');
+      h.push('<div class="seat' + (G.cur === s && !G.over && !U.cap ? ' active' : '') + (T.seats[s] ? ' give' : T.decks[s] ? ' tgt' : '') + '" style="' + pos(x, y, mw, mh) + ';--sc:' + COL[S.color] + '" data-seat="' + s + '"><span class="sname">' + NAMES[s] + '</span><span class="left' + (lf <= U.clear.LOW ? ' low' : '') + (wide ? ' w' : '') + '">' + lf + (lf === 1 ? ' card' : ' cards') + (wide ? ' left' : '') + '</span>');
       var hs = S.hand.length, st = hs > 1 ? Math.min(P ? 8 : 27, span / (hs - 1)) : 0;
       if (!P || wide || reveal) S.hand.forEach(function (c, q) { h.push(cardHTML(c, hx + q * (reveal && P ? Math.min(23, 46 / Math.max(1, hs - 1)) : st), hy, cw, ch, { back: !reveal, cls: 'mini' })); });
       if (!(reveal && P)) {
@@ -3278,7 +3300,7 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
       else h.push('<div class="slot wk" style="' + pos(x, wk.y, wk.sw, wk.sh) + '" data-what="wake"><b>' + (k + 1) + '</b></div>');
     }
     if (shows('wake') && !G.mode && ED.starSet(G).g13) [0, 1, 2].forEach(function (q) { if (G.woke.length > q * 3 + (q === 2 ? 0 : 1) || (q < 2 && G.stars[q ? 'g46' : 'g13'])) return;
-      var a = Math.max(q * 3, G.woke.length), x = wakeX(a); h.push('<span class="wcap" style="left:' + (x + 1) + 'px;top:' + (wk.y + wk.sh - 18) + 'px;width:' + (wakeX(q * 3 + 2) + wk.sw - x - 2) + 'px">' + (q < 2 ? 'Gem here' : 'wake all 9') + '</span>'); });
+      var a = Math.max(q * 3, G.woke.length), x = wakeX(a); h.push('<span class="wcap" style="left:' + (x + 1) + 'px;top:' + (wk.y + wk.sh - 18) + 'px;width:' + (wakeX(q * 3 + 2) + wk.sw - x - 2) + 'px">' + (q < 2 ? (a > q * 3 ? 'a Gem =' : 'one Gem here =') : a > 6 ? 'all 9 =' : 'all 9 awake =') + '</span>'); });
     if (shows('stars') && shows('wake')) ['g13', 'g46', 'e9'].forEach(function (id, q) {
       if (!ED.starSet(G)[id]) return;
       h.push('<div class="src" data-what="src" data-src="' + id + '" style="left:' + (wakeX(q * 3 + 2) + wk.sw + (L.port ? 1 : 6)) + 'px;top:' + (wk.y + wk.sh / 2 - (L.port ? 11 : 14)) + 'px">' + starIcon(G.stars[id]) + '</div>');
@@ -3352,7 +3374,7 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     h.push('<div class="line' + (U.why ? ' warn' : '') + (U.rest || U.ask || stageBtn() ? ' rest' : '') + (nb ? ' nearby' : '') + '" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '" role="status"><span>' + said + '</span>' + nb + (U.rest ? '<button class="go" data-go="1">Go on</button>' : stageBtn() ? '<button class="go" data-sb="1">' + stageBtn() + '</button>' : U.ask ? '<button class="go" data-ask="1">Yes</button><button class="go no" data-ask="0">No</button>' : '') + '</div>');
     // my seat: deck, stones, hand
     var mylf = U.clear.left(S0);
-    h.push('<div class="pile mine' + (mylf <= U.clear.LOW && !G.over ? ' low' : '') + (S0.deck.length ? '' : ' none') + (T.decks[U.me] ? ' tgt' : '') + '" style="' + pos(L.deck.x, L.deck.y, L.deck.w, L.deck.h) + ';--n:' + Math.min(6, S0.deck.length) + ';--sc:' + COL[S0.color] + '" data-pile="' + U.me + '"><span class="pn">' + mylf + '<small>' + (mylf === 1 ? 'card' : 'cards') + '<br>left</small></span></div>');
+    h.push('<div class="pile mine' + (mylf <= U.clear.LOW && !G.over ? ' low' : '') + (S0.deck.length ? '' : ' none') + (T.decks[U.me] ? ' tgt' : '') + '" style="' + pos(L.deck.x, L.deck.y, L.deck.w, L.deck.h) + ';--n:' + Math.min(6, S0.deck.length) + ';--sc:' + COL[S0.color] + '" data-pile="' + U.me + '"><span class="pn"><small>' + NAMES[U.me] + '</small>' + mylf + '<small>' + (mylf === 1 ? 'card' : 'cards') + '<br>left</small></span></div>');
     if (x5) h.push(x5.mine(G, L, pos));
     var mute = S0.gf && S0.gf.mute;
     if (shows('stones') && !mute && ED.canStone(G) && !G.solo && S0.discs.some(function (d) { return d == null; })) h.push('<span class="ptag on-felt quiet" style="left:' + (L.stones.x - 8) + 'px;top:' + (L.stones.y - 19) + 'px;width:' + (L.port ? 58 : 112) + 'px">My plan</span>');
@@ -3391,11 +3413,11 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
     if (curse) { var cw = U.clear.blocked(G, c); why = ED.ETERNALS[ED.gemAt(G, cw.w).id].name + ' stops ' + curseShort(ED.gemAt(G, cw.w).id).replace(/^no /, '').replace(' or ', ' and '); }
     return why + '. ' + (can.length ? 'Use ' + can.join(', ').replace(/, ([^,]*)$/, ' or $1') + '.' : 'Pick another card.');
   }
-  function prompt() { U.clear.picked = 0;
+  function prompt() { U.clear.picked = 0; U.clear.give = null;
     var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
-    if (U.pend) return { wake: 'Row full! Choose who wakes: 8 cards for you, one curse.', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem: its curse stops.', stone: 'Put your stone on a row', coil: 'Tap the second River card', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
+    if (U.pend) return { wake: L.port ? 'Row full! Choose who wakes: 8 new cards for you.' : 'Choose who wakes:', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem: its curse stops.', stone: 'Put your stone on a row', coil: 'Tap the second River card', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
     if (X() && !U.sel.length) { var xl = X().line(G); if (xl) return xl; }
-    if (U.sel.length > 1) { var rk = Object.keys(targets().recs)[0]; return rk ? 'These cards pay the “' + REC_LABEL[rk] + '” Gem. Tap it.' : 'Pick the next card for this Gem.'; }
+    if (U.sel.length > 1) { var rks = Object.keys(targets().recs), rk = rks[0]; return rks.length > 1 ? 'These cards pay one of these Gems. Choose it.' : rk ? 'These cards pay the “' + REC_LABEL[rk] + '” Gem. Tap it.' : 'Pick the next card for this Gem.'; }
     if (U.sel.length) { var nr = noRowLine(); if (nr) return nr; var c1 = hcard(U.sel[0]); return U.line && U.line() || (c1 && canFd(c1) ? (U.flip[c1.id] ? 'Play it as a Prism, or tap it to turn it up' : 'Play ' + cname(c1) + ', or tap it to lay it face down') : c1 && (c1.k === 'n' || c1.k === 'p') && U.clear.pick(G, c1, targets(), U.flip[c1.id])) || (c1 && (c1.k === 'ab' || c1.k === 'dk') ? abLine(c1) : 'Tap a glowing place'); }
     return U.line && U.line() || U.clear.line(G);
   }
@@ -3405,10 +3427,11 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
   function snap() { var o = {}; bd.querySelectorAll('[data-cid],[data-fly]').forEach(function (e) { o[key(e)] = { r: e.getBoundingClientRect(), e: e }; }); return o; }
   function fly(e, dx, dy, back) {
     U.flew = true;
-    var t = 'transform ' + (0.65 / U.speed) + 's cubic-bezier(.3,.7,.2,1)', to = 'translate(' + dx + 'px,' + dy + 'px)', z = e.style.zIndex; e.style.zIndex = 20;
+    var t = 'transform ' + (0.65 / U.speed) + 's cubic-bezier(.3,.7,.2,1)', to = 'translate(' + dx + 'px,' + dy + 'px)', z = e.style.zIndex, pe = e.style.pointerEvents; e.style.zIndex = 20; if (!e.dataset.hand) e.style.pointerEvents = 'none';   // a card in flight never catches a tap meant for what lies under it
+   
     e.style.transition = 'none'; e.style.transform = back ? '' : to;
     requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.transition = t; e.style.transform = back ? to : ''; }); });
-    setTimeout(function () { if (back) e.remove(); else { e.style.zIndex = z; e.style.transition = ''; } }, 700 / U.speed);
+    setTimeout(function () { if (back) e.remove(); else { e.style.zIndex = z; e.style.pointerEvents = pe; e.style.transition = ''; } }, 700 / U.speed);
   }
   function flip(before) {
     var from = U.from; U.from = null; if (!U.anim || calm.matches) return; var now = {};
@@ -3539,7 +3562,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     }
   }
   function abLine(c) {   // a power card is picked: what it does and where; or why not now
-    var w = whyAb(c), p = c.of && ED.ETERNALS[c.of] && c.ab !== 'heart' && c.ab !== 'maze' ? c.ab === 'crown' && !U.G.stage ? 'Three crowns win a Star' : ED.ETERNALS[c.of].pow : ''; return /^Tap/.test(w.txt) && p ? p + '. ' + w.txt.replace('the Used pile', 'Used') + '.' : w.txt;
+    var w = whyAb(c), p = c.of && ED.ETERNALS[c.of] && c.ab !== 'heart' && c.ab !== 'maze' ? c.ab === 'crown' && !U.G.stage ? 'Three crowns win a Star' : ED.ETERNALS[c.of].pow : ''; return /^Tap/.test(w.txt) && p ? p + '. ' + w.txt.replace('the Used pile', 'Used') + '.' : /^Tap/.test(w.txt) ? w.txt : w.txt + '. Use the River or another card.';
   }
   var REC_NEED = { any2: 'two cards', any3: 'three cards', col3: 'three of one colour', dif3: 'three different colours', n19: 'a 1 or a 9', pair: 'two of the same number', trip: 'three of the same number', r159: 'a 1, a 5 and a 9' };
   function whyAb(c) {
@@ -3555,8 +3578,9 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     var t = e.target.closest('[data-hand],[data-row],[data-river],[data-coil],[data-seat],[data-rec],[data-use],[data-crown],[data-fc],[data-eid],[data-plaque],[data-stone],[data-what],[data-pile],[data-go],[data-own],[data-sx],[data-sb],.line,#b-menu,#b-rules,#b-bulb');
     if (t) t = t.closest('[data-seat]') || t;   // a teammate's mat is one thing, wherever it is tapped
     var ak = e.target.closest('[data-ask]'); if (ak) { U.ask = false; U.auto = ak.dataset.ask === '1'; lsSet('ed2-auto', ak.dataset.ask); return render(); }
-    var nbt = e.target.closest('[data-near]'); if (nbt) { U.pressed = false; if (nbt.dataset.near === 'give') return giveWin(); if (nbt.dataset.near === 'swap') return swapWin(); var spot = bd.querySelector(nbt.dataset.near); return spot && onTap({ target: spot }); }
+    var nbt = e.target.closest('[data-near]'); if (nbt) { U.pressed = false; if (nbt.dataset.near === 'give') return giveWin(); if (nbt.dataset.near === 'gift') return giftWin(U.clear.give); if (nbt.dataset.near === 'swap') return swapWin(); var spot = bd.querySelector(nbt.dataset.near); return spot && onTap({ target: spot }); }
     if (U.pressed) { U.pressed = false; return; }   // that was a long press: its sheet is open
+    var sr0 = e.target.closest('.star'); if (sr0 && !sr0.closest('.tgt') && !U.pend && shows('stars') && !U.G.mode) { var so = sr0.closest('[data-src]'); if (!(X() && U.G.stage && sr0.closest('[data-sx]'))) return U.sheet.stars(so ? so.dataset.src : sr0.closest('[data-rec]') ? 'r159' : sr0.closest('[data-plaque]') ? (U.G.stage === 'F' ? 'egg' : 'lap4') : null); }   // any star tells all the ways, done and open
     if (t && t.dataset.sb) return X() && X().press();
     if (t && t.classList.contains('line')) t = null;
     if (!t && U.busy) { if (U.skip) U.skip(); return; }
@@ -3623,7 +3647,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       U.pend = { k: 'coil', opts: cm, one: d.cid, card: c0.id }; U.sel = []; sfx('tick'); return render();
     }
     if ((d.river || d.coil) && sel.length === 1) { var rm = pick(function (m) { return m.t === 'river'; })[0]; if (rm) return act(rm, sr); }
-    if (d.seat != null && sel.length === 1) { var gv = pick(function (m) { return m.t === 'give' && m.to === +d.seat; })[0]; if (gv) return U.info(t, { label: 'Give ' + cname(c0) + ((G.seats[U.me].gf || {}).give || G.favors === 0 ? '' : ' (1 Favor)'), go: function () { act(gv, sr); } }); }
+    if (d.seat != null && sel.length === 1) { var gv = pick(function (m) { return m.t === 'give' && m.to === +d.seat; })[0]; if (gv) return U.info(t, { label: 'Give ' + NAMES[+d.seat] + ' ' + cname(c0) + (G.favors ? ' (costs 1 Favor)' : ''), go: function () { act(gv, sr); } }); }
     if (d.use && sel.length === 1) { var pu = pick(function (m) { return m.off; })[0]; if (pu) return act(pu, sr); }
     if (d.use && sel.length === 1 && c0.ab === 'dust') { var dr = pick(function (m) { return m.t === 'ab'; }); if (dr.length) { U.pend = { k: 'draw', opts: dr, got: [], src: sr, card: c0.id }; U.sel = []; sfx('tick'); return render(); } }
     if (d.use && sel.length === 1) { var um = pick(function (m) { return m.t === 'ab'; })[0]; if (um && (['lantern', 'bones', 'mirror', 'heart'].indexOf(c0.ab) >= 0 || c0.dk === 'shuffle' || (c0.ab === 'crown' && G.stage))) return act(um, sr); }
@@ -3824,7 +3848,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
       var g = G(), w = -1, r = -1, now; g.woke.forEach(function (x, i) { if (x.id === id) w = i; }); g.rows.forEach(function (row, i) { if (row.et.indexOf(id) >= 0) r = i; });
       if (E[id].help || E[id].once || /^c\d/.test(id)) return later(id, w, r, a);
       var bl = blocked(id), hit = bl.length ? pl(bl.length, 'card') + ' in your hand (' + list(bl) + ')' : 'none of your cards';
-      if (a && w < 0) now = 'wake it and these 8 cards go under your deck. From then on its curse blocks ' + hit + '.';
+      if (a && w < 0) now = 'wake it and get these 8 cards. From then on its curse blocks ' + hit + '.';
       else if (a) now = 'the Gem stops this curse, which blocks ' + hit + '.' + (starFor(w) && !g.stars[starFor(w)] ? ' It also wins a Star.' : '');
       else if (w < 0) { var n = r >= 0 ? ED.openSpaces(g.rows[r]) : 0; now = (n ? 'asleep. ' + pl(n, 'more card') + (n === 1 ? ' fills' : ' fill') + ' its row. ' : 'the row is full. ') + 'Who fills it wakes one Sleeper and gets its 8 cards. Its curse would block ' + hit + '.'; }
       else if (g.woke[w].gem) now = 'awake, and a Gem stopped its curse. Nothing is blocked.';
@@ -3854,16 +3878,16 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     favor: function () { var g = G(); return sheet({ pic: '<div class="fpic">' + H.svg('<path d="M10 17S2 12 2 7a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/>') + '</div>', name: 'Favor', rows: [['', 'One Favor lets you give one card from your hand to a teammate. That is your whole turn.'], ['Why:', 'a teammate with no card on their turn loses the game for all.']], now: g.favors + ' of 3 left. ' + (g.favors ? 'Pick a card, then tap a teammate.' : 'Rattlebones or a finished middle row brings them back.') }); },
     crown: function () { var g = G(); return sheet({ name: 'Crown stand', rows: [['', 'The power cards of the top row’s Sleepers are crowns. Three crowns here win a Star.']], html: g.crown.length ? cards(g.crown) : '', now: g.crown.length + ' of 3' + (g.seats[U.me].hand.some(function (c) { return c.ab === 'crown'; }) ? '. You hold a crown: pick it and tap here.' : '.') }); },
     stars: function (one) {
-      var g = G(), g13 = g.woke.slice(0, 3), g46 = g.woke.slice(3, 6), say = { g13: g13.length ? 'Sleepers 1 to 3: ' + g13.map(function (w) { return E[w.id].name; }).join(', ') : 'nobody is awake yet', g46: g.woke.length > 3 ? g46.map(function (w) { return E[w.id].name; }).join(', ') : g.woke.length + ' awake, needs a 4th', e9: g.woke.length + ' of 9 awake', r159: g.used.r159 ? 'made' : 'not made yet', lap4: 'lap ' + Math.min(4, g.rows[2].lap + 1) + ' of 4', crown3: g.crown.length + ' of 3 crowns', rstar: 'not made yet', egg: 'lap ' + Math.min(4, g.rows[2].lap + 1) + ' of 4' };
+      var g = G(), g13 = g.woke.slice(0, 3), g46 = g.woke.slice(3, 6), say = { g13: g13.length ? 'Sleepers 1 to 3: ' + g13.map(function (w) { return E[w.id].name; }).join(', ') : 'nobody is awake yet', g46: g.woke.length > 3 ? g46.map(function (w) { return E[w.id].name; }).join(', ') : g.woke.length + ' awake, needs a 4th', e9: g.woke.length + ' of 9 awake', r159: g.used.r159 ? 'made' : 'not made yet', lap4: 'filled ' + g.rows[2].lap + ' of 4 times', crown3: g.crown.length + ' of 3 crowns', rstar: 'not made yet', egg: 'filled ' + g.rows[2].lap + ' of 4 times' };
       var how = { g13: 'A Gem on the 1st, 2nd or 3rd Sleeper awake', g46: 'A Gem on the 4th, 5th or 6th Sleeper awake', e9: 'All nine Sleepers awake', r159: 'The Gem made of a 1, a 5 and a 9', lap4: 'The bottom row filled a 4th time', crown3: 'Three crowns on the Crown stand', rstar: 'Two green 3 and three 8 in the River', egg: 'The bottom row filled a 4th time: the Egg opens' };
-      return sheet({ name: 'Stars: ' + ED.nStars(g) + (g.stage ? '' : ' of 4'), rows: [['', g.stage === 'F' ? 'Four of these bring a Key. Each brings a Doorkeeper card.' : g.stage === 'E' ? 'Star 1: stones. Star 2: all tasks open. Later ones: all hands shown.' : g.stage ? 'Here a Star does not win. Each one brings a card for your hand.' : g.plus ? 'At Dusk all four are needed.' : 'Win any 4 of these 6 together, before anyone is stuck without a move.']], html: '<ul class="slist">' + Object.keys(how).filter(function (k) { return ED.starSet(g)[k]; }).map(function (k) { return '<li class="' + (g.stars[k] ? 'lit' : '') + (k === one ? ' one' : '') + '">' + H.starIcon(g.stars[k]) + '<span><b>' + how[k] + '</b><br>' + (g.stars[k] ? 'Won.' : say[k].charAt(0).toUpperCase() + say[k].slice(1) + '.') + '</span></li>'; }).join('') + '</ul>' });
+      return sheet({ name: 'Stars: ' + ED.nStars(g) + (g.stage ? '' : ' of 4'), rows: [['', g.stage === 'F' ? 'Four of these bring a Key. Each brings a Doorkeeper card.' : g.stage === 'E' ? 'Star 1: stones. Star 2: all tasks open. Later ones: all hands shown.' : g.stage ? 'Here a Star does not win. Each one brings a card for your hand.' : g.plus ? 'At Dusk all four are needed.' : 'Win any 4 of these 6 together, before anyone has no card on their turn.']], html: '<ul class="slist">' + Object.keys(how).filter(function (k) { return ED.starSet(g)[k]; }).map(function (k) { return '<li class="' + (g.stars[k] ? 'lit' : '') + (k === one ? ' one' : '') + '">' + H.starIcon(g.stars[k]) + '<span><b>' + how[k] + '</b><br>' + (g.stars[k] ? 'Done.' : 'Open: ' + say[k] + '.') + '</span></li>'; }).join('') + '</ul>' });
     },
     mate: function (s, a) {
       var g = G(), M = g.seats[s], open = g.solo || g.reveal >= 0 && g.turn - g.reveal <= 1, out = M.discs.filter(function (x) { return x != null; }), left = M.hand.length + M.deck.length;
-      return sheet({ name: H.NAMES[s], html: '<p>' + (open ? g.solo ? 'All hands are open:' : 'All hands are shown now:' : 'The hand is hidden. Nobody may say their cards.') + '</p>' + cards(M.hand, !open), rows: [['Signal stone:', out.length ? H.NAMES[s] + ' wants to play on ' + out.map(function (x) { return x === 3 ? 'the River' : 'the ' + H.ruleName(g.rows[x]); }).join(' and ') + ' next.' : 'not on the table: no plan shown.']],
-        now: pl(left, 'card') + ' left in all (' + M.deck.length + ' in the deck). ' + (left <= 3 ? 'That is little: wake a Sleeper with them or give a card.' : 'With none on their turn we lose.') + (a ? ' Giving a card is your whole turn.' : g.favors ? '' : ' No Favor left, so you cannot give a card.') }, a);
+      return sheet({ name: H.NAMES[s], html: '<p>' + (open ? g.solo ? 'All hands are open:' : 'All hands are shown now:' : 'The hand is hidden. Nobody may say their cards.') + '</p>' + cards(M.hand, !open), rows: [['No card on ' + H.NAMES[s] + '’s turn:', g.np > 2 ? 'we all lose.' : 'we both lose.'], ['Signal stone:', out.length ? H.NAMES[s] + ' wants to play on ' + out.map(function (x) { return x === 3 ? 'the River' : 'the ' + H.ruleName(g.rows[x]); }).join(' and ') + ' next.' : 'not on the table: no plan shown.']],
+        now: pl(left, 'card') + ' left in all (' + M.deck.length + ' in the deck). ' + (left <= 3 ? 'That is little: wake a Sleeper with them or give a card.' : '') + (a ? ' Giving a card is your whole turn' + (g.favors ? ' and costs 1 of ' + g.favors + ' Favors.' : '.') : g.favors ? '' : ' No Favor left, so you cannot give a card.') }, a);
     },
-    deck: function () { var M = G().seats[U.me]; return sheet({ name: 'Your deck', rows: [['', 'After your turn you draw back to 3 cards. Waking a Sleeper puts its 8 cards under this deck.']], now: M.deck.length + ' cards in the deck, ' + M.hand.length + ' in your hand. With no card on your turn we lose.' }); },
+    deck: function () { var M = G().seats[U.me]; return sheet({ name: 'Your cards', rows: [['No card on your turn:', G().np > 2 ? 'we all lose.' : 'we both lose.'], ['', 'After your turn you draw back to 3 cards. Waking a Sleeper puts its 8 cards under this deck.']], now: M.deck.length + ' cards in the deck, ' + M.hand.length + ' in your hand.' }); },
     line: function () { var g = G(); return sheet({ name: 'Waking line', rows: [['', 'Sleepers come here in the order they wake. Until a Gem covers it, each one’s curse blocks cards from the rows.']], now: g.woke.length + ' of 9 awake, ' + ED.gemTargets(g).length + ' with an open curse.' }); },
     card: function (c, by) {
       var t = c.k === 'n' ? (c.c.length > 1 ? 'Two colours: tap it again in your hand to turn it. The colour that touches the neighbour counts.' : 'A number card. On a row its neighbours need another colour and another number.') : c.k === 'p' ? 'Fits on any row. In a Gem it is any number and colour.' : c.k === 'camp' ? 'It frees this row: any order until it is cleared. It counts as a Prism.' : c.k === 's' ? 'A skull. It goes on a row, never beside its own colour. Then a number of its colour, or a Prism, may cover it.' : c.k === 'w' ? 'Lay it on a coloured skull. Then a number of any colour may cover it.' : c.k === 'dk' ? { trip: 'Makes the Triple Gem for a Sleeper of your choice.', shuffle: 'All hands are mixed and dealt again.' }[c.dk] : c.ab === 'crown' && G().stage ? 'A crown. Tap Used: it gives the Star Bonus of this chapter.' : POWER[c.ab] + ' Or drop it in the River without its power.';
@@ -3924,8 +3948,9 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     var N = C.after(G, card, r, flip), nx = '<em>next: </em>'; if (!N) return null; if (!N.nums.length) return { dead: 1, html: '<span>' + nx + dead(G, N) + '</span>' };
     var no = COLS.filter(function (c) { return N.cols.indexOf(c) < 0; }), few = N.cols.length < 3, col = few ? 'only ' + dots(N.cols) : no.length ? dots(no) : '';
     var need = N.rule === 'up' || N.rule === 'down' ? N.open - N.nums.length : 0, but = N.nums.length === 9 ? '' : numbers(N.nums, N.rule === 'free'), any = /^any/.test(but);   // need: each number once at most, so the other spaces take Prisms
+    if (need > 0) return { dead: 1, html: '<span>blocks the row without ' + pl(need, 'Prism') + '</span>' };   // one thing: the consequence
     var t = !but ? (!col ? 'any card' : few ? col : 'any but ' + col) : but + (!col ? '' : few ? ', ' + col : any ? ' or ' + col : ', <u>not ' + col + '</u>');
-    return { html: '<span>' + nx + t + '</span>' + (need > 0 ? '<span><q>too few numbers: </q>' + pl(need, 'Prism') + ' to fill it</span>' : '') };
+    return { html: '<span>' + nx + t + '</span>'  };
   };
   C.sign = function (G, r) {   // printed small in the next free space, whether a card is picked or not
     var row = G.rows[r], N = row.cards.length && ED.openSkull(row) < 0 ? C.next(G, r) : null; if (!N) return null;   // an open skull is covered first
@@ -3960,42 +3985,43 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     return U.sel.length && C.picked ? C.picked : say(G)[0];
   };
   C.chain = function (G, st) {
-    var prac = G.mode === 'practice', star = !!ED.starSet(G).g13, at = C.step(G), P = ['Fill a row', 'Sleeper wakes: +8 cards'].concat(prac ? [] : ['Gem on it', star ? H.starIcon(1, 'mini') + 'Star' : 'curse stops']);
+    var prac = G.mode === 'practice', at = C.step(G), T = ED.gemTargets(G), star = !!ED.starSet(G).g13 && !(at === 3 && T.length && !T.some(function (i) { return wins(G, i); })), s13 = !G.stars.g13, s46 = !G.stars.g46, P = ['Fill a row', 'Sleeper wakes: 8 cards'].concat(prac ? [] : [!star ? 'Gem on it' : s13 ? 'Gem on 1 to 3' : s46 ? 'Gem on 4 to 6' : 'all 9 awake', star ? H.starIcon(1, 'mini') + 'Star' : 'curse stops']);   // the numbers are those printed on the waking line
     return '<div class="chain" style="' + st + '" data-what="stars">' + P.map(function (t, i) { return (i ? H.svg('<path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3"/>', 0, 'arr') : '') + '<span' + (at === i + 1 ? ' class="on"' : '') + '>' + t + '</span>'; }).join('') + '</div>';
   };
+
+  C.stops = function (id) { var cu = E[id].curse; return cu.n ? 'no ' + cu.n.join(', ') : cu.prism ? 'no Prism' : cu.c ? 'no ' + cu.c[0] : ''; };   // the curse in two words
 
   // ------------------------------------------------------------ the one line, at most 12 words: the next useful thing for this position
   function near(G) { return G.rows.filter(function (r) { return !r.closed && r.et.length && ED.wouldFill(r); })[0]; }
   function mineFills(G) {   // a row that one of my cards can fill and that wakes a Sleeper
     return G.rows.filter(function (row, r) { return !row.closed && row.et.length && ED.wouldFill(row) && G.seats[U.me].hand.some(function (c) { return ED.fieldOk(G, c, r, false) || ED.fieldOk(G, c, r, true); }); })[0];
   }
-  function closest(G) { return G.rows.filter(function (r) { return !r.closed && r.et.length && r.cards.length && ED.openSpaces(r) > 0 && C.next(G, G.rows.indexOf(r)).nums.length; }).sort(function (a, b) { return ED.openSpaces(a) - ED.openSpaces(b); })[0]; }
-  C.line = function (G) { return say(G)[1]; };
+  C.line = function (G) { var a = say(G); C.give = a[2] == null ? null : a[2]; return a[1]; };   // give: the teammate the button beside the line is for
   function say(G) {   // [step of the chain, the words]
-    var S = G.seats[U.me], n = left(S), nr = near(G), my = mineFills(G), cl = closest(G), T = ED.gemTargets(G), best = T.filter(function (i) { return wins(G, i); })[0], t = best != null ? best : T[0], te = t != null ? E[ED.gemAt(G, t).id] : null, nm = te ? te.name : '', of = nm + (/s$/.test(nm) ? '’' : '’s'), cu = te && (te.curse.n || te.curse.c || te.curse.prism);   // some later Sleepers have no curse to stop
+    var S = G.seats[U.me], n = left(S), my = mineFills(G), we = G.np > 2 ? 'we all lose' : 'we both lose', T = ED.gemTargets(G), best = T.filter(function (i) { return wins(G, i); })[0], t = best != null ? best : T[0], te = t != null ? E[ED.gemAt(G, t).id] : null, nm = te ? te.name : '', cu = te && (te.curse.n || te.curse.c || te.curse.prism);   // some later Sleepers have no curse to stop
     var few = G.seats.map(function (x, s) { return s; }).filter(function (s) { return s !== U.me && left(G.seats[s]) <= 2; })[0], star = !G.stage && !G.plus && !G.mode;
     if (G.river.length >= 4 && !G.bonus.length) return [1, 'Stay out of the River: no Prism left, its 5th card loses.'];
-    if (n <= C.LOW) return [1, 'Only ' + pl(n, 'card') + ' left! ' + (my ? 'Yours can fill the ' + H.ruleName(my) + ': 8 more.' : 'Fill a row to get 8 more.')];
-    if (few != null && !left(G.seats[few]) && G.favors) return [1, H.NAMES[few] + ' has no card: without a gift we lose. Give: 1 Favor.'];
-    if (few != null) return [1, H.NAMES[few] + ' has ' + (left(G.seats[few]) ? 'only ' + pl(left(G.seats[few]), 'card') : 'no card') + ' left. ' + (G.favors ? 'You can give one: 1 Favor.' : 'No Favor to give one.')];
-    if (Object.keys(C.pay(G)).length) return [3, !cu ? 'You can pay a Gem for ' + nm + (best != null ? ': it wins a Star.' : '.') : best != null ? 'You can pay a Gem: ' + of + ' curse stops, plus a Star.' : 'You can pay a Gem: it stops ' + of + ' curse.'];
-    if (my) return [1, 'Tap a card. Yours can fill the ' + H.ruleName(my) + ': 8 new cards.'];
+    if (n <= C.LOW) return [1, 'You have only ' + pl(n, 'card') + '. ' + (my ? 'You can fill a row now.' : 'Fill rows: at 0 ' + we + '.')];
+    if (few != null) {   // the answer is a button beside this line (ui.js near)
+      var can = H.moves().some(function (m) { return m.t === 'give' && m.to === few; });
+      return [0, H.NAMES[few] + (left(G.seats[few]) ? ' has only ' + pl(left(G.seats[few]), 'card') + ' left. ' : ' has no card left. ') + (!can ? 'No Favor is left to give.' : left(G.seats[few]) ? 'You can give one.' : 'Give one, or ' + we + '.'), can ? few : null];
+    }
+    if (Object.keys(C.pay(G)).length) return [3, !cu ? 'You can pay a Gem' + (best != null ? ' (wins a Star)' : '') + ', or play a card.' : best != null ? 'You can pay a Gem (wins a Star), or play a card.' : 'You can pay a Gem (stops ' + nm + '), or play a card.'];
+    if (my) return [1, 'Tap a card. One of yours fills a row: 8 new cards.'];
     if (star && ED.nStars(G) === 3) return [4, 'One more Star wins! Tap the Stars to see what is open.'];
-    if (nr) return [1, 'Tap a card. None of yours fills the ' + H.ruleName(nr) + ' yet.'];
     if (star && best != null) return [3, 'Tap a card. Later a Gem on ' + nm + ' wins a Star.'];
     if (G.stage === 'E' && S.tasks.length) { var tk = S.tasks.filter(function (x) { return x.t !== 'start'; })[0] || S.tasks[0]; if (!G.plus) return [1, 'Tap a card. Your task: ' + U.stage.taskText(tk).replace(/^./, function (x) { return x.toLowerCase(); })]; }
     if (G.stage) return [1, { B: 'Tap a card. The top row holds the Keys.', C: 'Tap a card. Copy one of the two colour shapes on the rows.', D: 'Tap a card. Numbers on skulls hurt the Doorkeeper.', E: 'Tap a card. Work on your tasks.', F: 'Tap a card. Each Key needs another way.' }[G.stage]];
     if (star && G.stars.g13 && G.woke.length === 3) return [1, 'Tap a card. Next Star: a Gem on the 4th Sleeper.'];
-    if (cl) return [1, 'Tap a card. The ' + H.ruleName(cl) + ' needs ' + ED.openSpaces(cl) + ' more to wake one.'];
     return [1, 'Tap a card. A full row wakes a Sleeper: 8 new cards.'];
   }
   C.pick = function (G, c, T, flip) {   // one card is picked and a row takes it
     var rs = Object.keys(T.rows).map(Number), full = rs.filter(function (r) { return ED.wouldFill(G.rows[r]); })[0], two = c.k === 'n' && c.c.length > 1;
     C.picked = 1; if (full != null) return G.rows[full].et.length ? 'Place it. The last space wakes a Sleeper: 8 new cards.' : 'This fills the ' + H.ruleName(G.rows[full]) + ' for the last time.';
-    var rec = Object.keys(T.recs)[0]; if (rec) { C.picked = 3; return 'It can also pay the “' + H.REC_LABEL[rec] + '” Gem.'; }
+    if (c.k === 'p' && rs.length) return 'Place it. A Prism fits on any row, after any card.';
+    var rec = Object.keys(T.recs)[0]; if (rec) { C.picked = 3; return 'Place it, or pay the “' + H.REC_LABEL[rec] + '” Gem with it.'; }
     if (two) return 'Tap it again to turn it: only the touching colour counts.';
-    rs.sort(function (a, b) { return ED.openSpaces(G.rows[a]) - ED.openSpaces(G.rows[b]); }); if (!rs.length) return null;
-    var k = ED.openSpaces(G.rows[rs[0]]) - 1; return 'Place it. Then the ' + H.ruleName(G.rows[rs[0]]) + ' needs ' + k + ' more.';
+    return rs.length ? 'Place it: each space says what can follow there.' : null;   // never one row by name: that would be advice
   };
   C.did = function (G, r) {   // after a card landed on row r of G: what that changed
     var row = G.rows[r], N = C.next(G, r), nm = 'the ' + H.ruleName(row); if (!N) return nm + ' is full.';
@@ -4425,21 +4451,21 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     if (F.card) return ' ';
     if (F.quiet) return '';
     var G = U.G, sel = U.sel.length, S = G.seats[0], w = G.woke, n = F.stage, near = G.rows.filter(function (r) { return !r.closed && r.et.length && ED.openSpaces(r) === 1; })[0];
-    var mate = U.clear.left(G.seats[1]); if (!sel && !F.aim() && (mate < 2 || U.clear.left(S) <= 3 || G.river.length === 4 && !G.bonus.length)) return '';   // danger comes before every lesson: clear.js says it
+    var mate = U.clear.left(G.seats[1]); if (!sel && !F.aim() && (mate <= 2 || U.clear.left(S) <= 3 || G.river.length === 4 && !G.bonus.length)) return '';   // danger comes before every lesson: clear.js says it
     if (!sel && S.hand.some(function (c) { return c.k === 'ab'; })) { var ab = once('ab', 'A power card! Pick it: the place to use it glows.'); if (ab) return ab; }
     // each rule once, when it first matters; else what holds in every game (clear.js)
-    if (n === 1) return sel ? Object.keys(U.targets().rows).some(function (r) { return ED.wouldFill(G.rows[r]); }) ? '' : once('tags', 'Each place shows what can follow your card there.') || '' : F.aim() ? 'Together, win 4 Stars before anyone runs out of cards. Tap a card.' : near ? '' : once('side', 'Side by side: never the same colour or the same number.') || '';
+    if (n === 1) return sel ? Object.keys(U.targets().rows).some(function (r) { return ED.wouldFill(G.rows[r]); }) ? '' : once('tags', 'Each place shows what can follow your card there.') || '' : F.aim() ? 'Together, win 4 Stars before anyone runs out of cards. Tap a card.' : once('lose', 'No card on your turn: we both lose. Full rows bring 8.') || once('side', 'Side by side: never the same colour or the same number.') || '';
     if (n === 2) return sel ? '' : (w.length && !w[w.length - 1].gem && once('curse', name(w[w.length - 1]) + ' is awake: ' + curse(w[w.length - 1]) + ' on any row.')) || once('rows', 'Up row: each card higher. Down row: each lower.') || '';
     if (n === 3) {
       if (sel) { var ms = H.moves().filter(function (m) { return m.t === 'gem' && U.sel.every(function (id) { return m.cards.indexOf(id) >= 0; }); }); return sel === 1 && ms.length && !ms.some(function (m) { return m.cards.length === 1; }) ? once('two', 'Pick another card for a Gem, or place this one.') || '' : ''; }
       if (F.gemAt != null) return G.river.length >= 3 ? 'The River’s 5th card brings you a Prism. It fits anywhere.' : 'Gem cards lie in the River now. Any card can go there.';
       if (G.river.length >= 3 && ED.gemTargets(G).length) { var rv = once('rv', 'River: the 5th card brings a Prism. No Prism left, we lose.'); if (rv) return rv; }
-      return Object.keys(U.clear.pay(G)).length && once('gem', 'A blue frame: you can pay this Gem. Pick its cards.') || once('river', 'A stuck card can go in the River.') || '';
+      return Object.keys(U.clear.pay(G)).length && once('gem', 'Pick cards for a blue frame, or play one on a row.') || once('river', 'A stuck card can go in the River.') || '';
     }
     if (sel) return '';
     var M = G.seats[1], few = M && M.hand.length + M.deck.length <= 3;
-    if (few && G.favors && S.hand.length + S.deck.length > 5) return once('give', 'Wren has few cards. Pick one of yours, then tap Wren.') || '';
-    if (!/to wake one|full row wakes/.test(U.clear.line(G))) return '';   // something more pressing than a tip
+    if (few && G.favors && S.hand.length + S.deck.length > 5) return '';
+    if (!/full row wakes/.test(U.clear.line(G))) return '';   // something more pressing than a tip
     return once('talk', 'Nobody may say their cards. The stone shows Wren’s plan.') || once('stone', 'Put your own stone on a row to show your plan.') || once('ways', 'Tap the Stars to see all six ways to win one.') || '';
   }
 
@@ -5608,7 +5634,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -5686,7 +5712,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -5759,7 +5785,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -5818,9 +5844,9 @@ window.CAMPAIGN = {
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -5838,7 +5864,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -5915,7 +5941,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -5988,7 +6014,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -6028,7 +6054,8 @@ window.CAMPAIGN = {
      "gentle": true
     },
     "hard": {
-     "prisms": 1
+     "prisms": 2,
+     "favors": 2
     }
    },
    "twist": null,
@@ -6066,7 +6093,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -6127,11 +6154,11 @@ window.CAMPAIGN = {
      }
     },
     {
-     "text": "Win in 58 turns or fewer",
+     "text": "Win in 66 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 58
+      "v": 66
      }
     }
    ],
@@ -6139,7 +6166,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -6177,7 +6204,7 @@ window.CAMPAIGN = {
    },
    "levels": {
     "easy": {
-     "prisms": 4,
+     "prisms": 5,
      "favors": 3
     },
     "hard": {
@@ -6207,11 +6234,11 @@ window.CAMPAIGN = {
      }
     },
     {
-     "text": "Win in 54 turns or fewer",
+     "text": "Win in 60 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 54
+      "v": 60
      }
     }
    ],
@@ -6219,7 +6246,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -6259,7 +6286,8 @@ window.CAMPAIGN = {
      "gentle": true
     },
     "hard": {
-     "prisms": 2
+     "prisms": 2,
+     "favors": 2
     }
    },
    "twist": null,
@@ -6297,7 +6325,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -6329,10 +6357,10 @@ window.CAMPAIGN = {
    },
    "levels": {
     "easy": {
-     "prisms": 4
+     "gentle": true
     },
     "hard": {
-     "level": "standard"
+     "prisms": 1
     }
    },
    "twist": null,
@@ -6350,9 +6378,9 @@ window.CAMPAIGN = {
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -6370,7 +6398,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -6381,7 +6409,7 @@ window.CAMPAIGN = {
    "boss": false,
    "stop": {
     "line": "Nobody has ever found the way out of this library.",
-    "new": "Two rows change their rules while you lay the puzzles.",
+    "new": "Two rows change their rules, the middle one and the bottom one.",
     "after": "Mazehorn finds your book."
    },
    "crew": [
@@ -6393,6 +6421,314 @@ window.CAMPAIGN = {
     "personality": "Nobody has ever found the way out of this library.",
     "taunt": "Not yet.",
     "praise": "Mazehorn finds your book.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "level": "expert",
+    "gentle": true,
+    "prisms": 2
+   },
+   "levels": {
+    "easy": {
+     "prisms": 4
+    },
+    "hard": {
+     "prisms": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Win 4 Stars together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a Favor left",
+     "test": {
+      "k": "favors",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 56 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 56
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "riddle",
+     "text": "Title: Road Reader"
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "act": 3,
+   "title": "The Attic Stairs",
+   "boss": true,
+   "stop": {
+    "line": "The Doorkeeper lets nobody up. He has orders.",
+    "new": "Skulls: a number laid on one is damage. Damage wins Keys.",
+    "after": "The attic door is open."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "The Doorkeeper",
+    "cast": "owl",
+    "personality": "The Doorkeeper lets nobody up. He has orders.",
+    "taunt": "Not yet.",
+    "praise": "The attic door is open.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "D",
+    "prisms": 2
+   },
+   "levels": {
+    "easy": {
+     "gentle": true
+    },
+    "hard": {
+     "level": "standard"
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Take 4 Keys from the Doorkeeper."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a Favor left",
+     "test": {
+      "k": "favors",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 54 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 54
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n14",
+   "act": 4,
+   "title": "The Toy Corner",
+   "boss": false,
+   "stop": {
+    "line": "Embertail wants to play. She chooses the game: statues.",
+    "new": "Secret tasks, and a bottom row that changes its rule.",
+    "after": "The toys are tidy. Almost."
+   },
+   "crew": [
+    "bones"
+   ],
+   "opponent": {
+    "name": "Embertail",
+    "cast": "ember",
+    "personality": "Embertail wants to play. She chooses the game: statues.",
+    "taunt": "Not yet.",
+    "praise": "The toys are tidy. Almost.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "E",
+    "level": "standard",
+    "gentle": true,
+    "prisms": 2
+   },
+   "levels": {
+    "easy": {
+     "prisms": 3
+    },
+    "hard": {
+     "prisms": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Bring all 4 Keys home, without talking."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a Favor left",
+     "test": {
+      "k": "favors",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 54 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 54
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c8",
+   "act": 4,
+   "title": "The Washing Line",
+   "boss": false,
+   "stop": {
+    "line": "Three sheets and one real ghost.",
+    "new": "The top row has four rules of its own.",
+    "after": "Pale Lantern burns again."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "Pale Lantern",
+    "cast": "lantern",
+    "personality": "Three sheets and one real ghost.",
+    "taunt": "Not yet.",
+    "praise": "Pale Lantern burns again.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "B",
+    "gentle": true,
+    "prisms": 2
+   },
+   "levels": {
+    "easy": {
+     "prisms": 4
+    },
+    "hard": {
+     "prisms": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Wake the four Hollow Sleepers and win their 4 Keys."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a Favor left",
+     "test": {
+      "k": "favors",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 58 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 58
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dusk",
+     "text": "Table: Dusk felt"
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "act": 4,
+   "title": "The Clock Loft",
+   "boss": true,
+   "stop": {
+    "line": "Night Count has counted to four thousand and six.",
+    "new": "Puzzles, while two rows change their rules.",
+    "after": "Ten hooks. Nine names."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "Night Count",
+    "cast": "count",
+    "personality": "Night Count has counted to four thousand and six.",
+    "taunt": "Not yet.",
+    "praise": "Ten hooks. Nine names.",
     "aiLevel": "normal"
    },
    "setup": {
@@ -6432,11 +6768,11 @@ window.CAMPAIGN = {
      }
     },
     {
-     "text": "Win in 60 turns or fewer",
+     "text": "Win in 62 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 60
+      "v": 62
      }
     }
    ],
@@ -6444,313 +6780,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": [
-    {
-     "type": "title",
-     "id": "riddle",
-     "text": "Title: Road Reader"
-    }
-   ]
-  },
-  {
-   "id": "n13",
-   "act": 3,
-   "title": "The Attic Stairs",
-   "boss": true,
-   "stop": {
-    "line": "The Doorkeeper lets nobody up. He has orders.",
-    "new": "Skulls: a number laid on one is damage. Damage wins Keys.",
-    "after": "The attic door is open."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "The Doorkeeper",
-    "cast": "owl",
-    "personality": "The Doorkeeper lets nobody up. He has orders.",
-    "taunt": "Not yet.",
-    "praise": "The attic door is open.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "D",
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 4
-    },
-    "hard": {
-     "prisms": 1
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Take 4 Keys from the Doorkeeper."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 54 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 54
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": []
-  },
-  {
-   "id": "n14",
-   "act": 4,
-   "title": "The Toy Corner",
-   "boss": false,
-   "stop": {
-    "line": "Embertail wants to play. She chooses the game: statues.",
-    "new": "Secret tasks, and a bottom row that changes its rule.",
-    "after": "The toys are tidy. Almost."
-   },
-   "crew": [
-    "bones"
-   ],
-   "opponent": {
-    "name": "Embertail",
-    "cast": "ember",
-    "personality": "Embertail wants to play. She chooses the game: statues.",
-    "taunt": "Not yet.",
-    "praise": "The toys are tidy. Almost.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "E",
-    "level": "standard"
-   },
-   "levels": {
-    "easy": {
-     "prisms": 5
-    },
-    "hard": {
-     "prisms": 1
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Bring all 4 Keys home, without talking."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 54 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 54
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": []
-  },
-  {
-   "id": "c8",
-   "act": 4,
-   "title": "The Washing Line",
-   "boss": false,
-   "stop": {
-    "line": "Three sheets and one real ghost.",
-    "new": "The top row has four rules of its own.",
-    "after": "Pale Lantern burns again."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "Pale Lantern",
-    "cast": "lantern",
-    "personality": "Three sheets and one real ghost.",
-    "taunt": "Not yet.",
-    "praise": "Pale Lantern burns again.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "B",
-    "gentle": true,
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 4
-    },
-    "hard": {
-     "gentle": false
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Wake the four Hollow Sleepers and win their 4 Keys."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 58 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 58
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": [
-    {
-     "type": "table",
-     "id": "dusk",
-     "text": "Table: Dusk felt"
-    }
-   ]
-  },
-  {
-   "id": "n16",
-   "act": 4,
-   "title": "The Clock Loft",
-   "boss": true,
-   "stop": {
-    "line": "Night Count has counted to four thousand and six.",
-    "new": "Two rows change their rules.",
-    "after": "Ten hooks. Nine names."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "Night Count",
-    "cast": "count",
-    "personality": "Night Count has counted to four thousand and six.",
-    "taunt": "Not yet.",
-    "praise": "Ten hooks. Nine names.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "level": "expert",
-    "gentle": true,
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 4
-    },
-    "hard": {
-     "prisms": 1
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Win 4 Stars together."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 56 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 56
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": []
   },
@@ -6761,7 +6791,7 @@ window.CAMPAIGN = {
    "boss": false,
    "stop": {
     "line": "Quiet now. Somebody up here is sniffing.",
-    "new": "The quiet table with three players.",
+    "new": "The changing row and the secret tasks with three at the table.",
     "after": "Wren climbs the last ladder."
    },
    "crew": [
@@ -6779,11 +6809,87 @@ window.CAMPAIGN = {
    "setup": {
     "players": 3,
     "stage": "E",
+    "level": "standard",
     "gentle": true
    },
    "levels": {
     "easy": {
-     "prisms": 5
+     "level": "beginner"
+    },
+    "hard": {
+     "favors": 2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Bring all 4 Keys home, without talking."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with a River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 60 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 60
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {},
+    "text": "Shorter rows and a fuller River."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 5,
+   "title": "The Moon",
+   "boss": true,
+   "stop": {
+    "line": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
+    "new": "Secret tasks, two changing rows and a thin River, all at once.",
+    "after": "Good night, Long Dark. Good morning, everybody."
+   },
+   "crew": [
+    "wren"
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "cast": "dark",
+    "personality": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
+    "taunt": "Not yet.",
+    "praise": "Good night, Long Dark. Good morning, everybody.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "E",
+    "level": "expert",
+    "gentle": true,
+    "prisms": 2
+   },
+   "levels": {
+    "easy": {
+     "prisms": 3
     },
     "hard": {
      "prisms": 1
@@ -6804,19 +6910,19 @@ window.CAMPAIGN = {
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
     },
     {
-     "text": "Win in 56 turns or fewer",
+     "text": "Win in 55 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 56
+      "v": 55
      }
     }
    ],
@@ -6824,81 +6930,7 @@ window.CAMPAIGN = {
     "aiLevel": "easy",
     "maxStars": 2,
     "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
-   },
-   "unlock": []
-  },
-  {
-   "id": "c9",
-   "act": 5,
-   "title": "The Moon",
-   "boss": true,
-   "stop": {
-    "line": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
-    "new": "Secret tasks, a changing row and a thin River, without a word.",
-    "after": "Good night, Long Dark. Good morning, everybody."
-   },
-   "crew": [
-    "wren"
-   ],
-   "opponent": {
-    "name": "The Long Dark",
-    "cast": "dark",
-    "personality": "The Long Dark has not slept since yesterday. Nobody has asked him why.",
-    "taunt": "Not yet.",
-    "praise": "Good night, Long Dark. Good morning, everybody.",
-    "aiLevel": "normal"
-   },
-   "setup": {
-    "players": 2,
-    "stage": "E",
-    "level": "standard",
-    "prisms": 2
-   },
-   "levels": {
-    "easy": {
-     "prisms": 4
-    },
-    "hard": {
-     "level": "expert"
-    }
-   },
-   "twist": null,
-   "goal": {
-    "type": "survive",
-    "value": null,
-    "text": "Bring all 4 Keys home, without talking."
-   },
-   "hints": false,
-   "stars": [
-    {
-     "text": "Win together",
-     "test": {
-      "k": "won"
-     }
-    },
-    {
-     "text": "Win with a River Prism left",
-     "test": {
-      "k": "prisms",
-      "op": ">=",
-      "v": 1
-     }
-    },
-    {
-     "text": "Win in 56 turns or fewer",
-     "test": {
-      "k": "turns",
-      "op": "<=",
-      "v": 56
-     }
-    }
-   ],
-   "easier": {
-    "aiLevel": "easy",
-    "maxStars": 2,
-    "setup": {},
-    "text": "Shorter rows or a Favor more, and a fuller River."
+    "text": "Shorter rows and a fuller River."
    },
    "unlock": [
     {
@@ -7062,7 +7094,7 @@ window.JSTORY = {
    "close": "lantern(cross): I almost faded away. Again. | lantern!shake",
    "lost": "lantern(cross): Boo. That one was on purpose. | lantern!laugh" },
   "n16": { "bg": "clock", "foe": "count", "post": "ten", "cast": "you@20 wren@44 count@80",
-   "before": ["count(cross): Do not talk. I am counting. Four thousand and six. | count!point", "you: What are you counting?", "count(cross): Interruptions. Four thousand and seven. | count!shake", "wren: He has mixed the rows. Two of them change now. | wren!shrug"],
+   "before": ["count(cross): Do not talk. I am counting. Four thousand and six. | count!point", "you: What are you counting?", "count(cross): Interruptions. Four thousand and seven. | count!shake", "wren: Puzzles again. And two of the rows change their rules. | wren!shrug"],
    "won": ["count: Nine, nine, nine. And one left over. I do not like it. | count!shake"],
    "close": "count: Two seconds to spare. I counted. | count!nod",
    "lost": "count: That is one. One defeat. I can go on like this. | count!laugh" },
@@ -7113,11 +7145,11 @@ var JMAP = (function () {
 </script>
 <script>
 // How hard a stop of the Journey is. The stop's "setup" is Medium; "levels" says what Easy and Hard change in it. Only published set-ups and three helps
-// that hold for the whole table and are said on the card: rows one space shorter (Gentle), more or fewer River Prisms, more or fewer Favors.
+// that hold for the whole table and are said on the card: rows one space shorter (Gentle), more or fewer River Prisms, fewer Favors.
 // Shared by the page (journey.js) and by journey-sim.js, so what is measured is what is played.
 function levelSetup(d, lv) {
   var s = d.setup, add = (d.levels || {})[lv] || {}, k; for (k in add) s[k] = add[k];
-  if (d.easy) { s.prisms = Math.max(s.prisms == null ? 3 : s.prisms, 3) + 1; if (s.mode !== 'practice' && !s.gentle) s.gentle = true; else s.favors = (s.favors == null ? 3 : s.favors) + 1; }   // the easier try after two losses
+  if (d.easy) { s.prisms = (s.prisms == null ? 3 : s.prisms) + 2; if (s.stage !== 'C') s.gentle = true; s.favors = 3; }   // the easier try after two losses; the Mirror row is not easier when it is shorter (measured); never more than 3 Favors: when Favors come back the engine sets them to 3
   return d;
 }
 if (typeof module !== 'undefined') module.exports = { levelSetup: levelSetup };
