@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1254 rows of the box lists need pictures (**FLOW**), 286 are not clear from their name (**?**, the builder decides), 525 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1253 rows of the box lists need pictures (**FLOW**), 286 are not clear from their name (**?**, the builder decides), 597 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -145,7 +145,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | ochre-horizon | The wide plain and the north sea | x8 | 2 | 2 board or map |  |  |  |
 | ochre-horizon | The north flats and the southern heights | x9 | 1 | 1 board or map |  |  |  |
 | ochre-horizon | Goals and prizes box | x10 |  |  |  |  |  |
-| ochre-horizon | The lone rival | x11 | 3 | 2 card picture, 1 board or map |  |  |  |
+| ochre-horizon | The lone rival | x11 | 2 | 2 card picture |  | 72 |  |
 | onyx-atelier | Alternate patron pictures (early-order extra) | x1 | 1 | 1 card picture |  | 4 |  |
 | onyx-atelier | The Glassworks | x2 | 22 | 9 tile, 7 person or creature, 5 card picture, 1 token picture |  | 27 |  |
 | perch-and-plume | Old World birds | x1 | 14 | 7 card picture, 3 person or creature, 2 tile, 2 token picture | 2 |  |  |

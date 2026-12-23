@@ -174,6 +174,7 @@
   }
   function decide2(G, p, level) {
     var mv = OH.validMoves(), P = G.pl[p]; if (!mv.length) return null;
+    if (OH.isBot(p) && !G.pending) return G.phase === 'draft' ? { t: 'draft', id: OH.bot.pick(G.draft.hands[p]) } : mv[mv.length - 1];   // its cards decide, not the look ahead
     if (G.pending) return answer(G, p, mv, true) || pickBest(mv, p, 1).m; if (mv[0].t === 'first') return mv[0];
     if (G.phase === 'openers') return pickBest(mv, p, 0).m;
     if (G.phase === 'setup') {
