@@ -149,7 +149,7 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
-| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Extra cards | 4 of 4 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Two more maps | 3 of 3 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The sister planet | 7 of 7 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Head start | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
