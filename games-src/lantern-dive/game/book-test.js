@@ -18,10 +18,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   L = await end(101, true, false); ok(L.done[101] === 1 && L.cur === 2, 'an extra dive is logged and does not move the logbook on');
   await p.reload(); await sleep(900); ok(await p.evaluate(() => Prog.load().done[1] === 3), 'the logbook is kept on the device');
   // dive picking: any dive, in any order; the extra ones only with the switch on
-  await p.evaluate(() => { showStart(); UI.sv = 'setup'; renderStart(); }); await click('[data-a=cfgopen]');
+  await p.evaluate(() => { showStart(); UI.sv = 'setup'; localStorage.setItem('ld_x1v2', '0'); renderStart(); }); await click('[data-a=cfgopen]');   // base box only
   ok(await p.evaluate(() => document.querySelectorAll('.lcell').length === 32), '32 dives with the switch off');
   await click('.lcell[data-v="27"]'); ok(await p.evaluate(() => UI.opt.mission === 27), 'dive 27 picked out of order');
-  await click('[data-a=x1]'); ok(await p.evaluate(() => document.querySelectorAll('.lcell').length === 34 && localStorage.getItem('ld_x1') === '1'), '16a and 16b appear and the choice is kept');
+  await click('[data-a=x1]'); ok(await p.evaluate(() => document.querySelectorAll('.lcell').length === 34 && localStorage.getItem('ld_x1v2') === '1'), '16a and 16b appear and the choice is kept');
   ok(await p.evaluate(() => [...document.querySelectorAll('.lcell b')].slice(15, 19).map(e => e.textContent.split('.')[0]).join()) === '16,16a,16b,17', 'they sit between 16 and 17');
   ok(await p.evaluate(() => [16, 101, 102, 103].map(nextNo).join()) === '101,102,103,17', 'logbook order');
   await click('.lcell[data-v="101"]'); await click('[data-a=cfgclose]'); await click('[data-a=start][data-m=vs]');

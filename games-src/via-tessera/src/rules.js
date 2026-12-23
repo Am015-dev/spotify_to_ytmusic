@@ -186,7 +186,7 @@ var PAGES = [
  { id: 'extra', title: 'Extra rules you may switch on', blocks: [
   ['row', act('trib'), 'Early scoring', 'Your first Herald counts your points once. When everyone has done it, the best gets 2 coins, the second 1. The points then go back to zero.'],
   ['row', rIcon('coins'), 'Coins instead of goods', 'Nobody starts with goods. The start player has 25 coins, the next 26, and so on.'],
-  ['line', 'Boxes and extra rules are off until you switch them on: title, <b>Boxes and maps</b>.']] },
+  ['line', 'These two rules are off until you switch them on. The boxes are on. Change it on the title: <b>Boxes and maps</b>.']] },
  { id: 'about', title: 'About this version', blocks: [
   ['line', 'Names, pictures and texts are ours.'],
   ['note', 'Icons by Delapouite, Lorc and Sbed from game-icons.net, CC BY 3.0. Fonts: Cinzel and Alegreya Sans, SIL Open Font License.']] }];

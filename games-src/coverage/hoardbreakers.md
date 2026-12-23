@@ -110,7 +110,7 @@
 | Power cards, ten a hero | 50 | 0 | missing | LIST |
 | Tiles of the stack | 40 | 40 | in | BOOK |
 | Walls and arrow of each tile | 40 | 0 | not public: Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows | BOOK |
-| Adventures of the box | 13 | 9 | part: In: 1 to 6, 10, 12 and 13 | BOOK |
+| Adventures of the box | 13 | 13 | in | BOOK |
 | Extra adventures, published on the web and in a contest | 6 | 0 | missing | BOOK |
 | Adventures for this box and the first together | 3 | 0 | missing | BOOK |
 | Promo villain cards | 2 | 0 | missing | LIST |
@@ -122,10 +122,11 @@
 | The lamp | 1 | 1 | in | BOOK |
 | Coffin tokens | 10 | 10 | in | BOOK |
 | How many coffins are his | 1 | 0 | not public: Searched book, index, photos. Ours: 3 of 10 | BOOK |
-| Time tokens | 5 | 0 | missing: Comes with the stops that need it | BOOK |
-| Monster number tokens | 40 | 0 | missing: Comes with the stops that need it | BOOK |
-| Item tokens | 17 | 6 | part: The six of stop 12 | BOOK |
-| Reaction tokens | 6 | 0 | missing: Comes with the stops that need it | BOOK |
+| Time tokens | 5 | 5 | in | BOOK |
+| Monster number tokens | 40 | 40 | in: 20 in stop 8, 20 in stop 9 | BOOK |
+| Item tokens | 17 | 12 | part: The six of stop 12 and the six of stop 11; the others belong to the extra adventures | BOOK |
+| Reaction tokens | 6 | 6 | in | BOOK |
+| How many reactions are calm | 1 | 0 | not public: At least three are needed. Ours: 3 of 6 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -167,10 +168,16 @@
 | Stop 13: a new tile brings a monster | adds: A hidden coffin as well: end a move next to it to look, then a blow breaks it | in | dusk-test.js: Last night |
 | Stop 13: hit points do not come back | exception: 2 at the start of every villain phase on a tile with a whole coffin; all of them when his crypt is found | in | dusk-test.js: Last night |
 | Stop 13: beat the villain | adds: And no coffin left on the table | in | dusk-test.js: Last night |
+| Stop 7: surges bring a hero back | replaces: No surges: who falls is followed by the next hero at the stairs, until the fifth has fallen | in | dusk-test.js: One after the other: a lair |
+| Stop 7: one goal tile | replaces: Four corner crypts and two open tiles lie ready; three of six lairs, one among each eight tiles, each with its own villain; three beaten win | in | dusk-test.js: one after the other: four corner crypts |
+| Stop 8: all start by the stairs | replaces: No start tile: heroes in the corner crypts of a field of five by five tiles, the circle in the middle, 20 skull tiles; no tile outside the field | in | dusk-test.js: the choir: heroes in the corners |
+| Stop 8: a new tile brings a monster | replaces: A token says none, one, two or the hag; when she is there she only comes over; beaten too early she comes back | in | dusk-test.js: the choir: a new tile |
+| Stop 8: beat the villain | adds: And begin and end five moves on the circle; no way left to it is lost; cards about the start tile are drawn again | in | dusk-test.js: the choir: begin and end; the choir: no way left |
+| Stop 9: tiles are found one by one | replaces: 15 tiles lie open, ten hidden groups on them, none by the way in; every turn brings an encounter | in | dusk-test.js: the village: 15 open tiles |
+| Stop 9: a monster steps out where a tile is laid | replaces: A group turns over when a hero comes within 1 tile; a new one is laid; one group creeps along its arrow every turn | in | dusk-test.js: the village: a group; the village: groups creep |
+| Stop 9: a monster with nobody to strike comes closer | replaces: It goes along the arrow; by the stairs it is gone, and the fifth gone loses; 20 beaten win | in | dusk-test.js: the village: groups creep |
+| Stop 11: a beaten monster leaves a treasure | adds: Or one of six things, if I like | in | dusk-test.js: the friend: a thing instead |
+| Stop 11: beat the villain | adds: Or show him three things he likes, instead of blows on his tile; a wrong one costs all there 1; 5 experience tells before | in | dusk-test.js: the friend: shown on his tile |
 | Stop 4: no clock | adds: After the seventh white arrow an encounter every turn | in | dusk-test.js: Robbing the Host |
-| Stop 7: the usual goal | adds: One hero after the other, three villains, no surges | missing |  |
-| Stop 8: the usual goal | adds: Five by five field with number tokens | missing |  |
-| Stop 9: the usual goal | adds: Tiles laid before the start, monsters walk to the village, 5 lives | missing |  |
-| Stop 11: the usual goal | adds: Calm the sewn man three times with hidden things | missing |  |
 | Stops 14 to 19: the usual goal | adds: Six extra adventures | missing |  |
 | Both boxes: the usual goal | combination: Three adventures with a mixed deck of both, five surges for all three | missing |  |

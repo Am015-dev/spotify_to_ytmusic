@@ -495,12 +495,24 @@ function renderHand() {
 // cards overlap when the hand is wider than the table edge, but never so far that a name is cut; past that the hand slides sideways
 function fanHand() {
   var hd = $('#hand'), cs = hd.querySelectorAll('.cd'), n = cs.length, pile = hd.querySelector('.pile'); if (!n) return;
-  hd.style.removeProperty('--cw'); hd.classList.remove('fan', 'tight');
+  hd.style.removeProperty('--cw'); hd.classList.remove('fan', 'tight', 'paged'); hd.onscroll = null; var om = hd.querySelector('.hmore'); if (om) om.remove();
   var room = hd.clientWidth - 8 - (pile ? pile.offsetWidth + 6 : 0), w = Math.floor(room / n);
   if (w < cs[0].offsetWidth && w >= 52) { hd.style.setProperty('--cw', w + 'px'); hd.classList.add('tight'); return; }   // narrower cards, every name whole
   var cw = cs[0].offsetWidth || 76, step = n < 2 ? cw + 6 : Math.min(cw + 6, (hd.clientWidth - 14 - (pile ? pile.offsetWidth + 6 : 0) - cw) / (n - 1)), min = Math.round(cw * 0.8);
   step = Math.max(min, step); hd.style.setProperty('--step', Math.min(cw, step) + 'px'); hd.classList.toggle('fan', step < cw);
+  if (step * (n - 1) + cw > hd.clientWidth - 8 - (pile ? pile.offsetWidth + 6 : 0)) { pageHand(hd, n, cw); return; }
   for (var i = 1; i < n; i++) cs[i].style.marginLeft = (step - cw).toFixed(1) + 'px';
+}
+// more cards than the table edge holds: only whole cards show, and a button with the number of the others slides on (at the end: back)
+function pageHand(hd, n, cw) {
+  var room = hd.clientWidth - 40, k = Math.max(1, Math.floor(room / (innerWidth < 900 ? 58 : cw))), w = Math.min(cw, Math.floor(room / k)), b = document.createElement('button');
+  hd.classList.remove('fan'); hd.classList.add('tight', 'paged'); hd.style.setProperty('--cw', w + 'px'); b.type = 'button'; b.className = 'hmore'; hd.appendChild(b);
+  var c = hd.querySelectorAll('.cd'), page = c[k].offsetLeft - c[0].offsetLeft; b.style.width = hd.clientWidth - page - 3 + 'px';
+  var end = function () { return hd.scrollLeft + hd.clientWidth >= hd.scrollWidth - 4; }, face = function () {
+    b.textContent = end() ? '\u2039' : (n - k) + ' \u203A'; b.setAttribute('aria-label', end() ? 'Back to the first cards' : word(n - k, 'more card', 'more cards'));
+    var l = hd.getBoundingClientRect().left, r = b.getBoundingClientRect().left; c.forEach(function (e) { var q = e.getBoundingClientRect(); e.classList.toggle('off', q.right > r + 3 || q.left < l - 3); });   // half a card is not shown
+  };
+  b.onclick = function (e) { e.stopPropagation(); hd.scrollTo({ left: end() ? 0 : hd.scrollLeft + page, behavior: still() ? 'auto' : 'smooth' }); }; hd.onscroll = face; face();
 }
 // the rival's card of this turn lies in the turn bar while they play
 function renderRival() {

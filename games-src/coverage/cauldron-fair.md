@@ -81,7 +81,7 @@
 | End scoring: coins and rubies | adds: side 1: add all numbers of your chips, white too, divide by the number of your glass, that many points more | missing |  |
 | Shopping buys chips only | adds: side 2: coins also buy points, at the price of your glass | missing |  |
 
-### The Hedge Aunts (2019, off by default): complete
+### The Hedge Aunts (2019, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -135,7 +135,7 @@
 | Cards that upgrade a chip | exception: never orange | in | x2-test.js: orange 6 is sold and moves 6; orange is never swapped |
 | Test-tube side | combination: "your droplet" in the new books means either droplet | in | x2-test.js: test tubes and aunts together |
 
-### The Night Distillers (2020, off by default): incomplete
+### The Night Distillers (2020, off: not finished yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

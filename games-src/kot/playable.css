@@ -127,7 +127,7 @@ html:not(.ph-l) #ob #pacts:has([data-act="resolve"]){display:grid;grid-template-
 html:not(.ph-l) #ob #pacts:has([data-act="resolve"]) .btn{width:auto;min-width:0;box-sizing:border-box;flex:none}
 
 /* W386f: PLAY is clean. Only LEARN (coached game) and HINTS (the bulb) show helpers */
-html:not(.pp-hints) #bmarks .bm:not(.you):not(.who),html:not(.pp-hints) #bfinger,html:not(.pp-hints) #ccbanner,html:not(.pp-hints) #pppreview{display:none!important}
+html:not(.pp-hints) #bmarks .bm:not(.you):not(.who),html:not(.pp-hints) #bfinger,html:not(.pp-hints) #ccbanner{display:none!important}
 html:not(.pp-hints) .die.sugg,html:not(.pp-hints) .sugg{outline:none!important}
 html:not(.pp-hints) .pp-best::before{display:none}
 #pppop.short{padding:6px 12px;border-width:3px;box-shadow:3px 3px 0 #1a1320;top:40%;width:auto;min-width:150px;pointer-events:none}
