@@ -773,7 +773,7 @@ function rebuildCheck(){const save=G;const v=[];const H=JSON.parse(JSON.stringif
   const a=sig(G),b=sig(save);G=save;if(a!==b)v.push('rebuilt graph differs');return v}
 // saves: bridged kinds stand behind all other tiles in TT, so their numbers move when a set is added (newGame stores G.br0)
 // every tile number >= g.br0 moves by BR0-g.br0 (the tiles on the board, and the tile in hand)
-function fixSave(g){if(g.br0==null||g.br0===BR0)return g;const d=BR0-g.br0,mv=n=>n>=g.br0?n+d:n;
+function fixSave(g){if(g.br0==null||g.br0===BR0)return g;const d=BR0-g.br0,mv=n=>n>=g.br0-1?n+d:n;   // the abbey (the last tile before the bridged kinds) moves too
   for(const k in g.tiles)g.tiles[k].t=mv(g.tiles[k].t);
   if(g.cur&&typeof g.cur.t==='number')g.cur.t=mv(g.cur.t);
   g.br0=BR0;return g}
