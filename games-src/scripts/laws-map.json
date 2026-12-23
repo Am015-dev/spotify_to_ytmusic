@@ -73,7 +73,7 @@
    "mine": "sideToAct()===0",
    "legal": "validMoves(0)",
    "rival": "aiMove(sideToAct())",
-   "hint": "var a=adviceFor(0);return a&&a.m||hlpFallback(P(0))",
+   "hint": "var a=!(G.go&&G.go.t==='share')&&adviceFor(0);return a&&a.m||!(G.go&&G.go.t==='share')&&hlpFallback(P(0))||validMoves(0)[0]",
    "apply": "performMove(m,sideToAct())",
    "over": "!!G.over",
    "won": "P(0).score>P(1).score"

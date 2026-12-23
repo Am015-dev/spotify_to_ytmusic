@@ -417,7 +417,7 @@ function bfEnsure(){if(BF.root)return BF.root;const r=document.createElement('di
 // The eye stays: kilns, line and racks stand above each other, close together, on every size; the rival's board has its own place (phones: above the kilns, laptops: at the right).
 function bfSizes(){const I=phInsets();const V=vpDims(),W=V.w-I.l-I.r,H=V.h-I.t-I.b;const land=W>H*1.1,wide=land&&W>=900,short=H<640,D=document.documentElement;D.classList.toggle('bf-land',land);
   const n=BF.disp?BF.disp.fac.length:5,rows=bfRows(n).length,rv=!!G&&G.np>=2;let cs,th=0,rc=6;
-  if(wide){const h=H-60-64;cs=Math.floor(Math.min(62,h*.5/6.9,(W-60)*.6/11.4));th=Math.min(h-cs*6.9-26,rows*(rows>2?120:150));rc=Math.floor(Math.min(cs*.64,(W-cs*11.4-110)/10.6))}
+  if(wide){const h=H-60-64;cs=Math.floor(Math.min(59,h*.5/6.9,(W-60)*.6/11.4));th=Math.min(h-cs*6.9-26,rows*(rows>2?114:140));rc=Math.floor(Math.min(cs*.64,(W-cs*11.4-110)/10.6))}
   else if(land)cs=Math.floor(Math.min((H-44-44-24)/6.5,(W*.52-60)/10.45,46));
   else{const me=short?40:41,mh=6*Math.max(me,(W-52)/10.45)+28;cs=Math.floor(Math.min((W-52)/10.45,(H-88)*.43/6.5,48));const free=H-46-50-Math.max(6*me+28,cs*6.6+24)-8;th=Math.max(rows*(short?66:72),Math.min(rows*(rows>2?78:98),free-(rv&&!short?84:0)));th=Math.min(th,free);rc=short?6:Math.max(9,Math.min(18,Math.floor((free-th-18)/6.5)))}
   cs=Math.max(18,cs);BF.cs=cs;const st=BF.root.style;st.setProperty('--cs',cs+'px');st.setProperty('--rc',Math.max(6,rc)+'px');if(th)st.setProperty('--th',Math.floor(th)+'px');else st.removeProperty('--th');D.classList.toggle('bf-short',short);D.classList.toggle('bf-wide',wide);
