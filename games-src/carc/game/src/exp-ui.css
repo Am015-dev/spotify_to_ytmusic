@@ -214,6 +214,6 @@ html #hand .supply:has(button:nth-child(5)){gap:4px}html #hand .supply:has(butto
 @media(min-width:1024px){#hgift,#hflee{margin-left:-66px}}
 @media(orientation:landscape) and (max-height:560px){#hgift,#hflee{top:auto;bottom:6px}#hflee.two{left:66px;top:auto}}
 
-.betc{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;min-width:64px;min-height:56px;padding:4px 6px;border:2px solid #3a1a10;border-radius:9px;background:#f6ead2;color:#3a1a10;font:800 18px/1 var(--ff);cursor:pointer}
+.betc{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;min-width:54px;min-height:56px;padding:4px 3px;border:2px solid #3a1a10;border-radius:9px;background:#f6ead2;color:#3a1a10;font:800 17px/1 var(--ff);cursor:pointer}
 .betc .bst{display:block;height:5px;border-radius:2px;background:var(--c)}
 .betc:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
