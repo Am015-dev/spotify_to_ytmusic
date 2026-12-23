@@ -33,7 +33,7 @@ function aiChoose(title,opts,c,extra){const kind=extra&&extra.kind;const val=o=>
   case 'fog':return best(o=>-fogHarm(o.pos));
   case 'move':return best(o=>{if(!o.frames.length)return 0;const p=o.frames[0].p;if(SC().aiMove){const w=SC().aiMove();if(w!=null)return p===w?1:-1}const t=tileAt(p);return (t.shelter?3:0)+t.src.length-(G.camp.shelter?2:0)});
   case 'boost':{const f=G.stk.length;const m=/strength (\d+) with weapon (\d+)(?: \+(\d+))?/.exec(title);const short=m?(+m[1])-(+m[2])-(+(m[3]||0)):0;const who=c;const danger=who&&(CHARS[who.k].die-who.w)<=short+2;
-    if(short>=2||danger){const i=opts.findIndex(o=>/Pistol|Musket|Blade|Dart|Venom/.test(o.l));if(i>=0)return i;const r=opts.findIndex(o=>/Rage/.test(o.l));if(r>=0&&short>=3)return r;const w=opts.findIndex(o=>/wound/.test(o.l));if(w>=0&&short>=3&&!danger)return w}return opts.length-1}
+    if(short>=2||danger){const i=opts.findIndex(o=>/Pistol|Musket|Blade|Dart|Venom|weaker/.test(o.l));if(i>=0)return i;const r=opts.findIndex(o=>/Rage/.test(o.l));if(r>=0&&short>=3)return r;const w=opts.findIndex(o=>/wound/.test(o.l));if(w>=0&&short>=3&&!danger)return w}return opts.length-1}
   case 'dice':{const d=extra.dice;const who=c;let bi=0;opts.forEach((o,i)=>{if(!i)return;if(/success die/.test(o.l)&&!d.s)bi=i;else if(/wound die/.test(o.l)&&d.w&&who&&(CHARS[who.k].die-who.w)<=3&&bi===0)bi=i});const fx=opts.findIndex(o=>o.fix==='s'||o.fix==='w'&&who&&CHARS[who.k].die-who.w<=5);return fx>0?fx:bi}
   case 'adv':{const o0=opsValue(opts[0].ops),o1=opsValue(opts[1].ops)-2;return o1>o0?1:0}
   case 'morale':return c&&c.w>2?1:0;

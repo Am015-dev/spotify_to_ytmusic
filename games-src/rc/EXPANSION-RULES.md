@@ -32,7 +32,7 @@ Five linked scenarios and pieces for every scenario. Same castaways and same num
 
 Built (`ship.js`, tests X1-1 to X1-35): the 14 cards, the marks, the 5 crew members, the Missionary. The Surgeon's pawn has nothing else to do, so he works by himself: herb one day, healing the next time somebody is hurt.
 
-**Campaign** (not built: the goals of its five scenarios stand on a page that no public source shows)
+**Campaign** (the goals of its five scenarios stand on a page that no public source shows, so the goals are OURS; island 1 is built: `survey.js`, tests X1-40 to X1-61; islands 2 to 5 are not)
 - *The Naturalist* always plays, extra: 1 pawn, collects det, can be first player, eats, sleeps outside like all; not counted for costs or "number of players". Life 4 hearts, down arrow, 4 hearts (scenario 2 with bonus: 6, arrow, 4). Skills: 3 det cover a morale arrow on any sheet until the end of the scenario; 2 det when hunting: beast strength -1; own pawn + 2 det: remove a black marker from a place next to the camp (usable after the action phase).
 - *Crew* cards drawn per scenario: easy 2, standard 1, hard 0.
 - *6 event cards* only with him: no job today / action 1 pw + 1 det: morale -1, effect no job today; 2 wounds / 1 pw: he loses 1 det, effect 2 wounds; no skills today / 1 pw: 1 det, effect morale -1 and all -1 det; only Rest today / 1 pw + pot-herbs (medicine): 1 det, effect 2 wounds; must eat 1 more tonight or 2 wounds / 1 pw + 1 wood: 1 det, effect all 1 wound; if possible lose 1 find of any kind / 1 pw + 1 det: 1 fossil, effect he loses 2 det.
@@ -45,6 +45,9 @@ Built (`ship.js`, tests X1-1 to X1-35): the 14 cards, the marks, the 5 crew memb
 - 7 plant cards (top / action / effect): 3 wounds / 1 pw + medicine: 1 det / all 1 wound; night in the wild / 1 pw: 1 det / the first player spends the night in the wild; morale -2 / 1 pw: 1 det / discard 2 ideas; lose all det / 2 pw + medicine: all 1 det / all -1 det; 1 food or the plant is lost / 1 pw + 1 food: 1 det / end of production 2 food or lose 1 plant; all sources of that land exhausted / 1 pw + shovel: 1 det / exhaust one source at the camp; weapon -2 / 1 pw: 1 det / that castaway keeps a reroll token to the end.
 - Special finds: 1 fur; weapon +1; ignore 1 rain cloud; 2 wood.
 - Points: 0-15 campaign over, 16-30 nothing, 31-36 naturalist +2 det and all +1 det, 37-43 also morale +1, 44-50 also he starts with 2 life more, 51+ also one treasure.
+
+Our goal for island 1 (OURS): 16 points on the evening of day 10. Our readings where the text is short: a caught animal leaves its cage, so "never more than 4 cages" counts the empty ones; chests may stand on our land and the next ones, one more pawn for each land walked over; the plant goes to the right space and pushes the other cards on like a morning card; the night in the wild of the Moonflower left alone is the next night.
+Built as its own island in the choice of islands (`survey1`). The Naturalist is a castaway with `nat:1`: `G.np` does not count him.
 
 **Scenario 2, 8 days** weather: 1-2 rain, 3-5 rain + animals, 6-8 also a storm token. Goes on from the end of scenario 1.
 - Storm before it: roof -1, palisade -1, treasures and starting items away, all tokens away, token-making tools away, of the other tools half (rounded up) stay, hunting pile away, lasting food stays and other food goes, a big tree on each open land with totem and wood. The ship comes: morale +1 if below 0, all heal 6, lasting food = castaways + naturalist. No wreck card, no starting items; day 1 draws an event.
@@ -70,7 +73,7 @@ Book: every mood -1. Finds: 2 fur with a knife; weapon +2 with a knife; 1 food a
 
 ## x2, The Whispering Dark (2019)
 
-Not built. All cards can be read in public pictures (French), so nothing has to be guessed. Work order for whoever builds it:
+Not built. CORRECTION (23 Dec 2026): the older line "all cards can be read in public pictures" is wrong. A page-by-page look found one French article that shows the box: about 3 cards of every pile, not all. What can be read is listed under "Read from the pictures" below. The rest (about 170 of 250 cards) needs photos of the box or cards of our own marked "ours". Work order for whoever builds it:
 1. *Horror mode* for the islands of the base box: sanity track, magic weapon, stone, the 9 castaways as cards with helper sides, new die sides, 60 surprise cards, 27 madness cards, 48 mornings, 24 mystery cards, 10 cultists, 8 conditions, 3 wrecks, local guide. One switch, not together with the other boxes (the book advises against it).
 2. The two single scenarios (convicts; five lairs).
 3. The campaign of five with its diary, 34 mornings, 17 pieces of equipment, new lands.
@@ -84,6 +87,20 @@ The book advises against using it with any other expansion.
 - *Stone*, a third building stuff. Stone amulet, magic spear, white paint as new ideas. Traps tile: fish and parrots give nothing until learned. Scouting hunt: 3 pw, draw 2, choose 1.
 - 4 new mystery kinds: curse, magic beast, spell, clue, 6 each. 60 adventure cards (20 each), 27 madness cards, 34 + 48 events, 17 equipment, 2 natives, local guide for 1-3 players (like Friday; more pawns on the side for two).
 - *Campaign* of 5 scenarios with a diary, 19 special lands, 5 lairs; everything is carried over; first event phase is not skipped except scenario 1. *Horror mode* for the base scenarios. Scenarios 12 (convicts, 11 days) and 13 (5 lairs, horror only).
+
+### Read from the pictures (functions, names ours; san = sanity, mad = madness token on a castaway)
+- *Helpers* (each: 1 san for the skill, 3 san, then mad): heiress +1 use on an equipment card, never above its start; thug +3 weapon for one fight of anybody; doctor heals 1 life of anybody; antiquary 2 ideas, 1 on the board, the other back; psychologist 1 san back for anybody; priest turns food into lasting food (number hidden); reporter 1 reroll of any job die; officer 1 single-use extra pawn (kind hard to read); writer the top beast into the hunting pile, unseen.
+- *Player sides*: officer 2 det weapon +1; reporter 2 det 1 find; priest 1 det before exploring, if it works and the land has a totem 1 life or 1 san; and 2 det the weapon also counts as magic today; psychologist 2 det + 1 san takes a mad token off anybody; and 3 det anybody discards a condition; doctor 2 det 1 life for anybody; thug 2 det weapon +3 for this job; heiress 2 det 1 san for a helper; and 3 det 1 equipment card; antiquary 2 det when gathering on a totem land +1 (kind hard to read). Hidden: both of the writer, second of officer, reporter, doctor, thug, antiquary.
+- *Local guide* (side for 3): a reroll of any job die for 2 det; 3 life; a ? costs him 1 life, lost san 1 life; no shelter, no food, no weather.
+- *Natives*: priest 1 san: a spell is discarded in place of going into the event pile; 1 san + 1 stone: 1 amulet or 1 paint. Warrior 1 san: ignore the land an idea needs; with a magic beast 1 san: name one side before the throw and ignore it in all throws.
+- *Ideas*, each can be built again and again: magic spear (mountains + 1 stone) magic weapon +1; stone amulet (1 stone) 1 amulet; white paint (beach) 1 paint.
+- *Cultists* (strength / weapon after / extra / gain): disciple magic 3 / magic -1 / breakdown on the night / 1 stone; shaman magic 4 / none / 1 curse / 1 amulet; warrior 5 / -2 / -1 det / 1 stone.
+- *Mystery*: clue, an idea that needs the beach: put any 3 tokens on it, later discard one of them in place of its effect; magic beast, throw the animal die: one side beats it, one costs 1 life and again, one 1 det and again, empty again; curse: 2 different sources next to the camp used up; spell, keep it: do the effect of your skill twice, then 1 life and into the event pile, there: the first castaway may only build, tidy or rest today, draw another.
+- *Conditions*: each loss of san also costs 1 life; whoever must pay det pays all of it; each book sign costs 1 life.
+- *Mornings, horror mode*: X-type, brown wound sign: below morale 0 the first castaway gets a mad token / 1 pw: 1 det / everyone with a mad token 1 life. G: the first castaway 2 san / 1 pw: 2 det / 2 san.
+- *Mornings, campaign* (one for each island): 1 X: morale -1/-2/-3 costs anybody 1/2/3 san / 2 pw: 1 san back / throw the three wound dice for san; 2 B: first castaway mad, 1 wood for every mad token / 1 pw + 1 paint: the token goes / snow cloud tonight; 3 G: first castaway mad, 2 cultists into the hunting pile / 1 pw + 1 wood: 1 san for a helper, look at 1 hunting card, a cultist goes away / animal die tonight; 4 E: throw the grey surprise die: ? each helper 1 san, else one helper 2 / 2 pw + 1 amulet: each 1 san back / green wound die for each helper; 5 E: first castaway mad and a magic beast / 2 pw: 3 san back / a magic beast.
+- *Surprises*: gather: leave it, or a reroll on this land and into the event pile (breakdown on the night, draw another); 1 mystery card, only trap or curse. Build: a reroll on building; if mad a condition, else -1 det. Explore: 1 amulet and a danger marker on exploring, else a breakdown on the night; if mad fight a cultist, else 1 life. *Madness*: gather: if possible 1 stone or 1 amulet; build: each castaway -1 det; explore: the night in the wild. All three are shuffled back.
+- *Equipment*: rifle +5 for a fight, 2 uses go each time (starts at 2); tins 1 lasting food, 6 uses; kit: rope, shovel, knife, pot. *Convicts*: nobody, 1 equipment card; strength 4, then each day 1 food for a single-use pawn (that food does not feed the convicts); strength 3, weapon -1, without medicine 1 life.
 
 ## x3, The Driftwood Box (2020)
 
