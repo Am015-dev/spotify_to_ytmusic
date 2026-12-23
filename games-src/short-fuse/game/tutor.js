@@ -89,7 +89,7 @@ async function tutQ(){const tok=UI.tutTok;for(let n=0;n<4&&tutAlive(tok)&&G.q&&!
 document.addEventListener('click',e=>{if(!tutOn())return;const t=e.target.closest&&e.target.closest('#mine .tile');if(!t||!G)return;const sl=G.st[+t.dataset.s]&&G.st[+t.dataset.s].w[+t.dataset.k];if(sl&&sl.id===49&&!sl.cut)GXT.act({type:'tap',what:'red'})});
 const hitTxt=()=>{const t=G.st[1].w[tutIdx(1,7)];return t&&t.cut};
 function tutSteps(){return tutStory([
- {id:'goal',title:'The goal',say:()=>'Cut all '+G.st.reduce((a,s)=>a+s.w.length,0)+' wires together; a miss burns the fuse, red means boom.',target:tq('#cutc'),also:tq('#fuse'),wait:null,ready:()=>!!G&&!!G.q},
+ {id:'goal',title:'The goal',say:()=>'Cut all '+wires()+' wires together; a miss burns the fuse, red means boom.',target:tq('#cutc'),also:tq('#fuse'),wait:null,ready:()=>!!G&&!!G.q},
  {id:'mine',title:'Your wires',say:'These wires are yours. Only you see the numbers. Every stand is sorted, lowest on the left.',target:tq('#mine'),wait:null},
  {id:'token',title:'Show a wire',say:'Everyone starts by showing one wire. Tap your 3: a token tells the crew its number.',target:tutEl(0,8),
    wait:{type:'tap',match:a=>a.what==='tile'&&a.own&&a.id===8},ready:()=>!!G&&!!G.q&&G.q.who===0&&G.q.kind==='infoStd'},
@@ -120,7 +120,7 @@ function tutSteps(){return tutStory([
  {id:'win',title:'Defused!',say:'Every wire is cut: defused! Your last red was revealed for you. Win together, or lose together.',target:tq('#cutc'),wait:null,ready:()=>!!G&&!!G.over&&G.over.win}
 ])}
 // the story layer: every bubble is Brix (or Quill) talking: reaction, reason, then the one thing to do. All words live in story.js.
-function tutStory(steps){const wires=()=>G.st.reduce((a,s)=>a+s.w.length,0);
+function tutStory(steps){
   return steps.map(st=>{const d=STORY.tut.s[st.id];if(!d)return st;const who=d[1]==='quill'?STORY.rival.name:STORY.guide.name;const txt=d[3];
     return Object.assign({},st,{chapter:d[0],who:d[1],title:()=>who+' · '+d[2],say:typeof txt==='function'?()=>txt(wires()):txt})})}
 // ---------------------------------------------------------------- the kit hooks
