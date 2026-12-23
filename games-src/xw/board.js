@@ -8,7 +8,7 @@ var BF={on:false,sel:null,sub:null,wave:null,flyUntil:0,key:'',fkey:'',items:[],
 const R=document.documentElement;
 const v3=()=>typeof V3!=='undefined'&&V3.on&&!!V3.camera;
 const net=()=>typeof NET!=='undefined'&&NET.on;
-const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO],L:[LICO(-1),LICO(1)]};
+const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO],L:[LICO(-1),LICO(1)],H:[HICO(-1),HICO(1)]};
 const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
 const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
 const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',SA:'fly again, no attack',PR:'a dodge for the shuttle',skip:'do nothing'};   // what it gives, in a few words
@@ -71,7 +71,7 @@ function ctx(){if(!G)return 'none';if(G.winner&&!BF.wave)return 'over';
 const Q=[];let stepT=0,stepN=0,then={};
 const ms1=n=>AIDELAY<200?Math.min(n,AIDELAY*3+60):Math.round(n*(UI.speed==='slow'?1.4:UI.speed==='fast'?.6:1));
 const nmS=s=>`<b class="${mineS(s)?'y':'e'}">${esc(shortName(s))}</b>`;
-const flyW=m=>m.s===0?'holds still':m.t==='S'?`flies straight ${m.s}`:m.t==='K'?`flips around, speed ${m.s}`:m.t==='L'?`loops back over its ${m.d<0?'left':'right'}, speed ${m.s}`:`${m.t==='B'?'banks':'turns'} ${m.s} to its ${m.d<0?'left':'right'}`;   // as seen from the pilot's own seat
+const flyW=m=>m.s===0?'holds still':m.t==='S'?`flies straight ${m.s}`:m.t==='K'?`flips around, speed ${m.s}`:m.t==='H'?`turns ${m.s} and rolls round to its ${m.d<0?'left':'right'}`:m.t==='L'?`loops back over its ${m.d<0?'left':'right'}, speed ${m.s}`:`${m.t==='B'?'banks':'turns'} ${m.s} to its ${m.d<0?'left':'right'}`;   // as seen from the pilot's own seat
 // a name can be shared by two pilots: prefer the ones the log line was about (ids)
 const byN=(n,side,ids)=>{const L=G.ships.filter(s=>s.name===n),M=side==null?L:L.filter(s=>s.side===side),P=M.length?M:L;return P.find(s=>(ids||[]).includes(s.id))||P[0]};
 // the first stress a player ever sees is explained, and stays 5 s
@@ -90,6 +90,7 @@ function caption(side,t,ids){const bn=(n,k)=>byN(n,k,ids);let m;const S=n=>{cons
   if(m=t.match(/^(.+) flies a red maneuver/))return firstStress()?{h:`${tok('stress')} Stress: no actions until a green move`,a:id(m[1]),ms:5000}:{h:`Hard move: ${S(m[1])} takes ${tok('stress')} stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies a green maneuver and clears/))return {h:`Easy move: ${S(m[1])} clears ${tok('stress')} stress`,a:id(m[1])};
   if(m=t.match(/^(.+) (?:lands on|flies through) an asteroid: rolls (\w+)/))return {h:`${S(m[1])} hits a rock: ${m[2]==='hit'?'1 damage':m[2]==='crit'?'critical damage':'no damage'}`,a:id(m[1])};
+  if(m=t.match(/^(.+) flies into a debris cloud/))return {h:`${S(m[1])} hits debris: 1 stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies off the battlefield/))return {h:`${S(m[1])} flew off the mat: lost`,a:id(m[1])};
   if(m=t.match(/^(.+) is destroyed!/))return {h:`${S(m[1])} is destroyed!`,a:id(m[1])};
   if(m=t.match(/^(.+) fires .*at (.+?) \(range/)){const s=bn(m[1],side),d=bn(m[2],1-side);return {h:`${S(m[1])} shoots at ${O(m[2])}`,a:s&&s.id,d:d&&d.id,shot:1,ms:1900}}
@@ -244,7 +245,7 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
   if(BF.sel&&dialOn()){dialPlan(ship(BF.sel));return}
   if(BF.sel){const s=ship(BF.sel);const b=B(s),d=dialOf(s),sug=(UI.hints||(typeof tutStaged==='function'&&tutStaged()))?suggestDial(s):-1,pick=UI.draft[s.id];
     d.forEach((m,i)=>{const c=exColor(s,m).c;if(c==='r'&&s.stress)return;const tp=tplPoints(s,b,m,4);pathW(tp,'bfp '+c+(pick===i?' on':'')+(sug===i&&pick==null?' sug':''));
-      const p=finalPose(s,b,m);if(pick===i||(pick==null&&sug===i)||m.t==='K'||m.t==='L')ghostW(s,m,c+(pick===i?' on':''),pick===i);const om=offBoard(p,b),rk=rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,p).length>0}catch(e){}const it=item(mvLabel(m)+(sug===i?'<em class="st">★</em>':'')+(om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':'')+(aim?`<em class="tg">${SHOOT}</em>`:''),'bfm '+c+(pick===i?' on':'')+(sug===i?' sug':'')+(rk||offBoard(p,b)?' danger':''),{x:pick===i?p.x+leftOf(p.h).x*b*1.05:p.x,y:pick===i?p.y+leftOf(p.h).y*b*1.05:p.y,data:{bfm:i},label:mvWords(m)+(sug===i?', suggested':'')+(om?', leaves the mat: the ship is destroyed':rk?', hits an asteroid':'')+(aim?', ends with an enemy in your sights':''),relax:true});
+      const p=finalPose(s,b,m);if(pick===i||(pick==null&&sug===i)||'KLH'.includes(m.t))ghostW(s,m,c+(pick===i?' on':''),pick===i);const om=offBoard(p,b),rk=rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,p).length>0}catch(e){}const it=item(mvLabel(m)+(sug===i?'<em class="st">★</em>':'')+(om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':'')+(aim?`<em class="tg">${SHOOT}</em>`:''),'bfm '+c+(pick===i?' on':'')+(sug===i?' sug':'')+(rk||offBoard(p,b)?' danger':''),{x:pick===i?p.x+leftOf(p.h).x*b*1.05:p.x,y:pick===i?p.y+leftOf(p.h).y*b*1.05:p.y,data:{bfm:i},label:mvWords(m)+(sug===i?', suggested':'')+(om?', leaves the mat: the ship is destroyed':rk?', hits an asteroid':'')+(aim?', ends with an enemy in your sights':''),relax:true});
       if(sug===i&&(pick==null||(pick!==sug&&typeof tutStaged==='function'&&tutStaged())))BF.fingT=it.el});
     BF.mark[s.id]=GOLD;legend('<b class="g">●</b> easy <b class="r">●</b> hard · '+SHOOT+' enemy ahead · <b class="rk">!</b> rock · <b class="rk">off mat!</b> lost');
     setHint(pick==null?`Tap where ${esc(shortName(s))} flies`:all?'Ready? Tap <b>Fly</b>':'Tap your next ship')}
@@ -254,10 +255,10 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
 // ---- the secret dial: a grid of the moves (row = speed). Nothing is picked for you; a picked move is shown on the mat with what it gives and what it risks ----
 const AIM='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.2"/><path d="M8 1.5v4M8 10.5v4M1.5 8h4M10.5 8h4"/></svg>';   // a rival would be in my arc: gold, like the arc and the outline on the mat
 function dialOn(){return !/[?&]dial=0/.test(location.search||'')&&!(typeof tutOn==='function'&&tutOn())&&!(typeof tutStaged==='function'&&tutStaged())}
-function dialList(s){const dk=m=>m.s*10+(m.t==='L'?(m.d<0?-1:6):m.t==='K'?5:m.t==='S'?2:m.t==='B'?(m.d<0?1:3):(m.d<0?0:4));return dialOf(s).map((m,i)=>({m,i,no:exColor(s,m).c==='r'&&!!s.stress||!dialOK(s,m)})).sort((a,b)=>dk(a.m)-dk(b.m))}
+function dialList(s){const dk=m=>m.s*10+('LH'.includes(m.t)?(m.d<0?-1:6):m.t==='K'?5:m.t==='S'?2:m.t==='B'?(m.d<0?1:3):(m.d<0?0:4));return dialOf(s).map((m,i)=>({m,i,no:exColor(s,m).c==='r'&&!!s.stress||!dialOK(s,m)})).sort((a,b)=>dk(a.m)-dk(b.m))}
 function dialPick(i){UI.draft[BF.sel]=i;sfx('click');try{GX.buzz(8)}catch(e){}render()}
 function dialEl(){if(BF.dial)return BF.dial;const el=document.createElement('div');el.id='bfdial';el.hidden=true;el.innerHTML='<div class="dwin" aria-live="polite"></div><div class="dface"></div>';ov.appendChild(el);BF.dial=el;
-  el.querySelector('.dface').addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.ditem');if(!it||!BF.sel||!BF.dlist)return;const o=BF.dlist[+it.dataset.k];if(o.no&&!dialOK(ship(BF.sel),o.m)){el.querySelector('.dwd').innerHTML='<b class="bad">Drive out: speed 1 or 2</b><span>It is repaired in round 5.</span>';return}if(o.no){el.querySelector('.dwd').innerHTML=`<b class="bad">Stressed: no red moves</b><span>Fly a green move first.</span>`;return}dialPick(o.i)});return el}
+  el.querySelector('.dface').addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.ditem');if(!it||!BF.sel||!BF.dlist)return;const o=BF.dlist[+it.dataset.k];if(o.no&&o.m.t==='S'&&crit(ship(BF.sel),'shaken')){el.querySelector('.dwd').innerHTML='<b class="bad">Shaken pilot: no straight moves</b><span>Only this round.</span>';return}if(o.no&&!dialOK(ship(BF.sel),o.m)){el.querySelector('.dwd').innerHTML='<b class="bad">Drive out: speed 1 or 2</b><span>It is repaired in round 5.</span>';return}if(o.no){el.querySelector('.dwd').innerHTML=`<b class="bad">Stressed: no red moves</b><span>Fly a green move first.</span>`;return}dialPick(o.i)});return el}
 // a rival inside the arc but beyond range 3 is ahead, only too far
 function noShotWhy(s,p){const far=enemiesOf(s).map(e=>({e,r:arcReach(p,B(s),e,B(e),s.arc)})).filter(x=>x.r).sort((a,b)=>a.r.d-b.r.d)[0];return far?`${shortName(far.e)} is ahead, but too far to shoot`:'No rival ahead: no shot'}
 // what a move gives and risks, measured against the rivals where they stand now: [class, words] per line
@@ -265,7 +266,7 @@ function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,
   return [rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['',noShotWhy(s,p)],
     c==='r'?['bad','Hard move: stress, no action']:c==='g'&&s.stress?['ok','Easy move: clears stress']:t.length?['bad',t.length>1?t.length+' rivals can shoot you':shortName(t[0].e)+' can shoot you']:['ok','No rival can shoot you']]}
 function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i+(o.no?'x':'')).join(',')+'@'+[s,...enemiesOf(s),...G.rocks].map(o=>o.x.toFixed(0)+','+o.y.toFixed(0)+','+(o.h||0).toFixed(2)).join(';')+G.seed;BF.dlist=L;
-  if(BF.dkey!==key){BF.dkey=key;/* loops sit at the outer ends, left and right; the K-turn shares the right end */const lp=L.some(o=>o.m.t==='L'),dcol=m=>m.t==='L'?(m.d<0?1:7):(lp?1:0)+(m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5));const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
+  if(BF.dkey!==key){BF.dkey=key;/* loops sit at the outer ends, left and right; the K-turn shares the right end */const lp=L.some(o=>'LH'.includes(o.m.t)),dcol=m=>'LH'.includes(m.t)?(m.d<0?1:7):(lp?1:0)+(m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5));const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
       return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-m.s}">${mvLabel(m)}${rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp)}
   face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
   el.hidden=false;const m=pick!=null&&dialOf(s)[pick];

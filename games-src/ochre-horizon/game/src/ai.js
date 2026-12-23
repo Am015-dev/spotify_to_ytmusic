@@ -3,7 +3,7 @@
 // Levels: easy (misjudges a lot, never funds prizes), normal (misjudges now and then), hard (does not). The advice plays like hard.
 (function (root) {
   var OH = root.OH || require('./engine.js');
-  var ENV = typeof process !== 'undefined' ? process.env : {}, NOISE = { easy: ENV.OH_EASY ? +ENV.OH_EASY : 85, normal: ENV.OH_NOISE !== undefined ? +ENV.OH_NOISE : 15, hard: 0 }, HARD = { trw: +ENV.H_T || 0, buy: +ENV.H_B || 3.2, vp: +ENV.H_V || 1, act: +ENV.H_A || .8, opp: +ENV.H_O || .5 }, NORM = { trw: 2, buy: 3.2, vp: 1, act: .8, opp: .5 }, K = NORM, FIX = null, HINT = false;
+  var ENV = typeof process !== 'undefined' ? process.env : {}, NOISE = { easy: ENV.OH_EASY ? +ENV.OH_EASY : 85, normal: ENV.OH_NOISE !== undefined ? +ENV.OH_NOISE : 15, hard: 0 }, HARD = { trw: +ENV.H_T || 0, buy: +ENV.H_B || 3.2, vp: +ENV.H_V || 1, act: +ENV.H_A || .8, opp: +ENV.H_O || .5 }, NORM = { trw: 2, buy: 3.2, vp: 1, act: .8, opp: .5 }, K = NORM, FIX = null, HINT = false, SLIP = null;
   // w: what this plan likes. tags, production and tiles in credits on top of their plain worth
   var PLANS = {
     towns: { name: 'Towns and gardens', aim: 'cities with greenery around them', goal: 'cities', prize: 'land', tags: { city: 5, plant: 1 }, prod: { plant: .3, mc: .1 }, city: 7, green: 2 },
@@ -168,8 +168,9 @@
     for (k in PLANS) { var W = PLANS[k], v = 0; (C.tags || []).forEach(function (t) { v += (W.tags[t] || 0) * 1.5; }); ids.forEach(function (id) { var c = OH.CARDS[id]; (c.tags || []).forEach(function (t) { v += W.tags[t] || 0; }); (c.play || []).forEach(function (o) { if (o.op === 'prod' && o.n > 0) v += (W.prod[o.r] || 0) * 4; if (o.t === 'city') v += W.city * .8; if (o.t === 'greenery') v += W.green * .8; }); }); if (k === 'towns') v *= 1.35; if (v > bv) { bv = v; best = k; } }
     return best;
   }
+  // level: easy, normal, hard, or a number: how many credits it may misjudge a move by (the journey's rivals)
   function decide(level) {
-    var G = OH.G, p = OH.sideToAct(); if (p < 0) return null;
+    var G = OH.G, p = OH.sideToAct(), num = typeof level === 'number'; if (p < 0) return null; SLIP = num ? level : null; if (num) level = level > 60 ? 'easy' : level < 6 ? 'hard' : 'normal';
     FIX = gensLeft(G); K = level === 'hard' ? HARD : NORM; try { return decide2(G, p, level || 'normal'); } finally { FIX = null; K = NORM; }
   }
   function decide2(G, p, level) {
@@ -190,6 +191,8 @@
     if (G.phase === 'draft') { var bw = -1e9, pick = mv[0]; mv.forEach(function (m) { var w = cardWorth(p, m.id); if (w > bw) { bw = w; pick = m; } }); return pick; }
     if (G.phase === 'research') return { t: 'buy', ids: chooseBuys(p, P.research, Math.max(0, P.mc - 4), level) };
     if (G.phase === 'final') return mv.filter(function (m) { return m.t === 'green'; })[0] || { t: 'done' };
+    // a very easy rival of the journey also goes home early now and then
+    if (SLIP > 100 && Math.random() < (SLIP - 100) / 500 && mv.some(function (m) { return m.t === 'pass'; })) return { t: 'pass' };
     mv = mv.filter(function (m) { return m.t !== 'sell' && !(level === 'easy' && m.t === 'award'); });
     if (P.hand.length > 11 && PLANS[P.plan] !== PLANS.lab || left(G) === 0 && P.hand.length) mv.push({ t: 'sell', ids: P.hand.filter(function (id) { return left(G) === 0 && !OH.playable(p, id) || cardWorth(p, id) < 0; }).slice(0, 4) });
     // with three boxes and more there are many more moves to misjudge: a normal rival slips less there, else the advice wins too often
@@ -199,12 +202,12 @@
       if (m.t === 'award') { var A = OH.MAP.AWARDS.filter(function (a) { return a.k === m.k; })[0], top = Math.max.apply(null, OH.others(p).map(function (q) { return OH.awardMetric(q, A.m); })), me = OH.awardMetric(p, A.m); if (me <= top * 1.25 + 1 && !(last && me > top)) return { m: m, v: -1e9 }; var f = .35 + .65 * (1 - Math.min(1, gensLeft(G) / 9)); return { m: m, v: passV - 1 + 5 * units(G, p).vp * f - OH.AWARD_COST[G.awards.length] }; }
       if (m.t === 'act' && OH.card(m.id).action[m.i].do[0].op === 'reveal') return { m: m, v: passV + (G.pl[p].res[m.id] ? -5 : .8) };   // a guess about a hidden card, never a peek
       if (m.t === 'act' && OH.card(m.id).action[m.i].do[0].op === 'board') return { m: m, v: passV + 1 };   // the head start on top is hidden too
-      return { m: m, v: tryMove(m, p, 0) + (Math.random() - .5) * 2 * (level === 'normal' && Object.keys(G.x).length > 2 ? NOISE.normal * .6 : NOISE[level]) + (m.t === 'mile' ? OH.MAP.MILESTONES.some(function (x) { return x.k === m.k && x.cost; }) ? 4 : 30 : 0) };
+      return { m: m, v: tryMove(m, p, 0) + (Math.random() - .5) * 2 * (SLIP !== null ? SLIP : level === 'normal' && Object.keys(G.x).length > 2 ? NOISE.normal * .6 : NOISE[level]) + (m.t === 'mile' ? OH.MAP.MILESTONES.some(function (x) { return x.k === m.k && x.cost; }) ? 4 : 30 : 0) };
     });
     sc.sort(function (a, b) { return b.v - a.v; }); return sc[0].m;
   }
   // the advice a player asks for: how a normal rival would play this seat
-  function suggest() { HINT = true; try { return decide('hard'); } finally { HINT = false; } }
+  function suggest() { HINT = true; SLIP = null; try { return decide('hard'); } finally { HINT = false; } }
   var AI = root.OHAI = { PLANS: PLANS, choosePlan: choosePlan, suggest: suggest, chooseBuys: chooseBuys, decide: decide, value: value, gensLeft: gensLeft, cardWorth: cardWorth, left: left, placeScore: placeScore };
   if (typeof module !== 'undefined') module.exports = AI;
 })(typeof window !== 'undefined' ? window : globalThis);
