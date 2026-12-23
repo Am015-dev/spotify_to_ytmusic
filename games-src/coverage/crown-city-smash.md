@@ -60,7 +60,7 @@
 | Two monsters, variant: energy instead of stars for entering and starting in the city |  | in | variant-test.js (two monsters: 4 checks) |
 | Player count 2 to 6 |  | in | logic-test.js R5,R6,R7 |
 
-### Gift cards of the first year (2011, off by default): complete
+### Gift cards of the first year (2011, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@
 |---|---|---|---|
 | Power deck holds the base cards only | adds: these 11 cards are shuffled into the power deck; no other rule changes | in | box-test.js x1.1 |
 
-### Secret powers (2012, off by default): complete
+### Secret powers (2012, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@
 | Set-up: draw 2 keep 1 | replaces: optional variant: deal 8 cards from all monsters in play to each, draft one at a time passing left, shuffle your 8 into your deck | in | box-test.js x2.11 |
 | With the older printing | combination: the newer box also serves the two older monsters | in | box-test.js x2.12 |
 
-### Costume Party (2013, off by default): incomplete
+### Costume Party (2013, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -134,7 +134,7 @@
 | Secret powers optional rules | combination: any of them may be used instead of the set-up here | in | box-test.js x2.11 |
 | Power cards that copy or sell keep cards | exception: they do not work on costumes | in | box-test.js x3.6 |
 
-### Cult pack (2016, off by default): complete
+### Cult pack (2016, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -152,7 +152,7 @@
 | Parts can be used apart | combination: tiles without the monster, or the monster without tiles; but its secret cards require the tiles | in | box-test.js x4.9 |
 | Monster cards | combination: need the Secret powers box, and bring the cult tiles | in | box-test.js x4.9 |
 
-### Spire pack (2017, off by default): incomplete
+### Spire pack (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -171,7 +171,7 @@
 | Sweetheart card | adds: set aside until the pack monster plays its matching card; effect depends on holder; returns if the holder is out; removed if the pack monster is out | in | box-test.js x5.7,x5.8,x5.9 |
 | Used with or without the pack monster | combination: the spire works alone; monster cards need the Secret powers box; the card only with that monster | in | box-test.js x5.10 |
 
-### Curse pack (2018, off by default): incomplete
+### Curse pack (2018, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -192,7 +192,7 @@
 | Conflicting effects | exception: between curse, power and secret cards the forbidding one wins | in | box-test.js x6.7 |
 | Parts can be used apart | combination: curses and die without the monster; monster without curses; die also without secret cards | in | box-test.js x6.8 |
 
-### Rampage pack (2019, off by default): incomplete
+### Rampage pack (2019, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -215,20 +215,20 @@
 | Secret powers variant (draft) | combination: when drafting, every monster takes a form card | in | box-test.js x7.10 |
 | Used with or without the pack monster | combination: die and tokens work alone | in | box-test.js x7.6 |
 
-### Anniversary crate (2021, off by default): incomplete
+### Anniversary crate (2021, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Young lizard's part: Emberling (board, figure, counter) | 1 | 1 | in | LIST |
 | Its secret power cards | 8 | 8 | in | LIST |
-| Extra power cards only in this crate | 11 | 0 | not public: names and texts not public; the rule book calls them gift cards and the number is that of x1, so they are probably the same 11, which are in (own switch) | LIST |
+| Extra power cards only in this crate | 11 | 11 | in: the rule book calls them gift cards with a sign of their own; a photo of the fan of cards shows the costs of the 11 cards of x1 (23 Dec 2026). They have their own switch | BOOK, PHOTO |
 | Dice tray | 1 | 1 | in: the dice always lie in a tray | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Box | adds: bundles the base game, Secret powers and Costume Party with one more monster and 11 more power cards shuffled into the deck | part: every part has its own switch; whether the 11 cards are those of x1 is not confirmed | box-test.js x2.1,x3.1,x1.1 |
+| Box | adds: bundles the base game, Secret powers and Costume Party with one more monster and 11 more power cards shuffled into the deck | in: every part has its own switch | box-test.js x2.1,x3.1,x1.1 |
 
-### Menace gauge (2022, off by default): incomplete
+### Menace gauge (2022, on by default (first sides; the second and mixed sides stay a switch)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -246,7 +246,7 @@
 | Tile sides | adds: choose first side (first game), second side, or a mix at set-up; a tile is never flipped during play | in | box-test.js x9.3 |
 | Discard all cards effects | exception: tiles are removed too where an effect says so (see clarifications) | in | box-test.js x9.4 |
 
-### Mask pack (2025, off by default): incomplete
+### Mask pack (2025, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -270,7 +270,7 @@
 | Monster knocked out | adds: whoever knocks it out takes all its masks | in | box-test.js x10.13 |
 | Used with or without the pack monster and secret cards | combination: masks and challenges work alone | in | box-test.js x10.14 |
 
-### Brainjack (2025, off by default): incomplete
+### Brainjack (2025, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -299,17 +299,24 @@
 | Secret powers box | combination: the three monsters need it for their cards; keyword secret cards act like one-use cards | in | box-test.js x11.15,evo 614,evo 631,evo 636,evo 637,evo 638 |
 | Another turn, effects at the start or end of a turn | exception: not with stolen dice: it is still the turn of the other monster | in | box-test.js x11.4,x11.6 |
 
-### Stray gifts (later promo cards and monsters) (2019, off by default (1 card)): incomplete
+### Stray gifts (later promo cards and monsters) (2019, on by default (Wild Mutation and Stray gifts)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Gift card: keep, cost 5, 3 or more claws: draw 2 secret cards, keep 1 (needs Secret powers) | 1 | 1 | in | LIST |
-| Gift card from another game bundle | 1 | 0 | not public: effect not found (search, shops) | LIST |
+| Gift card: keep, cost 4: end of turn, every monster loses 1 heart unless 1 energy is paid (2014) | 1 | 1 | in | PHOTO |
+| Gift card: keep, cost 3: pay for cards with hearts (2017). Ours: never the last heart | 1 | 1 | in | PHOTO |
+| Gift card: keep, cost 4: first time at 0 hearts go on with 12 hearts and no stars (2018) | 1 | 1 | in | PHOTO |
+| Gift card: keep, cost 4: sell another monster one more roll for 1 star (2019) | 1 | 1 | in | PHOTO |
+| Gift card: keep, cost 1: 1 star for me and for another monster each turn (2022) | 1 | 1 | in | PHOTO |
+| Gift card: keep, cost 2: 1 heart more for others, 1 star or heart for me (2022) | 1 | 1 | in | PHOTO |
+| Gift card: keep, cost 4: win with a secretly chosen player (2022). Ours: not with two monsters | 1 | 1 | in | PHOTO |
 | Gift monsters with board only, no cards | not public | 0 | not public: several names listed by shops; no complete list | FORUM |
 | Video game edition gift monster (board and figure) | 1 | 0 | not public: only its picture is shown; no board or rule text found | LIST |
 | Its secret power cards | 8 | 0 | not public: functions not found | LIST |
-| Small later card sets | not public | 0 | not public: shop listings mention two more gift cards without text | FORUM |
+| Small later card sets | not public | 0 | not public: shop listings mention two more gift cards without text; places looked at: EXPANSION-RULES-GIFTS.md | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
+| Power deck | adds: the seven single gift cards are shuffled in; no other rule changes | in | box-test.js x12.2 |
 | Gift monsters | adds: play like base monsters; no own secret cards | not public: no complete list of these monsters is public; a monster without cards plays like our own monsters with secret powers off |  |
