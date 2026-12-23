@@ -46,8 +46,8 @@ function buildDamageDeck(){const d=[];const n=G&&G.ex&&G.ex.x13?'x2':'x';for(con
 const EXPS=[];// filled by exp.js
 function pilotCost(e){const us=(e.u||[]).filter(Boolean),offT=us.some(u=>UPGRADES[u].cheapT),sy=us.some(u=>UPGRADES[u].cheapSy)?4:0,off=us.find(u=>UPGRADES[u].cheap);return PILOTS[e.p].pts+us.reduce((a,u)=>a+((off&&u!==off||offT&&UPGRADES[u].slot==='T')&&UPGRADES[u].pts>0?UPGRADES[u].pts-1:UPGRADES[u].slot==='Sy'&&sy?Math.max(0,UPGRADES[u].pts-sy):UPGRADES[u].pts),0)}// a refit may make the other cards cheaper
 function squadCost(sq){return sq.reduce((a,e)=>a+pilotCost(e),0)}
-function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk||P.pod)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||(P.fac===2||P.own)&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
-const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot)||sl==='Tb'&&!!U.tow||sl==='C4'&&U.slot==='C'&&U.pts<=4||sl==='M3'&&U.slot==='Mo'&&U.pts<=3;// one slot may take three kinds of card
+function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk||P.pod||SHIPS[P.ship].huge)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||(P.fac===2||P.own)&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
+const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot)||sl==='Tb'&&!!U.tow||sl==='C4'&&U.slot==='C'&&U.pts<=4||sl==='M3'&&U.slot==='Mo'&&U.pts<=3||sl==='Wm'&&['Tp','Ms'].includes(U.slot);// one slot may take three kinds of card
 function upgradesFor(pk,ex){const P=PILOTS[pk];return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return P.u.includes(U.slot)&&(!U.ex||(ex&&ex[U.ex]))&&(!U.only||U.only(P))})}
 // a random legal squadron up to the point limit (unique names only once)
 // unique cards: a pilot and a crew card of the same character share one name (uid) and can't both be fielded [#8]
@@ -80,4 +80,5 @@ const SIZES=[
   {k:'core',n:'Core duel',d:'1 heavy fighter vs 2 light fighters',squad:(f,ex)=>f===0?CORE_DUEL[0].map(e=>({p:e.p,u:e.u.slice()})):f===1?CORE_DUEL[1].map(e=>({p:e.p,u:[]})):randomSquad(f,36,ex,n=>rnd(n))},
   {k:'sk60',n:'Skirmish 60',d:'random 60-point squadrons',squad:(f,ex)=>randomSquad(f,60,ex,n=>rnd(n))},
   {k:'std',n:'Standard 100',d:'random 100-point squadrons',squad:(f,ex)=>randomSquad(f,100,ex,n=>rnd(n))},
+  {k:'epic',n:'Epic battle 300',d:'huge ships, 300 points, a table twice as wide',squad:(f,ex)=>epicSquad(f,ex,n=>rnd(n))},
   {k:'custom',n:'Custom squads',d:'build both squadrons yourself (100 points)',squad:(f,ex)=>randomSquad(f,100,ex,n=>rnd(n))}];

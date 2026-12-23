@@ -217,7 +217,7 @@ function watchTips(me,R){const out=[];for(const s of alive().filter(x=>x.side===
     if(th.length&&!mi.length)out.push(`${nm(th[0].e)} has ${nm(s)} in its arc at range ${th[0].rg}: turn, or move out of that wedge.`);
     else if(mi.length)out.push(`${nm(mi[0].e)} is in ${nm(s)}'s arc at range ${mi[0].rg}: a short move can keep it there${th.length?' (but it can shoot back)':''}.`);
     else if(near.rg>=4)out.push(`The enemy is far away (range 4 or more): close in with a fast straight, or bank and let them come to you.`);
-    const edge=Math.min(s.x,s.y,MAT-s.x,MAT-s.y);if(edge<RANGE*1.1)out.push(`${nm(s)} is close to the edge: a fast move could fly off the mat, which destroys the ship.`);
+    const edge=Math.min(s.x,s.y,MATX-s.x,MAT-s.y);if(edge<RANGE*1.1)out.push(`${nm(s)} is close to the edge: a fast move could fly off the mat, which destroys the ship.`);
     if(s.dmg.some(x=>x.up&&DAMAGE[x.c].fix))out.push(`${nm(s)} can try to repair its damage card as its action.`)}
   if((UI.notes[R]||[]).some(n=>n.kind==='bump'&&mine(ship(n.id))))out.push('You bumped last round: pick a move whose ghost does not overlap another ship.');
   return out.slice(0,3)}

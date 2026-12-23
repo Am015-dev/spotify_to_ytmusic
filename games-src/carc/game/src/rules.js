@@ -193,13 +193,38 @@ const PAGES=[
             ['line','You have two score markers. Points move one of them.'],
             ['line','On your turn, if a marker stops on a number that ends in 5 or 0, a royal message comes.'],
             ['line','Do what it says, or take 2 points instead. The points may bring one more message.'],
-            ['line','The game moves the marker that brings a message, else the lower one.']]},
-           {id:'small3',title:'Gold and gliders',blocks:[
+             ['line','The game moves the marker that brings a message, else the lower one.']]},
+            {id:'small9',title:'Orchards',blocks:[
+             ['line','Four fruit tokens lie on each tree tile, worth 5, 4, 3 and 2.'],
+             ['line','Put a follower on the tree tile or on a tile beside it, and you may pick one token or sell.'],
+             ['line','Picking pays its value, and you keep the token. Selling 1, 2, 3 or 4 different kinds pays 3, 6, 10 or 15.'],
+             ['line','A token you still hold at the end pays 1.']]},
+            {id:'small10',title:'Peasant risings',blocks:[
+             ['line','When a rising tile is drawn, the drawer looks at his followers on towns, roads or priories, as the sign shows.'],
+             ['line','Unprotected ones go home without points. Protected ones bring 2 points each.'],
+             ['line','If he loses nobody, the next player is hit, and so on.'],
+             ['line','Protect a follower when you put it down for 4 points, or later for 2 points instead of putting one. Farmers are never hit.']]},
+            {id:'small3',title:'Gold and gliders',blocks:[
            ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
            ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],
            ['line','At the end 1 to 3 bars pay 1 each, 4 to 6 pay 2, 7 to 9 pay 3, 10 or more pay 4.'],
            ['row',()=>xpSvg('glider'),'Gliders','Instead of placing a follower, send it off the glider tile. A die says 1 to 3 tiles along the arrow.'],
-           ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
+            ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
+            {id:'small11',title:'Way markers',blocks:[
+             ['row',()=>xpSvg('signpost'),'Way markers','Each marker shows two of three ways: left, ahead, right.'],
+             ['line','When your road is finished, look where it goes on the tile after a marker. If that is a way the sign shows, the sign counts.'],
+             ['line','Signs of one kind pay 1 each, of two kinds 2 each, of all three kinds 3 each.'],
+             ['line','The road must not end on that next tile. An open road pays 1 per sign at the end.']]},
+            {id:'small13',title:'Lookout towers',blocks:[
+             ['row',()=>xpSvg('lookout'),'Lookout towers','Put your follower on the road or town of a tower tile, never on the tower.'],
+             ['line','When that road or town is finished, the tower scores first: count the nine squares round it.'],
+             ['line','The shield shows what counts: 2 per follower, 2 per banner, 3 per priory, 1 per tile with a road, or 1 per tile with town.'],
+             ['line','Farmers never score a tower.']]},
+            {id:'small14',title:'Abbeys',blocks:[
+             ['row',()=>xpSvg('abbey2'),'Abbeys','An abbey takes a monk or an abbot. You choose when you put him down.'],
+             ['line','A monk scores as in a priory.'],
+             ['line','An abbot stays to the end: 1 point for the abbey and 1 for each tile in the four straight lines from it, up to the first gap.']]},
+
 
       {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
