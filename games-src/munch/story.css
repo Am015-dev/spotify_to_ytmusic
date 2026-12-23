@@ -203,13 +203,18 @@ html.rd.ph #prompt.p2cap.hurt .p2av{display:none}
 /* ---------- laptop: line and buttons meet in the middle, between the table and my hand (the eye stays) ---------- */
 html.rd.gx:not(.ph):not(.dk-title) .gx-dock{position:absolute;left:0;right:0;bottom:var(--mineh,320px);border-bottom:2px solid var(--brass2);z-index:6}
 html.rd.gx:not(.ph) .mine{margin-top:var(--dockh,64px)}
-html.rd:not(.ph) #prompt:not(:has(>.sellbar)){display:grid!important;grid-template-columns:1fr 1fr!important;gap:2px 20px!important;align-items:center!important;max-width:1500px!important;margin:0 auto!important;padding:0!important;min-height:52px}
-html.rd:not(.ph) #prompt:not(:has(>.sellbar))>*{grid-column:1/-1}
-html.rd.rd:not(.ph) #prompt>:is(.bfline,.say){grid-column:1!important;justify-self:end;text-align:right!important;margin:0!important}
-html.rd.rd:not(.ph) #prompt .bfline{font-size:22px!important}
-html.rd.rd:not(.ph) #prompt>:is(.acts,.p2next,.p2next~.btn){grid-column:2!important;justify-self:start;margin:0!important;align-self:center!important}
-html.rd:not(.ph) #prompt.bfq>.acts{grid-row:1/span 2;flex-wrap:wrap!important}
-html.rd:not(.ph) #prompt.p2cap{grid-template-columns:minmax(52px,1fr) fit-content(calc(50% - 90px)) 140px calc(50% - 170px)!important}
-html.rd.rd.rd:not(.ph) #prompt.p2cap>*{grid-row:1!important;justify-self:start!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.p2av{grid-column:1!important;justify-self:end!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.bfline{grid-column:2!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.p2next{grid-column:3!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.p2next~.btn{grid-column:4!important}
+html.rd.rd.rd:not(.ph) #prompt:not(:has(>.sellbar)){display:flex!important;flex-flow:row wrap!important;justify-content:center!important;align-items:center!important;gap:6px 14px!important;max-width:1300px!important;min-height:92px;margin:0 auto!important;padding:0!important}
+html.rd.rd.rd:not(.ph) #prompt:not(.p2cap)>:is(.bfline,.say){flex:0 0 100%!important;order:1!important;text-align:center!important;margin:0!important}
+html.rd.rd.rd:not(.ph) #prompt .bfline{display:block!important;font-size:22px!important;color:#fff4d8!important}
+html.rd.rd.rd:not(.ph) #prompt .bfline.xtell{flex:0 1 auto!important}html.rd.rd.rd:not(.ph) #prompt:has(.xtell)::after{content:"";flex:0 0 100%;order:1;height:0;margin-top:-6px}
+html.rd.rd.rd:not(.ph) #prompt.bfq>.say{font-size:17px!important;order:0!important}
+html.rd.rd.rd:not(.ph) #prompt>.acts{flex:0 1 auto!important;order:2!important;flex-wrap:wrap!important;justify-content:center;margin:0!important;align-self:center!important}
+/* the rival's report: his face and what he did, Continue under it */
+html.rd.rd.rd:not(.ph) #prompt.p2cap{position:relative}
+html.rd.rd.rd:not(.ph) #prompt.p2cap>.bfline{flex:0 1 auto!important;max-width:1100px;text-align:center!important}
+html.rd.rd.rd:not(.ph) #prompt.p2cap:has(>.p2next)::after{content:"";flex:0 0 100%;order:1;height:0;margin-top:-6px}
+html.rd.rd.rd:not(.ph) #prompt.p2cap>.btn{order:2!important}
+html.rd.rd.rd:not(.ph) #prompt.p2cap .p2av{width:34px;height:34px}
 html:not(.ph) #dkCard.near{left:var(--nx);right:auto;top:var(--ny)}
-html.rd.rd:not(.ph) #prompt.bfq .bfline{display:block!important;color:#fff4d8!important}html.rd.rd:not(.ph) #prompt.bfq>.say{font-size:17px!important;opacity:.85}
+/* a low screen (1366x768): line and buttons in one row, the table keeps its height */
+@media (max-height:900px){html.rd.rd.rd:not(.ph) #prompt:not(:has(>.sellbar)){flex-wrap:nowrap!important;min-height:52px}html.rd.rd.rd:not(.ph) #prompt.bfq{flex-wrap:wrap!important}html.rd.rd.rd:not(.ph) #prompt:not(.p2cap):not(.bfq)>.bfline{flex:0 1 auto!important}html.rd.rd.rd:not(.ph) #prompt::after{display:none}}

@@ -1,33 +1,31 @@
 {
  "slug": "doorkick-dungeon",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "9d2e23f9",
+ "commit": "46d78287",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 773,
-   "far": 30,
-   "worst": 1916,
-   "jumps": 55,
+   "median": 338,
+   "far": 6,
+   "worst": 1147,
+   "jumps": 58,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 194,
-   "far": 5,
-   "worst": 401,
-   "jumps": 53,
-   "scrolled": 3
+   "median": 173,
+   "far": 6,
+   "worst": 381,
+   "jumps": 55,
+   "scrolled": 5
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 80,
-  "silent": 14,
-  "right": 10,
-  "who": "a small model that saw only the ten pictures; right next step in all ten"
+  "waits": 77,
+  "silent": 11
  },
- "emptyTouch": 2.5,
+ "emptyTouch": 2.6,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -36,5 +34,44 @@
   "hint": 45,
   "empty": 16.5,
   "decisions": 4544
+ },
+ "own": {
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+  "commit": "9d2e23f9",
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 773,
+    "far": 30,
+    "worst": 1916,
+    "jumps": 55,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 194,
+    "far": 5,
+    "worst": 401,
+    "jumps": 53,
+    "scrolled": 3
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 80,
+   "silent": 14,
+   "right": 10,
+   "who": "a small model that saw only the ten pictures; right next step in all ten"
+  },
+  "emptyTouch": 2.5,
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 2.5,
+   "hint": 45,
+   "empty": 16.5,
+   "decisions": 4544
+  }
  }
 }

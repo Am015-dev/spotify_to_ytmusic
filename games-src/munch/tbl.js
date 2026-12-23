@@ -96,7 +96,7 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   const row=ph&&innerHeight>=innerWidth;if(row)w=innerHeight<600?84:innerHeight<700?100:124;
   const per=innerWidth<350?2:3,paged=row&&n>per;if(paged){const p=Math.ceil((innerWidth-hd.getBoundingClientRect().left-4)/per);w=Math.min(w,innerWidth-40-(per-1)*p);hd.style.setProperty('--rdpg',p-w+'px')}  // the next page starts past the screen edge
   hd.classList.toggle('paged',paged);
-  const big=!ph&&innerWidth>=1700&&innerHeight>=1000;if(big)w=Math.min(205,Math.max(w,Math.floor((room-gap*(n-1))/n)));   // a big screen has the room for cards with their text
+  const big=!ph&&innerWidth>=1700&&innerHeight>=1000;if(big)w=Math.min(205,Math.max(150,Math.floor((Math.min(room,1420)-gap*(n-1))/n)),Math.max(w,Math.floor((room-gap*(n-1))/n)));   // at most 1420 px wide: the outer cards stay near the line   // a big screen has the room for cards with their text
   hd.classList.toggle('rdrow',row);hd.classList.toggle('scrolls',row);hd.classList.toggle('rdtxt',row&&innerHeight>=700||big&&w>=150);
   hd.style.setProperty('--rdhw',w+'px');
   hd.classList.remove('rdfan');const shortPh=ph&&!row&&matchMedia('(max-height:700px)').matches;

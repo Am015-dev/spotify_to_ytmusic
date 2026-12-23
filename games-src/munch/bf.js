@@ -192,7 +192,7 @@ function qLine(me){const q=G.q;switch(q.kind){
   case 'help':return `Help ${P(q.from).nm.split(/[ ,]/)[0]} for ${q.item!=null?cname(q.item):`${q.n} treasure${q.n===1?'':'s'}`}?`;
   case 'now':return `Play ${cname(q.card)} right now?`;case 'dodge':return 'Pay a card to outrun the curse?';case 'eat':return `Eat ${cname(q.card)}, or fight it?`;
   case 'stray':return 'Give your whole hand for this steed?';case 'trade':return `Swap your ${cname(q.get)} for ${cname(q.give)}?`;case 'rescue':return 'Caught! Use an escape card, or take it?';
-  case 'pick':return bfCap(String(q.text||'Choose one.').replace(/<[^>]+>/g,''),8);case 'ward':return 'A curse is coming! Cancel it?';case 'orc':return `${cname(q.curse)}: take it, or lose a level?`;
+  case 'pick':return bfCap(String(q.text||'Choose one.').replace(/<[^>]+>/g,''),8);case 'ward':return `Use ${cname(q.ring)} against the curse?`;case 'orc':return `${cname(q.curse)}: take it, or lose a level?`;
   case 'wild':return `${cname(q.card)}: ride it or fight it?`;case 'shed':return 'Your steed is slow. Leave it?';case 'fall':return `Let ${cname(P(me).hire)} take the fall?`;
   case 'glue':return 'Make them roll again?';case 'lawyer':return 'Swap 2 treasures for 2 new?';case 'fetch':return 'Throw it to escape?'}return 'Choose one.'}
 function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return '';const p=P(s);const mine=me>=0&&s===me&&P(me).human;
@@ -201,9 +201,9 @@ function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return 
   switch(G.phase){
     case 'setup':return vm.some(m=>m.card!=null&&!bfHarm(m)&&bfZone(m,me)==='hero')?'Tap or drag glowing cards onto your hero':cardy?'Tap or drag a curse onto a rival':'All set? Tap Ready';
     case 'window':return cardy?'Curse '+curPl().nm+'? Drag a card on them':curPl().nm+' is about to kick the door';
-    case 'main':return cardy?'Gear up, then kick the door!':'Kick the door!';
+    case 'main':return cardy?'Play glowing cards, then kick the door':'Tap the door to kick it';
     case 'after':return vm.some(m=>m.act==='trouble'&&!bfHarm(m))?'Empty room: loot, or drag a monster in':'Empty room: tap Loot';
-    case 'post':return cardy?'Gear up, then end your turn':'End your turn';
+    case 'post':return cardy?'Play glowing cards, then end your turn':'End your turn';
     case 'charity':{const t=charityTargets(P(me));const x=Math.max(0,P(me).hand.length-handLimit(P(me)));const k=`Keep ${handLimit(P(me))}: `;return t.length?k+`give ${x} to `+P(t[0]).nm:k+`discard ${x}`}   // the limit and the count, on every screen (review r2 #10)
     case 'combat':if(cb.stage==='act'&&(cb.who===me))return winning(cb)?'You’re winning! Tap Fight':'Losing! Add cards, get help, or run';
       return cardy?(cb.who===me?'Drag a card onto the fight':P(cb.who).nm+'’s fight: drag a card to meddle'):'Let the fight go on'}
