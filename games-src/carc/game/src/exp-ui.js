@@ -115,6 +115,7 @@ function xpSvg(n){
       '<circle cx="45" cy="25" r="4.4" fill="#d9b3b3" stroke="#3a1a10" stroke-width="1.4"/>'+
       '<circle cx="52" cy="32" r="1.8" fill="#3a1a10"/><path d="M55 35 L58 36" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M22 50 V55 M34 50 V55" stroke="#3a1a10" stroke-width="2.4" stroke-linecap="round"/>',
+    sling:'<path d="M6 46 L58 46" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="46" r="9" fill="#a0692e" stroke="#3a1a10" stroke-width="2.5"/><circle cx="48" cy="46" r="9" fill="#a0692e" stroke="#3a1a10" stroke-width="2.5"/><circle cx="16" cy="46" r="3" fill="#5a3a1a"/><circle cx="48" cy="46" r="3" fill="#5a3a1a"/>'+'<path d="M20 26 Q32 6 44 26" fill="none" stroke="#3a1a10" stroke-width="2.5" stroke-linecap="round"/><path d="M22 26 Q32 14 42 26 Q32 36 22 26 Z" fill="#c9a66b" stroke="#3a1a10" stroke-width="2"/><circle cx="32" cy="24" r="5" fill="#8f8f8f" stroke="#3a1a10" stroke-width="2"/>',
     flea:'<circle cx="32" cy="32" r="29" fill="#7a1c1c" stroke="#3a1a10" stroke-width="3.5"/>'+
       '<ellipse cx="32" cy="36" rx="9" ry="12" fill="#3a1a10"/><circle cx="32" cy="22" r="4.5" fill="#3a1a10"/>'+
       '<path d="M23 30 L14 26 M41 30 L50 26 M23 38 L14 42 M41 38 L50 42 M24 46 L17 52 M40 46 L47 52" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>',
@@ -823,6 +824,24 @@ function wplagSpots(){
     xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Home','Take this follower home',()=>performMove(m,s))}
   placeOverlay()}
 function plagueCam(){if(!myTurn('wplag'))return;const s=sideToAct();tweenView(frameCells(validMoves(s).map(m=>unkey(G.sk[m.s])),GLOWMIN(),CAMMAX()),400)}
+// step 'swapw' (switch sl): a glow on each own follower that may take the rival's place; label 'This one'
+function swapSpots(){document.querySelectorAll('.swap-ring').forEach(e=>e.remove());   // a ring on the rival whose place is at stake
+  if(!G||!G.fair||G.step!=='swapw'||!myTurn('swapw'))return;
+  const s=sideToAct(),T=G.fair.tgt,[rx,ry]=spotWorld(G.sk[T.s],G.sl[T.s]),ring=document.createElement('div');ring.className='spotring swap-ring';ring.style.pointerEvents='none';ring.style.setProperty('--c',PCOL[T.p]);addOv(ring,rx,ry);
+  for(const m of validMoves(s).filter(m=>m.act==='swapw'&&m.from==='map'&&m.s!=null&&G.sk[m.s]!=null)){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,s,wx,wy,pcHtml(FIGICON[m.k]||'meeple',s),'This one','Put this follower in the rival’s place',()=>performMove(m,s))}
+  placeOverlay()}
+// the camera frames the rival's tile and the tiles of the own followers that may swap
+function swapCam(){if(!G||!G.fair||!myTurn('swapw'))return;const s=sideToAct(),cells=[unkey(G.sk[G.fair.tgt.s])];
+  for(const m of validMoves(s))if(m.act==='swapw'&&m.from==='map'&&m.s!=null&&G.sk[m.s]!=null)cells.push(unkey(G.sk[m.s]));
+  tweenView(frameCells(cells,GLOWMIN(),CAMMAX()),400)}
+// the swap hand: a picture button per follower in the supply that may swap, and 'No swap'
+function swapHand(h){
+  const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='swapw'&&m.from==='sup');
+  const btns=ms.map(m=>`<button type="button" class="swapk" data-k="${m.k}" aria-label="Swap in ${FIGN[m.k]}">${fi(FIGICON[m.k]||'meeple',s)}</button>`).join('');
+  h.innerHTML=`<div class="supply" aria-label="Swap a follower in">${btns}</div><button id="hskip" type="button">No swap</button>`;
+  h.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>performMove({act:'swapw',from:'sup',k:b.dataset.k},s));
+  h.querySelector('#hskip').onclick=()=>performMove({act:'swapw',no:1},s)}
 // the camera shows the whole wheel, the board tiles it sits on, then goes back (called by the tray button data-k 'crown')
 function wheelCam(){boardCam(4,4,150)}
 // the camera shows a whole start board of w by h tiles, on a PC larger than the map if need be (cmax: the largest cell)
@@ -1073,6 +1092,11 @@ function xpAI(m,s,end){
     capend:`${who(s)} sends a follower from the capital.`,
     crown:`${who(s)} puts a follower on the wheel.`,
     wplag:`${who(s)} takes a follower home.`,
+    fairk:`${who(s)} picks a fair game.`,
+    throw:`${who(s)} throws a stone.`,
+    swapw:m.no?`${who(s)} does not swap.`:`${who(s)} swaps a follower.`,
+    toss:`${who(s)} throws.`,
+    grab:`${who(s)} tries to catch.`,
     pyr:`${who(s)} scores an acrobat stack.`,
     tower:`${who(s)} builds a tower floor.`,
     top:`${who(s)} puts a follower on the tower.`,
@@ -1213,6 +1237,17 @@ function robPanel(){
   p.innerHTML=`<h3 class="bzh">Robber</h3><p class="bzl">Put your robber beside a rival. He takes half of their next points.</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+// step 'fairk' (switch sl): the player picks the game of the fair; one button per kind the engine offers
+const FAIR_KIND_TXT={aim:'Aim: nearest to the tent gets 5',knock:'Knock down: hit figures go home',swap:'Swap: take a rival’s place',catch:'Catch: throw to the next player'};
+function fairPanel(){
+  let p=$('#fairp');
+  if(!G||!G.fair||G.step!=='fairk'||G.over||UI.show||!myTurn('fairk')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='fairp';p.setAttribute('role','group');p.setAttribute('aria-label','The fair');document.body.appendChild(p)}
+  const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='fairk');
+  const btns=ms.map(m=>`<button type="button" class="rbb" data-kind="${m.kind}"><span>${esc(FAIR_KIND_TXT[m.kind]||m.kind)}</span></button>`).join('');
+  p.innerHTML=`<h3 class="bzh">The fair</h3><p class="bzl">Which game do we play?</p><div class="bzbtns">${btns}</div>`;
+  p.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>performMove({act:'fairk',kind:b.dataset.kind},s));
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 
 // ---------- the fever (switch pl): outbreak and flea tokens on the map, the flea step, the flee tray button ----------

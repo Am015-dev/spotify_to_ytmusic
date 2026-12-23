@@ -14,12 +14,12 @@ function slingLine(){return UI.sling?'Tap again to let go.':'Tap where you aim.'
 
 // the ring's place: the formula, or in reduced motion the same formula jumping every 700 ms
 function slingLoop(){const S=UI.sling;if(!S)return;const el=performance.now()-S.t0,t=UI.reduce?Math.floor(el/700)*.7:el/1000;
-  S.rx=S.x+85*Math.sin(t*2.1);S.ry=S.y+60*Math.sin(t*2.9+1);S.ring.setAttribute('cx',S.rx.toFixed(1));S.ring.setAttribute('cy',S.ry.toFixed(1));S.raf=requestAnimationFrame(slingLoop)}
+  S.rx=S.x+85*Math.sin(t*2.1);S.ry=S.y+60*Math.sin(t*2.9+1);for(const q of S.rings){q.setAttribute('cx',S.rx.toFixed(1));q.setAttribute('cy',S.ry.toFixed(1))}S.raf=requestAnimationFrame(slingLoop)}
 
 function slingDraw(){const S=UI.sling,w=$('#world'),el=document.createElementNS(SLNS,'svg');
   el.setAttribute('class','sling-svg');el.setAttribute('width','1');el.setAttribute('height','1');el.setAttribute('style','position:absolute;left:0;top:0;overflow:visible;z-index:6;pointer-events:none');
-  el.innerHTML='<ellipse cx="'+S.x+'" cy="'+S.y+'" rx="85" ry="60" fill="none" stroke="'+SLOUT+'" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/><path d="M'+(S.x-10)+' '+S.y+'h20M'+S.x+' '+(S.y-10)+'v20" stroke="'+SLOUT+'" stroke-width="3"/><circle class="sl-ring" r="17" fill="none" stroke="'+SLOUT+'" stroke-width="4"/>';
-  w.appendChild(el);S.el=el;S.ring=el.querySelector('.sl-ring')}
+  el.innerHTML='<ellipse cx="'+S.x+'" cy="'+S.y+'" rx="85" ry="60" fill="none" stroke="#fff3dc" stroke-width="2" stroke-dasharray="4 6" opacity=".7"/><path d="M'+(S.x-10)+' '+S.y+'h20M'+S.x+' '+(S.y-10)+'v20" stroke="#fff3dc" stroke-width="6"/><path d="M'+(S.x-10)+' '+S.y+'h20M'+S.x+' '+(S.y-10)+'v20" stroke="'+SLOUT+'" stroke-width="3"/><circle class="sl-ring" r="17" fill="none" stroke="'+SLOUT+'" stroke-width="7"/><circle class="sl-ring" r="17" fill="rgba(255,210,74,.25)" stroke="#ffd24a" stroke-width="3.5"/>';
+  w.appendChild(el);S.el=el;S.rings=[...el.querySelectorAll('.sl-ring')]}
 
 function slingStop(){const S=UI.sling;UI.sling=null;if(S&&S.raf)cancelAnimationFrame(S.raf);if(S&&S.el&&S.el.remove)S.el.remove();document.querySelectorAll('.sling-svg').forEach(e=>e.remove())}
 
@@ -52,7 +52,7 @@ function meterHand(h){const toss=G.step==='toss';if(!toss&&G.step!=='grab')retur
   tick()}
 
 // a stone flies in 500 ms with an arc, then a dust ring 300 ms; returns the time in ms (reduced: only the dot, 0 ms)
-function throwFx(e){const w=$('#world'),F=G.fair,[fx0,fy0]=F?unkey(F.k):[e.x/100-.5,e.y/100-.5],x0=(fx0+.5)*100,y0=(fy0+.5)*100,x1=100*e.x,y1=100*e.y;
+function throwFx(e){const w=$('#world'),F=G.fair?G.fair.k:UI.fairK,[fx0,fy0]=F?unkey(F):[e.x/100-.5,e.y/100-.5],x0=(fx0+.5)*100,y0=(fy0+.5)*100,x1=100*e.x,y1=100*e.y;
   const mk=(cls,css)=>{const d=document.createElement('div');d.className=cls;d.style.cssText='position:absolute;pointer-events:none;'+css;w.appendChild(d);return d};
   if(e.kind==='aim')mk('aim-dot','left:'+(x1-5)+'px;top:'+(y1-5)+'px;width:10px;height:10px;border-radius:50%;background:'+PCOL[e.p]+';border:2px solid '+SLOUT);
   if(UI.reduce)return 0;
