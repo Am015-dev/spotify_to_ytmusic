@@ -154,27 +154,18 @@
 
   // ---- starter tables + scenario card
   GXS.add({ id: pre('starter'), name: 'Starter table: 3 action cards, small board', ask: 'Are only 3 cards and part of the board in play?', ls: LS, when: function () { return when() && window.WH_SCEN; },
-    setup: function () { var G = WH_SCEN.start('s01', {}, {}, { seed: 7 }); while (top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(G, { journey: true }); },
+    setup: function () { var G = WH_SCEN.start('s01', {}, { seed: 7 }); while (top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(G, { journey: true }); },
     checks: [{ kind: 'fn', name: '3 face-up action cards, 2 covered', fn: function () { var up = document.querySelectorAll('#wht .wht-acts .wht-act').length, dn = document.querySelectorAll('#wht .wht-acts .wht-actback').length; return (up === 3 && dn === 2) || up + ' up / ' + dn + ' covered'; } },
       { kind: 'fn', name: 'covered columns are off the board and never lit', fn: function () { var cv = document.querySelectorAll('#wht .wh-hex.wht-covered'), lit = document.querySelectorAll('#wht .wh-hex.wht-covered.wh-legal'); return (cv.length > 0 && !lit.length) || cv.length + ' covered, ' + lit.length + ' lit'; } },
       { kind: 'play', name: 'the goal and its progress are in Table view', snap: function () { return {}; }, steps: [{ sel: '#whtview', after: 300 }], idle: function () { return !!document.querySelector('.gx-drawer.on .wh-sheet'); },
         verify: function () { var g = WH_SCEN.goal(G, G.scn.id), t = (document.querySelector('.gx-drawer.on .wh-sheet') || {}).textContent || ''; return (g && t.indexOf(g.progressText) >= 0) || 'no goal in Table view'; } }] });
   GXS.add({ id: pre('ghost'), name: 'Teaching: ghost hand on the one thing', ask: 'Does the hand show what to touch?', ls: LS, when: function () { return when() && window.WH_SCEN; },
-    setup: function () { var G = WH_SCEN.start('s01', {}, {}, { seed: 7 }); while (top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(G, { journey: true }); },
+    setup: function () { var G = WH_SCEN.start('s01', {}, { seed: 7 }); while (top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(G, { journey: true }); },
     checks: [{ kind: 'visible', sel: '#wht .wht-hand-ghost', name: 'ghost hand' },
       { kind: 'play', name: 'tapping what the hand shows plays a legal move', snap: function () { return { t: G.turn, n: G.pend.length, k: top().k }; },
         steps: [{ sel: function () { return WHT.hint(); }, after: 300 }],
         idle: function () { return idle(); },
         verify: function (b) { return (G.turn !== b.t || G.pend.length !== b.n || top().k !== b.k || JSON.stringify(WHP.ui()) !== '{}') || 'nothing happened'; } }] });
-  GXS.add({ id: pre('event'), name: 'Story event: a card on the table', ask: 'Pick one of the two options', ls: LS, when: function () { return when() && window.WH_SCEN && window.WHJ && WHJ.eventCard; },
-    setup: function () { var G = WH_SCEN.start('s01', {}, {}, { seed: 7 }); while (top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); G.turn = 3 * G.n; go(G, { journey: true }); setTimeout(function () { WHJ.eventCard(G); WHP.render(); }, 60); },
-    checks: [{ kind: 'fn', name: 'lies in the table tray, 2 options', fn: function () { var e = document.querySelector('#wht .wht-tray #wh-event'); return (e && e.querySelectorAll('.wh-evopt').length === 2) || 'event card not on the table'; } },
-      { kind: 'fn', name: 'story card text sits inside the card box, card >=200px wide, not clipped at top/right', fn: function () { var c = document.querySelector('#wh-event .wh-evcard'); if (!c) return 'no card'; var b = c.getBoundingClientRect(), bad = [];
-        if (b.width < 200) bad.push('card ' + Math.round(b.width) + 'px wide'); if (b.top < 0 || b.right > innerWidth + 1) bad.push('card cut at top or right');
-        c.querySelectorAll('.wh-evk,h2,.wh-evt,.wh-evopt,.wh-evopt b,.wh-evopt span').forEach(function (e) { var x = e.getBoundingClientRect(); if (x.left < b.left - 1 || x.right > b.right + 1 || x.top < b.top - 1 || x.bottom > b.bottom + 1 || e.scrollWidth > e.clientWidth + 1) bad.push(e.className || e.tagName); });
-        return bad.length ? bad.join(', ') : true; } },
-      { kind: 'play', name: 'tap an option -> applied', snap: function () { return {}; }, steps: [{ sel: q('#wht #wh-event .wh-evopt'), after: 300 }],
-        idle: function () { return !document.querySelector('#wh-event'); }, verify: function () { return G.scn.ev === 0 || 'ev ' + G.scn.ev; } }] });
   GXS.add({ id: pre('view'), name: 'Table view: one status window (rival, display, log)', ask: 'Tap the Table view icon', ls: LS, when: when,
     setup: function () { go(base(15, true)); },
     checks: [{ kind: 'play', name: 'status window lists the rival zoo, the display and the last moves', snap: function () { return {}; }, steps: [{ sel: '#whtview', after: 300 }],

@@ -107,6 +107,32 @@ const PAGES=[
   ['row',rbFood('any'),'New dice, new birds','With 1 or 3 birds in the forest or wetland, you may first pay 1 food to throw all dice again, or to renew the birds for sale.'],
   ['line','Trades: a card for food. A card or a food for an egg. An egg or a nectar for a card.'],
   ['line','You can also play with these mats alone.']]},
+ {id:'x3',title:'Extra box: Eastern birds',blocks:[
+  ['line','90 birds and 11 bonus cards, enough for a game of 1 or 2 without any others. The bonus card for names from the sky stays out.'],
+  ['row',rbBird('dapper-weaver'),'New powers','Push your luck with dice or cards, give a card away, use a neighbour’s power, score a bonus card early.'],
+  ['row',rbFood('nectar'),'With nectar','A bird that stores any food may store nectar too: then it is not lost.'],
+  ['line','Solo: when a power of yours gives something away, the Flock stores 2 tokens for it (1 if it would have to pay). At the end 5, 4 or 3 tokens make an egg, by level.']]},
+ {id:'x6',title:'Extra box: Hummingbird Garden',blocks:[
+  ['line','111 birds, 8 bonus cards, 8 round goals, 40 small hummingbirds and nectar, which pays for any food. Here nectar is not lost.'],
+  ['row',rbBird('larch-hermit'),'After you use a row','Its birds work first. Then, if the place at its left end is empty, attract a hummingbird from the garden and get its gift. If the place is full, return that hummingbird to the garden.'],
+  ['row',()=>groupIcon('mango'),'Return one','Its group goes 1 step up on your board. Lay it on another hummingbird and you may move that one’s group instead.'],
+  ['row',rbCube,'The five tokens','Each starts at −3 and can climb to 10 points. A marked step gives one more hummingbird action. A full group passes its step to any other.'],
+  ['line','When a turn ends the garden is filled up. When a round ends all five are new.'],
+  ['line','Hummingbirds count as birds for goals and bonus cards that look at beaks. A place without one never counts as the next free space.'],
+  ['line','You can play with the birds alone, or one turn shorter each round. With 6 or 7 players the hummingbirds stay in the box.']]},
+ {id:'pair',title:'The pair map (2 players)',blocks:[
+  ['line','Each bird you play also puts a token on the map: on a free space of that habitat that fits the bird.'],
+  ['row',rbNest('ground'),'It fits by','its nest, a food you paid, its wings (50 cm or more, or under), or the way it looks.'],
+  ['row',rbCube,'Gifts','9 spaces give a food, an egg or a card.'],
+  ['line','No space, or none you like? Keep the token. Later it buys new dice or new birds, once.'],
+  ['line','Goals count tokens: only the leader scores, 2, 3, 4 and 5 points. The other one starts the next round.'],
+  ['line','At the end: 1 point for each token in your largest group.']]},
+ {id:'big',title:'The big table (6 or 7 players)',blocks:[
+  ['line','Two groups, each with its own birds for sale, deck and feeder. You see the ones of your group.'],
+  ['line','Two players are at work at a time, one of each side. A power that gives something to the other one works when that turn is over.'],
+  ['row',()=>kindIcon('pink'),'Pink birds','Never work for a player who is at work.'],
+  ['table',[['Round','1st','2nd','3rd','4th','5th'],['1','5','2','1','',''],['2','6','3','2','1',''],['3','7','4','3','2','1'],['4','8','5','4','3','2']]],
+  ['line','Ties are friendly: all get the full points, and the next place is still paid.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Numbers and powers follow a published bird card game, counted card by card.'],
   ['line','The birds, names, pictures and wing widths are ours, and so are the words the four name cards look for, and the Flock’s cards.'],

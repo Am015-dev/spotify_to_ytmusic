@@ -7,6 +7,7 @@ VTD.GOOD_NAME = { brick: 'brick', food: 'grain', tool: 'tools', wine: 'wine', cl
 VTD.PRICE = { brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 };      // storehouse roof prices: buy and sell
 VTD.CITY_COIN = { brick: 1, food: 2, tool: 3, wine: 4, cloth: 5 };  // building coins per house already there + this one
 VTD.BONUS_COIN = { brick: 2, food: 2, tool: 2, wine: 2, cloth: 1 }; // coin side of the region markers: every good 2 coins, only cloth 1 (said in so many words in the rule book of the salt box)
+VTD.SQUARE_VP = 7; VTD.INCENSE_COINS = 5;   // special squares of the Great River
 VTD.MARKERS = { brick: 3, food: 6, tool: 6, wine: 5, cloth: 4 };   // all 24 region markers in the box
 VTD.RICH_COINS = [25, 26, 27, 28, 29];   // "start with coins, no goods" option, in turn order
 VTD.SLOTS = 12; VTD.HOUSES = 15; VTD.DISPLAY = 7; VTD.TRADE_KINDS = 2; VTD.TRIBUNE_FREE = 3; VTD.COLONIST_COINS = 5; VTD.MERCATOR_COINS = 3;
@@ -72,13 +73,15 @@ SMALL.ROUTES.push({"id":"k62","t":"sea","a":"akeila","b":"ravella"});   // the 2
 VTD.MAPS = { small: SMALL, large: LARGE };
 VTD.MAP_NAME = { small: 'Small map', large: 'Large map' };
 VTD.mapsFor = function (np) {   // first = the normal one; then the maps of the expansions (maps-x.js) for this number of players
-  var l = np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];   // 6 players: teams only
+  if (np < 2) { np = 2; var solo = 1; }   // alone against Nemo: every map
+  var l = solo ? ['small', 'large'] : np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];   // 6 players: teams only
   for (var id in VTD.MAPS) { var m = VTD.MAPS[id]; if (m.np && np >= m.np[0] && np <= m.np[1]) l.push(id); }
   return l;
 };
 VTD.mapName = function (id) { return VTD.MAP_NAME[id] || VTD.MAPS[id].n; };
 // CAPITAL = the town nobody builds in; START = where new carts (L) and ships (S) come into play
-// M = the map itself, with its own rules: share (any number of ships on one lane), shipSteps, forts
+// M = the map itself, with its own rules: share (any number of ships on one lane), shipSteps, forts; tax (coins more), any (region with a free bonus good), wait + HARB (the ship waits
+// for the first harbour house), flood (regions down the river), SQ (squares for one ship each), INC (regions that feed the incense square)
 VTD.useMap = function (id) { var m = VTD.MAPS[id], cap = m.CITIES.filter(function (c) { return !c.L; }).map(function (c) { return c.id; }); VTD.CAPITAL = cap[0]; VTD.START = m.START || { L: [cap[0]], S: [cap[0]] }; VTD.map = id; VTD.M = m; VTD.PROVS = m.PROVS; VTD.CITIES = m.CITIES; VTD.ROUTES = m.ROUTES; };
 VTD.useMap('small');
 root.VTD = VTD;

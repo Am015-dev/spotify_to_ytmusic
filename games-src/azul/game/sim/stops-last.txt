@@ -7,7 +7,7 @@ stop                        skill          Easy  Medium  Hard   rounds  broken
  5 Room to breathe          21 43 84        95%     70%     56%   5.0    10.7
  6 The keeper's gate       *24 45 85        86%     68%     50%   5.0    11.9
 - The Kiln Hall
- 7 Three at the bench       13 32 42        87%     56%     44%   5.0    10.0
+ 7 Three at the bench       13 30 40        87%     66%     45%   5.0    9.6
  8 Whole colours            20 44 86        91%     71%     54%   5.0    11.8
  9 Garnet's tongs           19 42 88        93%     72%     51%   5.0    12.6
 10 Five bells               30 53 88        87%     64%     46%   5.0    9.4
@@ -23,11 +23,11 @@ stop                        skill          Easy  Medium  Hard   rounds  broken
 - The Sun Hall
 19 The bare wall            38 57 90        80%     50%     36%   5.0    11.0
 20 A letter delivered       39 59 94        83%     55%     46%   5.0    8.3
-21 Four at the table        36 57 98        74%     35%     30%   5.0    6.1
+21 Four at the table        36 50 88        74%     53%     44%   5.0    6.5
 22 The heart stone          33 50 89        79%     53%     39%   5.0    12.3
 23 The night before         28 45 97        74%     45%     34%   5.4    11.5
 24 The last tile           *38 55 94        76%     44%     29%   5.0    10.4
 easy: by place 93% > 88% > 81% > 78%
-medium: by place 72% > 64% > 60% > 47%
-hard: by place 57% > 48% > 45% > 36%
+medium: by place 72% > 66% > 60% > 50%
+hard: by place 57% > 49% > 45% > 38%
 tiles broken on the whole way (Medium): 256; 300 games per cell

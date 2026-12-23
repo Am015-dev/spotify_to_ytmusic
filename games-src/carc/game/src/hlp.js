@@ -56,7 +56,7 @@ const HLP_RULES=[
  {phase:'figx',title:'Only with your own',text:'Both need your own follower on that same road, town or field first.',pic:()=>hpics([['meeple','Yours'],['mason','Mason']])},
  {phase:'nofig',title:'Nothing free',text:'Every road, town and field on this tile already has a follower. Tap Skip.',pic:()=>hpics([['lock'],'>',['skip','Skip']])},
  {phase:'nofig',title:'Followers come back',text:'Close a feature and its followers return. You start with seven.',pic:()=>hpics([['meeple','Waiting'],'>',['home','Home']])},
- {title:'House rules',text:'The first player always starts. A mason’s extra turn counts even if that tile finishes the road or town.',pic:()=>hpics([['tap','Seat 1 starts']])}
+ {title:'House rules',text:'Who starts is drawn. A mason’s extra turn counts even if that tile finishes the road or town.',pic:()=>hpics([['tap','Starter drawn']])}
 ];
 // ---------------------------------------------------------------- the advice: the normal computer's own pick
 const HLPS={key:'',plan:null};

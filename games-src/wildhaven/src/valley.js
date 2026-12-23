@@ -15,13 +15,11 @@ var WH_PLACE = (function () {
   var SH = 'rgba(40,34,20,.18)', eye = function (x, y) { return E(x, y, 1.7, 1.9, '#241a12'); };
 
   /* ---- animals and people: the ones of the cards (toyworld.js), placed as pictures. n = card number or name, h = height, feet on (0,0) ---- */
-  var HERD = { deer: [443, 92], tortoise: [471, 40], zebra: [429, 80], giraffe: [428, 122], elephant: [426, 78], lion: [402, 62], tiger: [407, 60], flamingo: [497, 92], penguin: ['penguin', 72], bear: ['polar', 62], owl: [512, 76], croc: [469, 38], ape: ['chimp', 72], goat: [519, 74] };
+  var HERD = { deer: [443, 92], tortoise: [471, 40], zebra: [429, 80], giraffe: [428, 122], elephant: [426, 78], lion: [402, 62], tiger: [407, 60], flamingo: [497, 92], penguin: ['penguin', 72], bear: ['polar', 62], owl: [512, 76], croc: [469, 38], ape: ['chimp', 72], goat: [519, 74], chameleon: [477, 40] };
   function still(stem, w, h) { return '<image href="' + WHART.url(stem) + '" x="' + n1(-w / 2) + '" y="' + n1(-h) + '" width="' + n1(w) + '" height="' + n1(h) + '"/>'; }
   var AN = {}; Object.keys(HERD).forEach(function (k) { AN[k] = function () { var b = WH_WORLD.box(HERD[k][0]), h = HERD[k][1]; return still('c-' + HERD[k][0], h * b[2] / b[3], h); }; });
   function animal(k) { var b = WH_WORLD.box(HERD[k][0]); return { src: WHART.url('c-' + HERD[k][0]), ar: b[2] / b[3] }; }
   function people(k) { return { src: WHART.url('w-' + (WH_WORLD.cast[k] ? k : 'pip')), ar: 96 / 138 }; }
-  function flag() { return { src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -120 98 125" width="294" height="375">' + E(0, 0, 16, 4, SH) + R(-10, -8, 20, 8, '#c99a6c', 3) + L('M0 -6V-112', '#a5785a', 5) + E(0, -114, 5.5, 5.5, '#f7c23c') + S('M2 -110q22 -9 44 0t30 -2v42q-16 6 -32 0t-42 2z', '#ee6a4c') + S('M2 -110q22 -9 44 0t30 -2v8q-16 6 -32 0t-42 2z', '#f58a6c') + E(38, -80, 15, 3.5, '#5b4a6e') + R(29, -98, 18, 18, '#5b4a6e', 2) + R(29, -86, 18, 4, '#f7c23c') + '</svg>'), ar: 98 / 125 }; }
-
   /* ---- things of the valley ---- */
   var tree = function (x, y, k, c) { c = c || '#85bb69'; return at(x, y, k, 1, E(4, 1, 17, 5, SH) + R(-3, -16, 6, 16, '#b17a47') + E(0, -30, 17, 18, c) + E(-6, -36, 9, 9, 'rgba(255,255,255,.2)') + E(7, -22, 9, 7, 'rgba(20,50,20,.16)')); };
   var pine = function (x, y, k, c, snow) { c = c || '#4da66c'; return at(x, y, k, 1, E(3, 1, 15, 4, SH) + R(-2.5, -10, 5, 10, '#a77142') + P([[-16, -8], [16, -8], [0, -32]], c) + P([[-12, -23], [12, -23], [0, -45]], c) + P([[-8, -37], [8, -37], [0, -56]], c) + (snow ? P([[-8, -37], [-3, -40], [1, -36], [5, -40], [8, -37], [0, -56]], '#fff') + P([[-12, -23], [-6, -27], [0, -23], [6, -27], [12, -23], [7, -32], [-7, -32]], '#f3f9fc') + P([[-16, -8], [-8, -12], [0, -8], [8, -12], [16, -8], [10, -17], [-10, -17]], '#e6f1f6') : '')); };
@@ -90,11 +88,10 @@ var WH_PLACE = (function () {
   function mottle(o, x0, y0, x1, y1, c, seed, n) { var r = rng(seed), s = ''; for (var i = 0; i < n; i++) s += E(x0 + r() * (x1 - x0), y0 + r() * (y1 - y0), 26 + r() * 60, 8 + r() * 14, c); return s; }
 
   /* ================= laptop: 2048 x 1000 ================= */
-  var ws = []; for (var i = 0; i < 24; i++) ws.push([Math.round(128 + i * 78), Math.round(778 + 92 * Math.sin(i * Math.PI / 2 + .2) + 14 * Math.sin(i * 1.7))]);
-  for (i = 0; i < 21; i++) ws.push([Math.round(1920 - i * 81), Math.round(318 + 74 * Math.sin(i * Math.PI / 2 + .25) + 12 * Math.sin(i * 1.3))]);
+  var ws = [[150, 806], [312, 700], [474, 796], [640, 716], [806, 800], [986, 704], [1176, 792], [1520, 752], [1870, 742], [1870, 372], [1610, 306], [1270, 386], [950, 318], [566, 382], [262, 322]], bx = 1870;   // the road: four stops at the gate, three in the town, four over the river, two in the snow, two in the park
   var wide = build({ wide: 1, wet: [[488, 578]], sky: 176, w: 2048, h: 1000, free: 40, pave: 30, bleed: '#b8db8b', start: [30, 850], stops: ws,
-    signs: [[400, 988], [1040, 988], [1640, 988], [1690, 74], [1085, 74], [470, 74]],
-    boss: { 7: [ws[7][0], ws[7][1] - 52, 128], 15: [ws[15][0], ws[15][1] - 52, 128], 23: [ws[23][0] + 66, ws[23][1] - 40, 128], 30: [ws[30][0], ws[30][1] - 54, 122], 37: [ws[37][0], ws[37][1] + 176, 122], 44: [ws[44][0] - 92, ws[44][1] + 42, 136] },
+    signs: [[400, 988], [1040, 988], [1700, 988], [1085, 74], [470, 74]],
+    boss: { 3: [716, 690, 128], 6: [1254, 768, 128], 8: [1966, 726, 128], 10: [1610, 246, 118], 12: [950, 258, 118], 14: [168, 402, 136] },
     draw: function (o) {
       var B = -700, Z = 2748, s = R(B, -600, Z - B, 760, '#c7e9f7') + E(610, 42, 40, 40, '#ffe8ab') + cloud(300, 40, 1) + cloud(820, 70, .7) + cloud(1420, 44, .9) + cloud(1900, 80, .8), r = rng(5);
       // far hills and the winter mountains
@@ -111,7 +108,7 @@ var WH_PLACE = (function () {
       s += S(bank, '#ab975f', ' transform="translate(0 10)"') + S(bank, '#dbc694', ' transform="translate(0 -5)"') + S(bank, '#74c0e3') + S('M688 486q230 14 342 2q170 -14 312 0q26 20 6 36q-26 18 -4 38q-170 -16 -344 -4q-150 12 -306 6q-22 -18 -2 -38q20 -20 -4 -40z', '#cfe9f5');
       for (var i = 0; i < 46; i++) { var wx = -20 + r() * 2080, wy = 506 + r() * 50; if (wx < 690 || wx > 1330) s += wave(wx, wy); }
       s += P([[720, 520], [790, 508], [850, 524], [800, 538], [735, 536]], '#fff') + P([[980, 512], [1060, 506], [1090, 522], [1010, 532]], '#fff') + P([[1180, 526], [1250, 514], [1300, 530], [1220, 542]], '#fff');
-      var a = ws[23], b = ws[24]; s += R(a[0] - 60, 470, 116, 116, '#a19a8d', 6) + R(a[0] - 60, 462, 116, 108, '#d9d0bf', 6) + E(a[0] - 2, 586, 38, 16, '#52a1c9') + [0, 1, 2, 3, 4].map(function (k) { return R(a[0] - 64, 466 + k * 24, 10, 15, '#c3baa7', 2) + R(a[0] + 50, 466 + k * 24, 10, 15, '#c3baa7', 2); }).join('');
+      var a = [bx + 2]; s += R(a[0] - 60, 470, 116, 116, '#a19a8d', 6) + R(a[0] - 60, 462, 116, 108, '#d9d0bf', 6) + E(a[0] - 2, 586, 38, 16, '#52a1c9') + [0, 1, 2, 3, 4].map(function (k) { return R(a[0] - 64, 466 + k * 24, 10, 15, '#c3baa7', 2) + R(a[0] + 50, 466 + k * 24, 10, 15, '#c3baa7', 2); }).join('');
       var c = Scene(o);
       // meadow: the first small zoo
       c.near(60, 640, Q.hut, 1.25); c.near(236, 640, Q.penDeer, 1.1); c.near(500, 640, Q.penGoat, 1.1); c.near(350, 900, Q.penTort, 1); c.near(674, 890, Q.penEmpty, .95); c.near(518, 760, Q.deer, .8); c.near(90, 960, Q.huty, 1.1);
@@ -133,13 +130,13 @@ var WH_PLACE = (function () {
     } });
 
   /* ================= phone: 402 wide, bottom to top ================= */
-  var ts = [], TX = [120, 214, 300, 316, 246, 142, 86, 96, 182, 286, 322, 258], TH = 5000; for (i = 0; i < 45; i++) ts.push([TX[i % 12] + Math.round(10 * Math.sin(i * 2.1)), Math.round(TH - 190 - i * 103)]);
+  var i, ts = [], TX = [120, 214, 300, 316, 246, 142, 86, 96, 182, 286, 322, 258], TH = 2720; for (i = 0; i < 15; i++) ts.push([TX[i % 12] + Math.round(10 * Math.sin(i * 2.1)), Math.round(TH - 200 - i * 160)]);
   function ty(i) { return ts[i][1]; }
-  var REG = [0, 8, 16, 24, 31, 38], edge = REG.map(function (k) { return k ? Math.round((ty(k) + ty(k - 1)) / 2) : TH; });
+  var REG = [0, 4, 7, 9, 11, 13], edge = REG.map(function (k) { return k ? Math.round((ty(k) + ty(k - 1)) / 2) : TH; });
   function side(i) { return ts[i][0] > 201 ? 78 : 324; }   // the free side beside a stop
   var tall = build({ wide: 0, wet: [edge[2], edge[3], edge[4]].map(function (y) { return [y - 34, y + 34]; }), w: 402, h: TH, free: 38, pave: 24, bleed: '#b8db8b', start: [40, TH - 90], stops: ts,
-    signs: [[300, TH - 40]].concat([1, 2, 3, 4, 5].map(function (k) { return [side(REG[k]) < 201 ? 110 : 292, ty(REG[k]) + 14]; })),
-    boss: { 7: [side(7), ty(7) + 24, 122], 15: [side(15), ty(15) + 24, 122], 23: [side(23), ty(23) + 24, 122], 30: [side(30), ty(30) + 24, 122], 37: [side(37), ty(37) + 24, 122], 44: [side(44), ty(44) + 40, 130] },
+    signs: [[300, TH - 40]].concat([1, 2, 4, 5].map(function (k) { return [side(REG[k]) < 201 ? 110 : 292, ty(REG[k]) + 14]; })),
+    boss: { 3: [side(3), ty(3) + 24, 122], 6: [side(6), ty(6) + 24, 122], 8: [side(8), ty(8) + 24, 122], 10: [side(10), ty(10) + 24, 122], 12: [side(12), ty(12) + 24, 122], 14: [side(14), ty(14) + 40, 130] },
     draw: function (o) {
       var B = -300, Z = 702, r = rng(9), G = ['#b8db8b', '#f5e3b5', '#94c475', '#f0d88d', '#eef6fa', '#add884'], M = ['#acd37f', '#eed9a4', '#86bb68', '#e8cb7a', '#dcebf3', '#a0cf78'], s = R(B, -400, Z - B, TH + 900, G[5]);
       for (var k = 5; k >= 0; k--) { var y0 = k < 5 ? edge[k + 1] : -400, y1 = k ? edge[k] : TH + 500; s += S('M' + B + ' ' + y0 + 'q130 -26 250 -6t250 0t250 -4t252 6V' + (y1 + 30) + 'H' + B + 'z', G[k]) + mottle(o, -20, y0 + 30, 420, Math.min(y1 - 20, TH), M[k], 71 + k, 22); }
@@ -154,10 +151,11 @@ var WH_PLACE = (function () {
         [[Q.giraffe, .95], [Q.elephant, .95], [Q.manor, .9], [Q.lion, .9], [Q.penZebra, .86], [Q.croc, .8]],
         [[Q.penguin, .95], [Q.hutb, 1], [Q.bear, .9], [Q.snowman, 1], [Q.penBear, .86], [Q.penguin, .8]],
         [[Q.wheel, .95], [Q.glass, .9], [Q.flamingo, .9], [Q.penTiger, .84], [Q.aviary, .9], [Q.elephant, .85], [Q.giraffe, .8]]];
-      W.forEach(function (w, k) { var a = REG[k], e = k < 5 ? REG[k + 1] : 45, n = e - a; w.forEach(function (q, j) { var i = a + Math.min(n - 1, Math.round((j + .4) * n / w.length)); c.near(side(i), ty(i) + 40, q[0], q[1]); }); });
+      W.forEach(function (w, k) { var a = REG[k], e = k < 5 ? REG[k + 1] : 15, n = e - a; w.forEach(function (q, j) { var i = a + Math.min(n - 1, Math.round((j + .4) * n / w.length)); c.near(side(i), ty(i) + 40, q[0], q[1]); }); });
       var F = [[Q.tree, Q.tree2, Q.bush, Q.flowers, Q.flowers], [Q.bush, Q.tree2, Q.flowers, Q.autumn], [Q.pine, Q.dark, Q.pine, Q.tree, Q.bush], [Q.acacia, Q.dry, Q.rock, Q.dry], [Q.snowpine, Q.snowpine, Q.snowrock], [Q.blossom, Q.tree, Q.bush, Q.flowers, Q.tree2]];
       F.forEach(function (w, k) { c.fill(-20, (k < 5 ? edge[k + 1] : 60) + 64, 430, (k ? edge[k] : TH + 40) - 44, 48, 40, 81 + k, w); });
       return s + c.svg() + gate(201, 104, .8);
     } });
-  return { wide: wide, tall: tall, animal: animal, people: people, flag: flag };
+  return { wide: wide, tall: tall, animal: animal, people: people,
+    kit: { S: S, P: P, R: R, E: E, L: L, at: at, rng: rng, SH: SH, tree: tree, pine: pine, acacia: acacia, bush: bush, rock: rock, flowers: flowers, reed: reed, hut: hut, kiosk: kiosk, tent: tent, glass: glass, hall: hall, wheel: wheel, gate: gate, manor: manor, peak: peak, cloud: cloud, wave: wave, boat: boat, snowman: snowman } };   // for the backdrops of the stage (stagezoo.js)
 })();
