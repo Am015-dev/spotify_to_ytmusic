@@ -21,6 +21,8 @@ const REF=[
     {s:'Variants',n:'Gold kiln',tags:['expansion','kilns'],t:'A kiln that turns gold each round, drawn at random, with one of five marks that sets how it works.',c:9,sub:['+1 tile: 1','pulls a colour: 5, one per colour','keeps its tiles: 1','shares its tiles: 1','spare floor space: 1']},
     {s:'Variants',n:'Mixed kiln',tags:['expansion','kilns'],t:'You take one tile of each colour on it, and the rest go to the middle.',c:1},
     {s:'Variants',n:'Big kiln',tags:['expansion','kilns'],t:'It holds 6 tiles, and nobody may take from it while another kiln has tiles.',c:1}];
-function refHtml(){const secs=[...new Set(REF.map(e=>e.s))];return secs.map(s=>`<h3>${s}</h3><div class="cgrid">${REF.filter(e=>e.s===s).map(e=>{const k=TNAME.indexOf(e.n.replace(' tile',''));
+// an extra's entry is listed only while that extra is in play
+function refOn(e){const x=(typeof G!=='undefined'&&G&&!G.over&&G.ex)||UI.setup.ex,n=e.n;return /^Prism/.test(n)?!!x.prism:/^(Walled|Sharing|Doubling chip)/.test(n)?x.kilns==='odd':n==='Gold kiln'?x.kilns==='gold':n==='Mixed kiln'?x.kilns==='mix':n==='Big kiln'?x.kilns==='big':n==='Glass board'?!!x.glass:true}
+function refHtml(){const L=REF.filter(refOn),secs=[...new Set(L.map(e=>e.s))];return secs.map(s=>`<h3>${s}</h3><div class="cgrid">${L.filter(e=>e.s===s).map(e=>{const k=TNAME.indexOf(e.n.replace(' tile',''));
   return `<div class="card"><h4>${k>=0?tileChip(k)+' ':''}${esc(e.n)}${e.c?` <small>×${e.c}</small>`:''}</h4><div>${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</div><p>${esc(e.t)}</p>${e.sub&&e.sub.length?`<ul class="sub">${e.sub.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}).join('')}</div>`).join('')+
   `<h3>Wall layout (printed side)</h3><div class="wallref">${[0,1,2,3,4].map(r=>`<div>${[0,1,2,3,4].map(c=>`<svg viewBox="0 0 100 100" width="26" height="26"><use href="#gz${WALLC(r,c)}"/></svg>`).join('')}</div>`).join('')}</div>`}
