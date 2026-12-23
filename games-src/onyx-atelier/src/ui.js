@@ -208,10 +208,10 @@ var UI = (function () {
       if (q && ASK[q.h] && (q.h !== 'tok' || g.x2)) { s = ASK[q.h](q); t = q.roy !== undefined ? 'From ' + PAT[q.roy].n : t; }
       else if (q) { s = q.h === 'wild' ? 'Tap a colour to match' : q.h === 'tok' ? 'Take one more ' + NAME[q.c] : q.h === 'steal' ? "Tap a rival's gem to take" : q.h === 'royal' ? 'Choose a patron' : 'Tap your gems to return ' + q.n; t = (q.h === 'disc' || q.h === 'steal' ? '' : t) || (q.h === 'disc' ? 'You may hold ' + lim().hand + ' at most' : q.h === 'steal' ? 'It goes to your gems' : ''); }
       else if (U.mode === 'fav') { s = 'Favour: tap any gem'; t = 'It is yours, and you still get your turn'; }
-      else if (U.mode === 'res') { s = 'Gold: tap a jewel to keep'; t = 'The Gold is yours too'; }
+      else if (U.mode === 'res') { s = 'Gold: tap a jewel to keep'; t = 'You take the Gold now and pay for the jewel later'; }
       else if (U.sel.length) { s = U.sel.length < 3 ? 'Add a ringed gem, or Take' : 'Tap Take'; t = U.why || U.sel.some(function (c) { return g.board[c] === 'v'; }) && news('glass', 'Glass buys workshop cards. Taking 3 gives your rival a Favour.') || t || lastLine() || gems(U.sel.map(function (c) { return g.board[c]; })); }
       else if (onlyRefill()) s = 'No moves: refill the tray';
-      else { s = 'Your turn: take gems or buy'; t = (g.x2 && g.pl[0].t.v ? news('shop', $('#dock').offsetParent ? 'Your glass buys workshop cards: open the Jewel market.' : 'Your glass buys workshop cards. Tap one to read it.') : '') || t || lastLine() || 'Up to 3 gems in a line'; }
+      else { s = 'Your turn: take up to 3 in a line, or buy'; t = (g.x2 && g.pl[0].t.v ? news('shop', $('#dock').offsetParent ? 'Your glass buys workshop cards: open the Jewel market.' : 'Your glass buys workshop cards. Tap one to read it.') : '') || t || lastLine() || 'Up to 3 gems in a line'; }
       t = t || lastLine();
     }
     if (U.guide && U.tut && !U.say && !g.over && g.turn === 0 && !U.busy && !g.pend && !U.mode && !U.sel.length) { s = U.guide.say; t = U.guide.sub; }
@@ -841,7 +841,7 @@ var UI = (function () {
     U.rings = []; U.news = null;
     if (U.G.turn === 1) aiTurn(); else {
       toast(hot() ? who(0) + ' goes first. Up to 3 gems in a line' : '20 points, 10 crowns or 10 in one colour wins'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
-      setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast((hot() ? who(1) : 'Rival') + ' goes second: starts with a Favour'); startFav(dead); } }, 700);
+      setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast((hot() ? who(1) : 'Rival') + ' goes second: starts with a Favour'); startFav(dead); setTimeout(function () { if (!dead() && !U.tut && !U.sel.length) toast('20 points, 10 crowns or 10 in one colour wins'); }, 3200); } }, 700);
     }
   }
   function resume() { try { var s = JSON.parse(LS('oa_save')); U.G = s.G; U.level = s.level || 'normal'; } catch (e) { return newGame(U.level); } $('#title').hidden = true; render(); if (hot() && U.G.turn === 0 && !U.G.over) cover(); else after(); }
