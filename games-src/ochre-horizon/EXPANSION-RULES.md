@@ -160,6 +160,8 @@ Loss if generation 20 starts (18 with x4/x7, whose rates start at 8 up to genera
 x3: its sister track; drop solar step 2 (a bonus card does it). x5: it always has 2-player set-up, markers on step 2, gains 2 of the tile's resource instead of the printed reward. Full step list: the publisher's three rule PDFs.
 
 ## Two boxes together
+- A discount for a tag counts for each such tag on the card (a card with two earth tags is twice 3 cheaper). The night pharmacy has two microbe tags and pays for them itself: it starts with 46 credits and 2 diseases.
+- Delegate and outpost signs of the maps x8 and x9 are not drawn without x6 and x5.
 - Solar phase order: end check, government (x3), outposts (x5), council (x6).
 - x3+x5+x6: the 5 promo events and x7 cards marked for them may only be in when those boxes are. x2/x8/x9 maps replace goals and prizes; x3 and x10 add to / replace them; only 3 claimed, 3 funded.
 - x6 lowers the rating goal to 26 (only that goal). x4 solo 12 generations also with x3/x5/x6. Great Plain + x3 uses the longer sister track.
@@ -177,7 +179,7 @@ a06 11 e spc: Z1; remove up to 4 mc from a player with a zoh tag (both lists)
 a07 8 a zoh: P mc+2; 1 resource>any zoh card
 a08 15 a cit spc: req 4 sci -> P en-1 ti+1, city on the dawn space; 3
 a09 11 l spc zoh pow: act: +fl here / spend 1: P en+1
-a10 11 l zoh: act: fl>another card; its floaters pay zoh cards at 3 mc each
+a10 11 l zoh: act: fl>any card, this one too; its floaters pay zoh cards at 3 mc each
 a11 21 l zoh: fl3 here; act: +1 fl / spend 2: Z1
 a12 3 l zoh mic: req 2 sci -> act: mic>any 1; 1 per 3 mic
 a13 5 l zoh: req 2 sci -> act: 2 mc: fl>any 1; 1 per 2 fl
@@ -328,7 +330,7 @@ q24 spc [3]: Z3 | q25 ear: TR 2, draw 1; raise one planet track with no TR or bo
 Companies: sf1 30 pow plt bld: P en+1 pl+1 st+1; goals and prizes cost me 0. sf2 36 spc: 5 ti; +1 ti per space event; act: 2 ti: T1. sf3 31: P en+1 mc+2, draw an untagged card; +4 mc per untagged card played, +1 per one-tag card.
 sf4 42 mic plt: P pl+1; each bio tag: 1 pl or 1 mic on any card. sf5 50 cit ear: first action draw 4, discard 3; +1 cube per card with 2+ tags; cubes pay standard projects at 2 mc.
 
-## x1 Extra cards (promos 2016-2025): 73 projects, 11 openers, 10 companies (LIST; which pack each came in is not sorted here)
+## x1 Extra cards (promos 2016-2025): 74 projects, 11 openers, 10 companies (LIST; which pack each came in is not sorted here)
 e01 7 l ani: req 8 seas -> act: +ani; 1 per ani
 e02 7 l: req 2 sci -> act: tuck a spc or bld hand card here with 2 cubes, or double cubes; it is played with 1 mc off per cube
 e03 10 e spc: T1, remove up to 2 pl
@@ -384,7 +386,7 @@ e52 10 a cit plt: P mc+2, draw 1
 e53 13 l: a wandering camp: place on free land; act: step to a neighbour and take that bonus; no tile there
 e54 14 l pow: when anyone places a sea I may pay 5 mc (st ok): P en+1 and a cube here; 1 per cube
 e55 6 l bld plt: req 2 green tiles -> P pl+1; plants pay bld cards at 3 mc
-e56 2 l: req O4 -> act: 1 mc per own city or special tile beside sea
+e56 2 l: req O4 -> act: 1 mc per city or special tile beside sea, whoever owns it
 e57 20 l ear spc: 2 ti; ear cards -2; draw 1 when anyone plays a space event; 1
 e58 14 l pow bld: TR 1; act: en production -1: pl production +1
 e59 1 l: act: 3 ht: 4 mc / 2 pl
@@ -402,6 +404,7 @@ e70 5 a pow: req 3 seas or fewer -> P en+1, 1 mc per bld tag
 e71 11 l sci: draw 1; act: +fl / spend 1: 1 mc per city on Ochre
 e72 5 a pow bld: P ht-2 en+2; 1
 e73 17 e spc: lose 3 pl 3 st; TR 3, 2 mc per ear tag
+e74 4 e [6]: req I lead 2 parties -> TR 1 (added 23 Dec by the independent check)
 Openers: p01: P mc+1, draw 2 openers play 1 | p02: draw 4 companies, play 1, pay 42 | p03 sci: 13 mc, look 7 keep 2 | p04: repeat the other opener's direct effect (needs x4) |
 p05: 2 st, 2 mc per card in hand, 2 actions at once | p06 mic plt: 3 mc, P pl+1 st+1 | p07: 30 mc, then pay and do 2 standard projects (10 mc off if the second is unaffordable) | p08 pow spc [3]: P en+2, Z1 |
 p09 cit bld spc [5]: pay 3, city, settle | p10 plt: P pl+1, 1 pl; 3 ht per plt tag | p11 bld cit: P ti+2, ti value -1, city on a steel/ti space

@@ -279,7 +279,7 @@ for c in CORPS:
 RN=dict(mc='credit',steel='steel',ti='titanium',plant='plant',energy='energy',heat='heat')
 def res(n,r): return '%d %s%s'%(n,RN[r],'s' if n!=1 and r in('mc','plant') else '')
 def kinds(n,k): return '%d %s%s'%(n,k,'' if n==1 or k=='science' else 's')
-PER=dict(kinds='different tag you have in play',hand='card in your hand',shore='city or special tile of yours beside an ocean',parties='party in which you have a delegate',bare='empty space beside your tiles',plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
+PER=dict(kinds='different tag you have in play',hand='card in your hand',shore='city or special tile beside an ocean, whoever owns it',parties='party in which you have a delegate',bare='empty space beside your tiles',plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
 def per(o):
     k=o['per'].split(':');d=o.get('div',1)
     if k[0]=='pair': return 'per pair of '+' and '.join(k[1].split(','))+' tags you have'

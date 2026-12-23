@@ -20,7 +20,7 @@ for(const set of ['wy','kr','tw','hi','ci',...SMALL]){
     for(let i=0;i<fs2.length;i++)for(let j=i+1;j<fs2.length;j++)check(dist(fs2[i],fs2[j])>=14,`${d.id} follower spots ${i},${j} only ${dist(fs2[i],fs2[j]).toFixed(1)} apart`);
     check(typeof svg==='string'&&svg.length>0,`${d.id} empty svg`);
     // marks: one per flag, away from the follower spots and inside the tile
-     const want=['vol','wyr','gate','lady','base','hill','vin','siege','fes','fev','gold','mag','bag','dir','rose','sign'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:k==='dir'?d.dir!=null:k==='rose'?d.rose!=null:k==='sign'?!!d.sign&&!SIGN_OK(d):!!d[k]);
+           const want=['vol','wyr','gate','lady','base','hill','vin','siege','fes','fev','gold','mag','bag','tree','rise','way','look','dir','rose','sign','herd'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:k==='dir'?d.dir!=null:k==='rose'?d.rose!=null:k==='sign'?!!d.sign&&!SIGN_OK(d):!!d[k]);
      const got=(g.marks||[]).map(m=>m.k);
      check(want.every(k=>got.includes(k))&&got.length===want.length,`${d.id} marks ${got} want ${want}`);
      if(d.lakef)check(g.ring&&g.ring.kind==='lake'&&g.roads.every(R=>[R.pts].concat(R.extra||[]).every(P=>Math.abs(dist(P[P.length-1],[50,50])-g.ring.r)<0.5)),`${d.id} roads do not end at the lake rim`);
@@ -55,5 +55,39 @@ for(const set of Object.keys(WANT)){
   const h=crypto.createHash('md5').update(parts.join('\n')).digest('hex');
   check(h===WANT[set],`set ${set} md5 ${h} want ${WANT[set]}`);
 }
+// tree / rise / way / look marks: every tile with the flag has its mark, centred on a free field (no road, town or hub)
+for(const flag of ['tree','rise','way','look']){
+  X.TT.forEach((d,t)=>{if(!d[flag])return;
+    const g=X.buildGeo(t);const m=(g.marks||[]).find(z=>z.k===flag);
+    check(!!m,`${d.id} has no ${flag} mark`);
+    if(!m)return;
+    const N=Math.round(Math.sqrt(g.lab.length));const L=g.lab[((m.y*N/100)|0)*N+((m.x*N/100)|0)];
+    check(L===-1,`${d.id} ${flag} mark at ${m.x},${m.y} on road/town/hub (lab ${L})`);
+  });
+}
+// the new drawings (school, tunnels, abbey): each shows in its own tiles' svg and not in a plain tile's svg
+{const plain=X.TT.findIndex(d=>!d.school&&!d.tun&&!d.mona&&!d.mon);const ps=X.tileSVG(plain);
+  const sc=X.TT.findIndex(d=>d.school===1),se=X.TT.findIndex(d=>d.school===2),tu=X.TT.findIndex(d=>d.tun===123),tu2=X.TT.findIndex(d=>d.tun===12),mo=X.TT.findIndex(d=>d.mona);
+  check(sc>=0&&X.tileSVG(sc).includes('class="school"'),'school (west) drawing missing');
+  check(se>=0&&X.tileSVG(se).includes('class="school"'),'school (east) drawing missing');
+  check(tu>=0&&X.tileSVG(tu).includes('class="tun"'),'tunnel drawing missing');
+  check(tu2>=0&&X.tileSVG(tu2).includes('class="tun"'),'tunnel (two roads) drawing missing');
+  check(mo>=0&&X.tileSVG(mo).includes('class="abbey"'),'abbey drawing missing');
+  check(!ps.includes('class="school"')&&!ps.includes('class="tun"')&&!ps.includes('class="abbey"'),'plain tile shows a new drawing');
+  check(X.tileSVG(X.TT.findIndex(d=>d.mon&&!d.mona&&!d.school&&!d.tun)).includes('class="abbey"')===false,'priory shows abbey drawing');}
+// the r2 river tiles: each builds with no drawing errors, its svg holds a river, and each follower spot of a field lies in that field
+{let n=0;
+  X.TT.forEach((d,t)=>{if(d.set!=='r2')return;n++;
+    let g,svg;
+    try{g=X.buildGeo(t);svg=X.tileSVG(t)}catch(e){check(false,`${d.id} threw ${e.message}`);return}
+    check(g.err.length===0,`${d.id} drawing errors: ${g.err.join('; ')}`);
+    check(svg.includes('stroke="#4d93c2"'),`${d.id} svg has no river`);
+    const nF=d.C.length+d.R.length;
+    d.F.forEach((f,k)=>{const p=g.spots[nF+k];const c=g.comp[cell(p[0],p[1])];
+      check(c===g.fieldComp[k]&&c>=0,`${d.id} follower spot of field ${k} at ${p} is not in that field`)});
+  });
+  check(n>0,'no r2 tiles found');
+}
+function cell(x,y){return Math.min(49,Math.max(0,Math.floor(y*50/100)))*50+Math.min(49,Math.max(0,Math.floor(x*50/100)))}
 console.log(fail?`geo-exp-test: ${fail} failure(s)`:'geo-exp-test: ok');
 process.exitCode=fail?1:0;

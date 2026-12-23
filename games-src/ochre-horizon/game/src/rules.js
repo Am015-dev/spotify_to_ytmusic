@@ -126,7 +126,10 @@
   var rbBook = function () {
     var m = boxMix(); if (m.x2 || m.x8 || m.x9) m.map = 1; if (m.x8 === 'c') m.c = 1;
     var none = { Zohra: !m.x3, 'Wild (any)': !(m.x4 || m.x6 || m.x7) };   // tags that no card in play has
-    return rbPages.filter(function (p) { return !p.box || m[p.box]; }).map(function (p) { if (p.id === 'tags') return Object.assign({}, p, { blocks: p.blocks.filter(function (b) { return !none[b[2]]; }) }); var l = (rbMore[p.id] || []).filter(function (x) { return m[x[0]]; }); return l.length ? Object.assign({}, p, { blocks: p.blocks.concat(l.map(function (x) { return ['line', x[1]]; })) }) : p; });
+    if (m.x7) m.x4 = m.x4 || true;
+    // {x5|words} are there only with that box ({!x5|..}: only without it; x3+x5: both); a line that is empty then is left out
+    var on = function (k) { return k.split('+').every(function (y) { return m[y] && !(y === 'x4' && m[y] === 'cards'); }); }, fit = function (t) { for (var i = 0; i < 2; i++) t = t.replace(/\{(!?)([\w+]+)\|([^{}]*)\}/g, function (a, no, k, w) { return on(k) !== !!no ? w : ''; }); return t.trim(); };
+    return rbPages.filter(function (p) { return !p.box || m[p.box]; }).map(function (p) { return p.box ? Object.assign({}, p, { blocks: p.blocks.map(function (b) { return b[0] === 'line' ? ['line', fit(b[1])] : b; }).filter(function (b) { return b[1]; }) }) : p; }).filter(function (p) { return p.blocks.length; }).map(function (p) { if (p.id === 'tags') return Object.assign({}, p, { blocks: p.blocks.filter(function (b) { return !none[b[2]]; }) }); var l = (rbMore[p.id] || []).filter(function (x) { return m[x[0]]; }); return l.length ? Object.assign({}, p, { blocks: p.blocks.concat(l.map(function (x) { return ['line', x[1]]; })) }) : p; });
   };
   GXR.init({ key: 'ochre-horizon', title: 'Rules and symbols', pages: rbBook, opens: '[data-do="rules"]',
     colors: { paper: '#fbf1d8', ink: '#2a1a22', soft: '#5a3f45', line: '#d8bd8a', head: '#5a3324', headInk: '#fbe9c4', go: '#a8431f', goInk: '#fff', tile: '#e8cf9c' } });

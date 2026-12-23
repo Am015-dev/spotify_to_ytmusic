@@ -85,7 +85,7 @@
     outro: ['He goes down like a wave going out. You go home, you sleep for a day, and you spend the money.', 'Then a letter comes. A gentleman up the coast pays ten gold to anyone who can cross his garden.'],
     lines: { start: ['Lamp: Blades go through him. He is held up by the singing.', 'Warden: Then we stop the singing. Room by room.'], door: [['Ringer: Two more voices gone.'], ['Ratter: The dead ones get up. Rude.'], ['Lamp: The last of the choir. After this he is only a man.']], boss: 'Corvane: You are late for the service.' },
     foes: { a: 'acolyte 2n / 1n+1e / 2e', b: 'acolyte 1n / 2n / 2n', c: 'acolyte 1e / 1n+1e / 2n+1e', d: 'acolyte 1n+1e / 2n+1e / 2n+2e' }, legend: { t: { tr: 1 }, W: { boss: 'abbot' } },
-    map: ['  .S.S.  ', ' .S..S.  ', ' ..o.... ', '.a..W..a.', '...o..o..', ' ....... ', '###D#####', ' .b.o... ', '..^..b.. ', '####D####', ' ..c.:.. ', '.c.o...  ', '....c.^. ', '###D#####', ' .d..o.. ', '..o.d..d.', ' t..d... '],
+    map: [' .a..a.. ', '.o..#..o.', '....#....', 'o...#.o..', '..S.#....', '.S.S#..W.', '..S.#....', '##D######', ' .b.o... ', '..^..b.. ', '####D####', ' ..c.:.. ', '.c.o...  ', '....c.^. ', '###D#####', ' .d..o.. ', '..o.d..d.', ' t..d... '],
     win: function (Q) { return Q.clear(); }, unlock: [310], reward: { xp: 20, shop: D.SHOP_AT[9].slice() } });
 
   // ----- the drains -----
@@ -126,7 +126,7 @@
     outro: ['They will not talk. They only smile, and look up, toward the town\'s wells.'],
     lines: { start: ['Lamp: Slime goes in. Bats come out. I would like to stop knowing that.', 'Warden: Stay on your feet, all of you.'], door: [['Ratter: So that is where the bats come from.'], ['Ringer: Two slimes at the back make more. Those first.']] },
     foes: { a: 'bat 2e / 3e / 4e; ooze 2n / 1n+1e / 2e', b: 'bat 2n+1e / 2n+2e / 4e; acolyte 1n+1e / 3n+1e / 2n+2e', c: 'acolyte 2n / 1n+1e / 2e; ooze 1n+1e / 2n+1e / 2n+2e' }, legend: { t: { tr: 5 }, A: { mark: 'A' } },
-    map: ['  S..S.   ', ' .S.S..   ', ' ..:...a. ', '.a.o..a.. ', '..a.:..a. ', ' ...a.o.. ', '###D######', ' .b.:..b. ', '.o.b...b.t', '..b.o.b.. ', ' ..:b..b. ', '####D#####', ' .c..:.c. ', '..o.c.Ao. ', '.c...c... ', '....c.:.  '],
+    map: ['  S..S.   ', ' .S.S..   ', ' .##.##.. ', '..:...... ', '.a..o..a. ', '..a..a... ', ' .a.:..a. ', '###D######', ' .b.:..b. ', '.o.b...b.t', '..b.o.b.. ', ' ..:b..b. ', '####D#####', ' c..:...c ', '..c..c... ', '.oc..c.o. ', '...:...A. '],
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.open(3) && Q.foesIn('ooze', 3); }, do: function (Q) { Q.place('bat 1n / 1e / 1e', 'A'); } }],
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, unlock: [315], reward: { check: 1 } });
 
@@ -146,7 +146,7 @@
     outro: ['The last table goes over. Upstairs a pump clears its throat and brings up clean water.', 'One robe did not run. He says the thing below no longer needs the wells.'],
     lines: { start: ['Warden: Break the tables first. Always the tables.', 'Ratter: Poison the wells? I drink from those!'], door: [['Lamp: Three tables hold four doors shut. Be ready when they open.'], ['Ringer: All four! Spread out!']] },
     foes: { a: 'acolyte 1n / 1e / 1e', b: 'acolyte 3n / 2n+1e / 3e', c: 'acolyte 2n / 1n+1e / 2e' }, legend: { w: thing('Glass table', 'A', TBL), v: thing('Glass table', 'B', TBL), f: thing('Glass table', 'C', TBL), 3: { rm: 3 } },
-    map: ['   .S.S.   ', '  .S.S..   ', '   a.f.    ', '####D######', '.w#..b..#v.', '..L.o.w.L..', 'c.#..b..#.c', '###.v.o.###', '..#..w..#3.', 'f.L..b..L.w', '3.#.....#..'],
+    map: ['   .S.S.   ', '  .S.S..   ', '   a.f.    ', '####D######', '.w#.w.w.#v.', '..L..o..L..', 'c.#.....#.c', '###o...o###', '..#..b..#3.', 'f.L.b.b.L.w', '3.#.v.o.#..'],
     rules: [{ on: 'start', every: 1, if: function () { return true; }, do: function (Q) { Q.besideThings('A', 'hush 1n'); Q.besideThings('B', 'hush 0 / 1n / 1n'); Q.besideThings('C', 'hush 0 / 0 / 1n'); } },
       { say: 'Three tables down. Four doors swing open.', if: function (Q) { return Q.open(2) && !Q.leftIn('A', 2) && !Q.leftIn('B', 2); }, do: function (Q) { Q.openRoom(3); } },
       { on: 'end', every: 1, if: function (Q) { return Q.foes('acolyte') > 0; }, do: function (Q) { Q.swallow('acolyte', 'hush', 3, 'bat'); } }],
@@ -157,7 +157,7 @@
     outro: ['Morning comes in through the holes they made. One tunnel goes further down than the rest.'],
     lines: { start: ['Warden: Backs together. Eat something. They are coming.', 'Ratter: One round to choose your ground. Use it.'] },
     foes: {}, legend: { 1: { rm: 1 } },
-    map: ['A...1....C', '..o....o..', 'A...SS...B', '...S..S...', '..o.SS.o..', 'B........A', '....oo....', 'B...E...C.', ' B....... '],
+    map: ['....AB....', '...BACB...', '...ACEB...', '..^.^^.^..', '####^^####', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
     rules: [{ on: 'start', say: 'The first wave.', if: function (Q) { return Q.round >= 2; }, do: function (Q) { Q.place('mother 0 / 3n / 3e', 'A'); Q.place('mother 4n / 4e / 4n', 'B'); Q.place('mother 2e / 0 / 2e', 'C'); Q.place('mother 0 / 1n / 1e', 'E'); } },
       { on: 'start', say: 'The second wave. Something flutters inside them.', if: function (Q) { return Q.fired(0) && Q.round > 2 && !Q.foes(); }, do: function (Q) { Q.place('motherC1 0 / 3e / 3n', 'A'); Q.place('motherC1 4n / 0 / 4e', 'B'); Q.place('motherC1 0 / 2n / 0', 'C'); Q.place('motherC1 1e / 1n / 1n', 'E'); } },
       { on: 'start', say: 'The last wave. These burst, and then it is quiet.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
@@ -168,7 +168,7 @@
     outro: ['It goes out the way a candle does. A thread of smoke, and then nothing at all.', 'You climb for an hour. At the top it is a perfectly ordinary Tuesday.'],
     lines: { start: ['Lamp: My flame bends that way. So we go that way.', 'Warden: Whatever it says, keep walking.'], door: [['Ringer: They wear chains. Somebody was afraid of them.'], ['Lamp: There. Do not look for its face. It has not got one.']], boss: 'Unlit: You carried your little fires so far. Put them down.' },
     foes: { a: 'ghoul 2n+1e / 2n+2e / 4e', b: 'bat 2n / 1n+1e / 2e; ghoul 1e / 1n+1e / 2n+1e' }, legend: { t: { tr: 3 }, W: { boss: 'unlit' }, 3: { rm: 3 } },
-    map: ['  .S.S.   ', ' .S...S.  ', ' ..o...   ', '.a..o.a.  ', '..o..a..  ', ' .a..o.   ', '###D####  ', ' .b..:..  ', '..o.b..b. ', '.b.:..o.. ', ' ...b...  ', '####D#####', ' ..o..... ', '.C..:..o. ', '....W...t ', ' .o...:C. ', '  ...3..  '],
+    map: ['  .S.S.   ', ' .S...S.  ', ' ..o...   ', '.a..o.a.  ', '..o..a..  ', ' .a..o.   ', '###D####  ', ' .b..:..  ', '..o.b..b. ', '.b.:..o.. ', ' ...b...  ', '####D#####', ' ....W... ', '...:...o. ', '..o...:.t ', ' ...3.... ', ' .C....C. '],
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.open(3) && Q.round % 2 === 1; }, do: function (Q) { Q.place('ghoul 1n / 1n / 1e', 'C'); } }, { on: 'start', every: 1, if: function (Q) { return Q.open(3) && Q.round % 2 === 0; }, do: function (Q) { Q.place('ghoul 1n / 1e / 1e', 'C'); } }],
     win: function (Q) { return Q.killed('unlit') > 0; }, unlock: [], reward: { gold: 30, xp: 25 } });
 
@@ -187,7 +187,7 @@
     outro: ['Spoons, a child\'s boot, forty odd keys. And one ring that is not a rat\'s idea of treasure.'],
     lines: { start: ['Ratter: Let me do the talking. They will not listen, but let me.', 'Ringer: Nests. I hit nests now. Good.'], door: [['Ratter: Two nests. Somebody is doing well.'], ['Lamp: These have been changed. Look at their backs.'], ['Warden: The last one. The big ones live here.']] },
     foes: { a: 'bandit 1n; rat 1n+1e / 2n+1e / 2n+3e', b: 'mother 2n+1e / 1n+3e / 4e; bandit 1n; rat 0 / 1n / 2e', c: 'mother 2n+1e / 3n+1e / 4e; bandit 1n; rat 2n / 1n+2e / 3e', d: 'mother 2n+2e / 3n+3e / 6e' }, legend: { g: thing('Nest', 'nest', function (L, C) { return (1 + L) * C; }, { hides: 99 }) },
-    map: ['  .S.S.   ', ' .S..S.a. ', ' ..o.a... ', '.a..:..a. ', ' .a.o..a. ', '###D######', ' .g.b..b. ', '.b..o..b. ', '..b.:.b.g ', ' ...b.... ', '####D#####', ' .c..c.c. ', '..c.o.:c. ', '.c...c.g. ', ' ..c.o... ', '###D######', ' .d..d..  ', '..o.d..d. ', '.d..o.g.  ', ' ..:.d..  '],
+    map: ['  .S.S.   ', ' .S..S.a. ', ' a.o.a.a. ', ' .a.:..a. ', '###D######', ' .g..b.b. ', '.b.:o..b. ', '..bg..b.b ', '####D#####', ' .cg.c.c. ', '..c.o.:cc ', '.c...c... ', '###D######', ' ..g.d..  ', '.d.o.d.d. ', '..d.:.d.  '],
     win: function (Q) { return Q.found(99) >= 4; }, unlock: [], reward: { item: 'i31' } });
 
   var spot = function (t) { return { ob: 'crate', id: t }; };
@@ -227,7 +227,7 @@
     outro: ['The crowd carries the Bellringer twice round the fountain and drops them only once.'],
     lines: { start: ['Ringer: Hello, everyone! Hold my drink. No, you. No, you!'] },
     foes: { a: 'mother 2n+2e' },
-    map: [' ...S... ', '..S...S..', '...o.o...', '.a..C..a.', '..o...o..', '.C.a.a.B.', '...o.o...', ' ...E... '],
+    map: [' ...S... ', '..S...S..', '...o.o...', '.........', '..o...o..', '.a.....a.', '..C.o.C..', ' .aBEa.. '],
     rules: [{ on: 'start', say: 'Second round!', if: function (Q) { return !Q.foes(); }, do: function (Q) { Q.place('spider 2n', 'C'); Q.place('bandit 1e', 'B'); } }, { on: 'start', say: 'Last round. It is made of stone.', if: function (Q) { return Q.fired(0) && !Q.now(0) && !Q.foes(); }, do: function (Q) { Q.place('ogre 1e', 'E'); } }],
     win: function (Q) { return Q.fired(1) && !Q.foes(); }, unlock: [], reward: { item: 'i34' } });
 
@@ -247,7 +247,7 @@
     outro: ['Dust, a long groan, and then a very nice view of the harbour.', 'The monks go up with the dust. One of them waves.'],
     lines: { start: ['Ratter: Twelve pillars. Start at the back, or you will be under it.', 'Warden: Nobody stands about when it cracks.'], door: [['Lamp: They cannot be hurt. They are part of the house.'], ['Ringer: How many more rooms? Lovely!'], ['Ratter: This is the back. We start here.']] },
     foes: { a: 'monk 1n / 2n / 2n', b: 'monk 1n / 1n / 2n; bandit 1n / 2n / 2n; rat 2n+1e / 5n / 2n+3e', c: 'monk 1e / 1n+1e / 2n+1e', d: 'monk 1n / 1n / 2n; rat 2n+1e / 1n+3e / 4e' }, legend: { g: thing('Pillar', 'pillar', function (L, C) { return L + C; }) },
-    map: ['  XXXXX  ', ' .SSSSS. ', ' .g.a.g. ', '...o.a.. ', '###D#####', ' .b..b.. ', '.g.b.b.g.', '..b.o.b. ', '.g.b..bg.', ' ...b... ', '####D####', ' .c.g.c. ', '..g..c.. ', '###D#####', ' .d.g.d. ', '.g..d..g.', '..d.o.d. ', ' .g..d.. '],
+    map: ['  XXXXX  ', ' .SSSSS. ', ' g.a.a.g ', '####D####', ' .g.g.bb ', 'b..g.g..b', ' bb.b.bb ', '####D####', ' .gc.cg. ', '....c....', '####D####', ' .gg.gg. ', 'd.d...d.d', ' .d...d. '],
     rules: [1, 2, 3, 4].map(function (n) { return { say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.gone('pillar') >= 12 && Q.allOut(); }, unlock: [], reward: { item: 'i36' } });
 
