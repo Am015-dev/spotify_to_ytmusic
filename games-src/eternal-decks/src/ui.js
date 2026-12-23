@@ -740,7 +740,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   // the game chosen on the title screen: chapter, level, Dusk version, mode
   U.opts = function () {
     var st = U.stageId || 'A', md = U.mode || '', dusk = U.plus && st !== 'F' && md !== 'practice';
-    return { seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle && !dusk && (st === 'A' || st === 'B') && md !== 'practice', stage: md === 'practice' ? undefined : st, plus: dusk || undefined, mode: md || undefined, bright: st === 'F' ? brights(md === 'solo' ? 3 : U.players) : undefined, dkdeck: U.dkdeck && lsGet('ed2-wonF') ? [0] : undefined, title: !md && U.titleId || undefined, goal: !md && !dusk && U.goalId || undefined };
+    return { seed: (Date.now() % 100000) + 1, players: U.players, level: U.level, gentle: U.gentle && !dusk && /[ABF]/.test(st) && md !== 'practice', stage: md === 'practice' ? undefined : st, plus: dusk || undefined, mode: md || undefined, bright: st === 'F' ? brights(md === 'solo' ? 3 : U.players) : undefined, dkdeck: U.dkdeck && lsGet('ed2-wonF') ? [0] : undefined, title: !md && U.titleId || undefined, goal: !md && !dusk && U.goalId || undefined };
   };
   function newGame(np) {
     stopTell();
@@ -749,6 +749,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
   }
   var BULB = svg('<path d="M10 2a6 6 0 0 1 3.500 10.900V15h-7v-2.100A6 6 0 0 1 10 2zM7 16h6v2H7z"/>');
   function boot() {
+    BOT.PLAN.ms = 700;   // a slow phone thinks a little less, never longer
     D.body.insertAdjacentHTML('afterbegin', '<div id="felt"></div><div id="tb"></div>');
     tb = D.getElementById('tb');
     tb.innerHTML = '<button class="ib" id="b-menu" aria-label="Menu" data-help>' + svg('<path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2"/>') + '</button>' +

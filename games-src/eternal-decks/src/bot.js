@@ -7,7 +7,8 @@
   var W0 = { hm: 1, gd: 1, wake: 22, low: 20, lt: 3, low3: 15, lowO: 20, w1: 15, starve: 15, stT: 4, key: 30, own: 14, hbl: 3, last: 20, last2: 60, last0: 25, two: 12, twoT: 5, two2: 6, two3: 4, two4: 8, disc: 5,
     cov: 6, dmg: 1.5, dkey: 34, base: 10, lap: 3, pz1: 2, pz: 14, gap: 2, room: 7, sk: 5, skop: 5, skl: 3, skd: 4, skh: 6, skr: 9,
     rab: 16, rsk: 4, rp: 20, rf: 12, ru: 5, rm: 6, rmT: 8, dry: 4, dryw: 0, rl: 0, gem: 14, star: 0, ghm: 2, gc: 7, gp: 8, gu: 3, gh: 4, ghelp: 12, gf: 14, gl: 10, g1: 18, gT: 1, give: 35, giT: 1, giM: 4, gip: 10,
-    crown: 26, bones: 14, brew: 18, mir: 12, maze: 6, coil: 6, coil2: 8, dust: 12, pzl: 4, keep: 10, cvk: 8, half: 3, rd: 25, rd2: 10, ro0: 0, ro1: 0, ro2: 0, ord: 0, fit: 0, rk: 0, rk2: 0, rkn: 0, rs: 0, rs2: 0, rsn: 0, rj: 3, vol: 0, task: 1, trk: 0, fr: 0 };
+    crown: 26, bones: 14, brew: 18, mir: 12, maze: 6, coil: 6, coil2: 8, dust: 12, pzl: 4, keep: 10, cvk: 8, half: 3, rd: 25, rd2: 10, ro0: 0, ro1: 0, ro2: 0, ord: 0, fit: 0, rk: 0, rk2: 0, rkn: 0, rs: 0, rs2: 0, rsn: 0, rj: 3, vol: 0, task: 1, trk: 0, fr: 0, skn: 0, sko: 0, cvs: 0, skw: 0, low9: 0 };
+  var SHAPE = JSON.stringify(W0); W0 = JSON.parse(SHAPE);   // one shape for all tables: the engine of the browser reads them faster
   var TUNE = {   // the numbers stand in the order of W0
     B3: '2 -0.3 2.7 38.1 4.4 6.4 53.1 12.4 27.4 6.5 23 1.2 1.8 17.7 56.8 5.1 2.9 6.9 6.8 6 3.5 -0.2 1.5 2.3 22.4 7.8 7 -0.9 2.8 7.6 8.9 -0.5 9.5 -1 -0.2 10 6.6 17.7 10.1 40.8 15.4 11.9 2.5 16.1 7 1.8 0.1 15 5.7 2.3 9.1 15.9 -0.4 -2.9 9.2 10 23.1 3.5 0 66.2 0.3 1.6 19.6 17.6 19.9 14.6 6.9 2.1 2.5 13.5 16.2 2.3 11.1 2.3 1.3 25 10 6.1 -7.5 -4.3 -2.6 3.8 4.1 -2.5 -0.1 1.8 5 -0.6 0.1 -1.5 -0.6 -0.7 -0.6',
     B4: '2.4 -0.9 24.9 31.6 3.3 7.3 38.2 3.4 24.2 8.2 25.4 14.4 1.1 10.9 90.3 20.8 5.3 3.4 5.7 5.6 4.8 -0.3 3.7 0.9 26.4 15 5.5 7.1 5.4 5 6.5 0.2 8.6 -2.3 3.6 7.4 10.9 8.5 5.9 15.9 5.8 10.6 4.7 19.3 3.7 0.3 -3.5 12.6 2 2.4 10.4 8.4 2.4 4.8 17.7 12.7 14.6 3.2 0.6 50.3 0.6 1.9 23 7.9 17.9 21.6 20.7 4.7 4.8 10.3 6.3 2.6 11.2 7.6 3.1 25 10 7.6 -2.6 -4.8 1.1 5.3 0.8 2.9 0.4 1.2 2.1 -1.8 2.4 0.8 2.6 -2.7 0.5',
@@ -17,8 +18,8 @@
     E3: '4.3 1.1 18.9 38.4 5.4 -3.8 46 3.2 35.9 13.3 9.9 26.5 0.8 21.1 176 25.3 1.3 1.3 13.3 3.8 0.9 2.5 5.7 1.2 72.6 19.8 4.7 1.4 4.6 9.7 6.4 2.6 3.1 0.9 0 0.6 12.4 8.7 2.3 36.2 17 11.4 6.1 13.8 3.1 -1.6 -3.7 10.2 -6.9 2.1 10 8.1 3.8 10.9 11 12.1 16.9 4.9 7.8 44.6 0.7 2.6 3.1 21.9 23.6 23.4 17.1 3.6 2.8 7.1 21.5 1.3 3.3 -1.8 -1.6 25 10 1.3 -4.4 -4.8 -2.4 5.8 7.1 -5 -4.6 0.6 2.5 5.2 4.4 2.9 0.6 -3.9 -3.4',
     E4: '3.2 0.5 9.5 36.8 3.4 11.4 27 9.1 6.8 0.3 45.5 14 9.4 23.1 31.5 -1.9 1.4 2.9 8 2.5 2.9 0.7 5.9 1.9 54.4 16.1 4.1 0.4 9.2 6.9 -0.3 5 4.5 -1.7 -1.7 3.9 1.3 1.6 1.3 26.6 12.9 8.8 6.4 12.7 -0.7 -3.9 -3.2 14.3 -3.3 2.9 18.6 -0.3 3.2 8.9 9.6 7.8 8.2 30.8 3 64.8 0.6 3.5 10.6 23.6 9 7 24 7.8 1.9 6.7 30.1 0.6 10.4 5.3 -3.9 25 10 -2 -2.3 -0.2 0.5 7.1 0.7 0.1 -0.5 3.9 2.3 -0.3 2.8 0 1.1 -0.1 -2.6'
   };
-  Object.keys(TUNE).forEach(function (k) { var o = {}, a = TUNE[k].split(' '); Object.keys(W0).forEach(function (q, i) { o[q] = +a[i]; }); TUNE[k] = o; });
-  function weights(G) { return G.stage && TUNE[G.stage + (G.solo ? 3 : G.np)] || W0; }
+  Object.keys(TUNE).forEach(function (k) { var o = JSON.parse(SHAPE), a = TUNE[k].split(' '); Object.keys(W0).forEach(function (q, i) { o[q] = a[i] == null ? W0[q] : +a[i]; }); TUNE[k] = o; });
+  function weights(G) { var k = G.stage + (G.solo ? 3 : G.np); return G.stage && (G.stage === 'F' && G.keys >= 3 && TUNE[k + 'z'] || TUNE[k]) || W0; }   // chapter F: other habits once three Keys are won
   function lastNum(row) { for (var i = row.cards.length - 1; i >= 0; i--) if (!ED.isPrism(row.cards[i].card)) return row.cards[i].card.n; return null; }
   function byId(S, id) { for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
   function curseOf(id) { return ED.ETERNALS[id].curse; }
@@ -109,7 +110,7 @@
     var riverRisk = function (n) { if (G.river.length + n < 5) return -W.rl * G.river.length; return G.bonus.length ? W.dry - W.dryw * (3 - G.bonus.length) : G.wyrm ? W.dry : -1000; };
     if (m.t === 'cover' && c.k === 'w') return S.hand.some(function (h) { return h.k === 'n' && h.n >= 6 && !fieldable(G, h) && !coverable(G, h); }) ? 9 : -4;   // D12
     if (c && c.k === 's' && m.t === 'field') {   // D5: a skull is a chance for damage, but it blocks its row
-      var sr = G.rows[m.row]; v = W.sk - (ED.openSkull(sr) >= 0 ? 0 : W.skop) - (ED.openSpaces(sr) === 1 ? W.skl : 0) + (G.gk && G.gk.hp != null ? W.skd : 0) + (S.hand.some(function (h) { return h !== c && h.k === 'n' && h.c.indexOf(c.c[0]) >= 0; }) ? W.skh : 0) + [W.ro0, W.ro1, W.ro2][m.row];
+      var sr = G.rows[m.row]; v = W.sk - (ED.openSkull(sr) >= 0 ? 0 : W.skop) - (ED.openSpaces(sr) === 1 ? W.skl : 0) + (G.gk && G.gk.hp != null ? W.skd : 0) + (S.hand.some(function (h) { return h !== c && h.k === 'n' && h.c.indexOf(c.c[0]) >= 0; }) ? W.skh : 0) + [W.ro0, W.ro1, W.ro2][m.row] + W.skn * (S.hand.filter(function (h) { return h.k === 's'; }).length - 1) - W.sko * G.rows.filter(function (q, i) { return i !== m.row && !q.closed && ED.openSkull(q) >= 0; }).length - W.skw * (sr.et.length ? 0 : 1);
       return v + (G.stage === 'F' && G.usedr && !G.usedr.rdisc && c.c[0] === 'purple' ? (needStone(G) ? -W.rd : -4) : 0);
     }
     if (m.t === 'field' || m.t === 'cover') {
@@ -176,6 +177,8 @@
     if (G.gk && G.gk.hp != null && c && c.k === 'n' && m.t !== 'cover' && c.n >= 6 && coverable(G, c)) v -= W.cvk;
     if (G.stage === 'F' && m.t === 'river') v += riverHope(G, c) + riverPlan(G, W, [c]);
     if (G.stage === 'F' && (m.t === 'field' || m.t === 'cover') && W.fr && !G.usedr.rkey && fits5(c, 'rkey') && G.river.length < 5 && pure(G, 'rkey')) v -= W.fr;   // a 5 or 7 is worth more in the River
+    if (W.cvs && c && c.k === 'n' && m.t !== 'cover' && coverable(G, c)) v -= W.cvs;   // this number can free a row that a skull blocks
+    if (W.low9 && m.wake && me <= 9) v += W.low9 * (9 - me) / 9;
     v += W.task * taskScore(G, m, c);
     if (G.half && (m.t === 'field' || m.t === 'river' || m.t === 'cover')) v -= W.half;   // B4: a second card of a half turn
     return v - keep;
@@ -213,7 +216,7 @@
     if (H.gk && H.gk.hp != null) v += 0.7 * (20 - H.gk.hp) / (20 - H.gk.keys[0] || 1);
     if (H.stage === 'F') {   // how far each Key that is still missing has come
       var F = H.keyfrom, n = function (o) { return Object.keys(o).length; };
-      v += 0.03 * n(H.usedr) + (F.gems ? 0 : 0.22 * n(H.used)) + (F.stones ? 0 : 0.18 * n(H.stones)) + (F.stars ? 0 : 0.2 * ED.nStars(H)) + (H.stars.egg || F.stars ? 0.1 : 0.07 * H.rows[2].lap) + 0.015 * n(H.stones);
+      v += 0.03 * n(H.usedr) + (F.gems ? 0 : 0.22 * n(H.used)) + (F.stones ? 0 : 0.18 * n(H.stones)) + (F.stars ? 0 : 0.2 * ED.nStars(H)) + (H.stars.egg || F.stars ? 0.3 : 0.07 * H.rows[2].lap) + 0.015 * n(H.stones);
     }
     return v;
   }
@@ -243,15 +246,22 @@
     return b;
   }
   // chapters B to F: the same idea, spent better. All moves meet the same shuffles, weak ones drop out early, the last ones get most of the tries
+  // all cards get the same fields: half the time of the look-ahead went into telling their shapes apart
+  function even(H) {
+    var one = function (c) { return { id: c.id, k: c.k, n: c.n == null ? null : c.n, c: c.c || null, ab: c.ab || null, of: c.of || null, dk: c.dk || null, o: c.o || null }; }, all = function (a) { return a.map(one); };
+    H.seats.forEach(function (S) { S.hand = all(S.hand); S.deck = all(S.deck); }); ['river', 'bonus', 'discard', 'crown', 'gone', 'purple', 'white', 'dk', 'drift'].forEach(function (k) { if (H[k]) H[k] = all(H[k]); });
+    Object.keys(H.decks).forEach(function (k) { H.decks[k] = all(H.decks[k]); }); if (H.gk) H.gk.deck = all(H.gk.deck);
+    H.rows.forEach(function (R) { R.cards = R.cards.map(function (x) { return { card: one(x.card), flip: !!x.flip, by: x.by, under: x.under ? all(x.under) : [] }; }); });
+  }
   function plan(G, o) {
-    var seed = (G.seed ^ (G.turn * 2654435761) ^ (ED.legalMoves(G).length * 40503)) >>> 0, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, cap = o.cap;
+    var t0 = Date.now(), seed = (G.seed ^ (G.turn * 2654435761) ^ (ED.legalMoves(G).length * 40503)) >>> 0, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, cap = o.cap;
     var M = ED.legalMoves(G).map(function (m) { return { m: m, v: score(G, m), t: 0, n: 0 }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, o.k), me = G.cur, worlds = [];
     if (M.length < 2) return M[0] && M[0].m;
     var world = function () {
       var H = ED.clone(G), pool = []; H.log = [];
       H.seats.forEach(function (S, s) { if (s !== me && !H.solo) pool = pool.concat(S.hand); pool = pool.concat(S.deck); }); mixUp(pool, rnd);
       H.seats.forEach(function (S, s) { if (s !== me && !H.solo) S.hand = pool.splice(0, S.hand.length); S.deck = pool.splice(0, S.deck.length); });
-      hide(H, me, rnd); H.seed = (rnd() * 4294967295) >>> 0; return { j: JSON.stringify(H), r: (rnd() * 2147483646 | 0) + 1 };
+      hide(H, me, rnd); H.seed = (rnd() * 4294967295) >>> 0; H.fast = 1; even(H); return { j: JSON.stringify(H), r: (rnd() * 2147483646 | 0) + 1 };
     };
     for (var step = 0, from = 0; step < o.r.length; step++) {
       var upto = from + o.r[step]; while (worlds.length < upto) worlds.push(world());
@@ -259,11 +269,11 @@
         for (var i = from; i < upto; i++) {
           var H = JSON.parse(worlds[i].j), q = worlds[i].r, rn = function () { return (q = q * 16807 % 2147483647) / 2147483647; }, n = 0;
           ED.play(H, c.m, true);
-          while (!H.over && n < cap) { var s0 = H.cur; ED.play(H, best(H, rn, 1), true); signal(H, s0); n++; }
+          while (!H.over && n < cap) { var s0 = H.cur, bm = best(H, rn, 1); if (!bm || (bm.t === 'draw' && !H.seats[s0].hand.length && !H.seats[bm.seat].deck.length)) { H.over = 'lose'; break; } ED.play(H, bm, true); signal(H, s0); n++; }
           var pr = progress(H); c.t += H.over === 'win' ? 4 : H.over === 'lose' ? pr * 0.35 + n * 0.004 : pr * 0.5 + 0.5; c.n++;
         }
       });
-      M.sort(function (a, b) { return b.t / b.n + b.v * 0.002 - a.t / a.n - a.v * 0.002; }); M = M.slice(0, Math.max(2, Math.ceil(M.length / 2))); from = upto;
+      M.sort(function (a, b) { return b.t / b.n + b.v * 0.002 - a.t / a.n - a.v * 0.002; }); M = M.slice(0, Math.max(2, Math.ceil(M.length / 2))); from = upto; if (o.ms && Date.now() - t0 > o.ms) break;
     }
     return M[0].m;
   }

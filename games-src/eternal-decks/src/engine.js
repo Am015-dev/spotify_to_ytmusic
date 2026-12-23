@@ -759,7 +759,7 @@
       row.cards.forEach(function (c) { if (c.card.k === 'camp') G.gone.push(c.card); else D.push(un(c.card)); (c.under || []).forEach(function (u) { G.discard.push(u); }); });
       S.deck = S.deck.concat(shuffle(G, D)); G.wyrm = 1; G.log.push({ ev: 'egg', seat: G.cur, n: D.length });
       var dr = driftDeck(G); if (G.drifted) dr = dr.filter(function (c) { return G.drifted.indexOf(c.id) < 0; }); FAMILIES[4].forEach(function (id) { G.decks[id] = dr.splice(0, 8); });
-      G.rows[2] = { rule: 'ghost', ghost: G.ghost[0], cards: [], et: FAMILIES[4].slice(), lap: 0, closed: false, w: 8 };
+      G.rows[2] = { rule: 'ghost', ghost: G.ghost[0], cards: [], et: FAMILIES[4].slice(), lap: 0, closed: false, w: 8 - (G.gentle ? 1 : 0) };
     }
   }
   function finishHalf(G) {                                                                    // B4: the deferred wakings and River payouts, in order
@@ -795,6 +795,7 @@
   }
   function startCheck(G) {                                                                  // R14, D10
     if (canDraw(G, G.cur)) return;
+    if (G.fast && G.seats[G.cur].hand.length) return;                                       // look-ahead: bot.js finds out itself when there is no move
     if (!G.seats[G.cur].hand.length && !(G.story && storyMoves(G).some(function (m) { return m.t === 'st' && m.a === 'draw'; }))) { G.over = 'lose'; G.why = 'A player had no card left on their turn.'; }
     else if ((G.stage || G.solo) && !legalMoves(G).some(function (m) { return !freeMove(m) || (G.story && m.t === 'st'); })) { G.over = 'lose'; G.why = mustTwo(G) ? 'The Lantern Fair asks for two cards, and a player could not play two.' : 'A player had no card they could play.'; }
   }

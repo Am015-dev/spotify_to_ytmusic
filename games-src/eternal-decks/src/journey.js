@@ -63,7 +63,7 @@
   function quick() { if (U.mode === 'story') return U.story.win(); hideTitle(); U.newGame(U.players); if (U.G.stage || U.G.mode || U.G.plus || U.G.solo) U.stage.intro(); if (U.G.cur !== 0) U.runAI(); }
   function chosen() {   // what Play starts
     var st = U.stageId || 'A', n = U.mode === 'solo' ? 'solo' : (U.players || 2) + ' players'; if (U.mode === 'story') { var y = U.story.load(); return 'Solo story' + (y && y.at < 5 ? ', ' + U.stage.STAGES['ABCDE'[y.at]].name : ''); } if (U.mode === 'practice') return 'Practice, ' + n;
-    return U.stage.STAGES[st].name + (U.plus && st !== 'F' ? ' at Dusk' : '') + ', ' + n + (st === 'F' || U.plus ? '' : ', ' + { beginner: 'Beginner', standard: 'Standard', expert: 'Expert', pro: 'Pro' }[U.level]) + (U.gentle && !U.plus && (st === 'A' || st === 'B') ? ', gentle rows' : '');
+    return U.stage.STAGES[st].name + (U.plus && st !== 'F' ? ' at Dusk' : '') + ', ' + n + (st === 'F' || U.plus ? '' : ', ' + { beginner: 'Beginner', standard: 'Standard', expert: 'Expert', pro: 'Pro' }[U.level]) + (U.gentle && (st === 'F' || !U.plus && /[AB]/.test(st)) ? ', gentle rows' : '');
   }
   function setup() {   // chapter (A to F, easier first), players, level, Dusk version, mode
     var X = U.stage, st = U.stageId || 'A', md = U.mode || '', prac = md === 'practice', solo = md === 'solo', lvOff = prac || st === 'F' || U.plus, h = '<h3>Chapter and level</h3>';
@@ -75,7 +75,7 @@
     if (!prac && st !== 'F') h += '<p>Version</p>' + seg('plus', [['0', 'Normal'], ['1', 'Dusk']], U.plus ? 1 : 0) + (U.plus ? '<p class="edj-how">' + X.DUSK[st] + '</p>' : '');
     if (!lvOff) h += '<p>Level</p>' + seg('lv', [['beginner', 'Beginner'], ['standard', 'Standard'], ['expert', 'Expert'], ['pro', 'Pro']], U.level) +
       '<p class="edj-how">' + { beginner: 'The rows below keep their rule.', standard: 'The bottom row changes its rule each time a Sleeper wakes there.', expert: 'The middle and the bottom row change their rules.', pro: 'As Expert, and purple 1, 5 and 9 replace the River Prisms.' }[U.level].replace(st === 'C' && U.level === 'standard' ? 'The bottom row changes its rule' : '~', 'The middle and bottom rows change their rules').replace(st === 'C' && U.level === 'beginner' ? 'The rows below keep their rule.' : '~', 'Only the bottom row changes its rule.') + '</p>';
-    if (!lvOff && (st === 'A' || st === 'B')) h += '<p>Rows</p>' + seg('gentle', [['0', 'Full length'], ['1', 'Gentle: 1 shorter']], U.gentle ? 1 : 0);
+    if (!prac && !U.plus && /[AB]/.test(st) || st === 'F' && !prac) h += '<p>Rows</p>' + seg('gentle', [['0', 'Full length'], ['1', 'Gentle: 1 shorter']], U.gentle ? 1 : 0) + (st === 'F' ? '<p class="edj-how">The hardest chapter of the box. Gentle rows are our own help: they make it fair for a first win.</p>' : '');
     if (!md) h += '<p>Title and goal</p><button type="button" class="btn" data-titles="1">' + (U.titleId ? ED.TITLES[U.titleId].name : 'No title') + (U.goalId && !U.plus && ED.GOALS[U.goalId].st === st ? ', ' + ED.GOALS[U.goalId].name : '') + ': change</button>' + (U.titleId ? '<p class="edj-how">' + ED.TITLES[U.titleId].how + '</p>' : '');
     if (ls.get('ed2-wonF') && !prac && st !== 'F') h += '<p>My starting cards</p>' + seg('dk', [['0', 'My colour'], ['1', 'Doorkeeper’s purple']], U.dkdeck ? 1 : 0);
     var w = U.h.win(h + '<button type="button" class="btn big" data-go="quick">Play</button>', 'small setup');

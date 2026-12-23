@@ -102,7 +102,7 @@ rbSleep('low', 'Sleepers: bottom row', ['mirror', 'maze', 'coil', 'dust']),
   ['heading', 'Beginner'], ['line', 'Up, Down and Any row. Always the same nine Sleepers.'],
   ['heading', 'Standard'], ['line', 'The bottom row turns up a new rule each time a Sleeper wakes there. One Sleeper of each family of four stays away at random.'],
   ['heading', 'Expert'], ['line', 'The middle and bottom rows change their rules.'],
-  ['heading', 'Gentle'], ['line', 'Our own help: rows are one space shorter.']] },
+  ['heading', 'Gentle'], ['line', 'Our own help: rows are one space shorter. For chapters A, B and F.']] },
 { id: 'rules2', title: 'Changing row rules', blocks: [
   ['table', [['Row', 'Rule']].concat(['apart', 'ring', 'edges', 'odd'].map(function (k) { return [ED.RULES[k].name, ED.RULES[k].how]; }))],
   ['line', 'Neighbours still share no colour and no number. A Prism fits any of them.']] },
