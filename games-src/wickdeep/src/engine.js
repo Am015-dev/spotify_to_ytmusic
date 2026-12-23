@@ -168,7 +168,8 @@
   function enemiesOf(G, f) { return G.figs.filter(function (o) { return o.team !== f.team && o.pos && !o.exh; }); }
   function monStats(type, L, elite) { return D.monStats(type, L, elite); }
   function foeSheet(G, type, elite) { return monStats(type, G.L, elite); }   // what a foe has in this game: the board and every stat sheet read it here
-  function ev(G, e) { G.ev.push(e); G.log.push(e); if (G.log.length > 400) G.log.splice(0, G.log.length - 400); tally(G, e); }
+  var EVN = 0;   // counts events: nothing on the board changes without one
+  function ev(G, e) { EVN++; G.ev.push(e); G.log.push(e); if (G.log.length > 400) G.log.splice(0, G.log.length - 400); tally(G, e); }
   // what each hero did, counted for the secret goals (f.st)
   function up(f, k, n) { var s = f.st = f.st || {}; s[k] = (s[k] || 0) + (n == null ? 1 : n); }
   function foesBy(G, k, not) { return G.figs.filter(function (o) { return o.team === 'm' && o.kind !== 'obj' && o.pos && o.id !== not && dist(o.pos, k) === 1; }); }
@@ -691,7 +692,13 @@
     return true;
   }
   // Dijkstra: cost to reach each hex. Enemies block (unless jump/fly), allies can be passed. Traps cost a lot for monsters (they avoid them).
+  // a foe asks twice in a row (whom do I go for, where do I stop): the second time the answer is still there
+  var LASTR = {};
   function reach(G, f, maxc, o) {
+    if (maxc != null || f.kind !== 'mon') return reach0(G, f, maxc, o);
+    var fly = !!(o && (o.fly || o.jump)); if (LASTR.G !== G || LASTR.n !== EVN || LASTR.id !== f.id || LASTR.pos !== f.pos || LASTR.fly !== fly) LASTR = { G: G, n: EVN, id: f.id, pos: f.pos, fly: fly, R: reach0(G, f, maxc, o) }; return LASTR.R;
+  }
+  function reach0(G, f, maxc, o) {
     o = o || {};
     var fly = o.fly || o.jump, R = {}, q = [{ k: f.pos, c: 0, p: 0 }]; R[f.pos] = { c: 0, from: null, pen: 0 };
     var key = o.hero ? function (c, p) { return c + p * 0.001; } : function (c, p) { return p * 1000 + c; };

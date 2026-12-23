@@ -85,7 +85,7 @@
     outro: ['He goes down like a wave going out. You go home, you sleep for a day, and you spend the money.', 'Then a letter comes. A gentleman up the coast pays ten gold to anyone who can cross his garden.'],
     lines: { start: ['Lamp: Blades go through him. He is held up by the singing.', 'Warden: Then we stop the singing. Room by room.'], door: [['Ringer: Two more voices gone.'], ['Ratter: The dead ones get up. Rude.'], ['Lamp: The last of the choir. After this he is only a man.']], boss: 'Corvane: You are late for the service.' },
     foes: { a: 'acolyte 2n / 1n+1e / 2e', b: 'acolyte 1n / 2n / 2n', c: 'acolyte 1e / 1n+1e / 2n+1e', d: 'acolyte 1n+1e / 2n+1e / 2n+2e' }, legend: { t: { tr: 1 }, W: { boss: 'abbot' } },
-    map: [' W....   ', '.....a.. ', ' .a..o.. ', '...o.....', ' .....S..', '.o...S.S.', ' ..o..S..', '######D##', ' .b.o... ', '..^..b.. ', '####D####', ' ..c.:.. ', '.c.o...  ', '....c.^. ', '###D#####', ' .d..o.. ', '..o.d..d.', ' t..d... '],
+    map: [' .a..a.. ', '.o..#..o.', '....#....', 'o...#.o..', '..S.#....', '.S.S#..W.', '..S.#....', '##D######', ' .b.o... ', '..^..b.. ', '####D####', ' ..c.:.. ', '.c.o...  ', '....c.^. ', '###D#####', ' .d..o.. ', '..o.d..d.', ' t..d... '],
     win: function (Q) { return Q.clear(); }, unlock: [310], reward: { xp: 20, shop: D.SHOP_AT[9].slice() } });
 
   // ----- the drains -----
@@ -126,7 +126,7 @@
     outro: ['They will not talk. They only smile, and look up, toward the town\'s wells.'],
     lines: { start: ['Lamp: Slime goes in. Bats come out. I would like to stop knowing that.', 'Warden: Stay on your feet, all of you.'], door: [['Ratter: So that is where the bats come from.'], ['Ringer: Two slimes at the back make more. Those first.']] },
     foes: { a: 'bat 2e / 3e / 4e; ooze 2n / 1n+1e / 2e', b: 'bat 2n+1e / 2n+2e / 4e; acolyte 1n+1e / 3n+1e / 2n+2e', c: 'acolyte 2n / 1n+1e / 2e; ooze 1n+1e / 2n+1e / 2n+2e' }, legend: { t: { tr: 5 }, A: { mark: 'A' } },
-    map: ['  S..S.   ', ' .S.S..   ', ' ..:...a. ', '.a.o..a.. ', '..a.:..a. ', ' ...a.o.. ', '###D######', ' .b.:..b. ', '.o.b...b.t', '..b.o.b.. ', ' ..:b..b. ', '####D#####', ' .c..:.c. ', '..o.c.Ao. ', '.c...c... ', '....c.:.  '],
+    map: ['  S..S.   ', ' .S.S..   ', ' .##.##.. ', '..:...... ', '.a..o..a. ', '..a..a... ', ' .a.:..a. ', '###D######', ' .b.:..b. ', '.o.b...b.t', '..b.o.b.. ', ' ..:b..b. ', '####D#####', ' c..:...c ', '..c..c... ', '.oc..c.o. ', '...:...A. '],
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.open(3) && Q.foesIn('ooze', 3); }, do: function (Q) { Q.place('bat 1n / 1e / 1e', 'A'); } }],
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, unlock: [315], reward: { check: 1 } });
 
@@ -187,7 +187,7 @@
     outro: ['Spoons, a child\'s boot, forty odd keys. And one ring that is not a rat\'s idea of treasure.'],
     lines: { start: ['Ratter: Let me do the talking. They will not listen, but let me.', 'Ringer: Nests. I hit nests now. Good.'], door: [['Ratter: Two nests. Somebody is doing well.'], ['Lamp: These have been changed. Look at their backs.'], ['Warden: The last one. The big ones live here.']] },
     foes: { a: 'bandit 1n; rat 1n+1e / 2n+1e / 2n+3e', b: 'mother 2n+1e / 1n+3e / 4e; bandit 1n; rat 0 / 1n / 2e', c: 'mother 2n+1e / 3n+1e / 4e; bandit 1n; rat 2n / 1n+2e / 3e', d: 'mother 2n+2e / 3n+3e / 6e' }, legend: { g: thing('Nest', 'nest', function (L, C) { return (1 + L) * C; }, { hides: 99 }) },
-    map: ['  .S.S.   ', ' .S..S.a. ', ' ..o.a... ', '.a..:..a. ', ' .a.o..a. ', '###D######', ' .g.b..b. ', '.b..o..b. ', '..b.:.b.g ', ' ...b.... ', '####D#####', ' .c..c.c. ', '..c.o.:c. ', '.c...c.g. ', ' ..c.o... ', '###D######', ' .d..d..  ', '..o.d..d. ', '.d..o.g.  ', ' ..:.d..  '],
+    map: ['  .S.S.   ', ' .S..S.a. ', ' a.o.a.a. ', ' .a.:..a. ', '###D######', ' .g..b.b. ', '.b.:o..b. ', '..bg..b.b ', '####D#####', ' .cg.c.c. ', '..c.o.:cc ', '.c...c... ', '###D######', ' ..g.d..  ', '.d.o.d.d. ', '..d.:.d.  '],
     win: function (Q) { return Q.found(99) >= 4; }, unlock: [], reward: { item: 'i31' } });
 
   var spot = function (t) { return { ob: 'crate', id: t }; };

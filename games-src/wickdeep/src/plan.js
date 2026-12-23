@@ -14,28 +14,27 @@
     c = {}; for (k in o) if (o[k] !== undefined) c[k] = clone(o[k]); return c;
   }
   function copy(G) { var l = G.log, e = G.ev; G.log = []; G.ev = []; var c = clone(G); G.log = l; G.ev = e; return c; }
+  function fresh(a, r) { return shuffle(a.sort(function (x, y) { x = JSON.stringify(x); y = JSON.stringify(y); return x < y ? -1 : x > y ? 1 : 0; }), r); }   // sorted first: the order they really lie in leaves no trace
   function peek(G, seed, flat) {
     var c = copy(G), r = rng(seed); c.rs = 1 + Math.floor(r() * 2e9);
-    Object.keys(c.md).forEach(function (t) { shuffle(c.md[t].draw, r); });
-    [c.mamd].concat(c.figs.map(function (f) { return f.amd; })).forEach(function (d) { if (!d) return; if (flat) { d.draw = []; d.disc = []; for (var i = 0; i < 6; i++) d.draw.push({ v: 0 }); d.resh = false; } else shuffle(d.draw, r); });
+    Object.keys(c.md).forEach(function (t) { fresh(c.md[t].draw, r); });
+    [c.mamd].concat(c.figs.map(function (f) { return f.amd; })).forEach(function (d) { if (!d) return; if (flat) { d.draw = []; d.disc = []; for (var i = 0; i < 6; i++) d.draw.push({ v: 0 }); d.resh = false; } else fresh(d.draw, r); });
     return c;
   }
   function step(G, m) { E.apply(G, m); G.ev.length = 0; G.log.length = 0; }
 
   // ---------- what a position is worth ----------
-  // turns are worth something as long as there is work for them; lately = how many the last position looked at still needed
-  var lately = 12; function stamina(t, need) { return PL.W.turn * Math.min(t, need) + 0.6 * Math.max(0, t - need); }
   // whom to beat first where the place itself sends more foes: 1 = as usual. A, B, C = things that send foes from 2, 3, 4 heroes on
   // '*' = every other foe: where only things or the boss count, the rest is only in the way
-  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.8 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 }, 322: { matron: 1.8, spider: 0.7 } };
+  var FIRST = { 306: { obj: 2.4, '*': 0.6 }, 312: { obj: 2.2, '*': 0.6 }, 319: { obj: 2.4, '*': 0.6 }, 309: { acolyte: 0.7, shut: 60 }, 313: { ooze: 1.7 }, 315: { obj: 1.4, A: 3, B: 3, C: 3, hush: 0.8, acolyte: 2.2 }, 317: { unlit: 1.7, ghoul: 0.5, bat: 0.6 }, 322: { matron: 1.8, spider: 0.7 } };
   // turns a hero still has with h cards in hand and d played ones, one card lost per rest
   function turns(h, d) { var t = h >> 1, n = (h % 2) + (h >> 1) * 2 + d - 1; for (; n >= 2; n--) t += n >> 1; return t; }
   // the waves still to come, as the adventure page tells them: they are work ahead, so ending a wave never looks like a loss
   var AHEAD = {};
   function ahead(G) {
     var s = D.SCEN[G.sc], P = G.pr; if (!P || !s.rules || s.id === 320) return { hp: 0, n: 0 };   // 320: nobody has to open the wrong crates
-    var key = [G.sc, G.np, G.L, Object.keys(P.f)].join(), o = AHEAD[key]; if (o) return o; o = AHEAD[key] = { hp: 0, n: 0 };
-    var add = function (t) { W.pub.foes(t, G.np).forEach(function (x) { var st = D.monStats(x.m, G.L, x.e); o.hp += st.hp * (1 + 0.3 * (st.shd || 0)); o.n++; }); }, q = new Proxy({}, { get: function (_, k) { return k === 'place' ? add : k === 'C' ? G.np : k === 'L' ? G.L : function () { return 0; }; } });
+    var key = [G.sc, G.np, G.L, Object.keys(P.f)].join(), o = AHEAD[key]; if (o) return o; o = AHEAD[key] = { hp: 0, n: 0, sh: 0 };
+    var add = function (t) { W.pub.foes(t, G.np).forEach(function (x) { var st = D.monStats(x.m, G.L, x.e); o.hp += st.hp * (1 + 0.3 * (st.shd || 0)); o.n++; o.sh = Math.max(o.sh, st.shd || 0); }); }, q = new Proxy({}, { get: function (_, k) { return k === 'place' ? add : k === 'C' ? G.np : k === 'L' ? G.L : function () { return 0; }; } });
     s.rules.forEach(function (r, i) { if (!r.every && P.f[i] == null) r.do(q); }); return o;
   }
   // what a foe does on average next round to somebody d hexes away: its whole deck, card by card
@@ -46,6 +45,7 @@
     deck.forEach(function (c) { var mv = 0; E.parse(c.a).forEach(function (a) { if (a.t === 'move') mv = Math.max(0, a.rel ? (st.mv || 0) + a.v : a.v); else if (a.t === 'atk' && mv + (a.r || 1) >= d) t += Math.max(0, a.rel ? st.atk + a.v : a.v) + (st.poi || st.wnd ? 0.7 : 0); else if (a.t === 'special' && d <= 6) t += st.atk; }); });
     return (THREAT[key] = t / Math.max(1, deck.length));
   }
+  function big(c) { return /(^|, )a[5-9]/.test(D.CARD[c].top + ', ' + D.CARD[c].bot); }   // the blows that go through a thick shell
   function near(G, F, k) { var v = F[k]; return v == null ? 30 : v; }
   function value(G) {
     if (G.done) return G.done.won ? 1e5 - G.round * 10 : -1e5;
@@ -57,6 +57,7 @@
       var sh = E.shieldOf(G, f), hard = (s.hard || {})[f.type], w = f.kind === 'obj' ? (first[f.tag] && G.np >= 2 + 'ABC'.indexOf(f.tag) ? first[f.tag] : first.obj || 1.4) * (back && wise.indexOf(f) < 0 ? 0.3 : 1) : hard ? 0 : s.drink && f !== boss ? 0.15 : s.drink ? 2.2 : first[f.type] || first['*'] || 1, eff = f.hp * (1 + 0.3 * Math.min(4, f.kind === 'obj' ? 0 : sh));
       left += eff * Math.min(1, w < 0.3 ? 0 : w); v -= w * T.foe * eff; if (f.kind !== 'obj' && !hard) { v -= (s.drink && f !== boss ? 0.3 : 1) * T.kill; foes.push(f); if (f.cond.stn) v += 3; if (f.cond.dis) v += 2; if (f.cond.imm) v += 1; if (f.cond.poi) v += 1.5; if (f.cond.wnd) v += 1.5; if (f.cond.mud) v += 0.7; }
     });
+    if (boss && s.ward) (G.dead || []).forEach(function (d) { v -= (G.hex[d.k].room === G.hex[boss.pos].room ? 0.6 : 0.15) * (T.foe * (first[d.type] || 1) * D.monStats(d.type, G.L, d.elite).hp + T.kill); });   // he calls them back up, all of them in his own room
     var crowd = foes.reduce(function (n, f) { return n + (f.elite ? 1.4 : 1); }, 0); v -= T.crowd * crowd * crowd / Math.max(1, live.length);   // one room after the other
     G.place.forEach(function (p) {
       if (G.rev[G.hex[p.k].room]) return;
@@ -68,15 +69,16 @@
     if (s.drink && boss) v -= T.whole * Math.max(0, 4 * G.np - (boss.max - boss.hp));
     var clear = T.door * 14 + T.dist * 6;   // what each hero gains when a room is won. Opening the next door shows a room still to win, so it costs nothing but the danger
     var rooms = {}; G.figs.forEach(function (f) { if (f.team === 'm' && f.pos && (f.born || f.rm) && !(s.hard || {})[f.type]) rooms[f.born ? 'b' + f.born : 'r' + f.rm] = 1; }); v -= clear * live.length * Object.keys(rooms).length;
-    v -= (T.shut + clear * live.length) * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length;   // standing before a door wins nothing
+    v -= ((first.shut || T.shut) + clear * live.length) * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length;   // standing before a door wins nothing
     if (P) v += 26 * Object.keys(P.f).length + 16 * P.looked.length + 14 * P.chests.length + 26 * P.pulled.length; if (G.goalMet) v += 400;
     // stamina: turns count as long as there is work for them
     var need = Math.max(3, left / Math.max(1, live.length) / T.rate + 1.5 * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length + 1);
-    lately = need; var last = /311|313|325/.test(s.id) || s.solo ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
+    var last = /311|313|325/.test(s.id) || s.solo ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
     E.heroes(G).forEach(function (h) {
       if (h.exh) { v -= T.out * last; return; }
       var t = turns(h.hand.length, h.disc.length), low = Math.min(h.hp, 5);
-      v += stamina(t, need) + all * (T.hp * h.hp + T.low * low) + T.pers * h.pers.length;
+      v += T.turn * Math.min(t, need) + 0.6 * Math.max(0, t - need) + all * (T.hp * h.hp + T.low * low) + T.pers * h.pers.length;
+      if (A0.sh > 1) v += T.save * h.hand.concat(h.disc).filter(big).length;   // a shelled foe is still to come: keep them for it
       if (h.cond.poi) v -= 3; if (h.cond.wnd) v -= 3; if (h.cond.stn) v -= 8; if (h.cond.dis) v -= 4; if (h.cond.imm) v -= 2; if (h.cond.mud) v -= 1.5; if (h.cond.str) v += 1.5; if (h.cond.inv) v += 2;
       h.items.forEach(function (it) { if (it.st === 'ok') v += 1; });
     });
@@ -93,7 +95,7 @@
     live.forEach(function (h) { v += 0.4 * h.coins; });
     return v;
   }
-  PL.W = { foe: 2, kill: 4, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1 };
+  PL.W = { foe: 2, kill: 4, rate: 3, turn: 5, hp: 0.8, low: 1.2, out: 60, dist: 1.1, door: 2.2, pers: 3, shut: 25, rest: 5, crowd: 2.5, whole: 3, fear: 1, save: 6 };
 
   // ---------- one hero's turn: every sensible way to play it ----------
   function mine(G, id) { return !G.done && G.phase === 'turns' && G.cur === id && G.ask && G.ask.id === id && G.ask.h !== 'block' && G.ask.h !== 'guard'; }
@@ -158,7 +160,7 @@
   // hit: take it, or lose cards. Compared with the same measure as everything else.
   function block(G) {
     var A = G.ask, f = E.fig(G, A.id), mv = E.validMoves(G), q = AI.choose(G); if (q.t === 'item' || A.ward) return q;
-    var T = PL.W, h = f.hand.length, d = f.disc.length, val = function (hp, a, b) { return hp <= 0 ? -T.out : stamina(turns(a, b), lately) + T.hp * hp + T.low * Math.min(5, hp); };
+    var T = PL.W, h = f.hand.length, d = f.disc.length, val = function (hp, a, b) { return hp <= 0 ? -T.out : T.turn * Math.min(12, turns(a, b)) + 0.5 * T.turn * Math.max(0, turns(a, b) - 12) + T.hp * hp + T.low * Math.min(5, hp); };
     var one = mv.filter(function (m) { return m.t === 'block'; }), two = mv.filter(function (m) { return m.t === 'block2'; }), used = f.sel && G.phase === 'turns' && f.hand.indexOf(f.sel[0]) >= 0 ? 2 : 0;
     var worst = function (c) { var C = D.CARD[c]; return AI.halfValue(G, f, C.top, 1) + AI.halfValue(G, f, C.bot, 0); }, o = [[val(f.hp - A.n, h, d) - drunk(G, A.n), { t: 'take' }]];
     if (one.length) o.push([val(f.hp, h - 1, d), top(one, 1, function (m) { return -worst(m.c); })[0]]);
@@ -205,7 +207,7 @@
     tally.sort(function (a, b) { return b.s / b.n - a.s / a.n; }); return tally[0].m;
   }
   // the rest of a plan stays good as long as the table looks as foreseen: then the next answer is ready at once
-  function look(G) { return JSON.stringify([G.sc, G.round, G.cur, G.ask, G.act && G.act.used, G.figs.map(function (f) { return [f.id, f.pos, f.hp, f.cond]; })]); }
+  function look(G) { return JSON.stringify([G.sc, G.round, G.cur, G.ask, G.act && G.act.used, G.figs.map(function (f) { return [f.id, f.pos, f.hp, f.cond, f.armed, f.items && f.items.map(function (i) { return i.st; })]; })]); }
   var kept = {};
   function keep(G, line) { kept = {}; var c = peek(G, 1, 1); for (var i = 0; i < line.length; i++) { if (!mine(c, G.ask.id)) return; kept[look(c)] = line[i]; step(c, line[i]); } }
   // the answer to the question on the table. o: { ms: time to think, id: which hero picks cards, pairs, samples, seed }
@@ -216,5 +218,5 @@
     if (mine(G, A.id) && /^(first|second|move|target|aoe|cmd|cmdtgt|cmdhex|heal|consume|push|summon|dig)$/.test(A.h)) { var k = kept[look(G)]; if (k && legal(G, k)) return k; var l = turn(G, o); if (l && legal(G, l.m)) { keep(G, l.line); return l.m; } }
     return AI.choose(G);
   };
-  PL.value = value; PL.ahead = ahead; PL.turns = turns; PL.peek = peek; g.WDPLAN = PL;
+  PL.FIRST = FIRST; PL.value = value; PL.ahead = ahead; PL.turns = turns; PL.peek = peek; g.WDPLAN = PL;
 })(typeof window !== 'undefined' ? window : globalThis);

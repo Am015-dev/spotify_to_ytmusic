@@ -3,7 +3,7 @@
 // plan = the helper behind the Hint button (src/plan.js) plays every hero. It never sees a face-down card.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads'), { D, E, AI, C, PLAN } = require('./load.js');
 global.WDS = global.WDS || undefined; require('../src/pubevents.js'); require('../src/pubcamp.js');
-if (process.env.WEIGHTS) Object.assign(PLAN.W, JSON.parse(process.env.WEIGHTS));   // to try other weights: WEIGHTS='{"turn":6}'
+if (process.env.WEIGHTS) Object.assign(PLAN.W, JSON.parse(process.env.WEIGHTS)); if (process.env.FIRST) Object.assign(PLAN.FIRST, JSON.parse(process.env.FIRST));   // to try other weights: WEIGHTS='{"turn":6}'
 const ORDER = [['warden', 'ringer', 'lamp', 'ratter'], ['ratter', 'warden', 'ringer', 'lamp'], ['lamp', 'warden', 'ratter', 'ringer'], ['ringer', 'ratter', 'warden', 'lamp']];
 const classes = (s, np, seed) => { const o = ORDER[seed % 4]; return (s.hero ? [s.hero].concat(o.filter(x => x !== s.hero)) : o).slice(0, np); };
 // what was played before adventure n: the main road (one side of each fork), the side adventures after the sixth main one they open from
