@@ -75,4 +75,4 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 |---|---|---|---|---|
 | ? | Clay Sleepers | 3 |  | in |
 | **FLOW** | Doorkeeper starting cards (purple 1-5, reward after the last stage) | 5 | card picture, 5:7 (Flow 3:4) | in |
-| **FLOW** | Record sheets (story, titles) | 2 | board or map, 5:3 (Flow 16:9) | missing |
+| **FLOW** | Record sheets (story, titles) | 2 | board or map, 5:3 (Flow 16:9) | in |

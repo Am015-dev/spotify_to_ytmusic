@@ -1,4 +1,4 @@
-// Twin Thrones add-on boxes: the list of switches, and what lies in each box. Names are ours, numbers are the published ones (EXPANSION-RULES.md). (FLAG: G.x)
+// Twin Thrones add-on boxes: the list of switches (all on by default; alone: a way to play, not a switch), and what lies in each box. Names are ours, numbers are the published ones (EXPANSION-RULES.md). (FLAG: G.x)
 (function () {
   var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./data.js') : TT;
   // sum: what it changes, said on the title. mark: the sign on every piece of the box
