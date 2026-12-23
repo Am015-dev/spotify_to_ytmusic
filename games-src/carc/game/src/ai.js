@@ -287,6 +287,23 @@ function extraFig(s,lv){const cache={};let best=null;
     else continue;
     if(!best||v>best.v)best={m,v}}
   return best}
+// the fair (switch sl): the computer's kind, throw, swap, toss and grab; all draws come from the game's rnd, so a seed repeats
+// two uniform numbers from rnd, Box-Muller: two normal numbers
+function fairGauss(){const u1=(rnd(1e9)+1)/(1e9+1),u2=rnd(1e9)/1e9,r=Math.sqrt(-2*Math.log(u1));return [r*Math.cos(2*Math.PI*u2),r*Math.sin(2*Math.PI*u2)]}
+function aiFairMove(s){const lv=lvOf(s);
+  if(G.step==='fairk'){const mine=G.figs.filter(f=>f.p===s&&f.k!=='brn').length,rival=G.figs.filter(f=>f.p!==s&&f.k!=='brn').length;
+    return {act:'fairk',kind:rival-mine>=2?'knock':'aim'}}
+  if(G.step==='throw'){const kind=G.fair.kind,ms=validMoves(s);if(!ms.length)return null;
+    let base=ms[0];
+    if(kind==='knock'){let bv=-1e9;for(const m of ms){let v=0;for(const f of G.figs){if(f.k==='brn')continue;const xy=figXY(f);if(Math.hypot(xy[0]-m.x,xy[1]-m.y)<=.35)v+=f.p===s?-1:1}if(v>bv){bv=v;base=m}}}
+    const sg=lv==='easy'?.55:lv==='hard'?.22:.35,[z1,z2]=fairGauss(),c={act:'throw',x:base.x+sg*z1,y:base.y+sg*z2};
+    return throwIn(c)?c:base}
+  if(G.step==='swapw'){const T=G.fair.tgt,r=find(T.s);
+    if(G.fd[r].tiles.length>1){const sup=validMoves(s).find(m=>m.from==='sup');if(sup)return sup}
+    return {act:'swapw',no:1}}
+  if(G.step==='toss')return {act:'toss',d:50+2*rnd(23)};
+  if(G.step==='grab'){const mean=lv==='easy'?55:lv==='hard'?78:68,[z]=fairGauss();return {act:'grab',h:Math.min(100,Math.max(0,Math.round(mean+15*z)))}}
+  return null}
 function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='place'){if(G.tow&&lvOf(s)!=='easy'&&P(s).score>=6&&tilesLeft()>G.np*4){const b=buyMoves().find(m=>P(s).sup.f<=1||m.k==='big');if(b)return b}
     const plan=aiPlan(s);AIPLAN={turn:G.turn,p:s,bonus:G.cur.bonus,plan};return plan.place}
@@ -305,6 +322,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);
   if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return {act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
+  if(G.step==='fairk'||G.step==='throw'||G.step==='swapw'||G.step==='toss'||G.step==='grab'){const fm=aiFairMove(s);if(fm)return fm}
   // a step with no rule of its own: one legal move is that one; easy picks by rnd; otherwise the best one-ply value
   const moves=validMoves(s);if(!moves.length)return null;if(moves.length===1)return moves[0];
   if(lvOf(s)==='easy')return moves[rnd(moves.length)];

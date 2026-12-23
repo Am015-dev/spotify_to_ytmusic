@@ -557,7 +557,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&nbrCount(x+dx,y+dy)===8)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw')return G.fair.q[0];if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];if(G.step==='wplag')return G.wq[0];if(G.step==='fairk')return G.fair.by;if(G.step==='throw'||G.step==='swapw'||G.step==='toss')return G.fair.q[0];if(G.step==='grab')return (G.fair.q[0]+1)%G.pl.length;if(G.step==='capout')return G.cur.coq[0].p;if(G.step==='capend')return G.cap.eq[0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -585,12 +585,16 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='gtwo')return G.cur.two.map((t,i)=>({act:'gtwo',i})).filter(m=>giftPlaceable(G.cur.two[m.i]));
   if(G.step==='gsyn')return synodCands(G.cur.p);if(G.step==='gswp')return sweepCands();if(G.step==='glie')return lieCands(G.cur.p);
   if(G.step==='wplag')return wplagMoves();
-  if(G.step==='fairk')return fairkMoves();if(G.step==='throw')return throwMoves(s);
+  if(G.step==='fairk')return fairkMoves();if(G.step==='throw')return throwMoves(s);if(G.step==='swapw')return swapwMoves();
+  if(G.step==='toss')return [20,60,90].map(d=>({act:'toss',d}));if(G.step==='grab')return [20,60,90].map(h=>({act:'grab',h}));
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
   // the fair: a throw may name any point inside the map's box plus 2 tiles on each side (see throwIn)
   if(G.fair&&G.step==='throw'&&m.act==='throw')return s===G.fair.q[0]&&throwIn(m);
+  // the catch: a toss or a grab may name any finite number 0 to 100
+  if(G.fair&&G.step==='toss'&&m.act==='toss')return s===G.fair.q[0]&&Number.isFinite(m.d)&&m.d>=0&&m.d<=100;
+  if(G.fair&&G.step==='grab'&&m.act==='grab')return s===(G.fair.q[0]+1)%G.pl.length&&Number.isFinite(m.h)&&m.h>=0&&m.h<=100;
   // the auction: a pick may name any whole price 0 to 99, a bid any whole price above the top bid up to 99
   if(G.step==='baz'&&m.act==='pick'&&G.baz.pick==null)return Number.isInteger(m.i)&&m.i>=0&&m.i<G.baz.tiles.length&&Number.isInteger(m.b)&&m.b>=0&&m.b<=99&&(!(G.rules&&G.rules.nobid)||m.b===0);
   if(G.step==='baz'&&m.act==='bid'&&G.baz.ask.length)return Number.isInteger(m.b)&&m.b>G.baz.bid&&m.b<=99;
@@ -646,6 +650,9 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'wplag':doWplag(m);break;
     case 'fairk':doFairk(m);break;
     case 'throw':doThrow(m);break;
+    case 'swapw':doSwapw(m);break;
+    case 'toss':doToss(m);break;
+    case 'grab':doGrab(m);break;
     case 'crown':doCrown(m);break;
     case 'fly':doFly(m);break;
     case 'ferry':doFerry(m);break;
