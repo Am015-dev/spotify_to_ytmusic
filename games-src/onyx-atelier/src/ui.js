@@ -265,9 +265,9 @@ var UI = (function () {
     app.classList.toggle('nar', wide && W < 1100); app.classList.toggle('big', wide && W >= 1500 && innerHeight >= 1000); app.classList.toggle('low', wide && innerHeight < 740); app.classList.remove('tiny'); var free = H - hd() - $('#rival').offsetHeight - $('#me').offsetHeight;
     if (wide) {
       // one stack in the middle: market, line, tray; the two mats left and right of the tray
-      var MH = H - say.offsetHeight - 36, chw = Math.min((MH - 20) / 5.5, W * .115), cl = Math.max(40, Math.min(chw * .52, 104)); chw = Math.min(chw, (MH - 20 - 5 * cl) / 3); var cww = Math.min(chw / 1.12, 176), dw = Math.max(60, Math.min(100, cww * .6)), rg = Math.min(14, Math.max(6, (MH - 16 - 3 * chw - 5 * cl) / 2));
+      var MH = H - say.offsetHeight - 36, chw = Math.min((MH - 20) / 5.5, W * .115), cl = Math.max(40, Math.min(chw * .52, 130)); chw = Math.min(chw, (MH - 20 - 5 * cl) / 3); var cww = Math.min(chw / 1.12, 215), dw = Math.max(60, Math.min(100, cww * .6)), rg = Math.min(14, Math.max(6, (MH - 16 - 3 * chw - 5 * cl) / 2));
       put(cl, cww, chw, dw, rg);
-      var pw = 5 * Math.floor(cww) + Math.floor(dw) + 50, bw = 5 * Math.floor(cl) + 14, gp = Math.max(40, (pw - bw) / 2 - 12), mat = Math.min(Math.max(424, gp + 212), (W - bw - 24) / 2); st.setProperty('--bw', bw + 'px'); st.setProperty('--gp', Math.floor(gp) + 'px'); st.setProperty('--fl', Math.floor(Math.max(0, mat - gp - 12)) + 'px');
+      var pw = 5 * Math.floor(cww) + Math.floor(dw) + 50, bw = 5 * Math.floor(cl) + 14, gp = Math.max(40, (pw - bw) / 2 - 12), mat = Math.min(Math.max(424, W * .207, gp + 212), (W - bw - 24) / 2); st.setProperty('--bw', bw + 'px'); st.setProperty('--gp', Math.floor(gp) + 'px'); st.setProperty('--fl', Math.floor(Math.max(0, mat - gp - 12)) + 'px');
       return;
     }
     var lnd = land && H >= 350 && W >= 640; app.classList.toggle('lnd', lnd);

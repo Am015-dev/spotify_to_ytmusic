@@ -71,7 +71,7 @@ function lineNow() {   // {t: text, b: buttons}
 }
 function qLine(Q, p) {
   if (Q.h === 'x') return xLine(Q);
-  if (UI.give === Q) return { t: Q.h === 'pwTrade' || Q.d.kind === 'egg' ? 'Touch the bird that gives the egg.' : Q.h === 'pwTuck' ? 'Touch the card to tuck.' : 'Touch the card you give.', b: aBtn('ungive', 'Back') };
+  if (UI.give === Q) return { t: Q.h === 'pwTrade' ? 'Pay an egg for ' + (Q.d.k === 'eggFood' ? Q.d.n + ' food' : '2 cards') + ': touch the bird that gives it.' : Q.d.kind === 'egg' ? 'Pay 1 egg for 1 more card: touch the bird that gives it.' : Q.h === 'pwTuck' ? 'Tuck a card for 1 point: touch it.' : 'Give a card, get 1 more ' + (Q.d.act === 1 ? 'egg' : 'food') + ': touch the card.', b: aBtn('ungive', 'Back') };
   var n = Q.d && Q.d.n, me = UI.view, more = mvBtn({ t: 'done' }, 'No more', 'sm'), bn = Q.d && Q.d.h != null && p.board[Q.d.h] && p.board[Q.d.h][Q.d.c] ? B[p.board[Q.d.h][Q.d.c].id] : Q.d && B[Q.d.id], nm = bn ? bn.n + ': ' : '', pk = bn && PP.power(Q.d.as || bn.id), skip = mvBtn({ t: 'skip' }, 'No, thanks');
   switch (Q.h) {
     case 'hum': return humLine(); case 'step': return stepLine();
