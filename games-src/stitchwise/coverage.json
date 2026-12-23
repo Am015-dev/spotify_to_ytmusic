@@ -284,39 +284,39 @@
    "id": "x1",
    "name": "The button box (cosmetic promo)",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "a look the player can choose (Settings: Button box), off by default: it changes no rule",
    "items": [
     {
      "what": "Blue button tokens replacing the card ones",
      "published": 50,
-     "ours": 0,
-     "state": "missing",
+     "ours": 50,
+     "state": "in",
      "source": "LIST",
-     "note": "looks only"
+     "note": "blue buttons wherever a button token stands or flies; how many you have is a number beside it, as in the base game"
     },
     {
      "what": "Black leather patches",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "LIST",
-     "note": "looks only"
+     "note": "the first three squares sewn on"
     },
     {
      "what": "Grey leather patches",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "LIST",
-     "note": "looks only"
+     "note": "the last two squares sewn on"
     },
     {
      "what": "Spool of thread",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST",
-     "note": "looks only"
+     "note": "your marker on the time track; what the spool is for is not said in public, so this use is ours"
     }
    ],
    "rules": [
@@ -324,13 +324,13 @@
      "rule": "Components of the base game",
      "change": "swapped for nicer pieces; no rule changes",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "stitchwise/extras-page-test.js: button box",
      "source": "LIST",
-     "note": "use not stated beyond replacing tokens"
+     "note": "a switch for the look; the game stays the same"
     }
    ],
-   "offered": false
+   "offered": true
   },
   {
    "id": "x2",

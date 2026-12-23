@@ -15,7 +15,7 @@ addBox('x24',{
   redsq:{n:'Scarlet Squadron Bomber',ship:'fortress',ps:1,pts:25,u:['Bo','Bo','Sy','Te']}},{
   u_silos:{n:'Deep Magazines',slot:'Bo',pts:2,ship:'fortress',t:'Your other bomb cards each get 3 spare charges.'},
   u_lob:{n:'Lobbing Computer',slot:'Sy',pts:1,t:'You may throw a bomb ahead along the straight 5 instead of dropping it. Not for bombs that need an action.'},
-  t_van:{n:'Order Vanguard',slot:'Ti',pts:2,ship:'whisper',uniq:1,t:'When attacking the only enemy in your firing arc at range 1-3, you may reroll 1 attack die. When defending, you may discard this card to reroll all your defense dice.'},
+  t_van:{n:'Lead Interceptor',slot:'Ti',pts:2,ship:'whisper',uniq:1,t:'When attacking the only enemy in your firing arc at range 1-3, you may reroll 1 attack die. When defending, you may discard this card to reroll all your defense dice.'},
   u_primed:{n:'Steady Reticle',slot:'Te',pts:2,t:'You can have only 1 focus token, and you keep it between rounds.'},
   t_crossf:{n:'Crossing Fire',slot:'Ti',pts:2,ship:'fortress',t:'When defending, if another friendly New Guard ship is at range 1-2 of the attacker, you may add 1 focus result.'},
   m_plating:{n:'Blast Plating',slot:'Mo',pts:1,ship:'fortress',t:'When a friendly bomb goes off, you may ignore it. Then roll 1 attack die: on a hit, discard this card.'},
@@ -30,10 +30,10 @@ const nearBomb=d=>G.bombs.some(t=>Math.max(0,polyPointDist(t,corners(d,B(d)))-BO
 on('defDice',(s,d,bonus,rg,obs)=>(obs&&pilotHas(s,'hush')?-2:0)-(pilotHas(s,'coblead')&&nearBomb(d)?1:0));
 const onlyInArc=(s,d)=>up(s,'t_van')&&enemiesOf(s).filter(o=>!o.token&&within(o,s,3)&&inArcs(s,o)).map(o=>o.id).join()===d.id;
 on('amods',(o,A,s,d)=>{if(pilotHas(s,'redlead')&&!A.used.includes('redlead')&&!hasCond(d,'rattled')&&A.dice.some(f=>f==='hit'||f==='crit'))o.push({k:'redlead',l:'Rattle the defender',d:'Spend 1 hit or crit: the defender gets Rattled.',ai:!isHuman(s.side)&&A.dice.includes('hit')&&s.ups.some(u=>!u.gone&&UPGRADES[u.id].bomb)&&within(s,d,2)});
-  if(!pilotHas(d,'hex')&&onlyInArc(s,d)&&!A.used.includes('van')&&rerollPool('all').length)o.push({k:'van',l:'Order Vanguard: reroll 1 die',d:'Reroll 1 attack die.',ai:reAI(s,'van')})});
+  if(!pilotHas(d,'hex')&&onlyInArc(s,d)&&!A.used.includes('van')&&rerollPool('all').length)o.push({k:'van',l:'Lead Interceptor: reroll 1 die',d:'Reroll 1 attack die.',ai:reAI(s,'van')})});
 AMOD.redlead=(A,s,d,k)=>{const f=A.dice.includes('hit')?'hit':'crit',i=A.dice.indexOf(f);A.dice.splice(i,1);A.rr.splice(i,1);giveCond(d,'rattled',s.id);lg(s.side,`${sname(s)} gives up a ${f} to rattle ${sname(d)}.`);k()};
 ARER.van=()=>({max:1,pool:rerollPool('all')});
-on('dmods',(o,A,s,d)=>{if(up(d,'t_van')&&!A.used.includes('vandef')&&defPool('all').length)o.push({k:'van',l:'Order Vanguard: reroll all dice',d:'Discard the card. Every defense die is rolled again.',ai:!isHuman(d.side)&&!A.def.includes('evade')&&A.def.length>1&&(!d.focus||!A.def.includes('focus'))});
+on('dmods',(o,A,s,d)=>{if(up(d,'t_van')&&!A.used.includes('vandef')&&defPool('all').length)o.push({k:'van',l:'Lead Interceptor: reroll all dice',d:'Discard the card. Every defense die is rolled again.',ai:!isHuman(d.side)&&!A.def.includes('evade')&&A.def.length>1&&(!d.focus||!A.def.includes('focus'))});
   if(up(d,'t_crossf')&&!A.used.includes('crossf')&&friendsOf(d).some(f=>newGuard(f)&&within(f,s,2)))o.push({k:'crossf',l:'Crossing Fire: add a focus',d:'Add 1 focus result.',ai:!isHuman(d.side)&&d.focus>0})});
 DMOD.van=(A,s,d,k)=>{A.used.push('vandef');useUp(d,'t_van');for(const i of defPool('all')){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} burns the title to reroll every die: ${diceText(A.def)}.`);k()};DMOD.crossf=(A,s,d,k)=>addDef(A,d,'focus',k);
 // ---- bombs ----

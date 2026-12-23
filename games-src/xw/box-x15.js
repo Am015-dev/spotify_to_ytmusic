@@ -1,12 +1,12 @@
 // ---------- x15: The brood. Four Talon pilots; the huge Brood carrier is in huge-cards.js ----------
 EXPS.push({k:'x15',n:'The brood',d:'The huge Brood carrier for the epic battle, four Talon pilots who fly best in a swarm, and an agent on the hunt.'});
 addBox('x15',{
-  maw:{n:'"Mauler"',ship:'talon',ps:7,pts:17,u:['T'],uniq:1,ab:'meng',t:'When attacking a ship with damage cards, roll 1 more attack die.'},
+  bruiser:{n:'"Bruiser"',ship:'talon',ps:7,pts:17,u:['T'],uniq:1,ab:'bruiser2',t:'When attacking a ship with damage cards, roll 1 more attack die.'},
   yearling:{n:'"Yearling"',ship:'talon',ps:6,pts:15,u:['T'],uniq:1,ab:'yearling',t:'Friendly Talons at range 1-3 may use the action on your talent card.'},
   snowbear:{n:'"Snowbear"',ship:'talon',ps:4,pts:14,u:[],uniq:1,ab:'snowbear',t:'When attacking, you may cancel all your dice. If a crit was among them, deal the defender 1 facedown damage card.'},
   chaser:{n:'"Tagalong"',ship:'talon',ps:3,pts:14,u:[],uniq:1,ab:'tagalong',t:'When a friendly ship at range 1 spends a focus token, you take 1 focus token.'}},{
   u_quarry:{n:'Agent of the Hunt',slot:'C',pts:2,uniq:1,fac:1,t:'At the start of the battle, choose 1 enemy. In fights with it, you may change 1 of your focus results to a hit or evade.'}});
-on('atkDice',(s,d)=>pilotHas(s,'meng')&&d.dmg.length?1:0);
+on('atkDice',(s,d)=>pilotHas(s,'bruiser2')&&d.dmg.length?1:0);
 let actTal=null;const isActTal=id=>(actTal=actTal||new Set(Object.keys(UPGRADES).filter(k=>UPGRADES[k].slot==='T'&&/^Action/.test(UPGRADES[k].t)))).has(id);
 on('lent',(s,id)=>isActTal(id)&&s.type==='talon'&&G&&G.ships&&friendsOf(s).some(o=>o.ups.some(u=>u.id===id&&!u.gone)&&pilotHas(o,'yearling')&&within(o,s,3)));
 on('dmodDone',(s,d,A,k)=>{if(!pilotHas(s,'snowbear')||!A.dice.length||!A.dice.includes('crit')&&!isHuman(s.side))return k();const p=preview(A),c=A.dice.includes('crit');may(s,'snowbear',s.name,c?'Cancel all your dice to deal 1 facedown damage card?':'Cancel all your dice? There is no crit among them.','Cancel them','No',c&&p.hits+p.crits<1+(d.sh>0),()=>{A.dice=[];A.rr=[];mark('snowbear');if(!c)return k();lg(s.side,`${sname(s)} trades the dice for 1 sure damage card on ${sname(d)}.`);dealOne(d,false,s,true,{},()=>{fx('hull',{id:d.id,n:1});destroyCheck(d,s);k()})},k)});
@@ -15,5 +15,5 @@ on('deployed',(s,k)=>{if(!up(s,'u_quarry'))return k();const l=enemiesOf(s).filte
 TOKW.push(s=>s.alive&&G.ships.some(o=>o.quarry===s.id&&o.alive)?'hunted':'');
 on('amods',(o,A,s,d)=>{if(s.quarry===d.id&&up(s,'u_quarry')&&!A.used.includes('hunt')&&A.dice.includes('focus')&&!pilotHas(d,'hex'))o.push({k:'hunt',l:'Agent of the Hunt: focus → hit',d:'Change 1 focus result.',ai:!isHuman(s.side)})});AMOD.hunt=(A,s,d,k)=>{A.dice[A.dice.indexOf('focus')]='hit';lg(s.side,`${sname(s)} knows its prey: ${diceText(A.dice)}.`);k()};
 on('dmods',(o,A,s,d)=>{if(d.quarry===s.id&&up(d,'u_quarry')&&!A.used.includes('huntd')&&A.def.includes('focus'))o.push({k:'huntd',l:'Agent of the Hunt: focus → evade',d:'Change 1 focus result.',ai:!isHuman(d.side)})});DMOD.huntd=(A,s,d,k)=>{A.def[A.def.indexOf('focus')]='evade';lg(d.side,`${sname(d)} knows its prey: ${diceText(A.def)}.`);k()};
-READYX.x15=[READY[0],rdy('maw+u_dead yearling+u_hairpin snowbear chaser knife+u_adren hex'),READY[2]];
+READYX.x15=[READY[0],rdy('bruiser+u_dead yearling+u_hairpin snowbear chaser knife+u_adren hex'),READY[2]];
 BOXPAGES.push((mv,pic,H)=>[{id:'x15',title:'Expansion: The brood',size:[112,56],blocks:[['row',pic('brood'),'Brood carrier','Iron Armada. Carries up to 4 docked Talons into battle.'],['row',pic('talon'),'Talon','Four pilots of the Iron Armada who help the swarm.'],['line','<b>Yearling</b>: other Talons at range 1-3 may use the action on its talent card.'],['line','<b>Agent of the Hunt</b>: choose 1 enemy at the start. In fights with it, 1 focus result may become a hit or evade.']]}]);

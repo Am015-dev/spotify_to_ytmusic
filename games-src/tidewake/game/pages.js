@@ -3,7 +3,7 @@
 UI.page='home';
 const DIFF=[['easy','Easy','Rivals often lay the first tile they see.'],['medium','Medium','Rivals sail with care and take their chances.'],['hard','Hard','Rivals plan ahead and try to sink you.']];
 const DIFF_LV={easy:'easy',medium:'normal',hard:'hard'};
-const EXPS=[['cannon','Deck Cannon','Shoots a leviathan that is about to sink you.'],['rift','Rift Gate','Throws your junk to another square, once.'],['wave','Rogue Wave','Sweeps one row. Roll high or capsize.'],['maelstrom','Maelstrom','A whirlpool that swallows what it enters.']];
+const EXPS=[['cannon','Deck Cannon','Shoots a leviathan that is about to sink you.'],['rift','Rift Gate','Throws junks to another square. It stays all game.'],['wave','Rogue Wave','Sweeps one row. Roll high or capsize.'],['maelstrom','Maelstrom','A whirlpool that swallows what it enters.']];
 const expArt=k=>k==='rift'?gateArt():k==='cannon'?cannonArt():k==='wave'?`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#cfe6ee" stroke="#10262d" stroke-width="3"/><path d="M10 82C18 40 40 14 64 20C84 26 86 48 70 54C72 42 58 38 52 48C46 66 66 78 90 82Z" fill="#2f7fc4" stroke="#10262d" stroke-width="4" stroke-linejoin="round"/><path d="M25 70C32 46 46 32 60 31" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`
   :`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#0d3f4c" stroke="#10262d" stroke-width="3"/><g fill="none" stroke-linecap="round"><path d="M86 50A36 36 0 0 0 46 14M14 50A36 36 0 0 0 54 86" stroke="#fff" stroke-width="7"/><path d="M50 26A24 24 0 0 0 26 53M50 74A24 24 0 0 0 74 47" stroke="#8fd6d0" stroke-width="7"/></g><circle cx="50" cy="50" r="7" fill="#10262d" stroke="#fff" stroke-width="3"/></svg>`;
 const bt=(t,at,o)=>{o=o||{};return `<button type="button" class="bn${o.go?' go':''}${o.cls?' '+o.cls:''}" ${at}><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</button>`};
@@ -14,7 +14,9 @@ const sheet=(title,body,back,foot)=>`<div class="pg"><header><button type="butto
 const levelOf=s=>{const l=s.seats.slice(1,Math.max(2,s.np)).map(x=>x.lv);return l.every(x=>x===l[0])?{easy:'easy',normal:'medium',hard:'hard'}[l[0]]:''};
 const soloV=v=>v==='solo'||v==='easysolo';
 function contLine(){const g=savedGame();if(!g)return '';const j=lsGet('tw_ui1',{}).jr,v=j&&JR.byId(j.id);return `${v?'Voyage '+(JR.index(j.id)+1):'Full game'}, turn ${g.turn}`}
-const xon=s=>EXPS.filter(x=>s.exp[x[0]]);
+const xrest=(s,k)=>!!s.noMon&&!soloV(s.variant)&&k!=='rift';   // without leviathans only the gate has something to do
+const xon=s=>EXPS.filter(x=>s.exp[x[0]]&&!xrest(s,x[0]));
+const xplays=k=>G&&UI.started?!!G.exp[k]:xon(UI.setup||defaultSetup()).some(x=>x[0]===k);   // does this extra play: on the table, or on the title in the choice
 const xsub=s=>{const k=xon(s).length;return k?`with ${k} extra${k>1?'s':''}`:'base box only'};
 const xline=s=>{const on=xon(s);return on.length?`With ${on.length} extra${on.length>1?'s':''}: ${on.map(x=>x[1]).join(', ')}`:'Base box only'};
 function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.saved(),first=!!fg||firstTime()&&!FG.done(),sv=!!savedGame()&&!NET.on;const J=(go)=>bt('Journey','data-pg="journey" id="storybtn"',{go,sub:JR.line()}),F=(go)=>bt('First game',`data-fg="go" aria-label="${fg?'Play on: first game, stage '+fg.stage+' of 4':'Play your first game'}"`,{go,sub:fg?`Go on: stage ${fg.stage} of 4`:FG.done()?'Play it again':'New here?'});
@@ -28,7 +30,7 @@ function quickHTML(){const s=UI.setup,onl=isHost(),solo=soloV(s.variant),n=solo?
   return sheet('The full game',`<section class="xtop"><p class="xl"><b>${xline(s)}</b></p><div class="row"><button type="button" class="btn small" data-a="expall" data-v="0">Base box only</button><button type="button" class="btn small" data-a="expall" data-v="1">All extras</button></div></section>
     <section><h2>Difficulty</h2>${ch('data-a="diff"',lv,DIFF.map(d=>[d[0],d[1]]),'Difficulty')}<p>${(DIFF.find(d=>d[0]===lv)||[0,0,'Each rival has its own level.'])[2]}</p></section>
     ${solo?'':`<section><h2>Captains</h2>${steps('data-a="np"',n,s.variant==='teams'?4:2,8,onl?`${n} junks`:ppl===1&&s.variant!=='teams'?`You and ${n-1} rival${n>2?'s':''}`:`${n} junks`)}</section>`}
-    <section><h2>Expansions</h2>${EXPS.map(([k,t,l])=>sw(s.exp[k],`data-a="expsw" data-k="${k}"`,t,l,expArt(k))).join('')}</section>
+    <section><h2>Expansions</h2>${EXPS.map(([k,t,l])=>{const z=xrest(s,k);return sw(s.exp[k]&&!z,`data-a="expsw" data-k="${k}"${z?' disabled':''}`,t,z?'Rests: this game has no leviathans.':l,expArt(k))}).join('')}</section>
     <section class="more">${what?`<p><b>${what}</b></p>`:''}${bt('Other ways to play','data-pg="ways"',{sub:'Share the screen, teams, solo, calm sea'})}</section>`,onl?'friends':'home',bt('Set sail','data-a="start" id="startbtn"',{go:1,sub:xsub(s)}))}
 function waysHTML(){const s=UI.setup,solo=soloV(s.variant),n=solo?1:teamN(s),ppl=s.seats.slice(0,n).filter(x=>x.h).length,lev=s.noMon?'none':s.calmV?'calm':'full';
   const GOAL={std:'Last junk afloat wins.',teams:'Two teams, every other seat. You may lay a tile for your partner.',solo:'Outlast all ten leviathans on your own.',easysolo:'Stay afloat for 24 turns on your own.'},LV={full:'Six leviathans at the start.',calm:'Only three leviathans at the start.',none:'No leviathans at all, only junks and the edge.'};

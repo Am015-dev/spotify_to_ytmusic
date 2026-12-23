@@ -1,16 +1,17 @@
-/* The three added boxes: 1 rain, 2 tunnels, 3 gravel. Sources and what is ours: EXPANSIONS.md. Loaded after data.js, before track.js; without this file the base game is whole.
+/* The added boxes: 1 rain, 2 tunnels, 3 gravel, 4 rivals. Sources and what is ours: EXPANSIONS.md, box 4 EXPANSION-RULES.md. Loaded after data.js, before track.js; without this file the base game is whole.
    exp = the box a thing belongs to. A race uses it only when the box is in o.exp (engine.js G.exp).
    Circuit keys: cor = [corner index, limit] (the drawing has no say in it), legs as in data.js, eng / x = heat / stress per car if not 6 / 3, chic = pairs of places in the corner list that are one chicane,
    flood / tunnel / over = [first, last] space, gravel.both = both lanes, gravel.out = the outside lane only, aggr = {space: arrows for automated rivals}. */
-COLS.push({ id: 'tangerine', hex: '#f2742c' }, { id: 'orchid', hex: '#d857b0' }, { id: 'ivory', hex: '#f1ead6' });
+COLS.push({ id: 'tangerine', hex: '#f2742c' }, { id: 'orchid', hex: '#d857b0' }, { id: 'ivory', hex: '#f1ead6' },
+  { id: 'teal', hex: '#17b0a8' }, { id: 'rose', hex: '#f59ab8' }, { id: 'umber', hex: '#8a5a34' });   /* the last three: only automated rivals of box 4 */
 var EXP_DRIVERS = [{ id: 'remy', name: 'Remy Sol', tag: 'Happy in the rain' }, { id: 'ines', name: 'Ines Corr', tag: 'Never lifts in the dark' }, { id: 'gus', name: 'Gus Hale', tag: 'Never minds the dirt' }];
-var EXP_STRESS = { 1: 5, 2: 6, 3: 5 };
+var EXP_STRESS = { 1: 5, 2: 6, 3: 5, 4: 0 };
 TRACKDEFS.storm = { exp: 1, land: 'harbour', name: 'Storm Bridge', blurb: 'Water on the road, and the road crosses itself.', N: 60, laps: 2, full: true, behind: true, eng: 7, legs: [7, 2, 5, 8, 6],
   cor: [[10, 4], [12, 4], [18, 2], [45, 5], [53, 3]], chic: [[0, 1]], flood: [[5, 10], [38, 44], [49, 54]], over: [[0, 2]], aggr: { 7: 1, 8: 1, 9: 1 },
   pts: [[1056, 555], [917, 593], [561, 768], [300, 794], [213, 705], [324, 593], [406, 414], [220, 262], [228, 125], [420, 105], [807, 187], [915, 380], [943, 569], [927, 869], [1175, 1051], [1615, 1070], [1826, 913], [1730, 620], [1688, 354], [1591, 256], [1407, 350], [1249, 487]] };
-/* the rival lines of corners 2 and 3 (5 and 6 spaces) are ours: the printed ones are hidden in every public picture; so are some arrows */
-TRACKDEFS.cactus = { exp: 1, land: 'hairpin', name: 'Cactus Bend', blurb: 'A long straight between two pairs of corners. Calm drivers: 2 stress.', N: 60, laps: 3, full: true, behind: true, x: 2, legs: [10, 5, 6, 6, 5, 1],
-  cor: [[14, 7], [19, 7], [38, 6], [44, 4], [50, 2], [51, 2]], chic: [[0, 1], [4, 5]], aggr: { 10: 1, 11: 1, 37: 1, 47: 1, 48: 1, 49: 1 },
+/* rival lines and arrows read from a photo of the board (23 Dec 2026) */
+TRACKDEFS.cactus = { exp: 1, land: 'hairpin', name: 'Cactus Bend', blurb: 'A long straight between two pairs of corners. Calm drivers: 2 stress.', N: 60, laps: 3, full: true, behind: true, x: 2, legs: [10, 5, 9, 6, 5, 1],
+  cor: [[14, 7], [19, 7], [38, 6], [44, 4], [50, 2], [51, 2]], chic: [[0, 1], [4, 5]], aggr: { 10: 1, 11: 1, 12: 1, 13: 1, 37: 1, 47: 1, 48: 1, 49: 1 },
   pts: [[947, 1083], [448, 1048], [159, 829], [169, 553], [316, 355], [398, 219], [794, 117], [1275, 198], [1632, 114], [1799, 260], [1761, 412], [1585, 510], [1477, 662], [1598, 801], [1755, 902], [1741, 1031], [1611, 1076], [1315, 1081]] };
 TRACKDEFS.pass = { exp: 2, land: 'practice', name: 'Blackrock Pass', blurb: 'One very long lap, 11 corners, five tunnels.', N: 109, laps: 1, full: true, behind: true, legs: [8, 4, 7, 3, 5, 8, 5, 6, 3, 3, 5],
   cor: [[11, 5], [15, 4], [29, 4], [32, 4], [44, 2], [65, 5], [85, 2], [92, 3], [95, 4], [98, 4], [103, 3]], chic: [[2, 3], [8, 9]], tunnel: [[16, 23], [37, 41], [45, 48], [61, 70], [79, 87]],
@@ -38,7 +39,8 @@ FAMILIES.scoop = 'Air Scoop'; FAMILIES.nose = 'Nose Wing'; FAMILIES.skirt = 'Sid
   [61, 'skirt', { plus: 1, again: 1, lim: 1, calm: 1 }, 3], [62, 'skirt', { sp: 1, again: 1, slip: 1 }, 3], [63, 'skirt', { sp: 1, again: 1, back: 1 }, 3],
   [64, 'skirt', { sp: 2, again: 1, now: 1 }, 3], [65, 'skirt', { vals: [2, 3], again: 1 }, 3], [66, 'skirt', { vals: [4, 6], again: 1, heat: 1 }, 3]
 ].forEach(function (g) { GARAGE.push(g); cardFull('g' + g[0], FAMILIES[g[1]], g[1], g[2], { no: g[0], adv: 1, exp: g[3] }); });
-[['s6', 'Highvent Airworks', 'scoop', { sp: 0, ice: 2 }, 1], ['s7', 'Swiftline Wings', 'nose', { sp: 5, draft: 2 }, 2], ['s8', 'Rumble Ridge Aero', 'skirt', { vals: [0, 4], again: 1 }, 3]].forEach(function (q) { SPONSOR.push(q); cardFull(q[0], q[1], q[2], q[3], { once: 1, spon: 1, exp: q[4] }); });
+[['s6', 'Highvent Airworks', 'scoop', { sp: 0, ice: 2 }, 1], ['s7', 'Swiftline Wings', 'nose', { sp: 5, draft: 2 }, 2], ['s8', 'Rumble Ridge Aero', 'skirt', { vals: [0, 4], again: 1 }, 3],
+  ['s9', 'Hotfoot Pedals', 'pedal', { sp: 2, now: 1 }, 4], ['s10', 'Second Wind Fuels', 'fuel', { sp: 4, dig: 2 }, 4], ['s11', 'Baldy & Sons Tyres', 'tyre', { sp: 7, lim: -1 }, 4]].forEach(function (q) { SPONSOR.push(q); cardFull(q[0], q[1], q[2], q[3], { once: 1, spon: 1, exp: q[4] }); });
 
 /* seasons 4, 5, 6 = one for each box. Numbers and rules as published, names and words ours. press = places in the corner list */
 EVENTS.push(
@@ -55,3 +57,18 @@ EVENTS.push(
   { id: 'e21', exp: 3, season: 6, race: 3, track: 'lagoon', name: 'The Crowd Roars', spon: 0, press: [], fx: { crossB: { corner: 1, n: 2 } }, txt: 'Every lap, the first 2 cars over corner B get a sponsor card.' },
   { id: 'e22', exp: 3, season: 6, race: 4, track: 'ochre', name: 'Ask the Mechanics', spon: 1, press: [1], fx: { tune: 1 }, txt: 'Before the race you choose: 1 heat and 1 stress more, or 1 of each less.' }
 );
+
+/* Box 4, the rivals: 36 rival cards (3 packs of 12) and 36 ability cards. Every pack has the same 12 rows of top speeds, one for each of the 12 colours (order of COLS);
+   the corner number and the star follow from the top speed. Rows 1-6 from photos, 7-12 ours (which numbers each colour still needs is certain, only how they fall together is not). */
+var RIVAL_ROWS = [[9, 11, 10, 12, 14, 13, 15, 17, 20, 19, 16, 18], [10, 14, 12, 16, 20, 18, 9, 13, 19, 17, 11, 15], [15, 20, 9, 11, 10, 17, 14, 12, 18, 16, 19, 13], [16, 13, 11, 19, 12, 15, 20, 18, 14, 9, 10, 17],
+  [20, 18, 15, 17, 16, 10, 12, 9, 13, 11, 14, 19], [19, 16, 17, 9, 18, 14, 13, 15, 11, 10, 12, 20], [12, 10, 13, 15, 9, 16, 11, 19, 17, 18, 20, 14], [14, 12, 18, 20, 11, 9, 19, 10, 15, 13, 17, 16],
+  [11, 15, 20, 13, 17, 19, 10, 14, 16, 12, 18, 9], [13, 9, 14, 18, 19, 12, 17, 16, 10, 20, 15, 11], [18, 17, 19, 14, 13, 11, 16, 20, 12, 15, 9, 10], [17, 19, 16, 10, 15, 20, 18, 11, 9, 14, 13, 12]];
+var RIVAL_STARS = [[11, 17], [9, 13, 15, 19], [9, 11, 13, 15, 17, 19]], RIVAL_PACK = ['green', 'yellow', 'red'], RIVAL_LEVELS = { 1: [0], 2: [0], 3: [0, 1], 4: [1], 5: [1, 2], 6: [2] };   /* level: its packs. Level 1 has no stars */
+var RIVAL_NAMES = ['Frost', 'Thorn', 'Slate', 'Birch', 'Marsh', 'Cole'];   /* rivals 6 to 11, after LEGEND_NAMES */
+var ABILITIES = {
+  throttle: ['Full throttle', 'Before the yellow line: it drives up to 20, never over the corner.'], draft: ['Draft', 'Up to 3 further over free spaces, to right behind a car.'], speed2: ['Late brakes', 'In a corner: speed 2 higher.'],
+  slip: ['Slipstream', 'Beside or right behind a car: 2 further.'], reckless: ['Reckless', 'In a corner: it may cross one more corner line.'], impede: ['Roadblock', 'It stands across the road. Its space is full, and nobody may slipstream from right behind it.'],
+  nimble: ['Nimble', 'Never blocked. On a full space it stands beside the road and drives first next round.']
+};
+/* ability card k = [star ability, ability of the arch-rivals]. Six pairs are printed so for certain; the shares of the other 30 are ours */
+function abilityCard(k) { return [['throttle', 'draft', 'slip'][Math.floor(k / 12)], ['throttle', 'speed2', 'nimble', 'slip', 'draft', 'impede', 'reckless'][k % 7]]; }

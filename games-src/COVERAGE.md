@@ -126,16 +126,16 @@ Things and rules: how many are in with the published number and function. A box 
 | crown-city-smash | Mask pack | 5 of 7 | 9 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Brainjack | 11 of 12 | 8 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Stray gifts (later promo cards and monsters) | 1 of 6 | 0 of 1 | 0 | 0 | 0 | 6 | incomplete |
-| lantern-dive | The base game | 31 of 32 | 54 of 58 | 1 | 3 | 0 | 1 | incomplete |
+| lantern-dive | The base game | 31 of 32 | 55 of 58 | 0 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 2 of 2 | 9 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
 | meadowfold | Launch gift set (promo) | 2 of 3 | 2 of 3 | 0 | 2 | 0 | 0 | incomplete |
-| meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| meadowfold | Second picture for one base card (promo) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Refuge tiles (module) | 5 of 5 | 14 of 16 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | New valleys, sides C and D (module) | 4 of 5 | 10 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Echo cards (module) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
-| meadowfold | Second picture for one card (event promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| meadowfold | Second picture for one card (event promo) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | doorkick-dungeon | The base box | 15 of 15 | 219 of 219 | 0 | 0 | 0 | 0 | complete |
 | doorkick-dungeon | Orcs at the Door | 3 of 13 | 6 of 6 | 0 | 10 | 0 | 0 | incomplete |
 | doorkick-dungeon | Songs and Small Folk | 3 of 12 | 7 of 7 | 0 | 9 | 0 | 0 | incomplete |
@@ -177,10 +177,10 @@ Things and rules: how many are in with the published number and function. A box 
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | redline-rally | The base game | 19 of 19 | 46 of 46 | 0 | 0 | 0 | 0 | complete |
-| redline-rally | The rain box | 13 of 16 | 13 of 13 | 3 | 0 | 0 | 0 | incomplete |
-| redline-rally | The tunnel box | 13 of 14 | 12 of 12 | 1 | 0 | 0 | 0 | incomplete |
+| redline-rally | The rain box | 15 of 16 | 13 of 13 | 0 | 0 | 0 | 1 | incomplete |
+| redline-rally | The tunnel box | 14 of 14 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | redline-rally | The gravel box | 13 of 13 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
-| redline-rally | The rivals box | 0 of 4 | 0 of 7 | 0 | 0 | 8 | 3 | not started |
+| redline-rally | The rivals box | 1 of 4 | 7 of 7 | 0 | 3 | 0 | 0 | incomplete |
 | redline-rally | Promo circuits and cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
 | short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
 | short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
@@ -189,7 +189,7 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
 | short-fuse | Upright wires and end wires kit | 4 of 19 | 11 of 15 | 1 | 4 | 0 | 14 | incomplete |
 | stitchwise | The base game | 12 of 16 | 21 of 23 | 0 | 6 | 0 | 0 | incomplete |
-| stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| stitchwise | The button box (cosmetic promo) | 4 of 4 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The base game | 27 of 29 | 41 of 42 | 0 | 3 | 0 | 0 | incomplete |

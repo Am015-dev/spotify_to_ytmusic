@@ -9,11 +9,11 @@ try { UI.sound = localStorage.getItem('sw_sound') !== '0'; } catch (e) { }
 var SVG_BTN = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#e0a82e" stroke="#7a5410" stroke-width="1.4"/><circle cx="10" cy="10" r="5.6" fill="none" stroke="#7a5410" stroke-width="1"/><circle cx="8" cy="8.4" r="1" fill="#5a3a08"/><circle cx="12" cy="8.4" r="1" fill="#5a3a08"/><circle cx="8" cy="11.6" r="1" fill="#5a3a08"/><circle cx="12" cy="11.6" r="1" fill="#5a3a08"/></svg>';
 var SVG_TIME = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h10M5 18h10M6 2c0 5 8 5 8 8s-8 3-8 8M14 2c0 5-8 5-8 8s8 3 8 8" fill="none" stroke="#3a2a18" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 15.5h5L10 12.5z" fill="#c8553d"/></svg>';
 var SVG_LEA = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="#8a5a3a" stroke="#4a2a12" stroke-width="1.2"/><rect x="6" y="6" width="8" height="8" fill="none" stroke="#f0d9b0" stroke-width="1.2" stroke-dasharray="2 1.5"/></svg>';
-function leaIc() { var i = artImg('icon-leather', 'ic'); return i ? i.outerHTML : SVG_LEA; }
+function leaIc(k) { var i = artImg(XT.box() ? 'box-leather' + (k > 2 ? 1 : 0) : 'icon-leather', 'ic'); return i ? i.outerHTML : SVG_LEA; }
 function bonusIc() { var i = artImg('icon-bonus', 'ic'); return i ? i.outerHTML : '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="6" fill="#e0a82e" stroke="#7a5410" stroke-width="1.3"/><path d="M6 13l-2 6 6-3 6 3-2-6" fill="#c8553d"/></svg>'; }
 document.addEventListener('error', function (e) { var t = e.target; if (!t || t.tagName !== 'IMG' || !t.getAttribute('data-stem')) return; /* R2: a picture that fails to load falls back to the drawn icon, never a broken-image mark */
   var st = t.getAttribute('data-stem'), fb = st === 'icon-button' ? SVG_BTN : st === 'icon-leather' ? SVG_LEA : ''; var p = t.parentNode; if (p && p.classList) p.classList.remove('hasimg'); if (fb) { var w = document.createElement('span'); w.innerHTML = fb; t.replaceWith(w.firstChild || w); } else t.remove(); }, true);
-function btnIc() { var i = artImg('icon-button', 'ic'); return i ? i.outerHTML : SVG_BTN; }
+function btnIc(sewn) { /* sewn = printed on a patch, no token */ var i = artImg(XT.box() && !sewn ? 'box-button' : 'icon-button', 'ic'); return i ? i.outerHTML : SVG_BTN; }
 function timeIc() { var i = artImg('icon-hourglass', 'ic'); return i ? i.outerHTML : SVG_TIME; }
 // ---------- sound: small synth, off-able; respects the shelf volume sliders
 var AC = null;
@@ -53,11 +53,11 @@ function quiltEl(seat, cls) {
   var board = G.board[seat], q = h('div#quilt.' + cls), bx = patchBoxes(board), cs = UI.cs || 36, sewn = {};
   for (var i = 0; i < 81; i++) {
     var p = board[i], x = i % 9, y = (i / 9) | 0, c = h('div.qc'); c.dataset.x = x; c.dataset.y = y;
-    if (p === 99) { c.classList.add('torn'); if (artHas('torn-square')) artBg(c, 'torn-square'); } else if (p === 101) { c.classList.add('old'); c.style.setProperty('--pc', pcol(((i * 7) + ((i / 9) | 0) * 3) % 33)); } else if (p === 100) { c.classList.add('lea'); if (artHas('patch-leather')) { artBg(c, 'patch-leather'); c.style.backgroundSize = 'cover'; } } else if (p >= 0) {
+    if (p === 99) { c.classList.add('torn'); if (artHas('torn-square')) artBg(c, 'torn-square'); } else if (p === 101) { c.classList.add('old'); c.style.setProperty('--pc', pcol(((i * 7) + ((i / 9) | 0) * 3) % 33)); } else if (p === 100) { c.classList.add('lea'); if (XT.box()) { c.style.backgroundImage = 'url(' + artUrl('box-leather' + XT.leaNo(seat, i)) + ')'; c.style.backgroundSize = 'cover'; } else if (artHas('patch-leather')) { artBg(c, 'patch-leather'); c.style.backgroundSize = 'cover'; } } else if (p >= 0) {
       c.classList.add('f', ppat(p)); c.style.setProperty('--pc', pcol(p));
       if (x === 0 || board[i - 1] !== p) c.classList.add('eL'); if (x === 8 || board[i + 1] !== p) c.classList.add('eR'); if (y === 0 || board[i - 9] !== p) c.classList.add('eT'); if (y === 8 || board[i + 9] !== p) c.classList.add('eB');
       if (artHas(fabricStem(p))) { var b = bx[p], sz = Math.max(b[2] - b[0] + 1, b[3] - b[1] + 1) * cs; c.style.backgroundImage = 'url(media/' + fabricStem(p) + '.webp)'; c.style.backgroundSize = sz + 'px ' + sz + 'px'; c.style.backgroundPosition = (-(x - b[0]) * cs) + 'px ' + (-(y - b[1]) * cs) + 'px'; c.classList.add('img'); }
-      sewn[p] = (sewn[p] || 0) + 1; if (sewn[p] <= PATCHES[p].inc) c.innerHTML = btnIc();   // the patch's income buttons, sewn on it like on the real one
+      sewn[p] = (sewn[p] || 0) + 1; if (sewn[p] <= PATCHES[p].inc) c.innerHTML = btnIc(1);   // the patch's income buttons, sewn on it like on the real one
     }
     if (UI.newCells[seat + ':' + i]) c.classList.add('new');
     if (UI.rvCells && UI.rvCells[seat + ':' + i]) c.classList.add('rvnew');
@@ -86,7 +86,7 @@ function trPhone() { return !UI.wide && innerWidth <= 600 && innerHeight > inner
 function trackSheet() { // R16: tap the track for a big, readable sheet: every space 34px+, names in full, who moves next
   var old = $('#trsheet'); if (old) old.remove(); var nx = swWho(G), cols = 9, i, g = h('div.tsgrid', { style: 'grid-template-columns:repeat(' + cols + ',1fr)' });
   for (i = 0; i <= SW.TRACK; i++) { var r = (i / cols) | 0, c = i % cols; if (r % 2) c = cols - 1 - c; var cl = h('div.tsc'); cl.style.gridRow = r + 1; cl.style.gridColumn = c + 1;
-    if (SW.BTN_SPOTS.indexOf(i) >= 0) { cl.classList.add('bspot'); cl.innerHTML = btnIc(); } else if (SW.LEATHER_SPOTS.indexOf(i) >= 0) { cl.classList.add('lspot'); cl.innerHTML = G.leather[SW.LEATHER_SPOTS.indexOf(i)] !== null ? '&#10003;' : leaIc(); } else cl.appendChild(h('small', String(i)));
+    if (SW.BTN_SPOTS.indexOf(i) >= 0) { cl.classList.add('bspot'); cl.innerHTML = btnIc(); } else if (SW.LEATHER_SPOTS.indexOf(i) >= 0) { cl.classList.add('lspot'); cl.innerHTML = G.leather[SW.LEATHER_SPOTS.indexOf(i)] !== null ? '&#10003;' : leaIc(SW.LEATHER_SPOTS.indexOf(i)); } else cl.appendChild(h('small', String(i)));
     if (i === SW.TRACK) cl.classList.add('tend'); if (i < Math.min(G.pos[0], G.pos[1])) cl.classList.add('past');
     [0, 1].forEach(function (s) { if (G.pos[s] === i) cl.appendChild(h('i.tsk.' + (s ? 'opp' : 'me') + (s === nx ? '.nx' : ''), { title: nameOf(s) })); }); XT.mark(cl, i); g.appendChild(cl); }
   var who = function (s) { return h('span.tsw', h('i.tsk.' + (s ? 'opp' : 'me') + (s === nx ? '.nx' : '')), h('b', nameOf(s)), ' ' + G.pos[s] + ' of ' + SW.TRACK); };
@@ -100,12 +100,12 @@ function renderTrack() {
   var cols = ph ? 10 : trackCols(), rows = ph ? 1 : Math.ceil(54 / cols), t = $('#track'); if (!t) { t = h('div#track', { role: 'button', tabindex: '0', 'aria-label': 'Time track: tap to enlarge', 'data-a': 'trhelp' }); }
   t.innerHTML = ''; t.style.gridTemplateColumns = ph ? 'repeat(10,minmax(0,1fr))' : 'repeat(' + cols + ',1fr)'; t.style.gridTemplateRows = ph ? 'auto' : 'repeat(' + rows + ',auto)';
   for (var i = first; i <= last; i++) { var rc = ph ? [0, i - first] : trackPos(i), cell = h('div.tc'); cell.dataset.i = i; cell.style.gridRow = rc[0] + 1; cell.style.gridColumn = rc[1] + 1;
-    if (SW.BTN_SPOTS.indexOf(i) >= 0) { cell.classList.add('bspot'); cell.innerHTML = btnIc(); } else if (SW.LEATHER_SPOTS.indexOf(i) >= 0) { cell.classList.add('lspot'); var taken = G.leather[SW.LEATHER_SPOTS.indexOf(i)] !== null; cell.innerHTML = taken ? '<span style="opacity:.45">&#10003;</span>' : leaIc(); if (!taken && artBg(cell, 'patch-leather')) cell.style.backgroundSize = 'cover'; } else if (i === 0) cell.classList.add('tstart'); else if (i === SW.TRACK) { cell.classList.add('tend'); var bi = artImg('icon-bonus', 'ic'); if (bi) { bi.alt = '7x7 bonus'; cell.appendChild(bi); cell.classList.add('hasimg'); } }
+    if (SW.BTN_SPOTS.indexOf(i) >= 0) { cell.classList.add('bspot'); cell.innerHTML = btnIc(); } else if (SW.LEATHER_SPOTS.indexOf(i) >= 0) { cell.classList.add('lspot'); var taken = G.leather[SW.LEATHER_SPOTS.indexOf(i)] !== null; cell.innerHTML = taken ? '<span style="opacity:.45">&#10003;</span>' : leaIc(SW.LEATHER_SPOTS.indexOf(i)); if (!taken && !XT.box() && artBg(cell, 'patch-leather')) cell.style.backgroundSize = 'cover'; } else if (i === 0) cell.classList.add('tstart'); else if (i === SW.TRACK) { cell.classList.add('tend'); var bi = artImg('icon-bonus', 'ic'); if (bi) { bi.alt = '7x7 bonus'; cell.appendChild(bi); cell.classList.add('hasimg'); } }
     if (i === SW.TRACK && !cell.querySelector('.bfin')) { var bi2 = artImg('icon-bonus', 'ic bfin'); if (bi2) { bi2.alt = 'Finish: 7x7 bonus is judged here'; cell.appendChild(bi2); } }
     if (ph && i !== G.pos[0] && i !== G.pos[1]) cell.insertBefore(h('span.sn', String(i)), cell.firstChild); /* phone: every free space shows its number; a token would cover it */
     if (rc[0] % 2) cell.classList.add('trv'); if (i < Math.min(G.pos[0], G.pos[1])) cell.classList.add('past'); XT.mark(cell, i); t.appendChild(cell); }
   artBg(t, 'track-frame'); t.style.backgroundSize = 'cover';
-  [1, 0].forEach(function (s) { var k = h('div.tk.' + (s === 0 ? 'me' : 'opp'), { 'data-seat': s, title: nameOf(s) + ' at ' + G.pos[s] }, h('span.tkn', trPhone() ? (swWho(G) === s && !G.over ? '\u25B6 ' : '') + nameOf(s) : nameOf(s) + ' ' + G.pos[s] + '/' + SW.TRACK)); if (artHas(s === 0 ? 'token-me' : 'token-opp')) { artBg(k, s === 0 ? 'token-me' : 'token-opp'); k.style.backgroundSize = 'contain'; k.style.border = '0'; k.style.boxShadow = 'none'; } t.appendChild(k); });
+  [1, 0].forEach(function (s) { var k = h('div.tk.' + (s === 0 ? 'me' : 'opp'), { 'data-seat': s, title: nameOf(s) + ' at ' + G.pos[s] }, h('span.tkn', trPhone() ? (swWho(G) === s && !G.over ? '\u25B6 ' : '') + nameOf(s) : nameOf(s) + ' ' + G.pos[s] + '/' + SW.TRACK)); if (artHas(s === 0 ? 'token-me' : 'token-opp')) { artBg(k, s === 0 ? 'token-me' : 'token-opp'); k.style.backgroundSize = 'contain'; k.style.border = '0'; k.style.boxShadow = 'none'; } if (s === 0 && XT.box()) k.style.backgroundImage = 'url(' + artUrl('box-spool') + ')'; t.appendChild(k); });
   t.setAttribute('aria-label', 'Time track. ' + nameOf(0) + ' at ' + G.pos[0] + ' of ' + SW.TRACK + ', ' + nameOf(1) + ' at ' + G.pos[1] + '.'); if (FAB) FAB.track(t);
   return t;
 }

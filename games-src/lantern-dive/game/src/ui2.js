@@ -26,7 +26,7 @@ function layoutVars() {
 function renderBar() {
   const bs = $('#barstat'); if (!bs) return; bs.innerHTML = '';
   if (G && UI.started) {
-    bs.append(h('span', diveLabel() + (UI.mode === 'descent' ? '' : campOn() ? ' · try ' + G.att + ' of ' + campTanks() : ' · attempt ' + G.att)));
+    bs.append(h('span', diveLabel() + (UI.mode === 'descent' ? '' : campOn() ? ' · try ' + (G.att - (G.free || 0)) + ' of ' + campTanks() : ' · attempt ' + (G.att - (G.free || 0)))));
     if (G.distress) bs.append(h('span', { html: KIT.flareSVG({ size: 20, on: true }), title: 'The flare is lit' }));
     if (G.clock) { const t = h('span.tm' + (UI.clockLeft != null && UI.clockLeft < 20 ? '.low' : ''), clockText()); t.id = 'clk'; bs.append(t); }
   }

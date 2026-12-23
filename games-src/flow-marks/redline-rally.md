@@ -21,9 +21,9 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 | **FLOW** | Event cards | 4 | card picture, 5:7 (Flow 3:4) | in |
 | **FLOW** | New card symbol | 1 | card picture, 5:7 (Flow 3:4) | in |
 | no picture | Score pad (the season table) |  |  | in |
-| ? | Rival lines before the corners | 11 |  | part |
-| ? | Arrows for automated rivals on Cactus Bend | 1 |  | part |
-| ? | Press letters on Cactus Bend | 5 |  | part |
+| ? | Rival lines before the corners | 11 |  | in |
+| ? | Arrows for automated rivals on Cactus Bend | 8 |  | in |
+| ? | Press letters on Cactus Bend | 5 |  | not public |
 
 ## x2: The tunnel box
 
@@ -44,7 +44,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 | **FLOW** | Event cards | 4 | card picture, 5:7 (Flow 3:4) | in |
 | **FLOW** | New card symbol | 1 | card picture, 5:7 (Flow 3:4) | in |
 | no picture | Score pad (the season table) |  |  | in |
-| ? | Arrows for automated rivals on Dune Ring | 1 |  | part |
+| ? | Arrows for automated rivals on Dune Ring | 6 |  | in |
 
 ## x3: The gravel box
 
@@ -68,14 +68,14 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x4: The rivals box
 
-4 rows need pictures. Prompts ready: 0. Pictures in: 0.
+4 rows need pictures. Prompts ready: 3. Pictures in: 0. Prompt cards: `exp-x4-car-rose`, `exp-x4-car-teal`, `exp-x4-car-umber`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Automated rival cards (three packs, 12 colours, with stars) | 36 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Ability cards | 36 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Sponsor cards | 21 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Rival marker cards | 12 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Automated rival cards (three packs, 12 colours, with stars) | 36 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ability cards | 36 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Sponsor cards | 21 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Rival marker cards | 12 | card picture, 5:7 (Flow 3:4) | ours |
 
 ## promo: Promo circuits and cards
 

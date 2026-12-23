@@ -759,8 +759,8 @@ function showTitle() {
     (c.mode === 'quick' ? '<label>Computer</label>' + seg('ai', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) + '<label>Rivals</label>' + seg('np', [[2, '1'], [3, '2'], [4, '3']], c.np) : '') +
     (c.mode === 'hot' ? '<label>Players</label>' + seg('np', [[2, '2'], [3, '3'], [4, '4']], c.np) : '') +
     '<label>Board side</label>' + seg('side', [['A', 'A: river'], ['B', 'B: islands'], ['C', 'C: city'], ['D', 'D: dry land'], ['S', 'Surprise me']], c.side) +
-    '<label>Spirit cards</label>' + seg('spirits', [['false', 'Off'], ['true', 'On']], c.spirits) +
-    '<h3 class="xh">Extra boxes</h3>' + BOXES.map(function (b) { return '<label>' + b.name + '</label>' + seg(b.k, b.opts, c[b.k] || b.opts[0][0]); }).join('') +
+    '<label>Spirit cards: a bonus of your own</label>' + seg('spirits', [['false', 'Off'], ['true', 'On']], c.spirits) +
+    '<h3 class="xh">Extra boxes</h3>' + BOXES.map(function (b) { return '<label>' + b.name + ': ' + b.adds + '</label>' + seg(b.k, b.opts, c[b.k] || b.opts[0][0]); }).join('') +
     '<div class="optgo"><button type="button" class="btn primary big" id="goO">Play with these</button></div></div></details></div>';
   $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'gift' && v) c.spirits = true; if (k === 'spirits' && !c.spirits) c.gift = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; var at = $('.setup').scrollTop; showTitle(); $('.setup').scrollTop = at; if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
   $('#goB').onclick = $('#goO').onclick = function () { startFromSetup(); };
@@ -773,10 +773,10 @@ function showTitle() {
 }
 function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & play' }[c.mode]; return m + (c.mode === 'quick' ? ', ' + c.ai.toLowerCase() + ', ' + (c.np - 1) + (c.np > 2 ? ' rivals' : ' rival') : c.mode === 'hot' ? ', ' + c.np + ' players' : '') + ', side ' + (c.side === 'S' ? 'surprise' : c.side) ; }
 // the extra boxes: one switch each. On by default; the whole choice (spirits and side too) is remembered once the player changes a switch.
-var BOXES = [{ k: 'three', name: 'Three-colour homes', short: 'three-colour homes', opts: [['', 'Off'], ['1', 'On: 10 animals']] },
-  { k: 'refuge', name: 'Refuges', short: 'refuges', opts: [['', 'Off'], ['1', 'On: 10 tiles']] },
-  { k: 'echo', name: 'Echo cards', short: 'echoes', opts: [['', 'Off'], ['1', 'On: 10 cards']] },
-  { k: 'gift', name: 'Launch gift', short: 'launch gift', opts: [['', 'Off'], ['1', 'On: 1 more spirit']] }];
+var BOXES = [{ k: 'three', name: 'Three-colour homes', short: 'three-colour homes', adds: 'may be mirrored', opts: [['', 'Off'], ['1', 'On: 10 animals']] },
+  { k: 'refuge', name: 'Refuges', short: 'refuges', adds: 'piles 4 high, more points', opts: [['', 'Off'], ['1', 'On: 10 tiles']] },
+  { k: 'echo', name: 'Echo cards', short: 'echoes', adds: 'blocks that like company', opts: [['', 'Off'], ['1', 'On: 10 cards']] },
+  { k: 'gift', name: 'Launch gift', short: 'launch gift', adds: 'an 11th spirit card', opts: [['', 'Off'], ['1', 'On: 1 more spirit']] }];
 var BOX_DEF = { three: '1', refuge: '1', echo: '1', gift: '1', spirits: true, side: 'A' };
 // what is on, in the order the summary lists it: the four boxes, then spirit cards
 function extrasOf(c) { var on = []; if (c.three) on.push('three-colour homes'); if (c.refuge) on.push('refuges'); if (c.echo) on.push('echoes'); if (c.gift) on.push('launch gift'); if (c.spirits) on.push('spirits'); return on; }
@@ -795,6 +795,8 @@ function save() { if (!G || G.over || UI.mode === 'tut' || UI.fast) return; try 
 function load(mode) { try { var d = JSON.parse(localStorage.getItem(saveKey(mode))); if (!d || !d.G) return false; G = d.G; UI.cfg = d.cfg; UI.mode = d.mode; UI.fg = d.fg; UI.undo = []; UI.sel = null; UI.busy = false; UI.actor = null; UI.foeOpen = false; hideOverlays(); document.documentElement.classList.add('mf-play'); UI.view = firstHuman(); render(); nextActor(); return true; } catch (e) { return false; } }
 
 // ---------- boot ----------
+// boxes x2 and x5: another picture for the Clover Rabbit and the owl spirit, same cards, no rule
+function picPref() { E.card(13).an = UI.prefs.pics ? 'rabbit2' : 'rabbit'; E.card(39).an = UI.prefs.pics ? 'barn-owl2' : 'barn-owl'; }
 function boot() {
   GX.init({ key: 'mf' });
   var sb = document.createElement('div'); sb.id = 'scoresb'; GX.drawer('scored', 'Scores', sb, true);
@@ -806,12 +808,13 @@ function boot() {
         var rs = document.createElement('button'); rs.type = 'button'; rs.className = 'gx-sb'; rs.textContent = 'Restart'; rs.onclick = function () { GX.close(); if (UI.mode === 'first') { try { localStorage.removeItem('mf_save_f'); } catch (e) { } FG.start(); } else newGame(Object.assign({}, UI.cfg, { seed: null })); };
         S.appendChild(GX.row('This game', [rs, a])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; try { localStorage.setItem('mf_prefs', JSON.stringify(UI.prefs)); } catch (e) { } }))); },
-      help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); GXR.open(); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Practise one rule'; tu.onclick = function () { GX.close(); if (window.GXST) GXST.picker(); }; S.appendChild(GX.row('Read', [r, tu])); },
+      help: function (S) { var r = document.createElement('button'); r.type = 'button'; r.className = 'gx-sb'; r.textContent = 'Rules'; r.onclick = function () { GX.close(); GXR.open(); }; var tu = document.createElement('button'); tu.type = 'button'; tu.className = 'gx-sb'; tu.textContent = 'Practise one rule'; tu.onclick = function () { GX.close(); if (window.GXST) GXST.picker(); }; S.appendChild(GX.row('Read', [r, tu])); S.appendChild(GX.row('Second pictures', GX.onoff(!!UI.prefs.pics, function (v) { UI.prefs.pics = v; picPref(); try { localStorage.setItem('mf_prefs', JSON.stringify(UI.prefs)); } catch (e) { } if (G) render(); }, 'Second pictures'), 'Another rabbit and another owl on two cards')); },
       about: { name: 'Meadowfold', version: '1.0', text: 'Paper art drawn in code. Animal silhouettes: game-icons.net (CC BY 3.0).' } });
     AIDELAY = GX.aiDelay ? GX.aiDelay(650) : 650; if (GX.onPref) GX.onPref(function (k) { if (k === 'ai') AIDELAY = GX.aiDelay(650); });
     if (GX.applyPrefs) GX.applyPrefs();
   } catch (e) { }
   try { UI.prefs = Object.assign(UI.prefs, JSON.parse(localStorage.getItem('mf_prefs') || '{}')); } catch (e) { }
+  picPref();
   document.addEventListener('click', onTap); dragInit();
   (function lessonsIcon() { var q = $('.gx-bar .gxst-q'); if (q && !q.querySelector('svg')) { q.textContent = ''; q.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/></svg>'; } else if (!q) setTimeout(lessonsIcon, 400); })();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && UI.pp && !(window.GX && GX.open)) closePanel(); });

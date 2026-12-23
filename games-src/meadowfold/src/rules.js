@@ -30,14 +30,17 @@ blocks: [['line', say]].concat(list.slice(i, i + per).map(function (c) { return 
 return out;
 };
 
-var PAGES = [
+// pages follow the mix: in a game what lies on the table, on the title what is chosen (all four sides are a choice there)
+var inGame = function () { return !!G && document.documentElement.classList.contains('mf-play'); };
+var plays = function (k) { if (k === 'valleys') return !inGame() || G.side === 'C' || G.side === 'D'; if (inGame()) return k === 'spirits' ? !!G.spirits : E.on(k); return !!(UI.setup || boxesLoad())[k]; };
+var PAGES = function () { return [
 { id: 'win', title: 'How you win', blocks: [
 ['line', 'Build the best valley. Shape the land, then invite animals to live in it. <b>Most points wins.</b>'],
 ['row', tokSVG.bind(0, 'leaf'), 'Landscapes', 'Trees, mountains, fields, buildings and water score.'],
 ['row', block('heron'), 'Animals', 'Each one that moves in raises its card\'s points.'],
-['row', block('lion', '#e6d3fb'), 'Spirit', 'An extra bonus, if you play with spirit cards.'],
+].concat(plays('spirits') ? [['row', block('lion', '#e6d3fb'), 'Spirit', 'An extra bonus, once it has settled.']] : [], [
 ['line', 'Tied? Most animal blocks on the board wins. Still tied: you share the win.'],
-['note', 'Alone? You earn [[solo|suns]] instead.']] },
+['note', 'Alone? You earn [[solo|suns]] instead.']]) },
 { id: 'turn', title: 'Your turn in steps', blocks: [
 ['step', '<b>Take one pocket</b> and place all 3 tokens. You must do this.'],
 ['step', '<b>Invite one animal</b> if you like: take its card.'],
@@ -62,7 +65,7 @@ var PAGES = [
 ['row', card(7), 'An animal card', 'Its picture shows the home the animal wants. The marked hex is where it lives.'],
 ['row', block('heron'), 'Blocks and points', 'The card holds a block for each number on it.'],
 ['line', 'Open <b>Animals</b> and tap a card to take it. One card a turn.'],
-['line', 'You may hold at most <b>4 unfinished cards</b>. An unsettled spirit counts as one.'],
+['line', 'You may hold at most <b>4 unfinished cards</b>.' + (plays('spirits') ? ' An unsettled spirit counts as one.' : '')],
 ['note', 'A finished card no longer counts.']] },
 { id: 'settle', title: 'Settling an animal', blocks: [
 ['example', land([[0, 1, ['water'], 'heron'], [1, 0, ['field']], [1, 1, ['field']]]), 'The Marsh Heron wants water beside two neighbouring fields. Its block sits on the water.'],
@@ -82,10 +85,10 @@ var PAGES = [
 ['heading', 'Side B: the islands'],
 ['line', 'Water splits your valley into pieces of land. Each piece is worth 5. Empty hexes count as land.'],
 ['note', 'An empty side B board is one island: 5 points.']] },
-{ id: 'animals', title: 'Scoring animals and spirit', size: [96, 96], blocks: [
+{ id: 'animals', title: plays('spirits') ? 'Scoring animals and spirit' : 'Scoring animals', size: [96, 96], blocks: [
 ['row', card(7), 'Animal cards', 'Each scores the highest number you have uncovered, not the sum.'],
-['row', card(33), 'Spirit card', 'Its own bonus, only if you settled it.'],
-['note', '<b>Scoring</b> and <b>Totals</b> show your points so far.']] },
+].concat(plays('spirits') ? [['row', card(33), 'Spirit card', 'Its own bonus, only if you settled it.']] : [], [
+['note', '<b>Scoring</b> and <b>Totals</b> show your points so far.']]) },
 { id: 'example', title: 'A valley, counted', blocks: [
 ['example', EX, 'Side A, with one Marsh Heron settled on the middle water.'],
 ['table', [['What', 'Points'], ['Tree, 3 high', '7'], ['Mountains: 2 high and 1 high, touching', '3 + 1'], ['One group of 2 fields', '5'], ['Building touching grey, leaf and field', '5'], ['River of 3', '5'], ['Heron, first block', '4'], ['<b>Total</b>', '<b>30</b>']]]] },
@@ -104,8 +107,7 @@ var PAGES = [
 ['row', side('A'), 'Side A: river', '23 hexes. Your longest river scores.'],
 ['row', side('B'), 'Side B: islands', '25 hexes. Each island scores 5.'],
 ['line', 'Everything else plays the same on both.']] },
-{ id: 'spirit', title: 'Spirit cards', size: [96, 96], blocks: [
-['line', 'Turn <b>Spirit cards</b> on under Game options.'],
+{ id: 'spirit', on: function () { return plays('spirits'); }, title: 'Spirit cards', size: [96, 96], blocks: [
 ['row', card(35), 'Choose one', 'On your first turn you see 2. Keep 1. The other leaves the game.'],
 ['row', block('tiger', '#e6d3fb'), 'Settle it once', 'Build its home, then place its purple block. Its bonus counts at the end.'],
 ['line', 'Until then it fills one of your 4 card places.'],
@@ -115,7 +117,7 @@ var PAGES = [
 ['line', 'Took no card? You may swap one face-up card for the next one. Then you take none this turn.'],
 ['table', [['Points', '40', '70', '90', '110'], ['Suns', '1', '2', '3', '4']]],
 ['table', [['Points', '130', '140', '150', '160'], ['Suns', '5', '6', '7', '8']]],
-['line', 'Add 1 for side A. Add 2 with no spirit, or 1 if your spirit scores groups: fields, buildings or water.']] },
+['line', (plays('spirits') ? 'Add 1 for side A. Add 1 if your spirit scores groups: fields, buildings or water.' : 'Add 2, and 1 more on side A.')]] },
 { id: 'modes', title: 'Players and Journey', blocks: [
 ['row', beast('rooster'), 'Vs computer', '1 to 3 rivals: Easy, Normal or Hard.'],
 ['row', beast('duck'), 'Solo', 'Just you. See [[solo|Playing alone]].'],
@@ -123,14 +125,14 @@ var PAGES = [
 ['row', beast('goat', '#4a3020'), 'Journey', 'Every stop is this full game, with goals on top.'],
 ['line', 'The stop\'s card names any house rule: 3 pockets (stop 9) or chosen animals (stops 2 and 12).']] },
 { id: 'about', title: 'About this version', blocks: [
-['line', 'Meadowfold 1.0. 32 animal cards, 10 spirit cards, two valley sides.'],
+['line', 'Meadowfold 1.0. 32 animal cards, four valley sides and five extras.'],
 ['line', 'Names, words and paper art are ours. Animal shapes are from game-icons.net (CC BY 3.0).'],
-['line', 'Our own reading: the exact shape of each valley, which spirits count as groups, and the card patterns.'],
+['line', 'Our own reading: the exact shape of each valley' + (plays('spirits') ? ', which spirits count as groups,' : '') + ' and the card patterns.'],
 ['line', 'Extra in this version: Undo, Hint, lessons and the Journey.'],
 ['line', 'Animal blocks never run out.']] }
-].concat(window.MF_BOXPAGES ? MF_BOXPAGES({ land: land, side: side, pile: pile, card: card, block: block, beast: beast, cardPages: cardPages }) : [],
+].concat(window.MF_BOXPAGES ? MF_BOXPAGES({ land: land, side: side, pile: pile, card: card, block: block, beast: beast, cardPages: cardPages, plays: plays }).filter(function (p) { return p.id === 'boxes' ? ['three', 'refuge', 'echo', 'gift', 'valleys'].some(plays) : plays(p.id); }) : [],
 cardPages(MF.CARDS, 8, 'cards', 'Animal homes', 'Numbers are the points for block 1, 2, 3 and so on.', function (c) { return c.pts.join(', ') + ' points'; }),
-cardPages(MF.SPIRITS, 5, 'spirits', 'Spirit homes', 'Each pattern is followed by its bonus.', function (c) { return spiritText(c.sc); }));
+plays('spirits') ? cardPages(MF.SPIRITS, 5, 'spirits', 'Spirit homes', 'Each pattern is followed by its bonus.', function (c) { return spiritText(c.sc); }) : []); };
 
 GXR.init({ key: 'meadowfold', title: 'How to play', pages: PAGES, drawer: 'rulesd',
 colors: { paper: '#fffaf0', ink: '#33291c', soft: '#54452f', line: '#e2d1b6', head: '#5a3b1e', headInk: '#fffaf0', go: '#a83c28', goInk: '#fffaf0', tile: '#f3e9da' } });
