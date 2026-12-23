@@ -152,9 +152,9 @@ Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 t
 Five choices, ten answers, six of them the boon cards; each changes a later adventure (`D.GIFTS`). What the published boon cards do is not public to us: ours are gifts from the story.
 
 ## Duskholm, the second box (published goals, set-up, special rules, monsters, encounters, treasures; names, pictures, tile drawings ours)
-Data `src/dusk.js`, rules `src/duskrules.js`, tests `dusk-test.js`, what is in and missing: `coverage.json`. Rows with `box: 'b'` never enter the decks of the mountain. Stops 1 to 6, 10, 12 and 13 of the book are in (numbered 1 to 9 on our map). Kasper is a figure nobody can strike (`calm`) until he turns; a coffin is one until somebody has looked into it.
+Data `src/dusk.js`, rules `src/duskrules.js`, tests `dusk-test.js`, what is in and missing: `coverage.json`. Rows with `box: 'b'` never enter the decks of the mountain. All 13 stops of the book are in, in its order. Kasper is a figure nobody can strike (`calm`) until he turns; a coffin is one until somebody has looked into it.
 Slowed = `h.web`, held = `h.held`, both until the end of the hero phase. Luck works at once, a blessing (`G.bless`) until the end of the next hero phase. White arrows move `G.sun`.
-Ours, because it is not public: walls and arrow of each tile (22 black, 18 white), how many of the ten coffins are his (3). Where the players may choose a tile (the monster of the fountain, a guest at an edge) the game takes the one farthest from all heroes.
+Ours, because it is not public: walls and arrow of each tile (22 black, 18 white), how many of the ten coffins are his (3). Where the players may choose a tile (the monster of the fountain, a guest at an edge) the game takes the one farthest from all heroes. The same for a new hidden group in stop 9, and the group that creeps is the farthest from the way in. Three of Patch's six things calm him (not public). Stop 7: the first hero is chosen, not thrown for; Easy gives 2 surges there.
 
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).
@@ -175,8 +175,7 @@ Why the published places were lost almost every time. Numbers of heroes, monster
 Three faults were ours: a tie went to the weakest hero; companions packed the beginners' hands; the brain looked only at its own turn. Now: ties and lost treasures as above; `D.HEROES[id].strong` = the hand
 that wins most (4,200 games with random hands); weights in `ai.js` found by search; `look.js` tries its best plans on shuffled copies one round ahead, `judge.js` (a small net) says how good the end looks.
 It never sees the order of a deck (`look-test.js`). Win rates: `node sim-look.js <no> <level> <heroes> <seconds>`. `sim-adv.js` measures the quick brain with beginners' hands, far lower.
-Measured 22 Dec, two heroes, nine hard places of the road: Normal 39 % of 176 games (shut 11, dozen 78, first 39, satchel 72, guard 50, five 33, candles 47, crown 35, out 24, wake 0); Easy with its help 68 % of
-102 games (satchel 100, guard 100, first 83, five 82, crown 64, out 64, candles 64, shut 33, wake 18). About 12 games a place: a place can be 15 points off. Still too hard: Shut Doors and The Red One.
+Measured 23 Dec, two heroes, ten places of the road: Normal 43 %, Easy with its help 77 % of 102 games each; Duskholm, eleven places: Normal 18 % of 195, Easy 44 % of 194. Place by place: `../REVIEWS/publish/hoardbreakers-complete.md`. Still too hard: The Red One, and in Duskholm Robbing the Host, One After the Other and both nights with the Host (never won).
 
 ## Open points
 - Which printed tiles have which arrow and walls. What the thirteen adventures ask, beyond a few names.

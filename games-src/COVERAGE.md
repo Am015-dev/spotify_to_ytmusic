@@ -17,22 +17,22 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Merchants and masons | 7 of 8 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Crown and outlaw | 3 of 3 | 4 of 5 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
-| rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | The wyrm and the lady | 7 of 7 | 12 of 13 | 0 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | Besieged towns (magazine set) | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
-| rampart-and-vine | Watch keeps and hostages | 2 of 3 | 4 of 6 | 1 | 1 | 1 | 0 | incomplete |
+| rampart-and-vine | Watch keeps and hostages | 2 of 3 | 5 of 6 | 1 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
-| rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Shrines and heretics | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 1 of 4 | 1 of 2 | 2 | 0 | 2 | 0 | incomplete |
 | rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
 | rampart-and-vine | Underpasses (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 10 of 13 | 2 | 0 | 1 | 0 | incomplete |
+| rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 12 of 13 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | The fever (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
-| rampart-and-vine | Jubilee festival | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | Jubilee festival | 1 of 1 | 1 of 2 | 1 | 0 | 0 | 0 | incomplete |
 | rampart-and-vine | The shadow helper | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
 | rampart-and-vine | The schoolhouse | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | Gliders | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
@@ -44,15 +44,15 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Field signs (second set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
 | rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
-| rampart-and-vine | Camped armies | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | Hills, flocks and vineyards | 0 of 10 | 0 of 13 | 0 | 0 | 23 | 0 | not started |
+| rampart-and-vine | Camped armies | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
+| rampart-and-vine | Hills, flocks and vineyards | 10 of 10 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
 | rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
 | rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Lookout towers | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
-| rampart-and-vine | The big tent | 0 of 12 | 0 of 9 | 0 | 0 | 21 | 0 | not started |
+| rampart-and-vine | The big tent | 12 of 12 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
 | rampart-and-vine | Orchards | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
@@ -97,7 +97,7 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
-| hoardbreakers | Duskholm (box B) | 17 of 30 | 39 of 45 | 3 | 0 | 14 | 2 | incomplete |
+| hoardbreakers | Duskholm (box B) | 21 of 31 | 49 of 51 | 2 | 0 | 7 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
 | hollowbough | Old schemer cards | 0 of 8 | 0 of 9 | 0 | 17 | 0 | 0 | not started |
 | hollowbough | Fairground news cards | 0 of 14 | 0 of 10 | 0 | 24 | 0 | 0 | not started |
@@ -193,7 +193,7 @@ Things and rules: how many are in with the published number and function. A box 
 | stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The base game | 27 of 29 | 41 of 42 | 0 | 3 | 0 | 0 | incomplete |
-| thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
+| thornbound | The first expansion: Strange Season | 14 of 15 | 29 of 31 | 1 | 2 | 0 | 0 | incomplete |
 | thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
 | tidewake | The base game | 6 of 8 | 27 of 31 | 0 | 4 | 0 | 2 | incomplete |
@@ -269,16 +269,16 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
 | nebula-aces | Wave 7 | 17 of 19 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Second core set | 9 of 11 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 8 | 0 of 25 | 0 of 4 | 0 | 0 | 28 | 1 | not started |
+| nebula-aces | Wave 8 | 23 of 25 | 4 of 4 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
-| nebula-aces | Armada veterans pack | 0 of 8 | 0 of 2 | 0 | 0 | 9 | 1 | not started |
-| nebula-aces | Wave 9 | 0 of 18 | 0 of 2 | 0 | 0 | 19 | 1 | not started |
-| nebula-aces | Compact heroes pack | 0 of 12 | 0 of 3 | 0 | 0 | 14 | 1 | not started |
-| nebula-aces | Wave 10 | 0 of 17 | 0 of 5 | 0 | 0 | 21 | 1 | not started |
+| nebula-aces | Armada veterans pack | 6 of 8 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 9 | 16 of 18 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Compact heroes pack | 10 of 12 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 10 | 15 of 17 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: trader cruiser | 0 of 15 | 0 of 2 | 0 | 0 | 15 | 2 | not started |
-| nebula-aces | Wave 11 | 0 of 16 | 0 of 3 | 0 | 0 | 18 | 1 | not started |
-| nebula-aces | Outlaw aces pack | 0 of 9 | 0 of 2 | 0 | 0 | 10 | 1 | not started |
+| nebula-aces | Wave 11 | 14 of 16 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Outlaw aces pack | 7 of 9 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
 | nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
 | nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
-| nebula-aces | Combinations of expansions | 0 of 0 | 4 of 8 | 0 | 0 | 4 | 0 | incomplete |
+| nebula-aces | Combinations of expansions | 0 of 0 | 5 of 8 | 0 | 0 | 3 | 0 | incomplete |

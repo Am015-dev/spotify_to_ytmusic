@@ -65,35 +65,35 @@ at stop 20, half of it in Armada colours. No coin market: buying upgrades would 
 No choice of wingman: it would change the measured battles.
 
 ## Levels
-Easy / Medium / Hard moves only how well the rivals plan: two steps down or up (`journeyLvl` in `ai.js`). One step moved the win rate by about 8 points only.
+Easy / Medium / Hard moves only how well the rivals plan (`journeyLvl` in `ai.js`): Medium is the stop's own level, Easy three steps under it, Hard the best planner at every stop.
 Win rates with the computer at Normal in my seat, 40 games a cell (chance alone moves a cell by about 8 points), `node journey-sim.js 40 all medium`:
 
 | # | Id | Stop | Easy | Medium | Hard | Rounds |
 |---|---|---|---|---|---|---|
-| 1 | c1 | First Sortie | 93 | 85 | 90 | 7 |
-| 2 | c2 | Range Practice | 95 | 78 | 40 | 11 |
-| 3 | c3 | Rocks and Locks | 95 | 85 | 65 | 12 |
-| 4 | n1 | The Envoy | 75 | 70 | 55 | 8 |
-| 5 | c4 | The Knife at the Gate, boss | 90 | 65 | 55 | 12 |
-| 6 | c5 | Bomber Intercept | 88 | 78 | 80 | 9 |
-| 7 | n2 | Two of Us | 93 | 73 | 58 | 10 |
-| 8 | n3 | Broken Drive | 88 | 73 | 65 | 5 |
-| 9 | c6 | Ambush at Veil Station | 83 | 70 | 53 | 13 |
-| 10 | c7 | The Red Streak, boss | 88 | 75 | 85 | 5 |
-| 11 | c9 | Courier Run | 63 | 60 | 73 | 11 |
-| 12 | n4 | Old Iron | 75 | 53 | 53 | 11 |
-| 13 | n5 | Silent Relay | 63 | 65 | 58 | 8 |
-| 14 | n6 | The Longhaul | 70 | 65 | 35 | 11 |
-| 15 | c8 | Toll at the Rift, boss | 78 | 65 | 78 | 10 |
-| 16 | n7 | What Brecken Took | 63 | 58 | 55 | 10 |
-| 17 | n8 | The Envoy Again | 80 | 55 | 40 | 7 |
-| 18 | n9 | Four Hundred | 75 | 50 | 38 | 10 |
-| 19 | n10 | One Honest Duel | 73 | 43 | 43 | 9 |
-| 20 | c10 | The Way Home, boss | 80 | 45 | 38 | 13 |
-| | | **mean** | **80** | **66** | **58** | |
+| 1 | c1 | First Sortie | 90 | 85 | 90 | 7 |
+| 2 | c2 | Range Practice | 80 | 88 | 33 | 9 |
+| 3 | c3 | Rocks and Locks | 85 | 85 | 70 | 12 |
+| 4 | n1 | The Envoy | 90 | 73 | 58 | 8 |
+| 5 | c4 | The Knife at the Gate, boss | 83 | 78 | 38 | 10 |
+| 6 | c5 | Bomber Intercept | 85 | 78 | 80 | 9 |
+| 7 | n2 | Two of Us | 98 | 83 | 58 | 10 |
+| 8 | n3 | Broken Drive | 93 | 75 | 65 | 5 |
+| 9 | c6 | Ambush at Veil Station | 83 | 73 | 53 | 13 |
+| 10 | c7 | The Red Streak, boss | 90 | 75 | 85 | 6 |
+| 11 | c9 | Courier Run | 83 | 60 | 70 | 10 |
+| 12 | n4 | Old Iron | 85 | 70 | 45 | 13 |
+| 13 | n5 | Silent Relay | 80 | 65 | 55 | 8 |
+| 14 | n6 | The Longhaul | 83 | 68 | 40 | 10 |
+| 15 | c8 | Toll at the Rift, boss | 85 | 65 | 65 | 10 |
+| 16 | n7 | What Brecken Took | 95 | 60 | 58 | 11 |
+| 17 | n8 | The Envoy Again | 85 | 60 | 40 | 7 |
+| 18 | n9 | Four Hundred | 83 | 48 | 38 | 9 |
+| 19 | n10 | One Honest Duel | 78 | 43 | 43 | 9 |
+| 20 | c10 | The Way Home, boss | 83 | 50 | 38 | 13 |
+| | | **mean** | **86** | **69** | **56** | |
 
-- Medium: region 1 65 to 85 %, last boss 45 %. Neighbours over 10 points apart: 5 to 6 (13) and 10 to 11 (15).
-- Easy is 15 points above Medium on average. **Hard is only 8 below, the aim of 15 is missed**: the best planner is hardly better than a good one, and some stops come out easier than on Medium.
+- Means: Easy 86, Medium 69, Hard 56. Hard wins more than Medium at single stops (chance moves a cell by about 8 points; some missions are not won by better planning).
+- Medium neighbours more than 10 points apart: 3 to 4 (-12), 10 to 11 (-15), 17 to 18 (-12).
 - The set-up was checked on the real page: the computer in my seat won 34 of 40 at stop 10 and 26 of 40 at stop 5.
 - Missions: with the printed squadrons the shuttle and the relay were lost too often, and weaker rivals did not help. Stops 4, 13 and 17 fly chosen squadrons; the cards of 4 and 13 say how they differ.
 

@@ -100,7 +100,7 @@
 |---|---|---|---|
 | Patron points and powers | replaces: unchanged | in: pictures only, nothing to code | rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' (same data, other picture) |
 
-### The Glassworks (2026, off by default): incomplete
+### The Glassworks (2026, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

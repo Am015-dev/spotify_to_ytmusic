@@ -60,7 +60,7 @@ const HLP_RULES=[
 ];
 // ---------------------------------------------------------------- the advice: the normal computer's own pick
 const HLPS={key:'',plan:null};
-function hlpPlan(){if(!G||G.over||!G.cur||UI.sim||!myTurn()||G.step==='pre'||G.step==='cart'||G.step==='keep'||G.step==='baz')return null;const s=G.cur.p;
+function hlpPlan(){if(!G||G.over||!G.cur||UI.sim||!myTurn()||G.step==='pre'||G.step==='cart'||G.step==='keep'||G.step==='flock'||G.step==='baz'||UI.figK==='esc'||UI.figK==='back')return null;const s=G.cur.p;
   if(G.step==='place'){const k=G.turn+':'+G.order.length+':'+G.cur.t;if(HLPS.key!==k){HLPS.key=k;HLPS.plan=null;try{HLPS.plan=aiPlan(s,'normal')}catch(e){}}
     const pl=HLPS.plan;if(!pl||!isLegal(pl.place,s))return null;return {kind:'place',move:pl.place,why:hlpWhyPlace(pl,s)}}
   if(G.step==='fig'){let m=null;try{m=bestFigNow(s,'normal')}catch(e){}if(!m||!isLegal(m,s))return null;return {kind:'fig',move:m,why:hlpWhyFig(m,s)}}

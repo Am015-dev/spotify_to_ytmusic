@@ -1080,7 +1080,7 @@
    "id": "x1",
    "name": "Extra job A: marked reds (job 67)",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Job card 67",
@@ -1146,7 +1146,7 @@
    "id": "x2",
    "name": "Three pencil jobs (68-70)",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Job cards 68, 69, 70",
@@ -1300,7 +1300,7 @@
    "id": "x3",
    "name": "Pair job for two (71)",
    "year": 2025,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Job card 71",
@@ -1541,7 +1541,7 @@
    "id": "x5",
    "name": "Upright wires and end wires kit",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "off: not finished yet (the kit jobs are not public)",
    "items": [
     {
      "what": "Replacement upright wire tiles, blue",

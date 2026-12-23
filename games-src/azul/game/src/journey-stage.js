@@ -27,7 +27,8 @@ if(window.GXStory)GXStory.init({story:window.JSTORY,things,frame:{box:[200,100],
   colours:{you:'#3a6f7c',ochre:'#a5622a',tamsin:'#5f7a28',saffra:'#1f6b4f',garnet:'#a32c26',umbra:'#5a3f86'}});
 let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const keep=k=>{seen[k]=1;try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
-function tell(list,done){const q=off()?[]:list.slice();(function step(){const a=q.shift();if(!a)return done&&done();GXStory.play(a[0],a[1],step,a[2])})()}
+function tell(list,done){const q=off()?[]:list.slice(),sk=e=>{if(e.type==='keydown'?e.key==='Escape':e.target.closest&&e.target.closest('.gxs-skip'))q.length=0},T=['click','keydown'];T.forEach(t=>document.addEventListener(t,sk,true));   // one Skip leaves all scenes of this list
+  (function step(){const a=q.shift();if(!a){T.forEach(t=>document.removeEventListener(t,sk,true));return done&&done()}GXStory.play(a[0],a[1],step,a[2])})()}
 function before(i,done){const k='c'+(i+1),l=[];if(!seen.open&&i){keep('open');l.push(['open'])}if(!seen[k]){if(!off()){keep(k);keep('open')}l.push([k,'before'])}tell(l,done)}   // each scene once; the Story button on the card tells it again
 function after(i,won,how,done){tell([['c'+(i+1),won?'won':'lost',how]],done)}
 function end(e,done){tell([[e.won?'ewon':'elost'],[e.whole?'ewhole':'emended']],done)}

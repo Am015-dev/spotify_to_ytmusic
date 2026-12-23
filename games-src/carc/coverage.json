@@ -1199,9 +1199,9 @@
     {
      "what": "Land tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -1209,33 +1209,33 @@
      "rule": "Finished town 2 per tile and banner",
      "change": "A town with a siege tile: 1 per tile and banner (with basilica 2)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "End: unfinished town",
      "change": "Besieged: 0",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Farmers 3 per finished town",
      "change": "A besieged finished town pays double (6, with hog 8)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Followers stay until scoring",
      "change": "At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -1403,8 +1403,8 @@
      "rule": "With x41",
      "change": "The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x41-test.js",
      "source": "LIST"
     }
    ]
@@ -1566,14 +1566,14 @@
      "state": "part",
      "test": "x9-test.js, x11-test.js",
      "source": "BOOK",
-     "note": "all in except the shepherd (x34) and the capital (x5)"
+     "note": "all in except the capital (x5)"
     },
     {
      "rule": "With x41",
      "change": "Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x41-test.js",
      "source": "LIST"
     }
    ]
@@ -1767,8 +1767,8 @@
     {
      "what": "Shrine tiles",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1777,40 +1777,40 @@
      "rule": "Tile placement",
      "change": "A shrine may not touch 2 monasteries, nor a monastery 2 shrines",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery",
      "change": "A shrine works like a monastery; a follower there is a heretic (abbot may use it)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery scores 9",
      "change": "Heretic and monk on touching tiles duel: the first finished scores 9, the other then 0; both at once: both 9; both go home",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Open duels are ignored; both score as usual",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x2/x11/x34/x41",
      "change": "Champion, cart, showmaster may use shrines; a monk in an abbey can duel; vineyards count for the duel winner only",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small-test.js",
      "source": "BOOK"
     }
    ]
@@ -1824,16 +1824,18 @@
     {
      "what": "Shrine tiles (x12 again plus one crossroads)",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "part",
+     "source": "LIST",
+     "note": "the five of x12; the extra crossroads tile is a base tile"
     },
     {
      "what": "Siege tiles (x6 redrawn)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "note": "the same four tiles as in x6"
     },
     {
      "what": "Blank tiles",
@@ -1855,17 +1857,19 @@
      "rule": "Besieged town",
      "change": "As x6, but the escape monastery may touch any tile of the besieged town",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "part",
+     "test": "small-test.js",
+     "source": "LIST",
+     "note": "played by the rule of x6: the priory must touch a siege tile"
     },
     {
      "rule": "Shrines",
      "change": "As x12",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "LIST",
+     "note": ""
     }
    ]
   },
@@ -2241,10 +2245,9 @@
      "rule": "With x2/x3/x11/x41",
      "change": "Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5",
      "kind": "combination",
-     "state": "part",
+     "state": "in",
      "test": "x17-test.js",
-     "source": "BOOK",
-     "note": "all in except the showmaster (x41) and vineyard extras (x34)"
+     "source": "BOOK"
     },
     {
      "rule": "With x3",
@@ -2266,10 +2269,9 @@
      "rule": "With x34/x41",
      "change": "Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats",
      "kind": "combination",
-     "state": "part",
-     "test": "x17-test.js",
-     "source": "BOOK",
-     "note": "hills and vineyards; the circus is still to come"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -2420,9 +2422,9 @@
     {
      "what": "Land tiles",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2430,17 +2432,18 @@
      "rule": "Place a follower",
      "change": "On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x5/x15",
      "change": "Figures may leave the capital's city or a crown space; prisoners not",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "part",
+     "test": "small-test.js",
+     "source": "BOOK",
+     "note": "prisoners and keeps are safe; the capital (x5) and the wheel (x15) are not in"
     }
    ]
   },
@@ -3103,9 +3106,9 @@
     {
      "what": "Land tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3113,33 +3116,33 @@
      "rule": "Finished town",
      "change": "Besieged: 1 per tile and banner (basilica 2)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "End",
      "change": "Unfinished besieged town 0",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Farmers",
      "change": "A finished besieged town pays double",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "A monastery touching a besieger tile lets one knight go home at turn end",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -3152,71 +3155,73 @@
     {
      "what": "Land tiles",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "note": "8 faces from the public rules, 10 faces ours"
     },
     {
      "what": "of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Flock tokens",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 1 sheep",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 2 sheep",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 3 sheep",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 4 sheep",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: wolf",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bag",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "the draw is random"
     },
     {
      "what": "Shepherds",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -3225,104 +3230,104 @@
      "rule": "Place a follower",
      "change": "Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Joined flocks",
      "change": "Wolf empties all; driving home pays every shepherd of the field the whole total",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Closed field",
      "change": "A field fully closed by roads and towns drives home at once",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Flocks still out score 0",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Draw a tile",
      "change": "A hill tile gets a second unseen tile under it (that tile is out of the game)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Majority",
      "change": "Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery 9",
      "change": "+3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x2/x3/x11/x41",
      "change": "Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x41-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x7",
      "change": "Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x9",
      "change": "Shepherds cannot be captured",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x11",
      "change": "No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x17",
      "change": "Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     }
    ]
@@ -3573,86 +3578,89 @@
     {
      "what": "Land tiles",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 20,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces ours, only the counts are published"
     },
     {
      "what": "of these: circus tiles",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces ours, only the counts are published"
     },
     {
      "what": "of these: acrobat tiles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "faces ours, only the counts are published"
     },
     {
      "what": "Animal tokens",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 7",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 6",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 5",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 4",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 3",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: worth 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Tent",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Showmaster figures",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3660,73 +3668,73 @@
      "rule": "Set-up",
      "change": "Animal tokens stacked face down; each player gets a showmaster",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Circus tile",
      "change": "First one gets a hidden token and the tent; no follower on the circus spot; spots close roads and cut fields",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "Next circus tile: score finished features, reveal the token, each figure on the 3x3 round the tent scores its value and stays; tent moves to the new tile with a new token; once more before final scoring",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Place a follower",
      "change": "Acrobat tile has 2 spots; also usable when you later place next to it; a third on top completes the stack (mixed colours, followers only)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "Instead of placing, score any full stack: 5 per acrobat to its owner",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Every acrobat 5",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Majority",
      "change": "Showmaster works as a follower; when scored or at the end also 2 per circus/acrobat tile on or round it, even without the majority; never an acrobat",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x2/x3/x11",
      "change": "Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x17",
      "change": "Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x41-test.js",
+     "source": "BOOK"
     }
    ]
   },

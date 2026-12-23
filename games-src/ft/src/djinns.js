@@ -63,7 +63,7 @@ function runDjinn(p,m){const d=DJ[m.k];payCost(p,m.pay);lg(`${p.nm} calls on ${d
   case 'tamuz':{const t=G.board[m.t];for(let i=0;i<3&&G.bag.length;i++)t.m.push(G.bag.splice(rnd(G.bag.length),1)[0]);lg(`Three people appear on ${tileName(t)}.`);break}
   case 'nuraya':placePalace(p,m.t,true);break;
   case 'wahha':placePalm(p,m.t,true);break;
-  case 'jamal':case 'fath':claimTile(p,m.t,'camel');break;
+  case 'jamal':case 'fath':claimTile(p,m.t,'auto');break;
   case 'suqra':gainCard(p,G.rdeck.shift());break;
   case 'ruya':{if(!G.djDeck.length){G.djDeck=shuffle(G.djDisc);G.djDisc=[]}const top=G.djDeck.splice(0,3);ask(p.i,`${d.n}: keep one djinn`,top.map(k=>({l:`${DJ[k].n} (${DJ[k].vp} pts): ${DJ[k].x}`,h:'ruya',d:{p:p.i,k,top}})),{kind:'djinn',cards:top});break}
   case 'qirsh':G.turnFx.qirsh=1;lg('This turn the Masons earn double.','good');break;

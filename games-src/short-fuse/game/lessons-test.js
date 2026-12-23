@@ -48,7 +48,7 @@ async function run(b, W, H) {
       await myTurn(); if ((await st()).phase !== 'play') break;
       if (a[0] === 'c') await crew(a[1], a[2]); else if (a[0] === 'cn') await crewN(a[1], a[2]); else if (a[0] === 'm') await mine(a[1]);
       else if (a[0] === 'shot') { await sleep(700); await myTurn(); shots.push(await p.screenshot({ type: 'jpeg', quality: 70 })); }
-      else if (a[0] === 'gear') await tap('#tb .eqk.glow, #tb .eqk');
+      else if (a[0] === 'gear') { await tap('#tb .eqk.glow, #tb .eqk'); await tap('#mine .chip.go'); }
       else if (a[0] === 'probe') await tapEl(() => [...document.querySelectorAll('#tb .chip')].find(e => /probe|twin/i.test(e.textContent)) || document.querySelector('#tb .chip'), 0, 'probe chip');
       else if (a[0] === 'game') {   // a whole short job: the crew's own deduction plays our seat, through the same act() the taps use
         for (let i = 0; i < 80; i++) { const done = await p.evaluate(() => { if (!G || G.over) return true; if (G.q && G.q.who === 0) { act(aiMove(0), 0); return false; } if (decider() === 0 && G.step === 'act') { const m = aiMove(0); if (m) act(m, 0); } return false; }); if (done) break; await sleep(120); }

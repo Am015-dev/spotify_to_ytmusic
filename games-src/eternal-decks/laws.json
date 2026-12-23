@@ -1,1 +1,37 @@
-{"slug":"eternal-decks","commit":"b70006dd","eye":{"laptop":{"touches":308,"median":184,"far":0},"phone":{"touches":459,"median":112,"far":0}},"next":{"pictures":10,"right":10,"waits":331,"silent":0,"who":"an AI model without code or rules, second round (unsure in 1 of 10: a teammate's move, it said wait or Skip); no person has looked yet"},"random":{"games":40,"normal":0,"easy":3,"hint":33,"empty":1}}
+{
+ "slug": "eternal-decks",
+ "commit": "1cac14df",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 338,
+   "far": 4,
+   "worst": 904,
+   "jumps": 57,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 156,
+   "far": 3,
+   "worst": 484,
+   "jumps": 58,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 1
+ },
+ "emptyTouch": 30,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 2.5,
+  "easy": 17.5,
+  "hint": 65,
+  "empty": 0.6,
+  "decisions": 515
+ }
+}

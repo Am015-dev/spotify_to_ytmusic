@@ -948,7 +948,7 @@
   function playOpener(p, id) {
     var P = G.pl[p], c = CARDS[id];
     if (!opsPossible(p, c.play, id)) { P.mc += 15; ev({ k: 'gain', p: p, r: 'mc', n: 15 }); log(p, who(p) + ' could not use ' + c.name + ' and took 15 credits.'); return; }
-    P.played.push(id); ev({ k: 'play', p: p, id: id }); log(p, who(p) + ' opened with ' + c.name + '.'); queueOps(p, c.play, id); if (P.echo && id !== 'eo04') { P.echo = false; queueOps(p, c.play, id); } watch(p, id); openTiles();
+    P.played.push(id); ev({ k: 'play', p: p, id: id }); log(p, who(p) + ' opened with ' + c.name + '.'); queueOps(p, c.play, id); if (P.echo && id !== 'eo04') { P.echo = false; queueOps(p, [{ op: 'echo' }], 'eo04'); } watch(p, id); openTiles();
   }
   function keepOk(p, d, ids) { return Array.isArray(ids) && ids.every(function (id, i) { return d.cards.indexOf(id) >= 0 && ids.indexOf(id) === i; }) && (ids.length === d.keep || d.any || d.pay > 0 && !ids.length) && d.pay * ids.length <= cash(p); }
   function performMove(m) {

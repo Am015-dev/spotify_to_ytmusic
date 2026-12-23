@@ -1,6 +1,7 @@
 // Nine Sleepers scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE moment of Stage A directly. Each differs visibly from the plain board (MISTAKES #28).
 (function () {
   if (!window.GXS) return;
+  if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Grandstander');   // this game's own title face, inlined by build.py; the check still proves that it loads
   var ready = function () { return !!window.EDREADY && window.EDUI && EDUI.G; };
   var uid = 0, N = function (n, c, c2) { return { id: 'z' + (uid++), k: 'n', n: n, c: c2 ? [c, c2] : [c || 'red'] }; };
   function base(o) {
@@ -91,7 +92,7 @@
   GXS.add({ id: 'ed-give', name: 'Give a card', ask: 'Give your 6 to Wren.', when: ready,
     setup: function () { base({ hand: [N(6, 'red'), N(2, 'red')] }); },
     checks: [{ kind: 'play', name: 'Favor spent, card given', snap: function () { return G().favors; },
-      steps: [{ sel: '[data-hand]' }, { sel: '.seat.tgt' }, { sel: '[data-do]' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'favors ' + a + ' -> ' + b; } }] });
+      steps: [{ sel: '[data-hand]' }, { sel: '.seat.give' }, { sel: '[data-do]' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'favors ' + a + ' -> ' + b; } }] });
 
   GXS.add({ id: 'ed-ai', name: 'Teammates play', ask: 'Do teammates move one card at a time?', when: ready,
     setup: function () { base({ ai: 1, f: function (g) { g.cur = 1; } }); EDUI.speed = 4; EDUI.runAI(); return new Promise(function (r) { setTimeout(r, 6000); }); },
