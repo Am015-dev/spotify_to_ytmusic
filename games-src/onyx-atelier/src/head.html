@@ -23,7 +23,7 @@ body{background:radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(0,0,0,.
 /* ---------- the table: phone portrait shows everything at once (.tbl); a short screen keeps the market in a drawer; .wide is the PC table ---------- */
 #app{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;margin:0 auto;max-width:720px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:var(--sat,env(safe-area-inset-top,0px)) 6px calc(var(--sab,env(safe-area-inset-bottom,0px)) + 5px);
  grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"bar" "rival" "say" "mid" "me" "dock"}
-#app.tbl{grid-template-rows:auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"bar" "rival" "pyr" "say" "mid" "me"}
+#app.tbl{grid-template-rows:auto auto var(--mh,auto) auto minmax(0,1fr) auto;grid-template-areas:"bar" "rival" "pyr" "say" "mid" "me"}
 #bar{grid-area:bar}#rival{grid-area:rival}#pyr{grid-area:pyr}#mid{grid-area:mid}#me{grid-area:me}#dock{grid-area:dock}
 #app:not(.tbl):not(.wide)>#pyr{display:none}#app.tbl #dock,#app.wide #dock{display:none}
 
@@ -134,7 +134,7 @@ html.lsn-bar #againbtn{display:none}#app:not(.wide) #rulesbtn{display:none}
 
 /* beside the tray: patrons, Favours, bag, the one main button */
 #side{flex:1 1 0;min-width:122px;max-width:150px;align-self:stretch;display:flex;flex-direction:column;gap:6px;justify-content:center}
-#spat{order:0}#sfav{order:1}#sact{order:2;display:flex;flex-direction:column;gap:6px}
+#sact{order:0}#sfav{order:1}#spat{order:2}#sact{display:flex;flex-direction:column;gap:6px}
 .sbox{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(var(--paper),var(--paper2));box-shadow:0 2px 4px rgba(0,0,0,.35);padding:3px 5px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.15;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1px 5px}
 .sbox .row{display:flex;gap:1px;align-items:center}.sbox .row svg{width:22px;height:22px}
 .pats4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%}
@@ -305,16 +305,70 @@ body:has(.modal) #coach :is(.twin,.tchip),body:has(#sheet) #coach :is(.twin,.tch
 @media (max-width:999px){#pyr .card:not(.work) .hd{height:36cqw!important}#pyr .card .pt{font-size:28cqw!important;min-width:32cqw!important;height:32cqw!important}#pyr .card .bg,#pyr .card .bg2{width:32cqw!important;height:32cqw!important}
 #pyr .card .md{top:37cqw!important;z-index:2}#pyr .card .md svg{width:23cqw!important;height:23cqw!important}#pyr .card:not(.work) .cost{bottom:0}#pyr .card:not(.work) .cst{font-size:23cqw!important;line-height:1}#pyr .card:not(.work) .cst .gm{width:20cqw!important;height:20cqw!important}}
 @media (min-width:1000px) and (min-height:560px){
-#app.wide{grid-template-columns:auto auto;justify-content:center;grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"bar bar" "rival rival" "pyr mid" "pyr say" "me me";gap:8px 24px}
-#app.wide #bar{margin:0 calc(50% - 50vw)}
-#app.wide #mid{flex-direction:row}#app.wide #pyr{align-items:flex-end}
-#app.wide #say{height:80px}html.camp #app.wide #say{height:108px}#app.wide #logbtn{margin:0;width:auto}#app.wide #againbtn{flex:0 0 128px;margin:0}#app.wide #status{font-size:24px}
-#sheet{left:var(--sx,0px);right:auto;margin:0}
+/* PC table: one stack in the middle, market, line, tray. What one move touches lies round the line; patrons and the race stand beside the market, the mats beside the tray */
+#app.wide{grid-template-columns:var(--fl) var(--gp) var(--bw) var(--gp) var(--fl);justify-content:center;align-content:center;grid-template-rows:var(--mh) auto auto;grid-template-areas:"pat pyr pyr pyr goal" "say say say say say" "rival rival mid me me";gap:10px 12px;padding:8px 20px}
+#app.wide #mid,#app.wide #side{display:contents}#app.wide #boardwrap{grid-area:mid;align-self:center}#app.wide #spat{grid-area:pat}#app.wide #goal{grid-area:goal;display:flex}
+#app.wide #bar{grid-area:say;justify-self:start;align-self:end;z-index:3;margin:0 0 0 6px;padding:0!important;background:none;box-shadow:none;height:72px;min-height:0!important;align-items:center;justify-content:flex-start}#app.wide #bar .ib{margin:0}#app.wide.low #bar{height:58px}
+#app.wide #say{display:grid;grid-template-columns:minmax(0,1fr) 118px 166px minmax(0,380px) 292px minmax(0,1fr);height:72px;gap:0 8px;padding:4px 0;overflow:visible}
+#app.wide.low #say{height:58px}html.camp #app.wide #say{height:auto;grid-template-rows:auto 60px;padding-top:6px}
+#app.wide #say #obj{grid-column:1/-1;justify-self:center}#app.wide #againbtn,#app.wide #lsnbtn{grid-column:2;width:100%;margin:0}#app.wide #sfav{grid-column:3}#app.wide #logbtn{grid-column:4;width:100%;margin:0;height:100%}#app.wide #sact{grid-column:5;flex-direction:row;gap:8px}
+#app.wide #say :is(#logbtn,#sfav,#sact,#againbtn,#lsnbtn){grid-row:1}html.camp #app.wide #say :is(#logbtn,#sfav,#sact,#againbtn,#lsnbtn){grid-row:2}
+#app.wide #say .btn,#app.wide #say .sbox{min-height:56px;font-size:18px;padding:3px 8px}#app.wide.low #say .btn,#app.wide.low #say .sbox{min-height:46px}#app.wide #say .btn small{font-size:16px}#app.wide #takebtn{order:-1;flex:1 1 0;font-size:21px}#app.wide #sact .btn+.btn,#app.wide #sact .btn{flex:1 1 0;width:auto}#app.wide #say .sbox .row svg{width:26px;height:26px}
+#app.wide #status{font-size:25px}#app.wide #logbtn.long #status{font-size:21px}
+#app.wide.nar #say{grid-template-columns:minmax(0,1fr) 92px 140px minmax(0,300px) 240px minmax(0,1fr)}#app.wide.nar #rulesbtn{display:none}#app.wide.nar #status{font-size:21px}#app.wide.nar #say .btn,#app.wide.nar #say .sbox{font-size:16px;padding:2px 4px}
+#app.wide .ps{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:10px 12px;align-self:stretch;width:100%}
+#app.wide .ps .top{gap:6px 12px;flex-wrap:wrap;justify-content:space-between}#app.wide .race{gap:12px}
+#app.wide.wide.wide .ps .cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:1 1 auto;grid-auto-rows:1fr;max-height:270px}#app.wide.x2:not(.big) .ps .cols{grid-template-rows:1fr 1fr auto}#app.wide.x2 .tot{grid-column:1/-1;flex-direction:row;gap:6px}
+#app.wide .ps :is(.race b,.resb,.favs,.favb){font-size:21px}#app.wide .ps :is(.race svg,.favs svg,.favb svg,.resb svg){width:28px;height:28px}#app.wide .ps :is(.race small,.resb small){font-size:16px}#app.wide .ps .nm{font-size:21px;height:36px;line-height:36px}#app.wide .ps .ptd:not(.pt){height:34px;min-width:34px;border-radius:17px}#app.wide .ps .favb{width:56px;height:44px}
+#app.wide.big .ps .cols{max-height:330px}#app.wide.big .ps .col{min-height:0}#app.wide.big .ps .col .gm{width:50px;height:50px}#app.wide.big .ps .col .wmk .gm{width:26px;height:26px}#app.wide.big .ps .col .tn{font-size:32px}#app.wide.big #goal{font-size:19px;padding:14px 16px}#app.wide.big #goal h3{font-size:22px}#app.wide.big .gb{grid-template-columns:52px minmax(0,1fr) 26px}#app.wide.big .gb i{height:16px;border-radius:8px}#app.wide.big .gb b,#app.wide.big .gh2 b{font-size:24px}#app.wide.big #spat .sbox{font-size:21px}#app.wide.big #spat .pat{font-size:18px}#app.wide:not(.big) .ps .col{min-height:0}
+#app.wide.nar .ps :is(.race b,.resb,.favs,.favb){font-size:18px}#app.wide.nar .ps :is(.race svg,.favs svg,.favb svg,.resb svg){width:22px;height:22px}#app.wide.nar .race{gap:8px}
+#app.wide #spat .sbox{height:100%;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:4px;font-size:18px;padding:10px}#app.wide #spat .pats4{flex:1 1 0;min-height:0;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:4px}
+#app.wide #spat .pat{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;text-align:left;font-weight:400;font-size:16px;line-height:1.1}#app.wide #spat .pat svg{width:auto;height:min(76px,11vh);max-width:none;margin:0}
+#goal{flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(var(--paper),var(--paper2));box-shadow:0 2px 4px rgba(0,0,0,.35);padding:10px 12px;color:var(--ink);font-size:16px;line-height:1.15;justify-content:space-between}#goal h3{margin:0;font-size:18px;text-align:center}
+.gl{display:flex;flex-direction:column;gap:3px}.gh2{display:flex;align-items:center;gap:5px}.gh2 b{font-size:22px}.gh2 svg{width:26px;height:26px}.gb{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:6px;align-items:center}.gb em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gb i{height:12px;border-radius:6px;background:rgba(74,48,6,.2);overflow:hidden}.gb u{display:block;height:100%;background:var(--you)}.gb.p1 u{background:var(--riv)}.gb b{text-align:right}
 }
 /* upright phone: the top bar gives its row to the line, its buttons stand at the line's two ends */
 @media (orientation:portrait) and (max-width:999px){#app:not(.wide) #bar{grid-area:say;position:relative;z-index:3;margin:0;padding:0 2px;background:none;box-shadow:none;pointer-events:none;min-height:0!important;align-items:center}
 #app:not(.wide) #bar>*{pointer-events:auto}#app:not(.wide) #bar #rulesbtn{display:none}#app:not(.wide) #bar .ib{margin:0}#app:not(.wide) #say{padding:2px 46px}#app:not(.wide) #say #lsnbtn{margin-right:-44px;z-index:4}html.lsn-bar #app:not(.wide) #hintbtn{display:none}}
 .card .sgn{position:absolute;left:0;right:0;top:50%;z-index:3;font-style:normal;font-weight:800;font-size:14px;line-height:15px;text-align:center;background:var(--ink);color:var(--paper);pointer-events:none}
 @media (orientation:portrait) and (max-width:999px){html:not(.camp) #app:not(.wide) #say{height:64px;padding:1px 42px}html:not(.camp) #app:not(.wide) #say #logbtn{height:62px;padding:0}#app:not(.wide) #say #againbtn{flex:0 0 54px;min-width:54px;font-size:14px;line-height:1.05;padding:2px;white-space:normal;margin-right:-4px}#app:not(.wide) #logbtn.long #status{font-size:15px}}
+/* the window of one jewel: opens over that jewel, its question stands over its buttons */
+.ask{margin:10px 0 8px!important;font-size:19px;font-weight:700;text-align:center}#sheet.at{border:4px solid var(--wood);border-radius:14px;padding-bottom:14px}
+/* the market slides down over the tray while a jewel must be kept */
+html.w-mkt #app.tbl::before,html.w-mkt #app.wide::before{content:"The jewels lie on the tray below until you keep one or cancel.";display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;font-size:18px;color:rgba(251,241,220,.8);grid-area:pyr;border:2px dashed rgba(251,241,220,.28);border-radius:10px;margin:2px 0}
+#win.over{transform-origin:top center;bottom:auto;animation:slid .4s ease-out;max-height:none}@keyframes slid{from{transform:translateY(-38vh)}}#win.over #whead{min-height:36px}#win.over #whead .ib{height:36px}#win.over #wbody{overflow:visible}
+#app:not(.wide) #goal{display:none}
+@media (min-width:1000px) and (min-height:560px){#win.over{max-width:none;width:max-content;padding:0 16px 14px}}
+.resb.glow{border-radius:8px;box-shadow:0 0 0 3px var(--brass);background:var(--card)}
+/* upright phone: my gems are nearer to the line than my counters */
+@media (orientation:portrait) and (max-width:999px){#app.tbl #me .top{order:2;min-height:44px}#app.tbl #me .resb{order:1}#app.tbl #me .race{order:2}#app.tbl #me .favb,#app.tbl #me .favs,#app.tbl #me .patn{order:3}}
+/* phone on its side: the whole table, no drawer */
+@media (orientation:landscape) and (max-height:559px){
+#app.lnd:not(.wide){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"rival rival" "say say" "pyr mid" "me me";gap:4px 6px;padding-top:4px}
+#app.lnd #bar{grid-area:say;position:relative;z-index:3;margin:0;padding:0 2px;background:none;box-shadow:none;pointer-events:none;min-height:0!important;align-items:center}#app.lnd #bar>*{pointer-events:auto}#app.lnd #bar .ib{margin:0}
+#app.lnd #say{height:44px;padding:0 46px;flex-wrap:nowrap}#app.lnd #logbtn{height:44px;padding:0}#app.lnd #recap{white-space:nowrap}#app.lnd #againbtn{min-height:36px;font-size:14px;padding:2px 8px}#app.lnd #say #obj{flex:0 0 auto;max-width:40%}html.camp #app.lnd #say{height:44px}
+#app.lnd #mid{gap:6px}#app.lnd:not(.wide) #side{flex:0 0 100px;min-width:0;gap:4px;justify-content:space-between}#app.lnd #side .btn{min-height:44px;font-size:15px;padding:2px 4px}#app.lnd #sact{gap:4px}#app.lnd #side .sbox{font-size:14px;padding:2px 4px;min-height:44px}#app.lnd #spat small{display:none}
+#app.lnd .ps{flex-direction:row;align-items:center;gap:6px;padding:2px 5px}#app.lnd .ps .top{flex:0 0 auto;gap:7px;min-height:40px;font-size:15px}#app.lnd .ps .race{gap:6px}#app.lnd .race small,#app.lnd .resb small{display:none}#app.lnd .cols{flex:1 1 0;min-width:0}#app.lnd .ps .col{min-height:40px}#app.lnd .col .gm{width:20px;height:20px}#app.lnd .col .tn{font-size:17px}#app.lnd #me .top{min-height:44px}}
+#app:not(.wide) .pi{display:none}.pi b{display:block}.sbox small.pi{font-size:16px;line-height:1.15}
+#app.wide #pyr .card:not(.work) .art{top:33cqw;height:38cqw}#app.wide #pyr .card.work .art{height:62cqw}
+#app:not(.wide) .pips{display:none}#app.wide .ps .cols{flex:0 1 auto;height:62%}#app.wide .ps .tot{grid-column:1/-1;flex-flow:row wrap;gap:4px 8px;justify-content:center}.pips{flex:1 0 100%;display:flex;gap:4px;justify-content:center}.pips i{flex:0 1 36px;aspect-ratio:1;border-radius:50%;background:rgba(74,48,6,.16);box-shadow:inset 0 1px 3px rgba(40,24,8,.4);display:flex;align-items:center;justify-content:center}.pips i svg{width:78%;height:78%}.pips i.ov{background:#f3b9a6;box-shadow:0 0 0 2px #a01c22}
+#app.wide:not(.x2):not(.big) .ps .cols{grid-template-rows:1fr 1fr auto}#app.wide .ps .cols{max-height:none!important;height:auto;flex:1 1 0}
+#app.wide.nar .px{display:none}#app.wide.nar #spat .pat svg{height:min(56px,8vh)}#app.wide.nar #spat .sbox{padding:6px;gap:2px}
+#goal h3{font-family:var(--body)!important;font-weight:700;letter-spacing:0;text-transform:none}
+@media (min-width:1000px) and (min-height:560px){#win.over #whead{display:none}#win.over{padding-top:8px}}
+#app.wide.big .ps .cols{grid-template-rows:minmax(0,112px) minmax(0,112px) 1fr}#sfav .sbox.on{border:3px solid var(--you)}
+@media (orientation:portrait) and (max-width:999px){#app.tbl #mid{justify-content:flex-start;align-items:flex-start;padding-left:4px}html:not(.camp) #app.tbl #say.say{height:58px}html:not(.camp) #app.tbl #say.say #logbtn{height:56px}#app.tbl #bar{height:58px}#app.tbl:not(.lnd) #side{flex:1 1 0;min-width:0;max-width:144px}#app.tbl #takebtn{order:-1}}
+@media (orientation:landscape) and (max-height:559px){#app.lnd #takebtn{order:-1}}
+#boardwrap{position:relative}#ask{position:absolute;inset:7px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,46%);gap:7px 6px;padding:8px;align-content:start;border-radius:6px;background:linear-gradient(var(--paper),var(--paper2))}#ask[hidden]{display:none}
+#ask .col{min-height:0;grid-template-columns:auto;justify-items:center;row-gap:2px}#ask .col .gm{width:min(34px,100%);height:34px}#ask .col .tn{font-size:20px}#app.wide #ask .col .gm{width:62px;height:62px}#app.wide #ask .col .tn{font-size:28px}#app.wide:not(.big) #ask .col .gm{width:40px;height:40px}
+html.w-mkt #win.over .card.work,html.w-mkt #win.over .wback{opacity:.35}.gfor{flex-basis:100%;display:block;font-size:16px;margin-top:3px}.askh{grid-column:1/-1;text-align:center;font-size:16px;line-height:1.1;color:var(--ink)}#ask{grid-template-rows:auto;grid-auto-rows:minmax(0,42%)}#app.wide #ask .askh{font-size:22px}
+.cell .gh{width:56%;height:56%;opacity:.26}
+html.w-mkt #app.lnd::before{content:""!important}
+/* low laptop windows: the mats give way first */
+#app.wide.low .pips{display:none}#app.wide.low .ps{padding:4px 8px;gap:3px}#app.wide.low #me .pbtn,#app.wide.low #me .top,#app.wide.low .ps .top{min-height:36px}#app.wide.low .ps .nm{height:30px;line-height:30px;font-size:18px}#app.wide.low .ps .favb,#app.wide.low #me .resb{height:36px;min-height:36px}#app.wide.low .ps .race{gap:8px}
+#app.wide.low #status{font-size:19px}#app.wide.nar #status{font-size:19px}#app.wide.low #recap,#app.wide.nar #recap{font-size:16px}
+#app.wide.nar.low #say{grid-template-columns:minmax(0,1fr) 84px 126px minmax(0,330px) 236px minmax(0,1fr)}#app.wide.low #logbtn.long #status{font-size:17px}#app.wide.low #logbtn.long #recap{font-size:16px;line-height:1}
+#app.wide.low #goal{padding:5px 12px;gap:1px;line-height:1;justify-content:space-evenly}#app.wide.low #goal h3{font-size:16px}#app.wide.low .gl{gap:0}#app.wide.low .gh2 b{font-size:18px}#app.wide.low .gh2 svg{width:20px;height:20px}#app.wide.low .gb i{height:8px}
+@media (orientation:portrait) and (max-width:999px){html.camp #app:not(.wide) #say{height:72px;padding-top:1px;gap:0 6px}html.camp #app:not(.wide) #say #logbtn{height:50px;padding:0}html.camp #app:not(.wide) #say #obj{line-height:1;padding:0 8px 1px}}
 </style>
 </head>

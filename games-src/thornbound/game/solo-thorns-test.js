@@ -155,22 +155,21 @@ TB.solo.init();
   check('Thorn 3: the strongest Bramble card in the Region gets a token',I.cm(105).tok===1&&!I.cm(100).tok);
 }
 
-// Thorn 6 (Fresh Shoots): without a tier 3 card in the Clash, a draw goes face-down.
+// Thorn 6 (Fresh Shoots): without a tier 3 card in the Clash, the draw is Active at once (as printed).
 {
   const G=scene(6,[1,0,0]);
   const {s,p}=seats(G);
   G.pl[s].deck=[];TB.test.put(G,103,'deck');
   clash(G,0,[s,p],{[s]:[100],[p]:[]});
-  const before=G.reg[0].down.length;
   TB.solo.day();
-  check('Thorn 6 no tier 3: a card is added face-down and to the Clash',G.reg[0].down.length===before+1&&G.reg[0].down.includes(103)&&G.clash.added.includes(103));
+  check('Thorn 6 no tier 3: a card is Active at once and in the Clash',G.reg[0].up.includes(103)&&G.clash.cards[s].includes(103));
 }
 // Thorn 6 with a tier 3 card (109) in the Clash: nothing is drawn.
 {
   const G=scene(6,[1,0,0]);
   const {s,p}=seats(G);
   G.pl[s].deck=[];TB.test.put(G,103,'deck');
-  clash(G,0,[s,p],{[s]:[109],[p]:[]});
+  TB.test.put(G,109,'up',0);clash(G,0,[s,p],{[s]:[109],[p]:[]});
   const before=G.reg[0].down.length;
   TB.solo.day();
   check('Thorn 6 with tier 3: no card is drawn',G.reg[0].down.length===before&&G.pl[s].deck.includes(103));

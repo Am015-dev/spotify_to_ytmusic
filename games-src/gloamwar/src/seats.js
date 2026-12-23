@@ -3,7 +3,7 @@
 var SEATS = {};
 SEATS.NAT = { D1: ['au', 'gr'], D2: ['va', 'hl', 'df'], G1: ['pt'], G2: ['cv', 'sh'] };
 SEATS.names = function (l) { l = l.map(function (n) { return NATIONS[n].short; }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
-SEATS.all = function () { var x = {}; Object.keys(XBOX).forEach(function (k) { x[k] = 1; (XBOX[k].opts || []).forEach(function (q) { if (!q.fun) x[q.k] = 1; }); }); return x; };   // the joke cards never join by themselves
+SEATS.all = function () { var x = {}; Object.keys(XBOX).forEach(function (k) { x[k] = 1; (XBOX[k].opts || []).forEach(function (q) { if (!q.fun && !q.off) x[q.k] = 1; }); }); return x; };   // the joke cards never join by themselves
 SEATS.opt = function () { var o = ls('gw-table') || {}; var mp = o.mp === 3 || o.mp === 4 ? o.mp : 0, own = o.v === 2 && !!o.x; return { mp: mp, seat: o.seat || 'D1', own: own, x: own ? o.x : SEATS.std(mp) }; };   // an "off" from before v 2 was only the old default
 SEATS.std = function (mp) { var x = SEATS.all(); if (mp === 3) { delete x.smithy; delete x.towns; } return x; };   // what is on until I choose: with three players the smithy gives the Empire 8 wars of 10 (200 played), without it 7, as in the base box
 SEATS.boxes = function (x) { return Object.keys(XBOX).filter(function (k) { return x[k]; }).map(function (k) { return XBOX[k].n; }); };
@@ -24,7 +24,7 @@ SEATS.open = function () {
   if (o.mp) h += '<h4>Your place</h4><div class="strow two">' + seats.map(function (s) { return bt('s', s, o.seat === s, s === 'D1' && three ? 'The Empire' : MPNAMES[s], three && s === 'D1' ? 'All five nations' : SEATS.names(SEATS.NAT[s])); }).join('') + '</div>';
   var on = SEATS.boxes(o.x), fun = [], same = Object.keys(SEATS.all()).every(function (k) { return o.x[k]; });
   h += '<h4>Boxes</h4><div class="strow two">' + bt('a', 'none', !on.length, 'Base box only', '') + bt('a', 'all', same, 'All extras', '') + '</div><div class="strow two">' + Object.keys(XBOX).map(function (k) { var b = XBOX[k]; return bt('x', k, o.x[k], b.n, b.line || ''); }).join('')
-    + Object.keys(XBOX).map(function (k) { return (XBOX[k].opts || []).map(function (q) { if (q.fun) { fun.push(bt('x', q.k, o.x[q.k], q.n, q.line)); return ''; } return o.x[k] ? bt('x', q.k, o.x[q.k], q.n, q.line) : ''; }).join(''); }).join('') + '</div><h4>For a laugh</h4><div class="strow two">' + fun.join('') + '</div>' + (three && !o.x.smithy ? '<p>The fallen smithy is off with 3 players: it makes the Empire too strong.</p>' : '') + '<p>Not finished yet: The five governors, Towers and catapults.</p><button type="button" class="phdo" id="stGo">Done</button></div>';
+    + Object.keys(XBOX).map(function (k) { return (XBOX[k].opts || []).map(function (q) { if (q.fun) { fun.push(bt('x', q.k, o.x[q.k], q.n, q.line)); return ''; } return o.x[k] ? bt('x', q.k, o.x[q.k], q.n, q.line) : ''; }).join(''); }).join('') + '</div><h4>For a laugh</h4><div class="strow two">' + fun.join('') + '</div>' + (three && !o.x.smithy ? '<p>The fallen smithy is off with 3 players: it makes the Empire too strong.</p>' : '') + '<button type="button" class="phdo" id="stGo">Done</button></div>';
   T2.zoom(h, null); var z = document.getElementById('t2zoom');
   z.querySelectorAll('.stb').forEach(function (b) { b.onclick = function (e) {
     e.stopPropagation(); T2.sfx('card'); if (b.dataset.n) o.mp = +b.dataset.n > 2 ? +b.dataset.n : 0; if (b.dataset.s) o.seat = b.dataset.s;

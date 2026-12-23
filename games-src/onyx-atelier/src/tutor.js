@@ -112,8 +112,8 @@ var OTUT = (function () {
     if (m.t === 'refill') return '#refillbtn';
     if (m.t === 'fav') return U.mode === 'fav' ? '.cell[data-cell="' + m.cell + '"]' : '#sfav [data-fav]';
     if (m.t === 'tok') return '.cell[data-cell="' + m.cell + '"]';
-    if (m.t === 'steal') return '#rival .col[data-c="' + m.c + '"]';
-    if (m.t === 'disc' || m.t === 'wild') return '#me .col[data-c="' + m.c + '"]';
+    if (m.t === 'steal') return '#ask .col[data-c="' + m.c + '"]';
+    if (m.t === 'disc' || m.t === 'wild') return '#ask .col[data-c="' + m.c + '"]';
     if (m.t === 'royal') return '[data-pick="' + m.id + '"]';
     return null;
   }
@@ -126,9 +126,9 @@ var OTUT = (function () {
     if (s.practice) return hintSel(hint());
     if (q && q.h === 'tok') return '#board .cell.glow';
     if (q && q.h === 'royal') return '.patc';
-    if (q && q.h === 'disc') return '#me .col.glow';
-    if (q && q.h === 'wild') return '#me .col.glow';
-    if (q && q.h === 'steal') return '#rival .col.glow';
+    if (q && q.h === 'disc') return '#ask .col.glow';
+    if (q && q.h === 'wild') return '#ask .col.glow';
+    if (q && q.h === 'steal') return '#ask .col.glow';
     if ($('#sheet [data-buy]:not([disabled])')) return '#sheet [data-buy]';
     if (s.cells) { var nx = s.cells.filter(function (x) { return U.sel.indexOf(x) < 0; }); if (U.sel.length >= 3 || !nx.length) return '#takebtn'; return '.cell[data-cell="' + nx[0] + '"]'; }
     if (s.gold) { if (U.mode === 'res') return '#pyr .card.glow'; var gi = g.board.indexOf('o'); return gi >= 0 ? '.cell[data-cell="' + gi + '"]' : null; }

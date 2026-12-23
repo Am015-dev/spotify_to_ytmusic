@@ -10,6 +10,8 @@ const places=[0,1,2,3,4,5];
 const X=k=>()=>'<svg width="56" height="56" viewBox="-30 -30 60 60">'+XICON[k]+'</svg>';
 const exClash=()=>{const pawn=(col,t)=>pawnSVG(col,t,56),num=(n,l)=>`<div style="text-align:center;font-weight:700;font-size:15px;color:#231a10">${l}<br><span style="font-size:34px;line-height:1.1">${n}</span></div>`,F=TBKit.FACTIONS;
   return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;line-height:1.2"><div style="display:flex;align-items:center;gap:2px">${card('heath',7,84).outerHTML}<div>${pawn(F.heath.main,'+1')}<br>${pawn(F.heath.main,'+1')}</div></div>${num(7,'You')}${num(6,'Rival')}${card('lantern',9,84).outerHTML}</div>`};
+// what is on: the running game, else the choice in the set-up
+const on=p=>{const st=document.getElementById('start'),L=G&&(!st||st.hidden)?xParts():xOn().concat(sv.np===1||joinMode()!=='off'?['solo']:[]);return L.includes(p)},lines=L=>L.filter(Boolean);
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','Four factions compete for the throne over a fixed number of rounds.'],
@@ -148,70 +150,68 @@ const PAGES=[
   ['step','<b>New hand.</b> Once, you may shuffle your hand back and draw again. Your Heir stays.'],
   ['step','<b>Five cards.</b> Look at five Kingdom Cards. Keep one.'],
   ['step','<b>Tuck.</b> One hand card goes under it, as after a bid.'],
-  ['step','<b>Refill.</b> Draw back to your hand size. Round 1 starts.'],
-  ['note','The Bramble gets one unknown Kingdom Card.']]},
- {id:'solo',title:'Solo: the Bramble',blocks:[
+  ['step','<b>Refill.</b> Draw back to your hand size. Round 1 starts.']]},
+ {id:'solo',on:()=>on('solo'),title:'Solo: the Bramble',blocks:[
   ['line','Play alone against the Bramble. It has no hand. Cards decide what it does.'],
   ['row',m('camp-stag'),'Beat it','End with more Influence than the Bramble.'],
   ['row',back,'Its card backs','Dots show how strong a hidden card is: 3 is strong, 1 is weak.'],
   ['row',H('herald'),'Its wish','Each Spring it wants three regions in order. Its Herald and best card go to the first.'],
   ['row',H('supp'),'Its Supporters','They go to one region, or one by one to all three.'],
-  ['note','Tap its name at the top to read its plans.']],size:[56,80]},
- {id:'solothorns',title:'Solo: Thorns and Briars',blocks:[
+  ['note','Tap its name at the top to read its plans. In the advanced start it gets one unknown Kingdom Card.']],size:[56,80]},
+ {id:'solothorns',on:()=>on('solo'),title:'Solo: Thorns and Briars',blocks:[
   ['line','Every round one Thorn opens. It is a rule that hurts you.'],
   ['line','It works only in regions with a <b>Briar</b>, the green sign beside the name. Tap the sign to read it.'],
   ['line','With the Kingdom\'s Favour the Bramble opens one more Thorn. Take the Favour from it.'],
   ['line','In a tied Clash it always plays the top card of its deck.'],
   ['line','It Governs with tokens. Each is one Vote. What clears a Council clears them too.'],
   ['line','With 3 Lore it buys a strong card from its cellar.']]},
- {id:'solobite',title:'Solo: Bite and trophies',blocks:[
+ {id:'solobite',on:()=>on('solo'),title:'Solo: Bite and trophies',blocks:[
   ['line','<b>Bite</b> says how hard it is. The Practice Hedge has -13, the First Seed 15.'],
   ['line','Build your own: 30 Grafts, each with an easier and a harder side.'],
   ['line','Win, and you get a trophy. The Bite sets its kind. Your lead sets its metal: 10 bronze, 15 silver, 20 gold.'],
   ['line','Score: your lead times the Bite, when the Bite is 1 or more.'],
   ['line','With 2 or 3 players it can join as a rival. Or all play against it: then everybody must end ahead of it.']]},
- {id:'season',title:'Strange Season: new pieces',blocks:[
-  ['line','Switch parts on in the set-up. Each one works alone or with the others.'],
-  ['row',X('market'),'Visit','The Market and the Ferry stand on a place. Claim it, and you may visit them instead of the normal reward.'],
-  ['line','The Herald bonus is paid in any case. Only one visit for each claim.'],
-  ['line','In Winter they move on: one region down, to the other side. From the South they go to the North.'],
-  ['line','<b>The Night Map.</b> The six places stand in new spots, two in each region. Everything else stays.'],
-  ['line','The Bramble never visits. It takes the normal reward.']],size:[56,64]},
- {id:'market',title:'The Walking Market',blocks:[
+ {id:'season',title:'Strange Season: new pieces',on:()=>on('market')||on('ferry')||on('night'),get blocks(){const mk=on('market'),fe=on('ferry'),go=mk||fe,both=mk&&fe;return lines([
+  go&&['row',X(mk?'market':'ferry'),'Visit',(both?'The Market and the Ferry stand':mk?'The Market stands':'The Ferry stands')+' on a place. Claim it, and you may visit '+(both?'them':'it')+' instead of the normal reward.'],
+  go&&['line','The Herald bonus is paid in any case. Only one visit for each claim.'],
+  go&&['line','In Winter '+(both?'they move':'it moves')+' on: one region down, to the other side. From the South to the North.'],
+  on('night')&&['line','<b>The Night Map.</b> The six places stand in new spots, two in each region. Everything else stays.'],
+  go&&on('solo')&&['line','The Bramble never visits. It takes the normal reward.']])},size:[56,64]},
+ {id:'market',on:()=>on('market'),title:'The Walking Market',blocks:[
   ['row',X('market'),'Visit it','Take all Influence on its card. Then take one road card.'],
   ['row',road(1),'It works for you','The card lies on the Market. It needs no card under it. Nobody can steal it.'],
   ['line','The Market has two spaces for all players. Both full? Your card replaces one of them.'],
   ['line','A card with a <b>Bold</b> text works at once. It needs no bid card.'],
   ['line','Winter: 1 Influence more on its card, 2 if nobody came. And 1 on the place it leaves: whoever claims that place takes it.']],size:[60,86]},
- {id:'ferry',title:'The Sky Ferry',blocks:[
+ {id:'ferry',on:()=>on('ferry'),title:'The Sky Ferry',blocks:[
   ['row',X('ferry'),'Visit it','Take 1 Influence or 1 Lore. Then choose one of its crew: the card goes to your hand.'],
   ['line','A crew card is an <b>Ally</b>. It is yours for the rest of the game, like your own cards.'],
   ['line','Three of the four crew members are on board. Nobody knows who is missing.'],
   ['row',X('ferry'),'The ship itself','No crew left? The next visitor gets the ship. You may also ready one used Tactic.'],
   ['line','The ship is a Supporter with 3 Strength. In Spring you send it to a region. In Winter it always comes home.']],size:[56,64]},
- {id:'light',title:'The Leaning Light',blocks:[
+ {id:'light',on:()=>on('light'),title:'The Leaning Light',blocks:[
   ['row',X('light'),'You must climb it','Claim its place, and you get charms instead of the normal reward.'],
   ['step','<b>Door.</b> Take one secret charm. Stop here, or go on.'],
   ['step','<b>Stairs.</b> Look at two. Keep one, give the other to a rival.'],
-  ['step','<b>Top.</b> Pay 1 Influence. Take three. Then discard two of your charms.'],
+  ['step','<b>Top.</b> Pay 1 Lore. Take three. Then discard two of your charms.'],
   ['step','<b>Move it.</b> Put the Light on a place in another region.'],
   ['line','<b>Charms</b> go on your own hidden cards in Spring, at most two on a card. They work when the card is turned up, and leave with it.']],size:[56,64]},
- {id:'strange',title:'Strange Kingdom Cards',blocks:[
+ {id:'strange',on:()=>on('strange'),title:'Strange Kingdom Cards',blocks:[
   ['row',road(57),'A new deck','30 cards: 5, 10 or 15 strange ones, the rest from the 51 you know. All shuffled.'],
   ['row',road(52),'Stronger, wilder','They change rules: more road cards, burned bids, blank regions. Read a card before you bid for it.'],
   ['line','More strange cards make a wilder game. Start with 5.'],
   ['line','A card you take from a rival with them becomes your <b>Ally</b>: it is yours for the rest of the game.']],size:[60,86]},
- {id:'beasts',title:'Great Creatures',blocks:[
+ {id:'beasts',on:()=>on('beasts'),title:'Great Creatures',blocks:[
   ['row',X('nobility'),'A second Herald','Place it after your Herald, on another place. It earns and loses like a Herald.'],
   ['row',X('uprising'),'Its card','Lose a Clash where it stands, and its card comes to your hand. Strength 13.'],
   ['row',X('gathering'),'Win with it','Card and piece in the same region, and you win: 1 Influence and 1 Lore more.'],
   ['line','In Winter the card goes back, unless it is still in your hand.']],size:[56,64]},
- {id:'table',title:'The Long Table',blocks:[
+ {id:'table',on:()=>on('table'),title:'The Long Table',blocks:[
   ['line','For 3 or 4 players. After the bids everybody may talk: twice each, in turn order.'],
-  ['row',H('hand'),'Trade','Influence, Lore, Supporters, hand cards, Site cards, Tactics, Kingdom Cards, the Favour, markers, charms, deal cards. It happens at once.'],
+  ['row',H('hand'),'Trade','Influence, Lore, Supporters, hand cards, Site cards, Tactics, Kingdom Cards, the Favour, markers, deal cards. It happens at once.'],
   ['row',H('star'),'Pay for a promise','Your partner does not claim a place this round. Who breaks a promise loses a deal card to you.'],
   ['row',H('swords'),'Alliance','Until the next table your Strength counts together. One of you takes the reward. You never remove each other\'s cards.']],size:[52,60]},
- {id:'deals',title:'Deal cards',blocks:[
+ {id:'deals',on:()=>on('table'),title:'Deal cards',blocks:[
   ['line','Everybody starts with two. A promise or an alliance uses one for this round.'],
   ['line','At the end of the game they count:'],
   ['line','None: 6 Influence less. One: 3 less. Two: nothing. Three: 3 more. Four or more: 6 more.'],

@@ -99,7 +99,7 @@ TW.say = function (o, d) {   // the consequence in at most 8 words (UI-BAR 5)
     case 'dip': return G.pol[m.n].s <= 1 ? 'it goes to war' : 'one step nearer war';
     case 'recruit': return 'new troops in your cities';
     case 'draw': return 'one more card in hand';
-    case 'minion': case 'hero': return '+1 action die from now on';
+    case 'minion': case 'hero': return CHARS[m.c].x === 'gov' ? CHARS[m.c].side ? 'leads one of your armies' : 'a hero now, safe from the Court' : '+1 action die from now on';
     case 'csep': return 'wakes a nation, leaves the relic';
     case 'charmove': return 'heroes lead your armies';
     case 'card': return String(CARD[m.c].text || '').split('. ')[0].split(/\s+/).slice(0, 7).join(' ').replace(/[,;:.]$/, '');
@@ -170,7 +170,7 @@ PH.odds = function (m, to) {   // how often this attack takes the place: fought 
 PH.of = function (m, t, s, extra) { return Object.assign({ id: JSON.stringify(m), t: t, s: s || '', go: function () { T2.play(m); } }, extra || {}); };
 PH.back = function () { return { id: 'back', t: 'Put it back', s: '', quiet: 1, go: function () { if (PH.pick) PH.pick = null; else if (T2.from && (G.pend || T2.sel >= 0)) T2.from = null; else if (T2.as) { T2.as = null; T2.kind = null; } else { T2.sel = -1; T2.kind = null; } T2.sfx('knock'); render(); } }; };
 PH.KIND = { army: ['Armies', 'army', 'March or attack'], raise: ['Raise troops', 'muster', 'In your cities'], nation: ['Call a nation', 'bell', 'One step nearer war'], hero: ['Heroes', 'char', 'Send or move them'], call: ['Call a champion', 'crown', 'One more die a turn'] };
-PH.TROOP = { r: ['2 skutatoi', 'Foot soldiers, in 2 cities'], e: ['1 cataphract', 'Armoured, takes 2 hits'], l: ['2 strategoi', 'They roll misses again'] };
+PH.TROOP = { t: ['A siege tower', 'At a siege: 1 more roll again'], c: ['A catapult', 'At a siege: spreads despair'], r: ['2 skutatoi', 'Foot soldiers, in 2 cities'], e: ['1 cataphract', 'Armoured, takes 2 hits'], l: ['2 strategoi', 'They roll misses again'] };
 PH.chips = function () {
   var tg = T2.tg || {}, P = SIMPLE.pending, p = G.pend, me = T2.me(), out = [], cards = Object.keys(tg.card || {}), add = function (o) { out.push(o); };
   if (tg.bdice) { if (cards.length) add({ id: 'bcards', t: cards.length === 1 ? 'Play ' + CARD[cards[0]].cb.t : 'Play a battle card', s: cards.length === 1 ? CARD[cards[0]].cb.text : 'You have ' + cards.length + ' for this battle', go: function () { if (cards.length === 1) T2.cardZoom(cards[0]); else PH.handWin(cards); } }); add({ id: 'bd', t: tg.bdice.cont ? 'Go on' : cards.length ? 'Roll without a card' : 'Roll the battle dice', gold: 1, go: function () { if (tg.bdice.cont) SIMPLE.act('cont'); else T2.play(tg.bdice.m); } }); return out; }
@@ -219,6 +219,7 @@ PH.say = function (old) {
     n = Object.keys(tg.r || {}).length;
     if (p.h === 'reveal') return 'The Watch saw the relic. Tap where it stands';
     if (p.h === 'damage') return 'Found! Who takes the ' + (p.d.dmg || 0) + ' corruption?';
+    if (p.h === 'recruit' && /[tc]/.test(T2.recK)) return 'Tap the siege: ' + (T2.recK === 't' ? 'a tower' : 'a catapult') + ' is built there';
     if (p.h === 'recruit') return 'Tap a lit city: ' + { r: 'a skutatos', e: 'a cataphract', l: 'a strategos' }[T2.recK] + ' joins there';
     if (p.h === 'sep' && TR.hs.length) return TR.names(TR.hs) + (TR.hs.length > 1 ? ' leave' : ' leaves') + ' the relic. Tap where to';
     if (p.h === 'guide') return 'Who guides the relic now?';
@@ -361,10 +362,11 @@ PH.handWin = function (only) {   // my hand, large: the lit cards can be used no
   document.querySelectorAll('#t2zoom .phcard').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var c = b.getAttribute('data-c'); T2.sfx('card'); if (dis) T2.play(tg.card[c].m); else T2.cardZoom(c); }; });   // one card too many: a tap lays it down
 };
 PH.heroWin = function () {
-  var D = T2.me() === 'D', tg = T2.tg || {}, gm = G.phase === 'company' && !G.pend && T2.myTurn() ? validMoves(G).filter(function (m) { return m.t === 'guide'; }) : [], ids = D ? HEROES.filter(function (c) { return G.C[c] !== 'out'; }).concat(G.C.tame === 'F' ? ['tame'] : []) : champs(G), sm = D && T2.all() && TN.free() && TN.moves(function (m) { return m.a === 'csep'; })[0], sep = sm ? companions(G) : G.pend && G.pend.h === 'sep' ? tg.who || [] : [];
-  T2.zoom('<div class="scard dkwin"><h3>' + (sep.length ? 'Who leaves the relic?' : D ? 'Your heroes' : 'Your champions') + '</h3><p>' + (sep.length ? 'Touch Send beside a hero. Then you tap the place on the map he walks to, to wake a nation or lead its army. He does not come back to the relic.' : D ? 'The strongest guides the relic. A hero can fall to stop corruption, or leave to wake a nation and lead its army.' : 'Each champion on the map gives you one more die a turn.') + '</p>' + ids.map(function (c) {
+  var D = T2.me() === 'D', tg = T2.tg || {}, gm = G.phase === 'company' && !G.pend && T2.myTurn() ? validMoves(G).filter(function (m) { return m.t === 'guide'; }) : [], ids = D ? HEROES.filter(function (c) { return G.C[c] && G.C[c] !== 'out' && !(CHARS[c].gov && G.gv); }).concat(G.C.tame === 'F' ? ['tame'] : []) : champs(G), sm = D && T2.all() && TN.free() && TN.moves(function (m) { return m.a === 'csep'; })[0], sep = sm ? companions(G) : G.pend && G.pend.h === 'sep' ? tg.who || [] : [];
+  T2.zoom('<div class="scard dkwin"><h3>' + (sep.length ? 'Who leaves the relic?' : D ? 'Your heroes' : 'Your champions') + '</h3><p>' + (sep.length ? 'Touch Send beside a hero. Then you tap the place on the map he walks to, to wake a nation or lead its army. He does not come back to the relic.' : D ? 'The strongest guides the relic. A hero can fall to stop corruption, or leave to wake a nation and lead its army.' : G.gv ? CHARS.vael.short + ', ' + CHARS.marshal.short + ' and ' + CHARS.voice.short + ' each bring one more die a turn. A warlord brings the governor\'s die.' : 'Each champion on the map gives you one more die a turn.') + '</p>' + ids.map(function (c) {
     var l = G.C[c], g = l === 'F' && c === guideOf(G), w = g ? 'Guides the relic' : l === 'F' ? 'With the relic' : l === 'dead' ? 'Fallen' : l === 'out' ? 'Not yet in the war' : 'At ' + rn(l), m = gm.filter(function (x) { return x.c === c; })[0];
     return '<div class="hrow' + (l === 'dead' ? ' gone' : '') + '">' + PH.tok(c, (g ? 'guide' : '') + (D ? '' : ' g')) + '<span><b>' + CHARS[c].short + '</b> ' + w + '<em>' + T2.esc((l === 'F' && CHARS[c].guide && !g ? 'As guide: ' : '') + charText(G, c, l === 'F').replace(/^Guide: (.)/, function (x, a) { return a.toUpperCase(); })) + '</em></span>' + (m ? '<button type="button" class="phdo" data-guide="' + c + '">Let guide</button>' : sep.indexOf(c) >= 0 ? '<button type="button" class="phdo" data-who="' + c + '">Send</button>' : '') + '</div>'; }).join('') + '</div>', null);
+  if (G.gv) { var gv0 = document.querySelector('#t2zoom .scard'), gvh = '<h3>The governors</h3>' + GUI.rows(); if (D) gv0.insertAdjacentHTML('beforeend', gvh); else gv0.innerHTML = gvh + gv0.innerHTML; }
   if (G.pp) { var hb0 = document.querySelector('#t2zoom .scard'); hb0.insertAdjacentHTML('beforeend', '<h3>The peoples</h3>' + PPL.rows()); }
   document.querySelectorAll('#t2zoom [data-guide]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); T2.play({ t: 'guide', c: b.getAttribute('data-guide') }); }; });
   document.querySelectorAll('#t2zoom [data-who]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var c = b.getAttribute('data-who'); T2.zoomClose(); if (sm) { T2.play(sm); TR.hkey = ''; } T2.who = c; render(); }; });

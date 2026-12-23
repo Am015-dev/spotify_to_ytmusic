@@ -23,7 +23,7 @@
    "won": "S.G.final[S.me].total>S.G.final[1-S.me].total"
   },
   "can": "#mat .mhd",
-  "popline": "p",
+  "popline": ".ask",
   "skip": "^(cancel|back|read|undo|a plan)",
   "pri": ".pri,.primary,#keepgo",
   "canIf": "!G.q&&!UI.sel"
@@ -191,6 +191,9 @@
   "line": "#status",
   "lit": ".glow,.can",
   "go": "#takebtn,#clearbtn",
+  "pop": "#sheet,.modal",
+  "popline": ".ask,h2",
+  "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|close)",
   "mine": "G.turn===0&&!OA_TEST.U.busy",
   "move": "[G.n]",
   "over": "!!G.over",

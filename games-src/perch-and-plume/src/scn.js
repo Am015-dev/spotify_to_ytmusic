@@ -34,7 +34,7 @@
     },
     mut: [{ name: 'browns never fire', js: 'var _o=PP.performMove;PP.performMove=function(G2,m,s){if(m.t==="act"){G2.pl[s].board[m.a==="food"?0:m.a==="eggs"?1:2]=G2.pl[s].board[m.a==="food"?0:m.a==="eggs"?1:2].map(function(x){return {id:PP.DATA.birds.find(function(b){return !b.pw&&b.h.indexOf("F")>=0}).id,eggs:x.eggs,cache:x.cache,tuck:x.tuck}})}return _o.apply(this,arguments)}' }],
     checks: [{ kind: 'play', name: 'forest action fires every bird', snap: function () { return { gain: PP.birds(G.pl[0]).reduce(function (a, x) { return a + x.s.eggs + x.s.cache; }, 0), cubes: G.pl[0].cubes }; },
-      steps: [{ sel: '#mat .mhd[data-h="0"]' }, { sel: '#line [data-a="go"]' }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#line [data-a="mv"]', skip: function () { return UI.gsDie == null; } }, { sel: '.die[data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }],
+      steps: [{ sel: '#mat .mhd[data-h="0"]' }, { sel: '#line [data-a="go"]' }, { sel: '[data-a="die"][data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#line [data-a="mv"]', skip: function () { return UI.gsDie == null; } }, { sel: '[data-a="die"][data-legal]', until: function () { return !G.q || G.q.h !== 'die'; }, max: 4, skip: function () { return !G.q || G.q.h !== 'die'; } }, { sel: '#line .btn.sm[data-a="mv"]', skip: function () { return !G.q || G.q.h !== 'pwMay'; } }],
       idle: settled, verify: function (b, a) { return a.gain - b.gain >= 4 && a.cubes === b.cubes - 1 || 'gain ' + (a.gain - b.gain) + ' cubes ' + b.cubes + '->' + a.cubes; } }]
   });
   GXS.add({
@@ -45,7 +45,7 @@
     },
     mut: [{ name: 'food not paid', js: 'var _p=PP.performMove;PP.performMove=function(G2,m,s){var f=JSON.stringify(G2.pl[s].food),r=_p.apply(this,arguments);if(m.t==="play")G2.pl[s].food=JSON.parse(f);return r}' }],
     checks: [{ kind: 'play', name: 'bird moves to the forest and food is paid', snap: function () { return { hand: G.pl[0].hand.length, forest: G.pl[0].board[0].length, food: PP.foodN(G.pl[0]) }; },
-      steps: [{ sel: '#hand .bird.can' }, { sel: '#mat .cell[data-h="0"]>[data-legal]', skip: function () { return UI.sel && UI.sel.h != null; } }, { sel: '#line [data-a="go"]' }],
+      steps: [{ sel: '#hand .bird.can' }, { sel: '#line [data-a="put"]', skip: function () { return UI.sel && UI.sel.h != null; } }, { sel: '#line [data-a="go"]' }],
       idle: settled, verify: function (b, a) { return (a.hand === b.hand - 1 && a.forest === b.forest + 1 && a.food === b.food - 1) || JSON.stringify([b, a]); } }]
   });
   GXS.add({
@@ -73,6 +73,6 @@
   GXS.add({
     id: 'pp-story', name: 'Story map opens', ask: 'Does the story map show 3 acts?', seed: 2, when: booted,
     setup: function () { showTitle(); openStory(); return GXS.wait(function () { return document.querySelector('.gxc'); }); },
-    checks: [{ kind: 'visible', sel: '.gxc', name: 'story map' }, { kind: 'fn', name: 'ten chapters', fn: function () { return window.CAMPAIGN.chapters.length === 10 || 'n=' + window.CAMPAIGN.chapters.length; } }]
+    checks: [{ kind: 'visible', sel: '.gxc', name: 'story map' }, { kind: 'fn', name: 'fifteen stops', fn: function () { return window.CAMPAIGN.chapters.length === 15 || 'n=' + window.CAMPAIGN.chapters.length; } }]
   });
 })();

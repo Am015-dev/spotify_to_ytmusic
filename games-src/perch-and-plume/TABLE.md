@@ -2,6 +2,13 @@
 
 Written before the code, 22 Dec 2026. One rule above all: **my mat, my hand and my things never move, and nobody else's things ever lie on their place.**
 
+## Where things lie since 23 Dec (the eye stays; this wins over the table below)
+- **Laptop, one stack in the middle:** my mat, the line, then feeder, deck and birds for sale, then my hand. Left: my cubes, food, tracks, eggs, bonus card. Right: rival's mat, goals, points, garden. These are read, not touched, during a move.
+- **The line has two rows:** the sentence, and its buttons under it. Where shall this bird live, which row for a hummingbird, "give a card?": answered there first, then the cards or birds light up. Touching or dragging to the mat still works.
+- **Phone:** the dice of a question come down into the line; the birds for sale and the garden come up under it, over my hand, only while I choose. A card to give away: my whole hand lies in view, nothing slides.
+- **Lit:** at the start of my turn the three row heads and the birds I can pay for (yellow); in a question only what answers it (red).
+- **Starting hand:** one screen without scrolling; the sentence and its button stand beside the birds.
+
 ## The objects
 | Object on the real table | Laptop | Phone (402x724) | What I do with it |
 |---|---|---|---|
@@ -21,7 +28,7 @@ Written before the code, 22 Dec 2026. One rule above all: **my mat, my hand and 
 | Score pad: the six sources of points, mine and the rival's | under the goal board | with the goals | watch where points come from |
 
 ## The one line
-What to do now stands in one line directly above my hand, and nowhere else. Its buttons (Do it, Cancel, Undo, a payment) stand in the same line.
+What to do now stands in one line, always in the same place, and nowhere else. Its buttons (Do it, Cancel, Undo, a payment) stand in the same line.
 What the rival does stands in one line on the rival's own mat.
 
 ## My turn with a row

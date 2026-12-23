@@ -1,30 +1,32 @@
 {
  "slug": "onyx-atelier",
- "commit": "b8bfbbe9c",
+ "commit": "ffcffd27",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 867,
-   "far": 37,
-   "worst": 1317,
+   "median": 319,
+   "far": 0,
+   "worst": 657,
    "jumps": 56,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 493,
-   "far": 34,
-   "worst": 681,
-   "jumps": 55,
+   "median": 158,
+   "far": 0,
+   "worst": 319,
+   "jumps": 56,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 75,
-  "silent": 3
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "a helper that saw only the ten pictures, 23 Dec 2026"
  },
- "emptyTouch": 2.7,
+ "emptyTouch": 7.1,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -33,5 +35,6 @@
   "hint": 52.5,
   "empty": 1.9,
   "decisions": 2052
- }
+ },
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }
