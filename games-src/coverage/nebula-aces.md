@@ -485,33 +485,33 @@
 | Costs positive or small refit | adds: titles with cost -2 that remove slots | in | box-x16-test.js t_x7, t_shut |
 | Lock at R1-3 | replaces: a modification locks only at R3 and beyond | in | box-x16-test.js m_long |
 
-### Wave 9 (2016, off by default): not started
+### Wave 9 (2016, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 | 0 | missing | LIST |
-| Ship models in the box set | 4 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
-| New pilot cards, Steadfast | 4 | 0 | missing | LIST |
-| New pilot cards, Duelist | 6 | 0 | missing | LIST |
-| New pilot cards, Prowler | 4 | 0 | missing | LIST |
-| New pilot cards, Talon Ops | 4 | 0 | missing | LIST |
-| New title upgrade cards | 4 | 0 | missing | LIST |
-| New mech upgrade cards | 1 | 0 | missing | LIST |
-| New modification upgrade cards | 2 | 0 | missing | LIST |
-| New crew upgrade cards | 4 | 0 | missing | LIST |
-| New system upgrade cards | 1 | 0 | missing | LIST |
-| New tech upgrade cards | 1 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New torpedo upgrade cards | 1 | 0 | missing | LIST |
-| New illicit upgrade cards | 2 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 0 | missing | LIST |
+| New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 | 4 | in: which hulls fire to the rear and that the Prowler has the turning arc: FORUM, the card list names no arcs | LIST |
+| Ship models in the box set | 4 | 4 | in | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | in | LIST |
+| New pilot cards, Steadfast | 4 | 4 | in | LIST |
+| New pilot cards, Duelist | 6 | 6 | in | LIST |
+| New pilot cards, Prowler | 4 | 4 | in | LIST |
+| New pilot cards, Talon Ops | 4 | 4 | in | LIST |
+| New title upgrade cards | 4 | 4 | in | LIST |
+| New mech upgrade cards | 1 | 1 | in | LIST |
+| New modification upgrade cards | 2 | 2 | in | LIST |
+| New crew upgrade cards | 4 | 4 | in | LIST |
+| New system upgrade cards | 1 | 1 | in | LIST |
+| New tech upgrade cards | 1 | 1 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New illicit upgrade cards | 2 | 2 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 35 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Turret or fixed rear arc | adds: movable arc in one of four quarters, turned by the rotate-arc action | missing |  |
-| Rear arc on one large ship | adds: rear arcs on small ships | missing |  |
+| Turret or fixed rear arc | adds: movable arc in one of four quarters, turned by the rotate-arc action | in | box-x17-test.js the turning arc, the arc is chosen at the start |
+| Rear arc on one large ship | adds: rear arcs on small ships | in | box-x17-test.js rear arcs on small ships |
 
 ### Compact heroes pack (2016, off by default): not started
 

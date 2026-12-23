@@ -399,28 +399,28 @@
     { "rule": "Costs positive or small refit", "change": "titles with cost -2 that remove slots", "kind": "adds", "state": "in", "test": "box-x16-test.js t_x7, t_shut", "source": "LIST" },
     { "rule": "Lock at R1-3", "change": "a modification locks only at R3 and beyond", "kind": "replaces", "state": "in", "test": "box-x16-test.js m_long", "source": "LIST" }
    ] },
-  { "id": "x17", "name": "Wave 9", "year": 2016, "switch": "off by default", "items": [
-    { "what": "New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Steadfast", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Duelist", "published": 6, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Prowler", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Talon Ops", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New mech upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New system upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New tech upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New talent upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New torpedo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New illicit upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 46, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x17", "name": "Wave 9", "year": 2016, "switch": "on by default", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler", "published": 4, "ours": 4, "state": "in", "source": "LIST", "note": "which hulls fire to the rear and that the Prowler has the turning arc: FORUM, the card list names no arcs" },
+    { "what": "Ship models in the box set", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Steadfast", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Duelist", "published": 6, "ours": 6, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Prowler", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Talon Ops", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New mech upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New system upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New tech upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New talent upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New torpedo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New illicit upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 46, "ours": 35, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Turret or fixed rear arc", "change": "movable arc in one of four quarters, turned by the rotate-arc action", "kind": "adds", "state": "missing", "test": "", "source": "FORUM" },
-    { "rule": "Rear arc on one large ship", "change": "rear arcs on small ships", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Turret or fixed rear arc", "change": "movable arc in one of four quarters, turned by the rotate-arc action", "kind": "adds", "state": "in", "test": "box-x17-test.js the turning arc, the arc is chosen at the start", "source": "FORUM" },
+    { "rule": "Rear arc on one large ship", "change": "rear arcs on small ships", "kind": "adds", "state": "in", "test": "box-x17-test.js rear arcs on small ships", "source": "LIST" }
    ] },
   { "id": "x18", "name": "Compact heroes pack", "year": 2016, "switch": "off by default", "items": [
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
