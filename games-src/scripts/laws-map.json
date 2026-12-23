@@ -163,9 +163,9 @@
    "#goB"
   ],
   "line": "#line",
-  "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
-  "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
-  "can": "#strip .acard.playable,.htok:not(.sel):not(:disabled)",
+  "lit": ".pocket.glow,#map .hx.glow,#central .htok.homeb:not(.sel)",
+  "go": "#goOn,#takeB,#spB,#endB:not([aria-disabled=true])",
+  "can": "#strip [data-row].playable,#strip [data-refuge].playable,.htok:not(.sel):not(:disabled)",
   "pop": ".gx-drawer.on",
   "mine": "typeof G!=='undefined'&&!!G&&(myTurn()||!!UI.go)",
   "move": "[G.round,G.cur,!!UI.busy]",
@@ -323,8 +323,8 @@
   "line": [
    "#prompt"
   ],
-  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
   "lit": [
+   "#hand .cd.glow",
    "#map .colhit.glow",
    "#map .slothit",
    "#map .city.glow .hit",
@@ -335,8 +335,10 @@
    "#acts .btn"
   ],
   "pop": [
-   "#sheet:not([hidden])"
+   "#sheet:not([hidden])",
+   "#drawer:not([hidden])"
   ],
+  "goWaits": false,
   "pri": ".glow,.pri",
   "skip": [
    "Rules",
@@ -351,7 +353,7 @@
    "#tvs"
   ],
   "play": "two players, small map, Normal, all five boxes on as offered",
-  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "mine": "!!G&&G.phase==='play'&&(UI._tapw&&UI.busy||VT.sideToAct(G)===0&&!UI.busy)",
   "move": "G.turn",
   "over": "!!G&&G.phase!=='play'",
   "sim": {
