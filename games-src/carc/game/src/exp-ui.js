@@ -105,6 +105,9 @@ function xpSvg(n){
     esc:'<path d="M8 58 V26 Q8 8 32 8 Q56 8 56 26 V58" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linejoin="round"/>'+
       '<circle cx="32" cy="34" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M26 42 L38 42 L40 58 L24 58 Z" fill="#2f6fb0" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>',
+    giftbox:sh+'<rect x="14" y="26" width="36" height="30" rx="2" fill="#2f8f4e" stroke="#3a1a10" stroke-width="2"/>'+
+      '<rect x="14" y="20" width="36" height="8" rx="2" fill="#3fa862" stroke="#3a1a10" stroke-width="2"/>'+
+      '<rect x="29" y="20" width="6" height="36" fill="#e0412f"/><path d="M32 20 C24 8 16 14 26 20 M32 20 C40 8 48 14 38 20" fill="none" stroke="#e0412f" stroke-width="3" stroke-linecap="round"/>',
     firework:'<g stroke="#e0412f" stroke-width="3" stroke-linecap="round"><path d="M32 30 V10 M32 30 V50 M32 30 L14 20 M32 30 L50 20 M32 30 L14 40 M32 30 L50 40"/></g>'+
       '<circle cx="32" cy="30" r="4.5" fill="#ffd54a" stroke="#3a1a10" stroke-width="1.2"/>',
     camp:'<path d="M8 58 L32 14 L56 58 Z" fill="#c9a26a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+

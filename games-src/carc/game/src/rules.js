@@ -232,6 +232,15 @@ const PAGES=[
               ['line','Once a turn you may lay one of your tokens on a free mouth.'],
               ['line','Your second token joins the two mouths: the roads are one road, for everybody.'],
               ['line','Only the tiles you see count. 2 players have 3 pairs of tokens, 3 have 2, more have 1.']]},
+              {id:'small15',title:'Gifts',blocks:[
+               ['line','Lay a tile that makes a rival’s road or town longer, and you draw a gift.'],
+               ['line','Before you lay a tile you may open one gift.'],
+               ['line','Synod: a follower onto any open priory.'],
+               ['line','Road sweeper: score any open road now.'],
+               ['line','Change of side: lie down or stand up on the same tile.'],
+               ['line','Cash out: a follower comes home, 2 points for each one there.'],
+               ['line','Take two: draw another tile and choose.'],
+               ['line','An unopened gift pays 2 points at the end.']]},
 
 
 
