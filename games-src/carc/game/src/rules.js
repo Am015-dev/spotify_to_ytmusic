@@ -179,7 +179,12 @@ const PAGES=[
           {id:'small5',title:'Robbers',blocks:[
            ['row',()=>xpSvg('robber'),'Robbers','After a money bag tile you may put your robber beside a rival on the score track. The next player with a robber may do the same.'],
            ['line','When that rival scores, you get half of it, rounded up, and your robber comes home. The rival loses nothing.'],
-           ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
+            ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
+           {id:'small6',title:'Schoolhouse',blocks:[
+            ['row',()=>xpSvg('teacher'),'Schoolhouse','The two school tiles lie beside the start tile. Five roads leave the school.'],
+            ['line','Finish one of them and take the teacher.'],
+            ['line','The next feature that pays anybody pays you the same points. Then the teacher goes back to school.'],
+            ['line','When all five roads are finished, the teacher stays at school. Not with the river or the wind roses.']]},
           {id:'small3',title:'Gold and gliders',blocks:[
            ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
            ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],

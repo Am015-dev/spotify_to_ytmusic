@@ -118,16 +118,16 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
   // the wind roses (switch ex.wr) with no river: WR_CR starts the game in place of the normal start tile, which stays in the box
   const wrStart=!!ex.wr&&!ex.river;
-  // the schoolhouse (switch sc): its two halves are laid at the start and the normal start tile goes into the bag; off with the river or the wind roses (see G.tea)
+  // the schoolhouse (switch sc): its two halves lie to the right of the normal start tile; off with the river or the wind roses (see G.tea)
   const scOn=!!ex.sc&&!ex.river&&!ex.wr;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
-  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&!scOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
     if(d.set==='river'&&ex.river){if(d.spring)spring=t;else if(d.lake)lake=t;else for(let c=0;c<d.c;c++)river.push(t)}});
-  G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:scOn?2:1);
+  G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:scOn?3:1);
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
-  else if(scOn){place(TT.findIndex(d=>d.id==='SC_W'),0,0,0);place(TT.findIndex(d=>d.id==='SC_E'),0,1,0);G.tea={at:'school',done:0}}
+  else if(scOn){place(start,0,0,0);place(TT.findIndex(d=>d.id==='SC_W'),0,1,0);place(TT.findIndex(d=>d.id==='SC_E'),0,2,0);G.tea={at:'school',done:0}}
   else place(start,0,0,0);
   if(ex.wr)G.rose=!ex.river&&TT[start].rose===5?{k:5,r:0,x:0,y:0}:null;   // WR_CR at the start is the first full rose (its own turn is 0)
   G.first=o.first!=null?o.first:o.draw?rnd(np):0;   // a normal game draws who starts; lessons, story and tests start with seat 1
