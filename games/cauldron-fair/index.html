@@ -1064,12 +1064,11 @@ html.ph{--gx-bar-h:48px}html.ph .gx-bar{height:48px;min-height:48px;overflow:vis
 .rboard .rhelp{grid-column:1/-1;font-size:15px;line-height:1.3;color:#fff6df;background:rgba(40,24,10,.82);border:1px solid rgba(255,240,210,.35);border-radius:10px;padding:5px 10px;text-align:center}
 .rbt.big{flex-direction:column;height:auto;min-height:78px;padding:4px 8px}.rbt .rlb,.rdp .rlb{display:block;font-style:normal;font-size:13px;font-weight:800;color:#fff6df;white-space:nowrap}
 .rdp{display:inline-flex;flex-direction:column;align-items:center}
-.rboard{grid-template-rows:auto auto minmax(0,1fr) auto}
-@media (orientation:landscape) and (max-height:520px){.rboard{grid-template-rows:auto auto minmax(0,1fr)}.rside{grid-row:3}.rpot{grid-row:3}.rboard .rhelp{font-size:13px;padding:2px 8px}}
+.rboard{grid-template-rows:auto minmax(0,1fr) auto auto}   /* gems, pot, its line, flask */
+@media (orientation:landscape) and (max-height:520px){.rboard{grid-template-rows:auto minmax(0,1fr) auto}.rside{grid-row:2}.rpot{grid-row:2}.rboard .rhelp{font-size:13px;padding:2px 8px}}
 #fortchip{min-height:44px;border-radius:22px;box-sizing:border-box}
 /* R3 fix (375x667 shop): rows size to their content, so a price is never cut under the next awning; the short stall line stays; the list scrolls if it must */
 @media (max-height:760px) and (orientation:portrait){
-  .mkt .stalls .rbar{order:-1}   /* rubies first: they never hide below the scroll */
   .mkt .stalls{grid-auto-rows:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
   .stall .sdo{display:block;font-size:12px;min-height:14px;margin:-1px 0 0}
   html.sk-stall .stall{border-width:26px 12px 8px;border-image-width:26px 12px 8px}
@@ -1256,10 +1255,8 @@ html.ph-l body .meter .mboom{display:none}html.ph-l body .meter{gap:4px;padding:
 html body .tok.no svg.chip{opacity:.5}
 html body .tok.no .pc{color:#e6d6b4}
 html body .tok.pick{outline:3px solid #ffe9a8;outline-offset:-3px;border-radius:10px}
-html body .mkt .sinfo.act{display:flex;align-items:center;gap:10px;max-height:none;overflow:visible;flex:0 0 auto}
-html body .mkt .sinfo.act .stx{flex:1}
+html body .tok.no.pick{outline:2px dashed #b9a27c;box-shadow:none}   /* read, but not for sale: never looks lit */
 html body .mkt .sinfo .sbuy{flex:none;min-height:44px;min-width:110px;font-size:16px;margin:0}
-html body .mkt .sinfo .swhy{flex:none;max-width:40%;color:#ffc9b0}
 /* the rival's pot is not mine: blue table light, a blue rim and a plain name plate */
 #potowner{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:6;background:#24508f;color:#fff;font-weight:800;font-size:18px;padding:5px 16px;border-radius:8px;border:2px solid #dbe8ff;white-space:nowrap;pointer-events:none}
 #potowner[hidden]{display:none}
@@ -1291,9 +1288,32 @@ html:not(.ph) .tb{height:44px}html:not(.ph) .tb b{font-size:20px}html:not(.ph) .
 .gxst-docked.gxst-picker .gxst-list{max-height:calc(100dvh - 170px)}
 .gxc-node.next .gxc-disc{border-radius:50%}
 .rsfoot .btn.go:not(.off),#acts .btn.hurryb,#acts .btn.backb{background-clip:content-box!important}
-/* laptop: a question is a card beside the pot, not a form across the whole dock; the pot keeps its size */
-@media (min-width:1200px){html:not(.ph) #qbox:not([hidden]){position:fixed;right:24px;top:176px;width:clamp(300px,23vw,480px);max-height:calc(100vh - 380px);overflow:auto;z-index:40;padding:16px;gap:12px;background:#f3e2bd;border:4px solid #6b3a1e;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
-html:not(.ph) #qbox .opts.g2{grid-template-columns:1fr}html body:not(.x) #qbox .opts .btn{white-space:normal;text-align:left}}
+/* laws, 23 Dec: one place to look. Laptop: the order stands over the bag and Stop, in the middle under the pot; a question lies there too, over the bag, as on the phone */
+@media (min-width:1024px){
+html:not(.ph) .gx-dock-body.deckon{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;width:min(100%,800px);margin-inline:auto}
+html:not(.ph) .gx-dock-body.deckon #acts{flex:0 0 auto}html:not(.ph) #instr{justify-content:center;min-height:42px}
+html:not(.ph) #toast{bottom:auto;top:150px}
+html:not(.ph) #ratchip{right:auto;left:calc(50% - 400px);align-items:flex-start}html:not(.ph) #x2act{right:calc(50% - 400px)}   /* what I can call stands over the bag's row, not at the edge of the screen */
+}
+@media (min-width:1200px){html:not(.ph) #qbox:not([hidden]){position:fixed;left:0;right:0;bottom:8px;margin-inline:auto;width:min(calc(100vw - 32px),800px);min-height:290px;max-height:62vh;box-sizing:border-box;overflow:auto;z-index:40;padding:14px 16px;gap:12px;background:#f3e2bd;border:4px solid #6b3a1e;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+html:not(.ph) .gx-dock:has(#qbox:not([hidden])) #instr{visibility:hidden}
+html body:not(.x) #qbox .opts .btn{white-space:normal;text-align:left}
+html body:not(.x) #qbox .opts.many{grid-template-columns:repeat(4,minmax(0,1fr))}html body:not(.x) #qbox .opts.many .btn{min-height:44px;padding:2px 8px}html body:not(.x) #qbox .opts.many .cb svg{width:28px;height:28px}}
+html.ph.ph-p:not(.ph-short) #qbox:not([hidden]){min-height:270px;box-sizing:border-box}   /* the order keeps its place */
+/* the shop: order, bag and buttons across the middle of the stalls */
+.smid{position:sticky;top:0;bottom:0;z-index:3;background:rgba(40,24,10,.9);border-radius:12px;grid-column:1/-1;align-self:center;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sinfo .sord{display:block;font-size:17px;text-align:center;color:#ffe9a8}.sinfo .sdesc{display:block}
+html body .mkt .smid .sinfo{flex:0 0 auto;height:88px;max-height:none!important;overflow:auto!important;box-sizing:border-box;padding:5px 10px;font-size:15px;line-height:1.2;text-align:center}
+@media (max-width:1023px){html body .mkt .smid .sinfo{height:78px}.smid .shopfoot .shopbag,.smid .shopfoot .btn.go{min-height:50px!important}.smid{gap:4px}}
+.smid .shopfoot .shopbag{flex:1 1 0;min-width:0}.smid .shopfoot .sbuy{flex:0 0 104px;min-height:56px;min-width:0;margin:0;padding-inline:6px}.smid .shopfoot .btn.go.confirm{flex:0 0 128px;background-color:#a8481a!important;color:#fff7e0!important}
+@media (min-width:1024px) and (min-height:900px){
+  html:not(.ph) body .mkt .stalls{max-width:900px}html body .mkt .stalls .stall{min-height:200px}html body .mkt .stalls .tok svg.chip{width:88px;height:88px}html body .mkt .stalls .tok{min-height:124px}
+}
+@media (min-width:1024px){.smid .shopfoot .sbuy{flex-basis:200px}.smid .shopfoot .btn.go.confirm{flex-basis:220px}html body .mkt .smid .sinfo .sord{font-size:20px!important}}
+.dord{background:#2b1a12;color:#ffe9a8;font-weight:800;font-size:18px;text-align:center;border:2px solid #f2b83a;border-radius:12px;padding:7px 10px}
+body:has(#goalcard) #instr{visibility:hidden}   /* one order at a time */
+/* a patient is one big button */
+.patpick{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;margin:0 0 8px;padding:7px 10px;background:#fff;border:3px solid #f2b81e;border-radius:14px;cursor:pointer}.patpick .atx>*{display:block}.patpick .atx>span{font-size:15px;line-height:1.25}
 @media (min-width:1024px){.stg .dsheet{width:min(100%,860px);box-sizing:border-box;margin-inline:auto}}
 .cfgfoot{bottom:calc(-12px - env(safe-area-inset-bottom,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2}.cfgfoot .btn{width:100%;min-height:52px}   /* cards showed under the Done button */
 
@@ -10204,23 +10224,23 @@ const QINFO = {
   pick: ['Pedlar\'s Pick', () => 'Take a chip or 3 rubies'],
   swap: ['Swap Stall', () => 'Trade 1 ruby for a chip'],
   clear: ['Clear the Pods', () => 'Score 4, or drop a white 1'],
-  bribe: ['Rat Bribe', (p, d) => 'Rat back up to ' + d.max + ', rubies each'],
+  bribe: ['Rat Bribe', (p, d) => 'Move the rat back: 1 ruby a space'],
   bounty: ['Rat Bounty', p => p.ratTails > 0 ? 'Take a 4-chip or points' : 'Take a 4-chip. No rat tails, no points.'],
-  fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Droplet +2. Dusk Sighs arrive on day 3.' : 'Droplet +2. The Dusk Sighs are gone.'],
+  fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Take droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Take droplet +2. Dusk Sighs arrive day 3.' : 'Take droplet +2. No Dusk Sighs left.'],
   tube: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   tubep: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
   crow: ['Wren Feather: pick one', () => 'Place one as your next chip'],
   peek: ['Peek and Pick', () => 'Place one chip, or none'],
-  y1: ['Send a white back', () => 'Return the white chip to the bag?'],
-  restart: ['Do-Over', () => 'Restart the day? Once only'],
+  y1: ['Send a white back', () => 'Put the white chip back in the bag?'],
+  restart: ['Do-Over', () => 'Start the day again? Once only'],
   side: ['Scarlet Cap beside the pot', () => 'Add it, keep it, or return it'],
   gift: ['Spilled Brew', () => 'Take any 2-chip'],
   g2: ['Mossback gift', () => 'Pick your free chip'],
-  g4: ['Drip moss', (p, d) => '1 ruby per step, up to ' + d.max],
+  g4: ['Drip moss', (p, d) => 'Buy steps: 1 ruby each, up to ' + d.max],
   p1: ['Gentle sigh', d => 'Take up to ' + d.n + ' rewards'],
   g3: ['Lucky-seven moss', d => 'Slide ' + d.s + ' spaces, or stay'],
-  p2: ['Trade wind', () => 'Trade purple chips for rewards'],
+  p2: ['Trade wind', () => 'Swap purple chips for rewards'],
   p4: ['A bigger chip', () => 'Swap one pot chip for a bigger'],
   de: ['Your cauldron exploded', (p, d) => 'Take ' + d.vp + ' points or shop'],
   shop: ['The fair stalls', (p, d) => 'Buy up to 2 chips'],
@@ -10388,7 +10408,7 @@ function renderQ(p, legal, qb) {
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
   if (q.h === 'six') qb.classList.add('q-six'); else qb.classList.remove('q-six');
   if (q.h === 'tubep') qb.append(tubesEl(p, q.d.max));
-  const opts = h('div.opts' + (legal.length > 3 ? '.g2' : ''));
+  const opts = h('div.opts' + (legal.length > 12 ? '.g2.many' : legal.length > 3 ? '.g2' : ''));
   legal.forEach(m => opts.appendChild(moveBtn(m, p)));
   qb.append(opts);
   if (typeof sugMark === 'function') sugMark(qb, p, q, legal);
@@ -11589,6 +11609,7 @@ campInit();
 // and sends the same moves (act() with CF.moves()).
 const STG = { run: false, round: 0, tm: [], iv: [], dirty: false };
 const FORT_SHORT = {
+  bestnose: 'Most essence: roll the die, or flask.',
   lucky7: 'Exactly 7 white: droplet moves one.', spilled: 'If you boom, left rival takes a 2-chip.', doover: 'After chip 5: restart once.', twice: 'Bonus die rolls twice today.',
   thick: 'White limit is 9 today.', marrowfair: 'Orange chips move one extra today.', peek: 'Stop safely: draw 5, place one.', glint: 'Ruby space scores 2 points, even boomed.',
   spring: 'Flasks refill free tonight.', froth: 'First white chip may go back.', spark: 'Ruby space gives one extra ruby.', pick: 'Black chip, any 2-chip, or 3 rubies.',
@@ -11778,16 +11799,16 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
   const body = h('div.rsbody'); box.appendChild(body);
   if (kind === 'market' || kind === 'ruby') body.appendChild(sd.body);
   else {
-    if (!hotPriv) { const tab = h('div.dtable'); (kind === 'sheet' && isPh() ? ds.filter(d => d.p.seat === v) : ds).forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
+    if (!hotPriv) { const tab = h('div.dtable'); if (dec && myq.h === 'de') tab.appendChild(h('div.dord', 'Take the points, or go shopping.')); (kind === 'sheet' && isPh() ? ds.filter(d => d.p.seat === v) : ds).forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
     if (!hotPriv && kind === 'tally' && ds.length) body.appendChild(stgRace(ds, v, play, R));
     if (kind === 'sheet') { const sh = h('div.dsheet'); sh.appendChild(sd.body); body.appendChild(sh); }
     if (hotShared) body.appendChild(h('div.dwait', 'Next: private choices'));
   }
   const foot = h('div.rsfoot');
   const done = G.phase !== 'eval' && !myq && !hotShared;
-  const next = G.phase === 'over' ? 'See the final scores' : 'On to day ' + G.round;
+  const next = G.phase === 'over' ? 'See the final scores' : 'Go on to day ' + G.round;
   if (play || hold) { foot.hidden = true; }
-  else if (UI.rsFoot) UI.rsFoot.forEach(e => foot.appendChild(e));
+  else if (UI.rsFoot) { UI.rsFoot.forEach(e => foot.appendChild(e)); foot.hidden = !UI.rsFoot.length; }
   else if (hotShared) foot.appendChild(h('div.cbtns', h('button.btn.go', { 'data-a': 'hotgo', type: 'button' }, 'Next: private choices')));
   else {
     const btns = h('div.cbtns', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' });
@@ -11826,28 +11847,33 @@ function marketEl(p, q) {
     });
     st.appendChild(row); stalls.appendChild(st);
   }
-  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.appendChild(rubyBar(p)); UI.rubyShown = true; } else UI.rubyShown = false;
+  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight > innerWidth ? stalls.children[3] : null); UI.rubyShown = true; } else UI.rubyShown = false;
   const more = h('button.smore', { type: 'button', hidden: true, 'aria-label': 'Scroll down to more stalls' });
   more.addEventListener('click', ev => { ev.stopPropagation(); stalls.scrollBy({ top: stalls.clientHeight * .8, behavior: 'smooth' }); });
   wrap.appendChild(h('div.stw', stalls, more)); stalls.addEventListener('scroll', () => smoreUpd(stalls, more), { passive: true });
   requestAnimationFrame(() => { smoreUpd(stalls, more); stFit(stalls); smoreUpd(stalls, more); });
   // a tap on a chip the scroll edge cuts still buys it, and the stall slides fully into view
   stalls.addEventListener('click', ev => { const b = ev.target.closest('.tok,.rbt'), sx = ev.target.closest('.stall,.rbar'); if ((b && b.classList.contains('tcut')) || (!b && sx && sx.querySelector('.tout'))) { const s = sx; if (s) setTimeout(() => { const ns = s.isConnected ? s : null; if (ns) ns.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 0); } });
-  { const k = UI.shopPick, bk = k ? CF.bookOf(G, k[0]) : null;
+  let info, buyB; { const k = UI.shopPick, bk = k ? CF.bookOf(G, k[0]) : null;
     const ri = UI.shopInfo && UI.rubyShown ? RUBY_INFO[UI.shopInfo] : null;
-    let line = q.d.one ? 'One chip for these coins, apart from your shopping.' : q.d.extra ? 'A second stall: up to 2 chips, apart from your shopping.' : 'Tap a chip to see what it does. Buy up to 2, different colours.', buy = null;
-    if (ri) line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1));
+    let ord = q.d.one ? 'Tap one chip to buy it.' : 'Tap a chip. Buy up to 2.', line = q.d.one ? 'One chip for these coins, apart from your shopping.' : q.d.extra ? 'A second stall, apart from your shopping.' : 'Two different colours. A tap shows what a chip does.', buy = null;
+    if (ri) { ord = 'Tap a chip, or start the day.'; line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1)); }
     else if (bk) {
       const price = CF.price(G, k[0], +k.slice(1)), on = sel.indexOf(k) >= 0, rest = sel.filter(x => x[0] !== k[0]).reduce((a, x) => a + CF.price(G, x[0], +x.slice(1)), 0);
-      const why = on ? '' : !CF.bookOut(G, k[0]) ? 'On sale from day ' + D.BOOK_ROUND[k[0]] + '.' : G.supply[k] < 1 ? 'Sold out.' : price + rest > coins ? 'Costs ' + price + ', you have ' + (coins - rest) + ' coins.' : '';
+      const why = on ? '' : !CF.bookOut(G, k[0]) ? 'On sale from day ' + D.BOOK_ROUND[k[0]] + '.' : G.supply[k] < 1 ? 'Sold out.' : price + rest > coins ? 'Costs ' + price + ', you have ' + (coins - rest) + '.' : '';
       line = h('span', h('b', keyName(k) + ': '), bk.text);
-      buy = why ? h('b.swhy', why) : h('button.btn.go.sbuy', { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
+      ord = why ? why + (stalls.querySelector('.tok.tglow') ? ' Tap a lit chip.' : ' Start the day.') : !on ? 'Buy ' + keyName(k) + ', or tap another.' : sel.length < 2 && !q.d.one ? 'Tap one more chip, or start the day.' : 'Bag packed. Tap ' + nextLabel() + '.';
+      buy = why ? null : h('button.btn.go.sbuy', { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
     }
-    if (UI.noBuyWarn === G.round && !sel.length) line = h('b', 'You have ' + coins + ' coins and no chip. Coins do not carry over: tap again to leave.');
-    wrap.appendChild(h('div.sinfo' + (buy ? '.act' : ''), h('span.stx', line), buy)); }
+    if (UI.noBuyWarn === G.round && !sel.length) { ord = 'Coins do not keep. Buy, or start anyway.'; line = 'You have ' + coins + ' coins and no chip.'; }
+    info = h('div.sinfo', h('span.stx', h('b.sord', ord), h('span.sdesc', line))); buyB = buy; }
   const bagArt = KIT.ART.bag ? h('img.sbimg', { src: KIT.ART.bag, alt: '' }) : h('span.sbimg', { html: ico('bag', 56) });
   const bagz = h('div.shopbag', { 'aria-label': 'Your bag' }, bagArt, h('div.sbin', sel.length ? sel.map(k => h('button.sbc', { 'data-a': 'shopsel', 'data-k': k, type: 'button', 'aria-label': 'Take ' + keyName(k) + ' out again' }, chipN(k, 40))) : h('span.sbe', { html: ico('bag', 22) })));
-  UI.rsFoot = [h('div.shopfoot', bagz, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()))];
+  const foot = h('div.shopfoot', bagz, buyB, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()));
+  // the order, the bag and the buttons lie across the middle of the stalls: every chip is near them. Low screens keep them under the stalls
+  if (matchMedia('(min-width:1024px) and (min-height:900px),(orientation:portrait) and (min-height:700px)').matches) {
+    const n = stalls.children.length, cols = innerWidth >= 1024 ? 3 : 2; stalls.insertBefore(h('div.smid', info, foot), stalls.children[cols * Math.floor(Math.ceil(n / cols) / 2)]); UI.rsFoot = [];
+  } else { wrap.appendChild(info); UI.rsFoot = [foot]; }
   try { sugMark(wrap, p, q, []); } catch (e) { }
   return wrap;
 }
@@ -11870,7 +11896,7 @@ function stFit(st) {
 addEventListener('resize', () => { const st = document.querySelector('.mkt .stw > .stalls'), mb = st && st.parentElement.querySelector('.smore'); if (!st || !mb) return; const fit = () => { smoreUpd(st, mb); stFit(st); smoreUpd(st, mb); }; fit(); requestAnimationFrame(fit); });   // R37: refit at once (the help finger reads the layout right after a rotation), and once more next frame
 // R8: at 375 the stalls scroll; say how many are below and fade the bottom edge
 function smoreUpd(st, btn) {
-  if (!st.isConnected) return; const b = st.getBoundingClientRect().bottom, n = [...st.children].filter(c => c.getBoundingClientRect().bottom > b + 6).length;
+  if (!st.isConnected) return; const b = st.getBoundingClientRect().bottom, n = [...st.children].filter(c => !c.classList.contains('smid') && c.getBoundingClientRect().bottom > b + 6).length;
   st.classList.toggle('more', n > 0); btn.hidden = !n; if (n) btn.textContent = n + ' more stall' + (n > 1 ? 's' : '') + ' \u25BC';
   // R17/R22: a chip cut by the scroll edge (tcut) stays visible and buys on a tap, then its stall slides into view; one whose centre is past the edge
   // (tout) cannot take a tap at its centre, so it is hidden and inert until it scrolls in (a tap on its stall scrolls it in)
@@ -11908,14 +11934,13 @@ function rubyBoard(p) {   // the ruby-only screen: a zoomed cauldron, the drople
   const sz = Math.max(6, Math.max(x1 - x0, y1 - y0) + 3), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, vx = cx - sz / 2, vy = cy - sz / 2;
   const svg = KIT.potSVG({ pot: [], droplet: p.droplet + S.sel.drop, rat: 0, space: null, boom: false, mini: false, uid: 'rb', label: 'Your cauldron', size: 400 }).replace(/viewBox="[^"]*" width="\d+" height="\d+"/, 'viewBox="' + vx.toFixed(2) + ' ' + vy.toFixed(2) + ' ' + sz.toFixed(2) + ' ' + sz.toFixed(2) + '"');
   const wrap = h('div.rboard'); wrap.appendChild(h('div.rtop', rubyGems(p, S.cost), h('b.rcost', { html: S.cost ? ico('ruby', 20) : '' }, S.cost ? '−' + S.cost : '')));
-  wrap.appendChild(h('div.rhelp', 'Spend ' + plural(CF.rubyCost(p), 'ruby', 'rubies') + ': tap a glowing drop to start one space further, or tap the flask to refill it. Or keep them.'));
   const pot = h('div.rpot', { html: svg });
   for (let k = 0; k <= S.mx; k++) {
     const q = pts[p.droplet + k]; if (!q) break; const key = S.keyFor(k, S.sel.flask); if (!key) continue; const here = k === S.sel.drop;
     pot.appendChild(h('button.rtg.tglow' + (here ? '.here' : '') + (key === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': key, type: 'button', 'aria-pressed': here ? 'true' : 'false', 'aria-label': k ? 'Start ' + k + ' further on' : 'Keep the droplet here', style: 'left:' + ((q.x - vx) / sz * 100).toFixed(2) + '%;top:' + ((q.y - vy) / sz * 100).toFixed(2) + '%;width:' + (1.15 / sz * 100).toFixed(2) + '%;height:' + (1.15 / sz * 100).toFixed(2) + '%' },
       here ? null : h('span.rgh', { html: ico('drop', 26) }), k ? h('i', { html: ico('ruby', 12) }, k * CF.rubyCost(p)) : null));
   }
-  wrap.appendChild(pot);
+  wrap.appendChild(pot); wrap.appendChild(h('div.rhelp', 'Tap a glowing drop, the flask, or start.'));   // under the pot: near the drops, the flask and the button
   const fk = S.flaskKey();
   wrap.appendChild(h('div.rside', h('button.rbt.rflask.big' + (S.sel.flask ? '.on' : '') + (fk ? '.tglow' : '') + (fk && fk === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': fk || '', type: 'button', disabled: fk ? null : true, 'aria-label': p.flask ? 'Flask is full' : 'Refill the flask for ' + plural(CF.rubyCost(p), 'ruby', 'rubies') }, h('span', { html: ico('flask', 54, p.flask || S.sel.flask) }), p.flask ? null : h('i', '−' + D.rubySpend), h('em.rlb', p.flask ? 'Flask full' : S.sel.flask ? 'Refilled' : 'Refill flask')),
     h('span.rdp', { html: ico('drop', 22) }, h('b', p.droplet + S.sel.drop), h('em.rlb', 'Start space'))));
@@ -12362,13 +12387,13 @@ Object.assign(QINFO, {
   s1: ['Aunt Mend', () => 'Your pot exploded. Pay the silver penny to undo it?'],
   s4: ['Aunt Hush', p => 'Pay the silver penny: points, shopping and the die?'],
   six: ['Aunt Rummage', () => 'Tap the chips you want, in your order'],
-  asidep: ['Laid aside', () => 'This chip must go in your pot now'],
+  asidep: ['Laid aside', () => 'Put this chip in your pot now'],
   y6: ['Ruby leap', p => 'You have ' + plural(p.rubies, 'ruby', 'rubies') + '. Pay 1 for 3 more spaces?'],
   g5: ['Early start', (p, d) => 'Pick a chip up to ' + d.max + ' for tomorrow\'s pot'],
-  gold: ['The gold aunt', (p, d) => D.X2.aunts.g[d.k].text],
-  coins: ['The bronze aunt', (p, d) => d.own ? 'You took the points. Shop with ' + d.n + ' coins for a penny?' : 'You have ' + p.res.coins + ' coins. ' + d.n + ' more for a penny?'],
+  gold: ['The gold aunt', (p, d) => 'Pay the penny? ' + D.X2.aunts.g[d.k].text],
+  coins: ['The bronze aunt', (p, d) => d.own ? 'Pay a penny to shop with ' + d.n + ' coins?' : 'You have ' + p.res.coins + ' coins. Pay a penny for ' + d.n + ' more?'],
   polish: ['Aunt Polish', () => 'Swap chips of today\'s pot for bigger ones'],
-  again: ['Aunt Again', () => 'One of today\'s chips once more, free']
+  again: ['Aunt Again', () => 'Take one of today\'s chips again, free?']
 });
 ['s4', 'g5', 'gold', 'coins', 'polish', 'again'].forEach(k => { EVAL_Q[k] = 1; });
 // ---- the three aunts beside the pot: a button with the pennies of the maker you look at
@@ -12386,7 +12411,7 @@ function auntSheet() {
   const v = viewSeat(), p = G.players[v >= 0 ? v : focusSeat()], legal = v >= 0 ? (UI.legal[v] = mvList(v)) : [];
   const row = k => { const a = D.X2.aunts[k][G.aunts[k]], ms = k === 's' ? legal.filter(m => m.t === 'aunt') : [];
     return h('div.auntrow' + (p.pen[k] ? '' : '.spent'), h('span.apic', { html: auntSVG(k, 72) }), h('div.atx', h('b', a.name), h('p', a.text), ms.length ? h('div.abtn', ms.map(m => h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.indexOf(m) }, m.label.replace(/^Aunt \w+: /, '').replace(/^./, c => c.toUpperCase())))) : h('small', p.pen[k] ? { s: G.aunts.s === 1 ? 'Asked after an explosion.' : G.aunts.s === 4 ? 'Asked in the evening.' : 'While you brew, before you stop.', b: 'Asked at the shop.', g: 'Asked in the evening.' }[k] : 'Penny spent.')), h('span.apen', { html: pennySVG(k, p.pen[k], 40) })); };
-  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Your three aunts'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row)));
+  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Call an aunt, or close'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row)));
   s.addEventListener('pointerdown', e => { if (e.target === s) s.remove(); });  s.addEventListener('click', e => { if (e.target.closest('[data-a=mv]')) setTimeout(() => s.remove(), 0); }); document.body.appendChild(s);
 }
 addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#auntsheet') || (G && !G.pre && $('#patsheet')); if (s) s.remove(); } });
@@ -12428,17 +12453,17 @@ function patSVG(id, size) {
 Object.assign(QINFO, {
   patient: ['Your patient', () => 'Pick one patient for the whole game'],
   ess: ['Your essence', (p, d) => 'You reached glass ' + d.max + '. Take that prize or a lower one'],
-  kite: ['Kite Ears', p => 'You have ' + p.ess + ' essence. What about this white chip?'],
+  kite: ['Kite Ears', p => 'You have ' + p.ess + ' essence. Use it on this white chip?'],
   root: ['Root Nose', p => 'You have ' + p.ess + ' essence. Send it to the ruby space?'],
-  camel: ['Camel Back', p => 'A ruby space! You have ' + p.ess + ' essence'],
-  t5: ['Take-back bell', () => 'One coloured chip may go back in the bag'],
-  nose: ['The Best Nose', () => 'You have the most essence tonight'],
-  pennyw: ['A Penny\'s Worth', () => 'Hand in a penny for any chip?'],
+  camel: ['Camel Back', p => 'A ruby space! You have ' + p.ess + ' essence. Pick one'],
+  t5: ['Take-back bell', () => 'Put one coloured chip back in the bag?'],
+  nose: ['The Best Nose', () => 'Most essence tonight! Pick your prize'],
+  pennyw: ['A Penny\'s Worth', () => 'Pay a penny for any chip?'],
   givetake: ['Give and Get', p => 'You have ' + p.rubies + (p.rubies === 1 ? ' ruby' : ' rubies') + '. Pay for a chip, or take 2'],
   basket: ['Full Basket', () => 'Pick one of the ' + (G.round > 1 ? 'three' : 'two')],
   strong: ['Strong Drop', p => 'Your droplet is on ' + p.droplet + '. Move it back for a chip?'],
   trade: ['Better Trade', () => 'Swap one chip of your pot for good?'],
-  penback: ['Penny Back', () => 'Which penny comes back?']
+  penback: ['Penny Back', () => 'Pick the penny that comes back']
 });
 ['ess', 'nose', 'penback'].forEach(k => { EVAL_Q[k] = 1; });
 // ---- the distilling board of the maker you look at: 10 glasses, the marker, the prizes
@@ -12458,8 +12483,8 @@ function patientSheet(force) {
   const v = viewSeat(), p = v >= 0 ? G.players[v] : null, pick = p && p.q && p.q.h === 'patient', legal = pick ? (UI.legal[v] = mvList(v)) : [];
   const f = G.players[focusSeat()], who = G.players.map(q => q.pat ? (q.seat === v ? 'You' : q.name) + ': ' + CF.PAT[q.pat].name : '').filter(Boolean);
   const s = h('div#patsheet', { role: 'dialog', 'aria-label': pick ? 'Pick your patient' : 'The patient' }, h('div.asbox', h('div.ashead', h('h3', pick ? 'Pick your patient' : CF.PAT[f.pat].name), pick ? null : h('button.asx', { type: 'button', 'data-a': 'patient', 'aria-label': 'Close' }, '×')),
-    h('p', pick ? 'After each brew you distil essence. Your patient turns it into help.' : 'Essence after the brew: 1 for each colour in the pot, 1 for whites exactly 7, 1 for each neighbour who exploded.'),
-    pick ? G.patients.map(id => patRow(id, h('div.abtn', h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.findIndex(m => m.o === id) }, 'Treat ' + CF.PAT[id].name)))) : [patRow(f.pat, h('ol.glist', D.X3.patients[0].glass.map((x, n) => n && CF.PAT[f.pat].glass[n] ? h('li' + (n === f.ess ? '.here' : ''), { value: n }, CF.glassLine(f.pat, n).replace(/^./, c => c.toUpperCase())) : null))), h('p', who.join(' · '))]));
+    pick ? null : h('p', 'Essence after the brew: 1 for each colour in the pot, 1 for whites exactly 7, 1 for each neighbour who exploded.'),
+    pick ? G.patients.map(id => h('button.auntrow.patpick', { type: 'button', 'data-a': 'mv', 'data-i': legal.findIndex(m => m.o === id), 'aria-label': 'Treat ' + CF.PAT[id].name }, h('span.apic', { html: patSVG(id, 64) }), h('span.atx', h('b', CF.PAT[id].name), h('span', CF.PAT[id].text)))).concat(h('p', 'After each brew you distil essence. Your patient turns it into help.')) : [patRow(f.pat, h('ol.glist', D.X3.patients[0].glass.map((x, n) => n && CF.PAT[f.pat].glass[n] ? h('li' + (n === f.ess ? '.here' : ''), { value: n }, CF.glassLine(f.pat, n).replace(/^./, c => c.toUpperCase())) : null))), h('p', who.join(' · '))]));
   s.addEventListener('click', e => { if (e.target.closest('[data-a=mv]')) setTimeout(() => s.remove(), 0); else if (e.target === s && !pick) s.remove(); });
   document.body.appendChild(s);
 }
@@ -12513,7 +12538,7 @@ function instrInfo() {
     if (G.round === LASTD()) return { who: 'YOUR TURN', text: 'Last day! Draw or Stop. All reveal together.' };
     if (!me.pot.length) return { who: 'YOUR TURN', text: 'Tap the bag to draw a chip.' };
     const ws = CF.whiteSum(me), lim = CF.limitOf(G, me), safe = lim - ws;
-    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + ' of ' + lim + '. One more white explodes!' : 'Whites ' + ws + ' of ' + lim + '. Draw or stop?' };
+    return { who: 'YOUR TURN', text: safe <= 0 ? 'At ' + ws + ' of ' + lim + '! Draw anyway, or stop?' : 'Whites ' + ws + ' of ' + lim + '. Draw or stop?' };
   }
   if (G.phase === 'brew' && me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 };   // R28: once decided it is never "YOUR TURN" (day 9)
   if (me.q && !evalQ(me)) {
@@ -12548,7 +12573,7 @@ function dayCard() {
   const e = h('div#goalcard.dayc', { role: 'dialog', 'aria-label': 'Day ' + G.round }), li = [];
   for (const p of G.players) { if (p.seat === v) continue; const r = G.hist.find(x => x.round === G.round - 1 && x.seat === p.seat), b = (r && r.bought) || []; if (!r) continue; li.push(h('li', h('span.dcav', { html: avHTML(p.seat, 36) }), h('span', p.name + (b.length ? ' bought' : ' bought nothing')), b.map(k => h('span.cb', { 'aria-label': keyName(k) }, chipN(k, 36))))); }
   if (me.rat > me.droplet) li.push(h('li', h('span.dcav', { html: ico('rat', 36) }), h('span', 'You are behind: start ' + plural(me.rat - me.droplet, 'space') + ' further.')));
-  e.appendChild(h('div.gc', h('h3', 'Day ' + G.round + ' of ' + LASTD()), h('div.dcf.' + c.kind, fortImg(c, 'dcimg'), h('div', h('b', c.name), h('p', fortShort(c)), h('small', c.kind === 'blue' ? 'Lasts all day' : 'Happens now'))), h('ul.dcl', li), h('button.gcok', { type: 'button' }, 'Start brewing')));
+  e.appendChild(h('div.gc', h('h3', 'Day ' + G.round + ' of ' + LASTD()), h('div.dcf.' + c.kind, fortImg(c, 'dcimg'), h('div', h('b', c.name), h('p', fortShort(c)), h('small', c.kind === 'blue' ? 'Lasts all day' : 'Happens now'))), h('ul.dcl', li), h('button.gcok', { type: 'button' }, 'Got it, start day ' + G.round)));
   e.addEventListener('click', () => { e.remove(); schedule(); }); document.body.appendChild(e); snd('page');
 }
 setInterval(() => { try { rfScan(); instrBar(); dayCard(); if (UI.rsOpen && $('#lpb') && !(LP.src && LP.src.closest && LP.src.closest('#rs'))) lpHide(); } catch (e) { } }, 200);
@@ -12572,7 +12597,7 @@ function goalCard(force) {
 
   const n = LASTD();
   e = h('div#goalcard', { role: 'dialog', 'aria-label': 'The goal' });
-  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Let\u2019s brew</button></div>';
+  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Got it, let\u2019s brew</button></div>';
   e.addEventListener('click', () => { e.remove(); schedule(); });
   document.body.appendChild(e);
 }

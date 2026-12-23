@@ -112,9 +112,9 @@ body:has(.dock.tall) .zoom, body:has(#sheet:not([hidden])) .zoom { visibility: h
 /* the turn bar: whose turn, what to do, the one button */
 .prow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 56px; padding: 5px 6px; border-radius: 8px; background: var(--marble); border-left: 0; box-shadow: 0 3px 8px rgba(0,0,0,.4); }
 body.rivalturn .prow { background: #d9ebe4; }
-.ptop { flex: 1 1 170px; min-width: 0; display: flex; align-items: center; gap: 6px; }
 #prompt { flex: 1; margin: 0; padding: 0 4px; font-size: 16px; font-weight: 700; line-height: 1.2; text-wrap: pretty; }
 #acts { display: flex; gap: 8px; margin-left: auto; } #acts:empty { display: none; }
+.ptop { display: contents; } #prompt { flex: 1 1 120px; min-width: 0; } #acts .glow { order: -1; } #promptq, #rivalcard { order: 1; } #ptrow { order: 2; }   /* line, its buttons, then the question mark and the rival's card */
 .round, .ib.sm { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--grout); background: var(--marble2); color: var(--ink); font-size: 20px; }
 .round .ic { width: 24px; height: 24px; }
 #rivalcard:empty { display: none; }
@@ -136,6 +136,7 @@ body.rivalturn .prow { background: #d9ebe4; }
 #hand.fan .cd { align-items: flex-start; } #hand.fan .cd > .nm { padding-right: calc(var(--cw) - var(--step) - 2px); } #hand.fan .cd > .art { margin: auto calc((var(--step) - 42px) / 2); width: 38px; } #hand.fan .cd > .god { width: 28px; margin-left: calc((var(--step) - 32px) / 2); }
 #hand .cd.sel { translate: 0 -11px; border-color: var(--terra); box-shadow: 0 0 0 3px var(--gold), 0 6px 10px rgba(0,0,0,.4); z-index: 2; }
 #hand .cd.gap { visibility: hidden; }
+#hand .cd.glow:not(.sel) { border-color: #d08a00; box-shadow: 0 0 0 2px var(--gold), -2px 2px 5px rgba(0,0,0,.35); } #hand .cd:not(.glow):not(.sel) { filter: saturate(.6) brightness(.8); }   /* gold edge = can be played now */
 #hand .cd.hint { box-shadow: 0 0 0 3px var(--gold); }
 .pile { flex: none; width: 58px; height: calc(var(--ch) - 8px); margin-left: 6px; border-radius: 8px; border: 2px solid var(--vein); background: var(--wood2); color: var(--cream); font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; } .pile b { font-size: 24px; line-height: 1; }
 
@@ -228,7 +229,7 @@ body:has(#sheet:not([hidden])) #hand, body:has(#sheet:not([hidden])) #store { vi
   .strip .held { grid-column: 1 / -1; display: flex; justify-content: space-between; } .strip .hg { display: inline-flex; align-items: center; gap: 3px; font-size: 16px; } .strip .hg.none .g { opacity: .4; }
   .hud-r { left: calc(var(--side) + 14px); right: 12px; top: 6px; justify-content: flex-end; } #mktb, #lesb { flex: 0 0 auto; } .hud-r .ib { flex: 0 0 auto; padding: 0 18px; font-size: 18px; } #logb { display: flex; }
   .zoom { right: auto; left: calc(var(--side) + 24px); bottom: calc(var(--dock) + 10px); }
-  .dock { left: calc(var(--side) + 14px); right: calc(var(--mkt) + 12px); bottom: 6px; } #prompt { font-size: 18px; } .prow { flex-wrap: nowrap; }
+  .dock { left: calc(var(--side) + 14px); right: calc(var(--mkt) + 12px); bottom: 6px; } #prompt { font-size: 18px; } .prow { flex-wrap: nowrap; justify-content: center; gap: 4px 14px; } #prompt { flex: 0 1 auto; max-width: 440px; } body:not(.rivalturn) #prompt { max-width: 400px; } #acts { margin-left: 0; }   /* the order and its buttons lie together in the middle, over the hand */
   #store { height: 48px; } .storebtn { padding: 0 24px; font-size: 18px; } .room, .room b { font-size: 16px; } .small, .deckn, .mc .note, .trow .nm small, .pile, #cdtip i, .strip .sc::after { font-size: 16px; }
   .sheet { left: 50%; right: auto; width: min(780px, 96vw); translate: -50% 0; max-height: 80%; } .mc { width: 104px; }
   #start .panel { max-width: none; display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr auto auto 1fr; gap: 12px 36px; padding: 28px 36px; } #start .title-art { grid-row: 1 / 5; margin: 0; } #start .tname { grid-column: 2; grid-row: 1; align-self: end; font-size: 52px !important; } #start .panel > p { grid-column: 2; grid-row: 2; font-size: 20px; } #start .tgrid { grid-column: 2; grid-row: 3; } #start .btn { min-height: 54px; font-size: 18px; }
@@ -296,7 +297,7 @@ body:has(#sheet:not([hidden])) #hand, body:has(#sheet:not([hidden])) #store { vi
 /* the rival waits for you */
 .togo { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--ink2); }
 .ly-lbl { pointer-events: none; }
-@media (max-width: 599px) { body.rivalturn #promptq { display: none; } body.rivalturn #acts .btn { width: 92px; padding: 2px 4px; font-size: 14px; line-height: 1.15; } body.rivalturn #prompt { font-size: 15px; line-height: 1.15; } }
+@media (max-width: 599px) { body.rivalturn #promptq, .prow:has(#acts .btn:nth-child(2)) #promptq { display: none; } body.rivalturn #acts .btn { width: 92px; padding: 2px 4px; font-size: 14px; line-height: 1.15; } body.rivalturn #prompt { font-size: 15px; line-height: 1.15; } body.rivalturn #acts .btn.glow { width: 72px; } body.rivalturn.many .prow:has(.btn.glow) #rivalcard { display: none; } }
 @media (min-width: 900px) { [class*="gxst-"]:not(.gxst-stars):not(.gxst-ib):not(.gxst-ring):not(.gxst-q) { font-size: 16px !important; } }
 
 /* lesson list: over the title, in the middle, never alone on bare wood */
@@ -316,8 +317,14 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
   :root { --side: 340px; --mkt: 320px; --cw: 128px; --ch: 168px; --dock: 336px; --tok: 46px; }
   .cd .art, #hand .cd .art { width: 60px; height: 60px; } .cd .does { font-size: 20px; line-height: 22px; }
   #mktzone { width: 314px; } #mktzone h2 { font-size: 22px; } .mz .cd { height: 146px; } .mz .cd .art { width: 40px; height: 40px; } .mz .cd .god { width: 30px; height: 30px; } .mz .mc .pile { width: 128px; height: 146px; } .mz .price .g { width: 30px; height: 30px; }
-  #prompt { font-size: 26px; } #prompt small { font-size: 19px; } #acts .btn { font-size: 20px; } #store { height: 68px; } #store b, .coins, .room, .room b { font-size: 24px; }
+  #prompt { font-size: 26px; } .prow { gap: 4px 20px; } #prompt small { font-size: 19px; } #acts .btn { font-size: 20px; } #store { height: 68px; } #store b, .coins, .room, .room b { font-size: 24px; }
 }
+/* a tall laptop screen: bigger cards, the order and its button closer to the middle of the table */
+@media (min-width: 1600px) and (min-height: 1000px) {
+  :root { --ch: 214px; --dock: 398px; } .cd .art, #hand .cd .art { width: 80px; height: 80px; } .cd .does { font-size: 22px; line-height: 26px; } .mz .cd .does { font-size: 20px; line-height: 22px; }
+  .prow { min-height: 82px; padding-right: 160px; } body:not(.rivalturn) #prompt { max-width: 340px; } body.rivalturn #prompt { max-width: 400px; }
+}
+@media (max-width: 599px) { #drawer:has(.frow) { align-items: flex-end; } }   /* the Forum opens where its button was */
 /* where points come from */
 #pts { display: none; } #ptrow { flex: 1 0 100%; display: flex; justify-content: space-between; min-height: 44px; padding: 0 2px; border: 0; border-top: 1px solid var(--vein); background: none; }
 #ptrow > span { display: inline-flex; align-items: center; gap: 3px; font-size: 16px; color: var(--ink); } #ptrow .ic { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--grout); fill: var(--gold); } #ptrow small { font-size: 14px; color: var(--ink2); } #ptrow small::before { content: '/ '; } #ptrow .lead b { color: var(--verd); }
@@ -3463,7 +3470,7 @@ function targets() {
   } else if (pd.h === 'pref') {
     ms.forEach(function (m) { if (m.t === 'prov') t.prov[m.p] = 1; });
   } else if (pd.h === 'colo' || pd.h === 'trib' || pd.h === 'crew') {
-    ms.forEach(function (m) { if (m.t === 'place' || m.t === 'fort') t.city[m.c] = t.city[m.c] || {}; });
+    ms.forEach(function (m) { if (m.t === 'fort' || m.t === 'place' && (pd.h !== 'trib' || D.M.SAIL || D.M.SEAS)) t.city[m.c] = t.city[m.c] || {}; });   // the Herald's new cart or ship is asked with buttons: no town glows that a tap does not answer
   }
   return t;
 }
@@ -3483,7 +3490,7 @@ function setView(v) {
   var bb = boardBox(), k, over = freeBox().bot + (wideTable() ? 0 : 60);
   v.w = Math.max(Math.min(260, coverW()), Math.min(containW(), v.w)); k = v.w / bb.w; v.h = bb.h * k;
   v.x = v.w >= VTART.W ? (VTART.W - v.w) / 2 : Math.max(0, Math.min(VTART.W - v.w, v.x));
-  v.y = v.h >= VTART.H ? (VTART.H - v.h) / 2 : Math.max(0, Math.min(VTART.H - v.h + over * k, v.y));   // the last row can be pulled clear of the zoom buttons and a two-row turn bar
+  v.y = v.h >= VTART.H ? (VTART.H - v.h) / 2 : Math.max(-lowBy() * k, Math.min(VTART.H - v.h + over * k, v.y));   // the last row can be pulled clear of the zoom buttons and a two-row turn bar; on a phone the first row comes down towards the order
   UI.view = v;
   $('#map').setAttribute('viewBox', v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1));
   $('#map').classList.toggle('far', k > 1.36);
@@ -3513,11 +3520,13 @@ function freeBox() {
   var bb = boardBox(), r = $('#board').getBoundingClientRect(), pw = $('.prow').getBoundingClientRect();
   return { w: bb.w, h: bb.h, top: 0, bot: pw.height ? Math.max(0, r.bottom - pw.top) : 0 };
 }
+// phone, something on the map to choose: the map may come down this far, so that the top row lies near the order
+function lowBy() { return !wideTable() && !UI.busy && G && G.pend ? 60 : 0; }
 function fitPoints(pts, pad) {
   if (!pts.length || (wideTable() && UI.view && UI.view.w >= homeW() - 1)) return;   // the whole table is in view: nothing to move
-  var fb = freeBox(), hv = fb.h - fb.bot, v = UI.view, k0 = v.w / fb.w, m = pad == null ? 44 : pad;
-  if (v.w <= homeW() * 1.12 && pts.every(function (p) { return p.x - m > v.x && p.x + m < v.x + v.w && p.y - m > v.y && p.y + m < v.y + hv * k0; })) return;   // already in view: the camera stays still
-  var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; }), x0 = Math.min.apply(null, xs) - m, x1 = Math.max.apply(null, xs) + m, y0 = Math.min.apply(null, ys) - m, y1 = Math.max.apply(null, ys) + m;
+  var fb = freeBox(), hv = fb.h - fb.bot, v = UI.view, k0 = v.w / fb.w, m = pad == null ? 44 : pad, mt = m + lowBy();   // phone: things to tap lie low, near the order
+  if (v.w <= homeW() * 1.12 && pts.every(function (p) { return p.x - m > v.x && p.x + m < v.x + v.w && p.y - mt > v.y && p.y + m < v.y + hv * k0; })) return;   // already in view: the camera stays still
+  var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; }), x0 = Math.min.apply(null, xs) - m, x1 = Math.max.apply(null, xs) + m, y0 = Math.min.apply(null, ys) - mt, y1 = Math.max.apply(null, ys) + m;
   var w = Math.max(homeW(), Math.min(coverW(), homeW() * 1.1, Math.max(x1 - x0, (y1 - y0) * fb.w / hv))), k = w / fb.w;
   animView({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - hv * k / 2, w: w });
 }
@@ -3660,7 +3669,8 @@ function acts(list) {
   $('#acts').innerHTML = list.map(function (a, i) { return '<button type="button" class="btn' + (a.alt ? ' alt' : '') + (a.glow ? ' glow' : '') + '" data-act="' + i + '"' + (a.dis ? ' disabled' : '') + '>' + esc(a.t) + '</button>'; }).join('');
   UI._acts = list;
 }
-function say(t, wait) { var p = $('#prompt'); p.textContent = t; p.classList.toggle('wait', !!wait); }
+// t: the order (a verb and the thing). more: a second, quieter line: what a card does, why, what the rival did
+function say(t, wait, more) { var p = $('#prompt'); p.textContent = t; p.classList.toggle('wait', !!wait); if (more) p.insertAdjacentHTML('beforeend', '<small>' + esc(more) + '</small>'); }
 function taxSum() { var s = 0; if (G.mk) { for (var q in G.prov) if (!G.prov[q].f) s++; return s + (D.M.tax || 0); } for (var k in G.prov) if (!G.prov[k].up && G.prov[k].g) s += VT.stage(G, k) < 4 ? VT.coinsOf(G, k) : 0; return s + (D.M.tax || 0); }
 function renderPrompt() {
   var row = $('#ptrow'); if (row) row.remove();
@@ -3669,9 +3679,9 @@ function renderPrompt() {
   var pi = VT.sideToAct(G);
   if (!isHuman(pi) || UI.busy) {
     var rv = UI.busy && UI._tapw;   // rival's step is read: a tap goes on
-    say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true);
-    var rl = []; if (UI.busy && !testing()) rl.push({ t: 'Skip to my turn', alt: true, f: skipRival });
-    acts(rl); if (rv) $('#prompt').insertAdjacentHTML('beforeend', '<small class="togo">Tap to go on</small>');
+    if (rv) say('Tap to go on', true, UI.cap); else say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true);
+    var rl = rv ? [{ t: 'Go on', glow: true, f: hurry }] : []; if (UI.busy && !testing() && !(rv && G.np < 3)) rl.push({ t: 'Skip to my turn', alt: true, f: skipRival });
+    acts(rl);
     UI.hint = null; showFinger(null); return;
   }
   var p = G.pl[pi], pd = G.pend, me = p.name === 'You' ? '' : p.name + ': ';
@@ -3680,35 +3690,35 @@ function renderPrompt() {
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
     if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
-    else { var c = D.CARDS[p.hand[UI.sel]]; say(cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
+    else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
     return;
   }
   var h = pd.h;
   if (h === 'arch-move') {
     var left = Math.max(pd.steps, D.M.SEAS ? VT.shipSteps(pd) : 0);
-    if (left <= 0) say('No steps left: build now');
-    else if (UI.selCol != null) say(D.M.SEAS ? (p.cols[UI.selCol].t === 'L' ? 'Tap a glowing prize' : 'Tap a sea. A + sea lets you build') : p.cols[UI.selCol].at && p.cols[UI.selCol].at.tr != null ? 'Tap a space on the ship track' : 'Tap a stop. A + stop lets you build');
+    if (left <= 0) say('No steps left: tap ' + (VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); }) ? 'Build' : 'End moves'));
+    else if (UI.selCol != null) say(D.M.SEAS ? (p.cols[UI.selCol].t === 'L' ? 'Tap a glowing prize' : 'Tap a sea. A + sea lets you build') : p.cols[UI.selCol].at && p.cols[UI.selCol].at.tr != null ? 'Tap a space on the ship track' : 'Tap a stop. Stops with + let you build');
     else sayMore('Move a cart or ship: ' + word(left, 'step', 'steps') + (pd.extra ? ', ' + pd.extra + ' for ships' : ''), p.cols.filter(function (c) { return c.at; }).map(function (c) { return colPos(c, pi); }));
     var canB = VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); });   // never offer a build that leads nowhere
     acts([{ t: canB ? 'Build' : left <= 0 ? 'End moves' : 'Skip moving', alt: !canB && left > 0, glow: left <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }].concat(D.M.SEAS && left > 0 ? openLook() : []));
   } else if (h === 'arch-build') {
     var bl = VT.validMoves(G).filter(function (m) { return m.t === 'build'; }), n = bl.length;
-    if (n) sayMore('Tap a glowing city to build', bl.map(function (m) { return VT.CITY[m.c]; })); else say(buildWhy(pi));
+    if (n) sayMore('Tap a glowing city to build', bl.map(function (m) { return VT.CITY[m.c]; })); else say('Nothing to build: tap Done', false, buildWhy(pi));
     acts([{ t: 'Done', alt: n > 0, glow: n === 0, f: function () { move({ t: 'done' }); } }]);
   } else if (h === 'pref') {
     var tx = taxSum();
-    if (UI.selProv) { var pv = prodPreview(UI.selProv); say(pv); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
-    else { say('Tap a region to make it produce.' + (UI.view && UI.view.w >= homeW() - 1 ? ' Your houses pay you.' : ' Drag for more')); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }].concat(VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : [])); }
+    if (UI.selProv) { say('Produce in ' + D.PROVS.filter(function (x) { return x.id === UI.selProv; })[0].n + '?', false, prodPreview(UI.selProv) + '. Or tap another'); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
+    else { say('Tap a glowing region to produce', false, 'Your houses there pay you.' + (wideTable() ? '' : ' Drag for more')); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }].concat(VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : [])); }
   } else if (h === 'merc') { say(pd.six ? 'Trade 6 single goods' : 'Trade up to ' + VT.tradeKinds(G, pi) + ' kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
     if (!UI.sheet && !(ls && ls.id === 'play') && UI._auto !== 'm' + G.turn + !!pd.fish) { UI._auto = 'm' + G.turn + !!pd.fish; openTrade(); } }
   else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn + !!pd.fish) { UI._auto = 'b' + G.turn + !!pd.fish; openMarket(true); } }
   else if (h === 'colo') {
     var coins = D.COLONIST_COINS + VT.onBoard(p), can = VT.validMoves(G).some(function (m) { return m.t === 'place'; });
-    say(pd.placed ? (can ? 'Place more, or finish' : 'All placed') : (can ? 'Tap a city for a cart or ship' : 'Take the coins'));
+    say(pd.placed ? (can ? 'Place more, or finish' : 'All placed: tap Done') : (can ? 'Tap a city for a cart or ship' : 'Take the coins'));
     var a = []; if (!pd.placed) a.push({ t: '+' + coins + ' coins', glow: !can, f: function () { move({ t: 'ccoins' }); } }); else a.push({ t: 'Done', glow: !can, f: function () { move({ t: 'done' }); } });
     acts(a);
   } else if (h === 'trib') {
-    say('New cart or ship? Costs 1 grain + 1 tool');
+    say('Add a cart or ship?', false, 'It costs 1 grain and 1 tool');
     var a2 = [];
     if (pd.placed || !VT.heraldSpots(G, pi).length) say('Use a tile, or go on');
     else if (D.M.SAIL) say('Tap one of your towns for a cart or ship'); else if (D.M.SEAS) say('Tap a sea for a ship, the camp for a cart');
@@ -3720,7 +3730,7 @@ function renderPrompt() {
     var cp = VT.validMoves(G).filter(function (m) { return m.t === 'copy'; }), topOf = function (m) { return D.CARDS[copyId(m)].n; };
     if (cp.length > 1) { say('Copy whose last card?'); acts([{ t: 'Choose', glow: true, f: openCopy }, { t: 'Skip', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'd' + G.turn) { UI._auto = 'd' + G.turn; openCopy(); } }
     else if (cp.length) { say('Copy ' + (cp[0].s != null ? 'the market’s ' : G.pl[cp[0].o].name + '’s ') + topOf(cp[0]) + '?'); acts([{ t: 'Copy', glow: true, f: function () { move(cp[0]); } }, { t: 'Skip', alt: true, f: function () { move({ t: 'done' }); } }]); }
-    else { say('Nothing to copy right now'); acts([{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }]); }
+    else { say('Nothing to copy: tap Done'); acts([{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }]); }
   }
 }
 // says t, and once the camera has settled also that some of the places to tap (pts) lie outside the view
@@ -3743,9 +3753,9 @@ function buildWhy(pi) {
 function prodPreview(pid) {
   var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid];
   D.CITIES.forEach(function (c) { if (c.p === pid) G.city[c.id].h.forEach(function (o) { gains[o]++; }); });
-  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'Produce: you +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
+  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'You +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
   gains[pi] += (st.ash ? 0 : G.pm === pi ? 2 : 1) + (D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0);
-  return 'Produce: you +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
+  return 'You +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
 }
 
 // ---------- taps ----------
@@ -4022,7 +4032,7 @@ function openMarket(buying) {
       if (!buying) { banner(D.CARDS[G.disp[s]].n + ': ' + cardWhat(D.CARDS[G.disp[s]]), b); return; }
       if (!VT.canBuyCard(G, pi, s, consul) || !G.pend || G.pend.left <= 0) { bump(b); banner('Need ' + needText(pi, s, consul), b); return; }
       move(consul && !pd.consul ? { t: 'buy', s: s, cons: 1 } : { t: 'buy', s: s }); UI.asCens = false;
-      setTimeout(function () { var hd = $('#hand'); hd.scrollLeft = hd.scrollWidth; }, 60);
+      setTimeout(function () { var hd = $('#hand'); if (!UI.sheet) hd.scrollLeft = hd.scrollWidth; }, 60);
       if (G.pend && G.pend.h === 'buy' && isHuman(VT.sideToAct(G))) openMarket(true);
     };
   });
@@ -4709,7 +4719,7 @@ document.addEventListener('pointerover', function (e) {
   t.innerHTML = '<b>' + esc(c.n) + '</b><span>' + esc(cardWhat(c)) + '</span><span>' + icon(gd.icon) + ' ' + esc(gd.n) + ': ' + esc(gd.rule) + '</span><i>Right-click for details</i>';
   var r = b.getBoundingClientRect(); t.classList.add('on');
   var w = t.offsetWidth, h = t.offsetHeight, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 10;
-  ['#prompt', '#banner.on'].forEach(function (q) { var e = document.querySelector(q), o = e && e.getBoundingClientRect(); if (o && o.width && x < o.right && x + w > o.left && y < o.bottom && y + h > o.top) y = o.top - h - 8; });   // never over the instruction or the rival's sentence
+  ['.prow', '#banner.on'].forEach(function (q) { var e = document.querySelector(q), o = e && e.getBoundingClientRect(); if (o && o.width && x < o.right && x + w > o.left && y < o.bottom && y + h > o.top) y = o.top - h - 8; });   // never over the instruction or the rival's sentence
   if (y < 8) y = Math.min(innerHeight - h - 8, r.bottom + 10);
   t.style.left = x + 'px'; t.style.top = y + 'px';
 });
@@ -5071,7 +5081,7 @@ function withFish(list) {
 function fishPrompt(pi, me) {
   var pd = G.pend; if (!G.mk || !pd || (G.drop && G.drop.length)) return false;
   if (pd.h === 'fish') { say(me + 'Fish market first?'); acts([{ t: 'Fish market', glow: true, f: openFish }, { t: 'Skip', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); return true; }
-  if (pd.h === 'crew') { var none = VT.validMoves(G)[0].t === 'done'; say(me + (none ? 'Nothing left to pay with' : 'Tap a town for a cart or ship')); acts(none ? [{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }] : []); return true; }
+  if (pd.h === 'crew') { var none = VT.validMoves(G)[0].t === 'done'; say(me + (none ? 'Nothing left to pay: tap Done' : 'Tap a town for a cart or ship')); acts(none ? [{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }] : []); return true; }
   return false;
 }
 function openFish() {
@@ -5127,7 +5137,7 @@ function renderForum() {
 }
 function openForum() {
   var pi = humanSeat(), p = G.pl[pi], ms = usable(pi), can = function (id) { return ms.some(function (m) { return m.id === id; }); };
-  drawer('Forum', '<h3 class="ph">Your tiles</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
+  drawer('Forum', '<h3 class="ph">Your tiles' + (ms.some(function (m) { return m.t === 'tile'; }) ? ': tap Use' : '') + '</h3>' + (p.tiles.length ? p.tiles.map(function (id) { var t = D.TILES[id]; return '<div class="frow">' + tileHTML(id) + '<div class="t"><b>' + esc(t.n) + '</b>' + esc(D.tileText(id, !!G.salt)) + '.<br><span class="small">' + tileWhen(t) + (t.blue ? '. Stays with you' : t.role === 'end' ? '' : '. Used once') + '</span></div>' + (can(id) ? '<button type="button" class="btn" data-use="' + id + '">Use</button>' : '') + '</div>'; }).join('') : '<p class="small">None.' + (G.forum.closed ? '' : ' A Herald that takes 4 cards or more back brings one.') + '</p>') +
     (G.forum.closed ? '' : '<h3 class="ph">Open for the next Herald</h3><div class="fts">' + G.forum.open.map(function (id, i) { return '<div class="fo">' + tileHTML(id) + '<span class="small">' + D.FORUM_NEED[i] + '+ cards back</span></div>'; }).join('') + '</div>') + (canSalt(pi) ? '<button type="button" class="btn alt" id="fsalt">Turn 1 salt into a good</button>' : ''));
   $('#drawer').querySelectorAll('[data-use]').forEach(function (b) { b.onclick = function () { $('#drawer').hidden = true; startTile(b.getAttribute('data-use')); }; });
   $('#drawer').querySelectorAll('[data-ft]').forEach(function (b) { b.onclick = function () { banner(D.TILES[b.getAttribute('data-ft')].n + ': ' + D.tileText(b.getAttribute('data-ft'), !!G.salt), b); }; });
@@ -5154,8 +5164,7 @@ function forumPrompt(pi, me) {
 function aucPrompt(pi, me) {
   var a = G.auc, free = a.k == null, last = a.tiles.length === 2;
   if (free) { say(me + (last ? 'Take one of the last two tiles' : 'Pick a tile and open the bidding')); acts([{ t: 'Choose', glow: true, f: openAuc }]); if (!UI.sheet) openAuc(); return; }
-  closeSheet(); var id = a.tiles[a.k]; say(me + D.TILES[id].n + ': ' + G.pl[a.by].name + ' bids ' + a.high);
-  $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(D.tileText(id, !!G.salt)) + '</small>');
+  closeSheet(); var id = a.tiles[a.k]; say(me + 'Bid for ' + D.TILES[id].n + ', or pass', false, G.pl[a.by].name + ' bids ' + a.high + '. ' + D.tileText(id, !!G.salt));
   acts([{ t: 'Bid ' + (a.high + 1), glow: true, f: function () { move({ t: 'bid', b: a.high + 1 }); } }, { t: 'Bid ' + (a.high + 2), alt: true, f: function () { move({ t: 'bid', b: a.high + 2 }); } }, { t: 'Pass', alt: true, f: function () { move({ t: 'pass' }); } }]);
 }
 function openAuc() {
@@ -5193,7 +5202,7 @@ function startTile(id) {
   var pi = VT.sideToAct(G), p = G.pl[pi], ms = usable(pi).filter(function (m) { return m.id === id; }), n = D.TILES[id].n; if (!ms.length) return;
   if (id === 'caravan') { pickGoods('Swap which 2 goods?', 2, p.goods, function (a) { if (G.salt) move({ t: 'tile', id: id, gs: a }); else pickGoods('Take which 2 goods?', 2, null, function (b) { move({ t: 'tile', id: id, gs: a, to: b }); }); }); return; }
   if (id === 'taster') { pickGoods('Swap which good?', 1, p.goods, function (a) { if (G.salt) move({ t: 'tile', id: id, g: a[0] }); else pickGoods('Take which good?', 1, null, function (b) { move({ t: 'tile', id: id, g: a[0], to: b[0] }); }); }); return; }
-  if (ms.length === 1) move(ms[0]); else chooseMove(n, ms);
+  if (ms.length === 1) move(ms[0]); else chooseMove(n + ': pick one', ms);
 }
 
 </script>

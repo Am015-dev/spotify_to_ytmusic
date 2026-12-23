@@ -1,6 +1,32 @@
 [
  {
   "date": "2026-12-23",
+  "game": "via-tessera",
+  "title": "Clearer table",
+  "items": [
+   "New maps and the fish market",
+   "Nemo, a rival for solo games",
+   "Team play for 4 or 6",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "cauldron-fair",
+  "title": "Clearer table",
+  "items": [
+   "The Hedge Aunts",
+   "The Night Distillers",
+   "Eight more fortune cards",
+   "A told journey: The One That Worked, 20 stops",
+   "What to do stands beside what you touch"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "redline-rally",
   "title": "Clearer table",
   "items": [
@@ -385,36 +411,12 @@
  },
  {
   "date": "2026-12-23",
-  "game": "cauldron-fair",
-  "title": "Two big boxes and a small one",
-  "items": [
-   "The Hedge Aunts",
-   "The Night Distillers",
-   "Eight more fortune cards",
-   "A told journey: The One That Worked, 20 stops"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "onyx-atelier",
   "title": "The Glassworks",
   "items": [
    "The Glassworks: glass, new cards and patrons",
    "Colored cards, line beside the tray",
    "A journey with 20 stops"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "via-tessera",
-  "title": "More maps, fish market, a lone rival",
-  "items": [
-   "New maps and the fish market",
-   "Nemo, a rival for solo games",
-   "Team play for 4 or 6",
-   "The finished extras are on; \"Base box only\" is one tap"
   ],
   "check": ""
  },
