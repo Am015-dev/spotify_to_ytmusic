@@ -304,6 +304,7 @@
   "lit": "#bd .glow,#acts .glow,[data-a=\"tm\"]",
   "go": "#acts .btn,#acts button",
   "pop": "#pc:not([hidden]),#rivalhold",
+  "popline": ".goal,#rivalhold p",
   "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|pass|skip to)",
   "mine": "typeof G!=='undefined'&&G&&G.phase!=='over'&&(!!document.getElementById('rivalhold')||UI.cards.length>0||(!UI.hold&&!UI.animBusy&&HB.actor(G)>=0&&!G.players[HB.actor(G)].ai))",
   "move": "[G.turn,G.cur]",
@@ -413,7 +414,7 @@
    "mine": "S.G.cur===0",
    "legal": "ED.legalMoves(S.G)",
    "rival": "EDBOT.teamMove(S.G)||EDBOT.best(S.G)",
-   "hint": "EDBOT.best(S.G)",
+   "hint": "EDBOT.hint(S.G)",
    "apply": "ED.play(S.G,m);return 0",
    "over": "!!S.G.over",
    "won": "S.G.over==='win'"
