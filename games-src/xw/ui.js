@@ -30,7 +30,7 @@ function rotIco(ic){return `<i class="mva" data-deg="0" style="display:inline-bl
 // loop icons: out along the bank, then the head points back to where the ship came from
 var LICO=d=>`<svg class="kico" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><g${d<0?' transform="translate(16 0) scale(-1 1)"':''}><path d="M3 15V10.500C3 6 6 3 11.500 2.500 14 5 12 7.500 9.500 9" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12l1.800-5.600 3.600 4.200z" fill="currentColor"/></g></svg>`;
 var HICO=d=>`<svg class="kico" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><g${d<0?' transform="translate(16 0) scale(-1 1)"':''}><path d="M3 15V4H12V9" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M8.600 8.800h6.800L12 14z" fill="currentColor"/></g></svg>`;
-const COLS=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO],['L',-1,LICO(-1)],['L',1,LICO(1)],['H',-1,HICO(-1)],['H',1,HICO(1)]];
+const COLS=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO],['L',-1,LICO(-1)],['L',1,LICO(1)],['H',-1,HICO(-1)],['H',1,HICO(1)],['V',-1,'↙'],['V',0,'↓'],['V',1,'↘']];
 const COLW=['Turn left','Bank left','Straight','Bank right','Turn right','K-turn','Loop left','Loop right','Half roll left','Half roll right'];
 const dialCols=(C,d)=>C.filter((c,i)=>i<6||d.some(m=>m.t===c[0]&&m.d===c[1]));// special moves only where a ship has them
 function dialGrid(s,sug){const d=dialOf(s);const pick=UI.draft[s.id];const CL=dialCols(COLS,d),has=CL.map(([t,dd])=>d.some(m=>m.t===t&&(m.d||0)===dd&&m.s>0));

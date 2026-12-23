@@ -10,15 +10,17 @@ function baseSize(s){return s.base==='L'?GEO.large:GEO.small}
 function corners(p,B){const f=mul(fwd(p.h),B/2),l=mul(leftOf(p.h),B/2);return [add(add(p,f),l),sub(add(p,l),f),sub(sub(p,f),l),add(sub(p,l),f)]}
 // ---- templates: a maneuver is {s:speed, t:'S'|'B'|'T'|'K'|'R'(barrel roll)|'L'(loop: a bank, then the ship is turned round; turn:1 = along the turn), d:-1 left, 1 right, 0 straight}
 const bankT=m=>m.t==='B'||m.t==='L'&&!m.turn;
-function tplLen(m){if(m.t==='S'||m.t==='K')return GEO.straight*m.s;const b=bankT(m),r=b?GEO.bankR[m.s]:GEO.turnR[m.s];return r*(b?GEO.bankA:GEO.turnA)}
+// a reverse maneuver (V) is the same template laid at the rear edge: the ship backs along it and keeps looking ahead. d = the side it backs to, seen from the pilot's seat
+const revM=m=>({s:m.s,t:m.d?'B':'S',d:-m.d}),turned=p=>({x:p.x,y:p.y,h:p.h+Math.PI});
+function tplLen(m){if(m.t==='V')return tplLen(revM(m));if(m.t==='S'||m.t==='K')return GEO.straight*m.s;const b=bankT(m),r=b?GEO.bankR[m.s]:GEO.turnR[m.s];return r*(b?GEO.bankA:GEO.turnA)}
 // point and heading along the template centreline at distance u from its start (the ship's front edge)
-function tplAt(p0,B,m,u){const F=add(p0,mul(fwd(p0.h),B/2));
+function tplAt(p0,B,m,u){if(m.t==='V')return turned(tplAt(turned(p0),B,revM(m),u));const F=add(p0,mul(fwd(p0.h),B/2));
   if(m.t==='S'||m.t==='K'){return {x:F.x+Math.cos(p0.h)*u,y:F.y+Math.sin(p0.h)*u,h:p0.h}}
   const r=bankT(m)?GEO.bankR[m.s]:GEO.turnR[m.s],side=m.d<0?1:-1;// left turns rotate counter-clockwise
   const O=add(F,mul(leftOf(p0.h),r*side)),a=u/r*side,dx=F.x-O.x,dy=F.y-O.y,c=Math.cos(a),s=Math.sin(a);
   return {x:O.x+dx*c-dy*s,y:O.y+dx*s+dy*c,h:p0.h+a}}
 // pose of the ship when its REAR edge centre is at path distance q (q=0: start pose, q=B+L: final pose)
-function poseAt(p0,B,m,q){const L=tplLen(m);
+function poseAt(p0,B,m,q){if(m.t==='V')return turned(poseAt(turned(p0),B,revM(m),q));const L=tplLen(m);
   if(q<=B){const r=add(p0,mul(fwd(p0.h),q-B/2));return {x:r.x+Math.cos(p0.h)*B/2,y:r.y+Math.sin(p0.h)*B/2,h:p0.h}}
   const t=tplAt(p0,B,m,Math.min(L,q-B));return {x:t.x+Math.cos(t.h)*B/2,y:t.y+Math.sin(t.h)*B/2,h:t.h}}
 function finalPose(p0,B,m){const e=poseAt(p0,B,m,B+tplLen(m));if(m.t==='K'||m.t==='L')e.h+=Math.PI;if(m.t==='H')e.h+=(m.d<0?1:-1)*Math.PI/2;/* half roll: a turn, then a quarter more the same way */e.h=normA(e.h);return e}
