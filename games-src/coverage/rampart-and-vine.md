@@ -466,16 +466,16 @@
 | Place a follower | adds: On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither | in | small-test.js |
 | With x5/x15 | combination: Figures may leave the capital's city or a crown space; prisoners not | part: prisoners and keeps are safe; the capital (x5) and the wheel (x15) are not in | small-test.js |
 
-### The shadow helper (2011, off by default): not started
+### The shadow helper (2011, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Shadow figures, 6 colours | 6 | 0 | missing | LIST |
+| Shadow figures, 6 colours | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One figure per turn | adds: You may place the shadow as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse | missing |  |
-| With x3/x7/x21 | combination: It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate | missing |  |
+| One figure per turn | adds: You may place the shadow as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse | in | small2-test.js |
+| With x3/x7/x21 | combination: It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate | in | small2-test.js |
 
 ### The schoolhouse (2011, off by default): not started
 
@@ -491,17 +491,17 @@
 | Next scoring | adds: Teacher holder gets the same points as the next scoring (twice if it is theirs), then returns the teacher; all school roads finished: teacher stays | missing |  |
 | Combinations | exception: Made for base and x2 only | missing |  |
 
-### Gliders (2012, off by default): not started
+### Gliders (2012, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 8 | 0 | missing | BOOK |
-| Die with 1,1,2,2,3,3 | 1 | 0 | missing | BOOK |
-| Field-sign bonus tile (not sold alone) | 1 | 0 | missing | LIST |
+| Land tiles | 8 | 8 | in | BOOK |
+| Die with 1,1,2,2,3,3 | 1 | 1 | in | BOOK |
+| Field-sign bonus tile (not sold alone) | 1 | 1 | in: it is one of the six tiles of x30 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Only the new tile takes a follower | exception: On a flyer tile you may launch instead: roll, move 1-3 tiles the way it points, place on any unfinished road, town or monastery there, even occupied; never a field; else the follower returns and the turn places nothing | missing |  |
+| Only the new tile takes a follower | exception: On a flyer tile you may launch instead: roll, move 1-3 tiles the way it points, place on any unfinished road, town or monastery there, even occupied; never a field; else the follower returns and the turn places nothing | in | small4-test.js |
 
 ### Royal messengers (2012, off by default): not started
 
@@ -541,20 +541,20 @@
 | Turn order | replaces: Tile, figure, place ferry, move ferry, score | missing |  |
 | With x2/x3 | combination: Lake tiles of x2 are not ferry lakes; moving a ferry gives no double turn | missing |  |
 
-### Buried silver-and-gold (2012, off by default): not started
+### Buried silver-and-gold (2012, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Gold tiles | 8 | 0 | missing | BOOK |
-| Gold bars | 16 | 0 | missing | BOOK |
-| Value table tile | 1 | 0 | missing | BOOK |
-| Field-sign bonus tile | 1 | 0 | missing | LIST |
+| Gold tiles | 8 | 8 | in | BOOK |
+| Gold bars | 16 | 16 | in | BOOK |
+| Value table tile | 1 | 1 | in | BOOK |
+| Field-sign bonus tile | 1 | 1 | in: it is one of the six tiles of x30 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Place a tile | adds: On a gold tile put 1 bar on it and 1 on a neighbour | missing |  |
-| Scoring | adds: Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first | missing |  |
-| Final scoring | adds: Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+) | missing |  |
+| Place a tile | adds: On a gold tile put 1 bar on it and 1 on a neighbour | in | small3-test.js |
+| Scoring | adds: Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first | in | small3-test.js |
+| Final scoring | adds: Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+) | in | small3-test.js |
 
 ### The two spellcasters (2012, off by default): not started
 
@@ -613,17 +613,17 @@
 | Compass tile drawn later | adds: It becomes the new centre | missing |  |
 | Magazine printing | replaces: Only north/south halves | missing |  |
 
-### Little buildings (magazine set) (2012, off by default): not started
+### Little buildings (magazine set) (2012, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Building tokens (6 houses, 6 towers, 6 sheds) | 18 | 0 | missing | LIST |
+| Building tokens (6 houses, 6 towers, 6 sheds) | 18 | 18 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Shared out evenly, rest back | missing |  |
-| Place a follower | adds: Or lay one building on the new tile | missing |  |
-| Scoring | adds: Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1 | missing |  |
+| Set-up | adds: Shared out evenly, rest back | in | small2-test.js |
+| Place a follower | adds: Or lay one building on the new tile | in | small2-test.js |
+| Scoring | adds: Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1 | part: the variant with 3, 2 and 1 points works in the rules but has no switch on the start screen yet | small2-test.js |
 
 ### Camped armies (2013, off by default): complete
 

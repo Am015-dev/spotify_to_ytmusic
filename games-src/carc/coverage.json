@@ -2456,9 +2456,9 @@
     {
      "what": "Shadow figures, 6 colours",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2466,17 +2466,17 @@
      "rule": "One figure per turn",
      "change": "You may place the shadow as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small2-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x3/x7/x21",
      "change": "It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small2-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -2545,23 +2545,24 @@
     {
      "what": "Land tiles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Die with 1,1,2,2,3,3",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Field-sign bonus tile (not sold alone)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "it is one of the six tiles of x30"
     }
    ],
    "rules": [
@@ -2569,8 +2570,8 @@
      "rule": "Only the new tile takes a follower",
      "change": "On a flyer tile you may launch instead: roll, move 1-3 tiles the way it points, place on any unfinished road, town or monastery there, even occupied; never a field; else the follower returns and the turn places nothing",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small4-test.js",
      "source": "BOOK"
     }
    ]
@@ -2774,30 +2775,31 @@
     {
      "what": "Gold tiles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Gold bars",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
+     "ours": 16,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Value table tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Field-sign bonus tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "it is one of the six tiles of x30"
     }
    ],
    "rules": [
@@ -2805,25 +2807,25 @@
      "rule": "Place a tile",
      "change": "On a gold tile put 1 bar on it and 1 on a neighbour",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small3-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small3-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -3065,9 +3067,9 @@
     {
      "what": "Building tokens (6 houses, 6 towers, 6 sheds)",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3075,25 +3077,26 @@
      "rule": "Set-up",
      "change": "Shared out evenly, rest back",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small2-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Place a follower",
      "change": "Or lay one building on the new tile",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small2-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "part",
+     "test": "small2-test.js",
+     "source": "BOOK",
+     "note": "the variant with 3, 2 and 1 points works in the rules but has no switch on the start screen yet"
     }
    ]
   },

@@ -104,6 +104,10 @@
 .npc.acro{width:calc(var(--sc,.6)*30px);min-width:16px}
 .npc.acro .pc{display:block;width:100%;height:100%;object-fit:contain}
 .npc.bldg{width:calc(var(--sc,.6)*30px);min-width:16px;translate:0 0}
+.npc.gold{width:calc(var(--sc,.6)*20px);min-width:12px;pointer-events:none}
+.npc.gold svg{display:block;width:100%;height:100%}
+.npc.gold b{position:absolute;left:100%;bottom:0;font-size:11px;font-weight:700;line-height:1;color:#3a1a10;background:#fff6e0;border-radius:6px;padding:1px 3px}
+.supply button[data-k="fly"]{min-width:44px;min-height:44px}
 .npc.bldg svg{display:block;width:100%;height:100%}
 @media (max-width:600px){#modal .xpcard h1{white-space:normal!important;font-size:24px!important;line-height:1.1;overflow-wrap:break-word}}
 @media (max-width:600px){#hand:has(.btn.big + .btn.big) .btn.big{font-size:16px!important;padding-left:10px!important;padding-right:10px!important;min-width:0!important}}

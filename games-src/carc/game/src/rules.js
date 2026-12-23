@@ -167,7 +167,13 @@ const PAGES=[
           ['row',()=>xpSvg('meeple'),'Field signs','On a sign tile, all players add a follower beside one of their own, or all take one home.'],
           ['line','More field signs follow the same rule on six more tiles.'],
           ['row',()=>xpSvg('meeple'),'Shadow helper','A second follower on the same turn. It is half see-through.'],
-          ['row',()=>xpSvg('tower'),'Little buildings','A house makes its tile worth 1 more. Tap a house in the tray to place it.']]},
+           ['row',()=>xpSvg('tower'),'Little buildings','A house makes its tile worth 1 more. Tap a house in the tray to place it.']]},
+          {id:'small3',title:'Gold and gliders',blocks:[
+           ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
+           ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],
+           ['line','At the end 1 to 3 bars pay 1 each, 4 to 6 pay 2, 7 to 9 pay 3, 10 or more pay 4.'],
+           ['row',()=>xpSvg('glider'),'Gliders','Instead of placing a follower, send it off the glider tile. A die says 1 to 3 tiles along the arrow.'],
+           ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
 
       {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],

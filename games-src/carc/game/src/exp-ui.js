@@ -123,7 +123,14 @@ function xpSvg(n){
       '<circle cx="48" cy="32" r="6" fill="#7f9c42" stroke="#3a1a10" stroke-width="1.4"/>',
     chain:'<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/>'+
       '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
-      '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>'
+      '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>',
+    // the gold box (ex.go): a gold bar; the glider box (ex.fl): a yellow kite
+    gold:'<path d="M8 42 L16 24 H48 L56 42 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M16 24 L22 14 H54 L48 24 Z" fill="#ffe27a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M22 33 H42" stroke="#d99a22" stroke-width="2"/>',
+    glider:'<path d="M32 6 L56 30 L32 54 L8 30 Z" fill="#ffd23f" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M32 6 V54 M8 30 H56" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<path d="M32 54 V62" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>'
   };
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
@@ -150,7 +157,21 @@ function renderNeutrals(){
   else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
   if(G.ex&&G.ex.ci)renderCircus();
   if(G.bl)renderHouses();
+  if(G.ex&&G.ex.go)renderGold();
 }
+// the gold on the tiles (switch go): a small gold bar in the lower left of each tile, the number beside it when more than one
+function renderGold(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.gold'))have[e._id]=e;
+  for(const k in (G.gold||{})){
+    const n=G.gold[k];if(!n)continue;
+    const [x,y]=unkey(k),id=k+'|'+n;
+    let el=have[id];
+    if(!el){el=document.createElement('div');el.className='npc gold';el.setAttribute('role','img');el.setAttribute('aria-label',n>1?n+' gold bars':'Gold bar');el.innerHTML=xpSvg('gold')+(n>1?'<b>'+n+'</b>':'');el._id=id}
+    xpPlace(el,x*100+16,y*100+84,{});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 // little buildings (switch lb): the houses, towers and sheds on each tile, in its lower right corner, one beside the next
 const HOUSE_KIND={h:['house','House'],t:['minitower','Tower'],s:['shed','Shed']};
 function renderHouses(){
@@ -369,7 +390,6 @@ function festCam(){
 // the keep step: a glowing keep on each town tile; a tap builds the keep
 function keepAns(yes){if(UI.moved||!myTurn('keep'))return;buzz(10);performMove({act:'keep',yes},sideToAct());markSeen()}
 function keepSpots(){
-  xpClearSpots();
   if(!G||!myTurn('keep'))return;
   const s=sideToAct(),F=G.fd[G.cur.keepQ[0].r];
   for(const k of (F&&F.tiles)||[]){
@@ -393,7 +413,6 @@ function keepCam(){
 function signAns(m){if(UI.moved||!myTurn('sign'))return;buzz(10);performMove(m,sideToAct());markSeen()}
 // the sign step: a glow on each spot where a follower may be added, or taken home (the big buttons are in the hand)
 function signSpots(){
-  xpClearSpots();
   if(!G||!G.sq||G.sq.add==null||!myTurn('sign'))return;
   const s=sideToAct();
   for(const m of validMoves(s)){
@@ -414,6 +433,49 @@ function signCam(){
   const keys=new Set([G.cur.k]);
   if(G.sq.add!=null)for(const m of validMoves(sideToAct()))if((m.act==='sadd'||m.act==='stake')&&m.s!=null&&G.sk[m.s]!=null)keys.add(G.sk[m.s]);
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+
+// ---------- gold and gliders (switches go and fl) ----------
+// the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
+function goldAns(m){if(UI.moved||!myTurn('gold'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+function goldSpots(){
+  if(!G||!G.cur||!myTurn('gold'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='gold'||m.k==null)continue;
+    const [x,y]=unkey(m.k);
+    xpGlowBtn(m,s,x*100+50,y*100+50,xpSvg('gold'),'Gold here','Put a gold bar on this tile',()=>goldAns(m));
+  }
+  placeOverlay()}
+// the camera frames the gold tile and the tiles that can take the second bar
+function goldCam(){
+  if(!G||!G.cur||!myTurn('gold'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of validMoves(sideToAct()))if(m.act==='gold'&&m.k!=null)keys.add(m.k);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the glider's landing step: a glowing spot on each open road, town or priory it may land on
+function landAns(m){if(UI.moved||!myTurn('land'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+function landSpots(){
+  if(!G||!G.cur||!G.cur.fly||!myTurn('land'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='land'||m.s==null)continue;
+    const k=G.sk[m.s],[wx,wy]=spotWorld(k,G.sl[m.s]);
+    const lab=FEATW[TSEG[G.tiles[k].t][G.sl[m.s]].ty]||'',L=lab.charAt(0).toUpperCase()+lab.slice(1);
+    xpGlowBtn(m,s,wx,wy,pcHtml(FIGICON[G.cur.fly.k],s),L,'Land the glider here',()=>landAns(m));
+  }
+  placeOverlay()}
+// the camera frames the glider's tile and the places it may land on
+function landCam(){
+  if(!G||!G.cur||!myTurn('land'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of validMoves(sideToAct()))if(m.act==='land'&&m.s!=null&&G.sk[m.s]!=null)keys.add(G.sk[m.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the glider button in the tray: it flies at once (the first fly move of kind f, else the first one)
+function flyTap(){
+  if(UI.moved||!myTurn('fig'))return;
+  const fm=figMoves(sideToAct()).filter(m=>m.act==='fly');
+  const m=fm.find(q=>q.kind==='f')||fm[0];if(!m)return;
+  buzz(10);performMove(m,sideToAct());markSeen()}
 
 // ---------- the hills box (switch ex.hi): the shepherd's flock ----------
 // the sheep his field has brought in so far (f.sh holds one token per sheep; the wolf is 0)
@@ -633,10 +695,14 @@ function xpAI(m,s,end){
     sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
     sadd:`${who(s)} adds a follower.`,
     stake:`${who(s)} takes a follower home.`,
-    house:`${who(s)} puts up a house.`
+    house:`${who(s)} puts up a house.`,
+    gold:`${who(s)} lays a gold bar.`,
+    fly:`${who(s)} takes off with a glider.`,
+    land:`${who(s)} lands.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
-  if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
+  if(m.act==='gold'&&G&&m.k){const [gx,gy]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,gx*100+50,gy*100+50);placeOverlay()}
+  else if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
   else if(m.act==='keep'&&G&&m.yes&&G.cur&&G.cur.keepQ&&G.cur.keepQ[0]){const F=G.fd[G.cur.keepQ[0].r],k0=F&&F.tiles&&F.tiles[0];if(k0){const [kx,ky]=unkey(k0),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,kx*100+50,ky*100+50);placeOverlay()}}
   else if((m.ac!=null||m.act==='capacro')&&G){const [ax,ay]=unkey(m.ac!=null?m.ac:m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
   else if((m.act==='acro'||m.act==='pyr')&&G){const [ax,ay]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
@@ -655,8 +721,9 @@ function xpAI(m,s,end){
 
 // small crown / outlaw icons for the seat that holds them
 function xpHeld(i){
-  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)&&!(G.ex&&G.ex.sp)))return '';
+  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)&&!(G.ex&&G.ex.sp)&&!(G.ex&&G.ex.go)))return '';
   let h='';
+  if(G.ex&&G.ex.go&&P(i)&&P(i).bars!=null)h+=`<span class="xpheld" title="Gold bars" data-w="1">${xpSvg('gold')}<em>${P(i).bars}</em></span>`;
   if(G.ex&&G.ex.sp&&P(i)){const p=P(i);h+=`<span class="xpheld" title="Bridges left" data-w="1">${xpSvg('bridge')}<em>${p.brg}</em></span><span class="xpheld" title="Keeps left" data-w="1">${xpSvg('keep')}<em>${p.kee}</em></span>`}
   if(G.kr){
     if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
