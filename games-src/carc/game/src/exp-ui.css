@@ -9,6 +9,9 @@
 .wstep:focus-visible{outline:2px solid #3a1a10;outline-offset:3px}
 
 .fglow.xp{background:rgba(255,248,224,.9)}
+/* the abbey pair: Monk and Abbot, at least 44 px each, never overlapping (bf.js renderFigSpots) */
+.fglow.pair{width:44px!important;height:44px!important;border-radius:50%}
+@media (pointer:fine){.fglow.pair{width:44px!important;height:44px!important}}
 .fglow.xp .flab{white-space:nowrap}
 
 @media (max-width:699px){.wstep{width:46px;height:46px}}
@@ -94,6 +97,21 @@
 #robp .rbb .fi{width:22px;height:22px;object-fit:contain}
 #robp .bzb{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
 #robp .rbb:focus-visible,#robp .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
+/* gift cards (switch gi): the gift button in the tray, the panel 'gifp' and its buttons (44 px or more) */
+@media(max-width:1023px){#hand:has(#hgift){position:relative}}
+#hgift{position:absolute;left:4px;top:4px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;padding:2px;box-sizing:border-box;border:2px solid #b5883a;border-radius:50%;background:#f6e6c2;color:#2a1608;cursor:pointer}
+#hgift svg{width:30px;height:30px}
+#hgift b{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#3a1a10;color:#fff;font:700 12px/16px var(--ff)}
+#gifp{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,420px);max-height:50vh;overflow-y:auto;box-sizing:border-box;z-index:6;padding:8px 10px 10px;background:#f6ead2;border:2px solid #3a1a10;border-radius:14px;box-shadow:0 6px 16px rgba(58,26,16,.4);color:#3a1a10;font:16px var(--ff);text-align:center}
+#gifp .bzh{margin:0 0 4px;font-size:20px;line-height:1.2}
+#gifp .bzbtns{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+#gifp .bzbtns+.bzbtns{margin-top:8px}
+#gifp .gfcol{flex-direction:column}
+#gifp .gfb{display:flex;gap:10px;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:6px 14px;box-sizing:border-box;border:2px solid #3a1a10;border-radius:14px;background:#fff8e0;color:#3a1a10;font:700 16px/1.25 var(--ff);cursor:pointer}
+#gifp .gfb:disabled{opacity:.45;cursor:default}
+#gifp .gft svg{width:96px;height:96px}
+#gifp .bzb{min-width:44px;min-height:44px;padding:0 14px;border:2px solid #3a1a10;border-radius:999px;background:#fff8e0;color:#3a1a10;font:700 16px var(--ff);cursor:pointer}
+#gifp .gfb:focus-visible,#gifp .bzb:focus-visible{outline:2px solid #3a1a10;outline-offset:2px}
 /* the fruit panel (switch tr): like the robber's, with the picks and the fruit toggles */
 #frup{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,380px);max-height:50vh;overflow-y:auto;box-sizing:border-box;z-index:6;padding:8px 10px 10px;background:#f6ead2;border:2px solid #3a1a10;border-radius:14px;box-shadow:0 6px 16px rgba(58,26,16,.4);color:#3a1a10;font:16px var(--ff);text-align:center}
 #frup .bzh{margin:0 0 4px;font-size:20px;line-height:1.2}

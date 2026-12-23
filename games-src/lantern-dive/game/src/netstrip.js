@@ -4,7 +4,7 @@
 // drone's face-down cards hidden, others' hidden predictions / votes / pass choices hidden, deck order and seed gone) and rebuilds the object
 // field by field. The copy answers LD.moves(seat) / LD.AI.choose the same as the real state (tools: net-strip-test.js).
 // seat -1 = a watcher (every hand hidden). Pure function: no DOM.
-const NET_TOP = ['v', 'hn', 'np', 'two', 'helper', 'att', 'logN', 'evN', 'mission', 'distress', 'clock', 'clockLeft', 'clockRun', 'timerOn', 'comm', 'unk', 'pool', 'tasks', 'pl', 'pings', 'tricks', 'phase', 'result', 'trick', 'left', 'offered', 'ntr', 'firstW', 'lastCard', 'as', 'cap', 'actor', 'sig', 'pass', 'tdeck', 'tdisc', 'used'];
+const NET_TOP = ['v', 'hn', 'np', 'two', 'helper', 'att', 'free', 'logN', 'evN', 'mission', 'distress', 'clock', 'clockLeft', 'clockRun', 'timerOn', 'comm', 'unk', 'pool', 'tasks', 'pl', 'pings', 'tricks', 'phase', 'result', 'trick', 'left', 'offered', 'ntr', 'firstW', 'lastCard', 'as', 'cap', 'actor', 'sig', 'pass', 'tdeck', 'tdisc', 'used'];
 const NET_PL = ['seat', 'name', 'ai', 'hand', 'stacks', 'pingUsed', 'mem', 'helper'];
 function netStrip(g, seat) {
   const v = LD.stripView(g, Number.isInteger(seat) && seat >= 0 && seat < g.np ? seat : -1);

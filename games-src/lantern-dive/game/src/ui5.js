@@ -150,7 +150,7 @@ function setupEl() {
   const o = optObj(), ph = isPh(), open = !!UI.cfgOpen;
   const head = h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Set up the dive'));
   const sum = h('div.ssum', h('div.sfaces', o.seats.map(c => h('span', { html: avatarC(c, 64) }))), h('span.sline', missionLine(o) + ' · ' + tableLine(o)), h('button.btn.alt', { 'data-a': 'cfgopen', type: 'button', 'aria-expanded': open ? 'true' : 'false' }, 'Configure'));
-  const extras = h('div.seg.exline', h('b', x1Line()), h('button.chipb', { 'data-a': 'x1', type: 'button' }, x1Wanted() ? 'Base box only' : 'All extras'));
+  const extras = h('div.seg.exline', h('b', x1Line()), h('button.chipb' + (x1Wanted() ? '.on' : ''), { 'data-a': 'x1', type: 'button', role: 'switch', 'aria-checked': x1Wanted() ? 'true' : 'false', style: 'display:grid;text-align:left' }, h('b', 'Stand-in Captain: ' + (x1Wanted() ? 'on' : 'off')), h('span', 'Two more dives after dive 16, or alone')));
   const cfg = h('div.cfg#cfg', { hidden: ph && !open ? true : null, role: ph ? 'dialog' : null, 'aria-label': ph ? 'Set up the dive' : null },
     ph ? h('div.cfghead', h('b', 'Set up the dive'), h('button.btn', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null,
     diveCfg(o),

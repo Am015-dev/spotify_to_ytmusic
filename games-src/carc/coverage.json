@@ -1418,29 +1418,29 @@
     {
      "what": "River tiles",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: source",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: fork",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: pond with volcano",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1449,48 +1449,48 @@
      "rule": "River set-up",
      "change": "Source first, fork is the first turn, pond with volcano at the bottom; tiles may go on either branch",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small15-test.js",
      "source": "BOOK"
     },
     {
      "rule": "River",
      "change": "No turning back; the two branches may not be joined",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small15-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Last river tile",
      "change": "No follower on the volcano pond; the same player takes another turn from the main stack",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small15-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Fields",
      "change": "A hog-herd tile adds 1 per town to farmers of its field (on top of the hog, not to granaries)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small15-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x1",
      "change": "May be joined to one long river with one source and one pond",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small15-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x7",
      "change": "The wyrm starts on the volcano pond",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small15-test.js",
      "source": "BOOK"
     }
    ]
@@ -3990,15 +3990,15 @@
     {
      "what": "Cards",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
+     "ours": 25,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "5 kinds x 5 cards",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -4007,42 +4007,41 @@
      "rule": "Place a tile",
      "change": "If your tile adds to another player's road or town, draw 1 card (max 1); before placing on a later turn you may play exactly 1",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small12-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Cards: synod",
      "change": "A follower from supply onto any unfinished monastery, even occupied",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small12-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Cards: road sweeper",
      "change": "Score any unfinished road now; the follower goes home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small12-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Cards: cash out",
      "change": "Take back one of your followers and score 2 per follower on that feature",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small12-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Cards: change of front and take two",
      "change": "Effects are on the second page (German/English)",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "BOOK",
-     "note": "sheet page not read in full"
+     "state": "in",
+     "test": "small12-test.js",
+     "source": "BOOK"
     }
    ]
   },

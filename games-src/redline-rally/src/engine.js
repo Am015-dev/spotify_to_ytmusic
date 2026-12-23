@@ -21,10 +21,10 @@ function avgSpeed(c) { var s = 0, n = 0; c.deck.concat(c.disc).forEach(function 
 
 /* ---- helpers ---- */
 function gone(G, c) { return !!c.fin && (!!c.out || c.fin < G.round); }   /* finishers are lifted off the track at the end of the round they cross, a car that is out at once */
-function occ(G, p, except) { var N = T(G).N, k = 0; G.cars.forEach(function (c) { if (c !== except && !gone(G, c) && c.pos % N === p % N) k++; }); return k; }
+function occ(G, p, except) { var N = T(G).N, k = 0; G.cars.forEach(function (c) { if (c !== except && !c.side && !gone(G, c) && c.pos % N === p % N) k += c.across ? 2 : 1; }); return k; }   /* across = a rival that takes the whole space; side = one that stands beside the road (box 4) */
 function landing(G, c, target) { var t = target; while (t > c.pos && occ(G, t, c) >= 2) t--; return t; }
 function park(G, c) {   /* the inside spot (0) is taken first; a car that comes onto a space where a car already sits inside is the outside car (1) */
-  var N = T(G).N; c.spot = G.cars.some(function (o) { return o !== c && !gone(G, o) && o.pos % N === c.pos % N && o.spot === 0; }) ? 1 : 0;
+  var N = T(G).N; c.spot = G.cars.some(function (o) { return o !== c && !o.side && !gone(G, o) && o.pos % N === c.pos % N && o.spot === 0; }) ? 1 : 0;
 }
 function cornersIn(G, a, b) {   /* corner lines crossed moving from space a to space b */
   var tk = T(G), out = []; for (var p = a + 1; p <= b && p <= total(G); p++) { var lim = tk.corners[p % tk.N]; if (lim) { var r = roadAt(G, p % tk.N); out.push({ p: p, idx: p % tk.N, limit: climit(G, lim) + (r.lim || 0), over: r.over || 0 }); } } return out;
@@ -34,13 +34,13 @@ function rankList(G) {   /* car ids, best first: finishers in finishing order (s
   return G.cars.map(function (c) { return c.i; }).sort(function (a, b) { var A = G.cars[a], B = G.cars[b];
     if (A.out || B.out) return (!!A.out - !!B.out) || (B.fin - A.fin) || (B.pos - A.pos);   /* out of the race: behind everybody else, the first one out is last */
     if (!!A.fin !== !!B.fin) return A.fin ? -1 : 1;
-    if (A.fin) return (A.fin - B.fin) || (B.pos - A.pos) || ((A.spot || 0) - (B.spot || 0)) || (A.tie - B.tie);
-    return (B.pos - A.pos) || ((A.spot || 0) - (B.spot || 0)) || (A.tie - B.tie); });
+    if (A.fin) return (A.fin - B.fin) || (B.pos - A.pos) || ((B.side || 0) - (A.side || 0)) || ((A.spot || 0) - (B.spot || 0)) || (A.tie - B.tie);
+    return (B.pos - A.pos) || ((B.side || 0) - (A.side || 0)) || ((A.spot || 0) - (B.spot || 0)) || (A.tie - B.tie); });
 }
 function racing(G) { return rankList(G).filter(function (i) { return !G.cars[i].fin; }); }
 function adrenalineFor(G) { if (G.noAdr || G.cars.length < 2) return [];   /* alone on the track nobody is last; noAdr = a first-game part that has not told this rule yet */
     /* last car to move each round gets it; the last two when 5+ cars started (rulebook: counted from starting cars) */
-  var r = racing(G); return r.slice(Math.max(0, r.length - (G.cars.length >= 5 ? 2 : 1))).filter(function (i) { return !G.cars[i].legend; });   /* automated rivals count, but get nothing */
+  var r = racing(G); return r.slice(Math.max(0, r.length - (G.cars.length >= 5 ? 2 : 1))).filter(function (i) { return !G.cars[i].legend || (G.leg && G.leg.lvl); });   /* automated rivals count, but get nothing; with box 4 they drive 1 further */
 }
 /* spaces with something special: key = flood, tunnel. p counts over all laps and may be below 0 on the grid */
 function inSpan(G, p, key) { var N = T(G).N, q = ((p % N) + N) % N; return (TRACKDEFS[G.track][key] || []).some(function (s) { return q >= s[0] && q <= s[1]; }); }
@@ -140,7 +140,7 @@ function checkInvariants(G) {
   G.cars.forEach(function (c) {
     if (c.legend) return; fullCheck(G, c, bad);
   });
-  var per = {}; G.cars.forEach(function (c) { if (gone(G, c)) return; var k = c.pos % N; per[k] = (per[k] || 0) + 1; if (per[k] > 2) bad.push('3 cars on space ' + k); });
+  var per = {}; G.cars.forEach(function (c) { if (gone(G, c) || c.side) return; var k = c.pos % N; per[k] = (per[k] || 0) + 1; if (per[k] > 2) bad.push('3 cars on space ' + k); });
   return bad;
 }
 function validMoves(G, ci) {   /* every legal (gear, boost) with the playable cards; the UI picks cards */
@@ -162,17 +162,18 @@ function zoneAt(G, p) {   /* what the sector of space p does: a sign counts from
 }
 var MIXLVL = { g: 'gentle', e: 'easy', m: 'mild', n: 'normal', h: 'hard' };   /* letters of o.mix: the level of rival car k+1 */
 /* the boxes in use, and who drives what: 6 colours in the base box, one more in each added box. Automated rivals need a colour of the base box, the shared rival cards have no others */
-function boxes(e) { return (e || []).filter(function (b, i, a) { return EXP_STRESS[b] && a.indexOf(b) === i; }).sort(); }
-function seats(n, nl, exp) { var cap = 6 + exp.length; nl = Math.max(0, Math.min(5, nl | 0)); return { nl: nl, n: Math.max(nl ? 1 : 2, Math.min(cap - nl, n || 5)) }; }
-function carCols(n, nl, exp) { var a = [0, 1, 2, 3, 4, 5], x = exp.map(function (b) { return 5 + b; }); if (n + nl <= 6) return a; if (!nl) return a.concat(x); a = [0].concat(x, [1, 2, 3, 4, 5]); return a.slice(0, n).concat(a.slice(-nl)); }
+function boxes(e) { return (e || []).filter(function (b, i, a) { return EXP_STRESS[b] != null && a.indexOf(b) === i; }).sort(); }
+function carBoxes(exp) { return exp.filter(function (b) { return b < 4; }); }   /* box 4 brings no driver */
+function seats(n, nl, exp) { var own = 6 + carBoxes(exp).length, riv = exp.indexOf(4) >= 0, cap; nl = Math.max(0, Math.min(riv ? 11 : 5, nl | 0)); cap = riv && nl ? Math.min(own, 12 - nl) : own - nl; return { nl: nl, n: Math.max(nl ? 1 : 2, Math.min(cap, n || 5)) }; }   /* the cards of box 4 have 12 colours */
+function carCols(n, nl, exp) { var a = [0, 1, 2, 3, 4, 5], x = carBoxes(exp).map(function (b) { return 5 + b; }); if (n + nl <= 6) return a; if (nl && exp.indexOf(4) >= 0) { x = [0].concat(x, [1, 2, 3, 4, 5]).slice(0, n); return x.concat([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(function (k) { return x.indexOf(k) < 0; })); } if (!nl) return a.concat(x); a = [0].concat(x, [1, 2, 3, 4, 5]); return a.slice(0, n).concat(a.slice(-nl)); }
 function tuneSet(G, ci, up) {   /* event: each driver has 1 heat and 1 stress more, or less. The first in G.tune is asked first; the decks are dealt when the last one has chosen */
   if (!G.tune || G.tune[0] !== ci) return 'turn'; G.tune.shift(); G.cars[ci].tune = up ? 1 : -1; if (!G.tune.length) { G.garage.wait = false; fullDeal(G); } return '';
 }
 function fullGame(o) {
   var e = o.event ? EVENTS.filter(function (x) { return x.id === o.event; })[0] : null, fx = e ? e.fx : {}, ch = o.season || null, id = e ? e.track : o.track || 'canyon', def = TRACKDEFS[id];
-  var exp = typeof EXP_STRESS === 'undefined' ? [] : boxes((o.exp || []).concat(def.exp || [], (e && e.exp) || [])), se = seats(o.n, o.legends, exp), nl = se.nl, n = se.n, tot = n + nl, humans = Math.max(0, Math.min(n, o.humans == null ? 1 : o.humans)), i, k, cols = carCols(n, nl, exp), pool = DRIVERS.concat(exp.map(function (b) { return EXP_DRIVERS[b - 1]; }));
+  var exp = typeof EXP_STRESS === 'undefined' ? [] : boxes((o.exp || []).concat(def.exp || [], (e && e.exp) || [])), se = seats(o.n, o.legends, exp), nl = se.nl, n = se.n, tot = n + nl, humans = Math.max(0, Math.min(n, o.humans == null ? 1 : o.humans)), i, k, cols = carCols(n, nl, exp), pool = DRIVERS.concat(carBoxes(exp).map(function (b) { return EXP_DRIVERS[b - 1]; }));
   var G = { v: 1, full: isFull(o), track: id, laps: Math.max(1, (o.laps || def.laps || 2) + (fx.laps || 0)), rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, cars: [], round: 1, phase: 'plan', pend: null, order: [], ri: 0, adr: [], tick: tot, over: false, rank: [], finN: 0,
-    diff: o.diff || 'normal', hot: humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: o.legTop | 0, got: {}, out: !!fx.out, exp: exp };
+    diff: o.diff || 'normal', hot: humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: exp.indexOf(4) >= 0 ? 0 : o.legTop | 0, soft: exp.indexOf(4) >= 0 ? o.soft | 0 : 0, got: {}, out: !!fx.out, exp: exp };
   if (fx.noadr) G.noAdr = true; if (o.tour) G.tour = true; if (o.less) G.less = Math.max(0, Math.min(2, o.less | 0));   /* tour: gears stay secret until the reveal (the page's job). less: an expert starts with 1 or 2 heat less */
   var di = []; for (i = 0; i < pool.length; i++) di.push(i); shuffle(G, di);
   var rv = o.rival;   /* a journey race: this driver is in it, as car 1, and drives at his own level */
@@ -180,7 +181,7 @@ function fullGame(o) {
     if (rv.without) { var no = DRIVERS.findIndex(function (d) { return d.id === rv.without; }); di = [no, rd].concat(di.filter(function (k) { return k !== no && k !== rd; })); } }   /* a driver who stays away from this race: place 0 is mine and never read */
   for (i = 0; i < tot; i++) {
     var row = ch ? ch.rows[i] : null, L = i >= n, dr = row ? pool.filter(function (d) { return d.id === row.drv; })[0] : pool[i < humans ? i : di[i % di.length]];
-    G.cars.push({ i: i, col: row && row.col != null ? row.col : cols[i], upg: row ? row.upg.slice() : [], sup: [], xh: 0, name: L ? LEGEND_NAMES[i - n] : dr.name, drv: L ? 'legend' + (i - n) : dr.id, human: i < humans, legend: L, deck: [], hand: [], disc: [], played: [], play: [], eng: ENGINE0, gear: 1, pos: 0, plan: null, tie: 0, stats: { heat: 0, spins: 0, slips: 0, boosts: 0, spon: 0 } });
+    G.cars.push({ i: i, col: row && row.col != null ? row.col : cols[i], upg: row ? row.upg.slice() : [], sup: [], xh: 0, name: L ? legendName(i - n) : dr.name, drv: L ? 'legend' + (i - n) : dr.id, human: i < humans, legend: L, deck: [], hand: [], disc: [], played: [], play: [], eng: ENGINE0, gear: 1, pos: 0, plan: null, tie: 0, stats: { heat: 0, spins: 0, slips: 0, boosts: 0, spon: 0 } });
   }
   if (rv) G.cars[1].lvl = rv.lvl;
   /* o.mix: letter k sets the level of car k+1 (g gentle, e easy, m mild, n normal, h hard); it overrides the named rival's level for car 1 */
@@ -193,7 +194,7 @@ function fullGame(o) {
   /* weather and road signs come before the garage, so that a driver can build for them */
   if (o.weather) G.weather = WEATHERS[o.weather] ? o.weather : shuffle(G, Object.keys(WEATHERS))[0];
   if (o.road) { var bag = []; Object.keys(ROADS).forEach(function (r) { for (k = 0; k < ROAD_COPIES; k++) bag.push(r); }); shuffle(G, bag); G.roads = {}; T(G).list.forEach(function (q, k) { var ch = chicOf(G, k), id; if (ch && ch[0] === k) return; id = G.roads[q.idx] = bag.pop(); if (ch && !ROADS[id].sector) G.roads[T(G).list[ch[0]].idx] = id; }); }   /* a chicane draws one sign, at its exit; a corner sign counts for both lines */
-  if (nl) G.leg = { deck: shuffle(G, LEGEND_CARDS.map(function (x, q) { return q; })), card: null, round: 0 };
+  if (nl) { G.leg = { deck: [], card: null, round: 0 }; if (exp.indexOf(4) >= 0) { G.leg.lvl = Math.max(1, Math.min(6, o.rlvl | 0 || 2)); G.leg.adeck = []; G.leg.arch = o.arch && G.leg.lvl > 1 ? archRivals(G, ch) : []; } G.leg.deck = legendDeck(G); }
   if (e) { var sp = []; SPONSOR.forEach(function (q) { if (inBox(G, q[4])) for (k = 0; k < SPONSOR_COPIES; k++) sp.push(q[0]); }); if (ch) ch.rows.forEach(function (r) { r.spon.forEach(function (s) { sp.splice(sp.indexOf(s), 1); }); G.cars[r.i].spon0 = r.spon.slice(); }); G.spon = { deck: shuffle(G, sp), used: [] }; }
   if (o.kit) kitDeal(G, o); else if (o.garage) { garageOpen(G, o.garage, ch); garageRun(G); } else { if (!e && o.sup !== false) G.cars.forEach(function (c) { if (!c.legend) c.sup = START_UPG.slice(); }); fullDeal(G); }
   if (o.lowheat) G.cars.forEach(function (c) { if (c.human) { c.eng -= 2; c.disc.push('H', 'H'); } });   /* campaign twist: you start with 4 heat, 2 heat cards already in the discard */
@@ -352,8 +353,8 @@ function fullDo(G, id, arg) {   /* the human's reaction: an option id of G.pend.
 }
 function fullRun(G, c) { var ev = [], a, r; for (var g = 0; g < 30 && (a = aiReact(G, c)); g++) { r = act(G, c, a[0], a[1]); if (typeof r === 'string') break; ev = ev.concat(r); } return ev.concat(fullSlipAsk(G, c)); }
 function slipOpts(G, c) {   /* every length the driver may choose: 2, or 2 plus any of his slipstream symbols and the sector's */
-  var z = zoneAt(G, c.pos), N = T(G).N, at = c.pos, fx = evFx(G), sums = [2 - (fx.slipless || 0)], out = []; if (z.noslip || c.gear < (fx.slipgear || 0)) return out;
-  if (!G.cars.some(function (o) { return o !== c && !gone(G, o) && (o.pos % N === at % N || o.pos % N === (at + 1) % N); })) return out;
+  var z = zoneAt(G, c.pos), N = T(G).N, at = c.pos, fx = evFx(G), sums = [2 - (fx.slipless || 0)], out = []; if (z.noslip || (!c.legend && c.gear < (fx.slipgear || 0))) return out;   /* an automated rival has no gear */
+  if (!G.cars.some(function (o) { return o !== c && !gone(G, o) && (o.pos % N === at % N || (o.pos % N === (at + 1) % N && !o.across)); })) return out;
   c.pl2.slips.concat(z.slip ? [z.slip] : []).forEach(function (s) { sums = sums.concat(sums.map(function (y) { return y + s; })); });
   sums.sort(function (a, b) { return a - b; }).forEach(function (n) { if (at + n >= total(G)) return; var L = landing(G, c, at + n); if (L > at && !out.some(function (y) { return y.L === L; })) out.push({ n: n, L: L }); });
   return out;
@@ -391,7 +392,7 @@ function eventWatch(G, c, from, speed, spun) {   /* the race's special rule; aut
   if (!G.event) return []; var fx = EVENTS.filter(function (x) { return x.id === G.event; })[0].fx, N = T(G).N, n = 0, ev = [], p, k = 0, g = G.got;
   if (fx.lap1 && from < N && c.pos >= N && (g.lap1 || 0) < fx.lap1) { g.lap1 = (g.lap1 || 0) + 1; n = 1; }
   if (fx.fast && speed >= fx.fast) n = 1;
-  if (fx.pass && !spun) { for (p = from + 1; p < c.pos; p++) k += occ(G, p, c); if (k >= fx.pass) n = 1; }   /* cars on the spaces between where the turn began and where it ended */
+  if (fx.pass && !spun) { for (p = from + 1; p < c.pos; p++) k += G.cars.filter(function (o) { return o !== c && !gone(G, o) && o.pos % N === p % N; }).length; if (k >= fx.pass) n = 1; }   /* cars on the spaces between where the turn began and where it ended */
   if (fx.crossB && !spun) cornersIn(G, from, c.pos).forEach(function (q) { if (q.idx !== T(G).list[fx.crossB.corner].idx) return; var L = 'B' + Math.floor(q.p / N); if ((g[L] || 0) < fx.crossB.n) { g[L] = (g[L] || 0) + 1; n++; } });
   if (n && !c.legend && sponsor(G, c, n)) ev.push({ t: 'sponsor', car: c.i, n: n, why: 'event' }); return ev;
 }
@@ -423,9 +424,19 @@ function cardsRange(G, c, cards) {   /* for the preview while planning: lowest a
   cards.forEach(function (x) { var u = upgId(x) && UPG[upgId(x)], a, b; if (x === 'X') { r.lo++; r.hi += 4; return; } if (!u) { r.lo += +x; r.hi += +x; return; } a = u.vals ? u.vals[0] : u.sp; b = u.sp; r.lo += a + (u.plus || 0); r.hi += b + 4 * (u.plus || 0); SYMBOLS.forEach(function (y) { r[y[0]] += +u[y[0]] || 0; }); });
   return r;
 }
+function legendName(k) { return k < LEGEND_NAMES.length ? LEGEND_NAMES[k] : RIVAL_NAMES[k - LEGEND_NAMES.length]; }
+function legendDeck(G) { var g = G.leg, d = []; if (!g.lvl) return shuffle(G, LEGEND_CARDS.map(function (x, i) { return i; })); RIVAL_LEVELS[g.lvl].forEach(function (p) { for (var k = 0; k < 12; k++) d.push(p * 12 + k); }); return shuffle(G, d); }
+function rivalOn(G, col) {   /* what the open rival card says for a colour: corner number, top speed, star. G.soft (ours): each step takes 2 off the top speed, and any of them 1 off the corner number */
+  var g = G.leg, r, v; if (!g.lvl) { r = LEGEND_CARDS[g.card][col]; return { c: r[0], top: r[1] + G.legTop, star: false }; }
+  v = RIVAL_ROWS[g.card % 12][col]; return { c: Math.max(0, (v < 11 ? 0 : v < 15 ? 1 : v < 19 ? 2 : 3) - (G.soft ? 1 : 0)), top: v - 2 * (G.soft || 0), star: g.lvl > 1 && RIVAL_STARS[Math.floor(g.card / 12)].indexOf(v) >= 0 };
+}
+function archRivals(G, ch) {   /* a race: the two automated rivals in front on the grid. A season: none in race 1, then the two with the most points */
+  var a = ch ? (ch.race > 0 ? seasonTable(ch).map(function (r) { return r.i; }) : []) : G.grid; return a.filter(function (i) { return G.cars[i].legend; }).slice(0, 2);
+}
 function legendTurn(G, c) {   /* automated rival: one card a round for all of them. Past the rival line it takes the corner, before it it drives up to the corner */
   var ev = [], g = G.leg, a = c.pos, tk = T(G), end = total(G), p = a + 1, q, k;
-  if (g.round !== G.round) { if (!g.deck.length) g.deck = shuffle(G, LEGEND_CARDS.map(function (x, i) { return i; })); g.card = g.deck.pop(); g.round = G.round; ev.push({ t: 'legcard', car: c.i, card: g.card }); }
+  if (g.round !== G.round) { if (!g.deck.length) g.deck = legendDeck(G); g.card = g.deck.pop(); g.round = G.round; if (g.lvl > 1) { if (!g.adeck.length) { for (k = 0; k < 36; k++) g.adeck.push(k); shuffle(G, g.adeck); } g.ab = g.adeck.pop(); } ev.push({ t: 'legcard', car: c.i, card: g.card, ab: g.ab }); }
+  if (g.lvl) return ev.concat(rivalTurn(G, c));
   var d = LEGEND_CARDS[g.card][c.col], top = d[1] + G.legTop, next = cornersIn(G, a, a + 2 * tk.N)[0], to, way = 'top';
   if (!next) to = a + top;
   else {
@@ -435,6 +446,42 @@ function legendTurn(G, c) {   /* automated rival: one card a round for all of th
   }
   to = landing(G, c, to); ev.push({ t: 'play', car: c.i, cards: [{ card: 'L', v: to - a }], speed: to - a, way: way }, { t: 'move', car: c.i, from: a, to: to });
   c.pos = to; if (to !== a) { c.tie = G.tick++; park(G, c); } return ev.concat(eventWatch(G, c, a, 0), fullEnd(G, c));
+}
+function abilitiesOf(G, c) { var g = G.leg, a = g.lvl > 1 && g.ab != null ? abilityCard(g.ab) : null; return { star: a && rivalOn(G, c.col).star ? a[0] : '', arch: a && g.arch.indexOf(c.i) >= 0 ? a[1] : '' }; }
+/* box 4: like the base rival, with abilities. The number first (throttle, speed2 and reckless change it), then the single steps (last car, a star that cannot be used) and the draft
+   in the order that brings it furthest, the slipstream at the very end */
+function rivalTurn(G, c) {
+  var a = c.pos, tk = T(G), r = rivalOn(G, c.col), A = abilitiesOf(G, c), has = function (x) { return A.star === x || A.arch === x; }, next = cornersIn(G, a, a + 2 * tk.N)[0], way = 'top', to, q, k, line, best = null, i, ev, used = [];
+  c.across = false; var top = r.top, land = function (t) { return has('nimble') ? t : landing(G, c, t); };
+  if (next) { k = tk.list.map(function (y) { return y.idx; }).indexOf(next.idx); var legs = TRACKDEFS[G.track].legs; line = next.p - (legs ? legs[k] : LEGEND_LINE); }
+  if (next && a >= line) {
+    way = 'corner'; if (has('speed2')) used.push('speed2'); if (has('reckless')) used.push('reckless');
+    to = a + next.limit + r.c + (has('speed2') ? 2 : 0); q = cornersIn(G, a, to)[1 + aggrAt(G, a) + (has('reckless') ? 1 : 0)]; if (q) to = q.p - 1;
+  } else {
+    if (has('throttle')) { used.push('throttle'); top = 20; }
+    if (!next || a + top < next.p) to = a + top; else { way = 'line'; to = Math.max(a, next.p - 1 - (has('throttle') ? 0 : r.c)); }
+  }
+  to = land(to); var help = G.adr.indexOf(c.i) >= 0 ? 1 : 0, lost = A.star === 'throttle' && way === 'corner' ? 1 : 0, spot = c.spot, side = c.side || 0; c.side = 0;   /* off the shoulder, if it stood there */
+  for (i = 0; i <= help + lost; i++) {   /* i = single steps before the draft */
+    c.pos = to; ev = []; var left = help + lost, one = function (why) { var p = land(c.pos + 1); if (p > c.pos) { ev.push({ t: 'step', car: c.i, why: why, from: c.pos, to: p }); c.pos = p; } }, steps = (help ? ['last'] : []).concat(lost ? ['star'] : []), j = 0;
+    for (; j < i; j++) one(steps[j]);
+    if (has('draft')) { var D = 1; while (D < 5 && !occ(G, c.pos + D, c)) D++; if (D > 1 && D < 5) { ev.push({ t: 'draft', car: c.i, n: D - 1, from: c.pos, to: c.pos + D - 1 }); c.pos += D - 1; } else if (A.star === 'draft') one('star'); }
+    for (; j < left; j++) one(steps[j]);
+    if (has('slip')) { c.pl2 = { slips: [] }; var o = slipOpts(G, c); c.pl2 = null; if (o.length) { o = o[o.length - 1]; ev.push({ t: 'slip', car: c.i, from: c.pos, to: o.L, n: o.n }); c.pos = o.L; } else if (A.star === 'slip') one('star'); }
+    if (!best || c.pos > best.pos) best = { pos: c.pos, ev: ev };
+    if (!has('draft')) break;
+  }
+  c.pos = best.pos; if (best.ev.some(function (e) { return e.t === 'slip'; })) c.stats.slips++;
+  ev = [{ t: 'play', car: c.i, cards: [{ card: 'L', v: to - a }], speed: to - a, way: way }]; used.forEach(function (x) { ev.push({ t: 'abil', car: c.i, id: x }); });
+  ev.push({ t: 'move', car: c.i, from: a, to: to }); ev = ev.concat(best.ev);
+  if (c.pos !== a) {
+    c.tie = G.tick++; var N = tk.N, here = G.cars.filter(function (y) { return y !== c && !gone(G, y) && y.pos % N === c.pos % N; }), full = occ(G, c.pos, c);
+    if (has('nimble') && full) {   /* a free spot: the inside one, the other car moves over. None: beside the road */
+      c.spot = 0; ev.push({ t: 'abil', car: c.i, id: 'nimble' }); if (full > 1) c.side = 1 + here.reduce(function (m, y) { return Math.max(m, y.side || 0); }, 0); else here.forEach(function (y) { if (!y.side) y.spot = 1; });
+    } else park(G, c);
+  } else { c.spot = spot; c.side = side; }
+  if (has('impede') && !c.side) { c.across = true; ev.push({ t: 'abil', car: c.i, id: 'impede' }); }
+  return ev.concat(eventWatch(G, c, a, 0), fullEnd(G, c));
 }
 function fullCheck(G, c, bad) {
   var all = c.deck.concat(c.disc, c.hand, c.play, c.plan ? c.plan.cards : []), n = function (f) { return all.filter(f).length; };
@@ -447,13 +494,13 @@ function fullCheck(G, c, bad) {
 
 /* ---- the season: 3, 3 or 4 races, or 'own' = the four circuits in any order, each with one of its events ---- */
 function seasonNew(o) {   /* o: season 1 | 2 | 3 | 'own', n drivers, humans, legends, set 'regular' | 'advanced' | 'all', seed */
-  var S = { rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0 }, exp = typeof EXP_STRESS === 'undefined' ? [] : boxes((o.exp || []).concat(o.season > 3 ? o.season - 3 : [])), se = seats(o.n, o.legends, exp), nl = se.nl, n = se.n, hum = o.humans == null ? 1 : o.humans, ids, pool = DRIVERS.concat(exp.map(function (b) { return EXP_DRIVERS[b - 1]; })), di = shuffle(S, pool.slice(hum)), rows = [], cols = carCols(n, nl, exp);
+  var S = { rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0 }, exp = typeof EXP_STRESS === 'undefined' ? [] : boxes((o.exp || []).concat(o.season > 3 ? o.season - 3 : [])), se = seats(o.n, o.legends, exp), nl = se.nl, n = se.n, hum = o.humans == null ? 1 : o.humans, ids, pool = DRIVERS.concat(carBoxes(exp).map(function (b) { return EXP_DRIVERS[b - 1]; })), di = shuffle(S, pool.slice(hum)), rows = [], cols = carCols(n, nl, exp);
   if (o.season === 'own') ids = shuffle(S, ['canyon', 'moor', 'riviera', 'lagoon'].concat(Object.keys(TRACKDEFS).filter(function (t) { return exp.indexOf(TRACKDEFS[t].exp) >= 0; }))).slice(0, 4).map(function (t) { return shuffle(S, EVENTS.filter(function (e) { return e.track === t && (!e.exp || exp.indexOf(e.exp) >= 0); }))[0].id; });
   else ids = EVENTS.filter(function (e) { return e.season === (o.season || 1); }).map(function (e) { return e.id; });
-  for (var i = 0; i < n + nl; i++) { var d = i < hum ? pool[i] : di[i - hum]; rows.push({ i: i, col: cols[i], name: i < n ? d.name : LEGEND_NAMES[i - n], drv: i < n ? d.id : 'legend' + (i - n), human: i < hum, legend: i >= n, pts: 0, wins: 0, last: 99, res: [], upg: [], spon: [], before: 0 }); }
-  return { full: 1, season: o.season || 1, set: o.set || 'regular', events: ids, race: 0, n: n, humans: hum, legends: nl, rows: rows, pool: garageCards(o.set || 'regular', exp), rs: S.rs, exp: exp };
+  for (var i = 0; i < n + nl; i++) { var d = i < hum ? pool[i] : di[i - hum]; rows.push({ i: i, col: cols[i], name: i < n ? d.name : legendName(i - n), drv: i < n ? d.id : 'legend' + (i - n), human: i < hum, legend: i >= n, pts: 0, wins: 0, last: 99, res: [], upg: [], spon: [], before: 0 }); }
+  return { full: 1, season: o.season || 1, set: o.set || 'regular', events: ids, race: 0, n: n, humans: hum, legends: nl, rows: rows, pool: garageCards(o.set || 'regular', exp), rs: S.rs, exp: exp, rlvl: o.rlvl, arch: !!o.arch, soft: o.soft };
 }
-function seasonRace(ch, o) { o = o || {}; return newGame({ event: ch.events[ch.race], season: ch, garage: ch.set, weather: true, road: true, legends: ch.legends, legTop: o.legTop, exp: ch.exp, n: ch.n, humans: ch.humans, diff: o.diff, seed: o.seed != null ? o.seed : (ch.rs + ch.race * 7919) >>> 0 }); }
+function seasonRace(ch, o) { o = o || {}; return newGame({ event: ch.events[ch.race], season: ch, garage: ch.set, weather: true, road: true, legends: ch.legends, legTop: o.legTop, rlvl: ch.rlvl, arch: ch.arch, soft: ch.soft, exp: ch.exp, n: ch.n, humans: ch.humans, diff: o.diff, seed: o.seed != null ? o.seed : (ch.rs + ch.race * 7919) >>> 0 }); }
 function seasonAward(ch, G) {   /* points, then what the drivers keep: garage cards and unused sponsor cards */
   var fx = EVENTS.filter(function (e) { return e.id === G.event; })[0].fx;
   G.rank.forEach(function (ci, k) { var r = ch.rows[ci], c = G.cars[ci]; r.pts += c.out ? 0 : (CHAMP_PTS[k] || 0) + (k === 0 ? fx.win || 0 : 0) + (k < 3 ? fx.podium || 0 : 0); if (!k && !c.out) r.wins++; r.last = k + 1; r.res.push(c.out ? 'out' : k + 1); r.upg = c.upg.slice(); r.spon = c.deck.concat(c.disc, c.hand).map(upgId).filter(function (u) { return u && UPG[u].once; }); });
@@ -462,7 +509,7 @@ function seasonAward(ch, G) {   /* points, then what the drivers keep: garage ca
 function seasonTable(ch) { return ch.rows.slice().sort(function (a, b) { return (b.pts - a.pts) || (a.last - b.last) || (a.i - b.i); }); }   /* level on points: the better place in the last race */
 function seasonOver(ch) { return ch.race >= ch.events.length; }
 function seasonNext(ch, season, keep) {   /* the next season with the same drivers: everybody keeps ONE garage card (keep[i] for a human; computers keep their best). before = points of earlier seasons */
-  var nx = seasonNew({ season: season, n: ch.n, humans: ch.humans, legends: ch.legends, set: ch.set, seed: ch.rs, exp: ch.exp });
+  var nx = seasonNew({ season: season, n: ch.n, humans: ch.humans, legends: ch.legends, set: ch.set, seed: ch.rs, exp: ch.exp, rlvl: ch.rlvl, arch: ch.arch, soft: ch.soft });
   nx.rows.forEach(function (r, i) {
     var a = ch.rows[i], w = { upg: [] }; r.name = a.name; r.drv = a.drv; r.before = a.before + a.pts; if (a.legend || !a.upg.length) return;
     var id = keep && a.upg.indexOf(keep[i]) >= 0 ? keep[i] : a.upg.slice().sort(function (x, y) { return garageWorth(null, w, y) - garageWorth(null, w, x); })[0]; r.upg = [id]; nx.pool.splice(nx.pool.indexOf(id), 1);

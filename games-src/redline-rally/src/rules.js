@@ -11,7 +11,7 @@
   };
   var rows = function (list, f) { return list.map(function (k) { return f(k); }); };
   /* the boxes the reader has: those of the running race, on the title those switched on. A page, a word or a card of another box is not in the book */
-  var has = function (b) { var t = document.querySelector('#title'); return ((t && t.hidden && G ? G.exp : UI.set.exp) || []).indexOf(b) >= 0; }, any = function () { return has(1) || has(2) || has(3); }, on = function (b) { return function () { return has(b); }; };
+  var has = function (b) { var t = document.querySelector('#title'); return ((t && t.hidden && G ? G.exp : UI.set.exp) || []).indexOf(b) >= 0; }, any = function () { return has(1) || has(2) || has(3); }, some = function () { return any() || has(4); }, on = function (b) { return function () { return has(b); }; };
   var symRows = function (from, to) { return SYMBOLS.filter(function (y) { return !y[5] || has(y[5]); }).slice(from, to).map(function (y) { return [y[1], y[2].replace(/#/g, 'n').replace('(s)', 's') + (y[3] ? ' <b>Must.</b>' : '')]; }); };
 
   /* the added boxes: cards and season straight from the data */
@@ -128,7 +128,7 @@
       ['row', rbCar(5), 'One card a round', 'It moves them all. Each colour has a corner number (0 to 3) and a top speed.'],
       ['line', 'Past the yellow line: the corner limit plus the number.'],
       ['line', 'Before the line: top speed, or up to the numbered space before the corner.'],
-      ['line', 'They never cross two corners at once, never pay heat and never slipstream.']], size: [96, 66] },
+      ['line', 'They never cross two corners at once, never pay heat and never slipstream' + (has(4) ? '. With the box [[rivals|Rivals]] some of that changes.' : '.')]], size: [96, 66] },
     { id: 'season', title: 'Season', blocks: [
       ['line', '3 or 4 races, each with an event.'],
       ['line', 'One new garage card before each race; the last on the grid may swap one.'],
@@ -147,12 +147,12 @@
       ['heading', 'Less heat'],
       ['line', 'Start with 1 or 2 heat less than the others.'],
       ['note', 'Both are in <b>Change race</b>.']] },
-    { id: 'boxes', on: any, title: 'The added boxes', blocks: [
+    { id: 'boxes', on: some, title: 'The added boxes', blocks: [
       ['line', 'Switch each on or off in <b>Change race</b>. They all work together.'],
-      ['line', 'Each one brings 2 circuits, a car, 12 garage cards, 7 sponsor cards and a season.'],
+      ['line', (any() ? 'A box with circuits brings 2 of them, a car, 12 garage cards, 7 sponsor cards and a season. ' : '') + (has(4) ? 'Rivals brings 36 rival cards, 36 trick cards and 21 sponsor cards.' : '')],
       ['row', rbSign(4, '#2f7be0'), 'Blue signs', 'Two corner lines close together. Pay for each. They share one road sign; the press stands at the second.'],
       ['row', rbCar(5), 'Arrows by the road', 'An automated rival that starts there may cross one more corner for each arrow.'],
-      ['note', [[1, 'rain|Rain'], [2, 'tunnels|Tunnels'], [3, 'gravel|Gravel']].filter(function (q) { return has(q[0]); }).map(function (q) { return '[[' + q[1] + ']]'; }).join(', ') + '.']], size: [72, 80] },
+      ['note', [[1, 'rain|Rain'], [2, 'tunnels|Tunnels'], [3, 'gravel|Gravel'], [4, 'rivals|Rivals']].filter(function (q) { return has(q[0]); }).map(function (q) { return '[[' + q[1] + ']]'; }).join(', ') + '.']], size: [72, 80] },
     { id: 'rain', on: on(1), title: 'Box: Rain', blocks: [
       ['row', rbGate(2), 'Water', 'Your turn starts on it: one gear down costs 1 heat, two cost 2. Driving through is free.'],
       ['row', rbCard('u:s6'), 'Deep cool', 'Heat goes from your discard straight into the engine. It works where cooling does not.'],
@@ -175,6 +175,26 @@
       ['note', '[[gravelc|Its cards]], [[gravels|its season]].']], size: [72, 80] },
     { id: 'gravelc', on: on(3), title: 'Gravel: the cards', blocks: boxCards(3) },
     { id: 'gravels', on: on(3), title: 'Gravel: season 6', blocks: boxSeason(3) },
+    { id: 'rivals', on: on(4), title: 'Box: Rivals', blocks: [
+      ['row', rbCar(9), 'Up to 12 cars', 'Choose <b>Automated</b> rivals under Full race or Season. The cards of this box take the place of the old ones.'],
+      ['line', 'An automated rival at the back drives 1 further. With 5 or more cars: the last two.'],
+      ['table', [['Level', 'Cards', 'Stars'], ['1', 'one pack', 'do nothing'], ['2', 'green', '2 of 12 colours'], ['3', 'green and yellow', '2 or 4'], ['4', 'yellow', '4'], ['5', 'yellow and red', '4 or 6'], ['6', 'red', '6']]],
+      ['line', '<b>Rivals drive:</b> Hard is the card as printed. Normal and Easy are ours: top speed 4 or 6 lower, corner number 1 lower.'],
+      ['note', '[[tricks|Tricks]], [[arch|arch-rivals]], [[rivalss|its sponsor cards]].']], size: [96, 66] },
+    { id: 'tricks', on: on(4), title: 'Rivals: tricks', blocks: [
+      ['line', 'From level 2 a trick card lies open each round. Every rival with a star on its colour uses the trick on the left.'],
+      ['line', 'It cannot use it? Then it drives 1 further.'],
+      ['table', [['Trick', 'What it does']].concat(Object.keys(ABILITIES).map(function (k) { return ABILITIES[k]; }))],
+      ['line', 'Several at once: in the order that brings it furthest, the slipstream last.']] },
+    { id: 'arch', on: on(4), title: 'Rivals: arch-rivals', blocks: [
+      ['line', 'Two automated rivals who use the trick on the right side of the card every round, star or not. The same trick twice counts once.'],
+      ['row', rbCar(1), 'One race', 'The two in front on the grid.'],
+      ['row', rbCar(4), 'Season', 'None in the first race. Then the two with the most points.'],
+      ['note', 'Switch them on where you choose the level.']], size: [96, 66] },
+    { id: 'rivalss', on: on(4), title: 'Rivals: sponsor cards', blocks: [
+      ['table', [['Card', 'What it does']].concat(SPONSOR.filter(function (q) { return q[4] === 4; }).map(function (q) { return [q[1], UPG[q[0]].txt]; }))],
+      ['line', 'Seven of each. They join the sponsor cards of every season driven with this box.'],
+      ['note', 'The numbers of the rival cards and all rules are the published ones. Half of the rows and most pairs on the trick cards are ours: their list is not public.']] },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'All names, drawings and words are ours. So are the three short circuits.'],
       ['line', 'The four full circuits, garage cards, weather, road signs, rival cards and events follow the published numbers.'],
