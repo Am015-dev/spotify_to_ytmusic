@@ -155,10 +155,10 @@ document.addEventListener('click',e=>{if(!G||BF.pick!=null||BF.drag)return;const
   else rdTip(pl,`Treasure deck: ${G.tr.length} cards left, ${G.td.length} thrown away.`)});
 // phone: a tap on the board outside an open panel closes the panel (and does nothing else), like any phone sheet
 document.addEventListener('pointerdown',e=>{if(!document.documentElement.classList.contains('ph')||typeof GX==='undefined'||!GX.open||!G)return;if(e.target.closest('.gx-drawer,.gx-bar,.dlg,#modal,.gx-reopen'))return;GX.close();BF.eat=Date.now()+450},true);
-// ---- laptop: the line and its buttons lie between the table and my hand; a card opens next to the place I touched ----
+// ---- laptop: the line and its buttons lie between the table and my hand; a card opens next to the place I touched, on the side of the middle ----
 function rdBar(){const R=document.documentElement;if(R.classList.contains('ph'))return;const m=document.querySelector('.mine'),d=document.querySelector('.gx-dock');if(!m||!d)return;
   R.style.setProperty('--dockh',d.offsetHeight+'px');R.style.setProperty('--mineh',m.offsetHeight+'px')}
 (function(){let at=null;addEventListener('pointerdown',e=>{if(!e.target.closest('.gx-drawer'))at={x:e.clientX,y:e.clientY}},true);
   const _r=render;render=function(){const x=_r.apply(this,arguments);rdBar();return x};addEventListener('resize',()=>setTimeout(rdBar,480));
   const _s=GX.show;GX.show=function(id){const r=_s.apply(this,arguments),e=id==='dkCard'&&document.getElementById(id);if(e){const on=at&&!document.documentElement.classList.contains('ph');e.classList.toggle('near',!!on);
-    if(on){const w=e.offsetWidth,h=e.offsetHeight,bar=document.querySelector('.gx-bar').offsetHeight+8;e.style.setProperty('--nx',Math.max(8,Math.min(innerWidth-w-8,at.x-w/2))+'px');e.style.setProperty('--ny',Math.max(bar,Math.min(innerHeight-h-8,at.y-h*.6))+'px')}}return r}})();
+    if(on){const w=e.offsetWidth,h=e.offsetHeight,bar=document.querySelector('.gx-bar').offsetHeight+8;e.style.setProperty('--nx',Math.max(8,Math.min(innerWidth-w-8,at.x+(innerWidth/2-at.x)*.6-w/2))+'px');e.style.setProperty('--ny',Math.max(bar,Math.min(innerHeight-h-8,at.y-h*.6))+'px')}}return r}})();

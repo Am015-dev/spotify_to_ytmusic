@@ -1,12 +1,12 @@
 {
  "slug": "doorkick-dungeon",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "46d78287",
+ "commit": "55b5553e",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 338,
-   "far": 6,
+   "median": 319,
+   "far": 5,
    "worst": 1147,
    "jumps": 58,
    "scrolled": 0
@@ -23,7 +23,7 @@
  "next": {
   "pictures": 10,
   "waits": 77,
-  "silent": 11
+  "silent": 0
  },
  "emptyTouch": 2.6,
  "random": {

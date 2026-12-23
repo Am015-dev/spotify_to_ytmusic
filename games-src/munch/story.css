@@ -218,3 +218,6 @@ html.rd.rd.rd:not(.ph) #prompt.p2cap .p2av{width:34px;height:34px}
 html:not(.ph) #dkCard.near{left:var(--nx);right:auto;top:var(--ny)}
 /* a low screen (1366x768): line and buttons in one row, the table keeps its height */
 @media (max-height:900px){html.rd.rd.rd:not(.ph) #prompt:not(:has(>.sellbar)){flex-wrap:nowrap!important;min-height:52px}html.rd.rd.rd:not(.ph) #prompt.bfq{flex-wrap:wrap!important}html.rd.rd.rd:not(.ph) #prompt:not(.p2cap):not(.bfq)>.bfline{flex:0 1 auto!important}html.rd.rd.rd:not(.ph) #prompt::after{display:none}}
+/* phone: the main button stands on the right, where Continue and the pop-up's X are */
+html.ph-p #prompt:not(.bfq) .acts.main .btn:is(.primary,.pulse){order:2}
+html.rd.ph-p #prompt .fbtns{flex-direction:row-reverse!important}
