@@ -1,4 +1,40 @@
 {
  "slug": "tidewake",
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "commit": "656e49e9",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 486,
+   "far": 9,
+   "worst": 1597,
+   "jumps": 54,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 172,
+   "far": 4,
+   "worst": 601,
+   "jumps": 55,
+   "scrolled": 2
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 76,
+  "silent": 22,
+  "right": 9,
+  "who": "a fresh reader who saw only the ten pictures"
+ },
+ "emptyTouch": 40.8,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 27.5,
+  "easy": 27.5,
+  "hint": 42.5,
+  "empty": 1.1,
+  "decisions": 265
+ }
 }

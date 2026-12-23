@@ -89,7 +89,7 @@ function caption(side,t,ids){const bn=(n,k)=>byN(n,k,ids);let m;const S=n=>{cons
   if(m=t.match(/^(.+) is stressed and can't take/))return {h:`${S(m[1])} is ${tok('stress')} stressed: no action`,a:id(m[1])};
   if(m=t.match(/^(.+) flies a red maneuver/))return firstStress()?{h:`${tok('stress')} Stress: no actions until a green move`,a:id(m[1]),ms:5000}:{h:`Hard move: ${S(m[1])} takes ${tok('stress')} stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies a green maneuver and clears/))return {h:`Easy move: ${S(m[1])} clears ${tok('stress')} stress`,a:id(m[1])};
-  if(m=t.match(/^(.+) (?:lands on|flies through) an asteroid: rolls (\w+)/))return {h:`${S(m[1])} hits a rock: ${m[2]==='hit'?'1 damage':m[2]==='crit'?'critical damage':'no damage'}`,a:id(m[1])};
+  if(m=t.match(/^(.+) (?:lands on|flies through) (?:an asteroid|the wreck): rolls (\w+)/))return {h:`${S(m[1])} hits a rock: ${m[2]==='hit'?'1 damage':m[2]==='crit'?'critical damage':'no damage'}`,a:id(m[1])};
   if(m=t.match(/^(.+) flies into a debris cloud/))return {h:`${S(m[1])} hits debris: 1 stress`,a:id(m[1])};
   if(m=t.match(/^(.+) flies off the battlefield/))return {h:`${S(m[1])} flew off the mat: lost`,a:id(m[1])};
   if(m=t.match(/^(.+) is destroyed!/))return {h:`${S(m[1])} is destroyed!`,a:id(m[1])};

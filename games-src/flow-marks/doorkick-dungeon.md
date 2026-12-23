@@ -86,9 +86,9 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | Epic powers: Human, 4 classes, 3 races of the base box | 8 |  | missing |
-| ? | Epic powers: Orc, Gnome, Bard, Ranger | 4 |  | missing |
-| ? | Epic steed | 1 |  | missing |
+| ? | Epic powers: Human, 4 classes, 3 races of the base box | 8 |  | in |
+| ? | Epic powers: Orc, Gnome, Bard, Ranger | 4 |  | in |
+| ? | Epic steed | 1 |  | in |
 
 ## x5: Shifting Cellars
 
@@ -102,12 +102,23 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x6: Stacked Decks
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+12 rows need pictures. Prompts ready: 75. Pictures in: 0. Prompt cards: `xf-again`, `xf-almost`, `xf-aunt2`, `xf-bouncy`, `xf-bus`, `xf-career`, `xf-cells`, `xf-charm`, `xf-cheese`, `xf-chips`, `xf-classic`, `xf-cutout`, `xf-decide`, `xf-double2`, `xf-double3`, `xf-drafty`, `xf-duvet`, `xf-eleven`, `xf-everyone`, `xf-family`, `xf-fine`, `xf-friends`, `xf-fur`, `xf-fuse`, `xf-gifted`, `xf-gilt`, `xf-grave`, `xf-grim`, `xf-grin`, `xf-gums`, `xf-gym`, `xf-hamper`, `xf-headache`, `xf-heel`, `xf-huge`, `xf-jobs`, `xf-legal`, `xf-loud`, `xf-love`, `xf-maths`, `xf-mine`, `xf-moths`, `xf-nails`, `xf-nonstick`, `xf-notes`, `xf-penny`, `xf-plain`, `xf-pocket`, `xf-pointy`, `xf-puppet`, `xf-rare`, `xf-rather`, `xf-screen`, `xf-scribble`, `xf-sequel`, `xf-shopkeeper`, `xf-silly`, `xf-skills`, `xf-snacks`, `xf-soapy`, `xf-talent`, `xf-theme`, `xf-three`, `xf-tin`, `xf-tipsy`, `xf-tiptoe`, `xf-toecap`, `xf-tomorrow`, `xf-toysoldiers`, `xf-tracks`, `xf-twohands`, `xf-very`, `xf-very2`, `xf-voucher`, `xf-whiff`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Door cards | 70 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Treasure cards | 42 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Copies of cards from the base box and earlier sets | 18 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Cards for three or more races or classes | 8 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Guest cards for several monsters | 4 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Early epic cards | 3 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Monsters | 11 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Monster boosts | 20 | person or creature, 1:1 (Flow 1:1) | ours |
+| ? | Boosts of boosts | 6 |  | ours |
+| **FLOW** | Curses | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Item boosters | 11 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Stronger cheat cards | 4 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Level cards | 4 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Items, one-shots and other treasures | 21 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | All cards of the set | 112 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x7: Hooves and Scales
 

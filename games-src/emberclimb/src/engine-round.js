@@ -60,7 +60,7 @@
   // start of the turn after the die: powers first, then (round 1) the start-of-fight relics
   function sot(h) {
     var p = h.pw, o = []; if (p.ritual) o.push(['str', p.ritual]); if (p.blades) o.push(['shiv', p.blades]); if (p.noxious) o.push(['foe', ['poison', p.noxious]]); if (p.noxrow) o.push(['rowpoison', p.noxrow]); if (p.study && h.stance === 'c') o.push(['draw', p.study]); if (p.tools) o.push(['draw', p.tools], ['disc', p.tools, p.tools]);
-    if (p.storm) for (var i = 0; i < p.storm; i++) o.push(['chan', 'L']); if (p.deva) o.push(['mir', p.deva]); if (p.devotion) { o.push(['mir', 1], ['draw', 1]); if (!--p.devotion) delete p.devotion; } if (p.mayhem) o.push(['playtop', p.mayhem, 0]); if (p.wraith && h.wr) { if (!--p.wraith) delete p.wraith; } h.wr = p.wraith ? 1 : 0;
+    if (p.storm) for (var i = 0; i < p.storm; i++) o.push(['chan', 'L']); if (p.deva) o.push(['mir', p.deva]); if (p.devotion) { o.push(['mir', 1], ['draw', 1]); if (!--p.devotion) delete p.devotion; } if (p.mayhem) o.push(['playtop', p.mayhem, 0]); if (p.wraith && h.wr) { if (!--p.wraith) delete p.wraith; } h.wr = p.wraith ? 1 : 0; xsot(h, o);
     if (G.b.turn === 1) h.rel.forEach(function (r) { var d = D.RELICS[r]; if (d.sc) { o.push(['relfx', r]); o = o.concat(d.sc); } }); run(h, o.map(function (x) { return x; }));
   }
   var exec1 = exec; exec = function (h, o, f) { if (o[0] === 'relfx') rel(h, o[1]); else if (o[0] === 'bombs') { alive().forEach(function (e) { rawHit(e, o[1]); }); if (h.pw) { delete h.pw.bomb; delete h.pw.bombT; } } else exec1(h, o, f); };
@@ -101,7 +101,7 @@
   function powOps(h, k) { h.tn['p' + k] = 1; return [aim(k === 'combust' ? ['rawrow', h.pw.combust] : ['raw', h.pw.hymn * (h.stance === 'w' ? 2 : 1)])]; }
   function eot2(h) {
     var hi = hx(h); if (h.stance === 'w') { fx('hitme', hi, 1, 'wrath'); hurtHero(h, 1); }
-    h.hand.slice().forEach(function (c) { var q = D.CARDS[c.id].eot; if (!q || h.dead || G.scr !== 'battle' || (q.few && h.hand.length > q.few)) return; if (q.blk) h.blk = Math.max(0, h.blk - q.blk); if (q.dmg) { fx('hitme', hi, q.dmg, 'burn'); hurtHero(h, q.dmg); } if (q.hp) { fx('hitme', hi, q.hp, 'price'); loseHp(h, q.hp); } if (q.weak) addSt(h, 'weak', q.weak); if (q.vuln) addSt(h, 'vuln', q.vuln); }); if (G.scr !== 'battle') return;
+    h.hand.slice().forEach(function (c) { var q = D.CARDS[c.id].eot; if (q && c.id === 'burn' && h.k === 'f' && G.scr === 'battle') { run(h, [['flame', 1]]); return; } if (!q || h.dead || G.scr !== 'battle' || (q.few && h.hand.length > q.few)) return; if (q.blk) h.blk = Math.max(0, h.blk - q.blk); if (q.dmg) { fx('hitme', hi, q.dmg, 'burn'); hurtHero(h, q.dmg); } if (q.hp) { fx('hitme', hi, q.hp, 'price'); loseHp(h, q.hp); } if (q.weak) addSt(h, 'weak', q.weak); if (q.vuln) addSt(h, 'vuln', q.vuln); }); if (G.scr !== 'battle') return;
     var keep = []; h.hand.splice(0).forEach(function (c) { var fl = eff(c).fl; delete c.free; delete c.kept; if (c.kp || fl.indexOf('t') >= 0) { delete c.kp; c.kept = 1; keep.push(c); } else if (fl.indexOf('e') >= 0) exhaust(h, c); else h.disc.push(c); }); if (G.scr !== 'battle') return; h.hand = keep.concat(h.hand); if (h.sT) { h.st.str = Math.max(0, st(h, 'str') - h.sT); h.sT = 0; }
   }
   function poisonTick() { alive().forEach(function (e) { var p = st(e, 'poison'); if (G.scr === 'battle' && !e.dead && p > 0) foeLose(e, p, p, 0, '', 'poison'); }); check(); }   // end of the heroes' turn: 1 HP per token, Block does not help, tokens stay

@@ -474,5 +474,88 @@
    "over": "!!S.G.over",
    "won": "S.G.winner===0"
   }
+ },
+ "wildhaven": {
+  "play": "Play, Start game as offered: one rival on Normal, basic map, all extras on",
+  "start": [
+   "#wh-start",
+   "#wh-qstart"
+  ],
+  "line": "body:not(:has(#wht-turnpill)) .wht-line,#wht-turnpill .wht-pilltx",
+  "lit": ".wht-lit,[data-legal],.wht-liftgo",
+  "go": "#wht-turnpill,.wh-evopt",
+  "can": ".wht-board .wh-ghost",
+  "pop": ".gx-drawer.on",
+  "pri": ".wht-prim,.wht-liftgo,.wh-primary",
+  "skip": "^(menu|hint|rules|words|undo|advisor)",
+  "mine": "!!window.WHP&&!!WHP.game()&&!WHP.game().over&&(WHP.idle()||WHP.state().aiTap)",
+  "move": "[WHP.game().turn,(WHP.game().log||[]).length]",
+  "over": "!!window.WHP&&!!WHP.game()&&!!WHP.game().over",
+  "sim": {
+   "init": "return {G:WH.newGame({players:2,seats:[{ai:null,name:'You'},{ai:level,name:'Juniper'}],seed:seed,first:seed%2,map:'A',maps:['A','A'],sets:{sea:1,guests:1,maps:1}})}",
+   "mine": "WH.toMove(S.G)===0",
+   "legal": "WH.legal(S.G)",
+   "rival": "WHAI.choose(S.G,level)",
+   "hint": "WHAI.choose(S.G,'hard')",
+   "apply": "WH.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "!!S.G.over&&WH.score(S.G)[0]>WH.score(S.G)[1]"
+  }
+ },
+ "tidewake": {
+  "play": "Play, Set sail: the full game as offered (two computer rivals on Medium, all four extras)",
+  "start": [
+   "#quickgo",
+   "#startbtn"
+  ],
+  "line": "#pc:not([hidden]) h4, #ps .ps-line",
+  "lit": "#ov .opip.pickable, #ps .pt.sel[data-a=card]",
+  "can": "#ps .pt[data-a=card]",
+  "go": "#ps [data-a=roll], #ps [data-a=place], #ps [data-a=rot], #ps [data-a=cannon], #ps [data-a=gate], #ps [data-a=pass], #ps [data-a=target], #ps [data-ph=showover], #ppop [data-a=startmark], #ppop [data-ph=othermark], #ppop [data-a=place], #ppop [data-a=rot], #ppop [data-a=card]",
+  "pop": "#twgoal, #pc:not([hidden])",
+  "pri": ".pri",
+  "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|faster|stop|set it aside|a plan|take my move back|close|×|new game|see board)",
+  "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&(!!UI.rollWait||!UI.busy&&sideToAct()>=0&&G.seats[sideToAct()].human)",
+  "move": "[G.turn,G.cur,G.sp,G.phase]",
+  "over": "typeof G!=='undefined'&&!!G&&!!G.over&&!UI.busy",
+  "sim": {
+   "init": "UI.sim=true;newGame({seed:seed,players:3,exp:{rift:1,wave:1,maelstrom:1,cannon:1},level:level==='easy'?'easy':'normal',seats:['human','ai','ai']});return {}",
+   "mine": "sideToAct()===0",
+   "legal": "validMoves(0)",
+   "rival": "aiMove(sideToAct())",
+   "hint": "aiMove(0,'hard')",
+   "apply": "return performMove(m).success?0:false",
+   "over": "!!G.over",
+   "won": "(G.over.win||[]).indexOf(0)>=0"
+  }
+ },
+ "vinegrave": {
+  "play": "Play: the full game, as offered (one computer rival on Normal, every extra box on, as the title starts it)",
+  "start": [
+   "[data-a=start]"
+  ],
+  "line": "#prompt",
+  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow",
+  "can": "#map .site,#track,#hand .cd,#row .cd,#stallB",
+  "go": "#slip [data-a=mv],#slip [data-a=chain],#slip [data-a=chpick],#slip [data-a=keep],#slip [data-a=passgo],#slip [data-a=freepass],#passw button",
+  "goWaits": false,
+  "pop": "#qbox:not([hidden]),#stagec:not([hidden]),#fx:not([hidden]),#pass:not([hidden])",
+  "popline": "#qbox h3:not(:has(~ .ch ~ .hl)),#qbox h3:has(~ .ch ~ .hl) + p",
+  "pri": ".go",
+  "skip": "^(menu|hint|undo|rules|help|close|cancel|back$|take my last|show the rival|a plan|skip|×)",
+  "mine": "!!window.G&&!!window.UI&&UI.started&&G.phase==='play'&&!UI.busy&&VG.actor(G)===UI.view",
+  "move": "[G.turns,G.round]",
+  "over": "!!window.G&&G.phase==='over'",
+  "sim": {
+   "init": "var V=VG.V,L=V.LEADS.concat(V.LEADS5.slice(0,2)),o={np:2,seed:seed,first:'draw',side:1,seats:[{name:'You'},{name:'Tamsin Reed',ai:level,style:'research'}]},b=boxOpts(),r=VG.newGame(Object.assign(o,b,(b.lead4||b.lead5)?{leaders:[L[seed%L.length]]}:{}));return {G:r}",
+   "mine": "VG.actor(S.G)===0",
+   "legal": "VG.moves(S.G)",
+   "rival": "VAI.choose(S.G,level)||{t:'pass'}",
+   "hint": "if(S.G.q)return VAI.choose(S.G,'normal');var P=VAI.plan(S.G,0,'mixed',1);return P.length?P[0].seq[0]:{t:'pass'}",
+   "apply": "return VG.apply(S.G,m)",
+   "over": "S.G.phase==='over'",
+   "won": "[].concat(S.G.winner).indexOf(0)>=0",
+   "note": "2 players. Hint = the first step of the game's own round plan (the lamp); questions from cards have no hint, there the computer's Normal answer is used."
+  }
  }
 }

@@ -87,3 +87,22 @@ A rival's strength is a number from 0 to 200 (`opponent.skill` in `campaign.json
 | 16 The Lamp | 55 % | 38 % | 23 % | 88 % |
 
 The last column was measured before stop 12 got a little gentler. A practised player wins nearly always on Medium and belongs on Hard.
+
+## Where the extras could come in (a note only, the journey stays as it is)
+Taverns, merchants, abbots and the first river are in it already. The others, by the one new thing they teach and the person they fit:
+
+| Stop | Extra | Why there |
+|---|---|---|
+| 3 The Long Field | field signs, crop signs, hills and flocks | fields are the lesson; Mabry has sheep |
+| 4 The Quiet Brother | shrines, great abbeys, famous abbeys, city festival | a second kind of priory for Quill |
+| 5 The Ferry, 6 A Full Boat | ferries, second and third river, tunnels | Ferro's water and roads |
+| 7 Forty Breakfasts | fruit trees, gifts | something to bring to Dulcie's table |
+| 8 The Toll Bridge | robbers, bridges and keeps, crown and outlaw | Ostrand counts roads and towns |
+| 9 Market Morning | the market city, the fair and the sling, the circus | a market day needs a fair |
+| 10 Hog and Mason | granaries and carts, houses, gold | building work |
+| 11 The Envoy's List | royal messages, lookouts, wind roses | lists and orders |
+| 12 The Auction | the bazaar, wagers | bidding and betting with Corvin |
+| 13 Upside Down | mage and witch, gliders, sprite and gate | the world stands on its head |
+| 14 Four Chairs | the wheel of luck, risings | more fun with four at the table |
+| 15 Forty Letters | the school, the walled capital | big shared places late in the valley |
+| 16 The Lamp | the wyrm, towers and prisoners, the fever, sieges | the last danger before the lamp |
