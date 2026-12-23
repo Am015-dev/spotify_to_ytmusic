@@ -221,7 +221,7 @@ function doGtwo(m){const c=G.cur,p=P(c.p),keep=c.two[m.i],other=c.two[1-m.i];c.t
 // 'synod': a follower of his goes to an unfinished priory (shrines too); followers may already stand there, and a priory may take more than one
 const SYNK=['f','big','shw','ph'];   // the followers that may stand on a priory (no abbot, reeve, cart, mason or hog)
 function synodCands(p){const o=[],seen=new Set();
-  for(const k of G.order){const T=G.tiles[k];segsOf(T.t).forEach((s,i)=>{if(s.ty!=='M')return;const g=T.s0+i,r=find(g);if(seen.has(r)||G.fd[r].done||figsIn(r).some(f=>f.k==='abb'))return;seen.add(r);
+  for(const k of G.order){if(G.wyr&&G.wyr.at===k)continue;const T=G.tiles[k];segsOf(T.t).forEach((s,i)=>{if(s.ty!=='M')return;const g=T.s0+i,r=find(g);if(seen.has(r)||G.fd[r].done||figsIn(r).some(f=>f.k==='abb'))return;seen.add(r);
     for(const q of SYNK)if(P(p).sup[q]>0)o.push({act:'gsyn',s:g,k:q})})}
   return o}
 function doGsyn(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.figs.push({p:c.p,k:m.k,s:m.s});
@@ -244,8 +244,9 @@ function lieCands(p){const o=[];
       if(G2.ty==='F'&&(f.pr||figsIn(to).some(q=>q.k==='brn')))return;   // a protected figure stays off fields; no follower on a field with a granary
       o.push({act:'glie',s:f.s,k:f.k,to:g})})}
   return o}
-function doGlie(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&LIEK.includes(q.k)),to=G.fd[find(m.to)].ty;
-  const id0=''+f.s+f.k+f.p,spr=G.spr&&G.spr.id===id0;f.s=m.to;if(spr){G.spr.id=''+f.s+f.k+f.p;G.spr.k=G.sk[f.s]}
+function doGlie(m){const c=G.cur,p=P(c.p),to=G.fd[find(m.to)].ty,f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&LIEK.includes(q.k)&&!(to==='F'&&q.pr));   // of two on one spot never the protected one
+  const id0=''+f.s+f.k+f.p,spr=G.spr&&G.spr.id===id0;f.s=m.to;delete f.ab;   // one who stood as the abbot of an abbey is a plain follower again
+  if(spr){G.spr.id=''+f.s+f.k+f.p;G.spr.k=G.sk[f.s]}
   lg(`${p.nm}’s ${FIGN[f.k]} ${to==='F'?'lies down on the field':`stands up in the ${FEAT[to]}`}.`,'good');fx('fig',G.sk[m.to]);G.step='place'}
 
 // ---------- the walled capital (switch cp) ----------
