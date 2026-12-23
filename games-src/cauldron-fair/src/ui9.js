@@ -258,7 +258,7 @@ function marketEl(p, q) {
       const price = CF.price(G, k[0], +k.slice(1)), on = sel.indexOf(k) >= 0, rest = sel.filter(x => x[0] !== k[0]).reduce((a, x) => a + CF.price(G, x[0], +x.slice(1)), 0);
       const why = on ? '' : !CF.bookOut(G, k[0]) ? 'On sale from day ' + D.BOOK_ROUND[k[0]] + '.' : G.supply[k] < 1 ? 'Sold out.' : price + rest > coins ? 'Costs ' + price + ', you have ' + (coins - rest) + '.' : '';
       line = h('span', h('b', keyName(k) + ': '), bk.text);
-      ord = why ? why + ' Tap another.' : !on ? 'Buy ' + keyName(k) + ', or tap another.' : sel.length < 2 && !q.d.one ? 'Tap one more chip, or start the day.' : 'Bag packed. Tap ' + nextLabel() + '.';
+      ord = why ? why + (stalls.querySelector('.tok.tglow') ? ' Tap a lit chip.' : ' Start the day.') : !on ? 'Buy ' + keyName(k) + ', or tap another.' : sel.length < 2 && !q.d.one ? 'Tap one more chip, or start the day.' : 'Bag packed. Tap ' + nextLabel() + '.';
       buy = why ? null : h('button.btn.go.sbuy', { 'data-a': 'shopsel', 'data-k': k, type: 'button' }, on ? 'Put it back' : 'Buy for ' + price);
     }
     if (UI.noBuyWarn === G.round && !sel.length) { ord = 'Coins do not keep. Buy, or start anyway.'; line = 'You have ' + coins + ' coins and no chip.'; }

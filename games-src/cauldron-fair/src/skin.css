@@ -405,6 +405,7 @@ html.ph-l body .meter .mboom{display:none}html.ph-l body .meter{gap:4px;padding:
 html body .tok.no svg.chip{opacity:.5}
 html body .tok.no .pc{color:#e6d6b4}
 html body .tok.pick{outline:3px solid #ffe9a8;outline-offset:-3px;border-radius:10px}
+html body .tok.no.pick{outline:2px dashed #b9a27c;box-shadow:none}   /* read, but not for sale: never looks lit */
 html body .mkt .sinfo .sbuy{flex:none;min-height:44px;min-width:110px;font-size:16px;margin:0}
 /* the rival's pot is not mine: blue table light, a blue rim and a plain name plate */
 #potowner{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:6;background:#24508f;color:#fff;font-weight:800;font-size:18px;padding:5px 16px;border-radius:8px;border:2px solid #dbe8ff;white-space:nowrap;pointer-events:none}
@@ -460,6 +461,7 @@ html body .mkt .smid .sinfo{flex:0 0 auto;height:88px;max-height:none!important;
 }
 @media (min-width:1024px){.smid .shopfoot .sbuy{flex-basis:200px}.smid .shopfoot .btn.go.confirm{flex-basis:220px}html body .mkt .smid .sinfo .sord{font-size:20px!important}}
 .dord{background:#2b1a12;color:#ffe9a8;font-weight:800;font-size:18px;text-align:center;border:2px solid #f2b83a;border-radius:12px;padding:7px 10px}
+body:has(#goalcard) #instr{visibility:hidden}   /* one order at a time */
 /* a patient is one big button */
 .patpick{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;margin:0 0 8px;padding:7px 10px;background:#fff;border:3px solid #f2b81e;border-radius:14px;cursor:pointer}.patpick .atx>*{display:block}.patpick .atx>span{font-size:15px;line-height:1.25}
 @media (min-width:1024px){.stg .dsheet{width:min(100%,860px);box-sizing:border-box;margin-inline:auto}}
