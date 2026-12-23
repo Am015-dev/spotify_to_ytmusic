@@ -53,7 +53,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Lookout towers | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The big tent | 12 of 12 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
+| rampart-and-vine | Fair-city markets | 0 of 1 | 5 of 6 | 0 | 2 | 0 | 0 | incomplete |
 | rampart-and-vine | Orchards | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |

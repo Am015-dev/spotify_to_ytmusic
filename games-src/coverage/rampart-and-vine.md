@@ -697,15 +697,15 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Triangle tiles, magazine set | 12 | 0 | missing | LIST |
-| Triangle tiles, shop set | 12 | 0 | missing | LIST |
+| Triangle tiles, magazine set | 12 | 0 | missing: two tiles in one square need a new board grid; not built | BOOK |
+| Triangle tiles, shop set | 12 | 0 | missing: two tiles in one square need a new board grid; not built | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Each player holds 2 triangle tiles | missing |  |
-| Draw a tile | replaces: Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile | missing |  |
-| Monastery | exception: Triangles count as tiles; two in one square count once | missing |  |
-| Game end | replaces: After the turn with the last square tile; unplayed triangles are lost | missing |  |
+| Set-up | adds: Each player holds 2 triangle tiles | missing: two tiles in one square need a new board grid; not built |  |
+| Draw a tile | replaces: Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile | missing: two tiles in one square need a new board grid; not built |  |
+| Monastery | exception: Triangles count as tiles; two in one square count once | missing: two tiles in one square need a new board grid; not built |  |
+| Game end | replaces: After the turn with the last square tile; unplayed triangles are lost | missing: two tiles in one square need a new board grid; not built |  |
 
 ### City festival promo (2014, on by default): complete
 
@@ -769,16 +769,20 @@
 | With x2/x3/x11 | combination: Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not | in | x41-test.js |
 | With x17 | combination: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17 | in | x41-test.js |
 
-### Fair-city markets (2017, off by default): not started
+### Fair-city markets (2017, own start: off, the river stays on): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Double-size tiles | 4 | 0 | missing | LIST |
-| Rules | not public | 0 | not public: searched the web (shop listings only) | LIST |
+| Double-size tiles | 4 | 4 | ours: laid as 8 squares; the four roads and four trades are as published, the outer faces are ours | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Final scoring | adds: Followers moved to market quarters score at game end | not public: only a one-line summary found |  |
+| Start tile | replaces: The four double tiles form a closed town that starts the map; a finished town for fields | in | x42-test.js |
+| Finished road | adds: Linked with the city: each scoring seat may give up the points and send one follower from it to a trade; one a seat in each; it stays | in | x42-test.js |
+| Wagon makers | adds: 1 more for each tile of every finished road the seat scores | in | x42-test.js |
+| Mint | adds: 3 for each banner of a finished town in which the seat has a follower | in | x42-test.js |
+| Book binders | adds: 4 for each finished priory of anybody | in | x42-test.js |
+| Tanners | adds: At the end 2 for each farm building in fields with the majority | ours: our tiles have no farm buildings: 2 for each finished town beside the field | x42-test.js |
 
 ### Orchards (2018, on by default): complete
 

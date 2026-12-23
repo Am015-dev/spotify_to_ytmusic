@@ -3762,33 +3762,66 @@
    "id": "x42",
    "name": "Fair-city markets",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "own start: off, the river stays on",
    "items": [
     {
      "what": "Double-size tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
-    },
-    {
-     "what": "Rules",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "searched the web (shop listings only)"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "laid as 8 squares; the four roads and four trades are as published, the outer faces are ours"
     }
    ],
    "rules": [
     {
-     "rule": "Final scoring",
-     "change": "Followers moved to market quarters score at game end",
+     "rule": "Start tile",
+     "change": "The four double tiles form a closed town that starts the map; a finished town for fields",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finished road",
+     "change": "Linked with the city: each scoring seat may give up the points and send one follower from it to a trade; one a seat in each; it stays",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "only a one-line summary found"
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wagon makers",
+     "change": "1 more for each tile of every finished road the seat scores",
+     "kind": "adds",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mint",
+     "change": "3 for each banner of a finished town in which the seat has a follower",
+     "kind": "adds",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Book binders",
+     "change": "4 for each finished priory of anybody",
+     "kind": "adds",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tanners",
+     "change": "At the end 2 for each farm building in fields with the majority",
+     "kind": "adds",
+     "state": "ours",
+     "test": "x42-test.js",
+     "source": "BOOK",
+     "note": "our tiles have no farm buildings: 2 for each finished town beside the field"
     }
    ]
   },
