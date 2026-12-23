@@ -22,6 +22,7 @@
   }
   /* add-ons: what a question still open is worth, and what lies on the road, at the stones, on the keeps and in the trees */
   var ASK = { castle: 4.5, white: 3.8, grab: 2.6, hall: 3, store: 2, ship: 1.2, hoist: 3.5, lane: 3, dbl: 2.4, pair: 5, tbonus: 4, gift: 7, kind: 1.5, topup: 2, swap: 1 };
+  var T = V.TUNE = { die: 6.5, keep: 1.2, fx: 1, pl: 0, pr: 1, grow: 1.1, hold: .5 };   /* measured with tools/box-balance.js: using a box has to beat leaving it alone */
   function gap(p, M, A, B) {   /* empty spaces between two stones */
     var d = {}, q = [], i; A.forEach(function (c) { d[c] = p.estate[c] ? 0 : 1; q.push(c); });
     while (q.length) { q.sort(function (a, b) { return d[a] - d[b]; }); var x = q.shift(); if (B.indexOf(x) >= 0) return d[x]; M.CELLS[x].nb.forEach(function (n) { var w = d[x] + (p.estate[n] ? 0 : 1); if (d[n] == null || w < d[n]) { d[n] = w; if (q.indexOf(n) < 0) q.push(n); } }); } return 9;
@@ -29,10 +30,11 @@
   function boxEval(G, p, s, r, b) {
     var v = 0, B = G.box, late = Math.min(1, r * 4), left = G.nPhases - G.phase; if (V.actor(G) === s) G.pend.forEach(function (q) { v += (ASK[q.t] || 0) * (r > 0 ? 1 : .3); });
     if (B.x8) { var N = V.roadNext(p), best = 0; V.goodsTypes(p).forEach(function (g) { var n = 0; N.slice(0, p.goods[g]).forEach(function (x) { if (x.num === g) n++; }); best = Math.max(best, n); }); v += best * 2.6 * late; if (N[0] && p.goods[N[0].num]) v += .8 * late; }
-    if (B.x11) { v += (b.crest || 0) * .95; var n = Object.keys(p.cr).length; v -= n * left * .9; if (V.hasCrest(p, 14)) v += 5 * left; if (V.hasCrest(p, 15)) v += 5 * left; if (V.hasCrest(p, 8) || V.hasCrest(p, 2)) v += left; [9, 12, 16, 17, 4, 1, 5].forEach(function (c) { if (V.hasCrest(p, c)) v += 5 * r; }); }
+    if ((B.x11 || B.x1o) && V.actor(G) === s && !p.stew) v += T.die * ((p.used[0] ? 0 : 1) + (p.used[1] ? 0 : 1));   /* a crest costs both dice, so a die still to play is worth something */
+    if (B.x11) { v += (b.crest || 0) * .9; var n = Object.keys(p.cr).length; v -= n * left * T.keep; [[14, 3.2], [15, 3.2], [8, .8], [2, .8]].forEach(function (c) { if (V.hasCrest(p, c[0])) v += c[1] * left * T.fx; }); [9, 12, 16, 17, 4, 1, 5].forEach(function (c) { if (V.hasCrest(p, c)) v += 3 * r * T.fx; }); }
     if (B.x4) { var M = V.mapOf(p), st = V.STONES, D = [gap(p, M, st[0], st[1]), gap(p, M, st[1], st[2]), gap(p, M, st[0], st[2])], add = V.PHASE_BONUS[Math.min(4, G.phase)]; if ((p.link || 0) < 3) D.forEach(function (d) { if (d) v += add * .45 * Math.pow(Math.max(0, 1 - d / 7), 2) * late; }); }
-    if (B.x13) { var A = V.treeAreas(p); v += V.treePts(p) * .95; p.tb.forEach(function (f) { v += (1 + ((A[f] || [0])[0])) * 1.1 * r; }); v += Object.keys(p.tsp).length * (1.5 + 2.5 * r); V.TERRLAYER.forEach(function (l, i) { if (p.tl[i]) return; var k = l.filter(function (x) { return p.tsp[x]; }).length; v += 4 * Math.pow(k / l.length, 2) * late; });
-      p.store.forEach(function (t) { if (t.t === 'dbl') { v += 2.6 * late; if (p.tb.indexOf(t.a) >= 0) v += .9 * late; if (p.tb.indexOf(t.b) >= 0) v += .9 * late; } }); }
+    if (B.x13) { var A = V.treeAreas(p); v += V.treePts(p) * .95; p.tb.forEach(function (f) { v += (1 + ((A[f] || [0])[0])) * T.grow * r; }); v += Object.keys(p.tsp).length * (T.pl + T.pr * r); V.TERRLAYER.forEach(function (l, i) { if (p.tl[i]) return; var k = l.filter(function (x) { return p.tsp[x]; }).length; v += 4 * Math.pow(k / l.length, 2) * late; });
+      p.store.forEach(function (t) { if (t.t === 'dbl') { v += T.hold * late; if (p.tb.indexOf(t.a) >= 0) v += .9 * late; if (p.tb.indexOf(t.b) >= 0) v += .9 * late; } }); }
     return v;
   }
   V.evalSeat = function (G, s) {

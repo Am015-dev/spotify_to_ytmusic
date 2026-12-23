@@ -110,6 +110,7 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
   /* asset stem for a tile picture */
   V.tileStem = function (x) {
     if (!x) return '';
+    if (x.t === 'dbl') return 'fruit-' + x.a; if (x.t === 'way') return 'tile-way'; if (x.t === 'wild') return 'tile-back';
     if (x.t === 'bld') return 'tile-bld-' + x.k + '-v2';
     if (x.t === 'know') return 'tile-know-' + x.k;
     if (x.t === 'pas') return 'tile-pas-' + x.k + '-' + x.n;

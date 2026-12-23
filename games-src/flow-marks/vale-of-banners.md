@@ -4,137 +4,141 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: More estates
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Estate layouts 11 to 18 | 8 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Space-by-space plan of each new estate | 1 | board or map, 5:3 (Flow 16:9) | not public |
+| no picture | Estate layouts 11 to 18 |  |  | in |
+| no picture | Space-by-space plan of each new estate |  |  | in |
 
 ## x2: Four odd tiles
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+3 rows need pictures. Prompts ready: 4. Pictures in: 0. Prompt cards: `exp-x2-tile-bld-hoist-v2`, `exp-x2-tile-know-k27`, `exp-x2-tile-know-k28`, `exp-x2-tile-pas-flock-2`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Lore tiles 27 and 28 | 2 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Hoist (black-backed building) | 1 | tile, 1:1 (Flow 1:1) | missing |
-| ? | Roaming flock (black-backed pasture, value 2) | 1 |  | missing |
+| **FLOW** | Lore tiles 27 and 28 | 2 | tile, 1:1 (Flow 1:1) | in |
+| **FLOW** | Hoist (black-backed building) | 1 | tile, 1:1 (Flow 1:1) | in |
+| **FLOW** | Roaming flock (black-backed pasture, value 2) | 1 | tile, 1:1 (Flow 1:1) | in |
 
 ## x3: Contest estate one
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Estate layout 19 | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Space-by-space plan | 1 |  | not public |
+| no picture | Estate layout 19 |  |  | in |
+| no picture | Space-by-space plan |  |  | in |
 
 ## x4: Boundary stones
 
-3 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Stone estates (23 to 30; the 2019 collection has only 6) | 8 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Boundary bonus tiles (large, small) | 2 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Plan of each estate with its 3 stone places | 1 | board or map, 5:3 (Flow 16:9) | not public |
+| no picture | Stone estates (23 to 30; the 2019 collection has only 6) |  |  | ours |
+| no picture | Boundary bonus tiles (large, small) |  |  | in |
+| no picture | Plan of estate 23 with the 3 stone places |  |  | in |
+| no picture | Plans of estates 24 to 30 |  |  | ours |
 
 ## x5: Pale halls
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 2. Pictures in: 0. Prompt cards: `exp-x5-tile-bld-pale-v2`, `exp-x5-tile-know-k29`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Pale hall tiles (6 in the building bag, 2 black-backed) | 8 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Lore tile 29 | 1 | tile, 1:1 (Flow 1:1) | missing |
+| no picture | Pale hall tiles (6 in the building bag, 2 black-backed) |  |  | in |
+| **FLOW** | Lore tile 29 | 1 | tile, 1:1 (Flow 1:1) | in |
 
 ## x6: Waystations
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x6-tile-way`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Waystation tiles | 5 | tile, 1:1 (Flow 1:1) | missing |
+| **FLOW** | Waystation tiles | 1 | tile, 1:1 (Flow 1:1) | in |
 
 ## x7: Contest estate two
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Estate layout 20 | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Space-by-space plan | 1 |  | not public |
+| no picture | Estate layout 20 |  |  | in |
+| no picture | Space-by-space plan |  |  | in |
 
 ## x8: Pedlar's road
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Road tiles of 3 spaces | 12 | tile, 1:1 (Flow 1:1) | missing |
-| no picture | Die number and reward of each of the 36 spaces |  |  | not public |
+| no picture | Road tiles of 3 spaces |  |  | in |
+| no picture | Die number and reward of 27 road spaces (9 tiles) |  |  | in |
+| no picture | Die number and reward of the last 9 road spaces (3 tiles) |  |  | ours |
 
 ## x9: Two against two on one estate
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Shared team estate sheets (two halves per team, two sides) | 4 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Shared storage spaces per team | 2 |  | missing |
-| ? | Private storage spaces per player | 2 |  | part |
+| no picture | Shared team estate sheets (two halves per team, two sides) |  |  | in |
+| no picture | Shared storage spaces per team |  |  | in |
+| no picture | Private storage spaces per player |  |  | in |
 
 ## x10: Lone steward
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Solo estates (beginner side, advanced side) | 2 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Plan of the two solo estates | 1 | board or map, 5:3 (Flow 16:9) | not public |
+| no picture | Solo estates (beginner side, advanced side) |  |  | in |
+| no picture | Plan of the beginner solo estate |  |  | in |
+| no picture | Plan of the harder solo estate |  |  | ours |
 
 ## x11: Crests
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 18. Pictures in: 0. Prompt cards: `exp-x11-crest-1`, `exp-x11-crest-10`, `exp-x11-crest-11`, `exp-x11-crest-12`, `exp-x11-crest-13`, `exp-x11-crest-14`, `exp-x11-crest-15`, `exp-x11-crest-16`, `exp-x11-crest-17`, `exp-x11-crest-18`, `exp-x11-crest-2`, `exp-x11-crest-3`, `exp-x11-crest-4`, `exp-x11-crest-5`, `exp-x11-crest-6`, `exp-x11-crest-7`, `exp-x11-crest-8`, `exp-x11-crest-9`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Crest tokens, all different | 18 | token picture, 1:1 (Flow 1:1) | missing |
+| **FLOW** | Crest tokens, all different | 18 | token picture, 1:1 (Flow 1:1) | in |
 
 ## x12: Third-collection extras
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Estate layouts 21 and 22 | 2 | board or map, 5:3 (Flow 16:9) | missing |
+| no picture | Estate layouts 21 and 22 |  |  | missing |
 | no picture | Castle miniatures (look only) |  |  | missing |
 | no picture | Score-marker figures (look only) |  |  | missing |
-| **FLOW** | Plans of estates 21 and 22 | 1 | board or map, 5:3 (Flow 16:9) | not public |
+| no picture | Plans of estates 21 and 22 |  |  | not public |
 
 ## x13: Orchard terraces
 
-4 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 6. Pictures in: 0. Prompt cards: `exp-x13-fruit-0`, `exp-x13-fruit-1`, `exp-x13-fruit-2`, `exp-x13-fruit-3`, `exp-x13-fruit-4`, `exp-x13-fruit-5`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Double tiles (two fruit halves) | 51 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Fruit bonus tiles (6 kinds) | 24 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Orchard boards | 4 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Orchard stall row | 1 |  | missing |
-| ? | Orchard store | 1 |  | missing |
-| no picture | Draw bag |  |  | missing |
-| **FLOW** | Board plan, bonus icons, die numbers, fruit mix of each double tile | 1 | board or map, 5:3 (Flow 16:9) | not public |
+| no picture | Double tiles (two fruit halves) |  |  | in |
+| **FLOW** | Fruit bonus tiles (6 kinds) | 6 | token picture, 1:1 (Flow 1:1) | in |
+| no picture | Orchard boards |  |  | in |
+| no picture | Orchard stall row |  |  | in |
+| no picture | Orchard store |  |  | in |
+| no picture | Draw bag |  |  | in |
+| **FLOW** | Board plan, bonus icons, die numbers, fruit mix of each double tile | 6 | token picture, 1:1 (Flow 1:1) | in |
 
 ## x14: Paper steward (printed opponent)
 
-5 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Steward board (two sides) | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Steward cards | 9 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Extra cards for orchard play | 8 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Aid sheet | 1 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Spaces, bonus icons and point values of the 17 cards and the board | 1 | board or map, 5:3 (Flow 16:9) | not public |
+| no picture | Steward board, first side |  |  | in |
+| no picture | Free-turn spaces on the second side |  |  | ours |
+| no picture | Steward cards |  |  | ours |
+| no picture | Extra cards for orchard play |  |  | ours |
+| no picture | Aid sheet |  |  | in |
+| no picture | Spaces, bonus icons and points of steward card 1 |  |  | in |

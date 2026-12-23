@@ -1162,51 +1162,84 @@
     {
      "what": "Map boards",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: the wide plain: 91 spaces",
+     "pic": {
+      "kind": "board",
+      "count": 2
+     }
     },
     {
      "what": "Goals",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: goals of the wide plain are counted right",
+     "note": "the goal for seven delegates lies there only with the council; what the book does without it was not found",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Prizes",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: prizes of both maps are counted right",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra sea tiles",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: longer tracks: 11 seas",
+     "note": "tiles never run out here",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra city/greenery tiles",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: 30 random games on each map",
+     "note": "tiles never run out here",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Standard project tile",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "not public",
+     "source": "BOOK",
+     "note": "searched the public rule text and card lists: nothing says what is printed on it. The always-for-sale list shows every project with its price",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Longer sister-planet board",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: gifts of Zohra",
+     "pic": {
+      "kind": "board",
+      "count": 1
+     }
     }
    ],
    "rules": [
@@ -1214,36 +1247,41 @@
      "rule": "Planet tracks",
      "change": "wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33",
      "kind": "replaces",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x8: longer tracks"
     },
     {
      "rule": "Track bonuses",
      "change": "wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22",
      "kind": "replaces",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x8: gifts of the temperature; gifts of the oxygen; gifts of Zohra"
     },
     {
      "rule": "Board, goals, prizes",
      "change": "own spaces, five goals, five prizes per map",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: five goals and five prizes each"
     },
     {
      "rule": "Placement bonuses",
      "change": "delegate, energy, any-resource, paid temperature step",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: spaces with energy, any resource and delegates; the thin ice"
     },
     {
      "rule": "Volcano and reserved cards",
      "change": "no reserved city; own volcano spaces",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: volcano cards go on the map's own volcanoes"
     }
    ]
   },
@@ -1256,23 +1294,37 @@
     {
      "what": "Map boards",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: the north flats: 61 spaces",
+     "pic": {
+      "kind": "board",
+      "count": 2
+     }
     },
     {
      "what": "Goals",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: their goals and prizes are counted right",
+     "note": "three outposts and three worlds only with those boxes; what the book does without them was not found",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Prizes",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: their goals and prizes are counted right",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1280,22 +1332,25 @@
      "rule": "Board, goals, prizes",
      "change": "own spaces, five goals, five prizes per map",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: their goals and prizes"
     },
     {
      "rule": "Placement bonuses",
      "change": "2 cards on two sites; an outpost for 5 mc",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: two spaces of the flats give two cards; the radio hill"
     },
     {
      "rule": "Volcano and reserved cards",
      "change": "flats: no restriction; heights: own volcanoes",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: volcano cards: any land on the flats"
     }
    ]
   },
@@ -1308,16 +1363,24 @@
     {
      "what": "Goal tiles",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: 35 goals and 35 prizes; what each goal asks for",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Prize tiles",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: 35 goals and 35 prizes",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1325,15 +1388,18 @@
      "rule": "The map's goals and prizes",
      "change": "5 and 5 chosen or drawn before dealing",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: five and five are drawn; or I choose them",
+     "note": "which tiles the leaflet calls look-alikes is not public: that list is ours"
     },
     {
      "rule": "With x3",
      "change": "its goal and prize are still added",
      "kind": "combination",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: with the sister planet its goal and its prize are added"
     }
    ]
   },

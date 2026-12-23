@@ -367,102 +367,106 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x10: The misty wood box
 
-91 rows need pictures. Prompts ready: 0. Pictures in: 0.
+4 rows need pictures. Prompts ready: 15. Pictures in: 0. Prompt cards: `exp-x10-candle_hut`, `exp-x10-dew_snail`, `exp-x10-fog_cricket`, `exp-x10-lantern_bat`, `exp-x10-mist_tower`, `exp-x10-wonder_frost_flower`, `exp-x10-wonder_glass_acorn`, `exp-x10-wonder_hush_stone`, `exp-x10-wonder_lost_key`, `exp-x10-wonder_moon_pool`, `exp-x10-wonder_night_map`, `exp-x10-wonder_owl_feather`, `exp-x10-wonder_silver_thread`, `exp-x10-wonder_starlit_jar`, `exp-x10-wonder_whisper_shell`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Founder cards | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New allotment cards (replace the 8) | 8 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | More renowned cards | 10 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Player power cards | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Critter figures (4 new kinds) | 26 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Activity cards of the spider queen | 20 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Plot cards | 33 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Plan cards | 13 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Personality cards | 8 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Her scoring cards (levels 0-4) | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Her boards | 2 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Spider queen figure | 1 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Spider workers | 8 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| no picture | 12-sided die |  |  | missing |
-| **FLOW** | Season tokens (double-sided) | 2 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Web tokens | 14 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Function of each of the 8 new allotment cards | 8 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Actions printed on each of the 20 activity cards | 20 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Cost, points and named home card of the 10 renowned cards and 5 founder cards | 15 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 7: on play and production 3 berries + 1 good per allotment | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 14: end 2 pts per common building | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 card 15: 1 good after playing a critter; up to 2 cards after a building | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 temper card 8: adjacent cards cost 1 extra berry, even free plays | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 long plan card 13: each purple card you play gives her its base points | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 1: blue card played: level tokens | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 5: 3 random hand cards to her; 1 good each to keep | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 6: 3 hand cards turned, unusable | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 8: 4 exclusive basic places closed to you | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 10: 2 tokens to her per hand card; discard first to reduce | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 12: each red card played or visited: level tokens | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 13: forest visits give her 2; blocks her spiders | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 16: destination visits cost 2 goods/cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 18: your critters face down, as closed shop | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 21: 2 discards before a free play by occupied token | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 23: purple played: level tokens | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 25: green play costs 2 cards/goods, not reducible | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 26: forest visit costs 1 good or card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 27: like berry jam for resin places | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 31: green played: level tokens | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Founder cards |  |  | ours |
+| no picture | New allotment cards (replace the 8) |  |  | ours |
+| no picture | More renowned cards |  |  | ours |
+| no picture | Player power cards |  |  | ours |
+| no picture | Critter figures (4 new kinds) |  |  | ours |
+| no picture | Activity cards of the spider queen |  |  | ours |
+| no picture | Plot cards |  |  | ours |
+| no picture | Plan cards |  |  | ours |
+| no picture | Personality cards |  |  | ours |
+| no picture | Her scoring cards (levels 0-4) |  |  | ours |
+| no picture | Her boards |  |  | ours |
+| no picture | Spider queen figure |  |  | ours |
+| no picture | Spider workers |  |  | ours |
+| no picture | 12-sided die |  |  | ours |
+| no picture | Season tokens (double-sided) |  |  | ours |
+| no picture | Web tokens |  |  | ours |
+| no picture | Function of each of the 8 new allotment cards |  |  | ours |
+| no picture | Actions printed on each of the 20 activity cards |  |  | ours |
+| no picture | Cost, points and named home card of the 10 renowned cards and 5 founder cards |  |  | ours |
+| no picture | X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment |  |  | ours |
+| no picture | X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space |  |  | ours |
+| no picture | X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival |  |  | ours |
+| no picture | X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token |  |  | ours |
+| no picture | X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space |  |  | ours |
+| no picture | X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable |  |  | ours |
+| no picture | X10 card 7: on play and production 3 berries + 1 good per allotment |  |  | ours |
+| no picture | X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods |  |  | ours |
+| no picture | X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton |  |  | ours |
+| no picture | X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8 |  |  | ours |
+| no picture | X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card |  |  | ours |
+| no picture | X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment |  |  | ours |
+| no picture | X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself |  |  | ours |
+| no picture | X10 card 14: end 2 pts per common building |  |  | ours |
+| no picture | X10 card 15: 1 good after playing a critter; up to 2 cards after a building |  |  | ours |
+| no picture | Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player |  |  | ours |
+| no picture | Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space |  |  | ours |
+| no picture | Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen |  |  | ours |
+| no picture | Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble |  |  | ours |
+| no picture | X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her |  |  | ours |
+| no picture | X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied |  |  | ours |
+| no picture | X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it |  |  | ours |
+| no picture | X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it |  |  | ours |
+| no picture | X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies |  |  | ours |
+| no picture | X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded |  |  | ours |
+| no picture | X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again |  |  | ours |
+| no picture | X10 temper card 8: adjacent cards cost 1 extra berry, even free plays |  |  | ours |
+| no picture | X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good) |  |  | ours |
+| no picture | X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods |  |  | ours |
+| no picture | X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) |  |  | ours |
+| no picture | X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim |  |  | ours |
+| no picture | X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose |  |  | ours |
+| no picture | X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce |  |  | ours |
+| no picture | X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce |  |  | ours |
+| no picture | X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good) |  |  | ours |
+| no picture | X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none |  |  | ours |
+| no picture | X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 |  |  | ours |
+| no picture | X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot |  |  | ours |
+| no picture | X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality |  |  | ours |
+| no picture | X10 long plan card 13: each purple card you play gives her its base points |  |  | ours |
+| no picture | X10 plot card 1: blue card played: level tokens |  |  | ours |
+| no picture | X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good |  |  | ours |
+| no picture | X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 |  |  | ours |
+| no picture | X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 |  |  | ours |
+| no picture | X10 plot card 5: 3 random hand cards to her; 1 good each to keep |  |  | ours |
+| no picture | X10 plot card 6: 3 hand cards turned, unusable |  |  | ours |
+| no picture | X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep |  |  | ours |
+| no picture | X10 plot card 8: 4 exclusive basic places closed to you |  |  | ours |
+| no picture | X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good |  |  | ours |
+| no picture | X10 plot card 10: 2 tokens to her per hand card; discard first to reduce |  |  | ours |
+| no picture | X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards |  |  | ours |
+| no picture | X10 plot card 12: each red card played or visited: level tokens |  |  | ours |
+| no picture | X10 plot card 13: forest visits give her 2; blocks her spiders |  |  | ours |
+| no picture | X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards |  |  | ours |
+| no picture | X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent |  |  | ours |
+| no picture | X10 plot card 16: destination visits cost 2 goods/cards |  |  | ours |
+| no picture | X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card |  |  | ours |
+| no picture | X10 plot card 18: your critters face down, as closed shop |  |  | ours |
+| no picture | X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved |  |  | ours |
+| no picture | X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced |  |  | ours |
+| no picture | X10 plot card 21: 2 discards before a free play by occupied token |  |  | ours |
+| no picture | X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 |  |  | ours |
+| no picture | X10 plot card 23: purple played: level tokens |  |  | ours |
+| no picture | X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards |  |  | ours |
+| no picture | X10 plot card 25: green play costs 2 cards/goods, not reducible |  |  | ours |
+| no picture | X10 plot card 26: forest visit costs 1 good or card |  |  | ours |
+| no picture | X10 plot card 27: like berry jam for resin places |  |  | ours |
+| no picture | X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards |  |  | ours |
+| no picture | X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it |  |  | ours |
+| no picture | X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards |  |  | ours |
+| no picture | X10 plot card 31: green played: level tokens |  |  | ours |
+| no picture | X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 |  |  | ours |
+| no picture | X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders |  |  | ours |
+| **FLOW** | Ours: city cards, 5 kinds | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: wonders, 4 open | 0 | tile, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Ours: fog patches, at most 5 | 0 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Ours: wisps | 0 | token picture, 1:1 (Flow 1:1) | ours |
 
 ## x11: Collector table pieces
 

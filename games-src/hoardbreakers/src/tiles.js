@@ -116,6 +116,7 @@ const slab=wood=>draw('pslab'+(wood?1:0),400,64,{},()=>p([[1,0],[399,0],[399,34]
 const torch=()=>draw('torch2',80,110,{},()=>G(40,100,0,R(-4.5,-30,9,34,WOOD)+R(-9,-34,18,11,'#5f6a88',2)+flame(0,-33,1.05)));   /* one at the corner of every tile */
 const bell=()=>draw('bell',200,230,{},()=>G(100,224,0,bellP(0,0),1.75));
 const fog=()=>draw('pfog',440,240,{},()=>puff(140,84,72,c.blue,4)+puff(300,80,70,c.blue,4)+puff(220,104,78,c.deep,5)+puff(118,122,44,c.mid,4)+puff(330,124,46,c.mid,4)+[[206,96,1],[240,99,-1]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="6" ry="9" fill="#ecb545" data-g=""/><ellipse cx="${q[0]+1}" cy="${q[1]+1}" rx="2.4" ry="7" fill="#141b3a" data-g=""/>`).join(''));
+Object.assign(HBART.pen,{TH,THG});
 Object.assign(HBART,{tile});
 Object.assign(HB2,{slab,fog,torch,bell,thingOf});
 })(window);

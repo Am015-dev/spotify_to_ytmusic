@@ -103,7 +103,7 @@ Both effects in the order I choose (`{t:'pair'}`). A full layer = one bonus tile
 
 ## 10. Paper steward (x14)
 Board READ: 6 pastures, 3 mines, 4 keeps, 12 buildings, 6 barges, 6 lore; reserve: one pile for each colour and one for wild tiles. Cards: number, spaces in reading order, points gentle/middle/heavy, crest sign c, stone sign s, `$` = sells when covered.
-1 `M C K` 8/12/16 c (READ) · 2 `B B P S$` 14/18/22 s · 3 `C B S B` 14/18/22 c · 4 `P P M B$` 14/18/22 s · 5 `K S B P` 14/18/22 c · 6 `C K B S$ B` 18/23/28 s · 7 `S P B K` 14/18/22 c · 8 `C M B P$ K` 18/23/28 s · 9 `B K$ B S` 14/18/22 c
+1 `M C K` 8/12/16 c (READ) · 2 `B B P S` 14/18/22 s · 3 `C B S B` 14/18/22 c · 4 `P P M B$` 14/18/22 s · 5 `K S B P` 14/18/22 c · 6 `C K B S$ B` 18/23/28 s · 7 `S P B K` 14/18/22 c · 8 `C M B P K` 18/23/28 s · 9 `B K$ B S` 14/18/22 c
 (2-9 OURS: the picture shows only parts of two more cards and the points 14/18/22; ours use up exactly the 37 spaces of the board). 10-17 with orchards = 2-9 with a sign `o` (takes a double) on the first space.
 Side 2 of the board OURS where the free turns lie: the second pasture, the third building, the second barge and the second lore space.
 Rules: EXPANSION-RULES.md x14 and "Paper steward: exact order". Modifiers a, b, c, d. In the engine a seat with `stew: {...}`; its whole turn is one move `{k:'stew'}` with one event per step.

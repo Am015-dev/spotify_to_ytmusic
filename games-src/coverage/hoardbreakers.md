@@ -45,7 +45,7 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Set-up: start tile, two surges, one treasure each, heroes by the stairs |  | in | rules-test.js: setup |
-| Harder with one surge, easier with three; nothing else changes |  | in | road-test.js: levels change only the surges |
+| Harder with one surge, easier with three; nothing else changes |  | in: Easy adds a stated help of ours on top (4th surge, level 2, an encounter costs 3), said on the set-up screen; Normal and Hard are as printed | road-test.js: levels change only the surges; box-test.js: Easy is a stated help |
 | A hero phase: move and attack, attack and move, or two moves |  | in | rules-test.js: actions |
 | Speed counts spaces, diagonals too; not through walls, corners or monsters; through heroes |  | in | rules-test.js: speed, monsters block, no squeezing |
 | Tiles are counted straight, never diagonally, and around walls |  | in | rules-test.js: tiles are not counted diagonally |
@@ -91,3 +91,68 @@
 | Solo: one hero alone, or one player with several |  | in | road-test.js: 1 |
 | The nearest hero in a tie is chosen by the player |  | part: The game chooses for the players: the hero whom the blow hurts least. Asking would stop every monster move | look-test.js: two heroes equally near |
 | Cards that let the player choose a card, monster or treasure |  | part: ghost, hurry, mend, scream and lost treasures: the game chooses, for a lost treasure the least useful one |  |
+
+### Duskholm (box B) (2010, its own stops on the map, open from the first day): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Monster cards and figures, 10 kinds | 30 | 30 | in | LIST |
+| Encounters: events | 30 | 30 | in | LIST |
+| Encounters: attacks | 15 | 15 | in | LIST |
+| Encounters: environments | 8 | 8 | in | LIST |
+| Encounters: traps | 7 | 7 | in | LIST |
+| Treasures: things | 20 | 20 | in | LIST |
+| Treasures: luck, works at once | 20 | 20 | in | LIST |
+| Treasures: blessings | 5 | 5 | in | LIST |
+| Treasures of the adventures | 10 | 0 | missing: Comes with the stops that need it | LIST |
+| Villains | 8 | 2 | part: In: the Host, Doctor Thimble. Missing: Kasper, Aunt Mirre, the Forester, Patch, Old Mould, Rattlewing | LIST |
+| Heroes, two levels each | 5 | 0 | missing: The five heroes of the first box play here until then | LIST |
+| Power cards, ten a hero | 50 | 0 | missing | LIST |
+| Tiles of the stack | 40 | 40 | in | BOOK |
+| Walls and arrow of each tile | 40 | 0 | not public: Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows | BOOK |
+| Adventures of the box | 13 | 4 | part: In: 1 to 4 | BOOK |
+| Extra adventures, published on the web and in a contest | 6 | 0 | missing | BOOK |
+| Adventures for this box and the first together | 3 | 0 | missing | BOOK |
+| Promo villain cards | 2 | 0 | missing | LIST |
+| Sun token | 1 | 1 | in | BOOK |
+| The machine | 1 | 1 | in | BOOK |
+| The lamp | 1 | 1 | in | BOOK |
+| Coffin tokens | 10 | 0 | missing: Comes with the stops that need it | BOOK |
+| Time tokens | 5 | 0 | missing: Comes with the stops that need it | BOOK |
+| Monster number tokens | 40 | 0 | missing: Comes with the stops that need it | BOOK |
+| Item tokens | 17 | 0 | missing: Comes with the stops that need it | BOOK |
+| Reaction tokens | 6 | 0 | missing: Comes with the stops that need it | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One deck of monsters, encounters, treasures and tiles | replaces: This place has its own decks; nothing of the first box is in them | in | dusk-test.js: ten kinds, three of each; the piles |
+| Conditions are poisoned and dazed | adds: Slowed: speed 2 until the end of my hero phase | in | dusk-test.js: slowed |
+| Conditions are poisoned and dazed | adds: Held: speed 0 until the end of my hero phase, being moved by a card still works | in | dusk-test.js: slowed |
+| No doors, chambers, boons, curses or hazards in this place | removes: The decks and tiles bring none | in | dusk-test.js: the piles |
+| A treasure is a thing I keep | adds: Luck works at once and goes | in | dusk-test.js: every treasure works |
+| A treasure is a thing I keep | adds: A blessing helps all until the end of my next hero phase | in | dusk-test.js: every treasure works |
+| A monster takes the first order that fits | adds: Orders for two tiles far, two tiles a step, on the own tile and for one that waits | in | dusk-test.js: Moor Wolf; Attic Spider; Gutter Gargoyle |
+| A beaten monster gives its experience | exception: The cold draught hurts all on its tile when it falls | in | dusk-test.js: Cold Draught |
+| An event attack is one blow | adds: Attacks that throw, slow, hold, steal or bring a monster | in | dusk-test.js: every encounter resolves |
+| A trap acts in each villain phase of its owner, 10 or more removes it | adds: The same, seven new ones | in | dusk-test.js: every encounter resolves |
+| Stop 1: two halls, all heroes | replaces: One hero, starts in the villain's crypt; the stair is tile 11 | in | dusk-test.js: Checking Out: the stair is tile 11 |
+| Stop 1: no clock | adds: Each white arrow moves the sun; at the fifth he wakes in his crypt | in | dusk-test.js: Checking Out: one hero |
+| Stop 1: a goal is met at once | replaces: Won when my turn begins on the stair | in | dusk-test.js: Checking Out: the stair is tile 11 |
+| Stop 2: way in | adds: Two long halls lie beside the way in; chapel as tile 9 to 12 | in | dusk-test.js: The Lamp |
+| Stop 2: a tile brings one monster | exception: The chapel brings one for each hero, dealt round; from then on an encounter every turn | in | dusk-test.js: The Lamp |
+| Stop 3: an encounter is bought off for 5 | replaces: It costs 1 | in | dusk-test.js: Doctor Thimble: an encounter |
+| Stop 3: my five cards stay | adds: At a white arrow I may give a treasure for one of my unused power cards | in | dusk-test.js: Doctor Thimble: an encounter |
+| Stop 3: beat the villain | adds: The machine (armour 15, 5 hit points) must break as well | in | dusk-test.js: Doctor Thimble: he and his machine |
+| Stop 4: a goal tile | replaces: None: out with 12 treasures; used-up ones do not count; heroes leave one by one | in | dusk-test.js: Robbing the Host |
+| Stop 4: no clock | adds: After the seventh white arrow an encounter every turn | in | dusk-test.js: Robbing the Host |
+| Stop 5: the usual goal | adds: The boy follows, turns, and must reach the fountain five times | missing |  |
+| Stop 6: the usual goal | adds: A blow beside the heart costs the bone dragon 10 | missing |  |
+| Stop 7: the usual goal | adds: One hero after the other, three villains, no surges | missing |  |
+| Stop 8: the usual goal | adds: Five by five field with number tokens | missing |  |
+| Stop 9: the usual goal | adds: Tiles laid before the start, monsters walk to the village, 5 lives | missing |  |
+| Stop 10: the usual goal | adds: The way out is shut; the beaten dead buy nothing off | missing |  |
+| Stop 11: the usual goal | adds: Calm the sewn man three times with hidden things | missing |  |
+| Stop 12: the usual goal | adds: A guard by lot, then the Host; useful things at black arrows | missing |  |
+| Stop 13: the usual goal | adds: Ten coffins, the Host heals beside whole ones | missing |  |
+| Stops 14 to 19: the usual goal | adds: Six extra adventures | missing |  |
+| Both boxes: the usual goal | combination: Three adventures with a mixed deck of both, five surges for all three | missing |  |

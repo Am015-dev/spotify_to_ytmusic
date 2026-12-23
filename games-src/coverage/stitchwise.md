@@ -7,12 +7,12 @@
 | Personal quilt boards, 9x9 | 2 | 2 | in: test R2 | BOOK |
 | Time board, 53 spaces after the start (two sides that differ only in looks) | 1 | 1 | in: test R5 | BOOK |
 | Regular patches in the ring | 33 | 33 | in: count: test R3; printed values have their own row | BOOK |
-| Printed shape, price, time and income of each of the 33 patches | 33 | 33 | part: two or three public lists agree on 32 or 33; one disagrees on the income of one strip of five; not checked against a box; test R65 checks ranges only | LIST |
+| Printed shape, price, time and income of each of the 33 patches | 33 | 33 | in: test R74: equal with a second full public list, 33 of 33; a further public data file and the first source also give the strip of five an income of 1, only a machine-made table said 0; not checked against a box | LIST |
 | Leather 1x1 patches | 5 | 5 | in: test R7 | BOOK |
 | Income marks on the time board | 9 | 9 | in: test R6 | LIST |
 | Leather spaces on the time board | 5 | 5 | in: test R7 | LIST |
-| Neutral marker | 1 | 1 | part: built and drawn; rule covered by R66, the piece itself has no test | BOOK |
-| Time tokens | 2 | 2 | part: built; drawing has no rules test | BOOK |
+| Neutral marker | 1 | 1 | in: test R4, R75 | BOOK |
+| Time tokens | 2 | 2 | in: test R5, R76 | BOOK |
 | Seven-by-seven special tile | 1 | 1 | in: test R8, R53 | BOOK |
 | Starting buttons per player | 5 | 5 | in: test R1 | BOOK |
 | Button tokens of value 1 | 32 | 0 | ours: buttons are a number on screen, not tokens | BOOK |
@@ -60,57 +60,57 @@
 |---|---|---|---|
 | Components of the base game | replaces: swapped for nicer pieces; no rule changes | missing: use not stated beyond replacing tokens |  |
 
-### The small ribbon card (promo) (2017, off by default): not started
+### The small ribbon card (promo) (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Five-by-five bonus card | 1 | 0 | missing | BOOK |
+| Five-by-five bonus card | 1 | 1 | in: test R80 | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Special tile for the first 7x7 | adds: adds a second card: the first player to fill a 5x5 area takes it | missing |  |
-| Offer: three patches clockwise of the marker | exception: the card holder chooses from the first four, for the rest of the game | missing |  |
-| Cover rule for the 7x7 | adds: same for 5x5: squares filled outside the area do not matter | missing |  |
-| Score: the 7x7 tile gives 7 | exception: the 5x5 card gives no points | missing |  |
-| Who gets it | combination: first player only; 7x7 tile unchanged, one player can hold both | missing |  |
+| Special tile for the first 7x7 | adds: adds a second card: the first player to fill a 5x5 area takes it | in | stitchwise/logic-test.js R80 |
+| Offer: three patches clockwise of the marker | exception: the card holder chooses from the first four, for the rest of the game | in | stitchwise/logic-test.js R81 |
+| Cover rule for the 7x7 | adds: same for 5x5: squares filled outside the area do not matter | in | stitchwise/logic-test.js R82 |
+| Score: the 7x7 tile gives 7 | exception: the 5x5 card gives no points | in | stitchwise/logic-test.js R83 |
+| Who gets it | combination: first player only; 7x7 tile unchanged, one player can hold both | in | stitchwise/logic-test.js R84 |
 
-### The paper rival (solo cards) (2018, off by default): not started
+### The paper rival (solo cards) (2018, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Solo opponent cards | 24 | 0 | missing | BOOK |
-| Plain deck (nothing on the backs) | 12 | 0 | missing | BOOK |
-| Planning deck (budget shown on the backs) | 12 | 0 | missing | BOOK |
-| Difficulty levels | 5 | 0 | missing: ours has its own easy, normal and hard computer players, a different thing | BOOK |
-| Choice filters on the cards | 4 | 0 | missing | BOOK |
-| Budget, filter order and income printed on each of the 24 cards | 24 | 0 | not public: searched the publisher rule books (English and German), rules summary sites and a web search for card data; only ranges found (income 0 to 5) | FORUM |
+| Solo opponent cards | 24 | 24 | in: test R90; what is printed on them has its own row | BOOK |
+| Plain deck (nothing on the backs) | 12 | 12 | in: test R90, R91 | BOOK |
+| Planning deck (budget shown on the backs) | 12 | 12 | in: test R90, R91 | BOOK |
+| Difficulty levels | 5 | 5 | in: test R92, R100 | BOOK |
+| Choice filters on the cards | 4 | 4 | in: test R96 | BOOK |
+| Budget, filter order and income printed on each of the 24 cards | 24 | 24 | ours: The full list is not public (rule books in English and German, review pictures, code hosts, web searches). Read in pictures: three whole cards (1, time-buttons-distance, 4 | 8, buttons-time-distance, 0 | 8, size-buttons-distance, 0) and parts of two (4, time-size-distance | ?, buttons-size-distance). These are used as printed. All other values are ours, after the pattern seen there: distance always last, a high budget has a low income; set so that the five levels get harder step by step | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Two players | replaces: one person plays against a card-driven opponent | missing |  |
-| Each player gets a board and 5 buttons | exception: the opponent gets no board and no starting buttons | missing |  |
-| Set-up | adds: pick one deck of 12, shuffle, discard 2 unseen | missing |  |
-| Set-up: difficulty | adds: a button marker goes 1, 9, 12, 15 or 18 spaces before the last space (levels 1 to 5) | missing |  |
-| Start player | replaces: the person always starts | missing |  |
-| Turn: buy a patch for its price | replaces: the opponent reveals a card; its number is a budget for this turn; it never pays real buttons | missing |  |
-| Turn: advance when you cannot or will not buy | exception: it advances only when it can afford none of the three; advancing gives it no per-space buttons; income marks still count | missing |  |
-| Turn: free choice | replaces: exactly one affordable patch: it takes it | missing |  |
-| Turn: free choice | replaces: several affordable: apply the three filters of the card top to bottom until one remains; skip a filter that would leave none | missing |  |
-| Filter: time | adds: keep patches whose time does not put it past your token | missing |  |
-| Filter: buttons | adds: keep the patches with the most button icons | missing |  |
-| Filter: size | adds: keep the patches with the most squares | missing |  |
-| Filter: distance | adds: keep the patch furthest from the marker | missing |  |
-| Turn: place the patch | replaces: it places nothing; it keeps two piles, with and without button icons; marker and token move as normal | missing |  |
-| Card after use | adds: discarded; turn order as in the base game | missing |  |
-| Income: one button per icon | replaces: on passing an income mark it takes the number in the bottom corner of the current card (0 to 5) | missing |  |
-| Empty deck | adds: shuffle the discards, including the two set-up cards, and again discard 2 unseen | missing |  |
-| 7x7 tile to the first full square | replaces: it takes the tile when its token reaches or passes the marker, unless you filled 7x7 first; then remove the marker | missing |  |
-| Its score: tile | replaces: all levels: 7 if it holds the tile | missing |  |
-| Its score: level 1 | replaces: nothing else | missing |  |
-| Its score: level 2 | replaces: plus 1 per button it holds | missing |  |
-| Its score: level 3 | replaces: plus 1 per button held and 1 per patch with icons | missing |  |
-| Its score: level 4 | replaces: plus 1 per button held and 1 per icon on its patches | missing |  |
-| Its score: level 5 | replaces: plus 1 per button held, 1 per patch with icons and 1 per icon | missing |  |
-| Win and tie | exception: you win with more points; tie as in the base game | missing |  |
-| Leather patches taken by the opponent |  | not public: the rule book text read (English, German) does not mention them |  |
-| With the five-by-five card | combination: the solo rules give it no board, so it cannot earn the card; nothing is published for the pair | not public: searched the card sheet and the solo rule book |  |
+| Two players | replaces: one person plays against a card-driven opponent | in | stitchwise/logic-test.js R91, R93 |
+| Each player gets a board and 5 buttons | exception: the opponent gets no board and no starting buttons | in | stitchwise/logic-test.js R91 |
+| Set-up | adds: pick one deck of 12, shuffle, discard 2 unseen | in | stitchwise/logic-test.js R91 |
+| Set-up: difficulty | adds: a button marker goes 1, 9, 12, 15 or 18 spaces before the last space (levels 1 to 5) | in | stitchwise/logic-test.js R92 |
+| Start player | replaces: the person always starts | in | stitchwise/logic-test.js R91 |
+| Turn: buy a patch for its price | replaces: the opponent reveals a card; its number is a budget for this turn; it never pays real buttons | in | stitchwise/logic-test.js R94 |
+| Turn: advance when you cannot or will not buy | exception: it advances only when it can afford none of the three; advancing gives it no per-space buttons; income marks still count | in | stitchwise/logic-test.js R95 |
+| Turn: free choice | replaces: exactly one affordable patch: it takes it | in | stitchwise/logic-test.js R94 |
+| Turn: free choice | replaces: several affordable: apply the three filters of the card top to bottom until one remains; skip a filter that would leave none | in | stitchwise/logic-test.js R96 |
+| Filter: time | adds: keep patches whose time does not put it past your token | in | stitchwise/logic-test.js R96 |
+| Filter: buttons | adds: keep the patches with the most button icons | in | stitchwise/logic-test.js R96 |
+| Filter: size | adds: keep the patches with the most squares | in | stitchwise/logic-test.js R96 |
+| Filter: distance | adds: keep the patch furthest from the marker | in | stitchwise/logic-test.js R96 |
+| Turn: place the patch | replaces: it places nothing; it keeps two piles, with and without button icons; marker and token move as normal | in | stitchwise/logic-test.js R94, R97 |
+| Card after use | adds: discarded; turn order as in the base game | in | stitchwise/logic-test.js R98 |
+| Income: one button per icon | replaces: on passing an income mark it takes the number in the bottom corner of the current card (0 to 5) | in | stitchwise/logic-test.js R95, R97 |
+| Empty deck | adds: shuffle the discards, including the two set-up cards, into a new deck | in: corrected 22 Dec: the book does not put two cards aside again | stitchwise/logic-test.js R98 |
+| 7x7 tile to the first full square | replaces: it takes the tile when its token reaches or passes the marker, unless you filled 7x7 first; then remove the marker | in | stitchwise/logic-test.js R99 |
+| Its score: tile | replaces: all levels: 7 if it holds the tile | in | stitchwise/logic-test.js R100 |
+| Its score: level 1 | replaces: nothing else | in | stitchwise/logic-test.js R100 |
+| Its score: level 2 | replaces: plus 1 per button it holds | in | stitchwise/logic-test.js R100 |
+| Its score: level 3 | replaces: plus 1 per button held and 1 per patch with icons | in | stitchwise/logic-test.js R100 |
+| Its score: level 4 | replaces: plus 1 per button held and 1 per icon on its patches | in | stitchwise/logic-test.js R100 |
+| Its score: level 5 | replaces: plus 1 per button held, 1 per patch with icons and 1 per icon | in | stitchwise/logic-test.js R100 |
+| Win and tie | exception: you win with more points; tie as in the base game | in | stitchwise/logic-test.js R101 |
+| Leather patches taken by the opponent | exception: it takes them off the track like any player and scores nothing for them | ours: the book does not say it; what it does not change is played as normal, so the first token to pass takes the patch | stitchwise/logic-test.js R102 |
+| With the five-by-five card | combination: only the person can earn the 5x5 card; the opponent always looks at three patches | ours: nothing is published for the pair; it follows from the opponent having no board | stitchwise/logic-test.js R103 |

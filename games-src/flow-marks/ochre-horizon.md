@@ -85,23 +85,23 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Opener cards | 25 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Project cards | 24 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Companies | 5 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Opener cards | 25 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Project cards | 24 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Companies | 5 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x8: The wide plain and the north sea
 
-5 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Map boards | 2 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Goals | 10 |  | missing |
-| ? | Prizes | 10 |  | missing |
-| **FLOW** | Extra sea tiles | 2 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Extra city/greenery tiles | 13 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Standard project tile | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Longer sister-planet board | 1 | board or map, 5:3 (Flow 16:9) | missing |
+| **FLOW** | Map boards | 2 | board or map, 5:3 (Flow 16:9) | in |
+| no picture | Goals |  |  | in |
+| no picture | Prizes |  |  | in |
+| no picture | Extra sea tiles |  |  | in |
+| no picture | Extra city/greenery tiles |  |  | in |
+| no picture | Standard project tile |  |  | not public |
+| **FLOW** | Longer sister-planet board | 1 | board or map, 5:3 (Flow 16:9) | in |
 
 ## x9: The north flats and the southern heights
 
@@ -109,18 +109,18 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Map boards | 2 | board or map, 5:3 (Flow 16:9) | missing |
-| ? | Goals | 10 |  | missing |
-| ? | Prizes | 10 |  | missing |
+| **FLOW** | Map boards | 2 | board or map, 5:3 (Flow 16:9) | in |
+| no picture | Goals |  |  | in |
+| no picture | Prizes |  |  | in |
 
 ## x10: Goals and prizes box
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Goal tiles | 35 | tile, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Prize tiles | 35 | tile, 1:1 (Flow 1:1) | missing |
+| no picture | Goal tiles |  |  | in |
+| no picture | Prize tiles |  |  | in |
 
 ## x11: The lone rival
 
