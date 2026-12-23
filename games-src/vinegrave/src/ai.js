@@ -27,7 +27,7 @@
   // the far shore: its climb pays late, so everybody there looks for idols and guardians a little more
   var FAR = { guardVP: 1.5, foundVP: 1.2 }, WS = {}, wOf = function (style, side) { var k = style + (side || 1), w; if (!WS[k]) { w = WS[k] = weights(style); if (side === 2 && style !== 'explore') { for (var x in FAR) w[x] += FAR[x]; w.cardVP *= 0.3; } } return WS[k]; };
   function value(G, s, w) {
-    if (typeof w === 'string' || !w) w = wOf(G.p[s].style, G.side); var p = G.p[s], sc = VG.score(G, s), v = sc.total + w.guardVP * p.guards.length + w.foundVP * p.idols.length + w.cardVP * (p.deck.length + p.play.length + p.hand.length - 6) * 0.5; if (G.phase === 'over') return sc.total;
+    if (typeof w === 'string' || !w) w = wOf(G.p[s].style, G.side); var p = G.p[s], sc = VG.score(G, s), v = sc.total + w.guardVP * p.guards.length + w.foundVP * p.idols.length + w.cardVP * (p.deck.length + p.play.length + p.hand.length - 6) * 0.5; var sto = VG.ST.on(G); if (G.phase === 'over') return sc.total + (sto ? (G.winner === 0 ? 40 : -60) : 0); if (sto) v += VG.ST.worth(G, s);
     var left = G.rounds - G.round, on = !p.passed, f = left >= 1 ? 1 - (left === 1 ? 0.12 : 0) - (on ? 0 : 0.05) : on ? w.end : 0, k, rem = left + (on ? 0.5 : 0);
     for (k in p.res) { var n = p.res[k], m = Math.min(n, 4), x = n - m; v += w[k] * f * (m + x * 0.45); }
     // markers: the way up is an investment that pays when rounds are left to finish it
@@ -59,7 +59,7 @@
   }
   // the thinker does not see hidden things: every stack, its own deck and the other hands are mixed anew before it looks ahead
   function blind(G, s) { var H = VG.sim(G); H.rng = (G.rng ^ 0x5bd1e995) >>> 0; ['s1', 's2', 'guards', 'items', 'arts', 'rescue'].concat(G.x ? ['spare'] : []).forEach(function (k) { VG.shuf(H, H[k]); }); if (!G.q || G.q.seat !== s || !OPENQ[G.q.h] || (G.q.h === 'look' && !G.q.d.ord && !G.q.d.keep)) VG.shuf(H, H.p[s].deck);
-    if (H.z && !(G.q && /^(enc|hid|idp)$/.test(G.q.h))) { var z = {}, mix = function (o) { var r = {}; for (var k in o) r[k] = VG.shuf(H, o[k].slice()); return r; }; if (H.z.enc) z.enc = mix(H.z.enc); if (H.z.idp) z.idp = mix(H.z.idp); if (H.z.hid) z.hid = VG.shuf(H, H.z.hid.slice()); VG.setz(H, z); } return H; }
+    if (H.z && !(G.q && /^(enc|hid|idp)$/.test(G.q.h))) { var z = {}, mix = function (o) { var r = {}; for (var k in o) r[k] = VG.shuf(H, o[k].slice()); return r; }; if (H.z.enc) z.enc = mix(H.z.enc); if (H.z.idp) z.idp = mix(H.z.idp); if (H.z.hid) z.hid = VG.shuf(H, H.z.hid.slice()); VG.setz(H, z); if (H.z.st) VG.ST.blind(H); } return H; }
   var OPENQ = { sift: 1, aid: 1, order: 1, look: 1 };   // here the own deck is being looked at: no mixing
   function settle(G, s, w) { var n = 0; while (G.q && G.q.seat === s && G.phase === 'play' && n++ < 9) { VG.apply(G, pickAnswer(G, s, w)); } }
   function pickAnswer(G, s, w) {
@@ -105,7 +105,7 @@
     }
     return out;
   }
-  function tag(G, s, m) { var p = G.p[s]; return { t: m.t, k: m.k, site: m.s, guard: m.t === 'beat' ? (m.s === 't' ? G.tg.id : G.sites[m.s].guard) : null, card: m.t === 'play' ? p.hand[m.i] : m.t === 'buy' ? (typeof m.r === 'string' ? (m.r[0] === 'x' ? VG.gone5(G) : p.shelf)[+m.r.slice(1)] : G.row[m.r]) : null, row: m.t === 'res' ? VG.nextRow(G, m.k, m.k === 'g' ? p.glass : p.note) : null, b: m.b, alt: m.alt, wait: m.t === 'camp' ? G.helpers[m.k][0] : null, n: m.n, vp: m.t === 'temple' ? V.bd(G).TEMPLE[m.k].vp : 0, help: m.t === 'asst' ? p.helpers[m.k].id : null, boon: m.t === 'boon' ? p.guards[m.k].id : null, idol: m.t === 'idol' ? m.sh : null }; }
+  function tag(G, s, m) { var p = G.p[s]; return { t: m.t, k: m.k, site: m.s, guard: m.t === 'beat' ? (m.s === 't' ? G.tg.id : VG.ST.guardAt(G, m.s).id) : null, card: m.t === 'play' ? p.hand[m.i] : m.t === 'buy' ? (typeof m.r === 'string' ? (m.r[0] === 'y' ? [G.z.st.side] : m.r[0] === 'x' ? VG.gone5(G) : p.shelf)[+m.r.slice(1)] : G.row[m.r]) : null, row: m.t === 'res' ? VG.nextRow(G, m.k, m.k === 'f' ? G.z.st.fig.r : m.k === 'g' ? p.glass : p.note) : m.t === 'gate' ? VG.ST.gateAt(G, s) : null, b: m.b, alt: m.alt, wait: m.t === 'camp' ? G.helpers[m.k][0] : null, n: m.n, vp: m.t === 'temple' ? V.bd(G).TEMPLE[m.k].vp : 0, help: m.t === 'asst' ? p.helpers[m.k].id : null, boon: m.t === 'boon' ? p.guards[m.k].id : null, idol: m.t === 'idol' ? m.sh : null }; }
   var VAI = { choose: choose, value: value, plan: plan, think: think, opVal: function (o) { return opVal(o, wOf('mixed')); }, weights: weights, W0: W0, STYLE: STYLE, FAR: FAR, blind: blind, sunk: sunk };
   if (typeof module !== 'undefined' && module.exports) module.exports = VAI; else root.VAI = VAI;
 })(typeof window !== 'undefined' ? window : this);

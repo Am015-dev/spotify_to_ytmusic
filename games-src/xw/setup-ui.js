@@ -39,7 +39,7 @@ document.addEventListener('keydown',e=>{if(!placing()||!UI.pl||!UI.plDraw||/INPU
   e.preventDefault();e.stopPropagation();UI.plDraw()},true);
 // ---- a barrel roll stops anywhere along the side: one ghost left, one right, and a slider for how far forward or back ----
 function rollUI(kit,s,opts,pick){const b=B(s),mx=Math.max(...rollOffsets(b));if(UI.rollK!==s.id+'|'+G.round){UI.rollK=s.id+'|'+G.round;UI.rollOff=0}
-  const at=d=>opts.filter(o=>o.dir===d).sort((x,y)=>Math.abs(x.sh-UI.rollOff)-Math.abs(y.sh-UI.rollOff))[0];const parts=[-1,1].map(d=>({d,line:kit.pathW([],'bfp ghost'),it:at(d)?kit.item(d<0?'⇠':'⇢','bfm w',{x:0,y:0,label:d<0?'Roll left':'Roll right'}):null})).filter(p=>p.it);
+  const kind=o=>o.far?'f':o.bk||0,kinds=[...new Set(opts.map(kind))];/* a long roll or a banked one has its own spot */const at=d=>opts.filter(o=>o.dir===d[0]&&kind(o)===d[1]).sort((x,y)=>Math.abs(x.sh-UI.rollOff)-Math.abs(y.sh-UI.rollOff))[0];const parts=[-1,1].flatMap(d=>kinds.map(v=>[d,v])).map(d=>({d,line:kit.pathW([],'bfp ghost'),it:at(d)?kit.item((d[0]<0?'⇠':'⇢')+(d[1]===1?'↗':d[1]===-1?'↘':''),'bfm w',{x:0,y:0,label:(d[0]<0?'Roll left':'Roll right')+(d[1]==='f'?', far':d[1]?', banking':'')}):null})).filter(p=>p.it);
   const draw=()=>{for(const p of parts){const o=at(p.d),c=corners(o.p,b);p.line.pts=c.concat([c[0]]);p.it.x=o.p.x;p.it.y=o.p.y}const l=document.querySelector('.rollrow b');if(l)l.textContent=UI.rollOff?`${Math.abs(UI.rollOff)} mm ${UI.rollOff>0?'forward':'back'}`:'level'};
   for(const p of parts)p.it.el.addEventListener('click',e=>{e.stopPropagation();pick(at(p.d))});
   kit.setHint('Slide it, then tap a side');draw();
