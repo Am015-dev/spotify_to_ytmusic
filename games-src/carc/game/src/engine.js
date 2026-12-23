@@ -37,12 +37,12 @@ const isRiver=t=>TT[t].V.length>0;
 // the garden is a feature only when the abbots play: without them its segment does not exist (old saves count on that)
 const TSEG0=TSEG.map(a=>a.filter(s=>s.ty!=='G'));const segsOf=t=>G&&G.ex.abb?TSEG[t]:TSEG0[t];
 const ring=t=>TT[t].mon||(TT[t].gar&&G.ex.abb);   // a tile that waits for eight neighbours
-const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd'};
+const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster'};
 // the hills box (switch ex.hi): the sheep bag; 0 is the wolf. A shepherd draws one token at random when he is put down (see doShepherd).
 const SHEEP_BAG=[1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,0,0];
 const ROLE={C:'follower',R:'follower',M:'follower',F:'farmer',G:'abbot'};
 const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
-const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys',sp:'Bridges',hi:'Hills'};
+const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys',sp:'Bridges',hi:'Hills',ci:'Circus'};
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
@@ -55,11 +55,13 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.ab)G.abq=null;
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
   if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
-  if(ex.hi)G.bag=SHEEP_BAG.slice();   // the hills box: the sheep bag (see drawSheep)
+   if(ex.hi)G.bag=SHEEP_BAG.slice();   // the hills box: the sheep bag (see drawSheep)
+   // the circus box (switch ex.ci): the ring tile holds the tent; the bag gives each circus tile its value (see scoreCircus)
+   if(ex.ci)G.cir={at:null,val:null,bag:shuffle([7,6,6,5,5,5,4,4,4,4,4,3,3,3,3,1]),out:[]};
   const brN=np<=4?3:2;if(ex.sp){G.brTotal=brN*np;G.keeps=[];G.keepTotal=brN*np}   // bridge supply: each seat has brN bridges and brN keeps; G.keeps holds the keeps built
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
-      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{})},abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
+      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0},abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
   if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
@@ -156,6 +158,8 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   if(TT[t].baz&&!c.auct)G.bazDue={p:c.p};
   // mason: does this tile extend the road/town that holds my mason?
   if(G.ex.tb&&!c.bonus){const b=G.figs.find(f=>f.p===c.p&&f.k==='bld');if(b){const T=G.tiles[c.k];const br=find(b.s);if(TSEG[t].some((s,i)=>(s.ty==='C'||s.ty==='R')&&find(T.s0+i)===br)){c.bonusEarned=true;lg(`${p.nm}’s mason earns an extra turn after this one.`,'good')}}}
+  // the circus box: a circus tile laid after the first one is scored at the end of the turn (see endTurn); the first one puts the tent down
+  if(G.cir&&TT[t].cir){if(G.cir.at==null&&!G.cir.out.length)moveTent(c.k);else if(G.cir.at!=null)c.circ=c.k}   // the first one: the tent; a later one: scored at the end of the turn (endTurn)
   if(!figMoves(c.p).some(x=>x.act!=='skip')){finishTurn()}}
 function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;const nf=G.rules&&G.rules.nofield;
   const ab=abbotOut(pi);if(ab!=null)o.push({act:'abb'});
@@ -165,7 +169,7 @@ function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!
      if(nf&&s.ty==='F')return;
      const blk=fs.filter(f=>f.k!=='shp');   // a shepherd on a field does not block a farmer
      if(!fs.length&&p.sup.abb>0&&(s.ty==='G'||s.ty==='M'))o.push({act:'fig',k:'abb',l:i});
-     if(!blk.length&&s.ty!=='G'){if(p.sup.f>0)o.push({act:'fig',k:'f',l:i});if(p.sup.big>0)o.push({act:'fig',k:'big',l:i})}
+      if(!blk.length&&s.ty!=='G'){if(p.sup.f>0)o.push({act:'fig',k:'f',l:i});if(p.sup.big>0)o.push({act:'fig',k:'big',l:i});if(p.sup.shw>0)o.push({act:'fig',k:'shw',l:i})}
      // the reeve stands in a town of the new tile, only where no follower is
       if(s.ty==='C'&&!fs.some(f=>isFol(f.k))&&p.sup.may>0)o.push({act:'fig',k:'may',l:i});
       if(!fs.some(f=>isFol(f.k))&&p.sup.car>0&&(s.ty==='R'||s.ty==='C'||s.ty==='M'))o.push({act:'fig',k:'car',l:i});
@@ -237,7 +241,8 @@ function wyrFigMoves(pi,T,o){const p=P(pi);
       segsOf(N.t).forEach((s,i)=>{const sg=N.s0+i,r=find(sg),F=G.fd[r];
         if(F.done||occ.has(r)||(nf&&s.ty==='F'))return;
         if(p.sup.f>0&&s.ty!=='G')o.push({act:'gate',k:'f',s:sg});
-        if(p.sup.big>0&&s.ty!=='G')o.push({act:'gate',k:'big',s:sg});
+         if(p.sup.big>0&&s.ty!=='G')o.push({act:'gate',k:'big',s:sg});
+         if(p.sup.shw>0&&s.ty!=='G')o.push({act:'gate',k:'shw',s:sg});
          if(p.sup.abb>0&&(s.ty==='M'||s.ty==='G'))o.push({act:'gate',k:'abb',s:sg});
           if(p.sup.may>0&&s.ty==='C')o.push({act:'gate',k:'may',s:sg});
          if(p.sup.car>0&&(s.ty==='R'||s.ty==='C'||s.ty==='M'))o.push({act:'gate',k:'car',s:sg})})}}
@@ -249,7 +254,7 @@ function doAbbot(){const c=G.cur,p=P(c.p),r=abbotOut(c.p),F=G.fd[r],pts=nbrCount
   lg(`${p.nm} takes the abbot back from the ${FEAT[F.ty]}: ${pts} points.`,'good');fx('score',{r,pts,win:[c.p],by:c.p,fs:fs.map(f=>[f.p,f.k]),early:1});
   for(const f of fs){if(G.spr&&G.spr.id===''+f.s+f.k+f.p)G.spr.id=null;P(f.p).sup[f.k]++;G.figs.splice(G.figs.indexOf(f),1)}fx('home',r);G.stats.scored['abbot-early']=(G.stats.scored['abbot-early']||0)+1;c.scored.push({r,pts,win:[c.p],ty:F.ty});finishTurn()}
 function figsIn(root){return G.figs.filter(f=>find(f.s)===root)}
-function isFol(k){return k==='f'||k==='big'||k==='abb'||k==='may'||k==='car'}
+function isFol(k){return k==='f'||k==='big'||k==='abb'||k==='may'||k==='car'||k==='shw'}
 // figures in the list go home; then masons and hogs left on the same roots without a follower of their owner go home too
 function sendHome(list){const roots=new Set(list.map(f=>find(f.s)));for(const f of list){P(f.p).sup[f.k]++;shepHome(f);G.figs.splice(G.figs.indexOf(f),1)}
   for(const r of roots)for(const g of figsIn(r).slice()){if(g.k!=='bld'&&g.k!=='pig')continue;if(figsIn(r).some(q=>q.p===g.p&&isFol(q.k)))continue;P(g.p).sup[g.k]++;G.figs.splice(G.figs.indexOf(g),1)}}
@@ -341,7 +346,7 @@ function isHamlet(r){const F=G.fd[r];if(!F||F.ty!=='C'||F.tiles.length!==2)retur
 // the keep covers the hamlet: its owner pays one keep, the follower he picks stays in the keep, the rest of the town goes home
 function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
   const fs=figsIn(r),mine=fs.filter(f=>f.p===p&&isFol(f.k));
-  const rank=f=>f.k==='big'?0:f.k==='f'?1:2;
+  const rank=f=>f.k==='big'||f.k==='shw'?0:f.k==='f'?1:2;
   const pick=mine.slice().sort((a,b)=>rank(a)-rank(b))[0];
   if(G.spr&&G.spr.id===''+pick.s+pick.k+pick.p)G.spr.id=null;
   G.figs.splice(G.figs.indexOf(pick),1);
@@ -358,9 +363,28 @@ function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
 // merchants: whoever closes a town takes its goods
 function takeGoods(F,who){if(F.ty==='C'&&G.ex.tb){const got=GOODS.filter(g=>F.gd[g]);if(got.length){const p=P(who);for(const g of GOODS)p.goods[g]+=F.gd[g];lg(`${p.nm} finished it and takes ${got.map(g=>F.gd[g]+' '+g).join(', ')}.`,'good');fx('goods',who)}}}
 function endTurn(){const c=G.cur;G.step=null;
+  // the circus: the tent's value is shown and scored, then the tent moves to the circus tile just laid (after the features, keeps and carts)
+  if(c.circ!=null){const k=c.circ;c.circ=null;scoreCircus();moveTent(k)}
   if(G.abq){abAdvance();return}
   if(c.bonusEarned&&tilesLeft()>0){G.stats.bonus++;startTurn(c.p,true);return}
   turnsOver()}
+// ---------- the circus (switch ex.ci) ----------
+// the tent stands on the newest circus tile with one hidden token (G.cir.val); when a later circus tile is laid, the token is shown
+// and every follower near the tent scores it. The tile and the eight round it: a keep counts once when one of its two tiles is there.
+function ciNine(k){const [x,y]=unkey(k),o=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)o.push(key(x+dx,y+dy));return o}
+function moveTent(k){const C=G.cir;if(!C.bag.length){C.at=null;C.val=null;return}C.at=k;C.val=C.bag.shift();fx('tent',{k})}
+function scoreCircus(){const C=G.cir;if(!C||C.at==null)return;const near=new Set(ciNine(C.at)),v=C.val,pts={};
+  C.out.push(v);lg(`The circus tent is shown: its value is ${v}.`,'big');
+  for(const f of G.figs){if(!isFol(f.k)||!near.has(G.sk[f.s]))continue;pts[f.p]=(pts[f.p]||0)+v}
+  for(const K of G.keeps||[]){if(!K.k||!K.ks.some(k=>near.has(k)))continue;pts[K.p]=(pts[K.p]||0)+v}
+  for(const p of Object.keys(pts).map(Number)){const o=P(p),n=pts[p];o.score+=n;o.sc.extra+=n;lg(`${o.nm}’s followers in the circus earn ${n}.`,'good')}
+  fx('circus',{k:C.at,val:v,pts})}
+// the showmaster: 2 points for each circus or acrobat tile on his tile and the eight round it, even without the majority
+function showPts(k){const n=ciNine(k).filter(q=>G.tiles[q]&&(TT[G.tiles[q].t].cir||TT[G.tiles[q].t].acr)).length;return 2*n}
+// a feature is scored with the showmasters on it (the figures listed in fs, before they go home)
+function showAward(fs,r,by){for(const f of fs){if(f.k!=='shw')continue;const pts=showPts(G.sk[f.s]);if(!pts)continue;const o=P(f.p);o.score+=pts;o.sc.extra+=pts;
+  lg(`${o.nm}’s showmaster was on the scored feature. ${o.nm} scores ${pts}.`,'good');fx('score',{r,pts,win:[f.p],by,fs:[],extra:'show'})}}
+
 // ---------- the bazaar auction (switch ex.sp) ----------
 // the tiles of a running auction, in hand or owned, not yet laid; plus the tiles waiting in the lay-out queue
 function bazHeld(){const b=G&&G.baz,o=[];if(b){o.push(...b.tiles);for(const p in b.own)o.push(b.own[p]);if(b.pick)o.push(b.pick.t)}if(G&&G.bazQ)for(const q of G.bazQ)o.push(q.t);return o}
@@ -456,7 +480,7 @@ function towFigMoves(pi,o){const p=P(pi);
   for(const q in G.tow){const W=G.tow[q];if(W.f)continue;
     if(p.fl>0)o.push({act:'tower',q});
     if(W.h>0&&p.sup.f>0)o.push({act:'top',q,k:'f'});
-    if(W.h>0&&p.sup.big>0)o.push({act:'top',q,k:'big'})}}
+    if(W.h>0&&p.sup.big>0)o.push({act:'top',q,k:'big'});if(W.h>0&&p.sup.shw>0)o.push({act:'top',q,k:'shw'})}}
 function doTower(m){const c=G.cur,p=P(c.p),W=G.tow[m.q];W.h++;p.fl--;
   lg(`${p.nm} builds a floor on the tower: ${W.h} high.`,'good');fx('tower',{k:m.q,h:W.h});
   if(!capMoves(m.q).length){finishTurn();return}
@@ -479,7 +503,7 @@ function doCaptop(m){const c=G.cur,W=G.tow[m.q],f=W.f;W.f=null;
   retire(f.p,f.k,c.p);fx('cap',{k:m.q,fs:[[f.p,f.k]]});exchange(c.p);finishTurn()}
 function doNocap(){lg(`${P(G.cur.p).nm} takes no figure.`);finishTurn()}
 // a prisoner each way: when I hold a prisoner of X and X holds one of mine, both go home to their owners (big first, then abbot, then follower)
-function pickPris(list,owner){let best=-1,rank=9;list.forEach((q,i)=>{if(q.p!==owner)return;const r=q.k==='big'?0:q.k==='abb'?1:2;if(r<rank){rank=r;best=i}});return best}
+function pickPris(list,owner){let best=-1,rank=9;list.forEach((q,i)=>{if(q.p!==owner)return;const r=q.k==='big'||q.k==='shw'?0:q.k==='abb'?1:2;if(r<rank){rank=r;best=i}});return best}
 function exchange(me){for(const X of G.pl){if(X.i===me)continue;
   for(;;){const mine=P(me).pris,theirs=P(X.i).pris;const a=pickPris(mine,X.i),b=pickPris(theirs,me);if(a<0||b<0)break;
     const [fa]=mine.splice(a,1),[fb]=theirs.splice(b,1);P(X.i).sup[fa.k]++;P(me).sup[fb.k]++;
@@ -496,7 +520,7 @@ function doBuy(m){const c=G.cur,p=P(c.p),H=P(m.i),j=H.pris.findIndex(q=>q.p===c.
 // ---------- scoring ----------
 function nbrCount(x,y){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(G.tiles[key(x+dx,y+dy)])n++;return n}
 // a reeve counts the banners of the town he stands in (none: nothing)
-function strength(fs){const s={};for(const f of fs){let v=f.k==='f'||f.k==='abb'||f.k==='car'?1:f.k==='big'?2:0;if(f.k==='may'){const F=G.fd[find(f.s)];v=F&&F.ty==='C'?F.pen:0}if(v)s[f.p]=(s[f.p]||0)+v}return s}
+function strength(fs){const s={};for(const f of fs){let v=f.k==='f'||f.k==='abb'||f.k==='car'||f.k==='shw'?1:f.k==='big'?2:0;if(f.k==='may'){const F=G.fd[find(f.s)];v=F&&F.ty==='C'?F.pen:0}if(v)s[f.p]=(s[f.p]||0)+v}return s}
 function majority(fs){const s=strength(fs);const top=Math.max(0,...Object.values(s));const w=top>0?Object.keys(s).filter(k=>s[k]===top).map(Number):[];return G.ex&&G.ex.hi?hillBreak(fs,w):w}
 // the hills box: a tie is broken by the seats with a follower on a hill tile of this feature (only if one of the tied seats has one)
 function onHill(f){const T=G.tiles[G.sk[f.s]];return !!(T&&TT[T.t].hill)}
@@ -526,6 +550,7 @@ function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority
   for(const w of win){P(w).score+=pts;P(w).sc[cat==='priory'?'priory':cat]+=pts}
   if(win.length){lg(`The ${what} is finished. ${win.map(w=>P(w).nm).join(' and ')} score${win.length>1?'':'s'} ${pts}.`,'good');fx('score',{r,pts,win,by:c.p,fs:fs.map(f=>[f.p,f.k])})}
   else if(F.ty==='C'||F.ty==='R')lg(`The ${what} is finished. Nobody has a follower there.`);
+  showAward(fs,r,c.p);
   if(F.ty==='C'&&win.length&&pts>=16)storyBeat('bigtown',{win,pts});
   // merchants: whoever closes a town takes its goods
   takeGoods(F,c.p);
@@ -553,7 +578,8 @@ function barnScore(c){const seen=new Set();
       G.stats.scored['granary']=(G.stats.scored['granary']||0)+1}
     const spr=G.spr&&G.spr.id&&fs.find(f=>f.s+f.k+f.p===G.spr.id);
     if(spr){const o=P(spr.p);o.score+=3;o.sc.extra+=3;lg(`${o.nm}’s sprite was on the field. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}
-    const gone=fs.filter(f=>f.k!=='shp');   // a shepherd stays on the field: the granary does not send him home
+     showAward(fs,r,c.p);
+     const gone=fs.filter(f=>f.k!=='shp');   // a shepherd stays on the field: the granary does not send him home
     if(gone.length){sendHome(gone);fx('home',r)}}}
 function storyBeat(kind,d){let t='';
   if(kind==='half')t='Half the tiles are down. Smoke rises from new hearths, and the valley is starting to look like a country.';
@@ -567,6 +593,8 @@ function isKeepRoot(r){return !!(G.fd[r]&&G.fd[r].keep)}
 function fieldCount(F){const cs=[...fieldCities(F)];return {n:cs.length,q:cs.filter(isKeepRoot).length}}
 function finalScores(){// returns {per player breakdown} without changing G
   const add={};for(const p of G.pl)add[p.i]={road:0,town:0,priory:0,field:0,goods:0,extra:0};const det=[];
+  // the showmaster on an open feature or field scores 2 per circus or acrobat tile round him, with or without the majority
+  for(const r in G.fd){if(G.fd[r].done)continue;for(const f of figsIn(+r)){if(f.k!=='shw')continue;const pts=showPts(G.sk[f.s]);if(!pts)continue;add[f.p].extra+=pts;det.push({ty:'H',r:-1,pts,win:[f.p],k:'shw'})}}
   for(const r in G.fd){const F=G.fd[r];const root=+r;if(F.done)continue;const fs=figsIn(root);if(!fs.length)continue;const win=majority(fs);if(!win.length)continue;
     if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={};for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
     const pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
@@ -595,10 +623,12 @@ function finish(p){if(G.over)return;if(G.baz)return;if((G.bazQ&&G.bazQ.length)||
   if(G.ex.ab&&G.abq==null&&!G.abDone&&p!=null){const seats=[];for(let i=0;i<G.np;i++){const q=(p+i)%G.np;if(P(q).abbey)seats.push(q)}if(seats.length&&holes().length){G.abq=seats;abAdvance();return}}
   endGame()}
 function endGame(){G.step=null;
+  // the circus: the tent's value is scored once more (see finish); the tent leaves the board
+  if(G.cir&&G.cir.at!=null){scoreCircus();G.cir.at=null;G.cir.val=null}
   // an unpaid keep lets its follower go home (supply); the keep itself scores nothing
   if(G.keeps)for(const K of G.keeps)if(K.k&&!K.paid){P(K.p).sup[K.k]++;K.k=null}
   const {add,det}=finalScores();
-  for(const d of det){if(d.ty==='S'||d.ty==='K')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
+  for(const d of det){if(d.ty==='S'||d.ty==='K'||d.ty==='H')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
     else{const F=G.fd[d.r];const k='end-'+(d.ty==='C'?'town':d.ty==='R'?'road':'priory');G.stats.scored[k]=(G.stats.scored[k]||0)+1;if(F.cat||F.inn)G.stats.scored[k+'-zero']=(G.stats.scored[k+'-zero']||0)+1}}
   if(G.ex.tb&&G.pl.some(p=>GOODS.some(g=>p.goods[g])))G.stats.scored['goods-majority']=1;
   for(const p of G.pl){const a=add[p.i];p.end=a;for(const k in a)p.score+=a[k]}
@@ -669,6 +699,8 @@ function checkInvariants(){const v=[];if(!G)return v;
   if(G.tow){let s=0;for(const p of G.pl)s+=p.fl;for(const q in G.tow)s+=G.tow[q].h;if(s!==G.flTotal)v.push(`floors ${s} != ${G.flTotal}`)}
   // every figure counted exactly once
   for(const p of G.pl)for(const k in G.figTotal[p.i]){const on=G.figs.filter(f=>f.p===p.i&&f.k===k).length+heldOff(p.i,k);if(p.sup[k]+on!==G.figTotal[p.i][k])v.push(`${p.nm} ${k}: ${p.sup[k]}+${on}`);if(p.sup[k]<0)v.push('negative supply')}
+  // the circus box: the bag, the scored tokens and the one under the tent make up the 16 tokens; the tent stands on a circus tile
+  if(G.cir){const n=G.cir.bag.length+G.cir.out.length+(G.cir.at!=null?1:0);if(n!==16)v.push(`circus ${n} != 16`);if(G.cir.at!=null&&!TT[G.tiles[G.cir.at].t].cir)v.push('tent off the circus tile')}
   // the hills box: the sheep bag and the tokens of all shepherds make up the 18 sheep; at most one shepherd per seat
   if(G.bag){let n=G.bag.length;for(const f of G.figs)if(f.k==='shp'){n+=(f.sh||[]).length}if(n!==18)v.push(`sheep ${n} != 18`);for(const p of G.pl)if(G.figs.filter(f=>f.p===p.i&&f.k==='shp').length>1)v.push('two shepherds of one seat')}
   for(const f of G.figs){const r=find(f.s),F=G.fd[r];if(!F)v.push('figure on a dead root');else{if(F.done&&F.ty!=='F'&&!(G.step==='keep'&&(G.cur.keepQ||[]).some(e=>e.r===r)))v.push(`figure left in a finished ${F.ty}`);
