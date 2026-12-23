@@ -43,7 +43,7 @@ button{font:inherit;color:inherit}button:focus-visible,.tile:focus-visible{outli
 .tile.ring::before{content:'';position:absolute;inset:-3px;border:3px dashed var(--foe);border-radius:11px;z-index:3;pointer-events:none}.tile.ring.me::before{border-color:var(--go)}
 .tile.at::after{box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 9px #fffaf0}.tile.hint::after{box-shadow:inset 0 0 0 5px var(--go);animation:hintp 1.6s ease-in-out infinite alternate}@keyframes hintp{from{opacity:.35}}@media (prefers-reduced-motion:reduce){.tile.hint::after{animation:none}}
 /* the line lies across the land; dotted ways show that the rows above and below it touch */
-html:not([data-mode=side]) #grid{padding-bottom:var(--band)}.tile.lo{top:var(--band)}#brd>#tray{position:absolute;z-index:5;left:0;right:0;top:calc(var(--cut)*(var(--th) + var(--tg,3px)));height:var(--trh)}.say p{text-align:center}.say p small{display:block;font-size:16px;color:var(--soft)}
+html:not([data-mode=side]) #grid{padding-bottom:var(--band)}.tile.lo{top:var(--band)}#brd>#tray{position:absolute;z-index:5;left:calc(50% - var(--trw)/2);width:var(--trw);top:calc(var(--cut)*(var(--th) + var(--tg,3px)));height:var(--trh)}.say p{text-align:center}.say p small{display:block;font-size:16px;color:var(--soft)}
 html:not([data-mode=side]) #brd::before{content:'';position:absolute;left:0;right:0;top:calc(var(--cut)*(var(--th) + var(--tg,3px)) - var(--tg,3px));height:calc(var(--trh) + var(--tg,3px)*2);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--tw)/2 - 12px),#d09a3c calc(var(--tw)/2 - 12px) calc(var(--tw)/2 + 12px),transparent calc(var(--tw)/2 + 12px) calc(var(--tw) + var(--tg,3px)))}
 html[data-mode=ph] #tbl>#tray{position:absolute;z-index:21;left:var(--g);right:var(--g);bottom:calc(46px + var(--g)*2 + var(--sab,0px));height:var(--trh)}
 /* zones */
@@ -181,3 +181,6 @@ html[data-mode=ph] #djinns:has(.dj.lit) .note{display:none}html[data-mode=ph] .d
 html:not([data-mode=pc]) .shop{flex:1 1 0;min-width:0;justify-content:center}html:not([data-mode=pc]) .shop .hp{flex:0 1 44px;min-width:0}html:not([data-mode=pc]) .shop .dj1{flex:0 0 52px;overflow:hidden}html:not([data-mode=pc]) .dj1 .dface{width:100%;height:100%;border-radius:0}html[data-mode=ph] .say p{line-height:1.08}html[data-mode=ph] .say p small{font-size:15px}.say .btn{flex:none}
 html[data-mode=ph] #tray .btns{flex:none}html[data-mode=ph] #tray.col{padding:2px 8px;gap:2px}html[data-mode=ph] #tray.col .btn,html[data-mode=ph] #tray.col .hp{height:40px;min-height:40px}
 html[data-mode=pc] #tray.two .say p small{display:inline;margin-left:8px}
+html[data-mode=ph] .shop .dj1{flex:0 1 42px}html[data-mode=ph] #tray.col .btns .btn{padding-left:8px;padding-right:8px}
+html[data-mode=pc] #tray{justify-content:center}html[data-mode=pc] #tray .say{flex:0 1 auto}html[data-mode=pc] #tray.two .btns,html[data-mode=pc] #tray.col .btns{justify-content:center}
+html[data-mode=pc] #tray.col .path{flex:none;padding-top:7px}html[data-mode=pc] #tray.col .stone{width:44px;height:40px}

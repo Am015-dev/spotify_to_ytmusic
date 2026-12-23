@@ -123,7 +123,7 @@ function renderTray(L){const t=tray(L||lights()),home=$(UI.mode==='side'||(UI.mo
 // tile size from the room that is left; it only changes when the window does
 function layout(){const W=innerWidth,H=document.documentElement.clientHeight||innerHeight,m=W>=1200&&H>=640?'pc':W>H?'side':'ph';UI.mode=m;const R=document.documentElement;if(R.dataset.mode!==m)R.dataset.mode=m;const key=[W,H,m,G.W,G.H].join();if(UI.lkey===key)return;UI.lkey=key;
   const C=cols(),Rw=G.W*G.H/C;const gap=m==='pc'?6:3,th0=m==='pc'?(W>=1700?78:H<=900?72:66):H<=690?92:98,band=m==='side'?0:th0+gap;R.style.setProperty('--trh',th0+'px');R.style.setProperty('--band',band+'px');R.style.setProperty('--cut',m==='side'?0:cutRow());
-  const b=$('#bwrap');const w=b.clientWidth,h=b.clientHeight-band;let tw=(w-gap*(C-1))/C,th=(h-gap*(Rw-1))/Rw;
+  const b=$('#bwrap');const w=b.clientWidth,h=b.clientHeight-band;R.style.setProperty('--trw',w+'px');let tw=(w-gap*(C-1))/C,th=(h-gap*(Rw-1))/Rw;
   if(m!=='ph'){const s=Math.min(tw,th);tw=Math.min(tw,s*1.12);th=s}else th=Math.min(th,tw*1.25);
   if(m==='pc'){R.style.setProperty('--bw',Math.floor(tw*C+gap*(C-1))+'px')}
   R.style.setProperty('--tw',Math.floor(tw)+'px');R.style.setProperty('--th',Math.floor(th)+'px')}
