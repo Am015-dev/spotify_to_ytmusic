@@ -60,7 +60,7 @@
 |---|---|---|---|
 | Components of the base game | replaces: swapped for nicer pieces; no rule changes | missing: use not stated beyond replacing tokens |  |
 
-### The small ribbon card (promo) (2017, off by default): complete
+### The small ribbon card (promo) (2017, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
