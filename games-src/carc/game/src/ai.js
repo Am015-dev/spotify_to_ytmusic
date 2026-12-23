@@ -262,6 +262,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='keep')return aiKeep(s,lvOf(s));
   if(G.step==='flock')return aiFlock(s,lvOf(s));
   if(G.step==='baz')return aiBaz(s);
+  if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return {act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
   return null}
 // is it time to call the abbot home? When little more can come and there is still time to use him again
 function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r=abbotOut(s),F=G.fd[r],n=nbrCount(F.x,F.y),left=tilesLeft();if(left<G.np*5||lvOf(s)==='easy')return null;
