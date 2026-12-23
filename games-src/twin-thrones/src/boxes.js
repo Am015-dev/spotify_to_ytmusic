@@ -74,10 +74,13 @@
       G.pyr.forEach(function (c) {
         if (c.up || c.taken || K.covered(G, c)) return;
         if (c.tk == null) { c.up = 1; G.ev.push({ t: 'flip', i: c.i }); return; }
-        var t = c.tk; delete c.tk;
-        if (typeof t === 'number') { G.players[p].gifts.push(t); ev(G, p, 'gift', { n: t }); c.up = 1; G.ev.push({ t: 'flip', i: c.i }); }
-        else { G.players[p].marks.push(t); ev(G, p, 'mark', { fam: t }); G.pend.push(ask(p, 'place', { fam: t })); }
+        var t = c.tk; delete c.tk; takeToken(G, p, t);
+        if (typeof t === 'number') { c.up = 1; G.ev.push({ t: 'flip', i: c.i }); }
       });
+    }
+    function takeToken(G, p, t) {
+      if (typeof t === 'number') { G.players[p].gifts.push(t); ev(G, p, 'gift', { n: t }); }
+      else { G.players[p].marks.push(t); ev(G, p, 'mark', { fam: t }); G.pend.push(ask(p, 'place', { fam: t })); }
     }
 
     // ---- calling a god
@@ -197,7 +200,7 @@
         f: function (G, q, v) { v = v.split('@'); drop(G.gods.deck[q.fam], v[0]); G.gods.place[+v[1]] = v[0]; ev(G, q.pl, 'placed', { g: +v[1], fam: q.fam }); } },
       copy: { o: function (G, q) { return cardsBy(G, other(q.pl), ['green']); }, f: function (G, q, v) { G.players[q.pl].copy = v; ev(G, q.pl, 'copy', { id: v }); K.checkSci(G, q.pl, C(v).sci); } },
       take: { o: function (G, q) { return cardsBy(G, other(q.pl), ['brown', 'grey']); }, f: function (G, q, v) { drop(G.players[other(q.pl)].cards, v); G.players[q.pl].cards.push(v); ev(G, q.pl, 'take', { id: v }); } },
-      sweep: { o: function (G) { return G.pyr.filter(function (c) { return !c.taken; }).map(function (c) { return c.i; }); }, f: function (G, q, v) { throwOut(G, q.pl, v); } },
+      sweep: { o: function (G) { return G.pyr.filter(function (c) { return !c.taken; }).map(function (c) { return c.i; }); }, f: function (G, q, v) { var t = G.pyr[v].tk; throwOut(G, q.pl, v); if (t != null) takeToken(G, q.pl, t); } },   // the token on it is yours (publisher's erratum)
       unmake: { o: function (G) { var L = []; [0, 1].forEach(function (p) { K.builtWonders(G, p).forEach(function (w) { L.push(w.id); }); }); return L; },
         f: function (G, q, v) { [0, 1].forEach(function (p) { G.players[p].wonders.forEach(function (w) { if (w.id !== v) return; G.discard.push(w.card); w.card = null; G.built--; ev(G, q.pl, 'unmake', { w: v, of: p }); }); }); } },
       mend: { o: function (G, q) { return G.discard.length && G.built < K.cap(G) ? idle(G, q.pl).map(function (w) { return w.id; }) : []; }, f: function (G, q, v) { front(G, [ask(q.pl, 'mendcard', { w: v })]); } },
@@ -210,7 +213,7 @@
       family: { o: function (G) { return D.FAMS.filter(function (f) { return G.gods.deck[f].length; }); }, f: function (G, q, v) { front(G, [ask(q.pl, 'house', { fam: v })]); } },
       house: { o: function (G, q) { return show(G, G.gods.deck[q.fam].slice()); }, f: function (G, q, v) { front(G, [ask(q.pl, 'order', { fam: q.fam })]); free(G, q.pl, v); } },
       speak: { o: function (G, q) { var L = putList(G, q.pl, D.SECT[q.sec]).concat(moveList(G, q.pl)); return L.length ? L.concat('stop') : []; }, f: function (G, q, v) { if (v === 'stop') return; doHall(G, q.pl, v); if (q.n > 1 && !G.over) front(G, [ask(q.pl, 'speak', { n: q.n - 1, sec: q.sec })]); } },
-      hallput: { o: function (G, q) { return putList(G, q.pl, ALLH); }, f: function (G, q, v) { doHall(G, q.pl, v); } },
+      hallput: { o: function (G, q) { var L = putList(G, q.pl, ALLH); return L.length ? L.concat('stop') : []; }, f: function (G, q, v) { if (v !== 'stop') doHall(G, q.pl, v); } },   // placing and moving are never a must (publisher's FAQ)
       hallout: { o: function (G, q) { return ALLH.filter(function (h) { return G.halls[h].n[other(q.pl)]; }).map(function (h) { return 'out:' + h; }); }, f: function (G, q, v) { doHall(G, q.pl, v); } },
       hallmove: { o: function (G, q) { var L = moveList(G, q.pl); return L.length ? L.concat('stop') : []; }, f: function (G, q, v) { if (v !== 'stop') doHall(G, q.pl, v); } },
       plotter: { o: function (G, q) { return (G.players[q.pl].pieces ? ['hall'] : []).concat(G.plots.length ? ['plot'] : []); }, f: function (G, q, v) { if (v === 'plot') draw(G, q.pl); else front(G, [ask(q.pl, 'hallput')]); } },

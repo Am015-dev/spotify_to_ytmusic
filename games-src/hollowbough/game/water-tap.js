@@ -1,13 +1,13 @@
 // A whole game with add-on boxes by real taps, from the title to the result.   node water-tap.js 402x724 [seed] [folder for pictures] [water,ridge]
 const { chromium } = require('playwright'), path = require('path');
-const [W, H] = (process.argv[2] || '402x724').split('x').map(Number), seed = +process.argv[3] || 5, dir = process.argv[4], phone = W < 600, boxes = (process.argv[5] || 'water').split(','), name = boxes.join('+');
+const [W, H] = (process.argv[2] || '402x724').split('x').map(Number), seed = +process.argv[3] || 5, dir = process.argv[4], phone = W < 600, boxes = (process.argv[5] || '').split(',').filter(Boolean), name = boxes.join('+') || 'default';   // no list: the boxes as offered
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H }, hasTouch: phone, isMobile: phone }), errs = [], used = {}; p.setDefaultTimeout(4000);
   p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + path.join(__dirname, 'hollowbough.html')); await p.waitForTimeout(800);
   await p.evaluate(s => { localStorage.setItem('hb_offer', '1'); UI.noGoal = true; ANIM = 0; AIDELAY = 0; UI.opt = Object.assign({}, DEF, { mode: 'vs' }); UI.seed = s; showStart(); }, seed);
   const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await (phone ? l.tap() : l.click()); };
-  await tap('.xbox summary'); for (const x of boxes) await tap(`[data-a=box][data-v=${x}]`); await tap('[data-a=play]');
+  await tap('.xbox summary'); if (boxes.length) await tap('[data-a=boxes][data-v=none]'); for (const x of boxes) await tap(`[data-a=box][data-v=${x}]`); await tap('[data-a=play]');
   const t0 = Date.now(); let steps = 0, miss = 0, last = '', same = 0, shot = 0;
   while (Date.now() - t0 < (+process.env.LIMIT || 100) * 1000) {
     // the page tells what the computer would do for this seat; the hand does it only through what is on the screen

@@ -150,7 +150,7 @@ button { font: inherit; }
 .pile.mine.low { background: #b3261e; animation: low 1.4s ease-in-out 3; } .pile.mine.low .pn { color: #a3201a; }
 @keyframes low { 50% { box-shadow: 0 0 0 7px rgba(179,38,30,.35); } }
 @media (prefers-reduced-motion: reduce) { .pile.mine.low { animation: none; } }
-.tgt.soft { box-shadow: 0 0 0 2px var(--gold) !important; }
+.seat.give .left { font-weight: 700; }   /* quiet: a touch opens its sheet; the button above the hand is the answer */
 .wcap { z-index: 1; text-align: center; color: #6b4a34; font: 700 calc(14.2px * var(--tz, 1))/16px 'Alegreya Sans', sans-serif; letter-spacing: -.03em; white-space: nowrap; pointer-events: none; background: #fdf8ea; border-radius: 4px; }
 .slot.wk { align-items: start; padding-top: 7px; } .slot.wk b { font-weight: 400; }
 
@@ -484,3 +484,5 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .gxc.gxj-on .gxj-call button { margin: 0 -8px -8px; }
 /* the number of stones sits beside the letter, never on it */
 .port .seat .stone em { right: -8px; bottom: -9px; padding: 0 2px; }
+/* wide: the answer stands right beside the words, not at the far end of the line */
+.land .line.rest { justify-content: center; } .land .line.rest > span:first-child { flex: 0 1 auto; margin-right: 14px; }

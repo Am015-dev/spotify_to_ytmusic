@@ -183,6 +183,24 @@ const PAGES=[
   ['line','The Market has two spaces for all players. Both full? Your card replaces one of them.'],
   ['line','A card with a <b>Bold</b> text works at once. It needs no bid card.'],
   ['line','Winter: 1 Influence more on its card, 2 if nobody came. And 1 on the place it leaves: whoever claims that place takes it.']],size:[60,86]},
+ {id:'ferry',title:'The Sky Ferry',blocks:[
+  ['row',X('ferry'),'Visit it','Take 1 Influence or 1 Lore. Then choose one of its crew: the card goes to your hand.'],
+  ['line','A crew card is an <b>Ally</b>. It is yours for the rest of the game, like your own cards.'],
+  ['line','Three of the four crew members are on board. Nobody knows who is missing.'],
+  ['row',X('ferry'),'The ship itself','No crew left? The next visitor gets the ship. You may also ready one used Tactic.'],
+  ['line','The ship is a Supporter with 3 Strength. In Spring you send it to a region. In Winter it always comes home.']],size:[56,64]},
+ {id:'light',title:'The Leaning Light',blocks:[
+  ['row',X('light'),'You must climb it','Claim its place, and you get charms instead of the normal reward.'],
+  ['step','<b>Door.</b> Take one secret charm. Stop here, or go on.'],
+  ['step','<b>Stairs.</b> Look at two. Keep one, give the other to a rival.'],
+  ['step','<b>Top.</b> Pay 1 Influence. Take three. Then discard two of your charms.'],
+  ['step','<b>Move it.</b> Put the Light on a place in another region.'],
+  ['line','<b>Charms</b> go on your own hidden cards in Spring, at most two on a card. They work when the card is turned up, and leave with it.']],size:[56,64]},
+ {id:'strange',title:'Strange Kingdom Cards',blocks:[
+  ['row',road(57),'A new deck','30 cards: 5, 10 or 15 strange ones, the rest from the 51 you know. All shuffled.'],
+  ['row',road(52),'Stronger, wilder','They change rules: more road cards, burned bids, blank regions. Read a card before you bid for it.'],
+  ['line','More strange cards make a wilder game. Start with 5.'],
+  ['line','A card you take from a rival with them becomes your <b>Ally</b>: it is yours for the rest of the game.']],size:[60,86]},
  {id:'beasts',title:'Great Creatures',blocks:[
   ['row',X('nobility'),'A second Herald','Place it after your Herald, on another place. It earns and loses like a Herald.'],
   ['row',X('uprising'),'Its card','Lose a Clash where it stands, and its card comes to your hand. Strength 13.'],

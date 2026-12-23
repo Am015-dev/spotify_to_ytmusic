@@ -97,4 +97,8 @@
 #seats:is([data-n="5"],[data-n="6"]) .seat .fl em{right:0!important;bottom:2px!important;min-width:16px;height:16px;font-size:12px!important;line-height:16px}
 #seats:is([data-n="5"],[data-n="6"]) .seat .sl1{flex:0 0 auto!important;align-items:center!important}
 #seats:is([data-n="5"],[data-n="6"]) .seat b{font-size:17px!important}}
-@media (min-width:1200px){html .seat:has(.xpheld[data-w]),html.sk .seat:has(.xpheld[data-w]){flex-basis:250px}}
+@media (min-width:1200px){html .seat:has(.xpheld),html.sk .seat:has(.xpheld){flex-basis:250px}}
+/* the circus box: the tent fills its ring, the acrobats stand side by side with the third on top */
+.npc.tent{width:calc(var(--sc,.6)*46px);min-width:28px}
+.npc.acro{width:calc(var(--sc,.6)*30px);min-width:16px}
+.npc.acro .pc{display:block;width:100%;height:100%;object-fit:contain}

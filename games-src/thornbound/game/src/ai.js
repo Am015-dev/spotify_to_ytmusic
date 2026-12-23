@@ -24,7 +24,7 @@ const LOCV=[1.5,1.5,1.7,2.2,1.2,1.3];            // rough worth of claiming each
 const LOCINF=[1,1,1,2,1,1];
 const lt=(S,l)=>S.map?S.map[l]:l;                  // Night Map: what stands on place l
 // Kingdom Card values (0-8) as a computer sees them
-const KCV=[0,4,4,3,5,7,3,4,3,4,3,4,5,5,4,3,3,6,3,2,3,2,2,4,3,3,4,3,3,3,3,3,4,3,3,5,4,3,4,3,3,3,3,5,3,3,4,3,4,3,3,4,3];
+const KCV=[0,4,4,3,5,7,3,4,3,4,3,4,5,5,4,3,3,6,3,2,3,2,2,4,3,3,4,3,3,3,3,3,4,3,3,5,4,3,4,3,3,3,3,5,3,3,4,3,4,3,3,4,  4,4,4,3.5,5,5,2.5,1.5,3,4,3.5,3.5,1.5,2.5,3];   // 52..66: strange Kingdom Cards
 const kcv=n=>KCV[n]||3;
 function heirOf(S,seat){return seat*100+13}
 // ---------------------------------------------------------------- state readers (own + public information only)
@@ -44,7 +44,7 @@ function oppHeraldPressure(S,seat,r){let n=0;for(const o of S.pl)if(o.seat!==sea
 function kcsOf(S,seat){return S.pl[seat].ks.filter(x=>x).map(x=>x.kc)}
 function haveKC(S,seat,n){return S.pl[seat].ks.some(x=>x&&x.kc===n)}
 // hidden pool of a rival: the cards that are in their hand, deck, face-down or bid (everything not in a public place)
-function hiddenPool(S,o){const P=S.pl[o];const known=new Set();for(const id of P.disc.concat(P.site,P.hq))known.add(id);for(const id of S.lost.concat(S.burned))if(own(id)===o)known.add(id);
+function hiddenPool(S,o){const P=S.pl[o];const known=new Set((S.x&&S.x.gone)||[]);for(const id of P.disc.concat(P.site,P.hq))known.add(id);for(const id of S.lost.concat(S.burned))if(own(id)===o)known.add(id);
   for(const R of S.reg)for(const id of R.up)if(own(id)===o)known.add(id);for(const c of ['relics','secrets','oaths'])for(const id of S.council[c])if(own(id)===o)known.add(id);for(const T of P.ks)if(T&&T.occ!=null)known.add(T.occ);
   const pool=[];for(let k=0;k<19;k++){const id=o*100+k;if(!known.has(id)&&!P.hq.includes(id))pool.push(id)}
   if(P.sup2&&!P.sup2.length&&!known.has(o*100+20))pool.push(o*100+20);return pool}
@@ -107,6 +107,16 @@ function scoreAct(S,seat,m,lv){const a=m.a,p=m.p||{},P=S.pl[seat],step=S.q.ctx.s
     // region where my own face-down cards are strongest relative to the prize
     let bestR=0,bs=-1e9;for(let r=0;r<NREG;r++){const mine=sum(myDown(S,seat,r).map(id=>cd(S,id).s));const s=regionValue(S,seat,r)*2+mine*0.15+S.pl[seat].supp.r[r]*0.5;if(s>bs){bs=s;bestR=r}}
     return p.r===bestR?2.2:-1}
+  case 'ferry':{let b=0,bs=-1e9;for(let r=0;r<NREG;r++){const s=regionValue(S,seat,r)*2+sum(myDown(S,seat,r).map(id=>cd(S,id).s))*0.15;if(s>bs){bs=s;b=r}}return p.r===b?2.4:-1}
+  case 'charm':{   // the best charm goes where my strongest hidden card fights for the best prize; a card that would be burned only late
+    const r=S.reg.findIndex(R=>R.down.includes(p.id)),d=cd(S,p.id);if((p.n===7||p.n===11)&&(d.kind!=='basic'||d.s>7)&&rl>0)return -1;if(p.n===5&&d.s<=3||p.n===19&&P.supp.r[r]>0||p.n===6&&!d.v&&!d.l)return -1;
+    return CHV[p.n]*0.45+regionValue(S,seat,r)*0.3+d.s*0.05}
+  case 'charm:3':case 'charm:20':{const a=cd(S,p.card).s,b=cd(S,p.lost!=null?p.lost:p.hand).s;return pic&&pic.me<=pic.best&&pic.me+b-a>pic.best?2.9:-1}
+  case 'charm:5':{if(!pic)return -1;let k=0;for(const s in clash.cards)for(const id of clash.cards[s])if(TB.cardInfo(S,id).strength<=3)k+=(+s===seat?-1:1)*(TB.cardInfo(S,id).strength+0.5);return k>0?1.5+k*0.2:-1}
+  case 'charm:6':return p.c?governScore(S,seat,{id:p.card,c:p.c},lv)+0.5:journeyScore(S,seat,{id:p.card},lv)+0.5;
+  case 'charm:18':return 1.6;
+  case 'card:longeye':return p.mode==='deadly'?(pic&&pic.me<=pic.best+2?2.6:0.3):(own(p.t)===seat?-1:0.8+TB.cardInfo(S,p.t).strength*0.12);
+  case 'card:balm':return P.disc.some(id=>cd(S,id).s>=6)&&P.deck.length<3?1.4:-1;
   case 't:nob_t1':return P.supp.r.reduce((x,y)=>x+y,0)>=2?2:-1;
   case 't:nob_t2':return 0.8;
   case 't:cln_t1':{let lead=0;for(let r=0;r<NREG;r++)if(P.supp.r[r]>Math.max(...S.pl.filter(o=>o.seat!==seat).map(o=>o.supp.r[r])))lead++;return lead>=2||(rl<=1&&lead)?2.1:-1}   // pays per region I lead in Supporters
@@ -182,7 +192,25 @@ PICK.tie=(S,seat,q,mv,lv,rng)=>{const hand=S.pl[seat].hand;const c=S.clash;const
 PICK.location=(S,seat,q,mv,lv,rng)=>{let b=null,bs=-1e9;for(const m of mv){const s=locValue(S,seat,m.loc)+rng()*0.2*lv.noise;if(s>bs){bs=s;b=m}}return b};
 PICK.joustLoc=PICK.location;
 // first expansion: visit the Market when its Influence and a road card beat the reward; take the best card, replace the worst (a rival's first)
-PICK.visit=(S,seat,q,mv)=>{const l=q.ctx.l,kc=Math.max(0,...S.road.filter(Boolean).map(kcv)),full=(S.x.mk||[]).every(m=>m&&m.o===seat);return S.x.mkInf+kc*0.45-(full?1:0)>locValue(S,seat,l)?mv[0]:mv[mv.length-1]};
+PICK.visit=(S,seat,q,mv)=>{const l=q.ctx.l,X=S.x,kc=Math.max(0,...S.road.filter(Boolean).map(kcv)),full=(X.mk||[]).every(m=>m&&m.o===seat),rl=roundsLeft(S);
+  const v=m=>m.k==='visit'?X.mkInf+kc*0.45-(full?1:0):m.k==='ferry'?1+(X.crew.length?0.9+0.35*rl:0.6+0.5*rl):locValue(S,seat,l);return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
+// the Leaning Light: worth of each charm 1..20 for the computer
+const CHV=[0,2.4,3,1.2,1.6,1.3,0.9,3.2,1.2,1.4,1.6,2.4,1.6,1.8,3,1.4,2.2,2,0.8,1,1.4];
+PICK.lightUp=(S,seat,q,mv)=>mv.find(m=>!!m.yes===(roundsLeft(S)>0))||mv[0];
+PICK.lightNow=PICK.lightUp;
+PICK.lightKeep=(S,seat,q,mv)=>{const v=m=>CHV[q.ctx.two[m.i]];return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
+PICK.lightGive=(S,seat,q,mv)=>mv.slice().sort((a,b)=>S.pl[a.s].inf-S.pl[b.s].inf)[0];
+PICK.lightTop=(S,seat,q,mv)=>mv.find(m=>!!m.yes===(roundsLeft(S)>1&&S.pl[seat].inf>2))||mv[0];
+PICK.lightMove=(S,seat,q,mv)=>{const v=m=>S.pl.reduce((t,o)=>t+(o.seat!==seat&&(o.herald===m.loc||o.b===m.loc)?1:0),0)+LOCV[lt(S,m.loc)]*0.3-(S.pl[seat].herald===m.loc?1:0);return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
+PICK.charmPlace=(S,seat,q,mv)=>mv.slice().sort((a,b)=>locValue(S,seat,b.loc)-locValue(S,seat,a.loc))[0];
+PICK.allyBid=(S,seat,q,mv)=>{const L=mv.filter(m=>!m.pass).sort((a,b)=>cd(S,a.id).s-cd(S,b.id).s);return S.pl[seat].hand.length-L.length<1&&L.length?L[0]:mv.find(m=>m.pass)};   // Allies fight, they do not bid
+PICK.allyPlace=(S,seat,q,mv)=>{const v=m=>m.pass?1.2:cd(S,m.id).s*0.35+regionValue(S,seat,m.r)*0.6+(S.pl[seat].b>=0&&(S.pl[seat].b>>1)===m.r?0.4:0);return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
+PICK.allyWin=(S,seat,q,mv)=>mv[0];
+PICK.allyOk=(S,seat,q,mv)=>mv[0];
+PICK.ferryGift=(S,seat,q,mv)=>mv.find(m=>m.k===(S.pl[seat].site.length&&roundsLeft(S)>0?'lore':'inf'));
+PICK.crew=(S,seat,q,mv)=>{const v=m=>[11,8,4,9][m.c];return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
+PICK.ferryTac=(S,seat,q,mv)=>mv[0];
+PICK.ostra=(S,seat,q,mv)=>{const d=q.ctx.dead,v=sum(d.map(id=>cd(S,id).s+(cd(S,id).kind==='heir'?4:0)));return mv.find(m=>!!m.yes===(v>=12||d.length>1))||mv[0]};
 PICK.market=(S,seat,q,mv)=>mv.slice().sort((a,b)=>kcv(b.kc)-kcv(a.kc))[0];
 PICK.marketSlot=(S,seat,q,mv)=>{const v=m=>{const k=S.x.mk[m.i];return k.o===seat?-kcv(k.kc):5};return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 // advanced start: a new hand only for a weak one, the best Kingdom Card, a middling card under it (never the Heir)
@@ -230,6 +258,9 @@ PICK.offering2=(S,seat,q,mv)=>mv.filter(m=>!m.skip).sort((a,b)=>cd(S,b.id).s-cd(
 const SEL={};
 SEL.discardDown=(S,seat,q)=>{const P=S.pl[seat];return q.items.map(it=>it.v).sort((a,b)=>keepValue(S,seat,a)-keepValue(S,seat,b)).slice(0,q.min)};
 SEL.discardPick=SEL.discardDown;
+SEL.lightDrop=(S,seat,q)=>q.items.map(it=>it.v).sort((a,b)=>CHV[a]-CHV[b]).slice(0,q.min);
+SEL.balm=(S,seat,q)=>q.items.map(it=>it.v).sort((a,b)=>cd(S,b).s-cd(S,a).s).slice(0,3);
+SEL.rivet=(S,seat,q)=>{const p=clashPic(S,seat);return p&&p.me<p.best?q.items.map(it=>it.v):[]};
 SEL.siteBuy=(S,seat,q)=>{const P=S.pl[seat];const cap=P.lore;const ids=q.items.map(it=>it.v);const val=id=>{const d=cd(S,id);return (d.kind==='hq'?3.2:d.kind==='advanced'?2.8:0)+d.s*0.12+d.lc*0.05-(d.id==='cln_hq1'?1.5:0)};
   const sorted=ids.sort((a,b)=>val(b)-val(a));let left=cap;const out=[];for(const id of sorted){const c=cd(S,id).lc;if(c<=left){out.push(id);left-=c}}return out};
 SEL.shrine=(S,seat,q)=>[];SEL.ossuary=(S,seat,q)=>{const P=S.pl[seat];const junk=q.items.map(it=>it.v).filter(id=>keepValue(S,seat,id)<1.2);return P.hand.length-junk.length>=3?junk.slice(0,Math.max(0,P.hand.length-3)):[]};
@@ -261,7 +292,7 @@ function policy(S,seat,lv,rng){const q=S.q;const mv=TB.moves(S,seat);if(mv.lengt
   else if(k==='menu')m=menuPick(S,seat,mv,lv,rng);
   else if(PICK[k])m=PICK[k](S,seat,q,mv,lv,rng);
   return m||mv[0]}
-function placeStep(S,seat,mv,lv,rng){const q=S.q,st=q.st[seat];const r2=mkRng(viewSeed(S,seat,17));const plan=planPlacement(S,seat,r2,lv,S.pl[seat].hand.concat(myDownAll(S,seat)));
+function placeStep(S,seat,mv,lv,rng){const q=S.q,st=q.st[seat];const r2=mkRng(viewSeed(S,seat,17));const plan=planPlacement(S,seat,r2,lv,S.pl[seat].hand.filter(id=>id%100<21||S.sim&&S.sim.s===seat).concat(myDownAll(S,seat).filter(id=>id%100<21)));
   if(st.small){let b=null,bs=-1e9;for(const m of mv){const s=cd(S,m.id).s*regionValue(S,seat,m.r)+rng()*0.1;if(s>bs){bs=s;b=m}}return b}
   const want=plan[st.n];return mv.find(m=>m.id===want)||mv.slice().sort((a,b)=>cd(S,b.id).s-cd(S,a.id).s)[0]}
 function myDownAll(S,seat){const o=[];for(let r=0;r<NREG;r++)o.push(...myDown(S,seat,r));return o}
