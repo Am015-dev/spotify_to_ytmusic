@@ -10,27 +10,47 @@ function gainPic(g) {   /* a reward as a small picture; its words stand beside i
 function crestEl(no, sz) { return h('i.crst', { style: 'width:' + sz + 'px;height:' + sz + 'px;background-image:' + picUrl('crest-' + no) }); }
 function crestCard(no, acts, note) { var c = VB.CRESTS[no]; card(c[1], [h('div.tbig', {}, [crestEl(no, 104), h('div', {}, [h('h2', { text: c[1] }), h('p', { text: 'Crest, ' + c[0] + ' points at the end' })])]), h('p', { text: c[2] }), h('p.tip', { text: note || 'It costs 1 silver at the end of every season.' })], acts); }
 
-/* ---------------- the add-ons page ---------------- */
-var BOXSET = {}; try { BOXSET = JSON.parse(localStorage.getItem('vob_boxes')) || {}; } catch (e) { }
-function boxOn() { return VB.boxClean(BOXSET, SET.n); }
+/* ---------------- the add-ons page ----------------
+   Every add-on that joins the game is on until the player turns it off (key vob_extras; the old vob_boxes meant "off by default" and is not read).
+   New estates (x1, x3, x4, x7) are then in the choice of the estate; the team estate, the lone steward and the paper steward (WAYS) are chosen with the players. */
+var BOXSET = null, WAYS = ['x9', 'x10', 'x14'], MIX = VB.BOXES.map(function (b) { return b.id; }).filter(function (id) { return WAYS.indexOf(id) < 0; });
+try { BOXSET = JSON.parse(localStorage.getItem('vob_extras')); } catch (e) { } if (!BOXSET) boxAll(1);
+function boxAll(on) { var o = BOXSET || {}; MIX.forEach(function (id) { var k = BOXSET ? boxKey(id) : id; if (on) o[k] = 1; else delete o[k]; }); BOXSET = o; }
+/* crests and the orchard bring the paper steward 30 points each (tools/mix-balance.js: the hint wins 3 to 5 % instead of 30 %): beside him they have a switch of their own, off until chosen */
+function boxKey(id) { return boxWay() === 'x14' && /^x1[13]$/.test(id) ? 'p' + id : id; }
+function boxWay() { return SET.n === 1 ? SET.alone : SET.n < 4 ? SET.stew ? 'x14' : '' : SET.teams === 2 ? 'x9' : ''; }
+function boxDeal() { var d = SET.deal; return boxWay() === 'x9' || boxWay() === 'x10' || d !== 'any' && !BOXSET[d] ? '' : d; }
+function boxOn(deal) {   /* the add-ons of the next game */
+  var b = Object.assign({}, BOXSET), w = boxWay(), d = deal || boxDeal(); WAYS.forEach(function (id) { delete b[id]; }); if (w) b[w] = 1;
+  if (w === 'x14') { delete b.x6; ['x11', 'x13'].forEach(function (id) { if (BOXSET[boxKey(id)]) b[id] = 1; else delete b[id]; }); } if (d !== 'x1') delete b.x1; if (d !== 'x4') delete b.x4; return VB.boxClean(b, SET.n);
+}
 function boxNames(b) { return VB.BOXES.filter(function (x) { return b[x.id]; }).map(function (x) { return x.name; }); }
-function boxLine() { var L = boxNames(boxOn()); return L.length ? L.length > 3 ? L.slice(0, 2).join(', ') + ' and ' + (L.length - 2) + ' more' : L.join(', ') : ''; }
-function boxSave() { try { localStorage.setItem('vob_boxes', JSON.stringify(BOXSET)); } catch (e) { } }
+function boxList() { var no = boxOn(); return MIX.filter(function (id) { return BOXSET[boxKey(id)] && !VB.boxNo(id, no, SET.n); }); }
+function boxLine() { var n = boxList().length; return n ? 'With ' + (n === MIX.length ? 'all ' : '') + n + ' add-on' + (n > 1 ? 's' : '') : 'Base box only'; }
+function boxSave() { try { localStorage.setItem('vob_extras', JSON.stringify(BOXSET)); } catch (e) { } }
+function boxMix() { return G && G.box && $('#start').hidden ? G.box : Object.assign({ x9: 1, x10: 1, x14: 1, page: 1 }, BOXSET); }   /* what the rules book speaks of: the game on the table, or what can be chosen */
+function wayOpts(L, again) {   /* the small choices of the way to play */
+  var id = boxWay(), b = VB.BOXBY[id]; if (!b) return;
+  var pick = function (label, key, opts, def) { var s = h('div.seg'); opts.forEach(function (o) { var on = (BOXSET[key] == null ? def : BOXSET[key]) === o[0]; s.appendChild(h('button' + (on ? '.on' : ''), { type: 'button', text: o[1], 'aria-pressed': on ? 'true' : 'false', onclick: function () { BOXSET[key] = o[0]; boxSave(); again(); } })); }); L.appendChild(h('div.srow', {}, [h('span', { text: label }), s])); };
+  if (id === 'x10') pick('First target', 'x10t', [[30, '30, easier'], [50, '50'], [70, '70, harder']], 30);
+  if (id === 'x14') pick('How good is it?', 'x14p', [[0, 'Gentle'], [1, 'Middle'], [2, 'Heavy']], 0);
+}
 function showBoxes() {
-  var st = $('#start'), at = st.querySelector('.boxlist') ? st.querySelector('.boxlist').scrollTop : 0; st.innerHTML = ''; var c = h('div.tcard.boxc'), L = h('div.boxlist');
-  c.appendChild(h('h1', { text: 'Add-ons' })); c.appendChild(h('p.tip', { text: 'New to the game? Leave them all off.' }));
+  var st = $('#start'), at = st.querySelector('.boxlist') ? st.querySelector('.boxlist').scrollTop : 0; st.innerHTML = ''; var c = h('div.tcard.boxc'), L = h('div.boxlist'), N = boxList(), now = boxOn(), w = boxWay();
+  c.appendChild(h('h1', { text: 'Add-ons' })); c.appendChild(h('p.tip', { id: 'bxLine', text: N.length ? 'With ' + N.length + ': ' + N.map(function (id) { return VB.BOXBY[id].name; }).join(', ') + '.' : 'Base box only.' }));
+  var two = function (id, text, on, fn) { return h('button' + (on ? '.on' : ''), { type: 'button', id: id, text: text, 'aria-pressed': on ? 'true' : 'false', onclick: function () { fn(); boxSave(); showBoxes(); } }); }, full = MIX.every(function (id) { return BOXSET[boxKey(id)]; }), none = !MIX.some(function (id) { return BOXSET[boxKey(id)]; });
+  c.appendChild(h('div.srow.bxtwo', {}, [h('div.seg', {}, [two('bxOff', 'Base box only', none, function () { boxAll(0); }), two('bxAll', 'All add-ons', full, function () { boxAll(1); })])]));
   function sw(id, name, line, no, sub) {
-    var on = !!BOXSET[id] && !no; return h('button.boxr' + (on ? '.on' : '') + (sub ? '.sub' : ''), { type: 'button', id: 'bx-' + id, 'data-box': id, role: 'switch', 'aria-checked': on ? 'true' : 'false', disabled: no ? '' : null, onclick: function () { if (BOXSET[id]) delete BOXSET[id]; else BOXSET[id] = 1; boxSave(); showBoxes(); } },
+    var k = boxKey(id), on = !!BOXSET[k] && !no; return h('button.boxr' + (on ? '.on' : '') + (sub ? '.sub' : ''), { type: 'button', id: 'bx-' + id, 'data-box': id, role: 'switch', 'aria-checked': on ? 'true' : 'false', disabled: no ? '' : null, onclick: function () { if (BOXSET[k]) delete BOXSET[k]; else BOXSET[k] = 1; boxSave(); showBoxes(); } },
       [h('span', {}, [h('b', { text: name }), h('span', { text: no || line })]), h('i.sw2', { 'aria-hidden': 'true' })]);
   }
-  VB.BOXES.forEach(function (b) {
-    var now = boxOn(), no = VB.boxNo(b.id, BOXSET[b.id] ? now : Object.assign({}, now, { }), SET.n); L.appendChild(sw(b.id, b.name, b.line, no)); if (no || !BOXSET[b.id]) return;
+  if (w) (VB.BOXBY[w].opts || []).forEach(function (q) { L.appendChild(sw(q.id, VB.BOXBY[w].name + ': ' + q.name.toLowerCase(), q.line, '')); });
+  MIX.forEach(function (id) {
+    var b = VB.BOXBY[id], no = VB.boxNo(id, now, SET.n); L.appendChild(sw(id, b.name, boxKey(id) === id ? b.line : 'Makes the paper steward much harder to beat.', no)); if (no || !BOXSET[boxKey(id)]) return;
     (b.opts || []).forEach(function (q) { L.appendChild(sw(q.id, q.name, q.line, '', 1)); });
-    var pick = function (label, key, opts, def) { var s = h('div.seg'); opts.forEach(function (o) { var on = (BOXSET[key] == null ? def : BOXSET[key]) === o[0]; s.appendChild(h('button' + (on ? '.on' : ''), { type: 'button', text: o[1], 'aria-pressed': on ? 'true' : 'false', onclick: function () { BOXSET[key] = o[0]; boxSave(); showBoxes(); } })); }); L.appendChild(h('div.srow.sub', {}, [h('span', { text: label }), s])); };
-    if (b.id === 'x10') pick('First target', 'x10t', [[30, '30, easier'], [50, '50'], [70, '70, harder']], 50);
-    if (b.id === 'x14') pick('How good is it?', 'x14p', [[0, 'Gentle'], [1, 'Middle'], [2, 'Heavy']], 0);
   });
-  c.appendChild(L); c.appendChild(h('button.btn.big', { type: 'button', id: 'bxOk', text: 'Done', onclick: showSetup })); c.appendChild(h('button.btn.alt', { type: 'button', id: 'bxOff', text: 'All off', onclick: function () { BOXSET = {}; boxSave(); showBoxes(); } })); st.appendChild(c); L.scrollTop = at;
+  L.appendChild(sw('x12', 'Third-collection extras', '', 'Two more estates. Not finished yet.'));
+  c.appendChild(L); c.appendChild(h('button.btn.big', { type: 'button', id: 'bxOk', text: 'Done', onclick: showSetup })); st.appendChild(c); L.scrollTop = at;
 }
 
 /* ---------------- the strip: road, crests, target, small deals ---------------- */
@@ -155,9 +175,12 @@ function ask() {   /* after every drawing: a question that is a choice of words 
 var BTOLD = {}; try { BTOLD = JSON.parse(localStorage.getItem('vob_boxtold')) || {}; } catch (e) { }
 function coachBox() {
   if (still() || UI.note || lesson()) return; var p = me(), M = legalNow(), k = null, T = { x8: function () { var n = VB.roadNext(p)[0]; return n && p.goods[n.num] && 'Your road waits for a ' + n.num + ': sell ' + VB.GOODS[n.num] + ' for its reward.'; }, x11: function () { return M.some(function (m) { return m.k === 'crest' && !m.w; }) && 'Doubles! Touch a crest on stall ' + p.dice[0] + ' instead of using both dice.'; },
-    x13: function () { return M.some(function (m) { return m.k === 'otake'; }) && 'Orchard: a die takes the pair of trees with its number.'; }, x6: function () { return p.silver >= 2 && !p.bought && G.way && 'The waystation in the back lane fits on any colour.'; }, x4: function () { return 'Three stones stand at your edge. Join them with built spaces.'; }, x10: function () { return G.goodsAt && 'Each round one tile leaves the stall of the white die.'; }, x14: function () { return 'The paper steward plays by its cards. Touch its name to look.'; } };
-  for (var id in T) if (bx(id) && !BTOLD[id] && !k) { var t = T[id](); if (t) k = [id, t]; } if (!k) return; BTOLD[k[0]] = 1; try { localStorage.setItem('vob_boxtold', JSON.stringify(BTOLD)); } catch (e) { } lineSay(k[1]);
+    x13: function () { return M.some(function (m) { return m.k === 'otake'; }) && 'Orchard: a die takes the pair of trees with its number.'; }, x6: function () { return p.silver >= 2 && !p.bought && G.way && 'The waystation in the back lane fits on any colour.'; }, x4: function () { return 'Three stones stand at your edge. Join them with built spaces.'; }, x10: function () { return G.goodsAt && 'Each round one tile leaves the stall of the white die.'; }, x14: function () { return 'The paper steward plays by its cards. Touch its name to look.'; },
+    x9: function () { return 'Partners build one estate. Silver, workers and crates are shared.'; }, x5: function () { return Object.keys(G.depots).some(function (d) { return G.depots[d].some(function (t) { return t && t.k === 'pale'; }); }) && 'Pale Hall: build it for an action with the white die.'; },
+    x2: function () { return Object.keys(G.depots).some(function (d) { return G.depots[d].some(function (t) { return t && /^(hoist|flock)$/.test(t.k); }); }) && 'An odd tile lies in the stalls: touch it to read it.'; } };
+  for (var id in T) if (bx(id) && !BTOLD[id] && !k) { var t = T[id](); if (t) k = [id, t]; } if (!k) return; BTOLD[k[0]] = 1; try { localStorage.setItem('vob_boxtold', JSON.stringify(BTOLD)); } catch (e) { } UI.boxTip = [k[1], 'box-' + (/x[56]/.test(k[0]) ? 'x2' : k[0])]; lineSay(k[1]);
 }
+document.addEventListener('click', function (e) { if (UI.boxTip && e.target.closest && e.target.closest('#say') && $('#say').textContent === UI.boxTip[0]) GXR.open(UI.boxTip[1]); });   /* a tap on the line opens the page of the new thing */
 function tapCrest(d, no) {
   var M = myTurn() ? legalNow().filter(function (m) { return m.k === 'crest' && m.id === no; }) : [], p = me(); if (!M.length) return crestCard(no, [], 'Doubles of ' + d + ' fetch it onto a keep. Workers may help.');
   var free = M.filter(function (m) { return !p.estate[m.cell].crest; }), w = M[0].w, cost = M[0].die === 'x' ? 'instead of the free action' : 'both dice' + (w ? ' and ' + pl(w, 'worker') : '');
