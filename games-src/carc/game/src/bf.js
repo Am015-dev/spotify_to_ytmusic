@@ -335,8 +335,9 @@ function rvTrack(f){const R=UI.rv;
   else if(f.t==='score'){const d=f.x,w=d.win&&d.win.length?d.win:[d.by];if(w.includes(R.p))R.pts+=d.pts}}
 function rvFlush(){const R=UI.rv;UI.rv=null;if(!R||!R.ty||!G)return;const nm=who(R.p);   // R9: a long story name ("The Sable Baron") keeps the caption to 8 words
   const line=`${nm} placed a ${R.ty}${R.fig?' and a '+R.fig:''}${R.pts?': +'+R.pts:'.'}`;UI.rvLine=line;if(!showOn())capSet(line,3400,false,true,true)}
-function featCells(r){const F=G.fd[r];if(!F)return [];if(isRing(F))return [[F.x,F.y]];return (F.tiles||[]).map(unkey)}
-function scorePop(d,final){if(!G)return;const cells=featCells(d.r);if(!cells.length)return;sfx('score');
+// r -1 (a pyr or a sprite on a stack) stands on its tile k; no k: caption only
+function featCells(r,k){const F=G.fd[r];if(!F)return k!=null?[unkey(k)]:[];if(isRing(F))return [[F.x,F.y]];return (F.tiles||[]).map(unkey)}
+function scorePop(d,final){if(!G)return;const cells=featCells(d.r,d.k);if(!cells.length)return;sfx('score');
   for(const [x,y] of cells){const e=UI.tl[key(x,y)];if(e){e.classList.remove('lit');void e.offsetWidth;e.classList.add('lit')}}
   const cx=cells.reduce((a,c)=>a+c[0],0)/cells.length+.5,cy=cells.reduce((a,c)=>a+c[1],0)/cells.length+.5;
   const w=d.win.length?d.win:[d.by||0];
