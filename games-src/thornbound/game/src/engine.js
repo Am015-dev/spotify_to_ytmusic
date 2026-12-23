@@ -806,7 +806,8 @@ TB.view=TB.stripView;
 TB.poison=function(Gx,seat,rngf){const P=clone(Gx);const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rngf()*(i+1));const x=a[i];a[i]=a[j];a[j]=x}return a};
   const seen=new Set(Gx.peek[seat]||[]);const map={};
   // pool per owner of hidden faction cards: other hands, other decks, others' unrevealed bids, others' unseen face-down cards and secret Joust cards
-  for(let o=0;o<P.np;o++){if(o===seat)continue;const pool=[];const slots=[];
+  if(P.sim)TB.solo.scramble(P,sh,map);
+  for(let o=0;o<P.np;o++){if(o===seat||P.sim&&o===P.sim.s)continue;const pool=[];const slots=[];
     const pl=P.pl[o];for(let i=0;i<pl.hand.length;i++){pool.push(pl.hand[i]);slots.push(['hand',i])}for(let i=0;i<pl.deck.length;i++){pool.push(pl.deck[i]);slots.push(['deck',i])}
     if(pl.bid!=null&&!P.bidRev){pool.push(pl.bid);slots.push(['bid',0])}
     for(let r=0;r<NREG;r++)for(let i=0;i<P.reg[r].down.length;i++){const id=P.reg[r].down[i];if(own(id)===o&&!seen.has(id)){pool.push(id);slots.push(['down',r,i])}}

@@ -6,8 +6,8 @@ const out = arg[1] || path.join(__dirname, '../../games/eternal-decks/media'), M
 (async () => {
   const exe = '/opt/pw-browsers/chromium', b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {}), pages = [];
   for (let i = 0; i < 4; i++) { const p = await b.newPage(); for (const f of ['storybook', 'story-base', 'story-later']) { const q = path.join(__dirname, 'src', f + '.js'); if (fs.existsSync(q)) await p.addScriptTag({ path: q }); } pages.push(p); }
-  const all = await pages[0].evaluate(() => STORY.ids()), ids = !arg[0] || arg[0] === 'all' ? all : arg[0].split(','), jobs = [], pics = {};
-  ids.forEach(id => MOODS.forEach(m => jobs.push([id, m]))); fs.mkdirSync(out, { recursive: true });
+  const all = await pages[0].evaluate(() => STORY.ids()), one = await pages[0].evaluate(() => STORY.one || {}), ids = !arg[0] || arg[0] === 'all' ? all : arg[0].split(','), jobs = [], pics = {};
+  ids.forEach(id => MOODS.forEach(m => { if (!one[id] || one[id] === m) jobs.push([id, m]); })); fs.mkdirSync(out, { recursive: true });
   await Promise.all(pages.map(async p => {
     for (let j; (j = jobs.shift());) {
       const url = await p.evaluate(async ([id, m, w, h]) => {
@@ -19,8 +19,8 @@ const out = arg[1] || path.join(__dirname, '../../games/eternal-decks/media'), M
   }));
   if (sheet) {
     const p = pages[0]; await p.setViewportSize({ width: 1500, height: 300 });
-    await p.setContent('<body style="margin:8px;background:#f6efe0;display:flex;flex-wrap:wrap;gap:10px 14px">' + ids.map(id => '<div style="display:flex;gap:4px;align-items:end">' + MOODS.map(m => '<img width="140" src="' + pics[id + '-' + m] + '">').join('') + MOODS.map(m => '<img width="17" src="' + pics[id + '-' + m] + '" style="width:44px;height:44px;object-fit:cover">').slice(0, 1).join('') + '</div>').join(''));
+    await p.setContent('<body style="margin:8px;background:#f6efe0;display:flex;flex-wrap:wrap;gap:10px 14px">' + ids.map(id => '<div style="display:flex;gap:4px;align-items:end">' + MOODS.filter(m => pics[id + '-' + m]).map(m => '<img width="140" src="' + pics[id + '-' + m] + '">').join('') + MOODS.filter(m => pics[id + '-' + m]).map(m => '<img width="17" src="' + pics[id + '-' + m] + '" style="width:44px;height:44px;object-fit:cover">').slice(0, 1).join('') + '</div>').join(''));
     await p.screenshot({ path: sheet, fullPage: true });
   }
-  await b.close(); console.log(ids.length * 3 + ' pictures in ' + out);
+  await b.close(); console.log(Object.keys(pics).length + ' pictures in ' + out);
 })();

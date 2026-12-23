@@ -142,7 +142,7 @@ var PAGES = [
   ['line', '<b>Third player:</b> he answers only the second player. Each of you may veto one roll in the game.'],
   ['line', 'With salt he builds in salt cities first. With the forum he takes a tile after you: 3 points a blue, 2 a green. With the fish market he keeps the fish you pay: 1 point each.']] },
  { id: 'mapsx', title: 'Maps of the boxes', blocks: [
-  ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30'], ['Twin Coasts', '2 to 5', '10', '25'], ['Narrow Island', '2 to 5', '8', '20'], ['Great River', '2 to 5', '10', '22'], ['Bull Island', '2 to 5', '9', '20'], ['Three Islands', '2 to 5', '9', '22']]],
+  ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30'], ['Twin Coasts', '2 to 5', '10', '25'], ['Narrow Island', '2 to 5', '8', '20'], ['Great River', '2 to 5', '10', '22'], ['Bull Island', '2 to 5', '9', '20'], ['Three Islands', '2 to 5', '9', '22'], ['Seven Quarters', '2 to 5', '7', '25'], ['Volcano', '2 to 5', '9', '23']]],
   ['line', 'Pick a map under <b>Boxes and maps</b>. The start town of the map takes the place of Caput.'],
   ['line', '<b>Two Seas:</b> carts may cross the strait from Brundara to Apolona for 1 step, but never stop on it.'],
   ['line', 'Without the Salt box, the salt cities of the Strait and Western Coast maps make tools (A), wine (B), cloth (C) or brick (D).']] },
@@ -165,6 +165,24 @@ var PAGES = [
   ['line', 'On incense you get 5 coins each time anyone rules Sinara, Arabora or Litora.'],
   ['line', 'The eastern sea does not touch the river. Only a Settler brings ships there.'],
   ['line', '<b>Bull Island:</b> Gavdara gives a bonus good of your choice. Whoever collects taxes gets 2 coins more.']] },
+ { id: 'quarters', title: 'Map: Seven Quarters', blocks: [
+  ['line', 'The board is one city. Carts start in the camp. Their first step goes through a gate of your choice onto a line behind it.'],
+  ['line', '<b>Ships</b> sail along the track below the city, only forward. One step takes a ship to any space ahead. Each ship moves once a turn. Many ships may share a space.'],
+  ['line', 'The space gives its coins or 1 good at once. In <b>Kartara</b> and <b>Atenara</b> you may build 1 house per ship that came in this turn. Both count as regions for Sickle and Rose, but no Governor rules them.'],
+  ['line', '<b>Bizanta:</b> score one patron at once, as if you had one card more. For Owl take your best good. You mark it with a house. If somebody marked it before you, you get half, rounded up. One ship per turn.'],
+  ['line', '<b>Taxes:</b> whoever collects them may also move 1 ship on.']] },
+ { id: 'volcano', title: 'Map: Volcano', blocks: [
+  ['line', 'The volcano troubles Kaleara, Tindara and Katanara. Each Herald draws a tile after taking the cards back, before a new cart or ship. You take its good or coins.'],
+  ['table', [['Tiles of a region', 'What happens'], ['1', 'Nothing yet'], ['2', 'No bonus good there any more'], ['3', 'Nobody may build there any more'], ['4', 'It makes nothing any more, for Makers neither']]],
+  ['line', 'The number on its sign shows the step. Carts and ships move as ever.'],
+  ['line', 'Taxes pay 1 coin more for every marker: 3 coins, cloth 2.']] },
+ { id: 'opensea', title: 'Maps: Open Sea', blocks: [
+  ['line', 'There are no roads. Every city lies on one sea. Everybody starts with 7 coins, 1 of each good, 1 cart in the camp and 1 ship that waits there too.'],
+  ['line', '<b>Ships:</b> 1 step takes a ship to the next sea. The first ship may enter any sea. Many ships may share a sea. Each ship may build <b>2 houses</b> a turn in the cities of its sea.'],
+  ['line', '<b>Carts</b> move after the ships. 1 step takes a cart from the camp to any space of a prize box, or to another space of its box. You take the prize at once. Each cart moves once a turn, and you may have 1 cart in each box.'],
+  ['table', [['Prize', 'What you get'], ['Brick', '1 brick'], ['12 and house', 'Build 1 house for 12 coins and no goods. It counts for the ship'], ['4', '4 coins'], ['Buy 1+1', 'Buy 1 good, take 1 more of it free'], ['Card', 'Buy 1 card from the market at its full price'], ['?, cloth', 'Swap any good for 1 cloth'], ['Sell +2', 'Sell 1 good for 2 coins more'], ['Grain, tool', 'Take one of the two'], ['Brick, ?', 'Swap 1 brick for any good'], ['+3, ship', '3 more steps for your ships. Only before other prizes']]],
+  ['line', '<b>New pieces:</b> carts go to the camp. A ship goes to a sea where you have a house. Without a house: to any sea.'],
+  ['line', 'The market has other extra costs on this board. They stand below each card.']] },
  { id: 'extra', title: 'Extra rules you may switch on', blocks: [
   ['row', act('trib'), 'Early scoring', 'Your first Herald counts your points once. When everyone has done it, the best gets 2 coins, the second 1. The points then go back to zero.'],
   ['row', rIcon('coins'), 'Coins instead of goods', 'Nobody starts with goods. The start player has 25 coins, the next 26, and so on.'],

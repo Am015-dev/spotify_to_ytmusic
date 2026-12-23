@@ -220,7 +220,7 @@
   "before": ["you(oh): Pip is gone! And he left his door. He never leaves his door! | you>door",
   "juno: He went by at four. He said that the palace was cancelled. | juno!point",
   "you(cross): Then let me through! | you!jump",
-  "juno: The path is narrow. Show me that you are in a hurry. Win by six. | juno!hips"], "won": ["juno: Go. He had no coat. | juno!point",
+  "juno: The path is narrow. Show me that you are in a hurry. Win by a good step. | juno!hips"], "won": ["juno: Go. He had no coat. | juno!point",
   "juno(sad): I should have said so first. You did not ask. No. I am sorry. | juno!bow"], "big": "juno(oh): THAT was a hurry. Go! He had no coat. | juno!point",
   "lost": "juno: That was a stroll. Again, please. | juno!shake"},
 "s19":{"foe": "juno",

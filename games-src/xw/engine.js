@@ -20,7 +20,7 @@ const alive=()=>G.ships.filter(s=>s.alive);
 const pilots=k=>alive().filter(s=>s.side===k&&!s.token);
 // team play: several players share a side, each owns some of its ships (s.own) and sets only their dials
 const seatsOf=k=>(G.seats&&G.seats[k])||1;
-const planSeat=k=>Math.min(...pilots(k).filter(s=>s.dial==null).map(s=>s.own||0));
+const planSeat=k=>typeof netOwn==='function'&&netOwn()!=null?netOwn():Math.min(...pilots(k).filter(s=>s.dial==null).map(s=>s.own||0));
 const planShips=k=>{const n=planSeat(k);return pilots(k).filter(s=>s.dial==null&&(s.own||0)===n)};
 const enemiesOf=s=>G.ships.filter(o=>o.alive&&o.side!==s.side);
 const B=s=>s.base==='L'?GEO.large:GEO.small;
@@ -52,7 +52,9 @@ function askPlace(side,key,title,text,free,spots,none,fn){return ask(side,key,ti
 function placeWhy(q,x,y,h){const F=q&&q.free;if(!F||![x,y,h].every(Number.isFinite))return 'Nothing to place';
   if(F.kind==='rock'){const o=Object.assign({},F.rock,{x,y,rot:h});return F.ms?msRockOK(o):rockWhy(o)}
   if(F.kind==='sat')return msSatWhy({x,y},F.r);
-  const P=corners({x,y,h},F.b);if(!F.zones.some(z=>P.every(c=>c.x>=z[0]-1e-6&&c.y>=z[1]-1e-6&&c.x<=z[2]+1e-6&&c.y<=z[3]+1e-6)))return 'Outside your start zone';
+  const P=corners({x,y,h},F.b),inZ=z=>P.every(c=>c.x>=z[0]-1e-6&&c.y>=z[1]-1e-6&&c.x<=z[2]+1e-6&&c.y<=z[3]+1e-6);
+  const over=z=>F.b>60&&(z[1]<1||z[3]>MAT-1)&&inZ([0,0,MAT,MAT])&&P.some(c=>z[1]<1?c.y<3:c.y>MAT-3);// a turned large base may stick out of the band when it stands right at its own edge
+  if(!F.zones.some(z=>inZ(z)||over(z)))return 'Outside your start zone';
   if(alive().some(o=>o.id!==F.id&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';
   return G.rocks.some(o=>polyOverlap(P,rockPoly(o)))?'On top of an asteroid':''}
 function askShip(side,key,title,text,ids,none,fn){const opts=ids.map(id=>({k:id,l:ship(id).name,p:{x:ship(id).x,y:ship(id).y,h:ship(id).h},b:B(ship(id))}));if(none)opts.push({k:'-',l:none});return ask(side,key,title,text,opts,a=>fn(a==='-'?null:ship(a)))}
@@ -74,16 +76,24 @@ function newGame(opts){if(typeof opts==='string'){const m=opts;opts={players:m==
   lg(-1,`${sideName(0)} (${G.pts[0]} pts) vs ${sideName(1)} (${G.pts[1]} pts).`);
   G.seats=opts.seats||null;
   if(G.ms){G.init=opts.squads&&G.pts[0]!==G.pts[1]?(G.pts[0]<G.pts[1]?0:1):G.ms.A;lg(-1,`Mission: ${MISSIONS[G.ms.k].n}. ${sideName(G.init)} has initiative.`);return msSetup(()=>startRound())}
-  rollInitiative(()=>placeRocks(()=>deploy(()=>startRound())))}
+  G.choose=!!opts.choose;// a game set up at the table: the people also choose who has initiative and which edge is theirs (lessons, the first game and the story skip both)
+  rollInitiative(()=>placeRocks(()=>pickEdge(()=>deploy(()=>startRound()))))}
 function addShip(side,e){const P=PILOTS[e.p],T=SHIPS[P.ship];const id='s'+(G.ships.length+1);
   const O=P.ov||{};const s={id,side,token:!!P.tk,pilot:e.p,type:P.ship,name:P.n,ps:P.ps,atk:O.atk!=null?O.atk:T.atk,agi:O.agi!=null?O.agi:T.agi,hull:O.hull||T.hull,sh:O.sh!=null?O.sh:T.sh,shMax:O.sh!=null?O.sh:T.sh,base:T.base||'S',arc:T.arc||'F',
     x:0,y:0,h:0,dmg:[],crits:[],stress:0,focus:0,evade:0,ion:0,tl:null,tl2:null,dial:null,alive:true,ups:(e.u||[]).map(u=>({id:u,gone:false,used:0})),doneR:[],
     flags:{},bumped:false,rockHit:false,fired:false,moved:false,cost:pilotCost(e)};
   for(const u of s.ups){const U=UPGRADES[u.id];if(U&&U.onAdd)U.onAdd(s)}
   G.ships.push(s)}
-// [R9] the lower squad total has initiative; on a tie the second-named side has it (core rulebook; no die roll)
-function rollInitiative(k){if(G.pts[0]!==G.pts[1]){G.init=G.pts[0]<G.pts[1]?0:1;lg(-1,`${sideName(G.init)} has the lower squad total and so has initiative.`);return k()}
+// [R9] the lower squad total chooses who has initiative (the computer keeps it); on a tie the second-named side has it (core rulebook; no die roll)
+function rollInitiative(k){if(G.pts[0]!==G.pts[1]){const low=G.init=G.pts[0]<G.pts[1]?0:1;
+    if(G.choose&&isHuman(low))return ask(low,'init','Who has initiative?','On equal skill it moves and fires first.',[{k:'y',l:'We have initiative'},{k:'n',l:'They have initiative'}],a=>{if(a==='n')G.init=1-low;mark('init');lg(-1,`${sideName(low)} has the lower squad total and gives initiative to ${G.init===low?'itself':sideName(G.init)}.`);k()});
+    lg(-1,`${sideName(G.init)} has the lower squad total and so has initiative.`);return k()}
   G.init=1;lg(-1,`The squads tie at ${G.pts[0]} points: ${sideName(1)} (the second-named side) has initiative.`);return k()}// the computer takes it: firing first on ties is worth more than moving first
+// after the obstacles the side without initiative picks its edge. Both sides keep their place on the screen: taking the far edge turns the asteroid field half round, which is the same thing
+function pickEdge(k){const pl=1-G.init;if(!G.choose||!G.rocks.length)return k();
+  const far=()=>{for(const o of G.rocks){o.x=MAT-o.x;o.y=MAT-o.y;o.rot=normA(o.rot+Math.PI)}G.turned=true;mark('edge');lg(pl,`${sideName(pl)} takes the other edge: the asteroid field turns half round.`);k()};
+  if(isHuman(pl))return ask(pl,'edge','Which edge is yours?','Rocks near your edge slow your start.',[{k:'n',l:'Stay at this edge'},{k:'y',l:'Take the far edge'}],a=>a==='y'?far():k());
+  const near=y0=>G.rocks.reduce((t,o)=>t+Math.max(0,MAT/2-Math.abs(o.y-y0)),0),me=pl?MAT:0;near(me)>near(MAT-me)?far():k()}
 function rockShape(){const o={x:0,y:0,r:22+rnd(18),n:7+rnd(3),rot:rnd(628)/100,k:[]};for(let i=0;i<o.n;i++)o.k.push(.72+rnd(29)/100);return o}
 function rockLegal(o){return !rockWhy(o)}
 function rockWhy(o){const P=rockPoly(o);if(P.some(p=>Math.min(p.x,p.y,MAT-p.x,MAT-p.y)<=2*RANGE))return 'Too close to an edge';// [R7] beyond range 2 of every edge
