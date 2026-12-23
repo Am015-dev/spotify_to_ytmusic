@@ -16,7 +16,7 @@
   GXS.add({ id: 'ed-board', name: 'Stage A table', ask: 'Can you see where a card can go?', when: ready,
     setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); },
     checks: [{ kind: 'visible', sel: '.plaque.up', name: 'Up row' }, { kind: 'visible', sel: '.plaque.river', name: 'River' }, { kind: 'visible', sel: '.starboard', name: 'Star board' },
-      { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
+      { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /Fill a row/i, name: 'one line' },
       { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || 'no glow'; } }] });
 
   GXS.add({ id: 'ed-hint', name: 'Hint', ask: 'Does the bulb point at one card and say why?', when: ready,
@@ -154,7 +154,7 @@
   var next = { kind: 'play', name: 'Go on', snap: function () { return F().stage; }, steps: [{ sel: '[data-card="next"]' }], idle: idle };
   function go(n) { return Object.assign({}, next, { verify: function (a, b) { return b === n || 'stage ' + b; } }); }
   GXS.add({ id: 'ed-first-1', name: 'First game, stage 1', ask: 'The whole table: is the aim clear, and what to do first?', when: fOk, setup: function () { clean(); return wait(300); },
-    checks: [{ kind: 'text', sel: '#bd', re: /Together, win 4 stars before anyone (is|gets) stuck/i, name: 'the aim' }, { kind: 'fn', name: 'the whole real table', fn: whole },
+    checks: [{ kind: 'text', sel: '#bd', re: /Together, win 4 stars before anyone runs out/i, name: 'the aim' }, { kind: 'fn', name: 'the whole real table', fn: whole },
       { kind: 'fn', name: 'everything that wins a Star is lit', fn: function () { var n = document.querySelectorAll('#bd .aim').length; return n >= 6 || n + ' lit'; } },
       { kind: 'fn', name: 'a real choice', fn: function () { var c = {}, M = EDUI.h.moves(); M.forEach(function (m) { c[m.card] = 1; }); return Object.keys(c).length >= 3 && M.length >= 6 || Object.keys(c).length + ' cards, ' + M.length + ' moves'; } },
       { kind: 'play', name: 'a card lands', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === 1 || 'row ' + b; } }, { kind: 'visible', sel: '[data-undo]', name: 'Undo' },
