@@ -29,10 +29,10 @@ function play(seed, n, box, kind, solo, tag) {
   if (!kind) { turns.push(G.turn); G.final.forEach(f => sc.push(f.total)); }
 }
 const KINDS = [...new Set(BOX.reduce((a, b) => a.concat(X[b].birds), []).map(b => b.pw).filter(Boolean))];
-KINDS.forEach((kd, i) => { const home = BOX.find(b => X[b].birds.some(y => y.pw === kd)); [2, 3, 2].forEach((n, j) => play(S0 * 1000 + i * 3 + j, n, j === 1 ? BOX : [home], kd, j === 2)); for (let j = 3; j < 30 && !fired[kd] && !XK[kd].twice; j++) play(S0 * 1000 + i * 3 + 500 * j, 2, [home], kd, false); });
+KINDS.forEach((kd, i) => { const home = BOX.find(b => X[b].birds.some(y => y.pw === kd)); [2, 3, 2].forEach((n, j) => play(S0 * 1000 + i * 3 + j, n, j === 1 ? BOX : [home], kd, j === 2)); for (let j = 3; j < 30 && !fired[kd] && !XK[kd].twice && !XK[kd].twiceBonus; j++) play(S0 * 1000 + i * 3 + 500 * j, 2, [home], kd, false); });
 for (let g = 0; g < N; g++) { const bx = g % 3 === 0 ? BOX : [BOX[g % BOX.length]], big = bx.includes('x3') && g % 6 > 3; play(S0 * 100000 + g, PAIR ? 2 : big ? 2 + g % 6 : 2 + g % 4, PAIR ? bx.concat('pair') : bx, null, false, 'plain'); }
 for (let g = 0; g < 8; g++) play(S0 * 200000 + g, 2, PAIR ? BOX.concat('pair') : BOX, null, true, 'solo');
-const quiet = KINDS.filter(k => !fired[k] && !XK[k].twice); if (quiet.length) bad++;
+const quiet = KINDS.filter(k => !fired[k] && !XK[k].twice && !XK[k].twiceBonus); if (quiet.length) bad++;
 const avg = a => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : '-';
 console.log((bad ? 'FAIL' : 'PASS') + ' box-play ' + BOX + ': ' + KINDS.length + ' kinds x 3 games, ' + sc.length + ' scores avg ' + avg(sc) + ' (min ' + Math.min(...sc) + ', max ' + Math.max(...sc) + '), problems ' + bad + (quiet.length ? ', never fired: ' + quiet : ''));
 process.exit(bad ? 1 : 0);

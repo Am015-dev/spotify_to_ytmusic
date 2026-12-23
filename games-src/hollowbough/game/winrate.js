@@ -6,7 +6,7 @@ if (process.send) {
     if (j.noise != null) HB.AI.hintNoise = j.noise;
     const r = { w: 0, n: 0, turns: 0, me: 0, op: 0, box: 0, dec: 0, one: 0, used: {} }, rnd = HB.AI.mkRng(j.from * 7919 + 1);
     for (let s = j.from; s < j.to; s++) {
-      const me = s % 2, G = HB.newGame({ players: [0, 1].map(i => ({ name: 'S' + i, ai: 'normal' })), seed: 900 + s, boxes: Object.fromEntries(j.boxes.map(b => [b, true])) }); let k = 0;
+      const me = s % 2, G = HB.newGame({ players: [0, 1].map(i => ({ name: 'S' + i, ai: process.env.RIVAL || 'normal' })), seed: 900 + s, boxes: Object.fromEntries(j.boxes.map(b => [b, true])) }); let k = 0;
       while (G.phase !== 'over' && k++ < 5000) { const c = HB.actor(G), ms = HB.moves(G, c); let m; if (c === me) { r.dec++; if (ms.length === 1) r.one++; const x = ms.filter(y => y.type !== 'pass'), l = x.length ? x : ms; m = j.who === 'random' ? l[Math.floor(rnd() * l.length)] : HB.AI.choose(G, c, j.who === 'hint' ? 'coach' : 'normal'); } else m = HB.AI.choose(G, c); HB.apply(G, m); }
       const e = HB.checkInvariants(G); if (e.length || G.phase !== 'over') throw new Error('seed ' + s + ': ' + e.join('; ') + ' ' + G.phase);
       const o = G.over.scores; r.n++; r.w += G.over.winner === me; r.turns += G.turn; r.me += o[me].total; r.op += o[1 - me].total; r.box += o[me].boxes || 0; for (const u in G.used) r.used[u] = (r.used[u] || 0) + G.used[u];

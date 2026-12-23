@@ -253,8 +253,21 @@ function finishTurn(){const c=G.cur;
   if(c.keepQ&&c.keepQ.length){G.step='keep';return}
   afterKeeps()}
 function afterKeeps(){const c=G.cur;
+  payKeeps();
   if(c.carts&&c.carts.length){c.carts.sort((a,b)=>(a.p-c.p+G.np)%G.np-(b.p-c.p+G.np)%G.np);nextCart();return}
   endTurn()}
+// keeps pay out: a keep built in an earlier turn scores once, from the best finished feature of this turn that touches its six squares
+// (the owner may choose any touching feature; the highest is always the best choice, so that one is taken). The paid keep then
+// counts as a finished feature for the keeps beside it (a chain). Called once a turn, before the carts.
+function payKeeps(){const c=G.cur;if(!G.keeps||!G.keeps.length)return;let changed=true;
+  while(changed){changed=false;
+    for(const K of G.keeps){if(K.paid||K.born>=G.turn)continue;
+      const cand=(c.fin||[]).filter(e=>e.keys.some(k=>K.area.includes(k)));if(!cand.length)continue;
+      const pts=cand.reduce((a,b)=>b.pts>a.pts?b:a).pts,o=P(K.p);
+      o.score+=pts;o.sc.town+=pts;
+      if(K.k){o.sup[K.k]++;K.k=null}
+      K.paid=1;lg(`${o.nm}’s keep earns ${pts} points.`,'good');fx('score',{r:K.r,pts,win:[K.p],by:c.p,fs:[],extra:'keep'});
+      (c.fin=c.fin||[]).push({r:K.r,pts,keys:K.ks});changed=true}}}
 // the keep answer: yes builds it for the asked seat; no drops that seat, and the town is scored once every winner said no
 function doKeep(m){const c=G.cur,e=c.keepQ[0],r=e.r;
   if(m.yes){c.keepQ.shift();buildKeep(r,e.win[0])}
@@ -413,6 +426,8 @@ function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority
   // a cart does not go home at once: it leaves the map and drives on this turn (see nextCart)
   for(const f of fs){if(f.k==='car'){G.figs.splice(G.figs.indexOf(f),1);(c.carts=c.carts||[]).push({p:f.p,k:'car',to:null,r});continue}P(f.p).sup[f.k]++;G.figs.splice(G.figs.indexOf(f),1)}
   if(fs.length)fx('home',r);c.scored.push({r,pts,win,ty:F.ty});
+  // bridge box: a finished feature is offered to the keeps beside it (see payKeeps); roads and towns by their tiles, the rest by their square
+  if(G.ex.sp){const keys=F.ty==='C'||F.ty==='R'?F.tiles.slice():[key(F.x,F.y)];(c.fin=c.fin||[]).push({r,pts,keys})}
   // the sprite's follower came home with the figures: its owner scores 3 even without a majority
   if(spr){const o=P(spr.p);o.score+=3;o.sc.extra+=3;lg(`${o.nm}’s sprite was on the finished feature. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}}
 // a field with a granary and followers: the majority scores for each finished town of the field, then the farmers and hogs go home
@@ -420,8 +435,8 @@ function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority
 function barnScore(c){const seen=new Set();
   for(const g of G.figs.slice()){if(g.k!=='brn')continue;const r=find(g.s);if(seen.has(r))continue;seen.add(r);
     const F=G.fd[r],fs=figsIn(r).filter(f=>f.k!=='brn');if(!fs.some(f=>isFol(f.k)))continue;
-    const n=fieldCities(F).size,win=majority(fs),fresh=c.barn!=null&&find(c.barn)===r;
-    if(n&&win.length){const per={};for(const w of win){const hog=fs.some(f=>f.p===w&&f.k==='pig');per[w]=n*((fresh?3:1)+(hog?1:0))}
+     const {n,q}=fieldCount(F),win=majority(fs),fresh=c.barn!=null&&find(c.barn)===r;
+    if(n&&win.length){const per={};for(const w of win){const hog=fs.some(f=>f.p===w&&f.k==='pig');per[w]=(fresh?3:1)*n+q+(hog?n:0)}
       const vals=win.map(w=>per[w]),top=Math.max(...vals);
       for(const w of win){P(w).score+=per[w];P(w).sc.field+=per[w]}
       lg(`A granary on the field: ${win.map(w=>P(w).nm+' '+per[w]).join(', ')} points.`,'good');
@@ -438,14 +453,16 @@ function storyBeat(kind,d){let t='';
 function fieldCities(F){const s=new Set();for(const c of F.ct){const r=find(c);if(G.fd[r].done)s.add(r)}return s}
 // a keep (bridge box) is not a finished town for the crown; it counts as one finished town for fields
 function isKeepRoot(r){return !!(G.fd[r]&&G.fd[r].keep)}
+// a field's finished towns: n of them, q of those are keeps (each keep adds 1 to every farmer and granary of the field)
+function fieldCount(F){const cs=[...fieldCities(F)];return {n:cs.length,q:cs.filter(isKeepRoot).length}}
 function finalScores(){// returns {per player breakdown} without changing G
   const add={};for(const p of G.pl)add[p.i]={road:0,town:0,priory:0,field:0,goods:0,extra:0};const det=[];
   for(const r in G.fd){const F=G.fd[r];const root=+r;if(F.done)continue;const fs=figsIn(root);if(!fs.length)continue;const win=majority(fs);if(!win.length)continue;
-    if(F.ty==='F'){const n=fieldCities(F).size;if(!n)continue;for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');add[w].field+=n*(pig?4:3)}det.push({ty:'F',r:root,n,win});continue}
+    if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={};for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
     const pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
   if(G.ex.tb)for(const g of GOODS){const top=Math.max(...G.pl.map(p=>p.goods[g]));if(top>0)for(const p of G.pl)if(p.goods[g]===top)add[p.i].goods+=10}
   // every granary scores 4 per finished town of its field for its owner (all granaries of one field each score)
-  for(const g of G.figs){if(g.k!=='brn')continue;const r=find(g.s),F=G.fd[r];const n=fieldCities(F).size;if(!n)continue;add[g.p].field+=4*n;det.push({ty:'B',r,n,pts:4*n,win:[g.p]})}
+  for(const g of G.figs){if(g.k!=='brn')continue;const r=find(g.s),F=G.fd[r];const {n,q}=fieldCount(F);if(!n)continue;const pts=4*n+q;add[g.p].field+=pts;det.push({ty:'B',r,n,pts,win:[g.p]})}
   // the sprite's owner scores 3 if the feature under his follower is still open at the end (fields too, even without a finished town)
   if(G.spr&&G.spr.id){const sf=G.figs.find(f=>f.s+f.k+f.p===G.spr.id);if(sf){const r=find(sf.s);if(!G.fd[r].done){add[sf.p].extra+=3;det.push({ty:'S',r,pts:3,win:[sf.p]})}}}
   // the crown holder scores 1 per closed town, the outlaw holder 1 per closed road

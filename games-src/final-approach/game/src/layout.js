@@ -41,14 +41,16 @@ function build(mode, LW, LH, mods, me, lad, sceneH, gap) {
     if (fuel) { const c = cw(1.7); card('gFuel', cx, y, c, H1); if (mods.kero) { slot('ke', cx + 12 + S / 2, y + cy1); r.fuel = { x: cx + S + 24, y: y + cy1 - 6, w: c - S - 36, h: 26 }; } else r.fuel = { x: cx + 12, y: y + cy1 - 6, w: c - 24, h: 26 }; cx += c + G; }
     if (mods.wind) { const c = cw(1); card('gWind', cx, y, c, H1); r.wind = R(cx + c / 2, y + cy1 - 6, 84, 84); }
   };
+  // the alarm board (box x3): one place per token, in the order they opened (ui2.js)
+  const nAl = !mods.alarm ? 0 : mods.belly ? 3 : 6, alarms = (x, y, w, hh) => { card('gAlarm', x, y, w, hh); const top = T + (L ? inn : 14), st = (w - 20) / nAl, tw = Math.min(L ? 112 : 118, st - 6), th = hh - top - P; for (let i = 0; i < nAl; i++) r['alp' + i] = R(x + 10 + st * (i + .5), y + top + th / 2, tw, th); };
   const anyX = full && (mods.intern || fuel || mods.wind);
   if (L) {
-    const e = Math.max(0, (LW - 1120 - (ice ? 62 : 0)) / 3), M = Math.min(112, 100 + e / 6), cl = (ice ? 400 : 338) + e, cr = 398 + e, xm = x0 + cl + G, cm = x1 - cr - G - xm, cx = xm + cm / 2, d = Math.min(cm / 2 - M / 2 - 10, 160), h2 = H1 + (ice ? S + 6 : 0), hm = H1 + G + h2, big = (k, bx, by) => { r[k] = R(bx, by, M, M); };
+    const e = Math.max(0, (LW - 1120 - (ice ? 62 : 0)) / 3), M = Math.min(112, 100 + e / 6), cl = (ice ? 400 : 338) + e, cr = 398 + e, xm = x0 + cl + G, cm = x1 - cr - G - xm, cx = xm + cm / 2, d = Math.min(cm / 2 - M / 2 - 10, 160), h2 = H1 + (ice ? S + 6 : 0), hm = H1 + G + h2, big = (k, bx, by) => { const m = Math.min(M, (hm - T - 8) / 2 - 4); r[k] = R(bx, by, m, m); };   // axis above engines: never touching
     card('gMain', xm, y, cm, hm); const ya = y + T + 4 + (hm - T - 8) * .25, yb = y + T + 4 + (hm - T - 8) * .75;
     big('ax0', cx - d, ya); big('ax1', cx + d, ya); r.dial = R(cx, ya, 104, 104); big('en0', cx - d, yb); big('en1', cx + d, yb); r.gauge = R(cx, yb, Math.min(162, 2 * d - M - 6), 92);
     card('gGear', x0, y, cl, H1); line(['lg0', 'lg1', 'lg2'], x0, cl, y + cy1); brakes(x0, y + H1 + G, cl, h2);
     card('gFlaps', x1 - cr, y, cr, H1); line(['fl0', 'fl1', 'fl2', 'fl3'], x1 - cr, cr, y + cy1); card('gRadio', x1 - cr, y + H1 + G, cr, h2); line(['ra0', 'ra1', 'ra2'], x1 - cr, cr, y + H1 + G + cy1);
-    y += hm + G; if (anyX) { extras(x0, y, LW - 16); y += H1 + G; }
+    y += hm + G; if (anyX || nAl) { const wa = nAl ? (anyX ? (mods.intern ? 430 : 560) - (nAl < 6 ? 180 : 0) : LW - 16) : 0; if (nAl) alarms(x0, y, wa, H1); if (anyX) extras(x0 + (nAl ? wa + G : 0), y, LW - 16 - (nAl ? wa + G : 0)); y += H1 + G; }
     const cc = full ? 400 : 0, tw = full ? (LW - 16 - cc - 2 * G) / 2 : Math.min(460, LW / 2 - 12);
     if (full) { const xc = x0 + tw + G; card('gCoffee', xc, y, cc, H1); line(['co0', 'co1', 'co2'], xc, 292, y + cy1, 94); r.coffee = { x: xc + 100, y: y + 5, w: 120, h: 24 }; r.rerolls = R(xc + 344, y + cy1, 96, 60); }
     r.trayP = { x: x0, y: y + T, w: tw, h: H1 - T }; r.trayC = { x: x1 - tw, y: y + T, w: tw, h: H1 - T };
@@ -60,6 +62,7 @@ function build(mode, LW, LH, mods, me, lad, sceneH, gap) {
     const h2 = H1 + (ice ? S + 6 : 0), wb = ice ? 420 : wl + 60, xq = x0 + wb + G; brakes(x0, y, wb, h2); card('gRadio', xq, y, x1 - xq, h2); line(['ra0', 'ra1', 'ra2'], xq, x1 - xq, y + cy1, 108); y += h2 + G;
     if (full) { const side = (fuel || mods.wind) && !mods.intern, wc = side ? 420 : LW - 16; card('gCoffee', x0, y, wc, H1); line(['co0', 'co1', 'co2'], x0, side ? 312 : 480, y + cy1, 124); r.coffee = side ? { x: 130, y: y + 6, w: 180, h: 24 } : { x: 470, y: y + cy1 - 14, w: 160, h: 28 }; r.rerolls = side ? R(370, y + cy1, 100, 60) : R(710, y + cy1, 150, 60); if (side) extras(x0 + wc + G, y, LW - 16 - wc - G); y += H1 + G; }
     if (full && mods.intern) { extras(x0, y, LW - 16); y += H1 + G; }
+    if (nAl) { const ha = T + 14 + 66 + P; alarms(x0, y, LW - 16, ha); y += ha + G; }
     const ty = y + 28, wm = 490, wo = 288, th = 124; if (me === 0) { r.trayP = { x: x0, y: ty, w: wm, h: th }; r.trayC = { x: x1 - wo, y: ty, w: wo, h: th }; } else if (me === 1) { r.trayP = { x: x0, y: ty, w: wo, h: th }; r.trayC = { x: x1 - wm, y: ty, w: wm, h: th }; } else { r.trayP = { x: x0, y: ty, w: 388, h: th }; r.trayC = { x: 404, y: ty, w: 388, h: th }; }
     r.ch = ty + th + 8;
   }
