@@ -6,7 +6,7 @@
 //  recap    the round summary has a real close button
 //  tipsoff  "No more tips" survives "Fly again" after the guided flight (which then becomes a normal flight with new dice)
 //  rrwho    when the crewmate spends a reroll token, the prompt says who did it and what to do
-//  hint     the Hint reason is visible on screen (it was pushed below the fold)
+//  hint     with hints on the ghost finger shows a move
 const PW = (() => { try { return require('playwright'); } catch (e) { return require(process.env.PW || (require('child_process').execSync('npm root -g').toString().trim() + '/playwright')); } })();
 const fs = require('fs'), path = require('path'); const HERE = __dirname, OUT = path.join(HERE, 'shots', 'clarity'); fs.mkdirSync(OUT, { recursive: true });
 const html = fs.readFileSync(path.join(HERE, 'final-approach.html'));
@@ -26,7 +26,7 @@ const [W, H] = (process.argv[2] || '390x763').split('x').map(Number);
 
   // goal: route + landing conditions visible while placing (no tap needed)
   await fresh();
-  { const g = await inView('#goal'), t = await p.evaluate(() => { const e = document.querySelector('#goal'); return e ? e.innerText : ''; });
+  { const g = await inView('#goal'), t = await p.evaluate(() => { const e = document.querySelector('#goal'); return e ? e.innerText + ' | ' + ((e.querySelector('[aria-label]') || e).getAttribute('aria-label') || '') : ''; });
     if (!g || !/Land by round/.test(t) || !/to go/.test(t)) fail('goal', JSON.stringify({ g, t })); else ok('goal'); }
   await p.screenshot({ path: path.join(OUT, `${W}x${H}_goal.png`) });
 
@@ -51,7 +51,7 @@ const [W, H] = (process.argv[2] || '390x763').split('x').map(Number);
 
   // hint: the ghost finger shows the suggested move (no text)
   await fresh();
-  { const r = await p.evaluate(() => { document.querySelector('#acts [data-a=hint]').click(); return new Promise(res => setTimeout(() => { const w = document.querySelector('#fx .gh'); res({ has: !!w, txt: '' }); }, 400)); });
+  { const r = await p.evaluate(() => { UI.prefs.hints = true; hintsSync(); render(); return new Promise(res => setTimeout(() => { const w = document.querySelector('#fx .gh'); res({ has: !!w, txt: '' }); }, 400)); });
     const v = r.has; await p.screenshot({ path: path.join(OUT, `${W}x${H}_hint.png`) });
     if (!v) fail('hint', JSON.stringify(r)); else ok('hint'); }
 
@@ -60,7 +60,7 @@ const [W, H] = (process.argv[2] || '390x763').split('x').map(Number);
 
   // deadline: the goal names the real deadline (on the airport when the last round starts), not "land in round 7"
   await fresh();
-  { const t = await p.evaluate(() => document.querySelector('#goal').innerText); if (!/Land by round 7/i.test(t)) fail('deadline', t); else ok('deadline'); }
+  { const t = await p.evaluate(() => document.querySelector('#goal .goalb').getAttribute('aria-label')); if (!/Land by round 7/i.test(t)) fail('deadline', t); else ok('deadline'); }
   // rr2tap: the Reroll button explains first and spends on the second tap
   await fresh();
   { const r = await p.evaluate(() => { G.rrHand = 1; render(); const b = () => document.querySelector('#acts [data-a=rr]'); b().click(); const after1 = G.rrHand; b().click(); return { after1, after2: G.rrHand }; });

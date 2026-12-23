@@ -4,12 +4,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 Object.assign(UI,{mode:'solo',fac:[0,1],lvl:'normal',size:'ready',draft:{},ex:{},hints:true,pass:null,dieFace:{}});
 UI.ex={w1:true,w2:true,w3:true};// every published wave is in; the first duel keeps its three ships
 try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st){if(!(st.v>=3)){if(st.lvl==='easy')delete st.lvl;if(st.size==='core')delete st.size}// before v3 'easy' and 'core' were our defaults, not a choice
-  Object.assign(UI,{lvl:st.lvl||'normal',size:st.size||'ready',fac:(st.fac||[0,1]).map(f=>f===1?1:0),ex:st.v>=2?st.ex||{}:Object.assign(UI.ex,{clockMin:(st.ex||{}).clockMin})})}}catch(e){}
+  Object.assign(UI,{lvl:st.lvl||'normal',size:st.size||'ready',fac:(st.fac||[0,1]).map(f=>FACTIONS[f]?f:0),ex:st.v>=2?st.ex||{}:Object.assign(UI.ex,{clockMin:(st.ex||{}).clockMin})})}}catch(e){}
 function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:3,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
+// a side can be chosen when one of its pilots is in a box that is switched on; else both go back to the first two
+function sidesOn(){const on=FACTIONS.map((f,i)=>i).filter(i=>factionPilots(i,UI.ex).length);if(UI.fac.some(f=>!on.includes(f)))UI.fac=[0,1];return on}
 function announce(t){const el=$('live');if(el)el.textContent=t}
 // which human side is planning right now (hot-seat hides the other side's dials behind a pass screen)
-function planSide(){if(!G||G.phase!=='plan')return -1;const net=(typeof NET!=='undefined'&&NET.on);for(const k of [0,1])if(isHuman(k)&&!planDone(k)&&(!net||k===NET.mySide))return k;return -1}
-function humanTurn(){const k=sideToAct();return k>=0&&isHuman(k)&&(typeof NET==='undefined'||!NET.on||k===NET.mySide)}
+function planSide(){if(!G||G.phase!=='plan')return -1;const net=(typeof NET!=='undefined'&&NET.on);for(const k of [0,1])if(isHuman(k)&&!planDone(k)&&(!net||k===NET.mySide&&planShips(k).length))return k;return -1}
+function humanTurn(){const k=sideToAct();return k>=0&&isHuman(k)&&(typeof NET==='undefined'||!NET.on||k===NET.mySide&&(netOwn()==null||netOwn()===actOwn(k)))}
 function refresh(){render();schedule()}
 function render(){if(typeof netTick==='function')netTick();try{hpMark()}catch(e){}
   if(G&&G.winner&&UI.wonSnd!==G.seed){UI.wonSnd=G.seed;if(!G.tut&&(isHuman(0)||isHuman(1)))try{localStorage.setItem('na_fin','1')}catch(e){}sfx('win');if(G.sortie!=null&&soloSide()===0&&G.winner==='P1'){const c=campaign();c.i=Math.max(c.i,Math.min(SORTIES.length,G.sortie+1));c.won++;saveCampaign(c)}if(typeof campDone==='function'&&campOn()){if(ANIM){const fin=()=>{if(typeof BF!=='undefined'&&BF.wave)setTimeout(fin,400);else campDone()};setTimeout(fin,2200)}else campDone()}else if(ANIM)setTimeout(()=>{UI.stats=true;render()},2200)}
@@ -25,11 +27,14 @@ function shipDeg(s){if(!s)return 0;const f={x:Math.cos(s.h),y:Math.sin(s.h)};
   try{if(typeof V3!=='undefined'&&V3.on&&V3.camera&&typeof W==='function'){V3.camera.updateMatrixWorld();const a=W(s.x,s.y).project(V3.camera),b=W(s.x+f.x*30,s.y+f.y*30).project(V3.camera);const dx=b.x-a.x,dy=-(b.y-a.y);if(Math.hypot(dx,dy)>1e-6)return Math.round(Math.atan2(dx,-dy)*180/Math.PI)}}catch(e){}
   return Math.round(Math.atan2(f.x,f.y)*180/Math.PI)}
 function rotIco(ic){return `<i class="mva" data-deg="0" style="display:inline-block;font-style:normal">${ic}</i>`}
-const COLS=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO]];
-const COLW=['Turn left','Bank left','Straight','Bank right','Turn right','K-turn'];
-function dialGrid(s,sug){const d=dialOf(s);const pick=UI.draft[s.id];const has=COLS.map(([t,dd])=>d.some(m=>m.t===t&&(m.d||0)===dd&&m.s>0));
-  let h=`<table class="dial" role="grid" aria-label="Maneuver dial: rows are speeds, columns are directions"><thead><tr><th class="sp">speed</th>${COLS.map((c,i)=>`<th class="cw">${has[i]?COLW[i]:''}</th>`).join('')}</tr></thead><tbody>`;
-  for(let sp=5;sp>=1;sp--){let row='';let any=false;for(const [t,dd,ic] of COLS){const i=d.findIndex(m=>m.s===sp&&m.t===t&&(m.d||0)===dd);
+// loop icons: out along the bank, then the head points back to where the ship came from
+var LICO=d=>`<svg class="kico" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><g${d<0?' transform="translate(16 0) scale(-1 1)"':''}><path d="M3 15V10.500C3 6 6 3 11.500 2.500 14 5 12 7.500 9.500 9" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12l1.800-5.600 3.600 4.200z" fill="currentColor"/></g></svg>`;
+const COLS=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO],['L',-1,LICO(-1)],['L',1,LICO(1)]];
+const COLW=['Turn left','Bank left','Straight','Bank right','Turn right','K-turn','Loop left','Loop right'];
+const dialCols=(C,d)=>C.filter((c,i)=>i<6||d.some(m=>m.t===c[0]&&m.d===c[1]));// special moves only where a ship has them
+function dialGrid(s,sug){const d=dialOf(s);const pick=UI.draft[s.id];const CL=dialCols(COLS,d),has=CL.map(([t,dd])=>d.some(m=>m.t===t&&(m.d||0)===dd&&m.s>0));
+  let h=`<table class="dial" role="grid" aria-label="Maneuver dial: rows are speeds, columns are directions"><thead><tr><th class="sp">speed</th>${CL.map((c,i)=>`<th class="cw">${has[i]?COLW[COLS.indexOf(c)]:''}</th>`).join('')}</tr></thead><tbody>`;
+  for(let sp=5;sp>=1;sp--){let row='';let any=false;for(const [t,dd,ic] of CL){const i=d.findIndex(m=>m.s===sp&&m.t===t&&(m.d||0)===dd);
       if(i<0){row+='<td></td>';continue}any=true;const m=exColor(s,d[i]);const bad=m.c==='r'&&s.stress;
       row+=`<td><button class="mv ${m.c} ${pick===i?'on':''} ${sug===i&&UI.hints?'sugg':''}" data-dial="${i}" data-ship="${s.id}" title="${bad?'Stressed ships cannot fly red maneuvers':mvWords(m)+' · '+colWords(m.c)}" aria-label="${mvWords(m)}, ${m.c==='r'?'red':m.c==='g'?'green':'white'}${sug===i&&UI.hints?', recommended':''}"><b class="mvic">${rotIco(ic)}</b><small>${sp}</small>${sug===i&&UI.hints?'<em class="rs">★</em>':''}${offMat(s,d[i])?'<em class="om">off mat!</em>':rockHits(s,d[i])?'<em class="rk">rock!</em>':''}</button></td>`}
     if(any)h+=`<tr><th>${sp}</th>${row}</tr>`}
@@ -174,7 +179,7 @@ function startHTML(){if(typeof tutBtn!=='function'||typeof GXC==='undefined'){cl
   <details class="na-opts" ${UI.optsOpen?'open':''}><summary>More options</summary>
 ${UI.optsOpen?`  <h3>Mode</h3><div class="row">${[['solo','Me vs computer'],['hot','Two players, one screen'],['team','Two partners vs computer'],['teams','Two against two'],['ai','Watch the computer']].map(([k,l])=>`<button class="btn ${UI.mode===k?'on':''}" data-mode="${k}">${l}</button>`).join('')}</div>
   <h3>Play online</h3>${typeof onlineBlock==='function'?onlineBlock():''}
-  <h3>Factions</h3><div class="row">${[0,1].map(k=>`<label>${k?'Opponent':'You'}: <select data-fac="${k}">${FACTIONS.map((f,i)=>`<option value="${i}" ${UI.fac[k]===i?'selected':''}>${esc(f.n)}</option>`).join('')}</select><small class="bio">${esc(FACTION_BIO[UI.fac[k]]||'')}</small></label>`).join(' ')}</div>
+  <h3>Factions</h3><div class="row">${[0,1].map(k=>`<label>${k?'Opponent':'You'}: <select data-fac="${k}">${sidesOn().map(i=>`<option value="${i}" ${UI.fac[k]===i?'selected':''}>${esc(FACTIONS[i].n)}</option>`).join('')}</select><small class="bio">${esc(FACTION_BIO[UI.fac[k]]||'')}</small></label>`).join(' ')}</div>
   <h3>Battle size</h3><div class="row">${SIZES.map(z=>`<button class="btn ${UI.size===z.k?'on':''}" data-size="${z.k}">${esc(z.n)}<small>${esc(z.d)}</small></button>`).join('')}</div>
   <h3>Computer skill</h3><div class="row">${['easy','normal','hard'].map(l=>`<button class="btn ${UI.lvl===l?'on':''}" data-lvl="${l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>
   <h3>Game length</h3><div class="row"><button class="btn ${!UI.ex.clockMin?'on':''}" data-a="clock" data-k="0">Fight to the end<small>base rules: until one side has no ships</small></button><button class="btn ${UI.ex.clockMin?'on':''}" data-a="clock" data-k="20">Timed, 20 min<small>tournament style: points destroyed, a tie is a draw</small></button></div>
@@ -221,7 +226,7 @@ function uiAct(ds){if(typeof isClient==='function'&&isClient()){// a client only
   return gameAct(ds,(typeof NET!=='undefined'&&NET.on)?NET.mySide:sideToAct())}
 function gameAct(ds,side){if(!G)return null;
   if(ds.act==='place')return performMove({act:'place',x:+ds.x,y:+ds.y,h:+ds.h},side);
-  if(ds.act==='ask')return performMove({act:'ask',k:ds.k},side);
+  if(ds.act==='ask'){const q=G.q,r=performMove({act:'ask',k:ds.k},side);if(r.success&&q&&/^(init|edge)$/.test(q.key)&&(G.auto||[]).includes(side))autoSetup(side);return r}// Auto-place goes on after a real choice
   if(ds.act==='damod')return performMove({act:'damod',k:ds.k},side);
   if(ds.ship&&!ds.act){const s=ship(ds.ship);if(!s)return;if(G.phase==='target'&&humanTurn()){const s2=ship(G.cur);const w=weaponsFor(s2).find(w=>w.k==='P'&&w.targets.some(t=>t.id===s.id))||weaponsFor(s2).find(w=>w.targets.some(t=>t.id===s.id));if(w)return performMove({act:'fire',w:w.k,t:s.id},side)}
     UI.sel=s.id;render();return null}
@@ -241,7 +246,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-a
   if(ds.mode){UI.mode=ds.mode;render();return}if(ds.size){UI.size=ds.size;saveSetup();render();return}if(ds.lvl){UI.lvl=ds.lvl;saveSetup();render();return}
   if(ds.exk){UI.ex[ds.exk]=!UI.ex[ds.exk];saveSetup();render();return}
   if(ds.start){startGame(ds.start,null,!!ds.first);return}   // R5: no 'New here?' modal; the title has its own Learn button
-  if(ds.a&&/^net/.test(ds.a)&&typeof netClick==='function'&&netClick(ds.a))return;
+  if(ds.a&&/^net/.test(ds.a)&&typeof netClick==='function'&&netClick(ds.a,ds.k))return;
   if(ds.dial!=null){UI.draft[ds.ship]=+ds.dial;UI.hoverDial=null;const mine=planShips(planSide());const nxt=mine.find(s=>UI.draft[s.id]==null);if(nxt&&ds.ship===UI.sel)UI.sel=nxt.id;render();return}
   if(ds.sel){UI.sel=ds.sel;render();return}
   if(ds.a==='lock'){const ps=planSide();const dials={};planShips(ps).forEach(s=>dials[s.id]=UI.draft[s.id]);UI.pass=null;sfx('token');uiAct({act:'dials',dials});if(sharedScreen()&&UI.pass==null)UI.pass='-';render();return}
@@ -274,32 +279,32 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-a
   if(ds.ship){uiAct({ship:ds.ship})}});
 document.addEventListener('mouseover',e=>{if(window.PHN&&PHN.on)return;/* phone: previews come from taps (armed buttons, the dial pop-up), not from hover */const t=e.target.closest('[data-dial],[data-hov]');const nd=t&&t.dataset.dial!=null?+t.dataset.dial:null;const nh=t&&t.dataset.hov?{a:t.dataset.hov.split(':')[0],i:+t.dataset.hov.split(':')[1]}:null;
   if(nd!==UI.hoverDial||JSON.stringify(nh)!==JSON.stringify(UI.hoverAct)){UI.hoverDial=nd;UI.hoverAct=nh;if(V3.on)drawGuides();else render2D();const info=document.querySelector('.dialinfo .mvread');if(info&&G&&G.phase==='plan'&&UI.sel&&ship(UI.sel)){const s=ship(UI.sel);const di=nd!=null?nd:UI.draft[s.id];if(di!=null)info.innerHTML=moveRead(s,di)}}});
-document.addEventListener('change',e=>{if(e.target.dataset.fac!=null){UI.fac[+e.target.dataset.fac]=+e.target.value;saveSetup()}});
+document.addEventListener('change',e=>{if(e.target.dataset.fac!=null){UI.fac[+e.target.dataset.fac]=+e.target.value;saveSetup();if(UI.info)render()}});
 document.addEventListener('keydown',e=>{if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){UI.stats=false;if(typeof NET!=='undefined'&&NET.on&&NET.inLobby)NET.lobbyMin=true;render();return}
   if(e.key==='p'||e.key==='P'){$('pausebtn').click();return}if(e.key==='t'||e.key==='T'){document.querySelector('[data-a="top"]').click();return}
   if(!G||G.winner||!humanTurn())return;const click=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){b.click();e.preventDefault()}};
   if(e.key==='Enter')click('#prompt .btn.primary');else if(e.key==='s'||e.key==='S')click('#prompt [data-a2="skip"],#prompt [data-w="skip"]');
   else if(/^[1-9]$/.test(e.key))click(`#prompt .acts button:nth-of-type(${e.key})`)});
-function startGame(mode,sortie,first){try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.autoSetup=false;UI.advOpen=false;
+function startGame(mode,sortie,first){sidesOn();try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.autoSetup=false;UI.advOpen=false;
   if(mode==='load'){const g=load();if(g){G=g;if(!['plan','over'].includes(G.phase)){G.phase='plan';G.step=1;alive().forEach(s=>s.dial=null);G.atk=null}refresh();return}}
   UI.mode=mode;const players=mode==='solo'?[{human:true},{human:false,lvl:UI.lvl}]:mode==='hot'||mode==='teams'?[{human:true},{human:true}]:mode==='team'?[{human:true},{human:false,lvl:UI.lvl}]:[{human:false,lvl:UI.lvl},{human:false,lvl:UI.lvl}];
   const squads=customSquads(),team=mode==='team'||mode==='teams';
   if(sortie!=null&&SORTIES[sortie]){const so=SORTIES[sortie];UI.mode='solo';
     newGame({fac:[0,1],players:[{human:true},{human:false,lvl:UI.lvl}],sizeK:so.size||'core',squads:so.sq?so.sq.map(sq=>sq.map(e=>({p:e.p,u:e.u.slice()}))):null,ex:Object.assign({},UI.ex,so.ex||{}),seed:freshSeed()});G.sortie=sortie}
   else if(first){UI.mode='solo';newGame({fac:[0,1],players:[{human:true},{human:false,lvl:'easy'}],sizeK:'core',squads:FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))),ex:Object.assign({},FIRST_GAME.ex),seed:freshSeed()});G.sortie=0}
-  else{newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads,ex:Object.assign({},UI.ex),seed:freshSeed()});if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
+  else{newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads,ex:Object.assign({},UI.ex),seed:freshSeed(),choose:true});if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
   resetGuide();UI.pl=null;if(sharedScreen())UI.pass='-';camView('tilt');render()}
 // the squads built in the squad builder (battle size "custom"), checked; null = use the battle size's squads
 function customSquads(){const custom=UI.size==='custom'&&UI.squads?UI.squads.map((sq,k)=>sq&&sq.length&&sq.every(e=>PILOTS[e.p]&&factionPilots(UI.fac[k],UI.ex).includes(e.p))&&squadCost(sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})))<=100?sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})):null):null;
   return custom&&(custom[0]||custom[1])?[custom[0]||randomSquad(UI.fac[0],100,UI.ex),custom[1]||randomSquad(UI.fac[1],100,UI.ex)]:null}
 // ---- squad builder: add pilots, pick upgrades per slot, live points and unique checks ----
 try{const q=JSON.parse(localStorage.getItem('na_squads')||'null');if(q)UI.squads=q}catch(e){}
-function slotsOf(e){const P=PILOTS[e.p];const out=P.u.slice();(e.u||[]).forEach(u=>{const U=UPGRADES[u];if(U&&U.addSlot)out.push(U.addSlot)});return out}
+function slotsOf(e){const P=PILOTS[e.p];const out=P.u.slice();(e.u||[]).forEach(u=>{const U=UPGRADES[u];if(U)out.push(...addedSlots(U))});return out}
 function usedNames(sq,skip){const n=new Set();sq.forEach((e,i)=>{if(PILOTS[e.p].uniq&&i!==skip)n.add(uname(PILOTS[e.p]));(e.u||[]).forEach(u=>{if(u&&UPGRADES[u].uniq)n.add(uname(UPGRADES[u]))})});return n}
 function builderHTML(){const k=UI.build,f=UI.fac[k],sq=UI.squads[k];const cost=squadCost(sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})));const used=usedNames(sq);
   const byShip={};factionPilots(f,UI.ex).forEach(pk=>{(byShip[PILOTS[pk].ship]=byShip[PILOTS[pk].ship]||[]).push(pk)});
   const list=sq.map((e,i)=>{const P=PILOTS[e.p];const slots=slotsOf(e);return `<div class="card"><b>${esc(P.n)}</b> <span class="muted">${esc(SHIPS[P.ship].n)} · PS ${P.ps} · ${pilotCost({p:e.p,u:e.u.filter(Boolean)})} pts</span> <button class="btn ghost" data-bdel="${i}" aria-label="Remove">✕</button>
-    <div class="row">${slots.map((sl,j)=>{const opts=upgradesFor(e.p,UI.ex).filter(u=>UPGRADES[u].slot===sl&&!(sl==='Mo'&&e.u.some((x,q)=>x===u&&q!==j)));if(!opts.length)return '';return `<label class="small">${esc(SLOTN[sl]||sl)} <select data-bslot="${i}:${j}"><option value="">none</option>${opts.map(u=>`<option value="${u}" ${e.u[j]===u?'selected':''} ${UPGRADES[u].uniq&&used.has(uname(UPGRADES[u]))&&e.u[j]!==u?'disabled':''}>${esc(UPGRADES[u].n)} (${UPGRADES[u].pts})</option>`).join('')}</select></label>`}).join('')}</div></div>`}).join('')||'<p class="muted">No ships yet: add pilots below.</p>';
+    <div class="row">${slots.map((sl,j)=>{const opts=upgradesFor(e.p,UI.ex).filter(u=>slotFits(sl,UPGRADES[u])&&!((sl==='Mo'||sl==='T'||UPGRADES[u].lim)&&e.u.some((x,q)=>x===u&&q!==j)));if(!opts.length)return '';return `<label class="small">${esc(SLOTN[sl]||sl)} <select data-bslot="${i}:${j}"><option value="">none</option>${opts.map(u=>`<option value="${u}" ${e.u[j]===u?'selected':''} ${UPGRADES[u].uniq&&used.has(uname(UPGRADES[u]))&&e.u[j]!==u?'disabled':''}>${esc(UPGRADES[u].n)} (${UPGRADES[u].pts})</option>`).join('')}</select></label>`}).join('')}</div></div>`}).join('')||'<p class="muted">No ships yet: add pilots below.</p>';
   return `<div class="bld"><p><b class="${cost>100?'bad':''}">${cost} / 100 points</b>${cost>100?' · over the limit!':''}</p>${list}
    <h3>Add a pilot</h3>${Object.keys(byShip).map(t=>`<p class="small"><b>${esc(SHIPS[t].n)}</b><br>${byShip[t].sort((a,b)=>PILOTS[b].ps-PILOTS[a].ps).map(pk=>`<button class="btn tab" data-badd="${pk}" ${PILOTS[pk].uniq&&used.has(uname(PILOTS[pk]))?'disabled':''} title="${esc(PILOTS[pk].t||'No special ability')}">${esc(PILOTS[pk].n)} ${PILOTS[pk].ps}·${PILOTS[pk].pts}</button>`).join(' ')}</p>`).join('')}
    <div class="acts"><button class="btn primary" data-a="bdone" ${cost>100||!sq.length?'disabled':''}>Done</button><button class="btn" data-a="brand">Randomize</button><button class="btn" data-a="bclear">Clear</button></div></div>`}

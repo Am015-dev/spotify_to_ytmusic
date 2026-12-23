@@ -10,7 +10,13 @@
   var rbHand = function (list) { return function () { return '<span style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px 8px">' + list.map(function (c) { return typeof c === 'string' ? '<b style="color:#f3ead7;font-size:28px">' + c + '</b>' : rbCard(c, list.length > 4 ? 46 : 56); }).join('') + '</span>'; }; };
   var rbSleep = function (id, title, ids) { return { id: id, title: title, size: [60, 74], blocks: ids.map(function (k) { var e = ED.ETERNALS[k]; return ['row', rbSleeper(k), e.name, rbH.curseText(k).replace(/ \(.*\)/, '') + ' ' + rbPower[e.ab || 'none']]; }) }; };
   var rbPower = { crown: 'Power: a crown.', lantern: 'Power: all hands shown.', bones: 'Power: one Favor back.', brew: 'Power: a free Gem, not 1·5·9.', mirror: 'Power: a used Prism returns.',
-maze: 'Power: swap with a row card.', coil: 'Power: take 1 or 2 River cards.', dust: 'Power: draw 3 from any decks.', none: 'No power card: 2 Prisms instead.' };
+maze: 'Power: swap with a row card.', coil: 'Power: take 2 River cards.', dust: 'Power: draw 3 from any decks.', none: 'No power card: 2 Prisms instead.' };
+  // the later chapters (stages.js holds the words): goal and set-up, then the rest, at most 90 words a page
+  var rbChap = function (k) {
+    var X = window.EDUI.stage, S = X.STAGES[k], B = X.BOOK[k], out = [], cur = [['heading', 'Goal'], ['line', S.win]], n = 20, no = 1;
+    B.forEach(function (x) { var w = (x[0] + ' ' + x[1]).split(' ').length; if (n + w > 88) { out.push(cur); cur = []; n = 0; } cur.push(['line', '<b>' + x[0] + '.</b> ' + x[1]]); n += w; }); out.push(cur);
+    return out.map(function (b) { return { id: 'ch' + k + (no > 1 ? no : ''), title: k + '. ' + S.name + (no++ > 1 ? ', more' : ''), blocks: b }; });
+  };
   var rbGem = function (cards, rec, say) { return ['row', function () { return '<span style="display:flex;gap:2px;justify-content:center">' + cards.map(function (c) { return rbCard(c, 30); }).join('') + '</span>'; }, rbH.REC_LABEL[rec], say]; };
   var R = 'red', B = 'blue', G = 'green', Y = 'yellow', P = 'purple', rbPrism = { id: 'q', k: 'p' };
   var PAGES = [
@@ -103,11 +109,20 @@ rbSleep('low', 'Sleepers: bottom row', ['mirror', 'maze', 'coil', 'dust']),
 { id: 'rules3', title: 'Expert row rules', blocks: [
   ['table', [['Row', 'Rule']].concat(['down', 'even', 'stairs', 'lowring'].map(function (k) { return [ED.RULES[k].name, ED.RULES[k].how]; }))],
   ['line', 'Expert also uses the four on the page before.']] },
+{ id: 'chapters', title: 'The six chapters', blocks: [
+  ['line', 'Everything so far is chapter A. The others keep these rules and change what their page says. From B on you win with 4 Keys.'],
+  ['line', '[[chB|B. Ghost Quarter]]'], ['line', '[[chC|C. Mirror Maze]]'], ['line', '[[chD|D. The Doorkeeper]]'], ['line', '[[chE|E. The Hush]]'], ['line', '[[chF|F. The Old Egg]]'],
+  ['line', 'Pick one under “Chapter and level” on the title screen. They get harder from A to F.']] }].concat(rbChap('B'), rbChap('C'), rbChap('D'), rbChap('E'), rbChap('F'), [
+{ id: 'dusk', title: 'Dusk versions', blocks: [['line', 'Beginner rows, harder goals.']].concat(['A', 'B', 'C', 'D', 'E'].map(function (k) { return ['line', '<b>' + window.EDUI.stage.STAGES[k].name + '.</b> ' + window.EDUI.stage.DUSK[k]]; })) },
+{ id: 'modes', title: 'Pro, Practice, Solo', blocks: [
+  ['line', '<b>Pro.</b> Expert rows. Purple 1, 5 and 9 lie on the River pile in place of the Prisms. The Drift cards have no Prisms.'],
+  ['line', '<b>Practice.</b> Wake all nine. No Stars, no power cards, no Gems to make. Giving is free. A Clay Sleeper brings a Gem. Rows close after three laps.'],
+  ['line', '<b>Solo.</b> You play three open hands, six Gems. Seat 1 draws back to 3 cards, the others to 2. Each stone draws one card, at any time. Where hands would be shown, every seat draws one.']] },
 { id: 'about', title: 'About this version', blocks: [
   ['line', 'The rules follow a published cooperative card game. Names, words and pictures are ours.'],
-  ['line', 'Our choices where sources are silent: which two Gems three players go without, and how a Prism counts in a row.'],
-  ['line', 'Not in this game: later chapters with Keys, puzzles and a gatekeeper. Their puzzle cards and decks are not public, so we left them out instead of making rules up.'],
-  ['line', 'Practise one rule is in the menu.']] }];
+  ['line', 'All six chapters of the box are here, with their levels, Dusk versions, Practice and Solo.'],
+  ['line', 'Our choices where the book is silent are few, for example the order of the purple cards at Pro.'],
+  ['line', 'Practise one rule is in the menu.']] }]);
   GXR.init({ key: 'eternal-decks', title: 'How to play', pages: PAGES, opens: '#b-rules',
-colors: { paper: '#fdf6e3', ink: '#2a1d12', soft: '#5a4630', line: '#e0cfa6', head: '#1f3a2c', headInk: '#f3ead7', go: '#f2c84b', goInk: '#2a1d12', tile: '#1f3a2c' } });
+colors: { paper: '#fdf5e4', ink: '#2a1d12', soft: '#5a4630', line: '#dcc096', head: '#5b4955', headInk: '#fdf6e6', go: '#56699a', goInk: '#ffffff', tile: '#96613d' } });
 })();

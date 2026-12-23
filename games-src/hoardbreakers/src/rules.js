@@ -16,7 +16,7 @@ var PAGES = [
 ['row', rbItem('helm'), 'Win', 'Meet the goal of the adventure. It hangs at the top left.'],
 ['row', rbHero('fighter'), 'Lose', 'A hero starts a turn at 0 hit points and no healing surge is left.'],
 ['line', 'Some adventures add their own way to lose.'],
-['note', 'Easy starts with 3 surges, Normal with 2, Hard with 1.']] },
+['note', 'Normal starts with 2 surges, Hard with 1, Easy with 3. On the road Easy gives a 4th, all start at level 2, and 3 experience buy off an encounter.']] },
 { id: 'turn', title: 'Your turn in steps', blocks: [
 ['step', '<b>My move.</b> Walk and strike, strike and walk, or walk twice.'],
 ['step', '<b>[[dark|The dark]].</b> At an open edge, lay a new tile with a monster.'],
@@ -66,7 +66,8 @@ row(rbTile('t02'), 'No open edge', 'Then nothing happens.'),
 ['step', 'The villain acts.'],
 ['step', 'Then your monsters and traps, in the order you got them.'],
 row(rbMon('archer'), 'Every figure', 'All figures of that name act, also other heroes\'. A kind held by two heroes acts twice a round.'),
-['line', 'A monster does the first order on its card that fits, then stops.']] },
+['line', 'A monster does the first order on its card that fits, then stops.'],
+['line', 'Two heroes equally near: the blow goes to the one it hurts least.']] },
 { id: 'encounter', title: 'Encounters', blocks: [
 row(rbCard('encounter', 'quake'), 'Event', 'Happens, then goes away. Some roll against heroes.'),
 row(rbCard('encounter', 'fester'), 'Curse', 'Lies on one hero until its condition is met.'),
@@ -120,6 +121,17 @@ row(rbMon('dragon'), 'The Red One', 'The dragon waits near the end of the road.'
 ['line', '<b>Three Masters:</b> three games in a row, in any order. One loss ends it.'],
 ['line', '<b>The Whole Mountain:</b> up to 14 chambers, one a game. The first loss costs a surge, the second ends it.'],
 row(rbItem('tonic'), 'Market', 'Between games, spend the gold on things. Boons join you.')] },
+{ id: 'dusk', title: 'Duskholm', blocks: [
+row(rbTile('q08'), 'Own decks', '30 monsters, 60 encounters, 45 treasures and 40 tiles that lie only here. Everything else goes as in the mountain.'),
+row(rbMon('spider'), 'Slowed', 'Speed 2 until the end of your move.'),
+row(rbMon('ghoul'), 'Held', 'You cannot walk until the end of your move. Cards can still move you.'),
+['line', 'No poison, no dazed heroes, no curses, doors or long halls to find.'],
+['note', 'Doctor Thimble: buying off an encounter costs 1 there.']] },
+{ id: 'luck', title: 'Luck and sunset', blocks: [
+row(rbItem('qmedal'), 'Things', 'You keep them, as in the mountain.'),
+row(rbItem('qbread'), 'Luck', 'Works at once, then it is gone.'),
+row(rbItem('qcourage'), 'Blessing', 'Helps all heroes until the end of your next move.'),
+row(rbTile('q02'), 'The sun', 'In some places every white arrow brings sunset one step closer. The place card tells what comes then.')] },
 { id: 'ours', title: 'What is ours', blocks: [
 ['line', 'Names, pictures, tile drawings and stories are ours.'],
 ['line', 'The road, its chambers and villains, the 53 encounters, 33 treasures and 50 hero cards do what those of the real game do.'],

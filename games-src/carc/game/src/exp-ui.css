@@ -1,0 +1,46 @@
+/* the expansion pieces on the map (exp-ui.js): the wyrm and the sprite, the wyrm's step buttons, the crown and outlaw held by a seat */
+.npc{position:absolute;left:0;top:0;width:calc(var(--sc,.6)*62px);min-width:40px;aspect-ratio:1;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 3px rgba(58,26,16,.45))}
+.npc svg{display:block;width:100%;height:100%;overflow:visible}
+.npc.sprite{width:calc(var(--sc,.6)*44px);min-width:32px}
+
+.wstep{position:absolute;left:0;top:0;width:56px;height:56px;padding:0;pointer-events:auto;border-radius:50%;border:3px solid #d2461e;background:rgba(255,248,224,.92);box-shadow:0 0 0 3px rgba(210,70,30,.35),0 3px 6px rgba(58,26,16,.35);cursor:pointer;z-index:4;display:grid;place-items:center}
+.wstep svg{width:70%;height:70%;transition:transform .2s}
+.wstep:hover,.wstep:focus-visible{background:#fff4d8;box-shadow:0 0 0 5px rgba(210,70,30,.5),0 3px 6px rgba(58,26,16,.35)}
+.wstep:focus-visible{outline:2px solid #3a1a10;outline-offset:3px}
+
+.fglow.xp{background:rgba(255,248,224,.9)}
+.fglow.xp .flab{white-space:nowrap}
+
+@media (max-width:699px){.wstep{width:46px;height:46px}}
+
+.xpcard{max-height:calc(100vh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.xpl{margin:10px 0 4px}
+.xph{margin:14px 0 6px;font-size:18px}
+.xplist{display:grid;gap:6px}
+.xprow{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:6px 10px;border:2px solid #3a1a10;border-radius:10px;background:#fff8e0;color:#3a1a10;font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.xprow[aria-pressed=true]{background:#fff0c0;border-color:#d2461e}
+.xppic{flex:0 0 44px;width:44px;height:44px}
+.xppic svg{display:block;width:100%;height:100%}
+.xptx{flex:1;display:grid;gap:2px;min-width:0}
+.xptx b{font-size:16px}
+.xptx span{font-size:16px;line-height:1.3}
+.xpmark{flex:0 0 auto;font-weight:700;font-size:16px}
+
+.xpheld{display:inline-block;position:relative;width:22px;height:22px;max-width:100%;vertical-align:middle;margin-left:2px;overflow:hidden}
+.xpheld em{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:11px;font-weight:700;line-height:1;color:#3a1a10;background:#fff6e0;border-radius:6px;padding:1px 3px}
+
+.npc.barn{width:calc(var(--sc,.6)*48px);min-width:32px}
+.fglow.xp .xpp{display:block;width:100%;height:100%}
+.fglow.xp .xpp svg{display:block;width:100%;height:100%}
+.xpp svg{overflow:visible}
+.npc.tower{width:calc(var(--sc,.6)*48px);min-width:30px;height:auto;aspect-ratio:auto}
+.tw-top{position:absolute;left:10%;width:60%}
+
+#xpbuy{border:0;border-radius:999px;background:var(--terra);color:#fff8ec;font:700 1rem var(--ff);padding:8px 18px;min-height:44px;box-shadow:0 3px 8px rgba(60,35,10,.35);cursor:pointer}
+.xpheld svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px rgba(58,26,16,.4))}
+
+@media (prefers-reduced-motion:reduce){.npc,.wstep svg{transition:none}}
+
+.xpcard h2{white-space:normal!important;font-size:26px!important;line-height:1.15}
+
+.supply .pc.xpp,.supply .pc.xpp svg{display:block;width:100%;height:100%;box-shadow:none}

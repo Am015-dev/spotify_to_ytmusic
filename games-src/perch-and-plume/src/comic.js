@@ -4,7 +4,9 @@ function cSVG(s, vb, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') 
 // ---- a drawing as a picture: each bird is drawn once and its address kept
 var TURL = {};
 function svgURL(key, make) { return TURL[key] || (TURL[key] = 'data:image/svg+xml,' + encodeURIComponent(make()).replace(/%20/g, ' ').replace(/%2C/g, ',').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/')); }
-function toonURL(id, mood) { return svgURL(id + '|' + (mood || ''), function () { return toonSVG(id, mood); }); }
+// which way a bird looks counts in box x2: birds of the boxes are always drawn that way, the birds of the base box only while that box is in play
+function looksRight(id) { var b = PP.B[id]; return !!b && b.bk === 'R' && !!(b.box || (typeof G !== 'undefined' && G && G.box && G.box.x2)); }
+function toonURL(id, mood) { var r = looksRight(id); return svgURL(id + '|' + (mood || '') + (r ? '|r' : ''), function () { var s = toonSVG(id, mood); return r ? s.replace(/(<svg[^>]*>)([\s\S]*)(<\/svg>)/, '$1<g transform="translate(200 0) scale(-1 1)">$2</g>$3') : s; }); }
 // the bird alone, without its ground: portraits, title, map
 function toonCut(id, mood) {
   var d = toonSpec(id); if (!d) return ''; if (mood) d.mood = mood; if (d.cap === 1) d.cap = d.c2;
@@ -21,12 +23,14 @@ var CFOOD = {
   seed: CK.p('M20 37 V16', 'none') + [[20, 9, 0], [12, 16, -34], [28, 16, 34], [12, 26, -34], [28, 26, 34]].map(function (q) { return CK.e(q[0], q[1], 4.8, 7.4, '#ffc53d', q[2]); }).join(''),
   fish: CK.p('M27 20 L37 11 Q34 20 37 29Z', '#3f9fd6') + CK.p('M3 21 Q13 7 28 20 Q13 34 3 21Z', '#6cc4ef') + CK.l('M17 14 Q21 20 17 27', 1.9) + CK.c(10, 19, 2.6, '#ffffff', ' stroke-width="1.6"') + CK.c(9.6, 19, 1.1, INKC, CK.NS),
   berry: CK.l('M13 22 Q14 10 24 6 M27 22 Q26 12 24 6', 2.4) + CK.p('M24 6 Q34 2 37 9 Q29 13 24 6Z', '#7cc35c') + CK.c(13, 27, 8.4, '#b05ad0') + CK.c(28, 27, 8.4, '#b05ad0') + CK.l('M9 25 Q10 22 13 22 M24 25 Q25 22 28 22', 2, '#ffffff'),
-  rodent: CK.l('M31 27 Q39 27 36 17', 2.4) + CK.p('M4 28 Q8 13 20 14 Q34 15 33 28 Q32 32 28 32 H9 Q4 32 4 28Z', '#b7b0c4') + CK.c(19, 13, 5.6, '#ffc2cf') + CK.c(11, 23, 1.7, INKC, CK.NS) + CK.c(4.6, 28, 2, '#ff8fae', ' stroke-width="1.6"') + CK.l('M10 28 L16 29 M10 29 L15 32', 1.4)
+  rodent: CK.l('M31 27 Q39 27 36 17', 2.4) + CK.p('M4 28 Q8 13 20 14 Q34 15 33 28 Q32 32 28 32 H9 Q4 32 4 28Z', '#b7b0c4') + CK.c(19, 13, 5.6, '#ffc2cf') + CK.c(11, 23, 1.7, INKC, CK.NS) + CK.c(4.6, 28, 2, '#ff8fae', ' stroke-width="1.6"') + CK.l('M10 28 L16 29 M10 29 L15 32', 1.4),
+  nectar: CK.l('M20 26 Q19 34 23 38', 2.6) + [0, 72, 144, 216, 288].map(function (a) { return CK.g(CK.e(0, -9.5, 6.2, 7.6, '#ff7fb4'), 20, 17, 1, a); }).join('') + CK.c(20, 17, 5, '#ffd34d') + CK.c(20, 17, 1.6, INKC, CK.NS)
 };
-var CFC = { grub: '#9bd35c', seed: '#ffc53d', fish: '#6cc4ef', berry: '#b05ad0', rodent: '#b7b0c4' };
+var CFC = { grub: '#9bd35c', seed: '#ffc53d', fish: '#6cc4ef', berry: '#b05ad0', rodent: '#b7b0c4', nectar: '#ff7fb4' };
 function foodSVG(f) {
   if (f === 'any') return cSVG(['seed', 'fish', 'berry', 'rodent', 'grub'].map(function (k, i) { var a = (i * 72 - 90) * Math.PI / 180, b = a + 72 * Math.PI / 180, p = function (t) { return (20 + 17 * Math.cos(t)).toFixed(1) + ' ' + (20 + 17 * Math.sin(t)).toFixed(1); }; return '<path d="M20 20L' + p(a) + 'A17 17 0 0 1 ' + p(b) + 'Z" fill="' + CFC[k] + '"/>'; }).join('') + CK.c(20, 20, 6, '#fffdf5'));
   if (f === 'gs') return cSVG(CK.g(CFOOD.grub, -1, -2, .6) + CK.g(CFOOD.seed, 17, 15, .6) + CK.l('M31 5 L9 36', 2.2));
+  if (f === 'ns' || f === 'nb') return cSVG(CK.g(CFOOD.nectar, -1, -2, .6) + CK.g(CFOOD[f === 'ns' ? 'seed' : 'berry'], 17, 15, .6) + CK.l('M31 5 L9 36', 2.2));
   return cSVG(CFOOD[f] || '');
 }
 // ---- eggs: every bird lays its own colour
@@ -60,9 +64,11 @@ function actIcon(k) {
 }
 // ---- pictures by slot name: the only pictures are ours
 function cardBackSVG() { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice"><rect x="-100" y="-100" width="300" height="340" fill="#ff9a80"/><g stroke="' + INKC + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 14C74 14 90 48 90 80C90 108 72 124 50 124C28 124 10 108 10 80C10 48 26 14 50 14Z" fill="#fff3d6"/><path d="M11 74 L24 64 L36 75 L50 64 L63 75 L76 64 L89 74" fill="none"/>' + CK.c(40, 50, 9, '#fff') + CK.c(59, 49, 10, '#fff') + CK.c(38, 51, 3.4, INKC, CK.NS) + CK.c(57, 50, 3.800, INKC, CK.NS) + '</g></svg>'; }
+// a painted picture of an add-on species (media/exp-<box>-<species>.webp, prompt cards: gen-flow.py) wins over the drawing as soon as the file is there
+function paintURL(id) { var b = PP.B[id]; return window.gxExp && b && b.box ? gxExp(b.mini ? 'hummingbird_' + b.g : b.n.split(' ').pop().toLowerCase()) : ''; }
 function artHTML(stem, cls) {
   var u = '';
-  if (stem.slice(0, 5) === 'bird-') u = toonURL(stem.slice(5)); else if (stem === 'card-back') u = svgURL(stem, cardBackSVG);
+  if (stem.slice(0, 5) === 'bird-') u = paintURL(stem.slice(5)) || toonURL(stem.slice(5)); else if (stem === 'card-back') u = svgURL(stem, cardBackSVG);
   else if (stem.slice(0, 5) === 'nest-') return '<span class="art ' + (cls || '') + '">' + nestPic(stem.slice(5), 0) + '</span>';
   else if (stem === 'bg-title' || stem === 'bg-result') u = svgURL(stem, function () { return landSVG(stem === 'bg-title'); });
   else if (stem.slice(0, 5) === 'food-') return foodIcon(stem.slice(5), cls);
@@ -122,8 +128,8 @@ var CPLAYER = {};
 function playerBird(who) { if (CPLAYER[who]) return CPLAYER[who]; var sp = PP_PLACE.species(who); return CPLAYER[who] = birdOf(sp); }
 function birdOf(sp) { var b = PP.DATA.birds.filter(function (x) { return x.n.split(' ').pop() === sp; })[0]; return b ? b.id : 'dawn-bluebird'; }
 // ---- a card: name, habitats, cost, points, nest, egg limit, power and its kind, in the same order and place wherever it lies
-var KINDW = { brown: 'Row used', white: 'When played', pink: "Rival's turn", none: 'No power' };
-function kindIcon(k) { return cSVG(k === 'brown' ? CK.p('M20 4 A16 16 0 1 0 36 20 H28 A8 8 0 1 1 20 12 V19 L33 8 L20 -1Z', '#e0a268') : k === 'pink' ? CK.p('M4 18 Q4 6 20 6 Q36 6 36 18 Q36 30 20 30 L9 37 L11 28 Q4 25 4 18Z', '#ff9ebd') : k === 'white' ? CK.p('M20 2 L25 13 L37 12 L29 21 L35 32 L23 29 L15 38 L14 26 L3 21 L14 15Z', '#fffdf5') : CK.p('M8 20 H32', 'none'), '-1 -3 42 44'); }
+var KINDW = { brown: 'Row used', white: 'When played', pink: "Rival's turn", teal: 'Round ends', yellow: 'Game ends', none: 'No power' };
+function kindIcon(k) { return cSVG(k === 'brown' ? CK.p('M20 4 A16 16 0 1 0 36 20 H28 A8 8 0 1 1 20 12 V19 L33 8 L20 -1Z', '#e0a268') : k === 'pink' ? CK.p('M4 18 Q4 6 20 6 Q36 6 36 18 Q36 30 20 30 L9 37 L11 28 Q4 25 4 18Z', '#ff9ebd') : k === 'white' ? CK.p('M20 2 L25 13 L37 12 L29 21 L35 32 L23 29 L15 38 L14 26 L3 21 L14 15Z', '#fffdf5') : k === 'teal' ? CK.p('M10 3 H30 Q30 15 22 20 Q30 25 30 37 H10 Q10 25 18 20 Q10 15 10 3Z', '#7fd6c8') + CK.p('M14 34 Q20 26 26 34Z', '#fffdf5') : k === 'yellow' ? CK.p('M9 38 V3', 'none') + CK.p('M9 5 Q18 0 24 6 T36 6 L34 22 Q28 26 22 21 T9 23Z', '#ffd34d') : CK.p('M8 20 H32', 'none'), '-1 -3 42 44'); }
 function habDots(b) { if (b.h.length > 2) return '<span class="hbs"><span class="hb hA">Any habitat</span></span>'; return '<span class="hbs">' + b.h.split('').map(function (x) { return '<span class="hb h' + x + '">' + HABW[x] + '</span>'; }).join('') + '</span>'; }
 function badges(b, st) { return '<span class="vp vpb" title="' + b.p + (b.p === 1 ? ' point' : ' points') + '"><b>' + b.p + '</b></span>' + nestBadge(b, st); }
 function nestBadge(b, st) {

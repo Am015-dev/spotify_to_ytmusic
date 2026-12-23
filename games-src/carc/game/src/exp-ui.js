@@ -1,0 +1,430 @@
+// ---------- page code of the expansion boxes: the wyrm, the sprite, the lady, the magic gate, the crowns and outlaws ----------
+// Everything here does nothing when the expansion state is missing (G.wyr for the wyrm, sprite, lady and gate; G.kr for the crown and outlaw).
+
+// painted pictures, 64x64: dark #3a1a10 outline, warm fills, soft shadow under each
+function xpSvg(n){
+  const sh='<ellipse cx="32" cy="59" rx="18" ry="3.5" fill="#3a1a10" opacity=".25"/>';
+  const S={
+    wyrm:'<path d="M4 34 Q2 20 16 18 L26 30 Z" fill="#7a1c1c" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M22 32 C20 12 38 6 48 18 L40 34 Z" fill="#9b2a22" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M44 44 C52 52 58 48 60 56" fill="none" stroke="#3a1a10" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M44 44 C52 52 58 48 60 56" fill="none" stroke="#b8382b" stroke-width="2.6" stroke-linecap="round"/>'+
+      '<path d="M16 36 C12 30 10 26 4 24 C8 28 12 32 14 36 Z" fill="#c9482f" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<path d="M18 38 C14 30 22 26 34 30 C44 34 50 34 56 40 C58 46 50 50 44 46 C36 42 26 48 20 46 Z" fill="#b8382b" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M26 44 L24 54 M36 44 L36 54" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle cx="12" cy="27" r="2.6" fill="#ffd54a" stroke="#3a1a10" stroke-width="1.1"/><circle cx="12.6" cy="27" r="1" fill="#3a1a10"/>',
+    sprite:'<circle cx="32" cy="30" r="22" fill="#fff6b0" opacity=".55"/>'+
+      '<ellipse cx="18" cy="24" rx="9" ry="13" transform="rotate(-25 18 24)" fill="#f4fbff" stroke="#3a1a10" stroke-width="1.6" opacity=".9"/>'+
+      '<ellipse cx="46" cy="24" rx="9" ry="13" transform="rotate(25 46 24)" fill="#f4fbff" stroke="#3a1a10" stroke-width="1.6" opacity=".9"/>'+
+      '<path d="M32 28 L23 50 L41 50 Z" fill="#3b6fc4" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="6.5" fill="#f7d6b0" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M25 18 Q27 10 34 11 Q38 14 38 19 Q33 15 25 18 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="1.2"/>',
+    lady:'<path d="M14 34 C10 16 20 6 32 6 C44 6 54 16 50 34 L46 40 L18 40 Z" fill="#e2ae22" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<ellipse cx="32" cy="32" rx="13" ry="15" fill="#f3c9a0" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M19 26 C22 18 42 18 45 26 C40 22 24 22 19 26 Z" fill="#c4861c" stroke="#3a1a10" stroke-width="1.2"/>'+
+      '<circle cx="26" cy="32" r="1.6" fill="#3a1a10"/><circle cx="38" cy="32" r="1.6" fill="#3a1a10"/>'+
+      '<path d="M27 40 Q32 44 37 40" fill="none" stroke="#a8322a" stroke-width="2" stroke-linecap="round"/>',
+    reeve:'<path d="M14 58 V40 Q14 30 24 28 L40 28 Q50 30 50 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="21" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
+      '<ellipse cx="32" cy="15" rx="18" ry="4" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M24 15 Q32 6 40 15 Z" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#3a1a10" stroke-width="4.4"/>'+
+      '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#f0c040" stroke-width="2"/>'+
+      '<circle cx="32" cy="42" r="3.2" fill="#f0c040" stroke="#3a1a10" stroke-width="1"/>',
+    cart:'<path d="M6 32 Q6 14 24 14 L40 14 Q56 14 56 32 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="6" y="32" width="50" height="10" rx="1.5" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M56 38 L62 46" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle cx="18" cy="48" r="9" fill="#5a3a20" stroke="#3a1a10" stroke-width="2"/><circle cx="18" cy="48" r="2.5" fill="#d9b070" stroke="#3a1a10" stroke-width="1"/>'+
+      '<circle cx="46" cy="48" r="9" fill="#5a3a20" stroke="#3a1a10" stroke-width="2"/><circle cx="46" cy="48" r="2.5" fill="#d9b070" stroke="#3a1a10" stroke-width="1"/>',
+    granary:'<rect x="11" y="32" width="42" height="24" fill="#e8d9b0" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M6 34 L32 10 L58 34 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="22" y="38" width="20" height="18" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 38 V56" stroke="#3a1a10" stroke-width="1.4"/>',
+    abbey:'<ellipse cx="32" cy="52" rx="29" ry="9" fill="#9cc476" stroke="#3a1a10" stroke-width="2.2"/>'+
+      '<rect x="16" y="32" width="26" height="20" fill="#ece4d2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<rect x="38" y="14" width="14" height="38" fill="#d8cfbb" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M37 14 L45 4 L53 14 Z" fill="#5f6670" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="43" y="22" width="4" height="6" fill="#3a1a10"/>'+
+      '<path d="M26 52 V42 Q29 37 32 42 V52" fill="#7a4a25" stroke="#3a1a10" stroke-width="1.6"/>',
+    crown:'<path d="M10 46 L12 22 L22 34 L32 16 L42 34 L52 22 L54 46 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<rect x="10" y="44" width="44" height="7" rx="2" fill="#d99a22" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<circle cx="12" cy="22" r="3" fill="#c8372d" stroke="#3a1a10" stroke-width="1"/><circle cx="32" cy="16" r="3" fill="#2d62b8" stroke="#3a1a10" stroke-width="1"/><circle cx="52" cy="22" r="3" fill="#3b8a45" stroke="#3a1a10" stroke-width="1"/>',
+    outlaw:'<path d="M12 40 C8 18 18 6 32 6 C46 6 56 18 52 40 L50 56 L14 56 Z" fill="#7a4a25" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M18 30 C24 26 40 26 46 30 L44 38 C36 36 28 36 20 38 Z" fill="#2a1a10" stroke="#3a1a10" stroke-width="1.2"/>'+
+      '<ellipse cx="25" cy="33" rx="2.6" ry="1.8" fill="#f7e6c0"/><ellipse cx="39" cy="33" rx="2.6" ry="1.8" fill="#f7e6c0"/>',
+    gate:'<path d="M12 58 V30 Q12 10 32 10 Q52 10 52 30 V58 Z" fill="#9aa0a8" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M22 58 V32 Q22 20 32 20 Q42 20 42 32 V58 Z" fill="#3a2050" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<ellipse cx="32" cy="50" rx="24" ry="7" fill="#b48cff" opacity=".5"/>'+
+      '<path d="M12 30 H16 M48 30 H52 M12 44 H16 M48 44 H52" stroke="#5f6670" stroke-width="2"/>',
+    tower:'<rect x="8" y="30" width="48" height="24" rx="2" fill="#9a958e" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M8 40 H56 M8 48 H56 M24 30 V40 M40 40 V48" stroke="#3a1a10" stroke-width="1.4" fill="none"/>'+
+      '<rect x="6" y="25" width="52" height="7" rx="1.5" fill="#b8b2aa" stroke="#3a1a10" stroke-width="1.8"/>',
+    bridge:'<path d="M4 30 H60 V40 H4 Z" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
+      '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
+    keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 26 H54 V20 H48 V14 H42 V20 H36 V14 H28 V20 H22 V14 H16 V20 H10 Z" fill="#cfcac2" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<path d="M26 56 V44 Q32 38 38 44 V56" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M18 34 H22 M42 34 H46" stroke="#3a1a10" stroke-width="1.4"/>',
+    chain:'<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/>'+
+      '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
+      '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>'
+  };
+  const body=S[n]||'';
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
+}
+
+// place a neutral piece on the overlay; it slides from its old place when the place changed
+function xpPlace(el,wx,wy,o){
+  const old=el._o,fresh=!el.isConnected;
+  if(fresh)addOv(el,wx,wy,o);
+  else el._o={wx,wy,dx:o.dx||0,dy:o.dy||0};
+  if(!fresh&&old&&(old.wx!==wx||old.wy!==wy)&&showOn()&&!UI.reduce&&el.animate){
+    const s=UI.view.s,ox=(old.wx+old.dx-wx-(o.dx||0))*s,oy=(old.wy+old.dy-wy-(o.dy||0))*s;
+    el.animate([{translate:`${ox}px ${oy}px`},{translate:'0 0'}],{duration:pace(520),easing:'ease-in-out'});
+  }
+}
+
+// the wyrm and the sprite on the map
+function renderNeutrals(){
+  if(!G)return;
+  if(G.wyr)renderWyrm();
+  renderTowers();
+}
+function renderWyrm(){
+  const ov=$('#ov');if(!ov)return;
+  const wyrEl=ov.querySelector('.npc.wyrm'),sprEl=ov.querySelector('.npc.sprite');
+  if(!Object.keys(UI.tl||{}).length){if(wyrEl)wyrEl.remove();if(sprEl)sprEl.remove();return}
+  if(G.wyr.at!=null){
+    const [x,y]=unkey(G.wyr.at);
+    let el=wyrEl;
+    if(!el){el=document.createElement('div');el.className='npc wyrm';el.setAttribute('role','img');el.setAttribute('aria-label','The wyrm');el.innerHTML=xpSvg('wyrm')}
+    xpPlace(el,x*100+50,y*100+50,{});
+  }else if(wyrEl)wyrEl.remove();
+  if(G.spr){
+    let wx,wy,o={};
+    const f=G.spr.id&&G.figs.find(q=>q.s+q.k+q.p===G.spr.id);
+    if(f){[wx,wy]=spotWorld(G.sk[f.s],G.sl[f.s]);o={dx:24,dy:-26}}
+    else{const [x,y]=unkey(G.spr.k);wx=x*100+78;wy=y*100+22}
+    let el=sprEl;
+    if(!el){el=document.createElement('div');el.className='npc sprite';el.setAttribute('role','img');el.setAttribute('aria-label','The sprite');el.innerHTML=xpSvg('sprite')}
+    xpPlace(el,wx,wy,o);
+  }else if(sprEl)sprEl.remove();
+  placeOverlay();
+}
+
+// the tower box: the base of a tower on its tile (the mark turned with the tile)
+function towBase(q){const T=G.tiles[q];if(!T)return null;const m=buildGeo(T.t).marks.find(z=>z.k==='base');if(!m)return null;
+  const [x,y]=unkey(q),[px,py]=rotP([m.x,m.y],T.r);return [x*100+px,y*100+py]}
+// the stack of floors (at most 5 drawn), the round badge with the number, and the top figure standing on it
+function towHtml(W){const n=Math.min(W.h,5);let blk='';
+  for(let i=0;i<n;i++)blk+=`<rect x="7" y="${106-9*(i+1)}" width="34" height="9" fill="#a8a195" stroke="#3a1a10" stroke-width="1.4"/>`;
+  const svg=`<svg viewBox="0 0 48 110" aria-hidden="true"><ellipse cx="24" cy="108" rx="22" ry="3" fill="#3a1a10" opacity=".25"/>${blk}<circle cx="39" cy="${100-9*n}" r="8.5" fill="#fff6e0" stroke="#3a1a10" stroke-width="1.6"/><text x="39" y="${104-9*n}" text-anchor="middle" font-size="11" font-weight="700" fill="#3a1a10" font-family="sans-serif">${W.h}</text></svg>`;
+  const top=W.f?`<div class="tw-top" style="bottom:${4+9*n}px">${pcHtml(FIGICON[W.f.k],W.f.p)}</div>`:'';
+  return svg+top}
+// one tower element per tower with floors; the picture is rebuilt only when the floors or the top figure change
+function renderTowers(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.tower'))have[e._q]=e;
+  for(const q in (G.tow||{})){const W=G.tow[q];if(!W||!(W.h>0))continue;const base=towBase(q);if(!base)continue;
+    let el=have[q];if(!el){el=document.createElement('div');el.className='npc tower';el.setAttribute('role','img');el._q=q}
+    const sig=W.h+'|'+(W.f?W.f.p+':'+W.f.k:'-');
+    if(el._sig!==sig){el._sig=sig;el.innerHTML=towHtml(W);el.setAttribute('aria-label',`Tower, ${W.h} floor${W.h===1?'':'s'}`)}
+    xpPlace(el,base[0],base[1],{dy:-55});delete have[q]}
+  for(const q in have)have[q].remove();
+  placeOverlay()}
+// the key of the tile a expansion move stands on (a tower move names its tile by q)
+const xpKey=m=>m.s!=null?G.sk[m.s]:m.q;
+// a prisoner or a tower top to take: a glowing ring with the figure, 'Take' (own ones 'Take back') or the label on the tower
+function capGlow(m,wx,wy,owner,k,dy){const me=sideToAct(),own=owner===me;
+  const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[owner]);
+  b.setAttribute('aria-label',own?'Take back':'Take');b.innerHTML=pcHtml(FIGICON[k],owner);
+  const a=document.createElement('span');a.className='flab';a.textContent=own?'Take back':'Take';b.appendChild(a);
+  b.addEventListener('click',()=>onCap(m));addOv(b,wx,wy,{dy:dy||0});return b}
+// the taking step: a ring on each figure or tower top that the new floors reach
+function capSpots(){
+  for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
+  if(!G||!myTurn('cap'))return;
+  for(const m of validMoves(sideToAct())){
+    if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);capGlow(m,wx,wy,f.p,f.k,0)}
+    else if(m.act==='captop'){const W=G.tow[m.q],[wx,wy]=towBase(m.q)||[0,0];if(!W||!W.f)continue;capGlow(m,wx,wy,W.f.p,W.f.k,-(9*Math.min(W.h,5)+36))}
+  }
+  placeOverlay()}
+// the camera frames the figures and tower tops that the new floor reaches
+function capCam(){
+  if(!G||!myTurn('cap'))return;
+  const keys=new Set([G.cur.cap]);
+  for(const m of validMoves(sideToAct()))if(m.act==='cap'||m.act==='captop')keys.add(xpKey(m));
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+
+// ---------- the abbey box: the abbey tile, the reeve, the cart and the granaries ----------
+// a figure's piece in its player's colour (the reeve's coat, the cart's cover, the granary roof)
+function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary'}[k])+'</span>'}
+function xpClearSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove()}
+function xpGlowBtn(m,s,wx,wy,html,label,aria,onClick){
+  const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[s]);
+  b.setAttribute('aria-label',aria);b.innerHTML=html;
+  const a=document.createElement('span');a.className='flab';a.textContent=label;b.appendChild(a);
+  b.addEventListener('click',onClick);addOv(b,wx,wy);return b}
+
+// the draw step: a button on every hole where the abbey can go
+function preSpots(){
+  xpClearSpots();
+  if(!G||!myTurn('pre'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='abbey')continue;
+    xpGlowBtn(m,s,m.x*100+50,m.y*100+50,xpSvg('abbey'),'Abbey','Lay the abbey here',()=>{if(!UI.moved)performMove(m,sideToAct())});
+  }
+  placeOverlay()}
+// the big button under the map: draw a tile, or keep the abbey when only pass is offered
+function preHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('pre'))return;
+  const ms=validMoves(sideToAct()),draw=ms.find(m=>m.act==='draw'),pass=ms.find(m=>m.act==='pass');
+  const m=draw||pass;if(!m)return;
+  const b=document.createElement('button');b.id='hskip';b.type='button';b.className='btn big';
+  b.textContent=draw?'Draw a tile':'No abbey';
+  b.addEventListener('click',()=>{if(!UI.moved)performMove(m,sideToAct())});
+  h.appendChild(b)}
+// the camera frames the holes of the abbey and the newest tile
+function preCam(){
+  if(!G||!myTurn('pre'))return;
+  const keys=new Set([G.order[G.order.length-1]]);
+  for(const m of validMoves(sideToAct()))if(m.act==='abbey')keys.add(key(m.x,m.y));
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+
+// the cart step: a glowing cart on each feature the cart can drive to
+function cartSpots(){
+  xpClearSpots();
+  if(!G||!myTurn('cart'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='cart'||m.s<0)continue;
+    const k=G.sk[m.s],T=G.tiles[k],[wx,wy]=spotWorld(k,G.sl[m.s]);
+    const label=FEATW[TSEG[T.t][G.sl[m.s]].ty]||'';
+    xpGlowBtn(m,s,wx,wy,xpPiece('car',s),label,'Drive the cart here',()=>onCart(m));
+  }
+  placeOverlay()}
+// the big button: the cart goes home (s -1)
+function cartHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('cart'))return;
+  const m=validMoves(sideToAct()).find(q=>q.act==='cart'&&q.s===-1);if(!m)return;
+  const b=document.createElement('button');b.id='hskip';b.type='button';b.className='btn big';
+  b.textContent='Take the cart home';
+  b.addEventListener('click',()=>{if(!UI.moved)performMove(m,sideToAct())});
+  h.appendChild(b)}
+// the camera frames the features the cart can reach and the newest tile
+function cartCam(){
+  if(!G||!myTurn('cart'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of validMoves(sideToAct()))if(m.act==='cart'&&m.s>=0)keys.add(G.sk[m.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+function onCart(m){if(UI.moved||!myTurn('cart'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+
+// the granary step: a glowing granary on each grid corner where one can be built
+function barnSpots(p){
+  xpClearSpots();
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='barn')continue;
+    xpGlowBtn(m,p,m.x*100,m.y*100,xpPiece('brn',p),'Granary','Build a granary here',()=>onExtra(m));
+  }
+  placeOverlay()}
+// the granaries on the map (the abbey tiles are on the grid already)
+function barnPlace(f){return [f.x*100,f.y*100]}
+function renderAbbey(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.barn'))have[e._id]=e;
+  for(const f of G.figs||[]){
+    if(f.k!=='brn')continue;
+    const id=f.x+','+f.y+'|'+f.p;
+    let el=have[id];
+    if(!el){el=document.createElement('div');el.className='npc barn';el.setAttribute('role','img');el.setAttribute('aria-label','Granary');el.style.setProperty('--c',PCOL[f.p]);el.innerHTML=xpSvg('granary');el._id=id}
+    const [wx,wy]=barnPlace(f);xpPlace(el,wx,wy,{});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
+
+// the moves of the chosen expansion piece (UI.figK): lady, spr, tower, top, or gate with that piece
+function xpMoves(p){
+  const all=figMoves(p);
+  if(UI.figK==='lady')return all.filter(m=>m.act==='lady');
+  if(UI.figK==='spr')return all.filter(m=>m.act==='spr');
+  if(UI.figK==='tower')return all.filter(m=>m.act==='tower');
+  if(UI.figK==='top')return all.filter(m=>m.act==='top');
+  return all.filter(m=>m.act==='gate'&&m.k===UI.figK);
+}
+
+// buttons for the expansion moves
+function xpSpots(p){
+  if(!G||(!G.wyr&&!G.tow)||!UI.figK)return;
+  for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
+  UI.figs=UI.figs||[];
+  const moves=xpMoves(p),cur=G.cur.k,[cx,cy]=unkey(cur);
+  const dist=m=>{const [x,y]=unkey(G.sk[m.s]);return Math.abs(x-cx)+Math.abs(y-cy)};
+  const mk=(m,wx,wy,html,label,aria,onClick)=>{
+    const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[p]);
+    b.setAttribute('aria-label',aria);b.innerHTML=html;
+    if(label){const a=document.createElement('span');a.className='flab';a.textContent=label;b.appendChild(a)}
+    b.addEventListener('click',onClick);
+    addOv(b,wx,wy);UI.figs.push(b);return b};
+  if(UI.figK==='lady'||UI.figK==='spr'){
+    for(const m of moves){
+      const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+      if(UI.figK==='lady')mk(m,wx,wy,pcHtml(FIGICON[m.k]||'meeple',m.p),'Send home','Send this knight home',()=>onExtra(m));
+      else mk(m,wx,wy,xpSvg('sprite'),'Sprite','Call the sprite to this follower',()=>onExtra(m));
+    }
+  }else if(UI.figK==='tower'){
+    for(const m of moves){
+      const b=towBase(m.q);if(!b)continue;
+      mk(m,b[0],b[1],xpSvg('tower'),'Floor '+(G.tow[m.q].h+1),'Build a floor here',()=>onExtra(m));
+    }
+  }else if(UI.figK==='top'){
+    // one button per tower: a follower (k 'f') when there is one, else the big figure
+    const byQ={};
+    for(const m of moves)if(!byQ[m.q]||m.k==='f')byQ[m.q]=m;
+    for(const q in byQ){
+      const m=byQ[q],b=towBase(q);if(!b)continue;
+      mk(m,b[0],b[1],pcHtml(FIGICON[m.k],p),'Top','Put a follower on this tower',()=>onExtra(m));
+    }
+  }else{
+    const roots={};
+    for(const m of moves)(roots[find(m.s)]=roots[find(m.s)]||[]).push(m);
+    for(const r in roots){
+      const ms=roots[r].slice().sort((a,b)=>dist(a)-dist(b)),tiles=new Set(ms.map(m=>G.sk[m.s]));
+      const label=FEATW[G.fd[r].ty]||'';
+      if(tiles.size>1&&UI.gateR==r){
+        for(const m of ms){
+          const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+          mk(m,wx,wy,pcHtml(FIGICON[m.k],p),label,`Place ${FIGN[m.k]} on the ${label} here`,()=>onExtra(m));
+        }
+      }else if(tiles.size>1){
+        const m=ms[0],[wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+        mk(m,wx,wy,pcHtml(FIGICON[m.k],p),label,`Choose which ${label} to place on`,()=>{UI.gateR=r;renderFigSpots()});
+      }else{
+        const m=ms[0],[wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+        mk(m,wx,wy,pcHtml(FIGICON[m.k],p),label,`Place ${FIGN[m.k]} on the ${label}`,()=>onExtra(m));
+      }
+    }
+  }
+  placeOverlay();
+}
+
+// tilt the camera to the expansion targets when they lie on other tiles
+function xpCam(){
+  if(!G||(!G.wyr&&!G.tow)||!UI.figK||!myTurn('fig'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of xpMoves(sideToAct()))keys.add(xpKey(m));
+  if(keys.size<2)return;
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400);
+}
+
+// the player picks an expansion move
+function onExtra(m){
+  if(UI.moved||!myTurn('fig'))return;
+  UI.gateR=null;ratingFig(null);buzz(10);
+  const k=G.cur.k;performMove(m,sideToAct());ratingEnd();markSeen();camArea(k);
+}
+
+// the wyrm's steps: one button per free direction while it is the player's move
+function wyrmSpots(){
+  for(const e of document.querySelectorAll('#ov .wstep'))e.remove();
+  if(!G||!G.wyr||!myTurn('wyrm'))return;
+  const [x,y]=unkey(G.wyr.at);
+  for(const d of wyrmDirs()){
+    const [tx,ty]=[x+DX[d],y+DY[d]];
+    const b=document.createElement('button');b.className='wstep';b.type='button';
+    b.setAttribute('aria-label',`Move the wyrm ${SIDE[d]}`);
+    b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${d*90}deg)"><path d="M12 4 L19 13 L14 13 L14 20 L10 20 L10 13 L5 13 Z" fill="#fff4d8" stroke="#3a1a10" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+    b.addEventListener('click',()=>{if(!UI.moved)performMove({act:'wyrm',d},sideToAct())});
+    addOv(b,tx*100+50,ty*100+50);
+  }
+  placeOverlay();
+}
+
+// the computer's expansion moves: caption, a ring on the target, then the beat
+function xpAI(m,s,end){
+  const txt={
+    wyrm:`${who(s)} moves the wyrm.`,
+    lady:`${who(s)} lets the lady call a knight home.`,
+    gate:`${who(s)} steps through the magic gate.`,
+    spr:`${who(s)} calls the sprite.`,
+    tower:`${who(s)} builds a tower floor.`,
+    top:`${who(s)} puts a follower on the tower.`,
+    cap:`${who(s)} takes a prisoner.`,
+    captop:`${who(s)} takes a prisoner.`,
+    nocap:`${who(s)} takes nobody.`,
+    buy:`${who(s)} buys a follower back.`,
+    draw:`${who(s)} draws a tile.`,
+    abbey:`${who(s)} lays an abbey.`,
+    pass:`${who(s)} keeps the abbey.`,
+    barn:`${who(s)} builds a granary.`,
+    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`
+  }[m.act]||`${who(s)} moves.`;
+  showCap(s,txt);
+  if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
+  else if(m.act==='abbey'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100+50,m.y*100+50);placeOverlay()}
+  else if(m.act==='cart'&&m.s>=0&&G){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay()}
+  else if(['tower','top','captop'].includes(m.act)&&G){
+    const b=towBase(m.q);
+    if(b){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,b[0],b[1]);placeOverlay()}
+  }else if(!['wyrm','nocap','buy'].includes(m.act)&&G&&m.s>=0){
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
+  }
+  beat(900,end);
+}
+
+// small crown / outlaw icons for the seat that holds them
+function xpHeld(i){
+  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)))return '';
+  let h='';
+  if(G.kr){
+    if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
+    if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
+  }
+  if(G.tow){
+    const p=P(i);
+    h+=`<span class="xpheld" title="Tower floors left">${xpSvg('tower')}<em>${p.fl}</em></span>`;
+    for(const q of p.pris||[])h+=`<span class="xpheld pr" title="Prisoner">${fi('meeple',q.p)}</span>`;
+  }
+  if(G.ex&&G.ex.ab&&P(i).abbey)h+=`<span class="xpheld" title="Abbey tile left">${xpSvg('abbey')}</span>`;
+  return h;
+}
+
+// the button that buys a follower back (3 points), shown at the end of the tray during the place step
+function buyChip(){
+  const h=$('#hand');if(!h)return;
+  const old=$('#xpbuy');
+  if(!G||!G.tow||!myTurn('place')||!buyMoves().length){if(old)old.remove();return}
+  let b=old;
+  if(!b){
+    b=document.createElement('button');b.id='xpbuy';b.type='button';b.className='btn';
+    b.textContent='Free your follower: 3 points';
+    b.addEventListener('click',()=>{const m=buyMoves()[0];if(m&&!UI.moved)performMove(m,sideToAct())});
+  }
+  h.appendChild(b);
+}
+
+// ---------- the "More players and boxes" page (opened from the start card) ----------
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
+function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
+  const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
+  const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
+  const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
+  const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=cap-o.people);
+  const rows=XPBOX.map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
+  $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>More players and boxes</h1>
+    <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
+    <p class="sub xpl">Computer rivals</p><div class="opts">${chips('rivals',rivalVals)}</div>
+    <h2 class="xph">Added boxes</h2><div class="xplist">${rows}</div>
+    <button class="btn big" data-a="done">Done</button></div></div>`;
+  const m=$('#modal');const card=m.querySelector('.xpcard');if(card)card.scrollTop=top;
+  m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
+  m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x;o[k]=!o[k];setupSave();showMore(card?card.scrollTop:top)});
+  m.querySelector('[data-a=done]').onclick=()=>showStart()}

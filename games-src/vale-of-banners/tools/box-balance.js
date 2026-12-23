@@ -1,0 +1,17 @@
+// How each add-on changes the odds: node tools/box-balance.js [x8 x11 ...]   (none = the plain game). Two players unless the box says otherwise.
+//   random   random play against Normal (gate: under 10 %)      hint   Normal play, which is what the bulb shows, against the default Gentle rival (gate: under 60 %)
+//   plans    four ways of playing against plain Normal: the best and the worst average lead (gate: no more than 15 points apart)      leave   Normal that never touches the box against Normal that does
+const { VB, play } = require('../test/sim.js'), ids = process.argv.slice(2), S = (a, b) => [Object.assign({ human: false }, a), Object.assign({ human: false }, b)];
+function duel(box, a, b, N, own) {   // seat 0 plays a, seat 1 plays b; half the games start each way because the engine draws the order
+  let w = 0, d = 0; for (let g = 0; g < N; g++) { const G = VB.newGame({ n: 2, seed: 4000 + g, map: 1 + g % 9, box, seats: S(a, b) }); let k = 0; while (!G.over && k++ < 6000) { const s = VB.actor(G), m = VB.aiMove(G, null, own && s === 0 ? own : null) || VB.aiMove(G); if (!VB.performMove(G, m).ok) throw Error('illegal'); } w += G.winner === 0; d += G.P[0].vp - G.P[1].vp; } return [Math.round(100 * w / N), Math.round(d / N)];
+}
+const off = m => !/^(crest|otake|oplace|wk|fetch)$/.test(m.k) && !(m.k === 'buy' && typeof m.slot === 'string');
+(ids.length ? ids : ['']).forEach(id => {
+  const box = id ? { [id]: 1 } : {};
+  if (id === 'x9') { let gap = 0, r = 0; for (let g = 0; g < 16; g++) { const { G } = play({ n: 4, seed: 60 + g, box, seats: [0, 1, 2, 3].map(i => ({ human: false, ai: i % 2 ? 'normal' : 'random' })) }); r += G.winner % 2 === 0; const h = play({ n: 4, seed: 160 + g, box, seats: [0, 1, 2, 3].map(i => ({ human: false, ai: i % 2 ? 'gentle' : 'normal' })) }).G; gap += h.winner % 2 === 0; } return console.log(`x9: random team ${Math.round(r / .16)} %, hint team ${Math.round(gap / .16)} % against gentle`); }
+  if (id === 'x10') { const f = (ai, target, N) => { let w = 0, n = 0; for (let g = 0; g < N; g++) { const { G } = play({ n: 1, seed: 60 + g, target, box, ai }); w += G.winner === 0; n += G.soloFilled; } return Math.round(100 * w / N) + ' % won, ' + (n / N).toFixed(1) + ' of 37'; }; return console.log(`x10: random ${f('random', 50, 20)}; hint ${f('normal', 50, 40)}; target 30 ${f('normal', 30, 40)}; target 70 ${f('normal', 70, 40)}`); }
+  if (id === 'x14') { const f = (ai, x14p, N) => { let w = 0, a = 0, b = 0; for (let g = 0; g < N; g++) { const { G } = play({ n: 1, seed: 60 + g, box: { x14: 1, x14p }, ai }); w += G.winner === 0; a += G.P[0].vp; b += G.P[1].vp; } return Math.round(100 * w / N) + ' % (' + Math.round(a / N) + ' to ' + Math.round(b / N) + ')'; }; return console.log(`x14: random ${f('random', 0, 20)}; hint gentle ${f('normal', 0, 60)}, middle ${f('normal', 1, 30)}, heavy ${f('normal', 2, 30)}; hard play against gentle ${f('hard', 0, 10)}`); }
+  const r = duel(box, { ai: 'random' }, { ai: 'normal' }, 20), h = duel(box, { ai: 'normal' }, { ai: 'gentle' }, 80), P = ['keeps', 'barges', 'flocks', 'silver'].map(style => [style, duel(box, { ai: 'normal', style }, { ai: 'normal' }, 40)[1]]).sort((a, b) => b[1] - a[1]);
+  const l = id && /x2|x6|x11|x13|x1$/.test(id) ? duel(box, { ai: 'normal' }, { ai: 'normal' }, 40, off) : null;
+  console.log(`${id || 'plain'}: random ${r[0]} %, hint ${h[0]} %, plans ${P[0][0]} ${P[0][1]} to ${P[3][0]} ${P[3][1]}` + (l ? `, leaving it alone ${l[0]} % and ${l[1]} points` : ''));
+});

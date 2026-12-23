@@ -7,6 +7,9 @@ VTD.GOOD_NAME = { brick: 'brick', food: 'grain', tool: 'tools', wine: 'wine', cl
 VTD.PRICE = { brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 };      // storehouse roof prices: buy and sell
 VTD.CITY_COIN = { brick: 1, food: 2, tool: 3, wine: 4, cloth: 5 };  // building coins per house already there + this one
 VTD.BONUS_COIN = { brick: 2, food: 2, tool: 2, wine: 2, cloth: 1 }; // coin side of the region markers: every good 2 coins, only cloth 1 (said in so many words in the rule book of the salt box)
+VTD.VOLC_NEUTRAL = [{ c: 5 }, { c: 5 }, { c: 5 }, { c: 4 }, { c: 4 }, { c: 4 }, { c: 1, g: 'brick' }, { c: 1, g: 'brick' }, { c: 1, g: 'brick' }];   // Volcano map: 9 tiles without a region
+VTD.SQUARE_VP = 7; VTD.INCENSE_COINS = 5;   // special squares of the Great River
+VTD.MARKERS = { brick: 3, food: 6, tool: 6, wine: 5, cloth: 4 };   // all 24 region markers in the box
 VTD.RICH_COINS = [25, 26, 27, 28, 29];   // "start with coins, no goods" option, in turn order
 VTD.SLOTS = 12; VTD.HOUSES = 15; VTD.DISPLAY = 7; VTD.TRADE_KINDS = 2; VTD.TRIBUNE_FREE = 3; VTD.COLONIST_COINS = 5; VTD.MERCATOR_COINS = 3;
 VTD.LAUREL_VP = 7; VTD.EAGLE_MAX = 15;
@@ -37,7 +40,8 @@ VTD.ACTS = {
   trib: { w: 'Get back', n: 'Herald', icon: 'bugle', what: 'Take your played cards back' },
   spec: { w: 'Make', n: 'Maker', icon: 'trowel', what: 'Your cities of one good produce' } };
 VTD.SPEC_NAME = { brick: 'Potter', food: 'Reaper', tool: 'Tinker', wine: 'Presser', cloth: 'Dyer' };
-var C = [], mk = function (act, god, cost, deck, extra) { var c = { id: C.length, act: act, god: god, cost: cost || {}, deck: deck }; for (var k in extra || {}) c[k] = extra[k]; c.n = act === 'spec' ? VTD.SPEC_NAME[c.spec] : VTD.ACTS[act].n; C.push(c); return c.id; };
+var C = [], mk = function (act, god, cost, deck, extra) { var c = { id: C.length, act: act, god: god, cost: cost || {}, deck: deck }; for (var k in extra || {}) c[k] = extra[k]; c.n = c.nm ? c.nm : act === 'spec' ? VTD.SPEC_NAME[c.spec] : VTD.ACTS[act].n; C.push(c); return c.id; };
+VTD.mkCard = mk;
 // starting hand (each player has these 7, two of them Governors; the second one is made after the market cards so older card ids stay put)
 VTD.START_HAND = [mk('trib', 'shield', {}, 0), mk('arch', 'eagle', {}, 0), mk('pref', 'sickle', {}, 0), mk('merc', 'wing', {}, 0, { coins: 3 }), mk('dipl', 'eagle', {}, 0), mk('sen', 'hearth', {}, 0)];
 // market decks I (8), II (7), III (6), IV (5), V (4): a game uses the decks up to its number of players
@@ -70,13 +74,20 @@ SMALL.ROUTES.push({"id":"k62","t":"sea","a":"akeila","b":"ravella"});   // the 2
 VTD.MAPS = { small: SMALL, large: LARGE };
 VTD.MAP_NAME = { small: 'Small map', large: 'Large map' };
 VTD.mapsFor = function (np) {   // first = the normal one; then the maps of the expansions (maps-x.js) for this number of players
-  var l = np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];
+  if (np < 2) { np = 2; var solo = 1; }   // alone against Nemo: every map
+  var l = solo ? ['small', 'large'] : np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];   // 6 players: teams only
   for (var id in VTD.MAPS) { var m = VTD.MAPS[id]; if (m.np && np >= m.np[0] && np <= m.np[1]) l.push(id); }
   return l;
 };
 VTD.mapName = function (id) { return VTD.MAP_NAME[id] || VTD.MAPS[id].n; };
 // CAPITAL = the town nobody builds in; START = where new carts (L) and ships (S) come into play
-VTD.useMap = function (id) { var m = VTD.MAPS[id], cap = m.CITIES.filter(function (c) { return !c.L; }).map(function (c) { return c.id; }); VTD.CAPITAL = cap[0]; VTD.START = m.START || { L: [cap[0]], S: [cap[0]] }; VTD.map = id; VTD.PROVS = m.PROVS; VTD.CITIES = m.CITIES; VTD.ROUTES = m.ROUTES; };
+// M = the map itself, with its own rules: share (any number of ships on one lane), shipSteps, forts; tax (coins more), any (region with a free bonus good), wait + HARB (the ship waits
+// for the first harbour house), flood (regions down the river), SQ (squares for one ship each), INC (regions that feed the incense square)
+// TRACK (the way of the ships: prizes, building sites, a patron), HUB (start of the carts: lines behind the gates), VOLC (regions of the volcano), coin1 (1 coin more per marker)
+// SEAS (no lines: cities belong to a sea, ships stand in seas, carts on the spaces of BOXES), coins + goods (same start for all), SURCH (other extra costs in the market)
+VTD.BOXES = { A: { g: 'brick' }, B: { w: 'house' }, C: { c: 4 }, D: { w: 'two' }, E: { g: 'brick' }, F: { w: 'card' }, G: { w: 'cloth' }, H: { w: 'sell' }, I: { g: 'brick' }, J: { w: 'pick' }, K: { w: 'swap' }, L: { w: 'ships' } };
+VTD.BOX_HOUSE = 12;
+VTD.useMap = function (id) { var m = VTD.MAPS[id], cap = m.CITIES.filter(function (c) { return !c.L; }).map(function (c) { return c.id; }); VTD.CAPITAL = cap[0]; VTD.START = m.START || { L: [cap[0]], S: [cap[0]] }; VTD.map = id; VTD.M = m; VTD.PROVS = m.PROVS; VTD.CITIES = m.CITIES; VTD.ROUTES = m.ROUTES; };
 VTD.useMap('small');
 root.VTD = VTD;
 if (typeof module !== 'undefined') module.exports = VTD;

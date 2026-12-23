@@ -3,7 +3,7 @@
 // the full table with costs under Goals.
 function sources(pi) {
   var p = G.pl[pi], s = VT.score(G, pi), v = VT.patronValues(G, pi), kinds = {}, regs = {}, wealth = p.coins;
-  p.houses.forEach(function (c) { kinds[G.city[c].g] = 1; regs[VT.CITY[c].p] = 1; }); VT.goodsOf(p).forEach(function (g) { wealth += p.goods[g] * D.PRICE[g]; });
+  p.houses.forEach(function (c) { kinds[G.city[c].g] = 1; regs[VT.CITY[c].p] = 1; }); VT.goodsOf(p).forEach(function (g) { wealth += p.goods[g] * D.PRICE[g]; }); wealth += (p.fish || 0) * D.FISH_COINS;
   var miss = D.GOODS.filter(function (g) { return !kinds[g]; }).map(function (g) { return D.GOOD_NAME[g]; }), nr = Object.keys(regs).length, on = VT.onBoard(p), full = 'Complete';
   var makers = {}; p.hand.concat(p.disc).forEach(function (id) { var c = D.CARDS[id]; if (c.act === 'spec') makers[c.spec] = (makers[c.spec] || 0) + 1; });
   var mk = Object.keys(makers), T = {
@@ -12,7 +12,8 @@ function sources(pi) {
     sickle: { s: 'a new region', u: nr < D.PROVS.length ? 1 : 0, c: 'A house in a region where you have none. You are in ' + nr + ' of ' + D.PROVS.length },
     wing: { s: 'a new good', u: miss.length ? 2 : 0, c: miss.length ? 'A house in a city that makes ' + miss.join(', ').replace(/, ([^,]*)$/, ' or $1') : 'Your houses make all five goods' },
     shield: { s: 'a cart or ship', u: on < p.cols.length ? 2 : 0, c: on < p.cols.length ? '1 grain + 1 tool, with a Settler or a Herald. You have ' + on + ' of ' + p.cols.length + ' on the map' : 'All ' + on + ' are on the map' } };
-  return D.GODS.map(function (gd) {
+  if (v.rose != null) T.rose = G.team ? { s: 'share a region', u: 1, c: 'A house where your partner has one and you have none. You share ' + v.rose + ' of ' + D.PROVS.length } : { s: '2nd house', u: v.rose < D.ROSE_MAX ? 2 : 0, c: 'A second house in a region where you have one' };
+  return VT.gods(G).map(function (gd) {
     var b = s.by[gd.id], t = T[gd.id], o = { id: gd.id, n: gd.n, icon: gd.icon, cards: b.n, val: b.each, pts: b.pts };
     if (t) { o.step = t.u ? t.s : full; o.add = t.u * b.n; o.cost = t.c; o.card = v[gd.id]; }
     else { o.step = mk.length ? 'a ' + mk.map(function (g) { return D.GOOD_NAME[g]; }).join(' / ') + ' house' : 'Needs a Maker card'; o.add = mk.length ? mk.map(function (g) { return makers[g] * D.OWL[g]; }) : 0; o.cost = mk.length ? 'Your Maker cards score for every house in their cities' : 'Potter, Reaper, Tinker, Presser and Dyer are sold in the market'; }

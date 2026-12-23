@@ -1,6 +1,6 @@
 // Challenge bench: per scenario, a player bot (seat 0) vs the scenario's rival(s), stopped at the goal or the round limit.
 // Bots: random (uniform over the unlocked legal moves), lit (the suggested starting hand, then the first lit option the page shows),
-// competent (AI 'normal'), expert (AI 'hard'). lv=easy|normal|hard re-levels the rivals (default: the scenario's own).
+// competent (AI 'normal'), expert (AI 'hard'). lv=easy|normal|hard re-levels the rivals (default: the stop's own, Medium).
 //   node bench.js bot=random n=20 ids=all|s04,s09 lv= off=0 shard=0/1   -> JSON on stdout
 const WH = require('./src/engine.js'), AI = require('./src/ai.js'), SC = require('./src/scenarios.js');
 const A = {}; process.argv.slice(2).forEach(a => { const [k, v] = a.split('='); A[k] = v; });
@@ -15,10 +15,9 @@ const BOTS = {
   expert: G => withLegal(() => AI.choose(G, 'hard')),
 };
 function play(c, g, bot, lv) {
-  const fl = {}; (c.ifs || []).forEach(x => { fl[x.flag] = (g % 2) ? 'b' : 'a'; });
-  const st = SC.setup(c.id, {}, fl, { chap: c, seed: 9100 + g * 7919 + c.id.charCodeAt(2) * 131 + c.id.charCodeAt(1) * 17 });
-  const G = st.tweak(WH.newGame(st.opts)), lim = (c.goal.lim || 0) + (c.setup.lim || 0);
-  if (lv) G.seats.forEach((s, i) => { if (i && s.ai) s.ai = lv; });
+  const st = SC.setup(c.id, {}, { chap: c, seed: 9100 + g * 7919 + c.id.charCodeAt(2) * 131 + c.id.charCodeAt(1) * 17 });
+  const G = st.tweak(WH.newGame(st.opts)), lim = G.scn.lim;
+  if (lv) G.seats.forEach((s, i) => { if (i && s.ai) { s.ai = lv; delete s.skill; } });
   R = 555 + g * 101; let steps = 0, dec = 0, res = null;
   while (steps++ < 60000) {
     const top = G.pend[G.pend.length - 1], seat = WH.toMove(G);

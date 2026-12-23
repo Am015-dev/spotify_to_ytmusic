@@ -4,7 +4,7 @@
   var ready = function () { return !!window.EDREADY && window.EDUI && EDUI.G; };
   var uid = 0, N = function (n, c, c2) { return { id: 'z' + (uid++), k: 'n', n: n, c: c2 ? [c, c2] : [c || 'red'] }; };
   function base(o) {
-    o = o || {}; var G = ED.newGame({ seed: o.seed || 11, players: o.players || 4, level: o.level, gentle: o.gentle }); G.cur = 0;
+    o = o || {}; var G = ED.newGame({ seed: o.seed || 11, players: o.players || 4, level: o.level, gentle: o.gentle, stage: o.stage, plus: o.plus, mode: o.mode }); G.cur = 0;
     if (o.hand) G.seats[0].hand = o.hand;
     if (o.rows) o.rows.forEach(function (cs, r) { G.rows[r].cards = cs.map(function (c) { return { card: c, flip: false, by: 1 }; }); });
     if (o.f) o.f(G);
@@ -97,6 +97,34 @@
     setup: function () { base({ ai: 1, f: function (g) { g.cur = 1; } }); EDUI.speed = 4; EDUI.runAI(); return new Promise(function (r) { setTimeout(r, 6000); }); },
     checks: [{ kind: 'fn', name: 'back to you', fn: function () { return (G().cur === 0 && G().turn >= 3) || G().over || 'turn ' + G().turn; } }] });
 
+  // later chapters (STAGES.md)
+  var K = function (c) { return { id: 'z' + (uid++), k: 's', c: [c] }; }, two = { players: 2 }, say = function (re) { return { kind: 'text', sel: '.line', re: re, name: 'the one line' }; };
+  GXS.add({ id: 'ed-b-board', name: 'Ghost Quarter', ask: 'Do you see the Keys, the Stage card and the rule of the top row?', when: ready,
+    setup: function () { base({ stage: 'B', players: 2, f: function (g) { g.rows[0].ghost = 'keep'; } }); },
+    checks: [{ kind: 'fn', name: 'four Sleepers with Keys', fn: function () { var n = document.querySelectorAll('.eternal.haskey').length; return n === 4 || n + ' Keys'; } }, { kind: 'visible', sel: '[data-sx="bstage"]', name: 'Stage card' }, { kind: 'text', sel: '[data-plaque="0"]', re: /Keep/, name: 'rule name' }, say(/Hollow Sleepers/),
+      { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || a + ' to ' + b; } }] });
+  GXS.add({ id: 'ed-b-pick', name: 'A Star brings a card', ask: 'Is it clear that you choose a purple card?', when: ready,
+    setup: function () { base({ stage: 'B', players: 2, f: function (g) { g.asks = [{ k: 'star' }]; } }); }, checks: [say(/Choose a purple card/),
+      { kind: 'play', name: 'the card comes to the hand', snap: function () { return G().purple.length; }, steps: [{ sel: '[data-sb]' }, { sel: '[data-ak="6"]' }], idle: idle, verify: function (a, b) { return b === a - 1 || a + ' to ' + b; } }] });
+  GXS.add({ id: 'ed-b-two', name: 'Two cards at the Fair', ask: 'Is it clear that a second card may follow?', when: ready,
+    setup: function () { base({ stage: 'B', players: 2, hand: [N(2, 'red'), N(5, 'blue'), N(4, 'red')], f: function (g) { g.rows[0].ghost = 'fair'; } }); },
+    checks: [{ kind: 'play', name: 'first card, then Stop here', snap: function () { return [G().cur, !!G().half, G().rows[2].cards.length].join(); }, steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === '0,true,1' || b; } },
+      { kind: 'play', name: 'Stop ends the turn', snap: function () { return G().cur; }, steps: [{ sel: '[data-sb]' }], idle: idle, verify: function (a, b) { return b === 1 || b; } }] });
+  GXS.add({ id: 'ed-c-puzzle', name: 'Mirror Maze: the last card of a puzzle', ask: 'Do you see which card finishes the puzzle?', when: ready,
+    setup: function () { base({ stage: 'C', players: 2, hand: [N(5, 'red'), N(5, 'blue'), N(4, 'blue')], rows: [[N(3, 'red')], [N(7, 'red')], []], f: function (g) { g.puz = { level: 0, stacks: [[0, 0, 0, 0], [1, 1, 1, 1]] }; g.rows[2].rule = 'free'; } }); },
+    checks: [{ kind: 'fn', name: 'two open puzzles', fn: function () { return document.querySelectorAll('[data-sx="puzzle"] .puz').length === 2 || 'not two'; } }, { kind: 'play', name: 'a Key', snap: function () { return G().keys; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === 1 || b; } }] });
+  GXS.add({ id: 'ed-d-cover', name: 'The Doorkeeper: cover a skull', ask: 'Where does the red 6 hurt the Doorkeeper?', when: ready,
+    setup: function () { base({ stage: 'D', players: 2, hand: [N(6, 'red'), N(2, 'blue'), K('green')], rows: [[], [], [N(1, 'blue'), K('red')]] }); },
+    checks: [{ kind: 'visible', sel: '[data-sx="gk"]', name: 'the Doorkeeper’s strength' }, { kind: 'play', name: 'damage and a Key', snap: function () { return G().keys; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-fc="2:1"].tgt' }], idle: idle, verify: function (a, b) { return b === 1 || b; } }] });
+  GXS.add({ id: 'ed-e-tasks', name: 'The Hush: tasks', ask: 'Can you read your own tasks?', when: ready,
+    setup: function () { base({ stage: 'E', players: 3 }); }, checks: [{ kind: 'fn', name: 'three tasks, no stones yet', fn: function () { return document.querySelectorAll('[data-sx="tasks"] .stask').length === 3 && !document.querySelector('.stone.mine') || 'wrong'; } },
+      { kind: 'tap', sel: '[data-sx="tasks"]', name: 'the sheet explains them', state: function () { return (document.querySelector('.win') || {}).textContent || ''; }, expect: function (a, b) { return /Hidden until/.test(b) || b.slice(0, 40); } }] });
+  GXS.add({ id: 'ed-f-own', name: 'The Old Egg: wake at your own place', ask: 'Do you see that you may keep its curse to yourself?', when: ready,
+    setup: function () { base({ stage: 'F', players: 2, hand: [N(9, 'green'), N(2, 'red')], rows: [[N(1, 'red'), N(3, 'blue'), N(4, 'red')], [], []] }); EDUI.G.seats[0].help = 'none'; },
+    checks: [{ kind: 'play', name: 'my stone lies there', snap: function () { return Object.keys(G().stones).length; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-row="0"].tgt' }, { sel: '.eternal.sleep.tgt' }, { sel: '[data-alt]' }], idle: idle, verify: function (a, b) { return b === 1 || b; } }] });
+  GXS.add({ id: 'ed-solo', name: 'Solo: draw with a stone', ask: 'Do you see whose hand you hold?', when: ready,
+    setup: function () { base({ mode: 'solo' }); }, checks: [say(/Seat 1/), { kind: 'play', name: 'one more card', snap: function () { return G().seats[0].hand.length; }, steps: [{ sel: '.sdraw' }, { sel: '[data-dr="0"]' }], idle: idle, verify: function (a, b) { return b === a + 1 || b; } }] });
+
   GXS.add({ id: 'ed-win', name: 'Fourth Star', ask: 'Does the win show?', when: ready,
     setup: function () { base({ hand: [N(1, 'red')], f: function (g) { g.stars = { crown3: 1, g46: 1, lap4: 1 }; g.woke = [{ id: 'mirror', gem: 'x', by: 1 }, { id: 'coil', gem: 'y', by: 1 }]; g.used = { x: 1, y: 1 }; g.woke.push({ id: 'ash', gem: null, by: 2 }); } });
       var c = G().seats[0].hand[0]; EDUI.act({ t: 'gem', rec: 'n19', cards: [c.id], to: 2 }); return new Promise(function (r) { setTimeout(r, 1500); }); },
@@ -141,9 +169,9 @@
   GXS.add({ id: 'ed-practise', name: 'Practise one rule', ask: 'Does the right card end the exercise, and is my game back afterwards?', when: fOk, setup: function () { base({ hand: [N(2, 'red'), N(5, 'blue'), N(4, 'red')] }); EDUI.was = JSON.stringify(G()); F().start(0); return wait(200); },
     checks: [{ kind: 'play', name: 'green 4 fits beside blue 7', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: function () { return document.querySelectorAll('[data-hand]')[2]; } }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return (b === 2 && !!F().card) || 'row ' + b; } },
       { kind: 'fn', name: 'back to the same game', fn: function () { document.querySelector('[data-card="close"]').click(); return JSON.stringify(G()) === EDUI.was || 'game changed'; } }] });
-  GXS.add({ id: 'ed-journey', name: 'Journey chapter 1', ask: 'Does the Journey open a 2-player table with the chapter setup?', when: function () { return ready() && window.GXC && window.EDJ; },
-    setup: function () { try { localStorage.removeItem('gns-campaign-eternal-decks'); } catch (e) { } GXC.open(); return wait(500).then(function () { var b = [].filter.call(document.querySelectorAll('.gxc button'), function (x) { return /First Lanterns/.test(x.textContent); })[0]; b && b.click(); return wait(500); })
-      .then(function go(n) { n = n || 0; if (EDJ.mode === 'journey' || n > 6) return wait(300); var p = [].filter.call(document.querySelectorAll('.gxc button'), function (x) { return /^(Play|Start|Skip|Next|Begin)/.test(x.textContent.trim()); })[0]; p && p.click(); return wait(500).then(function () { return go(n + 1); }); }); },
-    checks: [{ kind: 'fn', name: 'chapter table set up', fn: function () { var g = G(); return (EDJ.mode === 'journey' && !!GXC.active() && g.np === 2 && g.bonus.length === 3 && g.favors === 3 && !g.over) || JSON.stringify({ m: EDJ.mode, np: g.np, b: g.bonus.length }); } },
-      { kind: 'fn', name: 'nine chapters, harder setups later', fn: function () { var c = window.CAMPAIGN.chapters; return (c.length === 9 && c[0].setup.gentle && c[6].setup.level === 'standard' && c[8].setup.level === 'expert') || 'curve'; } }] });
+  GXS.add({ id: 'ed-journey', name: 'Journey stop 1', ask: 'Does the Journey open a 2-player practice table with Wren?', when: function () { return ready() && window.GXC && window.EDJ && window.GXJ; },
+    setup: function () { try { localStorage.removeItem('gns-campaign-eternal-decks'); } catch (e) { } GXC.open(); return wait(300).then(function () { document.querySelector('.gxj-call .gxj-go').click(); return wait(200); }).then(function () { document.querySelector('.gxj-row .gxj-go').click(); return wait(300); })
+      .then(function () { var s = document.querySelector('.gxs-skip'); if (s) s.click(); return wait(400); }).then(function () { var s = document.querySelector('.gxs-skip'); if (s) s.click(); return wait(400); }); },
+    checks: [{ kind: 'fn', name: 'stop 1 is set up', fn: function () { var g = G(); return (EDJ.mode === 'journey' && !!GXC.active() && g.np === 2 && g.mode === 'practice' && !g.over) || JSON.stringify({ m: EDJ.mode, np: g.np, mode: g.mode }); } },
+      { kind: 'fn', name: '18 stops, old nights keep their ids', fn: function () { var c = window.CAMPAIGN.chapters.map(function (x) { return x.id; }); return (c.length === 18 && [1, 2, 3, 4, 5, 6, 7, 8, 9].every(function (n) { return c.indexOf('c' + n) >= 0; }) && c[17] === 'c9') || c.join(); } }] });
 })();

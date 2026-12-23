@@ -51,3 +51,4 @@ for(const [wu,want] of [['u_swarmm','twice'],['u_burst','splash']]){const w=fres
 {const w=fresh([[{p:'kellan',u:['u_sab']}],[{p:'slate',u:[]}]]);// Saboteur: action against an enemy at range 1 with a facedown card
   const r=w.eval("(()=>{const a=G.ships[0],d=G.ships[1];Object.assign(a,{x:457,y:400,h:Math.PI/2});Object.assign(d,{x:457,y:480,h:-Math.PI/2});d.dmg.push({c:G.deck.pop(),up:false});const o=actionsFor(a).find(x=>x.a==='SB');let done=false;const ok=o&&applyAction(a,'SB',d.id,()=>{done=true});return [!!o,ok,done,G.fired.sab===1,a.doneR.includes('SB')]})()");T('saboteur action',r.every(Boolean))}
 console.log('unit checks: ok',ok,'failed',bad)
+process.exit(bad?1:0);// the page's timers would keep node alive

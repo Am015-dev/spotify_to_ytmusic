@@ -4,6 +4,7 @@ var WHAI = (function () {
   var WH_ = (typeof module !== 'undefined' && typeof require === 'function') ? require('./engine.js') : WH;
   var CFG = {
     easy: { noise: 0.1, roll: 3, cand: 10, depth: 5, look: 1, cand2: 6, plan: true },   // challenge pass: Easy is the same player with a little noise and shallow look-ahead (was near-random: random clicks won 25%; 10 Dec: 20% -> 10% noise, random won 3/40 quick games vs Easy, now 1/150)
+    loose: { noise: 0.55, roll: 3, cand: 6, depth: 3, look: 0, cand2: 4 },   // only for journey rivals
     normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
     hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true, wb: true },
   };
@@ -87,6 +88,8 @@ var WHAI = (function () {
   // upgrades are not equal: two animals per action and several association tasks (projects + donation) matter most
   var UPW = { animals: 1.3, assoc: 1.2, build: 1, sponsors: 0.8, cards: 0.7 };
   function upVal(p) { var t = 0; for (var a in p.up) t += (UPW[a] || 1) * W.up; return t; }
+  // journey rivals: what they like, worth a little more to them than to others (it adds no points)
+  var TASTE = { crowd: function (p) { return p.appeal * .25 + p.zoo.length * .6; }, wild: function (p) { return p.cons * 1.2 + p.rep * .3; } };
   function evalSeat(G, s, hard) {
     var p = G.pl[s], v = WH_.vp(G, s), v0 = v;
     if (G.over) return v * 10;
@@ -114,6 +117,7 @@ var WHAI = (function () {
     st -= Math.max(0, p.hand.length - p.handLimit) * 0.4;
     for (var i = 0; i < 5; i++) st += (i + 1) * W.sl * (p.slots[i] === 'animals' ? 1.4 : p.slots[i] === 'cards' ? 0.5 : 1);
     v = v * W.vpw + st * sc + dur;
+    if (G.seats && G.seats[s].taste) v += TASTE[G.seats[s].taste](p);
     if (hard) p.finals.forEach(function (f) { v += WH_.finalPoints(G, s, f) * (p.finals.length > 1 ? 0.6 : 1.2) * W.fin; });
     return v;
   }
@@ -172,6 +176,7 @@ var WHAI = (function () {
   //   proj: a project level is ready -> walk Association to strength 5 (X-tokens bridge), keep a helper free, then support it
   //   (zoo / animals-at-5 plans and a big-first-building rule were tried: a little better solo, but lost 2p games; see BALANCE.md)
   var UPORD = ['animals', 'assoc', 'build', 'sponsors', 'cards'];
+  var TWORD = ['tw3', 'tw1', 'tw10', 'tw7', 'tw2', 'tw4', 'tw9', 'tw8', 'tw6', 'tw5'];   // Sea Wing: which action twist a computer player keeps first
   function slot(p, k) { return p.slots.indexOf(k) + 1; }
   function readyProj(G, s) {   // best project support available with Association at 5 and a free helper: VP value
     var p = G.pl[s]; if (p.leftUsed.indexOf(false) < 0) return null;
@@ -244,7 +249,10 @@ var WHAI = (function () {
     if (p.hand.length <= p.handLimit && !(home && p.hand.length > 1)) return null;
     return D.sort(function (a, b) { return val(a.c) - val(b.c) || (a.c < b.c ? -1 : 1); })[0];
   }
+  var LEVEL = ['loose', 'easy', 'normal', 'hard'];   // a rival with skill 1.6 plays 60 % of the decisions as normal, 40 % as easy
   function choose(G, level) {
+    var who = G.pend.length && G.pend[G.pend.length - 1].seat, sk = G.seats && G.seats[who] ? G.seats[who].skill : null;
+    if (sk != null && G.viewOf !== who) { var lo = Math.floor(sk), dice = (hash(G) || 1) * 16807 % 2147483647 / 2147483647; level = LEVEL[Math.min(3, dice < sk - lo ? lo + 1 : lo)]; }
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.some(function (m) { return m.t === 'dock'; })) { var ds = dockSale(G, G.pend[G.pend.length - 1].seat, L); if (ds) return ds; L = L.filter(function (m) { return m.t !== 'dock'; }); }
     if (L.length === 1) return L[0];
@@ -259,6 +267,7 @@ var WHAI = (function () {
       if (e.k === 'turn') { var pl = planMoves(G, s, L); if (pl) { if (pl.length === 1) return pl[0]; L = pl; } if (cfg.wb) L = noWeakBuild(G, s, L); }
       else if (e.k === 'build' && cfg.zoo && e.n === 0) { var hb = homeBuilds(G, s, L, st); if (hb) L = hb; }
       else if (e.k === 'assoc') { var pj = L.filter(function (m) { return m.k === 'proj'; }); if (pj.length) L = pj; }
+      else if (e.k === 'twist') { for (var tw = 0; tw < TWORD.length; tw++) { var tm = L.filter(function (m) { return m.o === TWORD[tw]; }); if (tm.length) return tm[0]; } }
       else if (e.k === 'upgrade') { for (var u = 0; u < UPORD.length; u++) { var um = L.filter(function (m) { return m.a === UPORD[u]; }); if (um.length) return um[0]; } }
     }
     if (cfg.prune !== false) L = prune(G, s, L);

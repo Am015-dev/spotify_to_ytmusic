@@ -10,7 +10,7 @@ FA.AI.NMC.ms = 0; FA.AI.HMC.ms = 0;   // fixed search size in tests, whatever th
 const wf = process.argv.find(a => a.startsWith('--W=')); if (wf) Object.assign(FA.AI.W, JSON.parse(wf.slice(4)));
 const arg = process.argv.slice(2).filter(a => !a.startsWith('--')), flags = process.argv.slice(2).filter(a => a.startsWith('--'));
 const which = (arg[0] || 'all'), lv = (arg[1] || 'normal'), N = +(arg[2] || 20), seed0 = +(arg[3] || 1000);
-const scs = D.scenarios.filter(s => which === 'all' || which === s.col || which.split(',').includes(s.id));
+const scs = (FA.BOXES.find(b => b.id === which) || {}).scenarios || [].concat(D.scenarios, ...(which === 'all' || D.diffs[which] ? [] : FA.BOXES.map(b => b.scenarios))).filter(s => which === 'all' || which === s.col || which.split(',').includes(s.id));
 const levels = lv === 'all' ? ['easy', 'normal', 'hard'] : lv.split(',');
 const chooseAbil = (sc, rnd) => { const ids = Object.keys(D.abilities), out = []; const pool = ids.slice(); for (let i = 0; i < sc.ab && pool.length; i++) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return out; };
 function play(sc, level, seed, o) {

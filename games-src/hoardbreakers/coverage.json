@@ -1,0 +1,1016 @@
+{
+ "slug": "hoardbreakers",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "Under the mountain (box A)",
+   "year": 2011,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Heroes, two levels each",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Power cards, ten a hero",
+     "published": 50,
+     "ours": 50,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Monster cards and figures, 10 kinds",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Villains",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: attacks",
+     "published": 14,
+     "ours": 14,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: events",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: curses",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: environments",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: hazards",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: traps",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Adventure encounters",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Treasure cards, 29 kinds",
+     "published": 33,
+     "ours": 33,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Chamber cards",
+     "published": 14,
+     "ours": 14,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Boon cards",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Villager cards",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Adventures",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tiles of the stack",
+     "published": 22,
+     "ours": 22,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Long halls among them",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Tiles with walls, ways out and arrows as printed",
+     "published": 22,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "No public list or picture of each tile. Our layouts: 10 black, 12 white arrows. A fan count says 14 black of 24, special tiles included"
+    },
+    {
+     "what": "Gates",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Chamber rooms, two of them large",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Other ways in",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Ways out",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Vault",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Start tile, counts as two",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Surges",
+     "published": 5,
+     "ours": 3,
+     "state": "part",
+     "source": "BOOK",
+     "note": "A game never needs more than 3. The other two belong to the bonus adventures"
+    },
+    {
+     "what": "Closed doors",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Which doors are open, trapped, locked",
+     "published": 8,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Searched rule book, fan index, photos. Ours 3, 2, 3"
+    },
+    {
+     "what": "Treasure tokens",
+     "published": 33,
+     "ours": 33,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Gold on each token",
+     "published": 28,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "Known: 100 to 500, five say treasure card. The split is ours"
+    },
+    {
+     "what": "Candles (time tokens)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Things that break: altar, gate",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Tacks",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Monster tokens for the unknown lord",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Numbers of the fifth villager",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "The card index has no numbers for him; ours in D.VILL"
+    },
+    {
+     "what": "Promo monster",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Bonus adventures, free, linked",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "They need tiles and villains of box B, so they come with it"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up: start tile, two surges, one treasure each, heroes by the stairs",
+     "state": "in",
+     "test": "rules-test.js: setup",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Harder with one surge, easier with three; nothing else changes",
+     "state": "in",
+     "test": "road-test.js: levels change only the surges; box-test.js: Easy is a stated help",
+     "source": "BOOK",
+     "note": "Easy adds a stated help of ours on top (4th surge, level 2, an encounter costs 3), said on the set-up screen; Normal and Hard are as printed"
+    },
+    {
+     "rule": "A hero phase: move and attack, attack and move, or two moves",
+     "state": "in",
+     "test": "rules-test.js: actions",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Speed counts spaces, diagonals too; not through walls, corners or monsters; through heroes",
+     "state": "in",
+     "test": "rules-test.js: speed, monsters block, no squeezing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tiles are counted straight, never diagonally, and around walls",
+     "state": "in",
+     "test": "rules-test.js: tiles are not counted diagonally",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Explore: on a space along an open edge a tile is laid, arrow to that edge, with a monster on its mark",
+     "state": "in",
+     "test": "rules-test.js: open edge",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster kind I hold already is drawn again",
+     "state": "in",
+     "test": "rules-test.js: a kind I hold",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Long hall: one more tile at once, an encounter when it is black",
+     "state": "in",
+     "test": "box-test.js: long hall",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Long hall: which of the two tiles gets a monster",
+     "state": "ours",
+     "test": "box-test.js: long hall",
+     "source": "BOOK",
+     "note": "The book does not say. Ours: both"
+    },
+    {
+     "rule": "No tile laid or a black arrow: an encounter; white arrow: none",
+     "state": "in",
+     "test": "rules-test.js: white arrow, no tile laid",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Order: encounter, villains, then my monsters and traps as I got them",
+     "state": "in",
+     "test": "rules-test.js: a kind held by two heroes",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Every figure of a kind acts on the turn of each hero who holds that kind",
+     "state": "in",
+     "test": "rules-test.js: a kind held by two heroes",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster follows the first line of its card that fits, then stops",
+     "state": "in",
+     "test": "rules-test.js: orders",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Moving a tile: to the mark, or anywhere on the tile when it is taken",
+     "state": "in",
+     "test": "decks-test.js, box-test.js: random games sound",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster that opens a tile takes it from the bottom; the new one belongs to me and acts this turn",
+     "state": "in",
+     "test": "rules-test.js: newt at an open edge",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Three at once: filled up to three, experience after the last",
+     "state": "in",
+     "test": "rules-test.js: three fiends",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hit: die and bonus reach the armour",
+     "state": "in",
+     "test": "rules-test.js: hit",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Once-only and helping cards are turned over, every-turn cards stay",
+     "state": "in",
+     "test": "rules-test.js: daily card",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hand: the personal card and the printed number of each kind, chosen or at random",
+     "state": "in",
+     "test": "cards-test.js: a hand is checked",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Beaten monster: experience for all, one treasure a turn, which may go to another hero at once",
+     "state": "in",
+     "test": "rules-test.js: a beaten monster",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Only the best attack and the best armour treasure count",
+     "state": "in",
+     "test": "rules-test.js: only the best armour",
+     "source": "BOOK"
+    },
+    {
+     "rule": "5 experience buy an encounter off when it is drawn, no change",
+     "state": "in",
+     "test": "rules-test.js: 5 experience",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A 20 on a blow or trap and 5 experience: level 2",
+     "state": "in",
+     "test": "rules-test.js: natural 20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Villains bring experience too",
+     "state": "in",
+     "test": "rules-test.js: chief",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Poison: 1 at the start of the turn, gone on 10 at the end of the move",
+     "state": "in",
+     "test": "rules-test.js: poison",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dazed: one action, gone at the end of the move",
+     "state": "in",
+     "test": "rules-test.js: dazed",
+     "source": "BOOK"
+    },
+    {
+     "rule": "0 hit points: lies down, monsters ignore him, no more damage",
+     "state": "in",
+     "test": "rules-test.js: monsters leave a hero alone",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A turn that starts at 0 must use a surge; none left is a loss",
+     "state": "in",
+     "test": "rules-test.js: 0 hit points, no surge left",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Curse lies on one hero until its line ends it",
+     "state": "in",
+     "test": "decks-test.js, cards-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A new environment replaces the old one",
+     "state": "in",
+     "test": "rules-test.js: a new environment",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hazard or trap: marker on my tile; tile taken: draw again; a trap stops on 10 instead of a blow",
+     "state": "in",
+     "test": "rules-test.js: trap, tile already marked",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An empty deck is shuffled again from its discards",
+     "state": "in",
+     "test": "rules-test.js: 200 random games",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Off the board: cards that speak of his tile do nothing",
+     "state": "in",
+     "test": "decks-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chamber: gate, rooms on every open side, more behind the large one, a card, its villain, a monster for every hero",
+     "state": "in",
+     "test": "box-test.js: gate",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chamber cards say which kinds are drawn again and how to win",
+     "state": "in",
+     "test": "road-test.js: chambers, the Old Guard",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Doors: free to try from beside; open, trapped, locked on 10 instead of a blow",
+     "state": "in",
+     "test": "box-test.js: door",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Things that break have armour and hit points, any blow counts",
+     "state": "in",
+     "test": "road-test.js: the altar",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tokens are taken from their space or the next, at any time in the hero phase",
+     "state": "in",
+     "test": "road-test.js: things are taken",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Who is out has no move, tile or encounter; his monsters still act",
+     "state": "in",
+     "test": "road-test.js: whoever is out",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Goal tile among tiles 9 to 12 of the full stack",
+     "state": "in",
+     "test": "road-test.js: the full stack",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Villagers count as heroes and are taken first in a tie; a die says who acts",
+     "state": "in",
+     "test": "road-test.js: 8, villagers",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Campaigns: tokens for treasure, market of three, fresh surges, powers changed, boons",
+     "state": "in",
+     "test": "road-test.js: 6 and 13, the campaigns",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Whole mountain: the first loss costs a surge, the second ends it",
+     "state": "in",
+     "test": "road-test.js: 13, the campaign",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Alarm in the vault adventure: an encounter every villain phase",
+     "state": "in",
+     "test": "road-test.js: 3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo: one hero alone, or one player with several",
+     "state": "in",
+     "test": "road-test.js: 1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The nearest hero in a tie is chosen by the player",
+     "state": "part",
+     "test": "look-test.js: two heroes equally near",
+     "source": "BOOK",
+     "note": "The game chooses for the players: the hero whom the blow hurts least. Asking would stop every monster move"
+    },
+    {
+     "rule": "Cards that let the player choose a card, monster or treasure",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "ghost, hurry, mend, scream and lost treasures: the game chooses, for a lost treasure the least useful one"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Duskholm (box B)",
+   "year": 2010,
+   "switch": "its own stops on the map, open from the first day",
+   "items": [
+    {
+     "what": "Monster cards and figures, 10 kinds",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: events",
+     "published": 30,
+     "ours": 30,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: attacks",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: environments",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Encounters: traps",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Treasures: things",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Treasures: luck, works at once",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Treasures: blessings",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Treasures of the adventures",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "Comes with the stops that need it"
+    },
+    {
+     "what": "Villains",
+     "published": 8,
+     "ours": 2,
+     "state": "part",
+     "source": "LIST",
+     "note": "In: the Host, Doctor Thimble. Missing: Kasper, Aunt Mirre, the Forester, Patch, Old Mould, Rattlewing"
+    },
+    {
+     "what": "Heroes, two levels each",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST",
+     "note": "The five heroes of the first box play here until then"
+    },
+    {
+     "what": "Power cards, ten a hero",
+     "published": 50,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Tiles of the stack",
+     "published": 40,
+     "ours": 40,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Walls and arrow of each tile",
+     "published": 40,
+     "ours": 0,
+     "state": "not public",
+     "source": "BOOK",
+     "note": "Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows"
+    },
+    {
+     "what": "Adventures of the box",
+     "published": 13,
+     "ours": 4,
+     "state": "part",
+     "source": "BOOK",
+     "note": "In: 1 to 4"
+    },
+    {
+     "what": "Extra adventures, published on the web and in a contest",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Adventures for this box and the first together",
+     "published": 3,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK"
+    },
+    {
+     "what": "Promo villain cards",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "LIST"
+    },
+    {
+     "what": "Sun token",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "The machine",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "The lamp",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Coffin tokens",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "Comes with the stops that need it"
+    },
+    {
+     "what": "Time tokens",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "Comes with the stops that need it"
+    },
+    {
+     "what": "Monster number tokens",
+     "published": 40,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "Comes with the stops that need it"
+    },
+    {
+     "what": "Item tokens",
+     "published": 17,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "Comes with the stops that need it"
+    },
+    {
+     "what": "Reaction tokens",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "Comes with the stops that need it"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One deck of monsters, encounters, treasures and tiles",
+     "change": "This place has its own decks; nothing of the first box is in them",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: ten kinds, three of each; the piles",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Conditions are poisoned and dazed",
+     "change": "Slowed: speed 2 until the end of my hero phase",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: slowed",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Conditions are poisoned and dazed",
+     "change": "Held: speed 0 until the end of my hero phase, being moved by a card still works",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: slowed",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No doors, chambers, boons, curses or hazards in this place",
+     "change": "The decks and tiles bring none",
+     "kind": "removes",
+     "state": "in",
+     "test": "dusk-test.js: the piles",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A treasure is a thing I keep",
+     "change": "Luck works at once and goes",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: every treasure works",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A treasure is a thing I keep",
+     "change": "A blessing helps all until the end of my next hero phase",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: every treasure works",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster takes the first order that fits",
+     "change": "Orders for two tiles far, two tiles a step, on the own tile and for one that waits",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Moor Wolf; Attic Spider; Gutter Gargoyle",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A beaten monster gives its experience",
+     "change": "The cold draught hurts all on its tile when it falls",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: Cold Draught",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An event attack is one blow",
+     "change": "Attacks that throw, slow, hold, steal or bring a monster",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: every encounter resolves",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A trap acts in each villain phase of its owner, 10 or more removes it",
+     "change": "The same, seven new ones",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: every encounter resolves",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 1: two halls, all heroes",
+     "change": "One hero, starts in the villain's crypt; the stair is tile 11",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: Checking Out: the stair is tile 11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 1: no clock",
+     "change": "Each white arrow moves the sun; at the fifth he wakes in his crypt",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Checking Out: one hero",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 1: a goal is met at once",
+     "change": "Won when my turn begins on the stair",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: Checking Out: the stair is tile 11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 2: way in",
+     "change": "Two long halls lie beside the way in; chapel as tile 9 to 12",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: The Lamp",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 2: a tile brings one monster",
+     "change": "The chapel brings one for each hero, dealt round; from then on an encounter every turn",
+     "kind": "exception",
+     "state": "in",
+     "test": "dusk-test.js: The Lamp",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 3: an encounter is bought off for 5",
+     "change": "It costs 1",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: Doctor Thimble: an encounter",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 3: my five cards stay",
+     "change": "At a white arrow I may give a treasure for one of my unused power cards",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Doctor Thimble: an encounter",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 3: beat the villain",
+     "change": "The machine (armour 15, 5 hit points) must break as well",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Doctor Thimble: he and his machine",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 4: a goal tile",
+     "change": "None: out with 12 treasures; used-up ones do not count; heroes leave one by one",
+     "kind": "replaces",
+     "state": "in",
+     "test": "dusk-test.js: Robbing the Host",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 4: no clock",
+     "change": "After the seventh white arrow an encounter every turn",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: Robbing the Host",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 5: the usual goal",
+     "change": "The boy follows, turns, and must reach the fountain five times",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 6: the usual goal",
+     "change": "A blow beside the heart costs the bone dragon 10",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 7: the usual goal",
+     "change": "One hero after the other, three villains, no surges",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 8: the usual goal",
+     "change": "Five by five field with number tokens",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 9: the usual goal",
+     "change": "Tiles laid before the start, monsters walk to the village, 5 lives",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 10: the usual goal",
+     "change": "The way out is shut; the beaten dead buy nothing off",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 11: the usual goal",
+     "change": "Calm the sewn man three times with hidden things",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 12: the usual goal",
+     "change": "A guard by lot, then the Host; useful things at black arrows",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stop 13: the usual goal",
+     "change": "Ten coffins, the Host heals beside whole ones",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stops 14 to 19: the usual goal",
+     "change": "Six extra adventures",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both boxes: the usual goal",
+     "change": "Three adventures with a mixed deck of both, five surges for all three",
+     "kind": "combination",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  }
+ ]
+}

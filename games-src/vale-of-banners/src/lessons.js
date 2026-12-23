@@ -128,7 +128,7 @@
   var phoneSlot = function () {
     if (!portraitPhone()) return null; var c = $('.gxst-card'), o = $('#opp'), pr = $('#prompt'); if (!c || !o || c.classList.contains('gxst-picker')) return null;
     var r = o.getBoundingClientRect(); if (c.classList.contains('gxst-min')) return { left: 6, top: r.top, width: innerWidth - 12, height: r.height };
-    var y = pr.getBoundingClientRect().top - 2; return { left: 6, top: y, width: innerWidth - 12, height: innerHeight - y - (innerHeight >= 700 ? 28 : 6) };
+    var y = $('#dockbody').getBoundingClientRect(); return { left: 6, top: y.top - 2, width: innerWidth - 12, height: y.height + 4 };
   };
   // laptop: the open card lies on the side column (the rival's table and the plan are not needed in a lesson)
   var besideGlow = function () { var c = $('.gxst-card:not(.gxst-picker):not(.gxst-min)'), s = $('#side'); if (!c || !s || !sideOn()) return null; var r = s.getBoundingClientRect(); return { left: r.left + 4, top: r.top + 8, width: r.width - 14, height: r.height - 16 }; };

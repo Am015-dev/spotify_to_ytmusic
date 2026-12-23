@@ -59,6 +59,8 @@ html body .hb{background:var(--F);color:var(--ink);border:1.5px solid var(--line
 html body .bk-pw{display:flex;align-items:flex-start;gap:6px;background:#f8ecd9;color:var(--ink);border:0;border-radius:9px;padding:4px 7px;margin:0;font-size:var(--t1);line-height:1.2;font-weight:600}
 html body .bk-pw.white{background:#eef0f7}
 html body .bk-pw.pink{background:#ffe3ec}
+html body .bk-pw.teal{background:#d5f3ee}
+html body .bk-pw.yellow{background:#fff0b8}
 html body .bk-pw.none{background:none;padding:0;color:var(--soft)}
 .bk-pw>svg{flex:0 0 20px;width:20px;height:20px}
 .bk-pw b{font-weight:850}
@@ -270,3 +272,8 @@ html body .gxc-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px
 #setd .gx-row-l small{font-size:16px!important}
 .gxj-puck.next .rim{fill:var(--line)}.gxj-puck.next .in{fill:#ff9a80}
 html body .hb.hG{background:var(--G)}html body .hb.hW{background:var(--W)}
+/* the acted story: same sizes as the shared stage (shell/gx-story.css), which lies in the old layer and loses to the rule at the top */
+.gxs-root .gxs-text{font-size:21px}.gxs-root .gxs-name,.gxs-root .gxs-go,.gxs-root .gxs-skip{font-size:16px}
+@media (min-width:760px) and (min-height:560px){.gxs-root .gxs-text{font-size:28px}.gxs-root .gxs-name,.gxs-root .gxs-go,.gxs-root .gxs-skip{font-size:20px}}
+@media (min-width:1500px) and (min-height:800px){.gxs-root .gxs-text{font-size:34px}.gxs-root .gxs-name{font-size:22px}}
+@media (max-height:520px){.gxs-root .gxs-text{font-size:18px}}

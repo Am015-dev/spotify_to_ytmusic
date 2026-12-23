@@ -72,19 +72,19 @@
 | Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
 | Solo: last greenery after generation 14 does not raise oxygen |  | in | rules-test.js: solo: a greenery after the last harvest does not raise oxygen |
 
-### Extra cards (2016, off by default): not started
+### Extra cards (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 0 | missing | LIST |
-| Extra opener cards | 11 | 0 | missing | LIST |
-| Extra companies | 10 | 0 | missing | LIST |
-| Tiles for the 3 replacement cards | 3 | 0 | missing | LIST |
+| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 73 | in | LIST |
+| Extra opener cards | 11 | 11 | in | LIST |
+| Extra companies | 10 | 10 | in: a closed company is set aside; in the book it lies with the played events | LIST |
+| Tiles for the 3 replacement cards | 3 | 3 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
-| Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
+| Card pool | adds: the extra cards are shuffled in; openers only with x4 | in | boxes-more-test.js x1: they are shuffled in |
+| Three base cards | replaces: replaced by versions that put a tile on the map | in | boxes-more-test.js x1: three base cards make room for versions with a tile |
 
 ### Two more maps (2017, off by default): complete
 
@@ -140,133 +140,133 @@
 | Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | in | boxes-test.js x4: solo: the other aim is a rating of 63 |
 | Use without openers | adds: projects and companies may be used alone | in | boxes-test.js x4: projects and companies without the openers |
 
-### Moon outposts (2018, off by default): not started
+### Moon outposts (2018, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Project cards | 49 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Outpost tiles | 11 | 0 | missing | BOOK |
-| Trade fleets | 8 | 0 | missing | BOOK |
-| Track markers | 8 | 0 | missing | BOOK |
-| Fleet and reference tiles | 2 | 0 | missing | BOOK |
-| Settle standard project | 1 | 0 | missing | BOOK |
+| Project cards | 49 | 49 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
+| Outpost tiles | 11 | 11 | in | BOOK |
+| Trade fleets | 8 | 8 | in | BOOK |
+| Track markers | 8 | 8 | in | BOOK |
+| Fleet and reference tiles | 2 | 2 | in | BOOK |
+| Settle standard project | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | missing |  |
-| Closed tiles | adds: three tiles open only when a card can hold their resource | missing |  |
-| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | missing |  |
-| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | missing |  |
-| After production | adds: solar phase: fleets return, markers +1 | missing |  |
-| Solo | exception: mc production -2; draw 4 tiles keep 3 | missing |  |
+| Set-up | adds: players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each | in | boxes-test.js x5: set-up: 5 tiles for two |
+| Closed tiles | adds: three tiles open only when a card can hold their resource | in | boxes-test.js x5: a closed tile opens |
+| Standard projects | adds: settle for 17 mc; 3 per tile, 1 per player | in | boxes-test.js x5: settle: 17 credits, one each, three in all |
+| Actions | adds: trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops | in | boxes-test.js x5: a trade costs 9 credits; every settler is paid once for each cube |
+| After production | adds: solar phase: fleets return, markers +1 | in | boxes-test.js x5: after the harvest the ships come home |
+| Solo | exception: mc production -2; draw 4 tiles keep 3 | in | boxes-test.js x5: alone: credit production -2, four tiles, one goes back |
 
-### The council (2019, off by default): not started
+### The council (2019, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Event cards | 31 | 0 | missing | BOOK |
-| Project cards | 16 | 0 | missing | BOOK |
-| Companies | 5 | 0 | missing | BOOK |
-| Parties and policy tiles | 6 | 0 | missing | BOOK |
-| Neutral delegates | 14 | 0 | missing | BOOK |
-| Player delegates | 35 | 0 | missing | BOOK |
-| Council board and event board | 2 | 0 | missing | BOOK |
-| Dominance marker | 1 | 0 | missing | BOOK |
-| Rating-goal replacement tile | 1 | 0 | missing | BOOK |
-| Reference cards | 2 | 0 | missing | BOOK |
-| Promo event cards (need x3 and x5) | 5 | 0 | missing | LIST |
+| Event cards | 31 | 31 | in | BOOK |
+| Project cards | 16 | 16 | in | BOOK |
+| Companies | 5 | 5 | in | BOOK |
+| Parties and policy tiles | 6 | 6 | in | BOOK |
+| Neutral delegates | 14 | 14 | in | BOOK |
+| Player delegates | 35 | 35 | in | BOOK |
+| Council board and event board | 2 | 2 | in | BOOK |
+| Dominance marker | 1 | 1 | in | BOOK |
+| Rating-goal replacement tile | 1 | 1 | in | BOOK |
+| Reference cards | 2 | 0 | ours: replaced by the rules book pages and the texts in the council window | BOOK |
+| Promo event cards (need x3 and x5) | 5 | 5 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party | missing |  |
-| Goal: rating 35 | replaces: rating 26 | missing |  |
-| Actions | adds: lobby a delegate: free from the lobby once, else 5 mc | missing |  |
-| Leader, dominance, chairman | adds: strictly more delegates takes the post | missing |  |
-| Influence | adds: 0-3, changes event results; event counts capped at 5 | missing |  |
-| Ruling policy | adds: each party has an effect or action during action phase | missing |  |
-| Party requirements | adds: card needs that party ruling or 2 delegates of mine there | missing |  |
-| Rating | adds: everyone loses 1 rating each generation | missing |  |
-| After production | adds: council step: rating loss, event, new government and bonus, event cards move | missing |  |
-| First-player placements by events | exception: give no bonus or rating | missing |  |
-| Full track | exception: events cannot lower or raise it | missing |  |
-| Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | missing |  |
-| Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | missing |  |
+| Set-up | adds: lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party | in | boxes-test.js x6: set-up: 7 delegates each |
+| Goal: rating 35 | replaces: rating 26 | in | boxes-test.js x6: the rating goal needs 26, only that one |
+| Actions | adds: lobby a delegate: free from the lobby once, else 5 mc | in | boxes-test.js x6: a delegate: free from the lobby once, then 5 |
+| Leader, dominance, chairman | adds: strictly more delegates takes the post | in | boxes-test.js x6: leader and strongest party change only for strictly more |
+| Influence | adds: 0-3, changes event results; event counts capped at 5 | in | boxes-test.js x6: influence 0 to 3 |
+| Ruling policy | adds: each party has an effect or action during action phase | in | boxes-test.js x6: policy tests (six parties) |
+| Party requirements | adds: card needs that party ruling or 2 delegates of mine there | in | boxes-test.js x6: party cards |
+| Rating | adds: everyone loses 1 rating each generation | in | boxes-test.js x6: council step |
+| After production | adds: council step: rating loss, event, new government and bonus, event cards move | in | boxes-test.js x6: council step; government, ships and council in one turn |
+| First-player placements by events | exception: give no bonus or rating | in | boxes-test.js x6: event v01 sea; event v35 warmer |
+| Full track | exception: events cannot lower or raise it | in | boxes-test.js x6: a full track is left alone by events |
+| Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | in | boxes-test.js x6: no council after the last harvest; each party led |
+| Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | in | boxes-test.js x6: alone: vote for builders 5 and 10 |
 
-### Head start, second helping (2024, off by default): not started
+### Head start, second helping (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Opener cards | 25 | 0 | missing | BOOK |
-| Project cards | 24 | 0 | missing | LIST |
-| Companies | 5 | 0 | missing | BOOK |
+| Opener cards | 25 | 25 | in | BOOK |
+| Project cards | 24 | 24 | in | LIST |
+| Companies | 5 | 5 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Needs x4 | adds: only with the openers | missing |  |
-| Openers | exception: may have actions and effects, never count as blue cards | missing |  |
-| Card needs other boxes | adds: leave out or discard and redraw | missing |  |
-| Opener that cannot be done | adds: discard for 15 mc | missing |  |
-| Variant longer start | adds: 3 companies and 6 openers | missing |  |
+| Needs x4 | adds: only with the openers | in | boxes-test.js x7: it brings the first box along |
+| Openers | exception: may have actions and effects, never count as blue cards | in | boxes-test.js x7: openers with actions are never blue cards |
+| Card needs other boxes | adds: leave out or discard and redraw | in | boxes-test.js x7: cards of a box that is not in play stay out |
+| Opener that cannot be done | adds: discard for 15 mc | in | boxes-test.js x7: an opener that cannot be carried out: 15 credits |
+| Variant longer start | adds: 3 companies and 6 openers | in | boxes-test.js x7: wide choice: 3 companies and 6 openers |
 
-### The wide plain and the north sea (2024, off by default): not started
+### The wide plain and the north sea (2024, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals | 10 | 0 | missing | BOOK |
-| Prizes | 10 | 0 | missing | BOOK |
-| Extra sea tiles | 2 | 0 | missing | BOOK |
-| Extra city/greenery tiles | 13 | 0 | missing | BOOK |
-| Standard project tile | 1 | 0 | missing | BOOK |
-| Longer sister-planet board | 1 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals | 10 | 10 | in: the goal for seven delegates lies there only with the council; what the book does without it was not found | BOOK |
+| Prizes | 10 | 10 | in | BOOK |
+| Extra sea tiles | 2 | 2 | in: tiles never run out here | BOOK |
+| Extra city/greenery tiles | 13 | 13 | in: tiles never run out here | BOOK |
+| Standard project tile | 1 | 0 | not public: searched the public rule text and card lists: nothing says what is printed on it. The always-for-sale list shows every project with its price | BOOK |
+| Longer sister-planet board | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Planet tracks | replaces: wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33 | missing |  |
-| Track bonuses | replaces: wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22 | missing |  |
-| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
-| Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | missing |  |
-| Volcano and reserved cards | exception: no reserved city; own volcano spaces | missing |  |
+| Planet tracks | replaces: wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33 | in | boxes-more-test.js x8: longer tracks |
+| Track bonuses | replaces: wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22 | in | boxes-more-test.js x8: gifts of the temperature; gifts of the oxygen; gifts of Zohra |
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | in | boxes-more-test.js x8: five goals and five prizes each |
+| Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | in | boxes-more-test.js x8: spaces with energy, any resource and delegates; the thin ice |
+| Volcano and reserved cards | exception: no reserved city; own volcano spaces | in | boxes-more-test.js x8: volcano cards go on the map's own volcanoes |
 
-### The north flats and the southern heights (2024, off by default): not started
+### The north flats and the southern heights (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals | 10 | 0 | missing | BOOK |
-| Prizes | 10 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals | 10 | 10 | in: three outposts and three worlds only with those boxes; what the book does without them was not found | BOOK |
+| Prizes | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
-| Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | missing |  |
-| Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | missing |  |
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | in | boxes-more-test.js x9: their goals and prizes |
+| Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | in | boxes-more-test.js x9: two spaces of the flats give two cards; the radio hill |
+| Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | in | boxes-more-test.js x9: volcano cards: any land on the flats |
 
-### Goals and prizes box (2024, off by default): not started
+### Goals and prizes box (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Goal tiles | 35 | 0 | missing | BOOK |
-| Prize tiles | 35 | 0 | missing | BOOK |
+| Goal tiles | 35 | 35 | in | BOOK |
+| Prize tiles | 35 | 35 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | missing |  |
-| With x3 | combination: its goal and prize are still added | missing |  |
+| The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | in: which tiles the leaflet calls look-alikes is not public: that list is ours | boxes-more-test.js x10: five and five are drawn; or I choose them |
+| With x3 | combination: its goal and prize are still added | in | boxes-more-test.js x10: with the sister planet its goal and its prize are added |
 
-### The lone rival (2024, off by default): not started
+### The lone rival (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Rival boards (per map) | 6 | 0 | missing | BOOK |
-| Rival bonus cards | 32 | 0 | missing | BOOK |
-| Rival company cards | 46 | 0 | missing | BOOK |
+| Rival boards (per map) | 6 | 6 | in: the board of the first map was checked against a picture in the rule leaflet; the five others and the Zohra track come from one public card list | LIST |
+| Rival bonus cards | 32 | 32 | in: seven of the 32 are the same card for other maps: one card with a list per prize here | LIST |
+| Rival company cards | 46 | 46 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Solo goal and neutral opponent | replaces: a card-driven rival you must outscore | missing |  |
-| Rival turn | adds: action deck from unbought cards and bonus cards; tag tracks, no card text, no production | missing |  |
-| End | replaces: loss at generation 20 (18 with openers); rival scores its mc at a falling rate | missing |  |
-| Difficulty | adds: four levels | missing |  |
-| With x3, x4, x5, x6, x7 | combination: each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet) | missing |  |
+| Solo goal and neutral opponent | replaces: a card-driven rival you must outscore | in | boxes-more-test.js x11: set-up: like a game for two, no 14 generations |
+| Rival turn | adds: action deck from unbought cards and bonus cards; tag tracks, no card text, no production | in | boxes-more-test.js x11: it turns one card a turn; a project moves the track of each of its tags; no harvest for it |
+| End | replaces: loss at generation 20 (18 with openers); rival scores its mc at a falling rate | in | boxes-more-test.js x11: generation 20 (18 with head starts): you lose; credits for a point at the end; last gardens |
+| Difficulty | adds: four levels | in: a fifth level, Gentle, is ours: easy with one project less each generation | boxes-more-test.js x11: an event counts as a tag ... easy level; the easy level takes 5 off; hard: pays 8 for a goal; brutal: four projects |
+| With x3, x4, x5, x6, x7 | combination: each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet) | in: on the wide plain it uses the board of the first map (no board was published). You cannot take what lies in its outpost store | boxes-more-test.js x11: sister planet; head starts; outposts; the council |

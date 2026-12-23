@@ -9,16 +9,22 @@ var TT_BOXUI = (function () {
   function chosen() { try { var o = JSON.parse(localStorage.getItem(KEY)) || {}, x = {}; Object.keys(TT.BOXES).forEach(function (k) { if (o[k]) x[k] = 1; }); return x; } catch (e) { return {}; } }
   function names(x) { return Object.keys(TT.BOXES).filter(function (k) { return x[k]; }).map(function (k) { return TT.BOXES[k].nm; }); }
   function label() { var L = names(chosen()); return !L.length ? 'The full game' : 'With ' + (L.length > 2 ? L.length + ' add-on boxes' : L.join(' and ')); }
-  function flip(k) { var x = chosen(), b = TT.BOXES[k]; if (x[k]) delete x[k]; else { x[k] = 1; if (b.needs) x[b.needs] = 1; } Object.keys(x).forEach(function (j) { var n = TT.BOXES[j].needs; if (n && !x[n]) delete x[j]; }); try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (e) { } }
+  // the leader's leaflet knows only the base game: gods and halls need a rival who chooses
+  function flip(k) { var x = chosen(), b = TT.BOXES[k]; if (x[k]) delete x[k]; else { x[k] = 1; if (b.needs) x[b.needs] = 1; if (b.alone) ['x3', 'x6', 'x7'].forEach(function (j) { delete x[j]; }); else if (/x[367]/.test(k)) delete x.x5; } Object.keys(x).forEach(function (j) { var n = TT.BOXES[j].needs; if (n && !x[n]) delete x[j]; }); try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (e) { } }
+  function leader() { var v; try { v = localStorage.getItem('tt_leader'); } catch (e) { } return BY[v] && BY[v].signs ? v : ''; }
+  function leaders() { var v = leader(); return '<div class="lds" role="group" aria-label="Leader">' + [{ id: '', nm: 'Any leader' }].concat(TT.LEADERS).map(function (l) { return '<button class="btn alt' + (v === l.id ? ' on' : '') + '" data-leader="' + l.id + '" aria-pressed="' + (v === l.id) + '">' + esc(l.nm) + '</button>'; }).join('') + '</div>'; }
   function panel() {
-    var x = chosen(); UI.peek('<h3>Add-on boxes</h3><p>Play a few games without them first.</p><div class="bxs">' + Object.keys(TT.BOXES).map(function (k) { var b = TT.BOXES[k]; return '<button class="bx' + (x[k] ? ' on' : '') + '" data-box="' + k + '" role="switch" aria-checked="' + !!x[k] + '"><b>' + esc(b.nm) + '</b><span>' + esc(b.sum) + '</span><i>' + (x[k] ? 'On' : 'Off') + '</i></button>'; }).join('') + '</div>');
+    var x = chosen(); UI.peek('<h3>Add-on boxes</h3><p>Play a few games without them first.</p><div class="bxs">' + Object.keys(TT.BOXES).map(function (k) { var b = TT.BOXES[k]; return '<button class="bx' + (x[k] ? ' on' : '') + '" data-box="' + k + '" role="switch" aria-checked="' + !!x[k] + '"><b>' + esc(b.nm) + '</b><span>' + esc(b.sum) + '</span><i>' + (x[k] ? 'On' : 'Off') + '</i></button>' + (k === 'x5' && x[k] ? leaders() : ''); }).join('') + '</div>');
   }
 
+  // painted box pictures (media/exp-*.webp) when the file is there: the two boards, the barrier, the god backs
+  function exp(n) { return window.gxExp && gxExp(n); }
+  function backdrop(el, n) { var u = exp(n); if (u) el.style.background = 'url(' + u + ') center/cover'; }
   // ---- the god board
   function seat() { return U.mode === 'two' ? E.sideToAct(U.G) || 0 : 0; }
   function mayCall() { return mayAct(); }
   function row() {
-    halls(); tab(); var G = U.G, el = $('gods'); if (!el) return; if (!G.x.x3 && G.x.x6 && G.phase === 'draft') { var hh = '<button class="gsee" data-see="1"><b>See Age I and the halls</b></button>'; el.hidden = false; if (el.ttHtml !== hh) { el.ttHtml = hh; el.innerHTML = hh; } return; } el.hidden = !G.x || !G.x.x3; if (el.hidden) return; var p = seat(), h = '';
+    halls(); tab(); leadRow(); var G = U.G, el = $('gods'); if (!el) return; if (!G.x.x3 && G.x.x6 && G.phase === 'draft') { var hh = '<button class="gsee" data-see="1"><b>See Age I and the halls</b></button>'; el.hidden = false; if (el.ttHtml !== hh) { el.ttHtml = hh; el.innerHTML = hh; } return; } el.hidden = !G.x || !G.x.x3; backdrop(el, 'board-gods'); if (el.hidden) return; var p = seat(), h = '';
     if (G.phase === 'draft') {
       h = '<button class="gsee" data-see="1"><span>' + G.pyr.filter(function (c) { return c.tk; }).map(function (c) { return slot('mark-' + c.tk); }).join('') + '</span><b>' + (G.halls ? 'See Age I and the halls' : 'See Age I and its marks') + '</b></button>';
     } else {
@@ -26,8 +32,9 @@ var TT_BOXUI = (function () {
       G.gods.place.forEach(function (id, i) {
         var n = TT.PLACES[i][p], d = id && BY[id], up = G.gods.up, can = M.some(function (m) { return m.g === i; }), fam = d && d.fam; if (id && up) n = X.godPrice(G, p, i);
         h += '<button class="gp' + (can ? ' can' : '') + (!id ? ' free' : up ? '' : ' down') + (put && !id ? ' put' : '') + (hint && hint.t === 'god' && hint.g === i && U.hintShow ? ' hint' : '') + '" data-gp="' + i + '" aria-label="' + (!id ? 'Empty god place' : up ? esc(d.nm) : 'Face-down ' + TT.FAM[fam].nm + ' god') + ', costs ' + n + '">' +
-          (id ? up ? slot(d.stem) + '<span class="gn">' + esc(d.nm.replace(/^The /, '')) + '</span>' : slot('mark-' + fam) : '') + '<span class="gc">' + coin(n) + '</span></button>';
+          (id ? up ? slot(d.stem) + '<span class="gn">' + esc(d.nm.replace(/^The /, '')) + '</span>' : slot((exp('back-' + fam) ? 'back-' : 'mark-') + fam) : '') + '<span class="gc">' + coin(n) + '</span></button>';
       });
+      if (h) h = '<p class="gpnote">Price to call a god</p>' + h;
     }
     if (el.ttHtml === h) return; el.ttHtml = h; el.innerHTML = h; UI.fillArt(el);
   }
@@ -40,6 +47,19 @@ var TT_BOXUI = (function () {
       M.map(function (m) { var s = (m.use || []).reduce(function (a, b) { return a + b; }, 0), c = Math.max(0, n - s); return '<button class="btn" data-callgod="' + i + '" data-use="' + (m.use || []).join() + '">Call: pay ' + UI.plural(c, 'coin') + (s ? ' and ' + (m.use.length > 1 ? 'gifts' : 'gift') + ' ' + m.use.join(' + ') : '') + '</button>'; }).join('') +
       (!M.length && mayCall() ? '<p class="zc">You have ' + E.purse(G, p) + '. That is not enough.</p>' : ''));
   }
+  // ---- the leader's place: who he is, and the decision card he played last
+  function sign(k) { return k ? '<svg class="lsg" viewBox="0 0 24 24" role="img" aria-label="' + (k === 'ring' ? 'Circle' : 'Triangle') + '"><path d="' + (k === 'ring' ? 'M12 3a9 9 0 1 0 .01 0z' : 'M12 3l10 18H2z') + '" fill="#f2c230" stroke="#2b1d0e" stroke-width="2.500" stroke-linejoin="round"/></svg>' : ''; }
+  function swatch(c) { return '<i class="ecol" style="--cc:var(--c-' + (c === 'own' ? BY[U.G.lead.id].col : c) + ')"></i>'; }
+  function decision(i) { var d = TT.DECISIONS[i]; return '<span class="dcs"><b class="arr">' + (d.from === 'right' ? '\u2190' : '\u2192') + '</b>' + d.cols.map(swatch).join('') + sign(d.sign) + '</span>'; }
+  function leadRow() {
+    var G = U.G, el = $('lead'); if (!el) return; el.hidden = !G.lead; if (el.hidden) return; var l = BY[G.lead.id], h = '<button class="ldr" data-lead="1">' + slot(l.stem) + '<span><b>' + esc(l.nm) + '</b><span class="he">' + swatch('own') + l.signs.map(sign).join('') + '</span></span></button><button class="ldc" data-lead="1" aria-label="The last decision card">' + (G.lead.last == null ? '<span class="dcs">Decision cards: 12</span>' : decision(G.lead.last)) + '</button>';
+    if (el.ttHtml === h) return; el.ttHtml = h; el.innerHTML = h; UI.fillArt(el);
+  }
+  function leadWindow() {
+    var G = U.G, l = BY[G.lead.id], d = TT.DECISIONS[G.lead.last], cn = function (c) { c = c === 'own' ? l.col : c; return { purple: 'guild' }[c] || c; };
+    UI.peek('<div class="pkh">' + slot(l.stem, 'pka g') + '<div><h3>' + esc(l.nm) + '</h3></div></div><p>Pays nothing and builds one card a turn, as the decision card says. Favourite colour: ' + cn('own') + '.' + (l.late ? ' Scores 5 points more if Age III is played to its end.' : '') + '</p>' + (l.signs.length ? '<p class="he">' + l.signs.map(sign).join('') + '</p><p>This sign on a decision card gives another turn.</p>' : '<p>Never gets another turn.</p>') +
+      (d ? '<h3>The last card</h3><p>' + decision(G.lead.last) + '</p><p class="zc">Looks from your ' + d.from + ' for ' + d.cols.map(cn).join(', then ') + '. None free: the first free card on that side.</p>' : ''));
+  }
   // both boxes on a phone: one row at a time, so the pyramid stays readable. A question brings its own row
   function tab() {
     var G = U.G, b = $('xbd'), q = G.pend[0]; if (!b || !(G.x.x3 && G.x.x6)) return; var k = G.pend.length + ':' + (q && q.k);
@@ -51,7 +71,7 @@ var TT_BOXUI = (function () {
   var NUM = ['1', '2', '3', '4', '5', '6'];
   function icon(e) { return e.ic.map(function (k) { return k.slice(0, 4) === 'col-' ? '<i class="ecol" style="--cc:var(--c-' + k.slice(4) + ')"></i>' : k === 'cut' ? '<b class="ecut">-1</b>' : k === 'more' ? '<b class="ecut">+2</b>' : k === 'again' ? '<b class="ecut">&#8635;</b>' : k === 'link' ? '<svg class="elk" viewBox="0 0 40 20" aria-hidden="true"><g fill="none" stroke="#2b1d0e" stroke-width="4"><rect x="3" y="4" width="20" height="12" rx="6"/><rect x="17" y="4" width="20" height="12" rx="6"/></g></svg>' : UI.tkn(k); }).join(''); }
   function halls() {
-    var G = U.G, el = $('halls'); if (!el) return; el.hidden = !G.halls; if (el.hidden) return; var q = G.pend[0], me = seat(), V = q && q.type === 'ask' && UI.canAct() ? E.validMoves(G).map(function (m) { return m.v; }) : [], h = '';
+    var G = U.G, el = $('halls'); if (!el) return; el.hidden = !G.halls; if (el.hidden) return; backdrop(el, 'board-assembly'); var q = G.pend[0], me = seat(), V = q && q.type === 'ask' && UI.canAct() ? E.validMoves(G).map(function (m) { return m.v; }) : [], h = '';
     G.halls.forEach(function (H, i) {
       var c = X.ctl(G, i), t = V.indexOf('put:' + i) >= 0 ? 'put:' + i : V.indexOf('out:' + i) >= 0 ? 'out:' + i : V.indexOf('to:' + i) >= 0 ? 'to:' + i : '';
       h += '<button class="hl' + (c === me ? ' mine' : c >= 0 ? ' his' : '') + (t ? ' put' : '') + '" data-hall="' + i + '"' + (t ? ' data-go="' + t + '"' : '') + ' aria-label="Hall ' + NUM[i] + ', ' + UI.plural(TT.HALLVP[i], 'point') + '. You ' + H.n[me] + ', rival ' + H.n[1 - me] + '. ' + H.ed.map(function (e) { return e.up ? BY[e.id].text : 'Hidden edict'; }).join('. ') + '">' +
@@ -78,8 +98,9 @@ var TT_BOXUI = (function () {
   function mayAct() { var G = U.G; return UI.canAct() && G.phase === 'play' && !G.pend.length; }
   // the first pyramid while the wonders are chosen
   function seeAge() {
-    var G = U.G, xm = 0, n = 0; G.pyr.forEach(function (c) { xm = Math.max(xm, Math.abs(c.x)); n = Math.max(n, c.r); }); var W = Math.min(innerWidth - 60, 700), u = W / (2 * xm + 2), w = u * 1.9, h = Math.max(74, w * 1.15);
+    var G = U.G, xm = 0, n = 0; G.pyr.forEach(function (c) { xm = Math.max(xm, Math.abs(c.x)); n = Math.max(n, c.r); }); var W = Math.min(innerWidth - 72, 700), u = W / (2 * xm + 2), w = u * 1.9, h = Math.max(74, w * 1.15);
     UI.peek('<h3>Age I</h3><p>' + (G.gods ? 'Free a marked card and you choose a god of that family.' : 'These cards wait after the wonders are chosen.') + '</p><div id="seep" style="position:relative;width:' + W + 'px;height:' + h * (n * .72 + 1) + 'px"></div>');
+    document.querySelector('#peek .pk').style.maxWidth = (W + 36) + 'px';
     G.pyr.forEach(function (c) { var e; if (c.up) e = UI.cardEl(BY[c.id], w); else { e = document.createElement('div'); e.className = 'card v4 down a1'; var bo = UI.backOf(BY[c.id]); if (bo) e.classList.add('own', 'b-' + bo.k); e.innerHTML = slot('back-age1') + (bo ? '<div class="bk">' + bo.svg + '</div>' : '') + badge(c); UI.fillArt(e); } e.style.cssText += ';position:absolute;width:' + w + 'px;height:' + h + 'px;left:' + (W / 2 + c.x * u - w / 2) + 'px;top:' + c.r * h * .72 + 'px;z-index:' + c.r; $('seep').appendChild(e); });
     if (G.halls) $('seep').insertAdjacentHTML('afterend', '<h3>The halls</h3>' + G.halls.map(function (H, i) { var e = H.ed[0]; return '<div class="bl"><span class="he big">' + (e.up ? icon(BY[e.id]) : '<b class="hq">?</b>') + '</span><p><b>Hall ' + NUM[i] + ', ' + UI.plural(TT.HALLVP[i], 'point') + '.</b> ' + (e.up ? esc(BY[e.id].text) : 'Hidden edict') + '.</p></div>'; }).join('')); UI.fillArt($('peek'));
   }
@@ -126,6 +147,7 @@ var TT_BOXUI = (function () {
     burnblue: { t: 'Throw away a blue card', s: 'From the rival\'s city.', y: card }, burnyellow: { t: 'Throw away a yellow card', s: 'From the rival\'s city.', y: card },
     lock: { t: 'Lock away a bonus', s: 'Nobody can use it any more.', y: bonus },
     back: { t: 'Build from the far row', s: 'Free, even if it is covered.', y: function (v, q, G) { return card(G.pyr[v].id); } }, raid: { t: 'Build from the box', s: 'Free. These cards were left out.', y: card },
+    lots: { t: 'Three cards were left out', s: 'Build one free.', y: card }, lotsout: { t: 'Throw one away', s: 'The rival builds the other one.', y: card }, echo: { t: 'Which plot again?', s: 'It works for you now.', y: plotA },
     uproar: { t: 'Throw away a free card', s: 'Tap a card that nothing covers.', board: 1 }, uproar2: { t: 'Throw away one more?', s: 'Or stop here.', y: function (v, q, G) { return v === 'stop' ? [null, 'Stop here', ''] : card(G.pyr[v].id); } },
     swap: { t: 'Take a card', s: 'You give one of the same colour.', y: card }, swapgive: { t: 'Give a card', s: 'It moves to the rival.', y: card },
     edict: { t: 'Move an edict', s: 'Which one?', y: function (v, q, G) { var h = 0, up = 1; G.halls.forEach(function (H, i) { H.ed.forEach(function (e) { if (e.id === v) { h = i; up = e.up; } }); }); return [null, 'Hall ' + NUM[h], up ? BY[v].text : 'Hidden edict']; } }, edictto: { t: 'To which hall?', s: 'It lies under the edict there.', y: hall, grid: 1, quick: 1 },
@@ -165,6 +187,7 @@ var TT_BOXUI = (function () {
     if (q('[data-boxes]')) { panel(); return true; }
     if (!U.G && (q('[data-peekx]') || t.id === 'peek')) { $('peek').hidden = true; return true; }   // on the title there is no game yet
     if ((b = q('[data-box]'))) { flip(b.dataset.box); panel(); var l = $('boxl'); if (l) l.textContent = label(); return true; }
+    if ((b = q('[data-leader]'))) { try { localStorage.setItem('tt_leader', b.dataset.leader); } catch (e) { } panel(); return true; }
     if (!U.G || !U.G.x) return false; var G = U.G;
     if ((b = q('[data-callgod]'))) { $('peek').hidden = true; if (mayCall()) { var use = b.dataset.use ? b.dataset.use.split(',').map(Number) : null; UI.step(use ? { t: 'god', g: +b.dataset.callgod, use: use } : { t: 'god', g: +b.dataset.callgod }); } return true; }
     if ((b = q('[data-askpick]'))) { U.askPick = b.dataset.askpick; UI.snd('tick'); UI.dock(); return true; }
@@ -174,6 +197,7 @@ var TT_BOXUI = (function () {
     if ((b = q('[data-plot]'))) { plotWindow(b.dataset.plot); return true; }
     if ((b = q('[data-prep]'))) { if (mayAct() && U.sel != null) { U.ppick = false; UI.step({ t: 'prep', i: U.sel, id: b.dataset.prep }); } return true; }
     if (q('[data-ppick]')) { U.ppick = true; UI.zoom(); return true; }
+    if (q('[data-lead]')) { leadWindow(); return true; }
     if (q('[data-xtab]')) { U.tab = U.tab === 'gods' ? 'halls' : 'gods'; row(); return true; }
     if (q('[data-see]')) { seeAge(); return true; }
     if ((b = q('[data-gp]'))) { var i = +b.dataset.gp, k = G.pend[0]; if (k && k.k === 'place' && UI.canAct() && !G.gods.place[i]) answer(i, 1); else godWindow(i); return true; }
@@ -204,6 +228,7 @@ var TT_BOXUI = (function () {
       case 'move': return me + v('move', 'moves') + 'a piece to hall ' + NUM[e.h] + '.';
       case 'control': return me + v('hold', 'holds') + 'hall ' + NUM[e.h] + ' now.';
       case 'edictup': return 'The edict of hall ' + NUM[e.h] + ' turns up.';
+      case 'echo': return me + v('repeat', 'repeats') + BY[e.id].nm + '.';
       case 'edictpay': return me + v('gain', 'gains') + UI.plural(e.n, 'coin') + ' by edict.';
       case 'edictmove': return 'An edict moves to hall ' + NUM[e.h] + '.';
       case 'plots': return me + v('draw', 'draws') + (e.n > 1 ? 'two secret plots.' : 'a secret plot.');
@@ -215,6 +240,7 @@ var TT_BOXUI = (function () {
       case 'free': return me + v('build', 'builds') + c.nm + ', free.';
       case 'swap': return c.nm + ' and ' + BY[e.give].nm + ' change cities.';
       case 'wreck': return w.nm + ' leaves the game.';
+      case 'leadagain': return 'The sign matches: ' + me + ' ' + verb(e.p, 'take', 'takes') + ' another turn.';
       case 'siege': return 'The push costs ' + (verb(1 - e.p, 'you', 'the rival')) + ' ' + UI.plural(e.n, 'coin') + '.';
     }
     return '';
@@ -223,15 +249,17 @@ var TT_BOXUI = (function () {
   function spot(e) { return e.h != null ? document.querySelector('[data-hall="' + e.h + '"]') : e.k === 'god' && e.g != null || e.k === 'placed' ? document.querySelector('[data-gp="' + e.g + '"]') : e.k === 'guard' || e.k === 'held' || e.k === 'lootout' ? $('mil') : $('s' + e.p); }
   function intent(G, p, m, nm) {
     if (m.t === 'god') return nm + ' calls on ' + BY[G.gods.place[m.g]].nm + '.';
+    if (m.t === 'lead') { var d = TT.DECISIONS[m.d], own = BY[G.lead.id].col, c = BY[G.pyr[m.i].id], hit = d.cols.some(function (k) { return (k === 'own' ? own : k) === c.col; }), el = document.querySelector('#lead .ldc'); if (el) el.innerHTML = decision(m.d); return nm + (hit ? ': ' + (c.col === 'purple' ? 'guild' : c.col) + ' from the ' + d.from + '.' : ': first card from the ' + d.from + '.'); }
     if (m.t === 'plot') return nm + ' uses a secret plot.'; if (m.t === 'prep') return nm + ' lays a card under a plot.';
     return nm + ' thinks about it.';
   }
-  function track() { var G = U.G, m = $('mil'), b = $('guard'); if (!m) return; if (G.guard == null) { if (b) b.remove(); return; } if (!b) { b = document.createElement('i'); b.id = 'guard'; b.setAttribute('aria-label', 'Barrier'); m.appendChild(b); } b.style.left = 100 * (G.guard + 9.5) / 19 + '%'; }
+  function track() { var G = U.G, m = $('mil'), b = $('guard'); if (!m) return; if (G.guard == null) { if (b) b.remove(); return; } if (!b) { b = document.createElement('i'); b.id = 'guard'; b.setAttribute('aria-label', 'Barrier'); m.appendChild(b); } var bu = exp('barrier'); if (bu) { b.style.background = 'url(' + bu + ') center/contain no-repeat'; b.style.border = '0'; b.style.width = '26px'; b.style.marginLeft = '-13px'; } b.style.left = 100 * (G.guard + 9.5) / 19 + '%'; }
 
   // ---- the coach: one short window the first time a new thing matters
   var TIPS = [
     ['x3-marks', function (G) { return G.x.x3 && G.phase === 'play' && G.age === 1; }, 'Marks on hidden cards', 'Free a card with a mark and it is yours: you choose a god for the row above. Low prices on the left are yours.', '#gods'],
     ['x3-call', function (G) { return G.x.x3 && G.phase === 'play' && G.gods.up; }, 'The gods are awake', 'On your turn you may call a god instead of taking a card. Tap one to see its price.', '#gods'],
+    ['x5-lead', function (G) { return G.lead && G.phase === 'play'; }, 'You play alone', 'The leader does not think. A decision card tells which side to look from and which colours to want. The first match is built free.'],
     ['x6-halls', function (G) { return G.x.x6 && G.phase === 'play' && G.age === 1; }, 'The six halls', 'Speakers place your pieces. Whoever has more pieces in a hall gets its edict and its points. All six halls win at once.'],
     ['x6-plot', function (G) { return G.halls && G.phase === 'play' && G.players[0].plots.some(function (q) { return !q.card && !q.done; }); }, 'You have a plot', 'It is secret. Choose any card and tap <b>Plot</b> to lay it under. Later you may use the plot at the start of a turn.'],
     ['x6-ready', function (G) { return G.halls && G.phase === 'play' && G.players[0].plots.some(function (q) { return q.card && !q.done; }); }, 'Your plot is ready', 'Tap it in your city to use it, one a turn. It costs no turn.'],
@@ -264,11 +292,18 @@ var TT_BOXUI = (function () {
       { id: 'x6cards', title: 'Speakers and plotters', blocks: [L('13 of these cards lie in larger pyramids. Each costs 1 coin for every one you already own.'), row('c-middle', 'Speaker', '1 action, 2 with two blue cards, 3 with four. An action places a piece in the two halls shown, or moves one a hall to the side.'), row('c-plot', 'Plotter', 'Place a piece in any hall, or see two plots and keep one. The other goes on top or to the bottom.'), L('You may sell them or put them under a wonder too. A thrown-away one may be rebuilt.')] },
       { id: 'x6plots', title: 'Plots', blocks: [row('plotback', 'Get ready', 'Lay any free card under a plot. That is your turn, and it costs nothing.'), row('p-rising', 'Use it', 'At the start of a later turn, one plot a turn. Then you take your turn as usual.'), row('p-raid', 'Left-out cards', 'Raid the Box shows 3 cards in Age I, 6 in Age II, 9 in Age III.'), row('p-back', 'Back Door', 'Never builds a speaker or plotter.')] },
       { id: 'x6war', title: 'War with the Assembly', blocks: [row('icon-shield', 'War markers', 'The rival loses no coins. At the first you place a piece. At the second you remove a rival piece, then may move one of yours.'), row('icon-shield', 'The war edict', 'Holding it is 1 shield: the pawn moves 1 step. Lose the hall and it moves 1 back. If the rival takes it over, 2 back.'), L('With both boxes: first a plot if you like, then a card or a god.')] },
-      gods2('x6list1', 'All plots 1', TT.PLOTS, 0, 6), gods2('x6list2', 'All plots 2', TT.PLOTS, 6, 12), gods2('x6list3', 'All plots 3', TT.PLOTS, 12, 16),
+      gods2('x6list1', 'All plots 1', TT.PLOTS, 0, 6), gods2('x6list2', 'All plots 2', TT.PLOTS, 6, 12), gods2('x6list3', 'All plots 3', TT.PLOTS, 12, 17),
       { id: 'x6ed1', title: 'All edicts 1', blocks: TT.EDICTS.slice(0, 6).map(function (e) { return ['line', e.text + '.']; }) }, { id: 'x6ed2', title: 'All edicts 2', blocks: TT.EDICTS.slice(6, 11).map(function (e) { return ['line', e.text + '.']; }) }, { id: 'x6ed3', title: 'All edicts 3', blocks: TT.EDICTS.slice(11).map(function (e) { return ['line', e.text + '.']; }) },
+      { id: 'x5', title: 'Box: Playing Alone', blocks: [L('A leader plays by cards. It goes with the base game only.'), row('coin', 'Coins', 'You start with 7, the leader with none, but with one or two bonus tokens.'), ['step', 'Three wonders lie open. Take two, the leader gets the third. Do it twice.'], L('The leader\u2019s wonders stand from the start. Only their shields, coins and token count, and their points at the end.'), L('The leader opens Age I, and starts later ages when the choice is his.'), ['note', 'He is very strong on points. Look for a win by war or science.']] },
+      { id: 'x5turn', title: 'The leader\u2019s turn', blocks: [['step', 'A decision card shows a side and three colours.'], ['step', 'Looking from that side, the leader builds the first free card of the first colour, else of the second, else of the third.'], ['step', 'No match: the first free card on that side.'], L('He never pays. Guilds are looked for in Age III only.'), L('If the sign on the card is his, he takes another turn. For a science pair he takes the bonus token on that side.'), ['note', 'Sides are seen from your chair. Of two cards at the same spot, the nearer one comes first.']] },
+      { id: 'x5who', title: 'The five leaders', blocks: TT.LEADERS.map(function (l) { return row(l.stem, l.nm, 'Wants ' + (l.col === 'purple' ? 'guilds' : l.col + ' cards') + '. Sign: ' + (l.signs.map(function (s) { return s === 'ring' ? 'circle' : 'triangle'; }).join(' and ') || 'none') + '. Starts with ' + l.tokens.map(function (t) { return BY[t].nm; }).join(' and ') + (l.late ? '. 5 points at the end of Age III' : '') + '.'); }) },
+      { id: 'x1', title: 'Single card: World Fair', blocks: [row('w-worldfair', 'One more wonder', 'It joins the draw. 2 points.'), L('When you raise it, build any card of the far row free, even if other cards still cover it.'), ['note', 'Its printed cost is not public. Ours is the cost of Marble Barrow.']] },
+      { id: 'x2', title: 'Single card: Harbour Torch', blocks: [row('w-torch', 'One more wonder', 'It joins the draw. 5 points.'), ['step', 'Look at the three cards of this age that were left out.'], ['step', 'Build one free.'], ['step', 'Throw one away. The rival builds the last one free.']] },
+      { id: 'x7', title: 'Single card: The Echo', blocks: [row('p-echo', 'One more plot', 'It joins the plots of The Assembly.'), L('It does again what any used plot did, yours or the rival\u2019s. With no used plot it does nothing.')] },
+      { id: 'x4', title: 'Two new pictures', blocks: [row('w-sky-tomb-b', 'Sky Tomb', 'Another picture, the same wonder.'), row('w-archive-of-dust-b', 'Archive of Dust', 'Another picture, the same wonder.'), L('They take the place of the first pictures while the switch is on.')] },
       { id: 'x3fine', title: 'Gods: the fine points', blocks: [row('d-hoard', 'The Hoard Keeper', 'His coins cannot be lost. They are spent after your own.'), row('d-sentinel', 'The barrier', 'Stops the pawn before its space, once. It may stand on a capital.'), row('d-sapper', 'War markers', 'The one you use always works against the rival, whichever side it lay on.'), row('d-star', 'Symbols of gods', 'They count for a pair and for six different ones.'), row('d-sweeper', 'The Sweeper', 'A gift on the card is thrown away with it.')] }
     ];
   }
   function backOf(c) { return c.col === 'senate' ? { k: 'senate', nm: 'Hall', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20a10 10 0 0 1 20 0h-5a5 5 0 0 0-10 0z"/><circle cx="12" cy="5" r="3"/></svg>' } : c.shrine ? { k: 'shrine', nm: 'Shrine', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6zM4 10h3v8H4zM10.500 10h3v8h-3zM17 10h3v8h-3zM2 19h20v3H2z"/></svg>' } : null; }
-  return { cityList: cityList, mayTap: mayTap, plotButton: plotButton, plotPick: plotPick, ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, coach: coach, pages: pages, badge: badge, backOf: backOf };
+  return { leader: leader, cityList: cityList, mayTap: mayTap, plotButton: plotButton, plotPick: plotPick, ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, coach: coach, pages: pages, badge: badge, backOf: backOf };
 })();

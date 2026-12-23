@@ -89,6 +89,9 @@ D.POW = {
   places: { nm: 'Trade Places', use: 'help', when: 'hero', swap: 1, txt: 'You and another hero trade places, however far away.' },
   page: { nm: 'Second Page', use: 'help', when: 'hero', refresh: 1, txt: 'Turn your used once-only blow up again.' }
 };
+// what a companion packs when nobody packs for him: the hand that wins most (4,200 games with random hands, each card in and out). The cards above stay the hand of the first game
+var STRONG = { fighter: ['double', 'rush', 'hook', 'again', 'lunch'], cleric: ['glow', 'onward', 'thunder', 'hymn', 'shelter'], paladin: ['steady', 'dare', 'oath', 'palm', 'courage'], rogue: ['lucky', 'dance', 'tumble', 'nose', 'fury'], wizard: ['arc', 'strings', 'hurl', 'unseen', 'ember'] };
+for (var st in STRONG) D.HEROES[st].strong = STRONG[st];
 ['lunch', 'hymn', 'palm', 'fury', 'ember'].forEach(function (p) { D.POW[p].mine = 1; });   // the personal card: always in the hand
 for (var hero in D.HEROES) D.HEROES[hero].all = D.HEROES[hero].cards.concat(D.HEROES[hero].more);   // the published ten
 // ---- monsters. o = orders, the first that fits: at (adj|tile|1|2), do (hit|step|all|open), then the blow [bonus, damage, miss, condition]
@@ -276,7 +279,8 @@ D.EXTRA.items = [
 D.GOLD = { sword1: 1000, sword2: 1500, amulet: 1000, banner: 2000, boots: 1000, tacks: 1000, bracers: 1000, fang: 1500, hammer: 1500, gloves: 2000, charm: 600, pearl: 2000, salve: 600, salts: 300, tonic: 1000, swift: 300, ringstar: 2000, buckler: 1000, staff: 1500, picks: 600, discus: 2000, book: 1500, edge: 2000, frogs: 1500, bow: 2000, hood: 600, carpet: 1000, letter: 2000, boo: 1500, flask: 1000, cloak: 600, rug: 1000, helm: 1000, horn: 600 };
 D.ITEM = {}; D.ITEMS.concat(D.EXTRA.items).forEach(function (c) { D.ITEM[c.id] = c; c.gp = D.GOLD[c.id]; });
 // ---- levels: surges are the published dial, everything else that differs stands in the adventure (tune)
-D.LEVELS = { easy: { nm: 'Easy', surges: 3 }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
+// Easy is a stated help in the published places: the book only gives a third surge. help = what we add there
+D.LEVELS = { easy: { nm: 'Easy', surges: 3, help: { surges: 1, lvl: 2, buy: 3, txt: 'Easy: 4 surges, all start at level 2, and 3 experience buy off an encounter.' } }, normal: { nm: 'Normal', surges: 2 }, hard: { nm: 'Hard', surges: 1 } };
 // ---- the four encounters that only their adventure brings. sure = cannot be bought off (as published)
 D.ENCA = [
   C('song', 'event', 'They Sing Louder', 'The gate opens wider: it must be closed once more, but never more than four times.', { fx: 'song', sure: 1 }), C('flare', 'event', 'The Gate Flares', 'Every hero within 1 tile of the gate loses 1. Gate not found yet: a monster comes to the nearest open edge.', { fx: 'flare', sure: 1 }),

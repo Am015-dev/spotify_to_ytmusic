@@ -8,6 +8,7 @@ never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next st
   Claude-Session or other AI attribution in files, commits or PRs.
 - Don't edit Mainhattan Overdrive. Nightrun belongs to this orchestrator.
 - Game workers: first load Skills boardgame-builder, fun-game-design, impeccable; read board-first-play.md.
+- FOUR LAWS (PLAYBOOK-MISTAKES.md, top): the eye stays, always clear what next, random taps lose, nothing missing. Measured in laws.json.
 - Never unwire owner art (assets-inbox/<game>); free art fills empty slots only.
 - Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths only.
 - Blocked command: never try it another way; do the rest, push, report it in one line. Decide, never ask; never wait. Red gate: `games-src/scripts/save-work.sh`.

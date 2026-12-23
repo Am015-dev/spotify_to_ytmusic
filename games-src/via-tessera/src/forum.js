@@ -1,5 +1,6 @@
 // forum: the forum tiles and salt on the table. Owns tileHTML, the Forum button and page, the Herald's tile choice, using a tile, turning salt into a good.
 function tileHTML(id, cls, extra) {
+  if (!id) return '<span class="ft gone">taken</span>';   // teams: the row closes after both partners
   var t = D.TILES[id], ic = t.role && D.ACTS[t.role] ? D.ACTS[t.role].icon : t.role === 'end' ? 'laurel' : 'scroll', s = !!G.salt;
   return '<button type="button" class="ft ' + (t.blue ? 'blue ' : 'green ') + (cls || '') + '" data-ft="' + id + '" ' + (extra || '') + ' aria-label="' + esc(t.n + ': ' + D.tileText(id, s)) + '"><b>' + esc(t.n) + '</b>' + icon(ic) + '<span>' + esc(D.tileK(id, s)) + '</span></button>';
 }
@@ -10,7 +11,7 @@ function usable(pi) { return G.phase === 'play' && !UI.busy && VT.sideToAct(G) =
 function canSalt(pi) { return G.phase === 'play' && !UI.busy && VT.sideToAct(G) === pi && isHuman(pi) && !(G.drop && G.drop.length) && G.pl[pi].goods.salt > 0; }
 // the button beside Market: only in games with the forum
 function renderForum() {
-  var b = $('#forumb'), on = !!(G && G.forum); document.body.classList.toggle('hasforum', on); document.body.classList.toggle('hassalt', !!(G && G.salt));
+  var b = $('#forumb'), on = !!(G && G.forum); document.body.classList.toggle('hasforum', on); document.body.classList.toggle('hassalt', !!(G && (G.salt || G.mk)));
   if (!b && on) { b = document.createElement('button'); b.type = 'button'; b.className = 'ib'; b.id = 'forumb'; b.innerHTML = '<span class="tl">Forum</span><b id="forumn"></b>'; b.onclick = openForum; $('#mktb').parentNode.insertBefore(b, $('#mktb').nextSibling); }
   if (!b) return; b.hidden = !on; if (!on) return;
   var pi = humanSeat(), n = G.pl[pi].tiles.length; $('#forumn').textContent = n; b.setAttribute('aria-label', 'Forum: you hold ' + word(n, 'tile', 'tiles')); b.classList.toggle('low', usable(pi).length > 0);
@@ -24,7 +25,7 @@ function openForum() {
   if ($('#fsalt')) $('#fsalt').onclick = function () { $('#drawer').hidden = true; openSalt(); };
 }
 function withTiles(list) {
-  if (!G || !G.pl) return list; var pi = G.phase === 'play' ? VT.sideToAct(G) : -1; if (pi < 0 || !isHuman(pi) || UI.busy) return list;
+  if (!G || !G.pl) return list; list = withFish(list); var pi = G.phase === 'play' ? VT.sideToAct(G) : -1; if (pi < 0 || !isHuman(pi) || UI.busy) return list;
   if (G.forum && usable(pi).length) list = list.concat([{ t: 'Tiles', alt: true, f: openForum }]);
   return canSalt(pi) ? list.concat([{ t: 'Use salt', alt: true, f: openSalt }]) : list;
 }
@@ -53,12 +54,14 @@ function openAuc() {
   $('#sheet').querySelectorAll('[data-au]').forEach(function (b) { b.onclick = function () { closeSheet(); move({ t: 'offer', k: +b.getAttribute('data-au'), b: 0 }); }; });
 }
 function openGrab() {
-  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt)) : D.FORUM_NEED[i] + ' cards needed') + '</span></div>'; }).join('') + '</div>');
-  $('#sheet').querySelectorAll('[data-gr]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-gr'); if (i >= G.pend.max) { banner('Needs ' + D.FORUM_NEED[i] + ' cards taken back', b); return; } closeSheet(); move({ t: 'grab', s: i }); }; });
+  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = id && i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt)) : id ? D.FORUM_NEED[i] + ' cards needed' : '') + '</span></div>'; }).join('') + '</div>');
+  $('#sheet').querySelectorAll('[data-gr]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-gr'); if (i >= G.pend.max || !G.forum.open[i]) { banner('Needs ' + D.FORUM_NEED[i] + ' cards taken back', b); return; } closeSheet(); move({ t: 'grab', s: i }); }; });
 }
 // a list of moves, one button each
 function moveLabel(m) {
+  if (m.t === 'sail') return 'Take ' + gn(m.g, 1);
   var g = m.g && cap1(gn(m.g, 1));
+  var fl = fishLabel(m); if (fl) return fl;
   if (m.t === 'prov') { var b = m.g || G.prov[m.p].g; return m.sell ? 'Sell 1 ' + gn(b, 1) + ' for ' + D.PRICE[b] : 'Take ' + gn(b, 1); }
   if (m.id === 'found') return VT.CITY[m.c].n; if (m.id === 'recruit') return (m.k === 'L' ? 'Cart' : 'Ship') + ' in ' + VT.CITY[m.c].n;
   if (m.id === 'grain') return m.n + ' grain for ' + 2 * m.n; if (m.id === 'quarter') return cap1(gn(G.prov[m.p].g, 1)) + ' (' + D.PROVS.filter(function (x) { return x.id === m.p; })[0].n + ')';

@@ -1,4 +1,5 @@
-// Stitchwise engine: all state is one JSON-safe object G. Moves: {t:'buy',k,o,x,y} | {t:'adv'} | {t:'leather',x,y}.
+// Stitchwise engine: all state is one JSON-safe object G. Moves: {t:'buy',k,o,x,y} | {t:'adv'} | {t:'leather',x,y} | {t:'auto'} (the paper rival, solo.js).
+// Boxes: opt.five = the small ribbon (G.five: null, then the seat that holds it), opt.solo = the paper rival (G.solo). Without them neither key exists.
 function swRng(seed) { var s = (seed >>> 0) || 1; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function swNew(opt) {
   opt = opt || {}; var rule = opt.rule || null; swUse(rule); var inc0 = rule && rule.inc || 0;
@@ -13,11 +14,12 @@ function swNew(opt) {
   for (var s = 0; s < 2; s++) { G.board[s] = []; for (var k = 0; k < 81; k++) G.board[s].push(-1); if (rule) { if (rule.off) swMap(rule.off).forEach(function (i) { G.board[s][i] = -2; }); if (rule.torn) swMap(rule.torn).forEach(function (i) { G.board[s][i] = 99; }); if (rule.pre) swMap(rule.pre).forEach(function (i) { G.board[s][i] = 101; }); } }
   if (G.cur === 1) { G.stamp = [0, 1]; }
   if (rule) { G.rx = { pat: [null, null], patFirst: null, rows: [[], []], rain: [0, 0], fin: null, mend: [0, 0] }; for (var t = 0; t < 2; t++) for (var yy = 0; yy < 9; yy++) if (swRowFull(G.board[t], yy)) G.rx.rows[t].push(yy); }
+  if (opt.five) G.five = null; if (opt.solo) swSoloNew(G, opt.solo);
   return G;
 }
 function swClone(G) { return JSON.parse(JSON.stringify(G)); }
 function swRand(G) { var r = swRng(G.rs); var v = r(); G.rs = (G.rs + 0x9E3779B1) >>> 0; return v; }
-function swOffer(G) { var L = G.ring.length, n = Math.min(SW.OFFER, L), o = []; for (var k = 0; k < n; k++) o.push(G.ring[(G.start + k) % L]); return o; }
+function swOffer(G) { var L = G.ring.length, n = Math.min(SW.OFFER + (G.five != null && G.five === swWho(G) ? 1 : 0), L), o = []; for (var k = 0; k < n; k++) o.push(G.ring[(G.start + k) % L]); return o; }
 function swSewn(v) { return (v >= 0 && v <= 32) || v === 100 || v === 101; }
 function swFits(board, cells, x, y) { for (var i = 0; i < cells.length; i++) { var cx = x + cells[i][0], cy = y + cells[i][1]; if (cx < 0 || cy < 0 || cx > 8 || cy > 8 || board[cy * 9 + cx] !== -1) return false; }
   if (!SW.TOUCH || !board.some(swSewn)) return true; // touch rule: once anything is sewn, the new patch must share an edge with a sewn square
@@ -46,7 +48,7 @@ function swRuleCheck(G, s) { // after a patch or leather is sewn: pattern and fu
   if (R.rows) { var n = 0; for (var y = 0; y < 9; y++) if (rx.rows[s].indexOf(y) < 0 && swRowFull(b, y)) { rx.rows[s].push(y); n++; } if (n) { var pay = n * R.rows; G.btn[s] += pay; G.ev.push({ k: 'rows', s: s, n: n, pay: pay }); } }
 }
 function swExtra(G, s) { // points beyond buttons and the empty penalty: [[label, points], ...], only non-zero; [] without a rule
-  var ex = []; if (G.purse && G.purse[s]) ex.push(['Borrowed purse', -7]); // the purse tool works without a rule too
+  var ex = []; if (G.purse && G.purse[s]) ex.push(['Borrowed purse', -15]); // the purse tool works without a rule too
   if (!G.rule) return ex; var R = G.rule, rx = G.rx, b = G.board[s];
   if (R.pat && rx.pat[s]) ex.push([R.pat.name, rx.pat[s]]);
   if (R.incpts && G.inc[s]) ex.push(['Income', G.inc[s]]);
@@ -69,15 +71,15 @@ function swNext(G) { // the player further back moves; on a tie the one on top (
   if (a >= SW.TRACK && b >= SW.TRACK) return -1; if (a >= SW.TRACK) return 1; if (b >= SW.TRACK) return 0;
   if (a !== b) return a < b ? 0 : 1; return G.stamp[0] > G.stamp[1] ? 0 : 1;
 }
-var TOOL_ARM = { thimble: { cost: -3, time: 1 }, needle: { cost: 2, time: -2 } }; // price change for the next patch (deltas)
+var TOOL_ARM = { thimble: { cost: -2, time: 3 }, needle: { cost: 2, time: -2 } }; // price change for the next patch (deltas)
 function swPriceAs(p, a) { return a ? Object.assign({}, p, { cost: Math.max(0, p.cost + a.cost), time: Math.max(1, p.time + a.time) }) : p; }
 function swPriced(G, s, p) { return swPriceAs(p, G && G.arm); } // the patch as s would pay for it now
 function swCanBuyAs(G, s, pid, arm) { var p = swPriceAs(PATCHES[pid], arm); return G.btn[s] >= p.cost && swPlacements(G.board[s], p).length > 0; }
 function swCanBuy(G, s, pid) { return swCanBuyAs(G, s, pid, G.arm || null); }
 function swToolOk(G, s) { // may s use the tool it holds now
   var id = G.tool && G.tool[s]; if (id == null || G.over || swWho(G) !== s || G.pend || G.pendQ > 0 || G.arm) return false;
-  if (id === 'square') return G.btn[s] >= 3 && G.board[s].indexOf(-1) >= 0;
-  if (id === 'basket') return G.btn[s] >= 1 && G.ring.length > SW.OFFER;
+  if (id === 'square') return G.btn[s] >= 2 && G.board[s].indexOf(-1) >= 0;
+  if (id === 'basket') return G.btn[s] >= 2 && G.ring.length > SW.OFFER;
   if (id === 'thimble' || id === 'needle') return swOffer(G).some(function (pid) { return swCanBuyAs(G, s, pid, TOOL_ARM[id]); });
   return id === 'purse' || id === 'bell';
 }
@@ -86,6 +88,7 @@ function swAdvSteps(G, s) { var o = 1 - s, t = Math.min(SW.TRACK, G.pos[o] + 1);
 function swMoves(G, tools) { // list of legal moves for the player to act; tools=true adds {t:'tool'} when the held tool can be used now
   if (G.over) return []; var s = swWho(G), m = [];
   if (G.pend) { for (var i = 0; i < 81; i++) if (swPendOk(G, s, i, G.pend.tool)) m.push({ t: 'leather', x: i % 9, y: (i / 9) | 0 }); if (!m.length) m.push({ t: 'leather', skip: true }); return m; }
+  if (G.solo && s === 1) return [{ t: 'auto' }];
   if (tools && swToolOk(G, s)) m.push({ t: 'tool' });
   var off = swOffer(G); off.forEach(function (pid, k) { if (swCanBuy(G, s, pid)) m.push({ t: 'buy', k: k, pid: pid }); });
   m.push({ t: 'adv' }); return m;
@@ -103,8 +106,12 @@ function swMoveTok(G, s, to) { // advance s's token to `to`, collecting income; 
   SW.LEATHER_SPOTS.forEach(function (l, i) { if (l > from && l <= to && G.leather[i] === null) { G.leather[i] = s; G.pendQ = (G.pendQ || 0) + 1; } });
   return r.inc;
 }
-function swBonus(G, s) { if (G.bonus !== null) return; var b = G.board[s], n = SW.BONUS_SIZE;
-  for (var y = 0; y + n <= 9; y++) for (var x = 0; x + n <= 9; x++) { var ok = true; for (var j = 0; j < n && ok; j++) for (var i = 0; i < n; i++) if (b[(y + j) * 9 + x + i] === -1 || b[(y + j) * 9 + x + i] === 99 || b[(y + j) * 9 + x + i] === -2) { ok = false; break; } if (ok) { G.bonus = s; G.ev.push({ k: 'bonus', s: s }); return; } } }
+function swFull(b, n) { // is any n x n square full? torn squares and squares without cloth are not
+  for (var y = 0; y + n <= 9; y++) for (var x = 0; x + n <= 9; x++) { var ok = true; for (var j = 0; j < n && ok; j++) for (var i = 0; i < n; i++) if (!swSewn(b[(y + j) * 9 + x + i])) { ok = false; break; } if (ok) return true; } return false; }
+function swBonus(G, s) {
+  if (G.five === null && swFull(G.board[s], 5)) { G.five = s; G.ev.push({ k: 'five', s: s }); }
+  if (G.bonus === null && swFull(G.board[s], SW.BONUS_SIZE)) { G.bonus = s; if (G.solo) G.solo.mark = null; G.ev.push({ k: 'bonus', s: s }); }
+}
 function swSettle(G) { // after a move: leather placement pending? else who goes next / game over
   if (G.pendQ > 0) { var s = G.cur; G.pendQ--; if (!G.board[s].some(function (c, i) { return swLeaOk(G, s, i); })) { return swSettle(G); } G.pend = { seat: s }; return; }
   G.pend = null; var n = swNext(G); if (n < 0) { G.over = true; G.ev.push({ k: 'over' }); return; } G.cur = n;
@@ -117,11 +124,12 @@ function swApply(G, m) { // returns {ok, why}. Mutates G.
   if (G.pend) return { ok: false, why: 'leather first' };
   if (m.t === 'tool') { if (!swToolOk(G, s)) return { ok: false, why: 'tool' }; var id = G.tool[s]; G.tool[s] = null; G.ev.push({ k: 'tool', s: s, id: id }); G.log.push([s, 'tool', id]);
     if (id === 'thimble' || id === 'needle') G.arm = Object.assign({}, TOOL_ARM[id]); // the same player goes on with the turn
-    else if (id === 'square') { G.btn[s] -= 3; G.pend = { seat: s, tool: 'square' }; }
-    else if (id === 'basket') { G.btn[s] -= 1; G.start = (G.start + SW.OFFER) % G.ring.length; }
-    else if (id === 'purse') { G.btn[s] += 5; G.purse = G.purse || [0, 0]; G.purse[s] = 1; }
-    else if (id === 'bell') { G.btn[s] += G.inc[s]; swMoveTok(G, s, G.pos[s] + 2); swSettle(G); } // income paid once now; the move ends the turn
+    else if (id === 'square') { G.btn[s] -= 2; G.pend = { seat: s, tool: 'square' }; }
+    else if (id === 'basket') { G.btn[s] -= 2; G.start = (G.start + SW.OFFER) % G.ring.length; }
+    else if (id === 'purse') { G.btn[s] += 3; G.purse = G.purse || [0, 0]; G.purse[s] = 1; }
+    else if (id === 'bell') { G.btn[s] += G.inc[s]; swMoveTok(G, s, G.pos[s] + 3); swSettle(G); } // income paid once now; the move ends the turn
     return { ok: true }; }
+  if (G.solo && s === 1) { if (m.t !== 'auto') return { ok: false, why: 'cards' }; swSoloTurn(G); swSettle(G); return { ok: true }; }
   if (m.t === 'adv') { var st = swAdvSteps(G, s); var to = G.pos[s] + st; var before = G.btn[s]; swMoveTok(G, s, to); G.btn[s] += st; G.ev[0].gain = st; if (G.rule && G.rule.jump && G.ring.length) G.start = (G.start + G.rule.jump) % G.ring.length; if (G.arm) G.arm = null; G.log.push([s, 'adv', st]); swSettle(G); return { ok: true }; }
   if (m.t === 'buy') { var off = swOffer(G), pid = off[m.k]; if (pid == null) return { ok: false, why: 'no such patch' }; var p = swPriced(G, s, PATCHES[pid]); if (G.btn[s] < p.cost) return { ok: false, why: 'cost' };
     var c = p.or[m.o]; if (!c || !swFits(G.board[s], c, m.x, m.y)) return { ok: false, why: 'fit' };
@@ -130,11 +138,11 @@ function swApply(G, m) { // returns {ok, why}. Mutates G.
     if (G.arm) G.arm = null; G.ev.push({ k: 'place', s: s, pid: pid, cells: cells, cost: p.cost }); swBonus(G, s); swMoveTok(G, s, G.pos[s] + p.time); if (G.rule) swRuleCheck(G, s); G.log.push([s, 'buy', pid]); swSettle(G); return { ok: true }; }
   return { ok: false, why: 'bad move' };
 }
-function swScore(G, s) { var b = G.btn[s], e = swEmpty(G.board[s]), bonus = G.bonus === s ? SW.BONUS_PTS : 0, ex = swExtra(G, s), extra = 0; ex.forEach(function (x) { extra += x[1]; });
+function swScore(G, s) { if (G.solo && s === 1) return swSoloScore(G); var b = G.btn[s], e = swEmpty(G.board[s]), bonus = G.bonus === s ? SW.BONUS_PTS : 0, ex = swExtra(G, s), extra = 0; ex.forEach(function (x) { extra += x[1]; });
   return { btn: b, bonus: bonus, empty: e, pen: e * SW.EMPTY_PEN, ex: ex, total: b + bonus - e * SW.EMPTY_PEN + extra }; }
 function swWinner(G) { var a = swScore(G, 0).total, b = swScore(G, 1).total; if (a !== b) return a > b ? 0 : 1; return G.stamp[0] < G.stamp[1] ? 0 : 1; } // tie: the player who finished first... the one who reached the end first wins
 function swCheck(G) { // invariants
-  for (var s = 0; s < 2; s++) { var n = 0; G.board[s].forEach(function (c) { if (c !== -1 && c !== 99 && c !== -2) n++; }); var want = 0; G.owned[s].forEach(function (pid) { want += PATCHES[pid].n; }); G.board[s].forEach(function (c) { if (c >= 100) want++; }); /* 100 leather, 101 old patchwork (practice quilt) */
+  for (var s = 0; s < (G.solo ? 1 : 2); s++) { var n = 0; G.board[s].forEach(function (c) { if (c !== -1 && c !== 99 && c !== -2) n++; }); var want = 0; G.owned[s].forEach(function (pid) { want += PATCHES[pid].n; }); G.board[s].forEach(function (c) { if (c >= 100) want++; }); /* 100 leather, 101 old patchwork (practice quilt) */
     if (n !== want) return 'cells ' + s + ': ' + n + ' vs ' + want; if (G.btn[s] < 0) return 'negative buttons'; if (G.pos[s] > SW.TRACK) return 'pos'; }
   var tot = G.ring.length + G.owned[0].length + G.owned[1].length; if (tot !== 33) return 'patch count ' + tot; return null; }
 if (typeof module !== 'undefined') module.exports = { SW: SW, PATCHES: PATCHES };

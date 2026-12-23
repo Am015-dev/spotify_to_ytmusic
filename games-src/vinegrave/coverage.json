@@ -1032,22 +1032,23 @@
    "id": "x3",
    "name": "Two solo add-ons: crew goals and fierce crew",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "off by default: Alone, then More for the table: goals (2, 3 or 4), first goal worth 4, fierce crew",
    "items": [
     {
      "what": "Crew goal cards",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x3-test.js G1"
     },
     {
      "what": "Fierce rival tiles (one per action kind)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "also in the x7 box"
+     "note": "test x3-test.js F1, F13"
     }
    ],
    "rules": [
@@ -1055,88 +1056,88 @@
      "rule": "Rival has no goals",
      "change": "each round, before your first turn, 3 of 5 goals are laid face up; a goal the rival already met is swapped",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js G1, G2, G11",
      "source": "BOOK"
     },
     {
      "rule": "Rival score",
      "change": "first to meet a goal: you flip it and nothing happens; the rival flips it and takes a 2-point temple tile. Six spare 2-point tiles; three of them change into one 6-point tile when they run out",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js G3, G4, G9",
      "source": "BOOK"
     },
     {
      "rule": "Goals",
      "change": "buy an item; buy an artifact; discover a ruin; move the magnifier; have many figures on the board (rival 3, you 2). Free actions count; one turn can meet several",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js G5, G6, G7, G8",
      "source": "BOOK"
     },
     {
      "rule": "3 goals per round",
      "change": "options: 2 or 4 goals; or the first goal is worth 4",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js G10",
      "source": "BOOK"
     },
     {
      "rule": "Calm or bold rival tiles only",
      "change": "each pair may now be calm, bold or fierce: +1 per bold, +2 per fierce, difficulty 0 to 10",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js F1, F2, F13",
      "source": "BOOK"
     },
     {
      "rule": "Rival has one marker",
      "change": "rival also gets a notebook",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js F4, F7",
      "source": "BOOK"
     },
     {
      "rule": "Fierce research",
      "change": "in round 5 the magnifier moves twice (can take two temple tiles)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js F3",
      "source": "BOOK"
     },
     {
      "rule": "Fierce guardian tile",
      "change": "after beating a guardian (or researching when none) the rival also moves its notebook, never above the magnifier; the notebook takes bonus tiles and scores",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js F4, F5, F6",
      "source": "BOOK"
     },
     {
      "rule": "Fierce buy",
      "change": "one tile buys two cards of the shown type: highest and lowest value",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js F9, F10",
      "source": "BOOK"
     },
     {
      "rule": "Fierce discover",
      "change": "if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js F11, F12",
      "source": "BOOK"
     },
     {
      "rule": "The two add-ons",
      "change": "may be used alone or together; with both, the notebook does not count for the magnifier goal",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x3-test.js F8, F14",
      "source": "BOOK"
     }
    ]
@@ -1145,148 +1146,159 @@
    "id": "x4",
    "name": "Leaders and two temples",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "off by default: New finds, Leaders, Which climb, Red moon (each alone or together)",
    "items": [
     {
      "what": "Item cards",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "functions not public"
+     "ours": 18,
+     "state": "in",
+     "source": "LIST",
+     "note": "test x4-test.js i41 to i58, V-free"
     },
     {
      "what": "Artifact cards",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK",
-     "note": "functions not public"
+     "ours": 12,
+     "state": "in",
+     "source": "LIST",
+     "note": "test x4-test.js a36 to a47"
     },
     {
      "what": "Ruin tiles level 1",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "rewards not public"
+     "note": "test x4-test.js V-r11 to V-r15"
     },
     {
      "what": "Deep ruin tiles level 2",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "BOOK",
-     "note": "rewards not public"
+     "note": "test x4-test.js V-d07 to V-d09, d09-draw"
     },
     {
      "what": "Guardian tiles",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "prices and gifts not public"
+     "note": "test x4-test.js V-g16 to V-g20, g16-gift to g20-gift"
     },
     {
      "what": "Idol tiles (4 spare; needed for the ember track)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "gifts not public"
+     "note": "test x4-test.js V-idols, S1"
     },
     {
      "what": "Helper tiles",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "BOOK",
-     "note": "skills not public"
+     "note": "test x4-test.js H-scribe, H-guide, H-tracker"
     },
     {
      "what": "New card details of this box",
      "published": 46,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "function of each new card, ruin, guardian, idol and helper is not in the rule book text; searched rule book and web; the hobby database refused access (403)"
+     "ours": 46,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "found 22 Dec, late: every piece read one by one from the public pictures of the table-top version; test x4-test.js, one per piece"
     },
     {
      "what": "Replacement artifact and replacement digging helper (used with leaders)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js a47"
     },
     {
      "what": "Research overlay board with two new tracks (mimic, ember)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js T1 to T9, W1 to W12"
     },
     {
      "what": "Leader boards",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js L1 to L5, M1 to Y6"
     },
     {
      "what": "Leader starting cards",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 24,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js L4, M3 to M5, F4, F5, B2 to B4, P4, E5, E6, Y2 to Y6"
     },
     {
      "what": "Extra figure (marshal)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js M1"
     },
     {
      "what": "Bird marker (hawker)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js F1, F2"
     },
     {
      "what": "Case tile (scholar)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js P3"
     },
     {
      "what": "Snack tokens (rambler)",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js E1, E2"
     },
     {
      "what": "Random leader tokens",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js L2"
     },
     {
      "what": "Camp tent tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "only marks the colour and who has passed; the pawn colour and the word \"passed\" in the score row do that"
     },
     {
      "what": "Second moon marker (variant)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x4-test.js S3"
     }
    ],
    "rules": [
@@ -1294,321 +1306,320 @@
      "rule": "Set-up of helpers: 3 stacks of 4",
      "change": "stacks of 5; far shore: 4, 4 and one of 3 to 5",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js S2",
      "source": "BOOK"
     },
     {
      "rule": "All idols used up in set-up",
      "change": "4 spare idols (used by the ember track, else boxed)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js W8, S1",
      "source": "BOOK"
     },
     {
      "rule": "New cards and tiles",
      "change": "are mixed into the base decks at once; no other rule change",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js S1",
      "source": "BOOK"
     },
     {
      "rule": "One digging helper and one key artifact as printed",
      "change": "with leaders both are swapped for their new printings",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js a47",
      "source": "BOOK"
     },
     {
      "rule": "Same deck and board for all",
      "change": "each player takes a leader (pick freely or draw); own board and 4 starting cards plus the usual 2 Dread; any colour; turn order and starting goods as usual",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js L1, L2",
      "source": "BOOK"
     },
     {
      "rule": "4 idol slots, filled from the left, five gifts",
      "change": "leader slots have a blue kind with one extra gift per leader (only in blue slots); slots may be used in any order; the five old gifts work in every slot",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js L3, L5",
      "source": "BOOK"
     },
     {
      "rule": "Marshal: set-up",
      "change": "3 figures. Empty-slot values 1,2,3,4; blue gift: coin-or-compass side shows compass plus Plane sign",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js M1",
      "source": "BOOK"
     },
     {
      "rule": "Marshal: camp action",
      "change": "main action once a round: put a free figure on the camp space and use the silver side of a helper still in supply; that figure counts for nothing else and cannot be moved; home at round end",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js M2",
      "source": "BOOK"
     },
     {
      "rule": "Marshal: cards",
      "change": "coin card (car sign); trip card: a compass, or pay 1 coin for two Plane signs (car or plane sign as printed); radio card (free): 1 figure placed coin, 2 coin or compass, 3 coin or compass or tablet, none = cannot be played; hidden-dread card: -2 points, no effect, when exiled gain a Dread card to play area and a compass",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js M3, M4, M5",
      "source": "BOOK"
     },
     {
      "rule": "Hawker: bird track",
      "change": "bird marker starts on the first space and moves 1 at the start of every round, also round 1; also by 2 starting cards, the blue gift (compass + bird), or instead of a guardian gift; stays at the last space",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js F1, F3",
      "source": "BOOK"
     },
     {
      "rule": "Hawker: calling the bird back",
      "change": "any turn take the reward of its space or any earlier one, bird goes to start; early rewards are free actions; the two ruin rewards (use any found level 1 / level 2 ruin, even occupied) are main actions; not reset at round end; from the last reward choose any of the first three",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js F2",
      "source": "BOOK"
     },
     {
      "rule": "Hawker: cards",
      "change": "coin card; compass or bird +1; bond card (free) by guardians beaten: 0 coin, 1+ coin or exile, 3+ coin or exile or third option (bird and coin); tracking: compass, and if you discover this turn draw 2 guardians keep 1, other to the bottom",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js F4, F5",
      "source": "BOOK"
     },
     {
      "rule": "Patron: set-up",
      "change": "coins on rounds II to V of the row; a delivery card starts in hand, then draw 4",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js B2",
      "source": "BOOK"
     },
     {
      "rule": "Patron: income",
      "change": "at the start of rounds II-V after drawing, take that round's coin",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js B1",
      "source": "BOOK"
     },
     {
      "rule": "Patron: delivery card",
      "change": "when you buy or gain an item it goes to your hand; never in the deck; back in hand at each round start even from exile",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js B2, B3",
      "source": "BOOK"
     },
     {
      "rule": "Patron: cards",
-     "change": "coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ any of three (the third shown on the card: a discounted buy)",
+     "change": "coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ or wake a helper",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js B4",
      "source": "BOOK"
     },
     {
      "rule": "Scholar: own artifact shelf",
      "change": "3 artifacts from the deck face up beside the board; any artifact buy may take from the row or the shelf",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js P1",
      "source": "BOOK"
     },
     {
      "rule": "Scholar: shelf refill",
      "change": "first time the shelf is empty: 1 compass to the case and 3 new artifacts; only once",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js P2",
      "source": "BOOK"
     },
     {
      "rule": "Scholar: case",
      "change": "case compasses only buy artifacts; case tablets only pay the use-from-hand price of an artifact; round II, IV give a compass, III, V a tablet to the case",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js P3",
      "source": "BOOK"
     },
     {
      "rule": "Scholar: cards",
      "change": "coin; compass or case-resource/exile option; compass and may swap a shelf artifact with a row one; language card by artifacts in play area (not shelf): 0 coin, 1 coin or case compass, 2+ all three",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js P4",
      "source": "BOOK"
     },
     {
      "rule": "Rambler: one figure",
      "change": "only 1 figure and 3 snack tokens: 2 on the board, the third arrives in round III",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js E1",
      "source": "BOOK"
     },
     {
      "rule": "Rambler: reuse",
      "change": "spend a snack to send the placed figure to another ruin: pay the snack price (none, 1 coin or 1 compass) and the usual trip; the left site keeps the snack; you may never return there; others ignore it; leaving a guarded site this way gives no Dread; snacks come back at round end; not used for relocate effects",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js E2, E3, E4, E7",
      "source": "BOOK"
     },
     {
      "rule": "Rambler: cards",
      "change": "coin; compass or (snack on card) use a ruin; coin or (snack on card) tablet plus the gift of an idol on an undiscovered site; scouting: compass, and on discovery draw 2 ruin tiles keep 1, other to the bottom",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js E5, E6",
      "source": "BOOK"
     },
     {
      "rule": "Seer: extra Dread",
      "change": "after every draw-up add a Dread card to hand (6 cards); skipped if the deck is empty",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js Y1",
      "source": "BOOK"
     },
     {
      "rule": "Exiled Dread returns to the supply",
      "change": "the Seer keeps exiled Dread (also fear tiles) in a ritual pile: no minus points",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js Y2",
      "source": "BOOK"
     },
     {
      "rule": "Seer: rituals",
      "change": "return 2 Dread: coin and compass; 3: buy an artifact 3 compasses cheaper; 4: beat your guardian for free. Ritual via card effect or blue gift is a main action, not free",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js Y3, Y5",
      "source": "BOOK"
     },
     {
      "rule": "Seer: 4 idol slots",
      "change": "5 slots with values 1,2,2,3,4; the first and the blue 2 give a Dread card when used (an exile gift may remove it at once)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js Y4",
      "source": "BOOK"
     },
     {
      "rule": "Seer: cards",
      "change": "four cards, each with a travel/compass or coin side, an exile side, or exile-this-card to perform a ritual (only if the pile can pay); the fourth also lets a discovery this turn swap the idol gift for an exile",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js Y2, Y3, Y6",
      "source": "BOOK"
     },
     {
      "rule": "Temple of the near or far board",
      "change": "mimic track overlay, either board side (far side advised): all bonus tiles are secret stacks (one per player), chooser picks one; a second from the same stack is possible by the notebook",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js T6, W12",
      "source": "BOOK"
     },
     {
      "rule": "Research track",
      "change": "mimic: one space holds a face-up artifact of price exactly 3 compasses (redraw until found); only the magnifier goes there, may use it free when arriving; notebook takes the other path even above; nobody can buy it; its row rewards include: use a supply helper then put it under its stack; new silver helper or upgrade; use any found level 1 ruin; refresh two helpers",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js T5",
      "source": "BOOK"
     },
     {
      "rule": "Temple reachable only at the top",
      "change": "new tracks: one row below the temple you may research-buy a 6 or 2 tile, two rows below a 2 tile; 11 only from the temple",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js T7",
      "source": "BOOK"
     },
     {
      "rule": "Research costs are goods",
      "change": "some steps also cost travel signs",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js T9, W10",
      "source": "BOOK"
     },
     {
      "rule": "Track",
      "change": "ember: a face-down guardian bars a row; revealed when any magnifier reaches it; nobody passes until beaten; a research marker there counts as a figure (pay as main action, or card effects; not guardian-moving effects); round end: 1 Dread per own marker beside it unbeaten",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js W5, W6, W7",
      "source": "BOOK"
     },
     {
      "rule": "Track",
      "change": "ember rewards: use any empty level 1 ruin then destroy it and its guardian and put a spare idol there (rediscoverable); one row gives 2 Dread; one gives coin or compass; some idol costs; temple arrival points 28, 26, 25, 24",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js W2, W3, W4, W8, W10",
      "source": "BOOK"
     },
     {
      "rule": "Mimic and ember track numbers",
      "change": "row prices, row points and tile places are printed only as pictures (book p.19-20): transcribe before building; ember picture is readable, mimic board is not shown large",
      "kind": "replaces",
-     "state": "not public",
-     "test": "",
-     "source": "PHOTO",
-     "note": "rule book pictures; web search"
+     "state": "in",
+     "test": "x4-test.js T1, T2, T8, W1, W2",
+     "source": "PHOTO"
     },
     {
      "rule": "At round end exile 1 item and 1 artifact beside the moon marker",
      "change": "variant second marker: exile 2 and 2",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js S3",
      "source": "BOOK"
     },
     {
      "rule": "Alone: rival idols",
      "change": "a new idol kind counts 3 for the rival too",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js S4",
      "source": "BOOK"
     },
     {
      "rule": "Alone: ember track",
      "change": "rival does not reveal the guardian; its Overcome tile beats the temple guardian first of all; its research passes it",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js W11",
      "source": "BOOK"
     },
     {
      "rule": "With or without",
      "change": "leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js x4, leaders, mimic, ember, x4all",
      "source": "BOOK"
     },
     {
      "rule": "Card effects on other cards",
      "change": "notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x4-test.js i47, i48, i50, i57, i58, a41",
      "source": "BOOK"
     }
    ]
@@ -1617,193 +1628,209 @@
    "id": "x5",
    "name": "The second story and two more temples",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together); The second story (own entry)",
    "items": [
     {
      "what": "Item cards",
      "published": 21,
-     "ours": 0,
-     "state": "missing",
+     "ours": 21,
+     "state": "in",
      "source": "BOOK",
-     "note": "functions mostly not public"
+     "note": "test x5-test.js V-i59 to V-i79, i59 to i79"
     },
     {
      "what": "Artifact cards",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
+     "ours": 13,
+     "state": "in",
      "source": "BOOK",
-     "note": "functions mostly not public"
+     "note": "test x5-test.js V-a48 to V-a60, a48 to a60"
     },
     {
      "what": "Guardian tiles",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "BOOK",
-     "note": "two are birds used in story chapter 1"
+     "note": "test x5-test.js g21-g23"
     },
     {
      "what": "Helper tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js H1"
     },
     {
      "what": "Idol tiles",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js I1, I2"
     },
     {
      "what": "Ruin tiles level 1 that draw encounter cards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js S1, E1"
     },
     {
      "what": "Deep ruin tile that draws an encounter card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js S1"
     },
     {
      "what": "Research overlay board with two tracks (cascade, root)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js C1 to C11, R1 to R11"
     },
     {
      "what": "Waterfall tiles (cascade prices)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js C5"
     },
     {
      "what": "Encounter cards (6 story decks: 10, 10, 8, 10, 10, 8)",
      "published": 56,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 56,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js E1 to E20; deck 6 is for the story"
     },
     {
      "what": "Function of the new cards, helpers, idols, guardians and encounters",
-     "published": null,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "rule book and story book give names and a few notes only; web search found no list; the hobby database refused access (403)"
+     "published": 109,
+     "ours": 109,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "read one by one from scans of the pieces (22 Dec 2026); test x5-test.js, a rule each; encounters: E4 to E20"
     },
     {
      "what": "Leader boards (reporter, tinkerer)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js N1 to N9, K1 to K8"
     },
     {
      "what": "Leader starting cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js N1, N4, N8, K2, K6, K7"
     },
     {
      "what": "Monkey helper of the tinkerer",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js K5"
     },
     {
      "what": "Gold cogs",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js K3, K4"
     },
     {
      "what": "Newspaper tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js N5, N6"
     },
     {
      "what": "Article tokens",
      "published": 15,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test x5-test.js N3, N4"
     },
     {
      "what": "Random leader tokens",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the program draws a leader (\"Draw one\"), no token to see"
     },
     {
      "what": "Story: message birds",
      "published": 2,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
     },
     {
      "what": "Story: chapter overview cards (solo and two-player)",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "the six solo cards are in (chapter card on the table); the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
     },
     {
      "what": "Story: rival figures in red",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the crew uses its grey figures as in the base solo game, as many as it needs"
     },
     {
      "what": "Story: score sheet pad",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Story: fog / tide tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Story: track reward overlay tiles",
-     "published": null,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "shown in the component picture without a number; chapters 2 and 4 use one each"
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Story: achievement cards (3 per chapter, among the new cards)",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Story: reward cards from the story paths (counted in the story texts, among the new cards)",
      "published": 14,
-     "ours": 0,
-     "state": "missing",
+     "ours": 14,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1812,185 +1839,184 @@
      "rule": "New cards and tiles",
      "change": "for a standard game mix all into the base decks (1 to 4 players); they stay usable for the story",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js V-count",
      "source": "BOOK"
     },
     {
      "rule": "Ruin stacks",
      "change": "5 new ruin tiles make you draw from an encounter deck: choose the left effect now or keep the card for the right effect (free action if marked, else your main action), then discard; story marks have no effect in a standard game; chapter 6 cards are story only",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js S1, E1 to E3, E20",
      "source": "BOOK"
     },
     {
      "rule": "New idols",
      "change": "mixed with the old ones; needed for the root track; one gift: take a 2-point temple tile free (nothing if none)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js I1, I2",
      "source": "BOOK"
     },
     {
      "rule": "Leaders",
      "change": "two more leaders, combinable with x4 leaders; without x4 two simple leaders (panner: base deck with a pan and a hat card; walker: with boots and a watch card, base board) fill 3 to 4 players",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js K9, K10",
      "source": "BOOK"
     },
     {
      "rule": "Notebook never above the magnifier",
      "change": "Reporter: may be one row higher; notebook starts on top",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js N2",
      "source": "BOOK"
     },
     {
      "rule": "Reporter: articles",
      "change": "one article token under each level 1 and deep ruin space; 2 (two players: 3) feature articles on the board; write = free action: pay one of the site trip signs while standing there; feature articles only by the investigate card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js N3, N4",
      "source": "BOOK"
     },
     {
      "rule": "Reporter: newspapers",
      "change": "draw 2 of 4 tiles, random side; spend a written article on an action (free or main as marked), each once; rows fill top down; a full row of 4 articles opens a blue idol slot (values 2,3,4)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js N5 to N7",
      "source": "BOOK"
     },
     {
      "rule": "Reporter: cards",
      "change": "coin and may move a top supply helper under its stack; reporting by written articles: 0-1 coin, 2+ coin or tablet, 5+ coin and tablet; a compass card; investigate: compass and may pay a sign to write a feature. Blue gift: tablet and Plane sign",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js N1, N8, N9",
      "source": "BOOK"
     },
     {
      "rule": "Tinkerer: wheel",
      "change": "wheel with 4 fixed silver cogs and 4 empty gold places; silver turn = rotate 90 degrees, pick 1 of the 2 silver effects on the right; gold turn = rotate, then if the right gold place is filled use that gold cog or both neighbouring silver ones, else one silver",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js K1, K2",
      "source": "BOOK"
     },
     {
      "rule": "Tinkerer: gold cogs",
      "change": "8 cogs in 4 pairs; 3 pairs on rounds I, III, V (pick 1, place in any empty place, box the other), 1 pair for the teamwork card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js K3, K4, K7",
      "source": "BOOK"
     },
     {
      "rule": "Tinkerer: monkey helper",
      "change": "joins at round III; may make 3 helpers; refreshable but never exchanged or dropped",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js K5",
      "source": "BOOK"
     },
     {
      "rule": "Tinkerer: cards",
      "change": "tinkering by gold cogs: 1 coin; 2 adds silver turn; 3+ adds gold turn; other 3 cards include a teamwork card that adds a spare cog; blue gift: coin, compass, silver turn (values 1,2,3,4)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js K6 to K8",
      "source": "BOOK"
     },
     {
      "rule": "Draw from the top",
      "change": "new effect: draw from the bottom of your deck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js i60",
      "source": "BOOK"
     },
     {
      "rule": "Cascade track",
      "change": "shortcut bridge straight to the temple, paid with an unused idol",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js C8",
      "source": "BOOK"
     },
     {
      "rule": "Cascade track",
      "change": "one level 1 ruin tile per player lies face down on a hidden space: only the magnifier goes there, looks, uses one, puts it under the stack; notebook goes around (may pass it); solo: rival discards the top one",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js C6, C7, C11",
      "source": "BOOK"
     },
     {
      "rule": "Cascade track",
      "change": "two waterfall tiles cover two prices; each time the space above is researched the tile slides, changing the price; temple arrival 20, 18, 17, 16",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js C2, C5",
      "source": "BOOK"
     },
     {
      "rule": "Root track",
      "change": "two stacks of 1 idol per player face down; a notebook arriving picks one, gains gift and idol",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js R4, R5",
      "source": "BOOK"
     },
     {
      "rule": "Root track",
      "change": "two idol chambers: a magnifier arriving may put an unused idol on a free slot for its reward, else loses the chance; extra temple-tile rows before the top; one price exiles an artifact; rewards include refresh a used guardian, use an undiscovered idol gift, discounted item then bottom draw; arrival 27, 25, 24, 23",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js R3, R6, R7, R8, R10",
      "source": "BOOK"
     },
     {
      "rule": "Cascade and root numbers",
      "change": "row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building",
      "kind": "replaces",
-     "state": "not public",
-     "test": "",
-     "source": "PHOTO",
-     "note": "text of the book has no numbers"
+     "state": "in",
+     "test": "x5-test.js C1 to C4, C9, R1 to R4, R9",
+     "source": "PHOTO"
     },
     {
      "rule": "Alone: rival idols",
      "change": "3 for the first of a kind, 2 for repeats, also kinds not on its board",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js R11",
      "source": "BOOK"
     },
     {
      "rule": "Card notes",
      "change": "diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js i71, a51, i78, a56, i77",
      "source": "BOOK"
     },
     {
      "rule": "Standard solo game",
      "change": "story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test G1-G7, C1-C8",
      "source": "BOOK"
     },
     {
      "rule": "Story set-up",
      "change": "set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test G1-G5",
      "source": "BOOK"
     },
     {
@@ -1999,70 +2025,71 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
     },
     {
      "rule": "Story: achievements and paths",
-     "change": "3 achievement cards per chapter go on top of your deck when earned; story marks from encounters and achievements are filled on 3 paths; reaching a point gives a card at the bottom of the next chapter deck",
+     "change": "3 task cards per chapter go on top of your deck when earned; story signs from meetings and tasks are marked on 8 paths; reaching a plot point gives a card at the bottom of the next chapter deck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 1m 2i 3i 4l 5h 6n, C2-C5",
      "source": "BOOK"
     },
     {
      "rule": "Story: score and loss",
      "change": "chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test G7 C6 C7",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 1 (near side)",
      "change": "crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 1a-o",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 2 (far side)",
      "change": "each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 2a-k",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 3 (near side)",
      "change": "3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 3a-n",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 4 (far side)",
      "change": "no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 4a-n",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 5 (far side, cascade)",
      "change": "rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 5a-j",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 6 (far side, root)",
      "change": "no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 6a-o",
      "source": "BOOK"
     }
    ]

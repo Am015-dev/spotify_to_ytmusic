@@ -116,7 +116,7 @@ Published only in number or name, so ours in the same kind and strength: all num
 the share of black arrows (10 of 22). Two long halls among the 22: second hand (a rules site quoting players).
 
 ## The thirteen adventures of the road (published goal, set-up, special rule; story and names ours)
-Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 to 12 unless it says otherwise. Easy, Normal and Hard differ only in the surges (3, 2, 1).
+Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 to 12 unless it says otherwise. Normal and Hard differ only in the surges (2, 1). Easy has the third surge of the book and a stated help of ours on top (`help` in `D.LEVELS`): a 4th surge, all start at level 2, 3 experience buy off an encounter. The set-up screen says so when Easy is touched. The side places keep plain 3 surges on Easy.
 | No | Id, our name | Goal | Special rule |
 |---|---|---|---|
 | 1 | alone, Left Behind | beat the chief at the tunnel, leave by its stairs | one hero; the tunnel is tile 7 |
@@ -151,10 +151,15 @@ Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 t
 | 13 | The Hoard | beat the dragon | every encounter is a noise; enough noise wakes it | Bone Gate, two own encounters |
 Five choices, ten answers, six of them the boon cards; each changes a later adventure (`D.GIFTS`). What the published boon cards do is not public to us: ours are gifts from the story.
 
+## Duskholm, the second box (published goals, set-up, special rules, monsters, encounters, treasures; names, pictures, tile drawings ours)
+Data `src/dusk.js`, rules `src/duskrules.js`, tests `dusk-test.js`, what is in and missing: `coverage.json`. Rows with `box: 'b'` never enter the decks of the mountain. Stops 1 to 4 are in.
+Slowed = `h.web`, held = `h.held`, both until the end of the hero phase. Luck works at once, a blessing (`G.bless`) until the end of the next hero phase. White arrows move `G.sun`.
+Ours, because it is not public: walls and arrow of each tile (22 black, 18 white).
+
 ## Ours (not the published rule, or not public)
 1. Tile layouts, names and the share of black arrows (10 of 22).
 2. The thirteen places beside the road, their numbers per level and number of heroes, and villains' hit points in them (chosen by simulation).
-3. Levels: easy 3 surges, normal 2, hard 1 is the published way to change difficulty; the adventures also change goals, distances and hit points.
+3. Levels: easy 3 surges, normal 2, hard 1 is the published way to change difficulty (Easy adds our stated help in the published places, see the road); the adventures also change goals, distances and hit points.
 4. First game: a fixed start of the stacks and fewer kinds of cards, so that one new thing comes at a time. Heroes start it without a treasure.
 5. Loads (miner, sack, gold) of the places beside the road are taken at the end of a move on their tile. On the road tokens are taken as published: from the next space, at any time in the hero phase.
 6. Ending the hero phase by touching the tile stack or the encounter pile: same rule, no button.
@@ -165,7 +170,16 @@ Five choices, ten answers, six of them the boon cards; each changes a later adve
 10. Decided where the card text leaves room: the carpet lies on a whole tile and takes its marker place; all monsters that flee go to one tile the player chooses; the game chooses the next lava tile; the discus can be thrown once a turn.
 11. Still chosen by the game, where the card lets the player choose: which card (ghost), which monster (hurry, mend, scream), which treasure (thief).
 
+## The companion brain (22 Dec, night)
+Why the published places were lost almost every time. Numbers of heroes, monsters, villains and encounters were compared with the printed cards in the rule book and two public lists: all the same, nothing was changed.
+Three faults were ours: a tie went to the weakest hero; companions packed the beginners' hands; the brain looked only at its own turn. Now: ties and lost treasures as above; `D.HEROES[id].strong` = the hand
+that wins most (4,200 games with random hands); weights in `ai.js` found by search; `look.js` tries its best plans on shuffled copies one round ahead, `judge.js` (a small net) says how good the end looks.
+It never sees the order of a deck (`look-test.js`). Win rates: `node sim-look.js <no> <level> <heroes> <seconds>`. `sim-adv.js` measures the quick brain with beginners' hands, far lower.
+Measured 22 Dec, two heroes, nine hard places of the road: Normal 39 % of 176 games (shut 11, dozen 78, first 39, satchel 72, guard 50, five 33, candles 47, crown 35, out 24, wake 0); Easy with its help 68 % of
+102 games (satchel 100, guard 100, first 83, five 82, crown 64, out 64, candles 64, shut 33, wake 18). About 12 games a place: a place can be 15 points off. Still too hard: Shut Doors and The Red One.
+
 ## Open points
 - Which printed tiles have which arrow and walls. What the thirteen adventures ask, beyond a few names.
-- "Closest hero" with a tie: the rules let the active player choose; ours takes fewer spaces, then fewer hit points.
+- "Closest hero" is counted in tiles; with a tie the players choose (later books of the family say it in one sentence: more than one option, the active hero chooses). Ours chooses for them, without asking:
+  the hero whom this blow hurts least (armour, hit points left). Until 22 Dec it took the weakest one, which was wrong and killed many heroes. The same for a lost treasure: a used one first, then the cheapest.
 - Second-hand source: the card texts and prices come from a public fan index, not from the printed cards.

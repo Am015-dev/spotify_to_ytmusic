@@ -212,39 +212,39 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Instruction sheets (coordinator) | 1 | 0 | missing | BOOK |
-| Job card (printed once per table plus one) | 4 | 0 | missing | BOOK |
-| Value fuse cards, one per value 1-12 | 12 | 0 | missing | BOOK |
-| Two-value wire cards | 18 | 0 | missing | BOOK |
-| Shared dial with an end mark on both sides | 1 | 0 | missing | BOOK |
-| Small markers per table, one per value (players supply) | 12 | 0 | missing | BOOK |
+| Instruction sheets (coordinator) | 1 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Job card (printed once per table plus one) | 4 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Value fuse cards, one per value 1-12 | 12 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Two-value wire cards | 18 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Shared dial with an end mark on both sides | 1 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
+| Small markers per table, one per value (players supply) | 12 | 0 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 2 to 5 players at one table | replaces: 12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together | missing |  |
-| Each table has its own dial | replaces: One shared dial starting at a printed start space; every miss at any table advances it | missing |  |
-| Set-up per table | exception: Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn | missing |  |
-| Equipment in play | adds: In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards | missing |  |
-| Card unlock | adds: A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice) | missing |  |
-| Two-value card effect | adds: Any time: move the shared dial one step, either way | missing |  |
-| Fuse card effect | adds: When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker | missing |  |
-| Cutting the second pair of a value | adds: At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1 | missing |  |
-| Difficulty | adds: First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table | missing |  |
-| Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing |  |
-| Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing |  |
+| 2 to 5 players at one table | replaces: 12 to 30 players at several tables of 3-5, one base box per table, one coordinator, all tables start together | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Each table has its own dial | replaces: One shared dial starting at a printed start space; every miss at any table advances it | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Set-up per table | exception: Normal set-up plus 1 red; the rewind card (6) and damper card (9) are swapped for others if drawn | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Equipment in play | adds: In addition, as many special cards as players at the table: the 12 fuse cards are dealt first, the rest filled with random two-value cards | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Card unlock | adds: A special card unlocks like equipment: a cut pair of each value shown on it (fuse cards show one value twice) | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Two-value card effect | adds: Any time: move the shared dial one step, either way | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Fuse card effect | adds: When the holding table finishes all four of that value the fuse is secured: dial back 1, announced, all tables remove that value marker | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Cutting the second pair of a value | adds: At tables without that fuse card, doing so while the fuse is not yet secured advances the shared dial 1 | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Difficulty | adds: First time: special cards dealt before the opening tokens. Practised: after. Experts: after, plus 2 yellow wires per table | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Lose on red or dial end | replaces: No instant loss: the coordinator counts 1 per red cut and 1 per time the dial reaches or would pass an end mark; play goes on | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
+| Win/lose | replaces: Scored by explosions: 0-4 best, 5-10 good, 11-15 fair, 16 or more poor | missing: needs 12 to 30 people at several tables with a coordinator; one page seats five |  |
 
-### Upright wires and end wires kit (2026, off by default): not started
+### Upright wires and end wires kit (2026, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Replacement upright wire tiles, blue | 48 | 0 | missing | BOOK |
-| Replacement upright wire tiles, red | 11 | 0 | missing | BOOK |
-| Replacement upright wire tiles, yellow | 11 | 0 | missing | BOOK |
-| End wires (one sorts as 0, one as 13) | 2 | 0 | missing | BOOK |
-| Draw bags (red, yellow, black) | 3 | 0 | missing | BOOK |
-| New job cards | 11 | 0 | missing | BOOK |
-| Rule and job booklet | 1 | 0 | missing | BOOK |
-| Score sheet | 1 | 0 | missing: one shop list only | LIST |
+| Replacement upright wire tiles, blue | 48 | 48 | in: the same 48 wires stand on the table when the kit is on; test game/x-test.js x5-1 x5-2 | BOOK |
+| Replacement upright wire tiles, red | 11 | 11 | in: as above; test game/x-test.js x5-2 | BOOK |
+| Replacement upright wire tiles, yellow | 11 | 11 | in: as above; test game/x-test.js x5-2 | BOOK |
+| End wires (one sorts as 0, one as 13) | 2 | 2 | in: test game/x-test.js x5-1 | BOOK |
+| Draw bags (red, yellow, black) | 3 | 0 | ours: the page mixes and deals; there is nothing to draw from by hand | BOOK |
+| New job cards | 11 | 0 | not public: the 11 kit jobs are on sealed cards, one row each below; searched the kit rule book, publisher pages, shops | BOOK |
+| Rule and job booklet | 1 | 0 | part: the public rules are on our own page (game/rules.js, page x5); the job part is not public | BOOK |
+| Score sheet | 1 | 0 | ours: the job list on the start page ticks what you have won | LIST |
 | Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
 | Kit job 2 of 11 (end wires must be a player's last cut) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
 | Kit job 3 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
@@ -259,18 +259,18 @@
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Wires sit in plastic stands | replaces: Tiles stand upright in a row on the table; "stand" means such a row (two rows for a two-stand player) | missing |  |
-| Mission reds/yellows are drawn from the face-down pile | adds: Bags hold the extra wires; they are mixed in the black bag before dealing | missing |  |
-| Sorting uses blue numbers and decimals | adds: End wires sort as 0 (far left) and 13 (far right) | missing |  |
-| Wire values: 1-12, red, yellow | adds: Once play starts both end wires share one value of their own and must be cut together | missing |  |
-| Jobs 1-66 (optional spice, level 1) | combination: End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire | missing |  |
-| Jobs 1-66 (optional spice, level 2) | combination: As level 1, and naming a wrong value on an end wire explodes, like red | missing |  |
-| Some jobs | exception: Jobs with very special rules do not allow the added end wires (list not public) | missing |  |
-| Multi-wire probes | exception: May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2) | missing |  |
-| Note card (4) | exception: May not be used on an end wire | missing |  |
-| Sweep card (8) | exception: Asks only blue 1-12, never end wires | missing |  |
-| Damper card (9) | adds: Also prevents the explosion from a wrong call on an end wire (level 2 or jobs where that explodes) | missing |  |
-| Swap card (2) and hook card (11-11) | combination: Official answers for kit jobs 1, 3 and 4: end wires may be moved by them | missing |  |
-| Upright/lying wires (kit job 10) | exception: Probes only point at standing wires; moved wires keep their posture; vaporiser (10-10) cuts lying ones too | missing |  |
-| Two towers (kit job 11) | exception: Equipment cannot be used on tower wires | missing |  |
-| Order of play | adds: No need to finish jobs 1-66 before the kit jobs | missing |  |
+| Wires sit in plastic stands | replaces: Tiles stand upright in a row on the table; "stand" means such a row (two rows for a two-stand player) | in: look of the table, class "up" | game/x-test.js x5-1 x5-2 |
+| Mission reds/yellows are drawn from the face-down pile | adds: Bags hold the extra wires; they are mixed in the black bag before dealing | ours: the end wires go into the same shuffled pool as the reds and yellows; no bags to handle | game/x-test.js x5-1 |
+| Sorting uses blue numbers and decimals | adds: End wires sort as 0 (far left) and 13 (far right) | in | game/x-test.js x5-1 |
+| Wire values: 1-12, red, yellow | adds: Once play starts both end wires share one value of their own and must be cut together | in | game/x-test.js x5-3 |
+| Jobs 1-66 (optional spice, level 1) | combination: End wires may be added; they act like blue, but a miss on one places no token: the holder just says it is an end wire | in | game/x-test.js x5-4 |
+| Jobs 1-66 (optional spice, level 2) | combination: As level 1, and naming a wrong value on an end wire explodes, like red | in | game/x-test.js x5-5 |
+| Some jobs | exception: Jobs with very special rules do not allow the added end wires (list not public) | ours: which jobs is not public; ours: jobs whose own rule picks the number, turns wires round or changes what a token means (32 of 66) | game/x-test.js x5-6 |
+| Multi-wire probes | exception: May search for an end wire. Aimed with another value at only end and red wires: owner says end wire (level 1) or boom (level 2) | in | game/x-test.js x5-7 x5-8 |
+| Note card (4) | exception: May not be used on an end wire | in | game/x-test.js x5-9 |
+| Sweep card (8) | exception: Asks only blue 1-12, never end wires | in | game/x-test.js x5-10 |
+| Damper card (9) | adds: Also prevents the explosion from a wrong call on an end wire (level 2 or jobs where that explodes) | in | game/x-test.js x5-11 |
+| Swap card (2) and hook card (11-11) | combination: Official answers for kit jobs 1, 3 and 4: end wires may be moved by them | in: the official answer is for kit jobs; ours: the same in jobs 1 to 66 | game/x-test.js x5-12 |
+| Upright/lying wires (kit job 10) | exception: Probes only point at standing wires; moved wires keep their posture; vaporiser (10-10) cuts lying ones too | not public: only a hint about kit job 10; its set-up is on a sealed card |  |
+| Two towers (kit job 11) | exception: Equipment cannot be used on tower wires | not public: only a hint about kit job 11; its set-up is on a sealed card |  |
+| Order of play | adds: No need to finish jobs 1-66 before the kit jobs | in | logic-test.js R167 |

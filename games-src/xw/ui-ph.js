@@ -14,7 +14,7 @@ function insets(){if(framed()&&!/[?&]safe=/.test(location.search||''))return {t:
 function apply(){const w=innerWidth,h=innerHeight,short=Math.min(w,h);let coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
   const f=forced();const on=f!=null?f:(short<=500||(coarse&&short<=600));const big=short>600;const land=w>h&&!big;R.classList.toggle('ph-big',on&&big);const was=PHN.on;
   R.classList.toggle('ph',on);R.classList.toggle('ph-l',on&&land);R.classList.toggle('ph-p',on&&!land);PHN.on=on;PHN.land=land;
-  if(on){const sf=insets();const BAR=44,BARV=48,ROW=46,PANEL=210;const aw=w-sf.l-sf.r;let bs=land?Math.min(h-sf.t-sf.b,aw-BARV-300):Math.min(aw,h-sf.t-sf.b-BAR-ROW-PANEL);
+  if(on){const sf=insets();const BAR=44,BARV=56,ROW=46,PANEL=210;const aw=w-sf.l-sf.r;let bs=land?Math.min(h-sf.t-sf.b,aw-BARV-300):Math.min(aw,h-sf.t-sf.b-BAR-ROW-PANEL);
     if(!land&&!big)bs=Math.max(bs,Math.round(aw*.75));bs=Math.max(200,Math.floor(bs));PHN.bs=bs;
     const st=R.style;st.setProperty('--bs',bs+'px');st.setProperty('--sat',sf.t+'px');st.setProperty('--sar',sf.r+'px');st.setProperty('--sab',sf.b+'px');st.setProperty('--sal',sf.l+'px')}
   else{['--bs','--sat','--sar','--sab','--sal'].forEach(k=>R.style.removeProperty(k))}
@@ -75,9 +75,9 @@ const sigNow=()=>G?[G.round,G.phase,G.cur,G.q&&G.q.kid,G.atk&&G.atk.step,planSid
 PHN.openPop=function(kind,id){PHN.pop={kind,id};PHN.popSig=sigNow();if(typeof sfx==='function')sfx('click');render()};
 PHN.closePop=function(){if(!PHN.pop)return;PHN.pop=null;if(typeof V3!=='undefined')UI.hoverDial=null;render()};
 // ---- pop-ups (live in the dock zone: under the board in portrait, in the right rail in landscape; they never cover the mat) ----
-const COLSX=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO]];
-function dialPopHTML(s){const d=dialOf(s),sug=UI.hints?suggestDial(s):-1,pick=UI.draft[s.id];const my=planShips(s.side);const idx=my.indexOf(s);
-  let g='';for(let sp=5;sp>=1;sp--){const cells=COLSX.map(([t,dd,ic])=>{const i=d.findIndex(m=>m.s===sp&&m.t===t&&(m.d||0)===dd);if(i<0)return '<span class="pm-e"></span>';const m=exColor(s,d[i]);const bad=m.c==='r'&&s.stress;const om=offMat(s,d[i]),rk=rockHits(s,d[i]);
+const COLSX=[['T',-1,'↰'],['B',-1,'↖'],['S',0,'↑'],['B',1,'↗'],['T',1,'↱'],['K',0,KICO],['L',-1,LICO(-1)],['L',1,LICO(1)]];
+function dialPopHTML(s){const d=dialOf(s),sug=UI.hints?suggestDial(s):-1,pick=UI.draft[s.id];const my=planShips(s.side);const idx=my.indexOf(s),CL=dialCols(COLSX,d);
+  let g='';for(let sp=5;sp>=1;sp--){const cells=CL.map(([t,dd,ic])=>{const i=d.findIndex(m=>m.s===sp&&m.t===t&&(m.d||0)===dd);if(i<0)return '<span class="pm-e"></span>';const m=exColor(s,d[i]);const bad=m.c==='r'&&s.stress;const om=offMat(s,d[i]),rk=rockHits(s,d[i]);
       return `<button class="mv pm ${m.c} ${pick===i?'on':''} ${sug===i?'sugg':''}" data-pd="${i}" ${bad?'disabled':''} aria-pressed="${pick===i}" aria-label="${mvWords(d[i])}, ${m.c==='r'?'red':m.c==='g'?'green':'white'}${sug===i?', recommended':''}${om?', leaves the mat: ship lost':rk?', asteroid danger':''}${bad?', blocked while stressed':''}">${rotIco(ic)}${sug===i?'<em class="rs">★</em>':''}${om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':''}</button>`}).join('');
     if(cells.includes('data-pd'))g+=`<span class="pm-sp">${sp}</span>${cells}`}
   const read=pick!=null?moveRead(s,pick):`<span class="muted">Tap a maneuver: the ghost on the mat shows where ${nm(s)} ends. Rows are speed, arrows the direction.${sug>=0?` ★ is recommended.`:''}</span>`;

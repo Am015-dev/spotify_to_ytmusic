@@ -450,30 +450,50 @@
     {
      "what": "Extra project cards (3 of them replace base cards and bring a tile)",
      "published": 73,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 73,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: 73 projects, 11 head starts, 10 companies; kind, price, tags, points and need as in the public list; and one check for each kind of effect",
+     "pic": {
+      "kind": "card",
+      "count": 73
+     }
     },
     {
      "what": "Extra opener cards",
      "published": 11,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 11,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: head starts: numbers; the same again; two actions at once; by the book; a second company",
+     "pic": {
+      "kind": "card",
+      "count": 11
+     }
     },
     {
      "what": "Extra companies",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 10,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: companies: settlers; rocks, gears, magnets; the night pharmacy; good fences; fair play; old bricks",
+     "note": "a closed company is set aside; in the book it lies with the played events",
+     "pic": {
+      "kind": "card",
+      "count": 10
+     }
     },
     {
      "what": "Tiles for the 3 replacement cards",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: tiles: the moonlet beside no city, the wall beside a sea, the towers anywhere",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -481,15 +501,17 @@
      "rule": "Card pool",
      "change": "the extra cards are shuffled in; openers only with x4",
      "kind": "adds",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: they are shuffled in"
     },
     {
      "rule": "Three base cards",
      "change": "replaced by versions that put a tile on the map",
      "kind": "replaces",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x1: three base cards make room for versions with a tile"
     }
    ]
   },
@@ -772,51 +794,58 @@
     {
      "what": "Project cards",
      "published": 49,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 49,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: the cards; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: companies"
     },
     {
      "what": "Outpost tiles",
      "published": 11,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: trade on every step; what a settler gets at once"
     },
     {
      "what": "Trade fleets",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: one ship on a tile, one ship each; k36 k39: one more ship"
     },
     {
      "what": "Track markers",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: the marker is pushed up"
     },
     {
      "what": "Fleet and reference tiles",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: after the harvest the ships come home; looked at (boxes.js outWin)"
     },
     {
      "what": "Settle standard project",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: settle: 17 credits"
     }
    ],
    "rules": [
@@ -824,43 +853,49 @@
      "rule": "Set-up",
      "change": "players+2 outpost tiles (5 at 2 players), marker on step 2, one fleet each",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: set-up: 5 tiles for two"
     },
     {
      "rule": "Closed tiles",
      "change": "three tiles open only when a card can hold their resource",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: a closed tile opens"
     },
     {
      "rule": "Standard projects",
      "change": "settle for 17 mc; 3 per tile, 1 per player",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: settle: 17 credits, one each, three in all"
     },
     {
      "rule": "Actions",
      "change": "trade: 9 mc or 3 energy or 3 titanium; one fleet per tile; settlers get bonuses; marker drops",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: a trade costs 9 credits; every settler is paid once for each cube"
     },
     {
      "rule": "After production",
      "change": "solar phase: fleets return, markers +1",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: after the harvest the ships come home"
     },
     {
      "rule": "Solo",
      "change": "mc production -2; draw 4 tiles keep 3",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x5: alone: credit production -2, four tiles, one goes back"
     }
    ]
   },
@@ -873,79 +908,90 @@
     {
      "what": "Event cards",
      "published": 31,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 31,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: event v01 to v36, one check each"
     },
     {
      "what": "Project cards",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: t01 to t16; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: companies"
     },
     {
      "what": "Parties and policy tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: policy tests; bonus of each party when it takes power"
     },
     {
      "what": "Neutral delegates",
      "published": 14,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 14,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: set-up: 14 neutral"
     },
     {
      "what": "Player delegates",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: a delegate: seven in all"
     },
     {
      "what": "Council board and event board",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: set-up; looked at (boxes.js councilWin)"
     },
     {
      "what": "Dominance marker",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: leader and strongest party change only for strictly more"
     },
     {
      "what": "Rating-goal replacement tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: the rating goal needs 26"
     },
     {
      "what": "Reference cards",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "replaced by the rules book pages and the texts in the council window"
     },
     {
      "what": "Promo event cards (need x3 and x5)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js x6: event v04 v05 v15 v16 v34"
     }
    ],
    "rules": [
@@ -953,92 +999,105 @@
      "rule": "Set-up",
      "change": "lobby and reserve delegates, neutral chairman, coming and distant events, first ruling party",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: set-up: 7 delegates each"
     },
     {
      "rule": "Goal: rating 35",
      "change": "rating 26",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: the rating goal needs 26, only that one"
     },
     {
      "rule": "Actions",
      "change": "lobby a delegate: free from the lobby once, else 5 mc",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: a delegate: free from the lobby once, then 5"
     },
     {
      "rule": "Leader, dominance, chairman",
      "change": "strictly more delegates takes the post",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: leader and strongest party change only for strictly more"
     },
     {
      "rule": "Influence",
      "change": "0-3, changes event results; event counts capped at 5",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: influence 0 to 3"
     },
     {
      "rule": "Ruling policy",
      "change": "each party has an effect or action during action phase",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: policy tests (six parties)"
     },
     {
      "rule": "Party requirements",
      "change": "card needs that party ruling or 2 delegates of mine there",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: party cards"
     },
     {
      "rule": "Rating",
      "change": "everyone loses 1 rating each generation",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: council step"
     },
     {
      "rule": "After production",
      "change": "council step: rating loss, event, new government and bonus, event cards move",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: council step; government, ships and council in one turn"
     },
     {
      "rule": "First-player placements by events",
      "change": "give no bonus or rating",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: event v01 sea; event v35 warmer"
     },
     {
      "rule": "Full track",
      "change": "events cannot lower or raise it",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: a full track is left alone by events"
     },
     {
      "rule": "Scoring",
      "change": "each leader and the chairman 1 point; no council step in the last generation",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: no council after the last harvest; each party led"
     },
     {
      "rule": "Solo",
      "change": "some events and one bonus have solo forms; choose normal or rating-63 goal",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x6: alone: vote for builders 5 and 10"
     }
    ]
   },
@@ -1051,23 +1110,26 @@
     {
      "what": "Opener cards",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 25,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: openers q01 to q25; data/compare-ext.js"
     },
     {
      "what": "Project cards",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 24,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js x7: projects s01 to s24; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: companies"
     }
    ],
    "rules": [
@@ -1075,36 +1137,41 @@
      "rule": "Needs x4",
      "change": "only with the openers",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: it brings the first box along"
     },
     {
      "rule": "Openers",
      "change": "may have actions and effects, never count as blue cards",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: openers with actions are never blue cards"
     },
     {
      "rule": "Card needs other boxes",
      "change": "leave out or discard and redraw",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: cards of a box that is not in play stay out"
     },
     {
      "rule": "Opener that cannot be done",
      "change": "discard for 15 mc",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: an opener that cannot be carried out: 15 credits"
     },
     {
      "rule": "Variant longer start",
      "change": "3 companies and 6 openers",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x7: wide choice: 3 companies and 6 openers"
     }
    ]
   },
@@ -1117,51 +1184,84 @@
     {
      "what": "Map boards",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: the wide plain: 91 spaces",
+     "pic": {
+      "kind": "board",
+      "count": 2
+     }
     },
     {
      "what": "Goals",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: goals of the wide plain are counted right",
+     "note": "the goal for seven delegates lies there only with the council; what the book does without it was not found",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Prizes",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: prizes of both maps are counted right",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra sea tiles",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: longer tracks: 11 seas",
+     "note": "tiles never run out here",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra city/greenery tiles",
      "published": 13,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: 30 random games on each map",
+     "note": "tiles never run out here",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Standard project tile",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "not public",
+     "source": "BOOK",
+     "note": "searched the public rule text and card lists: nothing says what is printed on it. The always-for-sale list shows every project with its price",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Longer sister-planet board",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: gifts of Zohra",
+     "pic": {
+      "kind": "board",
+      "count": 1
+     }
     }
    ],
    "rules": [
@@ -1169,36 +1269,41 @@
      "rule": "Planet tracks",
      "change": "wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33",
      "kind": "replaces",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x8: longer tracks"
     },
     {
      "rule": "Track bonuses",
      "change": "wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22",
      "kind": "replaces",
-     "state": "missing",
-     "source": "LIST"
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x8: gifts of the temperature; gifts of the oxygen; gifts of Zohra"
     },
     {
      "rule": "Board, goals, prizes",
      "change": "own spaces, five goals, five prizes per map",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: five goals and five prizes each"
     },
     {
      "rule": "Placement bonuses",
      "change": "delegate, energy, any-resource, paid temperature step",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: spaces with energy, any resource and delegates; the thin ice"
     },
     {
      "rule": "Volcano and reserved cards",
      "change": "no reserved city; own volcano spaces",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x8: volcano cards go on the map's own volcanoes"
     }
    ]
   },
@@ -1211,23 +1316,37 @@
     {
      "what": "Map boards",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: the north flats: 61 spaces",
+     "pic": {
+      "kind": "board",
+      "count": 2
+     }
     },
     {
      "what": "Goals",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: their goals and prizes are counted right",
+     "note": "three outposts and three worlds only with those boxes; what the book does without them was not found",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Prizes",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: their goals and prizes are counted right",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1235,22 +1354,25 @@
      "rule": "Board, goals, prizes",
      "change": "own spaces, five goals, five prizes per map",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: their goals and prizes"
     },
     {
      "rule": "Placement bonuses",
      "change": "2 cards on two sites; an outpost for 5 mc",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: two spaces of the flats give two cards; the radio hill"
     },
     {
      "rule": "Volcano and reserved cards",
      "change": "flats: no restriction; heights: own volcanoes",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x9: volcano cards: any land on the flats"
     }
    ]
   },
@@ -1263,16 +1385,24 @@
     {
      "what": "Goal tiles",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: 35 goals and 35 prizes; what each goal asks for",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Prize tiles",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: 35 goals and 35 prizes",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1280,15 +1410,18 @@
      "rule": "The map's goals and prizes",
      "change": "5 and 5 chosen or drawn before dealing",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: five and five are drawn; or I choose them",
+     "note": "which tiles the leaflet calls look-alikes is not public: that list is ours"
     },
     {
      "rule": "With x3",
      "change": "its goal and prize are still added",
      "kind": "combination",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x10: with the sister planet its goal and its prize are added"
     }
    ]
   },
@@ -1301,23 +1434,39 @@
     {
      "what": "Rival boards (per map)",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x11: six boards; every board has seven tracks; spaces: one more step, rating, warmth, a sea ...",
+     "note": "the board of the first map was checked against a picture in the rule leaflet; the five others and the Zohra track come from one public card list",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Rival bonus cards",
      "published": 32,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 32,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x11: stones; the cupboard; one more idea; town in a hurry; friends; the listening post; the contest; its companies: every one plays 30 cards",
+     "note": "seven of the 32 are the same card for other maps: one card with a list per prize here",
+     "pic": {
+      "kind": "card",
+      "count": 26
+     }
     },
     {
      "what": "Rival company cards",
      "published": 46,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 46,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x11: its companies: every one starts, plays 30 cards and stays within the rules; some companies by numbers",
+     "pic": {
+      "kind": "card",
+      "count": 46
+     }
     }
    ],
    "rules": [
@@ -1325,36 +1474,43 @@
      "rule": "Solo goal and neutral opponent",
      "change": "a card-driven rival you must outscore",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: set-up: like a game for two, no 14 generations"
     },
     {
      "rule": "Rival turn",
      "change": "action deck from unbought cards and bonus cards; tag tracks, no card text, no production",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: it turns one card a turn; a project moves the track of each of its tags; no harvest for it"
     },
     {
      "rule": "End",
      "change": "loss at generation 20 (18 with openers); rival scores its mc at a falling rate",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: generation 20 (18 with head starts): you lose; credits for a point at the end; last gardens"
     },
     {
      "rule": "Difficulty",
      "change": "four levels",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: an event counts as a tag ... easy level; the easy level takes 5 off; hard: pays 8 for a goal; brutal: four projects",
+     "note": "a fifth level, Gentle, is ours: easy with one project less each generation"
     },
     {
      "rule": "With x3, x4, x5, x6, x7",
      "change": "each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet)",
      "kind": "combination",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: sister planet; head starts; outposts; the council",
+     "note": "on the wide plain it uses the board of the first map (no board was published). You cannot take what lies in its outpost store"
     }
    ]
   }
