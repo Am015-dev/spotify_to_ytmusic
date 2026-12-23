@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "game": "sunglaze",
+  "title": "Prism tiles and odd kilns",
+  "items": [
+   "Prism tiles and four odd kilns",
+   "The hint knows your boxes",
+   "The story is acted at every stop"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "redline-rally",
   "title": "Rain, tunnels and gravel",
   "items": [
