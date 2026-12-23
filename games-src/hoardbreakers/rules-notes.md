@@ -116,7 +116,7 @@ Published only in number or name, so ours in the same kind and strength: all num
 the share of black arrows (10 of 22). Two long halls among the 22: second hand (a rules site quoting players).
 
 ## The thirteen adventures of the road (published goal, set-up, special rule; story and names ours)
-Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 to 12 unless it says otherwise. Normal and Hard differ only in the surges (2, 1). Easy has the third surge of the book and a stated help of ours on top (`help` in `D.LEVELS`): a 4th surge, all start at level 2, 3 experience buy off an encounter. The set-up screen says so when Easy is touched. The side places keep plain 3 surges on Easy.
+Data: `D.ROADS`. All use the full stack of 22 tiles; the goal tile is number 9 to 12 unless it says otherwise. Normal and Hard differ only in the surges (2, 1). Easy has the third surge of the book and a stated help of ours on top (`help` in `D.LEVELS`): all start at level 2, 4 experience buy off an encounter. (Until 23 Dec also a 4th surge and 3 experience: random taps won 25 % on Easy.) The set-up screen says so when Easy is touched. The side places keep plain 3 surges on Easy.
 | No | Id, our name | Goal | Special rule |
 |---|---|---|---|
 | 1 | alone, Left Behind | beat the chief at the tunnel, leave by its stairs | one hero; the tunnel is tile 7 |
