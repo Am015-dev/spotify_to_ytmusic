@@ -131,7 +131,8 @@
     { "rule": "Every ship moves", "change": "stationary speed-0 maneuver counts as a maneuver; needs no template", "kind": "adds", "state": "in", "test": "cards-test.js standing still", "source": "BOOK" },
     { "rule": "Lock range 1-3", "change": "one title locks any enemy on the table", "kind": "exception", "state": "in", "test": "cards-test.js titles", "source": "LIST" }
    ] },
-  { "id": "x4", "name": "Armada aces pack", "year": 2014, "switch": "off by default", "items": [
+  { "id": "x4", "name": "Armada aces pack", "year": 2014, "switch": "on by default",
+   "offered": true, "items": [
     { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Razor", "published": 5, "ours": 5, "state": "in", "source": "LIST" },
     { "what": "New talent upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
@@ -142,7 +143,7 @@
    ], "rules": [
     { "rule": "1 modification per ship", "change": "one title allows 2 different modifications on its ship (pilot skill above 4)", "kind": "exception", "state": "in", "test": "boxes-test.js t_bare", "source": "LIST" }
    ] },
-  { "id": "x5", "name": "Large ship: transport", "year": 2014, "switch": "off by default", "items": [
+  { "id": "x5", "name": "Large ship: transport", "year": 2014, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Ox transport", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
@@ -173,7 +174,7 @@
     { "rule": "One copy of a card may be doubled", "change": "Limited trait: one per ship", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
     { "rule": "Obstacles are asteroids", "change": "optional: a huge ship token as one big obstacle instead of 3 asteroids", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" }
    ] },
-  { "id": "x6", "name": "Large ship: frigate", "year": 2014, "switch": "off by default", "items": [
+  { "id": "x6", "name": "Large ship: frigate", "year": 2014, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Bastion frigate, fore, Bastion frigate, aft", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
@@ -193,7 +194,8 @@
     { "rule": "Destroyed at hull", "change": "a section at hull is crippled (card flipped, fewer slots, cannot be targeted); ship lost when both are", "kind": "replaces", "state": "missing", "test": "", "source": "BOOK" },
     { "rule": "Primary range 1-3", "change": "this primary works at R3-5 only, four side arcs", "kind": "exception", "state": "missing", "test": "", "source": "BOOK" }
    ] },
-  { "id": "x7", "name": "Wave 4", "year": 2014, "switch": "off by default", "items": [
+  { "id": "x7", "name": "Wave 4", "year": 2014, "switch": "on by default",
+   "offered": true, "items": [
     { "what": "New ship classes (model, stats): Midge, Trident, Heron, Shade", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
@@ -213,7 +215,8 @@
     { "rule": "Activation starts with the lowest skill dial", "change": "before it, each cloaked ship may decloak: barrel roll or boost with straight-2; not a maneuver; allowed while stressed; not onto ships, obstacles or off table", "kind": "adds", "state": "in", "test": "boxes-test.js decloak", "source": "BOOK" },
     { "rule": "Ion weapon gives 1 ion token", "change": "ion missile gives 2", "kind": "exception", "state": "in", "test": "boxes-test.js ion missile", "source": "LIST" }
    ] },
-  { "id": "x8", "name": "Compact aces pack", "year": 2014, "switch": "off by default", "items": [
+  { "id": "x8", "name": "Compact aces pack", "year": 2014, "switch": "on by default",
+   "offered": true, "items": [
     { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Needle", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Keel", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
@@ -228,7 +231,8 @@
     { "rule": "Upgrades cost 0 or more", "change": "negative-cost upgrade lowers squad total", "kind": "adds", "state": "in", "test": "boxes-test.js u_refit", "source": "BOOK" },
     { "rule": "Pilot skill from the card", "change": "a system sets skill 0 in Activation; latest effect wins", "kind": "exception", "state": "in", "test": "boxes-test.js u_lull", "source": "BOOK" }
    ] },
-  { "id": "x9", "name": "Wave 5", "year": 2014, "switch": "off by default", "items": [
+  { "id": "x9", "name": "Wave 5", "year": 2014, "switch": "on by default",
+   "offered": true, "items": [
     { "what": "New ship classes (model, stats): Drifter, Anvilhead", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
@@ -245,7 +249,8 @@
     { "rule": "Obstacles affect every ship", "change": "some cards ignore obstacles or shoot from on them", "kind": "exception", "state": "in", "test": "boxes-test.js mirel, u_steady", "source": "LIST" },
     { "rule": "Large ships block nothing", "change": "a modification lets a large ship obstruct", "kind": "exception", "state": "in", "test": "boxes-test.js m_bulk", "source": "LIST" }
    ] },
-  { "id": "x10", "name": "Wave 6, third side", "year": 2015, "switch": "off by default", "items": [
+  { "id": "x10", "name": "Wave 6, third side", "year": 2015, "switch": "on by default",
+   "offered": true, "items": [
     { "what": "New ship classes (model, stats): Adder, Gnat, Reaver drone", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 6, "ours": 6, "state": "in", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
@@ -273,7 +278,7 @@
     { "rule": "Mech slot", "change": "salvaged mech and illicit slots", "kind": "adds", "state": "in", "test": "boxes-test.js side-bound cards, u_loose, u_hotshot", "source": "LIST" },
     { "rule": "Bearings: straight, bank, turn, K-turn", "change": "loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship", "kind": "adds", "state": "in", "test": "boxes-test.js loop (3 tests)", "source": "BOOK" }
    ] },
-  { "id": "x11", "name": "Large ship: raider frigate", "year": 2015, "switch": "off by default", "items": [
+  { "id": "x11", "name": "Large ship: raider frigate", "year": 2015, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
@@ -290,7 +295,8 @@
    ], "rules": [
     { "rule": "Epic ships of one faction", "change": "the second faction gets a huge ship; its deck is in the box", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x12", "name": "Wave 7", "year": 2015, "switch": "off by default", "items": [
+  { "id": "x12", "name": "Wave 7", "year": 2015, "switch": "on by default",
+   "offered": true, "items": [
     { "what": "New ship classes (model, stats): Barge, Jackal, Mule, Bulwark", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
@@ -317,7 +323,8 @@
     { "rule": "Bomb tokens: proton, seismic, mine", "change": "new tokens: ion (2 ion at R1), net (1 damage, 2 ion, skip action), scatter mines (3 tokens, 2 attack dice each after erratum)", "kind": "adds", "state": "in", "test": "boxes-test.js u_ionb, u_net, u_scatter", "source": "FORUM", "note": "effects match the public card texts of the tokens" },
     { "rule": "Destroyed ship leaves", "change": "one title launches a new small ship from the wreck", "kind": "exception", "state": "in", "test": "boxes-test.js t_pod", "source": "LIST", "note": "where the pod is placed is not public: ours starts where the mother ship was" }
    ] },
-  { "id": "x13", "name": "Second core set", "year": 2015, "switch": "off by default", "items": [
+  { "id": "x13", "name": "Second core set", "year": 2015, "switch": "on by default",
+   "offered": true, "items": [
     { "what": "New ship classes (model, stats): Lancer II, Talon II", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
@@ -336,7 +343,7 @@
     { "rule": "No tech slot", "change": "tech upgrades", "kind": "adds", "state": "in", "test": "boxes-test.js u_guide", "source": "LIST" },
     { "rule": "Obstacles: asteroids", "change": "debris cloud: take 1 stress after stress check; after action roll 1 die, C = 1 crit; may still attack", "kind": "adds", "state": "in", "test": "boxes-test.js debris", "source": "BOOK", "note": "which box first brought the debris tokens is not confirmed: here they come with this one, three of the six obstacles" }
    ] },
-  { "id": "x14", "name": "Wave 8", "year": 2015, "switch": "off by default", "items": [
+  { "id": "x14", "name": "Wave 8", "year": 2015, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Homestead, Skiff, Scow, Lurker, Talon Seed", "published": 5, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 7, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 5, "ours": 0, "state": "missing", "source": "LIST" },
@@ -368,7 +375,7 @@
     { "rule": "Cloak only on ships with the icon", "change": "an illicit upgrade gives cloak, can break at end of round", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Bomb tokens", "change": "thermal token: 1 damage and 1 stress at R1", "kind": "adds", "state": "missing", "test": "", "source": "FORUM" }
    ] },
-  { "id": "x15", "name": "Large ship: brood carrier", "year": 2015, "switch": "off by default", "items": [
+  { "id": "x15", "name": "Large ship: brood carrier", "year": 2015, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Brood carrier", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
@@ -386,7 +393,7 @@
    ], "rules": [
     { "rule": "Docking for one small ship", "change": "carrier holds up to 4 small ships of one type and deploys 2 a round", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x16", "name": "Armada veterans pack", "year": 2016, "switch": "off by default", "items": [
+  { "id": "x16", "name": "Armada veterans pack", "year": 2016, "switch": "off: not finished yet", "items": [
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Talon Maul", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Trident", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
@@ -399,7 +406,7 @@
     { "rule": "Costs positive or small refit", "change": "titles with cost -2 that remove slots", "kind": "adds", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Lock at R1-3", "change": "a modification locks only at R3 and beyond", "kind": "replaces", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x17", "name": "Wave 9", "year": 2016, "switch": "off by default", "items": [
+  { "id": "x17", "name": "Wave 9", "year": 2016, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
@@ -422,7 +429,7 @@
     { "rule": "Turret or fixed rear arc", "change": "movable arc in one of four quarters, turned by the rotate-arc action", "kind": "adds", "state": "missing", "test": "", "source": "FORUM" },
     { "rule": "Rear arc on one large ship", "change": "rear arcs on small ships", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x18", "name": "Compact heroes pack", "year": 2016, "switch": "off by default", "items": [
+  { "id": "x18", "name": "Compact heroes pack", "year": 2016, "switch": "off: not finished yet", "items": [
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Lancer II", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Longhaul", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
@@ -440,7 +447,7 @@
     { "rule": "Stressed: no actions", "change": "a tech allows boost/roll with up to 2 stress", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Stress check right after the move", "change": "a tech moves it after the action", "kind": "replaces", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x19", "name": "Wave 10", "year": 2016, "switch": "off by default", "items": [
+  { "id": "x19", "name": "Wave 10", "year": 2016, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Tall shuttle, Grappler, Hatchet, Dropship", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 5, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
@@ -465,7 +472,7 @@
     { "rule": "Set-up in own band", "change": "some cards place friends anywhere near one ship or change placing order", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Attack on your turn only", "change": "one talent lets an ally spend the lock, one card guesses enemy dials", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x20", "name": "Large ship: trader cruiser", "year": 2017, "switch": "off by default", "items": [
+  { "id": "x20", "name": "Large ship: trader cruiser", "year": 2017, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Trader cruiser", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
@@ -485,7 +492,7 @@
     { "rule": "Bombs are the only dropped tokens", "change": "container and cargo tokens", "kind": "adds", "state": "missing", "test": "", "source": "LIST", "note": "token rules not public (web search)" },
     { "rule": "Upgrades fixed after squad building", "change": "some crew swap an equipped card during play", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x21", "name": "Wave 11", "year": 2017, "switch": "off by default", "items": [
+  { "id": "x21", "name": "Wave 11", "year": 2017, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
@@ -507,7 +514,7 @@
     { "rule": "Bomb tokens", "change": "bomblet: each ship at R1 rolls 2 attack dice", "kind": "adds", "state": "missing", "test": "", "source": "FORUM" },
     { "rule": "Bombs dropped in play", "change": "one system places bombs during set-up", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x22", "name": "Outlaw aces pack", "year": 2017, "switch": "off by default", "items": [
+  { "id": "x22", "name": "Outlaw aces pack", "year": 2017, "switch": "off: not finished yet", "items": [
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Jackal", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Adder", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
@@ -521,7 +528,7 @@
     { "rule": "One title per ship", "change": "one title allows a second", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Own pilot ability", "change": "a condition lends ability or skill", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x23", "name": "Wave 12", "year": 2017, "switch": "off by default", "items": [
+  { "id": "x23", "name": "Wave 12", "year": 2017, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
@@ -544,7 +551,7 @@
     { "rule": "Arcs: primary, rear, movable", "change": "bullseye arc for some cards", "kind": "adds", "state": "missing", "test": "", "source": "LIST", "note": "its width is not public in the sources reached" },
     { "rule": "Never attack or lock friends", "change": "one mech allows both", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x24", "name": "Wave 13", "year": 2017, "switch": "off by default", "items": [
+  { "id": "x24", "name": "Wave 13", "year": 2017, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Talon Whisper, Heavy bomber", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
@@ -564,7 +571,7 @@
     { "rule": "At most one of each bomb card effect", "change": "a rack title gives 3 spare charges", "kind": "adds", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "No damage from upkeep", "change": "a condition makes bomb hits worse", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "x25", "name": "Wave 14", "year": 2018, "switch": "off by default", "items": [
+  { "id": "x25", "name": "Wave 14", "year": 2018, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Talon Ferry", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
@@ -584,7 +591,7 @@
     { "rule": "Coordinate and jam on huge or few ships", "change": "crew give coordinate; small ships jam", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
     { "rule": "Lock stays until replaced", "change": "a modification may shed an enemy lock when placed", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
    ] },
-  { "id": "combos", "name": "Combinations of expansions", "year": 2018, "switch": "off by default", "items": [
+  { "id": "combos", "name": "Combinations of expansions", "year": 2018, "switch": "some of them play already, with the boxes that are on", "items": [
 
    ], "rules": [
     { "rule": "Combination x1+x2", "change": "turret primary ship with turret upgrade: both ignore the arc; large ship needs 2 ion", "kind": "combination", "state": "in", "test": "logic-test.js R126; boxes-test.js x1+x2", "source": "BOOK", "note": "built; R126" },

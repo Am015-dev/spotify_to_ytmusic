@@ -2,7 +2,7 @@
 // node tools/extras-on.js [games per line] [only lines that start with]: Normal against Normal, then one random seat against Normal. Half of the games on the first map, half on the others.
 const D = global.VTD = require('../src/data.js'); require('../src/engine.js'); const play = require('./gauntlet.js');
 const N = +process.argv[2] || 40, ON = { salt: 1, forum: 1, forum8: 1, fish: 1 }, LINES = [2, 3, 4, 5].map(np => ({ n: np + ' players', np, o: { venus: 1 } }))
-  .concat({ n: '4 in teams', np: 4, o: { team: 1 }, mate: 2 }, { n: '6 in teams', np: 6, o: { team: 1 }, mate: 3 }, { n: 'alone, Nemo', np: 1, o: { lone: 'solo', lvl: 1 }, me: 1 }, { n: 'two and Nemo', np: 2, o: { lone: 'coop', lvl: 1 }, me: 1 }, { n: 'Nemo third', np: 2, o: { lone: 'third', lvl: 1 } }).filter(l => l.n.startsWith(process.argv[3] || ''));
+  .concat({ n: '4 in teams', np: 4, o: { team: 1 }, mate: 2 }, { n: '6 in teams', np: 6, o: { team: 1 }, mate: 3 }, { n: 'alone, Nemo', np: 1, o: { lone: 'solo', lvl: 0 }, me: 1 }, { n: 'two and Nemo', np: 2, o: { lone: 'coop', lvl: 0 }, me: 1 }, { n: 'Nemo third', np: 2, o: { lone: 'third', lvl: 0 } }).filter(l => l.n.startsWith(process.argv[3] || ''));
 const list = []; LINES.forEach(l => ['normal', 'random'].forEach(kind => { for (let g = 0; g < N; g++) {
   const maps = D.mapsFor(l.np).filter(m => !(l.o.lone && D.MAPS[m].SEAS)), seat = g % l.np, lv = Array(l.np).fill('normal'); if (kind === 'random') lv[seat] = 'random';
   list.push(Object.assign({ line: l.n, kind, seat, seed: 9000 + g, np: l.np, map: maps[g % 2 ? 1 + (g >> 1) % Math.max(1, maps.length - 1) : 0] || maps[0], first: (g >> 1) % l.np, lv }, ON, l.o)); } }));

@@ -70,7 +70,7 @@ const MISSIONS={
   drive:{n:'Broken Drive',d:'A crippled ship hides among rocks until its drive works again.',win:['Survive, then leave over either player\'s edge from round 5 on.','Destroy the disabled ship.'],sq:{f0:[{p:'kael',u:['u_will']}],f1:[{p:'nightjar',u:[]},{p:'knife',u:['u_dead']}]}},
   relay:{n:'Silent Relay',d:'Raiders scan satellites and run home with the data.',win:['Destroy every raider before the data gets home.','Scan every satellite, then fly a carrier off your own edge.'],sq:{f0:[{p:'ember',u:['u_plasma','u_juke']}],f1:[{p:'onyx',u:['u_will']},{p:'slate',u:[]}]}}};
 const SIZES=[
-  {k:'ready',n:'Ready squadrons 100',d:'a fixed squadron for each side',squad:(f,ex)=>READY[f]?READY[f].map(e=>({p:e.p,u:e.u.slice()})):randomSquad(f,100,ex,n=>rnd(n))},
+  {k:'ready',n:'Ready squadrons 100',d:'a fixed squadron for each side',squad:(f,ex)=>READY[f]?readySquad(f,G.fac,ex,G.seed).map(e=>({p:e.p,u:e.u.slice()})):randomSquad(f,100,ex,n=>rnd(n))},
   {k:'core',n:'Core duel',d:'1 heavy fighter vs 2 light fighters',squad:(f,ex)=>f===0?CORE_DUEL[0].map(e=>({p:e.p,u:e.u.slice()})):f===1?CORE_DUEL[1].map(e=>({p:e.p,u:[]})):randomSquad(f,36,ex,n=>rnd(n))},
   {k:'sk60',n:'Skirmish 60',d:'random 60-point squadrons',squad:(f,ex)=>randomSquad(f,60,ex,n=>rnd(n))},
   {k:'std',n:'Standard 100',d:'random 100-point squadrons',squad:(f,ex)=>randomSquad(f,100,ex,n=>rnd(n))},

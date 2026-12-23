@@ -115,7 +115,7 @@ const PAGES=[
   ['row',pic('hauler'),'Longhaul freighter','Wave 2. Large, with a turret.'],
   ['row',pic('keel'),'Keel','Wave 3. Strike fighter with 5 shields.'],
   ['row',pic('kestrel'),'Kestrel','Wave 3. Small courier. It never turns back.'],
-  ['note','Tap <b>Ships</b> to read every ship in play. Options switches the waves on or off.']]},
+  ['note','Tap <b>Ships</b> to read every ship in play. All finished waves are on. The title switches them on or off.']]},
  {id:'ships2',title:'Ships of the Iron Armada',size:[112,56],blocks:[
   ['row',pic('talon'),'Talon','Light fighter of the core set. Focus, barrel roll and evade.'],
   ['row',pic('talon'),'Talon Prime','Wave 1. A Talon with shields and a target lock.'],
