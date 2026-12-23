@@ -70,3 +70,6 @@ A person who learns on the way does better than this fixed beginner; how much is
 
 ## Where the boxes could come in (a note only: nothing of the journey is changed)
 - New finds and leaders (x4): the finds from stop 4 (Market Day), one's own leader from stop 7 (Three Camps), when the base turn is known. The Ape stairs would suit stop 11, the Fire mountain stop 13, the red moon stop 14.
+- Crew goals and the fierce crew (x3): stop 9 or later, only if a stop is ever played against the crew (none is now); a goal card would give such a stop its second aim.
+- The second set (x5): its finds from stop 8, its two leaders with the other leaders at stop 7, its two climbs at stops 12 and 13; its six-chapter story stays a story of its own, outside the journey.
+- Night and day temples (x7): after stop 14, for a player who knows both sides of the base board; the night first, the day second.

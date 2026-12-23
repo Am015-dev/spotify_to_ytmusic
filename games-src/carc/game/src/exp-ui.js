@@ -59,6 +59,14 @@ function xpSvg(n){
     tower:'<rect x="8" y="30" width="48" height="24" rx="2" fill="#9a958e" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M8 40 H56 M8 48 H56 M24 30 V40 M40 40 V48" stroke="#3a1a10" stroke-width="1.4" fill="none"/>'+
       '<rect x="6" y="25" width="52" height="7" rx="1.5" fill="#b8b2aa" stroke="#3a1a10" stroke-width="1.8"/>',
+    bridge:'<path d="M4 30 H60 V40 H4 Z" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
+      '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
+    keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 26 H54 V20 H48 V14 H42 V20 H36 V14 H28 V20 H22 V14 H16 V20 H10 Z" fill="#cfcac2" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<path d="M26 56 V44 Q32 38 38 44 V56" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M18 34 H22 M42 34 H46" stroke="#3a1a10" stroke-width="1.4"/>',
     chain:'<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/>'+
       '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
       '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>'
@@ -83,6 +91,8 @@ function renderNeutrals(){
   if(!G)return;
   if(G.wyr)renderWyrm();
   renderTowers();
+  if(G.keeps&&G.keeps.length)renderKeeps();
+  else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
 }
 function renderWyrm(){
   const ov=$('#ov');if(!ov)return;
@@ -216,6 +226,62 @@ function cartCam(){
   for(const m of validMoves(sideToAct()))if(m.act==='cart'&&m.s>=0)keys.add(G.sk[m.s]);
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 function onCart(m){if(UI.moved||!myTurn('cart'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+
+// ---------- the bridge box (switch ex.sp): bridges while placing, keeps on a small town ----------
+// the bridge placements as glow entries: one per x,y,r, the bridge on the new tile first
+function bridgeLegal(){const seen={},out=[],L=bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged);
+  const rank=q=>q.b[0]===key(q.x,q.y)?0:1;L.sort((a,b)=>rank(a)-rank(b));
+  for(const q of L){const id=q.x+','+q.y+','+q.r;if(seen[id])continue;seen[id]=1;out.push({x:q.x,y:q.y,r:q.r,b:q.b})}
+  return out}
+// the move for a tapped or dropped spot: a bridge placement keeps its b
+function placeMove(x,y,r){const e=UI.legal.find(q=>q.x===x&&q.y===y&&q.r===r&&q.b);return e?{act:'place',x,y,r,b:e.b}:{act:'place',x,y,r}}
+// the bridge button in the tray (step fig): a glowing bridge on each tile it can go on; two axes on one tile sit 28 px apart
+function bridgeSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='bridge')continue;
+    const [x,y]=unkey(m.k),both=figMoves(p).some(q=>q.act==='bridge'&&q.k===m.k&&q.a!==m.a);
+    const wx=x*100+50+(both?(m.a===0?-28:28):0);
+    xpGlowBtn(m,p,wx,y*100+50,xpSvg('bridge'),'Bridge',`Lay a bridge ${m.a===0?'north and south':'east and west'} here`,()=>onExtra(m));
+  }
+  placeOverlay()}
+// the keep step: a glowing keep on each town tile; a tap builds the keep
+function keepAns(yes){if(UI.moved||!myTurn('keep'))return;buzz(10);performMove({act:'keep',yes},sideToAct());markSeen()}
+function keepSpots(){
+  xpClearSpots();
+  if(!G||!myTurn('keep'))return;
+  const s=sideToAct(),F=G.fd[G.cur.keepQ[0].r];
+  for(const k of (F&&F.tiles)||[]){
+    const [x,y]=unkey(k);
+    xpGlowBtn({act:'keep',yes:1},s,x*100+50,y*100+50,xpSvg('keep'),'Keep','Build a keep here',()=>keepAns(1));
+  }
+  placeOverlay()}
+// the big buttons: build the keep, or score the town as it is
+function keepHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('keep'))return;
+  const mk=(id,txt,yes)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>keepAns(yes));return b};
+  h.appendChild(mk('hkeep','Build a keep',1));h.appendChild(mk('hscore','Score the town',0))}
+// the camera frames the two town tiles
+function keepCam(){
+  if(!G||!myTurn('keep'))return;
+  const F=G.fd[G.cur.keepQ[0].r];
+  tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the keeps on the map: one stone keep across its two tiles, in the seat colour; paler once paid
+function renderKeeps(){
+  const ov=$('#ov');if(!ov||!G||!G.keeps)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.keep'))have[e._id]=e;
+  for(const K of G.keeps){
+    const id=K.ks.join('|')+'|'+K.p+'|'+(K.k||'')+'|'+(K.paid?1:0);
+    let el=have[id];
+    if(!el){
+      el=document.createElement('div');el.className='npc keep'+(K.paid?' paid':'');el.setAttribute('role','img');el.setAttribute('aria-label',K.paid?'Keep, paid':'Keep');
+      el.style.setProperty('--c',PCOL[K.p]);el.innerHTML=xpSvg('keep')+(K.k?'<i class="kfol">'+pcHtml(FIGICON[K.k],K.p)+'</i>':'');el._id=id}
+    const [ax,ay]=unkey(K.ks[0]),[bx,by]=unkey(K.ks[1]);
+    xpPlace(el,(ax+bx+1)/2*100,(ay+by+1)/2*100,{});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 
 // the granary step: a glowing granary on each grid corner where one can be built
 function barnSpots(p){
@@ -355,10 +421,19 @@ function xpAI(m,s,end){
     abbey:`${who(s)} lays an abbey.`,
     pass:`${who(s)} keeps the abbey.`,
     barn:`${who(s)} builds a granary.`,
-    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`
+    bridge:`${who(s)} lays a bridge.`,
+    keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
+    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
+    pick:`${who(s)} picks a tile and bids ${m.b}.`,
+    bid:`${who(s)} bids ${m.b}.`,
+    nobid:`${who(s)} passes.`,
+    take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
-  if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
+  if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
+  else if(m.act==='keep'&&G&&m.yes&&G.cur&&G.cur.keepQ&&G.cur.keepQ[0]){const F=G.fd[G.cur.keepQ[0].r],k0=F&&F.tiles&&F.tiles[0];if(k0){const [kx,ky]=unkey(k0),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,kx*100+50,ky*100+50);placeOverlay()}}
+  else if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
   else if(m.act==='abbey'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100+50,m.y*100+50);placeOverlay()}
   else if(m.act==='cart'&&m.s>=0&&G){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay()}
   else if(['tower','top','captop'].includes(m.act)&&G){
@@ -373,8 +448,9 @@ function xpAI(m,s,end){
 
 // small crown / outlaw icons for the seat that holds them
 function xpHeld(i){
-  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)))return '';
+  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)&&!(G.ex&&G.ex.sp)))return '';
   let h='';
+  if(G.ex&&G.ex.sp&&P(i)){const p=P(i);h+=`<span class="xpheld" title="Bridges left" data-w="1">${xpSvg('bridge')}<em>${p.brg}</em></span><span class="xpheld" title="Keeps left" data-w="1">${xpSvg('keep')}<em>${p.kee}</em></span>`}
   if(G.kr){
     if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
     if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
@@ -403,7 +479,7 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
@@ -420,3 +496,51 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
   m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x;o[k]=!o[k];setupSave();showMore(card?card.scrollTop:top)});
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
+
+// ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
+function bazKey(){const b=G.baz;return [b.tiles.length,b.pick?1:0,b.who,b.bid,b.top,b.ask.join(','),Object.keys(b.own).length].join('|')}
+function bazPanel(){
+  let p=$('#baz');
+  if(!G||!G.ex||!G.ex.sp||G.step!=='baz'||!G.baz||G.over||UI.show){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='baz';p.setAttribute('role','group');p.setAttribute('aria-label','The bazaar');document.body.appendChild(p)}
+  const b=G.baz,s=sideToAct(),mine=myTurn('baz'),multi=G.pl.filter(q=>q.human).length>1,nm=shortName(s),tk=bazKey();
+  if(UI.bazKey!==tk){UI.bazKey=tk;UI.bazB=b.pick==null?0:b.bid+1}
+  const lo=b.bid+1,hi=99,floor=b.pick==null?0:lo;
+  const top=b.top!=null?b.top:b.who,wh=who(top),lead=`${wh} ${wh==='You'?'bid':'bids'} ${b.bid}.`;
+  const tiles=b.tiles,cols=PHONE()?(tiles.length>4?3:Math.max(1,tiles.length)):Math.min(6,Math.max(1,tiles.length));
+  const owned=Object.keys(b.own).map(q=>`<span class="bzown">${tileSvg(b.own[q],0)}${fi('meeple',+q)}</span>`).join('');
+  const pts=mine?`<span class="bzpts">${multi?esc(nm)+' has':'You have'} ${P(s).score} points</span>`:'';
+  const rival=(UI.step&&UI.step.t)||`${nm} is choosing.`;
+  let art='',ctl='',line=rival;
+  if(b.pick==null){
+    if(UI.bazI==null||UI.bazI>=tiles.length)UI.bazI=0;
+    line=mine?(multi?`${nm}, pick a tile and say your bid.`:'Pick a tile and say your bid.'):rival;
+    if(mine){
+      art=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map((t,i)=>`<button type="button" class="bzt" data-i="${i}" aria-pressed="${i===UI.bazI}" aria-label="Tile ${i+1}">${tileSvg(t,0)}</button>`).join('')}</div>`;
+      ctl=`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="offer">Offer this tile</button></div>`;
+    }
+  }else{
+    const grid=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map(t=>`<span class="bzt off">${tileSvg(t,0)}</span>`).join('')}</div>`;
+    const up=`<div class="bzup">${tileSvg(b.pick.t,0)}</div>`;
+    if(b.ask.length){
+      line=mine?`${lead} ${multi?esc(nm)+', bid more, or pass.':'Bid more, or pass.'}`:rival;
+      if(mine){UI.bazB=Math.min(hi,Math.max(lo,UI.bazB));
+        art=up+grid;
+        ctl=`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="bid">Bid ${UI.bazB}</button><button type="button" class="bzb" data-a="nobid">Pass</button></div>`}
+    }else{
+      line=mine?`${lead}${multi?' '+esc(nm)+', keep it or sell it.':''}`:rival;
+      if(mine){art=up+grid;
+        ctl=`<div class="bzbtns"><button type="button" class="bzb pri" data-a="take">Keep it: pay ${b.bid}</button><button type="button" class="bzb" data-a="sell">Sell it: get ${b.bid}</button></div>`}
+    }
+  }
+  p.innerHTML=`<h2 class="bzh">The bazaar</h2>${owned?`<div class="bzowned">${owned}</div>`:''}${art}<p class="bzl">${esc(line)}</p>${ctl}`;
+  const act=m=>{if(!UI.moved)performMove(m,s)};
+  p.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{UI.bazI=+e.dataset.i;sfx('click');bazPanel()});
+  p.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{UI.bazB=Math.min(hi,Math.max(floor,UI.bazB+ +e.dataset.d));sfx('click');bazPanel()});
+  p.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;
+    if(a==='offer')act({act:'pick',i:UI.bazI,b:UI.bazB});
+    else if(a==='bid')act({act:'bid',b:UI.bazB});
+    else act({act:a})});
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;
+  p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px';
+}

@@ -152,7 +152,7 @@ body.wide #line{padding:7px 12px}body.wide #lt{font-size:1.1em}
 body.wide .krows{overflow-y:auto;max-height:100%}
 #turn{display:none;position:fixed;inset:0;z-index:99;background:#4a281d;place-items:center;font:400 24px/1.3 var(--hd);text-align:center;padding:20px}body.side #turn{display:grid}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
-body.tall .comp .dc{display:grid;grid-template-columns:126px 1fr;column-gap:12px;--cw:122px;align-content:center}body.tall .comp .card{grid-row:1/3}body.tall .comp .say{align-self:center}
+body.tall .comp .dc{display:grid;grid-template-columns:86px 1fr;column-gap:10px;--cw:82px;padding:3px 5px;row-gap:3px;align-content:center}body.tall .comp .card{grid-row:1/3}body.tall .comp .say{align-self:center}
 body.tall #rt{top:9px}body.tall #ro{top:9px}
 #lt.sm{font-size:14px;line-height:1.14}
 body.tall .roll{font-size:25px}
@@ -162,8 +162,10 @@ body.tall #win .row{min-height:44px}
 .slim .pt td,.slim .pt th{padding:2px}.slim .ch{padding:0 4px;font-size:14px}
 body.wide .many .rs{display:grid;grid-template-columns:repeat(3,auto);gap:4px 10px}body.wide .many .r1 br{display:none}body.wide .many .r1 em{margin-left:4px}
 body.t.w #title{visibility:hidden}
+body.tall #title{gap:9px;padding-bottom:0}body.tall #title .tp{font-size:16px;padding:7px 12px}body.tall #title .tp.known{display:none}@media (max-height:700px){body.tall #title .tp{display:none}}body.tall #title .btn{min-height:52px}
 /* ten first cards on the big laptop: words beside the card, both rows and all buttons in view */
-body.wide .ten .dc{display:grid;grid-template-columns:var(--cw) 1fr;column-gap:12px;align-items:center;--cw:calc(var(--dw)*.52)}body.wide .ten .card{grid-row:1/3}
+body.wide .ten{gap:10px}body.wide .ten .dc{--cw:158px;gap:4px;padding:6px 9px}body.wide .ten .pick{padding:6px}
+body.tall .comp.small{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}body.tall .small .dc{display:block;padding:3px;--cw:84px}body.tall .small .card{height:118px;width:100%}body.tall .small .dc.on{outline:3px solid #ffc861;outline-offset:-1px}body.tall .small .dc{position:relative}body.tall .comp .card .nm{display:none}body.tall .small .dc.on::after{content:'Kept';position:absolute;left:50%;top:44%;transform:translateX(-50%);padding:2px 9px;border-radius:7px;background:#ffc861;color:var(--ink);font-weight:700;font-size:15px}body.tall .small .say,body.tall .small .pick{display:none}.rdg{min-height:5.200em;margin:8px 2px 0}
 /* a window is modal: the table behind it takes no taps */
 body.w :is(#pl,#bar,#riv,#left,#right,#line,#mat,#hand) *{pointer-events:none}
 .dc .nm,.big .nm,body.wide #hand .nm{white-space:normal;font-size:1.02em}.dc .say{font-size:max(15px,1em)}
@@ -176,6 +178,10 @@ body.wide #lt.sm{font-size:15px;line-height:1.15}
 /* laptop: the boards stand on posts in the ground, they do not hang in the sky */
 .post{position:absolute;top:24px;bottom:4px;width:16px;border-radius:3px;background:linear-gradient(90deg,#7a4a33,#5a3324 55%,#33190f);z-index:-1}.post::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-7px;height:14px;border-radius:50%;background:rgba(40,12,14,.45);z-index:-1}
 #left,#right{isolation:isolate}
+/* the eye stays: the boards stand low, near the line and the hand; a window's words, cards and buttons share one middle */
+#todo{flex:0 0 42%;display:flex;flex-direction:column;gap:8px;max-height:100%;pointer-events:none}#todo #acts{flex:0 1 auto;min-height:0;overflow-y:auto}#todo h4{margin-top:0}
+body.wide #left.low,body.wide #right.low{align-items:flex-end;padding-bottom:34px}.low .post{top:calc(100% - 150px)}body.wide #lt{text-align:center;flex:1}
+body.wide #win .hd h2,body.wide #win .bd>p{text-align:center}body.wide #win .bd>p{margin-left:auto;margin-right:auto}body.wide #win .ft{justify-content:center;gap:22px}body.wide #win .ft .sp{flex:0 1 auto;min-width:0}
 /* four rivals: everything they own still fits on their mats */
 body.wide .many.n4 .rm{gap:7px;padding:6px 8px}body.wide .n4 .por{width:42px;height:42px}body.wide .n4 .r1{font-size:1em}body.wide .n4 .r1 .cu{font-size:14px}body.wide .n4 .rs{gap:4px 6px}body.wide .n4 .who{min-width:78px}body.wide .n4 .r1 em{margin-left:1px}
 body.tall .n4 .rm{padding:3px;gap:4px;border-left-width:4px!important}body.tall .n4 .por{width:28px;height:28px}body.tall .n4 .who b{font-size:14px}
@@ -187,7 +193,7 @@ body.tall .n4 .rm{padding:3px;gap:4px;border-left-width:4px!important}body.tall 
 .bx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,220,150,.2)}.bx .seg{flex-wrap:nowrap}
 body.tall .bx{flex-wrap:wrap}
 .card.opener,.mini.opener,.mp.opener{--k:#8a55c8}.cost.gift{padding:0;display:grid;place-items:center}.cost.gift .gl{width:1.2em;height:1.2em}
-.gb.sis{background:#c9962f}.sisc{display:flex;align-items:center;gap:4px;width:auto!important;font-weight:700}.sisc svg{width:36px;height:36px;display:block}.sisc.chg svg{filter:drop-shadow(0 0 5px #ffd76a)}.sisb{cursor:pointer}
+.gb.sis{background:#c9962f}.sisc{display:flex;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:44px;font-weight:700}.sisc svg{width:36px;height:36px;display:block}.sisc.chg svg{filter:drop-shadow(0 0 5px #ffd76a)}.sisb{cursor:pointer}
 .outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.ot{padding:10px;border-radius:10px}.ot.shut{opacity:.72}.oh{display:flex;align-items:center;gap:8px;font-size:1.08em}.moon{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--m);display:grid;place-items:center;color:#2a1a22;box-shadow:0 0 0 2px #1d0f12;flex:none}.moon .gl{width:20px;height:20px}
 .oship{margin-left:auto;display:flex;align-items:center;gap:4px;background:var(--pc,#5c3a3a);color:#fff;border-radius:7px;padding:3px 7px;font-size:14px;font-weight:700}.oship .gl{width:16px;height:16px}.oship.none{background:#2c1611}
 .otr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:8px 0 6px}.os{position:relative;height:36px;border-radius:6px;background:#2c1611;color:var(--cream);display:grid;place-items:center;font-size:16px}.os.at{background:#ffc861;color:#2a1a22;box-shadow:0 0 0 2px #fff}.ocb{position:absolute;left:3px;top:3px;width:13px;height:13px;border-radius:3px;background:var(--pc);box-shadow:0 0 0 1.5px #fff}
@@ -198,3 +204,9 @@ body.tall .bx{flex-wrap:wrap}
 .cmini{display:block;width:100%;text-align:left;margin-top:8px;padding:8px;min-height:44px;border-radius:8px;background:#2c1611;box-shadow:inset 5px 0 0 var(--y);color:var(--cream);line-height:1.25}.cmini .gl{width:18px;height:18px;vertical-align:-3px;margin-right:5px}.cmini small{display:block;font-size:14px}
 .tcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}body.tall .tcols{grid-template-columns:1fr}.tcol .row{width:100%;min-height:48px;text-align:left}.tcol small{font-size:max(14px,.85em);opacity:.9}
 .hex .tlit{fill:rgba(255,232,160,.28);stroke:#ffe08a;stroke-width:1.8;pointer-events:none}.hex.sel .tlit{fill:rgba(255,232,160,.5);stroke:#fff}
+/* the lone rival (x11): its mat, its tracks */
+.ltr{display:flex;gap:5px;margin-left:auto;align-items:center}.lt1{display:flex;align-items:center;gap:3px;font-weight:700}.lt1 .lnx{display:flex;align-items:center;gap:2px;margin-left:2px;padding:2px 5px;border-radius:6px;background:rgba(0,0,0,.3);min-width:30px;min-height:26px;justify-content:center}.lt1.chg b{color:#ffc861}
+body.wide .lone .ltr{gap:16px}body.tall .lone .who{max-width:104px}body.tall .ltr{gap:3px;flex:1;justify-content:space-between}body.tall .lt1{flex-direction:column;gap:0;line-height:1.05}
+.ltw{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}.lrow{display:flex;gap:10px;align-items:center}.lh{display:flex;gap:3px;align-items:center;min-width:112px;font-weight:700}.lh b{margin-left:auto}.lss{display:flex;gap:3px;flex:1;flex-wrap:wrap}
+.ls{min-width:42px;height:36px;padding:0 4px;border-radius:7px;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;gap:2px;font-weight:700}.ls.past{background:rgba(255,200,97,.3)}.ls.at{background:#ffc861;color:var(--ink);box-shadow:0 0 0 2px #fff}
+body.tall .lrow{flex-direction:column;align-items:flex-start;gap:3px}body.tall .lh b{margin-left:4px}body.tall .ls{min-width:37px;height:32px}

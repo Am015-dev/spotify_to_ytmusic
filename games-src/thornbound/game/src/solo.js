@@ -559,9 +559,10 @@ function decided(w){
 function loc(l){
   if(gate(l,true))return;
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  I.gainInf(s,S.LOC[l][0],I.locName(l));
+  const k=I.lt(l);   // the kind of place l: what the Location does
+  I.gainInf(s,S.LOC[k][0],I.locName(l));
   for(const e of G.loc[l].kc)if(e.n===11)I.gainInf(e.o,1,'Toll Bridge');
-  switch(l){
+  switch(k){
     case 0: {
       const order=S.WILL[sim.cw].r.map(r=>S.SUIT_OF_REGION[r]);
       const players=G.order.filter(q=>q!==s);

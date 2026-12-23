@@ -85,6 +85,7 @@ Old saves: ids c1 to c10 are the same; the five new stops before the furthest on
 | Southern Isles: nectar | c8 Under the Blue | food that is lost when the round ends fits a race on a windy heath |
 | Eastern birds: the pair map | c3 Corvin's Egg Hoard, as a rematch after act 3 | two players, one map: a duel with one rival who has a name |
 | Eastern birds: big table | after c10 | six at one table, the whole cast together |
+| Regional birds | any stop after c4, 25 at a time | only birds: a rival may bring the ones of their own region |
 | Hummingbirds | after c10, a summer garden | small birds that move on every use: the last new thing, for players who know the rest |
 
 Rule for all of them: one new thing in one stop, won once without it being the way to win.

@@ -21,7 +21,7 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   if(G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o))))sc-=9;
   else{const tp=tplPoints(s,b,m,6);if(G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)}))sc-=4.5}
   for(const f of friends)if(polyOverlap(corners(p,b),corners(f.p,B(f.s))))sc-=f.now?7:4;// wingmen still sitting where we'll end, or ending there first
-  if(m.c==='r')sc-=s.stress?8:1.6;if(m.c==='g'&&s.stress)sc+=1.8;if(m.t==='K'&&!s.stress)sc+=.4;
+  if(m.c==='r')sc-=s.stress?8:1.6;if(m.c==='g'&&s.stress)sc+=1.8;if('KLH'.includes(m.t)&&!s.stress)sc+=.4;
   const ed=Math.min(p.x,p.y,MAT-p.x,MAT-p.y),lim=b/2+50;if(ed<lim)sc-=(lim-ed)/12;// big bases need more room from the edge
   let off=0,def=0,near=1e9;
   for(const [e,poses] of enemyPoses){let o=0,d=0;for(const ep of poses){o+=threatTo(s,p,e,ep)*(1+1.4/Math.max(1,remaining(e)));d+=threatTo(e,ep,s,p);near=Math.min(near,len(sub(ep,p)))}off+=o/poses.length;def+=d/poses.length}
@@ -64,7 +64,9 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   const has=k=>acts.find(a=>a.a===k);
   if(has('PR')&&enemiesOf(envoy()).some(e=>threatTo(e,EP(e),envoy(),envoy())>0))return ['PR'];
   if(has('SK')&&!shots.length)return ['SK'];if(has('RL')&&!shots.length&&!threats.length)return ['RL'];const special=acts.find(a=>['PA','EX','SL'].includes(a.a));if(special&&special.a==='EX'&&shots.length)return ['EX'];if(special&&special.a==='SL')return ['SL',special.targets[0]];if(special&&special.a==='PA'&&!shots.length)return ['PA'];
-  if(acts.find(a=>a.a==='PM')&&enemiesOf(s).some(e=>within(e,s,2)))return ['PM'];
+  {const mn=acts.find(a=>['PM','PN','PC'].includes(a.a));if(mn&&enemiesOf(s).some(e=>within(e,s,2)))return [mn.a]}
+  // a slam costs the attack: only when nobody is in the arc, to a clearly better place
+  if(has('SA')&&!shots.length){const EP2=enemiesOf(s).map(e=>[e,[EP(e)]]),v=(p,m)=>scorePose(s,p,m,EP2,[],{noise:0});let bs=null,bv=v(here,{c:'w',t:'S',s:1,d:0})+1;has('SA').opts.forEach((o,i)=>{const x=v(finalPose(s,B(s),o.m),exColor(s,o.m));if(x>bv){bv=x;bs=i}});if(bs!=null)return ['SA',bs]}
   const sab=acts.find(a=>a.a==='SB');if(sab&&!shots.length)return ['SB',sab.targets[0]];
   if(shots.length&&has('MK')&&(!threats.length||!has('F')))return ['MK'];// deadshot beats focus when nothing shoots back
   if(threats.length&&!shots.length&&has('JK'))return ['JK'];
@@ -73,7 +75,7 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   if(has('TL')){const w=s.ups.some(u=>UPGRADES[u.id]&&UPGRADES[u.id].wpn&&UPGRADES[u.id].wpn.need==='TL'&&!u.gone);const t=has('TL').targets.map(ship).sort((a,b)=>remaining(a)-remaining(b));if(w||(!shots.length&&!threats.length))return ['TL',t[0].id]}
   if(has('CL')&&!shots.length&&threats.length)return ['CL'];
   if(threats.length&&has('E'))return ['E'];if(has('F'))return ['F'];if(has('E'))return ['E'];if(has('TL'))return ['TL',has('TL').targets[0]];
-  const other=acts.find(a=>!['BR','BO','EH','DD','PM','SB','PA','EX','BN'].includes(a.a)&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
+  const other=acts.find(a=>!['BR','BO','EH','DD','PM','PN','PC','SA','SB','PA','EX','BN'].includes(a.a)&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
 // a free action someone offers this ship; null declines
 function aiFree(s,acts,why){if(why==='tarn'){// after attacking: only move if it gets clearly safer or lines up a better position
     const here={x:s.x,y:s.y,h:s.h};const v=p=>enemiesOf(s).reduce((t,e)=>t-threatTo(e,e,s,p),0);let best=null,bv=v(here)+.2;
@@ -97,27 +99,32 @@ function aiFerro(s){return !weaponsFor(s).length&&enemiesOf(s).some(e=>threatTo(
 function aiPrey(s,d){return remaining(d)<=3}// stress is worth it when the extra die may finish the target
 function aiOrrin(y,s){return y.stress===0}// take a friend's stress only while unstressed
 function aiBrakk(d,c,faceup){const D=DAMAGE[c];if(hullDmg(d)+(faceup&&D.k==='direct'?2:1)>=d.hull)return true;return faceup&&critRank(c)>=2}// save it for a nasty crit or a killing blow
-function critRank(c){return ({direct:5,cockpit:4,blinded:3,weak:3,engine:2,frame:2,fire:2,noact:2,wounded:2,breach:2,stunned:1}[DAMAGE[c].k]||1)}
+function critRank(c){return ({direct:5,cockpit:4,noatk:4,faceup:3,weak2:3,noact2:3,loose:2,shaken:1,stunned2:1,blinded:3,weak:3,engine:2,frame:2,fire:2,noact:2,wounded:2,breach:2,stunned:1}[DAMAGE[c].k]||1)}
 function aiMaarek(three){let b=0;three.forEach((c,i)=>{if(critRank(c)>critRank(three[b]))b=i});return b}
 // dice the computer rerolls: blanks, and focus results it can't turn into anything
 function aiRerollAtk(s,pool,max){const A=G.atk,d=ship(A.d);const canF=(s.focus>0&&!pilotHas(d,'hex'))||(s.flags.dead&&!A.used.includes('dead'));
   const bad=i=>A.dice[i]==='blank'||(A.dice[i]==='focus'&&!canF);return pool.filter(bad).sort((a,b)=>(A.dice[a]==='blank'?0:1)-(A.dice[b]==='blank'?0:1)).slice(0,max)}
-function aiRerollDef(d,pool){const A=G.atk;const b=pool.find(i=>A.def[i]==='blank');if(b!=null)return [b];const f=pool.find(i=>A.def[i]==='focus');if(f!=null&&!d.focus)return [f];return []}
+function aiRerollDef(d,pool,max){const A=G.atk;if(max>1)return pool.filter(i=>A.def[i]==='blank'||A.def[i]==='focus'&&!d.focus).slice(0,max);const b=pool.find(i=>A.def[i]==='blank');if(b!=null)return [b];const f=pool.find(i=>A.def[i]==='focus');if(f!=null&&!d.focus)return [f];return []}
 function aiSlipDie(pool){const A=G.atk;const c=pool.find(i=>A.dice[i]==='crit');if(c!=null)return [c];const h=pool.find(i=>A.dice[i]==='hit');return [h!=null?h:pool[0]]}
 function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',c[0]]}let ws=weaponsFor(s);if(s.dmg.some(x=>x.up&&DAMAGE[x.c].k==='blinded'))ws=ws.filter(w=>w.k==='P');// blinded: no discard-to-fire or lock-spending weapon, the primary clears the card
-  if(!ws.length)return ['skip'];let best=null,bv=0;
+  let best=null,bv=0;
   for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);
     let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;// keep one-shot weapons for good shots
     if(v>bv){bv=v;best=[w.k,t.id]}}
+  // the feedback rig: when it kills, or when there is nothing to shoot and the ship can take it
+  {const f=feedTargets(s).map(ship).sort((a,b)=>remaining(a)-remaining(b))[0];if(f&&remaining(s)>1&&(remaining(f)<=1||!best&&remaining(s)>3))return ['feedback',f.id]}
   return best||['skip']}
-function aiAmod(){const A=G.atk,s=ship(A.a);const mods=atkMods();const has=k=>mods.find(m=>m.k===k);
-  for(const k of ['horace','wailer','joren','krell','iveth','hunter','lone'])if(has(k)&&aiRerollAtk(s,rerollPool(k),rerollMax(k)).length)return k;
+function aiAmod(){const A=G.atk,s=ship(A.a);const mods=atkMods();const has=k=>mods.find(m=>m.k===k);if(has('dust'))return 'dust';
+  {const h=cnt(A.dice,'hit')+cnt(A.dice,'crit')+(has('focus')?cnt(A.dice,'focus'):has('calc')?1:0);if(has('corr')&&h<2&&!has('tl'))return 'corr'}
+  for(const k of ['horace','wailer','joren','krell','iveth','hunter','lone','dorn'])if(has(k)&&aiRerollAtk(s,rerollPool(k),rerollMax(k)).length)return k;
   if(has('jax')&&cnt(A.dice,'hit')+cnt(A.dice,'crit')<A.dice.length/3)return 'jax';
   if(has('tl')&&aiRerollAtk(s,rerollPool('tl'),99).length)return 'tl';
-  for(const k of ['harrow','vika','halden','ansel','gutter','hired','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
-  if(has('focus'))return 'focus';return 'done'}
+  if(has('omend')&&cnt(A.dice,'hit')+cnt(A.dice,'crit')<A.dice.length)return 'omend';
+  if(has('wired')&&!has('focus')&&!has('rafe'))return 'wired';
+  for(const k of ['rafe','harrow','vika','halden','ansel','gutter','hired','h2c','b2h','b2f','rook','f2c','dead'])if(has(k))return k;
+  if(has('guide')&&!has('focus'))return 'guide';if(has('esme')&&!has('focus'))return 'esme';if(has('calc')&&cnt(A.dice,'focus')===1)return 'calc';if(has('focus'))return 'focus';return 'done'}
 function aiDmod(){const A=G.atk,d=ship(A.d);const mods=defMods();const r=preview(A);if(r.hits+r.crits===0)return 'done';
-  for(const k of ['instr','ibtd','lone'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='kael'))return 'kael';
+  if(mods.find(m=>m.k==='rafe'))return 'rafe';if(mods.find(m=>m.k==='wired')&&!d.focus)return 'wired';for(const k of ['instr','ibtd','lone','dorn','ophel'])if(mods.find(m=>m.k===k)&&aiRerollDef(d,defPool(k)).length)return k;if(mods.find(m=>m.k==='dust'))return 'dust';if(mods.find(m=>m.k==='reflex'))return 'reflex';if(mods.find(m=>m.k==='kael'))return 'kael';
   const incoming=r.hits+r.crits;
   if(mods.find(m=>m.k==='focus')&&(d.fired||incoming>=1))return 'focus';if(mods.find(m=>m.k==='evade'))return 'evade';return 'done'}
 function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const k=sideToAct();if(k<0||isHuman(k))return;

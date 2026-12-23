@@ -168,6 +168,7 @@
   }
   // ---------- rivals: four people with a face ----------
   function portrait(i) {
+    var own = root.OHJ && root.OHJ.portrait(i); if (own) return own;
     var P = [['#2a9d94', '#c98a5c', '#2a1a22'], ['#8462cf', '#8a5432', '#e9e3cf'], ['#d99a1c', '#f0c49a', '#a8432a'], ['#3b7dd8', '#5d3a26', '#1b1320']][(i - 1) % 4], sk = P[1], hr = P[2], k = '#2a1a22';
     var hair = ['<path d="M13 24q-2-16 12-17t13 16l-4-7q-8 1-13-2-5 3-8 10z" fill="' + hr + '"/>', '<path d="M12 26q-3-20 13-20t13 20q-2-10-6-12-8 4-14 0-5 4-6 12z" fill="' + hr + '"/><circle cx="25" cy="5" r="5" fill="' + hr + '"/>', '<path d="M12 23q0-15 13-16 13 1 13 16l-3-5H15z" fill="' + hr + '"/><path d="M15 30q10 14 20 0l-1 9q-9 7-18 0z" fill="' + hr + '"/>', '<path d="M11 21q1-14 14-14t14 14z" fill="#d9a21b"/><path d="M8 21h34v3H8z" fill="#8a5f10"/>'][(i - 1) % 4];
     return '<svg class="por" viewBox="0 0 50 50" aria-hidden="true"><rect width="50" height="50" fill="' + P[0] + '"/><path d="M4 50q2-14 21-14t21 14z" fill="' + k + '"/><path d="M19 36l6 8 6-8z" fill="#fbe9c4"/><ellipse cx="25" cy="24" rx="11" ry="13" fill="' + sk + '"/>' + hair + '<g class="eyes"><circle cx="20.5" cy="24" r="1.6" fill="' + k + '"/><circle cx="29.5" cy="24" r="1.6" fill="' + k + '"/></g><path d="M21 31q4 2.500 8 0" fill="none" stroke="' + k + '" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -176,7 +177,7 @@
   var HEX = 'M0-11L9.53-5.500V5.500L0 11-9.53 5.500V-5.500z';
   function inner(id) { return root.OHPIC.pic(id || 'p050').replace(/^<svg[^>]*>|<\/svg>$/g, ''); }
   // each special tile has its own ground and its own thing on it: ground, motif, place, size
-  var SPECIAL = { p002: ['#d98c4a', 'stall', '0 5', .27], p008: ['#7d6a9c', 'drill', '0 6', .27], p058: ['#c9b48a', 'obelisk', '0 6', .27], p062: ['#4a4d3c', 'smoke', '0 5', .24], p090: ['#b7cf7a', 'moth', '0 6', .27], p125: ['#8d97a3', 'factory', '0 5', .28], p171: ['#5a2f3a', 'volcano', '0 5', .25], p184: ['#a88a66', 'cart', '0 5', .29], p191: ['#1f5f86', 'vents', '0 5', .27], p198: ['#a3b7a0', 'cairn', '0 7', .38] };
+  var SPECIAL = { p002: ['#d98c4a', 'stall', '0 5', .27], hub: ['#6d7f8c', 'dish', '0 6', .27], p008: ['#7d6a9c', 'drill', '0 6', .27], p058: ['#c9b48a', 'obelisk', '0 6', .27], p062: ['#4a4d3c', 'smoke', '0 5', .24], p090: ['#b7cf7a', 'moth', '0 6', .27], p125: ['#8d97a3', 'factory', '0 5', .28], p171: ['#5a2f3a', 'volcano', '0 5', .25], p184: ['#a88a66', 'cart', '0 5', .29], p191: ['#1f5f86', 'vents', '0 5', .27], p198: ['#a3b7a0', 'cairn', '0 7', .38] };
   function tile(t, card) {
     if (card === 'p049' && t === 'city') return tile('city') + '<path d="M-7 7.200q1.750-2 3.500 0t3.500 0 3.500 0 3.500 0" fill="none" stroke="#7cc6e2" stroke-width="1.500"/>';   // the eleventh: a city on the shore
     var h = function (f) { return '<path d="' + HEX + '" fill="' + f + '" stroke="#2a1a22" stroke-width=".6"/>'; }, M = root.OHPIC.M;

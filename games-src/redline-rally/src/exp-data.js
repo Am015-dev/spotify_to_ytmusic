@@ -52,6 +52,6 @@ EVENTS.push(
   { id: 'e18', exp: 2, season: 5, race: 4, track: 'dune', name: 'Boiling Point', spon: 1, press: [2], fx: { laps: 1, lapheat: 1 }, txt: 'One lap more. After each lap you lose 1 heat for the rest of the race.' },
   { id: 'e19', exp: 3, season: 6, race: 1, track: 'riviera', name: 'Narrow Streets', spon: 1, press: [4], fx: { slipless: 1 }, txt: 'Every slipstream is 1 space shorter.' },
   { id: 'e20', exp: 3, season: 6, race: 2, track: 'wood', name: 'Easy Start', spon: 1, press: [3], fx: { calmstart: 1 }, txt: 'All your Stress cards start in your discard.' },
-  { id: 'e21', exp: 3, season: 6, race: 3, track: 'lagoon', name: 'The Crowd Roars', spon: 0, press: [], fx: { crossB: { corner: 1, n: 2 } }, txt: 'Every lap, the first 2 cars over corner 2 get a sponsor card.' },
+  { id: 'e21', exp: 3, season: 6, race: 3, track: 'lagoon', name: 'The Crowd Roars', spon: 0, press: [], fx: { crossB: { corner: 1, n: 2 } }, txt: 'Every lap, the first 2 cars over corner B get a sponsor card.' },
   { id: 'e22', exp: 3, season: 6, race: 4, track: 'ochre', name: 'Ask the Mechanics', spon: 1, press: [1], fx: { tune: 1 }, txt: 'Before the race you choose: 1 heat and 1 stress more, or 1 of each less.' }
 );

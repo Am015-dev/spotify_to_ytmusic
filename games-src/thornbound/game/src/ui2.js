@@ -8,7 +8,7 @@ const REGBOX=LANE.map(y=>({x:98,y,w:804,h:LANEH,lab:[500,y+27]}));
 const slotW=()=>UI.phone?44:38,slotH=()=>UI.phone?62:54,CARDH=118;
 function seatX(s){const n=G.np,w=Math.min(190,440/n);return 500+(s-(n-1)/2)*w}
 const cardY=r=>LANE[r]+52,sumY=r=>LANE[r]+176;
-function mapOpts(){const L=[0,1,2,3,4,5].map(i=>({id:LOCID[i],name:LOCN[i],type:LOC_TYPE[i],x:LOCPOS[i][0],y:LOCPOS[i][1],links:[LOCID[i^1],'throne']}));
+function mapOpts(){const L=[0,1,2,3,4,5].map(i=>({id:LOCID[i],name:LOCN[LK(i)],type:LOC_TYPE[LK(i)],x:LOCPOS[i][0],y:LOCPOS[i][1],links:[LOCID[i^1],'throne']}));
   return {players:G.pl.map(p=>({faction:FK[p.fac],name:p.name})),locations:L,w:1000,h:BH,trackLen:40,compact:!!UI.phone,quality:(UI.lowGfx||UI.phone)?'low':undefined,seed:7,onTap:mapTap,backs:UI.lowGfx?null:Object.fromEntries(Object.entries(TB_BACK).map(([k,f])=>[k,'media/'+f+'.webp'])),throne:{x:172,y:COURT+80,h:148},roundAt:[336,COURT+66]}}
 function buildMap(){const wrap=$('#mapwrap');if(!wrap)return;
   let box=$('#mapbox');if(!box){box=document.createElement('div');box.id='mapbox';wrap.appendChild(box)}
@@ -23,7 +23,7 @@ function buildMap(){const wrap=$('#mapwrap');if(!wrap)return;
   MAP.pan=document.createElementNS(NSS,'g');MAP.pan.setAttribute('class','tbx-pan');svg.insertBefore(MAP.pan,svg.querySelector('.tb-m-throne'));
   MAP.ov=document.createElementNS(NSS,'g');MAP.ov.setAttribute('class','tbx-ov');MAP.ov.setAttribute('pointer-events','none');svg.appendChild(MAP.ov);
   MAP.sg=document.createElementNS(NSS,'g');MAP.sg.setAttribute('class','tbx-selname');MAP.sg.setAttribute('pointer-events','none');svg.appendChild(MAP.sg);
-  svg.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('.tb-loc'))return;if(!G||!UI.started)return;const g=t.closest('[data-reg]');if(g){regionTap(+g.getAttribute('data-reg'));return}
+  svg.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('.tb-loc,.briar'))return;if(!G||!UI.started)return;const g=t.closest('[data-reg]');if(g){regionTap(+g.getAttribute('data-reg'));return}
     // a card redrawn under the finger loses its element: the spot on the board still counts
     const p=mapPt(e.clientX,e.clientY),r=p?REGBOX.findIndex(b=>p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h):-1;if(r>=0&&!t.closest('.tb-throne'))regionTap(r)});
   drawPanels();relayoutSlots();
@@ -77,7 +77,7 @@ function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].len
   if(down.length){const st={count:down.length,faceDown:true};const mine=down.find(id=>id>=0);if(mine!=null&&s===vs()){st.card=cardSpec(mine);st.mineId=mine}return st}
   return null}
 function renderMap(){if(!G||!UI.started)return;const wrap=$('#mapwrap');if(!wrap)return;
-  const sig=G.pl.map(p=>p.fac).join()+'|'+(UI.phone?1:0);
+  const sig=G.pl.map(p=>p.fac).join()+'|'+(UI.phone?1:0)+(G.map||'');
   if(!MAP.m||MAP.sig!==sig||UI.mapReset){buildMap();UI.mapReset=false}
   const m=MAP.m,V=UI.V;if(MAP.pbs!==UI.bs){MAP.pbs=UI.bs;drawPanels()}
   MAP._rn='';syncRound();
@@ -103,13 +103,13 @@ function sealOf(seat){const c=fcol(seat)||'';const m=/^#([0-9a-f]{6})$/i.exec(c)
 const PAWN='M0 -46C13 -46 21 -37 21 -26C21 -18 17 -12 11 -8C24 2 32 20 34 40H-34C-32 20 -24 2 -11 -8C-17 -12 -21 -18 -21 -26C-21 -37 -13 -46 0 -46Z';
 function pawnSVG(col,n,px){return '<svg class="pawn" width="'+px+'" height="'+px+'" viewBox="-44 -50 88 94" aria-hidden="true"><path d="'+PAWN+'" fill="'+col+'" stroke="#fff3c4" stroke-width="5"/>'+(n==null?'':'<text y="32" text-anchor="middle" font-family="'+TBKit.fonts.display+'" font-weight="700" style="font-size:40px!important" fill="#fff">'+n+'</text>')+'</svg>'}
 function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=[],F=TBKit.fonts.display,fs=Math.max(36,Math.ceil((UI.phone?14.5:16.5)*1000/(UI.bs||360)));
-  for(let l=0;l<6;l++){const p=m.locPos(LOCID[l]),inf=DD.LOCS[l][2],side=l%2?1:-1;
+  for(let l=0;l<6;l++){const p=m.locPos(LOCID[l]),inf=DD.LOCS[LK(l)][2],side=l%2?1:-1;
     // what the Location pays: a gold Influence coin on its outer shoulder
     f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y-36)+')"><circle r="34" fill="#f0c860" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#2a1608">+'+inf+'</text></g>');
     // the Favour disc waits on its Location until somebody takes it
-    if(l===2&&V.fav.h<0&&taught('favour'))f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
+    if(LK(l)===2&&V.fav.h<0&&taught('favour'))f.push('<g transform="translate('+(p.x+54)+' '+(p.y-36)+') scale(3.2)"><circle r="10.5" fill="#7c1b2c" stroke="#fff3c4" stroke-width="1.4"/><path d="M0 -7.5 L2.1 -2.2 7.5 -2.2 3.2 1.4 4.8 6.6 0 3.4 -4.8 6.6 -3.2 1.4 -7.5 -2.2 -2.1 -2.2Z" fill="#ffd86a"/></g>');
     const kl=V.loc[l].kc.length;if(kl)f.push('<g transform="translate('+(p.x+side*52)+' '+(p.y+26)+')"><rect x="-22" y="-24" width="44" height="48" rx="7" fill="#f0dfb2" stroke="#4a3208" stroke-width="4"/><text y="'+Math.round(fs*.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#3a1a0c" font-family="'+F+'">K</text></g>');
-    const w=LOCN[l].split(' '),lines=w.length>1?[w[0],w.slice(1).join(' ')]:w;
+    const w=LOCN[LK(l)].split(' '),lines=w.length>1?[w[0],w.slice(1).join(' ')]:w;
     f.push('<g class="locname">'+lines.map((t,i)=>'<text x="'+p.x+'" y="'+Math.round(p.y+58-(fs-36)*.6+fs*.76+i*fs*.92)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="#3a1a0c"'+(t.length*fs*.7>174?' textLength="174" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(t)+'</text>').join('')+'</g>')}   // a long name is set narrower: it stays on its region and clear of the pawns
   // fight order: a flag beside the region's name
   for(let r=0;r<3;r++){let ci=V.cord?V.cord.indexOf(r):-1;const oi=(UI.ord||[]).indexOf(r);if(oi>=0&&G.q&&G.q.kind==='clashOrder')ci=oi;
@@ -117,6 +117,10 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
       f.push('<g transform="translate('+(500-REG[r].replace(/^The /,'').length*Math.max(38,fs)*.33-36)+' '+(LANE[r]+26)+')"><path d="M-26 -23H26V16L0 26L-26 16Z" fill="'+(cur?'#f0c860':done?'#5a5048':'#7c1b2c')+'" stroke="#3a1a0c" stroke-width="3"/><text y="'+Math.round(fs*.32)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="'+(cur?'#2b1808':'#fff')+'">'+(ci+1)+'</text></g>')}
     for(let s=0;s<G.np;s++){const sp=V.pl[s].supp,cnt=sp.r[r]+sp.x[r];if(!cnt)continue;
       f.push('<g class="tbx-sup" data-seat="'+s+'" transform="translate('+Math.round(seatX(s)+(G.np>2?48:80))+' '+(cardY(r)+66)+')"><path d="'+PAWN+'" fill="'+fcol(s)+'" stroke="#fff3c4" stroke-width="5"/><text y="32" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#fff" font-family="'+F+'">'+cnt+'</text></g>')}}
+  // solo: a Briar beside the region's name (the Thorns work here), and the tier on the back of each face-down card of the Bramble (3 gold, 2 silver, 1 bronze pips)
+  if(V.sim)for(let r=0;r<3;r++){if(V.sim.briar[r])f.push('<g class="briar" data-a="rival" data-s="'+V.sim.s+'" pointer-events="all" transform="translate('+Math.round(500+REG[r].replace(/^The /,'').length*Math.max(38,fs)*.33+40)+' '+(LANE[r]+22)+')"><circle r="27" fill="#4e5f22" stroke="#fff3c4" stroke-width="4"/><path d="M-17 11C-7 -13 8 13 17 -11M-9 1L-14 -9M0 0L3 -13M8 2L12 13" fill="none" stroke="#f3eec4" stroke-width="5" stroke-linecap="round"/></g>');
+    const mineS=id=>ownerOf(id)===V.sim.s,t=V.reg[r].down.some(mineS)&&!V.reg[r].up.some(mineS)?V.sim.tiers.down[r][0]:0;
+    if(t)f.push('<g class="tier" transform="translate('+Math.round(seatX(V.sim.s))+' '+(cardY(r)+24)+')">'+Array.from({length:t},(_,i)=>'<circle cx="'+((i-(t-1)/2)*25)+'" r="11" fill="'+['','#c07a3a','#dfe3e6','#ffcf4a'][t]+'" stroke="#1f1408" stroke-width="4"/>').join('')+'</g>')}
   regionChips(f);
   // steady rings round what the rivals changed since my last move
   {const K=rivalMarks(),ring=(x,y,w,h,s,rx)=>{for(const [c,k] of [[fcol(s),9],['#fff3c4',16]])f.unshift('<rect class="tb-mark" pointer-events="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="none" stroke="'+c+'" stroke-width="'+k+'"/>')};
@@ -127,7 +131,7 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
 function supFly(){const now={},V=UI.V;for(let r=0;r<3;r++)for(let s=0;s<G.np;s++)now[r+'|'+s]=V.pl[s].supp.r[r]+V.pl[s].supp.x[r];const was=MAP.supPrev;MAP.supPrev=now;if(!was||!ANIM||UI.noAnim||typeof flyEl!=='function')return;
   for(const k in now)if(now[k]>(was[k]||0)){const [r,s]=k.split('|').map(Number),from=typeof seatEl==='function'&&seatEl(s);if(!from)continue;const f=from.getBoundingClientRect(),p=mapToClient(seatX(s)+(G.np>2?48:80),cardY(r)+66);flyEl(pawnSVG(fcol(s),now[k]-(was[k]||0),36),{left:f.left+f.width/2-18,top:f.top+f.height/2-18,width:36,height:36},{left:p.x-18,top:p.y-18,width:36,height:36},{ms:900})}}
 // the caption's place lights up on the board: the region that fights, or the region / Location the line names
-function evMark(){const m=MAP.m,c=UI.card;if(!m||!MAP.pan)return;let r=-1,l=-1;if(c&&c.kind==='event'&&c.ev.t==='clash')r=c.ev.r;else if(c&&c.kind==='news'&&c.items&&c.items[0]){const t=c.items[0].text||'';l=LOCN.findIndex(n=>t.indexOf(n)>=0);if(l<0)r=REG.findIndex(n=>t.indexOf(n.replace(/^The /,''))>=0)}
+function evMark(){const m=MAP.m,c=UI.card;if(!m||!MAP.pan)return;let r=-1,l=-1;if(c&&c.kind==='event'&&c.ev.t==='clash')r=c.ev.r;else if(c&&c.kind==='news'&&c.items&&c.items[0]){const t=c.items[0].text||'';l=LOCN.findIndex(n=>t.indexOf(n)>=0);if(l>=0&&G.map)l=G.map.indexOf(l);if(l<0)r=REG.findIndex(n=>t.indexOf(n.replace(/^The /,''))>=0)}
   for(let i=0;i<6;i++){const g=m.locEl(LOCID[i]);if(g)g.classList.toggle('ev',i===l)}
   MAP.pan.querySelectorAll('[data-reg]').forEach(g=>g.classList.toggle('ev',+g.getAttribute('data-reg')===r))}
 function setHl(ids,regs,rec){MAP.hl=ids||[];MAP.hlR=regs||[];MAP.rec=rec||{};applyHl()}

@@ -95,7 +95,21 @@
   }
  },
  "short-fuse": {
-  "start": [],
+  "start": [
+   "[data-a=\"start\"]"
+  ],
+  "play": "Play: job 1, a crew of three (you and two computer mates on Normal)",
+  "line": "#say",
+  "lit": "#tb .tile.glow,#tb .plate.glow",
+  "can": "#tb .eqk.glow",
+  "go": "#tray .chip,#mine .chip",
+  "pop": "#cover:not([hidden]) .card2",
+  "popline": ".bgoal",
+  "pri": ".go",
+  "skip": "^(menu|hint|undo|notes|✕)",
+  "mine": "!!G&&UI.started&&!G.over&&!UI.brief&&!!UI.V&&decider()===UI.V.seat",
+  "move": "[G.turn,(G.hist||[]).length]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "setSeed(seed);newGame({np:3,mission:1,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});return {}",
    "mine": "sideToAct()===0",
@@ -173,7 +187,20 @@
   }
  },
  "crown-city-smash": {
-  "start": [],
+  "start": [
+   "[data-start=\"solo\"]"
+  ],
+  "play": "Play now: you against three computer monsters",
+  "line": "#bpc:not([hidden]),#bline:not(.hid)",
+  "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
+  "go": "#pacts .btn,#choice:not(.hidden) .btn",
+  "pop": "#choice:not(.hidden):has(.intro)",
+  "popline": ".aim",
+  "skip": "^(menu|hint|undo|new here)",
+  "pri": ".primary",
+  "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
+  "move": "[G.round,G.active,G.phase]",
+  "over": "!!G&&!!G.winner",
   "sim": {
    "setup": "window.__Q=[];window.setTimeout=function(f){__Q.push(f);return 0};window.clearTimeout=function(){};window.setInterval=function(){return 0};schedule=function(){};aiWait=function(){return false};render=function(){};try{ANIM=0;AIDELAY=0}catch(e){}",
    "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {}",
@@ -185,6 +212,104 @@
    "over": "!!G.winner",
    "won": "G.winner==='P1'",
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
+  }
+ },
+ "hollowbough": {
+  "play": "Play: a whole game against one computer player, all extra boxes off",
+  "start": [
+   "[data-a=\"play\"]"
+  ],
+  "line": "#prompt",
+  "lit": "#bd .glow,#acts .glow,[data-a=\"tm\"]",
+  "go": "#acts .btn,#acts button",
+  "pop": "#pc:not([hidden]),#rivalhold",
+  "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|pass|skip to)",
+  "mine": "typeof G!=='undefined'&&G&&G.phase!=='over'&&(!!document.getElementById('rivalhold')||UI.cards.length>0||(!UI.hold&&!UI.animBusy&&HB.actor(G)>=0&&!G.players[HB.actor(G)].ai))",
+  "move": "[G.turn,G.cur]",
+  "over": "G&&G.phase==='over'",
+  "sim": {
+   "init": "({G:HB.newGame({players:[{name:'A',ai:level},{name:'B',ai:level}],seed:seed}),me:seed%2})",
+   "mine": "HB.actor(S.G)===S.me",
+   "legal": "var a=HB.moves(S.G,S.me),b=a.filter(function(m){return m.type!=='pass'});return b.length?b:a",
+   "rival": "HB.AI.choose(S.G,1-S.me,level)",
+   "hint": "HB.AI.choose(S.G,S.me,'coach')",
+   "apply": "HB.apply(S.G,m);return 0",
+   "over": "S.G.phase==='over'",
+   "won": "S.G.over.winner===S.me"
+  }
+ },
+ "via-tessera": {
+  "line": [
+   "#prompt"
+  ],
+  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
+  "lit": [
+   "#map .colhit.glow",
+   "#map .slothit",
+   "#map .city.glow .hit",
+   "#map .prov.glow .hit",
+   "#map .cell.glow .hit"
+  ],
+  "go": [
+   "#acts .btn"
+  ],
+  "pop": [
+   "#sheet:not([hidden])"
+  ],
+  "pri": ".glow,.pri",
+  "skip": [
+   "Rules",
+   "Menu",
+   "Goals",
+   "Cards",
+   "Lessons",
+   "Undo",
+   "?"
+  ],
+  "start": [
+   "#tvs"
+  ],
+  "play": "two players, small map, Normal",
+  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "move": "G.turn",
+  "over": "!!G&&G.phase!=='play'",
+  "sim": {
+   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2})}",
+   "mine": "VT.sideToAct(S.G)===0",
+   "legal": "return VT.validMoves(S.G)",
+   "rival": "VAI.choose(S.G,level)",
+   "hint": "VAI.choose(S.G,'normal')",
+   "apply": "VT.performMove(S.G,m);return 0",
+   "over": "S.G.phase==='end'",
+   "won": "VT.winner(S.G)===0"
+  }
+ },
+ "ochre-horizon": {
+  "play": "Play: the full game, as offered (you and one computer player on Normal, no extra box)",
+  "start": [
+   "[data-do=\"quick\"]",
+   "[data-do=\"start\"]"
+  ],
+  "line": "#lt",
+  "lit": "#hand .card.can,#map .hex.tgt,#mat .well.ready,#right [data-std]:not(.gone),#left [data-mile].ready",
+  "litjs": "[].slice.call(document.querySelectorAll('#right [data-mine]')).filter(function(e){return e.querySelector('.ac')&&!e.classList.contains('used')&&!UI.win})",
+  "go": "#lb button",
+  "pop": "#win",
+  "pri": ".go,[data-play],[data-act],[data-claim],[data-fund],[data-stdgo],.dc,.opt",
+  "skip": "^(menu|hint|ask for|undo|rules|close|table|look at|show again|back|not yet|the plain|plan)",
+  "mine": "UI.on&&!UI.busy&&OH.sideToAct()===0&&!OH.G.over",
+  "move": "[OH.G.gen,OH.G.phase,OH.G.acts,OH.G.pl[0].passed]",
+  "over": "OH.G.over",
+  "state": "OH.G",
+  "sim": {
+   "init": "OH.newGame({seed:seed,players:2});return {}",
+   "mine": "OH.sideToAct()===0",
+   "legal": "var P=OH.G.pl[0],L=OH.validMoves(),pick=function(a,n){return a.filter(function(){return Math.random()<.45}).slice(0,Math.max(0,n))};if(L[0].t==='buy'){var o=[];for(var i=0;i<6;i++)o.push({t:'buy',ids:pick(P.research,Math.floor(P.mc/3))});return o}if(L[0].t==='setup')return L.concat(L).map(function(m){return Object.assign({},m,{buy:pick(P.offer.cards,6)})});return L",
+   "rival": "OHAI.decide(level)",
+   "hint": "OHAI.suggest()",
+   "apply": "return OH.performMove(m)",
+   "over": "OH.G.over",
+   "won": "OH.G.winners.indexOf(0)>=0"
   }
  }
 }

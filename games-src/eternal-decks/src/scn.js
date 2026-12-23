@@ -16,7 +16,7 @@
   GXS.add({ id: 'ed-board', name: 'Stage A table', ask: 'Can you see where a card can go?', when: ready,
     setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); },
     checks: [{ kind: 'visible', sel: '.plaque.up', name: 'Up row' }, { kind: 'visible', sel: '.plaque.river', name: 'River' }, { kind: 'visible', sel: '.starboard', name: 'Star board' },
-      { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
+      { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /Fill a row/i, name: 'one line' },
       { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || 'no glow'; } }] });
 
   GXS.add({ id: 'ed-hint', name: 'Hint', ask: 'Does the bulb point at one card and say why?', when: ready,
@@ -154,7 +154,7 @@
   var next = { kind: 'play', name: 'Go on', snap: function () { return F().stage; }, steps: [{ sel: '[data-card="next"]' }], idle: idle };
   function go(n) { return Object.assign({}, next, { verify: function (a, b) { return b === n || 'stage ' + b; } }); }
   GXS.add({ id: 'ed-first-1', name: 'First game, stage 1', ask: 'The whole table: is the aim clear, and what to do first?', when: fOk, setup: function () { clean(); return wait(300); },
-    checks: [{ kind: 'text', sel: '#bd', re: /Together, win 4 stars before anyone (is|gets) stuck/i, name: 'the aim' }, { kind: 'fn', name: 'the whole real table', fn: whole },
+    checks: [{ kind: 'text', sel: '#bd', re: /Together, win 4 stars before anyone runs out/i, name: 'the aim' }, { kind: 'fn', name: 'the whole real table', fn: whole },
       { kind: 'fn', name: 'everything that wins a Star is lit', fn: function () { var n = document.querySelectorAll('#bd .aim').length; return n >= 6 || n + ' lit'; } },
       { kind: 'fn', name: 'a real choice', fn: function () { var c = {}, M = EDUI.h.moves(); M.forEach(function (m) { c[m.card] = 1; }); return Object.keys(c).length >= 3 && M.length >= 6 || Object.keys(c).length + ' cards, ' + M.length + ' moves'; } },
       { kind: 'play', name: 'a card lands', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === 1 || 'row ' + b; } }, { kind: 'visible', sel: '[data-undo]', name: 'Undo' },
@@ -169,9 +169,9 @@
   GXS.add({ id: 'ed-practise', name: 'Practise one rule', ask: 'Does the right card end the exercise, and is my game back afterwards?', when: fOk, setup: function () { base({ hand: [N(2, 'red'), N(5, 'blue'), N(4, 'red')] }); EDUI.was = JSON.stringify(G()); F().start(0); return wait(200); },
     checks: [{ kind: 'play', name: 'green 4 fits beside blue 7', snap: function () { return G().rows[2].cards.length; }, steps: [{ sel: function () { return document.querySelectorAll('[data-hand]')[2]; } }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return (b === 2 && !!F().card) || 'row ' + b; } },
       { kind: 'fn', name: 'back to the same game', fn: function () { document.querySelector('[data-card="close"]').click(); return JSON.stringify(G()) === EDUI.was || 'game changed'; } }] });
-  GXS.add({ id: 'ed-journey', name: 'Journey chapter 1', ask: 'Does the Journey open a 2-player table with the chapter setup?', when: function () { return ready() && window.GXC && window.EDJ; },
-    setup: function () { try { localStorage.removeItem('gns-campaign-eternal-decks'); } catch (e) { } GXC.open(); return wait(500).then(function () { var b = [].filter.call(document.querySelectorAll('.gxc button'), function (x) { return /First Lanterns/.test(x.textContent); })[0]; b && b.click(); return wait(500); })
-      .then(function go(n) { n = n || 0; if (EDJ.mode === 'journey' || n > 6) return wait(300); var p = [].filter.call(document.querySelectorAll('.gxc button'), function (x) { return /^(Play|Start|Skip|Next|Begin)/.test(x.textContent.trim()); })[0]; p && p.click(); return wait(500).then(function () { return go(n + 1); }); }); },
-    checks: [{ kind: 'fn', name: 'chapter table set up', fn: function () { var g = G(); return (EDJ.mode === 'journey' && !!GXC.active() && g.np === 2 && g.bonus.length === 3 && g.favors === 3 && !g.over) || JSON.stringify({ m: EDJ.mode, np: g.np, b: g.bonus.length }); } },
-      { kind: 'fn', name: 'nine chapters, harder setups later', fn: function () { var c = window.CAMPAIGN.chapters; return (c.length === 9 && c[0].setup.gentle && c[6].setup.level === 'standard' && c[8].setup.level === 'expert') || 'curve'; } }] });
+  GXS.add({ id: 'ed-journey', name: 'Journey stop 1', ask: 'Does the Journey open a 2-player practice table with Wren?', when: function () { return ready() && window.GXC && window.EDJ && window.GXJ; },
+    setup: function () { try { localStorage.removeItem('gns-campaign-eternal-decks'); } catch (e) { } GXC.open(); return wait(300).then(function () { document.querySelector('.gxj-call .gxj-go').click(); return wait(200); }).then(function () { document.querySelector('.gxj-row .gxj-go').click(); return wait(300); })
+      .then(function () { var s = document.querySelector('.gxs-skip'); if (s) s.click(); return wait(400); }).then(function () { var s = document.querySelector('.gxs-skip'); if (s) s.click(); return wait(400); }); },
+    checks: [{ kind: 'fn', name: 'stop 1 is set up', fn: function () { var g = G(); return (EDJ.mode === 'journey' && !!GXC.active() && g.np === 2 && g.mode === 'practice' && !g.over) || JSON.stringify({ m: EDJ.mode, np: g.np, mode: g.mode }); } },
+      { kind: 'fn', name: '18 stops, old nights keep their ids', fn: function () { var c = window.CAMPAIGN.chapters.map(function (x) { return x.id; }); return (c.length === 18 && [1, 2, 3, 4, 5, 6, 7, 8, 9].every(function (n) { return c.indexOf('c' + n) >= 0; }) && c[17] === 'c9') || c.join(); } }] });
 })();

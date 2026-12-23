@@ -155,7 +155,7 @@ const c0='#dff6ff';
 function cardArt(kind,id){const h=hash(kind+id);
   if(X[id])return back2(LAIR[id][0],h)+LAIR[id][1]()+fig2(X[id]('stand',100,210,h%3),146,id==='bear'||id==='murmur'?190:192,.82,1);
   if(HALL[id]&&HALL[id][0]!=='dragon'){const q=HALL[id],v=V[q[0]];return back2(v?NIGHT[q[0]]:q[0],h)+(v?q[1]()+fig2(v('stand',100,210),150,194,.8):q[1]())}if(HALL[id])id='dragon';
-  if(id==='dragon')return back2(NIGHT[id],h)+G(150,190,0,Q.gold(2.4,4))+`<g transform="translate(290 -8) scale(-.52 .52)">${V.dragon('stand')}</g>`;
+  if(id==='dragon'||id==='rattle')return back2(NIGHT[id],h)+G(150,190,0,id==='rattle'?Q.bones(1.6):Q.gold(2.4,4))+`<g transform="translate(290 -8) scale(-.52 .52)">${V[id]('stand')}</g>`;
   if(V[id])return back2(NIGHT[id],h)+fig2(V[id]('stand',100,210),150,194,.8,1);
   if(H[kind]){const e=PW[POWER[id]];return back2(HC[kind],h,{g:60})+e[0](kind)+fig2(H[kind](e[2],100,210),e[3],188,e[4]*(1+(h%5-2)*.03))+e[1](kind)}
   if(!ENC[id])throw new Error('no picture for '+id);const e=ENC[id];return back2(e[0],h)+(h>>5&1&&!/lost|breath|loud|song/.test(id)?`<g transform="translate(300 0) scale(-1 1)">${e[1]()}</g>`:e[1]())}

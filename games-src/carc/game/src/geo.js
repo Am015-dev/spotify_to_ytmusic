@@ -49,7 +49,13 @@ const Qd=(a,c,b)=>quad(a,c,b,14);Object.assign(GEO_FIX,{
    SP_CCCR:{pts:{0:Qd([0,50],[50,46],[52,82])}},
    SP_CFRFx:{poly:{0:[Qd([100,0],[72,45],[100,100]),Qd([100,100],[45,58],[0,0])]},pts:{0:[[50,100],[50,57]]}},
     SP_RFrM:{pts:{0:Qd([0,50],[50,100],[100,50])}},
-    SP_CFR_b:{pts:{0:[[50,100],[50,66]]}}});
+    SP_CFR_b:{pts:{0:[[50,100],[50,66]]}},
+    HI_CfCf_v:{mark:[62,15],hedges:[[[24,50],[76,50]]]},HI_CRc_v:{mark:[74,20],pts:{0:[[100,50],[20,50]]}},
+    HI_CcSp_v:{mark:[19,32],shape:{0:{poly:[[0,0],[100,0],[100,50]].concat(Qd([100,50],[50,30],[0,0])),walls:[Qd([100,50],[50,30],[0,0])]},1:{poly:[[100,50],[100,100],[0,100]].concat(Qd([0,100],[50,70],[100,50])),walls:[Qd([100,50],[50,70],[0,100])]}}},
+    HI_FcSp_v:{mark:[64,14],hedges:[[[88,50],[102,50]]],shape:{0:{poly:Qd([0,0],[60,30],[100,50]).concat(Qd([100,50],[60,70],[0,100])),walls:[Qd([0,0],[60,30],[100,50]),Qd([100,50],[60,70],[0,100])]}}},
+    HI_RxR_h:{mark:[78,76],hub:true},
+    HI_RrC_h:{mark:[76,78]},HI_C_h:{mark:[76,66]},HI_Cc_h:{mark:[18,56]},HI_CFc_h:{mark:[74,54]},HI_RFR_h:{mark:[78,30]},HI_RRR_h:{mark:[78,30]},HI_CcRr_h:{mark:[31,90]},HI_F_v:{mark:[24,24]},HI_C_v:{mark:[78,52]},HI_Rr_v:{mark:[24,24]},HI_CRR_v:{mark:[20,74]},
+    CI_Cc:{cornerC:[19]},CI_CcR:{cornerC:[19],hedges:[[[60,40],[68,32]]]},CI_CFc:{hedges:[[[50,23],[50,36]],[[50,64],[50,77]]]},CI_CFR:{hedges:[[[50,23],[50,36]]]},CI_CRR:{hedges:[[[50,23],[50,36]]]},CI_CRFR:{hedges:[[[50,23],[50,36]]]}});// circus: the corner town is pulled in so its wall clears the ring
 const EDGE_HALF=[[25,1],[75,1],[99,25],[99,75],[75,99],[25,99],[1,75],[1,25]];
 // the garden lies in a field, as far as it can from the follower spots, so that both circles can be tapped
 function gardenSpot(g,segs){const N=GRID,own=q=>g.lab[q]===-1;let best=[50,50],bv=-1e9;
@@ -68,9 +74,10 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.br){const b=buildGeo(d.base0),a=d.br[0];return GEO[t]=Object.assign({},b,{bridge:{a},spots:b.spots.slice(0,tileSegs(t).length-1).concat([a===0?[50,70]:[70,50]])})}
   const segs=tileSegs(t),fix=GEO_FIX[d.id]||{};
   const nC=d.C.length,nR=d.R.length,nF=d.F.length;const ctx={capD:nC>1?24:26,c3D:30,bandT:32,bandB:68,cornerC:45};if(fix.bandB)ctx.bandB=fix.bandB;if(fix.bandT)ctx.bandT=fix.bandT;
-  const g={towns:[],roads:[],rivers:[],ponds:[],hubs:[],hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
+  const g={towns:[],roads:[],rivers:[],ponds:[],hubs:[],ring:d.cir?{x:50,y:50,r:17,kind:'cir'}:d.acr?{x:50,y:50,r:12,kind:'acr'}:null,hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
   d.C.forEach((c,i)=>{const cc=Object.assign({},ctx);if(fix.cornerC)cc.cornerC=fix.cornerC[i]!=null?fix.cornerC[i]:ctx.cornerC;
-    if(fix.poly&&fix.poly[i]){const walls=fix.poly[i];g.towns.push({seg:i,poly:walls.flat(),walls});return}
+         if(fix.shape&&fix.shape[i]){g.towns.push({seg:i,poly:fix.shape[i].poly,walls:fix.shape[i].walls});return}
+     if(fix.poly&&fix.poly[i]){const walls=fix.poly[i];g.towns.push({seg:i,poly:walls.flat(),walls});return}
     const sh=townShape(c.e,cc);g.towns.push({seg:i,poly:sh.poly,walls:sh.walls})});
   if(d.over===1)g.towns.reverse();// town 1 wins the middle and is drawn last
   // rivers
@@ -81,10 +88,11 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.side)g.mon={x:50,y:32,r:13};
   if(d.min&&d.e[1]==='C'&&d.e[3]==='C')g.mon={x:68,y:50,r:11};else if(d.min)g.mon={x:66,y:34,r:13};
   const ends=d.R.filter(r=>r.e.length===1).length;const hasTown=nC>0;
-  const hubNeeded=fix.hub||(!d.mon&&(ends>=3||(ends>=1&&!hasTown)));  if(hubNeeded&&!d.baz)g.hubs.push({x:50,y:50,r:ends>=3?9:8});// the bazaar covers the hub
+  const hubNeeded=!g.ring&&(fix.hub||(!d.mon&&(ends>=3||(ends>=1&&!hasTown))));  if(hubNeeded&&!d.baz)g.hubs.push({x:50,y:50,r:ends>=3?9:8});// the bazaar covers the hub
   const inTown=(x,y)=>g.towns.some(T=>inPoly(x,y,T.poly));
   d.R.forEach((r,j)=>{const seg=nC+j;let pts,branch=null,spotF=null;
-    if(fix.pts&&fix.pts[j])pts=fix.pts[j];
+     if(g.ring){}// circus roads are set below
+     else if(fix.pts&&fix.pts[j])pts=fix.pts[j];
     else if(r.e.length===2){const [a,b]=r.e;const A=MID[a],B=MID[b];pts=fix.ctrl&&fix.ctrl[j]?quad(A,fix.ctrl[j],B,16):(a+2)%4===b?[A,B]:quad(A,[50+(A[0]+B[0]-100)*.1,50+(A[1]+B[1]-100)*.1],B,16)}
     else if(r.e.length===3){const [e0,e1,e2]=r.e.slice().sort((a,b)=>a-b);pts=[MID[e0],[50,50],MID[e2]];branch=[MID[e1],[50,50]];spotF=.25}
     else{const A=MID[r.e[0]];
@@ -96,7 +104,9 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
         if(hit){const f2=[A[0]+(hit[0]-A[0])*1.04,A[1]+(hit[1]-A[1])*1.04];pts=[A,f2]}
         else{let best=null,bd=1e9;for(const T of g.towns)for(const w of T.walls)for(const p of w){const dd=Math.hypot(p[0]-50,p[1]-50);if(dd<bd){bd=dd;best=p}}
           const tgt=[best[0]+(50-best[0])*-.06,best[1]+(50-best[1])*-.06];pts=quad(A,[A[0]+(50-A[0])*.6,A[1]+(50-A[1])*.6],tgt,16)}}}
-    const R={seg,pts,inn:r.inn||0,branch,spotF};
+    let extra=null;if(g.ring){// on a circus tile every road ends at the rim of the ring
+      const rim=A=>{const dx=50-A[0],dy=50-A[1],L=Math.hypot(dx,dy),k=(L-g.ring.r)/L;return [A[0]+dx*k,A[1]+dy*k]};const pcs=r.e.map(e=>{const A=MID[e];return [A,rim(A)]});pts=pcs[0];extra=pcs.slice(1);branch=null;spotF=null}
+    const R={seg,pts,inn:r.inn||0,branch,spotF,extra};
     if(d.halft){R.pts=[[100,50],[56,50]];R.stub2=[[0,50],[17,50]];R.spotF=.2}
     else if(d.tunnel&&r.e.length===2){const mv=P=>{const dx=50-P[0],dy=50-P[1],L=Math.hypot(dx,dy);return [P[0]+dx/L*17,P[1]+dy/L*17]};const A=MID[r.e[0]],B=MID[r.e[1]];R.pts=[A,mv(A)];R.stub2=[B,mv(B)];R.tunnel=true}
     g.roads.push(R)});
@@ -108,7 +118,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
     if(d.min&&Math.hypot(x-g.mon.x,y-g.mon.y)<=g.mon.r)L=-4;// the priory circle overrides the town here
     if(bazPos&&Math.hypot((x-bazPos[0])/17,(y-bazPos[1])/10)<=1)L=-4;// the bazaar sand is not field
     if(L<0){for(const R of g.roads){if(!R.tunnel&&dLine(x,y,R.pts)<=5.2)L=-2;if(R.branch&&dLine(x,y,R.branch)<=5.2)L=-2}for(const V of g.rivers)if(dLine(x,y,V)<=8)L=-3;for(const p of g.ponds)if(Math.hypot(x-p.x,y-p.y)<=p.r)L=-3;
-      for(const h of g.hubs)if(Math.hypot(x-h.x,y-h.y)<=h.r)L=-4;if(g.mon&&Math.hypot(x-g.mon.x,y-g.mon.y)<=g.mon.r)L=-4;for(const h of g.hedges)if(dLine(x,y,h)<=2.6)L=-4}
+      for(const h of g.hubs)if(Math.hypot(x-h.x,y-h.y)<=h.r)L=-4;if(g.ring&&Math.hypot(x-50,y-50)<=g.ring.r)L=-4;if(g.mon&&Math.hypot(x-g.mon.x,y-g.mon.y)<=g.mon.r)L=-4;for(const h of g.hedges)if(dLine(x,y,h)<=2.6)L=-4}
     lab[j*N+i]=L}
   const comp=new Int16Array(N*N).fill(-1);let nc=0;const csize=[];
   for(let s=0;s<N*N;s++){if(lab[s]!==-1||comp[s]>=0)continue;const st=[s];comp[s]=nc;let sz=0;while(st.length){const q=st.pop();sz++;const i=q%N,j=(q/N)|0;for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=N||b>=N)continue;const r=b*N+a;if(lab[r]===-1&&comp[r]<0){comp[r]=nc;st.push(r)}}}csize.push(sz);nc++}
@@ -130,9 +140,9 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
     let best=null,bd=-1;for(let q=0;q<N*N;q++){if(!own(q))continue;const i=q%N,j=(q/N)|0;const v=D[q]-Math.hypot(i-N/2+.5,j-N/2+.5)*.05;if(v>bd){bd=v;best=[(i+.5)*100/N,(j+.5)*100/N]}}return best||[50,50]};
   segs.forEach((s,li)=>{let p;
     const cy=q=>((q/N|0)+.5)*100/N,cx=q=>(q%N+.5)*100/N;
-    if(s.ty==='C'){const T=(isOver&&li===1&&d.over!==1)||(d.over===1&&li===0),M=d.min&&g.mon;p=dist(q=>lab[q]===li&&(!T||cy(q)<30)&&(!M||Math.hypot(cx(q)-g.mon.x,cy(q)-g.mon.y)>=24))}
+    if(s.ty==='C'){const T=(isOver&&li===1&&d.over!==1)||(d.over===1&&li===0),M=d.min&&g.mon;p=dist(q=>lab[q]===li&&(!T||cy(q)<30)&&(!M||Math.hypot(cx(q)-g.mon.x,cy(q)-g.mon.y)>=24)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=28))}
     else if(s.ty==='R'){const R=g.roads.find(r=>r.seg===li);p=R.spotF!=null?along(R.pts,R.spotF):R.tunnel?along(R.pts,.6):along(R.pts,R.pts.length>2||r2len(R)>90?.5:.42)}
-    else if(s.ty==='F'){const c=g.fieldComp[li-nC-nR];const stubs=g.roads.filter(r=>r.tunnel||r.stub2).map(r=>[r.pts,r.stub2]);const near=q=>stubs.some(([a,b])=>dLine(cx(q),cy(q),a)<=9||dLine(cx(q),cy(q),b)<=9);const fsp=g.spots.filter((_,l)=>segs[l]&&segs[l].ty==='F'&&l<li);const apart=q=>fsp.every(p=>Math.hypot(p[0]-cx(q),p[1]-cy(q))>=14);p=c>=0?dist(q=>comp[q]===c&&!near(q)&&apart(q)):[50,50]}
+    else if(s.ty==='F'){const c=g.fieldComp[li-nC-nR];const stubs=g.roads.filter(r=>r.tunnel||r.stub2).map(r=>[r.pts,r.stub2]);const near=q=>stubs.some(([a,b])=>dLine(cx(q),cy(q),a)<=9||dLine(cx(q),cy(q),b)<=9);const fsp=g.spots.filter((_,l)=>segs[l]&&segs[l].ty==='F'&&l<li);const apart=q=>fsp.every(p=>Math.hypot(p[0]-cx(q),p[1]-cy(q))>=14);p=c>=0?dist(q=>comp[q]===c&&!near(q)&&apart(q)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=20)):[50,50]}
     else if(s.ty==='G')p=g.gar=gardenSpot(g,segs);
     else p=[g.mon.x,g.mon.y+g.mon.r*.9];
     g.spots[li]=[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]});
@@ -154,6 +164,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.base!=null){const b=d.base;let p;if(b==='m')p=[50,50];else if(b==='c0')p=markSpot(g,q=>lab[q]===0,10,avoidPts());else{const fc=g.fieldComp[+b[1]];p=markSpot(g,q=>fc>=0&&comp[q]===fc,10,avoidPts())}put('base',p)}
   if(d.baz)put('baz',bazPos||fieldOr(12));
   if(d.well)put('well',[50,50]);
+  if(d.hill)put('hill',fieldOr(10));if(d.vin)put('vin',fieldOr(10));
   return GEO[t]=g}
 function r2len(R){return lineLen(R.pts)}
 // ---------- SVG painter (catalogue, 2D board, dock preview) ----------
@@ -181,7 +192,9 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   for(const p of g.ponds)s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${TX('lake',PAL.river)}" stroke="${PAL.riverEdge}" stroke-width="2.5"/>`;
   for(const T of (d.over!=null?g.towns.slice().reverse():g.towns)){s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/><path d="${polyD(T.poly)}" fill="#f3d9a6" opacity=".42"/>`;s+=townRoofs(t,g,d,T,T.seg);for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}
   for(const h of g.hedges)s+=`<path d="${lineD(h)}" stroke="${TX('hedge',PAL.hedge)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(g.ring)s+=ringSVG(g.ring);
   for(const R of g.roads){if(R.branch)s+=`<path d="${lineD(R.branch)}" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}" fill="none"/><path d="${lineD(R.branch)}" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}" fill="none"/>`;
+    if(R.extra)for(const P of R.extra)s+=`<path d="${lineD(P)}" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}" fill="none"/><path d="${lineD(P)}" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}" fill="none"/>`;
     const stubs=(R.tunnel||R.stub2)?[R.pts,R.stub2]:[R.pts];for(const P of stubs)s+=`<path d="${lineD(P)}" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}" fill="none"/><path d="${lineD(P)}" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}" fill="none"/>`;
     if(R.tunnel||R.stub2)for(const P of stubs){const e=P[P.length-1];s+=`<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="5" fill="#2a1c10" stroke="#8a7a5c" stroke-width="1.5"/>`}}
   for(const h of g.hubs)s+=`<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${TX('hub','#e8d5ad')}" stroke="${PAL.roadEdge}" stroke-width="1.5"/><rect x="${h.x-4}" y="${h.y-4}" width="8" height="8" fill="${TX('roof',PAL.roof)}"/>`;
@@ -196,6 +209,10 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   for(const M of g.marks)s+=`<g transform="rotate(${-90*TXR} ${M.x} ${M.y})">${markSVG(M.k,M.x,M.y)}</g>`;   // upright, however the tile is turned
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}
+// the circus: a sandy ring with a low red and white fence (cir), or a smaller sandy place with two light spots (acr); the roads end at its rim
+function ringSVG(r){const c=`cx="${r.x}" cy="${r.y}"`;
+  if(r.kind==='acr')return `<circle ${c} r="${r.r}" fill="#ead9a2" stroke="#b89a5a" stroke-width="1.2"/><circle cx="44" cy="50" r="3.2" fill="#fff6d8" stroke="#b89a5a" stroke-width=".6"/><circle cx="58" cy="50" r="3.2" fill="#fff6d8" stroke="#b89a5a" stroke-width=".6"/>`;
+  return `<circle ${c} r="${r.r}" fill="#ead9a2" stroke="#b89a5a" stroke-width="1.2"/><circle ${c} r="${r.r}" fill="none" stroke="#c8372d" stroke-width="1.6" stroke-dasharray="3 3"/><circle ${c} r="${r.r}" fill="none" stroke="#fff6e8" stroke-width="1.6" stroke-dasharray="3 3" stroke-dashoffset="3"/>`}
 // a wooden arched bridge over the field, from edge to edge along the axis a (0 north-south, 1 east-west): soft shadow, planks, two brown rails
 function bridgeSVG(a){const v=a===0;   // v: the bridge runs along y
   const seg=(off)=>v?`M${50+off} 0V100`:`M0 ${50+off}H100`;
@@ -214,6 +231,9 @@ function markSVG(k,x,y){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" 
   if(k==='baz'){let tents='';[[-8,'#3aa3a0'],[0,'#c2478f'],[8,'#3aa3a0']].forEach(([dx,c])=>{const tx=x+dx;tents+=`<path d="M${tx-4} ${y+2}L${tx} ${y-4}L${tx+4} ${y+2}Z" fill="${c}" stroke="${O}" stroke-width=".7"/><rect x="${tx-3.5}" y="${y+2}" width="7" height="4" fill="#f6ead0" stroke="${O}" stroke-width=".6"/>`});
     return sh(x+1,y+8,18,5)+`<ellipse cx="${x}" cy="${y}" rx="17" ry="10" fill="#f0c23c" stroke="#a8791c" stroke-width="1"/>`+tents}
   if(k==='well')return sh(x+1,y+9,9,3)+`<circle cx="${x}" cy="${y}" r="8" fill="#b9b0a2" stroke="${O}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="4.5" fill="#22404f"/><path d="M${x-9} ${y-3}L${x+9} ${y+3}" stroke="#8b5e34" stroke-width="2"/>`;
+  if(k==='hill')return sh(x+2,y+8,17,4)+`<g transform="translate(${x} ${y}) scale(.8) translate(${-x} ${-y})"><path d="M${x-16} ${y+8}Q${x-8} ${y-9} ${x} ${y-9}Q${x+8} ${y-9} ${x+16} ${y+8}Z" fill="#4f9a3a" stroke="${O}" stroke-width=".9"/><path d="M${x-7} ${y+7}Q${x-3} ${y-3} ${x+1} ${y-6}" fill="none" stroke="#8cc65a" stroke-width="1.4"/><path d="M${x+4} ${y-7}V${y-22}" stroke="${O}" stroke-width="1.2"/><path d="M${x+4} ${y-22}L${x+13} ${y-18.5}L${x+4} ${y-15}Z" fill="#c8372d" stroke="${O}" stroke-width=".6"/></g>`;
+  if(k==='vin'){let rows='';for(const dy of [-5,0,5]){rows+=`<path d="M${x-9} ${y+dy}H${x+9}" stroke="#2f6b22" stroke-width="2.2"/>`;for(const dx of [-6,-2,2,6])rows+=`<circle cx="${x+dx}" cy="${y+dy-1.4}" r="1.6" fill="#8fd05a" stroke="${O}" stroke-width=".4"/>`}
+    return sh(x+2,y+9,15,3.5)+`<g transform="rotate(-8 ${x} ${y})"><rect x="${x-12}" y="${y-9}" width="24" height="18" fill="#8a5a33" stroke="${O}" stroke-width=".9"/>${rows}</g>`}
   return sh(x+2,y+11,12,3)+`<rect x="${x-10}" y="${y-10}" width="20" height="20" fill="#c9bda5" stroke="${O}" stroke-width="1"/><path d="M${x-10} ${y-3}H${x+10}M${x-10} ${y+4}H${x+10}M${x-3} ${y-10}V${y-3}M${x+4} ${y+4}V${y+10}" stroke="${O}" stroke-width=".6" fill="none"/><rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#4a4038"/>`}
 const GOODS_SH={wine:'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0',grain:'M-3-6h6l-1.5 3l5 9h-13l5-9z',cloth:'M-6-5h12v10h-12z'};
 const GOODS_COL={wine:'#7a1f3d',grain:'#e3b23c',cloth:'#3f6fb5'};

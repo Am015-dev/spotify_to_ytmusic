@@ -20,6 +20,8 @@ const floorRow=()=>board({floor:[SUN,2,2]},'40 522 720 112');
 const wallPic=(cells,marks,box)=>()=>{const h=own(()=>phWallSVG({nm:'You',wall:wall(cells)},{marks}));return box?cut(h,box):h};
 const nest=(h,y,w,hh)=>h.replace('<svg ','<svg x="0" y="'+y+'" width="'+w+'" height="'+hh+'" ');
 const exBoard=()=>S('0 0 850 236',nest(board(ex(),'240 200 850 100'),0,850,100)+nest(board(ex(),'40 522 720 112'),124,720,112));
+// a page or list entry of an extra shows only while it is in play: the running game's set, else the set-up's
+const exNow=()=>(typeof G!=='undefined'&&G&&!G.over&&G.ex)||UI.setup.ex;
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','Have the <b>most points</b> when the game ends.'],
@@ -92,33 +94,33 @@ const PAGES=[
   ['step','No colour may appear twice in a row or a column.'],
   ['step','With no legal space, the whole rack drops to the floor.'],
   ['note','If nobody sets a tile for two rounds in a row, the game ends. This is our own rule, so a blocked game cannot go on for ever.']]},
- {id:'prism',title:'Prism tiles',blocks:[
+ {id:'prism',on:()=>!!exNow().prism,title:'Prism tiles',blocks:[
   ['row',T(PRISM),'Wild tiles','Take all the prisms from a kiln or the middle. You may also take all of one other colour there, on the same rack.'],
   ['line','A rack may hold one colour plus prisms. If it is full and has a prism, a prism goes to the wall, on that colour\'s space.'],
   ['line','A rack of only prisms may use any empty space in its row.'],
   ['line','A prism blocks that colour in its row. It counts for rows and columns, never for the +10.']]},
- {id:'mix',title:'Sets and counts',blocks:[
-  ['line','Choose <b>With</b> under Prism tiles in Quick game.'],
+ {id:'mix',on:()=>!!exNow().prism,title:'Sets and counts',blocks:[
+  ['line','Switch <b>Prism tiles</b> on or off in Quick game, Change.'],
   ['table',[['Players','Taken out','Added'],['2','1 of each colour','5 prisms'],['3 or 4','2 of each colour','10 prisms']]],
   ['line','Prism tiles, a wall or glass board, and one kiln box can all be on at once.'],
   ['line','<b>Tile list</b> in the menu shows every tile, token and score, and the colours of the printed wall.']]},
-  {id:'odd',title:'Odd pair of kilns',blocks:[
-   ['line','Choose <b>Odd pair</b> under Kilns in Quick game, More options. Two kilns are swapped for special ones.'],
+  {id:'odd',on:()=>exNow().kilns==='odd',title:'Odd pair of kilns',blocks:[
+   ['line','Switch <b>Odd kilns</b> on or off in Quick game, Change. Two kilns are swapped for special ones.'],
    ['heading','Walled kiln'],['line','The tiles you leave stay on it. It is empty only when all are taken.'],
    ['heading','Sharing kiln'],['line','You send the tiles you leave to the kiln on its left or right. You may split them, but one colour stays together.'],
    ['heading','Doubling chips'],['line','There is one chip for each colour. Once a game, when a tile goes to your wall, you may take the chip of its colour. That tile scores double.'],
        ['note','A chip never doubles end bonuses or the floor.']]},
-    {id:'gold',title:'Gold kilns',blocks:[
-     ['line','Choose <b>Gold kilns</b> under Kilns. Each round as many kilns turn gold as there are players, drawn at random.'],
+    {id:'gold',on:()=>exNow().kilns==='gold',title:'Gold kilns',blocks:[
+     ['line','Switch <b>Gold kilns</b> on in Quick game, Change. Each round as many kilns turn gold as there are players, drawn at random.'],
      ['table',[['Mark','What it does'],['+1','Starts with one tile more'],['Colour','Pulls one tile of that colour from both neighbours'],['Wall','The tiles you leave stay on it'],['Arrows','You send the tiles you leave left or right'],['0','You keep the kiln: your next floor tile is free']]],
      ['note','The kiln with the 0 goes back at the end of the round. The Sun token never goes on it.']]},
-    {id:'fest',title:'Mixed kiln and Big kiln',blocks:[
-     ['line','Choose one of them under Kilns. It takes the place of a normal kiln.'],
+    {id:'fest',on:()=>/mix|big/.test(exNow().kilns||''),title:'Mixed kiln and Big kiln',blocks:[
+     ['line','Switch one of them on in Quick game, Change. It takes the place of a normal kiln.'],
      ['heading','Mixed kiln'],['line','You take one tile of each colour on it. The rest go to the middle. Place your tiles one by one, on any racks they fit or on the floor.'],
      ['heading','Big kiln'],['line','It holds 6 tiles. Nobody may take from it while another kiln has tiles. The middle does not matter.'],
      ['note','Only one kiln box can be on at a time.']]},
-    {id:'glass',title:'Glass boards',blocks:[
-    ['line','Choose a side under <b>Glass boards</b> in Quick game, More options. Everyone plays the same side.'],
+    {id:'glass',on:()=>!!exNow().glass,title:'Glass boards',blocks:[
+    ['line','Choose a glass side under <b>Wall</b> in Quick game, Change. Everyone plays the same side.'],
     ['line','The wall is free: a tile may go to any empty space in its row. No colour twice in a row or column.'],
     ['line','Five spaces are printed. Only their own colour may go there.'],
     ['table',[['Floor space','1','2','3','4','5','6','7'],['Points','−1','0','−1','−2','−1','−2','−3']]],
