@@ -1,6 +1,128 @@
 [
  {
   "date": "2026-12-23",
+  "game": "hoardbreakers",
+  "title": "New on the shelf",
+  "items": [
+   "Heroes against monsters, card by card",
+   "The second box, Duskholm, with 13 stops",
+   "Told roads with a story"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "crown-city-smash",
+  "title": "Extras on, gift cards",
+  "items": [
+   "Seven single gift cards",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "stitchwise",
+  "title": "Fabric look and a cloth journey",
+  "items": [
+   "Buttons and boards look like fabric",
+   "One move happens in one place",
+   "A told journey: 30 stops on a quilt"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "perch-and-plume",
+  "title": "Comic birds, five boxes, a journey",
+  "items": [
+   "Comic look for all birds",
+   "Five boxes, with hummingbirds and up to 7 players",
+   "A told journey: The Lesser Smudge, 15 stops"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "kaiten-kitchen",
+  "title": "Dipping Bowls and a journey",
+  "items": [
+   "Dipping Bowls",
+   "Set-up is one tap away",
+   "A told journey: 20 stops through town"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wildmark",
+  "title": "More animals, goals and a journey",
+  "items": [
+   "Rare Visitors, Waymarks, Two Strangers",
+   "Goals and trail complete the base box",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "short-fuse",
+  "title": "Steady fuse, clearer turns",
+  "items": [
+   "The fuse flame no longer flickers",
+   "Tap a wire: that one is cut",
+   "Extra jobs 67 to 71"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "sands-of-qamar",
+  "title": "Four extras on, clearer moves",
+  "items": [
+   "All four extras, rules follow your choice",
+   "Walk tile by tile",
+   "The number before a move is what it gives"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "vale-of-banners",
+  "title": "Add-ons and a journey",
+  "items": [
+   "All add-ons, each with its own switch",
+   "Your hand lies beside your estate",
+   "A told journey: Who Took the Well?, 14 stops"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "ochre-horizon",
+  "title": "More maps, cards and a journey",
+  "items": [
+   "Six extra boxes, each with its own switch",
+   "One choice of the map",
+   "The rules book follows your boxes",
+   "A told journey: water the tree"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "twin-thrones",
+  "title": "Seven extras and a journey",
+  "items": [
+   "All seven extras, each with its own switch",
+   "Advice only when you ask for a hint",
+   "Only the cards you can take glow",
+   "A told journey: the story of two cities"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "eternal-decks",
   "title": "Nine Sleepers: easier to understand",
   "items": [

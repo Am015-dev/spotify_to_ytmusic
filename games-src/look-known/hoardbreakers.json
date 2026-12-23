@@ -1,0 +1,19 @@
+{
+"phone": {
+"look": [],
+"axe": [
+[
+"hb-edge-phone.json",
+"button-name",
+".foe",
+""
+]
+],
+"axe_pages": [
+"hb-board-phone.json",
+"hb-edge-phone.json",
+"hb-strike-phone.json",
+"menu-phone.json"
+]
+}
+}

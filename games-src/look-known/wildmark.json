@@ -1,14 +1,7 @@
 {
 "phone": {
 "look": [],
-"axe": [
-[
-"wm-cards-phone.json",
-"target-size",
-"#acornCt",
-""
-]
-],
+"axe": [],
 "axe_pages": [
 "menu-phone.json",
 "story-scene-phone.json",
