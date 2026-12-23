@@ -478,351 +478,354 @@
     {
      "what": "Neutral crew cards of the flying ship",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Flying ship piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Great creature cards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Great creature pieces",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Negotiation tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Trade deal and alliance cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Night Location tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Location chips and bag",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
+     "ours": 7,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Walking city piece and card with 2 card spaces",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Tower piece and tile with 3 floors",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Boon tokens",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Strange Kingdom Cards, coin suit",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Strange Kingdom Cards, book suit",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Strange Kingdom Cards, sword suit",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Metal Influence tokens (looks only)",
      "published": 48,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "looks only: our token pictures serve both"
     }
    ],
    "rules": [
     {
      "rule": "Winning a Location gives its Location Reward",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-market-test.js M1; game/x-light-test.js L2",
      "source": "BOOK",
      "change": "You may (ship, city) or must (tower) Visit a piece there instead; only one of them; the Herald Reward stays",
      "kind": "replaces"
     },
     {
      "rule": "A Council claim ignores the Influence of the reward",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ferry-test.js F2 four markers",
      "source": "FORUM",
      "change": "A Visit through the Council keeps all its gains",
      "kind": "exception"
     },
     {
      "rule": "Pieces stay where they are",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ferry-test.js F4 travel; game/x-market-test.js M2",
      "source": "BOOK",
      "change": "Ship (until claimed) and city move each Winter: one Region down, other side; from the lowest Region to the top",
      "kind": "adds"
     },
     {
      "rule": "Set-up",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-all-test.js ALL ON",
      "source": "BOOK",
      "change": "Start Locations of ship, tower and city are drawn from a bag without putting back",
      "kind": "adds"
     },
     {
      "rule": "Cards belong to the faction on their back",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ferry-test.js ALLY; game/x-table-test.js D1 hand cards",
      "source": "BOOK",
      "change": "Allies: a card you gain from others is yours to the end of the game",
      "kind": "adds"
     },
     {
      "rule": "Bids are placed at the same time",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ally-test.js ALLY BID",
      "source": "BOOK",
      "change": "Players with Allies in hand say in turn order: bid with an Ally or pass; the others bid after that",
      "kind": "exception"
     },
     {
      "rule": "Cards go to Regions at the same time",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ally-test.js ALLY PLACE",
      "source": "BOOK",
      "change": "Allies first, in turn order, at most one for each Region; then the rest as usual",
      "kind": "exception"
     },
     {
      "rule": "Ship set-up",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ferry-test.js F1",
      "source": "BOOK",
      "change": "One of the 4 crew cards leaves the game unseen",
      "kind": "adds"
     },
     {
      "rule": "Ship visit",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ferry-test.js F2",
      "source": "BOOK",
      "change": "1 Influence or 1 Lore, then look at the crew deck and take one card to hand as an Ally",
      "kind": "adds"
     },
     {
      "rule": "Ship visit with an empty crew deck",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ferry-test.js F3",
      "source": "BOOK",
      "change": "You may ready one used Tactic and you claim the ship",
      "kind": "adds"
     },
     {
      "rule": "A Supporter gives 1 Strength and goes to the Lost Pile in Winter",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-ferry-test.js F4",
      "source": "BOOK",
      "change": "The claimed ship is a sixth Supporter with 3 Strength and always comes home in Winter",
      "kind": "exception"
     },
     {
      "rule": "One Herald for each player",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-beasts-test.js B1, B5",
      "source": "BOOK",
      "change": "The creature is a second Herald with all rewards and risks; the two never share a Location",
      "kind": "adds"
     },
     {
      "rule": "Losing a Clash gives nothing",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-beasts-test.js B2",
      "source": "BOOK",
      "change": "Lose in the Region of your creature: its card goes to your hand before rewards",
      "kind": "adds"
     },
     {
      "rule": "Creature card: Strength 13, wins next to its piece pay 1 Influence and 1 Lore, back to the Supply each Winter",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-beasts-test.js B3, B4",
      "source": "LIST",
      "kind": "adds"
     },
     {
      "rule": "Spring: after the bids the Heralds follow",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-table-test.js D start, D1",
      "source": "BOOK",
      "change": "3 or 4 players: a negotiation step between bids and placing",
      "kind": "adds"
     },
     {
      "rule": "Goods never change hands freely",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-table-test.js D1",
      "source": "BOOK",
      "change": "Trade: Influence, Lore, Site cards, Kingdom Cards, Supporters, hand cards, Tactics, boons, the Favour (at 3), markers, unused deal cards",
      "kind": "replaces"
     },
     {
      "rule": "Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken",
-     "state": "missing",
-     "test": "",
+     "state": "part",
+     "test": "game/x-table-test.js D2",
      "source": "BOOK",
      "change": "A broken deal gives your deal card to the other player",
-     "kind": "adds"
+     "kind": "adds",
+     "note": "the computer must judge a promise, so a promise says only: I do not claim this place this Round. Free words and calling a deal off together are missing"
     },
     {
      "rule": "End of the game with deal cards: 0 = -6, 1 = -3, 2 = 0, 3 = +3, 4 or more = +6 Influence",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-table-test.js D3",
      "source": "BOOK",
      "kind": "adds"
     },
     {
      "rule": "Everybody fights alone",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-table-test.js D4",
      "source": "BOOK",
      "change": "Alliance for one Round: hands may be shown, no Elimination, no choosing the ally, Strength is added, one of the two is named winner or nobody wins",
      "kind": "exception"
     },
     {
      "rule": "The six Locations have fixed places",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-night-test.js N1 to N5",
      "source": "BOOK",
      "change": "Night map: drawn at random or agreed; Regions stay",
      "kind": "replaces"
     },
     {
      "rule": "City visit",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-market-test.js M1",
      "source": "BOOK",
      "change": "Take all Influence on it, then a Great Road card: bold text at once, or into one of its 2 spaces with your marker (full: replace one)",
      "kind": "adds"
     },
     {
      "rule": "Two Kingdom Cards on your board, held by a card",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-market-test.js M1 held",
      "source": "BOOK",
      "change": "City cards are extra, need no card and can never be stolen",
      "kind": "exception"
     },
     {
      "rule": "Winter of the city",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-market-test.js M2, M3",
      "source": "BOOK",
      "change": "1 Influence on it, 1 more if nobody came, 1 on its Location, then it moves; whoever claims that Location takes what lies there",
      "kind": "adds"
     },
     {
      "rule": "Tower visit, a must",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-light-test.js L2, L4",
      "source": "BOOK",
      "change": "Entrance: 1 boon. Labyrinth: look at 2, keep 1, give 1 away. Pinnacle: pay 1 Influence, take 3, discard 2. Stop after any floor. Refill",
      "kind": "adds"
     },
     {
      "rule": "Tower moves after each visit",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-light-test.js L2 door",
      "source": "BOOK",
      "change": "To a Location of your choice in another Region",
      "kind": "adds"
     },
     {
      "rule": "Face-down cards carry nothing",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-light-test.js L5, C1 to C20",
      "source": "BOOK",
      "change": "Spring: any boons onto your own face-down cards, at most 2 each; revealed together, gone when the card leaves",
      "kind": "adds"
     },
     {
      "rule": "Kingdom Deck of 51 cards",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-strange-test.js S deck",
      "source": "BOOK",
      "change": "With strange cards: 1-15 of them at random, base cards at random up to 30 in all",
      "kind": "replaces"
     },
     {
      "rule": "Every strange Kingdom Card does what its text says",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-strange-test.js S52 to S66",
      "source": "LIST",
      "kind": "adds"
     },
     {
      "rule": "Solo and the expansion",
-     "state": "missing",
-     "test": "",
+     "state": "ours",
+     "test": "game/x-all-test.js ALL ON with the Bramble; game/x-night-test.js N6",
      "source": "FORUM",
      "change": "Every part but the negotiation works against the solo opponent",
-     "kind": "combination"
+     "kind": "combination",
+     "note": "the book leaves it open: the solo opponent never visits a piece, it takes the normal reward"
     },
     {
      "rule": "Several parts at once",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-all-test.js PAIRS, ALL ON",
      "source": "BOOK",
      "change": "All combine freely; several pieces on one Location: a must-visit comes before a may-visit; boons can be traded",
      "kind": "combination"
     },
     {
      "rule": "Advanced Set-up with strange cards",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/x-all-test.js ALL ON with the advanced start",
      "source": "FORUM",
      "change": "Build the Kingdom Deck first, then deal the 5 cards",
      "kind": "combination"

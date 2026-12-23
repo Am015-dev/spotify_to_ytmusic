@@ -2,9 +2,8 @@
 
 Base-game multiplayer is essentially COMPLETE (rules from the official rulebook; all faction decks, tactics, favours, locations and 51 Kingdom Cards read from the publisher's public card library). The gaps are below, most important first.
 
-## 1. Solo mode (the Sim) - BLOCKING for a faithful solo mode
-Missing: the official solo rulebook (19 MB PDF "Solo Mode Rulebook"; (source kept in the private research repo)). Needed items: Sim setup (which board, decks, how many cards); full round procedure per Phase for the Sim; Ambition cards (all, with their region/suit priorities, arrows, "false" ones); Scheme/Plan cards (all, with Supporter/faction-card placement, Clash marker orders, Fog); Fog marker rules; Tier (Gold/Silver/Bronze) of each Sim faction card and copy counts of the 11 faces seen; bid-token strengths and how the Sim spends them; Sim rewards per Clash win and its Autumn Govern/Journey rewards; rule for the Sim's Favour, Heralds, Lore; how the Sim "wins" (is it simply more Influence after N rounds); the Forge deck (60 faces = 30 double-sided cards, forge-card files 1-60 in the publisher library); Heat scale scoring; the 5 preset Sims; trophies. Source: physical Solo Rulebook + solo box components (Ambition, Scheme/Plan, Fog, Forge, Sim faction cards, Sim board). If the user owns the solo material, photos/scans of: the solo rulebook (all pages), every Ambition and Scheme card face + back, Forge cards, Sim board, bid token sheet would close this.
-Interim: documented in cards.json `solo` (24 Threat cards complete; 11 Sim card faces partial). Suggest shipping the game with 2-4 player hot-seat/AI first, and an invented-but-labelled Sim later.
+## 1. Solo mode: closed 23 Dec 2026
+Built from the published solo rule book: rules in SOLO-RULES.md, state of every row in coverage.json. Our own: 12 wish and 12 plan cards (their faces are only partly pictured in public) and the fixed order when several texts fire at once.
 
 ## 2. Small unknowns in the base game (non-blocking, all marked ASSUMPTION)
 - Printed starting Hand Size on each Player Board (assumed 6). Source: Player Board photo (top-left Hand Size marker arrow) or rulebook p.7 diagrams.

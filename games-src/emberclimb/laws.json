@@ -1,30 +1,32 @@
 {
  "slug": "emberclimb",
- "commit": "d3953a0c1",
+ "commit": "fc090533",
  "eye": {
   "laptop": {
-   "touches": 35,
-   "median": 545,
-   "far": 21,
-   "worst": 1360,
-   "jumps": 54,
+   "touches": 32,
+   "median": 514,
+   "far": 2,
+   "worst": 1155,
+   "jumps": 48,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 199,
-   "far": 3,
-   "worst": 459,
-   "jumps": 53,
+   "median": 200,
+   "far": 0,
+   "worst": 340,
+   "jumps": 51,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 72,
-  "silent": 5
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "a fresh agent without the code or the game; the right touch (or: nothing, not my move) named in all ten, unsure in one (phone, first fight: a hint lay over energy and End turn; repaired after this)"
  },
- "emptyTouch": 11.1,
+ "emptyTouch": 10,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -32,6 +34,47 @@
   "easy": 0,
   "hint": 0,
   "empty": 23.8,
-  "decisions": 1679
+  "decisions": 1668
+ },
+ "own": {
+  "how": "LAW=1 emberclimb/tools/act-taps.js: a planning player wins act 1 on Easy by real touches, one hero and two heroes; distance from the nearest edge of the line (the shared tool: from its middle, random touches); a scroll is counted on its own",
+  "commit": "397704a3 (phone, two heroes: fc090533)",
+  "eye": {
+   "laptop": {
+    "touches": 155,
+    "median": 141,
+    "far": 0,
+    "scrolled": 1
+   },
+   "phone": {
+    "touches": 208,
+    "median": 94,
+    "far": 0,
+    "scrolled": 1
+   },
+   "laptop two heroes": {
+    "touches": 320,
+    "median": 174,
+    "far": 0,
+    "scrolled": 8
+   },
+   "phone two heroes": {
+    "touches": 522,
+    "median": 132,
+    "far": 0,
+    "scrolled": 1
+   }
+  },
+  "next": {
+   "waits": 797,
+   "silent": 0
+  },
+  "random": {
+   "climbs": 160,
+   "normal": 0,
+   "easy": 0,
+   "simple computer player normal": 0,
+   "simple computer player easy": 51
+  }
  }
 }

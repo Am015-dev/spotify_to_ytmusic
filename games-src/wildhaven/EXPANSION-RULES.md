@@ -6,6 +6,10 @@ Order of year: x1 Ravine Maps (2022), x2 Sea Wing (2023), x3 Five Plots (2024), 
 
 **Base box first.** `coverage.json` lists the base gaps; no expansion is built before they are closed.
 
+## Second reader, 23 Dec 2026
+Our own boxes (Sea Wing, Guests, New maps) checked card text against engine: `tests/extras-check.js`, `tests/extras-check-ui.js`, report `../REVIEWS/laws/wildhaven-extras-check.md`.
+Repaired: the twist Quiet gate lowered the price of the second animal too; the rules book did not follow the switches.
+
 ## x1 Ravine Maps (2022): 2 zoo maps. FORUM, LIST
 - Adds two advanced maps to the deal-two-keep-one choice. No other rule changes. Works with or without x2.
 - **Map 9, five lands:** the map is split into five continent zones, a marker on each. The first animal of a continent placed in its zone removes the marker

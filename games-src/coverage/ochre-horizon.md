@@ -72,7 +72,7 @@
 | Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
 | Solo: last greenery after generation 14 does not raise oxygen |  | in | rules-test.js: solo: a greenery after the last harvest does not raise oxygen |
 
-### Extra cards (2016, off by default): complete
+### Extra cards (2016, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@
 | Card pool | adds: the extra cards are shuffled in; openers only with x4 | in | boxes-more-test.js x1: they are shuffled in |
 | Three base cards | replaces: replaced by versions that put a tile on the map | in | boxes-more-test.js x1: three base cards make room for versions with a tile |
 
-### Two more maps (2017, off by default): complete
+### Two more maps (2017, on by default (its maps are in the choice of the map)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@
 | Placement bonuses | adds: heat bonuses; a pole space costs 6 mc and gives a free sea | in | boxes-test.js x2: the pole: 6 credits for a sea; heat spaces give heat |
 | Prize order | exception: the highest-rating prize is scored before the others | in | boxes-test.js x2: the rating prize looks at the rating alone |
 
-### The sister planet (2017, off by default): complete
+### The sister planet (2017, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -124,7 +124,7 @@
 | Solo goal | replaces: all four tracks must be full | in | boxes-test.js x3: alone it must be full too |
 | Variants | adds: skip the government step; deal one new company each | in | boxes-test.js x3: the variant without the government step; one new company for each |
 
-### Head start (2018, off by default): complete
+### Head start (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@
 | Solo goal | adds: variant: reach rating 63; extra project 16 mc = 1 rating | in | boxes-test.js x4: solo: the other aim is a rating of 63 |
 | Use without openers | adds: projects and companies may be used alone | in | boxes-test.js x4: projects and companies without the openers |
 
-### Moon outposts (2018, off by default): complete
+### Moon outposts (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@
 | After production | adds: solar phase: fleets return, markers +1 | in | boxes-test.js x5: after the harvest the ships come home |
 | Solo | exception: mc production -2; draw 4 tiles keep 3 | in | boxes-test.js x5: alone: credit production -2, four tiles, one goes back |
 
-### The council (2019, off by default): incomplete
+### The council (2019, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -193,7 +193,7 @@
 | Scoring | adds: each leader and the chairman 1 point; no council step in the last generation | in | boxes-test.js x6: no council after the last harvest; each party led |
 | Solo | exception: some events and one bonus have solo forms; choose normal or rating-63 goal | in | boxes-test.js x6: alone: vote for builders 5 and 10 |
 
-### Head start, second helping (2024, off by default): complete
+### Head start, second helping (2024, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@
 | Opener that cannot be done | adds: discard for 15 mc | in | boxes-test.js x7: an opener that cannot be carried out: 15 credits |
 | Variant longer start | adds: 3 companies and 6 openers | in | boxes-test.js x7: wide choice: 3 companies and 6 openers |
 
-### The wide plain and the north sea (2024, off by default): incomplete
+### The wide plain and the north sea (2024, on by default (its maps are in the choice of the map)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@
 | Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | in | boxes-more-test.js x8: spaces with energy, any resource and delegates; the thin ice |
 | Volcano and reserved cards | exception: no reserved city; own volcano spaces | in | boxes-more-test.js x8: volcano cards go on the map's own volcanoes |
 
-### The north flats and the southern heights (2024, off by default): complete
+### The north flats and the southern heights (2024, on by default (its maps are in the choice of the map)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -243,7 +243,7 @@
 | Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | in | boxes-more-test.js x9: two spaces of the flats give two cards; the radio hill |
 | Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | in | boxes-more-test.js x9: volcano cards: any land on the flats |
 
-### Goals and prizes box (2024, off by default): complete
+### Goals and prizes box (2024, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -255,7 +255,7 @@
 | The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | in: which tiles the leaflet calls look-alikes is not public: that list is ours | boxes-more-test.js x10: five and five are drawn; or I choose them |
 | With x3 | combination: its goal and prize are still added | in | boxes-more-test.js x10: with the sister planet its goal and its prize are added |
 
-### The lone rival (2024, off by default): complete
+### The lone rival (2024, a way to play: alone, aim "The lone rival"): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

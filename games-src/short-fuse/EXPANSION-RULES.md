@@ -2,7 +2,7 @@
 
 Our own words and our own names (x1-x5, in order of year). Sources are the publisher's own free sheets, rule
 leaflet and answers page, plus shop lists. Printed text and puzzle layouts are not copied: draw our own.
-Rows and states are in `coverage.json`. Every add-on is a switch on the start page (More, Extra boxes), off by default.
+Rows and states are in `coverage.json`. Every add-on is a switch on the start page (More, Extra boxes). x1-x3 are on by default (their jobs are open in the job list); x5 stays off until picked: not finished yet.
 
 **Built (22 Dec): x1, x2, x3 and the public part of x5.** Not built: x4 (needs 12 to 30 people) and the 11 kit jobs of x5 (not public).
 Code: `game/src/xjobs.js` (rules, data, computer crew), `game/xui.js` (page). Tests: `game/x-test.js`, `game/base-same.js`, `game/ew-sim.js`, `game/x-play.js`.
