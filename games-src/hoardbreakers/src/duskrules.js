@@ -25,8 +25,8 @@ FX.frenzy = function (G) { G.twice = 1; };
 FX.doubt = function (G, h) { var L = E.deck(h).filter(function (c) { return D.POW[c].use !== 'will' && !h.used[c]; }).sort(function (a, b) { return (D.POW[a].use === 'day') - (D.POW[b].use === 'day'); }); if (L.length) { h.used[L[0]] = 1; ev('used', { h: h.i, id: L[0] }); } else I.hurt(G, h, 1, 'doubt'); };
 FX.quick = function (G) { actNow(G, mild(G, live(G).filter(function (m) { return G.heroes.some(function (h) { return up(h) && hk(h) === hk(m); }); }))); };
 FX.mirrors = function (G, h) { if (h.off) return; var m = by(G, h, function (o) { return !D.MON[o.k].big; }).pop(); if (!m) return; var a = [h.x, h.y], b = [m.x, m.y]; I.shift(G, h, b, 'jump'); I.shift(G, m, a, 'jump'); };
-FX.coffer = function (G, h, d, k) { var r = I.d20(G); ev('die', { h: h.i, r: r }); if (r > 10) treasure(G, h); else if (!h.off) I.spawn(G, h, k); };
-FX.roots = function (G) { G.heroes.forEach(function (o) { if (!up(o)) return; var r = I.d20(G); ev('die', { h: o.i, r: r }); if (r < 6) { I.hurt(G, o, 1, 'cold hands'); I.cond(G, o, 'held'); } }); };
+FX.coffer = function (G, h, d, k) { var r = I.d20(G); ev('lot', { h: h.i, r: r }); if (r > 10) treasure(G, h); else if (!h.off) I.spawn(G, h, k); };
+FX.roots = function (G) { G.heroes.forEach(function (o) { if (!up(o)) return; var r = I.d20(G); ev('lot', { h: o.i, r: r }); if (r < 6) { I.hurt(G, o, 1, 'cold hands'); I.cond(G, o, 'held'); } }); };
 FX.behind = function (G, h) { opens(G, h, '0,0'); };
 FX.eyes = function (G) { G.heroes.forEach(function (o) { I.hurt(G, o, held(o).length, 'all those eyes'); }); };
 FX.panic = function (G) { G.heroes.forEach(function (o) { if (!up(o)) return; var k = hk(o); for (var i = 0; i < 2; i++) { var d = E.tileDist(G, '0,0'), n = [0, 1, 2, 3].filter(function (s) { return E.linked(G, k, s) && far(d, I.nb(k, s)) < far(d, k); }).map(function (s) { return I.nb(k, s); }).filter(function (q) { return I.spot(G, q); })[0]; if (!n) break; k = n; } if (k !== hk(o)) carry(G, o, k); if (live(G).some(function (m) { return hk(m) === k; })) I.cond(G, o, 'web'); }); };
@@ -41,7 +41,7 @@ FX.slide = function (G, h, d, k) { if (h.off) return; var t = farthest(G, k); if
 FX.whisper = function (G, h, d, k) { if (h.off) return; var n = function (q) { return live(G).filter(function (m) { return hk(m) === q; }).length; }, t = E.around(G, k, 1).filter(n).sort(function (a, b) { return n(b) - n(a) || (b === k) - (a === k); })[0]; if (!t) I.hurt(G, h, 1, 'your own name'); else if (t !== k) carry(G, h, t); };
 FX.puppet = function (G, h) { if (h.off) return; var d = near(G, h), o = G.heroes.filter(function (q) { return q !== h && up(q) && far(d, hk(q)) < 99; }).sort(function (a, b) { return d[hk(a)] - d[hk(b)] || b.hp - a.hp; })[0], c = E.deck(h).filter(function (q) { return D.POW[q].use === 'will'; }).sort(function (a, b) { return D.POW[a].atk * D.POW[a].dmg - D.POW[b].atk * D.POW[b].dmg; })[0]; if (!o) return; if (!E.adj(G, h, o)) { var b = I.beside(G, o, h); if (b) I.shift(G, h, b, 'jump'); } I.atHero(G, o, [D.POW[c].atk, D.POW[c].dmg], D.POW[c].nm); };
 FX.shoulder = function (G, h, d, k) { if (!h.off) I.spawn(G, h, k, null, [h.x, h.y]); };
-FX.chest = function (G, h) { var r = I.d20(G); ev('die', { h: h.i, r: r }); if (r < 11) I.hurt(G, h, 2, 'the biting chest'); else if (r < 16) { I.hurt(G, h, 1, 'the biting chest'); treasure(G, h); } else treasure(G, h); };
+FX.chest = function (G, h) { var r = I.d20(G); ev('lot', { h: h.i, r: r }); if (r < 11) I.hurt(G, h, 2, 'the biting chest'); else if (r < 16) { I.hurt(G, h, 1, 'the biting chest'); treasure(G, h); } else treasure(G, h); };
 FX.hunt = function (G, h) { var n = G.heroes.length, once = 0; for (var i = 1; i < n; i++) { var o = G.heroes[(h.i + i) % n], e; if (o.off === 'left') continue; var L = G.mons.filter(function (m) { return o.cards.some(function (c) { return c.k === m.k; }); }); if (L.length) actNow(G, mild(G, L)); else if (!once++ && (e = edgeFar(G))) I.spawn(G, o, e); } };
 // ---------- what follows an attack card
 THEN.undead = function (G, t) { G.mons.forEach(function (m) { if (hk(m) === t.at && D.MON[m.k].fam === 'dead' && m.hp < (m.max || D.MON[m.k].hp)) { m.hp++; ev('mend', { uid: m.uid, hp: m.hp }); } }); };
@@ -76,7 +76,7 @@ E.trap = function (G, T, q, k, h) { var on = function (n) { return G.heroes.filt
   if (T.wide) { on(1).forEach(function (o) { I.atHero(G, o, T.b, T.nm, undefined, { trap: q.trap }); }); return true; } return false; };
 // ---------- questions
 var ACT = I.ACT;
-ACT.qdrop = function (G, t, h) { if (!t.v) { if (t.opts.length > 1) return I.askFor(G, t, { of: 'tile', who: h.i, card: 'qtrapdoor', opts: t.opts }); t.v = t.opts[0]; } if (!carry(G, h, t.v)) return; var r = I.d20(G); ev('die', { h: h.i, r: r }); if (r < 16) I.spawn(G, h, hk(h)); else I.flipUp(G, h); };
+ACT.qdrop = function (G, t, h) { if (!t.v) { if (t.opts.length > 1) return I.askFor(G, t, { of: 'tile', who: h.i, card: 'qtrapdoor', opts: t.opts }); t.v = t.opts[0]; } if (!carry(G, h, t.v)) return; var r = I.d20(G); ev('lot', { h: h.i, r: r }); if (r < 16) I.spawn(G, h, hk(h)); else I.flipUp(G, h); };
 ACT.qfollow = function (G, t, h) { if (!up(h) || !I.spot(G, t.at)) return; if (t.v === undefined) return I.askFor(G, t, { of: 'yes', who: h.i, card: 'qwrongdoor' }); if (t.v) carry(G, h, t.at); };
 ACT.qwalk = function (G, t, h) { if (!up(h)) return; if (t.v === undefined) { var L = I.legsOf(G, h, E.speed(h)); if (L.length) return I.askFor(G, t, { of: 'space', who: h.i, mv: h.i, card: 'qlull', opts: L, may: 1 }); return; } if (t.v) I.stroll(G, h, t.v); };
 ACT.qquiet = function (G) { G.heroes.forEach(function (o) { if (up(o) && !G.mons.some(function (m) { return hk(m) === hk(o); })) I.hurt(G, o, 1, 'the silence'); }); };
@@ -99,7 +99,7 @@ var AT = E.AT, haul = E.haul = function (G) { return G.heroes.reduce(function (a
 AT.start = function (G) { if (G.c.sun) G.sun = 0; };
 AT.tile = function (G, h, n, black) { var c = G.c;
   if (c.sun && !black && G.sun < c.sun) { G.sun++; ev('sun', { n: G.sun, of: c.sun }); if (G.sun === c.sun) { if (c.win === 'haul') { G.haunt = 1; ev('alarm', {}); } else if (c.foe) { E.newFoe(G, c.foe, '0,0'); ev('wake', { k: c.foe }); } } }
-  if (c.buy && !black && G.phase === 'explore' && h.items.length && unused(h).length) G.todo.push({ k: 'qdeal', h: h.i }); };
+  if (c.deal && !black && G.phase === 'explore' && h.items.length && unused(h).length) G.todo.push({ k: 'qdeal', h: h.i }); };
 function unused(h) { return E.pool(h.id, h.extra).filter(function (p) { return E.deck(h).indexOf(p) < 0; }); }
 AT.fill = function (G, h, n) { var c = G.c, id = G.tiles[n].id, u = G.uid, a, b; if (id !== c.tile || G.room) return false;
   if (id === 'q05' && c.win === 'fetch') { for (a = 0; a < G.heroes.length; a++) I.spawn(G, G.heroes[(h.i + a) % G.heroes.length], n); G.room = { id: 'chapel', at: [n], n: n }; G.mons.forEach(function (m) { if (m.uid >= u) m.room = 1; }); I.token(G, 'holylamp', n); G.haunt = 1; ev('room', { id: 'chapel', at: [n] }); return true; }

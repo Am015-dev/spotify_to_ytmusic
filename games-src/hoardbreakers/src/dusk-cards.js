@@ -67,6 +67,7 @@ Object.assign(ENC,{
  qspikes:['#6c6880',()=>[40,84,128,172,216,260].map((x,i)=>p([[x-15,196],[x,96+i%2*22],[x+15,196]],c.pale,f(x,96,x,196)+up(3))).join('')+F('paladin','hurt',150,110,.5)+R(-10,190,320,20,c.iron)],
  qpress:['#7a2f5a',()=>p([[60,20],[240,20],[240,52],[60,52]],c.bark,up(3))+p([[138,40],[162,40],[162,110],[138,110]],c.iron,f(150,40,150,110)+up(2))+[56,72,88].map(y=>L(`M136 ${y}L164 ${y+8}`,c.slate,4)).join('')+p([[76,106],[224,106],[224,128],[76,128]],c.wood,up(3))+[96,130,166,202].map(x=>e(x,142,14,12,c.violet).replace('/>',up(1.6)+'/>')).join('')+p([[66,150],[234,150],[222,194],[78,194]],c.wood,f(150,150,150,194)+up(3))+drop(250,176,.7,c.wine)],
  qroundabout:['#4f5f8a',()=>`<ellipse cx="150" cy="132" rx="112" ry="52" fill="${c.slate}" data-h="3"/><ellipse cx="150" cy="132" rx="92" ry="40" fill="${c.iron}"/>`+F('cleric','hurt',150,146,.56)+[0,180].map(r=>G(150,132,r,L([[-96,-8],[-70,-38],[-10,-48]],c.butter,7,up(2))+p([[-14,-62],[14,-46],[-12,-34]],c.butter,up(2)))).join('')],
+ qdeal:['#3f7a6a',()=>fig2(HBART.pen.V.thimble('stand',100,210),84,190,.82)+card(196,84,12,1,c.violet)+G(196,84,12,star(0,0,16,c.gold))+arrow(196,150,180,.8,c.butter)+G(258,140,0,Q.goblet?Q.goblet(1.1):'')],
  qfireplace:['#8a3f2a',()=>p([[30,196],[30,40],[60,14],[240,14],[270,40],[270,196]],c.slate,up(3))+p([[66,196],[66,80],[150,54],[234,80],[234,196]],INK,up(0))+[[104,190,1.8],[150,196,2.6],[198,190,1.8]].map(z=>G(z[0],z[1],0,flame(0,0,z[2]))).join('')+eyesDark(150,38,1.5,'#ffd35a')+[80,110,140,170,200].map(x=>p([[x,72],[x+18,70],[x+9,90]],c.white,up(1.6))).join('')]
 });
 /* where the monsters of the night are at home: colour, what stands beside them */
@@ -112,7 +113,12 @@ Object.assign(IT,{
 });
 /* ---- tokens and what lies on a tile ---- */
 TK.web=['#6a6484',()=>L('M-18 0H18M0 -18V18M-13 -13L13 13M-13 13L13 -13',c.white,2.6)+L('M-9 0L-6 -6L0 -9L6 -6L9 0L6 6L0 9L-6 6z',c.white,2.6)];
+TK.lesson=['#7d4fc0',()=>star(0,0,13,GOLD)+star(0,0,6,'#fff6d0')];
 TK.held=['#5a7a4a',()=>L('M-12 12q-4 -26 12 -26t12 26',c.white,5)+[-12,0,12].map(a=>L(`M${a} ${a?12:-2}v8`,c.white,5)).join('')];
+// the two chambers when they are found, and the lamp as a thing on the floor
+ENC.lab=['#3f6a72',()=>R(14,56,112,8,WOOD,2)+[[30,'#4fc9ba'],[62,'#c74636'],[96,'#ecb545']].map(z=>G(z[0],38,0,potion(z[1],.42))).join('')+fig2(HBART.pen.V.machine('stand',100,210),206,194,.86)+fig2(HBART.pen.V.thimble('stand',100,210),92,194,.76)+bolt(268,34,.6,10)+bolt(148,24,.5,-14)];
+ENC.chapel=['#5a4a72',()=>p([[96,176],[96,66],[122,24],[150,10],[178,24],[204,66],[204,176]],c.iron,up(3))+[118,150,182].map((x,i)=>p([[x-12,96],[x-12,48],[x,i===1?24:34],[x+12,48],[x+12,96]],[c.teal,c.gold,c.violet][i],up(1.4))).join('')+FE.holylamp(150,146)+M('zombie','stand',0,54,194,.72)+M('ghoul','stand',1,246,194,.72)+candle(100,190,30)+candle(200,190,30)];
+THG.holylamp=()=>FE.holylamp(80,112);
 THG.qsign=()=>G(80,96,0,`<ellipse cx="0" cy="0" rx="52" ry="40" fill="none" stroke="${c.white}" stroke-width="6" data-h="1"/>`+L('M0 -40L45 20H-45z',c.white,5)+L('M0 40L-45 -20H45z',c.white,5)+[[-52,0],[52,0]].map(z=>candle(z[0],z[1]+14,22,.8)).join(''));
 /* ---- named rooms ---- */
 TH.dusk=['#9a92b4','#4f4378'];

@@ -36,6 +36,8 @@ B.LUCK = [
 ];
 B.ITEMS.concat(B.LUCK).forEach(function (i) { D.ITEM[i.id] = i; });
 B.SHARED = [['charm', 3], ['picks', 1]];
+D.E.holylamp = { id: 'holylamp', k: 'thing', nm: 'The Chapel Lamp', txt: 'Stand next to it and take it.', box: 'b' };
+D.E.qdeal = { id: 'qdeal', k: 'offer', nm: 'The Collector\'s Offer', txt: 'At a white arrow: give your cheapest treasure and take one of your unused power cards.' };
 D.E.qsign = { id: 'qsign', k: 'thing', nm: 'Chalk Sign', txt: 'The first monster that comes onto this tile loses 1.' };
 // ---- villains, act at the start of every villain phase. Their plans are in duskrules.js (E.PLAN); the lines here are what the card says, in that order
 B.BOSS = {
@@ -131,7 +133,7 @@ B.ROADS = {
   chapel: { pub: 2, nm: 'The Lamp in the Chapel', where: 'The old chapel', goal: 'Find the chapel. Beat all who stand there and take the lamp.', rule: ['They hear you', 'In the chapel a monster waits for each hero. From then on every turn brings an encounter.'], laid: HALLS, tile: 'q05', at: [9, 12], win: 'fetch', late: 1,
     before: ['Father Quill has kept one lamp burning for forty years.', 'Last night somebody carried it up to the castle.'], after: 'The lamp stands in the village again, and for one night nobody bolts the door.', lost: 'The chapel is dark now, and it hums.',
     says: { teller: 'quill', in: ['quill', 'It is only a small lamp. But they cannot bear it.'], mid: ['hero', 'Candle wax, and somebody has scratched it off.'], place: ['hero', 'There it burns. And they all sit around it, very angry.'], thing: ['hero', 'Warm! Come, home with it.'] } },
-  machine: { pub: 3, nm: 'Doctor Thimble\'s Machine', where: 'The laboratory', goal: 'Find the laboratory. Beat Doctor Thimble and break his machine.', rule: ['He has made it cheap', 'Buying off an encounter costs 1 experience. At a white arrow you may give a treasure for a new power card.'], tile: 'q06', at: [9, 13], win: 'room', foe: 'thimble', buy: 1,
+  machine: { pub: 3, nm: 'Doctor Thimble\'s Machine', where: 'The laboratory', goal: 'Find the laboratory. Beat Doctor Thimble and break his machine.', rule: ['He has made it cheap', 'Buying off an encounter costs 1 experience. At a white arrow you may give a treasure for a new power card.'], tile: 'q06', at: [9, 13], win: 'room', foe: 'thimble', buy: 1, deal: 1,
     before: ['Three village clocks have stopped, and the smith\'s bellows breathe by themselves.', 'Doctor Thimble needed parts.'], after: 'The clocks go again. All of them backwards, but they go.', lost: 'Behind you something draws its first breath.',
     says: { teller: 'wenna', in: ['wenna', 'He was such a quiet lodger. He only took the spoons.'], mid: ['hero', 'My spoon! With my name on it!'], place: ['thimble', 'Do not touch anything! Touch THAT, and hold it.'] } },
   robbing: { pub: 4, nm: 'Robbing the Host', where: 'The whole castle', goal: 'Carry 12 treasures out by the stairs.', rule: ['Before sunset', 'Every white arrow moves the sun. After the seventh every turn brings an encounter. What is used up does not count.'], win: 'haul', n: 12, sun: 7,
