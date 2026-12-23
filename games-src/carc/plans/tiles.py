@@ -255,6 +255,18 @@ M2_R2|m2|The hill abbey|1|FFFR||3|01234567|mon=1 mona=1 own=1
 M2_CFc|m2|The abbey between towns|1|CFCF|02||23 67|mon=1 mona=1 own=1
 M2_RFR|m2|The abbey on the highway|1|RFRF||02|1234 0567|mon=1 mona=1 own=1
 M2_F2|m2|The old abbey|1|FFFF|||01234567|mon=1 mona=1 own=1
+R2_s|r2|Second river, spring in the hills|1|FFFV|||01234567|riv=3 spring=1
+R2_fork|r2|The river forks round a rock|1|FVVV|||7012 34 56|riv=123 fork=1
+R2_Ce|r2|Town by the lake where a branch ends|1|CFVF|0||234 567|riv=2 rend=1
+R2_v|r2|River lake below the fire hill|1|FFFV|||01234567|riv=3 lake=1 vol=1
+R2_CcIIp|r2|River bend by a corner town (banner)|1|CCVV|01p||47 56|riv=32
+R2_CIRI|r2|Town gate and a bridge over the river|1|CVRV|0|2|2 7 34 56|riv=31
+R2_II|r2|River bend with an islet|1|FFVV|||701234 56|riv=32
+R2_CIcI|r2|Town bridge over the river|1|CVCV|02||2 3 6 7|riv=31
+R2_IIh|r2|River bend with a hog herd|1|FFVV|||701234 56|riv=32 herd=1
+R2_LIFI|r2|Priory above the river|1|FVFV|||7012 3456|riv=31 mon=1
+R2_RrII|r2|River bend and a road bend|1|RRVV||01|7034 12 56|riv=32
+R2_RIrI|r2|Road bridge over the river, a tavern|1|RVRV||02|70 12 34 56|riv=31 inn=0
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -278,14 +290,17 @@ for l in T.strip().split('\n'):
     if i in ('KR_CcRR', 'TW_CcRF'):   # the corner town reaches the far corner of the tile, so every field beside a lane touches it
         for f in o['F']: f['ac'] = [0]
     for q in fl.split():
-        k, v = q.split('='); o[k] = int(v) if v.isdigit() else v
+        k, v = q.split('=')
+        if k == 'riv': o['V'] = [[int(x) for x in v]]; continue   # river sides
+        if k == 'inn': o['R'][int(v)]['inn'] = 1; continue   # a tavern on road number v
+        o[k] = int(v) if v.isdigit() else v
     # checks: every side in exactly one piece, every free half edge in exactly one field
     for sd in range(4):
         k = sum(sd in d['e'] for d in o['C' if e[sd] == 'C' else 'R']) if e[sd] in 'CR' else 0
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
