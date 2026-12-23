@@ -89,7 +89,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.br){const b=buildGeo(d.base0),a=d.br[0];return GEO[t]=Object.assign({},b,{bridge:{a},spots:b.spots.slice(0,tileSegs(t).length-1).concat([a===0?[50,70]:[70,50]])})}
   const segs=tileSegs(t),fix=GEO_FIX[d.id]||{};
   const nC=d.C.length,nR=d.R.length,nF=d.F.length;const ctx={capD:nC>1?24:26,c3D:30,bandT:32,bandB:68,cornerC:45};if(fix.bandB)ctx.bandB=fix.bandB;if(fix.bandT)ctx.bandT=fix.bandT;
-  const g={towns:[],roads:[],rivers:[],ponds:[],hubs:[],ring:ringOf(d),hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
+  const g={towns:[],roads:[],rivers:[],ponds:[],islets:[],hubs:[],ring:ringOf(d),hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
   d.C.forEach((c,i)=>{const cc=Object.assign({},ctx);if(fix.cornerC)cc.cornerC=fix.cornerC[i]!=null?fix.cornerC[i]:ctx.cornerC;
          if(fix.shape&&fix.shape[i]){g.towns.push({seg:i,poly:fix.shape[i].poly,walls:fix.shape[i].walls});return}
      if(fix.poly&&fix.poly[i]){const walls=fix.poly[i];g.towns.push({seg:i,poly:walls.flat(),walls});return}
@@ -97,7 +97,8 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.over===1)g.towns.reverse();// town 1 wins the middle and is drawn last
   // rivers
   for(const v of d.V){if(v.length===2){const [a,b]=v;const A=MID[a],B=MID[b];g.rivers.push((a+2)%4===b?[A,B]:quad(A,[50+(A[0]+B[0]-100)*.1,50+(A[1]+B[1]-100)*.1],B,16))}
-    else{const A=MID[v[0]];g.rivers.push([A,[50,50]]);g.ponds.push({x:50,y:50,r:d.spring?12:17,kind:d.spring?'spring':'lake'})}}
+    else if(d.set==='r2'&&v.length===3){for(const s of v)g.rivers.push([MID[s],[50,50]]);g.islets.push({x:50,y:50,r:7})}// fork: three arms meet round a rock island
+    else{const A=MID[v[0]],pc=d.set==='r2'&&d.rend?[50,42]:[50,50],pr=d.set==='r2'&&d.rend?16:d.set==='r2'&&d.lake?22:d.spring?12:17;g.rivers.push([A,pc]);g.ponds.push({x:pc[0],y:pc[1],r:pr,kind:d.spring?'spring':'lake'})}}
   const riverThroughCentre=d.V.some(v=>v.length===2);
   if(d.mon){let m=[50,50];if(riverThroughCentre){const v=d.V[0];const free=[0,1,2,3].filter(s=>!v.includes(s)&&d.e[s]==='F');const s=free.length?free[0]:0;m=[50+(MID[s][0]-50)*.5,50+(MID[s][1]-50)*.5]}g.mon={x:m[0],y:m[1],r:13}}
   if(d.side)g.mon={x:50,y:32,r:13};
@@ -179,7 +180,9 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   const avoidPts=()=>MK.map(m=>[m.x,m.y]);
   const put=(k,p,v)=>{p=fix.mark||p;MK.push({k,x:Math.round(p[0]*10)/10,y:Math.round(p[1]*10)/10,v})};
   const fieldOr=rad=>{if(bigC>=0){const own=q=>comp[q]===bigC,p=markSpot(g,own,rad,avoidPts());if(roomAt(own,p[0],p[1],rad)===12)return p}return markSpot(g,q=>lab[q]>=0,rad,avoidPts())};
-  if(d.vol)put('vol',d.R.some(r=>r.e.length===1)?[50,50]:fieldOr(12));
+  if(d.vol&&!(d.set==='r2'&&d.lake))put('vol',d.R.some(r=>r.e.length===1)?[50,50]:fieldOr(12));
+  if(d.set==='r2'&&d.lake)put('vol',[76,24],'s');// the small fire hill at the far corner of the lake
+  if(d.herd)put('herd',markSpot(g,q=>comp[q]===g.fieldComp[0],10,avoidPts()));// three hogs on the outer field
   if(d.wyr)put('wyr',fieldOr(9));
   if(d.gate)put('gate',fieldOr(10));
   if(d.lady!=null)put('lady',markSpot(g,q=>lab[q]===d.lady,8,avoidPts()));
@@ -216,6 +219,8 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
     s+=`<ellipse cx="${x+1.5}" cy="${y+r*.9}" rx="${r+1}" ry="${r*.5}" fill="#1c2a0e" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3f6b22"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.55}" fill="#5c8f33"/>`}}
   for(const V of g.rivers)s+=`<path d="${lineD(V)}" stroke="${PAL.riverEdge}" stroke-width="19" fill="none" stroke-linecap="butt"/><path d="${lineD(V)}" stroke="${TX('river',PAL.river)}" stroke-width="14" fill="none"/>`;
   for(const p of g.ponds)s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${TX('lake',PAL.river)}" stroke="${PAL.riverEdge}" stroke-width="2.5"/>`;
+  for(const I of g.islets)s+=`<circle cx="${I.x}" cy="${I.y}" r="${I.r}" fill="#8f8a80" stroke="#43200f" stroke-width="1"/><circle cx="${I.x-1.5}" cy="${I.y-1.5}" r="${(I.r*.45).toFixed(1)}" fill="#b9b0a2"/>`;
+  if(d.set==='r2'&&d.spring)for(const [rx,ry] of [[50,35],[50,65]])s+=`<ellipse cx="${rx}" cy="${ry}" rx="4" ry="3" fill="#9c9486" stroke="#43200f" stroke-width=".9"/>`;// the spring lies between two rocks
   for(const T of (d.over!=null?g.towns.slice().reverse():g.towns)){s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/><path d="${polyD(T.poly)}" fill="#f3d9a6" opacity=".42"/>`;s+=townRoofs(t,g,d,T,T.seg);for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}
   for(const h of g.hedges)s+=`<path d="${lineD(h)}" stroke="${TX('hedge',PAL.hedge)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   if(g.ring)s+=ringSVG(g.ring);
@@ -237,6 +242,7 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
     [[-5,-4,'#d9476a'],[5,-4,'#f0c23c'],[-5,4,'#8d62c9'],[5,4,'#f2f0e4']].forEach(([a,b,c])=>{s+=`<circle cx="${x+a}" cy="${y+b}" r="2.3" fill="${c}" stroke="#2f4a1c" stroke-width=".8"/>`})}
   if(g.bridge)s+=bridgeSVG(g.bridge.a);
   if(d.id==='GO_RRx')s+=stoneBridge();
+  if(['R2_CIRI','R2_RIrI'].includes(d.id))s+=bridgeSpan(36,64);// short bridge where the road crosses the river (drawn on top of it)
   for(const M of g.marks)s+=`<g transform="rotate(${-90*TXR} ${M.x} ${M.y})">${markSVG(M.k,M.x,M.y,M.v)}</g>`;   // upright, however the tile is turned
   if(opt.spots)g.spots.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#000" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-size="5" text-anchor="middle">${i}</text>`});
   return s}
@@ -264,6 +270,8 @@ function bridgeSVG(a){const v=a===0;   // v: the bridge runs along y
     `<path d="${seg(0)}" stroke="#c99a5b" stroke-width="9" fill="none" stroke-dasharray="3 1.5"/>`+
     `<path d="${seg(-5.5)}" stroke="#5c3a1e" stroke-width="1.6" fill="none"/>`+
     `<path d="${seg(5.5)}" stroke="#5c3a1e" stroke-width="1.6" fill="none"/>`}
+// a short north-south bridge over the river at x=50, from y0 to y1 (the same planks and rails as bridgeSVG)
+function bridgeSpan(y0,y1){return `<path d="M52.5 ${y0}V${y1}" stroke="#22150a" stroke-width="13" opacity=".3" fill="none"/><path d="M50 ${y0}V${y1}" stroke="#8a5a33" stroke-width="12" fill="none"/><path d="M50 ${y0}V${y1}" stroke="#c99a5b" stroke-width="9" stroke-dasharray="3 1.5" fill="none"/><path d="M44.5 ${y0}V${y1}M55.5 ${y0}V${y1}" stroke="#5c3a1e" stroke-width="1.6" fill="none"/>`}
 // the school: a long stone house with a red-brown roof, windows on the rim and a bell tower (west half); the box is this half's part of it
 function schoolSVG(b,tower){const [x0,y0,x1,y1]=b,w=x1-x0,h=y1-y0,O='#43200f';let s=`<g class="school">`;
   s+=`<rect x="${x0+1.5}" y="${y0+2}" width="${w}" height="${h}" fill="#22150a" opacity=".3"/>`;
@@ -286,7 +294,7 @@ function abbeySVG(x,y){const O='#43200f',W='#f6ecd4',AR=['#7f9fc2','#5b7ea6'];
   const ch=`<g transform="translate(${x} ${y}) scale(1.3)"><ellipse cx="2" cy="24" rx="22" ry="4" fill="#22150a" opacity=".3"/>${walls}<rect x="-7" y="-2" width="14" height="14" fill="#b7c98e" stroke="${O}" stroke-width=".9"/><circle cx="0" cy="5" r="2.4" fill="#4f7d34" stroke="${O}" stroke-width=".5"/>${roofs}<path d="M0 -11V-3M-3 -8H3" stroke="#8e3a1c" stroke-width="1.8" fill="none"/><circle cx="13" cy="-9.5" r="1.3" fill="#5a4a3a" stroke="${O}" stroke-width=".5"/></g>`;
   return `<g class="abbey"><circle cx="${x}" cy="${y}" r="${13*1.75*1.3}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${ch}</g>`}
 // marks of the expansion tiles, painted like the priory, taverns and banners: dark #43200f outline, warm colours, soft shadow
-function markSVG(k,x,y,v){if(!MARK_BOX[k])return markSVG0(k,x,y,v);const [cx,cy]=MARK_BOX[k];return `<g transform="translate(${x} ${y}) scale(1.35) translate(${-(x+cx)} ${-(y+cy)})">${markSVG0(k,x,y,v)}</g>`}
+function markSVG(k,x,y,v){if(k==='vol'&&v==='s')return `<g transform="translate(${x} ${y}) scale(.55) translate(${-x} ${-y})">${markSVG0(k,x,y,v)}</g>`;if(!MARK_BOX[k])return markSVG0(k,x,y,v);const [cx,cy]=MARK_BOX[k];return `<g transform="translate(${x} ${y}) scale(1.35) translate(${-(x+cx)} ${-(y+cy)})">${markSVG0(k,x,y,v)}</g>`}
 function markSVG0(k,x,y,v){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#22150a" opacity=".3"/>`;const O='#43200f';
   if(k==='vol')return sh(x+2,y+9,19,4)+`<path d="M${x-17} ${y+8}Q${x-8} ${y-6} ${x-3} ${y-10}L${x+3} ${y-10}Q${x+8} ${y-6} ${x+17} ${y+8}Z" fill="#5d554e" stroke="${O}" stroke-width=".9"/>`+`<path d="M${x-14} ${y+8}L${x-6} ${y-3}L${x-2} ${y+1}L${x+3} ${y-7}L${x+14} ${y+8}Z" fill="#7d746b" stroke="${O}" stroke-width=".7"/>`+`<path d="M${x-5} ${y-4}L${x} ${y-9}L${x+5} ${y-4}L${x+1} ${y-2}Z" fill="#a39a8f"/>`+`<ellipse cx="${x}" cy="${y-9}" rx="5" ry="2.4" fill="#ff7a2a" stroke="${O}" stroke-width=".7"/><ellipse cx="${x}" cy="${y-9.3}" rx="2.4" ry="1.1" fill="#ffd05a"/>`+`<circle cx="${x-6}" cy="${y-17}" r="1.2" fill="#ffd05a"/><circle cx="${x}" cy="${y-21}" r="1.4" fill="#ffd05a"/><circle cx="${x+6}" cy="${y-17}" r="1.2" fill="#ffd05a"/>`;
   if(k==='wyr')return sh(x+1.5,y+9,9,3)+`<circle cx="${x}" cy="${y}" r="9" fill="#f6ead0" stroke="#7a1f1f" stroke-width="1.6"/><path d="M${x-6} ${y+5}C${x-8} ${y} ${x-2} ${y-6} ${x+2} ${y-2}S${x+6} ${y+4} ${x+1} ${y+3}S${x-2} ${y+6} ${x-6} ${y+5}ZM${x+1} ${y-2}L${x+7} ${y-7}L${x+5} ${y-1}L${x+9} ${y-3}L${x+3} ${y+1}Z" fill="#a3262a"/>`;
@@ -320,6 +328,7 @@ function markSVG0(k,x,y,v){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy
     return sh(x+1,y+10,9,2.5)+`<rect x="${x-1.2}" y="${y-8}" width="2.4" height="19" fill="#8b5e34" stroke="${O}" stroke-width=".6"/>`+bds}
   if(k==='look'){const cx0=x+7,cy0=y-7;const sym=v===1?`<circle cx="${cx0}" cy="${cy0-1}" r="1.6" fill="#2a1c10"/><path d="M${cx0-2.6} ${cy0+1}H${cx0+2.6}V${cy0+2.6}H${cx0-2.6}Z" fill="#2a1c10"/>`:v===2?`<path d="M${cx0} ${cy0-2.5}V${cy0+2.5}" stroke="#a3262a" stroke-width="1"/><path d="M${cx0} ${cy0-2.5}H${cx0+2.2}L${cx0+1.4} ${cy0-1}L${cx0+2.2} ${cy0+.5}H${cx0}Z" fill="#c8372d"/>`:v===3?`<path d="M${cx0-2} ${cy0+2}L${cx0} ${cy0-.5}L${cx0+2} ${cy0+2}V${cy0+3}H${cx0-2}Z" fill="#f6ead0"/><path d="M${cx0} ${cy0-.5}V${cy0-2.5}" stroke="#a3262a" stroke-width=".9"/>`:v===4?`<path d="M${cx0-2.6} ${cy0-.5}Q${cx0} ${cy0+1.8} ${cx0+2.6} ${cy0-.5}" stroke="#8b5e34" stroke-width="1.4" fill="none"/>`:`<rect x="${cx0-2.4}" y="${cy0-2.8}" width="4.8" height="3" fill="#c9bda5"/><path d="M${cx0-2.4} ${cy0-2.8}V${cy0-1}M${cx0+2.4} ${cy0-2.8}V${cy0-1}" stroke="${O}" stroke-width=".6"/>`;
     return sh(x+1,y+11,9,2.5)+`<path d="M${x-6} ${y+10}L${x-3} ${y-1}M${x+6} ${y+10}L${x+3} ${y-1}M${x-3} ${y+10}L${x-1} ${y-1}M${x+3} ${y+10}L${x+1} ${y-1}" stroke="#7a4f2b" stroke-width="1.4"/><rect x="${x-4}" y="${y-2}" width="8" height="3" fill="#8b5e34" stroke="${O}" stroke-width=".6"/>`+`<rect x="${x-4}" y="${y-8}" width="8" height="6" fill="#a8703f" stroke="${O}" stroke-width=".6"/><path d="M${x} ${y-8}V${y-13}" stroke="${O}" stroke-width=".6"/><path d="M${x} ${y-13}H${x+4}L${x+3} ${y-11.5}L${x+4} ${y-10}H${x}Z" fill="#c8372d"/>`+`<circle cx="${cx0}" cy="${cy0}" r="3.6" fill="#f6ead0" stroke="${O}" stroke-width=".7"/>`+sym}
+  if(k==='herd'){const hog=(hx,hy)=>sh(hx+1,hy+3,5,1.5)+`<ellipse cx="${hx}" cy="${hy}" rx="4.5" ry="3" fill="#f4a6b8" stroke="${O}" stroke-width=".7"/><circle cx="${hx+4.5}" cy="${hy-1}" r="2" fill="#f4a6b8" stroke="${O}" stroke-width=".7"/><path d="M${hx-3} ${hy+2}v2.5M${hx+2} ${hy+2}v2.5" stroke="${O}" stroke-width=".8"/>`;return hog(x-8,y+2)+hog(x+2,y-4)+hog(x-2,y+7)}
   if(k==='sign')return signSVG(x,y,v);
   return sh(x+2,y+11,12,3)+`<rect x="${x-10}" y="${y-10}" width="20" height="20" fill="#c9bda5" stroke="${O}" stroke-width="1"/><path d="M${x-10} ${y-3}H${x+10}M${x-10} ${y+4}H${x+10}M${x-3} ${y-10}V${y-3}M${x+4} ${y+4}V${y+10}" stroke="${O}" stroke-width=".6" fill="none"/><rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#4a4038"/>`}
 const GOODS_SH={wine:'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0',grain:'M-3-6h6l-1.5 3l5 9h-13l5-9z',cloth:'M-6-5h12v10h-12z'};
