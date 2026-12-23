@@ -42,6 +42,6 @@ const drawEve=(w,h)=>{const K=h>w?'tall':'wide',[W,H,pt]=AT[K],T=K==='tall';retu
   const Lp=ids.map(k=>pt[k]).sort((a,d)=>T?d[1]-a[1]:a[0]-d[0]),road=[[T?W*.45:60,T?H-120:H-90]].concat(Lp.map(q=>[q[0],q[1]+(T?120:150)]));
   for(let i=1;i<road.length;i++){const a=road[i-1],d=road[i],n=Math.round(Math.hypot(d[0]-a[0],d[1]-a[1])/34),an=Math.atan2(d[1]-a[1],d[0]-a[0])*57.3;for(let j=1;j<n;j++){const t=j/n;s+=G(a[0]+(d[0]-a[0])*t+Math.sin(t*6.3)*16,a[1]+(d[1]-a[1])*t+Math.sin(t*3.14)*(T?0:34),an,R(-9,-19,17,38,j%2?'#b98a58':'#a3764a',2))}}
   s+=(T?[[120,1790,1.1,c.wine],[320,1830,1.2,c.teal],[520,1800,1.1,c.violet],[700,1846,1.2,c.wine]]:[[120,1010,1.2,c.wine],[300,1050,1.3,c.teal],[560,1040,1.2,c.violet],[1040,1050,1.3,c.wine],[1470,1050,1.2,c.teal]]).map(z=>cottage(z[0],z[1],z[2],z[3])).join('');
-  ids.forEach(k=>{const q=pt[k],sc=T?.94:.84;s+=G(q[0],q[1]+96*sc,0,SC[k](),sc)});return s})};
+  ids.forEach(k=>{const q=pt[k],sc=T?.94:.76;s+=G(q[0],q[1]+96*sc,0,SC[k](),sc)});return s})};
 Object.assign(HB2,{duskmap:drawEve,duskPLACES:PL});
 })(window);
