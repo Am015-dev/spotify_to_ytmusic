@@ -847,7 +847,7 @@ var WHP = (function () {
       var b = el('button', 'wh-tile'); b.type = 'button'; b.id = id; var i = el('span', 'wh-tic'); i.innerHTML = icon; i.setAttribute('aria-hidden', 'true'); b.appendChild(i);
       b.appendChild(el('b', '', name)); b.appendChild(el('small', '', line)); b.onclick = function () { sfx('tap'); fn(); }; tiles.appendChild(b);
     };
-    tile('wh-journey', 'Journey', '45 stops, one story', '<svg viewBox="0 0 24 24"><path d="M4 19c3-6 6 2 9-4s5-6 7-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/></svg>', function () { go(); if (window.WHJ) WHJ.open(); else newGame({}); });
+    tile('wh-journey', 'Journey', '15 stops, one story', '<svg viewBox="0 0 24 24"><path d="M4 19c3-6 6 2 9-4s5-6 7-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/></svg>', function () { go(); if (window.WHJ) WHJ.open(); else newGame({}); });
     tile('wh-lessons', 'Lessons', 'Learn in 2 minutes each', '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>', function () { if (window.WHL && WHL.listWin) WHL.listWin(); });
     box.appendChild(tiles);
     T.appendChild(box); T.hidden = false;

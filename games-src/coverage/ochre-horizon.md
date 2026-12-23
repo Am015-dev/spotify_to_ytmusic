@@ -72,19 +72,19 @@
 | Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
 | Solo: last greenery after generation 14 does not raise oxygen |  | in | rules-test.js: solo: a greenery after the last harvest does not raise oxygen |
 
-### Extra cards (2016, off by default): not started
+### Extra cards (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 0 | missing | LIST |
-| Extra opener cards | 11 | 0 | missing | LIST |
-| Extra companies | 10 | 0 | missing | LIST |
-| Tiles for the 3 replacement cards | 3 | 0 | missing | LIST |
+| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 73 | in | LIST |
+| Extra opener cards | 11 | 11 | in | LIST |
+| Extra companies | 10 | 10 | in: a closed company is set aside; in the book it lies with the played events | LIST |
+| Tiles for the 3 replacement cards | 3 | 3 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
-| Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
+| Card pool | adds: the extra cards are shuffled in; openers only with x4 | in | boxes-more-test.js x1: they are shuffled in |
+| Three base cards | replaces: replaced by versions that put a tile on the map | in | boxes-more-test.js x1: three base cards make room for versions with a tile |
 
 ### Two more maps (2017, off by default): complete
 
@@ -209,51 +209,51 @@
 | Opener that cannot be done | adds: discard for 15 mc | in | boxes-test.js x7: an opener that cannot be carried out: 15 credits |
 | Variant longer start | adds: 3 companies and 6 openers | in | boxes-test.js x7: wide choice: 3 companies and 6 openers |
 
-### The wide plain and the north sea (2024, off by default): not started
+### The wide plain and the north sea (2024, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals | 10 | 0 | missing | BOOK |
-| Prizes | 10 | 0 | missing | BOOK |
-| Extra sea tiles | 2 | 0 | missing | BOOK |
-| Extra city/greenery tiles | 13 | 0 | missing | BOOK |
-| Standard project tile | 1 | 0 | missing | BOOK |
-| Longer sister-planet board | 1 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals | 10 | 10 | in: the goal for seven delegates lies there only with the council; what the book does without it was not found | BOOK |
+| Prizes | 10 | 10 | in | BOOK |
+| Extra sea tiles | 2 | 2 | in: tiles never run out here | BOOK |
+| Extra city/greenery tiles | 13 | 13 | in: tiles never run out here | BOOK |
+| Standard project tile | 1 | 0 | not public: searched the public rule text and card lists: nothing says what is printed on it. The always-for-sale list shows every project with its price | BOOK |
+| Longer sister-planet board | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Planet tracks | replaces: wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33 | missing |  |
-| Track bonuses | replaces: wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22 | missing |  |
-| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
-| Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | missing |  |
-| Volcano and reserved cards | exception: no reserved city; own volcano spaces | missing |  |
+| Planet tracks | replaces: wide plain: 11 seas, temperature to 14, oxygen to 18, sister to 33 | in | boxes-more-test.js x8: longer tracks |
+| Track bonuses | replaces: wide plain: plant at -12, card at 7 %, temperature at 11 %, outpost at 16, rating at 22 | in | boxes-more-test.js x8: gifts of the temperature; gifts of the oxygen; gifts of Zohra |
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | in | boxes-more-test.js x8: five goals and five prizes each |
+| Placement bonuses | adds: delegate, energy, any-resource, paid temperature step | in | boxes-more-test.js x8: spaces with energy, any resource and delegates; the thin ice |
+| Volcano and reserved cards | exception: no reserved city; own volcano spaces | in | boxes-more-test.js x8: volcano cards go on the map's own volcanoes |
 
-### The north flats and the southern heights (2024, off by default): not started
+### The north flats and the southern heights (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Map boards | 2 | 0 | missing | BOOK |
-| Goals | 10 | 0 | missing | BOOK |
-| Prizes | 10 | 0 | missing | BOOK |
+| Map boards | 2 | 2 | in | BOOK |
+| Goals | 10 | 10 | in: three outposts and three worlds only with those boxes; what the book does without them was not found | BOOK |
+| Prizes | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | missing |  |
-| Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | missing |  |
-| Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | missing |  |
+| Board, goals, prizes | replaces: own spaces, five goals, five prizes per map | in | boxes-more-test.js x9: their goals and prizes |
+| Placement bonuses | adds: 2 cards on two sites; an outpost for 5 mc | in | boxes-more-test.js x9: two spaces of the flats give two cards; the radio hill |
+| Volcano and reserved cards | exception: flats: no restriction; heights: own volcanoes | in | boxes-more-test.js x9: volcano cards: any land on the flats |
 
-### Goals and prizes box (2024, off by default): not started
+### Goals and prizes box (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Goal tiles | 35 | 0 | missing | BOOK |
-| Prize tiles | 35 | 0 | missing | BOOK |
+| Goal tiles | 35 | 35 | in | BOOK |
+| Prize tiles | 35 | 35 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | missing |  |
-| With x3 | combination: its goal and prize are still added | missing |  |
+| The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | in: which tiles the leaflet calls look-alikes is not public: that list is ours | boxes-more-test.js x10: five and five are drawn; or I choose them |
+| With x3 | combination: its goal and prize are still added | in | boxes-more-test.js x10: with the sister planet its goal and its prize are added |
 
 ### The lone rival (2024, off by default): not started
 

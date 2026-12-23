@@ -124,5 +124,5 @@ rbSleep('low', 'Sleepers: bottom row', ['mirror', 'maze', 'coil', 'dust']),
   ['line', 'Our choices where the book is silent are few, for example the order of the purple cards at Pro.'],
   ['line', 'Practise one rule is in the menu.']] }]);
   GXR.init({ key: 'eternal-decks', title: 'How to play', pages: PAGES, opens: '#b-rules',
-colors: { paper: '#fdf6e3', ink: '#2a1d12', soft: '#5a4630', line: '#e0cfa6', head: '#1f3a2c', headInk: '#f3ead7', go: '#f2c84b', goInk: '#2a1d12', tile: '#1f3a2c' } });
+colors: { paper: '#fdf5e4', ink: '#2a1d12', soft: '#5a4630', line: '#dcc096', head: '#5b4955', headInk: '#fdf6e6', go: '#56699a', goInk: '#ffffff', tile: '#96613d' } });
 })();

@@ -17,6 +17,8 @@
       if (o.fd) v += o.tw ? 4.4 : 1.2; if (o.mv != null) v += 2 + o.mv * 0.5; if (o.act) v += o.act > 1 ? 4.6 : o.l ? 3.2 : 2.4; if (o.own) v += 2.8; if (o.go) v += 1 + 0.8 * o.go.length + (o.cp || 0) * 0.6; if (o.bk) v += 1.3; if (o.wild) v += 0.7; if (o.brave) v += 0.6; if (o.cr) v += 3; if (o.off) v += 2.2; if (o.sw) v += 1; if (o.beat) v += 2.4; if (o.up) v += 1.2; if (o.rf) v += 0.9 * o.rf; if (o.use) v += o.use === 'g' ? 1.7 : 1.1;
       if (o.xr) v += 0.15; if (o.gr) v += 0.9; if (o.gx) v -= 1; if (o.unset) v -= 1; if (o.net) v += 0.7; if (o.rider) v += 0.4; if (o.pick) v += 1.7; if (o.aid) v += 1.5; if (o.bor) v += 2.2; if (o.alone) v += 2; if (o.slot) v += 1.8; if (o.burn) v -= 0.6;
       if (o.tier) v += opVal(o.of[1], w); if (o.bird) v += 1; if (o.cs) v += 0.85 * (o.cs.compass || 0) * w.compass + 0.7 * (o.cs.tablet || 0) * w.tablet; if (o.swa) v += 0.2; if (o.sn) v -= 1.2; if (o.idf) v += 1; if (o.dbl) v += 0.2; if (o.blind) v += 0.2; if (o.rit) v += 1.6; if (o.so) v += 1.6; if (o.vol) v += 3; if (o.mart) v += 1.5;
+      if (o.fb) v += 0.3; if (o.sig) v += 0.4 * opVal(o.of, w); if (o.spec) v += 0.6; if (o.lamp) v += 0.5; if (o.load) { for (var k3 in o.g) v += 0.85 * w[k3] * o.g[k3]; } if (o.stick) v += 2.6; if (o.ups) v += 1.6; if (o.tale) v += 0.6; if (o.bare) v += opVal(o.bare[1], w); if (o.sift) v += 2; if (o.gxc) v += 1.6; if (o.ifb) v += Math.min(opVal(o.ifb[0], w), opVal(o.ifb[1], w)) + 0.2; if (o.plus) v += 1.1;
+      if (o.enc) v += 2; if (o.peekg) v += 0.4; if (o.strew) v += 0.8; if (o.twice) v += 1.4; if (o.crate) v += 2.9; if (o.gw) v -= 0.2; if (o.tire) v -= 0.9; if (o.slate) v += 0.6 * w.tablet * o.slate; if (o.flint) v += 0.8 * w.arrow * o.flint; if (o.take2) v += 2; if (o.gid) v += 4; if (o.feat) v += 1.3; if (o.shove) v += 0.1; if (o.gear) v += o.gear === 'g' ? 2 : 1.15; if (o.cog) v += 3; if (o.cham) v += 0.6; if (o.idp) v += 4.4; if (o.hid) v += 2.6; if (o.xa) v -= 2;
       if (o.two) v += w.compass + w.tablet; if (o.or) v += Math.max.apply(null, o.or.map(function (x) { return opVal(x, w); })) + 0.15;
     }); return v;
   }
@@ -36,7 +38,7 @@
     // cards: later draws of each card, and the hand now
     var size = p.deck.length + p.play.length + p.hand.length, draws = left * 5 / Math.max(5, size), cv = 0; [p.deck, p.play].forEach(function (L) { L.forEach(function (id) { cv += w.CV[id]; }); });
     p.hand.forEach(function (id) { cv += w.CV[id]; if (on) v += (id === 'dread' ? (p.ex ? 0.55 : 0.05) : w.hand * Math.max(w.CV[id], p.ex ? 0.95 : 0.3)); }); v += cv * draws * w.card;
-    if (p.lead) v += leadVal(G, s, p, w, on, left);
+    if (p.lead) v += leadVal(G, s, p, w, on, left); if (p.z && (on || left)) { (p.z.enc || []).forEach(function (e) { v += 0.75 * Math.max(0.4, opVal(V.ENC[e].r, w)); }); if (p.z.coins) v += 0.4 * p.z.coins.length; if (p.z.load) for (var lk in p.z.load) for (var l2 in p.z.load[lk] || {}) v += 0.75 * w[l2] * p.z.load[lk][l2]; v += 0.5 * (p.z.slate || 0) + 1.3 * (p.z.flint || 0) + (p.z.plus ? 1.1 : 0); }
     if (on) { v += p.ex * w.ex * (p.hand.length ? 1 : 0.35); v += p.trav.length * (p.ex ? 0.75 : 0.1); }
     p.helpers.forEach(function (h) { var hv = w.HV[h.id + (h.gold ? 'g' : 's')]; v += hv * w.help * (left * 0.92 + (on && !h.used ? 0.85 : 0)); });
     p.guards.forEach(function (g) { if (!g.used && (left || on)) v += w.boon * (0.4 + 0.12 * left); });
@@ -47,15 +49,18 @@
     if (G.q && G.q.seat === s) v -= 0.01; return v;
   }
   // what a leader's own pieces are still worth
+  function written(p) { return VG.written(p); }
   var BV = [0, 0.7, 1.7, 2.9, 4.4];
   function leadVal(G, s, p, w, on, left) {
     var v = 0, live = on || left; if (!live) return 0;
     if (p.lead === 'hawker') v += BV[p.bird] * (on || left ? 0.85 : 0); if (p.box) v += 0.8 * w.compass * Math.min(4, p.box.compass) + 0.6 * w.tablet * Math.min(3, p.box.tablet) + 0.35 * p.shelf.length;
     if (p.snack && on) v += p.snack.filter(function (u) { return !u; }).length * w.ex * (p.hand.length ? 0.85 : 0.3); if (p.lead === 'seer') { var n = p.pile + p.pileT; v += Math.min(n, 5) * 0.75 + (n >= 4 ? 0.8 : 0); }
-    if (p.lead === 'marshal' && on && !p.tent && p.ex) v += 0.6; if (p.lead === 'patron') v += 0.7 * left; return v;
+    if (p.lead === 'reporter') v += (p.z.ink * 1.3 + (written(p) >= 2 ? 0.4 : 0)) * (on || left ? 1 : 0); if (p.lead === 'tinkerer') v += p.z.gold.filter(function (c) { return c != null; }).length * 0.7 * left; if (p.lead === 'marshal' && on && !p.tent && p.ex) v += 0.6; if (p.lead === 'patron') v += 0.7 * left; return v;
   }
   // the thinker does not see hidden things: every stack, its own deck and the other hands are mixed anew before it looks ahead
-  function blind(G, s) { var H = VG.sim(G); H.rng = (G.rng ^ 0x5bd1e995) >>> 0; ['s1', 's2', 'guards', 'items', 'arts', 'rescue'].concat(G.x ? ['spare'] : []).forEach(function (k) { VG.shuf(H, H[k]); }); VG.shuf(H, H.p[s].deck); return H; }
+  function blind(G, s) { var H = VG.sim(G); H.rng = (G.rng ^ 0x5bd1e995) >>> 0; ['s1', 's2', 'guards', 'items', 'arts', 'rescue'].concat(G.x ? ['spare'] : []).forEach(function (k) { VG.shuf(H, H[k]); }); if (!G.q || G.q.seat !== s || !OPENQ[G.q.h] || (G.q.h === 'look' && !G.q.d.ord && !G.q.d.keep)) VG.shuf(H, H.p[s].deck);
+    if (H.z && !(G.q && /^(enc|hid|idp)$/.test(G.q.h))) { var z = {}, mix = function (o) { var r = {}; for (var k in o) r[k] = VG.shuf(H, o[k].slice()); return r; }; if (H.z.enc) z.enc = mix(H.z.enc); if (H.z.idp) z.idp = mix(H.z.idp); if (H.z.hid) z.hid = VG.shuf(H, H.z.hid.slice()); VG.setz(H, z); } return H; }
+  var OPENQ = { sift: 1, aid: 1, order: 1, look: 1 };   // here the own deck is being looked at: no mixing
   function settle(G, s, w) { var n = 0; while (G.q && G.q.seat === s && G.phase === 'play' && n++ < 9) { VG.apply(G, pickAnswer(G, s, w)); } }
   function pickAnswer(G, s, w) {
     var ms = VG.moves(G); if (ms.length === 1) return ms[0]; var best = null, bv = -1e9, seen = {};
@@ -100,7 +105,7 @@
     }
     return out;
   }
-  function tag(G, s, m) { var p = G.p[s]; return { t: m.t, k: m.k, site: m.s, guard: m.t === 'beat' ? (m.s === 't' ? G.tg.id : G.sites[m.s].guard) : null, card: m.t === 'play' ? p.hand[m.i] : m.t === 'buy' ? (typeof m.r === 'string' ? p.shelf[+m.r.slice(1)] : G.row[m.r]) : null, row: m.t === 'res' ? VG.nextRow(G, m.k, m.k === 'g' ? p.glass : p.note) : null, b: m.b, alt: m.alt, wait: m.t === 'camp' ? G.helpers[m.k][0] : null, n: m.n, vp: m.t === 'temple' ? V.bd(G).TEMPLE[m.k].vp : 0, help: m.t === 'asst' ? p.helpers[m.k].id : null, boon: m.t === 'boon' ? p.guards[m.k].id : null, idol: m.t === 'idol' ? m.sh : null }; }
+  function tag(G, s, m) { var p = G.p[s]; return { t: m.t, k: m.k, site: m.s, guard: m.t === 'beat' ? (m.s === 't' ? G.tg.id : G.sites[m.s].guard) : null, card: m.t === 'play' ? p.hand[m.i] : m.t === 'buy' ? (typeof m.r === 'string' ? (m.r[0] === 'x' ? VG.gone5(G) : p.shelf)[+m.r.slice(1)] : G.row[m.r]) : null, row: m.t === 'res' ? VG.nextRow(G, m.k, m.k === 'g' ? p.glass : p.note) : null, b: m.b, alt: m.alt, wait: m.t === 'camp' ? G.helpers[m.k][0] : null, n: m.n, vp: m.t === 'temple' ? V.bd(G).TEMPLE[m.k].vp : 0, help: m.t === 'asst' ? p.helpers[m.k].id : null, boon: m.t === 'boon' ? p.guards[m.k].id : null, idol: m.t === 'idol' ? m.sh : null }; }
   var VAI = { choose: choose, value: value, plan: plan, think: think, opVal: function (o) { return opVal(o, wOf('mixed')); }, weights: weights, W0: W0, STYLE: STYLE, FAR: FAR, blind: blind, sunk: sunk };
   if (typeof module !== 'undefined' && module.exports) module.exports = VAI; else root.VAI = VAI;
 })(typeof window !== 'undefined' ? window : this);

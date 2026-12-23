@@ -3,10 +3,56 @@
 (function(g){const TB=g.TB=g.TB||{};const S=TB.SOLO;
 
 // Set up the Bramble for a seat. shuffle(array) shuffles in place and returns it.
+// The set-up object: a preset gives its grafts, Thorns and advanced cards; {random:n} draws n different Grafts with a random side.
+function options(o,shuffle){
+  if(!o)return {};
+  if(o.preset){
+    const p=S.PRESETS.find(x=>x.id===o.preset);
+    if(!p)return {};
+    return {preset:p.id,grafts:(p.grafts||[]).slice(),thorns:p.thorns?p.thorns.slice():o.thorns,adv:p.adv?p.adv.slice():o.adv,x4:o.x4,sab:o.sab,board:o.board};
+  }
+  if(o.random){
+    const nums=[];
+    for(let i=1;i<=30;i++)nums.push(i);
+    shuffle(nums);
+    const grafts=nums.slice(0,o.random).sort((a,b)=>a-b).map(n=>n+shuffle(['a','b'])[0]);
+    return {grafts,thorns:o.thorns,adv:o.adv,x4:o.x4,sab:o.sab,board:o.board};
+  }
+  return o;
+}
+
+// The Bramble's Bite: the sum of its Grafts, Thorns and advanced cards (a preset: its printed Bite).
+function bite(o){
+  if(o.preset){const p=S.PRESETS.find(x=>x.id===o.preset);return p?p.bite:0;}
+  let b=0;
+  const grafts=o.grafts||[];
+  for(const t of grafts){
+    const m=/^(\d+)([ab])$/.exec(t);
+    if(!m)continue;
+    const n=+m[1],side=m[2];
+    if(n===4)b+=side==='a'?-(o.x4||0):(o.x4||0);
+    else b+=S.GRAFTS[n-1][side].bite+(n===16&&side==='b'?2*(o.sab||0):0);
+  }
+  if(Array.isArray(o.thorns)){
+    const k=o.thorns.length;   // more than 6 Thorns: +1 each, at most 4; fewer: -1 each
+    b+=k>6?Math.min(4,k-6):k-6;
+  }
+  if(Array.isArray(o.adv)&&!grafts.some(t=>t==='29a'||t==='29b')){
+    const k=o.adv.length;
+    if(k>3)b+=Math.min(2,k-3);
+    else if(k<3)b-=2*(3-k);
+  }
+  return b;
+}
+
 function setup(seat,shuffle,o){
+  const mode=o&&(o.mode==='rival'||o.mode==='coop')?o.mode:'duel';
+  o=options(o||{},shuffle);
   const g={};
   for(const t of (o.grafts||[])){const m=/^(\d+)([ab])$/.exec(t);if(m)g[+m[1]]=m[2];}
-  const advCount=g[29]==='a'?1:g[29]==='b'?5:(o.advCount??3),thorns=o.thorns??6;
+  const advList=Array.isArray(o.adv)?o.adv:null;
+  const advCount=g[29]==='a'?1:g[29]==='b'?5:(advList?advList.length:(o.advCount??3));
+  const thornList=Array.isArray(o.thorns)?o.thorns:null,thorns=thornList?thornList.length:(o.thorns??6);
   const board=g[1]==='a'?1:g[1]==='b'?5:(o.board??3);
   const deck=[];
   for(let k=0;k<12;k++)deck.push(seat*100+k);
@@ -15,16 +61,17 @@ function setup(seat,shuffle,o){
   const adv=[];
   for(let k=12;k<20;k++)adv.push(seat*100+k);
   shuffle(adv);
-  const site=adv.slice(0,advCount);
-  const burned=adv.slice(advCount);
+  const want=(advList||[]).map(k=>seat*100+k).filter(id=>adv.includes(id)).slice(0,advCount);
+  const site=want.concat(adv.filter(id=>!want.includes(id)).slice(0,advCount-want.length));
+  const burned=adv.filter(id=>!site.includes(id));
   const will=shuffle([0,1,2,3,4,5,6,7,8,9,10,11]);
   const root=shuffle([0,1,2,3,4,5,6,7,8,9,10,11]);
   const nums=[];
   for(let i=1;i<=24;i++)nums.push(i);
   shuffle(nums);
-  const sdeck=nums.slice(0,thorns);
+  const sdeck=thornList?shuffle(thornList.slice()):nums.slice(0,thorns);
   const seeds=shuffle(S.SEEDS.slice()),mark=seeds.shift();
-  const sim={s:seat,mode:'duel',g,x4:o.x4||0,cache:0,sab:o.sab||0,bite:0,preset:'',will,root,cw:-1,cr:-1,
+  const sim={s:seat,mode,g,x4:o.x4||0,cache:0,sab:o.sab||0,bite:bite(o),preset:o.preset||'',will,root,cw:-1,cr:-1,
     deck:sdeck,main:0,side:[],briar:[0,0,0],seeds,used:[],mark,
     co:{relics:0,secrets:0,oaths:0},gates:[],site:advCount};
   sim.main=sim.deck.shift();
@@ -60,8 +107,8 @@ function draw(){
     if(!P.disc.length)return null;
     if(has(11,'a')||has(11,'b')){
       const tier=(id)=>S.CARDS[id%100].tier;
-      let pool=P.disc.filter(id=>tier(id)===(has(11,'a')?3:2));
-      if(has(11,'b')&&!pool.length)pool=P.disc.filter(id=>tier(id)===1);
+      let pool=P.disc.filter(id=>tier(id)===(has(11,'a')?3:1));
+      if(has(11,'b')&&!pool.length)pool=P.disc.filter(id=>tier(id)===2);
       if(pool.length)I.toLost(pool[I.rnd(pool.length)]);
     }
     P.deck=I.shuffle(P.disc.splice(0));
@@ -110,10 +157,24 @@ function seed(){
   return s*100+50+sim.seeds.shift();
 }
 
+// Open the Will card (and the Root card with graft 14a) when they are not open yet. Called at the start of the bidding (graft 13a) or by bid().
+function open(){
+  const sim=TB.internal.G.sim;
+  if(!sim)return;
+  if(sim.cw<0)sim.cw=takeWill();
+  if(has(14,'a')&&sim.cr<0)sim.cr=takeRoot();
+}
+
+// The next Will card comes from the end of the pile with graft 13b, else from the front.
+function takeWill(){const sim=TB.internal.G.sim;return has(13,'b')?sim.will.pop():sim.will.shift();}
+// The next Root card comes from the end of the pile with graft 14b, else from the front.
+function takeRoot(){const sim=TB.internal.G.sim;return has(14,'b')?sim.root.pop():sim.root.shift();}
+
 // The bid: take a Kingdom Card by steal (Will cards with st) or from the road, then place it or use the seed.
 function bid(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  const W=S.WILL[sim.cw=sim.will.shift()];
+  if(sim.cw<0)open();
+  const W=S.WILL[sim.cw];
   const suits=W.r.map(r=>S.SUIT_OF_REGION[r]);
   const str=G.bstr[s];
   let kc=null;
@@ -204,6 +265,15 @@ function bonus(){
 // The Herald goes to the first Region of the Will card, on its arrow's side.
 function herald(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
+  if(has(21,'a')){
+    // Fair Wind: the player last on the Order Track places the Herald.
+    const q=G.order.filter(x=>x!==s).pop();
+    if(q===undefined)return;
+    const opts=[];
+    for(let l=0;l<6;l++)opts.push({k:'l'+l,loc:l,label:I.locName(l)});
+    I.askPick(q,'sol21','Fair Wind: where does its Herald go?',opts,'sol21',{});
+    return;
+  }
   const W=S.WILL[sim.cw];
   P.herald=2*W.r[0]+(W.a==='R'?1:0);
   I.lg('The Bramble\'s Herald goes to '+I.locName(P.herald)+'.',s);
@@ -222,7 +292,8 @@ function place(){
 // Spring: Briars grow in the Root card's Regions, then Supporters move to the board's Regions.
 function spring(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  const R=S.ROOT[sim.cr=sim.root.shift()];
+  if(sim.cr<0)sim.cr=takeRoot();
+  const R=S.ROOT[sim.cr];
   let n=S.THORNS[sim.main-1].briars;
   if(has(2,'a'))n=Math.min(n,Math.max(1,n-1));
   else if(has(2,'b'))n=Math.min(3,n+1);
@@ -241,6 +312,11 @@ function spring(){
       I.lg('The Bramble moves a Supporter to '+I.regionName(r)+'.',s);
       i+=1;
     }
+  }
+  // Fair Wind (21b): the Herald goes to the first Region of the Root card, on the open Will card's arrow side.
+  if(has(21,'b')){
+    P.herald=2*R.r[0]+(S.WILL[sim.cw].a==='R'?1:0);
+    I.lg('Fair Wind: the Bramble\'s Herald goes to '+I.locName(P.herald)+'.',s);
   }
 }
 
@@ -481,6 +557,7 @@ function decided(w){
 
 // Location reward for l: Influence, then the Toll Bridges, then the Location's own effect.
 function loc(l){
+  if(gate(l,true))return;
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
   I.gainInf(s,S.LOC[l][0],I.locName(l));
   for(const e of G.loc[l].kc)if(e.n===11)I.gainInf(e.o,1,'Toll Bridge');
@@ -529,6 +606,11 @@ function loc(l){
 // Registers the Wishing Well step and answer with the engine. Idempotent.
 function init(){
   const I=TB.internal;
+  I.PICKH.sol21=(seat,opt)=>{
+    const s=TB.internal.G.sim.s,P=TB.internal.G.pl[s];
+    P.herald=opt.loc;
+    I.lg('Fair Wind: the Bramble\'s Herald goes to '+I.locName(opt.loc)+'.',s);
+  };
   I.AG.solWell=d=>wellStep(d);
   I.PICKH.solWell=(seat,opt,ctx)=>wellPick(seat,opt,ctx);
   I.AG.solTorn=d=>tornStep(d);
@@ -791,9 +873,10 @@ function cleanup(){
   sim.main=0;
   sim.side=[];
   sim.briar=[0,0,0];
-  sim.will.push(sim.cw);
+  // Graft 13b / 14b: the used card goes back to the front of its pile (it was taken from the end).
+  if(has(13,'b'))sim.will.unshift(sim.cw);else sim.will.push(sim.cw);
   sim.cw=-1;
-  sim.root.push(sim.cr);
+  if(has(14,'b'))sim.root.unshift(sim.cr);else sim.root.push(sim.cr);
   sim.cr=-1;
 }
 
@@ -801,6 +884,24 @@ function cleanup(){
 
 // Graft n is on side: false when there is no Bramble.
 function has(n,side){const G=TB.internal.G;return !!(G&&G.sim&&G.sim.g[n]===side);}
+
+// Graft 12: three Locations are gates. gate(l,own): true when l is a gate and the Location reward is blocked for this owner
+// (12a: the Bramble's own claim; 12b: a player's claim). A gate that opens is removed and gives no reward.
+function gate(l,own){
+  const I=TB.internal,G=I.G,sim=G.sim;
+  if(!sim||!sim.gates||!sim.gates.includes(l))return false;
+  if(!((has(12,'a')&&own)||(has(12,'b')&&!own)))return false;
+  sim.gates.splice(sim.gates.indexOf(l),1);
+  I.lg('The gate at '+I.locName(l)+' opens. No Location Reward.',sim.s);
+  return true;
+}
+
+// Graft 27: the first bid of a round. 27a: each player gets 1 Influence (Found Coins); 27b: the Bramble gets 1 (Broken Vaults).
+function first(seat){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
+  if(has(27,'a')&&seat!==s)I.gainInf(seat,1,'Found Coins');
+  if(has(27,'b')&&seat===s)I.gainInf(s,1,'Broken Vaults');
+}
 
 // The Order Track with the Bramble first (graft 9a) or last (graft 9b).
 function sortOrder(){
@@ -833,13 +934,15 @@ function start(){
   if(has(10,'a')&&P.deck.length)P.site.unshift(P.deck.shift());
   if(has(10,'b')&&P.site.length)P.deck.unshift(P.site.shift());
   sim.site=P.site.length;
-  if(has(8,'b')){reveal();reveal();}
+  if(has(8,'b'))reveal();   // two in all: the main one is open since the set-up
   if(has(16,'b')){
     for(const q of seats){
       const T=G.pl[q].tac;
       for(const i of I.shuffle(T.map((_,k)=>k)).slice(0,sim.sab))T[i].ex=true;
     }
   }
+  // Graft 12: three different random Locations are gates.
+  if(has(12,'a')||has(12,'b'))sim.gates=I.shuffle([0,1,2,3,4,5]).slice(0,3);
 }
 
 // Seed value with graft 30: 3 less (at least 1, side a) or 3 more (side b). The printed value is kept for seedUsed.
@@ -872,15 +975,62 @@ function view(sim,deck,downs){
   const J=JSON.parse(JSON.stringify(sim));
   J.will=z(sim.will);J.root=z(sim.root);J.seeds=z(sim.seeds);J.deck=z(sim.deck);J.mark=0;
   J.briar=sim.briar.map(x=>x?1:0);
-  J.nextWill=next(sim);J.nextRoot=back(sim);
+  J.nextWill=has(13,'b')?null:next(sim);J.nextRoot=has(14,'b')?null:back(sim);
   const tier=id=>S.CARDS[id%100].tier;
-  J.tiers={next:deck.slice(0,3).map(tier),down:downs.map(a=>a.map(tier))};
+  J.tiers={next:deck.slice(0,1).map(tier),down:downs.map(a=>a.map(tier))};
   return J;
 }
 
-TB.solo={setup,has,start,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
+// TB.poison for the Bramble's seat: mixes what nobody sees and keeps what the backs show (tier of the top card and of its face-down cards, first wish, Root back). map gets old id -> new id.
+function scramble(P,sh,map){
+  const sim=P.sim,Q=P.pl[sim.s],s=sim.s,mine=id=>Math.floor(id/100)===s&&id%100<50,tier=id=>S.CARDS[id%100].tier;
+  const slots=[];                                                        // [list, index, back is seen]
+  for(const R of P.reg)R.down.forEach((id,i)=>{if(mine(id))slots.push([R.down,i,true]);});
+  P.limbo.forEach((id,i)=>{if(mine(id))slots.push([P.limbo,i,true]);});
+  Q.deck.forEach((id,i)=>slots.push([Q.deck,i,i===0]));
+  const pool=sh(slots.map(([a,i])=>a[i]).sort((x,y)=>x-y)),olds=slots.map(([a,i])=>a[i]);
+  slots.forEach(([a,i,seen],n)=>{                                        // seen backs come first in slots or are matched before the rest of the Deck
+    const j=seen?pool.findIndex(id=>tier(id)===tier(olds[n])):0;
+    const id=pool.splice(j,1)[0];map[olds[n]]=id;a[i]=id;
+  });
+  const adv=Q.site.concat(P.burned.filter(id=>mine(id)&&id%100>=12)).sort((x,y)=>x-y);sh(adv);
+  let k=0;Q.site=Q.site.map(()=>adv[k++]);P.burned=P.burned.map(id=>mine(id)&&id%100>=12?adv[k++]:id);
+  const hid=Q.bid!=null&&!P.bidRev;                                      // a seed lies face-down: in the pile, as the bid, as the mark on the Order Track
+  const seeds=sh(sim.seeds.concat(sim.mark,hid?[Q.bid%100-50]:[]).sort((x,y)=>x-y));
+  sim.seeds=sim.seeds.map(()=>seeds.pop());sim.mark=seeds.pop();if(hid)Q.bid=s*100+50+seeds.pop();
+  const back=(a,f,keep)=>{const at=keep==='last'?a.length-1:0,want=f(a[at]);sh(a.sort((x,y)=>x-y));if(keep==='first'){const j=a.findIndex(x=>f(x)===want);[a[0],a[j]]=[a[j],a[0]];}};
+  if(sim.will.length)back(sim.will,x=>S.WILL[x].r[0],has(13,'b')?'':'first');
+  if(sim.root.length)back(sim.root,x=>S.ROOT[x].back,has(14,'b')?'':'first');
+  sh(sim.deck.sort((x,y)=>x-y));
+}
+
+// The result against the Bramble, at the end of the game (null without a Bramble). Stored by the engine as G.over.solo.
+function result(){
+  const I=TB.internal,G=I.G,sim=G&&G.sim;
+  if(!sim||!G.over)return null;
+  const s=sim.s,win=G.over.winner!==s&&G.order.includes(G.over.winner);
+  const bite=sim.bite-sim.cache;
+  let best=-Infinity;
+  for(const q of G.order)if(q!==s)best=Math.max(best,G.pl[q].inf);
+  const lead=best-G.pl[s].inf;
+  const out={win,bite,lead,trophy:null,metal:null,score:0,word:null,aim:false};
+  if(!win)return out;
+  const w=G.over.winner,P=G.pl[w];
+  const tr=S.TROPHIES.find(([n])=>bite>=n);
+  out.trophy=tr?tr[1]:null;
+  out.metal=lead===0?'wooden':(S.METALS.find(([n])=>lead>=n)||[null,null])[1];
+  out.score=bite>=1?lead*bite:0;
+  const wd=S.SCORES.find(([n])=>out.score>=n);
+  out.word=out.score>0&&wd?wd[1]:null;
+  const p=sim.preset;
+  const C=['relics','secrets','oaths'],shade=C.reduce((t,c)=>t+I.cvotes(w,c),0)>C.reduce((t,c)=>t+sim.co[c],0);
+  out.aim=p==='hedge'?lead>=20:p==='weed'?sim.cache===0:p==='oak'?P.site.length>0:p==='shade'?shade:p==='seed'?lead>=10:false;
+  return out;
+}
+
+TB.solo={scramble,setup,has,start,options,bite,result,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,open,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side,tie15,rank15,heirReturn,solFallen};
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side,tie15,rank15,heirReturn,solFallen,gate,first};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

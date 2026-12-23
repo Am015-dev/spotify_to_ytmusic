@@ -11,6 +11,14 @@ const netAvail=()=>!!NET.lobby;
 const isClient=()=>NET.on&&NET.role==='client';
 const isHost=()=>NET.on&&NET.role==='host';
 const netOn=()=>NET.on;
+// team battles: G.players[side] is the first pilot of a side, G.mates holds the second ones; a pilot flies the ships with s.own = own
+const netOwn=()=>NET.on&&G&&NET.mySide>=0&&seatsOf(NET.mySide)>1?NET.myOwn||0:null;
+const netCrew=()=>G.players.map((p,k)=>({p,side:k,own:0})).concat((G.mates||[]).map(p=>({p,side:p.side,own:1}))).filter(c=>c.p.peer!=null);
+const netSeat=f=>netCrew().find(f)||null;
+function netMate(side,own){if(!NET.on||!G)return '';const c=netSeat(c=>c.side===side&&c.own===(own||0));return c&&!c.p.away?c.p.name||'':''}
+// who flies what after somebody left or came back: a partner takes over the ships, without one the computer does
+function netShare(){for(const k of [0,1]){const L=netCrew().filter(c=>c.side===k);if(!L.length)continue;const here=L.filter(c=>!c.p.away);G.players[k].human=here.length>0;
+    if(seatsOf(k)>1&&here.length)for(const s of G.ships)if(s.side===k){if(s.own0==null)s.own0=s.own||0;s.own=here.some(c=>c.own===s.own0)?s.own0:here[0].own}}}
 // the room tells us who is here; the host keeps the seats in G.players (peer id, stable uid, name)
 async function netJoin(role,code){if(NET.busy||!NET.lobby)return;NET.err='';
   code=NetRoom.cleanCode(code);if(!code){NET.err='Type the invite code first.';render();return}
@@ -23,9 +31,9 @@ async function netJoin(role,code){if(NET.busy||!NET.lobby)return;NET.err='';
   NET.room.on('st',onNetState);NET.room.on('act',onNetAct);
   NET.room.onPeers(ch=>{NET.peers=ch.peers;const me=ch.peers.find(p=>p.isMe);if(me)NET.peer=me.peer;
     if(isHost()&&G&&!NET.inLobby){let ch2=false;
-      ch.left.forEach(l=>{const k=G.players.findIndex(p=>p.peer===l.peer&&p.human&&!p.host);if(k>=0){const p=G.players[k];p.human=false;p.away=true;ch2=true;lg(k,`${p.name||'The other pilot'} left: the computer flies the ${sideName(k)} ships.`)}});
+      ch.left.forEach(l=>{const c=netSeat(c=>c.p.peer===l.peer&&!c.p.away&&!c.p.host);if(c){const p=c.p,k=c.side;p.away=true;netShare();ch2=true;lg(k,`${p.name||'The other pilot'} left: ${G.players[k].human?'the partner':'the computer'} flies the ${seatsOf(k)>1&&G.players[k].human?'':sideName(k)+' '}ships.`)}});
       ch.joined.forEach(j=>{const uid=j.by||(j.presence&&j.presence.uid);// same browser (uid) back: its seat returns, even before the old connection has timed out
-        const k=uid?G.players.findIndex(p=>!p.host&&p.uid===uid&&(p.away||p.peer!==j.peer)):-1;if(k>=0)netReclaim(k,j.peer)})
+        const c=uid&&netSeat(c=>!c.p.host&&c.p.uid===uid&&(c.p.away||c.p.peer!==j.peer));if(c)netReclaim(c,j.peer)})
       if(ch2)refresh()}
     if(isHost())netPush(true);
     if(isClient()&&NET.hostPeer&&ch.left.some(p=>p.peer===NET.hostPeer)){NET.hostGone=true;if(!G||NET.inLobby)NET.err='The host closed the room.'}
@@ -36,25 +44,29 @@ function netTimers(){if(NET.timers)return;NET.timers=true;setInterval(()=>{if(is
   // a client that has heard nothing from the host 15 s after joining opens the room again (a fresh announcement reaches a busy host page)
   setInterval(()=>{if(isClient()&&!NET.lastRx&&!NET.busy&&NET.joinT&&Date.now()-NET.joinT>15000){NET.retries=(NET.retries||0)+1;netJoin('client',NET.code)}},2000);
   setInterval(()=>{if(isClient()&&G&&!G.winner){const late=NET.lastRx&&Date.now()-NET.lastRx>7000;if(late!==NET.late){NET.late=late;render()}if(NET.lastRx&&Date.now()-NET.lastRx>30000&&!NET.hostGone){NET.hostGone=true;render()}}},1000);}
-function netReclaim(k,peer){const p=G.players[k];p.peer=peer;p.human=true;p.away=false;lg(k,`${p.name||'The other pilot'} is back and flies the ${sideName(k)} ships again.`);netPush(true);refresh()}
+function netReclaim(c,peer){const p=c.p,k=c.side;p.peer=peer;p.away=false;netShare();lg(k,`${p.name||'The other pilot'} is back and flies ${seatsOf(k)>1?'those':`the ${sideName(k)}`} ships again.`);netPush(true);refresh()}
 async function netLeave(quiet){try{if(NET.room)await NET.room.leave()}catch(e){}
   Object.assign(NET,{on:false,role:null,room:null,inLobby:false,lobbyMin:false,mySide:-1,hostPeer:null,err:'',hostGone:false,peers:[]});if(!quiet){G=null;UI.info=true;UI.stats=false;render()}}
 const peerName=p=>{const n=p&&p.presence&&typeof p.presence.name==='string'?p.presence.name.slice(0,24):'';return n||(p&&p.isMe?(NET.myName||'You'):'Pilot')};
 // the other pages in the room, in join order: the first one gets side 1
 const netRemote=()=>NET.peers.filter(p=>!p.isMe);
-function netWho(k){if(!G||!G.players[k])return '';const p=G.players[k];if(k===NET.mySide)return 'you';return p.human?(p.name||sideName(k)):'the computer'}
+function netWho(k){if(!G||!G.players[k])return '';const p=G.players[k];if(k===NET.mySide&&(netOwn()==null||G.phase==='plan'||netOwn()===actOwn(k)))return 'you';if(seatsOf(k)>1&&p.human&&G.phase!=='plan')return netMate(k,actOwn(k))||p.name||sideName(k);return p.human?(p.name||sideName(k)):'the computer'}
 // host: start a battle with whoever is in the room (an empty seat goes to the computer)
-function netStart(){if(!isHost())return;const f=netRemote()[0];
-  const players=[{human:true,host:true,peer:NET.peer,uid:NET.uid,name:NET.myName||'Host'},f?{human:true,peer:f.peer,uid:f.by||(f.presence&&f.presence.uid)||null,name:peerName(f)}:{human:false,lvl:UI.lvl,name:''}];
+function netStart(){if(!isHost())return;const r=netRemote(),f=r[0],pil=f=>({human:true,peer:f.peer,uid:f.by||(f.presence&&f.presence.uid)||null,name:peerName(f)}),team=netTeams();
+  const players=[{human:true,host:true,peer:NET.peer,uid:NET.uid,name:NET.myName||'Host'},f?pil(f):{human:false,lvl:UI.lvl,name:''}];
   UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.advOpen=false;UI.mode='net';
-  newGame({fac:UI.fac.slice(),players,sizeK:UI.size,squads:typeof customSquads==='function'?customSquads():null,ex:Object.assign({},UI.ex)});
-  NET.inLobby=false;NET.mySide=0;resetGuide();camView('tilt');render();netPush(true)}
+  newGame({fac:UI.fac.slice(),players,sizeK:UI.size,squads:typeof customSquads==='function'?customSquads():null,ex:Object.assign({},UI.ex),choose:true,seats:team?[2,r[2]?2:1]:null});
+  if(team)G.mates=[r[1],r[2]].filter(Boolean).map((f,i)=>Object.assign(pil(f),{side:i}));
+  NET.inLobby=false;NET.mySide=0;NET.myOwn=0;resetGuide();camView('tilt');render();netPush(true)}
+// three or four people in the room: partners share a side (the host's partner is the third to come, the friend's the fourth)
+const netTeams=()=>netRemote().length>1&&UI.netSolo!==true;
+const seatOfRemote=i=>!netTeams()?(i===0?1:-1):[1,0,1][i]??-1;
 // host: back to the lobby for a rematch (the clients follow)
 function netToLobby(){if(!isHost())return;G=null;NET.inLobby=true;NET.lobbyMin=false;UI.stats=false;UI.info=true;render();netPush(true)}
 // ---- what one side may see ----
-function netView(side){const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(0,40);g.moves=(g.moves||[]).slice(-24);g.deck=g.deck.map(()=>0);g.rng=1;
-  for(const s of g.ships){if(s.side===side)continue;if(s.dial!=null&&s.revR!==G.round)s.dial='set';if(s.flags)s.flags.peek=null}
-  if(g.q&&g.q.side!==side)g.q={side:g.q.side,key:g.q.key,title:g.q.title,text:'',kid:g.q.kid,opts:g.q.opts.map(o=>({k:o.k,l:'',p:o.p,b:o.b}))};
+function netView(side,own){const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(0,40);g.moves=(g.moves||[]).slice(-24);g.deck=g.deck.map(()=>0);g.rng=1;
+  for(const s of g.ships){if(s.side===side&&(seatsOf(side)<2||(s.own||0)===(own||0)))continue;/* a partner's dial is secret too */if(s.dial!=null&&s.revR!==G.round)s.dial='set';if(s.flags)s.flags.peek=null}
+  if(g.q&&(g.q.side!==side||seatsOf(side)>1&&actOwn(side)!==(own||0)))g.q={side:g.q.side,key:g.q.key,title:g.q.title,text:'',kid:g.q.kid,opts:g.q.opts.map(o=>({k:o.k,l:'',p:o.p,b:o.b}))};
   return g}
 // a dial counts as revealed once its ship starts its activation this round
 const _revealNet=revealAndMove;revealAndMove=function(s){s.revR=G.round;return _revealNet(s)};
@@ -72,9 +84,9 @@ function netPush(force){if(!isHost()||!NET.room)return;const now=Date.now();
   if(!force&&now-NET.last<300){if(!NET.timer)NET.timer=setTimeout(()=>{NET.timer=null;netPush(true)},310);return}
   NET.last=now;const seq=++NET.seq;
   if(!G||NET.inLobby){netSendPacked({code:NET.code,lobby:true,info:netInfo()},null,seq);return}
-  const by={};for(const p of netRemote()){const k=G.players.findIndex(x=>x.peer===p.peer&&!x.away);(by[k]=by[k]||[]).push(p.peer)}
-  for(const k in by)netSendPacked({code:NET.code,g:netView(+k),fx:NET.fxq,ln:G.logN||0},by[k],seq)}
-function netInfo(){const r=netRemote();return {fac:UI.fac.slice(),size:UI.size,ex:Object.assign({},UI.ex),lvl:UI.lvl,host:NET.myName||'Host',friend:r[0]?peerName(r[0]):'',fp:r[0]?r[0].peer:null}}
+  const by={};for(const p of netRemote()){const c=netSeat(c=>c.p.peer===p.peer&&!c.p.away),k=c?c.side+'_'+c.own:'-1_0';(by[k]=by[k]||[]).push(p.peer)}
+  for(const k in by)netSendPacked({code:NET.code,g:netView(...k.split('_').map(Number)),fx:NET.fxq,ln:G.logN||0},by[k],seq)}
+function netInfo(){const r=netRemote();return {fac:UI.fac.slice(),size:UI.size,ex:Object.assign({},UI.ex),lvl:UI.lvl,host:NET.myName||'Host',friend:r[0]?peerName(r[0]):'',fp:r[0]?r[0].peer:null,team:netTeams(),seats:Object.fromEntries(r.map((p,i)=>[p.peer,seatOfRemote(i)]))}}
 function onNetState(msg){if(!isClient())return;const d=msg.data;if(!d||typeof d.d!=='string'||!(d.n>0&&d.n<60)||!(d.i>=0&&d.i<d.n))return;
   if(NET.hostPeer&&msg.peer!==NET.hostPeer)return;
   const k=msg.peer+':'+d.s;const P=NET.parts[k]=NET.parts[k]||{n:d.n,got:0,c:[]};if(P.c[d.i]===undefined){P.c[d.i]=d.d;P.got++}
@@ -89,7 +101,7 @@ function applyNet(o){NET.lastRx=Date.now();NET.hostGone=false;
   if(same){const pa=G.atk;if(pa&&g.atk&&atkKey(pa)===atkKey(g.atk)){for(const k in pa)delete pa[k];Object.assign(pa,g.atk);g.atk=pa}// keep the object: the result cards follow one attack
     for(const k of Object.keys(G))delete G[k];Object.assign(G,g)}
   else{G=g;NET.gid=g.seed;NET.logSeen=-1;NET.fxSeen=-1;UI.draft={};UI.sel=null;UI.sugCache=null;UI.stats=false;UI.mode='net';if(typeof resetGuide==='function')resetGuide()}
-  NET.mySide=G.players.findIndex(p=>p.peer===NET.peer);if(NET.mySide<0)NET.mySide=G.players.findIndex(p=>p.uid&&p.uid===NET.uid&&!p.away);
+  {const c=netSeat(c=>c.p.peer===NET.peer)||netSeat(c=>c.p.uid&&c.p.uid===NET.uid&&!c.p.away);NET.mySide=c&&!c.p.away?c.side:-1;NET.myOwn=c?c.own:0}
   NET.inLobby=false;UI.info=false;
   if(NET.camFor!==NET.gid+':'+NET.mySide&&typeof camView==='function'){NET.camFor=NET.gid+':'+NET.mySide;camView(UI.top?'top':'tilt')}
   // new board effects (moves, shots, hits) play here too
@@ -100,7 +112,7 @@ function applyNet(o){NET.lastRx=Date.now();NET.hostGone=false;
   const ln=o.ln|0;if(NET.logSeen>=0&&ln>NET.logSeen){const n=Math.min(ln-NET.logSeen,G.log.length);for(let i=n-1;i>=0;i--){const l=G.log[i];try{if(typeof noteLog==='function')noteLog(l.s,l.t)}catch(e){}try{if(typeof flowLog==='function')flowLog(l.s,l.t)}catch(e){}}}
   NET.logSeen=ln;
   // a client whose seat went to the computer says hello so the host hands it back
-  if(NET.mySide<0&&NET.room&&G.players.some(p=>p.away&&p.uid===NET.uid)&&Date.now()-(NET.hiT||0)>2500){NET.hiT=Date.now();netSend({act:'hi'})}
+  if(NET.mySide<0&&NET.room&&netSeat(c=>c.p.away&&c.p.uid===NET.uid)&&Date.now()-(NET.hiT||0)>2500){NET.hiT=Date.now();netSend({act:'hi'})}
   render()}
 // client -> host: a small, flat action message
 function netClean(d){if(!d||typeof d!=='object'||typeof d.act!=='string')return null;const act=d.act.slice(0,12);
@@ -111,10 +123,12 @@ function netClean(d){if(!d||typeof d!=='object'||typeof d.act!=='string')return 
     for(const id of ks){const v=src[id];if(!/^s\d{1,3}$/.test(id)||!Number.isInteger(v)||v<0||v>40)return null;ds.dials[id]=v}}
   return ds}
 function netSend(ds){if(!NET.room)return;const d=netClean(ds);if(!d)return;const p=NET.hostPeer;(p?NET.room.sendTo(p,'act',d):NET.room.emit('act',d)).catch(()=>{})}
-function onNetAct(msg){if(!isHost()||!G||NET.inLobby)return;let seat=G.players.findIndex(p=>p.peer===msg.peer&&p.human&&!p.host);
-  if(seat<0){const k=G.players.findIndex(p=>p.away&&!p.host&&(p.peer===msg.peer||(msg.by&&p.uid===msg.by)));if(k>=0)netReclaim(k,msg.peer);else NET.rej++;return}
+function onNetAct(msg){if(!isHost()||!G||NET.inLobby)return;const me=netSeat(c=>c.p.peer===msg.peer&&!c.p.away&&!c.p.host);
+  if(!me){const c=netSeat(c=>c.p.away&&!c.p.host&&(c.p.peer===msg.peer||(msg.by&&c.p.uid===msg.by)));if(c)netReclaim(c,msg.peer);else NET.rej++;return}
+  const seat=me.side,own=seatsOf(seat)>1?me.own:null;
   const ds=netClean(msg.data);if(!ds){NET.rej++;return}if(ds.act==='hi')return;let r=null;
-  if(ds.act==='autoplace'){let guard=0;while(G&&G.phase==='ask'&&G.q&&G.q.side===seat&&['rock','deploy','sat','disabled'].includes(G.q.key)&&guard++<40){const kid=G.q.kid;r=performMove({act:'ask',k:recOpt(G.q).o.k},seat);if(!r.success||(G.q&&G.q.kid===kid))break}}
+  if(own!=null&&(ds.act==='dials'?Object.keys(ds.dials).some(id=>{const s=ship(id);return !s||(s.own||0)!==own}):actOwn(seat)!==own)){NET.rej++;return}// a partner decides for the own ships only
+  if(ds.act==='autoplace')r={success:autoSetup(seat,own)>0};
   else r=gameAct(ds,seat);
   if(r&&r.success)NET.acc++;else{NET.rej++;NET.why.push([ds.act,G.phase,r&&r.error?r.error.slice(0,90):'no move'].join(' | '));if(NET.why.length>20)NET.why.shift()}render();netPush()}
 // ---- every render: push the state (host), play "your turn", draw the connection line ----
@@ -125,17 +139,17 @@ function netTick(){if(!NET.on)return;if(isHost())netPush();
 function renderNetBar(){const el=document.getElementById('netbar');if(!el)return;if(!NET.on||NET.inLobby||!G){el.innerHTML='';el.classList.add('hidden');return}el.classList.remove('hidden');
   const n=NET.peers.length,me=NET.mySide;let st='';
   if(isClient()&&NET.hostGone)st='<b class="bad">Host left</b>';else if(isClient()&&NET.lastRx&&Date.now()-NET.lastRx>7000)st='<b class="warn">Reconnecting…</b>';
-  else if(isHost()&&G.players.some(p=>p.away))st='<span class="warn">Your friend left: the computer flies their ships</span>';
+  else if(isHost()&&netCrew().some(c=>c.p.away))st='<span class="warn">A pilot left: the ships fly on without them</span>';
   else st=`${n} connected`;
   const who=me>=0?`you: <b>${esc(sideName(me))}</b>`:'watching';
   el.innerHTML=`${isHost()&&G.winner?'<button class="btn sm" data-a="netlobby">🌐 Rematch lobby</button> ':''}<span class="nb-dot ${st.includes('bad')||st.includes('warn')?'off':''}"></span>Online · ${who} · ${st}`;el.title=el.textContent}
 // the planning line: who is still setting dials; otherwise whose decision it is
 function netWaitHTML(){if(!NET.on||!G||G.winner||NET.inLobby||G.round<1&&G.phase!=='ask')return '';
-  if(G.phase==='plan'){const chips=[0,1].map(k=>{const done=planDone(k);return `<span class="nw ${done?'ok':''}">${esc(netWho(k)==='you'?'You':netWho(k))}: ${done?'✓ dials locked':'setting dials…'}</span>`}).join('');return `<p class="netwait small">${chips}</p>`}
-  const k=sideToAct();if(k<0||k===NET.mySide||G.phase==='ask')return '';return `<p class="netwait small">Waiting for ${esc(netWho(k))}…</p>`}
+  if(G.phase==='plan'){const chips=[0,1].flatMap(k=>seatsOf(k)>1?[[k,0],[k,1]]:[[k,null]]).map(([k,o])=>{const L=pilots(k).filter(s=>o==null||(s.own||0)===o);if(!L.length)return '';const done=L.every(s=>s.dial!=null),me=k===NET.mySide&&(o==null||o===NET.myOwn);return `<span class="nw ${done?'ok':''}">${esc(me?'You':o==null?netWho(k):netMate(k,o)||'Partner')}: ${done?'✓ dials locked':'setting dials…'}</span>`}).join('');return `<p class="netwait small">${chips}</p>`}
+  const k=sideToAct();if(k<0||humanTurn()||G.phase==='ask')return '';return `<p class="netwait small">Waiting for ${esc(netWho(k))}…</p>`}
 // ---- lobby and start-screen block ----
 function lobbyHTML(){const host=isHost();const ps=NET.peers;const r=netRemote();const I=host?netInfo():NET.info;
-  const seat=p=>(p.presence&&p.presence.role==='host')||(host&&p.isMe)?0:I&&I.fp&&p.peer===I.fp?1:-1;
+  const seat=p=>(p.presence&&p.presence.role==='host')||(host&&p.isMe)?0:I&&I.seats&&p.peer in I.seats?I.seats[p.peer]:-1;
   const rows=ps.map(p=>{const k=seat(p);return `<li><b>${esc(peerName(p))}</b>${p.isMe?' (you)':''}${p.presence&&p.presence.role==='host'?' · host':''} · ${k>=0&&I?`flies the ${esc(FACTIONS[I.fac[k]].n)}`:'watches'}</li>`}).join('');
   const status=ps.length<2?'<span class="nb-dot off"></span> Looking for players…':`<span class="nb-dot"></span> ${ps.length} players here`;
   const size=I&&SIZES.find(z=>z.k===I.size);const exs=I?EXPS.filter(e=>I.ex[e.k]).map(e=>e.n).join(', ')||'none':'';
@@ -145,6 +159,7 @@ function lobbyHTML(){const host=isHost();const ps=NET.peers;const r=netRemote();
    ${NET.err?`<p class="warn">${esc(NET.err)}</p>`:''}<p class="small netst">${status}</p>
    <h3>Pilots</h3><ul class="plist">${rows||'<li class="muted">Connecting…</li>'}</ul>
    <h3>Battle</h3>${I?`<p class="small">${esc(I.host)} flies the <b>${esc(FACTIONS[I.fac[0]].n)}</b> · ${I.friend?esc(I.friend):`an empty seat (the <b>${esc(I.lvl)}</b> computer)`} flies the <b>${esc(FACTIONS[I.fac[1]].n)}</b> · size <b>${esc(size?size.n:I.size)}</b> · expansions: <b>${esc(exs)}</b></p><p class="small muted">Squads come from the battle size${I.size==='custom'?' (the host’s squad builder)':''}. Everyone sets dials at the same time and in secret; each pilot flies and shoots with their own ships.</p>`:'<p class="small muted">Waiting for the host’s settings…</p>'}
+   ${host&&r.length>1?`<div class="row">${[[false,'Teams: two on a side'],[true,'One against one, the rest watch']].map(([v,l])=>`<button class="btn ${(UI.netSolo===true)===v?'on':''}" data-a="netteam" data-k="${+v}">${l}</button>`).join('')}</div>`:''}
    ${host?`<p class="small muted">To change factions, size or expansions, close this box (✕), change them on the start screen, then come back.</p><div class="acts"><button class="btn primary" data-a="netstart">Start the battle${r.length?'':'<small>against the computer until a friend joins</small>'}</button><button class="btn" data-a="netleave">Close the room</button></div>`
    :`<p class="tip">Waiting for the host to start the battle…</p><div class="acts"><button class="btn" data-a="netleave">Leave</button></div>`}</div>`}
 function onlineBlock(){if(!NET.ready)return '<p class="small muted">Checking online play…</p>';
@@ -158,7 +173,7 @@ function netCopy(){const t=NetRoom.inviteLink(NET.code);const sel=()=>{const i=d
 // the modal: the lobby, or "the host left"
 function netModalHTML(){if(!NET.on)return '';if(NET.inLobby&&!NET.lobbyMin)return lobbyHTML();
   if(isClient()&&NET.hostGone&&G&&!G.winner)return `<div class="dlg" role="dialog" aria-modal="true"><h2>The host left. The game is over.</h2><p class="small muted">The host’s page was running the battle, so it can’t go on without it.</p><div class="acts"><button class="btn primary" data-a="netleave">Back to the menu</button></div></div>`;return ''}
-function netClick(a){if(a==='nethost'){{const ob=document.getElementById('onlinebox');if(ob&&!ob.querySelector('.netwait'))ob.insertAdjacentHTML('beforeend','<p class="small netwait" role="status">Opening a room… you will get a code to share.</p>')}netJoin('host',NetRoom.newCode());return true}if(a==='netjoin'){const v=(document.getElementById('joincode')||{}).value;netJoin('client',v);return true}
+function netClick(a,k){if(a==='netteam'){UI.netSolo=k==='1';render();netPush(true);return true}if(a==='nethost'){{const ob=document.getElementById('onlinebox');if(ob&&!ob.querySelector('.netwait'))ob.insertAdjacentHTML('beforeend','<p class="small netwait" role="status">Opening a room… you will get a code to share.</p>')}netJoin('host',NetRoom.newCode());return true}if(a==='netjoin'){const v=(document.getElementById('joincode')||{}).value;netJoin('client',v);return true}
   if(a==='netstart'){netStart();return true}if(a==='netleave'){netLeave();return true}if(a==='netcopy'){netCopy();return true}if(a==='netmin'){NET.lobbyMin=true;render();return true}
   if(a==='netopen'){NET.lobbyMin=false;if(!NET.inLobby)UI.info=false;render();return true}if(a==='netlobby'){netToLobby();return true}return false}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='joincode')UI.joinCode=e.target.value;if(e.target&&e.target.id==='netname'&&typeof NetRoom!=='undefined')NET.myName=NetRoom.setName(e.target.value)});

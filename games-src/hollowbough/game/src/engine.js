@@ -8,7 +8,7 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
-if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
+if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog', 'packs'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
@@ -478,7 +478,7 @@ H.endTurn = d => {
   finish();
 };
 function finish() {
-  if (G.grim) grimClaimBasic();
+  if (G.grim) { grimClaimBasic(); boxes('grimEnd'); }
   const sc = G.players.map(p => scoreOf(p.seat));
   const over = { scores: sc };
   if (G.grim) {
@@ -499,7 +499,7 @@ function placeAt(seat, loc) {
   if (pl.k === 'journey') pl.perm = true;
   if (pl.k === 'dest') { const kk = key(pl.c); if (kk === 'mossgrave_glade' || kk === 'quietstone_cloister') pl.perm = true; }
   p.dep.push(pl);
-  now('locFx', { seat, loc: pl });
+  now('locFx', { seat, loc: pl }); if (G.x) now('boxHook', { fn: 'placed', seat, loc: pl });
 }
 H.locFx = d => {
   const s = d.seat, l = d.loc;
@@ -671,8 +671,9 @@ H.place = d => {
   placeInCity(s, id);
   lg(p.name + ' adds ' + cn(id) + ' to their city.');
   now('onPlay', { seat: s, id });
-  now('afterPlay', { seat: s, id, own: true });
+  now('afterPlay', { seat: s, id, own: true }); if (G.x) now('boxHook', { fn: 'played', seat: s, id });
 };
+H.boxHook = d => boxes(d.fn, d);   // tells the add-on boxes that a worker stands or a card lies
 H.grimRemove = d => { const gr = G.grim, i = gr.city.indexOf(d.id); if (i >= 0) { gr.city.splice(i, 1); G.discard.push(d.id); } };
 H.foolDo = d => {
   const t = d.to; G.limbo.splice(G.limbo.indexOf(d.id), 1); use('fx:fool');

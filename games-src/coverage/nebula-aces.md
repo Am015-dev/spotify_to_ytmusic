@@ -24,10 +24,10 @@
 | Play area 3 ft square; small base, range bands |  | in | logic-test.js R1 |
 | Squad cost is pilots plus upgrades; 100 points standard |  | in | logic-test.js R2 |
 | Upgrade slots, unique names once per squad, one faction per squad |  | in | unit.js (unique character pilot+crew) |
-| Initiative: lower total has it |  | part: the later reference lets the lower player CHOOSE who has it | logic-test.js R3 |
+| Initiative: lower total has it |  | in: asked in every game set up from Play or online; lessons, the first game and the story skip the question | place-test.js fewer points chooses |
 | Initiative tie: an attack die decides who chooses |  | ours: owner decision W391: second-named side, no die | logic-test.js R4 |
 | Six obstacles, players in turn, beyond range 1 of each other and range 1-2 of edges |  | in | logic-test.js R5, R6 |
-| After the obstacles the player without initiative chooses the edge |  | part: not seen in our set-up; not checked |  |
+| After the obstacles the player without initiative chooses the edge |  | in: the far edge turns the asteroid field half round, the same thing on the table | place-test.js picks its edge |
 | Deploy in ascending pilot skill within range 1 of own edge |  | in | logic-test.js R7, R8 |
 | Shields set to shield value, no tokens at start |  | in | logic-test.js R9 |
 | Planning: one secret dial per ship |  | in | logic-test.js R16, R17 |
@@ -64,9 +64,9 @@
 | Core pilot abilities (5) |  | in | logic-test.js R113-R117 |
 | Core upgrade functions (5) |  | in | logic-test.js R118-R124 |
 | Missions: three scenarios with own objectives |  | in | missions-test.js |
-| Optional: teams of players, each plans own ships |  | part: two against two on one screen only; no online teams; no test named |  |
+| Optional: teams of players, each plans own ships |  | in: on one screen and online; a partner's dial stays secret; a partner covers for a pilot who leaves | net-test.js three, teams; place-test.js partners |
 | Optional: round or time limit, score by destroyed points, tie = draw |  | in | cards-test.js timed game |
-| Player counts: 2, or two teams |  | part: solo against computer and hot seat; teams as above |  |
+| Player counts: 2, or two teams |  | in: 2, 3 or 4 people, online or on one screen, or against the computer | net-test.js duel, three, teams |
 
 ### Wave 1 (2012, on by default): incomplete
 
@@ -115,7 +115,7 @@
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Small ships only | adds: large ships: 80 mm base, two ion tokens to ionise (R126), barrel roll with the long side, may overhang the set-up band | part: ion and roll built (R126, unit.js); set-up overhang not checked |  |
+| Small ships only | adds: large ships: 80 mm base, two ion tokens to ionise (R126), barrel roll with the long side, may overhang the set-up band | in | logic-test.js R126; place-test.js large ship |
 | Primary weapon needs the front arc | exception: turret primary: any direction; secondary weapons still need the arc | in | logic-test.js R60 |
 | Front arc only | adds: rear auxiliary arc for the primary weapon only | in | logic-test.js R61 |
 | Actions on the bar | adds: boost: straight 1 or bank 1 (logic-test.js R52) | in | logic-test.js R52; cards-test.js no boost or roll |
