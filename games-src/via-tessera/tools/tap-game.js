@@ -31,6 +31,7 @@ const path = require('path'), { chromium } = require('playwright'), out = proces
         else if (m.t === 'prov') { for (let k = 0; k < 3 && (await pg.evaluate(() => UI.selProv)) !== m.p; k++) { await mapTap(`.prov[data-p="${m.p}"] .hit`); await pg.waitForTimeout(60); } await btn('^Produce'); if (+s.spots.split(':')[1] > 1) { if (pic) await sh('bonus'); await tap(`#sheet [data-mi="${s.spots.split(':')[0]}"]`); } }
         else if (m.t === 'fort') { if (pic) await sh('fort'); await mapTap(`.city[data-c="${m.c}"] .hit`); }
         else if (m.t === 'stall') { if (!sheet) await btn('^Fish market'); if (pic) await sh('fish'); await tap(`#sheet [data-st="${m.i}:${m.s}"]`); if (+s.near.split(':')[1] > 1) await tap(`#sheet [data-mi="${s.near.split(':')[0]}"]`); }
+        else if (m.t === 'keep') { if (pic) await sh('veto'); await btn('^Let it be'); }
         else if (m.t === 'pcoins') { await btn('^Taxes'); if (m.g) await tap(`#sheet [data-pg="${m.g}"]`); }
         else if (m.t === 'ccoins') await btn('coins$');
         else if (m.t === 'trade') { if (!sheet) await btn('^Trade'); if (pic) await sh('trade'); for (const [g, n] of m.ops) for (let k = 0; k < Math.abs(n); k++) await tap(`#sheet .step[data-g="${g}"][data-d="${n > 0 ? 1 : -1}"]`); await tap('#tgo'); }
@@ -38,7 +39,7 @@ const path = require('path'), { chromium } = require('playwright'), out = proces
         else if (m.t === 'take') await tap(`#sheet [data-g="${m.g}"]`);
         else if (m.t === 'place' && m.pay) { await mapTap(`.city[data-c="${m.c}"] .hit`); if (+s.near.split(':')[1] > 1) await tap(`#sheet [data-mi="${s.near.split(':')[0]}"]`); }
         else if (m.t === 'place') { if (s.h === 'trib' && !s.sail) await btn(m.k === 'L' ? '^Cart' : '^Ship'); else { await mapTap(`.city[data-c="${m.c}"] .hit`); if (s.kinds > 1) await tap(`#sheet [data-k="${m.k}"]`); } }
-        else if (m.t === 'copy') { if (s.h === 'pref') { if (!sheet) await btn('^Copy'); } else if (s.ncopy < 2) { await btn('^Copy'); continue; } else if (!sheet) await btn('^Choose'); if (pic) await sh('copy'); await tap(`#sheet [data-o="${m.s != null ? 's' + m.s : m.o}"]`); }
+        else if (m.t === 'copy') { if (s.h === 'pref') { if (!sheet) await btn('^Copy'); } else if (s.ncopy < 2) { await btn('^Copy'); continue; } else if (!sheet) await btn('^Choose'); if (pic) await sh('copy'); await tap(`#sheet [data-o="${m.s != null ? 's' + m.s : m.j != null ? 'n' + m.j : m.o}"]`); }
         else if (m.t === 'pick') await btn('^' + s.role + '$'); else if (m.t === 'begin') { if (pic) await sh('begin'); await mapTap(`.city[data-c="${m.c}"] .hit`); } else if (m.t === 'suggest') { if (!sheet) await btn('^Choose'); if (pic) await sh('ask'); await tap(`#sheet [data-ask="${m.i}"]`); }
         else if (m.t === 'offer') { if (!sheet) await btn('^Choose'); if (pic) await sh('auction'); await tap(`#sheet [data-au="${m.k}"]`); } else if (m.t === 'bid') { if (pic) await sh('bid'); await btn('^Bid ' + m.b + '$'); } else if (m.t === 'pass') await btn('^Pass');
         else if (m.t === 'grab') { if (!sheet) await btn('^Choose'); if (pic) await sh('grab'); await tap(`#sheet [data-gr="${m.s}"]`); }

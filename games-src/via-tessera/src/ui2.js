@@ -21,11 +21,11 @@ function renderPrompt() {
   }
   var p = G.pl[pi], pd = G.pend, me = p.name === 'You' ? '' : p.name + ': ';
   computeHint();
-  if (fishPrompt(pi, me) || partnerPrompt(pi, me) || forumPrompt(pi, me)) return;   // the Herald's tile, or tiles after the card (forum.js)
+  if (vetoPrompt(pi, me) || fishPrompt(pi, me) || partnerPrompt(pi, me) || forumPrompt(pi, me)) return;   // the Herald's tile, or tiles after the card (forum.js)
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
     if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
-    else { var c = D.CARDS[p.hand[UI.sel]]; say(cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); }
+    else { var c = D.CARDS[p.hand[UI.sel]]; say(cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
     return;
   }
   var h = pd.h;
@@ -160,12 +160,14 @@ function phrase(m, pi) {
   if (m.t === 'place') return v('add') + ' a ' + (m.k === 'L' ? 'cart' : 'ship') + ' in ' + VT.CITY[m.c].n;
   if (m.t === 'buy') return v('buy') + ' the ' + D.CARDS[G.disp[m.s]].n + ' card';
   if (m.t === 'offer' || m.t === 'bid') return v('bid') + ' ' + m.b + ' for ' + D.TILES[G.auc.tiles[m.t === 'offer' ? m.k : G.auc.k]].n;
+  if (m.t === 'veto') return v('veto') + ' the roll'; if (m.t === 'keep') return '';
   if (m.t === 'pass') return v('pass');
   if (m.t === 'stall') return v('pay') + ' ' + fishN(D.STALLS[m.s].f + (m.cons ? 1 : 0)) + ' at the ' + D.STALLS[m.s].n.toLowerCase() + ' stall';
   if (m.t === 'tile') return v('use') + ' ' + D.TILES[m.id].n;
   if (m.t === 'grab') return v('take') + ' ' + D.TILES[G.forum.open[m.s]].n;
   if (m.t === 'salt') return v('turn') + ' 1 salt into ' + gn(m.g, 1);
   if (m.t === 'copy' && m.s != null) return v('copy') + ' the market’s ' + D.CARDS[G.disp[m.s]].n;
+  if (m.t === 'copy' && m.j != null) return v('use') + ' Nemo’s ' + D.CARDS[copyId(m)].n;
   if (m.t === 'copy') { var d = G.pl[m.o].disc; return v('copy') + ' ' + (G.pl[m.o].name === 'You' ? 'your ' : G.np > 2 ? G.pl[m.o].name + '’s ' : 'the ') + D.CARDS[d[d.length - 1]].n; }
   return '';
 }
@@ -222,7 +224,7 @@ function move(m) {
   try { say1 = phrase(m, pi); src = ptsOf(m, pi)[0]; } catch (e) { }
   try { VT.performMove(G, m); } catch (err) { console.warn(err.message); render(); return; }
   if (pre) { UI.undo = UI.undo || []; UI.undo.push(pre); }
-  if (G.phase !== 'play' || VT.sideToAct(G) !== pi) UI.undo = [];
+  if (G.phase !== 'play' || VT.sideToAct(G) !== pi || (G.lone && pre && JSON.parse(pre).turn !== G.turn)) UI.undo = [];   // no way back past Nemo's dice
   if (m.t !== 'mv') UI.selCol = null;
   hideNote(); mark();
   if (G.pend && G.pend.h !== 'buy' && G.pend.h !== 'merc' && G.pend.h !== 'dipl') closeSheet();
@@ -233,7 +235,7 @@ function move(m) {
   showMove(m, pi, before, src);
   $('#banner').classList.toggle('low', !!src && scr(src).y < $('#board').getBoundingClientRect().top + 130);
   if (say1 && (m.t !== 'play' || res)) banner(say1 + (res ? ': ' + res : ''));
-  bumpScores(before); warnMarket();
+  bumpScores(before); warnMarket(); nemoSays();
   if (G.pend && isHuman(VT.sideToAct(G)) && (G.pend.h !== wasPend || m.t === 'play')) frameTargets();
   if (G.phase === 'end') { setTimeout(showResult, UI.fast ? 50 : 1800); return; }
   if (!isHuman(VT.sideToAct(G))) setTimeout(runAI, UI.fast ? 30 : say1 ? 1500 : 500);
@@ -290,7 +292,7 @@ function runAI() {
     if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); if (G.phase === 'end') setTimeout(showResult, UI.fast ? 50 : 1800); } return; }   // a rival's silent "done" can end the game too
     var p2 = VT.sideToAct(G);
     if (isHuman(p2) && grp) { tell(p2, step); return; }
-    if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; render(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
+    if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; if (lone()) nemoSays(); render(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
     list = lists[p2];
     if (grp && grp.pi !== p2) { tell(p2, step); return; }   // the next rival begins only after this one is read
     var m = VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
@@ -404,11 +406,11 @@ function drawTrade() {
 function openCopy() {
   var h = '<p class="lead">You do its action. The card stays with its owner</p><div class="mrow">';
   var cm = VT.validMoves(G).filter(function (m) { return m.t === 'copy'; });
-  cm.forEach(function (m, i) { h += '<div class="mc can">' + cardHTML(copyId(m), 'glow', 'data-o="' + (m.s != null ? 's' + m.s : m.o) + '" data-cm="' + i + '"') + '<div class="note">' + (m.s != null ? 'Market' : pIcon('house', m.o) + ' ' + esc(G.pl[m.o].name)) + '</div></div>'; });
+  cm.forEach(function (m, i) { h += '<div class="mc can">' + cardHTML(copyId(m), 'glow', 'data-o="' + (m.s != null ? 's' + m.s : m.j != null ? 'n' + m.j : m.o) + '" data-cm="' + i + '"') + '<div class="note">' + (m.s != null ? 'Market' : pIcon('house', m.o) + ' ' + esc(G.pl[m.o].name)) + '</div></div>'; });
   openSheet('Copy whose card?', h + '</div>');
   $('#sheet').querySelectorAll('[data-cm]').forEach(function (b) { b.onclick = function () { move(cm[+b.getAttribute('data-cm')]); }; });
 }
-function copyId(m) { if (m.s != null) return G.disp[m.s]; var d = G.pl[m.o].disc; return d[d.length - 1]; }   // the card a copy move means
+function copyId(m) { if (m.s != null) return G.disp[m.s]; if (m.j != null) return G.pl[m.o].disc[m.j]; var d = G.pl[m.o].disc; return d[d.length - 1]; }   // the card a copy move means
 function openPlace(cid) {
   var pi = VT.sideToAct(G), h = '<p class="lead">Costs 1 grain + 1 tool</p><div class="choice">';
   if (VT.canPlaceCol(G, pi, cid, 'L')) h += '<button type="button" class="btn" data-k="L">' + 'Cart' + '</button>';

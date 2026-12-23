@@ -1,14 +1,9 @@
-// Wildhaven journey scenarios: pure, DOM-free, node-requireable. Uses the existing engine API only (no rule changes).
-//   WH_SCEN.setup(id, perks, flags, o) -> { opts, tweak(G), params, scn }   o: {easier:true, seed}
-//   WH_SCEN.start(id, perks, flags, o) -> G (newGame + tweak, ready: the 'keep 4 of 8' choice is the first decision)
-//   WH_SCEN.goal(G, id) -> { done, lost, stars, got:[b,b,b], progressText, m }   call at every turn start of seat 0 and at game end;
-//                          stop the scenario at done or lost (the stars are read at the moment of completion).
-//   WH_SCEN.filter(G, moves) -> moves of the unlocked features only (never empty); the UI and the stand-in AI use it on seat 0.
-//   WH_SCEN.metrics(G), WH_SCEN.feats(id), WH_SCEN.perkEffects(perks), WH_SCEN.perkCost(perkId, level)
-// Data: campaign.json (node: ../campaign.json, browser: window.CAMPAIGN). Setup params (all optional) in chapter.setup:
-//   np (players, 1 = solo), rival [tiers], rnames, map, rmap, solo, money, appeal, cons, rep, x, helpers, slots [5 kinds, slot 1 first],
-//   up [kinds], keep (cards kept of 8), hand [{n, maxCost, maxSize, cat, cont, minRock, minWater} or {sponsor:true, n, maxLvl}], blocked (n hexes, map A only), pre [building types],
-//   ff (head start in points for every seat: about 3/4 appeal and 1/4 conservation, shortens a win-the-game scenario), rb {money, appeal, cons, rep} (rival head start), edge (+n: me +2n appeal +3n money; -n: rival).
+// Wildhaven journey: the set-up and the goal of a stop. Pure, DOM-free, node-requireable; uses the engine's own API only (no rule changes).
+//   WH_SCEN.start(id, perks, o) -> G    o: {easier, lv: 0 | 1 | 2 (Easy, Medium, Hard), seed}    perks: {id: 1} = the tool taken along (campaign.json perks)
+//   WH_SCEN.goal(G, id) -> {done, lost, stars, got: [b, b, b], progressText, m}: ask at every turn start of seat 0 and at the end of the game
+//   WH_SCEN.filter(G, moves) -> the moves of the features that are open (seat 0), metrics(G), feats(id), goalItems(G)
+// Data: campaign.json, written by gen-journey.js. chapter.setup holds for EVERY zoo: np (players), map, solo, money, helpers, x, slots, up, blocked (spaces of ice, map A), ff (points everybody
+//   starts with, 3/4 appeal and 1/4 conservation: a shorter game). For the player's own goals only: hand (cards that wait), cover (columns of the map that are not open yet).
 var WH_SCEN = (function () {
   var NODE = typeof module !== 'undefined' && typeof require === 'function';
   var WH = NODE ? require('./engine.js') : window.WH;
@@ -37,7 +32,7 @@ var WH_SCEN = (function () {
   function covered(G, k) { return !!(G.scn && G.scn.cover != null && +String(k).split(',')[1] >= G.scn.cover); }
   function featSet(G) { var s = {}; ((G.scn && G.scn.feats) || []).forEach(function (f) { s[f] = 1; }); return s; }
   function filter(G, moves) {
-    if (!G || !G.scn || G.scn.all || !moves.length) return moves;
+    if (!G || !G.scn || !moves.length) return moves;
     var e = G.pend[G.pend.length - 1]; if (!e || e.seat !== 0) return moves;
     var f = featSet(G), R = moves;
     if (G.scn.cover != null) R = R.filter(function (m) { return !m.cells || !m.cells.some(function (k) { return covered(G, k); }); });
@@ -106,50 +101,27 @@ var WH_SCEN = (function () {
     r.m = m; r.lim = lim; r.progressText = progressText(c, m, lim); r.id = c.id; return r;
   }
 
-  // ---------------------------------------------------------------- perks (zoo charter): sums of effects over bought levels
+  // ---------------------------------------------------------------- tools: every one gives something and costs something
   function perkEffects(perks) {
-    var eff = { money: 0, appeal: 0, rep: 0, x: 0, helpers: 0, keep: 0, up: [], slotAnimals: 0 };
-    (DATA.perks || []).forEach(function (pk) {
-      var lv = (perks && perks[pk.id]) || 0;
-      for (var i = 0; i < lv && i < pk.levels.length; i++) {
-        var s = pk.levels[i].set || {};
-        ['money', 'appeal', 'rep', 'x', 'helpers', 'keep', 'slotAnimals'].forEach(function (k) { if (s[k]) eff[k] += s[k]; });
-        if (s.up && eff.up.indexOf(s.up) < 0) eff.up.push(s.up);
-      }
-    });
+    var eff = { money: 0, appeal: 0, helpers: 0, keep: 0, up: [] };
+    (DATA.perks || []).forEach(function (pk) { if (!perks || !perks[pk.id]) return; for (var k in pk.set) if (k === 'up') eff.up.push(pk.set.up); else eff[k] += pk.set[k]; });
     return eff;
   }
-  function perkCost(perkId, level) { var pk = (DATA.perks || []).filter(function (x) { return x.id === perkId; })[0]; return pk && pk.levels[level - 1] ? pk.levels[level - 1].cost : null; }
 
   // ---------------------------------------------------------------- setup
-  function addParam(P, k, v) {
-    if (k === 'rb') { P.rb = P.rb || {}; for (var q in v) P.rb[q] = (P.rb[q] || 0) + v[q]; return; }
-    if (typeof v === 'number') { var base = P[k] != null ? P[k] : (k === 'money' ? 25 : k === 'keep' ? 4 : 0); P[k] = base + v; } else P[k] = v;
-  }
-  function mergeParams(c, flags, easier) {
-    var P = clone(c.setup);
-    (c.ifs || []).forEach(function (f) { if (flags && flags[f.flag] === f.v) for (var k in f.setup) addParam(P, k, f.setup[k]); });
-    if (easier && c.easier && c.easier.setup) for (var k2 in c.easier.setup) addParam(P, k2, c.easier.setup[k2]);
-    return P;
-  }
-  function setup(id, perks, flags, o) {
+  function setup(id, perks, o) {
     o = o || {};
     var c = o.chap || chap(id); if (!c) throw new Error('unknown scenario ' + id);
-    var P = mergeParams(c, flags, o.easier), eff = perkEffects(perks || {});
-    var np = P.np || 2, seed = o.seed || P.seed || (1000 + hashStr(id) % 90000);
-    var rv = (P.rival || ['easy']).slice(); if (o.easier && c.easier && c.easier.rival) rv = rv.map(function () { return c.easier.rival; });
-    if (o.step) rv = rv.map(function (a) { var T = ['easy', 'normal', 'hard']; return T[Math.max(0, Math.min(2, T.indexOf(a) + o.step))]; });   // Easy / Medium / Hard of the whole journey
-    var rn = P.rnames || (c.opponent && c.opponent.names) || [c.opponent ? c.opponent.name : 'Rival'];
-    var seats = [{ ai: null, name: 'You' }];
-    for (var i = 1; i < np; i++) seats.push({ ai: rv[(i - 1) % rv.length], name: rn[(i - 1) % rn.length] });
-    var opts = { players: np, seats: seats, seed: seed, map: P.map || 'A' };
+    var P = clone(c.setup), eff = perkEffects(perks), lv = o.lv == null ? 1 : o.lv, np = P.np || 2, seats = [{ ai: null, name: 'You' }], who = [c.opponent, c.opponent2];
+    for (var i = 1; i < np; i++) seats.push({ ai: 'normal', name: who[i - 1].name });
+    var opts = { players: np, seats: seats, seed: o.seed || 1000 + hashStr(id) % 90000, map: P.map || 'A' };
     if (np === 1) opts.solo = P.solo || 'normal';
-    if (P.rmap && np > 1) { opts.maps = [P.map || 'A']; for (var j = 1; j < np; j++) opts.maps.push(P.rmap); }
-    var feat = feats(id);
-    var tweak = function (G) { tweakGame(G, c, P, eff, feat, o); return G; };
-    return { opts: opts, tweak: tweak, params: P, perks: eff, feats: feat };
+    var skill = Math.max(0, c.opponent.skill[lv] - (o.easier ? .6 : 0)), feat = feats(id);
+    return { opts: opts, params: P, perks: eff, feats: feat, tweak: function (G) {
+      for (var i = 1; i < G.n; i++) { G.seats[i].skill = skill; G.seats[i].taste = who[i - 1].taste; }   // how well and in which way the rivals play (src/ai.js)
+      tweakGame(G, c, P, eff, feat, c.goal.lims[lv] + (o.easier ? 4 : 0)); return G; } };
   }
-  function start(id, perks, flags, o) { var s = setup(id, perks, flags, o); return s.tweak(WH.newGame(s.opts)); }
+  function start(id, perks, o) { var s = setup(id, perks, o); return s.tweak(WH.newGame(s.opts)); }
 
   function strip(G, id) {
     [G.deck, G.disc].forEach(function (a) { var k; while ((k = a.indexOf(id)) >= 0) a.splice(k, 1); });
@@ -188,74 +160,35 @@ var WH_SCEN = (function () {
     while (out.length < n && cand.length) { h = (h * 1103515245 + 12345) % 2147483648; out.push(cand.splice(h % cand.length, 1)[0]); }
     return out;
   }
-  function tweakGame(G, c, P, eff, feat, o) {
-    var p = G.pl[0], seed = G.seed;
-    G.scn = { id: c.id, lim: c.goal.lim + (P.lim || 0), feats: feat, all: !!o.all };
-    if (P.cover && !o.all) G.scn.cover = P.cover;   // starter table: map columns >= cover are covered (not part of the board yet)
-    var boost = function (q, b) { if (b.money) q.money += b.money; if (b.appeal) q.appeal = Math.min(D.maxAppeal, q.appeal + b.appeal); if (b.cons) q.cons += b.cons; if (b.rep) q.rep = Math.min(D.maxRep, q.rep + b.rep); };
-    // every seat: head start to shorten the game
-    if (P.ff) { var ffc = Math.ceil(P.ff / 8); G.pl.forEach(function (q) { boost(q, { appeal: P.ff - 2 * ffc, cons: ffc }); }); }   // ff = total points of head start (3/4 appeal, 1/4 as conservation)
-    var me = { money: (P.money != null ? P.money - 25 : 0) + eff.money, appeal: (P.appeal || 0) + eff.appeal, cons: P.cons || 0, rep: (P.rep || 0) + eff.rep };
-    var e = P.edge || 0;
-    if (e > 0) { me.appeal += 2 * e; me.money += 3 * e; }
-    boost(p, me);
-    for (var s = 1; s < G.n; s++) {
-      var rb = P.rb ? clone(P.rb) : {};
-      if (e < 0) { rb.appeal = (rb.appeal || 0) - 2 * e; rb.money = (rb.money || 0) - 3 * e; }
-      boost(G.pl[s], rb);
-    }
-    p.x = Math.min(D.maxX, p.x + (P.x || 0) + eff.x);
-    for (var h = 0; h < (P.helpers || 0) + eff.helpers; h++) if (p.wTotal < 4) { p.wTotal++; p.wFree++; }
-    if (P.slots) { var order = P.slots.slice(); p.slots = order.concat(KINDS.filter(function (k) { return order.indexOf(k) < 0; })).slice(0, 5); }
-    if (eff.slotAnimals && p.slots.indexOf('animals') < eff.slotAnimals - 1) { p.slots.splice(p.slots.indexOf('animals'), 1); p.slots.splice(eff.slotAnimals - 1, 0, 'animals'); }
-    (P.up || []).concat(eff.up).forEach(function (k) { p.up[k] = true; });
-    if (P.hand) giveHand(G, P.hand, seed);
-    var keep = (P.keep || 4) + eff.keep;
-    G.pend.forEach(function (d) { if (d.k === 'keep' && d.seat === 0) d.n = Math.min(8, keep); });
-    if (P.blocked && G.pl[0].map === 'A') pickBlocked(G, P.blocked, seed).forEach(function (k) { p.bld.push({ type: 'pavilion', cells: [k], occ: false, tok: 0, an: [], pre: true, blocked: true }); });
-    (P.pre || []).forEach(function (t) {
-      var I = WH.MAP.info(p.map), ls = WH.API.legalPlacements(G, 0, t).filter(function (cs) { return cs.every(function (k) { return !I.cells[k].bonus && !covered(G, k); }); });
-      if (!ls.length) ls = WH.API.legalPlacements(G, 0, t);
-      if (ls.length) p.bld.push({ type: t, cells: ls[Math.floor(ls.length / 2)].slice(), occ: false, tok: 0, an: [], pre: true });
+  function tweakGame(G, c, P, eff, feat, lim) {
+    var me = G.pl[0], seed = G.seed, ffc = Math.ceil((P.ff || 0) / 8), ice = P.blocked && me.map === 'A' ? pickBlocked(G, P.blocked, seed) : [];
+    G.scn = { id: c.id, lim: lim, feats: feat };
+    if (P.cover) G.scn.cover = P.cover;   // map columns from here on are not open yet
+    G.pl.forEach(function (q) {   // the same for every zoo
+      q.appeal = Math.min(D.maxAppeal, q.appeal + (P.ff || 0) - 2 * ffc); q.cons += ffc;
+      if (P.money != null) q.money += P.money - 25;
+      q.x = Math.min(D.maxX, q.x + (P.x || 0));
+      for (var h = 0; h < (P.helpers || 0) && q.wTotal < 4; h++) { q.wTotal++; q.wFree++; }
+      if (P.slots) q.slots = P.slots.slice();
+      (P.up || []).forEach(function (k) { q.up[k] = true; });
+      ice.forEach(function (k) { q.bld.push({ type: 'pavilion', cells: [k], occ: false, tok: 0, an: [], pre: true, blocked: true }); });
     });
+    me.appeal += eff.appeal; me.money = Math.max(0, me.money + eff.money); eff.up.forEach(function (k) { me.up[k] = true; });
+    if (eff.helpers && me.wTotal < 4) { me.wTotal++; me.wFree++; }
+    if (P.hand) giveHand(G, P.hand, seed);
+    G.pend.forEach(function (d) { if (d.k === 'keep' && d.seat === 0) d.n = 4 + eff.keep; });
   }
 
-  // ---------------------------------------------------------------- goal items (one pip row per test) and story events (data: chapter.event)
-  //   goalItems(G) -> [{label, have, need, done}]   event(G) -> the chapter's mid-scenario event when due (seat 0 turn start), else null
-  //   choose(G, i) applies option i's eff ({money, appeal, cons, rep} for me; {rival:{...}} for every rival; snap:true = best display card to my hand)
+  // ---------------------------------------------------------------- goal items (one pip row per test)
+  //   goalItems(G) -> [{label, have, need, done}]
   function goalItems(G) {
     var c = chap(G.scn && G.scn.id); if (!c) return [];
     var m = metrics(G);
     return c.goal.tests.filter(function (t) { return !isLimit(t) && t.m !== 'won'; }).map(function (t) {
       var have = m[t.m] || 0; return { label: t.label || LBL[t.m] || t.m, have: have, need: t.v, done: pass(m, t) }; });
   }
-  function event(G) {
-    var c = chap(G.scn && G.scn.id); if (!c || !c.event || G.over || G.scn.ev != null) return null;
-    var t = G.pend[G.pend.length - 1]; if (!t || t.seat !== 0 || t.k !== 'turn') return null;
-    return Math.floor(G.turn / G.n) >= (c.event.round || 3) ? c.event : null;
-  }
-  function boostP(q, b) {
-    if (b.money) q.money = Math.max(0, q.money + b.money);
-    if (b.appeal) q.appeal = Math.max(0, Math.min(D.maxAppeal, q.appeal + b.appeal));
-    if (b.cons) q.cons = Math.max(0, q.cons + b.cons);
-    if (b.rep) q.rep = Math.max(0, Math.min(D.maxRep, q.rep + b.rep));
-  }
-  function choose(G, i) {   // applies once, whatever the pending decision is now (the card may wait through a rival move)
-    var c0 = chap(G.scn && G.scn.id), ev = c0 && c0.event; if (!ev || G.over || G.scn.ev != null) return false;
-    var o = ev.opts[i] || ev.opts[0], e = o.eff || {};
-    boostP(G.pl[0], e);
-    if (e.rival) for (var s = 1; s < G.n; s++) boostP(G.pl[s], e.rival);
-    if (e.snap) {   // take the best-appeal animal on the display into your hand
-      var bi = -1, bv = -1; G.disp.forEach(function (id, k) { var a = id && WH.CARD[id]; if (a && a.type === 'animal' && (a.ap || 0) > bv) { bv = a.ap || 0; bi = k; } });
-      if (bi >= 0) { WH.API.takeDisp(G, 0, bi); WH.API.refill(G); }
-    }
-    G.scn.ev = i;
-    G.log.push({ seat: 0, what: 'chose "' + o.label + '"', why: ev.title || 'story event' });
-    return true;
-  }
-
   var api = { setup: setup, start: start, goal: goal, filter: filter, metrics: metrics, evalGoal: evalGoal, progressText: progressText, feats: feats, chap: chap, chapters: chapters,
-    perkEffects: perkEffects, perkCost: perkCost, LBL: LBL, END: END, isLimit: isLimit, pass: pass, goalItems: goalItems, event: event, choose: choose, data: function () { return DATA; } };
+    perkEffects: perkEffects, LBL: LBL, END: END, isLimit: isLimit, pass: pass, goalItems: goalItems, data: function () { return DATA; } };
   return api;
 })();
 if (typeof module !== 'undefined') module.exports = WH_SCEN;
