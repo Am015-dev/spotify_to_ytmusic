@@ -90,7 +90,7 @@ function renderMktZone() {
   var left = G.deck.length + G.disp.filter(function (x) { return x != null; }).length;
   z.innerHTML = '<h2>Market <b>' + left + '</b> left</h2><div class="mz">' + G.disp.map(function (id, s) {
     return id == null ? '<div class="mc"><div class="pile">bought</div></div>' : '<div class="mc">' + cardHTML(id, '', 'data-s="' + s + '"') + '<div class="price">' + priceHTML(s, false) + '</div></div>';
-  }).join('') + '</div>' + (G.forum ? '<h2>Forum</h2><div class="mz ftz">' + G.forum.open.map(function (id) { return tileHTML(id); }).join('') + '</div>' : '');
+  }).join('') + '</div>' + (G.forum && !G.forum.closed ? '<h2>Forum</h2><div class="mz ftz">' + G.forum.open.map(function (id) { return tileHTML(id); }).join('') + '</div>' : '');
 }
 // player mats: every held good on the strip, as pieces
 var _renderRaceBase = renderRace;

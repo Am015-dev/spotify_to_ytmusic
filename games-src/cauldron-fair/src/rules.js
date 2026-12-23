@@ -105,6 +105,13 @@ const PAGES=()=>[
   ['line','A choice before the game. A second droplet waits on a rack. When a droplet may move, you pick which. The tube droplet gives its glass at once.'],
   ['table',tubes()],
   ['note','White chips can still explode the pot.']]},
+ {id:'rack',title:'The Exchange Rack',on:()=>boxShown('rack'),blocks:[
+  ['line','A box you switch on before the game. Every maker has a second droplet. It starts on the glass with 15.'],
+  ['line','<b>Any droplet step</b> may go to your pot or to the rack. On the rack it moves one glass to the right.'],
+  ['table',[['Glass','1','2','3','4','5','6','7'],['Number'].concat(D.RACK.slice(0,7)),['Glass','8','9','10','11','12','13',''],['Number'].concat(D.RACK.slice(7),'')]],
+  ['step','At the end, add the numbers of all your chips. White counts too.'],
+  ['step','Divide by the number of your glass and round down. That is your extra score.'],
+  ['note','60 on the first glass is 4 points. 60 on the last glass is 30.']]},
  {id:'aunts',title:'The Hedge Aunts',on:x2,blocks:[
   ['line','A box you switch on before the game. Up to five makers can play.'],
   ['row',()=>auntSVG('s',56),'Silver aunt','She helps while you brew, or after an explosion.'],
@@ -144,7 +151,7 @@ const PAGES=()=>[
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow a published push-your-luck bag game. Names, card text and art are ours.'],
   ['line','One face of the bonus die is our guess: a second face with 1 point.'],
-  ['line','Left out: 17 fortune cards of the Night Distillers and a small rack for the table. Their words and numbers are not public.'],
+  ['line','Left out: 9 of the 20 fortune cards of the Night Distillers and the second side of the Exchange Rack. Their words and numbers are not public.'],
   ['line','Art and music by Am015-dev. Painted table: PixiJS (MIT licence).']]}];
 GXR.init({key:'cauldron-fair',title:'How to play',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fff8e6',ink:'#3a2616',soft:'#634a35',line:'#e3d2ac',head:'#4a2a22',headInk:'#fff8e6',go:'#f2c230',goInk:'#3a2616'}});

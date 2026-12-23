@@ -174,3 +174,7 @@
 #hand .btn[aria-pressed=true]{box-shadow:0 0 0 3px #f6d36b;filter:none}
 #hand .btn[aria-pressed=false]{filter:saturate(.45) brightness(.82)}
 #modal .card .btn[data-a=more] small{display:block;margin-left:.5em}
+/* every extra on: many kinds of follower. The tray wraps them; Skip stays on the screen */
+#hand .supply{min-width:0;flex:0 1 auto}#hand .supply~button,#hand #hskip{flex:0 0 auto}
+html #hand .supply:has(button:nth-child(5)){gap:4px}html #hand .supply:has(button:nth-child(5)) button{width:44px;height:52px}html #hand .supply:has(button:nth-child(5)) .fi{width:36px;height:36px}
+@media (orientation:portrait){html #hand:has(.supply button:nth-child(5)){flex-wrap:wrap;row-gap:4px}html #hand:has(.supply button:nth-child(5)) .supply{flex:1 1 100%;flex-wrap:wrap!important;justify-content:center;box-sizing:border-box;padding:0 26px;row-gap:4px}}

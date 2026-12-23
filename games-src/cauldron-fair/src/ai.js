@@ -75,6 +75,7 @@ function powerValue(S, space, pos) {
   }
   const nk = S.pot.filter(c => c.c === 'K').length; if (nk) val += (G.np === 2 ? 0.55 : 0.5) * (DW[r] * 0.5 + RW[r] * 0.3) * Math.min(nk, 2);
   const fc = G.fcard; const rub = D.RUBY[Math.round(space)] ? 1 : 0;
+  if (fc === 'whiteluck' && !S.boom && last2.length && last2[last2.length - 1].c === 'W') val += last2[last2.length - 1].v;
   if (fc === 'lucky7' && S.ws === 7) val += DW[r]; if (fc === 'glint' && rub) val += 2; if (fc === 'spark' && rub) val += RW[r];
   return val;
 }
@@ -187,12 +188,19 @@ function rollout(G, p, keys, seed, rd) {
 
 // the test tubes: what the next k steps there pay (a chip counts from the next day on), and the better home for n droplet steps
 function tubeVal(G, p, k) {
+  if (G.opts.rack) return rackVal(G, p, k);
   let v = 0; const r = G.round - 1, last = G.round === CF.lastOf(G);
   for (let i = p.tube + 1; i <= p.tube + k; i++) { const t = D.TUBES[i]; v += t === 'ruby' ? RW[r] : t.slice(0, 2) === 'vp' ? +t[2] : last && G.phase !== 'prep' ? 0 : chipUtil(G, p, t, 'normal') / 7.5; v += r < 8 ? TUBE_AHEAD : 0; }   // each step also brings the richer glasses nearer
   return v;
 }
+// the rack: k steps of the way to the glass this maker can still reach, with the chips the bag will hold at the end
+AI.RACK = { chips: 4.5, steps: 1.3, w: 1.9 };
+function rackVal(G, p, k) {
+  const days = Math.max(0, CF.lastOf(G) - G.round), all = p.bag.concat(p.pot, p.hold, p.newChips, p.side).reduce((a, c) => a + (c && c.v || 0), 0) + AI.RACK.chips * days, v = i => all / D.RACK[i];
+  const end = Math.min(12, p.tube + Math.max(k, Math.round(AI.RACK.steps * days))); return end > p.tube ? AI.RACK.w * k * (v(end) - v(p.tube)) / (end - p.tube) : 0;
+}
 AI.TUBE_AHEAD = 0.8; let TUBE_AHEAD = AI.TUBE_AHEAD; AI.setTubeAhead = x => { TUBE_AHEAD = x; };
-function stepVal(G, p) { const r = G.round - 1; return G.opts.tubes && p.tube < D.TUBES.length - 1 ? Math.max(DW[r], tubeVal(G, p, 1)) : DW[r]; }
+function stepVal(G, p) { const r = G.round - 1; return (G.opts.tubes || G.opts.rack) && p.tube < D.TUBES.length - 1 ? Math.max(DW[r], tubeVal(G, p, 1)) : DW[r]; }
 
 // ---------- the choosing ----------
 function sigOf(m) { const o = {}; for (const k of Object.keys(m)) if (k !== 'label') o[k] = m[k]; return JSON.stringify(o); }
@@ -335,6 +343,11 @@ const AUNT = {
   t5: (G, p, d, legal, o) => { const l2 = p.pot.slice(-2).map(ck); return o.bestBy(legal, m => m.o === '' ? 0.5 : l2.indexOf(m.o) >= 0 || 'YPK'.indexOf(m.o[0]) >= 0 ? 0 : +m.o.slice(1)); },
   nose: (G, p, d, legal, o) => legal.find(m => m.o === (FV[o.r] > 1.1 ? 'flask' : 'die')),
   pennyw: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === '' ? need(o.r) * 0.75 : chipVal(G, p, m.o, o.LV.base)),
+  givetake: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === 'rubies' ? 2 * RW[o.r] : chipVal(G, p, m.o, o.LV.base) - +m.o.slice(1) * RW[o.r]),
+  basket: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === 'drop' ? 3 * stepVal(G, p) : m.o === 'die' ? 4 * (3 + 2 * RW[o.r] + stepVal(G, p) + OW[o.r]) / 6 : 8 * (CW[o.r] * 0.9 + 0.35)),
+  strong: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === '' ? 0 : chipVal(G, p, m.o, o.LV.base) - +m.o.slice(1) / 2 * DW[o.r]),
+  trade: (G, p, d, legal, o) => { const l2 = p.pot.slice(-2).map(c => c.i); return o.bestBy(legal, m => { if (!m.o) return 0; const f = p.pot.find(c => c.i === m.i); return chipVal(G, p, m.o, o.LV.base) - chipVal(G, p, ck(f), o.LV.base) - 0.2 + (l2.indexOf(m.i) >= 0 ? (m.o[0] === 'G') - (f.c === 'G') : 0); }); },
+  penback: (G, p, d, legal, o) => legal.find(m => m.k === 'g') || legal[0],
   s1: (G, p, d, legal, o) => { const S = o.S0(), v0 = valueStop(S), U = cloneSim(S), w = U.pot.pop(); U.boom = false; U.prot = false; U.ws -= w.v; U.counts['W' + w.v] = (U.counts['W' + w.v] || 0) + 1; U.n++; U.flask = false; return yesIf(legal, best(U, 1).v - FV[o.r] - v0 > need(o.r)); },
   s4: (G, p, d, legal, o) => { const s = p.res.space, v = D.VP[s], c = o.r === 8 ? D.COINS[s] / 5 : ecoins(D.COINS[s]) * CW[o.r]; return yesIf(legal, Math.min(v, c) + 0.6 > need(o.r)); },
   six: (G, p, d, legal, o) => { const S = o.S0(), v0 = valueStop(S); let bm = legal[0], bv = v0 + 0.01; for (const m of legal) if (m.i >= 0) { const c = p.six.find(x => x.i === m.i), U = placeFrom(S, ck(c)), v = valueStop(U) - (c.c === 'W' ? 0.7 * c.v : 0); if (v > bv) { bv = v; bm = m; } } return bm; },
