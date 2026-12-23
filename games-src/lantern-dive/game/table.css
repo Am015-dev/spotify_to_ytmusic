@@ -126,3 +126,10 @@ html.ph-short .seat .bdg.n i:nth-child(n+3),#table.flat .seat .bdg.n i:nth-child
 }
 @media (min-width:1024px){#table.low .seat:not(.drone) .av{width:58px;height:58px}#table.low .seat .st{min-height:28px}}
 @media (prefers-reduced-motion:reduce){.seat.glow .av,.me.glow .av,.tslot .wtag{animation:none}}
+/* what to do now lies right above my cards (law 1: the eye stays), always the same height so the table never moves */
+#bd>#barprompt{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:24px;margin:-3px 0 -9px;padding:0 8px;pointer-events:none;z-index:2}
+#bd #prompt{font-size:17px;line-height:1.1;text-align:center;padding:2px 14px;border-radius:10px;background:#0b1f3a}#bd #prompt:empty{display:none}
+html.ph #mine{padding-top:0;min-height:46px}html.ph-short #mine{min-height:44px}html.ph-short #mine>.me{min-height:44px}html.ph-short #mine .me .av{width:40px;height:40px}html.ph-short #bd>#barprompt{height:21px;margin-bottom:-11px}html.ph-short #bd #prompt{font-size:15px;padding:2px 10px}
+#bd.side>#barprompt{padding-left:212px}
+@media (min-width:1024px){#bd>#barprompt{height:48px;margin:0}#bd #prompt{font-size:24px;padding:6px 22px}#bd.side>#barprompt{padding:0 calc(50% - var(--tw)/2 + 20px) 0 calc(50% - var(--tw)/2 + 262px)}}
+@media (max-width:599px){#pool.few{align-content:flex-start;padding-top:12px}}   /* room for the hint between the last jobs and Pass */

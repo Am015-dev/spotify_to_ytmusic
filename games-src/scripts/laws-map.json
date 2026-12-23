@@ -699,7 +699,7 @@
   }
  },
  "lantern-dive": {
-  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive",
+  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive; law 3 on dives 17 to 32, the second half of the logbook",
   "start": [
    "[data-a=\"play\"]",
    "[data-a=\"start\"][data-m=\"vs\"]"
@@ -715,7 +715,7 @@
   "move": "[G.att,G.phase,G.tricks.length,G.players[0].hand.length,G.pings.length,G.tasks.filter(function(t){return t.owner>=0}).length]",
   "over": "typeof G!=='undefined'&&!!G&&G.phase==='over'&&!UI.goon",
   "sim": {
-   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],s=seed,n=0,g;do{g=LD.newGame({players:4,seed:s,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:1}});s=(s+7919)|0}while(g.tasks.some(function(t){return FAST_JOBS.includes(t.id)})&&++n<20);g.share=1;return {G:g}",
+   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],g=LD.newGame({players:4,seed:seed,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:17+seed%16}});g.share=1;return {G:g}",
    "mine": "return LD.pending(S.G).includes(0)&&!LD.AI.talkDue(S.G)&&!(S.G.phase==='play'&&!S.G.trick.plays.length&&S.G.players.some(function(p){return p.ai&&LD.AI.pingChoice(S.G,p.seat)}))",
    "legal": "LD.moves(S.G,0)",
    "rival": "'crew'",

@@ -349,7 +349,7 @@ function actModel(v) {
     case 'distress': {
       if (!must) { M.p = who === 'You' ? 'Use the flare?' : who + ' decides on the flare…'; return M; }
       M.cls = 'mine'; const lit = G.distress;
-      M.p = lit ? 'Pass cards again?' : campOn() ? 'Flare: all pass a card, the dive counts one more try.' : 'Flare: all pass a card, costs an attempt.';
+      M.p = lit ? 'Pass cards again?' : campOn() ? 'Pass a card each? It counts one try.' : 'Pass a card each? It costs an attempt.';
       btn(lit ? 'No passing' : 'No flare', 'dist', { on: false, cls: 'alt' });
       const two = G.hn === 2; if (two) btn(lit ? 'Pass a card' : 'Light it', 'dist', { on: true, dir: 1, cls: 'alt' });
       else { btn('Pass left', 'dist', { on: true, dir: 1, cls: 'alt' }); btn('Pass right', 'dist', { on: true, dir: -1, cls: 'alt' }); }
@@ -383,7 +383,7 @@ function actModel(v) {
         M.p = helper ? 'Tap a drone card.' : (T.plays.length ? 'Your turn: play a card.' : 'You lead: play a card.');
         { const k = G.seed + ':' + G.logN + ':' + G.att + ':' + G.tricks.length + ':' + T.plays.length + ':' + v; if (UI.abk !== k) { UI.abk = k; let r = null; try { r = LD.AI.allBreak(G, v); } catch (e) { } UI.ab = r; }
           if (UI.ab) { M.p = 'Every card breaks a ' + (UI.ab.job >= 0 ? 'job.' : 'rule.'); M.warn = 1; } }
-        if (sig && !helper) { if (!UI.ab) M.p = 'Lead, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
+        if (sig && !helper) { if (!UI.ab) M.p = 'Play a card, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
       } else if (preWait()) { M.cls = 'mine'; M.p = 'Show the crew a card, or tap Ready.'; btn('Signal', 'signal', { cls: 'alt' }); btn('Ready', 'ready', { cls: 'go' }); }
       else { M.p = who ? who + (G.players[turn].ai ? ' is playing.' : ' to play.') : ''; if (sig) btn('Signal', 'signal', { cls: 'alt' }); else skipBtn(btn); }
       return M;
