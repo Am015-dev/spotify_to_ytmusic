@@ -32,7 +32,7 @@ yes = measured and kept. Everything else says what breaks it.
 | twin-thrones | **yes** | **yes** | **yes** | **yes** |
 | vale-of-banners | **yes** | **yes** | **yes** | **yes** |
 | via-tessera | laptop: 19 jumps over 700 px, median 386 px; phone: 4 jumps over 362 px, median 173 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
-| vinegrave | laptop: 29 jumps over 700 px, median 585 px; phone: 2 jumps over 362 px, median 171 px | stranger right 9 of 10; 58 of 70 waits without a clear line or a lit thing | **yes** | box "The second story and two more temples" half built: write offered true or false; box "Night and day temples" half built: write offered true or false |
+| vinegrave | laptop: 13 jumps over 700 px, median 341 px; phone: 3 jumps over 362 px, median 162 px | stranger right 9 of 10 | **yes** | box "The second story and two more temples" half built: write offered true or false; box "Night and day temples" half built: write offered true or false |
 | wickdeep | laptop: 2 jumps over 700 px, median 287 px; phone: 1 jumps over 362 px, median 187 px | stranger right 8 of 10 | **yes** | **yes** |
 | wildhaven | phone: 1 jumps over 362 px, median 137 px | stranger right 9 of 10 | **yes** | **yes** |
 | wildmark | laptop: 1 jumps over 700 px, median 316 px; phone: 8 jumps over 362 px, median 213 px | stranger right 9 of 10 | **yes** | **yes** |
