@@ -783,5 +783,33 @@
    "note": "The hint is what \"What should I do?\" rings (hlpPlan in ui10.js)."
   },
   "can": "#pz .slot.legal"
+ },
+ "kaiten-kitchen": {
+  "play": "Play, Start the meal: you against two computer diners on Easy, Dipping Bowls on (as offered), rivals at the speed Fast (Menu)",
+  "start": [
+   ".ttl [data-a=play]",
+   "[data-start=vs]"
+  ],
+  "line": "#prompt",
+  "lit": ".kkmy #belt .hc[data-a=hcard]:not(.locked),.kkmy #tbl .grp.usable",
+  "go": "#labacts .lbtn,#rs [data-a=rsnext],#stage .goon",
+  "pri": ".go,.goon,[data-a=rsnext]",
+  "skip": "^(menu|hint|undo|again|show the last)",
+  "mine": "UI.started&&!!G&&G.phase==='pick'&&!UI.busy&&!UI.rsOpen&&canPick()",
+  "move": "[G&&G.round,G&&G.turn]",
+  "over": "!!G&&G.phase==='over'&&!UI.busy",
+  "state": "[G,UI.sel,UI.twin]",
+  "sim": {
+   "init": "return KK.newGame({players:3,seed:seed,ai:[null,level,level],soy:1})",
+   "mine": "KK.pending(S)[0]===0",
+   "legal": "KK.moves(S,0)",
+   "rival": "KK.AI.choose(S,KK.pending(S)[0],level)",
+   "hint": "KK.AI.choose(S,0,'normal')",
+   "apply": "return KK.apply(S,KK.pending(S)[0],m)",
+   "over": "S.phase==='over'",
+   "won": "S.winner===0",
+   "note": "The hint is the lightbulb's own advice (hlpSuggest in ui10.js)."
+  },
+  "after": "AIDELAY=150"
  }
 }

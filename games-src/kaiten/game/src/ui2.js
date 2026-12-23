@@ -264,7 +264,7 @@ function promptText() {
     if (serving()) return (nm ? pname(v) : 'You') + (giving() ? '|Now tap one dish for the third table.' : UI.twin ? '|Tap two dishes for yourself.' : '|Tap a dish for yourself, then one for the third table.');
     if (UI.twin) return nm ? nm + (UI.sel.length ? 'Now tap a second dish' : 'Twin Sticks: tap two dishes') : sayT(UI.sel.length ? 'twin2' : 'twin');
     if (UI.sel.length && UI.prefs.grab1 === false) return nm ? nm + (UI.prefs.tap2 ? 'Tap it again to serve' : 'Press Serve to grab it') : sayT('tap2');
-    return nm ? nm + 'Tap a dish to grab it' : fgOn() && canPick() ? '|' + FG.line : sayT('mine');
+    return nm ? nm + 'Tap a dish to grab it' : fgOn() && canPick() ? '|' + FG.line : sayT(twinReady() ? 'mineTwin' : 'mine');
   }
   return '';
 }

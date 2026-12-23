@@ -66,7 +66,7 @@ html.sk .gxh-set button.btn[aria-pressed=true],html.sk .btn.on{background-color:
 #prompt.kpop .kb{animation:kkpop .5s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes kkpop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
 html.ph.ph-p #beltz .lab{min-height:56px}
-html.ph.ph-p #labmid #prompt.kk2{display:flex;white-space:normal;overflow:visible;font-size:15px;background:#2a1710;color:#fff3d6;border-radius:12px;padding:6px 10px;line-height:1.2}
+html.ph.ph-p #labmid #prompt.kk2{display:flex;justify-content:center;white-space:normal;overflow:visible;font-size:15px;background:#2a1710;color:#fff3d6;border-radius:12px;padding:6px 10px;line-height:1.2}
 html.ph.ph-p #labmid #prompt.kk2.mine{color:#fff3d6;box-shadow:0 0 0 2px #ffd23a}
 html.ph.ph-p #labmid #prompt.kk2 .kt{-webkit-line-clamp:2}
 @media (max-width:389px){html.ph.ph-p #labmid #prompt.kk2 .kt{font-size:14px;line-height:1.08;-webkit-line-clamp:3}}
@@ -147,7 +147,7 @@ html.ph #setbody>div.mrow:has(.gxt-menu){margin-top:40px}
 #barstat[tabindex]{cursor:pointer;text-decoration:underline dotted rgba(255,240,210,.55);text-underline-offset:3px}
 #toast{pointer-events:none;font-size:16px;padding:10px 16px;bottom:calc(18px + var(--sab,env(safe-area-inset-bottom,0px)));line-height:1.3;text-align:center}
 #toast.on{pointer-events:auto;cursor:pointer}
-html.ph.ph-p #toast{bottom:auto;top:37%}   /* over my tray, never over the dishes I choose from */
+html:not(.ph) #toast{bottom:auto;top:50%}html.ph.ph-p #toast{bottom:auto;top:37%}   /* over my tray, never over the dishes I choose from */
 .sh .av .sc,html.ph .sh .av .sc{font-size:20px!important;min-width:34px;height:34px;line-height:28px;border-radius:17px;top:-10px;right:-12px}
 html.sk-kki .sh .av .sc{min-width:38px;height:38px;line-height:38px;top:-12px;right:-14px}
 /* phone text floor (feel gate d): nothing under 14px */
@@ -232,6 +232,7 @@ html body #kkgoal h2#kkgoalt{font-family:inherit!important;font-variant:normal;l
 /* few dishes left: one row in the middle of the zone */
 #belt.few{align-items:center;align-content:center}
 #belt.two{align-content:center;row-gap:27px}
+html.ph.ph-p #belt.few{align-items:flex-start;align-content:flex-start}   /* the last dishes lie right under the line, where the first row lay */
 /* the paper score sheet */
 #kkpad{position:absolute;left:10px;right:10px;top:4px;z-index:4;max-width:640px;margin:0 auto;background:#fff8e6;color:#3a1f17;border:2px solid #4a2a22;border-radius:6px;padding:6px 12px 8px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #kkpad .kph{display:flex;justify-content:space-between;font-size:16px;font-weight:900;border-bottom:2px solid #4a2a22;padding-bottom:3px}
@@ -289,6 +290,7 @@ html:not(.ph) #promptDock,html:not(.ph) #roster{display:none}
 html:not(.ph) #beltz .lab{min-height:58px;padding:6px 14px 0}
 html:not(.ph) #beltTo,html:not(.ph) #beltFrom{flex:0 0 auto}
 html:not(.ph) #labmid{display:flex;justify-content:center}
+html:not(.ph) #rs:not(.kkfin){right:var(--gx-dock-w)}   /* Next round lies under the score sheet, not beside it */
 html:not(.ph) #labmid #prompt{background:#2a1710;color:#fff3d6;border-radius:14px;padding:8px 18px;font-size:20px;min-width:0}
 html:not(.ph) #labmid #prompt:empty{display:none}
 html:not(.ph) #labmid #prompt.mine{color:#fff3d6;box-shadow:0 0 0 3px #ffd23a}
