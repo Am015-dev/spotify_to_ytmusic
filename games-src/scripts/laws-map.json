@@ -754,5 +754,33 @@
    "ms": 180000,
    "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. The companion and the hint are the game's own look-ahead advisor."
   }
+ },
+ "final-approach": {
+  "play": "Full flight (you are the pilot, the computer is the co-pilot on Normal)",
+  "start": [
+   "[data-a=\"play\"]"
+  ],
+  "line": "#prompt",
+  "lit": "#pz .die.can,#pz .slot.legal:not(.dim):not(.deadly):not(.done)",
+  "go": "#acts .btn,.cof .chipb,#says .say",
+  "pop": "#rs:not([hidden]),.fa-goal",
+  "skip": "^(menu|hint|undo|rules|log|what should i do|more phrases|flight|checklist)",
+  "pri": ".go",
+  "mine": "UI.started&&!G.result&&!UI.hold&&actSeat()===0&&mayAct(0)&&FA.pending(G).includes(0)",
+  "move": "[G.round,G.phase,Object.keys(G.slots).length,FA.leftDice(G,0)]",
+  "over": "!!(G&&G.result)",
+  "state": "G",
+  "sim": {
+   "init": "UI.started=true;UI.mode='vs';UI.seat=0;UI.sel=-1;UI.cfg={};G=FA.newGame({scenario:'g1',seed:seed,abil:[],ai:[null,level]});return G",
+   "mine": "FA.pending(S)[0]===0",
+   "legal": "return FA.validMoves(S,0).filter(function(m){return m.t!=='timeout'})",
+   "rival": "FA.AI.move(S,FA.pending(S)[0],level,{noMC:true})",
+   "hint": "UI.sel=-1;UI._dh=null;phPrompt();var m=aimMove(0,UI.aim),n=!!m;if(!m)m=FA.AI.move(S,0,'normal',{noMC:true});return n?m:hlpSafe(m,0)",
+   "apply": "return FA.performMove(S,m,m.__s==null?FA.pending(S)[0]:m.__s)",
+   "over": "!!S.result",
+   "won": "!!S.result&&S.result.win",
+   "note": "The hint is what \"What should I do?\" rings (hlpPlan in ui10.js)."
+  },
+  "can": "#pz .slot.legal"
  }
 }

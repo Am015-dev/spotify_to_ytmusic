@@ -268,10 +268,10 @@ function ftAfter() {
   if (!G || !UI.started) return;
   const db = $('#dockbody'); if (db) { const old = $('#ftrk'); const t = trackerEl(); if (old) old.replaceWith(t); else db.insertBefore(t, db.firstChild); }
   const v = actSeat(), sel = typeof v === 'number' && v >= 0 && mayAct(v) && G.phase === 'place' && !G.result && (UI.sel === 'p' || (typeof UI.sel === 'number' && UI.sel >= 0));
-  let pv = $('#fprev'); if (!pv && db) { pv = h('div#fprev', { 'aria-live': 'polite' }); const pd = $('#promptDock'); if (pd && pd.nextSibling) db.insertBefore(pv, pd.nextSibling); else db.appendChild(pv); }
+  let pv = $('#fprev'); if (!pv && db) { pv = h('div#fprev', { 'aria-live': 'polite' }); const pd = $('#promptDock'); if (pd && pd.parentNode === db && pd.nextSibling) db.insertBefore(pv, pd.nextSibling); else db.appendChild(pv); }
   // the checklist never clips: if the chips do not fit on one row (narrow phones, final round), they wrap to a second row
   document.querySelectorAll('#goal .ckrow, .goalb .gc').forEach(r => { r.classList.remove('ckwrap'); if (r.scrollWidth > r.clientWidth + 1 || [...r.children].some(c => c.getBoundingClientRect().right > r.getBoundingClientRect().right + 1)) r.classList.add('ckwrap'); });
-  if (pv) { const k = sel && hintsMode() ? previewKey(v) : null; pv.hidden = !k && !UI.askWhy; pv.textContent = k ? previewText(k, v) : UI.askWhy || ''; pv.classList.toggle('bad', !!k && /crash|ends|spin|too fast/i.test(pv.textContent)); }
+  if (pv) { const k = sel && hintsMode() ? previewKey(v) : null; pv.hidden = !k; pv.textContent = k ? previewText(k, v) : ''; pv.classList.toggle('bad', !!k && /crash|ends|spin|too fast/i.test(pv.textContent)); }
   $$('#pz .slot[data-slot]').forEach(e => { const k = e.dataset.slot; if (!FA.SLOT[k]) return; const why = sel && !e.classList.contains('legal') ? whyNot(k, v) : '';
     e.title = why || slotNeedLong(k); e.classList.toggle('nofit', !!why); e.classList.toggle('cpt', !!(UI.cpt && UI.cpt.k === k)); });
   $$('#pz .die[data-s="0"]').forEach(e => e.classList.toggle('cpt', !!(UI.cpt && String(UI.cpt.d) === e.dataset.d && UI.sel !== UI.cpt.d)));
