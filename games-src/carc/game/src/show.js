@@ -30,7 +30,7 @@ function aiPlace(m,s,end){const t=G.cur.t;showCap(s,m.b?`${who(s)} lays a ${tile
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
     const f=travel(tileSvg(t,0),'tile',boxOf(h),boxOf(a),1100,m.r===3?-90:m.r*90);f.style.setProperty('--c',PCOL[s]);h.classList.add('sent');sfx('turn');beat(1120,end)})}
 function aiFig(m,s,end){const k=G.cur.k,ty=TSEG[G.tiles[k].t][m.l].ty,[wx,wy]=spotWorld(k,m.l);
-  showCap(s,`${who(s)} puts ${m.k==='abb'?'an':'a'} ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
+  showCap(s,m.ab?`${who(s)} lies down as an abbot.`:`${who(s)} puts ${m.k==='abb'?'an':'a'} ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
   const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
   beat(500,()=>{const c=document.querySelector(`.seat[data-i="${s}"] .fl`);if(UI.reduce||!c){beat(900,end);return}
     travel(pcHtml(FIGICON[m.k],s),'piece'+(ty==='F'&&m.k!=='pig'&&m.k!=='shp'?' lie':''),{...boxOf(c),w:30},{...boxOf(r),w:mpSize()},900,0);sfx('fig');beat(1650,end)})}

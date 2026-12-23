@@ -9,6 +9,9 @@
 .wstep:focus-visible{outline:2px solid #3a1a10;outline-offset:3px}
 
 .fglow.xp{background:rgba(255,248,224,.9)}
+/* the abbey pair: Monk and Abbot, at least 44 px each, never overlapping (bf.js renderFigSpots) */
+.fglow.pair{width:44px!important;height:44px!important;border-radius:50%}
+@media (pointer:fine){.fglow.pair{width:44px!important;height:44px!important}}
 .fglow.xp .flab{white-space:nowrap}
 
 @media (max-width:699px){.wstep{width:46px;height:46px}}

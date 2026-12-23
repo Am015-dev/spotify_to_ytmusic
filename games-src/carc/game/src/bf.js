@@ -35,8 +35,8 @@ const XPBOX=[
   {k:'ri',pic:'fork',n:'Peasant risings',t:'9 of 12 tiles. Unprotected followers may be chased home.',l:'Risings'},
   {k:'si',pic:'signpost',n:'Way markers',t:'12 tiles. A road that obeys the signs pays more.',l:'Signposts'},
   {k:'lo',pic:'lookout',n:'Lookout towers',t:'12 tiles. Finish the road or town and score the view.',l:'Lookouts'},
-  {k:'mo',pic:'abbey2',n:'Great abbeys',t:'6 abbeys in place of the priories. Monk or abbot?',l:'Great abbeys',h:1},
-  {k:'m2',pic:'abbey2',n:'Pilgrim abbeys',t:'6 more abbeys. Works alone or with the great ones.',l:'Pilgrim abbeys',h:1},
+  {k:'mo',pic:'abbey2',n:'Great abbeys',t:'6 abbeys in place of the priories. Monk or abbot?',l:'Great abbeys'},
+  {k:'m2',pic:'abbey2',n:'Pilgrim abbeys',t:'6 more abbeys. Works alone or with the great ones.',l:'Pilgrim abbeys'},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
@@ -205,7 +205,7 @@ const figIdOf=(f,n)=>figBase(f)+(n>1?'#'+n:'');
 function figLive(id){const m=/#(\d+)$/.exec(id),base=id.replace(/#\d+$/,''),n=m?+m[1]:1;return G.figs.filter(f=>figBase(f)===base).length>=n}
 function renderMeeples(){const live={},seen={};
   for(const f of G.figs){const bn=f.k==='brn',base=bn?'b'+f.x+','+f.y+'|'+f.p:figBase(f);seen[base]=(seen[base]||0)+1;const id=bn?base:figIdOf(f,seen[base]);live[id]=f;if(UI.mp[id]){UI.mp[id].classList.toggle('prot',!!f.pr);continue}const k=bn?0:G.sk[f.s],l=bn?0:G.sl[f.s],[wx,wy]=bn?barnPlace(f):spotWorld(k,l);
-    const sub=f.k==='bld'||f.k==='pig',ty=bn?'C':G.fd[find(f.s)].ty,e=document.createElement('div');e.className='mp'+(UI.flown?' set':'')+(ty==='F'&&f.k!=='pig'&&f.k!=='shp'?' lie':'')+(f.pr?' prot':'');e._f=f;e.setAttribute('role','button');e.setAttribute('aria-label',`${seatName(P(f.p))}: ${bn?'granary':FIGN[f.k]+' on the '+FEATW[ty]}`);e.style.setProperty('--c',PCOL[f.p]);e.innerHTML=pcHtml(FIGICON[f.k],f.p);
+    const sub=f.k==='bld'||f.k==='pig',ty=bn?'C':G.fd[find(f.s)].ty,e=document.createElement('div');e.className='mp'+(UI.flown?' set':'')+((ty==='F'&&f.k!=='pig'&&f.k!=='shp')||f.ab?' lie':'')+(f.pr?' prot':'');e._f=f;e.setAttribute('role','button');e.setAttribute('aria-label',`${seatName(P(f.p))}: ${bn?'granary':FIGN[f.k]+' on the '+FEATW[ty]}`);e.style.setProperty('--c',PCOL[f.p]);e.innerHTML=pcHtml(FIGICON[f.k],f.p);
     e._p=f.p;addOv(e,wx,wy,{dx:(sub?26:0)+(seen[base]>1?16:0),dy:sub?-14:0});UI.mp[id]=e}
   if(!UI.show)for(const id in UI.mp)if(!live[id]){const e=UI.mp[id];delete UI.mp[id];flyHome(e)}
   placeOverlay()}
@@ -214,14 +214,14 @@ function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.c
   UI.figs=[];keepSpots();signSpots();mageSpots();msgSpots();goldSpots();landSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
   {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
     if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
-  const moves=all.filter(m=>m.k===UI.figK);
-  const byL={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);
+  const moves=all.filter(m=>m.k===UI.figK&&!m.ab),abMoves=all.filter(m=>m.k===UI.figK&&m.ab);   // abbot moves (ab:1) show as a pair beside the monk move, see below
+  const byL={},byA={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);for(const m of abMoves)(byA[m.l]=byA[m.l]||[]).push(m);
   const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
   if(up>1&&UI.tl[G.cur.k]){const e=UI.tl[G.cur.k];e.classList.add('lift');e.style.scale=up;for(const id in UI.mp){const o=UI.mp[id]._o;if(o&&Math.max(Math.abs(o.wx-cx),Math.abs(o.wy-cy))<50*up+20)UI.mp[id].classList.add('under')}}
-  for(const l in byL){const [sx,sy]=spotWorld(G.cur.k,+l),wx=cx+(sx-cx)*up,wy=cy+(sy-cy)*up,ms=byL[l];
-    ms.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+(TSEG[T.t][+l].ty==='F'&&m.k!=='pig'&&m.k!=='shp'?' lie':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
-      b.setAttribute('aria-label',`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(prM)nm='−4';if(nm&&ms.length===1||nm&&i===0){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
-      addOv(b,wx,wy,{dx:ms.length>1?(i-(ms.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}
+  for(const l of new Set([...Object.keys(byL),...Object.keys(byA)])){const [sx,sy]=spotWorld(G.cur.k,+l),wx=cx+(sx-cx)*up,wy=cy+(sy-cy)*up,ms=byL[l]||[],ab=byA[l]||[],pair=ms.length===1&&ab.length===1,all2=pair?[ms[0],ab[0]]:[...ms,...ab];   // an abbey priory: Monk and Abbot side by side
+    all2.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+((TSEG[T.t][+l].ty==='F'&&m.k!=='pig'&&m.k!=='shp')||m.ab?' lie':'')+(pair?' pair':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
+      b.setAttribute('aria-label',pair?(m.ab?'Abbot':'Monk'):`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(prM)nm='−4';if(pair)nm=m.ab?'Abbot':'Monk';if(nm&&(pair||all2.length===1||i===0)){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
+      addOv(b,wx,wy,{dx:pair?(i?26:-26):all2.length>1?(i-(all2.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}
   if(prM)protSpots(p,FM0);   // protect mode: glows for the protected spots and for the figures named by 'prot'
   if(ex.length)xpSpots(p);if(UI.figK==='brn')barnSpots(p);if(UI.figK==='bridge')bridgeSpots(p);if(UI.figK==='acro'||UI.figK==='pyr')acroSpots(p);if(UI.figK==='esc')escSpots(p);if(UI.figK==='back')backSpots(p);
   clearTimeout(UI.figT);UI.figT=setTimeout(figShow,700);
