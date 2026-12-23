@@ -570,7 +570,7 @@
    "id": "x1",
    "name": "River (first set)",
    "year": 2001,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "River tiles",
@@ -677,7 +677,7 @@
    "id": "x2",
    "name": "Taverns and basilicas",
    "year": 2002,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -815,7 +815,7 @@
    "id": "x3",
    "name": "Merchants and masons",
    "year": 2003,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -987,7 +987,7 @@
    "id": "x4",
    "name": "Crown and outlaw",
    "year": 2003,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -1243,7 +1243,7 @@
    "id": "x7",
    "name": "The wyrm and the lady",
    "year": 2005,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -1499,7 +1499,7 @@
    "id": "x9",
    "name": "Watch keeps and hostages",
    "year": 2006,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles with a tower base",
@@ -1615,7 +1615,7 @@
    "id": "x11",
    "name": "Abbeys and reeves",
    "year": 2007,
-   "switch": "off by default (More players and boxes)",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -2126,7 +2126,7 @@
    "id": "x17",
    "name": "Spans, keeps and market auctions",
    "year": 2010,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -3147,7 +3147,7 @@
    "id": "x34",
    "name": "Hills, flocks and vineyards",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Land tiles",

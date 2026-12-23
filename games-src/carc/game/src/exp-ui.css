@@ -98,3 +98,8 @@
 #seats:is([data-n="5"],[data-n="6"]) .seat .sl1{flex:0 0 auto!important;align-items:center!important}
 #seats:is([data-n="5"],[data-n="6"]) .seat b{font-size:17px!important}}
 @media (min-width:1200px){html .seat:has(.xpheld[data-w]),html.sk .seat:has(.xpheld[data-w]){flex-basis:250px}}
+/* every extra on: up to seven kinds of follower. The tray wraps them; Skip stays on the screen */
+#hand .supply{min-width:0;flex:0 1 auto}#hand .supply~button,#hand #hskip{flex:0 0 auto}
+html #hand .supply:has(button:nth-child(5)){gap:4px}html #hand .supply:has(button:nth-child(5)) button{width:44px;height:52px}html #hand .supply:has(button:nth-child(5)) .fi{width:36px;height:36px}
+/* many kinds: on an upright screen the followers take their own row (or two) above Skip */
+@media (orientation:portrait){html #hand:has(.supply button:nth-child(5)){flex-wrap:wrap;row-gap:4px}html #hand:has(.supply button:nth-child(5)) .supply{flex:1 1 100%;flex-wrap:wrap!important;justify-content:center;box-sizing:border-box;padding:0 26px;row-gap:4px}}
