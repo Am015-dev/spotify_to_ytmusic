@@ -105,6 +105,19 @@ function xpSvg(n){
     esc:'<path d="M8 58 V26 Q8 8 32 8 Q56 8 56 26 V58" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linejoin="round"/>'+
       '<circle cx="32" cy="34" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M26 42 L38 42 L40 58 L24 58 Z" fill="#2f6fb0" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>',
+    rat:sh+'<path d="M11 42 C2 46 4 30 12 31" fill="none" stroke="#3a1a10" stroke-width="2.6" stroke-linecap="round"/>'+
+      '<ellipse cx="29" cy="41" rx="19" ry="12" fill="#9a9aa2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<circle cx="47" cy="34" r="9" fill="#a9a9b1" stroke="#3a1a10" stroke-width="2"/>'+
+      '<circle cx="45" cy="25" r="4.4" fill="#d9b3b3" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="52" cy="32" r="1.8" fill="#3a1a10"/><path d="M55 35 L58 36" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M22 50 V55 M34 50 V55" stroke="#3a1a10" stroke-width="2.4" stroke-linecap="round"/>',
+    flea:'<circle cx="32" cy="32" r="29" fill="#7a1c1c" stroke="#3a1a10" stroke-width="3.5"/>'+
+      '<ellipse cx="32" cy="36" rx="9" ry="12" fill="#3a1a10"/><circle cx="32" cy="22" r="4.5" fill="#3a1a10"/>'+
+      '<path d="M23 30 L14 26 M41 30 L50 26 M23 38 L14 42 M41 38 L50 42 M24 46 L17 52 M40 46 L47 52" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>',
+    runner:sh+'<path d="M8 22 H18 M6 32 H16 M10 42 H18" fill="none" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>'+
+      '<circle cx="38" cy="13" r="6.5" fill="#f7d6b0" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M36 22 L30 38 L40 44 L34 56 M30 38 L20 34 M38 30 L50 26" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="M36 22 L30 38 L40 44 L34 56 M30 38 L20 34 M38 30 L50 26" fill="none" stroke="#3b6fc4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     giftbox:sh+'<rect x="14" y="26" width="36" height="30" rx="2" fill="#2f8f4e" stroke="#3a1a10" stroke-width="2"/>'+
       '<rect x="14" y="20" width="36" height="8" rx="2" fill="#3fa862" stroke="#3a1a10" stroke-width="2"/>'+
       '<rect x="29" y="20" width="6" height="36" fill="#e0412f"/><path d="M32 20 C24 8 16 14 26 20 M32 20 C40 8 48 14 38 20" fill="none" stroke="#e0412f" stroke-width="3" stroke-linecap="round"/>',
@@ -208,6 +221,7 @@ function renderNeutrals(){
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
   if(G.fer)renderFerries();
+  if(G.fv)renderFever();
   if(G.tun)renderTunnels();
   if(G.ex&&G.ex.tr)renderFruit();
   if(G.ex&&G.ex.go)renderGold();
@@ -863,6 +877,8 @@ function wyrmSpots(){
 function xpAI(m,s,end){
   const txt={
     wyrm:`${who(s)} moves the wyrm.`,
+    flea:`${who(s)} spreads the fever.`,
+    flee:`${who(s)} flees from the fever.`,
     msg:`${who(s)} reads a royal message.`,
     msg1:`${who(s)} reads a royal message.`,
     lady:`${who(s)} lets the lady call a knight home.`,
@@ -1010,6 +1026,57 @@ function robPanel(){
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+
+// ---------- the fever (switch pl): outbreak and flea tokens on the map, the flea step, the flee tray button ----------
+// an outbreak tile: a cream token with the rat and its number (over: green-grey, no number); a flea tile: a flea at its upper right, red when its region is active
+function renderFever(){
+  document.querySelectorAll('.fever-layer').forEach(e=>e.remove());
+  if(!G||!G.fv)return;
+  const F=G.fv,act=new Set(feverMap().flatMap(c=>c.tiles));
+  for(const k in F.src){if(!G.tiles[k])continue;const n=F.src[k];
+    if(F.off.includes(k)){ferryLayer(k,'<circle cx="50" cy="50" r="15" fill="#8fa892" stroke="#4d5e4d" stroke-width="2"/>','fever-layer');continue}
+    const rat=xpSvg('rat').replace('<svg viewBox="0 0 64 64"','<svg x="41" y="33" width="18" height="18" viewBox="0 0 64 64"');
+    ferryLayer(k,`<circle cx="50" cy="50" r="15" fill="#fbf1d6" stroke="#b3261e" stroke-width="3"/>${rat}<text x="50" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#3a1a10">${n}</text>`,'fever-layer')}
+  for(const k in F.flea){if(!G.tiles[k])continue;
+    const fl=xpSvg('flea').replace('<svg viewBox="0 0 64 64"','<svg x="77" y="9" width="14" height="14" viewBox="0 0 64 64"');
+    ferryLayer(k,`<circle cx="84" cy="16" r="10" fill="${act.has(k)?'#e0262b':'#f4c7cc'}" stroke="#3a1a10" stroke-width="1.2"/>${fl}`,'fever-layer')}}
+// the flea step: a glow in the middle of each tile named by a flea move (the 12 nearest to the new tile); label: the figures that go home
+function feverSpots(){
+  if(!G||!G.fv||!G.cur||!myTurn('flea'))return;
+  const s=sideToAct(),[cx,cy]=unkey(G.cur.k),seen=new Set(),ms=[];
+  for(const m of validMoves(s)){if(m.act!=='flea'||seen.has(m.k))continue;seen.add(m.k);ms.push(m)}
+  ms.sort((a,b)=>{const A=unkey(a.k),B=unkey(b.k);return Math.hypot(A[0]-cx,A[1]-cy)-Math.hypot(B[0]-cx,B[1]-cy)}).slice(0,12).forEach(m=>{
+    const [x,y]=unkey(m.k),n=G.figs.filter(f=>G.sk[f.s]===m.k&&f.k!=='brn').length;
+    xpGlowBtn(m,s,x*100+50,y*100+50,xpSvg('flea'),n?n+' home':'','Put a flea on this tile'+(n?', '+n+' home':''),()=>fleaAns(m))});
+  placeOverlay()}
+function fleaAns(m){if(UI.moved||!myTurn('flea'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the camera frames the new tile and the flea tiles (at most 12 nearest)
+function fleaCam(){
+  if(!G||!G.cur||!myTurn('flea'))return;
+  const [cx,cy]=unkey(G.cur.k),ks=[...new Set(validMoves(sideToAct()).filter(m=>m.act==='flea').map(m=>m.k))].sort((a,b)=>{const A=unkey(a),B=unkey(b);return Math.hypot(A[0]-cx,A[1]-cy)-Math.hypot(B[0]-cx,B[1]-cy)}).slice(0,12);
+  tweenView(frameCells([G.cur.k,...ks].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the flight (switch pl): a round tray button like the gift button, beside it when both are there; in step 'place' only when a flee move exists
+function fleeTray(h){
+  let hf=$('#hflee');
+  const ms=G&&G.fv&&G.cur&&!G.over&&myTurn('place')?validMoves(sideToAct()).filter(m=>m.act==='flee'):[];
+  if(!ms.length){if(hf)hf.remove();UI.fleeOpen=false;UI.fleeS=null;return}
+  if(!hf){hf=document.createElement('button');hf.id='hflee';hf.type='button';hf.addEventListener('click',fleeTap);h.appendChild(hf)}
+  hf.classList.toggle('two',!!$('#hgift'));hf.setAttribute('aria-pressed',String(!!UI.fleeOpen));hf.setAttribute('aria-label','Flee');
+  hf.innerHTML=`${xpSvg('runner')}<span>Flee</span>`}
+// the tray button: opens the followers that may flee; again: back to the followers, then closed
+function fleeTap(){if(!G||!G.fv||!myTurn('place'))return;sfx('click');
+  if(!UI.fleeOpen){UI.fleeOpen=true;UI.fleeS=null}else if(UI.fleeS!=null)UI.fleeS=null;else UI.fleeOpen=false;
+  renderFigSpots();renderHand()}
+function fleeSel(s){UI.fleeS=s;renderFigSpots()}
+// the glows: each follower that may flee (label 'Flee'); after a tap, its targets (label 'Here')
+function fleeSpots(){
+  if(!G||!G.fv||!UI.fleeOpen||!myTurn('place'))return;
+  const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='flee');
+  if(!ms.length)return;
+  if(UI.fleeS==null){const seen=new Set();for(const m of ms){if(seen.has(m.s))continue;seen.add(m.s);const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('runner'),'Flee','Let this follower flee',()=>fleeSel(m.s))}}
+  else for(const m of ms){if(m.s!==UI.fleeS)continue;const [wx,wy]=spotWorld(G.sk[m.to],G.sl[m.to]);xpGlowBtn(m,s,wx,wy,xpSvg('runner'),'Here','Flee to this place',()=>fleeAns(m))}
+  placeOverlay()}
+function fleeAns(m){if(UI.moved||!myTurn('place'))return;buzz(10);UI.fleeOpen=false;UI.fleeS=null;performMove(m,sideToAct());markSeen()}
 
 // ---------- gift cards, table side (switch gi): the gift button in the tray, the panel 'gifp', the glow buttons of the gift steps ----------
 const GIFT_NAME={synod:'Synod',sweep:'Road sweeper',lie:'Change of side',cash:'Cash out',two:'Take two'};

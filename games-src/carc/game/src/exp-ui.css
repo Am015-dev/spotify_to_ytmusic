@@ -101,6 +101,11 @@
 @media(max-width:1023px){#hand:has(#hgift){position:relative}}
 #hgift{position:absolute;left:4px;top:4px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;padding:2px;box-sizing:border-box;border:2px solid #b5883a;border-radius:50%;background:#f6e6c2;color:#2a1608;cursor:pointer}
 #hgift svg{width:30px;height:30px}
+@media(max-width:1023px){#hand:has(#hflee){position:relative}}
+#hflee{position:absolute;left:4px;top:4px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;padding:2px;box-sizing:border-box;border:2px solid #b5883a;border-radius:50%;background:#f6e6c2;color:#2a1608;cursor:pointer;font:700 10px/12px var(--ff)}
+#hflee[aria-pressed="true"]{background:#ffd24a}
+#hflee svg{width:26px;height:26px}
+#hflee span{display:block}
 #hgift b{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#3a1a10;color:#fff;font:700 12px/16px var(--ff)}
 #gifp{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,420px);max-height:50vh;overflow-y:auto;box-sizing:border-box;z-index:6;padding:8px 10px 10px;background:#f6ead2;border:2px solid #3a1a10;border-radius:14px;box-shadow:0 6px 16px rgba(58,26,16,.4);color:#3a1a10;font:16px var(--ff);text-align:center}
 #gifp .bzh{margin:0 0 4px;font-size:20px;line-height:1.2}
@@ -202,3 +207,8 @@
 #hand .supply{min-width:0;flex:0 1 auto}#hand .supply~button,#hand #hskip{flex:0 0 auto}
 html #hand .supply:has(button:nth-child(5)){gap:4px}html #hand .supply:has(button:nth-child(5)) button{width:44px;height:52px}html #hand .supply:has(button:nth-child(5)) .fi{width:36px;height:36px}
 @media (orientation:portrait){html #hand:has(.supply button:nth-child(5)){flex-wrap:wrap;row-gap:4px}html #hand:has(.supply button:nth-child(5)) .supply{flex:1 1 100%;flex-wrap:wrap!important;justify-content:center;box-sizing:border-box;padding:0 26px;row-gap:4px}}
+/* the round tray buttons (gift, flight): the phone's tray hangs 38 px over both edges; on its side the tray is a column, they stand at its foot */
+#hflee.two{top:66px}
+@media(max-width:699px){#hgift,#hflee{margin-left:40px}}
+@media(min-width:1024px){#hgift,#hflee{margin-left:-66px}}
+@media(orientation:landscape) and (max-height:560px){#hgift,#hflee{top:auto;bottom:6px}#hflee.two{left:66px;top:auto}}

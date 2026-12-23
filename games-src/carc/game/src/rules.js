@@ -240,7 +240,13 @@ const PAGES=[
                ['line','Change of side: lie down or stand up on the same tile.'],
                ['line','Cash out: a follower comes home, 2 points for each one there.'],
                ['line','Take two: draw another tile and choose.'],
-               ['line','An unopened gift pays 2 points at the end.']]},
+                ['line','An unopened gift pays 2 points at the end.']]},
+              {id:'small16',title:'The fever',blocks:[
+               ['line','After the first outbreak tile, everybody puts one flea a turn on a tile beside the fever.'],
+               ['line','Figures on that tile go home without points.'],
+               ['line','Before you lay a tile, one follower beside the fever may flee along its road, town or field.'],
+               ['line','When regions meet, only the newest outbreak stays alive. When the 18 fleas are used up, the oldest outbreak ends.']]},
+
 
 
 
