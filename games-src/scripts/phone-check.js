@@ -306,7 +306,8 @@ function verdict(st) {
 
 async function checkGame(slug) {
   const t0 = Date.now(), deadline = t0 + GAME_MS;
-  const browser = await chromium.launch({ args: ['--no-sandbox'] });
+  const exe = !fs.existsSync(chromium.executablePath()) && fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;   // same fallback as playwright.config.js
+  const browser = await chromium.launch({ args: ['--no-sandbox'], executablePath: exe });
   const cells = {}, errs = new Set();
   let killed = false;
   const timer = setTimeout(() => { killed = true; browser.close().catch(() => {}); }, GAME_MS);

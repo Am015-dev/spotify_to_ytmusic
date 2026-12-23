@@ -49,9 +49,9 @@ const file = a.includes('--file') ? a[a.indexOf('--file') + 1] : path.join(ROOT,
     await pg.waitForTimeout(220);
   }
   // 2) journey scenario 1 on its starter table, 3) lesson 1
-  await pg.evaluate(() => { WHP.load(WH_SCEN.start('s01', {}, {}), { journey: true, noSave: true }); }); await take('journey s01');
+  await pg.evaluate(() => { WHP.load(WH_SCEN.start('s01', {}), { journey: true, noSave: true }); }); await take('journey s01');
   await pg.evaluate(() => { WHL.play('l1'); }); await pg.waitForTimeout(500); await take('lesson l1');
-  await pg.evaluate(() => { WHP.load(WH_SCEN.start('s01', {}, {}, { seed: 7 }), { journey: true, noSave: true }); const G = WHP.game(); while (G.pend[G.pend.length - 1].k === 'keep') WH.apply(G, WH.legal(G)[0]); G.turn = 3 * G.n; WHP.render(); WHJ.eventCard(G); WHP.render(); }); await take('story event on the table');
+  await pg.evaluate(() => { WHP.load(WH_SCEN.start('s01', {}, { seed: 7 }), { journey: true, noSave: true }); const G = WHP.game(); while (G.pend[G.pend.length - 1].k === 'keep') WH.apply(G, WH.legal(G)[0]); G.turn = 3 * G.n; WHP.render(); WHJ.eventCard(G); WHP.render(); }); await take('story event on the table');
   await pg.evaluate(() => { const e = document.querySelector('#wh-event'); if (e) e.remove(); WHP.newGame({ rivals: 1, seed: 21 }); }); await pg.waitForTimeout(300);
   await pg.evaluate(() => WHT.setView('disp')); await take('table view: display');
   await pg.evaluate(() => WHT.setView('rival')); await take('table view: rival');

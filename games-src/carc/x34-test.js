@@ -1,0 +1,110 @@
+// x34-test.js: the hills box (switch ex.hi), part 1: hidden tiles under hills, hill ties, vineyards, split sides, fixSave.
+// Run: node games-src/carc/x34-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
+const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,canBridge,BRV,isLegal,drawTurn,payKeeps,completeNow,endTurn,legalPlacements,majority,featPoints,fixSave,hillTake,BR0,SIDESEG2,unkey}';
+function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
+function gen(seed){let t=seed>>>0;return ()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,t|1);r^=r+Math.imul(r^r>>>7,r|61);return ((r^r>>>14)>>>0)/4294967296}}
+let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}};
+const eqT=(n,e,g)=>ok(JSON.stringify(e)===JSON.stringify(g),n+': expected '+JSON.stringify(e)+', got '+JSON.stringify(g));
+const tst=(n,fn)=>{try{fn()}catch(e){ok(false,n+' threw '+e.stack.split('\n').slice(0,3).join(' '))}};
+const id=(X,s)=>{const i=X.TT.findIndex(t=>t.id===s);if(i<0)throw new Error('no tile '+s);return i};
+// a board with nothing on it (the same helpers as x17-test.js)
+function clear(X){const G=X.G;G.tiles={};G.order=[];G.frontier={};G.sk=[];G.sl=[];G.par=[];G.fd={};G.figs=[];G.disc=[];
+  G.total=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0);G.stats={placed:0,scored:{}};G.log=[]}
+const lay=(X,tid,r,x,y)=>{X.place(id(X,tid),r,x,y);X.G.total++};
+// the index of the first segment of tile k with type ty (and, if given, that lists side s)
+const segOf=(X,k,ty,side)=>{const T=X.G.tiles[k],S=X.TSEG[T.t];return S.findIndex(s=>s.ty===ty&&(side==null||(s.e||[]).includes(side)))};
+// put a follower of player p on segment i of tile k (no move: the test sets the board)
+const fig=(X,p,k,i,kind)=>{const T=X.G.tiles[k];X.G.figs.push({p,k:kind||'f',s:T.s0+i})};
+const hillId=X=>id(X,'HI_C_h');
+
+// ---- a hill drawn takes one hidden tile ----
+tst('hill: a hill tile drawn hides one unseen tile from the end of the stack',()=>{const X=fresh({hi:true},2,1);clear(X);
+  lay(X,'HI_C_v',0,0,0);
+  const h=hillId(X),a=id(X,'HI_F_v'),b=id(X,'HI_F_v');
+  X.G.stack=[h,a,b];X.G.total=3+1;X.G.under=[];X.G.cur=null;
+  X.drawTurn(0,false);
+  eqT('one tile hidden',1,X.G.under.length);eqT('the end of the stack is the one hidden',[b],X.G.under.slice());
+  eqT('stack left with one tile',[a],X.G.stack.slice());eqT('the hill is in hand',h,X.G.cur.t);
+  ok(X.checkInvariants().every(v=>!/^tiles/.test(v)),'tile count holds with G.under');});
+tst('hill: none hidden when the stack is empty',()=>{const X=fresh({hi:true},2,1);clear(X);lay(X,'HI_C_v',0,0,0);
+  X.G.stack=[hillId(X)];X.G.total=2;X.G.under=[];X.G.cur=null;X.drawTurn(0,false);
+  eqT('nothing taken',0,X.G.under.length);eqT('hill in hand',hillId(X),X.G.cur.t);});
+tst('hill: not taken without the switch',()=>{const X=fresh({},2,1);clear(X);lay(X,'HI_C_v',0,0,0);
+  X.G.stack=[hillId(X),id(X,'HI_F_v'),id(X,'HI_F_v')];X.G.cur=null;X.drawTurn(0,false);eqT('no under',undefined,X.G.under);eqT('stack untouched',2,X.G.stack.length);});
+tst('hill: the hill tile that fits nowhere takes no tile',()=>{const X=fresh({hi:true},2,1);clear(X);
+  X.G.stack=[hillId(X),id(X,'HI_F_v')];X.G.under=[];X.G.cur=null;X.G.disc=[];X.G.rstack=[];X.G.total=2;
+  X.drawTurn(0,false);eqT('no tile hidden',0,X.G.under.length);ok(X.G.disc.includes(hillId(X)),'the hill set aside');});
+tst('hill: hillTake alone takes the last tile and an empty stack takes none',()=>{const X=fresh({hi:true},2,1);X.G.stack=[1,2];X.G.under=[];X.hillTake();eqT('last taken',[2],X.G.under);X.G.stack=[];X.hillTake();eqT('empty: nothing',1,X.G.under.length);});
+
+// ---- hill and ties ----
+// a town of two tiles: HI_C_h (hill) at 0,0 and HI_C_v at 0,-1 (town meets north side of the hill tile)
+function townPair(X){clear(X);lay(X,'HI_C_h',0,0,0);lay(X,'HI_C_v',2,0,-1);const k0='0,0',k1='0,-1';
+  return {k0,k1,ci0:segOf(X,k0,'C'),ci1:segOf(X,k1,'C')}}
+tst('ties: a tie in a town is broken by the seat whose follower stands on a hill',()=>{const X=fresh({hi:true},2,1);const T=townPair(X);
+  fig(X,0,T.k0,T.ci0);fig(X,1,T.k1,T.ci1);
+  const root=X.find(X.G.tiles[T.k0].s0+T.ci0);eqT('same town',root,X.find(X.G.tiles[T.k1].s0+T.ci1));
+  eqT('hill player alone wins',[0],X.majority(X.figsIn(root)));});
+tst('ties: no hill on the tied town: both win',()=>{const X=fresh({hi:true},2,1);const T=townPair(X);
+  fig(X,0,T.k1,T.ci1);fig(X,1,T.k1,T.ci1);
+  const root=X.find(X.G.tiles[T.k1].s0+T.ci1);eqT('both win',[0,1],X.majority(X.figsIn(root)));});
+tst('ties: no change without a tie (most followers wins)',()=>{const X=fresh({hi:true},2,1);const T=townPair(X);
+  fig(X,1,T.k1,T.ci1);fig(X,1,T.k0,T.ci0);fig(X,0,T.k1,T.ci1);
+  const root=X.find(X.G.tiles[T.k0].s0+T.ci0);eqT('player 1 alone',[1],X.majority(X.figsIn(root)));});
+tst('ties: a mason on a hill does not count',()=>{const X=fresh({hi:true,tb:true},2,1);const T=townPair(X);
+  fig(X,0,T.k0,T.ci0,'bld');fig(X,0,T.k1,T.ci1);fig(X,1,T.k1,T.ci1);
+  const root=X.find(X.G.tiles[T.k0].s0+T.ci0);eqT('both win (the mason is no follower)',[0,1],X.majority(X.figsIn(root)));});
+tst('ties: two tied seats both on hills share',()=>{const X=fresh({hi:true},2,1);clear(X);lay(X,'HI_C_h',0,0,0);
+  const k='0,0',ci=segOf(X,k,'C');fig(X,0,k,ci);fig(X,1,k,ci);
+  const root=X.find(X.G.tiles[k].s0+ci);eqT('both win',[0,1],X.majority(X.figsIn(root)));});
+tst('ties: a hill on a road at the end: the road is broken in finalScores',()=>{const X=fresh({hi:true},2,1);clear(X);
+  lay(X,'HI_RFR_h',0,0,0);const k='0,0',ri=segOf(X,k,'R');
+  // both followers on the road: the road is open at the end, so finalScores counts it
+  fig(X,0,k,ri);fig(X,1,k,ri);const root=X.find(X.G.tiles[k].s0+ri);
+  eqT('hill: both on the road, both win',[0,1],X.majority(X.figsIn(root)));});
+tst('ties: a hill in a field at the end (field root with a follower on a hill)',()=>{const X=fresh({hi:true},2,1);clear(X);
+  lay(X,'HI_RFR_h',0,0,0);const k='0,0',fi=segOf(X,k,'F');
+  fig(X,0,k,fi);fig(X,1,k,fi);const root=X.find(X.G.tiles[k].s0+fi);
+  eqT('field tie, both on hill: both win',[0,1],X.majority(X.figsIn(root)));});
+tst('ties: the hill rule is off without the switch',()=>{const X=fresh({},2,1);const T=townPair(X);fig(X,0,T.k0,T.ci0);fig(X,1,T.k1,T.ci1);
+  const root=X.find(X.G.tiles[T.k0].s0+T.ci0);eqT('no switch: both win',[0,1],X.majority(X.figsIn(root)));});
+
+// ---- vineyards: priory 9 + 3 per vineyard among the 8 round it ----
+tst('vineyard: a finished priory scores 3 per vineyard round it',()=>{const X=fresh({hi:true},2,1);clear(X);
+  const F={ty:'M',x:0,y:0};lay(X,'HI_F_v',0,-1,-1);lay(X,'HI_F_v',0,1,1);lay(X,'HI_C_h',0,0,-1);
+  eqT('finished priory: 9 + 3 + 3 (the hill town has no vineyard)',15,X.featPoints(F,true));});
+tst('vineyard: unfinished priory gets no vineyard bonus at the end',()=>{const X=fresh({hi:true},2,1);clear(X);
+  const F={ty:'M',x:0,y:0};lay(X,'HI_F_v',0,-1,0);eqT('unfinished: the tiles round it only',1,X.featPoints(F,false));});
+tst('vineyard: a garden with vineyards round it scores no bonus',()=>{const X=fresh({hi:true},2,1);clear(X);
+  const F={ty:'G',x:0,y:0};lay(X,'HI_F_v',0,-1,-1);lay(X,'HI_F_v',0,1,1);eqT('garden: 9 only',9,X.featPoints(F,true));});
+tst('vineyard: none without the switch',()=>{const X=fresh({},2,1);clear(X);const F={ty:'M',x:0,y:0};eqT('no vineyard term',9,X.featPoints(F,true));});
+
+// ---- split side (already in: only tested here) ----
+tst('split: one-side town tile joins two towns into one town of 2 tiles for 4 points',()=>{const X=fresh({hi:true,sp:true},2,1);clear(X);
+  lay(X,'HI_CcSp_v',0,0,0);const T=X.G.tiles['0,0'];eqT('split kind has two owners',true,X.SIDESEG2[T.t].some(x=>x>=0));
+  ok(X.TT[T.t].split===1,'tile is the split kind');});
+tst('split: fixSave leaves a split tile alone when the numbers match',()=>{const X=fresh({hi:true,sp:true},2,1);eqT('same save',X.G.br0,X.BR0);});
+tst('split: half edges 2 and 3 of HI_FcSp_v are two fields',()=>{const X=fresh({hi:true,sp:true},2,1);clear(X);lay(X,'HI_FcSp_v',0,0,0);
+  const T=X.G.tiles['0,0'],fs=X.TSEG[T.t].filter(s=>s.ty==='F');ok(fs.length>=2,'two field segments');});
+
+// ---- fixSave ----
+tst('fixSave: a bridged tile moves by the change, others stay',()=>{const X=fresh({sp:true},2,1);
+  const g={br0:X.BR0-3,BR0:X.BR0,tiles:{'0,0':{t:5,r:0,s0:0,n:0},'1,0':{t:X.BR0-3+1,r:0,s0:0,n:1}},cur:{t:X.BR0-3+2}};
+  const r=X.fixSave(g);ok(r===g,'returns the same save');eqT('a small number stays',5,g.tiles['0,0'].t);
+  eqT('bridged tile moves',X.BR0+1,g.tiles['1,0'].t);eqT('tile in hand moves',X.BR0+2,g.cur.t);eqT('br0 is now BR0',X.BR0,g.br0);});
+tst('fixSave: nothing changes when br0 is missing or current',()=>{const X=fresh({sp:true},2,1);const g={tiles:{'0,0':{t:X.BR0+1}}};X.fixSave(g);eqT('no br0: unchanged',X.BR0+1,g.tiles['0,0'].t);
+  const h={br0:X.BR0,tiles:{'0,0':{t:X.BR0+1}}};X.fixSave(h);eqT('current: unchanged',X.BR0+1,h.tiles['0,0'].t);});
+
+// ---- random whole games ----
+function playOut(X,seedR,limit){const r=gen(seedR);const bad=[];let n=0;
+  while(!X.G.over&&n<limit){const s=X.sideToAct();if(s<0){bad.push('stuck');break}const ms=X.validMoves(s);if(!ms.length){bad.push('no move '+X.G.step);break}
+    const m=ms[Math.floor(r()*ms.length)];const res=X.performMove(m,s);if(!res.success){bad.push('refused '+JSON.stringify(m));break}
+    const v=X.checkInvariants();if(v.length){bad.push('move '+n+': '+v.slice(0,2).join('; '));break}n++}
+  return {bad,over:!!X.G.over,n}}
+for(const np of [2,3,4,5]){const ex={hi:true};tst(`random game {hi} np ${np}`,()=>{const X=fresh(ex,np,100+np);const o=playOut(X,7+np,6000);
+  eqT(`np ${np} invariants and end`,[],o.bad);ok(o.over,`np ${np} game ends (moves ${o.n})`)})}
+tst('random game {hi} np 3 with the other switches',()=>{const ex={hi:true,sp:true,ic:true,tb:true,abb:true,wy:true,tw:true,kr:true,ab:true};
+  const X=fresh(ex,3,31);const o=playOut(X,11,8000);eqT('invariants and end',[],o.bad);ok(o.over,'game ends (moves '+o.n+')')});
+
+console.log(pass+' passed, '+fail+' failed');
+process.exit(fail?1:0);

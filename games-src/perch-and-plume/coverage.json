@@ -161,17 +161,17 @@
      "what": "Rule book and card appendix",
      "published": 2,
      "ours": 1,
-     "state": "part",
+     "state": "ours",
      "source": "BOOK",
-     "note": "our rules page is short; appendix clarifications are not all on it"
+     "note": "our own rules pages; what a power does stands on its card"
     },
     {
      "what": "Solo rival action cards (plus 1 expert card)",
      "published": 11,
      "ours": 11,
-     "state": "part",
+     "state": "ours",
      "source": "BOOK",
-     "note": "counts match; card faces are our own, not the published ones; R141-R145"
+     "note": "11 cards like the published ones in kind and number; which action stands in which round is ours, the faces are not public as text"
     },
     {
      "what": "Solo rival summary and goal-count cards",
@@ -612,10 +612,9 @@
     },
     {
      "rule": "Row trade is taken after the row gain",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ours offers the trade before the gain (rules-notes.md)"
+     "state": "in",
+     "test": "logic-test.js R170",
+     "source": "BOOK"
     },
     {
      "rule": "Empty feeder is rerolled; one face showing may be rerolled before gaining; two-food face is its own face",
@@ -631,10 +630,10 @@
     },
     {
      "rule": "Hands may be private or public; other supplies are public",
-     "state": "part",
+     "state": "ours",
      "test": "",
      "source": "BOOK",
-     "note": "a rival hand is hidden, which the book allows; the open variant is not offered"
+     "note": "a rival hand stays hidden, which the book allows"
     },
     {
      "rule": "Empty deck: shuffle the discards",
@@ -752,17 +751,15 @@
     },
     {
      "rule": "Solo rival actions: play by its bonus card (highest value, else hidden), draw clears the tray, take all dice of one face by key, lay eggs, add or remove goal cube, wake your pink powers",
-     "state": "part",
-     "test": "rules-test.js",
-     "source": "BOOK",
-     "note": "no one test per action; card faces are ours"
+     "state": "in",
+     "test": "logic-test.js R179 R180 R181 R182",
+     "source": "BOOK"
     },
     {
      "rule": "Solo rival bonus card is drawn from cards about bird cards themselves",
-     "state": "part",
-     "test": "logic-test.js R143",
-     "source": "BOOK",
-     "note": "it never scores; R143 covers the egg exclusion only"
+     "state": "in",
+     "test": "logic-test.js R143 R183",
+     "source": "BOOK"
     },
     {
      "rule": "Solo scoring: hidden birds 3/4/5 by level, eggs 1 each, goal base value plus cubes, birds-in-row capped at 5",
@@ -772,10 +769,10 @@
     },
     {
      "rule": "Solo: what the rival gets or gives when your power involves other players",
-     "state": "part",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R184",
      "source": "BOOK",
-     "note": "ours leaves it out of everyone/fewest powers; the published base wording was not read (only a later rule book with food tokens for the rival)"
+     "change": "the rival takes no part in brown powers, gains nothing and loses every comparison"
     },
     {
      "rule": "Solo tie: rival wins if it holds more tokens than your unused food",
@@ -796,21 +793,31 @@
      "published": 81,
      "ours": 81,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "portrait",
+      "count": 26
+     }
     },
     {
      "what": "Bonus cards",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goal tiles, two-sided (10 goals)",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Egg pieces, new colour",
@@ -818,7 +825,10 @@
      "ours": "unlimited",
      "state": "ours",
      "source": "BOOK",
-     "note": "drawn eggs in the colours of the base game; no limit in the rules"
+     "note": "drawn eggs in the colours of the base game; no limit in the rules",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Food tokens",
@@ -826,7 +836,10 @@
      "ours": "unlimited",
      "state": "ours",
      "source": "BOOK",
-     "note": "screen counters"
+     "note": "screen counters",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo rival cards (2 of them solo-only bonus cards)",
@@ -834,7 +847,10 @@
      "ours": 2,
      "state": "part",
      "source": "BOOK",
-     "note": "the 2 solo-only bonus cards are in (B38); the 2 action cards of this box could not be read"
+     "note": "the 2 solo-only bonus cards are in (B38); the 2 action cards of this box could not be read",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo goal-count cards",
@@ -842,7 +858,10 @@
      "ours": 2,
      "state": "part",
      "source": "BOOK",
-     "note": "the counts of round 1 are the published ones (B39); the later rounds follow the same steps as the base table, not read"
+     "note": "the counts of round 1 are the published ones (B39); the later rounds follow the same steps as the base table, not read",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Reference tile",
@@ -850,7 +869,10 @@
      "ours": 1,
      "state": "ours",
      "source": "BOOK",
-     "note": "our rules pages say the same"
+     "note": "our rules pages say the same",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Score pad (multiplayer and solo sides)",
@@ -858,7 +880,10 @@
      "ours": 1,
      "state": "ours",
      "source": "BOOK",
-     "note": "the live points table has the extra lines"
+     "note": "the live points table has the extra lines",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Storage tray with lid",
@@ -866,63 +891,90 @@
      "ours": 0,
      "state": "ours",
      "source": "BOOK",
-     "note": "box part, no play function"
+     "note": "box part, no play function",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goals: food in supply; bird cards in hand; birds worth over 4; birds without eggs; birds in fullest row",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goals: full columns; brown birds; white or powerless birds; birds with tucked cards; food in bird costs",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: birds costing 3 food (2-3 birds 3 pts, 4+ 6 pts)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: birds with tucked cards (4-6 birds 3 pts, 7+ 6 pts)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: per power colour in one row, powerless counts as white",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: columns holding 3 different power colours",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: birds of two or more habitats (4-5 birds 4 pts, 6+ 7 pts)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "How many birds carry each new power",
      "published": "card table",
      "ours": "card table",
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -962,10 +1014,9 @@
      "rule": "Either goal side may be chosen",
      "change": "Friendly goal side is not recommended: some new goals do not work with it",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "both sides can be chosen; nothing on the page advises against the friendly side yet"
+     "state": "in",
+     "test": "tests/box-rules.js B231",
+     "source": "BOOK"
     },
     {
      "rule": "Set-up",
@@ -1188,35 +1239,51 @@
      "published": 95,
      "ours": 95,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "portrait",
+      "count": 48
+     }
     },
     {
      "what": "Bonus cards",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goal tiles, two-sided",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New player mats (replace the old ones)",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New food dice (replace all 5)",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Nectar tokens",
@@ -1224,7 +1291,10 @@
      "ours": "unlimited",
      "state": "ours",
      "source": "BOOK",
-     "note": "screen counters"
+     "note": "screen counters",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Egg pieces, new colour",
@@ -1232,7 +1302,10 @@
      "ours": "unlimited",
      "state": "ours",
      "source": "BOOK",
-     "note": "drawn eggs in the colours of the base game; no limit in the rules"
+     "note": "drawn eggs in the colours of the base game; no limit in the rules",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo rival cards",
@@ -1240,7 +1313,10 @@
      "ours": 1,
      "state": "part",
      "source": "LIST",
-     "note": "the extra action card is in (B84); how much nectar the rival spends each turn is our own rule; the other cards were not readable"
+     "note": "the extra action card is in (B84); how much nectar the rival spends each turn is our own rule; the other cards were not readable",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Reference tile",
@@ -1248,7 +1324,10 @@
      "ours": 1,
      "state": "ours",
      "source": "BOOK",
-     "note": "our rules pages say the same"
+     "note": "our rules pages say the same",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Score pad",
@@ -1256,63 +1335,90 @@
      "ours": 1,
      "state": "ours",
      "source": "BOOK",
-     "note": "the live points table has the extra lines"
+     "note": "the live points table has the extra lines",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: sets of all 4 nest types (1 set 3 pts, 2 sets 8)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: columns with matching nests (pair 1, trio 3)",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus: run of rising or falling wing widths in one row, one card per row (3 birds 3, 4 birds 5, 5 birds 8)",
      "published": 3,
      "ours": 3,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goals: beak left, beak right, cubes on play-a-bird, no goal",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goals: grubs, berries and seeds, rodents and fish in bird costs, birds worth 3 or less",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Die faces of the new dice",
      "published": 6,
      "ours": 6,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Row yields and trades on the new mats",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "How many birds carry each new power",
      "published": "card table",
      "ours": "card table",
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1618,35 +1724,52 @@
      "published": 90,
      "ours": 90,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "portrait",
+      "count": 27
+     }
     },
     {
      "what": "Bonus cards (11 new; 3 are reprints of the base name-word cards, which already carry all words)",
      "published": "11 new, 3 reprints",
      "ours": "11 new, 3 reprints",
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Pair map with big-table goal board on the back",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "board",
+      "count": 1
+     }
     },
     {
      "what": "Pair-mode goal tiles",
      "published": 6,
      "ours": 6,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Pair-mode map tokens (15 each)",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Big-table turn dial",
@@ -1654,35 +1777,50 @@
      "ours": 1,
      "state": "ours",
      "source": "LIST",
-     "note": "the page moves the turn on; no dial is drawn (B122 B123)"
+     "note": "the page moves the turn on; no dial is drawn (B122 B123)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Food dice",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Dice feeder",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Card tray",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Player mats",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Action cubes",
@@ -1690,7 +1828,10 @@
      "ours": "one set each",
      "state": "ours",
      "source": "LIST",
-     "note": "cubes for 7 players"
+     "note": "cubes for 7 players",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Egg pieces",
@@ -1698,7 +1839,10 @@
      "ours": "unlimited",
      "state": "ours",
      "source": "LIST",
-     "note": "drawn eggs"
+     "note": "drawn eggs",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Food tokens",
@@ -1706,14 +1850,20 @@
      "ours": "unlimited",
      "state": "ours",
      "source": "LIST",
-     "note": "screen counters"
+     "note": "screen counters",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "First player token",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Reference tile",
@@ -1721,7 +1871,10 @@
      "ours": 1,
      "state": "ours",
      "source": "LIST",
-     "note": "our rules pages"
+     "note": "our rules pages",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Score pad",
@@ -1729,7 +1882,10 @@
      "ours": 1,
      "state": "ours",
      "source": "LIST",
-     "note": "the live table has a line for the map"
+     "note": "the live table has a line for the map",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Pair-mode learner guides",
@@ -1737,7 +1893,10 @@
      "ours": 0,
      "state": "ours",
      "source": "LIST",
-     "note": "one hint when the map first lies there and a rules page; no guided game on the map"
+     "note": "one hint when the map first lies there and a rules page; no guided game on the map",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo rival cards",
@@ -1745,7 +1904,10 @@
      "ours": 0,
      "state": "part",
      "source": "BOOK",
-     "note": "the rival plays with its base cards here; the 10 cards of this box could not be read"
+     "note": "the rival plays with its base cards here; the 10 cards of this box could not be read",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo-only pair-mode card",
@@ -1753,14 +1915,20 @@
      "ours": 0,
      "state": "part",
      "source": "BOOK",
-     "note": "the token search order follows the book, the drawn habitat and kind are thrown by the page (B144)"
+     "note": "the token search order follows the book, the drawn habitat and kind are thrown by the page (B144)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo-only bonus cards",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo summary cards",
@@ -1768,7 +1936,10 @@
      "ours": 0,
      "state": "ours",
      "source": "BOOK",
-     "note": "the rules page of the Flock"
+     "note": "the rules page of the Flock",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo tracker cards (round and map)",
@@ -1776,21 +1947,30 @@
      "ours": 0,
      "state": "ours",
      "source": "BOOK",
-     "note": "kept by the page"
+     "note": "kept by the page",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "The pair-mode goals and map spaces",
      "published": "12 goals, 36 spaces",
      "ours": "12 goals, 36 spaces",
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New bonus card conditions and how many birds carry each power",
      "published": "card table",
      "ours": "card table",
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1991,7 +2171,10 @@
      "ours": 0,
      "state": "ours",
      "source": "LIST",
-     "note": "only other pictures; every picture of ours is our own"
+     "note": "only other pictures; every picture of ours is our own",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -2010,21 +2193,29 @@
    "id": "x5",
    "name": "Six region promo packs",
    "year": 2025,
-   "switch": "off by default",
+   "switch": "off by default; one switch for the six packs",
    "items": [
     {
      "what": "Region promo packs",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "LIST",
+     "note": "one switch for all six",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New birds (25 per pack)",
      "published": 150,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 150,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "portrait",
+      "count": 27
+     }
     },
     {
      "what": "Clarification cards (2-3 per pack)",
@@ -2032,15 +2223,21 @@
      "ours": 0,
      "state": "not public",
      "source": "FORUM",
-     "note": "exact number per pack not listed"
+     "note": "exact number per pack not listed; our rules page and the card texts say it",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Powers and numbers on the 150 birds",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
+     "published": "card table",
+     "ours": "card table",
+     "state": "in",
      "source": "LIST",
-     "note": "searched store pages and one review; no card list"
+     "note": "counted line by line against a public card table (tests/box-mix.js); 2 stored any-food tokens are kept as seed",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -2048,56 +2245,56 @@
      "rule": "One deck",
      "change": "Each pack is shuffled into the bird deck; bonus cards and set-up unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B177",
      "source": "LIST"
     },
     {
      "rule": "Hunt powers",
      "change": "Discard the top card and store food if its cost holds that food",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B196 B197",
      "source": "FORUM"
     },
     {
      "rule": "Bonus cards score at game end",
      "change": "When played: draw and discard 3 bonus cards; one may be scored at once as stored seed equal to its points",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B218",
      "source": "FORUM"
     },
     {
      "rule": "Birds are played from hand",
      "change": "When played: play another bird in the row from the tray",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B223",
      "source": "FORUM"
     },
     {
      "rule": "One action per turn",
      "change": "A power runs the whole row action of its habitat again, brown powers included",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B222",
      "source": "FORUM"
     },
     {
      "rule": "Bonus cards are yours",
      "change": "When played: draw 2 bonus cards, then everyone passes one to the left",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B217",
      "source": "FORUM"
     },
     {
      "rule": "Discards are dead",
      "change": "Some birds use the bird and bonus discard piles; one tucks a brown bird and uses it at once",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B193 B200 B187",
      "source": "FORUM"
     },
     {
@@ -2105,7 +2302,39 @@
      "state": "not public",
      "test": "",
      "source": "FORUM",
-     "note": "open question in a review; no official ruling found"
+     "note": "open question in a review; here either food pays"
+    },
+    {
+     "rule": "Supply food pays costs",
+     "change": "Food stored on some birds may be spent: to play a bird (as any food), for powers, while an egg lies there, or any time",
+     "kind": "adds",
+     "state": "in",
+     "test": "tests/box-rules.js B179 B180",
+     "source": "LIST"
+    },
+    {
+     "rule": "Round goal",
+     "change": "When played: the goal of this round is taken away; nobody scores it and everyone has 1 turn more in the rounds that follow",
+     "kind": "exception",
+     "state": "in",
+     "test": "tests/box-rules.js B220",
+     "source": "LIST"
+    },
+    {
+     "rule": "Bonus cards score at game end",
+     "change": "One bonus card may lie open and score for every player; one bird counts twice for each bonus card that it fits",
+     "kind": "adds",
+     "state": "in",
+     "test": "tests/box-rules.js B216 B229",
+     "source": "LIST"
+    },
+    {
+     "rule": "Between-turns powers",
+     "change": "New triggers: a rival trades for one more, draws bonus cards, stores food, gains a named food, tucks behind a flocking bird",
+     "kind": "adds",
+     "state": "in",
+     "test": "tests/box-rules.js B204 B205 B206 B207 B210",
+     "source": "LIST"
     }
    ]
   },
@@ -2113,119 +2342,177 @@
    "id": "x6",
    "name": "Southern Garden hummingbirds",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "off by default; two switches of its own: without the hummingbirds, one turn less per round",
    "items": [
     {
      "what": "Bird cards (89 of them work without the small birds)",
      "published": 111,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 111,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "portrait",
+      "count": 50
+     }
     },
     {
      "what": "Hummingbird mini cards",
      "published": 40,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 40,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "portrait",
+      "count": 5
+     }
     },
     {
      "what": "Shared garden board",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Player mat overlays",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Hummingbird track boards",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Track tokens",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 25,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 8,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goal tiles, two-sided",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "8 of the 10 goals are in; what stands on the fifth tile could not be read in a public source",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Egg pieces",
      "published": 15,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": "unlimited",
+     "state": "ours",
+     "source": "LIST",
+     "note": "drawn eggs",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo hummingbird cards",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "ours",
+     "source": "LIST",
+     "note": "12 cards of our own that do the same work: the printed ones could not be read (B176)",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo summary cards",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "our rules page of the Flock",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo bonus card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo tracker card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "kept by the page",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Solo scoring cards",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "kept by the page",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Reference tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "our rules pages",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Score pad",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "the live table has a line for the hummingbirds",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra nectar tokens",
@@ -2233,15 +2520,21 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "listed without a number"
+     "note": "listed without a number",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Card lists: benefits on the small cards, bonus and goal conditions, bird powers",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
+     "published": "card table",
+     "ours": "card table",
+     "state": "in",
      "source": "LIST",
-     "note": "searched store page, publisher page and five reviews; the rule book download is a 7 GB archive that did not reach it"
+     "note": "the printed marks were known for 2 sides of the track board; both are used",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -2249,90 +2542,88 @@
      "rule": "Base box",
      "change": "Needs the base box, or x3 alone",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B151 B164",
      "source": "LIST"
     },
     {
      "rule": "Set-up",
      "change": "Set-up: 5 small birds face up in the garden; small birds gained in set-up give no benefit",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B151",
      "source": "LIST"
     },
     {
      "rule": "Player mat",
      "change": "Each player takes a track board (5 family tracks) and a mat overlay with 1 extra space per habitat",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B151 B158",
      "source": "LIST"
     },
     {
      "rule": "Turn ends when the cube reaches the left end",
      "change": "After the row and its powers you must attract (space empty) or release (space full) a small bird",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B152",
      "source": "LIST"
     },
     {
      "rule": "Row rewards",
      "change": "Attract: put a garden bird on the space and take its benefit (card, nectar, egg) or a track step",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B152 B153 B154",
      "source": "FORUM"
     },
     {
      "rule": "Row rewards",
      "change": "Release: return the bird to an empty garden space or on top of another; advance the track of the returned bird or of the covered one",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B155",
      "source": "FORUM"
     },
     {
      "rule": "Row rewards",
      "change": "Passing a mark on a track grants one more attract or release, every time it is passed going up; never going down",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B156",
+     "source": "BOOK"
     },
     {
      "rule": "Tracks",
      "change": "A full track passes further steps to another track",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B157",
      "source": "FORUM"
     },
     {
      "rule": "Powers act on the used row",
      "change": "Card powers that attract or release may target any row",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B166",
+     "source": "BOOK"
     },
     {
      "rule": "Tray refill",
      "change": "Garden refills at the end of each turn and is fully replaced at round end",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B154",
      "source": "FORUM"
     },
     {
      "rule": "Final score",
      "change": "Game end: each track scores where its token stands (from -3 to 10)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B158",
      "source": "FORUM"
     },
     {
@@ -2340,83 +2631,78 @@
      "state": "not public",
      "test": "",
      "source": "FORUM",
-     "note": "picture on the board; reviews give only the range"
+     "note": "point steps and marks of 2 track sides are in; other sides and a bonus printed for the end of a round are not public"
     },
     {
      "rule": "Only mat birds count",
      "change": "Small birds are birds for goals and bonus cards such as beak direction",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B159",
      "source": "FORUM"
     },
     {
      "rule": "Empty spaces",
      "change": "Empty small-bird spaces count for powers about empty spaces but not for \"leftmost empty space\"",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B160",
+     "source": "BOOK"
     },
     {
      "rule": "5 columns",
      "change": "Full-column goals count the small-bird column",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B160",
+     "source": "BOOK"
     },
     {
      "rule": "Food types",
      "change": "Nectar is wild food here; no majority points for spent nectar and no nectar dice",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B161",
      "source": "FORUM"
     },
     {
      "rule": "8,7,6,5 actions",
      "change": "Optional: everyone gives up 1 action cube to keep the game short",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B163",
+     "source": "BOOK"
     },
     {
      "rule": "One deck",
      "change": "The box can be played without the small-bird part; birds that need it are discarded and redrawn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B164",
+     "source": "BOOK"
     },
     {
      "rule": "Pair map and big table",
      "change": "With x3: attracting gives no pair-map token; the 6-7 player mode is not supported",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B164 B165",
+     "source": "BOOK"
     },
     {
      "rule": "Final score",
      "change": "With x2: both nectar rules meet; no score pad covers both",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B162",
      "source": "FORUM"
     },
     {
      "rule": "Solo rival",
      "change": "Solo adds 12 small cards that act only on the small birds",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B176",
      "source": "LIST"
     }
    ]
@@ -2432,7 +2718,10 @@
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Learner guides",
@@ -2440,7 +2729,10 @@
      "ours": 0,
      "state": "ours",
      "source": "LIST",
-     "note": "our coached first game does this job"
+     "note": "our coached first game does this job",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [

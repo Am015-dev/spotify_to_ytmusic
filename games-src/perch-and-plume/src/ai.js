@@ -45,6 +45,17 @@
     v += Math.min(PP.eggSpace(p), 6) * .08 * wR;
     return v;
   }
+  // the hummingbirds: what a step up is worth (points, one more action on a marked step, the round's goal, my bonus cards), what a gift is worth now
+  function stepVal(G, seat, g, T) {
+    var p = G.pl[seat], i = PP.GROUPS.indexOf(g), n = p.trk.pos[i], v; if (n >= 8) return Math.max.apply(null, PP.GROUPS.map(function (x, k) { return p.trk.pos[k] < 8 ? stepVal(G, seat, x, T) : 0; }));
+    v = PP.TRKPTS[n + 1] - PP.TRKPTS[n] + (PP.TRKS[p.trk.side][i].indexOf(n + 1) >= 0 ? 1.7 : 0) + (PP.TRKS[p.trk.side][i].indexOf(n + 2) >= 0 ? .4 : 0); var gl = G.goals[G.round] && PP.GOL[G.goals[G.round]].test; if (gl && gl.t === 'trk' && gl.g === g) v += .8;
+    p.bonus.forEach(function (b) { var t = PP.BON[b].test; if (t.t === 'trkOne' && t.g === g) v += .8; if (t.t === 'trkHigh' && n + 1 === 5) v += 1.5; if (t.t === 'trkSpread' && n === Math.min.apply(null, p.trk.pos)) v += .8; }); return v;
+  }
+  function humVal(G, seat, m, T) {
+    if (m.t === 'skip') return .2; var p = G.pl[seat];
+    if (m.a === 'out') { var id = p.hm[m.h], l = G.hb.gar[m.g], u = l[l.length - 1]; return Math.max(stepVal(G, seat, B[id].g, T), u ? stepVal(G, seat, B[u].g, T) : 0); }
+    if (m.g < 0) return .9; var b = B[G.hb.gar[m.g].slice(-1)[0]], w = b.ben === 'row' ? ['die', 'egg', 'card'][m.h] : b.ben; return { nectar: T > 1 ? 1 : .1, card: T > 2 ? .9 : .2, die: T > 1 ? .9 : .1, egg: PP.eggSpace(p) ? 1.1 : 0, advance: Math.max.apply(null, PP.GROUPS.map(function (g) { return stepVal(G, seat, g, T); })) }[w] + stepVal(G, seat, b.g, T) * .15;
+  }
   // the pair map: a token kept back is worth new dice or new birds only when nothing on the table helps
   function spare(G, seat) {
     if (!G.pair || !G.q || (G.q.h !== 'die' && G.q.h !== 'draw')) return null; var m = PP.validMoves(G, seat).filter(function (x) { return x.t === 'spare'; })[0]; if (!m) return null;
@@ -58,7 +69,7 @@
   function sub(G, seat, lvl) {
     var q = G.q, p = G.pl[seat], mv = PP.validMoves(G, seat).filter(function (m) { return m.t !== 'done' && m.t !== 'useall' && m.t !== 'spare'; }), T = turnsLeft(G, seat);
     if (!mv.length) return G.q && /^(die|egg|draw)$/.test(G.q.h) ? { t: 'done' } : null;
-    if (lvl === 'easy' && q.h !== 'setup' && q.h !== 'automa' && q.h !== 'mark' && !(q.d && q.d.good) && Math.random() < EASY_RND) { var mr = mv.filter(function (m) { return m.t !== 'reroll'; }); if (mr.length) return mr[Math.floor(Math.random() * mr.length)]; }   // easy: a casual player, a quarter of its small choices are a shrug
+    if (lvl === 'easy' && q.h !== 'setup' && q.h !== 'automa' && !/^(mark|hum|step)$/.test(q.h) && !(q.d && q.d.good) && Math.random() < EASY_RND) { var mr = mv.filter(function (m) { return m.t !== 'reroll'; }); if (mr.length) return mr[Math.floor(Math.random() * mr.length)]; }   // easy: a casual player, a quarter of its small choices are a shrug
     switch (q.h) {
       case 'setup': return setup(G, seat);
       case 'automa': return { t: 'auto' };
@@ -114,6 +125,8 @@
       case 'pwPick': return best(mv, function (m) { return cardVal(G, seat, q.d.opts[m.i], T) + B[q.d.opts[m.i]].p * .01; });
       case 'pwMove': return best(mv.filter(function (m) { return m.t === 'move'; }).concat([{ t: 'skip' }]), function (m) { return m.t === 'skip' ? p.board[q.d.h].length - .5 : p.board[m.h].length; });
       case 'pwCopy': return best(mv.filter(function (m) { return m.t === 'copy'; }), function (m) { return pwv(PP.power(q.d.opts[m.i].id).k); });
+      case 'hum': return best(mv, function (m) { return humVal(G, seat, m, T) + Math.random() * .05; });
+      case 'step': return best(mv, function (m) { return stepVal(G, seat, m.g, T); });
       case 'mark': return best(mv, function (m) { return markVal(G, seat, m.i, T); });
       case 'x': return best(mv, function (m) { return xScore(G, seat, q.d.opts[m.n], q.d, T) + Math.random() * .02; });
       case 'renew': { if (T < 2 || PP.foodN(p) < 5) return { t: 'skip' }; var nr = need(G, seat), few = q.d.h === 0 ? !G.feeder.some(function (d) { return PP.dieFoods(d).some(function (f) { return nr[f] > .7; }); }) : !G.tray.some(function (id) { return id && cardVal(G, seat, id, T) > 1.3; }); return few ? best(mv.filter(function (m) { return m.f; }), function (m) { return -nr[m.f]; }) : { t: 'skip' }; }
@@ -142,8 +155,18 @@
     if (w === 'push') return o.no ? 0 : [0, .6, -.2][q.t.v.got.length] == null ? -1 : [0, .6, -.2][q.t.v.got.length];   // one lucky throw: go on; two: keep them
     if (w === 'pushw') return q.sum < 45 ? 1 : -1;
     if (w === 'bank') return o.y ? (T > 2 && n[q.t.x[1]] > .8 ? 1 : 0) : .5;
+    if (w === 'swapit') return o.y ? 1.4 - cardVal(G, seat, q.t.v.id, T) : 0;
+    if (w === 'eats') return .8 + 2 * PP.countFood(B[o.id], [q.t.x[0]]) - cardVal(G, seat, o.id, T);
+    if (w === 'same') return G.feeder.filter(function (d) { return d === G.feeder[o.d]; }).length;
+    if (w === 'noeggs') return -1;
+    if (w === 'weak' || w === 'fish3') { var wv = PP.bonusScore(p, o.b); return (w === 'weak' ? 2 : 2.4) - wv.pts - wv.n * .4 * Math.min(1, T / 6); }
     if (w === 'keep1') return cardVal(G, seat, o.id, T);
     if (w === 'drop') return cardVal(G, seat, o.id, T) < 1 ? .5 : -.5;
+    if (w === 'first') return o.s === seat ? 1 : 0;
+    if (w === 'down') return -(PP.TRKPTS[p.trk.pos[PP.GROUPS.indexOf(o.k)]] - PP.TRKPTS[p.trk.pos[PP.GROUPS.indexOf(o.k)] - 1]) + 1.5;
+    if (w === 'reset') return o.y ? (G.feeder.some(function (d) { return PP.dieFoods(d).indexOf(q.t.x[0]) >= 0; }) ? 0 : 1) : .5;
+    if (w === 'roam') return p.board[o.m].filter(function (s) { return PP.power(s.id).col === 'brown'; }).length > p.board[q.h].filter(function (s) { return PP.power(s.id).col === 'brown'; }).length - 1 ? .5 + p.board[o.m].length * .1 : -1;
+    if (w === 'drop1') return .9 - cardVal(G, seat, o.id, T);
     if (w === 'leave') return B[q.id].p < 3 && T > 3 ? 1 : -1;
     if (w === 'bankit') return p.food[o.f] > 1 || T < 5 ? 1 : .7 - n[o.f];
     if (w === 'copy') return pwv(PP.power(o.id).k);
@@ -162,7 +185,7 @@
   }
   function best(list, f) { var b = null, bv = -1e9; list.forEach(function (m) { var v = f(m); if (v > bv) { bv = v; b = m; } }); return b; }
   function setup(G, seat) {
-    var p = G.pl[seat], off = p.offer, food = { grub: 1, seed: 1, fish: 1, berry: 1, rodent: 1, nectar: G.box && G.box.x2 ? 1 : 0 };
+    var p = G.pl[seat], off = p.offer, food = { grub: 1, seed: 1, fish: 1, berry: 1, rodent: 1, nectar: PP.hasNec(G) ? 1 : 0 };
     var sc = off.birds.map(function (id, i) { var b = B[id], c = 0, f = PP.clone(food); b.c.forEach(function (s) { var got = acc0(s).find(function (x) { return f[x] > 0; }); if (got) f[got]--; else c += 2; }); var pw = PP.power(id); return { i: i, v: b.p * .4 + (pw.col === 'brown' ? 2.2 : pw.col === 'pink' ? 1.2 : pw.col === 'white' ? 1 : 0) - b.c.length * .6 - c + (b.h.length - 1) * .4 }; }).sort(function (a, b) { return b.v - a.v; });
     var keep = sc.filter(function (x, k) { return k < 3 && (x.v > -1 || k < 1); }).map(function (x) { return x.i; });
     if (keep.length > 3) keep.length = 3;

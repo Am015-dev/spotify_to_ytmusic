@@ -181,7 +181,7 @@ function netLobbyEl() {
     const oo = optObj(), sc = FA.scen(oo.scenario);
     box.appendChild(h('div.seg', h('span.lbl', 'Your seat'), [0, 1].map(v => h('button.chipb' + (oo.role === v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'role', 'data-v': v, type: 'button' }, SEATN[v]))));
     box.appendChild(h('div.seg', h('span.lbl', 'Computer level'), ['easy', 'normal', 'hard'].map(v => h('button.chipb' + (oo.level === v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'level', 'data-v': v, type: 'button' }, v))));
-    box.appendChild(h('div.seg', h('span.lbl', 'Airport'), h('select#netsc', { 'aria-label': 'Scenario' }, D.scenarios.map(s => h('option', { value: s.id, selected: s.id === sc.id ? true : null }, D.airports[s.ap].name + ': ' + s.title)))));
+    box.appendChild(h('div.seg', h('span.lbl', 'Airport'), h('select#netsc', { 'aria-label': 'Scenario' }, flightList().map(s => h('option', { value: s.id, selected: s.id === sc.id ? true : null }, D.airports[s.ap].name + ': ' + s.title)))));
     box.appendChild(h('p.sm', 'If nobody joins, the other seat is flown by the computer. A friend who leaves is replaced by it.'));
     box.appendChild(h('div.acts', h('button.btn.go', { 'data-a': 'netstart', type: 'button' }, G && !G.result ? 'Start a new flight' : 'Start the flight'), h('button.btn.alt', { 'data-a': 'netleave', type: 'button' }, 'Close the room')));
   } else {

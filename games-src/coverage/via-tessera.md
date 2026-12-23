@@ -219,57 +219,57 @@
 | Capital | replaces: Three Islands: none; two ships start between the islands; new pieces only in own cities | in | rules-test-x.js: Three Islands: two ships start between the islands; a Herald places in own towns |
 | Carts use roads only | exception: Three Islands: a cart may cross a sea lane that holds your own ship, never stop there | in | rules-test-x.js: Ferry: 1 step per lane with an own ship, never a stop |
 
-### Lone rival (2021, off by default): not started
+### Lone rival (2021, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Solo cards (7 yours, 5 of the rival, 15 for the market) | 27 | 0 | missing | BOOK |
-| Team cards against the rival | 38 | 0 | missing | BOOK |
-| Special cards | 5 | 0 | missing | BOOK |
-| Cards for the two-player variant | 2 | 0 | missing | BOOK |
-| Dice | 4 | 0 | missing | BOOK |
+| Solo cards (7 yours, 5 of the rival, 15 for the market) | 27 | 27 | in | BOOK |
+| Team cards against the rival | 38 | 38 | in: his 5, one of each kind and market deck I are read from the rule books; which cards of decks II and III are team cards is our guess | BOOK |
+| Special cards | 5 | 5 | in | BOOK |
+| Cards for the two-player variant | 2 | 2 | in | BOOK |
+| Dice | 4 | 4 | in: 3 faces of each die are in the publisher picture, the other 3 are our guess | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Two or more players | replaces: One player against a rival without hand, goods or coins; every card names his answer | missing |  |
-| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | missing |  |
-| Builder: houses next to your pieces | adds: The rival builds by dice and a fixed order of cities | missing |  |
-| Tie | replaces: The Laurel decides | missing |  |
-| Two players against the rival | combination: Team play as in Partners, he answers only the first partner | missing |  |
-| Campaign | adds: Your start points shrink by a fifth of your lead | missing |  |
+| Two or more players | replaces: One player against a rival without hand, goods or coins; every card names his answer | in | rules-test-x.js: solo: 20 points, 6 coins, no Grand Governor tile; the rows Governor to Envoy, one check each |
+| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | in | rules-test-x.js: Veteran, Strong veteran, Expert; taxes and Makers score for him at once |
+| Builder: houses next to your pieces | adds: The rival builds by dice and a fixed order of cities | in | rules-test-x.js: he builds in order of the alphabet; an empty city first; a new region first; he moves a piece beside the city |
+| Tie | replaces: The Laurel decides | in | rules-test-x.js: a tie goes to the laurel |
+| Two players against the rival | combination: Team play as in Partners, he answers only the first partner | in | rules-test-x.js: coop: both act, he answers once; Courier; Rose for him |
+| Campaign | adds: Your start points shrink by a fifth of your lead | in | rules-test-x.js: campaign: 18 points at the start |
 
-### City and volcano (2023, off by default): not started
+### City and volcano (2023, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Seven Quarters map: building sites | 25 | 0 | missing | PHOTO |
-| Seven Quarters map: ship track sites | 5 | 0 | missing | BOOK |
-| Volcano map: volcano tiles | 21 | 0 | missing | BOOK |
-| Volcano map: new bonus markers | 25 | 0 | missing | BOOK |
-| Volcano map: special markers and no-building markers | 6 | 0 | missing | BOOK |
+| Seven Quarters map: building sites | 25 | 25 | in | PHOTO |
+| Seven Quarters map: ship track sites | 5 | 5 | in | BOOK |
+| Volcano map: volcano tiles | 21 | 21 | in | BOOK |
+| Volcano map: new bonus markers | 25 | 25 | in | BOOK |
+| Volcano map: special markers and no-building markers | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Ships use sea lanes | replaces: Seven Quarters: ships walk forward on a track, any distance 1 step, and take what the space gives | missing |  |
-| Carts start in the capital | replaces: Seven Quarters: carts enter by a gate of your choice and never leave the city | missing |  |
-| Points at the end | adds: Seven Quarters: the last track space scores one patron at once, half if somebody marked it | missing |  |
-| Governor: coins | adds: Seven Quarters: and 1 ship moves on | missing |  |
-| Herald | adds: Volcano: draw a volcano tile between cards and new piece; it takes the bonus, then building, then all production of a region | missing |  |
-| Coin side of the markers | replaces: Volcano: 1 coin more | missing |  |
+| Ships use sea lanes | replaces: Seven Quarters: ships walk forward on a track, any distance 1 step, and take what the space gives | in | rules-test-x.js: any distance is 1 step; the space pays 3 coins |
+| Carts start in the capital | replaces: Seven Quarters: carts enter by a gate of your choice and never leave the city | in | rules-test-x.js: the first step of a cart goes through one of 4 gates, 6 lines |
+| Points at the end | adds: Seven Quarters: the last track space scores one patron at once, half if somebody marked it | in | rules-test-x.js: the last space is scored after building; marked by somebody else: half |
+| Governor: coins | adds: Seven Quarters: and 1 ship moves on | in | rules-test-x.js: taxes: one ship may move on |
+| Herald | adds: Volcano: draw a volcano tile between cards and new piece; it takes the bonus, then building, then all production of a region | in | rules-test-x.js: first to fourth tile: its good; ash; nobody builds there; no Governor and no Maker |
+| Coin side of the markers | replaces: Volcano: 1 coin more | in | rules-test-x.js: every marker pays 1 coin more |
 
-### Ships only (2026, off by default): not started
+### Ships only (2026, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Big side: cities | 30 | 0 | missing | BOOK |
-| Small side: cities (no A) | 23 | 0 | missing | BOOK |
-| Sea regions | 10 | 0 | missing | BOOK |
-| Bonus spaces for carts | 12 | 0 | missing | BOOK |
+| Big side: cities | 30 | 30 | in | BOOK |
+| Small side: cities (no A) | 23 | 23 | in: the letters B, C, D per region are too small to read in the picture: our reading | PHOTO |
+| Sea regions | 10 | 10 | in | BOOK |
+| Bonus spaces for carts | 12 | 12 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Roads and sea lanes | replaces: None: every city lies on one sea region; 1 step per sea border | missing |  |
-| Builder | replaces: Up to 2 houses per ship | missing |  |
-| Carts use roads | replaces: Carts stand on bonus spaces in 3 boxes, 1 per box and player, and take the bonus of the space they move to | missing |  |
-| Start: 6 goods, 5 to 9 coins | replaces: 1 of each good and 7 coins for everybody | missing |  |
-| New ships in the capital | replaces: In a sea region where you have a house | missing |  |
+| Roads and sea lanes | replaces: None: every city lies on one sea region; 1 step per sea border | in | rules-test-x.js: no roads, 10 seas with 12 borders; then 1 step per border |
+| Builder | replaces: Up to 2 houses per ship | in | rules-test-x.js: at most 2 houses per ship and turn; two ships in one sea: up to 4 houses |
+| Carts use roads | replaces: Carts stand on bonus spaces in 3 boxes, 1 per box and player, and take the bonus of the space they move to | in | rules-test-x.js: a cart in a box stays in it and must change its space; one cart of yours per box; one check per prize A to L |
+| Start: 6 goods, 5 to 9 coins | replaces: 1 of each good and 7 coins for everybody | in | rules-test-x.js: start: 7 coins, 1 of each good, a cart in the camp, a ship that waits, 4 pieces in the storehouse |
+| New ships in the capital | replaces: In a sea region where you have a house | in | rules-test-x.js: new ship: any sea without a house; with a house: only its sea |

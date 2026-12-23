@@ -112,6 +112,20 @@ const PAGES=[
   ['row',rbBird('dapper-weaver'),'New powers','Push your luck with dice or cards, give a card away, use a neighbour’s power, score a bonus card early.'],
   ['row',rbFood('nectar'),'With nectar','A bird that stores any food may store nectar too: then it is not lost.'],
   ['line','Solo: when a power of yours gives something away, the Flock stores 2 tokens for it (1 if it would have to pay). At the end 5, 4 or 3 tokens make an egg, by level.']]},
+ {id:'x5',title:'Extra box: Regional birds',blocks:[
+  ['line','150 birds, 25 from each of six parts of the world. They join the bird deck; nothing else changes.'],
+  ['row',rbFood('any'),'Food that pays later','Some birds store food that you may spend: to play a bird, for a power, or any time. The card says when.'],
+  ['row',rbCards,'Discarded cards count','Some birds look at the last discarded bird, or bring old birds and bonus cards back.'],
+  ['row',()=>kindIcon('yellow'),'Counts twice','One bird counts twice for each bonus card that it fits.'],
+  ['line','A bonus card laid open scores for every player at the end.']]},
+ {id:'x6',title:'Extra box: Hummingbird Garden',blocks:[
+  ['line','111 birds, 8 bonus cards, 8 round goals, 40 small hummingbirds and nectar, which pays for any food. Here nectar is not lost.'],
+  ['row',rbBird('larch-hermit'),'After you use a row','Its birds work first. Then, if the place at its left end is empty, attract a hummingbird from the garden and get its gift. If the place is full, return that hummingbird to the garden.'],
+  ['row',()=>groupIcon('mango'),'Return one','Its group goes 1 step up on your board. Lay it on another hummingbird and you may move that one’s group instead.'],
+  ['row',rbCube,'The five tokens','Each starts at −3 and can climb to 10 points. A marked step gives one more hummingbird action. A full group passes its step to any other.'],
+  ['line','When a turn ends the garden is filled up. When a round ends all five are new.'],
+  ['line','Hummingbirds count as birds for goals and bonus cards that look at beaks. A place without one never counts as the next free space.'],
+  ['line','You can play with the birds alone, or one turn shorter each round. With 6 or 7 players the hummingbirds stay in the box.']]},
  {id:'pair',title:'The pair map (2 players)',blocks:[
   ['line','Each bird you play also puts a token on the map: on a free space of that habitat that fits the bird.'],
   ['row',rbNest('ground'),'It fits by','its nest, a food you paid, its wings (50 cm or more, or under), or the way it looks.'],

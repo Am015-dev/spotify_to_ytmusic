@@ -49,10 +49,11 @@
       .concat(W.landings.map(function (l) { return { id: 'wl-' + l.key, name: l.name, count: 1, text: l.text, tags: ['Extra box', 'Landing'], meta: '5 of the 8 lie along the stream' }; }))
       .concat(W.floats.map(function (f) { return { id: 'wf-' + f.key, name: f.name, count: 1, text: W.parts.map(function (p, j) { return p.name + ': ' + p.lantern + ' lantern' + (p.lantern > 1 ? 's' : '') + ' and ' + p.goods + ' ' + rname(f.good, p.goods) + ', ' + (p.pts + (j === 2 ? W.finish : 0)) + ' points'; }).join('. ') + '.', tags: ['Extra box', 'Float'], meta: '3 of the 5 are built in a game' }; }))
       .concat(W.promises.map(function (p) { return { id: 'wp-' + p.key, name: p.name, count: 1, text: p.text, tags: ['Extra box', 'Promise'], meta: 'Pick 1 of 2 before the first turn' }; })) }];
-    var Q = HB.RIDGE; if (Q) extra.push({ id: 'ridge', title: Q.name, items: Q.cards.map(function (c, i) { return { id: 'r' + i, name: c.name, count: c.copies, text: c.text, tags: ['Extra box', TYPE[c.type], c.unique ? 'Unique' : 'Common'], meta: 'Costs ' + cost(c.cost) + ' · ' + c.pts + ' point' + (c.pts === 1 ? '' : 's') + ' · ' + COLOUR[c.type] }; })
-      .concat(Q.ledges.map(function (l) { return { id: 'rl-' + l.key, name: l.name, count: 1, text: l.text, tags: ['Extra box', 'Ledge'], meta: l.high ? 'Step 3 or 4' : 'Step 1 or 2' }; }))
-      .concat(Q.skies.map(function (l) { return { id: 'rs-' + l.key, name: l.name, count: 1, text: l.text, tags: ['Extra box', 'Sky'], meta: '4 of the 7 are used, one per season' }; }))
-      .concat(Q.songs.map(function (l) { return { id: 'rg-' + l.key, name: l.name, count: 1, text: l.text, tags: ['Extra box', 'Song'], meta: 'Players + 2 lie by the bell' }; })) });
+    (HB.EXTRA || []).forEach(function (e) {
+      var Q = HB[e.box.toUpperCase()]; if (!Q.lists) return;
+      extra.push({ id: e.box, title: Q.name, items: Q.lists.reduce(function (a, p) { return a.concat(p[1].map(function (l) { return { id: e.box + '-' + l.key, name: l.name, count: 1, text: l.text, tags: ['Extra box', p[0]], meta: typeof p[2] === 'function' ? p[2](l) : p[2] }; })); },
+        Q.cards.map(function (c) { return { id: e.box + '-' + c.key, name: c.name, count: c.copies, text: c.text, tags: ['Extra box', TYPE[c.type], c.unique ? 'Unique' : 'Common'], meta: 'Costs ' + cost(c.cost) + ' · ' + c.pts + ' point' + (c.pts === 1 ? '' : 's') + ' · ' + COLOUR[c.type] }; })) });
+    });
     return [
       { id: 'cards', title: 'Cards', items: cards },
       { id: 'places', title: 'Places', items: places },

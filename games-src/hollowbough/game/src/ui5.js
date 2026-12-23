@@ -176,7 +176,7 @@ function rivalLine(s, a, m0) {
   else if (m.type === 'pass') did = 'passes and stops';
   else if (m.type === 'play') did = 'builds ' + cname(m.card);
   else if (m.type === 'worker') { const k = m.k, where = k === 'basic' ? D.basic[m.i].name : k === 'forest' ? D.forest[G.forest[m.i]].name : k === 'haven' ? 'Barter Burrow' : k === 'journey' ? 'the Long Road' : k === 'dest' ? cname(m.c) : 'an event'; did = 'takes ' + where; }
-  else if (m.box === 'ridge') did = 'climbs the ridge';
+  else if (m.box && HB.BOX[m.box].did) did = HB.BOX[m.box].did;
   else did = built ? 'builds ' + cname(built.id) : 'uses a power';
   const words = (p.name + ' ' + did).split(' ').length, tail = [];
   for (const g of got) { if (words + tail.join(' ').split(' ').filter(Boolean).length + g.split(' ').length > 12) break; tail.push(g); }
