@@ -7,6 +7,10 @@ const FRD='<circle cx="32" cy="32" r="29" fill="#fbf1d6" stroke="#7a4a22" stroke
 function xpSvg(n){
   const sh='<ellipse cx="32" cy="59" rx="18" ry="3.5" fill="#3a1a10" opacity=".25"/>';
   const S={
+    wheel:'<circle cx="32" cy="32" r="28" fill="#8a5a2b" stroke="#5a3a1a" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="none" stroke="#9aa3ab" stroke-width="3"/>'+
+      '<path d="M32 32 L32 10 A22 22 0 0 1 51 21 Z" fill="#f2c94c"/><path d="M32 32 L51 21 A22 22 0 0 1 51 43 Z" fill="#3b78c2"/><path d="M32 32 L51 43 A22 22 0 0 1 32 54 Z" fill="#d49a2a"/>'+
+      '<path d="M32 32 L32 54 A22 22 0 0 1 13 43 Z" fill="#6f8aa0"/><path d="M32 32 L13 43 A22 22 0 0 1 13 21 Z" fill="#8c2a22"/><path d="M32 32 L13 21 A22 22 0 0 1 32 10 Z" fill="#3b8a45"/>'+
+      '<circle cx="32" cy="32" r="4" fill="#3a1a10"/>',
     wyrm:'<path d="M4 34 Q2 20 16 18 L26 30 Z" fill="#7a1c1c" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<path d="M22 32 C20 12 38 6 48 18 L40 34 Z" fill="#9b2a22" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
       '<path d="M44 44 C52 52 58 48 60 56" fill="none" stroke="#3a1a10" stroke-width="6" stroke-linecap="round"/>'+
@@ -221,6 +225,7 @@ function renderNeutrals(){
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
   if(G.fer)renderFerries();
+  if(G.whl)renderWheel();
   if(G.fv)renderFever();
   if(G.tun)renderTunnels();
   if(G.ex&&G.ex.tr)renderFruit();
@@ -646,6 +651,55 @@ function renderFerries(){
     const d=`M${A[0].toFixed(1)} ${A[1].toFixed(1)} Q50 50 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`;
     ferryLayer(k,`<path d="${d}" fill="none" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
 
+// ---------- the wheel of luck (switch wf): a wooden wheel over the middle tiles, the hog on its sector, no pointer events ----------
+// the crown spaces sit on the rim (radius 140 from the centre 200,200): one space at the middle of a sector, two at 20 and 40 degrees into it
+function crownPos(i,j){const n=WHEEL_SPACES[i],a=(i*60+(n===2?[20,40][j]:30))*Math.PI/180;return [200+140*Math.sin(a),200-140*Math.cos(a)]}
+// the wheel as one svg of 320 by 320 world units at 40,40: the sectors, the names, the crown spaces, the hog
+function renderWheel(){
+  if(!G||!G.whl)return;
+  const SV='http://www.w3.org/2000/svg',W=G.whl;
+  document.querySelectorAll('.wheel-svg').forEach(e=>e.remove());
+  const cols=['#f2c94c','#3b78c2','#d49a2a','#6f8aa0','#8c2a22','#3b8a45'];
+  const pics=['<path d="M0 -10 A10 10 0 1 1 0 10 A10 10 0 1 1 0 -10" fill="#2f6f2f"/>','<circle cx="-5" cy="0" r="6" fill="#e8b93a"/><circle cx="5" cy="0" r="6" fill="#e8b93a"/>','<path d="M-10 -2 H10 Q8 10 0 10 Q-8 10 -10 -2 Z" fill="#5a3a1a"/>','<ellipse cx="0" cy="0" rx="11" ry="6" fill="#e0e4ea"/><path d="M-2 4 L-4 10 L1 7 L-1 13" fill="none" stroke="#f6d03a" stroke-width="2"/>','<rect x="-3" y="-10" width="6" height="20" fill="#f4efe2"/><path d="M0 -10 Q2 -14 0 -16" stroke="#e0a030" stroke-width="2" fill="none"/>','<ellipse cx="0" cy="0" rx="9" ry="6" fill="#7a6a5a"/><circle cx="8" cy="-4" r="3" fill="#7a6a5a"/>'];
+  const names=['Luck','Tax','Famine','Storm','Inquisition','Plague'];
+  let g=`<circle cx="200" cy="200" r="160" fill="#7b4f24" stroke="#4a2c12" stroke-width="6"/><circle cx="200" cy="200" r="158" fill="none" stroke="#9aa3ab" stroke-width="5"/>`;
+  for(let i=0;i<6;i++){const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180;
+    const x0=200+150*Math.cos(a0),y0=200+150*Math.sin(a0),x1=200+150*Math.cos(a1),y1=200+150*Math.sin(a1);
+    g+=`<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A150 150 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${cols[i]}" stroke="#4a2c12" stroke-width="3"/>`;
+    const mid=(i*60+30)*Math.PI/180,px=200+95*Math.sin(mid),py=200-95*Math.cos(mid);
+    g+=`<g transform="translate(${px.toFixed(1)} ${(py-14).toFixed(1)}) scale(1.1)">${pics[i]}</g>`;
+    g+=`<text x="${px.toFixed(1)}" y="${(py+18).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#2a1a0a" textLength="70" lengthAdjust="spacingAndGlyphs">${names[i]}</text>`}
+  for(let i=0;i<6;i++)for(let j=0;j<WHEEL_SPACES[i];j++){const [cx,cy]=crownPos(i,j);
+    g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="13" fill="#f7f1df" stroke="#6b4a22" stroke-width="1.5"/><path d="M${(cx-6).toFixed(1)} ${(cy+4).toFixed(1)} L${(cx-6).toFixed(1)} ${(cy-3).toFixed(1)} L${cx.toFixed(1)} ${(cy+1).toFixed(1)} L${(cx+6).toFixed(1)} ${(cy-3).toFixed(1)} L${(cx+6).toFixed(1)} ${(cy+4).toFixed(1)} Z" fill="#c9a227"/>`;
+    (W.cr[i]||[]).forEach((q,j)=>{const [fx2,fy2]=crownPos(i,j);
+      g+=`<circle cx="${fx2.toFixed(1)}" cy="${fy2.toFixed(1)}" r="17" fill="${PCOL[q.p]}" stroke="#fff" stroke-width="1.5"/>`})}
+  // the hog: its centre is the sector's middle on a 100 radius; the group slides 400 ms per sector (CSS transform)
+  const hm=(W.at*60+30-90)*Math.PI/180,hx=200+100*Math.cos(hm),hy=200+100*Math.sin(hm);
+  g+=`<g class="wheel-hog" style="transform:translate(${hx.toFixed(1)}px,${hy.toFixed(1)}px);transition:transform .4s"><circle r="23" fill="#f3a6c0" stroke="#7a2a4a" stroke-width="2"/><text y="5" text-anchor="middle" font-size="12" font-weight="bold">Hog</text></g>`;
+  const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','40 40 320 320');s.setAttribute('class','wheel-svg');
+  s.style.cssText='position:absolute;left:40px;top:40px;width:320px;height:320px;pointer-events:none;z-index:2';
+  s.innerHTML=g;$('#world').appendChild(s)}
+// the glow buttons for a crown move: one per sector, on its first free space; the label is 3, or 6 for a lone figure in a two-space sector
+function crownSpots(p){
+  if(!G||!G.whl||!G.cur||!myTurn('fig'))return;
+  const s=sideToAct(),seen=new Set();
+  for(const m of validMoves(s)){
+    if(m.act!=='crown'||m.i==null||seen.has(m.i))continue;seen.add(m.i);
+    const C=G.whl.cr[m.i]||[],[cx,cy]=crownPos(m.i,C.length),pts=C.length===0&&WHEEL_SPACES[m.i]===2?6:3;
+    xpGlowBtn(m,s,cx,cy,xpSvg('wheel'),String(pts),'Put the '+FIGN[m.k]+' on a crown space of this sector',()=>performMove(m,s));
+  }
+  placeOverlay()}
+// step 'wplag': a glow on each follower the moves name, at most the 9 nearest to the board's middle; label 'Home'
+function wplagSpots(){
+  if(!G||!G.wq||!myTurn('wplag'))return;
+  const s=sideToAct(),ms=validMoves(s).filter(m=>m.act==='wplag'&&m.s!=null&&G.sk[m.s]!=null)
+    .map(m=>{const [x,y]=unkey(G.sk[m.s]);return {m,d:Math.hypot(x-1.5,y-1.5)}}).sort((a,b)=>a.d-b.d).slice(0,9);
+  for(const {m} of ms){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Home','Take this follower home',()=>performMove(m,s))}
+  placeOverlay()}
+// the camera shows the whole wheel, the board tiles it sits on, then goes back (called by the tray button data-k 'crown')
+function wheelCam(){tweenView(frameCells([[0,0],[3,3]],GLOWMIN(),CAMMAX()),400)}
+
 // ---------- gold and gliders (switches go and fl) ----------
 // the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
 function goldAns(m){if(UI.moved||!myTurn('gold'))return;buzz(10);performMove(m,sideToAct());markSeen()}
@@ -885,6 +939,8 @@ function xpAI(m,s,end){
     gate:`${who(s)} steps through the magic gate.`,
     spr:`${who(s)} calls the sprite.`,
     acro:`${who(s)} puts an acrobat up.`,
+    crown:`${who(s)} puts a follower on the wheel.`,
+    wplag:`${who(s)} takes a follower home.`,
     pyr:`${who(s)} scores an acrobat stack.`,
     tower:`${who(s)} builds a tower floor.`,
     top:`${who(s)} puts a follower on the tower.`,

@@ -245,7 +245,13 @@ const PAGES=[
                ['line','After the first outbreak tile, everybody puts one flea a turn on a tile beside the fever.'],
                ['line','Figures on that tile go home without points.'],
                ['line','Before you lay a tile, one follower beside the fever may flee along its road, town or field.'],
-               ['line','When regions meet, only the newest outbreak stays alive. When the 18 fleas are used up, the oldest outbreak ends.']]},
+                ['line','When regions meet, only the newest outbreak stays alive. When the 18 fleas are used up, the oldest outbreak ends.']]},
+               {id:'wheel',title:'Wheel of luck',blocks:[
+                ['line','A tile with a wheel mark moves the hog 1, 2 or 3 sectors. The sector where it stops counts at once.'],
+                ['line','Luck: 3 points for you. Tax: each follower in a town brings 1 for each of your followers and each banner there. Famine: each farmer brings 1 for each finished town of its field.'],
+                ['line','Storm: 1 for each follower at home. Inquisition: 2 for each monk. Plague: everybody takes one follower home.'],
+                ['line','Instead of a follower on the tile you may put one on a crown space. When the hog stops there it brings 3, or 6 when it is alone in a sector with two spaces.']]},
+
 
 
 

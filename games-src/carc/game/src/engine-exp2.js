@@ -311,7 +311,7 @@ function wheelTurn(p,n){const W=G.whl;W.at=(W.at+n)%6;const at=W.at;
   lg(`The hog walks ${n} sector${n>1?'s':''} to ${WHEEL_NAMES[at]}: ${WHEEL_TXT[at]}.`,'big');
   const pts=[];for(let s=0;s<G.np;s++)pts.push(wheelPts(s,at,p));
   pts.forEach((v,s)=>{if(v>0){pay(s,v,'extra','wheel');lg(`${P(s).nm} gets ${v} from the wheel.`,'good')}});
-  fx('wheel',{at,pts});
+  fx('wheel',{at,pts,p});
   if(at===5){const q=[];for(let i=0;i<G.np;i++){const s=(p+i)%G.np;if(G.figs.some(f=>f.p===s&&isFol(f.k)))q.push(s)}
     if(q.length){G.wq=q;G.step='wplag';lg('The plague: each seat with a follower on the map sends one home, from the active seat on.','bad');return}}
   wheelCrowns(at)}
