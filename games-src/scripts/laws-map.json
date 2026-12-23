@@ -665,10 +665,10 @@
    "legal": "if(G.q)return G.q.opts.map(function(o,i){return {t:'ans',i:i}});var f=allPawns().filter(function(p){return !placedIds().has(p.id)});for(var n=0;n<f.length;n++){var l=__jobs(f[n].id);if(l.length)return l}return [{t:'start'}]",
    "rival": "null",
    "hint": "if(G.q)return {t:'ans',i:Math.max(0,aiChoose(G.q.title,G.q.opts,P(G.q.who),G.q))};return {t:'plan'}",
-   "apply": "if(m.t==='ans'){answer(m.i);return 0}if(m.t==='place'){var w=place(m.pid,m.type,m.tgt,m.alt);if(w)throw new Error(w);return 0}if(m.t==='plan'){UI.sim=0;var r=UI.pause;UI.sim=1;aiPlan(G.chars.filter(function(c){return !c.dead}).map(function(c){return c.i}))}var e=startActions();if(e&&!G.q&&!G.over){clearPlan();throw new Error(e)}return 0",
+   "apply": "if(m.t==='ans'){answer(m.i);return 0}if(m.t==='place'){var w=place(m.pid,m.type,m.tgt,m.alt);if(w)throw new Error(w);return 0}if(m.t==='plan'){var d=ideas()[0];if(d){clearPlan(G.chars.map(function(c){return c.i}));for(var i=0;i<(d.pile||0);i++)pileAdd(1);d.acts.forEach(function(a){a.pw.forEach(function(p){place(p,a.type,a.tgt,a.alt||0)})})}if(allPawns().some(function(p){return !placedIds().has(p.id)}))suggestPlan()}var e=startActions();if(e&&!G.q&&!G.over){clearPlan();throw new Error(e)}return 0",
    "over": "!!G.over",
    "won": "!!G.over&&!!G.over.win",
-   "note": "Co-operative game: the random player places each pawn on a random allowed job; the hint is the game's own day planner."
+   "note": "Co-operative game: the random player places each pawn on a random allowed job; the hint is the first of the plans behind the game's Hint button, free pawns filled by its Suggest."
   }
  },
  "doorkick-dungeon": {
