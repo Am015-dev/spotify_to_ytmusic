@@ -29,10 +29,9 @@ var OTUT = (function () {
     throw new Error('no ' + c);
   }
   function putCell(G, cell, c) { if (G.board[cell] === c) return; var old = G.board[cell]; G.board[cell] = null; G.board[cell] = pull(G, c, [cell]); if (old) G.bag.push(old); }
-  function topUp(G, spec) { var P = G.pl[0], got = []; Object.keys(spec).forEach(function (c) { var n = 0; while (P.t[c] < spec[c]) { pull(G, c); P.t[c]++; n++; } if (n) got.push(n + ' ' + NM[c]); }); if (T && got.length) T.gift = 'For this lesson you get ' + got.join(' and '); }
+  function topUp(G, spec) { var P = G.pl[0], got = []; Object.keys(spec).forEach(function (c) { var n = 0; while (P.t[c] < spec[c]) { pull(G, c); P.t[c]++; n++; } if (n) got.push(n + ' ' + NM[c]); }); if (T && got.length) T.gift = 'Lesson gift: ' + got.join(' and '); }
   // the colours the lesson's ring still needs
   function lacking() { var P = U.G.pl[0], c = E.card(TARGET).c, b = E.bonuses(P); return Object.keys(c).filter(function (k) { return c[k] - (b[k] || 0) > P.t[k]; }); }
-  function an(n) { return (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n; }
   function trim(G) { var P = G.pl[0]; while (E.tokens(P) > 8) { var c = ['p', 'r', 'w', 'u', 'g', 'k'].filter(function (k) { return P.t[k] > 0; })[0]; if (!c) break; P.t[c]--; G.bag.push(c); } }
   function scrolls(G, mine) { G.pl[0].fav = mine; G.pl[1].fav = 0; G.fav = 3 - mine; }
   function pluck(G, id) {
@@ -242,7 +241,7 @@ var OTUT = (function () {
     if (s.key === 'fav' && s.ticks[0]) gs = 'Now take gems or buy';
     if (s.key === 'win') gb = 'Points ' + E.points(U.G.pl[0]) + '/20 · Crowns ' + E.crowns(U.G.pl[0]) + '/10';
     if (s.practice) { var hm = !U.G.over && hint(); gs = U.G.over ? (U.G.over.winner === 0 ? 'You won!' : 'Your rival won') : { take: 'Take the ringed gems', buy: 'Buy the ringed jewel', reserve: 'Gold first, then the ringed jewel', refill: 'Tap Refill' }[hm && hm.t] || 'Tap the ringed piece'; gb = U.G.over ? 'Tap End' : 'Practice: any move is fine'; }   // phone: the ring shows where, the bar says what
-    if (s.key === 'take' && T.warn) { gs = T.warn; gb = 'Nothing was taken. Pick again'; }
+    if (s.key === 'take' && T.warn) { gs = T.warn; gb = 'That does not pay. Nothing taken'; }
     if (T.gift) gb = T.gift;
     U.guide = { say: gs, sub: gb };
     phoneBar();
@@ -282,7 +281,7 @@ var OTUT = (function () {
         var s = STEPS[step]; if (!s || s.key !== 'take' || !isMain(m)) return true;
         var need = lacking(), got = m.t === 'take' ? m.cells.map(function (c) { return U.G.board[c]; }) : [], miss = need.filter(function (c) { return got.indexOf(c) < 0; });
         if (!miss.length) return true;
-        T.warn = 'These do not pay for the ring: you still need ' + miss.map(function (c) { return an(NM[c]); }).join(' and '); U.sel = []; U.mode = null; U.resGold = null; setTimeout(function () { UI.render(); }, 0); return false;
+        T.warn = 'Not yet: you need ' + miss.map(function (c) { return NM[c]; }).join(' and '); U.sel = []; U.mode = null; U.resGold = null; setTimeout(function () { UI.render(); }, 0); return false;
       },
       onMove: function (m, ev) {
         if (ev && ev.p === 1) return;   // the rival's moves never advance a lesson
