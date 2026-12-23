@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1197 rows of the box lists need pictures (**FLOW**), 278 are not clear from their name (**?**, the builder decides), 712 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1155 rows of the box lists need pictures (**FLOW**), 268 are not clear from their name (**?**, the builder decides), 721 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -75,9 +75,9 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | eternal-decks | Base box: stage F | base-f | 1 | 1 card picture | 4 |  |  |
 | eternal-decks | Base box: Dusk versions of A to E | base-plus | 1 | 1 card picture | 1 |  |  |
 | eternal-decks | Base box: Practice, Solo, story, titles | base-modes | 2 | 1 card picture, 1 board or map | 1 |  |  |
-| final-approach | Postcard airports | x1 | 15 | 14 card picture, 1 board or map |  |  |  |
-| final-approach | Return visits | x2 | 5 | 4 card picture, 1 board or map |  |  |  |
-| final-approach | Rough Air | x3 | 30 | 23 card picture, 4 board or map, 3 token picture | 10 |  |  |
+| final-approach | Postcard Airports | x1 |  |  |  |  |  |
+| final-approach | Return Visits | x2 |  |  |  |  |  |
+| final-approach | Rough Air | x3 | 8 | 7 token picture, 1 board or map |  | 5 |  |
 | sands-of-qamar | Three more djinns (promo cards) | x1 | 4 | 3 card picture, 1 person or creature |  |  |  |
 | sands-of-qamar | The Crafters | x2 | 18 | 12 card picture, 4 tile, 2 person or creature | 2 |  |  |
 | sands-of-qamar | The Cutpurses (mini box) | x3 | 3 | 3 card picture |  |  |  |
@@ -237,7 +237,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | nebula-aces | Wave 5 | x9 | 8 | 7 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Wave 6, third side | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 | 3 |  |
 | nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
-| nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 |  |  |
+| nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 | 4 |  |
 | nebula-aces | Second core set | x13 | 6 | 5 card picture, 1 figure (3D source) | 3 |  |  |
 | nebula-aces | Wave 8 | x14 | 21 | 20 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Large ship: brood carrier | x15 | 9 | 8 card picture, 1 figure (3D source) | 3 |  |  |

@@ -233,28 +233,28 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x12: Wave 7
 
-15 rows need pictures. Prompts ready: 0. Pictures in: 0.
+15 rows need pictures. Prompts ready: 4. Pictures in: 0. Prompt cards: `exp-x12-barge`, `exp-x12-bulwark`, `exp-x12-jackal`, `exp-x12-mule`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Barge, Jackal, Mule, Bulwark | 4 |  | missing |
-| **FLOW** | Ship models in the box set | 4 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 4 |  | missing |
-| **FLOW** | New pilot cards, Barge | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Midge | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Jackal | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Mule | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Bulwark | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New bomb upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New torpedo upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New turret upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| ? | New ship classes (model, stats): Barge, Jackal, Mule, Bulwark | 4 |  | in |
+| **FLOW** | Ship models in the box set | 4 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 4 |  | in |
+| **FLOW** | New pilot cards, Barge | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Midge | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Jackal | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Mule | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Bulwark | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New bomb upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New torpedo upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New turret upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 4 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x13: Second core set

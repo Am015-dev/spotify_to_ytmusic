@@ -78,10 +78,10 @@ Things and rules: how many are in with the published number and function. A box 
 | eternal-decks | Base box: stage F | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: Dusk versions of A to E | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: Practice, Solo, story, titles | 2 of 3 | 2 of 4 | 0 | 0 | 3 | 0 | incomplete |
-| final-approach | The base game | 48 of 52 | 33 of 36 | 3 | 4 | 0 | 0 | incomplete |
-| final-approach | Postcard airports | 0 of 15 | 0 of 4 | 0 | 0 | 19 | 0 | not started |
-| final-approach | Return visits | 0 of 5 | 0 of 3 | 0 | 0 | 8 | 0 | not started |
-| final-approach | Rough Air | 0 of 42 | 0 of 23 | 0 | 0 | 63 | 2 | not started |
+| final-approach | The base game | 53 of 55 | 33 of 36 | 0 | 4 | 0 | 1 | incomplete |
+| final-approach | Postcard Airports | 15 of 15 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
+| final-approach | Return Visits | 5 of 5 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
+| final-approach | Rough Air | 39 of 42 | 21 of 23 | 0 | 5 | 0 | 0 | incomplete |
 | sands-of-qamar | The base game | 22 of 26 | 39 of 41 | 0 | 6 | 0 | 0 | incomplete |
 | sands-of-qamar | Three more djinns (promo cards) | 3 of 4 | 4 of 4 | 0 | 0 | 0 | 1 | incomplete |
 | sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
@@ -267,7 +267,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 5 | 10 of 12 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 6, third side | 20 of 22 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
-| nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
+| nebula-aces | Wave 7 | 17 of 19 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Second core set | 0 of 11 | 0 of 5 | 0 | 0 | 15 | 1 | not started |
 | nebula-aces | Wave 8 | 0 of 25 | 0 of 4 | 0 | 0 | 28 | 1 | not started |
 | nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
