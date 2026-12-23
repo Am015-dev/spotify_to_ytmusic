@@ -92,9 +92,9 @@
       { kind: 'hold', sel: '#ob #pshop .obc', ms: 700, name: 'hold a card', state: function () { return { big: document.getElementById('obcard').classList.contains('on'), own: owned() }; },
         expect: function (a, b) { return (b.big && b.own === a.own) || (!b.big ? 'show the big card' : 'a hold bought the card'); } },
       { kind: 'fn', name: 'big card gone after release, nothing bought', fn: function () { return !document.getElementById('obcard').classList.contains('on') || 'big card stayed'; } },
-      { kind: 'play', name: 'tap the card (touch: twice): it is bought', settleMs: 12000,
+      { kind: 'play', name: 'tap the card, then its Buy button: it is bought', settleMs: 12000,
         snap: function () { var q = cur(); return { en: q.en, cards: q.cards.slice(), mk: G.market.slice(), shown: GXS.num('header.gx-bar .pchip.me .e'), ph: G.phase }; },
-        steps: [{ sel: '#KSEL', until: function () { return cur().cards.indexOf(window.__id) >= 0; }, max: 3 }],
+        steps: [{ sel: '#KSEL' }, { sel: '#obcard [data-obbuy]', until: function () { return cur().cards.indexOf(window.__id) >= 0; }, max: 1 }],
         idle: function () { return !UI.busy && !UI.choice && !(G.q && G.q.length); },
         verify: function (b, a) {
           var q = cur(); if (b.en - a.en !== window.__cost) return 'energy ' + b.en + ' -> ' + a.en + ' but the card costs ' + window.__cost;

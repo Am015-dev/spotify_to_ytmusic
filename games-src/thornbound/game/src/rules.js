@@ -7,6 +7,7 @@ const card=(f,k,w)=>{const b=DD.BASIC[k],fac=Object.keys(FK).find(x=>FK[x]===f);
   return TBKit.card({faction:f,title:DD.BASICNAMES[fac][k],value:b.s,cost:null,type:ARCH_TYPE[b.ar]||'unit',typeLabel:ARCH_LBL[b.ar]||'Card',art:'c_'+f+'_'+k,img:'c_'+f+'_'+k,text:b.txt,tag:[b.v&&b.v+' vote'+(b.v>1?'s':''),b.l&&b.l+' lore'].filter(Boolean).join(' · ')||undefined},w||64)};
 const C=(k,f)=>()=>card(f||me(),k),road=n=>()=>TBKit.card(kcSpec(n),64),back=()=>TBKit.cardBack(me(),64),H=(k,a)=>()=>HP[k](a);
 const places=[0,1,2,3,4,5];
+const X=k=>()=>'<svg width="56" height="56" viewBox="-30 -30 60 60">'+XICON[k]+'</svg>';
 const exClash=()=>{const pawn=(col,t)=>pawnSVG(col,t,56),num=(n,l)=>`<div style="text-align:center;font-weight:700;font-size:15px;color:#231a10">${l}<br><span style="font-size:34px;line-height:1.1">${n}</span></div>`,F=TBKit.FACTIONS;
   return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;line-height:1.2"><div style="display:flex;align-items:center;gap:2px">${card('heath',7,84).outerHTML}<div>${pawn(F.heath.main,'+1')}<br>${pawn(F.heath.main,'+1')}</div></div>${num(7,'You')}${num(6,'Rival')}${card('lantern',9,84).outerHTML}</div>`};
 const PAGES=[
@@ -169,6 +170,42 @@ const PAGES=[
   ['line','Win, and you get a trophy. The Bite sets its kind. Your lead sets its metal: 10 bronze, 15 silver, 20 gold.'],
   ['line','Score: your lead times the Bite, when the Bite is 1 or more.'],
   ['line','With 2 or 3 players it can join as a rival. Or all play against it: then everybody must end ahead of it.']]},
+ {id:'season',title:'Strange Season: new pieces',blocks:[
+  ['line','Switch parts on in the set-up. Each one works alone or with the others.'],
+  ['row',X('market'),'Visit','The Market and the Ferry stand on a place. Claim it, and you may visit them instead of the normal reward.'],
+  ['line','The Herald bonus is paid in any case. Only one visit for each claim.'],
+  ['line','In Winter they move on: one region down, to the other side. From the South they go to the North.'],
+  ['line','<b>The Night Map.</b> The six places stand in new spots, two in each region. Everything else stays.'],
+  ['line','The Bramble never visits. It takes the normal reward.']],size:[56,64]},
+ {id:'market',title:'The Walking Market',blocks:[
+  ['row',X('market'),'Visit it','Take all Influence on its card. Then take one road card.'],
+  ['row',road(1),'It works for you','The card lies on the Market. It needs no card under it. Nobody can steal it.'],
+  ['line','The Market has two spaces for all players. Both full? Your card replaces one of them.'],
+  ['line','A card with a <b>Bold</b> text works at once. It needs no bid card.'],
+  ['line','Winter: 1 Influence more on its card, 2 if nobody came. And 1 on the place it leaves: whoever claims that place takes it.']],size:[60,86]},
+ {id:'ferry',title:'The Sky Ferry',blocks:[
+  ['row',X('ferry'),'Visit it','Take 1 Influence or 1 Lore. Then choose one of its crew: the card goes to your hand.'],
+  ['line','A crew card is an <b>Ally</b>. It is yours for the rest of the game, like your own cards.'],
+  ['line','Three of the four crew members are on board. Nobody knows who is missing.'],
+  ['row',X('ferry'),'The ship itself','No crew left? The next visitor gets the ship. You may also ready one used Tactic.'],
+  ['line','The ship is a Supporter with 3 Strength. In Spring you send it to a region. In Winter it always comes home.']],size:[56,64]},
+ {id:'light',title:'The Leaning Light',blocks:[
+  ['row',X('light'),'You must climb it','Claim its place, and you get charms instead of the normal reward.'],
+  ['step','<b>Door.</b> Take one secret charm. Stop here, or go on.'],
+  ['step','<b>Stairs.</b> Look at two. Keep one, give the other to a rival.'],
+  ['step','<b>Top.</b> Pay 1 Influence. Take three. Then discard two of your charms.'],
+  ['step','<b>Move it.</b> Put the Light on a place in another region.'],
+  ['line','<b>Charms</b> go on your own hidden cards in Spring, at most two on a card. They work when the card is turned up, and leave with it.']],size:[56,64]},
+ {id:'strange',title:'Strange Kingdom Cards',blocks:[
+  ['row',road(57),'A new deck','30 cards: 5, 10 or 15 strange ones, the rest from the 51 you know. All shuffled.'],
+  ['row',road(52),'Stronger, wilder','They change rules: more road cards, burned bids, blank regions. Read a card before you bid for it.'],
+  ['line','More strange cards make a wilder game. Start with 5.'],
+  ['line','A card you take from a rival with them becomes your <b>Ally</b>: it is yours for the rest of the game.']],size:[60,86]},
+ {id:'beasts',title:'Great Creatures',blocks:[
+  ['row',X('nobility'),'A second Herald','Place it after your Herald, on another place. It earns and loses like a Herald.'],
+  ['row',X('uprising'),'Its card','Lose a Clash where it stands, and its card comes to your hand. Strength 13.'],
+  ['row',X('gathering'),'Win with it','Card and piece in the same region, and you win: 1 Influence and 1 Lore more.'],
+  ['line','In Winter the card goes back, unless it is still in your hand.']],size:[56,64]},
  {id:'about',title:'About this version',blocks:[
   ['line','Every place, Council, faction card and Kingdom Card has the published function and numbers.'],
   ['line','The names, sentences and pictures are our own.'],

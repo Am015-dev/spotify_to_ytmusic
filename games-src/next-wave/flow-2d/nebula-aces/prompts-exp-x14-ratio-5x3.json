@@ -1,0 +1,28 @@
+{
+ "box": "x14",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x14-homestead",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A wide faceted family freighter with a stepped deck, a round glass nose cabin, a roof turret and four engines. Cream hull, orange trim."
+  ],
+  [
+   "exp-x14-skiff",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A stub-nosed little shuttle with two engine pods on high shoulders. Cream hull, orange trim."
+  ],
+  [
+   "exp-x14-scow",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A broad half ring of a ship, the cabin on one arm, the engines in the bend, a small turret. Bronze and brown hull, green trim."
+  ],
+  [
+   "exp-x14-lurker",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A tall narrow hunter with a hooded head, two folded arms and stacked engines. Bronze and brown hull, green trim."
+  ],
+  [
+   "exp-x14-seed",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A small round fighter between two hooked blades that reach far forward. Black and dark grey hull, white edges, red lamps."
+  ]
+ ]
+}

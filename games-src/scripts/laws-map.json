@@ -132,17 +132,21 @@
   "skip": "^(menu|hint|rules|diary)"
  },
  "short-fuse": {
-  "play": "Job 1 with two computer mates, Normal",
   "start": [
-   "Play",
-   "Go"
+   "[data-a=\"start\"]"
   ],
+  "play": "Play: job 1, a crew of three (you and two computer mates on Normal)",
   "line": "#say",
-  "lit": ".glow",
-  "go": "#tray button",
-  "mine": "decider()===0&&!UI.brief",
-  "move": "[G.turn,G.actor,(G.log||[]).length]",
-  "over": "!!G.over",
+  "lit": "#tb .tile.glow,#tb .plate.glow",
+  "can": "#tb .eqk.glow",
+  "go": "#tray .chip,#mine .chip",
+  "pop": "#cover:not([hidden]) .card2",
+  "popline": ".bgoal",
+  "pri": ".go",
+  "skip": "^(menu|hint|undo|notes|✕)",
+  "mine": "!!G&&UI.started&&!G.over&&!UI.brief&&!!UI.V&&decider()===UI.V.seat",
+  "move": "[G.turn,(G.hist||[]).length]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "setSeed(seed);newGame({np:3,mission:1,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});return {}",
    "mine": "sideToAct()===0",
@@ -200,20 +204,21 @@
   }
  },
  "stitchwise": {
-  "play": "Play the easy computer",
+  "play": "Play: the base game against one computer player on Normal, no extra box",
   "start": [
-   "Play",
-   "Play the easy",
-   "Start"
+   "[data-a=start]",
+   "#start .menu .btn.go"
   ],
   "line": "#rvrest,#prompt",
-  "lit": ".glow,.can",
-  "can": "#quilt .qc",
-  "canIf": "UI.sel>=0||!!G.pend",
-  "go": "#rvrest,#dock button.btn",
-  "mine": "swWho(G)===0&&!UI.busy||!!document.querySelector('#rvrest')",
-  "move": "[G.turns]",
-  "over": "!!G.over",
+  "lit": "#offers .offer.can,#quilt .qc.lg,#quilt .qc.tgt",
+  "go": "[data-a=adv],[data-a=rot],[data-a=flip],[data-a=sew],#rvrest",
+  "pri": "[data-a=sew],#rvrest",
+  "pop": "#goalcard",
+  "popline": "h2",
+  "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&!UI.goal&&!UI.busy&&!UI.rest&&isHuman(swWho(G))",
+  "move": "[G&&G.turns]",
+  "state": "[G,UI.sel,UI.o,UI.gx,UI.gy]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "return {G:swNew({seed:seed,first:seed%2})}",
    "mine": "swWho(S.G)===0",
@@ -223,10 +228,7 @@
    "apply": "swApply(S.G,m);return 0",
    "over": "!!S.G.over",
    "won": "swWinner(S.G)===0"
-  },
-  "pop": "#goalcard",
-  "state": "[G,UI.sel,UI.gx,UI.gy,UI.o]",
-  "skip": "^(menu|hint|rules|cancel)"
+  }
  },
  "emberclimb": {
   "play": "Play: Garrick, Real rules",
@@ -257,19 +259,20 @@
   "goWaits": false
  },
  "crown-city-smash": {
-  "play": "Play now (three computer monsters)",
   "start": [
-   "▶ Play",
-   "▶ Let"
+   "[data-start=\"solo\"]"
   ],
-  "line": "#bpcln,#bline,#prompt",
-  "lit": ".glow,.ptile.can,.ok",
-  "can": "#dice .die",
-  "canIf": "G.phase==='roll'",
-  "go": "#pacts button,#choice button,#aiwait button,#aiwait > span,#aiwait > b",
-  "mine": "(humanTurn()&&!UI.busy&&!UI.pending&&!(BF.spin&&bfNow()<BF.spin.end)&&!UI.choice)||!!UI.wait||!!UI.choice&&UI.choice.who===0",
-  "move": "[G.active,(G.log||[]).length,G.phase]",
-  "over": "!!G.winner",
+  "play": "Play now: you against three computer monsters",
+  "line": "#ob #obline #bpcln:not([hidden]),#ob #obline #bline:not(.hid)",
+  "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
+  "go": "#pacts .btn",
+  "pop": "#choice:not(.hidden),#obcard.on",
+  "popline": ".aim,h2,h3",
+  "skip": "^(menu|hint|undo|new here)",
+  "pri": ".primary",
+  "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
+  "move": "[G.round,G.active,G.phase]",
+  "over": "!!G&&!!G.winner",
   "sim": {
    "setup": "window.__Q=[];window.setTimeout=function(f){__Q.push(f);return 0};window.clearTimeout=function(){};window.setInterval=function(){return 0};schedule=function(){};aiWait=function(){return false};render=function(){};try{ANIM=0;AIDELAY=0}catch(e){}",
    "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {}",
@@ -282,7 +285,8 @@
    "won": "G.winner==='P1'",
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
   },
-  "goWaits": false
+  "can": "#pshop .obm",
+  "query": "&gfx=low"
  },
  "hollowbough": {
   "play": "Play: a whole game against one computer player, all extra boxes off",

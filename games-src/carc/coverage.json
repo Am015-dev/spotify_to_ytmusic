@@ -1566,7 +1566,7 @@
      "state": "part",
      "test": "x9-test.js, x11-test.js",
      "source": "BOOK",
-     "note": "all in except the shepherd (x34) and the capital (x5)"
+     "note": "all in except the capital (x5)"
     },
     {
      "rule": "With x41",
@@ -2244,7 +2244,7 @@
      "state": "part",
      "test": "x17-test.js",
      "source": "BOOK",
-     "note": "all in except the showmaster (x41) and vineyard extras (x34)"
+     "note": "all in except the showmaster (x41)"
     },
     {
      "rule": "With x3",
@@ -3152,71 +3152,73 @@
     {
      "what": "Land tiles",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "note": "8 faces from the public rules, 10 faces ours"
     },
     {
      "what": "of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Flock tokens",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 1 sheep",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 2 sheep",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 3 sheep",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 4 sheep",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: wolf",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bag",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "the draw is random"
     },
     {
      "what": "Shepherds",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -3225,104 +3227,105 @@
      "rule": "Place a follower",
      "change": "Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Joined flocks",
      "change": "Wolf empties all; driving home pays every shepherd of the field the whole total",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Closed field",
      "change": "A field fully closed by roads and towns drives home at once",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Flocks still out score 0",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Draw a tile",
      "change": "A hill tile gets a second unseen tile under it (that tile is out of the game)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Majority",
      "change": "Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery 9",
      "change": "+3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x2/x3/x11/x41",
      "change": "Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "x34-test.js",
+     "source": "BOOK",
+     "note": "all in; the showmaster is in the engine, his box is not offered yet"
     },
     {
      "rule": "With x7",
      "change": "Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x9",
      "change": "Shepherds cannot be captured",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x11",
      "change": "No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x17",
      "change": "Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     }
    ]
