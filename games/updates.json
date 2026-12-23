@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "game": "wickdeep",
+  "title": "25 adventures on the road",
+  "items": [
+   "25 adventures as one campaign",
+   "22 town events",
+   "A helper that finishes rooms"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "rampart-and-vine",
   "title": "Second river and gift cards",
   "items": [
