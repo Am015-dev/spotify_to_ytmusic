@@ -7,7 +7,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } e
   const b = await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }), ph = SIZE === 'phone';
   const ctx = await b.newContext({ viewport: ph ? { width: 402, height: 724 } : { width: 2048, height: 1146 }, hasTouch: ph, isMobile: ph }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message)); const url = 'file://' + path.join(__dirname, '..', 'onyx-atelier.html');
-  await p.goto(url); await p.evaluate(g => { localStorage.clear(); localStorage.setItem('oa_seen', '1'); if (g) localStorage.setItem('oa_glass', '1'); }, GLASS === 'glass'); await p.reload(); await p.evaluate(() => { window.AIDELAY = 0; });
+  await p.goto(url); await p.evaluate(g => { localStorage.clear(); localStorage.setItem('oa_seen', '1'); if (!g) localStorage.setItem('oa_extras', '0'); }, GLASS === 'glass'); await p.reload(); await p.evaluate(() => { window.AIDELAY = 0; });
   const tap = async s => { const l = p.locator(s).first(); if (ph) await l.tap({ timeout: 4000 }); else await l.click({ timeout: 4000 }); };
   const shot = async n => { if (OUT) await p.screenshot({ path: OUT + '/' + n + '.png' }); };
   if (WHAT === 'facts') {
@@ -20,7 +20,7 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } e
     ok(r.r === '2' && r.p === '1' && r.tot === '3/10', "the rival's tokens are on show"); ok(r.resb === '2/3' && r.count && !r.leak, 'kept jewels are secret: only their number is shown');
     ok(r.rubyJewels === 2 && r.rubyPts === '1' && r.blue === '+2', 'bought jewels lie under their colour with points and bonus'); ok(/\/10/.test(r.crowns), 'crowns are always visible');
   } else {
-    if (WHAT === 'two') { await tap('[data-lv=two]'); await tap('#title [data-t=play]'); } else { await tap('[data-lv=normal]'); await p.evaluate(s => { OA_TEST.newGame('normal', +s, 0, localStorage.getItem('oa_glass') === '1'); }, SEED); }
+    if (WHAT === 'two') { await tap('[data-lv=two]'); await tap('#title [data-t=play]'); } else { await tap('[data-lv=normal]'); await p.evaluate(s => { OA_TEST.newGame('normal', +s, 0, localStorage.getItem('oa_extras') !== '0'); }, SEED); }
     const seen = {}; let turns = 0, passes = 0, moves = 0, stuck = 0;
     for (; moves < 900;) {
       const st = await p.evaluate(() => { const U = OA_TEST.U, G = U.G; return { over: G.over, pass: !!document.querySelector('#pass'), me: G.turn === 0 && !U.busy, h: G.pend && G.pend.h, who: G.who, n: G.n }; });

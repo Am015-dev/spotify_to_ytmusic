@@ -17,7 +17,7 @@ yes = measured and kept. Everything else says what breaks it.
 | lantern-dive | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | 1 of 90 rows of the base box open, first: A failure nobody could have avoided is not counted: swap job |
 | meadowfold | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | nebula-aces | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "Combinations of expansions" half built: write offered true or false |
-| ochre-horizon | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
+| ochre-horizon | **yes** | **yes** | **yes** | **yes** |
 | onyx-atelier | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | perch-and-plume | laptop: 36 jumps over 700 px, median 814 px; phone: 24 jumps over 362 px, median 252 px | not measured (10 pictures shown to a stranger) | **yes** | box "Old World birds" half built: write offered true or false; box "Southern Isles" half built: write offered true or false; box "Eastern birds, pairs and big table" half built: write offered true or false; box "Southern Garden hummingbirds" half built: write offered true or false |
 | rampart-and-vine | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "Crown and outlaw" half built: write offered true or false; box "The wyrm and the lady" half built: write offered true or false; box "Watch keeps and hostages" half built: write offered true or false; box "Abbeys and reeves" half built: write offered true or false |
@@ -25,14 +25,14 @@ yes = measured and kept. Everything else says what breaks it.
 | sands-of-qamar | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | shipwreck-isle | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The Survey Ship" half built: write offered true or false |
 | short-fuse | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "Upright wires and end wires kit" half built: write offered true or false |
-| stitchwise | laptop: 46 jumps over 700 px, median 1125 px; phone: 22 jumps over 362 px, median 241 px | **yes** | **yes** | **yes** |
+| stitchwise | **yes** | **yes** | touches without a choice: 27.5 % (under 25) | **yes** |
 | sunglaze | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
-| thornbound | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | 25 of 66 rows of the base box open, first: Solo: opponent faction cards (12 basic, 8 advanced) |
+| thornbound | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | tidewake | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | twin-thrones | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | vale-of-banners | **yes** | **yes** | **yes** | **yes** |
-| via-tessera | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
-| vinegrave | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The second story and two more temples" half built: write offered true or false |
+| via-tessera | laptop: 16 jumps over 700 px, median 389 px; phone: 8 jumps over 362 px, median 195 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
+| vinegrave | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "The second story and two more temples" half built: write offered true or false; box "Night and day temples" half built: write offered true or false |
 | wickdeep | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | 11 of 426 rows of the base box open, first: Modifier cards |
 | wildhaven | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | wildmark | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "Rare Visitors (small card pack)" half built: write offered true or false; box "Waymarks (the big box)" half built: write offered true or false |
