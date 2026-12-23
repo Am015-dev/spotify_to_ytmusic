@@ -289,7 +289,7 @@ function exDoAction(s,act,arg,rec,k){if(ACTS[act])return ACTS[act](s,arg,rec,k);
   // Wing Leader (Squad Leader): the chosen ship may take any 1 free action [#12]
   if(act==='SL'){const t=ship(arg);if(!t)return false;rec();mark('lead');lg(s.side,`${sname(s)} orders ${sname(t)} to act.`);offerFree(t,a=>a.a!=='SL','lead',`${t.name}: free action`,`${s.name} (Wing Leader) lets ${t.name} take 1 free action.`,()=>k());return true}
   // Snap Roll: a free barrel roll (large bases too), stress without the icon, then the owner may remove 1 enemy lock
-  if(act==='EH'){const o=rollOptions(s)[arg];if(!o)return false;rec();s.doneR.push('BR');mark('eh');const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(!onBar(s,'BR'))addStress(s);if(o.bk){mark('lira');addStress(s)}
+  if(act==='EH'){const o=rollOptions(s)[arg];if(!o)return false;rec();s.doneR.push('BR');mark('eh');const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(!onBar(s,'BR'))addStress(s);if(o.bk&&!o.free){mark('lira');addStress(s)}
     lg(s.side,`${sname(s)} snap-rolls.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});
     const ls=enemiesOf(s).filter(e=>e.tl===s.id||e.tl2===s.id);const drop=e=>{if(e){if(e.tl===s.id)e.tl=null;else e.tl2=null;lg(s.side,`${sname(s)} shakes ${sname(e)}'s lock.`)}k()};
     if(!ls.length){k();return true}
@@ -328,10 +328,10 @@ function attackFocus(s,d,k){spendFocus(s,()=>{if(!up(s,'u_agro')||lockOn(s,d)||!
 function exRattle(s,d,k9){const A=G.atk,k=()=>hkSeq('defRolled',k9,s,d,A);if(!up(s,'u_rattle')||!lockOn(s,d)||!A.def.length)return k();const go=l=>{if(!l||!l.length)return k();mark('rattle');dropLock(s,d);for(const i of l){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} must reroll ${l.length} (${diceText(A.def)}).`);exLockSpent(s,k)};
   if(isHuman(s.side))return pickDice(s.side,'def','Rattler: spend your lock, reroll their dice',A.def.map((f,i)=>i),99,go);
   go(cnt(A.dice,'hit')+cnt(A.dice,'crit')?A.def.map((f,i)=>i).filter(i=>A.def[i]==='evade'||A.def[i]==='focus'&&d.focus):null)}
-// Crack Shot: the last word before the dice are compared
+// Parting Word: the last word before the dice are compared
 function exCrack(k){const A=G.atk,s=ship(A.a),d=ship(A.d);if(!(upT(s,'u_crack')&&cnt(A.def,'evade')&&arcReach(s,B(s),d,B(d),'F')))return k();const sum=()=>{const r=preview(A);return r.hits+r.crits},a=sum(),i=A.def.indexOf('evade');A.def[i]='blank';const gain=sum()>a;A.def[i]='evade';if(!gain)return k();
-  const go=()=>{useUp(s,'u_crack');mark('crack');A.def.splice(A.def.indexOf('evade'),1);lg(s.side,`${sname(s)} cancels 1 dodge with a crack shot.`);k()};
-  if(isHuman(s.side))return ask(s.side,'crack','Crack Shot',`Discard this card to cancel 1 dodge of ${d.name}?`,[{k:'y',l:'Cancel 1 dodge'},{k:'n',l:'Keep the card'}],x=>x==='y'?go():k());go()}
+  const go=()=>{useUp(s,'u_crack');mark('crack');A.def.splice(A.def.indexOf('evade'),1);lg(s.side,`${sname(s)} cancels 1 dodge with a parting word.`);k()};
+  if(isHuman(s.side))return ask(s.side,'crack','Parting Word',`Discard this card to cancel 1 dodge of ${d.name}?`,[{k:'y',l:'Cancel 1 dodge'},{k:'n',l:'Keep the card'}],x=>x==='y'?go():k());go()}
 // Grosh Varl: 1 crit becomes 2 hits
 function exGrosh(s,r,k){if(!pilotHas(s,'grosh')||r.crits<1)return k();const go=()=>{r.crits--;r.hits+=2;mark('grosh');lg(s.side,`${sname(s)} trades 1 crit for 2 hits.`);k()};
   if(isHuman(s.side))return ask(s.side,'grosh',s.name,'Cancel 1 crit to add 2 hits?',[{k:'y',l:'2 hits instead'},{k:'n',l:'Keep the crit'}],a=>a==='y'?go():k());go()}
@@ -454,7 +454,7 @@ function exAMods(out){const A=G.atk,s=ship(A.a),d=ship(A.d);const hex=pilotHas(d
   if(pilotHas(s,'halden')&&s.stress>0&&cnt(A.dice,'focus'))out.push({k:'halden',l:`${s.name}: focus → hits`,d:'Remove 1 stress token: all focus results become hits.'});
   if(!hex&&pilotHas(s,'dorn')&&!A.used.includes('dorn')&&any&&nearFoes(s))out.push({k:'dorn',l:`${s.name}: reroll ${nearFoes(s)>1?'up to '+nearFoes(s):'1 die'}`,d:'Reroll 1 die for each enemy at range 1.'});
   if(!hex&&upT(s,'u_calc')&&s.focus>0&&!quelled(s)&&cnt(A.dice,'focus')&&!A.used.includes('calc'))out.push({k:'calc',l:'Cold Calculation: focus → crit',d:'Spend a focus token: 1 focus result becomes a crit.'});
-  if(!hex&&upT(s,'u_wired')&&s.stress&&!A.used.includes('wired')&&rerollPool('wired').length)out.push({k:'wired',l:'Wired: reroll focus results',d:'While stressed, reroll any focus results.'});
+  if(!hex&&upT(s,'u_wired')&&s.stress&&!A.used.includes('wired')&&rerollPool('wired').length)out.push({k:'wired',l:'Live Nerves: reroll focus results',d:'While stressed, reroll any focus results.'});
   if(!hex&&up(s,'u_guide')&&s.focus>0&&!quelled(s)&&blanks&&!A.used.includes('guide'))out.push({k:'guide',l:'Weapon Guidance: blank → hit',d:'Spend a focus token: 1 blank becomes a hit.'});
   if(pilotHas(s,'rafe')&&s.focus>0&&cnt(A.dice,'focus')&&!A.used.includes('rafe'))out.push({k:'rafe',l:`${s.name}: focus → hit`,d:'Free while you hold a focus token.'});
   if(!hex&&pilotHas(s,'omend')&&s.focus>0&&lockOn(s,d)&&!quelled(s)&&A.dice.length)out.push({k:'omend',l:`${s.name}: all crits`,d:'Spend focus and lock: all results become crits.'});
@@ -485,7 +485,7 @@ function defPool(k){const A=G.atk,s=ship(A.a);const n=A.defN!=null?A.defN:A.def.
 function exDMods(out){const A=G.atk,d=ship(A.d),s=ship(A.a);
   if(pilotHas(d,'dorn')&&nearFoes(d)&&!A.used.includes('dorndef')&&defPool('dorn').length)out.push({k:'dorn',l:`${d.name}: reroll ${nearFoes(d)>1?'up to '+nearFoes(d):'1 die'}`,d:'Reroll 1 die for each enemy at range 1.'});
   {const o=friendsOf(d).find(o=>pilotHas(o,'ophel')&&within(o,d,1));if(o&&!A.used.includes('ophel')&&defPool('ophel').length)out.push({k:'ophel',l:`${o.name}: reroll 1 die`,d:'Reroll 1 defense die.'})}
-  if(upT(d,'u_wired')&&d.stress&&!A.used.includes('wireddef')&&defPool('wired').length)out.push({k:'wired',l:'Wired: reroll focus results',d:'While stressed, reroll any focus results.'});
+  if(upT(d,'u_wired')&&d.stress&&!A.used.includes('wireddef')&&defPool('wired').length)out.push({k:'wired',l:'Live Nerves: reroll focus results',d:'While stressed, reroll any focus results.'});
   if(pilotHas(d,'rafe')&&d.focus>0&&cnt(A.def,'focus')&&!A.used.includes('rafedef'))out.push({k:'rafe',l:`${d.name}: focus → evade`,d:'Free while you hold a focus token.'});
   if(d.flags.dust&&cnt(A.def,'focus'))out.push({k:'dust',l:'Star Dust: focus → evades',d:'All focus results become evades.'});
   if(up(d,'m_reflex')&&!A.used.includes('reflex')&&cnt(A.def,'blank')&&(A.rg>2||!arcReach(s,B(s),d,B(d),s.arc==='T'?'F':s.arc)))out.push({k:'reflex',l:'Reflex Thrusters: blank → evade',d:'Change 1 blank to an evade.'});

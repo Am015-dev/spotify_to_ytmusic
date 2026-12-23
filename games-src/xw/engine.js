@@ -232,13 +232,13 @@ function poseFree(s,p){const b=B(s);if(offBoard(p,b))return false;if(alive().som
 // barrel roll anywhere along the side (5 positions per side); large bases use the template's long edge [#23][#28]
 function rollOptions(s){const out=[];const b=B(s);for(const dir of [-1,1])for(const off of rollOffsets(b)){const p=rollPose(s,b,dir,off);if(poseFree(s,p))out.push({dir,sh:Math.round(off),p})}
   if(pilotHas(s,'slide'))for(const dir of [-1,1])for(let sh=-10;sh<=10;sh++){const p=sidePose(s,dir,sh,{s:2,t:'S',d:0});if(poseFree(s,p))out.push({dir,sh,far:1,p})}
-  return out.concat(exRollBanks(s))}
+  return hkFold('rolls',out.concat(exRollBanks(s)),s)}
 // slam: any maneuver on the dial with the speed just flown; it can never be a free action (freeActs)
 function slamOptions(s){const v=s.rev&&s.moved?s.rev.s:0;return v?dialOf(s).filter(m=>m.s===v&&dialOK(s,m)&&!(s.stress&&exColor(s,m).c==='r')).map(m=>({m})):[]}
 function boostOptions(s){const out=[];for(const m of [{s:1,t:'S',d:0},{s:1,t:'B',d:-1},{s:1,t:'B',d:1}].concat(pilotHas(s,'brisa')?[{s:1,t:'T',d:-1},{s:1,t:'T',d:1}]:[])){const p=finalPose(s,B(s),m);const tp=tplPoints(s,B(s),m,4);
   if(poseFree(s,p)&&(pilotHas(s,'mirel')||s.flags.sweep||hkAny('rockOK',s)||!G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)})))out.push({m,p})}return out}
 function actLabel(a,x){if(x&&x.l&&a.opts)return x.l;if(a.a==='TL')return 'Lock onto '+ship(x).name;if(a.a==='SL')return a.l+': '+ship(x).name;if(a.a==='SB')return 'Sabotage '+ship(x).name;
-  if(a.a==='BR'||a.a==='EH')return `${a.a==='EH'?'Snap roll':'Barrel roll'} ${x.dir<0?'left':'right'}${x.far?', far':''}${x.bk?`, banking ${x.bk>0?'forward':'back'} (1 stress)`:x.sh?` (${Math.abs(x.sh)} mm ${x.sh>0?'forward':'back'})`:''}`;
+  if(a.a==='BR'||a.a==='EH')return `${a.a==='EH'?'Snap roll':'Barrel roll'} ${x.dir<0?'left':'right'}${x.far?', far':''}${x.bk?`, banking ${x.bk>0?'forward':'back'}${x.free?'':' (1 stress)'}`:x.sh?` (${Math.abs(x.sh)} mm ${x.sh>0?'forward':'back'})`:''}`;
   if(a.a==='SA')return 'Slam: '+mText(x.m);if(a.a==='DD')return `Hairpin turn ${x.m.d<0?'left':'right'}`;if(a.a==='BO')return `Boost ${x.m.t==='S'?'straight':x.m.t==='T'?'hard '+(x.m.d<0?'left':'right'):x.m.d<0?'left':'right'}`;return a.l}
 // every concrete choice of a list of actions, as {k,a,arg,l,p}
 function actOpts(s,acts){const out=[];for(const a of acts){if(a.targets)a.targets.forEach(t=>out.push({k:a.a+'|'+t,a:a.a,arg:t,l:actLabel(a,t)}));
@@ -251,7 +251,7 @@ function applyAction(s,act,arg,k9){const was=s.stress>0,k=()=>hkSeq('acted',k9,s
   if(act==='F'){rec();gainFocus(s,hasUp(s,'u_scout')?2:1,true);if(hasUp(s,'u_scout'))mark('scout');lg(s.side,`${sname(s)} focuses.`);fx('token',{id:s.id,k2:'focus'});k();return true}// Scout Specialist: every focus action, free ones too [#25]
   if(act==='E'){rec();s.evade++;lg(s.side,`${sname(s)} readies an evade.`);fx('token',{id:s.id,k:'evade'});k();return true}
   if(act==='TL'){const t=ship(arg);if(!t||!lockTargets(s).includes(arg))return false;rec();if(pilotHas(t,'kade'))mark('kade');if(rangeOf(baseDist(s,B(s),t,B(t)))>3)mark('writ');lg(s.side,`${sname(s)} locks onto ${sname(t)}.`);acquireLock(s,t,k);return true}
-  if(act==='BR'){const o=rollOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(o.bk){mark('lira');addStress(s)}lg(s.side,`${sname(s)} barrel rolls ${o.dir<0?'left':'right'}.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});k();return true}
+  if(act==='BR'){const o=rollOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(o.bk&&!o.free){mark('lira');addStress(s)}lg(s.side,`${sname(s)} barrel rolls ${o.dir<0?'left':'right'}.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});k();return true}
   if(act==='BO'){const o=boostOptions(s)[arg];if(!o)return false;rec();const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});lg(s.side,`${sname(s)} boosts.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0});if(!pilotHas(s,'reavg')){k();return true}
     offerFree(s,a=>a.a==='E','reavg',`${s.name}: free evade`,`After a boost ${s.name} may take a free evade action.`,ok=>{if(ok)mark('reavg');k()},['E']);return true}
   if(act==='SA'){const o=slamOptions(s)[arg];if(!o)return false;rec();lg(s.side,`${sname(s)} slams ahead: no attack this round.`);const m=exColor(s,o.m);s.rockHit=s.bumped=false;

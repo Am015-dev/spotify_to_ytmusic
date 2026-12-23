@@ -1,7 +1,7 @@
 // nemo: the lone rival on the table. Owns his levels and the campaign in "Boxes and maps", what he will do and what he did in words, the veto, his page and the last line of the result.
 function lone() { return G && G.lone; }
 function soloNow() { return UI.opt && UI.opt.lone; }
-function levelNow() { var l = UI.opt.lvl; return l == null ? 1 : l; }
+function levelNow() { var l = UI.opt.lvl; return l == null ? 0 : l; }
 function campPts() { var c = +LS.get('camp'); return c > 0 ? c : 20; }
 function loneOpt(np) {   // what startGame hands to the engine
   if (UI.opt.third) return { lone: 'third', lvl: levelNow() };
