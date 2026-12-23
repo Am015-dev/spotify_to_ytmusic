@@ -7,6 +7,7 @@ const travel=l=>((l>>1)+1)%3*2+(1-(l&1));
 
 // Start places for the parts that are on: chips=shuffle([0..5]); ferry first, then light, then market
 function setup(o){const I=TB.internal,G=I.G;
+  if(o.beasts){(G.x=G.x||{}).beasts=1;for(const P of G.pl)if(!I.isSim(P.seat)){P.b=-1;P.sup2=[P.seat*100+20]}}
   if(!o.ferry&&!o.light&&!o.market)return;
   const chips=[0,1,2,3,4,5];I.shuffle(chips);
   G.x=G.x||{};const X=G.x;X.at=X.at||{};for(const p of ['ferry','light','market'])if(o[p])X[p]=1;

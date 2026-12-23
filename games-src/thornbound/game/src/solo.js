@@ -420,7 +420,7 @@ function heraldReward(l){
   I.gainInf(s,m,'Herald Reward');
   for(const o of G.order){
     if(o===s)continue;
-    if(G.pl[o].herald===l)I.stealInf(s,o,m,'Herald Reward');
+    if(I.standsAt(o,l))I.stealInf(s,o,m,'Herald Reward');
   }
   if(sim.co.relics>0){
     I.gainInf(s,sim.co.relics*m,'its Council tokens');
