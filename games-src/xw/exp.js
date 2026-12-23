@@ -120,11 +120,11 @@ Object.assign(UPGRADES,{
   m_engine:{n:'Engine Upgrade',slot:'Mo',pts:4,ex:'w2',t:'Your action bar gains boost.',addAct:'BO'},
   m_apl:{n:'Rear Sweep Lasers',slot:'Mo',pts:2,ex:'w3',large:1,t:'After an enemy maneuver makes it overlap you, roll 1 attack die: on a hit or crit, that ship suffers 1 damage.'}});
 // restrictions: title to its ship, size-limited cards, faction crew; slots added by a title (the gunship title's torpedo slot) count too [#7]
-upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P.fac:T.fac,fits=U=>(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(!U.minPs||P.ps>=U.minPs)&&(U.fac==null||U.fac===fac)&&(!U.needAct||T.acts.includes(U.needAct))&&(!U.needSlots||U.needSlots.every(x=>P.u.includes(x)));const slots=P.u.slice();
+upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P.fac:T.fac,fits=U=>(!U.ship||U.ship===P.ship)&&(!U.ships||U.ships.includes(P.ship))&&(!U.minPs||P.ps>=U.minPs)&&(U.fac==null||U.fac===fac)&&(!U.needAct||T.acts.includes(U.needAct))&&(!U.needSlots||U.needSlots.every(x=>P.u.includes(x)))&&!U.back&&!U.huge&&(!U.maxHull||T.hull<=U.maxHull)&&(!U.only||U.only(P,T));const slots=P.u.slice();
   for(const k in UPGRADES){const U=UPGRADES[k];if((!U.ex||(ex&&ex[U.ex]))&&fits(U)&&slots.includes(U.slot))slots.push(...addedSlots(U))}
   return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return slots.some(sl=>slotFits(sl,U))&&(!U.ex||(ex&&ex[U.ex]))&&fits(U)&&(!U.small||T.base!=='L')&&(!U.large||T.base==='L')})};
 // ---------- rules hooks ----------
-const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
+const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone&&!u.cov)||hkAny('lent',s,id);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
 const within=(a,b,r)=>baseDist(a,B(a),b,B(b))<=r*RANGE;
 function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s)}
@@ -161,12 +161,12 @@ function exLateAttack(){const s=alive().find(o=>pilotHas(o,'corinne')&&!o.flags.
   if(isHuman(s.side)){ask(s.side,'corinne',s.name,'Attack now, at the start of the End phase? It then cannot attack next round.',[{k:'y',l:'Attack now'},{k:'n',l:'No'}],a=>a==='y'?go():no());return true}
   if(aiLate(s)){go();return true}s.fired=f;return exLateAttack()}
 function exCanActStressed(s){return pilotHas(s,'tamsin')||hkAny('actStress',s)}
-function isIonized(s){return s.base==='L'?s.ion>=2:s.ion>=1}// large ships need 2 ion tokens [R15]
+function isIonized(s){return s.huge?false:s.base==='L'?s.ion>=2:s.ion>=1}// large ships need 2 ion tokens [R15]
 // ---- stress: every token goes through here so "receive stress" abilities trigger. Captain Orrin may take a friend's token:
 // the computer decides at once; a human's choice waits in G.pendS until the next safe point (flushStress), where it is asked.
 function orrinFor(s){return friendsOf(s).find(o=>pilotHas(o,'orrin')&&o.stress<=2&&within(o,s,2))}
 // every focus token gained and every stress token removed goes through these two, so "after you gain / remove" powers trigger; their choices wait in G.pendF for the next flushStress
-function gainFocus(s,n,act){s.focus+=n;if(pilotHas(s,'perrin')||friendsOf(s).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
+function gainFocus(s,n,act){if(s.huge)return;s.focus+=n;if(pilotHas(s,'perrin')||friendsOf(s).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
 function dropStress(s){s.stress--;hkEach('stressOff',s);if(up(s,'u_koa')){mark('koa');lg(s.side,`${sname(s)}'s engineer turns the relief into a focus token.`);gainFocus(s,1)}}
 // ion tokens go through here: Orla Finch may answer each one at the next safe point
 function giveIon(s,n){s.ion+=n;if(hkAny('ionIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'ionised'});if(enemiesOf(s).some(o=>pilotHas(o,'orla')))(G.pendF=G.pendF||[]).push({id:s.id,ion:1})}
@@ -180,7 +180,7 @@ function flushFocus(p,k){const s=ship(p.id);if(!s||!s.alive)return k();if(p.ev)r
   const swap=()=>{f.flags.ferro=true;token=false;s.focus--;s.evade++;mark('ferro');lg(f.side,`${sname(f)}'s decoy officer gives ${sname(s)} an evade token instead of the focus.`);move()};
   if(isHuman(f.side))return ask(f.side,'ferro','Decoy Officer Ferro',`${s.name} just got a focus token. Give it an evade token instead?`,[{k:'n',l:'Keep the focus'},{k:'y',l:'Evade instead'}],a=>a==='y'?swap():move());
   aiFerro(s)?swap():move()}
-function giveStress(t,from){t.stress++;if(from){mark('orrin');lg(t.side,`${sname(t)} takes the stress token meant for ${sname(from)}.`)}
+function giveStress(t,from){if(t.huge)return;t.stress++;if(from){mark('orrin');lg(t.side,`${sname(t)} takes the stress token meant for ${sname(from)}.`)}
   if(pilotHas(t,'sorin')){gainFocus(t,1);mark('sorin');lg(t.side,`${sname(t)} turns the pressure into focus.`)}if(hkAny('stressedIf',t))(G.pendF=G.pendF||[]).push({id:t.id,ev:'stressed'})}// [H] Sorin Vael always takes the focus: it has no downside
 function addStress(s,n){n=n||1;for(let i=0;i<n;i++){const y=orrinFor(s);if(y&&isHuman(y.side)){G.pendS.push(s.id);continue}if(y&&aiOrrin(y,s))giveStress(y,s);else giveStress(s)}fx('stress',{id:s.id})}
 function flushStress(k){if(G.pendF&&G.pendF.length)return flushFocus(G.pendF.shift(),()=>flushStress(k));if(!G.pendS||!G.pendS.length)return k();const s=ship(G.pendS.shift());if(!s||!s.alive)return flushStress(k);const y=orrinFor(s);if(!y){giveStress(s);return flushStress(k)}
@@ -220,23 +220,23 @@ function exReveal(s,m,k){const human=isHuman(s.side);const yn=(key,title,text,ye
   const d0=s.dial;hkSeq('before',()=>{G.phase='activate';if(!s.alive)return endActivation(s);if(s.dial!==d0)m=dialOf(s)[s.dial];ews(()=>sweep(()=>bomb(()=>brake(()=>bram(()=>fins(()=>nav(()=>swerve(()=>dace(()=>delta(()=>extra(()=>adren(()=>roller(()=>k(m))))))))))))))},s)}
 // dropping a bomb: at the reveal, or after the maneuver with the salvaged mech "Tumbler". Bombs behind the ship: along a straight 1, Tovik Brant may use longer templates
 // where a bomb may be put: behind along a straight 1; crew and pilots add longer templates or the front
-function dropWays(s){const o=[{k:'y',l:'Drop it'}];if(up(s,'u_bay'))o.push({k:'b',l:'Drop it further back',m:{s:2,t:'S',d:0}});if(pilotHas(s,'tovik'))o.push({k:'1',l:'Drop it far back',m:{s:3,t:'S',d:0}},{k:'2',l:'Drop it far, to the right',m:{s:3,t:'T',d:-1}},{k:'3',l:'Drop it far, to the left',m:{s:3,t:'T',d:1}});
-  hkEach('ways',o,s);if(pilotHas(s,'deke'))o.push({k:'f',l:'Drop it in front',m:{s:1,t:'S',d:0,front:1}});return o}
+function dropWays(s,u){const o=[{k:'y',l:'Drop it'}];if(up(s,'u_bay'))o.push({k:'b',l:'Drop it further back',m:{s:2,t:'S',d:0}});if(pilotHas(s,'tovik'))o.push({k:'1',l:'Drop it far back',m:{s:3,t:'S',d:0}},{k:'2',l:'Drop it far, to the right',m:{s:3,t:'T',d:-1}},{k:'3',l:'Drop it far, to the left',m:{s:3,t:'T',d:1}});
+  hkEach('ways',o,s,u);if(pilotHas(s,'deke'))o.push({k:'f',l:'Drop it in front',m:{s:1,t:'S',d:0,front:1}});return o}
 // drop one card's bomb; t = the way (undefined: ask when there is a choice). A mine dropped onto a ship goes off at once
-function exDrop(s,u,k,t){if(t===undefined){const w=dropWays(s);if(w.length>1&&isHuman(s.side))return ask(s.side,'dropway',UPGRADES[u.id].n,'Where do you drop it?',w,a=>exDrop(s,u,k,w.find(x=>x.k===a).m||null));t=null}
-  if(t)mark(t.front?'deke':t.s===2?'bay':'tovik');G.dropT=t;dropBomb(s,u);const b=G.bombs[G.bombs.length-1];if(b.k==='clus'){const l=leftOf(s.h);for(const d of [-32,32])G.bombs.push({id:'b'+(++G.nb),k:'clus',x:b.x+l.x*d,y:b.y+l.y*d,by:s.side})}
+function exDrop(s,u,k,t){if(t===undefined){const w=dropWays(s,u);if(w.length>1&&isHuman(s.side))return ask(s.side,'dropway',UPGRADES[u.id].n,'Where do you drop it?',w,a=>exDrop(s,u,k,w.find(x=>x.k===a).m||null));t=null}
+  if(t)mark(t.why?t.why:t.front?'deke':t.s===2?'bay':'tovik');G.dropT=t;dropBomb(s,u);const b=G.bombs[G.bombs.length-1];if(b.k==='clus'){const l=leftOf(s.h);for(const d of [-32,32])G.bombs.push({id:'b'+(++G.nb),k:'clus',x:b.x+l.x*d,y:b.y+l.y*d,by:s.side})}
   const end=()=>s.alive&&pilotHas(s,'deke')?offerFree(s,a=>a.a==='BR','deke',`${s.name}: free barrel roll`,'After dropping a bomb you may take a free barrel roll.',ok=>k(),['BR']):k();
   if(FUSED.includes(b.k))return end();seqEach(alive(),(o,nx)=>checkMines(o,[],nx),end)}
-function exBomb(s,nx,late){const u=s.ups.find(u=>!u.gone&&UPGRADES[u.id].bomb);if(!u||s.flags.bombed)return nx();const U=UPGRADES[u.id],ways=dropWays(s);const drop=t=>{if(late)mark('tumble');exDrop(s,u,()=>{G.phase='activate';nx()},t)};
+function exBomb(s,nx,late){const u=s.ups.find(u=>!u.gone&&UPGRADES[u.id].bomb);if(!u||s.flags.bombed)return nx();const U=UPGRADES[u.id],ways=dropWays(s,u);const drop=t=>{if(late)mark('tumble');exDrop(s,u,()=>{G.phase='activate';nx()},t)};
   if(isHuman(s.side)){const opts=ways.concat([{k:'n',l:up(s,'u_tumble')&&!late?'Not yet':'Keep it'}]);
     return ask(s.side,'bomb',U.n,`Drop ${BOMBN[U.bomb]}? It goes off at the end of the Activation phase and reaches every ship at range 1.`,opts,a=>{G.phase='activate';a==='n'?nx():drop(ways.find(w=>w.k===a).m||null)})}
   if(!aiWantsBomb(s)||up(s,'u_tumble')&&!late)return nx();if(ways.length<2)return drop(null);
-  const hurt=t=>{const p=t?tplAt(t.front?s:{x:s.x,y:s.y,h:s.h+Math.PI},B(s),t,tplLen(t)-12):s;return alive().reduce((n,o)=>n+(polyPointDist(p,corners(o,B(o)))<=RANGE+BOMB_R?o.side===s.side?-1:1:0),0)};drop(ways.map(w=>w.m||null).sort((a,b)=>hurt(b)-hurt(a))[0])}
+  const hurt=t=>{const p=t&&t.at==null?tplAt(t.front?s:{x:s.x,y:s.y,h:s.h+Math.PI},B(s),t,tplLen(t)-12):s;return alive().reduce((n,o)=>n+(polyPointDist(p,corners(o,B(o)))<=RANGE+BOMB_R?o.side===s.side?-1:1:0),0)};drop(ways.map(w=>w.m||null).sort((a,b)=>hurt(b)-hurt(a))[0])}
 const rockOn=(s,m)=>{const p=finalPose(s,B(s),m),tp=tplPoints(s,B(s),m,6);return G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tp.some(q=>polyPointDist(q,R)<=TPL_W/2)})};
 function aiValue(s,m){const enemyPoses=enemiesOf(s).map(e=>[e,[{x:e.x,y:e.y,h:e.h}]]);return scorePose(s,finalPose(s,B(s),m),exColor(s,m),enemyPoses,[],{noise:0})}
 function aiBetter(s,a,b){return aiValue(s,a)>aiValue(s,b)+.3}
 function aiWantsBomb(s){return enemiesOf(s).some(e=>within(e,s,2))}
-function useUp(s,id){const u=s.ups.find(u=>u.id===id&&!u.gone);if(u){u.gone=true;hkEach('usedUp',s,u)}}
+function useUp(s,id){const u=s.ups.find(u=>u.id===id&&!u.gone);if(u){if(u.spare&&UPGRADES[id].slot==='Il')return void spendCard(u);u.gone=true;hkEach('usedUp',s,u)}}
 // ---- Spotter: at the start of the Activation phase, look at the dial of an enemy at range 1-2 [#14] ----
 function exIntel(s,k){if(!s.alive)return k();const es=enemiesOf(s).filter(e=>within(e,s,2)&&e.dial!=null&&!isIonized(e));if(!es.length)return k();
   const see=e=>{if(!e)return k();mark('intel');s.flags.peek={id:e.id,m:e.dial};lg(s.side,`${sname(s)}'s spotter reads ${sname(e)}'s dial.`);
@@ -245,7 +245,7 @@ function exIntel(s,k){if(!s.alive)return k();const es=enemiesOf(s).filter(e=>wit
   see(es.sort((a,b)=>psOf(b)-psOf(a))[0])}// the computer reads the most skilled enemy in reach, the one that moves after it
 // ---- bombs and mines ----
 const BOMBN={quake:'a quake charge',plasma:'a plasma bomb',ionb:'an ion charge',mine:'a contact mine',net:'a snare net',clus:'scatter mines'},FUSED=['quake','plasma','ionb'];// these go off at the end of the Activation phase, the others when a ship touches them
-function dropBomb(s,u){const U=UPGRADES[u.id];mark('bomb:'+u.id);if(!U.keep)spendCard(u);s.flags.bombed=true;const b=B(s),far=G.dropT;G.dropT=null;/* Tovik Brant's long templates: the bomb lies at their far end */const p=far&&far.front?tplAt(s,b,far,tplLen(far)-12):far?tplAt({x:s.x,y:s.y,h:s.h+Math.PI},b,far,tplLen(far)-12):sub(s,mul(fwd(s.h),b/2+GEO.straight/2+8));const t={id:'b'+(++G.nb),k:U.bomb||{u_mines:'mine',u_net:'net',u_scatter:'clus'}[u.id],x:p.x,y:p.y,by:s.side};
+function dropBomb(s,u){const U=UPGRADES[u.id];mark('bomb:'+u.id);if(!U.keep)spendCard(u);s.flags.bombed=true;const b=B(s),far=G.dropT;G.dropT=null;/* Tovik Brant's long templates: the bomb lies at their far end */const p=far&&far.at!=null?(a=>add(s,mul(V(Math.cos(a),Math.sin(a)),b/2/Math.max(Math.abs(Math.cos(far.at)),Math.abs(Math.sin(far.at)))+BOMB_R-1)))(s.h+far.at):far&&far.front?tplAt(s,b,far,tplLen(far)-12):far?tplAt({x:s.x,y:s.y,h:s.h+Math.PI},b,far,tplLen(far)-12):sub(s,mul(fwd(s.h),b/2+GEO.straight/2+8));const t={id:'b'+(++G.nb),k:U.bomb||{u_mines:'mine',u_net:'net',u_scatter:'clus'}[u.id],x:p.x,y:p.y,by:s.side};
   G.bombs.push(t);lg(s.side,`${sname(s)} drops ${BOMBN[t.k]}.`);fx('bomb',{b:t.id})}
 const BOMB_R=12;
 // dice rolled against a ship by a bomb token; a crew card may make them worse
@@ -253,9 +253,9 @@ function bombDice(s,t,n){return hkFold('bombDice',rollN(ATK_FACES,n),s,t)}
 function bombPoly(t){const out=[];for(let i=0;i<8;i++){const a=i/8*2*Math.PI;out.push(V(t.x+Math.cos(a)*BOMB_R,t.y+Math.sin(a)*BOMB_R))}return out}
 function detonateBombs(k){seqEach(G.bombs.filter(t=>FUSED.includes(t.k)),(t,next)=>hkSeq('bombStop',()=>blowUp(t,next),t,next),
   ()=>{G.bombs=G.bombs.filter(t=>!FUSED.includes(t.k)||t.held===G.round);G.phase='combat';k()})}
-function blowUp(t,next){lg(t.by,`The ${BOMBN[t.k].replace(/^an? /,'')} detonates!`);fx('blast',{x:t.x,y:t.y});
-    seqEach(alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE||hkAny('bombSafe',s,t))return nx();if(BOMBFX[t.k])return BOMBFX[t.k](s,nx,t);if(t.k==='ionb'){giveIon(s,2);lg(s.side,`${sname(s)} gets 2 ion tokens.`);return flushStress(nx)}if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},()=>hkSeq('bombGone',next,t))}
-function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,nx)=>{const P=bombPoly(t);const hit=(polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2))&&!hkAny('bombSafe',s,t);
+function blowUp(t,next9){G.bombT=t.k;const next=()=>{G.bombT=null;next9()};lg(t.by,`The ${BOMBN[t.k].replace(/^an? /,'')} detonates!`);fx('blast',{x:t.x,y:t.y});
+    seqEach(G.epic?oneSection(t):alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE||hkAny('bombSafe',s,t))return nx();if(BOMBFX[t.k])return BOMBFX[t.k](s,nx,t);if(t.k==='ionb'){giveIon(s,2);lg(s.side,`${sname(s)} gets 2 ion tokens.`);return flushStress(nx)}if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},()=>hkSeq('bombGone',next,t))}
+function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,nx9)=>{G.bombT=t.k;const nx=()=>{G.bombT=null;nx9()};const P=bombPoly(t);const hit=(polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2))&&!hkAny('bombSafe',s,t);
     if(hit&&s.alive&&t.k==='net'){mark('net');lg(s.side,`${sname(s)} flies into a snare net: 1 damage, 2 ion tokens, no action.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);s.flags.skipAct=true;giveIon(s,2);return dealDamage(s,1,0,null,()=>hkSeq('bombGone',()=>flushStress(nx),t))}
     if(hit&&s.alive&&t.k==='clus'){mark('clus');const d=bombDice(s,t,2);lg(s.side,`${sname(s)} triggers a scatter mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit')+cnt(d,'crit'),0,null,()=>hkSeq('bombGone',nx,t))}
     if(hit&&s.alive){mark('mine');const d=bombDice(s,t,3);lg(s.side,`${sname(s)} triggers a contact mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null,()=>hkSeq('bombGone',nx,t))}nx()},k)}
@@ -319,7 +319,7 @@ function exFlip(s,m,k){if(!(upT(s,'u_flip')&&s.alive&&m.c!=='r'))return k();cons
 function exTally(s,green,k){if(!(green&&up(s,'u_tally')))return k();const t=lockTargets(s);if(!t.length)return k();const go=o=>{if(!o)return k();mark('tally');lg(s.side,`${sname(s)}'s droid locks onto ${sname(o)}.`);acquireLock(s,o,k)};
   if(isHuman(s.side))return askShip(s.side,'tally','Security Droid','Lock onto which ship?',t,'No lock',go);go(s.tl&&ship(s.tl).alive&&within(s,ship(s.tl),3)?null:aiLockPick(s,t))}
 // Hesta Drey: 1 stress for a new lock right after she spent one
-function exLockSpent(s,k){if(!pilotHas(s,'hesta'))return k();const t=lockTargets(s);if(!t.length)return k();const go=o=>{if(!o)return k();mark('hesta');addStress(s);lg(s.side,`${sname(s)} takes 1 stress and locks onto ${sname(o)}.`);acquireLock(s,o,k)};
+function exLockSpent(s,k0){const k=()=>hkSeq('lockSpent',k0,s);if(!pilotHas(s,'hesta'))return k();const t=lockTargets(s);if(!t.length)return k();const go=o=>{if(!o)return k();mark('hesta');addStress(s);lg(s.side,`${sname(s)} takes 1 stress and locks onto ${sname(o)}.`);acquireLock(s,o,k)};
   if(isHuman(s.side))return askShip(s.side,'hesta',s.name,'Take 1 stress token to lock again?',t,'No',go);go(s.stress?null:aiLockPick(s,t))}
 // a focus token spent in an attack: the salvaged mech "Follow-Up" may lock the defender
 function attackFocus(s,d,k){spendFocus(s,()=>{if(!up(s,'u_agro')||lockOn(s,d)||!lockTargets(s).includes(d.id))return k();const go=()=>{mark('agro');lg(s.side,`${sname(s)}'s mech locks onto ${sname(d)}.`);acquireLock(s,d,k)};
@@ -497,7 +497,7 @@ function exApplyDMod(k,sel,back){const A=G.atk,d=ship(A.d);if(k==='rafe'){A.used
   if(k==='reflex'){A.used.push('reflex');mark('dmod:reflex');A.def[A.def.indexOf('blank')]='evade';lg(d.side,`${sname(d)}'s thrusters kick in: ${diceText(A.def)}.`);return back()}
   const dr=DRER[k]&&DRER[k](A,ship(A.a),d);if(!dr&&!['instr','ibtd','lone','dorn','ophel','wired'].includes(k))return back();const pool=dr?dr.pool:defPool(k),max=dr?dr.max:k==='dorn'?nearFoes(d):k==='wired'?9:1;
   if(!sel){if(isHuman(d.side))return pickDice(d.side,'def',k==='instr'?'Flight Instructor: reroll 1 die':k==='lone'?'Lone Hunter: reroll 1 blank':`${d.name}: reroll ${max>1?'dice':'1 die'}`,pool,max,x=>{if(x)return exApplyDMod(k,x,back);G.phase='dmod';refresh()});sel=aiRerollDef(d,pool,max)}
-  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':dr||k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);back()}
+  mark('dmod:'+k);A.used.push(k==='lone'?'lonedef':dr||k==='dorn'||k==='wired'?k+'def':k);for(const i of sel){A.def[i]=DEF_FACES[rnd(8)];A.rrd[i]=true}lg(d.side,`${sname(d)} rerolls a defense die: ${diceText(A.def)}.`);if(dr&&dr.after)dr.after(sel.length);back()}
 // how many hits get through, with uncancellable results [R11]
 function exPreview(A){const s=ship(A.a),U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{};let hits=cnt(A.dice,'hit'),crits=cnt(A.dice,'crit'),ev=cnt(A.def||[],'evade');
   if(U.hard){const c=Math.min(ev,crits);crits-=c;ev-=c;A.critCancelled=c>0;return {hits,crits}}// Rapid Blaster: hits can't be cancelled, crits can (so Kira Scald still triggers) [#21]
@@ -515,7 +515,7 @@ function exAfterAttack(s,d,A){const U=A.w!=='P'?UPGRADES[s.ups[A.ups].id].wpn:{}
   if(!d.alive&&s.alive&&pilotHas(s,'reava')&&s.sh<s.shMax){s.sh++;mark('reava');fx('shield',{id:s.id,n:0});lg(s.side,`${sname(s)} feeds on the wreck: 1 shield back.`)}
   if(pilotHas(s,'kira')&&A.critCancelled&&d.alive){mark('kira');addStress(d);lg(s.side,`${sname(s)} rattles ${sname(d)}: 1 stress.`)}
   if(hit&&up(d,'m_stealth')){mark('stealth');useUp(d,'m_stealth');lg(d.side,`${sname(d)}'s stealth device burns out.`)}
-  if(up(s,'m_catch')&&U.discard&&!hit&&(!U.twice||A.second&&!s.flags.twHit)){A.spared?s.ups[A.ups].spare=1:s.ups[A.ups].gone=false;mark('catch');lg(s.side,`${sname(s)} keeps its ${A.wn}: the attack did not hit.`)}
+  if(up(s,'m_catch')&&U.discard&&!hit&&(!U.twice||A.second&&!s.flags.twHit)){A.spared?s.ups[A.ups].spare=(s.ups[A.ups].spare||0)+1:s.ups[A.ups].gone=false;mark('catch');lg(s.side,`${sname(s)} keeps its ${A.wn}: the attack did not hit.`)}
   if(U.twice)s.flags.twHit=hit&&!A.second;
   if(up(s,'u_glare')&&A.rg===2&&d.alive&&arcReach(s,B(s),d,B(d),s.arc==='T'?'F':s.arc)){mark('glare');addStress(d);lg(s.side,`${sname(s)}'s searchlight blinds ${sname(d)}: 1 stress.`)}
   const maddox=nx=>{const c=d.dmg.slice(A.dealt).filter(x=>!x.up);if(!(pilotHas(s,'maddox')&&s.focus>0&&!quelled(s)&&d.alive&&c.length))return nx();

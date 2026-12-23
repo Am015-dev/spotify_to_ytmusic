@@ -14,7 +14,7 @@ function threatTo(att,atkPose,def,defPose){const r=arcReach(atkPose,B(att),defPo
   const n=att.atk+(rg===1?1:0),m=def.agi+(rg===3?1:0);return expDmg(n,m,true,true)}
 function remaining(s){return s.hull-hullDmg(s)+s.sh}
 // plausible maneuvers an enemy might fly: weighted toward white/green mid speeds, and away from edges
-function enemyGuess(e,k){if(e.token)return Array(k).fill(finalPose(e,B(e),dialOf(e)[0]));const d=dialOf(e).map((m,i)=>({m,i}));const w=d.map(o=>{let x=o.m.c==='r'?(e.stress?0:.35):o.m.c==='g'?1.3:1;x*=o.m.s===2||o.m.s===3?1.4:1;const p=finalPose(e,B(e),o.m);if(offBoard(p,B(e)))x*=.02;return x});
+function enemyGuess(e,k){if(e.token||e.aft)return Array(k).fill(finalPose(e,B(e),dialOf(e)[0]));const d=dialOf(e).map((m,i)=>({m,i}));const w=d.map(o=>{let x=o.m.c==='r'?(e.stress?0:.35):o.m.c==='g'?1.3:1;x*=o.m.s===2||o.m.s===3?1.4:1;const p=finalPose(e,B(e),o.m);if(offBoard(p,B(e)))x*=.02;return x});
   const out=[];for(let j=0;j<k;j++){let r=rnd(1000)/1000*w.reduce((a,b)=>a+b,0);let pick=d[0];for(let i=0;i<d.length;i++){r-=w[i];if(r<=0){pick=d[i];break}}out.push(finalPose(e,B(e),pick.m))}return out}
 function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   if(offBoard(p,b))return G.ms&&msFleeOK(s,p)?1000:-1000;
@@ -22,7 +22,7 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
   else{const tp=tplPoints(s,b,m,6);if(G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)}))sc-=4.5}
   for(const f of friends)if(polyOverlap(corners(p,b),corners(f.p,B(f.s))))sc-=f.now?7:4;// wingmen still sitting where we'll end, or ending there first
   if(m.c==='r')sc-=s.stress?8:1.6;if(m.c==='g'&&s.stress)sc+=1.8;if('KLHV'.includes(m.t)&&!s.stress)sc+=.4;
-  const ed=Math.min(p.x,p.y,MAT-p.x,MAT-p.y),lim=b/2+50;if(ed<lim)sc-=(lim-ed)/12;// big bases need more room from the edge
+  const ed=Math.min(p.x,p.y,MATX-p.x,MAT-p.y),lim=b/2+50;if(ed<lim)sc-=(lim-ed)/12;// big bases need more room from the edge
   let off=0,def=0,near=1e9;
   for(const [e,poses] of enemyPoses){let o=0,d=0;for(const ep of poses){o+=threatTo(s,p,e,ep)*(1+1.4/Math.max(1,remaining(e)));d+=threatTo(e,ep,s,p);near=Math.min(near,len(sub(ep,p)))}off+=o/poses.length;def+=d/poses.length}
   // reward shots, fear return fire less than we value our own; flanking (a shot with no return fire) is the ideal
@@ -32,7 +32,7 @@ function scorePose(s,p,m,enemyPoses,friends,lv){let sc=0;const b=B(s);
 // a computer ship may start turned up to 45 degrees: it takes the facing with the fewest opening moves into a rock
 function aiTurnStart(s){const h0=s.h,hits=h=>{const at=Object.assign({},s,{h});return dialOf(s).filter(m=>{const p=finalPose(at,B(s),m);return offBoard(p,B(s))||G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tplPoints(at,B(s),m,6).some(q=>polyPointDist(q,R)<=TPL_W/2)})}).length};
   let best=h0,bv=hits(h0);for(const d of [15,-15,30,-30,45,-45]){const h=h0+d*Math.PI/180;const P=corners({x:s.x,y:s.y,h},B(s)),y0=s.side===0?RANGE:MAT-RANGE;if(!G.close&&P.some(c=>s.side===0?c.y>y0||c.y<0:c.y<y0||c.y>MAT))continue;if(G.ships.some(o=>o!==s&&polyOverlap(P,corners(o,B(o)))))continue;const v=hits(h)+Math.abs(d)/60;if(v<bv-1){bv=v;best=h}}s.h=normA(best)}
-function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);const mine=alive().filter(s=>s.side===k&&!s.token).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
+function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object.assign({fear:STYLE[G.players[k].style]},LV[G.players[k].lvl]||LV.normal);for(const s of alive())if(s.side===k&&s.huge&&!s.aft)hugePlan(s);const mine=alive().filter(s=>s.side===k&&!s.token&&!s.huge).sort((a,b)=>psOf(a)-psOf(b));if(!mine.length)return;
   const enemyPoses=enemiesOf(mine[0]||{side:k}).map(e=>[e,enemyGuess(e,lv.samples)]);const friends=[];
   for(const s of mine){const at0=hkFold('planFrom',s,s),opts=dialOf(s).map((m,i)=>({m,i,p:finalPose(at0,B(s),m)})).filter(o=>dialOK(s,o.m));let best=null,bv=-1e9;
     // wingmen that move after this ship are still at their start positions when it arrives

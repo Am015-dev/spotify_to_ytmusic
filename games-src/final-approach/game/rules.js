@@ -14,9 +14,15 @@
   };
   const rowsOf = (from, to) => FD.scenarios.filter(s => !s.lad && s.col === from).slice(to[0], to[1]).map(rowOf);
   const boxRows = (id, from, to) => FA.BOXES.find(b => b.id === id).scenarios.slice(from, to).map(rowOf);
-  const boxFlights = (id, n, title, from, to) => ({ id: id + 'f' + n, title, blocks: [['table', [['Flight', 'What it has']].concat(boxRows(id, from, to))]] });
+  // a page of a box is there while its switch is on, and while a flight of it is in the air
+  const box = id => () => boxOn(id) || !!(G && (FA.scen(G.sid) || {}).box === id);
+  const boxFlights = (id, n, title, from, to) => ({ id: id + 'f' + n, title, on: box(id), blocks: [['table', [['Flight', 'What it has']].concat(boxRows(id, from, to))]] });
   const flights = (id, title, col, from, to) => ({ id, title, blocks: [['table', [['Flight', 'What it has']].concat(rowsOf(col, [from, to]))]] });
   const WIDE = [132, 64];
+  const glideHead = [
+    ['row', hp('stop'), FD.mods.glide.name, 'Nobody uses the engines. Each of you rolls 4 dice and places 3. After every round the plane glides 1 space: tabs and planes count as always.'],
+    ['line', 'You land without a speed, but all four icy columns must be done.'],
+    ['row', hp('gauge'), FD.mods.head.name, 'The wind dial starts at −3 and lowers your speed. The tilt turns it as usual.']];
   const PAGES = () => [
     { id: 'win', title: 'How you win', blocks: [
       ['line', 'You and your crewmate land a plane <b>together</b>. You win or lose as one crew.'],
@@ -154,35 +160,33 @@
     flights('green', 'Routine landings 1', 'green', 0, 3), flights('green2', 'Routine landings 2', 'green', 3, 6),
     flights('yellow', 'Exceptional conditions 1', 'yellow', 0, 4), flights('yellow2', 'Exceptional conditions 2', 'yellow', 4, 7),
     flights('red', 'Elite pilots only 1', 'red', 0, 3), flights('red2', 'Elite pilots only 2', 'red', 3, 5), flights('black', 'Heroic landings', 'black', 0, 3),
-    { id: 'x1', title: 'Box: Postcard Airports', blocks: [
-      ['line', 'Switch it on under <b>More boxes</b> when you choose a flight.'],
-      ['row', hp('stop'), FD.mods.glide.name, 'Nobody uses the engines. Each of you rolls 4 dice and places 3. After every round the plane glides 1 space: tabs and planes count as always.'],
-      ['line', 'You land without a speed, but all four icy columns must be done.'],
-      ['row', hp('gauge'), FD.mods.head.name, 'The wind dial starts at −3 and lowers your speed. The tilt turns it as usual.'],
+    { id: 'x1', on: box('x1'), title: 'Box: Postcard Airports', blocks: [
+      ['line', 'Its flights are in the list. Switch it off under <b>More boxes</b>.'],
+      ...glideHead,
       ['line', 'A flight that starts at 5000 feet has one round less and no reroll token at the start.']] },
     boxFlights('x1', 1, 'Postcard flights 1', 0, 5), boxFlights('x1', 2, 'Postcard flights 2', 5, 10), boxFlights('x1', 3, 'Postcard flights 3', 10, 14),
-    { id: 'x2', title: 'Box: Return Visits', blocks: [
+    { id: 'x2', on: box('x2'), title: 'Box: Return Visits', blocks: [
       ['line', 'Four harder flights to airports of the base game. The strip is the one you know, the extras are new.'],
       ['line', 'All four use the altitude side of the red and black flights: one reroll token at 6000 feet, none at 2000.'],
       ['row', hp('plane'), 'More planes', 'Some flights add a plane to the first spaces before you start.'],
       ['row', hp('alt'), 'Late start', 'One flight starts at 5000 feet: one round less, no reroll token at the start.']] },
     boxFlights('x2', 1, 'Return visits', 0, 4),
-    { id: 'x3a', title: 'Box: Rough Air, alarms', blocks: [
+    { id: 'x3a', on: box('x3'), title: 'Box: Rough Air, alarms', blocks: [
       ['line', 'The alarm board holds 6 closed tokens. If a round starts with a bell on your space, one opens.'],
       ['line', 'That system stops: a die there does nothing. The die shown on the token resets it at once, and the system works again in the same round.'],
       ['table', [['Alarm', 'Reset with'], ['Coffee', '1, either of you'], ['Brakes', 'orange 2'], ['Gear', 'orange 3'], ['Flaps', 'blue 4'], ['Pilot radio', 'orange 5'], ['Co-pilot radio', 'blue 6']]],
       ['line', 'You may land with open alarms. Without the coffee system you earn none, but you may spend yours.']] },
-    { id: 'x3b', title: 'Box: Rough Air, weather', blocks: [
+    { id: 'x3b', on: box('x3'), title: 'Box: Rough Air, weather', blocks: [
       ['line', 'Some altitude rows carry a sign. It counts for that round.'],
       ['row', hp('dice2'), FD.mods.turb.name, 'After each die you place, roll all your other dice again.'],
       ['row', hp('die', 2), FD.mods.vis.name, 'Roll 2 dice, 2 wait. After each of your next two dice, roll one waiting die into your hand. The other keeps its number.'],
       ['row', hp('reroll'), 'Both signs', 'Also 2 and 2, but when a waiting die comes in, roll both dice in your hand.']] },
-    { id: 'x3c', title: 'Box: Rough Air, the rest', blocks: [
+    { id: 'x3c', on: box('x3'), title: 'Box: Rough Air, the rest', blocks: [
       ['row', hp('mute'), FD.mods.trust.name, 'A crossed speaker under your plane when a round ends: no talk before the next one.'],
       ['row', hp('gear'), FD.mods.belly.name, 'Gear spaces are closed and you need no gear to land. With alarms, only the flaps, co-pilot radio and coffee tokens are used.'],
-      ['line', 'Engines Out and Head Wind work as in the box Postcard Airports.'],
       ['line', 'On the ice, penguins stand in for planes: 6 tokens, same rules.'],
       ['note', 'Several strips and rows of this box are our own: no public picture shows them.']] },
+    { id: 'x3d', on: () => box('x3')() && !box('x1')(), title: 'Box: Rough Air, two more', blocks: glideHead },
     boxFlights('x3', 1, 'Rough air: green and yellow', 0, 5), boxFlights('x3', 2, 'Rough air: yellow and red', 5, 10), boxFlights('x3', 3, 'Rough air: red', 10, 15), boxFlights('x3', 4, 'Rough air: black', 15, 20),
     { id: 'journey', title: 'First flight and Journey', blocks: [
       ['line', '<b>First flight</b> teaches as you play, in four rounds.'],

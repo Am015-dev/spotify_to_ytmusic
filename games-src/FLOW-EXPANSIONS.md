@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1107 rows of the box lists need pictures (**FLOW**), 268 are not clear from their name (**?**, the builder decides), 812 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1109 rows of the box lists need pictures (**FLOW**), 269 are not clear from their name (**?**, the builder decides), 839 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -63,9 +63,9 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | rampart-and-vine | Wagers | x49 | 2 | 1 tile, 1 token picture |  |  |  |
 | rampart-and-vine | Fog and ghosts (stand-alone) | x50 | 1 | 1 tile | 2 |  |  |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | x51 | 1 | 1 tile |  |  |  |
-| cauldron-fair | The Exchange Rack | x1 |  |  | 2 |  |  |
+| cauldron-fair | The Exchange Rack | x1 |  |  | 3 |  |  |
 | cauldron-fair | The Hedge Aunts | x2 | 11 | 10 token picture, 1 card picture | 4 |  |  |
-| cauldron-fair | The Night Distillers | x3 | 8 | 3 token picture, 3 card picture, 2 board or map | 1 |  |  |
+| cauldron-fair | The Night Distillers | x3 | 8 | 3 token picture, 3 card picture, 2 board or map | 1 | 11 |  |
 | emberclimb | Crowdfunding extras | x1 | 2 | 1 card picture, 1 board or map |  |  |  |
 | emberclimb | The bosses' climb | x2 | 7 | 3 token picture, 2 board or map, 1 figure (3D source), 1 card picture | 2 |  |  |
 | eternal-decks | Base box: levels, Keys and stage B | base-b | 3 | 3 card picture | 2 |  |  |
@@ -222,33 +222,33 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | wildhaven | Guest Cards | x4 | 1 | 1 person or creature | 1 |  |  |
 | wildhaven | Game Hall | x5 | 1 | 1 card picture |  |  |  |
 | wildhaven | Redrawn Maps | x6 | 1 | 1 board or map |  |  |  |
-| wildmark | Rare Visitors (small card pack) | x1 | 3 | 2 card picture, 1 board or map |  | 3 |  |
-| wildmark | Two Strangers (two cards) | x2 | 1 | 1 card picture |  |  |  |
+| wildmark | Rare Visitors (small card pack) | x1 | 3 | 2 card picture, 1 board or map |  | 4 |  |
+| wildmark | Two Strangers (two cards) | x2 | 1 | 1 card picture |  | 2 |  |
 | wildmark | Waymarks (the big box) | x3 | 4 | 2 card picture, 1 tile, 1 person or creature | 7 | 20 |  |
-| wildmark | Far Waymarks (small card pack) | x4 | 2 | 2 card picture |  |  |  |
+| wildmark | Far Waymarks (small card pack) | x4 | 4 | 4 card picture |  |  |  |
 | nebula-aces | Wave 1 | x1 | 9 | 8 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Wave 2 | x2 | 12 | 11 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Wave 3 | x3 | 14 | 13 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Armada aces pack | x4 | 5 | 4 card picture, 1 figure (3D source) |  |  |  |
-| nebula-aces | Large ship: transport | x5 | 9 | 8 card picture, 1 figure (3D source) | 3 |  |  |
-| nebula-aces | Large ship: frigate | x6 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: transport | x5 | 9 | 8 card picture, 1 figure (3D source) | 3 | 1 |  |
+| nebula-aces | Large ship: frigate | x6 | 8 | 7 card picture, 1 figure (3D source) | 3 | 2 |  |
 | nebula-aces | Wave 4 | x7 | 10 | 9 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Compact aces pack | x8 | 8 | 7 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 5 | x9 | 8 | 7 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Wave 6, third side | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 | 3 |  |
-| nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 | 2 |  |
 | nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 | 4 |  |
 | nebula-aces | Second core set | x13 | 6 | 5 card picture, 1 figure (3D source) | 3 | 2 |  |
 | nebula-aces | Wave 8 | x14 | 21 | 20 card picture, 1 figure (3D source) | 2 | 5 |  |
-| nebula-aces | Large ship: brood carrier | x15 | 9 | 8 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: brood carrier | x15 | 9 | 8 card picture, 1 figure (3D source) | 3 | 1 |  |
 | nebula-aces | Armada veterans pack | x16 | 6 | 5 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 9 | x17 | 14 | 13 card picture, 1 figure (3D source) | 2 | 4 |  |
 | nebula-aces | Compact heroes pack | x18 | 10 | 9 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 10 | x19 | 13 | 12 card picture, 1 figure (3D source) | 2 | 4 |  |
-| nebula-aces | Large ship: trader cruiser | x20 | 10 | 9 card picture, 1 figure (3D source) | 3 |  |  |
+| nebula-aces | Large ship: trader cruiser | x20 | 10 | 9 card picture, 1 figure (3D source) | 3 | 1 |  |
 | nebula-aces | Wave 11 | x21 | 12 | 11 card picture, 1 figure (3D source) | 2 | 3 |  |
 | nebula-aces | Outlaw aces pack | x22 | 7 | 6 card picture, 1 figure (3D source) |  |  |  |
-| nebula-aces | Wave 12 | x23 | 12 | 11 card picture, 1 figure (3D source) | 2 |  |  |
-| nebula-aces | Wave 13 | x24 | 10 | 9 card picture, 1 figure (3D source) | 2 |  |  |
-| nebula-aces | Wave 14 | x25 | 10 | 9 card picture, 1 figure (3D source) | 2 |  |  |
+| nebula-aces | Wave 12 | x23 | 12 | 11 card picture, 1 figure (3D source) | 2 | 3 |  |
+| nebula-aces | Wave 13 | x24 | 10 | 9 card picture, 1 figure (3D source) | 2 | 2 |  |
+| nebula-aces | Wave 14 | x25 | 10 | 9 card picture, 1 figure (3D source) | 2 | 1 |  |
 | nebula-aces | Combinations of expansions | combos |  |  |  |  |  |

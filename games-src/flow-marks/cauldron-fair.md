@@ -8,8 +8,9 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | Rack of glasses in the middle of the table, 2 parts, 2 sides | 2 |  | missing |
-| ? | Numbers on the rack: first side 15 (start) down to 2 (end), second side starts at 12 | 2 |  | not public |
+| ? | Rack of glasses, 2 parts, first side: 15 13 11 9 7 6 5 5 4 4 3 3 2 | 13 |  | in |
+| ? | A second droplet for each maker (from the base box) | 4 |  | in |
+| ? | Second side of the rack, start 12 | 13 |  | not public |
 
 ## x2: The Hedge Aunts
 
@@ -37,7 +38,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x3: The Night Distillers
 
-8 rows need pictures. Prompts ready: 0. Pictures in: 0.
+8 rows need pictures. Prompts ready: 11. Pictures in: 0. Prompt cards: `exp-x3-fortune-bestnose`, `exp-x3-fortune-bettertrade`, `exp-x3-fortune-fullbasket`, `exp-x3-fortune-givetake`, `exp-x3-fortune-lastdrop`, `exp-x3-fortune-pennyback`, `exp-x3-fortune-pennyworth`, `exp-x3-fortune-smallgift`, `exp-x3-fortune-softland`, `exp-x3-fortune-strongdrop`, `exp-x3-fortune-whiteluck`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
@@ -49,5 +50,5 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 | ? | Teal book pages: 11, 16, 10, 12 | 4 |  | in |
 | **FLOW** | Teal chips | 30 | token picture, 1:1 (Flow 1:1) | in |
 | **FLOW** | White chips: 25 x 1, 10 x 2, 5 x 3 | 40 | token picture, 1:1 (Flow 1:1) | ours |
-| **FLOW** | Fortune cards readable in public pictures | 3 | card picture, 5:7 (Flow 3:4) | in |
-| **FLOW** | Fortune cards with a text that is not public | 17 | card picture, 5:7 (Flow 3:4) | not public |
+| **FLOW** | Fortune cards readable in public pictures | 11 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Fortune cards with a text that is not public | 9 | card picture, 5:7 (Flow 3:4) | not public |

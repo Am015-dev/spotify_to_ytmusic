@@ -450,14 +450,14 @@
    "items": [
     {
      "what": "Extra project cards (3 of them replace base cards and bring a tile)",
-     "published": 73,
-     "ours": 73,
+     "published": 74,
+     "ours": 74,
      "state": "in",
      "source": "LIST",
-     "test": "boxes-more-test.js x1: 73 projects, 11 head starts, 10 companies; kind, price, tags, points and need as in the public list; and one check for each kind of effect",
+     "test": "boxes-more-test.js x1: 74 projects, 11 head starts, 10 companies; kind, price, tags, points and need as in the public list; and one check for each kind of effect",
      "pic": {
       "kind": "card",
-      "count": 73
+      "count": 74
      }
     },
     {

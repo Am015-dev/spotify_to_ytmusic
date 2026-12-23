@@ -86,13 +86,13 @@ const PAGES=[
   ['line','You are second. A rival crew plays 10 tiles a round, one after each of your main actions. 5 block a place. 5 discover, climb, hunt and buy.'],
   ['line','Its level, 0 to 5, is the number of <b>bold</b> tiles: they buy the best card and still act in round 5. An arrow on the next tile settles every tie. More: [[alone|Two add-ons]].']]},
  {id:'alone',title:'Alone: two add-ons',blocks:[
-  ['line','Pick <b>Alone</b> on the title, then <b>More for the table</b>.'],
+  ['line','Pick <b>Alone</b> on the title: they lie right below it.'],
   ['heading','Goals of the crew'],
   ['line','Each round 2, 3 or 4 of five goals lie open. If the crew is first, it takes 2 points. If you are first, nobody does.'],
   ['heading','Fierce crew'],
   ['line','Levels 6 to 10 bring fierce tiles. They buy two cards, climb twice in round 5, and make each idol worth 1 more. A fierce hunt also moves a notebook, never above the magnifier.']]},
  {id:'boxes',title:'More for the table',blocks:[
-  ['line','Pick them on the title: <b>Rivals and island</b>, then <b>More for the table</b>. All are off in your first game, and any mix works.'],
+  ['line','Pick them on the title: <b>Rivals and island</b>, then <b>More for the table</b>. Your first game is without them, and any mix works.'],
   ['row',card('balloon'),'New finds','18 items, 11 artifacts, 5 guardians, 8 ruins, 4 idols and 3 helpers join the stacks.'],
   ['row',()=>PIC.leader('hawker'),'[[leaders|Leaders]]','Own cards, own shrines, one special power.'],
   ['row',()=>PIC.temple(),'[[temples|Two climbs]]','Laid over either shore.'],

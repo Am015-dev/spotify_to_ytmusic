@@ -4,12 +4,12 @@
 const DEG=Math.PI/180;
 function placing(){return !!(G&&G.phase==='ask'&&G.q&&G.q.free&&humanTurn())}
 function placePoly(F,p){return F.kind==='rock'?rockPoly(Object.assign({},F.rock,{x:p.x,y:p.y,rot:p.h})):F.kind==='sat'?satPoly(p):corners(p,F.b)}
-function placeNow(){const q=G.q,k=q.kid+'|'+G.seed;if(!UI.pl||UI.pl.k!==k){const r=recOpt(q).o||q.opts[0],p=(r&&r.p)||{x:MAT/2,y:MAT/2,h:0};UI.pl={k,x:p.x,y:p.y,h:p.h}}return UI.pl}
+function placeNow(){const q=G.q,k=q.kid+'|'+G.seed;if(!UI.pl||UI.pl.k!==k){const r=recOpt(q).o||q.opts[0],p=(r&&r.p)||{x:MATX/2,y:MAT/2,h:0};UI.pl={k,x:p.x,y:p.y,h:p.h}}return UI.pl}
 function placeWhat(q){return q.free.kind==='rock'?'the asteroid':q.free.kind==='sat'?'the satellite':shortName(ship(q.free.id))}
 // kit = the board layer's own helpers (board.js)
 function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.pathW(pts.concat([pts[0]]),c);
   for(const z of F.zones||[])line([{x:z[0],y:z[1]},{x:z[2],y:z[1]},{x:z[2],y:z[3]},{x:z[0],y:z[3]}],'bfzone');
-  if(F.kind==='rock'&&!F.ms){const a=2*RANGE,b=MAT-a;line([{x:a,y:a},{x:b,y:a},{x:b,y:b},{x:a,y:b}],'bfzone')}
+  if(F.kind==='rock'&&!F.ms){const a=2*RANGE,b=MAT-a,c=MATX-a;line([{x:a,y:a},{x:c,y:a},{x:c,y:b},{x:a,y:b}],'bfzone')}
   if(F.kind==='sat'){const z=edgeRect(G.ms.D,F.r);line([{x:RANGE,y:z[1]},{x:MAT-RANGE,y:z[1]},{x:MAT-RANGE,y:z[3]},{x:RANGE,y:z[3]}],'bfzone')}
   const out=kit.pathW([],'bfpl'),nose=F.kind==='ship'?kit.pathW([],'bfpl'):null;const turns=F.kind!=='sat';
   const grip=kit.item('','bfgrip',{x:P.x,y:P.y,label:'Drag '+placeWhat(q),tag:'div'}),turn=turns?kit.item('⟳','bfturn',{x:P.x,y:P.y,label:'Turn '+placeWhat(q),tag:'div'}):null;
@@ -18,24 +18,24 @@ function placeUI(kit){const q=G.q,F=q.free,P=placeNow();const line=(pts,c)=>kit.
   const draw=()=>{const why=placeWhy(q,P.x,P.y,P.h),f=fwd(P.h),l=leftOf(P.h),poly=placePoly(F,P);UI.pl.why=why;
     out.pts=poly.concat([poly[0]]);const cls='bfpl'+(why?' no':'');out.el.setAttribute('class',cls);
     if(nose){const N=add(P,mul(f,F.b/2));nose.pts=[add(N,mul(l,F.b*.32)),add(N,mul(f,F.b*.42)),sub(N,mul(l,F.b*.32))];nose.el.setAttribute('class',cls)}
-    grip.x=P.x;grip.y=P.y;const T=add(P,mul(f,F.kind==='ship'?F.b/2+46:F.b/2+30));if(turn){turn.x=Math.max(16,Math.min(MAT-16,T.x));turn.y=Math.max(16,Math.min(MAT-16,T.y))}
+    grip.x=P.x;grip.y=P.y;const T=add(P,mul(f,F.kind==='ship'?F.b/2+46:F.b/2+30));if(turn){turn.x=Math.max(16,Math.min(MATX-16,T.x));turn.y=Math.max(16,Math.min(MAT-16,T.y))}
     const ok=document.querySelector('[data-pl=ok]');if(ok)ok.disabled=!!why;kit.setHint(why?`<b class="bad">${esc(why)}</b>`:`${esc(teamTag(q.side))}Drag ${esc(placeWhat(q))}, turn it, then Place`);
     placeShow(F,P)};
   UI.plDraw=draw;
   const drag=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{el.setPointerCapture(e.pointerId)}catch(x){}el._d=1});el.addEventListener('pointermove',e=>{if(!el._d)return;const g=kit.ground(e.clientX,e.clientY);if(g){fn(g);draw()}});for(const t of ['pointerup','pointercancel'])el.addEventListener(t,()=>{el._d=0})};
-  drag(grip.el,g=>{P.x=Math.max(0,Math.min(MAT,g.x));P.y=Math.max(0,Math.min(MAT,g.y))});if(turn)drag(turn.el,g=>{if(len(sub(g,P))>8)P.h=Math.atan2(g.y-P.y,g.x-P.x)});
+  drag(grip.el,g=>{P.x=Math.max(0,Math.min(MATX,g.x));P.y=Math.max(0,Math.min(MAT,g.y))});if(turn)drag(turn.el,g=>{if(len(sub(g,P))>8)P.h=Math.atan2(g.y-P.y,g.x-P.x)});
   draw()}
 // the real model stands where the piece will stand; ships still waiting to be placed stay off the mat
 function placeShow(F,P){if(typeof V3==='undefined'||!V3.on)return;
   if(F.kind==='ship'){const m=V3.ships[F.id];if(m){m.visible=true;m.position.copy(W(P.x,P.y));m.rotation.y=P.h}const l=V3.labels[F.id];if(l)l.style.display='none';return}
   if(!V3.plM||V3.plK!==UI.pl.k){if(V3.plM)V3.root.remove(V3.plM);V3.plK=UI.pl.k;V3.plM=F.kind==='rock'?rockMesh(Object.assign({},F.rock,{x:P.x,y:P.y}),G.rocks.length):satMesh();V3.plR=F.kind==='rock'?F.rock.rot:0;V3.root.add(V3.plM)}
   V3.plM.position.copy(W(P.x,P.y,V3.plM.position.y));V3.plM.rotation.y=P.h-V3.plR}
-function placeTap(g){if(!placing()||!UI.pl||!UI.plDraw)return false;UI.pl.x=Math.max(0,Math.min(MAT,g.x));UI.pl.y=Math.max(0,Math.min(MAT,g.y));sfx('click');UI.plDraw();return true}
+function placeTap(g){if(!placing()||!UI.pl||!UI.plDraw)return false;UI.pl.x=Math.max(0,Math.min(MATX,g.x));UI.pl.y=Math.max(0,Math.min(MAT,g.y));sfx('click');UI.plDraw();return true}
 function placeGo(){const P=UI.pl;if(!placing()||!P||placeWhy(G.q,P.x,P.y,P.h))return;sfx('token');uiAct({act:'place',x:P.x,y:P.y,h:P.h})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pl]');if(!b||!placing())return;e.stopPropagation();const a=b.dataset.pl;
   if(a==='ok')placeGo();else if(a==='no')uiAct({act:'ask',k:'-'});else if(UI.pl){UI.pl.h=normA(UI.pl.h+(a==='l'?15:-15)*DEG);sfx('click');UI.plDraw&&UI.plDraw()}},true);
 document.addEventListener('keydown',e=>{if(!placing()||!UI.pl||!UI.plDraw||/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||''))return;const P=UI.pl,st=e.shiftKey?20:5;
-  const k={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,st],ArrowDown:[0,-st]}[e.key];if(k){P.x=Math.max(0,Math.min(MAT,P.x+k[0]));P.y=Math.max(0,Math.min(MAT,P.y+k[1]))}else if(e.key==='q'||e.key==='e')P.h=normA(P.h+(e.key==='q'?5:-5)*DEG);else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();placeGo();return}else return;
+  const k={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,st],ArrowDown:[0,-st]}[e.key];if(k){P.x=Math.max(0,Math.min(MATX,P.x+k[0]));P.y=Math.max(0,Math.min(MAT,P.y+k[1]))}else if(e.key==='q'||e.key==='e')P.h=normA(P.h+(e.key==='q'?5:-5)*DEG);else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();placeGo();return}else return;
   e.preventDefault();e.stopPropagation();UI.plDraw()},true);
 // ---- a barrel roll stops anywhere along the side: one ghost left, one right, and a slider for how far forward or back ----
 function rollUI(kit,s,opts,pick){const b=B(s),mx=Math.max(...rollOffsets(b));if(UI.rollK!==s.id+'|'+G.round){UI.rollK=s.id+'|'+G.round;UI.rollOff=0}
@@ -94,7 +94,7 @@ function newShip(){if(!G||G.phase!=='plan'||/[?&]scn=/.test(location.search)||!(
   if(!UI.newSh||UI.newSh.at!==at){let seen=[];try{seen=JSON.parse(localStorage.getItem('na_ships')||'[]')}catch(e){}const me=planSide(),s=alive().slice().sort((a,b)=>(b.side===me)-(a.side===me)).find(s=>(NEWSHIP[s.type]||SHIPS[s.type].nw)&&!seen.includes(s.type));if(s){seen.push(s.type);try{localStorage.setItem('na_ships',JSON.stringify(seen))}catch(e){}}UI.newSh={at,t:s&&s.type}}
   const t=UI.newSh.t;return t?`<small class="bfnew">New: ${esc(SHIPS[t].n)}, ${NEWSHIP[t]||SHIPS[t].nw}. <button type="button" data-gxr-open="${SHIPS[t].ex}">Rule</button></small>`:''}
 // the ready squadrons can come from any expansion that is on (READYX, filled by the box files)
-function readyRow(){const l=EXPS.filter(e=>UI.ex[e.k]&&READYX[e.k]);if(UI.size!=='ready'||!l.length)return '';const now=UI.ex[UI.ex.ready]&&UI.ex.ready||'';return `<h3>Ready squadrons from</h3><div class="row">${[{k:'',n:'A new mix'}].concat(l).map(e=>`<button class="btn ${now===e.k?'on':''}" data-ready="${e.k}" aria-pressed="${now===e.k}">${esc(e.n)}</button>`).join('')}</div>`}
+function readyRow(){const l=EXPS.filter(e=>UI.ex[e.k]&&READYX[e.k]&&READYX[e.k].slice(0,2).concat(UI.ex.x10?[READYX[e.k][2]]:[]).every(q=>sqIn(q,UI.ex)));if(UI.size!=='ready'||!l.length)return '';const now=UI.ex[UI.ex.ready]&&UI.ex.ready||'';return `<h3>Ready squadrons from</h3><div class="row">${[{k:'',n:'A new mix'}].concat(l).map(e=>`<button class="btn ${now===e.k?'on':''}" data-ready="${e.k}" aria-pressed="${now===e.k}">${esc(e.n)}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ready]');if(!b)return;sfx('click');if(b.dataset.ready)UI.ex.ready=b.dataset.ready;else delete UI.ex.ready;saveSetup();render()});
 // ---- team play on one screen: whose ships are these? ----
 const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[0,1].some(k=>isHuman(k)&&seatsOf(k)>1));

@@ -5,7 +5,7 @@ const cardPic = (k, w) => () => cardEl(cid(k), w || 72), I = (k, px) => () => ic
 // the worked example: a city the game scores at 27
 const EX = () => '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px">' + ['bramble_allotment', 'kindling_raft', 'reedpunt_toad', 'goodman_vole', 'goodwife_vole', 'tallyshop_mouse', 'chronicle_owl', 'glowworm_playhouse'].map(k => cardPic(k, 68)().outerHTML).join('') + '</div>';
 const CARD = [76, 108];
-const PAGES = [
+const PAGES = () => [
   { id: 'win', title: 'How you win', blocks: [
     ['line', 'Build the best city. When everyone has passed, add up your points. <b>The highest total wins.</b>'],
     ['row', cardPic('glowworm_playhouse', 56), 'City cards', 'Printed points, plus purple bonuses. A city holds up to 15 cards.'],
@@ -104,55 +104,55 @@ const PAGES = [
     ['row', I('card'), 'Keep cheap cards in hand', 'Watch the meadow too.'],
     ['row', I('star'), 'Ask for help', 'Tap the lightbulb for a good move and why.'],
     ['note', 'Press and hold a card or place to read it big.']], size: CARD },
-  { id: 'water', title: 'Extra box: High Water', blocks: [
-    ['line', 'Switch it on at the title. A stream with five landings runs past the city, and 14 more cards join the deck.'],
+  { id: 'water', title: 'Extra box: High Water', on: () => boxShown('water'), blocks: [
+    ['line', 'A stream with five landings runs past the city, and 14 more cards join the deck.'],
     ['step', '<b>Sail</b>, instead of a worker or a card: move your skiff 1 to 3 landings on and use the one you reach. Twice a season, never back.'],
     ['line', 'Cannot pay there? You may still moor. Next to a rival skiff, both of you get 1 berry.'],
     ['step', '<b>Build a float part</b>, as a turn: pay lanterns and goods. Hull 2 points, Figure 4, Lights 8. Anyone may build the next part.'],
     ['line', 'Before the first turn, pick 1 of 2 <b>secret promises</b>. It scores at the end if you kept it.'],
     ['note', 'Prepare takes your skiff back to the spring. Two unused lanterns score 1 point.']] },
-  { id: 'water2', title: 'High Water: its cards, and solo', blocks: HB.WATER.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+  { id: 'water2', title: 'High Water: its cards, and solo', on: () => boxShown('water'), blocks: HB.WATER.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear builds the next part of the first unfinished float.']]), size: CARD },
-  { id: 'ridge', title: 'Extra box: The Bell Ridge', blocks: [
-    ['line', 'Switch it on at the title. A ridge of four steps rises behind the city, and 14 more cards join the deck.'],
+  { id: 'ridge', title: 'Extra box: The Bell Ridge', on: () => boxShown('ridge'), blocks: [
+    ['line', 'A ridge of four steps rises behind the city, and 14 more cards join the deck.'],
     ['step', '<b>Climb</b>, instead of a worker or a card: go up 1 step, pick 1 of its 2 ledges, pay any goods and take what it gives. Twice a season.'],
     ['line', 'The first on a ledge stacks a <b>cairn</b> for 1 or 2 points. After that the ledge costs 1 good less for everybody.'],
     ['step', 'On the top step you <b>ring the bell</b>: 4 points for the first ring, then 3, 2 and 1. Keep 1 song, slide home, climb again if you like.'],
     ['line', 'Songs score at the end. When the last song is gone, nobody climbs any more.'],
     ['note', 'All four skies lie open from the start. The sky of your own season changes your climbs.']] },
-  { id: 'ridge2', title: 'The Bell Ridge: its cards, and solo', blocks: HB.RIDGE.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+  { id: 'ridge2', title: 'The Bell Ridge: its cards, and solo', on: () => boxShown('ridge'), blocks: HB.RIDGE.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear stacks a cairn on the lowest free ledge and sings: 5 more points.']]), size: CARD },
-  { id: 'fair', title: 'Extra box: The Harvest Fair', blocks: [
-    ['line', 'Switch it on at the title. Four contests stand at the fair, and 10 more cards join the deck.'],
+  { id: 'fair', title: 'Extra box: The Harvest Fair', on: () => boxShown('fair'), blocks: [
+    ['line', 'Four contests stand at the fair, and 10 more cards join the deck.'],
     ['step', '<b>Enter a card</b>, instead of a worker or a card: give 1 hand card to a contest and take its gift. Twice a season, at most 3 cards at one contest.'],
     ['line', 'Each contest counts something else: berries in the price, points on a critter, and so on.'],
     ['step', 'At the end the best total wins 7 points, the second 3. Level totals both take the higher prize.'],
     ['line', 'Before the first turn everybody keeps 1 of 2 <b>talents</b>. It helps all game long.'],
     ['note', 'A card that is worth little in your city can still win at the fair.']] },
-  { id: 'fair2', title: 'The Harvest Fair: its cards, and solo', blocks: HB.FAIR.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+  { id: 'fair2', title: 'The Harvest Fair: its cards, and solo', on: () => boxShown('fair'), blocks: HB.FAIR.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear adds 1 to 3 at every contest. He takes prizes like a player.']]), size: CARD },
-  { id: 'rails', title: 'Extra box: The Acorn Line', blocks: [
-    ['line', 'Switch it on at the title. One train runs round six stations, and 13 more cards join the deck.'],
+  { id: 'rails', title: 'Extra box: The Acorn Line', on: () => boxShown('rails'), blocks: [
+    ['line', 'One train runs round six stations, and 13 more cards join the deck.'],
     ['step', '<b>Drive the train</b>, instead of a worker or a card: 1 station is free, 2 cost any 1 good, 3 cost any 2. Twice a season. Take what the station gives.'],
     ['step', 'Then you may put your <b>lamp post</b> there for any 2 goods: 2 points at the end, and 1 berry each time a rival stops there. At most 3 posts.'],
     ['step', 'Then you may take <b>1 parcel</b> along. You carry at most 2.'],
     ['line', 'When the train stops at the right station, the parcel is delivered, no matter who drives. The points are yours.'],
     ['note', 'Look where the rivals must go. A clever stop pays you and not them.']] },
-  { id: 'rails2', title: 'The Acorn Line: its cards, and solo', blocks: HB.RAILS.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+  { id: 'rails2', title: 'The Acorn Line: its cards, and solo', on: () => boxShown('rails'), blocks: HB.RAILS.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear drives 1 station on and delivers the dearest open parcel.']]), size: CARD },
-  { id: 'fog', title: 'Extra box: The Quiet Fog', blocks: [
-    ['line', 'Switch it on at the title. Fog lies on 2 places of the map, and 13 more cards join the deck.'],
+  { id: 'fog', title: 'Extra box: The Quiet Fog', on: () => boxShown('fog'), blocks: [
+    ['line', 'Fog lies on 2 places of the map, and 13 more cards join the deck.'],
     ['step', 'Send a worker into the fog. The place works as always. Then you may <b>light a candle</b> for any 1 good: gain 2 wisps, and the fog goes.'],
     ['line', 'Whenever somebody prepares, fog settles on one more place. There is never fog on more than 5.'],
     ['step', '<b>Take a wonder</b>, instead of a worker or a card: pay its price in wisps. Four lie open, and there is only one of each.'],
     ['note', 'Two unused wisps score 1 point.']] },
-  { id: 'fog2', title: 'The Quiet Fog: its cards, and solo', blocks: HB.FOG.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
+  { id: 'fog2', title: 'The Quiet Fog: its cards, and solo', on: () => boxShown('fog'), blocks: HB.FOG.cards.map(c => ['row', cardPic(c.key), c.name, c.text]).concat([
     ['line', 'Solo: at each of his Prepares the bear takes the cheapest open wonder. He scores its price and 2 more.']]), size: CARD },
-  { id: 'packs', title: 'Three small packs', blocks: [
-    ['line', 'Each has its own switch at the title and goes with every box.'],
-    ['heading', 'Three Odd Lodgers'], ['line', 'Three single cards join the deck.']].concat(HB.LODGERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text]), [
-    ['heading', 'The Travelling Players'], ['line', 'Fifteen cards join the deck, 3 of each kind.']], HB.PLAYERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])), size: CARD },
-  { id: 'plans', title: 'Small pack: Master Plans', blocks: [
+  { id: 'packs', title: 'Three small packs', on: () => boxShown('lodgers') || boxShown('players'), blocks: [
+    ['line', 'Each has its own switch at the title and goes with every box.']].concat(boxShown('lodgers') ? [
+    ['heading', 'Three Odd Lodgers'], ['line', 'Three single cards join the deck.']].concat(HB.LODGERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : [],
+    boxShown('players') ? [['heading', 'The Travelling Players'], ['line', 'Fifteen cards join the deck, 3 of each kind.']].concat(HB.PLAYERS.cards.map(c => ['row', cardPic(c.key), c.name, c.text])) : []), size: CARD },
+  { id: 'plans', title: 'Small pack: Master Plans', on: () => boxShown('plans'), blocks: [
     ['line', 'Everybody gets 2 secret plans at the start.'],
     ['step', '<b>Finish a plan</b>, instead of a worker or a card, while what it asks for is true. You pay nothing and keep everything.'],
     ['line', 'Its points are yours, and you get its gift at once.'],

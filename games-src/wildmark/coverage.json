@@ -404,22 +404,23 @@
    "id": "x1",
    "name": "Rare Visitors (small card pack)",
    "year": 2021,
-   "switch": "on by default (the two cards that are not public are left out and named on its rule page)",
+   "switch": "on by default (the elk card is not public: left out and named on its rule page)",
    "items": [
     {
-     "what": "Card P: salmon, hawk, fox",
-     "published": 3,
-     "ours": 3,
+     "what": "Card P: bear, salmon, hawk, fox",
+     "published": 4,
+     "ours": 4,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
-     "what": "Card P: bear, elk",
-     "published": 2,
+     "what": "Card P: elk",
+     "published": 1,
      "ours": 0,
      "state": "not public",
      "source": "PHOTO",
-     "note": "only the first line of each table can be seen; searched shops, publisher, databases, reviews"
+     "note": "pairs by direction, 1 pair = 5; the other numbers and shapes are hidden in every picture; searched 23 Dec: 8 shops, publisher, two catalogues, reviews"
     },
     {
      "what": "Rule sheet",
@@ -433,10 +434,19 @@
    "rules": [
     {
      "rule": "One of four cards is drawn per animal",
-     "change": "one more card for salmon, hawk and fox joins the draw",
+     "change": "one more card for bear, salmon, hawk and fox joins the draw",
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: x1 draw",
+     "source": "PHOTO",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
+    },
+    {
+     "rule": "Bears score by groups",
+     "change": "groups of 1, 2, 3, 4: 2, 5, 9, 13 each; only the best single group size",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js: bear P",
      "source": "PHOTO"
     },
     {
@@ -445,7 +455,8 @@
      "kind": "replaces",
      "state": "in",
      "test": "x-test.js: salmon P",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Hawks score by number or sight",
@@ -453,16 +464,18 @@
      "kind": "replaces",
      "state": "in",
      "test": "x-test.js: hawk P",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Foxes score what is beside them",
      "change": "a single, a pair and a triple of one kind: 1, 2, 2",
      "kind": "replaces",
-     "state": "part",
+     "state": "in",
      "test": "x-test.js: fox P",
      "source": "PHOTO, FORUM",
-     "note": "players ask whether the last number is a misprint; we use the printed one"
+     "note": "players ask whether the last number is a misprint; the printed one counts here",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     }
    ]
   },
@@ -470,15 +483,25 @@
    "id": "x2",
    "name": "Two Strangers (two cards)",
    "year": 2022,
-   "switch": "not built",
+   "switch": "on by default",
    "items": [
     {
      "what": "Card for the bear, card for the hawk",
      "published": 2,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "the idea is described, the points are nowhere: publisher, shops, databases searched"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Rule card",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "its text is our rule page",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -486,10 +509,25 @@
      "rule": "One of four cards is drawn per animal",
      "change": "one more card for bear and hawk",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "no points known"
+     "state": "in",
+     "test": "x-test.js: x2 draw",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Bears score by groups",
+     "change": "bears beside a salmon and beside no other bear, 1 to 7: 3 6 9 13 17 22 27",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js: bear T table / bear T: a salmon beside",
+     "source": "PHOTO"
+    },
+    {
+     "rule": "Hawks score by number or sight",
+     "change": "hawks that see an elk and a fox in a line, 1 to 7: 3 6 9 13 17 22 27; only a hawk blocks",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x-test.js: hawk T table / hawk T: both",
+     "source": "PHOTO"
     }
    ]
   },
@@ -503,66 +541,75 @@
      "what": "Tiles",
      "published": 45,
      "ours": 45,
-     "state": "part",
+     "state": "not public",
      "source": "BOOK, PHOTO",
-     "note": "number, keystones and splits as published; no public list; counts and split fit the book and the pictures; about 30 of the animals on them are ours"
+     "note": "no list of the 45 tiles is public. Number, keystones and splits are as published and all 45 are in the game; about 30 of the animals on them are ours",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "of these keystones",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Starting triads",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Animals, 7 of each",
      "published": 35,
      "ours": 35,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Acorns",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Scoring cards E, F, G",
      "published": 15,
      "ours": 15,
      "state": "in",
-     "source": "BOOK, PHOTO"
+     "source": "BOOK, PHOTO",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Waymark pieces, 6 per land",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Waymark cards, 12 per land",
      "published": 60,
      "ours": 60,
-     "state": "part",
+     "state": "not public",
      "source": "BOOK, PHOTO",
-     "note": "all 12 kinds seen; which animals stand on 8 of the cards (meadow B D, marsh C D, river B C D, forest D) follows from the pattern of the others"
+     "note": "all 12 kinds and 60 cards are in the game; which animals stand on 8 of the 60 (meadow B D, marsh C D, river B C D, forest D) is hidden in every picture and follows the pattern of the others",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Scenarios",
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "what": "Season goals with waymarks",
@@ -586,7 +633,8 @@
      "kind": "replaces",
      "state": "in",
      "test": "x-test.js: six players",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "A keystone has one land",
@@ -594,7 +642,8 @@
      "kind": "exception",
      "state": "in",
      "test": "x-test.js: keystones",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "A tile has two halves",
@@ -602,7 +651,8 @@
      "kind": "exception",
      "state": "in",
      "test": "x-test.js: splits",
-     "source": "BOOK, PHOTO"
+     "source": "BOOK, PHOTO",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "One of four cards per animal",
@@ -610,7 +660,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: x3 draw",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card bear E",
@@ -618,7 +669,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card bear E",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card bear F",
@@ -626,7 +678,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card bear F",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card bear G",
@@ -634,7 +687,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card bear G",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card elk E",
@@ -642,7 +696,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card elk E",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card elk F",
@@ -650,7 +705,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card elk F",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card elk G",
@@ -658,7 +714,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card elk G",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card salmon E",
@@ -666,7 +723,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card salmon E",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card salmon F",
@@ -674,7 +732,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card salmon F",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card salmon G",
@@ -682,7 +741,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card salmon G",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card hawk E",
@@ -690,7 +750,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card hawk E",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card hawk F",
@@ -698,7 +759,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card hawk F",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card hawk G",
@@ -706,7 +768,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card hawk G",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card fox E",
@@ -714,7 +777,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card fox E",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card fox G",
@@ -722,16 +786,18 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: card fox G",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Card fox F",
      "change": "exactly two kinds around it: 4",
      "kind": "adds",
-     "state": "part",
+     "state": "in",
      "test": "x-test.js: card fox F",
      "source": "BOOK, PHOTO",
-     "note": "the card says 4, the text of the book 3"
+     "note": "the card says 4, the text of the book 3: the card counts here",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Set-up of the stack",
@@ -739,7 +805,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: way stack",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Set-up of the valley",
@@ -747,7 +814,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: way keystone",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Set-up of the table",
@@ -755,7 +823,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: way table",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Laying a tile",
@@ -763,7 +832,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: way take",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Any fitting tile takes an animal",
@@ -771,7 +841,8 @@
      "kind": "exception",
      "state": "in",
      "test": "x-test.js: way blocks",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "A keystone brings an acorn",
@@ -779,7 +850,8 @@
      "kind": "exception",
      "state": "in",
      "test": "x-test.js: way blocks",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "End scoring",
@@ -787,7 +859,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: way cards",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Largest group of a land and its bonus",
@@ -795,7 +868,8 @@
      "kind": "exception",
      "state": "in",
      "test": "x-test.js: way corridor",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "20 turns each",
@@ -803,7 +877,8 @@
      "kind": "replaces",
      "state": "in",
      "test": "x-test.js: quick",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "What an acorn does",
@@ -811,7 +886,8 @@
      "kind": "adds",
      "state": "in",
      "test": "x-test.js: quick",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Scenarios 11 to 20: a card taken is gone",
@@ -819,7 +895,8 @@
      "kind": "exception",
      "state": "in",
      "test": "x-test.js: scen same card",
-     "source": "BOOK"
+     "source": "BOOK",
+     "checked": "23 Dec, second reader: published book and card pictures against the engine, extras-check-test.js"
     },
     {
      "rule": "Goals: one tick for the winner",
@@ -835,23 +912,37 @@
    "id": "x4",
    "name": "Far Waymarks (small card pack)",
    "year": 2024,
-   "switch": "on by default, needs Waymarks (the card that is not public is left out and named on its rule page)",
+   "switch": "on by default, needs Waymarks (the meadow card is not public: left out and named on its rule page)",
    "items": [
     {
-     "what": "Waymark cards P1",
-     "published": 5,
+     "what": "Waymark cards P1: peak, forest, marsh, river",
+     "published": 4,
      "ours": 4,
-     "state": "part",
-     "source": "PHOTO",
-     "note": "the meadow card is half hidden in every picture"
+     "state": "in",
+     "source": "PHOTO"
     },
     {
-     "what": "Waymark cards P2, P3",
-     "published": 10,
-     "ours": 10,
-     "state": "part",
+     "what": "Waymark card P1: meadow",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
      "source": "PHOTO",
-     "note": "text seen for forest, taken over for the other lands"
+     "note": "half hidden in every picture; searched 23 Dec: 7 shops, publisher, two catalogues"
+    },
+    {
+     "what": "Waymark cards P2, P3: forest",
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Waymark cards P2, P3: the other four lands",
+     "published": 8,
+     "ours": 8,
+     "state": "not public",
+     "source": "PHOTO",
+     "note": "in the game with the function of the forest cards for their own land; the texts of these eight are in no picture"
     }
    ],
    "rules": [
@@ -859,10 +950,10 @@
      "rule": "12 waymark cards per land",
      "change": "up to 3 more join each pile",
      "kind": "adds",
-     "state": "part",
+     "state": "in",
      "test": "x-test.js: x4 cards",
      "source": "PHOTO",
-     "note": "14 of 15 built"
+     "note": "the cards themselves are counted above"
     }
    ]
   }

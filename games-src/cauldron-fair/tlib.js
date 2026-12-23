@@ -8,7 +8,7 @@ T.dieOff = () => { CF.DATA.DIE.length = 0; for (let i = 0; i < 6; i++) CF.DATA.D
 T.dieOn = () => { CF.DATA.DIE.length = 0; DIE0.forEach(x => CF.DATA.DIE.push(x)); };
 T.game = (np, o) => {
   o = o || {}; if (o.die) T.dieOn(); else T.dieOff();
-  const G = CF.newGame({ players: np || 3, seed: o.seed === undefined ? 7 : o.seed, setMode: o.sets || 1, sets: o.setObj, firstCard: 'lucky7', aunts: o.aunts, auntSet: o.auntSet, still: o.still, patients: o.patients });
+  const G = CF.newGame({ players: np || 3, seed: o.seed === undefined ? 7 : o.seed, setMode: o.sets || 1, sets: o.setObj, firstCard: 'lucky7', aunts: o.aunts, auntSet: o.auntSet, still: o.still, patients: o.patients, rack: o.rack });
   if (o.still) { G.players.forEach((p, i) => { p.pat = (o.pats || [])[i] || 'thread'; p.ess = 0; }); G.pre = false; G.fcard = 'lucky7'; G.fdisc = [G.fdeck.splice(G.fdeck.indexOf('lucky7'), 1)[0]]; G.force = null; }
   for (const p of G.players) { p.q = null; }
   G.fcard = o.card || 'froth_none'; // any id that no rule looks at

@@ -4,21 +4,22 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: Rare Visitors (small card pack)
 
-3 rows need pictures. Prompts ready: 3. Pictures in: 0. Prompt cards: `exp-x1-card-fox`, `exp-x1-card-hawk`, `exp-x1-card-salmon`
+3 rows need pictures. Prompts ready: 4. Pictures in: 0. Prompt cards: `exp-x1-card-bear`, `exp-x1-card-fox`, `exp-x1-card-hawk`, `exp-x1-card-salmon`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Card P: salmon, hawk, fox | 3 | card picture, 5:7 (Flow 3:4) | in |
-| **FLOW** | Card P: bear, elk | 2 | card picture, 5:7 (Flow 3:4) | not public |
+| **FLOW** | Card P: bear, salmon, hawk, fox | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Card P: elk | 1 | card picture, 5:7 (Flow 3:4) | not public |
 | **FLOW** | Rule sheet | 1 | board or map, 5:3 (Flow 16:9) | not public |
 
 ## x2: Two Strangers (two cards)
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 2. Pictures in: 0. Prompt cards: `exp-x2-card-bear-t`, `exp-x2-card-hawk-t`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Card for the bear, card for the hawk | 2 | card picture, 5:7 (Flow 3:4) | not public |
+| **FLOW** | Card for the bear, card for the hawk | 2 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Rule card |  |  | in |
 
 ## x3: Waymarks (the big box)
 
@@ -26,23 +27,25 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Tiles | 45 | tile, 1:1 (Flow 1:1) | part |
+| **FLOW** | Tiles | 45 | tile, 1:1 (Flow 1:1) | not public |
 | ? | of these keystones | 15 |  | in |
 | ? | Starting triads | 5 |  | in |
 | **FLOW** | Animals, 7 of each | 35 | person or creature, 1:1 (Flow 1:1) | in |
 | ? | Acorns | 15 |  | in |
 | **FLOW** | Scoring cards E, F, G | 15 | card picture, 5:7 (Flow 3:4) | in |
 | ? | Waymark pieces, 6 per land | 30 |  | in |
-| **FLOW** | Waymark cards, 12 per land | 60 | card picture, 5:7 (Flow 3:4) | part |
+| **FLOW** | Waymark cards, 12 per land | 60 | card picture, 5:7 (Flow 3:4) | not public |
 | ? | Scenarios | 20 |  | in |
 | ? | Season goals with waymarks | 20 |  | in |
 | ? | Trail: steps to walk | 40 |  | in |
 
 ## x4: Far Waymarks (small card pack)
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+4 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Waymark cards P1 | 5 | card picture, 5:7 (Flow 3:4) | part |
-| **FLOW** | Waymark cards P2, P3 | 10 | card picture, 5:7 (Flow 3:4) | part |
+| **FLOW** | Waymark cards P1: peak, forest, marsh, river | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Waymark card P1: meadow | 1 | card picture, 5:7 (Flow 3:4) | not public |
+| **FLOW** | Waymark cards P2, P3: forest | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Waymark cards P2, P3: the other four lands | 8 | card picture, 5:7 (Flow 3:4) | not public |

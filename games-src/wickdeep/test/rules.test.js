@@ -13,8 +13,9 @@ test('existing rules suite (661 checks: counts, initiative, halves, lost/persist
 });
 
 test('13 monster types, each with its own 8-card ability deck (reshuffle cards in it, every card parses)', () => {
-  assert.strictEqual(Object.keys(D.MON).length, 13);
-  Object.keys(D.MON).forEach(t => {
+  const own = Object.keys(D.MON).filter(t => !D.MON[t].of);   // the road's variants of a kind (pub.js) are not kinds of their own
+  assert.strictEqual(own.length, 13);
+  own.forEach(t => {
     const deck = D.MDECK[D.MON[t].deck];
     assert.strictEqual(D.MON[t].deck, t, t + ' shares a deck');
     assert.strictEqual(deck.length, 8, t); assert.ok(deck.some(c => c.sh), t);
@@ -56,7 +57,7 @@ test('variety: every scenario fields 2+ kinds of foes with 3 heroes, all 13 kind
     Object.keys(L).forEach(k => { if (L[k].m) used[L[k].m] = 1; });
     assert.ok(types(3) + (sc.boss ? 1 : 0) >= 2, 'scenario ' + sc.id + ' has ' + types(3) + ' types at 3 heroes');
   });
-  assert.deepStrictEqual(Object.keys(D.MON).filter(t => !used[t]), []);
+  assert.deepStrictEqual(Object.keys(D.MON).filter(t => !D.MON[t].of && !used[t]), []);
 });
 
 test('auto-play sim: seeded scenarios, greedy + random bots, no stuck/illegal states, every game ends, greedy win rate 30-80%', () => {

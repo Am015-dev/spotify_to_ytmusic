@@ -7,7 +7,7 @@ let s0 = 9; const rnd = k => { s0 = (Math.imul(s0, 1103515245) + 12345) >>> 0; r
 const cnt = (o, c) => { const k = c.c + c.v; o[k] = (o[k] || 0) + 1; };
 function play(o) {
   const G = CF.newGame(Object.assign({}, o)), A = !!o.aunts, S = !!o.still, box = Object.assign({}, BOX); if (A) for (const k in AUNTS) box[k] = (box[k] || 0) + AUNTS[k]; if (S) box.T1 = (box.T1 || 0) + 30;
-  ok(G.np === Math.min(o.players, A ? 5 : 4), 'players'); ok(G.fdeck.length + G.fdisc.length === 24 + (S ? 2 + (A ? 1 : 0) : 0), 'fortune cards'); ok(A ? G.players.every(p => p.pen.s && p.pen.b && p.pen.g) && ['s', 'b', 'g'].every(k => G.aunts[k] >= 1 && G.aunts[k] <= 4) : !G.aunts && G.players.every(p => !('pen' in p)), 'pennies');
+  ok(G.np === Math.min(o.players, A ? 5 : 4), 'players'); ok(G.fdeck.length + G.fdisc.length === 24 + (S ? 9 + (A ? 2 : 0) : 0), 'fortune cards'); ok(!!G.opts.rack === (!!o.rack && !o.tubes), 'rack switch'); ok(A ? G.players.every(p => p.pen.s && p.pen.b && p.pen.g) && ['s', 'b', 'g'].every(k => G.aunts[k] >= 1 && G.aunts[k] <= 4) : !G.aunts && G.players.every(p => !('pen' in p)), 'pennies');
   ok(S ? G.patients.length === 3 && new Set(G.patients).size === 3 && G.players.every(p => p.q && p.q.h === 'patient') : !G.patients && G.players.every(p => !('ess' in p)), 'patients'); ok(A || !G.sets.K, 'black book'); ok(!A && !S ? !('T' in G.sets) : S && !A ? G.sets.T >= 3 : A && !S ? G.sets.T <= 2 : G.sets.T >= 1, 'bell book ' + G.sets.T);
   if (o.seed % 3 === 0) G.players.forEach(p => { p.droplet = 40; });   // far along, so that pots fill up
   let guard = 0, seen = 0, wasPat = S, rub = null;
@@ -21,20 +21,20 @@ function play(o) {
     const e = CF.checkInvariants(G); ok(!e.length, e[0]);
     if (wasPat && !G.pre) { wasPat = false; G.players.forEach(q => { st.pats[q.pat] = 1; ok(q.bag.length + q.pot.length + q.hold.length >= 9 + (START[q.pat] || 0) - 1, 'start bag of ' + q.pat); }); }
     for (const v of G.events.filter(x => x.n > seen)) {
-      if (v.t === 'essence') { const P = G.players, q = P[v.seat], b = pots[v.seat].concat(); st.ess++; ok(S, 'essence while off'); ok(v.ess >= 0 && v.ess <= 10, 'essence'); if (v.round === 9) st.day9++; if (G.round === v.round && G.ev && G.ev.step === 'ess' && q.pat !== 'tune' && G.fcard !== 'lastdrop') { const L = P[(v.seat + 1) % G.np], R = P[(v.seat - 1 + G.np) % G.np]; let w = new Set(q.pot.filter(x => x.c !== 'W').map(x => x.c)).size + (q.pot.reduce((a, x) => a + (x.c === 'W' ? x.v : 0), 0) === 7 ? 1 : 0) + (L.boom ? 1 : 0) + (R !== L && R.boom ? 1 : 0) + (G.sets.T === 3 ? q.pot.filter(x => x.c === 'T').length : 0); ok(v.ess === Math.min(10, w), 'essence ' + v.ess + ' / ' + w); } }
+      if (v.t === 'essence') { const P = G.players, q = P[v.seat], b = pots[v.seat].concat(); st.ess++; ok(S, 'essence while off'); ok(v.ess >= 0 && v.ess <= 10, 'essence'); if (v.round === 9) st.day9++; if (G.round === v.round && G.ev && G.ev.step === 'ess' && q.pat !== 'tune' && G.fcard !== 'lastdrop' && G.fcard !== 'softland') { const L = P[(v.seat + 1) % G.np], R = P[(v.seat - 1 + G.np) % G.np]; let w = new Set(q.pot.filter(x => x.c !== 'W').map(x => x.c)).size + (q.pot.reduce((a, x) => a + (x.c === 'W' ? x.v : 0), 0) === 7 ? 1 : 0) + (L.boom ? 1 : 0) + (R !== L && R.boom ? 1 : 0) + (G.sets.T === 3 ? q.pot.filter(x => x.c === 'T').length : 0); ok(v.ess === Math.min(10, w), 'essence ' + v.ess + ' / ' + w); } }
       if (v.t === 'aunt') { ok(A, 'aunt while off'); if (v.who) st.aunts[v.k + v.who] = 1; }
-      if (v.t === 'gain' && v.k === 'tube') { ok(o.tubes, 'tube while off'); st.tubes++; }
+      if (v.t === 'gain' && v.k === 'tube') { ok(o.tubes || o.rack, 'tube while off'); st.tubes++; }
       if (v.t === 'place' && v.bowl) { ok(A, 'bowl while off'); st.bowl++; }
     }
     if (G.events.length) seen = G.events[G.events.length - 1].n;
   }
   ok(G.phase === 'over' && G.round === 9, 'not finished'); st.games++; if (G.np === 5) st.five++;
-  G.players.forEach(p => { const h = G.hist.filter(x => x.seat === p.seat); ok(h.length === 9, 'nine days'); ok(p.vp === h[8].after + p.endVp + (A ? 2 * (p.pen.s + p.pen.b + p.pen.g) : 0) || (!p.endVp && p.vp === h[8].after + (A ? 2 * (p.pen.s + p.pen.b + p.pen.g) : 0)), 'end points ' + J([p.vp, h[8].after, p.endVp, p.pen])); });
+  G.players.forEach(p => { const h = G.hist.filter(x => x.seat === p.seat), rk = G.opts.rack ? Math.floor([...p.bag, ...p.side].reduce((a, c) => a + c.v, 0) / [15, 13, 11, 9, 7, 6, 5, 5, 4, 4, 3, 3, 2][p.tube]) : 0; ok(G.opts.rack ? p.rackVp === rk : !('rackVp' in p), 'rack points'); ok(h.length === 9, 'nine days'); ok(p.vp === h[8].after + rk + p.endVp + (A ? 2 * (p.pen.s + p.pen.b + p.pen.g) : 0) || (!p.endVp && p.vp === h[8].after + rk + (A ? 2 * (p.pen.s + p.pen.b + p.pen.g) : 0)), 'end points ' + J([p.vp, h[8].after, p.endVp, p.pen])); });
   const mx = Math.max(...G.players.map(p => p.vp)), w = G.players.filter(p => p.vp === mx), f = Math.max(...w.map(p => p.last9)); ok(J(G.winners) === J(w.filter(p => p.last9 === f).map(p => p.seat)), 'winner');
-  const words = J(G.log.map(l => l.t)); ok(A || !/Aunt|penny|bowl/i.test(words), 'words of the aunts'); ok(S || !/essence|patient|glass(?! \d)/i.test(words.replace(/tube droplet to glass \d+/g, '')), 'words of the distillers'); ok(A || S || !/Moonbell/.test(words), 'Moonbell');
+  const words = J(G.log.map(l => l.t)); ok(A || !/Aunt|penny|bowl/i.test(words), 'words of the aunts'); ok(S || !/essence|patient|glass(?! \d)/i.test(words.replace(/tube droplet to glass \d+/g, '')), 'words of the distillers'); ok(A || S || !/Moonbell/.test(words), 'Moonbell'); ok(G.opts.rack || !/the rack|rack droplet/.test(words), 'words of the rack');
 }
-const mix = np => { const a = np === 5 ? 1 : rnd(2); return { players: np, aunts: !!a, still: !!rnd(2), tubes: !!rnd(2), setMode: rnd(3) ? 'random' : 1 + rnd(a ? 6 : 4) }; };
-const t0 = Date.now(); for (const [a, s, t] of [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]]) for (let i = 0; i < 6; i++) play({ players: 2 + i % (a ? 4 : 3), aunts: !!a, still: !!s, tubes: !!t, setMode: i % 2 ? 'random' : 1 + i % 4, seed: 77 + i });
+const mix = np => { const a = np === 5 ? 1 : rnd(2); return { players: np, aunts: !!a, still: !!rnd(2), tubes: !!rnd(2), rack: !!rnd(2), setMode: rnd(3) ? 'random' : 1 + rnd(a ? 6 : 4) }; };
+const t0 = Date.now(); for (const [a, s, t] of [0, 1, 2].flatMap(t => [[0, 0, t], [1, 0, t], [0, 1, t], [1, 1, t]])) for (let i = 0; i < 6; i++) play({ players: 2 + i % (a ? 4 : 3), aunts: !!a, still: !!s, tubes: t === 1, rack: t === 2, setMode: i % 2 ? 'random' : 1 + i % 4, seed: 77 + i });
 for (const np of [2, 3, 4, 5]) for (let i = 0; i < N; i++) { const o = mix(np); for (let g = 0; g < 2; g++) play(Object.assign({ seed: np * 10000 + i * 2 + g }, o)); }
 { const p = CF.newGame({ players: 5, seed: 1 }); ok(p.np === 4, 'five only with the aunts'); }
 ok(Object.keys(st.aunts).length === 12 && Object.keys(st.pats).length === 8 && st.bowl && st.five && st.tubes && st.day9, 'everything was met');

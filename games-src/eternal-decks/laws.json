@@ -1,30 +1,32 @@
 {
  "slug": "eternal-decks",
- "commit": "9296c1a48",
+ "commit": "ebf0fcd11",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 412,
-   "far": 5,
-   "worst": 962,
-   "jumps": 56,
+   "median": 354,
+   "far": 4,
+   "worst": 841,
+   "jumps": 59,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 221,
+   "median": 231,
    "far": 3,
-   "worst": 484,
-   "jumps": 58,
+   "worst": 516,
+   "jumps": 57,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0
+  "silent": 1,
+  "right": 10,
+  "who": "a fresh reader who saw only ten pictures of state b97bfab67"
  },
- "emptyTouch": 27.1,
+ "emptyTouch": 40,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -33,5 +35,6 @@
   "hint": 65,
   "empty": 0.6,
   "decisions": 515
- }
+ },
+ "owner_yes": "\"Can you deploy so I can play ?\" (owner, 23 Dec 01:13 UTC). Told him the red laws with numbers at 01:20, 01:38 and 02:24 UTC and that the version after the stranger test follows. Second stranger 03:10: next touch right in 10 of 10."
 }

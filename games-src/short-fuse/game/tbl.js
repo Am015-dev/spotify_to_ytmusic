@@ -135,7 +135,7 @@ function hitSay(V){const o=V.q.opts,v=cvOf(V,o[0].d.u),s=G.actor>=0?nm(G.actor):
 function sayText(V){if(!G)return '';if(G.over)return G.over.win?'Defused!':'BOOM!';if(UI.brief)return 'Ready?';const p=passTo();if(p>=0)return 'Pass the phone';
   const me=V.seat,s=decider();
   if(me<0)return s>=0?nm(s)+(G.q?' is choosing':' is thinking'):'Watching the crew';
-  if(V.q&&V.q.who===me&&V.q.opts)return ({infoStd:'Tap one of your wires',tagPick:'Tag a wire',pickMatch:hitSay(V),swapPick:'Pick a wire to give',designate:'Who must cut?',declare:'Turn a card',infoNeg:'Pick a number you lack',infoFalse:'Tag a wire with a lie',lackTag:'Tag one of your wires',draftCon:'Pick your rule',robotStand:'Which stand?',leakStand:'Which stand?',bkMove:'Where to?'})[V.q.kind]||shortOpt(nice(V.q.title,V));
+  if(V.q&&V.q.who===me&&V.q.opts)return ({infoStd:'Tap one of your wires',tagPick:'Tap the wire that gets the token',pickMatch:hitSay(V),swapPick:'Pick a wire to give',designate:'Who must cut?',declare:'Turn a card',infoNeg:'Pick a number you lack',infoFalse:'Tap a wire to give it a false token',lackTag:'Tap one of your wires to tag it',draftCon:'Pick your rule',robotStand:'Which stand?',leakStand:'Which stand?',bkMove:'Where to?'})[V.q.kind]||shortOpt(nice(V.q.title,V));
   const sel=UI.sel;
   if(sel&&sel.mode==='choose'){const st=nextStep(sel);const say=!Object.keys(sel.fixed).length&&useSay(sel);if(say)return say;return st&&st.board?'Tap a glowing wire':st&&(st.key==='who'||st.key==='to'||st.key==='next')?'Tap a player':st?'Pick one':'Use it?'}
   if(sel&&sel.mode==='multi')return sel.n-sel.tg.length>0?`Tap ${sel.n-sel.tg.length} more wire${sel.n-sel.tg.length>1?'s':''}`:'Ready';

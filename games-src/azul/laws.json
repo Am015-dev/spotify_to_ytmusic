@@ -1,20 +1,20 @@
 {
  "slug": "sunglaze",
- "commit": "9e9d8293d",
+ "commit": "468438a2",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 774,
-   "far": 31,
-   "worst": 1064,
-   "jumps": 52,
+   "median": 330,
+   "far": 1,
+   "worst": 727,
+   "jumps": 51,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 195,
-   "far": 7,
-   "worst": 455,
+   "median": 197,
+   "far": 5,
+   "worst": 440,
    "jumps": 49,
    "scrolled": 0
   }
@@ -22,16 +22,16 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 39
+  "silent": 0
  },
- "emptyTouch": 0,
+ "emptyTouch": 8.6,
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
-  "easy": 2.5,
-  "hint": 32.5,
-  "empty": 4.4,
-  "decisions": 1061
+  "easy": 0,
+  "hint": 35,
+  "empty": 3,
+  "decisions": 1509
  }
 }
