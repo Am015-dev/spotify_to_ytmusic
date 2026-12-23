@@ -158,6 +158,9 @@ tst('capend: the overseer in the market, or an empty market: the game ends at on
   const Y=cap({},2,1);Y.G.stack=[];Y.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};Y.finish(0);ok(Y.G.over,'over (empty market)');});
 tst('capend: with the switch off, the game ends as before (no capend step)',()=>{const X=fresh({},2,1);X.G.stack=[];X.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};X.finish(0);ok(X.G.over,'over');ok(X.G.step!=='capend','no step');});
 
+tst('capend: never onto a field with a granary',()=>{const X=cap({ab:true},2,1);
+  X.G.cap.q.market.push({p:1,k:'f'});X.G.cap.last=0;X.G.cap.ov='castle';X.G.stack=[];X.G.cur={p:0,k:'0,0',t:0,bonus:false,figPlaced:null,scored:[]};
+  X.finish(0);const f=X.validMoves().find(m=>m.act==='capend');const r=X.find(f.s);X.G.figs.push({p:0,k:'brn',s:f.s,x:0,y:0});ok(!X.validMoves().some(m=>m.act==='capend'&&X.find(m.s)===r),'that field is not offered')});
 // ---- the random whole games ----
 const LIMIT=12000;
 function game(ex,np,seed){const X=fresh(CAPOK(ex),np,seed);const rnd=gen(seed*7+3);let n=0,bad=null;
