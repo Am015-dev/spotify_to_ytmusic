@@ -606,7 +606,12 @@ function finishTurn(){if(secondFig())return;if(fleaDue())return;if(ferryDue())re
     const mine=fieldRoots(c.k).map(r=>({r,f:shepOf(r).find(q=>q.p===c.p&&q.s!==newS)})).find(z=>z.f);
     if(mine){G.step='flock';lg(`${P(c.p).nm}’s shepherd is on the field. Draw again, or drive the flock home?`,'big');return}}
   if(G.ex.hi)flockClosed();
-  scoreAfter();if(capDue(c))return;
+  if(G.cap)G.cap.last=c.p;
+  if(capOutStart(c))return;
+  scoreDone()}
+function capOutStart(c){return false}   // part 2 of the capital: written by the next job
+// the scoring of the turn, after the capital's questions about the figures that leave the quarters (see capOutStart)
+function scoreDone(){const c=G.cur;scoreAfter();if(capDue(c))return;
   // a finished two-tile town may be covered by a keep first (one question per entry, see doKeep)
   if(c.keepQ&&c.keepQ.length){G.step='keep';return}
   afterKeeps()}
@@ -1085,8 +1090,15 @@ function featPoints(F,complete){if(F.ty==='C'){const n=F.tiles.length;
   if(F.ty==='R'){const n=F.tiles.length,w=waySigns(F);if(complete)return (F.inn?2*n:n)+w.n*w.k;return (F.inn?0:n)+w.n}
   if(F.ty==='M'&&abbotAt(key(F.x,F.y)))return abbotPts(F.x,F.y);   // an abbot's abbey: never finished, it pays only at the end
   if(F.ty==='M'||F.ty==='G')return complete?9+(F.ty==='M'&&G.ex.hi?3*vinAround(F.x,F.y):0):nbrCount(F.x,F.y);return 0}
-function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const roots=new Set();
+function scoreAfter(){const c=G.cur;
   if(G.ex.lo){c.lookS={};for(const k of G.order)if(TT[G.tiles[k].t].look)c.lookS[k]=lookPts(k)}
+  for(const r of finRoots(c))if(!G.fd[r].done)complete(r);
+  barnScore(c);
+  const ms=finPriories(c);
+  duelHome(ms);
+  for(const r of ms)if(!G.fd[r].done)complete(r)}
+// the roads and towns that this tile closes (not done, no open edge), in the order scoreAfter completes them
+function finRoots(c){const T=G.tiles[c.k];const [x,y]=unkey(c.k);const roots=new Set();
   TSEG[T.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(T.s0+i))});
   // the roads of tiles bridged this turn
   for(const bk of c.br||[]){const B=G.tiles[bk];TSEG[B.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(B.s0+i))})}
@@ -1096,12 +1108,10 @@ function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const 
   if(G.ex.fr)for(const r in G.fd)if(G.fd[r].ty==='R')roots.add(+r);
   // the abbey closes the roads and towns of its neighbours: check them too
   if(T.t===ABX)for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;for(const q of sideOwn(N.t,N.s0,(OPP(s)-N.r+4)%4))roots.add(find(q))}
-  for(const r of roots){const F=G.fd[r];if(!F.done&&F.oe.length===0)complete(r)}
-  barnScore(c);
-  // the priories and abbeys that this tile closes (all of them are decided before any is scored: see duelHome)
-  const ms=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const r=find(N.s0+mi);if(!G.fd[r].done&&nbrCount(x+dx,y+dy)===9&&!ms.includes(r))ms.push(r)}
-  duelHome(ms);
-  for(const r of ms)if(!G.fd[r].done)complete(r)}
+  return [...roots].filter(r=>!G.fd[r].done&&G.fd[r].oe.length===0)}
+// the priories and abbeys that this tile closes (all of them are decided before any is scored: see duelHome)
+function finPriories(c){const [x,y]=unkey(c.k);const ms=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t)||abbotAt(key(x+dx,y+dy)))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const r=find(N.s0+mi);if(!G.fd[r].done&&nbrCount(x+dx,y+dy)===9&&!ms.includes(r))ms.push(r)}
+  return ms}
 // the shrine box (switch sh): a priory and a shrine on touching squares, both with a follower and both open, are in a duel.
 // When one is finished, the other's follower goes home without points; when both finish this turn, both score.
 function duelKind(x,y){const N=G.tiles[key(x,y)];if(!N)return null;if(TT[N.t].shr)return 'shr';if(TT[N.t].mon)return 'pri';return null}
