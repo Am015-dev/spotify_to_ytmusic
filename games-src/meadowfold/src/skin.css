@@ -792,3 +792,29 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
 }
 /* big screens: the title stands larger, always by the same factor (the shell's own scaling is off, it changed the page whenever something opened) */
 @media (min-width:1600px) and (min-height:950px){.tcard,.rsc{zoom:1.35}.opts[open] .setup{max-height:min(43dvh,560px)}}
+/* ===== the eye stays (law 1): tokens and pockets stand beside my valley on the phone, the order right under it; on the big laptop the offered cards hug my valley ===== */
+#strip .acard.ready{background:var(--paper);border-color:#fff}   /* its cube beside my tokens is lit, the card only says Ready */
+.htok.homeb{border-color:#e09a00;background:#fff0b0}.htok.homeb svg{width:44px;height:44px}
+@media (max-width:759px) and (orientation:portrait){
+  #board{--tr:56px;--mh:clamp(230px,43dvh,330px);grid-template-columns:minmax(0,1fr) 94px;grid-template-rows:auto var(--mh) var(--tr) minmax(0,1fr);grid-template-areas:"top top" "map hand" "line line" "strip strip"}
+  #tray{display:contents}
+  #trow{grid-area:line;margin:-8px 8px 0;height:var(--tr);min-height:0;position:relative}
+  #mapw{padding:0 0 4px 8vw}
+  #central{grid-area:hand;height:auto!important;min-height:0;margin:2px 8px 14px 0;display:flex;flex-direction:column;gap:4px}
+  #central .pocket{flex:1 1 0;height:auto;width:100%;min-height:0;padding:1px}
+  .handrow{flex-direction:column;height:100%;min-height:0;gap:5px;justify-content:center;align-items:stretch}.handrow .sp{display:none}
+  #central .htok,#central .htok:disabled{width:auto!important;height:auto;flex:0 1 66px;min-height:44px}
+  #tray #line{text-align:center}#tray #trow:has(#tside .primary) #line,#tray:has(#endB.last) #line{padding-left:44px}.handrow:has(#endB.last){justify-content:flex-end}#central #endB{order:2;white-space:normal;height:64px;flex:0 0 auto}#central #undoB{order:1;height:48px;flex:0 0 auto}#central #endB:not(.last){display:none}
+  #strip{margin-top:4px;border-radius:14px 14px 0 0}#strip .shead{order:2}
+  #strip .srow{flex-wrap:wrap;align-content:flex-start}#central .htok svg{height:42px}#central .htok:not(.homeb) span{margin-top:-2px}#strip .acard{height:calc(50% - 4px);max-height:112px;flex:1 1 calc(50% - 30px);max-width:calc(50% - 4px)}#strip .srow:has(.spg) .acard{max-width:calc(50% - 30px)}
+  #board.foeon #foe{grid-area:strip;margin-top:4px}
+}
+@media (min-width:1700px) and (min-height:800px){
+  #board{grid-template-columns:minmax(0,440px) 184px var(--mw) 132px minmax(0,440px);grid-template-rows:56px var(--bh) calc(var(--tr) + var(--ch) + 20px);grid-template-areas:"top top top top top" "mine row map ref foe" "mine row tray ref foe";gap:0 12px;--rh:200px}
+  #board:not(.hasref){grid-template-columns:minmax(0,440px) 184px var(--mw) minmax(0,440px);grid-template-areas:"top top top top" "mine row map foe" "mine row tray foe"}
+  #board #strip .sg-row,#board #strip .sg-ref{margin:0;justify-content:center}#board #strip .sg-row{grid-area:row}#board #strip .sg-ref{grid-area:ref}
+  #board #strip .sg-row .srow.srow,#board #strip .sg-ref .srow{flex-direction:column;flex:0 0 auto;width:100%!important;align-self:stretch;gap:8px}
+  #board #strip .sg-row .acard{width:100%;max-width:none;flex:0 0 93px;height:93px;padding:4px 8px;grid-template-columns:minmax(0,1fr) 94px;grid-template-rows:minmax(0,1fr) auto}#board #strip .sg-row .acard .ahead{grid-area:1/1}#board #strip .sg-row .acard .pat{grid-area:1/2;width:94px;height:60px}#board #strip .sg-row .acard .track{grid-area:2/1}#board #strip .sg-row .acard .rdy{grid-area:2/2}#board #strip .sg-row .acard .track.ek,#board #strip .sg-row .acard .track.sp{grid-area:2/1/3/3}#board #strip .sg-row .acard .ahead svg{width:28px;height:28px}#board #strip .sg-ref .acard{width:100%;flex:0 0 146px}#central{justify-content:center}#central .pocket{flex:0 1 78px}
+  #tside{order:-1}.handrow:has(#endB.last) .sp{display:none}.handrow:has(#endB.last){justify-content:center}
+}
+@media (max-width:759px) and (max-height:600px) and (orientation:portrait){#strip .acard{height:100%}}

@@ -163,9 +163,9 @@
    "#goB"
   ],
   "line": "#line",
-  "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
-  "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
-  "can": "#strip .acard.playable,.htok:not(.sel):not(:disabled)",
+  "lit": ".pocket.glow,#map .hx.glow,#central .htok.homeb:not(.sel)",
+  "go": "#goOn,#takeB,#spB,#endB:not([aria-disabled=true])",
+  "can": "#strip [data-row].playable,#strip [data-refuge].playable,.htok:not(.sel):not(:disabled)",
   "pop": ".gx-drawer.on",
   "mine": "typeof G!=='undefined'&&!!G&&(myTurn()||!!UI.go)",
   "move": "[G.round,G.cur,!!UI.busy]",
