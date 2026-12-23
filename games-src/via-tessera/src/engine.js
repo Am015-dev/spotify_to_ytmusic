@@ -28,6 +28,7 @@
     o = o || {};
     var G = { v: 1, rs: (o.seed == null ? (Date.now() & 0xffffff) : o.seed) >>> 0, np: o.lone ? (o.lone === 'solo' ? 1 : 2) : o.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), cur: 0, turn: 0, phase: 'play', pend: null, log: [], ender: -1, left: -1, lastPlayed: null };
     G.seed = G.rs;
+    if (o.lone && D.MAPS[o.map] && D.MAPS[o.map].SEAS) o.map = null;   // the book of the Open Sea does not say how Nemo sails there
     G.map = D.mapsFor(G.np).indexOf(o.map) >= 0 ? o.map : D.mapsFor(G.np)[0]; VT.useMap(G.map);
     var names = o.names || ['You', 'Rival', 'Third', 'Fourth', 'Fifth', 'Sixth'];
     // options (off by default; a game with both off is the base game, move for move): rich = coins 25 to 29 and no goods at the start;
@@ -41,11 +42,11 @@
     G.pl = [];
     for (var i = 0; i < G.np; i++) {
       var p = { name: names[i], ai: (o.ai && o.ai[i]) || null, coins: 0, goods: emptyGoods(), hand: D.HAND(G, i), disc: [], houses: [], cols: [], laurel: false };
-      if (!G.rich) for (var g in D.START_GOODS) p.goods[g] = D.START_GOODS[g];
+      if (!G.rich) for (var g in D.START_GOODS) p.goods[g] = D.M.goods || D.START_GOODS[g];
       if (G.salt) p.goods.salt = 0;
       if (G.mk) { p.fish = 0; G.mk.pos.push(null); }
       if (D.M.SAIL) Object.keys(D.M.SAIL).map(function (s) { return { t: 'S', at: { c: s } }; }).concat(['L', 'L', 'L', 'S'].map(function (t) { return { t: t, at: null }; })).forEach(function (c) { p.cols.push(c); });   // no capital: two ships between the islands
-      else D.START_COLS.forEach(function (c) { p.cols.push({ t: c.t, at: c.board ? (c.t === 'S' && D.M.wait ? { w: 1 } : { c: D.START[c.t][0] }) : null }); });
+      else D.START_COLS.forEach(function (c) { p.cols.push({ t: c.t, at: c.board ? (D.M.SEAS ? (c.t === 'S' ? { w: 1 } : { b: 'field' }) : c.t === 'S' && D.M.TRACK ? { tr: 0 } : c.t === 'S' && D.M.wait ? { w: 1 } : { c: D.START[c.t][0] }) : null }); });
       G.pl.push(p);
     }
     // city tokens: each lettered city gets one random token of its letter (rules-notes: city tokens)
@@ -60,6 +61,7 @@
       var toks = shuffle(G, base);
       byLetter[L].forEach(function (id, k) { G.city[id] = { g: toks[k], h: [] }; });
     }
+    D.CITIES.forEach(function (c) { if (c.fixed) G.city[c.id] = { g: c.fixed, h: [] }; });   // building sites on the ship track
     // province bonus markers: the most valuable good produced in the province, good side up
     G.prov = {};
     D.PROVS.forEach(function (pv) {
@@ -67,7 +69,7 @@
       D.CITIES.forEach(function (c) { if (c.p === pv.id && G.city[c.id] && G.city[c.id].g !== 'salt' && (!best || PRICE[G.city[c.id].g] > PRICE[best])) best = G.city[c.id].g; });
       if (G.mk) G.prov[pv.id] = { g: null, f: 1, up: true };   // 1 fish instead of the marker
       else if (D.M.any === pv.id) G.prov[pv.id] = { g: null, any: 1, up: true };   // a region with a free bonus good
-      else if (best) G.prov[pv.id] = { g: best, up: true };   // up = good side showing
+      else G.prov[pv.id] = { g: best || 'brick', up: true };   // up = good side showing. A region with a salt city alone (Open Sea) has a brick marker
     });
     if (D.M.flood) G.flood = 0;
     if (D.M.forts) {   // River Forts: the markers the regions did not use go onto the forts, two are left over
@@ -83,8 +85,10 @@
     G.pm = (G.cur + G.np - 1) % G.np;   // the Grand Governor tile starts with the last player in turn order
     for (var t = 0; t < G.np; t++) G.pl[(G.cur + t) % G.np].coins = G.team ? D.TEAM_COINS[t % (G.np / 2)] + (G.rich ? 20 : 0) : (G.rich ? D.RICH_COINS : D.START_COINS)[t];
     if (G.team) G.tt = { q: [] };
+    if (D.M.VOLC) setupVolcano(G);
     if (G.lone) { G.pl.forEach(function (p, i) { p.coins = (G.lone.mode === 'third' && i !== G.cur ? 7 : 6) + (G.rich ? 20 : 0); if (G.lone.mode === 'third') p.veto = 1; }); G.pm = G.lone.mode === 'third' ? 1 - G.cur : G.mk ? 0 : -1; }
-    if (G.team && !D.M.SAIL && !G.lone) { for (var t2 = 0; t2 < G.np / 2; t2++) { var sp = (G.cur + G.np / 2 + t2) % G.np; G.pl[sp].cols.forEach(function (c) { c.at = null; }); G.tt.q.push({ who: sp, k: 'start' }); } nextStep(G); }
+    if (D.M.coins) G.pl.forEach(function (p) { p.coins = D.M.coins + (G.rich ? 20 : 0); });
+    if (G.team && !D.M.SAIL && !D.M.SEAS && !G.lone) { for (var t2 = 0; t2 < G.np / 2; t2++) { var sp = (G.cur + G.np / 2 + t2) % G.np; G.pl[sp].cols.forEach(function (c) { c.at = null; }); G.tt.q.push({ who: sp, k: 'start' }); } nextStep(G); }
     if (o.forum || o.forum8) setupForum(G, o);
     if (G.lone) { D.LONE.seat(G); if (G.forum) { var bl = G.forum.stack.filter(function (id) { return T[id].blue; })[0]; if (bl) { G.forum.stack.splice(G.forum.stack.indexOf(bl), 1); G.pl[G.np].tiles.push(bl); } } }
     if (o.early) G.early = { pts: G.pl.map(function () { return null; }) };   // one entry per player: points noted at the first Herald
@@ -132,6 +136,23 @@
   function useUp(G, pi, id) { var p = G.pl[pi]; p.tiles.splice(p.tiles.indexOf(id), 1); G.forum.gone.push(id); }
   VT.regionsOf = function (G, pi) { var r = {}; G.pl[pi].houses.forEach(function (cid) { r[CITY[cid].p] = 1; }); return Object.keys(r).length; };
 
+  // ---- the volcano: 12 tiles, 4 for each of its regions, and some without a region. A Herald draws one ----
+  function setupVolcano(G) {
+    var np = Math.max(2, G.np), v = G.vol = { pile: [], n: {} }; for (var r in D.M.VOLC) { v.n[r] = 0; for (var i = 0; i < 4; i++) v.pile.push({ r: r, g: D.M.VOLC[r] }); }
+    v.pile = shuffle(G, v.pile.concat(shuffle(G, D.VOLC_NEUTRAL.slice()).slice(0, 3 * (np - 2))));
+    for (var k = 0; k < 5 - np; k++) { var t = v.pile.shift(); if (t.r && v.n[t.r] === 2) { v.pile.push(t); shuffle(G, v.pile); k--; } else if (t.r) erupt(G, t.r); }
+  }
+  // stages of a region: 2 no bonus good any more, 3 no more houses, 4 no more production
+  function erupt(G, r) { var n = ++G.vol.n[r]; if (n === 2) { G.prov[r].ash = 1; if (G.mk) { G.prov[r].f = 0; } } if (n === 4) G.prov[r].up = false; }
+  VT.stage = function (G, r) { return G.vol ? G.vol.n[r] || 0 : 0; };
+  function drawVolcano(G, pi) {
+    var v = G.vol, p = G.pl[pi]; if (!v.pile.length) v.pile = shuffle(G, D.VOLC_NEUTRAL.slice());
+    var t = v.pile.shift(), s = '';
+    if (!p.bot) { if (t.c) p.coins += t.c; if (t.g && room(p) > 0) p.goods[t.g]++; else if (t.g) s = ', no room for it'; }
+    if (t.r) erupt(G, t.r); var n = t.r ? VT.stage(G, t.r) : 0;
+    s = (t.g ? '1 ' + D.GOOD_NAME[t.g] : '') + (t.c ? (t.g ? ' and ' : '') + t.c + (t.c === 1 ? ' coin' : ' coins') : '') + s + (t.r ? '. ' + provName(t.r) + ': ' + ['the volcano is calm', 'no bonus good from now on', 'nobody may build there now', 'it makes nothing any more'][n - 1] : '');
+    G.note = { n: (G.note ? G.note.n : 0) + 1, s: 'Volcano: ' + s + '.', r: t.r || null }; lg(G, G.note.s);
+  }
   function lg(G, s) { G.log.push(s); if (G.log.length > 80) G.log.shift(); }
   // ---- teams: partners sit opposite each other; what is still to do in this turn waits in G.tt.q ----
   VT.mate = function (G, pi) { return G.team ? (pi + G.np / 2) % G.np : -1; };
@@ -154,12 +175,18 @@
   // Colonists may pass through occupied routes but never stop on one.
   VT.reach = function (G, pi, k, steps) {
     var col = G.pl[pi].cols[k], t = col.t === 'L' ? 'land' : 'sea', dist = {}, out = {}, q = [];
-    if (!col.at || col.at.w || col.at.q) return out;   // a ship that waits, or one on a square, does not move
+    if (D.M.SEAS) {   // sea by sea; the first ship waits beside the storehouse and may enter any sea
+      if (!col.at || col.t !== 'S' || steps < 1) return out;
+      if (col.at.w) { D.CITIES.forEach(function (c) { if (c.water) out[c.id] = 1; }); return out; }
+      var qs = [col.at.s], ds = {}; ds[col.at.s] = 0; while (qs.length) { var s0 = qs.shift(); if (ds[s0] < steps) CITY[s0].adj.forEach(function (x) { if (ds[x] == null) { ds[x] = ds[s0] + 1; out[x] = ds[x]; qs.push(x); } }); }
+      return out;
+    }
+    if (!col.at || col.at.w || col.at.q || col.at.tr != null) return out;   // a ship that waits, or one on a square, does not move
     var free = has(G.pl[pi], 'short');   // Shortcut: a busy line costs no step
     function go(r, d) { d += free && occupied(G, r.id) ? 0 : 1; if (dist[r.id] == null || d < dist[r.id]) { dist[r.id] = d; q.push(r.id); } }
     // on the islands a cart may cross a lane that holds a ship of its owner: 1 step per lane, never a stop there
     var mine = {}; if (D.M.SAIL && t === 'land') G.pl[pi].cols.forEach(function (c) { if (c.t === 'S' && c.at && c.at.r != null) mine[c.at.r] = 1; });
-    function from(cid) { if (D.M.SAIL && D.M.SAIL[cid]) return t === 'sea' ? D.M.SAIL[cid].map(function (id) { return ROUTE[id]; }) : []; var l = routesAt(cid, t); for (var id in mine) if (ROUTE[id].a === cid || ROUTE[id].b === cid) l.push(ROUTE[id]); return l; }
+    function from(cid) { if (D.M.HUB && D.M.HUB[cid]) return t === 'land' ? D.M.HUB[cid].map(function (id) { return ROUTE[id]; }) : []; if (D.M.SAIL && D.M.SAIL[cid]) return t === 'sea' ? D.M.SAIL[cid].map(function (id) { return ROUTE[id]; }) : []; var l = routesAt(cid, t); for (var id in mine) if (ROUTE[id].a === cid || ROUTE[id].b === cid) l.push(ROUTE[id]); return l; }
     if (col.at.c != null) from(col.at.c).forEach(function (r) { go(r, 0); });
     else { dist[col.at.r] = 0; q.push(col.at.r); }
     while (q.length) {
@@ -171,9 +198,69 @@
     return out;
   };
   VT.onBoard = function (p) { return p.cols.filter(function (c) { return c.at; }).length; };
+  // Open Sea: how many houses my ships in this sea may still build this turn, 2 for each ship
+  function seaRoom(G, pi, sea) { var pd = G.pend; return 2 * G.pl[pi].cols.filter(function (c) { return c.at && c.at.s === sea; }).length - (pd && pd.bt && pd.bt[sea] || 0); }
+  // the prize spaces: a cart moves once a turn, from the camp into a box without a cart of mine, or to another space of its box
+  VT.boxOf = function (b) { return Math.floor('ABCDEFGHIJKL'.indexOf(b) / 4); };
+  VT.prizes = function (G, pi) {
+    var pd = G.pend, p = G.pl[pi], m = []; if (!D.M.SEAS || !pd || pd.free || pd.steps < 1) return m;
+    var any = GOODS.filter(function (g) { return p.goods[g] > 0; }), r = room(p);
+    p.cols.forEach(function (c, k) {
+      if (c.t !== 'L' || !c.at || (pd.moved && pd.moved.indexOf(k) >= 0)) return;
+      for (var b in D.BOXES) {
+        if (b === c.at.b || (c.at.b !== 'field' ? VT.boxOf(b) !== VT.boxOf(c.at.b) : p.cols.some(function (x) { return x.t === 'L' && x.at && x.at.b !== 'field' && VT.boxOf(x.at.b) === VT.boxOf(b); }))) continue;
+        var w = D.BOXES[b].w, add = function (o) { m.push(Object.assign({ t: 'prize', k: k, to: b }, o)); };
+        if (!w) add();
+        else if (w === 'house') D.CITIES.forEach(function (c2) { if (c2.sea && VT.canBuild(G, pi, c2.id, 'coins')) add({ c: c2.id }); });
+        else if (w === 'two') { if (r > 0) GOODS.forEach(function (g) { if (VT.purse(G, pi) >= PRICE[g]) add({ g: g }); }); }
+        else if (w === 'card') { if (G.disp.some(function (id, s) { return id != null && VT.canBuyCard(G, pi, s, false); })) add(); }
+        else if (w === 'cloth') any.forEach(function (g) { if (g !== 'cloth') add({ g: g }); });
+        else if (w === 'sell') any.forEach(function (g) { add({ g: g }); });
+        else if (w === 'pick') { if (r > 0) ['food', 'tool'].forEach(function (g) { add({ g: g }); }); }
+        else if (w === 'swap') { if (p.goods.brick > 0) GOODS.forEach(function (g) { if (g !== 'brick') add({ g: g }); }); }
+        else if (!pd.got) add();   // 3 steps for the ships, before any other prize
+      }
+    });
+    return m;
+  };
+  function prize(G, pi, m) {
+    if (!VT.prizes(G, pi).some(function (x) { return x.k === m.k && x.to === m.to && x.g === m.g && x.c === m.c; })) throw new Error('cannot take this prize');
+    var p = G.pl[pi], pd = G.pend, s = D.BOXES[m.to], w = s.w; p.cols[m.k].at = { b: m.to }; pd.moved = (pd.moved || []).concat(m.k); pd.steps--;
+    lg(G, p.name + '\'s cart takes a prize.');
+    if (w === 'ships') { pd.extra = (pd.extra || 0) + 3; return G; }
+    pd.got = 1;
+    if (s.c) p.coins += s.c; if (s.g && room(p) > 0) p.goods[s.g]++;
+    if (w === 'house') { spend(G, pi, D.BOX_HOUSE); addHouse(G, pi, m.c); }
+    if (w === 'two') { spend(G, pi, PRICE[m.g]); p.goods[m.g] += Math.min(2, room(p)); }
+    if (w === 'cloth') { p.goods[m.g]--; p.goods.cloth++; } if (w === 'sell') { p.goods[m.g]--; p.coins += PRICE[m.g] + 2; }
+    if (w === 'pick') p.goods[m.g]++; if (w === 'swap') { p.goods.brick--; p.goods[m.g]++; }
+    if (w === 'card') G.pend = { h: 'buy', left: 1, consul: false, back: pd };
+    return G;
+  }
+  VT.built = function (p) { return p.houses.length + (p.marks ? p.marks.length : 0); };   // houses used: some may mark a patron on the ship track
+  // ---- the ship track: any space ahead costs 1 step; a ship moves once a turn, one ship a turn may reach the last space ----
+  VT.sails = function (G, pi) {
+    var pd = G.pend, m = [], p = G.pl[pi], T9 = D.M.TRACK; if (!T9 || !pd) return m;
+    p.cols.forEach(function (c, k) {
+      if (!c.at || c.at.tr == null || (pd.moved && pd.moved.indexOf(k) >= 0)) return;
+      for (var i = c.at.tr + 1; i < T9.length; i++) { if (T9[i].god && pd.byz) continue; (T9[i].g && T9[i].g.length > 1 ? T9[i].g : [null]).forEach(function (g) { var m1 = { t: 'sail', k: k, to: i }; if (g) m1.g = g; m.push(m1); }); }
+    });
+    return m;
+  };
+  // the patrons a ship on the last space may score: never one twice, half (rounded up) if another player marked it first
+  VT.godMoves = function (G, pi) {
+    var p = G.pl[pi], v = VT.patronValues(G, pi), m = []; if (VT.built(p) >= D.HOUSES) return m;
+    VT.gods(G).forEach(function (gd) {
+      if (p.marks && p.marks.indexOf(gd.id) >= 0) return;
+      var full = gd.id === 'owl' ? Math.max.apply(null, GOODS.map(function (g) { return v.owl[g]; })) : v[gd.id], other = G.pl.some(function (q) { return q !== p && q.marks && q.marks.indexOf(gd.id) >= 0; });
+      m.push({ t: 'god', id: gd.id, pts: other ? Math.ceil(full / 2) : full });
+    });
+    return m;
+  };
   // cities next to any of a player's colonists (the two ends of the route it stands on)
   VT.nearCities = function (G, pi) {
     var s = {};
+    if (D.M.SEAS) return D.CITIES.filter(function (c) { return c.sea && seaRoom(G, pi, c.sea) > 0; }).map(function (c) { return c.id; });
     G.pl[pi].cols.forEach(function (c) { if (c.at && c.at.r != null) { var r = ROUTE[c.at.r]; s[r.a] = 1; s[r.b] = 1; } });
     return Object.keys(s).filter(function (id) { return G.city[id]; });
   };
@@ -182,6 +269,7 @@
     var c = G.city[cid]; if (!c) return null;
     var p = G.pl[pi], coins = D.CITY_COIN[c.g] * (1 + c.h.length), fx = G.pend && G.pend.fx || {};
     var goods = emptyGoods();
+    if (by === 'coins') return { coins: D.BOX_HOUSE, goods: goods };
     if (by === 'miner') { goods.tool = 1; return { coins: 0, goods: goods }; }
     if (c.g === 'brick') goods.food += 1; else if (c.g === 'salt') { goods.tool = 1; goods.wine = 1; } else { goods.brick += 1; goods[c.g] += 1; }   // brick city: 1 grain only
     if (fx.gift) goods.brick = 0;
@@ -198,7 +286,7 @@
   VT.canPay = canPay;
   // Good Neighbour: cities beside a rival's piece whose line meets one of mine
   VT.guestCities = function (G, pi) {
-    if (!has(G.pl[pi], 'guest') || (G.pend && G.pend.guest)) return [];
+    if (D.M.SEAS || !has(G.pl[pi], 'guest') || (G.pend && G.pend.guest)) return [];
     var near = VT.nearCities(G, pi), mine = {}, s = {};
     G.pl[pi].cols.forEach(function (c) { if (c.at && c.at.r != null) { mine[ROUTE[c.at.r].a] = 1; mine[ROUTE[c.at.r].b] = 1; } });
     G.pl.forEach(function (q, o) { if (o !== pi) q.cols.forEach(function (c) { if (c.at && c.at.r != null) { var r = ROUTE[c.at.r]; if (mine[r.a] || mine[r.b]) { s[r.a] = 1; s[r.b] = 1; } } }); });
@@ -206,8 +294,9 @@
   };
   VT.canBuild = function (G, pi, cid, by) {
     var p = G.pl[pi], c = G.city[cid];
-    if (!c || c.h.indexOf(pi) >= 0 || p.houses.length >= D.HOUSES) return false;
-    if (VT.nearCities(G, pi).indexOf(cid) < 0 && VT.guestCities(G, pi).indexOf(cid) < 0) return false;
+    if (!c || c.h.indexOf(pi) >= 0 || VT.built(p) >= D.HOUSES || VT.stage(G, CITY[cid].p) > 2) return false;
+    var pd = G.pend || {}, site = CITY[cid].site; if (site != null) { if (!(pd.sites && pd.sites[site])) return false; }
+    else if (pd.only || (VT.nearCities(G, pi).indexOf(cid) < 0 && VT.guestCities(G, pi).indexOf(cid) < 0)) return false;
     if (by === 'miner' && G.salt && c.g !== 'salt') return false;
     return canPay(G, pi, VT.buildCost(G, pi, cid, by));
   };
@@ -232,12 +321,12 @@
   VT.incoming = function (G, pi) { return G.inc && G.inc[pi] || null; };
 
   // ---- card prices ----
-  VT.surcharge = function (slot) { return D.SURCHARGE[slot] || {}; };
+  VT.surcharge = function (slot) { return (D.M.SURCH || D.SURCHARGE)[slot] || {}; };
   VT.cardCost = function (G, slot, consul, pi) {
-    var id = G.disp[slot]; if (id == null) return null;
+    var id = G.disp[slot], SUR = D.M.SURCH || D.SURCHARGE; if (id == null) return null;
     var cost = { coins: 0, goods: emptyGoods(), any: 0 };
     var cg = D.CARDS[id].cost; for (var g in cg) cost.goods[g] += cg[g];
-    if (!consul) { var sc = D.SURCHARGE[slot] || {}; var broker = pi != null && has(G.pl[pi], 'broker'); for (var k in sc) { if (k === 'any' || broker) cost.any += sc[k]; else cost.goods[k] += sc[k]; } }
+    if (!consul) { var sc = SUR[slot] || {}; var broker = pi != null && has(G.pl[pi], 'broker'); for (var k in sc) { if (k === 'any' || broker) cost.any += sc[k]; else cost.goods[k] += sc[k]; } }
     return cost;
   };
   // the surcharge is paid in goods of the buyer's choice (rules-notes): pick the cheapest goods left after the printed cost
@@ -269,6 +358,7 @@
     if (p.bot) { var ex = p.fish || 0; (p.tiles || []).forEach(function (id) { ex += id === 'triumph' ? 5 : T[id].blue ? 3 : 2; }); if (ex) { out.by.extra = { n: 1, pts: ex }; out.total += ex; } }
     else if (has(p, 'triumph')) { out.by.triumph = { n: 1, pts: 5 }; out.total += 5; }
     var sq = p.cols.filter(function (c) { return c.at && c.at.q; }).length; if (sq) { out.by.square = { n: sq, pts: sq * D.SQUARE_VP }; out.total += sq * D.SQUARE_VP; }
+    if (p.byz) { out.by.byz = { n: 1, pts: p.byz }; out.total += p.byz; }   // patrons scored on the ship track
     if (p.laurel) { out.by.laurel = { n: 1, pts: D.LAUREL_VP }; out.total += D.LAUREL_VP; }
     return out;
   };
@@ -304,6 +394,8 @@
     if (G.drop && G.drop.length) { var q = G.inc[pi]; VT.goodsOf(p).forEach(function (g) { if (q[g] > 0) m.push({ t: 'take', g: g }); }); return m; }
     if (!pd) { p.hand.forEach(function (id, i) { if (VT.playable(G, pi, id)) m.push({ t: 'play', i: i }); }); return m.concat(VT.tileMoves(G, pi), VT.stallMoves(G, pi)); }
     var h = pd.h;
+    if (h === 'god') return VT.godMoves(G, pi);
+    if (h === 'sail') return VT.sails(G, pi).concat({ t: 'done' });
     if (h === 'veto') return [{ t: 'keep' }, { t: 'veto' }];
     if (h === 'fish') return VT.stallMoves(G, pi).concat({ t: 'done' });
     if (h === 'crew') { m = crewMoves(G, pi); return m.length ? m : [{ t: 'done' }]; }   // none left: the salt that should pay was turned into something else
@@ -311,9 +403,11 @@
     if (h === 'start') { D.CITIES.forEach(function (c) { if (VT.canStart(G, c.id)) m.push({ t: 'begin', c: c.id }); }); return m; }
     if (h === 'legat') { G.pl[VT.mate(G, pi)].hand.forEach(function (id, i) { m.push({ t: 'suggest', i: i }); }); return m.concat({ t: 'done' }); }
     if (h === 'arch-move') {
-      if (pd.steps > 0) p.cols.forEach(function (c, k) { if (!c.at) return; var r = VT.reach(G, pi, k, pd.steps); for (var rid in r) m.push({ t: 'mv', k: k, r: rid }); });
+      if (VT.shipSteps(pd) > 0) p.cols.forEach(function (c, k) { if (!c.at) return; var r = VT.reach(G, pi, k, VT.shipSteps(pd)); for (var rid in r) m.push({ t: 'mv', k: k, r: rid }); });
+      if (pd.steps > 0) m = m.concat(VT.sails(G, pi), VT.prizes(G, pi));
       m.push({ t: 'mdone' }); m = m.concat(VT.tileMoves(G, pi));
     } else if (h === 'arch-build') {
+      if (pd.sites) D.CITIES.forEach(function (c) { if (c.site != null && VT.canBuild(G, pi, c.id)) m.push({ t: 'build', c: c.id }); });
       VT.nearCities(G, pi).concat(VT.guestCities(G, pi)).forEach(function (cid) {
         if (VT.canBuild(G, pi, cid)) m.push({ t: 'build', c: cid });
         ['loan', 'miner'].forEach(function (by) { if (pd.fx && pd.fx[by] && VT.canBuild(G, pi, cid, by)) m.push({ t: 'build', c: cid, by: by }); });
@@ -415,7 +509,7 @@
     return G;
   }
   function regionGoods(G, pid) { var out = []; D.CITIES.forEach(function (c) { var g = c.p === pid && G.city[c.id] && G.city[c.id].g; if (g && g !== 'salt' && out.indexOf(g) < 0) out.push(g); }); return out; }
-  function heraldSpots(G, pi) { var m = []; ['L', 'S'].forEach(function (k) { (D.M.SAIL ? G.pl[pi].houses : D.START[k]).forEach(function (c) { if (VT.canPlaceCol(G, pi, c, k)) m.push({ c: c, k: k }); }); }); return m; }
+  function heraldSpots(G, pi) { var m = []; ['L', 'S'].forEach(function (k) { (D.M.SAIL ? G.pl[pi].houses : D.M.SEAS ? VT.colonistSpots(G, pi) : D.START[k]).forEach(function (c) { if (VT.canPlaceCol(G, pi, c, k)) m.push({ c: c, k: k }); }); }); return m; }
   VT.heraldSpots = heraldSpots;
   // River Forts: forts with a marker beside one of my carts. A Herald takes one of them, if there is room for the good
   function fortSpots(G, pi) {
@@ -445,13 +539,13 @@
       else if (id === 'loan') { if (arch && VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c, 'loan'); })) add(); }
       else if (id === 'miner') { if (arch && VT.nearCities(G, pi).concat(VT.guestCities(G, pi)).some(function (c) { return VT.canBuild(G, pi, c, 'miner'); })) add(); }
       else if (id === 'gift') { if (arch && VT.nearCities(G, pi).some(function (c) { return G.city[c].g !== 'brick' && G.city[c].h.indexOf(pi) < 0; })) add(); }
-      else if (id === 'found') { if (p.houses.length < D.HOUSES) D.CITIES.forEach(function (c) { var s = G.city[c.id]; if (s && s.g === 'brick' && s.h.indexOf(pi) < 0) add({ c: c.id }); }); }
+      else if (id === 'found') { if (VT.built(p) < D.HOUSES) D.CITIES.forEach(function (c) { var s = G.city[c.id]; if (s && c.site == null && VT.stage(G, c.p) < 3 && s.g === 'brick' && s.h.indexOf(pi) < 0) add({ c: c.id }); }); }
       else if (id === 'toll') { if (p.houses.length) add(); }
       else if (id === 'recruit') { if (VT.purse(G, pi) >= 5) VT.colonistSpots(G, pi).forEach(function (c) { ['L', 'S'].forEach(function (k) { if (VT.canPlaceCol(G, pi, c, k, true)) add({ c: c, k: k }); }); }); }
       else if (id === 'grain') { for (var n = Math.min(5, r, Math.floor(VT.purse(G, pi) / 2)); n > 0; n--) add({ n: n }); }
       else if (id === 'sack') { if (r > 0) { if (G.salt) add(); else GOODS.forEach(function (g) { add({ g: g }); }); } }
       else if (id === 'quarter' && G.mk) { var sf = {}; D.PROVS.forEach(function (pv) { var f = G.prov[pv.id].f; if (f && !sf[f]) { sf[f] = 1; add({ p: pv.id }); } }); }
-      else if (id === 'quarter') { var seen = {}; if (r > 0) D.PROVS.forEach(function (pv) { var s = G.prov[pv.id]; if (s.up && s.g && !seen[s.g]) { seen[s.g] = 1; add({ p: pv.id }); } }); }
+      else if (id === 'quarter') { var seen = {}; if (r > 0) D.PROVS.forEach(function (pv) { var s = G.prov[pv.id]; if (s.up && s.g && !s.ash && !seen[s.g]) { seen[s.g] = 1; add({ p: pv.id }); } }); }
       else if (id === 'recall') { p.disc.forEach(function (c, i) { add({ i: i }); }); }
       else if (id === 'bazaar') { if (h === 'merc' && !pd.six) add(); }
       else if (id === 'pawn') { if (p.pawned !== G.turn) any.forEach(function (g) { add({ g: g }); }); }
@@ -463,13 +557,15 @@
   // team play: a city for the second partner's first pieces, not next to the capital
   VT.canStart = function (G, cid) { var cap = D.START.L.concat(D.START.S); return !!G.city[cid] && !D.ROUTES.some(function (r) { return (r.a === cid && cap.indexOf(r.b) >= 0) || (r.b === cid && cap.indexOf(r.a) >= 0); }); };
   VT.playable = function (G, pi, id) { return !(G.tt && G.tt.alone && D.CARDS[id].act === 'legat'); };   // every card may be played (an action may do nothing); a partner who plays alone cannot use the Courier
-  VT.colonistSpots = function (G, pi) { return D.START.L.concat(D.START.S.filter(function (c) { return D.START.L.indexOf(c) < 0; }), G.pl[pi].houses); };
+  VT.colonistSpots = function (G, pi) { if (D.M.SEAS) { var hs = G.pl[pi].houses.map(function (c) { return CITY[c].sea; }); return ['field'].concat(D.CITIES.filter(function (c) { return c.water && (!hs.length || hs.indexOf(c.id) >= 0); }).map(function (c) { return c.id; })); } return D.START.L.concat(D.START.S.filter(function (c) { return D.START.L.indexOf(c) < 0; }), G.pl[pi].houses); };
   VT.canPlaceCol = function (G, pi, cid, k, paid) {   // paid: with a forum tile, no goods
     var p = G.pl[pi];
     if (!p.cols.some(function (c) { return !c.at && c.t === k; })) return false;
     if (!paid && short(p, { food: 1, tool: 1 }) > (p.goods.salt || 0)) return false;
+    if (D.M.SEAS) return k === 'L' ? cid === 'field' : !!CITY[cid].water && VT.colonistSpots(G, pi).indexOf(cid) >= 0;
     if (D.START[k].indexOf(cid) < 0 && p.houses.indexOf(cid) < 0) return false;
     // a land colonist needs a road out of the city, a sea colonist a sea route
+    if (D.M.TRACK && k === 'S') return cid === D.START.S[0]; if (D.M.HUB && D.M.HUB[cid]) return k === 'L';
     return routesAt(cid, k === 'L' ? 'land' : 'sea').length > 0;
   };
   VT.tradeKinds = function (G, pi) { return G.pend && G.pend.six ? 5 : (G.pend && G.pend.fish ? 1 : D.TRADE_KINDS) + (has(G.pl[pi], 'whole') ? 1 : 0); };
@@ -523,6 +619,16 @@
       if (G.tt && !G.tt.alone) G.tt.q = [{ who: VT.mate(G, pi), k: 'act', id: pd.card, a: two[0] === m.a ? two[1] : two[0] }];   // the partner has to use the other role
       G.pend = null; startAction(G, pi, pd.card, true, m.a); return G;
     }
+    if (h === 'god') {
+      var gm = VT.godMoves(G, pi).filter(function (x) { return x.id === m.id; })[0]; if (!gm) throw new Error('cannot score this patron');
+      p.marks = (p.marks || []).concat(m.id); p.byz = (p.byz || 0) + gm.pts; lg(G, p.name + ' scores ' + gm.pts + ' points for ' + godN(m.id) + '.');
+      if (VT.built(p) >= D.HOUSES) triggerEnd(G, pi, 'placed the last house');
+      return endTurn(G);
+    }
+    if (h === 'sail') {
+      if (m.t === 'done') return endTurn(G);
+      sail(G, pi, m); var ps = G.pend; if (ps.sites) { G.pend = { h: 'arch-build', only: 1, sites: ps.sites }; return G; } return afterBuild(G);
+    }
     if (h === 'veto') { if (m.t !== 'keep' && m.t !== 'veto') throw new Error('veto first'); return D.LONE.veto(G, m, pi); }
     if (h === 'fish' && m.t === 'done') { G.pend = null; nextStep(G); return G; }
     if (h === 'crew') {
@@ -533,7 +639,8 @@
     if (h === 'start' && m.t === 'begin') {
       if (!VT.canStart(G, m.c)) throw new Error('not next to the capital');
       var l = routesAt(m.c, 'land').length, s = routesAt(m.c, 'sea').length, kinds2 = l && s ? ['L', 'S'] : l ? ['L', 'L'] : ['S', 'S'];
-      if (D.M.wait) { putCol(G, pi, m.c, 'L'); p.cols.filter(function (c) { return c.t === 'S'; })[0].at = { w: 1 }; }
+      if (D.M.TRACK) { putCol(G, pi, m.c, 'L'); putCol(G, pi, 'portova', 'S'); }
+      else if (D.M.wait) { putCol(G, pi, m.c, 'L'); p.cols.filter(function (c) { return c.t === 'S'; })[0].at = { w: 1 }; }
       else kinds2.forEach(function (k) { putCol(G, pi, m.c, k); }); G.pend = null; nextStep(G); return G;
     }
     if (h === 'legat') {
@@ -542,12 +649,15 @@
     }
     if (h === 'arch-move') {
       if (m.t === 'mv') {
-        var r = VT.reach(G, pi, m.k, pd.steps); if (r[m.r] == null) throw new Error('bad move');
-        pd.steps -= r[m.r]; p.cols[m.k].at = { r: m.r };
+        var r = VT.reach(G, pi, m.k, VT.shipSteps(pd)); if (r[m.r] == null) throw new Error('bad move');
+        if (pd.extra) { var ex = Math.min(pd.extra, r[m.r]); pd.extra -= ex; pd.steps -= r[m.r] - ex; } else pd.steps -= r[m.r];
+        p.cols[m.k].at = D.M.SEAS ? { s: m.r } : { r: m.r };
         lg(G, p.name + ' moves a ' + (p.cols[m.k].t === 'L' ? 'cart' : 'ship') + '.');
         return G;
       }
-      if (m.t === 'mdone') { if (pd.free) { G.pend = pd.back; return G; } G.pend = { h: 'arch-build', card: pd.card }; if (pd.errand) G.pend.errand = 1; if (pd.fish) G.pend.fish = 1; return G; }
+      if (m.t === 'prize') return prize(G, pi, m);
+      if (m.t === 'sail') { sail(G, pi, m); G.pend.steps--; return G; }
+      if (m.t === 'mdone') { if (pd.free) { G.pend = pd.back; if (pd.back) ['sites', 'byz', 'moved', 'bt'].forEach(function (k) { if (pd[k]) pd.back[k] = pd[k]; }); return G; } G.pend = VT.toBuild(pd); if (pd.errand) G.pend.errand = 1; return G; }
     }
     if (h === 'arch-build') {
       if (m.t === 'build') {
@@ -555,10 +665,11 @@
         var guest = VT.nearCities(G, pi).indexOf(m.c) < 0;
         pay(G, pi, VT.buildCost(G, pi, m.c, m.by)); addHouse(G, pi, m.c);
         if (guest) pd.guest = 1; if (m.by) pd.fx[m.by] = 0; if (G.forum) pd.built = 1;
-        if (pd.fish) { toSquares(G, pi); return endTurn(G); }   // the Mason builds 1 house
+        if (CITY[m.c].site != null) pd.sites[CITY[m.c].site]--;
+        if (pd.fish) { toSquares(G, pi); return afterBuild(G); }   // the Mason builds 1 house
         return G;
       }
-      if (m.t === 'done') { toSquares(G, pi); return endTurn(G); }
+      if (m.t === 'done') { toSquares(G, pi); return afterBuild(G); }
     }
     if (h === 'pref') {
       if (m.t === 'prov') {
@@ -577,9 +688,10 @@
         var bonus = G.pm === pi || (pd.card != null && D.CARDS[pd.card].pm && G.lone && G.lone.mode !== 'third') ? 2 : 1, bg = m.g || pv.g;   // the Grand Governor doubles the bonus good, then passes to the right
         if (VT.bonusChoice(G, pi, m.p).indexOf(bg) < 0 || (m.sell && !has(p, 'clerk'))) throw new Error('bad bonus');
         if (pv.any) pv.g = bg;   // the marker lies there, coin side up, until taxes are collected
-        if (m.sell) { bonus--; p.coins += PRICE[bg]; }
+        if (m.sell && bonus) { bonus--; p.coins += PRICE[bg]; }
         regionExtras(G, pi, m.p);
-        if (has(p, 'tax')) p.coins += D.BONUS_COIN[pv.g];
+        if (pv.ash) bonus = 0;   // ash rain: no bonus good
+        if (has(p, 'tax')) p.coins += VT.coinsOf(G, m.p);
         if (bonus) gain(G, pi, bg, bonus);
         if (G.pm === pi && !(G.lone && G.lone.mode !== 'third')) G.pm = (pi + G.np - 1) % G.np;
         pv.up = false;
@@ -589,12 +701,12 @@
       if (m.t === 'pcoins') {
         if (G.mk) {   // 1 coin per region without fish and 1 good; then the fish grow
           if (m.g && (GOODS.indexOf(m.g) < 0 || room(p) < 1)) throw new Error('no room');
-          var got = D.M.tax || 0; for (var k3 in G.prov) { var q3 = G.prov[k3]; if (!q3.f) got++; q3.f = q3.f ? 2 : 1; q3.up = true; }
-          p.coins += got; if (m.g) p.goods[m.g]++; lg(G, p.name + ' collects ' + got + ' coins of taxes' + (m.g ? ' and 1 ' + D.GOOD_NAME[m.g] : '') + '.'); return endTurn(G);
+          var got = D.M.tax || 0; for (var k3 in G.prov) { var q3 = G.prov[k3]; if (VT.stage(G, k3) > 3) continue; if (!q3.f) got++; q3.f = q3.ash ? 0 : q3.f ? 2 : 1; q3.up = true; }
+          p.coins += got; if (m.g) p.goods[m.g]++; lg(G, p.name + ' collects ' + got + ' coins of taxes' + (m.g ? ' and 1 ' + D.GOOD_NAME[m.g] : '') + '.'); return afterTaxes(G, pi);
         }
-        var sum = 0; for (var k2 in G.prov) if (!G.prov[k2].up && G.prov[k2].g) { sum += D.BONUS_COIN[G.prov[k2].g]; G.prov[k2].up = true; if (G.prov[k2].any) G.prov[k2].g = null; }
+        var sum = 0; for (var k2 in G.prov) if (!G.prov[k2].up && G.prov[k2].g && VT.stage(G, k2) < 4) { sum += VT.coinsOf(G, k2); G.prov[k2].up = true; if (G.prov[k2].any) G.prov[k2].g = null; }
         sum += D.M.tax || 0; p.coins += sum; lg(G, p.name + ' collects ' + sum + ' coins of taxes.');
-        return endTurn(G);
+        return afterTaxes(G, pi);
       }
     }
     if (h === 'merc') {
@@ -605,6 +717,7 @@
         return endTurn(G);
       }
     }
+    if (h === 'buy' && pd.back && m.t === 'done') { G.pend = pd.back; return G; }
     if (h === 'buy') {
       if (m.t === 'buy') {
         var cens = pd.consul || (m.cons && VT.mayCensor(G, pi));
@@ -616,6 +729,7 @@
         var id = G.disp[m.s]; G.disp[m.s] = null; p.hand.push(id); pd.left--;
         lg(G, p.name + ' buys ' + D.CARDS[id].n + '.');
         if (G.deck.length === 0 && G.disp.every(function (x) { return x == null; })) triggerEnd(G, pi, 'bought the last card');
+        if (pd.back) { G.pend = pd.back; return G; }
         if (pd.left <= 0 || G.phase !== 'play' || G.disp.every(function (x) { return x == null; })) return endTurn(G);
         return G;
       }
@@ -670,11 +784,27 @@
     var p = G.pl[pi]; if (!D.M.SQ) return;
     p.cols.forEach(function (c) { if (!c.at || c.at.r == null) return; [ROUTE[c.at.r].a, ROUTE[c.at.r].b].forEach(function (id) { if (CITY[id].sq && c.at.r != null && !onSquare(p, id)) { c.at = { q: id }; lg(G, p.name + '\'s ship trades ' + CITY[id].n.toLowerCase() + ': 7 points.'); } }); });
   }
+  function godN(id) { return D.ALLGODS.filter(function (g) { return g.id === id; })[0].n; }
+  VT.coinsOf = function (G, r) { return (G.prov[r].ash ? 2 : D.BONUS_COIN[G.prov[r].g]) + (D.M.coin1 || 0); };   // the coin side of a region's marker
+  // from moving to building: what the ships on the track have opened goes along
+  // steps a ship may use now. Open Sea: ships move first, then the carts take their prizes (3 extra steps for ships come before the others)
+  VT.shipSteps = function (pd) { return pd.got ? 0 : pd.steps + (pd.extra || 0); };
+  VT.toBuild = function (pd) { var b = { h: 'arch-build', card: pd.card }; ['sites', 'byz', 'moved', 'fish', 'bt'].forEach(function (k) { if (pd[k]) b[k] = pd[k]; }); return b; };
+  function sail(G, pi, m) {
+    if (!VT.sails(G, pi).some(function (x) { return x.k === m.k && x.to === m.to && x.g === m.g; })) throw new Error('cannot sail there');
+    var p = G.pl[pi], pd = G.pend, s = D.M.TRACK[m.to]; p.cols[m.k].at = { tr: m.to }; pd.moved = (pd.moved || []).concat(m.k); lg(G, p.name + ' sails to ' + s.n + '.');
+    if (s.c) p.coins += s.c; var g = m.g || (s.g && s.g[0]); if (g && room(p) > 0) p.goods[g]++;
+    if (s.s) { pd.sites = pd.sites || {}; pd.sites[m.to] = (pd.sites[m.to] || 0) + 1; } if (s.god) pd.byz = 1;
+  }
+  function afterBuild(G) { var pi = VT.sideToAct(G); if (G.pend.byz && VT.godMoves(G, pi).length) { G.pend = { h: 'god' }; return G; } return endTurn(G); }
+  // Seven Quarters: whoever collects taxes may move 1 ship on
+  function afterTaxes(G, pi) { if (!D.M.TRACK) return endTurn(G); G.pend = { h: 'sail', card: G.pend.card }; if (!VT.sails(G, pi).length) return endTurn(G); return G; }
   function addHouse(G, pi, cid) {
     var p = G.pl[pi]; G.city[cid].h.push(pi); p.houses.push(cid);
+    if (D.M.SEAS && G.pend) { var bt = G.pend.bt = G.pend.bt || {}, sea = CITY[cid].sea; bt[sea] = (bt[sea] || 0) + 1; }
     lg(G, p.name + ' builds in ' + CITY[cid].n + '.');
     if (D.M.HARB && D.M.HARB.indexOf(cid) >= 0) p.cols.forEach(function (c) { if (c.at && c.at.w) { c.at = { c: cid }; lg(G, p.name + '\'s waiting ship sails to ' + CITY[cid].n + '.'); } });
-    if (p.houses.length >= D.HOUSES) triggerEnd(G, pi, 'built the last house');
+    if (VT.built(p) >= D.HOUSES) triggerEnd(G, pi, 'built the last house');
   }
   function heraldPiece(G, pi, id, fort) {
     G.pend = { h: 'trib', card: id }; if (fort) G.pend.fort = 1;
@@ -697,7 +827,7 @@
     else if (id === 'toll') p.coins += 2 * VT.regionsOf(G, pi);
     else if (id === 'grain') { no(!(m.n > 0 && m.n <= 5) || VT.purse(G, pi) < 2 * m.n || room(p) < m.n); spend(G, pi, 2 * m.n); p.goods.food += m.n; }
     else if (id === 'recruit') { no(VT.purse(G, pi) < 5 || !VT.canPlaceCol(G, pi, m.c, m.k, true)); spend(G, pi, 5); putCol(G, pi, m.c, m.k); }
-    else if (id === 'found') { var c = G.city[m.c]; no(!c || c.g !== 'brick' || c.h.indexOf(pi) >= 0); addHouse(G, pi, m.c); }
+    else if (id === 'found') { var c = G.city[m.c]; no(!c || c.g !== 'brick' || c.h.indexOf(pi) >= 0 || CITY[m.c].site != null || VT.stage(G, CITY[m.c].p) > 2); addHouse(G, pi, m.c); }
     else if (id === 'recall') { no(p.disc[m.i] == null); p.hand.push(p.disc.splice(m.i, 1)[0]); }
     else if (id === 'pawn') { no(!okG(m.g) || p.goods[m.g] < 1); p.goods[m.g]--; p.coins += PRICE[m.g] - 2; p.pawned = G.turn; }
     else if (id === 'errand') { no(!okG(m.g) || VT.purse(G, pi) < PRICE[m.g] || room(p) < 1); spend(G, pi, PRICE[m.g]); p.goods[m.g]++; pd.errand = 1; }
@@ -717,7 +847,7 @@
   }
   function putCol(G, pi, cid, k) {
     var p = G.pl[pi];
-    for (var i = 0; i < p.cols.length; i++) if (!p.cols[i].at && p.cols[i].t === k) { p.cols[i].at = { c: cid }; break; }
+    for (var i = 0; i < p.cols.length; i++) if (!p.cols[i].at && p.cols[i].t === k) { p.cols[i].at = D.M.SEAS ? (k === 'L' ? { b: 'field' } : { s: cid }) : D.M.TRACK && k === 'S' ? { tr: 0 } : { c: cid }; break; }
     lg(G, p.name + ' sends a new ' + (k === 'L' ? 'cart' : 'ship') + ' from ' + CITY[cid].n + '.');
   }
   // teams: who does what after this card. Most cards: the partner does the same. Alone (after a Warden): nobody
@@ -760,6 +890,7 @@
       var bonus = Math.max(0, n - D.TRIBUNE_FREE); p.coins += bonus;
       lg(G, p.name + ' takes ' + n + ' cards back' + (bonus ? ' and ' + bonus + ' coins' : '') + '.');
       if (G.early && !copied && G.early.pts[pi] == null) earlyNote(G, pi);   // the player's first Herald of the game (an Envoy copy does not count)
+      if (G.vol) drawVolcano(G, pi);
       if (G.forum && G.team && G.tt.sum == null) G.tt.sum = n + G.pl[VT.mate(G, pi)].disc.length;   // partners share the number of cards taken back
       var max = G.forum ? Math.min(G.forum.open.length, VT.forumReach(G.team ? G.tt.sum : n)) : 0;
       if (max) { G.pend = { h: 'forum', card: id, max: max }; return G; }
@@ -773,7 +904,7 @@
     if (a === 'colo') { G.pend = { h: 'colo', card: id }; return G; }
     if (a === 'dipl') { G.pend = { h: 'dipl', card: id }; return G; }
     if (a === 'spec') {
-      var made = 0; p.houses.forEach(function (cid) { if (G.city[cid].g === c.spec) { gain(G, pi, c.spec, 1); made++; } });
+      var made = 0; p.houses.forEach(function (cid) { if (G.city[cid].g === c.spec && VT.stage(G, CITY[cid].p) < 4) { gain(G, pi, c.spec, 1); made++; } });
       lg(G, p.name + ' makes ' + made + ' ' + c.spec + '.');
       return endTurn(G);
     }
@@ -853,7 +984,7 @@
       if (p.coins < 0) errs.push(p.name + ' coins < 0');
       for (var g in p.goods) if (!(p.goods[g] >= 0)) errs.push(p.name + ' ' + g + ' < 0');
       if (!p.bot && used(p) > slots(p) && !(G.drop && G.drop.indexOf(i) >= 0)) errs.push(p.name + ' storehouse over ' + D.SLOTS);
-      if (p.houses.length > D.HOUSES) errs.push('too many houses');
+      if (VT.built(p) > D.HOUSES) errs.push('too many houses');
       var cards = p.hand.length + p.disc.length; if (cards < D.HAND(G, i).length) errs.push('lost cards');
       var seen = {}; p.cols.forEach(function (c) { if (c.at && c.at.r != null) { if (seen[c.at.r] && full(G, c.at.r)) errs.push('two colonists on one route'); seen[c.at.r] = 1; var r = ROUTE[c.at.r]; if ((r.t === 'land') !== (c.t === 'L')) errs.push('colonist on wrong route type'); } });
       p.houses.forEach(function (cid) { if (G.city[cid].h.indexOf(i) < 0) errs.push('house mismatch'); });
@@ -864,7 +995,7 @@
     if (G.forum) { var nt = (G.auc ? G.auc.tiles.length : 0) + G.forum.stack.length + G.forum.open.filter(Boolean).length + G.forum.gone.length; G.pl.forEach(function (p) { nt += p.tiles.length; }); if (nt !== G.forum.n) errs.push('forum tiles ' + nt); }
     return errs;
   };
-  D.LONE.make(VT, { gain: gain, lg: lg, addHouse: addHouse, triggerEnd: triggerEnd, routesAt: routesAt, toSquares: toSquares, refill: refill, finishTurn: finishTurn, settle: settle, provName: provName });
+  D.LONE.make(VT, { gain: gain, lg: lg, addHouse: addHouse, triggerEnd: triggerEnd, routesAt: routesAt, toSquares: toSquares, refill: refill, finishTurn: finishTurn, settle: settle, provName: provName, drawVolcano: drawVolcano });
   VT.clone = function (G) { return JSON.parse(JSON.stringify(G)); };
   VT.D = D;
   root.VT = VT;
