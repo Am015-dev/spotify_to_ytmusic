@@ -172,7 +172,8 @@ function drawPad(s) {
 }
 function bonusHTML() {   // my bonus cards, face up at my edge
   var p = G.pl[UI.view];
-  return '<div class="bons n' + p.bonus.length + '">' + p.bonus.map(function (id) { var bc = PP.BON[id], sc = PP.bonusScore(p, id); return '<div class="bon" data-gx="goalsd" role="button" tabindex="0"><small>Bonus card, only you see it</small><b>' + esc(bc.n) + '</b><span>' + esc(bc.txt) + '</span><span>' + bonusTiers(bc) + '</span><u>You have ' + sc.n + ': ' + pl(sc.pts, 'point') + '</u></div>'; }).join('') + '</div>';
+  var open = p.extra || [], l = p.bonus.concat(open);
+  return '<div class="bons n' + l.length + '">' + l.map(function (id, i) { var o = i >= p.bonus.length; var bc = PP.BON[id], sc = PP.bonusScore(p, id); return '<div class="bon' + (o ? ' open' : '') + '" data-gx="goalsd" role="button" tabindex="0"><small>' + (o ? 'Open bonus card, for everyone' : 'Bonus card, only you see it') + '</small><b>' + esc(bc.n) + '</b><span>' + esc(bc.txt) + '</span><span>' + bonusTiers(bc) + '</span><u>You have ' + sc.n + ': ' + pl(sc.pts, 'point') + '</u></div>'; }).join('') + '</div>';
 }
 function drawMine(s, me) {
   var p = s.pl[me], n = heapOf(s, me), pay = payNow(), eggs = p.score.eggs;

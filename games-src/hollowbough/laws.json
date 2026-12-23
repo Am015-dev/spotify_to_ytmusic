@@ -1,0 +1,40 @@
+{
+ "slug": "hollowbough",
+ "commit": "49beea39",
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 2.5,
+  "easy": 12.5,
+  "hint": 45,
+  "empty": 8.1,
+  "decisions": 2166
+ },
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 762,
+   "far": 28,
+   "worst": 1608,
+   "jumps": 52,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 16,
+   "median": 299,
+   "far": 6,
+   "worst": 674,
+   "jumps": 22,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 56,
+  "silent": 31
+ },
+ "emptyTouch": 17.9,
+ "stopped": [
+  "phone: nothing left to touch after 20 touches"
+ ]
+}

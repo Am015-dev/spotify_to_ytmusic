@@ -2,7 +2,7 @@
 .wh-story{--gxs-room:#2f7a45;--gxs-cloth:#e2684c;--gxs-cloth2:#cf5940;--gxs-paper:#fffaf0;--gxs-ink:#4b2f3a;--gxs-go:#2f7a45;--gxs-go-ink:#fff;--gxs-mark:#e2684c;--gxs-mark-off:#e9dcc2;--gxs-font:Nunito,system-ui,sans-serif;--gxs-round:20px}
 .wh-story .gxs-label{border:3px solid #f0c98a}
 .wh-story .gxs-go,.wh-story .gxs-skip{border-radius:14px;font-weight:850}
-.wh-story .gxs-text{font-size:19px;line-height:1.35;font-weight:650}
+.wh-story .gxs-text{line-height:1.35;font-weight:650}
 .wh-story .gxs-name{font-weight:850}
 .wh-note{display:flex;align-items:center;gap:10px;flex:1 1 100%;text-align:left}
 .wh-note img{width:64px;height:54px;object-fit:contain;flex:none}
