@@ -259,7 +259,7 @@
     if (t.t === 'tucked') return many(function (x) { return x.s.tuck > 0; });
     if (t.t === 'foodCost') return bs.reduce(function (a, x) { return a + x.b.c.length; }, 0);
     if (t.t === 'eaten') return bs.reduce(function (a, x) { return a + countFood(x.b, t.f); }, 0);
-    if (t.t === 'cubesPlay') return p.spent[3];
+    if (t.t === 'cubesPlay') return p.spent ? p.spent[3] : 0;
     if (t.t === 'beak') return many(function (x) { return (x.b.bk || 'L').indexOf(t.d) >= 0; });
     return 0;
   }
@@ -417,7 +417,7 @@
         if (G.grp && G.hold.length && G.mate == null) { G.work = G.hold.splice(0); continue; }   // what the other one gave me while I was at work
         endTurn(G); return;
       }
-      if (waits(G, t.seat)) { G.hold.push(t); continue; }
+      if (!t.now && waits(G, t.seat)) { G.hold.push(t); continue; }   // an answer inside somebody's power cannot wait: the power goes on
       doTask(G, t);
     }
   }
@@ -675,7 +675,7 @@
       eggs: function (n, list, seat, over) { var tk = { k: 'egg', seat: seat == null ? t.seat : seat, n: n, id: t.id }; if (over) tk.over = over; if (list) tk.only = list.map(function (y) { return [y.h, y.c]; }); sub.push(tk); },
       touch: function (a, b) { var x = cols(a), y = cols(b); return a.h === b.h ? x.some(function (i) { return y.some(function (j) { return Math.abs(i - j) === 1; }); }) : Math.abs(a.h - b.h) === 1 && x.some(function (i) { return y.indexOf(i) >= 0; }); },
       isHunter: isHunter, needs2: needs, fed: function (f) { return !!(G.tf && G.tf[f]); }, lastPaid: function () { return t.v.paid; }, bonusPts: function (b) { return bonusScore(p, b).pts; },
-      guest: function (K, i, x) { sub.push({ k: 'x', K: K, seat: i, id: t.id, x: x, pc: 0, v: {} }); },
+      guest: function (K, i, x) { sub.push({ k: 'x', K: K, seat: i, id: t.id, x: x, pc: 0, v: {}, now: 1 }); },
       last: function () { return t.c + (s.w || 1) === p.board[t.h].length; },
       leave: function (i, h) { p.board[t.h].splice(t.c, s.w || 1); if (i >= 0) { G.pl[i].board[h].push({ id: s.id, eggs: 0, cache: 0, tuck: 0 }); log(G, nameOf(G, t.seat) + ': ' + B[s.id].n + ' moves to ' + nameOf(G, i) + '.'); } else G.disc.push(s.id); fx(G, { k: 'left', seat: t.seat, h: t.h, c: t.c, id: s.id, to: i, th: h }); },
       topOf: function (i) { return drawFor(G, i); }, throwDice: function (n) { var l = []; for (var i = 0; i < n; i++) l.push(facesOf(G, i)[Math.floor(rnd(G) * 6)]); t.faces = (t.faces || []).concat(l); return l; },

@@ -2,13 +2,13 @@
 // Every box is on until the player turns it off; the choice is remembered (oh3_ng2; the old oh3_ng meant "off by default": of it only players, level and draft are read) and the title says what is on.
 // New maps are then in the choice of the map (NG.map), and part of Surprise me; the first map stays first. The lone rival is a way to play alone.
 var BOX = [
-  { k: 'x1', name: 'Extra cards', line: '73 projects from ten years.', opts: [[false, 'Off'], [true, 'On']],
-    rules: ['73 more projects and 10 companies are shuffled in. With the box Head start there are 11 more head starts too.',
+  { k: 'x1', name: 'Extra cards', line: '74 projects from ten years.', opts: [[false, 'Off'], [true, 'On']],
+    rules: ['74 more projects and 10 companies are shuffled in.{x4| There are 11 more head starts too.}',
       'Three cards of the base box make room for versions that also put a special tile on the map.',
       '<b>Machines.</b> One card holds other cards from your hand, open, with cubes on them. Each cube makes such a card 1 cheaper. You play it like a card from your hand.',
       '<b>Bell towers</b> stand in cities, one in each. <b>The camp</b> is no tile: nobody can build there, and it moves.',
       '<b>Asteroids, cubes and diseases</b> lie on cards like microbes. Only cards that name them can take or use them.',
-      'Two companies on one door: a head start brings a second company. Both work, and their tags count.',
+      '{x4|Two companies on one door: a head start brings a second company. Both work, and their tags count.}',
       'A court case goes only against somebody who took something from you in the same generation.'] },
   { k: 'x2', name: 'Two more maps', line: 'In the choice of the map.', maps: [['a', 'Deep Basin'], ['b', 'High Peaks']], opts: [[false, 'Off'], [true, 'On']],
     rules: ['Another map lies on the table, with its own spaces, five goals and five prizes. Everything else stays as you know it.',
@@ -40,28 +40,28 @@ var BOX = [
       'Influence, 0 to 3: 1 for the chairman, 1 for leading the strongest party, 1 for another delegate of yours there. It makes good news better and bad news milder.',
       'After the harvest, in this order: everybody loses 1 rating; the event under "Now" happens, for everybody; the strongest party takes power and gives its bonus, its leader becomes chairman and gets 1 rating, its other delegates go home; the events move on and bring neutral delegates. Not after the last harvest.',
       '<b>Policies.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.policy; }).join(' '),
-      '<b>Bonuses on taking power.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.bonus + '.'; }).join(' '),
+      '<b>Bonuses on taking power.</b> ' + ['S', 'F', 'K', 'G', 'U', 'R'].map(function (k) { var y = OH_MAP.PARTY[k]; return y.name + ': ' + y.bonus.replace('earth and jovian', 'earth{x3|, jovian and Zohra}{!x3| and jovian}') + '.'; }).join(' '),
       '16 new cards and 5 companies join the piles. Many need a party in power, or two delegates of yours in it.', 'What an event counts stops at 5, before influence, unless it says otherwise. Oceans and warmth that an event brings pay nobody; a finished track is left alone.',
-      'The goal High Standing needs a rating of 26 instead of 35. At the end each party you lead and the chairman are worth 1 point.', 'Four events come only when the sister planet and the outposts are also in play.'.replace('Four', 'Five')] },
+      'The goal High Standing needs a rating of 26 instead of 35. At the end each party you lead and the chairman are worth 1 point.', '{x3+x5|Five more events come with the sister planet and the outposts.}'] },
   { k: 'x7', name: 'Second helping', line: 'More head starts. Needs that box.', opts: [[false, 'Off'], [true, 'On'], ['wide', 'Wide choice']],
     rules: ['25 more head starts, 24 projects and 5 companies. It always comes together with the box Head start.',
       'These head starts can have actions and effects that last. They work like blue cards but never count as blue cards.',
-      'Many cards belong to the sister planet, the outposts or the council. A card whose box is not in play stays out.',
+      'Many of its cards belong to other extra boxes. A card whose box is not in play stays out.',
       'A head start you cannot carry out is dropped for 15 credits.', '<b>Wide choice:</b> you choose from three companies and six head starts instead of two and four, and keep one and two as always.'] },
   { k: 'x8', name: 'The wide plain and the north sea', line: 'In the choice of the map. One is big.', maps: [['c', 'Wide Plain'], ['d', 'North Sea']], opts: [[false, 'Off'], [true, 'On']],
     rules: ['Another map with its own spaces, five goals and five prizes.',
-      '<b>Wide Plain.</b> 91 spaces, best with four or five players. The planet needs more: 14 degrees, 18 % oxygen, 11 oceans, and Zohra goes to 33 %, in steps of 1 above 30.',
-      '<b>Gifts on its tracks:</b> heat production at -24 and -20 degrees, a plant at -12, an ocean at 0; a card at 7 % oxygen, a temperature step at 11 %; on Zohra a card at 8 %, an outpost at 16 %, 1 more rating at 22 %.',
-      'Some spaces give energy, a resource you choose, or a delegate for the council. Without the council that space gives nothing.',
-      '<b>Wide Plain goals:</b> 5 earth tags; a city, a greenery and a special tile; 3 of each resource after paying; 3 cards priced 20 or more; with the council, all 7 delegates out. <b>Prizes:</b> kinds of resources, cards played, outposts and cities, steel and heat production, science and space tags.',
-      '<b>North Sea.</b> A tile on the thin ice in the middle costs 4 credits and warms the planet a step. Two spaces give a delegate.',
+      '<b>Wide Plain.</b> 91 spaces, best with four or five players. The planet needs more: 14 degrees, 18 % oxygen, 11 oceans.{x3| Zohra goes to 33 %, in steps of 1 above 30.}',
+      '<b>Gifts on its tracks:</b> heat production at -24 and -20 degrees, a plant at -12, an ocean at 0; a card at 7 % oxygen, a temperature step at 11 %.{x3| On Zohra a card at 8 %, {x5|an outpost at 16 %, }1 more rating at 22 %.}',
+      'Some spaces give energy or a resource you choose{x6|, others a delegate for the council}.',
+      '<b>Wide Plain goals:</b> 5 earth tags; a city, a greenery and a special tile; 3 of each resource after paying; 3 cards priced 20 or more{x6|; all 7 delegates out}. <b>Prizes:</b> kinds of resources, cards played, {x5|outposts and }cities, steel and heat production, science and space tags.',
+      '<b>North Sea.</b> A tile on the thin ice in the middle costs 4 credits and warms the planet a step.{x6| Two spaces give a delegate.}',
       '<b>North Sea goals:</b> 4 plant tags; 10 energy and heat production; 4 space tags; 3 tiles on or beside volcanoes; 5 animals and microbes. <b>Prizes:</b> jovian and earth tags, biggest connected group, tiles away from oceans, events, steel and titanium production.'] },
   { k: 'x9', name: 'The north flats and the southern heights', line: 'In the choice of the map.', maps: [['e', 'North Flats'], ['f', 'Southern Heights']], opts: [[false, 'Off'], [true, 'On']],
     rules: ['Another map with its own spaces, five goals and five prizes.',
       '<b>North Flats.</b> No volcanoes: cards that need one may build on any land. Two spaces give 2 cards.',
-      '<b>North Flats goals:</b> 3 special tiles; 3 kinds of things on cards; 6 steel and titanium production; 4 science tags; with the outposts, 3 outposts. <b>Prizes:</b> tiles at the edge, earth tags, plant production, cards priced 10 or less, cities.',
-      '<b>Southern Heights.</b> Four volcanoes. A tile on the Radio Hill costs 5 credits and settles an outpost; without the outposts it costs and gives nothing.',
-      '<b>Southern Heights goals:</b> 3 city tags; 3 tiles beside oceans; 3 plant production; 12 credit production; with the sister planet, 2 earth, 2 Zohra and 2 jovian tags. <b>Prizes:</b> power tags, tiles beside special tiles, production without credits, animals and microbes, cards that needed something.'] },
+      '<b>North Flats goals:</b> 3 special tiles; 3 kinds of things on cards; 6 steel and titanium production; 4 science tags{x5|; 3 outposts}. <b>Prizes:</b> tiles at the edge, earth tags, plant production, cards priced 10 or less, cities.',
+      '<b>Southern Heights.</b> Four volcanoes. {x5|A tile on the Radio Hill costs 5 credits and settles an outpost.}',
+      '<b>Southern Heights goals:</b> 3 city tags; 3 tiles beside oceans; 3 plant production; 12 credit production{x3|; 2 earth, 2 Zohra and 2 jovian tags}. <b>Prizes:</b> power tags, tiles beside special tiles, production without credits, animals and microbes, cards that needed something.'] },
   { k: 'x11', name: 'The lone rival', line: '', alone: true, opts: [],
     rules: ['For one player. Choose "Alone" and "The lone rival" when you start a game. You play as with two players: goals, prizes and no time limit of 14 generations.',
       'It has no hand and pays nothing. Each generation it gets three projects and a bonus card. On its turn it turns over one card, while you take one or two actions as always.',
@@ -69,14 +69,14 @@ var BOX = [
       'Bonus cards do other things: they take plants, build beside gardens, or help where a prize is close.',
       '<b>Your cards against it:</b> what you take from it comes out of its credits. What lowers its production moves a track back. It harvests nothing.',
       'Its tiles pay it 1 credit for each thing on the space and 2 for each ocean beside it. Its own post is worth 1 point for each space around it that is not yours.',
-      '<b>The end:</b> its credits become points, 8 for one point up to generation 12, then 7, 6 and so on. If generation 20 begins, or 18 with head starts, you lose. Equal points are its win.',
+      '<b>The end:</b> its credits become points, 8 for one point up to generation 12, then 7, 6 and so on. If generation {x4|18}{!x4|20} begins, you lose. Equal points are its win.',
       '<b>Levels:</b> Easy: single steps on its tracks do nothing, failed steps pay 3, and its prize values are 5 lower. Hard: it buys goals and its projects score. Brutal: hard, with one project more. Gentle is our own: easy, with one project less.',
       '<b>Its company</b> makes it stronger, in one of 46 ways. You see it when you touch the rival.',
-      'With the council it starts with a rating of 10 and news touches only you. With the sister planet a card takes the place of the government. With outposts it collects things that move its tracks. On the Wide Plain it uses the tracks of the first map: none were published for it.'] },
+      '{x6|It starts with a rating of 10, and news of the council touches only you.}', '{x3|A bonus card takes the place of the government.}', '{x5|From the outposts it collects things that move its tracks.}', '{c|On the Wide Plain it uses the tracks of the first map: none were published for it.}'] },
   { k: 'x10', name: 'Goals and prizes box', line: '70 tiles, five and five each game.', opts: [[false, 'Off'], [true, 'Drawn'], ['pick', 'I choose']],
     rules: ['35 goals and 35 prizes. Before the cards are dealt, five of each take the place of those on the map. They are drawn, or you choose them.',
       'Prices and points stay the same, and still only three goals and three prizes count. One goal costs 20 credits instead of 8 and asks for nothing else.',
-      'Tiles that look alike are not drawn together. Tiles that need a box you do not play stay out. With the sister planet its goal and prize are added.',
+      'Tiles that look alike are not drawn together. Tiles that need a box you do not play stay out.{x3| The goal and the prize of the sister planet are added.}',
       'Goals that ask for resources look at what is left after you paid.'] }
 ];
 // x10: I choose five and five
@@ -144,7 +144,7 @@ function outTap(d) {   // true when the touch was for the outposts
   else if (d.opick) { var b = d.opick.split(','), h = OH.G.pending.h; closeWin(); act({ t: h, k: b[0], up: +b[1] || 0 }); } else if (d.w === 'out') outWin(); else return false;
   return true;
 }
-function sisterWin() { var G = OH.G, Z = OH.MAP.LIM.z, gift = { card: 'a card', tr: '1 more rating', outpost: G.out ? 'an outpost' : 'an outpost, if that box is in play' }; openWin('Zohra, the sister planet', '<div class="hc" style="align-items:center"><svg viewBox="-48 -48 96 96" style="width:min(230px,60vw);flex:none">' + sisterNow(true) + '</svg><div class="tx"><p style="font-size:1.12em"><b>' + G.sister + ' of ' + OH.SIS_MAX + ' %.</b> Each step is +1 rating.</p><p>' + Object.keys(Z).map(function (v) { return 'At ' + v + ' %: ' + gift[Z[v]] + '.'; }).join(' ') + '</p>' + ['v1', 'v2', 'v3', 'v4'].filter(function (k) { return G.tiles[k]; }).map(function (k) { return '<p>' + chip(G.tiles[k].o, who(G.tiles[k].o)) + ' ' + OH.MAP.OFFMAP[k].name + '</p>'; }).join('') + '</div></div>', '', { w: 640 }); }
+function sisterWin() { var G = OH.G, Z = OH.MAP.LIM.z, gift = { card: 'a card', tr: '1 more rating', outpost: G.out && 'an outpost' }; openWin('Zohra, the sister planet', '<div class="hc" style="align-items:center"><svg viewBox="-48 -48 96 96" style="width:min(230px,60vw);flex:none">' + sisterNow(true) + '</svg><div class="tx"><p style="font-size:1.12em"><b>' + G.sister + ' of ' + OH.SIS_MAX + ' %.</b> Each step is +1 rating.</p><p>' + Object.keys(Z).filter(function (v) { return gift[Z[v]]; }).map(function (v) { return 'At ' + v + ' %: ' + gift[Z[v]] + '.'; }).join(' ') + '</p>' + ['v1', 'v2', 'v3', 'v4'].filter(function (k) { return G.tiles[k]; }).map(function (k) { return '<p>' + chip(G.tiles[k].o, who(G.tiles[k].o)) + ' ' + OH.MAP.OFFMAP[k].name + '</p>'; }).join('') + '</div></div>', '', { w: 640 }); }
 function ngVal(v) { return v === 'true' ? true : v === 'false' ? false : v; }
 function boxesOn(o) { return BOX.filter(function (b) { return !b.alone && o[b.k]; }); }
 function boxLine(o) { var n = boxesOn(o).length, all = BOX.length - 1; return n ? 'With ' + (n === all ? 'all ' : '') + n + ' extra box' + (n > 1 ? 'es' : '') : 'Base box only'; }

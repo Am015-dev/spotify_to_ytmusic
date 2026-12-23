@@ -318,13 +318,11 @@ function dockSelect() {
   st.innerHTML = '<span class="chip">HP ' + f.hp + '/' + f.max + '</span><span class="chip">Played ' + f.disc.length + '</span><span class="chip">Lost ' + f.lost.length + '</span>';
   tray.appendChild(st);
 }
-// the helper's pick for one hero (same evaluation the test games use)
-function hintSel(f) {
-  var save = G.sel, m; G.sel = {}; Object.keys(save).forEach(function (k) { G.sel[k] = save[k]; });
-  E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; });
-  try { m = AI.choose(G); } catch (e) { m = null; }
-  G.sel = save;
-  return m && m.t === 'sel' ? m.cards : null;
+// the helper's pick for one hero: it plays the round ahead (plan.js, also the test parties' player)
+function hintSel(f, quick) {   // quick: nobody asked, only the line of text needs a card
+  var save = G.sel, m; if (quick) { G.sel = {}; E.liveHeroes(G).forEach(function (h) { if (h.id !== f.id) G.sel[h.id] = 1; }); }
+  try { m = quick ? AI.choose(G) : window.WDPLAN.choose(G, { id: f.id, ms: 700 }); } catch (e) { m = null; }
+  G.sel = save; return m && m.t === 'sel' ? m.cards : null;
 }
 // a half whose attack would find nobody while another half would do something: the first tap says so, a second tap plays it
 function playChecked(m) {
@@ -340,7 +338,7 @@ function dockPlay(f) {
   var pk = UI.pick;
   var txt = A.h === 'first' ? H.n + ': tap a top or bottom' : H.n + ': tap the other half';
   var btns = [];
-  if (!pk) btns.push({ t: 'Hint', id: 'hintbtn', fn: function () { var m = AI.choose(G); if (m && m.t === 'half') { UI.pick = { c: m.c, h: m.h, basic: m.basic }; refresh(); } } });
+  if (!pk) btns.push({ t: 'Hint', id: 'hintbtn', fn: function () { var m = window.WDPLAN.choose(G, { ms: 700 }); if (m && m.t === 'half') { UI.pick = { c: m.c, h: m.h, basic: m.basic }; refresh(); } } });
   if (pk) btns.push({ t: 'Play', cls: 'go', id: 'playbtn', fn: function () { var m = { t: 'half', c: pk.c, h: pk.h }; if (pk.basic) m.basic = 1; playChecked(m); } });
   setPrompt(pk ? (pk.basic ? (pk.h === 'top' ? 'Attack 2' : 'Move ' + plainMove(f)) : halfWords(D.CARD[pk.c][pk.h])) : txt, btns);
   f.sel.forEach(function (c) {

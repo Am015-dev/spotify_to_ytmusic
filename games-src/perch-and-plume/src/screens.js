@@ -2,8 +2,10 @@
 var NAMES = ['Fern', 'Rowan', 'Hazel', 'Linnet', 'Bram', 'Wren'], FACES = ['pip', 'mags', 'tobias', 'pip', 'mags', 'tobias'];
 var BOXES = [['x1', 'Old World birds', '81 birds. Some work when a round ends.'], ['x2', 'Southern Isles', '95 birds, nectar, new dice and mats.'], ['x3', 'Eastern birds', '90 birds. Also for 6 or 7 players.'], ['x5', 'Regional birds', '150 birds from six parts of the world.'], ['x6', 'Hummingbird Garden', '111 birds, hummingbirds and five tracks.']];   // the add-on boxes, in order of year
 function boxNames(b) { return BOXES.filter(function (x) { return b && b[x[0]]; }).map(function (x) { return x[1]; }); }
-var CFG = { n: 2, kinds: ['human', 'ai', 'ai', 'ai', 'ai'], lvl: 'easy', side: 'green', first: 'random', box: {} };
-try { var c0 = JSON.parse(localStorage.getItem('pp-cfg') || 'null'); if (c0 && c0.n) CFG = c0; if (!CFG.box) CFG.box = {}; } catch (e) { }
+var DEFBOX = { x1: 1, x2: 1, x3: 1, x5: 1, x6: 1 };   // every finished box starts on (owner, 23 Dec 2026); v: 2 = the player has seen that default
+var CFG = { v: 2, box: null, n: 2, kinds: ['human', 'ai', 'ai', 'ai', 'ai'], lvl: 'easy', side: 'green', first: 'random' };
+try { var c0 = JSON.parse(localStorage.getItem('pp-cfg') || 'null'); if (c0 && c0.n) CFG = c0; } catch (e) { }
+if (CFG.v !== 2 || !CFG.box) { CFG.box = Object.assign({}, DEFBOX); CFG.v = 2; }
 function firstTime() { try { return !localStorage.getItem('pp-played'); } catch (e) { return true; } }
 function tutBtn(first) { return '<button type="button" class="btn' + (first ? ' big primary' : '') + '" data-t="first">First game<span>Learn while you play one whole game</span></button>'; }
 function showTitle() { 
@@ -14,7 +16,7 @@ function showTitle() {
     '<div class="tcast" aria-hidden="true">' + castHTML() + '</div>' +
     '<div class="tmenu">' + (first ? tut : '') +
     (sv ? '<button type="button" class="btn" data-t="resume">Continue your game <small>(round ' + (sv.G.round + 1) + ')</small></button>' : '') +
-    '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="quick">Play: the full game' + (boxNames(CFG.box).length ? '<span>with ' + esc(boxNames(CFG.box).join(' and ')) + '</span>' : '') + '</button>' +
+    '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="quick">Play: the full game' + (boxNames(CFG.box).length ? '<span>with ' + boxNames(CFG.box).length + (boxNames(CFG.box).length > 1 ? ' extra boxes' : ' extra box') + '</span>' : '') + '</button>' +
     '<button type="button" class="btn" data-t="story">Story: The Lesser Smudge</button>' +
     '<button type="button" class="btn" data-t="how">How to play</button>' + (first ? '' : tut) + '</div>';
   el.hidden = false;
@@ -26,7 +28,8 @@ function showConfig() {
   var el = $('#setup');
   function draw() {
     if (!CFG.box.x3) CFG.n = Math.min(CFG.n, 5);
-    var h = '<h2>Play: the full game</h2><div class="cfg"><div class="lab">Players</div><div class="seg">' + [1, 2, 3, 4, 5].concat(CFG.box.x3 ? [6, 7] : []).map(function (n) { return '<button type="button" class="btn' + (CFG.n === n ? ' on' : '') + '" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+    var on = boxNames(CFG.box), all = BOXES.every(function (x) { return CFG.box[x[0]]; });
+    var h = '<h2>Play: the full game</h2><div class="cfg"><p class="xline"><b>' + (on.length ? 'With ' + on.length + (on.length > 1 ? ' extra boxes: ' : ' extra box: ') + esc(on.join(', ')) + '.' : 'The base box only.') + '</b>' + (CFG.n > 5 && CFG.box.x6 ? ' Six or seven play without the hummingbirds.' : '') + '</p><div class="seg"><button type="button" class="btn' + (on.length ? '' : ' on') + '" data-all="0">Base box only</button><button type="button" class="btn' + (all ? ' on' : '') + '" data-all="1">All extras</button></div><div class="lab">Players</div><div class="seg">' + [1, 2, 3, 4, 5].concat(CFG.box.x3 ? [6, 7] : []).map(function (n) { return '<button type="button" class="btn' + (CFG.n === n ? ' on' : '') + '" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>';
     if (CFG.n === 1) h += '<p style="text-align:left">Solo: you race the Rival Flock.</p>';
     h += '<div class="seatrow"><span class="nm">You</span><span>always a person</span></div>';
     for (var i = 1; i < CFG.n; i++) h += '<div class="seatrow"><span class="nm">' + NAMES[i - 1] + '</span><div class="seg">' + ['ai', 'human'].map(function (k) { return '<button type="button" class="btn' + (CFG.kinds[i] === k ? ' on' : '') + '" data-k="' + i + ':' + k + '">' + (k === 'ai' ? 'Computer' : 'Person (pass the device)') + '</button>'; }).join('') + '</div></div>';
@@ -39,6 +42,7 @@ function showConfig() {
       (CFG.box.x6 ? [['calm', 'Without the hummingbirds', 'Only the birds of Hummingbird Garden.'], ['short', 'A shorter game', '1 turn less in every round.']].map(function (x) { return '<button type="button" class="btn boxb' + (CFG.box[x[0]] ? ' on' : '') + '" data-box="' + x[0] + '" aria-pressed="' + !!CFG.box[x[0]] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') : '') + '</div></div>';
     h += '<div class="tmenu"><button type="button" class="btn big primary" data-go="1">Start the year</button><button type="button" class="btn" data-back="1">Back</button></div>';
     el.innerHTML = h;
+    $$('[data-all]', el).forEach(function (b) { b.onclick = function () { CFG.box = +b.dataset.all ? Object.assign({}, DEFBOX) : {}; draw(); }; });
     $$('[data-n]', el).forEach(function (b) { b.onclick = function () { CFG.n = +b.dataset.n; draw(); }; });
     $$('[data-k]', el).forEach(function (b) { b.onclick = function () { var x = b.dataset.k.split(':'); CFG.kinds[+x[0]] = x[1]; draw(); }; });
     $$('[data-l]', el).forEach(function (b) { b.onclick = function () { CFG.lvl = b.dataset.l; draw(); }; });

@@ -156,7 +156,7 @@
 | Alone: rival idols 3 points each different face-up one, 2 for repeats and face-down ones |  | in | logic-test.js K12 |
 | Player counts 1 to 4 (alone against the rival crew, or 2 to 4) |  | in | rules-test.js: whole games alone and with 2, 3 and 4 players |
 
-### The lost scholar (free solo story) (2021, off by default): not started
+### The lost scholar (free solo story) (2021, not built: its cards are not public): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -168,7 +168,7 @@
 | One solo game, no chapters | adds: four chapters played in order, each with its own set-up, goal and special rules | missing |  |
 | Chapter set-ups and goals | replaces: not public: see the note | not public: searched the official campaign address, publisher page, file-share copy, web search; its content was rebuilt as the six-chapter story of x5 |  |
 
-### Three extra cards of 2021 (2021, off by default): not started
+### Three extra cards of 2021 (2021, not built: their texts are not public): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -180,7 +180,7 @@
 |---|---|---|---|
 | Market decks as in the box | adds: each extra card is shuffled into its deck (item or artifact) | not public: how to add them is not written on the pages read |  |
 
-### Two solo add-ons: crew goals and fierce crew (2021, off by default: Alone, then More for the table: goals (2, 3 or 4), first goal worth 4, fierce crew): complete
+### Two solo add-ons: crew goals and fierce crew (2021, offered at the choice Alone (another way to play): goals (2, 3 or 4), first goal worth 4, fierce crew): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -201,7 +201,7 @@
 | Fierce discover | replaces: if that tile is in the game, every rival idol is worth 1 more (4 face up, 3 in the repeat stack) | in | x3-test.js F11, F12 |
 | The two add-ons | combination: may be used alone or together; with both, the notebook does not count for the magnifier goal | in | x3-test.js F8, F14 |
 
-### Leaders and two temples (2021, off by default: New finds, Leaders, Which climb, Red moon (each alone or together)): incomplete
+### Leaders and two temples (2021, on by default: New finds, Leaders, Red moon; its two climbs are in the choice of the climb and in Surprise me): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -268,7 +268,7 @@
 | With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | in | rules-test.js x4, leaders, mimic, ember, x4all |
 | Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | in | x4-test.js i47, i48, i50, i57, i58, a41 |
 
-### The second story and two more temples (2023, off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together); The second story (own entry)): incomplete
+### The second story and two more temples (2023, on by default: More finds, More leaders; its two climbs are in the choice of the climb and in Surprise me; the second story is offered at the choice Alone): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -334,7 +334,7 @@
 | Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | in | tale-test 5a-j |
 | Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | in | tale-test 6a-o |
 
-### Extra card of 2024 (2024, off by default): not started
+### Extra card of 2024 (2024, not built: its text is not public): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -344,7 +344,7 @@
 |---|---|---|---|
 | Market decks as in the box | adds: shuffled into its deck | not public: not written on the pages read |  |
 
-### Night and day temples (2025, off by default: More for the table: New pieces, Night temple, Day temple (each alone or together)): incomplete
+### Night and day temples (2025, on by default: New pieces; the night and day temples are in the choice of the climb and in Surprise me): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
