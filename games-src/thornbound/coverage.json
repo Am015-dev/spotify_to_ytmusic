@@ -463,10 +463,9 @@
     },
     {
      "rule": "Solo S8 with 2 or 3 players: a choice in the set-up screen",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "the rules run and are tested; the set-up screen offers the opponent for 1 player only"
+     "state": "in",
+     "test": "game/src/ui7.js joinRow; played to the end at 402x724",
+     "source": "BOOK"
     }
    ]
   },

@@ -77,7 +77,7 @@
 | Solo S8 Together against it |  | in | game/solo-options-test.js O coop |
 | Solo: cards of the players that touch the opponent |  | in | game/solo-players-test.js |
 | Solo S1.7 Several texts of the opponent at one moment: the player picks the order |  | ours: fixed order: added cards, Supporters, Eliminations, tokens, Influence and Lore | game/solo-thorns-test.js Thorns 5, 3, 14 open |
-| Solo S8 with 2 or 3 players: a choice in the set-up screen |  | part: the rules run and are tested; the set-up screen offers the opponent for 1 player only |  |
+| Solo S8 with 2 or 3 players: a choice in the set-up screen |  | in | game/src/ui7.js joinRow; played to the end at 402x724 |
 
 ### The first expansion: Strange Season (2025, one switch for each of its 7 parts, off by default): not started
 
