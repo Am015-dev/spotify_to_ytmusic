@@ -4,8 +4,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 Object.assign(UI,{mode:'solo',fac:[0,1],lvl:'normal',size:'ready',draft:{},ex:{},hints:true,pass:null,dieFace:{}});
 UI.ex=allEx();// every finished wave is in; the first duel, the sorties and the lessons keep their own ships
 try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st){if(!(st.v>=3)){if(st.lvl==='easy')delete st.lvl;if(st.size==='core')delete st.size}// before v3 'easy' and 'core' were our defaults, not a choice
+  if(st.v===4&&st.ex&&EXPS.some(e=>st.ex[e.k]))st.ex.wreck=true;// v4 did not know the wreck yet: on once, then the player's choice
   Object.assign(UI,{lvl:st.lvl||'normal',size:st.size||'ready',fac:(st.fac||[0,1]).map(f=>FACTIONS[f]?f:0),ex:st.v>=4?st.ex||{}:Object.assign(UI.ex,(st.ex||{}).clockMin?{clockMin:st.ex.clockMin}:{})})}}catch(e){}
-function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:4,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
+function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:5,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
 // a side can be chosen when one of its pilots is in a box that is switched on; else both go back to the first two
 function sidesOn(){const on=FACTIONS.map((f,i)=>i).filter(i=>factionPilots(i,UI.ex).length);if(UI.fac.some(f=>!on.includes(f)))UI.fac=[0,1];return on}
 function announce(t){const el=$('live');if(el)el.textContent=t}
@@ -100,7 +101,7 @@ function sugTip(s,sug){const m=dialOf(s)[sug];const si=sugInfo(s,sug);let h=`<p 
   if(exColor(s,m).c==='r'){const alt=saferAlt(s);if(alt!=null&&alt!==sug)h+=` Safer: <b>${mText(dialOf(s)[alt])}</b> (${exColor(s,dialOf(s)[alt]).c==='g'?'green':'white'}).`}return h+'</p>'}
 function setupText(q){const r=recOpt(q);const rock=q.key==='rock';
   return `<div class="acts"><button class="btn primary big" data-a="autoplace">✨ Auto-place<small>Sensible spots for your ${rock?'rocks':'ships'}.</small></button></div>
-  ${rock&&G.rocks.length?`<p class="small">Both sides take turns placing 6 asteroids. ${G.rocks.length} ${G.rocks.length===1?'is':'are'} already down: the grey rocks.</p>`:''}${rock?'<p class="small">Flying through an asteroid hurts and skips your action. Shooting past one gives the defender +1 die.</p>':''}
+  ${rock&&G.rocks.length?`<p class="small">Both sides take turns placing ${G.ex.wreck?'the wreck and 3':'6'} asteroids. ${G.rocks.length} ${G.rocks.length===1?'is':'are'} already down: the grey rocks.</p>`:''}${rock?'<p class="small">Flying through an asteroid hurts and skips your action. Shooting past one gives the defender +1 die.</p>':''}
   <p class="small muted"><b>Or place ${rock?'it':'it'} yourself:</b> tap an outlined spot, or pick one below. ${rock?'Columns A-E run from your left. Rows 1-5 run from your edge.':'Spots 1-9 run along your edge, left to right.'} ★ <b>${esc(r.o.l)}</b> is suggested. Why: ${r.why}.</p>`}
 // long lists of short choices (asteroid spots A1…E5 and the like) become a compact grid; the spots are laid out like the mat
 function askButtons(q){const bf=typeof BF!=='undefined'&&BF.on;/* roll stops: a slider on the board, a few buttons in the old dock */q=Object.assign({},q,{opts:q.opts.filter(o=>o.sh==null||!bf&&o.sh%(o.b>60?10:5)===0)});const rk=(q.key==='rock'||q.key==='deploy')?recOpt(q).o.k:null;const pri=(o,i)=>rk?(o.k===rk?'primary rec':''):(q.opts.some(x=>x.pri)?o.pri:i===0)?'primary':'';const short=q.opts.length>6&&q.opts.every(o=>String(o.l).length<=14);
@@ -213,7 +214,7 @@ function renderDock(){const t=$('docktitle');if(!t)return;const pr=$('prompt');c
 if(PHONE.addEventListener)PHONE.addEventListener('change',()=>{render();if(V3.on)resize3D()});
 // ---- 2D fallback (no WebGL): a top-down SVG of the field ----
 function render2D(){const svg=$('map');if(!svg||!G)return;const F=typeof NET!=='undefined'&&NET.on&&NET.mySide===1,X=x=>F?MATX-x:x,Y=y=>F?y:MAT-y;/* online, side 1 sees the mat from its own edge */let h=`<rect width="${MATX}" height="${MAT}" fill="#0c0a22"/>`;
-  for(const o of G.rocks)h+=`<polygon points="${rockPoly(o).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="#6b5a55"/>`;
+  for(const o of G.rocks)h+=`<polygon points="${rockPoly(o).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="${o.wreck?'#4d4a52':'#6b5a55'}"${o.wreck?' stroke="#a9a4b4" stroke-width="3"':''}/>`;
   const sel=UI.sel&&ship(UI.sel);if(G.phase==='plan'&&sel&&myPlanShip(sel)){const di=UI.hoverDial!=null?UI.hoverDial:UI.draft[sel.id];if(di!=null){const m=dialOf(sel)[di];h+=`<polyline points="${tplPoints(sel,B(sel),m,4).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" stroke="${m.c==='r'?'#f55':m.c==='g'?'#5f8':'#fff'}" stroke-width="20" stroke-opacity=".4" fill="none"/>`;const fp=finalPose(sel,B(sel),m);h+=`<polygon points="${corners(fp,B(sel)).map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="none" stroke="#fff" stroke-dasharray="4 3"/>`}}
   for(const s of G.ships){if(!s.alive)continue;const c=sideCol3(s.side).base;const P=corners(s,B(s));const f=add(s,mul(fwd(s.h),B(s)/2));
     h+=`<g data-ship="${s.id}" class="seat"><polygon points="${P.map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="#15122e" stroke="${c}" stroke-width="${G.cur===s.id?5:2.5}"/>${window.PHN&&PHN.on?`<circle cx="${X(s.x)}" cy="${Y(s.y)}" r="70" fill="rgba(0,0,0,0.01)"/>`:''}<line x1="${X(s.x)}" y1="${Y(s.y)}" x2="${X(f.x)}" y2="${Y(f.y)}" stroke="${c}" stroke-width="4"/><text x="${X(s.x)}" y="${Y(s.y)-B(s)/2-6}" text-anchor="middle" font-size="16" fill="#fff">${esc(s.name.split(' ')[0])} ${s.hull-hullDmg(s)}</text></g>`}

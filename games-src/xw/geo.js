@@ -63,4 +63,5 @@ function baseDist(a,Ba,b,Bb){const A=corners(a,Ba),Bq=corners(b,Bb);if(polyOverl
 const rangeOf=d=>d<=RANGE?1:d<=2*RANGE?2:d<=3*RANGE?3:Math.ceil(d/RANGE);
 function offBoard(p,B){return corners(p,B).some(c=>c.x<0||c.y<0||c.x>MATX||c.y>MAT)}
 // ---- obstacles: convex-ish rock polygons ----
-function rockPoly(o){const out=[];for(let i=0;i<o.n;i++){const a=o.rot+i/o.n*2*Math.PI;out.push(V(o.x+Math.cos(a)*o.r*o.k[i],o.y+Math.sin(a)*o.r*o.k[i]))}return out}
+const rockName=o=>o.wreck?'wreck':o.deb?'debris cloud':'asteroid',aRock=o=>o.wreck?'the wreck':o.deb?'a debris cloud':'an asteroid';
+function rockPoly(o){if(o.wreck)return wreckPoly(o);const out=[];for(let i=0;i<o.n;i++){const a=o.rot+i/o.n*2*Math.PI;out.push(V(o.x+Math.cos(a)*o.r*o.k[i],o.y+Math.sin(a)*o.r*o.k[i]))}return out}
