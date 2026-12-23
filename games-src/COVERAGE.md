@@ -22,7 +22,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
 | rampart-and-vine | Watch keeps and hostages | 2 of 3 | 4 of 6 | 1 | 1 | 1 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| rampart-and-vine | Abbeys and reeves | 0 of 5 | 0 of 12 | 0 | 0 | 17 | 0 | not started |
+| rampart-and-vine | Abbeys and reeves | 5 of 5 | 11 of 12 | 0 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
 | rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
@@ -97,17 +97,18 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
+| hoardbreakers | Duskholm (box B) | 12 of 26 | 20 of 31 | 2 | 0 | 22 | 1 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
-| hollowbough | Old schemer cards | 0 of 5 | 0 of 4 | 0 | 0 | 8 | 1 | not started |
-| hollowbough | Fairground news cards | 0 of 9 | 0 of 3 | 0 | 0 | 11 | 1 | not started |
-| hollowbough | Renowned cards, first set | 0 of 12 | 0 of 7 | 0 | 0 | 18 | 1 | not started |
+| hollowbough | Old schemer cards | 0 of 8 | 0 of 9 | 0 | 17 | 0 | 0 | not started |
+| hollowbough | Fairground news cards | 0 of 14 | 0 of 10 | 0 | 24 | 0 | 0 | not started |
+| hollowbough | Renowned cards, first set | 0 of 13 | 0 of 13 | 0 | 26 | 0 | 0 | not started |
 | hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 78 | 0 | 0 | not started |
 | hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 5 | 1 | not started |
 | hollowbough | The jubilee box | 0 of 49 | 0 of 27 | 0 | 76 | 0 | 0 | not started |
 | hollowbough | The mountain box | 0 of 61 | 0 of 22 | 0 | 83 | 0 | 0 | not started |
 | hollowbough | Mountain box extras | 0 of 6 | 0 of 1 | 0 | 0 | 6 | 1 | not started |
-| hollowbough | The railway box | 0 of 89 | 0 of 19 | 0 | 0 | 107 | 1 | not started |
-| hollowbough | The misty wood box | 0 of 92 | 0 of 28 | 0 | 0 | 117 | 3 | not started |
+| hollowbough | The railway box | 0 of 94 | 0 of 28 | 0 | 122 | 0 | 0 | not started |
+| hollowbough | The misty wood box | 0 of 96 | 0 of 37 | 0 | 133 | 0 | 0 | not started |
 | hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | hollowbough | Give-away promo cards | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 28 of 31 | 0 | 3 | 0 | 1 | incomplete |
@@ -148,16 +149,16 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
-| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Extra cards | 4 of 4 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Two more maps | 3 of 3 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The sister planet | 7 of 7 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Head start | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Moon outposts | 7 of 7 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The council | 10 of 11 | 13 of 13 | 0 | 1 | 0 | 0 | incomplete |
 | ochre-horizon | Head start, second helping | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
-| ochre-horizon | The wide plain and the north sea | 0 of 7 | 0 of 5 | 0 | 0 | 12 | 0 | not started |
-| ochre-horizon | The north flats and the southern heights | 0 of 3 | 0 of 3 | 0 | 0 | 6 | 0 | not started |
-| ochre-horizon | Goals and prizes box | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| ochre-horizon | The wide plain and the north sea | 6 of 7 | 5 of 5 | 0 | 0 | 0 | 1 | incomplete |
+| ochre-horizon | The north flats and the southern heights | 3 of 3 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
+| ochre-horizon | Goals and prizes box | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The lone rival | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
 | onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
@@ -168,7 +169,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Eastern birds, pairs and big table | 13 of 24 | 22 of 23 | 3 | 9 | 0 | 0 | incomplete |
 | perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
-| perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |
+| perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Survey Ship | 5 of 20 | 9 of 29 | 0 | 0 | 34 | 1 | incomplete |
@@ -187,10 +188,10 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | Pair job for two (71) | 2 of 2 | 6 of 7 | 0 | 1 | 0 | 0 | incomplete |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
 | short-fuse | Upright wires and end wires kit | 4 of 19 | 11 of 15 | 1 | 4 | 0 | 14 | incomplete |
-| stitchwise | The base game | 9 of 16 | 21 of 23 | 3 | 6 | 0 | 0 | incomplete |
+| stitchwise | The base game | 12 of 16 | 21 of 23 | 0 | 6 | 0 | 0 | incomplete |
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
-| stitchwise | The small ribbon card (promo) | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
-| stitchwise | The paper rival (solo cards) | 0 of 6 | 0 of 27 | 0 | 0 | 30 | 3 | not started |
+| stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The base game | 18 of 29 | 23 of 37 | 0 | 0 | 25 | 0 | incomplete |
 | thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
 | thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -205,21 +206,21 @@ Things and rules: how many are in with the published number and function. A box 
 | twin-thrones | Playing alone (free print-at-home set) | 3 of 3 | 9 of 11 | 0 | 0 | 0 | 2 | incomplete |
 | twin-thrones | The Assembly | 40 of 40 | 28 of 29 | 0 | 0 | 0 | 1 | incomplete |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
-| vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
-| vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
-| vale-of-banners | Four odd tiles | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
-| vale-of-banners | Contest estate one | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| vale-of-banners | Boundary stones | 0 of 3 | 0 of 4 | 0 | 0 | 6 | 1 | not started |
-| vale-of-banners | Pale halls | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
-| vale-of-banners | Waystations | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
-| vale-of-banners | Contest estate two | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
-| vale-of-banners | Pedlar's road | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
-| vale-of-banners | Two against two on one estate | 0 of 3 | 1 of 7 | 3 | 2 | 4 | 0 | incomplete |
-| vale-of-banners | Lone steward | 0 of 2 | 3 of 12 | 1 | 0 | 9 | 1 | incomplete |
-| vale-of-banners | Crests | 0 of 1 | 0 of 22 | 0 | 0 | 23 | 0 | not started |
+| vale-of-banners | The base game (first edition) | 25 of 26 | 64 of 64 | 0 | 0 | 0 | 1 | incomplete |
+| vale-of-banners | More estates | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Four odd tiles | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Contest estate one | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Boundary stones | 2 of 4 | 4 of 4 | 0 | 2 | 0 | 0 | incomplete |
+| vale-of-banners | Pale halls | 2 of 2 | 3 of 4 | 0 | 1 | 0 | 0 | incomplete |
+| vale-of-banners | Waystations | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Contest estate two | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Pedlar's road | 2 of 3 | 4 of 4 | 0 | 1 | 0 | 0 | incomplete |
+| vale-of-banners | Two against two on one estate | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Lone steward | 2 of 3 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
+| vale-of-banners | Crests | 1 of 1 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
-| vale-of-banners | Orchard terraces | 0 of 7 | 0 of 9 | 0 | 0 | 15 | 1 | not started |
-| vale-of-banners | Paper steward (printed opponent) | 0 of 5 | 0 of 10 | 0 | 0 | 14 | 1 | not started |
+| vale-of-banners | Orchard terraces | 7 of 7 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
+| vale-of-banners | Paper steward (printed opponent) | 3 of 6 | 10 of 10 | 0 | 3 | 0 | 0 | incomplete |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Two northern maps | 5 of 5 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Salt and forum | 12 of 12 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
@@ -228,15 +229,15 @@ Things and rules: how many are in with the published number and function. A box 
 | via-tessera | Great river and bull island | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Partners | 11 of 12 | 17 of 17 | 0 | 0 | 0 | 1 | incomplete |
 | via-tessera | Fish market | 5 of 5 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
-| via-tessera | Lone rival | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
-| via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
-| via-tessera | Ships only | 0 of 4 | 0 of 5 | 0 | 0 | 9 | 0 | not started |
+| via-tessera | Lone rival | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
+| via-tessera | City and volcano | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
+| via-tessera | Ships only | 4 of 4 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | The base game | 20 of 22 | 126 of 126 | 0 | 2 | 0 | 0 | incomplete |
 | vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |
 | vinegrave | Two solo add-ons: crew goals and fierce crew | 2 of 2 | 11 of 11 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | Leaders and two temples | 18 of 19 | 40 of 40 | 0 | 1 | 0 | 0 | incomplete |
-| vinegrave | The second story and two more temples | 0 of 26 | 0 of 32 | 0 | 0 | 55 | 3 | not started |
+| vinegrave | The second story and two more temples | 17 of 26 | 21 of 32 | 0 | 1 | 18 | 1 | incomplete |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
 | wickdeep | The base game | 19 of 24 | 382 of 402 | 10 | 14 | 1 | 0 | incomplete |
@@ -254,9 +255,9 @@ Things and rules: how many are in with the published number and function. A box 
 | wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | Waymarks (the big box) | 9 of 11 | 30 of 31 | 3 | 0 | 0 | 0 | incomplete |
 | wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 3 | 0 | 0 | 0 | incomplete |
-| nebula-aces | The base game | 12 of 14 | 41 of 46 | 4 | 1 | 0 | 2 | incomplete |
+| nebula-aces | The base game | 12 of 14 | 45 of 46 | 0 | 1 | 0 | 2 | incomplete |
 | nebula-aces | Wave 1 | 11 of 13 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 2 | 14 of 16 | 6 of 7 | 1 | 1 | 0 | 1 | incomplete |
+| nebula-aces | Wave 2 | 14 of 16 | 7 of 7 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 3 | 16 of 18 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Armada aces pack | 5 of 7 | 1 of 1 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: transport | 0 of 14 | 0 of 14 | 0 | 0 | 27 | 1 | not started |

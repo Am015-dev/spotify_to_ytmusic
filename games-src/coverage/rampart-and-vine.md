@@ -271,7 +271,7 @@
 | Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | in | x9-test.js |
 | Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | in | x9-test.js |
 | Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | in | x9-test.js |
-| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: champion on a tower, abbot and champion can be taken, mason and hog not: in; cart, reeve and granary come with x11, keeps with x17 | x9-test.js |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except bridge followers and keeps (x17), shepherd (x34) and the capital (x5) | x9-test.js, x11-test.js |
 | With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | missing |  |
 
 ### Magazine river set (second publisher) (2006, off by default): not started
@@ -285,30 +285,30 @@
 |---|---|---|---|
 | River | replaces: The source has a road leaving it, so it cuts the field; use only one source | missing |  |
 
-### Abbeys and reeves (2007, off by default): not started
+### Abbeys and reeves (2007, off by default (More players and boxes)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 12 | 0 | missing | BOOK |
-| Abbey tiles | 6 | 0 | missing | BOOK |
-| Reeve figures | 6 | 0 | missing | BOOK |
-| Cart figures | 6 | 0 | missing | BOOK |
-| Granary figures | 6 | 0 | missing | BOOK |
+| Land tiles | 12 | 12 | in: faces read from public pictures; x11-test.js | BOOK |
+| Abbey tiles | 6 | 6 | in: one abbey tile for each of up to six players; x11-test.js | BOOK |
+| Reeve figures | 6 | 6 | in: one reeve for each of up to six players; x11-test.js | BOOK |
+| Cart figures | 6 | 6 | in: one cart for each of up to six players; x11-test.js | BOOK |
+| Granary figures | 6 | 6 | in: one granary for each of up to six players; x11-test.js | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary | missing |  |
-| Draw a tile | replaces: Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides | missing |  |
-| Monastery scoring | adds: The abbey scores like a monastery | missing |  |
-| Majority | adds: Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged | missing |  |
-| Place a follower | adds: Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end | missing |  |
-| Farmers score only at the end | exception: Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field | missing |  |
-| Final scoring | adds: Each granary: 4 per finished town of its field; several granaries all score | missing |  |
-| Returned follower | adds: Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order | missing |  |
-| With x3 | combination: Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home | missing |  |
-| With x7 | combination: Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates | missing |  |
+| Set-up | adds: Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary | in | x11-test.js |
+| Draw a tile | replaces: Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides | in | x11-test.js |
+| Monastery scoring | adds: The abbey scores like a monastery | in | x11-test.js |
+| Majority | adds: Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged | in | x11-test.js |
+| Place a follower | adds: Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end | in | x11-test.js |
+| Farmers score only at the end | exception: Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field | in | x11-test.js |
+| Final scoring | adds: Each granary: 4 per finished town of its field; several granaries all score | in | x11-test.js |
+| Returned follower | adds: Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order | in: the cart follows the annotated rule book: only places directly connected on the same tile, or across an abbey side | x11-test.js |
+| With x3 | combination: Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home | in | x11-test.js |
+| With x7 | combination: Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates | in | x11-test.js |
 | With x17 | combination: Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it | missing |  |
-| With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | missing |  |
+| With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | in | x11-test.js |
 
 ### Shrines and heretics (2008, off by default): not started
 

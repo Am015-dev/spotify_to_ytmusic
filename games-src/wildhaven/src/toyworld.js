@@ -349,6 +349,6 @@ var WH_WORLD = (function () {
     if (BG[stem]) { m = BG[stem](); return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + m[0] + ' ' + m[1] + '" width="' + m[0] + '" height="' + m[1] + '" preserveAspectRatio="xMidYMid slice">' + m[2] + '</svg>'; }
     return null;
   }
-  return { svg: svg, walk: WALK, box: function (n) { return BOX[n]; }, extra: Object.keys(X), cast: CAST, animals: X, sponsors: SP, projects: PJ, finals: FN, scenery: scenery };
+  return { svg: svg, walk: WALK, box: function (n) { return BOX[n]; }, extra: Object.keys(X), cast: CAST, peg: peg, animals: X, sponsors: SP, projects: PJ, finals: FN, scenery: scenery };
 })();
 if (typeof module !== 'undefined') module.exports = WH_WORLD;

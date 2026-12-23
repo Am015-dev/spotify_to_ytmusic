@@ -8,8 +8,8 @@ try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st){if(!(st
 function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:3,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
 function announce(t){const el=$('live');if(el)el.textContent=t}
 // which human side is planning right now (hot-seat hides the other side's dials behind a pass screen)
-function planSide(){if(!G||G.phase!=='plan')return -1;const net=(typeof NET!=='undefined'&&NET.on);for(const k of [0,1])if(isHuman(k)&&!planDone(k)&&(!net||k===NET.mySide))return k;return -1}
-function humanTurn(){const k=sideToAct();return k>=0&&isHuman(k)&&(typeof NET==='undefined'||!NET.on||k===NET.mySide)}
+function planSide(){if(!G||G.phase!=='plan')return -1;const net=(typeof NET!=='undefined'&&NET.on);for(const k of [0,1])if(isHuman(k)&&!planDone(k)&&(!net||k===NET.mySide&&planShips(k).length))return k;return -1}
+function humanTurn(){const k=sideToAct();return k>=0&&isHuman(k)&&(typeof NET==='undefined'||!NET.on||k===NET.mySide&&(netOwn()==null||netOwn()===actOwn(k)))}
 function refresh(){render();schedule()}
 function render(){if(typeof netTick==='function')netTick();try{hpMark()}catch(e){}
   if(G&&G.winner&&UI.wonSnd!==G.seed){UI.wonSnd=G.seed;if(!G.tut&&(isHuman(0)||isHuman(1)))try{localStorage.setItem('na_fin','1')}catch(e){}sfx('win');if(G.sortie!=null&&soloSide()===0&&G.winner==='P1'){const c=campaign();c.i=Math.max(c.i,Math.min(SORTIES.length,G.sortie+1));c.won++;saveCampaign(c)}if(typeof campDone==='function'&&campOn()){if(ANIM){const fin=()=>{if(typeof BF!=='undefined'&&BF.wave)setTimeout(fin,400);else campDone()};setTimeout(fin,2200)}else campDone()}else if(ANIM)setTimeout(()=>{UI.stats=true;render()},2200)}
@@ -221,7 +221,7 @@ function uiAct(ds){if(typeof isClient==='function'&&isClient()){// a client only
   return gameAct(ds,(typeof NET!=='undefined'&&NET.on)?NET.mySide:sideToAct())}
 function gameAct(ds,side){if(!G)return null;
   if(ds.act==='place')return performMove({act:'place',x:+ds.x,y:+ds.y,h:+ds.h},side);
-  if(ds.act==='ask')return performMove({act:'ask',k:ds.k},side);
+  if(ds.act==='ask'){const q=G.q,r=performMove({act:'ask',k:ds.k},side);if(r.success&&q&&/^(init|edge)$/.test(q.key)&&(G.auto||[]).includes(side))autoSetup(side);return r}// Auto-place goes on after a real choice
   if(ds.act==='damod')return performMove({act:'damod',k:ds.k},side);
   if(ds.ship&&!ds.act){const s=ship(ds.ship);if(!s)return;if(G.phase==='target'&&humanTurn()){const s2=ship(G.cur);const w=weaponsFor(s2).find(w=>w.k==='P'&&w.targets.some(t=>t.id===s.id))||weaponsFor(s2).find(w=>w.targets.some(t=>t.id===s.id));if(w)return performMove({act:'fire',w:w.k,t:s.id},side)}
     UI.sel=s.id;render();return null}
@@ -241,7 +241,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-a
   if(ds.mode){UI.mode=ds.mode;render();return}if(ds.size){UI.size=ds.size;saveSetup();render();return}if(ds.lvl){UI.lvl=ds.lvl;saveSetup();render();return}
   if(ds.exk){UI.ex[ds.exk]=!UI.ex[ds.exk];saveSetup();render();return}
   if(ds.start){startGame(ds.start,null,!!ds.first);return}   // R5: no 'New here?' modal; the title has its own Learn button
-  if(ds.a&&/^net/.test(ds.a)&&typeof netClick==='function'&&netClick(ds.a))return;
+  if(ds.a&&/^net/.test(ds.a)&&typeof netClick==='function'&&netClick(ds.a,ds.k))return;
   if(ds.dial!=null){UI.draft[ds.ship]=+ds.dial;UI.hoverDial=null;const mine=planShips(planSide());const nxt=mine.find(s=>UI.draft[s.id]==null);if(nxt&&ds.ship===UI.sel)UI.sel=nxt.id;render();return}
   if(ds.sel){UI.sel=ds.sel;render();return}
   if(ds.a==='lock'){const ps=planSide();const dials={};planShips(ps).forEach(s=>dials[s.id]=UI.draft[s.id]);UI.pass=null;sfx('token');uiAct({act:'dials',dials});if(sharedScreen()&&UI.pass==null)UI.pass='-';render();return}
@@ -287,7 +287,7 @@ function startGame(mode,sortie,first){try{boot3D()}catch(e){}if(typeof NET!=='un
   if(sortie!=null&&SORTIES[sortie]){const so=SORTIES[sortie];UI.mode='solo';
     newGame({fac:[0,1],players:[{human:true},{human:false,lvl:UI.lvl}],sizeK:so.size||'core',squads:so.sq?so.sq.map(sq=>sq.map(e=>({p:e.p,u:e.u.slice()}))):null,ex:Object.assign({},UI.ex,so.ex||{}),seed:freshSeed()});G.sortie=sortie}
   else if(first){UI.mode='solo';newGame({fac:[0,1],players:[{human:true},{human:false,lvl:'easy'}],sizeK:'core',squads:FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))),ex:Object.assign({},FIRST_GAME.ex),seed:freshSeed()});G.sortie=0}
-  else{newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads,ex:Object.assign({},UI.ex),seed:freshSeed()});if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
+  else{newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads,ex:Object.assign({},UI.ex),seed:freshSeed(),choose:true});if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
   resetGuide();UI.pl=null;if(sharedScreen())UI.pass='-';camView('tilt');render()}
 // the squads built in the squad builder (battle size "custom"), checked; null = use the battle size's squads
 function customSquads(){const custom=UI.size==='custom'&&UI.squads?UI.squads.map((sq,k)=>sq&&sq.length&&sq.every(e=>PILOTS[e.p]&&factionPilots(UI.fac[k],UI.ex).includes(e.p))&&squadCost(sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})))<=100?sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})):null):null;

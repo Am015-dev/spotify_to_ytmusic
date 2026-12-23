@@ -83,7 +83,7 @@ const seed = +(a.includes('--seed') ? a[a.indexOf('--seed') + 1] : 11);
   turns = await pg.evaluate(() => Math.floor(WHP.game().turn / WHP.game().n));
   await pg.waitForTimeout(800);
   // starter table: journey scenario 1, first frames
-  await pg.evaluate(() => { WHP.load(WH_SCEN.start('s01', {}, {}, { seed: 7 }), { journey: true, noSave: true }); }); await pg.waitForTimeout(700); await check('journey s01 keep');
+  await pg.evaluate(() => { WHP.load(WH_SCEN.start('s01', {}, { seed: 7 }), { journey: true, noSave: true }); }); await pg.waitForTimeout(700); await check('journey s01 keep');
   await pg.evaluate(() => { document.querySelector('#wht .wht-tok.wht-prim') && document.querySelector('#wht .wht-tok.wht-prim').click(); }); await pg.waitForTimeout(700); await check('journey s01 turn');
   const mon = await pg.evaluate(() => ({ ok: window.__mon.ok, miss: window.__mon.miss.slice(0, 12), nmiss: window.__mon.miss.length }));
   if (mon.nmiss) bad.push('gold ring missing for ' + mon.nmiss + ' of ' + (mon.ok + mon.nmiss) + ' changes: ' + mon.miss.join(', '));

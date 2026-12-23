@@ -2,7 +2,7 @@
    {adv, lvl, team, order: chamber cards, n: games won, purse, items: {hero: [ids]}, boons, lost, double, stall: [ids], done}
    Published: tokens instead of treasure, three things for sale (five with Odile's Friends), powers may be swapped for the same kind, fresh surges for every game. */
 (function (root) { 'use strict';
-var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./data.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, K = {};
+var N = typeof require !== 'undefined' && typeof module !== 'undefined', D = N ? require('./dusk.js') : root.HBD, E = N ? require('./engine.js') : root.HBE, K = {};
 function stir(a, rnd) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 // team = [{id, ctl, deck}]
 K.start = function (adv, lvl, team, rnd) { var A = D.ADV[adv], all = D.ROOMS.map(function (r) { return r.id; }), L = A.camp.rooms ? stir(A.camp.rooms.slice(), rnd) : stir(all.filter(function (r) { return r !== 'hoard'; }), rnd); if (A.camp.deck) L.splice(10 + Math.floor(rnd() * 4), 0, 'hoard');   // the dragon is among the last four

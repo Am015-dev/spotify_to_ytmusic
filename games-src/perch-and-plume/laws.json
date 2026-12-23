@@ -1,1 +1,37 @@
-{"slug": "perch-and-plume", "random": {"games": 40, "normal": 0, "easy": 0, "hint": 25, "empty": 1}}
+{
+ "slug": "perch-and-plume",
+ "commit": "242b44c15",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 814,
+   "far": 36,
+   "worst": 1491,
+   "jumps": 58,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 252,
+   "far": 24,
+   "worst": 640,
+   "jumps": 60,
+   "scrolled": 5
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 22
+ },
+ "emptyTouch": 0,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 2.5,
+  "hint": 30,
+  "empty": 6.2,
+  "decisions": 3008
+ }
+}
