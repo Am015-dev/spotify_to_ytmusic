@@ -51,7 +51,7 @@ Pieces: Solo opponent cards (24); Plain deck (nothing on the backs) (12); Planni
 - combination: With the five-by-five card -> the solo rules give it no board, so it cannot earn the card; nothing is published for the pair [ours: searched the card sheet and the solo rule book]
 
 ## Built (22 Dec 2026)
-x2 and x3 are in, both off by default, under Play. Rules: `src/engine.js` (`G.five`), `src/solo.js` (`G.solo`); table: `src/extras.js`, `src/extras.css`. x1 is not built (looks only) and not offered.
+x2 and x3 are in, each with its own switch under Play: x2 on by default, x3 (another way to play, alone) off until chosen. Rules: `src/engine.js` (`G.five`), `src/solo.js` (`G.solo`); table: `src/extras.js`, `src/extras.css`. x1 is not built (looks only) and not offered.
 
 ## For the builder (how it was planned)
 - Order of work: x2, then x3. x1 is looks only (optional).

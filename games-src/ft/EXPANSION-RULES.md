@@ -23,7 +23,7 @@ The third card's year is not confirmed. A promo goods-card set only replaces the
 - **Adds:** 3 Workshops (blue, 5), 2 four-gold markets (red, 10), 1 Chasm, 15 Crafters, a tent per player, 6 mountains, 18 items, 2 new djinns, 2 replaced djinns.
 - **Set-up:** 10 random base tiles + the 6 new tiles = a shuffled 4 x 4 centre; the other 20 around it: 6 x 6. Mountains go on the two edges printed on each Workshop: above and left (picture in the booklet). A closed-in tile means set up again. Nobody on the Chasm.
 - **Mountains** block walking only, not Shadow range, Mason area or tent area.
-- **Tent:** place it instead of a camel. It is a camel in every way. It scores its tile + 1 per red tile around it, itself included. The end needs all camels AND the tent.
+- **Tent:** place it instead of a camel, every time you claim a tile (walk, Shadow, djinn, blade, red cutpurse). It is a camel in every way. It scores its tile + 1 per red tile around it, itself included. The end needs all camels AND the tent.
 - **Crafter action:** keep the Crafters, draw that many items, keep 1 face down, discard the rest face up.
 - **End scoring:** 3 per Crafter if no rival has more, else 2. Shadows may remove Crafters (board or a rival's).
 - **Workshop (optional):** 1 Crafter or 2 Mystics: top item of the pile.
@@ -105,3 +105,9 @@ The third card's year is not confirmed. A promo goods-card set only replaces the
 ## Searched and not found
 
 Gold of the blue and Crafter Shadow wish cards; points printed on Majlis. Looked in: booklets (English, French), summary sheets, fan and shop pages, web search. One fan wiki refused the request and one file host dropped the connection; neither was tried another way.
+
+## Checked by a second reader against the three published booklets (23 Dec 2026)
+- A tile claimed by a Shadow or a djinn always got a camel; the booklet lets the player choose the tent every time. Repaired.
+- The rules book and "Cards and pieces" showed every box, on or off. They follow the mix now.
+- **Open:** may the pipe bring people over a mountain? The booklet says mountains only affect "Meeple movement", and names an exception for the rug alone. Ours: no.
+- **Open:** Dafa with three markers on 0: ours pays for each rival marker that moves up.

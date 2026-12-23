@@ -412,7 +412,7 @@
     var can = [T.river && 'River', gem && 'Gem', seat != null && NAMES[+seat]].filter(Boolean);
     if (c.k === 'w') return 'Lay it on a coloured skull';
     if (curse) { var cw = U.clear.blocked(G, c); why = ED.ETERNALS[ED.gemAt(G, cw.w).id].name + ' stops ' + curseShort(ED.gemAt(G, cw.w).id).replace(/^no /, '').replace(' or ', ' and '); }
-    return why + '. ' + (can.length ? 'Still open: ' + can.join(', ') + '.' : 'Pick another card.');
+    return why + '. ' + (can.length ? 'Use ' + can.join(', ').replace(/, ([^,]*)$/, ' or $1') + '.' : 'Pick another card.');
   }
   function prompt() { U.clear.picked = 0;
     var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';

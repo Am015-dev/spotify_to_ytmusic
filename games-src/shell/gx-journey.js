@@ -122,7 +122,7 @@
     (L.quiet || []).forEach(function (q) { var a = px(q[0], q[1]), z = px(q[2], q[3]); keep.push([a[0], a[1], z[0], z[1], 6]); });   // scenery that must stay in sight
     for (var n = 0; n < 72; n++) {   // places round the stop, near ones first
       var an = (n % 24) / 24 * Math.PI * 2, far = 1 + Math.floor(n / 24) * .45, cx = p[0] + Math.cos(an) * (R + 8 + w / 2) * far, cy = p[1] - 30 * k + Math.sin(an) * (66 * k + 8 + h / 2) * far;
-      var x = Math.max(8, Math.min(cx - w / 2, bw - w - 8)), y = Math.max(top + 8, Math.min(cy - h / 2, bh - h - 8)), cost = Math.floor(n / 24) * 500 + Math.abs(Math.sin(an)) * 120;
+      var x = Math.max(8, Math.min(cx - w / 2, bw - w - 8)), y = Math.max(top + 8, Math.min(cy - h / 2, bh - h - 8)), cost = Math.floor(n / 24) * (L.near || 500) + Math.abs(Math.sin(an)) * 120;
       keep.forEach(function (b) { cost += Math.max(0, Math.min(x + w, b[2]) - Math.max(x, b[0])) * Math.max(0, Math.min(y + h, b[3]) - Math.max(y, b[1])) * b[4]; });
       if (!best || cost < best[0]) best = [cost, x, y];
     }

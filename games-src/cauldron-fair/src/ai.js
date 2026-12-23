@@ -342,7 +342,7 @@ const AUNT = {
   y6: (G, p, d, legal, o) => yesIf(legal, leaps(o.r)),
   g5: (G, p, d, legal, o) => o.bestBy(legal, m => m.o === '' ? 0 : m.o[0] === 'W' ? -1 : +m.o.slice(1)),
   gold: (G, p, d, legal, o) => yesIf(legal, d.k < 3 ? d.n >= Math.min(7, need(o.r) + 1) || (o.r === 8 && d.n > 2) : d.k === 3 ? (d.n - 1) * RW[o.r] > need(o.r) : o.r < 8 && Math.floor(p.rubies / 2) * DW[o.r] > need(o.r)),
-  coins: (G, p, d, legal, o) => { const c = p.res.coins; return yesIf(legal, o.r === 8 ? Math.floor((c + d.n) / 5) - Math.floor(c / 5) > 2 : (ecoins(c + d.n) - ecoins(c)) * CW[o.r] > need(o.r)); },
+  coins: (G, p, d, legal, o) => { const c = d.own ? 0 : p.res.coins; return yesIf(legal, o.r === 8 ? Math.floor((c + d.n) / 5) - Math.floor(c / 5) > 2 : (ecoins(c + d.n) - ecoins(c)) * CW[o.r] > need(o.r)); },
   polish: (G, p, d, legal, o) => { const up = k => chipVal(G, p, k[0] + k[1] * 2, o.LV.base) - chipVal(G, p, k, o.LV.base), l2 = p.pot.filter(c => !c.o).slice(-2).map(ck), val = m => m.o === '' ? need(o.r) * 0.6 : m.o === 'both' ? up(l2[0]) + up(l2[1]) : up(m.o); return o.r > 7 ? legal[0] : o.bestBy(legal, val); },
   again: (G, p, d, legal, o) => o.r > 7 ? legal[0] : o.bestBy(legal, m => m.o === '' ? need(o.r) * 0.6 : chipVal(G, p, m.o, o.LV.base))
 };

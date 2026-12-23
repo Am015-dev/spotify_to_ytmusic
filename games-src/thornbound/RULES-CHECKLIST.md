@@ -222,5 +222,5 @@ _Not every one of the 51 Kingdom Cards / 16 Tactics / 19 Site cards has its own 
 
 - 41 of the 51 Kingdom Cards (only those named in section L have a test) and 11 of 16 Tactics (Royal Audit, Salt Levy, Work Stoppage, Horn Call, Closed Gates are tested); the 4 Favour actions are tested.
 - The individual powers of all 19 Site of Power cards (only buying them with Lore is tested).
-- Solo-mode components (Sim, Ambition/Scheme/Fog/Forge): unreadable rulebook, see GAPS.md.
+- Solo mode and the first expansion: SOLO-RULES.md, EXPANSION-RULES.md; state of every row in coverage.json.
 

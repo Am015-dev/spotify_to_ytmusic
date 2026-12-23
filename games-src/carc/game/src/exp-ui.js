@@ -74,6 +74,15 @@ function xpSvg(n){
       '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
       '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#d9b070" stroke-width="1.4" stroke-linecap="round"/>',
     // the circus box (ex.ci): the showmaster with his top hat in the seat's colour, the tent (also for the setup row as 'circus'), the acrobats
+    esc:'<path d="M8 58 V26 Q8 8 32 8 Q56 8 56 26 V58" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="34" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M26 42 L38 42 L40 58 L24 58 Z" fill="#2f6fb0" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>',
+    firework:'<g stroke="#e0412f" stroke-width="3" stroke-linecap="round"><path d="M32 30 V10 M32 30 V50 M32 30 L14 20 M32 30 L50 20 M32 30 L14 40 M32 30 L50 40"/></g>'+
+      '<circle cx="32" cy="30" r="4.5" fill="#ffd54a" stroke="#3a1a10" stroke-width="1.2"/>',
+    camp:'<path d="M8 58 L32 14 L56 58 Z" fill="#c9a26a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M32 58 V36 M32 36 L24 58 M32 36 L40 58" fill="none" stroke="#3a1a10" stroke-width="1.6"/>',
+    shrine:'<path d="M12 58 V30 L32 14 L52 30 V58 Z" fill="#e8dcc0" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="26" y="38" width="12" height="20" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.4"/>',
     showmaster:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<circle cx="32" cy="20" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
       '<rect x="22" y="14" width="20" height="4" rx="1" fill="#2a1a10" stroke="#3a1a10" stroke-width="1.2"/>'+
@@ -305,6 +314,30 @@ function bridgeSpots(p){
     xpGlowBtn(m,p,wx,y*100+50,xpSvg('bridge'),'Bridge',`Lay a bridge ${m.a===0?'north and south':'east and west'} here`,()=>onExtra(m));
   }
   placeOverlay()}
+// the siege and festival buttons in the tray (step fig): a glow on each follower that may slip out, or on each own figure to take home
+function escSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='esc')continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,xpSvg('esc'),'Escape','Slip this follower out of the town',()=>onExtra(m));
+  }
+  placeOverlay()}
+function backSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='back')continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,xpSvg('firework'),'Take home','Take this figure home',()=>onExtra(m));
+  }
+  placeOverlay()}
+// the camera frames the siege or festival spots and the newest tile
+function festCam(){
+  if(!G||!myTurn('fig'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of figMoves(sideToAct()))if((m.act==='esc'||m.act==='back')&&m.s!=null)keys.add(G.sk[m.s]);
+  if(keys.size<2)return;
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 // the keep step: a glowing keep on each town tile; a tap builds the keep
 function keepAns(yes){if(UI.moved||!myTurn('keep'))return;buzz(10);performMove({act:'keep',yes},sideToAct());markSeen()}
 function keepSpots(){
@@ -532,6 +565,8 @@ function xpAI(m,s,end){
     pass:`${who(s)} keeps the abbey.`,
     barn:`${who(s)} builds a granary.`,
     bridge:`${who(s)} lays a bridge.`,
+    esc:`${who(s)} slips a follower out of the town.`,
+    back:`${who(s)} takes a figure home.`,
     keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
     flock:`${who(s)} ${m.go?'draws for the flock.':'drives the flock home.'}`,
     cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
@@ -593,7 +628,7 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'ci',pic:'circus',n:'Circus and acrobats',t:'20 tiles. Followers near the tent score. Stack acrobats.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'ci',pic:'circus',n:'Circus and acrobats',t:'20 tiles. Followers near the tent score. Stack acrobats.'},{k:'sg',pic:'camp',n:'Besieged towns',t:'4 tiles. These towns pay half, but their farmers double.'},{k:'sk',pic:'camp',n:'Camps',t:'6 more tiles for besieged towns.'},{k:'sh',pic:'shrine',n:'Shrines',t:'5 tiles. A shrine and a priory race for the points.'},{k:'fe',pic:'firework',n:'Festival',t:'10 tiles. Take any figure of yours back home.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);

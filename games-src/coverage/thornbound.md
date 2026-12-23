@@ -79,59 +79,59 @@
 | Solo S1.7 Several texts of the opponent at one moment: the player picks the order |  | ours: fixed order: added cards, Supporters, Eliminations, tokens, Influence and Lore | game/solo-thorns-test.js Thorns 5, 3, 14 open |
 | Solo S8 with 2 or 3 players: a choice in the set-up screen |  | in | game/src/ui7.js joinRow; played to the end at 402x724 |
 
-### The first expansion: Strange Season (2025, one switch for each of its 7 parts, off by default): not started
+### The first expansion: Strange Season (2025, one switch for each of its 7 parts, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Neutral crew cards of the flying ship | 4 | 0 | missing | LIST |
-| Flying ship piece | 1 | 0 | missing | BOOK |
-| Great creature cards | 4 | 0 | missing | LIST |
-| Great creature pieces | 4 | 0 | missing | BOOK |
-| Negotiation tile | 1 | 0 | missing | BOOK |
-| Trade deal and alliance cards | 8 | 0 | missing | BOOK |
-| Night Location tiles | 6 | 0 | missing | LIST |
-| Location chips and bag | 7 | 0 | missing | BOOK |
-| Walking city piece and card with 2 card spaces | 2 | 0 | missing | BOOK |
-| Tower piece and tile with 3 floors | 2 | 0 | missing | LIST |
-| Boon tokens | 20 | 0 | missing | LIST |
-| Strange Kingdom Cards, coin suit | 5 | 0 | missing | LIST |
-| Strange Kingdom Cards, book suit | 5 | 0 | missing | LIST |
-| Strange Kingdom Cards, sword suit | 5 | 0 | missing | LIST |
-| Metal Influence tokens (looks only) | 48 | 0 | missing | BOOK |
+| Neutral crew cards of the flying ship | 4 | 4 | in | LIST |
+| Flying ship piece | 1 | 1 | in | BOOK |
+| Great creature cards | 4 | 4 | in | LIST |
+| Great creature pieces | 4 | 4 | in | BOOK |
+| Negotiation tile | 1 | 1 | in | BOOK |
+| Trade deal and alliance cards | 8 | 8 | in | BOOK |
+| Night Location tiles | 6 | 6 | in | LIST |
+| Location chips and bag | 7 | 7 | in | BOOK |
+| Walking city piece and card with 2 card spaces | 2 | 2 | in | BOOK |
+| Tower piece and tile with 3 floors | 2 | 2 | in | LIST |
+| Boon tokens | 20 | 20 | in | LIST |
+| Strange Kingdom Cards, coin suit | 5 | 5 | in | LIST |
+| Strange Kingdom Cards, book suit | 5 | 5 | in | LIST |
+| Strange Kingdom Cards, sword suit | 5 | 5 | in | LIST |
+| Metal Influence tokens (looks only) | 48 | 0 | ours: looks only: our token pictures serve both | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Winning a Location gives its Location Reward | replaces: You may (ship, city) or must (tower) Visit a piece there instead; only one of them; the Herald Reward stays | missing |  |
-| A Council claim ignores the Influence of the reward | exception: A Visit through the Council keeps all its gains | missing |  |
-| Pieces stay where they are | adds: Ship (until claimed) and city move each Winter: one Region down, other side; from the lowest Region to the top | missing |  |
-| Set-up | adds: Start Locations of ship, tower and city are drawn from a bag without putting back | missing |  |
-| Cards belong to the faction on their back | adds: Allies: a card you gain from others is yours to the end of the game | missing |  |
-| Bids are placed at the same time | exception: Players with Allies in hand say in turn order: bid with an Ally or pass; the others bid after that | missing |  |
-| Cards go to Regions at the same time | exception: Allies first, in turn order, at most one for each Region; then the rest as usual | missing |  |
-| Ship set-up | adds: One of the 4 crew cards leaves the game unseen | missing |  |
-| Ship visit | adds: 1 Influence or 1 Lore, then look at the crew deck and take one card to hand as an Ally | missing |  |
-| Ship visit with an empty crew deck | adds: You may ready one used Tactic and you claim the ship | missing |  |
-| A Supporter gives 1 Strength and goes to the Lost Pile in Winter | exception: The claimed ship is a sixth Supporter with 3 Strength and always comes home in Winter | missing |  |
-| One Herald for each player | adds: The creature is a second Herald with all rewards and risks; the two never share a Location | missing |  |
-| Losing a Clash gives nothing | adds: Lose in the Region of your creature: its card goes to your hand before rewards | missing |  |
-| Creature card: Strength 13, wins next to its piece pay 1 Influence and 1 Lore, back to the Supply each Winter |  | missing |  |
-| Spring: after the bids the Heralds follow | adds: 3 or 4 players: a negotiation step between bids and placing | missing |  |
-| Goods never change hands freely | replaces: Trade: Influence, Lore, Site cards, Kingdom Cards, Supporters, hand cards, Tactics, boons, the Favour (at 3), markers, unused deal cards | missing |  |
-| Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken | adds: A broken deal gives your deal card to the other player | missing |  |
-| End of the game with deal cards: 0 = -6, 1 = -3, 2 = 0, 3 = +3, 4 or more = +6 Influence |  | missing |  |
-| Everybody fights alone | exception: Alliance for one Round: hands may be shown, no Elimination, no choosing the ally, Strength is added, one of the two is named winner or nobody wins | missing |  |
-| The six Locations have fixed places | replaces: Night map: drawn at random or agreed; Regions stay | missing |  |
-| City visit | adds: Take all Influence on it, then a Great Road card: bold text at once, or into one of its 2 spaces with your marker (full: replace one) | missing |  |
-| Two Kingdom Cards on your board, held by a card | exception: City cards are extra, need no card and can never be stolen | missing |  |
-| Winter of the city | adds: 1 Influence on it, 1 more if nobody came, 1 on its Location, then it moves; whoever claims that Location takes what lies there | missing |  |
-| Tower visit, a must | adds: Entrance: 1 boon. Labyrinth: look at 2, keep 1, give 1 away. Pinnacle: pay 1 Influence, take 3, discard 2. Stop after any floor. Refill | missing |  |
-| Tower moves after each visit | adds: To a Location of your choice in another Region | missing |  |
-| Face-down cards carry nothing | adds: Spring: any boons onto your own face-down cards, at most 2 each; revealed together, gone when the card leaves | missing |  |
-| Kingdom Deck of 51 cards | replaces: With strange cards: 1-15 of them at random, base cards at random up to 30 in all | missing |  |
-| Every strange Kingdom Card does what its text says |  | missing |  |
-| Solo and the expansion | combination: Every part but the negotiation works against the solo opponent | missing |  |
-| Several parts at once | combination: All combine freely; several pieces on one Location: a must-visit comes before a may-visit; boons can be traded | missing |  |
-| Advanced Set-up with strange cards | combination: Build the Kingdom Deck first, then deal the 5 cards | missing |  |
+| Winning a Location gives its Location Reward | replaces: You may (ship, city) or must (tower) Visit a piece there instead; only one of them; the Herald Reward stays | in | game/x-market-test.js M1; game/x-light-test.js L2 |
+| A Council claim ignores the Influence of the reward | exception: A Visit through the Council keeps all its gains | in | game/x-ferry-test.js F2 four markers |
+| Pieces stay where they are | adds: Ship (until claimed) and city move each Winter: one Region down, other side; from the lowest Region to the top | in | game/x-ferry-test.js F4 travel; game/x-market-test.js M2 |
+| Set-up | adds: Start Locations of ship, tower and city are drawn from a bag without putting back | in | game/x-all-test.js ALL ON |
+| Cards belong to the faction on their back | adds: Allies: a card you gain from others is yours to the end of the game | in | game/x-ferry-test.js ALLY; game/x-table-test.js D1 hand cards |
+| Bids are placed at the same time | exception: Players with Allies in hand say in turn order: bid with an Ally or pass; the others bid after that | in | game/x-ally-test.js ALLY BID |
+| Cards go to Regions at the same time | exception: Allies first, in turn order, at most one for each Region; then the rest as usual | in | game/x-ally-test.js ALLY PLACE |
+| Ship set-up | adds: One of the 4 crew cards leaves the game unseen | in | game/x-ferry-test.js F1 |
+| Ship visit | adds: 1 Influence or 1 Lore, then look at the crew deck and take one card to hand as an Ally | in | game/x-ferry-test.js F2 |
+| Ship visit with an empty crew deck | adds: You may ready one used Tactic and you claim the ship | in | game/x-ferry-test.js F3 |
+| A Supporter gives 1 Strength and goes to the Lost Pile in Winter | exception: The claimed ship is a sixth Supporter with 3 Strength and always comes home in Winter | in | game/x-ferry-test.js F4 |
+| One Herald for each player | adds: The creature is a second Herald with all rewards and risks; the two never share a Location | in | game/x-beasts-test.js B1, B5 |
+| Losing a Clash gives nothing | adds: Lose in the Region of your creature: its card goes to your hand before rewards | in | game/x-beasts-test.js B2 |
+| Creature card: Strength 13, wins next to its piece pay 1 Influence and 1 Lore, back to the Supply each Winter |  | in | game/x-beasts-test.js B3, B4 |
+| Spring: after the bids the Heralds follow | adds: 3 or 4 players: a negotiation step between bids and placing | in | game/x-table-test.js D start, D1 |
+| Goods never change hands freely | replaces: Trade: Influence, Lore, Site cards, Kingdom Cards, Supporters, hand cards, Tactics, boons, the Favour (at 3), markers, unused deal cards | in | game/x-table-test.js D1 |
+| Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken | adds: A broken deal gives your deal card to the other player | part: the computer must judge a promise, so a promise says only: I do not claim this place this Round. Free words and calling a deal off together are missing | game/x-table-test.js D2 |
+| End of the game with deal cards: 0 = -6, 1 = -3, 2 = 0, 3 = +3, 4 or more = +6 Influence |  | in | game/x-table-test.js D3 |
+| Everybody fights alone | exception: Alliance for one Round: hands may be shown, no Elimination, no choosing the ally, Strength is added, one of the two is named winner or nobody wins | in | game/x-table-test.js D4 |
+| The six Locations have fixed places | replaces: Night map: drawn at random or agreed; Regions stay | in | game/x-night-test.js N1 to N5 |
+| City visit | adds: Take all Influence on it, then a Great Road card: bold text at once, or into one of its 2 spaces with your marker (full: replace one) | in | game/x-market-test.js M1 |
+| Two Kingdom Cards on your board, held by a card | exception: City cards are extra, need no card and can never be stolen | in | game/x-market-test.js M1 held |
+| Winter of the city | adds: 1 Influence on it, 1 more if nobody came, 1 on its Location, then it moves; whoever claims that Location takes what lies there | in | game/x-market-test.js M2, M3 |
+| Tower visit, a must | adds: Entrance: 1 boon. Labyrinth: look at 2, keep 1, give 1 away. Pinnacle: pay 1 Influence, take 3, discard 2. Stop after any floor. Refill | in | game/x-light-test.js L2, L4 |
+| Tower moves after each visit | adds: To a Location of your choice in another Region | in | game/x-light-test.js L2 door |
+| Face-down cards carry nothing | adds: Spring: any boons onto your own face-down cards, at most 2 each; revealed together, gone when the card leaves | in | game/x-light-test.js L5, C1 to C20 |
+| Kingdom Deck of 51 cards | replaces: With strange cards: 1-15 of them at random, base cards at random up to 30 in all | in | game/x-strange-test.js S deck |
+| Every strange Kingdom Card does what its text says |  | in | game/x-strange-test.js S52 to S66 |
+| Solo and the expansion | combination: Every part but the negotiation works against the solo opponent | ours: the book leaves it open: the solo opponent never visits a piece, it takes the normal reward | game/x-all-test.js ALL ON with the Bramble; game/x-night-test.js N6 |
+| Several parts at once | combination: All combine freely; several pieces on one Location: a must-visit comes before a may-visit; boons can be traded | in | game/x-all-test.js PAIRS, ALL ON |
+| Advanced Set-up with strange cards | combination: Build the Kingdom Deck first, then deal the 5 cards | in | game/x-all-test.js ALL ON with the advanced start |
 
 ### The second expansion (2027, none): not started
 
