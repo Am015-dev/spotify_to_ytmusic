@@ -560,7 +560,7 @@
    "id": "x1",
    "name": "The far-row wonder (small gift card)",
    "year": 2015,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Wonder card, 2 points",
@@ -602,7 +602,7 @@
    "id": "x2",
    "name": "The set-aside wonder (small gift card)",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Wonder card, 5 points",
@@ -652,7 +652,7 @@
    "id": "x3",
    "name": "The High Gods",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Upper board with 6 god places, two prices each",
@@ -1102,7 +1102,7 @@
    "id": "x4",
    "name": "Two picture variants of wonders (small gift cards)",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "First alternate picture, same as the 9-point tomb wonder",
@@ -1136,7 +1136,7 @@
    "id": "x5",
    "name": "Playing alone (free print-at-home set)",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "a way to play: Play alone on the title (not with x3, x6, x7)",
    "items": [
     {
      "what": "Leader cards",
@@ -1260,7 +1260,7 @@
    "id": "x6",
    "name": "The Assembly",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Assembly board with 6 halls",
@@ -1823,7 +1823,7 @@
    "id": "x7",
    "name": "One extra plot (small gift card, needs The Assembly)",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Plot card: repeat a plot already revealed, yours or the rival’s",

@@ -109,7 +109,7 @@ var WHM = (function () {
     var b = el('div', 'whm-race'), me = WHP.seat(), ph = innerWidth < 720;
     var hd = el('div', 'whm-racehd wht-st-appeal'), a = el('span', 'wht-stlab'), c = el('span', 'wht-stlab');
     a.appendChild(WHR.ic('appeal')); a.appendChild(document.createTextNode('Appeal')); c.appendChild(document.createTextNode('Conservation')); c.appendChild(WHR.ic('cons'));
-    hd.appendChild(a); hd.appendChild(el('b', 'whm-aim', ph ? 'meets' : G.solo ? 'Goal: your two markers meet before the last turn' : innerWidth < 1700 ? 'Two markers meet: the game ends' : 'The game ends when a zoo\'s two markers meet. Furthest past wins.')); hd.appendChild(c); b.appendChild(hd);
+    hd.appendChild(a); hd.appendChild(el('b', 'whm-aim', ph || innerHeight < 520 ? 'meets' : G.solo ? 'Goal: your two markers meet before the last turn' : innerWidth < 1700 ? 'Two markers meet: the game ends' : 'The game ends when a zoo\'s two markers meet. Furthest past wins.')); hd.appendChild(c); b.appendChild(hd);
     G.pl.forEach(function (p, s) {
       var end = p.meet || 114, vp = WH.vp(G, s), ap = Math.max(0, p.appeal), at = Math.max(0, Math.min(end, end - (vp + end - p.appeal)));
       var r = el('div', 'wht-strack wht-st-appeal whm-lane'); r.style.setProperty('--sc', COL[s]);
@@ -124,7 +124,7 @@ var WHM = (function () {
   }
   // my final scoring cards, face up for me only: what is counted, how many I have, the four steps
   function goals(G) {
-    var b = el('div', 'whm-goals'), me = WHP.seat(), F = WH.DATA.finals;
+    var b = el('div', 'whm-goals'), me = WHP.seat(), F = WH.DATA.finals.concat(WH.DATA.sea.finals);
     G.pl[me].finals.forEach(function (id) {
       var f = F.filter(function (x) { return x.id === id; })[0], n = WH.finalCount(G, me, id), v = WH.finalPoints(G, me, id), c = el('div', 'whm-goal');
       c.appendChild(el('b', '', f.name)); c.appendChild(el('span', 'whm-gtx', f.text + (n == null ? '' : ': ' + n)));

@@ -2,7 +2,7 @@
 // Run: node bench-first.js [N=200] [lvl=<default from ui.js>] [sizeK=core]     (loads geo/data/exp/engine/ai into a vm, no page)
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const C = { console, Math, Date, JSON, setTimeout, clearTimeout, performance: { now: Date.now } }; vm.createContext(C);
-for (const f of ['geo', 'data', 'exp', 'engine', 'ai']) vm.runInContext(fs.readFileSync(path.join(__dirname, f + '.js'), 'utf8'), C, { filename: f });
+for (const f of ['geo', 'data', 'hooks', 'exp', 'engine', 'ai']) vm.runInContext(fs.readFileSync(path.join(__dirname, f + '.js'), 'utf8'), C, { filename: f });
 const run = s => vm.runInContext(s, C);
 const N = +process.argv[2] || 200, NOV = +process.env.NOV || 30;   // NOV: how sloppy the novice is (random wobble added to each maneuver score)
 const uiSrc = fs.readFileSync(path.join(__dirname, 'ui.js'), 'utf8');

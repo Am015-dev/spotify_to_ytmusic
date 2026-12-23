@@ -132,13 +132,25 @@ const PAGES=[
       ['line','Then the picker pays the highest bidder and keeps the tile, or sells it to them for that bid. If nobody bids, the picker keeps it at his own bid, paid to nobody.'],
       ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
       ['note','Too few tiles left? Then there is no bazaar. A bought bazaar tile starts no new one.']]},
-     {id:'special',title:'Special cases',blocks:[
+      {id:'shepherd',title:'Shepherd',blocks:[
+       ['row',()=>xpSvg('sheep'),'Shepherd','Instead of a follower, put your shepherd on a field of your new tile. A farmer may be there, another shepherd may not. Draw one sheep token at once.'],
+       ['line','When a later tile of yours makes his field bigger, choose: draw again, or drive the flock home.'],
+       ['line','Driving home pays 1 point for each sheep in the field. Every shepherd there gets the full sum and goes home.'],
+       ['row',()=>xpSvg('wolf'),'Wolf','You drew a wolf? All sheep of that field are lost, and all its shepherds go home.'],
+       ['line','A field closed all round drives home by itself.'],
+       ['note','Sheep still out at the end pay nothing. The bag holds 16 sheep tokens (1 to 4 sheep) and 2 wolves.']]},
+      {id:'hills',title:'Hills and vineyards',blocks:[
+       ['row',()=>xpSvg('hill'),'Hill','A tie for the most followers? A follower on a hill tile wins it, and scores alone. This works for towns, roads and fields.'],
+       ['line','Each hill tile hides one more tile under it. That tile is out of the game.'],
+       ['row',()=>xpSvg('vine'),'Vineyard','A finished priory pays 3 more points for each vineyard on the eight tiles round it.'],
+       ['note','An unfinished priory gets nothing for vineyards.']]},
+      {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
    ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box and the bridge box are in.'],
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box and the hills box are in.'],
    ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],

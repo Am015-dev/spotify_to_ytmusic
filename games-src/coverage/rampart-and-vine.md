@@ -172,7 +172,7 @@
 | Finished road | adds: Same for the outlaw and the longest road | in | x7-test.js |
 | Final scoring | adds: Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road | in | x7-test.js |
 | With x2 | combination: No extra for a basilica or tavern; the capital's city counts for the crown | part: no extra for basilica or tavern: in; the capital is not built yet | x7-test.js |
-| With x17 | combination: A keep is not a finished town for the crown | missing |  |
+| With x17 | combination: A keep is not a finished town for the crown | in | x17-test.js |
 
 ### The walled capital (2004, off by default): not started
 
@@ -236,7 +236,7 @@
 | Tile kinds | adds: Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart | in | game/geo-exp-test.js |
 | With x3 | combination: Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog | in | x7-test.js |
 | With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | in | x9-test.js |
-| With x17 | combination: The wyrm cannot eat keep figures; the sprite may join one and scores as usual | missing |  |
+| With x17 | combination: The wyrm cannot eat keep figures; the sprite may not stand in a keep (official clarification) | in | x17-test.js |
 | With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | missing |  |
 
 ### River (second set) (2005, off by default): not started
@@ -271,7 +271,7 @@
 | Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | in | x9-test.js |
 | Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | in | x9-test.js |
 | Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | in | x9-test.js |
-| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except bridge followers and keeps (x17), shepherd (x34) and the capital (x5) | x9-test.js, x11-test.js |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: all in except the shepherd (x34) and the capital (x5) | x9-test.js, x11-test.js |
 | With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | missing |  |
 
 ### Magazine river set (second publisher) (2006, off by default): not started
@@ -285,7 +285,7 @@
 |---|---|---|---|
 | River | replaces: The source has a road leaving it, so it cuts the field; use only one source | missing |  |
 
-### Abbeys and reeves (2007, off by default (More players and boxes)): incomplete
+### Abbeys and reeves (2007, off by default (More players and boxes)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -307,7 +307,7 @@
 | Returned follower | adds: Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order | in: the cart follows the annotated rule book: only places directly connected on the same tile, or across an abbey side | x11-test.js |
 | With x3 | combination: Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home | in | x11-test.js |
 | With x7 | combination: Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates | in | x11-test.js |
-| With x17 | combination: Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it | missing |  |
+| With x17 | combination: Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it | in | x17-test.js |
 | With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | in | x11-test.js |
 
 ### Shrines and heretics (2008, off by default): not started
@@ -391,31 +391,31 @@
 | Turn | adds: You may put a token on a free tunnel mouth anywhere, besides your follower | missing |  |
 | Road | exception: A road at a mouth is not finished; two tokens of one colour join two mouths into one road for everyone | missing |  |
 
-### Spans, keeps and market auctions (2010, off by default): not started
+### Spans, keeps and market auctions (2010, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles | 12 | 0 | missing | BOOK |
-| of these: bazaar | 8 | 0 | missing | BOOK |
-| of these: other | 4 | 0 | missing | BOOK |
-| Keeps | 12 | 0 | missing | BOOK |
-| Bridges | 12 | 0 | missing | BOOK |
+| Land tiles | 12 | 12 | in | BOOK |
+| of these: bazaar | 8 | 8 | in | BOOK |
+| of these: other | 4 | 4 | in | BOOK |
+| Keeps | 12 | 12 | in | BOOK |
+| Bridges | 12 | 12 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: 2-4 players 3 bridges and 3 keeps each; 5-6 players 2 and 2 | missing |  |
-| Edges must match | exception: A road may run into a field if you bridge it on that turn | missing |  |
-| Turn | adds: You may lay 1 bridge on the new tile or a tile touching it: both ends in field, straight across, 1 per tile, stays; counts as road, cuts no field or town | missing |  |
-| Place a follower | adds: On the new tile's bridge like a road | missing |  |
-| Finished 2-tile town scores 4 | replaces: Its owner may instead cover it with a keep and move the knight in; no points now | missing |  |
-| Scoring | adds: The first feature finished afterwards on the 6 squares round the keep (the two keep tiles and two beside each long side) pays its full value also to the keep owner, even if nobody stood there; the follower goes home; compulsory; several in one tile: keep owner picks; keeps can trigger each other | missing |  |
-| Final scoring | adds: Unpaid keep 0; a keep is worth 4 to farmers and cuts fields | missing |  |
-| Draw | adds: A bazaar tile: after your turn draw as many tiles as players (skip if too few left); left neighbour picks one and bids, others raise or pass once; picker buys from or sells to the top bidder; winner of a tile is out; last tile free; then place in order from the first buyer. No follower on the bazaar; an auctioned bazaar starts no new auction; scores may go below 0 | missing |  |
+| Set-up | adds: 2-4 players 3 bridges and 3 keeps each; 5-6 players 2 and 2 | in | x17-test.js |
+| Edges must match | exception: A road may run into a field if you bridge it on that turn | in | x17-test.js |
+| Turn | adds: You may lay 1 bridge on the new tile or a tile touching it: both ends in field, straight across, 1 per tile, stays; counts as road, cuts no field or town | in | x17-test.js |
+| Place a follower | adds: On the new tile's bridge like a road | in | x17-test.js |
+| Finished 2-tile town scores 4 | replaces: Its owner may instead cover it with a keep and move the knight in; no points now | in | x17-test.js |
+| Scoring | adds: The first feature finished afterwards on the 6 squares round the keep (the two keep tiles and two beside each long side) pays its full value also to the keep owner, even if nobody stood there; the follower goes home; compulsory; several in one tile: keep owner picks; keeps can trigger each other | in | x17-test.js |
+| Final scoring | adds: Unpaid keep 0; a keep is worth 4 to farmers and cuts fields | in | x17-test.js |
+| Draw | adds: A bazaar tile: after your turn draw as many tiles as players (skip if too few left); left neighbour picks one and bids, others raise or pass once; picker buys from or sells to the top bidder; winner of a tile is out; last tile free; then place in order from the first buyer. No follower on the bazaar; an auctioned bazaar starts no new auction; scores may go below 0 | in | x17-test.js |
 | Bazaar variant | adds: No bidding: from the left each takes and places one of the drawn tiles | missing |  |
-| With x2/x3/x11/x41 | combination: Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5 | missing |  |
-| With x3 | combination: Finish the auction before the double turn | missing |  |
-| With x7 | combination: A wyrm tile placed during an auction moves the wyrm at once | missing |  |
-| With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | missing |  |
+| With x2/x3/x11/x41 | combination: Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5 | part: all in except the showmaster (x41) and vineyard extras (x34) | x17-test.js |
+| With x3 | combination: The extra turn comes first, then the auction (the annotated rule book, clarified 2013) | in | x17-test.js |
+| With x7 | combination: A wyrm tile placed during an auction moves the wyrm at once | in | x17-test.js |
+| With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | part: hills and vineyards; the circus is still to come | x17-test.js |
 
 ### Field signs (first set) (2010, off by default): not started
 
