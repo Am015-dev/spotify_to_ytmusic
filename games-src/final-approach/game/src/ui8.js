@@ -7,6 +7,7 @@ function phPrompt() {
   { const c = ffLine(); if (c) return c; }
   if (G.result) return document.querySelector('#fx .endb') ? '' : endWords();   // the end banner already says it: say it once
   const v = actSeat(), pend = FA.pending(G), mine = typeof v === 'number' && v >= 0 && mayAct(v);
+  if (G.phase === 'brief' && FA.weather(G) && mine && !G.ready[v]) return { t: 'Turbulence now: each die rolls the others.', v: 'Bad visibility now: roll 2, 2 wait.', tv: 'Storm now: 2 dice, both roll again.' }[FA.weather(G)];
   if (G.phase === 'brief') return mine ? (G.ready[v] ? 'Waiting for your crewmate.' : (crewPlan(v) || 'Tap Roll to start.')) : 'Crew getting ready.';
   if (G.pend) {
     const p = G.pend, me = mine && pend.includes(v);
@@ -38,8 +39,9 @@ function dieHint(v) {
       }
       const word = (g, k) => {
         if (g === 'radio') { const at = G.pl.pos + val - 1; return G.planes[at - 1] ? 'radio the plane on ' + at : null; }
+        if (FA.dead(G, k)) return null;
         if (g === 'axis') { const o = G.slots['ax' + (1 - v)]; return o && o.v === val ? 'axis to level' : 'axis'; }
-        return { engines: 'engines', gear: 'gear', flaps: 'flaps', brakes: 'brake ' + val, conc: 'coffee', kero: 'fuel', intern: 'trainee', ice: 'icy brake' }[g] || g;
+        return { engines: 'engines', gear: 'gear', flaps: 'flaps', brakes: 'brake ' + val, conc: 'coffee', kero: 'fuel', intern: 'trainee', ice: 'icy brake', alarm: 'reset the alarm' }[g] || g;
       };
       const said = Object.keys(best).sort((a, b) => best[a].c - best[b].c).map(g => [word(g, best[g].k), best[g].k]).filter(x => x[0]).slice(0, 2), ws = said.map(x => x[0]);
       if (said.length) a = { d, keys: said.map(x => x[1]) };

@@ -685,7 +685,10 @@
      "ours": 7,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P1 (yellow): ice; ability cards 2",
@@ -693,7 +696,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P1 (black): fuel + ice; ability cards 1",
@@ -701,7 +707,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P2 (yellow): leak; ability cards 2",
@@ -709,7 +718,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P2 (black): real time + leak; ability cards 1",
@@ -717,7 +729,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P3 (yellow): wind + trainee; ability cards 0",
@@ -725,7 +740,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P3 (red): fuel + wind + trainee; ability cards 0",
@@ -733,7 +751,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P4 (red): head wind + ice; ability cards 1",
@@ -741,7 +762,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P4 (black): head wind + ice + fuel + trainee; ability cards 0",
@@ -749,7 +773,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P5 (yellow): ice; engines unusable; ability cards 2",
@@ -757,7 +784,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P5 (black): ice; engines unusable; ability cards 1",
@@ -765,7 +795,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P6 (green): leak; ability cards 0",
@@ -773,7 +806,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P6 (red): fuel; ability cards 1",
@@ -781,7 +817,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P7 (yellow): wind; ability cards 0",
@@ -789,7 +828,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x1 P7 (red): wind, start at 5000; ability cards 2",
@@ -797,7 +839,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "read space by space from the printable sheet; test: boxes-test.js"
+     "note": "read space by space from the printable sheet; test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -848,7 +893,10 @@
      "ours": 4,
      "state": "in",
      "source": "PHOTO",
-     "note": "test: boxes-test.js x2: four flights"
+     "note": "test: boxes-test.js x2: four flights",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x2 Port Alder (red): ice + trainee; ability cards 1",
@@ -856,7 +904,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "test: boxes-test.js x2: four flights"
+     "note": "test: boxes-test.js x2: four flights",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x2 Foxmere (red): no module; 1 extra plane on space 1; start at 5000; ability cards 1",
@@ -864,7 +915,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "test: boxes-test.js x2: four flights"
+     "note": "test: boxes-test.js x2: four flights",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x2 Castlemoor (red): fuel + wind; extra plane on spaces 1 and 2; ability cards 1",
@@ -872,7 +926,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "test: boxes-test.js x2: four flights"
+     "note": "test: boxes-test.js x2: four flights",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x2 Grand Crossing (black): fuel; ability cards 1",
@@ -880,7 +937,10 @@
      "ours": 1,
      "state": "in",
      "source": "PHOTO",
-     "note": "test: boxes-test.js x2: four flights"
+     "note": "test: boxes-test.js x2: four flights",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -920,297 +980,464 @@
     {
      "what": "Approach strips (double-sided)",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "10 double-sided strips are in. 3 sides are read complete from public pictures, 6 as far as visible, 2 equal the x1 strip of the same airport; the hidden spaces and the other sides are our own design, because no public picture shows them (list in EXPANSION-RULES.md). test: boxes-test.js x3: the strips",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Altitude tracks A to D (2 double-sided strips)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "track A is complete from a picture; of B, C and D three rows are pictured in the book, the other rows are ours: not public. test: boxes-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Alarm board",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "board"
+     },
+     "note": "test: boxes-tap.js x3cg"
     },
     {
      "what": "Alarm token: flaps (reset with a blue 4)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token"
+     },
+     "note": "test: boxes-test.js x3 alarms: the right number and colour"
     },
     {
      "what": "Alarm token: co-pilot radio (reset with a blue 6)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token"
+     },
+     "note": "test: boxes-test.js x3 alarms: the right number and colour"
     },
     {
      "what": "Alarm token: concentration (reset with a 1, either colour)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token"
+     },
+     "note": "test: boxes-test.js x3 alarms: the right number and colour"
     },
     {
      "what": "Alarm token: landing gear (reset with an orange 3)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token"
+     },
+     "note": "test: boxes-test.js x3 alarms: the right number and colour"
     },
     {
      "what": "Alarm token: brakes (reset with an orange 2)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token"
+     },
+     "note": "test: boxes-test.js x3 alarms: the right number and colour"
     },
     {
      "what": "Alarm token: pilot radio (reset with an orange 5)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token"
+     },
+     "note": "test: boxes-test.js x3 alarms: the right number and colour"
     },
     {
      "what": "Penguin tokens (stand in for planes)",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token"
+     },
+     "note": "test: boxes-test.js x3 head wind and penguins"
     },
     {
      "what": "Spare switches",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "spare parts for lost switches: nothing gets lost on a screen",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New special ability cards",
      "published": 0,
      "ours": 0,
-     "state": "missing",
+     "state": "in",
      "source": "BOOK",
-     "note": "none in this box; the base six are reused"
+     "note": "none in this box; the base six are reused",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: alarms",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: turbulence",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: bad visibility",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: turbulence + bad visibility together",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: total trust",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: engines out (glide)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: landing gear stuck",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: head wind",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: penguins on the strip",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Module: start at 5000 ft",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "test: boxes-test.js x3",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q2 (green): alarms; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q3 (green): altitude track A; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q8 (yellow): track A + leak; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q2 (red): track C + alarms; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q8 (red): track C + leak + real time; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q3 (red): track C + wind; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q4 (black): alarms; ability cards 2",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     },
     {
      "what": "Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     },
+     "note": "card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights"
     }
    ],
    "rules": [
@@ -1218,189 +1445,190 @@
      "rule": "Base panel only",
      "change": "set-up with alarms: alarm board beside the panel, the 6 tokens shuffled face down",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 alarms: six tokens",
      "source": "BOOK"
     },
     {
      "rule": "Every action space is usable",
      "change": "alarm symbol on the current space at round start: flip one token; that action is off until reset; a die put on it does nothing",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 alarms: a bell on my space + a die on a stopped system",
      "source": "BOOK"
     },
     {
      "rule": "A die goes on a panel space",
      "change": "a die of the right colour and number on an open alarm token removes token and die for the round; the action works again",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 alarms: the right number and colour",
      "source": "BOOK"
     },
     {
      "rule": "No token left to flip",
      "change": "nothing happens",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 alarms: a bell on my space",
      "source": "BOOK"
     },
     {
      "rule": "Landing conditions",
      "change": "active alarms do not stop a landing",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 alarms: an open alarm does not stop a landing",
      "source": "BOOK"
     },
     {
      "rule": "Concentration makes coffee",
      "change": "with the concentration alarm no new coffee; held coffee still usable",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 alarms + concentration",
      "source": "BOOK"
     },
     {
      "rule": "Strategy talk before every round",
      "change": "total trust: if its symbol is on the current space at round end, the next round has no talk, just roll",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 total trust",
      "source": "BOOK"
     },
     {
      "rule": "Standard altitude track",
      "change": "track A, B, C or D replaces it; its symbols switch turbulence or bad visibility on for that round",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 lettered altitude tracks",
      "source": "BOOK"
     },
     {
      "rule": "Dice stay as rolled",
      "change": "turbulence: after every die placed on an action, reroll all your remaining dice",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 turbulence",
      "source": "BOOK"
     },
     {
      "rule": "All 4 dice are rolled at once",
      "change": "bad visibility: roll only 2, keep 2 aside; after each of your next two placements roll one aside die into your hand, the other keeps its value; never more than 2 to choose from",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 bad visibility",
      "source": "BOOK"
     },
     {
      "rule": "Turbulence and bad visibility separately",
      "change": "both in one round: the 2-dice rule, and each time a new die comes in, roll both held dice",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 both together",
      "source": "BOOK"
     },
     {
      "rule": "Start at 6000 with a reroll token",
      "change": "start at 5000: no starting reroll, one round less",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 start at 5000",
      "source": "BOOK"
     },
     {
      "rule": "Axis and engines are both mandatory",
      "change": "engines out: two face-down tokens block the engine spaces; engines no longer mandatory",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 engines out",
      "source": "BOOK"
     },
     {
      "rule": "All 4 dice are placed",
      "change": "engines out: roll 4, place only 3",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 engines out",
      "source": "BOOK"
     },
     {
      "rule": "The engine total moves the plane",
      "change": "engines out: approach and altitude tracks each advance 1 at the end of every round",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 engines out",
      "source": "BOOK"
     },
     {
      "rule": "Normal brakes",
      "change": "engines out flights use the icy-runway brake board as an emergency brake",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 engines out",
      "source": "BOOK"
     },
     {
      "rule": "Gear is deployed to land",
      "change": "stuck gear: 3 face-down tokens block the gear spaces, blue marker stays at 5, gear is not a landing condition, brakes used as normal",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 stuck gear",
      "source": "BOOK"
     },
     {
      "rule": "All alarm tokens are in play",
      "change": "stuck gear: only the two blue-die tokens and the concentration token; other 3 out",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 stuck gear + alarms",
      "source": "BOOK"
     },
     {
      "rule": "Tail wind",
      "change": "head wind: wind module turned the other way, arrows down",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 head wind and penguins",
      "source": "BOOK"
     },
     {
      "rule": "Planes on the approach strip",
      "change": "one airport uses penguin tokens instead of plane tokens (same rules)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3 head wind and penguins",
      "source": "BOOK"
     },
     {
      "rule": "The box flights",
      "change": "20 new flights on 10 new airports: green 3, yellow 6, red 6, black 5",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js x3: 20 flights",
      "source": "PHOTO"
     },
     {
      "rule": "Rounds with symbols on altitude tracks A to D, and their reroll rows",
      "change": "which rounds carry turbulence / bad visibility",
      "kind": "replaces",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js x3: the strips and the altitude track",
      "source": "BOOK",
-     "note": "searched: expansion rules PDF, publisher product page, web search"
+     "note": "A and three rows of B to D as pictured; the other rows are ours, because no public picture shows them (searched: rules PDF, publisher pictures, reviews)"
     },
     {
      "rule": "Approach strip contents of the 10 new airports",
      "change": "planes, traffic icons, turns, alarm and total trust symbols",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
+     "state": "ours",
+     "test": "boxes-test.js x3: the strips",
      "source": "BOOK",
-     "note": "searched: expansion rules PDF, publisher product page, web search"
+     "note": "3 sides complete, 6 in part, 2 from x1; the rest is ours, because no public picture shows it (searched: rules PDF, publisher pictures, reviews)"
     }
-   ]
+   ],
+   "offered": true
   }
  ]
 }

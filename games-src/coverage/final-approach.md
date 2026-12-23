@@ -142,75 +142,75 @@
 | Planes are only those printed on the strip | adds: set-up may add planes to named spaces | in | boxes-test.js x2: extra planes |
 | Altitude starts at 6000 | exception: one flight starts at 5000 (no starting reroll) | in | boxes-test.js x2: a start at 5000 feet |
 
-### Rough Air (2024, off by default): not started
+### Rough Air (2024, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Approach strips (double-sided) | 10 | 0 | missing | BOOK |
-| Altitude tracks A to D (2 double-sided strips) | 2 | 0 | missing | BOOK |
-| Alarm board | 1 | 0 | missing | BOOK |
-| Alarm token: flaps (reset with a blue 4) | 1 | 0 | missing | PHOTO |
-| Alarm token: co-pilot radio (reset with a blue 6) | 1 | 0 | missing | PHOTO |
-| Alarm token: concentration (reset with a 1, either colour) | 1 | 0 | missing | PHOTO |
-| Alarm token: landing gear (reset with an orange 3) | 1 | 0 | missing | PHOTO |
-| Alarm token: brakes (reset with an orange 2) | 1 | 0 | missing | PHOTO |
-| Alarm token: pilot radio (reset with an orange 5) | 1 | 0 | missing | PHOTO |
-| Penguin tokens (stand in for planes) | 6 | 0 | missing | BOOK |
-| Spare switches | 2 | 0 | missing | BOOK |
-| New special ability cards | 0 | 0 | missing: none in this box; the base six are reused | BOOK |
-| Module: alarms | 1 | 0 | missing | PHOTO |
-| Module: turbulence | 1 | 0 | missing | PHOTO |
-| Module: bad visibility | 1 | 0 | missing | PHOTO |
-| Module: turbulence + bad visibility together | 1 | 0 | missing | PHOTO |
-| Module: total trust | 1 | 0 | missing | PHOTO |
-| Module: engines out (glide) | 1 | 0 | missing | PHOTO |
-| Module: landing gear stuck | 1 | 0 | missing | PHOTO |
-| Module: head wind | 1 | 0 | missing | PHOTO |
-| Module: penguins on the strip | 1 | 0 | missing | PHOTO |
-| Module: start at 5000 ft | 1 | 0 | missing | PHOTO |
-| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 0 | missing | PHOTO |
-| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 0 | missing | PHOTO |
+| Approach strips (double-sided) | 10 | 10 | ours: 10 double-sided strips are in. 3 sides are read complete from public pictures, 6 as far as visible, 2 equal the x1 strip of the same airport; the hidden spaces and the other sides are our own design, because no public picture shows them (list in EXPANSION-RULES.md). test: boxes-test.js x3: the strips | BOOK |
+| Altitude tracks A to D (2 double-sided strips) | 2 | 2 | ours: track A is complete from a picture; of B, C and D three rows are pictured in the book, the other rows are ours: not public. test: boxes-test.js | BOOK |
+| Alarm board | 1 | 1 | in: test: boxes-tap.js x3cg | BOOK |
+| Alarm token: flaps (reset with a blue 4) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
+| Alarm token: co-pilot radio (reset with a blue 6) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
+| Alarm token: concentration (reset with a 1, either colour) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
+| Alarm token: landing gear (reset with an orange 3) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
+| Alarm token: brakes (reset with an orange 2) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
+| Alarm token: pilot radio (reset with an orange 5) | 1 | 1 | in: test: boxes-test.js x3 alarms: the right number and colour | BOOK |
+| Penguin tokens (stand in for planes) | 6 | 6 | in: test: boxes-test.js x3 head wind and penguins | BOOK |
+| Spare switches | 2 | 2 | ours: spare parts for lost switches: nothing gets lost on a screen | BOOK |
+| New special ability cards | 0 | 0 | in: none in this box; the base six are reused | BOOK |
+| Module: alarms | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: turbulence | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: bad visibility | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: turbulence + bad visibility together | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: total trust | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: engines out (glide) | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: landing gear stuck | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: head wind | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: penguins on the strip | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Module: start at 5000 ft | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
+| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base panel only | adds: set-up with alarms: alarm board beside the panel, the 6 tokens shuffled face down | missing |  |
-| Every action space is usable | exception: alarm symbol on the current space at round start: flip one token; that action is off until reset; a die put on it does nothing | missing |  |
-| A die goes on a panel space | adds: a die of the right colour and number on an open alarm token removes token and die for the round; the action works again | missing |  |
-| No token left to flip | exception: nothing happens | missing |  |
-| Landing conditions | exception: active alarms do not stop a landing | missing |  |
-| Concentration makes coffee | exception: with the concentration alarm no new coffee; held coffee still usable | missing |  |
-| Strategy talk before every round | removes: total trust: if its symbol is on the current space at round end, the next round has no talk, just roll | missing |  |
-| Standard altitude track | replaces: track A, B, C or D replaces it; its symbols switch turbulence or bad visibility on for that round | missing |  |
-| Dice stay as rolled | adds: turbulence: after every die placed on an action, reroll all your remaining dice | missing |  |
-| All 4 dice are rolled at once | replaces: bad visibility: roll only 2, keep 2 aside; after each of your next two placements roll one aside die into your hand, the other keeps its value; never more than 2 to choose from | missing |  |
-| Turbulence and bad visibility separately | combination: both in one round: the 2-dice rule, and each time a new die comes in, roll both held dice | missing |  |
-| Start at 6000 with a reroll token | removes: start at 5000: no starting reroll, one round less | missing |  |
-| Axis and engines are both mandatory | removes: engines out: two face-down tokens block the engine spaces; engines no longer mandatory | missing |  |
-| All 4 dice are placed | exception: engines out: roll 4, place only 3 | missing |  |
-| The engine total moves the plane | replaces: engines out: approach and altitude tracks each advance 1 at the end of every round | missing |  |
-| Normal brakes | replaces: engines out flights use the icy-runway brake board as an emergency brake | missing |  |
-| Gear is deployed to land | removes: stuck gear: 3 face-down tokens block the gear spaces, blue marker stays at 5, gear is not a landing condition, brakes used as normal | missing |  |
-| All alarm tokens are in play | combination: stuck gear: only the two blue-die tokens and the concentration token; other 3 out | missing |  |
-| Tail wind | replaces: head wind: wind module turned the other way, arrows down | missing |  |
-| Planes on the approach strip | replaces: one airport uses penguin tokens instead of plane tokens (same rules) | missing |  |
-| The box flights | adds: 20 new flights on 10 new airports: green 3, yellow 6, red 6, black 5 | missing |  |
-| Rounds with symbols on altitude tracks A to D, and their reroll rows | replaces: which rounds carry turbulence / bad visibility | not public: searched: expansion rules PDF, publisher product page, web search |  |
-| Approach strip contents of the 10 new airports | adds: planes, traffic icons, turns, alarm and total trust symbols | not public: searched: expansion rules PDF, publisher product page, web search |  |
+| Base panel only | adds: set-up with alarms: alarm board beside the panel, the 6 tokens shuffled face down | in | boxes-test.js x3 alarms: six tokens |
+| Every action space is usable | exception: alarm symbol on the current space at round start: flip one token; that action is off until reset; a die put on it does nothing | in | boxes-test.js x3 alarms: a bell on my space + a die on a stopped system |
+| A die goes on a panel space | adds: a die of the right colour and number on an open alarm token removes token and die for the round; the action works again | in | boxes-test.js x3 alarms: the right number and colour |
+| No token left to flip | exception: nothing happens | in | boxes-test.js x3 alarms: a bell on my space |
+| Landing conditions | exception: active alarms do not stop a landing | in | boxes-test.js x3 alarms: an open alarm does not stop a landing |
+| Concentration makes coffee | exception: with the concentration alarm no new coffee; held coffee still usable | in | boxes-test.js x3 alarms + concentration |
+| Strategy talk before every round | removes: total trust: if its symbol is on the current space at round end, the next round has no talk, just roll | in | boxes-test.js x3 total trust |
+| Standard altitude track | replaces: track A, B, C or D replaces it; its symbols switch turbulence or bad visibility on for that round | in | boxes-test.js x3 lettered altitude tracks |
+| Dice stay as rolled | adds: turbulence: after every die placed on an action, reroll all your remaining dice | in | boxes-test.js x3 turbulence |
+| All 4 dice are rolled at once | replaces: bad visibility: roll only 2, keep 2 aside; after each of your next two placements roll one aside die into your hand, the other keeps its value; never more than 2 to choose from | in | boxes-test.js x3 bad visibility |
+| Turbulence and bad visibility separately | combination: both in one round: the 2-dice rule, and each time a new die comes in, roll both held dice | in | boxes-test.js x3 both together |
+| Start at 6000 with a reroll token | removes: start at 5000: no starting reroll, one round less | in | boxes-test.js x3 start at 5000 |
+| Axis and engines are both mandatory | removes: engines out: two face-down tokens block the engine spaces; engines no longer mandatory | in | boxes-test.js x3 engines out |
+| All 4 dice are placed | exception: engines out: roll 4, place only 3 | in | boxes-test.js x3 engines out |
+| The engine total moves the plane | replaces: engines out: approach and altitude tracks each advance 1 at the end of every round | in | boxes-test.js x3 engines out |
+| Normal brakes | replaces: engines out flights use the icy-runway brake board as an emergency brake | in | boxes-test.js x3 engines out |
+| Gear is deployed to land | removes: stuck gear: 3 face-down tokens block the gear spaces, blue marker stays at 5, gear is not a landing condition, brakes used as normal | in | boxes-test.js x3 stuck gear |
+| All alarm tokens are in play | combination: stuck gear: only the two blue-die tokens and the concentration token; other 3 out | in | boxes-test.js x3 stuck gear + alarms |
+| Tail wind | replaces: head wind: wind module turned the other way, arrows down | in | boxes-test.js x3 head wind and penguins |
+| Planes on the approach strip | replaces: one airport uses penguin tokens instead of plane tokens (same rules) | in | boxes-test.js x3 head wind and penguins |
+| The box flights | adds: 20 new flights on 10 new airports: green 3, yellow 6, red 6, black 5 | in | boxes-test.js x3: 20 flights |
+| Rounds with symbols on altitude tracks A to D, and their reroll rows | replaces: which rounds carry turbulence / bad visibility | ours: A and three rows of B to D as pictured; the other rows are ours, because no public picture shows them (searched: rules PDF, publisher pictures, reviews) | boxes-test.js x3: the strips and the altitude track |
+| Approach strip contents of the 10 new airports | adds: planes, traffic icons, turns, alarm and total trust symbols | ours: 3 sides complete, 6 in part, 2 from x1; the rest is ours, because no public picture shows it (searched: rules PDF, publisher pictures, reviews) | boxes-test.js x3: the strips |

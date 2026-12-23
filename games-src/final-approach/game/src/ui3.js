@@ -23,6 +23,12 @@ function newGame(mode, o) {
   if (mode !== 'guided' && mode !== 'watch' && UI.prefs.story !== false && !o.camp && !cfg.tutorial && !isPh()) showStory();
 }
 function suggestAbil(sc) { const order = ['mastery', 'control', 'antic', 'together', 'sync', 'adapt']; return order.slice(0, sc.ab); }
+// what the add-on boxes did just now, in the one line of the dock
+function boxLine(seat, evs, over) {
+  const e = t => evs.find(x => x.t === t), a = e('alarm'), w = e('weather'), off = e('alarmoff'), mine = seat === viewSeat();
+  const t = a ? 'Alarm! ' + ALSYS[FA.ALARMS[a.id].sys] + ' off. Reset: ' + alDie(a.id) + '.' : e('trust') ? 'Total trust: no talk, dice are rolled.' : off ? ALSYS[FA.ALARMS[off.id].sys] + ' works again.' : e('dead') ? 'That system is off: the die is spent.' : w && mine && !over ? (w.k === 't' ? 'Turbulence: your other dice rolled again.' : w.k === 'v' ? 'A waiting die joined your hand.' : 'Storm: both your dice are new.') : '';
+  if (t) UI.flash = { t, until: Date.now() + (a ? 5000 : 3000) };
+}
 // ---- applying a move (every route goes through here: a human tap, the computer, a remote player)
 function commit(seat, m) {
   if (!G || G.result) return false;
@@ -32,6 +38,7 @@ function commit(seat, m) {
   let chip = null; UI.lastWhy = ''; if (m.t === 'place') { try { chip = aiChip(m, seat); UI.lastWhy = chip || ''; } catch (e) { } } if (G.ai[seat]) chip = null;   // the rival's reason goes on its banner (ui8 tbAfter), not a second chip
   ffBefore(seat, m); const r = FA.performMove(G, m, seat); if (!r.ok) { if (mayAct(seat)) toast(r.error); return false; }
   if (chip) showChip(m.to, chip);
+  boxLine(seat, G.events, G.round !== was.round);
   UI.cpt = null; UI.askWhy = null; ffAfter(was);
   sfxFor(m, was); UI.sel = -1; UI.cof = 0; UI.hint = null; if (m.t === 'rrpick') UI.rrm = [false, false, false, false];
   if (G.round !== was.round) { UI.rt = G.mods.real ? { left: 60000, last: 0 } : null; UI.sel = -1; }
@@ -83,6 +90,7 @@ function slotTap(k) {
     const mi = mandInfo(v); if (UI.sel !== 'p' && mi && mi.tight && !mi.lost && !mi.need.includes(k) && UI.warnK !== k) { UI.warnK = k; snd('error'); toast(needNames(mi.need) + ' still empty. Tap again.'); return; }
     // this die here ends the flight at once: the first tap only explains, a second tap places it
     if (UI.dead && UI.dead[k] && UI.warnK !== k) { UI.warnK = k; snd('error'); toast('This ends the flight. Tap again.'); return; }
+    if (FA.dead(G, k) && UI.warnK !== k) { UI.warnK = k; snd('error'); toast('An alarm stopped this. No effect. Tap again.'); return; }
     UI.warnK = null; sendMove(v, m); return; }
   const val = (UI.sel === 'p' ? G.pend.d.val : G.dice[v][UI.sel].v) + UI.cof; const S = FA.SLOT[k];
   const why = S.s !== null && S.s !== v ? 'That space belongs to the ' + (S.s === 0 ? 'pilot' : 'co-pilot') + '.' : (S.grp === 'flaps' && S.ix > 0 && !G.pl.sw.fl[S.ix - 1]) ? 'Flaps go in order: use the one above first.' : (S.grp === 'brakes' && S.ix > 0 && !G.pl.sw.br[S.ix - 1]) ? 'Brakes go in order: 2, then 4, then 6.' : (S.grp === 'ice' && S.ix !== G.pl.ice) ? 'Only the next icy-runway column can be used.' : (S.grp === 'intern' && G.intern.length && val === (v === 0 ? G.intern[0] : G.intern[G.intern.length - 1])) ? 'The die must differ from the next trainee token.' : S.vals ? slotName(k) + ' ' + slotNeed(k) + ' (your die shows ' + val + ').' : 'That does not fit.';

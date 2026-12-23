@@ -23,12 +23,14 @@ const icoEl = grp => h('i.ic', { 'aria-hidden': 'true', html: '<svg viewBox="0 0
 // mandatory spaces of seat a that are still empty, and how many dice it has left: warn before a missing Axis / Engine die loses the flight
 function mandInfo(a) { if (!G || typeof a !== 'number' || a < 0 || G.phase !== 'place' || G.result) return null; const need = ['ax' + a, 'en' + a].filter(k => G.keys.includes(k) && !G.slots[k]), left = FA.leftDice(G, a); return { need, left, tight: need.length > 0 && left > 0 && left <= need.length, lost: need.length > left }; }
 const needNames = need => need.map(k => FA.SLOT[k].grp === 'axis' ? 'Axis' : 'Engines').join(' and ');
-const SLOTWORD = { axis: 'Axis', engines: 'Engines', radio: 'Radio', gear: 'Gear', flaps: 'Flap', brakes: 'Brake', conc: 'Coffee', kero: 'Fuel', intern: 'Trainee', ice: 'Ice' };   // the word on each empty slot
+const SLOTWORD = { axis: 'Axis', engines: 'Engines', radio: 'Radio', gear: 'Gear', flaps: 'Flap', brakes: 'Brake', conc: 'Coffee', kero: 'Fuel', intern: 'Trainee', ice: 'Ice', alarm: 'Alarm' };   // the word on each empty slot
 // a space closed by a rule of this flight: it stays on the panel under a crossed trainee token, a tap says why
-const CLOSED = { glide: 'Engines out: the plane glides 1 space a round.' };
+const CLOSED = { glide: 'Engines out: the plane glides 1 space a round.', belly: 'The gear is stuck. You land without wheels.', bell: 'Closed alarm: a bell on the strip opens it.' };
 const shutSlot = (k, q) => css(h('button.shutx', { style: '--u:' + Math.round(q.w) + 'px', type: 'button', 'data-a': 'closed', 'data-k': k, 'aria-label': CLOSED[k] }, h('i', '×')), q);
-const GROUPS = [['gMain', 'Fill both every round', 'm', 'ax0'], ['gGear', 'Landing gear', 'p', 'lg0'], ['gBrakes', 'Brakes', 'p', 'br0'], ['gFlaps', 'Flaps', 'c', 'fl0'], ['gRadio', 'Radio', 'n', 'ra0'], ['gCoffee', 'Coffee', 'n', 'co0'], ['gIntern', 'Trainee', 'n', 'in0'], ['gFuel', 'Fuel', 'n', 'ke'], ['gWind', 'Wind', 'n', '']];   // card, title, colour, one of its spaces
-const SLOTLAB = k => { const S = FA.SLOT[k]; if (S.grp === 'gear' || S.grp === 'flaps') return S.vals.join('-'); if (S.grp === 'brakes' || S.grp === 'ice') return String(S.vals[0]); return ''; };
+const GROUPS = [['gMain', 'Fill both every round', 'm', 'ax0'], ['gGear', 'Landing gear', 'p', 'lg0'], ['gBrakes', 'Brakes', 'p', 'br0'], ['gFlaps', 'Flaps', 'c', 'fl0'], ['gRadio', 'Radio', 'n', 'ra0'], ['gCoffee', 'Coffee', 'n', 'co0'], ['gIntern', 'Trainee', 'n', 'in0'], ['gAlarm', 'Alarms', 'n', 'al0'], ['gFuel', 'Fuel', 'n', 'ke'], ['gWind', 'Wind', 'n', '']];   // card, title, colour, one of its spaces
+// the title of a card whose system an open alarm has stopped: what brings it back
+const offTitle = (g, t) => { const y = { gFlaps: ['flaps'], gGear: ['gear'], gBrakes: ['brakes'], gCoffee: ['conc'], gRadio: ['radio0', 'radio1'] }[g], ids = G.alarm && y ? G.alarm.up.filter(i => y.includes(FA.ALARMS[i].sys)) : []; return ids.length ? (ids.length > 1 ? 'Off: ' : t + ' off: ') + ids.map(alDie).join(', ') : t; };
+const SLOTLAB = k => { const S = FA.SLOT[k]; if (S.grp === 'gear' || S.grp === 'flaps') return S.vals.join('-'); if (S.grp === 'brakes' || S.grp === 'ice' || S.grp === 'alarm') return String(S.vals[0]); return ''; };
 function selectedLegal() {
   const v = actSeat(); if (typeof v !== 'number' || v < 0 || !mayAct(v)) return [];
   const p = G.pend;
@@ -61,7 +63,8 @@ function render() {
       const off = tot <= r.appr.w - 4 ? (r.appr.w - 4 - tot) / 2 : -Math.max(0, Math.min(tot - r.appr.w, (pos - 1.4) * cw)); strip.style.transform = 'translateX(' + Math.round(off) + 'px)'; UI.stripOff = off; UI.cw = cw; UI.stripCalc = { tot, aw: r.appr.w, cw };
       for (let i = 0; i < size; i++) {
         const s = tr.sp[i], n = G.planes[i], b = h('button.sp' + (i + 1 === pos ? '.you' : '') + (i === size - 1 ? '.air' : ''), { type: 'button', 'data-a': 'space', 'data-i': i, style: 'left:' + i * cw + 'px;width:' + cw + 'px', 'aria-label': 'Space ' + (i + 1) + (i === size - 1 ? ' (airport)' : '') + ', ' + n + ' plane' + (n === 1 ? '' : 's') + (s[1] ? ', traffic die x' + s[1] : '') + (s[2] ? ', corridor ' + tabText(s[2]) : '') + (i + 1 === pos ? ', your plane is here' : '') });
-        const pls = h('div.pls'); for (let k = 0; k < n; k++) pls.appendChild(h('i.pl', { html: PLANE_SVG }));
+        const pls = h('div.pls'); for (let k = 0; k < n; k++) pls.appendChild(G.penguin ? h('i.pl.pgn', signEl('penguin')) : h('i.pl', { html: PLANE_SVG }));
+        if (s[3]) b.appendChild(h('span.flg', s[3].includes('a') ? signEl('bell', 'alarm bell') : null, s[3].includes('t') ? signEl('mute', 'total trust') : null));
         // badges on top of the space (traffic-die icons, corridor tab), planes in the middle, the number at the bottom: nothing sits on a plane token
         if (s[2] && G.mods.tabs) b.appendChild(h('div.bdg', h('i.tb', tabText(s[2]))));
         b.append(pls, h('div.bot', h('span.nm', i === size - 1 ? 'Airport' : String(i + 1)), s[1] ? h('i.tf', { 'data-n': s[1], title: 'Traffic die: ' + s[1] + ' roll' + (s[1] > 1 ? 's' : '') + ' when a round starts here' }, h('i.tfd', '⚄'), s[1] > 1 ? h('b', '×' + s[1]) : null) : null)); strip.appendChild(b);
@@ -71,7 +74,7 @@ function render() {
     pz.appendChild(w);
   }
   // ---- altitude window: who places first is shown by colour and name (blue Pilot, orange Co-pilot), a purple dot = a reroll token comes aboard
-  { const w = css(h('div.w.altw', { 'aria-label': 'Altitude track: ' + rows.slice(G.row0).map((R, i) => R[0] + ' ft, ' + name(R[1]) + ' first' + (R[2] ? ', reroll token' : '') + (i === G.round ? ' (now)' : '')).join('; '), 'data-a': 'altinfo' }, h('span.tl', 'Altitude')), r.alt), n = rows.length - G.row0;
+  { const w = css(h('div.w.altw', { 'aria-label': 'Altitude track: ' + rows.slice(G.row0).map((R, i) => R[0] + ' ft, ' + name(R[1]) + ' first' + (R[2] ? ', reroll token' : '') + (R[3] ? ', ' + WXWORD[R[3]].toLowerCase() : '') + (i === G.round ? ' (now)' : '')).join('; '), 'data-a': 'altinfo' }, h('span.tl', 'Altitude')), r.alt), n = rows.length - G.row0;
     const fw = who;
     if (isPh() && LY.mode === 'P') {
       const R = rows[G.round + G.row0];
@@ -79,33 +82,35 @@ function render() {
       const tm = rtEl();
       // the turn tracker on phones: round x of y and altitude, whose turn, then each crew's dice left as tokens (owner, 8 Nov 2026)
       const tt = G.result ? '' : G.phase === 'brief' ? fw(R[1]) + ' first' : who(G.turn) === 'You' ? 'Your turn' : name(G.turn) + "'s turn";
-      w.appendChild(h('div.altnow', h('b', 'R' + (G.round + 1) + '/' + n + ' · ' + R[0] + ' ft'), tm, tt ? h('span.fp.' + ((G.phase === 'brief' ? R[1] : G.turn) ? 'c' : 'p'), tt) : null));
-      const dots = h('div.altdots.ftk', { 'aria-label': 'Dice left: ' + [0, 1].map(s => name(s) + ' ' + FA.unusedDice(G, s).length).join(', ') });
+      w.appendChild(h('div.altnow', h('b', 'R' + (G.round + 1) + '/' + n + ' · ' + R[0] + ' ft'), FA.weather(G) ? h('span.wxn', { 'aria-label': WXWORD[FA.weather(G)] }, wxSigns(FA.weather(G))) : null, tm, tt ? h('span.fp.' + ((G.phase === 'brief' ? R[1] : G.turn) ? 'c' : 'p'), tt) : null));
+      const dots = h('div.altdots.ftk', { 'aria-label': 'Dice left: ' + [0, 1].map(s => name(s) + ' ' + FA.leftDice(G, s)).join(', ') });
       for (const s of [0, 1]) { const left = G.phase === 'brief' ? 4 : FA.leftDice(G, s); for (let i = 0; i < G.dice[s].length; i++) dots.appendChild(h('i.dk.' + (s ? 'c' : 'p') + (i < left ? '.on' : ''), '')); if (!s) dots.appendChild(h('i.dsep', '')); }
       w.appendChild(dots);
     } else {
       const cw = r.alt.w / n;
-      for (let i = 0; i < n; i++) { const R = rows[i + G.row0]; const el = h('div.ar' + (i === G.round ? '.cur' : (i < G.round ? '.past' : '')), { style: 'left:' + i * cw + 'px;width:' + cw + 'px;top:' + (isPh() ? 3 : 12) + 'px;bottom:0' }, h('span', String(R[0]), h('u', ' ft'), R[2] ? h('i.rr', { title: 'reroll token' }) : null), h('small', h('i.fpd.' + (R[1] ? 'c' : 'p')), h('span.fp.' + (R[1] ? 'c' : 'p'), fw(R[1])))); w.appendChild(el); }
+      for (let i = 0; i < n; i++) { const R = rows[i + G.row0]; const el = h('div.ar' + (i === G.round ? '.cur' : (i < G.round ? '.past' : '')), { style: 'left:' + i * cw + 'px;width:' + cw + 'px;top:' + (isPh() ? 3 : 12) + 'px;bottom:0' }, h('span', String(R[0]), h('u', ' ft'), R[2] ? h('i.rr', { title: 'reroll token' }) : null, R[3] ? wxSigns(R[3]) : null), h('small', h('i.fpd.' + (R[1] ? 'c' : 'p')), h('span.fp.' + (R[1] ? 'c' : 'p'), fw(R[1])))); w.appendChild(el); }
     }
     pz.appendChild(w); }
   // ---- the titled group cards behind the controls (r.g* from layout.js); the Pixi panel paints their ground (pxCards)
   { const done = ['ax0', 'ax1', 'en0', 'en1'].filter(k => G.keys.includes(k) && G.slots[k]).length, P = LY.mode === 'P', tl = n => Math.round(Math.max(14, Math.min(26, 17 * LY.k * (P ? 1.7 : 1.05)))) + 'px';
     for (const [g, t, c, k] of GROUPS) { const q = r[g]; if (!q) continue; const lock = ffLock(k), later = G.lad && k && !G.keys.includes(k) ? { lg0: 4, fl0: 4, br0: 5, ra0: 3, co0: 6 }[k] || 0 : 0, n = h('div.grp.' + c + (lock || later ? '.shut' : '') + (g === 'gMain' && done === 4 ? '.full' : ''), { 'data-g': g, style: 'font-size:' + tl() }); if (g === 'gBrakes') pz.style.setProperty('--gt', tl());
       if (g === 'gMain' && P) { for (const [w, d] of [['Axis', r.dial], ['Engines', r.gauge]]) n.appendChild(h('b.gh2', { style: 'left:' + (d.x + d.w / 2 - q.x) + 'px' }, w)); n.appendChild(h('span.gt.mid', 'Every round')); }
-      else n.appendChild(h('span.gt', g === 'gMain' && !G.keys.includes('en0') ? 'Fill the Axis every round' : g === 'gWind' && G.mods.head ? 'Head wind ↓' : t));
+      else n.appendChild(h('span.gt', g === 'gMain' && !G.keys.includes('en0') ? 'Fill the Axis every round' : g === 'gWind' && G.mods.head ? 'Head wind ↓' : offTitle(g, t)));
       if (later) n.appendChild(h('span.gshut', 'Opens at stop ' + later));
       if (lock) { n.setAttribute('role', 'button'); n.dataset.a = 'shut'; n.dataset.n = t; n.dataset.r = lock; n.appendChild(h('span.gshut', 'Opens in round ' + lock)); }
       pz.appendChild(css(n, q)); } }
   // ---- slots
   const mi = mayAct(act) ? mandInfo(act) : null, just = UI.just && UI.just.until > Date.now() ? UI.just.k : null, dead = UI.dead = deadlySlots(act, legal);
+  if (G.alarm) { const A = G.alarm, n = A.seq.length + A.down.length; for (let i = 0; i < n; i++) { const q = r['alp' + i], id = A.seq[i]; if (!q) continue; if (id === undefined) pz.appendChild(css(h('button.almx', { type: 'button', 'data-a': 'closed', 'data-k': 'bell', 'aria-label': 'Closed alarm' }, signEl('bell')), q)); else if (A.up.includes(id)) r['al' + id] = q; else pz.appendChild(css(h('div.almx.out', { 'aria-label': 'Alarm reset: ' + ALSYS[FA.ALARMS[id].sys] }, '✓'), q)); } }
+  if (G.mods.belly) for (const k of ['lg0', 'lg1', 'lg2']) pz.appendChild(shutSlot('belly', r[k]));
   for (const k of G.keys) {
     const S = FA.SLOT[k], q = r[k]; if (!q) continue; const d = G.slots[k];
     const isNeed = mi && mi.need.includes(k), dim = mi && mi.tight && legal.includes(k) && !isNeed;
-    const cls = 'slot ' + (S.s === 0 ? 'p' : S.s === 1 ? 'c' : 'n') + (d ? ' full' : '') + (legal.includes(k) ? ' legal' : '') + (dim ? ' dim' : '') + (legal.length && !d && !legal.includes(k) ? ' off' : '') + (isNeed && mi.left <= mi.need.length + 1 ? ' need' : '') + (just === k ? ' just' : '') + (dead[k] ? ' deadly' : '');
+    const cls = 'slot ' + (S.s === 0 ? 'p' : S.s === 1 ? 'c' : 'n') + (d ? ' full' : '') + (legal.includes(k) ? ' legal' : '') + (dim ? ' dim' : '') + (legal.length && !d && !legal.includes(k) ? ' off' : '') + (isNeed && mi.left <= mi.need.length + 1 ? ' need' : '') + (just === k ? ' just' : '') + (dead[k] ? ' deadly' : '') + (FA.dead(G, k) ? ' offs' : '') + (S.grp === 'alarm' ? ' alm' : '');
     const b = css(h('button.' + cls.replace(/ /g, '.'), { type: 'button', 'data-a': 'slot', 'data-slot': k, 'aria-label': slotName(k) + (dead[k] ? ' (this die here ends the flight)' : '') + ', ' + (d ? 'holds a ' + d.v : slotNeed(k) + (S.s === 0 ? ', pilot' : S.s === 1 ? ', co-pilot' : ', either crew')) }), q);
     b.style.setProperty('--u', Math.round(q.w) + 'px');
     if (d) b.appendChild(dvEl(d.v, d.k === 'i' ? 't' : d.k === 'x' ? 'k' : (d.s === 0 ? 'b' : 'o'))); else {
-      const pvw = hintsMode() && legal.includes(k) && typeof act === 'number' && act >= 0 && typeof UI.sel === 'number' && UI.sel >= 0 && !G.pend && G.dice[act][UI.sel] ? slotPreview(k, act, G.dice[act][UI.sel].v + UI.cof) : null; if (pvw) b.classList.add('pvw'); const lab = SLOTLAB(k); b.classList.add(lab ? 'hasv' : 'nov'); const own = S.grp === 'axis' || S.grp === 'engines', carded = !!r.gMain; if (!carded || !lab) b.appendChild(h('span.r1', icoEl(S.grp))); if (!carded || own && LY.mode === 'L') b.appendChild(h('span.sword', SLOTWORD[S.grp] || '')); if (lab) b.appendChild(h('span.sl', lab)); if (pvw) b.appendChild(h('span.pw' + (pvw.bad ? '.bad' : pvw.good ? '.good' : ''), h('b', pvw.big), h('small', pvw.cap))); }
+      const pvw = hintsMode() && legal.includes(k) && typeof act === 'number' && act >= 0 && typeof UI.sel === 'number' && UI.sel >= 0 && !G.pend && G.dice[act][UI.sel] ? slotPreview(k, act, G.dice[act][UI.sel].v + UI.cof) : null; if (pvw) b.classList.add('pvw'); const lab = SLOTLAB(k); b.classList.add(lab ? 'hasv' : 'nov'); const own = S.grp === 'axis' || S.grp === 'engines', carded = !!r.gMain; if (!carded || !lab) b.appendChild(h('span.r1', icoEl(S.grp))); if (!carded || own && LY.mode === 'L') b.appendChild(h('span.sword', SLOTWORD[S.grp] || '')); if (lab) b.appendChild(h('span.sl', lab)); if (S.grp === 'alarm') b.appendChild(LY.mode === 'P' ? icoEl(FA.ALARMS[S.ix].sys.replace(/\d/, '')) : h('span.aw', ALSYS[FA.ALARMS[S.ix].sys])); if (FA.dead(G, k)) b.appendChild(h('i.ofx', { 'aria-hidden': 'true' }, '×')); if (pvw) b.appendChild(h('span.pw' + (pvw.bad ? '.bad' : pvw.good ? '.good' : ''), h('b', pvw.big), h('small', pvw.cap))); }
     const swOn = S.grp === 'gear' && G.pl.sw.lg[S.ix] || S.grp === 'flaps' && G.pl.sw.fl[S.ix] || S.grp === 'brakes' && G.pl.sw.br[S.ix];
     if (swOn) { if (!r.gMain) b.appendChild(h('i.sw.on')); if (!d) { b.classList.add('done'); b.appendChild(h('i.dn', { 'aria-hidden': 'true' }, '✓')); b.setAttribute('aria-label', b.getAttribute('aria-label') + ', done'); } } else if (!r.gMain && ['gear', 'flaps', 'brakes'].includes(S.grp)) b.appendChild(h('i.sw'));
     pz.appendChild(b);
@@ -117,7 +122,7 @@ function render() {
     if (G.mods.glide) { for (const k of ['en0', 'en1']) pz.appendChild(shutSlot('glide', r[k])); if (r.gauge) pz.appendChild(css(h('div.badge.gld', { 'aria-label': 'The plane glides 1 space after every round' }, h('span', LY.mode === 'P' ? 'Glide 1' : 'Glides 1 space')), r.gauge)); }
     if (r.gauge && G.keys.includes('en0')) pz.appendChild(css(h('div.gau', { 'data-b': G.pl.aeroB, 'data-o': G.pl.aeroO, 'data-s': UI.gSpd || 0, 'aria-label': 'Speed gauge: engine sum up to ' + G.pl.aeroB + ' stays, up to ' + G.pl.aeroO + ' moves one space, more moves two' + (G.speed >= 0 ? '; last speed ' + G.speed : '') }, h('span.mk.b', { title: 'Blue marker: a sum up to this stays put' }, '≤' + G.pl.aeroB), h('span.mk.o', { title: 'Orange marker: up to this moves 1, above moves 2' }, '≤' + G.pl.aeroO)), r.gauge));
     const bv = FA.brakeVal(G);
-    if (r.brk && !ffLock('br0') && (G.keys.includes('br0') || G.mods.ice)) pz.appendChild(css(h('div.badge.brk', { 'aria-label': 'Brake value ' + bv + ': the landing speed may be at most this, checked when the second engine die is placed' }, h('span', bv ? 'Stops speed ' + bv : 'None set')), r.brk));
+    if (r.brk && !ffLock('br0') && (G.keys.includes('br0') || G.mods.ice) && !FA.dead(G, 'br0')) pz.appendChild(css(h('div.badge.brk', { 'aria-label': 'Brake value ' + bv + ': the landing speed may be at most this, checked when the second engine die is placed' }, h('span', bv ? 'Stops speed ' + bv : 'None set')), r.brk));
   }
   // ---- coffee, rerolls
   if (r.coffee) { const cf = h('div.chipr'); for (let i = 0; i < 3; i++) cf.appendChild(h('i.tk.cf' + (i < G.coffee ? '' : '.off'))); pz.appendChild(css(cf, r.coffee));
@@ -133,6 +138,7 @@ function render() {
     const rrmode = G.pend && G.pend.h === 'rr' && me === s && mayAct(s) && !G.pend.d.m[s];
     for (let i = 0; i < nd; i++) {
       const d = G.dice[s][i], used = d.u || G.phase !== 'place', sel = UI.sel === i && me === s, cv = sel && UI.cof ? d.v + UI.cof : d.v;   // coffee changes the face shown
+      if (d.w && !used) { tr2.appendChild(h('div.die.cover.wait', { 'data-s': s, 'data-d': i, 'aria-label': 'waits beside the screen', style: 'width:' + ds + 'px;height:' + ds + 'px' }, dvEl('?', (s === 0 ? 'b' : 'o') + ' q'), show ? h('i.wtl', 'waits') : null)); continue; }
       if (!show && !used) { tr2.appendChild(h('div.die.cover', { 'data-s': s, 'data-d': i, 'aria-hidden': 'true', style: 'width:' + ds + 'px;height:' + ds + 'px' }, dvEl('?', (s === 0 ? 'b' : 'o') + ' q'))); continue; }   // a hidden die is a picture; the whole tray is the tap target (below)
       const b = h('button.die' + (used ? '.used' : '') + (show && !used && mayAct(s) ? '' : '.cover') + (sel ? '.sel' : '') + (show && !used && !sel && mayAct(s) && !G.result && FA.pending(G).includes(s) && G.phase === 'place' && (!G.pend || G.pend.h === 'rr') ? '.can' : '') + (rrmode && UI.rrm[i] ? '.rrm' : ''), { type: 'button', 'data-a': 'die', 'data-s': s, 'data-d': i, style: 'width:' + ds + 'px;height:' + ds + 'px', 'aria-label': used ? 'used' : (show ? pname(s) + ' die showing ' + cv + (cv !== d.v ? ' (with coffee, rolled ' + d.v + ')' : '') : pname(s) + ' die, hidden'), disabled: (used || !(show && mayAct(s))) ? true : null });
       b.appendChild(dvEl(show ? cv : '?', (s === 0 ? 'b' : 'o') + (show ? '' : ' q') + (show && cv !== d.v ? ' cof' : ''))); tr2.appendChild(b);
@@ -215,7 +221,7 @@ function renderDock() {
       if (all.length > show.length) sy.appendChild(h('button.say.more', { type: 'button', 'data-a': 'saymore' }, 'More phrases…'));
     } } }
   // roster (+ the landing checklist button on phones)
-  const ro = $('#roster'); if (ro) { ro.innerHTML = ''; for (const s of [0, 1]) { const st = G.result ? (G.result.win ? 'landed' : 'flight over') : G.phase === 'brief' ? (G.ready[s] ? 'ready' : 'briefing') : (FA.pending(G).includes(s) ? 'deciding' : 'waiting'); ro.appendChild(h('div.chip.' + (s ? 'c' : 'p') + (v === s ? '.me' : '') + (st === 'deciding' || st === 'briefing' ? '.wt' : '') + (st === 'ready' ? '.rdy' : ''), h('span.cav', ART['crew-' + s] ? h('img', { src: ART['crew-' + s], alt: '' }) : ''), h('span.ct', h('b', name(s)), h('i', pname(s) + (G.ai[s] ? ' (computer)' : '') + ' · ' + FA.unusedDice(G, s).length + ' dice · ' + st)))); }
+  const ro = $('#roster'); if (ro) { ro.innerHTML = ''; for (const s of [0, 1]) { const st = G.result ? (G.result.win ? 'landed' : 'flight over') : G.phase === 'brief' ? (G.ready[s] ? 'ready' : 'briefing') : (FA.pending(G).includes(s) ? 'deciding' : 'waiting'); ro.appendChild(h('div.chip.' + (s ? 'c' : 'p') + (v === s ? '.me' : '') + (st === 'deciding' || st === 'briefing' ? '.wt' : '') + (st === 'ready' ? '.rdy' : ''), h('span.cav', ART['crew-' + s] ? h('img', { src: ART['crew-' + s], alt: '' }) : ''), h('span.ct', h('b', name(s)), h('i', pname(s) + (G.ai[s] ? ' (computer)' : '') + ' · ' + FA.leftDice(G, s) + ' dice · ' + st)))); }
   }
   // the goal: the route and the landing conditions, always on screen (tap for the full checklist)
   const gl = $('#goal'); if (gl) { gl.innerHTML = ''; gl.hidden = !!G.result; if (!G.result) gl.appendChild(goalEl()); }
@@ -260,7 +266,7 @@ function rrBy(v) { const by = G.pend && G.pend.d ? G.pend.d.by : null; return by
 function goalEl() { return goalStrip(); }
 // gear / flaps that can no longer wait: each needs its own die, gear and flaps take only certain values, flaps strictly in order
 function behind() {
-  if (G.result || FA.isFinal(G)) return ''; const rl = D.rounds - G.row0 - G.round, fl = G.pl.sw.fl.indexOf(0), gl = G.pl.sw.lg.filter(x => !x).length, fLeft = fl < 0 ? 0 : 4 - fl;
+  if (G.result || FA.isFinal(G)) return ''; const rl = D.rounds - G.row0 - G.round, fl = G.pl.sw.fl.indexOf(0), gl = G.mods.belly ? 0 : G.pl.sw.lg.filter(x => !x).length, fLeft = fl < 0 ? 0 : 4 - fl;
   const FV = ['1-2', '2-3', '4-5', '5-6'], out = [];
   if (fLeft && fLeft >= rl - 1) out.push('Flaps ' + (4 - fLeft) + '/4, ' + rl + ' rounds left. Next flap: ' + FV[fl] + '.');
   if (gl && gl >= rl - 1) out.push('Gear ' + (3 - gl) + '/3, ' + rl + ' rounds left.');

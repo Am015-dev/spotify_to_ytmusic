@@ -9,7 +9,7 @@
   // a worked example's dice, not blown up to the full page
   const small = list => () => strip(330, list.map((x, i) => put(HP[x[0]](x[1], x[2]), i * 72)).join(''));
   const rowOf = s => {
-    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(s.mods.map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : [], s.start ? ['starts at ' + s.start + ' feet'] : [], s.add ? ['one more plane on ' + s.add.join(' and ')] : []);
+    const t = FD.tracks[s.trk], x = [t.size + ' spaces', t.sp.reduce((a, v) => a + v[0], 0) + ' planes'].concat(flightMods(s).map(m => FD.mods[m].name), t.sp.some(v => v[1]) ? [FD.mods.traffic.name] : [], t.sp.some(v => v[2]) ? [FD.mods.turns.name] : [], s.ab ? [s.ab + (s.ab > 1 ? ' cards' : ' card')] : [], s.start ? ['starts at ' + s.start + ' feet'] : [], s.add ? ['one more plane on ' + s.add.join(' and ')] : []);
     return [FD.airports[s.ap].name + ': ' + s.title, x.join(', ')];
   };
   const rowsOf = (from, to) => FD.scenarios.filter(s => !s.lad && s.col === from).slice(to[0], to[1]).map(rowOf);
@@ -167,6 +167,23 @@
       ['row', hp('plane'), 'More planes', 'Some flights add a plane to the first spaces before you start.'],
       ['row', hp('alt'), 'Late start', 'One flight starts at 5000 feet: one round less, no reroll token at the start.']] },
     boxFlights('x2', 1, 'Return visits', 0, 4),
+    { id: 'x3a', title: 'Box: Rough Air, alarms', blocks: [
+      ['line', 'The alarm board holds 6 closed tokens. If a round starts with a bell on your space, one opens.'],
+      ['line', 'That system stops: a die there does nothing. The die shown on the token resets it at once, and the system works again in the same round.'],
+      ['table', [['Alarm', 'Reset with'], ['Coffee', '1, either of you'], ['Brakes', 'orange 2'], ['Gear', 'orange 3'], ['Flaps', 'blue 4'], ['Pilot radio', 'orange 5'], ['Co-pilot radio', 'blue 6']]],
+      ['line', 'You may land with open alarms. Without the coffee system you earn none, but you may spend yours.']] },
+    { id: 'x3b', title: 'Box: Rough Air, weather', blocks: [
+      ['line', 'Some altitude rows carry a sign. It counts for that round.'],
+      ['row', hp('dice2'), FD.mods.turb.name, 'After each die you place, roll all your other dice again.'],
+      ['row', hp('die', 2), FD.mods.vis.name, 'Roll 2 dice, 2 wait. After each of your next two dice, roll one waiting die into your hand. The other keeps its number.'],
+      ['row', hp('reroll'), 'Both signs', 'Also 2 and 2, but when a waiting die comes in, roll both dice in your hand.']] },
+    { id: 'x3c', title: 'Box: Rough Air, the rest', blocks: [
+      ['row', hp('mute'), FD.mods.trust.name, 'A crossed speaker under your plane when a round ends: no talk before the next one.'],
+      ['row', hp('gear'), FD.mods.belly.name, 'Gear spaces are closed and you need no gear to land. With alarms, only the flaps, co-pilot radio and coffee tokens are used.'],
+      ['line', 'Engines Out and Head Wind work as in the box Postcard Airports.'],
+      ['line', 'On the ice, penguins stand in for planes: 6 tokens, same rules.'],
+      ['note', 'Several strips and rows of this box are our own: no public picture shows them.']] },
+    boxFlights('x3', 1, 'Rough air: green and yellow', 0, 5), boxFlights('x3', 2, 'Rough air: yellow and red', 5, 10), boxFlights('x3', 3, 'Rough air: red', 10, 15), boxFlights('x3', 4, 'Rough air: black', 15, 20),
     { id: 'journey', title: 'First flight and Journey', blocks: [
       ['line', '<b>First flight</b> teaches as you play, in four rounds.'],
       ['line', '<b>Journey</b> is our story of the 21 flights in order, one stop each.'],

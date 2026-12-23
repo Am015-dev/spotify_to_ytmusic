@@ -87,3 +87,17 @@ html:not(.ph) #goal{padding:0 0 6px 8px;margin-top:-8px}html:not(.ph) #goal .ckr
 .shutx i{display:grid;place-items:center;width:52%;height:66%;border-radius:8px;border:2px solid #14202c;background:#6fae3f;color:#14202c;font:900 calc(var(--u)*.5)/1 system-ui,sans-serif}
 .gstrip.chk .ckrow:has(.ck:nth-child(7)),html.ph .gstrip.chk .ckrow:has(.ck:nth-child(7)){grid-template-columns:repeat(4,1fr);gap:4px}
 .badge.gld{display:grid;place-items:center;text-align:center;font-weight:900}
+/* box x3: alarm board, signs on the strip and the altitude track, waiting dice */
+.sgn{display:inline-grid;place-items:center;font-style:normal}.sgn span,.sgn svg,.sgn img{display:block;width:100%;height:100%}.sgn svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.s-penguin svg{stroke:#fff;stroke-width:1.2}
+.almx{position:absolute;display:grid;place-items:center;border:2px solid #14202c;border-radius:12px;background:#c8321f;color:#fff;padding:0;cursor:help}.almx .sgn{width:44%;height:70%}
+.almx.out{background:rgba(13,27,38,.5);border:2px dashed #7f93a5;color:#7ff0a0;font-weight:900;font-size:18px}
+html.fapx .slot.alm,.slot.alm{border:3px solid #ff7a63!important;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;gap:4px;background:#5a6672!important}
+html.fapx .slot.alm.p,.slot.alm.p{background:#2f6fd0!important}html.fapx .slot.alm.c,.slot.alm.c{background:#c8650f!important}html.fapx .slot.alm.n,.slot.alm.n{background:linear-gradient(90deg,#2f6fd0 50%,#c8650f 50%)!important}
+.slot.alm .sl{position:static;transform:none;font-size:max(18px,calc(var(--u)*.36));font-weight:900;color:#fff}.slot.alm .aw{font-size:max(13px,calc(var(--u)*.17));font-weight:900;line-height:1.05;text-align:left;color:#fff}
+.slot.alm .ic{position:static;width:20px;height:20px;margin:0}.slot.alm.legal,html.fapx .slot.alm.legal{box-shadow:0 0 0 3px #ffe08a,0 0 16px 5px #f2b92c}
+html.ph .slot.alm{flex-direction:row!important;gap:2px}html:not(.ph) .slot.alm{flex-direction:column;gap:1px}html:not(.ph) .slot.alm .aw{text-align:center}
+.slot.offs{filter:saturate(.35)}.slot .ofx{position:absolute;inset:0;display:grid;place-items:center;font:900 calc(var(--u)*.95)/1 system-ui,sans-serif;color:#ff4a36;-webkit-text-stroke:1px #14202c;pointer-events:none;z-index:4}
+.sp .flg{position:absolute;right:2px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;z-index:5}.sp .flg .sgn{width:18px;height:18px;border-radius:5px;padding:2px;box-sizing:border-box;color:#fff;background:#d8402c;border:1px solid #fff}.sp .flg .s-mute{background:#fff;color:#14202c;border-color:#14202c}
+.ar .sgn,.wxn .sgn{width:20px;height:20px;border-radius:6px;padding:2px;box-sizing:border-box;margin-left:3px;vertical-align:middle;background:#fff;color:#14202c;border:1px solid #14202c}.wxn{display:inline-flex;margin:0 3px}
+.sp .pl.pgn{background:#14202c;padding:0;width:22px;height:22px;opacity:1}.sp .pl.pgn .sgn{width:100%;height:100%}html.fapx .sp .pl.pgn{visibility:visible!important;background:#14202c!important;border-color:#fff!important}
+.die.wait{opacity:.75}.die.wait .wtl{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#14202c;border-radius:5px;padding:0 4px;z-index:4}

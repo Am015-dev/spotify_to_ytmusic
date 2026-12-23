@@ -121,7 +121,7 @@ function pxSync() {
   // planes on the approach track (one in my own space stands beside my plane, never under it)
   const youEl = pz.querySelector('.sp.you');
   pz.querySelectorAll('.sp').forEach((sp, si) => {
-    const pl = sp.querySelectorAll('.pl'); pl.forEach((p, k) => {
+    const pl = sp.querySelectorAll('.pl:not(.pgn)'); pl.forEach((p, k) => {
       const r = pxRect(p), big = innerWidth >= 1200, sz = big ? 54 : Math.max(20, Math.min(30, r.h + 12)), mid = pxRect(sp), mine = sp === youEl, cx = mine ? mid.x + mid.w * .74 + (k - (pl.length - 1) / 2) * sz * .5 : big ? mid.x + mid.w / 2 + (k - (pl.length - 1) / 2) * sz * .7 : r.x + r.w / 2, cy = r.y + r.h / 2 - (big ? 12 : 0);
       const o = pxObj('pl:' + si + ':' + k, 'tok', () => { const s = new PIXI.Sprite(tx('tokens:plane')); s.anchor.set(.5); PX.L.plane.addChild(s); return { c: s, s0: s, x: cx, y: cy, size: sz, a: 1, s: 1, rot: 0 }; }); o.tx = cx; o.ty = cy; o.size = sz; if (o.fresh) { o.x = cx; o.y = cy; }
     });
@@ -132,7 +132,7 @@ function pxSync() {
   pxCards(pz);
   // wells under every slot, gold ring on the legal ones, switches
   const slotDice = [];
-  pz.querySelectorAll('.slot').forEach(b => {
+  pz.querySelectorAll('.slot:not(.alm)').forEach(b => {
     const k = b.dataset.slot, r = pxRect(b), cls = b.classList.contains('p') ? 'wellB' : b.classList.contains('c') ? 'wellO' : 'wellN';
     const o = pxObj('well:' + k, 'well', () => { const c = new PIXI.Container(), w = pxSprite(c, 'tokens:' + cls), g = new PIXI.Sprite(tx('glow')); g.anchor.set(.5); c.addChild(g); PX.L.well.addChild(c); return { c, w, g, x: 0, y: 0, s: 1, a: 1 }; });
     o.tx = o.x = r.x + r.w / 2; o.ty = o.y = r.y + r.h / 2; o.size = r.w; o.w.width = o.w.height = r.w; o.legal = b.classList.contains('legal') && !b.classList.contains('dim') && !b.classList.contains('deadly') && !b.classList.contains('done'); o.g.width = o.g.height = r.w * 1.45;

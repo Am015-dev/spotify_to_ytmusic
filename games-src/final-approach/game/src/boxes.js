@@ -67,5 +67,74 @@ box('x2', 'Return Visits', '4 harder flights to airports you know', {
     {"id":"x2g","ap":"gcx","col":"black","trk":"gcx-g","mods":["kero"],"ab":1,"title":"Stuck in the Queue","text":"The busiest hub on the map on its worst day. You are in the queue already, and the fuel is running."}
   ]
 });
+// ---------- x3: 10 airports, 20 flights; alarms, weather by altitude, total trust, stuck gear ----------
+// Altitude rows: a 4th entry "t" = turbulence, "v" = bad visibility, "tv" = both. Track spaces: a 4th entry "a" = alarm bell, "t" = total trust.
+// Read from public pictures: track A, the strips wil-y, cor-y, cor-r, and the visible ends of fen-g, cov-g, jad-g, dom-y, sie-y, nunx-r. OURS, because no public picture shows them:
+// the rows of B, C and D that are not pictured, the hidden spaces of those strips, and fen-b, cov-r, jad-r, dom-b, wil-r, ambx-r, sie-b, nunx-b (EXPANSION-RULES.md).
+box('x3', 'Rough Air', '20 flights: alarms, turbulence, fog, silence, stuck gear', {
+  airports: {
+    "fen": {"code":"FEN","name":"Cape Fennel","city":"Cape Fennel","tod":"day","wx":"haze","ter":"water","blurb":"Two oceans meet under a flat mountain. The wind here changes its mind every minute."},
+    "cov": {"code":"COV","name":"Sandhaven Cove","city":"Sandhaven Cove","tod":"dusk","wx":"clear","ter":"water","blurb":"White sails, a long bay and a runway that starts in the water."},
+    "jad": {"code":"JAD","name":"Jadewall","city":"Jadewall","tod":"day","wx":"haze","ter":"city","blurb":"A huge city under a lid of cloud, mountains behind it. You will hear it before you see it."},
+    "dom": {"code":"DOM","name":"Goldendome","city":"Goldendome","tod":"dawn","wx":"clear","ter":"city","blurb":"Golden domes over a wide river. The view is loud today, and so is your cockpit."},
+    "wil": {"code":"WIL","name":"Willowmark","city":"Willowmark","tod":"day","wx":"snow","ter":"plain","blurb":"Flat fields, a patient tower and a long runway: the right place for a bad day."},
+    "cor": {"code":"COR","name":"Coral Fence","city":"Coral Fence","tod":"day","wx":"rain","ter":"water","blurb":"The runway begins where the beach ends. People wave. Do not wave back."},
+    "sie": {"code":"SIE","name":"Sierra Alta","city":"Sierra Alta","tod":"dusk","wx":"clear","ter":"mountain","blurb":"A dry plateau behind the mountains and a queue of planes that never gets shorter."}
+  },
+  alt: {
+    "A": [[6000,0,1],[5000,1,0],[4000,0,0,"v"],[3000,1,0,"v"],[2000,0,1,"v"],[1000,1,0,"v"],[0,0,0]],
+    "B": [[6000,0,1],[5000,1,0,"t"],[4000,0,0,"t"],[3000,1,0,"t"],[2000,0,1,"t"],[1000,1,0],[0,0,0]],
+    "C": [[6000,0,1],[5000,1,0,"t"],[4000,0,0,"v"],[3000,1,0,"tv"],[2000,0,0,"v"],[1000,1,0,"t"],[0,0,0]],
+    "D": [[6000,0,1],[5000,1,0],[4000,0,0,"t"],[3000,1,0,"tv"],[2000,0,0,"v"],[1000,1,0,"v"],[0,0,0]]
+  },
+  mods: {
+    "alarm": {"name":"Alarms","text":"A bell on your space at round start opens one alarm: that system stops working. A die of the number and colour shown on the alarm resets it at once."},
+    "belly": {"name":"Stuck Gear","text":"The landing gear stays up and its spaces are closed. You need no wheels to land. The blue marker never moves."},
+    "turb": {"name":"Turbulence","text":"In a round with waves: after each die you place, roll all your other dice again."},
+    "vis": {"name":"Bad Visibility","text":"In a round with the crossed eye: roll 2 dice, 2 wait. After each of your next two dice, one waiting die joins your hand."},
+    "trust": {"name":"Total Trust","text":"If your space shows the crossed speaker at the end of a round, there is no talk before the next one. Just roll."}
+  },
+  tracks: {
+    "fen-g": [[0,2,null],[1,0,null],[1,0,[-1,0]],[1,1,null],[0,0,[-2,-1,0]],[1,0,null],[1,0,null]],
+    "fen-b": [[0,3,null],[1,0,null,"a"],[1,1,[-1,0],"a"],[1,1,null,"a"],[0,1,[0,1,2]],[1,0,null,"a"],[1,0,null]],
+    "cov-g": [[0,2,null],[0,1,null],[1,0,null],[1,0,null,"a"],[1,0,[1,2],"a"],[1,0,null,"a"],[1,0,null]],
+    "cov-r": [[0,3,null],[1,0,null,"a"],[1,1,null],[1,0,[-2,-1],"a"],[1,0,null,"a"],[2,0,null],[1,0,null]],
+    "jad-g": [[0,2,null],[1,0,null],[1,0,null],[1,1,null],[1,0,null],[1,0,null],[2,0,null]],
+    "jad-r": [[0,3,null],[1,0,null],[1,1,null],[0,0,[-1,0,1]],[2,0,null],[1,1,null],[1,0,null]],
+    "dom-y": [[0,3,null],[1,0,null],[1,1,[0,1]],[1,1,null],[1,1,[-2,-1],"t"],[1,0,null,"t"],[1,0,null,"t"]],
+    "dom-b": [[0,3,null],[1,0,null,"a"],[1,1,[1,2],"t"],[1,0,null,"a"],[1,1,[-2,-1],"t"],[1,0,null,"at"],[1,0,null,"t"]],
+    "wil-y": [[0,2,[1,2]],[0,0,[-2,-1,0],"a"],[0,1,[0,1,2],"a"],[1,0,null,"a"],[2,0,null]],
+    "wil-r": [[0,3,[-2,-1]],[1,0,[-1,0],"a"],[1,1,[0,1],"a"],[1,0,null,"a"],[1,0,null]],
+    "cor-y": [[0,3,[-2,-1]],[0,0,null],[1,1,[-2,-1]],[2,1,null],[2,0,null]],
+    "cor-r": [[0,3,[-2,-1]],[0,0,null],[1,0,[-2]],[1,0,null],[2,0,null]],
+    "ambx-r": [[0,3,null],[1,0,null],[1,0,[0]],[1,1,null],[1,0,[-1,0,1]],[1,1,null],[1,0,null],[1,0,null]],
+    "sie-y": [[0,3,null],[1,0,null],[1,1,null],[1,1,null],[2,0,null],[1,0,null],[2,0,null]],
+    "sie-b": [[0,3,null],[1,0,[0,1]],[1,1,null],[1,0,[-2,-1]],[1,0,null],[2,0,null],[1,0,null]],
+    "nunx-r": [[0,3,null],[0,0,[-2,-1]],[0,0,null],[1,0,null],[1,0,[0,1]],[0,0,null],[1,0,null],[1,0,null]],
+    "nunx-b": [[0,2,null],[1,0,null],[0,0,[-1,0]],[0,0,null],[1,0,[1,2]],[0,0,null],[0,0,[-1,0]],[1,0,null]]
+  },
+  flights: [
+    {"id":"x3fg","ap":"fen","col":"green","trk":"fen-g","alt":"B","mods":["kero"],"ab":1,"title":"Shaking over the Cape","text":"The mountain throws the wind at you. Your dice will not stay as they fell."},
+    {"id":"x3cg","ap":"cov","col":"green","trk":"cov-g","mods":["alarm"],"ab":1,"title":"One Red Light","text":"A wide turn over the bay and then a bell. Something in the panel wants your attention."},
+    {"id":"x3jg","ap":"jad","col":"green","trk":"jad-g","alt":"A","mods":[],"ab":1,"title":"A Lid of Cloud","text":"The city is somewhere below. Until you see it, you fly with half of your dice."},
+    {"id":"x3dy","ap":"dom","col":"yellow","trk":"dom-y","mods":[],"ab":2,"title":"Birds","text":"A flock hit the nose and a loose panel screams. Near the city you cannot hear each other at all."},
+    {"id":"x3zy","ap":"azu","col":"yellow","trk":"azu-y","mods":["glide","ice"],"ab":2,"title":"The Island Again","text":"No engines, one island and every bend in the wrong place. You have done this before."},
+    {"id":"x3wy","ap":"wil","col":"yellow","trk":"wil-y","mods":["belly","alarm","kero"],"ab":1,"title":"On Its Belly","text":"The landing gear does not come down. Fly it onto the snow without wheels."},
+    {"id":"x3oy","ap":"cor","col":"yellow","trk":"cor-y","alt":"B","mods":["intern"],"ab":0,"title":"Over the Beach","text":"You promised the trainee an interesting landing. The air keeps your promise.","start":5000},
+    {"id":"x3ay","ap":"amb","col":"yellow","trk":"amb-y","alt":"A","mods":["leak"],"ab":2,"title":"Fog and a Leak","text":"The field is full again, the tank leaks again, and now there is fog."},
+    {"id":"x3sy","ap":"sie","col":"yellow","trk":"sie-y","mods":["intern"],"ab":1,"title":"Behind the Mountains","text":"The tower held you back and clears you late. The queue is long and the trainee is keen.","start":5000},
+    {"id":"x3or","ap":"cor","col":"red","trk":"cor-r","alt":"D","mods":["kero","intern"],"ab":0,"title":"Storm at the Beach","text":"Rain, one hard bend, no view before the runway and little fuel. The beach is empty this time.","start":5000},
+    {"id":"x3cr","ap":"cov","col":"red","trk":"cov-r","alt":"C","mods":["alarm"],"ab":2,"title":"Bells in the Storm","text":"A night of storms behind you, one more in front. The panel has started to ring."},
+    {"id":"x3wr","ap":"wil","col":"red","trk":"wil-r","mods":["belly","alarm","kero","wind"],"ab":1,"title":"No Wheels, Much Wind","text":"The gear is stuck, a gale pushes from behind and a bell rings. The fire crew is waiting."},
+    {"id":"x3ar","ap":"amb","col":"red","trk":"ambx-r","alt":"C","mods":["leak","real"],"ab":1,"title":"Now or Never","text":"A leak, a storm and a full sky. You do not have long."},
+    {"id":"x3nr","ap":"nun","col":"red","trk":"nunx-r","mods":["head","ice"],"ab":1,"title":"Who Waddles There","text":"Head wind and ice, and something small and black on the approach. Are those penguins?","penguin":true},
+    {"id":"x3jr","ap":"jad","col":"red","trk":"jad-r","alt":"C","mods":["wind"],"ab":1,"title":"Front over the City","text":"A storm front with a strong wind crosses the capital. Your dice will feel it."},
+    {"id":"x3fb","ap":"fen","col":"black","trk":"fen-b","alt":"D","mods":["alarm","wind","intern"],"ab":0,"title":"The Cape Shows Its Teeth","text":"Wind, storm, fog before the runway and one bell after the other. The trainee has gone quiet."},
+    {"id":"x3sb","ap":"sie","col":"black","trk":"sie-b","mods":["kero","real"],"ab":1,"title":"Ninety Minutes Late","text":"You circled for too long. The tank is low, the queue is long and the clock runs.","start":5000},
+    {"id":"x3zb","ap":"azu","col":"black","trk":"azu-b","mods":["glide","ice"],"ab":1,"title":"One Island, One Try","text":"The long glide with a fuller sky. Miss one bend and there is only sea."},
+    {"id":"x3db","ap":"dom","col":"black","trk":"dom-b","mods":["alarm"],"ab":2,"title":"Not a Word","text":"The noise takes your voices and the bells take your panel. Trust each other."},
+    {"id":"x3nb","ap":"nun","col":"black","trk":"nunx-b","mods":["kero","head","ice","intern"],"ab":0,"title":"Penguins in a Blizzard","text":"Everything the ice has to offer, and the locals are on the approach.","penguin":true}
+  ]
+});
 if (typeof module === 'object' && module.exports) module.exports = FA.BOXES;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

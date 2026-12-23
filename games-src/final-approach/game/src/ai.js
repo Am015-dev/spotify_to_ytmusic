@@ -96,7 +96,7 @@ function faceCosts(costFn, coffee) { const o = []; for (let v = 1; v <= 6; v++) 
 function brakeFix(S, me, s) {
   if (S.landBrake >= 0) return FA.slowOk(S, s) ? 1 : 0;   // engines already down: the brake value was frozen then (published timing)
   const br = FA.brakeVal(S); if (br >= 2 && s <= br) return 1;
-  if (S.mods.ice || S.autoBrake || !hasBrakes(S)) return 0;
+  if (S.mods.ice || S.autoBrake || !hasBrakes(S) || FA.dead(S, 'br0')) return 0;
   const nb = S.pl.sw.br[0] + S.pl.sw.br[1] + S.pl.sw.br[2], need = [];
   for (let i = nb; i < 3; i++) { need.push(D.brakes[i]); if (D.brakes[i] >= s && D.brakes[i] >= 2) break; }
   if (!need.length || need[need.length - 1] < s) return 0;
@@ -248,6 +248,11 @@ function features(S, me) {
   }
   if (S.mods.leak) { const later = Math.max(0, rem - (enginesDone(S) ? 1 : 0)), mu = S.pl.kero - later * W.leakAvg, sd = 1.5 + 0.9 * Math.sqrt(later + 1); f.fuel = nats(1 / (1 + Math.exp(-1.7 * mu / sd))); }
   if (S.mods.tabs && !final) { const cur = sp[Math.min(pos, size) - 1]; if (cur && cur[2] && !cur[2].includes(S.pl.axis)) f.tab = 1; }
+  // an open alarm on a system that is still needed: the chance that its die never comes, plus the die itself
+  if (S.alarm) for (const id of S.alarm.up) {
+    const y = FA.ALARMS[id].sys, need = y === 'flaps' ? fl > 0 : y === 'gear' ? gl > 0 : y === 'brakes' ? brLeft > 0 : y === 'conc' ? false : P2(S) > 0;
+    f.overload += need ? 0.5 + nats(1 - Math.pow(0.5, Math.max(0.5, Rf))) : 0.1;
+  }
   if (S.mods.glide && !final) {   // the space is left for sure at the end of this round
     const cur = sp[pos - 1]; if (axisDone(S) && cur && cur[2] && !cur[2].includes(S.pl.axis)) f.pairA_n += W.disaster;
     const n = S.planes[pos - 1]; if (n) f.imminent += 2 * n * nats(Math.min(.8, .2 + .1 * S.coffee + .06 * (unplaced(S, 0) + unplaced(S, 1))));
@@ -307,6 +312,11 @@ function distinct(moves, G, seat) {
     if (seen.has(k)) continue; seen.add(k); out.push(m);
   }
   return out;
+}
+// the judgement of a move; when the weather rolls dice after it, the mean over four fixed rolls (never the real future ones: rng is stripped)
+function judge(G, m, seat) {
+  if (G.phase !== 'place' || !FA.weather(G) || m.d === 'p') { const S = afterMove(G, m, seat); return { c: cost(S, seat), x: doomed(S, seat) }; }
+  let c = 0, x = true; for (let k = 1; k <= 4; k++) { const W = FA.cloneLite(G); W.rng = k * 7919; FA.performMove(W, m, seat, true); c += cost(W, seat) / 4; x = x && doomed(W, seat); } return { c, x };
 }
 function afterMove(G, m, seat) { const S = FA.cloneLite(G); FA.performMove(S, m, seat, true); return S; }
 // how much a die of value v is worth for this seat right now: the best cost reduction over its legal placements
@@ -368,7 +378,7 @@ function move(G0, seat, level, opt) {
     const rr = all.find(m => m.t === 'rrpick'); if (rr) return rrMask(G, seat, level, rand);
     const w2 = all.filter(m => m.t === 'wt2'); if (w2.length) return wtPick(G, seat, w2);
     const base = cost(G, seat);
-    let sc = distinct(all, G, seat).filter(m => m.t !== 'timeout').map(m => { const S = afterMove(G, m, seat); return { m, s: base - cost(S, seat), x: doomed(S, seat) }; });
+    let sc = distinct(all, G, seat).filter(m => m.t !== 'timeout').map(m => { const j = judge(G, m, seat); return { m, s: base - j.c, x: j.x }; });
     sc.sort((a, b) => b.s - a.s); if (sc.some(x => !x.x)) sc = sc.filter(x => !x.x);
     if (level === 'easy' && rand() < 0.2) { const top = sc[0].s, pool = sc.filter(x => x.s > top - 2.5); return pool[Math.floor(rand() * Math.min(pool.length, 3))].m; }
     return sc[0].m;
@@ -380,7 +390,7 @@ function move(G0, seat, level, opt) {
     const needN = (G.slots['ax' + seat] ? 0 : 1) + (G.keys.includes('en0') && !G.slots['en' + seat] ? 1 : 0), un = FA.unusedDice(G, seat).length;
     if (needN && un <= needN) { const keep = cand.filter(m => m.t !== 'place' || m.d === 'p' || /^(ax|en)/.test(m.to)); if (keep.length) cand2 = keep; }
   }
-  let scored = cand2.filter(m => m.t === 'place' || m.t === 'toss').map(m => { const S = afterMove(G, m, seat); return { m, s: base - cost(S, seat), x: doomed(S, seat) }; });
+  let scored = cand2.filter(m => m.t === 'place' || m.t === 'toss').map(m => { const j = judge(G, m, seat); return { m, s: base - j.c, x: j.x }; });
   scored.sort((a, b) => b.s - a.s);
   if (scored.some(x => !x.x)) scored = scored.filter(x => !x.x);   // never a placement that loses for sure while a safe one exists
   if (level !== 'easy' || rand() < 0.6) { const free = freeAction(G, seat, cand, base); if (free) return free; }

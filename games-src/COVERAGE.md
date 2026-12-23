@@ -81,7 +81,7 @@ Things and rules: how many are in with the published number and function. A box 
 | final-approach | The base game | 53 of 55 | 33 of 36 | 0 | 4 | 0 | 1 | incomplete |
 | final-approach | Postcard Airports | 15 of 15 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | final-approach | Return Visits | 5 of 5 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| final-approach | Rough Air | 0 of 42 | 0 of 23 | 0 | 0 | 63 | 2 | not started |
+| final-approach | Rough Air | 39 of 42 | 21 of 23 | 0 | 5 | 0 | 0 | incomplete |
 | sands-of-qamar | The base game | 22 of 26 | 39 of 41 | 0 | 6 | 0 | 0 | incomplete |
 | sands-of-qamar | Three more djinns (promo cards) | 3 of 4 | 4 of 4 | 0 | 0 | 0 | 1 | incomplete |
 | sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |

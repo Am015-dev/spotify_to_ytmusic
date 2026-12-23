@@ -89,7 +89,9 @@ function sceneHTML(wpx, hpx, stripH, hz) {
 // ---------- what a die would do: shown on each glowing slot (a short number and word, no sentence) ----------
 function slotPreview(k, v, val) {
   const S = FA.SLOT[k], o = 1 - v, last = FA.isFinal(G), wm = FA.windMod(G);
+  if (FA.dead(G, k)) return { big: '×', cap: 'off', bad: true };
   switch (S.grp) {
+    case 'alarm': return { big: '✓', cap: 'reset', good: true };
     case 'axis': { const x = G.slots['ax' + o]; if (!x) return { big: String(val), cap: 'first' }; const nx = G.pl.axis + (v === 0 ? x.v - val : val - x.v); return { big: String(Math.abs(nx)), cap: Math.abs(nx) >= FA.spinAt(G) ? 'SPIN' : nx === 0 ? 'level' : nx < 0 ? 'left' : 'right', bad: Math.abs(nx) >= FA.spinAt(G) || (last && nx !== 0), good: nx === 0 }; }
     case 'engines': { const x = G.slots['en' + o]; if (!x) return { big: String(val), cap: 'first' }; const sm = val + x.v + wm; if (last) { const br = FA.brakeVal(G); return { big: String(sm), cap: sm <= br && br >= 2 ? 'ok' : 'fast', bad: !(sm <= br && br >= 2), good: sm <= br && br >= 2 }; } const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return { big: String(sm), cap: adv ? '+' + adv : 'stay' }; }
     case 'radio': { const at = G.pl.pos + val - 1, n = at >= 1 && at <= G.planes.length ? G.planes[at - 1] : 0; return { big: at === G.planes.length ? 'A' : String(Math.max(1, at)), cap: n ? 'clear' : 'empty', good: !!n }; }
@@ -106,7 +108,9 @@ const partnerOwn = (seat, o) => G.ai[seat] && !G.ai[o] ? 'Yours' : name(o) + "'s
 function aiChip(m, seat) {
   if (!m || m.t !== 'place' || m.d === 'p') return null;
   const S = FA.SLOT[m.to], val = G.dice[seat][m.d].v + (m.c || 0), o = 1 - seat, last = FA.isFinal(G), wm = FA.windMod(G);
+  if (FA.dead(G, m.to)) return 'That system is off: a spare die.';
   switch (S.grp) {
+    case 'alarm': return 'Resets the alarm: ' + ALSYS[FA.ALARMS[S.ix].sys].toLowerCase() + ' works.';
     case 'axis': { const x = G.slots['ax' + o]; if (!x) return 'Axis die down. ' + partnerOwn(seat, o) + ' decides the tilt.'; const nx = G.pl.axis + (seat === 0 ? x.v - val : val - x.v); return nx === 0 ? 'Keeps the plane level.' : 'Tilt ' + Math.abs(nx) + (nx < 0 ? ' left.' : ' right.') + (Math.abs(nx) >= 2 ? ' Watch it!' : ''); }
     case 'engines': { const x = G.slots['en' + o]; if (!x) return 'Engines die down. ' + partnerOwn(seat, o) + ' adds to it.'; const sm = val + x.v + wm; if (last) return FA.slowOk(G, sm) ? 'Speed ' + sm + '. Slow enough.' : 'Speed ' + sm + '. Too fast!'; const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return 'Speed ' + sm + (adv ? ': moves ' + adv + (adv > 1 ? ' spaces.' : ' space.') : ': holds position.'); }
     case 'radio': { const at = G.pl.pos + val - 1, n = at >= 1 && at <= G.planes.length ? G.planes[at - 1] : 0; return n ? 'Radio clears the plane ahead.' : 'Radio: nothing to clear.'; }
@@ -142,6 +146,7 @@ function slotNeedLong(k) {
     case 'gear': return own + ': ' + S.vals.join(' or ') + '. Lowers this gear and lifts the blue marker by 1.';
     case 'flaps': return own + ': ' + S.vals.join(' or ') + (S.ix ? ', after flap ' + S.ix : '') + '. Lifts the orange marker by 1.';
     case 'brakes': return own + ': exactly ' + S.vals[0] + (S.ix ? ', after the ' + FA.SLOT['br' + (S.ix - 1)].vals[0] : '') + '. Sets the landing speed limit to ' + S.vals[0] + '.';
+    case 'alarm': return own + ': exactly ' + S.vals[0] + '. Resets this alarm: ' + ALSYS[FA.ALARMS[S.ix].sys] + ' works again at once.';
     case 'conc': return 'Either: any die. Earns a coffee token (nudge a later die by 1).';
     case 'kero': return 'Either: any die. Burns that much fuel (skipping it burns ' + D.keroSkip + ').';
     case 'intern': return own + ': any die but the next token value. Trains the trainee.';
@@ -194,7 +199,7 @@ function previewKey(v) {
 function trackerEl() {
   const rows = altRows(), n = rows.length - G.row0, R = rows[G.round + G.row0], v = actSeat(), me = typeof v === 'number' && v >= 0 ? v : 0;
   const turn = G.result ? (G.result.win ? 'Landed' : 'Flight over') : G.phase === 'brief' ? 'Briefing: ' + who(R[1]) + (who(R[1]) === 'You' ? ' go' : ' goes') + ' first' : G.pend && G.pend.h === 'rr' ? 'Reroll' : (who(G.turn) === 'You' ? 'Your turn' : name(G.turn) + "'s turn") + ' (' + pname(G.turn) + ')';
-  const toks = s => { const tot = G.dice[s].length, left = G.phase === 'brief' && !G.result ? tot : FA.unusedDice(G, s).length; const w = h('span.ftd.' + (s ? 'c' : 'p'), { 'aria-label': (who(s) === 'You' ? 'You' : name(s)) + ': ' + left + ' of ' + tot + ' dice left' }, h('em', who(s) === 'You' ? 'You' : name(s)));
+  const toks = s => { const tot = G.dice[s].length, left = G.phase === 'brief' && !G.result ? tot : FA.leftDice(G, s); const w = h('span.ftd.' + (s ? 'c' : 'p'), { 'aria-label': (who(s) === 'You' ? 'You' : name(s)) + ': ' + left + ' of ' + tot + ' dice left' }, h('em', who(s) === 'You' ? 'You' : name(s)));
     for (let i = 0; i < tot; i++) w.appendChild(h('i' + (i < left ? '.on' : ''), '')); return w; };
   return h('div#ftrk', { 'aria-live': 'polite' }, h('b.ftr', 'Round ' + (G.round + 1) + ' of ' + n), h('span.fta', R[0] + ' ft'), h('span.ftt.' + (G.phase === 'place' && !G.result ? (G.turn ? 'c' : 'p') : 'n'), turn), toks(me), toks(1 - me));
 }
@@ -230,9 +235,9 @@ function roShow(a) {
 // what this flight changes at set-up (add-on boxes): a later start, more planes
 const setupNote = sc => [sc.start ? 'You start at ' + sc.start + ' feet: one round less, no reroll token at the start.' : '', sc.add ? 'One more plane on space ' + sc.add.join(' and on space ') + '.' : ''].filter(Boolean).join(' ');
 function goalCard(inStory) {
-  const n = D.rounds - G.row0, mods = scenOf().mods.map(m => D.mods[m] && D.mods[m].name).filter(Boolean);
+  const n = D.rounds - G.row0, mods = flightMods(scenOf()).map(m => D.mods[m] && D.mods[m].name).filter(Boolean);
   // a short visual checklist: the landing conditions, each with its icon and an empty tick box that the in-game checklist fills
-  const rows = [['air', 'At the airport'], ['planes', 'No planes ahead'], ['gear', 'Gear 3 down'], ['flaps', 'Flaps 4 out'], ['axis', 'Wings level'], ['speed', 'Speed ≤ brakes']].filter(r => r[0] !== 'speed' || !G.mods.glide);
+  const rows = [['air', 'At the airport'], ['planes', 'No planes ahead'], ['gear', 'Gear 3 down'], ['flaps', 'Flaps 4 out'], ['axis', 'Wings level'], ['speed', 'Speed ≤ brakes']].filter(r => !(r[0] === 'speed' && G.mods.glide || r[0] === 'gear' && G.mods.belly));
   if (scenOf().mods.includes('intern')) rows.push(['intern', 'Trainee done']); if (scenOf().mods.includes('ice')) rows.push(['ice', 'Icy brakes done']);
   const ico = k => h('i.gci', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (CK_ICO[k] || '') + '</svg>' });
   return h('div.fgoal', h(inStory ? 'h3' : 'b', 'Land together in round ' + n),
@@ -241,7 +246,7 @@ function goalCard(inStory) {
     (ap => ap ? h('p.fwx', wxImg('wx-' + ap.wx, ap.wx), wxImg('time-' + ap.tod, ap.tod), ap.name + ': ' + ap.wx + ', ' + ap.tod + '.') : null)(D.airports[scenOf().ap]),
     mods.length ? h('p', 'Today also: ' + mods.join(', ') + '.') : null,
     setupNote(scenOf()) ? h('p', setupNote(scenOf())) : null,
-    inStory ? null : scenOf().mods.filter(m => D.mods[m].box).map(m => h('p.sm', h('b', D.mods[m].name + ': '), D.mods[m].text)));
+    inStory ? null : flightMods(scenOf()).filter(m => D.mods[m].box).map(m => h('p.sm', h('b', D.mods[m].name + ': '), D.mods[m].text)));
 }
 function goalShow() {
   roHide(); const el = h('div.fa-ro.fa-goal', { role: 'dialog', 'aria-label': 'Goal' }, goalCard(false), h('button.rgo', { type: 'button', 'data-ro': 'go' }, 'Got it'));
