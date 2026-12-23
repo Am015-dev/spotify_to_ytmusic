@@ -5,7 +5,8 @@ function acts(list) {
   $('#acts').innerHTML = list.map(function (a, i) { return '<button type="button" class="btn' + (a.alt ? ' alt' : '') + (a.glow ? ' glow' : '') + '" data-act="' + i + '"' + (a.dis ? ' disabled' : '') + '>' + esc(a.t) + '</button>'; }).join('');
   UI._acts = list;
 }
-function say(t, wait) { var p = $('#prompt'); p.textContent = t; p.classList.toggle('wait', !!wait); }
+// t: the order (a verb and the thing). more: a second, quieter line: what a card does, why, what the rival did
+function say(t, wait, more) { var p = $('#prompt'); p.textContent = t; p.classList.toggle('wait', !!wait); if (more) p.insertAdjacentHTML('beforeend', '<small>' + esc(more) + '</small>'); }
 function taxSum() { var s = 0; if (G.mk) { for (var q in G.prov) if (!G.prov[q].f) s++; return s + (D.M.tax || 0); } for (var k in G.prov) if (!G.prov[k].up && G.prov[k].g) s += VT.stage(G, k) < 4 ? VT.coinsOf(G, k) : 0; return s + (D.M.tax || 0); }
 function renderPrompt() {
   var row = $('#ptrow'); if (row) row.remove();
@@ -14,9 +15,9 @@ function renderPrompt() {
   var pi = VT.sideToAct(G);
   if (!isHuman(pi) || UI.busy) {
     var rv = UI.busy && UI._tapw;   // rival's step is read: a tap goes on
-    say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true);
-    var rl = []; if (UI.busy && !testing()) rl.push({ t: 'Skip to my turn', alt: true, f: skipRival });
-    acts(rl); if (rv) $('#prompt').insertAdjacentHTML('beforeend', '<small class="togo">Tap to go on</small>');
+    if (rv) say('Tap to go on', true, UI.cap); else say(UI.busy && UI.cap || G.pl[pi].name + '’s turn', true);
+    var rl = rv ? [{ t: 'Go on', glow: true, f: hurry }] : []; if (UI.busy && !testing() && !(rv && G.np < 3)) rl.push({ t: 'Skip to my turn', alt: true, f: skipRival });
+    acts(rl);
     UI.hint = null; showFinger(null); return;
   }
   var p = G.pl[pi], pd = G.pend, me = p.name === 'You' ? '' : p.name + ': ';
@@ -25,35 +26,35 @@ function renderPrompt() {
   if (G.drop && G.drop.length) { say(me + 'Storehouse full: pick goods'); acts([]); openTake(); return; }
   if (!pd) {
     if (UI.sel == null) { say((me || 'Your turn: ') + 'pick a card'); var why = teamHint(pi) || !me && !window.GXST_LESSON() && G.pl[pi].houses.length === 0 && !UI.lastRecap ? 'Most points wins. Your cards already score ' + VT.score(G, pi).total + '.' : !me && UI.lastRecap; if (why) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(why) + '</small>'); acts([]); showChips(); }
-    else { var c = D.CARDS[p.hand[UI.sel]]; say(cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
+    else { var c = D.CARDS[p.hand[UI.sel]]; say('Play ' + c.n + ', or pick another', false, cardWhat(c) + '. Scores for ' + godName(c.god)); acts([{ t: 'Play ' + c.n, glow: true, f: function () { playSel(); } }]); var an = answerText(c); if (an) $('#prompt').insertAdjacentHTML('beforeend', '<small>' + esc(an) + '</small>'); }
     return;
   }
   var h = pd.h;
   if (h === 'arch-move') {
     var left = Math.max(pd.steps, D.M.SEAS ? VT.shipSteps(pd) : 0);
-    if (left <= 0) say('No steps left: build now');
-    else if (UI.selCol != null) say(D.M.SEAS ? (p.cols[UI.selCol].t === 'L' ? 'Tap a glowing prize' : 'Tap a sea. A + sea lets you build') : p.cols[UI.selCol].at && p.cols[UI.selCol].at.tr != null ? 'Tap a space on the ship track' : 'Tap a stop. A + stop lets you build');
+    if (left <= 0) say('No steps left: tap ' + (VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); }) ? 'Build' : 'End moves'));
+    else if (UI.selCol != null) say(D.M.SEAS ? (p.cols[UI.selCol].t === 'L' ? 'Tap a glowing prize' : 'Tap a sea. A + sea lets you build') : p.cols[UI.selCol].at && p.cols[UI.selCol].at.tr != null ? 'Tap a space on the ship track' : 'Tap a stop. Stops with + let you build');
     else sayMore('Move a cart or ship: ' + word(left, 'step', 'steps') + (pd.extra ? ', ' + pd.extra + ' for ships' : ''), p.cols.filter(function (c) { return c.at; }).map(function (c) { return colPos(c, pi); }));
     var canB = VT.nearCities(G, pi).some(function (c) { return VT.canBuild(G, pi, c); });   // never offer a build that leads nowhere
     acts([{ t: canB ? 'Build' : left <= 0 ? 'End moves' : 'Skip moving', alt: !canB && left > 0, glow: left <= 0, f: function () { UI.selCol = null; move({ t: 'mdone' }); } }].concat(D.M.SEAS && left > 0 ? openLook() : []));
   } else if (h === 'arch-build') {
     var bl = VT.validMoves(G).filter(function (m) { return m.t === 'build'; }), n = bl.length;
-    if (n) sayMore('Tap a glowing city to build', bl.map(function (m) { return VT.CITY[m.c]; })); else say(buildWhy(pi));
+    if (n) sayMore('Tap a glowing city to build', bl.map(function (m) { return VT.CITY[m.c]; })); else say('Nothing to build: tap Done', false, buildWhy(pi));
     acts([{ t: 'Done', alt: n > 0, glow: n === 0, f: function () { move({ t: 'done' }); } }]);
   } else if (h === 'pref') {
     var tx = taxSum();
-    if (UI.selProv) { var pv = prodPreview(UI.selProv); say(pv); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
-    else { say('Tap a region to make it produce.' + (UI.view && UI.view.w >= homeW() - 1 ? ' Your houses pay you.' : ' Drag for more')); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }].concat(VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : [])); }
+    if (UI.selProv) { say('Produce in ' + D.PROVS.filter(function (x) { return x.id === UI.selProv; })[0].n + '?', false, prodPreview(UI.selProv) + '. Or tap another'); acts([{ t: 'Produce', glow: true, f: function () { var x = UI.selProv, ms = VT.validMoves(G).filter(function (m) { return m.t === 'prov' && m.p === x; }); if (ms.length > 1) { chooseMove('Your bonus good', ms); return; } UI.selProv = null; move({ t: 'prov', p: x }); } }, { t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }]); }
+    else { say('Tap a glowing region to produce', false, 'Your houses there pay you.' + (wideTable() ? '' : ' Drag for more')); acts([{ t: 'Taxes +' + tx, alt: true, f: function () { if (G.mk) fishTaxes(); else move({ t: 'pcoins' }); } }].concat(VT.maySpy(G, pi) && VT.copyMoves(G, pi).length ? [{ t: 'Copy a card', alt: true, f: openCopy }] : [])); }
   } else if (h === 'merc') { say(pd.six ? 'Trade 6 single goods' : 'Trade up to ' + VT.tradeKinds(G, pi) + ' kinds of goods'); acts([{ t: 'Trade', glow: true, f: openTrade }]); var ls = window.GXST && GXST.active();   // the first lesson ends on the card itself: no sheet flashing under its success card
     if (!UI.sheet && !(ls && ls.id === 'play') && UI._auto !== 'm' + G.turn + !!pd.fish) { UI._auto = 'm' + G.turn + !!pd.fish; openTrade(); } }
   else if (h === 'buy') { say('Buy ' + (pd.consul ? '1 card, no extra' : 'up to ' + word(pd.left, 'card', 'cards'))); acts([{ t: 'Market', glow: true, f: function () { openMarket(true); } }, { t: 'Done', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'b' + G.turn + !!pd.fish) { UI._auto = 'b' + G.turn + !!pd.fish; openMarket(true); } }
   else if (h === 'colo') {
     var coins = D.COLONIST_COINS + VT.onBoard(p), can = VT.validMoves(G).some(function (m) { return m.t === 'place'; });
-    say(pd.placed ? (can ? 'Place more, or finish' : 'All placed') : (can ? 'Tap a city for a cart or ship' : 'Take the coins'));
+    say(pd.placed ? (can ? 'Place more, or finish' : 'All placed: tap Done') : (can ? 'Tap a city for a cart or ship' : 'Take the coins'));
     var a = []; if (!pd.placed) a.push({ t: '+' + coins + ' coins', glow: !can, f: function () { move({ t: 'ccoins' }); } }); else a.push({ t: 'Done', glow: !can, f: function () { move({ t: 'done' }); } });
     acts(a);
   } else if (h === 'trib') {
-    say('New cart or ship? Costs 1 grain + 1 tool');
+    say('Add a cart or ship?', false, 'It costs 1 grain and 1 tool');
     var a2 = [];
     if (pd.placed || !VT.heraldSpots(G, pi).length) say('Use a tile, or go on');
     else if (D.M.SAIL) say('Tap one of your towns for a cart or ship'); else if (D.M.SEAS) say('Tap a sea for a ship, the camp for a cart');
@@ -65,7 +66,7 @@ function renderPrompt() {
     var cp = VT.validMoves(G).filter(function (m) { return m.t === 'copy'; }), topOf = function (m) { return D.CARDS[copyId(m)].n; };
     if (cp.length > 1) { say('Copy whose last card?'); acts([{ t: 'Choose', glow: true, f: openCopy }, { t: 'Skip', alt: true, f: function () { closeSheet(); move({ t: 'done' }); } }]); if (!UI.sheet && UI._auto !== 'd' + G.turn) { UI._auto = 'd' + G.turn; openCopy(); } }
     else if (cp.length) { say('Copy ' + (cp[0].s != null ? 'the market’s ' : G.pl[cp[0].o].name + '’s ') + topOf(cp[0]) + '?'); acts([{ t: 'Copy', glow: true, f: function () { move(cp[0]); } }, { t: 'Skip', alt: true, f: function () { move({ t: 'done' }); } }]); }
-    else { say('Nothing to copy right now'); acts([{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }]); }
+    else { say('Nothing to copy: tap Done'); acts([{ t: 'Done', glow: true, f: function () { move({ t: 'done' }); } }]); }
   }
 }
 // says t, and once the camera has settled also that some of the places to tap (pts) lie outside the view
@@ -88,9 +89,9 @@ function buildWhy(pi) {
 function prodPreview(pid) {
   var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid];
   D.CITIES.forEach(function (c) { if (c.p === pid) G.city[c.id].h.forEach(function (o) { gains[o]++; }); });
-  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'Produce: you +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
+  if (G.mk) { var fl = D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0; return 'You +' + fishN(st.f + (G.pm === pi ? 1 : 0)) + (gains[pi] + fl ? ', +' + word(gains[pi] + fl, 'good', 'goods') : '') + G.pl.map(function (q, o) { return o === pi || !gains[o] ? '' : ', ' + q.name + ' +' + gains[o]; }).join(''); }
   gains[pi] += (st.ash ? 0 : G.pm === pi ? 2 : 1) + (D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0);
-  return 'Produce: you +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
+  return 'You +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
 }
 
 // ---------- taps ----------
@@ -367,7 +368,7 @@ function openMarket(buying) {
       if (!buying) { banner(D.CARDS[G.disp[s]].n + ': ' + cardWhat(D.CARDS[G.disp[s]]), b); return; }
       if (!VT.canBuyCard(G, pi, s, consul) || !G.pend || G.pend.left <= 0) { bump(b); banner('Need ' + needText(pi, s, consul), b); return; }
       move(consul && !pd.consul ? { t: 'buy', s: s, cons: 1 } : { t: 'buy', s: s }); UI.asCens = false;
-      setTimeout(function () { var hd = $('#hand'); hd.scrollLeft = hd.scrollWidth; }, 60);
+      setTimeout(function () { var hd = $('#hand'); if (!UI.sheet) hd.scrollLeft = hd.scrollWidth; }, 60);
       if (G.pend && G.pend.h === 'buy' && isHuman(VT.sideToAct(G))) openMarket(true);
     };
   });
