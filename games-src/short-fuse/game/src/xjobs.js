@@ -2,7 +2,7 @@
 // Data and rule handlers only; the engine calls them like any other job rule. With every switch off nothing here is reachable:
 // the start screen offers these jobs only when their box is on (xui.js), and jobs 1-66 never read this file.
 // Rules and sources: ../EXPANSION-RULES.md. All grids and names are our own.
-const XBOX=[{id:'x1',nm:'Marked reds',jobs:[67]},{id:'x2',nm:'Pencil sheets',jobs:[68,69,70]},{id:'x3',nm:'Two hearts',jobs:[71]},
+const XBOX=[{id:'x1',nm:'Marked reds',jobs:[67],tx:'Two reds on every stand, their numbers beside it. No yellows.'},{id:'x2',nm:'Pencil sheets',jobs:[68,69,70],tx:'The crew ticks a shared sheet. It moves the fuse or says what may be cut.'},{id:'x3',nm:'Two hearts',jobs:[71],tx:'For exactly two players. Point only at the stand with the heart.'},
   {id:'x5',nm:'Upright kit',lv:['Upright wires','End wires','Live ends']}];
 function xJob(n,o,i){MISSIONS[n]=Object.assign({n,pl:[2,3,4,5],blue:12,red:null,yel:null,two:{},dial:'players',eq:{},chars:'standard',chEx:[],timer:null,rules:[],info:'std',tok:'num',audio:false},o,i)}
 // ---------- 67: every stand holds two reds, and their numbers lie beside it ----------
