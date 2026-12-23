@@ -315,7 +315,7 @@
       if (rc) h.push(cardHTML(rc, x2, ry, L.rw, L.ph, { cls: T.riverCards ? 'tgt' + (U.pend && U.pend.one === rc.id ? ' on' : '') : '', attr: T.riverCards ? ' data-coil="1"' : ' data-river="1"' }) + (U.tag === rc.id ? tagHTML(x2, ry, L.rw) : ''));
       else h.push('<div class="slot rs' + (T.river && k === G.river.length ? ' tgt' : '') + '" style="' + pos(x2, ry, L.rw, L.ph) + '" data-river="1">' + mark('river') + '</div>');
     }
-    var px = function (q) { return pz.x + q * pz.step; }, lbl = function (q, t) { h.push('<span class="ptag"' + [' data-what="bonus"', ' data-use="1"', x5 && G.stage ? ' data-sx="bonus"' : ' data-what="crown"'][q] + ' style="left:' + (px(q) - 10) + 'px;top:' + (ry + pz.h) + 'px;width:' + (pz.w + 20) + 'px">' + t + '</span>'); };
+    var px = function (q) { return pz.x + q * pz.step; }, lbl = function (q, t) { h.push('<span class="ptag"' + [' data-what="bonus"', ' data-use="1"', x5 && G.stage ? ' data-sx="bonus"' : ' data-what="crown"'][q] + ' style="left:' + (px(q) - (pz.step - pz.w) / 2) + 'px;top:' + (ry + pz.h) + 'px;width:' + pz.step + 'px">' + t + '</span>'); };
     h.push('<div class="lastlight" style="' + pos(px(0), ry, pz.w, pz.h) + '" data-what="bonus">' + svg('<circle cx="10" cy="10" r="6"/>') + '</div>');
     G.bonus.forEach(function (c) { h.push(cardHTML(c, px(0), ry, pz.w, pz.h, { nocap: 1, attr: ' data-what="bonus"' })); });
     if (G.bonus.length) h.push('<em class="cnt" data-what="bonus" style="left:' + (px(0) + pz.w - 13) + 'px;top:' + (ry - 4) + 'px">' + G.bonus.length + '</em>');

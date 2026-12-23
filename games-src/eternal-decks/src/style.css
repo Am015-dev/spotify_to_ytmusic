@@ -399,3 +399,4 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 /* a sheet opened from the stones button lies low, near the finger; its choices stand in two columns */
 .win-bg:has(.win.low) { align-items: end; } .win.low .askl { grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; } .win.low .askl .btn { min-height: 46px; padding: 6px 10px; } .win.low .askl p { grid-column: 1 / -1; margin: 0; }
 .win .askl .btn { scroll-margin: 64px 0 76px; } @media (max-width: 600px) { .win.low { max-height: 54vh; } } @media (min-width: 1600px) and (min-height: 860px) { .win.low { max-height: 40vh; } }
+.ptag:not(.on-felt) { display: grid; justify-content: center; white-space: nowrap; }
