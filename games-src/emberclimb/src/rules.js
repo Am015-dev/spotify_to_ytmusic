@@ -113,6 +113,23 @@
       ['line', 'A climb uses the real rules unless you choose Easy. Easy is our own mode, not the table game.'],
       ['table', [['', 'Real', 'Easy'], ['Your HP', '9 or 10', 'double'], ['Healing Draughts', 'none', '3'], ['Rest heals', '3', '6']]],
       ['line', 'Foes start with 9 of 10 HP in act 1, 3 of 4 in act 2, 2 of 3 in act 3. Their moves are the same.']] },
+    { id: 'claws', on: function () { return UI.xOn('x1'); }, title: 'Extra: the claw pack', blocks: [
+      ['example', hand(['a-claw-snap', 'a-claw-spark', 'a-claw-dice']), 'Nine different claws take the place of the two Scrap Claws in the Automaton\'s card rewards.'],
+      ['row', M('a'), 'Costs 0', 'Many claws do more if your last discard costs 0. Play them one after another.'],
+      ['row', M('die3'), 'The claw die', 'Its faces are 0, 1, 1, 2, 2 and 3 damage. It is not the die of the round: no relic sees it or changes it.'],
+      ['note', 'Our own cards: the printed ones are not public.']] },
+    { id: 'fallen', on: function () { return UI.xOn('x2'); }, title: 'Extra: four fallen bosses', blocks: [
+      ['row', M('mire-behemoth'), 'Ooze King, 11 HP', 'His Slimed cards are free and deal 1 damage.'],
+      ['row', M('brass-titan'), 'Sentinel, 10 HP', 'Winds up Gears, 8 at most. They stay until a card spends them.'],
+      ['row', M('ashen-wraith'), 'Wraith, 9 HP', 'The sixth Flame bursts: 4 damage to a row, all go out. A Burn in hand lights a Flame.'],
+      ['row', M('road-thief'), 'Gunner, 10 HP', 'Cards name die numbers. High hurts, low protects.'],
+      ['note', 'Old and new heroes climb together. Cards and numbers are ours: the printed ones are not public.']] },
+    { id: 'giver', on: function () { return UI.xOn('x2'); }, title: 'Extra: the Giver\'s climb', blocks: [
+      ['line', 'Play, Options, How long: The Giver\'s climb.'],
+      ['step', 'Acts 1 to 3 as always, but new bosses wait at the top.'],
+      ['step', 'Act 4 opens without keys: a camp, a market, then the Giver.'],
+      ['step', 'The Giver gets up once more in the next round.'],
+      ['note', 'The bosses are ours: the printed ones are not public.']] },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'Rules, boards, cards, foes, events, relics, potions and blessings do what they do at the table, with the same numbers.'],
       ['line', 'In five places the public sources disagree, and we chose one: three foes, one relic, one potion.'],
