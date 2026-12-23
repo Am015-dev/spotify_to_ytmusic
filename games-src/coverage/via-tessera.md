@@ -58,7 +58,7 @@
 | Option: early scoring at the first Herald, 2 coins and 1 coin |  | in | rules-test.js: early scoring |
 | Option: start without goods, 25 coins and up |  | in | rules-test.js: coins, no goods |
 
-### Two northern maps (2014, off by default): complete
+### Two northern maps (2014, maps, in the choice and in Surprise me): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@
 | One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | in | rules-test-x.js: River Forts: ships share a river line, carts never a road |
 | Houses in cities next to a piece | exception: River Forts: never on a fort | in | rules-test-x.js: River Forts: never a house on a fort |
 
-### Salt and forum (2015, off by default): complete
+### Salt and forum (2015, on by default (its two maps are in the choice)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@
 | Salt maps without salt | combination: Salt tokens become A tools, B wine, C cloth, D brick | in | rules-test-x.js: salt maps without salt |
 | Dealt blue tiles | adds: Option: auction of the blue tiles, bids in points | in | rules-test-x.js: auction |
 
-### Two western maps (2016, off by default): complete
+### Two western maps (2016, maps, in the choice and in Surprise me): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -132,7 +132,7 @@
 | Governor: coins on all markers | replaces: Narrow Island: 2 more coins | in | rules-test-x.js: Narrow Island: taxes pay 2 coins more |
 | Salt | combination: On both maps 1 token of each letter becomes the salt city of that letter | in | rules-test-x.js: coasts / narrow with salt: 1 salt city per letter |
 
-### Eight more forum tiles (2016, off by default): complete
+### Eight more forum tiles (2016, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -143,7 +143,7 @@
 |---|---|---|---|
 | Forum: 27 tiles | adds: The 8 tiles are mixed in; they need no other box | in | rules-test-x.js: the small box is mixed in, or used alone |
 
-### Great river and bull island (2017, off by default): complete
+### Great river and bull island (2017, maps, in the choice and in Surprise me): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@
 | Bonus good of a region | replaces: Bull Island: the one-city region gives a bonus good of your choice; its marker lies coin side up until coins are taken | in | rules-test-x.js: Bull Island: a bonus good of your choice; its marker lies there coin side up; taxes take the marker away |
 | Governor: coins on all markers | replaces: Bull Island: 2 more coins | in | rules-test-x.js: Bull Island: taxes pay 2 coins more |
 
-### Partners (2018, off by default): incomplete
+### Partners (2018, on by default (solo cards); teams are offered at 4 and 6 players, its maps are in the choice): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -198,7 +198,7 @@
 | Card asking the partner | adds: Courier: look at the partner's hand, name a card, he plays any card for both and acts first; it scores for three patrons | in | rules-test-x.js: Courier: the partner sees the wish; acts first; scores for Eagle, Sickle and Rose |
 | Forum and teams | combination: Tiles belong to one partner; a Herald gives both a tile from the shared number of cards | in | rules-test-x.js: forum in teams: the partners share the number of cards |
 
-### Fish market (2019, off by default): complete
+### Fish market (2019, on by default (coast side; the hill side is a switch, only one side can lie on the table; its map is in the choice)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -219,7 +219,7 @@
 | Capital | replaces: Three Islands: none; two ships start between the islands; new pieces only in own cities | in | rules-test-x.js: Three Islands: two ships start between the islands; a Herald places in own towns |
 | Carts use roads only | exception: Three Islands: a cart may cross a sea lane that holds your own ship, never stop there | in | rules-test-x.js: Ferry: 1 step per lane with an own ship, never a stop |
 
-### Lone rival (2021, off by default): complete
+### Lone rival (2021, a way to play, offered at 1 and 2 players): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -238,7 +238,7 @@
 | Two players against the rival | combination: Team play as in Partners, he answers only the first partner | in | rules-test-x.js: coop: both act, he answers once; Courier; Rose for him |
 | Campaign | adds: Your start points shrink by a fifth of your lead | in | rules-test-x.js: campaign: 18 points at the start |
 
-### City and volcano (2023, off by default): complete
+### City and volcano (2023, maps, in the choice and in Surprise me): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -257,7 +257,7 @@
 | Herald | adds: Volcano: draw a volcano tile between cards and new piece; it takes the bonus, then building, then all production of a region | in | rules-test-x.js: first to fourth tile: its good; ash; nobody builds there; no Governor and no Maker |
 | Coin side of the markers | replaces: Volcano: 1 coin more | in | rules-test-x.js: every marker pays 1 coin more |
 
-### Ships only (2026, off by default): complete
+### Ships only (2026, maps, in the choice and in Surprise me (not with the lone rival: no rule for it)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

@@ -83,11 +83,12 @@
     var few = G.seats.map(function (x, s) { return s; }).filter(function (s) { return s !== U.me && left(G.seats[s]) <= 2; })[0], star = !G.stage && !G.plus && !G.mode;
     if (G.river.length >= 4 && !G.bonus.length) return [1, 'Stay out of the River: no Prism left, its 5th card loses.'];
     if (n <= C.LOW) return [1, 'Only ' + pl(n, 'card') + ' left! ' + (my ? 'Yours can fill the ' + H.ruleName(my) + ': 8 more.' : 'Fill a row to get 8 more.')];
+    if (few != null && !left(G.seats[few]) && G.favors) return [1, H.NAMES[few] + ' has no card: without a gift we lose. Give: 1 Favor.'];
     if (few != null) return [1, H.NAMES[few] + ' has ' + (left(G.seats[few]) ? 'only ' + pl(left(G.seats[few]), 'card') : 'no card') + ' left. ' + (G.favors ? 'You can give one: 1 Favor.' : 'No Favor to give one.')];
     if (Object.keys(C.pay(G)).length) return [3, !cu ? 'You can pay a Gem for ' + nm + (best != null ? ': it wins a Star.' : '.') : best != null ? 'You can pay a Gem: ' + of + ' curse stops, plus a Star.' : 'You can pay a Gem: it stops ' + of + ' curse.'];
     if (my) return [1, 'Tap a card. Yours can fill the ' + H.ruleName(my) + ': 8 new cards.'];
     if (star && ED.nStars(G) === 3) return [4, 'One more Star wins! Tap the Stars to see what is open.'];
-    if (nr) return [1, 'The ' + H.ruleName(nr) + ' needs one card, but yours do not fit.'];
+    if (nr) return [1, 'Tap a card. None of yours fills the ' + H.ruleName(nr) + ' yet.'];
     if (star && best != null) return [3, 'Tap a card. Later a Gem on ' + nm + ' wins a Star.'];
     if (G.stage === 'E' && S.tasks.length) { var tk = S.tasks.filter(function (x) { return x.t !== 'start'; })[0] || S.tasks[0]; if (!G.plus) return [1, 'Tap a card. Your task: ' + U.stage.taskText(tk).replace(/^./, function (x) { return x.toLowerCase(); })]; }
     if (G.stage) return [1, { B: 'Tap a card. The top row holds the Keys.', C: 'Tap a card. Copy one of the two colour shapes on the rows.', D: 'Tap a card. Numbers on skulls hurt the Doorkeeper.', E: 'Tap a card. Work on your tasks.', F: 'Tap a card. Each Key needs another way.' }[G.stage]];
@@ -101,7 +102,7 @@
     var rec = Object.keys(T.recs)[0]; if (rec) { C.picked = 3; return 'It can also pay the “' + H.REC_LABEL[rec] + '” Gem.'; }
     if (two) return 'Tap it again to turn it: only the touching colour counts.';
     rs.sort(function (a, b) { return ED.openSpaces(G.rows[a]) - ED.openSpaces(G.rows[b]); }); if (!rs.length) return null;
-    var k = ED.openSpaces(G.rows[rs[0]]) - 1; return 'Where to? The ' + H.ruleName(G.rows[rs[0]]) + ' then needs ' + k + ' more to ' + (G.rows[rs[0]].et.length ? 'wake one.' : 'close.');
+    var k = ED.openSpaces(G.rows[rs[0]]) - 1; return 'Place it. Then the ' + H.ruleName(G.rows[rs[0]]) + ' needs ' + k + ' more.';
   };
   C.did = function (G, r) {   // after a card landed on row r of G: what that changed
     var row = G.rows[r], N = C.next(G, r), nm = 'the ' + H.ruleName(row); if (!N) return nm + ' is full.';

@@ -336,7 +336,8 @@
    "id": "x1",
    "name": "Two northern maps",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "maps, in the choice and in Surprise me",
+   "offered": true,
    "items": [
     {
      "what": "Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players",
@@ -468,7 +469,8 @@
    "id": "x2",
    "name": "Salt and forum",
    "year": 2015,
-   "switch": "off by default",
+   "switch": "on by default (its two maps are in the choice)",
+   "offered": true,
    "items": [
     {
      "what": "Salt (good)",
@@ -711,7 +713,8 @@
    "id": "x3",
    "name": "Two western maps",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "maps, in the choice and in Surprise me",
+   "offered": true,
    "items": [
     {
      "what": "Twin Coasts map: cities (A 7, B 8, C 10)",
@@ -811,7 +814,8 @@
    "id": "x4",
    "name": "Eight more forum tiles",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Forum tiles, blue",
@@ -849,7 +853,8 @@
    "id": "x5",
    "name": "Great river and bull island",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "maps, in the choice and in Surprise me",
+   "offered": true,
    "items": [
     {
      "what": "Great River map: cities (A 7, C 10, D 5)",
@@ -945,7 +950,8 @@
    "id": "x6",
    "name": "Partners",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "on by default (solo cards); teams are offered at 4 and 6 players, its maps are in the choice",
+   "offered": true,
    "items": [
     {
      "what": "Repeat card, 1 per player (solo play)",
@@ -1213,7 +1219,8 @@
    "id": "x7",
    "name": "Fish market",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "on by default (coast side; the hill side is a switch, only one side can lie on the table; its map is in the choice)",
+   "offered": true,
    "items": [
     {
      "what": "Fish markers",
@@ -1338,7 +1345,8 @@
    "id": "x8",
    "name": "Lone rival",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "a way to play, offered at 1 and 2 players",
+   "offered": true,
    "items": [
     {
      "what": "Solo cards (7 yours, 5 of the rival, 15 for the market)",
@@ -1448,7 +1456,8 @@
    "id": "x9",
    "name": "City and volcano",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "maps, in the choice and in Surprise me",
+   "offered": true,
    "items": [
     {
      "what": "Seven Quarters map: building sites",
@@ -1556,7 +1565,8 @@
    "id": "x10",
    "name": "Ships only",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "maps, in the choice and in Surprise me (not with the lone rival: no rule for it)",
+   "offered": true,
    "items": [
     {
      "what": "Big side: cities",

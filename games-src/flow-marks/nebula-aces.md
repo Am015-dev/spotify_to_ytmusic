@@ -374,17 +374,17 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | New pilot cards, Lancer II | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Longhaul | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New tech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | New pilot cards, Lancer II | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Longhaul | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New tech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x19: Wave 10

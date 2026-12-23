@@ -1,0 +1,15 @@
+// The title: every finished wave is on at the first visit, base box only, all extras, memory, the side to fly for, and what a battle then starts with.   node boxes-ui-test.js (run build.py first)
+const {chromium}=require('playwright'),assert=require('assert');let br;
+const page=async store=>{const c=await br.newContext({viewport:{width:402,height:724}}),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{console.log('FAIL page error '+e.message);process.exitCode=1});await p.addInitScript(s=>{for(const k in s)localStorage.setItem(k,s[k])},store);await p.goto('file://'+__dirname+'/nebula.html?story=none');await p.waitForSelector('.sides');return {eval:x=>p.evaluate(x),click:q=>p.evaluate(q=>document.querySelector(q).click(),q)}};
+const keep=async w=>({na_setup:await w.eval("localStorage.getItem('na_setup')")}),on=w=>w.eval("EXPS.filter(e=>UI.ex[e.k]).length");
+(async()=>{br=await chromium.launch();const OLD=JSON.stringify({v:3,lvl:'hard',size:'ready',fac:[0,1],ex:{w1:true,w2:true,w3:true,x7:false,clockMin:20}});
+  let w=await page({na_setup:OLD,na_tour:'1'});const all=await w.eval('EXPS.length');assert.strictEqual(await on(w),all);assert.strictEqual(await w.eval('UI.lvl+UI.ex.clockMin'),'hard20');// the old default does not count, level and clock stay
+  await w.eval("startGame('solo')");assert.ok(await w.eval("G.ships.some(s=>/^x/.test(PILOTS[s.pilot].ex||''))&&G.ex.x13"));
+  await w.eval("startGame('solo',null,true)");assert.strictEqual(await w.eval("Object.keys(G.ex).length+G.ships.map(s=>s.pilot).join()"),'0ember,nightjar,drill');// First game: base box
+  await w.eval("startGame('solo',0)");assert.ok(!await w.eval('G.ex.x7||G.ex.x13'));
+  await w.eval('UI.info=true;UI.optsOpen=true;UI.fac=[2,1];render()');assert.strictEqual(await w.eval(`document.querySelectorAll('[data-fac="0"] option').length`),3);
+  await w.click('[data-exall="0"]');assert.strictEqual(await on(w),0);assert.strictEqual(await w.eval('UI.fac.join()'),'0,1');assert.match(await w.eval("document.querySelector('.sides').textContent"),/Base box only/);
+  await w.eval("startGame('solo')");assert.strictEqual(await w.eval("G.ships.map(s=>s.pilot).join()"),'kael,brink,ember,cadet,knife,hex,nightjar,onyx,slate,slate,drill');
+  const w2=await page(await keep(w));assert.strictEqual(await on(w2),0);await w2.eval('UI.optsOpen=true;render()');await w2.click('[data-exall="1"]');await w2.click('[data-exk="x7"]');assert.strictEqual(await on(w2),all-1);
+  for(let s=0;s<40;s++)await w2.eval(`newGame({fac:[${s%3},${(s+1)%3}],sizeK:'ready',ex:Object.assign({},UI.ex),players:[{human:true},{human:true}],seed:${s*16}})`),assert.ok(await w2.eval("G.pts.every(p=>p===100)&&!G.ships.some(s=>PILOTS[s.pilot].ex==='x7')"));// a box that is off never flies
+  assert.strictEqual(await w2.eval("Object.values(READYS).flat().every(q=>squadCost(q.sq)===100)"),true);await br.close();if(!process.exitCode)console.log('PASS boxes-ui-test')})().catch(e=>{console.log('FAIL boxes-ui-test',e.message);process.exit(1)});

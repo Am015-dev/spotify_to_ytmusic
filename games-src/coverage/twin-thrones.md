@@ -88,7 +88,7 @@
 | Fleet guild: one single city for brown and grey together |  | in | logic-test.js R95 |
 | Coin effects of yellow cards count only when built |  | in | cards-test.js |
 
-### The far-row wonder (small gift card) (2015, off by default): incomplete
+### The far-row wonder (small gift card) (2015, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@
 | 12 wonders in the draft pool | adds: 13th wonder joins the pool | in | boxes-test.js T1 |
 | Only uncovered cards can be taken | exception: When built: take one card from the row farthest from being free, even if covered, and build it free | in | boxes-test.js T1 |
 
-### The set-aside wonder (small gift card) (2016, off by default): complete
+### The set-aside wonder (small gift card) (2016, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@
 | Cards left out in set-up never return | exception: Look at the 3 cards left out of the current Age: build one free, discard one, the rival builds the third free | in | boxes-test.js T2 |
 | Scoring | adds: 5 points | in | boxes-test.js T2 |
 
-### The High Gods (2016, off by default): complete
+### The High Gods (2016, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -176,7 +176,7 @@
 | Loot token effect | exception: Sapper may pick a token on your own side so the rival loses coins | in | boxes-test.js B25 |
 | Barrier | adds: may also be put on your own capital space | in | boxes-test.js B24 |
 
-### Two picture variants of wonders (small gift cards) (2019, off by default): complete
+### Two picture variants of wonders (small gift cards) (2019, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -187,7 +187,7 @@
 |---|---|---|---|
 | A wonder card | replaces: Only the picture differs; takes the place of the copied wonder (whether both may be in one game is not public: the simplest reading) | in | boxes-test.js T4 |
 
-### Playing alone (free print-at-home set) (2020, off by default): incomplete
+### Playing alone (free print-at-home set) (2020, a way to play: Play alone on the title (not with x3, x6, x7)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@
 | Which side is left, and two free cards at the same spot | adds: sides seen from the chair of the player; the nearer card first | not public: both public sources name the side but not whose view; the official file needs a login; ours is the simplest reading | boxes-test.js S5 |
 | Coins printed on a leader's starting token | adds: the River Queen starts with the 6 coins of her token | not public: sources say 0 coins and list the tokens, not whether their coins are paid; ours pays them, as the token says | boxes-test.js S2 |
 
-### The Assembly (2020, off by default): incomplete
+### The Assembly (2020, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -286,7 +286,7 @@
 | With The High Gods: war tokens and the Sapper god | combination: the token applied by the Sapper gives its hall action to the activator | in | boxes-test.js C33 |
 | With The High Gods: pools | combination: 16 wonders, 15 progress tokens | in | boxes-test.js C30 |
 
-### One extra plot (small gift card, needs The Assembly) (2021, off by default): complete
+### One extra plot (small gift card, needs The Assembly) (2021, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
