@@ -152,18 +152,20 @@ async function playGame(b,i,vp,rotate){
   const e=p.errs.splice(0);await chk(!e.length,'no console/page errors',ctx+' end',e.join(' | ').slice(0,300),p);
   await p.context().close()}
 
+// taps through the story stage, returns how many lines there were
+async function tale(p){let n=0;while(n<40&&await tapEl(p,'.gxs-go')){n++;await sleep(60)}return n}
 // ---- journey stops: 4 (Sun token pays), 18 (racks burn), 22 (unmarked wall, heart stone), played to the end; stop 4 is reloaded and continued in the middle
 async function stopGame(b,i,vp){const [w,h]=vp;const p=await newPage(b,w,h);const ctx=`stop ${i+1} ${w}x${h}`;const fast=()=>p.evaluate(()=>{UI.speed=3;if(!window.__slow){bfD=ms=>ms*.18;AIDELAY=150}});await fast();
   await p.evaluate(i=>{const s=SGJ.fresh();s.told=1;for(let k=0;k<i;k++)s.done[k]={w:0,n:1,br:1};JY.set(s);JY.map()},i);await sleep(600);
   const mp=await p.evaluate(()=>({n:document.querySelectorAll('#jy .jstop').length,out:[...document.querySelectorAll('#jy .jstop')].filter(e=>{const r=e.getBoundingClientRect();return r.left<-2||r.right>innerWidth+2||r.top<-2||r.bottom>innerHeight+2}).length}));
   await chk(mp.n===24&&!mp.out,'all 24 stops on one screen',ctx,JSON.stringify(mp),p);
-  await tapEl(p,`#jy .jy-nx [data-jy="card:${i}"]`);await sleep(400);await tapEl(p,'#jy .jy-card footer button');await sleep(900);await fast();
+  await tapEl(p,`#jy .jy-nx [data-jy="card:${i}"]`);await sleep(400);await tapEl(p,'#jy .jy-card footer button');await sleep(500);const told=await tale(p);await chk(told>=(i===3?10:3),'the story before the stop is told, line by line',ctx,told+' lines',p);await sleep(900);await fast();
   const g=await p.evaluate(()=>({i:G&&G.jy&&G.jy.i,sc:G&&G.pl.map(p=>p.score).join(),chip:!!document.querySelector('.bf-bossb')}));await chk(g.i===i&&/^0(,0)+$/.test(g.sc),'the stop starts, nobody ahead',ctx,JSON.stringify(g),p);
   let turns=0;for(;turns<150;turns++){if(!await waitTurn(p)){await fail('no stuck state',ctx,'nothing changed in 8s at turn '+turns,p);break}const s=await st(p);if(s.over)break;
     if(i===3&&turns===4){await p.reload();await sleep(1500);await fast();const had=await tapEl(p,'[data-ui=continue]');await sleep(1500);const r=await p.evaluate(()=>({i:G&&G.jy&&G.jy.i,rule:G&&G.rule&&G.rule.sunpay}));await chk(had&&r.i===3&&r.rule===3,'a continued game keeps its stop and rule',ctx,JSON.stringify({had,...r}),p);await fast();continue}
     await turnChecks(p,ctx+' t'+turns,{});if(!await humanMove(p,ctx+' t'+turns))break;const e=p.errs.splice(0);await chk(!e.length,'no console/page errors',ctx+' t'+turns,e.join(' | ').slice(0,300),p)}
   const fin=await p.evaluate(()=>({over:!!G.over,inv:checkInvariants()}));await chk(fin.over,'the stop finishes',ctx,'not over',p);await chk(!fin.inv.length,'engine invariants',ctx,fin.inv.join('; '),p);
-  if(fin.over){let res=false;for(let k=0;k<100&&!res;k++){await sleep(200);res=await p.evaluate(()=>!!document.querySelector('.bf-res [data-jy="on"]'))}await chk(res,'the result card appears',ctx,'no result',p);const d=await p.evaluate(()=>[Object.keys(JY.state().done).length,JY.state().coins]);await chk(d[0]===i+1&&d[1]===5,'the stop is counted and pays 5 coins',ctx,d.join(),p)}
+  if(fin.over){let res=false;let said=0;for(let k=0;k<100&&!res;k++){await sleep(200);said+=await tale(p);res=await p.evaluate(()=>!!document.querySelector('.bf-res [data-jy="on"]'))}await chk(said>0,'somebody speaks after the game',ctx,'silence',p);await chk(res,'the result card appears',ctx,'no result',p);const d=await p.evaluate(()=>[Object.keys(JY.state().done).length,JY.state().coins]);await chk(d[0]===i+1&&d[1]===5,'the stop is counted and pays 5 coins',ctx,d.join(),p)}
   const e=p.errs.splice(0);await chk(!e.length,'no console/page errors',ctx+' end',e.join(' | ').slice(0,300),p);await p.context().close()}
 
 (async()=>{URL=process.env.URL||await gx.url('sunglaze',{file:path.join(__dirname,'sunglaze.html')});const b=await chromium.launch();const t0=Date.now();

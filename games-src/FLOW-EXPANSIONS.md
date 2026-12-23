@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1532 rows of the box lists need pictures (**FLOW**), 304 are not clear from their name (**?**, the builder decides), 323 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1370 rows of the box lists need pictures (**FLOW**), 284 are not clear from their name (**?**, the builder decides), 367 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -95,10 +95,10 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | hollowbough | Renowned cards, first set | x3 | 12 | 12 card picture |  |  |  |
 | hollowbough | The river box | x4 | 49 | 43 card picture, 2 board or map, 2 tile, 1 figure (3D source), 1 token picture | 7 |  |  |
 | hollowbough | River box extras | x5 | 2 | 2 card picture | 3 |  |  |
-| hollowbough | The jubilee box | x6 | 36 | 23 card picture, 4 tile, 3 board or map, 3 token picture, 3 figure (3D source) | 9 |  |  |
-| hollowbough | The mountain box | x7 | 50 | 43 card picture, 4 board or map, 2 figure (3D source), 1 token picture | 6 |  |  |
+| hollowbough | The jubilee box | x6 | 2 | 1 card picture, 1 tile |  | 12 |  |
+| hollowbough | The mountain box | x7 | 2 | 1 card picture, 1 tile |  | 18 |  |
 | hollowbough | Mountain box extras | x8 | 5 | 3 card picture, 2 figure (3D source) | 1 |  |  |
-| hollowbough | The railway box | x9 | 83 | 75 card picture, 4 figure (3D source), 3 token picture, 1 board or map | 5 |  |  |
+| hollowbough | The railway box | x9 | 4 | 2 token picture, 1 card picture, 1 tile |  | 14 |  |
 | hollowbough | The misty wood box | x10 | 91 | 85 card picture, 3 figure (3D source), 2 token picture, 1 board or map |  |  |  |
 | hollowbough | Collector table pieces | x11 | 3 | 2 token picture, 1 figure (3D source) |  |  |  |
 | hollowbough | Give-away promo cards | x12 | 1 | 1 card picture |  |  |  |
@@ -122,7 +122,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | meadowfold | Refuge tiles (module) | x4a | 4 | 4 tile | 1 |  |  |
 | meadowfold | New valleys, sides C and D (module) | x4b | 2 | 1 board or map, 1 card picture | 3 |  |  |
 | meadowfold | Echo cards (module) | x4c | 2 | 2 card picture |  |  |  |
-| meadowfold | Second picture for one card (event promo) | x5 | 2 | 2 card picture |  |  |  |
+| meadowfold | Second picture for one card (event promo) | x5 | 1 | 1 card picture |  |  |  |
 | doorkick-dungeon | Orcs at the Door | x1 | 12 | 10 card picture, 2 person or creature | 1 |  |  |
 | doorkick-dungeon | Songs and Small Folk | x2 | 11 | 9 card picture, 2 person or creature | 1 |  |  |
 | doorkick-dungeon | Saddle Up | x3 | 9 | 7 card picture, 2 person or creature | 3 |  |  |

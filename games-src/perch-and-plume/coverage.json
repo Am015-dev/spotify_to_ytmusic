@@ -1611,177 +1611,186 @@
    "id": "x3",
    "name": "Eastern birds, pairs and big table",
    "year": 2022,
-   "switch": "off by default",
+   "switch": "off by default; the pair map has its own switch (2 players); 6 and 7 players appear when it is on",
    "items": [
     {
      "what": "Bird cards",
      "published": 90,
-     "ours": 0,
-     "state": "missing",
+     "ours": 90,
+     "state": "in",
      "source": "LIST"
     },
     {
-     "what": "Bonus cards (3 are reprints of the base name-word cards; one source says 13)",
-     "published": 14,
-     "ours": 0,
-     "state": "missing",
+     "what": "Bonus cards (11 new; 3 are reprints of the base name-word cards, which already carry all words)",
+     "published": "11 new, 3 reprints",
+     "ours": "11 new, 3 reprints",
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Pair map with big-table goal board on the back",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Pair-mode goal tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Pair-mode map tokens (15 each)",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
+     "ours": 30,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Big-table turn dial",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "the page moves the turn on; no dial is drawn (B122 B123)"
     },
     {
      "what": "Food dice",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Dice feeder",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Card tray",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Player mats",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Action cubes",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": "one set each",
+     "state": "ours",
+     "source": "LIST",
+     "note": "cubes for 7 players"
     },
     {
      "what": "Egg pieces",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": "unlimited",
+     "state": "ours",
+     "source": "LIST",
+     "note": "drawn eggs"
     },
     {
      "what": "Food tokens",
      "published": 81,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": "unlimited",
+     "state": "ours",
+     "source": "LIST",
+     "note": "screen counters"
     },
     {
      "what": "First player token",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Reference tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "our rules pages"
     },
     {
      "what": "Score pad",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "the live table has a line for the map"
     },
     {
      "what": "Pair-mode learner guides",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "one hint when the map first lies there and a rules page; no guided game on the map"
     },
     {
      "what": "Solo rival cards",
      "published": 10,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "part",
+     "source": "BOOK",
+     "note": "the rival plays with its base cards here; the 10 cards of this box could not be read"
     },
     {
      "what": "Solo-only pair-mode card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "part",
+     "source": "BOOK",
+     "note": "the token search order follows the book, the drawn habitat and kind are thrown by the page (B144)"
     },
     {
      "what": "Solo-only bonus cards",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Solo summary cards",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the rules page of the Flock"
     },
     {
      "what": "Solo tracker cards (round and map)",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "kept by the page"
     },
     {
      "what": "The pair-mode goals and map spaces",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "searched the online rule page and the publisher FAQ: not listed"
+     "published": "12 goals, 36 spaces",
+     "ours": "12 goals, 36 spaces",
+     "state": "in",
+     "source": "LIST"
     },
     {
      "what": "New bonus card conditions and how many birds carry each power",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "appendix not found; online rule page lists none"
+     "published": "card table",
+     "ours": "card table",
+     "state": "in",
+     "source": "LIST"
     }
    ],
    "rules": [
@@ -1789,183 +1798,183 @@
      "rule": "Base box needed",
      "change": "This box plays alone for 1-2, or mixes with base and other boxes",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B101",
      "source": "LIST"
     },
     {
      "rule": "Set-up goal tiles",
      "change": "Pair mode (exactly 2): 4 of 6 pair goals replace the 4 goal tiles",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B103",
      "source": "LIST"
     },
     {
      "rule": "Play a bird",
      "change": "Pair mode: each player covers the 15 bird spaces with map tokens; playing a bird places one on a free map space",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B104",
      "source": "LIST"
     },
     {
      "rule": "Play a bird",
      "change": "Map space must match the row's region and one of: nest type (wild nest fits), a food actually spent (2-for-1 counts as the food needed), wing width 50 cm or more / under 50",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B104 B105",
      "source": "LIST"
     },
     {
      "rule": "Feeder and tray resets",
      "change": "One token per space; if you cannot or will not place, use the reset space; later you may take it back to reset tray or feeder",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B106 B107",
      "source": "LIST"
     },
     {
      "rule": "Gains come from actions",
      "change": "Some spaces give an egg, a card or a die when used",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B108",
      "source": "LIST"
     },
     {
      "rule": "Place goals",
      "change": "Pair goals: only the leader scores; second scores 0 and takes the first-player token next round; on a tie both score and the token goes to the one without it",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B109 B110",
      "source": "LIST"
     },
     {
      "rule": "Final score",
      "change": "Game end: 1 point per token in your largest connected group on the map",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B111",
      "source": "LIST"
     },
     {
      "rule": "One token per bird",
      "change": "With x1: double-counting birds place 2 tokens on different spaces",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B113",
      "source": "LIST"
     },
     {
      "rule": "Sets mix freely",
      "change": "Pair goals are only for pair mode; any birds and bonus cards may be used with it; pair mode is optional at 2",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B103 B115",
      "source": "LIST"
     },
     {
      "rule": "1-5 players",
      "change": "Big table (6-7): two groups (3+3 or 3+4), fixed for the game, seats set by the dial",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B121",
      "source": "LIST"
     },
     {
      "rule": "One deck, tray, feeder",
      "change": "Each group has its own half deck, tray and feeder with 5 dice (with x2: 2 new dice and 3 old per feeder)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B121 B126 B128",
      "source": "LIST"
     },
     {
      "rule": "Turns clockwise",
      "change": "Two players take turns at once; the dial moves when both finish",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B122",
      "source": "LIST"
     },
     {
      "rule": "Two active players",
      "change": "7 players: in rounds 2 and 4 one player takes a last turn alone, and paired turns resolve one after the other",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B123",
      "source": "LIST"
     },
     {
      "rule": "Pink powers",
      "change": "Pink powers never fire for an active player but any active player can trigger them",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B124",
      "source": "LIST"
     },
     {
      "rule": "All players",
      "change": "All-player powers affect the whole table, the other active player after their turn; dice and tray powers only your group",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B125 B126",
      "source": "LIST"
     },
     {
      "rule": "Goal ties skip places",
      "change": "One bonus deck without the person-name card; shared goal board on the back of the map; goal ties are friendly (next place still paid)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B127",
      "source": "LIST"
     },
     {
      "rule": "Big-table goal board points",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "picture on the board; not in the online rule page"
+     "state": "in",
+     "test": "tests/box-rules.js B127",
+     "source": "LIST"
     },
     {
      "rule": "Base word cards",
      "change": "Name-word bonus cards are reprinted with fuller text; leave out the base person-name card when mixing",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B129",
      "source": "LIST"
     },
     {
      "rule": "Power kinds",
      "change": "New power shapes: players may pay, discard, tuck or store to join your power; give a card to draw; others keep a drawn card only if it matches; borrow another player's bonus cards or a power from a tray bird",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B131 B133 B134 B135 B137",
      "source": "BOOK"
     },
     {
      "rule": "Solo rival",
      "change": "Solo: rival plays both board types, places pair tokens by map order, gets tokens when your power gives it something; at end 1 egg per 5/4/3 tokens by level",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B143 B144",
      "source": "BOOK"
     },
     {
      "rule": "Solo rival",
      "change": "Solo variant: rival hoard tokens per resource (other weights) instead of the token store",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "tests/box-rules.js B143",
+     "source": "BOOK",
+     "note": "the stored tokens are in; the other count (hoard) is not offered"
     },
     {
      "rule": "Unused nectar is discarded",
      "change": "With x2: nectar may be stored where a bird stores any food and is not thrown away",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B145",
      "source": "LIST"
     }
    ]
@@ -2104,119 +2113,127 @@
    "id": "x6",
    "name": "Southern Garden hummingbirds",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "off by default; two switches of its own: without the hummingbirds, one turn less per round",
    "items": [
     {
      "what": "Bird cards (89 of them work without the small birds)",
      "published": 111,
-     "ours": 0,
-     "state": "missing",
+     "ours": 111,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Hummingbird mini cards",
      "published": 40,
-     "ours": 0,
-     "state": "missing",
+     "ours": 40,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Shared garden board",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Player mat overlays",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Hummingbird track boards",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Track tokens",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
+     "ours": 25,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Bonus cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Goal tiles, two-sided",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "part",
+     "source": "LIST",
+     "note": "8 of the 10 goals are in; what stands on the fifth tile could not be read in a public source"
     },
     {
      "what": "Egg pieces",
      "published": 15,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": "unlimited",
+     "state": "ours",
+     "source": "LIST",
+     "note": "drawn eggs"
     },
     {
      "what": "Solo hummingbird cards",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "ours",
+     "source": "LIST",
+     "note": "12 cards of our own that do the same work: the printed ones could not be read (B176)"
     },
     {
      "what": "Solo summary cards",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "our rules page of the Flock"
     },
     {
      "what": "Solo bonus card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Solo tracker card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "kept by the page"
     },
     {
      "what": "Solo scoring cards",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "kept by the page"
     },
     {
      "what": "Reference tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "our rules pages"
     },
     {
      "what": "Score pad",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "ours",
+     "source": "LIST",
+     "note": "the live table has a line for the hummingbirds"
     },
     {
      "what": "Extra nectar tokens",
@@ -2228,11 +2245,11 @@
     },
     {
      "what": "Card lists: benefits on the small cards, bonus and goal conditions, bird powers",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
+     "published": "card table",
+     "ours": "card table",
+     "state": "in",
      "source": "LIST",
-     "note": "searched store page, publisher page and five reviews; the rule book download is a 7 GB archive that did not reach it"
+     "note": "the printed marks were known for 2 sides of the track board; both are used"
     }
    ],
    "rules": [
@@ -2240,90 +2257,88 @@
      "rule": "Base box",
      "change": "Needs the base box, or x3 alone",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B151 B164",
      "source": "LIST"
     },
     {
      "rule": "Set-up",
      "change": "Set-up: 5 small birds face up in the garden; small birds gained in set-up give no benefit",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B151",
      "source": "LIST"
     },
     {
      "rule": "Player mat",
      "change": "Each player takes a track board (5 family tracks) and a mat overlay with 1 extra space per habitat",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B151 B158",
      "source": "LIST"
     },
     {
      "rule": "Turn ends when the cube reaches the left end",
      "change": "After the row and its powers you must attract (space empty) or release (space full) a small bird",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B152",
      "source": "LIST"
     },
     {
      "rule": "Row rewards",
      "change": "Attract: put a garden bird on the space and take its benefit (card, nectar, egg) or a track step",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B152 B153 B154",
      "source": "FORUM"
     },
     {
      "rule": "Row rewards",
      "change": "Release: return the bird to an empty garden space or on top of another; advance the track of the returned bird or of the covered one",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B155",
      "source": "FORUM"
     },
     {
      "rule": "Row rewards",
      "change": "Passing a mark on a track grants one more attract or release, every time it is passed going up; never going down",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B156",
+     "source": "BOOK"
     },
     {
      "rule": "Tracks",
      "change": "A full track passes further steps to another track",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B157",
      "source": "FORUM"
     },
     {
      "rule": "Powers act on the used row",
      "change": "Card powers that attract or release may target any row",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B166",
+     "source": "BOOK"
     },
     {
      "rule": "Tray refill",
      "change": "Garden refills at the end of each turn and is fully replaced at round end",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B154",
      "source": "FORUM"
     },
     {
      "rule": "Final score",
      "change": "Game end: each track scores where its token stands (from -3 to 10)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B158",
      "source": "FORUM"
     },
     {
@@ -2331,83 +2346,78 @@
      "state": "not public",
      "test": "",
      "source": "FORUM",
-     "note": "picture on the board; reviews give only the range"
+     "note": "point steps and marks of 2 track sides are in; other sides and a bonus printed for the end of a round are not public"
     },
     {
      "rule": "Only mat birds count",
      "change": "Small birds are birds for goals and bonus cards such as beak direction",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B159",
      "source": "FORUM"
     },
     {
      "rule": "Empty spaces",
      "change": "Empty small-bird spaces count for powers about empty spaces but not for \"leftmost empty space\"",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B160",
+     "source": "BOOK"
     },
     {
      "rule": "5 columns",
      "change": "Full-column goals count the small-bird column",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B160",
+     "source": "BOOK"
     },
     {
      "rule": "Food types",
      "change": "Nectar is wild food here; no majority points for spent nectar and no nectar dice",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B161",
      "source": "FORUM"
     },
     {
      "rule": "8,7,6,5 actions",
      "change": "Optional: everyone gives up 1 action cube to keep the game short",
      "kind": "removes",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B163",
+     "source": "BOOK"
     },
     {
      "rule": "One deck",
      "change": "The box can be played without the small-bird part; birds that need it are discarded and redrawn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B164",
+     "source": "BOOK"
     },
     {
      "rule": "Pair map and big table",
      "change": "With x3: attracting gives no pair-map token; the 6-7 player mode is not supported",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "from the publisher page"
+     "state": "in",
+     "test": "tests/box-rules.js B164 B165",
+     "source": "BOOK"
     },
     {
      "rule": "Final score",
      "change": "With x2: both nectar rules meet; no score pad covers both",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B162",
      "source": "FORUM"
     },
     {
      "rule": "Solo rival",
      "change": "Solo adds 12 small cards that act only on the small birds",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tests/box-rules.js B176",
      "source": "LIST"
     }
    ]

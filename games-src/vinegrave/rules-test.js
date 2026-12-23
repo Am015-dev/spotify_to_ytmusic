@@ -1,12 +1,13 @@
 // Whole AI games at every player count and alone, with the invariants checked after every move. The single rules are in logic-test.js.
-// node rules-test.js [games] [from] [box]  box = x4 (its cards), leaders, mimic, ember, red, x4all (everything of the box); from = the first game number, to run parts side by side
+// node rules-test.js [games] [from] [box]  box = x4 (its cards), leaders, mimic, ember, red, x4all (everything of the box), goals, fierce, x3all (the solo add-ons); from = the first game number, to run parts side by side
 const VG = require('./src/engine.js'), VAI = require('./src/ai.js'), V = VG.V;
 let fails = 0; const ok = (c, msg) => { if (!c) { fails++; console.log('FAIL', msg); } };
 // ---- full games
 const N = +process.argv[2] || 60; let stuck = 0, illegal = 0, errs = 0, games = 0; const tot = {}, len = [], wins = {};
-const BOXES = { x4: g => ({ x4: true }), leaders: g => ({ leaders: true }), mimic: g => ({ track: 'mimic' }), ember: g => ({ track: 'ember' }), red: g => ({ x4: true, red: true }), x4all: g => ({ x4: true, leaders: [V.LEADS[g % 6]], track: ['mimic', 'ember'][(g >> 2) % 2], red: g % 3 === 0 }) }, BOX = process.argv[4], byLead = {};
+const BOXES = { x4: g => ({ x4: true }), leaders: g => ({ leaders: true }), mimic: g => ({ track: 'mimic' }), ember: g => ({ track: 'ember' }), red: g => ({ x4: true, red: true }), goals: g => ({ goals: 2 + g % 3, goalTop: g % 2 === 0 }), fierce: g => ({ fierce: true, rivalLevel: 5 + g % 6 }), x3all: g => ({ goals: 3, fierce: true, rivalLevel: 5 + g % 6 }), x4all: g => ({ x4: true, leaders: [V.LEADS[g % 6]], track: ['mimic', 'ember'][(g >> 2) % 2], red: g % 3 === 0 }) }, BOX = process.argv[4], byLead = {};
+const SOLO = { goals: 1, fierce: 1, x3all: 1 };   // the solo add-ons: every game is played alone
 const FROM = +process.argv[3] || 0; for (let g = FROM; g < FROM + N; g++) {
-  const np = [1, 2, 3, 4][g % 4], solo = np === 1, lv = ['easy', 'normal', 'hard'];
+  const np = SOLO[BOX] ? 1 : [1, 2, 3, 4][g % 4], solo = np === 1, lv = ['easy', 'normal', 'hard'];
   const seats = Array.from({ length: np }, (_, i) => ({ name: 'P' + i, ai: lv[(g + i) % 3] }));
   const G = VG.newGame(Object.assign({ np, seed: 1000 + g, side: g % 8 < 4 ? 1 : 2, seats, solo, rivalLevel: lv[g % 3] }, BOX ? BOXES[BOX](g) : {})); let steps = 0;
   while (G.phase === 'play' && steps < 3000) {

@@ -1,5 +1,6 @@
 /* The Sleepers as a children's picture book: soft paint, sponge shading, pencil marks, paper grain, no ink outline. storySVG(id, mood), mood = sleep | grump | happy (a Gem = a mug of cocoa).
-   Picture 200 x 232. The filters are heavy: the pictures are made into webp files once, the game never draws them live. SAMPLE: not wired into the build yet. */
+   Picture 200 x 232. The filters are heavy: the pictures are made into webp files once, the game never draws them live (make-pictures.js).
+   More creatures: story-base.js, story-later.js, added with STORY.add(id, def); def.back(m) is painted between the bed and the creature. */
 var STORY = (function () {
   var n = 0, PEN = '#5a4038';
   function pa(d, f, x) { return '<path d="' + d + '" fill="' + f + '"' + (x || '') + '/>'; }
@@ -124,7 +125,8 @@ var STORY = (function () {
     '<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="4" seed="2"/><feColorMatrix values="0 0 0 .62 .2  0 0 0 .62 .2  0 0 0 .62 .19  0 0 0 0 1" result="g"/><feBlend in="g" in2="d" mode="soft-light" result="p"/><feTurbulence type="fractalNoise" baseFrequency=".012 .09" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 .7 .16  0 0 0 .7 .16  0 0 0 .7 .16  0 0 0 0 1" result="k"/><feBlend in="k" in2="p" mode="soft-light" result="q"/><feComposite in="q" in2="d" operator="in"/></filter></defs>';
   function svg(id, m) {
     n = 0; var d = B[id], wc = d[{ sleep: 'night', grump: 'day', happy: 'late' }[m]];
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 200 232" width="800" height="928">' + DEFS + '<g filter="url(#page)">' + room(m, wc) + bed(m, d.wood, d.pil || ['#fbf1dc', '#c9b7c4']) + d.draw(m) + (m === 'sleep' ? quilt(m, d.q) + d.last(m) : quilt(m, d.q) + d.over(m)) + '</g></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 200 232" width="800" height="928">' + DEFS + '<g filter="url(#page)">' + room(m, wc) + bed(m, d.wood, d.pil || ['#fbf1dc', '#c9b7c4']) + (d.back ? d.back(m) : '') + d.draw(m) + (m === 'sleep' ? quilt(m, d.q) + d.last(m) : quilt(m, d.q) + d.over(m)) + '</g></svg>';
   }
-  return { svg: svg, ids: Object.keys(B) };
+  return { svg: svg, ids: function () { return Object.keys(B); }, add: function (id, d) { B[id] = d; },
+    k: { pa: pa, S: S, L: L, E: E, g: g, blush: blush, eyes: eyes, star: star, hand: hand, pj: pj, sleeves: sleeves, mug: mug, steam: steam, z: z } };
 })();

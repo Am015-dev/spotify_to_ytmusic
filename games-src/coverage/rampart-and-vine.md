@@ -235,7 +235,7 @@
 | Sprite | adds: +1 at the start of your turn if still beside yours; +3 to you when that follower's feature is scored; its tile is closed to the wyrm | in | x7-test.js |
 | Tile kinds | adds: Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart | in | game/geo-exp-test.js |
 | With x3 | combination: Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog | in | x7-test.js |
-| With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | missing |  |
+| With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | in | x9-test.js |
 | With x17 | combination: The wyrm cannot eat keep figures; the sprite may join one and scores as usual | missing |  |
 | With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | missing |  |
 
@@ -257,21 +257,21 @@
 | With x1 | combination: May be joined to one long river with one source and one pond | missing |  |
 | With x7 | combination: The wyrm starts on the volcano pond | missing |  |
 
-### Watch keeps and hostages (2006, off by default): not started
+### Watch keeps and hostages (2006, off by default (More players and boxes)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Land tiles with a tower base | 18 | 0 | missing | BOOK |
-| Tower floors | 30 | 0 | missing | BOOK |
-| Tile-dispenser tower | 1 | 0 | missing | BOOK |
+| Land tiles with a tower base | 18 | 18 | in: faces read from public pictures; x9-test.js | BOOK |
+| Tower floors | 30 | 30 | in: shared out by number of players (2 x 10, 3 x 9, 4 x 7, 5 x 6, 6 x 5), at most 30; x9-test.js | BOOK |
+| Tile-dispenser tower | 1 | 0 | ours: the tile pile with its number at the top of the screen does this job | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6) | missing |  |
-| Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | missing |  |
-| Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | missing |  |
-| Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | missing |  |
-| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | missing |  |
+| Set-up | adds: Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6) | in | x9-test.js |
+| Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | in | x9-test.js |
+| Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | in | x9-test.js |
+| Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | in | x9-test.js |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | part: champion on a tower, abbot and champion can be taken, mason and hog not: in; cart, reeve and granary come with x11, keeps with x17 | x9-test.js |
 | With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | missing |  |
 
 ### Magazine river set (second publisher) (2006, off by default): not started

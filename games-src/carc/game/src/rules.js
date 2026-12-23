@@ -61,7 +61,7 @@ const PAGES=[
    ['line','Pick 1 to 3 rivals, and Easy, Normal or Hard. Up to 6 players and more people: More players and boxes.'],
   ['row',pc('meeple'),'Seven followers','Each player, and 0 points.'],
   ['row',tl('BA_RCr'),'Start tile','A town side and a straight road. It lies in the middle. The base game has 72 tiles.'],
-  ['table',[['Switch','Adds'],['Abbot','Your abbot and 8 gardens'],['River','12 tiles'],['Taverns','18 tiles'],['Merchants','24 tiles'],['Crown','5 tiles'],['Wyrm','30 tiles']]]]},
+  ['table',[['Switch','Adds'],['Abbot','Your abbot and 8 gardens'],['River','12 tiles'],['Taverns','18 tiles'],['Merchants','24 tiles'],['Crown','5 tiles'],['Wyrm','30 tiles'],['Towers','18 tiles']]]]},
  {id:'river',title:'The River',blocks:[
   ['row',tl('RI_s'),'Spring','It takes the place of the start tile.'],
   ['row',tl('RI_1_II'),'River tiles first','Each one carries the river on from its open end. The lake comes last.'],
@@ -91,13 +91,24 @@ const PAGES=[
    ['row',()=>xpSvg('gate'),'Gate','Your follower may go to any free, unfinished place in the valley.'],
    ['row',()=>xpSvg('sprite'),'Sprite','Instead of a figure, stand it beside your follower. 1 point at each start of your turn, 3 when that place scores. The wyrm cannot enter its tile.'],
    ['line','A mason or hog goes home when the last follower there leaves.']]},
-  {id:'special',title:'Special cases',blocks:[
+   {id:'towers',title:'Watch towers',blocks:[
+    ['line','18 more tiles with a stone base.'],
+    ['row',tl('TW_CccR'),'Build','Instead of a figure, put a floor on any free base or tower.'],
+    ['row',pc('meeple'),'Take','Then you may take one follower from the tower\'s tile or in a straight line, as many tiles away as the tower is high.'],
+    ['row',pc('meeple'),'On top','A follower on a tower closes it until the end.'],
+    ['line','Floors for each player: 10 with 2 players, 9 with 3, 7 with 4, 6 with 5, 5 with six.']]},
+   {id:'prisoners',title:'Prisoners',blocks:[
+    ['row',pc('meeple'),'Take','A rival\'s follower stays with you as a prisoner. Your own just comes home.'],
+    ['line','If two players hold one of each other, both go home at once.'],
+    ['row',pc('meeple'),'Buy back','On your turn, pay 3 points to the captor. Your follower is freed.'],
+    ['note','Masons and hogs cannot be taken. The sprite does not help here.']]},
+   {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
    ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box and the wyrm box are in.'],
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box and the tower box are in.'],
    ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],

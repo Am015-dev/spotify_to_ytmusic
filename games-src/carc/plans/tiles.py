@@ -55,6 +55,28 @@ TW_RR|tw|Two lanes meet at a tower base|1|FFRR||2 3|012347 56|base=m
 TW_RRR|tw|Three lanes meet at a tower base|1|RRFR||0 1 3|07 12 3456|base=m
 TW_RrRr|tw|Two bends, tower base|1|RRRR||03 12|07 1256 34|base=f1
 TW_RRRR|tw|Four lanes meet at a tower base|1|RRRR||0 1 2 3|07 12 34 56|base=m
+AB_Cccc_pp|ab|Great town (two banners)|1|CCCC|0123pp|||
+AB_CcCcp|ab|Two towns cross, the wall bridge bears a banner|1|CCCC|02p 13||in01 in01 in01 in01|over=0
+AB_CcCp|ab|Town band and a wall bridge from the east (banner)|1|CCCF|02 1p||67t01 in01 in01|over=1
+AB_CCRR|ab|Two town edges, each with a lane to its gate|1|CCRR|0 1|3 2|7 56t01 4|
+AB_Cp|ab|Wide town (banner), three fields apart|1|CFFF|0p||23 45 67|wide=1
+AB_CR|ab|Town edge with a lane from the west|1|CFFR|0|3|23456 7|
+AB_CRr|ab|Road touching a town, bending south|1|CFRR|0|23|7 234 56|touch=1
+AB_CRcRp|ab|Town band (banner), the road goes under it|1|CRCR|02p|13|67 2 3|halft=1
+AB_CrR|ab|Road from the east touching a town, bending south|1|CRRF|0|12|2 34 567|touch=1
+AB_R|ab|Lane to a lone house|1|FFFR||3|01234567|
+AB_RRR|ab|Three roads round a well|1|FRRR||123|0127 34 56|well=1
+AB_LRRRR|ab|Priory at four roads|1|RRRR||0 1 2 3|07 12 34 56|mon=1
+SP_Cccc_b|sp|Bazaar inside a great town|2|CCCC|0123|||baz=1
+SP_CCCR|sp|Three town edges, a lane to the south gate|1|CCCR|0 1 2|3|7t012 6|
+SP_CFc_b|sp|Bazaar inside a town band|1|FCFC|13||01 45|baz=1
+SP_CFcM|sp|Priory inside a town band|1|FCFC|13||01 45|mon=1 min=1
+SP_CFR_b|sp|Town edge, lane to a bazaar|1|CFRF|0|2|234567|baz=1
+SP_CFRFx|sp|Slanting town, lane to its wall|1|CFRF|0|2|23 4 567|slant=1
+SP_F_b|sp|Bazaar in the fields|1|FFFF|||01234567|baz=1
+SP_R_b|sp|Lane to a bazaar|1|FFRF||2|01234567|baz=1
+SP_RFR_b|sp|Two roads meet at a bazaar|2|RFRF||0 2|1234 0567|baz=1
+SP_RFrM|sp|Priory above a straight road|1|FRFR||13|0127 3456|mon=1 side=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -67,8 +89,11 @@ for l in T.strip().split('\n'):
     for t in R.split(): o['R'].append({'e': [int(x) for x in t]})
     for t in F.split():
         if t.startswith('in'): o['F'].append({'h': [], 'ac': [int(x) for x in t[2:]], 'in': 1}); continue
+        t, _, more = t.partition('t')   # "56t01": also touches towns 0 and 1 (seen on the picture)
         h = [int(x) for x in t]
-        o['F'].append({'h': h, 'ac': [k for k, d in enumerate(o['C']) if any(q in h for sd in d['e'] for q in ((2*sd+7) % 8, (2*sd+2) % 8))]})
+        o['F'].append({'h': h, 'ac': [k for k, d in enumerate(o['C']) if any(q in h for sd in d['e'] for q in ((2*sd+7) % 8, (2*sd+2) % 8)) or str(k) in more]})
+    if i == 'AB_Cp':
+        for f in o['F']: f['ac'] = [0]
     if i in ('KR_CcRR', 'TW_CcRF'):   # the corner town reaches the far corner of the tile, so every field beside a lane touches it
         for f in o['F']: f['ac'] = [0]
     for q in fl.split():
@@ -79,10 +104,11 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
+assert cnt('baz', 'sp') == 8
 assert (cnt('vol'), cnt('wyr'), cnt('gate'), cnt('lady')) == (6, 12, 6, 6)
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))

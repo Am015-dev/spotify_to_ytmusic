@@ -43,9 +43,9 @@ counted by type, tag, price, points and requirement. No text was copied. Tests: 
 - The map, space by space: a public search confirmed the reserved city and the steel, titanium and card bonuses in general, but gave no picture or
   row-by-row description. The layout is taken from PLAY-STARTS.md as written.
 
-## Not built (say so on the rules page)
-- Expansions, other maps, card sets of later boxes.
-- The game without company cards where everybody starts with 1 production of each kind.
+## Extra boxes
+- Built, each behind its own switch: x2 to x7 (EXPANSION-RULES.md, coverage.json, tests in game/boxes-test.js). Not built: x1, x8 to x11.
+- Data: data/ext.py writes ext.json, game/gen-data.py makes one game/src/data-<box>.js for each box.
 
 ## How every sentence is kept true
 Card sentences are rendered from the effect data (data/deck.py); `rules-test.js` reads each sentence, plays the card and compares.

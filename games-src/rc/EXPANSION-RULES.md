@@ -70,6 +70,13 @@ Book: every mood -1. Finds: 2 fur with a knife; weapon +2 with a knife; 1 food a
 
 ## x2, The Whispering Dark (2019)
 
+Not built. All cards can be read in public pictures (French), so nothing has to be guessed. Work order for whoever builds it:
+1. *Horror mode* for the islands of the base box: sanity track, magic weapon, stone, the 9 castaways as cards with helper sides, new die sides, 60 surprise cards, 27 madness cards, 48 mornings, 24 mystery cards, 10 cultists, 8 conditions, 3 wrecks, local guide. One switch, not together with the other boxes (the book advises against it).
+2. The two single scenarios (convicts; five lairs).
+3. The campaign of five with its diary, 34 mornings, 17 pieces of equipment, new lands.
+Useful from the other boxes: `XPARTS` with `b` (box), marks on jobs and lands (`ship.js`), `story()` and the branching leaflet (`driftwood-letters.js`), rules of an island as flags of `SCENARIOS[k]` and hooks of `SCEN[k]` (`driftwood-isles.js`).
+
+
 The book advises against using it with any other expansion.
 - 9 castaways as cards (2 skills; the other side is a helper: 1 skill once a day for 1 sanity). Dead or mad: go on as a helper; no helper left: lost. Dead: morale -2. Mad: the 3 madness cards of that castaway go into the adventure piles.
 - *Sanity* track beside life; its arrow puts a breakdown token on the night: before eating lose 2 resources or tokens, else all lose sanity. Stickers: 5 new die sides (1 sanity; 1 white paint stops it). Madness tokens on the adventure piles, delusion tokens (each sanity loss +1), 8 condition cards, one each.

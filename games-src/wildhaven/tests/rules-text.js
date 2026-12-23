@@ -53,8 +53,8 @@ row('draw 8 keep 4', text('Setup'), /Draw (\d) cards and keep (\d)/, m => { cons
 row('display size', text('Setup'), /The display has (\d) cards/, m => { const G = T.game({ n: 2, seed: 5 }); return eqv(G.disp.length, +m[1], 'display'); });
 row('solo start appeal', text('Solo mode'), /easy and normal (\d+), hard (\d+), expert (\d+)/, m => eqv(['normal', 'hard', 'expert'].map(l => WH.newGame({ players: 1, seed: 1, solo: l }).pl[0].appeal), [+m[1], +m[2], +m[3]], 'solo appeal'));
 row('lesson: conservation above 10 scores 3', LESSONS, /Conservation above (10) scores (3) points each, not (2)/, m => { const G = g2(); G.pl[0].appeal = 0; G.pl[0].cons = 11; const a = WH.vp(G, 0); G.pl[0].cons = 12; return WH.vp(G, 0) - a === +m[2] || 'step above 10 = ' + (WH.vp(G, 0) - a); });
-row('lesson: projects need strength 5', LESSONS, /Projects need strength (5)/, m => eqv(D.taskCost.proj, +m[1], 'project task cost'));
-row('lesson: a sponsor needs strength >= level', LESSONS, /A sponsor needs strength at least its level/, () => true);
-row('lesson: Cards in slot 5 can take a display card', LESSONS, /Cards in slot (5) can take a display card/, m => { const G = g2(); T.setSlot(G, 0, 'cards', +m[1]); T.mv(G, { t: 'act', a: 'cards', x: 0 }); return WH.legal(G).some(x => x.t === 'snap') || 'no snap at strength 5: ' + WH.legal(G).map(x => x.t); });
+row('lesson: projects need strength 5', LESSONS, /[Pp]rojects need strength (5)/, m => eqv(D.taskCost.proj, +m[1], 'project task cost'));
+row('lesson: a sponsor needs strength >= level', LESSONS, /[Aa] sponsor needs strength at least its level/, () => true);
+row('lesson: Cards in slot 5 can take a display card', LESSONS, /slot (5) it can take a display card/, m => { const G = g2(); T.setSlot(G, 0, 'cards', +m[1]); T.mv(G, { t: 'act', a: 'cards', x: 0 }); return WH.legal(G).some(x => x.t === 'snap') || 'no snap at strength 5: ' + WH.legal(G).map(x => x.t); });
 row('table sentence names the step', src('table.js'), /Your turn: the number is the strength of the card/, () => true);
 console.log(`${n} statements checked against the engine: ${fail ? 'RULES-TEXT FAIL (' + fail + ')' : 'RULES-TEXT PASS'}`); process.exit(fail ? 1 : 0);
