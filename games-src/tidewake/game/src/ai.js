@@ -6,12 +6,12 @@
 //    over the rolls that happen before my next turn; a held Deck Cannon / Rift Gate softens the risk
 //  * edges are avoided; safe options for the next turn are counted from my remaining tiles (normal) and, for hard, also the odds that the tile I
 //    draw gives a safe option, plus a one-turn look-ahead and a push on rivals toward the edge
-// easy: often picks a random non-suicidal move, ignores monster risk, few guessed futures. normal and hard: the best tiles tried in 24 and 48 guessed futures.
+// easy: often picks a random non-suicidal move, ignores monster risk, few guessed futures. normal and hard: the best tiles tried in 72 and 96 guessed futures.
 const AILV={easy:{noise:30,rnd:.45,rk:0,mob:2,look:0,kill:250,push:0,draw:0},normal:{noise:4,rnd:.2,rk:420,mob:7,look:0,kill:320,push:0,draw:1},hard:{noise:0,rnd:0,rk:420,mob:7,look:0,kill:380,push:0,draw:1,mc:40}};
 // careless captains: 'c35' plans like the hard computer, but in 35 of 100 moves it lays the poorest tile it is allowed to lay
 for(let c=0;c<=100;c+=5)AILV['c'+c]=Object.assign({},AILV.hard,{noise:3,mc:c<=10?40:0,bl:c/100});
 // plays ahead (playAhead below): roll guessed futures for the top tiles, each far rounds long. Set after the c levels, so the Journey's captains stay as they were
-Object.assign(AILV.easy,{rnd:.3,roll:8,top:12,far:3});Object.assign(AILV.normal,{rnd:0,noise:0,kill:380,roll:24,top:12,far:3});Object.assign(AILV.hard,{mc:0,roll:48,top:12,far:3});
+Object.assign(AILV.easy,{rnd:.3,roll:8,top:12,far:3});Object.assign(AILV.normal,{rnd:0,noise:0,kill:380,roll:72,top:12,far:2});Object.assign(AILV.hard,{mc:0,roll:96,top:12,far:2});
 let AISALT=12345;function setAiSeed(s){AISALT=s>>>0}
 function mkRng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function kHash(K){let h=AISALT^(K.seat*2654435761);const mix=x=>{h=Math.imul(h^x,2246822519)>>>0;h^=h>>>13};mix(K.turn);mix(K.sp);mix(K.mons.length);
@@ -130,13 +130,13 @@ function anyMove(rng){const s=sideToAct();if(G.q)return {a:'q',i:Math.floor(rng(
       if(!o||o.st==='edge'||o.st==='mon'||w.coll.includes(s))continue;const m={a:'place',t,r,s};if(!near)return m;
       for(const i in w.res)if(+i!==s&&(w.res[i].st==='edge'||w.res[i].st==='mon'))return m;calm=calm||m}}
   if(calm)return calm;const l=genMoves(G,s);return l[Math.floor(rng()*l.length)]}
-function playAhead(K,seat,mv,sc,L,rng){const top=mv.map((m,i)=>i).sort((a,b)=>sc[b]-sc[a]).slice(0,L.top),won=top.map(()=>0),real=G,script=TUT,near=K.turn+L.far*K.np;
+function playAhead(K,seat,mv,sc,L,rng){const top=mv.map((m,i)=>i).sort((a,b)=>sc[b]-sc[a]).slice(0,L.top),won=top.map(()=>0),real=G,script=TUT,near=K.turn+L.far*K.np,rolls=Math.max(8,Math.round(L.roll*3/Math.max(3,K.np)));let go=top.map((m,k)=>k);
   const rec=UI.rec,sail=UI.sailInfo;TUT=null;UI.rec=null;UI.sailInfo=null;   // a guess uses up no scripted dice of a lesson and shows nothing on the chart
-  try{for(let n=0;n<L.roll;n++){const w=JSON.stringify(guess(K,rng));
-    top.forEach((mi,k)=>{G=JSON.parse(w);runMove(mv[mi],seat);let g=0;while(!G.over&&G.ships[seat].alive&&G.turn<near&&g++<200)runMove(anyMove(rng),sideToAct());
+  try{for(let n=0;n<rolls;n++){const w=JSON.stringify(guess(K,rng));if(n===Math.ceil(rolls/3))go=go.sort((a,b)=>won[b]-won[a]).slice(0,5);   // the clearly worse tiles drop out
+    go.forEach(k=>{const mi=top[k];G=JSON.parse(w);runMove(mv[mi],seat);let g=0;while(!G.over&&G.ships[seat].alive&&G.turn<near&&g++<200)runMove(anyMove(rng),sideToAct());
       const up=G.ships.filter(s=>s.alive&&!mineTeam(K,s.i)).length;won[k]+=G.over?((G.over.win||[]).includes(seat)?1:0):G.ships[seat].alive?1/(up+1):0})}}
   finally{G=real;TUT=script;UI.rec=rec;UI.sailInfo=sail}
-  let b=0;for(let k=1;k<top.length;k++)if(won[k]>won[b])b=k;return mv[top[b]]}
+  let b=go[0];for(const k of go)if(won[k]>won[b])b=k;return mv[top[b]]}
 function aiMove(seat,lv){return decide(knowledge(seat),seat,lv||(G&&G.seats[seat]&&G.seats[seat].lv)||'normal')}
 function aiStep(force){if(!G||G.phase==='over')return null;const s=sideToAct();if(s<0)return null;if(G.seats[s].human&&!force)return null;const m=aiMove(s);return m?{seat:s,m}:null}
 // ---------- honest risk: the chance a leviathan sinks or blocks this junk before its next turn ----------

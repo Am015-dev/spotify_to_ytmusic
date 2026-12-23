@@ -280,3 +280,5 @@ html.ph-w .ph-start .ps-ctl .pb{min-width:120px}html.ph-w .ph-start .ps-ctl .pb.
 .onum{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffc53d;color:#10262d;border:1px solid #10262d;font:800 13px/16px var(--fb);text-align:center;box-sizing:border-box}html.ph-w .onum{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:21px;line-height:32px}
 [data-qkind=gateWake] .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}[data-qkind=gateWake] .opts .btn{padding:4px 2px;line-height:1.1}
 [data-qkind=gatePlace] .opts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}[data-qkind=gatePlace] .opts .btn{padding:0;border:0!important;background:none!important;box-shadow:none;min-height:0}[data-qkind=gatePlace] .opts img{display:block;width:100%;max-width:92px;margin:auto;border-radius:8px}
+html:not(.ph-w) #sealine{white-space:normal;width:190px;padding:7px 10px;text-align:center;font-size:17px}
+@media (max-height:619px) and (orientation:portrait){html:not(.ph-w) #sealine{width:156px;font-size:16px;padding:5px 8px}}
