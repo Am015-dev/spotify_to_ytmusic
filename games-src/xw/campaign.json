@@ -250,7 +250,7 @@
     "emoji": "",
     "cast": "slate",
     "personality": "Two drones flying in a loose pair; they rarely cover each other.",
-    "aiLevel": "easy",
+    "aiLevel": "novice",
     "aiStyle": "bold"
    },
    "setup": {
@@ -593,7 +593,7 @@
     "emoji": "",
     "cast": "knife",
     "personality": "Fast and fragile. Dives straight for range 1 and gambles on the extra die.",
-    "aiLevel": "easy",
+    "aiLevel": "novice",
     "aiStyle": "bold",
     "taunt": "Too slow, Varro. Range 1 always wins.",
     "praise": "Hah. You kept me at arm's length. Smart pilot."
@@ -835,7 +835,7 @@
     "cast": "nightjar",
     "portrait": "camp-drill.webp",
     "emoji": "",
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "aiStyle": "balanced",
     "personality": "Two ships: the better pilot moves last and shoots first."
    },
@@ -1035,7 +1035,7 @@
     "emoji": "",
     "cast": "hex",
     "personality": "A jinx who leads a swarm. Attackers cannot spend focus or reroll against her.",
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "aiStyle": "balanced"
    },
    "setup": {
@@ -1430,7 +1430,7 @@
     "cast": "varn",
     "portrait": "camp-drill.webp",
     "emoji": "",
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "aiStyle": "balanced",
     "personality": "Turrets: your bomber can shoot all round."
    },
@@ -1654,7 +1654,7 @@
     "cast": "tracker",
     "portrait": "camp-drill.webp",
     "emoji": "",
-    "aiLevel": "normal",
+    "aiLevel": "easy",
     "aiStyle": "cautious",
     "personality": "A freighter of your own: big, tough, it shoots all round."
    },
@@ -1876,7 +1876,7 @@
     "cast": "joren",
     "portrait": "camp-drill.webp",
     "emoji": "",
-    "aiLevel": "hard",
+    "aiLevel": "normal",
     "aiStyle": "balanced",
     "personality": "Keel fighters: 5 shields, slow to turn."
    },

@@ -14,15 +14,12 @@
 //   most points wins; a tie goes to the most full rows; kilns refill; short real game ..... game
 // Proved by shell/gxst-test.js style test: azul/game/lessons-test.js (every lesson solved by real taps, a wrong move fails, Retry works).
 const LSN={on:0,coach:false,gxh:false,ri:0,opp:null,n:0};
-// where the lesson card sits: big screens = right above your board, beside the kilns; phones = the shell's own spot (over the score bar),
-// but the result of a kiln lesson docks at the bottom so the middle tray it talks about stays in view
+// where the lesson card sits: laptops = under the rival's board, beside mine; phones = over the rival's board (it grows upward), so kilns, line and racks stay free
 function lsnSlot(){const st=GXST.state(),W=document.querySelector('.gxst-card');if(!W||!st||st.min)return null;const wide=document.documentElement.classList.contains('bf-wide');
   if(st.phase==='picker'){if(innerWidth<1024||innerHeight<600)return null;W.classList.add('gxst-inslot');const w=Math.round(Math.max(480,innerWidth*.32));W.style.width=w+'px';W.style.maxHeight='';return {left:(innerWidth-w)/2,top:Math.max(8,(innerHeight-W.offsetHeight)/2),width:w,height:innerHeight-16}}
-  if(!G||!BF.me||!BF.disp)return null;const m=BF.me.getBoundingClientRect();if(!m.width)return null;
-  const fit=(w,h,bottom)=>{W.classList.add('gxst-inslot');W.style.width=w+'px';W.style.maxHeight=h+'px';return {left:wide?m.left:8,top:bottom-Math.min(h,W.offsetHeight),width:w,height:h}};
-  if(wide){const b=BF.hint.getBoundingClientRect().top-6,h=b-BF.top.getBoundingClientRect().bottom-6;return h<120?null:fit(Math.round(Math.min(Math.max(520,innerWidth*.32),m.width)),Math.round(h),b)}
-  if(st.phase==='win'&&(st.id==='take'||st.id==='sun')&&innerHeight>innerWidth)return fit(innerWidth-16,Math.round(innerHeight*.45),innerHeight-8);
-  return null}
+  const v=G&&BF.disp&&BF.rvp&&!BF.rvp.hidden?BF.rvp.getBoundingClientRect():null;if(!v||!v.width)return null;W.classList.add('gxst-inslot');
+  if(wide){const t=v.bottom+14,h=innerHeight-t-10;if(h<120){W.classList.remove('gxst-inslot');return null}W.style.width=Math.round(v.width)+'px';W.style.maxHeight=h+'px';return {left:v.left,top:t,width:v.width,height:h}}
+  W.style.width=(innerWidth-12)+'px';W.style.height='';W.style.maxHeight=(v.bottom-4)+'px';const h=Math.min(st.phase==='play'?Math.max(v.height,W.offsetHeight):186,v.bottom-4);return {left:6,top:v.bottom-Math.min(h,W.offsetHeight),width:innerWidth-12,height:h}}
 const lsnLive=()=>!!window.__lessons&&!!G&&!!window.GXST&&!!GXST.active();
 // ---- entry points the rest of the game calls (they replace the old guided-game button, story prologue and offer)
 function tutBtn(cls,sub){return `<button type="button" class="${cls} gxt-menu" data-lessons="1" data-help><b>Lessons</b>${sub===false?'':'<span>Learn by playing short games</span>'}</button>`}
