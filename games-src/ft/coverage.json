@@ -471,7 +471,7 @@
    "id": "x1",
    "name": "Three more djinns (promo cards)",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Promo djinn A (ours Amir): points on the card",
@@ -545,7 +545,7 @@
    "id": "x2",
    "name": "The Crafters",
    "year": 2015,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Workshop tiles, blue, value 5",
@@ -867,7 +867,7 @@
    "id": "x3",
    "name": "The Cutpurses (mini box)",
    "year": 2015,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Cutpurse cards, one per tribe colour",
@@ -1046,7 +1046,7 @@
    "id": "x4",
    "name": "Wonder Cities",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Wonder City tiles, blue, value 5",
