@@ -269,7 +269,7 @@ function soloSetSide(n,v){const L=soloOwn().filter(t=>parseInt(t,10)!==n);if(v!=
 function soloSurprise(){const N=[];for(let i=1;i<=30;i++)N.push(i);for(let i=N.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=N[i];N[i]=N[j];N[j]=x}soloSetOwn(N.slice(0,4).sort((a,b)=>a-b).map(n=>n+(Math.random()<.5?'a':'b')));soloSet('own')}
 // 2 or 3 players: the Bramble may sit down too, as one more rival or as the enemy of all (kept on this device)
 // ---- the first expansion: one switch for each finished part, all off at first, kept on this device
-const XDONE=['night','ferry','beasts','market','light'];
+const XDONE=['night','strange','ferry','beasts','market','light','table'];
 function xOn(){try{return (localStorage.getItem('tb_x1')||'').split(',').filter(p=>XDONE.includes(p)&&!(p==='table'&&(sv.np<3||joinMode()!=='off')))}catch(e){return []}}
 function xOpts(){const L=xOn();if(!L.length||NET.on)return undefined;const o={};for(const p of L)o[p]=p==='strange'?xStrange():1;return o}
 function xStrange(){try{const n=+localStorage.getItem('tb_strange');return [5,10,15].includes(n)?n:5}catch(e){return 5}}
