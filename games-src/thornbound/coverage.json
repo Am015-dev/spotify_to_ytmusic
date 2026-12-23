@@ -136,78 +136,80 @@
     {
      "what": "Solo: opponent faction cards (12 basic, 8 advanced)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Solo: bid tokens (2, 5, 6, 7, 8, 9, 10, 12)",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Solo: threat cards with a fog back",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
+     "ours": 24,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Solo: sides of the 30 two-sided difficulty cards",
      "published": 60,
-     "ours": 0,
-     "state": "missing",
+     "ours": 60,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Solo: wish cards",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 12,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them), the rest is our even spread"
     },
     {
      "what": "Solo: plan cards",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 12,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them, 3 backs that lie), the rest is our even spread"
     },
     {
      "what": "Solo: Herald",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Solo: Supporters",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Solo: board and site tile",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Solo: ready-made opponents",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Solo: trophies (8 kinds, 4 materials)",
      "published": 32,
-     "ours": 0,
-     "state": "missing",
+     "ours": 32,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -352,87 +354,119 @@
     },
     {
      "rule": "Solo S1 Set-up of the opponent",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js setup splits 20 distinct ids",
      "source": "BOOK"
     },
     {
      "rule": "Solo S2 Start of the Year: threats",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js year: with the Favour reveals one more Thorn",
      "source": "BOOK"
     },
     {
      "rule": "Solo S3 Spring: bid tokens, wish card, steal or take, suit bonus",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js bid: takes by suit order",
      "source": "BOOK"
     },
     {
      "rule": "Solo S3 Spring: Herald, tiers, plan card, fog, Supporters",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js spring: Supporters spread round",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S3 Spring: cards are placed in turn order",
+     "state": "in",
+     "test": "game/solo-test.js PLACE ORDER first, PLACE ORDER last",
      "source": "BOOK"
     },
     {
      "rule": "Solo S4 Summer: Clash order, Day texts, ties always played on",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js tie: draws a card face-down",
      "source": "BOOK"
     },
     {
      "rule": "Solo S4 Summer: its own six Location Rewards",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js loc 0 to loc 5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S2-S5 Every threat card does what its text says",
+     "state": "in",
+     "test": "game/solo-thorns-test.js, game/solo-test.js Thorn 1 to Thorn 24",
      "source": "BOOK"
     },
     {
      "rule": "Solo S5 Autumn: texts, Govern with tokens, two Councils, Journey",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js autumn: Ram, Governing, Secrets, Oaths",
      "source": "BOOK"
     },
     {
      "rule": "Solo S6 Winter: cellar effect, 3 Supporters back, decks",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-test.js winter, cleanup",
      "source": "BOOK"
     },
     {
      "rule": "Solo S6 End, length, advanced set-up",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-options-test.js O advanced",
      "source": "BOOK"
     },
     {
      "rule": "Solo S7 Difficulty cards and the difficulty number",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-grafts-test.js G1a to G30b",
      "source": "BOOK"
     },
     {
      "rule": "Solo S7 Ready-made, random and self-made opponents",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-options-test.js O preset, O random",
      "source": "BOOK"
     },
     {
      "rule": "Solo S7 Trophies and scores",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-options-test.js O trophy, O score",
      "source": "BOOK"
     },
     {
      "rule": "Solo S8 As a rival in a game of 2 or 3 players",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-options-test.js O rival",
      "source": "BOOK"
     },
     {
      "rule": "Solo S8 Together against it",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "game/solo-options-test.js O coop",
      "source": "BOOK"
+    },
+    {
+     "rule": "Solo: cards of the players that touch the opponent",
+     "state": "in",
+     "test": "game/solo-players-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo S1.7 Several texts of the opponent at one moment: the player picks the order",
+     "state": "ours",
+     "test": "game/solo-thorns-test.js Thorns 5, 3, 14 open",
+     "source": "BOOK",
+     "note": "fixed order: added cards, Supporters, Eliminations, tokens, Influence and Lore"
+    },
+    {
+     "rule": "Solo S8 with 2 or 3 players: a choice in the set-up screen",
+     "state": "part",
+     "test": "",
+     "source": "BOOK",
+     "note": "the rules run and are tested; the set-up screen offers the opponent for 1 player only"
     }
    ]
   },
