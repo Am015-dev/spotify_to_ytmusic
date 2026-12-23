@@ -234,7 +234,7 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   // a bazaar tile drawn from the stack starts an auction once the turns are over (see turnsOver)
   if(TT[t].baz&&!c.auct)G.bazDue={p:c.p};
   // mason: does this tile extend the road/town that holds my mason?
-  if(G.ex.tb&&!c.bonus){const b=G.figs.find(f=>f.p===c.p&&f.k==='bld');if(b){const T=G.tiles[c.k];const br=find(b.s);if(TSEG[t].some((s,i)=>(s.ty==='C'||s.ty==='R')&&find(T.s0+i)===br)){c.bonusEarned=true;lg(`${p.nm}’s mason earns an extra turn after this one.`,'good')}}}
+  if(G.ex.tb&&(!c.bonus||c.msgT)){const b=G.figs.find(f=>f.p===c.p&&f.k==='bld');if(b){const T=G.tiles[c.k];const br=find(b.s);if(TSEG[t].some((s,i)=>(s.ty==='C'||s.ty==='R')&&find(T.s0+i)===br)){c.bonusEarned=true;lg(`${p.nm}’s mason earns an extra turn after this one.`,'good')}}}
   // the circus box: a circus tile laid after the first one is scored at the end of the turn (see endTurn); the first one puts the tent down
   if(G.cir&&TT[t].cir){if(G.cir.at==null&&!G.cir.out.length)moveTent(c.k);else if(G.cir.at!=null)c.circ=c.k}   // the first one: the tent; a later one: scored at the end of the turn (endTurn)
   preFig()}
@@ -599,6 +599,14 @@ function endTurn(){const c=G.cur;G.step=null;if(G.tea)teaAfter(c);
   // the circus: the tent's value is shown and scored, then the tent moves to the circus tile just laid (after the features, keeps and carts)
   if(c.circ!=null){const k=c.circ;c.circ=null;scoreCircus();moveTent(k)}
   if(G.abq){abAdvance();return}
+  // the message 'tile' (switch ms): the seat lays one more tile right after this turn's scoring; a mason's extra turn still follows after it
+  if(G.ex.ms){
+    // c.owed: extra turns of this seat still waiting after the turn now starting (a mason's turn earned earlier); the message's tile turn (c.msgT) is one of them
+    const msgNow=c.msgTile===1&&tilesLeft()>0,pend=(c.bonusEarned?1:0)+(c.owed||0);
+    if(c.msgTile===1)c.msgTile=2;   // marked: the message's tile is laid once
+    if((msgNow||pend>0)&&tilesLeft()>0){const owed=msgNow?pend:pend-1;G.stats.bonus++;startTurn(c.p,true);
+      if(G.cur!==c){G.cur.owed=owed;G.cur.msgT=msgNow?1:0}return}
+    turnsOver();return}
   if(c.bonusEarned&&tilesLeft()>0){G.stats.bonus++;startTurn(c.p,true);return}
   turnsOver()}
 // ---------- the schoolhouse (switch sc) ----------
@@ -843,13 +851,32 @@ function msgPts(m,p){const feats=ty=>{const out=[];for(const r in G.fd){const F=
   if(m==='pen')return feats('C').reduce((a,z)=>a+2*(z.F.pen||0),0);
   if(m==='kn')return feats('C').reduce((a,z)=>a+2*z.fs.length,0);
   if(m==='fa')return feats('F').reduce((a,z)=>a+2*z.fs.length,0);
+  if(m==='tile'||m==='one')return 0;
   return 2}
 const MSG_CAT={road:'road',town:'town',priory:'priory',pen:'town',kn:'town',fa:'field',tile:'extra',one:'extra'};
-// the 'msg' step: do:1 takes the message's points, do:0 takes 2 points; the message goes to the end of G.msg and the turn goes on
-function doMsg(m){const c=G.cur,p=c.p,w=G.msgUp,pts=m.do?msgPts(w,p):2;
+// the 'msg' step: do:1 takes the message's points, do:0 takes 2 points; the message goes to the end of G.msg and the turn goes on.
+// 'tile' (do:1): no points; one more tile is laid after this turn (endTurn). 'one' (do:1): the step 'msg1' when the seat has a follower on the map.
+function doMsg(m){const c=G.cur,p=c.p,w=G.msgUp;
+  if(m.do&&w==='one'&&m1Own(p).length){c.m1=[];G.step='msg1';lg(`${P(p).nm}’s message “one” sends the followers on the map home.`,'good');return}
+  if(m.do&&w==='tile'){c.msgTile=1;lg(`${P(p).nm}’s message “tile” lets the seat lay one more tile after this turn.`,'good');fx('msg',{p,m:w,do:1,pts:0});return msgEnd(w)}
+  const pts=m.do?msgPts(w,p):2;
   if(pts>0)pay(p,pts,MSG_CAT[w],'msg');
   lg(`${P(p).nm}’s message “${w}” ${m.do?'pays':'is taken as 2 points, not the message:'} ${pts} point${pts===1?'':'s'}.`,'good');fx('msg',{p,m:w,do:m.do,pts});
-  G.msg.push(w);G.msgUp=null;G.step=null;afterKeeps()}
+  msgEnd(w)}
+function msgEnd(w){G.msg.push(w);G.msgUp=null;G.step=null;afterKeeps()}
+// the seat's followers on the map: the 'msg1' step lists one move for each
+function m1Own(p){return G.figs.filter(f=>f.p===p&&isFol(f.k))}
+// the points of a feature for message 'one', as in the final scoring (the seat holds the majority; once per feature)
+function m1Pts(F,r,fs,p){if(F.done||!majority(fs).includes(p))return 0;
+  if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)return 0;const hb=G.ex.lb?houseSum(F.tiles):0;return n*(fs.some(f=>f.p===p&&f.k==='pig')?4:3)+q+hb}
+  let pts=featPoints(F,false);if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length)pts=magPts(pts,F,magOn(r));if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));return pts}
+// the 'msg1' step: one own follower on the map goes home; the seat with the majority on its feature gets the feature's points (once per feature). The step ends with the last follower.
+function doMsg1(m){const c=G.cur,p=c.p,f=G.figs.find(q=>q.p===p&&q.s===m.s&&q.k===m.k&&isFol(q.k)),r=find(f.s),F=G.fd[r],fs=figsIn(r);
+  const done=c.m1||[];const pts=done.includes(r)?0:m1Pts(F,r,fs,p);
+  if(pts>0){c.m1=done.concat([r]);pay(p,pts,F.ty==='F'?'field':F.ty==='C'?'town':F.ty==='R'?'road':'priory','msg1');fx('score',{r,pts,win:[p],by:p,fs:[],extra:'msg1'})}
+  lg(`${P(p).nm}’s ${FIGN[f.k]} goes home${pts?` and the feature gives ${pts} point${pts===1?'':'s'}`:''}.`,'good');
+  sendHome([f]);
+  if(!m1Own(p).length)msgEnd('one')}
 function nbrCount(x,y){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(G.tiles[key(x+dx,y+dy)])n++;return n}
 // a reeve counts the banners of the town he stands in (none: nothing)
 function strength(fs){const s={};for(const f of fs){let v=f.k==='f'||f.k==='abb'||f.k==='car'||f.k==='shw'||f.k==='ph'?1:f.k==='big'?2:0;if(f.k==='may'){const F=G.fd[find(f.s)];v=F&&F.ty==='C'?F.pen:0}if(v)s[f.p]=(s[f.p]||0)+v}return s}
@@ -1044,6 +1071,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='sign')return signMoves(s);
   if(G.step==='flock')return [{act:'flock',go:1},{act:'flock',go:0}];
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
+  if(G.step==='msg1'){const o=[],seen=new Set();for(const f of m1Own(G.cur.p)){const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'msg1',s:f.s,k:f.k})}}return o}
   if(G.step==='ferry')return ferryMoves();
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
@@ -1089,6 +1117,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'keep':doKeep(m);break;
     case 'flock':doFlock(m);break;
     case 'msg':doMsg(m);break;
+    case 'msg1':doMsg1(m);break;
     case 'fly':doFly(m);break;
     case 'ferry':doFerry(m);break;
     case 'land':flyLand(m.s);break;
