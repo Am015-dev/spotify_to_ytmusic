@@ -1064,22 +1064,22 @@
     {
      "what": "Big city tiles, 2x3 each (one city, 12 squares)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "First printing: separate small city tiles",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Overseer figure",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1088,104 +1088,104 @@
      "rule": "Start tile",
      "change": "The two city tiles start the map (flag side = with effects); tiles next to them match edges and grid",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "After scoring",
      "change": "If your tile gave points to others and none to you, you may put 1 figure from supply into one of 4 quarters (keep, market, smithy, minster), then move the overseer to any quarter; once per turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Scoring a finished feature",
      "change": "Before it is scored, from your left round to you, each may move figures from the matching quarter onto it, even past the one-follower limit (keep: town; smithy: road; minster: monastery/shrine; market: none)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Quarter with the overseer",
      "change": "Nobody may take figures out of it",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Game end",
      "change": "If the overseer is not in the market, players in turn move market figures one by one to fields as farmers",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Fields",
      "change": "The city counts as a finished town for the fields round it",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Abbot",
      "change": "May enter the minster only",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x2 / x11 / x41",
      "change": "Champion, cart (not market), reeve (keep only), showmaster may enter",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x3",
      "change": "Each half of a double turn may send a figure in",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x7",
      "change": "Wyrm, sprite and portal cannot go in",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x8",
      "change": "Not to be combined: the river may become impossible",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x9",
      "change": "No captures inside the city",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x34",
      "change": "No shepherd inside; a figure from a quarter may go to an unfinished hill feature and gets the hill effect",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x5-test.js",
      "source": "BOOK"
     }
    ]
@@ -1969,30 +1969,31 @@
     {
      "what": "Land tiles",
      "published": 72,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 72,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "of these: tiles with a wheel mark",
      "published": 19,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 19,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Wheel board (4x4 tiles, also start tile)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "the roads and towns at its outer edge are ours, the wheel is as published"
     },
     {
      "what": "Big pig marker",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2000,81 +2001,81 @@
      "rule": "Start tile",
      "change": "The wheel board starts the map; its edges count as land",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Draw",
      "change": "A wheel tile first moves the pig and triggers the sector it stops on, then the tile is placed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Sector: luck",
      "change": "Active player +3",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Sector: tax",
      "change": "Each player: per knight 1 plus 1 per banner in that town",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Sector: famine",
      "change": "Each farmer: 1 per finished town of the field, no majority needed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Sector: storm",
      "change": "Each player 1 per follower in supply",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Sector: inquisition",
      "change": "Each player 2 per monk",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Sector: plague",
      "change": "Each player returns 1 follower from a tile (not from a crown space), active first",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Place a follower",
      "change": "Or on a free crown space of the wheel",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Crown spaces",
      "change": "When the pig stops on a sector: single space 3; in a 2-space sector a lone follower 6, two followers 3 each; then they go home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "x15-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -2087,16 +2088,16 @@
     {
      "what": "Land tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Underpass tokens, 6 colours",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2104,25 +2105,25 @@
      "rule": "Set-up",
      "change": "2 players take 3 pairs each, 3 players 2 pairs",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small8-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "You may put a token on a free tunnel mouth anywhere, besides your follower",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small8-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Road",
      "change": "A road at a mouth is not finished; two tokens of one colour join two mouths into one road for everyone",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small8-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -2325,23 +2326,23 @@
     {
      "what": "Outbreak tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Outbreak markers",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Flea markers",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2349,41 +2350,42 @@
      "rule": "Set-up",
      "change": "17 base tiles are drawn before any outbreak tile can appear",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small16-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "An outbreak tile gets the next numbered marker, no follower there; from then each turn the active player spreads one flea to a tile orthogonally next to an active area",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small16-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Followers stay",
      "change": "Followers on a tile that gets a flea go home unscored",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small16-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "Each player may move 1 own follower along the same road, town or field, not over or onto infected tiles; travellers not past crossings; monks cannot flee",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small16-test.js",
+     "source": "BOOK",
+     "note": "offered to followers on a tile beside the fever; the book leaves open who may flee"
     },
     {
      "rule": "Areas",
      "change": "Only the newest of merged outbreaks stays active; used-up outbreaks stay safe; all 18 fleas in one area: move one each turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small16-test.js",
+     "source": "BOOK"
     }
    ]
   },
