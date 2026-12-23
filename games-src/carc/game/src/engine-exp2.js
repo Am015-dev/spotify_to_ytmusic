@@ -327,3 +327,30 @@ function wheelCrowns(i){const C=G.whl.cr[i];if(!C.length)return;const pts=C.leng
 function wplagMoves(){const o=[],seen=new Set();for(const f of G.figs){if(f.p!==G.wq[0]||!isFol(f.k))continue;const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'wplag',s:f.s,k:f.k})}}return o}
 function doWplag(m){const s=G.wq[0],f=G.figs.find(q=>q.p===s&&q.s===m.s&&q.k===m.k&&isFol(q.k));sprGone(f);lg(`${P(s).nm}’s ${FIGN[f.k]} goes home from the plague.`,'bad');fx('home',find(f.s));sendHome([f]);
   G.wq.shift();if(!G.wq.length){G.wq=null;wheelCrowns(5);G.step='place'}}
+
+// ---------- the fair and the sling (switch sl) ----------
+// A fair tile laid ends the turn with a round: every seat, in turn order from the one who laid it, throws once.
+// Kind 'aim': each throw is a point; the nearest to the fair's middle gets 5 points (ties 5 each).
+// Kind 'knock': each throw is a point on the map; the figures there go home, and then the figures next to those.
+function figXY(f){const k=G.sk[f.s],l=G.sl[f.s],T=G.tiles[k],[x,y]=unkey(k);const sp=rotP(buildGeo(T.t).spots[l],T.r);return [x+sp[0]/100,y+sp[1]/100]}
+function fairMid(){const [x,y]=unkey(G.fair.k);return [x+.5,y+.5]}
+function fairStart(k,p){G.fair={k,by:p,kind:null,q:G.pl.map((_,i)=>(p+i)%G.pl.length),res:[]};G.step='fairk';lg(`${P(p).nm} lays the fair. Each seat throws once.`,'big');fx('fair',{k})}
+function fairkMoves(){const o=[{act:'fairk',kind:'aim'}];if(G.figs.some(f=>f.k!=='brn'))o.push({act:'fairk',kind:'knock'});return o}
+function doFairk(m){G.fair.kind=m.kind;G.step='throw';lg(m.kind==='aim'?'The fair: each seat aims at its middle.':'The fair: each seat throws at a place; the figures there go home.','big')}
+function throwMoves(s){const F=G.fair,M=fairMid();if(F.kind==='aim')return [{act:'throw',x:M[0],y:M[1]}];
+  const o=G.figs.filter(f=>f.p!==s&&f.k!=='brn').map(f=>({xy:figXY(f),d:Math.hypot(figXY(f)[0]-M[0],figXY(f)[1]-M[1])})).sort((a,b)=>a.d-b.d).slice(0,12).map(q=>({act:'throw',x:q.xy[0],y:q.xy[1]}));
+  return o.length?o:[{act:'throw',x:M[0],y:M[1]}]}
+// a throw may name any finite point inside the map's box plus 2 tiles on each side
+function throwIn(m){if(!Number.isFinite(m.x)||!Number.isFinite(m.y))return false;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const k of Object.keys(G.tiles)){const [x,y]=unkey(k);a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}return m.x>=a-2&&m.x<=c+3&&m.y>=b-2&&m.y<=d+3}
+function doThrow(m){const F=G.fair,s=F.q[0];
+  if(F.kind==='aim'){const M=fairMid(),d=Math.hypot(m.x-M[0],m.y-M[1]);F.res.push({p:s,x:m.x,y:m.y,d});lg(`${P(s).nm} throws at the fair.`);fx('throw',{p:s,x:m.x,y:m.y,kind:'aim',home:[]})}
+  else{const all=G.figs.filter(f=>f.k!=='brn').map(f=>({f,xy:figXY(f)})),hit=new Set();
+    let front=all.filter(q=>Math.hypot(q.xy[0]-m.x,q.xy[1]-m.y)<=0.35);front.forEach(q=>hit.add(q));
+    while(front.length){const nf=all.filter(q=>!hit.has(q)&&front.some(h=>Math.hypot(q.xy[0]-h.xy[0],q.xy[1]-h.xy[1])<=0.28));nf.forEach(q=>hit.add(q));front=nf}
+    const list=[...hit],home=list.map(q=>({p:q.f.p,k:q.f.k,x:q.xy[0],y:q.xy[1]}));
+    if(list.length){list.forEach(q=>sprGone(q.f));sendHome(list.map(q=>q.f))}
+    lg(`${P(s).nm} throws at the fair: ${list.length} figure${list.length===1?'':'s'} go home.`,'bad');fx('throw',{p:s,x:m.x,y:m.y,kind:'knock',home})}
+  F.q.shift();if(!F.q.length)fairEnd()}
+function fairEnd(){const F=G.fair,R=F.res;let win=[];
+  if(R.length){const mn=Math.min(...R.map(r=>r.d));win=R.filter(r=>r.d-mn<0.001).map(r=>r.p);for(const p of win)pay(p,5,'extra','fair');lg(`The fair: nearest the middle ${win.map(p=>P(p).nm).join(', ')}, 5 points each.`,'good')}
+  fx('fairend',{k:F.k,win});G.fair=null;G.step=null;endTurn()}

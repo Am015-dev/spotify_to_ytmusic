@@ -445,7 +445,7 @@ function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
   lg(`${o.nm} turns the small town into a keep.`,'good');fx('keep',{p,ks})}
 // merchants: whoever closes a town takes its goods
 function takeGoods(F,who){if(F.ty==='C'&&G.ex.tb){const got=GOODS.filter(g=>F.gd[g]);if(got.length){const p=P(who);for(const g of GOODS)p.goods[g]+=F.gd[g];lg(`${p.nm} finished it and takes ${got.map(g=>F.gd[g]+' '+g).join(', ')}.`,'good');fx('goods',who)}}}
-function endTurn(){const c=G.cur;G.step=null;if(G.tea)teaAfter(c);
+function endTurn(){const c=G.cur;if(G.ex.sl&&c.k&&TT[G.tiles[c.k].t].fair&&!c.fairD){c.fairD=1;fairStart(c.k,c.p);return}G.step=null;if(G.tea)teaAfter(c);
   if(G.ex.go)goldShare(c);
   // the circus: the tent's value is shown and scored, then the tent moves to the circus tile just laid (after the features, keeps and carts)
   if(c.circ!=null){const k=c.circ;c.circ=null;scoreCircus();moveTent(k)}
