@@ -192,7 +192,7 @@ Things and rules: how many are in with the published number and function. A box 
 | stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
 | stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
-| thornbound | The base game | 18 of 29 | 23 of 37 | 0 | 0 | 25 | 0 | incomplete |
+| thornbound | The base game | 27 of 29 | 41 of 42 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The first expansion: Strange Season | 0 of 15 | 0 of 31 | 0 | 0 | 46 | 0 | not started |
 | thornbound | The second expansion | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | thornbound | Promo cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
@@ -239,7 +239,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vinegrave | Leaders and two temples | 18 of 19 | 40 of 40 | 0 | 1 | 0 | 0 | incomplete |
 | vinegrave | The second story and two more temples | 22 of 26 | 31 of 32 | 1 | 2 | 2 | 0 | incomplete |
 | vinegrave | Extra card of 2024 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| vinegrave | Night and day temples | 0 of 13 | 0 of 19 | 0 | 0 | 30 | 2 | not started |
+| vinegrave | Night and day temples | 11 of 13 | 19 of 19 | 1 | 1 | 0 | 0 | incomplete |
 | wickdeep | The base game | 19 of 24 | 382 of 402 | 10 | 14 | 1 | 0 | incomplete |
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
