@@ -45,8 +45,8 @@ function showSteps(ev,mv){const L=[];
     else if(f.t==='eaten')L.push(n=>{const c=f.x.fs.length;showCap(G.cur?G.cur.p:0,`The wyrm eats ${c} ${c===1?'figure':'figures'}.`,'The wyrm');sfx('bad');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='cap')L.push(n=>{showCap(G.cur?G.cur.p:0,'A follower is taken prisoner.','The tower');sfx('bad');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='ladyhome')L.push(n=>{showCap(G.cur?G.cur.p:0,'A knight goes home.','Knight');vanishHome(f.x.k);beat(STEP,n)});
-    else if(f.t==='wheel'){const C=['Luck','Tax','Famine','Storm','Inquisition','Plague'][f.x.at],T=['3 points for '+(mv&&mv.p!=null?P(mv.p).nm:'you')+'.','Points for followers in towns.','Points for farmers.','Points for followers at home.','2 points for each monk.','Everybody takes one follower home.'][f.x.at];
-      L.push(n=>{showCap(mv?mv.p:G.cur.p,C+': '+T,'Wheel');beat(2000,n)})}
+    else if(f.t==='wheel'){const C=['Luck','Tax','Famine','Storm','Inquisition','Plague'][f.x.at],T=['3 points for '+(f.x.p!=null?P(f.x.p).nm:'the one who drew')+'.','Points for followers in towns.','Points for farmers.','Points for followers at home.','2 points for each monk.','Everybody takes one follower home.'][f.x.at];
+      L.push(n=>{wheelCam();const w=hogWalk(f.x.at);showCap(mv?mv.p:G.cur.p,C+': '+T,'Wheel');beat(Math.max(2000,w+1200),n)})}
     else if(f.t==='crown')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} takes ${f.x.k==='crown'?'the crown':'the outlaw'}.`,'Crown');beat(STEP,n)})
     else if(f.t==='bridge')L.push(n=>{showCap(G.cur?G.cur.p:0,'A bridge carries the road.','Bridge');beat(STEP,n)});
     else if(f.t==='esc'||f.t==='back'){const k=mv&&mv.m&&mv.m.s!=null?G.sk[mv.m.s]:null;L.push(n=>{showCap(f.x.p,f.t==='esc'?`${who(f.x.p)} slips a follower out of the town.`:`${who(f.x.p)} takes a figure home.`,f.t==='esc'?'Siege':'Festival');if(k!=null)vanishHome(k);beat(STEP,n)})}

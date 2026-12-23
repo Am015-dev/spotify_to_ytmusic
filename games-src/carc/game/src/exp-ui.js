@@ -660,25 +660,50 @@ function renderWheel(){
   const SV='http://www.w3.org/2000/svg',W=G.whl;
   document.querySelectorAll('.wheel-svg').forEach(e=>e.remove());
   const cols=['#f2c94c','#3b78c2','#d49a2a','#6f8aa0','#8c2a22','#3b8a45'];
-  const pics=['<path d="M0 -10 A10 10 0 1 1 0 10 A10 10 0 1 1 0 -10" fill="#2f6f2f"/>','<circle cx="-5" cy="0" r="6" fill="#e8b93a"/><circle cx="5" cy="0" r="6" fill="#e8b93a"/>','<path d="M-10 -2 H10 Q8 10 0 10 Q-8 10 -10 -2 Z" fill="#5a3a1a"/>','<ellipse cx="0" cy="0" rx="11" ry="6" fill="#e0e4ea"/><path d="M-2 4 L-4 10 L1 7 L-1 13" fill="none" stroke="#f6d03a" stroke-width="2"/>','<rect x="-3" y="-10" width="6" height="20" fill="#f4efe2"/><path d="M0 -10 Q2 -14 0 -16" stroke="#e0a030" stroke-width="2" fill="none"/>','<ellipse cx="0" cy="0" rx="9" ry="6" fill="#7a6a5a"/><circle cx="8" cy="-4" r="3" fill="#7a6a5a"/>'];
+  // the six sector pictures, drawn about 10 units from their centre (the group scales them by 2)
+  const RAT=xpSvg('rat').replace('<svg viewBox="0 0 64 64"','<svg x="-10" y="-10" width="20" height="20" viewBox="0 0 64 64"');
+  const pics=['<circle cx="-5" cy="-5" r="4.5" fill="#2f8f3a"/><circle cx="5" cy="-5" r="4.5" fill="#2f8f3a"/><circle cx="-5" cy="5" r="4.5" fill="#2f8f3a"/><circle cx="5" cy="5" r="4.5" fill="#2f8f3a"/><path d="M0 8 L0 14" stroke="#2f6f2f" stroke-width="2"/>','<circle cx="-4" cy="2" r="6" fill="#e8b93a" stroke="#7a5a10" stroke-width="1.2"/><circle cx="5" cy="-2" r="6" fill="#e8b93a" stroke="#7a5a10" stroke-width="1.2"/>','<ellipse cx="0" cy="-2" rx="10" ry="2.5" fill="#7a5a3a"/><path d="M-10 -2 Q-8 10 0 10 Q8 10 10 -2 Z" fill="#5a3a1a"/>','<circle cx="-5" cy="-2" r="5" fill="#e0e4ea"/><circle cx="4" cy="-3" r="6" fill="#e0e4ea"/><ellipse cx="0" cy="1" rx="11" ry="5" fill="#e0e4ea"/><path d="M1 3 L-2 8 L2 7 L-1 13" fill="none" stroke="#f6d03a" stroke-width="2"/>','<rect x="-3" y="-8" width="6" height="18" fill="#f4efe2"/><path d="M0 -8 Q2 -12 0 -14" stroke="#e0a030" stroke-width="2" fill="none"/>',RAT];
   const names=['Luck','Tax','Famine','Storm','Inquisition','Plague'];
   let g=`<circle cx="200" cy="200" r="160" fill="#7b4f24" stroke="#4a2c12" stroke-width="6"/><circle cx="200" cy="200" r="158" fill="none" stroke="#9aa3ab" stroke-width="5"/>`;
   for(let i=0;i<6;i++){const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180;
     const x0=200+150*Math.cos(a0),y0=200+150*Math.sin(a0),x1=200+150*Math.cos(a1),y1=200+150*Math.sin(a1);
     g+=`<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A150 150 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${cols[i]}" stroke="#4a2c12" stroke-width="3"/>`;
     const mid=(i*60+30)*Math.PI/180,px=200+95*Math.sin(mid),py=200-95*Math.cos(mid);
-    g+=`<g transform="translate(${px.toFixed(1)} ${(py-14).toFixed(1)}) scale(1.1)">${pics[i]}</g>`;
-    g+=`<text x="${px.toFixed(1)}" y="${(py+18).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#2a1a0a" textLength="70" lengthAdjust="spacingAndGlyphs">${names[i]}</text>`}
+    g+=`<g transform="translate(${px.toFixed(1)} ${(py-12).toFixed(1)}) scale(2)">${pics[i]}</g>`;
+    const dark=i===0||i===2;   // dark text on the light sectors, cream on the dark ones
+    g+=`<text x="${px.toFixed(1)}" y="${(py+22).toFixed(1)}" text-anchor="middle" font-size="${names[i]==='Inquisition'?12:15}" font-weight="bold" fill="${dark?'#2a1a0a':'#fbf1d6'}">${names[i]}</text>`}
   for(let i=0;i<6;i++)for(let j=0;j<WHEEL_SPACES[i];j++){const [cx,cy]=crownPos(i,j);
-    g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="13" fill="#f7f1df" stroke="#6b4a22" stroke-width="1.5"/><path d="M${(cx-6).toFixed(1)} ${(cy+4).toFixed(1)} L${(cx-6).toFixed(1)} ${(cy-3).toFixed(1)} L${cx.toFixed(1)} ${(cy+1).toFixed(1)} L${(cx+6).toFixed(1)} ${(cy-3).toFixed(1)} L${(cx+6).toFixed(1)} ${(cy+4).toFixed(1)} Z" fill="#c9a227"/>`;
-    (W.cr[i]||[]).forEach((q,j)=>{const [fx2,fy2]=crownPos(i,j);
-      g+=`<circle cx="${fx2.toFixed(1)}" cy="${fy2.toFixed(1)}" r="17" fill="${PCOL[q.p]}" stroke="#fff" stroke-width="1.5"/>`})}
-  // the hog: its centre is the sector's middle on a 100 radius; the group slides 400 ms per sector (CSS transform)
-  const hm=(W.at*60+30-90)*Math.PI/180,hx=200+100*Math.cos(hm),hy=200+100*Math.sin(hm);
-  g+=`<g class="wheel-hog" style="transform:translate(${hx.toFixed(1)}px,${hy.toFixed(1)}px);transition:transform .4s"><circle r="23" fill="#f3a6c0" stroke="#7a2a4a" stroke-width="2"/><text y="5" text-anchor="middle" font-size="12" font-weight="bold">Hog</text></g>`;
+    g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="18" fill="#f7f1df" stroke="#6b4a22" stroke-width="1.5"/>`}
   const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','40 40 320 320');s.setAttribute('class','wheel-svg');
   s.style.cssText='position:absolute;left:40px;top:40px;width:320px;height:320px;pointer-events:none;z-index:2';
-  s.innerHTML=g;$('#world').appendChild(s)}
+  s.innerHTML=g;$('#world').appendChild(s);
+  // the crown figures: the real follower pictures over their crown spaces (overlay, so they lie over the wheel and its glows)
+  document.querySelectorAll('.wheel-fig').forEach(e=>e.remove());
+  for(let i=0;i<6;i++)(W.cr[i]||[]).forEach((q,j)=>{const [fx2,fy2]=crownPos(i,j),el=document.createElement('div');el.className='wheel-fig';el.style.cssText='width:36px;height:36px;pointer-events:none';el.innerHTML=pcHtml(FIGICON[q.k]||'meeple',q.p);addOv(el,fx2,fy2)});
+  placeOverlay();
+  // the hog: one element for the whole game, moved by hogWalk (not made again at each render)
+  if(!document.querySelector('.wheel-hog-svg')){const hs=document.createElementNS(SV,'svg');hs.setAttribute('viewBox','40 40 320 320');hs.setAttribute('class','wheel-hog-svg');
+    hs.style.cssText='position:absolute;left:40px;top:40px;width:320px;height:320px;pointer-events:none;z-index:3';
+    hs.innerHTML='<g class="wheel-hog" style="transition:'+(UI.reduce?'none':'transform .35s linear')+'"><ellipse cx="0" cy="2" rx="20" ry="13" fill="#f3a6c0" stroke="#7a2a4a" stroke-width="2"/><ellipse cx="-21" cy="3" rx="6" ry="5" fill="#f3a6c0" stroke="#7a2a4a" stroke-width="1.6"/><circle cx="-23" cy="2" r="1" fill="#7a2a4a"/><path d="M-9 -9 L-5 -21 L1 -10 Z" fill="#f3a6c0" stroke="#7a2a4a" stroke-width="1.6"/><circle cx="-12" cy="-3" r="1.8" fill="#7a2a4a"/><path d="M-13 12 V21 M-6 12 V21 M6 12 V21 M13 12 V21" stroke="#7a2a4a" stroke-width="4" stroke-linecap="round"/><path d="M20 0 q7 -5 9 1 q2 5 -3 6 q-4 1 -3 -3" fill="none" stroke="#7a2a4a" stroke-width="2" stroke-linecap="round"/></g>';
+    document.getElementById('world').appendChild(hs)}
+  hogWalk(W.at)}
+// the hog's place on its sector: the middle of the sector at radius 62 from the hub
+function hogPos(i){const m=(i*60+30)*Math.PI/180;return [200+62*Math.sin(m),200-62*Math.cos(m)]}
+function hogSet(i){const h=document.querySelector('.wheel-hog');if(!h)return;const [x,y]=hogPos(i);h.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
+// the hog walks clockwise one sector at a time, 350 ms each; it returns the time the walk takes (0 when there is nothing to walk)
+function hogWalk(to){
+  if(UI.hogGoal===to&&UI.hogT)return UI.hogLeft||0;
+  clearTimeout(UI.hogT);UI.hogGoal=to;
+  if(UI.hogAt==null)UI.hogAt=to;
+  const n=(to-UI.hogAt+6)%6;
+  if(UI.reduce||!n){UI.hogAt=to;UI.hogT=0;UI.hogLeft=0;hogSet(to);return 0}
+  UI.hogLeft=n*350;
+  const step=()=>{UI.hogAt=(UI.hogAt+1)%6;hogSet(UI.hogAt);UI.hogLeft-=350;UI.hogT=UI.hogAt===to?0:setTimeout(step,350)};
+  UI.hogT=setTimeout(step,350);return n*350}
+// the tray button data-k 'crown': a toggle like the tunnel; on = the whole wheel, off = back to the new tile
+function crownTap(){if(!G||!myTurn('fig'))return;UI.crown=!UI.crown;sfx('click');renderFigSpots();renderHand();renderStatus();
+  if(UI.crown){wheelCam();return}
+  const [cx,cy]=unkey(G.cur.k);tweenView(frameCells([[cx,cy],[cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]],GLOWMIN(),CAMMAX()),400)}
 // the glow buttons for a crown move: one per sector, on its first free space; the label is 3, or 6 for a lone figure in a two-space sector
 function crownSpots(p){
   if(!G||!G.whl||!G.cur||!myTurn('fig'))return;
