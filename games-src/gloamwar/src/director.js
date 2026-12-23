@@ -130,6 +130,7 @@ DIR.w10 = function (s, fb) { s = String(s || '').replace(/\s+/g, ' ').trim(); re
 DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<= 10 words), '' = nothing to say
   var x = String(e.x || ''), s = e.s || side, me = s === T2.me(), who = DIR.who(s), tail = function (re) { var m = x.match(re); return m ? m[1].replace(/\s*\(.*\)$/, '') : ''; };
   switch (e.k) {
+    case 'gov': case 'govlost': return DIR.w10(x.split('. ')[0]); case 'engine': case 'deed': return DIR.w10(x);
     case 'move': return me ? 'Your army marches to ' + tail(/→ (.+)$/) : who + ' marches on ' + tail(/→ (.+)$/);
     case 'battle': return (me ? 'You attack ' : who + ' attacks ') + tail(/(?:attacks|walls of|sallies out at) (.+)$/);
     case 'capture': return (me ? 'You take ' : who + ' takes ') + tail(/takes (.+)$/);
@@ -151,7 +152,7 @@ DIR.say1 = function (e, side) {   // one log line as a present-tense sentence (<
   }
   return '';
 };
-DIR.PRI = { capture: 9, war: 8, death: 8, reveal: 7, hunt: 7, battle: 6, taint: 5, card: 5, recruit: 4, move: 4, company: 4, pol: 4, hit: 4, retreat: 4, siege: 4, hero: 4, minion: 4, charmove: 2, heal: 3 };
+DIR.PRI = { govlost: 9, gov: 6, engine: 5, deed: 6, capture: 9, war: 8, death: 8, reveal: 7, hunt: 7, battle: 6, taint: 5, card: 5, recruit: 4, move: 4, company: 4, pol: 4, hit: 4, retreat: 4, siege: 4, hero: 4, minion: 4, charmove: 2, heal: 3 };
 DIR.on2 = function (c, f) { var g = G; G = c; try { return f(); } catch (e) { return null; } finally { G = g; } };   // read a copy of the game as if it were the table
 DIR.why = function (c, evs, side) {   // which numbers change and what the rival's move means for you
   var me = T2.me(), rv = other(me), out = [], w = function () { var t = SIMPLE.track(); return [Math.max(0, t.w), t.n]; }, a = w(), b = DIR.on2(c, w) || a;
