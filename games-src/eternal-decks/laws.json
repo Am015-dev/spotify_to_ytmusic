@@ -1,32 +1,30 @@
 {
  "slug": "eternal-decks",
- "commit": "9296c1a48",
+ "commit": "ebf0fcd11",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 412,
-   "far": 5,
-   "worst": 962,
-   "jumps": 56,
+   "median": 354,
+   "far": 4,
+   "worst": 841,
+   "jumps": 59,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 221,
+   "median": 231,
    "far": 3,
-   "worst": 484,
-   "jumps": 58,
+   "worst": 516,
+   "jumps": 57,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0,
-  "right": 9,
-  "who": "a fresh reader who saw only ten pictures of state b97bfab67"
+  "silent": 1
  },
- "emptyTouch": 27.1,
+ "emptyTouch": 40,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -36,5 +34,44 @@
   "empty": 0.6,
   "decisions": 515
  },
- "owner_yes": "\"Can you deploy so I can play ?\" (owner, 23 Dec 01:13 UTC). Told him 01:20 and 01:38 UTC which laws are red with their numbers; since then far jumps 18 -> 5 (laptop) and 12 -> 3 (phone), silent waits 22 -> 0."
+ "owner_yes": "\"Can you deploy so I can play ?\" (owner, 23 Dec 01:13 UTC). Told him 01:20 and 01:38 UTC which laws are red with their numbers; since then far jumps 18 -> 5 (laptop) and 12 -> 3 (phone), silent waits 22 -> 0.",
+ "own": {
+  "commit": "9296c1a48",
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 412,
+    "far": 5,
+    "worst": 962,
+    "jumps": 56,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 221,
+    "far": 3,
+    "worst": 484,
+    "jumps": 58,
+    "scrolled": 0
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 70,
+   "silent": 0,
+   "right": 9,
+   "who": "a fresh reader who saw only ten pictures of state b97bfab67"
+  },
+  "emptyTouch": 27.1,
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 2.5,
+   "easy": 17.5,
+   "hint": 65,
+   "empty": 0.6,
+   "decisions": 515
+  },
+  "owner_yes": "\"Can you deploy so I can play ?\" (owner, 23 Dec 01:13 UTC). Told him 01:20 and 01:38 UTC which laws are red with their numbers; since then far jumps 18 -> 5 (laptop) and 12 -> 3 (phone), silent waits 22 -> 0."
+ }
 }
