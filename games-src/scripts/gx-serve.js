@@ -35,7 +35,10 @@ function startServer(o) {
   };
   const srv = http.createServer((req, res) => {
     let u; try { u = new URL(req.url, 'http://x'); } catch (e) { res.writeHead(400); return res.end(); }
-    if (/\/__report\/chunk$/.test(u.pathname) && u.searchParams.has('ping')) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"ok":true,"ping":true}'); }   // the bug tool's self-test on page load, answered as devserve.py does
+    if (/\/__report\/chunk$/.test(u.pathname)) {   // the bug tool talks to its report server: answered as devserve.py does, nothing is stored
+      const q = u.searchParams, last = +q.get('i') === +q.get('n') - 1; res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify(q.has('ping') ? { ok: true, ping: true } : last ? { ok: true, dir: 'not stored', n: 1 } : { ok: true, partial: true }));
+    }
     const parts = decodeURIComponent(u.pathname).split('/').filter(Boolean);
     const slug = parts.shift();
     if (!slug) { res.writeHead(404); return res.end('no slug'); }
