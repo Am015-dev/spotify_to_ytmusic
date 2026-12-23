@@ -14,13 +14,17 @@ var OPTS = [
 // ways to play for a number of players: the first one is the normal one. Offered on the title, never forced
 var WAYS = { solo: { np: [1], n: 'Against Nemo', o: 'lone' }, camp: { np: [1], n: 'Campaign', o: 'lone' }, vs: { np: [2, 3, 4, 5], n: 'Free for all' }, coop: { np: [2], n: 'Team against Nemo', o: 'lone' }, third: { np: [2], n: 'Nemo as third', o: 'third' }, team: { np: [4, 6], n: 'In teams', o: 'team' } };
 function waysNow() { return Object.keys(WAYS).filter(function (w) { return WAYS[w].np.indexOf(UI.np) >= 0; }); }
-function setWay(w) {   // the way decides about Nemo and teams; the boxes stay as chosen
-  var l = waysNow(); UI.way = l.indexOf(w) >= 0 ? w : l[0]; ['lone', 'third', 'team'].forEach(function (k) { UI.opt[k] = WAYS[UI.way].o === k ? 1 : 0; }); UI.opt.camp = UI.way === 'camp' ? 1 : 0;
+// games with Nemo remember their own choice (key optnemo): the fish market and salt make him far too strong (the computer won 2 and 8 of 24 games, 10 without a box, 14 with the forum tiles)
+var NEMO_OFF = { fish: 'Off here: Nemo gets much stronger with it. ', salt: 'Off here: Nemo gets stronger with it. ' };
+function nemoWay(w) { return !!(WAYS[w] && (WAYS[w].o === 'lone' || WAYS[w].o === 'third')); }
+function optKey() { return nemoWay(UI.way) ? 'optnemo' : 'opt2'; }
+function loadSet() { UI.opt = {}; allBoxes(); if (nemoWay(UI.way)) for (var k in NEMO_OFF) UI.opt[k] = 0; try { Object.assign(UI.opt, JSON.parse(LS.get(optKey()))); } catch (e) { } }
+function setWay(w) {   // the way decides about Nemo and teams
+  var l = waysNow(), was = UI.way; UI.way = l.indexOf(w) >= 0 ? w : l[0]; if (!was || nemoWay(was) !== nemoWay(UI.way)) loadSet(); ['lone', 'third', 'team'].forEach(function (k) { UI.opt[k] = WAYS[UI.way].o === k ? 1 : 0; }); UI.opt.camp = UI.way === 'camp' ? 1 : 0;
 }
 function allBoxes() { OPTS.forEach(function (o) { UI.opt[o.k] = o.box ? 1 : 0; }); }
-function saveOpts() { LS.set('opt2', JSON.stringify(UI.opt)); LS.set('way', UI.way); LS.set('np', UI.np); }
+function saveOpts() { LS.set(optKey(), JSON.stringify(UI.opt)); LS.set('way', UI.way); LS.set('np', UI.np); }
 function loadOpts() {
-  UI.opt = {}; allBoxes(); try { Object.assign(UI.opt, JSON.parse(LS.get('opt2'))); } catch (e) { }
   UI.map = LS.get('map') || null; UI.np = +LS.get('np') || 2; if (seatChoices().indexOf(UI.np) < 0) UI.np = 2; setWay(LS.get('way'));
 }
 function shut(k) { return k === 'venus' && (UI.opt.team || UI.opt.lone || UI.opt.third) ? 'Rests here: ' + (UI.opt.team ? 'teams have their own cards.' : 'these cards are not made for games with Nemo.') : ''; }
@@ -35,7 +39,7 @@ function boxLine() {
 }
 function showBoxes() {
   var maps = mapList(), now = UI.map === 'any' ? 'any' : mapNow();
-  var sw = function (o) { var no = shut(o.k); return '<button type="button" class="bx" role="switch" data-opt="' + o.k + '" aria-checked="' + (!!UI.opt[o.k] && !no) + '"' + (no ? ' disabled' : '') + '><b>' + o.n + ': ' + (UI.opt[o.k] && !no ? 'on' : 'off') + '</b><span>' + (no || o.t) + '</span></button>'; };
+  var sw = function (o) { var no = shut(o.k); return '<button type="button" class="bx" role="switch" data-opt="' + o.k + '" aria-checked="' + (!!UI.opt[o.k] && !no) + '"' + (no ? ' disabled' : '') + '><b>' + o.n + ': ' + (UI.opt[o.k] && !no ? 'on' : 'off') + '</b><span>' + (no || (!UI.opt[o.k] && nemoWay(UI.way) && NEMO_OFF[o.k] || '') + o.t) + '</span></button>'; };
   drawer('Boxes and maps', '<p class="lead">' + boxLine() + '</p><div class="seg"><button type="button" id="bxnone">Base box only</button><button type="button" id="bxall">All extras</button></div>' +
     '<div class="bxs">' + OPTS.filter(function (o) { return o.box || o.alt; }).map(sw).join('') + '</div>' +
     '<h3 class="ph">Map for ' + word(UI.np, 'player', 'players') + '</h3><div class="bxs" role="radiogroup" aria-label="Map">' + maps.map(function (m) {

@@ -44,7 +44,7 @@ const DAMAGE={
 const DAMAGE_TOTAL=Object.values(DAMAGE).reduce((a,d)=>a+d.x,0);
 function buildDamageDeck(){const d=[];const n=G&&G.ex&&G.ex.x13?'x2':'x';for(const k in DAMAGE)for(let i=0;i<(DAMAGE[k][n]||0);i++)d.push(k);return d}
 const EXPS=[];// filled by exp.js
-function pilotCost(e){return PILOTS[e.p].pts+(e.u||[]).reduce((a,u)=>a+UPGRADES[u].pts,0)}
+function pilotCost(e){const us=(e.u||[]).filter(Boolean),off=us.find(u=>UPGRADES[u].cheap);return PILOTS[e.p].pts+us.reduce((a,u)=>a+(off&&u!==off&&UPGRADES[u].pts>0?UPGRADES[u].pts-1:UPGRADES[u].pts),0)}// a refit may make the other cards cheaper
 function squadCost(sq){return sq.reduce((a,e)=>a+pilotCost(e),0)}
 function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk||P.pod)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||(P.fac===2||P.own)&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
 const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot)||sl==='Tb'&&!!U.tow||sl==='C4'&&U.slot==='C'&&U.pts<=4||sl==='M3'&&U.slot==='Mo'&&U.pts<=3;// one slot may take three kinds of card
