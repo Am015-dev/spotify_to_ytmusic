@@ -315,14 +315,15 @@ co('sf3','Plain Paper Services','',31,'No frills. No tags.',start=[P('energy',1)
 co('sf4','Root and Spore','mp',42,'Give it time and water.',start=[P('plant',1)]+[CH([G('plant',1)],[TO(1,'microbe')])]*2,effect=[ONTAG(['plant','microbe','animal'],CH([G('plant',1)],[TO(1,'microbe')]))],pic='green|sprout@-14,1.2|cells@22,.9')
 co('sf5','Tall Order Towers','te',50,'One more floor, always.',start=[ADD(1)],first=[DRAW(4),O_('drop',n=3)],res='cube',effect=[EFF('onTwo',do=[ADD(1)]),EFF('paysStd',n=2)],pic='night|tower@-12,1.2|tower@18,.9')
 
+import ext1; ext1.fill(globals())
 if __name__=='__main__':
     seen={c['id']:1 for c in list(CARDS.values())+CORPS}   # an id may exist only once, base box included
     for k,b in EXT.items():
         for l in [b[q] for q in('cards','corps','openers')]:
             for c in l:
-                c['text']=sentence(c) or 'No effect of its own.'
+                c['text']='This company is closed.' if c.get('gone') else sentence(c) or 'No effect of its own.'
                 assert c['id'] not in seen,c['id']; seen[c['id']]=1
-    names=[c['name'].lower() for b in EXT.values() for l in b.values() for c in l]+[c['name'].lower() for c in list(CARDS.values())+CORPS]
+    names=[c['name'].lower() for b in EXT.values() for q in('cards','corps','openers') for c in b[q]]+[c['name'].lower() for c in list(CARDS.values())+CORPS]
     assert len(names)==len(set(names)),[n for n in names if names.count(n)>1]
     json.dump(EXT,open(os.path.join(D,'ext.json'),'w',encoding='utf-8'),indent=1,ensure_ascii=False)
     print('; '.join('%s: %d cards, %d companies, %d openers'%(k,len(b['cards']),len(b['corps']),len(b['openers'])) for k,b in EXT.items()))

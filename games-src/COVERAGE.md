@@ -67,7 +67,7 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 8 of 10 | 17 of 18 | 1 | 1 | 0 | 1 | incomplete |
-| emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
+| emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
@@ -149,7 +149,7 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
-| ochre-horizon | Extra cards | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| ochre-horizon | Extra cards | 4 of 4 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Two more maps | 3 of 3 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | The sister planet | 7 of 7 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | ochre-horizon | Head start | 3 of 3 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
@@ -230,8 +230,8 @@ Things and rules: how many are in with the published number and function. A box 
 | via-tessera | Partners | 11 of 12 | 17 of 17 | 0 | 0 | 0 | 1 | incomplete |
 | via-tessera | Fish market | 5 of 5 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Lone rival | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
-| via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
-| via-tessera | Ships only | 0 of 4 | 0 of 5 | 0 | 0 | 9 | 0 | not started |
+| via-tessera | City and volcano | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
+| via-tessera | Ships only | 4 of 4 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | vinegrave | The base game | 20 of 22 | 126 of 126 | 0 | 2 | 0 | 0 | incomplete |
 | vinegrave | The lost scholar (free solo story) | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
 | vinegrave | Three extra cards of 2021 | 0 of 3 | 0 of 1 | 0 | 0 | 0 | 4 | not started |

@@ -8,11 +8,11 @@ var ANIM=1,AIDELAY=1000;
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DD=TB.DATA;
-const FK={nobility:'gilded',clans:'heath',uprising:'lantern',gathering:'choir'};
+const FK={nobility:'gilded',clans:'heath',uprising:'lantern',gathering:'choir',bramble:'bramble'};
 // each faction's leader portrait (owner art, media/camp-*.webp): the same faces as the Basic-card fallback in ui13.js
-const TB_LEAD={gilded:'camp-halvard',heath:'camp-ysolde',lantern:'camp-rook',choir:'camp-orlen'};
+const TB_LEAD={gilded:'camp-halvard',heath:'camp-ysolde',lantern:'camp-rook',choir:'camp-orlen',bramble:'camp-stag'};
 // each faction's painted card back (owner art): shown on that rival's face-down bid
-const TB_BACK={gilded:'back-court',heath:'back-default',lantern:'back-council-seal',choir:'back-moth-wing'};
+const TB_BACK={gilded:'back-court',heath:'back-default',lantern:'back-council-seal',choir:'back-moth-wing',bramble:'back-default'};
 const FIDS=['nobility','clans','uprising','gathering'];
 const fk=seat=>FK[G.pl[seat].fac];
 const kf=seat=>TBKit.FACTIONS[fk(seat)];
@@ -54,11 +54,13 @@ function cinfo(id){return TB.cardInfo(G,id)}
 function cardSpec(id,opt){opt=opt||{};
   if(id<0)return {faceDown:true,faction:FK[G.pl[-id-1].fac]};
   const i=cinfo(id),P=G.pl[i.owner],f=FK[P.fac];
-  const ar=i.archetype||(i.kind==='hq'?'':'ruse');const art='c_'+f+'_'+id%100;   // every card has its own drawing (kit.js)
+  const ar=i.archetype||(i.kind==='hq'?'':'ruse');const brm=!!G.sim&&G.sim.s===i.owner,bk=id%100,bc=brm&&bk<50?TB.SOLO.CARDS[bk]:null;   // the Bramble (solo): its cards and bid seeds
+  const art=brm?'c_bramble_'+(bk>=50?'seed_'+(bk-50):i.name.toLowerCase().replace(/ /g,'_')):'c_'+f+'_'+id%100;   // every card has its own drawing (kit.js); equal Bramble cards share one
   const tr=(i.traits||[]).map(t=>TRAIT_N[t]||t);
   const txt=((tr.length?tr.join(', ')+'. ':'')+(i.text||'')).trim();
   const bits=[];if(i.votes)bits.push(i.votes+' vote'+(i.votes>1?'s':''));if(i.lore)bits.push(i.lore+' lore');
-  const spec={faction:f,title:i.name,value:i.kind==='hq'?null:i.strength,cost:i.cost>0?i.cost:null,type:i.kind==='hq'?'relic':(ARCH_TYPE[ar]||'unit'),typeLabel:i.kind==='hq'?'HQ':(ARCH_LBL[ar]||'Card'),art,img:art,text:txt||'No special ability.',tag:bits.join(' · ')||undefined};
+  const spec={faction:f,title:brm&&bk>=50?'Bid seed':i.name,value:i.kind==='hq'?null:i.strength,cost:i.cost>0?i.cost:null,type:i.kind==='hq'?'relic':(ARCH_TYPE[ar]||'unit'),typeLabel:i.kind==='hq'?'HQ':(ARCH_LBL[ar]||'Card'),art,img:art,text:txt||'No special ability.',tag:bc?['','Twig','Leaf','Bloom'][bc.tier]:(bits.join(' · ')||undefined)};
+  if(brm&&bk>=50)spec.num='No. '+(bk-50);
   return spec}
 function kcSpec(n){const k=TB.kingdomInfo(n),arts=SUIT_ART[k.suit]||['banner'];
   return {faction:'neutral',title:k.name,value:null,cost:null,type:SUIT_TYPE[k.suit]||'omen',typeLabel:SUIT_N[k.suit]+' · Kingdom',art:arts[n%arts.length],img:'kc'+String(n).padStart(2,'0'),text:k.text,num:'No. '+n}}
@@ -173,8 +175,8 @@ function newGame(mode,o){o=o||{};mode=mode||'me';UI.camp=o.camp||null;UI.campDon
     return {faction:s.faction,name:s.human&&(cfg.mode==='hot'||hn.length>1)?'Player '+(i+1)+' ('+DD.FSHORT[s.faction].replace('Salt Crown','Crown').replace('Ember Guild','Guild').replace('Hollow Synod','Synod')+')':base,ai:s.human?null:s.level}});
   cfg.seats=seats;UI.cfg=cfg;UI.mode=cfg.mode;UI.guide=cfg.guide||(UI.guide||'off');
   hookEngine();
-  G=null;const g=TB.newGame({players:pl,length:cfg.length,advanced:!!o.advanced,seed:cfg.seed!=null?cfg.seed:(o.seed!=null?o.seed:undefined),order:o.order});
-  G=g;if(UI.camp&&typeof campApply==='function')campApply(UI.camp);resetUI();UI.coachDone={};UI.started=true;UI.holder=hn[0]!=null?hn[0]:0;
+  G=null;const g=TB.newGame({players:pl,length:cfg.length,advanced:!!o.advanced,seed:cfg.seed!=null?cfg.seed:(o.seed!=null?o.seed:undefined),order:o.order,sim:o.sim});
+  G=g;if(G.sim){cfg.sim=o.sim||{};seats.push({faction:'bramble',human:false,level:'bramble'})}if(UI.camp&&typeof campApply==='function')campApply(UI.camp);resetUI();UI.coachDone={};UI.started=true;UI.holder=hn[0]!=null?hn[0]:0;
   UI.rs0=snapInf();UI.rsLog=0;
   try{localStorage.setItem('tb_played','1')}catch(e){}saveGame();hideStart();afterStart();return G}
 function resetUI(){UI.rush=0;UI._hid='';UI.evq=[];UI.card=null;UI.pop=null;UI.popArg=null;UI.busy=false;UI.tip={};UI.seen={};UI.clashRes={};UI.placed=[];UI.sel={};UI.toast='';UI.lastLog=G?G.logN:0;UI.nowT=null;UI.moreOpen=false;UI.watchPaused=false;UI.passed=null;UI.lastShown=null;UI.mapReset=true;UI.replay=null;turnMark()}

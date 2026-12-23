@@ -64,6 +64,7 @@
   var OFFMAP = {
     m1: { id: 'm1', name: 'Lantern Moon Port', offmap: true, adj: [], bonus: [] },
     m2: { id: 'm2', name: 'Far-Moon Habitat', offmap: true, adj: [], bonus: [] },
+    m3: { id: 'm3', name: 'The Sky Ring', offmap: true, adj: [], bonus: [] },
     v1: { id: 'v1', name: 'Morning Station', offmap: true, sister: true, adj: [], bonus: [] }, v2: { id: 'v2', name: 'White Dust Moon', offmap: true, sister: true, adj: [], bonus: [] },
     v3: { id: 'v3', name: 'Furnace Plain', offmap: true, sister: true, adj: [], bonus: [] }, v4: { id: 'v4', name: 'Cloudtop', offmap: true, sister: true, adj: [], bonus: [] }
   };

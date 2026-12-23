@@ -117,6 +117,11 @@ Networks, letters and regions were read line by line from the publisher's flat b
 - **Fish market:** the fish you take are stored before the goods of the region. What finds no space is lost.
 - Player numbers: no box limits a single map, so all boxes' maps are open for 2 to 5 (Misty Isle 2 to 4: 23 cities).
 
+- **Volcano:** guessed, not in the book: of the 9 neutral tiles 3 pay 5 coins, 3 pay 4 coins, 3 pay coins and a brick; an ash marker still pays 3 coins on its coin side.
+- **Open Sea** (`src/opensea.js`): 10 seas, 12 borders, 12 prize spaces and the board's own extra costs were read from the publisher's board picture. The small side exists only as a small picture: its 23 cities and regions are read,
+  the letters of the regions are **our reading** (they add up to 8 B, 10 C, 5 D). Ships move before carts take prizes; the prize with 3 extra steps comes before all others. A region whose only city makes salt has a brick marker (not in the book).
+  Nemo does not play here: no book says how. The extra costs of this board may be the ones on the reverse of the card display in the Partners box; nobody has published that side.
+
 ### Nemo, the lone rival (src/lone.js)
 Read from both rule books: his cards with their patrons, every answer, the levels, the order he builds in, the variants. Market deck I of the solo game is card for card our deck I.
 **Guessed, not public:** three faces of each die. Seen: card die 1, 2, 4; crew die cart, ship, card; Trader die wine, wine, grain; Patron die S, tools, grain. We add 3, 5, 1; the same three again; brick, tools, cloth; brick, wine, cloth.

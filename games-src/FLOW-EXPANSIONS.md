@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1255 rows of the box lists need pictures (**FLOW**), 286 are not clear from their name (**?**, the builder decides), 434 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1254 rows of the box lists need pictures (**FLOW**), 286 are not clear from their name (**?**, the builder decides), 528 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -135,7 +135,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | doorkick-dungeon | Deeper Cellars | x8 |  |  | 2 |  |  |
 | doorkick-dungeon | Tooth and Fossil | x9 | 2 | 2 card picture |  |  |  |
 | doorkick-dungeon | Out of Time | x10 | 1 | 1 card picture |  |  |  |
-| ochre-horizon | Extra cards | x1 | 4 | 4 card picture |  |  |  |
+| ochre-horizon | Extra cards | x1 | 3 | 3 card picture |  | 94 |  |
 | ochre-horizon | Two more maps | x2 | 3 | 3 board or map |  |  |  |
 | ochre-horizon | The sister planet | x3 | 5 | 3 card picture, 1 board or map, 1 tile | 1 | 54 |  |
 | ochre-horizon | Head start | x4 | 3 | 3 card picture |  | 47 |  |
