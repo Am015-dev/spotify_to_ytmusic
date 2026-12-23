@@ -1,5 +1,5 @@
 // One whole game per extra box by real taps: Title > Game options > the box's switch > Play now, then every token, card and cube by tapping the screen, to the result.
-// node boxes-play.js valley=C [three=1 refuge=1 echo=1 gift=1 spirits=true] [size=402x724,2048x1146] [shots=dir]     Needs meadowfold.html (build.py).
+// No box arguments = the default (extras on). node boxes-play.js side=C [three=1 refuge=1 echo=1 gift=1 spirits=true] [size=402x724,2048x1146] [shots=dir]     Needs meadowfold.html (build.py).
 const { chromium } = require('playwright'), path = require('path'); const { turbo, tick } = require('../scripts/turbo');
 const A = Object.fromEntries(process.argv.slice(2).map(x => x.split('='))), SZ = (A.size || '402x724,2048x1146').split(','), OUT = A.shots; delete A.size; delete A.shots;
 (async () => { let good = true; for (const z of SZ) {
@@ -8,7 +8,7 @@ const A = Object.fromEntries(process.argv.slice(2).map(x => x.split('='))), SZ =
   const tap = async s => { const e = (/data-(row|ci|refuge)=/.test(s) && await p.$('#dock.on ' + s)) || await p.$(s); if (!e || !await e.isVisible()) { miss[s.replace(/"\d.*?"/g, '#')] = (miss[s.replace(/"\d.*?"/g, '#')] || 0) + 1; return false; } await e.scrollIntoViewIfNeeded(); const r = await e.boundingBox(); const x = r.x + r.width / 2, y = r.y + r.height / 2; touch ? await p.touchscreen.tap(x, y) : await p.mouse.click(x, y); taps++; await tick(p, 2500); return true; };
   const shot = async n => { if (OUT) await p.screenshot({ path: path.join(OUT, z + '-' + n + '.png') }); };
   await p.goto('file://' + path.join(__dirname, 'meadowfold.html')); await tick(p, 400);
-  await tap('.opts summary'); for (const [k, v] of Object.entries(A)) await tap(`[data-set="${k}"][data-v="${v}"]`); await shot('0-options'); await tap('#goB'); await tick(p, 400);
+  await tap('.opts summary'); for (const [k, v] of Object.entries(A)) await tap(k === 'base' ? '#baseB' : `[data-set="${k}"][data-v="${v}"]`); await shot('0-options'); await tap('#goB'); await tick(p, 400);
   await p.evaluate(() => { G.seats[0].style = { refuge: 1, echo: .5, spirit: .5 }; });   // the test player likes what the box brings
   const page = async (tab, sel) => { if (await p.$(sel + ':visible')) return true; if (await p.$(`#strip [data-tab="${tab}"]:visible`)) await tap(`#strip [data-tab="${tab}"]`); for (let i = 0; i < 4 && !await p.$('#strip ' + sel); i++) { if (await p.$('#spAll')) { await tap('#spAll'); break; } if (!await p.$('#spNext')) break; await tap('#spNext'); } return !!await p.$(sel); };
   let turns = 0, stuck = 0, kinds = {}, S = null, seen = {};

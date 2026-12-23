@@ -869,3 +869,8 @@ html body .gxst-q.gxst-qfix{display:none}
 .acard.ekc{background:#e3f6f3!important;border-top:5px solid #2b9a8f!important}
 .track.ek{display:flex;align-items:center;justify-content:center;gap:3px;font-size:15px;white-space:nowrap}.track.ek .slot i{color:#2b9a8f}
 #strip .donec{min-width:max-content}
+.setup .xsum{grid-column:1/-1;text-align:center}
+.xsum p{margin:0 0 6px;font-size:16px;font-weight:700}
+.xbtns{display:flex;gap:8px}
+.xbtns .btn{flex:1;min-height:44px}
+.twob .btn small{display:block;font-size:14px;font-weight:600}
