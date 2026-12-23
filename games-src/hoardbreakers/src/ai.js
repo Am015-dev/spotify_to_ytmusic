@@ -10,6 +10,7 @@ function threat(G, h) {   // what the figures that act after this turn will do, 
     o.tg.forEach(function (t) { var b = E.blow(G, m, o.o) || [8, 1.2, .2, 'any'], c = E.chance(b[0], E.ac(G, t)), d = c * b[1] + (1 - c) * (b[2] || 0) + (b[3] ? c * A.W.cnd : 0); s += w * (v ? A.W.vil : 1) * d * (t.hp <= 2 ? G.surges ? A.W.low : A.W.last : t.hp <= 4 ? G.surges ? 1.25 : A.W.last4 : 1); }); }); return s; }
 var isLoad = function (id) { return D.E[id] && D.E[id].load; };
 A.aims = function (G, h) {   // where this hero should go for the adventure: {L: [tiles], w: word, all: everybody goes} or null = look for new tiles
+  if (G.c.box) { var own = E.AT.aims(G, h); if (own) return own; }
   var c = G.c, T = Object.keys(G.tiles), id = function (k) { return G.tiles[k].marker; }, foe = E.foe(G), n = c.n || 0, load = E.loads(G), L;
   var outs = E.outs(G), way = c.exits && c.win === 'leave' && c.need !== 'foe' && G.room, tk = (G.toks || []).filter(function (t) { return E.tileDist(G, hk(h))[E.key(t.x, t.y)] !== undefined; });
   if (outs.length && (c.win !== 'carry' || h.prize)) return { L: outs.map(function (o) { return E.key(o[0], o[1]); }), at: outs, w: 'Out, quick!', all: 1, go: 1 };
@@ -29,7 +30,7 @@ A.aims = function (G, h) {   // where this hero should go for the adventure: {L:
 var memo = { G: null, k: '' };
 function aim(G, h) { var k = [G.turn, G.phase, h.i, G.cur, G.done, G.got, E.loads(G), G.stat.tiles, G.mons.length, G.act && G.act.mv, G.act && G.act.atk].join(); if (memo.G !== G || memo.k !== k) memo = { G: G, k: k, a: A.aims(G, h) }; return memo.a; }
 function prepare(G) { var c = G.c; return c.tile && c.at && G.stack.indexOf(c.tile) >= 0 && G.laid + 1 >= c.at[0]; }   // the next tile may be the one we look for: better be fit
-var aimAt = A.aimAt = function (G, m) { var c = G.c, r = G.room; if (m.k === c.foe) return true; if (!r) return false; if (m.uid === r.foe || m.uid === r.obj) return true; return !r.foe && !!m.room || !!m.room && (D.ROOM[r.id] || {}).win === 'all'; };   // must this figure go before we can win?
+var aimAt = A.aimAt = function (G, m) { var c = G.c, r = G.room; if (m.k === c.foe || D.MON[m.k].aim) return true; if (!r) return false; if (m.uid === r.foe || m.uid === r.obj) return true; return !r.foe && !!m.room || !!m.room && (D.ROOM[r.id] || {}).win === 'all'; };   // must this figure go before we can win?
 function place(G, h) {   // how good it is to end the move here
   var s = -threat(G, h), d = E.tileDist(G, hk(h)), ai = aim(G, h), run = ai && (ai.go || ai.near) || /^(carry)$/.test(G.c.win) || G.c.win === 'leave' && !G.c.need || G.room && G.room.goal, boss = run ? null : G.mons.filter(function (m) { return D.MON[m.k].villain && !E.shut(G, m) && !G.c.hunter && (!G.room || G.c.win !== 'room' || m.uid === G.room.foe || m.uid === G.room.obj || !G.room.foe); }).sort(function (a, b) { return !!D.MON[a.k].obj - !!D.MON[b.k].obj; })[0], t = G.tiles[hk(h)], wk, weak = G.heroes.reduce(function (a, o) { return a + o.hp / E.maxhp(o); }, 0) / G.heroes.length;
   var open = E.sidesAt(G, h.x, h.y).length && G.stack.length;
@@ -40,7 +41,7 @@ function place(G, h) {   // how good it is to end the move here
   G.heroes.forEach(function (o) { if (o !== h && o.hp > 0) s -= Math.min(4, d[hk(o)] === undefined ? 4 : d[hk(o)]) * A.W.mate; });
   var mk = G.tiles[hk(h)].marker; if (mk) s -= mk === 'vapour' ? 1 : 1.6; return s; }
 function blow(G, h, id, uids) {   // expected worth of an attack
-  var p = E.pow(id), s = 0, pk = 0; uids.forEach(function (u) { var m = G.mons.filter(function (o) { return o.uid === u; })[0]; if (!m) return; var M = D.MON[m.k], c = E.chance(E.bonus(G, h, p, m), E.armour(m)), c = p.best ? 1 - (1 - c) * (1 - c) : c, dm = p.dmg + (p.even ? .5 : 0), w = aimAt(G, m) ? A.W.aimw : M.villain ? 1.7 : G.mons.some(function (o) { return aimAt(G, o); }) ? A.W.minw : 1;
+  var p = E.pow(id), s = 0, pk = 0; uids.forEach(function (u) { var m = G.mons.filter(function (o) { return o.uid === u; })[0]; if (!m) return; if (m.own) { s -= 3; return; } var M = D.MON[m.k], c = E.chance(E.bonus(G, h, p, m), E.armour(m)), c = p.best ? 1 - (1 - c) * (1 - c) : c, dm = p.dmg + (p.even ? .5 : 0), w = aimAt(G, m) ? A.W.aimw : M.villain ? 1.7 : G.mons.some(function (o) { return aimAt(G, o); }) ? A.W.minw : 1;
     var kill = dm >= m.hp ? c : 0; if (p.miss && p.miss >= m.hp) kill = 1; var hit = c * Math.min(m.hp, dm) + (1 - c) * Math.min(m.hp, p.miss || 0); s += hit * w * A.W.hit + kill * (A.W.kill + M.xp * A.W.xp + (G.act.loot ? 0 : A.W.loot)); pk = Math.max(pk, kill); });
   if (p.blows) s *= 1.7; if (p.held && G.act.adj.indexOf(uids[0]) >= 0) s += .5; if (p.walk) s -= .4; if (p.set || p.fling || p.lead || p.leap) s += .3; if (p.stun) s += .15; if (p.push) s += .1; if (p.cureHit && G.heroes.some(function (o) { return hk(o) === hk(h) && E.ill(o); })) s += .4;
   if (p.times) { s = 0; var on = G.mons.filter(function (o) { return hk(o) === hk(h); }); s = Math.min(4, on.length * 2) * .7; }

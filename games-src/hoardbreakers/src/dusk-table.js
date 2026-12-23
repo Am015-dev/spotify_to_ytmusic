@@ -14,7 +14,7 @@ X.place = function (k) { var A = D.ADV[k], done = T.WAY.done, open = E.dusk(done
   if (o) o.remove(); p.onclick = function (e) { if (e.target === p) p.remove(); }; document.body.appendChild(p); p.querySelector('.btn').focus({ preventScroll: true }); };
 function cardShown(id) { var t = D.ITEM[id]; return T.bigCard('treasure', id, t.nm, t.txt); }
 X.init = function (t) { T = t; var S = T.SHOW, env = S.env;
-  T.AIM.haul = 'coins'; T.AIM.stair = 'sun';
+  T.AIM.heal = 'heart'; T.AIM.haul = 'coins'; T.AIM.stair = 'sun';
   T.DO.dusk = function () { T.WAY.at = E.dusk(T.WAY.done).filter(function (k) { return !T.WAY.done[k]; })[0] || D.B.STOPS[0]; T.keepWay(); X.journey(); }; T.DO.undusk = function () { T.WAY.at = ''; T.keepWay(); HB.journey(); };
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-dstop],[data-dusk]'); if (!b) return; if (b.dataset.dstop) return X.place(b.dataset.dstop); var i = D.ITEM[b.dataset.dusk], p = T.el('peek', '<div class="bigc treasure"><b class="nm">' + i.nm + '</b><p>' + i.txt + ' Until the end of the finder\'s next move.</p><div class="btns"><button type="button" class="btn quiet" data-a="close">Close</button></div></div>'); p.id = 'peek'; p.onclick = function (q) { if (q.target === p) p.remove(); }; document.body.appendChild(p); });
   S.sun = async function (e) { T.V().sun = e.n; T.S(e.n === e.of ? 'bad' : 'tile'); T.say(e.n === e.of ? 'The sun is down.' : 'A white arrow: the sun sinks. ' + (e.of - e.n) + ' more until dark.'); T.drawEdge(); await T.wait(1100); };
@@ -23,6 +23,8 @@ X.init = function (t) { T = t; var S = T.SHOW, env = S.env;
   S.peek = async function (e) { if (e.w === 'tile') { T.say('Next comes: ' + D.TILE[e.id].name + ', ' + (D.TILE[e.id].arrow === 'black' ? 'a black arrow.' : 'a white arrow.')); return T.wait(2200); } var c = e.w === 'enc' ? D.E[e.id] : e.w === 'mon' ? D.MON[e.id] : D.ITEM[e.id]; await T.show(T.bigCard(e.w === 'enc' ? 'encounter' : e.w === 'mon' ? 'monster' : 'treasure', e.id, c.nm, c.txt || c.o[0].t), 2600); };
   S.hush = async function () { T.S('good'); T.say('A quiet minute. Nothing happens.'); await T.wait(1200); };
   S.lot = async function (e) { await T.tumble(e.r, D.HEROES[T.f3(e.h).id].nm + ' throws', [String(e.r), '', 700], e.r > 10 ? 'good' : 'poor'); var s = document.querySelector('#stage'); s.innerHTML = ''; s.className = ''; };
+  S.alter = async function (e) { var m = T.mon(e.uid); T.S(e.k === 'kasper' ? 'bad' : 'good'); if (m) { var L = T.V().mons, i = L.indexOf(m); L.splice(i, 1); T.draw(); m.k = e.k; m.hp = m.max = e.hp; L.splice(i, 0, m); T.draw(); } T.say(e.k === 'kasper' ? 'Kasper turns! Clear his tile and stand there.' : 'Kasper wakes up. He is himself again.'); await T.wait(1500); };
+  S.pool = async function (e) { T.V().done = e.n; T.S('good'); T.say(e.n < e.of ? 'The water washes it off. ' + (e.of - e.n) + ' more.' : 'Kasper has his shadow back!'); T.drawEdge(); await T.wait(1300); };
   S.env = async function (e) { if (e.id) return env(e); T.V().env = null; T.say('The window is open. That is over.'); T.drawEdge(); await T.wait(900); };
 };
 return X; })();
