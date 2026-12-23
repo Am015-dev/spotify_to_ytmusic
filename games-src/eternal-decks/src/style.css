@@ -497,3 +497,8 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .port #bd.fg:not(:has(.fend)) .line, #bd.fg.port:not(:has(.fend)) .line { padding-right: 2px; }
 .nb em { font-style: normal; } .land .nb em { display: none; } .land .line.nearby:has(.nb i) { gap: 4px; padding: 0 2px; }
 .cue.one u { white-space: normal; } .cue.one { line-height: 1; }
+.land .nb:has(i) { padding: 0 5px; }
+/* a picture that does not load is swapped for the drawn sign: the piece itself takes the tap, never the picture */
+:is(.eternal, .nb, .abe) :is(.art, .emb) { pointer-events: none; }
+/* phone: Undo stays in reach beside the button that gives a card */
+.fend { z-index: 5; }
