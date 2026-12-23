@@ -47,18 +47,18 @@
 | Score: buttons, plus 7 for the tile, minus 2 per empty square; may be negative; high score wins |  | in | stitchwise/logic-test.js R53, R58, R59, R60, R61, R62, R63 |
 | Tie: the player who reached the last space first wins |  | in | stitchwise/logic-test.js R64 |
 
-### The button box (cosmetic promo) (2014, off by default): not started
+### The button box (cosmetic promo) (2014, a look the player can choose (Settings: Button box), off by default: it changes no rule): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Blue button tokens replacing the card ones | 50 | 0 | missing: looks only | LIST |
-| Black leather patches | 3 | 0 | missing: looks only | LIST |
-| Grey leather patches | 2 | 0 | missing: looks only | LIST |
-| Spool of thread | 1 | 0 | missing: looks only | LIST |
+| Blue button tokens replacing the card ones | 50 | 50 | in: blue buttons wherever a button token stands or flies; how many you have is a number beside it, as in the base game | LIST |
+| Black leather patches | 3 | 3 | in: the first three squares sewn on | LIST |
+| Grey leather patches | 2 | 2 | in: the last two squares sewn on | LIST |
+| Spool of thread | 1 | 1 | in: your marker on the time track; what the spool is for is not said in public, so this use is ours | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Components of the base game | replaces: swapped for nicer pieces; no rule changes | missing: use not stated beyond replacing tokens |  |
+| Components of the base game | replaces: swapped for nicer pieces; no rule changes | in: a switch for the look; the game stays the same | stitchwise/extras-page-test.js: button box |
 
 ### The small ribbon card (promo) (2017, on by default): complete
 

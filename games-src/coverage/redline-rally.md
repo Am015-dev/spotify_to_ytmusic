@@ -73,7 +73,7 @@
 | A season can be left and continued |  | in | exp-table-test.js season left and continued |
 | Tournament mode: gears stay secret until each car reveals; two gears are paid at the reveal; a mistake is corrected by one card less or one flip more |  | in | exp-test.js tournament |
 
-### The rain box (2024, off by default): incomplete
+### The rain box (2024, on by default (circuits in the choice; cards and rules come with their circuit, a full race or a season)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -90,9 +90,9 @@
 | Event cards | 4 | 4 | in | BOOK, LIST |
 | New card symbol | 1 | 1 | in | BOOK |
 | Score pad (the season table) | 1 | 1 | in | BOOK |
-| Rival lines before the corners | 11 | 9 | part: Cactus Bend: the lines of corners 2 and 3 are hidden in every public picture; ours stand 5 and 6 spaces before the corner | BOOK, PHOTO |
-| Arrows for automated rivals on Cactus Bend | unknown | 6 | part: spaces 12-18, 34-36, 41 and 42 are hidden in every public picture: no arrow there | BOOK, PHOTO |
-| Press letters on Cactus Bend | 5 | 0 | part: its circuit card is in no public picture; event Safety Kerbs uses letter C = the limit 4 corner, counted as on the other cards | BOOK, PHOTO |
+| Rival lines before the corners | 11 | 11 | in: two of them read from a photo of the board (23 Dec 2026): 5 and 9 spaces | BOOK, PHOTO |
+| Arrows for automated rivals on Cactus Bend | 8 | 8 | in: read from a photo of the board (23 Dec 2026) | BOOK, PHOTO |
+| Press letters on Cactus Bend | 5 | 0 | not public: its circuit card is in no public picture (publisher, shops, reviews, two more searches on 23 Dec 2026); event Safety Kerbs uses letter C = the limit 4 corner, counted as on the other cards | BOOK, PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -110,7 +110,7 @@
 | Automated rivals never cross two corners at once | exception: starting on a marked space they may cross one more line for each mark; also on Foxmoor Park | in | exp-test.js aggressive rivals |
 | A season has 3 or 4 races of the base events | adds: season 4: four new events | in | exp-test.js season 4 |
 
-### The tunnel box (2025, off by default): incomplete
+### The tunnel box (2025, on by default (same as the rain box)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -127,7 +127,7 @@
 | Event cards | 4 | 4 | in | BOOK, LIST |
 | New card symbol | 1 | 1 | in | BOOK |
 | Score pad (the season table) | 1 | 1 | in | BOOK |
-| Arrows for automated rivals on Dune Ring | unknown | 6 | part: spaces 22-25 and 30-33 are hidden in every public picture: no arrow there | BOOK, PHOTO |
+| Arrows for automated rivals on Dune Ring | 6 | 6 | in: photos of the board show no arrows on the spaces that were hidden before (23 Dec 2026) | BOOK, PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -144,7 +144,7 @@
 | Automated rivals never cross two corners at once | exception: starting on a marked space they may cross one more line for each mark; also on Foxmoor Park | in | exp-test.js aggressive rivals |
 | A season has 3 or 4 races of the base events | adds: season 5: four new events | in | exp-test.js season 5 |
 
-### The gravel box (2026, off by default): complete
+### The gravel box (2026, on by default (same as the rain box)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -179,26 +179,26 @@
 | A season has 3 or 4 races of the base events | adds: season 6: four new events | in | exp-test.js season 6 |
 | Boxes 1 to 3 together | combination: every card on every circuit, piles and stress add up, up to 9 cars; no box prints an exception for another one | in | exp-test.js all boxes |
 
-### The rivals box (2026, not built): not started
+### The rivals box (2026, on by default (automated rivals in a full race or a season; its sponsor cards in a season)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Automated rival cards (three packs, 12 colours, with stars) | 36 | 0 | not public: the rule sheet gives the count only; one product picture shows parts of three cards; reviews, shops, two searches: no list | BOOK |
-| Ability cards | 36 | 0 | not public: the rule sheet names the kinds of ability, not which card has what | BOOK |
-| Sponsor cards | 21 | 0 | not public: only one picture, no list | BOOK |
-| Rival marker cards | 12 | 0 | missing | BOOK |
+| Automated rival cards (three packs, 12 colours, with stars) | 36 | 36 | ours: numbers 9 to 20 once for every colour, corner numbers and stars as on nine photographed cards; six of the twelve rows are read, how the other six fall together is ours. The list is not public (EXPANSION-RULES.md) | BOOK, PHOTO |
+| Ability cards | 36 | 36 | ours: all abilities of the book; six pairs seen in photos are in; the shares of the other 30 cards are ours. The list is not public | BOOK, PHOTO |
+| Sponsor cards | 21 | 21 | in: three kinds, seven of each; firms are our names | BOOK, PHOTO |
+| Rival marker cards | 12 | 12 | ours: the names of the two arch-rivals stand in the race info and on their page, instead of a card | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One pack of rival cards | replaces: six levels made from three packs | missing |  |
-| Automated rivals get no last-car help | replaces: they drive 1 further | missing |  |
-| Automated rivals only follow their card | adds: a star gives the ability of the round, or 1 space | missing |  |
-| All automated rivals are alike | adds: two named rivals get one more ability; in a season the two best ones from race 2 on | missing |  |
-| Automated rivals never slipstream or draft | exception: some abilities allow it: slipstream 2, draft up to 3 | missing |  |
-| A full space holds two cars and pushes back | exception: some rivals block a whole space or are never blocked | missing |  |
-| At most 5 automated rivals | replaces: up to 12 cars | missing |  |
+| One pack of rival cards | replaces: six levels made from three packs | in | redline-rally/rivals-test.js: packs of the six levels; stars |
+| Automated rivals get no last-car help | replaces: they drive 1 further | in | redline-rally/rivals-test.js: last car |
+| Automated rivals only follow their card | adds: a star gives the ability of the round, or 1 space | in | redline-rally/rivals-test.js: star abilities |
+| All automated rivals are alike | adds: two named rivals get one more ability; in a season the two best ones from race 2 on | in | redline-rally/rivals-test.js: arch-rivals |
+| Automated rivals never slipstream or draft | exception: some abilities allow it: slipstream 2, draft up to 3 | in | redline-rally/rivals-test.js: draft, slipstream, reckless, throttle |
+| A full space holds two cars and pushes back | exception: some rivals block a whole space or are never blocked | in | redline-rally/rivals-test.js: impede, nimble |
+| At most 5 automated rivals | replaces: up to 12 cars | in | redline-rally/rivals-test.js: up to 12 cars |
 
-### Promo circuits and cards (2026, none): not started
+### Promo circuits and cards (2026, not public, not offered): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

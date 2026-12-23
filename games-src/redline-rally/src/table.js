@@ -77,9 +77,10 @@ function drawHand(o) {   /* o: {sel: indexes lying in front of me (choosing) or 
 function say(t, cls) { var m = $('#msg'); if (m.textContent !== t) m.textContent = t; m.className = cls || ''; }
 
 /* the places as the cars stand on the table now; the engine may already be further in the round */
+function laneRank(v) { var l = v.lane || 0; return l > 1.5 ? -Math.round(l) : Math.round(l); }   /* a car beside the road goes first */
 function seenRank() {
   var r = rankList(G), end = total(G), V = UI.vis;
-  return r.slice().sort(function (a, b) { var x = V[a], y = V[b]; return (x.p >= end && y.p >= end ? 0 : Math.round(y.p) - Math.round(x.p) || Math.round(x.lane || 0) - Math.round(y.lane || 0)) || r.indexOf(a) - r.indexOf(b); });
+  return r.slice().sort(function (a, b) { var x = V[a], y = V[b]; return (x.p >= end && y.p >= end ? 0 : Math.round(y.p) - Math.round(x.p) || laneRank(x) - laneRank(y)) || r.indexOf(a) - r.indexOf(b); });
 }
 function ranks() { var k = seenRank().join(); if (k !== UI.rankK) { UI.rankK = k; drawRivals(); where(); } }
 
@@ -134,7 +135,7 @@ function buildMap() {
   var P = tk.dense.map(function (p) { return [p[0], p[1] * K]; }), X = P.map(function (p) { return p[0]; }), Y = P.map(function (p) { return p[1]; }), mm = Math.min, mx = Math.max; MAP.box = [mm.apply(0, X) - 82, mm.apply(0, Y) - 66, mx.apply(0, X) + 82, mx.apply(0, Y) + 62];
   sizeMap();
 }
-function laneFor(i, s) { var N = T(G).N, used = {}; UI.vis.forEach(function (v, k) { if (k !== i && !v.gone && Math.round(v.dest != null ? v.dest : v.p) % N === s % N) used[v.dest != null ? v.destLane : v.lane] = 1; }); return used[0] ? 1 : 0; }
+function laneFor(i, s) { var me = G.cars[i]; if (me.legend && me.pos === s && (me.side || me.across)) return laneOf(me); var N = T(G).N, used = {}; UI.vis.forEach(function (v, k) { if (k !== i && !v.gone && Math.round(v.dest != null ? v.dest : v.p) % N === s % N) used[v.dest != null ? v.destLane : v.lane] = 1; }); return used[0] ? 1 : 0; }
 function carXY(i) { var v = UI.vis[i], a = sp(v.p, 0), b = sp(v.p, 1), l = v.lane || 0; return { x: a.x + (b.x - a.x) * l, y: a.y + (b.y - a.y) * l, a: a.a }; }
 function placeCar(i, driving) {   /* driving: live.js draws the car, its tap area follows at the end */
   var e = $('#car' + i), v = UI.vis[i]; if (!e) return; if (v.gone) { e.style.display = 'none'; return stillLive(); } e.style.display = ''; if (overview()) spread(); else v.ox = v.oy = 0;

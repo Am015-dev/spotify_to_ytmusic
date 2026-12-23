@@ -24,7 +24,7 @@ const TD = X.TRACKDEFS, idx = t => X.TK[t].list.map(k => k.idx);
 T('spaces, laps, heat, stress', XT.map(t => [TD[t].N, TD[t].laps, TD[t].eng || 6, TD[t].x || 3]), [[60, 2, 7, 3], [60, 3, 6, 2], [109, 1, 6, 3], [55, 3, 6, 3], [71, 2, 7, 3], [62, 2, 5, 3]]);
 T('corner lines', XT.map(idx), [[10, 12, 18, 45, 53], [14, 19, 38, 44, 50, 51], [11, 15, 29, 32, 44, 65, 85, 92, 95, 98, 103], [9, 13, 16, 26, 34], [11, 18, 24, 34, 46, 55, 62], [11, 23, 24, 37, 45, 52]]);
 T('limits', XT.map(t => X.TK[t].list.map(k => k.limit).join('')), ['44253', '776422', '54442523443', '55384', '4326524', '522644']);
-T('rival lines', XT.map(t => TD[t].legs.map((l, i) => idx(t)[i] - l)), [[3, 10, 13, 37, 47], [4, 14, 32, 38, 45, 50], [3, 11, 22, 29, 39, 57, 80, 86, 92, 95, 98], [1, 9, 13, 16, 27], [4, 12, 19, 25, 38, 50, 55], [3, 18, 23, 28, 38, 45]]);
+T('rival lines', XT.map(t => TD[t].legs.map((l, i) => idx(t)[i] - l)), [[3, 10, 13, 37, 47], [4, 14, 29, 38, 45, 50], [3, 11, 22, 29, 39, 57, 80, 86, 92, 95, 98], [1, 9, 13, 16, 27], [4, 12, 19, 25, 38, 50, 55], [3, 18, 23, 28, 38, 45]]);
 const spaces = (t, k) => Array.from({ length: TD[t].N }, (_, p) => p).filter(p => X.inSpan({ track: t }, p, k)).length;
 T('19 flooded, 36 tunnel spaces', [spaces('storm', 'flood'), spaces('pass', 'tunnel')], [19, 36]);
 T('gravel: 9 whole spaces, 21 outside spots', [0, 1].map(s => Array.from({ length: 71 }, (_, p) => p).filter(p => X.onGravel({ track: 'ochre' }, p, s)).length), [9, 30]);

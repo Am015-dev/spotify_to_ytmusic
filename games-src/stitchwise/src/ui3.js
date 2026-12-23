@@ -3,6 +3,8 @@ function logoHtml() { var cols = ['#c0527a', '#e0a82e', '#2a8a80', '#4a86b8', '#
 function firstTime() { try { return !localStorage.getItem('sw_seen'); } catch (e) { return true; } }
 // two looks, the owner keeps both (22 Dec): the choice loads the page again, a running quick game is saved and waits under Continue
 function lookRow() { return GX.row('Look', GX.seg([['classic', 'Classic'], ['fabric', 'Fabric']], CLOTH.on ? 'fabric' : 'classic', function (v) { try { localStorage.setItem('sw_look', v); } catch (e) { } saveGame(); location.replace(location.pathname + location.search.replace(/([?&])look=\w+&?/, '$1').replace(/[?&]$/, '')); }, 'Look')); }
+// the button box: blue buttons, black and grey leather. Only the look
+function boxRow() { return GX.row('Button box', GX.onoff(XT.box(), function (v) { XT.setBox(v); if (G && UI.started) render(); }, 'Button box'), 'Blue buttons, black and grey leather'); }
 function showStart(view) {
   endRest(); document.documentElement.removeAttribute('data-gx-wide'); var st = $('#start'); st.hidden = false; UI.started = UI.started && !!G; $('#rs').hidden = true; try { GX.close(); } catch (e) { } artBg(st, 'bg-title');
   if (!G || G.over) swUse(null);   // no journey rule stays on the table: the normal values come back
@@ -61,7 +63,7 @@ function buildMenu() {
   GX.settings({ id: 'setd', title: 'Menu',
     menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['First game', function () { GX.close(); tutStart(); }, !!(G && UI.started && !G.over && !UI.tutorial)], ['New game', restart, !!(G && UI.started && !G.over && !UI.tutorial)], ['Leave', function () { GX.close(); showStart(); }]]; },
     sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(UI.sound, function (v) { UI.sound = !!v; try { localStorage.setItem('sw_sound', v ? '1' : '0'); } catch (e) { } if (v) sfx('pick'); }))); if (window.SW_MUSIC && window.SW_MUSIC.length) S.appendChild(GX.row('Music', [btn('Music picker', function () { try { GXMUS.open(); } catch (e) { } })])); },
-    help: function (S) { if (!UI.camp && !UI.tutorial) S.appendChild(lookRow()); try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
+    help: function (S) { if (!UI.camp && !UI.tutorial) { S.appendChild(lookRow()); S.appendChild(boxRow()); } try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
     about: { name: 'Stitchwise', version: '1.0', text: 'An original quilting duel. All names, patches and art are our own.' }, shelf: '../' });
 }
 function restart() { GX.close(); if (UI.tutorial || UI.coach) { tutStart(); return; } if (UI.camp) { JY.play(UI.camp.jy, UI.camp.jyopt); return; } newGame(UI.mode === 'hot' ? 'hot' : 'vs', { lvl: UI.lvl }); }
