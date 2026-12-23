@@ -4,7 +4,7 @@
 // Run: node bench-sugg.js [N=200] [lvl]      env: LVX='{noise:4}' to try level tweaks
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const C={console,Math,Date,JSON,setTimeout,clearTimeout,performance:{now:Date.now}};vm.createContext(C);
-for(const f of ['geo','data','exp','engine','ai'])vm.runInContext(fs.readFileSync(path.join(__dirname,f+'.js'),'utf8'),C,{filename:f});
+for(const f of ['geo','data','hooks','exp','engine','ai'])vm.runInContext(fs.readFileSync(path.join(__dirname,f+'.js'),'utf8'),C,{filename:f});
 const run=s=>vm.runInContext(s,C);
 const grab=(file,name)=>{const src=fs.readFileSync(path.join(__dirname,file),'utf8');const i=src.indexOf('function '+name+'(');if(i<0)throw new Error(name);const rest=src.slice(i);const m=/\n(function |\/\/ |PHN\.|document\.)/.exec(rest.slice(1));return rest.slice(0,m?m.index+1:rest.length)};
 const uiSrc=fs.readFileSync(path.join(__dirname,'ui.js'),'utf8');const dm=/Object\.assign\(UI,\{mode:'solo',fac:\[0,1\],lvl:'(\w+)'/.exec(uiSrc);
