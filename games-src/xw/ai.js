@@ -3,10 +3,10 @@ var AIW={off:2.6,def:.8,tough:.4};// planning weights (tuned with the gauntlet)
 // Planning is simultaneous and dials are secret, so the AI never reads enemy dials: it samples plausible enemy
 // maneuvers (a determinisation per sample, re-drawn each time) and scores each of its own maneuvers against them.
 const LV={easy:{samples:3,noise:3.5,look:0},normal:{samples:6,noise:.6,look:0},hard:{samples:14,noise:0,look:1},
-  dizzy:{samples:1,noise:13,look:0},novice:{samples:2,noise:7,look:0},ace:{samples:26,noise:0,look:1}};// these three only in the journey, for its Easy and Hard
-const LVSTEP=['dizzy','novice','easy','normal','hard','ace'],STYLE={bold:.6,balanced:1,cautious:1.4};// STYLE: how much a journey rival fears return fire
-// a journey rival's skill: the stop's own level, two steps down or up with the journey's level (one moved the win rate by 8 points only), one more down for the easier try
-function journeyLvl(base,level,easier){return LVSTEP[Math.max(0,Math.min(5,LVSTEP.indexOf(base)+(level==='easy'?-2:level==='hard'?2:0)-(easier?1:0)))]}
+  asleep:{samples:1,noise:30,look:0},dizzy:{samples:1,noise:13,look:0},novice:{samples:2,noise:7,look:0},ace:{samples:26,noise:0,look:1}};// these three only in the journey, for its Easy and Hard
+const LVSTEP=['asleep','dizzy','novice','easy','normal','hard','ace'],STYLE={bold:.6,balanced:1,cautious:1.4};// STYLE: how much a journey rival fears return fire
+// a journey rival's skill: Medium is the stop's own level, Easy three steps under it, Hard the best planner at every stop (one step moves the win rate by 8 points only); one more down for the easier try
+function journeyLvl(base,level,easier){const top=LVSTEP.length-1,i=level==='hard'?top:LVSTEP.indexOf(base)-(level==='easy'?3:0);return LVSTEP[Math.max(0,Math.min(top,i-(easier?1:0)))]}
 const globalPS=s=>psOf(s);
 // expected damage of an attack with n attack dice into m defense dice, optionally with focus on either side
 function expDmg(n,m,af,df){const ah=n*(.5+(af?.25:0)),de=m*(.375+(df?.25:0));return Math.max(0,ah-de)+(ah>0?.08*n:0)}
