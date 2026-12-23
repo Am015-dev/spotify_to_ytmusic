@@ -1,5 +1,6 @@
 // Plays one adventure from the title to its end with REAL touches only (mouse clicks on a laptop size). The helper decides; every move is a tap on what the page draws for it.
 // node tap-play.js [width] [height] [outdir] [adventure] [hero,hero] [picture every nth move]
+// PLAN=1: the Hint's planner decides (it wins, but thinks longer). LEVEL=-1 easier, 1 harder.
 // Fails: page error, a move no tap can give, or no end. Prints what was tapped, per question.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { turbo } = require('../scripts/turbo');
 const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3] || 724, process.argv[4] || '/tmp/claude-0/tap', +process.argv[5] || 1, (process.argv[6] || 'warden,ringer').split(','), +process.argv[7] || 0];
@@ -28,7 +29,7 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
   // from the title to the board
   await snap('title'); await tap(await p.$('#playbtn0')); await p.waitForTimeout(300);
   for (const h of HEROES) await p.evaluate(h => { const e = document.querySelector('.hpick[data-h=' + h + ']'); return e && e.classList.contains('on'); }, h).then(async on => { if (!on) await tap(await p.$('.hpick[data-h=' + h + ']')); });
-  await snap('party'); await tap(await p.$('#startcamp')); await p.waitForTimeout(300); if (SC > 1) await p.evaluate(i => { CAMP.all = 1; UI.tut = false; if (WDD.SCEN[i].pub) { const L = WDD.lvOf(i); for (let j = 1; j < i - 300; j++) CAMP.done[300 + j] = true; CAMP.party.forEach(h => { h.xp = WDD.XP_LEVEL[L - 1]; while (WDC.cardPending(h)) WDC.pickCard(h, WDC.levelChoices(h)[0]); for (let k = 0; k < WDD.HERO[h.cls].perks.length && WDC.perksLeft(h) > 0; k++) WDC.takePerk(h, k); h.items = i > 303 ? ['i03', 'i05', 'i11'] : []; }); } WDUI.startScenario(i); }, SC);
+  await snap('party'); await tap(await p.$('#startcamp')); await p.waitForTimeout(300); await p.evaluate(([l, plan]) => { CAMP.diff = l; window.__plan = plan; }, [+process.env.LEVEL || 0, !!process.env.PLAN]); if (SC > 1) await p.evaluate(i => { CAMP.all = 1; UI.tut = false; if (WDD.SCEN[i].pub) { const L = WDD.lvOf(i); for (let j = 1; j < i - 300; j++) CAMP.done[300 + j] = true; CAMP.party.forEach(h => { h.xp = WDD.XP_LEVEL[L - 1]; while (WDC.cardPending(h)) WDC.pickCard(h, WDC.levelChoices(h)[0]); for (let k = 0; k < WDD.HERO[h.cls].perks.length && WDC.perksLeft(h) > 0; k++) WDC.takePerk(h, k); h.items = i > 303 ? ['i03', 'i05', 'i11'] : []; }); } WDUI.startScenario(i); }, SC);
   for (let i = 0; i < 12 && !await p.evaluate(() => !!(window.G && G.ask && UI.mode === 'play' && !document.querySelector('.gx-modal.on'))); i++) { await snap('before'); if (!(await tap(await p.$('#enterbtn')) || await tap(await p.$('#packnext')) || await tap(await byText('button', '^(Begin|Next|Enter|Got it|Play|Skip)')))) break; await p.waitForTimeout(300); }
   const plan = {   // what a finger touches for each kind of move
     hex: m => m.k, more: m => m.k, tgt: m => p.evaluate(id => E.fig(G, id).pos, m.id),
@@ -41,7 +42,7 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
   const sig = () => p.evaluate(() => JSON.stringify([G.round, G.ti, G.ask, G.log.length])); let last = '', idle = 0, over = '';
   while (Date.now() - t0 < 400000) {
     if (await tap(await p.$('#wdnote button')) || await tap(await p.$('#goon'))) continue;
-    const s = await p.evaluate(() => { if (G.done) return { done: G.done.won ? 'WON' : 'lost', busy: UI.busy }; if (UI.busy) return { busy: 1 }; return { ask: G.ask.h, m: AI.choose(G), r: G.round }; });
+    const s = await p.evaluate(() => { if (G.done) return { done: G.done.won ? 'WON' : 'lost', busy: UI.busy }; if (UI.busy) return { busy: 1 }; const k = JSON.stringify([G.round, G.ti, G.ask, G.sel, G.log.length]); if (window.__k !== k) { window.__k = k; window.__m = window.__plan ? WDPLAN.choose(G) : AI.choose(G); } return { ask: G.ask.h, m: window.__m, r: G.round }; });
     if (s.done && !s.busy) { over = s.done; break; } if (s.busy) { await p.waitForTimeout(60); continue; }
     const now = await sig(); idle = now === last ? idle + 1 : 0; last = now;
     if (idle === 0) { n++; asks[s.ask + ':' + s.m.t] = (asks[s.ask + ':' + s.m.t] || 0) + 1; if (EVERY && n % EVERY === 0) await snap('r' + s.r + '-' + s.ask); }
