@@ -365,7 +365,6 @@ html.ph-short #bossbar{padding:1px 6px}html.ph-short #bossbar .bpt svg{width:26p
 /* ================= THE DEEP-SEA TABLE (board-first: seats around the table, the trick in the middle, your hand along the bottom) ================= */
 .gx-main{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
 html.ph .gx-app{grid-template-rows:calc(44px + var(--sat,env(safe-area-inset-top,0px))) minmax(0,1fr)}
-html.ph .gx-bar .gx-sp{display:none}
 html.ph.ph-p #barstat>span:first-child{display:none}
 #barprompt{display:block;flex:1;min-width:0}
 #prompt{font-size:15px;line-height:1.15;font-weight:800;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -568,7 +567,7 @@ body:has(.gxh-bub.on) #prompt{visibility:hidden}
 #logd.on,#jobd.on{bottom:auto;height:auto;max-height:calc(100% - 16px)}
 #logd .gx-drawer-body,#jobd .gx-drawer-body{height:auto;flex:0 1 auto;max-height:100%}
 /* UI-BAR 4: tablet top bar keeps room for the one line */
-@media (max-width:1023px){.gx-bar .gx-ibtn span{display:none}.gx-bar .gx-ibtn{min-width:44px}#barprompt{min-width:0}.gx-bar .gx-sp{display:none}}
+@media (max-width:1023px){.gx-bar .gx-ibtn span{display:none}.gx-bar .gx-ibtn{min-width:44px}#barprompt{min-width:0}}
 /* UI-BAR 1/8 (owner, desktop): every text >= 16px at >= 1024px wide */
 @media (min-width:1024px){
 .jc,.jc .t,#felttxt,#bossbar b,#bossbar span,.gx-bar h1,.gx-bar .gx-ibtn span,#netst,#netst .nl{font-size:16px}
@@ -777,7 +776,6 @@ html .gxst-list{background:linear-gradient(var(--gxst-bg) 30%,rgba(255,250,240,0
   #start[data-v=title] .ttl-in .logo{font-size:30px!important}#start[data-v=title] .ttl-in .logo span{font-size:inherit!important}
   #start[data-v=title] .tbtns{margin-top:0}
 }
-@media (max-width:1023px){#barprompt{margin-right:6px}}
 /* the finished trick waits for a tap: small tag on the table's lower left edge */
 /* the winner tag stands where the name label was, so it covers no other name */
 /* the dev Bug button (bottom left, ?dev=1) must not cover the dock */
@@ -808,8 +806,6 @@ html body #pool .tjob b{white-space:normal;line-height:1.2}
 .talk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.talk .btn{min-height:44px;font-size:16px}.talk .btn[disabled]{opacity:.65}
 html.dlgup #pool,html.dlgup #acts{visibility:hidden}html.dlgup #dlg{background:none}
 
-/* laptop: what I must do now stands large in the middle of the top bar, not small in its corner */
-@media (min-width:1200px){.gx-bar #barprompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;max-width:36vw}.gx-bar #prompt{font-size:22px;text-align:center;padding:4px 18px;border-radius:12px;background:#0b1f3a}.gx-bar #prompt:empty{display:none}}
 /* the last trick: one button at a time, never Result under "Tap to go on" */
 html:has(#tapon) #acts [data-a="result"]{visibility:hidden}
 /* the jobs sheet is cream: dark names; the menu shows which choice is on */
@@ -934,7 +930,7 @@ html.ph-short .seat .bdg.n i:nth-child(n+3),#table.flat .seat .bdg.n i:nth-child
   html body .seat .jc,html body #mine .mjobs .jc{font-size:18px;min-height:34px;padding:3px 11px 3px 6px}.seat .jc .sm,#mine .jc .sm{width:22px;height:22px}
   .tslot .pln,.tslot .wtag{font-size:18px}
   html body #lead,html body #lead span{font-size:20px}
-  html body #acts.pocket{gap:12px;justify-content:flex-start;padding-left:24px}html body #acts.pocket .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}
+  html body #acts.pocket{gap:12px;justify-content:flex-start;align-items:flex-end;padding-left:8px}html body #acts.pocket .go{order:-1}html body #acts.pocket .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}
   html body #bd #acts:not(.many) .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}html body #bd #acts.many .btn{min-height:56px;min-width:64px;font-size:22px}
   #tapon{font-size:20px;min-height:56px;padding:0 24px}
   #pile .pbtn,html body #pile .pbtn span{font-size:18px}#lead,#pile{padding-left:16px}
@@ -944,6 +940,13 @@ html.ph-short .seat .bdg.n i:nth-child(n+3),#table.flat .seat .bdg.n i:nth-child
 }
 @media (min-width:1024px){#table.low .seat:not(.drone) .av{width:58px;height:58px}#table.low .seat .st{min-height:28px}}
 @media (prefers-reduced-motion:reduce){.seat.glow .av,.me.glow .av,.tslot .wtag{animation:none}}
+/* what to do now lies right above my cards (law 1: the eye stays), always the same height so the table never moves */
+#bd>#barprompt{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:24px;margin:-3px 0 -9px;padding:0 8px;pointer-events:none;z-index:2}
+#bd #prompt{font-size:17px;line-height:1.1;text-align:center;padding:2px 14px;border-radius:10px;background:#0b1f3a}#bd #prompt:empty{display:none}
+html.ph #mine{padding-top:0;min-height:46px}html.ph-short #mine{min-height:44px}html.ph-short #mine>.me{min-height:44px}html.ph-short #mine .me .av{width:40px;height:40px}html.ph-short #bd>#barprompt{height:21px;margin-bottom:-11px}html.ph-short #bd #prompt{font-size:15px;padding:2px 10px}
+#bd.side>#barprompt{padding-left:212px}
+@media (min-width:1024px){#bd>#barprompt{height:48px;margin:0}#bd #prompt{font-size:24px;padding:6px 22px}#bd.side>#barprompt{padding:0 calc(50% - var(--tw)/2 + 20px) 0 calc(50% - var(--tw)/2 + 262px)}}
+@media (max-width:599px){#pool.few{align-content:flex-start;padding-top:12px}}   /* room for the hint between the last jobs and Pass */
 
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
@@ -1679,7 +1682,6 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   <h1><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#0e2146" stroke="#ffd873" stroke-width="1.4"/><circle cx="13" cy="9" r="4.4" fill="#ffe9a6" stroke="#0b1f3a" stroke-width="1"/><path d="M13 13.4C13 16 10 16 8 19" fill="none" stroke="#ffd873" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tt">Lantern Dive</span></h1>
   <span id="barstat"></span>
   <button id="netst" type="button" data-a="netopen" hidden></button>
-  <div id="barprompt"><div id="prompt" aria-live="polite"></div></div>
   <span class="gx-sp"></span>
   <button class="gx-ibtn" id="hintstog" data-a="hints" aria-pressed="false" type="button" title="Hints: move previews, tips and the What-should-I-do button"><span>Hints</span></button>
   <button class="gx-ibtn gxh-bulb" id="bulbbtn" data-help hidden type="button" aria-label="Hint: what should I do?" title="Hint"></button>
@@ -1698,6 +1700,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       <div id="acts"></div>
     </div>
     <div id="mine"></div>
+    <div id="barprompt"><div id="prompt" aria-live="polite"></div></div>
     <div id="handz"><div id="hand" role="group" aria-label="Your cards"></div></div>
     <nav id="dock" aria-label="Game windows"></nav>
   </div></main>
@@ -10520,7 +10523,9 @@ function renderHand(v) {
   const pitch = per > 1 ? Math.min(maxP * sc, (W - cw) / (per - 1)) : 0;
   const rowStep = tight ? Math.round(ch * .78) : Math.round(ch * sc) + 6, padTop = isPh() ? 14 : 20;
   box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', (tight ? rowStep : Math.round(ch) + 2) + 'px');
-  box.style.height = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + (isPh() ? 4 : 16)) + 'px';   // PC: cards end 16 px above the screen edge box.style.minHeight = box.style.height;
+  const hh = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + (isPh() ? 4 : 16)), hk = [G.seed, G.att, v, W, innerHeight].join(':'); if (!UI.handH || UI.handH.k !== hk) UI.handH = { k: hk, h: 0 };
+  UI.handH.h = Math.max(UI.handH.h, hh);   // a phone hand keeps its height for the whole dive: two rows become one, but the line, the cards and the mat stay where they are
+  box.style.height = (isPh() ? UI.handH.h : hh) + 'px';   // PC: cards end 16 px above the screen edge box.style.minHeight = box.style.height;
   btns.forEach((b, i) => {
     const r = rows === 2 && i >= per ? 1 : 0, k = r ? i - per : i, m = r ? n - per : per;
     const rowW = cw + (m - 1) * pitch, x = Math.round((box.clientWidth - rowW) / 2 + k * pitch), y = padTop + r * rowStep;
@@ -10565,7 +10570,7 @@ function actModel(v) {
     case 'distress': {
       if (!must) { M.p = who === 'You' ? 'Use the flare?' : who + ' decides on the flare…'; return M; }
       M.cls = 'mine'; const lit = G.distress;
-      M.p = lit ? 'Pass cards again?' : campOn() ? 'Flare: all pass a card, the dive counts one more try.' : 'Flare: all pass a card, costs an attempt.';
+      M.p = lit ? 'Pass cards again?' : campOn() ? 'Pass a card each? It counts one try.' : 'Pass a card each? It costs an attempt.';
       btn(lit ? 'No passing' : 'No flare', 'dist', { on: false, cls: 'alt' });
       const two = G.hn === 2; if (two) btn(lit ? 'Pass a card' : 'Light it', 'dist', { on: true, dir: 1, cls: 'alt' });
       else { btn('Pass left', 'dist', { on: true, dir: 1, cls: 'alt' }); btn('Pass right', 'dist', { on: true, dir: -1, cls: 'alt' }); }
@@ -10598,8 +10603,8 @@ function actModel(v) {
         M.cls = 'mine';
         M.p = helper ? 'Tap a drone card.' : (T.plays.length ? 'Your turn: play a card.' : 'You lead: play a card.');
         { const k = G.seed + ':' + G.logN + ':' + G.att + ':' + G.tricks.length + ':' + T.plays.length + ':' + v; if (UI.abk !== k) { UI.abk = k; let r = null; try { r = LD.AI.allBreak(G, v); } catch (e) { } UI.ab = r; }
-          if (UI.ab) { M.p = 'Every card breaks a ' + (UI.ab.job >= 0 ? 'job.' : 'rule.'); M.warn = 1; } }
-        if (sig && !helper) { if (!UI.ab) M.p = 'Lead, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
+          if (UI.ab) { M.p = 'Play a card: each one breaks a ' + (UI.ab.job >= 0 ? 'job.' : 'rule.'); M.warn = 1; } }
+        if (sig && !helper) { if (!UI.ab) M.p = 'Play a card, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
       } else if (preWait()) { M.cls = 'mine'; M.p = 'Show the crew a card, or tap Ready.'; btn('Signal', 'signal', { cls: 'alt' }); btn('Ready', 'ready', { cls: 'go' }); }
       else { M.p = who ? who + (G.players[turn].ai ? ' is playing.' : ' to play.') : ''; if (sig) btn('Signal', 'signal', { cls: 'alt' }); else skipBtn(btn); }
       return M;
@@ -12748,7 +12753,7 @@ var PADIMG = null;
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '70c01225884192e30f69bcc2180e3f27', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'df7b7dec88e198f5be262916d5b03490', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
