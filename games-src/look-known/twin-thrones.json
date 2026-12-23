@@ -2,6 +2,14 @@
 "phone": {
 "look": [],
 "axe": [],
-"axe_pages": []
+"axe_pages": [
+"menu-phone.json",
+"tt-board-phone.json",
+"tt-hud-phone.json",
+"tt-journey-phone.json",
+"tt-result-phone.json",
+"tt-select-phone.json",
+"tt-story-phone.json"
+]
 }
 }

@@ -22,25 +22,25 @@
 | Adventures | 13 | 13 | in | BOOK |
 | Tiles of the stack | 22 | 22 | in | BOOK |
 | Long halls among them | 2 | 2 | in | LIST |
-| Tiles with walls, ways out and arrows as printed | 22 | 0 | ours: No public list or picture of each tile. Our layouts: 10 black, 12 white arrows. A fan count says 14 black of 24, special tiles included | BOOK |
+| Tiles with walls, ways out and arrows as printed | 22 | 0 | ours: No public list or picture of each tile. Our layouts: 10 black, 12 white arrows. A fan count says 14 black of 24, special tiles included. Photo wanted: all tiles, face up | BOOK |
 | Gates | 2 | 2 | in | BOOK |
 | Chamber rooms, two of them large | 10 | 10 | in | BOOK |
 | Other ways in | 3 | 3 | in | BOOK |
 | Ways out | 2 | 2 | in | BOOK |
 | Vault | 1 | 1 | in | BOOK |
 | Start tile, counts as two | 1 | 1 | in | BOOK |
-| Surges | 5 | 3 | part: A game never needs more than 3. The other two belong to the bonus adventures | BOOK |
+| Surges | 5 | 5 | in: Two or three in a game; all five in the three linked adventures of both boxes | BOOK |
 | Closed doors | 8 | 8 | in | BOOK |
-| Which doors are open, trapped, locked | 8 | 0 | not public: Searched rule book, fan index, photos. Ours 3, 2, 3 | BOOK |
+| Which doors are open, trapped, locked | 8 | 0 | not public: Searched rule book, fan index, photos. Ours 3, 2, 3. Photo wanted: the eight door tokens, face up | BOOK |
 | Treasure tokens | 33 | 33 | in | LIST |
-| Gold on each token | 28 | 0 | not public: Known: 100 to 500, five say treasure card. The split is ours | LIST |
+| Gold on each token | 28 | 0 | not public: Searched: component list, card index, shop pictures. Known: 100 to 500, five say treasure card. The split is ours. Photo wanted: all gold tokens, face up | LIST |
 | Candles (time tokens) | 5 | 5 | in | BOOK |
 | Things that break: altar, gate | 2 | 2 | in | BOOK |
 | Tacks | 3 | 3 | in | BOOK |
 | Monster tokens for the unknown lord | 7 | 7 | in | BOOK |
-| Numbers of the fifth villager | 1 | 0 | not public: The card index has no numbers for him; ours in D.VILL | LIST |
-| Promo monster | 1 | 0 | missing | LIST |
-| Bonus adventures, free, linked | 3 | 0 | missing: They need tiles and villains of box B, so they come with it | LIST |
+| Numbers of the fifth villager | 1 | 0 | not public: Searched: card index, rule book, answers of the publisher. He has no numbers there; ours in D.VILL. Photo wanted: his card | LIST |
+| Promo monster | 1 | 1 | in: Numbers as printed; its card travels to the second player on the left. In: switch "Rare guests" | LIST |
+| Bonus adventures, free, linked | 3 | 3 | in: The three web adventures for this box and the second together, one by one or as a chain of three | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -89,8 +89,8 @@
 | Whole mountain: the first loss costs a surge, the second ends it |  | in | road-test.js: 13, the campaign |
 | Alarm in the vault adventure: an encounter every villain phase |  | in | road-test.js: 3 |
 | Solo: one hero alone, or one player with several |  | in | road-test.js: 1 |
-| The nearest hero in a tie is chosen by the player |  | part: The game chooses for the players: the hero whom the blow hurts least. Asking would stop every monster move | look-test.js: two heroes equally near |
-| Cards that let the player choose a card, monster or treasure |  | part: ghost, hurry, mend, scream and lost treasures: the game chooses, for a lost treasure the least useful one |  |
+| The nearest hero in a tie is chosen by the player |  | in: Asked only when the choice changes something; a button ends the asking. Companions decide for themselves | look-test.js: two heroes equally near: the player says whom it takes |
+| Cards that let the player choose a card, monster or treasure |  | in | look-test.js: a card names one of several |
 
 ### Duskholm (box B) (2010, its own stops on the map, open from the first day): incomplete
 
@@ -104,16 +104,16 @@
 | Treasures: things | 20 | 20 | in | LIST |
 | Treasures: luck, works at once | 20 | 20 | in | LIST |
 | Treasures: blessings | 5 | 5 | in | LIST |
-| Treasures of the adventures | 10 | 6 | part: In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public | LIST |
+| Treasures of the adventures | 10 | 6 | part: In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public. Photo wanted: the ten adventure treasures | LIST |
 | Villains | 8 | 8 | in | LIST |
 | Heroes, two levels each | 5 | 0 | missing: The five heroes of the first box play here until then | LIST |
 | Power cards, ten a hero | 50 | 0 | missing | LIST |
 | Tiles of the stack | 40 | 40 | in | BOOK |
-| Walls and arrow of each tile | 40 | 0 | not public: Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows | BOOK |
+| Walls and arrow of each tile | 40 | 0 | not public: Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows. Photo wanted: all 40 tiles, face up | BOOK |
 | Adventures of the box | 13 | 13 | in | BOOK |
 | Extra adventures, published on the web and in a contest | 6 | 0 | missing | BOOK |
-| Adventures for this box and the first together | 3 | 0 | missing | BOOK |
-| Promo villain cards | 2 | 0 | missing | LIST |
+| Adventures for this box and the first together | 3 | 3 | in: Mixed decks of ten kinds, 15 encounters of each box and both treasure decks as published. Which 15, and the corner where the giant wakes, are ours: the sheet leaves them to chance or to the table | BOOK |
+| Promo monster of this box | 1 | 1 | in: The row said 2: the second one is the promo monster of the first box, listed there | LIST |
 | Sun token | 1 | 1 | in | BOOK |
 | The machine | 1 | 1 | in | BOOK |
 | The boy | 1 | 1 | in | BOOK |
@@ -121,12 +121,13 @@
 | Cold breath marker | 1 | 1 | in | BOOK |
 | The lamp | 1 | 1 | in | BOOK |
 | Coffin tokens | 10 | 10 | in | BOOK |
-| How many coffins are his | 1 | 0 | not public: Searched book, index, photos. Ours: 3 of 10 | BOOK |
+| Coffins of the last night: which hide him, the stake, a treasure | 5 | 5 | in: One "he appears", one stake, three treasures, from a player who counted the tokens. It was 3 of 10 here before: our mistake | FORUM |
+| What the other five coffins show | 5 | 0 | not public: Searched: adventure book, rule book, card index, forum, shop pictures. Ours: they are empty. Photo wanted: the fronts of the ten coffin tokens | FORUM |
 | Time tokens | 5 | 5 | in | BOOK |
 | Monster number tokens | 40 | 40 | in: 20 in stop 8, 20 in stop 9 | BOOK |
 | Item tokens | 17 | 12 | part: The six of stop 12 and the six of stop 11; the others belong to the extra adventures | BOOK |
 | Reaction tokens | 6 | 6 | in | BOOK |
-| How many reactions are calm | 1 | 0 | not public: At least three are needed. Ours: 3 of 6 | BOOK |
+| How many reactions are calm | 1 | 0 | not public: At least three are needed. Ours: 3 of 6. Searched: adventure book, card index, forum. Photo wanted: the fronts of the six reaction tokens | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -149,7 +150,7 @@
 | Stop 3: my five cards stay | adds: At a white arrow I may give a treasure for one of my unused power cards | in | dusk-test.js: Doctor Thimble: an encounter |
 | Stop 3: beat the villain | adds: The machine (armour 15, 5 hit points) must break as well | in | dusk-test.js: Doctor Thimble: he and his machine |
 | Stop 4: a goal tile | replaces: None: out with 12 treasures; used-up ones do not count; heroes leave one by one | in | dusk-test.js: Robbing the Host |
-| Stop 4: all heroes leave | replaces: Any number of heroes who carry 12 between them is enough | in | dusk-test.js: Robbing the Host |
+| Stop 4: all heroes leave | replaces: Any space of the start tile leads out; who leaves early stays out and what they carry counts; the last cannot go with less than 12 | in | dusk-test.js: Robbing the Host |
 | Stop 5: monsters see everybody on the board | exception: The boy: monsters and encounters pass him by, nobody can strike him | in | dusk-test.js: Kasper stands by the stairs |
 | Stop 5: figures stay where they are | adds: He follows the hero who stood next to him when the turn began | in | dusk-test.js: Kasper follows only |
 | Stop 5: a villain is on the board or not | adds: Alone or with a monster on his tile he turns and acts at once; with a hero and no monster there he turns back | in | dusk-test.js: Kasper turns |
@@ -165,9 +166,9 @@
 | Stop 12: one villain | adds: Two: a guard drawn from five in the circle (tile 5 to 8), then the Host by the stair (9 to 12); his crypt stays out | in | dusk-test.js: First night: circle |
 | Stop 12: treasures come from beaten monsters | adds: Each new black arrow also brings one of six things; who ends a move next to it has it | in | dusk-test.js: First night: a black arrow |
 | A treasure works at once and is gone | adds: Knife, stake, shackles leave a mark on the figure that stays | in | dusk-test.js: things against the Host |
-| Stop 13: a new tile brings a monster | adds: A hidden coffin as well: end a move next to it to look, then a blow breaks it | in | dusk-test.js: Last night |
+| Stop 13: a new tile brings a monster | adds: A hidden coffin as well: end a move next to it to look; it is broken after the look, without a blow | in | dusk-test.js: Last night: who ends his move |
 | Stop 13: hit points do not come back | exception: 2 at the start of every villain phase on a tile with a whole coffin; all of them when his crypt is found | in | dusk-test.js: Last night |
-| Stop 13: beat the villain | adds: And no coffin left on the table | in | dusk-test.js: Last night |
+| Stop 13: beat the villain | adds: And all ten coffins looked into and gone | in | dusk-test.js: Last night |
 | Stop 7: surges bring a hero back | replaces: No surges: who falls is followed by the next hero at the stairs, until the fifth has fallen | in | dusk-test.js: One after the other: a lair |
 | Stop 7: one goal tile | replaces: Four corner crypts and two open tiles lie ready; three of six lairs, one among each eight tiles, each with its own villain; three beaten win | in | dusk-test.js: one after the other: four corner crypts |
 | Stop 8: all start by the stairs | replaces: No start tile: heroes in the corner crypts of a field of five by five tiles, the circle in the middle, 20 skull tiles; no tile outside the field | in | dusk-test.js: the choir: heroes in the corners |
@@ -180,4 +181,9 @@
 | Stop 11: beat the villain | adds: Or show him three things he likes, instead of blows on his tile; a wrong one costs all there 1; 5 experience tells before | in | dusk-test.js: the friend: shown on his tile |
 | Stop 4: no clock | adds: After the seventh white arrow an encounter every turn | in | dusk-test.js: Robbing the Host |
 | Stops 14 to 19: the usual goal | adds: Six extra adventures | missing |  |
-| Both boxes: the usual goal | combination: Three adventures with a mixed deck of both, five surges for all three | missing |  |
+| Both boxes: the usual goal | combination: Three adventures with a mixed deck of both, five surges for all three | in | dusk-test.js: both boxes: the published mix |
+| Both boxes, the circle: beat a villain | adds: Bring one villager back to the stairs; a hero may lead one instead of a blow; a fallen villager becomes a draught | in | dusk-test.js: the circle: a villager by the stairs |
+| Both boxes, the trap: one villain | adds: Four corners among the first eight tiles, the workshop 9 to 12 with her, three fiends at the stairs | in | dusk-test.js: the trap: four corners |
+| Both boxes, the giant: he waits | adds: Every skull is a stitch; at ten he wakes; 5 experience show three tiles | in | dusk-test.js: the giant: workshop is tile 17 |
+| Both boxes, one after the other: each game starts new | adds: Hit points come back; level and treasures stay; spent surges are gone | in | dusk-test.js: both boxes: the published mix |
+| A promo monster acts like the others | adds: Then its card goes to the second player on the left | in | dusk-test.js: the two rare guests |

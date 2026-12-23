@@ -139,7 +139,7 @@
      "ours": 0,
      "state": "ours",
      "source": "BOOK",
-     "note": "No public list or picture of each tile. Our layouts: 10 black, 12 white arrows. A fan count says 14 black of 24, special tiles included"
+     "note": "No public list or picture of each tile. Our layouts: 10 black, 12 white arrows. A fan count says 14 black of 24, special tiles included. Photo wanted: all tiles, face up"
     },
     {
      "what": "Gates",
@@ -186,10 +186,10 @@
     {
      "what": "Surges",
      "published": 5,
-     "ours": 3,
-     "state": "part",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "A game never needs more than 3. The other two belong to the bonus adventures"
+     "note": "Two or three in a game; all five in the three linked adventures of both boxes"
     },
     {
      "what": "Closed doors",
@@ -204,7 +204,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "Searched rule book, fan index, photos. Ours 3, 2, 3"
+     "note": "Searched rule book, fan index, photos. Ours 3, 2, 3. Photo wanted: the eight door tokens, face up"
     },
     {
      "what": "Treasure tokens",
@@ -219,7 +219,7 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "Known: 100 to 500, five say treasure card. The split is ours"
+     "note": "Searched: component list, card index, shop pictures. Known: 100 to 500, five say treasure card. The split is ours. Photo wanted: all gold tokens, face up"
     },
     {
      "what": "Candles (time tokens)",
@@ -255,22 +255,23 @@
      "ours": 0,
      "state": "not public",
      "source": "LIST",
-     "note": "The card index has no numbers for him; ours in D.VILL"
+     "note": "Searched: card index, rule book, answers of the publisher. He has no numbers there; ours in D.VILL. Photo wanted: his card"
     },
     {
      "what": "Promo monster",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "Numbers as printed; its card travels to the second player on the left. In: switch \"Rare guests\""
     },
     {
      "what": "Bonus adventures, free, linked",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "LIST",
-     "note": "They need tiles and villains of box B, so they come with it"
+     "note": "The three web adventures for this box and the second together, one by one or as a chain of three"
     }
    ],
    "rules": [
@@ -548,17 +549,16 @@
     },
     {
      "rule": "The nearest hero in a tie is chosen by the player",
-     "state": "part",
-     "test": "look-test.js: two heroes equally near",
+     "state": "in",
+     "test": "look-test.js: two heroes equally near: the player says whom it takes",
      "source": "BOOK",
-     "note": "The game chooses for the players: the hero whom the blow hurts least. Asking would stop every monster move"
+     "note": "Asked only when the choice changes something; a button ends the asking. Companions decide for themselves"
     },
     {
      "rule": "Cards that let the player choose a card, monster or treasure",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ghost, hurry, mend, scream and lost treasures: the game chooses, for a lost treasure the least useful one"
+     "state": "in",
+     "test": "look-test.js: a card names one of several",
+     "source": "BOOK"
     }
    ]
   },
@@ -630,7 +630,7 @@
      "ours": 6,
      "state": "part",
      "source": "LIST",
-     "note": "In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public"
+     "note": "In: lamp, silver knife, stake, amulet, torch, shackles. Missing: holy sign, book, sun sword (only the extra adventures use them) and one card whose text is not public. Photo wanted: the ten adventure treasures"
     },
     {
      "what": "Villains",
@@ -667,7 +667,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows"
+     "note": "Searched rule book, adventure book, card index, photos. Layouts are ours: 22 black, 18 white arrows. Photo wanted: all 40 tiles, face up"
     },
     {
      "what": "Adventures of the box",
@@ -686,16 +686,18 @@
     {
      "what": "Adventures for this box and the first together",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "note": "Mixed decks of ten kinds, 15 encounters of each box and both treasure decks as published. Which 15, and the corner where the giant wakes, are ours: the sheet leaves them to chance or to the table"
     },
     {
-     "what": "Promo villain cards",
-     "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "what": "Promo monster of this box",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "note": "The row said 2: the second one is the promo monster of the first box, listed there"
     },
     {
      "what": "Sun token",
@@ -747,12 +749,20 @@
      "source": "BOOK"
     },
     {
-     "what": "How many coffins are his",
-     "published": 1,
+     "what": "Coffins of the last night: which hide him, the stake, a treasure",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "FORUM",
+     "note": "One \"he appears\", one stake, three treasures, from a player who counted the tokens. It was 3 of 10 here before: our mistake"
+    },
+    {
+     "what": "What the other five coffins show",
+     "published": 5,
      "ours": 0,
      "state": "not public",
-     "source": "BOOK",
-     "note": "Searched book, index, photos. Ours: 3 of 10"
+     "source": "FORUM",
+     "note": "Searched: adventure book, rule book, card index, forum, shop pictures. Ours: they are empty. Photo wanted: the fronts of the ten coffin tokens"
     },
     {
      "what": "Time tokens",
@@ -790,7 +800,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "At least three are needed. Ours: 3 of 6"
+     "note": "At least three are needed. Ours: 3 of 6. Searched: adventure book, card index, forum. Photo wanted: the fronts of the six reaction tokens"
     }
    ],
    "rules": [
@@ -948,7 +958,7 @@
     },
     {
      "rule": "Stop 4: all heroes leave",
-     "change": "Any number of heroes who carry 12 between them is enough",
+     "change": "Any space of the start tile leads out; who leaves early stays out and what they carry counts; the last cannot go with less than 12",
      "kind": "replaces",
      "state": "in",
      "test": "dusk-test.js: Robbing the Host",
@@ -1076,10 +1086,10 @@
     },
     {
      "rule": "Stop 13: a new tile brings a monster",
-     "change": "A hidden coffin as well: end a move next to it to look, then a blow breaks it",
+     "change": "A hidden coffin as well: end a move next to it to look; it is broken after the look, without a blow",
      "kind": "adds",
      "state": "in",
-     "test": "dusk-test.js: Last night",
+     "test": "dusk-test.js: Last night: who ends his move",
      "source": "BOOK"
     },
     {
@@ -1092,7 +1102,7 @@
     },
     {
      "rule": "Stop 13: beat the villain",
-     "change": "And no coffin left on the table",
+     "change": "And all ten coffins looked into and gone",
      "kind": "adds",
      "state": "in",
      "test": "dusk-test.js: Last night",
@@ -1198,9 +1208,49 @@
      "rule": "Both boxes: the usual goal",
      "change": "Three adventures with a mixed deck of both, five surges for all three",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "dusk-test.js: both boxes: the published mix",
      "source": "BOOK"
+    },
+    {
+     "rule": "Both boxes, the circle: beat a villain",
+     "change": "Bring one villager back to the stairs; a hero may lead one instead of a blow; a fallen villager becomes a draught",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: the circle: a villager by the stairs",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both boxes, the trap: one villain",
+     "change": "Four corners among the first eight tiles, the workshop 9 to 12 with her, three fiends at the stairs",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: the trap: four corners",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both boxes, the giant: he waits",
+     "change": "Every skull is a stitch; at ten he wakes; 5 experience show three tiles",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: the giant: workshop is tile 17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Both boxes, one after the other: each game starts new",
+     "change": "Hit points come back; level and treasures stay; spent surges are gone",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: both boxes: the published mix",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A promo monster acts like the others",
+     "change": "Then its card goes to the second player on the left",
+     "kind": "adds",
+     "state": "in",
+     "test": "dusk-test.js: the two rare guests",
+     "source": "LIST"
     }
    ]
   }

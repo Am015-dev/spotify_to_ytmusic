@@ -206,6 +206,7 @@ function drawNow() {
   var sz = R * 1.25;
   keys.forEach(function (k) {
     var s = toScreen(k), h = G.hex[k], p = E.P(k), oi = Math.abs(p[0] * 7 + p[1] * 13) % TILE.obstacles.length;
+    if (h.sand) { hexPath(s.x, s.y, R * 0.94); CX.fillStyle = 'rgba(16,12,24,.62)'; CX.fill(); for (var sd = 0; sd < 5; sd++) { CX.fillStyle = 'rgba(190,170,220,.5)'; CX.fillRect(s.x + R * (((oi + sd * 5) % 9) / 9 - 0.5), s.y + R * (((oi * 3 + sd * 4) % 7) / 7 - 0.45), Math.max(2, R * 0.05), Math.max(2, R * 0.05)); } }   // black sand
     if (REG && WDLOOK.feature(k, s, REG)) { }
     else if (h.t === 'o') CX.drawImage(sprite(TILE.obstacles[oi]), s.x - sz / 2, s.y - sz / 2, sz, sz);
     else if (h.t === 'trap') CX.drawImage(sprite(TILE.trap), s.x - sz / 2, s.y - sz / 2, sz, sz);
@@ -258,8 +259,8 @@ function drawCoin(x, y, r, n) {
 }
 // one token family: heroes = round, allies = rounded square, foes = shield, things to smash = diamond. Elite foes wear a gold rim, all other foes red.
 function tokShape(f) { return f.kind === 'hero' ? 'round' : f.kind === 'sum' ? 'square' : f.kind === 'obj' ? 'diamond' : 'shield'; }
-var THINGS = { 'Standing stone': 'statue', Growth: 'growth', Pillar: 'column', 'Great pillar': 'column', Nest: 'nest', Table: 'table', 'Glass table': 'table', 'Ward lamp': 'ward' };   // things to break look like what they are (look.js)
-function tokRim(f) { return f.ours ? '#6fbf4a' : f.kind === 'hero' ? D.HERO[f.cls].col : f.kind === 'sum' ? '#6fbf4a' : f.kind === 'obj' ? '#a884f0' : f.elite ? '#ffcf4a' : '#d8402c'; }
+var THINGS = { 'Standing stone': 'statue', Growth: 'growth', Pillar: 'column', 'Great pillar': 'column', Nest: 'nest', Table: 'table', 'Glass table': 'table', 'Ward lamp': 'ward', 'Your fan': 'fanb', 'Their fan': 'fanr' };   // things to break look like what they are (look.js)
+function tokRim(f) { return f.tag === 'fan' ? f.team === 'h' ? '#3f7fd0' : '#d8402c' : f.ours ? '#6fbf4a' : f.kind === 'hero' ? D.HERO[f.cls].col : f.kind === 'sum' ? '#6fbf4a' : f.kind === 'obj' ? '#a884f0' : f.elite ? '#ffcf4a' : '#d8402c'; }
 function tokPath(x, sh, cx, cy, r) {
   x.beginPath();
   if (sh === 'round') x.arc(cx, cy, r, 0, 7);

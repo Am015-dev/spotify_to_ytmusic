@@ -202,9 +202,9 @@
     if (a.self) return [f];
     if (a.same) return [E.fig(G, c.who)].filter(function (o) { return o && o.pos && !o.exh; });
     return G.figs.filter(function (o) {
-      if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj)) return false;
+      var fan = a.friend && a.t === 'heal' && o.tag === 'fan' && o.team === 'm'; if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj && !fan)) return false;
       if (a.obj && a.t === 'aff' && o.kind !== 'obj') return false;
-      if (a.both ? o === f : a.friend ? (o.team !== f.team || (o === f && !a.me)) : o.team !== foe) return false;
+      if (a.both ? o === f : a.friend ? !fan && (o.team !== f.team || (o === f && !a.me)) : o.team !== foe) return false;
       if (a.friend && o.kind === 'sum' && o.ally && !(a.t === 'heal')) return false;
       if (o.team !== f.team && o.cond.inv) return false;
       if (a.small && o.kind !== 'mon') return false; if (a.other && o.id === c.who) return false; if (a.wall && !X.atWall(G, o.pos)) return false;

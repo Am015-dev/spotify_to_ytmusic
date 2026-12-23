@@ -29,7 +29,7 @@
     if (!s.pub) return s; var L = { A: { mark: 'A' }, B: { mark: 'B' }, C: { mark: 'C' }, E: { mark: 'E' } };
     'abcde'.split('').forEach(function (c) { if (s.foes[c]) L[c] = { spot: c }; }); return Object.assign({}, s, { legend: Object.assign(L, s.legend) });
   };
-  R.hex = function (h, L) { ['spot', 'rm'].forEach(function (p) { if (L[p] != null) h[p] = L[p]; }); if (L.tr) h.tr = L.tr; };
+  R.hex = function (h, L) { ['spot', 'rm', 'me', 'fan'].forEach(function (p) { if (L[p] != null) h[p] = L[p]; }); if (L.tr) h.tr = L.tr; };
   R.setup = function (G, looted) {
     if (!on(G)) return; var s = sc(G); G.pr = { f: {}, gone: {}, at: {}, killed: {}, chests: [], looked: [], pulled: [], goods: 0 }; G.rm = {};
     var no = function (c) { return (s.roomOf || {})[c] || 'abcde'.indexOf(c) + 1; }, add = function (n, r) { var a = G.rm[n] = G.rm[n] || []; if (a.indexOf(r) < 0) a.push(r); };
@@ -40,7 +40,14 @@
     });
     G.place.forEach(function (p) { var o = p.L.obj; if (o && typeof o.hp === 'function') p.L = Object.assign({}, p.L, { obj: Object.assign({}, o, { hp: o.hp(G.L, G.np), set: 1 }) }); });   // a number from the start: a saved game and an undo go through JSON, which drops functions
     keys(G, function (h) { return h.spot || h.rm; }).forEach(function (k) { delete G.hex[k].spot; delete G.hex[k].rm; });
+    if (s.toll) keys(G, function (h) { return h.t === 'door' && h.rooms.some(function (r) { return rooms(G, s.toll).indexOf(r) >= 0; }); }).forEach(function (k) { G.hex[k].cost = 4; });
+    if (s.sand) keys(G, function (h, k) { return rc(k)[0] <= s.sand; }).forEach(function (k) { G.hex[k].sand = 1; });   // half the map; which half is ours
     (looted || []).forEach(function (n) { keys(G, function (h) { return h.tr === n; }).forEach(function (k) { G.hex[k].tr = 0; }); });
+  };
+  R.seat = function (G) {   // 23: the Bellringer stands in the ring, the others in the stands; half the fans shout for each side
+    var s = sc(G); if (!on(G) || !s.arena) return; var at = keys(G, function (h) { return h.me; })[0], st = G.starts.slice(), F = keys(G, function (h) { return h.fan; }).sort(reading), hp = Math.max(1, 2 * (G.np - 1)), side = F.map(function (k, i) { return i % 2; });
+    for (var i = side.length - 1; i > 0; i--) { var j = Math.floor(E.rnd(G) * (i + 1)), t = side[i]; side[i] = side[j]; side[j] = t; }
+    E.heroes(G).forEach(function (h) { h.pos = h.cls === 'ringer' ? at : st.shift(); }); delete G.hex[at].me; F.forEach(function (k, n) { delete G.hex[k].fan; var f = { id: 'o' + (G.uid++), kind: 'obj', type: 'obj', tag: 'fan', pos: k, hp: hp, max: hp, cond: {}, rnd: {} }; f.team = side[n] ? 'h' : 'm'; f.name = side[n] ? 'Your fan' : 'Their fan'; G.figs.push(f); });
   };
   R.order = function (G, list) { return on(G) ? list.sort(function (a, b) { return (b.elite ? 1 : 0) - (a.elite ? 1 : 0); }) : list; };   // when figures run short, the elites come first
   R.full = function (G, kind) { if (!on(G) || !D.MON[kind]) return false; var b = base(kind); return G.figs.filter(function (f) { return f.kind === 'mon' && base(f.type) === b; }).length >= D.MON[b].cnt; };
@@ -50,11 +57,12 @@
   // ---------- damage ----------
   // what of n damage really counts
   R.cut = function (G, t, n) {
-    if (!on(G) || n <= 0) return n; var s = sc(G), w = (s.ward || {})[t.type];
+    if (!on(G) || n <= 0) return n; if (t.tag === 'fan') { if (t.team === 'm' && n >= t.hp) { turn(G, t, 'h'); return 0; } return t.team === 'm' ? n : 0; } var s = sc(G), w = (s.ward || {})[t.type];
     if (w && t.kind === 'boss' && (G.figs.some(function (f) { return f.type === w && f.pos; }) || keys(G, function (h) { return h.t === 'door' && !h.open; }).length)) { T.ev(G, { e: 'warded', id: t.id }); return 0; }
     if ((s.hard || {})[t.type] && !G.falls) return Math.min(n, t.hp - 1); return n;
   };
-  R.hurt = function (G, t, n) {   // somebody was hurt: the Engine drinks it
+  R.hurt = function (G, t, n, src) {   // somebody was hurt: the fans see it, the Engine drinks it
+    var a = on(G) && sc(G).arena && src && src.team !== t.team && t.kind !== 'obj', b = a && nearFan(G, t.pos); if (b && (t.cls === 'ringer' && src.team === 'm' || t.team === 'm' && src.kind === 'hero' && src.cls !== 'ringer' && fans(G, 'h').length > 2)) turn(G, b, 'm');
     if (!on(G) || !sc(G).drink || t.kind === 'boss' || t.kind === 'obj') return;
     G.figs.forEach(function (b) { if (b.kind !== 'boss' || !b.pos) return; var h = Math.min(n, b.max - b.hp); if (h > 0) { b.hp += h; T.ev(G, { e: 'heal', id: b.id, n: h, drink: 1 }); } });
   };
@@ -66,9 +74,16 @@
     if (t.kind !== 'mon' && t.kind !== 'boss') return; var b = base(t.type); P.killed[b] = (P.killed[b] || 0) + 1; P.at[t.type] = k;
     var lv = (D.MON[t.type] || {}).leaves; if (lv) put(G, lv[0], lv[1], k);
   };
+  // ---------- the ring (23): fans in a row between the fight and the stands. Red fans (team m) can be struck or healed, 2 x (heroes - 1) turns one; blue ones (team h) are left alone by everybody
+  function fans(G, team) { return G.figs.filter(function (f) { return f.tag === 'fan' && f.team === team; }); }
+  function turn(G, f, team) { f.team = team; f.hp = f.max; f.name = team === 'h' ? 'Your fan' : 'Their fan'; T.ev(G, { e: 'twist', say: team === 'h' ? 'One more shouts for the Bellringer.' : 'A fan turns his coat.' }); }
+  function nearFan(G, at) { var l = fans(G, 'h').sort(function (a, b) { return E.dist(a.pos, at) - E.dist(b.pos, at) || reading(a.pos, b.pos); }); return l[0]; }
+  R.cheer = function (G, att) { if (!on(G) || !sc(G).arena) return 0; var d = fans(G, 'h').length - fans(G, 'm').length, mine = att.cls === 'ringer' || att.owner && (E.fig(G, att.owner) || {}).cls === 'ringer'; return d > 0 && mine || d < 0 && att.team === 'm' ? Math.ceil(Math.abs(d) / 2) : 0; };
+  R.apart = function (G, k, f) { if (!on(G) || !sc(G).arena) return false; var down = rc(k)[0] >= sc(G).arena, from = f.pos && rc(f.pos)[0] >= sc(G).arena; return down !== !!from; };   // nobody climbs over the fans
+  R.struck = function (G, att, t) { if (on(G) && (sc(G).thorns || {})[t.tag]) T.damage(G, att, 1 + Math.ceil(G.L / 2), null); };
   function trapDmg(h, G) { return h.td != null ? h.td : D.trapDmg(G.L); }
-  R.blast = function (G, id, k, n) { if (!on(G) || !sc(G).blast || !n) return; G.figs.filter(function (f) { return f.id !== id && f.pos && f.kind !== 'obj' && E.dist(f.pos, k) === 1; }).forEach(function (f) { T.damage(G, f, n, null); }); };
-  function spring(G, f, k) { var h = G.hex[k], n = trapDmg(h, G); T.ev(G, { e: 'trap', id: f.id, k: k, v: n }); h.t = 'f'; delete h.td; delete h.tc; delete h.mark; T.damage(G, f, n, null); R.blast(G, f.id, k, n); }
+  R.blast = function (G, id, k, n) { if (!on(G) || !sc(G).blast || !n || rooms(G, sc(G).blast).indexOf(G.hex[k].room) < 0) return; G.figs.filter(function (f) { return f.id !== id && f.pos && f.kind !== 'obj' && E.dist(f.pos, k) === 1; }).forEach(function (f) { T.damage(G, f, n, null); }); };
+  function spring(G, f, k) { var h = G.hex[k], n = trapDmg(h, G), tc = h.tc; T.ev(G, { e: 'trap', id: f.id, k: k, v: n, c: tc }); h.t = 'f'; delete h.td; delete h.tc; delete h.mark; if (tc) T.addCond(G, f, tc); if (n) T.damage(G, f, n, null); R.blast(G, f.id, k, n); }
   var stepped = X.stepped; X.stepped = function (G, f, k) {   // rooms where every step hurts
     stepped.apply(X, arguments); if (!on(G) || f.kind !== 'hero' || !E.fig(G, f.id) || f.exh) return; var s = sc(G).steps, p = s && s(Q(G)); if (p && p.dmg && rooms(G, p.room).indexOf(G.hex[k].room) >= 0) T.damage(G, f, p.dmg, null);
   };
@@ -131,12 +146,14 @@
       swallow: function (by, a, r, into) { G.figs.filter(function (f) { return f.type === by && f.pos; }).forEach(function (o) { var p = G.figs.filter(function (f) { return f.type === a && f.pos && E.rdist(G, o.pos, f.pos) <= r; }).sort(function (x, y) { return E.dist(x.pos, o.pos) - E.dist(y.pos, o.pos); })[0]; if (!p) return; var k = p.pos; gone(G, p); put(G, into, true, k); T.addCond(G, o, 'stn'); }); },
       become: function (a, b) { G.figs.filter(function (f) { return f.type === a; }).forEach(function (f) { var st = D.monStats(b, G.L, f.elite), lost = f.max - f.hp; f.type = b; f.max = st.hp; f.hp = Math.max(1, st.hp - lost); if (!G.md[b]) G.md[b] = E.clone(G.md[a]); }); delete G.md[a]; G.order.forEach(function (o) { if (o.mt === a) o.mt = b; }); G.place.forEach(function (p) { if (p.L.m === a) p.L.m = b; }); T.ev(G, { e: 'become', a: a, b: b }); },
       collapse: function (n, dmg) {
-        var ks = keys(G, function (h) { return rooms(G, n).indexOf(h.room) >= 0 && h.t !== 'door'; }), hit = []; G.falls = 1;
+        var ks = keys(G, function (h) { return rooms(G, n).indexOf(h.room) >= 0 && h.t !== 'door'; }), hit = [], ds = keys(G, function (h) { return h.t === 'door' && h.open && h.rooms.some(function (r) { return rooms(G, n).indexOf(r) >= 0; }); }); G.falls = 1;
+        G.figs.filter(function (f) { return f.pos && ds.indexOf(f.pos) >= 0 && f.team === 'm'; }).forEach(function (f) { gone(G, f); });
         G.figs.filter(function (f) { return f.pos && ks.indexOf(f.pos) >= 0; }).forEach(function (f) { if (f.kind === 'hero') hit.push(f); else if (f.kind !== 'obj') gone(G, f); });
         var exits = ks.some(function (k) { return G.hex[k].ex; }); ks.forEach(function (k) { var h = G.hex[k]; if (h.ex) return; h.was = h.t; h.t = 'pit'; h.coin = 0; delete h.ob; });
         hit.forEach(function (f) { if (exits && G.hex[f.pos].ex) return; var c = keys(G, function (h, x) { return E.seen(G, x) && (h.t === 'f' || h.t === 'diff' || h.t === 'door' && h.open || h.ex) && h.t !== 'pit' && !E.figAt(G, x); }).sort(function (a, b) { return E.dist(a, f.pos) - E.dist(b, f.pos) || reading(a, b); })[0]; if (c) { var p = [f.pos, c]; f.pos = c; T.ev(G, { e: 'move', id: f.id, path: p }); } T.damage(G, f, dmg, null); });
         delete G.falls; G.wv = (G.wv || 0) + 1; T.ev(G, { e: 'cut', k: ks[0] });
       },
+      sand: function (n) { E.liveHeroes(G).filter(function (h) { return h.pos && G.hex[h.pos].sand; }).forEach(function (h) { T.ev(G, { e: 'cold', id: h.id }); T.damage(G, h, n, null); }); },
       hurtAll: function (n) { if (n > 0) E.liveHeroes(G).filter(function (h) { return h.pos; }).forEach(function (h) { T.ev(G, { e: 'cold', id: h.id }); T.damage(G, h, n, null); }); }
     }; return q;
   }
@@ -171,13 +188,13 @@
       case 4: return q.gone('stone') < 4 ? of('Stones', q.gone('stone'), 4) : 'Foes left ' + q.foes(); case 5: case 7: case 8: return hp('the Engine'); case 6: return of('Growths', q.gone('growth'), 7);
       case 9: return q.foes('acolyte') ? 'Acolytes left ' + q.foes('acolyte') : keys(G, function (h) { return h.t === 'door' && !h.open; }).length ? 'Open the next door' : hp('the Abbot'); case 11: return !q.fired(0) ? 'Pull the lever' : of('On the ledge', E.liveHeroes(G).filter(function (h) { return h.pos && G.hex[h.pos].ex; }).length, E.liveHeroes(G).length);
       case 12: return of('Pillars', ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].reduce(function (a, t) { return a + q.gone(t); }, 0), 6); case 15: return q.left() ? 'Tables left ' + q.left() : 'Foes left ' + q.foes(); case 16: return q.fired(0) ? of('Wave', q.fired(2) ? 3 : q.fired(1) ? 2 : 1, 3) : 'They come in round 2'; case 17: return hp('the Unlit');
-      case 18: return q.chests() < q.C ? of('Chests', q.chests(), q.C) : 'Get out'; case 19: return of('Nests', q.found(99), 4); case 20: return of('Crates', P.goods, 5); case 21: return of('Thralls', Math.min(4, q.killed('thrall')), 4); case 23: return of('Round', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3); case 24: return of('Wave', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3);
+      case 18: return q.chests() < q.C ? of('Chests', q.chests(), q.C) : 'Get out'; case 19: return of('Nests', q.found(99), 4); case 20: return of('Crates', P.goods, 5); case 21: return of('Thralls', Math.min(4, q.killed('thrall')), 4); case 23: return of('Round', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3) + ', fans ' + fans(G, 'h').length + ' to ' + fans(G, 'm').length; case 24: return of('Wave', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3);
       case 25: return q.gone('pillar') < 12 ? of('Pillars', q.gone('pillar'), 12) : 'Get out';
     } return 'Foes left ' + q.foes();
   };
   // whom the helper should fight: in some places hitting the wrong one helps nobody
   R.wise = function (G, list) {
-    if (!on(G)) return list; var s = sc(G), only = function (f) { var l = list.filter(f); return l.length ? l : list; };
+    if (!on(G)) return list; var s = sc(G), me = s.arena && G.act && E.fig(G, G.act.id); if (s.arena) list = list.filter(function (o) { return (o.tag === 'fan') === !!(me && me.cls !== 'ringer'); }); var only = function (f) { var l = list.filter(f); return l.length ? l : list; };
     if (s.drink && list.some(function (o) { return o.kind === 'boss'; })) return only(function (o) { return o.kind === 'boss'; });
     if (s.ward) { var shut = keys(G, function (h) { return h.t === 'door' && !h.open; }).length; return shut || list.some(function (o) { return !s.ward[o.type]; }) ? list.filter(function (o) { return !s.ward[o.type]; }) : list; }   // nothing hurts him yet: leave him, open the next door
     if (s.hard) { var P = things(G, 'pillar'), back = Math.max.apply(null, [0].concat([1, 2, 3, 4].filter(function (n) { return Q(G).left('pillar') && (!Q(G).open(n) || P.some(function (o) { return rooms(G, n).indexOf(o.rm) >= 0; })); }))); return list.filter(function (o) { return !s.hard[o.type] && (o.kind !== 'obj' || rooms(G, back).indexOf(o.rm) >= 0); }); }
