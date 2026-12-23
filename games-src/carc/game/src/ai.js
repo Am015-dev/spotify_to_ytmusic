@@ -17,8 +17,8 @@ function fitCount(cx,cy,virt){const ck=G.turn+':'+tilesLeft();if(FITC.key!==ck){
   for(const t in FITC.pool){const tt=+t;if(isRiver(tt))continue;for(let r=0;r<4;r++){let ok=true;for(let s=0;s<4;s++)if(need[s]!=='-'&&edgeT(tt,r,s)!==need[s]){ok=false;break}if(ok){n+=FITC.pool[t];break}}}
   return FITC.m[sig]=n}
 // chance that a road/town with these open edges gets finished
-function pDone(oe,lv,virt){if(!oe.length)return 1;const left=tilesLeft();if(left<=0)return 0;const cells=[...new Set(oe.map(e=>{const [x,y,s]=e.split(',').map(Number);return key(x+DX[s],y+DY[s])}))];
-  const m=cells.length;const base=Math.max(.03,Math.pow(.78,m)*Math.min(1,left/(4*m+2)));
+function pDone(oe,lv,virt){if(!oe.length)return 1;const left=tilesLeft();if(left<=0)return 0;const cells=[...new Set(oe.filter(e=>!tunE(e)).map(e=>{const [x,y,s]=e.split(',').map(Number);return key(x+DX[s],y+DY[s])}))];
+  const m=cells.length;const base=Math.max(.03,Math.pow(.78,m)*Math.min(1,left/(4*m+2)))*Math.pow(.5,oe.filter(tunE).length);   // an open tunnel mouth halves the chance
   if(LVL[lv].slots){// one-ply look at the bag: can each open side still be filled by some tile that is left?
     let q=1;for(const c of cells){const [x,y]=unkey(c);const f=fitCount(x,y,virt);if(!f)return 0.02;q*=Math.min(1,.55+f/left*3)}return base*q}
   return base}

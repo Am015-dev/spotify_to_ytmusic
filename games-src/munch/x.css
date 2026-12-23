@@ -34,7 +34,7 @@ html.rd.ph:has(.arena>.vs) .dung{box-shadow:0 0 0 2px #ffd76a}
 .stp i{font:600 14px/1.05 var(--hand);font-style:normal}
 .stp.empty{border-style:dashed;border-color:#b99a68;background:none;display:inline-grid;place-items:center;cursor:default;text-align:center}
 html.rd .stp b{position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;padding-bottom:4px;box-sizing:border-box;display:grid;place-items:center;clip-path:var(--shield);background:var(--blue);color:#fff;font:800 15px/1 var(--title)}
-html.rd.ph .stp{width:58px;height:50px}html.rd.ph .stp:not(.empty) i{display:none}html.rd.ph .stp.empty i{font-size:14px;color:#f3e2bd}
+html.rd.ph .stp{width:58px;height:50px}html.rd.ph .stp:not(.empty) i{display:none}html.rd.ph .stp.empty i{font-size:14px;color:#f3e2bd}html.rd.ph .stp.empty{width:auto;min-width:58px;padding:0 5px}
 html.rd:not(.ph) .stp{height:56px;min-width:64px;padding:0 12px 0 64px;display:inline-flex;align-items:center}html.rd:not(.ph) .stp .gth{right:auto;width:52px}html.rd:not(.ph) .stp i{font-size:16px;max-width:130px}
 html.rd:not(.ph) .stp b{right:auto;left:34px}html.rd:not(.ph) .stp.empty{padding:0 14px;color:#f3e2bd}
 /* the switches in Quick game: one line each */
