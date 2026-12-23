@@ -218,7 +218,7 @@ Things and rules: how many are in with the published number and function. A box 
 | vale-of-banners | Two against two on one estate | 3 of 3 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Lone steward | 2 of 3 | 12 of 12 | 0 | 1 | 0 | 0 | incomplete |
 | vale-of-banners | Crests | 1 of 1 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
-| vale-of-banners | Third-collection extras | 0 of 4 | 0 of 1 | 0 | 0 | 4 | 1 | not started |
+| vale-of-banners | Third-collection extras | 1 of 4 | 1 of 1 | 0 | 3 | 0 | 0 | incomplete |
 | vale-of-banners | Orchard terraces | 7 of 7 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
 | vale-of-banners | Paper steward (printed opponent) | 3 of 6 | 10 of 10 | 0 | 3 | 0 | 0 | incomplete |
 | via-tessera | The base game | 21 of 21 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
@@ -244,9 +244,9 @@ Things and rules: how many are in with the published number and function. A box 
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |
-| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 4 | 3 | 0 | not started |
-| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 25 | 22 | 0 | not started |
-| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
+| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 7 | 0 | 0 | not started |
+| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 44 | 3 | 0 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 8 | 0 | 0 | not started |
 | wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 5 | 0 | 0 | not started |
 | wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |

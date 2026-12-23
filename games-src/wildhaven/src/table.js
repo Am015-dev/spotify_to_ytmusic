@@ -17,7 +17,7 @@ var WHT = (function () {
   var SVGNS = 'http://www.w3.org/2000/svg';
   function sv(t, a) { var e = document.createElementNS(SVGNS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
   var DIET = true;   // owner 7 Dec: only touchable pieces and printed board art on the table; everything else lives in Table view
-  var PAGE = { keep: 'Setup', turn: 'Your turn', animals: 'Animals', build: 'Build', freeBuild: 'Build', cards: 'Cards', take: 'Cards', snap: 'Cards', drop: 'Cards', handLimit: 'Break', assoc: 'Association', sponsors: 'Sponsors', okapi: 'Sponsors' };
+  var PAGE = { keep: 'Setup', turn: 'Your turn', animals: 'Animals', build: 'Build', freeBuild: 'Build', cards: 'Cards', take: 'Cards', snap: 'Cards', drop: 'Cards', handLimit: 'Break', assoc: 'Association', sponsors: 'Sponsors', okapi: 'Sponsors', cave: 'Caves' };
   function statusWin() {   // Table view: the ONE read-only status window
     var G = WHP.game(); if (!G) return say('Start a game first, then look');
     var H = WHP.seat(), t = top(G), p = G.pl[H], w = el('div', 'wh-sheet');
@@ -258,7 +258,7 @@ var WHT = (function () {
     WHP.openWin(nm(b.type) + ': ' + b.an.length + ' animals', w); return true;
   }
   // owner 11 Dec: a tap only LIFTS a card to read it; the one button under the lifted card plays it (the second, deliberate tap)
-  var LIFT = { keep: 'Keep this card', keepOf: 'Keep this card', animals: 'Play this animal', sponsors: 'Play this sponsor', okapi: 'Play this sponsor', drop: 'Discard this card', handLimit: 'Discard this card', sell: 'Sell this card', pouch: 'Tuck this card', cards: 'Take this card', take: 'Take this card', snap: 'Take this card', dig: 'Throw it away', smallSnap: 'Take this card' };
+  var LIFT = { keep: 'Keep this card', keepOf: 'Keep this card', animals: 'Play this animal', sponsors: 'Play this sponsor', okapi: 'Play this sponsor', cave: 'Store this card', drop: 'Discard this card', handLimit: 'Discard this card', sell: 'Sell this card', pouch: 'Tuck this card', cards: 'Take this card', take: 'Take this card', snap: 'Take this card', dig: 'Throw it away', smallSnap: 'Take this card' };
   function lift(id, fn, picked) {
     WHP.zoom(id);
     var z = document.querySelector('.gx-drawer.on .wh-zoom'); if (!z) return;
@@ -373,7 +373,7 @@ var WHT = (function () {
       addTok(k === 'keep' ? 'Keep' : k === 'turn' && WHP.ui().act ? 'Play ' + ACT[WHP.ui().act] : /^Finish|^Done/.test(prim.label) ? 'Done' : prim.label, prim.fn, 'wht-prim');
     }
     if (both) addTok(side === dk ? 'Show my hand' : 'Show the display', function () { side = side === dk ? '' : dk; WHP.render(); }, 'wht-second');
-    P.alt.forEach(function (a) { if (SKIPALT.test(a.label)) return; var b = addTok(/^Choose my own/.test(a.label) ? 'Choose my own' : a.label, a.fn, 'wht-second'); if (b && /X-token instead/.test(a.label)) { b.classList.add('wht-xtok'); b.appendChild(el('small', '', 'later: +1 strength to a card')); } });   // what an X-token is for, printed on the token
+    P.alt.forEach(function (a) { if (SKIPALT.test(a.label)) return; var b = addTok(/^Choose my own/.test(a.label) ? 'Choose my own' : P.alt.length > 1 && narrow() && /X-token instead/.test(a.label) ? 'X-token' : a.label, a.fn, 'wht-second'); if (b && /X-token instead/.test(a.label) && !(P.alt.length > 1 && narrow())) { b.classList.add('wht-xtok'); b.appendChild(el('small', '', 'later: +1 strength to a card')); } });   // what an X-token is for, printed on the token
   }
 
   // ------------------------------------------------------------------ the regions
@@ -383,7 +383,7 @@ var WHT = (function () {
     var lk = seat === H && G.scn && !G.scn.all ? ['animals', 'build', 'cards', 'assoc', 'sponsors'].filter(function (a) { return !feat(G, a); }) : [];
     if (seat === H && window.WHL && WHL.cur && WHL.cur() && WHL.locked) lk = WHL.locked() || [];
     p.slots.forEach(function (a, i) {
-      var slot = el('div', 'wht-slot'); if (seat === H) slot.appendChild(el('span', 'wht-sn', String(i + 1)));
+      var slot = el('div', 'wht-slot'); var stg = Math.max(i + 1, WH.strength(G, seat, a)); if (seat === H) slot.appendChild(el('span', 'wht-sn' + (stg > i + 1 ? ' wht-snup' : ''), String(stg)));   // a gear, the ring or a twist lifts the number
       if (lk.indexOf(a) >= 0) { var cb = cardBack('act-' + seat + '-' + a); cb.classList.add('wht-actback'); slot.appendChild(cb); host.appendChild(slot); return; }
       var c = el('button', 'wht-act' + (p.up[a] ? ' wht-up' : '')); c.type = 'button'; c.style.setProperty('--ac', ACTCOL[a]);
       c.setAttribute('data-k', 'act-' + seat + '-' + a);
@@ -410,6 +410,7 @@ var WHT = (function () {
     var n = ids.length; h.style.setProperty('--n', Math.max(1, n));
     ids.forEach(function (id, i) {
       var c = cardFace(id), gone = held.indexOf(id) < 0; if (gone) { c.classList.add('gap'); c.style.visibility = 'hidden'; } else c.setAttribute('data-hand', id);
+      if (p.cave && !gone && WH.PLOTS.stored(p).indexOf(id) >= 0) { var cv = WHR.ic('cave', 'wht-cavemk'); cv.title = 'Stored in a cave'; c.appendChild(cv); }
       var lit = mine && !!P.hand[id], sel = P.selCard === id || picks.indexOf(id) >= 0 || (only && only.indexOf(id) >= 0);
       if (lit) c.classList.add('wht-lit'); if (sel) c.classList.add('wht-sel');
       if (mine && (Object.keys(P.hand).length || (t && t.k === 'sponsors')) && !lit && !sel) c.classList.add('wht-dim');
@@ -668,10 +669,11 @@ var WHT = (function () {
     var L = window.WHL && WHL.cur && WHL.cur(); if (L && WHL.say && WHL.say()) return 'Lesson: ' + (L.short || L.title);   // the coach bubble on the target says the step (review r6: the generic line pointed at blank slots)
     if (P.dock) return P.prompt;
     if (k === 'keep') return P.keepWhy || (P.primary ? 'Keep the marked cards, or choose your own' : 'Pick your starting cards, then tap Keep');
-    var fish = G.sets && G.sets.sea && p.hand.some(function (c) { return C[c] && C[c].set === 'sea' && !C[c].std && C[c].type === 'animal'; }), nw = '';
+    var fish = G.sets && G.sets.sea && p.hand.some(function (c) { return C[c] && C[c].set === 'sea' && !C[c].std && C[c].type === 'animal' && C[c].cat.indexOf('sea') >= 0; }), nw = '';
     if (k === 'turn' && !U.act && fish && !P.xpick && !peek) nw = newKind(G, 'tank', 'sea1', 'Pick a card. Sea animals need a tank beside water');
     if (k === 'build' && !U.bld && fish) nw = newKind(G, 'tankb', 'sea1', 'Pick a tank for sea animals, or a pen');
     if (k === 'assoc' && G.schools) nw = newKind(G, 'school', 'sea2', 'Pick a task. New: a school brings an animal icon');
+    if (!nw) nw = WH_PUI.caption(G, P, t, H, function (key, page, text) { return newKind(G, key, page, text); });
     if (nw) return nw;
     if (k === 'turn' && !U.act) {
       if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Your last turn: ' + (G.endBy === H ? 'your' : who(G, G.endBy) + '\'s') + ' markers met';
@@ -685,8 +687,8 @@ var WHT = (function () {
       if (a === 'assoc') return 'Pick Association: send a helper for rewards';
       return 'Pick an action card to play';
     }
-    if (k === 'handLimit') { var hl = p.hand.length - p.handLimit, bb = G.breakBy; return 'Break!' + (bb != null && !G.solo ? (bb === H ? ' You' : ' ' + who(G, bb)) + ' filled the track:' : '') + ' discard ' + numw(Math.max(1, hl)); }
-    if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, p.hand.length - p.handLimit); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Tap the card you want to discard'; }
+    if (k === 'handLimit') { var hl = WH.over(G, H), bb = G.breakBy; return 'Break!' + (bb != null && !G.solo ? (bb === H ? ' You' : ' ' + who(G, bb)) + ' filled the track:' : '') + ' discard ' + numw(Math.max(1, hl)); }
+    if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, WH.over(G, H)); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Tap the card you want to discard'; }
     if (k === 'turn' && U.act) return P.xstep && p.x ? 'Tap your X-tokens for more strength, then Play' : 'Tap Play to use ' + ACT[U.act] + ' now';
     if (P.step === 2 && P.ghost && P.ghost.length && P.primary) return k === 'animals' ? 'Tap the lit pen to place it' : turns(P) ? (P.turn.n > 1 ? 'Tap the piece to turn it, or build here' : 'Build it here, or tap another space') : 'Tap the lit spot to build';
     if (k === 'build' || k === 'freeBuild') {
@@ -902,7 +904,7 @@ var WHT = (function () {
   function hintEl(G, P) {
     var lg = document.querySelector('.gx-drawer.on .wht-liftgo'); if (lg) return lg;   // a lifted card: its play button is the next touch
     var tk0 = top(G), prim0 = root.querySelector('.wht-tok.wht-prim'), pH = G.pl[WHP.seat()];
-    var multi = tk0 && /^(drop|handLimit)$/.test(tk0.k) && (tk0.k === 'drop' ? (tk0.n || 1) : pH.hand.length - pH.handLimit) > 1;
+    var multi = tk0 && /^(drop|handLimit)$/.test(tk0.k) && (tk0.k === 'drop' ? (tk0.n || 1) : WH.over(G, WHP.seat())) > 1;
     if (multi && prim0 && prim0.offsetParent !== null) return prim0;   // the picks are made: the token finishes
     var lit = [].slice.call(root.querySelectorAll('.wht-lit')).filter(function (e) { return (e.offsetParent !== null || e instanceof SVGElement) && !(multi && e.classList.contains('wht-sel')); });   // multi-pick: never point at a card already picked
     var hexLit = [].slice.call(R.board.querySelectorAll('.wh-hex.wh-legal'));

@@ -10,6 +10,27 @@ Order of year: x1 Ravine Maps (2022), x2 Sea Wing (2023), x3 Five Plots (2024), 
 Our own boxes (Sea Wing, Guests, New maps) checked card text against engine: `tests/extras-check.js`, `tests/extras-check-ui.js`, report `../REVIEWS/laws/wildhaven-extras-check.md`.
 Repaired: the twist Quiet gate lowered the price of the second animal too; the rules book did not follow the switches.
 
+## What our boxes do (23 Dec, second build). These are the rules the engine follows; the lists further down are research, not our rules
+All numbers, spaces and words here are our own design; published boards and cards were not traced. Tests: `tests/plots-test.js` (P, R, S28 to S38), `tests/sea-test.js`.
+
+| Box, switch | Rule | Base rule it changes |
+|---|---|---|
+| x1 `maps` Ferry Steps | Five landings, one per continent. The first animal of a continent whose home touches its landing wins the reward there (Africa 1 X-token, Americas 5 money, Asia 1 reputation, Australia a card to slot 1, Europe 1 card). All five: 1 conservation. A home on two landings counts for both. One project marker opens a landing of your choice. A building beside water: 1 money | adds zones |
+| x1 `maps` Old Quarry | One shelter space: take in one animal from the hand or the display, no farm friend, or decline. Its category and continent icons count; no gain, no trigger, no release. A building beside 2 rock spaces: 1 appeal | cards count only in the zoo |
+| x3 `plots` Hollow Caves | Each of the 3 caves with a building beside it opens a shelf. Store a hand card when it opens and before the hand limit of every break. A stored card stays playable, is outside the hand limit, cannot be swiped or discarded for the limit, pays 1 money each break | hand limit, swipe |
+| x3 `plots` Wind-up Works | 3 gears. The first one covered makes slot 1 one stronger, the second also slot 2, the third also slot 3 | strength is the slot number |
+| x3 `plots` Drawing Table | The first building covers the star in the middle, not the border. 4 gardens: a full one gives 4 appeal and 2 money, and 2 money at every break | build from the border |
+| x3 `plots` Lantern Green | 3 lanterns and one project marker: turn deck cards over until a sponsor shows, take him, play him at once without paying (his conditions hold) or keep him | sponsors need the Sponsors action |
+| x3 `plots` Show Ring | From your first supported project on: once a turn, before the action, put away 1 hand card, that action is 1 stronger. Taking an X-token instead wastes it | strength is raised with X-tokens |
+| x2 `sea` shore animals | 6 more animals, 28 cards of the box in the zoo deck | deck of 212 |
+| x2 `sea` tide | 5 sea animals: when one comes to the display, the oldest card there is discarded and one more is drawn. Not at set-up. Several tides one after the other | refill |
+| x2 `sea` tiles | 6 new tiles, 15 in all. At once: Big pocket (1 display card, hand limit +1), New goal (2 final cards, keep 1). Kept until a turn of yours, before the action: Helper back, Free pass (the next animals this turn may miss 2 conditions; spent only by an animal that needed it), Card to slot 1, Sponsor for money (this replaces the base tile that is used at once). Any icon: 1 icon too few for a base project, spent then | tiles act at once |
+| x2 `sea` reputation 15 | One more tile lies there. Reach 15, or gain more at 15: the tile or 1 appeal. Declined, it stays | reputation beyond 15 is appeal |
+| x2 `sea` solo | "At most 25 appeal" is 25 plus the appeal you start with: 45, Hard 35, Expert 25 | sponsor condition |
+| x2 `sea` kinds | Sea animals are one more kind for every card that counts kinds; the base cards need no second printing | seven kinds |
+
+**Together:** every switch goes with every other (16 mixes tested). Maps only add to the choice. Off means gone: no card, tile, map, button or rule page of that box.
+
 ## x1 Ravine Maps (2022): 2 zoo maps. FORUM, LIST
 - Adds two advanced maps to the deal-two-keep-one choice. No other rule changes. Works with or without x2.
 - **Map 9, five lands:** the map is split into five continent zones, a marker on each. The first animal of a continent placed in its zone removes the marker

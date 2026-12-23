@@ -1,0 +1,8 @@
+/* Five Plots and kept tiles: the mark of a card on a cave shelf, a slot number that a gear, the ring or a twist has lifted */
+.wht-cavemk { position: absolute; left: 4px; bottom: 26px; z-index: 4; width: 28px; height: 28px; padding: 3px; border-radius: 50%; background: #fffaf0; box-shadow: 0 0 0 2px #c08f63; }
+.wht-cavemk svg { width: 22px; height: 22px; display: block; }
+.wht-sn.wht-snup { background: var(--leaf, #3f8f4a); color: #fff; }
+.wh-cave, .wh-hub, .wh-zone { pointer-events: none; }
+.wh-tiles15 { display: grid; gap: 10px; }
+.wh-tile15 { display: grid; gap: 2px; text-align: left; min-height: 60px; padding: 10px 14px; border: 3px solid #f0dcb8; border-radius: 16px; background: #fdf0dc; color: var(--ink); font: inherit; font-size: var(--t2); cursor: pointer; }
+.wh-tile15:hover, .wh-tile15:focus-visible { border-color: var(--leaf); }
