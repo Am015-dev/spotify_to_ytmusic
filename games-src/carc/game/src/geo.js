@@ -67,6 +67,16 @@ function gardenSpot(g,segs){const N=GRID,own=q=>g.lab[q]===-1;let best=[50,50],b
 // a mark (vol, wyr, gate, lady, base) goes where a circle of radius rad lies inside its own cells as far as possible, away from the follower spots
 function cellAt(x,y){return Math.min(GRID-1,Math.max(0,Math.floor(y*GRID/100)))*GRID+Math.min(GRID-1,Math.max(0,Math.floor(x*GRID/100)))}
 function roomAt(own,x,y,rad){let r=0;for(let k=0;k<12;k++){const a=k*Math.PI/6;if(own(cellAt(x+Math.cos(a)*rad,y+Math.sin(a)*rad)))r++}return r}
+// the four enlarged marks (x1.35): the middle of the picture (cx,cy from the drawn anchor) and half sizes (hw,hh) before scaling
+const MARK_BOX={tree:[1,-3.5,11,14.5],rise:[.5,1.75,9.5,11.75],way:[1.5,2.25,7.5,10.25],look:[1.5,.25,9.5,13.25]};
+// a mark's middle goes on a free field spot where the whole picture (scaled, 4 units inside the tile) lies on field, not on a road, town or hub
+function markBox(g,own,k,avoid){const N=GRID,cs=100/N,[,,hw,hh]=MARK_BOX[k],ex=1.35*(hw+1),ey=1.35*(hh+1);
+  const cover=(x,y)=>{let n=0,t=0;for(let px=x-ex;px<=x+ex+1e-6;px+=2)for(let py=y-ey;py<=y+ey+1e-6;py+=2){t++;if(own(cellAt(px,py)))n++}return n/t};
+  let best=null,bv=-1e9;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(!own(j*N+i))continue;const x=(i+.5)*cs,y=(j+.5)*cs;if(x-ex<4||y-ey<4||x+ex>96||y+ey>96)continue;
+    const f=cover(x,y);const room=roomAt(own,x,y,12);let far=99;for(const p of g.spots)far=Math.min(far,Math.hypot(p[0]-x,p[1]-y));for(const p of avoid)far=Math.min(far,Math.hypot(p[0]-x,p[1]-y));
+    const v=(f>=1?1000:f*100)+room*6+Math.min(far,24)*3+(far>=24?30:0);if(v>bv){bv=v;best=[x,y]}}
+  return best||[50,50]}
 function markSpot(g,own,rad,avoid){const N=GRID,cs=100/N;let best=[50,50],bv=-1e9;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(!own(j*N+i))continue;const x=(i+.5)*cs,y=(j+.5)*cs;if(x<rad+4||y<rad+4||x>100-rad-4||y>100-rad-4)continue;
     const room=roomAt(own,x,y,rad);let far=99;for(const p of g.spots)far=Math.min(far,Math.hypot(p[0]-x,p[1]-y));for(const p of avoid)far=Math.min(far,Math.hypot(p[0]-x,p[1]-y));
@@ -179,7 +189,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.hill)put('hill',fieldOr(10));if(d.vin)put('vin',fieldOr(10));
   if(d.siege)put('siege',fieldOr(10));if(d.fes)put('fes',fieldOr(10));if(d.fev)put('fev',fieldOr(10));if(d.gold)put('gold',fieldOr(10));if(d.mag)put('mag',fieldOr(10));if(d.bag)put('bag',fieldOr(10));
   // the four new marks sit on a free field cell (no road, town, hub or hedge under the centre)
-  if(d.tree)put('tree',markSpot(g,q=>lab[q]===-1,12,avoidPts()),d.tree);if(d.rise)put('rise',markSpot(g,q=>lab[q]===-1,12,avoidPts()),d.rise);if(d.way)put('way',markSpot(g,q=>lab[q]===-1,12,avoidPts()),d.way);if(d.look)put('look',markSpot(g,q=>lab[q]===-1,12,avoidPts()),d.look);
+  if(d.tree)put('tree',markBox(g,q=>lab[q]===-1,'tree',avoidPts()),d.tree);if(d.rise)put('rise',markBox(g,q=>lab[q]===-1,'rise',avoidPts()),d.rise);if(d.way)put('way',markBox(g,q=>lab[q]===-1,'way',avoidPts()),d.way);if(d.look)put('look',markBox(g,q=>lab[q]===-1,'look',avoidPts()),d.look);
   if(d.dir!=null)put('dir',fieldOr(10),d.dir);if(d.rose!=null)put('rose',fieldOr(d.rose===5?14:10),d.rose);if(d.sign&&!SIGN_MID.includes(d.id))put('sign',fieldOr(15),d.sign);
   return GEO[t]=g}
 function r2len(R){return lineLen(R.pts)}
@@ -268,11 +278,16 @@ function schoolSVG(b,tower){const [x0,y0,x1,y1]=b,w=x1-x0,h=y1-y0,O='#43200f';le
 function archSVG(a){const hx=a.x+a.u[0]*1.8,hy=a.y+a.u[1]*1.8;
   return `<circle cx="${a.x}" cy="${a.y}" r="7.5" fill="#9c9486" stroke="#43200f" stroke-width="1.2"/><circle cx="${a.x}" cy="${a.y}" r="5.2" fill="none" stroke="#c9c1b0" stroke-width="1" stroke-dasharray="3 2"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="3.6" fill="#1a120a"/>`}
 // the abbey: a wider church with two towers and a blue roof, about 1.3 times the priory's building, on the priory's ground
-function abbeySVG(x,y){const O='#43200f',B='#2f5f9f',BL='#5b8fd0',W='#f6ecd4';
-  const ch=`<g transform="translate(${x} ${y}) scale(1.3)"><rect x="-16" y="-6" width="32" height="12" fill="${W}" stroke="${O}" stroke-width=".9"/><rect x="-17.5" y="-9" width="35" height="6" fill="${BL}" stroke="${O}" stroke-width=".9"/><rect x="-22" y="-12" width="8" height="20" fill="${W}" stroke="${O}" stroke-width=".9"/><rect x="14" y="-12" width="8" height="20" fill="${W}" stroke="${O}" stroke-width=".9"/><path d="M-23 -12L-18 -20L-13 -12ZM13 -12L18 -20L23 -12Z" fill="${B}" stroke="${O}" stroke-width=".8"/><rect x="-3" y="0" width="6" height="6" fill="#5a3a1e"/><path d="M0 -15V-8M-3 -12H3" stroke="#8e3a1c" stroke-width="1.4"/></g>`;
-  return `<g class="abbey"><ellipse cx="${x+2}" cy="${y+9}" rx="26" ry="5" fill="#22150a" opacity=".3"/><circle cx="${x}" cy="${y}" r="${13*1.75*1.3}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${ch}</g>`}
+function abbeySVG(x,y){const O='#43200f',W='#f6ecd4',AR=['#7f9fc2','#5b7ea6'];
+  // seen from above like the priory: a long nave with a cross, three lower wings round a square courtyard, a square bell tower at the north-east corner; the garden ring stays
+  const B=[[0,-7,30,10],[-11,5,8,14],[11,5,8,14],[0,15,22,6],[13,-9.5,8,7]];
+  const wall=(cx,cy,w,h)=>`<rect x="${cx-w/2-1.2}" y="${cy-h/2-1.2}" width="${w+2.4}" height="${h+2.4}" fill="${W}" stroke="${O}" stroke-width=".9"/>`;
+  let walls='',roofs='';for(const [cx,cy,w,h] of B){walls+=wall(cx,cy,w,h);roofs+=roof(cx,cy,w,h,0,AR)}
+  const ch=`<g transform="translate(${x} ${y}) scale(1.3)"><ellipse cx="2" cy="24" rx="22" ry="4" fill="#22150a" opacity=".3"/>${walls}<rect x="-7" y="-2" width="14" height="14" fill="#b7c98e" stroke="${O}" stroke-width=".9"/><circle cx="0" cy="5" r="2.4" fill="#4f7d34" stroke="${O}" stroke-width=".5"/>${roofs}<path d="M0 -11V-3M-3 -8H3" stroke="#8e3a1c" stroke-width="1.8" fill="none"/><circle cx="13" cy="-9.5" r="1.3" fill="#5a4a3a" stroke="${O}" stroke-width=".5"/></g>`;
+  return `<g class="abbey"><circle cx="${x}" cy="${y}" r="${13*1.75*1.3}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${ch}</g>`}
 // marks of the expansion tiles, painted like the priory, taverns and banners: dark #43200f outline, warm colours, soft shadow
-function markSVG(k,x,y,v){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#22150a" opacity=".3"/>`;const O='#43200f';
+function markSVG(k,x,y,v){if(!MARK_BOX[k])return markSVG0(k,x,y,v);const [cx,cy]=MARK_BOX[k];return `<g transform="translate(${x} ${y}) scale(1.35) translate(${-(x+cx)} ${-(y+cy)})">${markSVG0(k,x,y,v)}</g>`}
+function markSVG0(k,x,y,v){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#22150a" opacity=".3"/>`;const O='#43200f';
   if(k==='vol')return sh(x+2,y+9,19,4)+`<path d="M${x-17} ${y+8}Q${x-8} ${y-6} ${x-3} ${y-10}L${x+3} ${y-10}Q${x+8} ${y-6} ${x+17} ${y+8}Z" fill="#5d554e" stroke="${O}" stroke-width=".9"/>`+`<path d="M${x-14} ${y+8}L${x-6} ${y-3}L${x-2} ${y+1}L${x+3} ${y-7}L${x+14} ${y+8}Z" fill="#7d746b" stroke="${O}" stroke-width=".7"/>`+`<path d="M${x-5} ${y-4}L${x} ${y-9}L${x+5} ${y-4}L${x+1} ${y-2}Z" fill="#a39a8f"/>`+`<ellipse cx="${x}" cy="${y-9}" rx="5" ry="2.4" fill="#ff7a2a" stroke="${O}" stroke-width=".7"/><ellipse cx="${x}" cy="${y-9.3}" rx="2.4" ry="1.1" fill="#ffd05a"/>`+`<circle cx="${x-6}" cy="${y-17}" r="1.2" fill="#ffd05a"/><circle cx="${x}" cy="${y-21}" r="1.4" fill="#ffd05a"/><circle cx="${x+6}" cy="${y-17}" r="1.2" fill="#ffd05a"/>`;
   if(k==='wyr')return sh(x+1.5,y+9,9,3)+`<circle cx="${x}" cy="${y}" r="9" fill="#f6ead0" stroke="#7a1f1f" stroke-width="1.6"/><path d="M${x-6} ${y+5}C${x-8} ${y} ${x-2} ${y-6} ${x+2} ${y-2}S${x+6} ${y+4} ${x+1} ${y+3}S${x-2} ${y+6} ${x-6} ${y+5}ZM${x+1} ${y-2}L${x+7} ${y-7}L${x+5} ${y-1}L${x+9} ${y-3}L${x+3} ${y+1}Z" fill="#a3262a"/>`;
   if(k==='gate')return sh(x+1,y+10,10,3)+`<path d="M${x-9} ${y+10}V${y-2}A9 9 0 0 1 ${x+9} ${y-2}V${y+10}Z" fill="#b9b0a2" stroke="${O}" stroke-width="1"/><ellipse cx="${x}" cy="${y+2}" rx="5.5" ry="6.5" fill="#7b5bd6"/><path d="M${x-3} ${y+4}Q${x} ${y-1} ${x+3} ${y+1}Q${x+1} ${y+5} ${x-2} ${y+4}" fill="none" stroke="#c9b6ff" stroke-width="1.3"/>`;

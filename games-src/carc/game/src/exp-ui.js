@@ -33,6 +33,9 @@ function xpSvg(n){
       '<circle cx="32" cy="42" r="3.2" fill="#f0c040" stroke="#3a1a10" stroke-width="1"/>',
     robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" style="fill:var(--c,#1e1a18)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<ellipse cx="23" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/><ellipse cx="41" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/>',
+    letter:'<rect x="10" y="14" width="44" height="30" rx="14" fill="#f6ead2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 20 Q32 26 54 20 M10 38 Q32 32 54 38" fill="none" stroke="#9a6a3a" stroke-width="1.4"/>'+
+      '<circle cx="32" cy="32" r="7" fill="#c8372d" stroke="#3a1a10" stroke-width="1.6"/><path d="M29 32 H35" stroke="#ffd0c8" stroke-width="1.4"/>',
     cart:'<path d="M6 32 Q6 14 24 14 L40 14 Q56 14 56 32 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect x="6" y="32" width="50" height="10" rx="1.5" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M56 38 L62 46" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
@@ -481,6 +484,24 @@ function mageCam(){
   const near=magMoves().filter(m=>m.w===w&&m.s>=0&&G.sk[m.s]!=null).map(m=>{const [x,y]=unkey(G.sk[m.s]);return {k:G.sk[m.s],d:Math.abs(x-cx)+Math.abs(y-cy)}}).sort((a,b)=>a.d-b.d).slice(0,9);
   const keys=new Set([G.cur.k,...near.map(n=>n.k)]);
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the royal message steps (switch ms): step 'msg1' puts a glow on each own follower the moves name; the label is the points it would pay
+function msgSpots(){
+  if(!G||!G.cur||!G.ex||!G.ex.ms||!myTurn('msg1'))return;
+  const s=sideToAct();
+  xpClearSpots();
+  for(const m of validMoves(s).filter(q=>q.act==='msg1')){
+    if(m.s==null||m.s<0||G.sk[m.s]==null)continue;
+    const r=find(m.s),pts=majority(figsIn(r)).includes(s)?featPoints(G.fd[r],false):0;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+' pts','Score this follower alone: '+pts+' points',()=>performMove(m,s));
+  }
+  placeOverlay()}
+// the camera frames the cells of the follower spots (at most 9)
+function msgCam(){
+  if(!G||!G.cur||!myTurn('msg1'))return;
+  const keys=[...new Set(validMoves(sideToAct()).filter(q=>q.act==='msg1'&&q.s!=null&&G.sk[q.s]!=null).map(q=>G.sk[q.s]))].slice(0,9);
+  if(!keys.length)return;
+  tweenView(frameCells(keys.map(unkey),GLOWMIN(),CAMMAX()),400)}
 // the figures on the map (switch mg): the mage or the witch on its spot, 24 of 100 right of the middle, no pointer events
 function renderMage(){
   if(!G||!G.mag)return;
@@ -719,6 +740,8 @@ function wyrmSpots(){
 function xpAI(m,s,end){
   const txt={
     wyrm:`${who(s)} moves the wyrm.`,
+    msg:`${who(s)} reads a royal message.`,
+    msg1:`${who(s)} reads a royal message.`,
     lady:`${who(s)} lets the lady call a knight home.`,
     gate:`${who(s)} steps through the magic gate.`,
     spr:`${who(s)} calls the sprite.`,
@@ -832,6 +855,19 @@ function robMasks(q){return G.pl.filter(o=>o.i!==q.i&&o.rob!=null&&o.rob===q.sco
 // the teacher in a seat's score plate (switch sc): a small picture beside the robber masks
 function teachMark(q){return G.tea&&G.tea.at===q.i?`<span class="tchm" title="${esc(who(q.i))} has the teacher">${xpSvg('teacher')}</span>`:''}
 function robMasks(q){return G.pl.filter(o=>o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+// ---------- royal messages, table side (switch ex.ms): the message panel on step 'msg' ----------
+const MSG_SHORT={road:'smallest road',town:'smallest town',priory:'smallest priory',pen:'banners',kn:'knights',fa:'farmers',tile:'one more tile',one:'one follower'};
+const MSG_SAY={road:'Points of your smallest open road.',town:'Points of your smallest open town.',priory:'Points of your smallest open priory.',pen:'2 points for each banner in your towns.',kn:'2 points for each of your followers in towns.',fa:'2 points for each of your farmers.',tile:'Lay one more tile now.',one:'Score one follower alone. It comes home.'};
+function msgPanel(){
+  let p=$('#msgp');
+  if(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='msgp';p.setAttribute('role','group');p.setAttribute('aria-label','A royal message');document.body.appendChild(p)}
+  const s=sideToAct(),w=G.msgUp,pts=msgPts(w,s);
+  const take=w==='tile'?'Lay one more tile':w==='one'?'Choose a follower':`Take it: ${pts} points`;
+  p.innerHTML=`<h3 class="bzh">A royal message</h3><p class="bzl">${esc(MSG_SAY[w]||'')}</p><div class="bzbtns"><button type="button" class="bzb" data-do="1">${esc(take)}</button></div><div class="bzbtns"><button type="button" class="bzb" data-do="0">Take 2 points</button></div>`;
+  p.querySelector('[data-do="1"]').onclick=()=>performMove({act:'msg',do:1},s);
+  p.querySelector('[data-do="0"]').onclick=()=>performMove({act:'msg',do:0},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 function robPanel(){
   let p=$('#robp');
   if(!G||!G.ex||!G.ex.rb||G.step!=='rob'||G.over||UI.show||!myTurn('rob')){if(p)p.remove();return}
