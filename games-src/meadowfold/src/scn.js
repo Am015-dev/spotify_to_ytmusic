@@ -61,7 +61,7 @@
     setup: function () { begin({ np: 2, humans: 1, ai: 'normal', seed: 10 }); return wait(300); },
     checks: [
       { kind: 'tap', sel: '#strip .acard[data-row="0"]', name: 'look at the card on the table', state: function () { return UI.sel && UI.sel.kind + UI.sel.i; }, expect: function (b, a) { return a === 'row0' && !!document.querySelector('#map .plan') || 'picked ' + a; } },
-      { kind: 'visible', sel: '#takeB', name: 'Invite button on the card' }, { kind: 'visible', sel: '#readB', name: 'Read card button' }
+      { kind: 'visible', sel: '#trow #takeB', name: 'Invite button in the order line' }
     ]
   });
   GXS.add({

@@ -62,7 +62,7 @@
   ],
   "line": ".bf-line .bf-say",
   "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
-  "go": ".bf-floor.ok,.bf-line button.big",
+  "go": ".bf-line .bf-flb,.bf-line button.big",
   "can": ".bf-table .bf-t.nofit",
   "pop": ".mbox",
   "mine": "typeof G!=='undefined'&&!!G&&!UI.modal&&!BF.busy&&!!me()",
@@ -163,9 +163,9 @@
    "#goB"
   ],
   "line": "#line",
-  "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
-  "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
-  "can": "#strip .acard.playable,.htok:not(.sel):not(:disabled)",
+  "lit": ".pocket.glow,#map .hx.glow,#central .htok.homeb:not(.sel)",
+  "go": "#goOn,#takeB,#spB,#endB:not([aria-disabled=true])",
+  "can": "#strip [data-row].playable,#strip [data-refuge].playable,.htok:not(.sel):not(:disabled)",
   "pop": ".gx-drawer.on",
   "mine": "typeof G!=='undefined'&&!!G&&(myTurn()||!!UI.go)",
   "move": "[G.round,G.cur,!!UI.busy]",
@@ -323,8 +323,8 @@
   "line": [
    "#prompt"
   ],
-  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
   "lit": [
+   "#hand .cd.glow",
    "#map .colhit.glow",
    "#map .slothit",
    "#map .city.glow .hit",
@@ -335,8 +335,10 @@
    "#acts .btn"
   ],
   "pop": [
-   "#sheet:not([hidden])"
+   "#sheet:not([hidden])",
+   "#drawer:not([hidden])"
   ],
+  "goWaits": false,
   "pri": ".glow,.pri",
   "skip": [
    "Rules",
@@ -351,7 +353,7 @@
    "#tvs"
   ],
   "play": "two players, small map, Normal, all five boxes on as offered",
-  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "mine": "!!G&&G.phase==='play'&&(UI._tapw&&UI.busy||VT.sideToAct(G)===0&&!UI.busy)",
   "move": "G.turn",
   "over": "!!G&&G.phase!=='play'",
   "sim": {
@@ -534,7 +536,7 @@
    "[data-a=start]"
   ],
   "line": "#prompt",
-  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow",
+  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow,#stallB.glow",
   "can": "#map .site,#track,#hand .cd,#row .cd,#stallB",
   "go": "#slip [data-a=mv],#slip [data-a=chain],#slip [data-a=chpick],#slip [data-a=keep],#slip [data-a=passgo],#slip [data-a=freepass],#passw button",
   "goWaits": false,
@@ -755,5 +757,33 @@
    "ms": 180000,
    "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. What leaves no choice the table does by itself (HBAI.forced). The hint is the game's own advice, the companion its quick brain."
   }
+ },
+ "final-approach": {
+  "play": "Full flight (you are the pilot, the computer is the co-pilot on Normal)",
+  "start": [
+   "[data-a=\"play\"]"
+  ],
+  "line": "#prompt",
+  "lit": "#pz .die.can,#pz .slot.legal:not(.dim):not(.deadly):not(.done)",
+  "go": "#acts .btn,.cof .chipb,#says .say",
+  "pop": "#rs:not([hidden]),.fa-goal",
+  "skip": "^(menu|hint|undo|rules|log|what should i do|more phrases|flight|checklist)",
+  "pri": ".go",
+  "mine": "UI.started&&!G.result&&!UI.hold&&actSeat()===0&&mayAct(0)&&FA.pending(G).includes(0)",
+  "move": "[G.round,G.phase,Object.keys(G.slots).length,FA.leftDice(G,0)]",
+  "over": "!!(G&&G.result)",
+  "state": "G",
+  "sim": {
+   "init": "UI.started=true;UI.mode='vs';UI.seat=0;UI.sel=-1;UI.cfg={};G=FA.newGame({scenario:'g1',seed:seed,abil:[],ai:[null,level]});return G",
+   "mine": "FA.pending(S)[0]===0",
+   "legal": "return FA.validMoves(S,0).filter(function(m){return m.t!=='timeout'})",
+   "rival": "FA.AI.move(S,FA.pending(S)[0],level,{noMC:true})",
+   "hint": "UI.sel=-1;UI._dh=null;phPrompt();var m=aimMove(0,UI.aim),n=!!m;if(!m)m=FA.AI.move(S,0,'normal',{noMC:true});return n?m:hlpSafe(m,0)",
+   "apply": "return FA.performMove(S,m,m.__s==null?FA.pending(S)[0]:m.__s)",
+   "over": "!!S.result",
+   "won": "!!S.result&&S.result.win",
+   "note": "The hint is what \"What should I do?\" rings (hlpPlan in ui10.js)."
+  },
+  "can": "#pz .slot.legal"
  }
 }

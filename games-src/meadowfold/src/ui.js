@@ -59,12 +59,12 @@ function act(m, how) {   // a human move
   UI.recap = null; UI.hintMove = null; UI.said = ''; UI.rivalMark = null; UI.foeOpen = false;
   var ex = m.k && !G.over ? explain(me, b0, E.score(me), m.k, fx ? { name: E.card(fx.id).name.split(' ').pop() } : null) : [];
   if (ex.length) UI.said = gainText(ex);
-  if (m.t === 'take') { SND.take(); UI.fresh = true; UI.sel = { kind: 'tok', h: 0 }; }
+  if (m.t === 'take') { SND.take(); UI.fresh = true; UI.sel = { kind: 'tok', h: 0 }; if (phone()) { UI.tab = 'mine'; UI.sp = 0; } }   // while I place, my own cards lie under the valley
   if (m.t === 'place') { SND.place(); if (src) UI.flash = m.k; buzz(8); var T = G.turn; UI.sel = T.hand.length ? { kind: 'tok', h: Math.min(m.h, T.hand.length - 1) } : null; }
-  if (m.t === 'card') { SND.card(); UI.sel = null; UI.tab = 'mine'; UI.sp = (E.active(me) - 1) >> 1; UI.said = E.card(me.cards[me.cards.length - 1].id).name + ' joins your cards.'; if (UI.pp) { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } }
+  if (m.t === 'card') { SND.card(); UI.sel = null; UI.tab = 'mine'; UI.sp = Math.floor((E.active(me) - 1) / perPage()); UI.said = E.card(me.cards[me.cards.length - 1].id).name + ' joins your cards.'; if (UI.pp) { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } }
   if (m.t === 'cube') { SND.animal(); UI.flash = m.k; buzz([10, 40, 10]); UI.sel = null; if (fx && fx.done) UI.said = 'Card finished! ' + (UI.said || ''); }
   if (m.t === 'spirit') UI.tab = 'mine';
-  if (m.t === 'refuge') { SND.card(); UI.sel = null; UI.tab = 'mine'; UI.sp = (E.active(me) - 1) >> 1; UI.said = E.tile(me.ref[me.ref.length - 1].id).name + ' joins your cards.'; if (UI.pp) { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } }
+  if (m.t === 'refuge') { SND.card(); UI.sel = null; UI.tab = 'mine'; UI.sp = Math.floor((E.active(me) - 1) / perPage()); UI.said = E.tile(me.ref[me.ref.length - 1].id).name + ' joins your cards.'; if (UI.pp) { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } }
   if (m.t === 'place' && !G.over) { var rn = E.refAt(me, m.k); if (rn) { if (rn.done) { UI.justRef = m.k; SND.end(); buzz([10, 40, 10]); } UI.said = rn.done ? E.tile(rn.id).name + ' is finished!' + (UI.said ? ' ' + UI.said : '') : E.tile(rn.id).name + ': next ' + A1[E.tile(rn.id).st[me.board[m.k].length]] + '.'; } }
   if (m.t !== 'end' && G.turn.took >= 0 && !G.turn.hand.length && E.moves().some(function (x) { return x.t === 'cube'; })) { UI.tab = 'mine'; UI.sp = 0; }   // the card to tap is on screen
   if (!UI.sel && G.turn.hand.length) UI.sel = { kind: 'tok', h: 0 };
@@ -227,7 +227,7 @@ function renderCentral() {
   G.central.forEach(function (sp, i) {
     var can1 = can && (UI.mode !== 'tut' || !window.tutAllow || tutAllow({ t: 'take', i: i }));
     var taken = (T.took === i), HM = UI.look || UI.hintMove, hint = HM && HM.t === 'take' && HM.i === i;
-    h += '<button type="button" class="pocket' + (can1 && sp.length ? ' glow' : '') + (taken ? ' taken' : '') + (hint ? ' hint' : '') + '" data-pocket="' + i + '"' + (can1 && sp.length ? '' : ' disabled') + ' aria-label="Pocket ' + (i + 1) + ': ' + sp.map(function (c) { return ART.NAME[c]; }).join(', ') + '">' +
+    h += '<button type="button" class="pocket' + (can1 && sp.length && !UI.sel ? ' glow' : '') + (taken ? ' taken' : '') + (hint ? ' hint' : '') + '" data-pocket="' + i + '"' + (can1 && sp.length ? '' : ' disabled') + ' aria-label="Pocket ' + (i + 1) + ': ' + sp.map(function (c) { return ART.NAME[c]; }).join(', ') + '">' +
       '<svg viewBox="0 0 76 78" aria-hidden="true">' + sp.map(function (c, j) { return ART.token(c, PXY[j][0], PXY[j][1], 18); }).join('') + '</svg></button>';
   });
   $('#central').innerHTML = h;
@@ -236,10 +236,11 @@ function renderCentral() {
 function renderSide() {
   var e = $('#tside'); if (!e) return; var i, B = function (id, l, c, a) { return '<button type="button" class="btn ' + c + '" id="' + id + '"' + (a ? ' aria-label="' + a + '"' : '') + '>' + l + '</button>'; };
   e.innerHTML = UI.busy ? (UI.go ? B('goOn', 'Continue', 'primary') : UI.skip ? '' : B('skipB', 'Skip', 'ghostb', 'Skip to the end of this turn')) : UI.foeOpen ? B('backB', 'Back', 'primary', 'Back to your cards') : myTurn() && E.seat().offer ? B('spB', 'Choose', 'primary', 'Choose your spirit card') :
-    UI.sel && UI.sel.kind === 'row' ? B('readB', 'Read card', 'ghostb') : myTurn() && G.turn.took < 0 && UI.undo.length ? undoBtn() :
+    UI.sel && UI.sel.kind === 'row' && myTurn() && E.legal({ t: 'card', i: UI.sel.i }) ? B('takeB', 'Invite', 'primary') : UI.sel && UI.sel.kind === 'ref' && myTurn() && E.legal({ t: 'refuge', i: UI.sel.i }) ? B('takeB', 'Take', 'primary') : myTurn() && G.turn.took < 0 && UI.undo.length ? undoBtn() :
     (i = endInfo()) ? '<button type="button" class="pouch endc' + (i.last ? ' last' : '') + '" id="endC"><b>' + esc(i.k) + '</b></button>' :
     '<span class="pouch" title="Tokens left in the pouch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1.5 3h-3zM7.5 8.5C4 11 3.5 20 12 20s8-9 4.5-11.5z"/></svg><span><b>' + E.bagCount() + '</b><i> left</i></span></span>';
 }
+function perPage() { return phone() && innerHeight <= 600 ? 2 : 4; }   // cards on one page of the strip
 function phone() { return window.matchMedia('(max-width:759px)').matches; }
 function wide() { return window.matchMedia('(min-width:1100px) and (min-height:521px)').matches; }   // everything beside each other; else the rival's valley and the cards share one place under the tray
 // one valley drawing for the big board and the small rival boards. o: glow{k:1|2}, gain{k:n}, ghost, hint, plan{k:label}, marks{k:1}, f (filter id prefix)
@@ -431,13 +432,13 @@ function cardHTML(id, o) {
   o = o || {}; var c = E.card(id);
   return '<button type="button" class="acard' + (c.pts || c.echo ? '' : ' spirit') + (c.echo ? ' ekc' : id > 50 ? ' box3' : '') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (c.echo ? ', echo card' : c.pts ? ', animal card' : ', spirit card') + (o.ready ? ', home ready' : '') + '">' +
     '<span class="ahead"><svg viewBox="0 0 30 30" aria-hidden="true">' + ART.defs('a' + id) + ART.cube(c.echo ? 'echo' : c.an, 15, 16.5, 26, c.echo ? '#a5e3dc' : c.pts ? null : '#e6d3fb', 'a' + id) + '</svg><span class="nm">' + esc(c.name.replace(/^Spirit of the /, '')) + '</span></span>' +
-    cardSVG(id) + trackHTML(id, o.left) + (o.take ? '<span class="inv" id="takeB">' + o.take + '</span>' : o.ready ? '<span class="rdy">Ready</span>' : o.fit ? '<span class="rdy fitb">Fits<i> now</i></span>' : o.showPlan ? planBadge(o.plan) : '') + '</button>';
+    cardSVG(id) + trackHTML(id, o.left) + (o.ready ? '<span class="rdy">Ready</span>' : o.fit ? '<span class="rdy fitb">Fits<i> now</i></span>' : o.showPlan ? planBadge(o.plan) : '') + '</button>';
 }
 // a refuge tile: its stack to build, its 2 colours, how far it is
 function tileHTML(id, o) {
   o = o || {}; var t = E.tile(id), n = o.r && o.r.k ? (o.s.board[o.r.k] || []).length : 0;
   return '<button type="button" class="acard tile' + (o.can ? ' playable' : '') + (o.sel ? ' sel' : '') + (o.hint ? ' hint' : '') + '" ' + o.attr + ' aria-label="' + esc(t.name) + ', refuge: ' + t.st.map(function (c) { return ART.NAME[c]; }).join(', then ') + '"><span class="ahead"><span class="nm">' + esc(t.name) + '</span></span>' +
-    '<svg class="pat" viewBox="0 0 60 56" aria-hidden="true">' + ART.pileIcon(t.st, 'tl' + id, true) + '</svg><div class="track rf"><b>3</b>' + t.cols.map(function (c) { return dotSVG(c); }).join('') + '</div>' + (o.take ? '<span class="inv" id="takeB">' + o.take + '</span>' : o.r ? '<span class="rdy farb">' + (n ? n + ' of 4' : 'Not begun') + '</span>' : '') + '</button>';
+    '<svg class="pat" viewBox="0 0 60 56" aria-hidden="true">' + ART.pileIcon(t.st, 'tl' + id, true) + '</svg><div class="track rf"><b>3</b>' + t.cols.map(function (c) { return dotSVG(c); }).join('') + '</div>' + (o.r ? '<span class="rdy farb">' + (n ? n + ' of 4' : 'Not begun') + '</span>' : '') + '</button>';
 }
 function dotSVG(c) { return '<svg class="dot" viewBox="0 0 24 26" aria-hidden="true">' + ART.token(c, 12, 11, 10) + '</svg>'; }
 function undoBtn() { var can = UI.undo.length > 0 && !UI.busy; return '<button type="button" class="btn ghostb" id="undoB" aria-label="Undo last action" title="Undo last action"' + (can ? '' : ' disabled aria-disabled="true"') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>'; }
@@ -446,7 +447,9 @@ function renderHand() {
   T.hand.forEach(function (c, i) { var on = mine ? UI.sel && UI.sel.kind === 'tok' && UI.sel.h === i : HM && HM.t === 'place' && HM.h === i, hint = mine && HM && HM.t === 'place' && HM.h === i;
     h += '<button type="button" class="htok' + (UI.fresh && moving() ? ' fresh' : '') + (on ? ' sel' : '') + (hint ? ' hint' : '') + '" data-t="' + i + '"' + (mine ? ' data-h="' + i + '"' : ' disabled') + ' aria-label="' + (mine ? 'Place ' : '') + ART.NAME[c] + ', token ' + (i + 1) + ' of ' + T.hand.length + '">' + tokSVG(c) + '<span>' + ART.NAME[c] + '</span></button>'; });
   UI.fresh = false;
-  if (mine) { var canEnd = E.legal({ t: 'end' }), wait = canEnd && UI.sel && UI.sel.kind === 'card'; h += '<span class="sp"></span>' + undoBtn() + '<button type="button" class="btn' + (wait ? ' pale' : ' primary') + (canEnd && !wait ? ' go' : '') + '" id="endB"' + (canEnd ? '' : ' aria-disabled="true"') + '>End turn</button>'; }
+  if (mine) { var me = E.seat(); E.moves().filter(function (m) { return m.t === 'cube'; }).map(function (m) { return m.ci; }).filter(function (ci, i, a) { return a.indexOf(ci) === i; }).forEach(function (ci) {   // an animal that can move in lies beside my tokens
+    var c = E.card(ci === 'S' ? me.spirit.id : me.cards[ci].id); h += '<button type="button" class="htok homeb' + (UI.sel && UI.sel.kind === 'card' && UI.sel.ci === ci ? ' sel' : '') + '" data-ci="' + ci + '" aria-label="Settle ' + esc(c.name) + '">' + '<svg viewBox="0 0 30 30" aria-hidden="true">' + ART.defs('h' + c.id) + ART.cube(c.echo ? 'echo' : c.an, 15, 16.5, 26, c.echo ? '#a5e3dc' : c.pts ? null : '#e6d3fb', 'h' + c.id) + '</svg><span>move in</span></button>'; }); }
+  if (mine) { var canEnd = E.legal({ t: 'end' }), wait = canEnd && UI.sel && UI.sel.kind === 'card'; h += '<span class="sp"></span>' + undoBtn() + '<button type="button" class="btn' + (wait ? ' pale' : ' primary') + (canEnd && !wait ? ' go' : '') + (T.hand.length ? '' : ' last') + '" id="endB"' + (canEnd ? '' : ' aria-disabled="true"') + '>End turn</button>'; }
   $('#central').innerHTML = h + '</div>';
 }
 function renderStrip(rowH, mineH, rowL, mineL, refH, refL) {   // the cards on the table; phone: pages of 2 cards (no sideways overflow)
@@ -455,7 +458,7 @@ function renderStrip(rowH, mineH, rowL, mineL, refH, refL) {   // the cards on t
   var grp = function (cls, l, a) { return '<div class="sgrp ' + cls + '"><h3>' + l + '</h3><div class="srow">' + a.join('') + '</div></div>'; };
   if (wide()) { sp.innerHTML = grp('sg-row', rowL, cut(rowH)) + grp('sg-mine', mineL, cut(mineH)) + (refH ? grp('sg-ref', refL, cut(refH)) : ''); return; }
   // phones and tablets: one tab at a time, two cards to a page (four on a tablet); the rival's valley opens in the same place
-  var per = phone() ? 2 : 4, vs = G.seats[UI.view], row = UI.tab === 'row', rfT = UI.tab === 'refuge' && refH, items = cut(row ? rowH : rfT ? refH : mineH), n = Math.max(1, Math.ceil(items.length / per));
+  var per = perPage(), vs = G.seats[UI.view], row = UI.tab === 'row', rfT = UI.tab === 'refuge' && refH, items = cut(row ? rowH : rfT ? refH : mineH), n = Math.max(1, Math.ceil(items.length / per));
   if (!row && !rfT) UI.tab = 'mine';
   UI.sp = ((UI.sp || 0) % n + n) % n;
   var tab = function (id, l) { return '<button type="button" role="tab" class="tab' + (UI.tab === id ? ' on' : '') + '" data-tab="' + id + '" aria-selected="' + (UI.tab === id) + '">' + l + '</button>'; };
@@ -466,16 +469,16 @@ function renderStrip(rowH, mineH, rowL, mineL, refH, refL) {   // the cards on t
 function renderDock() {
   var T = G.turn, s = G.seats[UI.view], mine = myTurn(), h = '', cs = E.seat(), both = false, HM = UI.look || UI.hintMove;
   var act = E.active(s);
-  var canTake = mine && !T.tookCard && !T.swapped && E.active(cs) < 4;
+  var canTake = mine && !cs.offer && !T.tookCard && !T.swapped && E.active(cs) < 4;
   var rowL = 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL = (s.name === 'You' ? 'Your' : esc(s.name) + '\'s') + ' cards <em>' + act + '/4</em>' + (!both && UI.tab === 'row' && mine && s.cards.some(function (c) { return Object.keys(E.cubeSpots(s, c.id)).length; }) ? ' <em class="rd">home ready</em>' : '');
   var rowH = '', mineH = '', ps = cs.ai ? G.seats[firstHuman()] : cs;
-  G.row.forEach(function (id, i) { var hint = HM && HM.t === 'card' && HM.i === i, pl = planFor(ps, id); rowH += cardHTML(id, { attr: 'data-row="' + i + '"', hint: hint, dim: !canTake, can: canTake, sel: UI.sel && UI.sel.kind === 'row' && UI.sel.i === i, take: UI.sel && UI.sel.kind === 'row' && UI.sel.i === i && E.legal({ t: 'card', i: i }) && mine ? 'Invite' : '', fit: pl && pl.cost === 0, plan: pl, showPlan: true }); });
+  G.row.forEach(function (id, i) { var hint = HM && HM.t === 'card' && HM.i === i, pl = planFor(ps, id); rowH += cardHTML(id, { attr: 'data-row="' + i + '"', hint: hint, dim: !canTake, can: canTake, sel: UI.sel && UI.sel.kind === 'row' && UI.sel.i === i, fit: pl && pl.cost === 0, plan: pl, showPlan: true }); });
   if (!G.row.length) rowH += '<span class="hn">No animals left to invite.</span>';
   if (s.spirit && !s.spirit.placed) { var rs = mine && Object.keys(E.cubeSpots(s, s.spirit.id)).length; mineH += cardHTML(s.spirit.id, { attr: 'data-ci="S"', sel: UI.sel && UI.sel.ci === 'S', ready: rs }); }
   s.cards.forEach(function (c, i) { var ready = mine && Object.keys(E.cubeSpots(s, c.id)).length, hint = HM && HM.t === 'cube' && HM.ci === i, pl = !ready ? planFor(s, c.id) : null; mineH += cardHTML(c.id, { attr: 'data-ci="' + i + '"' + (UI.justCard === c.id ? ' data-just="1"' : ''), left: c.left, sel: UI.sel && UI.sel.kind === 'card' && UI.sel.ci === i, ready: ready, hint: hint, plan: pl, showPlan: !ready && !s.ai }); });
   if (s.ref) s.ref.forEach(function (r, i) { if (!r.done) mineH += tileHTML(r.id, { attr: 'data-myref="' + i + '"', r: r, s: s }); });
   var refH = '', canRef = mine && E.moves().some(function (m) { return m.t === 'refuge'; }), nref = (s.ref || []).filter(function (r) { return r.done; }).length;
-  if (G.refuge) { E.refTiles().forEach(function (id, i) { if (id) refH += tileHTML(id, { attr: 'data-refuge="' + i + '"', can: canRef, sel: UI.sel && UI.sel.kind === 'ref' && UI.sel.i === i, take: UI.sel && UI.sel.kind === 'ref' && UI.sel.i === i && mine && E.legal({ t: 'refuge', i: i }) ? 'Take' : '', hint: HM && HM.t === 'refuge' && HM.i === i }); }); if (!refH) refH = '<span class="hn">No refuges left.</span>'; }
+  if (G.refuge) { E.refTiles().forEach(function (id, i) { if (id) refH += tileHTML(id, { attr: 'data-refuge="' + i + '"', can: canRef, sel: UI.sel && UI.sel.kind === 'ref' && UI.sel.i === i, hint: HM && HM.t === 'refuge' && HM.i === i }); }); if (!refH) refH = '<span class="hn">No refuges left.</span>'; }
   if (!act) mineH += '<span class="hn">No cards yet.' + (s.ai ? '' : ' Invite an animal.') + '</span>';
   if (s.done.length || nref || (s.spirit && s.spirit.placed)) mineH += '<span class="donec">' + (s.done.length || !nref ? s.done.length + ' done' : '') + (nref ? (s.done.length ? ' + ' : '') + nref + ' refuge' + (nref > 1 ? 's' : '') : '') + (s.spirit && s.spirit.placed ? ' + spirit' : '') + '</span>';
   if (both) h = '<h2 class="dh">' + mineL + '</h2><div class="cards">' + mineH + '</div><h2 class="dh">' + rowL + '</h2><div class="cards">' + rowH + '</div>';
@@ -485,8 +488,8 @@ function renderDock() {
   renderStrip(rowH, mineH, 'Animals to invite' + (canTake ? ' <em>take 1</em>' : ''), mineL, refH, 'Refuges' + (canRef ? ' <em>take 1</em>' : ''));
   UI.justCard = null;
 }
-function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'On grey, trunk or red. 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
-var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'On grey, trunk or red. 3 colours around: 5.' };
+function tokenTip(c) { return G.side === 'C' && c === 'build' ? 'Also on grey, trunk or red. 4 colours around: 8.' : G.side === 'D' && c === 'water' ? 'It wakes the dry hexes around it.' : G.side === 'D' && c === 'field' ? 'A group of 2 or more scores 6, not on dry land only.' : G.side === 'D' && c === 'leaf' ? 'Trees score 2, 4 or 9, but 0 on dry land.' : TOKEN_TIP[c]; }
+var TOKEN_TIP = { water: 'A longer river scores more.', mount: 'Stack up to 3, beside another mountain.', trunk: 'Leaves go on top of it later.', leaf: 'On trunks it makes a taller tree.', field: 'Each group of 2 or more scores 5.', build: 'Also on grey, trunk or red. 3 colours around: 5.' };
 // the first time (once per device) a new kind of piece from an extra can be taken: one short line, kept for that turn
 function newExtra() {
   if (!G) return '';
@@ -552,7 +555,6 @@ function onTap(e) {
   if (t.closest('#spB')) { showSpiritPick(); return; }
   if (t.closest('#endC')) { toast(endInfo().t); return; }
   if (t.closest('#fgSkip')) { FG.skip(); return; }
-  if (t.closest('#readB')) { bigCard(UI.sel.i); return; }
   if (t.closest('#takeB')) { var q = UI.sel; if (q && act({ t: q.kind === 'ref' ? 'refuge' : 'card', i: q.i })) closePanel(); return; }
   var rc = t.closest('[data-rc]'); if (rc) { var pr = rc.dataset.rc.split(':'), so = G.seats[+pr[0]], rid = pr[1] === 'S' ? so.spirit.id : (so.cards[+pr[1]] || {}).id; if (rid) bigCard(null, rid, +pr[0]); return; }
   var fo = t.closest('[data-foe]'), seatB = t.closest('[data-seat]');
@@ -581,12 +583,12 @@ function onTap(e) {
   if (t.id === 'endB') { if (!E.legal({ t: 'end' })) { toast(G.turn.took < 0 ? 'Take a pocket first.' : 'Place all your tokens first.'); return; } act({ t: 'end' }); return; }
   if (t.id === 'undoB') { undo(); return; }
 }
-// look at an offered card without leaving the table: my own valley shows where it could live, the button stands on the card
+// look at an offered card without leaving the table: my own valley shows where it could live, the button stands in the order line; a second tap reads the card large
 function dropRow() { if (UI.sel && (UI.sel.kind === 'row' || UI.sel.kind === 'ref')) UI.sel = myTurn() && G.turn.hand.length ? { kind: 'tok', h: 0 } : null; }
 function pickRow(kind, i) {
   if (UI.busy) { if (kind === 'row') bigCard(i); return; }
-  var same = UI.sel && UI.sel.kind === kind && UI.sel.i === i; if (same) dropRow(); else UI.sel = { kind: kind, i: i };
-  if (UI.pp === 'dock') { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } UI.tab = kind === 'row' ? 'row' : 'refuge'; if (!wide()) UI.sp = Math.floor(i / (phone() ? 2 : 4)); SND.card(); render();
+  var same = UI.sel && UI.sel.kind === kind && UI.sel.i === i; if (same && kind === 'row') { bigCard(i); return; } if (same) dropRow(); else UI.sel = { kind: kind, i: i };
+  if (UI.pp === 'dock') { UI.pp = null; document.documentElement.removeAttribute('data-pp'); } UI.tab = kind === 'row' ? 'row' : 'refuge'; if (!wide()) UI.sp = Math.floor(i / perPage()); SND.card(); render();
 }
 // drag a hand token onto a glowing hex (a tap on the token, then on a hex, works too)
 function dragInit() {
@@ -701,8 +703,8 @@ function hint(quiet) {   // quiet: the first game's nudge after a while, no mess
   if (m.t === 'place') UI.sel = { kind: 'tok', h: m.h };
   if (m.t === 'cube') { UI.sel = { kind: 'card', ci: m.ci }; UI.tab = 'mine'; }
   if (m.t === 'card' || m.t === 'take' || m.t === 'refuge') dropRow();
-  if (m.t === 'card') { UI.tab = 'row'; UI.sp = m.i >> 1; }   // the hinted card is on screen
-  if (m.t === 'refuge') { UI.tab = 'refuge'; UI.sp = m.i >> 1; }
+  if (m.t === 'card') { UI.tab = 'row'; UI.sp = Math.floor(m.i / perPage()); }   // the hinted card is on screen
+  if (m.t === 'refuge') { UI.tab = 'refuge'; UI.sp = Math.floor(m.i / perPage()); }
   render(); if (quiet === true) return;
   toast({ refuge: 'Take the glowing refuge.', take: 'Try the glowing pocket.', place: 'Try the glowing hex.', card: 'Invite the glowing animal.', cube: 'Settle the animal on the glowing hex.' }[m.t]);
 }

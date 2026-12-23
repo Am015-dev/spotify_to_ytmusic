@@ -9,13 +9,13 @@ yes = measured and kept. Everything else says what breaks it.
 | doorkick-dungeon | laptop: 4 jumps over 700 px, median 319 px; phone: 5 jumps over 362 px, median 167 px | stranger right 7 of 10 | **yes** | **yes** |
 | emberclimb | phone: 0 jumps over 362 px, median 200 px | stranger right 9 of 10 | **yes** | **yes** |
 | eternal-decks | laptop: 4 jumps over 700 px, median 354 px; phone: 3 jumps over 362 px, median 231 px | 1 of 70 waits without a clear line or a lit thing | always the hint wins: 65 % (under 60) | **yes** |
-| final-approach | laptop: 52 jumps over 700 px, median 549 px; phone: 49 jumps over 362 px, median 102 px | **yes** | **yes** | **yes** |
+| final-approach | **yes** | **yes** | **yes** | **yes** |
 | gloamwar | laptop: 12 jumps over 700 px, median 372 px; phone: 8 jumps over 362 px, median 191 px | stranger right 9 of 10 | **yes** | **yes** |
-| hoardbreakers | laptop: 24 jumps over 700 px, median 728 px; phone: 3 jumps over 362 px, median 174 px | stranger right 7 of 10; 46 of 71 waits without a clear line or a lit thing | random taps win on Normal: 10 % (under 10); random taps win on Easy: 30 % (under 20); always the hint wins: 90 % (under 60); touches without a choice: 40.3 % (under 25) | box "Duskholm (box B)" half built: write offered true or false |
+| hoardbreakers | laptop: 5 jumps over 700 px, median 428 px; phone: 3 jumps over 362 px, median 147 px | stranger right 9 of 10; 4 of 70 waits without a clear line or a lit thing | **yes** | box "Duskholm (box B)" half built: write offered true or false |
 | hollowbough | laptop: 28 jumps over 700 px, median 724 px; phone: 36 jumps over 362 px, median 312 px | stranger right 9 of 10; 31 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
 | kaiten-kitchen | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | lantern-dive | **yes** | stranger right 9 of 10 | random taps win on Normal: 11.9 % (under 10) | **yes** |
-| meadowfold | laptop: 5 jumps over 700 px, median 345 px; phone: 7 jumps over 362 px, median 244 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
+| meadowfold | **yes** | **yes** | **yes** | **yes** |
 | nebula-aces | laptop: 3 jumps over 700 px, median 270 px; phone: 1 jumps over 362 px, median 166 px | 1 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
 | ochre-horizon | **yes** | **yes** | **yes** | **yes** |
 | onyx-atelier | **yes** | **yes** | **yes** | **yes** |
@@ -26,13 +26,13 @@ yes = measured and kept. Everything else says what breaks it.
 | shipwreck-isle | laptop: 1 jumps over 700 px, median 237 px | 1 of 71 waits without a clear line or a lit thing | **yes** | **yes** |
 | short-fuse | phone: 1 jumps over 362 px, median 168 px | not measured (10 pictures shown to a stranger) | random taps win on Normal: 10 % (under 10); always the hint wins: 97.5 % (under 60) | box "Upright wires and end wires kit" half built: write offered true or false |
 | stitchwise | **yes** | **yes** | touches without a choice: 27.5 % (under 25) | **yes** |
-| sunglaze | laptop: 1 jumps over 700 px, median 330 px; phone: 5 jumps over 362 px, median 197 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
+| sunglaze | **yes** | **yes** | **yes** | **yes** |
 | thornbound | laptop: 3 jumps over 700 px, median 406 px; phone: 5 jumps over 362 px, median 163 px | stranger right 9 of 10 | **yes** | **yes** |
 | tidewake | laptop: 9 jumps over 700 px, median 486 px; phone: 4 jumps over 362 px, median 172 px | stranger right 9 of 10; 22 of 76 waits without a clear line or a lit thing | random taps win on Normal: 27.5 % (under 10); random taps win on Easy: 27.5 % (under 20) | **yes** |
 | twin-thrones | **yes** | **yes** | **yes** | **yes** |
 | vale-of-banners | **yes** | **yes** | **yes** | **yes** |
-| via-tessera | laptop: 19 jumps over 700 px, median 386 px; phone: 4 jumps over 362 px, median 173 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
-| vinegrave | laptop: 29 jumps over 700 px, median 585 px; phone: 2 jumps over 362 px, median 171 px | stranger right 9 of 10; 58 of 70 waits without a clear line or a lit thing | **yes** | box "The second story and two more temples" half built: write offered true or false; box "Night and day temples" half built: write offered true or false |
-| wickdeep | laptop: 1 jumps over 700 px, median 281 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
+| via-tessera | **yes** | **yes** | **yes** | **yes** |
+| vinegrave | laptop: 13 jumps over 700 px, median 341 px; phone: 3 jumps over 362 px, median 162 px | stranger right 9 of 10 | **yes** | box "The second story and two more temples" half built: write offered true or false; box "Night and day temples" half built: write offered true or false |
+| wickdeep | laptop: 2 jumps over 700 px, median 287 px; phone: 1 jumps over 362 px, median 187 px | stranger right 8 of 10 | **yes** | **yes** |
 | wildhaven | phone: 1 jumps over 362 px, median 137 px | stranger right 9 of 10 | **yes** | **yes** |
 | wildmark | laptop: 1 jumps over 700 px, median 316 px; phone: 8 jumps over 362 px, median 213 px | stranger right 9 of 10 | **yes** | **yes** |

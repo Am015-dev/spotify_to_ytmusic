@@ -1,5 +1,5 @@
 // First flight test: plays it through the REAL page with taps. node tutor-test.js [sizes=402x724,2048x1085]   Exit code 1 on any problem.
-// Per size, two pages at once: (a) a sensible pilot flies to the end card; every coach line has 12 words or fewer, comes once, never lies over the board; Undo restores the
+// Per size, two pages at once: (a) a sensible pilot flies to the end card; every coach line has 12 words or fewer, comes once, never lies over a space, a die or a button; Undo restores the
 // position; a closed control says when it opens; (b) a pilot who places the last legal die on the last legal space: no step refuses it, a loss offers the round again.
 const PW = (() => { try { return require('playwright'); } catch (e) { return require(process.env.PW || (require('child_process').execSync('npm root -g').toString().trim() + '/playwright')); } })();
 const html = require('fs').readFileSync(require('path').join(__dirname, 'final-approach.html'));
@@ -15,11 +15,11 @@ const fly = async (b, W, H, odd) => {
   const said = []; let undone = false, shut = false, retried = false, end = null;
   for (let n = 0; n < 400 && !end; n++) {
     const s = await p.evaluate(odd => {
-      const c = document.querySelector('#prompt.coach'), bd = document.querySelector('#bd').getBoundingClientRect(), q = c && c.getBoundingClientRect(), f = document.querySelector('.fa-fin'); let mv = null;
+      const c = document.querySelector('#prompt.coach'), q = c && c.getBoundingClientRect(), f = document.querySelector('.fa-fin'); let mv = null;
       const mine = G.phase === 'place' && !G.pend && G.turn === 0 && !G.result; if (mine) { const all = FA.validMoves(G, 0).filter(m => m.t === 'place' && !m.c); mv = odd ? all[all.length - 1] || { t: 'toss', d: FA.unusedDice(G, 0)[0] } : FA.AI.move(G, 0, 'normal', { noMC: true }); }
-      return { key: G.round + ':' + G.evN, coach: c ? c.innerText.trim() : '', over: !!q && q.top < bd.bottom - 1 && q.bottom > bd.top + 1, end: f && { t: f.innerText, win: G.result && G.result.win }, ro: !!document.querySelector('.fa-ro:not(.out)'), brief: G.phase === 'brief' && !G.ready[0], mv, round: G.round, undo: !!document.querySelector('[data-a=ffundo]'), slots: JSON.stringify(G.slots) };
+      return { key: G.round + ':' + G.evN, coach: c ? c.innerText.trim() : '', over: !!q && [...document.querySelectorAll('#pz .slot,#pz .die,#acts .btn')].some(e => { const r = e.getBoundingClientRect(); return r.width && q.top < r.bottom - 1 && q.bottom > r.top + 1 && q.left < r.right - 1 && q.right > r.left + 1; }), end: f && { t: f.innerText, win: G.result && G.result.win }, ro: !!document.querySelector('.fa-ro:not(.out)'), brief: G.phase === 'brief' && !G.ready[0], mv, round: G.round, undo: !!document.querySelector('[data-a=ffundo]'), slots: JSON.stringify(G.slots) };
     }, odd);
-    if (s.coach) { if (s.over) fail('coach line over the board', s.coach); if (s.coach.split(/\s+/).length > 12) fail('more than 12 words', s.coach); const i = said.findIndex(x => x.t === s.coach); if (i < 0) said.push({ t: s.coach, k: s.key }); else if (said[i].k !== s.key && !undone && !s.brief) fail('said twice', s.coach); }
+    if (s.coach) { if (s.over) fail('coach line over a space, die or button', s.coach); if (s.coach.split(/\s+/).length > 12) fail('more than 12 words', s.coach); const i = said.findIndex(x => x.t === s.coach); if (i < 0) said.push({ t: s.coach, k: s.key }); else if (said[i].k !== s.key && !undone && !s.brief) fail('said twice', s.coach); }
     if (s.end) { end = s.end; break; }
     if (s.ro) { await p.locator('.fa-ro [data-ro=go]').tap({ timeout: 1500 }).catch(() => { }); await p.waitForTimeout(260); continue; }
     if (s.brief) { if (!shut && s.round === 0) { shut = true; await tap('#pz .grp[data-g=gGear]'); const t = await p.evaluate(() => (UI.flash || {}).t || '') + await p.locator('#toast').innerText(); await p.evaluate(() => new Promise(r => setTimeout(r, Math.max(0, ((UI.flash || {}).until || 0) - Date.now() + 100)))); if (!/opens in round 2/.test(t)) fail('a closed control says when it opens', t); } await tap('#acts [data-a=ready]'); await p.waitForTimeout(200); continue; }

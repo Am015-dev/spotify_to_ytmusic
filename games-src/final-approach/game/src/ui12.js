@@ -13,7 +13,7 @@ function ffPick() {
   if (G.result) return null;
   if (G.phase === 'brief') return r === 0 && !S.goal ? ['goal', 'You are the pilot. Land with Ravi in round 4. Tap Roll.', '#acts [data-a=ready]'] : null;
   if (G.pend || G.turn !== 0) return null;
-  if (typeof UI.sel === 'number' && UI.sel >= 0) return r > 0 && G.coffee > 0 && !S.spend ? ['spend', 'Spend coffee: minus or plus changes this die by one.', '#dock .cof'] : UI.ff.cur;
+  if (typeof UI.sel === 'number' && UI.sel >= 0) return r > 0 && G.coffee > 0 && !S.spend ? ['spend', 'Spend coffee: minus or plus changes this die by one.', '.cof'] : UI.ff.cur;
   if (r === 3 && !S.gear3) { const i = [0, 1, 2].find(i => open('lg' + i) && !G.pl.sw.lg[i]), d = i >= 0 && FA.unusedDice(G, 0).map(d => G.dice[0][d].v).find(x => FA.SLOT['lg' + i].vals.includes(x)); if (d) return ['gear3', 'One landing gear is still up. Your ' + d + ' lowers it.', ringSlot('lg' + i), d]; }
   if (r === 3 && !S.land) return ['land', 'Landing: the Engines total must not be higher than the brakes.', '#pz .grp[data-g=gBrakes]'];
   const mi = mandInfo(0); if (S.axis && S.engines && mi && (mi.tight || mi.lost)) return null;   // my last dice belong to Axis and Engines: no new rule now, the guide line says it

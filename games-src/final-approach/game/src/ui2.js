@@ -49,7 +49,7 @@ function render() {
   feedTick();
   if (UI.pvLast == null || UI.pvG !== G.sid + ':' + G.seed) { UI.pvLast = G.pl.axis; UI.pvG = G.sid + ':' + G.seed; UI.pvA = null; } else if (UI.pvLast !== G.pl.axis) { UI.pvA = { from: UI.pvLast, to: G.pl.axis, t0: Date.now() }; UI.pvLast = G.pl.axis; }
   const pos = dispPos();
-  const LY = UI.LY = FA.layout(W, Hh, { mods: G.mods, me, lad: G.lad || 0 }); UI.W = W;
+  const LY = UI.LY = FA.layout(W, Hh, { mods: G.mods, me, lad: G.lad || 0, slip: !document.documentElement.classList.contains('ph-l') }); UI.W = W; slipHome();
   resultFx(LY.r);
   const legal = selectedLegal(), r = LY.r, rows = altRows(), tr = trackOf(), size = tr.sp.length;
   pz.innerHTML = '';
@@ -154,6 +154,13 @@ function render() {
   if (typeof netRenderHook === 'function') netRenderHook();
   if (typeof ftAfter === 'function') try { ftAfter(); } catch (e) { }   // tracker, preview, slot needs, coach pointer (ui11.js)
 }
+// the order, its buttons and the phrases stand on the panel beside my dice (r.line, r.acts from layout.js); a phone on its side keeps them in the rail
+function slipHome() {
+  const r = UI.LY.r, bd = $('#bd'), on = !!r.line, my = r[viewSeat() === 1 ? 'trayC' : 'trayP'];
+  document.documentElement.classList.toggle('slip', on);
+  for (const [id, q] of [['promptDock', r.line], ['acts', r.acts], ['says', my], ['selinfo', on && !isPh() && { x: my.x, y: my.y + my.h - Math.min(56, my.h * .43), w: my.w, h: 40 }]]) { const e = $('#' + id); if (!e) continue; if (!q) { if (e.parentNode === bd) { e.style.cssText = ''; if (id === 'acts') $('#dock').appendChild(e); else $('#dockbody').appendChild(e); } continue; }
+    if (e.parentNode !== bd) bd.appendChild(e); e.style.cssText = 'left:' + Math.round(q.x) + 'px;top:' + Math.round(q.y) + 'px;width:' + Math.round(q.w) + 'px;height:' + Math.round(q.h) + 'px!important'; }
+}
 function pendLabel() { const p = G.pend; return p.h === 'rr' ? 'Reroll: choose dice' : p.h === 'intern' ? 'Trainee token' : p.h === 'sync' ? 'Cross-check die' : 'Hand-over'; }
 // ---------- what just happened: a short line per move in the dock (the partner's placements included), a slot flash, the plane held back while the speed
 // is announced, and a recap card at the end of each round. Built from the public log, so it works the same online.
@@ -202,10 +209,11 @@ function dispPos() { return UI.hold && UI.hold.until > Date.now() ? UI.hold.pos 
 function showRecap(r, info) { roundFx(r, info || {}); }
 function hideRecap() { const el = $('#recap'); if (el) { el.hidden = true; el.innerHTML = ''; } UI.recapR = null; clearTimeout(UI.recapT); }
 // ---------- the dock: what to do now ----------
-function promptText() { const t = phPrompt(); return UI.askWhy && isPh() ? UI.askWhy : t; }   // the phone has no preview row: the advice and its reason take the guide line's place
+function promptText() { const t = phPrompt(); return UI.askWhy || t; }   // the advice and its reason take the order's place
 function renderDock() {
   const v = actSeat(), pr = promptText(), mine = typeof v === 'number' && v >= 0 && mayAct(v) && FA.pending(G).includes(v);
-  const p = $('#prompt'); if (p) { p.textContent = pr; p.className = (mine ? 'mine' : '') + (tutGame() && UI.ff && UI.ff.cur && pr === UI.ff.cur[1] ? ' coach' : ''); } const bp = $('#barprompt'); if (bp) { bp.textContent = pr; }
+  const p = $('#prompt'); if (p) { p.textContent = pr; p.className = (mine ? 'mine' : '') + (tutGame() && UI.ff && UI.ff.cur && pr === UI.ff.cur[1] ? ' coach' : ''); } { let n = $('#news'); if (!n && p) p.after(n = h('div#news')); if (n) { n.textContent = UI.askWhy ? '' : UI.news || ''; n.hidden = !n.textContent; } }
+  const bp = $('#barprompt'); if (bp) { bp.textContent = pr; }
   // what just happened
   const fd = $('#feed'); if (fd) { const k = String(UI.feedK || 0) + (UI.coach && UI.coach.tip ? 't' : '') + (UI.sel != null && UI.sel !== -1 ? 's' : ''); if (fd.dataset.k !== k || !UI.feed || !UI.feed.length) { fd.innerHTML = ''; fd.dataset.k = k; fd.hidden = !(UI.feed && UI.feed.length) || !!G.result || !!(UI.coach && UI.coach.tip) || (UI.sel != null && UI.sel !== -1); if (UI.feed) for (const t of UI.feed) fd.appendChild(h('div.fl', t)); fd.classList.remove('anim'); void fd.offsetWidth; if (ANIM) fd.classList.add('anim'); } }
   // roadmap
@@ -244,7 +252,8 @@ function renderDock() {
   }
   renderCheat(); fitDock();
   // the prompt never cuts off with "...": it shrinks to 15 / 14 px, then wraps onto two 16 px lines inside the same 32 px row
-  { const pr = $('#prompt'); if (pr && isPh()) { pr.classList.remove('p2'); pr.style.fontSize = ''; const over = () => pr.scrollWidth > pr.clientWidth + 1; if (over()) { pr.style.fontSize = '15px'; if (over()) { pr.style.fontSize = ''; pr.classList.add('p2'); } } } }
+  { const pr = $('#prompt'), box = $('#promptDock'); if (pr && UI.LY && UI.LY.r.line) { pr.style.fontSize = ''; for (const z of isPh() ? [16, 15, 14] : [20, 18, 16]) { if (pr.scrollHeight <= box.clientHeight + 1 && pr.scrollWidth <= box.clientWidth + 1) break; pr.style.setProperty('font-size', z + 'px', 'important'); } }
+    else if (pr && isPh()) { pr.classList.remove('p2'); pr.style.fontSize = ''; const over = () => pr.scrollWidth > pr.clientWidth + 1; if (over()) { pr.style.fontSize = '15px'; if (over()) { pr.style.fontSize = ''; pr.classList.add('p2'); } } } }
 }
 const shortPh = () => isPh() && document.documentElement.classList.contains('ph-p') && !!window.matchMedia && matchMedia('(max-height:620px)').matches;
 function fitDock() {
@@ -319,7 +328,7 @@ function actions(v) {
   if (tutGame() && UI.ff.undo && G.turn === v) b('Undo', 'ffundo', 'alt');
   const selD = typeof UI.sel === 'number' && UI.sel >= 0;
   // free actions (any time, also on the partner's turn)
-  if (has('rr').length) b(UI.rrAsk ? 'Spend 1 of ' + G.rrHand + ' rerolls?' : 'Reroll token: ' + G.rrHand, 'rr', UI.rrAsk ? 'go' : 'alt', { title: 'Spend a reroll token: both crew may reroll any unplaced dice once' });
+  if (has('rr').length && !selD) b(UI.rrAsk ? 'Spend 1 of ' + G.rrHand + ' rerolls?' : 'Reroll token: ' + G.rrHand, 'rr', UI.rrAsk ? 'go' : 'alt', { title: 'Spend a reroll token: both crew may reroll any unplaced dice once' });
   if (has('adapt').length && selD) b('Flip this die', 'adapt', 'alt');
   if (has('wt').length && selD) b('Hand-over with this die', 'wt', 'alt');
   if (G.turn !== v) return f;

@@ -1,14 +1,14 @@
 // ===================== part 8: board-first layer (one short line, round animation, drag a die onto a space, ghost finger) =====================
 // The board is the screen. The dock holds a thin goal strip, ONE line of at most 8 words, and one row of buttons. Explanations, the log and the phrases live in the drawers.
 function phPrompt() {
-  UI.aim = null;
+  UI.aim = null; UI.news = '';
   if (!G) return '';
   if (UI.flash && UI.flash.until > Date.now()) return UI.flash.t;
   { const c = ffLine(); if (c) return c; }
   if (G.result) return document.querySelector('#fx .endb') ? '' : endWords();   // the end banner already says it: say it once
   const v = actSeat(), pend = FA.pending(G), mine = typeof v === 'number' && v >= 0 && mayAct(v);
   if (G.phase === 'brief' && FA.weather(G) && mine && !G.ready[v]) return { t: 'Turbulence now: each die rolls the others.', v: 'Bad visibility now: roll 2, 2 wait.', tv: 'Storm now: 2 dice, both roll again.' }[FA.weather(G)];
-  if (G.phase === 'brief') return mine ? (G.ready[v] ? 'Waiting for your crewmate.' : (crewPlan(v) || 'Tap Roll to start.')) : 'Crew getting ready.';
+  if (G.phase === 'brief') return mine ? (G.ready[v] ? 'Waiting for your crewmate.' : (UI.news = isPh() ? crewPlan(v) : '', 'Tap Roll to start.')) : 'Crew getting ready.';
   if (G.pend) {
     const p = G.pend, me = mine && pend.includes(v);
     if (p.h === 'rr') return me && !p.d.m[v] ? (p.d.by !== v ? name(p.d.by) + ' used a reroll: tap dice, or keep.' : 'Tap dice to reroll, or keep.') : 'Waiting for the reroll.';
@@ -17,7 +17,7 @@ function phPrompt() {
     if (p.h === 'wt') return me && v === 1 - p.d.a ? 'Pick one die to swap.' : 'Waiting for the hand-over.';
   }
   if (mine && G.turn === v && G.lad === 1) return UI.sel === -1 || UI.sel == null ? (G.slots['ax' + (1 - v)] ? 'Pick the die that levels it.' : 'Pick a die for the axis.') : 'Drop it on the glowing axis.';
-  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left!'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) { UI.aim = { keys: mi.need }; return 'Save a die for ' + needNames(mi.need) + '.'; } if (G.mods.glide && FA.leftDice(G, v) === 3 && (UI.sel === -1 || UI.sel == null)) return 'Place 3 of your 4 dice.'; return dieHint(v) || (UI.sel === -1 || UI.sel == null ? 'Drag a die onto a space.' : 'Drop it on a glowing space.'); }
+  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left. Tap a die.'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) { UI.aim = { keys: mi.need }; return 'Tap a die for ' + needNames(mi.need) + '.'; } if (G.mods.glide && FA.leftDice(G, v) === 3 && (UI.sel === -1 || UI.sel == null)) return 'Place 3 of your 4 dice.'; const no = UI.sel === -1 || UI.sel == null, hint = dieHint(v); if (UI.prefs && UI.prefs.hints) UI.news = hint; return no ? 'Tap one of your dice.' : typeof UI.sel !== 'number' ? 'Tap a lit space.' : document.querySelector('#pz .slot.legal:not(.dim):not(.deadly):not(.done)') ? 'Put your ' + (G.dice[v][UI.sel].v + (UI.cof || 0)) + ' on a lit space.' : 'Place your ' + (G.dice[v][UI.sel].v + (UI.cof || 0)) + ' anywhere: no space is good.'; }   // the line is the order; which spaces are good is said only with Hints on
   if (v === 'all') return name(G.turn) + ' is placing.';
   return name(G.turn) + ' is placing...';
 }

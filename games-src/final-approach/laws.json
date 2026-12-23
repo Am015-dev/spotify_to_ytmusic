@@ -1,31 +1,40 @@
 {
  "slug": "final-approach",
- "commit": "a9a1fa50",
+ "commit": "ed07d436",
  "eye": {
   "laptop": {
-   "touches": 350,
-   "median": 549,
-   "far": 52
+   "touches": 35,
+   "median": 295,
+   "far": 0,
+   "worst": 602,
+   "jumps": 60,
+   "scrolled": 0
   },
   "phone": {
-   "touches": 384,
-   "median": 102,
-   "far": 49
+   "touches": 35,
+   "median": 121,
+   "far": 0,
+   "worst": 338,
+   "jumps": 58,
+   "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "right": 10,
-  "waits": 705,
+  "waits": 71,
   "silent": 0,
-  "who": "a small model that saw only the ten pictures; right next step in all ten, sure in five, guessing in five"
+  "right": 10,
+  "who": "a second small model that saw only the ten pictures; right next step in all ten, sure in all ten (the first stranger failed three warnings, they were rewritten)"
  },
  "random": {
   "games": 40,
+  "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 21,
-  "empty": 6
+  "hint": 27.5,
+  "empty": 13,
+  "decisions": 416
  },
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "emptyTouch": 12.7
 }

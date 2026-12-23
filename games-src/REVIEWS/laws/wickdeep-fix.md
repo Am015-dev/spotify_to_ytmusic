@@ -1,10 +1,11 @@
-# Wickdeep: laws 1 to 3 repaired (23 Dec 2026, measured on a4fd68a5)
+# Wickdeep: laws 1 to 3 repaired (23 Dec 2026, measured on 0c1d3742)
 
 | | Before (e687eea8) | After | Limit |
 |---|---|---|---|
-| Eye, laptop: median / jumps over 700 px | 445 / 11 | **281 / 1** (longest 826) | 350 / 0 |
-| Eye, phone: median / jumps over 362 px | 347 / 28 | **179 / 0** (longest 293) | 181 / 0 |
-| Waits without a clear order or a lit thing | 44 of 74 | **0 of 86** | 0 |
+| Eye, laptop: median / jumps over 700 px | 445 / 11 | **287 / 2** (longest 826) | 350 / 0 |
+| Eye, phone: median / jumps over 362 px | 347 / 28 | **187 / 1** (longest 455) | 181 / 0 |
+| Waits without a clear order or a lit thing | 44 of 74 | **0 of 81** | 0 |
+| Stranger, ten pictures | 9 | 8 (read before the last repairs) | 10 |
 | Random wins, Normal / Easy | 0 / 0 % | 0 / 0 % | 10 / 20 % |
 | Always the hint, first adventure, Normal | 100 % | **35 %** | 60 % |
 | Turns with one move only | 16.8 % | 16.8 % | 25 % |
@@ -25,6 +26,7 @@
 All rule tests pass (one new: the last wave of 16). Real taps to the end, first adventure: phone won in round 6, laptop won in round 7, nothing untappable, no page error.
 
 ## Still red
-Law 1 on the laptop: one jump of 826 px, from the tile where a hero stops to the card for his next half. The board and the hand are two halves of the table; closing this would mean moving the table. Left as it is after the second round.
+- **Law 1:** the step from the tile where a hero stops to the card for his next half (once per size), and one far foe on the laptop. The board and the hand are two halves of the table; closing this would mean moving the table. The phone median is 6 px over; the run before, with the same places on the phone, gave 179 / 0.
+- **Law 2:** the stranger stumbled over two pictures of the game playing by itself (a card still glowed, a splash said "Your turn") and saw a raised card cover the line. All three repaired; no second stranger has looked.
 
 ![laptop](pics/wickdeep-fix-laptop.jpg) ![phone](pics/wickdeep-fix-phone.jpg)
