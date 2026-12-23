@@ -2,7 +2,7 @@
 EXPS.push({k:'x16',n:'Armada veterans',d:'Three Maul and three Trident pilots, refits that give up slots, long-range scanners and a systems officer.'});
 titleSlot('trident');titleSlot('maul');SLOTN.C4='Crew, up to 4 points';
 addBox('x16',{
-  tovar:{n:'Tovar Bren',ship:'maul',ps:8,pts:24,u:['T','Tp','Tp','Ms','Ms','Bo'],uniq:1,ab:'tovar',t:'Once per round, after you discard a talent card, it comes back at once.'},
+  tovar:{n:'Tovar Gant',ship:'maul',ps:8,pts:24,u:['T','Tp','Tp','Ms','Ms','Bo'],uniq:1,ab:'tovar',t:'Once per round, after you discard a talent card, it comes back at once.'},
   gammav:{n:'Gauntlet Squadron Veteran',ship:'maul',ps:5,pts:19,u:['T','Tp','Tp','Ms','Ms','Bo']},
   ashfall:{n:'"Ashfall"',ship:'maul',ps:3,pts:17,u:['Tp','Tp','Ms','Ms','Bo'],uniq:1,ab:'ashfall',t:'When you reveal your maneuver or after you take an action, you may use the action of one of your bomb cards for free.'},
   tineace:{n:'Tine Squadron Ace',ship:'trident',ps:6,pts:34,u:['T','Ca','Ms']},

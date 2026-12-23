@@ -30,7 +30,7 @@ const isHuman=k=>G.players[k].human;
 const hasUp=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
 const crit=(s,k)=>s.dmg.some(x=>x.up&&DAMAGE[x.c].k===k);
 const ab=s=>crit(s,'wounded')?null:s.ab||PILOTS[s.pilot].ab;// a wounded pilot's ability is ignored
-const linkAb=(s,k)=>hasUp(s,'t_link')&&G.ships.some(o=>o!==s&&o.alive&&o.side===s.side&&hasUp(o,'t_link')&&ab(o)===k);// Shared Mind: the abilities of the other linked drones
+const linkAb=(s,k)=>(hasUp(s,'t_link')||hasUp(s,'u_brain'))&&G.ships.some(o=>o!==s&&o.alive&&o.side===s.side&&hasUp(o,'t_link')&&ab(o)===k);// Shared Mind: the abilities of the other linked drones
 const pilotHas=(s,k)=>ab(s)===k||linkAb(s,k);
 const talentOn=(s,id)=>hasUp(s,id)&&!crit(s,'wounded');
 const BAR=['F','E','TL','BR','BO','CL'];
@@ -76,9 +76,9 @@ function newGame(opts){if(typeof opts==='string'){const m=opts;opts={players:m==
   UI.choice=null;UI.busy=false;UI.info=false;UI.sel=null;UI.fx=[];UI.banner='';
   lg(-1,`${sideName(0)} (${G.pts[0]} pts) vs ${sideName(1)} (${G.pts[1]} pts).`);
   G.seats=opts.seats||null;
-  if(G.ms){G.init=opts.squads&&G.pts[0]!==G.pts[1]?(G.pts[0]<G.pts[1]?0:1):G.ms.A;lg(-1,`Mission: ${MISSIONS[G.ms.k].n}. ${sideName(G.init)} has initiative.`);return msSetup(()=>startRound())}
+  if(G.ms){G.init=opts.squads&&G.pts[0]!==G.pts[1]?(G.pts[0]<G.pts[1]?0:1):G.ms.A;lg(-1,`Mission: ${MISSIONS[G.ms.k].n}. ${sideName(G.init)} has initiative.`);return msSetup(()=>seqEach(alive(),(s,nx)=>hkSeq('deployed',nx,s),()=>startRound()))}
   G.choose=!!opts.choose;// a game set up at the table: the people also choose who has initiative and which edge is theirs (lessons, the first game and the story skip both)
-  rollInitiative(()=>placeRocks(()=>pickEdge(()=>deploy(()=>startRound()))))}
+  rollInitiative(()=>placeRocks(()=>pickEdge(()=>deploy(()=>seqEach(alive(),(s,nx)=>hkSeq('deployed',nx,s),()=>startRound())))))}
 function addShip(side,e){const P=PILOTS[e.p],T=SHIPS[P.ship];const id='s'+(G.ships.length+1);
   const O=P.ov||{};const s={id,side,token:!!P.tk,pilot:e.p,type:P.ship,name:P.n,ps:P.ps,atk:O.atk!=null?O.atk:T.atk,agi:O.agi!=null?O.agi:T.agi,hull:O.hull||T.hull,sh:O.sh!=null?O.sh:T.sh,shMax:O.sh!=null?O.sh:T.sh,base:T.base||'S',arc:T.arc||'F',
     x:0,y:0,h:0,dmg:[],crits:[],stress:0,focus:0,evade:0,ion:0,tl:null,tl2:null,dial:null,alive:true,ups:keptUps(e.u||[]).map(u=>({id:u,gone:false,used:0})),doneR:[],
@@ -176,7 +176,7 @@ function executeMove(s,m,done){const b=B(s),p0={x:s.x,y:s.y,h:s.h},L=m.s===0?0:t
   touched.sort((a,b)=>a.d-b.d);// resolve the asteroid nearest the start first; each touched asteroid rolls one die [R7]
   const jolt=()=>{if(((bumpedInto||touched.length||s.flags.deb)&&crit(s,'stunned')||(bumpedInto||lies)&&crit(s,'stunned2'))&&s.alive){lg(s.side,`${sname(s)}'s concussed pilot takes 1 damage from the jolt.`);return dealDamage(s,1,0,null,after)}after()};
   const after=()=>s.alive?exAfterMove(s,m,bumpedInto,tp,done):done();
-  const rock=i=>{if(i>=touched.length||!s.alive)return jolt();const x=touched[i];s.rockHit=true;if(x.on)s.flags.noAtk=true;const f=ATK_FACES[rnd(8)];
+  const rock=i=>{if(i>=touched.length||!s.alive)return jolt();const x=touched[i];s.rockHit=true;if(x.on)s.flags.noAtk=true;const f=hkFold('rockDie',ATK_FACES[rnd(8)],s);
     lg(s.side,`${sname(s)} ${x.on?'lands on':'flies through'} an asteroid: rolls ${f}.`);fx('rock',{id:s.id,f});
     if(f==='hit'||f==='crit')return dealDamage(s,f==='hit'?1:0,f==='crit'?1:0,null,()=>rock(i+1));rock(i+1)};
   rock(0)}
@@ -201,7 +201,7 @@ function actionStep(s){if(!s.alive||s.flags.skipAct)return endActivation(s);
   if(s.stress>0)mark('tamsin');G.phase='action';G.cur=s.id;refresh()}
 // debris: 1 stress after the stress check, 1 die after the action step (a crit is 1 critical damage). The ship may still attack
 function debrisStress(s){const n=(s.flags.deb||0)-(s.flags.debS||0);if(n>0){s.flags.debS=s.flags.deb;addStress(s,n);lg(s.side,`${sname(s)} takes ${n} stress from the debris.`)}}
-function endActivation(s){if(s.alive&&s.flags.deb){s.flags.deb--;s.flags.debS=Math.max(0,(s.flags.debS||0)-1);const f=ATK_FACES[rnd(8)];lg(s.side,`${sname(s)} shakes off the debris: rolls ${f}.`);if(f==='crit')return dealDamage(s,0,1,null,()=>endActivation(s));return endActivation(s)}
+function endActivation(s){if(s.alive&&s.flags.deb){s.flags.deb--;s.flags.debS=Math.max(0,(s.flags.debS||0)-1);const f=hkFold('rockDie',ATK_FACES[rnd(8)],s);lg(s.side,`${sname(s)} shakes off the debris: rolls ${f}.`);if(f==='crit')return dealDamage(s,0,1,null,()=>endActivation(s));return endActivation(s)}
   s.acted=true;s.flags.redlining=false;G.phase='activate';G.oi++;refresh();nextActivationLater()}
 function nextActivationLater(){if(!ANIM)nextActivation();else setTimeout(()=>{if(G)nextActivation()},Math.max(350,AIDELAY*.6))}
 // ---- actions [R8]. A ship can't perform the same action twice in a round, free or not [#10]: s.doneR ----
@@ -224,7 +224,7 @@ function actionsFor(s){if(s.token)return [];const T=SHIPS[s.type],out=[];const d
   return out}
 function lockTargets(s){return exLockTargets(s,enemiesOf(s).filter(o=>rangeOf(baseDist(s,B(s),o,B(o)))<=3).map(o=>o.id))}
 function poseFree(s,p){const b=B(s);if(offBoard(p,b))return false;if(alive().some(o=>o!==s&&polyOverlap(corners(p,b),corners(o,B(o)))))return false;
-  if(!pilotHas(s,'mirel')&&!s.flags.sweep&&G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o))))return false;return true}
+  if(!pilotHas(s,'mirel')&&!s.flags.sweep&&!hkAny('rockOK',s)&&G.rocks.some(o=>polyOverlap(corners(p,b),rockPoly(o))))return false;return true}
 // barrel roll anywhere along the side (5 positions per side); large bases use the template's long edge [#23][#28]
 function rollOptions(s){const out=[];const b=B(s);for(const dir of [-1,1])for(const off of rollOffsets(b)){const p=rollPose(s,b,dir,off);if(poseFree(s,p))out.push({dir,sh:Math.round(off),p})}
   if(pilotHas(s,'slide'))for(const dir of [-1,1])for(let sh=-10;sh<=10;sh++){const p=sidePose(s,dir,sh,{s:2,t:'S',d:0});if(poseFree(s,p))out.push({dir,sh,far:1,p})}
@@ -232,8 +232,8 @@ function rollOptions(s){const out=[];const b=B(s);for(const dir of [-1,1])for(co
 // slam: any maneuver on the dial with the speed just flown; it can never be a free action (freeActs)
 function slamOptions(s){const v=s.rev&&s.moved?s.rev.s:0;return v?dialOf(s).filter(m=>m.s===v&&dialOK(s,m)&&!(s.stress&&exColor(s,m).c==='r')).map(m=>({m})):[]}
 function boostOptions(s){const out=[];for(const m of [{s:1,t:'S',d:0},{s:1,t:'B',d:-1},{s:1,t:'B',d:1}].concat(pilotHas(s,'brisa')?[{s:1,t:'T',d:-1},{s:1,t:'T',d:1}]:[])){const p=finalPose(s,B(s),m);const tp=tplPoints(s,B(s),m,4);
-  if(poseFree(s,p)&&(pilotHas(s,'mirel')||s.flags.sweep||!G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)})))out.push({m,p})}return out}
-function actLabel(a,x){if(a.a==='TL')return 'Lock onto '+ship(x).name;if(a.a==='SL')return a.l+': '+ship(x).name;if(a.a==='SB')return 'Sabotage '+ship(x).name;
+  if(poseFree(s,p)&&(pilotHas(s,'mirel')||s.flags.sweep||hkAny('rockOK',s)||!G.rocks.some(o=>{const R=rockPoly(o);return tp.some(q=>polyPointDist(q,R)<=TPL_W/2)})))out.push({m,p})}return out}
+function actLabel(a,x){if(x&&x.l&&a.opts)return x.l;if(a.a==='TL')return 'Lock onto '+ship(x).name;if(a.a==='SL')return a.l+': '+ship(x).name;if(a.a==='SB')return 'Sabotage '+ship(x).name;
   if(a.a==='BR'||a.a==='EH')return `${a.a==='EH'?'Snap roll':'Barrel roll'} ${x.dir<0?'left':'right'}${x.far?', far':''}${x.bk?`, banking ${x.bk>0?'forward':'back'} (1 stress)`:x.sh?` (${Math.abs(x.sh)} mm ${x.sh>0?'forward':'back'})`:''}`;
   if(a.a==='SA')return 'Slam: '+mText(x.m);if(a.a==='DD')return `Hairpin turn ${x.m.d<0?'left':'right'}`;if(a.a==='BO')return `Boost ${x.m.t==='S'?'straight':x.m.t==='T'?'hard '+(x.m.d<0?'left':'right'):x.m.d<0?'left':'right'}`;return a.l}
 // every concrete choice of a list of actions, as {k,a,arg,l,p}
@@ -298,7 +298,7 @@ function nextAttacker(){if(G.winner)return;
 function flushDeaths(){const nextPS=G.oi<G.order.length?psOf(ship(G.order[G.oi])):-1;for(const s of G.ships)if(s.flags.dyingPS!=null&&s.flags.dyingPS!==nextPS){s.flags.dyingPS=null;bury(s)}checkWin()}
 // every weapon this ship could fire now, with its legal targets
 function weaponsFor(s){if(s.token||s.cloak||s.flags.rest||s.flags.disarm||(s.flags.noAtk&&!up(s,'u_steady'))||crit(s,'noatk'))return [];const out=[];
-  const prim={k:'P',n:'Primary weapon',atk:primary(s),rmin:1,rmax:3,arc:s.arc,bonus:true};
+  const prim={k:'P',n:'Primary weapon',atk:primary(s),rmin:1,rmax:3,arc:G.bonus&&G.bonus.id===s.id&&G.bonus.arc||s.arc,bonus:true};
   const open=up(s,'t_open')&&s.ups.some(u=>!u.gone&&UPGRADES[u.id].slot==='Ca');const bn=G.bonus&&G.bonus.id===s.id&&G.bonus,front=up(s,'t_trigger');/* a bonus attack: the primary weapon, or only cards of one slot */const list=open||bn&&bn.only?[]:[prim];if(!bn||bn.only||bn.any)s.ups.forEach((u,i)=>{const U=UPGRADES[u.id];if(U&&U.wpn&&!u.gone&&(!bn||bn.any||U.slot===bn.only)){// secondary weapons fire from the front arc only; an auxiliary arc is for the primary weapon [#5]
     const w={k:'U'+i,n:U.n,atk:U.wpn.atk,rmin:U.wpn.r[0],rmax:U.wpn.r[1],arc:front?'F':U.wpn.arc||(U.slot==='Tp'&&pilotHas(s,'nell')||U.slot==='Ca'&&open?'T':U.slot==='Ca'&&pilotHas(s,'edda')?s.arc:'F'),need:U.wpn.need,spend:U.wpn.spend,ui:i,bonus:false};const r=exRange(s,w);w.rmin=r[0];w.rmax=r[1];list.push(w)}});
   for(const w of list){const t=[];for(const o of enemiesOf(s)){if(bn&&bn.target&&bn.target!==o.id)continue;if(G.touch.some(p=>(p[0]===s.id&&p[1]===o.id)||(p[1]===s.id&&p[0]===o.id))&&!exTouchOK(s,o))continue;// touching ships can't attack each other [R5]
@@ -346,7 +346,7 @@ function pickDice(side,which,title,pool,max,fn,sel){sel=sel||[];const A=G.atk,fa
     if(a==='x')return fn(null);if(a==='ok')return fn(sel.length?sel:null);const i=+a.slice(1);pickDice(side,which,title,pool,max,fn,sel.includes(i)?sel.filter(j=>j!==i):sel.length<max?sel.concat([i]):sel)})}
 // attacker modification options [R11]
 function atkMods(){const A=G.atk,s=ship(A.a),d=ship(A.d),out=[];if(A.locked)return out;const hex=pilotHas(d,'hex');
-  if(!hex&&(s.tl===A.d||s.tl2===A.d)&&rerollPool('tl').length)out.push({k:'tl',l:'Spend target lock: reroll',d:'Choose any of your dice and reroll them.'});
+  const lk=lockBy(s,d);if(!hex&&lk&&rerollPool('tl').length)out.push({k:'tl',l:lk===s?'Spend target lock: reroll':`Spend ${lk.name}'s lock: reroll`,d:'Choose any of your dice and reroll them.'});
   if(A.w!=='P'&&UPGRADES[s.ups[A.ups].id].wpn.f2c&&!A.used.includes('f2c')&&cnt(A.dice,'focus'))out.push({k:'f2c',l:'Torpedo: focus → crit',d:'Change 1 focus result to a crit.'});
   if(s.flags.dead&&!A.used.includes('dead')&&cnt(A.dice,'focus'))out.push({k:'dead',l:'Deadshot focus',d:'Change 1 focus to a crit and the other focus results to hits.'});
   if(!hex&&s.focus>0&&!quelled(s)&&cnt(A.dice,'focus'))out.push({k:'focus',l:'Spend focus',d:`Turn ${cnt(A.dice,'focus')} focus into hits.`});
@@ -359,7 +359,7 @@ const rerollMax=k=>k==='dorn'?nearFoes(ship(G.atk.a)):k==='hunter'&&psOf(ship(G.
 function applyAtkMod(k,sel){const A=G.atk,s=ship(A.a),d=ship(A.d);const back=()=>{G.phase='amod';fx('mod',{id:s.id});refresh()};if(AMOD[k]){mark('amod:'+k);A.used.push(k);return AMOD[k](A,s,d,back)}
   if(REROLL_MAX[k]){const pool=rerollPool(k);
     if(!sel){if(isHuman(s.side))return pickDice(s.side,'atk',(atkMods().find(m=>m.k===k)||{l:'Reroll'}).l,pool,rerollMax(k),x=>x?applyAtkMod(k,x):back());sel=aiRerollAtk(s,pool,rerollMax(k))}
-    mark('amod:'+k);A.used.push(k);if(k==='tl'){if(s.tl===A.d)s.tl=null;else s.tl2=null;A.lockSpent=true}
+    mark('amod:'+k);A.used.push(k);if(k==='tl'){const lk=lockBy(s,d);if(lk!==s){mark('lender');dropLock(lk,d)}else if(s.tl===A.d)s.tl=null;else s.tl2=null;A.lockSpent=true}
     for(const i of sel){A.dice[i]=ATK_FACES[rnd(8)];A.rr[i]=true}lg(s.side,`${sname(s)} ${k==='tl'?'spends its lock and ':''}rerolls ${sel.length} ${sel.length===1?'die':'dice'}: ${diceText(A.dice)}.`);return k==='tl'?exLockSpent(s,back):back()}
   mark('amod:'+k);
   if(k==='jax'){A.used.push('jax');const pool=rerollPool('jax');for(const i of pool){A.dice[i]=ATK_FACES[rnd(8)];A.rr[i]=true}lg(s.side,`${sname(s)} rerolls everything: ${diceText(A.dice)}.`);return back()}
