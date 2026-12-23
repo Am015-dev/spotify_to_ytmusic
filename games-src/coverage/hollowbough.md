@@ -792,133 +792,146 @@
 | Ours: solo rival drives 1 station and delivers the dearest open parcel at each Prepare |  | ours: our own rule | rails-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | rails-test.js: 6 computer games with all boxes |
 
-### The misty wood box (2022, off by default): not started
+### The misty wood box (2022, off by default (The Quiet Fog, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Founder cards | 5 | 0 | missing | BOOK |
-| New allotment cards (replace the 8) | 8 | 0 | missing | BOOK |
-| More renowned cards | 10 | 0 | missing | BOOK |
-| Player power cards | 4 | 0 | missing | BOOK |
-| Critter figures (4 new kinds) | 26 | 0 | missing | BOOK |
-| Activity cards of the spider queen | 20 | 0 | missing | BOOK |
-| Plot cards | 33 | 0 | missing | BOOK |
-| Plan cards | 13 | 0 | missing | BOOK |
-| Personality cards | 8 | 0 | missing | BOOK |
-| Her scoring cards (levels 0-4) | 5 | 0 | missing | BOOK |
-| Her boards | 2 | 0 | missing | BOOK |
-| Spider queen figure | 1 | 0 | missing | BOOK |
-| Spider workers | 8 | 0 | missing | BOOK |
-| 12-sided die | 1 | 0 | missing | BOOK |
-| Season tokens (double-sided) | 2 | 0 | missing | LIST |
-| Web tokens | 14 | 0 | missing | LIST |
-| Function of each of the 8 new allotment cards | 8 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| Actions printed on each of the 20 activity cards | 20 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| Cost, points and named home card of the 10 renowned cards and 5 founder cards | 15 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | 0 | missing | BOOK |
-| X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | 0 | missing | BOOK |
-| X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival | 1 | 0 | missing | BOOK |
-| X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token | 1 | 0 | missing | BOOK |
-| X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space | 1 | 0 | missing | BOOK |
-| X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable | 1 | 0 | missing | BOOK |
-| X10 card 7: on play and production 3 berries + 1 good per allotment | 1 | 0 | missing | BOOK |
-| X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods | 1 | 0 | missing | BOOK |
-| X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton | 1 | 0 | missing | BOOK |
-| X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8 | 1 | 0 | missing | BOOK |
-| X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card | 1 | 0 | missing | BOOK |
-| X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment | 1 | 0 | missing | BOOK |
-| X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself | 1 | 0 | missing | BOOK |
-| X10 card 14: end 2 pts per common building | 1 | 0 | missing | BOOK |
-| X10 card 15: 1 good after playing a critter; up to 2 cards after a building | 1 | 0 | missing | BOOK |
-| Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player | 1 | 0 | missing | BOOK |
-| Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space | 1 | 0 | missing | BOOK |
-| Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | 0 | missing | BOOK |
-| Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble | 1 | 0 | missing | BOOK |
-| X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | 0 | missing | BOOK |
-| X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | 0 | missing | BOOK |
-| X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it | 1 | 0 | missing | BOOK |
-| X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it | 1 | 0 | missing | BOOK |
-| X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies | 1 | 0 | missing | BOOK |
-| X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded | 1 | 0 | missing | BOOK |
-| X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again | 1 | 0 | missing | BOOK |
-| X10 temper card 8: adjacent cards cost 1 extra berry, even free plays | 1 | 0 | missing | BOOK |
-| X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good) | 1 | 0 | missing | BOOK |
-| X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods | 1 | 0 | missing | BOOK |
-| X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) | 1 | 0 | missing | BOOK |
-| X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim | 1 | 0 | missing | BOOK |
-| X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose | 1 | 0 | missing | BOOK |
-| X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce | 1 | 0 | missing | BOOK |
-| X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce | 1 | 0 | missing | BOOK |
-| X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good) | 1 | 0 | missing | BOOK |
-| X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none | 1 | 0 | missing | BOOK |
-| X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 | 1 | 0 | missing | BOOK |
-| X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot | 1 | 0 | missing | BOOK |
-| X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality | 1 | 0 | missing | BOOK |
-| X10 long plan card 13: each purple card you play gives her its base points | 1 | 0 | missing | BOOK |
-| X10 plot card 1: blue card played: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good | 1 | 0 | missing | BOOK |
-| X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 | 1 | 0 | missing | BOOK |
-| X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 | 1 | 0 | missing | BOOK |
-| X10 plot card 5: 3 random hand cards to her; 1 good each to keep | 1 | 0 | missing | BOOK |
-| X10 plot card 6: 3 hand cards turned, unusable | 1 | 0 | missing | BOOK |
-| X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep | 1 | 0 | missing | BOOK |
-| X10 plot card 8: 4 exclusive basic places closed to you | 1 | 0 | missing | BOOK |
-| X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good | 1 | 0 | missing | BOOK |
-| X10 plot card 10: 2 tokens to her per hand card; discard first to reduce | 1 | 0 | missing | BOOK |
-| X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards | 1 | 0 | missing | BOOK |
-| X10 plot card 12: each red card played or visited: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 13: forest visits give her 2; blocks her spiders | 1 | 0 | missing | BOOK |
-| X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent | 1 | 0 | missing | BOOK |
-| X10 plot card 16: destination visits cost 2 goods/cards | 1 | 0 | missing | BOOK |
-| X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card | 1 | 0 | missing | BOOK |
-| X10 plot card 18: your critters face down, as closed shop | 1 | 0 | missing | BOOK |
-| X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved | 1 | 0 | missing | BOOK |
-| X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced | 1 | 0 | missing | BOOK |
-| X10 plot card 21: 2 discards before a free play by occupied token | 1 | 0 | missing | BOOK |
-| X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 | 1 | 0 | missing | BOOK |
-| X10 plot card 23: purple played: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 25: green play costs 2 cards/goods, not reducible | 1 | 0 | missing | BOOK |
-| X10 plot card 26: forest visit costs 1 good or card | 1 | 0 | missing | BOOK |
-| X10 plot card 27: like berry jam for resin places | 1 | 0 | missing | BOOK |
-| X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it | 1 | 0 | missing | BOOK |
-| X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| X10 plot card 31: green played: level tokens | 1 | 0 | missing | BOOK |
-| X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 | 1 | 0 | missing | BOOK |
-| X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders | 1 | 0 | missing | BOOK |
+| Founder cards | 5 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| New allotment cards (replace the 8) | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| More renowned cards | 10 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Player power cards | 4 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Critter figures (4 new kinds) | 26 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Activity cards of the spider queen | 20 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Plot cards | 33 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Plan cards | 13 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Personality cards | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Her scoring cards (levels 0-4) | 5 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Her boards | 2 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Spider queen figure | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Spider workers | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| 12-sided die | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Season tokens (double-sided) | 2 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | LIST |
+| Web tokens | 14 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | LIST |
+| Function of each of the 8 new allotment cards | 8 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Actions printed on each of the 20 activity cards | 20 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Cost, points and named home card of the 10 renowned cards and 5 founder cards | 15 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 7: on play and production 3 berries + 1 good per allotment | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 14: end 2 pts per common building | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 card 15: 1 good after playing a critter; up to 2 cards after a building | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Spider power: a marker on any basic, forest, haven, journey, market, station or hill spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 temper card 8: adjacent cards cost 1 extra berry, even free plays | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good) | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good) | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 long plan card 13: each purple card you play gives her its base points | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 1: blue card played: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 5: 3 random hand cards to her; 1 good each to keep | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 6: 3 hand cards turned, unusable | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 8: 4 exclusive basic places closed to you | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 10: 2 tokens to her per hand card; discard first to reduce | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 12: each red card played or visited: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 13: forest visits give her 2; blocks her spiders | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 16: destination visits cost 2 goods/cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 18: your critters face down, as closed shop | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 21: 2 discards before a free play by occupied token | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 23: purple played: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 25: green play costs 2 cards/goods, not reducible | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 26: forest visit costs 1 good or card | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 27: like berry jam for resin places | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 31: green played: level tokens | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders | 1 | 0 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js | BOOK |
+| Ours: city cards, 5 kinds | 0 | 13 | ours: our own piece | OWN |
+| Ours: wonders, 4 open | 0 | 10 | ours: our own piece | OWN |
+| Ours: fog patches, at most 5 | 0 | 5 | ours: our own piece | OWN |
+| Ours: wisps | 0 | 1 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Deck | adds: founder cards: 5 shuffled in (experienced players) | missing |  |
-| 8 allotment cards | replaces: replaced by 8 new allotments, often with a choice of 1 of 2 effects and other costs | missing |  |
-| Renowned cards (x3) | adds: 10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied | missing |  |
-| Spring Prepare gives +1 worker | removes: with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one) | missing |  |
-| Solo opponent or 2 players | adds: new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players | missing |  |
-| (no base rule) | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | missing |  |
-| (no base rule) | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | missing |  |
-| Seat order | replaces: she starts; solo alternates | missing |  |
-| Opponent rules | exception: she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it | missing |  |
-| Giving to an opponent | exception: cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target | missing |  |
-| Turn | adds: her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can | missing |  |
-| (no base rule) | adds: limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible | missing |  |
-| (no base rule) | adds: actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare) | missing |  |
-| (no base rule) | adds: spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens | missing |  |
-| (no base rule) | adds: destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market) | missing |  |
-| (no base rule) | adds: tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right | missing |  |
-| (no base rule) | adds: she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free | missing |  |
-| Game ends when all pass | replaces: ends when all people passed and she finishes autumn; trophy cards go into her city even when full (jester discarded); one last free basic event | missing |  |
-| Win by more points; tie break by events | replaces: you must score more; a tie loses | missing |  |
-| Scoring | adds: she: card base values, tokens, journey, events, plus level bonuses: per 0-value card 0,1,1,1,2; per purple/renowned/railway card 0,0,1,2,3; each special event 3,4,5,6,6; keepsake 3,4,5,6,7; activity point gain = level 0-4 | missing |  |
-| Modules | combination: personalities; plans and plots are solo only, never both, no other boxes with them | missing |  |
-| Plots | adds: new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing | missing |  |
-| Solo rival (old schemer) | combination: not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power | missing |  |
-| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city | missing |  |
-| With mountain box | combination: remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | missing |  |
-| With jubilee box | combination: 2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle | missing |  |
-| With railway box | combination: 12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2 | missing |  |
-| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card | missing |  |
+| Deck | adds: founder cards: 5 shuffled in (experienced players) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| 8 allotment cards | replaces: replaced by 8 new allotments, often with a choice of 1 of 2 effects and other costs | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Renowned cards (x3) | adds: 10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Spring Prepare gives +1 worker | removes: with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Solo opponent or 2 players | adds: new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Seat order | replaces: she starts; solo alternates | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Opponent rules | exception: she never gains or loses goods, cards or points by visiting, pays no costs, ignores all card text (duplicates allowed, no pairs); plays the jester into your city unless full or you have one, then discards it | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Giving to an opponent | exception: cards given: into her hand + 1 token each; goods: discard, she draws as many cards, no tokens; tokens: she takes them; with 2 people ties pick the target | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Turn | adds: her turn: flip an activity card, take the season action left of the slash, else the right one, else as much of the default as she can | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: limits: city full at 15, no card to discard, no worker, all spots blocked, one special event per season, no great work or keepsake possible | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: actions: draw; discard top card for 1 token; play top of hand; die 1-8 picks a Meadow card (her own space: deck card); play+draw; play+discard; place herself on a Meadow card (not refilled until Prepare) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: spiders only on exclusive spots; blocked: go clockwise or counter-clockwise by the card arrow; may use a locked second graveyard or cloister spot for 2 tokens | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: destination: your open card (she pays you the token), else open card of hers, then +2 tokens in her own city; events: claim if met, else any with 1 required card (2 with railway or jubilee events), basic with 2; journey 5/4/3 without discards, never the 2; haven (or market) | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: tie-break: arrow clockwise from top left (rows left to right, columns top down) or counter-clockwise from bottom right | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| (no base rule) | adds: she Prepares when in the Meadow with no worker and a card asks for one: recall all, shuffle next season cards into the deck; spring +1 worker, 2 deck cards, discard 1 random Meadow card; summer +2 workers, 2 random Meadow cards to hand; autumn +3 workers, 2 deck cards, discard 2 Meadow cards; may claim one more basic event free | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Game ends when all pass | replaces: ends when all people passed and she finishes autumn; trophy cards go into her city even when full (jester discarded); one last free basic event | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Win by more points; tie break by events | replaces: you must score more; a tie loses | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Scoring | adds: she: card base values, tokens, journey, events, plus level bonuses: per 0-value card 0,1,1,1,2; per purple/renowned/railway card 0,0,1,2,3; each special event 3,4,5,6,6; keepsake 3,4,5,6,7; activity point gain = level 0-4 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Modules | combination: personalities; plans and plots are solo only, never both, no other boxes with them | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Plots | adds: new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Solo rival (old schemer) | combination: not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With mountain box | combination: remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With jubilee box | combination: 2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With railway box | combination: 12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2 | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card | ours: not rebuilt: The Quiet Fog is our own box (fog on the places of the map, wisps caught by candlelight, one-off wonders), tested in fog-test.js |  |
+| Ours: set-up: fog on 2 places, 4 open wonders |  | ours: our own rule | fog-test.js: off by default; on |
+| Ours: a foggy place works as always; a candle for any 1 good gives 2 wisps and clears it |  | ours: our own rule | fog-test.js: a worker in the fog; fog on a forest place |
+| Ours: the candle may be left, then the fog stays |  | ours: our own rule | fog-test.js: the candle may be left |
+| Ours: at every Prepare fog settles on one more place, never on more than 5 |  | ours: our own rule | fog-test.js: at every Prepare |
+| Ours: taking a wonder is a turn, paid in wisps, one of each |  | ours: our own rule | fog-test.js: taking a wonder |
+| Ours: each wonder does what it says |  | ours: our own rule | fog-test.js: wonder; Lost Key; gifts at once |
+| Ours: two unused wisps score 1 point |  | ours: our own rule | fog-test.js: two unused wisps |
+| Ours: solo rival takes the cheapest wonder at each Prepare |  | ours: our own rule | fog-test.js: solo |
+| Ours: may be mixed with the other extra boxes |  | ours: our own rule | fog-test.js: 6 computer games with all boxes |
 
 ### Collector table pieces (2019, off by default): not started
 
