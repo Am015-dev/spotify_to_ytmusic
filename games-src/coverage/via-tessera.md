@@ -198,45 +198,45 @@
 | Card asking the partner | adds: Courier: look at the partner's hand, name a card, he plays any card for both and acts first; it scores for three patrons | in | rules-test-x.js: Courier: the partner sees the wish; acts first; scores for Eagle, Sickle and Rose |
 | Forum and teams | combination: Tiles belong to one partner; a Herald gives both a tile from the shared number of cards | in | rules-test-x.js: forum in teams: the partners share the number of cards |
 
-### Fish market (2019, off by default): not started
+### Fish market (2019, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Fish markers | 35 | 0 | missing | BOOK |
-| Fish master tile | 1 | 0 | missing | BOOK |
-| Fish market board, two sides | 2 | 0 | missing | BOOK |
-| Three Islands map: cities (A 7, C 10, D 5) | 22 | 0 | missing | PHOTO |
-| Three Islands map: regions | 9 | 0 | missing | PHOTO |
+| Fish markers | 35 | 35 | in | BOOK |
+| Fish master tile | 1 | 1 | in | BOOK |
+| Fish market board, two sides | 2 | 2 | in | PHOTO |
+| Three Islands map: cities (A 7, C 10, D 5) | 22 | 22 | in | PHOTO |
+| Three Islands map: regions | 9 | 9 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Bonus markers with goods and coins | replaces: 1 fish on every region instead | missing |  |
-| Governor: a region produces | replaces: You take the 1 or 2 fish there instead of a bonus good; the holder of the fish master takes 1 more and passes it on | missing |  |
-| Governor: coins on all markers | replaces: 1 coin per region without fish and 1 good of your choice; single fish become 2, empty regions get 1 | missing |  |
-| Storehouse | adds: A space holds up to 2 fish; fish count 3 coins for Hearth | missing |  |
-| A turn is one card | adds: Before the card you may walk the fish market, paying fish for its stalls, 1 coin on each stall you skip | missing |  |
-| Hillside market | exception: One new step per turn, up to two stalls | missing |  |
-| Capital | replaces: Three Islands: none; two ships start between the islands; new pieces only in own cities | missing |  |
-| Carts use roads only | exception: Three Islands: a cart may cross a sea lane that holds your own ship, never stop there | missing |  |
+| Bonus markers with goods and coins | replaces: 1 fish on every region instead | in | rules-test-x.js: fish: 1 on every region, no markers |
+| Governor: a region produces | replaces: You take the 1 or 2 fish there instead of a bonus good; the holder of the fish master takes 1 more and passes it on | in | rules-test-x.js: fish: ruling a region takes its 2 fish instead of a good; Fish Master: 1 fish more, then passed on |
+| Governor: coins on all markers | replaces: 1 coin per region without fish and 1 good of your choice; single fish become 2, empty regions get 1 | in | rules-test-x.js: fish taxes: 1 coin per empty region and 1 good; 1 becomes 2, empty regions get 1 |
+| Storehouse | adds: A space holds up to 2 fish; fish count 3 coins for Hearth | in | rules-test-x.js: fish: 2 share a space; 3 coins each for Hearth |
+| A turn is one card | adds: Before the card you may walk the fish market, paying fish for its stalls, 1 coin on each stall you skip | in | rules-test-x.js: fish market: 1 fish for 1 brick, the turn goes on; 1 coin on each place skipped; the own place again only after a full round |
+| Hillside market | exception: One new step per turn, up to two stalls | in | rules-test-x.js: hillside: one step per turn, its second stall may follow |
+| Capital | replaces: Three Islands: none; two ships start between the islands; new pieces only in own cities | in | rules-test-x.js: Three Islands: two ships start between the islands; a Herald places in own towns |
+| Carts use roads only | exception: Three Islands: a cart may cross a sea lane that holds your own ship, never stop there | in | rules-test-x.js: Ferry: 1 step per lane with an own ship, never a stop |
 
-### Lone rival (2021, off by default): not started
+### Lone rival (2021, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Solo cards (7 yours, 5 of the rival, 15 for the market) | 27 | 0 | missing | BOOK |
-| Team cards against the rival | 38 | 0 | missing | BOOK |
-| Special cards | 5 | 0 | missing | BOOK |
-| Cards for the two-player variant | 2 | 0 | missing | BOOK |
-| Dice | 4 | 0 | missing | BOOK |
+| Solo cards (7 yours, 5 of the rival, 15 for the market) | 27 | 27 | in | BOOK |
+| Team cards against the rival | 38 | 38 | in: his 5, one of each kind and market deck I are read from the rule books; which cards of decks II and III are team cards is our guess | BOOK |
+| Special cards | 5 | 5 | in | BOOK |
+| Cards for the two-player variant | 2 | 2 | in | BOOK |
+| Dice | 4 | 4 | in: 3 faces of each die are in the publisher picture, the other 3 are our guess | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Two or more players | replaces: One player against a rival without hand, goods or coins; every card names his answer | missing |  |
-| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | missing |  |
-| Builder: houses next to your pieces | adds: The rival builds by dice and a fixed order of cities | missing |  |
-| Tie | replaces: The Laurel decides | missing |  |
-| Two players against the rival | combination: Team play as in Partners, he answers only the first partner | missing |  |
-| Campaign | adds: Your start points shrink by a fifth of your lead | missing |  |
+| Two or more players | replaces: One player against a rival without hand, goods or coins; every card names his answer | in | rules-test-x.js: solo: 20 points, 6 coins, no Grand Governor tile; the rows Governor to Envoy, one check each |
+| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | in | rules-test-x.js: Veteran, Strong veteran, Expert; taxes and Makers score for him at once |
+| Builder: houses next to your pieces | adds: The rival builds by dice and a fixed order of cities | in | rules-test-x.js: he builds in order of the alphabet; an empty city first; a new region first; he moves a piece beside the city |
+| Tie | replaces: The Laurel decides | in | rules-test-x.js: a tie goes to the laurel |
+| Two players against the rival | combination: Team play as in Partners, he answers only the first partner | in | rules-test-x.js: coop: both act, he answers once; Courier; Rose for him |
+| Campaign | adds: Your start points shrink by a fifth of your lead | in | rules-test-x.js: campaign: 18 points at the start |
 
 ### City and volcano (2023, off by default): not started
 

@@ -7,6 +7,7 @@ function deadSay(tg) {
   try {
     const a = HB.actor(G), p = G.players[a]; if (!p || p.ai || (typeof NET !== 'undefined' && NET.on && a !== viewSeat())) return;
     if (G.q) { toast(G.q.kind === 'meadow' || G.q.kind === 'clear' || G.q.kind === 'lantern_rest' ? 'Tap a meadow card, not your hand' : 'Finish the choice first'); return; }
+    if (UI.boxWhy && UI.boxWhy[tg]) { toast(UI.boxWhy[tg]); return; }
     const m = /^x:([hm])(\d+)$/.exec(tg);
     if (m) {
       const id = +m[2], c = cdef(id), cost = c.cost || {}, miss = [];
@@ -208,7 +209,7 @@ function placeFinger() {
 if (PV_ON) {
   document.addEventListener('click', e => {
     if (UI.pvDragEnd && Date.now() - UI.pvDragEnd < 450) { e.stopPropagation(); e.preventDefault(); return; }
-    const t = e.target.closest && e.target.closest('[data-a="pvtab"]'); if (t) { e.stopPropagation(); UI.pvTabUser = G ? G.logN : -1; pvSetTab(t.dataset.v); snd('click', { vol: .4 }); }
+    const t = e.target.closest && e.target.closest('[data-a="pvtab"]'); if (t) { e.stopPropagation(); UI.pvTabUser = G ? G.logN : -1; UI.tabTap = (UI.tabTap || 0) + 1; pvSetTab(t.dataset.v); snd('click', { vol: .4 }); }
     // a board tap while a message card is up (or before the game starts) still answers: a small 'not now' shake
     const bt = e.target.closest && e.target.closest('#bd.pv [data-a="t"]'); if (bt && (!G || UI.cards.length || !UI.started)) shake(bt);
   }, true);

@@ -38,7 +38,7 @@ The small player numbers 3 and 4 on the stall spaces were read from a small pict
 Edition difference: the later edition pays 2 (not 3) per kind of goods sold and 3 (not 2) per colour bonus, and Market Pass also takes 2 workers. We play the first.
 **Black-backed lore tiles (corrected 22 Dec):** 7, 12, 14, 15, 24, 25. A public strategy guide names 12, 15, 24, 25 as sold only from the black depot (alexbajcz.wordpress.com, advanced players guide); a two-player study on rpggeek.com (thread 2278286, seen as a search summary only) names 12, 14, 7. The game's online rules page on yucata.de states 6 of 26 are black.
 **Still ours:** how many animals each pasture tile shows (`PASNUMS`, listed in `V.OURS`). The 22 Dec comparison says public data gives the black-backed pasture pair as 3 and 4 animals (ours: 2 and 4); not confirmed, not changed.
-**Not built:** the add-on tiles of the later edition and its small expansions (2 to 4 extra tiles each, extra estates), and the solo mode is our own.
+**Add-ons (22 Dec, evening):** the small boxes, the published team and solo games, orchard and paper steward are built behind switches (BOXES-DESIGN.md, EXPANSION-RULES.md). The solo mode without the switch stays our own.
 Simulation (`tools/rules-sim.js`): 540 games, none stuck, 183 / 273 / 365 moves with 2 / 3 / 4 players, average 143 to 167 points by estate (5 and 8 strongest);
 every lore tile built in 3 games; random play wins 0 % against Normal; four plans average 132 to 137 points. The hint (Normal play) beats the default Gentle rival
 in 62 % of 120 games: just over the 60 % of gate B.
