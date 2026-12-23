@@ -39,7 +39,7 @@ const HLP_STEPS={
 };
 // ---------------------------------------------------------------- the rules cards (<= 20 words each, a picture each)
 const HLP_RULES=[
- {title:'The goal',text:'Cut every wire on every stand before the fuse runs out. You win or lose together.',pic:()=>hpics([['cut','Cut all'],'>',['check','Defused']])},
+ {title:'The goal',text:'Cut every wire before the fuse runs out, but never a red one: that explodes. You win or lose together.',pic:()=>hpics([['cut','Cut all'],'>',['check','Defused']])},
  {title:'The fuse',text:'Each wrong cut burns a fuse step. With none left, boom.',pic:()=>hpics([['fuse','Fuse'],'>',['boom','Boom']])},
  {title:'Hidden numbers',text:'You see your own wires, not the crew\'s. Every stand is sorted from the lowest number to the highest.',pic:()=>hpics([['order','Sorted'],['tile',null,'?']])},
  {phase:'open',title:'The opening token',text:'Everyone starts by showing one of their wires. A token with its number goes in front of it.',pic:()=>hpics([['tile','Yours',5,'b'],'>',['token','Shown',5]])},

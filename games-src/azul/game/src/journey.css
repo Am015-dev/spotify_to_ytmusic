@@ -66,7 +66,7 @@ html[data-jyboard="marble"] #bf .bf-me{border-color:#c9ced2!important;border-ima
 #bf .jy-rc{text-align:left;width:min(420px,100%)}@media (min-width:1024px){#bf .jy-rc{width:520px;max-width:520px;padding:20px 24px;gap:16px}#bf .jy-r b,#bf .jy-r p{font-size:19px}}
 @media (max-width:440px){.jy-quick .jy-face.l{width:52px;height:52px}.jy-quick.mbox,.jy-ord.mbox{gap:9px!important}.jy-st{padding:8px 10px}.jy-st p{line-height:1.25}}
 @media (max-width:440px){.jy-quick .qrow{flex-wrap:nowrap!important;gap:8px!important}.jy-quick .qrow>span{min-width:84px!important}.jy-quick .seg button{min-width:48px!important;padding:0 10px}.jy-ord h2,.jy-quick h2{font-size:1.75rem}}
-@media (max-width:440px) and (max-height:700px){.jy-quick .jy-go2{position:sticky;bottom:0;z-index:1}}
+@media (max-width:440px) and (max-height:760px){.jy-quick .jy-go2{position:sticky;bottom:0;z-index:1}}
 @media (max-width:390px){.jy-quick .qrow>span{min-width:74px!important;font-size:.95rem}.jy-quick .seg{gap:4px}.jy-quick .seg button{padding:0 7px;font-size:.95rem}}
 .jy-quick details.more .qrow{margin-bottom:8px}.jy-quick details.more .seg{flex-wrap:wrap;gap:6px;overflow:visible}.jy-quick details.more .seg button{flex:0 0 auto;white-space:nowrap}   /* the extra boxes: five kiln choices wrap on a phone */
 /* the story stage: cream paper, cobalt night, the terracotta button of the journey */
@@ -74,3 +74,11 @@ html[data-jyboard="marble"] #bf .bf-me{border-color:#c9ced2!important;border-ima
 .sgstage .gxs-pic{filter:drop-shadow(0 6px 8px rgba(20,8,4,.4))}
 .sgstage .gxs-frame{z-index:4}.sgstage .gxs-actor:not(.talk) .gxs-pic{filter:brightness(.78)}.sgstage .gxs-mood{right:14%}   /* everybody stays behind the bench; the one who speaks stands in the light */
 @media (max-width:759px){.sgstage .gxs-actor{bottom:10%}}
+/* the extras in the quick-game window: what is on, two shortcuts, one switch each */
+.jy-ex{display:flex;flex-direction:column;gap:8px}.jy-exh{margin:0;font-weight:800;font-size:16px;line-height:1.25}.jy-exn{margin:0;font-size:14px;color:#5a3a22}
+.jy-exq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jy-exq .jy-b{font-size:15px}
+.jy-sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.jy-sw{appearance:none;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid #b88a4c;background:#fffaf0;color:#3a1a0a;cursor:pointer;font-family:var(--ff)}
+.jy-sw b{font-size:16px}.jy-sw b::before{content:'\2610  '}.jy-sw.on b::before{content:'\2611  '}.jy-sw span{font-size:14px;line-height:1.2}
+.jy-sw.on{background:#23407a;border-color:#172d58;color:#fff}.jy-sw:focus-visible{outline:3px solid #23407a;outline-offset:2px}
+.jy-quick .qrow[data-wall] .seg{flex-wrap:wrap!important;overflow:visible!important;min-width:0;flex:1}
