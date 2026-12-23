@@ -508,11 +508,11 @@
    "#quickgo",
    "#startbtn"
   ],
-  "line": "#pc:not([hidden]) h4, #ps .ps-line",
+  "line": "#sealine:not([hidden]), #pc:not([hidden]) h4, #ps .ps-line",
   "lit": "#ov .opip.pickable, #ps .pt.sel[data-a=card]",
   "can": "#ps .pt[data-a=card]",
   "go": "#ps [data-a=roll], #ps [data-a=place], #ps [data-a=rot], #ps [data-a=cannon], #ps [data-a=gate], #ps [data-a=pass], #ps [data-a=target], #ps [data-ph=showover], #ppop [data-a=startmark], #ppop [data-ph=othermark], #ppop [data-a=place], #ppop [data-a=rot], #ppop [data-a=card]",
-  "pop": "#twgoal, #pc:not([hidden])",
+  "pop": "#twgoal, #pc:not([hidden]), #ppop .ph-start",
   "pri": ".pri",
   "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|faster|stop|set it aside|a plan|take my move back|close|×|new game|see board)",
   "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&(!!UI.rollWait||!UI.busy&&sideToAct()>=0&&G.seats[sideToAct()].human)",
