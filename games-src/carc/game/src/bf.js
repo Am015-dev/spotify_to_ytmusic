@@ -91,6 +91,10 @@ function applyView(){const v=UI.view,w=$('#world');w.style.transform=`translate(
 function toScreen(wx,wy){return [wx*UI.view.s+UI.view.x,wy*UI.view.s+UI.view.y]}
 function tweenView(to,ms){cancelAnimationFrame(UI.tween);UI.tw=false;UI.twTo=to;const a=Object.assign({},UI.view);if(!ms||UI.reduce){setView(to);return}UI.tw=true;const t0=performance.now();
   const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);setView({s:a.s+(to.s-a.s)*e,x:a.x+(to.x-a.x)*e,y:a.y+(to.y-a.y)*e});if(k<1)UI.tween=requestAnimationFrame(step);else{UI.tw=false;UI.twTo=null;ensureGlowVisible();figShow()}};UI.tween=requestAnimationFrame(step)}
+// the places round the valley stay within one look of the order line: laptop 600 px, phone 340 px (law 1). Smaller tiles first, down to cmin
+function reachCell(c,cmin,x0,y0,x1,y1){const m=measure(),R=PHONE()?340:600;if(!plateTop()||!G)return c;const pl=plateTop()+30,by=m.H-botSafe()-6,P=[];
+  for(const k of G.order){const [x,y]=unkey(k);for(let s=0;s<4;s++){const a=x+DX[s],b=y+DY[s];if(a>=x0&&a<=x1&&b>=y0&&b<=y1&&!G.tiles[key(a,b)])P.push([a,b])}}
+  while(c>cmin&&P.some(([x,y])=>Math.hypot((x-(x0+x1)/2)*c+(PHONE()?50:80),by-(y1+.5-y)*c-pl)>R))c-=2;return Math.max(c,cmin)}
 function focusView(cx,cy,cell){const m=measure(),s=cell/100,top=topSafe(),bot=botSafe();return {s,x:m.W/2-cx*100*s,y:top+(m.H-top-bot)/2-cy*100*s}}
 function fitCells(cells,m){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const w=x1-x0+1,h=y1-y0+1,aw=m.W-14,ah=PHONE()?m.H-topSafe()-botSafe()-12:m.H-52,c0=Math.min(aw/w,ah/h);return {c:Math.max(MINC,Math.min(innerWidth>=1024?190:MAXC,c0)),fits:c0>=MINC,cx:(x0+x1+1)/2,cy:(y0+y1+1)/2,w,h}}
@@ -104,18 +108,23 @@ function ensureGlowVisible(){if(!myTurn('place')||UI.tw||UI.user)return;if([...d
 function refit(anim){if(!G||!G.order.length)return;UI.user=false;if(!anim)UI.free=1;try{tweenView(fitTarget(),anim?420:0)}finally{if(!anim)UI.free=0}}   // a loaded game or a new window size may zoom in: the old view means nothing there
 function zoomTile(k,anim){const m=measure(),[x,y]=unkey(k),ph=PHONE();
   if(innerWidth>=1024){camSpot(x,y,anim?380:0);return}   // PC: same scale at a placement, a pan only when the tile is off screen (follower spots are screen-sized)
-  const room=m.H-topSafe()-botSafe(),c=Math.min(Math.max(UI.view.s*100,Math.min(m.W*(ph?.64:.2),room*(ph?.55:.45),ph?270:220)),room-16);tweenView(focusView(x+.5,y+.5,c),anim?380:0)}   // phone: close up, or the follower spots cannot be told apart
+  const room=m.H-topSafe()-botSafe(),c=Math.min(Math.max(UI.view.s*100,Math.min(m.W*(ph?.64:.2),room*(ph?.55:.45),ph?270:220)),room-16);const v=focusView(x+.5,y+.5,c);if(plateTop()){const k=Math.min(c,room-BAR-16);v.s=k/100;v.x=m.W/2-(x+.5)*k;v.y=m.H-botSafe()-BAR-(y+1)*k}tweenView(v,anim?380:0)}   // phone: close up, or the follower spots cannot be told apart
 // ---------- camera follow (W426): frame the spots near the last tile, zoom in on the chosen spot, ease back out, follow the rival ----------
-const PHONE=()=>innerWidth<700;
-function topSafe(){const s=$('#status'),b=boardEl();if(!s||!b||!s.offsetHeight)return 76;const i=s.querySelector('.ins'),bt=Math.max(s.getBoundingClientRect().bottom,i?i.getBoundingClientRect().bottom:0);return Math.max(40,bt-b.getBoundingClientRect().top+8)}   // the instruction line can overflow the banner box
+const PHONE=()=>innerWidth<700,BAR=68;   // BAR: room for the buttons under the tile (placeBar)
+// the order line lies on the tray (portrait and laptop); on a phone on its side it stays at the top. plateTop: its upper edge on the board, 0 = it is at the top
+const SIDEWAYS=()=>matchMedia('(orientation:landscape) and (max-height:560px)').matches;
+function plateTop(){if(SIDEWAYS())return 0;const s=$('#status'),h=$('#hand'),b=boardEl().getBoundingClientRect(),low=h&&getComputedStyle(h).position==='absolute'?h.offsetHeight+18:0;return b.height-low-(s&&s.offsetHeight||64)-8}
+function topSafe(){if(plateTop())return 36;const s=$('#status'),b=boardEl();if(!s||!b||!s.offsetHeight)return 76;const i=s.querySelector('.ins'),bt=Math.max(s.getBoundingClientRect().bottom,i?i.getBoundingClientRect().bottom:0);return Math.max(40,bt-b.getBoundingClientRect().top+8)}   // the instruction line can overflow the banner box
 const LESSON_BAND=156;   // phone: the lesson card lives in the band just above the hand (lessons.js phoneSlot), so the camera frames the target above it
 function lessonBand(){return innerWidth<700&&window.GXST&&GXST.active&&GXST.active()?Math.max(LESSON_BAND,(($('.gxst-inslot.gxst-win,.gxst-inslot.gxst-fail')||{}).offsetHeight||0)+8):0}   // the closing card is taller
-function botSafe(){const h=$('#hand'),rc=$('#recentre'),rh=rc&&rc.offsetHeight&&getComputedStyle(rc).bottom!=='auto'?rc.offsetHeight+14:0;if(!h||getComputedStyle(h).position!=='absolute')return rh+lessonBand();return h.offsetHeight+18+rh+lessonBand()}   // keep glows clear of the Recentre button too
+function botSafe(){const pt=plateTop();if(pt)return measure().H-pt+lessonBand();const h=$('#hand'),rc=$('#recentre'),rh=rc&&rc.offsetHeight&&getComputedStyle(rc).bottom!=='auto'?rc.offsetHeight+14:0;if(!h||getComputedStyle(h).position!=='absolute')return rh+lessonBand();return h.offsetHeight+18+rh+lessonBand()}   // keep glows clear of the Recentre button too
 // the spots of an extra step can lie far apart on a big map: then the view takes those round the first one, the arrows lead to the others
 function nearCells(cells,c){const o=[],a=cells[0];for(const q of cells.slice().sort((p,q)=>Math.hypot(p[0]-a[0],p[1]-a[1])-Math.hypot(q[0]-a[0],q[1]-a[1]))){o.push(q);if(!fitsAt(o,c)){const x=o.pop();if(o.length<2)return [x];break}}return o}
-function frameCells(cells,cmin,cmax){if(G&&!['place','fig'].includes(G.step)&&cells.length>1&&!fitsAt(cells,cmin))cells=nearCells(cells,cmin);UI.camBot=botSafe();const m=measure();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+function frameCells(cells,cmin,cmax){if(innerWidth>=1024&&cmax!==PCMAX&&plateTop()&&G&&G.order.length>1&&!UI.free){   // laptop: a question about tiles that are in view, or fit with the whole valley, moves nothing
+    const v=UI.twTo||UI.view,q=v.s*100,B=measure().H-botSafe();if(cells.every(([x,y])=>x*q+v.x>=0&&(x+1)*q+v.x<=measure().W&&y*q+v.y>=36&&(y+1)*q+v.y<=B))return v;const pv=pcView();if(pv)return pv}
+  if(G&&!['place','fig'].includes(G.step)&&cells.length>1&&!fitsAt(cells,cmin))cells=nearCells(cells,cmin);UI.camBot=botSafe();const m=measure();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   if(innerWidth>=1024&&G&&G.order.length>1&&!UI.free){cmax=Math.min(cmax,UI.view.s*100);cmin=Math.min(cmin,cmax)}   // the board never zooms in by itself
-  const top=topSafe(),bot=botSafe(),aw=m.W-24,ah=m.H-top-bot-12,c=Math.max(cmin,Math.min(cmax,Math.min(aw/(x1-x0+1),ah/(y1-y0+1)))),s=c/100;return {s,x:m.W/2-(x0+x1+1)/2*100*s,y:top+ah/2-(y0+y1+1)/2*100*s}}
+  const top=topSafe(),bot=botSafe(),aw=m.W-24,ah=m.H-top-bot-12,c=reachCell(Math.max(cmin,Math.min(cmax,Math.min(aw/(x1-x0+1),ah/(y1-y0+1)))),cmin,x0,y0,x1,y1),s=c/100;return {s,x:m.W/2-(x0+x1+1)/2*100*s,y:plateTop()?m.H-bot-6-(y1+1)*100*s:top+ah/2-(y0+y1+1)/2*100*s}}
 function aimCells(){const last=unkey(G.order[G.order.length-1]);const g=UI.legal.filter(q=>q.r===UI.rot).map(q=>{let rk=0;try{rk=pvRank(prevCalc(q.x,q.y,UI.rot))}catch(e){}return {q,rk,d:Math.hypot(q.x-last[0],q.y-last[1])}}).sort((a,b)=>a.d-b.d);
   if(!g.length)return [last];let best=g[0];for(const e of g)if(e.rk>best.rk)best=e;const set=g.filter(e=>e.d<=2.3).slice(0,6);if(!set.length)set.push(g[0]);if(best.rk>0&&!set.includes(best))set.push(best);
   return set.map(e=>[e.q.x,e.q.y]).concat([last])}
@@ -131,9 +140,12 @@ const PCMAX=240;
 function pcView(){if(innerWidth<1024||!G||!G.order.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const k of G.order){const [x,y]=unkey(k);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const box=[[x0-1,y0-1],[x1+1,y1+1]];if(!fitsAt(box,GLOWMIN()))return null;return frameCells(box,GLOWMIN(),PCMAX)}
 function camValley(extra,around,ms){if(!G||!G.order.length)return;{const pv=pcView();if(pv){tweenView(pv,ms==null?600:ms);return}}tweenView(frameCells(valleyCells(extra,around),CAMMIN(),CAMMAX()),ms==null?600:ms)}
-function camAim(ms){if(!G||!myTurn('place')||UI.user||!G.order.length)return;{const pv=pcView();if(pv){tweenView(pv,ms==null?600:ms);return}}const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);
-  {const all=G.order.map(unkey).concat(gl),gm=GLOWMIN();if(!fitsAt(all,CAMMIN())&&fitsAt(all,gm)){tweenView(frameCells(all,gm,CAMMAX()),ms==null?600:ms);return}if(!fitsAt(all,gm)&&gl.length&&fitsAt(gl.concat([unkey(G.order[G.order.length-1])]),gm)){tweenView(frameCells(gl.concat([unkey(G.order[G.order.length-1])]),gm,CAMMAX()),ms==null?600:ms);return}}
-  const near=aimCells();const cells=valleyCells(gl);if(!near.slice(0,-1).some(q=>cells.some(c=>c[0]===q[0]&&c[1]===q[1]))){camValley(near,near[0],ms==null?600:ms);return}tweenView(frameCells(cells,CAMMIN(),CAMMAX()),ms==null?600:ms)}
+// a very long valley: the lit places decide, the view slides down until the farthest of them is within one look of the line (its far end may lie under the tray)
+function nearLit(v){const pt=plateTop(),c=v.s*100,L=UI.legal.map(q=>[(q.x+.5)*c+v.x,(q.y+.5)*c+v.y]);if(!pt||!L.length)return v;const m=measure(),R=PHONE()?345:670,lx=m.W/2-(PHONE()?50:80);
+  const need=Math.max(...L.map(([x,y])=>pt+30-Math.sqrt(Math.max(0,R*R-(x-lx)*(x-lx)))-y)),room=m.H-botSafe()-6-c/2-Math.max(...L.map(q=>q[1])),d=Math.min(need,room);return d>0?{s:v.s,x:v.x,y:v.y+d}:v}
+function camAim(ms){if(!G||!myTurn('place')||UI.user||!G.order.length)return;{const pv=pcView();if(pv){tweenView(nearLit(pv),ms==null?600:ms);return}}const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);
+  {const all=G.order.map(unkey).concat(gl),gm=GLOWMIN();if(!fitsAt(all,CAMMIN())&&fitsAt(all,gm)){tweenView(nearLit(frameCells(all,gm,CAMMAX())),ms==null?600:ms);return}if(!fitsAt(all,gm)&&gl.length&&fitsAt(gl.concat([unkey(G.order[G.order.length-1])]),gm)){tweenView(nearLit(frameCells(gl.concat([unkey(G.order[G.order.length-1])]),gm,CAMMAX())),ms==null?600:ms);return}}
+  const near=aimCells();const cells=valleyCells(gl);if(!near.slice(0,-1).some(q=>cells.some(c=>c[0]===q[0]&&c[1]===q[1]))){camValley(near,near[0],ms==null?600:ms);return}tweenView(nearLit(frameCells(cells,CAMMIN(),CAMMAX())),ms==null?600:ms)}
 function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x,sy=(y+.5)*c+UI.view.y,top=topSafe(),bot=botSafe();if(sx>=c*.5&&sx<=m.W-c*.5&&sy>=top+c*.5&&sy<=m.H-bot-c*.5){placeOverlay();return}tweenView(focusView(x+.5,y+.5,Math.max(c,CAMMIN())),ms==null?420:ms)}
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
@@ -187,7 +199,7 @@ function placeOverlay(){placeGhost();const m=measure(),pad=14;const cell=UI.view
   for(const el of $('#ov').children){const o=el._o;if(!o)continue;const [sx,sy]=toScreen(o.wx,o.wy);el.style.transform=`translate(${sx+o.dx}px,${sy+o.dy}px) translate(-50%,-50%)`;
     if(o.cull){const r=o.r||0;const vis=sx>pad+r&&sx<m.W-pad-r&&sy>pad+r+28&&sy<m.H-pad-r;el.style.visibility=vis?'':'hidden'}}
   // glows must lie fully inside the board so none is half cut off or under the bars
-  const c=UI.view.s*100;for(const g of $('#world').querySelectorAll('.glow')){const x=+g.dataset.x*c+UI.view.x,y=+g.dataset.y*c+UI.view.y;g.style.visibility=(x>=0&&y>=Math.max(34,topSafe()-2)&&x+c<=m.W&&y+c<=m.H-botSafe())?'':'hidden'}edgeArrows();spreadFigs();keepPops();layoutTags();layoutFlabs()}
+  const c=UI.view.s*100;for(const g of $('#world').querySelectorAll('.glow')){const x=+g.dataset.x*c+UI.view.x,y=+g.dataset.y*c+UI.view.y;g.style.visibility=(x>=0&&y>=Math.max(34,topSafe()-2)&&x+c<=m.W&&y+c<=m.H-botSafe())?'':'hidden'}edgeArrows();spreadFigs();placeBar();keepPops();layoutTags();layoutFlabs()}
 // R9: glows that do not fit on a small phone get an arrow at the board edge ("2 more"); a tap slides the view to them
 const EDGE_ARW={l:'\u25C0',r:'\u25B6',t:'\u25B2',b:'\u25BC'};
 function edgeArrows(){const bd=boardEl();if(!bd)return;let box=bd.querySelector('.gedges');if(!box){box=document.createElement('div');box.className='gedges';bd.appendChild(box)}
@@ -297,7 +309,18 @@ function capSpotsIn(){
     for(const m of ms.filter(m=>m.k===k)){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
       xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Farmer','Send a farmer to this field',()=>performMove(m,s))}}
   placeOverlay()}
-function renderHand(){const h=$('#hand');
+// ---------- the buttons of a step lie at the tile they belong to: Turn and Place here at the chosen square, Skip under the new tile ----------
+function renderHand(){const b=$('#spotbar'),h=$('#hand');if(b){const t=$('#hturn'),p=$('#hplace');if(t&&b.contains(t))$('#htile')?$('#htile').after(t):t.remove();if(p&&b.contains(p))h.appendChild(p);b.innerHTML=''}handInner();spotBar()}
+function spotBar(){let b=$('#spotbar');if(!b){b=document.createElement('div');b.id='spotbar';boardEl().appendChild(b)}if(!plateTop()||!G||G.over||UI.show)return;
+  if(myTurn('place')&&UI.sel){b._k=[UI.sel.x,UI.sel.y];for(const id of ['#hturn','#hplace']){const e=$(id);if(e)b.appendChild(e)}}
+  else if(myTurn('fig')){b._k=unkey(G.cur.k);const e=$('#hskip');if(e)b.appendChild(e)}
+  placeBar()}
+function placeBar(){const b=$('#spotbar');if(!b||!b.firstChild||!b._k)return;const m=measure(),c=UI.view.s*100,big=UI.tl[key(...b._k)]&&UI.tl[key(...b._k)].classList.contains('lift')?Math.max(c,170):c,[x,y]=toScreen((b._k[0]+.5)*100,(b._k[1]+.5)*100),w=b.offsetWidth,h=b.offsetHeight,g=big/2+6,T=topSafe(),B=m.H-botSafe();
+  const lit=[...document.querySelectorAll('#world .glow:not(.sel),#ov .fglow')].filter(e=>e.style.visibility!=='hidden').map(e=>e.getBoundingClientRect());let best=null;
+  for(const [px,py] of [[x-w/2,y+g],[x-w/2,y-g-h],[x+g,y-h/2],[x-g-w,y-h/2]]){const X=Math.max(6,Math.min(m.W-w-6,px)),Y=Math.max(T,Math.min(B-h,py)),off=Math.abs(X-px)+Math.abs(Y-py);   // the side that covers the fewest lit things and least of the square itself
+    const v=lit.reduce((a,r)=>a+Math.max(0,Math.min(X+w,r.right-m.L)-Math.max(X,r.left-m.L))*Math.max(0,Math.min(Y+h,r.bottom-m.T)-Math.max(Y,r.top-m.T)),0)+off*60;if(!best||v<best.v-1)best={v,X,Y}}
+  b.style.transform=`translate(${Math.round(best.X)}px,${Math.round(best.Y)}px)`}
+function handInner(){const h=$('#hand');
   if(UI.show&&!G.over){UI.handKey=null;h.classList.remove('hassel');h.innerHTML='<div class="slot" aria-hidden="true"></div>';return}
   if(G.over||!G.cur){h.innerHTML=`<div id="hinfo"><span class="big">Valley complete</span></div>`;return}
   const mine=myTurn(),c=PCOL[G.cur.p];
@@ -354,25 +377,25 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   else if(UI.step&&!myTurn()){tn=UI.step.tn;t=UI.step.t}
   else if(sc){tn='Scoring';t=c}
   else if(G.over){tn='Final count';t='Unfinished roads, towns and fields score.'}
-  else if(G.step==='rob'){tn=shortName(sideToAct());t='Where does the robber go?'}
+  else if(G.step==='rob'){tn=shortName(sideToAct());t='Choose who the robber stands beside.'}
   else if(G.cap&&(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend')){const s=sideToAct();
     if(!myTurn()){tn=shortName(s);t='Is in the capital.'}
-    else if(G.step==='capin'){tn='The capital';t='Rivals scored. Put a follower inside?'}
-    else if(G.step==='capov'){tn='The overseer';t='Where does he go? He blocks that quarter.'}
-    else if(G.step==='capout'){tn='The capital';t='Send help before it scores?'}
-    else {tn='The market opens';t='Send a farmer to a field?'}}
+    else if(G.step==='capin'){tn='The capital';t='Put a follower inside, or not.'}
+    else if(G.step==='capov'){tn='The overseer';t='Move him. He blocks that quarter.'}
+    else if(G.step==='capout'){tn='The capital';t='Send help, or stay.'}
+    else {tn='The market opens';t='Send a farmer, or stay.'}}
   else if(G.fair&&['fairk','throw','swapw','toss','grab'].includes(G.step)){const s=sideToAct(),mine=myTurn(),many=G.pl.filter(q=>q.human).length>1,nx=(s+1)%G.pl.length;
-    const L={fairk:['The fair','You pick the game.'],throw:['Your throw','Tap where you aim.'],swapw:['Swap?','Which follower takes the place?'],toss:['Throw to '+shortName(nx),'Stop past the middle.'],grab:['Catch it!','Stop in the green part.']}[G.step];
+    const L={fairk:['The fair','Pick a game.'],throw:['Your throw','Tap where you aim.'],swapw:['Swap?','Pick who takes the place.'],toss:['Throw to '+shortName(nx),'Stop past the middle.'],grab:['Catch it!','Stop in the green part.']}[G.step];
     if(mine){tn=many?shortName(s):L[0];t=G.step==='throw'?slingLine():L[1]}else{tn=shortName(s);t='Plays at the fair.'}}
-  else if(G.step==='bet'||G.step==='betw'){const mine=myTurn();tn=mine&&G.pl.filter(q=>q.human).length<2?'Wagers':shortName(sideToAct());t=!mine?'Thinks about a wager.':G.step==='bet'?'Lay a chip face down?':'Which one do the chips count for?'}
-  else if(G.mkt&&G.step==='mkt'){const s=sideToAct(),many=G.pl.filter(q=>q.human).length>1;if(!myTurn()){tn=shortName(s);t='Thinks about the market.'}else{tn=many?shortName(s):'The market city';t='Score, or send a follower?'}}
-  else if(G.step==='wplag'){tn=myTurn()?'The plague':shortName(sideToAct());t=myTurn()?'Which follower goes home?':'Takes a follower home.';if(myTurn()&&G.pl.filter(q=>q.human).length>1)tn=shortName(sideToAct())+': the plague'}
-  else if(G.fv&&G.step==='flea'){tn='The fever';t=myTurn()?'Which tile gets the flea?':'The fever spreads.'}
+  else if(G.step==='bet'||G.step==='betw'){const mine=myTurn();tn=mine&&G.pl.filter(q=>q.human).length<2?'Wagers':shortName(sideToAct());t=!mine?'Thinks about a wager.':G.step==='bet'?'Lay a chip, or not now.':'Pick what the chips count for.'}
+  else if(G.mkt&&G.step==='mkt'){const s=sideToAct(),many=G.pl.filter(q=>q.human).length>1;if(!myTurn()){tn=shortName(s);t='Thinks about the market.'}else{tn=many?shortName(s):'The market city';t='Score, or send a follower.'}}
+  else if(G.step==='wplag'){tn=myTurn()?'The plague':shortName(sideToAct());t=myTurn()?'Pick the follower who goes home.':'Takes a follower home.';if(myTurn()&&G.pl.filter(q=>q.human).length>1)tn=shortName(sideToAct())+': the plague'}
+  else if(G.fv&&G.step==='flea'){tn='The fever';t=myTurn()?'Tap a tile for the flea.':'The fever spreads.'}
   else if(G.ex&&G.ex.tr&&G.step==='fruit'){tn=myTurn('fruit')?'Fruit':shortName(sideToAct());t=myTurn('fruit')?'Pick one, or sell different kinds.':'Looks at the fruit.'}
   else if(G.ex&&G.ex.gi&&isGiftStep()){tn=myTurn()?'Gift':shortName(sideToAct());t=myTurn()?GIFT_LINE[G.step]:shortName(sideToAct())+' uses a gift.'}
   else if(G.ex&&G.ex.ms&&G.step==='msg1'){tn=shortName(sideToAct());t='Tap the follower to score.'}
   else if(G.ex&&G.ex.ms&&G.step==='msg'){tn=shortName(sideToAct());t='A message from the king.'}
-  else if(G.ex&&G.ex.sp&&G.step==='baz'){tn='The bazaar';t='Each player gets one tile.'}
+  else if(G.ex&&G.ex.sp&&G.step==='baz'){tn='The bazaar';t=!myTurn()?'Each player gets one tile.':G.baz&&G.baz.pick==null?'Pick a tile for sale.':G.baz&&G.baz.ask.length?'Bid more, or pass.':'Keep the tile, or sell it.'}
   else if(UI.tut&&UI.tutTile){tn='Learn';t='Tap the lit tile to go on.'}
   else if(G.cur){const me=myTurn();const p=P(G.step==='wyrm'?sideToAct():G.cur.p);tn=me&&G.pl.filter(q=>q.human).length<2?'Your turn':`${shortName(p.i)}’s turn`;   // several people: say who
     if(me&&c&&UI.cap.intro&&G.step==='place')t=c;
@@ -380,20 +403,20 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='place'&&UI.sel){let l='';try{l=prevCalc(UI.sel.x,UI.sel.y,UI.sel.r).line}catch(e){}t=(hintsOn()&&l&&!/^Nothing/.test(l)?l+' ':'')+'Place here, or turn the tile.'}
     else if(me&&G.step==='place'){const f=G.pl[G.cur.p].sup.f;t=(G.cur.bonus?'Extra turn! Place your tile.':isRiver(G.cur.t)?'Place it to continue the river.':'Place it on a yellow square.')+(f===0?' No followers left: just the tile.':f===1?' Last follower in hand.':'')}
     else if(me&&G.step==='wyrm'){tn='The wyrm';t='Step '+(7-G.wyr.mv.left)+' of 6. Tap an arrow.'}
-    else if(me&&G.step==='pre')t=validMoves(sideToAct()).some(m=>m.act==='draw')?'Draw a tile, or tap a hole for your abbey.':'Last chance for your abbey.';
+    else if(me&&G.step==='pre')t=validMoves(sideToAct()).some(m=>m.act==='draw')?'Draw a tile, or tap a hole for your abbey.':'Place your abbey now, or pass.';
     else if(me&&G.step==='cart'){tn='Your cart';t='Tap where the cart goes on.'}
     else if(me&&G.step==='keep'){tn='Small town';t='Make it a keep, or score it.'}
-    else if(G.step==='gold'){tn='Gold';t='Put a second bar on a tile beside it.'}
+    else if(G.step==='gold'){tn='Gold';t='Put a second bar beside it.'}
     else if(G.step==='land'){tn='Glider';t=`You flew ${G.cur.roll}. Choose where to land.`}
     else if(G.step==='sign'){tn='Field sign';t=!G.sq||G.sq.add==null?'Choose for all players.':G.sq.add===1?'Add a second follower beside one of yours.':'Take one of these home.';if(G.pl.filter(q=>q.human).length>1&&G.sq&&G.sq.ask&&G.sq.ask.length)tn=`Field sign: ${shortName(P(G.sq.ask[0]).i)}`}
     else if(me&&G.step==='flock'){tn='Your flock';t=`${flockSum(G.cur.p)} sheep. Draw again, or drive home?`}
-    else if(me&&G.step==='fig'&&UI.tun)t='Two of your tokens join two tunnel mouths.';
+    else if(me&&G.step==='fig'&&UI.tun)t='Put tokens on two tunnel mouths.';
     else if(me&&G.step==='fig'&&UI.crown)t='Put a follower on the wheel.';
     else if(me&&G.step==='fig'&&UI.prot&&figMoves(G.cur.p).some(m=>m.pr))t='Protected: 4 points here, 2 on the map.';
     else if(me&&G.step==='fig'&&UI.figK==='brn')t='Tap the corner for your granary.';
-    else if(G.step==='mage'){tn='Mage or witch';t='Mage: 1 more per tile. Witch: half the points.'}
-    else if(G.step==='ferry'){tn='Lay the ferry';t='Which two roads does it join?'}
-    else if(G.step==='fmove'){tn='Move the ferry?';t='You made this road longer.'}
+    else if(G.step==='mage'){tn='Mage or witch';t=me?'Place one of them.':'Places one of them.'}
+    else if(G.step==='ferry'){tn='Lay the ferry';t=me?'Pick two roads.':'Lays a ferry.'}
+    else if(G.step==='fmove'){tn='Move the ferry?';t=me?'Move it, or leave it.':'Thinks about the ferry.'}
     else if(me&&G.step==='fig'&&UI.figK==='bridge')t='Tap a tile for your bridge.';
     else if(me&&G.step==='fig'&&UI.figK==='lady')t='Tap the knight who goes home.';
     else if(me&&G.step==='fig'&&UI.figK==='spr')t='Tap a follower for the sprite.';
@@ -581,7 +604,7 @@ function initGestures(){const b=boardEl(),pt=new Map();let last=null;
   b.addEventListener('wheel',e=>{e.preventDefault();const r=b.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0015));UI.user=true},{passive:false})}
 // ---------- label layout (W426): no label ever overlaps another label, the turn strip or the Recentre button ----------
 function rectHit(a,b,g){g=g||0;return a.left<b.right+g&&b.left<a.right+g&&a.top<b.bottom+g&&b.top<a.bottom+g}
-function fixedRects(){const out=[];for(const s of ['#status','#recentre','#coach .cbub:not([hidden])','.gxh-bub']){const e=$(s);if(e&&e.offsetParent&&getComputedStyle(e).visibility!=='hidden')out.push(e.getBoundingClientRect())}for(const e of document.querySelectorAll('#ov .pop'))out.push(e.getBoundingClientRect());return out}
+function fixedRects(){const out=[];for(const s of ['#status','#spotbar','#recentre','#coach .cbub:not([hidden])','.gxh-bub']){const e=$(s);if(e&&e.offsetParent&&getComputedStyle(e).visibility!=='hidden')out.push(e.getBoundingClientRect())}for(const e of document.querySelectorAll('#ov .pop'))out.push(e.getBoundingClientRect());return out}
 // placement tags: on phones at most 3 (the best), the chosen spot's always; lower-ranked tags that would collide are dropped
 function layoutTags(){const gl=[...document.querySelectorAll('#world .glow')];if(!gl.length)return;const lim=PHONE()?3:6,taken=fixedRects();
   const list=gl.map(g=>({g,t:g.querySelector('.pvb'),rk:(g.classList.contains('sel')?1e4:0)+(g._rk||0)})).filter(o=>o.t);for(const o of list)o.t.classList.remove('off');
@@ -593,13 +616,14 @@ function layoutFlabs(){const fl=[...document.querySelectorAll('#ov .fglow')];if(
     for(const pos of ['b','t','r','l']){lb.dataset.pos=pos;const r=lb.getBoundingClientRect();if(r.left<bw.left+4||r.right>bw.right-4||r.bottom>bw.bottom-4||r.top<bw.top+4)continue;if(fixed.some(q=>rectHit(r,q,2))||taken.some(q=>rectHit(r,q,2))||spots.some(([o,q])=>o!==f&&rectHit(r,q,0)))continue;taken.push(r);ok=true;break}
     if(!ok){lb.dataset.pos='b';lb.classList.add('off')}}}
 // score pops never sit on the turn strip
-function keepPops(){const st=$('#status');if(!st||!st.offsetHeight)return;const sb0=st.getBoundingClientRect().bottom-boardEl().getBoundingClientRect().top+6;for(const e of $('#ov').querySelectorAll('.pop')){const o=e._o;if(!o)continue;const sb=sb0+e.offsetHeight/2,hw=e.offsetWidth/2+6,W=boardEl().clientWidth;const [sx,sy]=toScreen(o.wx,o.wy);const x=Math.max(hw,Math.min(W-hw,sx+o.dx)),y=Math.max(sb,sy+o.dy);if(x!==sx+o.dx||y!==sy+o.dy)e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}}
+function keepPops(){const st=$('#status');if(!st||!st.offsetHeight)return;const sb0=st.getBoundingClientRect().bottom-boardEl().getBoundingClientRect().top+6;for(const e of $('#ov').querySelectorAll('.pop')){const o=e._o;if(!o)continue;const sb=sb0+e.offsetHeight/2,hw=e.offsetWidth/2+6,W=boardEl().clientWidth;const [sx,sy]=toScreen(o.wx,o.wy);const x=Math.max(hw,Math.min(W-hw,sx+o.dx)),pt=plateTop(),y=pt?Math.max(e.offsetHeight/2+6,Math.min(pt-6-e.offsetHeight/2,sy+o.dy)):Math.max(sb,sy+o.dy);if(x!==sx+o.dx||y!==sy+o.dy)e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}}
 // ---------- boot ----------
 function boot(){UI.reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;initGestures();$('#menubtn').addEventListener('click',()=>openMenu());{let h=false;try{h=localStorage.getItem('rv_hints')==='1'}catch(e){}setHints(h)}{const b=document.createElement('button');b.id='rulesbtn';b.type='button';b.className='tbtn';b.setAttribute('aria-label','How to play');b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>';b.addEventListener('click',()=>{closeMenu();showRules()});$('#top').insertBefore(b,$('#menubtn'))}{const b=document.createElement('button');b.id='logbtn';b.type='button';b.className='tbtn';b.setAttribute('aria-label','Diary');b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';b.addEventListener('click',()=>{closeMenu();showLog()});$('#top').insertBefore(b,$('#menubtn'))}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeWin()}if((e.key==='r'||e.key==='R')&&myTurn('place'))rotate()});
   const camRefresh=()=>{if(!G||!G.order.length)return;if(myTurn('fig')&&!UI.user)zoomTile(G.cur.k,false);else if(myTurn('place')&&!UI.user){camAim(0);if(UI.sel)camSpot(UI.sel.x,UI.sel.y,0)}else if(!UI.user)refit(false);else placeOverlay();updateGhost()};
   let sk=document.documentElement.classList.contains('sk');new MutationObserver(()=>{const n=document.documentElement.classList.contains('sk');if(n!==sk){sk=n;setTimeout(camRefresh,60)}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});   // the painted tray can arrive after the game has started and is taller
-  if(window.ResizeObserver)new ResizeObserver(()=>{if(innerWidth>=1024&&G&&!UI.show&&Math.abs(botSafe()-UI.camBot)>4)camRefresh()}).observe($('#hand'));   // desktop: the tray floats over the table, so a taller tray means a new frame
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(innerWidth>=1024&&G&&!UI.show&&Math.abs(botSafe()-UI.camBot)>4)camRefresh()}).observe($('#hand'));
+  if(window.ResizeObserver)new ResizeObserver(()=>{const h=$('#hand').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');document.documentElement.style.setProperty('--dock',boardEl().offsetHeight-plateTop()+'px')}).observe($('#hand'));   // desktop: the tray floats over the table, so a taller tray means a new frame
   GXV.watch(camRefresh);window.addEventListener('gxst',()=>setTimeout(camRefresh,250));   // a lesson card opening or closing changes the free band (lessonBand)
   showStart()}
 for(const q of XPBOX)UI.setup[q.k]=XDONE.includes(q.k);

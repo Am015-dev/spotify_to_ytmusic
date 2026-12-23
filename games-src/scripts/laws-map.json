@@ -110,10 +110,10 @@
    "?Play now"
   ],
   "line": "#status .ins,#status",
-  "lit": ".glow,[aria-label^=\"Place follower\"],[aria-label*=\"follower here\"]",
+  "lit": ".glow,.fglow,.wstep",
   "can": "#hturn",
   "canIf": "!!UI.sel",
-  "go": "#hok,#hskip",
+  "go": "#hplace,#hskip,#habb,#hand .btn,.ferry-btn,.swapk,#baz button,#betp button,#capp button,#fairp button,#frup button,#gifp button,#mktp button,#msgp button,#robp button",
   "mine": "myTurn()",
   "move": "[G.turn]",
   "over": "!!G.over",

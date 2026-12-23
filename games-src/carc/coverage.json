@@ -988,6 +988,7 @@
    "name": "Crown and outlaw",
    "year": 2003,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Land tiles",
@@ -1500,6 +1501,7 @@
    "name": "Watch keeps and hostages",
    "year": 2006,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Land tiles with a tower base",
@@ -1821,6 +1823,7 @@
    "name": "Shrines, sieges and blank tiles (second publisher)",
    "year": 2008,
    "switch": "off by default",
+   "offered": false,
    "items": [
     {
      "what": "Shrine tiles (x12 again plus one crossroads)",
@@ -2423,6 +2426,7 @@
    "name": "Jubilee festival",
    "year": 2011,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Land tiles",
@@ -2546,6 +2550,7 @@
    "name": "Gliders",
    "year": 2012,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Land tiles",
@@ -2586,6 +2591,7 @@
    "name": "Royal messengers",
    "year": 2012,
    "switch": "off: not finished yet",
+   "offered": true,
    "items": [
     {
      "what": "Message tiles",
@@ -2715,6 +2721,7 @@
    "name": "River crossings by ferry",
    "year": 2012,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Lake tiles",
@@ -2779,6 +2786,7 @@
    "name": "Buried silver-and-gold",
    "year": 2012,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Gold tiles",
@@ -2842,6 +2850,7 @@
    "name": "The two spellcasters",
    "year": 2012,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Marked tiles",
@@ -2905,6 +2914,7 @@
    "name": "Toll thieves",
    "year": 2012,
    "switch": "on by default",
+   "offered": true,
    "items": [
     {
      "what": "Bag tiles",
@@ -3010,6 +3020,7 @@
    "name": "Compass roses",
    "year": 2012,
    "switch": "own start: off, the river stays on",
+   "offered": true,
    "items": [
     {
      "what": "Compass tiles",
