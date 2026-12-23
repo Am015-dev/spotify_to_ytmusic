@@ -98,6 +98,62 @@ button { font: inherit; }
 .gem { display: block; flex: none; width: 16px; height: 16px; margin: 3px; background: linear-gradient(135deg, #a8ecff, #2f9fd0 60%, #17628c); transform: rotate(45deg); border: 1.5px solid #14506f; border-radius: 3px; box-sizing: border-box; }
 .eternal .gem { width: calc(var(--w) * .4); height: calc(var(--w) * .4); margin: calc(var(--w) * -.24) 0 calc(var(--w) * .1); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(20,50,80,.5); }
 
+/* asleep = pale and grey, awake = red and on */
+.eternal.sleep .curse { opacity: .72; filter: saturate(.45); }
+.eternal.sleep .curse .no { filter: grayscale(1); }
+.eternal.woke.cursed .curse:not(.good, .once) { background: #b3261e; color: #fff; border-radius: 5px; }
+.eternal.woke.cursed .curse .no { filter: brightness(0) invert(1); }
+.eternal.woke.cursed .curse .cs.pr { fill: #fff; }
+.eternal.sleep.stir { box-shadow: 0 0 0 3px var(--gold), 0 2px 5px rgba(74,45,50,.42); }
+.stop { z-index: 7; height: calc(19px * var(--tz, 1)); display: grid; place-items: center; background: #b3261e; color: #fff; border-radius: 9px 9px 3px 3px; font: 700 calc(14.2px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; letter-spacing: -.02em; white-space: nowrap; pointer-events: none; }
+.stop svg { width: 14px; height: 14px; filter: brightness(0) invert(1); }
+
+/* what a move leads to: words in and beside the glowing space */
+.slot .say { font: 700 calc(15px * var(--tz, 1))/1.02 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; color: #7a5a34; text-align: center; letter-spacing: -.02em; }
+.slot .say small { display: block; font-size: calc(14.2px * var(--tz, 1)); }
+.slot .say .pz { width: 22px; height: 22px; fill: #5d3a94; }
+.slot.dead { border-color: #a4564a; background: #f6e1d6; } .slot.dead .say { color: #8a1f14; }
+.slot.tgt .say { color: #4a3206; }
+.slot.tgt.fill { background: #f2b90f; border: 3px solid #fff8e6; } .slot.tgt.fill .say { color: #2a1d12; }
+.slot.rs.tgt.dead { background: #f4c4b8; }
+.cue { z-index: 3; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 0 1px 0 3px; pointer-events: none; color: #4a3206; font: 700 calc(15px * var(--tz, 1))/1.04 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; letter-spacing: -.02em; background: #fff3cd; border-radius: 0 9px 9px 0; }
+.cue em { font-style: normal; } .cue.one { padding: 0; letter-spacing: -.045em; } .cue.one em { display: none; } .port .slot .say { letter-spacing: -.04em; }
+.cue.dead { color: #8a1f14; background: #fbe0d8; }
+.cue .dot { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; vertical-align: -3px; margin-left: 2px; } .cue .dot svg { width: 13px; height: 13px; fill: #fff; color: #fff; }
+.slot.held { align-items: start; padding-top: 4px; }
+.land .cue { font-size: calc(18px * var(--tz, 1)); gap: 3px; padding-left: 8px; } .land .cue .dot { width: 20px; height: 20px; } .land .slot .say { font-size: calc(17px * var(--tz, 1)); }
+.cue.plan.plan { align-self: start; justify-content: center; width: fit-content !important; height: 20px !important; margin-top: 12px; padding: 0 5px; border-radius: 6px; background: #fdf8ea; white-space: nowrap; color: var(--sc); font-size: calc(14.2px * var(--tz, 1)); z-index: 2; }
+
+/* the chain: fill a row, a Sleeper wakes, a Gem, a Star. The step we are at is lit */
+.chain { display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: var(--deep); font: 700 calc(15px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; letter-spacing: -.015em; white-space: nowrap; border-radius: 13px; background: rgba(255,250,240,.5); }
+.chain span { height: 100%; display: flex; align-items: center; gap: 2px; padding: 0 9px; border-radius: 13px; }
+.chain span.on { background: var(--plum); color: #fff8e6; }
+.chain .arr { flex: none; width: 13px; height: 13px; color: #86616a; }
+.land .chain { justify-content: center; gap: 14px; font-size: calc(17px * var(--tz, 1)); } .land .chain span { padding: 0 16px; }
+
+/* recipes: pay cards, get a Gem. Payable now = loud */
+.ghead { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; color: var(--deep); font: 700 calc(15px * var(--tz, 1))/1.05 'Alegreya Sans', sans-serif; letter-spacing: -.02em; pointer-events: none; }
+.ghead .gem { margin: 5px 0 0 4px; }
+.land .ghead { flex-direction: row; align-items: center; justify-content: center; gap: 5px; font-size: calc(18px * var(--tz, 1)); } .land .ghead .gem { margin: 0 0 0 6px; }
+.rec.rec:not(.f) { justify-content: center; padding: 0 3px; gap: 3px; text-align: center; } .rec.rec:not(.f) span { white-space: normal; line-height: 1; font-size: calc(15px * var(--tz, 1)); text-wrap: balance; }
+.rec.rec:not(.f) .star { margin: 0; }
+.rec.idle { background: rgba(255,250,240,.55); box-shadow: none; color: #5a4038; }
+.rec.can { background: #fff; box-shadow: 0 0 0 2.5px #2f9fd0, 0 2px 4px var(--shade); }
+.quiet { filter: saturate(.55); opacity: .8; }
+
+/* cards left = life */
+.seat .left { left: 6px; top: 19px; color: var(--dk); font: 400 calc(16px * var(--tz, 1))/18px 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; white-space: nowrap; }
+.port .seat .left.w { left: 62px; top: 0; line-height: 39px; font-size: calc(17px * var(--tz, 1)); } .port .seat:has(.left.w) .sname { line-height: 37px; }
+.land .seat .left { left: auto; right: 14px; top: 16px; font-size: calc(18px * var(--tz, 1)); line-height: 22px; }
+.seat .left.low { color: #a3201a; font-weight: 700; }
+.pile.mine .pn small { display: block; font: 700 calc(14.2px * var(--tz, 1))/.95 'Alegreya Sans', sans-serif; }
+.pile.mine.low { background: #b3261e; animation: low 1.4s ease-in-out 3; } .pile.mine.low .pn { color: #a3201a; }
+@keyframes low { 50% { box-shadow: 0 0 0 7px rgba(179,38,30,.35); } }
+@media (prefers-reduced-motion: reduce) { .pile.mine.low { animation: none; } }
+.tgt.soft { box-shadow: 0 0 0 2px var(--gold) !important; }
+.wcap { z-index: 1; text-align: center; color: #6b4a34; font: 700 calc(14.2px * var(--tz, 1))/16px 'Alegreya Sans', sans-serif; letter-spacing: -.03em; white-space: nowrap; pointer-events: none; background: #fdf8ea; border-radius: 4px; }
+.slot.wk { align-items: start; padding-top: 7px; } .slot.wk b { font-weight: 400; }
+
 /* seats */
 .seat { border-radius: 9px; background: var(--paper); border: 3px solid var(--sc); cursor: pointer; box-shadow: 0 3px 7px var(--shade); }
 .seat.active { box-shadow: 0 0 0 3px var(--gold), 0 3px 6px rgba(0,0,0,.35); }
@@ -106,7 +162,7 @@ button { font: inherit; }
 .land .seat .sname { left: 12px; top: 14px; font-size: calc(20px * var(--tz, 1)); }
 .pile { border-radius: 5px; box-shadow: 0 calc(var(--n) * 1px) 0 #d8c8a6, 0 calc(var(--n) * 1px + 2px) 4px rgba(74,45,50,.5); display: grid; place-items: center; cursor: pointer; }
 .pile .pn, .cnt, .favor em, .stone em { font: 700 calc(15px * var(--tz, 1))/1.2 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; background: #fff8e6; color: var(--dk); border-radius: 6px; padding: 0 3px; min-width: 9px; text-align: center; }
-.pile.mine .pn { font-size: 20px; padding: 2px 8px; }
+.pile.mine .pn { font-size: 26px; line-height: 1; padding: 3px 6px 5px; }
 .pile.mine.active { box-shadow: 0 0 0 3px var(--gold), 0 4px 6px rgba(0,0,0,.4); }
 .cnt { z-index: 3; box-shadow: 0 0 0 1.5px var(--dk); pointer-events: none; }
 .stone { position: absolute; border-radius: 50%; background: radial-gradient(circle at 26% 18%, rgba(255,255,255,.7) 0 6%, rgba(255,255,255,0) 17%), var(--sc); box-shadow: inset 0 -4px 6px rgba(0,0,0,.28), 0 0 0 2px #fff8e6, 0 3px 4px 2px rgba(74,45,50,.4); display: grid; place-items: center; box-sizing: border-box; font-style: normal; }
@@ -322,9 +378,6 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .frow { display: flex; gap: 10px; margin-top: 6px; }
 .fend .fbtn { width: 100%; height: 44px; padding: 0 2px; line-height: 1.05; font-size: calc(15px * var(--tz, 1)); }
 .port #bd.fg .line, #bd.fg.port .line { padding-right: 68px; box-sizing: border-box; }
-/* explained later: a little quieter, a touch still opens its sheet */
-#bd[data-st="1"] :is(.rec, .favor, .stone, .slot.cs):not(.tgt, .hl), #bd[data-st="2"] :is(.rec, .favor, .stone):not(.tgt, .hl), #bd[data-st="3"] :is(.favor, .stone):not(.tgt, .hl) { opacity: .78; }
-#bd .rec:has(.aim) { opacity: 1 !important; }
 /* the aim, on my first turn: everything that wins a Star */
 .starboard.aim { box-shadow: 0 0 0 3px #ffd35a, 0 0 16px #ffd35a; }
 .star.aim, .src.aim { filter: drop-shadow(0 0 5px #ffb300); } .src.aim .star svg, .star.aim svg { fill: #ffd35a !important; stroke: #7a4e00 !important; }
@@ -347,7 +400,6 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .win .edj-how { font-size: 17px; }
 .win.small.setup p { margin: 12px 0 6px; font-weight: 700; }
 .win.small.setup .edj-how { font-weight: 400; }
-.seat .slong { left: 122px; right: 8px; top: 22px; color: var(--dk); font-size: calc(17px * var(--tz, 1)); line-height: 1.2; }
 /* the short menu (GX.menuList) and its settings page: flat ground, words on one left edge */
 .gx-menu{display:grid;gap:10px}
 .gx-mi{appearance:none;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px 20px;border:2px solid #c99a6c;border-radius:12px;background:#fffaf0;box-shadow:none;color:#2a1d12;font:inherit;font-size:18px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}

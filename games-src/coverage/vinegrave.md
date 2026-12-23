@@ -344,42 +344,42 @@
 |---|---|---|---|
 | Market decks as in the box | adds: shuffled into its deck | not public: not written on the pages read |  |
 
-### Night and day temples (2025, off by default): not started
+### Night and day temples (2025, off by default: More for the table: New pieces, Night temple, Day temple (each alone or together)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Double-sided island board (night temple / day temple), larger | 1 | 0 | missing | BOOK |
-| Ruin tiles level 1 | 2 | 0 | missing: rewards not public | BOOK |
-| Deep ruin tiles level 2 | 2 | 0 | missing: rewards not public | BOOK |
-| Guardian tiles | 4 | 0 | missing: prices and gifts not public | BOOK |
-| Helper tiles | 8 | 0 | missing: skills not public | BOOK |
-| Idol tiles | 10 | 0 | missing: gifts not public | BOOK |
-| Day temple tiles (1, 5, 10 points) | 24 | 0 | missing | BOOK |
-| Research bonus tiles | 6 | 0 | missing | BOOK |
-| Lantern markers | 4 | 0 | missing | BOOK |
-| Dark tablets | 28 | 0 | missing | BOOK |
-| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 0 | missing | BOOK |
-| Crew goal cards (from x3) | 5 | 0 | missing | BOOK |
-| Card dividers | 4 | 0 | missing: storage only | BOOK |
+| Double-sided island board (night temple / day temple), larger | 1 | 1 | in | PHOTO |
+| Ruin tiles level 1 | 2 | 2 | in | PHOTO |
+| Deep ruin tiles level 2 | 2 | 2 | in | PHOTO |
+| Guardian tiles | 4 | 4 | in | PHOTO |
+| Helper tiles | 8 | 8 | in | PHOTO |
+| Idol tiles | 10 | 10 | in | PHOTO |
+| Day temple tiles (1, 5, 10 points) | 24 | 24 | in | PHOTO |
+| Research bonus tiles | 6 | 6 | in | PHOTO |
+| Lantern markers | 4 | 4 | in | PHOTO |
+| Dark tablets | 28 | 28 | in | PHOTO |
+| Solo rival tiles (2 temple tiles, 5 fierce from x3) | 7 | 7 | part: all 7 work by the book; the arrow on the back of the two temple tiles is not public, we gave the night tile left and the day tile right | BOOK |
+| Crew goal cards (from x3) | 5 | 5 | in | PHOTO |
+| Card dividers | 4 | 0 | ours: storage only; the program sorts the cards itself | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Base island board | replaces: replaced by the new board; old board stays in the box; new tracks are not to be used with x4 or x5 track overlays; made for leaders, hard without | missing |  |
-| Night: tablets | adds: 1 dark tablet per player on each dark supply space | missing |  |
-| Gaining a tablet | adds: dark tablet from the leftmost filled space, else a normal one; works as a tablet; spent ones refill right to left | missing |  |
-| Night: four ruins with a dark effect | adds: after digging, relocating or discovering there with a figure you may take it (not on remote activation) | missing |  |
-| Night: altars | adds: 5 altar places for artifacts; main action: with a dark tablet and a marker above the altar, pay the tablet under it: empty altar takes a row (or scholar shelf) artifact, may use it at once; filled altar uses its artifact; max 3 per player per altar | missing |  |
-| Night scoring | adds: unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points | missing |  |
-| Night supply values | adds: the points per supply space and per altar are printed on the board only | not public: rule book example shows -3/-4 and 2/3 only |  |
-| Temple tiles as in the box | replaces: day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players) | missing |  |
-| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more | missing |  |
-| All new idols usable | removes: day: two x5 idol kinds are removed | missing |  |
-| Day: secret passages | adds: 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player | missing |  |
-| Day: buying tiles | replaces: a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing | missing |  |
-| Day: tile power | adds: two day tiles make an extra idol slot (five normal gifts only, no minus points) | missing |  |
-| Temple arrival and rows | replaces: day scores the magnifier, notebook and lantern positions; tie: research plus tile points; row numbers on the board only | missing |  |
-| Day and night numbers | replaces: all track prices and points are on the board; not in the rule book text | not public: rule book mirror, publisher page |  |
-| Solo night | adds: one extra rival tile (11 in all): invoke the highest filled altar and/or put a row artifact (arrow) on the lowest empty altar below its magnifier; no minus points but majority points; 2-player set-up | missing |  |
-| Solo day | adds: one extra rival tile: takes the lowest temple tile on the track (1: then magnifier +1; 5: take; 10: first marks it and moves 2, later takes); enters a passage when arrow and position allow and then moves a lantern | missing |  |
-| Solo add-ons of x3 | combination: in this box; with the day temple, spare base tiles are needed for goal rewards; rambler snacks count as figures | missing |  |
-| With x4 / x5 | combination: leaders and new cards combine; track overlays do not (at own risk); Scholar may use the shelf on altars | missing |  |
+| Base island board | replaces: replaced by the new board; old board stays in the box; new tracks are not to be used with x4 or x5 track overlays; made for leaders, hard without | in | x7-test N1-N4 D1-D4 |
+| Night: tablets | adds: 1 dark tablet per player on each dark supply space | in | x7-test N7 |
+| Gaining a tablet | adds: dark tablet from the leftmost filled space, else a normal one; works as a tablet; spent ones refill right to left | in | x7-test N7 N8 |
+| Night: four ruins with a dark effect | adds: after digging, relocating or discovering there with a figure you may take it (not on remote activation) | in | x7-test N9 N10 |
+| Night: altars | adds: 5 altar places for artifacts; main action: with a dark tablet and a marker above the altar, pay the tablet under it: empty altar takes a row (or scholar shelf) artifact, may use it at once; filled altar uses its artifact; max 3 per player per altar | in | x7-test N11-N15 |
+| Night scoring | adds: unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points | in | x7-test N16 N17 |
+| Night supply values | adds: the points per supply space and per altar are printed on the board only | in | x7-test N16 N17 |
+| Temple tiles as in the box | replaces: day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players) | in | x7-test D6 D7 D18 |
+| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more | in | x7-test D2 |
+| All new idols usable | removes: day: two x5 idol kinds are removed | in | x7-test D3 |
+| Day: secret passages | adds: 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player | in | x7-test D13-D17 |
+| Day: buying tiles | replaces: a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing | in | x7-test D8-D10 |
+| Day: tile power | adds: two day tiles make an extra idol slot (five normal gifts only, no minus points) | in | x7-test D11 D12 |
+| Temple arrival and rows | replaces: day scores the magnifier, notebook and lantern positions; tie: research plus tile points; row numbers on the board only | in | x7-test D5 D16 D19 |
+| Day and night numbers | replaces: all track prices and points are on the board; read from the public board pictures | in | x7-test N4 N5 D4 D5 |
+| Solo night | adds: one extra rival tile (11 in all): invoke the highest filled altar and/or put a row artifact (arrow) on the lowest empty altar below its magnifier; no minus points but majority points; 2-player set-up | in | x7-test S1-S4 |
+| Solo day | adds: one extra rival tile: takes the lowest temple tile on the track (1: then magnifier +1; 5: take; 10: first marks it and moves 2, later takes); enters a passage when arrow and position allow and then moves a lantern | in | x7-test S1 S5-S8 |
+| Solo add-ons of x3 | combination: in this box; with the day temple, spare base tiles are needed for goal rewards; rambler snacks count as figures | in | x7-test S9 |
+| With x4 / x5 | combination: leaders and new cards combine; track overlays do not (at own risk); Scholar may use the shelf on altars | in | x7-test N15 D3 D17, rules-test x7all |
