@@ -300,12 +300,16 @@
     mut: [{ name: 'a card is pushed off screen', js: 'var st = document.createElement("style"); st.textContent = "html .mine .hand>.card:nth-child(9){margin-left:3000px!important}"; document.head.appendChild(st)' }],
     checks: [
       { kind: 'visible', sel: '.mine .hand .card', name: 'hand' },
-      { kind: 'fn', name: 'all 10 cards: whole on screen, centre not covered by a neighbour (so a tap hits that card), name text 13px+', fn: function () {
-        var cards = [].slice.call(document.querySelectorAll('.mine .hand>.card')), bad = [];
+      { kind: 'fn', name: 'the edge tab tells how many cards wait and leads to them', fn: function () { var hd = document.querySelector('.mine .hand'); if (!hd.classList.contains('scrolls')) return true; hd.scrollLeft = 0; var W = innerWidth, off = [].filter.call(hd.querySelectorAll('.card'), function (c) { return c.getBoundingClientRect().left >= W; }).length, b = document.querySelector('.mine .hmore'); if (!b || !GXS.vis(b)) return 'no tab'; var r = b.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!t || t.closest('.hmore') !== b) return 'tab covered'; return b.textContent.indexOf('+' + off) >= 0 || 'tab says ' + b.textContent + ', ' + off + ' cards wait'; } },
+      { kind: 'fn', name: 'all 10 cards: whole on one of the hand\'s pages, centre not covered (so a tap hits that card), name text 13px+', fn: function () {
+        var hd = document.querySelector('.mine .hand'), cards = [].slice.call(document.querySelectorAll('.mine .hand>.card')), bad = [], open = {};
         if (cards.length < 10) return 'only ' + cards.length + ' cards';
-        cards.forEach(function (c, i) { var r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 30);
-          if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) bad.push('#' + (i + 1) + ' off screen');
-          var t = document.elementFromPoint(x, y); if (!t || t.closest('.card') !== c) bad.push('#' + (i + 1) + ' covered at its centre');
+        var p = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left, per = hd.classList.contains('scrolls') ? Math.round(hd.clientWidth / p) : 10;   // a laptop shows all 10 at once; a phone turns pages of whole cards
+        for (var pg = 0; pg < Math.ceil(10 / per); pg++) { hd.scrollLeft = pg * per * p; cards.forEach(function (c, i) { var r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 30);
+          if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) return;
+          var t = document.elementFromPoint(x, y); if (t && t.closest('.card') === c) open[i] = 1; }); }
+        hd.scrollLeft = 0;
+        cards.forEach(function (c, i) { if (!open[i]) bad.push('#' + (i + 1) + ' on no page whole and free');
           var n = c.querySelector('.cn'); if (n && GXS.vis(n) && parseFloat(getComputedStyle(n).fontSize) < (document.querySelector('.mine .hand.rdfan2x,.mine .hand.rdfan') || !document.documentElement.classList.contains('ph') ? 12.9 : 12.4)) bad.push('#' + (i + 1) + ' name ' + getComputedStyle(n).fontSize); });
         return bad.length ? bad.slice(0, 4).join('; ') : true; } }
     ]

@@ -110,8 +110,10 @@ function spareFace(p){const used=new Set((G&&G.pl||[]).map(q=>String(q.nm||'').s
 function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;const ph=document.documentElement.classList.contains('ph');const n=hd.querySelectorAll(':scope>.card').length;if(!n)return;
   const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w);let ov=0;if(w<100){w=100;g=Math.floor((room-n*w)/Math.max(1,n-1));if(g<0){ov=g;g=0}}hd.style.setProperty('--rdhgap',g+'px');hd.style.setProperty('--rdhov',ov+'px')}  // PC: always one row (overlap a little past 100px)
   if(ph&&innerWidth>innerHeight)w=Math.min(w,Math.max(50,Math.floor((innerHeight-250)*.34)));  // phone landscape: cards sized to the free band under the board
-  // portrait phone: one row of cards big enough to read; more than fit scroll sideways, and a slice of the next card shows there are more
-  const row=ph&&innerHeight>=innerWidth;if(row)w=Math.min(innerHeight<600?84:innerHeight<700?100:124,n>3?Math.floor((room-3*gap)/3.2):124);
+  // portrait phone: one row of cards big enough to read, always whole: more than fit are pages (swipe, or the tab at the edge that says how many more)
+  const row=ph&&innerHeight>=innerWidth;if(row)w=innerHeight<600?84:innerHeight<700?100:124;
+  const per=innerWidth<350?2:3,paged=row&&n>per;if(paged){const p=Math.ceil((innerWidth-hd.getBoundingClientRect().left-4)/per);w=Math.min(w,innerWidth-40-(per-1)*p);hd.style.setProperty('--rdpg',p-w+'px')}  // the next page starts past the screen edge
+  hd.classList.toggle('paged',paged);
   const big=!ph&&innerWidth>=1700&&innerHeight>=1000;if(big)w=Math.min(205,Math.max(w,Math.floor((room-gap*(n-1))/n)));   // a big screen has the room for cards with their text
   hd.classList.toggle('rdrow',row);hd.classList.toggle('scrolls',row);hd.classList.toggle('rdtxt',row&&innerHeight>=700||big&&w>=150);
   hd.style.setProperty('--rdhw',w+'px');
@@ -120,7 +122,15 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to its tallest card
   const cs0=[...hd.querySelectorAll(':scope>.card')];hd.style.removeProperty('min-height');const cs=getComputedStyle(hd);
   const S=UI.places,tall=Math.max(...cs0.map(x=>x.offsetHeight),hd.querySelector('.gap')&&S.tall||0);if(S)S.tall=tall;   // an empty place does not lower the row
-  hd.style.minHeight=(tall+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px'}
+  hd.style.minHeight=(tall+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';rdMore(hd,paged)}
+// the tab at the right edge of a paged hand: how many cards wait there, tap = next page; on the last page it leads back to the first
+function rdMore(hd,on){let b=hd.parentElement.querySelector('.hmore');if(!on){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.type='button';b.className='hmore';hd.after(b);
+    b.onclick=()=>{const c=hd.children,p=c[1].offsetLeft-c[0].offsetLeft;hd.scrollTo({left:b.dataset.n>0?hd.scrollLeft+p*Math.round(hd.clientWidth/p):0,behavior:BF.motion()?'smooth':'auto'})};
+    hd.addEventListener('scroll',()=>rdMoreN(hd,b),{passive:true})}
+  b.style.top=hd.offsetTop+6+'px';b.style.height=hd.offsetHeight-12+'px';rdMoreN(hd,b)}
+function rdMoreN(hd,b){const R=hd.getBoundingClientRect(),n=[...hd.querySelectorAll(':scope>.card:not(.gap)')].filter(c=>c.getBoundingClientRect().left>R.right-20).length;if(b.dataset.n===String(n))return;
+  b.dataset.n=n;b.innerHTML=n?`<span>+${n}</span><span aria-hidden="true">›</span>`:'<span aria-hidden="true">‹</span>';b.setAttribute('aria-label',n?`${n} more card${n>1?'s':''}`:'Back to the first cards')}
 // the stage card: the full text (and a monster's Mishap), not the 7-word teaser
 function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
   let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}

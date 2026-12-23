@@ -4,7 +4,7 @@
   var booted = function () { return typeof G !== 'undefined' && typeof newGame === 'function' && typeof schedule === 'function' && typeof UI !== 'undefined'; };
   var q = function (s) { var b = document.querySelector(s); return b && !b.disabled && (b.offsetParent || getComputedStyle(b).position === 'fixed') && b.getBoundingClientRect().width > 3 ? b : null; };
   // the shared menu test's "board" surface (shell/gx-scenario.js): the play screen right after a game starts, tutorial tips on
-  GXS.boardOpen = function () { if (!booted()) return; window.AIDELAY = 400; try { GXH.setEnabled(true); } catch (e) { } newGame('vs', {}); var n = 0, iv = setInterval(function () { prepFix(); if (q('.bagb:not(.off)') || ++n > 40) clearInterval(iv); }, 250); };
+  GXS.boardOpen = function () { if (!booted()) return; window.AIDELAY = 400; try { GXH.setEnabled(true); } catch (e) { } UI.seed = 5; newGame('vs', {}); var n = 0, iv = setInterval(function () { prepFix(); if (q('.bagb:not(.off)') || ++n > 40) clearInterval(iv); }, 250); };
   // a plain 3-player game against the computer, coach off, then tap through (draw / stop / continue) until the market of day 2 opens
   function toMarket() {
     try { GXH.setEnabled(false); } catch (e) { }
@@ -79,12 +79,14 @@
       window.AIDELAY = 120; newGame('vs', {});
       return GXS.wait(function () { prepFix(); return q('.bagb:not(.off)') || q('.stopb:not(.off)'); }, 40000).then(function () {
         quiet(); var b = document.createElement('div'); b.className = 'gxh-bub on gxh-a-bottom'; b.id = 'arttail'; b.style.cssText = 'left:16px;top:45%';
-        b.innerHTML = '<i class="gxh-arr"></i><div class="gxh-tx">Tap the bag</div>'; document.body.appendChild(b); var m = document.createElement('div'); m.className = 'meter lo'; m.id = 'artmeter'; m.style.cssText = 'position:fixed;left:8px;top:120px;width:240px;z-index:99'; m.innerHTML = '<span class="mcells"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><b class="mboom"></b></span>'; document.body.appendChild(m); return new Promise(function (r) { setTimeout(r, 400); });
+        b.innerHTML = '<i class="gxh-arr"></i><div class="gxh-tx">Tap the bag</div>'; document.body.appendChild(b); return new Promise(function (r) { setTimeout(r, 400); });
       });
     },
     checks: [
-      art('Draw dish painted', '.bagwrap', 'btn-draw-c', null, 'sk-draw'),
-      art('chip track painted', '#artmeter .mcells', 'ui-chipbar', null, 'sk-chipbar'),
+      // the Draw button shows the painted bag itself (no dish behind it); the chip track is a wooden tray with carved round holes and the painted boom at its end
+      { kind: 'fn', name: 'Draw bag painted', fn: function () { var e = document.querySelector('#acts .bagb .bagwrap img.bagimg'); if (!e) return 'no bag picture on Draw'; var r = e.getBoundingClientRect(); return (e.complete && e.naturalWidth > 0 && r.width >= 40 && r.height >= 40 && +getComputedStyle(e).opacity === 1) || 'bag picture not painted'; } },
+      { kind: 'fn', name: 'chip track: carved round holes', fn: function () { var h = [].slice.call(document.querySelectorAll('.bdeck .meter .mcells > i')); if (h.length !== 7) return h.length + ' holes'; var bad = h.filter(function (e) { var r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width < 14 || Math.abs(r.width - r.height) > 2 || c.borderTopLeftRadius !== '50%' || c.boxShadow === 'none' || c.backgroundColor === getComputedStyle(document.querySelector('.bdeck .meter')).backgroundColor; }); return !bad.length || bad.length + ' holes not carved'; } },
+      art('boom at the end of the track painted', '.bdeck .meter .mboom', 'icon-boom-c', '::after', 'sk-boom'),
       art('bubble tail painted', '#arttail .gxh-arr', 'ui-bubble-tail', null, 'sk-tail'),
       { kind: 'text', sel: '#arttail .gxh-tx', re: /bag/i, name: 'bubble text readable' },
       { kind: 'fn', name: 'settings row painted', fn: function () { GX.show('setd'); var sm = document.querySelector('#setd [data-gx-page=settings]'); if (sm) sm.click(); var e = document.querySelector('#setbody .mrow'); if (!e) return 'no row'; var r = e.getBoundingClientRect(), c = getComputedStyle(e, '::before'); var ok = r.width > 4 && c.borderImageSource.indexOf('ui-row-c') >= 0 && GXSK.classes().indexOf('sk-row') >= 0; try { GX.close(); } catch (x) { } return ok || 'ui-row-c not painted'; } }
