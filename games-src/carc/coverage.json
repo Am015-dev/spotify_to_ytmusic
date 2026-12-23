@@ -1049,8 +1049,8 @@
      "rule": "With x17",
      "change": "A keep is not a finished town for the crown",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     }
    ]
@@ -1393,10 +1393,10 @@
     },
     {
      "rule": "With x17",
-     "change": "The wyrm cannot eat keep figures; the sprite may join one and scores as usual",
+     "change": "The wyrm cannot eat keep figures; the sprite may not stand in a keep (official clarification)",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
@@ -1566,7 +1566,7 @@
      "state": "part",
      "test": "x9-test.js, x11-test.js",
      "source": "BOOK",
-     "note": "all in except bridge followers and keeps (x17), shepherd (x34) and the capital (x5)"
+     "note": "all in except the capital (x5)"
     },
     {
      "rule": "With x41",
@@ -1744,8 +1744,8 @@
      "rule": "With x17",
      "change": "Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
@@ -2131,36 +2131,36 @@
     {
      "what": "Land tiles",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: bazaar",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: other",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Keeps",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bridges",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -2169,64 +2169,64 @@
      "rule": "Set-up",
      "change": "2-4 players 3 bridges and 3 keeps each; 5-6 players 2 and 2",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Edges must match",
      "change": "A road may run into a field if you bridge it on that turn",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "You may lay 1 bridge on the new tile or a tile touching it: both ends in field, straight across, 1 per tile, stays; counts as road, cuts no field or town",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Place a follower",
      "change": "On the new tile's bridge like a road",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Finished 2-tile town scores 4",
      "change": "Its owner may instead cover it with a keep and move the knight in; no points now",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "The first feature finished afterwards on the 6 squares round the keep (the two keep tiles and two beside each long side) pays its full value also to the keep owner, even if nobody stood there; the follower goes home; compulsory; several in one tile: keep owner picks; keeps can trigger each other",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Unpaid keep 0; a keep is worth 4 to farmers and cuts fields",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Draw",
      "change": "A bazaar tile: after your turn draw as many tiles as players (skip if too few left); left neighbour picks one and bids, others raise or pass once; picker buys from or sells to the top bidder; winner of a tile is out; last tile free; then place in order from the first buyer. No follower on the bazaar; an auctioned bazaar starts no new auction; scores may go below 0",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
@@ -2241,33 +2241,35 @@
      "rule": "With x2/x3/x11/x41",
      "change": "Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "x17-test.js",
+     "source": "BOOK",
+     "note": "all in except the showmaster (x41)"
     },
     {
      "rule": "With x3",
-     "change": "Finish the auction before the double turn",
+     "change": "The extra turn comes first, then the auction (the annotated rule book, clarified 2013)",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x7",
      "change": "A wyrm tile placed during an auction moves the wyrm at once",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x17-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x34/x41",
      "change": "Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "x17-test.js",
+     "source": "BOOK",
+     "note": "hills and vineyards; the circus is still to come"
     }
    ]
   },
@@ -3150,71 +3152,73 @@
     {
      "what": "Land tiles",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 18,
+     "state": "in",
+     "source": "BOOK",
+     "note": "8 faces from the public rules, 10 faces ours"
     },
     {
      "what": "of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "LIST"
     },
     {
      "what": "Flock tokens",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 1 sheep",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 2 sheep",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 3 sheep",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: 4 sheep",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "of these: wolf",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bag",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "the draw is random"
     },
     {
      "what": "Shepherds",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -3223,104 +3227,105 @@
      "rule": "Place a follower",
      "change": "Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Turn",
      "change": "When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Joined flocks",
      "change": "Wolf empties all; driving home pays every shepherd of the field the whole total",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Closed field",
      "change": "A field fully closed by roads and towns drives home at once",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Flocks still out score 0",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Draw a tile",
      "change": "A hill tile gets a second unseen tile under it (that tile is out of the game)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Majority",
      "change": "Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Monastery 9",
      "change": "+3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x2/x3/x11/x41",
      "change": "Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "state": "part",
+     "test": "x34-test.js",
+     "source": "BOOK",
+     "note": "all in; the showmaster is in the engine, his box is not offered yet"
     },
     {
      "rule": "With x7",
      "change": "Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x9",
      "change": "Shepherds cannot be captured",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x11",
      "change": "No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     },
     {
      "rule": "With x17",
      "change": "Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x34-test.js",
      "source": "BOOK"
     }
    ]

@@ -1131,3 +1131,13 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname, #wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname.wht-lw, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname.wht-lw { top: calc(var(--ch) - 65px) !important; height: 42px !important; }
 /* a window the lesson did not ask for: its bubble waits behind it */
 body.wh-table.wh-coached:has(.gx-drawer.on):not(:has(.gx-drawer.on .wht-liftgo)) #wh-coach:not([hidden]) { display: none !important; }
+.wh-big small.wh-withx{display:block;font-family:var(--body,inherit);font-size:var(--t2);font-weight:700;line-height:1.1}
+/* a phone on its side: a choice (twists, tasks, universities) gets the whole right column, nothing lies under it */
+#wht.wht-sl .wht-right:has(.wht-choicecard) > .wht-acts, #wht.wht-sl .wht-right:has(.wht-choicecard) .wht-hand, #wht.wht-sl .wht-right:has(.wht-choicecard) .wht-hpile, #wht.wht-sl .wht-right:has(.wht-choicecard) .wht-purse { display: none !important; }
+#wht.wht-sl .wht-right:has(.wht-choicecard) > .wht-dock { flex: 1 1 auto; overflow-y: auto; align-content: flex-start; }
+#wht.wht-sl .wht-dock > .wht-tray:has(.wht-choicecard) { flex: 0 0 100%; flex-wrap: wrap; gap: 4px; padding: 2px; box-sizing: border-box; }
+#wht.wht-sl .wht-dock > .wht-tray .wht-tok.wht-choicecard { flex: 0 0 100%; max-width: none; max-height: none; min-height: 44px; padding: 4px 6px; box-sizing: border-box; }
+#wht.wht-sl .wht-dock > .wht-tray .wht-tok.wht-choicecard small { font-size: var(--t1) !important; line-height: 1.1; }
+/* ... and the sentence stands above the log, never pushed out by it */
+#wht.wht-sl .wht-left > .wht-mat { order: -1; flex: none; margin: 0; } #wht.wht-sl .whm-racehd { padding-left: 100px; justify-content: space-between; } #wht.wht-sl .whm-aim { display: none; } #wht.wht-sl .whm-racehd .wht-stlab { width: auto; flex: none; }
+#wht.wht-sl .whm-race > .whm-racehd { padding: 0; margin-left: 60px; gap: 6px; } #wht.wht-sl .wht-dock > .wht-tray .wht-tok.wht-xtok { max-height: none; line-height: 1; padding: 3px 4px; }

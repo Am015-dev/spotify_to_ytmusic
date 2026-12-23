@@ -28,7 +28,7 @@ var E = (function () {
   function bagCount() { var t = 0; MF.COLS.forEach(function (x) { t += G.bag[x]; }); return t; }
   function log(s) { G.log.push(s); if (G.log.length > 60) G.log.shift(); }
 
-  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], three, refuge, echo, gift, side:'A'|'B'|'C'|'D', spirits:bool, ai:'easy'|'normal'|'hard', pockets, animals:[ids]}
+  // o = {np, humans|seats:[{name, ai, style, skill, look, aim}], three, refuge, echo, gift, side:'A'|'B'|'C'|'D', spirits:bool, ai:'easy'|'normal'|'hard', start:seat that begins, pockets, animals:[ids]}
   function newGame(o) {
     o = o || {};
     var np = o.np || 2, seats = [];
@@ -39,7 +39,7 @@ var E = (function () {
       ['style', 'skill', 'look', 'aim'].forEach(function (q) { if (s[q] !== undefined) seats[i][q] = s[q]; });   // journey rivals and goals only
     }
     G = { v: 1, np: np, solo: np === 1, side: o.side || 'A', spirits: !!o.spirits, bag: Object.assign({}, MF.BAG), central: [], deck: [], row: [], box: 0,
-      seats: seats, cur: 0, first: 0, turn: null, last: false, over: false, log: [], round: 1, result: null };
+      seats: seats, cur: o.start || 0, first: o.start || 0, turn: null, last: false, over: false, log: [], round: 1, result: null };
     var nsp = G.solo ? 3 : (o.pockets || 5);
     for (i = 0; i < nsp; i++) G.central.push(draw(3));
     var ids = o.animals ? o.animals.slice() : MF.CARDS.map(function (c) { return c.id; }), add = function (L) { L.forEach(function (c) { ids.push(c.id); }); };

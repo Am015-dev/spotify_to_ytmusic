@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   const W = +(process.env.TW || 375), H = +(process.env.TH || 667), b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
-  await pg.goto('file://' + require('path').resolve(process.argv[2] || 'twin-thrones.html') + '?seed=11'); await pg.waitForTimeout(600);
+  await pg.addInitScript(() => localStorage.setItem('tt_extras', '{}')); await pg.goto('file://' + require('path').resolve(process.argv[2] || 'twin-thrones.html') + '?seed=11'); await pg.waitForTimeout(600);
   const tap = async s => { const r = await pg.locator(s).first().boundingBox(); await pg.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); await pg.waitForTimeout(350); };
   await tap('[data-start="1"]'); await tap('[data-goalgo]');
   const settle = async () => { for (let k = 0; k < 40 && !(await pg.evaluate(() => !TT_TEST.U.narr && !TT_TEST.U.busy)); k++) await pg.waitForTimeout(150); await pg.waitForTimeout(450); };

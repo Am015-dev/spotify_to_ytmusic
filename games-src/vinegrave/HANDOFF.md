@@ -1,3 +1,9 @@
+# 23 Dec 2026: every box with public facts is in (base, x3, x4, x5, x7), switches off by default
+- Counts `coverage.json`, rules `EXPANSION-RULES.md` and `STORY5-RULES.md`, report `REVIEWS/publish/vinegrave-complete.md`.
+- Files: `data-x4/x5/x7.js` = pieces, `tale.js` = the second story (V.SAGA; its screens `boxes-s5.js`), `boxes*.js` = what the boxes add to the table, `pics-x*.js` = pictures. Rules live in engine.js ("box x4", "box x5", "box x7"). The night and day boards are whole boards: `V.CLIMBS.night/.day`.
+- Tests: `x3-test.js x4-test.js x5-test.js tale-test.js x7-test.js`; `rules-test.js <games> <from> <switch>`; `BOX=<switch> node balance.js`; `play-test.js phone|laptop|side <switch>` (real touches).
+- Open: the second story for two players together (needs a computer partner that shares a goal); the computer is weak in its chapters 3 and 6; the computer's "look at cards" question sees its shuffled deck; x1, x2, x6 wait for card facts.
+
 # 22 Dec 2026, late: the journey "Who Lights the Lamp?" replaces the 10-stage story
 - Design, story, stops, win rates: `JOURNEY.md`. Files: `campaign.json`, `journey-story.json`, `src/place.js`, `src/cast.js`, `src/journey.js`; rules of the stops: `applyTwist` / `stopGame` in engine.js; rivals j0 to j100: `dial` in ai.js.
 - Tests: `journey-test.js` (taps, four sizes), `play-test.js c1 c8 c15` (whole stops by touch), `story-shoot.js <folder>` (every line), `campsim.js 100` (win rates).

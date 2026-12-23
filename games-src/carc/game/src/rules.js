@@ -116,13 +116,55 @@ const PAGES=[
      ['line','Farmers joined to it later score 1 per town.'],
      ['line','At the end it pays its owner 4 per finished town. It stays all game.'],
      ['note','No farmer may go on a field with a granary.']]},
-    {id:'special',title:'Special cases',blocks:[
+    {id:'bridge',title:'Bridges',blocks:[
+      ['line','With up to four players each has three bridges and three keeps. With more players, two of each.'],
+      ['row',()=>xpSvg('bridge'),'Bridge','Once in your turn you may lay a bridge over a field, on your new tile or on a tile beside it. It carries a road across. Both ends must be field.'],
+      ['row',()=>xpSvg('bridge'),'It helps a tile fit','A road may run into a field when your bridge carries it on.'],
+      ['note','The field and the town under a bridge stay whole.']]},
+     {id:'keep',title:'Keeps',blocks:[
+      ['row',()=>xpSvg('keep'),'Keep','You finish a town of just two half-round tiles? Turn it into a keep instead of taking its points. Your follower stays inside.'],
+      ['line','The keep watches six squares: its two tiles and the two squares on either side of each.'],
+      ['line','The next finished road, town or priory that touches them pays you the same points, and your follower comes home.'],
+      ['note','A keep that never gets paid is worth nothing.']]},
+     {id:'bazaar',title:'Bazaars',blocks:[
+      ['line','After the turn that lays a bazaar tile, as many tiles are turned up as there are players.'],
+      ['line','The next player picks one and says a bid. The others may each bid higher once, or pass.'],
+      ['line','Then the picker pays the highest bidder and keeps the tile, or sells it to them for that bid. If nobody bids, the picker keeps it at his own bid, paid to nobody.'],
+      ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+      ['note','Too few tiles left? Then there is no bazaar. A bought bazaar tile starts no new one.']]},
+      {id:'shepherd',title:'Shepherd',blocks:[
+       ['row',()=>xpSvg('sheep'),'Shepherd','Instead of a follower, put your shepherd on a field of your new tile. A farmer may be there, another shepherd may not. Draw one sheep token at once.'],
+       ['line','When a later tile of yours makes his field bigger, choose: draw again, or drive the flock home.'],
+       ['line','Driving home pays 1 point for each sheep in the field. Every shepherd there gets the full sum and goes home.'],
+       ['row',()=>xpSvg('wolf'),'Wolf','You drew a wolf? All sheep of that field are lost, and all its shepherds go home.'],
+       ['line','A field closed all round drives home by itself.'],
+       ['note','Sheep still out at the end pay nothing. The bag holds 16 sheep tokens (1 to 4 sheep) and 2 wolves.']]},
+      {id:'hills',title:'Hills and vineyards',blocks:[
+       ['row',()=>xpSvg('hill'),'Hill','A tie for the most followers? A follower on a hill tile wins it, and scores alone. This works for towns, roads and fields.'],
+       ['line','Each hill tile hides one more tile under it. That tile is out of the game.'],
+       ['row',()=>xpSvg('vine'),'Vineyard','A finished priory pays 3 more points for each vineyard on the eight tiles round it.'],
+        ['note','An unfinished priory gets nothing for vineyards.']]},
+       {id:'circus',title:'Circus',blocks:[
+        ['row',()=>xpSvg('tent'),'Circus','The first ring tile gets the tent, with a hidden animal under it.'],
+        ['line','Someone lays the next ring tile? First finished towns, roads and priories score. Then the animal is shown.'],
+        ['line','Every follower on the tent tile or the eight tiles round it brings its owner the value of the animal, 1 to 7 points. The followers stay.'],
+        ['line','Then the tent moves to the new ring with a new animal.'],
+        ['note','The last animal scores once more at the end of the game. A ring ends roads and parts fields.']]},
+       {id:'acrobats',title:'Acrobats',blocks:[
+        ['row',()=>xpSvg('acro'),'Acrobats','Lay an acrobat tile, or any tile beside one, corners too. Then you may put a follower up there. Two stand below, the third goes on top.'],
+        ['line','Is a stack full? On a later turn anyone may score it instead of placing a follower. Each acrobat brings its owner 5 points and goes home.'],
+        ['note','At the end every acrobat still out brings 5 points. Only plain followers can be acrobats.']]},
+       {id:'showmaster',title:'Showmaster',blocks:[
+        ['row',()=>xpSvg('showmaster'),'Showmaster','He works like any follower, but not as an acrobat.'],
+        ['line','When his town, road, priory or field scores, you also get 2 points for each ring or acrobat tile on his tile and the eight round it. You get them even without the most followers.']]},
+
+      {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
    ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box and the abbey box are in.'],
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box, the hills box and the circus box are in.'],
    ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],

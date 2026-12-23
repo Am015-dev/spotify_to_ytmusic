@@ -23,7 +23,7 @@ if (require.main === module) (async () => {
     p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(url); await p.waitForSelector('#quickB');
     const tap = s => touch ? p.locator(s).first().tap() : p.locator(s).first().click();
-    await tap('#quickB'); await tap('#goB');
+    await tap('#quickB'); await tap('[data-act="xbase"]'); await tap('#goB');
     for (let r = 0; r < 3; r++) { await humanTurn(p, tap); console.log(name, 'turn', r + 1, 'ok'); }
     await p.waitForFunction(() => !G.seats[G.cur].ai && G.stage === 'pick');
     await p.evaluate(() => { WM.forceEnd(G); step(); });

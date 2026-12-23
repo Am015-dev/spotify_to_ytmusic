@@ -318,7 +318,7 @@
    "id": "x1",
    "name": "Dipping Bowl promo",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Dipping Bowl cards",

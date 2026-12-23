@@ -446,6 +446,7 @@
    "name": "Extra cards",
    "year": 2016,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Extra project cards (3 of them replace base cards and bring a tile)",
@@ -520,6 +521,7 @@
    "name": "Two more maps",
    "year": 2017,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Map boards",
@@ -586,6 +588,7 @@
    "name": "The sister planet",
    "year": 2017,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Project cards",
@@ -716,6 +719,7 @@
    "name": "Head start",
    "year": 2018,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Opener cards",
@@ -790,6 +794,7 @@
    "name": "Moon outposts",
    "year": 2018,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Project cards",
@@ -904,6 +909,7 @@
    "name": "The council",
    "year": 2019,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Event cards",
@@ -1106,6 +1112,7 @@
    "name": "Head start, second helping",
    "year": 2024,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Opener cards",
@@ -1180,6 +1187,7 @@
    "name": "The wide plain and the north sea",
    "year": 2024,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Map boards",
@@ -1312,6 +1320,7 @@
    "name": "The north flats and the southern heights",
    "year": 2024,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Map boards",
@@ -1381,6 +1390,7 @@
    "name": "Goals and prizes box",
    "year": 2024,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Goal tiles",
@@ -1430,6 +1440,7 @@
    "name": "The lone rival",
    "year": 2024,
    "switch": "off by default",
+   "offered": true,
    "items": [
     {
      "what": "Rival boards (per map)",

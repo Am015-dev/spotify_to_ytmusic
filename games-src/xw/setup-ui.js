@@ -39,7 +39,7 @@ document.addEventListener('keydown',e=>{if(!placing()||!UI.pl||!UI.plDraw||/INPU
   e.preventDefault();e.stopPropagation();UI.plDraw()},true);
 // ---- a barrel roll stops anywhere along the side: one ghost left, one right, and a slider for how far forward or back ----
 function rollUI(kit,s,opts,pick){const b=B(s),mx=Math.max(...rollOffsets(b));if(UI.rollK!==s.id+'|'+G.round){UI.rollK=s.id+'|'+G.round;UI.rollOff=0}
-  const at=d=>opts.filter(o=>o.dir===d).sort((x,y)=>Math.abs(x.sh-UI.rollOff)-Math.abs(y.sh-UI.rollOff))[0];const parts=[-1,1].map(d=>({d,line:kit.pathW([],'bfp ghost'),it:at(d)?kit.item(d<0?'⇠':'⇢','bfm w',{x:0,y:0,label:d<0?'Roll left':'Roll right'}):null})).filter(p=>p.it);
+  const kind=o=>o.far?'f':o.bk||0,kinds=[...new Set(opts.map(kind))];/* a long roll or a banked one has its own spot */const at=d=>opts.filter(o=>o.dir===d[0]&&kind(o)===d[1]).sort((x,y)=>Math.abs(x.sh-UI.rollOff)-Math.abs(y.sh-UI.rollOff))[0];const parts=[-1,1].flatMap(d=>kinds.map(v=>[d,v])).map(d=>({d,line:kit.pathW([],'bfp ghost'),it:at(d)?kit.item((d[0]<0?'⇠':'⇢')+(d[1]===1?'↗':d[1]===-1?'↘':''),'bfm w',{x:0,y:0,label:(d[0]<0?'Roll left':'Roll right')+(d[1]==='f'?', far':d[1]?', banking':'')}):null})).filter(p=>p.it);
   const draw=()=>{for(const p of parts){const o=at(p.d),c=corners(o.p,b);p.line.pts=c.concat([c[0]]);p.it.x=o.p.x;p.it.y=o.p.y}const l=document.querySelector('.rollrow b');if(l)l.textContent=UI.rollOff?`${Math.abs(UI.rollOff)} mm ${UI.rollOff>0?'forward':'back'}`:'level'};
   for(const p of parts)p.it.el.addEventListener('click',e=>{e.stopPropagation();pick(at(p.d))});
   kit.setHint('Slide it, then tap a side');draw();
@@ -76,9 +76,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='open')UI.msn=true;else if(a==='x')UI.msn=false;else if(a==='side0'||a==='side1')L.side=+a[4];else if(a==='big'||a==='small')L.big=a==='big';else if(MISSIONS[a]){startMission(a);return}render()});
 // ---- what you fly in Play: one tap on the title. The ready squadrons, every ship class, or your own ----
 function fleetCount(all){const P=Object.keys(PILOTS).filter(k=>!PILOTS[k].tk&&(all||!PILOTS[k].ex));return {ships:new Set(P.map(k=>PILOTS[k].ship)).size,pilots:P.length,ups:Object.keys(UPGRADES).filter(u=>all||!UPGRADES[u].ex).length}}
-const FLEETS=[['ready','Ready squadrons',()=>UI.fac.every(f=>READY[f])?`${READY[UI.fac[0]].length} ships against ${READY[UI.fac[1]].length}`:'100 points'],['all','All ships'],['custom','Build my squadron','100 points']];
+const FLEETS=[['ready','Ready squadrons',()=>UI.fac.every(f=>readyOf(f,UI.ex))?`${readyOf(UI.fac[0],UI.ex).length} ships against ${readyOf(UI.fac[1],UI.ex).length}`:'100 points'],['all','All ships'],['custom','Build my squadron','100 points']];
 function fleetNow(){return UI.size==='ready'||UI.size==='custom'?UI.size:UI.size==='std'?'all':''}
 function fleetHTML(){const now=fleetNow();return `<div class="row fleet" role="group" aria-label="What you fly">${FLEETS.map(([k,n,d])=>{const c=fleetCount(k==='all');return `<button class="btn ${now===k?'on':''}" data-fleet="${k}" aria-pressed="${now===k}">${n}<small>${typeof d==='function'?d():d||`${c.ships} classes, ${c.pilots} pilots`}</small></button>`}).join('')}</div>`}
+// the ready squadrons can come from any expansion that is on (READYX, filled by the box files)
+function readyRow(){const l=EXPS.filter(e=>UI.ex[e.k]&&READYX[e.k]);if(UI.size!=='ready'||!l.length)return '';const now=UI.ex[UI.ex.ready]&&UI.ex.ready||'';return `<h3>Ready squadrons from</h3><div class="row">${[{k:'',n:'The base box'}].concat(l).map(e=>`<button class="btn ${now===e.k?'on':''}" data-ready="${e.k}" aria-pressed="${now===e.k}">${esc(e.n)}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ready]');if(!b)return;sfx('click');if(b.dataset.ready)UI.ex.ready=b.dataset.ready;else delete UI.ex.ready;saveSetup();render()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fleet]');if(!b)return;const k=b.dataset.fleet;sfx('click');UI.size=k==='all'?'std':k;if(k==='all')for(const w of EXPS)UI.ex[w.k]=true;if(k==='custom'){UI.squads=UI.squads||[[],[]];UI.build=0}saveSetup();render()});
 // ---- team play on one screen: whose ships are these? ----
 const sharedScreen=()=>!!G&&!(typeof NET!=='undefined'&&NET.on)&&(bothHuman()||[0,1].some(k=>isHuman(k)&&seatsOf(k)>1));
