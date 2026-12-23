@@ -79,13 +79,14 @@
     setTimeout(function () { if (d.parentNode) d.remove(); }, 1800);
   }
   // the caption line on the table: what just happened, in words; the normal prompt comes back when it has been read
-  function note(t, ms) { UI.note = { t: t, until: Date.now() + ms }; var n = document.querySelector('.w7now'); if (n) n.textContent = t; clearTimeout(note.t); note.t = setTimeout(function () { UI.note = null; var g = G(), m = document.querySelector('.w7now'); if (m && g && g.scr === 'battle') m.textContent = UI.prompt || ''; }, ms); }
+  function thenSay(t) { var g = G(), b = g && g.scr === 'battle' && g.b; return b && b.ph === 'p' && !b.pk && !b.dw && !UI.busy && !UI.rolling && UI.sel === -1 ? t + (UI.anyOk ? ' Tap a card.' : ' Tap End turn.') : t; }   // while a result is still being read, the line already says what comes next
+  function note(t, ms) { UI.note = { t: t, until: Date.now() + ms }; var n = document.querySelector('.w7now'); if (n) n.textContent = thenSay(t); clearTimeout(note.t); note.t = setTimeout(function () { UI.note = null; var g = G(), m = document.querySelector('.w7now'); if (m && g && g.scr === 'battle') m.textContent = UI.prompt || ''; }, ms); }
   function nameOf(w) { var g = G(), i = +String(w).slice(1), o; if (!g) return ''; if (w[0] === 'h') { o = g.hs[i]; return o ? D.H[o.k].name.split(' ')[0] : ''; } o = g.b ? g.b.en[i] : UI.lastEn && UI.lastEn[i]; return o ? D.ENEMIES[o.id].name : 'The foe'; }
   function evWords(f) {
     var w = nameOf(f.w || ''), hp = f.n - f.b, hits = f.hits > 1 ? f.hits + ' hits: ' : '';
     switch (f.k) {
-      case 'dmg': if (f.x === 'poison') return 'Poison: ' + w + ' loses ' + f.n + ' HP.'; return hp <= 0 ? w + ': Block stops all ' + f.n + '.' : hits + (UI.lastCard && !hits ? UI.lastCard + ': ' : '') + w + ' loses ' + hp + ' HP' + (f.b ? ', Block stops ' + f.b : '') + (f.y ? ' (' + (f.hits > 1 ? 'each ' : '') + f.y + ')' : '') + '.';
-      case 'hitme': if (/^(spikes|burn|wrath|enraged|price|beat)$/.test(f.x)) return ({ spikes: 'Spikes', burn: 'Burn', wrath: 'Wrath', enraged: 'Its rage', price: 'The price', beat: 'Its heartbeat' })[f.x] + ': ' + w + ' takes ' + f.n + '.'; return hp <= 0 ? w + ' loses no HP. Block stops all ' + f.n + '.' : hits + w + ' loses ' + hp + ' HP' + (f.b ? ', Block stops ' + f.b : '') + (f.y ? ' (' + (f.hits > 1 ? 'each ' : '') + f.y + ')' : '') + '.';
+      case 'dmg': if (f.x === 'poison') return 'Poison: ' + w + ' loses ' + f.n + ' HP.'; return !f.n ? w + ' loses no HP.' : hp <= 0 ? w + ': Block stops all ' + f.n + '.' : hits + (UI.lastCard && !hits ? UI.lastCard + ': ' : '') + w + ' loses ' + hp + ' HP' + (f.b ? ', Block stops ' + f.b : '') + (f.y ? ' (' + (f.hits > 1 ? 'each ' : '') + f.y + ')' : '') + '.';
+      case 'hitme': if (/^(spikes|burn|wrath|enraged|price|beat)$/.test(f.x)) return ({ spikes: 'Spikes', burn: 'Burn', wrath: 'Wrath', enraged: 'Its rage', price: 'The price', beat: 'Its heartbeat' })[f.x] + ': ' + w + ' takes ' + f.n + '.'; return hp <= 0 ? w + ' loses no HP.' + (f.n ? ' Block stops all ' + f.n + '.' : '') : hits + w + ' loses ' + hp + ' HP' + (f.b ? ', Block stops ' + f.b : '') + (f.y ? ' (' + (f.hits > 1 ? 'each ' : '') + f.y + ')' : '') + '.';
       case 'blk': return w + ' gains ' + f.n + ' Block.';
       case 'heal': return w + ' heals ' + f.n + ' HP.';
       case 'buff': return f.x === 'str' ? (f.n ? w + ' gains ' + f.n * D.SCALE + ' Strength: +' + f.n * D.SCALE + ' per hit.' : w + ' doubles its Strength.') : f.x === 'spikes' ? w + ' grows spikes: attack it and lose ' + f.n + ' HP.' : f.x === 'nrg' ? w + ' gains ' + f.n + ' energy.' : f.x === 'mir' ? w + ' gains ' + f.n + ' Miracle' + (f.n > 1 ? 's' : '') + '.' : f.x === 'shiv' ? w + ' gains ' + f.n + ' Shiv' + (f.n > 1 ? 's' : '') + '.' : f.x === 'buffer' ? w + ': the spare heart takes the hit.' : 'This Power stays in play.';
@@ -293,7 +294,7 @@
     if (g.scr === 'map') { txt = g.at < 0 ? 'Aim: beat ' + D.ENEMIES[g.boss].name + ' at the top. Pick a room.' : 'Pick a ringed room.'; ttl = 'Climb'; }
     else if (g.scr === 'battle') {
       var b = g.b, ch = g.hs[b.pk ? b.pk.h : b.cur >= 0 ? b.cur : 0]; ttl = b.ph === 'p' ? 'Your turn' : 'Enemy turn';
-      var anyOk = b.ph === 'p' && ch.hand.some(function (c) { return E.canPlay(ch, c) && (E.cost(ch, c) <= ch.en || E.eff(c).cost === 'X'); });
+      var anyOk = b.ph === 'p' && ch.hand.some(function (c) { return E.canPlay(ch, c) && (E.cost(ch, c) <= ch.en || E.eff(c).cost === 'X'); }); UI.anyOk = anyOk;
       if (b.dw) txt = 'The die shows ' + b.die + '. Change it or keep it.'; else if (b.pk) txt = pickSay(g); else if (b.ph !== 'p') txt = UI.cap || 'Enemy turn. Tap to speed up.';
       else if (UI.rolling) txt = UI.cap;
       else if (UI.sel === 's') txt = 'Tap a foe to throw a Shiv.'; else if (UI.sel >= 0 && needTarget()) txt = b.en.filter(function (e) { return !e.dead; }).length < 2 ? 'Tap ' + E.eff(ch.hand[UI.sel]).name + ' again to play it.' : (E.eff(ch.hand[UI.sel]).row ? 'Tap a foe: its whole row is hit by ' : 'Tap a foe for ') + E.eff(ch.hand[UI.sel]).name + '.';
@@ -306,7 +307,7 @@
     else if (g.scr === 'shop') { txt = 'Tap an item, then Buy.'; ttl = 'Shop'; }
     else if (g.scr === 'event') { txt = g.evn.res ? 'Tap Continue.' : (g.hs.length > 1 ? D.H[g.hs[g.evn.who].k].name.split(' ')[0] + ': choose one.' : 'Choose one.'); ttl = g.evn.start ? 'Blessing' : 'Event'; }
     else if (g.scr === 'over') { txt = g.won ? 'You won this climb.' : 'This climb is over.'; ttl = 'Result'; }
-    if (g.scr !== 'battle' && g.td.length) txt = tdSay(g); m.textContent = txt; t.textContent = ttl; UI.prompt = txt; if (UI.sel >= 0) UI.note = null; var nw = document.querySelector('.w7now'); if (nw) nw.textContent = UI.note && Date.now() < UI.note.until ? UI.note.t : txt;   // R7: the same one-line prompt on the phone stage var ap = document.getElementById('game'); if (ap) ap.classList.toggle('ec-over', g.scr === 'over');
+    if (g.scr !== 'battle' && g.td.length) txt = tdSay(g); m.textContent = txt; t.textContent = ttl; UI.prompt = txt; if (UI.sel >= 0) UI.note = null; var nw = document.querySelector('.w7now'); if (nw) nw.textContent = UI.note && Date.now() < UI.note.until ? thenSay(UI.note.t) : txt;   // R7: the same one-line prompt on the phone stage var ap = document.getElementById('game'); if (ap) ap.classList.toggle('ec-over', g.scr === 'over');
   }
   var NODEHINT = { m: function () { return 'fight: card'; }, e: function () { return 'hard: relic, card'; }, r: function () { return 'heal ' + E.restHeal(G().hs[0]); }, s: function () { return 'shop: ' + G().gold + ' gold'; }, v: function () { return 'event'; }, t: function () { return 'free relic'; }, b: function () { return 'boss'; } };   // W420
   var NODEL = { m: 'Fight', e: 'Elite', r: 'Rest', s: 'Shop', v: 'Event', t: 'Chest', b: 'Boss' };
@@ -643,7 +644,7 @@
       var pk = h('div', 'picks'); r.cards[hi].forEach(function (id, i) { var c = cardEl({ id: id, u: r.up ? 1 : 0 }); c.setAttribute('data-pick', i); c.classList.add('w4rw'); if (D.CARDS[id].rar === 'r') (c.querySelector('.cart') || c).appendChild(h('span', 'w4vt', 'rare')); on(c, function () { if (!tutOk({ type: 'tap', w: 'pick', i: i })) return; UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = '\u2713 ' + D.CARDS[id].name + ' added to your deck.'; E.performMove({ t: 'pick', h: +hi, i: i }); render(); }); pk.appendChild(c); }); s.appendChild(pk); var kr = kwBox(r.cards[hi].map(function (id) { return { id: id, u: r.up ? 1 : 0 }; })); if (kr) s.appendChild(kr);
       act.appendChild(on(h('button', 'btn alt', 'Skip the card'), function () { UI.rwNote = UI.rwNote || {}; UI.rwNote[rk + ':' + hi] = 'Card skipped: your deck stays lean.'; E.performMove({ t: 'skip', h: +hi }); render(); }));
     });
-    var lv = on(h('button', 'btn' + (Object.keys(r.cards).some(function (hi) { return !r.took['c' + hi]; }) ? ' alt' : ''), asked || (r.relics && !r.took.relic) ? 'Leave the rest' : 'Continue'), function () { E.performMove({ t: 'leave' }); render(); }); lv.id = 'leave'; if (!asked && !(r.relics && !r.took.relic)) s.appendChild(h('div', 'sub say1', 'Done here. Tap Continue.')); if (g.hs.length === 1 || !asked) act.appendChild(lv); s.appendChild(act);
+    var lv = on(h('button', 'btn' + (Object.keys(r.cards).some(function (hi) { return !r.took['c' + hi]; }) ? ' alt' : ''), asked || (r.relics && !r.took.relic) ? 'Leave the rest' : 'Continue'), function () { E.performMove({ t: 'leave' }); render(); }); lv.id = 'leave'; if (!asked && !(r.relics && !r.took.relic)) act.appendChild(h('div', 'sub say1', 'Done here. Tap Continue.')); if (g.hs.length === 1 || !asked) act.appendChild(lv); s.appendChild(act);
     hud(); app.appendChild(s);
   }
   // W420: one-line fight rating + reward value tags
