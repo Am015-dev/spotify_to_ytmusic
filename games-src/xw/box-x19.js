@@ -60,7 +60,7 @@ addBox('x19',{
 Object.assign(CONDN,{omen:{n:'Dark Omen',t:'A Pilot damage card waits: it is dealt with the next crit.'},faith:{n:'Blind Faith',t:'No focus tokens for defence. After spending focus to attack, 1 hit cannot be cancelled. Gone at the end of the round.'},
   pinned:{n:'Pinned Down',t:'1 attack die fewer against every ship but the one that pinned it.'},debt:{n:'Unpaid Debt',t:'Against the ship with Old Score, 1 focus result may become a crit.'}});
 // ---- Dark Omen: the card is picked now and dealt with the next faceup card ----
-function darkOmen(t,by,k){const ids=G.deck.map((c,i)=>i).filter(i=>DAMAGE[G.deck[i]].tr==='Pilot');const kinds=[...new Set(ids.map(i=>G.deck[i]))];const old=G.ships.flatMap(s=>s.conds||[]).find(c=>c.k==='omen');if(old&&old.c){unhold(old.c);G.disc.push(old.c)}
+function darkOmen(t,by,k){if(t.huge)return k();/* a huge ship has damage decks of its own */const ids=G.deck.map((c,i)=>i).filter(i=>DAMAGE[G.deck[i]].tr==='Pilot');const kinds=[...new Set(ids.map(i=>G.deck[i]))];const old=G.ships.flatMap(s=>s.conds||[]).find(c=>c.k==='omen');if(old&&old.c){unhold(old.c);G.disc.push(old.c)}
   const go=c=>{if(c){G.deck.splice(G.deck.indexOf(c),1);hold(c);shuffle(G.deck)}giveCond(t,'omen',by.id,{c:c||null});k()};if(!kinds.length)return go(null);
   if(isHuman(by.side))return ask(by.side,'omen','Dark Omen',`Which damage card waits for ${t.name}?`,kinds.map(c=>({k:c,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),go);go(kinds.sort((a,b)=>critRank(b)-critRank(a))[0])}
 on('dealt',(c,d)=>{const x=hasCond(d,'omen');if(c||!x||!x.c)return c;dropCond(d,'omen');mark('omendealt');lg(d.side,`The omen comes true for ${sname(d)}.`);return x.c});
