@@ -1,14 +1,14 @@
 // ===== Playable pass (W386, 7 Nov 2026): a newcomer can follow every turn. Presentation only, the rules never change. =====
 // 1) every die says what it is (word under the face)   2) a big "Your turn" / "<Rival>'s turn" banner when the turn changes
-// 3) the one line on the board says what to do now, with the roll number   4) a rival's turn reads as short captions, one per step
+// 3) the one line on the board says what to do now (the Roll button counts the rolls)   4) a rival's turn reads as short captions, one per step
 (function () {
   const $ = id => document.getElementById(id);
   const quiet = () => { try { return typeof tutOn === 'function' && tutOn() } catch (e) { return false } };
   // ---- 1) dice captions
-  const LAB = { '1': 'STAR', '2': 'STAR', '3': 'STAR', E: 'ENERGY', H: 'HEAL', C: 'HIT', C2: 'HIT ×2', E2: 'ENERGY ×2', O: 'OUCH' };
+  const LAB = { E: 'ENERGY', H: 'HEART', C: 'CLAW', C2: 'CLAW ×2', E2: 'ENERGY ×2', O: 'OUCH', FE: 'OMEN', FW: 'OMEN', FS: 'OMEN', FA: 'OMEN' };
   function dieLabels() {
     const di = $('dice'); if (!di || !(typeof G!=='undefined'&&G)) return;
-    di.querySelectorAll('.die[data-die]').forEach(b => { const d = G.dice[+b.dataset.die]; if (!d) return; const l = LAB[d.f] || ''; if (b.dataset.lab !== l) { b.dataset.lab = l; b.dataset.f = d.f } });
+    di.querySelectorAll('.die[data-die]').forEach(b => { const d = G.dice[+b.dataset.die]; if (!d) return; const l = LAB[d.f] || ''; if ((b.dataset.lab || '') !== l || b.dataset.f !== d.f) { if (l) b.dataset.lab = l; else delete b.dataset.lab; b.dataset.f = d.f } });
   }
   try { new MutationObserver(dieLabels).observe($('dice') || document.body, { childList: true, subtree: !$('dice') }) } catch (e) { }
   // ---- 2) turn banner
@@ -43,8 +43,6 @@
         if (G.phase === 'roll' && !s) return `${mname(p)} is rolling the dice…`;
         return s ? short(s) : `${mname(p)} is thinking…`;
       }
-      if (humanTurn() && G.phase === 'roll' && G.dice.length) { const tot = rerollsOf(p) + 1, n = Math.min(tot, Math.max(1, tot - G.rolls)); return `Roll ${n}/${tot} · ${t}` }
-      if (humanTurn() && G.phase === 'buy') return 'Buy · ' + t;
     } catch (e) { }
     return t;
   };
@@ -74,7 +72,7 @@
   const HELP_ = () => ({ vp: P(0).vp, rival: mname(G.pl.find(p => !p.human) || G.pl[1]) });
   function finalCard() {
     if (C.ended) return; C.ended = true; C.rules.final = 1; C.rules.later = 1; COACH_LATER.forEach(l => C.rules[l[0]] = 'later');
-    const LS = { faces: 'each die says STAR, ENERGY, HEAL or HIT', preview: 'the yellow line previews your dice', setup: 'everyone starts with 10 hearts', goal: 'first to the star goal wins', roll3: 'up to three rolls a turn', extra: 'four of a kind adds 1 ★ per extra die', noheal: 'no healing inside Downtown', start2: 'starting a turn in Downtown pays +2 ★', yield: 'yield when hit in Downtown', ko: '0 ♥ means knocked out; last one standing wins', claws: 'claws hit the other zone', hearts: 'hearts heal 1 each', energy: 'energy buys cards', pair: 'a pair scores nothing; three of a kind scores', enter: 'an empty Downtown pulls you in for +1 ★', win20: '20 ★ is checked when your turn ends', rivals: 'rivals play like you', cards: 'power cards: tap to read, tap again to buy', types: 'PERMANENT cards stay, ONE-SHOT cards are used once', sweep: '♻ swaps the three cards for 2 ⚡', endturn: 'End turn keeps your saved ⚡', keep: 'tap dice to keep them, Roll for the rest', preview: 'the yellow line shows what your dice would score', rekeep: 'kept dice can be rolled again', triple: 'three of a kind scores its number in ★', stop: 'you may stop rolling early' };
+    const LS = { faces: 'a die shows 1, 2, 3, energy, a heart or claws', preview: 'the yellow line previews your dice', setup: 'everyone starts with 10 hearts', goal: 'first to the star goal wins', roll3: 'up to three rolls a turn', extra: 'four of a kind adds 1 ★ per extra die', noheal: 'no healing inside Downtown', start2: 'starting a turn in Downtown pays +2 ★', yield: 'yield when hit in Downtown', ko: '0 ♥ means knocked out; last one standing wins', claws: 'claws hit the other zone', hearts: 'hearts heal 1 each', energy: 'energy buys cards', pair: 'a pair scores nothing; three of a kind scores', enter: 'an empty Downtown pulls you in for +1 ★', win20: '20 ★ is checked when your turn ends', rivals: 'rivals play like you', cards: 'power cards: tap to read, tap again to buy', types: 'PERMANENT cards stay, ONE-SHOT cards are used once', sweep: '♻ swaps the three cards for 2 ⚡', endturn: 'End turn keeps your saved ⚡', keep: 'tap dice to keep them, Roll for the rest', preview: 'the yellow line shows what your dice would score', rekeep: 'kept dice can be rolled again', triple: 'three of a kind scores its number in ★', stop: 'you may stop rolling early' };
     const miss = []; COACH_TIPS.forEach(t => { if (!C.seen[t.id]) (t.rules || []).forEach(r => { if (LS[r]) { miss.push(LS[r]); C.rules[r] = 'later' } }) });
     C.later = miss;
     const me = G.pl.find(p => p.human), w = G.winner === 'draw' ? null : G.pl[+G.winner.slice(1) - 1];
@@ -117,16 +115,17 @@
     if (s.dmg && s.targets.length) chips.push(`<b class="c">−${s.dmg}♥</b> hits ${s.targets.map(q => esc(mname(q))).slice(0, 2).join(', ')}${s.targets.length > 2 ? '…' : ''}`);
     else if (G.dice.some(d => d.f === 'C')) chips.push('<b class="n">claws: nobody to hit</b>');
     if (!inCity(p.i) && G.city === -1) chips.push('<b class="v">' + payIn() + '</b> Downtown is empty: you move in');
+    const om = G.dice.find(d => d.t === 'f'); if (om) return (chips.length ? chips.join(' · ') : 'Nothing scores yet') + `<span class="om">${esc(omenSays(om.f))}</span>`;
     return chips.length ? chips.join(' · ') : 'Nothing scores yet: keep dice and roll again';
   }
   function preview() {
     const dw = $('dicewrap') || $('dice'); if (!dw) return;
     let el = $('pppreview'); if (!el) { el = document.createElement('div'); el.id = 'pppreview'; el.setAttribute('aria-live', 'polite'); (dw.parentNode || dw).insertBefore(el, dw) }   // ABOVE the tray, never over the dice
-    const show = ppHintsOn() && mine() && G.phase === 'roll' && G.dice.length && !document.querySelector('.gx-dock[data-bf="resolving"]');
+    const show = mine() && G.phase === 'roll' && G.dice.length && !document.querySelector('.gx-dock[data-bf="resolving"]');
     document.documentElement.classList.toggle('pp-mine-roll', !!show);
     document.documentElement.classList.toggle('pp-nobub', !!show && !/[?&]scn=/.test(location.search));   // the old text strip under the tray repeats the preview
     if (!show) { el.classList.remove('on'); return }
-    const h = `<i>If you smash now:</i> ${pvHTML()}`; if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h } el.classList.add('on');
+    const h = `<i>Worth now:</i> ${pvHTML()}`; if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h } el.classList.add('on');
   }
   // ---- greedy keep: what a simple strategy averages from the same first roll
   let seed = 7; const rn = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
