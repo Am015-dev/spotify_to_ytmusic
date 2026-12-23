@@ -55,7 +55,14 @@ function tray(L){const p=me();
   if(UI.replaying)return {cls:'foe',who:'<span class="tag">Again</span>',text:esc(UI.say),btns:ui('stoprep','Stop','')};
   if(!p){const s=sideToAct(),q=s>=0?P(s):null;const wait=online()&&q&&q.human;const by=UI.say&&UI.sayBy!=null&&G.pl[UI.sayBy]||q;return {cls:'foe',who:by?face(by):'',text:esc(UI.say||(q?`${q.nm} is thinking.`:'')),btns:wait||!human()?'':ui('hurry','Faster','')+ui('skip','Skip to my turn','')}}
   const t=myTray(p,L);const h=typeof learnLine==='function'?learnLine(t,p,L):null;if(h){t.text=h;t.who=pic('camp-hadiya','face');t.cls='help';if(UI.holdLine&&autoMove())t.btns=ui('read','Go on','go')+(t.btns||'')}else if(!t.who)t.who='';
+  const note=newNote(L);if(note)t.text=`<small class="newx">${note}</small>${G.step==='move'&&G.phase!=='bid'&&!G.move&&UI.from==null?'Your turn: touch a tile.':t.text}`;
   if(UI.rep.length&&!UI.from&&UI.from!==0&&!G.move&&!UI.pend&&!online()&&((G.phase==='bid'&&UI.mode==='pc')||G.step==='move'))t.btns=(t.btns||'')+ui('again','Show again','quiet');return t}
+// extras: the first time a new kind of thing matters to me, one short line says what it is (once per browser, for that turn)
+function newNote(L){if(G.learn||JR.on||UI.replaying)return '';const tm=G.step==='tile'&&G.phase!=='bid'?L.dj||[]:[],bid=G.phase==='bid';
+  for(const [k,when,say] of [['wish',G.ex.sultan&&bid,'New: end a walk on a Wonder City for its wish.'],['crafter',G.ex.artisans&&!bid&&G.step==='move','New: Crafters draw items; mountains block walking.'],
+    ['thief',tm.some(m=>m.thief),'New: a cutpurse robs every rival when you send it.'],['work',G.step==='tile'&&!bid&&validMoves(me().i).some(m=>m.work),'New: the Workshop trades people for an item.']]){
+    if(!when)continue;try{const id='soq_new_'+k,now=G.seed+':'+G.turn,was=localStorage.getItem(id);if(was&&was!==now)continue;localStorage.setItem(id,now);return say}catch(e){return ''}}
+  return ''}
 function undoBtn(){return UI.undo&&!online()&&UI.undo.h===hiddenKey()?ui('undo','Undo',''):''}
 const hiddenKey=()=>[G.rng,G.rdeck.length,G.djDeck.length,G.items.length,G.turn].join();
 function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);

@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#33302e','#0f827c','#c93f7e','#83502a','#5b6b80'];
-Object.assign(UI,{modal:null,setup:{np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','normal','normal','normal','normal'],ex:{artisans:false,sultan:false,thieves:false,promos:false}},fxSeen:0,
+Object.assign(UI,{modal:null,setup:{np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','normal','normal','normal','normal'],ex:{artisans:true,sultan:true,thieves:true,promos:true}},fxSeen:0,
   from:null,pick2:null,plan:null,handC:null,pend:null,mk:[],sell:null,shot:null,sheet:null,say:'',rings:[],rep:[],rest:0,undo:null,last:null,overFor:null,mine:[],holdLine:null,hint:null,mode:''});
 // ---------- signs: one shape, one colour and one sign per tribe, the same everywhere ----------
 const SIGN={vizier:'M4 19h16l1.500-11-5.500 4L12 4l-4 8-5.500-4z',elder:'M3 5c3.500-1.200 7-.8 9 1.200C14 4.200 17.500 3.800 21 5v14c-3.500-1.200-7-.8-9 1.200C10 18.200 6.500 17.800 3 19z',merchant:'M9 3h6l-1.600 3.600C18 9 20.500 13 20.500 16.500 20.500 20 18 21 12 21s-8.500-1-8.500-4.500C3.500 13 6 9 10.600 6.600z',
