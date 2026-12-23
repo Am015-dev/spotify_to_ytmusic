@@ -104,7 +104,7 @@
       else if (un || F.aim() && !U.sel.length && !U.pend) h.push('<div class="fend" style="' + pos(L.line.x + L.line.w - 64, L.line.y + 2, 64, 44) + '">' + (un ? U1 : K1) + '</div>');   // a phone has one place for both
     } else h.push('<div class="starboard" style="' + pos(L.goal.x, L.goal.y, L.goal.w, L.goal.h) + '"><b>Practise: ' + F.practise.name + '</b></div>');
     if (F.card) {
-      var c = F.card, y = P ? L.gems.y : L.line.y - 4, x = P ? 4 : L.board.x;
+      var c = F.card, y = L.line.y - 4, x = P ? 4 : L.board.x;
       h.push('<div class="scard" role="dialog" style="' + pos(x, y, P ? 392 : L.board.w, L.H - y - 6) + '"><h4>' + c.t + '</h4><p>' + c.p + '</p>' + (c.n ? '<p><b>New:</b> ' + c.n + '</p>' : '') + '<div class="sbtns">' + (c.btns || [['next', 'Go on']].concat(F.stage < 3 ? [['know', 'I know this']] : [])).map(function (b, i) { return '<button class="btn' + (i ? '' : ' pri') + '" data-card="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div></div>');
     }
     return h.join('');
