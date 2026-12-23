@@ -79,6 +79,7 @@ const SETN={
   fl:'Gliders',
   rb:'Robbers',
   wr:'Wind roses',
+  sc:'Schoolhouse',
   mg:'Spellcasters',
   };
 const GOODS=['wine','grain','cloth'];
@@ -117,13 +118,16 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
   // the wind roses (switch ex.wr) with no river: WR_CR starts the game in place of the normal start tile, which stays in the box
   const wrStart=!!ex.wr&&!ex.river;
+  // the schoolhouse (switch sc): its two halves are laid at the start and the normal start tile goes into the bag; off with the river or the wind roses (see G.tea)
+  const scOn=!!ex.sc&&!ex.river&&!ex.wr;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
-  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+  TT.forEach((d,t)=>{if(d.set==='base'||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&!scOn&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
     if(d.set==='river'&&ex.river){if(d.spring)spring=t;else if(d.lake)lake=t;else for(let c=0;c<d.c;c++)river.push(t)}});
-  G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:1);
+  G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:scOn?2:1);
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
+  else if(scOn){place(TT.findIndex(d=>d.id==='SC_W'),0,0,0);place(TT.findIndex(d=>d.id==='SC_E'),0,1,0);G.tea={at:'school',done:0}}
   else place(start,0,0,0);
   if(ex.wr)G.rose=!ex.river&&TT[start].rose===5?{k:5,r:0,x:0,y:0}:null;   // WR_CR at the start is the first full rose (its own turn is 0)
   G.first=o.first!=null?o.first:o.draw?rnd(np):0;   // a normal game draws who starts; lessons, story and tests start with seat 1
@@ -579,13 +583,25 @@ function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;
   lg(`${o.nm} turns the small town into a keep.`,'good');fx('keep',{p,ks})}
 // merchants: whoever closes a town takes its goods
 function takeGoods(F,who){if(F.ty==='C'&&G.ex.tb){const got=GOODS.filter(g=>F.gd[g]);if(got.length){const p=P(who);for(const g of GOODS)p.goods[g]+=F.gd[g];lg(`${p.nm} finished it and takes ${got.map(g=>F.gd[g]+' '+g).join(', ')}.`,'good');fx('goods',who)}}}
-function endTurn(){const c=G.cur;G.step=null;
+function endTurn(){const c=G.cur;G.step=null;if(G.tea)teaAfter(c);
   if(G.ex.go)goldShare(c);
   // the circus: the tent's value is shown and scored, then the tent moves to the circus tile just laid (after the features, keeps and carts)
   if(c.circ!=null){const k=c.circ;c.circ=null;scoreCircus();moveTent(k)}
   if(G.abq){abAdvance();return}
   if(c.bonusEarned&&tilesLeft()>0){G.stats.bonus++;startTurn(c.p,true);return}
   turnsOver()}
+// ---------- the schoolhouse (switch sc) ----------
+// G.tea={at,done}: at is 'school' or the seat holding the teacher; done=1 once all five school road segments are finished (the teacher then stays in the school).
+// The school tiles (flag school) hold five road segments, each ending at the school. After a turn's scoring, if a road holding one of them was finished this turn,
+// the active seat takes the teacher (only when he is in the school). The holder is paid at the next feature that pays somebody (completeNow), then the teacher goes back.
+function schoolRoads(){const o=[];for(const k of G.order){const T=G.tiles[k];if(!TT[T.t].school)continue;TSEG[T.t].forEach((s,i)=>{if(s.ty==='R')o.push(find(T.s0+i))})}return o}
+function teaAfter(c){const T=G.tea;if(T.done)return;const sr=schoolRoads();
+  if(!sr.some(r=>G.fd[r].done&&c.scored.some(s=>s.r===r)))return;   // no school road finished this turn
+  if(sr.every(r=>G.fd[r].done)){T.done=1;lg('All five roads of the schoolhouse are finished. The teacher stays in the school.','big');return}
+  if(T.at==='school'){T.at=c.p;lg(`${P(c.p).nm} takes the teacher from the schoolhouse.`,'good')}}
+// only the first feature of a turn that pays somebody reaches the holder (c.teaPaid)
+function teaPay(pts,r,c){if(c.teaPaid)return;c.teaPaid=1;const h=G.tea.at;if(h==='school')return;G.tea.at='school';if(!pts)return;
+  const o=P(h);pay(h,pts,'extra','teach');lg(`${o.nm}’s teacher scores ${pts} point${pts>1?'s':''}. The teacher goes back to the schoolhouse.`,'good');fx('score',{r,pts,win:[h],by:c.p,fs:[],extra:'teach'})}
 // ---------- the circus (switch ex.ci) ----------
 // the tent stands on the newest circus tile with one hidden token (G.cir.val); when a later circus tile is laid, the token is shown
 // and every follower near the tent scores it. The tile and the eight round it: a keep counts once when one of its two tiles is there.
@@ -827,6 +843,7 @@ function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
   const what=F.ty==='C'?`town of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.inn?' with a tavern':''}`:FEAT[F.ty];
   for(const w of win)pay(w,pts,cat,'complete');
+  if(G.tea&&win.length)teaPay(pts,r,c);   // before any new teacher (teaAfter, at the end of the turn)
   // the gold switch: a town, road or priory with a winner shares the bars on its tiles (its 3x3 for a priory); see goldShare
   if(G.ex.go&&win.length&&(F.ty==='C'||F.ty==='R'||F.ty==='M'||F.ty==='G'))(c.gl=c.gl||[]).push({ks:F.ty==='C'||F.ty==='R'?F.tiles.slice():ciNine(key(F.x,F.y)),win:win.slice()});
   if(win.length){lg(`The ${what} is finished. ${win.map(w=>P(w).nm).join(' and ')} score${win.length>1?'':'s'} ${pts}.`,'good');fx('score',{r,pts,win,by:c.p,fs:fs.map(f=>[f.p,f.k])})}
@@ -1061,6 +1078,8 @@ function checkInvariants(){const v=[];if(!G)return v;
   // the mage and the witch (switch mg): each on an unfinished road or town, or off the map; both on one root only while the step is asked
   if(G.mag){for(const w of ['m','w']){const r=magRoot(w);if(r==null)continue;const F=G.fd[r];if(!F||(F.ty!=='C'&&F.ty!=='R'))v.push(MAGN[w]+' off a road or town');else if(F.done&&!OPENSTEP.includes(G.step)&&G.step!=='keep')v.push(MAGN[w]+' on a finished '+F.ty)}
     if(magJoined()&&!OPENSTEP.includes(G.step))v.push('mage and witch on one root')}
+  // the schoolhouse (switch sc): the teacher is in the school or with a seat
+  if(G.tea&&!(G.tea.at==='school'||(Number.isInteger(G.tea.at)&&G.tea.at>=0&&G.tea.at<G.np))||G.tea&&![0,1].includes(G.tea.done))v.push('teacher at '+JSON.stringify(G.tea));
   if(!G.over&&sideToAct()<0)v.push('stuck');if(!G.over&&!validMoves().length)v.push('no legal move in '+G.step);return v}
 // rebuild the whole feature graph from the placed tiles and compare (slow; used by the tests)
 function rebuildCheck(){const save=G;const v=[];const H=JSON.parse(JSON.stringify(G));G=Object.assign({},H,{tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},stats:{placed:0,scored:{}}});
