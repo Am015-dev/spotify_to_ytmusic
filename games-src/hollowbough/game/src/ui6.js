@@ -71,7 +71,7 @@ function renderStart() {
     first ? learn('First game', 'A whole game, explained as you play', true) : null,
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
-      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')))))),
+      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off'))))] : []))),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
       first ? null : learn('Learn to play', 'A whole game, explained as you play'),
@@ -80,6 +80,8 @@ function renderStart() {
   s.appendChild(h('div.skylogo', { 'aria-hidden': 'true' }, 'Hollowbough', h('small', 'Build a woodland city. Outlast the winter.')));
   s.appendChild(card);
 }
+// the switches exist only while the list is open: nothing hidden lies under the buttons below it
+document.addEventListener('toggle', e => { if (!e.target.matches || !e.target.matches('.xbox') || e.target.open === !!UI.boxOpen) return; UI.boxOpen = e.target.open; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); renderStart(); }, true);
 function showStart() { try { GX.close(); } catch (e) { } closePop(); UI.cards = []; clearTimeout(UI.tm); renderStart(); }
 // card text in short lines (one idea per line, ~12 words): split at ; and at sentence ends, then at commas when still long
 function textLines(t) { const out = []; String(t || '').split(/;\s*|(?<=\.)\s+/).forEach(s => { s = s.trim(); if (!s) return; if (s.split(/\s+/).length <= 12) { out.push(s); return; } let cur = ''; s.split(/,\s*/).forEach(c => { const n = cur ? cur + ', ' + c : c; if (cur && n.split(/\s+/).length > 12) { out.push(cur + ','); cur = c; } else cur = n; }); if (cur) out.push(cur); }); return out.flatMap(s => { const w = s.split(/\s+/); if (w.length <= 12) return [s]; const r = []; for (let i = 0; i < w.length; i += 10) r.push(w.slice(i, i + 10).join(' ')); return r; }); }
