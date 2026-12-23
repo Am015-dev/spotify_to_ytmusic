@@ -264,6 +264,8 @@ html #tb.up .stand::before{display:none}   /* no rack: thick tiles that stand on
 #tb.up .tile:not(.cut){box-shadow:0 2px 0 #b8a478,0 5px 0 #8d7a50,0 9px 6px -1px rgba(0,0,0,.65)}#tb.up .tile.back:not(.cut){box-shadow:0 2px 0 #1c2350,0 5px 0 #12173a,0 9px 6px -1px rgba(0,0,0,.65)}
 #tb.up .tile.glow.back:not(.cut){box-shadow:0 0 0 2px #fff1d2,0 5px 0 2px #12173a,0 10px 6px rgba(0,0,0,.6)}#tb.up .tile.cut{translate:0 4px}
 #tb.up .sg.cmp .tile:not(.cut){box-shadow:0 2px 0 #12173a}
+.xall{display:flex;gap:8px;justify-content:center;margin:6px 0}.xall .btn{min-height:44px}
+#start .more .xon{color:#2c1c0a;text-shadow:none}
 /* ---- 23 Dec: the line stands between the crew's wires and mine, right above what I touch ---- */
 #tb #say{border-top:0;border-radius:12px;margin:4px 6px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 #tb.pick .tile:is(.g-val,.g-opt,.g-tgt,.g-flip){border-color:#ffd34d;box-shadow:0 0 0 3px #ffd34d,0 3px 5px rgba(0,0,0,.5)}   /* a choice is open: exactly the wires that answer it are gold */
@@ -276,3 +278,4 @@ html #tb.up .stand::before{display:none}   /* no rack: thick tiles that stand on
 .eqc.ready .es{text-transform:none}
 @media (min-width:1500px) and (min-height:850px){#tb #tray .chip,#tb #tray .chip.sm{min-width:56px;min-height:56px;font-size:22px}#tb #mine .chip{min-height:52px;font-size:20px}}
 @media (min-width:1500px) and (min-height:850px){#tb #say{align-self:center;width:min(1190px,96%);min-height:54px}#tb #crew .stand,#tb #mine .stand{margin-inline:auto}}
+html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe flex-end;gap:10px;padding-bottom:8px}html:not(.lesson) #tb #crew.two{align-content:safe end;row-gap:10px;padding-bottom:8px}   /* the crew sits down at the line, the free space is above them */

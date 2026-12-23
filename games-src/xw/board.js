@@ -9,8 +9,8 @@ const R=document.documentElement;
 const v3=()=>typeof V3!=='undefined'&&V3.on&&!!V3.camera;
 const net=()=>typeof NET!=='undefined'&&NET.on;
 const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO],L:[LICO(-1),LICO(1)],H:[HICO(-1),HICO(1)],V:['↙','↘']};
-const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',RA:'⟳',CO:'✪',RF:'◗',TG:'⇲',CC:'▣',QT:'✹',CK:tok('evade'),EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
-const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',RA:'Turn arc',CO:'Command',RF:'Brace',TG:'Tug',CC:'Cargo',QT:'Quake',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
+const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',RA:'⟳',CO:'✪',RF:'◗',RE:'↻',JM:'⌁',TG:'⇲',CC:'▣',QT:'✹',CK:tok('evade'),EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
+const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',RA:'Turn arc',CO:'Command',RF:'Brace',RE:'Reload',JM:'Jam',TG:'Tug',CC:'Cargo',QT:'Quake',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
 const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',SA:'fly again, no attack',PR:'a dodge for the shuttle',skip:'do nothing'};   // what it gives, in a few words
 const off=/[?&]bf=0/.test(location.search||'');// ?bf=0: the older dock interface
 function want(){return !off&&!!(window.PHN&&PHN.on&&(!PHN.land||(typeof tutOn==='function'&&tutOn()))&&v3())}   // the lesson keeps the board-first layer in landscape too: every step points at the board
@@ -263,7 +263,7 @@ function dialEl(){if(BF.dial)return BF.dial;const el=document.createElement('div
 function noShotWhy(s,p){const far=enemiesOf(s).map(e=>({e,r:arcReach(p,B(s),e,B(e),s.arc)})).filter(x=>x.r).sort((a,b)=>a.r.d-b.r.d)[0];return far?`${shortName(far.e)} is ahead, but too far to shoot`:'No rival ahead: no shot'}
 // what a move gives and risks, measured against the rivals where they stand now: [class, words] per line
 function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,m))return [['bad','Off the mat: ship lost']];if(offBoard(p,B(s)))return [['ok','Off this edge: you win the mission']];const a=inArcOf(s,p),t=arcsOnMe(s,p);
-  return (up(s,'t_flaps')&&!s.stress?[['','First flies 1 ahead or a bank 1']]:[]).concat([rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['',noShotWhy(s,p)],
+  return (hasFlaps(s)&&!s.stress?[['','First flies 1 ahead or a bank 1']]:[]).concat([rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['',noShotWhy(s,p)],
     c==='r'?['bad','Hard move: stress, no action']:c==='g'&&s.stress?['ok','Easy move: clears stress']:t.length?['bad',t.length>1?t.length+' rivals can shoot you':shortName(t[0].e)+' can shoot you']:['ok','No rival can shoot you']])}
 function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i+(o.no?'x':'')).join(',')+'@'+[s,...enemiesOf(s),...G.rocks].map(o=>o.x.toFixed(0)+','+o.y.toFixed(0)+','+(o.h||0).toFixed(2)).join(';')+G.seed;BF.dlist=L;
   if(BF.dkey!==key){BF.dkey=key;/* loops sit at the outer ends, left and right; the K-turn shares the right end */const lp=L.some(o=>'LH'.includes(o.m.t)),dcol=m=>m.t==='V'?(lp?1:0)+3+m.d:'LH'.includes(m.t)?(m.d<0?1:7):(lp?1:0)+(m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5));const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;

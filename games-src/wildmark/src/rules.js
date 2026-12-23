@@ -27,10 +27,11 @@
     return { id: a, title: WM.ANI_NAME[a] + ' card', size: [96, 124], blocks: blocks };
   }
 
-  var PAGES = function () {
+  var PAGES = function () {   // the book follows the boxes of the game on the table, on the title the switches (xMix): no page and no word of a box that is off
+    var x = xMix(), big = x.tiles || x.way;
     return [
     { id: 'win', title: 'How you win', blocks: [
-      ['line', 'After <b>20 turns</b> each, the most points wins.'],
+      ['line', 'After <b>' + (x.quick ? 15 : 20) + ' turns</b> each' + (x.quick ? ' and your own [[x-quick|five pairs]]' : '') + ', the most points wins.'],
       ['row', rbAni('bear'), 'Animals', 'Each kind scores by its card.'],
       ['row', rbOne('forest'), 'Land', 'Your largest joined area of each terrain, plus a [[bonus|bonus]].'],
       ['row', rbAni('acorn'), 'Acorns', '1 point each for those you keep.'],
@@ -38,10 +39,11 @@
     { id: 'turn', title: 'Your turn in steps', blocks: [
       ['step', '<b>Pick</b> one tile and the animal under it.'],
       ['step', '<b>Place the tile</b> next to your valley.'],
+    ].concat(x.way ? [['step', 'Five or more joined tiles? You may set a [[x-way|waymark]] on the new one.']] : [], [
       ['step', '<b>Place the animal</b> on a tile that shows it, or skip it.'],
       ['step', 'The market fills up again.'],
       ['example', rbPair, 'A pair in the market: one tile, one animal.'],
-      ['note', 'There are always four pairs to choose from.']] },
+      ['note', 'There are always four pairs to choose from.']]) },
     { id: 'tile', title: 'Placing a tile', blocks: [
       ['row', rbOne('forest,river'), 'Two terrains', 'Each half counts for its own terrain.'],
       ['line', 'Put it on a spot next to your valley. Turn it any way you like.'],
@@ -53,12 +55,12 @@
       ['row', rbAni('salmon'), 'One per tile', 'A tile holds one animal, for the rest of the game.'],
       ['row', rbAni('fox'), 'Skip', 'You may skip it. It goes back to the bag, with no penalty.']], size: [72, 84] },
     { id: 'keys', title: 'Keystones and acorns', blocks: [
-      ['row', rbOne('peak'), 'Keystone tile', 'Gold rim, one terrain, one animal.'],
+      ['row', rbOne('peak'), 'Keystone tile', 'Gold rim, one animal, one terrain' + (big ? ' or [[x-tiles|three]].' : '.')],
       ['row', rbAni('acorn'), 'Acorn', 'Put the animal on a keystone and you earn one.'],
       ['heading', 'Spend an acorn to'],
       ['step', 'take any tile with any animal, or'],
       ['step', 'replace any animals in the market.'],
-      ['note', 'There are 25 acorns in all.']] },
+      ['note', 'There are ' + (big ? 40 : 25) + ' acorns in all.']] },
     { id: 'crowd', title: 'Crowded market', blocks: [
       ['row', rbAni('elk'), 'Four alike', 'Four matching animals are replaced at once, again and again if needed.'],
       ['row', rbAni('hawk'), 'Three alike', 'You may replace those three, once per turn, for free.']] },
@@ -69,14 +71,14 @@
       ['note', 'Smaller areas of the same terrain score nothing.']], size: [110, 80] },
     { id: 'bonus', title: 'Land bonus', blocks: [
       ['line', 'At the end, the largest area of each terrain earns a bonus.'],
-      ['table', [['Players', 'Largest', 'Second'], ['2', '2 (tie: 1 each)', 'none'], ['3 or 4', '3', '1']]],
-      ['line', '3 or 4 players: two tied for largest get 2 each, three or four tied get 1 each. Then nobody scores second.'],
+      ['table', [['Players', 'Largest', 'Second'], ['2', '2 (tie: 1 each)', 'none'], [big ? '3 to 6' : '3 or 4', '3', '1']]],
+      ['line', (big ? '3 or more' : '3 or 4') + ' players: two tied for largest get 2 each, three or ' + (big ? 'more' : 'four') + ' tied get 1 each. Then nobody scores second.'],
       ['line', 'A tie for second scores nothing.'],
       ['note', 'Alone: see [[solo|Playing alone]].']] },
     cardPage('bear'), cardPage('elk'), cardPage('salmon'), cardPage('hawk'), cardPage('fox'),
     { id: 'sets', title: 'Which cards score', blocks: [
-      ['line', 'Every animal has four cards, A to D. Under <b>Scoring cards</b> you choose:'],
-      ['row', rbAni('bear'), 'Drawn', 'One of the four for each animal. The normal game.'],
+      ['line', 'Every animal has ' + (x.cards ? 'seven cards, A to G' : 'four cards, A to D') + (x.promo ? '. Salmon, hawk and fox have one more' : '') + '. Under <b>Scoring cards</b> you choose:'],
+      ['row', rbAni('bear'), 'Drawn', 'One of them for each animal. The normal game.'],
       ['row', rbAni('elk'), 'First game', 'The A cards.'],
       ['row', rbAni('salmon'), 'Family', 'Groups of 1, 2, 3 or more: 2, 5, 9.'],
       ['row', rbAni('hawk'), 'Middle', 'Groups of 2, 3, 4 or more: 5, 8, 12.'],
@@ -87,8 +89,8 @@
       ['note', 'Bonuses are added at the end.']] },
     { id: 'setup', title: 'Setting up', blocks: [
       ['row', rbValley([[0, 0, WM.STARTERS[0][0]], [-1, 1, WM.STARTERS[0][1], 1], [0, 1, WM.STARTERS[0][2]]]), 'Your start', 'Three joined tiles.'],
-      ['line', 'The pile holds 20 tiles per player, plus 3 (43 when you play alone).'],
-      ['line', 'The bag holds 100 animals, 20 of each.'],
+      ['line', 'The pile holds 20 tiles per player, plus 3 (43 when you play alone).' + (x.way ? ' Before that, everybody lays one more [[x-way|keystone]].' : '')],
+      ['line', 'The bag holds ' + (big ? '135 animals, 27' : '100 animals, 20') + ' of each.'],
       ['line', 'Four tile and animal pairs lie in the market.']], size: [110, 110] },
     { id: 'solo', title: 'Playing alone', blocks: [
       ['line', 'After each turn, the tile and the animal at the right end leave the game.'],

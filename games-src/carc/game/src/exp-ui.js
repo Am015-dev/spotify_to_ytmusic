@@ -63,6 +63,7 @@ function xpSvg(n){
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linecap="round"/>'+
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
       '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
+    sign:'<circle cx="32" cy="32" r="22" fill="#e8cf74" stroke="#3a1a10" stroke-width="2"/><path d="M32 46 V20 M23 20 V28 Q23 33 32 33 Q41 33 41 28 V20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
     keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M10 26 H54 V20 H48 V14 H42 V20 H36 V14 H28 V20 H22 V14 H16 V20 H10 Z" fill="#cfcac2" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
       '<path d="M26 56 V44 Q32 38 38 44 V56" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
@@ -93,6 +94,17 @@ function xpSvg(n){
       '<path d="M26 54 V42 Q32 36 38 42 V54" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.4"/>',
     acro:'<path d="M4 58 V40 Q4 32 13 32 Q22 32 22 40 V58 Z M42 58 V40 Q42 32 51 32 Q60 32 60 40 V58 Z M24 38 V28 Q24 22 32 22 Q40 22 40 28 V38 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
       '<circle cx="13" cy="25" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/><circle cx="51" cy="25" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/><circle cx="32" cy="15" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/>',
+    shadow:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d);opacity:.5" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="7" fill="#f3c9a0" opacity=".5" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/>',
+    house:'<path d="M12 30 L32 14 L52 30 V56 H12 Z" fill="#e8cfa2" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/>'+
+      '<path d="M8 31 L32 12 L56 31 L52 34 L32 18 L12 34 Z" fill="#b24a2c" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<rect x="27" y="40" width="10" height="16" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.6"/>',
+    minitower:'<rect x="20" y="16" width="24" height="42" fill="#d9cdb4" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M18 16 L32 4 L46 16 Z" fill="#b24a2c" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="29" y="40" width="6" height="10" fill="#7a4a2a"/>',
+    shed:'<rect x="12" y="32" width="40" height="26" fill="#c9a26a" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M8 34 L32 22 L56 34 Z" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="26" y="42" width="12" height="16" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.4"/>',
     sheep:'<circle cx="32" cy="32" r="24" fill="#fbf4e2" stroke="#3a1a10" stroke-width="2"/>'+
       '<ellipse cx="32" cy="34" rx="12" ry="9" fill="#fff" stroke="#3a1a10" stroke-width="1.4"/>'+
       '<circle cx="24" cy="26" r="5" fill="#5a4334" stroke="#3a1a10" stroke-width="1.2"/>'+
@@ -137,7 +149,23 @@ function renderNeutrals(){
   if(G.keeps&&G.keeps.length)renderKeeps();
   else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
   if(G.ex&&G.ex.ci)renderCircus();
+  if(G.bl)renderHouses();
 }
+// little buildings (switch lb): the houses, towers and sheds on each tile, in its lower right corner, one beside the next
+const HOUSE_KIND={h:['house','House'],t:['minitower','Tower'],s:['shed','Shed']};
+function renderHouses(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.bldg'))have[e._id]=e;
+  for(const k in G.bl){
+    const [x,y]=unkey(k);
+    (G.bl[k]||[]).slice(0,3).forEach((b,i)=>{
+      const id=k+'|'+i+'|'+b;let el=have[id];
+      if(!el){el=document.createElement('div');el.className='npc bldg';el.setAttribute('role','img');el.setAttribute('aria-label',HOUSE_KIND[b][1]);el.innerHTML=xpSvg(HOUSE_KIND[b][0]);el._id=id}
+      xpPlace(el,x*100+91-i*19,y*100+91,{});delete have[id];
+    });
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 // the circus box (ex.ci): the tent on the middle of its tile (no value shown), and the acrobats of each stack
 function renderCircus(){
   const ov=$('#ov');if(!ov||!G)return;
@@ -232,7 +260,7 @@ function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,side
 
 // ---------- the abbey box: the abbey tile, the reeve, the cart and the granaries ----------
 // a figure's piece in its player's colour (the reeve's coat, the cart's cover, the granary roof)
-function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster'}[k])+'</span>'}
+function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow',shadow:'shadow'}[k])+'</span>'}
 function xpClearSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove()}
 function xpGlowBtn(m,s,wx,wy,html,label,aria,onClick){
   const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[s]);
@@ -360,6 +388,32 @@ function keepCam(){
   if(!G||!myTurn('keep'))return;
   const F=G.fd[G.cur.keepQ[0].r];
   tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
+
+// ---------- field signs (switches cs and c2): a sign calls on the followers of its kind ----------
+function signAns(m){if(UI.moved||!myTurn('sign'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the sign step: a glow on each spot where a follower may be added, or taken home (the big buttons are in the hand)
+function signSpots(){
+  xpClearSpots();
+  if(!G||!G.sq||G.sq.add==null||!myTurn('sign'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act==='sadd'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Add one','Add a follower beside one of yours here',()=>signAns(m))}
+    else if(m.act==='stake'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('firework'),'Take home','Take this follower home',()=>signAns(m))}
+  }
+  placeOverlay()}
+// the big buttons: first the choice for all players, then 'No, thanks' while a seat may still add one
+function signHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.sq||!myTurn('sign'))return;
+  const mk=(id,txt,m)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>signAns(m));return b};
+  if(G.sq.add==null){h.appendChild(mk('hsign1','All may add one',{act:'sign',add:1}));h.appendChild(mk('hsign0','All take one home',{act:'sign',add:0}));return}
+  if(validMoves(sideToAct()).some(m=>m.act==='spass'))h.appendChild(mk('hspass','No, thanks',{act:'spass'}))}
+// the camera frames the sign tile and the tiles of the spots
+function signCam(){
+  if(!G||!G.sq||!myTurn('sign'))return;
+  const keys=new Set([G.cur.k]);
+  if(G.sq.add!=null)for(const m of validMoves(sideToAct()))if((m.act==='sadd'||m.act==='stake')&&m.s!=null&&G.sk[m.s]!=null)keys.add(G.sk[m.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 
 // ---------- the hills box (switch ex.hi): the shepherd's flock ----------
 // the sheep his field has brought in so far (f.sh holds one token per sheep; the wolf is 0)
@@ -575,7 +629,11 @@ function xpAI(m,s,end){
     nobid:`${who(s)} passes.`,
     take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
     sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
-    capacro:`${who(s)} takes a prisoner.`
+    capacro:`${who(s)} takes a prisoner.`,
+    sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
+    sadd:`${who(s)} adds a follower.`,
+    stake:`${who(s)} takes a follower home.`,
+    house:`${who(s)} puts up a house.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
   if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
@@ -628,14 +686,13 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'ci',pic:'circus',n:'Circus and acrobats',t:'20 tiles. Followers near the tent score. Stack acrobats.'},{k:'sg',pic:'camp',n:'Besieged towns',t:'4 tiles. These towns pay half, but their farmers double.'},{k:'sk',pic:'camp',n:'Camps',t:'6 more tiles for besieged towns.'},{k:'sh',pic:'shrine',n:'Shrines',t:'5 tiles. A shrine and a priory race for the points.'},{k:'fe',pic:'firework',n:'Festival',t:'10 tiles. Take any figure of yours back home.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
   const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=cap-o.people);
-  const rows=XPBOX.map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
+  const rows=XPBOX.filter(b=>!b.h).map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
   $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>More players and boxes</h1>
     <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
     <p class="sub xpl">Computer rivals</p><div class="opts">${chips('rivals',rivalVals)}</div>

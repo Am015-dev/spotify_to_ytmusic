@@ -6,7 +6,7 @@ async function one(b, r, name, w, h, touch) {
   const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: touch }), er = [], seen = {}, tag = `${name}-box${r.box || 'all'}`; p.on('pageerror', e => er.push(e.message + (e.stack || '').split('\n')[1])); p.setDefaultTimeout(8000);
   const shot = k => DIR && !seen['s' + k] ? (seen['s' + k] = 1, p.screenshot({ path: path.join(DIR, `${tag}-${k}.png`) })) : 0, tap = async s => { const l = p.locator(s).first(); await l.scrollIntoViewIfNeeded(); await (touch ? l.tap() : l.click()); };
   await p.goto('file://' + path.join(__dirname, 'redline-rally.html') + '?seed=' + (11 + r.box)); await p.waitForTimeout(400); await tap('#optB'); await tap('#kF');
-  for (const x of r.box ? [r.box] : [1, 2, 3]) await tap(`[data-box="${x}"]`);
+  await tap('[data-boxes="0"]'); for (const x of r.box ? [r.box] : [1, 2, 3]) await tap(`[data-box="${x}"]`);
   await tap(`[data-k=track][data-v='"${r.track}"']`); await tap('#moreD summary'); await tap(`[data-k=opp][data-v="${r.opp}"]`); await tap(`[data-k=garage][data-v='"advanced"']`); await shot('0menu'); await p.evaluate(() => { window.AIDELAY = .04; }); await tap('#raceB');
   for (let k = 0; k < 6; k++) { await p.waitForTimeout(120); if (await p.locator('.upc[data-u]').count()) { await shot('1garage'); const m = p.locator('.upc[data-u]'), t = await m.allTextContents(), i = t.findIndex(s => /Deep cool|Draft|Slipstream again/.test(s)); const l = m.nth(Math.max(0, i)); await l.scrollIntoViewIfNeeded(); await (touch ? l.tap() : l.click()); } }
   const t0 = Date.now(); let last = ''; await shot('2start');
@@ -29,7 +29,7 @@ async function one(b, r, name, w, h, touch) {
 }
 async function season(b) {   /* a season of a box: start it, leave the page, come back, go on with the same event; and a season saved before the boxes existed */
   const p = await (await b.newContext({ viewport: { width: 402, height: 724 }, hasTouch: true })).newPage(), er = []; p.on('pageerror', e => er.push(e.message)); const url = 'file://' + path.join(__dirname, 'redline-rally.html') + '?seed=3';
-  await p.goto(url); await p.waitForTimeout(400); await p.locator('#seasB').tap(); await p.locator('[data-box="1"]').tap(); await p.locator('[data-sea="4"]').tap(); await p.locator('#seaB').tap(); await p.waitForTimeout(300); const a = await p.evaluate(() => [G.event, G.exp, G.track]);
+  await p.goto(url); await p.waitForTimeout(400); await p.locator('#seasB').tap(); await p.locator('[data-boxes="0"]').tap(); await p.locator('[data-box="1"]').tap(); await p.locator('[data-sea="4"]').tap(); await p.locator('#seaB').tap(); await p.waitForTimeout(300); const a = await p.evaluate(() => [G.event, G.exp, G.track]);
   await p.reload(); await p.waitForTimeout(400); await p.locator('#seasB').tap(); await p.locator('#seaOn').tap(); await p.waitForTimeout(300); const c = await p.evaluate(() => [G.event, G.exp, G.track]);
   await p.evaluate(() => { const ch = seasonNew({ season: 1, n: 4, seed: 1 }); delete ch.exp; delete ch.tour; ch.rows.forEach(r => { delete r.col; }); seasonSave(ch); }); await p.reload(); await p.waitForTimeout(400); await p.locator('#seasB').tap(); await p.locator('#seaOn').tap(); await p.waitForTimeout(300); const o = await p.evaluate(() => [G.event, G.exp, checkInvariants(G)]);
   const ok = !er.length && JSON.stringify([a, c, o]) === JSON.stringify([['e11', [1], 'storm'], ['e11', [1], 'storm'], ['e1', [], []]]); console.log(ok ? 'PASS' : 'FAIL', 'season left and continued', JSON.stringify([a, c, o]), er[0] || ''); return ok;

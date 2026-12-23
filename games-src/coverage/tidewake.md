@@ -47,7 +47,7 @@
 | Easy solo: destroyed tiles discarded, survive all wake tiles |  | ours: the 4 starting leviathans and 24-turn goal are ours: searched, no public source gives either | tidewake/logic-test.js R81, tidewake/game/rules-test.js |
 | Teams: place ahead of your own or a mate ship; last team wins; mates do not show tiles |  | ours: 4, 6 or 8 players is ours: searched, published team sizes not found | tidewake/logic-test.js R82, R83 |
 
-### Deepwater Perils (2013, off by default (one switch per piece)): incomplete
+### Deepwater Perils (2013, on by default (one switch per piece)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

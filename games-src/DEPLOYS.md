@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 23 Dec 02:18 | eternal-decks, all checks on (owner 01:13: "Can you deploy so I can play ?") | published, 40/40; laws 1 to 3 slightly red, told him the numbers first (one try before stopped by guard.py on files of thornbound and emberclimb: checked, taken into its baseline) |
 | 22 Dec 20:10 | crown-city-smash, readable windows, all checks on (owner: "Publish Crown City") | published |
 | 22 Dec 19:00 | rampart-and-vine sands-of-qamar stitchwise again, all checks on, causes fixed | published, 14/14, 17/17, 14/14 (one try in between stopped by guard.py on two false alarms about hoardbreakers) |
 | 22 Dec 18:48 | seven games, all checks on (owner: "Publish all seven") | 4 published: crown-city-smash 18/18, emberclimb 17/17, onyx-atelier 28/28, short-fuse 12/12. Stopped by our own checks: rampart-and-vine 10/14 (seat bar, title edge, one check pressed the wrong button), sands-of-qamar 15/17 (rival opens differently on each load), stitchwise 13/14 (token hides the 0) |

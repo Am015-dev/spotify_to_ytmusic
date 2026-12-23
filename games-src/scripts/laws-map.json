@@ -57,7 +57,9 @@
  },
  "sunglaze": {
   "play": "Play: the box game against one computer player on Easy, extras as offered",
-  "start": ["[data-ui=\"start\"]"],
+  "start": [
+   "[data-ui=\"start\"]"
+  ],
   "line": ".bf-line .bf-say",
   "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
   "go": ".bf-floor.ok,.bf-line button.big",
@@ -71,7 +73,7 @@
    "mine": "sideToAct()===0",
    "legal": "validMoves(0)",
    "rival": "aiMove(sideToAct())",
-   "hint": "var a=adviceFor(0);return a&&a.m||hlpFallback(P(0))",
+   "hint": "var a=!(G.go&&G.go.t==='share')&&adviceFor(0);return a&&a.m||!(G.go&&G.go.t==='share')&&hlpFallback(P(0))||validMoves(0)[0]",
    "apply": "performMove(m,sideToAct())",
    "over": "!!G.over",
    "won": "P(0).score>P(1).score"
@@ -159,7 +161,9 @@
  },
  "meadowfold": {
   "play": "Play now: you and one computer player on Easy, base box or as offered",
-  "start": ["#goB"],
+  "start": [
+   "#goB"
+  ],
   "line": "#line",
   "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
   "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
@@ -229,18 +233,24 @@
   }
  },
  "emberclimb": {
-  "play": "Play: Garrick, Real rules",
+  "play": "First game: one hero, Easy, with the coach",
   "start": [
-   "#playT",
-   "#play"
+   "#firstT"
   ],
-  "line": ".w7now,.ov.tdw h1,.ov.tdw h2,.ov.tdw h3,.host,body:not(:has(.ov.tdw,.host)) #app .reward h2",
-  "lit": ".glow,.hand .card.ok",
-  "go": "#end,.reward .btn,.ov .btn,.ov.tdw .picks > *,.ov.tdw .grid .card,#app .btn",
-  "mine": "!UI.busy&&!(EC.E.G().b&&EC.E.G().b.ph==='e')&&!/^Walking/.test((document.querySelector('.w7now')||{}).textContent)",
-  "state": "EC.E.G()",
-  "move": "[EC.E.G().floor,EC.E.G().scr,EC.E.G().b&&EC.E.G().b.turn,EC.E.G().hs[0].hand&&EC.E.G().hs[0].hand.length]",
-  "over": "EC.E.G().scr==='over'",
+  "line": ".w7now,.reward .say1,#map .w7now",
+  "lit": ".hand .card.ok,.whom,#map .node.glow,#shiv,#mir",
+  "go": "#end,#pk-no,#pk-done,.pkw .btn,.dw .btn,.reward .btn,.reward button.item,.reward .picks .card,#die-ok,.xs .btn",
+  "pop": ".ov",
+  "popline": "h2",
+  "skip": [
+   "Rules",
+   "Menu",
+   "Hints",
+   "Undo"
+  ],
+  "mine": "!!EC.E.G()&&UI.mode==='game'&&!UI.busy&&!UI.rolling&&!document.querySelector('.w4boss')&&!(EC.E.G().b&&EC.E.G().b.ph!=='p')&&!/^Walking/.test((document.querySelector('.w7now')||{}).textContent||'')",
+  "move": "(function(){var g=EC.E.G(),b=g.b;return JSON.stringify([g.floor,g.scr,g.td.length,g.gold,b&&[b.turn,b.cur,!!b.pk,b.en.map(function(e){return e.hp}),g.hs.map(function(h){return [h.hand.length,h.draw.length,h.blk]})]])})()",
+  "over": "!!EC.E.G()&&EC.E.G().scr==='over'",
   "sim": {
    "init": "EC.E.newGame({heroes:['w'],acts:3,bless:1,gentle:level==='easy'?1:0,seed:seed});return {G:EC.E.G()}",
    "mine": "!(S.G.b&&S.G.b.ph==='e')",
@@ -251,10 +261,7 @@
    "over": "S.G.scr==='over'",
    "won": "!!S.G.won",
    "note": "One climber, the whole climb of 3 acts. Normal is the game's 'Real rules', Easy its 'Easy'."
-  },
-  "skip": "^(menu|hint|rules)",
-  "pri": "#none",
-  "goWaits": false
+  }
  },
  "crown-city-smash": {
   "start": [
@@ -284,7 +291,8 @@
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
   },
   "can": "#pshop .obm",
-  "query": "&gfx=low"
+  "query": "&gfx=low",
+  "after": "UI.speed=2"
  },
  "hollowbough": {
   "play": "Play: a whole game against one computer player, the four extras as offered",
@@ -391,7 +399,7 @@
   ],
   "line": "#bd .line span",
   "lit": "#bd .tgt,#bd .card.hand.can",
-  "go": "#bd .line .go",
+  "go": "#bd .line .go,#bd .line .nb",
   "pop": ".win-bg .win",
   "pri": "[data-do],.big",
   "skip": "^(menu|hint|undo|rules|close|i know)",

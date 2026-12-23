@@ -744,7 +744,7 @@ html.mf-f #jrow{display:block}
 }
 /* laptop: all beside each other, close together, in the middle of the table */
 @media (min-width:1100px) and (min-height:521px){
-  #board{--tr:66px;--ch:100px;--rh:clamp(150px,20vh,214px);--bh:min(calc(100dvh - 56px - var(--tr) - var(--ch) - var(--rh) - 74px),550px);--mw:max(440px,calc(var(--bh)*var(--ar,.8)));--side:minmax(200px,440px);
+  #board{--tr:66px;--ch:100px;--rh:clamp(150px,20vh,214px);--bh:min(calc(100dvh - 56px - var(--tr) - var(--ch) - var(--rh) - 74px),530px);--mw:max(440px,calc(var(--bh)*var(--ar,.8)));--side:minmax(200px,440px);
     grid-template-columns:var(--side) var(--mw) var(--side);grid-template-rows:56px var(--bh) calc(var(--tr) + var(--ch) + 20px) var(--rh);grid-template-areas:"top top top" "mine map foe" "mine tray foe" "row row row";gap:0 18px;justify-content:center;align-content:center;padding:0 14px}
   #topbar{padding:8px 240px 0 0;align-items:center}#barstat{flex-direction:row}
   #mapw{padding:0 0 6px}
@@ -790,3 +790,5 @@ html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn
   #board:has(#strip .sg-mine .acard:nth-child(3)) #tally td span{display:none}
   .hasref #strip .sg-row .acard .slot,.hasref #strip .sg-row .acard .slot i{min-width:19px!important}.hasref #strip .sg-row .acard .track{gap:1px}
 }
+/* big screens: the title stands larger, always by the same factor (the shell's own scaling is off, it changed the page whenever something opened) */
+@media (min-width:1600px) and (min-height:950px){.tcard,.rsc{zoom:1.35}.opts[open] .setup{max-height:min(43dvh,560px)}}

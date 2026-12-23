@@ -4,6 +4,10 @@ Our names: x1 "Rare Visitors" (2021, 5 cards), x2 "Two Strangers" (2022, 2 cards
 Sources: BOOK = published rule book of that box (text and pictures read), PHOTO = photos of the printed parts in public reviews and shops, LIST = shop and database part lists.
 The other games of the family (two roll-and-write games, one with lakes) stand alone: they are not extras for this box and are not built here.
 
+## Second reader, 23 Dec 2026
+Checked against the published book of the big box: `extras-check-test.js`, `extras-check-ui.js`, report `../REVIEWS/laws/wildmark-extras-check.md`.
+Repaired: the rules book did not follow the switches; a switch was forgotten on a reload; two switches lay under the Start bar on the phone.
+
 ## Base box: what was still missing
 25 season goals (winner of a game with rivals ticks at most one): points 80, 85, 90, 95, 100, 105, 110; no acorns left; no bears / elk / salmon / hawks / foxes; more than 10 of one
 animal; win 3 lands; 5+ in every land; 12+ in one land; 15+ in one land; 10+ for every animal; 20+ for two animals; 30+ for one animal; end with 5+ acorns; with 10+; no animal on any

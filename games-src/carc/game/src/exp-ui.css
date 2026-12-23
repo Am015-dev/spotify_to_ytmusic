@@ -103,4 +103,9 @@
 .npc.tent{width:calc(var(--sc,.6)*46px);min-width:28px}
 .npc.acro{width:calc(var(--sc,.6)*30px);min-width:16px}
 .npc.acro .pc{display:block;width:100%;height:100%;object-fit:contain}
+.npc.bldg{width:calc(var(--sc,.6)*30px);min-width:16px;translate:0 0}
+.npc.bldg svg{display:block;width:100%;height:100%}
 @media (max-width:600px){#modal .xpcard h1{white-space:normal!important;font-size:24px!important;line-height:1.1;overflow-wrap:break-word}}
+@media (max-width:600px){#hand:has(.btn.big + .btn.big) .btn.big{font-size:16px!important;padding-left:10px!important;padding-right:10px!important;min-width:0!important}}
+/* the shadow helper: the plain follower, half see-through */
+.shd{opacity:.5!important;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)!important}

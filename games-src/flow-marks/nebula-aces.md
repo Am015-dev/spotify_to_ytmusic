@@ -462,79 +462,79 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | New pilot cards, Jackal | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Adder | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New condition cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | New pilot cards, Jackal | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Adder | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New condition cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x23: Wave 12
 
-12 rows need pictures. Prompts ready: 0. Pictures in: 0.
+12 rows need pictures. Prompts ready: 3. Pictures in: 0. Prompt cards: `exp-x23-cradle`, `exp-x23-harbinger`, `exp-x23-stinger`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 |  | missing |
-| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 3 |  | missing |
-| **FLOW** | New pilot cards, Harbinger gunboat | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Stinger heavy | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Cradle shuttle | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New cannon upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New mech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New salvaged mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| ? | New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 |  | in |
+| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 3 |  | in |
+| **FLOW** | New pilot cards, Harbinger gunboat | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Stinger heavy | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Cradle shuttle | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New cannon upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New mech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New salvaged mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x24: Wave 13
 
-10 rows need pictures. Prompts ready: 0. Pictures in: 0.
+10 rows need pictures. Prompts ready: 2. Pictures in: 0. Prompt cards: `exp-x24-fortress`, `exp-x24-whisper`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Talon Whisper, Heavy bomber | 2 |  | missing |
-| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 2 |  | missing |
-| **FLOW** | New pilot cards, Talon Whisper | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Heavy bomber | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New bomb upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New system upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New tech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New condition cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| ? | New ship classes (model, stats): Talon Whisper, Heavy bomber | 2 |  | in |
+| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 2 |  | in |
+| **FLOW** | New pilot cards, Talon Whisper | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Heavy bomber | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New bomb upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New system upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New tech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New condition cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x25: Wave 14
 
-10 rows need pictures. Prompts ready: 0. Pictures in: 0.
+10 rows need pictures. Prompts ready: 1. Pictures in: 0. Prompt cards: `exp-x25-ferry`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Talon Ferry | 1 |  | missing |
-| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 1 |  | missing |
-| **FLOW** | New pilot cards, Lancer | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Talon Ferry | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Dropship | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New system upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New torpedo upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New condition cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| ? | New ship classes (model, stats): Talon Ferry | 1 |  | in |
+| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 1 |  | in |
+| **FLOW** | New pilot cards, Lancer | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Talon Ferry | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Dropship | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New system upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New torpedo upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New condition cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## combos: Combinations of expansions
