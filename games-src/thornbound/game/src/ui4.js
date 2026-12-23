@@ -135,7 +135,28 @@ function popRegion(r){const s=vs(),V=UI.V,q=G.q;let h='';
   h+='</div>';const mv=s>=0&&q&&q.seats.includes(s)&&!G.pl[s].ai?legal(s):[];
   if(q&&(q.kind==='place'||q.kind==='tie')&&mv.some(x=>x.r===r||q.kind==='tie'))h+='<p class="lc-h"><b>Play a face-down card here:</b></p>'+cardPicker(s,mv.filter(x=>x.r===r||q.kind==='tie'));
   return popShell(esc(REG[r]),h,'reg-b')}
-function popRival(s){const V=UI.V,P=V.pl[s],f=TBKit.FACTIONS[FK[P.fac]];let h='';
+// the Bramble (solo opponent): its open Will and Root cards, Thorns, tokens and Kingdom Cards. Words kept short for phones.
+const TIER_N=['','Twig','Leaf','Bloom'];
+function briarThorns(S){const T=TB.SOLO.THORNS,out=[];if(S.main>0)out.push(T[S.main-1]);for(const n of S.side)if(n>0&&T[n-1])out.push(T[n-1]);return out}
+function seedNo(id){return id!=null&&id>=0&&id%100>=50?String(id%100-50):'?'}
+function popBramble(s){const V=UI.V,P=V.pl[s],S=V.sim,W=S.cw>=0?TB.SOLO.WILL[S.cw]:null,R=S.cr>=0?TB.SOLO.ROOT[S.cr]:null;let h='';
+  const sup=P.supp.r.reduce((a,b)=>a+b,0)+P.supp.x.reduce((a,b)=>a+b,0);
+  h+='<ul class="kv"><li class="ki ki-influence"><b>Influence</b> '+P.inf+'</li>'+
+    '<li class="ki ki-lore"><b>Lore</b> '+P.lore+' (3 Lore buy a card; '+P.site.length+' Site cards left)</li>'+
+    '<li class="ki ki-supporter"><b>Supporters</b> '+P.supp.b+' at home, '+sup+' on the map, '+P.supp.l+' lost</li>'+
+    '<li><b>Bid seeds left</b> '+S.seeds.length+'</li></ul>';
+  if(W)h+='<p class="lc-h"><b>This round it wants:</b> '+W.r.map(r=>esc(REG[r])).join(', ')+' ('+(W.a==='L'?'left':'right')+')'+(W.st?'. It will try to steal':'')+'</p>';
+  else h+='<p class="lc-h">'+(S.nextWill?'<b>Next wish:</b> '+esc(REG[S.nextWill.r]):'<b>Next wish:</b> hidden')+'</p>';
+  if(R)h+='<p class="lc-h"><b>It spreads:</b> '+R.r.map(r=>esc(REG[r])).join(', then ')+'</p>';
+  else h+='<p class="lc-h">'+(S.nextRoot!=null?'<b>It spreads:</b> next root points to '+esc(REG[S.nextRoot])+' (it may lie)':'<b>It spreads:</b> hidden')+'</p>';
+  const nt=V.tiers&&V.tiers.next&&V.tiers.next[0];
+  h+='<p class="lc-h"><b>Next card:</b> '+(nt?'<span class="tier t'+nt+'">'+TIER_N[nt]+'</span>':'hidden')+'</p>';
+  const th=briarThorns(S);h+='<p class="lc-h"><b>Thorns:</b></p>'+(th.length?th.map(t=>'<p class="lc-x"><b>'+esc(t.nm)+'.</b> '+esc(t.txt)+'</p>').join(''):'<p class="lc-x"><em>none yet</em></p>');
+  h+='<p class="lc-h"><b>Council tokens:</b> '+S.co.relics+' Purse · '+S.co.secrets+' Veil · '+S.co.oaths+' Bond</p>';
+  const ks=P.ks.filter(T=>T);h+='<p class="lc-h"><b>Kingdom Cards:</b></p><div class="rv-kc">'+(ks.length?ks.map(T=>'<span class="kcs">'+esc(TB.kingdomInfo(T.kc).name)+' <small>'+esc(SUIT_N[TB.kingdomInfo(T.kc).suit])+'<br>seed '+seedNo(T.occ)+'</small></span>').join(''):'<em>none</em>')+'</div>';
+  h+='<p class="hint">Its Kingdom Cards have no text, only their suit counts.</p>';
+  return popShell(esc(P.name),h,'rv-b')}
+function popRival(s){if(G&&G.sim&&G.sim.s===s&&UI.V.sim)return popBramble(s);const V=UI.V,P=V.pl[s],f=TBKit.FACTIONS[FK[P.fac]];let h='';
   h+='<div class="rv-top" style="--fc:'+f.main+'"><span>'+emb(s,40)+'</span><div><b>'+esc(f.name)+'</b><br><small>'+esc(DD.FBLURB[P.fac])+'</small></div></div>';
   h+='<ul class="kv"><li class="ki ki-influence"><b>Influence</b> '+P.inf+'</li><li><b>Cards in hand</b> '+P.hand.length+' (limit '+P.hs+')</li><li><b>Deck / Discard / Lost</b> '+P.deck.length+' / '+P.disc.length+' / '+V.lost.filter(id=>ownerOf(id)===s).length+'</li><li class="ki ki-lore"><b>Lore</b> '+P.lore+'</li><li class="ki ki-supporter"><b>Supporters</b> '+P.supp.b+' at home, '+(P.supp.r.reduce((a,b)=>a+b,0)+P.supp.x.reduce((a,b)=>a+b,0))+' on the map, '+P.supp.l+' lost</li>'+(V.fav.h===s?'<li><b>Kingdom\'s Favour</b> '+V.fav.u+' uses left</li>':'')+'</ul>';
   const ks=P.ks.map((T,j)=>T?'<button class="lk" data-a="kc" data-n="'+T.kc+'">'+esc(TB.kingdomInfo(T.kc).name)+'</button>':'').filter(Boolean).concat(P.sup.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+' (Supply)</button>'));

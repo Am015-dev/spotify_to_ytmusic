@@ -101,7 +101,7 @@ function renderNotice(){const el=$('notice');if(!el)return;if(!G||G.winner||UI.i
   if(G.phase!=='plan'){const R=UI.results.find(r=>r.r===G.round&&Date.now()-r.t<45000);if(R&&!(UI.hold&&UI.hold.R===R))h+=resultHTML(R)}
   el.innerHTML=h}
 // ---- step boxes for each decision ----
-const MVW={T:'Turn',B:'Bank',S:'Straight',K:'K-turn'};
+const MVW={T:'Turn',B:'Bank',S:'Straight',K:'K-turn',L:'Loop'};
 function mvWords(m){return m.s===0?'Full stop':m.t==='S'?`Straight ${m.s}`:m.t==='K'?`K-turn ${m.s} (turn around)`:`${MVW[m.t]} ${m.d<0?'left':'right'} ${m.s}`}
 const colWords=c=>c==='g'?'green = easy, clears a stress token':c==='r'?'red = hard, gives a stress token (no action while stressed)':'white = normal';
 function rockHits(s,m){const key=[G.round,s.id,s.x,s.y,s.h,m.s,m.t,m.d||0].join('|');const C=UI.rhC=(UI.rhC&&UI.rhC.g===G)?UI.rhC:{g:G,v:{}};if(key in C.v)return C.v[key];return C.v[key]=rockHits0(s,m)}
@@ -156,9 +156,10 @@ function targetHTML(s){const g=guided();const ws=weaponsFor(s);const opts=[];for
   const best=opts.slice().sort((a,b)=>b.e-a.e)[0];const ord=G.order||[];
   let h=`<p class="head">Combat · ${esc(shortName(s))}: choose a target</p>${stepList(['Choose a target','Roll and modify dice','Result'],0)}`;
   if(g)h+=`<p class="now-t"><b>${nm(s)}</b> shoots ${ord.indexOf(s.id)===0?'first':'now'}: ships shoot from highest to lowest pilot skill (its skill is ${psOf(s)}). You may shoot <b>one</b> enemy inside your arc (the yellow wedge) at range 1-3; the valid targets are marked on the board. Range 1: +1 attack die. Range 3 or a rock in the way: +1 defence die.</p>`;
-  else h+=`<p class="now-t">Pick a target${G.bonus?' (bonus attack, primary weapon only)':''}.</p>`;
+  else h+=`<p class="now-t">Pick a target${G.bonus?` (bonus attack, ${G.bonus.only?SLOTN[G.bonus.only].toLowerCase()+' cards':'primary weapon'} only)`:''}.</p>`;
   h+='<div class="acts col">'+opts.map(o=>`<button class="btn${o===best?' rec':''}" data-act="fire" data-w="${o.w.k}" data-t="${o.t.id}">${o===best?'★ ':''}🎯 Shoot ${nm(o.d)}${o.w.k!=='P'?' with '+esc(o.w.n):''}<small>range ${o.t.rg}${o.t.obstructed?' · a rock is in the way: +1 defence die':''} · you roll ${o.n} attack ${o.n===1?'die':'dice'}, it rolls ${o.m} defence · expected ≈${o.e.toFixed(1)} damage</small></button>`).join('');
   const cant=enemiesOf(s).filter(e=>!opts.some(o=>o.d===e));
+  h+=feedTargets(s).map(id=>`<button class="btn" data-act="fire" data-w="feedback" data-t="${id}">Feedback Rig: burn ${nm(ship(id))}<small>1 damage to both of you, and 1 ion token to you, instead of an attack</small></button>`).join('');
   h+=`<button class="btn ghost" data-act="fire" data-w="skip">Hold fire<small>Skip this attack.</small></button></div>`;
   if(cant.length)h+=`<p class="small muted">Can't shoot: ${cant.map(e=>`${nm(e)} is ${whyNot(s,e)}`).join('; ')}.</p>`;
   return h}
@@ -172,7 +173,7 @@ function diceHead(A){const a=ship(A.a),d=ship(A.d);const def=G.phase==='dmod'||G
     else if(G.phase==='dmod')t='The defence dice are rolled. Each ✦ evade cancels one hit. Spend a token to add evades, then press <b>Done</b> to take the damage that is left.';
     else if(G.phase==='damod')t='Before the attack is final, you may tamper with the attacker\'s dice.'}
   // cause before effect: why this shot is possible and what the range did to the dice
-  const arcW=a.arc==='T'?'turret (it shoots all round)':a.arc==='A'?'front or rear arc':'front arc';
+  const arcW=a.arc==='T'?'turret (it shoots all round)':a.arc==='A'?'front or rear arc':a.arc==='H'?'whole front half':'front arc';
   const why=`<p class="small why">${iDef?'You are':esc(shortName(d))+' is'} in ${esc(shortName(a))}'s ${arcW} at range ${A.rg}${A.rg===1?': +1 attack die':A.rg===3?': +1 defence die':''}${A.obs?' · a rock is in the way: +1 defence die':''}.</p>`;
   return `<p class="head">${title}</p>${why}${stepList(['Choose a target',G.phase==='amod'?'Attack dice: modify':'Defence dice: modify','Result'],1)}${t?`<p class="now-t">${t}</p>`:''}`}
 // the "nothing to do right now" box: who is acting and when it is your turn

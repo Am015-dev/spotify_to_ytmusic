@@ -279,28 +279,40 @@ for c in CORPS:
 RN=dict(mc='credit',steel='steel',ti='titanium',plant='plant',energy='energy',heat='heat')
 def res(n,r): return '%d %s%s'%(n,RN[r],'s' if n!=1 and r in('mc','plant') else '')
 def kinds(n,k): return '%d %s%s'%(n,k,'' if n==1 or k=='science' else 's')
-PER=dict(parties='party in which you have a delegate',bare='empty space beside your tiles',plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
+PER=dict(kinds='different tag you have in play',hand='card in your hand',shore='city or special tile of yours beside an ocean',parties='party in which you have a delegate',bare='empty space beside your tiles',plain='card of yours without a tag, this one too',floaters='floater you have',outposts='outpost of yours',outpostsAll='outpost in play',cities='city of yours',citiesAll='city in play',citiesPlanet='city on the planet',events='event played so far, by anyone')
 def per(o):
     k=o['per'].split(':');d=o.get('div',1)
     if k[0]=='pair': return 'per pair of '+' and '.join(k[1].split(','))+' tags you have'
     if k[0]=='tags': return 'per '+' and '.join(k[1].split(','))+' tag you have'
     if k[0]=='tag': return 'per %s tag you have'%k[1] if d==1 else 'per %d %s tags you have'%(d,k[1])
-    if o['per']=='here': return 'for each %s here'%o['_res']+(', at most %d'%o['max'] if o.get('max') else '')
+    if o['per']=='here': return 'for each %s here'%o['_res']+(', the paid one too' if o.get('plus') else '')+(', at most %d'%o['max'] if o.get('max') else '')
     if k[0]=='tagAll': return 'per %s tag in all play'%k[1]
     if d>1 and k[0] in PER: return 'per %d %ss'%(d,PER[k[0]].split(' ')[0])+' '+' '.join(PER[k[0]].split(' ')[1:])
     if k[0]=='tagOthers': return 'per %s tag the others have'%k[1]
     return 'per '+PER[o['per']]
 TILES=dict(city='a city',greenery='a greenery',special='a special tile')
-WHOLE={'offmap:m1':'Place a city on Lantern Moon Port, off the map.','offmap:m2':'Place a city on Far-Moon Habitat, off the map.','noctis':'Place a city on the Rift City Site.','offmap:v1':'Place a city on Morning Station, off the map.','offmap:v2':'Place a city on White Dust Moon, off the map.','offmap:v3':'Place a city on the Furnace Plain of Zohra, off the map.','offmap:v4':'Place a city on Cloudtop above Zohra, off the map.'}
-WH=dict(volcanic=' on a volcano',volcanicAny=' on a volcano, even beside other cities',isolated=' with no tile next to it',ocean=' on a sea space',bonus=' on a steel or titanium space',bonusOwn=' on a steel or titanium space next to a tile of yours',nextToCity=' next to a city',nextToGreen=' next to a greenery',twoCities=' next to two or more cities')
+WHOLE={'offmap:m1':'Place a city on Lantern Moon Port, off the map.','offmap:m2':'Place a city on Far-Moon Habitat, off the map.','offmap:m3':'Place a city on the Sky Ring, off the map.','noctis':'Place a city on the Rift City Site.','offmap:v1':'Place a city on Morning Station, off the map.','offmap:v2':'Place a city on White Dust Moon, off the map.','offmap:v3':'Place a city on the Furnace Plain of Zohra, off the map.','offmap:v4':'Place a city on Cloudtop above Zohra, off the map.'}
+WH=dict(noCity=' beside no city',nextToSea=' beside an ocean',bonusCity=' on a steel or titanium space',volcanic=' on a volcano',volcanicAny=' on a volcano, even beside other cities',isolated=' with no tile next to it',ocean=' on a sea space',bonus=' on a steel or titanium space',bonusOwn=' on a steel or titanium space next to a tile of yours',nextToCity=' next to a city',nextToGreen=' next to a greenery',twoCities=' next to two or more cities')
 def low(s): return s[0].lower()+s[1:]
 def op(o,c):
     k=o['op'];n=o.get('n',0);r=o.get('r')
     if o.get('per')=='here': o=dict(o,_res=c['res'])
     pr=lambda n:res(n,r).replace('credits','credit').replace('plants','plant')
+    more=dict(nothing='Do nothing.',tuck='Put a space or building card from your hand here, open, with %d cubes on it. You may play it from here: each cube makes it 1 cheaper.'%n,tuckmore='Double the cubes on a card here.',
+        wattlook='Spend any amount of energy, look at as many cards and keep 1.',buywatt='Pay %d credits for each energy you want.'%n,sue='Take %d credits from a player who took something from you this generation. This card goes to that player.'%n,
+        gardencity='Turn one of your greeneries into a city, whatever lies around it. You get the bonus of the space again.',camp='Put a camp on a free land space. No tile can go there.',campstep='Move the camp to a free space next to it and take what that space gives.',
+        showhand='Show your hand: 1 credit for each card.',backevents='Take back up to %d events you played, none that placed a special tile.'%n,cathedral='Build a bell tower in a city without one. Its owner may pay 2 credits for a card.',
+        merge='Look at %d companies and take one as a second company, with its credits. Then pay %d credits.'%(n,o['pay'] if k=='merge' else 0),echo='Your other head start works a second time.',twoacts='Take 2 actions at once.',
+        twostd='Now buy %d projects from the board. If you cannot pay for the second, lose 10 credits instead.'%n,heal='Take 1 disease from here for +1 rating. If none is here you may close this company for +3 rating.',rivalprod='Each rival loses %d credit production.'%n)
+    if k=='fine': return 'Lose %s.'%res(n,r or 'mc')
+    if k in more: return more[k]
+    if k=='copyprod' and o.get('twice'): return 'Repeat the production of up to two of your building cards.'
+    if k=='ocean' and o.get('first'): return 'Place an ocean: the first player says where.'
+    if k=='claim' and o.get('near'): return 'Mark a free land space beside a tile or a mark of yours: only you may build there.'
+    if k=='addper' and not o.get('tag'): return 'Add %s %s to one card of yours.'%(kinds(n,o['kind']),per(o))
     if k=='prod': return '%s%s production.'%('+' if n>0 else '-',pr(abs(n)))
     if k=='gain': return 'Gain %s.'%res(n,r)
-    if k=='lose': return 'Pay %s.'%res(n,r)
+    if k=='lose': return 'Pay %s%s.'%(res(n,r),' (steel counts too)' if o.get('pay')=='steel' else '')
     if k=='rprod': return 'One player you choose loses %s production.'%pr(n)
     if k=='rres': return 'You may remove up to %s from a player%s.'%(res(n,r),' with a %s tag'%o['tag'] if o.get('tag') else '')
     if k=='steal': return 'Steal up to %s from another player.'%res(n,r)
@@ -378,6 +390,18 @@ def orl(t): return t if isinstance(t,str) else ', '.join(t[:-1])+' or '+t[-1]
 def an(w): return ('an ' if w[0] in 'aeiou' else 'a ')+w
 def eff(e,c):
     k=e['e'];n=e.get('n')
+    if k=='disc' and e.get('tag')=='req': return 'Cards that need something cost you %d less.'%n
+    if k=='tiVal' and n<0: return 'Your titanium is worth %d less.'%-n
+    if k=='protectPlants': return 'Others cannot remove your plants.'
+    if k=='onAdd': return 'Each %s you put on any card: '%e['kind']+low(ops(e['do'],c))
+    if k=='onWarm': return 'Each temperature step you raise: '+low(ops(e['do'],c))
+    if k=='keepWatt': return 'At each harvest you choose how much energy turns into heat.'
+    if k=='plantPay': return 'When you pay for a card with a building tag, each plant is worth %d credits.'%n
+    if k=='vermin': return 'With %d animals here at the end, every player loses 1 point for each own city.'%n
+    if k=='markPay': return 'Each tile you place on a mark of yours: gain %d credits.'%n
+    if k=='neighbour': return 'Each time a tile of yours and a tile of a rival become neighbours: gain 1 cube of any kind.'
+    if k=='payVictim': return 'Whoever makes another player lose something pays that player %d credits.'%n
+    if k=='onTag' and e.get('them'): return 'Each time anyone plays a %s tag: that player gains 2 credits or adds 1 %s to that card, and you gain 2 credits.'%(e['tag'],e['tag'])
     if k=='disc': return 'Your %scards cost %d less.'%(e['tag']+' ' if e.get('tag') else '',n)
     if k=='onTag':
         w=an(orl(e['tag']));w=an(e['tag'])+' event' if e.get('event') else w if e['tag']=='event' else w+' tag'
@@ -392,7 +416,7 @@ def eff(e,c):
     if k=='reqSlack': return 'Planet requirements may be %d steps off for you.'%n
     if k=='stdDisc': return 'The power project costs you %d less.'%n
     if k=='greenCost': return 'A greenery costs you %d plants.'%n
-    if k=='pays': return 'When you pay for a card with %s tag, each %s here is worth %d credits.'%(an(e['tag']),c['res'],n)
+    if k=='pays': return 'When you pay for a card with %s tag, each %s here is worth %d credits.'%(an(orl(e['tag'])),c['res'],n)
     if k=='onLead': return 'Each time you become leader of a party: '+low(ops(e['do'],c))
     if k=='onGive': return 'Each time this card gets %s: '%an(c['res'])+low(ops(e['do'],c))
     if k=='skipTR': return 'You do not get the first step of rating in each action phase.'
@@ -403,6 +427,7 @@ def eff(e,c):
     if k=='freeGoals': return 'Goals and prizes cost you nothing.'
     if k=='onPlain': return 'Each time you play a card without a tag: gain 4 credits. With exactly 1 tag: gain 1 credit.'
     if k=='onTwo': return 'Each time you play a card with 2 or more tags: '+low(ops(e['do'],c))
+    if k=='paysStd' and e.get('only'): return 'When you buy an ocean or a temperature step, each %s here is worth 1 credit.'%c['res']
     if k=='paysStd': return 'When you buy a project, each %s here is worth %d credits.'%(c['res'],n)
     if k=='influence': return '+%d influence in the council.'%n
     if k=='seaBonus': return 'A tile beside the sea gives you %d credits per ocean instead of 2.'%n
@@ -434,7 +459,7 @@ def price(l,c):
 def one(a,c):
     s=low(' and '.join([op(a['do'][0],c).rstrip('.')]+[low(op(o,c)).rstrip('.') for o in a['do'][1:]]))
     if a['cost']: s=price(a['cost'],c)+' to '+s.replace('+','get +',1) if a['do'][0]['op']!='reveal' else price(a['cost'],c)+' and '+s
-    return s+(', only if your rating rose this generation' if a.get('need') else '')
+    return s+(', only if you have no energy' if a.get('need')=='dark' else ', only if your rating rose this generation' if a.get('need') else '')
 def vp(c):
     v=c.get('vp')
     if not v: return ''
@@ -442,7 +467,7 @@ def vp(c):
     n,e=v.get('n',1),v.get('every',1);pt='%d point%s '%(n,'' if n==1 else 's')
     if v['per']=='res': return pt+('per %s here.'%c['res'] if e==1 else 'per %s here.'%kinds(e,c['res']))
     if v['per']=='found': return '%d points if at least 1 %s lies here.'%(n,c['res'])
-    return pt+dict(adjOcean='per ocean next to it.',cityAdj='per city next to it.',tag='per %s tag you have.'%v.get('tag'),citiesAll='per %d cities in play.'%e,outpostsAll='per %d outposts in play.'%e)[v['per']]
+    return pt+dict(adjOcean='per ocean next to it.',cityAdj='per city next to it.',tag='per %s tag you have.'%v.get('tag'),citiesAll='per %d cities in play.'%e,outpostsAll='per %d outposts in play.'%e,spires='per city with a bell tower.')[v['per']]
 def sentence(c):
     t=[]
     if c.get('start'): t.append('Start: '+low(ops([o for o in c['start'] if not(c['id']=='c01' and o['r']=='mc')],c)))
@@ -451,7 +476,7 @@ def sentence(c):
     if c['id']=='c01': t.append('This company counts as the first one.')
     if c.get('action'): t.append('Action: '+', or '.join(one(a,c) for a in c['action'])+'.')
     if c.get('safe'): t.append('Nobody can remove them.')
-    t.append(vp(c));return ' '.join(x for x in t if x)
+    t.append('Costs that player 1 point at the end.' if c['id']=='e13' else vp(c));return ' '.join(x for x in t if x)
 if __name__=='__main__':
     cards=[CARDS[i] for i in sorted(CARDS)]
     for c in cards+CORPS: c['text']=sentence(c)

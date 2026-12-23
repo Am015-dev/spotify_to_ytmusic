@@ -301,6 +301,38 @@ const DESIGN={
     K.add('metal',cyl(.42,.42,.3,16),[-.1,.75,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.4,16,8,0,PI*2,0,PI/2),[-.1,.9,0]);K.pair('metal',()=>cyl(.06,.06,1.2,8),[.6,1.,.16]);
     K.pair('metal',()=>cyl(.1,.08,.9,10),[3.5,0,1.5]);for(let i=0;i<5;i++)K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,1.8]),K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,-1.8]);
     for(const sd of [1,-1]){engine(K,[-3.45,0,.7*sd],.45);K.fx.push({k:'lamp',p:[2.6,.65,1.95*sd],c:0xff3040,blink:1,ph:sd})}}};
+// Outlaw "Adder": a slim spine between two long upright blades that open like a jaw
+DESIGN.adder=K=>{K.add('hull',latheX([[0,1.9],[.18,1.6],[.38,.9],[.42,0],[.36,-1.1],[.22,-1.6]],14,.75,1));K.add('glass',canopyG(.9,.44,.28),[.75,.24,0]);K.add('hull2',plate([[.5,-.16],[.5,.16],[-1.7,.1],[-1.7,-.1]],.14),[0,.32,0]);
+  K.pair('hull2',()=>box(.5,.14,.7),[-.4,0,.6]);K.pair('hull',()=>plate([[2.1,.05],[.9,.5],[-1.3,.62],[-2.1,.3],[-2.1,-.3],[-1.3,-.62],[.9,-.5],[2.1,-.05]],.13,.05),[0,0,1.05],[PI/2+.28,0,0]);
+  K.pair('trim',()=>plate([[1.9,.05],[.8,.3],[-1.2,.36],[-1.2,.22],[.8,.16]],.03,0),[0,.03,1.15],[PI/2+.28,0,0]);K.pair('metal',()=>cyl(.05,.04,1.1,8),[1.6,-.12,.3]);
+  for(const sd of [1,-1]){engine(K,[-2.05,0,1.05*sd],.2);K.fx.push({k:'lamp',p:[-1.6,.62,1.2*sd],c:0x7dffb0,s:.5,blink:1,ph:sd})}engine(K,[-1.6,0,0],.24)};
+// Outlaw "Gnat": one round pod hung under a single tall blade wing
+DESIGN.gnat=K=>{K.add('hull',latheX([[0,1.1],[.35,.9],[.56,.3],[.55,-.4],[.35,-1.1]],14),[0,0,0]);K.add('glass',canopyG(.9,.7,.42),[.4,.3,0]);K.add('hull2',plate([[.9,-.12],[.9,.12],[-1.3,.12],[-1.3,-.12]],.2),[0,.5,0]);
+  K.pair('hull2',sd=>plate([[.5,.4*sd],[.1,1.7*sd],[-.35,2.2*sd],[-.75,2.15*sd],[-.9,.4*sd]],.09),[0,.12,0],[-.2,0,0]);K.pair('trim',sd=>plate([[.02,1.62*sd],[-.38,2.08*sd],[-.68,2.04*sd],[-.6,1.55*sd]],.03,0),[0,.2,0],[-.2,0,0]);
+  K.pair('metal',()=>cyl(.05,.045,1.3,8),[.75,.42,1.62]);K.add('hull',plate([[-.4,0],[-1.6,0],[-1.9,.85],[-1.35,.85]],.08),[0,.45,0],[PI/2,0,0]);engine(K,[-1.15,0,0],.34);
+  for(const sd of [1,-1])K.fx.push({k:'lamp',p:[-.6,.55,2.1*sd],c:0x7dffb0,s:.45,blink:1,ph:sd})};
+// Outlaw "Reaver" drone (large base): no cockpit; a ring-backed skull with three forward claws and one sensor eye
+DESIGN.reaver=K=>{K.add('hull',plate([[1.6,.7],[.9,1.5],[-1.2,1.9],[-2.5,1.2],[-2.2,0],[-2.5,-1.2],[-1.2,-1.9],[.9,-1.5],[1.6,-.7]],.6,.14));K.add('hull2',latheX([[0,2.1],[.4,1.8],[.75,1],[.7,0],[.4,-1]],14,.7,1),[0,.2,0]);
+  K.pair('hull',sd=>plate([[.6,1.35*sd],[2.2,1.75*sd],[3.7,1.05*sd],[3.75,.85*sd],[2.2,1.25*sd],[.9,.85*sd]],.32,.08),[0,-.05,0]);K.pair('trim',sd=>plate([[1.2,1.42*sd],[2.2,1.62*sd],[3.3,1.12*sd],[2.2,1.4*sd]],.03,0),[0,.2,0]);
+  K.add('hull',plate([[.4,0],[1.2,.6],[3.1,.25],[3.15,.05]],.2,.05),[0,.45,.1],[PI/2,0,0]);K.add('hot',sphere(.2,12,8),[2.05,.25,0]);K.add('metal',new THREE.TorusGeometry(1.15,.12,8,28),[-.9,.45,0],[PI/2,0,0]);
+  K.pair('metal',()=>cyl(.07,.06,1.4,8),[2.4,-.25,.45]);for(let i=0;i<6;i++)K.add('metal',box(.22,.12,.5),[-.5-(i%3)*.5,.4,i<3?1.1:-1.1]);
+  for(const sd of [1,-1]){engine(K,[-2.45,0,.8*sd],.38);K.fx.push({k:'lamp',p:[-1.2,.35,1.8*sd],c:0x7dffb0,blink:1,ph:sd})}engine(K,[-2.2,0,0],.26)};
+// Outlaw "Barge" (large base): a tall slab of a transport, wide shoulders and a stepped tower at the back
+DESIGN.barge=K=>{K.add('hull',plate([[2.6,.8],[2.2,1.5],[-1.6,2.2],[-2.5,1.8],[-2.5,-1.8],[-1.6,-2.2],[2.2,-1.5],[2.6,-.8]],.9,.14));K.add('hull2',box(1.7,.7,2.4),[-1.3,.8,0]);K.add('hull2',box(.9,.5,1.3),[-1.5,1.35,0]);K.add('glass',box(.1,.2,1),[-1.02,1.45,0]);
+  K.pair('hull2',sd=>plate([[1.6,1.4*sd],[-1.2,2.05*sd],[-1.2,2.75*sd],[.6,2.4*sd]],.3,.08),[0,-.1,0]);K.pair('trim',sd=>plate([[1.9,.5*sd],[-.3,.7*sd],[-.3,1*sd],[1.8,.9*sd]],.04,0),[0,.48,0]);K.pair('metal',()=>cyl(.09,.07,1.3,8),[2.6,0,.45]);for(let i=0;i<4;i++)K.add('metal',box(.2,.12,1),[.9-i*.35,.5,0]);
+  for(const sd of [1,-1]){engine(K,[-2.55,0,1*sd],.45);K.fx.push({k:'lamp',p:[.4,.1,2.4*sd],c:0x7dffb0,blink:1,ph:sd})}engine(K,[-2.55,.5,0],.3)};
+// Outlaw "Jackal": a snub nose, four short swept wings in an X and one fat engine
+DESIGN.jackal=K=>{K.add('hull',latheX([[0,1.7],[.2,1.5],[.4,.8],[.46,-.2],[.4,-1.4]],14,.85,1));K.add('glass',canopyG(.95,.46,.3),[.5,.3,0]);K.add('nozzle',cyl(.42,.46,.4,16),[-1.4,0,0]);engine(K,[-1.6,0,0],.38);
+  for(const up of [1,-1]){K.pair('hull2',sd=>plate([[.3,.3*sd],[-.5,1.6*sd],[-1.2,1.6*sd],[-1.1,.3*sd]],.09),[0,.05*up,0],[-.42*up,0,0]);K.pair('trim',sd=>plate([[-.35,1.35*sd],[-.5,1.62*sd],[-1.2,1.62*sd],[-1.18,1.35*sd]],.11,0),[0,.05*up,0],[-.42*up,0,0]);K.pair('metal',()=>cyl(.045,.04,1.2,8),[.1,.62*up,1.45])}
+  for(const sd of [1,-1])K.fx.push({k:'lamp',p:[-1.1,.65,1.5*sd],c:0x7dffb0,s:.5,blink:1,ph:sd})};
+// Compact "Mule" bomber: a blunt cab, a dorsal ball turret and three fat engine drums on stub wings
+DESIGN.mule=K=>{K.add('hull',plate([[1.7,.35],[1.2,.6],[-1.2,.7],[-1.7,.4],[-1.7,-.4],[-1.2,-.7],[1.2,-.6],[1.7,-.35]],.65,.12));K.add('glass',canopyG(1,.7,.4),[1,.3,0]);K.add('hull2',box(1.4,.2,2.6),[-.6,.05,0]);
+  K.pair('hull2',()=>latheX([[.3,.9],[.44,.6],[.44,-.7],[.36,-1]],14),[-.7,0,1.35]);K.pair('trim',()=>cyl(.46,.46,.25,14),[-.2,0,1.35]);K.add('metal',cyl(.34,.34,.2,16),[-.3,.42,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.32,14,8,0,PI*2,0,PI/2),[-.3,.52,0]);K.pair('metal',()=>cyl(.045,.045,.9,8),[.2,.62,.12]);
+  for(let i=0;i<3;i++)K.add('metal',box(.28,.16,.5),[.5-i*.5,-.4,0]);for(const sd of [1,-1]){engine(K,[-1.7,0,1.35*sd],.32);K.fx.push({k:'lamp',p:[-.7,.45,1.35*sd],c:sd>0?0x6fff9a:0xff5050,s:.5,blink:1,ph:sd})}engine(K,[-1.75,0,0],.3)};
+// Armada "Bulwark" bomber: three armoured pods side by side between thick bent end plates
+DESIGN.bulwark=K=>{K.add('hull',latheX([[0,1.2],[.4,1],[.5,.3],[.48,-.8],[.3,-1.2]],14),[0,0,0]);K.add('glass',canopyG(.7,.6,.25),[.65,.32,0]);K.pair('hull2',()=>latheX([[.1,1.35],[.34,1.1],[.4,.2],[.38,-1],[.2,-1.3]],14),[0,-.05,.95]);K.add('dark',box(.9,.16,2.6),[-.1,.1,0]);
+  K.pair('hull',sd=>plate([[1.3,0],[.8,.55],[-.9,.55],[-1.4,0]],.1,.03),[0,.1,1.65],[PI/2-.35,0,0]);K.pair('hull',sd=>plate([[1.3,0],[.8,-.55],[-.9,-.55],[-1.4,0]],.1,.03),[0,.1,1.65],[PI/2+.35,0,0]);K.pair('trim',()=>box(1.8,.08,.12),[-.1,.1,1.72]);K.pair('metal',()=>cyl(.05,.05,.7,8),[1.4,-.2,.95]);
+  for(const sd of [1,-1]){engine(K,[-1.3,-.05,.95*sd],.24);K.fx.push({k:'lamp',p:[.9,.1,1.7*sd],c:0xff3040,s:.5,blink:1,ph:sd})}engine(K,[-1.2,0,0],.28)};
 const MODELS={};for(const k in DESIGN)MODELS[k]=c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
 // ---- bases: glossy black plastic with a printed pilot token (name, skill, firing arc), a lit faction rim and a clear acrylic peg ----
 function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{};return canvasTex(512,512,(x,w,h)=>{
@@ -310,6 +342,7 @@ function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{}
   // firing arcs (the model faces +x): front 90 degree wedge, a turret gets a full ring, an auxiliary arc gets the rear wedge
   const arc=(SHIPS[s.type]||{}).arc;x.save();x.translate(w/2,h/2);x.fillStyle=col;x.globalAlpha=.22;x.beginPath();x.moveTo(0,0);x.lineTo(w/2,-h/2);x.lineTo(w/2,h/2);x.closePath();x.fill();
   if(arc==='A'){x.beginPath();x.moveTo(0,0);x.lineTo(-w/2,-h/2);x.lineTo(-w/2,h/2);x.closePath();x.fill()}x.globalAlpha=1;x.strokeStyle=col;x.lineWidth=6;
+  if(arc==='H')for(const sgn of [1,-1]){x.globalAlpha=.14;x.beginPath();x.moveTo(0,0);x.lineTo(w/2,sgn*h/2);x.lineTo(0,sgn*h/2);x.closePath();x.fill();x.globalAlpha=1;x.beginPath();x.moveTo(0,0);x.lineTo(0,sgn*(h/2-14));x.stroke()}
   for(const sgn of [1,-1]){x.beginPath();x.moveTo(0,0);x.lineTo(w/2-14,sgn*(h/2-14));x.stroke();if(arc==='A'){x.beginPath();x.moveTo(0,0);x.lineTo(-w/2+14,sgn*(h/2-14));x.stroke()}}
   if(arc==='T'){x.lineWidth=5;x.setLineDash([14,10]);x.beginPath();x.arc(0,0,w*.36,0,7);x.stroke();x.setLineDash([])}
   x.fillStyle='#fff';x.beginPath();x.moveTo(w/2-44,-20);x.lineTo(w/2-18,0);x.lineTo(w/2-44,20);x.fill();
@@ -331,11 +364,11 @@ function shieldMat(){return new THREE.ShaderMaterial({uniforms:{amp:{value:0},hi
     void main(){if(amp<.002)discard;float f=pow(1.-abs(dot(vN,vV)),2.2);float d=acos(clamp(dot(vL,normalize(hit)),-1.,1.));float wave=exp(-pow((d-(1.-amp)*2.4)*4.,2.))*amp;
       float h=1.-smoothstep(0.,.12,hex(vUv*vec2(28.,12.)));float spot=exp(-d*d*6.)*amp;
       float a=(f*.6+h*(.12+wave*1.3)*(.35+f)+spot*1.1+wave*.7)*amp;gl_FragColor=vec4(col*a*1.3,1.);\n#include <colorspace_fragment>\n}`})}
-function bombMesh(t){const g=new THREE.Group();const mine=t.k==='mine';const H=hullMaps();
+function bombMesh(t){const g=new THREE.Group();const mine=!['quake','plasma'].includes(t.k);const H=hullMaps();
   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:mine?0x3c424e:0x4a3022,roughness:.4,metalness:.85,normalMap:H.nor,emissive:mine?0x0a2440:0x401000,emissiveIntensity:.6}));core.position.y=.9;core.castShadow=true;g.add(core);
   for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.08,.14,.7,6),core.material);const d=new THREE.Vector3().setFromSphericalCoords(1,Math.acos(1-2*(i+.5)/6),i*2.4);sp.position.copy(d.clone().multiplyScalar(1.1)).add(new THREE.Vector3(0,.9,0));sp.lookAt(core.position.clone().add(d.multiplyScalar(3)));sp.rotateX(PI/2);g.add(sp)}
   const lamp=new THREE.Mesh(sphere(.25),new THREE.MeshBasicMaterial({color:new THREE.Color(mine?0x66ccff:0xff7733).multiplyScalar(3)}));lamp.position.y=1.9;g.add(lamp);
-  const l=glow(mine?0x66ccff:0xff7733,3.2,.8);l.position.y=1.9;g.add(l);g.userData.lamp=l;g.position.copy(W(t.x,t.y));g.userData.bomb=t.id;return g}
+  const l=glow(mine?0x66ccff:0xff7733,3.2,.8);l.position.y=1.9;g.add(l);g.userData.lamp=l;if(t.k==='clus')g.scale.setScalar(.7);if(t.k==='net'){const r=new THREE.Mesh(new THREE.TorusGeometry(1.5,.1,6,24).rotateX(PI/2),core.material);r.position.y=.5;g.add(r)}g.position.copy(W(t.x,t.y));g.userData.bomb=t.id;return g}
 // a cloaked ship: the same hull as clear, glowing glass (its own materials come back when it decloaks)
 function cloakLook(g,on){if(!!g.userData.cloak===!!on)return;g.userData.cloak=!!on;const M=V3.ghost=V3.ghost||new THREE.MeshBasicMaterial({color:0x7fd8ff,transparent:true,opacity:.2,depthWrite:false,blending:THREE.AdditiveBlending});
   g.userData.mdl.traverse(o=>{if(!o.isMesh||o.isSprite)return;if(on){if(!o.userData.mat0)o.userData.mat0=o.material;o.material=M;o.castShadow=false}else if(o.userData.mat0){o.material=o.userData.mat0;o.castShadow=true}})}
@@ -456,7 +489,7 @@ function outline(p,b,col,op){const c=corners(p,b);const grp=new THREE.Group();co
   grp.add(new THREE.Mesh(g,fm));const fill=new THREE.BufferGeometry().setFromPoints([0,1,2,0,2,3].map(i=>W(c[i].x,c[i].y,.4)));grp.add(new THREE.Mesh(fill,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op*.12,depthWrite:false,side:THREE.DoubleSide})));
   const f=fwd(p.h);const tip=W(p.x+f.x*S3(b)*6,p.y+f.y*S3(b)*6,.45);const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([W(cen.x,cen.y,.45),tip]),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op*.9}));grp.add(ln);return grp}
 function arcFan(s,arc,rmax,col){const g=new THREE.Group();const b=B(s);const mk=(r,span,h0)=>{const pts=[W(s.x,s.y,.3)];for(let i=0;i<=32;i++){const a=h0-span+i/32*span*2;const rr=r*RANGE+b/2/Math.max(.72,Math.cos(Math.min(Math.PI/4,Math.abs(normA(a-h0)))));pts.push(W(s.x+Math.cos(a)*rr,s.y+Math.sin(a)*rr,.3))}return pts};
-  const span=arc==='T'?Math.PI:Math.PI/4;
+  const span=arc==='T'?Math.PI:arc==='H'?Math.PI/2:Math.PI/4;
   for(let r=3;r>=1;r--){if(r>rmax)continue;const pts=mk(r,span,s.h);const v=[],uv=[];for(let i=1;i<pts.length-1;i++){v.push(pts[0].x,pts[0].y,pts[0].z,pts[i].x,pts[i].y,pts[i].z,pts[i+1].x,pts[i+1].y,pts[i+1].z);uv.push(0,0,1,0,1,0)}
     const shp=new THREE.BufferGeometry();shp.setAttribute('position',new THREE.Float32BufferAttribute(v,3));shp.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:.05+.05*(4-r)}},transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -580,7 +613,7 @@ function dieMesh(kind,face){const col=kind==='atk'?['#e1283c','#7a0a18','#fff4ea
 function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=true;if(V3.soft&&!V3.pinned)return;/* software GL: each readback blocks ~0.25 s and delays the first taps */
   // ship art for the pilot cards (one per model and faction colour set)
   V3.art={};const scam=new THREE.PerspectiveCamera(28,1,.1,80);scam.position.set(4.2,3.4,8.2);scam.lookAt(0,-.2,0);
-  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1])todo.push([t,col])}
+  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1])todo.push([t,col]);if(Object.values(PILOTS).some(P=>P.ship===t&&P.fac===2))todo.push([t,2])}
   const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=(MODELS[T.model]||MODELS.lance)(FACCOL[col]);const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
       V3.art[t+':'+col]=portrait(m,scam,160)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}
