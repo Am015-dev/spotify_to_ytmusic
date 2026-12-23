@@ -1,6 +1,33 @@
 [
  {
   "date": "2026-12-23",
+  "game": "perch-and-plume",
+  "title": "Moving eggs works again",
+  "items": [
+   "Comic look for all birds",
+   "Five boxes, with hummingbirds and up to 7 players",
+   "A told journey: The Lesser Smudge, 15 stops",
+   "No more freeze when eggs are moved",
+   "Copied powers follow the book"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wickdeep",
+  "title": "Goals and traps by the book",
+  "items": [
+   "25 adventures as one campaign",
+   "22 town events",
+   "A helper that finishes rooms",
+   "Real goals for 17, 18 and 23",
+   "Three kinds of traps",
+   "Every modifier card"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "doorkick-dungeon",
   "title": "Expansions and Please Knock",
   "items": [
@@ -191,17 +218,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "wickdeep",
-  "title": "25 adventures on the road",
-  "items": [
-   "25 adventures as one campaign",
-   "22 town events",
-   "A helper that finishes rooms"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "rampart-and-vine",
   "title": "Second river and gift cards",
   "items": [
@@ -252,17 +268,6 @@
    "Buttons and boards look like fabric",
    "One move happens in one place",
    "A told journey: 30 stops on a quilt"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "perch-and-plume",
-  "title": "Comic birds, five boxes, a journey",
-  "items": [
-   "Comic look for all birds",
-   "Five boxes, with hummingbirds and up to 7 players",
-   "A told journey: The Lesser Smudge, 15 stops"
   ],
   "check": ""
  },

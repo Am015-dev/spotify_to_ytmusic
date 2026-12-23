@@ -2252,12 +2252,12 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -6122,16 +6122,16 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   }
   function pk(times, out, inn) {
     var rm = (out || []).map(function (x) { return { v: x[1], n: x[0] }; }), ad = (inn || []).map(function (x) { return Object.assign({ v: x[1], n: x[0] }, x[2]); });
-    var a = rm.map(function (r) { return (r.n > 1 ? { 2: 'two ', 4: 'four ' }[r.n] : ad.length ? 'a ' : 'the ') + sg(r.v); }).join(''), b = ad.map(function (r) { return 'a ' + say(r); }).join('');
+    var a = rm.map(function (r) { return (r.n > 1 ? { 2: 'two ', 4: 'four ' }[r.n] : ad.length || r.v > 0 ? 'a ' : 'the ') + sg(r.v); }).join(' and '), b = ad.map(function (r) { return 'a ' + say(r); }).join('');
     var p = { text: rm.length && ad.length ? 'Swap ' + a + ' for ' + b : rm.length ? 'Take out ' + a : 'Add ' + b, fx: { rm: rm, add: ad } }, o = [];
     for (var i = 0; i < times; i++) o.push(p); return o;
   }
   function list() { return Array.prototype.concat.apply([], arguments); }
-  D.HERO.warden.perks = list(pk(1, [[4, 0]]), pk(1, [[2, -1]]), pk(1, [[1, -2]], [[1, 1]]), pk(2, [[1, -1]], [[1, 1]]), pk(2, [[1, 1]], [[1, 2, { e: 'fire' }]]), pk(2, [[1, 1]], [[1, 2, { e: 'light' }]]),
+  D.HERO.warden.perks = list(pk(1, [[4, 0]]), pk(1, [[2, -1]]), pk(1, [[1, -2], [1, 1]]), pk(2, [[1, -1]], [[1, 1]]), pk(2, [[1, 1]], [[1, 2, { e: 'fire' }]]), pk(2, [[1, 1]], [[1, 2, { e: 'light' }]]),
     pk(2, 0, [[1, 1, { e: ['fire', 'light'] }]]), pk(2, 0, [[1, 1, { shd: 1 }]]), pk(1, [[1, 0]], [[1, 1, { c: 'imm' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'wnd' }]]));
   D.HERO.ringer.perks = list(pk(2, [[2, -1]]), pk(1, [[1, 0]], [[1, 2, { c: 'mud' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'poi' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'wnd' }]]), pk(1, [[1, 0]], [[1, 1, { c: 'imm' }]]),
     pk(1, [[1, 0]], [[1, 1, { push: 2 }]]), pk(1, [[1, 0]], [[1, 0, { c: 'stn' }]]), pk(1, [[1, 1]], [[1, 1, { c: 'stn' }]]), pk(3, 0, [[1, 2, { e: 'air' }]]), pk(3, [[1, 1]], [[1, 3]]));
-  D.HERO.ratter.perks = list(pk(1, [[4, 0]]), pk(2, [[2, -1]]), pk(1, [[1, -2]], [[1, 1]]), pk(2, [[1, 0]], [[1, 2, { c: 'mud' }]]), pk(1, [[1, -1]], [[1, 0, { c: 'poi' }]]), pk(2, 0, [[1, 2]]),
+  D.HERO.ratter.perks = list(pk(1, [[4, 0]]), pk(2, [[2, -1]]), pk(1, [[1, -2], [1, 1]]), pk(2, [[1, 0]], [[1, 2, { c: 'mud' }]]), pk(1, [[1, -1]], [[1, 0, { c: 'poi' }]]), pk(2, 0, [[1, 2]]),
     pk(2, [[1, 1]], [[1, 2, { e: 'earth' }]]), pk(2, [[1, 1]], [[1, 2, { e: 'fire' }]]), pk(2, 0, [[1, 0, { near: 1 }]]));
   D.HERO.lamp.perks = list(pk(1, [[2, -1]]), pk(1, [[1, -2]]), pk(2, [[1, 0]], [[1, 1, { e: 'dark' }]]), pk(2, [[1, 0]], [[1, 1, { e: 'ice' }]]), pk(2, [[1, -1]], [[1, 0, { fh: 1 }]]),
     pk(3, 0, [[1, 1, { fh: 1 }]]), pk(1, 0, [[1, 1, { c: 'poi' }]]), pk(1, 0, [[1, 3]]), pk(2, 0, [[1, 1, { c: 'crs' }]]));
@@ -6317,8 +6317,8 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     win: function (Q) { return Q.clear(); }, unlock: [310], reward: { xp: 20, shop: D.SHOP_AT[9].slice() } });
 
   // ----- the drains -----
-  var R1 = { t: 'trap', mark: 'A' }, R2 = { t: 'trap', mark: 'B' };
-  add(10, { n: 'The Clockwork Garden', act: 3, look: 'belfry', blast: 1, place: 'A rich man\'s garden', kind: 'Cross it alive', mins: 35, goal: { t: 'kill', text: 'Defeat every foe' }, note: 'The traps walk. Whoever sets one off, everybody beside it is hurt too.',
+  var R1 = { t: 'trap', tc: 'poi', td: 0, mark: 'A' }, R2 = { t: 'trap', mark: 'B' };
+  add(10, { n: 'The Clockwork Garden', act: 3, look: 'belfry', blast: 1, place: 'A rich man\'s garden', kind: 'Cross it alive', mins: 35, goal: { t: 'kill', text: 'Defeat every foe' }, note: 'Traps in the first room hurt everybody beside them too. The poison in the second walks down. The traps in the third follow you.',
     intro: ['Hedges, statues, a little orchestra. The host waves from a balcony, far away.', 'The paving stones click. Then they start to move.'],
     outro: ['The balcony is empty. A card on the chair: Well played. The town drowns all the same.', 'At home the watch is waiting. Robes have been seen in the drains.'],
     lines: { start: ['Ratter: Who builds this? I want to shake his hand. Then his neck.', 'Warden: Count the traps. Every round, count them again.'], door: [['Ratter: These walk in rows. Stand between.'], ['Lamp: These follow us.']] },
@@ -6337,7 +6337,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       { on: 'end', every: 1, if: function (Q) { return Q.fired(0); }, do: function (Q) { Q.current(); } }],
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.fired(0) && Q.allOut(); }, unlock: [313, 319], reward: { item: 'i28' } });
 
-  add(12, { n: 'Six Pillars', act: 3, look: 'chapel', place: 'The dry drain', kind: 'Break the pillars', mins: 35, goal: { t: 'pub', text: 'Break all 6 pillars' }, closes: [311],
+  add(12, { n: 'Six Pillars', act: 3, look: 'chapel', place: 'The dry drain', kind: 'Break the pillars', mins: 35, goal: { t: 'pub', text: 'Break all 6 pillars' }, note: 'The two great pillars hurt whoever strikes them, from near or far.', closes: [311], thorns: { c1: 1, c2: 1 },
     intro: ['The other branch is dry, and swept. Somebody keeps house down here.', 'The pillars are warm. There are faces in them, just under the wax.'],
     outro: ['The roof holds. The song does not. In the quiet you hear a cart, not far, and a lot of glass.'],
     lines: { start: ['Lamp: Someone stands inside each one.', 'Warden: Then we will meet them. Swing.'], door: [['Ringer: They rehearse in there. All of them.']] },
@@ -6391,7 +6391,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       { on: 'start', say: 'The last wave. These burst, and then it is quiet.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
     win: function (Q) { return Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
 
-  add(17, { n: 'The Unlit', act: 4, boss: 'unlit', look: 'void', place: 'The bottom of everything', kind: 'Boss', mins: 40, goal: { t: 'pub', text: 'Defeat the Unlit' }, note: 'Once you stand before it, a ghoul comes every round.',
+  add(17, { n: 'The Unlit', act: 4, boss: 'unlit', look: 'void', place: 'The bottom of everything', kind: 'Boss', mins: 40, goal: { t: 'pub', text: 'Defeat the Unlit' }, note: 'The last door is a gap: it costs 4 moves to cross. Once it is open, a ghoul comes every round.', toll: 3,
     intro: ['The stair ends where the light does. Nobody built this part.', 'Seven missing people, a hundred lost monks, and one thing that ate them all.'],
     outro: ['It goes out the way a candle does. A thread of smoke, and then nothing at all.', 'You climb for an hour. At the top it is a perfectly ordinary Tuesday.'],
     lines: { start: ['Lamp: My flame bends that way. So we go that way.', 'Warden: Whatever it says, keep walking.'], door: [['Ringer: They wear chains. Somebody was afraid of them.'], ['Lamp: There. Do not look for its face. It has not got one.']], boss: 'Unlit: You carried your little fires so far. Put them down.' },
@@ -6401,14 +6401,14 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     win: function (Q) { return Q.killed('unlit') > 0; }, unlock: [], reward: { gold: 30, xp: 25 } });
 
   // ----- off the road -----
-  add(18, { n: 'The Strongrooms', act: 3, side: 1, look: 'salt', place: 'Under a rich man\'s house', kind: 'Rob it and run', mins: 25, goal: { t: 'pub', text: 'Open one chest for each hero, then all to the EXIT' }, note: 'Every chest wakes a stone guard.',
+  add(18, { n: 'The Strongrooms', act: 3, side: 1, look: 'salt', place: 'Under a rich man\'s house', kind: 'Rob it and run', mins: 25, goal: { t: 'pub', text: 'Open one chest for each hero, then all to the EXIT' }, note: 'Every chest wakes a stone guard. All must stand on the EXIT at the same time. If any hero drops out, you lose.',
     intro: ['The dry drain runs under the finest house on the hill. Four strongrooms, no watchmen.', 'No watchmen that you can see.'],
     outro: ['You count it twice on the way home. The statues at the gate have turned to look after you.'],
     lines: { start: ['Ratter: One each. Then we leave. I mean it. I never mean it, but I mean it.', 'Warden: This is stealing. From a thief. Fine.'], door: [['Ratter: Hello, beautiful.'], ['Ringer: Did that statue just sneeze?'], ['Warden: That is enough. Is that enough?'], ['Ratter: Last one. Probably.']] },
     foes: {}, legend: { 1: { rm: 1 }, 2: { rm: 2 }, t: { tr: 7 }, u: { tr: 6 }, v: { tr: 2 }, w: { tr: 13 } },
     map: ['  .XXXX.   ', ' ..SSSS..  ', '..1.B...o. ', '####.######', '.t#.....#u.', '..D..A..D..', '.^#.o.o.#..', '###.....###', '..#..^..#^.', 'v.D.....D..', '..#..o..#.w'],
     rules: [2, 6, 7, 13].map(function (n) { return { if: function (Q) { return Q.opened(n); }, do: function (Q) { Q.place('ogre 1e', 'A'); } }; }).concat([{ say: 'The gate guards wake as well. Run.', if: function (Q) { return Q.chests() >= Q.C; }, do: function (Q) { Q.place('ogre 1n / 1n / 1e', 'B'); Q.place('ogre 1n / 1e / 1e', 'B'); } }]),
-    win: function (Q) { return Q.chests() >= Q.C && Q.allOut(); }, unlock: [], reward: { xp: 10 } });
+    lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.chests() >= Q.C && Q.allOut(); }, unlock: [], reward: { xp: 10 } });
 
   add(19, { n: 'Four Nests', act: 3, side: 1, look: 'kennel', place: 'The oldest drain', kind: 'Break the nests, take what is in them', mins: 40, goal: { t: 'pub', text: 'Break all 4 nests and take what they hide' },
     intro: ['Behind the lever an older drain runs on, narrow and lined with fur.', 'They have been stealing for years. They are proud of it.'],
@@ -6450,16 +6450,16 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.round > 1 && Q.foes('matron') > 0; }, do: function (Q) { Q.wound('matron', Math.floor(Q.C / 2)); Q.place('spider 2n / 1n+1e / 2e', '#matron'); } }],
     lose: function (Q) { return Q.out('warden') && 'The Wickwarden is down.'; }, unlock: [], reward: { item: 'i33' } });
 
-  add(23, { n: 'The Ring', act: 3, side: 1, hero: 'ringer', solo: 1, look: 'belfry', place: 'The market square', kind: 'One hero alone', mins: 20, goal: { t: 'pub', text: 'Beat all three rounds of the contest' }, note: 'The Bellringer fights alone. The others may shout.',
+  add(23, { n: 'The Ring', act: 3, side: 1, hero: 'ringer', arena: 7, look: 'belfry', place: 'The market square', kind: 'One fights, the others cheer', mins: 25, goal: { t: 'pub', text: 'Beat all three rounds of the contest' }, note: 'The side with more fans hits harder: half the difference. A foe that hurts the Bellringer turns a fan away. The others stand behind the fans: strike or heal a red fan to win him back. If they hurt a foe themselves, a fan turns away. If the Bellringer drops out, you lose.',
     intro: ['A contest in the square: one fighter, three rounds, one prize. The Bellringer\'s name is on the list already.', 'It is on the list four times.'],
     outro: ['The crowd carries the Bellringer twice round the fountain and drops them only once.'],
-    lines: { start: ['Ringer: Hello, everyone! Hold my drink. No, you. No, you!'] },
-    foes: { a: 'mother 2n+2e' },
-    map: [' ...S... ', '..S...S..', '...o.o...', '.........', '..o...o..', '.a.....a.', '..C.o.C..', ' .aBEa.. '],
+    lines: { start: ['Ringer: Hello, everyone! Hold my drink. No, you. No, you!', 'Ratter: We are up here with the pies. Hit him left!'] },
+    foes: { a: 'mother 2n+2e' }, legend: { R: { rm: 1, me: 1 }, F: { fan: 1 } },
+    map: [' .aBEa.. ', '..C.o.C..', '.a.....a.', '..o...o..', '.........', '...o.o...', '  ..R..  ', 'oFFFFFFFFo', '.S.S..S.S.', ' ........ '],
     rules: [{ on: 'start', say: 'Second round!', if: function (Q) { return !Q.foes(); }, do: function (Q) { Q.place('spider 2n', 'C'); Q.place('bandit 1e', 'B'); } }, { on: 'start', say: 'Last round. It is made of stone.', if: function (Q) { return Q.fired(0) && !Q.now(0) && !Q.foes(); }, do: function (Q) { Q.place('ogre 1e', 'E'); } }],
-    win: function (Q) { return Q.fired(1) && !Q.foes(); }, unlock: [], reward: { item: 'i34' } });
+    lose: function (Q) { return Q.out('ringer') && 'The Bellringer is down.'; }, win: function (Q) { return Q.fired(1) && !Q.foes(); }, unlock: [], reward: { item: 'i34' } });
 
-  add(24, { n: 'Three Wards', act: 3, side: 1, hero: 'lamp', look: 'void', place: 'Black sand by the sea', kind: 'Guard the wards', mins: 35, goal: { t: 'pub', text: 'Keep the 3 wards standing. Beat every wave' }, note: 'If one ward falls, or the Lamplighter drops out, you lose. The sand hurts when a round ends. You may lose cards to save a ward.',
+  add(24, { n: 'Three Wards', act: 3, side: 1, hero: 'lamp', look: 'void', place: 'Black sand by the sea', kind: 'Guard the wards', mins: 35, goal: { t: 'pub', text: 'Keep the 3 wards standing. Beat every wave' }, note: 'If one ward falls, or the Lamplighter drops out, you lose. Whoever stands on the black sand when a round ends is hurt. You may lose cards to save a ward.', sand: 4,
     intro: ['There is a beach where the sand is black and the wind has teeth. The Lamplighter plants three lamps in it.', 'Then the wind stands up.'],
     outro: ['The wind lies down. The Lamplighter stays behind a while, to be sure, or to say goodbye.'],
     lines: { start: ['Lamp: Three lamps. If one goes out, this all comes to town.', 'Warden: Then none goes out. Take a side.'] },
@@ -6467,16 +6467,16 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     map: ['A...a..C..B', '..a....a...', '..o.....o..', '.a..SS..a..', '...g..g....', '..S....S...', '....SgS....', 'E.o....o..E', '...a.a.....', 'A.........B'],
     rules: [{ on: 'start', say: 'The wind stands up again.', if: function (Q) { return Q.round > 1 && !Q.foes(); }, do: function (Q) { Q.place('hush 2n / 2n / 2e', 'A'); Q.place('hush 2n / 2e / 2e', 'B'); Q.place('thrall 1n / 1e / 1e', 'C'); } },
       { on: 'start', say: 'One last time.', if: function (Q) { return Q.fired(0) && !Q.now(0) && !Q.foes('thrall'); }, do: function (Q) { Q.place('thrall 1n / 1e / 1e', 'C'); Q.place('thrall 2n / 2n / 2e', 'E'); } },
-      { on: 'end', every: 1, if: function () { return true; }, do: function (Q) { Q.hurtAll(Math.floor(Q.L / 2)); } }],
+      { on: 'end', every: 1, if: function () { return true; }, do: function (Q) { Q.sand(1 + Math.ceil(Q.L / 2)); } }],
     lose: function (Q) { return Q.gone('ward') ? 'A ward lamp went out.' : Q.out('lamp') && 'The Lamplighter is down.'; }, win: function (Q) { return Q.fired(1) && !Q.foes(); }, unlock: [], reward: { item: 'i35' } });
 
-  add(25, { n: 'Bring the House Down', act: 3, side: 1, hero: 'ratter', hard: { monk: 1 }, look: 'foundry', place: 'A condemned house', kind: 'Wreck it and get out', mins: 40, goal: { t: 'pub', text: 'Break all 12 pillars, then every hero to the EXIT' }, note: 'When a room\'s pillars are gone, it falls: 10 damage to every hero inside. Monks only die with their room. If any hero drops out, you lose.',
+  add(25, { n: 'Bring the House Down', act: 3, side: 1, hero: 'ratter', hard: { monk: 1 }, look: 'foundry', place: 'A condemned house', kind: 'Wreck it and get out', mins: 40, goal: { t: 'pub', text: 'Break all 12 pillars, then every hero to the EXIT' }, note: 'When a room\'s pillars are gone, it falls at the end of the round, doors and all: 10 damage to every hero inside. Monks only die with their room. If any hero drops out, you lose.',
     intro: ['The Ratcatcher\'s old boss has a house that needs to stop being a house.', 'Three crews have tried. They all say the walls sang.'],
     outro: ['Dust, a long groan, and then a very nice view of the harbour.', 'The monks go up with the dust. One of them waves.'],
     lines: { start: ['Ratter: Twelve pillars. Start at the back, or you will be under it.', 'Warden: Nobody stands about when it cracks.'], door: [['Lamp: They cannot be hurt. They are part of the house.'], ['Ringer: How many more rooms? Lovely!'], ['Ratter: This is the back. We start here.']] },
     foes: { a: 'monk 1n / 2n / 2n', b: 'monk 1n / 1n / 2n; bandit 1n / 2n / 2n; rat 2n+1e / 5n / 2n+3e', c: 'monk 1e / 1n+1e / 2n+1e', d: 'monk 1n / 1n / 2n; rat 2n+1e / 1n+3e / 4e' }, legend: { g: thing('Pillar', 'pillar', function (L, C) { return L + C; }) },
     map: ['  XXXXX  ', ' .SSSSS. ', ' g.a.a.g ', '####D####', ' .g.g.bb ', 'b..g.g..b', ' bb.b.bb ', '####D####', ' .gc.cg. ', '....c....', '####D####', ' .gg.gg. ', 'd.d...d.d', ' .d...d. '],
-    rules: [1, 2, 3, 4].map(function (n) { return { say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
+    rules: [1, 2, 3, 4].map(function (n) { return { on: 'end', say: 'The room gives way!', if: function (Q) { return Q.open(n) && !Q.leftIn('pillar', n); }, do: function (Q) { Q.collapse(n, 10); } }; }),
     lose: function (Q) { return Q.out() && 'One of you did not make it.'; }, win: function (Q) { return Q.gone('pillar') >= 12 && Q.allOut(); }, unlock: [], reward: { item: 'i36' } });
 
   // what each of the first five adds, in the order of the published learning book; the engine leaves out what is not taught yet (pubcamp.js)
@@ -7019,9 +7019,9 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (a.self) return [f];
     if (a.same) return [E.fig(G, c.who)].filter(function (o) { return o && o.pos && !o.exh; });
     return G.figs.filter(function (o) {
-      if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj)) return false;
+      var fan = a.friend && a.t === 'heal' && o.tag === 'fan' && o.team === 'm'; if (!o.pos || o.exh || (o.kind === 'obj' && !a.obj && !fan)) return false;
       if (a.obj && a.t === 'aff' && o.kind !== 'obj') return false;
-      if (a.both ? o === f : a.friend ? (o.team !== f.team || (o === f && !a.me)) : o.team !== foe) return false;
+      if (a.both ? o === f : a.friend ? !fan && (o.team !== f.team || (o === f && !a.me)) : o.team !== foe) return false;
       if (a.friend && o.kind === 'sum' && o.ally && !(a.t === 'heal')) return false;
       if (o.team !== f.team && o.cond.inv) return false;
       if (a.small && o.kind !== 'mon') return false; if (a.other && o.id === c.who) return false; if (a.wall && !X.atWall(G, o.pos)) return false;
@@ -7169,7 +7169,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (!s.pub) return s; var L = { A: { mark: 'A' }, B: { mark: 'B' }, C: { mark: 'C' }, E: { mark: 'E' } };
     'abcde'.split('').forEach(function (c) { if (s.foes[c]) L[c] = { spot: c }; }); return Object.assign({}, s, { legend: Object.assign(L, s.legend) });
   };
-  R.hex = function (h, L) { ['spot', 'rm'].forEach(function (p) { if (L[p] != null) h[p] = L[p]; }); if (L.tr) h.tr = L.tr; };
+  R.hex = function (h, L) { ['spot', 'rm', 'me', 'fan'].forEach(function (p) { if (L[p] != null) h[p] = L[p]; }); if (L.tr) h.tr = L.tr; };
   R.setup = function (G, looted) {
     if (!on(G)) return; var s = sc(G); G.pr = { f: {}, gone: {}, at: {}, killed: {}, chests: [], looked: [], pulled: [], goods: 0 }; G.rm = {};
     var no = function (c) { return (s.roomOf || {})[c] || 'abcde'.indexOf(c) + 1; }, add = function (n, r) { var a = G.rm[n] = G.rm[n] || []; if (a.indexOf(r) < 0) a.push(r); };
@@ -7180,7 +7180,14 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     });
     G.place.forEach(function (p) { var o = p.L.obj; if (o && typeof o.hp === 'function') p.L = Object.assign({}, p.L, { obj: Object.assign({}, o, { hp: o.hp(G.L, G.np), set: 1 }) }); });   // a number from the start: a saved game and an undo go through JSON, which drops functions
     keys(G, function (h) { return h.spot || h.rm; }).forEach(function (k) { delete G.hex[k].spot; delete G.hex[k].rm; });
+    if (s.toll) keys(G, function (h) { return h.t === 'door' && h.rooms.some(function (r) { return rooms(G, s.toll).indexOf(r) >= 0; }); }).forEach(function (k) { G.hex[k].cost = 4; });
+    if (s.sand) keys(G, function (h, k) { return rc(k)[0] <= s.sand; }).forEach(function (k) { G.hex[k].sand = 1; });   // half the map; which half is ours
     (looted || []).forEach(function (n) { keys(G, function (h) { return h.tr === n; }).forEach(function (k) { G.hex[k].tr = 0; }); });
+  };
+  R.seat = function (G) {   // 23: the Bellringer stands in the ring, the others in the stands; half the fans shout for each side
+    var s = sc(G); if (!on(G) || !s.arena) return; var at = keys(G, function (h) { return h.me; })[0], st = G.starts.slice(), F = keys(G, function (h) { return h.fan; }).sort(reading), hp = Math.max(1, 2 * (G.np - 1)), side = F.map(function (k, i) { return i % 2; });
+    for (var i = side.length - 1; i > 0; i--) { var j = Math.floor(E.rnd(G) * (i + 1)), t = side[i]; side[i] = side[j]; side[j] = t; }
+    E.heroes(G).forEach(function (h) { h.pos = h.cls === 'ringer' ? at : st.shift(); }); delete G.hex[at].me; F.forEach(function (k, n) { delete G.hex[k].fan; var f = { id: 'o' + (G.uid++), kind: 'obj', type: 'obj', tag: 'fan', pos: k, hp: hp, max: hp, cond: {}, rnd: {} }; f.team = side[n] ? 'h' : 'm'; f.name = side[n] ? 'Your fan' : 'Their fan'; G.figs.push(f); });
   };
   R.order = function (G, list) { return on(G) ? list.sort(function (a, b) { return (b.elite ? 1 : 0) - (a.elite ? 1 : 0); }) : list; };   // when figures run short, the elites come first
   R.full = function (G, kind) { if (!on(G) || !D.MON[kind]) return false; var b = base(kind); return G.figs.filter(function (f) { return f.kind === 'mon' && base(f.type) === b; }).length >= D.MON[b].cnt; };
@@ -7190,11 +7197,12 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   // ---------- damage ----------
   // what of n damage really counts
   R.cut = function (G, t, n) {
-    if (!on(G) || n <= 0) return n; var s = sc(G), w = (s.ward || {})[t.type];
+    if (!on(G) || n <= 0) return n; if (t.tag === 'fan') { if (t.team === 'm' && n >= t.hp) { turn(G, t, 'h'); return 0; } return t.team === 'm' ? n : 0; } var s = sc(G), w = (s.ward || {})[t.type];
     if (w && t.kind === 'boss' && (G.figs.some(function (f) { return f.type === w && f.pos; }) || keys(G, function (h) { return h.t === 'door' && !h.open; }).length)) { T.ev(G, { e: 'warded', id: t.id }); return 0; }
     if ((s.hard || {})[t.type] && !G.falls) return Math.min(n, t.hp - 1); return n;
   };
-  R.hurt = function (G, t, n) {   // somebody was hurt: the Engine drinks it
+  R.hurt = function (G, t, n, src) {   // somebody was hurt: the fans see it, the Engine drinks it
+    var a = on(G) && sc(G).arena && src && src.team !== t.team && t.kind !== 'obj', b = a && nearFan(G, t.pos); if (b && (t.cls === 'ringer' && src.team === 'm' || t.team === 'm' && src.kind === 'hero' && src.cls !== 'ringer' && fans(G, 'h').length > 2)) turn(G, b, 'm');
     if (!on(G) || !sc(G).drink || t.kind === 'boss' || t.kind === 'obj') return;
     G.figs.forEach(function (b) { if (b.kind !== 'boss' || !b.pos) return; var h = Math.min(n, b.max - b.hp); if (h > 0) { b.hp += h; T.ev(G, { e: 'heal', id: b.id, n: h, drink: 1 }); } });
   };
@@ -7206,9 +7214,16 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (t.kind !== 'mon' && t.kind !== 'boss') return; var b = base(t.type); P.killed[b] = (P.killed[b] || 0) + 1; P.at[t.type] = k;
     var lv = (D.MON[t.type] || {}).leaves; if (lv) put(G, lv[0], lv[1], k);
   };
+  // ---------- the ring (23): fans in a row between the fight and the stands. Red fans (team m) can be struck or healed, 2 x (heroes - 1) turns one; blue ones (team h) are left alone by everybody
+  function fans(G, team) { return G.figs.filter(function (f) { return f.tag === 'fan' && f.team === team; }); }
+  function turn(G, f, team) { f.team = team; f.hp = f.max; f.name = team === 'h' ? 'Your fan' : 'Their fan'; T.ev(G, { e: 'twist', say: team === 'h' ? 'One more shouts for the Bellringer.' : 'A fan turns his coat.' }); }
+  function nearFan(G, at) { var l = fans(G, 'h').sort(function (a, b) { return E.dist(a.pos, at) - E.dist(b.pos, at) || reading(a.pos, b.pos); }); return l[0]; }
+  R.cheer = function (G, att) { if (!on(G) || !sc(G).arena) return 0; var d = fans(G, 'h').length - fans(G, 'm').length, mine = att.cls === 'ringer' || att.owner && (E.fig(G, att.owner) || {}).cls === 'ringer'; return d > 0 && mine || d < 0 && att.team === 'm' ? Math.ceil(Math.abs(d) / 2) : 0; };
+  R.apart = function (G, k, f) { if (!on(G) || !sc(G).arena) return false; var down = rc(k)[0] >= sc(G).arena, from = f.pos && rc(f.pos)[0] >= sc(G).arena; return down !== !!from; };   // nobody climbs over the fans
+  R.struck = function (G, att, t) { if (on(G) && (sc(G).thorns || {})[t.tag]) T.damage(G, att, 1 + Math.ceil(G.L / 2), null); };
   function trapDmg(h, G) { return h.td != null ? h.td : D.trapDmg(G.L); }
-  R.blast = function (G, id, k, n) { if (!on(G) || !sc(G).blast || !n) return; G.figs.filter(function (f) { return f.id !== id && f.pos && f.kind !== 'obj' && E.dist(f.pos, k) === 1; }).forEach(function (f) { T.damage(G, f, n, null); }); };
-  function spring(G, f, k) { var h = G.hex[k], n = trapDmg(h, G); T.ev(G, { e: 'trap', id: f.id, k: k, v: n }); h.t = 'f'; delete h.td; delete h.tc; delete h.mark; T.damage(G, f, n, null); R.blast(G, f.id, k, n); }
+  R.blast = function (G, id, k, n) { if (!on(G) || !sc(G).blast || !n || rooms(G, sc(G).blast).indexOf(G.hex[k].room) < 0) return; G.figs.filter(function (f) { return f.id !== id && f.pos && f.kind !== 'obj' && E.dist(f.pos, k) === 1; }).forEach(function (f) { T.damage(G, f, n, null); }); };
+  function spring(G, f, k) { var h = G.hex[k], n = trapDmg(h, G), tc = h.tc; T.ev(G, { e: 'trap', id: f.id, k: k, v: n, c: tc }); h.t = 'f'; delete h.td; delete h.tc; delete h.mark; if (tc) T.addCond(G, f, tc); if (n) T.damage(G, f, n, null); R.blast(G, f.id, k, n); }
   var stepped = X.stepped; X.stepped = function (G, f, k) {   // rooms where every step hurts
     stepped.apply(X, arguments); if (!on(G) || f.kind !== 'hero' || !E.fig(G, f.id) || f.exh) return; var s = sc(G).steps, p = s && s(Q(G)); if (p && p.dmg && rooms(G, p.room).indexOf(G.hex[k].room) >= 0) T.damage(G, f, p.dmg, null);
   };
@@ -7271,12 +7286,14 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       swallow: function (by, a, r, into) { G.figs.filter(function (f) { return f.type === by && f.pos; }).forEach(function (o) { var p = G.figs.filter(function (f) { return f.type === a && f.pos && E.rdist(G, o.pos, f.pos) <= r; }).sort(function (x, y) { return E.dist(x.pos, o.pos) - E.dist(y.pos, o.pos); })[0]; if (!p) return; var k = p.pos; gone(G, p); put(G, into, true, k); T.addCond(G, o, 'stn'); }); },
       become: function (a, b) { G.figs.filter(function (f) { return f.type === a; }).forEach(function (f) { var st = D.monStats(b, G.L, f.elite), lost = f.max - f.hp; f.type = b; f.max = st.hp; f.hp = Math.max(1, st.hp - lost); if (!G.md[b]) G.md[b] = E.clone(G.md[a]); }); delete G.md[a]; G.order.forEach(function (o) { if (o.mt === a) o.mt = b; }); G.place.forEach(function (p) { if (p.L.m === a) p.L.m = b; }); T.ev(G, { e: 'become', a: a, b: b }); },
       collapse: function (n, dmg) {
-        var ks = keys(G, function (h) { return rooms(G, n).indexOf(h.room) >= 0 && h.t !== 'door'; }), hit = []; G.falls = 1;
+        var ks = keys(G, function (h) { return rooms(G, n).indexOf(h.room) >= 0 && h.t !== 'door'; }), hit = [], ds = keys(G, function (h) { return h.t === 'door' && h.open && h.rooms.some(function (r) { return rooms(G, n).indexOf(r) >= 0; }); }); G.falls = 1;
+        G.figs.filter(function (f) { return f.pos && ds.indexOf(f.pos) >= 0 && f.team === 'm'; }).forEach(function (f) { gone(G, f); });
         G.figs.filter(function (f) { return f.pos && ks.indexOf(f.pos) >= 0; }).forEach(function (f) { if (f.kind === 'hero') hit.push(f); else if (f.kind !== 'obj') gone(G, f); });
         var exits = ks.some(function (k) { return G.hex[k].ex; }); ks.forEach(function (k) { var h = G.hex[k]; if (h.ex) return; h.was = h.t; h.t = 'pit'; h.coin = 0; delete h.ob; });
         hit.forEach(function (f) { if (exits && G.hex[f.pos].ex) return; var c = keys(G, function (h, x) { return E.seen(G, x) && (h.t === 'f' || h.t === 'diff' || h.t === 'door' && h.open || h.ex) && h.t !== 'pit' && !E.figAt(G, x); }).sort(function (a, b) { return E.dist(a, f.pos) - E.dist(b, f.pos) || reading(a, b); })[0]; if (c) { var p = [f.pos, c]; f.pos = c; T.ev(G, { e: 'move', id: f.id, path: p }); } T.damage(G, f, dmg, null); });
         delete G.falls; G.wv = (G.wv || 0) + 1; T.ev(G, { e: 'cut', k: ks[0] });
       },
+      sand: function (n) { E.liveHeroes(G).filter(function (h) { return h.pos && G.hex[h.pos].sand; }).forEach(function (h) { T.ev(G, { e: 'cold', id: h.id }); T.damage(G, h, n, null); }); },
       hurtAll: function (n) { if (n > 0) E.liveHeroes(G).filter(function (h) { return h.pos; }).forEach(function (h) { T.ev(G, { e: 'cold', id: h.id }); T.damage(G, h, n, null); }); }
     }; return q;
   }
@@ -7311,13 +7328,13 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
       case 4: return q.gone('stone') < 4 ? of('Stones', q.gone('stone'), 4) : 'Foes left ' + q.foes(); case 5: case 7: case 8: return hp('the Engine'); case 6: return of('Growths', q.gone('growth'), 7);
       case 9: return q.foes('acolyte') ? 'Acolytes left ' + q.foes('acolyte') : keys(G, function (h) { return h.t === 'door' && !h.open; }).length ? 'Open the next door' : hp('the Abbot'); case 11: return !q.fired(0) ? 'Pull the lever' : of('On the ledge', E.liveHeroes(G).filter(function (h) { return h.pos && G.hex[h.pos].ex; }).length, E.liveHeroes(G).length);
       case 12: return of('Pillars', ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].reduce(function (a, t) { return a + q.gone(t); }, 0), 6); case 15: return q.left() ? 'Tables left ' + q.left() : 'Foes left ' + q.foes(); case 16: return q.fired(0) ? of('Wave', q.fired(2) ? 3 : q.fired(1) ? 2 : 1, 3) : 'They come in round 2'; case 17: return hp('the Unlit');
-      case 18: return q.chests() < q.C ? of('Chests', q.chests(), q.C) : 'Get out'; case 19: return of('Nests', q.found(99), 4); case 20: return of('Crates', P.goods, 5); case 21: return of('Thralls', Math.min(4, q.killed('thrall')), 4); case 23: return of('Round', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3); case 24: return of('Wave', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3);
+      case 18: return q.chests() < q.C ? of('Chests', q.chests(), q.C) : 'Get out'; case 19: return of('Nests', q.found(99), 4); case 20: return of('Crates', P.goods, 5); case 21: return of('Thralls', Math.min(4, q.killed('thrall')), 4); case 23: return of('Round', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3) + ', fans ' + fans(G, 'h').length + ' to ' + fans(G, 'm').length; case 24: return of('Wave', q.fired(1) ? 3 : q.fired(0) ? 2 : 1, 3);
       case 25: return q.gone('pillar') < 12 ? of('Pillars', q.gone('pillar'), 12) : 'Get out';
     } return 'Foes left ' + q.foes();
   };
   // whom the helper should fight: in some places hitting the wrong one helps nobody
   R.wise = function (G, list) {
-    if (!on(G)) return list; var s = sc(G), only = function (f) { var l = list.filter(f); return l.length ? l : list; };
+    if (!on(G)) return list; var s = sc(G), me = s.arena && G.act && E.fig(G, G.act.id); if (s.arena) list = list.filter(function (o) { return (o.tag === 'fan') === !!(me && me.cls !== 'ringer'); }); var only = function (f) { var l = list.filter(f); return l.length ? l : list; };
     if (s.drink && list.some(function (o) { return o.kind === 'boss'; })) return only(function (o) { return o.kind === 'boss'; });
     if (s.ward) { var shut = keys(G, function (h) { return h.t === 'door' && !h.open; }).length; return shut || list.some(function (o) { return !s.ward[o.type]; }) ? list.filter(function (o) { return !s.ward[o.type]; }) : list; }   // nothing hurts him yet: leave him, open the next door
     if (s.hard) { var P = things(G, 'pillar'), back = Math.max.apply(null, [0].concat([1, 2, 3, 4].filter(function (n) { return Q(G).left('pillar') && (!Q(G).open(n) || P.some(function (o) { return rooms(G, n).indexOf(o.rm) >= 0; })); }))); return list.filter(function (o) { return !s.hard[o.type] && (o.kind !== 'obj' || rooms(G, back).indexOf(o.rm) >= 0); }); }
@@ -7614,10 +7631,10 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   // party: [{cls, lvl, xp, gold, cards:[ids in hand], perks:[perk index], items:[item ids]}]
   function newScenario(scId, party, o) {
     o = o || {};
-    var sc = W.pub.scene(D.SCEN[scId]), np = sc.solo ? 1 : Math.max(2, party.length);
+    var sc = W.pub.scene(D.SCEN[scId]), np = Math.max(2, party.length);
     if (o.tut && sc.map) { sc = Object.assign({}, sc, { map: sc.map.map(function (r, i) { return i === 3 ? '...o.a.' : r; }) }); }  // tutorial: a rat in the first room, two steps away
     var avg = party.reduce(function (s, p) { return s + (p.lvl || 1); }, 0) / party.length;
-    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 && !sc.solo ? 1 : 0)));   // the published rule; tune.js never touches it
+    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0)));   // published; tune.js never touches it
     X.init(); var G = { v: 2, sc: scId, np: np, nh: party.length, flags: o.flags || {}, L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
     if (o.teach) G.teach = o.teach;   // the first two adventures leave out what is not taught yet: 1 = no losing cards for damage, 1 and 2 = no long rest
     if (o.hands) G.hands = 1;   // the player answers every open question himself (end of turn, foes' ties, order of targets, rests while picking cards)
@@ -7635,14 +7652,14 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     });
     // place heroes on the first start hexes
     heroes(G).forEach(function (f, i) { f.pos = G.starts[i] || G.starts[0]; });
-    var r0 = G.hex[G.starts[0]].room; reveal(G, r0);
+    W.pub.seat(G); var r0 = G.hex[G.starts[0]].room; reveal(G, r0);
     if (sc.goal.t === 'survive' || sc.goal.t === 'protect') Object.keys(G.hex).forEach(function (k) { if (G.hex[k].t === 'door') { G.hex[k].open = true; G.hex[k].rooms.forEach(function (r) { reveal(G, r); }); } });   // hold-outs: the doors are already open
     if (o.knock) G.knock = firstDoor(G);   // the page and balance.js
     // start penalties and gifts: the scenario's own (sc.start) and what the last town event left behind (o.start)
     G.startFx = (sc.start || []).concat(o.start || []);
     G.startFx.forEach(function (x) { heroes(G).forEach(function (f) { if (x.who && x.who !== f.cls) return; if (x.dmg) { f.hp = Math.max(1, f.hp - x.dmg); f.minhp = f.hp; } if (x.crs) for (var i = 0; i < x.crs; i++) addTmp(G, f.amd, 'curse'); if (x.bless) for (var j = 0; j < x.bless; j++) addTmp(G, f.amd, 'bless'); if (x.cond) f.cond[x.cond] = TIMED[x.cond] ? 'go' : 1; }); });
     G.ev = [];
-    if (o.pickStart && G.starts.length > heroes(G).length) { heroes(G).forEach(function (f) { f.pos = null; }); G.round = 0; G.phase = 'start'; G.ask = { h: 'start', id: 'h0' }; return G; }
+    if (o.pickStart && !sc.arena && G.starts.length > heroes(G).length) { heroes(G).forEach(function (f) { f.pos = null; }); G.round = 0; G.phase = 'start'; G.ask = { h: 'start', id: 'h0' }; return G; }
     beginSelect(G);
     return G;
   }
@@ -8025,7 +8042,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   // ---------- movement ----------
   function passable(G, k, f, o) {
     var h = G.hex[k]; if (!h) return false;
-    if (!seen(G, k)) return false;
+    if (!seen(G, k) || W.pub.apart(G, k, f)) return false;
     if (!stand(h) && (W.solid(h) || !(o && (o.jump || o.fly)))) return false;
     if (h.t === 'door' && !h.open && (f.team !== 'h' || h.lock)) return false;
     return true;
@@ -8050,7 +8067,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
         var occ = at[k];
         if (occ && occ.team !== f.team && !fly) return;
         if (occ && occ.kind === 'obj' && !fly) return;
-        var h = G.hex[k], step = o.smash && h.t === 'o' && !h.ob ? 0 : (!fly && !o.free && (h.t === 'diff' || W.slow(G, h, f))) ? 2 : 1, pen = cur.p;
+        var h = G.hex[k], step = o.smash && h.t === 'o' && !h.ob ? 0 : h.cost || (!fly && !o.free && (h.t === 'diff' || W.slow(G, h, f)) ? 2 : 1), pen = cur.p;
         if (!fly && (h.t === 'trap' || h.t === 'haz') || G.devil && G.devil.k === k) pen += o.over || o.grab ? 20 : 1;
         if (o.over && !(occ && occ.team !== f.team) || o.grab && !h.coin && !h.tr) pen += 1;   // same length: rather over a foe, or past a coin
         if (h.t === 'door' && !h.open && f.team === 'h') { /* a hero may step into a closed door: it opens */ }
@@ -8178,7 +8195,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (hi && att.rnd.dbl) { base *= 2; att.rnd.dbl--; }
     if (foe) base += tgt.rnd.bait || 0;
     if (tgt.cond.poi) base += 1;
-    base += W.bonus(G, att, tgt);
+    base += W.bonus(G, att, tgt) + W.pub.cheer(G, att);
     var od = X.odds(G, att, tgt, s), adv = !!att.cond.str || !!s.adv || od.adv || (hi && itemBonus(att, 'adv') > 0);
     var dis = !!att.cond.mud || od.dis || (a.r && dist(att.pos, tgt.pos) === 1);
     if (adv && dis) adv = dis = false;
@@ -8188,7 +8205,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     ev(G, { e: 'atk', a: att.id, t: tgt.id, base: base, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, near: dis && a.r && dist(att.pos, tgt.pos) === 1 ? 1 : 0, dk: a.deck || null, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 });
     if (hi) att.dealt += dmg;
     if (tgt.asleep) W.wake(G, tgt);
-    W.struck(G, att);
+    W.struck(G, att); W.pub.struck(G, att, tgt);
     m.elems.forEach(function (x) { (G.infq = G.infq || []).push(x); });
     if (m.more.push) s.push = (s.push || 0) + m.more.push;
     var rest = { a: att.id, t: tgt.id, spec: s, conds: m.conds, heal: m.heal, more: m.more, dmg: dmg, hp0: tgt.hp, k: tgt.pos, poi: !!tgt.cond.poi, thorn: foe ? tgt.rnd.thorn || 0 : 0 }, C = G.act;
@@ -8240,7 +8257,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
         return true;
       }
     }
-    W.pub.hurt(G, t, n);
+    W.pub.hurt(G, t, n, src);
     if (t.asleep) W.wake(G, t);
     if (t.rnd.lull) G.figs.forEach(function (x) { if (x.rnd.lull) { delete x.rnd.lull; delete x.cond.stn; } });   // the lullaby holds only while nobody is hurt
     t.hp -= n; if (t.kind === 'hero') { if (t.lrest && src && src.team === 'm') up(t, 'woken'); t.taken = (t.taken || 0) + n; t.minhp = Math.min(t.minhp == null ? t.max : t.minhp, Math.max(0, t.hp)); } ev(G, { e: 'dmg', id: t.id, n: n, hp: t.hp }); if (t.kind === 'boss') W.fire(G, 'bosshp', t.hp * 100 / t.max);
@@ -8265,6 +8282,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     var dk = t.pos; removeFig(G, t); W.pub.died(G, t, dk); if (G.pend && G.pend.h === 'push' && G.pend.t === t.id) G.pend = null; X.kill(G, t, by);
   }
   function healFig(G, t, n, src) {
+    if (t.tag === 'fan') return damage(G, t, n, src, true);
     if (t.rnd.noheal) { ev(G, { e: 'heal', id: t.id, n: 0 }); return; }
     if (t.cond.wnd || t.cond.poi) { var had = !!t.cond.poi; delete t.cond.wnd; delete t.cond.poi; ev(G, { e: 'cure', id: t.id }); if (had) { if (t.kind === 'hero' && liveHeroes(G).some(function (h) { return X.has(h, 'psn'); })) addCond(G, t, 'str'); ev(G, { e: 'heal', id: t.id, n: 0 }); return; } }
     var h = Math.min(n, t.max - t.hp); t.hp += h; ev(G, { e: 'heal', id: t.id, n: h }); if (src && h) tally(G, { e: 'healed', id: src.id, n: h });
@@ -9189,7 +9207,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
     if (P) v += 26 * Object.keys(P.f).length + 16 * P.looked.length + 14 * P.chests.length + 26 * P.pulled.length; if (G.goalMet) v += 400;
     // stamina: turns count as long as there is work for them
     var need = Math.max(3, left / Math.max(1, live.length) / T.rate + 1.5 * Object.keys(G.hex).filter(function (k) { return G.hex[k].t === 'door' && !G.hex[k].open; }).length + 1);
-    var last = /311|313|325/.test(s.id) || s.solo ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
+    var last = /311|313|318|325/.test(s.id) ? 5 : 1, all = last > 1 ? 1.4 : 1;   // where nobody may drop out, everybody is worth more
     E.heroes(G).forEach(function (h) {
       if (h.exh) { v -= T.out * last; return; }
       var t = turns(h.hand.length, h.disc.length), low = Math.min(h.hp, 5);
@@ -10238,7 +10256,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   C.roadParty = function (c, id, goals) {
     var s = pub(id), l = C.partyFor(c, C.noGoals(id) ? null : goals); if (!s) return l;
     l.forEach(function (p, i) { if (c.road && s.pub <= 3) p.cards = D.stageHand(p.cls, s.pub); if (c.road && s.pub < 3) p.items = []; p.slot = i; });
-    return s.solo ? l.filter(function (p) { return p.cls === s.hero; }) : l;
+    return l;
   };
 
   // ---------- after an adventure ----------
@@ -10249,7 +10267,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   var rs = C.result; C.result = function (c, id, done) {
     var s = pub(id); if (!s) { if (!c.road) return rs(c, id, done); var t0 = JSON.stringify([c.town.pros, c.town.rep]), o = rs(c, id, done); var t1 = JSON.parse(t0); c.town.pros = t1[0]; c.town.rep = t1[1]; c.town.pending = null; o.quests = []; return o; }
     if (done.casual) { var oc = rs(c, id, done); return oc; }
-    var before = c.party, who = s.solo ? before.filter(function (h) { return h.cls === s.hero; }) : before, R = s.reward || {}, out = { won: done.won, heroes: [], unlocked: [], shop: [], items: [], quests: [], road: 1 };
+    var before = c.party, who = before, R = s.reward || {}, out = { won: done.won, heroes: [], unlocked: [], shop: [], items: [], quests: [], road: 1 };
     c.tries[id] = (c.tries[id] || 0) + 1; var bonus = done.won ? D.bonusXp(done.L == null ? 1 : done.L) : 0;
     done.res.forEach(function (r, i) {
       var h = who[i]; if (!h) return; var lv = C.lvl(h), xp = r.xp - (done.won && R.noXp ? r.xp - (r.sxp || 0) : 0), gold = R.noGold ? r.gold - (r.coins || 0) * D.goldPerCoin(done.L == null ? 1 : done.L) : r.gold, goal = r.goal && !C.noGoals(id) && D.GOAL_BY[r.goal], got = !!(done.won && goal && goal.test(r));
@@ -10508,6 +10526,7 @@ function drawNow() {
   var sz = R * 1.25;
   keys.forEach(function (k) {
     var s = toScreen(k), h = G.hex[k], p = E.P(k), oi = Math.abs(p[0] * 7 + p[1] * 13) % TILE.obstacles.length;
+    if (h.sand) { hexPath(s.x, s.y, R * 0.94); CX.fillStyle = 'rgba(16,12,24,.62)'; CX.fill(); for (var sd = 0; sd < 5; sd++) { CX.fillStyle = 'rgba(190,170,220,.5)'; CX.fillRect(s.x + R * (((oi + sd * 5) % 9) / 9 - 0.5), s.y + R * (((oi * 3 + sd * 4) % 7) / 7 - 0.45), Math.max(2, R * 0.05), Math.max(2, R * 0.05)); } }   // black sand
     if (REG && WDLOOK.feature(k, s, REG)) { }
     else if (h.t === 'o') CX.drawImage(sprite(TILE.obstacles[oi]), s.x - sz / 2, s.y - sz / 2, sz, sz);
     else if (h.t === 'trap') CX.drawImage(sprite(TILE.trap), s.x - sz / 2, s.y - sz / 2, sz, sz);
@@ -10560,8 +10579,8 @@ function drawCoin(x, y, r, n) {
 }
 // one token family: heroes = round, allies = rounded square, foes = shield, things to smash = diamond. Elite foes wear a gold rim, all other foes red.
 function tokShape(f) { return f.kind === 'hero' ? 'round' : f.kind === 'sum' ? 'square' : f.kind === 'obj' ? 'diamond' : 'shield'; }
-var THINGS = { 'Standing stone': 'statue', Growth: 'growth', Pillar: 'column', 'Great pillar': 'column', Nest: 'nest', Table: 'table', 'Glass table': 'table', 'Ward lamp': 'ward' };   // things to break look like what they are (look.js)
-function tokRim(f) { return f.ours ? '#6fbf4a' : f.kind === 'hero' ? D.HERO[f.cls].col : f.kind === 'sum' ? '#6fbf4a' : f.kind === 'obj' ? '#a884f0' : f.elite ? '#ffcf4a' : '#d8402c'; }
+var THINGS = { 'Standing stone': 'statue', Growth: 'growth', Pillar: 'column', 'Great pillar': 'column', Nest: 'nest', Table: 'table', 'Glass table': 'table', 'Ward lamp': 'ward', 'Your fan': 'fanb', 'Their fan': 'fanr' };   // things to break look like what they are (look.js)
+function tokRim(f) { return f.tag === 'fan' ? f.team === 'h' ? '#3f7fd0' : '#d8402c' : f.ours ? '#6fbf4a' : f.kind === 'hero' ? D.HERO[f.cls].col : f.kind === 'sum' ? '#6fbf4a' : f.kind === 'obj' ? '#a884f0' : f.elite ? '#ffcf4a' : '#d8402c'; }
 function tokPath(x, sh, cx, cy, r) {
   x.beginPath();
   if (sh === 'round') x.arc(cx, cy, r, 0, 7);
@@ -10771,7 +10790,7 @@ function actText(a, mon) {
       case 'token': return { txt: a.k === 'ward' ? 'Set the Black Lantern beside you: an obstacle. Foes that step beside it: Poison. Foes within 3: worse of two' : 'Set the Soot Whirl beside you. Each turn it moves 2 and may carry a foe. It or who meets it: 1 damage, Muddle', s: a.k === 'ward' ? 'Lantern' : 'Whirl' };
       case 'mbless': return { txt: 'The foes get a Bless', s: 'Foes: Bless' };
       case 'devil': return { txt: 'Move the Soot Whirl' };
-      case 'rnd': case 'turn': x = (a.t === 'turn' ? TMOODS : MOODS)[a.k] || ''; if (mon) x = x.replace('attacks you', 'attacks it'); return { txt: x.replace('v', function () { return v; }).replace(/\+v/g, '+' + v), s: { dis: 'Hard to hit', dbl: 'Next ×2', atk: 'All +' + v, matk: 'Melee +' + v, xshd: 'Shield per foe', imm: 'All: Stuck', bait: 'Bait', ally: '+' + v, grant: 'Order +' + v }[a.k] };
+      case 'rnd': case 'turn': x = (a.t === 'turn' ? TMOODS : MOODS)[a.k] || ''; if (mon) x = x.replace('attacks you', 'attacks it'); return { txt: x.replace(/\bv\b/g, function () { return v; }), s: { dis: 'Hard to hit', dbl: 'Next ×2', atk: 'All +' + v, matk: 'Melee +' + v, xshd: 'Shield per foe', imm: 'All: Stuck', bait: 'Bait', ally: '+' + v, grant: 'Order +' + v }[a.k] };
       case 'pers': return { txt: LASTS[a.k].replace(/\bn\b/, a.n).replace(/(\+| |^)v\b/, '$1' + v), s: { fav: 'Clapper', fv2: 'Great Clapper', spk: 'Barbs', mch: '+' + v + ' HP' }[a.k] || 'Lasts' };
       case 'recover': return { txt: 'Take back ' + v + ' played card' }; case 'blessall': return { txt: 'Bless the party' }; case 'special': return { txt: 'Special ' + v };
       case 'eye': return { txt: 'The nearest hero it sees, however far, suffers ' + (G ? Math.ceil(1 + G.L / 2) : '1 + half the level') }; case 'leap': case 'raise': return { txt: '' };
@@ -11099,7 +11118,7 @@ function showFig(f) {
   if (st) D.statTraits(Object.assign({}, st, { shd: 0 })).forEach(function (x) { lines.push(x); });
   if (f.kind === 'boss') { if (D.BOSS[f.type].imm.length) lines.push('Immune: ' + condWords(D.BOSS[f.type].imm)); (D.BOSS[f.type].sp || []).forEach(function (s, i) { lines.push('Special ' + (i + 1) + ': ' + s.text); }); }
   var md = G.md[f.type]; if (md && md.cur != null) { var mc = D.MDECK[md.fam][md.cur]; lines.push('This round (' + mc.i + '): ' + monCardText(f.type, mc)); }
-  var tip = f.kind === 'mon' ? D.MON[f.type].tip : f.kind === 'boss' ? D.BOSS[f.type].tip : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
+  var tip = f.kind === 'mon' ? D.MON[f.type].tip : f.kind === 'boss' ? D.BOSS[f.type].tip : f.tag === 'fan' ? f.team === 'h' ? 'Shouts for the Bellringer.' : 'Shouts for the foes. Strike or heal him ' + f.hp + ' more, and he changes sides.' : f.kind === 'obj' ? 'Smash it to win.' : 'Your ally.';
   showInsp(figName(f), lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + (conds.length ? '<p>' + conds.map(esc).join('<br>') + '</p>' : '') + '<p style="color:var(--dim)">' + esc(tip) + '</p>');
 }
 // what a lasting card still does: its lasting half, and how many uses are left
@@ -13443,6 +13462,8 @@ window.WDHAND = (function () {
     table: function (x) { shadow(x, 0.7, 0.18); block(x, 0, 0.44, 1.2, 0.3, 0.42, '#6f5a44'); [[-0.34, '#5f9aa0'], [0.02, '#3a2c3c'], [0.36, '#7a9a6a']].forEach(function (p) { oval(x, p[0], -0.22, 0.13, 0.16, p[1], OUT); line(x, [p[0], -0.36, p[0], -0.52], OUT, 0.09); line(x, [p[0], -0.36, p[0], -0.5], '#d8c79c', 0.05); }); },
     growth: function (x) { shadow(x, 0.62, 0.18); [[-0.26, 0.2, 0.34, '#7d3a4c'], [0.28, 0.16, 0.36, '#8f4456'], [0, -0.16, 0.36, '#a5566a'], [-0.1, 0.34, 0.24, '#6a2f42']].forEach(function (p) { oval(x, p[0], p[1], p[2], p[2] * 0.86, p[3], OUT); oval(x, p[0] - 0.1, p[1] - 0.12, 0.07, 0.05, '#e6a4ac'); }); },
     nest: function (x) { shadow(x, 0.7, 0.2); oval(x, 0, 0.16, 0.68, 0.42, '#6b4c2c', OUT); oval(x, 0, 0.06, 0.44, 0.22, '#2a1a10'); for (var i = 0; i < 14; i++) { var a = i / 14 * TAU; line(x, [Math.cos(a) * 0.46, 0.14 + Math.sin(a) * 0.28, Math.cos(a + 0.5) * 0.7, 0.16 + Math.sin(a + 0.5) * 0.44], i % 2 ? '#a8804a' : '#8a6438', 0.05); } },
+    fanb: function (x) { T.fan(x, '#3f7fd0'); }, fanr: function (x) { T.fan(x, '#c8402c'); },
+    fan: function (x, col) { shadow(x, 0.46, 0.16); poly(x, [-0.34, 0.4, -0.26, -0.06, 0.26, -0.06, 0.34, 0.4], col, OUT); line(x, [-0.24, 0, -0.5, -0.5], OUT, 0.17); line(x, [-0.24, 0, -0.5, -0.5], '#d9a884', 0.1); line(x, [0.24, 0, 0.5, -0.5], OUT, 0.17); line(x, [0.24, 0, 0.5, -0.5], '#d9a884', 0.1); oval(x, 0, -0.28, 0.23, 0.25, '#d9a884', OUT); oval(x, 0, -0.44, 0.24, 0.12, col, OUT); oval(x, 0, -0.18, 0.09, 0.09, '#4a1c18'); },
     ward: function (x) { shadow(x, 0.46, 0.16); line(x, [0, 0.42, 0, -0.42], OUT, 0.17); line(x, [0, 0.42, 0, -0.42], '#5a4634', 0.1); oval(x, 0, -0.5, 0.3, 0.32, '#ffd46a', OUT); oval(x, 0, -0.5, 0.14, 0.18, '#fff6cf'); line(x, [-0.26, -0.8, 0.26, -0.8], '#3a2c22', 0.09); },
     plank: function (x) { rect(x, -1, -1.05, 2, 2.1, '#120d12'); for (var i = 0; i < 6; i++) { var a = -0.78 + i * 0.27; rect(x, a, -0.42 + (i % 2) * 0.05, 0.24, 0.82, i % 2 ? '#a5783f' : '#b98a50', OUT, 0.035); line(x, [a + 0.05, -0.32, a + 0.05, 0.3], '#d4ab72', 0.025); } line(x, [-0.86, -0.34, 0.86, -0.34], '#d8c79c', 0.06); line(x, [-0.86, 0.34, 0.86, 0.34], '#d8c79c', 0.06); }
   };
@@ -13634,6 +13655,7 @@ window.WDHAND = (function () {
     else if (h.t === 'trap') { n = 'Trap'; t.push((h.td != null ? h.td : D.trapDmg(G.L)) + ' damage' + (h.tc ? ' and ' + D.COND_NAME[h.tc] : '') + ', then it is gone.'); }
     else if (h.t === 'haz') { n = D.SCEN[G.sc].reg === 'foundry' ? 'Molten copper' : 'Brine'; t.push(Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you step in.'); }
     else if (h.t === 'diff') { n = 'Rubble'; t.push('Costs 2 moves.'); }
+    if (h.cost) { n = 'The gap'; t.push('Costs ' + h.cost + ' moves, for everybody.'); } if (h.sand) { n = 'Black sand'; t.push('A hero who stands here when the round ends takes ' + (1 + Math.ceil(G.L / 2)) + ' damage.'); }
     else if (h.t === 'door') { n = 'Door'; t.push(h.open ? 'Open.' : 'Step in to open it.'); }
     if (R.wet(G, h)) { n = 'Water'; t.push('Costs 2 moves. Standing in it at the end of a round costs 1 HP.'); } else if (h.lo) t.push(h.lo === (G.water || 0) + 1 ? 'Floods next.' : 'Floods later.');
     if (h.cur != null) { n = 'Current'; t.push('Carries you 2 hexes at the end of the round.'); } if (h.web) { n = 'Web'; t.push('End your turn here and you are stuck for the next one.'); } if (h.hi) { n = 'Ledge'; t.push('Shots from here do 1 more.'); }
