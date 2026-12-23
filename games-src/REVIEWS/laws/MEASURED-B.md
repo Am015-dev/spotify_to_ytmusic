@@ -28,5 +28,7 @@ Red is marked **X**. Law 1 = far jumps / median px. Law 2 = stranger right of 10
 - Measured in this round: nebula-aces, shipwreck-isle, doorkick-dungeon (all of laws 1 to 3), hollowbough (law 1 again, its phone run had only 16 touches), stranger answers for hollowbough, sands-of-qamar, gloamwar. The other numbers were already there.
 - Laptop height: 1085 for hollowbough, nebula-aces, shipwreck-isle, doorkick-dungeon (`LAPTOP_H=1085`). The numbers that were already there used the tool's 1146.
 - nebula-aces, shipwreck-isle, doorkick-dungeon were played on a copy of the live build (`--stage`), not a fresh build (three.js is not installed here, so nebula-aces does not build).
+- The live pages used were made at 05:27 (shipwreck-isle), 05:45 (nebula-aces) and 05:47 UTC (doorkick-dungeon). Their source has newer commits that are not live, so the `commit` in their laws.json is newer than the page measured.
+- The causes above are what the tool and pictures showed; they are not proven by a fix.
 - shipwreck-isle phone, try 1: stopped at 26 touches, a store sheet was open and the map entry never presses Close. Try 2 with Close allowed: 11 touches, "too many covered things". Its law 2 count includes try 1's short phone run.
 - Strangers: a small model that saw only the ten pictures; right or wrong judged by the measurer.
