@@ -724,5 +724,35 @@
    "over": "S.G.phase==='over'",
    "won": "!!(S.G.result&&S.G.result.ok)"
   }
+ },
+ "hoardbreakers": {
+  "play": "Play: the adventure the Play button opens for a new player, team as offered (you are the fighter, the cleric comes along), Normal",
+  "start": [
+   "[data-a=setup]",
+   "[data-a=go]",
+   "?[data-a=told]",
+   "?[data-a=told]"
+  ],
+  "line": "#say,#stage .bigc p,#stage .odds b,#stage .hintl,#tale p",
+  "lit": ".cell,.ghost,.spot,.fig.tgt,#hand .card.can,#pack .it.can,.pile.lit,.deal .pc",
+  "go": "#die,#stage .btns button,#acts button,#tale [data-a=told]",
+  "pop": "#tale,#peek",
+  "pri": ".btn:not(.quiet),#die",
+  "skip": "^(menu|rules|undo|take back|show again|stop asking|ask me)",
+  "mine": "!!window.HB&&!!HB.state()&&!HB.state().over&&(!!document.querySelector('#tale')||(!HB.busy()&&HB.legal().length>0))",
+  "move": "(function(){var g=HB.state();return JSON.stringify([g.turn,g.cur,g.phase,g.act.mv,g.act.atk,g.act.walk,g.pend&&g.pend.k,g.uid,Object.keys(g.tiles).length,g.heroes.map(function(h){return [h.items.length,Object.keys(h.used).length,h.hp]})])})()",
+  "over": "!!window.HB&&!!HB.state()&&!!HB.state().over",
+  "sim": {
+   "init": "var k=HBE.stops({}).filter(function(a){return !(HBD.ADV[a].max<2)})[0];return {G:HBE.newGame({seed:seed,lvl:level,adv:k,askDaily:1,guest:true,heroes:['fighter','cleric'].map(function(id,i){return {id:id,ctl:i?'ai':'me',deck:HBD.HEROES[id].strong.slice()}})})}",
+   "mine": "var a=HBE.actor(S.G);return a>=0&&S.G.heroes[a].ctl==='me'",
+   "legal": "HBE.legal(S.G)",
+   "rival": "HBE.actor(S.G)===-2?{t:'go'}:HBL.think(S.G).m",
+   "hint": "HBL.think(S.G).m",
+   "apply": "HBE.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "!!(S.G.over&&S.G.over.win)",
+   "ms": 180000,
+   "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. The companion and the hint are the game's own look-ahead advisor."
+  }
  }
 }
