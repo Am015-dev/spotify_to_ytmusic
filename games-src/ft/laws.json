@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 71,
-  "silent": 24
+  "silent": 24,
+  "right": 8,
+  "who": "a small model that saw only the ten pictures; wrong: both \"touch a tile\" moments: touched the own camel tile, which has no people (nothing lit there)"
  },
  "emptyTouch": 0,
  "random": {

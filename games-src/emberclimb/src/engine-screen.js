@@ -21,7 +21,7 @@
   function previewPlay(hi, ci, ti, xs) {
     if (!G || !G.b || !G.hs[hi] || !G.hs[hi].hand[ci]) return null; var keep = G, kA = ATK, out = null;
     try {
-      G = JSON.parse(JSON.stringify(keep)); G.q = []; var en = G.b.en, b0 = en.map(function (e) { return { hp: e.hp, blk: e.blk, dead: e.dead }; }), hp0 = G.hs.map(function (x) { return x.hp; }), e0 = eff(G.hs[hi].hand[ci]); play(hi, ci, e0.tgt ? ti : undefined, xs);
+      G = JSON.parse(JSON.stringify(keep)); G.q = []; G.pv = 1; var en = G.b.en, b0 = en.map(function (e) { return { hp: e.hp, blk: e.blk, dead: e.dead }; }), hp0 = G.hs.map(function (x) { return x.hp; }), e0 = eff(G.hs[hi].hand[ci]); play(hi, ci, e0.tgt ? ti : undefined, xs);
       var blk = G.hs.map(function () { return 0; }), heal = blk.slice(), fd = b0.map(function () { return 0; }); G.q.forEach(function (f) { if (!f.w || !f.n) return; var k = +f.w.slice(1); if (f.w[0] === 'e' && f.k === 'dmg' && f.x !== 'poison' && k < fd.length) fd[k] += f.n; if (f.w[0] === 'h') { if (f.k === 'blk') blk[k] += f.n; else if (f.k === 'heal') heal[k] += f.n; } });
       out = { en: b0.map(function (b, i) { var e = en[i], kl = !b.dead && !!e.dead, dd = Math.max(0, b.hp + b.blk - Math.max(0, e.hp) - e.blk); return { dmg: kl ? Math.max(dd, fd[i]) : dd, hpLoss: Math.max(0, b.hp - Math.max(0, e.hp)), stripped: Math.max(0, b.blk - e.blk), kill: kl, over: kl ? Math.max(0, fd[i] - b.hp - b.blk) : 0 }; }), blk: blk, heal: heal, selfHp: G.hs.map(function (x, i) { return hp0[i] - x.hp; }), won: G.scr === 'reward', lost: G.scr === 'over', rnd: false };
     } catch (x) { out = null; } G = keep; ATK = kA; return out;
