@@ -66,7 +66,7 @@ function showScore(d,next,final){const cells=featCells(d.r),w=d.win.length?d.win
 // ---------- the end count: unfinished roads, towns and priories, then farmers, then goods ----------
 function finalSteps(){const L=[];
   for(const d of finalScores().det){let by1=null,pts=d.pts;
-    if(d.ty==='F'){by1={};for(const w of d.win)by1[w]=d.n*(G.figs.some(f=>f.k==='pig'&&f.p===w&&find(f.s)===d.r)?4:3);pts=by1[d.win[0]]}
+    if(d.ty==='F'){by1=d.ptsBy;pts=by1[d.win[0]]}
     const cap=d.ty==='S'?`${who(d.win[0])} +3: the sprite`:d.ty==='K'?`${who(d.win[0])} +${d.pts}: ${d.k==='outlaw'?'the outlaw':'the crown'}`:d.ty==='B'?`${who(d.win[0])} +${d.pts}: granary`:undefined;
     if(pts)L.push(n=>showScore({r:d.r,pts,by1,win:d.win,n:d.n,cap},n,true))}
   for(const p of G.pl)if(p.end.goods)L.push(n=>showScore({r:-1,pts:p.end.goods,win:[p.i],cap:`${who(p.i)} +${p.end.goods}: most goods`},n,true));
