@@ -562,6 +562,7 @@ async function say(t, a, b, o) {
   UI.cap = t; UI.capMs = Math.max(o.ms || 1200, npc ? 1200 : 0); UI.hl = a || b ? { a: a, t: b, path: o.path } : null;
   UI.focus = [a, b].map(function (id) { var f = id && (vf(id) || E.fig(G, id)); return f && f.pos; }).concat(o.path || []).filter(Boolean);
   var s = $('nstrip'); if (s) { s.textContent = t; s.hidden = false; s.style.visibility = ''; document.documentElement.style.setProperty('--nsh', (s.offsetHeight || 40) + 'px'); } $('toast').classList.remove('on');
+  document.querySelectorAll('#tray .can').forEach(function (e) { e.classList.remove('can'); });   // the game plays: nothing of mine looks as if it waits for me
   draw(); if (UI.focus.length && window.camShow) await camShow();
 }
 function nm(id) { return figName(vf(id) || E.fig(G, id)); }
@@ -855,7 +856,7 @@ var TURN = (function () {
   var bn = document.createElement('div'); bn.id = 'turnb'; bn.hidden = true; bn.setAttribute('aria-hidden', 'true'); $('board').appendChild(bn);
   async function show(e) {
     if (e.e === 'turn' && !instant() && !UI.replay) {
-      var f = E.fig(G, e.id); if (f && f.kind === 'hero') { bn.style.setProperty('--hc', D.HERO[f.cls].col); bn.innerHTML = '<img alt="" src="' + P_OF(f.cls) + '"><b>' + esc(hn(f)) + '</b><span>Your turn</span>'; bn.hidden = false; bn.classList.remove('go'); void bn.offsetWidth; bn.classList.add('go'); setTimeout(function () { bn.hidden = true; }, 1250); }
+      var f = E.fig(G, e.id); if (f && f.kind === 'hero') { bn.style.setProperty('--hc', D.HERO[f.cls].col); bn.innerHTML = '<img alt="" src="' + P_OF(f.cls) + '"><b>' + esc(hn(f)) + '</b>'; bn.hidden = false; bn.classList.remove('go'); void bn.offsetWidth; bn.classList.add('go'); setTimeout(function () { bn.hidden = true; }, 1250); }
     }
     if (e.e === 'atk' && $('flipc')) { UI.cap = nm(e.a) + ' turns a card'; var c = $('flipc'), m = modHTML(e.mod[e.mod.length - 1]); q('.mface', c).textContent = m.t; q('.mface', c).className = 'mface ' + m.cls; void c.offsetWidth; c.classList.add('turned'); await sleep(speed(650)); }
   }
