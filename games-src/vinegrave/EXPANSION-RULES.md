@@ -1,9 +1,9 @@
 # Vinegrave: what each add-on changes (own words; read before coding)
 
 Made 22 Dec 2026 from public rule books (BOOK), publisher and database pages (LIST), board pictures in the books (PHOTO) and player pages (FORUM).
-Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Built so far: the base box, x3, x4, x5 (its story for one player) and x7, each with switches on the title under "More for the table", every box on from the first visit, each with its own switch; the other climbs are offered in the choice of the climb. Correction, 22 Dec: the functions of the x3, x4, x5 and x7 pieces ARE public, on scans of the pieces made for a virtual table; each function is transcribed from them.
+Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Built so far: the base box, x1, x3, x4, x5 (its story for one player) and x7, each with switches on the title under "More for the table", every box on from the first visit, each with its own switch; the other climbs are offered in the choice of the climb. Correction, 22 Dec: the functions of the x3, x4, x5 and x7 pieces ARE public, on scans of the pieces made for a virtual table; each function is transcribed from them.
 
-Build order (smallest first where the facts are complete): x3, x4 (leaders, then tracks), x5 (standard game, then story), x7. x1, x2 and x6 wait for card facts.
+Build order (smallest first where the facts are complete): x3, x4 (leaders, then tracks), x5 (standard game, then story), x7. x1 followed on 23 Dec, when its rule sheet turned out to be public. x2 and x6 wait for card facts.
 
 ## Combinations
 - x4 and x5 leaders mix freely. x4 and x5 track overlays go on either base board side, one track at a time.
@@ -12,10 +12,10 @@ Build order (smallest first where the facts are complete): x3, x4 (leaders, then
 
 ## x1: The lost scholar (free solo story) (2021)
 
-Pieces: 4 Solo story chapters; Story cards and tiles to print.
+Pieces: 4 Solo story chapters; Story cards and tiles to print. **Built 23 Dec:** the whole story, see `STORY1-RULES.md`. The rules are public; the text of the story cards is not, so those cards are ours.
 
 - [adds] Base: One solo game, no chapters. **Now:** four chapters played in order, each with its own set-up, goal and special rules.
-- [replaces] Base: Chapter set-ups and goals. **Now:** not public: see the note.
+- [replaces] Base: Chapter set-ups and goals. **Now:** each chapter has its own set-up, goals, tasks and presents (`STORY1-RULES.md`).
 
 ## x2: Three extra cards of 2021 (2021)
 

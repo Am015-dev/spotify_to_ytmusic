@@ -1,6 +1,6 @@
 # Vale of Banners: expansion rules, our own words
 
-Base game follows the FIRST edition (2011). Expansions follow the newest collected rule book (2023) unless a line says otherwise. All boxes except x12 are built, each behind its own switch, on by default since 23 Dec (Add-ons on the set-up page, key `vob_extras`; new estates are then in the choice of the estate; x9, x10 and x14 are ways to play, chosen with the players)
+Base game follows the FIRST edition (2011). Expansions follow the newest collected rule book (2023) unless a line says otherwise. All boxes are built, each behind its own switch, on by default since 23 Dec (Add-ons on the set-up page, key `vob_extras`; new estates are then in the choice of the estate; x9, x10 and x14 are ways to play, chosen with the players)
 (`src/boxes.js`, `src/engine.js`, `src/steward.js`, `src/box-ui.js`; what was read from pictures and what is ours: BOXES-DESIGN.md; proof: `coverage.json`, `test/box-test.js`, `test/mix-test.js`).
 
 ## Where a box could come into the journey (nothing of the journey was changed)
@@ -142,7 +142,7 @@ Pieces: Crest tokens, all different: 18.
 
 ## x12: Third-collection extras (2023)
 
-Pieces: Estate layouts 21 and 22: 2; Castle miniatures (look only): 16; Score-marker figures (look only): 4; Plans of estates 21 and 22: not public.
+Pieces: Estate layouts 21 and 22: 2; Castle miniatures (look only): 16; Score-marker figures (look only): 4; plan of 21 read from the rule book, of 22 only the right edge is public, the rest is ours.
 
 - [adds] Set-up: two extra layouts and figures; no rule change
 

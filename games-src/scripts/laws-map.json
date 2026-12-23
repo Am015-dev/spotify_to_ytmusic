@@ -528,5 +528,231 @@
    "over": "!!G.over",
    "won": "(G.over.win||[]).indexOf(0)>=0"
   }
+ },
+ "vinegrave": {
+  "play": "Play: the full game, as offered (one computer rival on Normal, every extra box on, as the title starts it)",
+  "start": [
+   "[data-a=start]"
+  ],
+  "line": "#prompt",
+  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow",
+  "can": "#map .site,#track,#hand .cd,#row .cd,#stallB",
+  "go": "#slip [data-a=mv],#slip [data-a=chain],#slip [data-a=chpick],#slip [data-a=keep],#slip [data-a=passgo],#slip [data-a=freepass],#passw button",
+  "goWaits": false,
+  "pop": "#qbox:not([hidden]),#stagec:not([hidden]),#fx:not([hidden]),#pass:not([hidden])",
+  "popline": "#qbox h3:not(:has(~ .ch ~ .hl)),#qbox h3:has(~ .ch ~ .hl) + p",
+  "pri": ".go",
+  "skip": "^(menu|hint|undo|rules|help|close|cancel|back$|take my last|show the rival|a plan|skip|×)",
+  "mine": "!!window.G&&!!window.UI&&UI.started&&G.phase==='play'&&!UI.busy&&VG.actor(G)===UI.view",
+  "move": "[G.turns,G.round]",
+  "over": "!!window.G&&G.phase==='over'",
+  "sim": {
+   "init": "var V=VG.V,L=V.LEADS.concat(V.LEADS5.slice(0,2)),o={np:2,seed:seed,first:'draw',side:1,seats:[{name:'You'},{name:'Tamsin Reed',ai:level,style:'research'}]},b=boxOpts(),r=VG.newGame(Object.assign(o,b,(b.lead4||b.lead5)?{leaders:[L[seed%L.length]]}:{}));return {G:r}",
+   "mine": "VG.actor(S.G)===0",
+   "legal": "VG.moves(S.G)",
+   "rival": "VAI.choose(S.G,level)||{t:'pass'}",
+   "hint": "if(S.G.q)return VAI.choose(S.G,'normal');var P=VAI.plan(S.G,0,'mixed',1);return P.length?P[0].seq[0]:{t:'pass'}",
+   "apply": "return VG.apply(S.G,m)",
+   "over": "S.G.phase==='over'",
+   "won": "[].concat(S.G.winner).indexOf(0)>=0",
+   "note": "2 players. Hint = the first step of the game's own round plan (the lamp); questions from cards have no hint, there the computer's Normal answer is used."
+  }
+ },
+ "twin-thrones": {
+  "play": "Play: the full game against the computer, as offered (Easy, every add-on box on)",
+  "start": [
+   "[data-start=\"1\"][data-a=play]",
+   "?[data-goalgo]"
+  ],
+  "line": "#instr .tx",
+  "lit": "#pyr .card.av:not(.dim),#draft .wcard.go:not([disabled]),#tokrow .tok.pickable",
+  "go": "#zoom [data-a]:not(.off),#zoom [data-wpick],#acts button,#tapgo",
+  "pop": "#peek:not([hidden]) .pk",
+  "pri": ".go,[data-a=build],[data-goalgo]",
+  "skip": "^(menu|hint|undo|rules|help|close|back|read|log|show again|skip|i know this)",
+  "mine": "!!TT_TEST.U.G&&!TT_TEST.U.G.over&&!TT_TEST.U.busy&&TT_TEST.E.sideToAct(TT_TEST.U.G)===0",
+  "move": "[TT_TEST.U.seq]",
+  "over": "!!TT_TEST.U.G&&!!TT_TEST.U.G.over",
+  "sim": {
+   "init": "return {G:TT.E.newGame({seed:seed,x:TT_BOXUI.chosen()})}",
+   "mine": "TT.E.sideToAct(S.G)===0",
+   "legal": "TT.E.validMoves(S.G)",
+   "rival": "return TT.AI.pick(S.G,level,function(){return TT.E.rnd(S.G)})",
+   "hint": "return TT.AI.pick(S.G,'hint',function(){return 0.5})",
+   "apply": "TT.E.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.winner===0"
+  }
+ },
+ "wickdeep": {
+  "play": "Play: a new campaign with two heroes (Warden and Ringer), the first adventure on Normal, the guide as offered (Auto)",
+  "start": [
+   "?#storyskip",
+   "#playbtn0",
+   ".hpick[data-h=warden]",
+   ".hpick[data-h=ringer]",
+   "#startcamp",
+   "?#storyskip",
+   "#enterbtn",
+   "?#packnext",
+   "?#storyskip"
+  ],
+  "line": "#nstrip,#prompt",
+  "lit": "#hot .hot.glow,#tray .cd.play .half.can,#tray .cd.play .basic button.can,body:not(.nx-quiet) .nx-t",
+  "can": "#tray .cd[data-c],#tray button.itm",
+  "canIf": "!!G&&!!G.ask",
+  "go": "#pbtns button,#endbtn,#readybtn,#lrbtn,#finbtn,#clapbtn,#usechip,#usebtn,#mycard,#srb,#tray .rtile,#skipmine,#wdnote button,#inspx",
+  "goWaits": false,
+  "pop": "#story:not([hidden]),.gx-modal.on",
+  "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip to|stop|restart|zoom|table)",
+  "mine": "typeof G!=='undefined'&&!!G&&!!G.ask&&!G.done&&!UI.busy&&UI.mode==='play'",
+  "move": "[G&&G.round,G&&G.phase,G&&G.ti,G&&Object.keys(G.sel||{}).length,G&&G.act&&G.act.used&&G.act.used.length]",
+  "over": "typeof G!=='undefined'&&!!G&&!!G.done",
+  "sim": {
+   "init": "var c=WDC.newRoad(['warden','ringer'],0);c.diff=level==='easy'?-1:0;var p=WDC.roadParty(c,301);return {G:WD.newScenario(301,p,{seed:seed,diff:c.diff,flags:{},hands:true,teach:1,pickStart:true,looted:c.looted,start:[]})}",
+   "mine": "true",
+   "legal": "WD.validMoves(S.G)",
+   "hint": "WDPLAN.choose(S.G,{ms:700})",
+   "apply": "WD.apply(S.G,m);S.G.ev=[];return 0",
+   "over": "!!S.G.done",
+   "won": "!!S.G.done.won",
+   "note": "First adventure of the road, Warden and Ringer. A co-op: every decision is the player's, foes move by the rules. Easy is the game's 'Easier'."
+  }
+ },
+ "nebula-aces": {
+  "play": "Play: me against one computer squadron on Normal, the base squads",
+  "start": [
+   ".na-play:not([data-first])"
+  ],
+  "line": "#bfhint,#prompt,#bfban .na-gt,#bfdial:not([hidden]) .dwd b",
+  "lit": "#bfl button,#bfdial:not([hidden]) .ditem:not(.no)",
+  "go": "#bfbtns button,#bfban button,#prompt button,#notice button,[data-pl],#bfdial:not([hidden]) [data-bf=dlock]",
+  "pop": ".dlg:not(.start)",
+  "skip": "^(menu|hint|rules|guide|pause|sound|music|songs|speed|graphics|view|tags|squads|ships|panel|back|close|read|log|undo|show again|skip|set up|★|auto|minimise)",
+  "mine": "typeof G!=='undefined'&&!!G&&!G.winner&&sideToAct()===0&&!UI.busy&&!UI.choice",
+  "move": "[G&&G.round,G&&G.phase,G&&G.turn,G&&G.step]",
+  "over": "!!(G&&G.winner)",
+  "sim": {
+   "init": "ANIM=0;newGame({fac:[0,1],players:[{human:true},{human:false,lvl:level}],sizeK:'core',seed:seed});UI.paused=false;UI.info=false;return {}",
+   "mine": "sideToAct()===0",
+   "legal": "validMoves(0)",
+   "rival": "aiStep()",
+   "hint": "(G.players[0].human=false,aiStep(),G.players[0].human=true,null)",
+   "apply": "if(m==null)return 0; return performMove(m,0)",
+   "over": "!!G.winner",
+   "won": "G.winner==='P1'"
+  }
+ },
+ "shipwreck-isle": {
+  "play": "Play: the first island on Real rules, extras as offered, both castaways played by me",
+  "start": [
+   "[data-a=start]",
+   "?[data-a=begin]"
+  ],
+  "line": "#say .gd,#say .sx h3,#say h3",
+  "lit": "#tray .pw:not(.held),body.holding #isle [data-id],body.holding #camp [data-id]",
+  "go": "#say button,#go button.start:not(.wait),[data-a=nextday],[data-a=begin]",
+  "pop": "#story .ov,.ov,dialog[open]",
+  "pri": ".start,.b1,[data-a=nextday]",
+  "skip": "^(menu|hint|rules|help|faster|skip|stop|take all|cancel|back|close|read|log|undo|show again)|✕",
+  "mine": "typeof G!=='undefined'&&!!G&&!G.over&&(planning()||!!(T.ask&&G.q))",
+  "move": "[G.round,placedIds().size,G.phase,!!G.q]",
+  "over": "!!(G&&G.over)",
+  "sim": {
+   "setup": "window.__jobs=function(pid){var o=[],c=function(t,g,a){if(!placeWhy(pid,t,g,a))o.push({t:'place',pid:pid,type:t,tgt:g,alt:a||0})};['rest','camp','hunt','tmap'].forEach(function(t){c(t,null)});[0,1].forEach(function(i){if(G.ev.threat[i]){var q=CARD[G.ev.threat[i]].th.req||{};for(var j=0;j<(q.alt?q.alt.length:1);j++)c('threat',i,j)}});G.map.forEach(function(m){if(tileAt(m.id))srcs(m.id).forEach(function(x){c('gather',{pos:m.id,i:x.i})});if(G.scen==='hexed')c('build',{k:'cross',cross:m.id});c('explore',m.id)});['shelter','roof','pal','weapon'].concat(G.inv.board,Object.keys(SCENARIOS[G.scen].invs||{}).filter(function(k){return k!=='cross'}),G.chars.map(function(x){return ownInv(x.k)}).filter(Boolean)).forEach(function(k){c('build',{k:k})});for(var k in SPECS())c('special',k);return o}",
+   "init": "UI.sim=1;ANIM=0;newGame({seed:seed,scen:'marooned',chars:['carpenter','cook'],mode:'solo',diff:level==='easy'?'easy':'standard',x:{beasts:1,hadv:1,events:1,mys:1,finds:1,glass:1,homes:1,garden:1,beach:1,trail:1,spy:1,folk:1,traits:1,secrets:1,sevents:1,sfolk:1}});return {}",
+   "mine": "true",
+   "legal": "if(G.q)return G.q.opts.map(function(o,i){return {t:'ans',i:i}});var f=allPawns().filter(function(p){return !placedIds().has(p.id)});for(var n=0;n<f.length;n++){var l=__jobs(f[n].id);if(l.length)return l}return [{t:'start'}]",
+   "rival": "null",
+   "hint": "if(G.q)return {t:'ans',i:Math.max(0,aiChoose(G.q.title,G.q.opts,P(G.q.who),G.q))};return {t:'plan'}",
+   "apply": "if(m.t==='ans'){answer(m.i);return 0}if(m.t==='place'){var w=place(m.pid,m.type,m.tgt,m.alt);if(w)throw new Error(w);return 0}if(m.t==='plan'){var d=ideas()[0];if(d){clearPlan(G.chars.map(function(c){return c.i}));for(var i=0;i<(d.pile||0);i++)pileAdd(1);d.acts.forEach(function(a){a.pw.forEach(function(p){place(p,a.type,a.tgt,a.alt||0)})})}if(allPawns().some(function(p){return !placedIds().has(p.id)}))suggestPlan()}var e=startActions();if(e&&!G.q&&!G.over){clearPlan();throw new Error(e)}return 0",
+   "over": "!!G.over",
+   "won": "!!G.over&&!!G.over.win",
+   "note": "Co-operative game: the random player places each pawn on a random allowed job; the hint is the first of the plans behind the game's Hint button, free pawns filled by its Suggest."
+  }
+ },
+ "doorkick-dungeon": {
+  "play": "Play the full game: me and two computer heroes on Easy, five extras, as offered",
+  "start": [
+   "[data-a=quick]",
+   "[data-start=F]"
+  ],
+  "line": "#prompt .bfline,#bfrev .bfline",
+  "lit": "#app .card.play,#app .bfdoor",
+  "can": "#app .card[data-card]",
+  "go": "#prompt button,#app .runb,#app .helpb,#bfrev button",
+  "pop": "#dkgoal,#modal,#dkCard,#dkDun,#dkOpp,#dkTrade,#dkLog",
+  "pri": ".pulse,.primary",
+  "skip": "^(menu|hint|rules|help$|log|undo|cancel|back|show again|skip|sell|faster|stop|lessons)",
+  "mine": "typeof G!=='undefined'&&!!G&&!G.winner&&sideToAct()===0&&!UI.busy",
+  "move": "[G.turn,G.phase,G.cb&&G.cb.stage]",
+  "over": "!!(G&&G.winner)",
+  "sim": {
+   "init": "DEFSEED=seed;DEFEX={a:1,b:1,c:1,d:1,e:1};UI.lvl=level;UI.sim=1;newGame('F',3);G.pl.forEach(function(p,i){p.lv=level});return {}",
+   "mine": "sideToAct()===0",
+   "legal": "return validMoves(0).filter(function(m){return m.act!=='ask2'&&m.act!=='sell'&&m.act!=='trade'})",
+   "rival": "aiMove(sideToAct())",
+   "hint": "aiMove(0)",
+   "apply": "return performMove(m,sideToAct())",
+   "over": "!!G.winner",
+   "won": "G.winner==='P1'"
+  }
+ },
+ "lantern-dive": {
+  "play": "Play: what the Play button starts (dive 1 of the logbook, you and three computer divers), Start the dive",
+  "start": [
+   "[data-a=\"play\"]",
+   "[data-a=\"start\"][data-m=\"vs\"]"
+  ],
+  "line": "#prompt",
+  "lit": "#hand .hc.glow,#opp .dc.glow,.jcard.glow,#opp .seat.glow,.me.glow",
+  "go": "#acts .btn:not([disabled]),#tapon",
+  "goWaits": false,
+  "pop": "#rstep .rsb,#dlg:not([hidden]) .dbox,#ppop:not([hidden])",
+  "pri": ".go",
+  "skip": "^(menu|hint|rules|skip|last|close|×|result)",
+  "mine": "typeof G!=='undefined'&&!!G&&UI.started&&(!!UI.goon||!UI.busy&&!UI.rstep&&!UI.dlg&&(canAct()&&iMustAct()||preWait()))",
+  "move": "[G.att,G.phase,G.tricks.length,G.players[0].hand.length,G.pings.length,G.tasks.filter(function(t){return t.owner>=0}).length]",
+  "over": "typeof G!=='undefined'&&!!G&&G.phase==='over'&&!UI.goon",
+  "sim": {
+   "init": "var lv=level==='easy'?['easy','easy','easy']:['hard','normal','normal'],s=seed,n=0,g;do{g=LD.newGame({players:4,seed:s,names:['You',D.names[0],D.names[1],D.names[2]],ai:[null].concat(lv),mission:{kind:'log',id:1}});s=(s+7919)|0}while(g.tasks.some(function(t){return FAST_JOBS.includes(t.id)})&&++n<20);g.share=1;return {G:g}",
+   "mine": "return LD.pending(S.G).includes(0)&&!LD.AI.talkDue(S.G)&&!(S.G.phase==='play'&&!S.G.trick.plays.length&&S.G.players.some(function(p){return p.ai&&LD.AI.pingChoice(S.G,p.seat)}))",
+   "legal": "LD.moves(S.G,0)",
+   "rival": "'crew'",
+   "hint": "LD.AI.choose(S.G,0,'normal')",
+   "apply": "return m==='crew'?{ok:LD.AI.step(S.G)}:LD.apply(S.G,0,m)",
+   "over": "S.G.phase==='over'",
+   "won": "!!(S.G.result&&S.G.result.ok)"
+  }
+ },
+ "hoardbreakers": {
+  "play": "Play: the adventure the Play button opens for a new player, team as offered (you are the fighter, the cleric comes along), Normal",
+  "start": [
+   "[data-a=setup]",
+   "[data-a=go]",
+   "?[data-a=told]",
+   "?[data-a=told]"
+  ],
+  "line": "#say,#stage .bigc p,#stage .odds b,#stage .hintl,#tale p",
+  "lit": ".cell,.ghost,.spot,.fig.tgt,#hand .card.can,#pack .it.can,.pile.lit,.deal .pc",
+  "go": "#die,#stage .btns button,#acts button,#tale [data-a=told]",
+  "pop": "#tale,#peek",
+  "pri": ".btn:not(.quiet),#die",
+  "skip": "^(menu|rules|undo|take back|show again|stop asking|ask me)",
+  "mine": "!!window.HB&&!!HB.state()&&!HB.state().over&&(!!document.querySelector('#tale')||(!HB.busy()&&HB.legal().length>0))",
+  "move": "(function(){var g=HB.state();return JSON.stringify([g.turn,g.cur,g.phase,g.act.mv,g.act.atk,g.act.walk,g.pend&&g.pend.k,g.uid,Object.keys(g.tiles).length,g.heroes.map(function(h){return [h.items.length,Object.keys(h.used).length,h.hp]})])})()",
+  "over": "!!window.HB&&!!HB.state()&&!!HB.state().over",
+  "sim": {
+   "init": "var k=HBE.stops({}).filter(function(a){return !(HBD.ADV[a].max<2)})[0];return {G:HBE.newGame({seed:seed,lvl:level,adv:k,askDaily:1,guest:true,heroes:['fighter','cleric'].map(function(id,i){return {id:id,ctl:i?'ai':'me',deck:HBD.HEROES[id].strong.slice()}})})}",
+   "mine": "var a=HBE.actor(S.G);return a>=0&&S.G.heroes[a].ctl==='me'",
+   "legal": "HBE.legal(S.G)",
+   "rival": "HBE.actor(S.G)===-2?{t:'go'}:HBL.think(S.G).m",
+   "hint": "HBL.think(S.G).m",
+   "apply": "HBE.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "!!(S.G.over&&S.G.over.win)",
+   "ms": 180000,
+   "note": "Fighter (me) and cleric (companion) in the first adventure Play opens. The companion and the hint are the game's own look-ahead advisor."
+  }
  }
 }

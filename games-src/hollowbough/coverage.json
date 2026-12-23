@@ -3326,43 +3326,98 @@
    "id": "x5",
    "name": "River box extras",
    "year": 2019,
-   "switch": "off: not finished yet",
+   "switch": "comes on together with High Water (one tap away, like that box); own switch (Further Upstream, our own design in its place)",
    "items": [
     {
      "what": "Cards",
      "published": 14,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra keepsakes",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra forest places",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra special events",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Names and effects of all 14",
      "published": null,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "LIST",
-     "note": "searched retailer listings and web search: only the counts are public"
+     "note": "not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: secret promises",
+     "published": 0,
+     "ours": 4,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: forest places",
+     "published": 0,
+     "ours": 4,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "tile"
+     }
+    },
+    {
+     "what": "Ours: special events",
+     "published": 0,
+     "ours": 6,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
     }
    ],
    "rules": [
@@ -3370,11 +3425,37 @@
      "rule": "Needs the river box",
      "change": "more keepsakes, forest places and special events join its piles",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js"
+    },
+    {
+     "rule": "Ours: needs High Water: without it the box is not in the game",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "waterx-test.js: needs water"
+    },
+    {
+     "rule": "Ours: the new promises, places and events join the piles of the game before they are shuffled",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "waterx-test.js: off = nothing of it"
+    },
+    {
+     "rule": "Ours: at least 1 of the 4 open special events is one of the new ones",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "waterx-test.js: at least 1 new event"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x6",
@@ -5043,50 +5124,109 @@
    "id": "x8",
    "name": "Mountain box extras",
    "year": 2020,
-   "switch": "off: not finished yet",
+   "switch": "on by default with The Bell Ridge; own switch (Ridge Companions, our own design in its place)",
    "items": [
     {
      "what": "Find cards",
      "published": 9,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Great beast figures",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Worker sets (lizard, owl, mole; 6 each)",
      "published": 18,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "looks only: our workers are drawn in the colour of the player, a beast needs no saddle",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Saddles",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "looks only: our workers are drawn in the colour of the player, a beast needs no saddle",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X8 card 1: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "the one beast whose text is public: our Moss Elk takes cards from the discard pile too, with a simpler rule of our own; tested in ridgex-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "The other 2 great beasts and all 9 find cards",
      "published": null,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "LIST",
-     "note": "searched rules mirrors and web search: listed, never described"
+     "note": "not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: great beasts",
+     "published": 0,
+     "ours": 3,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "token"
+     }
+    },
+    {
+     "what": "Ours: ledges",
+     "published": 0,
+     "ours": 4,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "tile"
+     }
+    },
+    {
+     "what": "Ours: songs",
+     "published": 0,
+     "ours": 5,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -5094,11 +5234,61 @@
      "rule": "Needs the mountain box",
      "change": "more find cards and beasts join its piles",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js"
+    },
+    {
+     "rule": "Ours: needs The Bell Ridge: without it the box is not in the game",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridgex-test.js: needs ridge"
+    },
+    {
+     "rule": "Ours: the first cairn a player stacks brings a great beast: pick 1 of those left, three in all",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridgex-test.js: the pick"
+    },
+    {
+     "rule": "Ours: Moss Elk: after the first worker of a season the top 2 cards of the discard pile",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridgex-test.js: Moss Elk"
+    },
+    {
+     "rule": "Ours: Ridge Ram: the first climb of a season costs 2 goods less",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridgex-test.js: Ridge Ram"
+    },
+    {
+     "rule": "Ours: Cloud Goose: after the first worker of a season 1 berry and any 1 good",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridgex-test.js: Cloud Goose"
+    },
+    {
+     "rule": "Ours: the new ledges and songs join their piles before they are shuffled",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridgex-test.js: off = nothing of it"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x9",
@@ -7792,35 +7982,51 @@
    "id": "x11",
    "name": "Collector table pieces",
    "year": 2019,
-   "switch": "off: not finished yet",
+   "switch": "no switch: nicer table pieces only, no rule changes",
    "items": [
     {
      "what": "Metal point tokens (20 of 1, 10 of 3)",
      "published": 30,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Schemer worker figures",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Occupied tokens with stickers",
      "published": 20,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Deluxe 8-sided die",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -7828,25 +8034,102 @@
      "rule": "Cardboard or wood pieces",
      "change": "finer pieces only, no rule change",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x12",
    "name": "Give-away promo cards",
    "year": 2024,
-   "switch": "off: not finished yet",
+   "switch": "on by default (Six Stray Cards, our own design in its place)",
    "items": [
     {
      "what": "Promo cards with their own effect (the rest of 100+ are alternate art)",
      "published": null,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "LIST",
-     "note": "searched web: a compilation is listed, card list not reachable"
+     "note": "not rebuilt: Six Stray Cards is our own box (six single cards), tested in promos-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: Night Postman",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Weathervane",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Snail Courier",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Seed Library",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Choir Cricket",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Moon Garden",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
     }
    ],
    "rules": [
@@ -7854,11 +8137,69 @@
      "rule": "Deck",
      "change": "a few promo cards have play effects; effects not public",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "not rebuilt: Six Stray Cards is our own box (six single cards), tested in promos-test.js"
+    },
+    {
+     "rule": "Ours: 6 cards join the deck",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "promos-test.js: own switch"
+    },
+    {
+     "rule": "Ours: Night Postman: 1 card for each red card in your city, at most 3",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "promos-test.js: Night Postman"
+    },
+    {
+     "rule": "Ours: Weathervane: any 1 good each time you prepare",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "promos-test.js: Weathervane"
+    },
+    {
+     "rule": "Ours: Snail Courier: 1 of your workers comes back",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "promos-test.js: Snail Courier"
+    },
+    {
+     "rule": "Ours: Seed Library: 1 berry and 1 card",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "promos-test.js: Seed Library"
+    },
+    {
+     "rule": "Ours: Choir Cricket: 1 point token for every 5 cards in your city",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "promos-test.js: Choir Cricket"
+    },
+    {
+     "rule": "Ours: Moon Garden: 1 point for every 2 cards left in your hand, at most 4",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "promos-test.js: Moon Garden"
     }
-   ]
+   ],
+   "offered": true
   }
  ]
 }

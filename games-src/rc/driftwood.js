@@ -84,7 +84,7 @@ function xSetup(o){const X1=G.x;
  if(X1.beach)G.beach=Object.keys(XBEACH).flatMap(k=>Array(XBEACH[k].cp).fill(k));
  if(X1.garden)G.herb=G.pen=0;if(X1.boy)G.boy=0;
  if(X1.crew)G.crew={k:X1.crew,w:0,dead:false};
- if(X1.traits){const l=shuffle(Object.keys(XTRAITS));G.chars.forEach((c,i)=>{c.tr=l[i];if(c.tr==='elder')c.trN=2;if(c.tr==='bull')G.camp.pal+=1;if(c.tr==='moaner')G.morale=-2;lg(`${c.nm}: ${XTRAITS[c.tr].n}. ${XTRAITS[c.tr].x} ${XTRAITS[c.tr].y}`)})}
+ if(X1.traits){const l=shuffle(Object.keys(XTRAITS)).filter(k=>k!=='moaner'||SCENARIOS[G.scen].box!=='survey');G.chars.forEach((c,i)=>{c.tr=l[i];if(c.tr==='elder')c.trN=2;if(c.tr==='bull')G.camp.pal+=1;if(c.tr==='moaner')G.morale=-2;lg(`${c.nm}: ${XTRAITS[c.tr].n}. ${XTRAITS[c.tr].x} ${XTRAITS[c.tr].y}`)})}
  if(X1.secrets){const l=shuffle(Object.keys(XSECRETS));G.chars.forEach(c=>{const i=l.findIndex(k=>!XSECRETS[k].own||CHARS[c.k].inv);c.sec=l.splice(i,1)[0]})}}
 // ---------- morning ----------
 function xMorale(){const f=firstC();if(crewIs('artist'))gainDet(f,1);if(trOf('moaner'))push({f:'fn',k:'moan'});

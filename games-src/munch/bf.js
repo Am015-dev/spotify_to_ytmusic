@@ -184,7 +184,7 @@ function xTell(me){if(!UI.xk||UI.xk.gid!==G.gid)UI.xk={gid:G.gid,told:{},cur:nul
   const live=!!G&&!G.winner&&['setup','main','post'].includes(G.phase)&&me>=0&&sideToAct()===me&&P(me).human&&!G.q&&!PB.cur&&!G.les&&!G.tut&&!(typeof tutOn==='function'&&tutOn());
   if(!live)return null;if(K.cur)return K.cur;const vm=validMoves(me);let k=null,x3=null;
   for(const id of P(me).hand){const c=cd(id),kk=xKind(c);if(kk&&XTELL[kk]&&!K.told[kk]&&vm.some(m=>m.card===id)){k=kk;x3=c.x3;break}}
-  if(!k&&G.dun&&!K.told.dungeon){k='dungeon';x3='e'}
+  if(!k&&G.dun&&!K.told.dungeon){k='dungeon';x3=DUN[G.dun].box||'e'}
   if(!k)return null;K.cur={k,x3,ln:G.ln};return K.cur}
 function bfNow(me){const xt=xTell(me);return xt&&BF.pick==null?XTELL[xt.k]:bfLine(me)}
 function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return '';const p=P(s);const mine=me>=0&&s===me&&P(me).human;

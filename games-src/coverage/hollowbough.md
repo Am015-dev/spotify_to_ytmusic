@@ -485,19 +485,25 @@
 | Solo optional | adds: purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
 | Other boxes | combination: book advises no other expansion material with this box | ours: not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js |  |
 
-### River box extras (2019, off: not finished yet): not started
+### River box extras (2019, comes on together with High Water (one tap away, like that box); own switch (Further Upstream, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Cards | 14 | 0 | missing | LIST |
-| Extra keepsakes | 4 | 0 | missing | LIST |
-| Extra forest places | 4 | 0 | missing | LIST |
-| Extra special events | 6 | 0 | missing | LIST |
-| Names and effects of all 14 | None | 0 | not public: searched retailer listings and web search: only the counts are public | LIST |
+| Cards | 14 | 0 | ours: not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js | LIST |
+| Extra keepsakes | 4 | 0 | ours: not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js | LIST |
+| Extra forest places | 4 | 0 | ours: not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js | LIST |
+| Extra special events | 6 | 0 | ours: not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js | LIST |
+| Names and effects of all 14 | None | 0 | ours: not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js | LIST |
+| Ours: secret promises | 0 | 4 | ours: our own piece | OWN |
+| Ours: forest places | 0 | 4 | ours: our own piece | OWN |
+| Ours: special events | 0 | 6 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Needs the river box | adds: more keepsakes, forest places and special events join its piles | missing |  |
+| Needs the river box | adds: more keepsakes, forest places and special events join its piles | ours: not rebuilt: Further Upstream is our own box (more promises, forest places and special events for High Water), tested in waterx-test.js |  |
+| Ours: needs High Water: without it the box is not in the game |  | ours: our own rule | waterx-test.js: needs water |
+| Ours: the new promises, places and events join the piles of the game before they are shuffled |  | ours: our own rule | waterx-test.js: off = nothing of it |
+| Ours: at least 1 of the 4 open special events is one of the new ones |  | ours: our own rule | waterx-test.js: at least 1 new event |
 
 ### The jubilee box (2020, one tap away (All extras): one big box at a time, all of them double the length (The Harvest Fair, our own design in its place)): not started
 
@@ -674,20 +680,29 @@
 | Ours: solo rival stacks a cairn at each Prepare |  | ours: our own rule | ridge-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | ridge-test.js: 10 computer games together with High Water |
 
-### Mountain box extras (2020, off: not finished yet): not started
+### Mountain box extras (2020, on by default with The Bell Ridge; own switch (Ridge Companions, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Find cards | 9 | 0 | missing | LIST |
-| Great beast figures | 3 | 0 | missing | LIST |
-| Worker sets (lizard, owl, mole; 6 each) | 18 | 0 | missing | LIST |
-| Saddles | 4 | 0 | missing | LIST |
-| X8 card 1: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit | 1 | 0 | missing | LIST |
-| The other 2 great beasts and all 9 find cards | None | 0 | not public: searched rules mirrors and web search: listed, never described | LIST |
+| Find cards | 9 | 0 | ours: not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js | LIST |
+| Great beast figures | 3 | 0 | ours: not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js | LIST |
+| Worker sets (lizard, owl, mole; 6 each) | 18 | 0 | ours: looks only: our workers are drawn in the colour of the player, a beast needs no saddle | LIST |
+| Saddles | 4 | 0 | ours: looks only: our workers are drawn in the colour of the player, a beast needs no saddle | LIST |
+| X8 card 1: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit | 1 | 0 | ours: the one beast whose text is public: our Moss Elk takes cards from the discard pile too, with a simpler rule of our own; tested in ridgex-test.js | LIST |
+| The other 2 great beasts and all 9 find cards | None | 0 | ours: not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js | LIST |
+| Ours: great beasts | 0 | 3 | ours: our own piece | OWN |
+| Ours: ledges | 0 | 4 | ours: our own piece | OWN |
+| Ours: songs | 0 | 5 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Needs the mountain box | adds: more find cards and beasts join its piles | missing |  |
+| Needs the mountain box | adds: more find cards and beasts join its piles | ours: not rebuilt: Ridge Companions is our own box (great beasts, more ledges and songs for The Bell Ridge), tested in ridgex-test.js |  |
+| Ours: needs The Bell Ridge: without it the box is not in the game |  | ours: our own rule | ridgex-test.js: needs ridge |
+| Ours: the first cairn a player stacks brings a great beast: pick 1 of those left, three in all |  | ours: our own rule | ridgex-test.js: the pick |
+| Ours: Moss Elk: after the first worker of a season the top 2 cards of the discard pile |  | ours: our own rule | ridgex-test.js: Moss Elk |
+| Ours: Ridge Ram: the first climb of a season costs 2 goods less |  | ours: our own rule | ridgex-test.js: Ridge Ram |
+| Ours: Cloud Goose: after the first worker of a season 1 berry and any 1 good |  | ours: our own rule | ridgex-test.js: Cloud Goose |
+| Ours: the new ledges and songs join their piles before they are shuffled |  | ours: our own rule | ridgex-test.js: off = nothing of it |
 
 ### The railway box (2022, one tap away (All extras): one big box at a time, all of them double the length (The Acorn Line, our own design in its place)): not started
 
@@ -960,25 +975,38 @@
 | Ours: solo rival takes the cheapest wonder at each Prepare |  | ours: our own rule | fog-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | fog-test.js: 6 computer games with all boxes |
 
-### Collector table pieces (2019, off: not finished yet): not started
+### Collector table pieces (2019, no switch: nicer table pieces only, no rule changes): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Metal point tokens (20 of 1, 10 of 3) | 30 | 0 | missing | BOOK |
-| Schemer worker figures | 6 | 0 | missing | BOOK |
-| Occupied tokens with stickers | 20 | 0 | missing | BOOK |
-| Deluxe 8-sided die | 1 | 0 | missing | BOOK |
+| Metal point tokens (20 of 1, 10 of 3) | 30 | 0 | ours: only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody | BOOK |
+| Schemer worker figures | 6 | 0 | ours: only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody | BOOK |
+| Occupied tokens with stickers | 20 | 0 | ours: only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody | BOOK |
+| Deluxe 8-sided die | 1 | 0 | ours: only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Cardboard or wood pieces | replaces: finer pieces only, no rule change | missing |  |
+| Cardboard or wood pieces | replaces: finer pieces only, no rule change | ours: only a nicer table piece, no rule: our counters, workers and the die are drawn on the screen for everybody |  |
 
-### Give-away promo cards (2024, off: not finished yet): not started
+### Give-away promo cards (2024, on by default (Six Stray Cards, our own design in its place)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo cards with their own effect (the rest of 100+ are alternate art) | None | 0 | not public: searched web: a compilation is listed, card list not reachable | LIST |
+| Promo cards with their own effect (the rest of 100+ are alternate art) | None | 0 | ours: not rebuilt: Six Stray Cards is our own box (six single cards), tested in promos-test.js | LIST |
+| Ours: Night Postman | 0 | 1 | ours: our own piece | OWN |
+| Ours: Weathervane | 0 | 1 | ours: our own piece | OWN |
+| Ours: Snail Courier | 0 | 1 | ours: our own piece | OWN |
+| Ours: Seed Library | 0 | 1 | ours: our own piece | OWN |
+| Ours: Choir Cricket | 0 | 1 | ours: our own piece | OWN |
+| Ours: Moon Garden | 0 | 1 | ours: our own piece | OWN |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Deck | adds: a few promo cards have play effects; effects not public | missing |  |
+| Deck | adds: a few promo cards have play effects; effects not public | ours: not rebuilt: Six Stray Cards is our own box (six single cards), tested in promos-test.js |  |
+| Ours: 6 cards join the deck |  | ours: our own rule | promos-test.js: own switch |
+| Ours: Night Postman: 1 card for each red card in your city, at most 3 |  | ours: our own rule | promos-test.js: Night Postman |
+| Ours: Weathervane: any 1 good each time you prepare |  | ours: our own rule | promos-test.js: Weathervane |
+| Ours: Snail Courier: 1 of your workers comes back |  | ours: our own rule | promos-test.js: Snail Courier |
+| Ours: Seed Library: 1 berry and 1 card |  | ours: our own rule | promos-test.js: Seed Library |
+| Ours: Choir Cricket: 1 point token for every 5 cards in your city |  | ours: our own rule | promos-test.js: Choir Cricket |
+| Ours: Moon Garden: 1 point for every 2 cards left in your hand, at most 4 |  | ours: our own rule | promos-test.js: Moon Garden |

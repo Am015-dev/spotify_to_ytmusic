@@ -1,4 +1,40 @@
 {
  "slug": "vinegrave",
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "commit": "656e49e9",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 585,
+   "far": 29,
+   "worst": 1631,
+   "jumps": 58,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 171,
+   "far": 2,
+   "worst": 484,
+   "jumps": 58,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 58,
+  "right": 9,
+  "who": "a fresh reader who saw only the ten pictures"
+ },
+ "emptyTouch": 12.9,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 50,
+  "empty": 2,
+  "decisions": 1680
+ }
 }

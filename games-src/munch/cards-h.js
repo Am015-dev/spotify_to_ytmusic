@@ -1,0 +1,37 @@
+// ---------- Deeper Cellars (h): 20 more dungeons and 8 more kinds of portal, 2 each, as published. Rules: EXPANSION-RULES.md. What each dungeon and portal does is our own. ----------
+// New fields of a dungeon: box = its set, only = 'epic' (with the longer game) or 'short' (takes its place without), weap / hat = a bonus for weapons / headgear in use, loot = more cards for looting the room.
+EXPS.push({k:'h',n:'Deeper Cellars',m:'P',r:'Deeper',d:'20 more dungeons, 8 new portals. Two rooms at once.'});
+XCOPY.h=[];
+(function(){const {c}=SET('h'),p=(pic,ref,pk,n,x)=>c('door',pic,ref,'portal',n,x,{pk,cp:2});
+p('wall','plain','new','The Boring Door','Everyone walks into a new dungeon.');
+p('twins','double','two','The Double Door','Everyone walks into two new dungeons at once. All their rules count.');
+p('hexrotten','return','back','The Door You Just Closed','The last dungeon you left opens again, beside this one.');
+p('water','shower2','cureall','The Fountain Door','Everyone shakes off their curses, then walks into a new dungeon.');
+p('hexgrab','turnstile','left','The Turnstile','Everyone passes a random card to the left. Then a new dungeon.');
+p('halfling','kids','poor','The Children’s Entrance','Everyone below the highest level draws a treasure. Then a new dungeon.');
+p('fishing','home2','home','The Way Back','Only the newest dungeon stays open. You draw a treasure.');
+p('weighted','luck','coin','The Door with a Die','Roll. 1-3: nothing moves. 4-6: a new dungeon opens beside this one.');
+const d=(k,pic,n,tag,x,z)=>{const o=Object.assign({k,n,pic,tag,x,box:'h'},z);o.slot='xh-dun-'+k;DUNS.push(o);DUN[k]=o};
+d('larder','sandwich','The Long Larder','hold 2 more cards','Everyone may hold 2 more cards.',{hand:2});
+d('attic','l8','The Attic, for Some Reason','hold 1 less, +1 treasure','Everyone may hold 1 card less. Every won fight gives 1 extra treasure.',{hand:-1,tr:1});
+d('gymroom','courage','The Weights Room','monsters +3, +1 to run','Every monster is 3 stronger. Everyone has +1 to run away.',{mon:3,run:1});
+d('movers','porter','The Movers’ Hall','+1 Big item, +1 to run','Everyone may carry one extra Big item, and has +1 to run away.',{big:1,run:1});
+d('nursery','hugjuice','The Monster Nursery','monsters -4','Every monster is 4 weaker.',{mon:-4});
+d('morgue','gnawers','The Waiting Room for Ghosts','undead, monsters +1','Every monster is undead. Every monster is 1 stronger.',{undead:1,mon:1});
+d('zoo','duckbill','The Open Zoo','guests, +1 treasure','Anyone may add a monster to any fight. Every won fight gives 1 extra treasure.',{guests:1,tr:1});
+d('chapel','favor','The Quiet Chapel','curses gone','Everyone shakes off their curses on the way in. No other rule.',{enter:'cure'});
+d('hatch','uninvited','The Room of Little Doors','a door card for everyone','Everyone draws a door card on the way in. No other rule.',{enter:'door'});
+d('bank','hexbig','The Friendly Bank','800 gold a level','Selling 800 gold of items buys a level, not 1,000.',{sell:800});
+d('slide','flipflops','The Very Long Slide','+2 to run','Everyone has +2 to run away.',{run:2});
+d('swamp','toads','The Indoor Swamp','-2 to run, +1 treasure','Everyone has -2 to run away. Every won fight gives 1 extra treasure.',{run:-2,tr:1});
+d('stage','sousaphone','The Theatre','helpers +1 level, monsters +2','Helpers go up a level too (never the last one). Every monster is 2 stronger.',{helpup:1,mon:2});
+d('library','nerd','The Silent Library','no helpers, monsters -3','Nobody can help in a fight. Every monster is 3 weaker.',{alone:1,mon:-3});
+d('forge','shinhammer','The Hot Forge','weapons +1','Every weapon in use gives 1 more.',{weap:1});
+d('hats','zaphat','The Hat Shop','headgear +2','Wear any headgear and it gives 2 more.',{hat:2});
+d('junk','hexsock','The Junk Room','loot 2 cards','Loot the room: draw 2 door cards, not 1.',{loot:1});
+d('cloak2','mirrors','The Cloakroom','a treasure on the way out','Everyone draws a treasure on the way out. No other rule.',{leave:'treat'});
+d('barber','hexhen','The Barber of Fate','sexes swapped, wear anything','Everyone changes sex while this is open. Wear any item, allowed or not.',{enter:'sex',leave:'sex',free:1});
+d('throne','title','The Throne of Everybody','epic powers, monsters +2','Everyone has the epic powers, at any level. Every monster is 2 stronger.',{epic:1,mon:2,only:'epic'});
+d('taproom','snackstick','The Taproom','a treasure for everyone','Everyone draws a treasure on the way in. No other rule.',{enter:'treat',only:'short'});
+})();
+Object.assign(SHORTY,{'xh-double':'Two new dungeons at once. All rules count.','xh-return':'The last dungeon you left opens again.','xh-shower2':'All curses gone. Then a new dungeon.','xh-turnstile':'Everyone passes a card left. New dungeon.','xh-kids':'All but the highest draw a treasure. New dungeon.','xh-home2':'Only the newest dungeon stays. Draw a treasure.','xh-luck':'Roll 4 or more: one more dungeon opens.','xe-red':'Only you walk in. The others follow later.'});

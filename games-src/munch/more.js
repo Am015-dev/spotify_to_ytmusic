@@ -20,13 +20,14 @@ const OPS2={
   undual(p,op,src){const z=p.half!=null?'half':p.sup!=null?'sup':null;if(!z)return applyOp(p,['lvl',op[1]||1],src);
     const old=p[z];p[z]=null;discard(old);lg(p.i,`${p.nm} loses ${cname(old)}.`);G.ops.unshift({p:p.i,op:['trim'],src});
     // another such card in the hand may take its place at once
-    const id=p.hand.find(x=>cd(x).sp===(z==='half'?'half':'super'));if(id!=null)choose(p.i,'undual',[`Play ${cname(id)}`,'Let it go'],{k:'undual',p:p.i,id},`Play ${cname(id)} at once and keep what it allows?`)},
+    const id=p.hand.find(x=>cd(x).sp===(z==='half'?'half':'super'));if(id!=null)choose(p.i,'undual',[`Play ${cname(id)}`,'Let it go'],{k:'undual',p:p.i,id},'Play another such card at once?')},
   nocheat(p,op,src){let n=0;for(const e of p.eq.slice())if(e.cheat!=null){n++;const steed=cd(e.id).steed;discard(e.cheat);delete e.cheat;if(steed){loseCard(p,e.id,'only one steed each');continue}if(e.hb&&!hireOK(p,cd(e.id),hires(p)[e.hb-1]))e.hb=0;e.on=false;if(e.hb||!equipWhy(p,e.id))e.on=true;else lg(p.i,`${p.nm} can no longer wear ${cname(e.id)}.`)}
     if(p.hire2!=null){n++;const id=p.hire2;swapHire(p);p.hire=null;const h=p.eq.find(e=>e.hb===1);if(h)loseCard(p,h.id,'it went with the hireling');nextHire(p);discard(id);lg(p.i,`${p.nm} loses ${cname(id)}.`)}
     if(!n)applyOp(p,['lvl',op[1]||1],src);fixBig(p);revalidate(p)},
   // a guest card for several monsters: one more from the hand, as long as the player likes
   guest(p,op,src){const cb=G.cb,ms=p.hand.filter(id=>cd(id).t==='monster');if(!cb||cb.stage==='run'||!ms.length)return;choose(p.i,'guest',ms.concat('That is enough'),{k:'guest',p:p.i,n:op[1],src},'Send in one more monster?')},
-  bareOr(p,op,src){const t=p.race.concat(p.cls);if(!t.length)return applyOp(p,['lvl',op[1]||1],src);choose(p.i,'trait',t,{k:'trait',p:p.i},'Choose a race or class to lose.')},
+  bareOr(p,op,src){const t=p.race.concat(p.cls);if(!t.length)return applyOp(p,['lvl',op[1]||1],src);choose(p.i,'trait',t,{k:'trait',p:p.i},'Which race or class goes?')},
+  callsteed(p){const id=G.dd.slice().reverse().find(x=>cd(x).steed);if(id==null)return drawTo(p,'door',1);G.dd.splice(G.dd.lastIndexOf(id),1);p.hand.push(id);lg(p.i,`${p.nm} whistles, and ${cname(id)} comes back.`)},
   rankOr(p,op,src){if(!(p.rank||[]).length)return applyOp(p,['lvl',op[1]||1],src);for(const r of p.rank){discard(r.id);lg(p.i,`${p.nm} loses ${cname(r.id)}.`)}p.rank=[]}
 };
 // ---- Early epic and the boosters of races and classes (p.rank: {id, to = the race or class card}) ----
@@ -38,7 +39,8 @@ const rankSum=(p,f)=>(p.rank||[]).reduce((a,r)=>a+(cd(r.id)[f]||0),0);
 const noHate=(p,v)=>v.b>0&&(p.rank||[]).some(r=>cd(r.id).nohate&&cd(r.to).race===v.race);
 const bare=p=>!p.eq.some(e=>e.on&&cd(e.id).slot==='armor');
 // what race, class and place add to the items
-const traitB=p=>rankSum(p,'b')+(isRace(p,'scale')&&bare(p)?2:0)+(dn('hat',p)&&p.eq.some(e=>e.on&&cd(e.id).slot==='head')?dn('hat',p):0);
+const traitB=p=>rankSum(p,'b')+(isRace(p,'scale')&&bare(p)?2:0)+(dn('hat',p)&&p.eq.some(e=>e.on&&cd(e.id).slot==='head')?dn('hat',p):0)
+  +(steedIds(p).length?hires(p).reduce((a,h)=>a+(h.st||0),0):0)+p.eq.reduce((a,e)=>a+(e.on&&cd(e.id).set&&!curseOff(p,e)?['head','armor','foot'].filter(z=>p.eq.some(x=>x.on&&cd(x.id).slot===z)).length:0),0);
 // cards on the hero beside races, classes and items: for the pictures of the table
 const heroCards=p=>[p.half,p.sup,p.jr].filter(x=>x!=null).concat((p.rank||[]).map(r=>r.id));
 function moreCheck(p,v,note){for(const r of p.rank||[]){note(r.id,'rank'+p.i);if(!p.race.includes(r.to)&&!p.cls.includes(r.to))v.push(`${p.nm}: ${cname(r.id)} belongs to nothing`)}const ks=(p.rank||[]).map(r=>cd(r.id).k);if(new Set(ks).size!==ks.length)v.push(`${p.nm} has the same booster twice`)}
@@ -53,7 +55,7 @@ function roomSteed(p,why,main){if(!isRace(p,'centaur'))return dropSteed(p,why,ma
 function herd(p){if(isRace(p,'centaur'))return;const l=p.eq.filter(e=>cd(e.id).steed&&e.cheat==null).map(e=>({id:e.id,b:cd(e.id).b||0})).concat(p.tame!=null?[{id:p.tame,b:cd(p.tame).tr}]:[]).sort((a,b)=>b.b-a.b);
   for(const x of l.slice(1))if(x.id===p.tame){p.tame=null;kidsGo(p,x.id);discard(x.id);lg(p.i,`${p.nm} loses ${cname(x.id)} (only one steed each).`)}else loseCard(p,x.id,'only one steed each')}
 // Scalefolk: caught while running, an item stays behind like a tail, once a fight
-function tailAsk(p,r){const cb=G.cb,k='tail'+p.i;if(!isRace(p,'scale')||cb.used[k])return false;const pool=itemPool(p,'any');if(!pool.length)return false;cb.used[k]=1;choose(p.i,'tail',pool.concat('No'),{k:'tail',run:cb.runs.indexOf(r)},'Caught! Leave an item behind like a tail and get away?');return true}
+function tailAsk(p,r){const cb=G.cb,k='tail'+p.i;if(!isRace(p,'scale')||cb.used[k])return false;const pool=itemPool(p,'any');if(!pool.length)return false;cb.used[k]=1;choose(p.i,'tail',pool.concat('No'),{k:'tail',run:cb.runs.indexOf(r)},'Caught! Leave an item and get away?');return true}
 Object.assign(CONT,{
   undual:(c,v)=>{if(!/^Play/.test(v))return;const p=P(c.p);p.hand.splice(p.hand.indexOf(c.id),1);playDual(p,c.id)},
   guest:(c,v)=>{const p=P(c.p);if(typeof v!=='number')return;p.hand.splice(p.hand.indexOf(v),1);inPlay(v);lg(p.i,`${p.nm} sends in ${cname(v)} as well, level ${cd(v).lvl}.`);fx('monster',v);enterMonster(v,p.i,false);reopen();if(c.n>1)G.ops.unshift({p:p.i,op:['guest',c.n-1],src:c.src})},
@@ -68,6 +70,9 @@ const together=(a,b)=>behind(a)===behind(b);
 function dnOld(f){let v=0;for(const k of G.split.keys){const w=DUN[k][f]||0;if(!DUN1.includes(f))v+=w;else if(!v)v=w}return v}
 function follow(p){const s=G.split;if(!s||!s.who.includes(p.i))return;s.who.splice(s.who.indexOf(p.i),1);lg(p.i,`${p.nm} follows into the new dungeon.`);for(const k of s.keys)dunEffect(DUN[k].leave,[p]);for(const k of dunKeys())dunEffect(DUN[k].enter,[p]);
   if(!s.who.length){G.dunX.push(...s.keys);G.split=null;lg(-1,'The party is together again.')}topWins()}
+// what one hero sees: the dungeons of the place they are in (the newest first)
+const viewKeys=p=>behind(p)?G.split.keys:dunKeys();
+const viewDun=p=>behind(p)?DUN[G.split.keys[0]]||null:dunNow();
 function soloDoor(p){const k=dunDraw();if(!k)return;const sp=G.split;if(sp)for(const i of sp.who.slice())if(G.split)follow(P(i));
   const old=dunKeys(),who=alive().filter(o=>o!==p).map(o=>o.i);G.xd=G.xd||[];if(!G.xd.includes(k))G.xd.push(k);G.split={keys:old,who};for(const d of old)dunEffect(DUN[d].leave,[p]);G.dun=k;G.dun2=[];fx('dungeon',k);
   lg(-1,`New dungeon: ${DUN[k].n}. ${DUN[k].x}`);lg(p.i,`Only ${p.nm} is there. The others follow on their own turn: no help and no trade until then.`);dunEffect(DUN[k].enter,[p]);topWins()}

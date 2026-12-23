@@ -122,30 +122,49 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x7: Hooves and Scales
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+10 rows need pictures. Prompts ready: 88. Pictures in: 0. Prompt cards: `xg-again2`, `xg-ancestors`, `xg-ants`, `xg-ball`, `xg-beam`, `xg-berries`, `xg-blanket`, `xg-board`, `xg-both`, `xg-bridle`, `xg-bumper`, `xg-butter`, `xg-campfire`, `xg-carriage`, `xg-caveman`, `xg-centaur`, `xg-cherub`, `xg-cocoa`, `xg-counting`, `xg-crop`, `xg-cubicle`, `xg-drain`, `xg-early2`, `xg-ember`, `xg-express`, `xg-famous`, `xg-fans`, `xg-feeling`, `xg-figures`, `xg-films`, `xg-flaps`, `xg-fur2`, `xg-gecko`, `xg-glow2`, `xg-goat`, `xg-grumpy`, `xg-half`, `xg-hay2`, `xg-head2`, `xg-heir`, `xg-hobby`, `xg-horn`, `xg-horsehead`, `xg-hundred`, `xg-jumper`, `xg-keyring`, `xg-laces`, `xg-leaky`, `xg-lodger`, `xg-meeting`, `xg-newt2`, `xg-nightmare`, `xg-obtuse`, `xg-old`, `xg-onehorn`, `xg-opera`, `xg-ordinary`, `xg-other`, `xg-palm`, `xg-papers`, `xg-party2`, `xg-plumes`, `xg-porter2`, `xg-post`, `xg-quilt2`, `xg-racket`, `xg-ram`, `xg-rear`, `xg-rightangle`, `xg-ring`, `xg-rockstar`, `xg-scale`, `xg-scales2`, `xg-set`, `xg-shoes`, `xg-slipper`, `xg-smoker`, `xg-sofa`, `xg-stable`, `xg-star`, `xg-stew`, `xg-swamp`, `xg-syrup`, `xg-tea`, `xg-thumbs`, `xg-torch2`, `xg-whistle`, `xg-wild2`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Door cards | 77 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Treasure cards | 35 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Copies of cards from the base box and earlier sets | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Centaur and Scalefolk cards | 14 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Titles for races and classes | 9 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Curses | 14 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | Steeds | 4 |  | ours |
+| ? | Hirelings | 4 |  | ours |
+| **FLOW** | Monster boosts | 5 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Monsters | 23 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Boosters for steeds | 4 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Level cards | 6 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Items, one-shots and other treasures | 23 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | All cards of the set | 112 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x8: Deeper Cellars
 
-0 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 29. Pictures in: 0. Prompt cards: `xh-double`, `xh-dun-attic`, `xh-dun-bank`, `xh-dun-barber`, `xh-dun-chapel`, `xh-dun-cloak2`, `xh-dun-forge`, `xh-dun-gymroom`, `xh-dun-hatch`, `xh-dun-hats`, `xh-dun-junk`, `xh-dun-larder`, `xh-dun-library`, `xh-dun-morgue`, `xh-dun-movers`, `xh-dun-nursery`, `xh-dun-slide`, `xh-dun-stage`, `xh-dun-swamp`, `xh-dun-taproom`, `xh-dun-throne`, `xh-dun-zoo`, `xh-home2`, `xh-kids`, `xh-luck`, `xh-plain`, `xh-return`, `xh-shower2`, `xh-turnstile`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | Dungeons | 20 |  | not public |
-| ? | Portals (8 kinds, 2 each) | 16 |  | not public |
+| ? | Dungeons | 20 |  | ours |
+| ? | Portals (8 kinds, 2 each) | 16 |  | ours |
+| **FLOW** | All cards of the set | 36 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x9: Tooth and Fossil
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+8 rows need pictures. Prompts ready: 90. Pictures in: 0. Prompt cards: `xi-amber`, `xi-arms`, `xi-aunt3`, `xi-babies`, `xi-backwards`, `xi-behind`, `xi-bigfeet`, `xi-bighead`, `xi-bill`, `xi-bitey`, `xi-bookdino`, `xi-boom`, `xi-box2`, `xi-branch2`, `xi-camo`, `xi-cave`, `xi-cellar`, `xi-choir`, `xi-climb`, `xi-colada`, `xi-comet`, `xi-costume2`, `xi-curl`, `xi-die3`, `xi-digger`, `xi-dire`, `xi-docile`, `xi-dome`, `xi-eater`, `xi-eggs`, `xi-evolve`, `xi-extinct`, `xi-four`, `xi-graa`, `xi-hair2`, `xi-horn2`, `xi-horns2`, `xi-hostile`, `xi-house`, `xi-inflate`, `xi-joke2`, `xi-juice`, `xi-junior2`, `xi-kid`, `xi-king`, `xi-leather`, `xi-lens`, `xi-longneck`, `xi-mammal`, `xi-mean`, `xi-necro`, `xi-pail`, `xi-pink`, `xi-plastic`, `xi-plates`, `xi-plush`, `xi-prints`, `xi-quick`, `xi-rapper`, `xi-rex`, `xi-ring2`, `xi-roar`, `xi-rock`, `xi-skewer`, `xi-skullmace`, `xi-species`, `xi-spiky`, `xi-spine`, `xi-spinebow`, `xi-stilts`, `xi-stone2`, `xi-stones`, `xi-sweet`, `xi-tail`, `xi-tailclub`, `xi-talons`, `xi-tar`, `xi-threehorn`, `xi-tiny2`, `xi-tooth`, `xi-typo2`, `xi-umbrella`, `xi-unknown`, `xi-vine`, `xi-volcano`, `xi-walnut`, `xi-watt`, `xi-wings`, `xi-wishbone`, `xi-worm2`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Door cards | 67 | card picture, 5:7 (Flow 3:4) | not public |
-| **FLOW** | Treasure cards | 45 | card picture, 5:7 (Flow 3:4) | not public |
+| **FLOW** | Copies of cards from the base box and earlier sets | 22 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Curses | 7 | card picture, 5:7 (Flow 3:4) | ours |
+| ? | Steeds | 5 |  | ours |
+| ? | Hirelings | 5 |  | ours |
+| **FLOW** | Monster boosts | 6 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Monsters | 26 | person or creature, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Boosters for steeds and items | 2 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Level cards | 6 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Items, one-shots and other treasures | 33 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | All cards of the set | 112 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x10: Out of Time
 
