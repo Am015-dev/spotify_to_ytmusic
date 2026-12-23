@@ -4055,8 +4055,8 @@
     {
      "what": "Land tiles (each shows 2 of 3 sign types)",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -4065,24 +4065,24 @@
      "rule": "Finished road",
      "change": "Also score signs the road obeys on the next tile (left, straight, right): 1 each if one type, 2 if two, 3 if all three; a road ending on the next tile does not count",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "1 per correct sign on your roads",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small11-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Combinations",
      "change": "None official",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small11-test.js",
      "source": "BOOK"
     }
    ]
