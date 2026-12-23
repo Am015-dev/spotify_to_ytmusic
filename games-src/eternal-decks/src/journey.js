@@ -10,7 +10,7 @@
   var CA = window.CAMPAIGN;
   function chapterSeed() { return (Date.now() % 100000) + 1; }
   if (window.GXC && CA) GXC.init({
-    game: 'eternal-decks', data: CA,
+    game: 'eternal-decks', data: CA, portrait: function (who) { var m = { wren: 'happy', dark: 'sleep', tide: 'grump' }[who]; return m ? 'media/sl-' + who + '-' + m + '.webp' : null; },
     startChapter: function (def) {
       var s = def.setup || {}; EDJ.mode = 'journey'; U.nosave = true; U.noAI = false; hideTitle();
       var g = ED.newGame({ seed: chapterSeed(), players: s.players || 2, prisms: s.prisms, favors: s.favors, level: s.level, gentle: s.gentle });
