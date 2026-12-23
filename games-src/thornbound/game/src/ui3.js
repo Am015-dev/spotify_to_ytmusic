@@ -120,7 +120,7 @@ function thumbFor(m){if(G.q&&G.q.kind==='sirens')return '';if(m.id!=null&&m.id>=
 const pbtn=(m,txt,pulse)=>'<button class="btn pri'+(pulse?' pulse':'')+'" data-a="mv" data-k="'+esc(m.k)+'">'+esc(trim8(String(txt).trim().split(/\s+/)))+'</button>';
 function recBtnText(m){const k=G.q.kind;if(!m)return '';
   if(k==='bid')return 'Bid '+cinfo(m.id).name+' ('+cinfo(m.id).strength+')';
-  if(k==='herald')return 'Herald to '+LOCN[LK(m.loc)];
+  if(k==='herald')return 'Herald to '+LOCN[LK(m.loc)];if(k==='beast')return 'Creature to '+LOCN[LK(m.loc)];
   if(k==='place')return 'Play '+cinfo(m.id).name+' ('+cinfo(m.id).strength+') at '+REG[m.r].replace('The ','');
   if(k==='tie')return m.pass?'Pass':'Play '+cinfo(m.id).name;
   if(k==='location')return 'Claim '+LOCN[LK(m.loc)];
@@ -175,7 +175,7 @@ function renderMain(){const el=$('#main'),ft=$('#act');if(!el||!ft)return;const 
 function moreCue(){const el=$('#main');if(!el)return;const on=el.scrollHeight>el.clientHeight+8&&el.scrollTop+el.clientHeight<el.scrollHeight-8;el.classList.toggle('more-below',on)}
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='main')moreCue()},true);
 function menuTitle(q){const ph=menuPhase(q);if(ph==='Day')return G.clash?'Before the Clash in '+REG[G.clash.r]:'Day';return ph?'Your options this '+ph:'Your options'}
-const QNAME={advMull:'A new hand?',advPick:'Your first Kingdom Card',advOcc:'Under the card',discardPick:'Discard a card',discardDown:'Too many cards',applause:'Set the turn order',flank:'Flank',castle:'Govern',wilderness:'Journey',siteBuy:'Spend Lore',ossuary:'Ash Heap bonus',shrine:'Wishing Well bonus',harvest:'The Favour',rally:'Rally',retreat:'Retreat',ambushCard:'Ambush',occupier:'Choose the occupier',solWell:'Wishing Well',solTorn:'Torn Coats',solTorn2:'Torn Coats',sol11:'Whispering Leaves',sol15:'Black Night',sol21:'Fair Wind',sol28:'Graft 28',slot:'Choose a slot',placeRegion:'Choose a region',placeLoc:'Choose a location',journeyDest:'Journey',brine:'Cards Come Home',edict:'A Tactic',relics:'Purse Council',order:'Turn order'};
+const QNAME={beast:'Place your creature',visit:'Visit or reward?',market:'Take a road card',marketSlot:'The Market is full',advMull:'A new hand?',advPick:'Your first Kingdom Card',advOcc:'Under the card',discardPick:'Discard a card',discardDown:'Too many cards',applause:'Set the turn order',flank:'Flank',castle:'Govern',wilderness:'Journey',siteBuy:'Spend Lore',ossuary:'Ash Heap bonus',shrine:'Wishing Well bonus',harvest:'The Favour',rally:'Rally',retreat:'Retreat',ambushCard:'Ambush',occupier:'Choose the occupier',solWell:'Wishing Well',solTorn:'Torn Coats',solTorn2:'Torn Coats',sol11:'Whispering Leaves',sol15:'Black Night',sol21:'Fair Wind',sol28:'Graft 28',slot:'Choose a slot',placeRegion:'Choose a region',placeLoc:'Choose a location',journeyDest:'Journey',brine:'Cards Come Home',edict:'A Tactic',relics:'Purse Council',order:'Turn order'};
 function titleOf(q){if(q.t==='menu'){const ph=menuPhase(q);return ph?ph+' actions':'Your actions'}if(QNAME[q.kind])return QNAME[q.kind];const t=(q.title||'').replace(/^[^:]*:\s*/,'');return t.length>28?'Your choice':t}
 function promptText(q,s){const t=q.title||'';
   switch(q.kind){case 'bid':return 'Pick a secret bid';

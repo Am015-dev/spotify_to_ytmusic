@@ -6,7 +6,7 @@ function bfModel(s,mv,rm){const q=G.q,k=q.kind;const M={s,q,mv,rec:rm,kind:'othe
   for(const m of mv){if(m.id!=null&&m.id>=0)M.use.add(m.id);if(typeof m.v==='number'&&m.v>=0&&m.v<10000)M.use.add(m.v)}
   if(q.t==='menu'){M.kind='menu';M.use=new Set();M.regs=[...new Set(mv.filter(m=>m.t==='act'&&m.a==='supp'&&m.p&&m.p.n===1).map(m=>m.p.r))];M.powers=visibleActs(mv).filter(m=>m.t==='act'&&m.a!=='supp')}
   else if(k==='bid'||k==='bidRes'||k==='place'||k==='tie'||k==='clashOrder')M.kind=k;
-  else if(k==='herald'||k==='location'||k==='sol21'){M.kind=k==='sol21'?'location':k;M.locs=mv.filter(m=>m.loc!=null).map(m=>m.loc)}   // sol21 (Fair Wind): the Locations glow and a tap on one chooses it
+  else if(k==='herald'||k==='location'||k==='sol21'||k==='beast'||k==='lightMove'){M.kind=k==='herald'||k==='location'?k:'location';M.locs=mv.filter(m=>m.loc!=null).map(m=>m.loc)}   // sol21 (Fair Wind): the Locations glow and a tap on one chooses it
   if(M.kind!=='bid'&&M.kind!=='place'&&M.kind!=='tie'&&M.kind!=='other')M.use=new Set();
   // Autumn on the table: the hand cards that can Govern or Journey glow; tap one for its choices (UI.cfg.oldAutumn = the Powers list only)
   if(autOn()&&M.kind==='menu'&&menuPhase(q)==='Autumn'){M.aut=true;for(const m of mv)if(m.t==='act'&&(m.a==='govern'||m.a==='journey')&&m.p&&m.p.id!=null)M.use.add(m.p.id);M.powers=M.powers.filter(m=>m.a!=='govern'&&m.a!=='journey')}
