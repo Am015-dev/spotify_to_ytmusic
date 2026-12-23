@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-23",
+  "game": "perch-and-plume",
+  "title": "Moving eggs works again",
+  "items": [
+   "Comic look for all birds",
+   "Five boxes, with hummingbirds and up to 7 players",
+   "A told journey: The Lesser Smudge, 15 stops",
+   "No more freeze when eggs are moved",
+   "Copied powers follow the book"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "wickdeep",
   "title": "Goals and traps by the book",
   "items": [
@@ -255,17 +268,6 @@
    "Buttons and boards look like fabric",
    "One move happens in one place",
    "A told journey: 30 stops on a quilt"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "perch-and-plume",
-  "title": "Comic birds, five boxes, a journey",
-  "items": [
-   "Comic look for all birds",
-   "Five boxes, with hummingbirds and up to 7 players",
-   "A told journey: The Lesser Smudge, 15 stops"
   ],
   "check": ""
  },
