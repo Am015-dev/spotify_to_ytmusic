@@ -98,7 +98,7 @@ const SETN={
   pl:'Fever',
   };
 const GOODS=['wine','grain','cloth'];
-// the gift cards (switch gi): five of each kind; 'synod', 'sweep' and 'lie' are not offered yet (see giftMoves)
+// the gift cards (switch gi): five of each kind; each kind is offered only when it can do something (see giftOK)
 const GIFTK=['synod','sweep','lie','cash','two'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
@@ -1224,6 +1224,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='fruit')return fruitMoves().concat([{act:'nofruit'}]);
   if(G.step==='gcash')return cashCands(G.cur.p);
   if(G.step==='gtwo')return G.cur.two.map((t,i)=>({act:'gtwo',i})).filter(m=>giftPlaceable(G.cur.two[m.i]));
+  if(G.step==='gsyn')return synodCands(G.cur.p);if(G.step==='gswp')return sweepCands();if(G.step==='glie')return lieCands(G.cur.p);
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
@@ -1280,7 +1281,11 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'nofruit':doNofruit();break;
     case 'gift':doGift(m);break;
     case 'gcash':doGcash(m);break;
-    case 'gtwo':doGtwo(m);break;
+     case 'gtwo':doGtwo(m);break;
+     case 'gsyn':doGsyn(m);break;
+     case 'gswp':doGswp(m);break;
+     case 'glie':doGlie(m);break;
+
 
     case 'land':flyLand(m.s);break;
     case 'sign':doSign(m);break;
@@ -1406,14 +1411,18 @@ function giftPlaceable(t){return legalPlacements(t).length>0||bridgePlacements(t
 // one more tile can be drawn and it fits somewhere (a sleeping wyrm tile is never drawn)
 function giftTwoOK(){const n=nextTile();return n!=null&&!(G.wyr&&TT[n].wyr&&G.wyr.at==null)&&giftPlaceable(n)}
 // the step 'place' offers one open per turn: each kind the seat holds that can do something now
-function giftMoves(){const p=G.cur.p,o=[];for(const k of new Set(P(p).gf)){if((k==='cash'&&cashCands(p).length)||(k==='two'&&giftTwoOK()))o.push({act:'gift',c:k})}return o}
+function giftMoves(){const p=G.cur.p;return [...new Set(P(p).gf)].filter(k=>giftOK(k,p)).map(k=>({act:'gift',c:k}))}
+// a kind can do something now: a follower of his for 'cash' and 'lie', a priory for 'synod', a road with a follower for 'sweep', a tile that fits for 'two'
+function giftOK(k,p){if(k==='cash')return cashCands(p).length>0;if(k==='two')return giftTwoOK();if(k==='synod')return synodCands(p).length>0;
+  if(k==='sweep')return sweepCands().some(m=>figsIn(find(m.r)).some(f=>isFol(f.k)));if(k==='lie')return lieCands(p).length>0;return false}
 // the followers of seat p on a road, town, priory or field (one move per feature and kind)
 function cashCands(p){const o=[],seen=new Set();for(const f of G.figs){if(f.p!==p||!isFol(f.k)||!['C','R','M','F'].includes(G.fd[find(f.s)].ty))continue;const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'gcash',s:f.s,k:f.k})}}return o}
 // opening a card: it goes to the discard; 'cash' asks for a follower, 'two' draws one more tile; then the step goes on
 function doGift(m){const c=G.cur,p=P(c.p);p.gf.splice(p.gf.indexOf(m.c),1);G.gfd.push(m.c);c.gfUsed=1;
   lg(`${p.nm} opens a ${m.c} gift.`,'good');fx('gift',{p:c.p,open:m.c});
   if(m.c==='cash')G.step='gcash';
-  else if(m.c==='two'){c.two=[c.t,drawNext()];G.step='gtwo';lg(`${p.nm} draws one more tile.`)}}
+  else if(m.c==='two'){c.two=[c.t,drawNext()];G.step='gtwo';lg(`${p.nm} draws one more tile.`)}
+  else G.step={synod:'gsyn',sweep:'gswp',lie:'glie'}[m.c];}
 // 'cash': 2 points per follower of any seat on the feature (his own included); the chosen follower goes home
 function doGcash(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&isFol(q.k)),r=find(f.s);
   const pts=2*figsIn(r).filter(q=>isFol(q.k)).length;
@@ -1424,6 +1433,35 @@ function doGcash(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.p===c.p&&q.s===m.s
 function doGtwo(m){const c=G.cur,p=P(c.p),keep=c.two[m.i],other=c.two[1-m.i];c.two=null;c.t=keep;
   if(TT[other].lake&&G.lake==null)G.lake=other;else{const pile=isRiver(other)?G.rstack:G.stack;pile.splice(rnd(pile.length+1),0,other)}
   G.step='place';lg(`${p.nm} keeps “${TT[keep].n}” and puts “${TT[other].n}” back in the bag.`,'good')}
+// 'synod': a follower of his goes to an unfinished priory (shrines too); followers may already stand there, and a priory may take more than one
+const SYNK=['f','big','shw','ph'];   // the followers that may stand on a priory (no abbot, reeve, cart, mason or hog)
+function synodCands(p){const o=[],seen=new Set();
+  for(const k of G.order){const T=G.tiles[k];segsOf(T.t).forEach((s,i)=>{if(s.ty!=='M')return;const g=T.s0+i,r=find(g);if(seen.has(r)||G.fd[r].done||figsIn(r).some(f=>f.k==='abb'))return;seen.add(r);
+    for(const q of SYNK)if(P(p).sup[q]>0)o.push({act:'gsyn',s:g,k:q})})}
+  return o}
+function doGsyn(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.figs.push({p:c.p,k:m.k,s:m.s});
+  lg(`${p.nm}’s synod gift: a ${FIGN[m.k]} goes to the priory.`,'good');fx('fig',G.sk[m.s]);G.step='place'}
+// 'sweep': every unfinished road is listed by its lowest segment; the scoring is that of a finished road (followers go home), but the road stays open
+function sweepCands(){const o=[],seen=new Set();for(let g=0;g<G.par.length;g++){const r=find(g);if(seen.has(r))continue;seen.add(r);const F=G.fd[r];if(F&&F.ty==='R'&&!F.done)o.push({act:'gswp',r:g})}return o}
+function doGswp(m){const c=G.cur,r=find(m.r);
+  lg(`${P(c.p).nm}’s sweep gift scores the road as finished. It stays open.`,'good');
+  completeNow(r);G.fd[r].done=0;   // the followers went home; the road is open again and may be scored later
+  G.step='place'}
+// 'lie': a follower of his moves between a field and a road, town or priory of the same tile (no move between the three; the target may be occupied)
+const LIEK=['f','big','shw','ph'];
+function lieCands(p){const o=[];
+  for(const f of G.figs){if(f.p!==p||!LIEK.includes(f.k))continue;const from=find(f.s),F=G.fd[from],k=G.sk[f.s],T=G.tiles[k];
+    if(!F||F.done||!['C','R','M','F'].includes(F.ty)||!T||(G.wyr&&G.wyr.at===k))continue;
+    // a mason or hog of his stays only with another follower of his on the feature it leaves
+    const left=figsIn(from);if(left.filter(q=>q.p===p&&isFol(q.k)).length===1&&left.some(q=>q.p===p&&(q.k==='bld'||q.k==='pig')))continue;
+    segsOf(T.t).forEach((s,i)=>{const g=T.s0+i,to=find(g),G2=G.fd[to];if(!G2||G2.done||to===from)return;
+      if(!['C','R','M','F'].includes(G2.ty)||(G2.ty==='F')===(F.ty==='F'))return;
+      if(G2.ty==='F'&&(f.pr||figsIn(to).some(q=>q.k==='brn')))return;   // a protected figure stays off fields; no follower on a field with a granary
+      o.push({act:'glie',s:f.s,k:f.k,to:g})})}
+  return o}
+function doGlie(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&LIEK.includes(q.k)),to=G.fd[find(m.to)].ty;
+  const id0=''+f.s+f.k+f.p,spr=G.spr&&G.spr.id===id0;f.s=m.to;if(spr){G.spr.id=''+f.s+f.k+f.p;G.spr.k=G.sk[f.s]}
+  lg(`${p.nm}’s ${FIGN[f.k]} ${to==='F'?'lies down on the field':`stands up in the ${FEAT[to]}`}.`,'good');fx('fig',G.sk[m.to]);G.step='place'}
 
 // ---------- invariants and test hooks ----------
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
@@ -1432,7 +1470,7 @@ function heldOff(pi,k){let n=0;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)
 const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit','flea'];
 function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   // every tile counted exactly once
-  const HOLD={place:1,gcash:1,gtwo:2};const inHand=G.cur?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
+  const HOLD={place:1,gcash:1,gtwo:2,gsyn:1,gswp:1,glie:1};const inHand=G.cur?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
   // tower floors: the players' floors and the floors on the towers add up to the start
   if(G.tow){let s=0;for(const p of G.pl)s+=p.fl;for(const q in G.tow)s+=G.tow[q].h;if(s!==G.flTotal)v.push(`floors ${s} != ${G.flTotal}`)}
   // every figure counted exactly once
