@@ -1,20 +1,20 @@
 {
  "slug": "sunglaze",
- "commit": "468438a2",
+ "commit": "1faab49b",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 330,
-   "far": 1,
-   "worst": 727,
+   "median": 195,
+   "far": 0,
+   "worst": 561,
    "jumps": 51,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 197,
-   "far": 5,
-   "worst": 440,
+   "median": 127,
+   "far": 0,
+   "worst": 277,
    "jumps": 49,
    "scrolled": 0
   }
@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "a stranger (fresh reader, pictures only), 23 Dec; 10 right, three half sure (the word \"kiln\" at \"Send ...\")"
  },
  "emptyTouch": 8.6,
  "random": {

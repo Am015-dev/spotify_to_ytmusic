@@ -62,7 +62,7 @@
   ],
   "line": ".bf-line .bf-say",
   "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
-  "go": ".bf-floor.ok,.bf-line button.big",
+  "go": ".bf-line .bf-flb,.bf-line button.big",
   "can": ".bf-table .bf-t.nofit",
   "pop": ".mbox",
   "mine": "typeof G!=='undefined'&&!!G&&!UI.modal&&!BF.busy&&!!me()",
