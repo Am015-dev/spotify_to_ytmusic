@@ -46,3 +46,6 @@ Pieces: Rift gate tile (1); Rogue wave tile (in the leviathan pile) (1); Rogue w
 
 ## Open points (x1)
 - None that a public source settles. Our own readings are noted row by row in coverage.json.
+
+## x2: one re-roll tile (promo): not built
+- Shuffled into the wake pile. Its holder may discard it to re-roll a die just rolled, at any time, also out of turn; then holds 2 tiles until own turn ends.

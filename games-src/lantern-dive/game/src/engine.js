@@ -341,7 +341,7 @@ function applyStack(G) {
   G.players.forEach((p, i) => { p.hand = st.hands[i].slice(); p.stacks = null; p.pingUsed = 0; p.mem = {}; sortHand(p.hand); });
   G.cap = G.players.findIndex(p => p.hand.includes(L4));
 }
-function nextAttempt(G, o) { if (G.phase !== 'over') return G; G.events = []; startAttempt(G, o || {}); return G; }
+function nextAttempt(G, o) { if (G.phase !== 'over') return G; if (G.result && G.result.free) G.free = (G.free || 0) + 1; G.events = []; startAttempt(G, o || {}); return G; }
 
 // ---------- job selection ----------
 const rem = G => G.tasks.map((t, i) => t.owner < 0 ? i : -1).filter(i => i >= 0);
@@ -563,6 +563,7 @@ function startPlay(G) {
   beginTricks(G);
 }
 function beginTricks(G) {
+  if (G.two && !G.tricks.length) G.st0 = clone(G.players[G.helper].stacks);   // the drone's cards as they lay: hopeless()
   G.phase = 'play'; G.trick = { n: G.tricks.length, lead: G.tricks.length ? G.trick.lead : G.cap, turn: G.tricks.length ? G.trick.turn : G.cap, plays: [], ls: -1, cu: curseAt(G, G.tricks.length) };
   ev(G, { t: 'tricks' });
 }
@@ -626,8 +627,69 @@ function explainText(G, e) {
   const nm = G.players[e.seat].name;
   return 'Trick ' + e.trick + ': ' + nm + (e.how === 'led' ? ' led with ' : ' won it with ') + cn(e.card) + '.';
 }
+// ---------- a failure nobody could have avoided is not counted (rule book, thumb rule for failed attempts) ----------
+// True only when it is PROVEN: with the hands as they lay before the first trick, no way to share out the jobs that this dive allows and no order of
+// play completes them. Everything open is looked through until `budget` steps are used up; not finished by then = it counts, as any other failure.
+// Not looked at (it counts): time ran out, the staged first dive, and the flare the crew did not use.
+function hopeless(G, budget) {
+  if (G.stack || !G.tasks.length) return false;
+  const all = G.tricks.concat(G.trick && G.trick.plays && G.trick.n === G.tricks.length ? [G.trick] : []), H0 = G.players.map(p => p.hand.slice());
+  for (const k of all) for (const p of k.plays) H0[p.s].push(p.c);
+  if (G.two && !G.st0) return false;
+  const list = sharings(G, 1500); if (!list) return false;
+  const left = { n: budget || 40000 }; for (const own of list) if (canWin(G, H0, own, left) !== false) return false;
+  return true;
+}
+// every way the jobs can end up with the divers under the rule of this dive (owners by job), or null: too many to look at
+function sharings(G, max) {
+  if (G.mission.l1) return [G.tasks.map(t => t.owner)];
+  if (G.mission.sel === 'vote') return diverSeats(G).map(s => G.tasks.map(() => s));
+  const S = clone(G); Object.assign(S, { nolog: true, events: [], log: [], phase: 'assign', result: null, offered: false, tasks: G.tasks.map(t => ({ id: t.id, owner: -1, pn: -1 })) }); initAssign(S);
+  const seen = new Set(), out = new Map(), todo = [S];
+  while (todo.length) {
+    const A = todo.pop(), own = A.tasks.map(t => t.owner);
+    if (A.phase !== 'assign') { out.set(own.join(), own); continue; }
+    const c = pending(A)[0];
+    for (const m of assignMoves(A, c)) { const B = clone(A); if (assignApply(B, c, m)) continue; const k = JSON.stringify([B.phase, B.as, B.tasks]); if (!seen.has(k)) { if (seen.size >= max) return null; seen.add(k); todo.push(B); } }
+  }
+  return Array.from(out.values());
+}
+// open cards: can these divers with these jobs still win? true, false, or null when the steps ran out
+function canWin(G, H0, own, left) {
+  const np = G.np, H = H0.map(h => h.slice()), st = G.two ? G.st0.map(x => x.slice()) : null, pl = new Array(40).fill(0), m = G.mission;
+  const S = { np, cap: G.cap, ntr: G.ntr, tricks: [], pl, mission: m, tasks: G.tasks.map((t, i) => ({ id: t.id, owner: own[i], pn: -1 })) };
+  // a job its owner can never do with the cards in hand: no card of the winning value, no Lantern to win with
+  const lost = i => { const t = S.tasks[i], d = TASKS[t.id], h = H[t.owner]; return d.k === 'with' ? !h.some(c => suit(c) < 4 && val(c) === d.v) : d.k === 'wsub' ? !h.some(c => suit(c) === 4) : false; };
+  const check = () => {   // -1 lost, 1 won, 0 open
+    const over = S.tricks.length >= S.ntr; let done = true;
+    for (let i = 0; i < S.tasks.length; i++) { const x = TASKS[S.tasks[i].id].k === 'pred' ? (over ? 1 : 0) : jobStatus(S, i); if (x < 0 || (x === 0 && lost(i))) return -1; if (x === 0) done = false; }
+    if (condBroken(S)) return -1; if (over) return done && !(m.m27 && S.lastCard !== SU5) ? 1 : -1; return done && !m.hold ? 1 : 0;
+  };
+  const go = (lead, plays, ls) => {
+    if (left.n-- <= 0) return null;
+    if (plays.length === np) {
+      const n = S.tricks.length, w = trickWinner(plays, ls, curseAt(G, n)), flip = st ? st.map((x, i) => x[0] < 0 && x[1] >= 0 ? i : -1).filter(i => i >= 0) : [];
+      S.tricks.push({ n, lead, ls, plays: plays.slice(), w, wc: plays.find(p => p.s === w).c }); S.lastCard = plays[np - 1].c; flip.forEach(i => { st[i] = [st[i][1], -1]; });
+      const c = check(), r = c < 0 ? false : c > 0 ? true : go(w, [], -1);
+      flip.forEach(i => { st[i] = [-2, st[i][0]]; }); S.tricks.pop(); return r;
+    }
+    const s = (lead + plays.length) % np, drone = st && s === G.helper; let cards = drone ? st.map(x => x[0]).filter(x => x >= 0) : H[s].slice();
+    if (!plays.length) { if (m.m12) { cards = cards.filter(x => suit(x) !== 0 && suit(x) !== LAN); } } else { const f = cards.filter(x => suit(x) === ls); if (f.length) cards = f; }
+    if (m.m27 && !(S.tricks.length === S.ntr - 1 && plays.length === np - 1)) cards = cards.filter(x => x !== SU5);
+    for (const c of cards) {
+      const k = H[s].indexOf(c), q = drone ? st.findIndex(x => x[0] === c) : -1; H[s].splice(k, 1); pl[c] = 1; if (q >= 0) st[q] = [-2, st[q][1]];
+      const r = go(lead, plays.concat({ s, c }), plays.length ? ls : suit(c));
+      H[s].splice(k, 0, c); pl[c] = 0; if (q >= 0) st[q] = [c, st[q][1]]; if (r !== false) return r;
+    }
+    return false;
+  };
+  return check() < 0 ? false : go(G.cap, [], -1);
+}
+// attempts that count: free ones are taken off
+const tries = G => G.att - (G.free || 0) - (G.result && G.result.free ? 1 : 0);
 function finish(G, ok, why) {
   G.phase = 'over'; G.result = { ok, why: why || '', tasks: G.tasks.map((t, i) => jobStatus(G, i)) };
+  if (!ok && !G.nolog && why !== 'Time ran out.' && hopeless(G)) G.result.free = true;
   // for every failed job say which trick, card and diver broke it; a job that nothing broke stays "not finished" (status 0)
   if (!G.nolog) {
   G.result.det = G.tasks.map((t, i) => (G.result.tasks[i] < 0 && !ok) ? explainText(G, explainJob(G, i)) : '');
@@ -754,7 +816,7 @@ function expire(G) { if (G.phase === 'over' || !G.clock) return false; finish(G,
 // ---------- what a seat may see ----------
 function stripView(G, seat) {
   const v = clone(G); v.rng = 0; v.seed = 0; v.tdeck = G.tdeck.length;  // the order of the job deck is hidden
-  v.tdisc = G.tdisc.length;
+  v.tdisc = G.tdisc.length; delete v.st0;   // st0: the drone's cards before the first trick
   seat = Number.isInteger(seat) && seat >= 0 && seat < G.np ? seat : -1;
   const mine = seat >= 0 ? ctl(G, seat) : -1;     // the Captain also controls the drone
   v.players.forEach((p, i) => {
@@ -792,7 +854,7 @@ function checkInvariants(G) {
   if (G.phase === 'play' && G.cap >= 0 && !G.players[G.cap].hand.length && G.tricks.length === 0) e.push('captain lost lantern 4');
   return e;
 }
-Object.assign(LD, { reminder, curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
+Object.assign(LD, { tries, hopeless, reminder, curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
   validMoves: moves, performMove: (G, m, s) => apply(G, s, m), sideToAct: pending, render_game_to_text: text,
   _: { rnd, shuffle, KIND, tw, ntrOf, startPlay, finish, afterTrick, dealHands, drawTasks, holdsMission, statusAll, doPlay, playable, remVal, remSuit, wonBy, cardsWon, longestRun, startAttempt, TASKS } });
 // the status functions read S.tricks: make G answer to it

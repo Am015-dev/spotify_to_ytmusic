@@ -54,6 +54,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M23 | Basileia: map, heroes and all 96 cards invented; our own comparison listed "the cards and heroes are different: by design, ok" and "0 missing". For two weeks we polished pace, battle and drawing on top of that; the coordinator called gate B "yes" and never checked the board itself (M15 again) | "rules do not apply, it does not feel like the board game at all" (22 Dec 18:24, also said on 11 Dec) | 3.5d: board and cards ARE the rules; every game checked for them |
 | M24 | **The eyes jump around** (Perch & Plume, laptop): what to do was written in the lower right corner, the card to touch lay at the bottom, the lit space at the top, the price in another corner, the result in a box. Every step meant searching the whole screen; that holds the player back more than any rule | "very difficult to follow ... it's very badly placed"; "eyes jump around is restrictive" (22 Dec 20:42) | 4.4c: one place to look per step, measured; part of gate D for every game |
 | M25 | A new look was given out as progress on a game nobody could follow: the coordinator looked at pictures of Perch & Plume's comic look, sent them with "finished" and never played a turn. During the rival's turn my own board was gone, in plain sight | "looks better but the gameplay and tutorials are bad" (22 Dec 20:35) | table, turn and first game before the look (gate order A, B, D before C's polish); no game is called finished before I played two turns of mine and one of the rival's |
+| M26 | Ran the same tests again and again: the quick checks and then the same checks inside the publishing, both sizes after every refresh, old builds only to compare, 100 mixes | "excessively testing the same things is not allowed it's a waste of time and tokens" | 6.13 |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -400,6 +401,18 @@ Report: fixed (frame numbers, rule numbers), not fixed, not looked at, pushed sh
 ```
 Running workers: at +3 min look once for a permission prompt; before archiving check the commits are on origin; the local test server
 stops after 2 h or a restart, check it before asking the owner to test; deploys: see 6.12.
+6.13 **Test once** (owner, 23 Dec 04:30: "excessively testing the same things is not allowed, it's a waste of time and tokens"). This rule beats every older line that asks for more runs.
+- **Same code, same test = not again.** A test that passed on a commit counts until the code it tests changes. The report names the commit; the next reader takes the result from there and does not run it "to be sure".
+- **Only what the change can break.** While working: the one test of the thing I changed. The game's whole test set runs ONE time, at the end, before the push. Text, colour or picture changed: one look, no rules tests, no computer games.
+- **Publishing = one run.** Build, record the pictures, `--deploy` (it has all checks inside). Never `--quick` first. After it: the live page answers with the new file and starts once. No second play-through.
+- **Refresh of localhost:** start only the games that changed, once, on the phone size; the laptop size too only when the table layout changed.
+- **Computer games:** 40 once. More only when the number lies within 5 points of its limit. No new run after a change that cannot move it.
+- **Mixes of extras:** each switch alone, all on, all off, and the pairs the rule book names. No list of every pair, no 100 random mixes; one round of 20 mixes in all.
+- **Taps:** one whole game per size and changed game. An extra gets its own tapped game only when it brings a new kind of touch.
+- **Laws, stranger, checker:** measured once at the end of a job, not before and after when the old number is in `laws.json`. At most two strangers per game. One independent rule check per game; a second only for rules added later.
+- **Known red:** a check that was red before the work is written down once as known; nobody builds the old version again to prove it.
+- **A test failed once for time or load:** run that ONE test again alone, one time. Not the set.
+- Before any run that takes over a minute: what will I do differently if it is red, and is the answer already written somewhere? If nothing, or yes: no run.
 
 ## 7. Suite scores
 **All gameplay and feel scores below are provisional** unless marked: they were given before the rules of 6.3c. Rules audit of all games: RULES-AUDIT-A/B in

@@ -99,6 +99,8 @@ var FORTUNE = [
 // ---- bonus die: six faces (one repeated; which one is repeated is a guess, see rules-notes)
 // the test-tube side of the pots (an option): a second droplet starts on glass 0; every step gives what the next glass shows, at once
 var TUBES = ['', 'ruby', 'vp1', 'B1', 'vp2', 'K1', 'vp2', 'R2', 'vp3', 'P1', 'vp3', 'Y4', 'vp4'];
+// box x1, the Exchange Rack (switch opts.rack; never with the tubes, both use the second droplet): at the end all own chip numbers are divided by the number of the glass
+var RACK = [15, 13, 11, 9, 7, 6, 5, 5, 4, 4, 3, 3, 2];
 var DIE = ['vp1', 'vp1', 'vp2', 'ruby', 'drop', 'orange'];   // guessed: the rules list five outcomes for six faces; the fan tool repeats 1 VP
 var DIE_TEXT = { vp1: '1 victory point', vp2: '2 victory points', ruby: '1 ruby', drop: 'droplet one space', orange: 'a Marrow chip in your bag' };
 
@@ -164,7 +166,15 @@ var X3 = {
   fortune: [
     { id: 'lastdrop', kind: 'blue', name: 'The Last Drop', text: 'Today your essence rises by the number of the last chip in your pot.' },
     { id: 'bestnose', kind: 'blue', name: 'The Best Nose', text: 'Most essence tonight? Roll the bonus die, or fill your flask. Ties all may.' },
-    { id: 'pennyworth', kind: 'purple', both: 1, name: 'A Penny\'s Worth', text: 'You may hand in one aunt\'s penny for any chip you like.' }
+    { id: 'pennyworth', kind: 'purple', both: 1, name: 'A Penny\'s Worth', text: 'You may hand in one aunt\'s penny for any chip you like.' },
+    { id: 'whiteluck', kind: 'blue', name: 'White Luck', text: 'Is the last chip white when you stop? Score its number in points.' },
+    { id: 'softland', kind: 'blue', name: 'Soft Landing', text: 'If your pot explodes today, your essence rises 2 more.' },
+    { id: 'bettertrade', kind: 'blue', name: 'Better Trade', text: 'After you stop, you may swap one coloured 2 or 4 in your pot for another chip of the same number.' },
+    { id: 'pennyback', kind: 'blue', both: 1, name: 'Penny Back', text: 'At the end of the day you get back one penny you paid to an aunt.' },
+    { id: 'givetake', kind: 'purple', name: 'Give and Get', text: 'Pay 1, 2 or 4 rubies for a chip of that number, not purple. Or take 2 rubies.' },
+    { id: 'fullbasket', kind: 'purple', name: 'Full Basket', text: 'Choose: 8 more rat tails, 4 rolls of the bonus die, or 3 droplet steps.' },
+    { id: 'smallgift', kind: 'purple', name: 'Small Gift', text: 'Do you have 2 or more rat tails this morning? Roll the bonus die once.' },
+    { id: 'strongdrop', kind: 'purple', name: 'Strong Drop', text: 'You may move your droplet back 1 space for any 2-chip, or 2 spaces for any 4-chip.' }
   ]
 };
 BOOKS.T[3] = { price: [11], eff: 't3', title: 'Distiller\'s bell', text: 'It moves 1. After the brew it brings 1 more essence, on top of its colour.' };
@@ -177,7 +187,7 @@ CF.DATA = {
   game: 'Cauldron Fair', rounds: 9, limit: 7, maxPlayers: 4, LAST_CHIP: 52, SPOON: 53, TRACK_LEN: 54,
   COINS: COINS, VP: VP, RUBY: RUBY, RUBY_AT: RUBY_AT,
   COLORS: COLORS, SUPPLY: SUPPLY, START_BAG: START_BAG, SHOP_COLORS: SHOP_COLORS, BOOK_ROUND: BOOK_ROUND,
-  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, CHARS: CHARS, X2: X2, X3: X3,
+  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, RACK: RACK, CHARS: CHARS, X2: X2, X3: X3,
   startRubies: 1, dropletCost: 2, flaskCost: 2, endCoinsPerVp: 5, endRubiesPerVp: 2, extraWhiteRound: 6,
   rubySpend: 2,
   // rat tails on the printed 50-space loop: between n and n+1 for n = 1, 4, 7 and every even n from 10 to 48

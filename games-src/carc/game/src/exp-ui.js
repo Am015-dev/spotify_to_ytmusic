@@ -105,6 +105,9 @@ function xpSvg(n){
     esc:'<path d="M8 58 V26 Q8 8 32 8 Q56 8 56 26 V58" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linejoin="round"/>'+
       '<circle cx="32" cy="34" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M26 42 L38 42 L40 58 L24 58 Z" fill="#2f6fb0" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>',
+    giftbox:sh+'<rect x="14" y="26" width="36" height="30" rx="2" fill="#2f8f4e" stroke="#3a1a10" stroke-width="2"/>'+
+      '<rect x="14" y="20" width="36" height="8" rx="2" fill="#3fa862" stroke="#3a1a10" stroke-width="2"/>'+
+      '<rect x="29" y="20" width="6" height="36" fill="#e0412f"/><path d="M32 20 C24 8 16 14 26 20 M32 20 C40 8 48 14 38 20" fill="none" stroke="#e0412f" stroke-width="3" stroke-linecap="round"/>',
     firework:'<g stroke="#e0412f" stroke-width="3" stroke-linecap="round"><path d="M32 30 V10 M32 30 V50 M32 30 L14 20 M32 30 L50 20 M32 30 L14 40 M32 30 L50 40"/></g>'+
       '<circle cx="32" cy="30" r="4.5" fill="#ffd54a" stroke="#3a1a10" stroke-width="1.2"/>',
     camp:'<path d="M8 58 L32 14 L56 58 Z" fill="#c9a26a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
@@ -165,7 +168,18 @@ function xpSvg(n){
     fruit3:FRD+'<path d="M22 28 Q30 14 34 12 M42 36 Q40 26 34 12" fill="none" stroke="#3a6a2a" stroke-width="2"/><circle cx="22" cy="40" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/><circle cx="42" cy="38" r="9" fill="#b8202a" stroke="#3a1a10" stroke-width="1.6"/>',
     fruit4:FRD+'<ellipse cx="32" cy="34" rx="16" ry="18" fill="#5b5fb8" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 16 Q34 10 40 10" fill="none" stroke="#5a3a20" stroke-width="2"/>',
     fruit5:FRD+'<ellipse cx="32" cy="34" rx="16" ry="16" fill="#f0902e" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V50" stroke="#b0561a" stroke-width="1.6"/>',
-    fruit6:FRD+'<path d="M32 18 C20 18 16 30 18 38 C20 50 46 50 46 38 C48 30 44 18 32 18Z" fill="#e8c930" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V12" stroke="#5a3a20" stroke-width="2"/>'
+    fruit6:FRD+'<path d="M32 18 C20 18 16 30 18 38 C20 50 46 50 46 38 C48 30 44 18 32 18Z" fill="#e8c930" stroke="#3a1a10" stroke-width="1.8"/><path d="M32 18 V12" stroke="#5a3a20" stroke-width="2"/>',
+    // the tunnel (switch tu): a round stone arch with a dark hole
+    tunnel:'<path d="M8 58 V34 C8 14 56 14 56 34 V58 Z" fill="#8a8478" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M16 58 V36 C16 22 48 22 48 36 V58 Z" fill="#2a2420" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M10 34 C12 18 52 18 54 34" fill="none" stroke="#b5ae9f" stroke-width="2.4" stroke-linecap="round"/>'+
+      '<path d="M22 30 V58 M32 26 V58 M42 30 V58" stroke="#6a655a" stroke-width="1.2"/>',
+    // the second river (switch r2): a blue river that forks in two on green
+    river2:'<rect x="0" y="0" width="64" height="64" rx="8" fill="#6fae4f" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
+      '<path d="M32 60 C32 46 32 40 32 34 C32 26 16 22 12 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#3a1a10" stroke-width="10" stroke-linecap="round"/>'+
+      '<path d="M32 34 C36 26 46 24 52 8" fill="none" stroke="#4aa3e0" stroke-width="6" stroke-linecap="round"/>'
   };
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
@@ -872,7 +886,8 @@ function xpAI(m,s,end){
     gold:`${who(s)} lays a gold bar.`,
     fly:`${who(s)} takes off with a glider.`,
     land:`${who(s)} lands.`,
-    rob:`${who(s)} ${m.v!=null?'sends out the robber.':'keeps the robber.'}`
+    rob:`${who(s)} ${m.v!=null?'sends out the robber.':'keeps the robber.'}`,
+    gift:`${who(s)} opens a gift.`,gcash:`${who(s)} opens a gift.`,gsyn:`${who(s)} opens a gift.`,gswp:`${who(s)} opens a gift.`,glie:`${who(s)} opens a gift.`,gtwo:`${who(s)} opens a gift.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
   if(m.act==='gold'&&G&&m.k){const [gx,gy]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,gx*100+50,gy*100+50);placeOverlay()}
@@ -928,20 +943,22 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
+function setupSave(){try{localStorage.setItem('rv_setup2',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
   const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=cap-o.people);
-  const rows=XPBOX.filter(b=>!b.h).map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
-  $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>More players and boxes</h1>
+  const rows=[{k:'river',pic:'meeple',n:'River',t:'12 tiles. A river starts the valley.'},{k:'ic',pic:'meeple',n:'Taverns and basilicas',t:'18 tiles. Taverns, basilicas and a champion.'},{k:'tb',pic:'meeple',n:'Merchants and masons',t:'24 tiles. Goods, a mason and a hog.'},...XPBOX.filter(b=>!b.h)].map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${XNOTYET.includes(b.k)?'Not finished yet. ':''}${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
+  $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>Extras</h1>
+    <p class="sub xpl xline">${xLine(o)}</p><div class="opts"><button type="button" class="opt" data-xs="0" aria-pressed="${!xOn(o).length}">Base box only</button><button type="button" class="opt" data-xs="1" aria-pressed="${XDONE.every(k=>o[k])}">All extras</button></div>
     <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
     <p class="sub xpl">Computer rivals</p><div class="opts">${chips('rivals',rivalVals)}</div>
     <h2 class="xph">Added boxes</h2><div class="xplist">${rows}</div>
     <button class="btn big" data-a="done">Done</button></div></div>`;
   const m=$('#modal');const card=m.querySelector('.xpcard');if(card)card.scrollTop=top;
-  m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
+  m.querySelectorAll('[data-xs]').forEach(b=>b.onclick=()=>{setExtras(b.dataset.xs==='1');showMore(card?card.scrollTop:top)});
+  m.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
   m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x;o[k]=!o[k];setupSave();showMore(card?card.scrollTop:top)});
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
 
@@ -973,6 +990,59 @@ function robPanel(){
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+
+// ---------- gift cards, table side (switch gi): the gift button in the tray, the panel 'gifp', the glow buttons of the gift steps ----------
+const GIFT_NAME={synod:'Synod',sweep:'Road sweeper',lie:'Change of side',cash:'Cash out',two:'Take two'};
+const GIFT_TXT={synod:'Synod: a follower onto any open priory.',sweep:'Road sweeper: score any open road now.',lie:'Change of side: lie down or stand up on the same tile.',cash:'Cash out: a follower comes home, 2 points for each one there.',two:'Take two: draw another tile and choose.'};
+const GIFT_LINE={gcash:'Who comes home?',gsyn:'Which priory?',gswp:'Which road is scored?',glie:'Who changes sides?',gtwo:'Keep one of the two tiles.'};
+function isGiftStep(){return !!G&&!!G.step&&['gcash','gsyn','gswp','glie','gtwo'].includes(G.step)}
+// the gift button: a small round button at the left end of the tray on the seat's own turn, with the count of gifts held
+function giftTray(h){
+  let hg=$('#hgift');
+  const n=G&&G.ex&&G.ex.gi&&G.cur&&myTurn('place')?P(G.cur.p).gf.length:0;
+  if(!n){if(hg)hg.remove();return}
+  if(!hg){hg=document.createElement('button');hg.id='hgift';hg.type='button';hg.addEventListener('click',()=>{UI.giftOpen=!UI.giftOpen;giftPanel()});h.insertBefore(hg,h.firstChild)}
+  hg.setAttribute('aria-label',`Your gifts: ${n}`);hg.innerHTML=`${xpSvg('giftbox')}<b>${n}</b>`;
+  giftPanel()}
+// the gift panel (like the robber's): the held kinds on step 'place' (opened by the gift button), or the two tiles on step 'gtwo'
+function giftPanel(){
+  let p=$('#gifp');
+  const live=!!(G&&G.ex&&G.ex.gi&&G.cur&&!G.over&&!UI.show&&myTurn());
+  const two=live&&G.step==='gtwo'&&!!G.cur.two, place=live&&G.step==='place'&&!!UI.giftOpen&&P(G.cur.p).gf.length>0;
+  if(!two&&!place){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='gifp';p.setAttribute('role','group');p.setAttribute('aria-label','Your gifts');document.body.appendChild(p)}
+  const s=sideToAct();
+  if(two){
+    p.innerHTML=`<h3 class="bzh">Take two</h3><div class="bzbtns">${G.cur.two.map((t,i)=>`<button type="button" class="gfb gft" data-i="${i}" aria-label="Keep this tile">${tileSvg(t,0)}<span>Keep this one</span></button>`).join('')}</div>`;
+    p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>performMove({act:'gtwo',i:+b.dataset.i},s));
+  }else{
+    const ok=validMoves(s).filter(m=>m.act==='gift').map(m=>m.c);
+    const btns=[...new Set(P(s).gf)].map(k=>`<button type="button" class="gfb" data-c="${k}"${ok.includes(k)?'':' disabled'}><span>${esc(GIFT_TXT[k])}</span></button>`).join('');
+    p.innerHTML=`<h3 class="bzh">Your gifts</h3><div class="bzbtns gfcol">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Close</button></div>`;
+    p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(b.disabled)return;UI.giftOpen=false;performMove({act:'gift',c:b.dataset.c},s)});
+    p.querySelector('[data-no]').onclick=()=>{UI.giftOpen=false;giftPanel()}}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+// the glow targets of the gift steps: at most the 9 nearest to the new tile
+function giftItems(){
+  const s=sideToAct(),ms=validMoves(s),out=[];
+  if(G.step==='gcash')for(const m of ms.filter(q=>q.act==='gcash')){const n=2*figsIn(find(m.s)).filter(q=>isFol(q.k)).length;out.push({m,k:G.sk[m.s],l:G.sl[m.s],label:n+(n===1?' pt':' pts'),aria:`Send this follower home for ${n} point${n===1?'':'s'}`})}
+  else if(G.step==='gsyn'){const all=ms.filter(q=>q.act==='gsyn'),kk=all.some(q=>q.k==='f')?'f':(all[0]?all[0].k:null);for(const m of all.filter(q=>q.k===kk))out.push({m,k:G.sk[m.s],l:G.sl[m.s],label:'Priory',aria:'Put a follower on this priory'})}
+  else if(G.step==='gswp')for(const m of ms.filter(q=>q.act==='gswp')){const n=featPoints(G.fd[find(m.r)],true);out.push({m,k:G.sk[m.r],l:G.sl[m.r],label:n+(n===1?' pt':' pts'),aria:'Score this road now'})}
+  else if(G.step==='glie'){const seen=new Set();for(const m of ms.filter(q=>q.act==='glie')){if(seen.has(m.to))continue;seen.add(m.to);const lie=G.fd[find(m.to)].ty==='F';out.push({m,k:G.sk[m.to],l:G.sl[m.to],label:lie?'Lie down':'Stand up',aria:lie?'Lie down here':'Stand up here'})}}
+  const [cx,cy]=unkey(G.cur.k||G.order[G.order.length-1]);   // before the tile of this turn is laid: the last one
+  return out.filter(o=>o.k!=null).map(o=>{const [x,y]=unkey(o.k);return {...o,d:Math.abs(x-cx)+Math.abs(y-cy)}}).sort((a,b)=>a.d-b.d).slice(0,9)}
+function giftSpots(){
+  const on=!!(G&&G.cur&&G.ex&&G.ex.gi&&isGiftStep()&&myTurn());
+  if(!on&&!UI.giftOn)return;
+  UI.giftOn=on;xpClearSpots();if(!on){placeOverlay();return}
+  const s=sideToAct();
+  for(const o of giftItems()){const [wx,wy]=spotWorld(o.k,o.l);xpGlowBtn(o.m,s,wx,wy,xpSvg('giftbox'),o.label,o.aria,()=>{if(!UI.moved)performMove(o.m,s)})}
+  placeOverlay()}
+// the camera frames the new tile and the glow targets of a gift step
+function giftCam(){
+  if(!G||!G.cur||!myTurn())return;
+  const keys=new Set([G.cur.k||G.order[G.order.length-1],...giftItems().map(o=>o.k)]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 
 // ---------- orchards, table side (switch ex.tr): a small stack of fruit tokens on each tree tile, and the fruit panel on step 'fruit' ----------
 // the stack: the top token's picture and the count left on the tile; no pointer events

@@ -520,26 +520,26 @@
     {
      "what": "Rival lines before the corners",
      "published": 11,
-     "ours": 9,
-     "state": "part",
+     "ours": 11,
+     "state": "in",
      "source": "BOOK, PHOTO",
-     "note": "Cactus Bend: the lines of corners 2 and 3 are hidden in every public picture; ours stand 5 and 6 spaces before the corner"
+     "note": "two of them read from a photo of the board (23 Dec 2026): 5 and 9 spaces"
     },
     {
      "what": "Arrows for automated rivals on Cactus Bend",
-     "published": "unknown",
-     "ours": 6,
-     "state": "part",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
      "source": "BOOK, PHOTO",
-     "note": "spaces 12-18, 34-36, 41 and 42 are hidden in every public picture: no arrow there"
+     "note": "read from a photo of the board (23 Dec 2026)"
     },
     {
      "what": "Press letters on Cactus Bend",
      "published": 5,
      "ours": 0,
-     "state": "part",
+     "state": "not public",
      "source": "BOOK, PHOTO",
-     "note": "its circuit card is in no public picture; event Safety Kerbs uses letter C = the limit 4 corner, counted as on the other cards"
+     "note": "its circuit card is in no public picture (publisher, shops, reviews, two more searches on 23 Dec 2026); event Safety Kerbs uses letter C = the limit 4 corner, counted as on the other cards"
     }
    ],
    "rules": [
@@ -748,11 +748,11 @@
     },
     {
      "what": "Arrows for automated rivals on Dune Ring",
-     "published": "unknown",
+     "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "BOOK, PHOTO",
-     "note": "spaces 22-25 and 30-33 are hidden in every public picture: no arrow there"
+     "note": "photos of the board show no arrows on the spaces that were hidden before (23 Dec 2026)"
     }
    ],
    "rules": [
@@ -1071,38 +1071,39 @@
    "id": "x4",
    "name": "The rivals box",
    "year": 2026,
-   "switch": "not built, not offered",
+   "switch": "on by default (automated rivals in a full race or a season; its sponsor cards in a season)",
    "items": [
     {
      "what": "Automated rival cards (three packs, 12 colours, with stars)",
      "published": 36,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "the rule sheet gives the count only; one product picture shows parts of three cards; reviews, shops, two searches: no list"
+     "ours": 36,
+     "state": "ours",
+     "source": "BOOK, PHOTO",
+     "note": "numbers 9 to 20 once for every colour, corner numbers and stars as on nine photographed cards; six of the twelve rows are read, how the other six fall together is ours. The list is not public (EXPANSION-RULES.md)"
     },
     {
      "what": "Ability cards",
      "published": 36,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "the rule sheet names the kinds of ability, not which card has what"
+     "ours": 36,
+     "state": "ours",
+     "source": "BOOK, PHOTO",
+     "note": "all abilities of the book; six pairs seen in photos are in; the shares of the other 30 cards are ours. The list is not public"
     },
     {
      "what": "Sponsor cards",
      "published": 21,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "only one picture, no list"
+     "ours": 21,
+     "state": "in",
+     "source": "BOOK, PHOTO",
+     "note": "three kinds, seven of each; firms are our names"
     },
     {
      "what": "Rival marker cards",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 12,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the names of the two arch-rivals stand in the race info and on their page, instead of a card"
     }
    ],
    "rules": [
@@ -1110,56 +1111,56 @@
      "rule": "One pack of rival cards",
      "change": "six levels made from three packs",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "redline-rally/rivals-test.js: packs of the six levels; stars",
      "source": "BOOK"
     },
     {
      "rule": "Automated rivals get no last-car help",
      "change": "they drive 1 further",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "redline-rally/rivals-test.js: last car",
      "source": "BOOK"
     },
     {
      "rule": "Automated rivals only follow their card",
      "change": "a star gives the ability of the round, or 1 space",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "redline-rally/rivals-test.js: star abilities",
      "source": "BOOK"
     },
     {
      "rule": "All automated rivals are alike",
      "change": "two named rivals get one more ability; in a season the two best ones from race 2 on",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "redline-rally/rivals-test.js: arch-rivals",
      "source": "BOOK"
     },
     {
      "rule": "Automated rivals never slipstream or draft",
      "change": "some abilities allow it: slipstream 2, draft up to 3",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "redline-rally/rivals-test.js: draft, slipstream, reckless, throttle",
      "source": "BOOK"
     },
     {
      "rule": "A full space holds two cars and pushes back",
      "change": "some rivals block a whole space or are never blocked",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "redline-rally/rivals-test.js: impede, nimble",
      "source": "BOOK"
     },
     {
      "rule": "At most 5 automated rivals",
      "change": "up to 12 cars",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "redline-rally/rivals-test.js: up to 12 cars",
      "source": "BOOK"
     }
    ]

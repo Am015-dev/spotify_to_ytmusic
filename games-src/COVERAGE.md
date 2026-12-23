@@ -19,7 +19,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | River (second set) | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Watch keeps and hostages | 2 of 3 | 5 of 6 | 1 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
@@ -58,15 +58,15 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
 | rampart-and-vine | Peasant risings | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Gift cards | 0 of 2 | 0 of 5 | 0 | 0 | 6 | 1 | not started |
+| rampart-and-vine | Gift cards | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Way markers | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | cauldron-fair | The base game | 28 of 30 | 28 of 29 | 0 | 2 | 0 | 1 | incomplete |
-| cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
+| cauldron-fair | The Exchange Rack | 2 of 3 | 3 of 4 | 0 | 0 | 0 | 2 | incomplete |
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
-| cauldron-fair | The Night Distillers | 8 of 10 | 17 of 18 | 1 | 1 | 0 | 1 | incomplete |
+| cauldron-fair | The Night Distillers | 8 of 10 | 18 of 18 | 0 | 1 | 0 | 1 | incomplete |
 | emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
@@ -92,10 +92,10 @@ Things and rules: how many are in with the published number and function. A box 
 | gloamwar | Keepers of the lamps | 14 of 14 | 26 of 26 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | The hidden peoples | 13 of 15 | 17 of 17 | 0 | 0 | 0 | 2 | incomplete |
 | gloamwar | Straight to the Furnace (joke cards) | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
-| gloamwar | The fallen smithy | 6 of 6 | 9 of 10 | 0 | 0 | 0 | 1 | incomplete |
-| gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
+| gloamwar | The fallen smithy | 6 of 6 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
+| gloamwar | The five governors | 6 of 11 | 15 of 16 | 0 | 4 | 0 | 2 | incomplete |
 | gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
-| gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
+| gloamwar | Towers and catapults | 3 of 8 | 6 of 9 | 0 | 4 | 0 | 4 | incomplete |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
 | hoardbreakers | Duskholm (box B) | 21 of 31 | 49 of 51 | 2 | 0 | 7 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
@@ -121,21 +121,21 @@ Things and rules: how many are in with the published number and function. A box 
 | crown-city-smash | Spire pack | 4 of 5 | 6 of 6 | 0 | 1 | 0 | 0 | incomplete |
 | crown-city-smash | Curse pack | 5 of 6 | 7 of 7 | 0 | 1 | 0 | 0 | incomplete |
 | crown-city-smash | Rampage pack | 6 of 7 | 8 of 8 | 0 | 1 | 0 | 0 | incomplete |
-| crown-city-smash | Anniversary crate | 3 of 4 | 0 of 1 | 1 | 0 | 0 | 1 | incomplete |
+| crown-city-smash | Anniversary crate | 4 of 4 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | crown-city-smash | Menace gauge | 4 of 5 | 5 of 5 | 0 | 1 | 0 | 0 | incomplete |
 | crown-city-smash | Mask pack | 5 of 7 | 9 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Brainjack | 11 of 12 | 8 of 9 | 0 | 2 | 0 | 0 | incomplete |
-| crown-city-smash | Stray gifts (later promo cards and monsters) | 1 of 6 | 0 of 1 | 0 | 0 | 0 | 6 | incomplete |
-| lantern-dive | The base game | 31 of 32 | 54 of 58 | 1 | 3 | 0 | 1 | incomplete |
+| crown-city-smash | Stray gifts (later promo cards and monsters) | 8 of 12 | 1 of 2 | 0 | 0 | 0 | 5 | incomplete |
+| lantern-dive | The base game | 31 of 32 | 55 of 58 | 0 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 2 of 2 | 9 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
 | meadowfold | Launch gift set (promo) | 2 of 3 | 2 of 3 | 0 | 2 | 0 | 0 | incomplete |
-| meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| meadowfold | Second picture for one base card (promo) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Refuge tiles (module) | 5 of 5 | 14 of 16 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | New valleys, sides C and D (module) | 4 of 5 | 10 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Echo cards (module) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
-| meadowfold | Second picture for one card (event promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| meadowfold | Second picture for one card (event promo) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | doorkick-dungeon | The base box | 15 of 15 | 219 of 219 | 0 | 0 | 0 | 0 | complete |
 | doorkick-dungeon | Orcs at the Door | 3 of 13 | 6 of 6 | 0 | 10 | 0 | 0 | incomplete |
 | doorkick-dungeon | Songs and Small Folk | 3 of 12 | 7 of 7 | 0 | 9 | 0 | 0 | incomplete |
@@ -177,10 +177,10 @@ Things and rules: how many are in with the published number and function. A box 
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | redline-rally | The base game | 19 of 19 | 46 of 46 | 0 | 0 | 0 | 0 | complete |
-| redline-rally | The rain box | 13 of 16 | 13 of 13 | 3 | 0 | 0 | 0 | incomplete |
-| redline-rally | The tunnel box | 13 of 14 | 12 of 12 | 1 | 0 | 0 | 0 | incomplete |
+| redline-rally | The rain box | 15 of 16 | 13 of 13 | 0 | 0 | 0 | 1 | incomplete |
+| redline-rally | The tunnel box | 14 of 14 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | redline-rally | The gravel box | 13 of 13 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
-| redline-rally | The rivals box | 0 of 4 | 0 of 7 | 0 | 0 | 8 | 3 | not started |
+| redline-rally | The rivals box | 1 of 4 | 7 of 7 | 0 | 3 | 0 | 0 | incomplete |
 | redline-rally | Promo circuits and cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
 | short-fuse | The base game | 93 of 101 | 34 of 41 | 0 | 11 | 0 | 4 | incomplete |
 | short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
@@ -189,7 +189,7 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
 | short-fuse | Upright wires and end wires kit | 4 of 19 | 11 of 15 | 1 | 4 | 0 | 14 | incomplete |
 | stitchwise | The base game | 12 of 16 | 21 of 23 | 0 | 6 | 0 | 0 | incomplete |
-| stitchwise | The button box (cosmetic promo) | 0 of 4 | 0 of 1 | 0 | 0 | 5 | 0 | not started |
+| stitchwise | The button box (cosmetic promo) | 4 of 4 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The paper rival (solo cards) | 5 of 6 | 25 of 27 | 0 | 3 | 0 | 0 | incomplete |
 | thornbound | The base game | 27 of 29 | 41 of 42 | 0 | 3 | 0 | 0 | incomplete |
@@ -251,10 +251,10 @@ Things and rules: how many are in with the published number and function. A box 
 | wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | The base game | 14 of 15 | 46 of 47 | 0 | 2 | 0 | 0 | incomplete |
-| wildmark | Rare Visitors (small card pack) | 1 of 3 | 3 of 4 | 1 | 0 | 0 | 2 | incomplete |
-| wildmark | Two Strangers (two cards) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
-| wildmark | Waymarks (the big box) | 9 of 11 | 30 of 31 | 3 | 0 | 0 | 0 | incomplete |
-| wildmark | Far Waymarks (small card pack) | 0 of 2 | 0 of 1 | 3 | 0 | 0 | 0 | incomplete |
+| wildmark | Rare Visitors (small card pack) | 1 of 3 | 5 of 5 | 0 | 0 | 0 | 2 | incomplete |
+| wildmark | Two Strangers (two cards) | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
+| wildmark | Waymarks (the big box) | 9 of 11 | 31 of 31 | 0 | 0 | 0 | 2 | incomplete |
+| wildmark | Far Waymarks (small card pack) | 2 of 4 | 1 of 1 | 0 | 0 | 0 | 2 | incomplete |
 | nebula-aces | The base game | 12 of 14 | 45 of 46 | 0 | 1 | 0 | 2 | incomplete |
 | nebula-aces | Wave 1 | 11 of 13 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 2 | 14 of 16 | 7 of 7 | 0 | 1 | 0 | 1 | incomplete |

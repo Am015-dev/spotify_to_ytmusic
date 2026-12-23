@@ -473,7 +473,7 @@
    "id": "x1",
    "name": "The first expansion: Strange Season",
    "year": 2025,
-   "switch": "one switch for each of its 7 parts, off by default",
+   "switch": "one switch for each of its 7 parts, on by default (the Long Table with 3 or 4 players and without the Bramble)",
    "offered": true,
    "items": [
     {

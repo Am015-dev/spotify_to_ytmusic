@@ -338,3 +338,9 @@ body #t2zoom .zc:has(.sttab) { width: min(860px, 94vw) !important; max-width: no
 @media (min-width: 700px) { .sttab .strow.two { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
 .kpq #kpGo, .sttab #stGo { position: sticky; bottom: 0; }
 @media (orientation: landscape) and (max-height: 520px) { #phSheet #dkAim.coach { padding: 3px 10px; font-size: 14px; line-height: 1.1; } }
+html body.gwp #t2tray .t2d.gvd { box-shadow: 0 0 0 3px #7a4fb0, 0 3px 0 #4a2a78 !important; border-radius: 50% !important; }
+@media (orientation: portrait) {   /* a move without a die stands beside "Wait" and "A plan?", not under them */
+  html body.gwp.dkfull #phSheet:has(#dkSide:not([hidden])) #twActs.lone { right: 84px; } html body.gwp.dkfull #phSheet:has(#dkSide:not([hidden])):has(#twActs.lone) #t2mat { padding-right: 184px; }
+  html body.gwp.dkfull #phSheet:has(#dkSide:not([hidden]) [data-h=wait]) #twActs.lone { right: 160px; } html body.gwp.dkfull #phSheet:has(#dkSide:not([hidden]) [data-h=wait]):has(#twActs.lone) #t2mat { padding-right: 252px; }
+  html body.gwp.dkfull #phSheet:has(#dkPhase .seats) #twActs.lone { top: 54px; }
+}

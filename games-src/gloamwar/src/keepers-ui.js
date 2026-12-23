@@ -5,7 +5,7 @@ DICE.SHORT.D.Q = DICE.SHORT.G.Q = 'draw a card'; DICE.SHORT.G.B = 'wake, lead it
 KUI.lampN = function (k) { return 'The Lamp of ' + (k === 'third' ? CHARS.orrin.short : SPNAME[k]); };
 KUI.who = function (G, c) { var f = c === 'orrin' ? G.form.orrin === 'third' : isAlt(G, c); return f && FORMTEXT[c] ? FORMTEXT[c] : c === 'marshal' && isChief(G) ? FORMC.chief : c === 'voice' && isOldVoice(G) ? FORMC.old : null; };
 function charText(G, c, beside) { var x = G.sp && KUI.who(G, c); return x ? x.out : beside && CHARS[c].guide ? CHARS[c].guide : CHARS[c].out; }   // what this person does, in the form he has now
-function champs(G) { return G.sp ? MINIONS.concat('below', 'vardas') : MINIONS; }
+function champs(G) { var l = G.sp ? MINIONS.concat('below', 'vardas') : MINIONS; return G.gv ? l.concat(CAPT) : l; }
 KUI.label = function (m) {   // [title, what it costs or does, place]; null = not a move of this box
   switch (m.t) {
     case 'sp': return [SPNAME[m.die].replace(/^the /, 'The ') + ': ' + DICE.word(m.f), m.f === 'Y' ? 'It goes to the watch box' : KUI.goes(m.die) ? 'Then this die leaves the game' : DICE.short(UI.side, m.f), null];

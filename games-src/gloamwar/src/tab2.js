@@ -113,7 +113,7 @@ T2.targets = function () {
     else if (a === 'lmove' || a === 'lattack' || a === 'attack') T2.addR(tg, m.from, m, 'from');
     else if (a === 'sortie') T2.addR(tg, m.from, m, 'atk');
     else if (a === 'dip') { tg.nat[m.n] = { m: m }; if (!T2.has('nations')) T2.addR(tg, T2.capOf(m.n), m, 'nat'); }
-    else if (a === 'recruit') recruitSpots(G, me, 'r').concat(recruitSpots(G, me, 'e'), recruitSpots(G, me, 'l')).forEach(function (r) { if (!(tg.r[r] || []).some(function (x) { return x.kind === 'rec'; })) T2.addR(tg, r, m, 'rec'); });
+    else if (a === 'recruit') recruitSpots(G, me, 'r').concat(recruitSpots(G, me, 'e'), recruitSpots(G, me, 'l'), G.sg ? sgOpts(G, me, { got: [] }).map(function (o) { return o.rid; }) : []).forEach(function (r) { if (!(tg.r[r] || []).some(function (x) { return x.kind === 'rec'; })) T2.addR(tg, r, m, 'rec'); });
     else if (a === 'hero' || a === 'minion') T2.addR(tg, m.to, m, 'hero');
     else if (a === 'draw') tg.deck[m.d.slice(1)] = { m: m };
     else if (a === 'card') tg.card[m.c] = { m: m };
@@ -499,6 +499,7 @@ T2.movesOf = function (ents) { var out = []; ents.forEach(function (e) { if (e.k
 T2.sum1 = function (e) {   // one log line in the player's words (<= 9 words), or '' to skip it
   var me = T2.me(), x = String(e.x || ''), who = e.s === me ? 'You' : e.s ? T2.rival() : '', whose = e.s === me ? 'Your' : T2.rival() + '\'s', tail = function (re) { var m = x.match(re); return m ? m[1].replace(/\s*\(.*\)$/, '') : ''; };
   switch (e.k) {
+    case 'gov': case 'govlost': return T2.w9(x.split('. ')[0], 'Something happened to a governor'); case 'engine': case 'deed': return T2.w9(x.split(': ')[0], 'Something happened at a siege');
     case 'move': return whose + ' army marched to ' + tail(/→ (.+)$/);
     case 'battle': return who + ' attacked ' + tail(/(?:attacks|walls of|sallies out at) (.+)$/);
     case 'round': var m = x.match(/: (Empire|Night Court) (\d+) hits?, (Empire|Night Court) (\d+)/); if (!m) return ''; var mine = me === 'D' ? 'Empire' : 'Night Court', a = m[1] === mine ? m[2] : m[4], b = m[1] === mine ? m[4] : m[2]; return 'Battle round: you hit ' + T2.num(a) + ', they hit ' + T2.num(b);
@@ -569,7 +570,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
     var legal = actNow && ms.some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); }); if (legal) nLegal++;
-    var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (bestT === 'die' + i && !T2.rolling ? ' pulse' : '') + (!roll && (G.sp && isSp(G, me, i) || PFACE[f]) ? ' spd' : '');
+    var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (bestT === 'die' + i && !T2.rolling ? ' pulse' : '') + (!roll && (G.sp && isSp(G, me, i) || PFACE[f]) ? ' spd' : '') + (!roll && isGov(G, me, i) ? ' gvd' : '');
     return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? ico(FACE_ICON[FACES[me][i % FACES[me].length]], '#1f1812', 40) : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
   }).join('') : '';
   if (roll) dh = dh + '<b class="t2rlab">Tap to roll</b>';   // G3: the roll tray shows pips and says what to do (was a blank slab)

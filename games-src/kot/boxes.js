@@ -35,6 +35,7 @@ function boxStart(p){const c=inCity(p.i);
   if(hasE(p,142)&&others(p).every(q=>q.en<p.en)){gainVP(p,1);cov('evo:142')}
   const o=gifted(p,112);if(o&&p.en>0){loseE(p,1);gainE(o,1);cov('evo:112')}}
 function boxStartQ(p,Q){
+  if(has(p,'gf_secret')&&p.tok.ally===undefined)Q.push(next=>pickAlly(p,next));   /* it came by another way than buying */
   if(has(p,'w_flux'))Q.push(next=>{const t=mimicTargets(p,'flx');if(!t.length){next();return}const on=p.tok.flx&&inPlay(p.tok.flx.id);
     ask(p.i,WTILES2.w_flux.n,'Copy another Keep card?',[{k:'n',l:on?`Keep copying ${CN(p.tok.flx.id)}`:'Not now'},...t.map(x=>({k:x.o+':'+x.id,l:`${CN(x.id)} (${mname(P(x.o))})`,d:CARDS[base(x.id)].x}))],()=>aiMimic(p,t,on),k=>{if(k!=='n')setMimic(p,k,'flx');next()})});
   if(!G.evoOn)return;
@@ -143,7 +144,8 @@ function dropTiles(q){if(q.cards.some(c=>CARDS[base(c)].t==='W')){q.cards=q.card
 function dropToy(q){if(!q.tok.toy)return;G.limbo.splice(G.limbo.indexOf(q.tok.toy),1);G.disc.push(q.tok.toy);delete q.tok.toy}
 const killerOf=q=>{const k=G.tf.by?G.tf.by[q.i]:-1;return k>=0&&P(k).alive&&P(k).hp>0?P(k):null};
 /* cards that keep a monster in the game at 0 hearts; true = saved */
-function boxSave(q){if(G.evoOn&&q.hand.includes(126)){playHand(q,126);q.hp=2;const n=others(q).reduce((a,r)=>{const c=r.cult;r.cult=0;return a+c},0);q.cult+=n;fx(q.i,'DREAMING','heal');lg(q.i,`${mname(q)} is not dead: 2 hearts${n?`, and it steals ${plu(n,'cultist')}`:''}.`);return true}
+function boxSave(q){if(has(q,'gf_undead')&&!q.und){q.und=1;q.vp=maskStars(q);leaveCity(q,'ko');q.hp=maxhp(q);cov('card:gf_undead');fx(q.i,'UNDEAD!','heal');lg(q.i,`${mname(q)} climbs out of its grave: ${q.hp} hearts, no stars, and heart dice do nothing for it any more.`);return true}
+  if(G.evoOn&&q.hand.includes(126)){playHand(q,126);q.hp=2;const n=others(q).reduce((a,r)=>{const c=r.cult;r.cult=0;return a+c},0);q.cult+=n;fx(q.i,'DREAMING','heal');lg(q.i,`${mname(q)} is not dead: 2 hearts${n?`, and it steals ${plu(n,'cultist')}`:''}.`);return true}
   const k=killerOf(q);if(has(q,'gf_pal')&&!q.tok.pal&&k){q.tok.pal=1;q.hp=Math.min(10,maxhp(q));q.vp=maskStars(q);(G.pals=G.pals||[]).push({a:q.i,k:k.i});cov('card:gf_pal');fx(q.i,'SIDEKICK!','heal');lg(q.i,`${mname(q)} becomes the sidekick of ${mname(k)}: 10 hearts, no stars, and they win or fall together.`);return true}
   return false}
 function boxOut(q){const k=killerOf(q);
@@ -155,7 +157,9 @@ function boxOut(q){const k=killerOf(q);
   (G.pals||[]).forEach(x=>{if(x.k===q.i&&P(x.a).alive&&!P(x.a).tok.fallen){const s=P(x.a);s.tok.fallen=1;s.hp=0;cov('pal:fall');lg(s.i,`${mname(s)} falls with ${mname(q)}.`)}});G.pals=(G.pals||[]).filter(x=>x.k!==q.i&&x.a!==q.i)}
 /* a sidekick and its partner win together; the person at the table is named first */
 const palOf=i=>{const x=(G.pals||[]).find(x=>x.a===i||x.k===i);return x?(x.a===i?x.k:x.a):-1};
-function coWin(){const w=+String(G.winner).slice(1)-1,o=palOf(w);if(G.winner==='draw'||o<0||!P(o).alive)return;G.co='P'+(o+1);G.winText+=` ${mname(P(o))} wins with it.`;cov('pal:win');if(P(o).human&&!P(w).human)[G.winner,G.co]=[G.co,G.winner]}
+function coWin(){pairWin();if(G.winner==='draw')return;const w=+String(G.winner).slice(1)-1,own=+String(G.co||'').slice(1)-1,F=alive().filter(p=>p.i!==w&&p.i!==own&&has(p,'gf_secret')&&(p.tok.ally===w||p.tok.ally===own));if(!F.length)return;
+  cov('card:gf_secret:win');G.winText+=` ${F.map(mname).join(' and ')} had secretly chosen ${F.length>1?'the winner':mname(P(F[0].tok.ally))} and win${F.length>1?'':'s'} too.`;const me=F.find(p=>p.human);if(me&&!P(w).human)[G.winner,G.co]=['P'+(me.i+1),G.winner];else if(!G.co)G.co='P'+(F[0].i+1)}
+function pairWin(){const w=+String(G.winner).slice(1)-1,o=palOf(w);if(G.winner==='draw'||o<0||!P(o).alive)return;G.co='P'+(o+1);G.winText+=` ${mname(P(o))} wins with it.`;cov('pal:win');if(P(o).human&&!P(w).human)[G.winner,G.co]=[G.co,G.winner]}
 function palsWin(a){if(a.length!==2||palOf(a[0].i)!==a[1].i)return false;G.winner='P'+(a[0].i+1);G.winText=`Last standing: ${mname(a[0])} and its partner.`;G.phase='over';coWin();lg(-1,G.winText);return true}
 
 /* ---- buying ---- */
@@ -194,20 +198,46 @@ function boxPlay(p,e,done){const E=EVO[e],oth=others(p),F=E.fx;
     case 168:G.tf.cheer=(G.tf.cheer||0)+2;break}
   return false}
 
+/* ---- the seven single gift cards ---- */
+/* Blood Money: hearts pay like energy, never the last one */
+const purse=p=>p.en+(has(p,'gf_blood')?Math.max(0,p.hp-1):0);
+function payCard(p,c,go){const lo=Math.max(0,c-p.en),hi=purse(p)>p.en?Math.min(c,p.hp-1):0,pay=h=>{p.en-=c-h;if(h){p.hp-=h;fx(p.i,'-'+h+'♥','hurt');cov('card:gf_blood');lg(p.i,`${mname(p)} pays ${plu(h,'heart')} for a card.`)}go()};if(hi<1){pay(0);return}
+  ask(p.i,CARDS.gf_blood.n,`The price is ${c}. How do you pay?`,Array.from({length:hi-lo+1},(_,k)=>lo+k).map(h=>({k:String(h),l:h===0?`${c} energy`:h===c?plu(c,'heart'):`${c-h} energy and ${plu(h,'heart')}`})),()=>String(lo),k=>pay(+k),{nocancel:true})}
+/* Night of the Fans: 1 energy keeps everybody safe */
+function hordeEnd(p,next){if(!p.alive||!has(p,'gf_horde')){next();return}const go=()=>{cov('card:gf_horde');lg(p.i,`${mname(p)} lets the fans loose: every monster loses 1 heart.`);hitAll(alive().map(q=>({q,a:1,src:p,kind:'fx'})),()=>{deaths();next()})};if(p.en<1){go();return}
+  ask(p.i,CARDS.gf_horde.n,'Pay 1 energy, or every monster loses 1 heart, you too.',[{k:'y',l:'Pay 1 energy',d:'Nobody loses a heart.'},{k:'n',l:'Do not pay',d:'Every monster loses 1 heart.'}],()=>p.hp<=3||others(p).every(q=>q.hp>p.hp+2)?'y':'n',k=>{if(k==='y'){loseE(p,1);cov('card:gf_horde:pay');lg(p.i,`${mname(p)} pays 1 energy and keeps the fans at home.`);next()}else go()},{nocancel:true})}
+/* Helping Claw: one more roll for a star, asked before anything else happens to the dice */
+function boxTeam(r,Q){others(r).forEach(q=>{if(!has(q,'gf_team'))return;Q.push(next=>{const U=G.tf.team=G.tf.team||{};if(U[q.i]||!q.alive||!has(q,'gf_team')||r.vp-maskStars(r)<1){next();return}U[q.i]=1;
+  ask(q.i,CARDS.gf_team.n,`Offer ${mname(r)} one more roll for 1 star?`,[{k:'y',l:'Offer it'},{k:'n',l:'No'}],()=>r.vp<winAt(r)-3&&!willWound(r,q)?'y':'n',k=>{if(k!=='y'){next();return}
+    ask(r.i,CARDS.gf_team.n,`${mname(q)} offers you one more roll for 1 of your stars.`,[{k:'y',l:'Pay 1 star, roll again'},{k:'n',l:'No, thanks'}],()=>evalDice(r,G.dice)<3?'y':'n',a=>{if(a!=='y'){next();return}
+      loseVP(r,1);gainVP(q,1);cov('card:gf_team');lg(q.i,`${mname(r)} gives ${mname(q)} 1 star for one more roll.`);G.phase='roll';G.step=1;G.rolls=1;UI.banner='One more roll: choose what you keep.';next()})})})})}
+/* Best Friends */
+function shareStar(p,j){const q=P(j);if(!q||!q.alive||q===p||onceUsed('share')||!has(p,'gf_share'))return;useOnce('share');gainVP(p,1);gainVP(q,1);cov('card:gf_share');lg(p.i,`${mname(p)} and ${mname(q)} gain 1 star each.`)}
+/* Kind Trainer: asked at the next calm moment; its own heart does not start it again */
+let COACHING=false;
+function boxHealed(p){if(COACHING)return;others(p).forEach(q=>{if(!has(q,'gf_coach'))return;later(next=>{if(!q.alive||!p.alive||!has(q,'gf_coach')||p.hp>=maxhp(p)){next();return}
+  const full=q.hp>=maxhp(q);ask(q.i,CARDS.gf_coach.n,`${mname(p)} gained hearts. Let it gain 1 more?`,[{k:'v',l:'Yes, and I gain 1 star'},...(full?[]:[{k:'h',l:'Yes, and I gain 1 heart'}]),{k:'n',l:'No'}],()=>p.hp<=2?'n':!full&&q.hp<=5?'h':'v',k=>{if(k==='n'){next();return}
+    COACHING=true;try{heal(p,1);if(k==='v')gainVP(q,1);else heal(q,1)}finally{COACHING=false}cov('card:gf_coach');lg(q.i,`${mname(q)} trains ${mname(p)}: 1 more heart, and ${k==='v'?'a star':'a heart'} for the trainer.`);next()})})})}
+/* Secret Fan Club: the choice stands on my own card only */
+function pickAlly(p,done){if(!p.alive||!others(p).length){done();return}ask(p.i,CARDS.gf_secret.n,'Choose a player. If that player wins, you win too. Nobody sees your choice.',others(p).map(q=>({k:String(q.i),l:`${mname(q)} (${q.vp} ★, ${q.hp} ♥)`})),()=>String(others(p).slice().sort((a,b)=>b.vp+b.hp/2-a.vp-a.hp/2)[0].i),k=>{p.tok.ally=+k;cov('card:gf_secret');lg(p.i,`${mname(p)} secretly chooses a player.`);done()},{nocancel:true})}
+
 /* ---- buttons on my turn ---- */
 function boxActions(p,add,roll,buy){
   if(has(p,'gf_walk'))add('walk','Buy a star',p.en<3,'Moonlight Stroll, 3 ⚡');
+  if(has(p,'gf_share')&&others(p).length)add('share','Share a star',onceUsed('share'),'Best Friends, once a turn');if(has(p,'gf_secret')&&p.human&&P(p.tok.ally))add('ally','Secret player: '+mname(P(p.tok.ally)),true,'if it wins, you win too');
   if(roll&&hasE(p,161))add('tiny','Make two dice 1s',onceUsed('tiny'),evoName(161)+', once a turn');
   if(roll&&p.form==='a')add('beast','Reroll one die',onceUsed('beast'),'on all fours, once a turn');
   if(buy&&p.form)add('form',p.form==='a'?'Stand upright':'Drop to all fours',onceUsed('form')||p.en<1||!!G.tf.bought,p.form==='a'?'1 ⚡: you can buy cards again':'1 ⚡: extra reroll, no buying');
-  if(buy&&p.tok.toy){const c=costOf(p,p.tok.toy);add('toy','Buy '+CN(p.tok.toy),p.en<c||!buyOK(p,p.tok.toy),`kept for you, ${c} ⚡`)}}
+  if(buy&&p.tok.toy){const c=costOf(p,p.tok.toy);add('toy','Buy '+CN(p.tok.toy),purse(p)<c||!buyOK(p,p.tok.toy),`kept for you, ${c} ⚡`)}}
 function boxAct(p,a,pickDie){const roll=G.phase==='roll',buy=G.phase==='buy';switch(a){
   case 'walk':if(has(p,'gf_walk')&&p.en>=3){p.en-=3;gainVP(p,1);cov('card:gf_walk');lg(p.i,`${mname(p)} takes a moonlight stroll (+1 star).`);refresh()}return true;
+  case 'share':if(!has(p,'gf_share')||onceUsed('share'))return true;ask(p.i,CARDS.gf_share.n,'Who gains 1 star with you?',[...others(p).map(q=>({k:String(q.i),l:`${mname(q)} (${q.vp} ★)`})),{k:'n',l:'Not now'}],()=>String(others(p).slice().sort((a,b)=>a.vp-b.vp)[0].i),k=>{if(k!=='n')shareStar(p,+k);refresh()});return true;
+  case 'ally':return true;
   case 'tiny':if(!roll||onceUsed('tiny')||!hasE(p,161))return true;pickDie(evoName(161)+': first die',d=>d.f!=='1',d1=>{d1.f='1';useOnce('tiny');cov('evo:161');refresh();pickDie(evoName(161)+': second die',d=>d.f!=='1',d2=>{d2.f='1';refresh()})});return true;
   case 'beast':if(!roll||onceUsed('beast')||p.form!=='a')return true;pickDie('Reroll one die',d=>!noReroll(d),d=>{d.f=faceOf(d);G.rollId++;useOnce('beast');cov('form:reroll');refresh()});return true;
   case 'form':flipForm(p);refresh();return true;
-  case 'toy':{const id=p.tok.toy,c=id?costOf(p,id):0;if(!buy||!id||p.en<c||!buyOK(p,id))return true;p.en-=c;delete p.tok.toy;G.limbo.splice(G.limbo.indexOf(id),1);if(p.i===G.active)G.tf.bought=true;cov('evo:163:buy');lg(p.i,`${mname(p)} buys “${CN(id)}”, the card it kept.`);
-    acquire(p,id,true,()=>{if(hasE(p,163)&&p.evo.includes(163))toyPick(p,()=>afterBuy(p));else afterBuy(p)});return true}}
+  case 'toy':{const id=p.tok.toy,c=id?costOf(p,id):0;if(!buy||!id||purse(p)<c||!buyOK(p,id))return true;payCard(p,c,()=>{delete p.tok.toy;G.limbo.splice(G.limbo.indexOf(id),1);if(p.i===G.active)G.tf.bought=true;cov('evo:163:buy');lg(p.i,`${mname(p)} buys “${CN(id)}”, the card it kept.`);
+    acquire(p,id,true,()=>{if(hasE(p,163)&&p.evo.includes(163))toyPick(p,()=>afterBuy(p));else afterBuy(p)})});return true}}
   return false}
 /* the form card: once per turn, before buying, 1 energy */
 function flipForm(p){if(G.phase!=='buy'||!p.form||onceUsed('form')||p.en<1||G.tf.bought)return false;p.en--;useOnce('form');if(p.form==='b')goBeast(p);else{p.form='b';cov('form:b');lg(p.i,`${mname(p)} stands upright again.`)}return true}
@@ -218,7 +248,8 @@ function boxEnd(p){if(has(p,'gf_truck')&&G.tf.dealt>=3){gainVP(p,2*has(p,'gf_tru
 Object.assign(EVOV,{71:5,72:3,73:3,74:3,75:3,76:4,77:4,78:4,81:2,82:4,83:3,84:4,85:4,86:4,87:2,88:3,91:3,92:4,93:4,94:3,95:4,96:4,97:3,98:3,101:4,102:4,103:3,104:3,105:3,106:3,107:3,108:2,111:5,112:3,113:3,114:3,115:4,116:4,117:4,118:3,121:3,122:5,123:4,124:4,125:3,126:5,127:4,128:5,131:4,132:1,133:3,134:2,135:3,136:3,137:3,138:3,141:4,142:3,143:3,144:3,145:3,146:3,147:3,148:2,151:4,152:4,153:3,154:3,155:3,156:3,157:2,158:3,161:5,162:4,163:3,164:4,165:3,166:3,167:3,168:4,171:4,172:3,173:3,174:4,175:3,176:3,177:3,178:3});
 const AIWAIT={87:p=>((G.tf.hpGot||{})[p.i]||0)<2,94:p=>((G.tf.enGot||{})[p.i]||0)<3,83:p=>maxhp(p)-p.hp<2,113:p=>maxhp(p)-p.hp<3,178:p=>maxhp(p)-p.hp<2,74:p=>maxhp(p)-p.hp<2&&p.en>=4,153:p=>!others(p).some(q=>q.tok.berserk),154:()=>true,146:p=>p.hp>3&&p.vp<winAt(p)-1,144:p=>!others(p).some(q=>q.hp<=2)&&G.turn<4};
 function boxAiBuy(p){if(has(p,'gf_walk')&&p.en>=3&&(p.vp+Math.floor(p.en/3)>=winAt(p)||p.en>=9)){doAct(p,'walk');return true}
-  if(p.tok.toy&&p.en>=costOf(p,p.tok.toy)&&buyOK(p,p.tok.toy)&&cardValue(p,p.tok.toy)>0){doAct(p,'toy');return true}
+  if(has(p,'gf_share')&&!onceUsed('share')&&others(p).length){const q=others(p).slice().sort((a,b)=>a.vp-b.vp)[0];if(q.vp+1<winAt(q)-1){shareStar(p,q.i);refresh();return true}}
+  if(p.tok.toy&&purse(p)>=costOf(p,p.tok.toy)&&buyOK(p,p.tok.toy)&&cardValue(p,p.tok.toy)>0){doAct(p,'toy');return true}
   if(p.form==='a'&&!onceUsed('form')&&!G.tf.bought&&p.en>=5){doAct(p,'form');return true}
   if(p.form==='b'&&!onceUsed('form')&&!G.tf.bought&&p.en>=1&&p.en<=2&&(hasE(p,158)||hasE(p,156))){doAct(p,'form');return true}
   return false}

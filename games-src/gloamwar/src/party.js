@@ -89,21 +89,22 @@ function mpCanMarch(G, seat, rid, lead) {
 function mpFilter(G, ms) {
   if (G.win || !ms.length) return ms; var seat = seatToAct(G), s = seat[0], p = G.pend, d = p && p.d, own = function (c) { return mpOwns(G, seat, c); };
   var ok = function (m) {
+    if (G.gv && !gvSeat(G, seat, m)) return false;
     switch (m.t) {
       case 'die':
         if (s === 'G' && m.as === 'A' && G.dice.G[m.i] === 'M') { if (seat !== 'G1') return false; }
         switch (m.a) {
           case 'card': var w = own(m.c) && mpCard(G, m.c); if (!own(m.c) || w && w !== seat) return false; if (G.mp.n === 3 && s === 'D') { var bar = false; mpOps(CARD[m.c].eff, function (o) { if ((o.o === 'rec' || o.o === 'atwar') && mpBarN(G, o.nat)) bar = true; }); return !bar; } return true;
           case 'dip': return (m.h || mpSeatOf(G, m.n) === seat) && !mpBarN(G, m.n);
-          case 'recruit': return ['r', 'e', 'l'].some(function (k) { return recruitSpots(G, s, k).some(function (r) { return mpRaise(G, seat, r); }); });
+          case 'recruit': return ['r', 'e', 'l'].some(function (k) { return recruitSpots(G, s, k).some(function (r) { return mpRaise(G, seat, r); }); }) || !!G.sg && sgOpts(G, s, { got: [] }).some(function (o) { return mpLead(G, G.A[o.rid]) === seat; });
           case 'minion': return mpSeatOf(G, m.c) === seat; case 'cult': return seat === 'G2';
           case 'lmove': return mpCanMarch(G, seat, m.from, true); case 'amove': return armiesOf(G, s).some(function (r) { return mpCanMarch(G, seat, r); });
-          case 'attack': case 'lattack': return mpArmyOK(G, seat, 'A', m.from); case 'sortie': return mpArmyOK(G, seat, 'IN', m.from);
+          case 'attack': case 'lattack': return mpArmyOK(G, seat, 'A', m.from); case 'sortie': return mpArmyOK(G, seat, 'IN', m.from); case 'bomb': return mpArmyOK(G, seat, 'A', m.from);
           case 'dropt': return s === 'D' || ['A', 'C'].every(function (t) { return mpHand(G, seat).some(function (c) { return CARD[c].type === t; }); });
         } return true;
       case 'mv': var a = p.h === 'amove' ? free4(G, m.from, d) : G.A[m.from]; return !!a && mpMarch(G, seat, a, m.u) && !mpBar(G, G.A[m.from], m.from);
       case 'atk': return !m.u || mpLead(G, m.u) === seat; case 'eatk': return mpArmyOK(G, seat, 'A', m.from) && (!m.u || mpLead(G, m.u) === seat);
-      case 'rec': return mpRaise(G, seat, m.rid); case 'trim': return mpSeatOf(G, m.n) === seat;
+      case 'rec': return /[tc]/.test(m.k) ? mpLead(G, G.A[m.rid]) === seat : mpRaise(G, seat, m.rid); case 'trim': return mpSeatOf(G, m.n) === seat;
       case 'discard': case 'pdiscard': case 'mpgive': case 'swap': return !m.c || own(m.c); case 'bcard': return !m.c || G.hand[s].indexOf(m.c) < 0 || own(m.c); case 'eplay': return own(m.c) && [null, seat].indexOf(mpCard(G, m.c)) >= 0;
     } return true;
   }, o = ms.filter(ok);

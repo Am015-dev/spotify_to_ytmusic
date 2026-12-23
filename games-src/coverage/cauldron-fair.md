@@ -67,19 +67,20 @@
 | Card that lets you place one of 5 chips after stopping: no risk, no power |  | in | rules-test.js: card Peek and Pick |
 | Days 1 to 8 may also be drawn together |  | ours: a wish of the table; ours does it on the last day only |  |
 
-### The Exchange Rack (2018, not built): not started
+### The Exchange Rack (2018, on by default (never together with the test tubes)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Rack of glasses in the middle of the table, 2 parts, 2 sides | 2 | 0 | missing | LIST |
-| Numbers on the rack: first side 15 (start) down to 2 (end), second side starts at 12 | 2 | 0 | not public: only the first and last number of one side and the start of the other are public; searched: a shop page with the rules, a rules summary, the big game catalogue (refuses automatic reading) | LIST, FORUM |
+| Rack of glasses, 2 parts, first side: 15 13 11 9 7 6 5 5 4 4 3 3 2 | 13 | 13 | in | PHOTO, LIST |
+| A second droplet for each maker (from the base box) | 4 | 4 | in | LIST |
+| Second side of the rack, start 12 | 13 | 0 | not public: only the 12 is known; searched 23 Dec: rules pages of two shops and one player, encyclopedia, shop photo (shows the first side only), three review sites, two catalogues (refuse automatic reading) | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| A droplet step moves the droplet in the pot | adds: or a second droplet of yours one glass to the right on the shared rack | missing |  |
-| Pots may be used on either side | exception: only with the front side of the pots: the test tubes and the rack use the same second droplet | missing |  |
-| End scoring: coins and rubies | adds: side 1: add all numbers of your chips, white too, divide by the number of your glass, that many points more | missing |  |
-| Shopping buys chips only | adds: side 2: coins also buy points, at the price of your glass | missing |  |
+| A droplet step moves the droplet in the pot | adds: or a second droplet of yours one glass to the right on the shared rack | in | x1-test.js: a droplet step goes / several steps / 2 rubies / the last glass |
+| Pots may be used on either side | exception: only with the front side of the pots: the test tubes and the rack use the same second droplet | in | x1-test.js: never together with the test tubes |
+| End scoring: coins and rubies | adds: side 1: add all numbers of your chips, white too, divide by the number of your glass, that many points more, rounded down | in | x1-test.js: end: all own chip numbers / example of the book / the rack points |
+| Shopping buys chips only | adds: side 2: coins also buy points, at the price of your glass | not public: the prices on that side are not public (see above) |  |
 
 ### The Hedge Aunts (2019, on by default): complete
 
@@ -135,7 +136,7 @@
 | Cards that upgrade a chip | exception: never orange | in | x2-test.js: orange 6 is sold and moves 6; orange is never swapped |
 | Test-tube side | combination: "your droplet" in the new books means either droplet | in | x2-test.js: test tubes and aunts together |
 
-### The Night Distillers (2020, off: not finished yet): incomplete
+### The Night Distillers (2020, on by default (the 9 fortune cards that are not public are left out and named in the rules)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -147,13 +148,13 @@
 | Teal book pages: 11, 16, 10, 12 | 4 | 4 | in | BOOK, PHOTO |
 | Teal chips | 30 | 30 | in | BOOK |
 | White chips: 25 x 1, 10 x 2, 5 x 3 | 40 | 0 | ours: the book: they only replace worn chips; nothing wears out here | BOOK |
-| Fortune cards readable in public pictures | 3 | 3 | in | PHOTO |
-| Fortune cards with a text that is not public | 17 | 0 | not public: only the 20 titles are public (10 purple, 10 blue); searched: rule book, three rules sites, two German forums, card compendium, review pictures | FORUM |
+| Fortune cards readable in public pictures | 11 | 11 | in | PHOTO |
+| Fortune cards with a text that is not public | 9 | 0 | not public: their texts are hidden in every picture; searched 23 Dec: rule book, rules sites, 15 review sites in English, German and French with their photos, two shops, card compendium | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Set-up | adds: 3 of 8 patients are drawn; each player picks one of them (the same one is allowed) and lays its essence card on the board | in | x3-test.js: set-up: 3 of 8 patients |
-| Fortune deck of 24 | adds: 20 more cards; those with a hat only with x2, those with a flask only with x3, the others also with the base game alone | part: the 3 cards whose text can be read are in; the rule for the marks works; 17 texts are not public | x3-test.js: fortune deck: the readable |
+| Fortune deck of 24 | adds: 20 more cards; those with a hat only with x2, those with a flask only with x3, the others also with the base game alone | in: the rule for the marks works; the cards themselves are counted above | x3-test.js: fortune deck: the readable / card The Last Drop to card Strong Drop |
 | Colours: seven | adds: a teal book is chosen, any page with any set | in | x3-test.js: Moonbell pages: any page |
 | After brewing comes the scoring | adds: first the essence phase for everybody, exploded or not: marker to 0, then one space for each colour in the pot without white, one for whites exactly 7, one for each exploded neighbour (2 players: at most one) | in | x3-test.js: essence: one space for each colour / essence: whites exactly 7 / essence: also for an exploded |
 | A lower space | adds: you may stop on any lower space before you take the bonus | in: asked only when a lower glass can be worth it: a rat stone just below, or the prizes of patient 5 | x3-test.js: a lower glass may be taken |

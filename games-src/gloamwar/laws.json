@@ -63,5 +63,6 @@
   },
   "how": "tools/war-taps.js with LAW=1: whole wars with boxes on, line to touch (nearest edge of the line) and touch to next touch of the same move. Random: the better of the two sides, 40 wars each. Hint: mean of both sides, 100 wars each"
  },
- "emptyTouch": 11.4
+ "emptyTouch": 11.4,
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }

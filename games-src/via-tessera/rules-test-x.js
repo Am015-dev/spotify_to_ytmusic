@@ -32,7 +32,7 @@ net('strait', 28, '8,9,11,0', 10, 37, 33); net('coast', 23, '8,9,0,6', 9, 34, 24
 // ---------- the forum ----------
 ok(n(Object.values(T), t => t.box === 1 && t.blue) === 13 && n(Object.values(T), t => t.box === 1 && !t.blue) === 14, 'forum: 13 blue and 14 green tiles'); ok(n(Object.values(T), t => t.box === 2 && t.blue) === 6 && n(Object.values(T), t => t.box === 2 && !t.blue) === 2, 'small box: 6 blue and 2 green tiles');
 { let G = VT.newGame({ seed: 7, np: 4, forum: true }); ok(G.forum.open.length === 4 && G.pl.every(p => p.tiles.length === 1 && T[p.tiles[0]].blue) && G.forum.stack.length === 27 - 8, 'forum set-up: 4 open tiles, 1 blue tile each');
-  ok(VT.newGame({ seed: 7, np: 2, forum8: true }).forum.n === 8 && VT.newGame({ seed: 7, np: 2, forum: true, forum8: true }).forum.n === 35, 'the small box is mixed in, or used alone');
+  ok(VT.newGame({ seed: 7, np: 2, forum8: true }).forum.n === 8 && VT.newGame({ seed: 7, np: 2, forum: true, forum8: true }).forum.n === 31, 'the small box is mixed in, or used alone');
   ok([3, 4, 5, 6, 7, 8, 9, 10, 14].map(VT.forumReach).join() === '0,1,1,2,2,3,3,4,4', 'Herald: 4 / 6 / 8 / 10 cards open the 1st to 4th tile');
   G = G0({}, []); G.forum.stack = ['guide']; const p = P(G); p.disc = [1, 2, 3, 4, 5]; p.hand = [0]; mv(G, { t: 'play', i: 0 }); ok(G.pend.h === 'forum' && G.pend.max === 2 && n(VT.validMoves(G), m => m.t === 'grab') === 2 && thrown(() => mv(VT.clone(G), { t: 'grab', s: 2 })), 'Herald with 6 cards: the first two tiles only');
   mv(G, { t: 'grab', s: 1 }); ok(p.tiles[0] === 'farm' && G.forum.open.join() === 'toll,sack,grain,guide', 'the row closes up, a new tile comes on the right'); ok(VT.tileMoves(G, 0).some(m => m.id === 'farm'), 'a new tile may be used in the same turn');

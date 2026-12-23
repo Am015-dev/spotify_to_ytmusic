@@ -140,7 +140,7 @@ function flow(){let n=0;if(G&&G.x&&G.x.ch)TB.x.charmTidy();while(G&&G.phase!=='o
 const pos=s=>G.order.indexOf(s);
 function seatsFrom(list){return list.slice().sort((a,b)=>pos(a)-pos(b))}
 const others=s=>G.order.filter(x=>x!==s);
-// Long Table: allied(a,b) for this Round; foes(s) = the rivals a power of s may choose (never the ally)
+// foes(s) = the rivals a power of s may choose (never the ally)
 const allied=(a,b)=>!!(G.x&&G.x.al)&&G.x.al.some(p=>p.includes(a)&&p.includes(b)&&a!==b),foes=s=>others(s).filter(o=>!allied(s,o));
 const cardsOfSeatActive=s=>{const o=[];for(let r=0;r<NREG;r++)for(const id of G.reg[r].up)if(own(id)===s)o.push(id);return o};
 const regionName=r=>D.RNAMES[r];
@@ -318,7 +318,7 @@ function placeOnSlot(seat,kc,occ,j){const P=G.pl[seat],old=P.ks[j];removeFrom(G.
   if(kc===17)setHS(seat,P.hs+1)}
 function kcLeave(seat,kc){if(isSim(seat))return;if(kc===17){setHS(seat,G.pl[seat].hs-1);enforceHand(seat)}}
 // remove the Kingdom Card in slot j from a player's board. occ: 'hand' | 'disc' ; dest: 'kdisc' | 'burn'
-// takes the Kingdom Card out of slot j (board, Market or garden) and returns {kc,occ}
+// Kingdom Card out of slot j (board, Market, garden)
 function pullKC(seat,j){const P=G.pl[seat];let T;if(j>=20)T={kc:P.gd.splice(j-20,1)[0],occ:null};else if(j>=10){T={kc:G.x.mk[j-10].kc,occ:null};G.x.mk[j-10]=null}else{T=P.ks[j];if(!T)return null;P.ks[j]=null}kcLeave(seat,T.kc);return T}
 function dropKC(seat,j,occ,dest){const T=pullKC(seat,j);if(!T)return;
   if(dest==='burn')G.kburn.push(T.kc);else G.kdisc.push(T.kc);
@@ -434,7 +434,7 @@ function elimWhy(id,marks){const sd=own(id),who=nm(sd)+'\'s '+cname(id)+' ('+str
   return {t:who+' is eliminated',why:'eliminated',by:[]}}
 AG.clashNight=()=>{const c=G.clash,R=G.reg[c.r];G.step='night';const all=[];for(const s of c.parts)for(const id of (c.cards[s]||[]))all.push(id);
   const E=nightMarks(all);
-  if(G.x&&G.x.al)for(const id in E){E[id]=E[id].filter(x=>!allied(own(x.src),own(+id)));if(!E[id].length)delete E[id]}   // allies never Eliminate each other's cards
+  if(G.x&&G.x.al)for(const id in E){E[id]=E[id].filter(x=>!allied(own(x.src),own(+id)));if(!E[id].length)delete E[id]}   // allies
   if(G.x&&G.x.ch)for(const id in E){E[id]=E[id].filter(x=>x.why!=='deadly'||!TB.x.charmBlocks(own(x.src)));if(!E[id].length)delete E[id]}   // Wax Seal: no rival Command, Deadly included
   const dead=[],kills={};
   for(const id of all){if(!E[id])continue;if(eff(id).tr.has('inv')){stat('invulnerable');const W=elimWhy(id,E[id]);lg(nm(own(id))+'\'s '+cname(id)+' is Invulnerable: '+W.t.replace(/ eliminates .*$/,'').replace(/ (eliminates itself|is eliminated).*$/,'')+' cannot remove it.',own(id),'',{k:'inv',ids:[id],by:W.by,why:W.why,r:c.r});continue}
@@ -494,7 +494,7 @@ AG.tieEnd=()=>{const c=G.clash;if(c.tp>0){stat('reclash');const parts=c.tied.sli
 function endClashMods(){for(const id in G.cmod){const m=G.cmod[id];if(m.gc)m.gc=m.gc.filter(x=>x.u!=='clash');if(m.gt)m.gt=m.gt.filter(x=>x.u!=='clash');if(m.ret){delete m.ret}if(m.cg){delete m.cg}}}
 AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
   if(G.x&&G.x.ch&&!d.cd){TB.x.charmDone(r,d.tie?-1:c.winner);now('preRewards',Object.assign({},d,{cd:1}));return}   // charms: after the Region is decided, before the rewards
-  if(G.rm.tempests>=0){const s=G.rm.tempests;const sup=G.pl.map(p=>p.supp.r[r]+p.supp.x[r]+(G.x&&G.x.ship===p.seat&&G.x.shipR===r?1:0));const mx=Math.max(...sup);
+  if(G.rm.tempests>=0){const s=G.rm.tempests;const sup=G.pl.map(p=>supOn(p.seat,r));const mx=Math.max(...sup);
     if(sup[s]>0&&sup[s]===mx&&sup.filter(x=>x===mx).length===1){gainInf(s,1,'Big Crowd','most Supporters in '+regionName(r));}
     const act=G.pl.map((p,i)=>R.up.filter(id=>own(id)===i).length);const ma=Math.max(...act);
     if(act[s]>0&&act[s]===ma&&act.filter(x=>x===ma).length===1)gainLore(s,1,'Big Crowd: most Active cards')}
@@ -563,8 +563,9 @@ const lblC=id=>cname(id);
 const noRally=id=>!!(G.x&&G.x.noRally&&G.x.noRally.includes(id));
 function moveActive(id,dest){const r0=regOf(id);if(r0>=0)removeFrom(G.reg[r0].up,id);else detach(id);G.reg[dest].up.push(id);const c=G.clash,sd=own(id);
   if(c){if(c.r===r0&&c.cards[sd])removeFrom(c.cards[sd],id);if(c.r===dest&&c.cards[sd]&&!G.reg[dest].took.includes(id)&&!c.cards[sd].includes(id))c.cards[sd].push(id)}}
-function supOn(seat,r){const s=G.pl[seat].supp;return s.r[r]+s.x[r]}
-function dropSupp(seat,r,n){const s=G.pl[seat].supp;let k=n;const a=Math.min(k,s.r[r]);s.r[r]-=a;k-=a;const b=Math.min(k,s.x[r]);s.x[r]-=b;return a+b}
+const shipAt=(s,r)=>G.x&&G.x.ship===s&&G.x.shipR===r?1:0;
+function supOn(seat,r){const s=G.pl[seat].supp;return s.r[r]+s.x[r]+shipAt(seat,r)}
+function dropSupp(seat,r,n){const s=G.pl[seat].supp,a=Math.min(n,s.r[r]),b=Math.min(n-a,s.x[r]);s.r[r]-=a;s.x[r]-=b;if(n>a+b&&shipAt(seat,r))G.x.shipR=-1;return a+b}
 function addGain(id,kind,v,u){const m=cm(id);if(kind==='c'){(m.gc=m.gc||[]).push({n:v,u})}else{(m.gt=m.gt||[]).push({t:v,u})}}
 function placeOrdered(seat,ids,where,draw){ids=ids.slice();
   if(where==='top'){for(let i=ids.length-1;i>=0;i--)toDeckTop(ids[i])}else for(const id of ids)toDeckBottom(id);
@@ -711,12 +712,13 @@ act('cmd:flank','day',seat=>{const c=G.clash,o=[];const dests=[0,1,2].filter(r=>
     askPick(seat,'flank','Flank: '+cname(p.card)+' moves. Choose its new Region.',dests.map(r=>({k:'r'+r,r,label:'Move to '+regionName(r)})),'flank',{card:p.card})},true);
 PICKH.flank=(seat,opt,d)=>{const c=G.clash,from=c.r;if(holds(seat,39)&&cdef(d.card).ar==='heir')stat('kc39');moveActive(d.card,opt.r);stat('flank');lg(nm(seat)+'\'s '+cname(d.card)+' Flanks from '+regionName(from)+' to '+regionName(opt.r)+' (it fights there instead).',seat,'big',{k:'move',ids:[d.card],why:'Flank',r:from,to:opt.r});
   if(G.x&&cdef(d.card).fx.includes('rivet'))TB.x.rivet(seat,from,opt.r);
-  if(cdef(d.card).fx.includes('flankSupp')&&G.pl[seat].supp.r[from]>0){const k=G.pl[seat].supp.r[from];askPick(seat,'flankSupp','Marsh Outriders: move Supporters from '+regionName(from)+' to '+regionName(opt.r)+'?',[...Array(k+1).keys()].map(n=>({k:'n'+n,n,label:n?'Move '+n+' Supporter'+(n>1?'s':''):'Move none'})),'flankSupp',{from,to:opt.r})}};
-PICKH.flankSupp=(seat,opt,d)=>{const s=G.pl[seat].supp;s.r[d.from]-=opt.n;s.r[d.to]+=opt.n;if(opt.n)lg(nm(seat)+' moves '+opt.n+' Supporter'+(opt.n>1?'s':'')+' with the Flank.',seat)};
+  const k=G.pl[seat].supp.r[from]+shipAt(seat,from);if(k&&cdef(d.card).fx.includes('flankSupp'))askPick(seat,'flankSupp','Marsh Outriders: move Supporters from '+regionName(from)+' to '+regionName(opt.r)+'?',[...Array(k+1).keys()].map(n=>({k:'n'+n,n,label:n?'Move '+n+' Supporter'+(n>1?'s':''):'Move none'})),'flankSupp',{from,to:opt.r})};
+function shiftSupp(seat,a,b,n){const s=G.pl[seat].supp,k=Math.min(n,s.r[a]);s.r[a]-=k;if(b<0)s.b+=k;else s.r[b]+=k;if(n>k&&shipAt(seat,a))G.x.shipR=b}
+PICKH.flankSupp=(seat,opt,d)=>{shiftSupp(seat,d.from,d.to,opt.n);if(opt.n)lg(nm(seat)+' moves '+opt.n+' Supporter'+(opt.n>1?'s':'')+' with the Flank.',seat)};
 // DAY: tactics
 tactic('cln_t2','day',seat=>myClash(seat).filter(id=>['heir','captain','war_machine'].includes(eff(id).ar)).map(id=>({id,p:{card:id},label:'Hidden Fords: '+cname(id)+' gains Flank for the Round'})),(seat,p)=>{addGain(p.card,'c','flank','round')});
 tactic('upr_t2','day',seat=>myClash(seat).map(id=>({id,p:{card:id},label:'Smoke Exits: '+cname(id)+' gains Retreat until the end of this Clash'})),(seat,p)=>{addGain(p.card,'c','retreat','clash')});
-tactic('gth_t1','day',seat=>{const c=G.clash;return supOn(seat,c.r)>=2&&G.lost.some(id=>own(id)===seat)?[{label:'Toll of Bells: send two Supporters here to the Lost Pile. Then bring a card back from the Lost Pile'}]:[]},seat=>{const c=G.clash;dropSupp(seat,c.r,2);G.pl[seat].supp.l+=2;
+tactic('gth_t1','day',seat=>{const c=G.clash;return supOn(seat,c.r)>=2&&G.lost.some(id=>own(id)===seat)?[{label:'Toll of Bells: send two Supporters here to the Lost Pile. Then bring a card back from the Lost Pile'}]:[]},seat=>{G.pl[seat].supp.l+=dropSupp(seat,G.clash.r,2);
   askPick(seat,'starlight','Toll of Bells: choose a Lost Pile card to place here (Active).',G.lost.filter(id=>own(id)===seat).map(id=>({k:'c'+id,id,label:cardLbl(id)})),'starlight',{})});
 PICKH.starlight=(seat,opt)=>{const c=G.clash;detach(opt.id);G.reg[c.r].up.push(opt.id);(c.cards[seat]=c.cards[seat]||[]).push(opt.id);lg(nm(seat)+' returns '+cname(opt.id)+' from the Lost Pile to '+regionName(c.r)+'.',seat,'big')};
 tactic('gth_t3','day',seat=>{const a=cardsOfSeatActive(seat),o=[];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const ra=regOf(a[i]),rb=regOf(a[j]);if(ra!==rb&&!lockedFor(seat,ra)&&!lockedFor(seat,rb))o.push({id:a[i]+'x'+a[j],p:{a:a[i],b:a[j]},label:'Silent Passage. Swap '+cname(a[i])+' ('+regionName(ra)+') and '+cname(a[j])+' ('+regionName(rb)+')'})}return o},
@@ -734,8 +736,8 @@ kcact(21,'day','',seat=>others(seat).some(o=>myClash(o).length)?[{label:'True Le
   lg(nm(seat)+' reveals their hand: '+P.hand.map(cardLbl).join(', ')+'.',seat);const ss=new Set(P.hand.map(id=>cdef(id).s)),aa=new Set(P.hand.map(id=>cdef(id).ar));
   for(const o of others(seat))for(const id of myClash(o).slice())if(ss.has(cdef(id).s)||aa.has(cdef(id).ar)){toHand(o,id);lg(cname(id)+' is returned to '+nm(o)+'\'s hand.',o)}
   dropKC(seat,j,'hand','kdisc')});
-kcact(22,'day','',seat=>{const c=G.clash,k=G.pl[seat].supp.r[c.r];if(!k)return[];const o=[];for(let n=1;n<=k;n++){o.push({id:'b'+n,p:{n,to:-1},label:'Smoke Signal: send '+n+' Supporter'+(n>1?'s':'')+' here back to your board'});
-    for(let r=0;r<NREG;r++)if(r!==c.r&&!G.reg[r].done)o.push({id:r+'n'+n,p:{n,to:r},label:'Smoke Signal: move '+n+' Supporter'+(n>1?'s':'')+' here to '+regionName(r)})}return o},(seat,p)=>{const c=G.clash,s=G.pl[seat].supp;s.r[c.r]-=p.n;if(p.to<0)s.b+=p.n;else s.r[p.to]+=p.n});
+kcact(22,'day','',seat=>{const c=G.clash,k=G.pl[seat].supp.r[c.r]+shipAt(seat,c.r);if(!k)return[];const o=[];for(let n=1;n<=k;n++){o.push({id:'b'+n,p:{n,to:-1},label:'Smoke Signal: send '+n+' Supporter'+(n>1?'s':'')+' here back to your board'});
+    for(let r=0;r<NREG;r++)if(r!==c.r&&!G.reg[r].done)o.push({id:r+'n'+n,p:{n,to:r},label:'Smoke Signal: move '+n+' Supporter'+(n>1?'s':'')+' here to '+regionName(r)})}return o},(seat,p)=>{shiftSupp(seat,G.clash.r,p.to,p.n)});
 kcact(29,'day','',seat=>G.lost.length?myClash(seat).map(id=>({id,p:{card:id},label:'Glass Double. Turn '+cname(id)+' into a copy of a Lost Pile card'})):[],(seat,p)=>{
   askPick(seat,'mirror','Glass Double: choose which Lost Pile card '+cname(p.card)+' copies. Its Strength stays.',G.lost.map(id=>({k:'c'+id,id,label:cname(id)+' (Strength '+cdef(id).s+', '+cdef(id).ar+')'})),'mirror',{card:p.card})});
 PICKH.mirror=(seat,opt,d)=>{cm(d.card).copy=opt.id;lg(nm(seat)+'\'s '+cname(d.card)+' becomes a copy of '+cname(opt.id)+' for the Round.',seat,'big')};

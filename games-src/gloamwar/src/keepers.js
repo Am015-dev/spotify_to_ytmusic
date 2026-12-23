@@ -79,7 +79,7 @@ function kpTake(G, s, x) {
 function kpNext(G) {
   var s = G.sp.q.shift(); if (s) { G.pend = { h: 'spdie', side: s, d: { r: kpCan(G.sp.show[s]) } }; return; }
   if (tableHas(G, 'lore') && G.sp.show.D.some(function (x) { return x.f === 'Y'; }) && !G.sp.lored && kpLore(G).length > 1) { G.sp.lored = 1; G.pend = { h: 'lore', side: 'G', d: {} }; return; }
-  G.sp.lored = 0; G.act = 'D'; nextActor(G, true);
+  G.sp.lored = 0; if (G.gv && gvAfterRoll(G)) return; G.act = 'D'; nextActor(G, true);
 }
 function kpLore(G) { var o = [{ t: 'lore', i: -1 }], F = ['C', 'A', 'M', 'X', 'E', 'Y']; G.dice.G.forEach(function (f, i) { if (!isSp(G, 'G', i)) F.forEach(function (x) { if (x !== f) o.push({ t: 'lore', i: i, f: x }); }); }); if (G.sp.gz) F.forEach(function (x) { if (x !== 'Y') o.push({ t: 'lore', i: 'y', f: x }); }); return o; }
 function isSp(G, s, i) { var x = G.sp[s]; return !!x && x.f !== 'Y' && !x.spent && i === G.dice[s].length - 1; }   // the special die is always the last of its row
@@ -90,7 +90,7 @@ function kpDie(G, s, mv) {   // a die is used: what must happen after the action
 }
 function kpAfter(G) {   // after an action, before the turn passes; true = a question
   var i = G.sp.eye, L = G.sp.last; G.sp.eye = G.sp.last = null;
-  if (i != null) { if (isSp(G, 'G', i)) G.sp.G.spent = 1; G.dice.G.splice(i, 1); G.used.G.splice(i, 1); G.hb.g++; log(G, 'G', 'The captain of despair: the die goes to the watch box', 'hunt'); }
+  if (i != null) { if (isSp(G, 'G', i)) G.sp.G.spent = 1; G.dice.G.splice(i, 1); G.used.G.splice(i, 1); dieGone(G, 'G', i); G.hb.g++; G.hb.dsp = (G.hb.dsp || 0) + 1; log(G, 'G', 'The captain of despair: the die goes to the watch box', 'hunt'); }
   if (L && isOnMap(G, 'abbot') && G.lampOf.lychnia === 'D') { G.pend = { h: 'keepdie', side: 'D', d: L }; return true; }
   return kpSlip(G);
 }
@@ -122,7 +122,7 @@ function kpAnswer(G, mv) {
     case 'keep': G.pend = null; if (mv.v) { G.used.D[d.i] = false; G.hb.d = Math.min(G.hb.d, d.box); lampGo(G, 'D', 'lychnia'); log(G, 'D', CHARS.abbot.short + ' keeps the die: his Lamp goes to the Court', 'lamp'); } afterAction(G); return;
     case 'tok': G.pend = null; G.tok = {}; G.tok[mv.k] = 1; log(G, 'G', 'The Court gets a free action', 'dice'); doMove(G, { t: 'cdone' }); return;
     case 'lore': G.pend = null; if (mv.i !== -1) {
-      if (mv.i === 'y') { G.hb.g--; G.sp.gz--; G.dice.G.unshift(mv.f); G.used.G.unshift(false); } else if (mv.f === 'Y') { G.dice.G.splice(mv.i, 1); G.used.G.splice(mv.i, 1); G.hb.g++; } else G.dice.G[mv.i] = mv.f;
+      if (mv.i === 'y') { G.hb.g--; G.sp.gz--; G.dice.G.unshift(mv.f); G.used.G.unshift(false); dieGone(G, 'G', 0, 1); } else if (mv.f === 'Y') { G.dice.G.splice(mv.i, 1); G.used.G.splice(mv.i, 1); dieGone(G, 'G', mv.i); G.hb.g++; } else G.dice.G[mv.i] = mv.f;
       log(G, 'G', CARD['xkeepers-gc26'].n + ': a die turns to ' + FACE_NAME[mv.f], 'lamp'); } kpNext(G); return;
   }
 }

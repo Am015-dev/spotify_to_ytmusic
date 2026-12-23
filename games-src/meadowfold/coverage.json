@@ -584,15 +584,15 @@
    "id": "x2",
    "name": "Second picture for one base card (promo)",
    "year": 2025,
-   "switch": "off by default",
+   "switch": "a look the player can choose (Settings: Second pictures), off by default: it changes no rule",
    "items": [
     {
      "what": "Same card with another picture (matches base card 13)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST",
-     "note": "art only"
+     "note": "our own second drawing: a sitting rabbit"
     }
    ],
    "rules": [
@@ -600,8 +600,8 @@
      "rule": "Animal card 13",
      "change": "same habitat and track, other picture; no rule change",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "meadowfold/pics-test.js",
      "source": "LIST"
     }
    ]
@@ -1123,15 +1123,15 @@
    "id": "x5",
    "name": "Second picture for one card (event promo)",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "a look the player can choose (Settings: Second pictures), off by default: it changes no rule",
    "items": [
     {
      "what": "One card with another picture, usable instead of the original",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "LIST",
-     "note": "art only; it is base spirit 39 (4 for each mountain of height 2 or 3), found on a database page"
+     "note": "our own second drawing: an owl in flight, base spirit 39 (4 for each mountain of height 2 or 3), found on a database page"
     }
    ],
    "rules": [
@@ -1139,8 +1139,8 @@
      "rule": "One base card",
      "change": "other picture only; no rule change",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "meadowfold/pics-test.js",
      "source": "LIST"
     }
    ]

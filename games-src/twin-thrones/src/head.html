@@ -855,6 +855,7 @@ html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!importan
 #bd .wt .wx{display:none}
 .strip .wt .ws{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;gap:2px;background:var(--paper);--tk:13px;font-size:14px;line-height:15px;color:var(--ink)}
 .strip .wt .ws>i{font-style:normal;font-weight:900}
+@media (max-width:999px){#bd .strip .wt .wc,#bd .strip .wt .wc.no{top:-5px;bottom:auto}}   /* the price sits on the picture, never on the rewards under it */
 @media (max-width:999px){#bd:not(.drafting)>#s1{order:1}#bd:not(.drafting)>.milrow{order:2}#bd:not(.drafting)>#xbd{order:3}#bd:not(.drafting)>#pyr{order:4}#bd:not(.drafting)>#instr{order:5}#bd:not(.drafting)>#slip{order:6}#bd:not(.drafting)>#s0{order:7}}
 @media (min-width:1000px){
 #bd:not(.drafting){grid-template:"m m m" auto "a p b" minmax(0,1fr) "a l b" auto/minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}

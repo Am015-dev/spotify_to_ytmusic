@@ -260,7 +260,7 @@
 | The relic walks | adds: Only with the hidden peoples: an eagle beside the hidden relic is given up and the relic lies in the Furnace; the Empire wins unless the Court has a good reason against it | in: Against the computer: it finds a good reason one half of the time | small-test.js |
 | Hands are secret | adds: The Court looks at the hand and takes one eagle card out of the game; if it is the other joke card it wins | in | small-test.js |
 
-### The fallen smithy (2021, on by default in the full war, with the two more cities): incomplete
+### The fallen smithy (2021, on by default in the full war, with the two more cities): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -282,42 +282,42 @@
 | Two Court cards | replaces: They may raise in Sideros, or in the eastern woods | in | smithy-test.js: gs20, gs22 |
 | Towns | adds: Choice: Dytika and the southern steppe town are cities | in | smithy-test.js: towns |
 | Heroes at home | combination: With the council: the smith starts in Chalkeia or Dytika | in | keepers-test.js: two homes to choose from |
-| Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | not public: Belongs to the box of the governors, most of whose cards are not public |  |
+| Governors | combination: With the five governors: those of the Smiths and of Hydrea are not used, two cards stay | in | gov-test.js |
 
-### The five governors (2023, off: not finished yet, the set-up says so): not started
+### The five governors (2023, on by default in the full war): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Dice of the governors | 2 | 0 | missing | BOOK |
-| Governors, awake | 5 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5 | BOOK |
-| Governors, corrupted | 5 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 5 | BOOK |
-| Dark captains | 3 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 3 | BOOK |
-| Figures | 13 | 0 | missing | BOOK |
-| Event cards of the Empire | 10 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 10 events, 1 battle half | BOOK |
-| Event cards of the Court | 9 | 0 | not public: Only the cards shown in the rule book are public (searched 22 Dec: publisher, rule sites, document sites, shops): 1 of 9 events, 1 battle half | BOOK |
-| Watch tiles with a crown | 2 | 0 | missing | BOOK |
-| Governor tokens | 5 | 0 | missing | BOOK |
-| Board of their corruption | 1 | 0 | missing | BOOK |
-| Stronghold tile of a corrupted governor | 1 | 0 | missing | BOOK |
+| Dice of the governors | 2 | 2 | in | BOOK |
+| Governors, awake | 5 | 5 | ours: All five cards seen on a public photo (23 Dec). Read and built: how each wakes, level, leadership, strength, first gift, the die face of the second. Hard to read or hidden, filled by us: levels of Dendropolis and Agrinia (2), the 3 of Agrinia's leadership, the end of the second gift of Sideros, Hydrea and Agrinia | PHOTO |
+| Governors, corrupted | 5 | 5 | ours: All five cards seen on a public photo (23 Dec) and built. Hidden behind another card: the end of the second weakness of Hydrea; ours: the Court gives up its card, the Empire's is cancelled | PHOTO |
+| Dark warlords | 3 | 3 | ours: Throne and Corsairs read and built. The card of the Cult's warlord is too blurred: when he comes, his 2 and 2, his battle gift and what he does in the hunt are ours | PHOTO |
+| Figures | 13 | 13 | in | PHOTO |
+| Event cards of the Empire | 10 | 1 | not public: 1 of 10 readable (the new hero card) and built. The words of 3 new and 6 replaced ones are not public (searched 22 and 23 Dec: publisher refuses programs, rule sites, reviews, shops): the old cards stay | PHOTO |
+| Event cards of the Court | 9 | 1 | not public: 1 of 9 readable (war card 18, replaced) and built. The words of 4 new and 4 replaced ones are not public (searched as above): the old cards stay | PHOTO |
+| Watch tiles with a crown | 2 | 2 | in | BOOK |
+| Governor tokens | 5 | 5 | in | BOOK |
+| Board of their corruption | 1 | 1 | in | PHOTO |
+| Stronghold tile of a corrupted governor | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Anemoupoli and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup | missing |  |
-| Dice | adds: A governor's die for each side the round after its first governor or captain; then one die is put away after the roll, Court first; Watch faces may not be put away except on that die | missing |  |
-| Watch box | exception: The Court's governor's die is never laid into it before the roll | missing |  |
-| Lamps | adds: A Lamp may change this die; not in the round of a governor token | missing |  |
-| A Court action | adds: Takes a Watch die out of the box (at least 2 there, the Empire still has a die): draws as many tiles as Watch dice stay, 3 at most, lays one hidden on a governor | missing |  |
-| Tiles | exception: Watch and special tiles are drawn again; a crown tile is laid open and counts 0; no card changes these draws | missing |  |
-| Governor lost | adds: Tiles reach his number: corrupted, highest tile out of the game, level 0, his weakness counts | missing |  |
-| Governor awake | adds: Levy die or any face of the die: a hero with two gifts; tiles back into the cup | missing |  |
-| Tiles away | adds: A fitting hero beside him when his nation wakes or steps: one tile back | missing |  |
-| Corrupted governor away | adds: A fitting hero beside him and a hero die | missing |  |
-| Tokens | adds: Once a game: turn the die to the face of his second gift | missing |  |
-| Champions | adds: Dark captains: one for each Court nation; Levy die or their die; level and leadership; do not let the lamplighter rise; one battle gift | missing |  |
-| A battle card has its effect | exception: A gift takes the place of the effect of a card that could be played | missing |  |
-| Two sides | combination: Three and four players: who wakes, who corrupts, in turn | missing |  |
-| With other boxes | combination: Dismay tokens; special and people's dice are never put away; dice of the captain of despair do not count | missing |  |
-| Choice for contests | adds: Open tiles; stop drawing early; no governor tokens | missing |  |
+| Set-up | adds: Five governors stand as leaders in Hydrea, Sideros, Chrysopolis, Agrinia and Dendropolis; 11 cards replaced, 8 added; two crown tiles in the cup | ours: Governors and tiles as published; of the cards one is replaced and one added, the other 17 are not public | gov-test.js |
+| Dice | adds: A governor's die for each side the round after its first governor or warlord; then one die is put away after the roll, Court first; Watch faces may not be put away except on that die | in | gov-test.js |
+| Watch box | exception: The Court's governor's die is never laid into it before the roll | in | gov-test.js |
+| Lamps | adds: A Lamp may change this die; not in the round of a governor token | in | gov-test.js |
+| A Court action | adds: Takes a Watch die out of the box (at least 2 there, the Empire still has a die): draws as many tiles as Watch dice stay, 3 at most, lays one hidden on a governor | in | gov-test.js |
+| Tiles | exception: Watch and special tiles are drawn again; a crown tile is laid open and counts 0; no card changes these draws | in | gov-test.js |
+| Governor lost | adds: Tiles reach his number: corrupted, highest tile out of the game, level 0, his weakness counts | in | gov-test.js |
+| Governor awake | adds: Levy die or any face of the die, nation active (Dendropolis: at war), his place not taken: a hero with two gifts; tiles back into the cup | in | gov-test.js |
+| Tiles away | adds: A fitting hero beside him when his nation wakes or steps: one tile back | in | gov-test.js |
+| Corrupted governor away | adds: A fitting hero beside him and a hero die | in | gov-test.js |
+| Tokens | adds: Once a game: turn the die to the face of his second gift | in | gov-test.js |
+| Champions | adds: Dark warlords: one for each Court nation; Levy die or their die; level and leadership; do not let the lamplighter rise; one battle gift | in | gov-test.js |
+| A battle card has its effect | exception: A gift takes the place of the effect of a card that could be played | in | gov-test.js |
+| Two sides | combination: Three and four players: who wakes, who corrupts, in turn | in | gov-test.js |
+| With other boxes | combination: Dismay tokens; special and people's dice are never put away; dice of the warlord of despair do not count | in | gov-test.js |
+| Choice for contests | adds: Open tiles; stop drawing early and keep the last; no governor tokens beside keepers or peoples. A switch of its own, off at first | in | gov-test.js |
 
 ### The seeing glass (small set) (2023, on by default in the full war): complete
 
@@ -329,31 +329,31 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Decks are secret | adds: Top three cards of a Court deck: one away, one shuffled in, one back on top; then draw a card | in | small-test.js |
-| Leaders roll again | adds: Battle half: the crowned ranger or an awake governor rests: the Court has no roll again | in: The awake governor belongs to the box we do not have | small-test.js |
-| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | in: The second glass is a card of the box of the governors: without that box the seen card always goes back into the deck | small-test.js |
+| Leaders roll again | adds: Battle half: the crowned ranger or an awake governor rests: the Court has no roll again | in: The awake governor is in with that box (gov-test.js) | small-test.js |
+| Hands are secret | adds: The Court holds the capital (or its governor is corrupted): it sees the hand, one card back into its deck, or away when the second glass is in play; draws when the first is | in: The second glass is one of the governors' cards whose words are not public: the seen card always goes back into the deck | small-test.js |
 | Leaders roll again | adds: Battle half: up to 5 rider leadership rests, the Empire has as much less | in | small-test.js |
 
-### Towers and catapults (2026, off: not finished yet, the set-up says so): not started
+### Towers and catapults (2026, on by default in the full war): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Siege towers | 6 | 0 | missing | FORUM |
-| Catapults | 6 | 0 | missing | FORUM |
-| Dice of the brave deed | 3 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: the six faces are not public | FORUM |
-| Despair markers | 12 | 0 | missing | FORUM |
-| Friendship tokens (second side: seeing glass) | 2 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: their use is not public | FORUM |
-| Event cards | 2 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages | FORUM |
-| Card of the brave deed | 1 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages: only its frame is public | FORUM |
-| Small set with it: event card and hero card | 2 | 0 | not public: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages | FORUM |
+| Siege towers | 6 | 6 | in | GUIDE |
+| Catapults | 6 | 6 | in | GUIDE |
+| Dice of the brave deed | 3 | 3 | ours: Three dice as published. Public is only that they strike, protect or ask for a sacrifice; the six faces (2, 2, 1, 1 blank) are ours | GUIDE |
+| Despair markers | 12 | 12 | in | GUIDE |
+| Friendship tokens (second side: seeing glass) | 2 | 0 | not public: Known: the Empire uses one, then it is a seeing token of the Court. What either side gets is not public (searched 22 and 23 Dec; the publisher's page refuses programs). Not in the game, not replaced | GUIDE |
+| Event cards | 2 | 0 | not public: Their words are not public (searched as above). Not in the game | GUIDE |
+| Card of the brave deed | 1 | 1 | ours: Its rule is public and built (window "Who dares the deed?"); the printed words are not | GUIDE |
+| Small set with it: event card and hero card | 2 | 0 | not public: Its words are not public (searched as above). Not in the game | GUIDE |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Levy die | adds: An engine rises where a siege is: as the whole action, or half of it beside a foot or a rider | missing |  |
-| Units | exception: Engines are no units: no strength, no losses; they leave when the siege ends | missing |  |
-| Leaders roll again | adds: A tower: one roll again in a storm, also without leaders | missing |  |
-| One round more for an elite | exception: A tower may be given up instead | missing |  |
-| A storm ends | adds: Each catapult leaves a despair marker, 5 in a region at most; they go when the siege ends | missing |  |
-| A 1 always misses | exception: A despair marker turns a 1 into a 6 in a later storm or sortie | missing |  |
-| Attack by a battle | adds: A catapult is given up: battle dice by the markers there, no cards, no answer | missing: Which markers are spent is not public |  |
-| A battle card each round | adds: A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm | missing: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages |  |
-| Tokens | adds: Used by the Empire they become a gift for the Court | missing: The rule book of this box could not be opened by us (the publisher's page refuses programs). Known from the designers' notes and shop pages |  |
+| Levy die | adds: An engine rises where a siege is: as the whole action, or half of it beside a foot or a rider | in | siege-test.js |
+| Units | exception: Engines are no units: no strength, no losses; they leave when the siege ends | in | siege-test.js |
+| Leaders roll again | adds: A tower: one roll again in a storm, also without leaders | in | siege-test.js |
+| One round more for an elite | exception: A tower may be given up instead | in | siege-test.js |
+| A storm ends | adds: Each catapult leaves a despair marker, 5 in a region at most; they go when the siege ends | in | siege-test.js |
+| A 1 always misses | exception: A despair marker turns a 1 into a 6 in a later storm or sortie | in | siege-test.js |
+| Attack by a battle | adds: A catapult is given up: battle dice by the markers there, no cards, no answer | ours: Public: the catapult goes, dice by the markers, no cards, no answer. Ours: it needs a 6 like every throw at walls, and the markers stay | siege-test.js |
+| A battle card each round | adds: A brave deed takes its place: leaders and heroes of the garrison leave the army for up to 3 special dice; it lasts for later rounds of the storm | ours: Public and built: who leaves the army, dice by leadership up to 3, never rolled again, not counted for the limit, it lasts, cards from the next round on. Ours: the faces | siege-test.js |
+| Tokens | adds: Used by the Empire they become a gift for the Court | not public: What they give is not public: not in the game |  |
