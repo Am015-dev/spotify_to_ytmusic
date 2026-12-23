@@ -1048,7 +1048,7 @@ function msgPanel(){
   p.innerHTML=`<h3 class="bzh">A royal message</h3><p class="bzl">${esc(MSG_SAY[w]||'')}</p><div class="bzbtns"><button type="button" class="bzb" data-do="1">${esc(take)}</button></div><div class="bzbtns"><button type="button" class="bzb" data-do="0">Take 2 points</button></div>`;
   p.querySelector('[data-do="1"]').onclick=()=>performMove({act:'msg',do:1},s);
   p.querySelector('[data-do="0"]').onclick=()=>performMove({act:'msg',do:0},s);
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
 function robPanel(){
   let p=$('#robp');
   if(!G||!G.ex||!G.ex.rb||G.step!=='rob'||G.over||UI.show||!myTurn('rob')){if(p)p.remove();return}
@@ -1058,7 +1058,7 @@ function robPanel(){
   p.innerHTML=`<h3 class="bzh">Robber</h3><p class="bzl">Put your robber beside a rival. He takes half of their next points.</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
 // step 'fairk' (switch sl): the player picks the game of the fair; one button per kind the engine offers
 const FAIR_KIND_TXT={aim:'Aim: nearest to the tent gets 5',knock:'Knock down: hit figures go home',swap:'Swap: take a rival’s place',catch:'Catch: throw to the next player'};
 function fairPanel(){
@@ -1069,7 +1069,7 @@ function fairPanel(){
   const btns=ms.map(m=>`<button type="button" class="rbb" data-kind="${m.kind}"><span>${esc(FAIR_KIND_TXT[m.kind]||m.kind)}</span></button>`).join('');
   p.innerHTML=`<h3 class="bzh">The fair</h3><p class="bzl">Which game do we play?</p><div class="bzbtns">${btns}</div>`;
   p.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>performMove({act:'fairk',kind:b.dataset.kind},s));
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
 
 // ---------- the fever (switch pl): outbreak and flea tokens on the map, the flea step, the flee tray button ----------
 // an outbreak tile: a cream token with the rat and its number (over: green-grey, no number); a flea tile: a flea at its upper right, red when its region is active
@@ -1152,7 +1152,7 @@ function giftPanel(){
     p.innerHTML=`<h3 class="bzh">Your gifts</h3><div class="bzbtns gfcol">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Close</button></div>`;
     p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(b.disabled)return;UI.giftOpen=false;performMove({act:'gift',c:b.dataset.c},s)});
     p.querySelector('[data-no]').onclick=()=>{UI.giftOpen=false;giftPanel()}}
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
 // the glow targets of the gift steps: at most the 9 nearest to the new tile
 function giftItems(){
   const s=sideToAct(),ms=validMoves(s),out=[];
@@ -1202,7 +1202,7 @@ function fruitPanel(){
   p.querySelectorAll('.frt').forEach(b=>b.onclick=()=>{const f=+b.dataset.f;UI.frSel=UI.frSel.includes(f)?UI.frSel.filter(x=>x!==f):UI.frSel.length<4?[...UI.frSel,f].sort((a,c)=>a-c):UI.frSel;fruitPanel()});
   const sb=p.querySelector('[data-sell]');if(sb)sb.onclick=()=>performMove({act:'sell',set:[...UI.frSel]},s);
   p.querySelector('[data-no]').onclick=()=>performMove({act:'nofruit'},s);
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
 
 // ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
 function bazKey(){const b=G.baz;return [b.tiles.length,b.pick?1:0,b.who,b.bid,b.top,b.ask.join(','),Object.keys(b.own).length].join('|')}
@@ -1250,5 +1250,8 @@ function bazPanel(){
     else if(a==='bid')act({act:'bid',b:UI.bazB});
     else act({act:a})});
   const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;
-  p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px';
+  panelAt(p,hr);
 }
+
+// a question panel stands just above the tray; with the tray at the side (a phone on its side) at the foot of the board
+function panelAt(p,hr){const side=hr&&hr.height>innerHeight*.6;p.style.bottom=(side||!hr||!hr.height?8:Math.max(0,innerHeight-hr.top+6))+'px';p.style.left=side?hr.left/2+'px':'';p.style.maxWidth=side?hr.left-12+'px':'';p.style.maxHeight=side?innerHeight-130+'px':''}

@@ -1,30 +1,30 @@
 {
  "slug": "gloamwar",
- "commit": "f1e3f1a04",
+ "commit": "8b7cde41",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 731,
-   "far": 32,
-   "worst": 2166,
-   "jumps": 62,
+   "median": 372,
+   "far": 12,
+   "worst": 1428,
+   "jumps": 60,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 130,
-   "far": 7,
-   "worst": 451,
-   "jumps": 57,
-   "scrolled": 0
+   "median": 191,
+   "far": 8,
+   "worst": 443,
+   "jumps": 58,
+   "scrolled": 2
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 79,
-  "silent": 26,
+  "waits": 73,
+  "silent": 0,
   "right": 9,
-  "who": "a small model that saw only the ten pictures; wrong: \"Decree: cards\": would have set the die aside instead of touching the cards"
+  "who": "a small model that saw only the ten pictures, 23 Dec; not counted: 07 (phone, \"Touch army, nation or cards\": saw nothing marked on the map); right but unsure in three (02, 05, 08)"
  },
  "random": {
   "games": 40,
@@ -36,35 +36,44 @@
   "decisions": 4925
  },
  "own": {
-  "commit": "b6d83c7b",
+  "commit": "f1e3f1a04",
   "eye": {
    "laptop": {
-    "touches": 667,
-    "median": 290,
-    "far": 206
+    "touches": 35,
+    "median": 731,
+    "far": 32,
+    "worst": 2166,
+    "jumps": 62,
+    "scrolled": 0
    },
    "phone": {
-    "touches": 560,
-    "median": 116,
-    "far": 74
+    "touches": 35,
+    "median": 130,
+    "far": 7,
+    "worst": 451,
+    "jumps": 57,
+    "scrolled": 0
    }
   },
   "next": {
    "pictures": 10,
-   "right": 10,
-   "waits": 1227,
-   "silent": 1,
-   "who": "a fresh agent without the code or the game, second round; the right touch named in all ten, but unsure in five"
+   "waits": 79,
+   "silent": 26,
+   "right": 9,
+   "who": "a small model that saw only the ten pictures; wrong: \"Decree: cards\": would have set the die aside instead of touching the cards"
   },
   "random": {
    "games": 40,
-   "normal": 3,
+   "unfinished": 0,
+   "normal": 0,
    "easy": 0,
-   "hint": 53,
-   "empty": 8
+   "hint": 47.5,
+   "empty": 4,
+   "decisions": 4925
   },
-  "how": "tools/war-taps.js with LAW=1: whole wars with boxes on, line to touch (nearest edge of the line) and touch to next touch of the same move. Random: the better of the two sides, 40 wars each. Hint: mean of both sides, 100 wars each"
+  "emptyTouch": 11.4,
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
  },
- "emptyTouch": 11.4,
+ "emptyTouch": 11,
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }

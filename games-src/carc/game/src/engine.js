@@ -717,7 +717,7 @@ function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   if(G.bets)betInv(v);
   // tunnels (switch tu): the tokens in hand and claimed make up the whole supply
   if(G.ex.tu){const held=G.pl.reduce((a,p)=>a+p.tun,0),on=Object.keys(G.tun).length;if(held+on!==G.tunTotal)v.push(`tunnel tokens ${held}+${on} != ${G.tunTotal}`)}
-  for(const f of G.figs){const r=find(f.s),F=G.fd[r];if(!F)v.push('figure on a dead root');else{if(F.done&&F.ty!=='F'&&!(G.step==='keep'&&(G.cur.keepQ||[]).some(e=>e.r===r)))v.push(`figure left in a finished ${F.ty}`);
+  for(const f of G.figs){const r=find(f.s),F=G.fd[r];if(!F)v.push('figure on a dead root');else{if(F.done&&F.ty!=='F'&&!(['keep','capin','capov'].includes(G.step)&&(G.cur.keepQ||[]).some(e=>e.r===r)))v.push(`figure left in a finished ${F.ty}`);
     if(f.pr&&!['C','R','M'].includes(F.ty))v.push('protected figure off a road, town or priory');
     if(f.k==='bld'&&!figsIn(r).some(q=>q.p===f.p&&isFol(q.k)))v.push('mason without its owner');if(f.k==='pig'&&!figsIn(r).some(q=>q.p===f.p&&isFol(q.k)))v.push('hog without its farmer');
     if(F.ty==='G'&&f.k!=='abb'||f.k==='abb'&&F.ty!=='G'&&F.ty!=='M')v.push('abbot rule broken');if((f.k==='bld'&&F.ty!=='C'&&F.ty!=='R')||(f.k==='pig'&&F.ty!=='F'))v.push('special figure on the wrong feature')}}

@@ -226,3 +226,5 @@ html #hand .supply:has(button:nth-child(5)){gap:4px}html #hand .supply:has(butto
 html .seat:has(.xpheld) .sl1{flex:0 0 auto}html .seat:has(.xpheld) .sl2{min-width:0;flex:0 1 auto;overflow:hidden}
 #hand .supply:has(button:nth-child(4)) .protb b{display:none}
 @media (min-width:700px){html .seat:has(.xpheld) .sl1{margin-left:9px;min-width:56px}}
+/* question panels on a phone on its side: low, so that every button is on the screen */
+@media(orientation:landscape) and (max-height:560px){#baz .bzh,#mktp .bzh,#fairp .bzh{display:none}#baz,#robp,#fairp,#betp,#capp,#mktp{padding:6px 10px!important}#baz .bzup{width:62px;height:62px;margin:0 auto}#baz .bzt{width:52px;height:52px}#baz .bzgrid{margin:2px 0}#baz .bzl{margin:2px 0}#mktp .rbb,#fairp .rbb,#mktp .bzb{font-size:15px!important;padding:0 9px!important}#mktp .bzbtns,#fairp .bzbtns{gap:5px}#mktp .bzbtns+.bzbtns,#fairp .bzbtns+.bzbtns{margin-top:5px}}

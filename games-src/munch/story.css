@@ -199,3 +199,27 @@ html.rd.ph #prompt.p2cap.hurt .p2av{display:none}
 .rmats.two .rmt i,.rmat.many .rmt i{display:none}
 .rmt:focus-visible,.rmat:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
 .rme{font:16px/1.3 var(--hand);font-style:normal;color:#e6d2a4}
+
+/* ---------- laptop: line and buttons meet in the middle, between the table and my hand (the eye stays) ---------- */
+html.rd.gx:not(.ph):not(.dk-title) .gx-dock{position:absolute;left:0;right:0;bottom:var(--mineh,320px);border-bottom:2px solid var(--brass2);z-index:6}
+html.rd.gx:not(.ph) .mine{margin-top:var(--dockh,64px)}
+html.rd.rd.rd:not(.ph) #prompt:not(:has(>.sellbar)){display:flex!important;flex-flow:row wrap!important;justify-content:center!important;align-items:center!important;gap:6px 14px!important;max-width:1300px!important;min-height:92px;margin:0 auto!important;padding:0!important}
+html.rd.rd.rd:not(.ph) #prompt:not(.p2cap)>:is(.bfline,.say){flex:0 0 100%!important;order:1!important;text-align:center!important;margin:0!important}
+html.rd.rd.rd:not(.ph) #prompt .bfline{display:block!important;font-size:22px!important;color:#fff4d8!important}
+html.rd.rd.rd:not(.ph) #prompt .bfline.xtell{flex:0 1 auto!important}html.rd.rd.rd:not(.ph) #prompt:has(.xtell)::after{content:"";flex:0 0 100%;order:1;height:0;margin-top:-6px}
+html.rd.rd.rd:not(.ph) #prompt.bfq>.say{font-size:17px!important;order:0!important}
+html.rd.rd.rd:not(.ph) #prompt>.acts{flex:0 1 auto!important;order:2!important;flex-wrap:wrap!important;justify-content:center;margin:0!important;align-self:center!important}
+/* the rival's report: his face and what he did, Continue under it */
+html.rd.rd.rd:not(.ph) #prompt.p2cap{position:relative}
+html.rd.rd.rd:not(.ph) #prompt.p2cap>.bfline{flex:0 1 auto!important;max-width:1100px;text-align:center!important}
+html.rd.rd.rd:not(.ph) #prompt.p2cap:has(>.p2next)::after{content:"";flex:0 0 100%;order:1;height:0;margin-top:-6px}
+html.rd.rd.rd:not(.ph) #prompt.p2cap>.btn{order:2!important}
+html.rd.rd.rd:not(.ph) #prompt.p2cap .p2av{width:34px;height:34px}
+html:not(.ph) #dkCard.near{left:var(--nx);right:auto;top:var(--ny)}
+/* a low screen (1366x768): line and buttons in one row, the table keeps its height */
+@media (max-height:900px){html.rd.rd.rd:not(.ph) #prompt:not(:has(>.sellbar)){flex-wrap:nowrap!important;min-height:52px}html.rd.rd.rd:not(.ph) #prompt.bfq{flex-wrap:wrap!important}html.rd.rd.rd:not(.ph) #prompt:not(.p2cap):not(.bfq)>.bfline{flex:0 1 auto!important}html.rd.rd.rd:not(.ph) #prompt::after{display:none}}
+/* phone: the main button stands on the right, where Continue and the pop-up's X are */
+html.ph-p #prompt:not(.bfq) .acts.main .btn:is(.primary,.pulse){order:2}
+html.rd.ph-p #prompt .fbtns{flex-direction:row-reverse!important}
+/* a card is picked: only its targets are lit, the main button waits */
+html.rd.bf-holding #prompt .acts.main .btn{opacity:.5;filter:saturate(.4)}

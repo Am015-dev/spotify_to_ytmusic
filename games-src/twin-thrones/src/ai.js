@@ -55,11 +55,11 @@
       var best = M[0], bs = -1e9; M.forEach(function (m) { var g = tryApply(G, m); var v = g ? ev(g, p) + rng() * 0.01 : -1e9; if (v > bs) { bs = v; best = m; } }); return best;
     }
     if (G.lead) return alone(G, M, p, level, rng);
-    var dn = {}, S = E.mask(G), scored = [], hardG = [], hasBuild = {}; M.forEach(function (m) { if (m.t === 'build') hasBuild[m.i] = 1; });
+    var own = level === 'hint', dn = {}, S = E.mask(G), scored = [], hardG = [], hasBuild = {}; M.forEach(function (m) { if (m.t === 'build') hasBuild[m.i] = 1; });
     M.forEach(function (m) {
       var g = tryApply(S, m); if (!g) return; settle(g, p);
       var v = ev(g, p);
-      if (dn[m.i] == null) dn[m.i] = m.i == null ? 0 : 0.45 * denial(S, p, m.i);   // calling a god takes no card away
+      if (dn[m.i] == null) dn[m.i] = own || m.i == null ? 0 : 0.45 * denial(S, p, m.i);   // calling a god takes no card away; the hint names what is good for you, what the rival wants you must see yourself
       v += dn[m.i];
       if (m.t === 'plot') v += PRM.ready + 0.5;   // it costs no turn: what it does is all gain
       if (m.t === 'discard' && hasBuild[m.i]) v -= PRM.sellpen + 0.15 * Math.max(0, G.players[p].coins - 8);   // do not sell what you can build, least of all while rich
