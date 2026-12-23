@@ -1,43 +1,80 @@
 {
  "slug": "twin-thrones",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "979e418f",
+ "commit": "942cf0ef",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 373,
-   "far": 3,
-   "worst": 1229,
-   "jumps": 53,
+   "median": 306,
+   "far": 0,
+   "worst": 687,
+   "jumps": 50,
    "scrolled": 0
   },
   "phone": {
-   "touches": 28,
-   "median": 177,
-   "far": 4,
-   "worst": 439,
-   "jumps": 41,
-   "scrolled": 1
+   "touches": 35,
+   "median": 143,
+   "far": 0,
+   "worst": 339,
+   "jumps": 50,
+   "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 66,
-  "silent": 23,
-  "right": 10,
-  "who": "a fresh reader who saw only the ten pictures"
+  "waits": 72,
+  "silent": 0
  },
  "emptyTouch": 0,
- "stopped": [
-  "phone: the game stood still: nothing to press after 29 touches"
- ],
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 62.5,
+  "hint": 47.5,
   "empty": 2.2,
   "decisions": 1619
+ },
+ "own": {
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+  "commit": "979e418f",
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 373,
+    "far": 3,
+    "worst": 1229,
+    "jumps": 53,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 28,
+    "median": 177,
+    "far": 4,
+    "worst": 439,
+    "jumps": 41,
+    "scrolled": 1
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 66,
+   "silent": 23,
+   "right": 10,
+   "who": "a fresh reader who saw only the ten pictures"
+  },
+  "emptyTouch": 0,
+  "stopped": [
+   "phone: the game stood still: nothing to press after 29 touches"
+  ],
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 0,
+   "hint": 62.5,
+   "empty": 2.2,
+   "decisions": 1619
+  }
  }
 }
