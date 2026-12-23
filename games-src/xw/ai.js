@@ -75,7 +75,7 @@ function aiAction(s,acts){acts=acts||actionsFor(s);if(!acts.length)return ['skip
   if(has('TL')){const w=s.ups.some(u=>UPGRADES[u.id]&&UPGRADES[u.id].wpn&&UPGRADES[u.id].wpn.need==='TL'&&!u.gone);const t=has('TL').targets.map(ship).sort((a,b)=>remaining(a)-remaining(b));if(w||(!shots.length&&!threats.length))return ['TL',t[0].id]}
   if(has('CL')&&!shots.length&&threats.length)return ['CL'];
   if(threats.length&&has('E'))return ['E'];if(has('F'))return ['F'];if(has('E'))return ['E'];if(has('TL'))return ['TL',has('TL').targets[0]];
-  const other=acts.find(a=>!['BR','BO','EH','DD','PM','PN','PC','SA','SB','PA','EX','BN'].includes(a.a)&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
+  const other=acts.find(a=>!['BR','BO','EH','DD','PM','PN','PC','SA','SB','PA','EX','BN'].includes(a.a)&&!ACTS[a.a]&&!a.targets&&!a.opts);if(other)return [other.a];return ['skip']}
 // a free action someone offers this ship; null declines
 function aiFree(s,acts,why){if(why==='tarn'){// after attacking: only move if it gets clearly safer or lines up a better position
     const here={x:s.x,y:s.y,h:s.h};const v=p=>enemiesOf(s).reduce((t,e)=>t-threatTo(e,e,s,p),0);let best=null,bv=v(here)+.2;
@@ -109,7 +109,7 @@ function aiSlipDie(pool){const A=G.atk;const c=pool.find(i=>A.dice[i]==='crit');
 function aiTarget(s){if(G.ms){const c=scanTargets(s);if(c.length)return ['scan',c[0]]}let ws=weaponsFor(s);if(s.dmg.some(x=>x.up&&DAMAGE[x.c].k==='blinded'))ws=ws.filter(w=>w.k==='P');// blinded: no discard-to-fire or lock-spending weapon, the primary clears the card
   let best=null,bv=0;
   for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);
-    let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;// keep one-shot weapons for good shots
+    let v=expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)+(d.evade?-.5:0);if(v>=remaining(d))v+=3;v*=(1+d.cost/60)*(G.ms?msTargetWorth(s,d):1);if(w.k!=='P')v-=.4;{const f=w.ui!=null&&UPGRADES[s.ups[w.ui].id].wpn.soft;if(f)v*=typeof f==='function'?f(s,d):.5}// keep one-shot weapons for good shots
     if(v>bv){bv=v;best=[w.k,t.id]}}
   // the feedback rig: when it kills, or when there is nothing to shoot and the ship can take it
   {const f=feedTargets(s).map(ship).sort((a,b)=>remaining(a)-remaining(b))[0];if(f&&remaining(s)>1&&(remaining(f)<=1||!best&&remaining(s)>3))return ['feedback',f.id]}
