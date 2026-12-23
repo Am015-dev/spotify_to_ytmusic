@@ -57,6 +57,7 @@ const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
 const SETN={
   base:'Base game',
   river:'River',
+  r2:'Second river',
   ic:'Taverns',
   tb:'Merchants',
   abb:'Abbots',
@@ -130,20 +131,26 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
    if(ex.go){G.gold={};G.goldLeft=16;for(const p of G.pl)p.bars=0}
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
   // the wind roses (switch ex.wr) with no river: WR_CR starts the game in place of the normal start tile, which stays in the box
-  const wrStart=!!ex.wr&&!ex.river;
+  const wrStart=!!ex.wr&&!ex.river&&!ex.r2;
   // the schoolhouse (switch sc): its two halves lie to the right of the normal start tile; off with the river or the wind roses (see G.tea)
-  const scOn=!!ex.sc&&!ex.river&&!ex.wr;
+  const scOn=!!ex.sc&&!ex.river&&!ex.wr&&!ex.r2;
+  // the second river (switch r2): its tiles are all river tiles (never in the bag); the fork comes first, R2_v last (see G.rvs)
+  const r2=!!ex.r2;const r2Mid=[];let r2s=-1,r2f=-1,r2v=-1;
   const main=[];let start=-1,spring=-1,lake=-1;const river=[];
   // with an abbey set on, the base priories are not in the bag (the abbey tiles replace them)
-  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
-    if(d.set==='river'&&ex.river){if(d.spring)spring=t;else if(d.lake)lake=t;else for(let c=0;c<d.c;c++)river.push(t)}});
-  if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(ex.river?river.length+2:scOn?3:1);
+  TT.forEach((d,t)=>{if((d.set==='base'&&!((ex.mo||ex.m2)&&d.mon))||(d.set!=='river'&&d.set!=='r2'&&ex[d.set])){for(let c=0;c<d.c;c++){if(d.start&&!ex.river&&!wrStart&&!r2&&start<0){start=t;continue}if(wrStart&&d.start&&c===0)continue;if(wrStart&&d.id==='WR_CR'&&start<0){start=t;continue}main.push(t)}}
+    if(d.set==='river'&&ex.river){if(d.spring){if(!r2)spring=t}else if(d.lake){if(!r2)lake=t}else for(let c=0;c<d.c;c++)river.push(t)}
+    if(d.set==='r2'&&r2){if(d.spring)r2s=t;else if(d.fork)r2f=t;else if(d.vol)r2v=t;else for(let c=0;c<d.c;c++)r2Mid.push(t)}});
+  // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
+  const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
+  if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(r2?rp.length+1:ex.river?river.length+2:scOn?3:1);
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
-  if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
+  if(r2){G.rstack=rp;place(r2s,0,0,0);G.rvs=[{x:0,y:0,d:TT[r2s].V[0][0],lt:0}];G.rv=G.rvs[0];lg('The second river rises at its spring. The fork comes first. Each river tile must continue an open end. A river tile may not touch the other branch.','big')}
+  else if(ex.river){G.rstack=shuffle(river);G.lake=lake;place(spring,0,0,0);G.rv={x:0,y:0,d:1,lt:0};lg('The river rises at its spring. River tiles come first. Each must continue the river. It cannot turn the same way twice.','big')}
   else if(scOn){place(start,0,0,0);place(TT.findIndex(d=>d.id==='SC_W'),0,1,0);place(TT.findIndex(d=>d.id==='SC_E'),0,2,0);G.tea={at:'school',done:0}}
   else place(start,0,0,0);
-  if(ex.wr)G.rose=!ex.river&&TT[start].rose===5?{k:5,r:0,x:0,y:0}:null;   // WR_CR at the start is the first full rose (its own turn is 0)
+  if(ex.wr)G.rose=!ex.river&&!r2&&TT[start].rose===5?{k:5,r:0,x:0,y:0}:null;   // WR_CR at the start is the first full rose (its own turn is 0)
   G.first=o.first!=null?o.first:o.draw?rnd(np):0;   // a normal game draws who starts; lessons, story and tests start with seat 1
   G.cur={p:G.first};lg(`A new game for ${np} players${exList()}.`,'big');if(o.draw)lg(`${P(G.first).nm} is drawn to start.`,'big');nextPlayer(true);if(typeof refresh==='function')refresh()}
 function exList(){const l=Object.keys(G.ex).filter(k=>G.ex[k]).map(k=>SETN[k]);return l.length?' with '+l.join(', '):''}
@@ -180,7 +187,8 @@ function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.o
 function canPlace(t,r,x,y){const k=key(x,y);if(G.tiles[k])return false;if(G.fix&&G.fix.t===t&&r!==G.fix.r&&!isRiver(t))return false;let nb=0;
   for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;nb++;const a=edgeT(t,r,s),b=edgeT(N.t,N.r,OPP(s));if(a!==b&&a!=='A'&&b!=='A')return false}
   if(!nb)return false;
-  if(isRiver(t)){const rv=G.rv;if(!rv)return false;if(x!==rv.x+DX[rv.d]||y!==rv.y+DY[rv.d])return false;const ws=TT[t].V[0].map(e=>(e+r)%4);if(!ws.includes(OPP(rv.d)))return false;
+  if(isRiver(t)&&G.rvs){if(rvFit(t,r,x,y)<0)return false}
+  else if(isRiver(t)){const rv=G.rv;if(!rv)return false;if(x!==rv.x+DX[rv.d]||y!==rv.y+DY[rv.d])return false;const ws=TT[t].V[0].map(e=>(e+r)%4);if(!ws.includes(OPP(rv.d)))return false;
     if(ws.length===2){const nd=ws.find(e=>e!==OPP(rv.d));const turn=(nd-rv.d+4)%4;if(turn===2)return false;const lt=turn===1?1:turn===3?-1:0;if(lt&&lt===rv.lt)return false}}
   return shrOK(t,x,y)}
 // the shrine rules (switch ex.sh): a shrine may touch no two priories, a priory no two shrines; an abbey counts as a priory
@@ -195,14 +203,26 @@ function shrOK(t,x,y){if(!G.ex.sh)return true;const isS=!!TT[t].shr,isP=!isS&&ha
   if(isS&&prN.some(k=>around(k,u=>!!TT[u].shr)>=1))return false;
   if(isP&&shN.some(k=>around(k,u=>hasM(u)&&!TT[u].shr)>=1))return false;
   return true}
+// the second river (switch r2): the index of the open end G.rvs[i] that a river tile at x,y with rotation r continues, or -1.
+// Its river sides other than the entry face empty squares; each exit turns at most once the same way (memory lt per branch)
+function rvFit(t,r,x,y){const ws=TT[t].V[0].map(e=>(e+r)%4);
+  return G.rvs.findIndex(e=>{if(x!==e.x+DX[e.d]||y!==e.y+DY[e.d]||!ws.includes(OPP(e.d)))return false;
+    // each exit faces an empty square that no other branch heads for
+    if(ws.some(s=>s!==OPP(e.d)&&(G.tiles[key(x+DX[s],y+DY[s])]||G.rvs.some(q=>q!==e&&q.x+DX[q.d]===x+DX[s]&&q.y+DY[q.d]===y+DY[s]))))return false;
+    return ws.every(s=>{if(s===OPP(e.d))return true;const turn=(s-e.d+4)%4,lt=turn===1?1:turn===3?-1:0;return turn!==2&&!(lt&&lt===e.lt)})})}
+// the open ends after a river tile laid on end i: its entry end goes; each exit is a new end, with its own turn memory
+function rvsLay(i,t,r,x,y){const e=G.rvs[i],ends=G.rvs.filter((_,j)=>j!==i);
+  for(const s of TT[t].V[0].map(v=>(v+r)%4))if(s!==OPP(e.d)){const turn=(s-e.d+4)%4,lt=turn===1?1:turn===3?-1:0;ends.push({x,y,d:s,lt:TT[t].V[0].length>2?lt:lt||e.lt})}   // a fork: each branch's memory is its own turn
+  G.rvs=ends.map(q=>({...q}));if(!G.rstack.length)G.rvs=[];   // no river tile left: the open ends stay as edges, nothing more is laid on them
+  G.rv=G.rvs.length?{...G.rvs[0]}:null}
 function riverTurn(t,r){const rv=G.rv;const ws=TT[t].V[0].map(e=>(e+r)%4);if(ws.length<2)return {nd:null,lt:0};const nd=ws.find(e=>e!==OPP(rv.d));const turn=(nd-rv.d+4)%4;return {nd,lt:turn===1?1:turn===3?-1:0}}
 function legalPlacements(t){const o=[];const sym=symRots(t);for(const k in G.frontier){const [x,y]=unkey(k);for(const r of sym)if(canPlace(t,r,x,y))o.push({x,y,r})}return o}
 // rotations that give a different tile (a straight road looks the same turned twice); all four for river tiles (the U-turn rule cares)
 const SYMR=TT.map((d,t)=>{const seen=new Set(),o=[];for(let r=0;r<4;r++){const sig=JSON.stringify(TSEG[t].map(s=>s.e?s.e.map(e=>(e+r)%4).sort():s.h?s.h.map(h=>(h+2*r)%8).sort():'M'))+JSON.stringify([0,1,2,3].map(s=>edgeT(t,r,s)));if(d.V.length||!seen.has(sig)){seen.add(sig);o.push(r)}}return o});
 function symRots(t){return SYMR[t]}
 // ---------- turns ----------
-function drawNext(){if(G.rstack.length)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
-function nextTile(){if(G.rstack.length)return G.rstack[0];if(G.lake!=null)return G.lake;if(G.stack.length)return G.stack[0];return null}
+function drawNext(){if(G.rstack.length&&!G.normT)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
+function nextTile(){if(G.rstack.length&&!G.normT)return G.rstack[0];if(G.lake!=null)return G.lake;if(G.stack.length)return G.stack[0];return null}
 function tilesLeft(){return G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+bazHeld().length}
 function nextPlayer(first){const p=first?G.first||0:(G.cur.p+1)%G.np;startTurn(p,false)}
 // a sprite still on the board pays its owner 1 point at the start of each of his turns
@@ -220,16 +240,20 @@ function startTurn(p,bonus){if(G.over)return;
 // the hills box: a hill tile in hand hides one unseen tile from the end of the stack (out of the game); none when the stack is empty
 function hillTake(){if(!G.stack.length)return;G.under.push(G.stack.pop());lg('A tile is hidden under the hill. It is out of the game.','big')}
 function drawTurn(p,bonus){let t;
-  while(true){t=drawNext();if(t==null){if((G.bazQ&&G.bazQ.length)||G.bazDue){turnsOver();return}finish(p);return}
+  // the second river: the first tile of the pile that fits is drawn (R2_v, the last one, only when no other fits); when none fits, the pile leaves the game
+  if(G.rvs&&G.rstack.length){const i=G.rstack.findIndex(q=>legalPlacements(q).length);
+    if(i<0){lg('No river tile fits any open end. The rest of the river pile leaves the game.','bad');G.disc.push(...G.rstack);G.rstack=[];G.rvs=[];G.rv=null}
+    else if(i>0)G.rstack.unshift(G.rstack.splice(i,1)[0])}
+  while(true){t=drawNext();if(t==null){if(G.normT)G.normT=false;if((G.bazQ&&G.bazQ.length)||G.bazDue){turnsOver();return}finish(p);return}
     if(G.wyr&&TT[t].wyr&&G.wyr.at==null){G.wyr.aside.push(t);lg('The wyrm still sleeps. The tile is put aside; draw again.');continue}
     if(G.rules&&G.rules.noturn){const sr=symRots(t);G.fix={t,r:sr[rnd(sr.length)]}}
-    if(legalPlacements(t).length||bridgePlacements(t,p,false).length)break;
+    if(legalPlacements(t).length||bridgePlacements(t,p,false).length){if(G.normT)G.normT=false;break}
     if(isRiver(t)&&G.rstack.length&&G.rstack.some(x=>x!==t)){G.rstack.push(t);lg(`The river tile “${TT[t].n}” fits nowhere yet. It goes back in the river pile.`);continue}
     G.disc.push(t);G.stats.discards++;lg(`“${TT[t].n}” fits nowhere. It is set aside and you draw again.`,'bad');fx('discard')}
   if(G.ex.hi&&TT[t].hill)hillTake();G.turn++;G.cur={p,t,bonus:!!bonus,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='place';
   if(!G.halfway&&tilesLeft()<=Math.floor(G.total/2)){G.halfway=true;storyBeat('half')}
   lg(`${P(p).nm} draws “${TT[t].n}”${bonus?' (extra turn)':''}.`,'turn');fx('turn',p);if(G.ex.ri&&TT[t].rise)riseDo(t,p)}
-function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?riverTurn(t,m.r):null;
+function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv&&!G.rvs?riverTurn(t,m.r):null;const rvI=G.rvs&&isRiver(t)?rvFit(t,m.r,m.x,m.y):-1;
   // a bridge with the placement: on a neighbour it comes first (the new tile is not linked to it yet); on the new tile right after place()
   const bk=m.b?m.b[0]:null,onNb=bk!==null&&bk!==key(m.x,m.y);
   if(onNb)doBridge({k:bk,a:m.b[1]});
@@ -238,6 +262,9 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   if(m.b&&!onNb)doBridge({k:bk,a:m.b[1]});
   if(G.wyr&&TT[t].vol){G.wyr.at=c.k;if(G.wyr.aside.length){G.stack=shuffle(G.stack.concat(G.wyr.aside));G.wyr.aside=[]}lg('The wyrm wakes on the fire hill.','big');fx('wyrm',c.k)}
   if(wasRv){if(TT[t].V[0].length===1)G.rv=null;else G.rv={x:m.x,y:m.y,d:wasRv.nd,lt:wasRv.lt||G.rv.lt}}
+  if(rvI>=0)rvsLay(rvI,t,m.r,m.x,m.y);
+  // the lake of the second river (R2_v): the seat that laid it takes one more turn at once, with a normal tile (once: the flag bonusEarned is set here only)
+  if(G.ex.r2&&TT[t].set==='r2'&&TT[t].vol&&G.stack.length){c.bonusEarned=true;G.normT=true;lg(`${p.nm} takes another turn at once, with a normal tile.`,'good')}
   if(TT[t].lake){lg('The river ends at the pond. Normal tiles come next.','big')}
   lg(`${p.nm} places “${TT[t].n}”.`);fx('place',c.k);
   // a bazaar tile drawn from the stack starts an auction once the turns are over (see turnsOver)
@@ -1020,12 +1047,14 @@ function isKeepRoot(r){return !!(G.fd[r]&&G.fd[r].keep)}
 // a field's finished towns: n of them, q of those are keeps (each keep adds 1 to every farmer and granary of the field)
 // a besieged finished town counts double for its fields (a keep made from it is a normal keep and counts once)
 function fieldCount(F){const cs=[...fieldCities(F)];return {n:cs.reduce((a,r)=>a+(G.fd[r].sg&&!G.fd[r].keep?2:1),0),q:cs.filter(isKeepRoot).length}}
+// the hog herd (switch r2, tile R2_IIh): a field holding that tile's field segment 0 (the outer field) adds 1 per finished town, only in the final scoring
+function herdOn(F,r){return F.tiles.some(k=>{const T=G.tiles[k];return TT[T.t].herd&&find(T.s0)===r})}
 function finalScores(){// returns {per player breakdown} without changing G
   const add={};for(const p of G.pl)add[p.i]={road:0,town:0,priory:0,field:0,goods:0,extra:0};const det=[];
   // the showmaster on an open feature or field scores 2 per circus or acrobat tile round him, with or without the majority
   for(const r in G.fd){if(G.fd[r].done)continue;for(const f of figsIn(+r)){if(f.k!=='shw')continue;const pts=showPts(G.sk[f.s]);if(!pts)continue;add[f.p].extra+=pts;det.push({ty:'H',r:-1,pts,win:[f.p],k:'shw'})}}
   for(const r in G.fd){const F=G.fd[r];const root=+r;if(F.done)continue;const fs=figsIn(root);if(!fs.length)continue;const win=majority(fs);if(!win.length)continue;
-         if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={},hb=G.ex.lb?houseSum(F.tiles):0;for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q+hb;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
+         if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={},hb=G.ex.lb?houseSum(F.tiles):0,hd=G.ex.r2&&herdOn(F,root)?n:0;for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q+hb+hd;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
     let pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(root).length)pts=magPts(pts,F,magOn(root));if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
   if(G.ex.tb)for(const g of GOODS){const top=Math.max(...G.pl.map(p=>p.goods[g]));if(top>0)for(const p of G.pl)if(p.goods[g]===top)add[p.i].goods+=10}
   // every granary scores 4 per finished town of its field for its owner (all granaries of one field each score)
