@@ -176,6 +176,7 @@ def main():
     ap.add_argument("--out", default=str(SRC / ".staging"), help="staging folder (default games-src/.staging/)")
     ap.add_argument("--deploy", action="store_true", help="copy PASSING games into games/<slug><suffix>/index.html")
     ap.add_argument("--suffix", default="", help='deploy folder suffix, e.g. "-next" for a preview')
+    ap.add_argument("--rerun-red", action="store_true", help="with --deploy and the same --out as the run before: of the scenario and picture checks run only those that were red there; the green ones count (owner, 23 Dec: test once, PLAYBOOK-MISTAKES 6.13)")
     ap.add_argument("--no-check", action="store_true", help="skip every check (build + stamp only)")
     ap.add_argument("--quick", action="store_true", help="iterate: phone-check + scenario tests + QUICK sweep (4 games, 1 rotation)")
     ap.add_argument("--no-sweep", action="store_true", help="with --deploy: skip the sweep (say why in the commit)")
@@ -287,7 +288,18 @@ def main():
             if passing:
                 look = a.deploy and not a.no_look   # the same pages are scanned with axe (contrast / tap size / button names); verdict in 3b
                 projects = ["--project=phone"] + ([] if not a.full else ["--project=phone-s", "--project=pc"])
-                shutil.rmtree(out / ".inv", ignore_errors=True); shutil.rmtree(out / ".look-axe", ignore_errors=True)   # stale results of an earlier run
+                red = {}   # --rerun-red: game -> the checks that failed in the run before
+                if a.rerun_red:
+                    def reds(su, game=None):
+                        for sub in su.get("suites", []): reds(sub, sub["title"] if sub["title"] in passing else game)
+                        for sp in su.get("specs", []):
+                            if game: red.setdefault(game, set()).update([] if sp["ok"] else [sp["title"]])
+                    for su in json.load(open(out / ".check" / "scn.json")).get("suites", []): reds(su)
+                    miss = [s for s in passing if not red.get(s)]
+                    if miss: sys.exit("--rerun-red: no red check of an earlier run in this --out for: " + " ".join(miss))
+                    projects += ["--grep", "|".join("%s (%s)$" % (re.escape(s), "|".join(re.escape(x) for x in sorted(red[s]))) for s in passing)]
+                    print("[scn] only the red checks: " + "; ".join("%s: %s" % (s, ", ".join(sorted(red[s]))) for s in passing), flush=True)
+                else: shutil.rmtree(out / ".inv", ignore_errors=True); shutil.rmtree(out / ".look-axe", ignore_errors=True)   # stale results of an earlier run
                 def pw(slugs, extra_env, log):
                     return run_check([str(SRC / "node_modules" / ".bin" / "playwright"), "test"] + projects, str(SRC), dict(env3, SCN_SLUGS=",".join(slugs), PW_JSON=str(out / ".check" / "scn.json"), INV_OUT=str(out / ".inv"), **extra_env), log, 1800)
                 code, tail = timed("all" if len(passing) > 1 else passing[0], "scenarios", lambda: pw(passing, {"LOOK_OUT": str(out / ".look-axe")} if look else {}, out / ".check" / "scenarios.log"))
