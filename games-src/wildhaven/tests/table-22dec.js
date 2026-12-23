@@ -11,9 +11,12 @@ const SIZES = [[402, 724, 1], [375, 667, 1], [1366, 768, 0], [2048, 1085, 0]];
     await p.goto('file://' + path.join(__dirname, '..', 'wildhaven.html')); await wait(1200);
     ok(await p.evaluate(() => !!(window.WHP && window.WHM)), n + 'the game loaded');
     // Play = the full real game: basic map first, two dealt, or any of the ten; the rival gets another special map
-    ok(await p.locator('#wh-start').textContent() === 'Play' && !await p.locator('#wh-quick').count(), n + 'Play on the title, no second normal game');
+    ok(/^Playwith 3 extras$/.test(await p.locator('#wh-start').textContent()) && !await p.locator('#wh-quick').count(), n + 'Play on the title, no second normal game');
     await tap(p.locator('#wh-start')); await wait(400); ok(await p.locator('.wh-mapcard').count() === 1 && await p.locator('[data-map="A"]').count() === 1, n + 'first game: basic map');
     await tap(p.locator('.wh-seg button', { hasText: 'Deal two' })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 2, n + 'two maps dealt');
+    // every extra box is on from the first visit; this test is about the base box, so it asks for it by name
+    ok(/^With 3 extras: Sea Wing, Guests, New maps/.test(await p.locator('.wh-xline').textContent()), n + 'the extras are on'); await tap(p.locator('.wh-seg button', { hasText: 'Base box only' })); ok(await p.locator('.wh-xline').textContent() === 'Base box only.', n + 'one tap: base box only');
+    ok(await p.evaluate(() => { const G = WH.newGame({ players: 2, seed: 3, sets: { sea: 1 } }); G.pl[0].finals = ['f601', 'f602']; return WHM.goals(G).textContent.includes('Blue Zoo'); }), n + 'the goals window knows the new final cards');
     await tap(p.locator('.wh-seg button', { hasText: /^All$/ })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 10, n + 'ten maps to choose from');
     await tap(p.locator('[data-map="G"]')); await tap(p.locator('#wh-qstart')); await wait(700);
     ok(await p.evaluate(() => { const m = WHP.game().pl.map(x => x.map); return m[0] === 'G' && m[1] !== 'G' && 'CDEFHIJ'.includes(m[1]); }), n + 'chosen map is played');

@@ -76,7 +76,7 @@ const RUN = (N) => {
   const o = await pg.evaluate(`(${RUN})(${N})`);
   console.log(`${pc ? 'PC' : 'phone'}: ${o.states} states (${Object.entries(o.kinds).map(([k, v]) => k + ' ' + v).join(', ')}), ${o.moves} legal moves, ${o.uiStates} UI states explored`);
   const show = (h, l) => { if (l.length) console.log(`FAIL ${h}: ${l.length}\n  ` + [...new Set(l)].slice(0, 8).join('\n  ')); };
-  if (o.domG) fs.writeFileSync('/tmp/claude-0/s/402582234670/scratchpad/domg.json', o.domG);
+  if (o.domG) fs.writeFileSync(require('os').tmpdir() + '/wh-domg.json', o.domG);
   show('offered by the UI but illegal', o.illegal); show('legal but hidden by the UI', o.hidden); show('wired but not on screen', o.dom);
   if (errs.length) console.log('FAIL page errors: ' + errs.slice(0, 3).join(' | '));
   const fail = o.illegal.length || o.hidden.length || o.dom.length || errs.length || o.states < N;
