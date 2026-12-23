@@ -116,3 +116,5 @@ html.slip.fabrief:not(.ph) #pz .tray.p .die.used,html.slip #pz .tray .who{visibi
 @media (min-width:700px){html.slip:not(.ph) .gx-main{grid-template-rows:minmax(0,1fr) 56px!important}
 html.slip:not(.ph) .gx-dock-body{display:flex!important;flex-direction:row;align-items:center;gap:24px;padding:6px 16px}html.slip:not(.ph) #ftrk{flex:0 0 auto}html.slip:not(.ph) #goal{flex:1 1 auto;margin:0;padding:0}html.slip:not(.ph) #goal .ckrow{display:flex;flex-wrap:nowrap;gap:6px}html.slip:not(.ph) #goal .ck{flex:1 1 0}}
 html.slip.ph #bd>#acts .cof{margin-left:31px}
+@media (max-height:620px){html.slip.ph #news{display:none}html.slip.ph.ph-p #bd>#promptDock>#prompt{font-size:16px!important}}
+@media (min-width:700px) and (max-width:1100px){html.slip:not(.ph) .gx-main{grid-template-rows:minmax(0,1fr) 76px!important}html.slip:not(.ph) #ftrk{display:none}html.slip:not(.ph) #goal .ckrow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px}}
