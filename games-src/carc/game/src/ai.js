@@ -323,6 +323,7 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='baz')return aiBaz(s);
   if(G.step==='sign'){const ms=validMoves(s);if(G.sq.add==null)return {act:'sign',add:1};const sad=ms.find(m=>m.act==='sadd');return sad||ms[0]||null}
   if(G.step==='fairk'||G.step==='throw'||G.step==='swapw'||G.step==='toss'||G.step==='grab'){const fm=aiFairMove(s);if(fm)return fm}
+  if(['capin','capov','capout','capend'].includes(G.step)){const cm=capMove(s,lvOf(s));if(cm)return cm}
   // a step with no rule of its own: one legal move is that one; easy picks by rnd; otherwise the best one-ply value
   const moves=validMoves(s);if(!moves.length)return null;if(moves.length===1)return moves[0];
   if(lvOf(s)==='easy')return moves[rnd(moves.length)];
@@ -364,6 +365,38 @@ function aiCart(s){const lv=lvOf(s);let best=null,bv=-Infinity;
   for(const m of validMoves(s)){if(m.act!=='cart'||m.s<0)continue;const d=descRoot(find(m.s),lv);const v=worth(d,lv)*(d.p!=null?d.p:1);if(v>bv){bv=v;best=m}}
   return best&&bv>2.5?{act:'cart',s:best.s}:{act:'cart',s:-1}}
 // the keep question (switch ex.sp): build a keep over the finished two-tile town when an open feature touching its six squares promises more than the town pays now
+// the walled capital (switch cp): the four steps capin, capov, capout, capend. Null: no rule here (the default runs).
+// Values: capin puts a follower in the quarter worth most (castle: largest open town a rival holds; smithy: longest open road a rival holds; minster: 3 per open priory of a rival with 6+ tiles; market, late only: 3 per finished town beside the best field).
+const figsOn=r=>G.figs.filter(f=>f.s!=null&&find(f.s)===r);
+const capRoots=()=>{const o=[];for(let r=0;r<G.par.length;r++)if(find(r)===r&&G.fd[r])o.push(r);return o};
+const capWins=(fs,s)=>majority(fs).includes(s);
+function capPts(r){const F=G.fd[r];if(!F)return 0;if(F.ty==='C')return (F.tiles.length+(F.pen||0))*(F.cat?2:1);if(F.ty==='R')return F.tiles.length*(F.inn?2:1);if(F.ty==='M')return 9;if(F.ty==='F')return 3*fieldCities(F).size;return 0}
+function capQVal(q,s){const left=tilesLeft(),R=capRoots();let v=0;
+  if(q==='castle'){for(const r of R){const F=G.fd[r];if(F.ty!=='C'||F.done)continue;const fs=figsOn(r),w=majority(fs);if(w.some(p=>p!==s)&&!w.includes(s))v=Math.max(v,F.tiles.length+(F.pen||0))}}
+  else if(q==='smithy'){for(const r of R){const F=G.fd[r];if(F.ty!=='R'||F.done)continue;const w=majority(figsOn(r));if(w.some(p=>p!==s)&&!w.includes(s))v=Math.max(v,F.tiles.length)}}
+  else if(q==='minster'){for(const r of R){const F=G.fd[r];if(F.ty!=='M'||F.done)continue;const w=majority(figsOn(r));if(w.some(p=>p!==s)&&!w.includes(s)&&nbrCount(F.x,F.y)>=6)v+=3}}
+  else if(q==='market'){if(left>=30)return 0;for(const r of R){const F=G.fd[r];if(F.ty==='F')v=Math.max(v,3*fieldCities(F).size)}}
+  if(G.cap.q[q].filter(f=>f.p===s).length>=2)v/=2;return v}
+function capMove(s,lv){if(!G.cap)return null;if(lv==='easy'&&rnd(2)===0)return null;
+  const ms=validMoves(s);if(!ms.length)return null;const find1=pred=>ms.find(pred)||null;
+  if(G.step==='capin'){const left=tilesLeft(),need=left<=G.total/4?1:2;if(P(s).sup.f<need)return find1(m=>m.act==='capno');
+    let best=null,bv=-Infinity;for(const q of CPQ){const v=capQVal(q,s);if(v>bv){bv=v;best=q}}
+    if(bv<3)return find1(m=>m.act==='capno');return find1(m=>m.act==='capin'&&m.q===best&&m.k==='f')||find1(m=>m.act==='capno')}
+  if(G.step==='capov'){const own=q=>G.cap.q[q].some(f=>f.p===s);let best=null,bv=-Infinity;
+    for(const q of CPQ){if(own(q))continue;const rivals=G.cap.q[q].filter(f=>f.p!==s).length;const v=rivals>0?100+rivals:capQVal(q,s);if(v>bv){bv=v;best=q}}
+    return find1(m=>m.act==='capov'&&m.q===best)||ms[0]}
+  if(G.step==='capout'){const e=G.cur.coq[0],r=e.r,pts=capPts(r),own=G.cap.q[e.q].filter(f=>f.p===s);
+    if(!own.length)return find1(m=>m.act==='capstay');
+    if(capWins(figsOn(r),s))return find1(m=>m.act==='capstay');
+    const kinds=[...new Set(own.map(f=>f.k))].sort((a,b)=>(a==='f'?0:1)-(b==='f'?0:1));
+    for(const k of kinds){if(capWins(figsOn(r).concat([{p:s,k,s:r}]),s)&&pts>=3)return find1(m=>m.act==='capout'&&m.k===k);
+      if(own.length>=2&&capWins(figsOn(r).concat([{p:s,k,s:r},{p:s,k,s:r}]),s)&&pts>=8)return find1(m=>m.act==='capout'&&m.k===k)}
+    return find1(m=>m.act==='capstay')}
+  if(G.step==='capend'){let best=null,bv=-1;
+    for(const m of ms){if(m.act!=='capend')continue;const r=find(m.s);if(!G.fd[r])continue;
+      if(!capWins(figsOn(r).concat([{p:s,k:m.k,s:m.s}]),s))continue;const v=3*fieldCities(G.fd[r]).size;if(v>bv){bv=v;best=m}}
+    return best||find1(m=>m.act==='capstay')}
+  return null}
 function aiKeep(s,lv){const r=G.cur.keepQ[0].r;if(lv==='easy'||tilesLeft()<=4*G.np)return {act:'keep',yes:0};
   const ks=G.fd[r].tiles.slice();const ay=unkey(ks[0])[1],by=unkey(ks[1])[1];
   const perp=ay===by?[[0,-1],[0,1]]:[[-1,0],[1,0]];const area=ks.slice();
