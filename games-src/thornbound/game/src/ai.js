@@ -24,7 +24,7 @@ const LOCV=[1.5,1.5,1.7,2.2,1.2,1.3];            // rough worth of claiming each
 const LOCINF=[1,1,1,2,1,1];
 const lt=(S,l)=>S.map?S.map[l]:l;                  // Night Map: what stands on place l
 // Kingdom Card values (0-8) as a computer sees them
-const KCV=[0,4,4,3,5,7,3,4,3,4,3,4,5,5,4,3,3,6,3,2,3,2,2,4,3,3,4,3,3,3,3,3,4,3,3,5,4,3,4,3,3,3,3,5,3,3,4,3,4,3,3,4,3];
+const KCV=[0,4,4,3,5,7,3,4,3,4,3,4,5,5,4,3,3,6,3,2,3,2,2,4,3,3,4,3,3,3,3,3,4,3,3,5,4,3,4,3,3,3,3,5,3,3,4,3,4,3,3,4,3,  4,4,4,3.5,5,5,2.5,1.5,3,4,3.5,3.5,1.5,2.5,3];   // 52..66: strange Kingdom Cards
 const kcv=n=>KCV[n]||3;
 function heirOf(S,seat){return seat*100+13}
 // ---------------------------------------------------------------- state readers (own + public information only)
@@ -44,7 +44,7 @@ function oppHeraldPressure(S,seat,r){let n=0;for(const o of S.pl)if(o.seat!==sea
 function kcsOf(S,seat){return S.pl[seat].ks.filter(x=>x).map(x=>x.kc)}
 function haveKC(S,seat,n){return S.pl[seat].ks.some(x=>x&&x.kc===n)}
 // hidden pool of a rival: the cards that are in their hand, deck, face-down or bid (everything not in a public place)
-function hiddenPool(S,o){const P=S.pl[o];const known=new Set();for(const id of P.disc.concat(P.site,P.hq))known.add(id);for(const id of S.lost.concat(S.burned))if(own(id)===o)known.add(id);
+function hiddenPool(S,o){const P=S.pl[o];const known=new Set((S.x&&S.x.gone)||[]);for(const id of P.disc.concat(P.site,P.hq))known.add(id);for(const id of S.lost.concat(S.burned))if(own(id)===o)known.add(id);
   for(const R of S.reg)for(const id of R.up)if(own(id)===o)known.add(id);for(const c of ['relics','secrets','oaths'])for(const id of S.council[c])if(own(id)===o)known.add(id);for(const T of P.ks)if(T&&T.occ!=null)known.add(T.occ);
   const pool=[];for(let k=0;k<19;k++){const id=o*100+k;if(!known.has(id)&&!P.hq.includes(id))pool.push(id)}
   if(P.sup2&&!P.sup2.length&&!known.has(o*100+20))pool.push(o*100+20);return pool}
