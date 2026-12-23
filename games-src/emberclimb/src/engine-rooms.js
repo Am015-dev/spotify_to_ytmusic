@@ -83,7 +83,7 @@
     D.EVENTS[e.id].o.forEach(function (o, i) {
       var add = function (x) { out.push(Object.assign({}, o, { b: i }, x || {})); };
       if (o.others) G.hs.forEach(function (x, j) { if (x !== h && !x.dead) add({ t: o.t + ' ' + D.H[x.k].name.split(' ')[0], to: j, 'do': o.need ? {} : { swapc: j }, ask: o.need ? 'relic' : 0 }); });
-      else if (o.oc) Object.keys(D.H).forEach(function (k) { if (k !== h.k) add({ t: o.t + ' ' + D.H[k].role.split(' ')[1], 'do': { ocard: k } }); });
+      else if (o.oc) Object.keys(D.H).forEach(function (k) { if (k !== h.k && !D.H[k].box) add({ t: o.t + ' ' + D.H[k].role.split(' ')[1], 'do': { ocard: k } }); });
       else if (o.rr) { if (e.rr) add({ t: o.t + ' ' + D.RELICS[e.rr].name + ': another relic', 'do': { lose: e.rr, relic: 1 } }); } else add();
     }); return out;
   }
@@ -128,7 +128,7 @@
     if (e && !e.start && M('cruel')) { aliveHs().forEach(function (h) { G.lastHit = 'self'; loseHp(h, 2); }); if (G.scr === 'over') return; }
     G.rw = null; G.shop = null; G.evn = null; G.rest = null; G.scr = 'map'; if (e && e.nx) { if (e.nx === 'shop') genShop(); else if (e.nx === 'fly') G.fly = 1; else if (e.nx === 'b1') { var b1 = D.ENC.b[1]; startBattle('b', { id: b1[ri(3)], xr: 1 }); } else startBattle(e.nx); return; }
     if (bossRoom && (r || !e)) {
-      if (G.asc >= 13 && G.act === 3 && !G.dbl) { G.dbl = 1; var ob = D.ENC.b[3].filter(function (x) { return x !== G.boss; }); G.boss = ob[ri(ob.length)]; startBattle('b'); return; }
+      if (G.asc >= 13 && G.act === 3 && !G.dbl) { G.dbl = 1; var ob = bossPool(3).filter(function (x) { return x !== G.boss; }); G.boss = ob[ri(ob.length)]; startBattle('b'); return; }
       if (G.act < G.acts && !G.hs.some(function (h) { return h.dead; }) && !(G.act === 3 && G.k4 && !allKeys())) { G.act++; G.hs.forEach(function (h) { if (G.asc >= 6) healH(h, 4); else healH(h, 99); }); startAct(); return; } G.scr = 'over'; G.won = 1;
     }
   }

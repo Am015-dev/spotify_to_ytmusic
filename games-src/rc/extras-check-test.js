@@ -2,7 +2,7 @@
 // node extras-check-test.js           the rule rows and a short run (a few games of every kind)
 // node extras-check-test.js full 0 4  the full run, part 0 of 4 (start the parts side by side)
 const fs=require('fs'),vm=require('vm');
-const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','ai.js'];
+const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','ai.js'];
 const code=files.map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
 const cerr=[];const ctx={console:{log:console.log,error:(...a)=>cerr.push(a.join(' '))},Math,JSON,Date,setTimeout:()=>0,clearTimeout(){},localStorage:{getItem(){return null},setItem(){},removeItem(){}},refresh(){},performance:{now:()=>Date.now()}};
 vm.createContext(ctx);vm.runInContext(code+';UI.pause=true;UI.sim=true;',ctx);const E=s=>vm.runInContext(s,ctx);
@@ -32,7 +32,7 @@ E(`function xchk(on){const bad=[];const ok=t=>!t||on[t];
  if(!on.crew&&G.crew)bad.push('crew');if(!on.boy&&G.boy!=null)bad.push('boy');if(!on.surgeon&&G.herbS)bad.push('surgeon');if(!on.sevents&&(G.noFinds||[...Object.values(G.tok),...G.map.map(m=>m.tok)].some(t=>MTOK.some(k=>t[k]))))bad.push('mystery mark');
  const dup=(l,max,w)=>{const n={};for(const k of l)n[k]=(n[k]||0)+1;for(const k in n)if(n[k]>max(k))bad.push('too many '+w+' '+k)};
  dup(G.beast.concat(G.hunt),()=>1,'animals');dup(G.mys.deck.concat(G.mys.disc,Object.keys(G.kept).filter(k=>CARD[k]&&CARD[k].type&&k!=='m_web')),k=>CARD[k]&&CARD[k].cp||1,'mystery');dup(G.ev.deck.concat(G.ev.threat,G.ev.disc).filter(Boolean),k=>CARD[k].deck?99:CARD[k].cp||1,'morning');dup(G.items.map(i=>i.k),()=>1,'item');dup(G.map.map(m=>m.tile).filter(x=>x!=null).concat(G.tileDeck),()=>1,'land');dup(G.inv.board.concat(G.inv.deck),()=>1,'tool');
- if(G.np!==G.chars.filter(c=>!c.npc).length)bad.push('number of castaways');for(const c of G.chars){const d=CHARS[c.k].die;if(d&&!c.npc&&(c.w>=d)!==!!c.dead)bad.push('life of '+c.k);if(c.dead&&!c.npc&&!G.over&&!G.stk.length&&!G.q)bad.push('dead and the game goes on')}
+ if(G.np!==G.chars.filter(c=>!c.npc&&!c.nat).length||G.chars.filter(c=>c.nat).length!==(/^survey/.test(G.scen)?1:0))bad.push('number of castaways');for(const c of G.chars){const d=CHARS[c.k].die;if(d&&!c.npc&&(c.w>=d)!==!!c.dead)bad.push('life of '+c.k);if(c.dead&&!c.npc&&!G.over&&!G.stk.length&&!G.q)bad.push('dead and the game goes on')}
  if(G.x&&Object.keys(G.x).some(k=>!on[k]))bad.push('switch on by itself');
  if(planOpen()){const ids=allPawns().map(p=>p.id);for(const [k,id] of [['boy','boy'],['horse','horse'],['hdog','hdog']])if(!on[k]&&ids.includes(id))bad.push('pawn '+id);if(on.horse&&!ids.includes('horse'))bad.push('no horse');for(const s in SPECS())if(({beach:'beach',trail:'trail',dig:'folk'})[s]&&!on[({beach:'beach',trail:'trail',dig:'folk'})[s]])bad.push('job '+s)}
  return bad}

@@ -14,12 +14,13 @@
   function hx(h) { return 'h' + G.hs.indexOf(h); }
   function ex(e) { return 'e' + G.b.en.indexOf(e); }
   function FD(e) { return D.ENEMIES[e.id]; }
+  /*PART:engine-extras.js*/
   // ---------- cards
   function mk(id, u) { return { id: id, u: u ? 1 : 0, uid: ++G.uid }; }
   function eff(c) {
     var d = D.CARDS[c.id], up = c.u ? d.up || {} : {};
     var r = { id: c.id, name: d.name + (c.u ? '+' : ''), type: d.type, rar: d.rar, cost: up.c != null ? up.c : d.cost, ops: up.o || d.ops, fl: up.f != null ? up.f : d.fl, hero: d.hero, u: c.u, strike: d.strike, req: d.req, cm: up.cm || d.cm, od: up.od || d.od, os: up.os || d.os, ox: up.ox || d.ox, eot: d.eot };
-    var s = JSON.stringify(r.ops); r.tgt = d.tgt || /"(dmg|dmgs|dmg2|hit|hits|vuln|weak|poison|dblPoison|corpse|judge|wallop|melt|unload|copyatk|raw|shivs)"/.test(s.replace(/\["(foe|allst|rowst|power|poisoneach)".*?\]/g, '')) ? 1 : 0;
+    var s = JSON.stringify(r.ops); r.tgt = d.tgt || /"(cdie|dmg|dmgs|dmg2|hit|hits|vuln|weak|poison|dblPoison|corpse|judge|wallop|melt|unload|copyatk|raw|shivs)"/.test(s.replace(/\["(foe|allst|rowst|power|poisoneach)".*?\]/g, '')) ? 1 : 0;
     r.row = /"(row|rowhits|rowst|rowpoison|rawrow)"/.test(s) ? 1 : 0; if (!r.tgt && r.row && G && G.b && rowsUp() > 1) r.tgt = 1;   // with several rows you choose the row
     return r;
   }
@@ -80,7 +81,7 @@
   function restHeal(h) { return (G.gentle ? D.GENTLE.rest : 3) + (own(h, 'healing-moss') ? 3 : 0); }
   /*PART:engine-screen.js*/
   EC.E = {
-    MODS: X9.MODS, GOALS: X9.GOALS, DECKS: DECKS, canJoin: canJoin, lock: function () { }, boxes: boxes, lockOf: lockOf, BOX: BOX, newGame: newGame, G: function () { return G; }, set: function (g) { G = g; }, validMoves: validMoves, performMove: performMove, step: step, settle: settle, sideToAct: sideToAct, checkInvariants: checkInvariants, eff: eff, lines: lines, ops: function (o) { return o.map(function (x) { return word(x, 0).join(' '); }).join(' '); }, power: PT, previewHit: previewHit, previewPlay: previewPlay, previewEnd: previewEnd, moves: moves, canPlay: canPlay, cost: cost, reachable: reachable, save: save, load: load, clear: clear, has: has, own: own, restHeal: restHeal, evOpts: evOpts, evOk: evOk, tdOk: function (c) { return tdOk(G.td[0], c); }, okPick: function (i) { return okPick(G.b.pk, i); }, src: function () { return src(G.b.pk); }, limit: limit, num: function (v, h, e, X, c) { return val(v, h, e, X, c); }, canUp: canUp, canRem: canRem, allKeys: allKeys, dark: darkV, maxEn: function (h) { var b = 3 + (h.pw.fusion || 0); h.rel.forEach(function (r) { b += D.RELICS[r].en || 0; }); return Math.min(CAP.en, b); }, mk: mk, migrate: migrate, setSeed: function (s) { if (G) G.rs = s | 0; },
+    MODS: X9.MODS, GOALS: X9.GOALS, DECKS: DECKS, canJoin: canJoin, XT: XT, X: X, bosses: bossPool, lock: function () { }, boxes: boxes, lockOf: lockOf, BOX: BOX, newGame: newGame, G: function () { return G; }, set: function (g) { G = g; }, validMoves: validMoves, performMove: performMove, step: step, settle: settle, sideToAct: sideToAct, checkInvariants: checkInvariants, eff: eff, lines: lines, ops: function (o) { return o.map(function (x) { return word(x, 0).join(' '); }).join(' '); }, power: PT, previewHit: previewHit, previewPlay: previewPlay, previewEnd: previewEnd, moves: moves, canPlay: canPlay, cost: cost, reachable: reachable, save: save, load: load, clear: clear, has: has, own: own, restHeal: restHeal, evOpts: evOpts, evOk: evOk, tdOk: function (c) { return tdOk(G.td[0], c); }, okPick: function (i) { return okPick(G.b.pk, i); }, src: function () { return src(G.b.pk); }, limit: limit, num: function (v, h, e, X, c) { return val(v, h, e, X, c); }, canUp: canUp, canRem: canRem, allKeys: allKeys, dark: darkV, maxEn: function (h) { var b = 3 + (h.pw.fusion || 0); h.rel.forEach(function (r) { b += D.RELICS[r].en || 0; }); return Math.min(CAP.en, b); }, mk: mk, migrate: migrate, setSeed: function (s) { if (G) G.rs = s | 0; },
     debug: {
       junk: function (hi, id, n, where) { addJunk(G.hs[hi], id, n, where); },
       fight: function (kind, o) { if (G.at < 0) { G.at = 0; G.floor = 1; } startBattle(kind, o); }, foes: function (ids) { if (G.at < 0) { G.at = 0; G.floor = 1; } startBattle('m'); G.sup = {}; G.b.en = ids.map(function (id, i) { return mkEnemy(id, i % G.hs.length); }); G.b.pk = null; G.b.dw = 0; alive().forEach(plan); }, run: function (hi, ops, t) { run(G.hs[hi], ops, { t: t, a: atk0(G.hs[hi]) }); pump(); }, die: function (n) { G.b.die = n; alive().forEach(setInt); }, relic: function (id, hi) { gainRelic(id, hi || 0); }, grant: grant, ev: openEv, act: function (a) { G.act = a; startAct(); },

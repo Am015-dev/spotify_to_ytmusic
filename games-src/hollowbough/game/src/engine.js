@@ -8,7 +8,7 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
-if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog', 'packs'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
+if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog', 'packs', 'promos', 'ridgex', 'waterx'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
@@ -20,6 +20,7 @@ CARDS.forEach((c, i) => { CIDX[c.key] = i; for (let k = 0; k < c.copies; k++) { 
 const NALL = CARD_OF.length, NCARDS = CBOX.filter(b => !b).length; // every card there is; 128 = the plain deck
 // add-on boxes: BOX[name] = { setup, moves, act, prepare, score, grimPrep, check, strip }; G.x exists only when a box is switched on
 const BOX = {}, inPlay = (g, id) => !CBOX[id] || !!(g.x && g.x[CBOX[id]]);
+const inBox = e => !e.x || !!(G.x && G.x[e.x]);   // an entry of a shared list (forest, events, ledges ...) that only its add-on box brings
 function boxes(fn, ...a) { if (G.x) for (const b in G.x) if (BOX[b] && BOX[b][fn]) BOX[b][fn](...a); }
 const def = id => CARDS[CARD_OF[id]];
 const key = id => CARDS[CARD_OF[id]].key;
@@ -175,6 +176,7 @@ function scoreOf(seat) {
 }
 function sevScore(seat, ev) {
   const p = P(seat), sp = DATA.specialEvents[ev.k], s = sp.score; if (!s) return 0;
+  if (s.own) return HB.SEVX[sp.key](seat);
   if (s.flat != null) return s.flat;
   if (s.per_twig_on_event) return s.per_twig_on_event * ev.stock.twig;
   if (s.per_berry_on_event) return s.per_berry_on_event * ev.stock.berry;
@@ -222,7 +224,7 @@ function newGame(o) {
     players: [], deck: [], discard: [], meadow: [], limbo: [], lpriv: -1, forest: [], bev: [], sev: [], grim: null,
     cur: 0, first: 0, turn: 1, phase: 'play', ag: [], agI: 0, q: null, log: [], logN: 0, used: {}, over: null, nolog: false,
   };
-  const on = o.boxes ? Object.keys(BOX).filter(b => o.boxes[b]) : []; if (on.length) { G.x = {}; for (const b of on) G.x[b] = {}; }
+  const on = o.boxes ? Object.keys(BOX).filter(b => o.boxes[b] && (!(HB.NEEDS && HB.NEEDS[b]) || o.boxes[HB.NEEDS[b]])) : []; if (on.length) { G.x = {}; for (const b of on) G.x[b] = {}; }
   const ids = []; for (let i = 0; i < NALL; i++) if (inPlay(G, i)) ids.push(i);
   G.deck = shuffle(ids);
   for (let i = 0; i < 8; i++) G.meadow.push(G.deck.pop());
@@ -230,10 +232,10 @@ function newGame(o) {
     G.players.push({ name: x.name || ('Player ' + (i + 1)), ai: x.ai || null, seat: i, hand: [], city: [], res: newRes(), pts: 0, workers: 2, lost: 0, season: 0, passed: false, dep: [] });
   });
   for (let i = 0; i < np; i++) draw(i, 5 + i, true);
-  const fi = []; for (let i = 0; i < DATA.forest.length; i++) fi.push(i);
+  const fi = []; for (let i = 0; i < DATA.forest.length; i++) if (inBox(DATA.forest[i])) fi.push(i);
   shuffle(fi); G.forest = fi.slice(0, np >= 3 ? 4 : 3);
   DATA.basicEvents.forEach((e, i) => G.bev.push({ k: i, o: -1 }));
-  const si = []; for (let i = 0; i < DATA.specialEvents.length; i++) si.push(i);
+  const si = []; for (let i = 0; i < DATA.specialEvents.length; i++) if (inBox(DATA.specialEvents[i])) si.push(i);
   shuffle(si); for (const i of si.slice(0, 4)) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
   if (solo) G.grim = { diff: solo.difficulty, city: [], pts: 0, mb: [], fi: 0, bi: 4, ji: -1 };
   lg(solo ? 'A solo game against ' + DATA.soloName + ' (' + DATA.soloLevels[solo.difficulty - 1] + ') begins.' : 'A game for ' + np + ' begins. ' + pn(0) + (pn(0) === 'You' ? ' go first.' : ' goes first.'));
@@ -1142,7 +1144,7 @@ Object.assign(HB, {
   cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, NALL, inPlay, BOX, HAND, CITY, RES, SEASONS,
   cityCount: (g, seat) => withG(g, () => cityCount(P(seat))),
   // internals the AI and tests use
-  _: { rn, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
+  _: { rn, inBox, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
 });
 if (typeof module === 'object' && module.exports) module.exports = HB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

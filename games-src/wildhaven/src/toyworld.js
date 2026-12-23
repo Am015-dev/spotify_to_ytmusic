@@ -3,7 +3,7 @@
    u-U1, z-PZ-Africa, pt-guide, ui-..., bg-.... WH_WORLD.svg(stem) gives the drawing, WHART.url(stem) (art.js) the address. No picture files. */
 var WH_WORLD = (function () {
   'use strict';
-  var node = typeof ZK === 'undefined', K = node ? require('./toykit.js') : ZK, TOY = node ? require('./toysea.js') : WH_TOY, BOX = node ? (function () { try { return require('./toybox.js'); } catch (e) { return {}; } })() : (window.WH_TOYBOX || {});
+  var node = typeof ZK === 'undefined', K = node ? require('./toykit.js') : ZK, TOY = node ? require('./toyshore.js') : WH_TOY, BOX = node ? (function () { try { return require('./toybox.js'); } catch (e) { return {}; } })() : (window.WH_TOYBOX || {});
   var E = K.E, C = K.C, T = K.T, B = K.B, Y = K.Y, R = K.R, F = K.F, P = K.P, L = K.L, G = K.G, eye = K.eye, big = K.big, blush = K.blush, dk = K.dk, lt = K.lt, INK = K.INK, W = '#fffaf0';
   var D = node ? require('./data.js') : window.WH_DATA, CONT = {}; (D ? D.animals.concat(D.sea ? D.sea.animals.concat(D.guests.animals) : []) : []).forEach(function (a) { CONT[a.n || +a.id.slice(1)] = a.cont[0] || 'farm'; });
   function rng(n) { return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; }

@@ -270,6 +270,11 @@ const PAGES=[
   ['line','Before a town is finished and paid, everybody may send followers from the castle there. The smithy serves roads, the minster priories.'],
   ['line','Nobody leaves the quarter where the overseer stands.'],
   ['line','At the end the market sends farmers to the fields.']]},
+ {id:'market',title:'The market city',blocks:[
+  ['line','Four roads leave the city. When a road that leads there is finished you may give up its points and send one follower from it to a trade.'],
+  ['line','Wagons: 1 more for each tile of every road you finish. Mint: 3 for each banner of a finished town you stand in.'],
+  ['line','Books: 4 for each finished priory, also of others. Tannery: at the end 2 for each finished town beside your fields.'],
+  ['line','The follower stays there to the end. One of yours in each trade.']]},
 
 
 

@@ -1,5 +1,5 @@
 // Win rates with every add-on on, as a new player meets them: node tools/mix-balance.js [case] [games=40]. Cases: 2 3 4 (each alone), solo, x10, x14, x9; none = all, side by side. Exit 1 when a game sticks.
-const { VB } = require('../test/sim.js'), cp = require('child_process'), MIX = { x2: 1, x3: 1, x5: 1, x6: 1, x7: 1, x8: 1, x11: 1, x13: 1 }, [C, N0] = process.argv.slice(2), N = +N0 || 40;
+const { VB } = require('../test/sim.js'), cp = require('child_process'), MIX = { x2: 1, x3: 1, x5: 1, x6: 1, x7: 1, x8: 1, x11: 1, x12: 1, x13: 1 }, [C, N0] = process.argv.slice(2), N = +N0 || 40;
 if (!C) { let L = ['2', '3', '4', 'solo', 'x10', 'x14', 'x9'], bad = 0; const next = () => { const c = L.shift(); if (c) cp.spawn(process.execPath, [__filename, c, N], { stdio: 'inherit' }).on('exit', x => { bad |= x; next(); }); else if (!--next.n) process.exit(bad); }; next.n = 4; for (let i = 0; i < 4; i++) next(); }
 else {
   const box = Object.assign({}, MIX), n = /^[234]$/.test(C) ? +C : C === 'x9' ? 4 : 1; if (n === 1 && C !== 'solo' || C === 'x9') box[C] = 1; if (C === 'x14') ['x6', 'x11', 'x13'].forEach(x => delete box[x]);   // as the set-up page offers him

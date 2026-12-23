@@ -274,7 +274,7 @@ function capOutStart(c){if(!G.cap)return false;
   if(!coq.length)return false;
   c.coq=coq;G.step='capout';lg('The capital’s figures may go onto the features this tile finishes.','big');capoutNext();return true}
 // the scoring of the turn, after the capital's questions about the figures that leave the quarters (see capOutStart)
-function scoreDone(){const c=G.cur;scoreAfter();if(capDue(c))return;
+function scoreDone(){const c=G.cur;if(mktDue(c))return;scoreAfter();if(capDue(c))return;
   // a finished two-tile town may be covered by a keep first (one question per entry, see doKeep)
   if(c.keepQ&&c.keepQ.length){G.step='keep';return}
   afterKeeps()}

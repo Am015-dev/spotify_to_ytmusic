@@ -13,6 +13,7 @@
     { id: 'x9', name: 'Two on one estate', line: 'Four players: partners build one large estate together.', opts: [{ id: 'x9b', name: 'Harder side', line: 'The estate with rocks in it.' }] },
     { id: 'x10', name: 'Lone steward', line: 'Alone: fill four pieces of land along a river.', opts: [{ id: 'x10b', name: 'Harder estate', line: 'More pieces, fewer landings.' }] },
     { id: 'x11', name: 'Crests', line: 'Doubles fetch a crest: a strong rule with a price each season.' },
+    { id: 'x12', name: 'Third-collection extras', line: 'Two more estates, castle figures and score figures.' },
     { id: 'x13', name: 'Orchard terraces', line: 'A second place to build: fruit trees in pairs.', opts: [{ id: 'x13o', name: 'Fewer fruits', line: 'Two or three players leave some fruit out.' }] },
     { id: 'x14', name: 'Paper steward', line: 'One more neighbour, played by a deck of cards.', opts: [{ id: 'x14a', name: 'Head start', line: 'Five of its spaces are already full.' }, { id: 'x14b', name: 'Old land', line: 'It starts with a building, a mine and a keep.' }, { id: 'x14c', name: 'It begins', line: 'The paper steward plays first.' }, { id: 'x14d', name: 'Free turns', line: 'Some of its spaces give it another tile.' }] }];
   V.BOXBY = {}; V.BOXES.forEach(function (b) { V.BOXBY[b.id] = b; });
@@ -37,10 +38,14 @@
     [11, 'x1', 'BBBB KKCPP KKSSPP CBBBBBC SPPKKM SSCMM SBBB'], [12, 'x1', 'PPPP BBBPB SMMCBB SCSPSSM SKBBKC KKBKB KCBB'], [13, 'x1', 'BBKB MCKKB MBKKKC CPBPPPB BMCSPB BSBSP SSBS'], [14, 'x1', 'MBBS BCMCB BPPMPB KBPKPBS KBPKBS KCSCS KBBS'],
     [15, 'x1', 'MKKC CKBBP SPBBBP SPMBBBP SSMSSP KCBBC KKBB'], [16, 'x1', 'BBBB CKKKP KBKKPP BBMMCSS BMSSPP CBBBP SSBC'], [17, 'x1', 'KKCB SSBBB BSPPPC BBCMPPK SSSPMK BBCMK BKBB'], [18, 'x1', 'BBBB BBCSS PPPCSS MMMCBBB SSCKKB KKPPB KKPB'],
     [19, 'x3', 'BPBC PPPKM CPMSMB KKBSSBS KBBKBS BPBKC CBBS'], [20, 'x7', 'BBBC CBBMM KKPMKK SSPBKPP BSBPPC BCSBB BSSK', '2543 61654 543123 6123541 254612 61256 3413'],
+    [21, 'x12', 'CMMS CBBMS BBBKBP BBCPBBP SPPKCP KBBKS KSKS'], [22, 'x12', 'KKBB KSMCB MSCMSB CPBBSSB KBBSKP KBPCP BBPP'],
     [23, 'x4', 'CBBC KKKKK SPBBSP BSBBBPM BSBBPM CSKPC MSPB'],
     /* ours (tools/make-estates.js): nobody has published these seven; the edges of 26, 27 and 30 are as seen in pictures */
     [24, 'x4', 'PPCB BCPBB BBKPBM KKKPMBS BPKMBB BCKSS SSSC'], [25, 'x4', 'SPCB SSPBB KKPCBB SBBSSKC CBKKKB PBBMM PPBM'], [26, 'x4', 'CPCB BPSBB PBMSSB SCBMSKK SBBMBK PPKKB PBKC'], [27, 'x4', 'BBKK CBPSB SSBPSC MMCBPBM SPPKBB SKKBB KPCB'],
     [28, 'x4', 'CBBK KBCMP KKBMPP BCKBSPP BKBSBM BSBSB CSSP'], [29, 'x4', 'CPPK BPCKK BBBKBB BBSSPPC BSSBCM BPBKM SSKM'], [30, 'x4', 'PSKM PMSKS BPPCBC BBBKBPP BCBKBC BBKKB SSSM']];
+  /* contest estates: [number, the box that adds it]. Chosen like the first ten when the box is on; the rest of the game is unchanged with it off */
+  V.CONTEST = [[19, 'x3'], [20, 'x7'], [21, 'x12'], [22, 'x12']];
+  V.contestNos = function (box) { return V.CONTEST.filter(function (c) { return box && box[c[1]]; }).map(function (c) { return c[0]; }); };
   /* rows that are not a plain hexagon: [start, letters, numbers]; start counts half spaces, '.' = no space */
   V.WIDE = [
     [31, 'x9', [[-9, 'CBBB..PPBK', '6543..3456'], [-10, 'MSBMK.PBSBK', '41654.55512'], [-11, 'BCSMKKPBSBCK', '543125621323'], [-12, 'BBBSSSCBSCBBK', '6126541426214'], [-11, 'KCSPBMMMSBCK', '254312313452'], [-10, 'KSPBB.BBPPK', '61256.65215'], [-9, 'SPPB..BPPK', '3413..3143']]],

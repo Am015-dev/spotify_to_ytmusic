@@ -12,9 +12,9 @@ const CR=n=>()=>crestEl(n,60),FR=(a,b)=>()=>pairEl({a,b},29),ST=()=>h('div.stone
 const BOXPAGES=[
  {id:'boxes',title:'Add-ons',blocks:[
   ['line',m=>m.page?'Every add-on has its own switch, under Add-ons before a full game.':'These are in this game:'],
-  ['step','[[box-x1|More estates]]',m=>m.x1||m.x3||m.x7],['step','[[box-x4|Boundary stones]]',m=>m.x4],['step','[[box-x2|Odd tiles and halls]]',m=>m.x2||m.x5||m.x6],['step','[[box-x8|Pedlar\u2019s road]]',m=>m.x8],['step','[[box-x11|Crests]]',m=>m.x11],['step','[[box-x13|Orchard terraces]]',m=>m.x13],['step','[[box-x9|Two on one estate]]',m=>m.x9],['step','[[box-x10|Lone steward]]',m=>m.x10],['step','[[box-x14|Paper steward]]',m=>m.x14]]},
+  ['step','[[box-x1|More estates]]',m=>m.x1||m.x3||m.x7||m.x12],['step','[[box-x4|Boundary stones]]',m=>m.x4],['step','[[box-x2|Odd tiles and halls]]',m=>m.x2||m.x5||m.x6],['step','[[box-x8|Pedlar\u2019s road]]',m=>m.x8],['step','[[box-x11|Crests]]',m=>m.x11],['step','[[box-x13|Orchard terraces]]',m=>m.x13],['step','[[box-x9|Two on one estate]]',m=>m.x9],['step','[[box-x10|Lone steward]]',m=>m.x10],['step','[[box-x14|Paper steward]]',m=>m.x14]]},
  {id:'box-x1',title:'More estates',blocks:[
-  ['line','Eight more estates. Everybody is dealt one of them.',m=>m.x1],['line','A contest estate is chosen like the first ten.',m=>m.x3||m.x7],
+  ['line','Eight more estates. Everybody is dealt one of them.',m=>m.x1],['line','A contest estate is chosen like the first ten.',m=>m.x3||m.x7],['line','Estates 21 and 22 are chosen like the first ten. Keeps stand as castles, the points have a figure for each player.',m=>m.x12],
   ['heading','Keep ties (a choice)',m=>m.x1],['line','A new tile must touch a keep, or reach one over built spaces of its own colour. A new keep goes anywhere next to your land.',m=>m.x1],
   ['row',T('castle'),'Fetch a keep','Both dice and 5 points bring a keep nobody took into your storage.',m=>m.x1]]},
  {id:'box-x4',title:'Boundary stones',blocks:[
@@ -48,7 +48,7 @@ const BOXPAGES=[
   ['line','It has two cards. The white die picks one, its own die picks a stall. It takes the first tile that fits.'],['line','A full card scores. It also sells, buys in the back lane and wins colour bonuses. It hires nobody and reads no lore.'],
   ['line','At the end: 4 a lore tile, 1 a crate, silver and reserve tile, 2 a tile on open cards. You need more points than it has.'],['note','Not with waystations, one estate for two, or the lone steward.']]}];
 /* a page of the add-ons is in the book when one of these is in play; what an add-on changes on a base page is one line there with a link */
-const NEED={boxes:'x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x13 x14','box-x1':'x1 x3 x7','box-x2':'x2 x5 x6'},MORE={
+const NEED={boxes:'x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14','box-x1':'x1 x3 x7 x12','box-x2':'x2 x5 x6'},MORE={
  turn:[['x11','Two equal dice may fetch a [[box-x11|crest]] instead.'],['x13','A die may also take or plant a pair of trees in the [[box-x13|orchard]].']],
  sell:[['x8','Sold crates go on your [[box-x8|road]] and may bring rewards.']],
  lane:[['x6','A [[box-x2|waystation]] lies beside the back lane for the same price.'],['x13','Or buy a pair of trees from the [[box-x13|orchard]] store.']],

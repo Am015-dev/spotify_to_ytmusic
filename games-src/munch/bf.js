@@ -17,7 +17,7 @@ function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const i
     case 'join':return 'ms';
     case 'bribe':return 'm'+m.tgt;
     case 'play':
-      if(isB(c)||c.sp==='cheat')return 'hero';if(c.sp==='portal')return 'door';if(c.sp==='coward')return 'fh';if(m.tgt==='p')return 'fh';if(m.tgt==='m')return 'ms';if(c.sp==='wander')return 'ms';
+      if(isB(c)||c.sp==='cheat'||c.sp==='rank')return 'hero';if(c.sp==='portal')return 'door';if(c.sp==='coward')return 'fh';if(m.tgt==='p')return 'fh';if(m.tgt==='m')return 'ms';if(c.sp==='wander')return 'ms';
       if(typeof m.tgt==='number'){if(cb&&cb.mons[m.tgt]&&(c.t==='enh'||c.t==='oneshot'||['illusion','mate','garlic'].includes(c.sp)))return 'm'+m.tgt;return m.tgt===me?'hero':'p'+m.tgt}
       return 'hero'}
   return null}
@@ -178,13 +178,13 @@ function bfTeach(me){bfFinger(null);return;if(!G||!G.learn||me<0||G.winner||side
   bfFinger(null)}
 // ---- one short line for "what to do now" (≤ 8 words) ----
 // the first time a new kind of card is in your hand, the one guidance line explains it (while you have a legal move with it)
-const XTELL={orc:'Orc: hit by a curse? Lose a level instead.',gnome:'Gnome: a monster card adds its level.',bard:'Bard: roll higher, a rival helps free.',ranger:'Ranger: pay cards to ride a monster.',steed:'Steed: put it on your hero.',gear:'Steed booster: put it on the steed you ride.',boost:'Booster: fix it to one of your items.',hire:'Hireling: takes the fall for you, once.',portal:'Portal: put it on the door.',dungeon:'The big card rules everybody. Tap it.'};
-const xKind=c=>!c.x3?'':c.t==='race'?c.race:c.t==='class'?c.cls:c.steed?'steed':c.gear?'gear':c.att?'boost':c.sp==='hire'?'hire':c.sp==='portal'?'portal':'';
+const XTELL={orc:'Orc: hit by a curse? Lose a level instead.',gnome:'Gnome: a monster card adds its level.',bard:'Bard: roll higher, a rival helps free.',ranger:'Ranger: pay cards to ride a monster.',steed:'Steed: put it on your hero.',gear:'Steed booster: put it on the steed you ride.',boost:'Booster: fix it to one of your items.',hire:'Hireling: takes the fall for you, once.',centaur:'Centaur: ride every steed you find.',scale:'Scalefolk: no armor? Your scales give +2.',rank:'Title: put it on your race or class.',junior:'Epic powers for you, from now on.',portal:'Portal: put it on the door.',dungeon:'The big card rules everybody. Tap it.'};
+const xKind=c=>!c.x3?'':c.t==='race'?c.race:c.t==='class'?c.cls:c.steed?'steed':c.gear?'gear':c.att?'boost':c.sp==='hire'?'hire':['portal','rank','junior'].includes(c.sp)?c.sp:'';
 function xTell(me){if(!UI.xk||UI.xk.gid!==G.gid)UI.xk={gid:G.gid,told:{},cur:null};const K=UI.xk;if(K.cur&&K.cur.ln!==G.ln){K.told[K.cur.k]=1;K.cur=null}
   const live=!!G&&!G.winner&&['setup','main','post'].includes(G.phase)&&me>=0&&sideToAct()===me&&P(me).human&&!G.q&&!PB.cur&&!G.les&&!G.tut&&!(typeof tutOn==='function'&&tutOn());
   if(!live)return null;if(K.cur)return K.cur;const vm=validMoves(me);let k=null,x3=null;
   for(const id of P(me).hand){const c=cd(id),kk=xKind(c);if(kk&&XTELL[kk]&&!K.told[kk]&&vm.some(m=>m.card===id)){k=kk;x3=c.x3;break}}
-  if(!k&&G.dun&&!K.told.dungeon){k='dungeon';x3='e'}
+  if(!k&&G.dun&&!K.told.dungeon){k='dungeon';x3=DUN[G.dun].box||'e'}
   if(!k)return null;K.cur={k,x3,ln:G.ln};return K.cur}
 function bfNow(me){const xt=xTell(me);return xt&&BF.pick==null?XTELL[xt.k]:bfLine(me)}
 function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return '';const p=P(s);const mine=me>=0&&s===me&&P(me).human;

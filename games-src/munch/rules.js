@@ -107,63 +107,78 @@ const PAGES=[
   ['row',back('tr'),'4 treasure cards','Dealt to each hero.'],
   ['line','Before the first turn you may play any races, classes and items from your hand. Then tap <b>Ready</b>.'],
   ['note','3 to 6 heroes. Choose computer skill and expansions under <b>Play</b>.']]},
- {id:'exp',on:x('abcde'),title:'Expansions',blocks:[
+ {id:'exp',on:x('abcdefghi'),title:'Expansions',blocks:[
   ['line','Each one is a switch under Play. Their cards carry a coloured letter.'],
-  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]')])],
+  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]'),w(x('f'),'Stacked Decks','D','[[stacked|More of everything]]'),w(x('g'),'Hooves and Scales','H','[[hooves|Centaurs, Scalefolk, titles]]'),w(x('h'),'Deeper Cellars','P','[[dungeon|More dungeons, portals]]'),w(x('i'),'Tooth and Fossil','T','[[ride|Steeds, hirelings, old monsters]]')])],
   ['line','With a switch on, every hero starts with at least one new door card. The first doors (two for each hero) hold new cards from every expansion that is on.'],
   ['note','Rivals get the same deal. After that the deck is an ordinary shuffle.']]},
- {id:'orc',on:x('abcd'),size:[88,88],title:'Added races and classes',blocks:[
+ {id:'orc',on:x('abcdi'),size:[88,88],title:'Added races and classes',blocks:[
   ['row',art('orc'),'Orc (O)','When a curse hits you, you may lose a level instead, but not at level 1. Beat a monster alone by more than 10 for one extra level.'],
-  w(x('bcd'),'row',art('gnome'),'Gnome (S)','Alone in a fight, play a monster from your hand as an illusion and add its level. Items starting with G or N give +1. Monsters take you for a Halfling. The Sniffer never catches you.'),
-  w(x('bc'),'row',art('bard'),'Bard (S)','See [[bard|the Bard’s song]].')]},
- {id:'bard',on:x('bc'),size:[88,88],title:'The Bard',blocks:[
+  w(x('bcdi'),'row',art('gnome'),'Gnome (S)','Alone in a fight, play a monster from your hand as an illusion and add its level. Items starting with G or N give +1. Monsters take you for a Halfling. The Sniffer never catches you.'),
+  w(x('bci'),'row',art('bard'),'Bard (S)','See [[bard|the Bard’s song]].')]},
+ {id:'bard',on:x('bci'),size:[88,88],title:'The Bard',blocks:[
   ['row',art('bard'),'Charm a helper','In your own fight, discard a card and pick a rival. Both roll. Roll higher and they must help for free, but never for the winning level.'],
   ['row',H('chest'),'Lucky treasure','When you win on your turn, draw 1 extra treasure, then throw one back.']]},
- {id:'ride',on:x('cd'),size:[88,88],title:'Steeds and hirelings',blocks:[
+ {id:'ride',on:x('cdgi'),size:[88,88],title:'Steeds and hirelings',blocks:[
   ['row',def(c=>c.steed)?()=>svgArt(def(c=>c.steed),def(c=>c.steed).k):H('run'),'Steeds (U, W)','One each. A Big item that carries itself. Its run bonus replaces yours. Behind a door you may fight it instead: level twice its bonus, 1 level, 1 treasure.'],
   ['row',art('porter'),'Hirelings (U, W)','One each, played any time. Lose a fight, and one can take the fall: you get away. Some [[hire|hold an item]].'],
-  w(x('d'),'row',art('ranger'),'Ranger (W)','Discard as many cards as a monster has treasures. It becomes your steed, with that bonus. No level, no treasure.')]},
- {id:'hire',on:x('cd'),size:[88,88],title:'More on hirelings and steeds',blocks:[
+  w(x('di'),'row',art('ranger'),'Ranger (W)','Discard as many cards as a monster has treasures. It becomes your steed, with that bonus. No level, no treasure.')]},
+ {id:'hire',on:x('cdgi'),size:[88,88],title:'More on hirelings and steeds',blocks:[
   ['row',art('xc-guide'),'They hold an item','Some hold one item that their own race or class may use. It counts for you and leaves with them. If they are fired, you keep it.'],
   ['row',art('horde'),'Monsters see them','A plus or minus against a race, class or sex also counts for your hireling. Send him away and it stops. A Mishap ignores him.'],
-  ['row',art('loophole'),'Loophole','It may also give you a second steed or hireling, or let a hireling hold a forbidden item. Never the Budget Goblin.']]},
- {id:'boost',on:x('abcd'),title:'Boosters',blocks:[
-  w(x('abcd'),'line','Fix one to an item you have in play. It stays there for good and is sold, stolen, looted or lost with it.'),
-  w(x('cd'),'line','Some go on the steed you ride, in the same way.'),
-  w(x('ad'),'heading','Lasting curses (O, W)'),
-  w(x('ad'),'line','A few curses stay on you. The Ring of Undoing takes them off.')]},
- {id:'dungeon',on:x('e'),title:'Dungeons and portals',blocks:[
+  ['row',art('loophole'),'Loophole','It may also give you a second steed or hireling, or let a hireling hold a forbidden item. Never the Budget Goblin.'],
+  w(x('i'),'row',art('xi-rex'),'Biter, a Good Boy','He has a price, so he is an item: trade him or sell him. No other hireling can be sold.'),
+  w(x('i'),'row',art('xi-pink'),'…Painted Rose, with Nails','A booster for your steed or for an item. It stays there.')]},
+ {id:'boost',on:x('abcdfgi'),title:'Boosters',blocks:[
+  w(x('abcdfi'),'line','Fix one to an item you have in play. It stays there for good and is sold, stolen, looted or lost with it.'),
+  w(x('cdgi'),'line','Some go on the steed you ride, in the same way.'),
+  w(x('adgi'),'heading','Lasting curses (O, W)'),
+  w(x('adgi'),'line','A few curses stay on you. The Ring of Undoing takes them off.')]},
+ {id:'dungeon',on:x('eh'),title:'Dungeons and portals',blocks:[
   ['line','The big card beside the door is a rule for everybody.'],
   ['line','A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight.'],
   ['line','Some portals open a second dungeon beside the first. All open ones count. Where two say different things, the newer one wins.'],
+  w(x('e'),'line','The Red Door lets only you in. The others follow at the start of their own turn. Until then each place has its own rules, with no help and no trade between them.'),
+  w(x('h'),'line','Deeper Cellars adds 20 dungeons and 8 kinds of portal. With both cellars on there are 40 dungeons in one pile.'),
   ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.']]},
+ {id:'stacked',on:x('f'),title:'Stacked Decks',blocks:[
+  ['line','Your deck holds a third of its doors, or half when another expansion is on. Which ones changes every game.'],
+  ['row',art('xf-three'),'More races and classes','Three at once with one card, any number with the rarest. One such card at a time. You may swap it for another.'],
+  ['row',art('xf-very'),'Boosts on boosts','Only on a monster that has a boost. A stronger one gets stronger, a weaker one weaker.'],
+  ['row',art('xf-bus'),'Several guests','Send in up to 2 or 3 monsters from your hand.'],
+  ['row',art('xf-twohands'),'Bigger cheats','They are cheat cards too. One adds 2 to the item. One also works in a fight.'],
+  ['row',art('xf-gifted'),'Gifted Child','The epic powers of your race and class, at any level. See [[epic1|races]] and [[epic2|classes]].']]},
+ {id:'hooves',on:x('gi'),size:[88,88],title:'Centaurs, Scalefolk, titles',blocks:[
+  ['row',art('centaur'),'Centaur','Any number of steeds, all at once. +1 to run away while you have none. Your race goes? You keep the best steed.'],
+  ['row',art('scale'),'Scalefolk','No armor on: +2. Caught while running, once a fight: leave an item behind and get away.'],
+  w(x('g'),'row',art('xg-board'),'Titles','Put one on a race or class you have. It leaves with it. Never two with the same name, but different ones add up.'),
+  w(x('g'),'note','With few expansions on, some Centaur and Scalefolk cards stay in the box.')]},
  {id:'epic',on:x('z'),title:'Beyond Level Ten',blocks:[
   ['line','A switch of its own under Play, off at first. Play to <b>level 20</b>. Level 10 needs no kill, levels 19 and 20 do.'],
   ['step','From level 10 on you kick open <b>two doors</b>.'],
   ['step','Curses first, then all other cards. A class or race may be played at once.'],
   ['step','Then the monsters, all together. A boost goes on the monster.'],
   ['line','From level 10 on your race and class can do more: [[epic1|races]], [[epic2|classes]]. Fall below 10 and it is gone.'],
-  w(x('cd'),'line','Your steed carries one more Big item.')]},
- {id:'epic1',on:x('z'),size:[88,88],title:'Epic races',blocks:[
+  w(x('cdgi'),'line','Your steed carries one more Big item.')]},
+ {id:'epic1',on:x('zf'),size:[88,88],title:'Epic races',blocks:[
   ['row',H('hero'),'Human','Keep a monster of level 5 or less as a pet instead of fighting it. Use it once: its level for a hero, or as a guest monster.'],
   ['row',art('elf'),'Elf','Two arrows a turn into a fight of others: pay a card, -2 for either side.'],
   ['row',art('dwarf'),'Dwarf','No hand limit.'],
   ['row',art('halfling'),'Halfling','Two items a turn for double.'],
-  w(x('abcd'),'row',art('orc'),'Orc (O)','Eat a monster of level 1. It counts as a kill.'),
-  w(x('bcd'),'row',art('gnome'),'Gnome (S)','Two treasures when you get away from a fight.')]},
- {id:'epic2',on:x('z'),size:[88,88],title:'Epic classes',blocks:[
+  w(x('abcdi'),'row',art('orc'),'Orc (O)','Eat a monster of level 1. It counts as a kill.'),
+  w(x('bcdi'),'row',art('gnome'),'Gnome (S)','Two treasures when you get away from a fight.')]},
+ {id:'epic2',on:x('zf'),size:[88,88],title:'Epic classes',blocks:[
   ['row',art('warrior'),'Warrior','Two-handed things need one hand. Two Big items.'],
   ['row',art('wizard'),'Wizard','Pay a card and roll to outrun a curse, again and again.'],
   ['row',art('thief'),'Thief','Once on your turn: pay a card, take a random card from a rival’s hand. No roll.'],
   ['row',art('cleric'),'Cleric','Any time: two cards from hand or table for the top treasure.'],
-  w(x('bc'),'row',art('bard'),'Bard (S)','Draw 2 extra treasures, then throw 2 back.'),
-  w(x('d'),'row',art('ranger'),'Ranger (W)','A monster is thrown away? Give up your whole hand (3 cards or more) and ride it.')]},
+  w(x('bci'),'row',art('bard'),'Bard (S)','Draw 2 extra treasures, then throw 2 back.'),
+  w(x('di'),'row',art('ranger'),'Ranger (W)','A monster is thrown away? Give up your whole hand (3 cards or more) and ride it.')]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card texts and art are our own. The rules follow the card game it is based on.'],
-  w(x('abcde'),'line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'),
+  w(x('abcdefghi'),'line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'),
   ['line','Out of turn you play in set moments: fights, and before a rival kicks the door.'],
-  ['line','Left out: listening at the door and shared victory.'],
-  w(x('e'),'line','Also left out: heroes who are in two different dungeons.')]}];
+  ['line','Left out: listening at the door and shared victory.']]}];
 GXR.init({key:'doorkick-dungeon',title:'How to play',pages:()=>PAGES.filter(p=>!p.on||p.on()).map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.on||b.on()).map(b=>b[0]==='table'?['table',b[1].filter(r=>!r.on||r.on())]:b)})),drawer:'dkRules',opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f8f0dc',ink:'#2a1a0a',soft:'#553d22',line:'#d8c49a',head:'#3a2210',headInk:'#fbf1d2',go:'#7a1f31',goInk:'#fff6dc',tile:'#efe0bd'}});
 })();

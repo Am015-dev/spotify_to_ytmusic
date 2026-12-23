@@ -2238,7 +2238,7 @@
    "id": "epic",
    "name": "Beyond Level Ten",
    "year": 2007,
-   "switch": "off: offered as A longer game (twice as long)",
+   "switch": "off by default",
    "items": [
     {
      "what": "Epic powers: Human, 4 classes, 3 races of the base box",
@@ -2500,10 +2500,9 @@
      "rule": "Everybody is in the same place",
      "change": "One portal lets the others follow only at their own turn: until then no help and no trade between the two places",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "not built: it needs heroes in two places at once, with a rule of the dungeon for each hero"
+     "state": "in",
+     "test": "more-test.js e: the Red Door takes only the one who opens it; each lives by the rules of the place they are in; no help between the two places; no trade between the two places; the others follow at the start of their own turn; a second Red Door: those behind catch up by one place",
+     "source": "BOOK"
     },
     {
      "rule": "Base box only",
@@ -2527,20 +2526,108 @@
    "id": "x6",
    "name": "Stacked Decks",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
-     "what": "Door cards",
-     "published": 70,
-     "ours": 0,
-     "state": "missing",
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 18,
+     "ours": 18,
+     "state": "in",
      "source": "LIST"
     },
     {
-     "what": "Treasure cards",
-     "published": 42,
+     "what": "Cards for three or more races or classes",
+     "published": 8,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Guest cards for several monsters",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Early epic cards",
+     "published": 3,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monsters",
+     "published": 11,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 20,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Boosts of boosts",
+     "published": 6,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Curses",
+     "published": 2,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Item boosters",
+     "published": 11,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Stronger cheat cards",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Level cards",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Items, one-shots and other treasures",
+     "published": 21,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
      "source": "LIST"
     }
    ],
@@ -2549,56 +2636,64 @@
      "rule": "Two races or two classes at most",
      "change": "Three with one card, any number with another; one such card at a time; it may be swapped for a better one",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js f: three races with the new card, the fourth pushes the oldest out; any number of races, any number of classes; one such card at a time, swapped for a better one; the curse takes the card, another from the hand saves the races",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The two-race card needs a race",
+     "change": "All its limits count for the new cards: a race (class) first, gone with the last one, one at a time",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js f: these cards need a race or class first; the last race takes the card with it",
      "source": "BOOK"
     },
     {
      "rule": "A boost goes on a monster",
      "change": "A new kind goes only on a boosted monster and makes the boost stronger",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js f: a boost of a boost needs a boost; it makes a weaker monster weaker, no extra treasure; when the boosts go, the boost of the boost goes too",
      "source": "BOOK"
     },
     {
      "rule": "One guest monster",
      "change": "Some guest cards bring several monsters",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js f: guests: up to 2, one at a time; guests: up to 3, or enough earlier",
      "source": "BOOK"
     },
     {
      "rule": "A cheat card goes on one item",
      "change": "Stronger cheat cards; everything said about cheating counts for them too",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js f: the bold cheat; the late cheat works in the middle of a fight; cheats allow a second steed and a second hireling; the fine print takes every cheat",
      "source": "BOOK"
     },
     {
      "rule": "Epic powers start at level 10",
      "change": "One card gives them to a hero of any level",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js f: epic powers early, without the long game: one door, level 10 wins; with the long game still one door below level 10",
      "source": "BOOK"
     },
     {
      "rule": "How many doors to mix in",
-     "change": "A third with the base box alone, half with one set, all with more",
+     "change": "A third with the base box alone, half with one or more expansions; two thirds or all only with a second base box, which we do not have",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js f: a third of the doors alone, half with another set, all treasures; anew each game",
      "source": "BOOK"
     },
     {
      "rule": "No boosters for items",
      "change": "An item booster is played on one item in play that gives a bonus, stays there for good, and is lost, stolen or looted with it",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js f: a booster for any item with a bonus, not for steeds or boosters; the booster is lost and sold with its item",
      "source": "BOOK"
     }
    ]
@@ -2607,70 +2702,166 @@
    "id": "x7",
    "name": "Hooves and Scales",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
-     "what": "Door cards",
-     "published": 77,
-     "ours": 0,
-     "state": "missing",
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
      "source": "LIST"
     },
     {
-     "what": "Treasure cards",
-     "published": 35,
+     "what": "Centaur and Scalefolk cards",
+     "published": 14,
      "ours": 0,
-     "state": "missing",
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Titles for races and classes",
+     "published": 9,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Curses",
+     "published": 14,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Steeds",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Hirelings",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monsters",
+     "published": 23,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Boosters for steeds",
+     "published": 4,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Level cards",
+     "published": 6,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Items, one-shots and other treasures",
+     "published": 23,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
      "source": "LIST"
     }
    ],
    "rules": [
     {
      "rule": "Races",
-     "change": "Two new races, seven and eight cards: one may ride any number of steeds, one with scales",
+     "change": "Two new races, seven cards each: one may ride any number of steeds, one with scales (what the scales do is ours)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: a Centaur rides every steed, no cheat card; anybody else has one steed; no Centaur any more: the best steed stays; scales give +2 with no armor on; Scalefolk leave an item behind",
      "source": "BOOK"
     },
     {
      "rule": "A race or class card stands alone",
      "change": "Boosters for races and classes; never two with the same name",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: titles add up, never two with the same name, not even on two classes; a title needs its race or class and leaves with it",
      "source": "BOOK"
     },
     {
      "rule": "A small mix",
-     "change": "Take out some of the new race cards when few sets are in",
+     "change": "Take out some of the new race cards when few sets are in (the book gives no number; ours: 3, 5 or 7 of each)",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: a small mix: 3 of each new race alone, 5 with one or two sets, 7 with three",
      "source": "BOOK"
     },
     {
      "rule": "Items belong to the hero",
      "change": "Some hirelings carry and use one item that is legal for their own race or class; its bonus and powers count for you",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: a hireling holds an item its own race may use, it counts for you",
      "source": "BOOK"
     },
     {
      "rule": "Items belong to the hero",
      "change": "The item goes when the hireling is sacrificed or taken by a curse or a mishap; you keep it when the hireling is killed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: he takes the fall or a curse takes him: the item goes too; he is killed: you keep the item",
      "source": "BOOK"
     },
     {
      "rule": "A monster looks at your race and class",
      "change": "It also sees the race, class and sex of your hireling: hates and fears count, unless you send it away",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js g: hates see the race of your hireling, until you send him away; fears see him too, the mishap does not",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One steed each",
+     "change": "Boosters for steeds go on steeds only, boosters for items never",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js g: things for steeds go on steeds only, item boosters never",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card goes to the hand",
+     "change": "A steed behind the door may be fought: level twice its bonus, one level, one treasure, mishap a level",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js; extras-check-test.js games",
      "source": "BOOK"
     }
    ]
@@ -2679,23 +2870,30 @@
    "id": "x8",
    "name": "Deeper Cellars",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Dungeons",
      "published": 20,
      "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "names are listed, effects not; fan wiki closed to us, no pictures found"
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
     },
     {
      "what": "Portals (8 kinds, 2 each)",
      "published": 16,
      "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "names are listed, effects not"
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 36,
+     "ours": 36,
+     "state": "in",
+     "source": "LIST"
     }
    ],
    "rules": [
@@ -2703,16 +2901,40 @@
      "rule": "Sixteen portals",
      "change": "With both cellar boxes: 32 portals and 40 dungeons; base box alone: one of each kind",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js h: both cellars: 40 dungeons, 32 portals, with the base box alone 16; 16 portals and 20 dungeons; alone one of each kind",
      "source": "BOOK"
     },
     {
      "rule": "One dungeon needs the epic rules",
      "change": "A later printing swaps it for a tavern: everybody draws a treasure",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js h: the epic dungeon only in the long game, else the taproom; the taproom gives everybody a treasure",
+     "source": "BOOK"
+    },
+    {
+     "rule": "No room rules",
+     "change": "The box is a full cellar of its own: the game starts in one of its dungeons",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js h: alone it starts in one of its own dungeons",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One rule for all",
+     "change": "Several dungeons can be open; when two contradict each other, the newest counts",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js h: contradiction: the newest price counts; the double door opens two",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A door card goes to the hand",
+     "change": "Portals and the exit for four cards work as in the first cellar box",
+     "kind": "adds",
+     "state": "in",
+     "test": "x-test.js four cards of your choice for a dungeon; extras-check-test.js games",
      "source": "BOOK"
     }
    ]
@@ -2721,41 +2943,119 @@
    "id": "x9",
    "name": "Tooth and Fossil",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
-     "what": "Door cards",
-     "published": 67,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "names are listed, levels and effects not"
+     "what": "Copies of cards from the base box and earlier sets",
+     "published": 22,
+     "ours": 22,
+     "state": "in",
+     "source": "LIST"
     },
     {
-     "what": "Treasure cards",
-     "published": 45,
+     "what": "Curses",
+     "published": 7,
      "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "names are listed, bonuses and effects not"
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Steeds",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Hirelings",
+     "published": 5,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monster boosts",
+     "published": 6,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Monsters",
+     "published": 26,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Boosters for steeds and items",
+     "published": 2,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Level cards",
+     "published": 6,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "Items, one-shots and other treasures",
+     "published": 33,
+     "ours": 0,
+     "state": "ours",
+     "source": "PHOTO",
+     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+    },
+    {
+     "what": "All cards of the set",
+     "published": 112,
+     "ours": 112,
+     "state": "in",
+     "source": "LIST"
     }
    ],
    "rules": [
     {
      "rule": "Hirelings are never items",
-     "change": "One of them is and may be traded",
+     "change": "One of them has a price: he is an item and may be traded and sold; the others may not",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js i: one hireling is an item: he may be given away; he may be swapped for a thing, the other says yes; he may be sold; no other hireling can be traded or sold",
      "source": "BOOK"
     },
     {
      "rule": "Steed boosters go on steeds only",
-     "change": "One booster goes on a steed or on an item",
+     "change": "One booster goes on steeds only, the other on a steed or on an item; neither moves once played",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "more-test.js i: one booster for steeds only, one for a steed or an item; it stays: lost with the steed, never moved",
      "source": "BOOK"
+    },
+    {
+     "rule": "A door card goes to the hand",
+     "change": "A steed behind the door may be fought: level twice its bonus, one level, one treasure; monster boosts count",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js i: a steed behind the door as a monster: twice its bonus, boosts count",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Races and classes of the base box",
+     "change": "The box holds one card of every race and class of the earlier sets, with their rules",
+     "kind": "adds",
+     "state": "in",
+     "test": "more-test.js i: 67 doors and 45 treasures with the published kinds; i alone: a Centaur and a Scalefolk card with their rules",
+     "source": "LIST"
     }
    ]
   },

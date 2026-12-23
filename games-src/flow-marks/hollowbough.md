@@ -126,15 +126,18 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x5: River box extras
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 10. Pictures in: 0. Prompt cards: `exp-x5-forest_drying_nets`, `exp-x5-forest_duck_ferry`, `exp-x5-forest_otter_slide`, `exp-x5-forest_wishing_pool`, `exp-x5-sev_bridge_of_boats`, `exp-x5-sev_fish_supper`, `exp-x5-sev_heron_post`, `exp-x5-sev_high_tide`, `exp-x5-sev_lantern_parade`, `exp-x5-sev_regatta_day`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Cards | 14 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Extra keepsakes | 4 |  | missing |
-| ? | Extra forest places | 4 |  | missing |
-| **FLOW** | Extra special events | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Names and effects of all 14 | 1 |  | not public |
+| no picture | Cards |  |  | ours |
+| no picture | Extra keepsakes |  |  | ours |
+| no picture | Extra forest places |  |  | ours |
+| no picture | Extra special events |  |  | ours |
+| no picture | Names and effects of all 14 |  |  | ours |
+| no picture | Ours: secret promises |  |  | ours |
+| **FLOW** | Ours: forest places | 0 | tile, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Ours: special events | 0 | card picture, 5:7 (Flow 3:4) | ours |
 
 ## x6: The jubilee box
 
@@ -262,16 +265,19 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x8: Mountain box extras
 
-5 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 7. Pictures in: 0. Prompt cards: `exp-x8-beast_cloud_goose`, `exp-x8-beast_moss_elk`, `exp-x8-beast_ridge_ram`, `exp-x8-ledge_marten_cache`, `exp-x8-ledge_old_lookout`, `exp-x8-ledge_spring_basin`, `exp-x8-ledge_stone_garden`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Find cards | 9 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Great beast figures | 3 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Worker sets (lizard, owl, mole; 6 each) | 18 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | Saddles | 4 |  | missing |
-| **FLOW** | X8 card 1: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | The other 2 great beasts and all 9 find cards | 1 | card picture, 5:7 (Flow 3:4) | not public |
+| no picture | Find cards |  |  | ours |
+| no picture | Great beast figures |  |  | ours |
+| no picture | Worker sets (lizard, owl, mole; 6 each) |  |  | ours |
+| no picture | Saddles |  |  | ours |
+| no picture | X8 card 1: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit |  |  | ours |
+| no picture | The other 2 great beasts and all 9 find cards |  |  | ours |
+| **FLOW** | Ours: great beasts | 0 | token picture, 1:1 (Flow 1:1) | ours |
+| **FLOW** | Ours: ledges | 0 | tile, 1:1 (Flow 1:1) | ours |
+| no picture | Ours: songs |  |  | ours |
 
 ## x9: The railway box
 
@@ -479,19 +485,25 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x11: Collector table pieces
 
-3 rows need pictures. Prompts ready: 0. Pictures in: 0.
+0 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Metal point tokens (20 of 1, 10 of 3) | 30 | token picture, 1:1 (Flow 1:1) | missing |
-| **FLOW** | Schemer worker figures | 6 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | Occupied tokens with stickers | 20 | token picture, 1:1 (Flow 1:1) | missing |
-| no picture | Deluxe 8-sided die |  |  | missing |
+| no picture | Metal point tokens (20 of 1, 10 of 3) |  |  | ours |
+| no picture | Schemer worker figures |  |  | ours |
+| no picture | Occupied tokens with stickers |  |  | ours |
+| no picture | Deluxe 8-sided die |  |  | ours |
 
 ## x12: Give-away promo cards
 
-1 rows need pictures. Prompts ready: 0. Pictures in: 0.
+6 rows need pictures. Prompts ready: 6. Pictures in: 0. Prompt cards: `exp-x12-choir_cricket`, `exp-x12-moon_garden`, `exp-x12-night_postman`, `exp-x12-seed_library`, `exp-x12-snail_courier`, `exp-x12-weathervane`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Promo cards with their own effect (the rest of 100+ are alternate art) | 1 | card picture, 5:7 (Flow 3:4) | not public |
+| no picture | Promo cards with their own effect (the rest of 100+ are alternate art) |  |  | ours |
+| **FLOW** | Ours: Night Postman | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Weathervane | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Snail Courier | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Seed Library | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Choir Cricket | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Moon Garden | 0 | card picture, 5:7 (Flow 3:4) | ours |

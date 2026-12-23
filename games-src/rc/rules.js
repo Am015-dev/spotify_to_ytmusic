@@ -221,6 +221,27 @@ const PAGES=[
   ['line','Lure it: 1 food and a gather job on a land next to it. Nobody gathers where it is.'],
   ['line','Everyone starts with 5 life lost. No skills, no own inventions. A gather job gives 2. Tidying only lifts morale. Threats do nothing.'],
   ['line','A secret spell throws any die again, twice.']]),
+ scen('survey1','Ten Days of Collecting',[
+  ['example',goal('survey1'),'Survey Ship, first island. 10 days. The goal of 16 points is ours.'],
+  ['line','On the evening of day 10 we need 16 points: a plant 5, a rare animal 5, a chest set 4, a fossil 1.'],
+  ['line','<b>Plants</b> grow on totem lands. An explore job, and we need the Pot. Each plant brings a trouble, then waits like a morning card.'],
+  ['line','<b>Rare animals</b> live on land with animal signs. 2 pawns, an empty cage and a fight with an unknown animal. No food, no fur.'],
+  ['line','<b>Fossils</b>: a gather job on hills or mountains, also under our camp.']]),
+ scen('survey1b','The Naturalist and the chests',[
+  ['row',()=>XFACE('naturalist'),'The Naturalist','Comes along with 1 pawn. Eats and sleeps like us, but costs do not rise. If the Naturalist dies, we lose.'],
+  ['line','<b>Chests</b> (3 wood): 1 pawn puts up to 2 of 3 on wood, fishing and bird spots. Those spots give nothing any more. With all three kinds, each book card fills a set.'],
+  ['line','<b>Cages</b> (rope, 2 wood): two each time, never more than 4 empty ones.'],
+  ['line','Rain from day 5, animals from day 8, a storm on day 10.']]),
+ scen('survey2','The Broken Ship',[
+  ['example',goal('survey2'),'Survey Ship, second island. 8 days. The goal is ours.'],
+  ['line','Repair all <b>6 parts of the ship</b>, small or best, and fill a water barrel for each of us and one for the Naturalist. Then we sail in the evening.'],
+  ['table',[['Part','Small','Best, and what it gives'],['Mast','1 big tree, 1 fur','2 big trees, 1 fur: 2 finds'],['Cabin','1 wood','2 wood, 1 fur: Naturalist 2 life'],['Cannons','1 wood','2 wood, Fire: weapon +2'],['Rudder','1 wood','2 wood, Rope: morale +2'],['Main hold','1 wood','2 wood, 2 fur, Medicine: all 1 life'],['Fore hold','2 wood, 1 fur','2 wood, 2 fur, Rope: food keeps']]]]),
+ scen('survey2b','Trees, water and storms',[
+  ['line','<b>Big trees</b> stand on land with a totem and wood. Felling one is a gather job.'],
+  ['line','A <b>barrel</b> costs 1 wood. 1 pawn fills one at a river, no dice, once a day at each river. A camp on a river fills one every morning.'],
+  ['line','<b>Search for animals</b> on land with animal signs: one more card for the hunt, once on each land.'],
+  ['line','Rain every day, animals from day 3, a storm every night from day 6. Book cards: everybody loses 1 determination. There is a morning card on day 1 too.'],
+  ['line','After a won first island you can go on with the same castaways. The storm takes half of your tools, and more points give a better start.']]),
  {id:'mystery',title:'Mystery cards',blocks:[
   ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
   ['step','Turn cards until one counts. A trap or creature strikes at once.'],
@@ -237,7 +258,7 @@ const PAGES=[
   ['line','Four castaways: Carpenter, Cook, Explorer and Soldier. Tap Goal, then <b>All cards</b>, to see everything, with search.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card text and art are ours. Rules and numbers follow a published co-operative survival board game.'],
-  ['line','Six scenarios, and more in the Driftwood Box. Sheet 7 is a licensed bonus and is not offered.'],
+  ['line','Six scenarios, and more in the Driftwood Box and the Survey Ship. Sheet 7 is a licensed bonus and is not offered.'],
   ['line','You pick who plays under <b>Change</b>. The Soldier is of less use with one or two castaways.'],
   ['line','Healing and moving camp at night are offered to you then.']]}];
 GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.x||mixOn(b.x))})),opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},

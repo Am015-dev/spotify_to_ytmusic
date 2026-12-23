@@ -1059,7 +1059,7 @@
    "id": "x5",
    "name": "The walled capital",
    "year": 2004,
-   "switch": "off by default",
+   "switch": "own start: off, the river stays on",
    "items": [
     {
      "what": "Big city tiles, 2x3 each (one city, 12 squares)",
@@ -1413,7 +1413,7 @@
    "id": "x8",
    "name": "River (second set)",
    "year": 2005,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "River tiles",
@@ -1582,22 +1582,23 @@
    "id": "x10",
    "name": "Magazine river set (second publisher)",
    "year": 2006,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles, 1 source included",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "ours",
+     "source": "LIST",
+     "note": "the faces are ours: the published ones are not public"
     },
     {
      "what": "Tile functions (mirrored or plain versions of known tiles; a source with a road)",
      "published": "not public",
-     "ours": 0,
+     "ours": 12,
      "state": "not public",
      "source": "LIST",
-     "note": "fan compilation gives pictures only; it says the set had no rule sheet"
+     "note": "ours: a spring with a road, bends, bridges, towns, a priory"
     }
    ],
    "rules": [
@@ -1605,8 +1606,8 @@
      "rule": "River",
      "change": "The source has a road leaving it, so it cuts the field; use only one source",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small19-test.js",
      "source": "LIST"
     }
    ]
@@ -1877,35 +1878,37 @@
    "id": "x14",
    "name": "The fair and the sling",
    "year": 2008,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles with a fair",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Throwing tokens, 4 kinds for 6 colours",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 24,
+     "state": "in",
+     "source": "BOOK",
+     "note": "drawn as stones in the seat colour; the game chosen applies to the whole round"
     },
     {
      "what": "Sling",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Measuring board",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "distances are measured by the game"
     }
    ],
    "rules": [
@@ -1913,50 +1916,50 @@
      "rule": "Turn",
      "change": "After a turn with a fair tile, a round: the active player picks a token kind, each throws once in turn order",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x14-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Knock-down",
      "change": "Every follower the token touches (and followers they hit) goes home, the thrower's too",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x14-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Swap",
      "change": "Token lying on the map: the thrower may trade one own follower (supply or map) for the nearest opponent follower",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x14-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Aim",
      "change": "Closest token to the new fair tile: 5 points, ties all 5",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x14-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Catch",
      "change": "Each in turn throws to the left neighbour: caught 5 to catcher; far enough but missed 5 to thrower; too short 5 to catcher; touched not held 5 to thrower",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x14-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Hand skill",
      "change": "A screen needs our own aiming gesture",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x14-test.js",
      "source": "LIST",
-     "note": "design decision before building"
+     "note": "our own gesture: tap a target, a ring swings round it, tap again to let go; toss and catch stop a swinging marker"
     }
    ]
   },
@@ -1964,7 +1967,7 @@
    "id": "x15",
    "name": "Wheel of luck (stand-alone set)",
    "year": 2009,
-   "switch": "off by default",
+   "switch": "own start: off, the river stays on",
    "items": [
     {
      "what": "Land tiles",
@@ -2083,7 +2086,7 @@
    "id": "x16",
    "name": "Underpasses (magazine set)",
    "year": 2009,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -2321,7 +2324,7 @@
    "id": "x19",
    "name": "The fever (magazine set)",
    "year": 2010,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Outbreak tiles",
@@ -2486,7 +2489,7 @@
    "id": "x23",
    "name": "The schoolhouse",
    "year": 2011,
-   "switch": "on by default",
+   "switch": "own start: off, the river stays on",
    "items": [
     {
      "what": "School tiles (one block by the start tile)",
@@ -2711,7 +2714,7 @@
    "id": "x26",
    "name": "River crossings by ferry",
    "year": 2012,
-   "switch": "off: not finished yet",
+   "switch": "on by default",
    "items": [
     {
      "what": "Lake tiles",
@@ -2838,7 +2841,7 @@
    "id": "x28",
    "name": "The two spellcasters",
    "year": 2012,
-   "switch": "off: not finished yet",
+   "switch": "on by default",
    "items": [
     {
      "what": "Marked tiles",
@@ -3006,7 +3009,7 @@
    "id": "x31",
    "name": "Compass roses",
    "year": 2012,
-   "switch": "on by default",
+   "switch": "own start: off, the river stays on",
    "items": [
     {
      "what": "Compass tiles",
@@ -3346,7 +3349,7 @@
    "id": "x35",
    "name": "Famous monasteries (first country set)",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Monastery tiles",
@@ -3387,7 +3390,7 @@
    "id": "x36",
    "name": "Famous monasteries (second country set)",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Monastery tiles",
@@ -3435,14 +3438,16 @@
      "published": 12,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "two tiles in one square need a new board grid; not built"
     },
     {
      "what": "Triangle tiles, shop set",
      "published": 12,
      "ours": 0,
      "state": "missing",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "two tiles in one square need a new board grid; not built"
     }
    ],
    "rules": [
@@ -3452,7 +3457,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "two tiles in one square need a new board grid; not built"
     },
     {
      "rule": "Draw a tile",
@@ -3460,7 +3466,8 @@
      "kind": "replaces",
      "state": "missing",
      "test": "",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "two tiles in one square need a new board grid; not built"
     },
     {
      "rule": "Monastery",
@@ -3468,7 +3475,8 @@
      "kind": "exception",
      "state": "missing",
      "test": "",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "two tiles in one square need a new board grid; not built"
     },
     {
      "rule": "Game end",
@@ -3476,7 +3484,8 @@
      "kind": "replaces",
      "state": "missing",
      "test": "",
-     "source": "LIST"
+     "source": "BOOK",
+     "note": "two tiles in one square need a new board grid; not built"
     }
    ]
   },
@@ -3484,14 +3493,15 @@
    "id": "x38",
    "name": "City festival promo",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "note": "the publisher advises 2 priories fewer when only the base box is played; we leave all in"
     }
    ],
    "rules": [
@@ -3499,17 +3509,17 @@
      "rule": "Finished town",
      "change": "With the congress hall: majority +3",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small17-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Churches",
      "change": "Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small17-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -3543,7 +3553,7 @@
    "id": "x40",
    "name": "Lookout towers",
    "year": 2014,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles (one summary says 12 in parts, 6 in set-up)",
@@ -3752,33 +3762,66 @@
    "id": "x42",
    "name": "Fair-city markets",
    "year": 2017,
-   "switch": "off by default",
+   "switch": "own start: off, the river stays on",
    "items": [
     {
      "what": "Double-size tiles",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
-    },
-    {
-     "what": "Rules",
-     "published": "not public",
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "searched the web (shop listings only)"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "laid as 8 squares; the four roads and four trades are as published, the outer faces are ours"
     }
    ],
    "rules": [
     {
-     "rule": "Final scoring",
-     "change": "Followers moved to market quarters score at game end",
+     "rule": "Start tile",
+     "change": "The four double tiles form a closed town that starts the map; a finished town for fields",
+     "kind": "replaces",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finished road",
+     "change": "Linked with the city: each scoring seat may give up the points and send one follower from it to a trade; one a seat in each; it stays",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "only a one-line summary found"
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wagon makers",
+     "change": "1 more for each tile of every finished road the seat scores",
+     "kind": "adds",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Mint",
+     "change": "3 for each banner of a finished town in which the seat has a follower",
+     "kind": "adds",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Book binders",
+     "change": "4 for each finished priory of anybody",
+     "kind": "adds",
+     "state": "in",
+     "test": "x42-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Tanners",
+     "change": "At the end 2 for each farm building in fields with the majority",
+     "kind": "adds",
+     "state": "ours",
+     "test": "x42-test.js",
+     "source": "BOOK",
+     "note": "our tiles have no farm buildings: 2 for each finished town beside the field"
     }
    ]
   },
@@ -3786,7 +3829,7 @@
    "id": "x43",
    "name": "Orchards",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Tree tiles",
@@ -3925,7 +3968,7 @@
    "id": "x46",
    "name": "Peasant risings",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles",
@@ -3987,7 +4030,7 @@
    "id": "x47",
    "name": "Gift cards",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Cards",
@@ -4051,7 +4094,7 @@
    "id": "x48",
    "name": "Way markers",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Land tiles (each shows 2 of 3 sign types)",
@@ -4092,32 +4135,65 @@
    "id": "x49",
    "name": "Wagers",
    "year": 2022,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Bookmaker tiles",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 10,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "3 faces as pictured on the rule sheet, 7 are ours"
     },
     {
      "what": "Chips",
      "published": 36,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 36,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "5 of the 6 chip kinds are on the sheet; the sixth (3/5) is ours"
     }
    ],
    "rules": [
     {
-     "rule": "Turn",
-     "change": "Betting",
+     "rule": "After scoring",
+     "change": "After the complete turn with a betting tile each player may lay one chip face down on it; none if every road and town of the tile is finished, none on the last tile",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "searched the web; rule sheet exists, not found"
+     "state": "in",
+     "test": "small18-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Settling",
+     "change": "When a road or town of that tile is finished, after the usual scoring: a chip with the number of its tiles brings that number; the single 4 brings 8; a plus counts for more tiles too",
+     "kind": "adds",
+     "state": "in",
+     "test": "small18-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two at once",
+     "change": "The player whose turn it is decides which feature the chips count for, before they are turned",
+     "kind": "adds",
+     "state": "in",
+     "test": "small18-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chips",
+     "change": "Go back to their owners after settling",
+     "kind": "adds",
+     "state": "in",
+     "test": "small18-test.js",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Game end",
+     "change": "All chips left are settled first in the final scoring, with the tiles laid so far",
+     "kind": "adds",
+     "state": "in",
+     "test": "small18-test.js",
+     "source": "BOOK"
     }
    ]
   },

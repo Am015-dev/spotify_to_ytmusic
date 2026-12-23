@@ -475,5 +475,179 @@
    "plan_crown_room": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a crown with three points and two gems",
    "plan_early_roof": "a white line drawing on blue paper pinned to a wooden desk, a yellow pencil beside it: a new house under a bright sun"
   }
+ },
+ "waterx": {
+  "about": "more promises, forest places and special events for High Water",
+  "items": [
+   [
+    "secret promises",
+    4,
+    "none"
+   ],
+   [
+    "forest places",
+    4,
+    "tile"
+   ],
+   [
+    "special events",
+    6,
+    "card"
+   ]
+  ],
+  "rules": [
+   [
+    "needs High Water: without it the box is not in the game",
+    "needs water"
+   ],
+   [
+    "the new promises, places and events join the piles of the game before they are shuffled",
+    "off = nothing of it"
+   ],
+   [
+    "at least 1 of the 4 open special events is one of the new ones",
+    "at least 1 new event"
+   ]
+  ],
+  "pics": {
+   "forest_otter_slide": "a muddy slide down a river bank with a laughing otter halfway, twigs and pebbles at the bottom",
+   "forest_wishing_pool": "a small round forest pool with a floating lantern and coins shining under the water",
+   "forest_duck_ferry": "a broad duck with a little wooden seat on its back carrying a resin pot and berries over a stream",
+   "forest_drying_nets": "fishing nets drying between two birches with letters and leaves caught in them",
+   "sev_lantern_parade": "a row of newts and mice carrying paper lanterns over a bridge at dusk",
+   "sev_regatta_day": "three small skiffs racing under bunting, a cheering crowd on the bank",
+   "sev_fish_supper": "a long table by the river with bowls of berries and a crayfish cook in an apron",
+   "sev_heron_post": "a heron with a mail bag handing a letter to a dove",
+   "sev_bridge_of_boats": "a bridge made of skiffs tied side by side across a river",
+   "sev_high_tide": "a riverside town at high water, green gardens on stilts, boats at the doors"
+  }
+ },
+ "ridgex": {
+  "about": "great beasts, more ledges and songs for The Bell Ridge",
+  "items": [
+   [
+    "great beasts",
+    3,
+    "token"
+   ],
+   [
+    "ledges",
+    4,
+    "tile"
+   ],
+   [
+    "songs",
+    5,
+    "none"
+   ]
+  ],
+  "rules": [
+   [
+    "needs The Bell Ridge: without it the box is not in the game",
+    "needs ridge"
+   ],
+   [
+    "the first cairn a player stacks brings a great beast: pick 1 of those left, three in all",
+    "the pick"
+   ],
+   [
+    "Moss Elk: after the first worker of a season the top 2 cards of the discard pile",
+    "Moss Elk"
+   ],
+   [
+    "Ridge Ram: the first climb of a season costs 2 goods less",
+    "Ridge Ram"
+   ],
+   [
+    "Cloud Goose: after the first worker of a season 1 berry and any 1 good",
+    "Cloud Goose"
+   ],
+   [
+    "the new ledges and songs join their piles before they are shuffled",
+    "off = nothing of it"
+   ]
+  ],
+  "pics": {
+   "beast_moss_elk": "a huge calm elk with moss and small flowers growing on its antlers",
+   "beast_ridge_ram": "a mighty ram with great curled horns standing on a rock",
+   "beast_cloud_goose": "a giant white goose flying above the clouds with a tiny saddle",
+   "ledge_marten_cache": "a neat stack of twigs hidden in a rock hollow, two shy eyes behind it",
+   "ledge_spring_basin": "a stone basin with clear spring water and red berries around it",
+   "ledge_old_lookout": "a small crooked wooden lookout tower on a cliff",
+   "ledge_stone_garden": "raked gravel with three balanced stones on a mountain shelf"
+  }
+ },
+ "promos": {
+  "about": "six single cards",
+  "items": [
+   [
+    "Night Postman",
+    1,
+    "card"
+   ],
+   [
+    "Weathervane",
+    1,
+    "card"
+   ],
+   [
+    "Snail Courier",
+    1,
+    "card"
+   ],
+   [
+    "Seed Library",
+    1,
+    "card"
+   ],
+   [
+    "Choir Cricket",
+    1,
+    "card"
+   ],
+   [
+    "Moon Garden",
+    1,
+    "card"
+   ]
+  ],
+  "rules": [
+   [
+    "6 cards join the deck",
+    "own switch"
+   ],
+   [
+    "Night Postman: 1 card for each red card in your city, at most 3",
+    "Night Postman"
+   ],
+   [
+    "Weathervane: any 1 good each time you prepare",
+    "Weathervane"
+   ],
+   [
+    "Snail Courier: 1 of your workers comes back",
+    "Snail Courier"
+   ],
+   [
+    "Seed Library: 1 berry and 1 card",
+    "Seed Library"
+   ],
+   [
+    "Choir Cricket: 1 point token for every 5 cards in your city",
+    "Choir Cricket"
+   ],
+   [
+    "Moon Garden: 1 point for every 2 cards left in your hand, at most 4",
+    "Moon Garden"
+   ]
+  ],
+  "pics": {
+   "night_postman": "a bat in a blue post cap with a letter satchel flying under a full moon",
+   "weathervane": "a copper leaf-shaped weathervane on a shingled roof in the wind",
+   "snail_courier": "a snail with parcels strapped onto its shell and a small flag",
+   "seed_library": "a wooden cabinet with many tiny seed drawers, sprouts growing out of some",
+   "choir_cricket": "a cricket in a bow tie singing from a sheet of music",
+   "moon_garden": "a round garden of white flowers under a full moon"
+  }
  }
 }

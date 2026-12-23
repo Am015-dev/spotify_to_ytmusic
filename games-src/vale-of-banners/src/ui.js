@@ -289,7 +289,7 @@ function renderBar() {   /* a score changes only when its points have landed (UI
     var up = UI.last && UI.last.gain[s], now = !G.over && VB.actor(G) === s, lead = vp[s] === top && !tie && top > 0;
     lab.push(G.seats[s].name + ' ' + vp[s] + (lead ? ' leading' : ''));
     bc.appendChild(h('span.och' + (now ? '.now' : '') + (lead ? '.lead' : '') + (UI.last && s in UI.last.gain ? '.rvm' : ''), { 'data-seat': s },
-      [h('span.oh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: innerWidth <= 600 ? G.seats[s].name.split(' ')[0] : G.seats[s].name }), h('span.pts', { text: String(vp[s]) }), lead ? h('span.lead', { text: '\u2605' }) : null]), up ? h('span.up', { text: '+' + up }) : null]));
+      [h('span.oh', {}, [seatMark(s), h('b', { text: innerWidth <= 600 ? G.seats[s].name.split(' ')[0] : G.seats[s].name }), h('span.pts', { text: String(vp[s]) }), lead ? h('span.lead', { text: '\u2605' }) : null]), up ? h('span.up', { text: '+' + up }) : null]));
   });
   bc.setAttribute('aria-label', 'Scores: ' + lab.join(', ') + '. Tap for the plan');
 }
@@ -363,7 +363,7 @@ function renderEstate(box, seat, s) {
   VB.mapOf(p).CELLS.forEach(function (c) {
     var xy = cellXY(c, S, W, HH), t = p.estate[c.i], near = c.nb.some(function (n) { return p.estate[n]; });
     var b = h((box ? 'div.cell' : 'button.cell') + '.c-' + c.col + (t ? '.built' : near ? '.near' : '.afar') + (his.indexOf(c.i) >= 0 ? '.rvm' : '') + (glow[c.i] ? '.glow' : ''), { type: box ? null : 'button', id: box ? (xid ? 'xec-' + c.i : null) : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': 'Space ' + (c.i + 1) + ': ' + (t ? VB.tileName(t) : 'empty ' + VB.colWord(c.col) + ', number ' + c.num) + (glow[c.i] ? ', build here' : '') });
-    b.appendChild(t ? hexEl(t) : hexEl(null, { col: c.col })); b.appendChild(h('span.num', { text: c.num }));
+    b.appendChild(t ? hexEl(t) : hexEl(null, { col: c.col })); if (t && t.t === 'castle' && !t.crest && bx('x12')) b.appendChild(h('span.fig12', { 'aria-hidden': 'true', html: castleFig(c.i) })); b.appendChild(h('span.num', { text: c.num }));
     if (!box) b.addEventListener('click', function () { tapCell(c.i); });
     host.appendChild(b);
   });
@@ -487,7 +487,7 @@ function renderSide() {   /* laptop: the rival's own table, then my plan */
   var sd = $('#side'); sd.innerHTML = ''; if (!sideOn()) return;
   if (G.n > 1) {
     var s = UI.seen2 != null && UI.seen2 < G.n && UI.seen2 !== UI.view && !rivalNow() ? UI.seen2 : rivalSeat(); if (s === UI.view) s = (UI.view + 1) % G.n; var p = G.P[s], now = !G.over && VB.actor(G) === s;
-    var bx = h('div.rvbox' + (now ? '.now' : ''), { style: '--sc:' + VB.SEATCOL[s] }), hd = h('div.rvh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: G.seats[s].name })]);
+    var bx = h('div.rvbox' + (now ? '.now' : ''), { style: '--sc:' + VB.SEATCOL[s] }), hd = h('div.rvh', {}, [seatMark(s), h('b', { text: G.seats[s].name })]);
     if (G.n > 2) G.order.forEach(function (q) { if (q !== UI.view && q !== s) hd.appendChild(h('button.rvsw', { type: 'button', style: '--sc:' + VB.SEATCOL[q], text: G.seats[q].name, onclick: function () { UI.seen2 = q; render(); } })); });
     var dc = h('span.rvd'); p.dice.forEach(function (v, i) { dc.appendChild(dieEl(p, i, s, false)); }); hd.appendChild(dc); bx.appendChild(hd);
     if (p.stew) { bx.appendChild(stewEl(p, true)); sd.appendChild(bx); sd.appendChild(planEl(UI.view)); return; }
@@ -854,11 +854,11 @@ function showSetup() {
     else c.appendChild(seg('Paper steward', [[0, 'No'], [1, 'One more rival']], SET.stew, function (v) { SET.stew = v; }));
   }
   wayOpts(c, showSetup); var B = boxOn(), alone = SET.n === 1 && B.x10, fixed = B.x9 ? B.x9b ? 32 : 31 : alone ? B.x10b ? 34 : 33 : 0, dealt = boxDeal();
-  if (SET.map > 10 && !(SET.map === 19 && BOXSET.x3 || SET.map === 20 && BOXSET.x7)) { SET.map = 1; SET.keep = null; }
+  if (SET.map > 10 && !contestOn(SET.map)) { SET.map = 1; SET.keep = null; }
   for (var q = 0; q <= SET.hot && !dealt && !(fixed && q > 1); q++) (function (q) {
     var no = fixed || (q ? SET.maps[q] || SET.map : SET.map), who = q ? 'Friend ' + q : 'Your';
     c.appendChild(h('button.estrow', { type: 'button', id: q ? 'estB' + q : 'estB', 'aria-label': (q ? who + '\'s' : who) + ' estate: number ' + no + '. Tap to choose another', onclick: function () { showEstates(q, fixed); } },
-      [h('span.estpic', { html: estateSvg(no, 84) }), h('span', {}, [h('b', { text: fixed ? alone ? 'Land by the river' : 'One estate for two' : (SET.hot ? (q ? who : 'You') + ': estate ' : 'Estate ') + no }), h('span', { text: fixed ? 'Choose the keep you start from.' : q ? 'Pass the device to choose.' : SET.map === 1 ? 'The first-game estate. Everybody plays it.' : SET.n > 1 ? 'The computer players draw theirs.' : 'Your own choice.' }), h('u', { text: fixed ? 'Choose' : 'Choose from ' + (10 + (BOXSET.x3 ? 1 : 0) + (BOXSET.x7 ? 1 : 0) + (BOXSET.x1 ? 8 : 0) + (BOXSET.x4 ? 8 : 0)) })])]));
+      [h('span.estpic', { html: estateSvg(no, 84) }), h('span', {}, [h('b', { text: fixed ? alone ? 'Land by the river' : 'One estate for two' : (SET.hot ? (q ? who : 'You') + ': estate ' : 'Estate ') + no }), h('span', { text: fixed ? 'Choose the keep you start from.' : q ? 'Pass the device to choose.' : SET.map === 1 ? 'The first-game estate. Everybody plays it.' : SET.n > 1 ? 'The computer players draw theirs.' : 'Your own choice.' }), h('u', { text: fixed ? 'Choose' : 'Choose from ' + (10 + VB.contestNos(BOXSET).length + (BOXSET.x1 ? 8 : 0) + (BOXSET.x4 ? 8 : 0)) })])]));
   })(q);
   if (dealt) c.appendChild(h('button.estrow', { type: 'button', id: 'estB', onclick: function () { showEstates(0); } }, [h('span', {}, [h('b', { text: { any: 'Estates: surprise me', x1: 'Estates: more estates', x4: 'Estates: boundary stones' }[dealt] }), h('span', { text: dealt === 'any' ? 'Any of the estates that are switched on.' : 'Everybody is dealt one of these eight.' }), h('u', { text: 'Choose' })])]));
   c.appendChild(h('button.estrow.boxrow0', { type: 'button', id: 'boxB', onclick: showBoxes }, [h('span', {}, [h('b', { text: 'Add-ons' }), h('span', { text: boxLine() + '.' }), h('u', { text: 'Choose' })])]));
@@ -866,7 +866,7 @@ function showSetup() {
   c.appendChild(h('button.btn.big', { type: 'button', id: 'goB', 'data-a': 'start', text: 'Start', onclick: function () { SET.note = ''; SET.pulse = '';
     var hot = {}, names = {}; for (var k = 1; k <= SET.hot; k++) { hot[k] = true; names[k] = 'Friend ' + k; }
     if (dealt === 'any') { var from = ['map'].concat(BOXSET.x1 ? 'x1' : [], BOXSET.x4 ? 'x4' : []), to = from[Math.floor(Math.random() * from.length)]; B = boxOn(to); }   /* one of the kinds of estates, then one of that kind */
-    var anyMap = VB.MAPS.filter(function (m) { return !m.box || (m.box === 'x3' || m.box === 'x7') && BOXSET[m.box]; });
+    var anyMap = VB.MAPS.filter(function (m) { return !m.box || contestOn(m.no); });
     UI.lastOpts = { n: SET.n, ai: SET.ai, hot: hot, names: names, teams: SET.n === 4 && !!SET.teams, map: dealt === 'any' ? anyMap[Math.floor(Math.random() * anyMap.length)].no : SET.map, keep: dealt ? null : SET.keep, box: Object.keys(B).length ? B : undefined, target: B.x10 ? B.x10t || 30 : undefined };
     if (SET.hot && !dealt && !fixed) { var ms = [SET.map], kp = [SET.keep]; for (k = 1; k <= SET.hot; k++) { ms[k] = SET.maps[k] || SET.map; kp[k] = SET.keeps[k]; } if (ms.some(function (x) { return x !== 1; }) || kp.some(function (x) { return x != null; })) { UI.lastOpts.maps = ms; UI.lastOpts.keeps = kp; } } if (fixed) UI.lastOpts.keeps = [SET.fkeep, SET.fkeep2];
     startGame(UI.lastOpts);
@@ -875,6 +875,8 @@ function showSetup() {
   st.appendChild(c);
 }
 
+/* contest estates (VB.CONTEST): on when their box is switched on. The one place that knows which box adds which estate */
+function contestOn(no) { return VB.contestNos(BOXSET).indexOf(no) >= 0; }
 function estateSvg(no, w, keep) {   /* one estate as a small drawn map; keep = show numbers and mark this start keep (big view) */
   var M = VB.MAPS[no - 1], S = (w - 4) / (M.w * 1.732), H = S * (M.h * 1.5 + .7), big = keep != null, out = '';
   M.CELLS.forEach(function (c) {
@@ -894,7 +896,7 @@ function showEstates(q, fixed) {   /* the estates of the box: pick one, then the
   c.appendChild(h('p.tip', { text: 'The ring is your start keep. Tap another dark green space to start there.' + (no === 1 && !SET.hot ? ' On this one everybody starts alike.' : no === 8 ? ' Many players find this estate the strongest.' : '') }));
   if (!fixed && !q && !SET.hot) { var D = h('div.estdeal'); [['any', 'Surprise me']].concat(BOXSET.x1 ? [['x1', 'Dealt: more estates']] : [], BOXSET.x4 ? [['x4', 'Dealt: boundary stones']] : []).forEach(function (o) { D.appendChild(h('button.btn.alt', { type: 'button', id: 'deal-' + o[0], text: o[1], onclick: function () { SET.deal = o[0]; showSetup(); } })); }); c.appendChild(D); }
   var g = h('div.estgrid'); c.appendChild(g);
-  var B = BOXSET; if (!fixed) VB.MAPS.forEach(function (m) { if (m.box && !B[m.box] || m.box && m.box !== 'x3' && m.box !== 'x7') return; g.appendChild(h('button' + (m.no === no ? '.on' : ''), { type: 'button', 'aria-label': 'Estate ' + m.no, 'aria-pressed': m.no === no ? 'true' : 'false', html: estateSvg(m.no, ph ? 62 : 78) + '<b>' + m.no + '</b>', onclick: function () { put(m.no, null); } })); });
+  if (!fixed) VB.MAPS.forEach(function (m) { if (m.box && !contestOn(m.no)) return; g.appendChild(h('button' + (m.no === no ? '.on' : ''), { type: 'button', 'aria-label': 'Estate ' + m.no, 'aria-pressed': m.no === no ? 'true' : 'false', html: estateSvg(m.no, ph ? 62 : 78) + '<b>' + m.no + '</b>', onclick: function () { put(m.no, null); } })); });
   c.appendChild(h('button.btn.big', { type: 'button', id: 'estOk', text: 'Take this estate', onclick: function () { SET.deal = ''; showSetup(); } }));
   st.appendChild(c);
 }
