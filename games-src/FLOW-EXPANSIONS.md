@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1197 rows of the box lists need pictures (**FLOW**), 278 are not clear from their name (**?**, the builder decides), 709 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1197 rows of the box lists need pictures (**FLOW**), 278 are not clear from their name (**?**, the builder decides), 712 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -235,7 +235,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | nebula-aces | Wave 4 | x7 | 10 | 9 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Compact aces pack | x8 | 8 | 7 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 5 | x9 | 8 | 7 card picture, 1 figure (3D source) | 2 |  |  |
-| nebula-aces | Wave 6 | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 |  |  |
+| nebula-aces | Wave 6, third side | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 | 3 |  |
 | nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
 | nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Second core set | x13 | 6 | 5 card picture, 1 figure (3D source) | 3 |  |  |

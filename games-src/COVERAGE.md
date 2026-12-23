@@ -67,7 +67,7 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Exchange Rack | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 8 of 10 | 17 of 18 | 1 | 1 | 0 | 1 | incomplete |
-| emberclimb | The base game | 44 of 58 | 100 of 131 | 41 | 4 | 0 | 0 | incomplete |
+| emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
 | eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
@@ -265,7 +265,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 4 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Compact aces pack | 8 of 10 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 5 | 10 of 12 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
+| nebula-aces | Wave 6, third side | 20 of 22 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
 | nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
 | nebula-aces | Second core set | 0 of 11 | 0 of 5 | 0 | 0 | 15 | 1 | not started |
@@ -281,4 +281,4 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Wave 12 | 0 of 16 | 0 of 4 | 0 | 0 | 19 | 1 | not started |
 | nebula-aces | Wave 13 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
 | nebula-aces | Wave 14 | 0 of 14 | 0 of 3 | 0 | 0 | 16 | 1 | not started |
-| nebula-aces | Combinations of expansions | 0 of 0 | 1 of 8 | 2 | 0 | 5 | 0 | incomplete |
+| nebula-aces | Combinations of expansions | 0 of 0 | 3 of 8 | 0 | 0 | 5 | 0 | incomplete |

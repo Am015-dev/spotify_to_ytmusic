@@ -5,11 +5,13 @@ const B='#3f8cff',R='#e0304a',line=(d,c)=>`<path d="${d}" fill="none" stroke="${
 const mv={green:()=>S(line('M32 50V20','#56e39a')+ship(32,50,0,B)+`<g opacity=".7">${ship(32,16,0,'#56e39a')}</g>`),white:()=>S(line('M20 50C20 32 40 32 44 20')+ship(20,50,0,B)+`<g opacity=".7">${ship(45,16,25,'#f3f3ff')}</g>`),
   red:()=>S(line('M22 50V14Q32 4 42 14V20','#ff5a6a')+ship(22,50,0,B)+`<g opacity=".8">${ship(42,26,180,'#ff5a6a')}</g>`),
   bump:()=>S(line('M32 56V44')+ship(32,48,0,B)+ship(32,20,90,R)),edge:()=>S('<path d="M4 16H60" stroke="#ffc86b" stroke-width="3" stroke-dasharray="5 4"/>'+ship(32,14,0,B)),
+  loop:()=>S(line('M20 54V38Q20 22 40 16','#ff5a6a')+ship(20,54,0,B)+`<g opacity=".8">${ship(43,14,225,'#ff5a6a')}</g>`),
   roll:()=>S(line('M22 34H40')+ship(16,34,0,B)+`<g opacity=".7">${ship(48,34,0,'#7fd4ff')}</g>`),boost:()=>S(line('M32 44V26')+ship(32,50,0,B)+`<g opacity=".7">${ship(32,18,0,'#7fd4ff')}</g>`),
   turret:()=>S('<circle cx="32" cy="32" r="28" fill="rgba(255,200,107,.3)" stroke="#ffc86b" stroke-width="2.5"/>'+ship(32,32,0,B)),rear:()=>S('<path d="M32 32L14 4h36zM32 32L14 60h36z" fill="rgba(255,200,107,.3)" stroke="#ffc86b" stroke-width="2.5" stroke-linejoin="round"/>'+ship(32,32,0,R)),
   ion:()=>S('<circle cx="32" cy="32" r="24" fill="#0b1430" stroke="#7fd4ff" stroke-width="4"/><path d="M36 12L22 35h9l-3 17 15-24h-9z" fill="#7fd4ff"/>'),bomb:()=>S('<circle cx="30" cy="42" r="11" fill="#30364f" stroke="#ff9d4a" stroke-width="3"/><circle cx="30" cy="42" r="4" fill="#ff9d4a"/>'+ship(30,14,0,B)),
   sat:()=>S('<circle cx="32" cy="32" r="9" fill="#cfd6ea"/><path d="M6 24h15v16H6zM43 24h15v16H43z" fill="#3f6fc4" stroke="#cfd6ea" stroke-width="2"/>'),init:()=>S('<circle cx="32" cy="32" r="25" fill="#ffc86b"/><text x="32" y="43" text-anchor="middle" font-size="32" font-weight="800" fill="#1a1a2e">1</text>')};
-const pic=k=>'media/ship-'+k+'.webp',dv=(f,k)=>die(f,k).match(/<svg.*<\/svg>/s)[0],D=(f,k)=>()=>dv(f,k).replace('0 0 48 52','-8 -6 64 64'),H=k=>()=>HP[k]();
+// hulls with a painted picture show it, the others the drawn model from the battlefield, else a plain ship
+const PAINTED=['lancer','talon','anvil','needle','razor','warden','maul','herald','hauler','keel','kestrel'],pic=(k,col)=>PAINTED.includes(k)&&col==null?'media/ship-'+k+'.webp':()=>{const u=typeof V3!=='undefined'&&V3.art&&V3.art[k+':'+(col!=null?col:SHIPS[k].fac)];return u?'<img alt="" src="'+u+'">':S(ship(32,34,0,[B,R,'#39c27f'][col!=null?col:SHIPS[k].fac]))},dv=(f,k)=>die(f,k).match(/<svg.*<\/svg>/s)[0],D=(f,k)=>()=>dv(f,k).replace('0 0 48 52','-8 -6 64 64'),H=k=>()=>HP[k]();
 const exAttack=()=>{const dice=a=>a.map(([f,k])=>`<span style="display:inline-block;width:38px;margin-right:8px">${dv(f,k)}</span>`).join('');
   return `<svg viewBox="0 0 420 116"><path d="M56 58L330 6V110z" fill="rgba(255,200,107,.22)" stroke="#ffc86b" stroke-width="2"/><path d="M142 41V75M228 24V92M314 8V108" stroke="#ffc86b" stroke-width="1.5" stroke-dasharray="4 4"/><g fill="#fff" font-size="17" font-weight="700"><text x="108" y="64">1</text><text x="180" y="64">2</text><text x="292" y="50">3</text></g><g transform="translate(46 58) scale(1.5)">${ship(0,0,90,B)}</g><g transform="translate(262 62) scale(1.5)">${ship(0,0,250,R)}</g></svg><div style="padding:4px 14px 14px">${dice([['hit','atk'],['hit','atk'],['focus','atk']])}<span style="display:inline-block;width:20px"></span>${dice([['evade','def'],['blank','def'],['blank','def']])}</div>`};
 const PAGES=[
@@ -152,6 +154,20 @@ const PAGES=[
   ['heading','What changes'],['line','<b>Mirel Sandoz</b> flies through rocks without harm. On a rock she still cannot shoot, unless Gunner Steadfast is aboard.'],
   ['line','Ships never block a shot. A large ship with <b>Interposing Bulk</b> does: the defender rolls 1 more die.'],
   ['line','<b>Open Road</b> lets a Drifter fire its cannon in every direction, but not its primary weapon.']]},
+ {id:'x10',title:'Expansion: Rim Outlaws',size:[112,56],blocks:[
+  ['line','A third side. Switch the box on, then pick it under Options, Factions. A squad still flies for one side only. Both players may fly for the same side.'],
+  ['row',pic('adder'),'Adder','Three attack dice, and it can both roll and boost.'],
+  ['row',pic('gnat'),'Gnat','The cheapest nimble ship. A title gives it a heavy weapon.'],
+  ['row',pic('reaver'),'Reaver drone','Large but quick. Linked drones share their abilities.'],
+  ['heading','Loops'],['row',mv.loop,'Loop','Always red. Fly the bank, then turn the ship to face back the way it came.'],
+  ['line','If a ship is in the way, it stops short as usual and does not turn round.'],
+  ['heading','New slots'],['line','<b>Salvaged mech</b>: outlaw Anvils carry these. They are no normal mechs.'],['line','<b>Illicit</b>: mostly one-shot tricks.']]},
+ {id:'x10b',title:'Rim Outlaws: old ships, new pilots',size:[112,56],blocks:[
+  ['row',pic('warden',2),'Warden','Four pilots, with an illicit slot.'],['row',pic('midge',2),'Midge','Four pilots, with an illicit slot.'],
+  ['row',pic('anvil',2),'Anvil','Four pilots, with a salvaged mech.'],['row',pic('kestrel',2),'Kestrel','Four pilots, with an illicit slot.'],
+  ['line','<b>Feedback Rig</b> works instead of an attack, against 1 enemy at range 1.'],
+  ['line','<b>Last Word Charge</b> also hits friends at range 1.'],
+  ['line','With <b>Second Trigger</b> an Anvil fires its primary weapon, then a turret card, both only to the front.']]},
  {id:'modes',title:'Squads and teams',blocks:[
   ['heading','Build your own squad'],['line','In Options choose <b>Custom squads</b>. You have 100 points. A named pilot or crew member may be in it once.'],
   ['heading','Upgrades'],['line','A pilot shows which kinds it can carry. Every ship has room for one modification.'],
@@ -160,10 +176,10 @@ const PAGES=[
  {id:'keys',title:'Camera and keys',blocks:[
   ['table',[['To do this','Use'],['Turn the view','Drag'],['Move the view','Right-drag, or two fingers'],['Zoom','Wheel, or pinch'],['Look from above','T'],['Press the lit button','Enter'],['Pick a choice in the list','1 to 9'],['Skip','S'],['Pause the computer','P']]]]},
  {id:'about',title:'About this version',blocks:[
-  ['line','Ship values, pilots, upgrades and damage cards follow the first edition: 12 ship classes, 57 pilots and 57 upgrades.'],
+  ['line','Ship values, pilots, upgrades and damage cards follow the first edition. The core box and three waves have 12 ship classes, 57 pilots and 57 upgrades. Each later box has its own page here.'],
   ['line','Names, texts, pictures and ship models are ours.'],
   ['line','Our own reading: the size of a satellite, and exactly where the shuttle starts. A battle without a winner stops after 100 rounds, and points destroyed decide.'],
-  ['line','Not included: most boxes after wave 3, a third faction, very large ships, teams of three and teams online.']]}];
+  ['line','Not included yet: most boxes after 2015, very large ships, teams of three.']]}];
 GXR.init({key:'nebula-aces',title:'Rules',pages:PAGES,opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f5f7fb',ink:'#141a30',soft:'#434b66',line:'#cbd2e2',head:'#16204a',go:'#ffc45c',goInk:'#141a30',tile:'#16204a'}});
 })();

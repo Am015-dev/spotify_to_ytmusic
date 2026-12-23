@@ -5,7 +5,7 @@ function rng(s) { return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^
 function worth(G, b0) {
   if (G.scr === 'over') return -5000; let v = 0; G.hs.forEach(h => { v += h.hp * 6 + (h.hp <= 2 ? -14 : 0) + (h.dead ? -300 : 0); }); if (!G.b) return v + 400 + G.pots.length * 5;
   let fh = 0; G.b.en.forEach(e => { if (!e.dead) fh += e.hp + 2.5 + (e.st.str || 0) * 2 - (e.st.vuln || 0) * 1.2 - (e.st.weak || 0) - (e.st.poison || 0) * 3; }); v -= fh * 1.6;
-  G.hs.forEach(h => { v += (h.st.str || 0) * 5 + Object.keys(h.pw).length * 5 + h.mir * 1.5 + h.shiv * 1.5 + h.orbs.length * 2.5 - (h.st.weak || 0) * 1.5 - (h.st.vuln || 0) * 2.5 + (h.stance === 'c' ? 3 : h.stance === 'w' ? -2 : 0); [h.draw, h.disc, h.hand].forEach(a => a.forEach(c => { if (D.CARDS[c.id].rar === 'z') v -= 1; })); }); return v + G.pots.length * 5;
+  G.hs.forEach(h => { v += (h.st.str || 0) * 5 + Object.keys(h.pw).length * 5 + h.mir * 2.5 + h.shiv * 1.5 + h.orbs.length * 2.5 - (h.st.weak || 0) * 1.5 - (h.st.vuln || 0) * 2.5 + (h.stance === 'c' ? 7 : h.stance === 'w' ? 1 : 0); [h.draw, h.disc, h.hand].forEach(a => a.forEach(c => { if (D.CARDS[c.id].rar === 'z') v -= 1; })); }); return v + G.pots.length * 5;
 }
 function plan(r, N) {   // returns the list of moves of the best turn found
   const keep = E.G(), src = JSON.stringify(Object.assign({}, keep, { q: [], map: keep.map })); let best = null, bv = -1e9;
