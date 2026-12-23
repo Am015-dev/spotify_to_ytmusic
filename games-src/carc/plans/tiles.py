@@ -279,6 +279,31 @@ CP_02|cp|The capital, southwest corner by a town|0|CCCF|01 2||67|cap=1
 CP_12|cp|The capital, south wall|0|CCFC|013||45|cap=1
 CP_22|cp|The capital, south gate|0|CCRC|013|2|4 5|cap=1
 CP_32|cp|The capital, southeast corner by a town|0|CCFC|03 1||45|cap=1
+WB_00|wb|Wheel meadow, northwest|0|FCCF|12||6701|whb=1 own=1
+WB_10|wb|Wheel meadow, a road from the north|0|RCCC|123|0|0 1|whb=1 own=1
+WB_20|wb|Wheel meadow, north|0|FCCC|123||01|whb=1 own=1
+WB_30|wb|Wheel meadow, a town in the northeast|0|FCCC|23 1||01|whb=1 own=1
+WB_01|wb|Wheel meadow, a road from the west|0|CCCR|012|3|6 7|whb=1 own=1
+WB_11|wb|The wheel|0|CCCC|0123|||whb=1 own=1
+WB_21|wb|The wheel, second quarter|0|CCCC|0123|||whb=1 own=1
+WB_31|wb|Wheel meadow, east|0|CFCC|023||23|whb=1 own=1
+WB_02|wb|Wheel meadow, west|0|CCCF|012||67|whb=1 own=1
+WB_12|wb|The wheel, third quarter|0|CCCC|0123|||whb=1 own=1
+WB_22|wb|The wheel, fourth quarter|0|CCCC|0123|||whb=1 own=1
+WB_32|wb|Wheel meadow, a road from the east|0|CRCC|023|1|2 3|whb=1 own=1
+WB_03|wb|Wheel meadow, a town in the southwest|0|CCCF|01 2||67|whb=1 own=1
+WB_13|wb|Wheel meadow, south|0|CCFC|013||45|whb=1 own=1
+WB_23|wb|Wheel meadow, a road from the south|0|CCRC|013|2|4 5|whb=1 own=1
+WB_33|wb|Wheel meadow, southeast|0|CFFC|03||2345|whb=1 own=1
+WF_Cc|wf|Corner town, wheel mark 1|2|CCFF|01||4567|whl=1
+WF_Rr1|wf|Bend in the road, wheel mark 1|2|FFRR||23|012347 56|whl=1
+WF_Rr2|wf|Bend in the road, wheel mark 2|3|FFRR||23|012347 56|whl=2
+WF_Rr3|wf|Bend in the road, wheel mark 3|2|FFRR||23|012347 56|whl=3
+WF_RFr1|wf|Straight road, wheel mark 1|3|FRFR||13|0127 3456|whl=1
+WF_RFr2|wf|Straight road, wheel mark 2|2|FRFR||13|0127 3456|whl=2
+WF_RFr3|wf|Straight road, wheel mark 3|3|FRFR||13|0127 3456|whl=3
+WF_RRRR|wf|Four roads meet, wheel mark 1|1|RRRR||0 1 2 3|07 12 34 56|whl=1
+WF_RrRr|wf|Two bends, wheel mark 1|1|RRRR||03 12|07 1256 34|whl=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -301,6 +326,8 @@ for l in T.strip().split('\n'):
         for f in o['F']: f['ac'] = [0]
     if i in ('KR_CcRR', 'TW_CcRF'):   # the corner town reaches the far corner of the tile, so every field beside a lane touches it
         for f in o['F']: f['ac'] = [0]
+    if s == 'wb':   # the wheel itself (town number 0) is no town: the fields round it do not touch it
+        for f in o['F']: f['ac'] = [k for k in f['ac'] if k]
     for q in fl.split():
         k, v = q.split('=')
         if k == 'riv': o['V'] = [[int(x) for x in v]]; continue   # river sides
@@ -312,7 +339,7 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0, 'wb': 0, 'wf': 19}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
