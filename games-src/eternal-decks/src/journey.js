@@ -15,7 +15,8 @@
   function leave() { EDJ.mode = null; U.nosave = false; names(null); }
   function beaten(cast) { var p = GXC.progress().ch; return CA.chapters.some(function (c) { return c.opponent.cast === cast && p[c.id] && p[c.id].beaten; }); }
   var AR = 212 / 314, MOODS = { dark: { happy: 'nap' } };
-  function fig(who, mood) { return { src: ART + 'f-' + who + '-' + ((MOODS[who] || {})[mood] || mood) + '.webp', ar: AR }; }
+  // tide2: the Ebb a second time (stop 9), cross again although stop 4 is won
+  function fig(who, mood) { who = who.replace(/2$/, ''); return { src: ART + 'f-' + who + '-' + ((MOODS[who] || {})[mood] || mood) + '.webp', ar: AR }; }
   function add(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function startLine(d) {   // everything that differs from the box, in words
     var s = d.setup, o = [], pr = s.prisms == null ? 3 : s.prisms, fv = s.favors == null ? 3 : s.favors;
