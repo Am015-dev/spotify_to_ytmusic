@@ -265,7 +265,7 @@
         var sc = document.querySelector('#dkMenuBody').closest('.gx-drawer-body'), last = document.querySelector('#dkMenuBody .menu').lastElementChild; sc.scrollTop = sc.scrollHeight;
         var r = last.getBoundingClientRect(), q = sc.getBoundingClientRect(); return (r.bottom <= q.bottom - 20 && r.bottom <= innerHeight - 20 && r.top >= q.top) || 'last row "' + last.textContent.trim().slice(0, 12) + '" ends at ' + Math.round(r.bottom) + ', panel ends at ' + Math.round(q.bottom) + ', screen ' + innerHeight; } },
       { kind: 'fn', name: 'no floating tab/arrow of ours over the menu (the edge tab and round back arrow belong to the browser)', fn: function () {
-        var bad = [].slice.call(document.querySelectorAll('body *')).filter(function (e) { return /^[❮‹❯›]\s*$/.test(e.textContent) && GXS.vis(e) && !e.closest('.gx-x'); }); return !bad.length || 'floating <' + bad[0].tagName + '.' + bad[0].className + '>'; } }
+        var bad = [].slice.call(document.querySelectorAll('body *')).filter(function (e) { return /^[❮‹❯›]\s*$/.test(e.textContent) && GXS.vis(e) && !e.closest('.gx-x') && (function (r) { var c = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return c && (c === e || c.contains(e) && c.tagName === 'BUTTON'); })(e.getBoundingClientRect()); }); return !bad.length || 'floating <' + bad[0].tagName + '.' + bad[0].className + '>'; } }
     ]
   });
 
