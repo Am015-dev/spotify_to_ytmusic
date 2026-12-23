@@ -149,7 +149,18 @@
   }
  },
  "stitchwise": {
-  "start": [],
+  "play": "Play: the base game against one computer player on Normal, no extra box",
+  "start": ["[data-a=start]", "#start .menu .btn.go"],
+  "line": "#rvrest,#prompt",
+  "lit": "#offers .offer.can,#quilt .qc.lg,#quilt .qc.tgt",
+  "go": "[data-a=adv],[data-a=rot],[data-a=flip],[data-a=sew],#rvrest",
+  "pri": "[data-a=sew],#rvrest",
+  "pop": "#goalcard",
+  "popline": "h2",
+  "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&!UI.goal&&!UI.busy&&!UI.rest&&isHuman(swWho(G))",
+  "move": "[G&&G.turns]",
+  "state": "[G,UI.sel,UI.o,UI.gx,UI.gy]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "return {G:swNew({seed:seed,first:seed%2})}",
    "mine": "swWho(S.G)===0",
@@ -300,5 +311,6 @@
    "over": "OH.G.over",
    "won": "OH.G.winners.indexOf(0)>=0"
   }
- }
+ },
+  "eternal-decks": {"play": "Play, 2 players, Beginner", "start": ["[data-go=\"quick\"]"], "line": "#bd .line span", "lit": "#bd .tgt,#bd .card.hand.can", "go": "#bd .line .go", "pop": ".win-bg .win", "pri": "[data-do],.big", "skip": "^(menu|hint|undo|rules|close|i know)", "mine": "!!(EDUI.G&&!EDUI.G.over&&(EDUI.rest||EDUI.ask||EDUI.h.myTurn()))", "state": "[EDUI.G,EDUI.sel,EDUI.pend,EDUI.flip]", "move": "EDUI.G.turn", "over": "!!EDUI.G.over", "sim": {"init": "return {G:ED.newGame({players:2,seed:seed,gentle:level==='easy'})}", "mine": "S.G.cur===0", "legal": "ED.legalMoves(S.G)", "rival": "EDBOT.teamMove(S.G)||EDBOT.best(S.G)", "hint": "EDBOT.best(S.G)", "apply": "ED.play(S.G,m);return 0", "over": "!!S.G.over", "won": "S.G.over==='win'"}}
 }

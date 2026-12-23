@@ -195,14 +195,14 @@
     if (SLIP > 100 && Math.random() < (SLIP - 100) / 500 && mv.some(function (m) { return m.t === 'pass'; })) return { t: 'pass' };
     mv = mv.filter(function (m) { return m.t !== 'sell' && !(level === 'easy' && m.t === 'award'); });
     if (P.hand.length > 11 && PLANS[P.plan] !== PLANS.lab || left(G) === 0 && P.hand.length) mv.push({ t: 'sell', ids: P.hand.filter(function (id) { return left(G) === 0 && !OH.playable(p, id) || cardWorth(p, id) < 0; }).slice(0, 4) });
-    // with three boxes and more there are many more moves to misjudge: a normal rival slips less there, else the advice wins too often
+    // with three boxes and more, and on the cold map of x8, there are many more moves to misjudge: a normal rival slips less there, else the advice wins too often
     var passV = evalState(G, p) + 1, last = left(G) === 0;
     var sc = mv.filter(function (m) { return m.t !== 'sell' || m.ids.length; }).map(function (m) {
       if (m.t === 'pass' || m.t === 'end') return { m: m, v: m.t === 'pass' ? passV - .02 : passV };
       if (m.t === 'award') { var A = OH.MAP.AWARDS.filter(function (a) { return a.k === m.k; })[0], top = Math.max.apply(null, OH.others(p).map(function (q) { return OH.awardMetric(q, A.m); })), me = OH.awardMetric(p, A.m); if (me <= top * 1.25 + 1 && !(last && me > top)) return { m: m, v: -1e9 }; var f = .35 + .65 * (1 - Math.min(1, gensLeft(G) / 9)); return { m: m, v: passV - 1 + 5 * units(G, p).vp * f - OH.AWARD_COST[G.awards.length] }; }
       if (m.t === 'act' && OH.card(m.id).action[m.i].do[0].op === 'reveal') return { m: m, v: passV + (G.pl[p].res[m.id] ? -5 : .8) };   // a guess about a hidden card, never a peek
       if (m.t === 'act' && OH.card(m.id).action[m.i].do[0].op === 'board') return { m: m, v: passV + 1 };   // the head start on top is hidden too
-      return { m: m, v: tryMove(m, p, 0) + (Math.random() - .5) * 2 * (SLIP !== null ? SLIP : level === 'normal' && Object.keys(G.x).length > 2 ? NOISE.normal * .6 : NOISE[level]) + (m.t === 'mile' ? OH.MAP.MILESTONES.some(function (x) { return x.k === m.k && x.cost; }) ? 4 : 30 : 0) };
+      return { m: m, v: tryMove(m, p, 0) + (Math.random() - .5) * 2 * (SLIP !== null ? SLIP : level === 'normal' && (Object.keys(G.x).length > 2 || G.x.x8 === 'd') ? NOISE.normal * .6 : NOISE[level]) + (m.t === 'mile' ? OH.MAP.MILESTONES.some(function (x) { return x.k === m.k && x.cost; }) ? 4 : 30 : 0) };
     });
     sc.sort(function (a, b) { return b.v - a.v; }); return sc[0].m;
   }
