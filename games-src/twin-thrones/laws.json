@@ -23,7 +23,9 @@
  "next": {
   "pictures": 10,
   "waits": 72,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "two fresh readers who saw only the pictures: the first read 9 of 10; the lines of pictures 04 and 10 were reworded (d9934f58) and the second read both new pictures right"
  },
  "emptyTouch": 0,
  "random": {

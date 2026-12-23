@@ -22,7 +22,8 @@ crashed, and the table stayed locked. Not only on the phone. Reproduced on the o
 - The hint names what is good for you; what the rival wants you must see yourself. The rivals play as before; journey levels too.
 
 ## Still red
-Laws 1 to 3: nothing. A stranger has to read the ten new pictures (`next.right` is empty until then).
+Laws 1 to 3: nothing. Strangers: the first read 9 of 10; "Free a marked card" did not say what to touch. That line and the hall line were reworded after the measurement
+(d9934f58, words only) and a second stranger read both new pictures right: 10 of 10.
 Red before and after, not touched: `overlap-test` and `face-test` (cut card names in Age III at 375 px and 1366 px). Seen: at 1366x768 the wonders' names run into their words.
 `choice-test` passes its rules but took 43 s of 30 s while other tests ran; alone it passed on the old code.
 
