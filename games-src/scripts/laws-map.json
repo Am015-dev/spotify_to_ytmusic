@@ -528,5 +528,34 @@
    "over": "!!G.over",
    "won": "(G.over.win||[]).indexOf(0)>=0"
   }
+ },
+ "vinegrave": {
+  "play": "Play: the full game, as offered (one computer rival on Normal, every extra box on, as the title starts it)",
+  "start": [
+   "[data-a=start]"
+  ],
+  "line": "#prompt",
+  "lit": "#map .site.glow,#map .site.soft,#track .st.nx,#track .st.sf,#row .cd.glow,#row .cd.soft,#hand .cd.glow,#extra .fnd.glow",
+  "can": "#map .site,#track,#hand .cd,#row .cd,#stallB",
+  "go": "#slip [data-a=mv],#slip [data-a=chain],#slip [data-a=chpick],#slip [data-a=keep],#slip [data-a=passgo],#slip [data-a=freepass],#passw button",
+  "goWaits": false,
+  "pop": "#qbox:not([hidden]),#stagec:not([hidden]),#fx:not([hidden]),#pass:not([hidden])",
+  "popline": "#qbox h3:not(:has(~ .ch ~ .hl)),#qbox h3:has(~ .ch ~ .hl) + p",
+  "pri": ".go",
+  "skip": "^(menu|hint|undo|rules|help|close|cancel|back$|take my last|show the rival|a plan|skip|×)",
+  "mine": "!!window.G&&!!window.UI&&UI.started&&G.phase==='play'&&!UI.busy&&VG.actor(G)===UI.view",
+  "move": "[G.turns,G.round]",
+  "over": "!!window.G&&G.phase==='over'",
+  "sim": {
+   "init": "var V=VG.V,L=V.LEADS.concat(V.LEADS5.slice(0,2)),o={np:2,seed:seed,first:'draw',side:1,seats:[{name:'You'},{name:'Tamsin Reed',ai:level,style:'research'}]},b=boxOpts(),r=VG.newGame(Object.assign(o,b,(b.lead4||b.lead5)?{leaders:[L[seed%L.length]]}:{}));return {G:r}",
+   "mine": "VG.actor(S.G)===0",
+   "legal": "VG.moves(S.G)",
+   "rival": "VAI.choose(S.G,level)||{t:'pass'}",
+   "hint": "if(S.G.q)return VAI.choose(S.G,'normal');var P=VAI.plan(S.G,0,'mixed',1);return P.length?P[0].seq[0]:{t:'pass'}",
+   "apply": "return VG.apply(S.G,m)",
+   "over": "S.G.phase==='over'",
+   "won": "[].concat(S.G.winner).indexOf(0)>=0",
+   "note": "2 players. Hint = the first step of the game's own round plan (the lamp); questions from cards have no hint, there the computer's Normal answer is used."
+  }
  }
 }
