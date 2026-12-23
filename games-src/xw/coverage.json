@@ -142,15 +142,15 @@
    ], "rules": [
     { "rule": "1 modification per ship", "change": "one title allows 2 different modifications on its ship (pilot skill above 4)", "kind": "exception", "state": "in", "test": "boxes-test.js t_bare", "source": "LIST" }
    ] },
-  { "id": "x5", "name": "Large ship: transport", "year": 2014, "switch": "off: not finished yet", "items": [
+  { "id": "x5", "name": "Large ship: transport", "year": 2014, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Ox transport", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Ox transport", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Lancer", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New pilot cards, Lancer", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "New cargo upgrade cards", "published": 9, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New torpedo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New mech upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New torpedo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New mech upgrade cards", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "New crew upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New title upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New modification upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
@@ -173,13 +173,13 @@
     { "rule": "One copy of a card may be doubled", "change": "Limited trait: one per ship", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" },
     { "rule": "Obstacles are asteroids", "change": "optional: a huge ship token as one big obstacle instead of 3 asteroids", "kind": "adds", "state": "missing", "test": "", "source": "BOOK" }
    ] },
-  { "id": "x6", "name": "Large ship: frigate", "year": 2014, "switch": "off: not finished yet", "items": [
+  { "id": "x6", "name": "Large ship: frigate", "year": 2014, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Bastion frigate, fore, Bastion frigate, aft", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Bastion frigate, fore", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Bastion frigate, aft", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 6, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 6, "ours": 4, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
     { "what": "New hardpoint upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New cargo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New team upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
@@ -273,17 +273,17 @@
     { "rule": "Mech slot", "change": "salvaged mech and illicit slots", "kind": "adds", "state": "in", "test": "boxes-test.js side-bound cards, u_loose, u_hotshot", "source": "LIST" },
     { "rule": "Bearings: straight, bank, turn, K-turn", "change": "loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship", "kind": "adds", "state": "in", "test": "boxes-test.js loop (3 tests)", "source": "BOOK" }
    ] },
-  { "id": "x11", "name": "Large ship: raider frigate", "year": 2015, "switch": "off: not finished yet", "items": [
+  { "id": "x11", "name": "Large ship: raider frigate", "year": 2015, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Talon Prime", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New pilot cards, Talon Prime", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "New pilot cards, Marauder frigate, fore", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Marauder frigate, aft", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New system upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New system upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
     { "what": "New hardpoint upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 5, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 5, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
+    { "what": "New title upgrade cards", "published": 4, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
     { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 40, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Damage decks of this huge ship", "published": "not public", "ours": 0, "state": "not public", "source": "LIST", "note": "not in the card list; searched web" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
@@ -368,13 +368,13 @@
     { "rule": "Cloak only on ships with the icon", "change": "an illicit upgrade gives cloak, can break at end of round", "kind": "exception", "state": "in", "test": "box-x14-test.js u_mantle", "source": "LIST" },
     { "rule": "Bomb tokens", "change": "thermal token: 1 damage and 1 stress at R1", "kind": "adds", "state": "in", "test": "box-x14-test.js u_thermal", "source": "FORUM" }
    ] },
-  { "id": "x15", "name": "Large ship: brood carrier", "year": 2015, "switch": "off: not finished yet", "items": [
+  { "id": "x15", "name": "Large ship: brood carrier", "year": 2015, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Brood carrier", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Brood carrier", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Talon", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New pilot cards, Talon", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 3, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
     { "what": "New team upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New modification upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New cargo upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
@@ -465,25 +465,25 @@
     { "rule": "Set-up in own band", "change": "some cards place friends anywhere near one ship or change placing order", "kind": "exception", "state": "in", "test": "box-x19-test.js dorne, u_hyper", "source": "LIST" },
     { "rule": "Attack on your turn only", "change": "one talent lets an ally spend the lock, one card guesses enemy dials", "kind": "exception", "state": "in", "test": "box-x19-test.js u_sync, u_tamor", "source": "LIST" }
    ] },
-  { "id": "x20", "name": "Large ship: trader cruiser", "year": 2017, "switch": "off: not finished yet", "items": [
+  { "id": "x20", "name": "Large ship: trader cruiser", "year": 2017, "switch": "on by default: everything for small and large ships; the huge ship is not built yet", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Trader cruiser", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "New pilot cards, Trader cruiser", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Gnat", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New pilot cards, Gnat", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
     { "what": "New hardpoint upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 3, "ours": 2, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
+    { "what": "New title upgrade cards", "published": 4, "ours": 1, "state": "part", "source": "LIST", "note": "the others belong to the huge ship" },
     { "what": "New cargo upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New cannon upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New cannon upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
     { "what": "New team upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 40, "ours": 0, "state": "missing", "source": "LIST" },
     { "what": "Damage decks of this huge ship", "published": "not public", "ours": 0, "state": "not public", "source": "LIST", "note": "not in the card list; searched web" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
     { "rule": "Bombs are the only dropped tokens", "change": "container and cargo tokens", "kind": "adds", "state": "missing", "test": "", "source": "LIST", "note": "token rules not public (web search)" },
-    { "rule": "Upgrades fixed after squad building", "change": "some crew swap an equipped card during play", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Upgrades fixed after squad building", "change": "some crew swap an equipped card during play", "kind": "exception", "state": "part", "test": "box-x20-test.js u_fence", "source": "LIST", "note": "the second such crew card belongs to a huge ship" }
    ] },
   { "id": "x21", "name": "Wave 11", "year": 2017, "switch": "on by default", "offered": true, "items": [
     { "what": "New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber", "published": 3, "ours": 3, "state": "in", "source": "LIST", "note": "the wide arc of the Bulldog, and that one captain flies the Raptor for the Free Compact and all others for the outlaws: not in the card list, ours" },
@@ -564,25 +564,25 @@
     { "rule": "At most one of each bomb card effect", "change": "a rack title gives 3 spare charges", "kind": "adds", "state": "in", "test": "box-x24-test.js u_silos", "source": "LIST" },
     { "rule": "No damage from upkeep", "change": "a condition makes bomb hits worse", "kind": "adds", "state": "in", "test": "box-x24-test.js Rattled", "source": "LIST" }
    ] },
-  { "id": "x25", "name": "Wave 14", "year": 2018, "switch": "off: not finished yet", "items": [
-    { "what": "New ship classes (model, stats): Talon Ferry", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Lancer", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Talon Ferry", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Dropship", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New system upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 6, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New torpedo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New condition cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 42, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x25", "name": "Wave 14", "year": 2018, "switch": "on by default", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Talon Ferry", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Lancer", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Talon Ferry", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Dropship", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New system upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 6, "ours": 6, "state": "in", "source": "LIST" },
+    { "what": "New torpedo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New condition cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 42, "ours": 27, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Ship abilities fixed", "change": "wing configuration upgrades: flip between open and closed at start of Activation", "kind": "adds", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Coordinate and jam on huge or few ships", "change": "crew give coordinate; small ships jam", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Lock stays until replaced", "change": "a modification may shed an enemy lock when placed", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Ship abilities fixed", "change": "wing configuration upgrades: flip between open and closed at start of Activation", "kind": "adds", "state": "in", "test": "box-x25-test.js Folding Wings", "source": "LIST" },
+    { "rule": "Coordinate and jam on huge or few ships", "change": "crew give coordinate; small ships jam", "kind": "exception", "state": "in", "test": "box-x25-test.js Jam; u_tacoff", "source": "LIST", "note": "reach of the small ship jam: range 1-2, from common knowledge" },
+    { "rule": "Lock stays until replaced", "change": "a modification may shed an enemy lock when placed", "kind": "exception", "state": "in", "test": "box-x25-test.js m_baffler", "source": "LIST" }
    ] },
   { "id": "combos", "name": "Combinations of expansions", "year": 2018, "switch": "some of them play already, with the boxes that are on", "items": [
    ], "rules": [

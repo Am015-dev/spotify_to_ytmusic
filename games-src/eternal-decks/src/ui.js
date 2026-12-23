@@ -194,7 +194,7 @@
   function near() {
     if (!myTurn() || U.why || U.tip || U.rest || (U.G.asks && U.G.asks.length)) return [];
     var G = U.G, T = targets(), o = [], own = [], p = U.pend, sn = function (id) { return ED.ETERNALS[id].name; };
-    if (!U.sel.length && !p && U.clear.give != null) return [['Give ' + NAMES[U.clear.give] + ' a card', 'gift']];
+    if (!U.sel.length && !p && U.clear.give != null && moves().some(function (m) { return m.t === 'give' && m.to === U.clear.give; })) return [['Give ' + NAMES[U.clear.give] + ' a card', 'gift']];
     if (p && p.k === 'wake') return Object.keys(T.eternals).map(function (id) { var st = U.clear.stops(id); return [emblem(id) + '<span>' + sn(id) + (st ? '<i><em>then </em>' + st + '</i>' : '') + '</span>', '.eternal.sleep.tgt[data-eid="' + id + '"]']; });
     if (p && p.k === 'gemTo') { p.opts.forEach(function (m) { o.push(typeof m.to === 'string' ? ['My own ' + sn(ED.gemAt(G, m.to).id), '[data-own="' + m.to + '"]'] : [sn(G.woke[m.to].id), '[data-woke="' + m.to + '"]']); }); return o; }
     if (p && p.k === 'draw') return Object.keys(T.decks).map(function (s) { return [+s === U.me ? 'My deck' : NAMES[s], +s === U.me ? '[data-pile="' + s + '"]' : '[data-seat="' + s + '"]']; });

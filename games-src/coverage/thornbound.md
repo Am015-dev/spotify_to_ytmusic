@@ -117,7 +117,7 @@
 | Creature card: Strength 13, wins next to its piece pay 1 Influence and 1 Lore, back to the Supply each Winter |  | in | game/x-beasts-test.js B3, B4 |
 | Spring: after the bids the Heralds follow | adds: 3 or 4 players: a negotiation step between bids and placing | in | game/x-table-test.js D start, D1 |
 | Goods never change hands freely | replaces: Trade: Influence, Lore, Site cards, Kingdom Cards, Supporters, hand cards, Tactics, boons, the Favour (at 3), markers, unused deal cards | in | game/x-table-test.js D1 |
-| Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken | adds: A broken deal gives your deal card to the other player | part: the computer must judge a promise, so a promise says only: I do not claim this place this Round. Free words and calling a deal off together are missing | game/x-table-test.js D2 |
+| Trade deals: 2 cards each, binding, fulfilled, cancelled together, broken | adds: A broken deal gives your deal card to the other player | ours: the computer must judge a promise, so a promise says only: I do not claim this place this Round. Free words and calling a deal off together are missing | game/x-table-test.js D2 |
 | End of the game with deal cards: 0 = -6, 1 = -3, 2 = 0, 3 = +3, 4 or more = +6 Influence |  | in | game/x-table-test.js D3 |
 | Everybody fights alone | exception: Alliance for one Round: hands may be shown, no Elimination, no choosing the ally, Strength is added, one of the two is named winner or nobody wins | in | game/x-table-test.js D4 |
 | The six Locations have fixed places | replaces: Night map: drawn at random or agreed; Regions stay | in | game/x-night-test.js N1 to N5 |

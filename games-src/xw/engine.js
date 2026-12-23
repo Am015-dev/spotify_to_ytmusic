@@ -335,7 +335,7 @@ function rollAttack(s,d,w,t,again,bonus,P){const WU=w.ui!=null?UPGRADES[s.ups[w.
   G.atk={a:s.id,d:d.id,w:w.k,wn:w.n,rg:t.rg,obs:t.obstructed,bonus:w.bonus,dice:[],def:[],rr:[],rrd:[],step:'amod',ups:w.ui,used:[],ion:+WU.ion||0,noEvade:!!WU.noEvade,second:!!again,jammed:-1,lockSpent:P.lockSpent,gun:!!bonus,shard:!!WU.shard,one:!!WU.one,face:!!WU.face,spared,low:P.low||0,open:up(s,'u_quickdraw')&&!s.flags.qdA||up(d,'u_quickdraw')&&!d.flags.qdD};s.flags.qdA=d.flags.qdD=true;/* Quickdraw Partner: first attack, first defence of the round */if(blind){blind.up=false;lg(s.side,`${sname(s)} is flash-blinded: it rolls no attack dice.`)}
   G.atk.dice=rollN(ATK_FACES,nAtk);if(WU.c2h)G.atk.dice=G.atk.dice.map(f=>f==='crit'?'hit':f);lg(s.side,`${sname(s)} fires ${w.k==='P'?'':w.n+' '}at ${sname(d)} (range ${t.rg}${t.obstructed?', obstructed':''}): ${diceText(G.atk.dice)}.`);
   fx('shot',{a:s.id,d:d.id,p:t.p,q:t.q,w:w.k,ion:G.atk.ion});
-  const roll=()=>{G.phase=exDAMods().length?'damod':'amod';refresh()};
+  const roll=()=>hkSeq('rolled',()=>{G.phase=exDAMods().length?'damod':'amod';refresh()},s,d,G.atk);
   // Ysolde Karr: right after the roll, a lock on a defender that already carries one
   if(pilotHas(s,'ysolde')&&s.tl!==d.id&&s.tl2!==d.id&&G.ships.some(o=>o.alive&&(o.tl===d.id||o.tl2===d.id))&&lockTargets(s).includes(d.id)){const y=()=>{mark('ysolde');lg(s.side,`${sname(s)} joins the lock on ${sname(d)}.`);acquireLock(s,d,roll)};
     return isHuman(s.side)?ask(s.side,'ysolde',s.name,`Lock ${d.name} now? You may spend the lock in this attack.`,[{k:'y',l:'Lock on'},{k:'n',l:'No'}],a=>a==='y'?y():roll()):y()}
@@ -347,8 +347,8 @@ function diceText(d){const o=['crit','hit','evade','focus','blank'].filter(f=>cn
 // choose dice for a reroll or a forced reroll: one die directly, or toggles and a confirm [#1]; fn(null) = cancelled
 function pickDice(side,which,title,pool,max,fn,sel){sel=sel||[];const A=G.atk,faces=which==='atk'?A.dice:A.def;const lab=i=>`${which==='atk'?'Attack':'Defense'} die ${i+1}: ${faces[i]}`;
   if(max===1)return ask(side,'dice',title,'Choose the die.',pool.map(i=>({k:'d'+i,l:lab(i)})).concat([{k:'x',l:'Cancel'}]),a=>fn(a==='x'?null:[+a.slice(1)]));
-  return ask(side,'dice',title,`Tick ${max>=pool.length?'any of the':'up to '+max} dice, then confirm. A die can only be rerolled once per attack.`,pool.map(i=>({k:'t'+i,l:(sel.includes(i)?'☑ ':'☐ ')+lab(i)})).concat([{k:'ok',l:`Confirm (${sel.length} chosen)`,pri:1},{k:'x',l:'Cancel'}]),a=>{
-    if(a==='x')return fn(null);if(a==='ok')return fn(sel.length?sel:null);const i=+a.slice(1);pickDice(side,which,title,pool,max,fn,sel.includes(i)?sel.filter(j=>j!==i):sel.length<max?sel.concat([i]):sel)})}
+  return ask(side,'dice',title,`Tick ${max>=pool.length?'any of the':'up to '+max} dice, then confirm. A die can only be rerolled once per attack.`,pool.map(i=>({k:'t'+i,l:(sel.includes(i)?'☑ ':'☐ ')+lab(i)})).concat([{k:'ok',l:`Confirm (${sel.length} chosen)`,pri:sel.length>0},{k:'x',l:'Cancel'}]),a=>{
+    if(a==='x')return fn(null);if(a==='ok'){/* nothing ticked: the dice worth a reroll, the ones the finger points at */const l=sel.length?sel:(which==='atk'?aiRerollAtk(ship(A.a),pool,max):aiRerollDef(ship(A.d),pool,max));return fn(l.length?l:null)}const i=+a.slice(1);pickDice(side,which,title,pool,max,fn,sel.includes(i)?sel.filter(j=>j!==i):sel.length<max?sel.concat([i]):sel)})}
 // attacker modification options [R11]
 function atkMods(){const A=G.atk,s=ship(A.a),d=ship(A.d),out=[];if(A.locked)return out;const hex=pilotHas(d,'hex');
   const lk=lockBy(s,d);if(!hex&&lk&&rerollPool('tl').length)out.push({k:'tl',l:lk===s?'Spend target lock: reroll':`Spend ${lk.name}'s lock: reroll`,d:'Choose any of your dice and reroll them.'});
@@ -366,7 +366,7 @@ function applyAtkMod(k,sel){const A=G.atk,s=ship(A.a),d=ship(A.d);const back=()=
   if(REROLL_MAX[k]||ARER[k]){const ar=ARER[k]&&ARER[k](A,s,d),pool=ar?ar.pool:rerollPool(k);
     if(!sel){if(isHuman(s.side))return pickDice(s.side,'atk',(atkMods().find(m=>m.k===k)||{l:'Reroll'}).l,pool,rerollMax(k),x=>x?applyAtkMod(k,x):back());sel=aiRerollAtk(s,pool,rerollMax(k))}
     mark('amod:'+k);A.used.push(k);A.rrUsed=true;if(k==='tl'){const lk=lockBy(s,d);if(lk!==s){mark('lender');dropLock(lk,d)}else if(s.tl===A.d)s.tl=null;else s.tl2=null;A.lockSpent=true}
-    for(const i of sel){A.dice[i]=ATK_FACES[rnd(8)];A.rr[i]=true}lg(s.side,`${sname(s)} ${k==='tl'?'spends its lock and ':''}rerolls ${sel.length} ${sel.length===1?'die':'dice'}: ${diceText(A.dice)}.`);return k==='tl'?exLockSpent(s,back):back()}
+    for(const i of sel){A.dice[i]=ATK_FACES[rnd(8)];A.rr[i]=true}lg(s.side,`${sname(s)} ${k==='tl'?'spends its lock and ':''}rerolls ${sel.length} ${sel.length===1?'die':'dice'}: ${diceText(A.dice)}.`);if(ar&&ar.after)ar.after(sel.length);return k==='tl'?exLockSpent(s,back):back()}
   mark('amod:'+k);
   if(k==='jax'){A.used.push('jax');const pool=rerollPool('jax');for(const i of pool){A.dice[i]=ATK_FACES[rnd(8)];A.rr[i]=true}lg(s.side,`${sname(s)} rerolls everything: ${diceText(A.dice)}.`);return back()}
   if(k==='focus'){A.dice=A.dice.map(f=>f==='focus'?'hit':f);lg(s.side,`${sname(s)} spends focus: ${diceText(A.dice)}.`);return attackFocus(s,d,back)}

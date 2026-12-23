@@ -188,4 +188,10 @@ TT.push({"id":"WY_CcCc_l","set":"wy","n":"Two corner towns, a lady (banner)","c"
 {"id":"WR_Cc","set":"wr","n":"Corner town, northeast rose","c":1,"e":["C","F","F","C"],"C":[{"e":[0,3]}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[0]}],"rose":1},
 {"id":"WR_CFc","set":"wr","n":"Town band, northwest rose","c":1,"e":["C","F","C","F"],"C":[{"e":[0,2]}],"R":[],"V":[],"F":[{"h":[2,3],"ac":[0]},{"h":[6,7],"ac":[0]}],"rose":0},
 {"id":"WR_CC","set":"wr","n":"Two town edges, southeast rose","c":1,"e":["C","F","F","C"],"C":[{"e":[0]},{"e":[3]}],"R":[],"V":[],"F":[{"h":[2,3,4,5],"ac":[0,1]}],"rose":2},
-{"id":"WR_CRr","set":"wr","n":"Town edge, bending road, southwest rose","c":1,"e":["C","F","R","R"],"C":[{"e":[0]}],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[2,3,4,7],"ac":[0]},{"h":[5,6],"ac":[]}],"rose":3});
+{"id":"WR_CRr","set":"wr","n":"Town edge, bending road, southwest rose","c":1,"e":["C","F","R","R"],"C":[{"e":[0]}],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[2,3,4,7],"ac":[0]},{"h":[5,6],"ac":[]}],"rose":3},
+{"id":"TU_CRr","set":"tu","n":"Tunnel below a town edge","c":1,"e":["C","R","F","R"],"C":[{"e":[0]}],"R":[{"e":[1]},{"e":[3]}],"V":[],"F":[{"h":[2,7],"ac":[0]},{"h":[3,4,5,6],"ac":[]}],"tun":13},
+{"id":"TU_CRRR","set":"tu","n":"Three tunnels below a town edge","c":1,"e":["C","R","R","R"],"C":[{"e":[0]}],"R":[{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[2,7],"ac":[0]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"tun":123},
+{"id":"TU_RR","set":"tu","n":"Two tunnels under a rock","c":1,"e":["F","R","R","F"],"C":[],"R":[{"e":[1]},{"e":[2]}],"V":[],"F":[{"h":[0,1,2,5,6,7],"ac":[]},{"h":[3,4],"ac":[]}],"tun":12},
+{"id":"TU_RRRR","set":"tu","n":"A village road and three tunnels","c":1,"e":["R","R","R","R"],"C":[],"R":[{"e":[0]},{"e":[1]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,1,2,7],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"tun":123},
+{"id":"SC_W","set":"sc","n":"Schoolhouse, west wing","c":0,"e":["R","F","R","R"],"C":[],"R":[{"e":[0]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"school":1},
+{"id":"SC_E","set":"sc","n":"Schoolhouse, east wing","c":0,"e":["R","F","R","F"],"C":[],"R":[{"e":[0]},{"e":[2]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2,3,4],"ac":[]},{"h":[5,6],"ac":[]}],"school":2});

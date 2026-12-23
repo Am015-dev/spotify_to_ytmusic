@@ -3,7 +3,7 @@
 exports.where = page => page.evaluate(() => ({ rs: !document.getElementById('rs').hidden, tv: !document.getElementById('tv').hidden, over: !!(G && G.over), busy: UI.busy, gated: document.body.classList.contains('gated'), mine: !!G && myTurn() }));
 exports.step = async (page, tap, policy) => {
   const st = await exports.where(page); if (st.rs) return 'result';
-  if (st.tv) { const sel = await page.evaluate(() => (document.querySelector('#tv [data-ask]') && G.box && (() => { const m = hintMove(), a = [...document.querySelectorAll('#tv .acts .btn')]; const i = a.findIndex(b => b.dataset.ask && m && VB.same(JSON.parse(b.dataset.ask), m)); return i >= 0 ? '#tv .acts .btn:nth-child(' + (i + 1) + ')' : m && m.k === 'skip' ? '#tv .acts .btn:nth-child(' + (a.findIndex(b => b.textContent === 'Skip it') + 1) + ')' : null; })()) || document.querySelector('#tv .acts .btn:not(.alt)') ? '#tv .acts .btn:not(.alt)' : '#tv .acts .btn'); await tap(sel); return 'window'; }
+  if (st.tv) { const sel = await page.evaluate(() => (document.querySelector('#tv [data-ask]') && G.box && (() => { const m = hintMove(), a = [...document.querySelectorAll('#tv .acts .btn')]; const i = a.findIndex(b => b.dataset.ask && m && VB.same(JSON.parse(b.dataset.ask), m)); return i >= 0 ? '#tv .acts .btn:nth-child(' + (i + 1) + ')' : m && m.k === 'skip' ? '#tv .acts .btn:nth-child(' + (a.findIndex(b => /^(Skip it|Choose later)$/.test(b.textContent)) + 1) + ')' : null; })()) || document.querySelector('#tv .acts .btn:not(.alt)') ? '#tv .acts .btn:not(.alt)' : '#tv .acts .btn'); await tap(sel); return 'window'; }
   if (st.over && !st.busy) { await tap('#resB'); return 'over'; }
   if (st.gated) { await tap('#goon'); return 'gate'; }
   if (!st.mine) return null;

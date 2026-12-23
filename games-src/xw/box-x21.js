@@ -24,7 +24,7 @@ addBox('x21',{
   u_synch:{n:'Linked Turret',slot:'Tu',pts:4,t:'Attack (target lock): keep the lock. Attack 3, range 1-2, any direction. At a ship in your front arc you may reroll as many dice as your primary weapon value.',wpn:WPN(3,[1,2],{arc:'T',need:'TL',synch:1})},
   u_forest:{n:'Forest Commandos',slot:'C',pts:1,fac:0,t:'When attacking, you may reroll your focus results.'},
   u_intense:{n:'High Tempo',slot:'T',pts:2,small:1,twin:'u_intense2',t:'After you boost or barrel roll, you may take 1 focus or evade token. Then turn this card over.'},
-  u_intense2:{n:'High Tempo, spent',slot:'T',pts:2,small:1,twin:'u_intense',t:'At the end of combat, you may spend 1 focus or evade token to turn this card back.'},
+  u_intense2:{n:'High Tempo, spent',slot:'T',pts:2,small:1,back:1,twin:'u_intense',t:'At the end of combat, you may spend 1 focus or evade token to turn this card back.'},
   u_selfless:{n:'For the Wing',slot:'T',pts:1,fac:0,small:1,uniq:1,t:'When a friendly ship at range 1 is hit, you may discard this card: you suffer all uncancelled hits instead of it.'},
   u_breach:{n:'Hull Welder',slot:'C',pts:1,t:'When you are dealt a faceup damage card, you may spend your brace token: it and all more this round are flipped facedown at once.'},
   u_bomblet:{n:'Bomblet Rack',slot:'Bo',pts:3,uniq:1,keep:1,t:'When you reveal your dial, you may drop a bomblet; you keep this card. At the end of the Activation phase every ship at range 1 of it rolls 2 attack dice and suffers all hits and crits.',bomb:'bomblet'},

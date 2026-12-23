@@ -399,7 +399,7 @@
   ],
   "line": "#bd .line span",
   "lit": "#bd .tgt,#bd .card.hand.can",
-  "go": "#bd .line .go",
+  "go": "#bd .line .go,#bd .line .nb",
   "pop": ".win-bg .win",
   "pri": "[data-do],.big",
   "skip": "^(menu|hint|undo|rules|close|i know)",
@@ -416,6 +416,33 @@
    "apply": "ED.play(S.G,m);return 0",
    "over": "!!S.G.over",
    "won": "S.G.over==='win'"
+  }
+ },
+ "thornbound": {
+  "play": "Play: the full game against one computer player, as offered (every switch off)",
+  "start": [
+   "[data-a=play]",
+   "[data-a=np][data-v=\"2\"]",
+   "[data-a=start][data-start=go]"
+  ],
+  "line": "#tbturn .tbt-line",
+  "lit": ".hc.glow,.kcb.glow,.bspot.glow,.tb-loc.glow .tb-ring,.tbx-pan g.rglow rect",
+  "go": "#act [data-a=mv],#main [data-a=mv],#ppop [data-a=mv]",
+  "pop": "#tbgoal,#ppop:not([hidden])",
+  "pri": ".pri,.primary",
+  "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|faster|stop|set it aside|a plan|.*what does it mean|full text)",
+  "mine": "typeof G!=='undefined'&&!!G&&!!G.q&&viewSeatForQ()!=null&&!UI.card",
+  "move": "[UI.nMoves]",
+  "over": "!!(G&&G.over)",
+  "sim": {
+   "init": "var f=['nobility','clans','uprising','gathering'],a=f[seed%4],b=f[(seed+1+seed%3)%4];return {G:TB.newGame({players:[{faction:a,name:'A'},{faction:b,name:'B'}],seed:seed}),me:seed%2}",
+   "mine": "TB.pending(S.G).seats[0]===S.me",
+   "legal": "TB.moves(S.G,S.me)",
+   "rival": "TB.AI.choose(S.G,TB.pending(S.G).seats[0],level)",
+   "hint": "TB.AI.choose(S.G,S.me,'normal')",
+   "apply": "TB.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.over.winner===S.me"
   }
  }
 }

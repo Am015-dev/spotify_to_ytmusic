@@ -232,7 +232,7 @@ function init(){const I=TB.internal;
   };
   I.PICKH.acquireX=(seat,opt,c)=>{const I2=TB.internal,G=I2.G;
     if(opt.k==='none'){rm(G.klimbo,c.kc);G.kdisc.push(c.kc);I2.lg(I2.kname(c.kc)+' is discarded.',seat);return}
-    I2.detach(opt.id);I2.acquireKC(seat,c.kc,opt.id);
+    I2.acquireKC(seat,c.kc,opt.id);
   };
 }
 
