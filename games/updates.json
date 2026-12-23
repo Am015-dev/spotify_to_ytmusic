@@ -2,15 +2,19 @@
  {
   "date": "2026-12-23",
   "game": "eternal-decks",
-  "title": "Nine Sleepers: a painted night, and every move explained",
+  "title": "Nine Sleepers: easier to understand",
   "items": [
    "23 painted Sleepers, asleep, cross and happy",
    "Each place says what your card leads to",
    "The way to a Star is always in view",
    "Six chapters, solo and practice",
-   "A journey through the sleeping house, 18 stops"
+   "A journey through the sleeping house, 18 stops",
+   "One tap gives Wren a card when Wren runs short",
+   "Touch any star to see all six ways to win one",
+   "Each waking choice says what its curse stops",
+   "It says when and why you would lose"
   ],
-  "check": "Pick a card and read the rows"
+  "check": "Touch a star"
  },
  {
   "date": "2026-12-22",
