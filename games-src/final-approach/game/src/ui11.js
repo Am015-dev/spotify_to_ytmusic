@@ -14,9 +14,12 @@ const CK_CROSS = '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="no
 function ckNum(it) { return it.k === 'gear' ? String(it.n) : it.k === 'flaps' ? String(it.n) : it.k === 'planes' ? (it.n ? String(it.n) : '') : it.k === 'speed' ? '≤' + it.n : it.k === 'air' ? (it.n ? String(it.n) : '') : ''; }
 function ckLabel(it) { return CK_NAME[it.k] + ': ' + (it.ok ? 'yes' : 'not yet') + (it.k === 'speed' ? ' (brakes ' + it.n + ')' : it.k === 'planes' && it.n ? ' (' + it.n + ' left)' : it.k === 'air' && it.n ? ' (' + it.n + ' spaces to go)' : it.k === 'gear' || it.k === 'flaps' ? ' (' + it.n + ')' : ''); }
 const CK_WORD = it => it.k === 'axis' ? (it.ok ? 'Wings level' : 'Wings tilted') : it.k === 'gear' ? 'Gear ' + it.n + ' of 3' : it.k === 'flaps' ? 'Flaps ' + it.n + ' of 4' : it.k === 'planes' ? (it.n ? it.n + (it.n > 1 ? ' planes' : ' plane') + ' to clear' : 'Runway clear') : it.k === 'speed' ? (it.n ? 'Speed up to ' + it.n : 'No brakes yet') : it.k === 'air' ? (it.n ? 'Airport: ' + it.n + ' to go' : 'At the airport') : it.k === 'intern' ? 'Trainee' : it.k === 'ice' ? 'Ice ' + it.n + ' of 4' : '';
+// seven or more conditions (icy runway, trainee): short words in four columns, so the list stays two rows high
+const CK_SHORT = it => it.k === 'axis' ? (it.ok ? 'Level' : 'Tilted') : it.k === 'gear' ? 'Gear ' + it.n + '/3' : it.k === 'flaps' ? 'Flaps ' + it.n + '/4' : it.k === 'planes' ? 'Planes ' + it.n : it.k === 'speed' ? (it.n ? 'Speed ≤' + it.n : 'Brakes') : it.k === 'air' ? (it.n ? it.n + ' to go' : 'Airport') : it.k === 'intern' ? 'Trainee' : 'Ice ' + it.n + '/4';
 function ckChips() {
-  return FA.checklist(G).map(it => h('span.ck.' + (it.ok ? 'ok' : 'no'), { 'data-k': it.k, 'aria-label': ckLabel(it), title: ckLabel(it) },
-    h('b.cw', CK_WORD(it)), h('i.mk', { 'aria-hidden': 'true', html: it.ok ? CK_TICK : CK_CROSS })));
+  const L = FA.checklist(G), W = L.length > 6 ? CK_SHORT : CK_WORD;
+  return L.map(it => h('span.ck.' + (it.ok ? 'ok' : 'no'), { 'data-k': it.k, 'aria-label': ckLabel(it), title: ckLabel(it) },
+    h('b.cw', W(it)), h('i.mk', { 'aria-hidden': 'true', html: it.ok ? CK_TICK : CK_CROSS })));
 }
 // the dock strip: the checklist and one info button (the board is the screen; this is the one place to look to know if you are winning)
 function goalStrip() {
@@ -30,7 +33,7 @@ function landList() {
 function goalFull() {
   const size = trackOf().sp.length, pos = G.pl.pos, last = D.rounds - G.row0, fin = FA.isFinal(G), eng = G.keys.includes('en0');
   const need = size - pos, moves = last - 1 - G.round - (G.slots.en0 && G.slots.en1 ? 1 : 0);
-  const route = !eng ? 'Seven rounds. End the last one with the plane level.' : fin ? 'Landing now: the plane stays put, speed must be no more than the brakes' : pos >= size ? 'On the airport: hold here until round ' + last : need + ' space' + (need > 1 ? 's' : '') + ' to the airport, ' + Math.max(0, moves) + ' round' + (moves === 1 ? '' : 's') + ' left to fly there';
+  const route = G.mods.glide ? 'No engines: the plane glides 1 space after every round and lands in round ' + last + '.' : !eng ? 'Seven rounds. End the last one with the plane level.' : fin ? 'Landing now: the plane stays put, speed must be no more than the brakes' : pos >= size ? 'On the airport: hold here until round ' + last : need + ' space' + (need > 1 ? 's' : '') + ' to the airport, ' + Math.max(0, moves) + ' round' + (moves === 1 ? '' : 's') + ' left to fly there';
   return h('div.goalb', h('span.gr', h('b', fin ? 'Round ' + last + ' · ' : ''), route), h('span.gc', ckChips()), G.keys.includes('lg0') && !fin ? (late => late ? h('span.dg', '⚠ ' + late) : null)(behind()) : null);
 }
 // ---------- the picture: the plane seen from behind, coming in toward the runway ----------
@@ -51,7 +54,7 @@ function planeSVG(tilt, gear, flaps, id) {
 }
 function miniPlane(n) { return '<g><path d="M-9 1L-1 -1L1 -1L9 1L9 3L1 2L-1 2L-9 3Z" fill="#e8f0f6" stroke="#14202c" stroke-width="1.200" stroke-linejoin="round"/><path d="M0 -8L1.500 0L-1.500 0Z" fill="#e8f0f6" stroke="#14202c" stroke-width="1"/></g>'; }
 function sceneHTML(wpx, hpx, stripH, hz) {
-  const comp = hpx < 92, a = G.pl.axis, eng = G.keys.includes('en0'), size = trackOf().sp.length, pos = G.pl.pos, round = Math.min(G.round, 6);
+  const comp = hpx < 92, a = G.pl.axis, eng = flies(), size = trackOf().sp.length, pos = G.pl.pos, round = Math.min(G.round, 6);
   const gear = G.pl.sw.lg.reduce((x, y) => x + y, 0), flaps = G.pl.sw.fl.reduce((x, y) => x + y, 0), fin = FA.isFinal(G);
   const sh = comp ? hpx : hpx - stripH, cx = wpx / 2;
   const old = UI.pvA && Date.now() - UI.pvA.t0 < 950 ? UI.pvA : null;
@@ -80,13 +83,15 @@ function sceneHTML(wpx, hpx, stripH, hz) {
   svg = '<svg viewBox="0 0 ' + wpx + ' ' + sh + '" width="' + wpx + '" height="' + sh + '" preserveAspectRatio="none">' + s + '</svg>';
   // the numbers beside the picture: speed against the brakes
   let chips = '';
-  if (eng) { const br = FA.brakeVal(G), sp = G.speed, bad = fin && G.landSpeed >= 0 && !FA.slowOk(G, G.landSpeed); chips = '<div class="pvs" aria-hidden="true">' + (sp >= 0 ? '<span class="sp1' + (bad ? ' bad' : '') + '"><i class="ic"><svg viewBox="0 0 24 24">' + CK_ICO.speed + '</svg></i><b>' + sp + '</b></span>' : '') + (fin || G.lad >= 5 || !G.lad ? '<span class="br1"><i class="ic"><svg viewBox="0 0 24 24">' + ICO.brakes + '</svg></i><b>' + br + '</b></span>' : '') + '</div>'; }
+  if (G.keys.includes('en0')) { const br = FA.brakeVal(G), sp = G.speed, bad = fin && G.landSpeed >= 0 && !FA.slowOk(G, G.landSpeed); chips = '<div class="pvs" aria-hidden="true">' + (sp >= 0 ? '<span class="sp1' + (bad ? ' bad' : '') + '"><i class="ic"><svg viewBox="0 0 24 24">' + CK_ICO.speed + '</svg></i><b>' + sp + '</b></span>' : '') + (fin || G.lad >= 5 || !G.lad ? '<span class="br1"><i class="ic"><svg viewBox="0 0 24 24">' + ICO.brakes + '</svg></i><b>' + br + '</b></span>' : '') + '</div>'; }
   return '<div class="pv" aria-hidden="true">' + svg + chips + '</div>';
 }
 // ---------- what a die would do: shown on each glowing slot (a short number and word, no sentence) ----------
 function slotPreview(k, v, val) {
   const S = FA.SLOT[k], o = 1 - v, last = FA.isFinal(G), wm = FA.windMod(G);
+  if (FA.dead(G, k)) return { big: '×', cap: 'off', bad: true };
   switch (S.grp) {
+    case 'alarm': return { big: '✓', cap: 'reset', good: true };
     case 'axis': { const x = G.slots['ax' + o]; if (!x) return { big: String(val), cap: 'first' }; const nx = G.pl.axis + (v === 0 ? x.v - val : val - x.v); return { big: String(Math.abs(nx)), cap: Math.abs(nx) >= FA.spinAt(G) ? 'SPIN' : nx === 0 ? 'level' : nx < 0 ? 'left' : 'right', bad: Math.abs(nx) >= FA.spinAt(G) || (last && nx !== 0), good: nx === 0 }; }
     case 'engines': { const x = G.slots['en' + o]; if (!x) return { big: String(val), cap: 'first' }; const sm = val + x.v + wm; if (last) { const br = FA.brakeVal(G); return { big: String(sm), cap: sm <= br && br >= 2 ? 'ok' : 'fast', bad: !(sm <= br && br >= 2), good: sm <= br && br >= 2 }; } const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return { big: String(sm), cap: adv ? '+' + adv : 'stay' }; }
     case 'radio': { const at = G.pl.pos + val - 1, n = at >= 1 && at <= G.planes.length ? G.planes[at - 1] : 0; return { big: at === G.planes.length ? 'A' : String(Math.max(1, at)), cap: n ? 'clear' : 'empty', good: !!n }; }
@@ -103,7 +108,9 @@ const partnerOwn = (seat, o) => G.ai[seat] && !G.ai[o] ? 'Yours' : name(o) + "'s
 function aiChip(m, seat) {
   if (!m || m.t !== 'place' || m.d === 'p') return null;
   const S = FA.SLOT[m.to], val = G.dice[seat][m.d].v + (m.c || 0), o = 1 - seat, last = FA.isFinal(G), wm = FA.windMod(G);
+  if (FA.dead(G, m.to)) return 'That system is off: a spare die.';
   switch (S.grp) {
+    case 'alarm': return 'Resets the alarm: ' + ALSYS[FA.ALARMS[S.ix].sys].toLowerCase() + ' works.';
     case 'axis': { const x = G.slots['ax' + o]; if (!x) return 'Axis die down. ' + partnerOwn(seat, o) + ' decides the tilt.'; const nx = G.pl.axis + (seat === 0 ? x.v - val : val - x.v); return nx === 0 ? 'Keeps the plane level.' : 'Tilt ' + Math.abs(nx) + (nx < 0 ? ' left.' : ' right.') + (Math.abs(nx) >= 2 ? ' Watch it!' : ''); }
     case 'engines': { const x = G.slots['en' + o]; if (!x) return 'Engines die down. ' + partnerOwn(seat, o) + ' adds to it.'; const sm = val + x.v + wm; if (last) return FA.slowOk(G, sm) ? 'Speed ' + sm + '. Slow enough.' : 'Speed ' + sm + '. Too fast!'; const adv = sm <= G.pl.aeroB ? 0 : sm <= G.pl.aeroO ? 1 : 2; return 'Speed ' + sm + (adv ? ': moves ' + adv + (adv > 1 ? ' spaces.' : ' space.') : ': holds position.'); }
     case 'radio': { const at = G.pl.pos + val - 1, n = at >= 1 && at <= G.planes.length ? G.planes[at - 1] : 0; return n ? 'Radio clears the plane ahead.' : 'Radio: nothing to clear.'; }
@@ -139,6 +146,7 @@ function slotNeedLong(k) {
     case 'gear': return own + ': ' + S.vals.join(' or ') + '. Lowers this gear and lifts the blue marker by 1.';
     case 'flaps': return own + ': ' + S.vals.join(' or ') + (S.ix ? ', after flap ' + S.ix : '') + '. Lifts the orange marker by 1.';
     case 'brakes': return own + ': exactly ' + S.vals[0] + (S.ix ? ', after the ' + FA.SLOT['br' + (S.ix - 1)].vals[0] : '') + '. Sets the landing speed limit to ' + S.vals[0] + '.';
+    case 'alarm': return own + ': exactly ' + S.vals[0] + '. Resets this alarm: ' + ALSYS[FA.ALARMS[S.ix].sys] + ' works again at once.';
     case 'conc': return 'Either: any die. Earns a coffee token (nudge a later die by 1).';
     case 'kero': return 'Either: any die. Burns that much fuel (skipping it burns ' + D.keroSkip + ').';
     case 'intern': return own + ': any die but the next token value. Trains the trainee.';
@@ -191,7 +199,7 @@ function previewKey(v) {
 function trackerEl() {
   const rows = altRows(), n = rows.length - G.row0, R = rows[G.round + G.row0], v = actSeat(), me = typeof v === 'number' && v >= 0 ? v : 0;
   const turn = G.result ? (G.result.win ? 'Landed' : 'Flight over') : G.phase === 'brief' ? 'Briefing: ' + who(R[1]) + (who(R[1]) === 'You' ? ' go' : ' goes') + ' first' : G.pend && G.pend.h === 'rr' ? 'Reroll' : (who(G.turn) === 'You' ? 'Your turn' : name(G.turn) + "'s turn") + ' (' + pname(G.turn) + ')';
-  const toks = s => { const tot = G.dice[s].length, left = G.phase === 'brief' && !G.result ? tot : FA.unusedDice(G, s).length; const w = h('span.ftd.' + (s ? 'c' : 'p'), { 'aria-label': (who(s) === 'You' ? 'You' : name(s)) + ': ' + left + ' of ' + tot + ' dice left' }, h('em', who(s) === 'You' ? 'You' : name(s)));
+  const toks = s => { const tot = G.dice[s].length, left = G.phase === 'brief' && !G.result ? tot : FA.leftDice(G, s); const w = h('span.ftd.' + (s ? 'c' : 'p'), { 'aria-label': (who(s) === 'You' ? 'You' : name(s)) + ': ' + left + ' of ' + tot + ' dice left' }, h('em', who(s) === 'You' ? 'You' : name(s)));
     for (let i = 0; i < tot; i++) w.appendChild(h('i' + (i < left ? '.on' : ''), '')); return w; };
   return h('div#ftrk', { 'aria-live': 'polite' }, h('b.ftr', 'Round ' + (G.round + 1) + ' of ' + n), h('span.fta', R[0] + ' ft'), h('span.ftt.' + (G.phase === 'place' && !G.result ? (G.turn ? 'c' : 'p') : 'n'), turn), toks(me), toks(1 - me));
 }
@@ -207,11 +215,11 @@ function roRating(a, b) {
 }
 function roShow(a) {
   const b = roSnap(), n = trackOf().sp.length, mv = b.pos - a.pos, rt = roRating(a, b), sp = G.log.slice().reverse().find(l => /speed|Speed/.test(typeof l === 'string' ? l : (l.t || '')));
-  const has = k => G.keys.includes(k), placed = G.log.filter(l => l.r === a.r + 1 && / puts a /.test(l.t)).length, box = 8 - placed;   // the dice really placed: early story stops use fewer
-  const why = !box ? 'All 8 dice are placed.' : G.lad === 1 ? 'Both Axis dice are placed. The other ' + box + ' stay in the box: only the Axis is open today.' : placed + ' dice are placed. ' + (box > 1 ? 'The other ' + box + ' fit' : 'The last one fits') + ' no open space.';
+  const has = k => G.keys.includes(k), placed = G.log.filter(l => l.r === a.r + 1 && / puts a /.test(l.t)).length, all = G.mods.glide ? 6 : 8, box = all - placed;   // the dice really placed: early story stops use fewer
+  const why = !box ? 'All ' + all + ' dice are placed.' : G.lad === 1 ? 'Both Axis dice are placed. The other ' + box + ' stay in the box: only the Axis is open today.' : placed + ' dice are placed. ' + (box > 1 ? 'The other ' + box + ' fit' : 'The last one fits') + ' no open space.';
   const nx = G.opens && G.opens[b.r].length ? 'New: Landing gear and Flaps are open.' : '', nxt = !nx ? '' : b.r === 1 ? nx : 'New: Brakes are open.';
   const lines = [
-    !has('en0') ? '' : 'Plane: ' + (mv ? 'moved ' + mv + ' space' + (mv > 1 ? 's' : '') : 'stayed put') + ' → ' + (b.pos >= n ? 'on the airport' : 'space ' + b.pos + ' of ' + n),
+    !flies() ? '' : 'Plane: ' + (mv ? 'moved ' + mv + ' space' + (mv > 1 ? 's' : '') : 'stayed put') + ' → ' + (b.pos >= n ? 'on the airport' : 'space ' + b.pos + ' of ' + n),
     'Axis: ' + (b.axis === 0 ? 'level' : 'tilted ' + Math.abs(b.axis) + (b.axis < 0 ? ' left' : ' right')),
     !has('ra0') ? '' : a.planes !== b.planes ? 'Planes cleared: ' + (a.planes - b.planes) + ' (' + b.planes + ' left)' : b.planes ? 'Planes on the track: ' + b.planes : 'No planes on the track',
     [has('lg0') && 'Gear ' + b.lg + '/3 · Flaps ' + b.fl + '/4', has('br0') && 'Brakes ' + b.br, has('co0') && 'Coffee ' + b.cof].filter(Boolean).join(' · ')].filter(Boolean);
@@ -224,17 +232,21 @@ function roShow(a) {
   document.body.appendChild(el); FT.ro = el; clearTimeout(FT.roT); FT.roT = setTimeout(roHide, tutGame() ? 14000 : 8000);
 }
 // ---------- the Goal, one card before turn 1 (Addendum 7): the win condition in one sentence and three bullets on how you get there ----------
+// what this flight changes at set-up (add-on boxes): a later start, more planes
+const setupNote = sc => [sc.start ? 'You start at ' + sc.start + ' feet: one round less, no reroll token at the start.' : '', sc.add ? 'One more plane on space ' + sc.add.join(' and on space ') + '.' : ''].filter(Boolean).join(' ');
 function goalCard(inStory) {
-  const n = D.rounds - G.row0, mods = scenOf().mods.map(m => D.mods[m] && D.mods[m].name).filter(Boolean);
+  const n = D.rounds - G.row0, mods = flightMods(scenOf()).map(m => D.mods[m] && D.mods[m].name).filter(Boolean);
   // a short visual checklist: the landing conditions, each with its icon and an empty tick box that the in-game checklist fills
-  const rows = [['air', 'At the airport'], ['planes', 'No planes ahead'], ['gear', 'Gear 3 down'], ['flaps', 'Flaps 4 out'], ['axis', 'Wings level'], ['speed', 'Speed ≤ brakes']];
+  const rows = [['air', 'At the airport'], ['planes', 'No planes ahead'], ['gear', 'Gear 3 down'], ['flaps', 'Flaps 4 out'], ['axis', 'Wings level'], ['speed', 'Speed ≤ brakes']].filter(r => !(r[0] === 'speed' && G.mods.glide || r[0] === 'gear' && G.mods.belly));
   if (scenOf().mods.includes('intern')) rows.push(['intern', 'Trainee done']); if (scenOf().mods.includes('ice')) rows.push(['ice', 'Icy brakes done']);
   const ico = k => h('i.gci', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (CK_ICO[k] || '') + '</svg>' });
   return h('div.fgoal', h(inStory ? 'h3' : 'b', 'Land together in round ' + n),
     h('ul.gcl', { 'aria-label': 'To land you need' }, ...rows.map(([k, t]) => h('li', { 'data-k': k }, h('span.gbx', { 'aria-hidden': 'true' }), ico(k), h('span', t)))),
-    h('p.gcr', 'Every round: fill both Axis and Engines.'),
+    h('p.gcr', G.mods.glide ? 'Every round: fill the Axis. You place 3 of your 4 dice.' : 'Every round: fill both Axis and Engines.'),
     (ap => ap ? h('p.fwx', wxImg('wx-' + ap.wx, ap.wx), wxImg('time-' + ap.tod, ap.tod), ap.name + ': ' + ap.wx + ', ' + ap.tod + '.') : null)(D.airports[scenOf().ap]),
-    mods.length ? h('p', 'Today also: ' + mods.join(', ') + '.') : null);
+    mods.length ? h('p', 'Today also: ' + mods.join(', ') + '.') : null,
+    setupNote(scenOf()) ? h('p', setupNote(scenOf())) : null,
+    inStory ? null : flightMods(scenOf()).filter(m => D.mods[m].box).map(m => h('p.sm', h('b', D.mods[m].name + ': '), D.mods[m].text)));
 }
 function goalShow() {
   roHide(); const el = h('div.fa-ro.fa-goal', { role: 'dialog', 'aria-label': 'Goal' }, goalCard(false), h('button.rgo', { type: 'button', 'data-ro': 'go' }, 'Got it'));
@@ -257,16 +269,9 @@ function ftAfter() {
   const db = $('#dockbody'); if (db) { const old = $('#ftrk'); const t = trackerEl(); if (old) old.replaceWith(t); else db.insertBefore(t, db.firstChild); }
   const v = actSeat(), sel = typeof v === 'number' && v >= 0 && mayAct(v) && G.phase === 'place' && !G.result && (UI.sel === 'p' || (typeof UI.sel === 'number' && UI.sel >= 0));
   let pv = $('#fprev'); if (!pv && db) { pv = h('div#fprev', { 'aria-live': 'polite' }); const pd = $('#promptDock'); if (pd && pd.nextSibling) db.insertBefore(pv, pd.nextSibling); else db.appendChild(pv); }
-  // the phone has no preview row: the advice and its reason take the guide line's place
-  { const pr = $('#prompt'); if (pr && isPh() && UI.askWhy) pr.textContent = UI.askWhy; }
-  // the prompt never cuts off with "...": it shrinks to 15 / 14 px, then wraps onto two 16 px lines inside the same 32 px row
-  { const pr = $('#prompt'); if (pr && isPh()) { pr.classList.remove('p2'); pr.style.fontSize = ''; const over = () => pr.scrollWidth > pr.clientWidth + 1; if (over()) { pr.style.fontSize = '15px'; if (over()) { pr.style.fontSize = ''; pr.classList.add('p2'); } } } }
   // the checklist never clips: if the chips do not fit on one row (narrow phones, final round), they wrap to a second row
   document.querySelectorAll('#goal .ckrow, .goalb .gc').forEach(r => { r.classList.remove('ckwrap'); if (r.scrollWidth > r.clientWidth + 1 || [...r.children].some(c => c.getBoundingClientRect().right > r.getBoundingClientRect().right + 1)) r.classList.add('ckwrap'); });
   if (pv) { const k = sel && hintsMode() ? previewKey(v) : null; pv.hidden = !k && !UI.askWhy; pv.textContent = k ? previewText(k, v) : UI.askWhy || ''; pv.classList.toggle('bad', !!k && /crash|ends|spin|too fast/i.test(pv.textContent)); }
-  // the "What should I do?" button joins the actions on every turn of yours (R6: always, not only with Hints on)
-  const ac = $('#acts'), mineNow = typeof v === 'number' && v >= 0 && mayAct(v) && G.phase === 'place' && !G.result && (G.pend ? G.pend.h === 'rr' && !G.pend.d.m[v] : G.turn === v);
-  if (ac && mineNow && !ac.querySelector('[data-a=ask]')) ac.appendChild(h('button.btn.ask', { type: 'button', 'data-a': 'ask' }, 'What should I do?'));
   $$('#pz .slot[data-slot]').forEach(e => { const k = e.dataset.slot; if (!FA.SLOT[k]) return; const why = sel && !e.classList.contains('legal') ? whyNot(k, v) : '';
     e.title = why || slotNeedLong(k); e.classList.toggle('nofit', !!why); e.classList.toggle('cpt', !!(UI.cpt && UI.cpt.k === k)); });
   $$('#pz .die[data-s="0"]').forEach(e => e.classList.toggle('cpt', !!(UI.cpt && String(UI.cpt.d) === e.dataset.d && UI.sel !== UI.cpt.d)));

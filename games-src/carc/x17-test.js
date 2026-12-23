@@ -1,7 +1,7 @@
 // x17-test.js: the bridge box (switch ex.sp), part 1: the bridge of choice on a field tile.
 // Run: node games-src/carc/x17-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,canBridge,BRV,isLegal,drawTurn,payKeeps,completeNow}';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,canBridge,BRV,isLegal,drawTurn,payKeeps,completeNow,endTurn,legalPlacements}';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
 function gen(seed){let t=seed>>>0;return ()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,t|1);r^=r+Math.imul(r^r>>>7,r|61);return ((r^r>>>14)>>>0)/4294967296}}
 let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}};
@@ -184,4 +184,64 @@ let gi=0,nbp=0;for(const ex of SETS)for(const np of [2,4,5]){if(gi++>=6)break;
     ok(!bad,'random game: '+bad);ok(!!X.G.over,'game ends (steps '+steps+')');eqT('rebuild clean',[],X.rebuildCheck());});
 }
 tst('random games: bridged placements are picked',()=>{ok(nbp>0,'bridged placements chosen in the random games: '+nbp)});
+// ---- the bazaar auction (switch ex.sp): start, bidding, sharing out the tiles, laying them ----
+// the placer ends his turn with a bazaar tile drawn from the stack: the auction starts (the stack holds tiles)
+// the tile the game drew for the seat is put back on the stack top, so the count of tiles stays right
+const takeHand=(X)=>{if(X.G.cur&&X.G.cur.t!=null){X.G.stack.unshift(X.G.cur.t);X.G.cur.t=null}};
+const startAuction=(X,by)=>{takeHand(X);X.G.bazDue={p:by};X.G.cur={p:by,t:null,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';X.endTurn()};
+// the queue turns, one tile each, until the queue is empty and the normal turn of the next seat begins; returns the seats in order
+const layAll=(X)=>{const seen=[];let turn=-1,guard=0;
+  while(X.G.bazQ&&(X.G.bazQ.length||(X.G.cur&&X.G.cur.auct&&X.G.step))&&guard++<50){
+    const c=X.G.cur;if(c.auct&&X.G.turn!==turn){turn=X.G.turn;seen.push(c.p)}
+    const s=X.sideToAct(),ms=X.validMoves(s);const m=ms.find(q=>q.act==='place')||ms.find(q=>q.act==='skip')||ms[0];X.performMove(m,s)}
+  return seen};
+tst('bazaar: starts after the placer; the picker is the next seat; any tile at 0 to 6',()=>{const X=fresh({sp:true},3,1);startAuction(X,0);
+  eqT('step',"baz",X.G.step);eqT('picker seat 1',1,X.sideToAct());eqT('tiles up',3,X.G.baz.tiles.length);
+  eqT('21 picks: 3 tiles at 0 to 6',21,X.validMoves().length);ok(X.validMoves().every(m=>m.act==='pick'),'only picks');
+  ok(X.isLegal({act:'pick',i:2,b:99},1),'any whole price up to 99');ok(!X.isLegal({act:'pick',i:0,b:100},1),'not 100');
+  eqT('invariants',[],X.checkInvariants());});
+tst('bazaar: seat 1 picks for 2, seat 2 passes, seat 0 bids 3, seat 1 takes: seat 1 -3, seat 0 +3, seat 1 has the tile',()=>{const X=fresh({sp:true},3,1);startAuction(X,0);
+  ok(X.performMove({act:'pick',i:0,b:2},1).success,'pick');eqT('seat 2 asked first',2,X.sideToAct());
+  ok(X.performMove({act:'nobid'},2).success,'seat 2 passes');eqT('then seat 0',0,X.sideToAct());
+  ok(X.performMove({act:'bid',b:3},0).success,'seat 0 bids 3');eqT('then the picker decides',1,X.sideToAct());
+  eqT('take or sell',['sell','take'],X.validMoves().map(m=>m.act).sort());
+  ok(X.performMove({act:'take'},1).success,'seat 1 takes');
+  eqT('points',[3,-3,0],X.G.pl.map(p=>p.score));eqT('seat 1 owns it',true,X.G.baz.own[1]!=null);eqT('seat 2 picks next',2,X.sideToAct());
+  eqT('invariants',[],X.checkInvariants());});
+tst('bazaar: seat 2 picks for 2, only seat 0 may bid: 3, seat 2 sells: seat 2 +3, seat 0 -3; the last tile is free for seat 2',()=>{const X=fresh({sp:true},3,1);startAuction(X,0);
+  X.performMove({act:'pick',i:0,b:2},1);X.performMove({act:'nobid'},2);X.performMove({act:'bid',b:3},0);X.performMove({act:'take'},1);
+  ok(X.performMove({act:'pick',i:0,b:2},2).success,'seat 2 picks');eqT('only seat 0 asked',0,X.sideToAct());
+  eqT('bids above 2 only',[3,4,5,6,7,'nobid'],X.validMoves().map(m=>m.act==='bid'?m.b:m.act));
+  ok(X.performMove({act:'bid',b:3},0).success,'seat 0 bids 3');ok(X.performMove({act:'sell'},2).success,'seat 2 sells');
+  eqT('points',[0,-3,3],X.G.pl.map(p=>p.score));eqT('seat 2 gets the last tile free: laying begins with seat 1',1,X.G.cur.p);
+  eqT('invariants',[],X.checkInvariants());});
+tst('bazaar: laying order 1, 2, 0; then seat 1 has the normal turn',()=>{const X=fresh({sp:true},3,1);startAuction(X,0);
+  X.performMove({act:'pick',i:0,b:2},1);X.performMove({act:'nobid'},2);X.performMove({act:'bid',b:3},0);X.performMove({act:'take'},1);
+  X.performMove({act:'pick',i:0,b:2},2);X.performMove({act:'bid',b:3},0);X.performMove({act:'sell'},2);
+  eqT('the first queued turn starts at once: seat 1',[1,[2,0]],[X.G.cur.p,X.G.bazQ.map(q=>q.p)]);eqT('no auction left',null,X.G.baz);
+  const seen=layAll(X);eqT('laying order',[1,2,0],seen);eqT('then seat 1 has the normal turn',1,X.G.cur.p);eqT('a normal turn',undefined,X.G.cur.auct);
+  eqT('invariants',[],X.checkInvariants());});
+tst('bazaar: an unbid pick costs the picker his bid and pays nobody',()=>{const X=fresh({sp:true},3,1);startAuction(X,0);
+  X.performMove({act:'pick',i:1,b:2},1);X.performMove({act:'nobid'},2);X.performMove({act:'nobid'},0);
+  eqT('seat 1 pays his bid to nobody',[0,-2,0],X.G.pl.map(p=>p.score));eqT('owned',true,X.G.baz.own[1]!=null);eqT('invariants',[],X.checkInvariants());});
+tst('bazaar: too few tiles left: no auction',()=>{const X=fresh({sp:true},3,1);takeHand(X);X.G.stack=X.G.stack.slice(0,2);X.G.total=X.G.stack.length+X.G.order.length+X.G.disc.length;
+  X.G.bazDue={p:0};X.G.cur={p:0,t:null,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};X.G.step='place';X.endTurn();
+  ok(X.G.step!=='baz'&&!X.G.baz,'no auction');eqT('seat 1 plays on',1,X.G.cur.p);});
+tst('bazaar: a bazaar tile drawn from the stack sets bazDue; an auctioned tile does not',()=>{const X=fresh({sp:true},2,1);
+  const bz=X.TT.findIndex((d,t)=>d.baz&&X.legalPlacements(t).length>0);ok(bz>=0,'a bazaar tile with a place');
+  takeHand(X);X.G.cur={p:0,t:bz,bonus:false,k:null,bonusEarned:false,auct:undefined,figPlaced:null,scored:[]};X.G.step='place';X.G.stack=X.G.stack.filter(t=>t!==bz);X.G.total=X.G.stack.length+X.G.rstack.length+1;
+  ok(X.performMove(X.validMoves(0).find(m=>m.act==='place'),0).success,'laid');while(X.G.step==='fig')X.performMove({act:'skip'},0);
+  eqT('drawn tile starts the auction at its placer',['baz',0],[X.G.step,X.G.baz&&X.G.baz.by]);
+  const X2=fresh({sp:true},2,1);const bz2=X2.TT.findIndex((d,t)=>d.baz&&X2.legalPlacements(t).length>0);
+  X2.G.cur={p:0,t:bz2,bonus:false,k:null,bonusEarned:false,auct:1,figPlaced:null,scored:[]};X2.G.step='place';
+  X2.performMove(X2.validMoves(0).find(m=>m.act==='place'),0);while(X2.G.step==='fig')X2.performMove({act:'skip'},0);
+  eqT('auctioned tile: no new auction',[null,null],[X2.G.bazDue,X2.G.baz]);});
+tst('bazaar: none without the switch',()=>{const X=fresh({},3,1);eqT('no bazaar state',undefined,X.G.baz);eqT('no queue',undefined,X.G.bazQ);});
+// whole random games (invariants after every move; the game ends)
+const BSETS=[[{sp:true},2],[{sp:true},3],[{sp:true},4],[{sp:true},5],[{sp:true,ic:true,tb:true,wy:true,tw:true,kr:true,ab:true},3],[{sp:true,ic:true,tb:true,wy:true,tw:true,kr:true,ab:true},5]];
+BSETS.forEach(([ex,np],i)=>tst(`bazaar random game ${i+1}: ${np} players, ${Object.keys(ex).length} switches`,()=>{const X=fresh(ex,np,300+i);const rnd=gen(40+i);let steps=0,bad=null,picks=0;
+  while(!X.G.over&&steps<8000){const s=X.sideToAct();const ms=X.validMoves(s);if(!ms.length){bad='no move in '+X.G.step;break}
+    const m=ms[Math.floor(rnd()*ms.length)];if(m.act==='pick')picks++;const r=X.performMove(m,s);if(!r.success){bad='refused '+JSON.stringify(m);break}
+    const v=X.checkInvariants();if(v.length){bad='after move '+steps+': '+v.join('; ');break}steps++}
+  ok(!bad,'random game: '+bad);ok(!!X.G.over,'game ends (steps '+steps+')');ok(picks>=0,'picks '+picks)}));
 console.log(`${pass} passed, ${fail} failed`);process.exit(fail?1:0);

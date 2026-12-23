@@ -7,6 +7,7 @@ function phPrompt() {
   { const c = ffLine(); if (c) return c; }
   if (G.result) return document.querySelector('#fx .endb') ? '' : endWords();   // the end banner already says it: say it once
   const v = actSeat(), pend = FA.pending(G), mine = typeof v === 'number' && v >= 0 && mayAct(v);
+  if (G.phase === 'brief' && FA.weather(G) && mine && !G.ready[v]) return { t: 'Turbulence now: each die rolls the others.', v: 'Bad visibility now: roll 2, 2 wait.', tv: 'Storm now: 2 dice, both roll again.' }[FA.weather(G)];
   if (G.phase === 'brief') return mine ? (G.ready[v] ? 'Waiting for your crewmate.' : (crewPlan(v) || 'Tap Roll to start.')) : 'Crew getting ready.';
   if (G.pend) {
     const p = G.pend, me = mine && pend.includes(v);
@@ -16,7 +17,7 @@ function phPrompt() {
     if (p.h === 'wt') return me && v === 1 - p.d.a ? 'Pick one die to swap.' : 'Waiting for the hand-over.';
   }
   if (mine && G.turn === v && G.lad === 1) return UI.sel === -1 || UI.sel == null ? (G.slots['ax' + (1 - v)] ? 'Pick the die that levels it.' : 'Pick a die for the axis.') : 'Drop it on the glowing axis.';
-  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left!'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) { UI.aim = { keys: mi.need }; return 'Save a die for ' + needNames(mi.need) + '.'; } return dieHint(v) || (UI.sel === -1 || UI.sel == null ? 'Drag a die onto a space.' : 'Drop it on a glowing space.'); }
+  if (mine && G.turn === v) { const mi = mandInfo(v); if (mi && mi.lost) return 'Too few dice left!'; if (mi && mi.tight && (UI.sel === -1 || UI.sel == null)) { UI.aim = { keys: mi.need }; return 'Save a die for ' + needNames(mi.need) + '.'; } if (G.mods.glide && FA.leftDice(G, v) === 3 && (UI.sel === -1 || UI.sel == null)) return 'Place 3 of your 4 dice.'; return dieHint(v) || (UI.sel === -1 || UI.sel == null ? 'Drag a die onto a space.' : 'Drop it on a glowing space.'); }
   if (v === 'all') return name(G.turn) + ' is placing.';
   return name(G.turn) + ' is placing...';
 }
@@ -38,8 +39,9 @@ function dieHint(v) {
       }
       const word = (g, k) => {
         if (g === 'radio') { const at = G.pl.pos + val - 1; return G.planes[at - 1] ? 'radio the plane on ' + at : null; }
-        if (g === 'axis') { const o = G.slots['ax' + (1 - v)]; return o && o.v === val ? 'axis to level' : 'axis'; }
-        return { engines: 'engines', gear: 'gear', flaps: 'flaps', brakes: 'brake ' + val, conc: 'coffee', kero: 'fuel', intern: 'trainee', ice: 'icy brake' }[g] || g;
+        if (FA.dead(G, k)) return null;
+        if (g === 'axis') { const o = G.slots['ax' + (1 - v)]; return o && o.v === val ? 'level axis' : 'axis'; }
+        return { engines: 'engines', gear: 'gear', flaps: 'flaps', brakes: 'brake ' + val, conc: 'coffee', kero: 'fuel', intern: 'trainee', ice: 'icy brake', alarm: 'reset the alarm' }[g] || g;
       };
       const said = Object.keys(best).sort((a, b) => best[a].c - best[b].c).map(g => [word(g, best[g].k), best[g].k]).filter(x => x[0]).slice(0, 2), ws = said.map(x => x[0]);
       if (said.length) a = { d, keys: said.map(x => x[1]) };
@@ -88,6 +90,7 @@ function roundFx(r, info) {
   const rows = altRows(), N = rows[G.round + G.row0], cr = UI.LY && UI.LY.r;
   if (info.axis !== G.pl.axis) { UI.axA = { from: info.axis, to: G.pl.axis, t0: Date.now() }; setTimeout(() => { if (UI.axA && Date.now() - UI.axA.t0 >= 900) UI.axA = null; }, 1000); }
   if (info.pos !== G.pl.pos) setTimeout(() => fxPlane(info.pos, G.pl.pos), 350);
+  if (G.mods.glide && cr && cr.gauge) fxPop(cr.gauge.x + cr.gauge.w / 2, cr.gauge.y - 6, G.pl.pos >= trackOf().sp.length ? 'glides to the airport' : 'glides to space ' + G.pl.pos, 'spd', 200);
   if (info.coffee < G.coffee || info.coffeeLines) { const n = Math.max(1, info.coffeeLines || (G.coffee - info.coffee)), ks = (info.slots || []).filter(k => /^co/.test(k)); for (let i = 0; i < n; i++) { const q = ks.length && cr && cr[ks[Math.min(i, ks.length - 1)]] ? cr[ks[Math.min(i, ks.length - 1)]] : (cr && cr.coffee); if (q) fxPop(q.x + q.w / 2 + (ks.length ? 0 : (i - (n - 1) / 2) * 40), q.y - 4, '+1 ☕', 'cof', 150 + i * 200); } }
   if (N && cr && cr.alt) fxPop(cr.alt.x + cr.alt.w * .5, cr.alt.y + 2, N[0] + ' ft', 'alt', 900);
 }
@@ -221,7 +224,7 @@ document.addEventListener('pointerdown', e => {
   } catch (er) { }
 }, true);
 // the computer crewmate's plan for this round, said in the briefing (public facts only, the same advice its briefing phrases use): "Ravi: Move one space, then gear next. Tap Roll."
-const PLANW = { adv0: 'hold position', adv1: 'move one space', adv2: 'move two spaces', plane: 'clear the traffic', level: 'level the axis', gear: 'gear next', flaps: 'flaps next', brakes: 'brakes before engines', coffee: 'save coffee', slow: 'keep the speed low', fuel: 'watch the fuel', trainee: 'train the trainee', first: 'I go first', ok: 'all good' };
+const PLANW = { adv0: 'hold position', adv1: 'move one space', adv2: 'move two spaces', plane: 'clear the traffic', level: 'level the axis', gear: 'gear next', flaps: 'flaps next', brakes: 'brakes before engines', coffee: 'save coffee', slow: 'fly slow', fuel: 'watch the fuel', trainee: 'train the trainee', first: 'I go first', ok: 'all good' };
 function crewPlan(v) {
   try {
     const o = 1 - v; if (!G || !G.ai || !G.ai[o] || G.lad === 1 || UI.mode === 'net') return '';
