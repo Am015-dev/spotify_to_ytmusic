@@ -2,12 +2,12 @@
 const { chromium } = require('playwright'), path = require('path'), { turbo, tick } = require('../scripts/turbo'), URL = 'file://' + path.join(__dirname, 'twin-thrones.html'), bad = [], SETS = (process.argv[2] || 'x3').split(' '), SEEDS = +process.argv[3] || 1;
 async function run(b, set, W, H, seed) {
   const tag = set + ' ' + W + ' seed ' + seed, say = m => bad.push(tag + ': ' + m), kinds = {}, x = {}; set.split(',').filter(Boolean).forEach(k => { x[k] = 1; });
-  const c = await b.newContext({ viewport: { width: W, height: H }, isMobile: W < 700, hasTouch: true }); await turbo(c); await c.addInitScript(o => { localStorage.setItem('tt_boxes', JSON.stringify(o)); }, x);
+  const c = await b.newContext({ viewport: { width: W, height: H }, isMobile: W < 1000, hasTouch: true }); await turbo(c); await c.addInitScript(o => { localStorage.setItem('tt_extras', JSON.stringify(o)); }, x);
   const p = await c.newPage(); p.on('pageerror', e => say('page error ' + e.message)); await p.goto(URL + '?seed=' + seed); await tick(p, 500);
   const row = async s => { if (!await p.locator(s).first().isVisible() && await p.locator('#xtab').isVisible()) await p.locator('#xtab').tap(); }, tap = async s => { if (/data-(gp|hall)=/.test(s)) await row(s); await p.locator(s).first().tap({ timeout: 3000 }); await tick(p, 40); };
   try {
-    await tap('[data-start="1"]'); if (await p.locator('[data-goalgo]').count()) await tap('[data-goalgo]'); await p.evaluate(() => { window.AIDELAY = 0; }); await tick(p, 300);
-    if (await p.evaluate(() => JSON.stringify(TT_TEST.U.G.x || {})) !== JSON.stringify(x)) say('the switches did not reach the game');
+    if (x.x5) { await tap('[data-solo]'); await tap('[data-start="solo"]'); } else await tap('[data-start="1"]'); if (await p.locator('[data-goalgo]').count()) await tap('[data-goalgo]'); await p.evaluate(() => { window.AIDELAY = 0; }); await tick(p, 300);
+    if (await p.evaluate(() => Object.keys(TT_TEST.U.G.x || {}).sort().join()) !== Object.keys(x).sort().join()) say('the switches did not reach the game');
     for (let n = 0; n < 260; n++) {
       let st; for (let w = 0; w < 200; w++) { st = await p.evaluate(() => { const U = TT_TEST.U, G = U.G; return { over: G.over, me: TT_UI.canAct() && !U.narr }; }); if (st.over || st.me) break; await tick(p, 150); }
       if (st.over) break; if (!st.me) { say('stuck, not my turn: ' + await p.evaluate(() => JSON.stringify([TT_TEST.U.G.pend, TT_TEST.U.busy, TT_TEST.U.narr]))); break; }
@@ -28,4 +28,4 @@ async function run(b, set, W, H, seed) {
   } catch (e) { say(e.message.slice(0, 400)); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '-' + W + '.png' }); }
   console.log(tag + ' ' + JSON.stringify(kinds)); await c.close();
 }
-(async () => { const b = await chromium.launch(), J = []; SETS.forEach(s => { for (let i = 0; i < SEEDS; i++) [[402, 724], [2048, 1146]].forEach(v => J.push(() => run(b, s, ...v, 11 + i * 7))); }); await Promise.all([0, 1, 2, 3].map(async () => { while (J.length) await J.shift()(); })); await b.close(); bad.forEach(m => console.log('FAIL ' + m)); console.log(bad.length ? 'FAIL boxes-tap-test' : 'PASS boxes-tap-test'); process.exit(bad.length ? 1 : 0); })();
+(async () => { const b = await chromium.launch(), J = []; SETS.forEach(s => { for (let i = 0; i < SEEDS; i++) [[402, 724], [2048, 1085], [724, 402]].forEach(v => J.push(() => run(b, s, ...v, 11 + i * 7))); }); await Promise.all([0, 1, 2, 3].map(async () => { while (J.length) await J.shift()(); })); await b.close(); bad.forEach(m => console.log('FAIL ' + m)); console.log(bad.length ? 'FAIL boxes-tap-test' : 'PASS boxes-tap-test'); process.exit(bad.length ? 1 : 0); })();

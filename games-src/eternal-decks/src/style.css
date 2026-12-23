@@ -117,12 +117,12 @@ button { font: inherit; }
 .slot.tgt.fill { background: #f2b90f; border: 3px solid #fff8e6; } .slot.tgt.fill .say { color: #2a1d12; }
 .slot.rs.tgt.dead { background: #f4c4b8; }
 .cue { z-index: 3; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 0 1px 0 3px; pointer-events: none; color: #4a3206; font: 700 calc(15px * var(--tz, 1))/1.04 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; letter-spacing: -.02em; background: #fff3cd; border-radius: 0 9px 9px 0; }
-.cue em { font-style: normal; } .cue.one { padding: 0; letter-spacing: -.045em; } .cue.one em { display: none; } .port .slot .say { letter-spacing: -.04em; }
+.cue em { font-style: normal; } .cue u { text-decoration: none; white-space: nowrap; } .cue q { quotes: none; display: block; } .cue.two q { display: none; } .cue.one { padding: 0; letter-spacing: -.045em; } .cue.one em { display: none; } .port .slot .say { letter-spacing: -.04em; }
 .cue.dead { color: #8a1f14; background: #fbe0d8; }
 .cue .dot { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; vertical-align: -3px; margin-left: 2px; } .cue .dot svg { width: 13px; height: 13px; fill: #fff; color: #fff; }
 .slot.held { align-items: start; padding-top: 4px; }
 .land .cue { font-size: calc(18px * var(--tz, 1)); gap: 3px; padding-left: 8px; } .land .cue .dot { width: 20px; height: 20px; } .land .slot .say { font-size: calc(17px * var(--tz, 1)); }
-.cue.plan.plan { align-self: start; justify-content: center; width: fit-content !important; height: 20px !important; margin-top: 12px; padding: 0 5px; border-radius: 6px; background: #fdf8ea; white-space: nowrap; color: var(--sc); font-size: calc(14.2px * var(--tz, 1)); z-index: 2; }
+.cue.plan.plan { justify-content: center; width: fit-content !important; padding: 0 6px 0 8px; border-radius: 0 8px 8px 0; background: var(--sc); color: #fff; white-space: nowrap; }
 
 /* the chain: fill a row, a Sleeper wakes, a Gem, a Star. The step we are at is lit */
 .chain { display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: var(--deep); font: 700 calc(15px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; letter-spacing: -.015em; white-space: nowrap; border-radius: 13px; background: rgba(255,250,240,.5); }
@@ -256,7 +256,7 @@ html body .win.small { font-size: 18px !important; }
 .btn[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn.big { display: block; margin: 14px auto 0; font-size: 20px; padding: 0 26px; background: var(--go); color: #fff; border-color: #8f3d22; }
 .mrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #d8c9a8; flex-wrap: wrap; }
-html #gxr#gxr.gxr { background: rgba(72,56,88,.55); }
+html #gxr#gxr.gxr { background: rgba(72,56,88,.55); font-family: 'Alegreya Sans', system-ui, sans-serif; }   /* the game's own face: the book's default is not shipped */
 /* in the rules book (gx-rules) the cards and Sleepers keep their own ink */
 #gxr#gxr .card .num { color: var(--dk); }
 #gxr#gxr .card .num, #gxr#gxr .eternal .curse b, #gxr#gxr .plaque .rt { text-align: center; }
@@ -466,7 +466,7 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 @media (max-width: 600px) { .ysheet { font-size: 14px; } .ysheet :is(td, th) { padding: 5px 2px; } }
 
 /* Law 1 and 2: what I may touch is lit, and the places for a picked card stand right above the hand */
-.card.hand.can { box-shadow: 0 0 0 3px #ffe9a8, 0 0 12px 2px rgba(255,220,120,.55), 0 4px 8px rgba(10,8,4,.5); }
+.card.hand.can { box-shadow: 0 0 0 3px var(--gold), 0 0 12px 2px rgba(255,220,120,.55), 0 4px 8px rgba(10,8,4,.5); }
 .line.nearby { gap: 10px; pointer-events: auto; background: rgba(255,250,238,.85); padding: 0 4px 0 10px; }
 .near { flex: none !important; display: flex; gap: 6px; justify-content: center; }
 .nb { appearance: none; min-width: 52px; height: 36px; padding: 0 10px; border-radius: 9px; border: 2px solid #2a1d12; box-shadow: 0 0 0 2px var(--gold); background: #ffeaa6; color: #2a1d12; font: 700 calc(16px * var(--tz, 1))/1 'Alegreya Sans', sans-serif; white-space: nowrap; cursor: pointer; }
@@ -480,3 +480,7 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .win .askl .btn { scroll-margin: 64px 0 76px; } @media (max-width: 600px) { .win.low { max-height: 54vh; } } @media (min-width: 1600px) and (min-height: 860px) { .win.low { max-height: 40vh; } }
 .ptag:not(.on-felt) { display: grid; justify-content: center; white-space: nowrap; }
 .win.story .btn.big { position: static; box-shadow: none; margin: 10px 0 14px; } .win.story .btn.big::before { content: none; }
+/* the stop card on the journey map: the button is the card's frame, the words stand 8 px inside it */
+.gxc.gxj-on .gxj-call button { margin: 0 -8px -8px; }
+/* the number of stones sits beside the letter, never on it */
+.port .seat .stone em { right: -8px; bottom: -9px; padding: 0 2px; }
