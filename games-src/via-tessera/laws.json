@@ -1,0 +1,38 @@
+{
+ "slug": "via-tessera",
+ "commit": "a54f3058",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 389,
+   "far": 16,
+   "worst": 1077,
+   "jumps": 60,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 195,
+   "far": 8,
+   "worst": 358,
+   "jumps": 57,
+   "scrolled": 8
+  }
+ },
+ "next": {
+  "pictures": 0,
+  "waits": 71,
+  "silent": 9,
+  "who": "not judged yet by a stranger"
+ },
+ "emptyTouch": 11.3,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 52.5,
+  "empty": 22,
+  "decisions": 3769
+ }
+}

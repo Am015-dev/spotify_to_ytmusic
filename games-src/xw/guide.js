@@ -58,7 +58,9 @@ function recOpt(q){if(q.free&&(G.ms||q.key==='reinforce'))return {o:recMs(q),why
   if(q.key==='deploy'){const s=G.ships.find(x=>x.flags.unplaced&&q.title==='Deploy '+x.name);const best=recPick(q,o=>{const c=Math.abs(+String(o.l).slice(5)-5);if(!s||!o.p)return c;const at=Object.assign({},s,o.p),d=dialOf(s);return c+5*d.filter(m=>rockHits(at,m)).length/d.length});return {o:best,why:best.l==='Spot 5'?'the centre: start central so you can turn either way':'the free spot nearest the centre, so you can turn either way'}}
   return {o:q.opts[0],why:''}}
 // Auto-place answers every remaining setup question of the human side at once, with the recommended spot
-function autoPlaceAll(){if(typeof isClient==='function'&&isClient()){if(humanTurn())netSend({act:'autoplace'});return}let guard=0;while(G&&G.round<1&&!G.winner&&G.phase==='ask'&&G.q&&['rock','deploy','sat','disabled'].includes(G.q.key)&&humanTurn()&&guard++<40){const kid=G.q.kid;uiAct({act:'ask',k:recOpt(G.q).o.k});if(G.q&&G.q.kid===kid)break}render()}
+function autoPlaceAll(){if(typeof isClient==='function'&&isClient()){if(humanTurn())netSend({act:'autoplace'});return}while(humanTurn()&&autoSetup(sideToAct()));render()}
+// ... for one side, up to a real choice (who has initiative, which edge); gameAct goes on after it
+function autoSetup(side,own){(G.auto=G.auto||[]).push(side);let n=0;while(G&&G.round<1&&!G.winner&&G.phase==='ask'&&G.q&&G.q.side===side&&(own==null||actOwn(side)===own)&&['rock','deploy','sat','disabled'].includes(G.q.key)&&n<40){const kid=G.q.kid;if(!performMove({act:'ask',k:recOpt(G.q).o.k},side).success||G.q&&G.q.kid===kid)break;n++}return n}
 // ---- suggestion with its reason and its cost ----
 function sugInfo(s,i){const m0=dialOf(s)[i],m=exColor(s,m0),b=B(s),p=finalPose(s,b,m0);const en=enemiesOf(s);
   const mine=en.map(e=>{const r=arcReach(p,b,e,B(e),s.arc);return r&&rangeOf(r.d)<=3?{e,rg:rangeOf(r.d)}:null}).filter(Boolean).sort((x,y)=>x.rg-y.rg);
@@ -112,7 +114,7 @@ function advice(){if(!G)return {say:'Press Launch.',why:'The defaults are a good
       return {say:`Start near the centre (★ ${recOpt(q).o.l}) so you can turn either way.`,why:`Your pilot skill is ${ps}${cmp}`}}
     if(q.key==='forced')return {say:'Pick the move that leaves their ship worst placed.',why:'Far from you, or pointing away from you, so it can\'t shoot next round.'};
     if(q.key==='dice')return {say:'Tick your blank dice (and ◉ if you have no focus to spend), then Confirm.',why:'Rerolled dice can come up hits or crits; each die can only be rerolled once.'};
-    if(q.key==='init')return {say:'Take initiative.',why:'On pilot-skill ties you move and fire first.'};
+    if(q.key==='init')return {say:'Initiative matters on equal pilot skill.',why:'Its side moves first there, and fires first.'};if(q.key==='edge')return {say:'Look at the asteroids near each edge.',why:'They slow the side that starts behind them.'};
     return {say:esc(q.title)+': an optional card choice.',why:'Read the question: the highlighted button is the usual pick, and "No" keeps the card for later.'}}
   if(P==='plan'&&planSide()>=0&&UI.sel&&ship(UI.sel)){const s=ship(UI.sel);const en=enemiesOf(s);if(!en.length)return {say:'No enemies left.',why:''};
     const ds=en.map(e=>({e,d:baseDist(s,B(s),e,B(e))})).sort((a,b)=>a.d-b.d);const near=ds[0].e,rg=rangeOf(ds[0].d);let say,why;

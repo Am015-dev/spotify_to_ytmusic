@@ -1,8 +1,8 @@
 // Headless rules proof, one block per numbered rule of RULES-CHECKLIST.md, run against the real engine (src/data.js + src/engine.js).
 // node logic-test.js   -> one line per failed check: "R<n> expected <e> got <g>", then a summary. Exit 1 on any failure.
 const fs = require('fs'), path = require('path');
-const src = ['data.js', 'engine.js'].map(f => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8')).join('\n');
-const L = new Function(src + '\nreturn {SW,PATCHES,swNew,swApply,swMoves,swCheck,swScore,swWinner,swOffer,swWho,swNext,swEmpty,swPlacements};')();
+const src = ['data.js', 'engine.js', 'solo.js'].map(f => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8')).join('\n');
+const L = new Function(src + '\nreturn {SW,PATCHES,swNew,swApply,swMoves,swCheck,swScore,swWinner,swOffer,swWho,swNext,swEmpty,swPlacements,swAdvSteps,swSoloPick,swSoloTop,swSoloPiles,SOLO_CARDS,PATCH_DEF,swNorm,swParse,swOrients,swRng};')();
 const { SW, PATCHES } = L, J = JSON.stringify;
 const failed = new Set(); let total = 0, cur = 0;
 const eq = (exp, got, what) => { if (J(exp) !== J(got)) { failed.add(cur); console.log('R' + cur + ' expected ' + J(exp) + ' got ' + J(got) + (what ? '  (' + what + ')' : '')); } };
@@ -135,6 +135,48 @@ R(73, () => { // rotate/flip legal, inside 9x9, no overlap; end when both reach 
   const G = withFirst(p.id, { btn: [20, 20] }); eq(false, L.swApply(L.swNew({ seed: 1 }), { t: 'buy', k: 0, o: 0, x: 8, y: 8 }).ok && false, 'n/a');
   const H = withFirst(4, { btn: [20, 20] }); eq(false, L.swApply(H, { t: 'buy', k: 0, o: 0, x: 6, y: 0 }).ok, 'off the board refused'); fillCells(H, 0, [[0, 0]]); eq(false, L.swApply(H, { t: 'buy', k: 0, o: 0, x: 0, y: 0 }).ok, 'overlap refused'); eq(true, L.swApply(H, { t: 'buy', k: 0, o: 1, x: 0, y: 1 }).ok, 'rotated fits');
   const E = mk({ pos: [52, 53], cur: 0 }); L.swApply(E, { t: 'adv' }); eq(true, E.over, 'both at the end: over'); const sc = L.swScore(E, 0); eq(E.btn[0] - 2 * 81, sc.total, 'buttons - 2 per empty'); });
+
+// ---- The 33 patches against a second public source (its table typed in here: shape, cost, time, income)
+R(74, () => { const T = '##|2 1 0;###|2 2 0;####|3 3 1;#####|7 1 1;##/##|6 5 2;##./###|2 2 0;##../####|10 5 3;.##./####|7 4 2;###./.###|4 2 0;.##/.##/##.|8 6 3;#.#/###|1 2 0;#..#/####|1 5 1;#.#/###/.#.|3 6 2;###/.#.|2 2 0;###/.#./.#.|5 5 2;###/.#./.#./.#.|7 2 2;.#./###/.#./.#.|0 3 1;#./#./##|4 2 1;#./#./##|4 6 2;#./#./#./##|10 3 2;#./#./##/#.|3 4 1;.#./###/.#.|5 4 2;.#./.#./###/.#./.#.|1 4 1;.##./####/.##.|5 3 1;#.#/###/#.#|2 3 0;.#/##|3 1 0;.#/##|1 3 0;.#/##/#.|3 2 1;.#/##/#.|7 6 3;.#/.#/##/#.|2 3 1;...#/####/#...|1 2 0;..#./####/.#..|2 1 0;..#/.##/##.|10 4 3'.split(';');
+  const key = s => L.swOrients(L.swNorm(L.swParse(s))).map(J).sort()[0]; eq(T.map(t => key(t.split('|')[0]) + t.split('|')[1]).sort(), PATCHES.map(p => key(p.rows) + [p.cost, p.time, p.inc].join(' ')).sort(), 'all 33 equal'); });
+R(75, () => { // the neutral marker: before the offer, takes the place of the bought patch, stays put on Advance
+  const G = mk({ btn: [30, 30] }); eq(1, G.start, 'just after the smallest'); L.swApply(G, { t: 'adv' }); eq(1, G.start, 'Advance does not move it'); const H = mk({ btn: [30, 30] }), third = L.swOffer(H)[2], next = H.ring[(H.start + 3) % 33], z = firstPlace(H, 0, third); L.swApply(H, Object.assign(z, { k: 2 })); eq(next, L.swOffer(H)[0], 'the offer goes on behind the bought one'); eq(32, H.ring.length); });
+R(76, () => { // time tokens: one each, from the start to the last space, never back and never past it
+  const G = L.swNew({ seed: 9, first: 0 }); eq([0, 0], G.pos); let last = [0, 0], n = 0; while (!G.over && n++ < 200) { L.swApply(G, { t: 'adv' }); if (G.pend) { const i = G.board[G.pend.seat].indexOf(-1); L.swApply(G, { t: 'leather', x: i % 9, y: (i / 9) | 0 }); } eq(true, G.pos[0] >= last[0] && G.pos[1] >= last[1] && G.pos[0] <= 53 && G.pos[1] <= 53, 'forward only'); last = G.pos.slice(); } eq([53, 53], G.pos, 'both reach the end'); });
+
+// ---- The small ribbon (x2)
+const leatherAt = (G, s, x, y) => { G.pend = { seat: s }; G.cur = s; return L.swApply(G, { t: 'leather', x, y }); };
+const rib = o => { const G = L.swNew(Object.assign({ seed: 1, ring: ALL.slice(), first: 0, five: true }, o)); return G; };
+R(80, () => { const off = L.swNew({ seed: 1 }); eq(false, 'five' in off, 'off: no trace'); const G = rib(); eq(null, G.five); fillRect(G, 0, 2, 3, 5, 5); G.board[0][3 * 9 + 2] = -1; eq(null, G.five, 'one gap: not yet'); leatherAt(G, 0, 2, 3); eq(0, G.five, 'first full 5x5 takes it'); });
+R(81, () => { const G = rib({}); G.five = 0; G.cur = 0; eq([1, 2, 3, 4], L.swOffer(G), 'the holder sees four'); G.cur = 1; eq([1, 2, 3], L.swOffer(G), 'the other three'); G.cur = 0; G.btn[0] = 50; const z = firstPlace(G, 0, 4); const r = L.swApply(G, Object.assign(z, { k: 3 })); eq(true, r.ok, 'the fourth can be bought'); eq([4], G.owned[0]); G.cur = 0; G.pend = null; eq(4, L.swOffer(G).length, 'for the rest of the game'); });
+R(82, () => { const G = rib(); fillRect(G, 0, 0, 0, 9, 5); G.board[0][0] = -1; leatherAt(G, 0, 0, 0); eq(0, G.five, 'more than 5x5 filled is fine'); const H = rib(); fillRect(H, 0, 0, 0, 9, 4); H.board[0][0] = -1; leatherAt(H, 0, 0, 0); eq(null, H.five, '9x4 is not 5x5'); });
+R(83, () => { const G = rib(), a = L.swScore(G, 0).total; G.five = 0; eq(a, L.swScore(G, 0).total, 'no points'); });
+R(84, () => { const G = rib(); G.five = 1; fillRect(G, 0, 0, 0, 7, 7); G.board[0][0] = -1; leatherAt(G, 0, 0, 0); eq(1, G.five, 'first player only'); eq(0, G.bonus, '7x7 as always'); const H = rib(); fillRect(H, 0, 0, 0, 7, 7); H.board[0][0] = -1; leatherAt(H, 0, 0, 0); eq([0, 0], [H.five, H.bonus], 'one player may hold both'); eq(7, L.swScore(H, 0).bonus); });
+
+// ---- The paper rival (x3)
+const pap = (lvl, deck, o) => L.swNew(Object.assign({ seed: 4, ring: ALL.slice(), first: 1, solo: { lvl: lvl || 1, deck: deck || 'plain' } }, o));
+// the next card is `c`; three patches on offer with chosen numbers; the tokens at pos
+const setCard = (G, c) => { L.SOLO_CARDS.test = [c]; G.solo.deck = 'test'; G.solo.draw = [0, 0]; };
+const byDef = (cost, time, inc, n) => PATCHES.find(p => p.cost === cost && p.time === time && p.inc === inc && (!n || p.n === n)).id;
+const offer = (G, ids3) => { G.ring = [0].concat(ids3, ALL.filter(i => i && ids3.indexOf(i) < 0)); G.start = 1; };
+const his = G => { G.cur = 1; return L.swApply(G, { t: 'auto' }); };
+R(90, () => { eq([12, 12], [L.SOLO_CARDS.plain.length, L.SOLO_CARDS.plan.length], 'two decks of 12'); ['plain', 'plan'].forEach(d => L.SOLO_CARDS[d].forEach(c => { eq(3, new Set(c[1]).size, 'three different filters'); eq('d', c[1][2], 'the last one always leaves one patch'); eq(true, /^[tbs]{2}d$/.test(c[1]) && c[2] >= 0 && c[2] <= 5 && c[0] >= 0, 'income 0 to 5'); })); });
+R(91, () => { const G = pap(); eq(false, 'solo' in L.swNew({ seed: 4 }), 'off: no trace'); eq([5, 0], G.btn, 'no buttons for the rival'); eq(0, G.cur, 'the person starts, always'); eq([10, 2], [G.solo.draw.length, G.solo.disc.length], '12 shuffled, 2 aside'); eq(12, new Set(G.solo.draw.concat(G.solo.disc)).size); eq(true, J(pap(1, 'plain', { seed: 5 }).solo.draw) !== J(G.solo.draw), 'shuffled'); });
+R(92, () => eq([52, 44, 41, 38, 35], [1, 2, 3, 4, 5].map(l => pap(l).solo.mark), 'marker 1, 9, 12, 15, 18 before the end'));
+R(93, () => { const G = pap(), z = L.swApply(G, { t: 'adv' }); eq(true, z.ok); eq([{ t: 'auto' }], L.swMoves(G), 'it has no choice'); eq(false, L.swApply(G, { t: 'adv' }).ok, 'and nobody chooses for it'); });
+R(94, () => { const G = pap(); setCard(G, [3, 'bsd', 0]); offer(G, [byDef(10, 4, 3), byDef(2, 3, 1), byDef(7, 6, 3)]); G.pos = [20, 6]; G.btn[1] = 9; const id = L.swOffer(G)[1]; his(G); eq([id], G.owned[1], 'the only one it can pay'); eq(9, G.btn[1], 'pays no real buttons'); eq(9, G.pos[1], 'moves the time of the patch'); eq(81, G.board[1].filter(v => v === -1).length, 'nothing is placed'); eq(2, G.start, 'the marker takes the place of the patch'); });
+R(95, () => { const G = pap(); setCard(G, [0, 'bsd', 4]); offer(G, [byDef(10, 4, 3), byDef(2, 3, 1), byDef(7, 6, 3)]); G.pos = [8, 3]; his(G); eq([], G.owned[1], 'cannot pay: advances'); eq(9, G.pos[1], 'to just ahead of you'); eq(4, G.btn[1], 'no buttons for the way, but the gold spot at 5 pays the card'); });
+R(96, () => { // the filters: three patches it can pay. A: small, quick, no button, B: 3 buttons, slow, C: large, 1 button
+  const A = byDef(3, 1, 0), B = byDef(8, 6, 3), C = byDef(1, 4, 1), run = (f, pos) => { const G = pap(); setCard(G, [9, f, 0]); offer(G, [A, C, B]); G.pos = pos || [30, 6]; const w = L.swSoloPick(G); his(G); return [G.owned[1][0], w.used]; };
+  eq([B, 'b'], run('bsd'), 'most buttons'); eq([C, 's'], run('sbd'), 'most squares'); eq([A, 't'], run('tsd', [7, 6]), 'time: must not pass you'); eq([C, 'ts'], run('tsd', [10, 6]), 'landing on your space is not passing'); eq([B, 'b'], run('tbd', [6, 6]), 'a filter that leaves none is skipped');
+  const G = pap(); setCard(G, [9, 'btd', 0]); offer(G, [byDef(2, 2, 0, 3), byDef(4, 2, 0), byDef(1, 2, 0, 5)]); G.pos = [30, 6]; const far = L.swOffer(G)[2]; his(G); eq([far], G.owned[1], 'last: furthest from the marker'); });
+R(97, () => { const G = pap(); setCard(G, [9, 'bsd', 3]); offer(G, [byDef(8, 6, 3), 2, 3]); G.pos = [40, 9]; G.inc[1] = 0; his(G); eq(3, G.btn[1], 'one gold spot: the number of the card, not the icons'); const p = L.swSoloPiles(G); eq([1, 0, 3], [p.with.length, p.without.length, p.icons]); });
+R(98, () => { const G = pap(); let n = 0; G.pos = [53, 0]; const seen = []; while (n++ < 60) { if (G.solo.draw.length === 1) seen.push('last'); const left = G.solo.draw.length; G.pos[1] = 3; his(G); G.over = false; if (left === 1) { eq([12, 0], [G.solo.draw.length, G.solo.disc.length], 'empty deck: all 12 again, none put aside'); eq(12, new Set(G.solo.draw).size); break; } } eq(1, seen.length, 'reached'); });
+R(99, () => { const G = pap(3); setCard(G, [0, 'bsd', 0]); offer(G, [byDef(10, 4, 3), byDef(7, 6, 3), byDef(8, 6, 3)]); G.pos = [40, 39]; his(G); eq([1, null], [G.bonus, G.solo.mark], 'reaches the marker: takes the tile'); const H = pap(3); fillRect(H, 0, 0, 0, 7, 7); H.board[0][0] = -1; leatherAt(H, 0, 0, 0); eq([0, null], [H.bonus, H.solo.mark], 'you were first: the marker goes'); setCard(H, [0, 'bsd', 0]); H.pos = [40, 39]; his(H); eq(0, H.bonus, 'and it stays yours'); });
+R(100, () => { const want = l => { const G = pap(l); G.owned[1] = [byDef(8, 6, 3), byDef(1, 4, 1), byDef(3, 1, 0)]; G.btn[1] = 6; const a = L.swScore(G, 1).total; G.bonus = 1; return [a, L.swScore(G, 1).total]; }; eq([[0, 7], [6, 13], [8, 15], [10, 17], [12, 19]], [1, 2, 3, 4, 5].map(want), 'levels 1 to 5'); });
+R(101, () => { const G = pap(2); G.over = true; G.board[0].fill(100); G.btn = [9, 9]; G.stamp = [5, 6]; eq(0, L.swWinner(G), 'tie: who reached the end first'); G.stamp = [6, 5]; eq(1, L.swWinner(G)); G.btn[0] = 10; eq(0, L.swWinner(G), 'more points win'); });
+R(102, () => { const G = pap(); setCard(G, [0, 'bsd', 0]); offer(G, [byDef(10, 4, 3), byDef(7, 6, 3), byDef(8, 6, 3)]); G.pos = [22, 18]; his(G); eq([1, null], [G.leather[0], G.pend], 'leather it passes is gone, nothing to place'); eq(true, !G.pendQ); });
+R(103, () => { const G = pap(1, 'plain', { five: true }); eq([null, 3], [G.five, L.swOffer(G).length]); G.five = 0; G.cur = 1; eq(3, L.swOffer(G).length, 'the rival always looks at three'); G.cur = 0; eq(4, L.swOffer(G).length); });
 
 const pass = total - failed.size; console.log('rules ' + total + ', passing ' + pass + ', failing ' + failed.size + (failed.size ? ' [' + [...failed].sort((a, b) => a - b).join(',') + ']' : ''));
 process.exit(failed.size ? 1 : 0);

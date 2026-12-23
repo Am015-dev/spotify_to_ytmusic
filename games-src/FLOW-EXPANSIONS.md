@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1285 rows of the box lists need pictures (**FLOW**), 287 are not clear from their name (**?**, the builder decides), 380 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1107 rows of the box lists need pictures (**FLOW**), 264 are not clear from their name (**?**, the builder decides), 794 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -75,9 +75,9 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | eternal-decks | Base box: stage F | base-f | 1 | 1 card picture | 4 |  |  |
 | eternal-decks | Base box: Dusk versions of A to E | base-plus | 1 | 1 card picture | 1 |  |  |
 | eternal-decks | Base box: Practice, Solo, story, titles | base-modes | 2 | 1 card picture, 1 board or map | 1 |  |  |
-| final-approach | Postcard airports | x1 | 15 | 14 card picture, 1 board or map |  |  |  |
-| final-approach | Return visits | x2 | 5 | 4 card picture, 1 board or map |  |  |  |
-| final-approach | Rough Air | x3 | 30 | 23 card picture, 4 board or map, 3 token picture | 10 |  |  |
+| final-approach | Postcard Airports | x1 |  |  |  |  |  |
+| final-approach | Return Visits | x2 |  |  |  |  |  |
+| final-approach | Rough Air | x3 | 8 | 7 token picture, 1 board or map |  | 5 |  |
 | sands-of-qamar | Three more djinns (promo cards) | x1 | 4 | 3 card picture, 1 person or creature |  |  |  |
 | sands-of-qamar | The Crafters | x2 | 18 | 12 card picture, 4 tile, 2 person or creature | 2 |  |  |
 | sands-of-qamar | The Cutpurses (mini box) | x3 | 3 | 3 card picture |  |  |  |
@@ -90,9 +90,10 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | gloamwar | The five governors | x6 | 9 | 4 person or creature, 2 card picture, 1 figure (3D source), 1 tile, 1 board or map | 1 |  |  |
 | gloamwar | The seeing glass (small set) | x7 | 2 | 2 card picture |  |  |  |
 | gloamwar | Towers and catapults | x8 | 4 | 3 card picture, 1 token picture | 2 |  |  |
-| hollowbough | Old schemer cards | x1 | 5 | 5 card picture |  |  |  |
-| hollowbough | Fairground news cards | x2 | 8 | 8 card picture |  |  |  |
-| hollowbough | Renowned cards, first set | x3 | 12 | 12 card picture |  |  |  |
+| hoardbreakers | Duskholm (box B) | x1 | 13 | 5 card picture, 4 token picture, 2 person or creature, 2 tile | 13 |  |  |
+| hollowbough | Old schemer cards | x1 | 3 | 3 card picture |  | 3 |  |
+| hollowbough | Fairground news cards | x2 | 5 | 5 card picture |  | 5 |  |
+| hollowbough | Renowned cards, first set | x3 | 1 | 1 tile |  | 10 |  |
 | hollowbough | The river box | x4 | 49 | 43 card picture, 2 board or map, 2 tile, 1 figure (3D source), 1 token picture | 7 |  |  |
 | hollowbough | River box extras | x5 | 2 | 2 card picture | 3 |  |  |
 | hollowbough | The jubilee box | x6 | 2 | 1 card picture, 1 tile |  | 12 |  |
@@ -134,26 +135,26 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | doorkick-dungeon | Deeper Cellars | x8 |  |  | 2 |  |  |
 | doorkick-dungeon | Tooth and Fossil | x9 | 2 | 2 card picture |  |  |  |
 | doorkick-dungeon | Out of Time | x10 | 1 | 1 card picture |  |  |  |
-| ochre-horizon | Extra cards | x1 | 4 | 4 card picture |  |  |  |
+| ochre-horizon | Extra cards | x1 | 3 | 3 card picture |  | 94 |  |
 | ochre-horizon | Two more maps | x2 | 3 | 3 board or map |  |  |  |
 | ochre-horizon | The sister planet | x3 | 5 | 3 card picture, 1 board or map, 1 tile | 1 | 54 |  |
 | ochre-horizon | Head start | x4 | 3 | 3 card picture |  | 47 |  |
 | ochre-horizon | Moon outposts | x5 | 5 | 3 card picture, 2 tile | 1 | 66 |  |
 | ochre-horizon | The council | x6 | 8 | 5 card picture, 2 tile, 1 board or map | 2 |  |  |
 | ochre-horizon | Head start, second helping | x7 | 3 | 3 card picture |  |  |  |
-| ochre-horizon | The wide plain and the north sea | x8 | 5 | 2 board or map, 2 tile, 1 card picture | 2 |  |  |
-| ochre-horizon | The north flats and the southern heights | x9 | 1 | 1 board or map | 2 |  |  |
-| ochre-horizon | Goals and prizes box | x10 | 2 | 2 tile |  |  |  |
-| ochre-horizon | The lone rival | x11 | 3 | 2 card picture, 1 board or map |  |  |  |
+| ochre-horizon | The wide plain and the north sea | x8 | 2 | 2 board or map |  |  |  |
+| ochre-horizon | The north flats and the southern heights | x9 | 1 | 1 board or map |  |  |  |
+| ochre-horizon | Goals and prizes box | x10 |  |  |  |  |  |
+| ochre-horizon | The lone rival | x11 | 2 | 2 card picture |  | 72 |  |
 | onyx-atelier | Alternate patron pictures (early-order extra) | x1 | 1 | 1 card picture |  | 4 |  |
 | onyx-atelier | The Glassworks | x2 | 22 | 9 tile, 7 person or creature, 5 card picture, 1 token picture |  | 27 |  |
-| perch-and-plume | Old World birds | x1 | 14 | 7 card picture, 3 person or creature, 2 tile, 2 token picture | 2 |  |  |
-| perch-and-plume | Southern Isles | x2 | 11 | 4 card picture, 2 tile, 2 board or map, 2 token picture, 1 person or creature | 2 |  |  |
-| perch-and-plume | Eastern birds, pairs and big table | x3 | 17 | 8 card picture, 4 board or map, 3 token picture, 2 tile | 2 |  |  |
-| perch-and-plume | Guest painters pack | x4 | 1 | 1 card picture |  |  |  |
-| perch-and-plume | Six region promo packs | x5 | 3 | 2 person or creature, 1 card picture | 1 |  |  |
-| perch-and-plume | Southern Garden hummingbirds | x6 | 17 | 9 card picture, 4 board or map, 2 tile, 2 token picture |  |  |  |
-| perch-and-plume | Learner pack | x7 | 1 | 1 card picture | 1 |  |  |
+| perch-and-plume | Old World birds | x1 | 1 | 1 person or creature |  | 26 |  |
+| perch-and-plume | Southern Isles | x2 | 1 | 1 person or creature |  | 48 |  |
+| perch-and-plume | Eastern birds, pairs and big table | x3 | 2 | 1 person or creature, 1 board or map |  | 28 |  |
+| perch-and-plume | Guest painters pack | x4 |  |  |  |  |  |
+| perch-and-plume | Six region promo packs | x5 | 1 | 1 person or creature |  | 27 |  |
+| perch-and-plume | Southern Garden hummingbirds | x6 | 2 | 2 person or creature |  | 55 |  |
+| perch-and-plume | Learner pack | x7 |  |  |  |  |  |
 | shipwreck-isle | The Survey Ship | x1 | 12 | 7 card picture, 3 token picture, 2 board or map | 7 |  |  |
 | shipwreck-isle | The Whispering Dark | x2 | 14 | 13 card picture, 1 token picture | 6 |  |  |
 | shipwreck-isle | The Driftwood Box | x3 | 9 | 6 card picture, 1 person or creature, 1 tile, 1 token picture | 11 |  |  |
@@ -169,8 +170,8 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | short-fuse | Big crowd job (12-30 players, print-and-play) | x4 | 4 | 3 card picture, 1 board or map | 1 |  |  |
 | short-fuse | Upright wires and end wires kit | x5 | 7 | 3 tile, 3 card picture, 1 board or map | 9 |  |  |
 | stitchwise | The button box (cosmetic promo) | x1 | 1 | 1 card picture | 3 |  |  |
-| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 card picture |  |  |  |
-| stitchwise | The paper rival (solo cards) | x3 | 3 | 3 card picture | 3 |  |  |
+| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 token picture |  | 1 |  |
+| stitchwise | The paper rival (solo cards) | x3 | 1 | 1 card picture |  | 1 |  |
 | thornbound | The first expansion: Strange Season | x1 | 12 | 7 card picture, 3 tile, 2 token picture | 2 |  |  |
 | thornbound | The second expansion | x2 | 1 | 1 card picture |  |  |  |
 | thornbound | Promo cards | promo | 1 | 1 card picture |  |  |  |
@@ -182,30 +183,30 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | twin-thrones | Playing alone (free print-at-home set) | x5 | 2 | 2 card picture |  | 5 |  |
 | twin-thrones | The Assembly | x6 | 25 | 19 card picture, 4 token picture, 2 board or map | 8 | 27 |  |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | x7 | 1 | 1 card picture |  | 1 |  |
-| vale-of-banners | More estates | x1 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Four odd tiles | x2 | 2 | 2 tile | 1 |  |  |
-| vale-of-banners | Contest estate one | x3 | 1 | 1 board or map | 1 |  |  |
-| vale-of-banners | Boundary stones | x4 | 3 | 2 board or map, 1 tile |  |  |  |
-| vale-of-banners | Pale halls | x5 | 2 | 2 tile |  |  |  |
-| vale-of-banners | Waystations | x6 | 1 | 1 tile |  |  |  |
-| vale-of-banners | Contest estate two | x7 | 1 | 1 board or map | 1 |  |  |
-| vale-of-banners | Pedlar's road | x8 | 1 | 1 tile |  |  |  |
-| vale-of-banners | Two against two on one estate | x9 | 1 | 1 board or map | 2 |  |  |
-| vale-of-banners | Lone steward | x10 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Crests | x11 | 1 | 1 token picture |  |  |  |
-| vale-of-banners | Third-collection extras | x12 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Orchard terraces | x13 | 4 | 2 tile, 2 board or map | 2 |  |  |
-| vale-of-banners | Paper steward (printed opponent) | x14 | 5 | 3 board or map, 2 card picture |  |  |  |
-| via-tessera | Two northern maps | x1 | 4 | 4 board or map |  |  |  |
-| via-tessera | Salt and forum | x2 | 11 | 8 board or map, 3 tile | 1 | 1 |  |
-| via-tessera | Two western maps | x3 | 5 | 5 board or map |  |  |  |
-| via-tessera | Eight more forum tiles | x4 | 2 | 2 tile |  |  |  |
-| via-tessera | Great river and bull island | x5 | 3 | 3 board or map |  |  |  |
-| via-tessera | Partners | x6 | 11 | 6 board or map, 5 card picture | 1 |  |  |
-| via-tessera | Fish market | x7 | 4 | 3 board or map, 1 tile |  |  |  |
-| via-tessera | Lone rival | x8 | 4 | 4 card picture |  |  |  |
-| via-tessera | City and volcano | x9 | 3 | 3 board or map |  |  |  |
-| via-tessera | Ships only | x10 | 2 | 2 tile | 2 |  |  |
+| vale-of-banners | More estates | x1 |  |  |  |  |  |
+| vale-of-banners | Four odd tiles | x2 | 3 | 3 tile |  | 4 |  |
+| vale-of-banners | Contest estate one | x3 |  |  |  |  |  |
+| vale-of-banners | Boundary stones | x4 |  |  |  |  |  |
+| vale-of-banners | Pale halls | x5 | 1 | 1 tile |  | 2 |  |
+| vale-of-banners | Waystations | x6 | 1 | 1 tile |  | 1 |  |
+| vale-of-banners | Contest estate two | x7 |  |  |  |  |  |
+| vale-of-banners | Pedlar's road | x8 |  |  |  |  |  |
+| vale-of-banners | Two against two on one estate | x9 |  |  |  |  |  |
+| vale-of-banners | Lone steward | x10 |  |  |  |  |  |
+| vale-of-banners | Crests | x11 | 1 | 1 token picture |  | 18 |  |
+| vale-of-banners | Third-collection extras | x12 |  |  |  |  |  |
+| vale-of-banners | Orchard terraces | x13 | 2 | 2 token picture |  | 6 |  |
+| vale-of-banners | Paper steward (printed opponent) | x14 |  |  |  |  |  |
+| via-tessera | Two northern maps | x1 |  |  |  |  |  |
+| via-tessera | Salt and forum | x2 | 1 | 1 token picture |  | 1 |  |
+| via-tessera | Two western maps | x3 |  |  |  |  |  |
+| via-tessera | Eight more forum tiles | x4 |  |  |  |  |  |
+| via-tessera | Great river and bull island | x5 |  |  |  |  |  |
+| via-tessera | Partners | x6 |  |  |  |  |  |
+| via-tessera | Fish market | x7 | 1 | 1 token picture |  | 1 |  |
+| via-tessera | Lone rival | x8 |  |  |  |  |  |
+| via-tessera | City and volcano | x9 |  |  |  |  |  |
+| via-tessera | Ships only | x10 |  |  |  |  |  |
 | vinegrave | The lost scholar (free solo story) | x1 | 1 | 1 card picture | 1 |  |  |
 | vinegrave | Three extra cards of 2021 | x2 | 3 | 3 card picture |  |  |  |
 | vinegrave | Two solo add-ons: crew goals and fierce crew | x3 | 2 | 1 card picture, 1 tile |  |  |  |
@@ -234,9 +235,9 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | nebula-aces | Wave 4 | x7 | 10 | 9 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Compact aces pack | x8 | 8 | 7 card picture, 1 figure (3D source) |  |  |  |
 | nebula-aces | Wave 5 | x9 | 8 | 7 card picture, 1 figure (3D source) | 2 |  |  |
-| nebula-aces | Wave 6 | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 |  |  |
+| nebula-aces | Wave 6, third side | x10 | 18 | 17 card picture, 1 figure (3D source) | 2 | 3 |  |
 | nebula-aces | Large ship: raider frigate | x11 | 8 | 7 card picture, 1 figure (3D source) | 3 |  |  |
-| nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 |  |  |
+| nebula-aces | Wave 7 | x12 | 15 | 14 card picture, 1 figure (3D source) | 2 | 4 |  |
 | nebula-aces | Second core set | x13 | 6 | 5 card picture, 1 figure (3D source) | 3 |  |  |
 | nebula-aces | Wave 8 | x14 | 21 | 20 card picture, 1 figure (3D source) | 2 |  |  |
 | nebula-aces | Large ship: brood carrier | x15 | 9 | 8 card picture, 1 figure (3D source) | 3 |  |  |

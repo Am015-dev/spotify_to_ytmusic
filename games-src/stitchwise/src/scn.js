@@ -39,9 +39,15 @@
     checks: [{ kind: 'visible', sel: '#rs .rvt1', name: 'winner line' }, { kind: 'visible', sel: '#rs .rvhl li', name: 'a highlight' }, { kind: 'visible', sel: '#rs .rvdet summary', name: 'Details toggle' }, { kind: 'fn', name: 'both quilts side by side with totals that match the engine', fn: function () { var t = [].map.call(document.querySelectorAll('#rs .rvt'), function (e) { return +e.textContent; }); return document.querySelectorAll('#rs .rvq').length === 2 && t[0] === swScore(G, 0).total && t[1] === swScore(G, 1).total || t.join(','); } }, { kind: 'visible', sel: '#rs [data-a=again]', name: 'Play again' },
       { kind: 'fn', name: 'winner line matches the engine', fn: function () { var w = swWinner(G), t = document.querySelector('#rs .rvt1').textContent; return (w === 0 ? /You win/.test(t) : /wins/.test(t)) || t; } }],
     mut: [{ name: 'winner flips', js: 'swWinner=function(){return 1}' }] });
+  GXS.add({ id: 'sw-ribbon', name: 'Small ribbon: four patches to choose from', ask: 'Can you choose from 4 patches?', seed: 11, when: booted,
+    setup: function () { game({ setup: function (g) { g.five = 0; g.btn[0] = 20; } }); },
+    checks: [{ kind: 'fn', name: 'four patches for sale', fn: function () { var n = document.querySelectorAll('#offers .offer.can').length; return n === 4 || 'lit ' + n; } }, { kind: 'visible', sel: '.pstrip[data-seat="0"] .xrib', name: 'the ribbon at my name' }] });
+  GXS.add({ id: 'sw-paper', name: 'Paper rival plays a card', ask: 'Tap Advance. What did Paper Pat do, and why?', seed: 11, when: booted,
+    setup: function () { XT.on.solo = true; XT.on.lvl = 3; try { game({ setup: function (g) { g.btn[0] = 9; } }); } finally { XT.on.solo = false; XT.on.lvl = 1; } },
+    checks: [{ kind: 'play', name: 'its card is played', snap: function () { return { p: G.pos[1], c: G.solo.disc.length }; }, steps: [{ sel: '[data-a=adv]' }], idle: function () { return G.pos[1] > 0 && !!document.querySelector('.xcard .xrule'); }, verify: function (a, b) { return b.p > a.p && b.c > a.c || 'no card played'; } }] });
   for (var jn = 1; jn <= 30; jn++) (function (n) {   // journey stops: one scenario per stop, played at the table
     GXS.add({ id: 'sw-j' + n, name: 'Journey stop ' + n, ask: 'Can you see the quilt and an offer for stop ' + n + '?', seed: 11, when: function () { return booted() && typeof JY !== 'undefined'; },
-      setup: function () { JY.play(n - 1, { seed: 11 }); quiet(); },
+      setup: function () { JY.play(n - 1, { seed: 11 }); quiet(); UI.rvTaps = 2; return GXS.wait(function () { return !UI.busy && isHuman(swWho(G)) && document.querySelector('#offers .offer'); }); },   // the rival opens the even stops: its moves run through, then it is my turn
       checks: [{ kind: 'visible', sel: '#quilt', name: 'quilt' }, { kind: 'visible', sel: '#offers .offer', name: 'an offer' }] });
   })(jn);
   GXS.add({ id: 'sw-torn', name: 'Torn squares twist', ask: 'See 3 torn squares in your quilt?', seed: 11, when: booted,
@@ -57,5 +63,5 @@
     ['sw-jwon', 'A stop won', function () { walked(6); over(6, 30, 0); }], ['sw-jlost2', 'A stop lost for the second time', function () { var st = walked(14); st.done[14] = { s: 0, n: 1, l: 1, w: -1 }; JY.save(st); over(14, 0, 30); }], ['sw-jlast', 'The last stop won', function () { walked(29); over(29, 60, 0); }],
     ['sw-jlooks', 'Everything bought is on the table', function () { walked(16, { own: { berry: 1, 'b-navy': 1, 'k-pearl': 1, 't-goose': 1, 'h-red': 1, bell: 1 }, tool: 'bell', look: { cloth: 'berry', border: 'b-navy', button: 'k-pearl', token: 't-goose', thread: 'h-red' } }); quiet(); window.AIDELAY = 60; JY.play(10, { seed: 5 }); var n = 0, r = swRng(5); while (!G.over && (G.owned[0].length < 8 || swWho(G) !== 0 || G.pend) && n++ < 90) swApply(G, aiMove(G, 'normal', r)); G.tool = ['bell', null]; render(); }],
     ['sw-jstall', 'The fabric stall', function () { walked(16, { own: { thimble: 1, sea: 1, 'b-plum': 1 }, tool: 'thimble', coins: 40 }); JYS.map(); document.querySelector('#jymap .jy-bar .jy-btn:last-child').click(); }]
-  ].forEach(function (a) { GXS.add({ id: a[0], name: a[1], ask: 'Can you read everything and go on?', seed: 11, when: booted, setup: a[2], checks: [{ kind: 'visible', sel: a[0] === 'sw-jlooks' ? '#quilt' : '#jymap', name: 'the journey' }] }); });
+  ].forEach(function (a) { GXS.add({ id: a[0], name: a[1], ask: 'Can you read everything and go on?', seed: 11, when: booted, setup: a[2], checks: [{ kind: 'visible', sel: a[0] === 'sw-jlooks' ? '#quilt' : a[0] === 'sw-jstall' ? '.jys-grid' : '#jymap', name: 'the journey' }] }); });
 })();

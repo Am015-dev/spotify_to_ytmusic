@@ -10,9 +10,9 @@ Card functions were read side by side; differences found are listed under "Base 
 Not public anywhere reached: physical token counts per box, mission sheets of each box, the damage decks of the last three huge ships and of the first frigate, promo cards with their own rules (none in the list; alternate-art promos change nothing).
 
 ## Base box and waves 1-3: gaps (close these first)
-- Initiative: lower total has it: part. the later reference lets the lower player CHOOSE who has it
+- Initiative: closed 23 Dec (the lower total chooses)
 - Initiative tie: an attack die decides who chooses: ours. owner decision W391: second-named side, no die
-- After the obstacles the player without initiative chooses the edge: part. not seen in our set-up; not checked
+- Edge: closed 23 Dec (the side without initiative picks)
 - Harder difficulty wins when two effects conflict: part. Adrenaline overrides after other colour changes; no test
 - Free actions remain possible after an overlap or an asteroid: part. not tested
 - Several obstacles overlapped: each one has its effect: part. ours rolls one die per maneuver; the later reference applies every obstacle in order
@@ -21,9 +21,9 @@ Not public anywhere reached: physical token counts per box, mission sheets of ea
 - Damage card effects (13 kinds): part. blinding card: published core card = roll no attack dice on the next attack; ours only forbids modifying
 - Both last ships destroyed in one round: part. ours gives it to initiative; the later reference says draw
 - Core pilot abilities (5): part. the protector ability lacks the later once-per-game limit of the current card
-- Optional: teams of players, each plans own ships: part. two against two on one screen only; no online teams; no test named
+- Teams: closed 23 Dec, also online
 - Optional: round or time limit, score by destroyed points, tie = draw: part. timed 20 min option exists; round limit not offered; no test
-- Player counts: 2, or two teams: part. solo against computer and hot seat; teams as above
+- Player counts: closed 23 Dec
 - Wave 1, ion: ours removes the action of an ionised ship; the reference keeps actions and the attack (change engine and logic-test.js R125).
 - Waves 1-3 cards and ship classes have no per-card asserting test (cover.js forces them into games; unit.js checks some).
 

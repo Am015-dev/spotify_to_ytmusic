@@ -8,10 +8,10 @@ var BF={on:false,sel:null,sub:null,wave:null,flyUntil:0,key:'',fkey:'',items:[],
 const R=document.documentElement;
 const v3=()=>typeof V3!=='undefined'&&V3.on&&!!V3.camera;
 const net=()=>typeof NET!=='undefined'&&NET.on;
-const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO]};
-const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
-const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',EH:'Roll',PR:'Protect',skip:'Skip'};
-const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',PR:'a dodge for the shuttle',skip:'do nothing'};   // what it gives, in a few words
+const ARROW={T:['↰','↱'],B:['↖','↗'],S:['↑','↑'],K:[KICO,KICO],L:[LICO(-1),LICO(1)]};
+const ACT_ICO={F:tok('focus'),E:tok('evade'),TL:tok('lock'),BR:'⇆',BO:'⇑',SA:'⇈',EH:'⇆',DD:'⤺',PR:tok('evade'),JK:tok('evade'),MK:tok('focus'),SL:tok('lock'),SB:'⚡',skip:'✕'};
+const ACT_W={F:'Focus',E:'Evade',TL:'Lock',BR:'Roll',BO:'Boost',SA:'Slam',PN:'Net',PC:'Mines',EH:'Roll',PR:'Protect',skip:'Skip'};
+const ACT_G={E:'dodge one hit',TL:'reroll your misses',BR:'slide sideways',BO:'one step ahead',SA:'fly again, no attack',PR:'a dodge for the shuttle',skip:'do nothing'};   // what it gives, in a few words
 const off=/[?&]bf=0/.test(location.search||'');// ?bf=0: the older dock interface
 function want(){return !off&&!!(window.PHN&&PHN.on&&(!PHN.land||(typeof tutOn==='function'&&tutOn()))&&v3())}   // the lesson keeps the board-first layer in landscape too: every step points at the board
 function playing(){return !!G&&!UI.info&&UI.build==null&&!UI.stats&&!needPass()}
@@ -71,7 +71,7 @@ function ctx(){if(!G)return 'none';if(G.winner&&!BF.wave)return 'over';
 const Q=[];let stepT=0,stepN=0,then={};
 const ms1=n=>AIDELAY<200?Math.min(n,AIDELAY*3+60):Math.round(n*(UI.speed==='slow'?1.4:UI.speed==='fast'?.6:1));
 const nmS=s=>`<b class="${mineS(s)?'y':'e'}">${esc(shortName(s))}</b>`;
-const flyW=m=>m.s===0?'holds still':m.t==='S'?`flies straight ${m.s}`:m.t==='K'?`flips around, speed ${m.s}`:`${m.t==='B'?'banks':'turns'} ${m.s} to its ${m.d<0?'left':'right'}`;   // as seen from the pilot's own seat
+const flyW=m=>m.s===0?'holds still':m.t==='S'?`flies straight ${m.s}`:m.t==='K'?`flips around, speed ${m.s}`:m.t==='L'?`loops back over its ${m.d<0?'left':'right'}, speed ${m.s}`:`${m.t==='B'?'banks':'turns'} ${m.s} to its ${m.d<0?'left':'right'}`;   // as seen from the pilot's own seat
 // a name can be shared by two pilots: prefer the ones the log line was about (ids)
 const byN=(n,side,ids)=>{const L=G.ships.filter(s=>s.name===n),M=side==null?L:L.filter(s=>s.side===side),P=M.length?M:L;return P.find(s=>(ids||[]).includes(s.id))||P[0]};
 // the first stress a player ever sees is explained, and stays 5 s
@@ -221,7 +221,7 @@ const WIDE=()=>innerWidth>=1200&&innerWidth>innerHeight*1.4;
 function sideMats(k){let e=$('bfside');const wide=WIDE();R.classList.toggle('bf-wide',wide);const on=wide||!!G&&(k==='target'||k==='fly'||k==='watch'||k==='sub'||k==='plan'&&!BF.sel)&&!PHN.pop;   // on a phone the pilot cards lie in the tray whenever the dial, the dice or the actions do not need it
   if(!on){if(e)e.hidden=true;return}
   if(!e){e=document.createElement('div');e.id='bfside';ov.appendChild(e);e.addEventListener('click',x=>{const c=x.target.closest('[data-card-ship]');if(c&&!(typeof tutOn==='function'&&tutOn()))PHN.openPop('info',c.dataset.cardShip)})}e.hidden=false;e.className=wide?'':'strip';if(!wide)e.style.maxHeight=(reserve()-(bar?bar.offsetHeight:90)-6)+'px',e.style.setProperty('--y',G.ships.filter(s=>s.side===me()).length),e.style.setProperty('--e',G.ships.filter(s=>s.side!==me()).length);
-  const k0=me(),card=s=>{const art=typeof paintedShip==='function'&&paintedShip(s),hp=Math.max(0,s.hull-hullDmg(s)),tk=[s.stress?tok('stress')+s.stress:'',s.focus?tok('focus')+s.focus:'',s.evade?tok('evade')+s.evade:'',s.cloak?'cloaked':'',s.tl&&ship(s.tl)?tok('lock')+esc(shortName(ship(s.tl))):''].filter(Boolean).join(' ');
+  const k0=me(),card=s=>{const art=typeof paintedShip==='function'&&paintedShip(s)||typeof shipArt==='function'&&shipArt(s),hp=Math.max(0,s.hull-hullDmg(s)),tk=[s.stress?tok('stress')+s.stress:'',s.focus?tok('focus')+s.focus:'',s.evade?tok('evade')+s.evade:'',s.cloak?'cloaked':'',s.tl&&ship(s.tl)?tok('lock')+esc(shortName(ship(s.tl))):''].filter(Boolean).join(' ');
     return `<button type="button" class="scard${s.alive?'':' dead'}${G.cur===s.id&&G.phase!=='plan'?' on':''}" data-card-ship="${s.id}" aria-label="${esc(s.name)}: open the ship card"><b>${esc(shortName(s))}</b>${wide&&art?`<img src="${art}" alt="">`:''}<span>${s.alive?`${tok('hull')}${hp}/${s.hull}${s.shMax?` ${tok('shield')}${s.sh}/${s.shMax}`:''}`:'destroyed'}</span><span>${die('hit','atk')}${primary(s)} ${die('evade','def')}${agility(s)} <small>skill ${psOf(s)}</small></span>${tk?`<span>${tk}</span>`:''}</button>`};
   const h=[k0,1-k0].map((k,i)=>`<section class="${i?'e':'y'}"><h3>${i?'Rival':mineS({side:k0})?'You':'Side 1'}</h3>${G.ships.filter(s=>s.side===k).map(card).join('')}</section>`).join('');if(e._h!==h){e._h=h;e.innerHTML=h}}
 function topLine(k){sideMats(k);if(!G||G.round<1){top.innerHTML='';top._h='';return}const k0=me();
@@ -244,7 +244,7 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
   if(BF.sel&&dialOn()){dialPlan(ship(BF.sel));return}
   if(BF.sel){const s=ship(BF.sel);const b=B(s),d=dialOf(s),sug=(UI.hints||(typeof tutStaged==='function'&&tutStaged()))?suggestDial(s):-1,pick=UI.draft[s.id];
     d.forEach((m,i)=>{const c=exColor(s,m).c;if(c==='r'&&s.stress)return;const tp=tplPoints(s,b,m,4);pathW(tp,'bfp '+c+(pick===i?' on':'')+(sug===i&&pick==null?' sug':''));
-      const p=finalPose(s,b,m);if(pick===i||(pick==null&&sug===i)||m.t==='K')ghostW(s,m,c+(pick===i?' on':''),pick===i);const om=offBoard(p,b),rk=rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,p).length>0}catch(e){}const it=item(mvLabel(m)+(sug===i?'<em class="st">★</em>':'')+(om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':'')+(aim?`<em class="tg">${SHOOT}</em>`:''),'bfm '+c+(pick===i?' on':'')+(sug===i?' sug':'')+(rk||offBoard(p,b)?' danger':''),{x:pick===i?p.x+leftOf(p.h).x*b*1.05:p.x,y:pick===i?p.y+leftOf(p.h).y*b*1.05:p.y,data:{bfm:i},label:mvWords(m)+(sug===i?', suggested':'')+(om?', leaves the mat: the ship is destroyed':rk?', hits an asteroid':'')+(aim?', ends with an enemy in your sights':''),relax:true});
+      const p=finalPose(s,b,m);if(pick===i||(pick==null&&sug===i)||m.t==='K'||m.t==='L')ghostW(s,m,c+(pick===i?' on':''),pick===i);const om=offBoard(p,b),rk=rockHits(s,m);let aim=false;try{aim=!rk&&!om&&inArcOf(s,p).length>0}catch(e){}const it=item(mvLabel(m)+(sug===i?'<em class="st">★</em>':'')+(om?'<em class="rk om">off mat!</em>':rk?'<em class="rk">!</em>':'')+(aim?`<em class="tg">${SHOOT}</em>`:''),'bfm '+c+(pick===i?' on':'')+(sug===i?' sug':'')+(rk||offBoard(p,b)?' danger':''),{x:pick===i?p.x+leftOf(p.h).x*b*1.05:p.x,y:pick===i?p.y+leftOf(p.h).y*b*1.05:p.y,data:{bfm:i},label:mvWords(m)+(sug===i?', suggested':'')+(om?', leaves the mat: the ship is destroyed':rk?', hits an asteroid':'')+(aim?', ends with an enemy in your sights':''),relax:true});
       if(sug===i&&(pick==null||(pick!==sug&&typeof tutStaged==='function'&&tutStaged())))BF.fingT=it.el});
     BF.mark[s.id]=GOLD;legend('<b class="g">●</b> easy <b class="r">●</b> hard · '+SHOOT+' enemy ahead · <b class="rk">!</b> rock · <b class="rk">off mat!</b> lost');
     setHint(pick==null?`Tap where ${esc(shortName(s))} flies`:all?'Ready? Tap <b>Fly</b>':'Tap your next ship')}
@@ -254,7 +254,7 @@ function planUI(){BF.seen=null;if(G.phase==='plan'&&UI.draftR!==G.round){UI.draf
 // ---- the secret dial: a grid of the moves (row = speed). Nothing is picked for you; a picked move is shown on the mat with what it gives and what it risks ----
 const AIM='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.2"/><path d="M8 1.5v4M8 10.5v4M1.5 8h4M10.5 8h4"/></svg>';   // a rival would be in my arc: gold, like the arc and the outline on the mat
 function dialOn(){return !/[?&]dial=0/.test(location.search||'')&&!(typeof tutOn==='function'&&tutOn())&&!(typeof tutStaged==='function'&&tutStaged())}
-function dialList(s){const dk=m=>m.s*10+(m.t==='K'?5:m.t==='S'?2:m.t==='B'?(m.d<0?1:3):(m.d<0?0:4));return dialOf(s).map((m,i)=>({m,i,no:exColor(s,m).c==='r'&&!!s.stress||!dialOK(s,m)})).sort((a,b)=>dk(a.m)-dk(b.m))}
+function dialList(s){const dk=m=>m.s*10+(m.t==='L'?(m.d<0?-1:6):m.t==='K'?5:m.t==='S'?2:m.t==='B'?(m.d<0?1:3):(m.d<0?0:4));return dialOf(s).map((m,i)=>({m,i,no:exColor(s,m).c==='r'&&!!s.stress||!dialOK(s,m)})).sort((a,b)=>dk(a.m)-dk(b.m))}
 function dialPick(i){UI.draft[BF.sel]=i;sfx('click');try{GX.buzz(8)}catch(e){}render()}
 function dialEl(){if(BF.dial)return BF.dial;const el=document.createElement('div');el.id='bfdial';el.hidden=true;el.innerHTML='<div class="dwin" aria-live="polite"></div><div class="dface"></div>';ov.appendChild(el);BF.dial=el;
   el.querySelector('.dface').addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.ditem');if(!it||!BF.sel||!BF.dlist)return;const o=BF.dlist[+it.dataset.k];if(o.no&&!dialOK(ship(BF.sel),o.m)){el.querySelector('.dwd').innerHTML='<b class="bad">Drive out: speed 1 or 2</b><span>It is repaired in round 5.</span>';return}if(o.no){el.querySelector('.dwd').innerHTML=`<b class="bad">Stressed: no red moves</b><span>Fly a green move first.</span>`;return}dialPick(o.i)});return el}
@@ -265,8 +265,8 @@ function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,
   return [rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?['ok',`Shot at ${shortName(a[0].e)}, range ${a[0].rg}`]:['',noShotWhy(s,p)],
     c==='r'?['bad','Hard move: stress, no action']:c==='g'&&s.stress?['ok','Easy move: clears stress']:t.length?['bad',t.length>1?t.length+' rivals can shoot you':shortName(t[0].e)+' can shoot you']:['ok','No rival can shoot you']]}
 function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dialEl(),face=el.querySelector('.dface'),key=G.round+'|'+s.id+':'+L.map(o=>o.i+(o.no?'x':'')).join(',')+'@'+[s,...enemiesOf(s),...G.rocks].map(o=>o.x.toFixed(0)+','+o.y.toFixed(0)+','+(o.h||0).toFixed(2)).join(';')+G.seed;BF.dlist=L;
-  if(BF.dkey!==key){BF.dkey=key;const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
-      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5)};grid-row:${1+top-m.s}">${mvLabel(m)}${rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',L.some(o=>o.m.t==='K'))}
+  if(BF.dkey!==key){BF.dkey=key;/* loops sit at the outer ends, left and right; the K-turn shares the right end */const lp=L.some(o=>o.m.t==='L'),dcol=m=>m.t==='L'?(m.d<0?1:7):(lp?1:0)+(m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5));const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
+      return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-m.s}">${mvLabel(m)}${rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp)}
   face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
   el.hidden=false;const m=pick!=null&&dialOf(s)[pick];
   el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>${esc(mvWords(m))}</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> danger</span><span>${s.stress?'Stressed: only green moves clear it':Math.abs(shipDeg(s))>45?'Left and right as the pilot sees them':'The rivals will move too'}</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Set ✓</button>`;
@@ -276,7 +276,7 @@ function actionUI(s){if(!s)return;BF.mark[s.id]=GOLD;const acts=actionsFor(s);co
   if(BF.sub){const a=BF.sub;setHint(a.a==='TL'?'Tap the enemy to lock on':'Tap where to go');
     if(a.targets)a.targets.forEach(id=>{const t=ship(id);const it=item(`<span>${tok('lock')}</span><i>Lock</i>`,'bftgt lock',{ship:id,data:{bfarg:id},label:'Lock onto '+t.name});finger(it.el)});
     if(a.opts&&a.opts[0]&&a.opts[0].sh!=null){const r=rollUI(kit,s,a.opts,o=>{const i=a.opts.indexOf(o);BF.sub=null;forget();uiAct({act:'action',a2:a.a,arg:i})});setBtns(`<button class="btn" data-bf="back">◀ Back</button>`+r.html);r.on();return}
-    if(a.opts)a.opts.forEach((o,i)=>{const p=o.p||(o.m?finalPose(s,B(s),o.m):null);if(!p)return;pathW(corners(p,B(s)).concat([corners(p,B(s))[0]]),'bfp ghost');const it=item(a.a==='BR'||a.a==='EH'?(o.dir<0?'⇠':'⇢'):'⇑','bfm w',{x:p.x,y:p.y,data:{bfarg:i},label:actLabel(a,o),relax:true});if(i===0)finger(it.el)});
+    if(a.opts)a.opts.forEach((o,i)=>{const p=o.p||(o.m?finalPose(s,B(s),o.m):null);if(!p)return;pathW(corners(p,B(s)).concat([corners(p,B(s))[0]]),'bfp ghost');const it=item(a.a==='BR'||a.a==='EH'?(o.dir<0?'⇠':'⇢'):a.a==='SA'?mvLabel(o.m):'⇑','bfm '+(a.a==='SA'?exColor(s,o.m).c:'w'),{x:p.x,y:p.y,data:{bfarg:i},label:actLabel(a,o),relax:true});if(i===0)finger(it.el)});
     setBtns(`<button class="btn" data-bf="back">◀ Back</button>`);return}
   setHint(`${esc(teamTag(s.side,s))}Pick an action for ${esc(shortName(s))}`);
   setBtns(acts.concat({a:'skip',l:'Skip'}).map(a=>{const ic=ACT_ICO[a.a]||(/^RP\d/.test(a.a)?tok('hull'):'★'),w=ACT_W[a.a]||(/^RP\d/.test(a.a)?'Repair':String(a.l||a.a).split(/[ :]/)[0]),g=a.a==='F'?`eyes become ${inArcOf(s).length?'hits':'dodges'}`:ACT_G[a.a]||'';
@@ -288,7 +288,8 @@ function targetUI(s){if(!s)return;BF.mark[s.id]=GOLD;try{rangeBands(s)}catch(e){
   for(const o of opts){const j=per[o.d.id]=(per[o.d.id]||0)+1;
     const it=item(`<span>Shoot</span><i>${o.n}${die('hit','atk')}<small>vs</small>${o.m}${die('evade','def')}</i>${o.w.k!=='P'?`<em>${esc(o.w.n.split(' ')[0])}</em>`:''}`,'bftgt'+(o===best?' rec':''),{ship:o.d.id,dy:-1.35-1.05*(j-1),data:{bfw:o.w.k,bft:o.d.id},label:`Shoot ${o.d.name}: ${o.n} attack dice against ${o.m} defence`});if(o===best)finger(it.el)}
   const sc=G.ms?scanTargets(s):[];for(const id of sc){const t=G.sats.find(t=>t.id===id),it=item('<span>Scan</span><i><small>satellite</small></i>','bftgt rec',{x:t.x,y:t.y,data:{bfw:'scan',bft:id},label:'Scan the satellite instead of shooting'});finger(it.el)}
-  setHint(esc(teamTag(s.side,s))+(sc.length?'Scan the satellite, or shoot':opts.length?`${esc(shortName(s))}: tap a glowing enemy to shoot`:'No enemy in your arc'));
+  const fd=feedTargets(s);for(const id of fd){const j=per[id]=(per[id]||0)+1;item('<span>Feedback</span><i><small>1 damage each</small></i>','bftgt',{ship:id,dy:-1.35-1.05*(j-1),data:{bfw:'feedback',bft:id},label:`Feedback Rig: ${ship(id).name} and this ship suffer 1 damage each`})}
+  setHint(esc(teamTag(s.side,s))+(!opts.length&&fd.length?'Burn it with the rig, or hold':sc.length?'Scan the satellite, or shoot':opts.length?`${esc(shortName(s))}: tap a glowing enemy to shoot`:'No enemy in your arc'));
   setBtns(`<button class="btn" data-act="fire" data-w="skip">Hold fire</button>`)}
 // the dice tray: a die tumbles only when it is rolled (or rerolled), then rests; the sum under it appears once the dice are still
 const DW={hit:'hit',crit:'crit',focus:'eye',evade:'dodge'};
@@ -369,7 +370,7 @@ function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq
   if(ds.bfw!=null){uiAct({act:'fire',w:ds.bfw,t:ds.bft});return}
   if(ds.bfq!=null){uiAct({act:'ask',k:ds.bfq});return}}
 function lockIn(){const ps=planSide();const dials={};planShips(ps).forEach(s=>dials[s.id]=UI.draft[s.id]);UI.pass=sharedScreen()?passKey():null;sfx('token');uiAct({act:'dials',dials});render()}
-function selShip(id){const s=ship(id);if(!s||!s.alive||G.phase!=='plan'||planSide()<0||s.side!==planSide())return;tapFrame();BF.selAt=performance.now();BF.sel=BF.sel===id&&UI.draft[id]!=null?null:id;UI.sel=id;sfx('click');render()}
+function selShip(id){const s=ship(id);if(!s||!s.alive||G.phase!=='plan'||planSide()<0||!planShips(planSide()).includes(s))return;tapFrame();BF.selAt=performance.now();BF.sel=BF.sel===id&&UI.draft[id]!=null?null:id;UI.sel=id;sfx('click');render()}
 // a tap on the board itself (a ship, or empty space)
 PHN.tapBF=function(e){if(!BF.on||!G)return false;if(ctx()==='setup'){const g=ground(e.clientX,e.clientY);if(g)placeTap(g);return true}if(performance.now()-(BF.pdSup||0)<400)return true;if(typeof tutOn==='function'&&tutOn())return true;const r=V3.r.domElement.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
   if(UI.hold){if(BF.holdT){clearTimeout(BF.holdT);BF.holdT=0}releaseHold();return true}
@@ -377,7 +378,7 @@ PHN.tapBF=function(e){if(!BF.on||!G)return false;if(ctx()==='setup'){const g=gro
   if(BF.sel&&dialOn()&&ctx()==='plan'){const s=ship(BF.sel),me0=px(s.x,s.y,1.2);let g=null,gd=34;for(const o of dialList(s).filter(o=>!o.no)){const e=finalPose(s,B(s),o.m),q=px(e.x,e.y,.5),d=Math.hypot(q[0]-x,q[1]-y);if(d<gd){gd=d;g=o}}if(g&&Math.hypot(me0[0]-x,me0[1]-y)>gd){BF.selAt=performance.now();dialPick(g.i);return true}}   // tap where a move ends: the same as its key on the dial
   let best=null,bd=1e9;for(const s of alive()){const p=px(s.x,s.y,1.2);const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<Math.max(30,shipR(s)*1.4)&&dd<bd){bd=dd;best=s}}
   const k=ctx();
-  if(best){if(k==='plan'&&best.side===planSide()){selShip(best.id);return true}
+  if(best){if(k==='plan'&&planSide()>=0&&planShips(planSide()).includes(best)){selShip(best.id);return true}
     if(k==='target'){const w=weaponsFor(ship(G.cur)).find(w=>w.k==='P'&&w.targets.some(t=>t.id===best.id))||weaponsFor(ship(G.cur)).find(w=>w.targets.some(t=>t.id===best.id));if(w){uiAct({act:'fire',w:w.k,t:best.id});return true}}
     if(k==='sub'&&BF.sub&&BF.sub.targets&&BF.sub.targets.includes(best.id)){const a=BF.sub;BF.sub=null;uiAct({act:'action',a2:a.a,arg:best.id});return true}
     PHN.openPop('info',best.id);return true}

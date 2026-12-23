@@ -200,6 +200,7 @@ html body .win.small { font-size: 18px !important; }
 .btn[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn.big { display: block; margin: 14px auto 0; font-size: 20px; padding: 0 26px; background: var(--go); color: #fff; border-color: #8f3d22; }
 .mrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #d8c9a8; flex-wrap: wrap; }
+html #gxr#gxr.gxr { background: rgba(72,56,88,.55); }
 /* in the rules book (gx-rules) the cards and Sleepers keep their own ink */
 #gxr#gxr .card .num { color: var(--dk); }
 #gxr#gxr .card .num, #gxr#gxr .eternal .curse b, #gxr#gxr .plaque .rt { text-align: center; }
@@ -299,6 +300,7 @@ body[data-back=gold] :is(.card.back, .pile) { background: #a8782a; }
 .gxc-sheet, .gxc-scene, .gxc-boss, .gxc-res { background: var(--page); border: 5px solid var(--frame); border-radius: 20px; box-shadow: 0 12px 40px rgba(60,40,60,.45); }
 .gxc-btn { border-color: var(--frame); background: var(--paper); } .gxc-btn.go { background: var(--go); border-color: #8f3d22; box-shadow: 0 3px 0 #8f3d22; }
 .gxc-toast { background: var(--plum); }
+.gxc-pt img { object-position: 50% 45%; }
 .gxc-map { padding-top: 8px; } .gxc-node.locked .gxc-disc { filter: none; opacity: 1; background-color: #7f7893; }
 .gxc-pt { border-color: var(--paper); box-shadow: 0 0 0 3px var(--frame); }
 .gxc-disc { background-image: none !important; }
@@ -307,6 +309,7 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
   .gxc-map-on .gxc-screen { max-width: 94vw; }
   .gxc-path { max-width: 90vw; }
 }
+@media (min-width: 1600px) and (min-height: 860px) { .gxc { zoom: 1.4; } .gxc-map-on .gxc-screen { max-width: 67vw; } .gxc-path { max-width: 64vw; } }
 .gxc-lab { color: #1a1008; background: rgba(255, 250, 240, .95); border-radius: 6px; padding: 1px 6px; }
 .gxc-map { display: flex; flex-direction: column; }
 .gxc-path { margin-top: auto; margin-bottom: auto; flex: none; }
@@ -405,4 +408,6 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .edj-ch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .edj-ch .btn { min-height: 46px; display: flex; gap: 8px; align-items: center; text-align: left; padding: 4px 10px; line-height: 1.1; } .edj-ch .btn[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .slist .rv5 { padding-top: 4px; }
 .eternal.woke .curse.once { display: none; } .port .eternal.woke .curse.good b { font-size: 0; } .port .eternal.woke .curse.good b::after { content: '✓'; font-size: calc(16px * var(--tz, 1)); }
-.win.setup .btn.big { position: sticky; bottom: -4px; width: 100%; margin: 14px 0 0; box-shadow: 0 10px 0 8px #fdf5e4; }
+.win.setup .btn.big { position: sticky; bottom: -4px; width: 100%; margin: 40px 0 0; box-shadow: 0 0 0 8px #fdf5e4, 0 10px 0 8px #fdf5e4; }
+/* the list fades out above the fixed Play button, so it reads as going on; at its end nothing lies under the fade */
+.win.setup .btn.big::before { content: ''; position: absolute; left: -10px; right: -10px; bottom: calc(100% + 2px); height: 40px; background: linear-gradient(rgba(253,245,228,0), #fdf5e4 85%); pointer-events: none; }

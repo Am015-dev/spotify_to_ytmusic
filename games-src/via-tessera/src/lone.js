@@ -28,9 +28,6 @@ L.stacks = function (G) {
   s[1][find(s[1], 'pref')] = two(0); s[1][find(s[1], 'arch')] = two(1); s[2][find(s[2], 'merc')] = two(2);
   return s;
 };
-var hand0 = VTD.HAND, stacks0 = VTD.STACKS;
-VTD.HAND = function (G, seat) { return G.lone ? L.hand(G, seat) : hand0(G, seat); };
-VTD.STACKS = function (G) { return G.lone ? L.stacks(G) : stacks0(G); };
 var DOWN = ['cloth', 'wine', 'tool', 'food', 'brick'];
 
 // E = what the engine lends: gain, lg, addHouse, triggerEnd, routesAt, toSquares, refill, finishTurn, settle
@@ -50,6 +47,7 @@ L.make = function (VT, E) {
       opts.sort(function (a, b) { return b.v - a.v || (a.cid < b.cid ? -1 : 1); }); var a = opts[0], b2 = a && opts.filter(function (o) { return o.c !== a.c && o.cid !== a.cid && o.r !== a.r; })[0];
       if (a) { a.c.at = { r: a.r }; E.addHouse(G, me, a.cid); } if (b2) { b2.c.at = { r: b2.r }; if (lv.adv > 1) E.addHouse(G, me, b2.cid); }
     }
+    if (D.M.TRACK) S1.at = { tr: 0 };
     G.pl.forEach(function (q, i) { if (i < G.np) q.pts = G.lone.start; });
   };
   L.points = function (G, n) {
@@ -60,8 +58,8 @@ L.make = function (VT, E) {
   function best(G) { if (G.salt && cityFor(G, 'salt')) return 'salt'; var s = bot(G).disc.map(function (id) { return D.CARDS[id].spec; }); return DOWN.filter(function (g) { return s.indexOf(g) >= 0; })[0] || 'brick'; }
   // every city he could build in: the piece, the line and the steps it takes
   function reachable(G) {
-    var me = G.np, p = bot(G), st = VT.steps(p), out = {}, add = function (cid, k, r, d) { if (G.city[cid] && G.city[cid].h.indexOf(me) < 0 && (!out[cid] || d < out[cid].d)) out[cid] = { k: k, r: r, d: d }; };
-    p.cols.forEach(function (c, k) { if (!c.at || c.at.w || c.at.q) return; if (c.at.r != null) [VT.ROUTE[c.at.r].a, VT.ROUTE[c.at.r].b].forEach(function (cid) { add(cid, k, null, 0); }); var r = VT.reach(G, me, k, st); for (var id in r) [VT.ROUTE[id].a, VT.ROUTE[id].b].forEach(function (cid) { add(cid, k, id, r[id]); }); });
+    var me = G.np, p = bot(G), st = VT.steps(p), out = {}, add = function (cid, k, r, d) { if (G.city[cid] && G.city[cid].h.indexOf(me) < 0 && VT.stage(G, VT.CITY[cid].p) < 3 && VT.CITY[cid].site == null && (!out[cid] || d < out[cid].d)) out[cid] = { k: k, r: r, d: d }; };
+    p.cols.forEach(function (c, k) { if (!c.at || c.at.w || c.at.q || c.at.tr != null) return; if (c.at.r != null) [VT.ROUTE[c.at.r].a, VT.ROUTE[c.at.r].b].forEach(function (cid) { add(cid, k, null, 0); }); var r = VT.reach(G, me, k, st); for (var id in r) [VT.ROUTE[id].a, VT.ROUTE[id].b].forEach(function (cid) { add(cid, k, id, r[id]); }); });
     return out;
   }
   function cityFor(G, g) {
@@ -74,12 +72,19 @@ L.make = function (VT, E) {
   // a house in a city of good g, else the next lower good, after brick cloth. Returns the city, or null (then he sets a cart or ship)
   function build(G, g, noCrew) {
     var p = bot(G), me = G.np, i = g === 'salt' ? 0 : DOWN.indexOf(g), hit = g === 'salt' ? cityFor(G, 'salt') : null, k = 0;
-    if (p.houses.length + p.track.length >= D.HOUSES && p.track.length) p.track.pop();   // supply empty: the far end of the points track
-    if (p.houses.length >= D.HOUSES) return null;
+    if (VT.built(p) + p.track.length >= D.HOUSES && p.track.length) p.track.pop();   // supply empty: the far end of the points track
+    if (VT.built(p) >= D.HOUSES) return null;
     for (; !hit && k < 5; k++) hit = cityFor(G, DOWN[(i + k) % 5]);
     if (!hit) { if (!noCrew) crew(G, roll(G, 'crew')); return null; }
     if (hit.by.r != null) p.cols[hit.by.k].at = { r: hit.by.r };
-    G.nemo.at.push(hit.c); say(G, 'builds in ' + VT.CITY[hit.c].n); E.addHouse(G, me, hit.c); E.toSquares(G, me); return hit.c;
+    G.nemo.at.push(hit.c); say(G, 'builds in ' + VT.CITY[hit.c].n); E.addHouse(G, me, hit.c); E.toSquares(G, me); shipOn(G); return hit.c;
+  }
+  // Seven Quarters: with every house his foremost ship sails on: Kartara, Atenara, then the last space, where he scores his best patron
+  function shipOn(G) {
+    if (!D.M.TRACK) return; var p = bot(G), me = G.np, stops = D.M.TRACK.map(function (s, i) { return s.s || s.god ? i : -1; }).filter(function (i) { return i > 0; }), s = p.cols.filter(function (c) { return c.at && c.at.tr != null && c.at.tr < stops[2]; }).sort(function (a, b) { return b.at.tr - a.at.tr; })[0]; if (!s) return;
+    var to = stops.filter(function (i) { return i > s.at.tr; })[0], sp = D.M.TRACK[to]; s.at = { tr: to }; say(G, 'sails to ' + sp.n);
+    if (sp.god) { var g = VT.godMoves(G, me).sort(function (a, b) { return b.pts - a.pts; })[0]; if (g) { p.marks = (p.marks || []).concat(g.id); p.byz = (p.byz || 0) + g.pts; say(G, 'scores ' + g.pts + ' points there'); if (VT.built(p) >= D.HOUSES) E.triggerEnd(G, me, 'placed the last house'); } }
+    else if (L.LEVELS[G.lone.lvl].adv || L.LEVELS[G.lone.lvl].track) { var v = die(G, 'buy'), c = sp.s.filter(function (id) { return G.city[id].g === v && G.city[id].h.indexOf(me) < 0; })[0]; if (c && VT.built(p) + p.track.length < D.HOUSES) { say(G, 'builds there'); E.addHouse(G, me, c); } }
   }
   function crew(G, v) {
     var p = bot(G); if (v === 1) { card(G, 1); return; }
@@ -87,7 +92,7 @@ L.make = function (VT, E) {
     var spot = D.M.SAIL ? p.houses.filter(function (x) { return E.routesAt(x, c.t === 'L' ? 'land' : 'sea').length; })[0] : D.START[c.t][0];
     if (c.t === 'S' && D.M.INC) { var red = p.houses.filter(function (x) { return D.M.INC.indexOf(VT.CITY[x].p) >= 0 && E.routesAt(x, 'sea').length; })[0]; if (red && !p.cols.some(function (x) { return x.at && x.at.q === 'incense'; })) spot = red; }
     if (!spot) { card(G, 1); return; }
-    c.at = { c: spot }; G.nemo.at.push(spot); say(G, 'sends a new ' + (c.t === 'L' ? 'cart' : 'ship') + ' from ' + VT.CITY[spot].n);
+    c.at = D.M.TRACK && c.t === 'S' ? { tr: 0 } : { c: spot }; G.nemo.at.push(spot); say(G, 'sends a new ' + (c.t === 'L' ? 'cart' : 'ship') + ' from ' + VT.CITY[spot].n);
   }
   function card(G, pos) {
     var p = bot(G), i = G.disp[pos - 1] != null ? pos - 1 : G.disp.findIndex(function (x) { return x != null; });
@@ -98,10 +103,11 @@ L.make = function (VT, E) {
   function die(G, d) { var v = roll(G, d); return v === 'best' ? best(G) : v; }
   function region(G, cid) {   // after the Trader: the region of his new house produces, or all markers come back
     var pid = VT.CITY[cid].p, pv = G.prov[pid], off = 0; for (var k in G.prov) if (!G.prov[k].up) off++;
+    if (VT.stage(G, pid) > 3) return;
     if (pv.up) {
       D.CITIES.forEach(function (c) { if (c.p === pid && G.city[c.id]) G.city[c.id].h.forEach(function (o) { if (o < G.np) E.gain(G, o, G.city[c.id].g, 1); }); });
       if (G.mk) { bot(G).fish += pv.f; pv.f = 0; pv.up = false; } else if (!pv.any) pv.up = false; say(G, 'makes ' + E.provName(pid) + ' produce');
-    } else if (off >= 3) { for (var q in G.prov) { var x = G.prov[q]; if (G.mk) { if (!x.f) x.f = 1; } else if (x.any) x.g = null; x.up = true; } say(G, 'turns all region markers back'); }
+    } else if (off >= 3) { for (var q in G.prov) { var x = G.prov[q]; if (VT.stage(G, q) > 3) continue; if (G.mk) { if (!x.f && !x.ash) x.f = 1; } else if (x.any) x.g = null; x.up = true; } say(G, 'turns all region markers back'); }
   }
   // the answer to a card: a list of steps; a step with a die may be asked about first (veto, third player only)
   L.plan = function (G) {
@@ -110,7 +116,7 @@ L.make = function (VT, E) {
     if (a === 'arch') return [{ k: 'card', die: 'card' }]; if (a === 'merc') return [{ k: 'trade', die: 'trade' }];
     if (a === 'duo' && c.two) return [{ k: 'pts', n: 2 }];
     if (a === 'sen' || a === 'cons' || a === 'duo' || a === 'procon') return [{ k: 'build', die: 'buy' }];
-    if (a === 'trib') return [{ k: 'best' }, { k: 'crew', die: 'crew' }];
+    if (a === 'trib') return (D.M.VOLC ? [{ k: 'volc' }] : []).concat({ k: 'best' }, { k: 'crew', die: 'crew' });
     if (a === 'colo') return r.k === 'place' ? [{ k: 'crew', die: 'crew' }] : [{ k: 'pts', n: 2 }];
     if (a === 'spec') return [{ k: 'pts', n: 3 }];
     return [];
@@ -121,7 +127,7 @@ L.make = function (VT, E) {
       var s = G.rq[0]; if (s.die && s.v == null) s.v = roll(G, s.die);
       if (s.die && G.lone.mode === 'third') { s.ask = s.ask || []; var who = [0, 1].filter(function (i) { return G.pl[i].veto && s.ask.indexOf(i) < 0; })[0]; if (who != null) { G.act = who; G.pend = { h: 'veto', die: s.die, v: s.v }; return G; } }
       G.rq.shift(); var v = s.v === 'best' ? best(G) : s.v;
-      if (s.k === 'pts') L.points(G, s.n); else if (s.k === 'card') card(G, v); else if (s.k === 'crew') crew(G, v); else if (s.k === 'best') build(G, best(G)); else { var at = build(G, v); if (s.k === 'trade' && at) region(G, at); }
+      if (s.k === 'volc') { E.drawVolcano(G, G.np); say(G, 'draws a volcano tile'); } else if (s.k === 'pts') L.points(G, s.n); else if (s.k === 'card') card(G, v); else if (s.k === 'crew') crew(G, v); else if (s.k === 'best') build(G, best(G)); else { var at = build(G, v); if (s.k === 'trade' && at) region(G, at); }
     }
     G.rq = null; G.re = null; G.act = null; G.pend = null; if (!G.nemo.txt.length) say(G, 'does nothing');
     E.settle(G); return E.finishTurn(G);

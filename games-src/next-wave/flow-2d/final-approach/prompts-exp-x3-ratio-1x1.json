@@ -1,0 +1,33 @@
+{
+ "box": "x3",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Hand-painted gouache illustration for a cosy cockpit game, chunky soft shapes with a slightly wobbly dark navy outline, matte paper grain, rich but warm colours (teal panel, warm cream highlights, blue and orange crew colours), gentle rim light, soft drop shadow, crisp and readable at very small sizes, simple silhouettes, no text, no numbers.",
+ "wired": true,
+ "cards": [
+  [
+   "exp-x3-bell",
+   "Hand-painted gouache illustration for a cosy cockpit game, chunky soft shapes with a slightly wobbly dark navy outline, matte paper grain, rich but warm colours (teal panel, warm cream highlights, blue and orange crew colours), gentle rim light, soft drop shadow, crisp and readable at very small sizes, simple silhouettes, no text, no numbers. a single red alarm bell sign for a cockpit panel, the bell ringing, plain flat white background, no text in the picture"
+  ],
+  [
+   "exp-x3-mute",
+   "Hand-painted gouache illustration for a cosy cockpit game, chunky soft shapes with a slightly wobbly dark navy outline, matte paper grain, rich but warm colours (teal panel, warm cream highlights, blue and orange crew colours), gentle rim light, soft drop shadow, crisp and readable at very small sizes, simple silhouettes, no text, no numbers. a single sign: a loudspeaker crossed out, plain flat white background, no text in the picture"
+  ],
+  [
+   "exp-x3-waves",
+   "Hand-painted gouache illustration for a cosy cockpit game, chunky soft shapes with a slightly wobbly dark navy outline, matte paper grain, rich but warm colours (teal panel, warm cream highlights, blue and orange crew colours), gentle rim light, soft drop shadow, crisp and readable at very small sizes, simple silhouettes, no text, no numbers. a single weather sign: three rough wind waves, plain flat white background, no text in the picture"
+  ],
+  [
+   "exp-x3-fog",
+   "Hand-painted gouache illustration for a cosy cockpit game, chunky soft shapes with a slightly wobbly dark navy outline, matte paper grain, rich but warm colours (teal panel, warm cream highlights, blue and orange crew colours), gentle rim light, soft drop shadow, crisp and readable at very small sizes, simple silhouettes, no text, no numbers. a single weather sign: an eye crossed out by a band of fog, plain flat white background, no text in the picture"
+  ],
+  [
+   "exp-x3-penguin",
+   "Hand-painted gouache illustration for a cosy cockpit game, chunky soft shapes with a slightly wobbly dark navy outline, matte paper grain, rich but warm colours (teal panel, warm cream highlights, blue and orange crew colours), gentle rim light, soft drop shadow, crisp and readable at very small sizes, simple silhouettes, no text, no numbers. a single small penguin standing upright, seen from above at a slight angle, plain flat white background, no text in the picture"
+  ]
+ ],
+ "skipped": [
+  "alarm board and tokens: the number and the colour of the die must stay sharp, drawn by the game; the bell picture is used on closed tokens",
+  "strips and altitude tracks: drawn by the game"
+ ]
+}

@@ -12,8 +12,8 @@ Each box gets its own switch, off by default. Full item list and states: `covera
 | Start at 6000 ft with a reroll token | exception | P7 red starts at 5000 ft, so no starting reroll and one round less |
 | Engines are mandatory and move the plane | replaces | P5: engine spaces blocked, each player rolls 4 and plays 3, track and altitude each advance 1 at the end of every round, icy-runway brakes used |
 
-Strip spaces (airport included): P1 7, P2 8, P3 8, P4 8, P5 7, P6 6, P7 6. Planes, traffic and turn marks are on the publisher's printable sheet; not transcribed yet.
-P4 and P5 also appear as Q10 and Q5 in x3; compare strips before building both.
+Strip spaces (airport included): P1 7, P2 8, P3 8, P4 8, P5 7, P6 6, P7 6. Planes, traffic and turn marks are read space by space from the publisher's printable sheet (22 Dec): `game/src/boxes.js`.
+P4 and P5 also appear as Q10 and Q5 in x3: P4 has other planes there (one more at the airport and one space before it), P5 looks the same where it is visible.
 
 - Flight x1 P1 (yellow): ice; ability cards 2
 - Flight x1 P1 (black): fuel + ice; ability cards 1
@@ -69,7 +69,7 @@ P4 and P5 also appear as Q10 and Q5 in x3; compare strips before building both.
 | Rounds with symbols on altitude tracks A to D, and their reroll rows | replaces | which rounds carry turbulence / bad visibility |
 | Approach strip contents of the 10 new airports | adds | planes, traffic icons, turns, alarm and total trust symbols |
 
-Alarm reset dice: flaps blue 4, co-pilot radio blue 6, concentration 1 (either), landing gear orange 3, pilot radio orange 5, brakes orange (number not legible; photograph the token).
+Alarm reset dice: flaps blue 4, co-pilot radio blue 6, concentration 1 (either), landing gear orange 3, pilot radio orange 5, brakes orange 2.
 
 - Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1
 - Flight x3 Q2 (green): alarms; ability cards 1
@@ -97,3 +97,15 @@ Alarm reset dice: flaps blue 4, co-pilot radio blue 6, concentration 1 (either),
 - Turbulence + bad visibility, alarms + concentration, stuck gear + alarms: rows above.
 - Start at 5000 combines with trainee, fuel, real time and the lettered tracks as listed per flight.
 - The books give no rule for mixing boxes beyond the flight cards.
+
+## What is public for x3, and what is ours (22 Dec)
+| Thing | Read from pictures | Ours, because the rest is hidden behind other pieces |
+|---|---|---|
+| Altitude tracks | A complete (bad visibility at 4000, 3000, 2000, 1000; rerolls at 6000 and 2000); three rows of B, C or D: 5000 turbulence, 3000 both, 2000 bad visibility with a reroll | the other rows of B, C, D |
+| Strips Q6 yellow, Q7 yellow, Q7 red | complete | nothing |
+| Strips Q1 green, Q2 green, Q3 green, Q4 yellow, Q9 yellow, Q10 red | airport end, flags and tabs as far as visible | the hidden spaces |
+| Strips Q5 (both), Q8 yellow | visible end equals the x1 strip of the same airport | rest taken from the x1 strip |
+| Strips Q1 black, Q2 red, Q3 red, Q4 black, Q6 red, Q8 red, Q9 black, Q10 black | nothing (back sides) | the whole side |
+
+Our rulings where the book is silent: a die on an alarm token counts as a placed die for turbulence and bad visibility; trainee tokens and the cross-check die cannot reset an alarm;
+with both weathers nothing is rolled again once no waiting die is left; a flight with penguins has 6 tokens instead of 12.

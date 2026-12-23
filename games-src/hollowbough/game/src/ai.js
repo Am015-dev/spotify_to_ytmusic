@@ -371,6 +371,6 @@ function rank(G, seat) {
   if (wm.length !== ms.length || ms.length > 60) return [];
   return rankMoves(W0, seat, wm).map((r, i) => ({ m: ms[i], v: r.v, W: r.W }));
 }
-HB.AI = { hintNoise: 1.2, choose, step, rank, world, V, mkRng, seedOf, quickQ, chooseEasy, chooseNormal, chooseHard };
+HB.AI = { hintNoise: 1.6, choose, step, rank, world, V, mkRng, seedOf, quickQ, chooseEasy, chooseNormal, chooseHard };
 if (typeof module === 'object' && module.exports) module.exports = HB.AI;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
