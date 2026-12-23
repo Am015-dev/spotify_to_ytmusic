@@ -1,4 +1,40 @@
 {
  "slug": "cauldron-fair",
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "commit": "da680140",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 296,
+   "far": 1,
+   "worst": 739,
+   "jumps": 47,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 165,
+   "far": 0,
+   "worst": 350,
+   "jumps": 49,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0,
+  "right": 10,
+  "who": "another AI that had seen neither the game nor its rules, not a person; the first read 9 of 10, the shop line was reworded after the measurement and a second stranger read it right"
+ },
+ "emptyTouch": 15.7,
+ "random": {
+  "games": 200,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 51,
+  "empty": 9.2,
+  "decisions": 13476
+ }
 }

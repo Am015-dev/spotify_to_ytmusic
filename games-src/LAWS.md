@@ -4,7 +4,7 @@ yes = measured and kept. Everything else says what breaks it.
 
 | Game | 1 The eye stays | 2 Always clear what next | 3 Random taps lose | 4 Nothing missing |
 |---|---|---|---|---|
-| cauldron-fair | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
+| cauldron-fair | laptop: 1 jumps over 700 px, median 296 px | **yes** | **yes** | **yes** |
 | crown-city-smash | laptop: 1 jumps over 700 px, median 294 px; phone: 1 jumps over 362 px, median 124 px | not measured (10 pictures shown to a stranger) | touches without a choice: 35.2 % (under 25) | **yes** |
 | doorkick-dungeon | laptop: 4 jumps over 700 px, median 319 px; phone: 5 jumps over 362 px, median 167 px | stranger right 7 of 10 | **yes** | **yes** |
 | emberclimb | phone: 0 jumps over 362 px, median 200 px | stranger right 9 of 10 | **yes** | **yes** |
@@ -13,7 +13,7 @@ yes = measured and kept. Everything else says what breaks it.
 | gloamwar | laptop: 12 jumps over 700 px, median 372 px; phone: 8 jumps over 362 px, median 191 px | stranger right 9 of 10 | **yes** | **yes** |
 | hoardbreakers | laptop: 5 jumps over 700 px, median 428 px; phone: 3 jumps over 362 px, median 147 px | stranger right 9 of 10; 4 of 70 waits without a clear line or a lit thing | **yes** | box "Duskholm (box B)" half built: write offered true or false |
 | hollowbough | laptop: 28 jumps over 700 px, median 724 px; phone: 36 jumps over 362 px, median 312 px | stranger right 9 of 10; 31 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
-| kaiten-kitchen | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
+| kaiten-kitchen | **yes** | **yes** | **yes** | **yes** |
 | lantern-dive | **yes** | stranger right 9 of 10 | random taps win on Normal: 11.9 % (under 10) | **yes** |
 | meadowfold | laptop: 5 jumps over 700 px, median 345 px; phone: 7 jumps over 362 px, median 244 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | nebula-aces | laptop: 3 jumps over 700 px, median 270 px; phone: 1 jumps over 362 px, median 166 px | 1 of 70 waits without a clear line or a lit thing | **yes** | **yes** |
