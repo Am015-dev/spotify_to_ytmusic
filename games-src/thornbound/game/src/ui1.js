@@ -65,7 +65,7 @@ function cardSpec(id,opt){opt=opt||{};
   const spec={faction:f,title:brm&&bk>=50?'Bid seed':i.name,value:i.kind==='hq'?null:i.strength,cost:i.cost>0?i.cost:null,type:i.kind==='hq'?'relic':(ARCH_TYPE[ar]||'unit'),typeLabel:i.kind==='hq'?'HQ':(ARCH_LBL[ar]||'Card'),art,img:art,text:txt||'No special ability.',tag:bc?['','Twig','Leaf','Bloom'][bc.tier]:(bits.join(' · ')||undefined)};
   if(brm&&bk>=50)spec.num='No. '+(bk-50);
   return spec}
-function kcSpec(n){const k=TB.kingdomInfo(n),arts=SUIT_ART[k.suit]||['banner'];
+function kcSpec(n){const k=TB.kingdomInfo(n),arts=n>51?['c_kc_'+n]:SUIT_ART[k.suit]||['banner'];
   return {faction:'neutral',title:k.name,value:null,cost:null,type:SUIT_TYPE[k.suit]||'omen',typeLabel:SUIT_N[k.suit]+' · Kingdom',art:arts[n%arts.length],img:'kc'+String(n).padStart(2,'0'),text:k.text,num:'No. '+n}}
 function cardEl(id,w){return TBKit.card(cardSpec(id),w)}
 // the words printed on a hand card: its role and its power in one or two words; cardLine = the full one-line effect (tap/hold for the whole text)

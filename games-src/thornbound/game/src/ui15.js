@@ -46,3 +46,7 @@ function xRegion(r){const V=UI.V;if(!V.x||!V.x.ch)return '';return V.pl.map(p=>{
 function xMyCharms(s){return G.x&&G.x.ch?G.x.ch.own[s]:[]}
 // a chip beside my Kingdom Cards
 function xChip(s){const L=s===vs()?xMyCharms(s):[];return L.length?'<button class="mk" data-a="rival" data-s="'+s+'" style="--fc:#8f7fd0" aria-label="'+L.length+' charms. Tap to read them"><span class="kt gemt"><svg viewBox="-20 -20 40 40">'+GEM+'</svg></span><span class="mt"><b>'+L.length+' charm'+(L.length>1?'s':'')+'</b><span>'+esc(L.length>1?'Tap to read them':charmOf(L[0]).nm)+'</span></span></button>':''}
+// ---- strange Kingdom Cards 52..66: a short word for the chips, and their drawing as a picture address
+const XKC={52:'+3 at the end, wins ties',53:'Hand size +2',54:'Pays 2 when you pass',55:'Burn lost cards: 2 Lore',56:'Influence at once',57:'Holds more road cards',58:'Double Influence once',59:'Move Council pieces',60:'Buy rivals\u2019 cards',61:'Take any lost card',62:'Herald fights: +5',63:'Eliminations pay you',64:'Nobody is Invulnerable',65:'Blanks a region',66:'Take a used Tactic'};
+const _xk={};function xkcImg(n){if(!_xk[n]){const a=TBKit.art('c_kc_'+n,'neutral',330).innerHTML,d=TBKit.defsSVG().replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
+  _xk[n]=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 152" width="440" height="304">'+d+a+'</svg>'],{type:'image/svg+xml'}))}return _xk[n]}

@@ -98,7 +98,7 @@
 | Two divers: the players choose where the third member sits |  | ours: the drone has a fixed seat |  |
 | Two divers: flare passing and number of shared narcosis tokens |  | not public: rule book does not say; we swap between the two divers and use one token |  |
 
-### Stand-in Commander dives (2021, off by default): incomplete
+### Stand-in Commander dives (2021, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|

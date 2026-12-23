@@ -24,7 +24,7 @@ const LOCV=[1.5,1.5,1.7,2.2,1.2,1.3];            // rough worth of claiming each
 const LOCINF=[1,1,1,2,1,1];
 const lt=(S,l)=>S.map?S.map[l]:l;                  // Night Map: what stands on place l
 // Kingdom Card values (0-8) as a computer sees them
-const KCV=[0,4,4,3,5,7,3,4,3,4,3,4,5,5,4,3,3,6,3,2,3,2,2,4,3,3,4,3,3,3,3,3,4,3,3,5,4,3,4,3,3,3,3,5,3,3,4,3,4,3,3,4,3,  4,4,4,3.5,5,5,2.5,1.5,3,4,3.5,3.5,1.5,2.5,3];   // 52..66: strange Kingdom Cards
+const KCV=[0,4,4,3,5,7,3,4,3,4,3,4,5,5,4,3,3,6,3,2,3,2,2,4,3,3,4,3,3,3,3,3,4,3,3,5,4,3,4,3,3,3,3,5,3,3,4,3,4,3,3,4,  4,4,4,3.5,5,5,2.5,1.5,3,4,3.5,3.5,1.5,2.5,3];   // 52..66: strange Kingdom Cards
 const kcv=n=>KCV[n]||3;
 function heirOf(S,seat){return seat*100+13}
 // ---------------------------------------------------------------- state readers (own + public information only)

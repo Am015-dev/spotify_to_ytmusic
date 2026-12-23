@@ -1976,7 +1976,7 @@
    "id": "x1",
    "name": "Old schemer cards",
    "year": 2018,
-   "switch": "off by default (Three Odd Lodgers, our own design in its place)",
+   "switch": "on by default (Three Odd Lodgers, our own design in its place)",
    "items": [
     {
      "what": "Cards in the pack",
@@ -2154,7 +2154,7 @@
    "id": "x2",
    "name": "Fairground news cards",
    "year": 2019,
-   "switch": "off by default (The Travelling Players, our own design in its place)",
+   "switch": "on by default (The Travelling Players, our own design in its place)",
    "items": [
     {
      "what": "Cards in the set",
@@ -2407,7 +2407,7 @@
    "id": "x3",
    "name": "Renowned cards, first set",
    "year": 2019,
-   "switch": "off by default (Master Plans, our own design in its place)",
+   "switch": "on by default (Master Plans, our own design in its place)",
    "items": [
     {
      "what": "Renowned cards (5 critters, 5 buildings)",
@@ -2673,7 +2673,7 @@
    "id": "x4",
    "name": "The river box",
    "year": 2019,
-   "switch": "off by default (High Water, our own design in its place)",
+   "switch": "one tap away (All extras): one big box at a time, all of them double the length (High Water, our own design in its place)",
    "items": [
     {
      "what": "Frog ambassadors (9 colours)",
@@ -3326,7 +3326,7 @@
    "id": "x5",
    "name": "River box extras",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Cards",
@@ -3380,7 +3380,7 @@
    "id": "x6",
    "name": "The jubilee box",
    "year": 2020,
-   "switch": "off by default (The Harvest Fair, our own design in its place)",
+   "switch": "one tap away (All extras): one big box at a time, all of them double the length (The Harvest Fair, our own design in its place)",
    "items": [
     {
      "what": "Jubilee board",
@@ -4168,7 +4168,7 @@
    "id": "x7",
    "name": "The mountain box",
    "year": 2020,
-   "switch": "off by default (The Bell Ridge, our own design in its place)",
+   "switch": "on by default: the one big box we would put on a table first (The Bell Ridge, our own design in its place)",
    "items": [
     {
      "what": "Mountain board",
@@ -5043,7 +5043,7 @@
    "id": "x8",
    "name": "Mountain box extras",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Find cards",
@@ -5104,7 +5104,7 @@
    "id": "x9",
    "name": "The railway box",
    "year": 2022,
-   "switch": "off by default (The Acorn Line, our own design in its place)",
+   "switch": "one tap away (All extras): one big box at a time, all of them double the length (The Acorn Line, our own design in its place)",
    "items": [
     {
      "what": "Station board",
@@ -6397,7 +6397,7 @@
    "id": "x10",
    "name": "The misty wood box",
    "year": 2022,
-   "switch": "off by default (The Quiet Fog, our own design in its place)",
+   "switch": "one tap away (All extras): one big box at a time, all of them double the length (The Quiet Fog, our own design in its place)",
    "items": [
     {
      "what": "Founder cards",
@@ -7792,7 +7792,7 @@
    "id": "x11",
    "name": "Collector table pieces",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Metal point tokens (20 of 1, 10 of 3)",
@@ -7838,7 +7838,7 @@
    "id": "x12",
    "name": "Give-away promo cards",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "off: not finished yet",
    "items": [
     {
      "what": "Promo cards with their own effect (the rest of 100+ are alternate art)",

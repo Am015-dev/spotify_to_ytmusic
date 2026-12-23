@@ -239,3 +239,12 @@ Object.assign(DAMAGE,{
   dizzy:{n:'Dizzy Pilot',tr:'Pilot',k:'stunned2',t:'After you fly a maneuver, if you touch another ship or lie on an obstacle, suffer 1 damage.',x:0,x2:2},
   misfire:{n:'Misfiring Guns',tr:'Ship',k:'weak2',t:'When attacking, roll 1 attack die fewer. Action: roll 1 attack die; on a hit or crit, flip this card facedown.',x:0,x2:2,fix:'hitcrit'}});
 Object.assign(DAMAGE.rupture,{x2:7});for(const k of ['cfire','canopy','stutter','flare'])DAMAGE[k].x2=2;
+// ---------- on by default: every finished wave (owner, 23 Dec). allEx() = all switches on, the ready squadrons of the later waves fly when their boxes are on ----------
+const allEx=()=>Object.fromEntries(EXPS.map(e=>[e.k,true]));
+const wing=l=>l.map(e=>Array.isArray(e)?{p:e[0],u:e.slice(1)}:{p:e,u:[]});
+// the ready squadrons of a battle: both sides fly the same page of this list; with the boxes off (tests, lessons, base box only) always the first one
+const READYS=[[{n:'First wing',sq:READY[0]},{n:'New wing',sq:wing(['corinne','brisa',['harlan','u_calm'],'odile'])},{n:'Heavy wing',sq:wing(['mirel','miro','junia','fenvet'])}],
+  [{n:'First wing',sq:READY[1]},{n:'New wing',sq:wing(['murk','sidle','omend','slide'])},{n:'Heavy wing',sq:wing(['sten','ysolde','omend','slide'])}],
+  [{n:'First wing',sq:READY[2]},{n:'Heavy wing',sq:wing(['edda','jory','orla','pip'])}]];
+const sqIn=(sq,ex)=>sq.every(e=>[PILOTS[e.p],...e.u.map(u=>UPGRADES[u])].every(c=>!c.ex||ex[c.ex]));
+function readySquad(f,fac,ex,seed){const n=[1,2].filter(i=>fac.every(g=>{const l=READYS[g];return sqIn(l[i%l.length].sq,ex)})),l=READYS[f];return l[n.length?n[(seed>>>4)%n.length]%l.length:0].sq}
