@@ -250,3 +250,5 @@ html.bf.bf-play:not(.bf-wide) #bfagain{z-index:10}
 html.bf-wide #bfdial{left:calc(16.5% + 8px)}
 #bfhint .bfabout{display:block;font:600 16px/1.25 "Exo 2",sans-serif;color:#dfe3f2;margin-bottom:2px}
 html.bf-wide #bfbtns{flex-wrap:wrap}
+/* phone: the dial's line stands over the middle of its moves, as near to Set as to them */
+html.bf:not(.bf-wide) #bfdial .dwd{text-align:center}
