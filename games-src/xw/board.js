@@ -369,7 +369,7 @@ function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq
   if(ds.bfw!=null){uiAct({act:'fire',w:ds.bfw,t:ds.bft});return}
   if(ds.bfq!=null){uiAct({act:'ask',k:ds.bfq});return}}
 function lockIn(){const ps=planSide();const dials={};planShips(ps).forEach(s=>dials[s.id]=UI.draft[s.id]);UI.pass=sharedScreen()?passKey():null;sfx('token');uiAct({act:'dials',dials});render()}
-function selShip(id){const s=ship(id);if(!s||!s.alive||G.phase!=='plan'||planSide()<0||s.side!==planSide())return;tapFrame();BF.selAt=performance.now();BF.sel=BF.sel===id&&UI.draft[id]!=null?null:id;UI.sel=id;sfx('click');render()}
+function selShip(id){const s=ship(id);if(!s||!s.alive||G.phase!=='plan'||planSide()<0||!planShips(planSide()).includes(s))return;tapFrame();BF.selAt=performance.now();BF.sel=BF.sel===id&&UI.draft[id]!=null?null:id;UI.sel=id;sfx('click');render()}
 // a tap on the board itself (a ship, or empty space)
 PHN.tapBF=function(e){if(!BF.on||!G)return false;if(ctx()==='setup'){const g=ground(e.clientX,e.clientY);if(g)placeTap(g);return true}if(performance.now()-(BF.pdSup||0)<400)return true;if(typeof tutOn==='function'&&tutOn())return true;const r=V3.r.domElement.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
   if(UI.hold){if(BF.holdT){clearTimeout(BF.holdT);BF.holdT=0}releaseHold();return true}
@@ -377,7 +377,7 @@ PHN.tapBF=function(e){if(!BF.on||!G)return false;if(ctx()==='setup'){const g=gro
   if(BF.sel&&dialOn()&&ctx()==='plan'){const s=ship(BF.sel),me0=px(s.x,s.y,1.2);let g=null,gd=34;for(const o of dialList(s).filter(o=>!o.no)){const e=finalPose(s,B(s),o.m),q=px(e.x,e.y,.5),d=Math.hypot(q[0]-x,q[1]-y);if(d<gd){gd=d;g=o}}if(g&&Math.hypot(me0[0]-x,me0[1]-y)>gd){BF.selAt=performance.now();dialPick(g.i);return true}}   // tap where a move ends: the same as its key on the dial
   let best=null,bd=1e9;for(const s of alive()){const p=px(s.x,s.y,1.2);const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<Math.max(30,shipR(s)*1.4)&&dd<bd){bd=dd;best=s}}
   const k=ctx();
-  if(best){if(k==='plan'&&best.side===planSide()){selShip(best.id);return true}
+  if(best){if(k==='plan'&&planSide()>=0&&planShips(planSide()).includes(best)){selShip(best.id);return true}
     if(k==='target'){const w=weaponsFor(ship(G.cur)).find(w=>w.k==='P'&&w.targets.some(t=>t.id===best.id))||weaponsFor(ship(G.cur)).find(w=>w.targets.some(t=>t.id===best.id));if(w){uiAct({act:'fire',w:w.k,t:best.id});return true}}
     if(k==='sub'&&BF.sub&&BF.sub.targets&&BF.sub.targets.includes(best.id)){const a=BF.sub;BF.sub=null;uiAct({act:'action',a2:a.a,arg:best.id});return true}
     PHN.openPop('info',best.id);return true}

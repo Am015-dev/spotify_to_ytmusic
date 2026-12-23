@@ -1,7 +1,7 @@
 // Win rates against the Normal rival, two players, shared out over the processors.   [FROM=480] node winrate.js [games] [boxes: ridge,water] [who: equal,hint,random] [HINT noise to try]
 const { fork } = require('child_process'), os = require('os'), A = process.argv.slice(2);
 if (process.send) {
-  const HB = require('./src/engine.js'); require('./src/ai.js'); for (const e of HB.EXTRA) require('./src/' + e.box + '.js');
+  const HB = require('./src/engine.js'); require('./src/ai.js'); for (const e of HB.EXTRA) require('./src/' + (e.file || e.box) + '.js');
   process.on('message', j => {
     if (j.noise != null) HB.AI.hintNoise = j.noise;
     const r = { w: 0, n: 0, turns: 0, me: 0, op: 0, box: 0, dec: 0, one: 0, used: {} }, rnd = HB.AI.mkRng(j.from * 7919 + 1);

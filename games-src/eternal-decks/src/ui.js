@@ -8,7 +8,7 @@
   var FILL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#e2a614', purple: '#7a4aa3' };   // card faces: yellow reads as yellow; text never sits on it
   // pictures (ASSET-SLOTS.md): media/sl-<id>-<sleep|grump|happy>.webp from make-pictures.js. A name with an ending is the owner's own picture, used for every mood, e.g. ash: 'media/eternal-ash.webp'
   var ART = {}, SEEN = {};
-  'ash salt crown lantern bones brew mirror maze coil fox count dust'.split(' ').forEach(function (k) { ART[k] = 'media/sl-' + k; });
+  'ash salt crown lantern bones brew mirror maze coil fox count dust wind ruff lamp ember snow eye pond clay c1 c2 c3'.split(' ').forEach(function (k) { ART[k] = 'media/sl-' + k; });
   U.show = null;   // null = the whole table; else {rows: [..], wake, stars, gems, river, mates, favor, stones, crown}
   U.me = 0;   // the seat at the bottom: always mine, in Solo the one on turn
   function X() { return U.G && (U.G.stage || U.G.mode || U.G.solo || U.G.plus) ? U.stage : null; }   // later chapters and modes: stages.js

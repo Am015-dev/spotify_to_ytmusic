@@ -75,8 +75,9 @@ const PAGES=[
   ['line','Some effects can be repaired with an action. The card says so.'],
   ['line','There are 33 damage cards. Seven are a Hull Rupture, which counts as 2.']]},
  {id:'setup',title:'Setting up',blocks:[
-  ['row',mv.init,'Who is first','The side with fewer squad points has initiative. If the points are equal, the second side has it.'],
+  ['row',mv.init,'Who is first','The side with fewer squad points chooses who has initiative. If the points are equal, the second side has it.'],
   ['row',H('rock'),'Six asteroids','Take turns. Each goes beyond range 2 of every edge and beyond range 1 of the others.'],
+  ['line','Then the side without initiative picks its edge. The far edge turns the rocks half round.'],
   ['row',H('me'),'Your ships','Lowest pilot skill first. Place them within range 1 of your edge, facing any way.'],
   ['line','Drag a piece, turn it, then press Place. <b>Auto-place</b> does it for you.'],
   ['note','First game: one ship against two. Play: 100 points on each side.']]},

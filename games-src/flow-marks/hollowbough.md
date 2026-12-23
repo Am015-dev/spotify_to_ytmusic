@@ -4,50 +4,59 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: Old schemer cards
 
-5 rows need pictures. Prompts ready: 0. Pictures in: 0.
+3 rows need pictures. Prompts ready: 3. Pictures in: 0. Prompt cards: `exp-x1-attic_moth`, `exp-x1-crooked_house`, `exp-x1-long_table`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Cards in the pack | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X1 card 1: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X1 card 2: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X1 card 3: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Cost and points of the three cards | 1 | card picture, 5:7 (Flow 3:4) | not public |
+| no picture | Cards in the pack |  |  | ours |
+| no picture | X1 card 1: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand) |  |  | ours |
+| no picture | X1 card 2: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs) |  |  | ours |
+| no picture | X1 card 3: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card |  |  | ours |
+| no picture | Cost and points of the three cards |  |  | ours |
+| **FLOW** | Ours: Attic Moth | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Crooked House | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Long Table | 0 | card picture, 5:7 (Flow 3:4) | ours |
 
 ## x2: Fairground news cards
 
-8 rows need pictures. Prompts ready: 0. Pictures in: 0.
+5 rows need pictures. Prompts ready: 5. Pictures in: 0. Prompt cards: `exp-x2-drum_rabbit`, `exp-x2-grand_finale`, `exp-x2-juggling_otter`, `exp-x2-puppet_wagon`, `exp-x2-ticket_booth`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Cards in the set | 15 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Distinct cards | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Copies, cost, colour and points of each |  |  | not public |
-| **FLOW** | X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18) | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X2 card 6: green: may give 2 cards to an opponent for 3 point tokens | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Cards in the set |  |  | ours |
+| no picture | Distinct cards |  |  | ours |
+| no picture | Copies, cost, colour and points of each |  |  | ours |
+| no picture | X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself) |  |  | ours |
+| no picture | X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more |  |  | ours |
+| no picture | X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them |  |  | ours |
+| no picture | X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18) |  |  | ours |
+| no picture | X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards |  |  | ours |
+| no picture | X2 card 6: green: may give 2 cards to an opponent for 3 point tokens |  |  | ours |
+| **FLOW** | Ours: Juggling Otter | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Puppet Wagon | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Drum Rabbit | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Ticket Booth | 0 | card picture, 5:7 (Flow 3:4) | ours |
+| **FLOW** | Ours: Grand Finale | 0 | card picture, 5:7 (Flow 3:4) | ours |
 
 ## x3: Renowned cards, first set
 
-12 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 10. Pictures in: 0. Prompt cards: `exp-x3-plan_crown_room`, `exp-x3-plan_early_roof`, `exp-x3-plan_gate_house`, `exp-x3-plan_herb_kitchen`, `exp-x3-plan_long_wall`, `exp-x3-plan_quiet_library`, `exp-x3-plan_rainbow_roof`, `exp-x3-plan_town_band`, `exp-x3-plan_treasure_room`, `exp-x3-plan_twin_doors`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Renowned cards (5 critters, 5 buildings) | 10 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 1: on play: play 1 card from hand or Meadow worth up to 3 pts free | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 2: draw 2 after you play a critter; 1 good after you play a building | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 3: worker spot: achieve an event without its requirements; no second worker on the event | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 4: green: discard any hand cards, then draw to your hand limit | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 5: end: 2 pts per basic event and 3 per special event you achieved | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 6: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 7: green: gain 2 goods of any kind | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 8: end: 2 pts per unique critter in your city | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 9: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | X3 card 10: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Cost, points and named home card of each | 1 | card picture, 5:7 (Flow 3:4) | not public |
+| no picture | Renowned cards (5 critters, 5 buildings) |  |  | ours |
+| no picture | X3 card 1: on play: play 1 card from hand or Meadow worth up to 3 pts free |  |  | ours |
+| no picture | X3 card 2: draw 2 after you play a critter; 1 good after you play a building |  |  | ours |
+| no picture | X3 card 3: worker spot: achieve an event without its requirements; no second worker on the event |  |  | ours |
+| no picture | X3 card 4: green: discard any hand cards, then draw to your hand limit |  |  | ours |
+| no picture | X3 card 5: end: 2 pts per basic event and 3 per special event you achieved |  |  | ours |
+| no picture | X3 card 6: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded |  |  | ours |
+| no picture | X3 card 7: green: gain 2 goods of any kind |  |  | ours |
+| no picture | X3 card 8: end: 2 pts per unique critter in your city |  |  | ours |
+| no picture | X3 card 9: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded |  |  | ours |
+| no picture | X3 card 10: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens |  |  | ours |
+| no picture | Cost, points and named home card of each |  |  | ours |
+| **FLOW** | Ours: plans, 2 for each player | 0 | tile, 1:1 (Flow 1:1) | ours |
 
 ## x4: The river box
 
