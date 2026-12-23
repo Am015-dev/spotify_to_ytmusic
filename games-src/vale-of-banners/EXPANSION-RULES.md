@@ -1,6 +1,11 @@
 # Vale of Banners: expansion rules, our own words
 
-Base game follows the FIRST edition (2011). Expansions follow the newest collected rule book (2023) unless a line says otherwise. Nothing here is built except the parts marked in `coverage.json` (x9, x10).
+Base game follows the FIRST edition (2011). Expansions follow the newest collected rule book (2023) unless a line says otherwise. All boxes except x12 are built, each behind its own switch, off by default
+(`src/boxes.js`, `src/engine.js`, `src/steward.js`, `src/box-ui.js`; what was read from pictures and what is ours: BOXES-DESIGN.md; proof: `coverage.json`, `test/box-test.js`).
+
+## Where a box could come into the journey (nothing of the journey was changed)
+x3 and x7 any stop after 9 (one more estate); x8 at stop 5 or 8 (selling is known); x6 at stop 8 (back lane); x2 and x5 at stop 9; x4 at stop 7 (closing the land); x11 at stop 11 (Haskel's crests); x13 at stop 12 (what I plant for the next one);
+x9 at stop 13 instead of the own estates; x10 and x14 are games for one evening alone, best offered beside the journey after stop 14.
 
 ## Where printings differ (decide once, keep it)
 - Lore 6: first edition = silver buys from any stall (ours). 2019 = 2 workers instead of 2 silver, any stall. Newest printing = workers and silver in any mix. 2023 = once a turn 2 workers take a building from a numbered stall. All keep the one-buy limit (2023 text does not call it a buy).
@@ -10,7 +15,7 @@ Base game follows the FIRST edition (2011). Expansions follow the newest collect
 
 ## x1: More estates (2011)
 
-Pieces: Estate layouts 11 to 18: 8; Space-by-space plan of each new estate: not public.
+Pieces: Estate layouts 11 to 18: 8; plans read from pictures.
 
 - [replaces] Set-up: estates 1 to 9: each player gets one random estate from 11 to 18
 - [exception] A tile touches any filled space: optional: it must touch a keep, or reach one through an unbroken chain of its own colour; new keeps are exempt
@@ -29,13 +34,13 @@ Pieces: Lore tiles 27 and 28: 2; Hoist (black-backed building): 1; Roaming flock
 
 ## x3: Contest estate one (2013)
 
-Pieces: Estate layout 19: 1; Space-by-space plan: not public.
+Pieces: Estate layout 19: 1; plan read from pictures.
 
 - [adds] Set-up: estates 1 to 9: one extra layout, four copies; no rule change
 
 ## x4: Boundary stones (2013)
 
-Pieces: Stone estates (23 to 30; the 2019 collection has only 6): 8; Boundary bonus tiles (large, small): 2; Plan of each estate with its 3 stone places: not public.
+Pieces: Stone estates (23 to 30; the 2019 collection has only 6): 8; Boundary bonus tiles (large, small): 2; places of the stones and estate 23 read, the other seven are ours.
 
 - [replaces] Set-up: estates 1 to 9: everyone gets a random stone estate; boundary bonus tiles laid on the board
 - [adds] Scoring during play: joining two boundary stones with placed tiles scores the season value 10/8/6/4/2
@@ -63,13 +68,13 @@ Pieces: Waystation tiles: 5.
 
 ## x7: Contest estate two (2016)
 
-Pieces: Estate layout 20: 1; Space-by-space plan: not public.
+Pieces: Estate layout 20: 1; plan read from pictures.
 
 - [adds] Set-up: one extra layout; no rule change
 
 ## x8: Pedlar's road (2017)
 
-Pieces: Road tiles of 3 spaces: 12; Die number and reward of each of the 36 spaces: not public.
+Pieces: Road tiles of 3 spaces: 12; 27 of the 36 spaces read, 9 ours.
 
 - [adds] Set-up: each player draws road tiles: 5 with 2, 4 with 3, 3 with 4 players, laid in random order (optional: chosen order)
 - [replaces] Sold crates go to the sold pile: they go one by one, left to right, onto the road; a crate whose number matches the space pays that reward at once
@@ -90,7 +95,7 @@ Pieces: Shared team estate sheets (two halves per team, two sides): 4; Shared st
 
 ## x10: Lone steward (2018)
 
-Pieces: Solo estates (beginner side, advanced side): 2; Plan of the two solo estates: not public.
+Pieces: Solo estates (beginner side, advanced side): 2; the beginner side read, the harder side ours.
 
 - [replaces] Start: 1 silver, 2 workers, 3 goods, no limit on goods kinds
 - [exception] 5 seasons x 5 rounds: 25 rounds with the white die yours to place the crate
@@ -140,7 +145,7 @@ Pieces: Estate layouts 21 and 22: 2; Castle miniatures (look only): 16; Score-ma
 
 ## x13: Orchard terraces (2023)
 
-Pieces: Double tiles (two fruit halves): 51; Fruit bonus tiles (6 kinds): 24; Orchard boards: 4; Orchard stall row: 1; Orchard store: 1; Draw bag: 1; Board plan, bonus icons, die numbers, fruit mix of each double tile: not public.
+Pieces: Double tiles (two fruit halves): 51; Fruit bonus tiles (6 kinds): 24; Orchard boards: 4; Orchard stall row: 1; Orchard store: 1; Draw bag: 1; board read, fruit mix follows from the numbers.
 
 - [adds] Set-up: each player one orchard board and one random bonus tile of a set of six; optional with 3 players remove one fruit (16 doubles), with 2 remove two (29 doubles)
 - [adds] Season start: clear and refill: 4 players 6 doubles in the row and 3 in the store; 2-3 players 3 in the row and 1 or 3 in the store
@@ -154,7 +159,7 @@ Pieces: Double tiles (two fruit halves): 51; Fruit bonus tiles (6 kinds): 24; Or
 
 ## x14: Paper steward (printed opponent) (2023)
 
-Pieces: Steward board (two sides): 1; Steward cards: 9; Extra cards for orchard play: 8; Aid sheet: 1; Spaces, bonus icons and point values of the 17 cards and the board: not public.
+Pieces: Steward board (two sides): 1; Steward cards: 9; Extra cards for orchard play: 8; Aid sheet: 1; board side 1 and card 1 read, the rest ours.
 
 - [adds] Player counts: plays alone against you, or joins a 2 or 3 player game; counts as a player for set-up; moves last at the start
 - [adds] Set-up: own board with one crate of each kind and 1 silver, two open cards (slot 1-4 and 5-6), first card must show a keep; keep tile placed; difficulty of three tiers and optional modifiers A-D

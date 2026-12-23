@@ -341,37 +341,52 @@
     {
      "what": "Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players",
      "published": 23,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 23,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Misty Isle map: regions",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "River Forts map: cities, 2 to 5 players",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 30,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "River Forts map: regions",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "River Forts map: forts with a marker",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -379,72 +394,72 @@
      "rule": "30 city tokens in play",
      "change": "Misty Isle: the A tokens stay in the box",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: misty: 23 cities, letters 0,8,10,5",
      "source": "BOOK"
     },
     {
      "rule": "Everybody starts in the capital",
      "change": "Misty Isle: the cart starts in one harbour town, the ship in another",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Misty Isle: cart and ship start in two towns",
      "source": "BOOK"
     },
     {
      "rule": "Herald and Settler: new pieces in the capital",
      "change": "Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Misty Isle: a Herald puts carts in the first, ships in the second town; a Settler also in own cities",
      "source": "BOOK"
     },
     {
      "rule": "Bonus markers left over stay in the box",
      "change": "River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: 10 forts with the markers left over",
      "source": "BOOK"
     },
     {
      "rule": "Everybody starts in the capital",
      "change": "River Forts: cart and ship start in two different towns; new pieces of both kinds go to either",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: cart and ship start apart; new pieces of both kinds in either town",
      "source": "BOOK"
     },
     {
      "rule": "Herald: cards back, then a new piece",
      "change": "River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: a Herald beside two forts chooses one; one marker only; no room, no marker",
      "source": "BOOK"
     },
     {
      "rule": "Builder: 1 step per piece",
      "change": "River Forts: every ship gives 2 steps",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: a ship gives 2 steps",
      "source": "BOOK"
     },
     {
      "rule": "One piece per line",
      "change": "River Forts: any number of ships share a river line; carts still 1 per road",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: ships share a river line, carts never a road",
      "source": "BOOK"
     },
     {
      "rule": "Houses in cities next to a piece",
      "change": "River Forts: never on a fort",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: River Forts: never a house on a fort",
      "source": "BOOK"
     }
    ]
@@ -460,84 +475,121 @@
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "token",
+      "count": 1
+     }
     },
     {
      "what": "Salt city tokens (one each A, B, C, D)",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forum tiles, blue, stay all game",
      "published": 13,
      "ours": 13,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forum tiles, green, used once",
      "published": 14,
      "ours": 14,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: cities (A 8, B 9, C 11)",
      "published": 28,
      "ours": 28,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: regions",
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: roads",
      "published": 37,
      "ours": 37,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: sea lanes",
      "published": 33,
      "ours": 33,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: cities (A 8, B 9, D 6)",
      "published": 23,
      "ours": 23,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: regions",
      "published": 9,
      "ours": 9,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: roads",
      "published": 34,
      "ours": 34,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: sea lanes",
      "published": 24,
      "ours": 24,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -664,37 +716,52 @@
     {
      "what": "Twin Coasts map: cities (A 7, B 8, C 10)",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Twin Coasts map: regions",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Twin Coasts map: harbour towns with an anchor",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Narrow Island map: cities (A 7, B 8, D 5)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Narrow Island map: regions",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -702,40 +769,40 @@
      "rule": "30 city tokens in play",
      "change": "Twin Coasts: no D tokens. Narrow Island: no C tokens",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: coasts: 25 cities, letters 7,8,10,0; narrow: 20 cities, letters 7,8,0,5",
      "source": "BOOK"
     },
     {
      "rule": "Cart and ship start in the capital",
      "change": "Twin Coasts: the ship waits; it comes into play in the first harbour town you build in",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Twin Coasts: the cart starts, the ship waits; the first harbour house brings the ship there",
      "source": "BOOK"
     },
     {
      "rule": "Carts use roads only",
      "change": "Twin Coasts: a dashed crossing over the strait, 1 step, never stop on it",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Twin Coasts: carts cross the strait for 1 step, never stop on it",
      "source": "BOOK"
     },
     {
      "rule": "Governor: coins on all markers",
      "change": "Narrow Island: 2 more coins",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Narrow Island: taxes pay 2 coins more",
      "source": "BOOK"
     },
     {
      "rule": "Salt",
      "change": "On both maps 1 token of each letter becomes the salt city of that letter",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: coasts / narrow with salt: 1 salt city per letter",
      "source": "BOOK"
     }
    ]
@@ -751,14 +818,20 @@
      "published": 6,
      "ours": 6,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forum tiles, green",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -781,23 +854,32 @@
     {
      "what": "Great River map: cities (A 7, C 10, D 5)",
      "published": 22,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 22,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Great River map: special squares (incense, gold)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bull Island map: cities (A 7, B 8, D 5)",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -805,56 +887,56 @@
      "rule": "One piece per line",
      "change": "Great River: any number of ships share a sea lane",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: ships share a lane",
      "source": "BOOK"
     },
     {
      "rule": "Governor: a region produces",
      "change": "Great River: the region with the flood marker gives 1 grain more; the marker moves one region down the river, from the last back to the first",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: the flood gives 1 grain and moves down the river; from the last region back to the first",
      "source": "BOOK"
     },
     {
      "rule": "Ships move everywhere",
      "change": "Great River: the eastern sea is not joined to the river; ships come there only with a Settler",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: the eastern sea is not joined to the river",
      "source": "BOOK"
     },
     {
      "rule": "Pieces stay on lines",
      "change": "Great River: a ship next to the incense or gold square goes onto it at the end of your Builder turn, 1 per player and square, and stays; 7 points each",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: one ship per player goes onto the incense square, 7 points; never moves again",
      "source": "BOOK"
     },
     {
      "rule": "Governor",
      "change": "Great River: a ship on incense brings its owner 5 coins whenever anybody makes one of the three eastern regions produce",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Great River: incense pays 5 coins when anybody rules a region of the eastern sea",
      "source": "BOOK"
     },
     {
      "rule": "Bonus good of a region",
      "change": "Bull Island: the one-city region gives a bonus good of your choice; its marker lies coin side up until coins are taken",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Bull Island: a bonus good of your choice; its marker lies there coin side up; taxes take the marker away",
      "source": "BOOK"
     },
     {
      "rule": "Governor: coins on all markers",
      "change": "Bull Island: 2 more coins",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Bull Island: taxes pay 2 coins more",
      "source": "BOOK"
     }
    ]
@@ -870,21 +952,30 @@
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Two-in-one market cards (solo play: decks I to IV)",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Starting cards for team play, 6 each for 6 seats",
      "published": 36,
      "ours": 36,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Market cards for team play",
@@ -892,56 +983,80 @@
      "ours": 30,
      "state": "in",
      "source": "LIST",
-     "note": "no public list; pinned down by the printed totals: 42 sale cards are 30 solo, 4 for the plain game and 8 team cards, the 4 Wardens and the 4 two-in-one cards worth 1"
+     "note": "no public list; pinned down by the printed totals: 42 sale cards are 30 solo, 4 for the plain game and 8 team cards, the 4 Wardens and the 4 two-in-one cards worth 1",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Sixth colour",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Archipelago map: cities (A 7, B 8, C 10)",
      "published": 25,
      "ours": 25,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Archipelago map: roads and sea lanes",
      "published": 58,
      "ours": 58,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Two Seas map: cities",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Two Seas map: roads and sea lanes, 1 crossing, 1 double lane",
      "published": 77,
      "ours": 77,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Copper Island map: cities",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Copper Island map: roads and sea lanes",
      "published": 71,
      "ours": 71,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Card display with other extra costs",
@@ -949,7 +1064,10 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches)"
+     "note": "the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches)",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1100,37 +1218,53 @@
     {
      "what": "Fish markers",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 35,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "token",
+      "count": 1
+     }
     },
     {
      "what": "Fish master tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Fish market board, two sides",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Three Islands map: cities (A 7, C 10, D 5)",
      "published": 22,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 22,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Three Islands map: regions",
      "published": 9,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1138,64 +1272,64 @@
      "rule": "Bonus markers with goods and coins",
      "change": "1 fish on every region instead",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: fish: 1 on every region, no markers",
      "source": "BOOK"
     },
     {
      "rule": "Governor: a region produces",
      "change": "You take the 1 or 2 fish there instead of a bonus good; the holder of the fish master takes 1 more and passes it on",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: fish: ruling a region takes its 2 fish instead of a good; Fish Master: 1 fish more, then passed on",
      "source": "BOOK"
     },
     {
      "rule": "Governor: coins on all markers",
      "change": "1 coin per region without fish and 1 good of your choice; single fish become 2, empty regions get 1",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: fish taxes: 1 coin per empty region and 1 good; 1 becomes 2, empty regions get 1",
      "source": "BOOK"
     },
     {
      "rule": "Storehouse",
      "change": "A space holds up to 2 fish; fish count 3 coins for Hearth",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: fish: 2 share a space; 3 coins each for Hearth",
      "source": "BOOK"
     },
     {
      "rule": "A turn is one card",
      "change": "Before the card you may walk the fish market, paying fish for its stalls, 1 coin on each stall you skip",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: fish market: 1 fish for 1 brick, the turn goes on; 1 coin on each place skipped; the own place again only after a full round",
      "source": "BOOK"
     },
     {
      "rule": "Hillside market",
      "change": "One new step per turn, up to two stalls",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: hillside: one step per turn, its second stall may follow",
      "source": "BOOK"
     },
     {
      "rule": "Capital",
      "change": "Three Islands: none; two ships start between the islands; new pieces only in own cities",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Three Islands: two ships start between the islands; a Herald places in own towns",
      "source": "BOOK"
     },
     {
      "rule": "Carts use roads only",
      "change": "Three Islands: a cart may cross a sea lane that holds your own ship, never stop there",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Ferry: 1 step per lane with an own ship, never a stop",
      "source": "BOOK"
     }
    ]
@@ -1209,37 +1343,54 @@
     {
      "what": "Solo cards (7 yours, 5 of the rival, 15 for the market)",
      "published": 27,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 27,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Team cards against the rival",
      "published": 38,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 38,
+     "state": "in",
+     "source": "BOOK",
+     "note": "his 5, one of each kind and market deck I are read from the rule books; which cards of decks II and III are team cards is our guess",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Special cards",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Cards for the two-player variant",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Dice",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "3 faces of each die are in the publisher picture, the other 3 are our guess",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1247,48 +1398,48 @@
      "rule": "Two or more players",
      "change": "One player against a rival without hand, goods or coins; every card names his answer",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: solo: 20 points, 6 coins, no Grand Governor tile; the rows Governor to Envoy, one check each",
      "source": "BOOK"
     },
     {
      "rule": "Points at 0",
      "change": "You start with 20, 10 or 0 points by level; the rival scores during the game",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Veteran, Strong veteran, Expert; taxes and Makers score for him at once",
      "source": "BOOK"
     },
     {
      "rule": "Builder: houses next to your pieces",
      "change": "The rival builds by dice and a fixed order of cities",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: he builds in order of the alphabet; an empty city first; a new region first; he moves a piece beside the city",
      "source": "BOOK"
     },
     {
      "rule": "Tie",
      "change": "The Laurel decides",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: a tie goes to the laurel",
      "source": "BOOK"
     },
     {
      "rule": "Two players against the rival",
      "change": "Team play as in Partners, he answers only the first partner",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: coop: both act, he answers once; Courier; Rose for him",
      "source": "BOOK"
     },
     {
      "rule": "Campaign",
      "change": "Your start points shrink by a fifth of your lead",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: campaign: 18 points at the start",
      "source": "BOOK"
     }
    ]
@@ -1302,37 +1453,52 @@
     {
      "what": "Seven Quarters map: building sites",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Seven Quarters map: ship track sites",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Volcano map: volcano tiles",
      "published": 21,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 21,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Volcano map: new bonus markers",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 25,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Volcano map: special markers and no-building markers",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1340,48 +1506,48 @@
      "rule": "Ships use sea lanes",
      "change": "Seven Quarters: ships walk forward on a track, any distance 1 step, and take what the space gives",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: any distance is 1 step; the space pays 3 coins",
      "source": "BOOK"
     },
     {
      "rule": "Carts start in the capital",
      "change": "Seven Quarters: carts enter by a gate of your choice and never leave the city",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: the first step of a cart goes through one of 4 gates, 6 lines",
      "source": "BOOK"
     },
     {
      "rule": "Points at the end",
      "change": "Seven Quarters: the last track space scores one patron at once, half if somebody marked it",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: the last space is scored after building; marked by somebody else: half",
      "source": "BOOK"
     },
     {
      "rule": "Governor: coins",
      "change": "Seven Quarters: and 1 ship moves on",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: taxes: one ship may move on",
      "source": "BOOK"
     },
     {
      "rule": "Herald",
      "change": "Volcano: draw a volcano tile between cards and new piece; it takes the bonus, then building, then all production of a region",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: first to fourth tile: its good; ash; nobody builds there; no Governor and no Maker",
      "source": "BOOK"
     },
     {
      "rule": "Coin side of the markers",
      "change": "Volcano: 1 coin more",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: every marker pays 1 coin more",
      "source": "BOOK"
     }
    ]
@@ -1395,30 +1561,43 @@
     {
      "what": "Big side: cities",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 30,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Small side: cities (no A)",
      "published": 23,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 23,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "the letters B, C, D per region are too small to read in the picture: our reading",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Sea regions",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus spaces for carts",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1426,40 +1605,40 @@
      "rule": "Roads and sea lanes",
      "change": "None: every city lies on one sea region; 1 step per sea border",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: no roads, 10 seas with 12 borders; then 1 step per border",
      "source": "BOOK"
     },
     {
      "rule": "Builder",
      "change": "Up to 2 houses per ship",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: at most 2 houses per ship and turn; two ships in one sea: up to 4 houses",
      "source": "BOOK"
     },
     {
      "rule": "Carts use roads",
      "change": "Carts stand on bonus spaces in 3 boxes, 1 per box and player, and take the bonus of the space they move to",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: a cart in a box stays in it and must change its space; one cart of yours per box; one check per prize A to L",
      "source": "BOOK"
     },
     {
      "rule": "Start: 6 goods, 5 to 9 coins",
      "change": "1 of each good and 7 coins for everybody",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: start: 7 coins, 1 of each good, a cart in the camp, a ship that waits, 4 pieces in the storehouse",
      "source": "BOOK"
     },
     {
      "rule": "New ships in the capital",
      "change": "In a sea region where you have a house",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: new ship: any sea without a house; with a house: only its sea",
      "source": "BOOK"
     }
    ]

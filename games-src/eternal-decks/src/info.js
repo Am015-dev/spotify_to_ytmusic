@@ -28,7 +28,7 @@
   function later(id, w, r, a) {
     var g = G(), L = E[id], cs = ED.eternalDeck(id), HELP = { two: 'Everybody may play one or two cards a turn, on rows or into the River.', colour: 'Two cards of one colour may lie side by side, never three.', four: 'Everybody draws back to 4 cards.', number: 'Two equal numbers may lie side by side, never three. Up and Down rows still need higher or lower.' };
     var ONCE = { snow: 'Every player loses the top card of their deck.', eye: 'The last two cards leave the rows, the top row first.', pond: 'One Prism leaves the River pile.', clay: 'It takes the Gem of the first Sleeper that has one. That curse is on again.' };
-    return sheet({ pic: H.eternalHTML(id, 0, 0, 84, 116, { gem: w >= 0 && g.woke[w].gem }).replace('data-eid', 'data-z').replace('data-fly', 'data-y'), name: L.name, rows: [L.help ? ['Help while awake:', HELP[L.help]] : L.once ? ['Once, when it wakes:', ONCE[L.once]] : ['When it wakes:', 'it brings a Gem for a Sleeper that is awake.'], ['Its 8 cards:', cs.length ? '' : 'nobody knows them. They come from the Drift deck: 1 to 9 in four colours' + (g.level === 'pro' ? '.' : ' and four Prisms.')]], html: cs.length ? cards(cs) : '',
+    return sheet({ pic: H.eternalHTML(id, 0, 0, 140, 190, { gem: w >= 0 && g.woke[w].gem, mood: w >= 0 && !g.woke[w].gem ? 'grump' : '' }).replace('data-eid', 'data-z').replace('data-fly', 'data-y'), name: L.name, rows: [L.help ? ['Help while awake:', HELP[L.help]] : L.once ? ['Once, when it wakes:', ONCE[L.once]] : ['When it wakes:', 'it brings a Gem for a Sleeper that is awake.'], ['Its 8 cards:', cs.length ? '' : 'nobody knows them. They come from the Drift deck: 1 to 9 in four colours' + (g.level === 'pro' ? '.' : ' and four Prisms.')]], html: cs.length ? cards(cs) : '',
       now: w < 0 ? 'asleep.' + (r >= 0 ? ' ' + pl(ED.openSpaces(g.rows[r]), 'more card') + ' to fill its row.' : '') : g.woke[w].gem ? 'awake, a Gem lies on it.' + (L.help ? ' Its help has stopped.' : '') : 'awake.' + (L.help ? ' Its help is on. It needs no Gem.' : ' Nothing is blocked.') }, a);
   }
   function starFor(i) { return i <= 2 ? 'g13' : i <= 5 ? 'g46' : null; }
@@ -43,7 +43,7 @@
       else if (w < 0) { var n = r >= 0 ? ED.openSpaces(g.rows[r]) : 0; now = (n ? 'asleep. ' + pl(n, 'more card') + (n === 1 ? ' fills' : ' fill') + ' its row. ' : 'the row is full. ') + 'Who fills it wakes one Sleeper and gets its 8 cards. Its curse would block ' + hit + '.'; }
       else if (g.woke[w].gem) now = 'awake, and a Gem stopped its curse. Nothing is blocked.';
       else { var st = starFor(w); now = 'awake as number ' + (w + 1) + '. The curse is on and blocks ' + hit + '. A Gem stops it' + (st && !g.stars[st] ? ' and wins a Star' : '') + '.'; }
-      return sheet({ pic: H.eternalHTML(id, 0, 0, 84, 116, { gem: w >= 0 && g.woke[w].gem }).replace('data-eid', 'data-z').replace('data-fly', 'data-y'), name: E[id].name,
+      return sheet({ pic: H.eternalHTML(id, 0, 0, 140, 190, { gem: w >= 0 && g.woke[w].gem, mood: w >= 0 && !g.woke[w].gem ? 'grump' : '' }).replace('data-eid', 'data-z').replace('data-fly', 'data-y'), name: E[id].name,
         rows: [['Curse once awake:', H.curseText(id)], ['Power card:', E[id].ab === 'crown' && g.stage ? 'A crown. It gives the Star Bonus of this chapter.' : g.mode === 'practice' ? 'not used in Practice.' : E[id].ab ? POWER[E[id].ab] : 'none, it has 8 other cards.'], ['Its 8 cards:', '']],
         html: cards(ED.eternalDeck(id).sort(function (x, y) { return (x.n || 0) - (y.n || 0); })), now: now }, a);
     },

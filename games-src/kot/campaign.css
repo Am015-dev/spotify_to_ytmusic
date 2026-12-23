@@ -29,3 +29,10 @@ html.ph .bfintro .you img.mface{width:64px;height:64px;flex:none;object-fit:cont
 .cc-pick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:3px solid transparent;border-radius:14px;background:#f3e8cf;color:inherit;font-size:17px}
 .cc-pick button[aria-pressed=true]{border-color:#c03a1f;background:#ffe39a}
 .cc-pick img{width:92px;height:84px;object-fit:contain}
+/* the acted scenes (shell/gx-story.css) and Dot's front pages */
+.cc-stage{--gxs-room:#251d44;--gxs-cloth:#b8322a;--gxs-cloth2:#9c2720;--gxs-sky:#cfe8f4;--gxs-paper:#fffaf0;--gxs-ink:#1f1730;--gxs-go:#c03a1f;--gxs-mark:#c98a12;--gxs-mark-off:#e2d6bd;--gxs-font:inherit}
+.cc-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding-bottom:20px}
+.cc-page{display:flex;flex-direction:column;gap:4px;padding:10px 14px 12px;background:#fff;border:2px solid #1f1730;border-radius:3px;box-shadow:3px 4px 0 rgba(31,23,48,.18);color:#1f1730}
+.cc-page i{font-style:normal;font-size:15px;border-bottom:2px solid #1f1730;padding-bottom:3px;letter-spacing:.02em}.cc-page b{font-size:22px;line-height:1.1;font-weight:800}.cc-page span{font-size:17px;line-height:1.25}
+.cc-page.small{max-width:260px}
+@media (max-width:899px){.cc-page.small{padding:7px 10px;max-width:none;flex:1 1 150px}.cc-page.small span{display:none}.cc-page.small b{font-size:17px}.cc-page i{font-size:14px}.gxj-who.res{flex-wrap:wrap}.gxc.gxj-on .gxj-bx .cc-ib{padding:4px;min-width:46px}.cc-ib svg,.cc-ib img{width:34px;height:34px;object-fit:contain;display:block;margin:auto}}

@@ -57,12 +57,12 @@ function runOdds(p,cb){let all=1;const rows=[];for(const m of cb.mons){const c=m
     else{const mod=runMod(p,cb,m)+(cb.used['f'+p.i]||0)+persMod(p,'die');need=R.RUN-mod;pr=Math.max(0,Math.min(6,7-need))/6}
     all*=pr;rows.push({c,pr,need})}return {all,rows}}
 const pct=x=>Math.round(x*100)+'%';
-function helpOffers(me){const cb=G.cb;const asks=validMoves(me).filter(m=>m.act==='ask');const who=[...new Set(asks.map(m=>m.tgt))];const out=[];
+function helpOffers(me,act){act=act||'ask';const cb=G.cb;const asks=validMoves(me).filter(m=>m.act===act);const who=[...new Set(asks.map(m=>m.tgt))];const out=[];
   for(const i of who){const o=P(i);const wins=sideStr(cb)+pStr(o)>monStr(cb)||(sideStr(cb)+pStr(o)===monStr(cb)&&(isCls(o,'warrior')||isCls(P(me),'warrior')));const ns=asks.filter(m=>m.tgt===i).map(m=>m.opt).sort((a,b)=>a-b);
-    let yes=null;if(wins&&!o.human){for(const n of ns){const ok=sim(()=>{apply({act:'ask',tgt:i,opt:n},me);if(!G.q)return G.cb&&G.cb.help===i;if(G.q.who!==i)return false;const a=aiMove(i);return !!a&&a.opt==='yes'});if(ok){yes=n;break}}}
+    let yes=null;if(wins&&!o.human){for(const n of ns){const ok=sim(()=>{apply({act,tgt:i,opt:n},me);if(!G.q)return G.cb&&G.cb.help===i;if(G.q.who!==i)return false;const a=aiMove(i);return !!a&&a.opt==='yes'});if(ok){yes=n;break}}}
     out.push({i,str:pStr(o),wins,yes,human:o.human})}return out}
 function cardFixes(me){const cb=G.cb;const vm=validMoves(me);const seen=new Set();const out=[];
-  for(const m of vm){if(!['play','berserk','turn','skip','shoo','bribe','charm','phantom','tame'].includes(m.act))continue;if(m.act==='play'){const c=cd(m.card);if(m.tgt==='m'||c.t==='curse'||c.t==='level'||(c.t==='enh'&&c.b>0)||c.sp==='transfer'||c.sp==='wander'||c.sp==='steal'||c.sp==='hire'||c.sp==='divine')continue}
+  for(const m of vm){if(!['play','berserk','turn','skip','shoo','bribe','charm','phantom','tame','pet','petuse'].includes(m.act)||m.act==='petuse'&&m.tgt!=='p')continue;if(m.act==='play'){const c=cd(m.card);if(m.tgt==='m'||c.t==='curse'||c.t==='level'||(c.t==='enh'&&c.b>0)||c.sp==='transfer'||c.sp==='wander'||c.sp==='steal'||c.sp==='hire'||c.sp==='divine')continue}
     const k=m.act==='play'?mvKey(m):m.act;if(seen.has(k))continue;
     const r=sim(()=>{apply(norm(m),me);if(!G.q)runOps();if(G.winner)return 'win';if(!G.cb)return 'gone';return G.cb.who===me&&winning(G.cb)?'win':null});
     if(r){seen.add(k);out.push({m,r,v:m.act==='tame'?6:m.card!=null?cardValue(P(me),m.card):0})}}
@@ -91,11 +91,11 @@ function fightAdvice(me){const cb=G.cb,p=P(me);const a=sideStr(cb),b=monStr(cb);
 // ---- reasons for calm-phase suggestions ----
 function firstSentence(t){const m=String(t||'').match(/^[^.!]*[.!]/);return m?m[0]:t}
 function reasonPlay(m,me){const c=m.card!=null?cd(m.card):null;const p=P(me);switch(m.act){
-  case 'play':if(c.t==='race'||c.t==='class'){const x=String(c.x||'');return esc(x.length>72?x.slice(0,x.lastIndexOf(' ',70))+'…':x)}if(c.t==='level')return m.tgt===me?'a free level':'';if(c.t==='item'){const b=ownB(p,c);return equipWhy(p,m.card)?'carried: sell it later':`+${b} strength`}
+  case 'play':if(c.t==='race'||c.t==='class'){const x=String(c.x||'');return esc(x.length>72?x.slice(0,x.lastIndexOf(' ',70))+'…':x)}if(c.t==='level')return m.tgt===me?'a free level':'';if(isB(c))return `+${c.b} for good`;if(c.t==='item'){const b=ownB(p,c);return equipWhy(p,m.card)?'carried: sell it later':`+${b} strength`}
     if(c.t==='curse')return `hurts ${esc(P(m.tgt).nm)}, who leads`;if(c.sp==='half'||c.sp==='super'||c.sp==='hire'||c.sp==='portal')return firstSentence(c.x);if(c.sp==='steal')return 'a level from the leader';return '';
   case 'equip':return `+${cd(m.card).b||0} strength`;case 'unequip':return 'makes room for something better';case 'sell':return 'junk for a level';default:return ''}}
 function planLabel(m,me){if(m.act==='play'&&m.card!=null&&cd(m.card).t==='special'&&/^Play/.test(moveLabel(m)))return `Play ${esc(cname(m.card))}`;if(m.act==='sell')return `Sell ${m.cards.split(',').map(x=>esc(cname(+x))).join(' + ')}`;const l=moveLabel(m);const c=m.card!=null?cd(m.card):null;
-  if(m.act==='play'&&c)return c.t==='race'||c.t==='class'?`Become ${esc(c.n)}`:c.t==='item'?`Put on ${esc(c.n)}`:c.t==='level'?`${esc(c.n)}`:`${l} (${esc(c.n)})`;
+  if(m.act==='play'&&c)return c.t==='race'||c.t==='class'?`Become ${esc(c.n)}`:isB(c)?`Fix ${esc(c.n)} to ${esc(cname(m.tgt))}`:c.t==='item'?`Put on ${esc(c.n)}`:c.t==='level'?`${esc(c.n)}`:`${l} (${esc(c.n)})`;
   if(m.act==='equip')return `Wear ${esc(cname(m.card))}`;return l}
 function calmPlan(me){return sim(()=>{const out=[];for(let k=0;k<7;k++){if(sideToAct()!==me||G.q)break;const m=aiSafe(me);if(!m)break;
   const r=reasonPlay(m,me);out.push({m,label:planLabel(m,me),why:r});if(m.act==='play'&&cd(m.card).sp==='do')break;if(!['play','equip','unequip','sell','drop'].includes(m.act))break;const x=performMove(m,me);if(!x.success)break}return out})||[]}

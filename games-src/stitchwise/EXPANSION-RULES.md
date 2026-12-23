@@ -38,7 +38,7 @@ Pieces: Solo opponent cards (24); Plain deck (nothing on the backs) (12); Planni
 - replaces: Turn: place the patch -> it places nothing; it keeps two piles, with and without button icons; marker and token move as normal
 - adds: Card after use -> discarded; turn order as in the base game
 - replaces: Income: one button per icon -> on passing an income mark it takes the number in the bottom corner of the current card (0 to 5)
-- adds: Empty deck -> shuffle the discards, including the two set-up cards, and again discard 2 unseen
+- adds: Empty deck -> shuffle the discards, including the two set-up cards, into a new deck (the book does not put two aside again)
 - replaces: 7x7 tile to the first full square -> it takes the tile when its token reaches or passes the marker, unless you filled 7x7 first; then remove the marker
 - replaces: Its score: tile -> all levels: 7 if it holds the tile
 - replaces: Its score: level 1 -> nothing else
@@ -47,10 +47,13 @@ Pieces: Solo opponent cards (24); Plain deck (nothing on the backs) (12); Planni
 - replaces: Its score: level 4 -> plus 1 per button held and 1 per icon on its patches
 - replaces: Its score: level 5 -> plus 1 per button held, 1 per patch with icons and 1 per icon
 - exception: Win and tie -> you win with more points; tie as in the base game
-- exception: Leather patches taken by the opponent -> not public [ours: the rule book text read (English, German) does not mention them]
+- exception: Leather patches taken by the opponent -> not public [ours: it takes them off the track like any player and scores nothing; the book does not mention them]
 - combination: With the five-by-five card -> the solo rules give it no board, so it cannot earn the card; nothing is published for the pair [ours: searched the card sheet and the solo rule book]
 
-## For the builder
+## Built (22 Dec 2026)
+x2 and x3 are in, both off by default, under Play. Rules: `src/engine.js` (`G.five`), `src/solo.js` (`G.solo`); table: `src/extras.js`, `src/extras.css`. x1 is not built (looks only) and not offered.
+
+## For the builder (how it was planned)
 - Order of work: x2, then x3. x1 is looks only (optional).
 - x2 touches the offer (first 3 becomes first 4 for the holder), a new 5x5 check beside swBonus, no score change. The computer players must value the fourth patch.
 - x2: the sheet does not say what happens if both fill 5x5 in one move: impossible, only one player places at a time.

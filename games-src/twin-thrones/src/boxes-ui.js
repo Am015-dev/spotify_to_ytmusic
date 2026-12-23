@@ -17,11 +17,14 @@ var TT_BOXUI = (function () {
     var x = chosen(); UI.peek('<h3>Add-on boxes</h3><p>Play a few games without them first.</p><div class="bxs">' + Object.keys(TT.BOXES).map(function (k) { var b = TT.BOXES[k]; return '<button class="bx' + (x[k] ? ' on' : '') + '" data-box="' + k + '" role="switch" aria-checked="' + !!x[k] + '"><b>' + esc(b.nm) + '</b><span>' + esc(b.sum) + '</span><i>' + (x[k] ? 'On' : 'Off') + '</i></button>' + (k === 'x5' && x[k] ? leaders() : ''); }).join('') + '</div>');
   }
 
+  // painted box pictures (media/exp-*.webp) when the file is there: the two boards, the barrier, the god backs
+  function exp(n) { return window.gxExp && gxExp(n); }
+  function backdrop(el, n) { var u = exp(n); if (u) el.style.background = 'url(' + u + ') center/cover'; }
   // ---- the god board
   function seat() { return U.mode === 'two' ? E.sideToAct(U.G) || 0 : 0; }
   function mayCall() { return mayAct(); }
   function row() {
-    halls(); tab(); leadRow(); var G = U.G, el = $('gods'); if (!el) return; if (!G.x.x3 && G.x.x6 && G.phase === 'draft') { var hh = '<button class="gsee" data-see="1"><b>See Age I and the halls</b></button>'; el.hidden = false; if (el.ttHtml !== hh) { el.ttHtml = hh; el.innerHTML = hh; } return; } el.hidden = !G.x || !G.x.x3; if (el.hidden) return; var p = seat(), h = '';
+    halls(); tab(); leadRow(); var G = U.G, el = $('gods'); if (!el) return; if (!G.x.x3 && G.x.x6 && G.phase === 'draft') { var hh = '<button class="gsee" data-see="1"><b>See Age I and the halls</b></button>'; el.hidden = false; if (el.ttHtml !== hh) { el.ttHtml = hh; el.innerHTML = hh; } return; } el.hidden = !G.x || !G.x.x3; backdrop(el, 'board-gods'); if (el.hidden) return; var p = seat(), h = '';
     if (G.phase === 'draft') {
       h = '<button class="gsee" data-see="1"><span>' + G.pyr.filter(function (c) { return c.tk; }).map(function (c) { return slot('mark-' + c.tk); }).join('') + '</span><b>' + (G.halls ? 'See Age I and the halls' : 'See Age I and its marks') + '</b></button>';
     } else {
@@ -29,8 +32,9 @@ var TT_BOXUI = (function () {
       G.gods.place.forEach(function (id, i) {
         var n = TT.PLACES[i][p], d = id && BY[id], up = G.gods.up, can = M.some(function (m) { return m.g === i; }), fam = d && d.fam; if (id && up) n = X.godPrice(G, p, i);
         h += '<button class="gp' + (can ? ' can' : '') + (!id ? ' free' : up ? '' : ' down') + (put && !id ? ' put' : '') + (hint && hint.t === 'god' && hint.g === i && U.hintShow ? ' hint' : '') + '" data-gp="' + i + '" aria-label="' + (!id ? 'Empty god place' : up ? esc(d.nm) : 'Face-down ' + TT.FAM[fam].nm + ' god') + ', costs ' + n + '">' +
-          (id ? up ? slot(d.stem) + '<span class="gn">' + esc(d.nm.replace(/^The /, '')) + '</span>' : slot('mark-' + fam) : '') + '<span class="gc">' + coin(n) + '</span></button>';
+          (id ? up ? slot(d.stem) + '<span class="gn">' + esc(d.nm.replace(/^The /, '')) + '</span>' : slot((exp('back-' + fam) ? 'back-' : 'mark-') + fam) : '') + '<span class="gc">' + coin(n) + '</span></button>';
       });
+      if (h) h = '<p class="gpnote">Price to call a god</p>' + h;
     }
     if (el.ttHtml === h) return; el.ttHtml = h; el.innerHTML = h; UI.fillArt(el);
   }
@@ -67,7 +71,7 @@ var TT_BOXUI = (function () {
   var NUM = ['1', '2', '3', '4', '5', '6'];
   function icon(e) { return e.ic.map(function (k) { return k.slice(0, 4) === 'col-' ? '<i class="ecol" style="--cc:var(--c-' + k.slice(4) + ')"></i>' : k === 'cut' ? '<b class="ecut">-1</b>' : k === 'more' ? '<b class="ecut">+2</b>' : k === 'again' ? '<b class="ecut">&#8635;</b>' : k === 'link' ? '<svg class="elk" viewBox="0 0 40 20" aria-hidden="true"><g fill="none" stroke="#2b1d0e" stroke-width="4"><rect x="3" y="4" width="20" height="12" rx="6"/><rect x="17" y="4" width="20" height="12" rx="6"/></g></svg>' : UI.tkn(k); }).join(''); }
   function halls() {
-    var G = U.G, el = $('halls'); if (!el) return; el.hidden = !G.halls; if (el.hidden) return; var q = G.pend[0], me = seat(), V = q && q.type === 'ask' && UI.canAct() ? E.validMoves(G).map(function (m) { return m.v; }) : [], h = '';
+    var G = U.G, el = $('halls'); if (!el) return; el.hidden = !G.halls; if (el.hidden) return; backdrop(el, 'board-assembly'); var q = G.pend[0], me = seat(), V = q && q.type === 'ask' && UI.canAct() ? E.validMoves(G).map(function (m) { return m.v; }) : [], h = '';
     G.halls.forEach(function (H, i) {
       var c = X.ctl(G, i), t = V.indexOf('put:' + i) >= 0 ? 'put:' + i : V.indexOf('out:' + i) >= 0 ? 'out:' + i : V.indexOf('to:' + i) >= 0 ? 'to:' + i : '';
       h += '<button class="hl' + (c === me ? ' mine' : c >= 0 ? ' his' : '') + (t ? ' put' : '') + '" data-hall="' + i + '"' + (t ? ' data-go="' + t + '"' : '') + ' aria-label="Hall ' + NUM[i] + ', ' + UI.plural(TT.HALLVP[i], 'point') + '. You ' + H.n[me] + ', rival ' + H.n[1 - me] + '. ' + H.ed.map(function (e) { return e.up ? BY[e.id].text : 'Hidden edict'; }).join('. ') + '">' +
@@ -94,8 +98,9 @@ var TT_BOXUI = (function () {
   function mayAct() { var G = U.G; return UI.canAct() && G.phase === 'play' && !G.pend.length; }
   // the first pyramid while the wonders are chosen
   function seeAge() {
-    var G = U.G, xm = 0, n = 0; G.pyr.forEach(function (c) { xm = Math.max(xm, Math.abs(c.x)); n = Math.max(n, c.r); }); var W = Math.min(innerWidth - 60, 700), u = W / (2 * xm + 2), w = u * 1.9, h = Math.max(74, w * 1.15);
+    var G = U.G, xm = 0, n = 0; G.pyr.forEach(function (c) { xm = Math.max(xm, Math.abs(c.x)); n = Math.max(n, c.r); }); var W = Math.min(innerWidth - 72, 700), u = W / (2 * xm + 2), w = u * 1.9, h = Math.max(74, w * 1.15);
     UI.peek('<h3>Age I</h3><p>' + (G.gods ? 'Free a marked card and you choose a god of that family.' : 'These cards wait after the wonders are chosen.') + '</p><div id="seep" style="position:relative;width:' + W + 'px;height:' + h * (n * .72 + 1) + 'px"></div>');
+    document.querySelector('#peek .pk').style.maxWidth = (W + 36) + 'px';
     G.pyr.forEach(function (c) { var e; if (c.up) e = UI.cardEl(BY[c.id], w); else { e = document.createElement('div'); e.className = 'card v4 down a1'; var bo = UI.backOf(BY[c.id]); if (bo) e.classList.add('own', 'b-' + bo.k); e.innerHTML = slot('back-age1') + (bo ? '<div class="bk">' + bo.svg + '</div>' : '') + badge(c); UI.fillArt(e); } e.style.cssText += ';position:absolute;width:' + w + 'px;height:' + h + 'px;left:' + (W / 2 + c.x * u - w / 2) + 'px;top:' + c.r * h * .72 + 'px;z-index:' + c.r; $('seep').appendChild(e); });
     if (G.halls) $('seep').insertAdjacentHTML('afterend', '<h3>The halls</h3>' + G.halls.map(function (H, i) { var e = H.ed[0]; return '<div class="bl"><span class="he big">' + (e.up ? icon(BY[e.id]) : '<b class="hq">?</b>') + '</span><p><b>Hall ' + NUM[i] + ', ' + UI.plural(TT.HALLVP[i], 'point') + '.</b> ' + (e.up ? esc(BY[e.id].text) : 'Hidden edict') + '.</p></div>'; }).join('')); UI.fillArt($('peek'));
   }
@@ -248,7 +253,7 @@ var TT_BOXUI = (function () {
     if (m.t === 'plot') return nm + ' uses a secret plot.'; if (m.t === 'prep') return nm + ' lays a card under a plot.';
     return nm + ' thinks about it.';
   }
-  function track() { var G = U.G, m = $('mil'), b = $('guard'); if (!m) return; if (G.guard == null) { if (b) b.remove(); return; } if (!b) { b = document.createElement('i'); b.id = 'guard'; b.setAttribute('aria-label', 'Barrier'); m.appendChild(b); } b.style.left = 100 * (G.guard + 9.5) / 19 + '%'; }
+  function track() { var G = U.G, m = $('mil'), b = $('guard'); if (!m) return; if (G.guard == null) { if (b) b.remove(); return; } if (!b) { b = document.createElement('i'); b.id = 'guard'; b.setAttribute('aria-label', 'Barrier'); m.appendChild(b); } var bu = exp('barrier'); if (bu) { b.style.background = 'url(' + bu + ') center/contain no-repeat'; b.style.border = '0'; b.style.width = '26px'; b.style.marginLeft = '-13px'; } b.style.left = 100 * (G.guard + 9.5) / 19 + '%'; }
 
   // ---- the coach: one short window the first time a new thing matters
   var TIPS = [

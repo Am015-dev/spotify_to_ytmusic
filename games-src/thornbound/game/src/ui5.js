@@ -71,7 +71,16 @@ document.addEventListener('click',e=>{
    case 'wspeed':UI.speed=UI.speed>=4?1:UI.speed*2;renderAll();break;
    // start screen
    case 'mode':sv.mode=t.dataset.v;if(t.dataset.go){startFromSetup();break}renderStart();break;
-   case 'np':sv.np=+t.dataset.v;renderStart();break;
+    case 'np':sv.np=+t.dataset.v;UI.soloList=0;renderStart();break;
+    // solo: the Bramble as the opponent (choice kept in tb_solo, own list in tb_solo_own)
+    case 'adv':try{localStorage.setItem('tb_adv',t.dataset.v)}catch(e){}renderStart();break;
+    case 'join':try{localStorage.setItem('tb_join',t.dataset.v)}catch(e){}UI.soloList=0;renderStart();break;
+    case 'solop':soloSet(t.dataset.v);UI.soloList=0;renderStart();break;
+    case 'solob':UI.soloList=1;renderStart();break;
+    case 'soloback':UI.soloList=0;UI.soloOpen=0;renderStart();break;
+    case 'solot':UI.soloOpen=UI.soloOpen===+t.dataset.v?0:+t.dataset.v;renderStart();break;
+    case 'solog':soloSetSide(+t.dataset.n,t.dataset.v);renderStart();break;
+    case 'solos':soloSurprise();renderStart();break;
    case 'fac':sv.faction=t.dataset.v;renderStart();break;
    case 'len':sv.length=t.dataset.v;renderStart();break;
    case 'gd':sv.guide=t.dataset.v;renderStart();break;
@@ -100,7 +109,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.pop&&!GX.open){closePop();e.preventDefault()}});
 function toast(t){UI.toast=t;const l=$('#live');if(l)l.textContent=t}
 // start screens (title, setup, online): see part 7
-function startFromCfg(c){hideStart();const o={np:c.np,length:c.length,faction:c.faction,levels:c.levels,guide:c.guide,seatFactions:c.seats.map(s=>s.faction),humanSeats:c.humanSeats};
+function startFromCfg(c){hideStart();const o={np:c.np,length:c.length,faction:c.faction,levels:c.levels,guide:c.guide,seatFactions:c.seats.map(s=>s.faction),humanSeats:c.humanSeats,sim:c.sim};
   if(c.tutorial&&typeof tutStart==='function')tutStart();else if(c.guided)newGame('guided',o);else newGame(c.mode==='watch'?'ai':c.mode,o)}
 function afterStart(){closePop(true);GX.close();UI.mapReset=true;renderAll();pump()}
 // ---------------------------------------------------------------- drawers

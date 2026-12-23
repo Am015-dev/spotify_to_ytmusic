@@ -18,10 +18,23 @@
 #bd.pv .wprom{background:#fbf1d8;border-left:6px solid #a43d31;border-radius:10px;padding:5px 12px;font-size:15px}#bd.pv .wprom b{display:block;font-size:14px}
 #bd.pv.water.tall .pv-tab .pv-tn{display:none}
 /* wide tables: Map and Stream share the first column; the switch sits on its upper edge */
-#bd.pv.water.wide .pv-panel:is([data-p=places],[data-p=stream]){grid-area:places;padding-top:44px}#bd.pv.water.lap .pv-panel:is([data-p=places],[data-p=stream]){grid-area:2/1}
-#bd.pv.water.wide .pv-panel:is([data-p=places],[data-p=stream]) .pv-h{display:none}
+#bd.pv.water.wide .pv-panel:is([data-p=places],.wpan){grid-area:places;padding-top:44px}#bd.pv.water.lap .pv-panel:is([data-p=places],.wpan){grid-area:2/1}
+#bd.pv.water.wide .pv-panel:is([data-p=places],.wpan) .pv-h{display:none}
 #bd.pv.water.wide .wsws{grid-area:places;display:flex;gap:6px;align-self:start;z-index:4}#bd.pv.water.lap .wsws{grid-area:2/1}
 .wsw{position:relative;min-height:38px;padding:0 20px;border:2px solid #5b4026;border-radius:10px;background:#d9c49a;color:#2a1f19;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.wsw.on{background:#fbf1d8;box-shadow:inset 0 -4px 0 #c98a22}
 .wsw.hot::after{content:'';position:absolute;right:6px;top:5px;width:9px;height:9px;border-radius:50%;background:#e0a92e;box-shadow:0 0 0 2px #5a3c22}
-#bd.pv.water.wide:not(.wshow) .pv-panel[data-p=stream],#bd.pv.water.wide.wshow .pv-panel[data-p=places]{visibility:hidden;pointer-events:none}
+#bd.pv.water.wide .pv-panel.wpan:not(.front),#bd.pv.water.wide.wshow .pv-panel[data-p=places]{visibility:hidden;pointer-events:none}
 #bd.pv.water.lap:not(.lap-s) :is(.wland,.wfloat){min-height:74px}#bd.pv.water.lap:not(.lap-s) .wpic{flex-basis:128px}#bd.pv.water.lap:not(.lap-s) .wtx{font-size:17px}#bd.pv.water.lap:not(.lap-s) .wtx>b{font-size:19px}
+/* the boxes drawn by boxPanel, and more than one box on the table */
+#bd.pv .wgh{font-weight:700;font-size:16px;color:#fbf1d8;padding:4px 4px 0;text-shadow:0 1px 2px #2a1608}
+#bd.pv .wgrp{display:grid;gap:5px}#bd.pv .wgrp.two{grid-template-columns:1fr 1fr}
+#bd.pv .wgrp .wtx{padding:5px 8px}#bd.pv .wgrp.two .wpic{flex-basis:54px}#bd.pv .wland.wflat{cursor:default;min-height:0!important}#bd.pv .wflat .wtx{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:0 8px}#bd.pv .two .wflat .wtx{flex-direction:column}#bd.pv .won{border-color:#a43d31;background:#fff6d6}
+#bd.pv .wtag{display:flex;flex-wrap:wrap;gap:2px 8px;font-weight:700;color:#7a3a12}#bd.pv .wmark{font-style:normal;display:inline-flex;align-items:center;gap:3px;color:#4c5a24}
+#bd.pv.water.lap:not(.lap-s) .wgrp.two .wpic{flex-basis:96px}#bd.pv.water.lap:not(.lap-s) .wgh{font-size:19px}
+#bd.pv.manybox.tall .pv-tabs{overflow-x:auto;scrollbar-width:none}#bd.pv.manybox.tall .pv-tab{flex:0 0 auto;padding:0 10px}
+#bd.pv.manybox .wsw{padding:0 11px}
+/* The Quiet Fog: a place of the map under fog; the word sits where neither the name nor "shared" stands */
+#bd.pv .wveil{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(60% 24% at 30% 42%,rgba(240,246,244,.92),transparent),radial-gradient(64% 24% at 74% 56%,rgba(232,240,240,.88),transparent)}
+#bd.pv .wmarked{position:absolute;z-index:3;right:3px;top:36px;background:#24384f;color:#eef5f6;border-radius:9px;padding:0 6px;font-size:14px;font-weight:700;pointer-events:none}
+#bd.pv.wide .wmarked{right:auto;left:50%;top:36px;transform:translateX(-50%);padding:1px 10px}
+#bd.pv.tall .tile.m-fog{overflow:visible!important}#bd.pv.tall .wmarked{top:auto;right:auto;left:50%;bottom:-17px;transform:translateX(-50%);padding:0 9px}

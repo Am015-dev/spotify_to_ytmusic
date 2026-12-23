@@ -14,7 +14,7 @@ function renderRival(seat) {
     return;
   }
   const p = G.players[seat], sc = score(seat);
-  b.appendChild(h('div.rhead', pawn(seat, 28), h('div', h('b', p.name), h('div.sm', (p.ai ? 'Computer (' + p.ai + ')' : 'Player') + ' · ' + SEASN[p.season] + (p.passed ? ' · passed' : '')))));
+  b.appendChild(h('div.rhead', pawn(seat, 28), h('div', h('b', p.name), h('div.sm', (p.ai ? 'Computer' + (/^j:/.test(p.ai) ? '' : ' (' + p.ai + ')') : 'Player') + ' · ' + SEASN[p.season] + (p.passed ? ' · passed' : '')))));
   b.appendChild(h('div.kv', h('span', 'Points so far'), h('b', sc.total)));
   [['Cards in the city', sc.cards, 'points printed on your buildings and critters'], ['Point tokens', sc.tokens, 'tokens from cards and places'], ['Events', sc.events, 'flags you claimed (3 each for basic events)'], ['Bonus cards', sc.bonus, 'prosperity bonuses'], ['Journey', sc.journey, 'workers on the Long Road']].forEach(r => { if (r[1] || r[0] === 'Cards in the city') b.appendChild(h('div.kv.why', h('span', r[0] + ': ' + r[2]), h('b', '+' + r[1]))); });
   b.appendChild(h('div.kv', h('span', 'Workers'), h('b', availW(p) + ' free of ' + p.workers)));
@@ -37,29 +37,30 @@ function renderDrawers() {
 }
 // ---- start screen
 // the add-on boxes switched on at the title (remembered on this device)
+const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
 function boxesOn() { try { return JSON.parse(localStorage.getItem('hb_boxes') || '{}') || {}; } catch (e) { return {}; } }
 function renderStart() {
   const s = $('#start'); s.hidden = false; s.innerHTML = '';
   if (NET.on) { netStartScreen(s); return; }
   const o = UI.opt = UI.opt || Object.assign({}, DEF);
   const seg = (l, key, vals, fmt) => h('div.seg', h('span.lbl', l), vals.map(v => h('button.chipb' + (o[key] === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': key, 'data-v': v, type: 'button' }, fmt ? fmt(v) : v)));
-  const modes = (firstTime() ? [['guided', 'Guided']] : []).concat([['vs', 'vs computer'], ['solo', 'Solo'], ['hot', 'Hot-seat'], ['ai', 'Watch']]).concat(window.CAMPAIGN ? [['story', 'Story']] : []);
-  const mode = o.mode || (firstTime() ? 'guided' : 'vs');
-  const playBtn = h('button.sbtn.big', { 'data-start': 'play', 'data-a': 'play', type: 'button' }, h('b', mode === 'story' ? 'Play the story' : 'Play'));
-  const learnBtn = typeof GXT !== 'undefined' ? h('button.btn.learn', { 'data-a': 'learn', type: 'button' }, tutDone() ? 'Replay the coached first game' : 'New here? Learn in 5 minutes') : null;
-  const startBtns = firstTime() && !tutDone() && learnBtn ? [learnBtn, playBtn] : [playBtn, learnBtn];   // first visit: the coached first game comes first
+  // one way in, one way to play, one journey; everything else waits under More
+  const first = firstTime() && !tutDone() && typeof GXT !== 'undefined', learn = (t, sub, big) => h('button.sbtn' + (big ? '.big' : ''), { 'data-a': 'learn', type: 'button' }, h('b', t), sub ? h('span', sub) : null);
+  const play = h('button.sbtn' + (first ? '' : '.big'), { 'data-start': 'play', 'data-a': 'play', type: 'button' }, h('b', 'Play'), h('span', 'A whole game against the computer'));
+  const more = (t, m, sub) => h('button.sbtn', { 'data-a': 'start', 'data-m': m, type: 'button' }, h('b', t), h('span', sub));
   const card = h('div.scard',
     h('h1', h('span', { html: ICO.tree }), 'Hollowbough'),
     h('p.tag', 'Build a woodland city. Outlast the winter.'),
-    startBtns,
-    h('div.opts',
-      h('div.seg', h('span.lbl', 'Mode'), modes.map(m => h('button.chipb' + (mode === m[0] ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'mode', 'data-v': m[0], type: 'button' }, m[1]))),
-      mode === 'vs' || mode === 'hot' ? seg('Players', 'np', [2, 3, 4]) : null,
-      mode === 'vs' ? seg('Computer', 'level', ['easy', 'normal', 'hard']) : null,
-      mode === 'solo' ? seg('Rival', 'solo', [1, 2, 3, 'run'], v => v === 'run' ? 'All three in a row' : D.soloLevels[v - 1]) : null),
-    ['vs', 'solo', 'hot', 'ai'].includes(mode) ? h('div.opts', h('div.seg', h('span.lbl', 'Extra box'), h('button.chipb' + (boxesOn().water ? '.on' : ''), { 'data-a': 'box', 'data-v': 'water', type: 'button', 'aria-pressed': boxesOn().water ? 'true' : 'false' }, 'High Water: ' + (boxesOn().water ? 'on' : 'off')))) : null,
-    netBlock(),
-    hasSave() ? h('button.btn', { 'data-a': 'loadsave', type: 'button' }, 'Continue saved game') : null);
+    hasSave() ? h('button.sbtn', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), h('span', 'Your saved game')) : null,
+    first ? learn('First game', 'A whole game, explained as you play', true) : null,
+    play,
+    h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
+      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', 'Extra boxes: ' + (HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]).join(', ') || 'all off')), h('div.seg', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')))))),
+    window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
+    h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
+      first ? null : learn('Learn to play', 'A whole game, explained as you play'),
+      more('Solo', 'solo', 'You and Old Grimbeard, with a die'), seg('Old Grimbeard is', 'solo', [1, 2, 3, 'run'], v => v === 'run' ? 'All three in a row' : D.soloLevels[v - 1]),
+      more('Pass and play', 'hot', 'Friends on one screen'), more('Watch', 'ai', 'The computers play each other'), netBlock()));
   s.appendChild(h('div.skylogo', { 'aria-hidden': 'true' }, 'Hollowbough', h('small', 'Build a woodland city. Outlast the winter.')));
   s.appendChild(card);
 }
@@ -98,9 +99,9 @@ document.addEventListener('click', ev => {
     case 'play': { const m = (UI.opt && UI.opt.mode) || (firstTime() ? 'guided' : 'vs'); if (m === 'guided') { if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break; } if (m === 'story') { storyOpen(); break; } if (m !== 'ai' && tutOffer(() => newGame(m))) break; newGame(m); break; }
     case 'learn': tutStart(); break;
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
-    case 'opt': { UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
-    case 'wsw': UI.wStream = d.v === 'stream'; snd('click', { vol: .4 }); render(); break;
-    case 'box': { const b = boxesOn(); b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
+    case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
+    case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
+    case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = boxesOn(); b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;

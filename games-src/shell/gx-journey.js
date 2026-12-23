@@ -96,11 +96,11 @@
     W = { L: L, wide: isW, svg: svg, world: world, map: map, head: head, back: back, put: put, sg: sg, off: off, at: at, o: o };
     signs(); if (!isW) map.scrollTop = L.stops[at][1] / L.h * svg.getBoundingClientRect().height - map.clientHeight * .6;
     if (o.at == null) callout(cur);
-    SHOWN = { w: root.innerWidth, h: root.innerHeight };
+    SHOWN = { w: root.innerWidth, h: root.innerHeight, l: world.offsetWidth };
   };
 
   // where a point of the drawing is, in pixels of the world element
-  function px(x, y) { var m = W.svg.getScreenCTM(), b = W.world.getBoundingClientRect(); return [x * m.a + m.e - b.left, y * m.d + m.f - b.top, m.a]; }
+  function px(x, y) { var m = W.svg.getScreenCTM(), b = W.world.getBoundingClientRect(), z = b.width / W.world.offsetWidth || 1; return [(x * m.a + m.e - b.left) / z, (y * m.d + m.f - b.top) / z, m.a / z]; }   // z: the root zoom of gx-wide.js
   function signs() {
     A.data().acts.forEach(function (a, i) {
       var q = W.L.signs[i], p = px(q[0], q[1]), e = el('div', 'gxj-sign', '<b>' + esc(a.title) + '</b>'); W.world.appendChild(e);
@@ -166,7 +166,7 @@
     var list = A.chapters(), i = list.indexOf(c), open = A.isOpen(c), s = st(c), d = GXJ.prepare(c), n = (c.setup && c.setup.n) || 2;
     var start = [c.stop.also, J().startLine && J().startLine(d)].filter(Boolean).join(' '), rw = s.beaten ? [] : reward(c), more = c.stars.slice(1).map(function (x) { return low(x.text); });
     var h = '<p class="gxj-k">Stop ' + (i + 1) + ', ' + esc(actOf(c).title) + '</p><h3>' + esc(c.title) + '</h3><div class="gxj-who">' + face(c) + '<div><b>' + esc(c.opponent.name) + '</b><span>' + (c.boss ? 'Boss. ' : '') + (J().whoLine ? esc(J().whoLine(d)) : STRENGTH[d.opponent.aiLevel] + (n > 2 ? ' and ' + (n - 2) + ' more ' + (J().extra || 'rival') + (n > 3 ? 's' : '') : '')) + '</span></div></div>' +
-      '<p class="gxj-line">' + esc(c.stop.line) + '</p><dl><dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd><dt>New</dt><dd>' + esc(c.stop.new) + '</dd>' + (start ? '<dt>Start</dt><dd>' + esc(start) + '</dd>' : '') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + '</dl>' +
+      '<p class="gxj-line">' + esc(c.stop.line) + '</p><dl><dt>Goal</dt><dd>' + esc(d.goal.text) + '</dd><dt>New</dt><dd>' + esc(c.stop.new) + '</dd>' + (start ? '<dt>Start</dt><dd>' + esc(start) + '</dd>' : '') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + '</dl>' +
       '<div class="gxj-more">' + marks(s.stars || 0) + '<span>' + (s.beaten && s.lv ? 'Won on ' + cap(s.lv) + '. ' : '') + (s.stars === 3 ? 'All three ' + J().markName + 's.' : '1 for the goal. More: ' + esc(more.join(', ')) + '.') + '</span></div>';
     var b = [];
     if (open) { b.push(btn('gxj-go', s.beaten ? 'Play again' : 'Play', function () { GXJ.play(c.id); })); if (s.losses >= 2 && !s.beaten) { b.push(btn('gxj-sec', 'Easier game', function () { GXJ.play(c.id, { easy: true }); })); if (list[i + 1]) b.push(btn('gxj-sec', 'Go on', function () { pass(c); shut(); GXJ.map(); GXJ.card(list[i + 1]); })); } }
@@ -205,7 +205,7 @@
   }
 
   if (root && root.addEventListener) root.addEventListener('resize', function () {
-    if (!W || !W.svg.isConnected || !SHOWN || (SHOWN.w === root.innerWidth && SHOWN.h === root.innerHeight) || W.map.parentNode.querySelector('.gxj-scrim')) return;
+    if (!W || !W.svg.isConnected || !SHOWN || (SHOWN.w === root.innerWidth && SHOWN.h === root.innerHeight && SHOWN.l === W.world.offsetWidth) || W.map.parentNode.querySelector('.gxj-scrim')) return;
     GXJ.map(W.o);
   });
   if (doc) root.GXJ = GXJ;

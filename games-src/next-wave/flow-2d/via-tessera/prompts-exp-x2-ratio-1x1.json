@@ -3,7 +3,7 @@
  "ratio": "1:1",
  "flow_aspect": "1:1",
  "style": "Flat mosaic board game icon art, bold simple shapes, thick dark round outline, warm terracotta, cream, deep blue and ochre, an old Mediterranean trade world. No text, no letters, no numbers, no logos.",
- "wired": false,
+ "wired": true,
  "cards": [
   [
    "exp-x2-good-salt",

@@ -182,8 +182,13 @@
     var tr = firstLine(e); if (!tr || tr.width < 2 || tr.left < 0 || tr.right > innerWidth || tr.top < 0 || tr.bottom > innerHeight || scrolledOut(e, tr)) return null;
     var xs = [tr.left + Math.min(3, tr.width / 4), tr.left + tr.width / 2, tr.right - Math.min(3, tr.width / 4)], y = tr.top + tr.height / 2;
     var sc = null; for (var a = e.parentElement; a && a !== document.body; a = a.parentElement) { var ac = getComputedStyle(a); if (/(auto|scroll)/.test(ac.overflowY) && a.scrollHeight > a.clientHeight + 4) { sc = a; break; } }   // text scrolled under the panel's sticky head is how scrolling works, not a fault
+    // text that lets touches through (pointer-events:none) is hit-testable only while sampled, so the real paint order decides; the inline style is put back either way
+    var sa = e.getAttribute('style'), lift = getComputedStyle(e).pointerEvents === 'none';
+    if (lift) e.style.setProperty('pointer-events', 'auto', 'important');
+    try {
     for (var i = 0; i < 3; i++) { var top = document.elementFromPoint(xs[i], y); if (top && sc && !sc.contains(top)) { var pin = false; for (var z = top; z && z !== document.body; z = z.parentElement) if (/(sticky|fixed|absolute)/.test(getComputedStyle(z).position) && !z.contains(e)) pin = true; if (pin && sc.parentElement && sc.parentElement.contains(top)) continue; } if (top && sc && sc.contains(top) && !top.contains(e)) { var pin2 = false; for (var z2 = top; z2 && z2 !== sc; z2 = z2.parentElement) if (/(sticky|fixed)/.test(getComputedStyle(z2).position)) pin2 = true; if (pin2) continue; } if (top && !related(top, e) && !/^(HTML|BODY)$/.test(top.tagName) && S.vis(top) && !modalLayer(top, e) && paints(top) && !top.closest(SKIPSEL)) return top; }
     return null;
+    } finally { if (lift) { if (sa === null) e.removeAttribute('style'); else e.setAttribute('style', sa); } }
   }
   /* ---- board surface: the play screen as it is right after the game starts, tips on. A game opens it with  GXS.boardOpen = function () {...}  (scn.js); else the title's Start button is tapped. ---- */
   var INSTR = /\b(tap|drag|drop|swipe|press|click|choose|pick|select|glowing)\b|^\s*(kick|play|gear|roll|draw|hold|flip|place|move|use|watch|wait|take|collect|buy|your turn|it.s your|now)\b/i;

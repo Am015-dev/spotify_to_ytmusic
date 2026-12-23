@@ -217,9 +217,11 @@
   var START = [{ coin: 2, compass: 0 }, { coin: 1, compass: 1 }, { coin: 2, compass: 1 }, { coin: 1, compass: 2 }];   // by turn order
   // ---- the rival crew (alone): 10 tiles a round. Five block a place; five act, each in a calm and a bold version (level = how many are bold). ----
   //      l / b = the arrow on the back of the calm / bold version: it decides the ties of the tile played before it. ----
-  var RIVAL = RES.map(function (k) { return { id: 'rv-' + k, name: 'Dig', a: 'dig', k: k, l: k === 'compass' || k === 'arrow' ? 'right' : 'left' }; }).concat([{ id: 'rv-scout', name: 'Discover', a: 'scout', l: 'left', b: 'left' }, { id: 'rv-study', name: 'Climb', a: 'study', l: 'left', b: 'right' }, { id: 'rv-hunt', name: 'Hunt', a: 'hunt', l: 'right', b: 'right' }, { id: 'rv-buyi', name: 'Buy an item', a: 'buyi', l: 'left', b: 'left' }, { id: 'rv-buya', name: 'Buy an artifact', a: 'buya', l: 'left', b: 'left' }]);
+  var RIVAL = RES.map(function (k) { return { id: 'rv-' + k, name: 'Dig', a: 'dig', k: k, l: k === 'compass' || k === 'arrow' ? 'right' : 'left' }; }).concat([{ id: 'rv-scout', name: 'Discover', a: 'scout', l: 'left', b: 'left', f: 'right' }, { id: 'rv-study', name: 'Climb', a: 'study', l: 'left', b: 'right', f: 'right' }, { id: 'rv-hunt', name: 'Hunt', a: 'hunt', l: 'right', b: 'right', f: 'right' }, { id: 'rv-buyi', name: 'Buy an item', a: 'buyi', l: 'left', b: 'left', f: 'left' }, { id: 'rv-buya', name: 'Buy an artifact', a: 'buya', l: 'left', b: 'left', f: 'right' }]);
   // the Discover tile, round 1 to 5: [level, does a guardian wake]; the calm one rests in the last round
-  var RIVAL_FIND = { calm: [[1, 1], [1, 0], [1, 1], [2, 0], null], bold: [[1, 0], [1, 1], [1, 0], [2, 1], [2, 0]] };
+  var RIVAL_FIND = { calm: [[1, 1], [1, 0], [1, 1], [2, 0], null], bold: [[1, 0], [1, 1], [1, 0], [2, 1], [2, 0]], fierce: [[1, 1], [1, 0], [1, 1], [2, 0], [2, 1]] };
+  // ---- solo add-on: what the crew wants to do before you, 5 cards
+  var GOALS = [{ id: 'item', name: 'An item', say: 'an item bought' }, { id: 'art', name: 'An artifact', say: 'an artifact bought' }, { id: 'find', name: 'A ruin', say: 'a ruin found' }, { id: 'glass', name: 'The climb', say: 'the magnifier moved up' }, { id: 'crew', name: 'Many explorers', say: 'explorers at work, 2 of yours or 3 of theirs' }];
   var RIVAL_BOLD = { easy: 0, normal: 2, hard: 5 };
   // ---- rivals with a style: what they like, in words, and the weights the computer plays with (ai.js) ----
   var STYLES = { research: { name: 'scholar', say: 'climbs to the temple' }, explore: { name: 'explorer', say: 'finds ruins and beats guardians' }, cards: { name: 'collector', say: 'collects strong cards' }, mixed: { name: 'all-rounder', say: 'takes what is best' } };
@@ -232,11 +234,12 @@
   var IDOL = {}; ID.forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; });
   var HELP = {}; AS.forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
   // everything a place does, as one op list: goods first, then the rest
-  function siteOps(S) { return S.use ? [{ u: [{ g: S.rew }] }] : (S.alt ? [] : [{ g: S.rew }]).concat(S.more); }
+  function siteOps(S) { return S.pays ? [{ or: [[{ p: S.pays }, { g: S.rew }]] }] : S.use ? [{ u: [{ g: S.rew }] }] : (S.alt ? [] : [{ g: S.rew }]).concat(S.more); }
   // plain-words text of an op list
   var n1 = function (t) { return t.map(function (x) { return TNAME[x]; }).join(' and '); };
   function opText(ops) {
     return (ops || []).map(function (o) {
+      var t5 = VD && VD.T5 && VD.T5(o); if (t5) return t5;
       if (o.xr) return (o.must ? 'drop ' : 'you may drop ') + (o.left ? 'the first item' : o.xr === 'i' ? 'an item' : 'a card') + ' of the stall';
       if (o.gr) return 'one guardian gift is ready again';
       if (o.gx) return 'turn down an unused guardian gift';
@@ -368,8 +371,8 @@
   };
   // a box adds its cards, places, guardians, idols and helpers to the dictionaries; the lists of the base box stay as they are
   var said = function (c) { if (!c.text) c.text = opText(c.ops).replace(/^./, function (m) { return m.toUpperCase(); }) + '.' + (c.free ? ' Free: it costs no turn.' : '') + (c.main ? ' Or, as your main action: ' + opText(c.main) + '.' : ''); };
-  function add(X) {
-    var N = Object.assign({}, X.cards, mk(X.item || [], 'item'), mk(X.art || [], 'art')); Object.keys(N).forEach(function (k) { CARDS[k] = N[k]; said(N[k]); });
+  function add(X, box) {
+    var N = Object.assign({}, X.cards, mk(X.item || [], 'item'), mk(X.art || [], 'art')); Object.keys(N).forEach(function (k) { CARDS[k] = N[k]; N[k].box = box; said(N[k]); });
     (X.guard || []).forEach(function (r) { GUARD[r[0]] = { id: r[0], name: r[1], cost: r[2], tr: signs(r[3]), boon: r[4], ref: r[5], use: r[6] || 0, text: 'Gift: ' + opText(r[4]) + '.' }; });
     [X.s1 || [], X.s2 || []].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
     (X.idol || []).forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; }); (X.help || []).forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
@@ -377,6 +380,6 @@
   var VD = { kit: { g: g, pay: pay, signs: signs, c: c, tiles: tiles, add: add }, STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }),
     GUARD: GUARD, GUARDS: GU.map(function (r) { return r[0]; }), SITE: SITE, CAMP: CAMP, CAMP2: CAMP2, SLOT1: SLOT1, SLOT2: SLOT2, DISC: DISC, S1: S1.map(function (r) { return r[0]; }), S2: S2.map(function (r) { return r[0]; }),
     IDOL: IDOL, IDOLS: ID.map(function (r) { return r[0]; }), SHRINE: SHRINE, SLOTS: SLOTS, HELP: HELP, HELPERS: AS.map(function (r) { return r[0]; }), BOARDS: BOARDS, bd: bd, TRACK: TRACK, TILES: TILES, DREAD_SUPPLY: DREAD_SUPPLY, NOTE_VP: NOTE_VP, GLASS_VP: GLASS_VP, TOP: TOP, TEMPLE: TEMPLE, TEMPLE_ARRIVE: TEMPLE_ARRIVE,
-    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, RIVAL_FIND: RIVAL_FIND, FEAR_TILES: FEAR_TILES, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
+    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, RIVAL_FIND: RIVAL_FIND, GOALS: GOALS, FEAR_TILES: FEAR_TILES, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
   if (typeof module !== 'undefined' && module.exports) module.exports = VD; else root.VD = VD;
 })(typeof window !== 'undefined' ? window : this);

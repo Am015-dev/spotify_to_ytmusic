@@ -61,7 +61,7 @@
   };
   X.recipes = function (G, L, T, pos, h) {
     if (G.mode === 'practice') return true; if (G.stage !== 'F') return false;
-    var g = L.gems, port = L.port, per = port ? 5 : 2, st = port ? 79 : g.step, w = port ? 77 : g.w, hh = port ? g.h : 42, rs = port ? g.rowStep : 46;
+    var g = Object.assign({}, L.gems, { x: L.gems.fx, y: L.gems.fy }), port = L.port, per = port ? 5 : 2, st = port ? 79 : g.step, w = port ? 77 : g.w, hh = port ? g.h : 42, rs = port ? g.rowStep : 46;
     ['any3', 'trip', 'r159', 'rv1', 'rv2', 'rv3', 'rv4', 'rkey', 'rstar', 'rdisc'].forEach(function (id, i) {
       var rv = !!ED.RIVER[id], used = rv ? G.usedr[id] : G.used[id];
       h.push('<div class="rec f' + (used ? ' used' : '') + (T.recs[id] ? ' tgt' : '') + '" style="' + pos(g.x + (i % per) * st, g.y + Math.floor(i / per) * rs, w, hh) + '" ' + (rv ? 'data-sx="rv" data-rv="' + id + '" data-rec="' + id + '"' : 'data-rec="' + id + '"') + '>' + (RVL[id] ? five(RVL[id]) : '<span>' + (H.REC_LABEL[id] || { rkey: '5 / 7', rstar: '33 888', rdisc: 'Stone' }[id]) + '</span>') + (used ? svg('<path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3"/>', 0, 'done') : '') + '</div>');
@@ -80,7 +80,6 @@
     if (G.asks && G.asks.length) return ASK[G.asks[0].k];
     if (G.half) return G.half.must ? 'The Fair: now a second card' : 'A second card, or stop here';
     if (G.solo) return H.NAMES[U.me] + (me().hand.length ? (G.free ? ': tap a card, it passes all curses' : ': tap a card') : ' has no card: draw with a stone');
-    if (G.stage) return { B: 'Tap a card. The top row holds the Keys', C: 'Tap a card. Lay the colours of a puzzle', D: 'Tap a card. Numbers on skulls hurt the Doorkeeper', E: 'Tap a card. Work on your tasks', F: 'Tap a card. Each Key needs another way' }[G.stage];
     return null;
   };
   X.press = function () { var G = U.G; if (G.asks && G.asks.length) return X.askWin(); if (G.half) U.act({ t: 'stop' }); };
@@ -187,7 +186,7 @@
   X.end = function (G) {
     if (G.story) return U.story.end(G);
     var win = G.over === 'win', st = G.stage || 'A', next = 'ABCDEF'['ABCDEF'.indexOf(st) + 1], plain = !G.plus && !G.mode && !G.solo; if (win && plain) ls('ed2-won' + st, '1');
-    var w = H.win('<h3>' + (win ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p>' + U.record(G) + '<p>' + X.title(G) + (G.stage ? '. Keys: ' + G.keys + ' of 4' : G.mode ? '. Awake: ' + G.woke.length + ' of 9' : '. Stars: ' + ED.nStars(G) + ' of 4') + '.</p>' + (win && st === 'F' ? '<p>New: the Doorkeeper’s own starting cards, purple 1 to 5. Choose them under “Chapter and level”.</p>' : '') + '<button class="btn big" data-again="1">Play again</button>' + (win && plain && next ? '<button class="btn big" data-next="' + next + '">Next: ' + STAGES[next].name + '</button>' : ''), 'small end');
+    var w = H.win(H.endPic(G) + '<h3>' + (win ? 'You won together' : 'The table goes dark') + '</h3><p>' + U.whyOver(G) + '</p>' + U.record(G) + '<p>' + X.title(G) + (G.stage ? '. Keys: ' + G.keys + ' of 4' : G.mode ? '. Awake: ' + G.woke.length + ' of 9' : '. Stars: ' + ED.nStars(G) + ' of 4') + '.</p>' + (win && st === 'F' ? '<p>New: the Doorkeeper’s own starting cards, purple 1 to 5. Choose them under “Chapter and level”.</p>' : '') + '<button class="btn big" data-again="1">Play again</button>' + (win && plain && next ? '<button class="btn big" data-next="' + next + '">Next: ' + STAGES[next].name + '</button>' : ''), 'small end');
     H.sfx(win ? 'star' : 'low');
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-again],[data-next]'); if (!b) return; H.closeWin(); if (b.dataset.next) { U.stageId = b.dataset.next; ls('ed2-stage', U.stageId); } U.newGame(U.players); U.stage.intro(); });
   };

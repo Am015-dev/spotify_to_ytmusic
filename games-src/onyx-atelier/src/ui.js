@@ -27,7 +27,8 @@ var UI = (function () {
   function human() { var g = G(); return g && !g.over && g.turn === 0 && !U.busy; }
   // two people on one device: whoever holds it sits at the bottom; between turns the table is covered and turned round (E.flip). G.who = the person holding it
   function hot() { return U.level === 'two' && !U.camp && !U.tut; }
-  function who(p) { return hot() ? 'Player ' + ((G().who ^ p) + 1) : p ? 'Rival' : 'You'; }
+  function who(p) { return hot() ? 'Player ' + ((G().who ^ p) + 1) : p ? rivalName() : 'You'; }
+  function rivalName() { return U.camp ? U.camp.def.opponent.name.split(' ')[0] : 'Rival'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
@@ -46,7 +47,7 @@ var UI = (function () {
     var c = E.card(id), h = '<span class="hd">';
     if (c.pts) h += '<span class="ptd pt">' + c.pts + '</span>';
     if (c.b) { if (c.n === 2) h += OART.gm(c.b, 'bg2'); h += OART.gm(c.b, 'bg'); }
-    h += '</span>' + OART.jewel(c.lvl, c.b) + '<span class="md">';
+    h += '</span>' + OART.jewel(c.lvl, c.b, id) + '<span class="md">';
     for (var i = 0; i < c.cr; i++) h += OART.icon('crown');
     if (c.ab) h += OART.icon('ab-' + c.ab);
     h += '</span><span class="cost">';
@@ -58,7 +59,7 @@ var UI = (function () {
   // ---------- The Glassworks: the workshop cards (mark on top, cost below; on a large one also the piece of glass)
   function glassOn() { return LS('oa_glass') === '1'; }
   function workMark(s) { var cut = { dye: 2, mix: 1, deep: 3, milk: 1 }[s.k]; return cut ? '<b class="cut">\u2212' + cut + '</b>' + OART.gm(s.a || (s.k === 'milk' ? 'p' : 'x')) : OART.icon('wk-' + s.k); }
-  function workHtml(id) { var s = E.SHOP[id], h = '<span class="hd">' + workMark(s) + '</span>' + OART.ware(s.k in { dye: 1, mix: 1, deep: 1, milk: 1 } ? 0 : s.k in { court: 1, night: 1, hook: 1, spy: 1 } ? 1 : 2, s.a) + '<span class="cost">'; ['v', 'w', 'u', 'g', 'r', 'k', 'p', 'o'].forEach(function (k) { if (s.c[k]) h += cost(k, s.c[k]); }); return h + '</span>'; }
+  function workHtml(id) { var s = E.SHOP[id], h = '<span class="hd">' + workMark(s) + '</span>' + OART.work(s, s.k in { dye: 1, mix: 1, deep: 1, milk: 1 } ? 0 : s.k in { court: 1, night: 1, hook: 1, spy: 1 } ? 1 : 2, s.a) + '<span class="cost">'; ['v', 'w', 'u', 'g', 'r', 'k', 'p', 'o'].forEach(function (k) { if (s.c[k]) h += cost(k, s.c[k]); }); return h + '</span>'; }
   function workWords(id) { var s = E.SHOP[id], w = OG.WHAT[s.k]; return [w[0], w[1].replace('{a}', { r: 'Rubies', k: 'Onyx' }[s.a] || NAME[s.a] + 's')]; }
   function workRow(id, tail) { var w = workWords(id); return '<div class="card work">' + workHtml(id) + '</div><span class="wt"><b>' + E.SHOP[id].n + '</b><i>' + w[0] + '</i>' + w[1] + (tail || '') + '</span>'; }
   function costWords(pay, gold) { var a = []; Object.keys(pay).forEach(function (k) { a.push(pay[k] + ' ' + NAME[k]); }); if (gold) a.push(gold + ' Gold'); return a.length ? a.join(', ') : 'nothing'; }
@@ -122,6 +123,13 @@ var UI = (function () {
     var sum = l.reduce(function (n, id) { return n + E.card(id).pts; }, 0);
     return '<span class="stk' + (l.length > 2 ? ' m3' : '') + (l.length > 4 ? ' m5' : '') + '" data-sum="' + (sum || '') + '" aria-label="' + plural(l.length, 'jewel') + ' bought, ' + plural(sum, 'point') + '">' + l.map(function (id) { var k = E.card(id); return '<i class="' + (c === 'o' ? '' : 'b-' + c) + '">' + (k.pts || '') + '</i>'; }).join('') + '</span>';
   }
+  // what a sign means, written on the first jewel carrying it that I can buy; it goes with my turn
+  var SIGN = { again: 'Extra turn', token: 'Extra gem', priv: 'Favour', steal: 'Steal a gem' };
+  function signWord(ab) {
+    var g = G(), seen = U.sign; if (!ab || !SIGN[ab] || U.tut) return ''; if (!seen || seen.g !== g.seed) seen = U.sign = { g: g.seed, at: {} };
+    if (seen.at[ab] === undefined) seen.at[ab] = g.n;
+    return seen.at[ab] === g.n ? '<em class="sgn">' + SIGN[ab] + '</em>' : '';
+  }
   function pyr() {
     var g = G(), el = $('#pyr'), h = '';
     var buy = {}, res = {}, q = human() && g.pend, pick = U.mode === 'res' || q && q.h === 'keep', shop = {};
@@ -135,10 +143,10 @@ var UI = (function () {
         if (id === null) { h += '<div class="card empty"></div>'; return; }
         var k = l + ':' + i, cls = cardCls(id) + (pick ? (res[k] ? ' glow' : '') : buy[k] ? ' can' : '');
         if (U.tut && U.tut.card !== undefined && U.tut.card !== id) cls = cls.replace(' can', '').replace(' glow', '');
-        h += '<button class="' + cls + '" data-l="' + l + '" data-i="' + i + '" data-id="' + id + '" aria-label="' + esc(cardLabel(id)) + '">' + cardHtml(id) + '</button>';
+        h += '<button class="' + cls + '" data-l="' + l + '" data-i="' + i + '" data-id="' + id + '" aria-label="' + esc(cardLabel(id)) + '">' + cardHtml(id) + (buy[k] ? signWord(E.card(id).ab) : '') + '</button>';
       });
       if (g.x2 && l === 2) h += '<span class="wks" aria-label="Workshop cards for sale">' + g.shop.map(function (id, i) { return id === null ? '<div class="card work empty"></div>' : '<button class="card work' + (shop[i] || '') + '" data-shop="' + i + '" aria-label="' + E.SHOP[id].n + '. ' + workWords(id).join(': ') + '">' + workHtml(id) + '</button>'; }).join('') + '</span>';
-      if (g.x2 && l === 1) h += '<button class="card back wback' + (g.shopDeck.length ? '' : ' none') + (shop.d || '') + '" data-shopdeck="1" aria-label="Workshop deck, ' + g.shopDeck.length + ' left">' + OART.icon('wk-back') + '<span class="left">' + g.shopDeck.length + '</span></button>';
+      if (g.x2 && l === 1) h += '<button class="card back wback' + (g.shopDeck.length ? '' : ' none') + (shop.d || '') + '" data-shopdeck="1" aria-label="Workshop deck, ' + g.shopDeck.length + ' left">' + (window.gxExp && gxExp('workshop-back') ? '<img alt="" src="' + gxExp('workshop-back') + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">' : OART.icon('wk-back')) + '<span class="left">' + g.shopDeck.length + '</span></button>';
       h += '</div>';
     }
     el.innerHTML = h; markAll();
@@ -155,7 +163,8 @@ var UI = (function () {
   function side() {
     var g = G(), h = '', P = g.pl[0], i;
     for (i = 0; i < 3; i++) h += OART.icon(i < g.fav ? 'scroll' : 'scroll0');
-    $('#sfav').innerHTML = '<button class="sbox" data-info="fav" aria-label="Favours left in the supply: ' + g.fav + '. Tap to learn">Favours<span class="row">' + h + '</span></button>';
+    var mf = human() && !g.pend && !g.refilled && P.fav > 0 && !(U.tut && U.tut.noFav);
+    $('#sfav').innerHTML = mf ? '<button class="sbox glow' + (U.mode === 'fav' ? ' on' : '') + '" data-fav="1" aria-label="Use your Favour (' + P.fav + ')">Use your Favour<span class="row">' + OART.icon('scroll') + P.fav + '</span></button>' : '<button class="sbox" data-info="fav" aria-label="Favours left in the supply: ' + g.fav + '. Tap to learn">Favours<span class="row">' + h + '</span></button>';
     $('#spat').innerHTML = '<button class="sbox" data-info="pat" aria-label="Patrons: tap to read them">' + (g.x2 ? 'Patrons <small>' + g.royDeck.length + ' more</small>' : 'Patrons') + '<span class="pats4">' + (g.x2 ? g.royals : [0, 1, 2, 3]).map(function (n) { return '<span class="pat' + (g.royals.indexOf(n) < 0 ? ' gone' : '') + '" data-pt="' + n + '">' + OART.patron(n) + '</span>'; }).join('') + '</span></button>';
     var on = U.sel.length > 0 && human(), rf = human() && !g.pend && canRefill() && !on && !U.mode;
     h = on || human() && (U.mode === 'res' || U.mode === 'fav') ? '<button class="btn" id="clearbtn">Cancel</button>' :
@@ -176,7 +185,7 @@ var UI = (function () {
     var g = G(), s = '', t = '', q = g.pend;
     if (U.say) { s = U.say; t = U.sub || ''; }
     else if (g.over) s = g.over.winner === 0 && !hot() ? 'You win!' : who(g.over.winner) + ' wins';
-    else if (g.turn === 1 || U.busy) s = 'Rival is thinking';
+    else if (g.turn === 1 || U.busy) s = rivalName() + ' is thinking';
     else {
       t = U.recap || '';
       if (q && ASK[q.h] && (q.h !== 'tok' || g.x2)) { s = ASK[q.h](q); t = q.roy !== undefined ? 'From ' + PAT[q.roy].n : t; }
@@ -221,29 +230,28 @@ var UI = (function () {
     layoutGrid(); fitStatus();
   }
   function layoutGrid() {
-    fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560, land = innerWidth > innerHeight, st = document.documentElement.style, bar = $('#bar'), ob = $('#obj'), x2 = !!(G() && G().x2), W;
+    fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560, land = innerWidth > innerHeight, st = document.documentElement.style, bar = $('#bar'), x2 = !!(G() && G().x2), W;
     function put(cell, cw, ch, dw, rg) { st.setProperty('--cell', Math.floor(cell) + 'px'); st.setProperty('--cw', Math.floor(cw) + 'px'); st.setProperty('--ch', Math.floor(ch) + 'px'); st.setProperty('--dw', Math.floor(dw) + 'px'); st.setProperty('--rg', Math.floor(rg) + 'px'); if (x2) st.setProperty('--ww', Math.floor(wide ? (2 * cw - 12) / 3 : Math.min(cw, (Math.min(W, 560) - dw - 3 * cw - 38) / 3)) + 'px'); }
     app.classList.toggle('wide', wide); if (wide) app.classList.remove('tbl');
     var cs = getComputedStyle(app), H = app.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); W = app.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var free = H - bar.offsetHeight - $('#rival').offsetHeight - $('#me').offsetHeight;
-    app.classList.toggle('nar', wide && W < 1100); app.classList.toggle('big', wide && W >= 1500 && innerHeight >= 1000); app.classList.toggle('low', wide && innerHeight < 740); app.classList.remove('tiny'); free = H - bar.offsetHeight - $('#rival').offsetHeight - $('#me').offsetHeight;
+    var say = $('#say'), hd = function () { return getComputedStyle(bar).position === 'relative' ? say.offsetHeight : bar.offsetHeight + say.offsetHeight + 5; };
+    app.classList.toggle('nar', wide && W < 1100); app.classList.toggle('big', wide && W >= 1500 && innerHeight >= 1000); app.classList.toggle('low', wide && innerHeight < 740); app.classList.remove('tiny'); var free = H - hd() - $('#rival').offsetHeight - $('#me').offsetHeight;
     if (wide) {
-      var MH = free - 34, sw = Math.max(150, Math.min(260, W * .125)), dw = Math.max(64, Math.min(130, W * .05)); st.setProperty('--sw', Math.floor(sw) + 'px');
-      var chw = Math.min((MH - 28) / 3, 330), cww = Math.min(chw / 1.24, (W * .56 - dw - 45) / 5), cl = Math.min((MH - 18) / 5, (W - 5 * cww - dw - 45 - sw - 60) / 5, 170);
+      var MH = free - 34, sw = Math.max(150, Math.min(240, W * .12)), dw = Math.max(64, Math.min(130, W * .05)); st.setProperty('--sw', Math.floor(sw) + 'px');
+      var chw = Math.min((MH - 28) / 3, 330), cww = Math.min(chw / 1.24, (W * .5 - dw - 45) / 5, 160), cl = Math.min((MH - 18) / 5, (W - 5 * cww - dw - 45 - sw - 60) / 5, 124);
       put(cl, cww, Math.min(chw, cww * 1.5), dw, Math.min(40, (MH - 3 * Math.min(chw, cww * 1.5)) / 2.2));
-      if (ob) { ob.style.top = Math.round(bar.getBoundingClientRect().top + 6) + 'px'; ob.style.left = '76px'; ob.style.transform = 'none'; ob.style.maxWidth = '30vw'; } return;
+      document.documentElement.style.setProperty('--sx', Math.round(Math.max(8, Math.min($('#mid').getBoundingClientRect().left, innerWidth - 670))) + 'px'); return;
     }
     var SIDE = 132, BW = 16, cell = 0, ch = 0, dk = 36, cwMax = Math.min((W - dk - 25) / 5, x2 ? (W - dk - 172) / 3 : 999), fr = free - 22;
     if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 40; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c <= 41 && ch >= 66) { cell = c; break; } }
     app.classList.toggle('tbl', !!cell);
     if (cell) { var cw = Math.min(cwMax, ch / 1.14); ch = Math.min(ch, cw * 1.36); put(cell, cw, ch, dk, Math.max(5, Math.min(12, (fr - 5 * cell - BW - 3 * ch) / 3))); }
     else {
-      var dh = $('#dock').offsetHeight; if (!land && (fr - dh - BW) / 5 < 38) { app.classList.add('tiny'); dh = $('#dock').offsetHeight; fr = H - bar.offsetHeight - $('#rival').offsetHeight - $('#me').offsetHeight - 22; }
+      var dh = $('#dock').offsetHeight; if (!land && (fr - dh - BW) / 5 < 38) { app.classList.add('tiny'); dh = $('#dock').offsetHeight; fr = H - hd() - $('#rival').offsetHeight - $('#me').offsetHeight - 22; }
       cw = Math.min((Math.min(W, 540) - 66) / 5, 88); if (x2) cw = Math.min(cw, (Math.min(W, 540) - 218) / 3);
-      put(Math.max(30, land ? Math.min((H - bar.offsetHeight - BW - 12) / 5, (W * .52 - 150) / 5) : Math.min((W - SIDE - BW - 8) / 5, (fr - dh - BW) / 5)), cw, cw * 1.22, dk, 7);
+      put(Math.max(30, land ? Math.min((H - hd() - BW - 12) / 5, (W * .52 - 150) / 5) : Math.min((W - SIDE - BW - 8) / 5, (fr - dh - BW) / 5)), cw, cw * 1.22, dk, 7);
       var dr = $('#dock').getBoundingClientRect(); st.setProperty('--dockh', dr.height ? Math.round(innerHeight - dr.top + 4) + 'px' : '0px');
     }
-    if (ob) { ob.style.top = Math.round(bar.getBoundingClientRect().top + $('#logbtn').offsetHeight) + 'px'; ob.style.left = ''; ob.style.transform = ''; ob.style.maxWidth = ''; }   // the goal card has its own strip in the bar
   }
 
   // ---------- fx ----------
@@ -429,7 +437,7 @@ var UI = (function () {
   function logMove(m, p) { try { (U.hist = U.hist || []).push(moveLine(m, G(), p, true).replace(/^(You|Rival)/, who(p))); if (U.hist.length > 60) U.hist.shift(); } catch (e) { } }
 
   // ---------- the rival ----------
-  function many(c, n) { return n < 2 ? NAME[c] : n + ' ' + (c === 'r' ? 'Rubies' : c === 'k' || c === 'o' ? NAME[c] : NAME[c] + 's'); }
+  function many(c, n) { return n < 2 ? NAME[c] : n + ' ' + (c === 'r' ? 'Rubies' : c === 'k' || c === 'o' || c === 'v' ? NAME[c] : NAME[c] + 's'); }
   function gems(list) { var a = {}; list.forEach(function (t) { a[t] = (a[t] || 0) + 1; }); return Object.keys(a).map(function (k) { return many(k, a[k]); }).join(', '); }
   // one wording for the caption, the recap and the log: "Rival takes Pearl, 2 Rubies" / "Rival took ..."
   function moveLine(m, g, p, past) {
@@ -729,6 +737,8 @@ var UI = (function () {
     if (t.closest('#sheet,.modal,#title,#coach')) return;
     var g = G(); if (!g) return;
     if (t.dataset.w) return winTap(t.dataset.w);
+    // a jewel touched while the table still moves: finish the move first, then open that jewel, so the tap is never lost
+    if (U.busy && t.dataset.l !== undefined && t.classList.contains('card')) { var at = { l: +t.dataset.l, i: +t.dataset.i }; hurry(); setTimeout(function () { if (G() && G().pyr[at.l][at.i] !== null) zoom(at); }, 30); return; }
     if (t.id === 'wx') return winTap(WIN.open);
     if (U.recap && t.closest('#board,#pyr,#me,#side')) U.recap = null;
     if (t.id === 'againbtn') { if (t.dataset.did) { delete t.dataset.did; return; } return U.rival ? pushOn() : replay(); }
@@ -812,7 +822,7 @@ var UI = (function () {
       (seen || sv ? '' : '<button class="btn pri" data-t="learn">Learn to play<small>New here? Start with this</small></button>') +
       '<button class="btn' + (sv || !seen ? '' : ' pri') + '" data-t="play">Play</button>' +
       '<div class="seg" role="group" aria-label="Rival strength, or two people on this device">' + ['easy', 'normal', 'hard', 'two'].map(function (l) { return '<button class="btn" data-lv="' + l + '" aria-pressed="' + (U.level === l) + '">' + (l === 'two' ? '2 people' : l[0].toUpperCase() + l.slice(1)) + '</button>'; }).join('') + '</div>' +
-      (seen || sv ? '<button class="btn sw" data-t="glass" aria-pressed="' + glassOn() + '">' + OART.gm('v') + 'The Glassworks: ' + (glassOn() ? 'on' : 'off') + '</button>' : '') +
+      ('<button class="btn sw" data-t="glass" aria-pressed="' + glassOn() + '">' + OART.gm('v') + 'The Glassworks: ' + (glassOn() ? 'on' : 'off') + '</button>') +
       (window.OST ? '<button class="btn" data-t="story">Journey<small>' + OST.line() + '</small></button>' : '') + '<div class="two">' + (seen || sv ? '<button class="btn" data-t="learn">Learn to play</button>' : '') + '<button class="btn" data-t="rules">Rules</button></div></div>';
     t.hidden = false;
     t.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
@@ -822,7 +832,7 @@ var UI = (function () {
   function boot() {
     OART.mount(); U.level = LS('oa_level') || 'easy'; U.snd = LS('oa_snd') !== '0';
     document.addEventListener('click', onTap);
-    document.addEventListener('pointerdown', function (e) { if (U.busy && !e.target.closest('.modal,#sheet,#scrim,#title,#menubtn')) { var b = e.target.closest('#againbtn'); if (!b) hurry(); else if (U.rival) { b.dataset.did = 1; pushOn(); } } }, true);   // tap to speed up; Next and Skip act on the press, so the same tap can never also start Show again
+    document.addEventListener('pointerdown', function (e) { if (U.busy && !e.target.closest('.modal,#sheet,#scrim,#title,#menubtn')) { var b = e.target.closest('#againbtn'); if (e.target.closest('#pyr .card')) return; if (!b) hurry(); else if (U.rival) { b.dataset.did = 1; pushOn(); } } }, true);   // tap to speed up; Next and Skip act on the press, so the same tap can never also start Show again
     document.addEventListener('pointerdown', function (e) { if (WIN.open && WIN.open !== winNeed() && !e.target.closest('#win,#dock,#sheet,#scrim,.modal,#coach,#title,#obj')) { WIN.man = null; LS('oa_win', null); winSync(); WIN.eat = Date.now(); } }, true);   // tap outside closes the window and does nothing else
     document.addEventListener('click', function (e) { if (WIN.eat && Date.now() - WIN.eat < 600) { WIN.eat = 0; e.stopPropagation(); e.preventDefault(); } }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = document.querySelector('.modal[data-lock]'); if (!m) closeSheet(); } });

@@ -190,6 +190,7 @@
   var n = 0, cache = {};
   function place(s) { var a = s.split('@'), b = (a[1] || '0,1').split(','), x = 60 + +b[0], k = +(b[1] || 1), y = 64 - (+b[2] || 0); return M[a[0]] ? '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + M[a[0]]() + '</g>' : ''; }
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  [(root.OH_LONE || {}).BONUS, (root.OH_LONE || {}).CORP].forEach(function (l) { for (var k in l) SCENE[k] = l[k].pic; }); SCENE.l00 = 'dusk|obelisk@0,1.2|';   // the lone rival's cards
   function inner(id) {
     if (cache[id]) return cache[id];
     var q = (SCENE[id] || 'dusk|dome|').split('|'), t = LIGHT[q[0]], h = hash(id), sx = 18 + h % 84, sy = 16 + (h >> 3) % 20, s = '', i;
@@ -206,7 +207,8 @@
     return (cache[id] = s);
   }
   var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + Object.keys(LIGHT).map(function (k) { return '<linearGradient id="sk' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + LIGHT[k][0] + '"/><stop offset=".78" stop-color="' + LIGHT[k][1] + '"/></linearGradient>'; }).join('') + '</defs></svg>';
-  function pic(id) { return '<svg class="pic" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + inner(id) + '</svg>'; }
+  function pic(id) { var u = root.gxExp && root.gxExp(id);   // painted expansion picture when the file is there
+    return '<svg class="pic" viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (u ? '<image href="' + u + '" width="120" height="84" preserveAspectRatio="xMidYMid slice"/>' : inner(id)) + '</svg>'; }
   root.OHPIC = { pic: pic, DEFS: DEFS, SCENE: SCENE, M: M };
   if (typeof module !== 'undefined') module.exports = root.OHPIC;
 })(typeof window !== 'undefined' ? window : globalThis);

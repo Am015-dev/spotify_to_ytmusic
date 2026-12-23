@@ -58,10 +58,10 @@ const PAGES=[
   ['row',pc('meeple'),'Farmers','3 per finished town.'],
   ['note','Nothing scores twice.']]},
  {id:'setup',title:'Setting up',blocks:[
-  ['line','Pick 1 to 3 rivals, and Easy, Normal or Hard.'],
+   ['line','Pick 1 to 3 rivals, and Easy, Normal or Hard. Up to 6 players and more people: More players and boxes.'],
   ['row',pc('meeple'),'Seven followers','Each player, and 0 points.'],
   ['row',tl('BA_RCr'),'Start tile','A town side and a straight road. It lies in the middle. The base game has 72 tiles.'],
-  ['table',[['Switch','Adds'],['Abbot','Your abbot and 8 gardens'],['River','12 tiles'],['Taverns','18 tiles'],['Merchants','24 tiles']]]]},
+  ['table',[['Switch','Adds'],['Abbot','Your abbot and 8 gardens'],['River','12 tiles'],['Taverns','18 tiles'],['Merchants','24 tiles'],['Crown','5 tiles'],['Wyrm','30 tiles'],['Towers','18 tiles'],['Abbeys','12 tiles']]]]},
  {id:'river',title:'The River',blocks:[
   ['row',tl('RI_s'),'Spring','It takes the place of the start tile.'],
   ['row',tl('RI_1_II'),'River tiles first','Each one carries the river on from its open end. The lake comes last.'],
@@ -75,13 +75,71 @@ const PAGES=[
  {id:'merchants',title:'Merchants and Masons',blocks:[
   ['row',tl('TB_Cc_w'),'Goods','Whoever finishes a town takes its wine, grain and cloth, even with no follower there. At the end, the most of each kind gets 10 points. Ties all score.'],
   ['row',pc('mason'),'Mason','On your own road or town. A tile that extends it gives one extra turn.'],
-  ['row',pc('hog'),'Hog','In a field with your farmer: 4 per finished town, not 3.']]},
- {id:'special',title:'Special cases',blocks:[
-  ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
-  ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
-  ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.']]},
- {id:'about',title:'About this version',blocks:[
-  ['line','The base game, the river, the abbot and the first two big expansions are in. The later published expansions are not.'],
+   ['row',pc('hog'),'Hog','In a field with your farmer: 4 per finished town, not 3.']]},
+  {id:'crown',title:'Crown and Outlaw',blocks:[
+   ['row',()=>xpSvg('crown'),'Crown','Who finishes the first town takes it. Whoever finishes a bigger town takes it over.'],
+   ['row',()=>xpSvg('outlaw'),'Outlaw','The same for roads.'],
+   ['line','At the end the crown pays 1 point for every finished town in the valley, the outlaw 1 for every finished road.'],
+   ['note','Who finishes counts, not who stands there.']]},
+  {id:'wyrm',title:'The Wyrm',blocks:[
+   ['row',()=>xpSvg('wyrm'),'Fire hill','The wyrm flies to it. No figure on this tile now.'],
+   ['row',()=>xpSvg('wyrm'),'Wyrm mark','After your figure the wyrm walks 6 steps. Players take turns, one step each. It never visits a tile twice.'],
+   ['line','Every figure on its way goes home without points. Then the turn scores.'],
+   ['note','Wyrm tiles drawn before the first fire hill wait aside.']]},
+  {id:'lady',title:'Lady, gate and sprite',blocks:[
+   ['row',()=>xpSvg('lady'),'Lady','A lady tile that joins a town may send one knight home. Then you place nothing.'],
+   ['row',()=>xpSvg('gate'),'Gate','Your follower may go to any free, unfinished place in the valley.'],
+   ['row',()=>xpSvg('sprite'),'Sprite','Instead of a figure, stand it beside your follower. 1 point at each start of your turn, 3 when that place scores. The wyrm cannot enter its tile.'],
+   ['line','A mason or hog goes home when the last follower there leaves.']]},
+   {id:'towers',title:'Watch towers',blocks:[
+    ['line','18 more tiles with a stone base.'],
+    ['row',tl('TW_CccR'),'Build','Instead of a figure, put a floor on any free base or tower.'],
+    ['row',pc('meeple'),'Take','Then you may take one follower from the tower\'s tile or in a straight line, as many tiles away as the tower is high.'],
+    ['row',pc('meeple'),'On top','A follower on a tower closes it until the end.'],
+    ['line','Floors for each player: 10 with 2 players, 9 with 3, 7 with 4, 6 with 5, 5 with six.']]},
+   {id:'prisoners',title:'Prisoners',blocks:[
+    ['row',pc('meeple'),'Take','A rival\'s follower stays with you as a prisoner. Your own just comes home.'],
+    ['line','If two players hold one of each other, both go home at once.'],
+    ['row',pc('meeple'),'Buy back','On your turn, pay 3 points to the captor. Your follower is freed.'],
+    ['note','Masons and hogs cannot be taken. The sprite does not help here.']]},
+    {id:'abbey',title:'Abbey and reeve',blocks:[
+     ['line','12 more tiles.'],
+     ['row',()=>xpSvg('abbey'),'Abbey','Each player has one abbey tile. Instead of drawing, lay it into a hole with tiles on all four sides. It fits everything and closes those sides. It scores like a priory.'],
+     ['line','After the last tile, abbeys left over may still be laid.'],
+     ['row',()=>xpSvg('reeve'),'Reeve','Only in a town without followers. He counts as many as the town has banners. No banner: no points.']]},
+    {id:'cart',title:'Cart',blocks:[
+     ['row',()=>xpSvg('cart'),'Cart','Goes on a road, a town or a priory, never on a field. It counts as one follower.'],
+     ['row',()=>xpSvg('cart'),'Drive on','When its place is finished, drive it on along the road or through the gate to a free, unfinished place beside it. Or take it home.']]},
+    {id:'granary',title:'Granary',blocks:[
+     ['row',()=>xpSvg('granary'),'Granary','Instead of a figure, lay it on a corner where four field corners meet. One of the tiles is new.'],
+     ['line','Farmers in that field score at once, 3 per finished town, and go home.'],
+     ['line','Farmers joined to it later score 1 per town.'],
+     ['line','At the end it pays its owner 4 per finished town. It stays all game.'],
+     ['note','No farmer may go on a field with a granary.']]},
+    {id:'bridge',title:'Bridges',blocks:[
+      ['line','With up to four players each has three bridges and three keeps. With more players, two of each.'],
+      ['row',()=>xpSvg('bridge'),'Bridge','Once in your turn you may lay a bridge over a field, on your new tile or on a tile beside it. It carries a road across. Both ends must be field.'],
+      ['row',()=>xpSvg('bridge'),'It helps a tile fit','A road may run into a field when your bridge carries it on.'],
+      ['note','The field and the town under a bridge stay whole.']]},
+     {id:'keep',title:'Keeps',blocks:[
+      ['row',()=>xpSvg('keep'),'Keep','You finish a town of just two half-round tiles? Turn it into a keep instead of taking its points. Your follower stays inside.'],
+      ['line','The keep watches six squares: its two tiles and the two squares on either side of each.'],
+      ['line','The next finished road, town or priory that touches them pays you the same points, and your follower comes home.'],
+      ['note','A keep that never gets paid is worth nothing.']]},
+     {id:'bazaar',title:'Bazaars',blocks:[
+      ['line','After the turn that lays a bazaar tile, as many tiles are turned up as there are players.'],
+      ['line','The next player picks one and says a bid. The others may each bid higher once, or pass.'],
+      ['line','Then the picker pays the highest bidder and keeps the tile, or sells it to them for that bid. If nobody bids, the picker keeps it at his own bid, paid to nobody.'],
+      ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+      ['note','Too few tiles left? Then there is no bazaar. A bought bazaar tile starts no new one.']]},
+     {id:'special',title:'Special cases',blocks:[
+   ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
+   ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
+   ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
+   ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
+  {id:'about',title:'About this version',blocks:[
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box and the bridge box are in.'],
+   ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],
   ['note','Open <b>Diary</b> to read what happened in this game.']]}];

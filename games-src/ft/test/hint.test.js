@@ -10,6 +10,6 @@ vm.runInContext(['data', 'djinns', 'engine'].map(rd).join('\n') + '\n' + gate + 
     return { before, after, next, mid: gram("Farid's Shadow takes one of You's Advisors."), start: gram("You's turn") }; };`, C);
 const r = C.run();
 const ok = !r.before && r.after && !r.next && /of your Advisors/.test(r.mid) && r.start === 'Your turn';
-const gated = /function ideas\(\)\{if\(!hinted\(\)/.test(ctl) && /hinted\(\)&&r\.pts>0/.test(ctl);
+const gated = /function ideas\(\)\{if\(!hinted\(\)/.test(ctl) && /slice\(0,1\)/.test(ctl);
 console.log(ok && gated ? 'hint: ok' : 'hint: FAIL ' + JSON.stringify(r) + ' gated=' + gated);
 process.exit(ok && gated ? 0 : 1);

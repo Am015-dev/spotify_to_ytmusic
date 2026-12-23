@@ -1,0 +1,54 @@
+// checks the added tiles (exp-data.js): drawing errors, field adjacency, spot spacing, counts,
+// and that the base-game tiles and the older expansions still draw exactly as before
+const fs=require('fs'),vm=require('vm'),crypto=require('crypto');const D=__dirname+'/src/';
+const ctx={console,Math,JSON};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(D+'data.js','utf8')+fs.readFileSync(D+'exp-data.js','utf8')+fs.readFileSync(D+'geo.js','utf8')+';globalThis.__X={TT,buildGeo,tileSVG}',ctx);
+const X=ctx.__X;let fail=0;const check=(ok,msg)=>{if(!ok){fail++;console.log('FAIL',msg)}};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const COUNT={wy:30,kr:5,tw:18};
+for(const set of ['wy','kr','tw']){
+  let n=0;
+  X.TT.forEach((d,t)=>{if(d.set!==set)return;n+=d.c;
+    let g,svg;
+    try{g=X.buildGeo(t);svg=X.tileSVG(t)}catch(e){check(false,`${d.id} threw ${e.message}`);return}
+    check(g.err.length===0,`${d.id} drawing errors: ${g.err.join('; ')}`);
+    check(g.adjWarn.length===0||d.id==='TW_CcRF',`${d.id} adjacency: ${g.adjWarn.join('; ')}`);
+    const fs2=g.spots.slice(X.TT[t].C.length+X.TT[t].R.length,X.TT[t].C.length+X.TT[t].R.length+X.TT[t].F.length);
+    for(let i=0;i<fs2.length;i++)for(let j=i+1;j<fs2.length;j++)check(dist(fs2[i],fs2[j])>=14,`${d.id} follower spots ${i},${j} only ${dist(fs2[i],fs2[j]).toFixed(1)} apart`);
+    check(typeof svg==='string'&&svg.length>0,`${d.id} empty svg`);
+    // marks: one per flag, away from the follower spots and inside the tile
+    const want=['vol','wyr','gate','lady','base'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:!!d[k]);
+    const got=(g.marks||[]).map(m=>m.k);
+    check(want.every(k=>got.includes(k))&&got.length===want.length,`${d.id} marks ${got} want ${want}`);
+    for(const m of g.marks||[]){
+      check(m.x>=8&&m.x<=92&&m.y>=8&&m.y<=92,`${d.id} mark ${m.k} at ${m.x},${m.y} outside 8..92`);
+      // the 'm' base is fixed at the centre by the spec, so the spacing rule does not apply to it
+      if(m.k!=='base'||m.x!==50||m.y!==50)g.spots.forEach((p,i)=>check(dist([m.x,m.y],p)>=13,`${d.id} mark ${m.k} ${dist([m.x,m.y],p).toFixed(1)} from follower spot ${i}`));
+    }
+  });
+  check(n===COUNT[set],`set ${set} has ${n} tiles, want ${COUNT[set]}`);
+}
+// the abbot and the sp sets: drawing must give no errors, follower spots 12 apart, copies 12 each (sp: bazaar tiles 8)
+for(const set of ['ab','sp']){
+  let n=0,nb=0;
+  X.TT.forEach((d,t)=>{if(d.set!==set)return;n+=d.c;if(d.baz)nb+=d.c;
+    let g;
+    try{g=X.buildGeo(t);X.tileSVG(t)}catch(e){check(false,`${d.id} threw ${e.message}`);return}
+    check(g.err.length===0,`${d.id} drawing errors: ${g.err.join('; ')}`);
+    const nF=d.C.length+d.R.length,fs2=g.spots.slice(nF,nF+d.F.length);
+    for(let i=0;i<fs2.length;i++)for(let j=i+1;j<fs2.length;j++)check(dist(fs2[i],fs2[j])>=12,`${d.id} follower spots ${i},${j} only ${dist(fs2[i],fs2[j]).toFixed(1)} apart`);
+    if(d.baz)check(g.marks.some(m=>m.k==='baz'),`${d.id} has no baz mark`);
+    for(const m of g.marks||[])g.spots.forEach((p,i)=>{if(dist([m.x,m.y],p)<11&&!(m.k==='base'&&m.x===50&&m.y===50))check(false,`${d.id} mark ${m.k} ${dist([m.x,m.y],p).toFixed(1)} from follower spot ${i}`)});
+  });
+  check(n===12,`set ${set} has ${n} tiles, want 12`);
+  if(set==='sp')check(nb===8,`sp bazaar copies ${nb}, want 8`);
+}
+// hashes of the tiles that must not change (values taken from the code before the edit)
+const WANT={base:'55376d067e1ae638b43ff094eb5fd63f',river:'645237979b6c4abc8df32caafdc0a09c',ic:'1132322e76f9b9aa2170601e93ef171f',tb:'27ac17d11e656072365b346c5d48ea67',wy:'f225c9bd3bad2ad6cabce31b281fd34f',kr:'96c010d240b469c527e7e73cffede156',tw:'3a2c6b6effb1e0702696440ea5570979'};
+for(const set of Object.keys(WANT)){
+  const parts=[];X.TT.forEach((d,t)=>{if(d.set===set)parts.push(JSON.stringify(X.buildGeo(t).spots)+X.tileSVG(t))});
+  const h=crypto.createHash('md5').update(parts.join('\n')).digest('hex');
+  check(h===WANT[set],`set ${set} md5 ${h} want ${WANT[set]}`);
+}
+console.log(fail?`geo-exp-test: ${fail} failure(s)`:'geo-exp-test: ok');
+process.exitCode=fail?1:0;

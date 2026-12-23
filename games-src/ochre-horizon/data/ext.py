@@ -257,14 +257,73 @@ event_('v35','Hole in the Ground','R','F','The temperature rises 2 steps, for no
 event_('v36','War on Earth','S','F','-4 rating. Each influence saves 1.')
 EXT['x6']['events']=EVENTS
 
+# ---------- x7: head start, second helping (needs x4) ----------
+box('x7')
+D2=DEL(2,1); ANYR=O_('anyres',n=1); N=lambda *k:dict(need=['x%d'%i for i in k])
+ca('event','s01','Down into the Haze',6,'z',[G('ti',3),FIND(2,'Zohra')],req=ZQ(10),pic='teal|drill@-10,1|cloud@14,1',**N(3))
+ca('auto','s02','Seven Ports Timetable',10,'bs',[GP('mc',1,'tags:earth,jovian,Zohra'),GP('mc',1,'outposts'),DRAW(2)],req=PQ('R'),pic='space|port@-14,1,10|paper@30,.8,20',**N(6))
+ca('active','s03','Swap Shop on the Ice',12,'cs',[GP('mc',2,'outposts')],action=[ACT([],O_('sellhand',n=2))],vp=1,pic='space|stall@0,1.1,12|berg@-36,.4',**N(5))
+ca('event','s04','Say Sorry and Go Home',0,'',[P('mc',2),O_('passnow')],req=RQ(PQ('K'),dict(nopass=1)),pic='dusk|path@0,1.2|hall@20,.6',**N(6))
+ca('active','s05','Crossroads Station',25,'s',[O_('spread',n=3)],effect=[EFF('tradeStep',n=2)],vp=2,pic='space|spindle@0,1.1,20|fleet@24,.5,46',**N(5))
+ca('active','s06','Balloon Holidays',11,'jz',[PP('mc',1,'pair:earth,Zohra')],res=FL,action=[ACT([],ADD(1))],vp=RES(3),pic='teal|bags@0,1.1,14|people@0,.6',**N(3))
+ca('event','s07','Warm Gas by Mail',3,'s',[P('heat',1),GP('heat',1,'floaters')],req=PQ('F'),pic='space|crates@-10,1|smoke@24,.7',**N(6))
+ca('auto','s08','Friendly Homeland',21,'e',[TR(3),D2],req=TG(earth=4),pic='day|flags@0,1.2,14|people@0,.8',**N(6))
+ca('active','s09','A Voice for the Moons',10,'',[GP('mc',3,'outposts')],effect=[EFF('influence',n=1)],pic='room|phone@-16,1|moon@28,.7,34',**N(5,6))
+ca('event','s10','Guests from Zohra',1,'z',[D2],req=TG(Zohra=3),pic='day|hands@0,1|globe@0,.5,44',**N(3,6))
+ca('event','s11','Settlers Go to Town',4,'',[O_('delegate',n=1,per='outposts')],req=PQ('U'),pic='day|people@-12,1|hall@26,.7',**N(5,6))
+ca('event','s12','A Stamp for the Harvest',5,'p',[STEAL('plant',4)],req=PQ('G'),pic='room|stamp@-14,1.1|sprout@28,.9',**N(6))
+ca('active','s13','Sieve in the Clouds',7,'z',[O_('addres',n=1,to='self',per='tag:Zohra')],res=FL,action=[ACT([],ADD(1)),ACT([O_('spend',n=2,kind=FL,split=1)],G('ti',1),G('mc',2))],pic='teal|net@0,1,10|cloud@0,1',**N(3))
+ca('auto','s14','Town at the End of the Road',11,'bt',[P('energy',-1),TILE('city',again=2)],req=PQ('S'),pic='dusk|tents@-20,.8|crane@20,.8;path@0,.7',**N(6))
+ca('event','s15','Guests from Far Out',2,'',[D2],req=TG(jovian=2),pic='day|hands@0,1|ringed@0,.5,46',**N(6))
+ca('auto','s16','Weightless Lunch',11,'mp',[PP('mc',1,'outposts')],vp=1,pic='space|sprout@-14,1.1,18|cells@24,.8,14',**N(5))
+ca('event','s17','Dirt from Everywhere',13,'mp',[GP('plant',1,'tags:Zohra,plant'),GP('plant',1,'outposts')],req=T(hi=-4),pic='green|trays@0,1.1|lens@30,.6',**N(3,5))
+ca('event','s18','Up Among the Balloons',12,'zs',[TO(2,FL),FIND(2,'Zohra')],vp=1,pic='teal|chute@-10,1,16|bags@26,.7,20',**N(3))
+ca('event','s19','Not What It Was For',4,'z',[O_('drop',n=1),Z()],pic='room|machine@-8,1.1|flask@34,.8',**N(3))
+ca('auto','s20','Moons for the Neighbour',30,'zs',[Z(2),GP('mc',4,'outposts')],vp=2,pic='space|globe@-10,1.3,24|moon@32,.6,40',**N(3,5))
+ca('active','s21','Eye over Zohra',18,'zs',action=[ACT([],O_('survey',n=2))],pic='space|sat@-10,1,30|lens@28,.7,8',**N(3))
+ca('active','s22','Ferry to the Haze',9,'z',[TO(2,FL,'Zohra')],action=[ACT([L('mc',12,less='tag:Zohra')],Z())],pic='teal|shuttle@0,1.1,20|cloud@0,.8',**N(3))
+ca('active','s23','Bazaar between Worlds',12,'zs',req=TG(Zohra=2),effect=[EFF('onTrade',do=[G('mc',3)])],vp=1,pic='space|stall@0,1.1,14|globe@-38,.4,40',**N(3,5))
+ca('auto','s24','The Big Plan',9,'e',[O_('openers',n=3)],req=dict(chair=1),pic='room|mural@0,1.1|',**N(6))
+op_('q01','Tinker Corner','x',[ADD(6)],res='cube',action=[ACT([USE(1)],CH([ANYR],[dict(op='addres',n=1,to='used')]))],pic='room|shelf@-12,1.1|atom@28,.6,20')
+op_('q02','Big Breath','z',[CH([TEMP(2)],[OXY(2)],[Z(2)]),O_('find',n=2,icon=FL)],pic='teal|fan@-10,1.1|cloud@16,.9',**N(3))
+op_('q03','Round Table','e',[ADD(4)],res='cube',action=[ACT([],O_('board'))],pic='room|table@0,1.2|')
+op_('q04','Quay of the Moons','s',[P('energy',1),G('ti',2)],effect=[EFF('onSettle',do=[G('mc',2)])],pic='space|port@0,1.1,10|moon@-36,.5,46',**N(5))
+op_('q05','Long Corridor','e',[TR(1),G('mc',4)],effect=[EFF('onLead',do=[DRAW(1)])],pic='room|arches@0,1.1|',**N(6))
+op_('q06','First Rockets Out','s',[SET,G('energy',3),O_('allup',n=2)],pic='space|rocket@-16,1|rocket@16,.8',**N(5))
+op_('q07','Drifting Market','s',res=FL,action=[ACT([],TO(2,FL)),ACT([],O_('cashany'))],pic='space|bags@0,1,20|stall@0,.7,8')
+op_('q08','Tidy Desk Policy','',[DRAW(1),ANYR],action=[ACT([O_('drop',n=1),O_('payany',n=1)],DRAW(1),ANYR)],pic='room|papers@-10,1.1|lamp@32,.8')
+op_('q09','Friends in High Rooms','e',[TR(1),O_('find',n=1,icon='"party"'),D2],effect=[EFF('influence',n=1)],pic='night|hall@0,1.1|lanterns@0,.8,24',**N(6))
+op_('q10','Works of Every Kind','b',[L('mc',18),O_('floorprod')],pic='dusk|factory@0,1.3|')
+op_('q11','Rock Garden in Orbit','s',[L('mc',5)],res='asteroid',effect=[EFF('onGive',do=[G('ti',1)])],action=[ACT([],TO(1,'asteroid'))],vp=RES(2),pic='space|meteors@0,1.2,10|')
+op_('q12','Gold Medal','x',[G('mc',5),O_('find',n=2,icon='"req"')],vp=2,pic='room|statue@-10,1.1|coins@26,.8')
+op_('q13','Rusty Old Digs','s',[P('ti',1),SET,O_('drop',n=1)],pic='space|drill@-12,1|cart@24,.8',**N(5))
+op_('q14','Three Flags','ejz',[TR(2),FIND(1,'jovian'),FIND(1,'Zohra')],pic='space|flags@0,1.1,20|globe@0,.6,16',**N(3))
+op_('q15','Keep It Wild','',[TR(5)],effect=[EFF('skipTR')],pic='dusk|canyon@0,1|bird@0,.8,30')
+op_('q16','Little Eden','tp',[OC(),TILE('city'),TILE('greenery'),O_('drop',n=3)],pic='green|dome@-12,1|trees@26,.8')
+op_('q17','Hard Times','',[G('mc',10),O_('recess')],pic='storm|bank@0,1.1|')
+op_('q18','Born Speaker','',[P('mc',3),DEL(3)],pic='day|people@0,1|flags@0,1,20',**N(6))
+op_('q19','Good Dirt','m',[G('plant',3),FIND(2,'microbe')],effect=[ONTAG(['plant','microbe'],G('plant',1),self=True)],pic='green|trays@0,1.2|cells@34,.5')
+op_('q20','Open Lanes','s',[G('ti',3)],effect=[DISC(2,'jovian'),DISC(2,'earth'),DISC(2,'Zohra')],pic='space|fleet@0,1.2,14|')
+op_('q21','Ready Ground','b',[G('steel',5)],effect=[EFF('onAct',do=[G('mc',2)])],pic='dusk|crates@-16,1|rail@22,1')
+op_('q22','Promise of Green','e',effect=[EFF('onTR',do=[G('mc',2)])],pic='day|hands@0,1.1|sprout@0,.7,30')
+op_('q23','Letter to Zohra','z',[FIND(1,'Zohra'),TR(1)],effect=[EFF('onStep',own=1,do=[G('mc',3)])],pic='teal|paper@-8,1.1|globe@32,.6,20',**N(3))
+op_('q24','Parasol for a Planet','s',[Z(3)],pic='space|globe@0,1.3,18|curtain@0,.7,40',**N(3))
+op_('q25','Ear of the Government','e',[TR(2),DRAW(1)],action=[ACT([],O_('govstep'))],pic='room|phone@-12,1.1|hall@28,.6')
+co('sf1','Fair Shake Works','wpb',30,'Everybody gets a prize. Mostly us.',start=[P('energy',1),P('plant',1),P('steel',1)],effect=[EFF('freeGoals')],pic='green|panels@-14,.9|statue@24,.9')
+co('sf2','White Stag Shipping','s',36,'It leaves on time or it is free.',start=[G('ti',5)],effect=[ONTAG('space',G('ti',1),event=True)],action=[ACT([L('ti',2)],TEMP(1))],pic='space|shuttle@0,1.2,22|')
+co('sf3','Plain Paper Services','',31,'No frills. No tags.',start=[P('energy',1),P('mc',2),G('mc',4),O_('find',n=1)],effect=[EFF('onPlain')],pic='room|papers@0,1.3|')
+co('sf4','Root and Spore','mp',42,'Give it time and water.',start=[P('plant',1)]+[CH([G('plant',1)],[TO(1,'microbe')])]*2,effect=[ONTAG(['plant','microbe','animal'],CH([G('plant',1)],[TO(1,'microbe')]))],pic='green|sprout@-14,1.2|cells@22,.9')
+co('sf5','Tall Order Towers','te',50,'One more floor, always.',start=[ADD(1)],first=[DRAW(4),O_('drop',n=3)],res='cube',effect=[EFF('onTwo',do=[ADD(1)]),EFF('paysStd',n=2)],pic='night|tower@-12,1.2|tower@18,.9')
+
+import ext1; ext1.fill(globals())
 if __name__=='__main__':
     seen={c['id']:1 for c in list(CARDS.values())+CORPS}   # an id may exist only once, base box included
     for k,b in EXT.items():
         for l in [b[q] for q in('cards','corps','openers')]:
             for c in l:
-                c['text']=sentence(c) or 'No effect of its own.'
+                c['text']='This company is closed.' if c.get('gone') else sentence(c) or 'No effect of its own.'
                 assert c['id'] not in seen,c['id']; seen[c['id']]=1
-    names=[c['name'].lower() for b in EXT.values() for l in b.values() for c in l]+[c['name'].lower() for c in list(CARDS.values())+CORPS]
+    names=[c['name'].lower() for b in EXT.values() for q in('cards','corps','openers') for c in b[q]]+[c['name'].lower() for c in list(CARDS.values())+CORPS]
     assert len(names)==len(set(names)),[n for n in names if names.count(n)>1]
     json.dump(EXT,open(os.path.join(D,'ext.json'),'w',encoding='utf-8'),indent=1,ensure_ascii=False)
     print('; '.join('%s: %d cards, %d companies, %d openers'%(k,len(b['cards']),len(b['corps']),len(b['openers'])) for k,b in EXT.items()))

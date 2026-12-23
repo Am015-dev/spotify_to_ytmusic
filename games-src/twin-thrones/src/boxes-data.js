@@ -2,8 +2,8 @@
 (function () {
   var D = (typeof require !== 'undefined' && typeof module !== 'undefined') ? require('./data.js') : TT;
   // sum: what it changes, said on the title. mark: the sign on every piece of the box
-  D.BOXES = { x3: { nm: 'The High Gods', sum: 'Choose gods in Age I, call on them later.' }, x6: { nm: 'The Assembly', sum: 'Win the six halls, and plot in secret.' }, x5: { nm: 'Playing Alone', sum: 'A leader plays by cards and pays nothing. Very hard.', alone: 1 },
-    x1: { nm: 'World Fair', sum: 'One more wonder: build from the far row.' }, x2: { nm: 'Harbour Torch', sum: 'One more wonder: open the cards left out.' }, x7: { nm: 'The Echo', sum: 'One more plot, for The Assembly.', needs: 'x6' }, x4: { nm: 'Two Pictures', sum: 'New pictures for Sky Tomb and Archive of Dust.' } };
+  D.BOXES = { x3: { nm: 'The High Gods', sum: 'New gods that you call on later.' }, x6: { nm: 'The Assembly', sum: 'Six halls to win, and secret plots.' }, x5: { nm: 'Playing Alone', sum: 'Solo against a very hard leader.', alone: 1 },
+    x1: { nm: 'World Fair', sum: 'A wonder: build from the far row.' }, x2: { nm: 'Harbour Torch', sum: 'A wonder: open the left-out cards.' }, x7: { nm: 'The Echo', sum: 'One more plot for The Assembly.', needs: 'x6' }, x4: { nm: 'Two Pictures', sum: 'New pictures for two wonders.' } };
   function cost(s) { var K = { W: 'wood', C: 'clay', S: 'stone', G: 'glass', P: 'papyrus' }, o = {}; s.split(' ').forEach(function (t) { o[K[t[0]]] = +t.slice(1); }); return o; }
   function add(list, o) { list.push(o); D.BYID[o.id] = o; return o; }
   D.XCARDS = []; D.XWONDERS = []; D.XTOKENS = []; D.GODS = [];

@@ -34,7 +34,7 @@ function slotWhy(id, h) {
 // ---------------- the one line: what to do now, and its buttons. Always here, directly above my hand.
 function mvBtn(m, label, cls) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="mv" data-m="' + esc(JSON.stringify(m)) + '">' + label + '</button>'; }
 function aBtn(a, label, cls, more) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="' + a + '" ' + (more || '') + '>' + label + '</button>'; }
-function foodIcons(pay) { return PP.PURSE.map(function (f) { return new Array((pay[f] || 0) + 1).join(foodIcon(f)); }).join('') + new Array((pay.cards || 0) + 1).join('<i class="cardback"></i>'); }
+function foodIcons(pay) { return PP.PURSE.map(function (f) { return new Array((pay[f] || 0) + 1).join(foodIcon(f === 'nectar' && !PP.hasNec(G) ? 'any' : f)); }).join('') + new Array((pay.cards || 0) + 1).join('<i class="cardback"></i>'); }
 function lineNow() {   // {t: text, b: buttons}
   if (G.phase === 'over') return { t: 'The year is over.', b: '' };
   if (UI.cap) return { t: UI.cap, b: UI.capB || '' };
@@ -54,18 +54,23 @@ function lineNow() {   // {t: text, b: buttons}
     if (!rs.length && !ov.length) return { t: whyCant(x.id), b: aBtn('read', 'Read card') + aBtn('cancel', 'Back') };
     if (!inf) return { t: ov.length ? 'Touch a lit bird to lay it on top' + (rs.length ? ', or a lit space.' : '.') : 'Touch a lit space: ' + b.n + ' can live there.', b: aBtn('read', 'Read card') + aBtn('cancel', 'Cancel') };
     var pay = inf.pays[x.n % inf.pays.length], sum = function (y) { return PP.PURSE.reduce(function (a, f) { return a + (y[f] || 0); }, y.cards || 0); }, few = sum(inf.pays[0]);
-    var other = inf.pays.map(function (y, j) { return j !== x.n % inf.pays.length && (x.all || sum(y) === few || y.cards) ? aBtn('payset', foodIcons(y), 'sm pay', 'data-k="' + j + '" aria-label="Pay with ' + PP.PURSE.filter(function (f) { return y[f]; }).map(function (f) { return y[f] + ' ' + f; }).concat(y.cards ? [y.cards + ' hand cards'] : []).join(', ') + ' instead"') : ''; }).join('');
+    var np = inf.pays.length, now = x.n % np, ways = inf.pays.map(function (y, j) { return j; }).filter(function (j) { return j !== now && (x.all || sum(inf.pays[j]) === few || inf.pays[j].cards); }).sort(function (a, c) { return (a - now + np) % np - (c - now + np) % np; });
+    if (ways.length > 5) ways = ways.slice(0, 5).sort(function (a, c) { return a - c; }); else ways.sort(function (a, c) { return a - c; });   // more than 5: the next 5, so touching one shows others
+    var other = ways.map(function (j) { var y = inf.pays[j]; return aBtn('payset', foodIcons(y), 'sm pay', 'data-k="' + j + '" aria-label="Pay with ' + PP.PURSE.filter(function (f) { return y[f]; }).map(function (f) { return y[f] + ' ' + f; }).concat(y.cards ? [y.cards + ' hand cards'] : []).join(', ') + ' instead"'); }).join('');
     if (!x.all && inf.pays.some(function (y) { return sum(y) > few; })) other += aBtn('paymore', 'Pay with 2 for 1', 'sm');
-    return { t: b.n + ': ' + pl(b.p, 'point') + (x.over != null ? '. ' + B[p.board[x.h][x.over].id].n + ' goes under it.' : inf.eggs ? '. Another egg? Touch that bird.' : other ? '. Or pay with:' : '. The lifted food pays.'),
+    return { t: b.n + (inf.eggs && other ? '' : ': ' + pl(b.p, 'point')) + (x.over != null ? '. ' + B[p.board[x.h][x.over].id].n + ' goes under it.' : inf.eggs ? '. Another egg? Touch that bird.' : other ? '. Or pay with:' : '. The lifted food pays.'),
       b: aBtn('go', 'Play it: ' + (foodIcons(pay) || 'free') + (inf.eggs ? ' + ' + inf.eggs + eggIcon() : ''), 'pri') + other + aBtn('read', 'Read card', 'laptop') + aBtn('cancel', 'Cancel') };
   }
-  if (!Q) return { t: 'Your turn: touch a row to use it, or a bird to play it.', b: aBtn('plan', 'A plan?') };
-  var q = qLine(Q, p); q.b += undo; return q;
+  var sp = PP.validMoves(G, UI.view).filter(function (m) { return m.t === 'spare'; }).map(function (m) { return mvBtn(m, '<i class="tk">' + tokenSVG(UI.view) + '</i>' + (m.w ? 'New birds' : 'New dice'), 'sm'); }).join('');
+  if (!Q) return { t: 'Your turn: touch a row to use it, or a bird to play it.', b: aBtn('plan', 'A plan?') + sp };
+  var q = qLine(Q, p); q.b += sp + undo; return q;
 }
 function qLine(Q, p) {
   if (Q.h === 'x') return xLine(Q);
   var n = Q.d && Q.d.n, me = UI.view, more = mvBtn({ t: 'done' }, 'No more', 'sm'), bn = Q.d && Q.d.h != null && p.board[Q.d.h] && p.board[Q.d.h][Q.d.c] ? B[p.board[Q.d.h][Q.d.c].id] : Q.d && B[Q.d.id], nm = bn ? bn.n + ': ' : '', pk = bn && PP.power(Q.d.as || bn.id), skip = mvBtn({ t: 'skip' }, 'No, thanks');
   switch (Q.h) {
+    case 'hum': return humLine(); case 'step': return stepLine();
+    case 'mark': return { t: markLine(), b: mvBtn({ t: 'mark', i: -1 }, 'Keep it for later') };
     case 'die': return { t: (Q.d.src === 'share' ? 'Everyone takes 1 food: touch your die' : 'Take ' + n + ' food: touch a die') + '.', b: (PP.allSame(G) ? mvBtn({ t: 'reroll' }, 'Throw all 5 again') : '') + more };
     case 'egg': return { t: (Q.d.nest ? nm + 'lay 1 egg on a ' + NESTW[Q.d.nest] + ' nest.' : Q.d.only ? nm + 'lay 1 egg on a lit bird.' : 'Lay ' + pl(n, 'egg') + ': touch a lit bird.'), b: (n >= 2 ? aBtn('eggall', 'Lay all ' + n + ' for me') : '') + more };
     case 'draw': return { t: 'Take ' + pl(n, 'card') + ': touch a bird above, or the deck.', b: more };
@@ -85,7 +90,7 @@ function qLine(Q, p) {
     case 'pwCopy': return { t: nm + 'touch a lit bird to use its power again.', b: skip };
     case 'pwPick': return { t: nm + 'keep one card.', b: '' };
     case 'bonusPick': return { t: 'Keep one bonus card.', b: '' };
-    case 'play2': return { t: 'You may play another bird' + (Q.d.hab == null ? '' : ' in your ' + HABN[Q.d.hab]) + (Q.d.off ? ', for ' + (Q.d.off > 2 ? 'no eggs' : '1 egg less') : '') + '.', b: skip };
+    case 'play2': return { t: 'You may play another bird' + (Q.d.hab == null ? '' : ' in your ' + HABN[Q.d.hab]) + (Q.d.off ? ', for ' + (Q.d.off > 2 ? 'no eggs' : '1 egg less') : Q.d.less ? ', for 1 ' + Q.d.less + ' less' : '') + (Q.d.col != null ? ' in column ' + (Q.d.col + 1) : '') + (Q.d.free ? ', for free' : '') + '.', b: Q.d.must ? '' : skip };
   }
   return { t: '', b: '' };
 }
@@ -122,6 +127,8 @@ function lightUp(s) {
   if (x && x.k === 'row' && !Q) { $('#mat .mr[data-h="' + x.h + '"]').classList.add('using'); add('#mat .mr[data-h="' + x.h + '"] .sp.first'); return; }
   if (x && x.k === 'card') { overFor(x.id).forEach(function (o) { add('#mat .pc[data-h="' + o.h + '"][data-c="' + o.c + '"]'); }); rowsFor(x.id).forEach(function (h) { var c = G.pl[UI.view].board[h].length; add('#mat .cell[data-h="' + h + '"][data-c="' + c + '"]>*'); $('#mat .pr[data-c="' + c + '"]').setAttribute('data-legal', ''); }); return; }
   if (!Q) return;
+  if (Q.h === 'hum' || Q.h === 'step') { lightHum(add); return; }
+  if (Q.h === 'mark') { Q.d.opts.forEach(function (i) { add((isPhone() ? '#mapbig' : '#goals') + ' .ms[data-i="' + i + '"]'); }); return; }
   if (Q.h === 'x') { Q.d.opts.forEach(function (o) {
     if (o.id && o.y != null) add('#shop .bird[data-i="' + o.y + '"]'); else if (o.id && o.i != null) add('#hand .bird[data-id="' + o.id + '"]'); else if (o.h != null) add('#mat .pc[data-h="' + o.h + '"][data-c="' + o.c + '"]'); else if (o.d != null) add('.die[data-p="' + placeOf(o.d) + '"]'); else if (o.r != null) add('#mat .mhd[data-h="' + o.r + '"]');
   }); return; }
@@ -165,6 +172,9 @@ document.addEventListener('click', function (e) {
   var a = t.dataset.a, h = +t.dataset.h, c = +t.dataset.c, i = +t.dataset.i, id = t.dataset.id;
   if (a === 'popx') { $('#pop').hidden = true; return; }
   if (!G) return;
+  if (touchHum(a, t)) return;
+  if (a === 'mapup') { UI.mapUp = false; mapSheet(); return; }
+  if (a === 'mark') { var mo = markOpts(), mi = +t.dataset.i; if (mo && mo.indexOf(mi) >= 0) { human({ t: 'mark', i: mi }); return; } if (isPhone() && !t.closest('#mapbig')) { UI.mapUp = true; mapSheet(); return; } nope(t, mo ? 'It does not fit this bird' : cap1(HABN['FGW'.indexOf(PP.PMAP[mi][0])]) + ': ' + (MARKW[PP.PMAP[mi][1]] || PP.PMAP[mi][1])); return; }
   if (a === 'tab') { UI.tab = t.dataset.t; UI.need = null; document.body.dataset.tab = UI.tab; $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); return; }
   if (a === 'rvtab') { UI.rv = +t.dataset.s; $('#rvl')._h = null; drawRivals(S()); if (isPhone()) openOpp(UI.rv); return; }
   if (a === 'oppb') { var s0 = S(), ob = id ? null : s0.pl[+t.dataset.s].board[h][c]; if (id || ob) showCard(id || ob.id, ob); return; }

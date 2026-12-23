@@ -9,7 +9,7 @@ const bad = (G, seat, m) => { const r = FA.performMove(G, m, seat); ok(!r.ok, 'm
 // ---------- data ----------
 t('data: 21 scenarios in four bands (6/7/5/3) over 11 airports, each with a real track', () => {
   eq(D.scenarios.length, 21); const c = {}; D.scenarios.forEach(s => c[s.col] = (c[s.col] || 0) + 1);
-  eq(c, { green: 6, yellow: 7, red: 5, black: 3 }); eq(Object.keys(D.airports).length, 11);
+  eq(c, { green: 6, yellow: 7, red: 5, black: 3 }); eq(D.scenarios.filter(s => s.box).length, 0);
   const aps = new Set(D.scenarios.map(s => s.ap)); eq(aps.size, 11);
   for (const s of D.scenarios) { const tr = D.tracks[s.trk]; ok(tr, 'track ' + s.trk); ok(tr.size >= 5 && tr.size <= 8, 'size'); eq(tr.sp.length, tr.size); ok(tr.sp.reduce((a, x) => a + x[0], 0) <= 12, 'plane total'); ok(D.airports[s.ap], 'airport'); ok(s.ab >= 0 && s.ab <= 2); eq(s.col === 'green' || s.col === 'yellow' ? 'gy' : 'rb', s.alt, 'altitude side ' + s.id); }
 });

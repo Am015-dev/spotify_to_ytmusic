@@ -18,7 +18,7 @@ change with the expansions sometimes. So include a table with what we have cover
  {"id":"base","name":"The base game","year":2015,"switch":"always",
   "items":[{"what":"Age I cards","published":23,"ours":23,"state":"in","source":"LIST"}],
   "rules":[{"rule":"Set-up: 3 cards of each age go back unseen","state":"in","test":"rules-test.js R20","source":"BOOK"}]},
- {"id":"x1","name":"our own name of the first expansion","year":2016,"switch":"off by default",
+ {"id":"x1","name":"our own name of the first expansion","year":2016,"switch":"on by default",
   "items":[{"what":"...","published":15,"ours":0,"state":"missing","source":"BOOK"}],
   "rules":[{"rule":"what the base game says","change":"what this box makes of it","kind":"replaces","state":"missing","test":"","source":"BOOK"}]}]}
 ```
@@ -30,7 +30,7 @@ change with the expansions sometimes. So include a table with what we have cover
   Every row of a game is in `coverage/<slug>.md`. Conflicts in COVERAGE.md or coverage/: take either side and run the script again.
 
 ## How an expansion comes into the game
-- A switch per expansion, any combination the books allow, off in the first game; the choice is remembered; the title says what is on. With all switches off the game is move for move the same as before (test it).
+- A switch per expansion, any combination the books allow, off in the first game and the journey, ON by default in normal Play as soon as it is finished (owner 23 Dec, BRIEF-EXTRAS-ON.md); the choice is remembered; the title says what is on. With "Base box only" the game is move for move the same as before (test it).
 - New pieces look new (own mark) and belong to the same picture style as the game (4.12b). They lie on the real table (TABLE rule: every object of the box has its place).
 - The rules page has a page per expansion with its rule changes; the coach explains a new thing when it first matters. The computer players use the new things on purpose; win rates measured again:
   random under 10 %, hint under 60 %, no expansion makes one plan more than 15 points better.

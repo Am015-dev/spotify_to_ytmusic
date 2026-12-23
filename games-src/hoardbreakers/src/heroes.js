@@ -96,7 +96,7 @@ H.wizard=(q,x,y)=>{const s=q==='strike',SK=c.brown,hd=at([[152,150],[160,128],[1
   const hat=p([[70,80],[86,26],[104,0],[134,-22],[158,-8],[138,0],[128,20],[132,80]],c.violet,f(104,-4,98,80)+up(3))+p([[134,-22],[158,-8],[138,0],[126,-4]],c.lilac)+p([[72,66],[130,66],[132,80],[69,80]],c.gold)+p([[92,63],[110,63],[110,83],[92,83]],c.orange,up(2))+p([[97,68],[105,68],[105,78],[97,78]],c.violet,flat)+st(112,40,9)+st(98,22,5)+b([[24,86,1],[52,72],[100,80],[150,70],[178,84,1],[150,95],[100,90],[52,97]],c.violet,f(24,85,178,83)+up(3.4));
   const book=G(bk[0],bk[1],-12,p([[-29,-19],[0,-12],[29,-19],[29,18],[0,24],[-29,18]],c.wine,up(2.6))+p([[-25,-20],[0,-13],[0,17],[-25,11]],c.white,f(-25,0,0,0))+p([[25,-20],[0,-13],[0,17],[25,11]],c.cream)+L('M-19 -11l13 4M-19 -4l13 4M-19 3l10 3M19 -11l-13 4M19 -4l-13 4',c.iron,1.8)+p([[6,14],[12,12],[13,32],[9,28],[6,33]],c.red));
   return limb(82,128,bk[0]+6,bk[1]+4,.2,17,c.violet,'')+robe+(s?`<circle cx="214" cy="72" r="52" fill="${glow('#7ff0e0',90)}"/>`+st(222,66,24,c.mint)+st(222,66,11,c.white):'')+G(hd[0],hd[1],wa,held(W.staff()))+limb(120,128,hd[0],hd[1],-.2,17,c.violet,SK,8.6)+brad(120,127)+head+hat+book+e(bk[0]+20,bk[1]+13,7.6,7.6,SK)+worn('wizard',hd,bk,q)};
-Object.assign(HBART.pen,{RIM,figure,hero,monster,villain,face,FOLK,folk});
+Object.assign(HBART.pen,{FC,XO,VO,RIM,figure,hero,monster,villain,face,FOLK,folk});
 Object.assign(HBART,{box,hero,monster,villain,face});
 Object.assign(HB2,{folk,told});
 })(window);
