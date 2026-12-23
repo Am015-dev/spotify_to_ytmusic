@@ -1,6 +1,6 @@
 # Twin Thrones: expansion rules (read before any code)
 
-Our own names; x1..x7 as in coverage.json. **All seven are built** (22 Dec 2026), each behind its own switch, off by default. Code: `src/boxes-data.js` (what is in each box), `src/boxes.js` (rules), `src/boxes-ui.js` (table, questions, coach, rules pages), `src/boxes-art.js` (pictures). Tests: `boxes-test.js`, `boxes-sheet-test.js`, `boxes-tap-test.js`, `same-test.js` (all off = the old game, move for move), `rates.js`. Sources: BOOK = published leaflet, PHOTO = its pictures, LIST = public fan data, FORUM = community pages.
+Our own names; x1..x7 as in coverage.json. **All seven are built** (22 Dec 2026), each behind its own switch, on by default since 23 Dec (Extras on the title, key `tt_extras`); Playing Alone is a way to play with its own button. Code: `src/boxes-data.js` (what is in each box), `src/boxes.js` (rules), `src/boxes-ui.js` (table, questions, coach, rules pages), `src/boxes-art.js` (pictures). Tests: `boxes-test.js`, `boxes-sheet-test.js`, `boxes-tap-test.js`, `mixes-test.js` (every mix the books allow), `same-test.js` (all off = the old game, move for move), `rates.js`. Sources: BOOK = published leaflet, PHOTO = its pictures, LIST = public fan data, FORUM = community pages.
 Cost letters: W wood, C clay, S stone, G glass, P papyrus.
 
 ## x1: The far-row wonder (small gift card) (2015)

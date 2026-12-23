@@ -167,7 +167,7 @@ var WH_RULEBOOK = (function () {
       ['row', map('K'), 'Ferry Steps', 'A building beside water brings 1 money.'],
       ['row', map('L'), 'Old Quarry', 'A building beside 2 or more rock spaces brings 1 appeal.']] },
     { id: 'sea1', sec: 'Sea Wing', title: 'The Sea Wing', size: [64, 64], blocks: [
-      ['line', 'An extra box of our own design. Switch it on in the New game window.'],
+      ['line', 'An extra box of our own design. The New game window switches it off.'],
       ['row', bld('tank2'), 'Two tanks', 'Small Tank: size 2, room for 2. Big Tank: size 5, room for 6. One of each, always beside water. Each counts as 1 water icon.'],
       ['row', animal, 'Sea animals', 'They live in a tank. The seal and the penguin may also live in a pen beside water, the turtle in the reptile house.'],
       ['row', bld('tank5'), 'Moving in', 'Your first tank may take in fitting animals from your pens, once. The second tank takes none.'],
