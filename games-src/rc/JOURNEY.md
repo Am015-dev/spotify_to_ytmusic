@@ -64,6 +64,7 @@ The journey plays the base game only. If the boxes should come in, one new thing
 | Driftwood: beach search | 14 | things from the wreck, two boats to build |
 | Driftwood: the five islands | after 15 | whole islands, harder than the last stops |
 | Survey Ship: Missionary; Driftwood: Gamer, Sailor, traits, secrets | free play only | the journey has its own people and their story |
+| Survey Ship: the five linked islands | free play only | they are a row of their own, with their own crew |
 
 ## What grows
 The island comes out of the fog region by region, and every stop won leaves something in the camp or on the island (pot, shelter, crates, beacon, crosses, bell, garden, raft, boat).
