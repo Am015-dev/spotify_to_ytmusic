@@ -41,7 +41,7 @@ const XPBOX=[
   {k:'r2',pic:'river2',n:'Second river',t:'12 tiles. A river that forks, with a fire hill at its end.',l:'Second river'},
   {k:'gi',pic:'giftbox',n:'Gifts',t:'25 cards. Help a rival’s road or town and get a gift.',l:'Gifts'},
   {k:'pl',pic:'rat',n:'The fever',t:'6 outbreak tiles. The fever spreads by one tile each turn.',l:'Fever'},
-  {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel',h:1},
+  {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
  ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
@@ -130,7 +130,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('flea')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('gold')||myTurn('land')||myTurn('msg')||myTurn('ferry')||myTurn('fmove')||myTurn('fruit')||isGiftStep())return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('flea')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('wplag')||myTurn('gold')||myTurn('land')||myTurn('msg')||myTurn('ferry')||myTurn('fmove')||myTurn('fruit')||isGiftStep())return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -219,7 +219,7 @@ function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.c
   UI.figs=[];keepSpots();signSpots();giftSpots();mageSpots();msgSpots();goldSpots();landSpots();feverSpots();fleeSpots();wplagSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM0=figMoves(p),prM=!!UI.prot&&FM0.some(m=>m.pr||m.act==='prot'),FM=FM0.filter(m=>m.act!=='prot'&&(m.act!=='fig'||!!m.pr===prM)),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
   {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
     if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
-  const moves=all.filter(m=>m.k===UI.figK&&!m.ab),abMoves=all.filter(m=>m.k===UI.figK&&m.ab);   // abbot moves (ab:1) show as a pair beside the monk move, see below
+  const moves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&!m.ab),abMoves=UI.crown?[]:all.filter(m=>m.k===UI.figK&&m.ab);   // abbot moves (ab:1) show as a pair beside the monk move, see below
   const byL={},byA={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);for(const m of abMoves)(byA[m.l]=byA[m.l]||[]).push(m);
   const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024&&!UI.prot&&!UI.tun&&!UI.crown?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
   if(up>1&&UI.tl[G.cur.k]){const e=UI.tl[G.cur.k];e.classList.add('lift');e.style.scale=up;for(const id in UI.mp){const o=UI.mp[id]._o;if(o&&Math.max(Math.abs(o.wx-cx),Math.abs(o.wy-cy))<50*up+20)UI.mp[id].classList.add('under')}}
@@ -312,6 +312,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   else if(sc){tn='Scoring';t=c}
   else if(G.over){tn='Final count';t='Unfinished roads, towns and fields score.'}
   else if(G.step==='rob'){tn=shortName(sideToAct());t='Where does the robber go?'}
+  else if(G.step==='wplag'){tn=myTurn()?'The plague':shortName(sideToAct());t=myTurn()?'Which follower goes home?':'Takes a follower home.';if(myTurn()&&G.pl.filter(q=>q.human).length>1)tn=shortName(sideToAct())+': the plague'}
   else if(G.fv&&G.step==='flea'){tn='The fever';t=myTurn()?'Which tile gets the flea?':'The fever spreads.'}
   else if(G.ex&&G.ex.tr&&G.step==='fruit'){tn=myTurn('fruit')?'Fruit':shortName(sideToAct());t=myTurn('fruit')?'Pick one, or sell different kinds.':'Looks at the fruit.'}
   else if(G.ex&&G.ex.gi&&isGiftStep()){tn=myTurn()?'Gift':shortName(sideToAct());t=myTurn()?GIFT_LINE[G.step]:shortName(sideToAct())+' uses a gift.'}
@@ -355,9 +356,10 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
-function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
+function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.step==='wplag'?G.wq[0]:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
   if(G.ex.gi&&isGiftStep()){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn())UI.camDue=()=>giftCam();return}
   if(G.step==='rob'||G.ex.tr&&G.step==='fruit'||G.ex.sp&&G.step==='baz'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;return}
+  if(G.step==='wplag'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn('wplag'))UI.camDue=()=>plagueCam();return}
   if(G.fv&&G.step==='flea'){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;if(myTurn('flea'))UI.camDue=()=>fleaCam();return}
   if(myTurn('place')){UI.legal=legalPlacements(G.cur.t);if(G.ex.sp)UI.legal=UI.legal.concat(bridgeLegal());UI.rots=[...new Set(UI.legal.map(g=>g.r))].sort();UI.hint=null;
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;

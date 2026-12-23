@@ -701,7 +701,7 @@ function hogWalk(to){
   const step=()=>{UI.hogAt=(UI.hogAt+1)%6;hogSet(UI.hogAt);UI.hogLeft-=350;UI.hogT=UI.hogAt===to?0:setTimeout(step,350)};
   UI.hogT=setTimeout(step,350);return n*350}
 // the tray button data-k 'crown': a toggle like the tunnel; on = the whole wheel, off = back to the new tile
-function crownTap(){if(!G||!myTurn('fig'))return;UI.crown=!UI.crown;sfx('click');renderFigSpots();renderHand();renderStatus();
+function crownTap(){if(!G||!myTurn('fig'))return;UI.camDue=null;UI.crown=!UI.crown;sfx('click');renderFigSpots();renderHand();renderStatus();
   if(UI.crown){wheelCam();return}
   const [cx,cy]=unkey(G.cur.k);tweenView(frameCells([[cx,cy],[cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]],GLOWMIN(),CAMMAX()),400)}
 // the glow buttons for a crown move: one per sector, on its first free space; the label is 3, or 6 for a lone figure in a two-space sector
@@ -722,8 +722,11 @@ function wplagSpots(){
   for(const {m} of ms){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
     xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Home','Take this follower home',()=>performMove(m,s))}
   placeOverlay()}
+function plagueCam(){if(!myTurn('wplag'))return;const s=sideToAct();tweenView(frameCells(validMoves(s).map(m=>unkey(G.sk[m.s])),GLOWMIN(),CAMMAX()),400)}
 // the camera shows the whole wheel, the board tiles it sits on, then goes back (called by the tray button data-k 'crown')
-function wheelCam(){tweenView(frameCells([[0,0],[3,3]],GLOWMIN(),CAMMAX()),400)}
+function wheelCam(){boardCam(4,4,150)}
+// the camera shows a whole start board of w by h tiles, on a PC larger than the map if need be (cmax: the largest cell)
+function boardCam(w,h,cmax){const m=measure(),top=topSafe(),bot=botSafe(),ah=m.H-top-bot-12,s=Math.min((m.W-24)/w,ah/h,cmax)/100;tweenView({s,x:m.W/2-w*50*s,y:top+ah/2-h*50*s},400)}
 
 // ---------- gold and gliders (switches go and fl) ----------
 // the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)

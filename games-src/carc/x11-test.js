@@ -83,6 +83,8 @@ tst('cart: from a finished road to the other roads of the crossing and to the pr
   ok(lastTile(X,1,'BA_LR',1,0,1),'the road is finished');eqT('cart step, its owner decides',['cart',0],[X.G.step,X.sideToAct()]);eqT('two points for the road',[2,0],scores(X));
   eqT('goals: west road and priory, not the held south road','MR',cartGoals(X));const m=X.validMoves().find(q=>q.s!==-1&&X.G.fd[X.find(q.s)].ty==='M');
   X.performMove(m,0);ok(X.G.figs.some(f=>f.k==='car'&&f.p===0&&X.G.fd[X.find(f.s)].ty==='M'),'the cart stands on the priory');eqT('not in the supply',0,X.P(0).sup.car)});
+tst('cart: never onto the tile of the wyrm',()=>{const X=fresh({ab:true,wy:true},2,1);clear(X);lay(X,'BA_CccR',0,0,0);fig(X,0,'car',0,0,roadAt(X,0,0,2));X.G.wyr.at='0,0';
+  ok(lastTile(X,0,'BA_LR',0,1,2),'the road is finished');ok(!X.validMoves().some(m=>m.act==='cart'&&X.G.sk[m.s]==='0,0'),'no place on the wyrm tile')});
 tst('cart: through the gate into the town, or home by choice',()=>{const X=fresh({ab:true},2,1);clear(X);lay(X,'BA_CccR',0,0,0);fig(X,0,'car',0,0,roadAt(X,0,0,2));
   ok(lastTile(X,0,'BA_LR',0,1,2),'the road is finished');eqT('goals: town and priory','CM',cartGoals(X));X.performMove({act:'cart',s:-1},0);eqT('home',1,X.P(0).sup.car)});
 tst('cart: two carts decide in turn order from the mover; the second may not take the same place',()=>{const X=fresh({ab:true},3,1);clear(X);lay(X,'BA_RRR',0,0,0);const l=roadAt(X,0,0,1);fig(X,0,'car',0,0,l);fig(X,2,'car',0,0,l);

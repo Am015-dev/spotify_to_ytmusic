@@ -538,7 +538,7 @@ function bazMoves(){const b=G.baz;
 // the carts of this turn, in turn order from the mover: each drives to a free feature it can reach, or goes home
 function nextCart(){const c=G.cur;
   while(c.carts&&c.carts.length){const q=c.carts[0];
-    q.to=links(q.r).filter(s=>{const r=find(s);return !G.fd[r].done&&!figsIn(r).some(f=>isFol(f.k))});
+    q.to=links(q.r).filter(s=>{const r=find(s);return !(G.wyr&&G.sk[s]===G.wyr.at)&&!G.fd[r].done&&!figsIn(r).some(f=>isFol(f.k))});
     if(q.to.length){G.step='cart';return}
     c.carts.shift();P(q.p).sup.car++;lg(`${P(q.p).nm}’s cart finds no free road and goes home.`);fx('cart',{p:q.p,k:G.sk[q.r]})}
   endTurn()}
