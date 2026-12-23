@@ -4,7 +4,7 @@
 // Every failure prints one line: FAIL R<n>: expected <x>, got <y>
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const C = { console, Math, Date, JSON, setTimeout, clearTimeout, performance: { now: Date.now } }; vm.createContext(C);
-for (const f of ['geo', 'data', 'exp', 'engine', 'ai']) vm.runInContext(fs.readFileSync(path.join(__dirname, f + '.js'), 'utf8'), C, { filename: f });
+for (const f of ['geo', 'data', 'hooks', 'exp', 'engine', 'ai']) vm.runInContext(fs.readFileSync(path.join(__dirname, f + '.js'), 'utf8'), C, { filename: f });
 const run = s => vm.runInContext(s, C);
 run('refresh=function(){};ANIM=0;AIDELAY=0;var NOROLL=true;var __sr=startRound;startRound=function(){if(NOROLL){G.phase="roundend";return}return __sr()};var RQ=[];var __rnd=rnd;rnd=function(n){return RQ.length?RQ.shift():__rnd(n)};');
 const J = JSON.stringify, D2R = Math.PI / 180;

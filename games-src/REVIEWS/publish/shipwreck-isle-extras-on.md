@@ -1,0 +1,5 @@
+On: all 14 parts of the Driftwood Box, the Survey Ship's 14 mornings and the Missionary (16 extras); the islands are in the choice and in "Surprise me"; "Base box only" and "All extras" in the set-up; new key swi_x2.
+Off and why: ship's crew, Driftwood crew member and hunting dog (they make it easier than the book); Survey Ship campaign (not finished); Whispering Dark (not built); Thick Logbook (not public).
+Played: whole games by taps with the default on at 402x724 and 2048x1085 (6 games, 0 problems); rule tests 623/623, table 0 failures, journey 1628/1628; pictures looked at; quick build screen checks 6/10, the same 4 as before this change.
+Win rates, computer, Marooned, 160 games, base -> default: 1 castaway 3% -> 1%, 2: 13% -> 11%, 3: 1% -> 3%, 4: 1% -> 1%; random play 0 of 40; no errors, none stuck.
+Open: the computer wins far under 40% with or without extras (the base game's own level); 4 old screen-fit failures (journey dialog edge, phone board); new-thing lines shown once but no person has read them.

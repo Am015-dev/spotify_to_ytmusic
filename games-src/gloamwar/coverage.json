@@ -874,7 +874,7 @@
    "id": "x1",
    "name": "The old oak (small set)",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default in the full war",
    "items": [
     {
      "what": "Hero card: the old oak",
@@ -956,7 +956,7 @@
    "id": "x2",
    "name": "Keepers of the lamps",
    "year": 2012,
-   "switch": "off by default",
+   "switch": "on by default in the full war, with the council",
    "items": [
     {
      "what": "Dice of the keepers",
@@ -1275,7 +1275,7 @@
    "id": "x3",
    "name": "The hidden peoples",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "on by default in the full war",
    "items": [
     {
      "what": "Dice of the peoples",
@@ -1536,7 +1536,7 @@
    "id": "x4",
    "name": "Straight to the Furnace (joke cards)",
    "year": 2016,
-   "switch": "off by default",
+   "switch": "off: a joke that can end the war; offered under its own heading, All extras leaves it out",
    "items": [
     {
      "what": "Card of the eagles, Empire",
@@ -1578,7 +1578,7 @@
    "id": "x5",
    "name": "The fallen smithy",
    "year": 2021,
-   "switch": "off by default",
+   "switch": "on by default in the full war, with the two more cities",
    "items": [
     {
      "what": "Tile for three regions",
@@ -1713,7 +1713,7 @@
    "id": "x6",
    "name": "The five governors",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "off: not finished yet, the set-up says so",
    "items": [
     {
      "what": "Dice of the governors",
@@ -1934,7 +1934,7 @@
    "id": "x7",
    "name": "The seeing glass (small set)",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "on by default in the full war",
    "items": [
     {
      "what": "Card of the Empire",
@@ -1993,7 +1993,7 @@
    "id": "x8",
    "name": "Towers and catapults",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "off: not finished yet, the set-up says so",
    "items": [
     {
      "what": "Siege towers",

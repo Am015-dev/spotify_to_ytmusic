@@ -17,9 +17,10 @@ var FAC = {
   lantern: { id: 'lantern', name: 'The Ember Guild', short: 'Ember Guild', blurb: 'Forge conspirators', main: '#d9622a', dark: '#2b2422', light: '#f49a52', accent: '#ffd079', accent2: '#8d8178', paper: '#f2e3c2', ink: '#2a1b12', glyph: '#fff0c0' },
   choir: { id: 'choir', name: 'The Hollow Synod', short: 'Hollow Synod', blurb: 'A silent order', main: '#7f72b4', dark: '#171230', light: '#c5bde8', accent: '#d9dcea', accent2: '#8c90ad', paper: '#ece6dc', ink: '#1a1530', glyph: '#e9e8f6' },
   neutral: { id: 'neutral', name: 'The Market', short: 'Market', blurb: 'Neutral wares', main: '#7b5b37', dark: '#33220f', light: '#b48c57', accent: '#cfa84e', accent2: '#8a6f3a', paper: '#efe0bd', ink: '#2a1c0e', glyph: '#f0dba0' },
+  sky: { id: 'sky', name: 'The Sky Ferry', short: 'Sky Ferry', blurb: 'A crew in the clouds', main: '#3f6f8c', dark: '#12222e', light: '#8fc3d8', accent: '#e8d6a4', accent2: '#8d9aa0', paper: '#eee8d8', ink: '#13212b', glyph: '#f4ecd2' },
   bramble: { id: 'bramble', name: 'The Bramble', short: 'Bramble', blurb: 'It only grows', main: '#5f6b2e', dark: '#1f2410', light: '#9aa85a', accent: '#c9b26a', accent2: '#8a7f4a', paper: '#e9e6c8', ink: '#23260f', glyph: '#eef0c4' }
 };
-var FIDS = ['gilded', 'heath', 'lantern', 'choir', 'neutral', 'bramble'];
+var FIDS = ['gilded', 'heath', 'lantern', 'choir', 'neutral', 'bramble', 'sky'];
 function fac(f) { return FAC[f] || FAC.neutral; }
 TB.FACTIONS = FAC;
 
