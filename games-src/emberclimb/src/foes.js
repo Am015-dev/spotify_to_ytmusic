@@ -126,5 +126,13 @@
   // foes, cards, events and relics of older versions, for saved games: old id -> the one that took its place
   EC.GONE = { 'shield-imp': 'fat-imp', 'night-crawler-b': 'night-crawler', 'cinder-hound': 'ash-imp', 'ash-wisp': 'lamp-soul', 'old-gnawer': 'gnawer', 'n-bandage': 'n-half-there', 'n-panic-button': 'n-full-head', 'n-secret': 'n-empty-hands',
     'peddler-summit': 'wandering-tinker', ambush: 'sudden-fight', hunted: 'sudden-fight', 'thin-ice': 'three-doors', 'cold-camp': 'bone-fire', 'tax-man': 'masked-gang', 'false-fire': 'ash-library', 'rotten-stair': 'wind-wheel', 'empty-throne': 'white-tomb', 'last-toll': 'toll-gate' };
-  EC.FOES = { ENEMIES: F, ENC: ENC, IMPS: IMPS };
+  // the Summons deck of each act as cards: 35 / 31 / 20, from ascension 7 on 0 / 2 / 1 more. The printed totals are public, the names follow from the foes that call them with four heroes;
+  // only how the 8 acolytes split between act 2 and 3 is worked out from the totals
+  var SUMMONS = {
+    1: { 'rust-tick': 1, 'moss-tick': 2, 'spine-slug': 4, 'mire-slug': 4, 'bile-blob': 4, 'gape-grub-b': 1, imps: 8, 'iron-warden-a': 6, 'iron-warden-b': 5 },
+    2: { 'hex-acolyte': 4, 'cellar-bat': 3, 'road-bully': 2, 'bone-caller': 2, 'snare-vine': 4, 'ash-imp': 4, 'lamp-soul': 8, 'titan-eye': 4 },
+    3: { 'hex-acolyte': 4, 'live-dagger': 8, 'night-crawler': 2, gnawer: 2, 'burst-stone': 1, 'push-stone': 1, 'spike-stone': 2 },
+    '1a': {}, '2a': { 'gape-grub': 1, 'iron-warden-a': 1 }, '3a': { 'stone-orb': 1 }
+  };
+  EC.FOES = { ENEMIES: F, ENC: ENC, IMPS: IMPS, SUMMONS: SUMMONS };
 })();
