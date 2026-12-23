@@ -125,10 +125,11 @@ function drawFeeder(s) {
     var d = UI.dice[i]; return d ? '<button type="button" class="die" data-a="die" data-p="' + i + '" aria-label="' + foodName(d) + ' die">' + foodIcon(d) + '<small>' + (PP.dieFoods(d).length > 1 ? 'either' : d) + '</small></button>' : '<span class="die out" aria-label="taken"></span>';
   }).join('') + '</div><div class="sill"><b>Bird feeder</b></div>');
 }
-function drawShop(s) {
+function drawShop(s) { setH($('#shop'), shopHTML(s)); }
+function shopHTML(s) {
   var me = G.pl[UI.view];
-  setH($('#shop'), s.tray.map(function (id, i) { return id ? birdHTML(id, 'data-a="tray" data-i="' + i + '"', bonusAdv(me, id) ? 'star' : '') : '<div class="bird none" data-i="' + i + '"></div>'; }).join('') +
-    '<button type="button" class="deck" data-a="deck" aria-label="Deck, ' + s.deckN + ' birds">' + artHTML('card-back') + '<span><b>Deck</b> ' + s.deckN + '</span></button>');
+  return s.tray.map(function (id, i) { return id ? birdHTML(id, 'data-a="tray" data-i="' + i + '"', bonusAdv(me, id) ? 'star' : '') : '<div class="bird none" data-i="' + i + '"></div>'; }).join('') +
+    '<button type="button" class="deck" data-a="deck" aria-label="Deck, ' + s.deckN + ' birds">' + artHTML('card-back') + '<span><b>Deck</b> ' + s.deckN + '</span></button>';
 }
 function foodPieces(food) { return PP.PURSE.filter(function (f) { return food[f]; }).map(function (f) { return '<span class="fq" data-f="' + f + '">' + foodIcon(f) + '<b>' + food[f] + '</b></span>'; }).join(''); }
 function drawRivals(s) {
@@ -209,6 +210,7 @@ function drawHand(s, me) {
   var tuck = mine && Q && /^(pwTuck|toss|bonus)$/.test(Q.h) && (Q.h !== 'bonus' || Q.d.kind === 'card' || Q.d.also);
   var xh = mine && Q && Q.h === 'x' ? Q.d.opts.filter(function (o) { return o.id && o.i != null; }).map(function (o) { return o.id; }) : [];
   var at = el.scrollLeft;
+  el.classList.toggle('ch', !!(isPhone() && ids.length > 2 && (xh.length || tuck && !gate(Q))));   // phone: a card to choose from my hand, then all of it lies in view, nothing slides
   el.style.setProperty('--n', Math.max(ids.length, 1));
   setH(el, hide ? '' : ids.length ? ids.map(function (id) {
     var can = mine && (!Q || Q.h === 'play2') && canPlay(id), sel = UI.sel && UI.sel.id === id;
@@ -229,7 +231,7 @@ function missHTML(p, id) { var l = missOf(p, id); return l.length ? '<span class
 var TABS = [['fdr', 'Feeder'], ['shop', 'Birds'], ['garden', 'Garden'], ['rvl', ''], ['goals', 'Goals'], ['pad', 'Points']];
 function tabNow() {
   if (UI.need) return UI.need; if (UI.rvOn && !myTurn()) return 'rvl';   // a rival's power may ask me something in the middle of the rival's turn
-  if (myTurn() && G.q) { if (G.q.h === 'hum' || G.q.h === 'step') return 'garden'; if (G.q.h === 'die' || G.q.h === 'pwGain') return 'fdr'; if (G.q.h === 'draw') return 'shop'; if (G.q.h === 'renew') return G.q.d.h ? 'shop' : 'fdr'; if (G.q.h === 'x') { if (G.q.d.opts.some(function (o) { return o.id && o.y != null; }) || G.q.d.want === 'tray') return 'shop'; if (G.q.d.opts.some(function (o) { return o.d != null; })) return 'fdr'; } }
+  if (myTurn() && G.q) { if (G.q.h === 'hum' || G.q.h === 'step') return 'garden'; if (G.q.h === 'die' || G.q.h === 'pwGain') return 'fdr'; if (G.q.h === 'renew') return G.q.d.h ? 'shop' : 'fdr'; if (G.q.h === 'x') { if (G.q.d.opts.some(function (o) { return o.id && o.y != null; }) || G.q.d.want === 'tray') return 'shop'; if (G.q.d.opts.some(function (o) { return o.d != null; })) return 'fdr'; } }
   var pv = preview(); if (pv && pv.k === 'row' && pv.h !== 1) return pv.h === 0 ? 'fdr' : 'shop';
   return UI.tab || 'fdr';
 }

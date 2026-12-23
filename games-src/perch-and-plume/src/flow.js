@@ -15,7 +15,7 @@ function reduced() { try { return GX.reduced(); } catch (e) { return false; } }
 function boxOf(q) {
   var me = q.seat === UI.view, el = null, tab = null;
   if (q.k === 'die') { el = $('.die[data-p="' + q.i + '"]'); tab = 'fdr'; } else if (q.k === 'fdr') { el = $('#fdr .tray5'); tab = 'fdr'; }
-  else if (q.k === 'tray') { el = $('#shop .bird[data-i="' + q.i + '"]'); tab = 'shop'; } else if (q.k === 'deck') { el = $('#shop .deck'); tab = 'shop'; }
+  else if (q.k === 'tray') { el = $('#pick .bird[data-i="' + q.i + '"]'); if (!seen(el)) el = $('#shop .bird[data-i="' + q.i + '"]'); tab = 'shop'; } else if (q.k === 'deck') { el = $('#pick .deck'); if (!seen(el)) el = $('#shop .deck'); tab = 'shop'; }
   else if (q.k === 'gar') { el = $('#humbig .gdn>[data-g="' + q.g + '"]'); if (!seen(el)) el = $('#garden .gdn>[data-g="' + q.g + '"]'); tab = 'garden'; }
   else if (q.k === 'mini') { el = me ? $('#mat .mini[data-h="' + q.h + '"]') : UI.rv === q.seat ? $('#rvl .rr[data-h="' + q.h + '"] .ri') : $('#rvl .rp[data-s="' + q.seat + '"]'); tab = me ? null : 'rvl'; }
   else if (q.k === 'space') { el = $('#mapbig .ms[data-i="' + q.i + '"]'); if (!seen(el)) el = $('#goals .ms[data-i="' + q.i + '"]'); tab = 'goals'; }
