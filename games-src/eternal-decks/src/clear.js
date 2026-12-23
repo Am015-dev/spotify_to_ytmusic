@@ -84,7 +84,7 @@
     var S = G.seats[U.me], n = left(S), my = mineFills(G), we = G.np > 2 ? 'we all lose' : 'we both lose', T = ED.gemTargets(G), best = T.filter(function (i) { return wins(G, i); })[0], t = best != null ? best : T[0], te = t != null ? E[ED.gemAt(G, t).id] : null, nm = te ? te.name : '', cu = te && (te.curse.n || te.curse.c || te.curse.prism);   // some later Sleepers have no curse to stop
     var few = G.seats.map(function (x, s) { return s; }).filter(function (s) { return s !== U.me && left(G.seats[s]) <= 2; })[0], star = !G.stage && !G.plus && !G.mode;
     if (G.river.length >= 4 && !G.bonus.length) return [1, 'Stay out of the River: no Prism left, its 5th card loses.'];
-    if (n <= C.LOW) return [1, 'You have only ' + pl(n, 'card') + '. ' + (my ? (n === 1 ? 'It' : 'One') + ' fills a row: 8 new cards.' : 'Fill rows: at 0 ' + we + '.')];
+    if (n <= C.LOW) return [1, 'You have only ' + pl(n, 'card') + '. ' + (my ? 'You can fill a row now.' : 'Fill rows: at 0 ' + we + '.')];
     if (few != null) {   // the answer is a button beside this line (ui.js near)
       var can = H.moves().some(function (m) { return m.t === 'give' && m.to === few; });
       return [0, H.NAMES[few] + (left(G.seats[few]) ? ' has only ' + pl(left(G.seats[few]), 'card') + ' left. ' : ' has no card left. ') + (!can ? 'No Favor is left to give.' : left(G.seats[few]) ? 'You can give one.' : 'Give one, or ' + we + '.'), can ? few : null];
@@ -102,7 +102,7 @@
     var rs = Object.keys(T.rows).map(Number), full = rs.filter(function (r) { return ED.wouldFill(G.rows[r]); })[0], two = c.k === 'n' && c.c.length > 1;
     C.picked = 1; if (full != null) return G.rows[full].et.length ? 'Place it. The last space wakes a Sleeper: 8 new cards.' : 'This fills the ' + H.ruleName(G.rows[full]) + ' for the last time.';
     if (c.k === 'p' && rs.length) return 'Place it. A Prism fits on any row, after any card.';
-    var rec = Object.keys(T.recs)[0]; if (rec) { C.picked = 3; return 'It can also pay the “' + H.REC_LABEL[rec] + '” Gem.'; }
+    var rec = Object.keys(T.recs)[0]; if (rec) { C.picked = 3; return 'Place it, or pay the “' + H.REC_LABEL[rec] + '” Gem with it.'; }
     if (two) return 'Tap it again to turn it: only the touching colour counts.';
     return rs.length ? 'Place it: each space says what can follow there.' : null;   // never one row by name: that would be advice
   };

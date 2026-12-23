@@ -25,11 +25,11 @@
     return {
       per: {
         kinds: function (p) { return E.goalMetric(p, 'tagKinds'); }, hand: function (p) { return G().pl[p].hand.length; },
-        shore: function (p) { var g = G(); return MAP.order.filter(function (s) { var T = g.tiles[s]; return T && T.o === p && (T.t === 'city' || T.t === 'special') && E.sp(s).adj.some(function (a) { return g.tiles[a] && g.tiles[a].t === 'ocean'; }); }).length; }
+        shore: function () { var g = G(); return MAP.order.filter(function (s) { var T = g.tiles[s]; return T && (T.t === 'city' || T.t === 'special') && E.sp(s).adj.some(function (a) { return g.tiles[a] && g.tiles[a].t === 'ocean'; }); }).length; }
       },
       req: {
         hurt: function (p) { return whoElse(p).length > 0; },
-        eaten: function (p) { return G().pl.some(function (Q, q) { return q !== p && Q.eaten; }); },
+        eaten: function () { return G().pl.some(function (Q) { return Q.eaten; }); },
         resKinds: function (p, n) { return E.goalMetric(p, 'resKinds') >= n; },
         shoreCity: function (p, w) { var g = G(); return MAP.order.some(function (s) { var T = g.tiles[s]; return T && T.t === 'city' && (w === 'any' || T.o === p) && E.sp(s).adj.some(function (a) { return g.tiles[a] && g.tiles[a].t === 'ocean'; }); }); }
       },

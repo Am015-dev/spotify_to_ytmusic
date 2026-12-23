@@ -60,7 +60,7 @@
     build7: { name: 'Site Foreman', text: '7 building tags in play', short: 'building tags', need: 7, m: 'buildTags', i: 'building', p: ['works'] },
     life: { name: 'Life Keeper', text: '4 plant, microbe and animal tags', short: 'living tags', need: 4, m: 'bioTags', i: 'plant', p: ['green'] },
     volts: { name: 'Live Wire', text: '6 energy production', short: 'energy production', need: 6, m: 'energyProd', i: 'energy', p: ['heat'] },
-    kind5: { name: 'Good Marks', text: '5 cards in play that show points, none below 0', short: 'cards with points', need: 5, m: 'vpCards', i: 'cup', p: ['lab'] },
+    kind5: { name: 'Good Marks', text: '5 cards in play with points, none below 0, no events', short: 'cards with points', need: 5, m: 'vpCards', i: 'cup', p: ['lab'] },
     sci4: { name: 'Study Group', text: '4 science tags in play', short: 'science tags', need: 4, m: 'sciTags', i: 'science', p: ['lab'] },
     money: { name: 'Steady Income', text: '12 credit production', short: 'credit production', need: 12, m: 'mcProd', i: 'mc', p: ['towns', 'works'] },
     round: { name: 'All-Rounder', text: 'Every production raised', short: 'productions', need: 6, m: 'allProd', i: 'special', p: ['heat'] },

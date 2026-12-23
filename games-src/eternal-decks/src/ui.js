@@ -422,7 +422,7 @@
   }
   function prompt() { U.clear.picked = 0; U.clear.give = null;
     var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.cap) return U.cap; if (U.ask) return 'Let the others play on by themselves?'; if (U.tip) return U.tip; if (!myTurn()) return G.cur ? NAMES[G.cur] + '’s turn' : '';
-    if (U.pend) return { wake: L.port ? 'Row full! Choose who wakes: 8 new cards for you.' : 'Who wakes?', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem: its curse stops.', stone: 'Put your stone on a row', coil: 'Tap the second River card', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
+    if (U.pend) return { wake: L.port ? 'Row full! Choose who wakes: 8 new cards for you.' : 'Choose who wakes:', bonus: 'Top row done! Put the Any card on a row', gemTo: 'Tap the Sleeper that gets the Gem: its curse stops.', stone: 'Put your stone on a row', coil: 'Tap the second River card', draw: 'Take ' + (U.pend.got ? U.pend.opts[0].draw.length - U.pend.got.length : 3) + ' more: tap a deck' }[U.pend.k];
     if (X() && !U.sel.length) { var xl = X().line(G); if (xl) return xl; }
     if (U.sel.length > 1) { var rks = Object.keys(targets().recs), rk = rks[0]; return rks.length > 1 ? 'These cards pay one of these Gems. Choose it.' : rk ? 'These cards pay the “' + REC_LABEL[rk] + '” Gem. Tap it.' : 'Pick the next card for this Gem.'; }
     if (U.sel.length) { var nr = noRowLine(); if (nr) return nr; var c1 = hcard(U.sel[0]); return U.line && U.line() || (c1 && canFd(c1) ? (U.flip[c1.id] ? 'Play it as a Prism, or tap it to turn it up' : 'Play ' + cname(c1) + ', or tap it to lay it face down') : c1 && (c1.k === 'n' || c1.k === 'p') && U.clear.pick(G, c1, targets(), U.flip[c1.id])) || (c1 && (c1.k === 'ab' || c1.k === 'dk') ? abLine(c1) : 'Tap a glowing place'); }
@@ -434,10 +434,11 @@
   function snap() { var o = {}; bd.querySelectorAll('[data-cid],[data-fly]').forEach(function (e) { o[key(e)] = { r: e.getBoundingClientRect(), e: e }; }); return o; }
   function fly(e, dx, dy, back) {
     U.flew = true;
-    var t = 'transform ' + (0.65 / U.speed) + 's cubic-bezier(.3,.7,.2,1)', to = 'translate(' + dx + 'px,' + dy + 'px)', z = e.style.zIndex; e.style.zIndex = 20;
+    var t = 'transform ' + (0.65 / U.speed) + 's cubic-bezier(.3,.7,.2,1)', to = 'translate(' + dx + 'px,' + dy + 'px)', z = e.style.zIndex, pe = e.style.pointerEvents; e.style.zIndex = 20; if (!e.dataset.hand) e.style.pointerEvents = 'none';   // a card in flight never catches a tap meant for what lies under it
+   
     e.style.transition = 'none'; e.style.transform = back ? '' : to;
     requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.transition = t; e.style.transform = back ? to : ''; }); });
-    setTimeout(function () { if (back) e.remove(); else { e.style.zIndex = z; e.style.transition = ''; } }, 700 / U.speed);
+    setTimeout(function () { if (back) e.remove(); else { e.style.zIndex = z; e.style.pointerEvents = pe; e.style.transition = ''; } }, 700 / U.speed);
   }
   function flip(before) {
     var from = U.from; U.from = null; if (!U.anim || calm.matches) return; var now = {};
@@ -568,7 +569,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     }
   }
   function abLine(c) {   // a power card is picked: what it does and where; or why not now
-    var w = whyAb(c), p = c.of && ED.ETERNALS[c.of] && c.ab !== 'heart' && c.ab !== 'maze' ? c.ab === 'crown' && !U.G.stage ? 'Three crowns win a Star' : ED.ETERNALS[c.of].pow : ''; return /^Tap/.test(w.txt) && p ? p + '. ' + w.txt.replace('the Used pile', 'Used') + '.' : w.txt;
+    var w = whyAb(c), p = c.of && ED.ETERNALS[c.of] && c.ab !== 'heart' && c.ab !== 'maze' ? c.ab === 'crown' && !U.G.stage ? 'Three crowns win a Star' : ED.ETERNALS[c.of].pow : ''; return /^Tap/.test(w.txt) && p ? p + '. ' + w.txt.replace('the Used pile', 'Used') + '.' : /^Tap/.test(w.txt) ? w.txt : w.txt + '. Use the River or another card.';
   }
   var REC_NEED = { any2: 'two cards', any3: 'three cards', col3: 'three of one colour', dif3: 'three different colours', n19: 'a 1 or a 9', pair: 'two of the same number', trip: 'three of the same number', r159: 'a 1, a 5 and a 9' };
   function whyAb(c) {

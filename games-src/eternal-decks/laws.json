@@ -1,21 +1,21 @@
 {
  "slug": "eternal-decks",
- "commit": "1cac14df",
+ "commit": "ebf0fcd11",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 338,
+   "median": 354,
    "far": 4,
-   "worst": 904,
-   "jumps": 57,
+   "worst": 841,
+   "jumps": 59,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 156,
+   "median": 231,
    "far": 3,
-   "worst": 484,
-   "jumps": 58,
+   "worst": 516,
+   "jumps": 57,
    "scrolled": 0
   }
  },
@@ -26,7 +26,7 @@
   "right": 9,
   "who": "a fresh reader who saw only ten pictures of state b97bfab67"
  },
- "emptyTouch": 30,
+ "emptyTouch": 40,
  "random": {
   "games": 40,
   "unfinished": 0,
