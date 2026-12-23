@@ -1,37 +1,67 @@
 {
  "slug": "gloamwar",
- "commit": "c0d48a6b4",
+ "commit": "f1e3f1a04",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 969,
-   "far": 41,
-   "worst": 1881,
-   "jumps": 66,
+   "median": 526,
+   "far": 24,
+   "worst": 2166,
+   "jumps": 64,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 178,
-   "far": 7,
-   "worst": 611,
-   "jumps": 61,
-   "scrolled": 2
+   "median": 167,
+   "far": 8,
+   "worst": 425,
+   "jumps": 63,
+   "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 39
+  "silent": 18
  },
- "emptyTouch": 15.7,
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 55,
+  "hint": 47.5,
   "empty": 4,
-  "decisions": 4770
- }
+  "decisions": 4925
+ },
+ "own": {
+  "commit": "b6d83c7b",
+  "eye": {
+   "laptop": {
+    "touches": 667,
+    "median": 290,
+    "far": 206
+   },
+   "phone": {
+    "touches": 560,
+    "median": 116,
+    "far": 74
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "right": 10,
+   "waits": 1227,
+   "silent": 1,
+   "who": "a fresh agent without the code or the game, second round; the right touch named in all ten, but unsure in five"
+  },
+  "random": {
+   "games": 40,
+   "normal": 3,
+   "easy": 0,
+   "hint": 53,
+   "empty": 8
+  },
+  "how": "tools/war-taps.js with LAW=1: whole wars with boxes on, line to touch (nearest edge of the line) and touch to next touch of the same move. Random: the better of the two sides, 40 wars each. Hint: mean of both sides, 100 wars each"
+ },
+ "emptyTouch": 4.3
 }
