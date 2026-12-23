@@ -127,6 +127,20 @@ var PAGES = [
   ['line', 'No capital. Everyone starts with two ships between the islands. Their first step goes to a lane beside them.'],
   ['line', 'New carts and ships start only in towns where you have a house, with a Herald too.'],
   ['line', '<b>Ferry:</b> a cart may cross a lane that holds your own ship. Each lane costs 1 step. It never stops there.']] },
+ { id: 'nemo', title: 'Box: Nemo, the lone rival', blocks: [
+  ['step', 'Play alone, or two as a team. Play a card and do its action. Then <b>Nemo answers</b>, as that card says.'],
+  ['table', [['Your card', 'Nemo'], ['Governor', '1 point per house in that region, at least 1. Taxes: 2 points'], ['Regent, a Governor with 2 bonus goods', 'The same, at least 2'], ['Builder', 'Takes one of the first 5 market cards'], ['Trader', 'Builds a house, and that region makes goods for you'], ['Patron, Censor, Warden', 'Builds a house'], ['Herald', 'Builds a house, then a cart, a ship or a card'], ['Settler', 'A cart, a ship or a card. Coins: 2 points'], ['Makers', '3 points']]],
+  ['line', '<b>Your Envoy</b> uses one of his open cards. Each one only once a game.'],
+  ['line', 'He has no goods, no coins and no hand. His houses, pieces and cards score like yours.'],
+  ['line', '<b>End:</b> if he ends the game, you play one last card without an answer. A tie goes to the laurel. A team counts the mean of both.']] },
+ { id: 'nemo2', title: 'Nemo: where he builds', blocks: [
+  ['step', 'A die gives the good. His best Maker card may decide it.'],
+  ['step', 'He takes a city he can reach with his carts and ships.'],
+  ['step', 'An empty city first, then a new region, then the first name in the alphabet.'],
+  ['line', 'No such city? He tries the next cheaper good, after brick cloth. No city at all? A new cart or ship.'],
+  ['line', '<b>Campaign:</b> win, and your start points shrink by a fifth of your lead. At 0 you have won it.'],
+  ['line', '<b>Third player:</b> he answers only the second player. Each of you may veto one roll in the game.'],
+  ['line', 'With salt he builds in salt cities first. With the forum he takes a tile after you: 3 points a blue, 2 a green. With the fish market he keeps the fish you pay: 1 point each.']] },
  { id: 'mapsx', title: 'Maps of the boxes', blocks: [
   ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23'], ['Archipelago', '2 to 6', '10', '25'], ['Two Seas', '2 to 6', '12', '30'], ['Two Seas, east side', '2, 3', '9', '22'], ['Copper Island', '2 to 6', '12', '30'], ['Misty Isle', '2 to 4', '10', '23'], ['River Forts', '2 to 5', '12', '30'], ['Twin Coasts', '2 to 5', '10', '25'], ['Narrow Island', '2 to 5', '8', '20'], ['Great River', '2 to 5', '10', '22'], ['Bull Island', '2 to 5', '9', '20'], ['Three Islands', '2 to 5', '9', '22']]],
   ['line', 'Pick a map under <b>Boxes and maps</b>. The start town of the map takes the place of Caput.'],

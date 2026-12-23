@@ -219,24 +219,24 @@
 | Capital | replaces: Three Islands: none; two ships start between the islands; new pieces only in own cities | in | rules-test-x.js: Three Islands: two ships start between the islands; a Herald places in own towns |
 | Carts use roads only | exception: Three Islands: a cart may cross a sea lane that holds your own ship, never stop there | in | rules-test-x.js: Ferry: 1 step per lane with an own ship, never a stop |
 
-### Lone rival (2021, off by default): not started
+### Lone rival (2021, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Solo cards (7 yours, 5 of the rival, 15 for the market) | 27 | 0 | missing | BOOK |
-| Team cards against the rival | 38 | 0 | missing | BOOK |
-| Special cards | 5 | 0 | missing | BOOK |
-| Cards for the two-player variant | 2 | 0 | missing | BOOK |
-| Dice | 4 | 0 | missing | BOOK |
+| Solo cards (7 yours, 5 of the rival, 15 for the market) | 27 | 27 | in | BOOK |
+| Team cards against the rival | 38 | 38 | in: his 5, one of each kind and market deck I are read from the rule books; which cards of decks II and III are team cards is our guess | BOOK |
+| Special cards | 5 | 5 | in | BOOK |
+| Cards for the two-player variant | 2 | 2 | in | BOOK |
+| Dice | 4 | 4 | in: 3 faces of each die are in the publisher picture, the other 3 are our guess | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Two or more players | replaces: One player against a rival without hand, goods or coins; every card names his answer | missing |  |
-| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | missing |  |
-| Builder: houses next to your pieces | adds: The rival builds by dice and a fixed order of cities | missing |  |
-| Tie | replaces: The Laurel decides | missing |  |
-| Two players against the rival | combination: Team play as in Partners, he answers only the first partner | missing |  |
-| Campaign | adds: Your start points shrink by a fifth of your lead | missing |  |
+| Two or more players | replaces: One player against a rival without hand, goods or coins; every card names his answer | in | rules-test-x.js: solo: 20 points, 6 coins, no Grand Governor tile; the rows Governor to Envoy, one check each |
+| Points at 0 | replaces: You start with 20, 10 or 0 points by level; the rival scores during the game | in | rules-test-x.js: Veteran, Strong veteran, Expert; taxes and Makers score for him at once |
+| Builder: houses next to your pieces | adds: The rival builds by dice and a fixed order of cities | in | rules-test-x.js: he builds in order of the alphabet; an empty city first; a new region first; he moves a piece beside the city |
+| Tie | replaces: The Laurel decides | in | rules-test-x.js: a tie goes to the laurel |
+| Two players against the rival | combination: Team play as in Partners, he answers only the first partner | in | rules-test-x.js: coop: both act, he answers once; Courier; Rose for him |
+| Campaign | adds: Your start points shrink by a fifth of your lead | in | rules-test-x.js: campaign: 18 points at the start |
 
 ### City and volcano (2023, off by default): not started
 

@@ -33,6 +33,7 @@
     if (!hasTrib) future -= 1.2;
     if (p.hand.length === 0) future -= 6;
     if (G.deck.length === 0) future += needBonus(G, pi);
+    if (G.lone && G.lone.mode !== 'third' && pi < G.np) s -= VT.score(G, G.np).total * 0.7;   // against Nemo his points count as well
     return s * (0.6 + 0.4 * phase) + future * (1 - 0.5 * phase) * w.look;
   };
 
@@ -153,6 +154,8 @@
   VAI.choose = function (G, lvl) {
     var pi = VT.sideToAct(G), w = W[lvl] || W.normal;
     if (G.auc) return auction(G, lvl);
+    if (G.lone && !G.dice0) { G = deepCopy(G); G.rs = (G.rs ^ 0x5bd1e995) >>> 0; G.dice0 = 1; }   // it does not know Nemo's next dice
+    if (G.pend && G.pend.h === 'veto') return { t: 'keep' };
     if (G.pend || (G.drop && G.drop.length)) return bestStep(G, pi, lvl, lvl === 'easy' ? 0 : 1);
     var ms = VT.validMoves(G), best = null, bv = -1e9, seen = {}, list = [], tiles = ms.filter(function (m) { return m.t === 'tile'; });
     if (tiles.length) {   // a forum tile first, if it is worth more used than kept

@@ -1,6 +1,7 @@
 // A full game by touch as a new player (W500 gameplay gate): fresh storage, Play from the title, then only visible, uncovered taps
 // (keep matching dice, roll, smash, buy an affordable card, stay/yield, end turn) until the result screen. Fails on any page error or a stuck screen.
 // Usage: node game-walk.js [w] [h] [shotsDir]    shots: first-turn.png, mid-game.png, result.png
+// STOP=c7 [LV=easy]: the same with a stop of the journey, from the map through its scene to the result card (the stops before it count as won)
 const L = require('./playable/lib.js'), path = require('path'), fs = require('fs'), http = require('http');
 const [W, H, SH] = [+process.argv[2] || 390, +process.argv[3] || 844, process.argv[4]];
 const FILE = path.join(__dirname, 'kot2.html'), LIVE = path.resolve(__dirname, '../../games/crown-city-smash');
@@ -10,7 +11,10 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
 (async () => {
   await new Promise(r => srv.listen(0, r)); const url = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await L.launch(), { p } = await L.open(b, W, H, url), shot = async n => { if (SH) await p.screenshot({ path: `${SH}/${n}.png` }) };
-  if (!await L.tapSel(p, '[data-start="solo"]')) throw new Error('no Play button');
+  const STOP = process.env.STOP, story = async () => { for (let i = 0, none = 0; i < 90 && none < 8; i++) { if (await L.tapSel(p, '.gxs-go')) none = 0; else none++; await L.sleep(150); if (await p.evaluate(() => { const c = document.querySelector('.gxj-card'); return !!c && !document.querySelector('.gxs-root'); })) break; } };
+  if (STOP) { await p.evaluate(([id, lv]) => { const ch = {}, C = window.CAMPAIGN.chapters; C.slice(0, C.findIndex(c => c.id === id)).forEach(c => ch[c.id] = { beaten: true, stars: 1, tries: 1, losses: 0 }); localStorage.setItem('gns-campaign-crown', JSON.stringify({ v: 1, ch, unlocked: [], last: null, level: lv })); GXC.load(); }, [STOP, process.env.LV || 'easy']);
+    if (!await L.tapSel(p, '[data-camp=open]')) throw new Error('no Journey button'); await L.sleep(600); if (!await L.tapSel(p, '.gxj-call .gxj-go')) throw new Error('no Play on the map'); await L.sleep(400); if (!await L.tapSel(p, '.gxj-row .gxj-go')) throw new Error('no Play on the card'); await L.sleep(400); for (let i = 0; i < 40 && !await p.evaluate(() => !!(GXC.active() && G && G.camp)); i++) { await L.tapSel(p, '.gxs-go'); await L.sleep(150); } }
+  else if (!await L.tapSel(p, '[data-start="solo"]')) throw new Error('no Play button');
   await L.sleep(2000);
   // rival turn timer (page side): one entry per computer turn, from its first moment as the active seat to the next seat
   await p.evaluate(() => { window.__rt = []; let a = -1, t = 0, steps = [];
@@ -41,6 +45,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
     if (st && st.me && st.ph === 'roll' && st.rolls === 2) buys = 0;
     if (st && !done.mid && (st.vp >= 9 || st.dead) ) { done.mid = 1; await L.sleep(600); await shot('mid-game') }
     if (st && st.yld) { const lv = st.hp <= 5; if (await L.tapSel(p, '#choice:not(.hidden) [data-opt]', { text: lv ? 'yield|leave' : 'stay' })) { taps++; await L.sleep(300); continue } }
+    if (st && !st.me && await L.tapSel(p, '#aiwait button')) { idle = 0; taps++; await L.sleep(250); continue }   // the rival's turn waits for my tap: skip to my turn
     a = await L.step(p);
     if (a) { idle = 0; taps++ } else { idle++; await L.sleep(250) }
     if (idle > 400) { console.log('FAIL game-walk stuck: no tappable control for 100 s'); break }
@@ -53,7 +58,8 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
   console.log(`rival turns n=${ms.length} avg=${avg}ms median=${ms[ms.length >> 1] || 0}ms max=${ms[ms.length - 1] || 0}ms · human ${hw ? 'WON' : 'lost'} · ${((Date.now() - t0) / 60000).toFixed(1)} min`);
   console.log('final: ' + await p.evaluate(() => G.pl.map(q => `${q.human ? 'YOU ' : ''}${mname(q)} ${q.vp}★ ${q.hp}♥${q.alive ? '' : ' KO'}`).join(' | ') + ' · level ' + G.pl.filter(q => !q.human).map(q => q.lvl).join(',')));
   if (process.env.RT_DUMP) console.log(JSON.stringify(rt.slice(0, 6)));
-  const ok = !!w && !p.errs.length;
+  let card = true; if (STOP) { await story(); card = await p.evaluate(() => /Stop \d+ done|Not this time/.test((document.querySelector('.gxj-card') || {}).textContent || '')); await shot('card'); if (!card) console.log('no result card'); }
+  const ok = !!w && !p.errs.length && card;
   console.log((ok ? 'PASS' : 'FAIL') + ` game-walk ${W}x${H} winner=${w} taps=${taps} errors=${p.errs.length} ` + p.errs.slice(0, 3).join(' | '));
   await b.close(); srv.close(); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL game-walk', e.message); process.exit(1) });

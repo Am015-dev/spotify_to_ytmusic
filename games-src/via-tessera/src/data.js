@@ -73,7 +73,8 @@ SMALL.ROUTES.push({"id":"k62","t":"sea","a":"akeila","b":"ravella"});   // the 2
 VTD.MAPS = { small: SMALL, large: LARGE };
 VTD.MAP_NAME = { small: 'Small map', large: 'Large map' };
 VTD.mapsFor = function (np) {   // first = the normal one; then the maps of the expansions (maps-x.js) for this number of players
-  var l = np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];   // 6 players: teams only
+  if (np < 2) { np = 2; var solo = 1; }   // alone against Nemo: every map
+  var l = solo ? ['small', 'large'] : np <= 2 ? ['small'] : np <= 4 ? ['large', 'small'] : ['large'];   // 6 players: teams only
   for (var id in VTD.MAPS) { var m = VTD.MAPS[id]; if (m.np && np >= m.np[0] && np <= m.np[1]) l.push(id); }
   return l;
 };
