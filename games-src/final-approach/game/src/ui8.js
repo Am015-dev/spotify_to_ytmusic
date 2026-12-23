@@ -40,7 +40,7 @@ function dieHint(v) {
       const word = (g, k) => {
         if (g === 'radio') { const at = G.pl.pos + val - 1; return G.planes[at - 1] ? 'radio the plane on ' + at : null; }
         if (FA.dead(G, k)) return null;
-        if (g === 'axis') { const o = G.slots['ax' + (1 - v)]; return o && o.v === val ? 'axis to level' : 'axis'; }
+        if (g === 'axis') { const o = G.slots['ax' + (1 - v)]; return o && o.v === val ? 'level axis' : 'axis'; }
         return { engines: 'engines', gear: 'gear', flaps: 'flaps', brakes: 'brake ' + val, conc: 'coffee', kero: 'fuel', intern: 'trainee', ice: 'icy brake', alarm: 'reset the alarm' }[g] || g;
       };
       const said = Object.keys(best).sort((a, b) => best[a].c - best[b].c).map(g => [word(g, best[g].k), best[g].k]).filter(x => x[0]).slice(0, 2), ws = said.map(x => x[0]);

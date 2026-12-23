@@ -1,5 +1,5 @@
 // The add-on boxes by real taps: switch the box on in the picker, choose the flight, fly it to its end (the pilot by taps, the co-pilot by the computer), at both of the owner's sizes.
-//   node boxes-tap.js x1 [flight,flight]     SHOTS=<dir> saves pictures
+//   node boxes-tap.js x1 [flight,flight]     SHOTS=<dir> saves pictures, EYE_OUT=<file> adds the raw distances
 // Fails on: a page error, horizontal scroll, a wait without a line or without a lit thing, a tap that does nothing, a space outside the screen or covered, an overlap of two spaces, no end card.
 const { chromium } = require('playwright'), path = require('path'), gx = require('../../scripts/gx-serve.js');
 const FLY = { x1: ['x1zy', 'x1nr'], x2: ['x2f'], x3: ['x3cg', 'x3jg', 'x3wy', 'x3fb'] };
@@ -70,5 +70,6 @@ const EYE = { laptop: [], phone: [] };   // law 1: from the line to the first to
   await Promise.all([0, 1].map(async () => { while (jobs.length) { const [id, w, h] = jobs.shift(); n += await fly(b, url, id, w, h); } }));
   for (const k in EYE) { const e = EYE[k].sort((a, b) => a - b); console.log('eye ' + k + ': touches ' + e.length + ', median ' + e[e.length >> 1] + ', far ' + e[e.length - 1] + ', over the limit ' + e.filter(x => x > (k === 'phone' ? 362 : 700)).length); }
   console.log('waits ' + WAITS.n + ', silent ' + WAITS.bad);
+  if (process.env.EYE_OUT) require('fs').appendFileSync(process.env.EYE_OUT, JSON.stringify({ EYE, WAITS }) + '\n');
   await b.close(); console.log('BOXES-TAP ' + (n ? 'FAIL ' + n : 'PASS')); process.exit(n ? 1 : 0);
 })();
