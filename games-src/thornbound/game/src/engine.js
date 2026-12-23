@@ -250,9 +250,17 @@ AG.applause=d=>{if(d.left.length<=1){G.order=d.chosen.concat(d.left);if(G.sim)TB
 PICKH.applause=(seat,opt,d)=>{const left=d.left.filter(x=>x!==opt.who);now('applause',{seat:d.seat,left,chosen:d.chosen.concat([opt.who])})};
 // ---------------------------------------------------------------- spring: bids
 SIM.bid={ans(q,seat,opt){const P=G.pl[seat];detach(opt.id);P.bid=opt.id;return true},fin(){}};
-AG.bidPlace=()=>{G.phase='spring';G.step='bid';G.bidRev=false;G.taken=false;if(G.sim){G.pl[G.sim.s].bid=TB.solo.seed();if(TB.solo.has(13,'a'))TB.solo.open();}const seats=G.order.filter(s=>G.pl[s].hand.length);if(!seats.length)return;
+AG.bidPlace=()=>{G.phase='spring';G.step='bid';G.bidRev=false;G.taken=false;if(G.sim){G.pl[G.sim.s].bid=TB.solo.seed();if(TB.solo.has(13,'a'))TB.solo.open();}for(const s of G.order)if(allies(s).length)now('allyBid',{seat:s});now('bidAll')};
+// Allies (cards with another back) in a hand are bid and placed first, in turn order; then the normal cards together
+const isAlly=id=>!isSim(own(id))&&id%100>20&&id%100<50,allies=s=>G.pl[s].hand.filter(isAlly),plain=s=>G.pl[s].hand.filter(id=>!isAlly(id));
+AG.allyBid=d=>askPick(d.seat,'allyBid','Bid with an Ally? Everybody sees that it is one.',allies(d.seat).map(id=>({k:'b:'+id,id,label:'Bid with '+cardLbl(id)})).concat([{k:'pass',pass:1,label:'No Ally'}]),'allyBid',d);
+PICKH.allyBid=(seat,opt)=>{if(opt.pass){lg(nm(seat)+' does not bid with an Ally.',seat);return}detach(opt.id);G.pl[seat].bid=opt.id;lg(nm(seat)+' bids with an Ally, face-down.',seat)};
+AG.allyPlace=d=>{const R=G.x.ap[d.seat]=G.x.ap[d.seat]||[],o=[];for(const id of allies(d.seat))for(let r=0;r<NREG;r++)if(!R.includes(r))o.push({k:'p:'+id+':'+r,id,r,label:'Place '+cardLbl(id)+' next to '+regionName(r)});if(!o.length)return;
+  askPick(d.seat,'allyPlace','Place an Ally now? At most one for each Region. Everybody sees that it is one.',o.concat([{k:'pass',pass:1,label:R.length?'No more Allies':'No Ally'}]),'allyPlace',d)};
+PICKH.allyPlace=(seat,opt,d)=>{if(opt.pass)return;detach(opt.id);G.reg[opt.r].down.push(opt.id);G.x.ap[seat].push(opt.r);lg(nm(seat)+' places an Ally face-down next to '+regionName(opt.r)+'.',seat);now('allyPlace',d)};
+AG.bidAll=()=>{const seats=G.order.filter(s=>G.pl[s].bid==null&&plain(s).length);if(!seats.length)return;
   const q=mkq('bid','Choose a card from your hand to bid with. It stays secret until everyone has chosen.',seats,true);q.t='simul';q.h='bid';
-  for(const s of seats)q.o[s]=G.pl[s].hand.map(id=>({t:'bid',k:'b:'+id,id,label:'Bid with '+cardLbl(id)}));G.q=q};
+  for(const s of seats)q.o[s]=plain(s).map(id=>({t:'bid',k:'b:'+id,id,label:'Bid with '+cardLbl(id)}));G.q=q};
 function bidStrOf(seat){const P=G.pl[seat];if(P.bid==null)return -1;let s=strOf(P.bid);if(holds(seat,5))s+=5;return s}
 AG.bidReveal=()=>{G.bidRev=true;G.step='bidreveal';G.bstr=[];
   for(let s=0;s<G.np;s++){G.bstr.push(bidStrOf(s));if(G.pl[s].bid!=null){const pr=strOf(G.pl[s].bid);lg(nm(s)+' bids '+cname(G.pl[s].bid)+' (Strength '+G.bstr[s]+(G.bstr[s]!==pr?': printed '+pr+', +5 from Ward Towers':'')+').',s)}}
@@ -349,19 +357,24 @@ PICKH.beast=(seat,opt)=>{G.pl[seat].b=opt.loc;lg(nm(seat)+' places '+cname(seat*
 const pieces=s=>{const P=G.pl[s],o=[];if(P.herald>=0)o.push({v:s,l:P.herald,o:P.b,label:nm(s)+'\'s Herald'});if(P.b>=0)o.push({v:10+s,l:P.b,o:P.herald,label:nm(s)+'\'s '+cname(s*100+20)});return o};
 const standsAt=(s,l)=>G.pl[s].herald===l||G.pl[s].b===l;
 function placeOpts(q,seat){const P=G.pl[seat],st=q.st[seat],o=[];
-  if(st.small){for(const id of P.hand)for(let r=0;r<NREG;r++)if(!st.regs.includes(r))o.push({t:'place',k:'p:'+id+':'+r,id,r,label:'Place '+cardLbl(id)+' face-down next to '+regionName(r)})}
-  else for(const id of P.hand)o.push({t:'place',k:'p:'+id,id,r:st.n,label:'Place '+cardLbl(id)+' face-down next to '+regionName(st.n)});
+  const H=G.al?plain(seat):P.hand,nx=[0,1,2].find(r=>!st.regs.includes(r));   // the next Region without a card of mine
+  if(st.small){for(const id of H)for(let r=0;r<NREG;r++)if(!st.regs.includes(r))o.push({t:'place',k:'p:'+id+':'+r,id,r,label:'Place '+cardLbl(id)+' face-down next to '+regionName(r)})}
+  else for(const id of H)o.push({t:'place',k:'p:'+id,id,r:nx,label:'Place '+cardLbl(id)+' face-down next to '+regionName(nx)});
   return o}
 SIM.place={ans(q,seat,opt){const st=q.st[seat];detach(opt.id);G.reg[opt.r].down.push(opt.id);st.n++;st.regs.push(opt.r);
-  const P=G.pl[seat];if(st.n>=3||(st.small&&!P.hand.length))return true;q.o[seat]=placeOpts(q,seat);return false},fin(){}};
+  const P=G.pl[seat];if(st.n>=3||(st.small&&!(G.al?plain(seat):P.hand).length))return true;q.o[seat]=placeOpts(q,seat);return false},fin(){}};
 function mkPlace(seats,small){const q=mkq('place',small?'You hold fewer than three cards. Place each face-down next to a Region.':'Place one face-down card next to each Region.',seats,true);q.t='simul';q.h='place';q.st={};
-  for(const s of seats){q.st[s]={n:0,small,regs:[]};q.o[s]=placeOpts(q,s)}G.q=q}
-AG.placeBig=()=>{const seats=G.order.filter(s=>G.pl[s].hand.length>=3);if(seats.length)mkPlace(seats,false)};
-AG.placeSmall=d=>{if(G.pl[d.seat].hand.length)mkPlace([d.seat],true)};
-AG.placeOne=d=>{const n=G.pl[d.seat].hand.length;if(n)mkPlace([d.seat],n<3)};
+  for(const s of seats){const R=apr(s);q.st[s]={n:R.length,small,regs:R.slice()};q.o[s]=placeOpts(q,s)}G.q=q}
+// Regions where a seat already placed an Ally this Round; what it still needs; true when it has too few cards for that
+const apr=s=>(G.x&&G.x.ap&&G.x.ap[s])||[],need=s=>3-apr(s).length,short=s=>plain(s).length<need(s);
+AG.placeBig=()=>{const seats=G.order.filter(s=>!isSim(s)&&need(s)>0&&!short(s));if(seats.length)mkPlace(seats,false)};
+AG.placeSmall=d=>{if(need(d.seat)>0&&plain(d.seat).length)mkPlace([d.seat],true)};
+AG.placeOne=d=>{if(need(d.seat)>0&&plain(d.seat).length)mkPlace([d.seat],short(d.seat))};
 AG.solPlace=()=>TB.solo.place();
 AG.solMenu=d=>TB.solo.menu(d,G);
-AG.placeCards=()=>{G.step='place';if(G.sim){for(const s of G.order){if(isSim(s))now('solPlace');else if(G.pl[s].hand.length)now('placeOne',{seat:s})}return}const small=G.order.filter(s=>G.pl[s].hand.length<3&&G.pl[s].hand.length>0);for(const s of small)now('placeSmall',{seat:s});now('placeBig')};
+AG.placeCards=()=>{G.step='place';if(G.x)G.x.ap={};if(G.sim){for(const s of G.order){if(isSim(s))now('solPlace');else{if(allies(s).length)now('allyPlace',{seat:s});now('placeOne',{seat:s})}}return}
+  for(const s of G.order)if(allies(s).length)now('allyPlace',{seat:s});now('placeRest')};
+AG.placeRest=()=>{for(const s of G.order.filter(s=>short(s)&&plain(s).length))now('placeSmall',{seat:s});now('placeBig')};
 // ---------------------------------------------------------------- action steps (menus)
 const ACT={};
 function act(name,step,gen,run,card){ACT[name]={name,step,gen,run,card:!!card}}
