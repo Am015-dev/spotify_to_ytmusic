@@ -264,3 +264,5 @@ html #tb.up .stand::before{display:none}   /* no rack: thick tiles that stand on
 #tb.up .tile:not(.cut){box-shadow:0 2px 0 #b8a478,0 5px 0 #8d7a50,0 9px 6px -1px rgba(0,0,0,.65)}#tb.up .tile.back:not(.cut){box-shadow:0 2px 0 #1c2350,0 5px 0 #12173a,0 9px 6px -1px rgba(0,0,0,.65)}
 #tb.up .tile.glow.back:not(.cut){box-shadow:0 0 0 2px #fff1d2,0 5px 0 2px #12173a,0 10px 6px rgba(0,0,0,.6)}#tb.up .tile.cut{translate:0 4px}
 #tb.up .sg.cmp .tile:not(.cut){box-shadow:0 2px 0 #12173a}
+.xall{display:flex;gap:8px;justify-content:center;margin:6px 0}.xall .btn{min-height:44px}
+#start .more .xon{color:#2c1c0a;text-shadow:none}
