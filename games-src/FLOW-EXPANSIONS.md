@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1132 rows of the box lists need pictures (**FLOW**), 271 are not clear from their name (**?**, the builder decides), 1163 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1139 rows of the box lists need pictures (**FLOW**), 272 are not clear from their name (**?**, the builder decides), 1282 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -53,7 +53,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | rampart-and-vine | Fair promo tile | x39 | 1 | 1 tile |  |  |  |
 | rampart-and-vine | Lookout towers | x40 | 1 | 1 tile | 1 |  |  |
 | rampart-and-vine | The big tent | x41 | 5 | 3 tile, 1 person or creature, 1 figure (3D source) | 7 |  |  |
-| rampart-and-vine | Fair-city markets | x42 | 1 | 1 tile | 1 |  |  |
+| rampart-and-vine | Fair-city markets | x42 | 1 | 1 tile |  |  |  |
 | rampart-and-vine | Orchards | x43 | 2 | 1 tile, 1 token picture |  |  |  |
 | rampart-and-vine | Toll houses | x44 | 2 | 1 tile, 1 token picture |  |  |  |
 | rampart-and-vine | Country maps | x45 | 1 | 1 board or map |  |  |  |
@@ -132,8 +132,8 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | doorkick-dungeon | Shifting Cellars | x5 | 1 | 1 card picture | 2 |  |  |
 | doorkick-dungeon | Stacked Decks | x6 | 12 | 10 card picture, 2 person or creature | 1 | 75 |  |
 | doorkick-dungeon | Hooves and Scales | x7 | 10 | 8 card picture, 2 person or creature | 2 | 88 |  |
-| doorkick-dungeon | Deeper Cellars | x8 |  |  | 2 |  |  |
-| doorkick-dungeon | Tooth and Fossil | x9 | 2 | 2 card picture |  |  |  |
+| doorkick-dungeon | Deeper Cellars | x8 | 1 | 1 card picture | 2 | 29 |  |
+| doorkick-dungeon | Tooth and Fossil | x9 | 8 | 6 card picture, 2 person or creature | 2 | 90 |  |
 | doorkick-dungeon | Out of Time | x10 | 1 | 1 card picture |  |  |  |
 | ochre-horizon | Extra cards | x1 | 3 | 3 card picture |  | 94 |  |
 | ochre-horizon | Two more maps | x2 | 3 | 3 board or map |  |  |  |

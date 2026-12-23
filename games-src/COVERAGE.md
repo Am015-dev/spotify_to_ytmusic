@@ -142,11 +142,11 @@ Things and rules: how many are in with the published number and function. A box 
 | doorkick-dungeon | Saddle Up | 2 of 12 | 16 of 16 | 0 | 10 | 0 | 0 | incomplete |
 | doorkick-dungeon | Wild Things | 4 of 13 | 18 of 18 | 0 | 9 | 0 | 0 | incomplete |
 | doorkick-dungeon | Beyond Level Ten | 3 of 3 | 17 of 17 | 0 | 0 | 0 | 0 | complete |
-| doorkick-dungeon | Shifting Cellars | 1 of 3 | 10 of 11 | 0 | 2 | 1 | 0 | incomplete |
+| doorkick-dungeon | Shifting Cellars | 1 of 3 | 11 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | doorkick-dungeon | Stacked Decks | 2 of 13 | 8 of 8 | 0 | 11 | 0 | 0 | incomplete |
 | doorkick-dungeon | Hooves and Scales | 2 of 12 | 8 of 8 | 0 | 10 | 0 | 0 | incomplete |
-| doorkick-dungeon | Deeper Cellars | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
-| doorkick-dungeon | Tooth and Fossil | 0 of 2 | 0 of 2 | 0 | 0 | 2 | 2 | not started |
+| doorkick-dungeon | Deeper Cellars | 1 of 3 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
+| doorkick-dungeon | Tooth and Fossil | 2 of 10 | 4 of 4 | 0 | 8 | 0 | 0 | incomplete |
 | doorkick-dungeon | Out of Time | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | ochre-horizon | The base game | 17 of 23 | 41 of 41 | 0 | 6 | 0 | 0 | incomplete |
 | ochre-horizon | Extra cards | 4 of 4 | 2 of 2 | 0 | 0 | 0 | 0 | complete |

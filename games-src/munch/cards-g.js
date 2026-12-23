@@ -46,7 +46,7 @@ m('boulder','caveman','The Neighbour from the Cave',2,1,'','He borrows it and ne
 m('sirens','bridle','Hen Night at the Stable',3,1,'+3 against Centaurs. They want a ride.','They ride off with your steed. With none, lose a level.',[['steedOr',1]],{vs:[{race:'centaur',b:3}]});
 m('hexsock','gecko','Lizard in the Letterbox',3,1,'-1 to run away.','It eats your post: discard 2 random cards.',[['hand',2]],{runm:-1});
 m('hellmouse','goat','The Goat to Blame',4,2,'-2 if a Thief fights. It takes the blame for him.','It was you all along: lose a level.',[['lvl',1]],{vs:[{cls:'thief',b:-2}]});
-m('lizards','sofa','Sofa Lizards',4,2,'+3 against Scalefolk. Family trouble.','They sit on it: lose the headgear you wear.',[['item','headW']],{vs:[{race:'scale',b:3}]});
+m('lizards','sofa','The Cousins on the Couch',4,2,'+3 against Scalefolk. Family trouble.','They sit on it: lose the headgear you wear.',[['item','headW']],{vs:[{race:'scale',b:3}]});
 m('imp','cherub','A Rather Sharp Cherub',5,2,'+3 against Clerics. He reports to the same boss.','He files you under Z: lose a level and a random card.',[['lvl',1],['hand',1]],{vs:[{cls:'cleric',b:3}]});
 m('mites','hundred','The Hundred-Hoofed Horse',6,2,'-1 to run away. So many hooves.','Trampled a hundred times: lose the footgear you wear and a level.',[['item','footW'],['lvl',1]],{runm:-1});
 m('genius','obtuse','The Slow-Witted Seraph',6,2,'+3 against Wizards.','He asks you to explain it again: lose a level.',[['lvl',1]],{vs:[{cls:'wizard',b:3}]});
@@ -55,7 +55,7 @@ m('horde','carriage','Snakes in the Carriage',8,2,'+4 against anyone on a steed.
 m('stompy','bumper','The Bouncing Iguana',8,2,'Weapons give you no bonus in this fight.','Boing: lose your headgear and a level.',[['item','headW'],['lvl',1]],{sp:'noweap'});
 m('pitchman','swamp','Swamp Butlers',9,2,'+3 if you have no helper.','They take your coat: lose the armor you wear and a level.',[['item','armorW'],['lvl',1]],{vs:[{alone:1,b:3}]});
 m('poser','racket','His Lordship with the Racket',10,3,'+4 against Warriors. He finds them loud.','Game, set, match: lose 2 levels.',[['lvl',2]],{vs:[{cls:'warrior',b:4}]});
-m('pharaoh','head2','Norseman, Head to Follow',10,3,'Undead. +3 against anyone wearing a Big item.','He needs one of yours: lose your headgear and 2 levels.',[['item','headW'],['lvl',2]],{undead:true,vs:[{big:1,b:3}]});
+m('pharaoh','head2','Tall Warrior, Head to Follow',10,3,'Undead. +3 against anyone wearing a Big item.','He needs one of yours: lose your headgear and 2 levels.',[['item','headW'],['lvl',2]],{undead:true,vs:[{big:1,b:3}]});
 m('rooster','rockstar','The Loudest Bird in the World',12,3,'-3 if a Bard fights. Professional respect.','Your ears give up: lose 2 levels.',[['lvl',2]],{vs:[{cls:'bard',b:-3}]});
 m('dread','rightangle','The Seraph Who Is Always Right',12,3,'+4 against Halflings.','You sign a full confession: lose your class, or 2 levels with none.',[['clsOr',2]],{vs:[{race:'halfling',b:4}]});
 m('skygrif','horsehead','Tall Thing with a Horse’s Head',14,4,'Won’t chase anyone of level 3 or lower.','It leads you in circles: lose 3 levels.',[['lvl',3]],{nop:3});
@@ -66,32 +66,32 @@ m('duckbill','slipper','The Fluffy Winged Horror',20,5,'Won’t chase anyone of 
 i('gooey','quilt2','Quilt with Studs','-',3,500,'For the steed you ride. It stays on that steed for good.',{req:'steed',gear:1});
 i('zaphat','flaps','Blinkers','-',2,300,'For the steed you ride. It stays on that steed for good.',{req:'steed',gear:1});
 i('blazing','rear','Rocket under the Tail','-',1,500,'For the steed you ride: +2 to run away. It stays on that steed for good.',{req:'steed',gear:1,run:2});
-i('swash','horn','Horn on the Saddle','-',4,600,'For the steed you ride. It stays on that steed for good.',{req:'steed',gear:1});
+i('swash','horn','Lance Rest','-',4,600,'For the steed you ride. It stays on that steed for good.',{req:'steed',gear:1});
 // ---- treasures: things to wear and hold ----
 i('garlic','smoker','Swinging Smoke Pot','1h',3,500,'Clerics only.',{req:'cleric'});
 i('jerkin','jumper','Jumper from Your Aunt','armor',2,300,'+4 instead for Dwarves.',{tb:{k:'dwarf',b:4}});
 i('bucket','stew','Stew Pot with Teeth','head',3,500,'Not for Scalefolk.',{req:'!scale'});
 i('undoring','keyring','Ring with a Hook','-',1,400,'Win a fight on your turn: 1 extra treasure.',{trw:1});
 i('favor','glow2','Second-Hand Halo','head',2,500,'+5 instead in a fight with undead.',{vu:3});
-i('mace','ball','Blessed Round Thing with Spikes','1h',4,600,'Clerics only.',{req:'cleric'});
+i('mace','ball','Blessed Iron Hedgehog','1h',4,600,'Clerics only.',{req:'cleric'});
 i('antler','plumes','Hat with Too Many Feathers','head',3,500,'Centaurs only.',{req:'centaur'});
 i('longbow','crop','Long Leather Whip','1h',2,400,'+4 instead for Centaurs.',{tb:{k:'centaur',b:4}});
 i('stompy','fur2','Boots of Somebody Furry','foot',2,400,'+4 instead for Scalefolk.',{tb:{k:'scale',b:4}});
-i('dame','star','The Early Star','1h',3,500,'Not for Thieves.',{req:'!thief'});
+i('dame','star','Star on a Chain','1h',3,500,'Not for Thieves.',{req:'!thief'});
 i('lantern','torch2','Watchman’s Stick','1h',2,300,'+4 instead for Thieves.',{tb:{k:'thief',b:4}});
-i('pole','drain','Snake for Blocked Drains','2h',4,500,'A pole.',{tags:['pole']});
+i('pole','drain','Very Long Drain Cleaner','2h',4,500,'A pole.',{tags:['pole']});
 i('blazing','scales2','Armor of Borrowed Scales','armor',4,600,'Not for Scalefolk.',{req:'!scale',big:true});
-i('wallshield','opera','Spear, with Helmet, with Aria','2h',5,800,'Not for Bards. A pole.',{req:'!bard',big:true,tags:['pole']});
+i('wallshield','opera','Opera Costume, Real Spear','2h',5,800,'Not for Bards. A pole.',{req:'!bard',big:true,tags:['pole']});
 o('cloak','blanket','Blanket Nobody Can See',0,300,'Caught while running? You get away from that monster after all.',{sp:'invis'});
 o('stompy','shoes','Lucky Iron Shoes',3,200,'+3 to either side in any fight.');
-o('fizz','syrup','Little Wooden Syrup',4,300,'+4 to either side in any fight.');
+o('fizz','syrup','Thick Brown Syrup',4,300,'+4 to either side in any fight.');
 o('hotsauce','berries','Berries You Shouldn’t Eat',0,400,'Halve the level of one monster in the fight, rounded up.',{sp:'shrink'});
-o('weighted','again2','The Other Loaded Die',0,300,'When you are losing: +3 to run away in this fight.',{sp:'legs'});
+o('weighted','again2','Die with a Lead Side',0,300,'When you are losing: +3 to run away in this fight.',{sp:'legs'});
 i('l9','set','All of It Matches','-',0,600,'+1 for each of headgear, armor and footgear you wear.',{set:1});
 dt('sousaphone','whistle','Whistle for a Horse','On your turn: take the top steed from the door discards. If there is none, draw a door card.',[['callsteed']]);
-dt('plusone','fans','A Fan Club','On your turn, draw a door card and a treasure.',[['drawd',1],['drawt',1]]);
+dt('plusone','fans','People Who Wave Flags','On your turn, draw a door card and a treasure.',[['drawd',1],['drawt',1]]);
 dt('mirrors','other','The Better You','On your turn: throw off every curse that sits on you, then draw a treasure.',[['cure'],['drawt',1]]);
-l('thief','party2','Leave the Party Behind');l('title','figures','Buy the Dealer New Figures');l('pony','half','Travel by Half a Horse');l('heist','early2','Turn Up Early');l('l5','both','Take the Rough with the Smooth');l('hexmirror','films','Watch Films with Big Lizards');
+l('thief','party2','Forget to Mention the Trap');l('title','figures','Polish the Dealer’s Dice');l('pony','half','Take the Scenic Route');l('heist','early2','Save Everyone a Seat');l('l5','both','Look on the Bright Side');l('hexmirror','films','Stay Up for the Late Film');
 })();
 Object.assign(SHORTY,{'xg-centaur':'Ride any number of steeds. On foot +1 to run.','xg-scale':'No armor: +2. Caught? Leave an item, get away.','xg-old':'For a race: +1, and no more hate.','xg-board':'For a class: +2.','xg-famous':'For a class: +1, and hold 1 more card.',
 'xg-beam':'Lose your headgear. With none, lose a level.','xg-ants':'Lose your footgear. With none, lose a level.','xg-hay2':'Your steed leaves. With none, lose a level.','xg-ancestors':'Lose your race. Take a discarded one, if any.','xg-thumbs':'You have one hand less. Lasts.','xg-ordinary':'Lose all your titles. With none, a level.','xg-porter2':'+1. Holds a Centaur’s item.','xg-lodger':'+1 to run. Holds a Scalefolk’s item.','xg-palm':'A hireling. You may hold 1 more card.','xg-stable':'A hireling. +1, or +3 while you ride.','xg-onehorn':'A steed. No curses from behind doors.',
