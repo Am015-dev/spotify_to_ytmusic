@@ -9,7 +9,7 @@ function baseSize(s){return s.base==='L'?GEO.large:GEO.small}
 // the four corners of a base, counter-clockwise, starting front-left
 function corners(p,B){const f=mul(fwd(p.h),B/2),l=mul(leftOf(p.h),B/2);return [add(add(p,f),l),sub(add(p,l),f),sub(sub(p,f),l),add(sub(p,l),f)]}
 // ---- templates: a maneuver is {s:speed, t:'S'|'B'|'T'|'K'|'R'(barrel roll)|'L'(loop: a bank, then the ship is turned round; turn:1 = along the turn), d:-1 left, 1 right, 0 straight}
-const bankT=m=>m.t==='B'||m.t==='L'&&!m.turn;
+const bankT=m=>m.along?m.along==='B':m.t==='B'||m.t==='L'&&!m.turn;// along: a half roll flown on another template
 // a reverse maneuver (V) is the same template laid at the rear edge: the ship backs along it and keeps looking ahead. d = the side it backs to, seen from the pilot's seat
 const revM=m=>({s:m.s,t:m.d?'B':'S',d:-m.d}),turned=p=>({x:p.x,y:p.y,h:p.h+Math.PI});
 function tplLen(m){if(m.t==='V')return tplLen(revM(m));if(m.t==='S'||m.t==='K')return GEO.straight*m.s;const b=bankT(m),r=b?GEO.bankR[m.s]:GEO.turnR[m.s];return r*(b?GEO.bankA:GEO.turnA)}

@@ -618,24 +618,24 @@
 | Bomb tokens | adds: bomblet: each ship at R1 rolls 2 attack dice | in | box-x21-test.js bomblet |
 | Bombs dropped in play | adds: one system places bombs during set-up | in | box-x21-test.js u_mapper |
 
-### Outlaw aces pack (2017, off: not finished yet): not started
+### Outlaw aces pack (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New pilot cards, Jackal | 2 | 0 | missing | LIST |
-| New pilot cards, Adder | 3 | 0 | missing | LIST |
-| New title upgrade cards | 2 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New missile upgrade cards | 1 | 0 | missing | LIST |
-| New condition cards | 3 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New pilot cards, Jackal | 2 | 2 | in | LIST |
+| New pilot cards, Adder | 3 | 3 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New missile upgrade cards | 1 | 1 | in | LIST |
+| New condition cards | 3 | 3 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 9 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One title per ship | exception: one title allows a second | missing |  |
-| Own pilot ability | adds: a condition lends ability or skill | missing |  |
+| One title per ship | exception: one title allows a second | in | box-x22-test.js t_mk2 |
+| Own pilot ability | adds: a condition lends ability or skill | in | box-x22-test.js mimic |
 
 ### Wave 12 (2017, off: not finished yet): not started
 

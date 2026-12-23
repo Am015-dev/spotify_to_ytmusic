@@ -507,19 +507,19 @@
     { "rule": "Bomb tokens", "change": "bomblet: each ship at R1 rolls 2 attack dice", "kind": "adds", "state": "in", "test": "box-x21-test.js bomblet", "source": "FORUM" },
     { "rule": "Bombs dropped in play", "change": "one system places bombs during set-up", "kind": "adds", "state": "in", "test": "box-x21-test.js u_mapper", "source": "LIST" }
    ] },
-  { "id": "x22", "name": "Outlaw aces pack", "year": 2017, "switch": "off: not finished yet", "items": [
-    { "what": "Ship models in the box set", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Jackal", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Adder", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New illicit upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New missile upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New condition cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 18, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x22", "name": "Outlaw aces pack", "year": 2017, "switch": "on by default", "offered": true, "items": [
+    { "what": "Ship models in the box set", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Jackal", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Adder", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New illicit upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New missile upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New condition cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 18, "ours": 9, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "One title per ship", "change": "one title allows a second", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Own pilot ability", "change": "a condition lends ability or skill", "kind": "adds", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "One title per ship", "change": "one title allows a second", "kind": "exception", "state": "in", "test": "box-x22-test.js t_mk2", "source": "LIST" },
+    { "rule": "Own pilot ability", "change": "a condition lends ability or skill", "kind": "adds", "state": "in", "test": "box-x22-test.js mimic", "source": "LIST" }
    ] },
   { "id": "x23", "name": "Wave 12", "year": 2017, "switch": "off: not finished yet", "items": [
     { "what": "New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
