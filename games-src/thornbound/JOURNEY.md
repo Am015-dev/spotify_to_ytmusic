@@ -86,3 +86,15 @@ Chance alone gives about 5 to 7 points up or down at 100 games.
 
 Easy and Hard change only how well the rivals judge. On Hard the rivals of the later stops think ahead in a part of their moves.
 Not measured: the same stops with another court of mine.
+
+## Where new material could come in (not built into the journey: it stays as it is)
+| Part | Best stop | Why there |
+|---|---|---|
+| Solo opponent (the Bramble) | a side stop after 16, "The Hedge That Won" | nobody at the table; the Thorn Heart grows back when the king stays away |
+| The Night Map | 6 The Kitchen Council | first stop where the player knows all six Locations; the kitchen at night |
+| Strange Kingdom Cards (5) | 10 Borrowed Colours | the player already bids well; a new deck is the surprise |
+| The Sky Ferry | 7 One Gate, Two Owners | two owners quarrel about the gate, the third way goes over it |
+| Great Creatures | 11 The Lost Three | few Supporters, so a second Herald helps |
+| The Walking Market | 3 Supper on the Road, on a second visit only | more road cards; too much for the first visit |
+| The Leaning Light | 12 The Masked Heir | hidden charms suit a stop about bluffing |
+| The Long Table | 14 Sit Down, Please | three at a table who have to talk |

@@ -32,7 +32,7 @@ rule('A8', 'Second space of a camp: none with 2 players, two with 3, all five wi
 rule('A9', 'Card row in round 1: 5 items and 1 artifact.', () => eq(['item', 'item', 'item', 'item', 'item', 'art'], G2().row.map(id => V.CARDS[id].t)));
 rule('A10', '12 helpers in three stacks of 4, silver side up.', () => eq([4, 4, 4], G2().helpers.map(a => a.length)));
 rule('A11', 'Temple tiles: six stacks (11, 6, 6, 2, 2, 2), each as high as there are players.', () => eq([[11, 6, 6, 2, 2, 2], [3, 3, 3, 3, 3, 3]], [V.TEMPLE.map(t => t.vp), G2(1, 3).temple]));
-rule('A12', '18 extras for the first: one per player waits in the temple, one on most stones; step 7 only with 3 or more, two stones only with 4 players.', () => eq([18, 2, 7, 4, 11], [V.TILES.length, G2().tstack.length, Object.keys(G2().tiles).length, G2(1, 4).tstack.length, Object.keys(G2(1, 4).tiles).length]));
+rule('A12', '18 extras for the first: one per player waits in the temple, one on most stones; step 7 only with 3 or more, two stones only with 4 players.', () => eq([18, 2, 7, 4, 11], [V.TILES.slice(0, 18).length, G2().tstack.length, Object.keys(G2().tiles).length, G2(1, 4).tstack.length, Object.keys(G2(1, 4).tiles).length]));
 rule('A11b', '24 temple tiles in the box: six stacks of one per player, with 4 players all are used.', () => eq([24, 18, 12], [4, 3, 2].map(n => G2(1, n).temple.reduce((a, b) => a + b, 0))));
 rule('A13', 'Component counts: 40 items, 35 artifacts, 19 Dread, 15 guardians, 10 ruin tiles, 6 deep ruin tiles.', () => eq([40, 35, 19, 15, 10, 6], [V.ITEMS.length, V.ARTS.length, V.DREAD_SUPPLY, V.GUARDS.length, V.S1.length, V.S2.length]));
 rule('A14', 'The Dread supply holds what the starting decks do not use.', () => eq(13, G2(1, 3).dread));

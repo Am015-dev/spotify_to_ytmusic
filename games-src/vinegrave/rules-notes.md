@@ -95,3 +95,8 @@ A rival's shown wish ("wants to go here") comes true in the same round in 57 % o
 - Source: scans of the real pieces; every new card, tile, leader deck and climb carries the published numbers and effect. Rules and tests: `node x4-test.js --md` (145). Corner cases that the pieces do not settle are decided in the comments of `src/data-x4.js`.
 - Balance with leaders on both sides, 40 games a leader against another one drawn, both played by Normal: Marshal 50 %, Hawker 60 %, Patron 45 % (error 8 either way); the other three: see the report REVIEWS/publish/vinegrave-complete.md.
 - One rule of the base game was wrong and is fixed: an effect with two parts could not be used when only the second part was impossible (the gold tablet helper). Test H8b.
+
+## Box x7 (night and day temples), 23 Dec 2026
+- Source: the rule book, and rewards, prices and points read from public pictures of the two boards and all pieces. Tests: `node x7-test.js` (N = night, D = day, S = alone).
+- Read from the picture, the book does not say it in words: a bridge that touches two stones serves both; normal tablets are paid before dark ones; an idol lying face down in a passage gives no gift.
+- Ours, no public source: the arrow on the back of the two extra crew tiles (night left, day right); a crew that stands at the top of the day climb takes a temple tile worth 5.

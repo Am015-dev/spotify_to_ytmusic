@@ -70,8 +70,8 @@ function whyShort(M,m){const s=M.s,k=M.kind,q=G.q;let t='';
   if(k==='bid'){const i=cinfo(m.id);const hand=G.pl[s].hand.map(id=>cinfo(id).strength).sort((a,b)=>b-a);const rank=hand.indexOf(i.strength)+1;
     t=i.strength>=hand[Math.min(1,hand.length-1)]?'A high bid picks first, but this card then cannot fight.':rank>=hand.length-1?'A cheap bid keeps your strong cards for the Clashes.':'A middle bid can still win a good card. It keeps your best free.'}
   else if(k==='bidRes'){t=m.t==='return'?'Nothing on offer is worth a card: take yours back.':m.t==='steal'?'Steal a Kingdom Card: their bid card returns to their hand.':'This Kingdom Card works for you every round you keep it.'}
-  else if(k==='herald'){const l=m.loc,inf=DD.LOCS[l][2];const riv=G.pl.some(p=>p.seat!==s&&p.herald===l);t=LOCN[l]+' pays +'+inf+' Influence. '+(riv?'Win it to take 1 from each rival Herald.':'Win its region for +1 more.')}
-  else if(k==='location'){const l=m.loc;t=LOCN[l]+' pays +'+DD.LOCS[l][2]+' Influence.'+(G.pl[s].herald===l?' Your Herald is here: +1 more.':'')}
+  else if(k==='herald'){const l=m.loc,inf=DD.LOCS[LK(l)][2];const riv=G.pl.some(p=>p.seat!==s&&p.herald===l);t=LOCN[LK(l)]+' pays +'+inf+' Influence. '+(riv?'Win it to take 1 from each rival Herald.':'Win its region for +1 more.')}
+  else if(k==='location'){const l=m.loc;t=LOCN[LK(l)]+' pays +'+DD.LOCS[LK(l)][2]+' Influence.'+(G.pl[s].herald===l?' Your Herald is here: +1 more.':'')}
   else if(k==='place'||k==='tie'){if(m.pass)t='Passing keeps your cards. If all pass, nobody wins.';else{const st=cinfo(m.id).strength;t=st>=7?'Strength '+st+': a strong card where the prize is worth it.':st<=2?'Strength '+st+': a cheap bluff that saves better cards.':'Strength '+st+': a solid middle card for this region.'}}
   else if(k==='clashOrder')t='Your strongest region fights first.';
   else if(k==='menu'){const a=m.a||'';

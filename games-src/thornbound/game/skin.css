@@ -334,3 +334,4 @@ html.desk .cd-ft>.btn{flex:0 1 320px!important;justify-content:center;text-align
 html:not(.bf-w) #mine .mk{gap:4px}html:not(.bf-w) #mine .mk .kt{flex-basis:20px}html:not(.bf-w) #mine .mk .mt>span{font-size:13px!important;letter-spacing:-.2px}
 /* phone: the card names in the game's narrower type, so Follower and Champion fit on a card */
 html:not(.desk) #handw .hcb b{font-family:"TB Body",Georgia,serif;font-size:15px!important;letter-spacing:-.2px!important}
+.soloend{margin:.4em 0 .8em;text-align:center}.soloend p{margin:.15em 0}

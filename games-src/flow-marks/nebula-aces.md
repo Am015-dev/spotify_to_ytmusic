@@ -259,20 +259,20 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x13: Second core set
 
-6 rows need pictures. Prompts ready: 0. Pictures in: 0.
+6 rows need pictures. Prompts ready: 2. Pictures in: 0. Prompt cards: `exp-x13-lancer2`, `exp-x13-talon2`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Lancer II, Talon II | 2 |  | missing |
-| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 2 |  | missing |
-| **FLOW** | New pilot cards, Talon II | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Lancer II | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New mech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New tech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
-| ? | Replacement damage deck (14 kinds) | 33 |  | missing |
+| ? | New ship classes (model, stats): Lancer II, Talon II | 2 |  | in |
+| **FLOW** | Ship models in the box set | 3 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 2 |  | in |
+| **FLOW** | New pilot cards, Talon II | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Lancer II | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New mech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New tech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
+| ? | Replacement damage deck (14 kinds) | 33 |  | in |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x14: Wave 8

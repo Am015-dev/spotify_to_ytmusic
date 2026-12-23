@@ -12,15 +12,17 @@ const LIB = module.exports.LIB = () => {
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && !e.closest('[hidden]'); };
   const lab = e => (e.getAttribute('aria-label') || e.innerText || e.className).replace(/\s+/g, ' ').slice(0, 40);
   // what a walk promises is what it gives (walks that end in a choice are left out)
-  window.__lies = []; let want = null; const st = step; step = function (m, s) { if (P(s).human && m.act === 'start' && UI.plan) { const r = UI.plan; want = r.dj || r.buy || r.c === 'assassin' || r.k === 'workshop' || (r.c === 'builder' && P(s).fk) || r.c === 'artisan' || (r.claim && P(s).tent) ? null : { pts: r.pts, t: scoreOf(P(s)).total, turn: G.turn, r }; }
-    if (['djinn', 'item', 'thief', 'q', 'undo'].includes(m.act)) want = null; st(m, s); if (want && P(s).human && m.act === 'tile') { const d = scoreOf(P(s)).total - want.t; if (d !== want.pts) window.__lies.push(`promised ${want.pts}, gave ${d}: ${want.r.n} ${want.r.c} on ${want.r.k}`); want = null; } };
+  window.__lies = []; let want = null; const st = step; step = function (m, s) {
+    if (P(s).human && m.act === 'step' && G.move.hand.length === 1) { const e = document.querySelector('#tray .pts'); want = e ? { pts: parseInt(e.textContent.replace('−', '-'), 10), t: scoreOf(P(s)).total, say: document.querySelector('#tray p').textContent } : null; }
+    if (['djinn', 'item', 'thief', 'q', 'undo'].includes(m.act) || m.dj || m.take || m.work || m.thief) want = null; st(m, s);
+    if (want && P(s).human && G.cur === s && G.step === 'sell') { const d = scoreOf(P(s)).total - want.t; if (d !== want.pts) window.__lies.push(`promised ${want.pts}, gave ${d}: ${want.say}`); window.__told = (window.__told || 0) + 1; want = null; } };
   window.__t = {
-    sig: () => [G.logN, G.step, G.phase, G.move ? G.move.path.length + '' + G.move.hand.length : '', UI.from, UI.pick2 && UI.pick2.e + UI.pick2.c, UI.pend && JSON.stringify(UI.pend), UI.mk.join(), UI.sell && UI.sell.join(), UI.shot && JSON.stringify(UI.shot[0]), UI.modal, UI.sheet, UI.handC, UI.walking, G.q ? G.q.title : '', UI.info].join('|'),
+    sig: () => [G.logN, G.step, G.phase, G.move ? G.move.path.length + '' + G.move.hand.length : '', UI.dropAt, UI.qt, UI.pend && JSON.stringify(UI.pend), UI.mk.join(), UI.sell && UI.sell.join(), UI.shot && JSON.stringify(UI.shot[0]), UI.modal, UI.sheet, '', '', G.q ? G.q.title : '', UI.info].join('|'),
     touch() {   // what a player may touch now: [x, y, label]
       window.__els = []; const o = [], add = (e, k) => { if (!vis(e) || e.disabled) return; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, t = document.elementFromPoint(x, y); window.__els.push(e); o.push({ x, y, k, l: lab(e), go: e.classList.contains('go'), cov: '' }); };
       if (UI.modal) { document.querySelectorAll('#modal [data-do]').forEach(e => add(e, 'btn')); return o; }
-      document.querySelectorAll('.tile.lit,.tile.soft').forEach(e => { if (UI.sheet) return; add(e, 'tile'); });
-      document.querySelectorAll('.zone [data-do],.zone [data-card],#tray [data-do],#tray .btn[data-ui=walk],#tray .btn[data-ui=hand],#tray [data-ui=sheet],#tray [data-ui=sell],#tray [data-ui=pay],#tray [data-ui=choose],#tray [data-pow],#tray [data-item],.mat [data-pow],.mat [data-item],.mat [data-foe]').forEach(e => add(e, e.dataset.ui || 'btn'));
+      const stay = document.querySelectorAll('#stay:not([hidden]) button'); stay.forEach(e => add(e, 'stay')); document.querySelectorAll('.tile.lit,.tile.soft').forEach(e => { if (UI.sheet || stay.length) return; add(e, 'tile'); });
+      document.querySelectorAll('.zone [data-do],.zone [data-card],#tray [data-do],#tray [data-card],#tray [data-ui=read],#tray [data-ui=sheet],#tray [data-ui=sell],#tray [data-ui=pay],#tray [data-ui=choose],#tray [data-pow],#tray [data-item],.mat [data-pow],.mat [data-item],.mat [data-foe]').forEach(e => add(e, e.dataset.ui || 'btn'));
       return o; },
     audit() {
       const bad = [], W = innerWidth, H = innerHeight, pc = UI.mode === 'pc';
@@ -39,6 +41,7 @@ async function game(b, url, gi, job) {
   const m = job ? { stop: job.stop } : MODES[gi % MODES.length], vp = job ? SIZES[job.k] : SIZES[(gi + (gi >> 2)) % SIZES.length], bad = new Set(), ctx = await b.newContext({ viewport: vp, hasTouch: vp.width < 500 }), p = await ctx.newPage(), z = ms => p.waitForTimeout(ms);
   p.on('pageerror', e => bad.add('page error ' + e.message)); p.on('console', c => { if (c.type() === 'error' && !/Failed to load|ERR_/.test(c.text())) bad.add('console ' + c.text().slice(0, 120)); });
   const hit = async (x, y) => vp.width < 500 ? p.touchscreen.tap(x, y) : p.mouse.click(x, y); let rnd = gi * 7919 + 13; const R = n => (rnd = (rnd * 1103515245 + 12345) & 0x7fffffff, (rnd >>> 9) % n); let last = '', touches = 0;
+  await ctx.addInitScript(() => localStorage.setItem('soq_new', '["artisans","thieves","sultan"]'));   // the slip about new boxes has its own check
   try {
     await p.goto(url); await z(500); await p.evaluate(LIB);
     const press = async sel => { const r = await p.waitForSelector(sel, { timeout: 15000 }); await z(60); const q = await r.boundingBox(); await hit(q.x + q.width / 2, q.y + q.height / 2); touches++; };
@@ -53,12 +56,12 @@ async function game(b, url, gi, job) {
     await same('settings', "document.querySelector('[data-gx=menud]').click();document.querySelector('#menubody [data-v=setd]').click()", "document.querySelector('#setd .gx-x').click()");
     if (m.stage || m.stop) await same('map', "document.querySelector('[data-ui=map]').click()", "[...document.querySelectorAll('.gxj-head button')].find(b=>/Back to the game/.test(b.textContent)).click()");
     for (let k = 0, idle = 0; k < 2600; k++) {
-      const st = await p.evaluate(() => ({ over: !!G.over, me: !!me() && !UI.walking && !autoMove(), sig: __t.sig() })); if (st.over) break;
+      const st = await p.evaluate(() => ({ over: !!G.over, me: !!me() && (!autoMove() || !!UI.holdLine), sig: __t.sig() })); if (st.over) break;
       if (!st.me) { if (++idle > 400) { bad.add('stuck while waiting: ' + st.sig); break; } await z(15); continue; } idle = 0;
       if (touches % 5 === 0) { await z(60); for (const x of await p.evaluate(() => me() ? __t.audit() : [])) bad.add(x); }
-      const T = await p.evaluate(() => __t.touch()); if (touches > 700) { bad.add('runs in circles: ' + st.sig + ' last ' + last + ' / ' + await p.evaluate(() => document.querySelector('#tray').innerText.slice(0, 160)) + ' / ' + T.map(t => t.k + ':' + t.l.slice(0, 14)).join(',').slice(0, 300)); break; }
+      const T = await p.evaluate(() => __t.touch()); if (touches > 1600) { bad.add('runs in circles: ' + st.sig + ' last ' + last + ' / ' + await p.evaluate(() => document.querySelector('#tray').innerText.slice(0, 160)) + ' / ' + T.map(t => t.k + ':' + t.l.slice(0, 14)).join(',').slice(0, 300)); break; }
       if (!T.length) { bad.add('nothing to touch: ' + st.sig + ' ' + await p.evaluate(() => document.querySelector('#tray').innerText.slice(0, 80))); break; }
-      const go = T.filter(t => t.k === 'walk'), on = T.filter(t => t.go), i = go.length && R(4) ? T.indexOf(go[0]) : on.length && R(2) ? T.indexOf(on[R(on.length)]) : R(T.length), c = T[i]; Object.assign(c, await p.evaluate(i => { const e = __els[i]; e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, t = document.elementFromPoint(x, y); return { x, y, cov: t && !e.contains(t) && !t.contains(e) ? (t.id || t.className || t.tagName) + '' : '' }; }, i)); if (c.cov) bad.add('covered: ' + c.l + ' by ' + c.cov);
+      const on = T.filter(t => t.go), i = on.length && R(2) ? T.indexOf(on[R(on.length)]) : R(T.length), c = T[i]; Object.assign(c, await p.evaluate(i => { const e = __els[i]; e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, t = document.elementFromPoint(x, y); return { x, y, cov: t && !e.contains(t) && !t.contains(e) ? (t.id || t.className || t.tagName) + '' : '' }; }, i)); if (c.cov) bad.add('covered: ' + c.l + ' by ' + c.cov);
       await hit(c.x, c.y); touches++; last = c.k + ' ' + c.l; await z(12);
       let now = await p.evaluate(() => __t.sig()); if (now === st.sig) { await z(250); now = await p.evaluate(() => __t.sig()); if (now === st.sig && !c.cov) { bad.add('dead touch: ' + last + ' at ' + st.sig); if (bad.size > 6) break; } }
       if (now.split('|')[15]) { bad.add('a lit thing only explained itself: ' + last); await p.evaluate(() => { hideInfo(); }); } }

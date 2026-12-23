@@ -117,7 +117,14 @@ const PAGES=[
   ['row',card('motorbike'),'More finds','21 items, 13 artifacts, 3 guardians, 5 ruins, 8 idols and 4 helpers join the stacks.'],
   ['row',()=>PIC.encBack(2),'[[enc|Encounters]]','Five new ruins make you draw one.'],
   ['row',()=>PIC.leader('reporter'),'[[leaders3|Reporter and tinkerer]]','Two more leaders, and two simple ones.'],
-  ['row',()=>PIC.temple(),'[[temples2|Two more climbs]]','Water stairs and root caves.']]},
+  ['row',()=>PIC.temple(),'[[temples2|Two more climbs]]','Water stairs and root caves.'],
+  ['row',()=>PIC.lantern('#2bb3a6'),'[[temples3|Night and day temples]]','Two more islands, 30 pieces.'],
+  ['row',card('patched-plane'),'[[tale|The second story]]','Six chapters alone against a crew.']]},
+ {id:'tale',title:'The second story',blocks:[
+  ['line','Each chapter has a <b>goal</b>. Miss it and you play again, or go on with −10 and a handicap.'],
+  ['line','<b>Three tasks</b> bring cards on top of your deck. Tasks and encounters bring signs for your paths; a gold ring there is a card for the next chapter.'],
+  ['line','Your score minus the crew\'s is the chapter score. Paths and total decide one of twelve endings.'],
+  ['line','You start rounds 1, 3 and 5. The chapter card beside your finds shows the goal, the tasks and the rules.']]},
  {id:'enc',title:'Encounters',blocks:[
   ['line','An encounter has two sides. Take the left one <b>now</b>, and the card is gone.'],
   ['line','Or <b>keep it</b>: it lies among your finds. With a bolt it is free, even at once. Without one it is your main action. Then it is gone.'],
@@ -130,6 +137,12 @@ const PAGES=[
   ['line','Water covers one price on steps 3 and 7 and slides when somebody climbs there. Behind it lie ruins: a magnifier uses one. From step 7 an arrowhead, a jewel and an idol lead straight to the temple.'],
   ['heading','Root caves'],
   ['line','A notebook picks a hidden idol on steps 3 and 5. A magnifier may give an unused idol to a pedestal there for its gift; each pedestal takes one. Step 6 costs an artifact.']]},
+ {id:'temples3',title:'Night and day temples',blocks:[
+  ['line','Each is an island of its own: other camps, other trips, another climb.'],
+  ['heading','Night'],
+  ['line','Dark tablets pay like tablets. With one of them and a marker higher up you use an <b>altar</b>: lay an artifact there or use the one that lies there. The most tablets on an altar win its points, but each one costs points at the end.'],
+  ['heading','Day'],
+  ['line','Buy day tiles where your markers stand; two make one more shrine. A <b>way into the rock</b> keeps your magnifier for good, and a lantern climbs from the bottom.']]},
  {id:'signs2',title:'Signs of the new finds',blocks:[
   ['table',[['Words','Meaning'],['Stall −1','One card of the stall leaves the game.'],['Ready','A used guardian gift works once more.'],['Gift off','Turn down an unused gift as a price.'],['Look 4','Drop up to two of your next four cards, or keep one.'],['See 2','On a discovery this turn, draw two and keep one.'],['0+, 1+, 3+','What you have reached: pick one of those.']]],
   ['line','A gift that says \"instead\" may be used either way.']]},

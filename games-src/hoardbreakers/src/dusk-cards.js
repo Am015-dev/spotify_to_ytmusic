@@ -72,7 +72,7 @@ Object.assign(ENC,{
 });
 /* where the monsters of the night are at home: colour, what stands beside them */
 Object.assign(LAIR,{cinder:['#8a4a2a',()=>wick(250,186,60)+wick(228,188,36)],gargoyle:['#4a5a7a',()=>keepOf(240,196,.7)],ghoul:['#4a5a4a',()=>stoneOf(246,182,1.1)+stoneOf(210,176,.7)],spearling:['#5a7a6a',()=>G(246,180,0,Q.stal?Q.stal(1.2):'')],rats:['#7a5a3a',()=>G(240,176,0,Q.barrel(1.7))],rattler:['#4a5a8a',()=>G(246,180,0,Q.banner?Q.banner(1.1):'')],spider:['#5a4a6a',()=>web(300,0,1.5,-1)+web(0,0,1)],wolf:['#3a4a7a',()=>moon(240,54,30)],wraith:['#4f6296',()=>p([[206,20],[276,20],[276,150],[206,150]],c.iron,up(2.6))+p([[214,28],[268,28],[268,142],[214,142]],c.night)+L('M241 28V142M214 84H268',c.iron,5)],zombie:['#5a5470',()=>moon(246,46,24,c.pale)+wick(250,186,40)]});
-Object.assign(NIGHT,{host:'#6a1f3a',thimble:'#3f7a6a',machine:'#5a5f6a'});
+Object.assign(NIGHT,{host:'#6a1f3a',thimble:'#3f7a6a',machine:'#5a5f6a',kasper:'#3f4a7a',boy:'#4a6a8a',mould:'#5a6a3a',rattle:'#3a3a6a',heart:'#6a4a7a',mirre:'#5a4a7a',forester:'#5a5a34',patch:'#4a6a6a',coffin:'#4a3f5a'});
 /* ---- treasures ---- */
 Object.assign(IT,{
  qmedal:()=>L([[-30,-66],[0,-16],[30,-66]],c.red,16,up(2))+e(0,14,34,34,c.gold).replace('/>',up(3)+'/>')+e(0,14,25,25,c.butter)+L('M0 -4V32M-13 8H13',c.wood,7),
@@ -118,6 +118,17 @@ TK.held=['#5a7a4a',()=>L('M-12 12q-4 -26 12 -26t12 26',c.white,5)+[-12,0,12].map
 // the two chambers when they are found, and the lamp as a thing on the floor
 ENC.lab=['#3f6a72',()=>R(14,56,112,8,WOOD,2)+[[30,'#4fc9ba'],[62,'#c74636'],[96,'#ecb545']].map(z=>G(z[0],38,0,potion(z[1],.42))).join('')+fig2(HBART.pen.V.machine('stand',100,210),206,194,.86)+fig2(HBART.pen.V.thimble('stand',100,210),92,194,.76)+bolt(268,34,.6,10)+bolt(148,24,.5,-14)];
 ENC.chapel=['#5a4a72',()=>p([[96,176],[96,66],[122,24],[150,10],[178,24],[204,66],[204,176]],c.iron,up(3))+[118,150,182].map((x,i)=>p([[x-12,96],[x-12,48],[x,i===1?24:34],[x+12,48],[x+12,96]],[c.teal,c.gold,c.violet][i],up(1.4))).join('')+FE.holylamp(150,146)+M('zombie','stand',0,54,194,.72)+M('ghoul','stand',1,246,194,.72)+wick(100,190,30)+wick(200,190,30)];
+ENC.fountain=['#3f5f8a',()=>p([[40,190],[260,190],[238,150],[62,150]],c.slate,f(150,150,150,190)+up(3))+e(150,152,86,20,INK)+e(150,152,72,14,c.deep)+p([[136,152],[164,152],[158,70],[142,70]],c.iron,f(150,70,150,152)+up(3))+e(150,70,34,10,c.slate).replace('/>',up(2.4)+'/>')+[[118,84,.8],[182,84,.8],[106,112,.6],[194,112,.6],[150,44,.9]].map(z=>drop(z[0],z[1],z[2],c.lilac)).join('')+fig2(HBART.pen.FOLK.kasper('stand',100,210),60,196,.62)+F('cleric','stand',246,196,.66)+arch(150,150,40,c.violet,3)];
+ENC.heart=['#5a3f7a',()=>[62,40,18].map((q,i)=>`<circle cx="150" cy="110" r="${q+40}" fill="none" stroke="${c.rose}" stroke-width="${5-i}" opacity="${.3+i*.15}"/>`).join('')+fig2(HBART.pen.V.heart('stand',100,210),150,196,.94)+wick(50,190,34)+wick(250,190,26)];
+ENC.qlead=['#4a6a8a',()=>moon(238,42,20)+F('paladin','stand',188,196,.8)+fig2(HBART.pen.FOLK.kasper('stand',100,210),104,196,.72)+L([[126,150],[144,144],[158,148]],c.cream,8,up(1.6))];
+Object.assign(IT,{
+ qknife:()=>G(0,6,38,p([[-7,-66],[7,-60],[9,-6],[-7,-6]],c.white,f(0,-66,0,-6)+up(2.6))+p([[-10,-6],[12,-6],[9,4],[-8,4]],c.gold,up(1.8))+p([[-7,4],[8,4],[10,48],[0,56],[-9,48]],c.pale,f(0,4,0,56)+up(2.4))+e(0,40,3.4,3.4,c.slate)+b([[-3,-46],[4,-44],[5,-22],[-3,-22]],c.butter,up(.8))),
+ qstake:()=>G(0,2,-32,p([[-12,-58],[12,-58],[14,-44],[8,-38],[10,30],[0,64],[-10,30],[-8,-38],[-14,-44]],c.wood,f(0,-58,0,64)+up(3))+p([[-9,28],[9,28],[0,60]],c.sand,up(1.2))+[-28,-14].map(z=>R(-10,z,20,6,c.bark,2)).join('')+L('M-3 0V20M4 -4V16',c.bark,2)),
+ qamulet:()=>L('M-34 -52Q0 -10 34 -52',c.red,6,up(2))+G(0,14,-14,p([[-34,-14],[14,-14],[14,14],[-34,14]],c.gold,f(-10,-14,-10,14)+up(3))+e(18,0,24,24,c.gold).replace('/>',up(3)+'/>')+e(18,0,13,13,c.sand)+R(-22,-14,14,9,INK,2)+e(18,0,5,5,c.brown))+L('M0 -28V-4',c.red,5),
+ qtorch:()=>`<circle cx="0" cy="-34" r="62" fill="${glow('#ff9a3c',80)}"/>`+G(0,6,10,p([[-10,-20],[10,-20],[7,62],[-7,62]],c.wood,f(0,-20,0,62)+up(3))+p([[-18,-34],[18,-34],[13,-6],[-13,-6]],c.iron,f(0,-34,0,-6)+up(2.4))+p([[-13,2],[13,2],[12,10],[-12,10]],c.kraft,up(1.4))+flame(0,-26,1.5)+flame(-14,-26,.7)+flame(14,-26,.7)),
+ qshackles:()=>[[-26,-14,-16],[26,10,18]].map(z=>G(z[0],z[1],z[2],L('M0 -40V-14M0 -14Q0 26 -20 26Q-36 26 -32 6',c.slate,9,up(2.8))+e(0,-42,9,9,c.gold).replace('/>',up(2)+'/>')+p([[-37,8],[-27,8],[-33,-8]],c.slate,up(1.6)))).join('')+L('M-26 -56Q0 -76 26 -34',c.wine,5,up(1.6))
+});
+['qknife','qstake','qamulet','qtorch','qshackles','qwater'].forEach(k=>{THG[k]=()=>`<circle cx="80" cy="90" r="70" fill="${glow('#ffd35a',50)}"/>`+G(80,92,0,IT[k](),.86)});
 THG.holylamp=()=>FE.holylamp(80,112);
 THG.qsign=()=>G(80,96,0,`<ellipse cx="0" cy="0" rx="52" ry="40" fill="none" stroke="${c.white}" stroke-width="6" data-h="1"/>`+L('M0 -40L45 20H-45z',c.white,5)+L('M0 40L-45 -20H45z',c.white,5)+[[-52,0],[52,0]].map(z=>wick(z[0],z[1]+14,22,.8)).join(''));
 /* ---- named rooms ---- */
