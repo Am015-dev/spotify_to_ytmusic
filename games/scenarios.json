@@ -649,6 +649,22 @@
    "mut": 0
   },
   {
+   "id": "ec-tav-fight",
+   "name": "Fight in play: two heroes, two foes",
+   "ask": "Can you read every token?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ec-tav-map",
+   "name": "Tower map, some rooms behind us",
+   "ask": "Can you see where you are and where you can go?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
    "id": "ec-result",
    "name": "Result screen",
    "ask": "Can you start a new climb?",
@@ -1324,14 +1340,6 @@
    "id": "menu",
    "name": "Menus: clean and readable",
    "ask": "Is every menu clean and readable?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "nb-tutorial-play",
-   "name": "Tutorial: tap your ship",
-   "ask": "Tap the glowing ship",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -2664,8 +2672,8 @@
   },
   {
    "id": "tb-story-start",
-   "name": "Story after Skip tutorial",
-   "ask": "Skip tutorial: is the chapter map next?",
+   "name": "Story opens the journey",
+   "ask": "Story button: is the forest map next, with stop 1 to play?",
    "sizes": "all",
    "group": "Story",
    "mut": 0

@@ -1,6 +1,50 @@
 [
  {
   "date": "2026-12-23",
+  "game": "final-approach",
+  "title": "Three extra boxes and a journey",
+  "items": [
+   "Rough Air: 10 airports, 20 flights",
+   "Return Visits: 4 flights",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "thornbound",
+  "title": "The first expansion",
+  "items": [
+   "All seven parts, each with its own switch",
+   "Solo play",
+   "Rules checked, ten faults repaired"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "emberclimb",
+  "title": "Tavern look, clearer choices",
+  "items": [
+   "One tavern look",
+   "Card choices say what to tap",
+   "Shop fits with several heroes"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "nebula-aces",
+  "title": "Hundreds of new ships and pilots",
+  "items": [
+   "Many new waves of ships, on from the start",
+   "Epic battle with huge ships",
+   "Easy, Medium and Hard clearly differ"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "sunglaze",
   "title": "Prism tiles and odd kilns",
   "items": [
