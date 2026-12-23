@@ -25,26 +25,28 @@ renderPrompt = function () { _rp(); if (UI.learn && G && G.pend && isHuman(VT.si
 function showTitle() {
   var s = $('#start'), sv = LS.get('save'), has = false;
   try { var o = JSON.parse(sv); has = o && o.G && o.G.phase === 'play'; } catch (e) { }
-  var map = mapNow(), art = mosaic(map), left = D.STACKS({ np: UI.np, venus: UI.opt.venus && !UI.opt.team, team: UI.opt.team, lone: soloNow() || UI.opt.third ? { mode: UI.opt.third ? 'third' : UI.np === 1 ? 'solo' : 'coop', fst: 0 } : null }).reduce(function (a, d) { return a + d.length; }, 0);
+  var map = mapNow(), ways = waysNow(), nx = optsOn().filter(function (o) { return o.box || o.alt; }).length, art = mosaic(map), left = D.STACKS({ np: UI.np, venus: UI.opt.venus && !UI.opt.team, team: UI.opt.team, lone: soloNow() || UI.opt.third ? { mode: UI.opt.third ? 'third' : UI.np === 1 ? 'solo' : 'coop', fst: 0 } : null }).reduce(function (a, d) { return a + d.length; }, 0);
   s.innerHTML = '<div class="panel"><div class="title-art" style="background-image:url(' + (art || '') + ')"><h1>Via Tessera</h1></div><h2 class="tname">Via Tessera</h2>' +
     '<p>Most points wins. Build houses and buy cards to score.</p><div class="tgrid">' +
     (has ? '<button type="button" class="btn" id="tcont">Continue game</button>' : '') +
     '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
-    '<button type="button" class="btn alt" id="tvs">' + (soloNow() ? UI.np === 1 ? 'Play against Nemo' : 'You and a partner' : 'Play vs computer') + '</button>' +
-    '<div class="seg pick" role="group" aria-label="Players">' + seatChoices().map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>' + (UI.opt.team ? 'players in teams' : 'players') + '</span></div>' +
-    '<p class="small tinfo">' + D.mapName(map) + ', ' + D.MAPS[map].PROVS.length + ' regions. ' + left + ' market cards. ' + boxLine() + ' ' + loneLine() + '</p>' +
+    '<button type="button" class="btn alt" id="tvs">' + (soloNow() ? UI.np === 1 ? 'Play against Nemo' : 'You and a partner' : 'Play vs computer') + '<small>' + (nx ? 'with ' + word(nx, 'extra', 'extras') : 'base box only') + '</small></button>' +
+    '<div class="seg pick" role="group" aria-label="Players">' + seatChoices().map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>' + (UI.np === 1 ? 'player' : 'players') + '</span></div>' +
+    (ways.length > 1 ? '<div class="seg ways" role="group" aria-label="Way to play">' + ways.map(function (w) { return '<button type="button" data-way="' + w + '" aria-pressed="' + (w === UI.way) + '">' + WAYS[w].n + '</button>'; }).join('') + '</div>' : '') +
+    '<p class="small tinfo">' + (UI.map === 'any' ? 'A surprise map' : D.mapName(map) + ', ' + D.MAPS[map].PROVS.length + ' regions') + '. ' + left + ' market cards. ' + boxLine() + ' ' + loneLine() + '</p>' +
     '<button type="button" class="btn alt" id="tbox">Boxes and maps</button>' +
     '<button type="button" class="btn alt" id="tlvl" aria-label="Rival level">Level: ' + UI.lvl[0].toUpperCase() + UI.lvl.slice(1) + ' \u25B8</button>' +
     (UI.np < 2 ? '' : '<button type="button" class="btn alt" id="thot">' + ['Two', 'Three', 'Four', 'Five', 'Six'][UI.np - 2] + ' players, one device</button>') +
     '<button type="button" class="btn alt" id="trules">How to play</button></div></div>';
   s.hidden = false;
-  s.querySelectorAll('[data-np]').forEach(function (b) { b.onclick = function () { UI.np = +b.getAttribute('data-np'); LS.set('np', UI.np); showTitle(); }; });
+  s.querySelectorAll('[data-np]').forEach(function (b) { b.onclick = function () { UI.np = +b.getAttribute('data-np'); setWay(UI.way); saveOpts(); showTitle(); }; });
+  s.querySelectorAll('[data-way]').forEach(function (b) { b.onclick = function () { setWay(b.getAttribute('data-way')); saveOpts(); showTitle(); }; });
   $('#tbox').onclick = showBoxes;
   $('#tlvl').onclick = function () { var L = ['easy', 'normal', 'hard']; UI.lvl = L[(L.indexOf(UI.lvl) + 1) % 3]; LS.set('lvl', UI.lvl); showTitle(); };
   var c = $('#tcont'); if (c) c.onclick = function () { var o = JSON.parse(LS.get('save')); G = o.G; VT.useMap(G.map); UI.recaps = []; UI.mode = o.mode; UI.lvl = o.lvl; UI.learn = o.learn; UI.tipsSeen = {}; s.hidden = true; buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); render(); if (!isHuman(VT.sideToAct(G))) setTimeout(runAI, 600); };
   $('#tlearn').onclick = function () { GXST.picker(); };
-  $('#tvs').onclick = function () { UI.fast = false; startGame('vs', { lvl: UI.lvl, np: UI.np, map: map }); };
-  if ($('#thot')) $('#thot').onclick = function () { UI.fast = false; startGame('hot', { np: UI.np, map: map }); };
+  $('#tvs').onclick = function () { UI.fast = false; startGame('vs', { lvl: UI.lvl, np: UI.np, map: mapPick() }); };
+  if ($('#thot')) $('#thot').onclick = function () { UI.fast = false; startGame('hot', { np: UI.np, map: mapPick() }); };
   $('#trules').onclick = function () { showRules(); };
 }
 
@@ -68,7 +70,7 @@ function showResult() {
     '<p class="small">' + (le && le.p ? le.p : sc.filter(function (s) { return s.total === sc[w].total; }).length > 1 ? 'Tie: the Grand Governor tile decides.' : 'Each patron scores once per card showing it.') + '</p>' +
     '<button type="button" class="btn" id="ragain">Play again</button><button type="button" class="btn alt" id="rmap">See the map</button><button type="button" class="btn alt" id="rhome">Title</button></div>';
   r.hidden = false; sfx(youWin ? 'win' : 'card');
-  $('#ragain').onclick = function () { startGame(UI.mode, { lvl: UI.lvl, np: G.np, map: G.map }); };
+  $('#ragain').onclick = function () { startGame(UI.mode, { lvl: UI.lvl, np: G.np, map: UI.map === 'any' ? mapPick() : G.map }); };
   $('#rmap').onclick = function () { r.hidden = true; };
   $('#rhome').onclick = function () { r.hidden = true; showTitle(); };
   LS.set('save', '');
@@ -145,7 +147,7 @@ function showCredits() {
 // ---------- boot ----------
 function boot() {
   installIcons();
-  UI.hints = LS.get('hints') !== '0'; UI.mute = LS.get('mute') === '1'; UI.speed = LS.get('speed') === 'run' ? 'run' : 'tap'; loadOpts(); UI.lvl = LS.get('lvl') || 'normal'; UI.np = +LS.get('np') || 2; if (seatChoices().indexOf(UI.np) < 0) UI.np = seatChoices()[0];
+  UI.hints = LS.get('hints') !== '0'; UI.mute = LS.get('mute') === '1'; UI.speed = LS.get('speed') === 'run' ? 'run' : 'tap'; loadOpts(); UI.lvl = LS.get('lvl') || 'normal'; 
   wireCamera();
   $('#hand').addEventListener('click', onHandTap);
   $('#menub').onclick = showMenu; $('#lesb').onclick = function () { GXST.picker(); }; $('#helpb').onclick = showRules; $('#plb').onclick = showScoreNow; $('#undob').onclick = doUndo;

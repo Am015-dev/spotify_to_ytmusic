@@ -1,0 +1,12 @@
+// The normal game with every box on (the default of the title), computer against computer, for each number of players and way to play.
+// node tools/extras-on.js [games per line] [only lines that start with]: Normal against Normal, then one random seat against Normal. Half of the games on the first map, half on the others.
+const D = global.VTD = require('../src/data.js'); require('../src/engine.js'); const play = require('./gauntlet.js');
+const N = +process.argv[2] || 40, ON = { salt: 1, forum: 1, forum8: 1, fish: 1 }, LINES = [2, 3, 4, 5].map(np => ({ n: np + ' players', np, o: { venus: 1 } }))
+  .concat({ n: '4 in teams', np: 4, o: { team: 1 }, mate: 2 }, { n: '6 in teams', np: 6, o: { team: 1 }, mate: 3 }, { n: 'alone, Nemo', np: 1, o: { lone: 'solo', lvl: 1 }, me: 1 }, { n: 'two and Nemo', np: 2, o: { lone: 'coop', lvl: 1 }, me: 1 }, { n: 'Nemo third', np: 2, o: { lone: 'third', lvl: 1 } }).filter(l => l.n.startsWith(process.argv[3] || ''));
+const list = []; LINES.forEach(l => ['normal', 'random'].forEach(kind => { for (let g = 0; g < N; g++) {
+  const maps = D.mapsFor(l.np).filter(m => !(l.o.lone && D.MAPS[m].SEAS)), seat = g % l.np, lv = Array(l.np).fill('normal'); if (kind === 'random') lv[seat] = 'random';
+  list.push(Object.assign({ line: l.n, kind, seat, seed: 9000 + g, np: l.np, map: maps[g % 2 ? 1 + (g >> 1) % Math.max(1, maps.length - 1) : 0] || maps[0], first: (g >> 1) % l.np, lv }, ON, l.o)); } }));
+play.all(list).then(rs => { let bad = 0; LINES.forEach(l => { const by = k => rs.filter(r => r.o.line === l.n && r.o.kind === k), won = r => r.win === r.o.seat || (l.mate && r.win === (r.o.seat + l.mate) % l.np) || (l.o.lone === 'coop' && r.win >= 0 && r.win < 2), a = by('normal'), b = by('random');
+  a.filter(r => r.err).forEach(r => { bad++; console.log('BROKEN', l.n, r.o.map, r.o.seed, r.err.slice(0, 300)); }); b.filter(r => r.err && !/did not end/.test(r.err)).forEach(r => { bad++; console.log('BROKEN random', l.n, r.o.map, r.o.seed, r.err.slice(0, 300)); });
+  const ok = a.filter(r => !r.err); console.log(l.n.padEnd(13), 'Normal wins its seat', a.filter(won).length + '/' + N, ' random', b.filter(won).length + '/' + N, ' rounds', (ok.reduce((s, r) => s + r.turns, 0) / ok.length).toFixed(1), ' points', (ok.reduce((s, r) => s + r.pts[r.o.seat], 0) / ok.length).toFixed(0)); });
+  console.log(bad ? 'FAIL ' + bad : 'PASS'); process.exit(bad ? 1 : 0); });
