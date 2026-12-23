@@ -48,7 +48,7 @@ Tiers of its cards, seen on the back: Bloom (3) > Leaf (2) > Twig (1). Regions 0
 ## S5 Autumn, in this order
 - S5.1 Its Autumn texts (cards, Thorns, Grafts). S5.2 Govern: 1 Influence token onto the Council of its top wish. A token there is 1 Vote for it.
 - S5.3 Secrets Council, only now and only once: markers = tokens there, on the Location that has its markers, else at its Herald. After the fourth marker the rest goes to its Herald's Location. A Location with 4: remove 4, take its Location Reward WITH Influence, no Herald Reward.
-- S5.4 Oaths Council: Supporters from the Lost Pile to its board = tokens there, 1 more with strictly the most Votes; none left there: from the Map.
+- S5.4 Oaths Council: Supporters from the Lost Pile to its board = tokens there (the book gives it no extra one for the most Votes); none left there: from the Map.
 - S5.5 Journey: 1 Lore. At any time with 3 Lore: pay 3, the top Site card goes face-down on top of its Deck.
 - S5.6 What clears or takes rivals' cards at a Council takes its tokens; "a card" = one token.
 

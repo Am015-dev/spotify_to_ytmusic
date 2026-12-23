@@ -1250,10 +1250,11 @@
     {
      "what": "Extra power cards only in this crate",
      "published": 11,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "names and texts not public; the rule book calls them gift cards and the number is that of x1, so they are probably the same 11, which are in (own switch)"
+     "ours": 11,
+     "state": "in",
+     "source": "BOOK, PHOTO",
+     "note": "the rule book calls them gift cards with a sign of their own; a photo of the fan of cards shows the costs of the 11 cards of x1 (23 Dec 2026). They have their own switch",
+     "test": "box-test.js x1.1"
     },
     {
      "what": "Dice tray",
@@ -1267,12 +1268,12 @@
    "rules": [
     {
      "rule": "Box",
-     "state": "part",
+     "state": "in",
      "test": "box-test.js x2.1,x3.1,x1.1",
-     "source": "BOOK",
+     "source": "BOOK, PHOTO",
      "change": "bundles the base game, Secret powers and Costume Party with one more monster and 11 more power cards shuffled into the deck",
      "kind": "adds",
-     "note": "every part has its own switch; whether the 11 cards are those of x1 is not confirmed"
+     "note": "every part has its own switch"
     }
    ]
   },
@@ -1692,7 +1693,7 @@
    "id": "x12",
    "name": "Stray gifts (later promo cards and monsters)",
    "year": 2019,
-   "switch": "on by default (its 1 finished card)",
+   "switch": "on by default (Wild Mutation and Stray gifts)",
    "items": [
     {
      "what": "Gift card: keep, cost 5, 3 or more claws: draw 2 secret cards, keep 1 (needs Secret powers)",
@@ -1703,12 +1704,60 @@
      "test": "box-test.js gf_draw"
     },
     {
-     "what": "Gift card from another game bundle",
+     "what": "Gift card: keep, cost 4: end of turn, every monster loses 1 heart unless 1 energy is paid (2014)",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "effect not found (search, shops)"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js gf_horde"
+    },
+    {
+     "what": "Gift card: keep, cost 3: pay for cards with hearts (2017). Ours: never the last heart",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js gf_blood"
+    },
+    {
+     "what": "Gift card: keep, cost 4: first time at 0 hearts go on with 12 hearts and no stars (2018)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js gf_undead"
+    },
+    {
+     "what": "Gift card: keep, cost 4: sell another monster one more roll for 1 star (2019)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js gf_team"
+    },
+    {
+     "what": "Gift card: keep, cost 1: 1 star for me and for another monster each turn (2022)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js gf_share"
+    },
+    {
+     "what": "Gift card: keep, cost 2: 1 heart more for others, 1 star or heart for me (2022)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js gf_coach"
+    },
+    {
+     "what": "Gift card: keep, cost 4: win with a secretly chosen player (2022). Ours: not with two monsters",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js gf_secret"
     },
     {
      "what": "Gift monsters with board only, no cards",
@@ -1740,10 +1789,18 @@
      "ours": 0,
      "state": "not public",
      "source": "FORUM",
-     "note": "shop listings mention two more gift cards without text"
+     "note": "shop listings mention two more gift cards without text; places looked at: EXPANSION-RULES-GIFTS.md"
     }
    ],
    "rules": [
+    {
+     "rule": "Power deck",
+     "state": "in",
+     "test": "box-test.js x12.2",
+     "source": "PHOTO",
+     "change": "the seven single gift cards are shuffled in; no other rule changes",
+     "kind": "adds"
+    },
     {
      "rule": "Gift monsters",
      "state": "not public",

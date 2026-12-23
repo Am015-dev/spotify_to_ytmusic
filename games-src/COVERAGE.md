@@ -19,7 +19,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 1 of 1 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | River (second set) | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Watch keeps and hostages | 2 of 3 | 5 of 6 | 1 | 1 | 0 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
@@ -58,7 +58,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
 | rampart-and-vine | Peasant risings | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Gift cards | 0 of 2 | 0 of 5 | 0 | 0 | 6 | 1 | not started |
+| rampart-and-vine | Gift cards | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Way markers | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
@@ -121,11 +121,11 @@ Things and rules: how many are in with the published number and function. A box 
 | crown-city-smash | Spire pack | 4 of 5 | 6 of 6 | 0 | 1 | 0 | 0 | incomplete |
 | crown-city-smash | Curse pack | 5 of 6 | 7 of 7 | 0 | 1 | 0 | 0 | incomplete |
 | crown-city-smash | Rampage pack | 6 of 7 | 8 of 8 | 0 | 1 | 0 | 0 | incomplete |
-| crown-city-smash | Anniversary crate | 3 of 4 | 0 of 1 | 1 | 0 | 0 | 1 | incomplete |
+| crown-city-smash | Anniversary crate | 4 of 4 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | crown-city-smash | Menace gauge | 4 of 5 | 5 of 5 | 0 | 1 | 0 | 0 | incomplete |
 | crown-city-smash | Mask pack | 5 of 7 | 9 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Brainjack | 11 of 12 | 8 of 9 | 0 | 2 | 0 | 0 | incomplete |
-| crown-city-smash | Stray gifts (later promo cards and monsters) | 1 of 6 | 0 of 1 | 0 | 0 | 0 | 6 | incomplete |
+| crown-city-smash | Stray gifts (later promo cards and monsters) | 8 of 12 | 1 of 2 | 0 | 0 | 0 | 5 | incomplete |
 | lantern-dive | The base game | 31 of 32 | 55 of 58 | 0 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 2 of 2 | 9 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |

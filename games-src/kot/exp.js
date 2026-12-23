@@ -13,6 +13,7 @@ const EXPS=[
  {k:'m2',n:'Pangolash, Tidemaw, Gizmole',c:'3 monsters',more:1,d:'Three more monsters, each with its own 8 secret powers.'},
  {k:'gift',n:'Gift cards',c:'11 cards',more:1,d:'Eleven more power cards are shuffled into the deck.'},
  {k:'gift2',n:'Wild Mutation',c:'1 card',more:1,d:'One more power card that finds secret powers. Needs Secret powers.'},
+ {k:'gift3',n:'Stray gifts',c:'7 cards',more:1,d:'Seven more power cards, each once given away as a gift.'},
  {k:'m3',n:'Wickerwraith, Nightnip',c:'2 monsters',more:1,d:'Two monsters of the night, with their orange dice. Some of their secret powers are gifts: hand them to a monster you wound.'},
  {k:'m4',n:'Dreadmurk',c:'1 monster',more:1,d:'The old dreamer hands out madness tokens. With Secret powers it brings the Cultists.'},
  {k:'m5',n:'Cragback',c:'1 monster',more:1,d:'The stone ape and its Darling, a card that changes hands with every hit.'},

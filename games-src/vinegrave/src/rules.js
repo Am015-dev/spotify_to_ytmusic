@@ -5,6 +5,13 @@ const pawn=()=>PIC.pawn(HEX[0]),glass=()=>PIC.glass('#f2bb3b'),note=()=>PIC.note
 // one real discovery: Fern Steps with the Sun Idol on it, and the Ash Jaguar that wakes
 const example=()=>{const box=(pic,w,name)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:${w}%"><span style="display:block;width:100%;aspect-ratio:5/4">${pic}</span><b style="font-size:15px;text-align:center">${name}</b></span>`;
   return `<div style="display:flex;width:100%;min-width:300px;gap:3%;justify-content:center;align-items:flex-end;padding:12px 8px;box-sizing:border-box">${box(PIC.idol('idol-sun'),26,'Sun Idol')}${box(PIC.site('fern-steps'),40,'Fern Steps')}${box(PIC.guard('ash-jaguar'),28,'Ash Jaguar')}</div>`};
+// what lies on the table: the running game, or the choice on the title. A page or a line about a box that is off is not shown
+const on=k=>{const st=document.getElementById('start'),run=typeof G!=='undefined'&&G&&st&&st.hidden,b=BOXES(),any=(...L)=>L.some(on);
+  if(k==='climb4')return any('mimic','ember');if(k==='climb5')return any('cascade','root');if(k==='climb7')return any('night','day');if(k==='second')return any('x5','lead5','climb5');
+  if(run){const x=G.x||{},lead=L=>G.p.some(p=>p.lead&&L.includes(p.lead));return k==='lead'?lead(V.LEADS):k==='lead5'?lead(V.LEADS5):k==='goals'?!!G.goals:k==='fierce'?!!(G.rival&&G.rival.fierce):k==='tale'?!!VG.ST.on(G):['x4','x5','x7','red','swap'].includes(k)?!!x[k]||(k==='x5'&&!!VG.ST.on(G)):G.track===k}
+  if(k==='swap')k='lead';
+  return k==='goals'||k==='fierce'||k==='tale'?alone():V.CLIMBS[k]?b.track===k||b.track==='any':!!b[k]};
+window.tableHas=on;const pair=(a,b,both)=>on(a)&&on(b)?both:V.CLIMBS[on(a)?a:b].name;const lines=L=>L.filter(Boolean);
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','Have the <b>most points</b> after 5 rounds.'],
@@ -84,72 +91,72 @@ const PAGES=[
   ['row',site('c-spring'),'3 and 4 players','Camps get a second space for two Boots: two camps with 3, all five with 4.'],
   ['heading','Alone'],
   ['line','You are second. A rival crew plays 10 tiles a round, one after each of your main actions. 5 block a place. 5 discover, climb, hunt and buy.'],
-  ['line','Its level, 0 to 5, is the number of <b>bold</b> tiles: they buy the best card and still act in round 5. An arrow on the next tile settles every tie. More: [[alone|Two add-ons]].']]},
- {id:'alone',title:'Alone: two add-ons',blocks:[
+  ['line','Its level, 0 to 5, is the number of <b>bold</b> tiles: they buy the best card and still act in round 5. An arrow on the next tile settles every tie.']]},
+ {id:'alone',on:()=>on('goals')||on('fierce'),title:'Alone: two add-ons',blocks:[
   ['line','Pick <b>Alone</b> on the title: they lie right below it.'],
   ['heading','Goals of the crew'],
   ['line','Each round 2, 3 or 4 of five goals lie open. If the crew is first, it takes 2 points. If you are first, nobody does.'],
   ['heading','Fierce crew'],
   ['line','Levels 6 to 10 bring fierce tiles. They buy two cards, climb twice in round 5, and make each idol worth 1 more. A fierce hunt also moves a notebook, never above the magnifier.']]},
- {id:'boxes',title:'More for the table',blocks:[
+ {id:'boxes',title:'More for the table',on:()=>['x4','x5','x7','lead','lead5','red','climb4','climb5','climb7'].some(on),get blocks(){return lines([
   ['line','Pick them on the title: <b>Rivals and island</b>, then <b>More for the table</b>. Your first game is without them, and any mix works.'],
-  ['row',card('balloon'),'New finds','18 items, 11 artifacts, 5 guardians, 8 ruins, 4 idols and 3 helpers join the stacks.'],
-  ['row',()=>PIC.leader('hawker'),'[[leaders|Leaders]]','Own cards, own shrines, one special power.'],
-  ['row',()=>PIC.temple(),'[[temples|Two climbs]]','Laid over either shore.'],
-  ['row',card('almanac'),'Red moon','Each round, two items and two artifacts beside the moon leave the stall, not one of each.'],
-  ['line','More in [[second|the second story box]].']]},
- {id:'leaders',title:'Leaders',blocks:[
+  on('x4')&&['row',card('balloon'),'New finds','18 items, 11 artifacts, 5 guardians, 8 ruins, 4 idols and 3 helpers join the stacks.'],
+  on('lead')&&['row',()=>PIC.leader('hawker'),'[[leaders|Leaders]]','Own cards, own shrines, one special power.'],
+  on('climb4')&&['row',()=>PIC.temple(),'[[temples|'+pair('mimic','ember','Two climbs')+']]','Laid over either shore.'],
+  on('red')&&['row',card('almanac'),'Red moon','Each round, two items and two artifacts beside the moon leave the stall, not one of each.'],
+  on('x7')&&['row',()=>PIC.lantern('#2bb3a6'),'New pieces','Guardians, ruins, helpers and idols of the night and day box.'],
+  on('climb7')&&['row',()=>PIC.lantern('#2bb3a6'),'[[temples3|'+pair('night','day','Night and day temples')+']]','An island of its own.'],
+  on('second')&&['line','More in [[second|the second story box]].']])}},
+ {id:'leaders',on:()=>on('lead'),title:'Leaders',blocks:[
   ['line','You get your leader\'s four cards and two Dread. Fill shrines in any order. The five gifts fit in each; your own gift only in a <b>blue</b> one.'],
   ['row',()=>PIC.leader('marshal'),'Marshal','Three explorers. Main action, once a round: one stays in camp and uses a waiting helper\'s silver skill.'],
   ['row',()=>PIC.leader('hawker'),'Hawker','The hawk flies one place each round. Call it back for that gift or an earlier one.'],
   ['row',()=>PIC.leader('patron'),'Patron','A coin in rounds 2 to 5. Parcel Post brings a bought item to your hand.']]},
- {id:'leaders2',title:'Three more leaders',blocks:[
+ {id:'leaders2',on:()=>on('lead'),title:'Three more leaders',blocks:[
   ['row',()=>PIC.leader('scholar'),'Scholar','Buys artifacts from the shelf too; empty, it fills once more. Goods in the case only buy and use artifacts.'],
   ['row',()=>PIC.leader('rambler'),'Rambler','One explorer. A snack sends her from place to place: one free, one for a coin, from round 3 one for a compass. No way back this round, no Dread left behind.'],
   ['row',()=>PIC.leader('seer'),'Seer','One Dread more each round. Dropped Dread burns: 2 give a coin and a compass, 3 an artifact for 3 less, 4 beat a guardian.']]},
- {id:'temples',title:'Two climbs',blocks:[
+ {id:'temples',on:()=>on('climb4'),get title(){return pair('mimic','ember','Two climbs')},get blocks(){return lines([
   ['line','Some bridges also cost a trip sign or a hand card. One step below the temple you may buy a 6 or a 2, two steps below a 2.'],
-  ['heading','Ape stairs'],
-  ['line','The magnifier uses an artifact on its way; the notebook goes around in two steps. Extras are hidden stacks: look and pick one.'],
-  ['heading','Fire mountain'],
-  ['line','A guardian bars step 4. Nobody passes until it is beaten, and each marker beside it brings a Dread card at night. Step 6: the notebook uses a free ruin, then the volcano takes it.']]},
- {id:'second',title:'The second story box',blocks:[
-  ['row',card('motorbike'),'More finds','21 items, 13 artifacts, 3 guardians, 5 ruins, 8 idols and 4 helpers join the stacks.'],
-  ['row',()=>PIC.encBack(2),'[[enc|Encounters]]','Five new ruins make you draw one.'],
-  ['row',()=>PIC.leader('reporter'),'[[leaders3|Reporter and tinkerer]]','Two more leaders, and two simple ones.'],
-  ['row',()=>PIC.temple(),'[[temples2|Two more climbs]]','Water stairs and root caves.'],
-  ['row',()=>PIC.lantern('#2bb3a6'),'[[temples3|Night and day temples]]','Two more islands, 30 pieces.'],
-  ['row',card('patched-plane'),'[[tale|The second story]]','Six chapters alone against a crew.']]},
- {id:'tale',title:'The second story',blocks:[
+  on('mimic')&&['heading','Ape stairs'],
+  on('mimic')&&['line','The magnifier uses an artifact on its way; the notebook goes around in two steps. Extras are hidden stacks: look and pick one.'],
+  on('ember')&&['heading','Fire mountain'],
+  on('ember')&&['line','A guardian bars step 4. Nobody passes until it is beaten, and each marker beside it brings a Dread card at night. Step 6: the notebook uses a free ruin, then the volcano takes it.']])}},
+ {id:'second',title:'The second story box',on:()=>on('second'),get blocks(){return lines([
+  on('x5')&&['row',card('motorbike'),'More finds','21 items, 13 artifacts, 3 guardians, 5 ruins, 8 idols and 4 helpers join the stacks.'],
+  on('x5')&&['row',()=>PIC.encBack(2),'[[enc|Encounters]]','Five new ruins make you draw one.'],
+  on('lead5')&&['row',()=>PIC.leader('reporter'),'[[leaders3|Reporter and tinkerer]]','Two more leaders, and two simple ones.'],
+  on('climb5')&&['row',()=>PIC.temple(),'[[temples2|'+pair('cascade','root','Two more climbs')+']]','Laid over either shore.'],
+  on('tale')&&['row',card('patched-plane'),'[[tale|The second story]]','Six chapters alone against a crew.']])}},
+ {id:'tale',on:()=>on('tale'),title:'The second story',blocks:[
   ['line','Each chapter has a <b>goal</b>. Miss it and you play again, or go on with −10 and a handicap.'],
   ['line','<b>Three tasks</b> bring cards on top of your deck. Tasks and encounters bring signs for your paths; a gold ring there is a card for the next chapter.'],
   ['line','Your score minus the crew\'s is the chapter score. Paths and total decide one of twelve endings.'],
   ['line','You start rounds 1, 3 and 5. The chapter card beside your finds shows the goal, the tasks and the rules.']]},
- {id:'enc',title:'Encounters',blocks:[
+ {id:'enc',on:()=>on('x5'),title:'Encounters',blocks:[
   ['line','An encounter has two sides. Take the left one <b>now</b>, and the card is gone.'],
   ['line','Or <b>keep it</b>: it lies among your finds. With a bolt it is free, even at once. Without one it is your main action. Then it is gone.'],
   ['line','Goods on a marker come to you when it climbs. Goods kept for one use pay only for that.']]},
- {id:'leaders3',title:'Reporter and tinkerer',blocks:[
+ {id:'leaders3',on:()=>on('lead5'),title:'Reporter and tinkerer',blocks:[
   ['row',()=>PIC.leader('reporter'),'Reporter','Stand at a ruin and pay one of its trip signs: an article, free, once a place. Print it on a paper for a gift, once each, rows from the top. His notebook may be one step ahead.'],
   ['row',()=>PIC.leader('tinkerer'),'Tinkerer','A turn moves the wheel a quarter. Silver: one of the two silver cogs on the right. Gold: the gold cog there, or both silver ones. A new gold cog in rounds 1, 3 and 5; a monkey from round 3.']]},
- {id:'temples2',title:'Two more climbs',blocks:[
-  ['heading','Water stairs'],
-  ['line','Water covers one price on steps 3 and 7 and slides when somebody climbs there. Behind it lie ruins: a magnifier uses one. From step 7 an arrowhead, a jewel and an idol lead straight to the temple.'],
-  ['heading','Root caves'],
-  ['line','A notebook picks a hidden idol on steps 3 and 5. A magnifier may give an unused idol to a pedestal there for its gift; each pedestal takes one. Step 6 costs an artifact.']]},
- {id:'temples3',title:'Night and day temples',blocks:[
-  ['line','Each is an island of its own: other camps, other trips, another climb.'],
-  ['heading','Night'],
-  ['line','Dark tablets pay like tablets. With one of them and a marker higher up you use an <b>altar</b>: lay an artifact there or use the one that lies there. The most tablets on an altar win its points, but each one costs points at the end.'],
-  ['heading','Day'],
-  ['line','Buy day tiles where your markers stand; two make one more shrine. A <b>way into the rock</b> keeps your magnifier for good, and a lantern climbs from the bottom.']]},
- {id:'signs2',title:'Signs of the new finds',blocks:[
+ {id:'temples2',on:()=>on('climb5'),get title(){return pair('cascade','root','Two more climbs')},get blocks(){return lines([
+  on('cascade')&&['heading','Water stairs'],
+  on('cascade')&&['line','Water covers one price on steps 3 and 7 and slides when somebody climbs there. Behind it lie ruins: a magnifier uses one. From step 7 an arrowhead, a jewel and an idol lead straight to the temple.'],
+  on('root')&&['heading','Root caves'],
+  on('root')&&['line','A notebook picks a hidden idol on steps 3 and 5. A magnifier may give an unused idol to a pedestal there for its gift; each pedestal takes one. Step 6 costs an artifact.']])}},
+ {id:'temples3',on:()=>on('climb7'),get title(){return pair('night','day','Night and day temples')},get blocks(){return lines([
+  ['line','An island of its own: other camps, other trips, another climb.'],
+  on('night')&&['heading','Night'],
+  on('night')&&['line','Dark tablets pay like tablets. With one of them and a marker higher up you use an <b>altar</b>: lay an artifact there or use the one that lies there. The most tablets on an altar win its points, but each one costs points at the end.'],
+  on('day')&&['heading','Day'],
+  on('day')&&['line','Buy day tiles where your markers stand; two make one more shrine. A <b>way into the rock</b> keeps your magnifier for good, and a lantern climbs from the bottom.']])}},
+ {id:'signs2',on:()=>on('x4')||on('x5')||on('x7')||on('lead')||on('lead5'),title:'Signs of the new finds',blocks:[
   ['table',[['Words','Meaning'],['Stall −1','One card of the stall leaves the game.'],['Ready','A used guardian gift works once more.'],['Gift off','Turn down an unused gift as a price.'],['Look 4','Drop up to two of your next four cards, or keep one.'],['See 2','On a discovery this turn, draw two and keep one.'],['0+, 1+, 3+','What you have reached: pick one of those.']]],
   ['line','A gift that says \"instead\" may be used either way.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, words and pictures are ours.'],
   ['line','Cards, places, guardians, idols and helpers do what the published ones do, at the same price and for the same points.'],
-  ['line','Added boxes are in, all off at first: see [[boxes|More for the table]].'],
   ['note','<b>All cards</b>, in Settings, shows every card, guardian and place.']]}];
 GXR.init({key:'vinegrave',title:'Rules',pages:PAGES,drawer:'rulesd',
   colors:{paper:'#fff8e8',ink:'#3a2a1c',soft:'#5c4a3a',line:'#e6d3a8',head:'#24493a',headInk:'#fff3d6',go:'#f2bb3b',goInk:'#3a2a1c',tile:'#f6e6bd'}});

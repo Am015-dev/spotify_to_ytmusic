@@ -2288,7 +2288,7 @@
     },
     {
      "rule": "One idol on deep ruins face up and one down",
-     "change": "day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more",
+     "change": "day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 coins more",
      "kind": "exception",
      "state": "in",
      "test": "x7-test D2",

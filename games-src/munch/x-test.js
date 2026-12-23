@@ -53,7 +53,7 @@ const T=[
 ['Dwarf with a Backpack: two more Big items','start("c");P(0).hire=inst("xc-carrier");return bigCap(P(0))===3'],
 ['A Better Offer takes the rival’s hireling','start("c");P(1).hire=inst("xc-guard");give(0,"xc-offer");go("play",0,{tgt:1});return P(1).hire==null&&G.C[P(0).hire]==="xc-guard"'],
 ['Pond Full of Arms takes the steed, not a level','start("c");wear(0,"xc-pony");applyOp(P(0),["steedOr",2]);const a=P(0).lvl;applyOp(P(0),["steedOr",2]);return a===3&&P(0).eq.length===0&&P(0).lvl===1'],
-['Glue Underfoot: -2 to run once','start("c");applyCurse(P(0),inst("xc-glue"),1);fight(0,"horde");const a=runMod(P(0),G.cb,G.cb.mons[0]);endCombat();return a===-2&&!P(0).curse.length'],
+['Glue Underfoot: -2 to run once','start("c");applyCurse(P(0),inst("xc-glue"),1);fight(0,"horde");const a=runMod(P(0),G.cb,G.cb.mons[0]);endCombat();const kept=P(0).curse.length;fight(0,"xc-knight");die6(6);startRun();return a===-2&&kept===1&&!P(0).curse.length'],
 ['Ranger tames: pays its treasures in cards, no level, no treasure','start("d");cls(0,"xd-ranger");for(const k of ["imp","rooster","mites","slurper","hellmouse"])give(0,k);fight(0,"horde");go("tame",0,{tgt:0});return P(0).lvl===3&&P(0).hand.length===2&&steedB(P(0))===3&&pStr(P(0))===6&&G.phase==="post"&&!checkInvariants().length'],
 ['taming needs enough cards','start("d");cls(0,"xd-ranger");give(0,"imp");fight(0,"horde");return !can("tame",0)'],
 ['a tamed monster replaces the old steed','start("d");cls(0,"xd-ranger");const s=wear(0,"xd-worm");give(0,"rooster");fight(0,"imp");go("tame",0,{tgt:0});return G.dd.includes(s)&&steedB(P(0))===1'],

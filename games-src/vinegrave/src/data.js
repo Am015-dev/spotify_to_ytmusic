@@ -255,7 +255,7 @@
       if (o.bird) return 'the hawk flies one place on';
       if (o.cs) return 'put ' + resText(o.cs) + ' into your case';
       if (o.swa) return 'you may swap an artifact of your shelf with one of the stall';
-      if (o.sn) return 'pay a snack';
+      if (o.sn) return o.at ? 'pay the snack that costs 1 ' + (o.at === 1 ? 'coin' : 'compass') : o.at === 0 ? 'pay the free snack' : 'pay a snack';
       if (o.idf) return 'use the gift of an idol on a hidden place';
       if (o.dbl) return 'if you discover something this turn, draw two ' + (o.dbl === 'site' ? 'places' : 'guardians') + ' and keep one';
       if (o.blind) return 'if you discover something this turn, you may drop a card for good instead of using the idol gift';

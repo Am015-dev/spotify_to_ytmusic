@@ -83,11 +83,21 @@ function refInit() {
     { const Z = V.X7, L7 = S.map(s => s.items.length); into('help', Z.HELPERS, helpItem); into('guards', Z.GUARDS, guardItem); into('ruins', Z.S1.concat(Z.S2), siteItem); into('idols', Z.IDOLS, idolItem); S.forEach((s, i) => s.items.slice(L7[i]).forEach(it => { it.tags = it.tags.map(t => t === 'Leaders box' ? 'Night and day' : t); })); S.find(s => s.id === 'camp').items.push(...['night', 'day'].reduce((a, k) => a.concat(V.CLIMBS[k].CAMP.map(c => ({ id: 's-' + c.id, name: c.name, text: 'Dig: ' + V.siteText(V.SITE[c.id]) + '. Travel: Boot, second space ' + c.b.map(t => V.TNAME[t]).join(' + ') + '.', tags: ['Camp', V.CLIMBS[k].name], meta: V.CLIMBS[k].name, pic: { site: c.id } }))), [])); }
     S.push({ id: 'enc', title: 'Encounters', items: Object.keys(V.ENC).filter(k => V.ENC[k].deck < 6).map(k => { const E = V.ENC[k]; return { id: k, name: E.name, text: 'Now: ' + V.opText(E.l) + '. Or later' + (E.free ? ', free' : '') + ': ' + V.opText(E.r) + '.', tags: ['Encounter', 'Second box'], meta: 'deck ' + E.deck, pic: { enc: k } }; }) }); }
   S.push({ id: 'lead', title: 'Leaders and their cards', items: [].concat(...V.LEADS.concat(V.LEADS5).map(k => { const D = V.LEAD[k]; return [{ id: 'l-' + k, name: D.name, text: D.say + (D.blue.length ? ' Own gift: ' + D.blue.map(V.opText).join('; or: ') + '.' : ''), tags: ['Leader', D.x5 ? 'Second box' : 'Leaders box'], meta: D.ex + (D.ex > 1 ? ' explorers' : ' explorer'), pic: { help: k } }].concat(D.deck.filter(c => V.CARDS[c].lead).map(cardItem).map(it => Object.assign(it, { tags: it.tags.concat(D.name, D.x5 ? 'Second box' : 'Leaders box') }))); })) });
+  GX.beforeShow(id => { if (id === 'refd') GX.refData(refSecs(S)); });
   GX.reference(S, { id: 'refd', title: 'All cards', label: 'Cards', button: false,
     picture: (it, big) => { const w = big ? 170 : 64, P = it.pic;
       if (P.card) return big ? `<div class="refc">${cardHTML(P.card, { big: 1 })}</div>` : `<div style="width:${w}px">${PIC.obj(P.card)}</div>`;
       return `<div style="width:${w}px">${P.enc ? PIC.enc(P.enc) : P.help ? PIC.help(P.help) : P.guard ? PIC.guard(P.guard) : P.site ? PIC.site(P.site) : PIC.idol(P.idol)}</div>`; },
     inGame: it => !!G && it.pic && it.pic.card && (G.row.indexOf(it.pic.card) >= 0 || G.p.some(p => p.hand.concat(p.deck, p.play).indexOf(it.pic.card) >= 0)) });
+}
+// only what lies on the table: a box that is off is not listed (tableHas: rules.js)
+const REFBOX = { 'Leaders box': 'x4', 'Second box': 'x5', 'Night and day': 'x7' }, SWAPPED = { 'c-twin-idols': 0, 'c-twin-idols2': 1, 'h-h-digger': 0, 'h-h-digger2': 1 };
+function refSecs(S) {
+  const led = tableHas('swap'), climb = t => Object.keys(V.CLIMBS).find(k => V.CLIMBS[k].name === t), has = (s, it) => {
+    if (it.id in SWAPPED) return led === !!SWAPPED[it.id]; if (it.id === 'h-h-rusty') return tableHas('lead5');
+    if (s.id === 'lead') return tableHas(it.tags.indexOf('Second box') >= 0 ? 'lead5' : 'lead'); if (s.id === 'enc') return tableHas('x5');
+    return it.tags.every(t => REFBOX[t] ? tableHas(REFBOX[t]) : !climb(t) || tableHas(climb(t))); };
+  return S.map(s => Object.assign({}, s, { items: s.items.filter(it => has(s, it)) })).filter(s => s.items.length);
 }
 UIACT.cards = () => { try { GX.show('refd'); } catch (e) { } };
 function drawers() {

@@ -13,10 +13,15 @@ Sources: shop and catalogue photos of the cards with their full text (23 Dec 202
 | gf_secret | 2022 | 4 | When you get this card, secretly choose another player. If that player wins the game, you win too. |
 
 Notes
-- gf_undead: only once in the game, also when the card is copied or passes to another monster that has used it already. It is a rescue at the moment of falling, before the monster is out; if two such cards apply, the player picks one.
+- gf_undead: only once in the game, also when the card is copied or passes to another monster that has used it already. It is a rescue at the moment of falling, before the monster is out; with Loyal Sidekick on the same monster this card is used first (ours).
 - gf_coach: the extra heart cannot go above the highest number of hearts; if the monster is already full afterwards there is no offer. Your own 1 heart follows the normal rules for hearts from cards (allowed in the city). It does not start itself again.
-- gf_secret: the choice is stored, shown only to its owner, and never sent to other players online before the end. If the chosen player falls, the card does nothing. Winning together is said on the last screen.
+- gf_secret: the choice is shown only to its owner, like the secret powers. With two monsters the card stays in the box (ours): every win would be shared. If the chosen player falls, the card does nothing. Winning together is said on the last screen.
 - gf_team: the offer comes once in each turn of another monster, after the last roll and before the dice count. The roll is a normal roll with the dice the monster chooses.
 
 # The anniversary crate (box x8)
 Its 11 extra power cards are the 11 gift cards of the first year (box x1): the rule book calls them promotional cards with a sign of their own, and a photo of the fan shows the same costs (6, 2, 3, 4, 5, 3, 4, 6, 3, 4, 3) and the first card in full.
+
+## Our readings
+- gf_horde: the 1 energy stops the loss for everybody, not only for you.
+- gf_blood: also for cards bought by a card (from another monster, from the deck or the discard pile).
+- gf_secret: got by another way than buying: you choose at the start of your next turn.

@@ -48,7 +48,7 @@ In many games a journey, look, table or rules-book worker is still busy. Steps 1
 story, look or rules-book files of others; put new rules into the file that owns them (no override layers), new content into new data files.
 
 ## Checks and rules
-Rules tests green, a test for every rule row, 40 computer games per switch and one with all on, one game per expansion by real taps to its end at 402x724 and 2048x1146, old saves load, `python3 scripts/build-all.py <slug>`
+Rules tests green, a test for every rule row, TEST ONCE (playbook 6.13): 40 computer games with all on and 10 per switch, one tapped game per size (an expansion gets its own only when it brings a new kind of touch), old saves load, `python3 scripts/build-all.py <slug>`
 (no --deploy, no --approve-visual). Branch `alex/brave-carson-rbpmlk`; fetch that branch by name and merge before each push; never force-push; `git add` explicit paths only; no AI attribution, no trailers; never deploy;
 a blocked command is never tried another way: do the rest and report it. Red gate at the end: `games-src/scripts/save-work.sh`. End with five report lines in `REVIEWS/publish/<slug>-complete.md`:
 what is in, what is missing and why, what you really played, win rates, what the owner could photograph from his box. Then stop.
