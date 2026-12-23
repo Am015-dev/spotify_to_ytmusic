@@ -637,33 +637,33 @@
 | One title per ship | exception: one title allows a second | in | box-x22-test.js t_mk2 |
 | Own pilot ability | adds: a condition lends ability or skill | in | box-x22-test.js mimic |
 
-### Wave 12 (2017, off: not finished yet): not started
+### Wave 12 (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
-| New pilot cards, Harbinger gunboat | 4 | 0 | missing | LIST |
-| New pilot cards, Stinger heavy | 4 | 0 | missing | LIST |
-| New pilot cards, Cradle shuttle | 4 | 0 | missing | LIST |
-| New title upgrade cards | 5 | 0 | missing | LIST |
-| New cannon upgrade cards | 2 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 2 | 0 | missing | LIST |
-| New mech upgrade cards | 2 | 0 | missing | LIST |
-| New missile upgrade cards | 1 | 0 | missing | LIST |
-| New salvaged mech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 | 3 | in | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 3 | 3 | in | LIST |
+| New pilot cards, Harbinger gunboat | 4 | 4 | in | LIST |
+| New pilot cards, Stinger heavy | 4 | 4 | in | LIST |
+| New pilot cards, Cradle shuttle | 4 | 4 | in | LIST |
+| New title upgrade cards | 5 | 5 | in | LIST |
+| New cannon upgrade cards | 2 | 2 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 2 | 2 | in | LIST |
+| New mech upgrade cards | 2 | 2 | in | LIST |
+| New missile upgrade cards | 1 | 1 | in | LIST |
+| New salvaged mech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Discarded ordnance stays discarded | adds: reload action: flip discarded torpedo/missile cards back, take weapons-disabled | missing |  |
-| No jam on small ships | adds: jam token: removed together with a focus, evade or own lock the ship has or gets | missing |  |
-| Arcs: primary, rear, movable | adds: bullseye arc for some cards | missing: its width is not public in the sources reached |  |
-| Never attack or lock friends | exception: one mech allows both | missing |  |
+| Discarded ordnance stays discarded | adds: reload action: flip discarded torpedo/missile cards back, take weapons-disabled | in | box-x23-test.js reload |
+| No jam on small ships | adds: jam token: removed together with a focus, evade or own lock the ship has or gets | in | box-x23-test.js jam |
+| Arcs: primary, rear, movable | adds: bullseye arc for some cards | in: 15 mm wide, the gap between the front guides, to range 3 | box-x23-test.js lane |
+| Never attack or lock friends | exception: one mech allows both | in | box-x23-test.js u_rogue5 |
 
 ### Wave 13 (2017, off: not finished yet): not started
 
