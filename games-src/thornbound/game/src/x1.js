@@ -9,7 +9,7 @@ const travel=l=>((l>>1)+1)%3*2+(1-(l&1));
 function setup(o){const I=TB.internal,G=I.G;
   if(!o.ferry&&!o.light&&!o.market)return;
   const chips=[0,1,2,3,4,5];I.shuffle(chips);
-  G.x=G.x||{};const X=G.x;X.at=X.at||{};
+  G.x=G.x||{};const X=G.x;X.at=X.at||{};for(const p of ['ferry','light','market'])if(o[p])X[p]=1;
   if(o.ferry)X.at.ferry=chips.shift();
   if(o.light)X.at.light=chips.shift();
   if(o.market){X.at.market=chips.shift();X.mkInf=1;X.mk=[null,null];X.mkV=false;X.li=[0,0,0,0,0,0]}
@@ -33,16 +33,16 @@ function claim(d){const I=TB.internal,G=I.G,X=G.x;
 }
 
 // the Influence on the card, then one Great Road card for the visitor
-function visit(seat){const I=TB.internal,G=I.G,X=G.x;
+function visit(seat,l){const I=TB.internal,G=I.G,X=G.x;
   const n=X.mkInf;X.mkInf=0;I.gainInf(seat,n,'the Walking Market');
-  X.mkV=true;
+  X.mkV=true;I.toll(l);
   const opts=[];G.road.forEach((kc,i)=>{if(kc)opts.push({k:'r'+i,i,kc,label:'Take '+I.kname(kc)})});
   I.askPick(seat,'market','Choose a Kingdom Card from the Great Road for the Walking Market.',opts,'market',{seat});
 }
 
 // a Market space gets the card (kc 17 raises the Hand Size, as on the board)
 function putMk(seat,i,kc){const I=TB.internal,G=I.G;
-  G.x.mk[i]={kc,o:seat};I.lg(I.nm(seat)+' places '+I.kname(kc)+' in the Walking Market.',seat);
+  G.klimbo.splice(G.klimbo.indexOf(kc),1);G.x.mk[i]={kc,o:seat};I.lg(I.nm(seat)+' places '+I.kname(kc)+' in the Walking Market.',seat);
   if(kc===17)I.setHS(seat,G.pl[seat].hs+1);
 }
 
@@ -57,17 +57,17 @@ function winter(){const I=TB.internal,G=I.G,X=G.x;
 function init(){const I=TB.internal;
   I.PICKH.visit=(seat,opt,d)=>{
     if(opt.k==='reward'){I.now('locReward',Object.assign({},d,{plain:true}));return}
-    visit(seat);
+    visit(seat,d.l);
   };
   I.PICKH.market=(seat,opt)=>{const G=I.G,X=G.x;
     const kc=G.road[opt.i];if(!kc)return;
-    G.road[opt.i]=0;I.refillRoad(0);
+    G.road[opt.i]=0;I.refillRoad(0);G.klimbo.push(kc);
     if(I.KCD(kc).place==='board'){
       const free=[0,1].filter(i=>!X.mk[i]);
       if(free.length)putMk(seat,free[0],kc);
       else I.askPick(seat,'marketSlot','Which card does '+I.kname(kc)+' replace in the Walking Market? A replaced card is discarded.',
         [0,1].map(i=>({k:'m'+i,i,label:'Replace '+I.kname(X.mk[i].kc)})),'marketSlot',{seat,kc});
-    }else{G.klimbo.push(kc);I.now('kcBold',{seat,kc,occ:null})}
+    }else{I.now('kcBold',{seat,kc,occ:null})}
   };
   I.PICKH.marketSlot=(seat,opt,d)=>{const G=I.G,X=G.x;
     const old=X.mk[opt.i];X.mk[opt.i]=null;

@@ -558,6 +558,7 @@ function decided(w){
 // Location reward for l: Influence, then the Toll Bridges, then the Location's own effect.
 function loc(l){
   if(gate(l,true))return;
+  if(TB.internal.G.x&&TB.x)TB.x.lying(TB.internal.G.sim.s,l);
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
   const k=I.lt(l);   // the kind of place l: what the Location does
   I.gainInf(s,S.LOC[k][0],I.locName(l));
