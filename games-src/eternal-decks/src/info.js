@@ -51,7 +51,7 @@
       var g = G(), hand = g.seats[U.me].hand, sel = U.sel.map(H.hcard), ms = H.moves().filter(function (m) { return m.t === 'gem' && m.rec === rec; }), n = ED.RECIPES[rec].n, ex = { any2: [[2, 'red'], [6, 'blue']], any3: [[2, 'red'], [6, 'blue'], [4, 'red']], col3: [[2, 'green'], [5, 'green'], [8, 'green']], dif3: [[2, 'red'], [5, 'blue'], [8, 'yellow']], n19: [[9, 'purple']], pair: [[4, 'red'], [4, 'blue']], trip: [[4, 'red'], [4, 'blue'], [4, 'green']], r159: [[1, 'red'], [5, 'blue'], [9, 'yellow']] }[rec], now;
       if (g.used[rec]) now = 'made. Each recipe works once.';
       else if (!ED.gemTargets(g).length) now = g.woke.length ? 'every awake Sleeper already has a Gem.' : 'no Sleeper is awake yet, so no Gem is needed.';
-      else if (sel.length && !ED.recipeOk(rec, sel)) now = 'your picked ' + (sel.length > 1 ? 'cards do' : 'card does') + ' not fit. It needs ' + H.REC_NEED[rec] + '.';
+      else if (sel.length && !ED.recipeFor(g, rec, sel)) now = 'your picked ' + (sel.length > 1 ? 'cards do' : 'card does') + ' not fit. It needs ' + H.REC_NEED[rec] + '.';
       else if (ms.length) now = 'you can make it with ' + list(ms[0].cards.map(H.hcard)) + '. Pick ' + (n > 1 ? 'them' : 'it') + ', then tap this recipe.';
       else now = 'your hand does not fit. It needs ' + H.REC_NEED[rec] + '.';
       return sheet({ name: 'Gem: ' + H.REC_LABEL[rec], html: '<p>For example:</p>' + cards(ex.map(function (x, i) { return { id: 'x' + i, k: 'n', n: x[0], c: [x[1]] }; })), rows: [['', H.REC_HELP[rec] + ' The cards go to the River. The Gem stops the curse of one awake Sleeper.']], now: now });

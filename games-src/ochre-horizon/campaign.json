@@ -293,9 +293,9 @@
      "oceans": 6
     },
     "gens": [
+     15,
      14,
-     13,
-     12
+     13
     ]
    },
    "twist": null,
@@ -448,7 +448,7 @@
     },
     "lead": [
      -6,
-     -2,
+     0,
      3
     ]
    },
@@ -737,8 +737,8 @@
     "aiLevel": "normal",
     "slip": [
      95,
-     62,
-     40
+     55,
+     38
     ]
    },
    "setup": {
@@ -812,9 +812,9 @@
     "personality": "She counts votes before anybody has voted.",
     "aiLevel": "normal",
     "slip": [
-     92,
-     60,
-     35
+     112,
+     78,
+     50
     ]
    },
    "setup": {
@@ -963,8 +963,8 @@
     "aiLevel": "normal",
     "slip": [
      122,
-     88,
-     45
+     62,
+     40
     ]
    },
    "setup": {
@@ -1040,8 +1040,8 @@
     "aiLevel": "normal",
     "slip": [
      70,
-     40,
-     14
+     46,
+     16
     ]
    },
    "setup": {

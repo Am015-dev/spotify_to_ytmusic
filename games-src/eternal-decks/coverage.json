@@ -1082,8 +1082,8 @@
     {
      "what": "Record sheets (story, titles)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -1101,15 +1101,16 @@
      "source": "BOOK"
     },
     {
-     "rule": "M3 Solo story (NOT BUILT): stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box.",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK"
+     "rule": "M3 Solo story: stages A to E in a row with three Clay seats (red Clay One, green Clay Two, yellow Clay Three), all refill to 3, no Brewmother in the box.",
+     "state": "in",
+     "test": "rules-test.js M3",
+     "source": "BOOK",
+     "note": "The price of each growth step: two are published, the others are ours (STAGES.md)"
     },
     {
-     "rule": "M4 Titles and achievements (NOT BUILT): personal gifts and limits, goals for all, a tick sheet.",
-     "state": "missing",
-     "test": "",
+     "rule": "M4 Titles and achievements: personal gifts and limits, goals for all, a tick sheet.",
+     "state": "in",
+     "test": "rules-test.js M4",
      "source": "BOOK"
     }
    ]

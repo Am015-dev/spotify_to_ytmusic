@@ -63,7 +63,7 @@
  "you: And I need to know who was here before us.",
  "marek(flat): Nobody. Ochre was always empty. Everybody says so. | marek!shrug"],
  "won": ["marek: You plant faster than I land. | marek!laugh", "you: Somebody watered the tree again. And I slept right beside it."],
- "close": "marek: One point! I nearly had it. But there was wind.", "lost": "marek: I won? I must tell somebody. Next week, when I get there. | marek!cheer"},
+ "close": "marek: So close! I nearly had it. But there was wind.", "lost": "marek: I won? I must tell somebody. Next week, when I get there. | marek!cheer"},
 "c2": {"foe": "ildi", "bg": "hut", "before": [
  "ildi: An apple tree without water? Sixty percent it does not exist.",
  "you: Professor, you are leaning on it.",

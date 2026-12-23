@@ -7,14 +7,14 @@ async function run(W, H) {
   const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   const tap = async s => { const e = await p.$(s); if (!e) return false; touch ? await e.tap() : await e.click(); return true; };
   await p.goto('file://' + path.join(__dirname, 'meadowfold.html')); await tick(p, 300);
-  await p.evaluate(() => { const b = [...document.querySelectorAll('#start button')].find(x => /Play now/.test(x.textContent)); b.click(); }); await tick(p, 300);
+  await p.evaluate(() => { document.getElementById('goB').click(); }); await tick(p, 300);
   let taps = 0, cardsTaken = 0;
   for (let n = 0; n < 900; n++) {
     const s = await p.evaluate(() => ({ over: G.over, mine: myTurn(), took: G.turn.took, hand: G.turn.hand.length, tookCard: G.turn.tookCard, ms: E.moves().map(m => m.t) }));
     if (s.over) break;
-    if (!s.mine) { await tap('#goOn'); await tick(p, 500); continue; }   // each rival step waits for Continue
+    if (!s.mine) { await tap('#goOn'); await tick(p, 500); continue; }   // the rival plays by itself, one Continue at the end of its turn
     if (s.took < 0) { await tap('.pocket.glow'); taps++; continue; }
-    if (!s.tookCard && s.ms.includes('card') && cardsTaken < 6 && await p.$('#strip .acard.playable')) { await tap('#strip .acard.playable'); await tick(p, 50); if (await tap('#takeB')) cardsTaken++; else await p.evaluate(() => GX.close()); taps++; continue; }
+    if (!s.tookCard && s.ms.includes('card') && cardsTaken < 6 && await p.$('#strip .acard.playable')) { await tap('#strip .acard.playable'); await tick(p, 50); if (await tap('#takeB')) cardsTaken++; else await tap('#strip .acard.sel'); taps++; continue; }
     if (s.hand) { await tap('.htok'); await tap('#map .hx.glow'); taps++; continue; }
     if (s.ms.includes('cube') && await p.$('#strip .acard.ready')) { await tap('#strip .acard.ready'); await tap('#map .hx.glow'); taps++; continue; }
     await tap('#endB'); taps++; await tick(p, 50);
