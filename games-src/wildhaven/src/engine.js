@@ -265,12 +265,12 @@ var WH = (function () {
     if (fl) p.bld.forEach(function (b, i) { if (/^enc/.test(b.type) && b.occ && cellSize(p, b) >= fl.v && b.an.some(function (id) { return CARD[id].cat.indexOf('herb') >= 0; }) && out.indexOf(i) < 0) out.push(i); });
     return out;
   }
-  function animalCost(G, s, a, folder) {
+  function animalCost(G, s, a, folder, e) {   // e: the Animals action being paid (already off the stack then)
     var p = P(G, s), cost = a.cost;
     p.partners.forEach(function (z) { cost -= 3 * a.cont.filter(function (k) { return k === z; }).length; });
     if (hasSp(p, 229) && a.size <= 2) cost -= 3;
     if (hasSp(p, 230) && a.size >= 4) cost -= 4;
-    var act = G.pend[G.pend.length - 1]; if (twist(p, 'tw1') && !(act && act.k === 'animals' && act.seat === s && act.n > 0)) cost -= 2;
+    var act = e || G.pend[G.pend.length - 1]; if (twist(p, 'tw1') && !(act && act.k === 'animals' && act.seat === s && act.n > 0)) cost -= 2;
     return Math.max(0, cost) + (folder || 0);
   }
 
@@ -304,7 +304,7 @@ var WH = (function () {
       brk: 0, brkMax: solo ? 0 : D.breakLen[String(n)], breakBy: null, breaks: 0, tenDone: false, endLeft: -1, endBy: null,
       seats: [], deck: [], disc: [], disp: [], finDeck: [], base: [], played: [], slots: {}, zoosAv: CONTS.slice(), unisAv: ['u1', 'u2', 'u3'],
       pl: [], tasks: {}, don: 0, donBlocked: 0, tiles: {}, soloRound: 0, soloLeft: 0, winner: null, result: null, diff: o.solo || 'normal' };
-    if (o.sets) ['sea', 'guests'].forEach(function (k) { if (o.sets[k]) { G.sets = G.sets || {}; G.sets[k] = 1; } });
+    if (o.sets) ['sea', 'guests', 'maps'].forEach(function (k) { if (o.sets[k]) { G.sets = G.sets || {}; G.sets[k] = 1; } });
     if (o.friendly) G.friendly = true;   // the group plays without attacks: the solo effects instead
     var box = o.box || { cards: D.animals.map(function (a) { return a.id; }).concat(D.sponsors.map(function (x) { return x.id; }), DECK_PROJ), finals: D.finals.map(function (f) { return f.id; }), tiles: D.bonusTiles, proj: BASE_PROJ };
     if (G.sets && G.sets.guests && !o.box) box.cards = box.cards.concat('a651', 's651', 's652');
@@ -751,7 +751,7 @@ var WH = (function () {
     apply: function (G, e, mv) {
       if (mv.t === 'done') { FX.animalsDone(API, G, e); return; }
       var s = e.seat, p = P(G, s), a = CARD[mv.c];
-      var cost = animalCost(G, s, a, mv.from === 'hand' ? 0 : mv.from + 1);
+      var cost = animalCost(G, s, a, mv.from === 'hand' ? 0 : mv.from + 1, e);
       p.money -= cost;
       if (mv.from === 'hand') p.hand.splice(p.hand.indexOf(mv.c), 1); else G.disp[mv.from] = null;
       e.n++; e.left--; if (a.size > 2) e.small = false;
