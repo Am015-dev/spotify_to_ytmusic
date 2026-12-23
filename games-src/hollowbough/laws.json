@@ -1,6 +1,6 @@
 {
  "slug": "hollowbough",
- "commit": "49beea39",
+ "commit": "dbdcb85f",
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -13,29 +13,28 @@
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 762,
+   "median": 724,
    "far": 28,
-   "worst": 1608,
-   "jumps": 52,
+   "worst": 1782,
+   "jumps": 54,
    "scrolled": 0
   },
   "phone": {
-   "touches": 16,
-   "median": 299,
-   "far": 6,
-   "worst": 674,
-   "jumps": 22,
-   "scrolled": 0
+   "touches": 35,
+   "median": 312,
+   "far": 36,
+   "worst": 681,
+   "jumps": 58,
+   "scrolled": 15
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 56,
-  "silent": 31
+  "waits": 70,
+  "silent": 31,
+  "right": 9,
+  "who": "a small model that saw only the ten pictures; wrong: missed the Tap that goes on after the rival (read as not my move)"
  },
- "emptyTouch": 17.9,
- "stopped": [
-  "phone: nothing left to touch after 20 touches"
- ],
+ "emptyTouch": 10,
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
 }

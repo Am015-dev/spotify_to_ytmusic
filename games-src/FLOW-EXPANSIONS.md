@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1125 rows of the box lists need pictures (**FLOW**), 271 are not clear from their name (**?**, the builder decides), 917 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1124 rows of the box lists need pictures (**FLOW**), 269 are not clear from their name (**?**, the builder decides), 1075 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -66,8 +66,8 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | cauldron-fair | The Exchange Rack | x1 |  |  | 3 |  |  |
 | cauldron-fair | The Hedge Aunts | x2 | 11 | 10 token picture, 1 card picture | 4 |  |  |
 | cauldron-fair | The Night Distillers | x3 | 8 | 3 token picture, 3 card picture, 2 board or map | 1 | 11 |  |
-| emberclimb | Crowdfunding extras | x1 | 2 | 1 card picture, 1 board or map |  |  |  |
-| emberclimb | The bosses' climb | x2 | 7 | 3 token picture, 2 board or map, 1 figure (3D source), 1 card picture | 2 |  |  |
+| emberclimb | Crowdfunding extras | x1 | 1 | 1 card picture |  | 9 |  |
+| emberclimb | The bosses' climb | x2 | 7 | 2 person or creature, 2 token picture, 1 figure (3D source), 1 card picture, 1 board or map |  | 149 |  |
 | eternal-decks | Base box: levels, Keys and stage B | base-b | 3 | 3 card picture | 2 |  |  |
 | eternal-decks | Base box: stage C | base-c | 2 | 2 card picture |  |  |  |
 | eternal-decks | Base box: stage D | base-d | 3 | 3 card picture | 3 |  |  |

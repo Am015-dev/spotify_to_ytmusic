@@ -2,17 +2,17 @@
   // Pictures: media/tav-<name>.webp, made by tools/tavern/ (list and meaning: ART-BIBLE.md).
   var TV = UI.TV = {};
   var HAVE = {}; (window.MEDIA_PRESENT || []).forEach(function (s) { if (s.indexOf('tav-') === 0) HAVE[s.slice(4)] = 1; });
-  var url = function (n) { return 'media/tav-' + n + '.webp'; };
+  var url = function (n) { return 'media/' + (/^exp-/.test(n) ? '' : 'tav-') + n + '.webp'; };
   var pic = TV.pic = function (n, cls) { var i = h('img', 'tvp' + (cls ? ' ' + cls : '')); i.src = url(n); i.alt = ''; i.draggable = false; i.decoding = 'sync'; return i; };
   // one thing for each meaning
-  var THING = { atk: 'flint', blk: 'walnut', str: 'nail', weak: 'leaf', vuln: 'acorn', poison: 'mushroom', sleep: 'feather', burn: 'ember', nrg: 'ember', coal: 'spent', gold: 'coin', shiv: 'fishbone', mir: 'bead', cube: 'cup', spikes: 'burr', L: 'amber', F: 'frost', D: 'sloe', w: 'chili', c: 'lavender' };
+  var THING = { gear: XP.gear || XT.FIG.gear, flame: XP.flame || XT.FIG.flame, atk: 'flint', blk: 'walnut', str: 'nail', weak: 'leaf', vuln: 'acorn', poison: 'mushroom', sleep: 'feather', burn: 'ember', nrg: 'ember', coal: 'spent', gold: 'coin', shiv: 'fishbone', mir: 'bead', cube: 'cup', spikes: 'burr', L: 'amber', F: 'frost', D: 'sloe', w: 'chili', c: 'lavender' };
   var REL = { 'relic-ember-brand': 'brand', 'relic-whetstone-ring': 'ring', 'pot-healing-draught': 'heal', 'pot-fire-flask': 'fire', 'icon-remove': 'relic-knife-roll' };
   function wide() { return innerWidth >= 1024 && innerWidth > innerHeight; }
   // a named slot of the game as its thing on the table; card pictures and portraits have none and keep their painting
   function tavPic(stem, o) {
     var n = /^(hero|enemy)-/.test(stem) ? stem.replace(/^\w+-/, '') : stem === 'card-back' ? 'back' : stem === 'icon-energy' ? 'ember' : stem;
     if (/^bg-/.test(stem)) { var bd = backdrop(stem); if (o.cls) bd.className += ' ' + o.cls; return bd; }
-    if (REL[stem]) n = REL[stem]; if (!HAVE[n]) return null;
+    if (REL[stem]) n = REL[stem]; if (XP[stem]) return null; if (!HAVE[n]) n = XT.FIG[n]; if (!HAVE[n]) return null;
     var e = h('div', 'art tva' + (o.cls ? ' ' + o.cls : '')); e.setAttribute('data-stem', stem); e.appendChild(pic(n)); return e;
   }
   function IA(stem, k) { var t = /^(hero|enemy|relic)-/.test(stem) ? 0 : THING[k]; if (!t || !HAVE[t]) { var a = A(stem, ''); if (!a.classList.contains('tva')) a.appendChild(svgIc(k)); return a; } var e = h('div', 'art tva'); e.appendChild(pic(t)); return e; }
@@ -47,7 +47,7 @@
   }
   function num(n) { return h('span', 'tvn', null, [pic('slice'), h('b', '', String(n))]); }   // a slice of birch carries every number
   // a thing with its number; at a touch it says what it is and what it does now, beside itself
-  var IS = { blk: 'Walnut shell', str: 'Horseshoe nails', weak: 'Wilted leaf', vuln: 'Cracked acorn', poison: 'Mushroom cap', spikes: 'Burr', gold: 'Copper coins', w: 'Red pepper', c: 'Lavender', L: 'Amber', F: 'Clear quartz', D: 'Sloe' };
+  var IS = { gear: 'Brass wheel', flame: 'Little flame', blk: 'Walnut shell', str: 'Horseshoe nails', weak: 'Wilted leaf', vuln: 'Cracked acorn', poison: 'Mushroom cap', spikes: 'Burr', gold: 'Copper coins', w: 'Red pepper', c: 'Lavender', L: 'Amber', F: 'Clear quartz', D: 'Sloe' };
   function tok(k, n, name, say) {
     var b = h('button', 'tvt k-' + k, null, [pic(THING[k] || k), n == null ? null : num(n)]), P = [{ k: k, s: 'x', say: name + (n == null ? '' : ' ' + n) + ': ' + say }], ttl = IS[k] || name; b.type = 'button'; b.setAttribute('data-k', k); b.setAttribute('aria-label', name + (n == null ? '' : ' ' + n) + ': ' + say); b.tip = { k: k, t: ttl, say: P[0].say };
     on(b, function () { var en = b.closest('.en'), me = b.closest('.lh[data-ch]'); if (me) return UI.busy ? 0 : chDo(+me.getAttribute('data-ch')); if (en && G().b && G().b.ph === 'p' && (UI.sel === 's' || (G().b.pk && G().b.pk.k === 'foe') || (UI.sel >= 0 && needTarget()))) return onEnemy(+en.getAttribute('data-w').slice(1)); UI.explain(P, ttl, b); });
@@ -60,7 +60,7 @@
     if (hero && o.stance !== 'n') w.appendChild(tok(o.stance === 'w' ? 'w' : 'c', null, o.stance === 'w' ? 'Wrath' : 'Calm', o.stance === 'w' ? 'your hits deal 1 more. You take 1 at the end of the turn.' : 'leaving it gives 2 energy.'));
     if (hero) o.orbs.forEach(function (q, i) { var t = tok(q.k, q.k === 'D' ? E.dark(o) : null, ({ L: 'Lightning', F: 'Frost', D: 'Dark' })[q.k], ({ L: '1 damage each turn. Evoked: 2.', F: '1 Block each turn. Evoked: 1.', D: 'waits. Evoked: ' + E.dark(o) + ' damage.' })[q.k]), pk = G().b && G().b.pk; if (pk && pk.k === 'orb' && G().hs[pk.h] === o && G().b.ph === 'p') { t.classList.add('pick'); t.setAttribute('data-ch', i); t.addEventListener('click', function (e) { e.stopImmediatePropagation(); if (!UI.busy) chDo(i); }, true); } w.appendChild(t); });   // "which orb?": the orb itself is the answer
     if (hero) Object.keys(o.pw).filter(function (k) { return PN[k]; }).forEach(function (k) { w.appendChild(powChip(k)); });
-    if (w.children.length > 4) w.classList.add('many'); return w;
+    if (hero) xtoks(w, o); if (w.children.length > 4) w.classList.add('many'); return w;
   }
   // health: red berries in a row of hollows cut into the wood; an apple is ten berries
   function hpBox(x, hero) {
@@ -88,7 +88,7 @@
   // what belongs to the whole party: the pouch with the relics, the potions, the gold
   function party(g) {
     var w = h('div', 'tvparty'), po = h('div', 'tvpouch', null, [HAVE.pouch ? pic('pouch', 'bag') : null]), r = h('div', 'tvrel'); (g.relics || []).slice().sort(function (x, y) { return (useMove(y) ? 1 : 0) - (useMove(x) ? 1 : 0); }).forEach(function (id) { var R = D.RELICS[id], b = h('button', 'tvr' + (useMove(id) ? ' can' : ''), null, [A('relic-' + id, '', { noph: 1 })]); b.type = 'button'; b.setAttribute('data-r', id); b.setAttribute('aria-label', R.name + ': ' + R.t); on(b, function () { tellRelic(id); }); r.appendChild(b); });
-    po.appendChild(r); w.appendChild(po); var pr = potRow(); pr.querySelectorAll('.pot:not(.full)').forEach(function (n) { n.remove(); }); w.appendChild(pr); w.appendChild(tok('gold', g.gold, 'Gold', 'the pedlar takes it.')); return w;
+    po.appendChild(r); w.appendChild(po); var pr = potRow(); pr.querySelectorAll('.pot:not(.full)').forEach(function (n) { n.remove(); }); w.appendChild(pr); w.appendChild(tok('gold', g.gold, 'Gold', 'the pedlar takes it.')); xkeys(w, g); return w;
   }
   function tag(g) { return h('div', 'tvfloor', (g.acts > 1 ? 'Act ' + g.act + ' · ' : '') + 'Floor ' + Math.max(1, g.floor || 0) + '/' + ((g.F || 9) + 1)); }
   function line() { var n = h('div', 'w7now'); n.setAttribute('role', 'status'); n.setAttribute('aria-live', 'polite'); return n; }
@@ -178,7 +178,7 @@
   // catch up: at the start of act 2 or later a new hero may join
   function joinBar(tools, g) {
     var bar = h('div', 'seg tvjoin'); bar.id = 'join'; bar.appendChild(h('b', '', 'Join:'));
-    ['w', 's', 'a', 'm'].forEach(function (k) { if (g.hs.some(function (x) { return x.k === k; })) return; var b = on(h('button', 'on', D.H[k].name.split(' ')[0]), function () { E.performMove({ t: 'join', k: k }); render(); }); b.setAttribute('data-join', k); bar.appendChild(b); }); tools.appendChild(bar);
+    heroList(g.xt).forEach(function (k) { if (g.hs.some(function (x) { return x.k === k; })) return; var b = on(h('button', 'on', D.H[k].name.split(' ')[0]), function () { E.performMove({ t: 'join', k: k }); render(); }); b.setAttribute('data-join', k); bar.appendChild(b); }); tools.appendChild(bar);
   }
   function mapScr() {
     var g = G(), m = h('div', 'tv'), W = wide(), rc = E.reachable(), F = g.F || 9; hud(); m.id = 'map'; m.setAttribute('data-board', '1'); m.appendChild(backdrop()); m.appendChild(party(g)); m.appendChild(tag(g)); m.appendChild(line()); var hide = h('div', 'hide', null, [pic(W ? 'leatherw' : 'leathert', 'skin')]), inn = h('div', 'in'), cv, ck; hide.appendChild(inn); m.appendChild(hide); app.appendChild(m);

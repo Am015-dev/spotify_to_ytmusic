@@ -221,6 +221,17 @@ const PAGES=[
   ['line','Lure it: 1 food and a gather job on a land next to it. Nobody gathers where it is.'],
   ['line','Everyone starts with 5 life lost. No skills, no own inventions. A gather job gives 2. Tidying only lifts morale. Threats do nothing.'],
   ['line','A secret spell throws any die again, twice.']]),
+ scen('survey1','Ten Days of Collecting',[
+  ['example',goal('survey1'),'Survey Ship, first island. 10 days. The goal of 16 points is ours.'],
+  ['line','On the evening of day 10 we need 16 points: a plant 5, a rare animal 5, a chest set 4, a fossil 1.'],
+  ['line','<b>Plants</b> grow on totem lands. An explore job, and we need the Pot. Each plant brings a trouble, then waits like a morning card.'],
+  ['line','<b>Rare animals</b> live on land with animal signs. 2 pawns, an empty cage and a fight with an unknown animal. No food, no fur.'],
+  ['line','<b>Fossils</b>: a gather job on hills or mountains, also under our camp.']]),
+ scen('survey1b','The Naturalist and the chests',[
+  ['row',()=>XFACE('naturalist'),'The Naturalist','Comes along with 1 pawn. Eats and sleeps like us, but costs do not rise. If the Naturalist dies, we lose.'],
+  ['line','<b>Chests</b> (3 wood): 1 pawn puts up to 2 of 3 on wood, fishing and bird spots. Those spots give nothing any more. With all three kinds, each book card fills a set.'],
+  ['line','<b>Cages</b> (rope, 2 wood): two each time, never more than 4 empty ones.'],
+  ['line','Rain from day 5, animals from day 8, a storm on day 10.']]),
  {id:'mystery',title:'Mystery cards',blocks:[
   ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
   ['step','Turn cards until one counts. A trap or creature strikes at once.'],
@@ -237,7 +248,7 @@ const PAGES=[
   ['line','Four castaways: Carpenter, Cook, Explorer and Soldier. Tap Goal, then <b>All cards</b>, to see everything, with search.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card text and art are ours. Rules and numbers follow a published co-operative survival board game.'],
-  ['line','Six scenarios, and more in the Driftwood Box. Sheet 7 is a licensed bonus and is not offered.'],
+  ['line','Six scenarios, and more in the Driftwood Box and the Survey Ship. Sheet 7 is a licensed bonus and is not offered.'],
   ['line','You pick who plays under <b>Change</b>. The Soldier is of less use with one or two castaways.'],
   ['line','Healing and moving camp at night are offered to you then.']]}];
 GXR.init({key:'shipwreck-isle',title:'Rules',pages:()=>PAGES.map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.x||mixOn(b.x))})),opens:'[data-open="rules"]',onClose:()=>{if(typeof G!=='undefined'&&G)schedule()},

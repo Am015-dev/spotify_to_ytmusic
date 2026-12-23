@@ -68,8 +68,8 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 8 of 10 | 18 of 18 | 0 | 1 | 0 | 1 | incomplete |
 | emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
-| emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
-| emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
+| emberclimb | Crowdfunding extras | 0 of 9 | 0 of 3 | 0 | 11 | 0 | 1 | not started |
+| emberclimb | The bosses' climb | 0 of 9 | 3 of 10 | 0 | 15 | 0 | 1 | incomplete |
 | eternal-decks | Base box: common rules and stage A | 11 of 11 | 56 of 56 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: levels, Keys and stage B | 5 of 5 | 22 of 22 | 0 | 0 | 0 | 0 | complete |
 | eternal-decks | Base box: stage C | 2 of 2 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
@@ -172,7 +172,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
-| shipwreck-isle | The Survey Ship | 5 of 20 | 9 of 29 | 0 | 0 | 34 | 1 | incomplete |
+| shipwreck-isle | The Survey Ship | 7 of 20 | 12 of 29 | 5 | 1 | 24 | 0 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |

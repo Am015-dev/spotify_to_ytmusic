@@ -1,5 +1,12 @@
 # Emberclimb handoff (W332, branch shelf/W332-emberclimb)
 
+## 23 Dec 2026, evening: engine split, both extras in (read this first)
+- **Engine:** `engine.js` (14 KB) holds helpers, moves and exports; the subjects are `engine-text / setup / combat / ops / round / play / rooms / modes / screen / extras.js`, put in by build.py at their `/*PART:..*/` marks. The split itself changed no line of the joined code.
+- **Extras:** rules and sources `EXPANSION-RULES.md`; data `src/extras.js`; rules `src/engine-extras.js`; screens `src/ui-extras.js`, `src/extras.css`. `G.xt` = the boxes of this climb (absent = base box), `G.giver` = the Giver's climb. Every card function, face, boss and token rule is ours: when the real ones are published, change `src/extras.js`.
+- **Switches:** `ec-extras1` in the browser store, on for everybody the first time. First game, lessons and story never pass extras.
+- **Tests:** `extras-test.js` (one check per rule row, 130 games, 40 with random touches; X1 compares with fingerprints of the old engine in `extras-golden.json`: a wanted change of a base rule needs new ones, `--print core.js`).
+- **Pictures:** 158 prompts in `next-wave/flow-2d/emberclimb/prompts-exp-*`; `media/exp-<box>-<name>.webp` is shown as soon as it is there, until then borrowed pictures.
+
 ## 23 Dec 2026: base box complete, monk repaired, eye paths (read this first)
 - **Base box:** `coverage.json` 183 rows in, 6 ours, 1 not public, 0 part. Sources, every fault found and what is ours: `rules-notes.md`. The two later boxes (x1, x2) are only counted, nothing of them is built or offered.
 - **Engine:** what a card sets off waits until the card is done (`cardFrame`, `after`); a copy is a card of its own with its own target; end of turn = `endAll` (orbs and powers, Poison, then Wrath and Burn). `engine.js` is cut: `engine-modes.js` and `engine-screen.js` are put in by build.py at their `/*PART:..*/` marks. `engine.js` may not pass 120 KB (guard.py): new code goes into a part file.
