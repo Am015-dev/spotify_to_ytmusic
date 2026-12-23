@@ -21,11 +21,11 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | The wyrm and the lady | 7 of 7 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | River (second set) | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Watch keeps and hostages | 2 of 3 | 5 of 6 | 1 | 1 | 0 | 0 | incomplete |
-| rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 1 of 1 | 0 | 1 | 0 | 1 | incomplete |
 | rampart-and-vine | Abbeys and reeves | 5 of 5 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines and heretics | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 1 of 4 | 1 of 2 | 2 | 0 | 2 | 0 | incomplete |
-| rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | The fair and the sling | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Wheel of luck (stand-alone set) | 4 of 4 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Underpasses (magazine set) | 2 of 2 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Spans, keeps and market auctions | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
@@ -49,7 +49,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Famous monasteries (first country set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Famous monasteries (second country set) | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
-| rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | City festival promo | 1 of 1 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | rampart-and-vine | Lookout towers | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | The big tent | 12 of 12 | 9 of 9 | 0 | 0 | 0 | 0 | complete |
@@ -60,7 +60,7 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Peasant risings | 4 of 4 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Gift cards | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | rampart-and-vine | Way markers | 1 of 1 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Wagers | 0 of 2 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
 | rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
 | rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | cauldron-fair | The base game | 28 of 30 | 28 of 29 | 0 | 2 | 0 | 1 | incomplete |
