@@ -402,6 +402,38 @@ test('first Spring: Bramble bids a seed, places 3 face-down cards and a Herald; 
   }
 });
 
+// ---- Placing cards in turn order: the Bramble and the player place one seat after the other
+
+// A Spring placing step with the Bramble (seat 1) and one player (seat 0) holding three cards.
+function placeOrderScene(order){
+  const G=scene();
+  G.sim.cw=3;               // Regions 0,1,2
+  G.pl[1].deck=[100,109,105];
+  G.pl[0].hand=[0,1,2];
+  G.order=order;
+  TB.test.run(G,[['placeCards',{}]]);
+  return G;
+}
+
+test('PLACE ORDER first: the Bramble places before the player is asked',()=>{
+  const G=placeOrderScene([1,0]);
+  const p=TB.pending(G);
+  ok(p&&p.kind==='place'&&p.seats.includes(0),'player is asked to place');
+  for(let r=0;r<3;r++)eq(G.reg[r].down.filter(id=>I.own(id)===1).length,1,'Bramble card in Region '+r);
+  const tiers=TB.stripView(G,0).sim.tiers.down;
+  eq(tiers.length,3,'three Regions');
+  for(const a of tiers)eq(a.length,1,'one tier per Region');
+});
+
+test('PLACE ORDER last: the player is asked before the Bramble places',()=>{
+  const G=placeOrderScene([0,1]);
+  const p=TB.pending(G);
+  ok(p&&p.kind==='place'&&p.seats.includes(0),'player is asked to place');
+  eq(G.reg.map(R=>R.down.filter(id=>I.own(id)===1).length),[0,0,0],'Bramble has no card yet');
+  for(let i=0;i<3;i++)TB.test.answer(G,0,m=>m.t==='place');
+  eq(TB.stripView(G,0).sim.tiers.down.map(a=>a.length),[1,1,1],'one tier per Region after the player placed three');
+});
+
 // ---- Summer, Autumn, Winter, Cleanup: hand-built scenes with the engine hooks stubbed
 
 // Installs recording stubs on TB.internal for the duration of fn, then restores the originals.
@@ -729,7 +761,7 @@ test('autumn: Ram, Governing, Secrets, Oaths and 1 Lore in order',()=>{
   stubbed((G)=>{
     board(G);const P=player(G,{herald:-1});
     G.sim.cw=3;G.sim.co={relics:0,secrets:0,oaths:0};
-    solo.autumn();
+    solo.autumn();I.AG.solGovern();
     eq(G.sim.co.secrets,1,'governed');
     eq(P.lore,1,'Lore');
   });
@@ -743,7 +775,7 @@ test('menu: day and autumn steps call the matching procedures',()=>{
     G.clash.cards={1:[119]};
     solo.menu({step:'day',restrict:[]},G);
     eq(G.sim.main,0,'day with empty restrict does nothing');
-    solo.menu({step:'autumn'},G);
+    solo.menu({step:'autumn'},G);I.AG.solGovern();
     eq(P.lore,1,'autumn ran');
   });
 });

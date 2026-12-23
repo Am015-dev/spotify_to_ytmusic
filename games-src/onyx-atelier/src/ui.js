@@ -58,7 +58,7 @@ var UI = (function () {
   // ---------- The Glassworks: the workshop cards (mark on top, cost below; on a large one also the piece of glass)
   function glassOn() { return LS('oa_glass') === '1'; }
   function workMark(s) { var cut = { dye: 2, mix: 1, deep: 3, milk: 1 }[s.k]; return cut ? '<b class="cut">\u2212' + cut + '</b>' + OART.gm(s.a || (s.k === 'milk' ? 'p' : 'x')) : OART.icon('wk-' + s.k); }
-  function workHtml(id) { var s = E.SHOP[id], h = '<span class="hd">' + workMark(s) + '</span>' + OART.ware(s.k in { dye: 1, mix: 1, deep: 1, milk: 1 } ? 0 : s.k in { court: 1, night: 1, hook: 1, spy: 1 } ? 1 : 2, s.a) + '<span class="cost">'; ['v', 'w', 'u', 'g', 'r', 'k', 'p', 'o'].forEach(function (k) { if (s.c[k]) h += cost(k, s.c[k]); }); return h + '</span>'; }
+  function workHtml(id) { var s = E.SHOP[id], h = '<span class="hd">' + workMark(s) + '</span>' + OART.work(s, s.k in { dye: 1, mix: 1, deep: 1, milk: 1 } ? 0 : s.k in { court: 1, night: 1, hook: 1, spy: 1 } ? 1 : 2, s.a) + '<span class="cost">'; ['v', 'w', 'u', 'g', 'r', 'k', 'p', 'o'].forEach(function (k) { if (s.c[k]) h += cost(k, s.c[k]); }); return h + '</span>'; }
   function workWords(id) { var s = E.SHOP[id], w = OG.WHAT[s.k]; return [w[0], w[1].replace('{a}', { r: 'Rubies', k: 'Onyx' }[s.a] || NAME[s.a] + 's')]; }
   function workRow(id, tail) { var w = workWords(id); return '<div class="card work">' + workHtml(id) + '</div><span class="wt"><b>' + E.SHOP[id].n + '</b><i>' + w[0] + '</i>' + w[1] + (tail || '') + '</span>'; }
   function costWords(pay, gold) { var a = []; Object.keys(pay).forEach(function (k) { a.push(pay[k] + ' ' + NAME[k]); }); if (gold) a.push(gold + ' Gold'); return a.length ? a.join(', ') : 'nothing'; }
@@ -138,7 +138,7 @@ var UI = (function () {
         h += '<button class="' + cls + '" data-l="' + l + '" data-i="' + i + '" data-id="' + id + '" aria-label="' + esc(cardLabel(id)) + '">' + cardHtml(id) + '</button>';
       });
       if (g.x2 && l === 2) h += '<span class="wks" aria-label="Workshop cards for sale">' + g.shop.map(function (id, i) { return id === null ? '<div class="card work empty"></div>' : '<button class="card work' + (shop[i] || '') + '" data-shop="' + i + '" aria-label="' + E.SHOP[id].n + '. ' + workWords(id).join(': ') + '">' + workHtml(id) + '</button>'; }).join('') + '</span>';
-      if (g.x2 && l === 1) h += '<button class="card back wback' + (g.shopDeck.length ? '' : ' none') + (shop.d || '') + '" data-shopdeck="1" aria-label="Workshop deck, ' + g.shopDeck.length + ' left">' + OART.icon('wk-back') + '<span class="left">' + g.shopDeck.length + '</span></button>';
+      if (g.x2 && l === 1) h += '<button class="card back wback' + (g.shopDeck.length ? '' : ' none') + (shop.d || '') + '" data-shopdeck="1" aria-label="Workshop deck, ' + g.shopDeck.length + ' left">' + (window.gxExp && gxExp('workshop-back') ? '<img alt="" src="' + gxExp('workshop-back') + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">' : OART.icon('wk-back')) + '<span class="left">' + g.shopDeck.length + '</span></button>';
       h += '</div>';
     }
     el.innerHTML = h; markAll();

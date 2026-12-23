@@ -29,6 +29,7 @@ function openAsk() {
   $('#sheet').querySelectorAll('[data-ask]').forEach(function (b) { b.onclick = function () { closeSheet(); move({ t: 'suggest', i: +b.getAttribute('data-ask') }); }; });
 }
 function winnerLine(w) {
+  if (lone() && G.lone.mode === 'third') return w === G.np ? 'Nemo wins' : null;
   if (!teamed()) return null; var m = mateOf(w);
   return UI.mode !== 'hot' && (w === 0 || m === 0) ? 'Your team wins!' : G.pl[w].name + ' and ' + G.pl[m].name + ' win' + (UI.mode === 'hot' ? '!' : '');
 }

@@ -8,7 +8,7 @@
 'use strict';
 const HB = g.HB = g.HB || {};
 const DATA = HB.DATA || (typeof require === 'function' ? require('./data.js') : null);
-if (!HB.EXTRA && typeof require === 'function') require('./data-water.js');
+if (!HB.EXTRA && typeof require === 'function') ['water', 'ridge', 'fair', 'rails', 'fog'].forEach(b => require('./data-' + b + '.js'));   // same order as in build.py: it fixes the card ids
 const RES = ['twig', 'resin', 'pebble', 'berry'];
 const HAND = 8, CITY = 15;
 let G = null;
@@ -192,7 +192,8 @@ function grimScore() {
   const gr = G.grim; let n = 0, cards = 0, purple = 0;
   for (const id of gr.city) { const c = def(id); cards++; n += c.color === 'purple' ? 3 : 2; if (c.color === 'purple') purple++; }
   let basic = 0; for (const e of G.bev) if (e.o === 'G') basic++;
-  const per = gr.diff === 1 ? 3 : 6; let sp = 0; for (const e of G.sev) if (e.o < 0 || e.o == null) sp++;
+  const per = gr.calm ? 0 : gr.diff === 1 ? 3 : 6; let sp = 0;   // calm: a stop of the journey where open special goals count for nobody
+  for (const e of G.sev) if (e.o < 0 || e.o == null) sp++;
   const jr = gr.ji >= 0 ? DATA.journey[gr.ji].points : 0;
   return { total: n + 3 * basic + per * sp + jr + gr.pts, cards, cardPts: n, basic: 3 * basic, special: per * sp, journey: jr, tokens: gr.pts };
 }
@@ -477,7 +478,7 @@ H.endTurn = d => {
   finish();
 };
 function finish() {
-  if (G.grim) grimClaimBasic();
+  if (G.grim) { grimClaimBasic(); boxes('grimEnd'); }
   const sc = G.players.map(p => scoreOf(p.seat));
   const over = { scores: sc };
   if (G.grim) {
@@ -498,7 +499,7 @@ function placeAt(seat, loc) {
   if (pl.k === 'journey') pl.perm = true;
   if (pl.k === 'dest') { const kk = key(pl.c); if (kk === 'mossgrave_glade' || kk === 'quietstone_cloister') pl.perm = true; }
   p.dep.push(pl);
-  now('locFx', { seat, loc: pl });
+  now('locFx', { seat, loc: pl }); if (G.x) now('boxHook', { fn: 'placed', seat, loc: pl });
 }
 H.locFx = d => {
   const s = d.seat, l = d.loc;
@@ -670,8 +671,9 @@ H.place = d => {
   placeInCity(s, id);
   lg(p.name + ' adds ' + cn(id) + ' to their city.');
   now('onPlay', { seat: s, id });
-  now('afterPlay', { seat: s, id, own: true });
+  now('afterPlay', { seat: s, id, own: true }); if (G.x) now('boxHook', { fn: 'played', seat: s, id });
 };
+H.boxHook = d => boxes(d.fn, d);   // tells the add-on boxes that a worker stands or a card lies
 H.grimRemove = d => { const gr = G.grim, i = gr.city.indexOf(d.id); if (i >= 0) { gr.city.splice(i, 1); G.discard.push(d.id); } };
 H.foolDo = d => {
   const t = d.to; G.limbo.splice(G.limbo.indexOf(d.id), 1); use('fx:fool');
@@ -1140,7 +1142,7 @@ Object.assign(HB, {
   cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, NALL, inPlay, BOX, HAND, CITY, RES, SEASONS,
   cityCount: (g, seat) => withG(g, () => cityCount(P(seat))),
   // internals the AI and tests use
-  _: { withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
+  _: { rn, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, activateProduction, removeFromCity, getG: () => G },
 });
 if (typeof module === 'object' && module.exports) module.exports = HB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

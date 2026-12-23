@@ -3,7 +3,7 @@
  "ratio": "1:1",
  "flow_aspect": "1:1",
  "style": "Art deco jeweller workshop illustration, rich black and midnight ground with fine gold line work, glossy faceted jewel colours, soft lamp glow, clean simple shapes. No text, no letters, no numbers, no logos.",
- "wired": false,
+ "wired": true,
  "cards": [
   [
    "exp-x2-token-glass",

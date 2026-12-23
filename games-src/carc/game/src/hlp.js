@@ -56,11 +56,11 @@ const HLP_RULES=[
  {phase:'figx',title:'Only with your own',text:'Both need your own follower on that same road, town or field first.',pic:()=>hpics([['meeple','Yours'],['mason','Mason']])},
  {phase:'nofig',title:'Nothing free',text:'Every road, town and field on this tile already has a follower. Tap Skip.',pic:()=>hpics([['lock'],'>',['skip','Skip']])},
  {phase:'nofig',title:'Followers come back',text:'Close a feature and its followers return. You start with seven.',pic:()=>hpics([['meeple','Waiting'],'>',['home','Home']])},
- {title:'House rules',text:'The first player always starts. A mason’s extra turn counts even if that tile finishes the road or town.',pic:()=>hpics([['tap','Seat 1 starts']])}
+ {title:'House rules',text:'Who starts is drawn. A mason’s extra turn counts even if that tile finishes the road or town.',pic:()=>hpics([['tap','Starter drawn']])}
 ];
 // ---------------------------------------------------------------- the advice: the normal computer's own pick
 const HLPS={key:'',plan:null};
-function hlpPlan(){if(!G||G.over||!G.cur||UI.sim||!myTurn())return null;const s=G.cur.p;
+function hlpPlan(){if(!G||G.over||!G.cur||UI.sim||!myTurn()||G.step==='pre'||G.step==='cart')return null;const s=G.cur.p;
   if(G.step==='place'){const k=G.turn+':'+G.order.length+':'+G.cur.t;if(HLPS.key!==k){HLPS.key=k;HLPS.plan=null;try{HLPS.plan=aiPlan(s,'normal')}catch(e){}}
     const pl=HLPS.plan;if(!pl||!isLegal(pl.place,s))return null;return {kind:'place',move:pl.place,why:hlpWhyPlace(pl,s)}}
   if(G.step==='fig'){let m=null;try{m=bestFigNow(s,'normal')}catch(e){}if(!m||!isLegal(m,s))return null;return {kind:'fig',move:m,why:hlpWhyFig(m,s)}}
@@ -73,8 +73,8 @@ function hlpWhyPlace(pl,s){for(const w of pl.why||[]){
   if(pl.bonus)return 'Your mason earns an extra turn here.';
   if(pl.figOpt)return `A good spot to claim a ${FEAT[pl.figOpt.g.ty]}.`;
   return 'A safe spot. It keeps your choices open.'}
-function hlpWhyFig(m,s){if(m.act==='skip')return 'Nothing here is worth a follower. Skip.';if(m.act==='abb')return 'Call the abbot home: little more can come there, and he is free for the next garden.';
-  if(m.act==='gate')return 'Step through the gate to a free place.';if(m.act==='lady')return 'Send this rival knight home.';if(m.act==='spr')return 'The sprite brings 1 point a turn and keeps the wyrm away.';
+function hlpWhyFig(m,s){if(m.act==='skip')return 'Nothing here is worth a follower. Skip.';if(m.k==='may')return 'Your reeve counts the banners of this town.';if(m.k==='car')return 'Your cart claims it and drives on later.';if(m.act==='barn')return 'A granary pays 4 for each finished town here.';if(m.act==='abb')return 'Call the abbot home: little more can come there, and he is free for the next garden.';
+  if(m.act==='gate')return 'Step through the gate to a free place.';if(m.act==='lady')return 'Send this rival knight home.';if(m.act==='spr')return 'The sprite brings 1 point a turn and keeps the wyrm away.';if(m.act==='tower')return 'A floor here reaches a rival follower.';if(m.act==='top')return 'He closes this tower.';
   const ty=TSEG[G.tiles[G.cur.k].t][m.l].ty;
   if(m.k==='abb')return `Your abbot here: 9 points when eight tiles surround the ${FEAT[ty]}.`;
   if(m.k==='bld')return 'Mason here: each tile that grows it gives an extra turn.';
@@ -91,6 +91,7 @@ function hlpSuggest(){const h=hlpPlan();if(!h)return null;const m=h.move;
   if(UI.tw)zoomTile(G.cur.k,false);
   if(m.act==='skip')return {target:()=>$('#hskip'),why:h.why};if(m.act==='abb')return {target:()=>$('#habb'),why:h.why};
   if(['gate','lady','spr'].includes(m.act)){holdFig(m.act==='gate'?m.k:m.act);const hit=q=>q.isConnected&&q._m.act===m.act&&q._m.s===m.s;return (UI.figs||[]).some(hit)?{target:()=>(UI.figs||[]).find(hit)||null,why:h.why}:null}
+  if(m.act==='tower'||m.act==='top'){holdFig(m.act);const hit=q=>q.isConnected&&q._m.act===m.act&&q._m.q===m.q;return (UI.figs||[]).some(hit)?{target:()=>(UI.figs||[]).find(hit)||null,why:h.why}:{target:()=>$(`#hand button[data-k="${m.act}"]`),why:h.why}}
   holdFig(m.k);if(!(UI.figs||[]).some(b=>b._m.k===m.k&&b._m.l===m.l))return null;
   return {target:()=>(UI.figs||[]).find(b=>b.isConnected&&b._m.k===m.k&&b._m.l===m.l)||null,why:h.why}}
 // ---------------------------------------------------------------- wiring

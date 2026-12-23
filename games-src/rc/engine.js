@@ -28,6 +28,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
     tok:{build:{},gather:{},explore:{},camp:{},hunt:{},special:{}},wx:{rain:0,snow:0,storm:0,animals:0},wxEarly:null,night:{food:0,wound:0,marks:{}},prod:{},beastStr:0,cost:{shelter:0,roof:0,pal:0,weapon:0},
     plan:{acts:[],nextId:1,disc:{}},round0:{},noMix:false,sc:{},stats:{explored:1,built:0,fights:0,wounds:0},mode:o.mode||'solo'};
   if(o.x&&Object.keys(o.x).some(k=>o.x[k]))G.x=Object.fromEntries(Object.keys(o.x).filter(k=>o.x[k]&&(XPARTS[k]||k==='hdog'||k==='crew'&&XCREW[o.x[k]])).map(k=>[k,o.x[k]]));   // parts of the added boxes; a game without them has no G.x at all
+  if(G.x)for(const k of Object.keys(G.x).filter(k=>(XPARTS[k]||{}).b==='crew').slice(2))delete G.x[k];   // the book never gives more than two of the ship's crew
   const np=keys.length;G.np=np;
   keys.forEach((k,i)=>G.chars.push({i,k,nm:CHARS[k].n,w:0,det:0,dead:false,used:{},sp:{},cov:[],human:o.humans?!!o.humans[i]:(o.mode==='ai'?false:true),lv:(LVMIX&&LVMIX[i])||'normal',pawnMinus:0,only:null,noSkills:false,out:null,rr:0,rrNext:0,pmNext:0}));
   if(o.friday!=null?o.friday:np<=2)G.fri={w:0,det:0,dead:false};

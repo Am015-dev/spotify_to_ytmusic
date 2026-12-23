@@ -41,4 +41,10 @@
     setup: function () { begin({ seed: 3 }); UI.forceEnd(); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [{ kind: 'visible', sel: '#again', name: 'Play again' }, { kind: 'visible', sel: '#rs .hbig', name: 'big score' }, { kind: 'visible', sel: '#rs .hl li', name: 'a highlight' }, { kind: 'visible', sel: '#rs details summary', name: 'Details toggle' }, { kind: 'visible', sel: '#titleB', name: 'Menu' }]
   });
+  GXS.add({
+    id: 'vb-x8', name: 'Add-on: a crate hits its road space', ask: 'Sell the crates: one pays a reward', seed: 4, when: booted,
+    setup: function () { begin({ seed: 4, box: { x8: 1 } }); var p = G.P[0]; G.order = [0, 1]; G.ti = 0; p.road = [1, 5, 0, 2, 3]; p.goods = { 6: 2 }; p.dice = [6, 1]; p.used = [false, false]; render(); return new Promise(function (r) { setTimeout(r, 300); }); },
+    checks: [{ kind: 'visible', sel: '#roadB .rsp.next', name: 'the next road space' },
+      { kind: 'play', name: 'sell and hit', snap: function () { return G.P[0].vp; }, steps: [{ sel: '#die-0' }, { sel: '#gd-6', after: 200 }], idle: function () { return !UI.busy; }, verify: function (b, a) { return a === b + 8 || 'points ' + b + ' -> ' + a; } }]
+  });
 })();

@@ -39,11 +39,15 @@ function aiRuleVal(G, s) { // value of the stop rules for seat s (points as butt
   if (R.finish && rx.fin == null && G.pos[s] > G.pos[1 - s]) v += R.finish * .3 * Math.pow(G.pos[s] / SW.TRACK, 2);
   return v;
 }
-function aiVal(G, s, hq, st) { // value of a position for seat s (higher is better), hq = holes quality of s's board (cached); st = style name or null
+function aiFive(G, s) { // the small ribbon: a fourth patch to choose from is worth about 5 buttons at the start, less as time runs out
+  if (G.five === undefined || G.five !== null && G.five !== s) return 0; var left = 1 - G.pos[s] / SW.TRACK; if (G.five === s) return 5 * left; var b = G.board[s], best = 0;
+  for (var y = 0; y < 5; y++) for (var x = 0; x < 5; x++) { var n = 0; for (var i = 0; i < 25; i++) if (b[(y + (i / 5 | 0)) * 9 + x + i % 5] !== -1) n++; if (n > best) best = n; } return 4 * left * Math.pow(best / 25, 3);
+}
+function aiVal(G, s, hq, st) { if (G.solo && s === 1) return swSoloScore(G).total; // value of a position for seat s (higher is better), hq = holes quality of s's board (cached); st = style name or null
   var W = AI_W, R = SW.TRACK - G.pos[s], empty = swEmpty(G.board[s]), filled = 81 - empty;
   var canFill = Math.min(empty, R * 2.2 + 4); // cells we can still plausibly fill in the time left
   var wInc = W.inc * (st === 'rich' ? 1.35 : 1), wHoles = W.holes * (st === 'tidy' ? 1.5 : 1);
-  return G.btn[s] + (G.bonus === s ? 7 : 0) - (empty - 0) * 2 * 0 + filled * W.fill + G.inc[s] * aiIncSpots(G.pos[s]) * wInc + hq * wHoles * 1 + R * W.tv * (R / 53) - (empty > canFill ? (empty - canFill) * 1 : 0) * 0 + (AI_RV ? aiRuleVal(G, s) : 0);
+  return G.btn[s] + (G.bonus === s ? 7 : 0) - (empty - 0) * 2 * 0 + filled * W.fill + G.inc[s] * aiIncSpots(G.pos[s]) * wInc + hq * wHoles * 1 + R * W.tv * (R / 53) - (empty > canFill ? (empty - canFill) * 1 : 0) * 0 + (AI_RV ? aiRuleVal(G, s) : 0) + aiFive(G, s);
 }
 function aiStyleBuy(st, p) { // style term for buying patch p (move value); 0 for no style
   if (st === 'big') return p.n >= 6 ? 1.5 : 0; // likes big patches
@@ -78,7 +82,7 @@ function aiPick(G, L, rnd, s) { // skill object: noise, grab, rival reply weight
   if (!cands.length) return { t: 'adv' };
   if (n > 0) cands.forEach(function (c) { c.v += (rnd() - .5) * n; });
   if (g > 0 && rnd() < g) { var b = cands.find(function (c) { return c.m.t === 'buy'; }); if (b) return b.m; }
-  if (r > 0) cands.forEach(function (c) { // two-ply: the rival's best reply, weight r
+  if (r > 0 && !G.solo) cands.forEach(function (c) { // two-ply: the rival's best reply, weight r
     if (c.C.over || c.C.pend) return; var o = swWho(c.C), best = 0; if (o === s) return;
     swMoves(c.C).forEach(function (m2) { var e2 = aiEvalMove(c.C, m2, o); if (e2 && e2.v > best) best = e2.v; });
     c.v -= best * r; });
@@ -105,7 +109,7 @@ function aiUseTool(G, s, st, gain) { // use the held tool when it leaves the bes
   return after - base > (gain == null ? 1 : gain);
 }
 function aiMove(G, level, rnd) {
-  rnd = rnd || Math.random; var s = swWho(G); if (s < 0) return null;
+  rnd = rnd || Math.random; var s = swWho(G); if (s < 0) return null; if (G.solo && s === 1) return { t: 'auto' };
   var strong = (level && typeof level === 'object') || level === 'normal' || level === 'hard', st = level && typeof level === 'object' ? level.st || null : null;
   AI_RV = !!strong && !(level && level.norule); // stop-rule and purse values only for the stronger levels (norule: test switch, off)
   if (strong && !G.pend && G.tool && aiUseTool(G, s, st, level.gain)) return { t: 'tool' };
@@ -122,7 +126,7 @@ function aiMove(G, level, rnd) {
   if (level === 'easy') { // noisy, shortsighted, sometimes grabs the first thing
     cands.forEach(function (c) { c.v += (rnd() - .5) * 14; }); if (rnd() < .15) { var b = cands.find(function (c) { return c.m.t === 'buy'; }); if (b) return b.m; }
   } else if (level === 'normal') { cands.forEach(function (c) { c.v += (rnd() - .5) * 3.2; }); }
-  if (level === 'hard' || level === 'normal') { // two-ply: subtract the best reply of the opponent when it is their move next (normal: same look ahead, with noise; without it, following the hint won 66%)
+  if ((level === 'hard' || level === 'normal') && !G.solo) { // two-ply (the paper rival's next card is secret): subtract the best reply of the opponent when it is their move next (normal: same look ahead, with noise; without it, following the hint won 66%)
     cands.forEach(function (c) {
       if (c.C.over || c.C.pend) return; var o = swWho(c.C), best = 0; if (o === s) { return; }
       swMoves(c.C).forEach(function (m2) { var e2 = aiEvalMove(c.C, m2, o); if (e2 && e2.v > best) best = e2.v; });

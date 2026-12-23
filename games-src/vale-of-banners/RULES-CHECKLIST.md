@@ -7,7 +7,7 @@ Run: `node logic-test.js` prints one line per failing rule (number, expected, go
 Checked against: the published rulebook text (setup, storage, goods, barge/ship, selling, season end, colour and region bonus, final scoring, tie-break),
 cross-checked on 8 Nov 2026 against a rulebook summary page, plus our own `rules-notes.md`. The existing `rules-test.js` was written by the builders and is not used as evidence.
 
-Black-backed Lore tiles: published numbers 7, 12, 14, 15, 24, 25. Ours so far: how many animals each pasture tile shows.
+Ours so far: how many animals each pasture tile shows.
 Not original rules and not tested here: the solo and 2 v 2 team modes.
 
 Not decidable from the published text: whether one meadow may hold two animal kinds. Our engine allows it (kinds are scored separately); no rule is asserted.
@@ -21,7 +21,7 @@ translation error). 22 Dec 2026: stall colours, nine estates and the 26 Lore eff
 _Published counts, estates and stall colours._
 
 1. The estate is a hexagon of 37 spaces
-2. Every one of the 9 estates has 4 keep, 3 mine, 6 lore, 12 building, 6 pasture and 6 barge spaces
+2. Every one of the 10 estates has 4 keep, 3 mine, 6 lore, 12 building, 6 pasture and 6 barge spaces
 3. No two estates are alike
 4. Estate 1 has four building outlines: one of 1, two of 3, one of 5
 5. Every estate has 2 to 6 building outlines, of 1 to 8 spaces
@@ -249,14 +249,15 @@ _Added after the owner reported missing items: tile mix, black-backed tiles and 
 195. Component: 56 building tiles, 7 of each of the 8 kinds
 196. Component: 40 tiles have a black back (6 barges, 2 mines, 2 keeps, 6 Lore, 8 pastures, 16 buildings)
 197. Component: every tile has a unique id
-198. Component: the back lane holds only black-backed tiles
-199. Component: the numbered stalls never hold a black-backed tile
-200. Component: 4 players can play all 5 seasons without a stall or back-lane space left empty
-201. Component: 42 goods tiles (6 kinds x 7) cover the start, five seasons of five and 4 players
-202. Component: silver and workers are unlimited supplies (a big pile is never capped)
-203. Bonus tiles of the keep colour: first to fill every keep space gets the large bonus (5), the second the small one (2), with 2 players
-204. Bonus tiles of the mine colour: first to fill every mine space gets the large bonus (5), the second the small one (2), with 2 players
-205. Bonus tiles of the lore colour: first to fill every lore space gets the large bonus (5), the second the small one (2), with 2 players
-206. Bonus tiles of the building colour: first to fill every building space gets the large bonus (5), the second the small one (2), with 2 players
-207. Bonus tiles of the pasture colour: first to fill every pasture space gets the large bonus (5), the second the small one (2), with 2 players
-208. Bonus tiles of the barge colour: first to fill every barge space gets the large bonus (5), the second the small one (2), with 2 players
+198. Component: the black-backed lore tiles are k7 k12 k14 k15 k24 k25, the other 20 light
+199. Component: the back lane holds only black-backed tiles
+200. Component: the numbered stalls never hold a black-backed tile
+201. Component: 4 players can play all 5 seasons without a stall or back-lane space left empty
+202. Component: 42 goods tiles (6 kinds x 7) cover the start, five seasons of five and 4 players
+203. Component: silver and workers are unlimited supplies (a big pile is never capped)
+204. Bonus tiles of the keep colour: first to fill every keep space gets the large bonus (5), the second the small one (2), with 2 players
+205. Bonus tiles of the mine colour: first to fill every mine space gets the large bonus (5), the second the small one (2), with 2 players
+206. Bonus tiles of the lore colour: first to fill every lore space gets the large bonus (5), the second the small one (2), with 2 players
+207. Bonus tiles of the building colour: first to fill every building space gets the large bonus (5), the second the small one (2), with 2 players
+208. Bonus tiles of the pasture colour: first to fill every pasture space gets the large bonus (5), the second the small one (2), with 2 players
+209. Bonus tiles of the barge colour: first to fill every barge space gets the large bonus (5), the second the small one (2), with 2 players

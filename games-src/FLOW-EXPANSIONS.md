@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1492 rows of the box lists need pictures (**FLOW**), 297 are not clear from their name (**?**, the builder decides), 326 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1229 rows of the box lists need pictures (**FLOW**), 276 are not clear from their name (**?**, the builder decides), 418 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -90,16 +90,17 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | gloamwar | The five governors | x6 | 9 | 4 person or creature, 2 card picture, 1 figure (3D source), 1 tile, 1 board or map | 1 |  |  |
 | gloamwar | The seeing glass (small set) | x7 | 2 | 2 card picture |  |  |  |
 | gloamwar | Towers and catapults | x8 | 4 | 3 card picture, 1 token picture | 2 |  |  |
+| hoardbreakers | Duskholm (box B) | x1 | 13 | 5 card picture, 4 token picture, 2 person or creature, 2 tile | 13 |  |  |
 | hollowbough | Old schemer cards | x1 | 5 | 5 card picture |  |  |  |
 | hollowbough | Fairground news cards | x2 | 8 | 8 card picture |  |  |  |
 | hollowbough | Renowned cards, first set | x3 | 12 | 12 card picture |  |  |  |
 | hollowbough | The river box | x4 | 49 | 43 card picture, 2 board or map, 2 tile, 1 figure (3D source), 1 token picture | 7 |  |  |
 | hollowbough | River box extras | x5 | 2 | 2 card picture | 3 |  |  |
-| hollowbough | The jubilee box | x6 | 36 | 23 card picture, 4 tile, 3 board or map, 3 token picture, 3 figure (3D source) | 9 |  |  |
-| hollowbough | The mountain box | x7 | 50 | 43 card picture, 4 board or map, 2 figure (3D source), 1 token picture | 6 |  |  |
+| hollowbough | The jubilee box | x6 | 2 | 1 card picture, 1 tile |  | 12 |  |
+| hollowbough | The mountain box | x7 | 2 | 1 card picture, 1 tile |  | 18 |  |
 | hollowbough | Mountain box extras | x8 | 5 | 3 card picture, 2 figure (3D source) | 1 |  |  |
-| hollowbough | The railway box | x9 | 83 | 75 card picture, 4 figure (3D source), 3 token picture, 1 board or map | 5 |  |  |
-| hollowbough | The misty wood box | x10 | 91 | 85 card picture, 3 figure (3D source), 2 token picture, 1 board or map |  |  |  |
+| hollowbough | The railway box | x9 | 4 | 2 token picture, 1 card picture, 1 tile |  | 14 |  |
+| hollowbough | The misty wood box | x10 | 4 | 2 token picture, 1 card picture, 1 tile |  | 15 |  |
 | hollowbough | Collector table pieces | x11 | 3 | 2 token picture, 1 figure (3D source) |  |  |  |
 | hollowbough | Give-away promo cards | x12 | 1 | 1 card picture |  |  |  |
 | kaiten-kitchen | Dipping Bowl promo | x1 | 1 | 1 card picture |  |  |  |
@@ -122,7 +123,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | meadowfold | Refuge tiles (module) | x4a | 4 | 4 tile | 1 |  |  |
 | meadowfold | New valleys, sides C and D (module) | x4b | 2 | 1 board or map, 1 card picture | 3 |  |  |
 | meadowfold | Echo cards (module) | x4c | 2 | 2 card picture |  |  |  |
-| meadowfold | Second picture for one card (event promo) | x5 | 2 | 2 card picture |  |  |  |
+| meadowfold | Second picture for one card (event promo) | x5 | 1 | 1 card picture |  |  |  |
 | doorkick-dungeon | Orcs at the Door | x1 | 12 | 10 card picture, 2 person or creature | 1 |  |  |
 | doorkick-dungeon | Songs and Small Folk | x2 | 11 | 9 card picture, 2 person or creature | 1 |  |  |
 | doorkick-dungeon | Saddle Up | x3 | 9 | 7 card picture, 2 person or creature | 3 |  |  |
@@ -141,9 +142,9 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | ochre-horizon | Moon outposts | x5 | 5 | 3 card picture, 2 tile | 1 | 66 |  |
 | ochre-horizon | The council | x6 | 8 | 5 card picture, 2 tile, 1 board or map | 2 |  |  |
 | ochre-horizon | Head start, second helping | x7 | 3 | 3 card picture |  |  |  |
-| ochre-horizon | The wide plain and the north sea | x8 | 5 | 2 board or map, 2 tile, 1 card picture | 2 |  |  |
-| ochre-horizon | The north flats and the southern heights | x9 | 1 | 1 board or map | 2 |  |  |
-| ochre-horizon | Goals and prizes box | x10 | 2 | 2 tile |  |  |  |
+| ochre-horizon | The wide plain and the north sea | x8 | 2 | 2 board or map |  |  |  |
+| ochre-horizon | The north flats and the southern heights | x9 | 1 | 1 board or map |  |  |  |
+| ochre-horizon | Goals and prizes box | x10 |  |  |  |  |  |
 | ochre-horizon | The lone rival | x11 | 3 | 2 card picture, 1 board or map |  |  |  |
 | onyx-atelier | Alternate patron pictures (early-order extra) | x1 | 1 | 1 card picture |  | 4 |  |
 | onyx-atelier | The Glassworks | x2 | 22 | 9 tile, 7 person or creature, 5 card picture, 1 token picture |  | 27 |  |
@@ -169,8 +170,8 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | short-fuse | Big crowd job (12-30 players, print-and-play) | x4 | 4 | 3 card picture, 1 board or map | 1 |  |  |
 | short-fuse | Upright wires and end wires kit | x5 | 7 | 3 tile, 3 card picture, 1 board or map | 9 |  |  |
 | stitchwise | The button box (cosmetic promo) | x1 | 1 | 1 card picture | 3 |  |  |
-| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 card picture |  |  |  |
-| stitchwise | The paper rival (solo cards) | x3 | 3 | 3 card picture | 3 |  |  |
+| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 token picture |  | 1 |  |
+| stitchwise | The paper rival (solo cards) | x3 | 1 | 1 card picture |  | 1 |  |
 | thornbound | The first expansion: Strange Season | x1 | 12 | 7 card picture, 3 tile, 2 token picture | 2 |  |  |
 | thornbound | The second expansion | x2 | 1 | 1 card picture |  |  |  |
 | thornbound | Promo cards | promo | 1 | 1 card picture |  |  |  |
@@ -182,20 +183,20 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | twin-thrones | Playing alone (free print-at-home set) | x5 | 2 | 2 card picture |  | 5 |  |
 | twin-thrones | The Assembly | x6 | 25 | 19 card picture, 4 token picture, 2 board or map | 8 | 27 |  |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | x7 | 1 | 1 card picture |  | 1 |  |
-| vale-of-banners | More estates | x1 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Four odd tiles | x2 | 2 | 2 tile | 1 |  |  |
-| vale-of-banners | Contest estate one | x3 | 1 | 1 board or map | 1 |  |  |
-| vale-of-banners | Boundary stones | x4 | 3 | 2 board or map, 1 tile |  |  |  |
-| vale-of-banners | Pale halls | x5 | 2 | 2 tile |  |  |  |
-| vale-of-banners | Waystations | x6 | 1 | 1 tile |  |  |  |
-| vale-of-banners | Contest estate two | x7 | 1 | 1 board or map | 1 |  |  |
-| vale-of-banners | Pedlar's road | x8 | 1 | 1 tile |  |  |  |
-| vale-of-banners | Two against two on one estate | x9 | 1 | 1 board or map | 2 |  |  |
-| vale-of-banners | Lone steward | x10 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Crests | x11 | 1 | 1 token picture |  |  |  |
-| vale-of-banners | Third-collection extras | x12 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Orchard terraces | x13 | 4 | 2 tile, 2 board or map | 2 |  |  |
-| vale-of-banners | Paper steward (printed opponent) | x14 | 5 | 3 board or map, 2 card picture |  |  |  |
+| vale-of-banners | More estates | x1 |  |  |  |  |  |
+| vale-of-banners | Four odd tiles | x2 | 3 | 3 tile |  | 4 |  |
+| vale-of-banners | Contest estate one | x3 |  |  |  |  |  |
+| vale-of-banners | Boundary stones | x4 |  |  |  |  |  |
+| vale-of-banners | Pale halls | x5 | 1 | 1 tile |  | 2 |  |
+| vale-of-banners | Waystations | x6 | 1 | 1 tile |  | 1 |  |
+| vale-of-banners | Contest estate two | x7 |  |  |  |  |  |
+| vale-of-banners | Pedlar's road | x8 |  |  |  |  |  |
+| vale-of-banners | Two against two on one estate | x9 |  |  |  |  |  |
+| vale-of-banners | Lone steward | x10 |  |  |  |  |  |
+| vale-of-banners | Crests | x11 | 1 | 1 token picture |  | 18 |  |
+| vale-of-banners | Third-collection extras | x12 |  |  |  |  |  |
+| vale-of-banners | Orchard terraces | x13 | 2 | 2 token picture |  | 6 |  |
+| vale-of-banners | Paper steward (printed opponent) | x14 |  |  |  |  |  |
 | via-tessera | Two northern maps | x1 | 4 | 4 board or map |  |  |  |
 | via-tessera | Salt and forum | x2 | 11 | 8 board or map, 3 tile | 1 | 1 |  |
 | via-tessera | Two western maps | x3 | 5 | 5 board or map |  |  |  |
