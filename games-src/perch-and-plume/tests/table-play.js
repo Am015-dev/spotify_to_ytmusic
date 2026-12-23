@@ -3,7 +3,7 @@
 //   node tests/table-play.js [pc|ph|sm|xs|fh] [first|full|three|solo|hot|stop1..stop15] [outdir for pictures] [speed, 1 = real, default 12]
 // After every step: no page error, nothing dead, nothing over the thing I touch, my mat / hand / line / things stay where they are, the hand keeps its order.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
-const SZ = { pc: [2048, 1146, false], ph: [402, 724, true], sm: [1366, 768, false], xs: [375, 667, true], fh: [1920, 1080, false], po: [2048, 1085, false] };
+const SZ = { pc: [2048, 1146, false], ph: [402, 724, true], sm: [1366, 768, false], xs: [375, 667, true], fh: [1920, 1080, false], po: [2048, 1085, false], la: [724, 402, true] };
 const size = process.argv[2] || 'pc', what = process.argv[3] || 'first', out = process.argv[4], speed = +(process.argv[5] || 12), [w, h, touch] = SZ[size];
 const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (bad[k] = bad[k] || []).push(m); };
 (async () => {
@@ -29,7 +29,7 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
     const n = +what.slice(4); await p.evaluate(n => { const ch = {}; CAMPAIGN.chapters.slice(0, n - 1).forEach(q => { ch[q.id] = { beaten: true, stars: 2, tries: 1, losses: 0 }; }); localStorage.setItem('gns-campaign-perch-and-plume', JSON.stringify({ v: 1, road: 1, level: 'easy', ch, unlocked: [], last: null })); GXC.load(); }, n);
     await tap('[data-t="story"]'); await p.waitForTimeout(500); await shot('map'); await tap('.gxj-call .gxj-go'); await p.waitForTimeout(400); await shot('card'); await tap('.gxj-row .gxj-go'); await read('before');
   }
-  else { await tap('[data-t="quick"]'); await p.waitForTimeout(150); if (/x3/.test(process.env.BOX || '')) await tap('[data-box="x3"]'); if (what !== 'full') await tap(`[data-n="${{ solo: 1, three: 3, six: 6, seven: 7 }[what] || 2}"]`); if (what === 'hot') await tap('[data-k="1:human"]'); for (const x of (process.env.BOX || '').split(',').filter(x => x && x !== 'x3')) await tap(`[data-box="${x}"]`); await shot('setup'); await tap('[data-go]'); await p.waitForTimeout(250); await shot('keep'); }
+  else { await tap('[data-t="quick"]'); await p.waitForTimeout(150); if (process.env.BOX !== 'def') await tap('[data-all="0"]'); if (/x3/.test(process.env.BOX || '')) await tap('[data-box="x3"]'); if (what !== 'full') await tap(`[data-n="${{ solo: 1, three: 3, six: 6, seven: 7 }[what] || 2}"]`); if (what === 'hot') await tap('[data-k="1:human"]'); for (const x of (process.env.BOX || '').split(',').filter(x => x && x !== 'x3' && x !== 'def')) await tap(`[data-box="${x}"]`); await shot('setup'); await tap('[data-go]'); await p.waitForTimeout(250); await shot('keep'); }
   let base = null, order = null, view = null, stuck = 0, last = '', done = false;
   while (Date.now() - t0 < LIMIT) {
     const st = await p.evaluate(() => {

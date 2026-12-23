@@ -3,7 +3,7 @@
 // Tiles between are all-field fillers (FL_F6), so every touching edge matches.
 // Run: node games-src/carc/small4-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,SIDESEG,key,P,unkey,DX,DY,isLegal,flyCands};';
+const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,UI,sideToAct,find,figsIn,figMoves,place,TT,TSEG,SIDESEG,key,P,unkey,DX,DY,isLegal,flyCands,robAsk,robMoves,endGame,pay};';
 // the die: rnd is wrapped so that its next call returns the value set by force(); the game's own generator otherwise
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);
   vm.runInContext('var __ov=null;var __r0=rnd;rnd=function(n){if(__ov!==null){var v=__ov;__ov=null;return v}return __r0(n)};',ctx);
@@ -84,15 +84,57 @@ tst('fly: a reeve lands in a town',()=>{const X=fresh({fl:true,ab:true},2,1);kit
 // ---- random whole games ----
 function playOut(X,seedR,limit){const r=gen(seedR);const bad=[];let n=0,fl=0;
   while(!X.G.over&&n<limit){const s=X.sideToAct();if(s<0){bad.push('stuck');break}const ms=X.validMoves(s);if(!ms.length){bad.push('no move '+X.G.step);break}
-    const m=ms[Math.floor(r()*ms.length)];if(m.act==='fly'||m.act==='land')fl++;const res=X.performMove(m,s);if(!res.success){bad.push('refused '+JSON.stringify(m));break}
+         const m=ms[Math.floor(r()*ms.length)];if(m.act==='fly'||m.act==='land')fl++;if(m.act==='rob')robSeen++;const res=X.performMove(m,s);if(!res.success){bad.push('refused '+JSON.stringify(m));break}
     const v=X.checkInvariants();if(v.length){bad.push('move '+n+': '+v.slice(0,2).join('; '));break}n++}
   return {bad,over:!!X.G.over,n,fl}}
-let flSeen=0;
+let flSeen=0,robSeen=0;
 for(const np of [2,3,4,5]){for(let j=0;j<2;j++){tst(`random game {fl} np ${np} #${j}`,()=>{const X=fresh({fl:true},np,700+np*10+j);const o=playOut(X,300+np*10+j,6000);
   flSeen+=o.fl;eqT(`np ${np} #${j} invariants`,[],o.bad);ok(o.over,`np ${np} #${j} game ends (moves ${o.n})`)})}}
 for(let j=0;j<2;j++){tst(`random game np 3 every switch #${j}`,()=>{const ex={hi:true,sp:true,ic:true,tb:true,abb:true,wy:true,tw:true,kr:true,ab:true,sg:true,sk:true,sh:true,fe:true,cs:true,c2:true,ci:true,fl:true};
   const X=fresh(ex,3,950+j);const o=playOut(X,400+j,8000);flSeen+=o.fl;eqT('invariants',[],o.bad);ok(o.over,'game ends (moves '+o.n+')')})}
 tst('random games: flights were made',()=>{ok(flSeen>0,'no fly or land move in the random games')});
+
+// ---- the robbers (switch rb): the step, the moves, the payment, the end ----
+// the money bag tile RB_C on 0,0 with its turn; the step is not asked yet
+const bagKit=(X)=>{clear(X);lay(X,'RB_C',0,0,0);turnOn(X,'0,0',0)};
+tst('rb off: a money bag tile asks nothing',()=>{const X=fresh({},2,1);bagKit(X);eqT('no ask',false,X.robAsk());eqT('still fig',"fig",X.G.step);});
+tst('rb on: a plain tile asks nothing',()=>{const X=fresh({rb:true},2,1);clear(X);lay(X,'BA_L',0,0,0);turnOn(X,'0,0',0);eqT('no ask',false,X.robAsk());eqT('still fig',"fig",X.G.step);});
+tst('rb on: a money bag tile goes to step rob, asking the active seat',()=>{const X=fresh({rb:true},2,1);bagKit(X);
+  eqT('asked',true,X.robAsk());eqT('step',"rob",X.G.step);eqT('rq',[0],X.G.rq);eqT('side to act',0,X.sideToAct());});
+tst('rb on: asked once a turn',()=>{const X=fresh({rb:true},2,1);bagKit(X);X.robAsk();X.G.step='fig';eqT('no second ask',false,X.robAsk());});
+tst('rb on: the active seat is asked even with his robber out',()=>{const X=fresh({rb:true},2,1);bagKit(X);X.robAsk();X.G.pl[0].rob=2;X.G.pl[1].score=4;
+  eqT('moves',[{act:'rob',v:4},{act:'rob',v:null,no:1}],X.validMoves(0));});
+tst('rb moves: a score for every seat other than the asked one, and no-move',()=>{const X=fresh({rb:true},3,1);bagKit(X);X.robAsk();
+  X.G.pl[0].score=0;X.G.pl[1].score=3;X.G.pl[2].score=7;eqT('scores 3 and 7 and no',[{act:'rob',v:3},{act:'rob',v:7},{act:'rob',v:null,no:1}],X.validMoves(0));});
+tst('rb moves: a score only the asked seat stands on is not offered',()=>{const X=fresh({rb:true},2,1);bagKit(X);X.robAsk();X.G.pl[0].score=6;X.G.pl[1].score=0;
+  eqT('only no',[{act:'rob',v:0},{act:'rob',v:null,no:1}],X.validMoves(0));});
+tst('rb move: sets the robber, then the next seat in turn order with a robber in stock is asked',()=>{const X=fresh({rb:true},2,1);bagKit(X);X.robAsk();
+  X.G.pl[1].score=5;eqT('accepted',true,X.performMove({act:'rob',v:5},0).success);eqT('robber on 5',5,X.G.pl[0].rob);eqT('seat 1 asked',[1],X.G.rq);eqT('still rob',"rob",X.G.step);});
+tst('rb move: no robber for the asked seat keeps it in stock',()=>{const X=fresh({rb:true},2,1);bagKit(X);X.robAsk();X.G.pl[1].score=5;
+  X.performMove({act:'rob',v:null,no:1},0);eqT('stays null',null,X.G.pl[0].rob);});
+tst('rb move: the second asked seat answers, then the figure step follows',()=>{const X=fresh({rb:true},2,1);bagKit(X);X.robAsk();X.G.pl[1].score=5;
+  X.performMove({act:'rob',v:null,no:1},0);X.performMove({act:'rob',v:null,no:1},1);eqT('step fig',"fig",X.G.step);eqT('rq cleared',null,X.G.rq);});
+tst('rb move: only one more seat is asked in a 3 player game',()=>{const X=fresh({rb:true},3,1);bagKit(X);X.robAsk();for(const q of X.G.pl)q.score=2;
+  X.performMove({act:'rob',v:null,no:1},0);eqT('seat 1 asked',[1],X.G.rq);X.performMove({act:'rob',v:null,no:1},1);eqT('step fig, seat 2 not asked',"fig",X.G.step);});
+tst('rb move: nobody is asked when no other seat has a robber in stock',()=>{const X=fresh({rb:true},3,1);bagKit(X);X.robAsk();X.G.pl[1].rob=3;X.G.pl[2].rob=4;
+  X.performMove({act:'rob',v:null,no:1},0);eqT('straight to fig',"fig",X.G.step);});
+tst('rb pay: a robber on a seat\'s score takes half its gain (rounded up) and goes home',()=>{const X=fresh({rb:true},2,1);clear(X);
+  X.G.pl[0].rob=5;X.G.pl[1].score=5;X.pay(1,2,'road','complete');eqT('owner gets 1',1,X.G.pl[0].score);eqT('robber home',null,X.G.pl[0].rob);eqT('robbed seat 7',7,X.G.pl[1].score);});
+tst('rb pay: an odd gain rounds the robbed half up',()=>{const X=fresh({rb:true},2,1);clear(X);
+  X.G.pl[0].rob=5;X.G.pl[1].score=5;X.pay(1,3,'town','complete');eqT('owner gets 2',2,X.G.pl[0].score-0);});
+tst('rb off: a robber marker is never read',()=>{const X=fresh({},2,1);clear(X);X.G.pl[1].score=5;X.pay(1,2,'road','complete');eqT('no robbery',0,X.G.pl[0].score);eqT('no robber key',false,'rob' in X.G.pl[0]);});
+tst('rb end: a robber still out pays its owner 3 as an extra, then leaves',()=>{const X=fresh({rb:true},2,1);clear(X);X.G.pl[0].rob=4;
+  const before=X.G.pl[0].score,ex0=X.G.pl[0].sc.extra;X.endGame();eqT('owner +3 extra',ex0+3,X.G.pl[0].sc.extra);eqT('total +3 at least',true,X.G.pl[0].score>=before+3);eqT('robber home',null,X.G.pl[0].rob);});
+tst('rb invariant: a robber must be null or a whole number',()=>{const X=fresh({rb:true},2,1);clear(X);X.G.pl[0].rob=-1;eqT('a score below 0 is possible',false,X.checkInvariants().some(s=>/robber/.test(s)));
+  X.G.pl[0].rob=1.5;eqT('flagged fraction',true,X.checkInvariants().some(s=>/robber/.test(s)));X.G.pl[0].rob=2;eqT('ok whole',false,X.checkInvariants().some(s=>/robber/.test(s)));});
+tst('rb invariant: asked seats outside the rob step are flagged',()=>{const X=fresh({rb:true},2,1);bagKit(X);X.G.rq=[0];eqT('flagged',true,X.checkInvariants().some(s=>/asked seats/.test(s)));});
+
+// random games with the robbers: np 2 to 5, and np 3 with every switch; invariants after every move; they end
+for(const np of [2,3,4,5]){tst(`random game {rb} np ${np}`,()=>{const X=fresh({rb:true},np,800+np);const o=playOut(X,500+np,6000);
+  eqT(`np ${np} invariants`,[],o.bad);ok(o.over,`np ${np} game ends (moves ${o.n})`)})}
+tst('random game np 3 every switch, rb on',()=>{const ex={hi:true,sp:true,ic:true,tb:true,abb:true,wy:true,tw:true,kr:true,ab:true,sg:true,sk:true,sh:true,fe:true,cs:true,c2:true,ci:true,fl:true,rb:true,mg:true,go:true,lb:true,wr:true,ph:true};
+  const X=fresh(ex,3,990);const o=playOut(X,600,8000);eqT('invariants',[],o.bad);ok(o.over,'game ends (moves '+o.n+')')});
+tst('random games: the robbers were asked',()=>{ok(robSeen>0,'no rob move in the random games')});
 
 console.log(pass+' passed, '+fail+' failed');
 process.exit(fail?1:0);

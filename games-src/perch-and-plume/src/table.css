@@ -232,3 +232,7 @@ body[data-tab=garden] #garden{visibility:visible}.hb #mat .mr{position:relative}
 .gegg{position:absolute;right:4px;top:4px;width:22px;height:27px}.gegg .egi,.gegg svg{width:100%;height:100%}
 #humbig>.trk{flex:1 1 0;grid-template-rows:20px repeat(5,minmax(0,1fr));align-content:stretch}#humbig>.trk .tl:not(.th){grid-template-columns:34px repeat(9,minmax(0,1fr));gap:3px}#humbig>.trk .tl.th{grid-template-columns:34px repeat(9,minmax(0,1fr));gap:3px}#humbig>.trk .tl:not(.th)>span{height:80%}#humbig>.trk .gi,#humbig>.trk .gi svg{width:28px;height:28px}#humbig>.trk .tok{width:24px;height:24px;margin:-12px}#humbig>.trk .tl>span>svg{width:22px;height:22px}
 @media (min-width:1000px){.hb .rr{grid-template-columns:94px repeat(5,minmax(0,1fr))}.hb .fp>span{overflow:hidden;padding-top:0}.hb .fp i{margin-right:-19px}}
+.cfg .xline{margin:0;text-align:left}
+@media (max-width:999px) and (orientation:landscape){html body #humbig{position:fixed;top:54px}}
+@media (max-width:999px) and (orientation:portrait){#humbig:has(>.mt+.trk){top:-96px}}
+@media (max-width:999px) and (orientation:portrait){#line .lt.long{font-size:14px;line-height:1}}

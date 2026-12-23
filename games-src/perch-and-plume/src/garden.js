@@ -51,6 +51,7 @@ function touchHum(a, t) {   // true = the touch was for the hummingbirds
 // the phone: garden, my three places and my tracks come up over my cards while I choose
 function humSheet() {
   var el = $('#humbig'), Q = myTurn() && G.q, on = G && G.hb && isPhone() && Q && (Q.h === 'hum' || Q.h === 'step'); el.hidden = !on; if (!on) return; var s = S(), l = Q.h === 'hum' ? humLine() : stepLine(), p = s.pl[UI.view];
-  if (Q.h === 'step') { setH(el, '<div class="mt"><b>' + esc(l.t) + '</b></div>' + trackHTML(p, UI.view)); return; }
+  if (matchMedia('(orientation:landscape)').matches && UI.undo.length && (l.b || '').indexOf('data-a="undo"') < 0) l = { t: l.t, b: (l.b || '') + aBtn('undo', 'Undo') };   // on its side the picker covers the line, so Undo comes with it
+  if (Q.h === 'step') { setH(el, '<div class="mt"><b>' + esc(l.t) + '</b>' + (l.b || '') + '</div>' + trackHTML(p, UI.view)); return; }
   setH(el, '<div class="mt"><b>' + esc(l.t) + '</b>' + l.b + '</div><div class="gdn">' + gardenHTML(s) + '</div><div class="hs"><div class="ht">' + [0, 1, 2].map(function (h) { return '<div class="mini" data-h="' + h + '" data-row="' + cap1(HABN[h]) + '">' + (p.hm[h] ? miniHTML(p.hm[h], 'data-a="mini" data-h="' + h + '"', humRow() === h ? 'on' : '') : '<div class="hbc none' + (humRow() === h ? ' on' : '') + '" data-a="mini" data-h="' + h + '" role="button" tabindex="0"></div>') + '</div>'; }).join('') + '</div>' + trackHTML(p, UI.view) + '</div>');
 }
