@@ -343,35 +343,50 @@
      "published": 23,
      "ours": 23,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Misty Isle map: regions",
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "River Forts map: cities, 2 to 5 players",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "River Forts map: regions",
      "published": 12,
      "ours": 12,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "River Forts map: forts with a marker",
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -460,84 +475,121 @@
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "token",
+      "count": 1
+     }
     },
     {
      "what": "Salt city tokens (one each A, B, C, D)",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forum tiles, blue, stay all game",
      "published": 13,
      "ours": 13,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forum tiles, green, used once",
      "published": 14,
      "ours": 14,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: cities (A 8, B 9, C 11)",
      "published": 28,
      "ours": 28,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: regions",
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: roads",
      "published": 37,
      "ours": 37,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Strait map: sea lanes",
      "published": 33,
      "ours": 33,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: cities (A 8, B 9, D 6)",
      "published": 23,
      "ours": 23,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: regions",
      "published": 9,
      "ours": 9,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: roads",
      "published": 34,
      "ours": 34,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Western Coast map: sea lanes",
      "published": 24,
      "ours": 24,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -666,35 +718,50 @@
      "published": 25,
      "ours": 25,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Twin Coasts map: regions",
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Twin Coasts map: harbour towns with an anchor",
      "published": 6,
      "ours": 6,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Narrow Island map: cities (A 7, B 8, D 5)",
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Narrow Island map: regions",
      "published": 8,
      "ours": 8,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -751,14 +818,20 @@
      "published": 6,
      "ours": 6,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forum tiles, green",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -783,21 +856,30 @@
      "published": 22,
      "ours": 22,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Great River map: special squares (incense, gold)",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bull Island map: cities (A 7, B 8, D 5)",
      "published": 20,
      "ours": 20,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -870,21 +952,30 @@
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Two-in-one market cards (solo play: decks I to IV)",
      "published": 4,
      "ours": 4,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Starting cards for team play, 6 each for 6 seats",
      "published": 36,
      "ours": 36,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Market cards for team play",
@@ -892,56 +983,80 @@
      "ours": 30,
      "state": "in",
      "source": "LIST",
-     "note": "no public list; pinned down by the printed totals: 42 sale cards are 30 solo, 4 for the plain game and 8 team cards, the 4 Wardens and the 4 two-in-one cards worth 1"
+     "note": "no public list; pinned down by the printed totals: 42 sale cards are 30 solo, 4 for the plain game and 8 team cards, the 4 Wardens and the 4 two-in-one cards worth 1",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Sixth colour",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Archipelago map: cities (A 7, B 8, C 10)",
      "published": 25,
      "ours": 25,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Archipelago map: roads and sea lanes",
      "published": 58,
      "ours": 58,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Two Seas map: cities",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Two Seas map: roads and sea lanes, 1 crossing, 1 double lane",
      "published": 77,
      "ours": 77,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Copper Island map: cities",
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Copper Island map: roads and sea lanes",
      "published": 71,
      "ours": 71,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Card display with other extra costs",
@@ -949,7 +1064,10 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches)"
+     "note": "the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches)",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1102,35 +1220,51 @@
      "published": 35,
      "ours": 35,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "token",
+      "count": 1
+     }
     },
     {
      "what": "Fish master tile",
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Fish market board, two sides",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Three Islands map: cities (A 7, C 10, D 5)",
      "published": 22,
      "ours": 22,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Three Islands map: regions",
      "published": 9,
      "ours": 9,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1211,7 +1345,10 @@
      "published": 27,
      "ours": 27,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Team cards against the rival",
@@ -1219,21 +1356,30 @@
      "ours": 38,
      "state": "in",
      "source": "BOOK",
-     "note": "his 5, one of each kind and market deck I are read from the rule books; which cards of decks II and III are team cards is our guess"
+     "note": "his 5, one of each kind and market deck I are read from the rule books; which cards of decks II and III are team cards is our guess",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Special cards",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Cards for the two-player variant",
      "published": 2,
      "ours": 2,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Dice",
@@ -1241,7 +1387,10 @@
      "ours": 4,
      "state": "in",
      "source": "PHOTO",
-     "note": "3 faces of each die are in the publisher picture, the other 3 are our guess"
+     "note": "3 faces of each die are in the publisher picture, the other 3 are our guess",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1306,35 +1455,50 @@
      "published": 25,
      "ours": 25,
      "state": "in",
-     "source": "PHOTO"
+     "source": "PHOTO",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Seven Quarters map: ship track sites",
      "published": 5,
      "ours": 5,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Volcano map: volcano tiles",
      "published": 21,
      "ours": 21,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Volcano map: new bonus markers",
      "published": 25,
      "ours": 25,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Volcano map: special markers and no-building markers",
      "published": 6,
      "ours": 6,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -1399,7 +1563,10 @@
      "published": 30,
      "ours": 30,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Small side: cities (no A)",
@@ -1407,21 +1574,30 @@
      "ours": 23,
      "state": "in",
      "source": "PHOTO",
-     "note": "the letters B, C, D per region are too small to read in the picture: our reading"
+     "note": "the letters B, C, D per region are too small to read in the picture: our reading",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Sea regions",
      "published": 10,
      "ours": 10,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Bonus spaces for carts",
      "published": 12,
      "ours": 12,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [

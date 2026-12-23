@@ -175,5 +175,21 @@
    "won": "G.winner==='P1'",
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
   }
+ },
+ "via-tessera": {
+  "line": ["#prompt"], "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))", "lit": ["#map .colhit.glow", "#map .slothit", "#map .city.glow .hit", "#map .prov.glow .hit", "#map .cell.glow .hit"],
+  "go": ["#acts .btn"], "pop": ["#sheet:not([hidden])"], "pri": ".glow,.pri", "skip": ["Rules", "Menu", "Goals", "Cards", "Lessons", "Undo", "?"],
+  "start": ["#tvs"], "play": "two players, small map, Normal",
+  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)", "move": "G.turn", "over": "!!G&&G.phase!=='play'",
+  "sim": {
+   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2})}",
+   "mine": "VT.sideToAct(S.G)===0",
+   "legal": "return VT.validMoves(S.G)",
+   "rival": "VAI.choose(S.G,level)",
+   "hint": "VAI.choose(S.G,'normal')",
+   "apply": "VT.performMove(S.G,m);return 0",
+   "over": "S.G.phase==='end'",
+   "won": "VT.winner(S.G)===0"
+  }
  }
 }
