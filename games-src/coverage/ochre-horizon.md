@@ -76,7 +76,7 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra project cards (3 of them replace base cards and bring a tile) | 74 | 74 | in | LIST |
+| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 73 | in | LIST |
 | Extra opener cards | 11 | 11 | in | LIST |
 | Extra companies | 10 | 10 | in: a closed company is set aside; in the book it lies with the played events | LIST |
 | Tiles for the 3 replacement cards | 3 | 3 | in | LIST |

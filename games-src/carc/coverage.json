@@ -2614,9 +2614,6 @@
      "test": "small5-test.js",
      "source": "BOOK",
      "note": "the game picks the marker for you: the one that brings a message, else the lower one"
-     "state": "in",
-     "test": "small5-test.js",
-     "source": "BOOK"
     },
     {
      "rule": "Scoring",
@@ -3352,9 +3349,9 @@
     {
      "what": "Monastery tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3362,25 +3359,25 @@
      "rule": "Monastery",
      "change": "Place as monk (normal) or as abbot (lying marker), decided when placing",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small14-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small14-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x17/x12",
      "change": "An abbot monastery never counts as finished (no keep pay, no duel)",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small14-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -3393,9 +3390,9 @@
     {
      "what": "Monastery tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3403,25 +3400,25 @@
      "rule": "Monastery",
      "change": "Place as monk (normal) or as abbot (lying marker), decided when placing",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small14-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Final scoring",
      "change": "Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small14-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "With x17/x12",
      "change": "An abbot monastery never counts as finished (no keep pay, no duel)",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small14-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -3549,16 +3546,16 @@
     {
      "what": "Land tiles (one summary says 12 in parts, 6 in set-up)",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Kinds of bonus",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -3566,17 +3563,17 @@
      "rule": "Place a follower",
      "change": "On the tower tile as road, town or field follower, never on the tower",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small13-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Scoring",
      "change": "When your road or town with a follower on the tower tile finishes, you also score the tower over its 3x3: 2 per follower, or 2 per banner, or 3 per monastery, or 1 per tile with a road, or 1 per tile with town; farmers never trigger",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small13-test.js",
+     "source": "BOOK"
     }
    ]
   },
