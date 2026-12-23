@@ -1,0 +1,59 @@
+/* The order and its answers stand together, beside the thing to touch: card windows and the laptop table. Joined last (build.py). */
+/* a lifted card: its order and its answers sit in a footer at the lower edge; the header X is replaced by the footer's Close */
+.gx-drawer.wht-lifted .gx-x { display: none; }
+.wht-foot { flex: 0 0 auto; padding: 10px 16px calc(14px + var(--sab, env(safe-area-inset-bottom, 0px))); background: var(--paper); border-top: 2px solid #f0dcb8; }
+.wht-ask { margin: 0 0 8px; text-align: center; font-weight: 800; font-size: var(--t2); }
+.wht-frow { display: flex; gap: 12px; }
+.wht-frow > button { min-height: 50px; }
+.wht-foot .wht-liftgo { flex: 2; margin: 0; width: auto; }
+.wht-footx { flex: 1; min-height: 50px; background: #fff6e5; border: 3px solid #f0dcb8; border-radius: 14px; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.wht-footx:active { transform: translateY(2px); }
+@media (min-width: 900px) and (min-height: 520px) {   /* a lifted card stands lower, over the middle board, its footer near the hand */
+  .gx-drawer.on.wht-lifted { top: auto !important; bottom: 14vh !important; transform: translateX(-50%) !important; left: 57% !important; max-height: 82vh; }
+  .gx-drawer.on.wht-lifted.wht-atmkt { left: auto !important; right: 40px !important; transform: none !important; }
+  .gx-drawer.on.wht-lifted .wht-ask { font-size: var(--t3); }
+  .gx-drawer.on.wht-lifted .wht-frow { justify-content: center; }
+  .gx-drawer.on.wht-lifted .wht-frow > button { max-width: 260px; }
+}
+/* laptop: the order and its answers stand where I touch. Over the hand and under the map while I use cards, pens or spaces ... */
+@media (min-width: 720px) and (min-height: 520px) {
+  #wht.wht-pc:not(.wht-sl) { --band: 114px; }
+  #wht.wht-pc:not(.wht-sl) .wht-boardwrap.wht-big { position: relative; }
+  #wht.wht-pc:not(.wht-sl) .wht-hand { height: calc(var(--hch) + 8px + var(--band)); padding-top: var(--band); }
+  #wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat { position: absolute; left: 16px; right: 16px; bottom: calc(var(--hch) + 26px); height: calc(var(--band) - 16px); z-index: 3; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; background: none; border: 0; box-shadow: none; }
+  #wht.wht-diet.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat .wht-line { padding: 0 !important; min-height: 0 !important; line-height: 1.2; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray { display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; gap: 8px; width: 100%; padding: 0; margin: 0; min-height: 0; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray[hidden] { display: none; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tok { flex: 0 1 auto; min-width: 150px; min-height: 48px; margin: 0; font-size: var(--t2); }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tok.wht-prim { background: #358241; color: #fffaf0; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile { flex: 1 1 0; min-width: 0; max-width: 136px; height: 66px; min-height: 0; margin: 0; padding: 3px 6px; display: grid; grid-template-columns: minmax(0, 1fr) 28px; grid-template-rows: 24px auto auto; align-content: center; align-items: center; justify-items: center; background: #fbe8cb; color: #4a3540; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-hexpic { width: 34px; height: 24px; grid-area: 1 / 1; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tcost { position: static; grid-area: 1 / 2; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile b { grid-area: 2 / 1 / 3 / 3; font-size: var(--t1); line-height: 1.05; white-space: nowrap; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tsize { grid-area: 3 / 1 / 4 / 3; font-size: var(--t1); line-height: 1.05; font-weight: 600; }
+  /* ... or right under the five action cards, which keep one size through the whole turn */
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts { flex: 0 1 auto; }
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-slot { flex: 0 1 92px; height: 92px; }
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-dock { justify-content: flex-start; align-content: flex-start; }
+}
+/* phone: the order stands over the cards of the market, where it stands in every other step */
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) { grid-template-areas: "center" "mat" "top" "dock"; }
+@media (min-width: 720px) and (min-height: 520px) and (max-height: 899px) {   /* small laptop: the map needs the height, so a pen tile is one low row */
+  #wht.wht-pc:not(.wht-sl) { --band: 72px; }
+  #wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat { bottom: calc(var(--hch) + 14px); height: 66px; gap: 3px; }
+  #wht.wht-diet.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-mat .wht-line { font-size: var(--t2) !important; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tok { min-height: 40px; height: 40px; padding: 0 16px; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile { height: 42px; padding: 2px 6px; grid-template-rows: auto auto; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-hexpic { display: none; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile b { grid-area: 1 / 1; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tsize { grid-area: 2 / 1; }
+  #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-tile .wht-tcost { grid-area: 1 / 2 / 3 / 3; }
+  .gx-drawer.on.wht-lifted { bottom: 3vh !important; max-height: 94vh; } .gx-drawer.on.wht-lifted .wh-zoom .wh-card.wh-big .wh-cart { flex-basis: 250px; height: 250px; }
+  .gx-drawer.on.wht-lifted .wht-foot { padding: 6px 16px 8px; } .gx-drawer.on.wht-lifted .wht-ask { margin-bottom: 4px; }
+}
+/* the rival's step just before I use my hand lies where my hand's order comes next */
+#wht.wht-pc:not(.wht-sl) .wht-mat:has(> .wht-tray .wht-turnpill) .wht-line { display: none; }
+#wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-turnpill { width: auto; min-width: 460px; min-height: 0; max-width: 760px; max-height: 96px; padding: 4px 16px; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-pillart { height: 76px; width: 64px; object-fit: cover; }
+#wht .wht-turnpill:not(:has(.wht-pillart)) { justify-content: center; } #wht .wht-turnpill:not(:has(.wht-pillart)) .wht-pilltx { text-align: center; }
+#wht.wht-ph .wht-tray .wht-tile { min-height: 66px; padding: 2px 3px; gap: 1px; }
+#wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray:has(.wht-turnpill) { align-items: center; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray > .wht-skipme { display: none; }   /* it would do the same as "Tap to go on": one next step only */
+@media (min-width: 1200px) { #wh-brkpay { justify-content: flex-end !important; padding-right: 330px !important; } }   /* the break is said beside the action cards, my next touch */

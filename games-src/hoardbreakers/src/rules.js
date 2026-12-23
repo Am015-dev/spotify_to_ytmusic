@@ -16,7 +16,7 @@ var PAGES = [
 ['row', rbItem('helm'), 'Win', 'Meet the goal of the adventure. It hangs at the top left.'],
 ['row', rbHero('fighter'), 'Lose', 'A hero starts a turn at 0 hit points and no healing surge is left.'],
 ['line', 'Some adventures add their own way to lose.'],
-['note', 'Normal starts with 2 surges, Hard with 1, Easy with 3. On the road Easy gives a 4th, all start at level 2, and 3 experience buy off an encounter.']] },
+['note', 'Normal starts with 2 surges, Hard with 1, Easy with 3. On the road all start at level 2 on Easy, and 4 experience buy off an encounter.']] },
 { id: 'turn', title: 'Your turn in steps', blocks: [
 ['step', '<b>My move.</b> Walk and strike, strike and walk, or walk twice.'],
 ['step', '<b>[[dark|The dark]].</b> At an open edge, lay a new tile with a monster.'],

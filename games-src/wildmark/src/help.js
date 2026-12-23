@@ -29,14 +29,14 @@ function helpInit() {
         var tg = bc === UI.ghost.c ? document.querySelector('#map .ghost') : document.querySelector('#map g.tgt[data-c="' + bc + '"]');
         return tg ? { target: tg, why: 'This tile scores the most for the ' + WM.ANI_NAME[G.hold.tok] + ' (' + (bd > 0 ? '+' + bd : '0') + ').' } : null;
       }
-      if (G.stage === 'key' || G.stage === 'row') { var xp = WM.AI.choose(WM.clone(G), 'hard'), xe = document.querySelector(xp.t === 'skip' ? '[data-act=rowskip]' : '#mk .mt[data-i="' + xp.i + '"]'); return xe ? { target: xe, why: xp.t === 'skip' ? 'None of them fits well yet: keep them.' : 'This one fits your valley best.' } : null; }
+      if (G.stage === 'key' || G.stage === 'row') { var xp = WM.AI.choose(WM.clone(G), 'normal'), xe = document.querySelector(xp.t === 'skip' ? '[data-act=rowskip]' : '#mk .mt[data-i="' + xp.i + '"]'); return xe ? { target: xe, why: xp.t === 'skip' ? 'None of them fits well yet: keep them.' : 'This one fits your valley best.' } : null; }
       if (wayPend()) { var wv = null; wayPend().forEach(function (m) { var v = WM.wayWorth(G, G.cur, m.ter, m.card); if (!wv || v > wv.v) wv = { v: v, m: m }; }); var we = document.querySelector('[data-act=way][data-t=' + wv.m.ter + '][data-c="' + wv.m.card + '"]'); return we ? { target: we, why: 'This card promises the most by the end.' } : null; }
       var sa = G.seats[G.cur].acorns, plan; if (G.stage === 'pick') G.seats[G.cur].acorns = 0;   // the Tip is one plain tap on a column: no acorn swaps, so a newcomer can follow it exactly
-      try { if (G.stage === 'pick') plan = WM.AI.plan(G, 'hard'); } finally { G.seats[G.cur].acorns = sa; }
+      try { if (G.stage === 'pick') plan = WM.AI.plan(G, 'normal'); } finally { G.seats[G.cur].acorns = sa; }
       if (G.stage === 'pick') G._plan = plan;   // the same plan then drives the tile and animal tips: the three steps agree (planning on a copy lost ~25 points a game)
       if (G.stage === 'pick') { var i = plan.pick.t === 'take' ? plan.pick.i : plan.pick.ti; var t = document.querySelector('#mk .mt[data-i="' + i + '"]'); var q = plan.pick.t === 'take' && pvPairs()[i]; return t ? { target: t, why: !q ? 'Worth an acorn: it fits your patterns.' : q.d > 0 ? 'Best now: ' + WM.ANI_NAME[G.market.toks[i]] + ', +' + q.d + ' (' + q.why + ').' : 'Best fit for your patterns and habitats.' } : null; }
-      if (G.stage === 'tile') { var c = WM.AI.choose(WM.clone(G), 'hard'); var e = document.querySelector('#map [data-c="' + (c && c.c) + '"]'); return e ? { target: e, why: 'Joins matching edges and leaves good animal spots.' } : null; }
-      if (G.stage === 'tok') { var m = WM.AI.choose(WM.clone(G), 'hard'); if (m.t === 'back') return { target: document.getElementById('backB'), why: 'No spot helps: returning keeps your patterns clean.' }; var e2 = document.querySelector('#map [data-c="' + m.c + '"]'); return e2 ? { target: e2, why: 'This spot scores the most for its card.' } : null; }
+      if (G.stage === 'tile') { var c = WM.AI.choose(WM.clone(G), 'normal'); var e = document.querySelector('#map [data-c="' + (c && c.c) + '"]'); return e ? { target: e, why: 'Joins matching edges and leaves good animal spots.' } : null; }
+      if (G.stage === 'tok') { var m = WM.AI.choose(WM.clone(G), 'normal'); if (m.t === 'back') return { target: document.getElementById('backB'), why: 'No spot helps: returning keeps your patterns clean.' }; var e2 = document.querySelector('#map [data-c="' + m.c + '"]'); return e2 ? { target: e2, why: 'This spot scores the most for its card.' } : null; }
       return null;
     }
   });

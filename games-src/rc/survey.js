@@ -35,7 +35,7 @@ const NATEV=[
 for(const c of PLANTS.concat(NATEV))CARD[c.k]=c;
 const HAUL={plants:['plant','plants',5,6],beasts:['rare animal','rare animals',5,6],sets:['chest set','chest sets',4,5],fossils:['fossil','fossils',1,9]};
 const haulLoses=k=>{G.sc[k]--;lg(`We lose 1 ${HAUL[k][0]} of our collection.`,'bad')};
-const haulAdd=k=>{if(G.sc[k]>=HAUL[k][3]){lg(`We have ${HAUL[k][3]} ${HAUL[k][1]} already: more do not count.`);return}G.sc[k]++;lg(`${cap(HAUL[k][0])} number ${G.sc[k]}: we have ${haulPts()} points.`,'big');fx('build')};
+const haulAdd=k=>{if(typeof G.sc[k]!=='number'){if(G.haul)G.haul[k]=(G.haul[k]||0)+1;lg(`1 ${HAUL[k][0]} for our collection.`,'good');return}if(G.sc[k]>=HAUL[k][3]){lg(`We have ${HAUL[k][3]} ${HAUL[k][1]} already: more do not count.`);return}G.sc[k]++;lg(`${cap(HAUL[k][0])} number ${G.sc[k]}: we have ${(SC().points||haulPts)()} points.`,'big');fx('build')};
 const haulPts=g=>{const s=(g||G).sc;return Object.keys(HAUL).reduce((n,k)=>n+s[k]*HAUL[k][2],0)};
 Object.assign(XOP,{
  nat:([,l])=>{const n=natC();if(n)ops(l,{actor:n.i})},
@@ -46,7 +46,7 @@ Object.assign(XOP,{
  feedPlant:([,n])=>{const no={l:'Let the plant die',frames:[{f:'fn',k:'haulGone',h:'plants'}]};if(food()<n){if(G.sc.plants)haulLoses('plants');return}ask('team',`The plant is hungry. Give it ${n} food?`,[{l:`Give ${n} food`,frames:[{f:'fn',k:'plantFed',n}]},no],{kind:'first'})},
  exhaustLand:(op,ctx)=>{if(ctx.pos==null)return;const t=tileAt(ctx.pos);t.src.forEach((s,i)=>{G.map[ctx.pos].exh[i]=G.map[ctx.pos].exh[i]||1});lg('The vine has choked everything on that land: its spots are used up.','bad')},
  finderReroll:()=>{const c=P(G.sc.finder);if(c&&!c.dead){c.rr=1;lg(`${c.nm} itches: from now on a good throw must be thrown again.`,'bad')}},
- findLost:()=>{const l=Object.keys(HAUL).filter(k=>G.sc[k]);ask('team','What do we lose of our collection?',l.sort((a,b)=>HAUL[a][2]-HAUL[b][2]).map(k=>({l:`1 ${HAUL[k][0]} (${pts(HAUL[k][2])})`,frames:[{f:'fn',k:'haulGone',h:k}]})),{kind:'first'})},
+ findLost:()=>{const l=Object.keys(HAUL).filter(k=>typeof G.sc[k]==='number'&&G.sc[k]);ask('team','What do we lose of our collection?',l.sort((a,b)=>HAUL[a][2]-HAUL[b][2]).map(k=>({l:`1 ${HAUL[k][0]} (${pts(HAUL[k][2])})`,frames:[{f:'fn',k:'haulGone',h:k}]})),{kind:'first'})},
  fossil:()=>haulAdd('fossils')});
 const pts=n=>`${n} point${n===1?'':'s'}`;
 FN.haulGone=fr=>{if(G.sc[fr.h])haulLoses(fr.h)};FN.plantFed=fr=>{pay('food',fr.n,[],true);lg('The plant is fed.','good')};

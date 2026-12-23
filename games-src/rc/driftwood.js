@@ -77,7 +77,7 @@ const tr=(c,k)=>!!c&&c.tr===k&&!c.dead,trOf=k=>G.chars.find(c=>tr(c,k)),sec=c=>c
 function secEnd(c,how){if(!c.sec)return;lg(`${c.nm}: “${XSECRETS[c.sec].n}” is over${how?': '+how:''}.`,'good');c.sec=null}
 // a job this castaway's trait forbids; own = already one of his pawns there
 const trNo=(c,k,own)=>c.tr==='child'&&k==='hunt'?`${c.nm} is a Child and never hunts`:c.tr==='elder'&&k==='explore'?`${c.nm} has Old Bones and never explores`:c.tr==='lazy'&&own?`${c.nm} is a Sleepyhead: only 1 pawn on each job`:null;
-const skillsOf=c=>CHARS[c.k].skills.concat(c.tr&&XTRAITS[c.tr].sk?[XTRAITS[c.tr].sk]:[]);
+const skillsOf=c=>CHARS[c.k].skills.concat(c.tr&&XTRAITS[c.tr].sk?[XTRAITS[c.tr].sk]:[]).concat(SC().skills?SC().skills(c):[]);
 // ---------- set-up of the parts ----------
 function xSetup(o){const X1=G.x;
  if(X1.spy)for(let i=0;i<3;i++)G.own.push({k:'d_spy',fut:false});

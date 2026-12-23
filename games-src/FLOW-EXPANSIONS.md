@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1139 rows of the box lists need pictures (**FLOW**), 272 are not clear from their name (**?**, the builder decides), 1282 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1138 rows of the box lists need pictures (**FLOW**), 269 are not clear from their name (**?**, the builder decides), 1321 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -95,14 +95,14 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | hollowbough | Fairground news cards | x2 | 5 | 5 card picture |  | 5 |  |
 | hollowbough | Renowned cards, first set | x3 | 1 | 1 tile |  | 10 |  |
 | hollowbough | The river box | x4 | 49 | 43 card picture, 2 board or map, 2 tile, 1 figure (3D source), 1 token picture | 7 |  |  |
-| hollowbough | River box extras | x5 | 2 | 2 card picture | 3 |  |  |
+| hollowbough | River box extras | x5 | 2 | 1 tile, 1 card picture |  | 10 |  |
 | hollowbough | The jubilee box | x6 | 2 | 1 card picture, 1 tile |  | 12 |  |
 | hollowbough | The mountain box | x7 | 2 | 1 card picture, 1 tile |  | 18 |  |
-| hollowbough | Mountain box extras | x8 | 5 | 3 card picture, 2 figure (3D source) | 1 |  |  |
+| hollowbough | Mountain box extras | x8 | 2 | 1 token picture, 1 tile |  | 7 |  |
 | hollowbough | The railway box | x9 | 4 | 2 token picture, 1 card picture, 1 tile |  | 14 |  |
 | hollowbough | The misty wood box | x10 | 4 | 2 token picture, 1 card picture, 1 tile |  | 15 |  |
-| hollowbough | Collector table pieces | x11 | 3 | 2 token picture, 1 figure (3D source) |  |  |  |
-| hollowbough | Give-away promo cards | x12 | 1 | 1 card picture |  |  |  |
+| hollowbough | Collector table pieces | x11 |  |  |  |  |  |
+| hollowbough | Give-away promo cards | x12 | 6 | 6 card picture |  | 6 |  |
 | kaiten-kitchen | Dipping Bowl promo | x1 | 1 | 1 card picture |  |  |  |
 | crown-city-smash | Gift cards of the first year | x1 | 11 | 11 card picture |  |  |  |
 | crown-city-smash | Secret powers | x2 | 11 | 8 card picture, 2 board or map, 1 token picture |  |  |  |
@@ -155,7 +155,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | perch-and-plume | Six region promo packs | x5 | 1 | 1 person or creature |  | 27 |  |
 | perch-and-plume | Southern Garden hummingbirds | x6 | 2 | 2 person or creature |  | 55 |  |
 | perch-and-plume | Learner pack | x7 |  |  |  |  |  |
-| shipwreck-isle | The Survey Ship | x1 | 12 | 7 card picture, 3 token picture, 2 board or map | 7 |  |  |
+| shipwreck-isle | The Survey Ship | x1 | 12 | 7 card picture, 3 token picture, 2 board or map | 8 | 16 |  |
 | shipwreck-isle | The Whispering Dark | x2 | 14 | 13 card picture, 1 token picture | 6 |  |  |
 | shipwreck-isle | The Driftwood Box | x3 | 9 | 6 card picture, 1 person or creature, 1 tile, 1 token picture | 11 |  |  |
 | shipwreck-isle | The Thick Logbook | x4 |  |  | 1 |  |  |

@@ -20,7 +20,6 @@
 .whm-num { position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fdeccd; color: var(--ink); font: 800 var(--t1)/20px var(--body); text-align: center; z-index: 2; }
 .whm-out .wht-card { filter: saturate(.35); opacity: .62; }
 .whm-rope::before { content: ''; position: absolute; left: -5px; top: -3px; bottom: -3px; width: 4px; border-radius: 2px; background: repeating-linear-gradient(180deg, #fff6e5 0 6px, #edc48e 6px 12px); z-index: 3; }
-.whm-lit { outline: 3px solid #f5c73d; outline-offset: 1px; }
 .whm p { margin: 0; } .whm-reach { font-size: var(--t2); }
 .whm-tasks { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr .78fr; gap: 6px; }
 .whm .whm-task { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: #f3ecfb; box-shadow: inset 0 0 0 2px #c3aee6; }
