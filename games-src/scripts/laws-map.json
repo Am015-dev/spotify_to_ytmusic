@@ -85,25 +85,23 @@
    "Play"
   ],
   "line": "#tray .say",
-  "lit": ".lit",
+  "lit": ".lit:not(#bids .stone):not(.sel),.tile.soft,#stay button,#tray .hp",
   "go": "#tray .btn",
   "mine": "sideToAct()===0&&!UI.modal",
   "move": "[G.round,G.phase,G.phase==='bid'?G.bidQueue.length:G.turnIdx]",
   "over": "!!G.over",
   "sim": {
    "init": "UI.sim=1;AIPLAN=null;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:['hard',level],mode:'x'});return {}",
-   "mine": "sideToAct()===0",
+   "mine": "sideToAct()===0&&!autoMove()",
    "legal": "validMoves(0)",
-   "rival": "aiMove(sideToAct())",
+   "rival": "sideToAct()===0?autoMove():aiMove(sideToAct())",
    "hint": "aiMove(0)",
    "apply": "var r=performMove(m,sideToAct());if(m.act==='start'&&G.cur===0&&!AIPLAN)AIPLAN=null;return r",
    "over": "!!G.over",
    "won": "!!G.over&&G.over.win.length===1&&G.over.win[0]===0"
   },
   "goWaits": false,
-  "can": "#brd .tile",
-  "canIf": "G.phase==='turn'&&!document.querySelector('.lit')",
-  "skip": "^(menu|hint|rules|show again|skip|faster|stop|by hand)"
+  "skip": "^(menu|hint|rules|show again|skip|faster|stop|undo|put back|back|cancel|another tile)"
  },
  "rampart-and-vine": {
   "play": "Play vs computer (one rival, Easy)",
@@ -649,10 +647,12 @@
    "[data-a=start]",
    "?[data-a=begin]"
   ],
-  "line": "#say .gd,#say .sx h3,#say h3",
-  "lit": "#tray .pw:not(.held),body.holding #isle [data-id],body.holding #camp [data-id]",
+  "line": "#now,#say .ord,#say .sx:not(:has(.ord)) h3,#say>h3",
+  "lit": "button.pw.glow,body.holding #board .cell.lit>.pl,body.holding #isle .hex.lit>.hb,body.holding #isle .srcw.lit>.src",
+  "can": "#tray button.pw:not(.glow):not(.held)",
   "go": "#say button,#go button.start:not(.wait),[data-a=nextday],[data-a=begin]",
-  "pop": "#story .ov,.ov,dialog[open]",
+  "pop": "#story .ov,.ov,dialog[open],#sheet[data-k=work]:not([hidden]) .shw",
+  "popline": ".shb>p",
   "pri": ".start,.b1,[data-a=nextday]",
   "skip": "^(menu|hint|rules|help|faster|skip|stop|take all|cancel|back|close|read|log|undo|show again)|✕",
   "mine": "typeof G!=='undefined'&&!!G&&!G.over&&(planning()||!!(T.ask&&G.q))",

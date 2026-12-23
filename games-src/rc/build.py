@@ -4,6 +4,10 @@ def art_have():   # the card paintings the live page can load
     import os
     return 'const ART_HAVE='+repr(sorted(f[:-5] for f in os.listdir('../../games/shipwreck-isle/art') if f.endswith('.webp')))+';\n'
 
+def exp_have():   # painted pictures of the added boxes; without a file the game shows its own drawing
+    import os
+    return 'const EXP_HAVE='+repr(sorted(f[:-5] for f in os.listdir('../../games/shipwreck-isle/media') if f.startswith('exp-') and f.endswith('.webp')))+',expPic=(n,d)=>EXP_HAVE.includes("exp-"+n)?"media/exp-"+n+".webp":d;\n'
+
 def audio_js():
     # sound effects stay embedded; the songs are separate files in games/shipwreck-isle/music/ (GA fetches them when first wanted)
     t=open(SRC['audio-data.js']).read();t=t[:t.index('},music:{')]
@@ -14,7 +18,7 @@ SRC={'gx-scenario.js':'../shell/gx-scenario.js','gx-rules.js':'../shell/gx-rules
 def src(f):
     if f=='campaign-data.js': return 'window.CAMPAIGN=%s;window.JSTORY=%s;'%tuple(json.dumps(json.load(open(x)),ensure_ascii=False,separators=(',',':')) for x in ('campaign.json','journey-story.json'))
     if f=='audio-data.js': return audio_js()
-    return (art_have() if f=='extras.js' else '')+open(SRC.get(f,f)).read()
+    return (art_have()+exp_have() if f=='extras.js' else '')+open(SRC.get(f,f)).read()
 b=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>\n'+src(m.group(1))+'\n</script>',b)
 h=h.replace('</head>','<style>\n'+open('../shell/gx-campaign.css').read()+open('../shell/gx-journey.css').read()+open('../shell/gx-story.css').read()+open('journey.css').read()+open('table.css').read()+open('../shell/gx-rules.css').read()+'\n</style>\n</head>',1)
 b=b.replace('</body>','<script>\n'+open('dev.js').read()+'\n</script>\n<script>\n'+open('../shell/gx-devreport.js').read()+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1

@@ -6,8 +6,8 @@ yes = measured and kept. Everything else says what breaks it.
 |---|---|---|---|---|
 | cauldron-fair | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | crown-city-smash | laptop: 1 jumps over 700 px, median 294 px; phone: 1 jumps over 362 px, median 124 px | not measured (10 pictures shown to a stranger) | touches without a choice: 35.2 % (under 25) | **yes** |
-| doorkick-dungeon | laptop: 30 jumps over 700 px, median 773 px; phone: 5 jumps over 362 px, median 194 px | 14 of 80 waits without a clear line or a lit thing | **yes** | **yes** |
-| emberclimb | laptop: 2 jumps over 700 px, median 514 px; phone: 0 jumps over 362 px, median 200 px | **yes** | **yes** | **yes** |
+| doorkick-dungeon | laptop: 4 jumps over 700 px, median 319 px; phone: 5 jumps over 362 px, median 167 px | stranger right 7 of 10 | **yes** | **yes** |
+| emberclimb | phone: 0 jumps over 362 px, median 200 px | stranger right 9 of 10 | **yes** | **yes** |
 | eternal-decks | laptop: 4 jumps over 700 px, median 354 px; phone: 3 jumps over 362 px, median 231 px | 1 of 70 waits without a clear line or a lit thing | always the hint wins: 65 % (under 60) | **yes** |
 | final-approach | laptop: 52 jumps over 700 px, median 549 px; phone: 49 jumps over 362 px, median 102 px | **yes** | **yes** | **yes** |
 | gloamwar | laptop: 12 jumps over 700 px, median 372 px; phone: 8 jumps over 362 px, median 191 px | stranger right 9 of 10 | **yes** | **yes** |
@@ -16,14 +16,14 @@ yes = measured and kept. Everything else says what breaks it.
 | kaiten-kitchen | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
 | lantern-dive | laptop: 33 jumps over 700 px, median 734 px; phone: 29 jumps over 362 px, median 429 px | 6 of 70 waits without a clear line or a lit thing | random taps win on Normal: 75 % (under 10); random taps win on Easy: 50 % (under 20); always the hint wins: 82.5 % (under 60); touches without a choice: 25 % (under 25) | **yes** |
 | meadowfold | laptop: 5 jumps over 700 px, median 345 px; phone: 7 jumps over 362 px, median 244 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
-| nebula-aces | laptop: 10 jumps over 700 px, median 255 px; phone: 8 jumps over 362 px, median 139 px | 5 of 68 waits without a clear line or a lit thing | **yes** | **yes** |
+| nebula-aces | laptop: 2 jumps over 700 px, median 249 px; phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | ochre-horizon | **yes** | **yes** | **yes** | **yes** |
 | onyx-atelier | **yes** | **yes** | **yes** | **yes** |
 | perch-and-plume | **yes** | **yes** | **yes** | box "Old World birds" half built: write offered true or false; box "Southern Isles" half built: write offered true or false; box "Eastern birds, pairs and big table" half built: write offered true or false; box "Southern Garden hummingbirds" half built: write offered true or false |
 | rampart-and-vine | laptop: 16 jumps over 700 px, median 578 px; phone: 20 jumps over 362 px, median 284 px | not measured (10 pictures shown to a stranger) | **yes** | box "Crown and outlaw" half built: write offered true or false; box "Watch keeps and hostages" half built: write offered true or false; box "Shrines, sieges and blank tiles (second publisher)" half built: write offered true or false; box "Jubilee festival" half built: write offered true or false; box "Gliders" half built: write offered true or false; box "Royal messengers" half built: write offered true or false; box "River crossings by ferry" half built: write offered true or false; box "Buried silver-and-gold" half built: write offered true or false; box "The two spellcasters" half built: write offered true or false; box "Toll thieves" half built: write offered true or false; box "Compass roses" half built: write offered true or false |
 | redline-rally | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | **yes** |
-| sands-of-qamar | laptop: 18 jumps over 700 px, median 586 px; phone: 18 jumps over 362 px, median 222 px | stranger right 8 of 10; 24 of 71 waits without a clear line or a lit thing | touches without a choice: 33.5 % (under 25) | **yes** |
-| shipwreck-isle | laptop: 18 jumps over 700 px, median 527 px; phone not measured (30 touches) | stranger right 7 of 10; 36 of 99 waits without a clear line or a lit thing | **yes** | box "The Survey Ship" half built: write offered true or false |
+| sands-of-qamar | **yes** | **yes** | **yes** | **yes** |
+| shipwreck-isle | laptop: 1 jumps over 700 px, median 237 px | 1 of 71 waits without a clear line or a lit thing | **yes** | **yes** |
 | short-fuse | phone: 1 jumps over 362 px, median 168 px | not measured (10 pictures shown to a stranger) | random taps win on Normal: 10 % (under 10); always the hint wins: 97.5 % (under 60) | box "Upright wires and end wires kit" half built: write offered true or false |
 | stitchwise | **yes** | **yes** | touches without a choice: 27.5 % (under 25) | **yes** |
 | sunglaze | laptop: 1 jumps over 700 px, median 330 px; phone: 5 jumps over 362 px, median 197 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
