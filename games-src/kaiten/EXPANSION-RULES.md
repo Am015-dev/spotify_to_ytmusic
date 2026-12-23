@@ -1,7 +1,7 @@
 # Expansion rules (read before coding)
 
 ## x1: Dipping Bowl promo (2014, 4 cards)
-State: built, a switch at set-up (quick game, hot-seat, watch, online host), off by default. Sources are second-hand (LIST, FORUM); the promo's own rule sheet was not found.
+State: built, a switch at set-up (quick game, hot-seat, watch, online host), on by default. Sources are second-hand (LIST, FORUM); the promo's own rule sheet was not found.
 
 - Adds **4 Dipping Bowl cards** to the deck. They are drafted like any card.
 - At the end of a round, count the **different background colours** of the cards each diner has on the table. The bowl's own colour counts.
@@ -14,7 +14,7 @@ State: built, a switch at set-up (quick game, hot-seat, watch, online host), off
 - Colours, from the card pictures on the published rule sheet: nigiri and Fire Paste yellow, rolls red, prawn purple, fish green, bun blue, sticks teal, custard pink. The bowl is its own brown (ours).
 - All 4 bowls go in at every player count. The third table's counter is compared like a diner's.
 
-One switch, off by default; with it off the game is move for move as before. No second expansion, so no combinations between expansions.
+One switch, on by default ("Base box only" is one tap); with it off the game is move for move as before. No second expansion, so no combinations between expansions.
 
 ## Looked at and not counted
 - The later bigger box is a stand-alone game; its own promos belong to it, not to this game.
