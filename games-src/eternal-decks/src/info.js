@@ -38,7 +38,7 @@
       var g = G(), w = -1, r = -1, now; g.woke.forEach(function (x, i) { if (x.id === id) w = i; }); g.rows.forEach(function (row, i) { if (row.et.indexOf(id) >= 0) r = i; });
       if (E[id].help || E[id].once || /^c\d/.test(id)) return later(id, w, r, a);
       var bl = blocked(id), hit = bl.length ? pl(bl.length, 'card') + ' in your hand (' + list(bl) + ')' : 'none of your cards';
-      if (a && w < 0) now = 'wake it and these 8 cards go under your deck. From then on its curse blocks ' + hit + '.';
+      if (a && w < 0) now = 'wake it and get these 8 cards. From then on its curse blocks ' + hit + '.';
       else if (a) now = 'the Gem stops this curse, which blocks ' + hit + '.' + (starFor(w) && !g.stars[starFor(w)] ? ' It also wins a Star.' : '');
       else if (w < 0) { var n = r >= 0 ? ED.openSpaces(g.rows[r]) : 0; now = (n ? 'asleep. ' + pl(n, 'more card') + (n === 1 ? ' fills' : ' fill') + ' its row. ' : 'the row is full. ') + 'Who fills it wakes one Sleeper and gets its 8 cards. Its curse would block ' + hit + '.'; }
       else if (g.woke[w].gem) now = 'awake, and a Gem stopped its curse. Nothing is blocked.';

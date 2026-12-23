@@ -1474,14 +1474,13 @@
         "n": 1,
         "to": "any",
         "kind": "floater",
-        "other": 1,
         "mine": 1
        }
       ]
      }
     ],
     "pic": "teal|bags@0,1.1,16|port@0,.7",
-    "text": "When you pay for a card with a Zohra tag, each floater here is worth 3 credits. Action: add 1 floater to another card."
+    "text": "When you pay for a card with a Zohra tag, each floater here is worth 3 credits. Action: add 1 floater to any card of yours."
    },
    {
     "id": "a11",
@@ -8949,7 +8948,7 @@
      }
     ],
     "pic": "sea|sail@0,1.3|",
-    "text": "Action: gain 1 credit per city or special tile of yours beside an ocean."
+    "text": "Action: gain 1 credit per city or special tile beside an ocean, whoever owns it."
    },
    {
     "id": "e57",
@@ -9531,6 +9530,28 @@
     ],
     "pic": "space|shuttle@-8,1.1,24|globe@28,.7,20",
     "text": "Pay 3 plants. Pay 3 steel. +3 rating. Gain 2 credits per earth tag you have."
+   },
+   {
+    "id": "e74",
+    "x": "x1",
+    "name": "Two Chairs at One Table",
+    "type": "event",
+    "cost": 4,
+    "tags": [],
+    "play": [
+     {
+      "op": "tr",
+      "n": 1
+     }
+    ],
+    "req": {
+     "leads": 2
+    },
+    "pic": "room|table@0,1.1|people@20,.8",
+    "need": [
+     "x6"
+    ],
+    "text": "+1 rating."
    }
   ],
   "corps": [
@@ -9684,7 +9705,10 @@
     "id": "ef4",
     "x": "x1",
     "name": "Night Pharmacy",
-    "tags": [],
+    "tags": [
+     "microbe",
+     "microbe"
+    ],
     "mc": 54,
     "flavor": "We are open. We should not be.",
     "start": [
@@ -9692,6 +9716,15 @@
       "op": "find",
       "n": 1,
       "tag": "science"
+     },
+     {
+      "op": "addres",
+      "n": 2,
+      "to": "self"
+     },
+     {
+      "op": "fine",
+      "n": 8
      }
     ],
     "res": "disease",
@@ -9723,7 +9756,7 @@
      }
     ],
     "pic": "night|flask@-10,1.2|lamp@28,.8",
-    "text": "Start: turn over cards until you find 1 with a science tag. Keep those, drop the rest. Each time anyone plays a microbe tag: add 1 disease to this card. Lose 4 credits. Each time you play a science tag: take 1 disease from here for +1 rating. If none is here you may close this company for +3 rating."
+    "text": "Start: turn over cards until you find 1 with a science tag. Keep those, drop the rest. Add 2 diseases to this card. Lose 8 credits. Each time anyone plays a microbe tag: add 1 disease to this card. Lose 4 credits. Each time you play a science tag: take 1 disease from here for +1 rating. If none is here you may close this company for +3 rating."
    },
    {
     "id": "ef5",

@@ -362,9 +362,9 @@
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -672,11 +672,11 @@
      }
     },
     {
-     "text": "Win in 58 turns or fewer",
+     "text": "Win in 66 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 58
+      "v": 66
      }
     }
    ],
@@ -752,11 +752,11 @@
      }
     },
     {
-     "text": "Win in 54 turns or fewer",
+     "text": "Win in 60 turns or fewer",
      "test": {
       "k": "turns",
       "op": "<=",
-      "v": 54
+      "v": 60
      }
     }
    ],
@@ -804,7 +804,8 @@
      "gentle": true
     },
     "hard": {
-     "prisms": 1
+     "prisms": 2,
+     "favors": 2
     }
    },
    "twist": null,
@@ -874,7 +875,7 @@
    },
    "levels": {
     "easy": {
-     "prisms": 4
+     "gentle": true
     },
     "hard": {
      "prisms": 1
@@ -895,9 +896,9 @@
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -969,9 +970,9 @@
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -1030,7 +1031,7 @@
      "gentle": true
     },
     "hard": {
-     "prisms": 1
+     "level": "standard"
     }
    },
    "twist": null,
@@ -1048,9 +1049,9 @@
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -1123,9 +1124,9 @@
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -1197,9 +1198,9 @@
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
@@ -1427,9 +1428,9 @@
      }
     },
     {
-     "text": "Win with a River Prism left",
+     "text": "Win with a Favor left",
      "test": {
-      "k": "prisms",
+      "k": "favors",
       "op": ">=",
       "v": 1
      }
