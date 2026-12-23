@@ -1,5 +1,5 @@
-// ---------- x11: Raiding party. Four Talon Prime aces; the huge Marauder frigate of this box is not built yet ----------
-EXPS.push({k:'x11',n:'Raiding party',d:'Four Talon Prime aces, a targeting computer and the refit that carries it.'});
+// ---------- x11: Raiding party. Four Talon Prime aces; the huge Marauder frigate is in huge-cards.js ----------
+EXPS.push({k:'x11',n:'Raiding party',d:'The huge Marauder frigate for the epic battle, four Talon Prime aces, a targeting computer and the refit that carries it.'});
 titleSlot('talonx');
 addBox('x11',{
   steed:{n:'Commander Steed',ship:'talonx',ps:8,pts:28,u:['T','Ms'],uniq:1,ab:'steed',t:'When you reveal your maneuver, you may change its speed by 1. The lowest speed is 1.'},
@@ -23,4 +23,4 @@ const sovDie=(D,f)=>{const i=['blank','focus','hit','evade','crit'].map(x=>D.ind
 on('preRoll',(s,d,w,t,P,k)=>named(s,'crit',f=>{G.sov=f;k()}));on('rolled',(s,d,A,k)=>{if(G.sov){sovDie(A.dice,G.sov);lg(s.side,`As foreseen: ${diceText(A.dice)}.`)}G.sov=null;k()});
 on('amodDone',(s,d,A,k)=>{if(preview(A).hits+preview(A).crits<1||defDice(s,d,A.bonus,A.rg,A.obs)<1)return k();named(d,'evade',f=>{G.sov=f;k()})});on('defRolled',(s,d,A,k)=>{if(G.sov){sovDie(A.def,G.sov);lg(d.side,`As foreseen: ${diceText(A.def)}.`)}G.sov=null;k()});
 READYX.x11=[READY[0],rdy('steed+t_prime+u_atc+u_adren kress+t_prime+u_atc+u_shock marrow+t_prime+u_atc slate'),READY[2]];
-BOXPAGES.push((mv,pic,H)=>[{id:'x11',title:'Expansion: Raiding party',size:[112,56],blocks:[['row',pic('talonx'),'Talon Prime','Four aces of the Iron Armada.'],['line','<b>Prime Refit</b>: a system slot, and the system card costs 4 points less.'],['line','<b>Precision Computer</b>: with a lock on the target, add 1 crit. Then no lock can be spent in this attack.'],['line','<b>The Sovereign</b>: once a round, name a die result before a friend rolls. 1 die turns to it.']]}]);
+BOXPAGES.push((mv,pic,H)=>[{id:'x11',title:'Expansion: Raiding party',size:[112,56],blocks:[['row',pic('marf'),'Marauder frigate','Iron Armada. Two ship cards, close guns, up to three batteries.'],['row',pic('talonx'),'Talon Prime','Four aces of the Iron Armada.'],['line','<b>Prime Refit</b>: a system slot, and the system card costs 4 points less.'],['line','<b>Precision Computer</b>: with a lock on the target, add 1 crit. Then no lock can be spent in this attack.'],['line','<b>The Sovereign</b>: once a round, name a die result before a friend rolls. 1 die turns to it.']]}]);

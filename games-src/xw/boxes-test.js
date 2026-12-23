@@ -195,6 +195,6 @@ const body=function(){/*KIT*/
 let fails=r('('+String(body).replace('/*KIT*/',()=>kit)+')()');
 // with every box off, whole games run move for move as if boxes.js did not exist
 {const rf=fs.readFileSync;const play=(q,sd)=>{q(`newGame({fac:[0,1],players:[{human:false},{human:false}],sizeK:'std',ex:{w1:true,w2:true,w3:true},seed:${sd}})`);let n=0;while(!q('G.winner')&&n++<9000)q('aiStep()');return q('JSON.stringify([G.log,G.rng,G.winner])')};
-  fs.readFileSync=function(f){return /(boxes|box-x\d+)\.js$/.test(String(f))?'':rf.apply(fs,arguments)};const bare=load();fs.readFileSync=rf;const full=load();
+  fs.readFileSync=function(f){return /(boxes|box-x\d+|huge|huge-cards)\.js$/.test(String(f))?'':rf.apply(fs,arguments)};const bare=load();fs.readFileSync=rf;const full=load();
   for(const sd of [11,12])if(play(bare,sd)!==play(full,sd)){fails++;console.log('FAIL a switched-off box changes the game, seed '+sd)}}
 console.log(fails?'boxes-test: FAILED':'boxes-test: all good, switched-off boxes change nothing');process.exit(fails?1:0);
