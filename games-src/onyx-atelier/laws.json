@@ -1,0 +1,37 @@
+{
+ "slug": "onyx-atelier",
+ "commit": "b8bfbbe9c",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 867,
+   "far": 37,
+   "worst": 1317,
+   "jumps": 56,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 493,
+   "far": 34,
+   "worst": 681,
+   "jumps": 55,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 75,
+  "silent": 3
+ },
+ "emptyTouch": 2.7,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 52.5,
+  "empty": 1.9,
+  "decisions": 2052
+ }
+}

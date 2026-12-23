@@ -1,6 +1,6 @@
 # Twin Thrones: expansion rules (read before any code)
 
-Our own names; x1..x7 as in coverage.json. **All seven are built** (22 Dec 2026), each behind its own switch, off by default. Code: `src/boxes-data.js` (what is in each box), `src/boxes.js` (rules), `src/boxes-ui.js` (table, questions, coach, rules pages), `src/boxes-art.js` (pictures). Tests: `boxes-test.js`, `boxes-sheet-test.js`, `boxes-tap-test.js`, `same-test.js` (all off = the old game, move for move), `rates.js`. Sources: BOOK = published leaflet, PHOTO = its pictures, LIST = public fan data, FORUM = community pages.
+Our own names; x1..x7 as in coverage.json. **All seven are built** (22 Dec 2026), each behind its own switch, on by default since 23 Dec (Extras on the title, key `tt_extras`); Playing Alone is a way to play with its own button. Code: `src/boxes-data.js` (what is in each box), `src/boxes.js` (rules), `src/boxes-ui.js` (table, questions, coach, rules pages), `src/boxes-art.js` (pictures). Tests: `boxes-test.js`, `boxes-sheet-test.js`, `boxes-tap-test.js`, `mixes-test.js` (every mix the books allow), `same-test.js` (all off = the old game, move for move), `rates.js`. Sources: BOOK = published leaflet, PHOTO = its pictures, LIST = public fan data, FORUM = community pages.
 Cost letters: W wood, C clay, S stone, G glass, P papyrus.
 
 ## x1: The far-row wonder (small gift card) (2015)
@@ -48,7 +48,7 @@ Pieces:
 - God trade: the Gold Giver: 12 coins: 1 [BOOK]
 - God civic: the Fair One: 9 points: 1 [BOOK]
 - God civic: the Finder: look through the discard pile, build one card free: 1 [BOOK]
-- God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it: 1 [BOOK]
+- God civic: the Sweeper: discard any card of the structure, face up or down, and take the token on it: 1 [publisher's erratum, replaces the leaflet]
 - God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again: 1 [BOOK]
 - God works: the Mender: build one of your wonders free using a card from the discard pile: 1 [BOOK]
 - God works: the Claimant: take a rival unbuilt wonder: 1 [BOOK]
@@ -227,7 +227,6 @@ Rule changes:
 
 ## Where the books are silent: what we chose
 - x1 build cost: not public. Ours is that of Marble Barrow (clay 2, glass 2, papyrus 1), the nearest wonder.
-- x3, the Sweeper: a gift on the card is thrown away with it (the book says so; one public engine gives it to the player).
 - x3, treasury and Hoard Keeper: own coins are spent first, then the safe ones.
 - x3, several empty places when Age II begins (only after an early Playhouse): the door takes the first one from the left.
 - x6, rebuilding a thrown-away speaker or plotter: allowed, and it acts.
@@ -237,3 +236,10 @@ Rule changes:
 - x5: sides are seen from the player's chair; of two free cards at the same spot the nearer first; a starting token pays its coins; his wonders count towards the seven; it is played with the base game (and x1, x2, x4), not with x3 or x6.
 - x7: the Echo repeats any used plot except itself.
 - x4: the new pictures take the place of the first ones.
+
+## Checked by a second reader against the publisher's FAQ and errata (23 Dec 2026)
+- Sweeper: the token on the card is yours (erratum; the first leaflet said it is thrown away). Repaired.
+- Placing or moving a piece is never a must (FAQ). Placing had no way to stop; repaired.
+- The mark on a great shrine is a chain sign, also for the link edict; a green swap pays the active player first; both at six is a draw; the eighth wonder stays out. All were right.
+- **Open:** do the shields of an unmade or wrecked wonder stay? The first leaflet and an answer of the publisher in 2020 say yes, the later errata leave the word shields out of the list. Ours: they stay.
+- **Open:** a step back of the pawn, when the war edict is lost, that meets a war marker or the rival's Siege Craft: no public answer. Ours: both work.

@@ -78,7 +78,7 @@ function newGame(cfg) {
   UI.aiHold = null; UI.aiRun = false; UI.cfg = cfg; UI.humans = cfg.humans; UI.view = 0; UI.lastHuman = 0; UI.ghost = null; UI.free = null; UI.wipe = null; UI.undo = null; UI.lit = null; UI.userPan = 0; UI.passed = -1;
   $('#start').hidden = true; document.documentElement.classList.remove('wm-title'); $('#rs').hidden = true; try { GX.close(); } catch (e) { }
   fitView(true); render(); step(); save(); musicSync(); goalShow();
-  var q = window.CAMPAIGN && CAMPAIGN.quick; if (q && q.intro && UI.mode === 'quick' && !UI.fast) setTimeout(function () { toast(q.intro[Math.floor(Math.random() * q.intro.length)], 2600); }, 500);   // one-line flavour (text in campaign.json)
+  var q = window.CAMPAIGN && CAMPAIGN.quick; if (q && q.intro && UI.mode === 'quick' && !UI.fast && !G.way) setTimeout(function () { toast(q.intro[Math.floor(Math.random() * q.intro.length)], 2600); }, 500);   // one-line flavour (text in campaign.json)
   return G;
 }
 function quickLine() { var q = window.CAMPAIGN && CAMPAIGN.quick; if (!q || UI.mode !== 'quick' || !G) return ''; var t = G.solo ? q.solo : G.winner === -2 ? q.tie : G.winner === 0 ? q.win : q.lose; return t ? '<p class="qline">' + esc(t) + '</p>' : ''; }
@@ -93,7 +93,8 @@ function step() {
   if (G.seats[G.cur].ai) { UI.aiT = setTimeout(aiStep, UI.fast ? 30 : G.seats[G.cur].done >= G.turns - 1 ? 200 : AIDELAY); return; }
   if (UI.humans > 1 && UI.passed !== G.cur && (G.stage === 'pick' || G.stage === 'key' || G.hold && G.hold.first)) { showPass(); return; }
   UI.lastHuman = G.viewer = G.cur; if (UI.view !== G.cur) { UI.view = G.cur; fitView(false, true); }
-  render(); if (G.stage === 'pick' || G.stage === 'key' || G.stage === 'row') fitView(); if (typeof tutFix === 'function') tutFix();   // a new frame, if the valley needs one, only between turns
+  if (G.stage === 'key' && G.keys.length === 1) WM.apply(G, { t: 'key', i: 0 });   // the last keystone is no choice
+  render(); if (G.hold && G.hold.first || G.stage === 'pick' || G.stage === 'key' || G.stage === 'row') fitView(); if (typeof tutFix === 'function') tutFix();   // a new frame, if the valley needs one, only between turns
   autoTok();
 }
 function autoTok() {   // no legal tile at all: the animal must go back (the only forced case)
@@ -516,14 +517,15 @@ function lineText(pv) {
   var A = G.hold && G.hold.tok && WM.ANI_NAME[G.hold.tok];
   if (G.stage === 'key') return o('Choose a keystone to start with', 'You lay it next to your valley.');
   if (G.stage === 'row') return UI.rswap ? o('Tap two animals to swap them', 'It costs an acorn.') : o('Lay an own pair?', s.row.length + ' left, ' + (G.turns - s.done) + ' chances.');
-  if (G.hold && G.hold.first) return UI.ghost ? o('Place it here') : o('Lay your extra keystone', 'It touches your valley.');
-  if (wayPend()) return o('Set a waymark on the new tile?', 'Take a card. The tile then takes no animal.');
+  if (G.hold && G.hold.first) return UI.ghost ? o('Place it here') : o('Lay your extra keystone', xNew('key', 'New: with waymarks everybody adds one first.', 'x-way') || 'It touches your valley.');
+  if (wayPend()) return o('Set a waymark here?', xNew('way', 'New: its card scores at the end. One per land.', 'x-way') || 'Take its card. This tile then takes no animal.');
   if (G.stage === 'pick') return UI.wipe ? o('Tap the animals to replace') : UI.free ? o(UI.free.ti == null ? 'Tap any tile' : 'Now tap any animal', 'The acorn joins any two.') : UI.acornMenu ? o('Spend an acorn') : o('Take a tile and its animal', UI.last && !L0 ? UI.last.said.join(' ') : '');
   if (hint && UI.negT && (G.stage === 'tok' || UI.ghost)) var neg = 'The \u2212' + Math.abs(UI.negT.d) + ' spot: ' + pvNegWhy(UI.negT.parts) + '.';
+  var nt = G.stage === 'tile' && xNewTile(G.hold.tile); if (nt) return o(UI.ghost ? 'Place it here' : 'Tap a spot for the tile', nt);
   if (G.stage === 'tile') return UI.ghost ? o(quickTok() && (ghostTakes() || WM.tokSpots(s.env, G.hold.tok).length) ? 'Place it, or tap a ring for the ' + A : 'Place it here', hint && pv ? pvReason(pv) : '') : o('Tap a spot for the tile', hint ? pv ? pvReason(pv) : 'The number is what it scores there.' : '');
   return WM.tokSpots(s.env, G.hold.tok).length ? o('Settle the ' + A + ' on a ringed tile', hint && pv ? pvReason(pv) : neg || 'Or skip it: it goes back to the bag.') : o('No tile takes the ' + A, 'It goes back to the bag.');
 }
-function renderLine(pv) { if (!G) return; var t = lineText(pv); var l = $('#line'); l.innerHTML = '<div class="lt"><b>' + esc(t.b) + '</b>' + (t.s ? '<span>' + esc(t.s) + '</span>' : '') + '</div>'; l.classList.toggle('more', l.firstChild.scrollHeight > l.firstChild.clientHeight + 1); }
+function renderLine(pv) { if (!G) return; UI.xpage = null; var t = lineText(pv), l = $('#line'); l.innerHTML = '<div class="lt"><b>' + esc(t.b) + '</b>' + (t.s ? '<span>' + esc(t.s) + '</span>' : '') + '</div>' + (UI.xpage ? '<button type="button" class="ab xr" data-gxr-open="' + UI.xpage + '">Rule</button>' : ''); l.classList.toggle('xn', !!UI.xpage); l.classList.toggle('more', l.firstChild.scrollHeight > l.firstChild.clientHeight + 1); }
 // a cut line opens in full on a tap; the next tap anywhere closes it
 document.addEventListener('click', function (e) {
   var f = $('#full'); if (f) { f.remove(); return; }
@@ -706,11 +708,11 @@ function showResult() {
 // ---------------------------------------------------------------- title + setup
 function showTitle() {
   clearTimeout(UI.aiT); UI.aiHold = null; UI.aiRun = false; UI.rivLay = null; UI.mode = 'quick'; UI.camp = null; try { GX.close(); } catch (e) { } $('#rs').hidden = true; $('#pass').hidden = true;
-  var st = $('#start'), sv = loadSave(), c = UI.setup || (UI.setup = Object.assign({ opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext(), lim: 0, x: {} }, UI.prefs.setup || {})); xFix(c); var seats = [1, 2, 3, 4, 5, 6].slice(0, xMax(c));
+  var st = $('#start'), sv = loadSave(), c = UI.setup || (UI.setup = Object.assign({ opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext(), lim: 0, x: {} }, UI.prefs.setup || {})); xStart(c); xFix(c); var seats = [1, 2, 3, 4, 5, 6].slice(0, xMax(c));
   st.hidden = false; st.classList.toggle('front', UI.sv !== 'setup'); document.documentElement.classList.add('wm-title');
   if (UI.sv === 'setup') {
     var seg = function (id, list, cur) { return '<div class="seg" data-k="' + id + '">' + list.map(function (o) { return '<button type="button" class="sg' + (o[0] === cur ? ' on' : '') + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
-    st.innerHTML = '<div class="tbox"><h1 class="logo">Wildmark</h1>' +
+    st.innerHTML = '<div class="tbox"><h1 class="logo">Wildmark</h1>' + xTop(c) + (c.cards === 'scen' ? '' : xSwitches(c)) +
       '<div class="lbl">Scoring cards</div>' + seg('cards', [['mix', 'Drawn'], ['a', 'First game'], ['f', 'Family'], ['i', 'Middle'], ['scen', 'Scenario']], c.cards).replace('class="seg"', 'class="seg five"') + scenPick(c) + xSetup(c) +
       '<div class="lbl">Rival rangers</div>' + seg('opp', seats.map(function (n) { return [n - 1, n > 1 ? '' + (n - 1) : 'Solo']; }), c.opp) +
       '<div class="lbl">Rival skill</div>' + seg('ai', [['gentle', 'Gentle'], ['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], c.ai) +
@@ -724,7 +726,7 @@ function showTitle() {
   st.innerHTML = '<div class="tcard"><div class="tban">' + titleTiles() + '</div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p>' +
     '<div class="tbot">' +
     (sv ? '<button type="button" class="big" id="resumeB">Resume game</button>' : '') +
-    '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + '</small></button>' +
+    '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + (c.cards === 'scen' ? '' : ', ' + xWord(c)) + '</small></button>' +
     (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
     '<div class="trow"><button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
     '<button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button></div></div>';
@@ -736,7 +738,7 @@ function titleTiles() {
     at(['forest'], ['bear'], 'bear', 0, 0, 0) + at(['river', 'meadow'], ['salmon'], 'salmon', 1, 0, 1) + at(['peak'], ['hawk'], 'hawk', 2, 0, 0) +
     at(['meadow', 'marsh'], ['fox'], 'fox', 0, 1, 2) + at(['forest', 'river'], ['elk'], 'elk', 1, 1, 4) + '</svg>';
 }
-var CARD_SUM = { mix: 'One of four cards is drawn for each animal.', a: 'The A cards: the easiest set to learn.', f: 'One card for all animals: any group of 1, 2 or 3+ scores 2, 5, 9.', i: 'One card for all animals: a group of 2, 3 or 4+ scores 5, 8, 12.' };
+var CARD_SUM = { mix: 'One card is drawn for each animal.', a: 'The A cards: the easiest set to learn.', f: 'One card for all animals: any group of 1, 2 or 3+ scores 2, 5, 9.', i: 'One card for all animals: a group of 2, 3 or 4+ scores 5, 8, 12.' };
 function scenNext() { var d = UI.prefs.scen || {}; for (var i = 1; i < 15; i++) if (!d[i]) return i; return 15; }
 function scenGoals(n) { var g = WM.newGame({ np: 1, seed: 1, scen: n, x: WM.scenX(n) }); return WM.scenCheck(g, 0).map(function (x) { return x.text; }); }
 function scenPick(c) {   // the 15 scenarios: numbers to choose from, passed ones ticked, and what the chosen one asks

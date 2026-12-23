@@ -1,0 +1,37 @@
+{
+ "slug": "sands-of-qamar",
+ "commit": "4a4419f3e",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 586,
+   "far": 18,
+   "worst": 1091,
+   "jumps": 62,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 222,
+   "far": 18,
+   "worst": 575,
+   "jumps": 62,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 71,
+  "silent": 24
+ },
+ "emptyTouch": 0,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 52.5,
+  "empty": 33.5,
+  "decisions": 5140
+ }
+}

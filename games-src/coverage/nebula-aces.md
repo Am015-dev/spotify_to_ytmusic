@@ -152,7 +152,7 @@
 | Every ship moves | adds: stationary speed-0 maneuver counts as a maneuver; needs no template | in | cards-test.js standing still |
 | Lock range 1-3 | exception: one title locks any enemy on the table | in | cards-test.js titles |
 
-### Armada aces pack (2014, off by default): incomplete
+### Armada aces pack (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -168,7 +168,7 @@
 |---|---|---|---|
 | 1 modification per ship | exception: one title allows 2 different modifications on its ship (pilot skill above 4) | in | boxes-test.js t_bare |
 
-### Large ship: transport (2014, off by default): not started
+### Large ship: transport (2014, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -176,10 +176,10 @@
 | Ship models in the box set | 2 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
 | New pilot cards, Ox transport | 1 | 0 | missing | LIST |
-| New pilot cards, Lancer | 4 | 0 | missing | LIST |
+| New pilot cards, Lancer | 4 | 4 | in | LIST |
 | New cargo upgrade cards | 9 | 0 | missing | LIST |
-| New torpedo upgrade cards | 1 | 0 | missing | LIST |
-| New mech upgrade cards | 4 | 0 | missing | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New mech upgrade cards | 4 | 4 | in | LIST |
 | New crew upgrade cards | 4 | 0 | missing | LIST |
 | New title upgrade cards | 3 | 0 | missing | LIST |
 | New modification upgrade cards | 1 | 0 | missing | LIST |
@@ -204,7 +204,7 @@
 | One copy of a card may be doubled | adds: Limited trait: one per ship | missing |  |
 | Obstacles are asteroids | adds: optional: a huge ship token as one big obstacle instead of 3 asteroids | missing |  |
 
-### Large ship: frigate (2014, off by default): not started
+### Large ship: frigate (2014, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -213,7 +213,7 @@
 | New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
 | New pilot cards, Bastion frigate, fore | 1 | 0 | missing | LIST |
 | New pilot cards, Bastion frigate, aft | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 6 | 0 | missing | LIST |
+| New crew upgrade cards | 6 | 4 | part: the others belong to the huge ship | LIST |
 | New hardpoint upgrade cards | 2 | 0 | missing | LIST |
 | New cargo upgrade cards | 1 | 0 | missing | LIST |
 | New team upgrade cards | 3 | 0 | missing | LIST |
@@ -229,7 +229,7 @@
 | Destroyed at hull | replaces: a section at hull is crippled (card flipped, fewer slots, cannot be targeted); ship lost when both are | missing |  |
 | Primary range 1-3 | exception: this primary works at R3-5 only, four side arcs | missing |  |
 
-### Wave 4 (2014, off by default): incomplete
+### Wave 4 (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -254,7 +254,7 @@
 | Activation starts with the lowest skill dial | adds: before it, each cloaked ship may decloak: barrel roll or boost with straight-2; not a maneuver; allowed while stressed; not onto ships, obstacles or off table | in | boxes-test.js decloak |
 | Ion weapon gives 1 ion token | exception: ion missile gives 2 | in | boxes-test.js ion missile |
 
-### Compact aces pack (2014, off by default): incomplete
+### Compact aces pack (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -274,7 +274,7 @@
 | Upgrades cost 0 or more | adds: negative-cost upgrade lowers squad total | in | boxes-test.js u_refit |
 | Pilot skill from the card | exception: a system sets skill 0 in Activation; latest effect wins | in | boxes-test.js u_lull |
 
-### Wave 5 (2014, off by default): incomplete
+### Wave 5 (2014, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -296,7 +296,7 @@
 | Obstacles affect every ship | exception: some cards ignore obstacles or shoot from on them | in | boxes-test.js mirel, u_steady |
 | Large ships block nothing | exception: a modification lets a large ship obstruct | in | boxes-test.js m_bulk |
 
-### Wave 6, third side (2015, off by default): incomplete
+### Wave 6, third side (2015, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -329,20 +329,20 @@
 | Mech slot | adds: salvaged mech and illicit slots | in | boxes-test.js side-bound cards, u_loose, u_hotshot |
 | Bearings: straight, bank, turn, K-turn | adds: loop: bank path then end facing back (225 degrees); no flip if it overlaps a ship | in | boxes-test.js loop (3 tests) |
 
-### Large ship: raider frigate (2015, off by default): not started
+### Large ship: raider frigate (2015, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | New ship classes (model, stats): Marauder frigate, fore, Marauder frigate, aft | 2 | 0 | missing | LIST |
 | Ship models in the box set | 3 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
-| New pilot cards, Talon Prime | 4 | 0 | missing | LIST |
+| New pilot cards, Talon Prime | 4 | 4 | in | LIST |
 | New pilot cards, Marauder frigate, fore | 1 | 0 | missing | LIST |
 | New pilot cards, Marauder frigate, aft | 1 | 0 | missing | LIST |
-| New system upgrade cards | 1 | 0 | missing | LIST |
+| New system upgrade cards | 1 | 1 | in | LIST |
 | New hardpoint upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 5 | 0 | missing | LIST |
-| New title upgrade cards | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 5 | 1 | part: the others belong to the huge ship | LIST |
+| New title upgrade cards | 4 | 1 | part: the others belong to the huge ship | LIST |
 | Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
 | Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
@@ -351,7 +351,7 @@
 |---|---|---|---|
 | Epic ships of one faction | adds: the second faction gets a huge ship; its deck is in the box | missing |  |
 
-### Wave 7 (2015, off by default): incomplete
+### Wave 7 (2015, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -383,68 +383,68 @@
 | Bomb tokens: proton, seismic, mine | adds: new tokens: ion (2 ion at R1), net (1 damage, 2 ion, skip action), scatter mines (3 tokens, 2 attack dice each after erratum) | in: effects match the public card texts of the tokens | boxes-test.js u_ionb, u_net, u_scatter |
 | Destroyed ship leaves | exception: one title launches a new small ship from the wreck | in: where the pod is placed is not public: ours starts where the mother ship was | boxes-test.js t_pod |
 
-### Second core set (2015, off by default): not started
+### Second core set (2015, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Lancer II, Talon II | 2 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
-| New pilot cards, Talon II | 6 | 0 | missing | LIST |
-| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
-| New mech upgrade cards | 2 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New tech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
-| Replacement damage deck (14 kinds) | 33 | 0 | missing | LIST |
+| New ship classes (model, stats): Lancer II, Talon II | 2 | 2 | in | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 2 | 2 | in | LIST |
+| New pilot cards, Talon II | 6 | 6 | in | LIST |
+| New pilot cards, Lancer II | 4 | 4 | in | LIST |
+| New mech upgrade cards | 2 | 2 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New tech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 14 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
+| Replacement damage deck (14 kinds) | 33 | 33 | in | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Damage deck of the first core set | replaces: new 33-card deck replaces it; each player uses own deck if two are on the table | missing |  |
-| Two factions of the first core | adds: new sub-factions share their side's squad | missing |  |
-| Bearings as before | adds: half roll: turn template, then turned 90 degrees at the end (180 total); skipped if it cannot avoid a ship | missing |  |
-| No tech slot | adds: tech upgrades | missing |  |
-| Obstacles: asteroids | adds: debris cloud: take 1 stress after stress check; after action roll 1 die, C = 1 crit; may still attack | missing: which box first brought the debris tokens is not confirmed |  |
+| Damage deck of the first core set | replaces: new 33-card deck replaces it; each player uses own deck if two are on the table | in: one deck for both sides, the newer one | boxes-test.js second damage deck and one test per new card |
+| Two factions of the first core | adds: new sub-factions share their side's squad | in | boxes-test.js x13 numbers; unit.js |
+| Bearings as before | adds: half roll: turn template, then turned 90 degrees at the end (180 total); skipped if it cannot avoid a ship | in | boxes-test.js half roll |
+| No tech slot | adds: tech upgrades | in | boxes-test.js u_guide |
+| Obstacles: asteroids | adds: debris cloud: take 1 stress after stress check; after action roll 1 die, C = 1 crit; may still attack | in: which box first brought the debris tokens is not confirmed: here they come with this one, three of the six obstacles | boxes-test.js debris |
 
-### Wave 8 (2015, off by default): not started
+### Wave 8 (2015, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Homestead, Skiff, Scow, Lurker, Talon Seed | 5 | 0 | missing | LIST |
-| Ship models in the box set | 7 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 5 | 0 | missing | LIST |
-| New pilot cards, Talon II | 3 | 0 | missing | LIST |
-| New pilot cards, Lancer II | 2 | 0 | missing | LIST |
-| New pilot cards, Homestead | 4 | 0 | missing | LIST |
-| New pilot cards, Scow | 4 | 0 | missing | LIST |
-| New pilot cards, Lurker | 4 | 0 | missing | LIST |
-| New pilot cards, Talon Seed | 4 | 0 | missing | LIST |
-| New pilot cards, Skiff | 4 | 0 | missing | LIST |
-| New talent upgrade cards | 6 | 0 | missing | LIST |
-| New tech upgrade cards | 1 | 0 | missing | LIST |
-| New modification upgrade cards | 2 | 0 | missing | LIST |
-| New title upgrade cards | 5 | 0 | missing | LIST |
-| New cannon upgrade cards | 1 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New missile upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 11 | 0 | missing | LIST |
-| New turret upgrade cards | 1 | 0 | missing | LIST |
-| New system upgrade cards | 2 | 0 | missing | LIST |
-| New mech upgrade cards | 1 | 0 | missing | LIST |
-| New salvaged mech upgrade cards | 2 | 0 | missing | LIST |
-| New bomb upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 83 | 0 | missing | LIST |
+| New ship classes (model, stats): Homestead, Skiff, Scow, Lurker, Talon Seed | 5 | 5 | in: the turret arc of the Scow is ours: the card list names no arcs | LIST |
+| Ship models in the box set | 7 | 7 | in | LIST |
+| New maneuver dials (one kind per new class) | 5 | 5 | in | LIST |
+| New pilot cards, Talon II | 3 | 3 | in | LIST |
+| New pilot cards, Lancer II | 2 | 2 | in | LIST |
+| New pilot cards, Homestead | 4 | 4 | in | LIST |
+| New pilot cards, Scow | 4 | 4 | in | LIST |
+| New pilot cards, Lurker | 4 | 4 | in | LIST |
+| New pilot cards, Talon Seed | 4 | 4 | in | LIST |
+| New pilot cards, Skiff | 4 | 4 | in | LIST |
+| New talent upgrade cards | 6 | 6 | in | LIST |
+| New tech upgrade cards | 1 | 1 | in | LIST |
+| New modification upgrade cards | 2 | 2 | in | LIST |
+| New title upgrade cards | 5 | 5 | in | LIST |
+| New cannon upgrade cards | 1 | 1 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New missile upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 11 | 11 | in | LIST |
+| New turret upgrade cards | 1 | 1 | in | LIST |
+| New system upgrade cards | 2 | 2 | in | LIST |
+| New mech upgrade cards | 1 | 1 | in | LIST |
+| New salvaged mech upgrade cards | 2 | 2 | in | LIST |
+| New bomb upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 83 | 60 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| No tractor | adds: tractor token: -1 agility each, removed at End phase; on a small ship the opponent may also move it | missing: the move effect (roll or boost by the opponent) not confirmed in a source |  |
-| Every ship deploys separately | adds: docking: a small ship rides a mother ship and is deployed after its maneuver | missing |  |
-| Cloak only on ships with the icon | exception: an illicit upgrade gives cloak, can break at end of round | missing |  |
-| Bomb tokens | adds: thermal token: 1 damage and 1 stress at R1 | missing |  |
+| No tractor | adds: tractor token: -1 agility each, removed at End phase; on a small ship the opponent may also move it | in: agility, the End phase and the drag along a straight 1 (sideways or ahead) are in forum and wiki excerpts of the reference card; the die for a ship pulled onto a rock is our reading | box-x14-test.js tractor (5 tests) |
+| Every ship deploys separately | adds: docking: a small ship rides a mother ship and is deployed after its maneuver | in: rear edge and any maneuver of its dial: FORUM. Mother ship destroyed: the shuttle comes free with 1 crit, our reading (not public) | box-x14-test.js docking, launch, mother ship destroyed, t_pup |
+| Cloak only on ships with the icon | exception: an illicit upgrade gives cloak, can break at end of round | in | box-x14-test.js u_mantle |
+| Bomb tokens | adds: thermal token: 1 damage and 1 stress at R1 | in | box-x14-test.js u_thermal |
 
-### Large ship: brood carrier (2015, off by default): not started
+### Large ship: brood carrier (2015, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -452,8 +452,8 @@
 | Ship models in the box set | 3 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
 | New pilot cards, Brood carrier | 1 | 0 | missing | LIST |
-| New pilot cards, Talon | 4 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
+| New pilot cards, Talon | 4 | 4 | in | LIST |
+| New crew upgrade cards | 3 | 1 | part: the others belong to the huge ship | LIST |
 | New team upgrade cards | 1 | 0 | missing | LIST |
 | New modification upgrade cards | 3 | 0 | missing | LIST |
 | New cargo upgrade cards | 3 | 0 | missing | LIST |
@@ -467,106 +467,106 @@
 |---|---|---|---|
 | Docking for one small ship | adds: carrier holds up to 4 small ships of one type and deploys 2 a round | missing |  |
 
-### Armada veterans pack (2016, off by default): not started
+### Armada veterans pack (2016, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New pilot cards, Talon Maul | 3 | 0 | missing | LIST |
-| New pilot cards, Trident | 3 | 0 | missing | LIST |
-| New title upgrade cards | 3 | 0 | missing | LIST |
-| New modification upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New pilot cards, Talon Maul | 3 | 3 | in | LIST |
+| New pilot cards, Trident | 3 | 3 | in | LIST |
+| New title upgrade cards | 3 | 3 | in | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 11 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Costs positive or small refit | adds: titles with cost -2 that remove slots | missing |  |
-| Lock at R1-3 | replaces: a modification locks only at R3 and beyond | missing |  |
+| Costs positive or small refit | adds: titles with cost -2 that remove slots | in | box-x16-test.js t_x7, t_shut |
+| Lock at R1-3 | replaces: a modification locks only at R3 and beyond | in | box-x16-test.js m_long |
 
-### Wave 9 (2016, off by default): not started
+### Wave 9 (2016, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 | 0 | missing | LIST |
-| Ship models in the box set | 4 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
-| New pilot cards, Steadfast | 4 | 0 | missing | LIST |
-| New pilot cards, Duelist | 6 | 0 | missing | LIST |
-| New pilot cards, Prowler | 4 | 0 | missing | LIST |
-| New pilot cards, Talon Ops | 4 | 0 | missing | LIST |
-| New title upgrade cards | 4 | 0 | missing | LIST |
-| New mech upgrade cards | 1 | 0 | missing | LIST |
-| New modification upgrade cards | 2 | 0 | missing | LIST |
-| New crew upgrade cards | 4 | 0 | missing | LIST |
-| New system upgrade cards | 1 | 0 | missing | LIST |
-| New tech upgrade cards | 1 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New torpedo upgrade cards | 1 | 0 | missing | LIST |
-| New illicit upgrade cards | 2 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 0 | missing | LIST |
+| New ship classes (model, stats): Steadfast, Talon Ops, Duelist, Prowler | 4 | 4 | in: which hulls fire to the rear and that the Prowler has the turning arc: FORUM, the card list names no arcs | LIST |
+| Ship models in the box set | 4 | 4 | in | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | in | LIST |
+| New pilot cards, Steadfast | 4 | 4 | in | LIST |
+| New pilot cards, Duelist | 6 | 6 | in | LIST |
+| New pilot cards, Prowler | 4 | 4 | in | LIST |
+| New pilot cards, Talon Ops | 4 | 4 | in | LIST |
+| New title upgrade cards | 4 | 4 | in | LIST |
+| New mech upgrade cards | 1 | 1 | in | LIST |
+| New modification upgrade cards | 2 | 2 | in | LIST |
+| New crew upgrade cards | 4 | 4 | in | LIST |
+| New system upgrade cards | 1 | 1 | in | LIST |
+| New tech upgrade cards | 1 | 1 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New illicit upgrade cards | 2 | 2 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 46 | 35 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Turret or fixed rear arc | adds: movable arc in one of four quarters, turned by the rotate-arc action | missing |  |
-| Rear arc on one large ship | adds: rear arcs on small ships | missing |  |
+| Turret or fixed rear arc | adds: movable arc in one of four quarters, turned by the rotate-arc action | in | box-x17-test.js the turning arc, the arc is chosen at the start |
+| Rear arc on one large ship | adds: rear arcs on small ships | in | box-x17-test.js rear arcs on small ships |
 
-### Compact heroes pack (2016, off by default): not started
+### Compact heroes pack (2016, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New pilot cards, Lancer II | 4 | 0 | missing | LIST |
-| New pilot cards, Longhaul | 4 | 0 | missing | LIST |
-| New title upgrade cards | 2 | 0 | missing | LIST |
-| New modification upgrade cards | 1 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
-| New tech upgrade cards | 2 | 0 | missing | LIST |
-| New talent upgrade cards | 2 | 0 | missing | LIST |
-| New mech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New pilot cards, Lancer II | 4 | 4 | in | LIST |
+| New pilot cards, Longhaul | 4 | 4 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 3 | 3 | in | LIST |
+| New tech upgrade cards | 2 | 2 | in | LIST |
+| New talent upgrade cards | 2 | 2 | in | LIST |
+| New mech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 28 | 20 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Deploy within range 1 of own edge | exception: one pilot deploys anywhere beyond range 3 of enemies | missing |  |
-| Stressed: no actions | exception: a tech allows boost/roll with up to 2 stress | missing |  |
-| Stress check right after the move | replaces: a tech moves it after the action | missing |  |
+| Deploy within range 1 of own edge | exception: one pilot deploys anywhere beyond range 3 of enemies | in | box-x18-test.js hal |
+| Stressed: no actions | exception: a tech allows boost/roll with up to 2 stress | in | box-x18-test.js u_warm |
+| Stress check right after the move | replaces: a tech moves it after the action | in | box-x18-test.js u_record |
 
-### Wave 10 (2016, off by default): not started
+### Wave 10 (2016, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Tall shuttle, Grappler, Hatchet, Dropship | 4 | 0 | missing | LIST |
-| Ship models in the box set | 5 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 4 | 0 | missing | LIST |
-| New pilot cards, Talon | 4 | 0 | missing | LIST |
-| New pilot cards, Tall shuttle | 4 | 0 | missing | LIST |
-| New pilot cards, Grappler | 4 | 0 | missing | LIST |
-| New pilot cards, Dropship | 4 | 0 | missing | LIST |
-| New pilot cards, Hatchet | 6 | 0 | missing | LIST |
-| New title upgrade cards | 5 | 0 | missing | LIST |
-| New crew upgrade cards | 12 | 0 | missing | LIST |
-| New talent upgrade cards | 3 | 0 | missing | LIST |
-| New illicit upgrade cards | 2 | 0 | missing | LIST |
-| New modification upgrade cards | 3 | 0 | missing | LIST |
-| New tech upgrade cards | 2 | 0 | missing | LIST |
-| New condition cards | 4 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 65 | 0 | missing | LIST |
+| New ship classes (model, stats): Tall shuttle, Grappler, Hatchet, Dropship | 4 | 4 | in | LIST |
+| Ship models in the box set | 5 | 5 | in | LIST |
+| New maneuver dials (one kind per new class) | 4 | 4 | in | LIST |
+| New pilot cards, Talon | 4 | 4 | in | LIST |
+| New pilot cards, Tall shuttle | 4 | 4 | in | LIST |
+| New pilot cards, Grappler | 4 | 4 | in | LIST |
+| New pilot cards, Dropship | 4 | 4 | in | LIST |
+| New pilot cards, Hatchet | 6 | 6 | in | LIST |
+| New title upgrade cards | 5 | 5 | in | LIST |
+| New crew upgrade cards | 12 | 12 | in | LIST |
+| New talent upgrade cards | 3 | 3 | in | LIST |
+| New illicit upgrade cards | 2 | 2 | in | LIST |
+| New modification upgrade cards | 3 | 3 | in | LIST |
+| New tech upgrade cards | 2 | 2 | in | LIST |
+| New condition cards | 4 | 4 | in: four conditions, functions from the card list | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 65 | 49 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| No condition cards | adds: condition cards assigned by a card to any ship, removed as they say | missing |  |
-| Ships move forward | adds: reverse maneuvers (straight and banks) on one dial | missing: how the template is laid: not public (web search) |  |
-| One face per upgrade | adds: two-faced upgrades flipped during play | missing |  |
-| Set-up in own band | exception: some cards place friends anywhere near one ship or change placing order | missing |  |
-| Attack on your turn only | exception: one talent lets an ally spend the lock, one card guesses enemy dials | missing |  |
+| No condition cards | adds: condition cards assigned by a card to any ship, removed as they say | in | box-x19-test.js Dark Omen, Blind Faith, Pinned Down, Unpaid Debt |
+| Ships move forward | adds: reverse maneuvers (straight and banks) on one dial | in: how the template is laid is our reading: at the rear edge, mirrored, the ship keeps looking ahead (not public) | box-x19-test.js reverse |
+| One face per upgrade | adds: two-faced upgrades flipped during play | in | box-x19-test.js t_wingup, t_wingdn |
+| Set-up in own band | exception: some cards place friends anywhere near one ship or change placing order | in | box-x19-test.js dorne, u_hyper |
+| Attack on your turn only | exception: one talent lets an ally spend the lock, one card guesses enemy dials | in | box-x19-test.js u_sync, u_tamor |
 
-### Large ship: trader cruiser (2017, off by default): not started
+### Large ship: trader cruiser (2017, on by default: everything for small and large ships; the huge ship is not built yet): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -574,13 +574,13 @@
 | Ship models in the box set | 2 | 0 | missing | LIST |
 | New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
 | New pilot cards, Trader cruiser | 1 | 0 | missing | LIST |
-| New pilot cards, Gnat | 4 | 0 | missing | LIST |
+| New pilot cards, Gnat | 4 | 4 | in | LIST |
 | New hardpoint upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
-| New title upgrade cards | 4 | 0 | missing | LIST |
+| New crew upgrade cards | 3 | 2 | part: the others belong to the huge ship | LIST |
+| New title upgrade cards | 4 | 1 | part: the others belong to the huge ship | LIST |
 | New cargo upgrade cards | 2 | 0 | missing | LIST |
-| New modification upgrade cards | 1 | 0 | missing | LIST |
-| New cannon upgrade cards | 2 | 0 | missing | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| New cannon upgrade cards | 2 | 2 | in | LIST |
 | New team upgrade cards | 1 | 0 | missing | LIST |
 | Pilot and upgrade cards printed in the box set, reprints and copies included | 40 | 0 | missing | LIST |
 | Damage decks of this huge ship | not public | 0 | not public: not in the card list; searched web | LIST |
@@ -589,141 +589,141 @@
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Bombs are the only dropped tokens | adds: container and cargo tokens | missing: token rules not public (web search) |  |
-| Upgrades fixed after squad building | exception: some crew swap an equipped card during play | missing |  |
+| Upgrades fixed after squad building | exception: some crew swap an equipped card during play | part: the second such crew card belongs to a huge ship | box-x20-test.js u_fence |
 
-### Wave 11 (2017, off by default): not started
+### Wave 11 (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
-| New pilot cards, Raptor bomber | 5 | 0 | missing | LIST |
-| New pilot cards, Talon Brute | 4 | 0 | missing | LIST |
-| New pilot cards, Bulldog gunship | 4 | 0 | missing | LIST |
-| New missile upgrade cards | 2 | 0 | missing | LIST |
-| New title upgrade cards | 1 | 0 | missing | LIST |
-| New turret upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
-| New talent upgrade cards | 3 | 0 | missing | LIST |
-| New bomb upgrade cards | 1 | 0 | missing | LIST |
-| New system upgrade cards | 1 | 0 | missing | LIST |
-| New salvaged mech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 | 3 | in: the wide arc of the Bulldog, and that one captain flies the Raptor for the Free Compact and all others for the outlaws: not in the card list, ours | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 3 | 3 | in | LIST |
+| New pilot cards, Raptor bomber | 5 | 5 | in | LIST |
+| New pilot cards, Talon Brute | 4 | 4 | in | LIST |
+| New pilot cards, Bulldog gunship | 4 | 4 | in | LIST |
+| New missile upgrade cards | 2 | 2 | in | LIST |
+| New title upgrade cards | 1 | 1 | in | LIST |
+| New turret upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 3 | 3 | in: Forest Commandos may need two crew slots on the printed card: not confirmed, built with one as in the list | LIST |
+| New talent upgrade cards | 3 | 3 | in | LIST |
+| New bomb upgrade cards | 1 | 1 | in: the Bomblet Rack may need two bomb slots on the printed card: not confirmed, built with one as in the list | LIST |
+| New system upgrade cards | 1 | 1 | in | LIST |
+| New salvaged mech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 26 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Reinforce only on huge ships | adds: small ship reinforce: fore or aft, +1 E against attackers on that side until end of round | missing |  |
-| Bomb tokens | adds: bomblet: each ship at R1 rolls 2 attack dice | missing |  |
-| Bombs dropped in play | adds: one system places bombs during set-up | missing |  |
+| Reinforce only on huge ships | adds: small ship reinforce: fore or aft, +1 E against attackers on that side until end of round | in | box-x21-test.js brace |
+| Bomb tokens | adds: bomblet: each ship at R1 rolls 2 attack dice | in | box-x21-test.js bomblet |
+| Bombs dropped in play | adds: one system places bombs during set-up | in | box-x21-test.js u_mapper |
 
-### Outlaw aces pack (2017, off by default): not started
+### Outlaw aces pack (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New pilot cards, Jackal | 2 | 0 | missing | LIST |
-| New pilot cards, Adder | 3 | 0 | missing | LIST |
-| New title upgrade cards | 2 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New missile upgrade cards | 1 | 0 | missing | LIST |
-| New condition cards | 3 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New pilot cards, Jackal | 2 | 2 | in | LIST |
+| New pilot cards, Adder | 3 | 3 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New missile upgrade cards | 1 | 1 | in | LIST |
+| New condition cards | 3 | 3 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 18 | 9 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One title per ship | exception: one title allows a second | missing |  |
-| Own pilot ability | adds: a condition lends ability or skill | missing |  |
+| One title per ship | exception: one title allows a second | in | box-x22-test.js t_mk2 |
+| Own pilot ability | adds: a condition lends ability or skill | in | box-x22-test.js mimic |
 
-### Wave 12 (2017, off by default): not started
+### Wave 12 (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
-| New pilot cards, Harbinger gunboat | 4 | 0 | missing | LIST |
-| New pilot cards, Stinger heavy | 4 | 0 | missing | LIST |
-| New pilot cards, Cradle shuttle | 4 | 0 | missing | LIST |
-| New title upgrade cards | 5 | 0 | missing | LIST |
-| New cannon upgrade cards | 2 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New illicit upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 2 | 0 | missing | LIST |
-| New mech upgrade cards | 2 | 0 | missing | LIST |
-| New missile upgrade cards | 1 | 0 | missing | LIST |
-| New salvaged mech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| New ship classes (model, stats): Harbinger gunboat, Stinger heavy, Cradle shuttle | 3 | 3 | in | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 3 | 3 | in | LIST |
+| New pilot cards, Harbinger gunboat | 4 | 4 | in | LIST |
+| New pilot cards, Stinger heavy | 4 | 4 | in | LIST |
+| New pilot cards, Cradle shuttle | 4 | 4 | in | LIST |
+| New title upgrade cards | 5 | 5 | in | LIST |
+| New cannon upgrade cards | 2 | 2 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New illicit upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 2 | 2 | in | LIST |
+| New mech upgrade cards | 2 | 2 | in | LIST |
+| New missile upgrade cards | 1 | 1 | in | LIST |
+| New salvaged mech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Discarded ordnance stays discarded | adds: reload action: flip discarded torpedo/missile cards back, take weapons-disabled | missing |  |
-| No jam on small ships | adds: jam token: removed together with a focus, evade or own lock the ship has or gets | missing |  |
-| Arcs: primary, rear, movable | adds: bullseye arc for some cards | missing: its width is not public in the sources reached |  |
-| Never attack or lock friends | exception: one mech allows both | missing |  |
+| Discarded ordnance stays discarded | adds: reload action: flip discarded torpedo/missile cards back, take weapons-disabled | in | box-x23-test.js reload |
+| No jam on small ships | adds: jam token: removed together with a focus, evade or own lock the ship has or gets | in | box-x23-test.js jam |
+| Arcs: primary, rear, movable | adds: bullseye arc for some cards | in: 15 mm wide, the gap between the front guides, to range 3 | box-x23-test.js lane |
+| Never attack or lock friends | exception: one mech allows both | in | box-x23-test.js u_rogue5 |
 
-### Wave 13 (2017, off by default): not started
+### Wave 13 (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Talon Whisper, Heavy bomber | 2 | 0 | missing | LIST |
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 2 | 0 | missing | LIST |
-| New pilot cards, Talon Whisper | 4 | 0 | missing | LIST |
-| New pilot cards, Heavy bomber | 4 | 0 | missing | LIST |
-| New bomb upgrade cards | 1 | 0 | missing | LIST |
-| New system upgrade cards | 1 | 0 | missing | LIST |
-| New title upgrade cards | 2 | 0 | missing | LIST |
-| New tech upgrade cards | 2 | 0 | missing | LIST |
-| New modification upgrade cards | 1 | 0 | missing | LIST |
-| New talent upgrade cards | 1 | 0 | missing | LIST |
-| New condition cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 33 | 0 | missing | LIST |
+| New ship classes (model, stats): Talon Whisper, Heavy bomber | 2 | 2 | in | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New maneuver dials (one kind per new class) | 2 | 2 | in | LIST |
+| New pilot cards, Talon Whisper | 4 | 4 | in | LIST |
+| New pilot cards, Heavy bomber | 4 | 4 | in | LIST |
+| New bomb upgrade cards | 1 | 1 | in | LIST |
+| New system upgrade cards | 1 | 1 | in | LIST |
+| New title upgrade cards | 2 | 2 | in | LIST |
+| New tech upgrade cards | 2 | 2 | in | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| New talent upgrade cards | 1 | 1 | in | LIST |
+| New condition cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 33 | 18 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Bombs dropped behind | exception: launch forward with straight-5 (non-action bombs) | missing |  |
-| At most one of each bomb card effect | adds: a rack title gives 3 spare charges | missing |  |
-| No damage from upkeep | adds: a condition makes bomb hits worse | missing |  |
+| Bombs dropped behind | exception: launch forward with straight-5 (non-action bombs) | in | box-x24-test.js u_lob |
+| At most one of each bomb card effect | adds: a rack title gives 3 spare charges | in | box-x24-test.js u_silos |
+| No damage from upkeep | adds: a condition makes bomb hits worse | in | box-x24-test.js Rattled |
 
-### Wave 14 (2018, off by default): not started
+### Wave 14 (2018, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Talon Ferry | 1 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 1 | 0 | missing | LIST |
-| New pilot cards, Lancer | 4 | 0 | missing | LIST |
-| New pilot cards, Talon Ferry | 4 | 0 | missing | LIST |
-| New pilot cards, Dropship | 4 | 0 | missing | LIST |
-| New system upgrade cards | 2 | 0 | missing | LIST |
-| New crew upgrade cards | 6 | 0 | missing | LIST |
-| New torpedo upgrade cards | 1 | 0 | missing | LIST |
-| New modification upgrade cards | 3 | 0 | missing | LIST |
-| New title upgrade cards | 1 | 0 | missing | LIST |
-| New condition cards | 2 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 0 | missing | LIST |
+| New ship classes (model, stats): Talon Ferry | 1 | 1 | in | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 1 | 1 | in | LIST |
+| New pilot cards, Lancer | 4 | 4 | in | LIST |
+| New pilot cards, Talon Ferry | 4 | 4 | in | LIST |
+| New pilot cards, Dropship | 4 | 4 | in | LIST |
+| New system upgrade cards | 2 | 2 | in | LIST |
+| New crew upgrade cards | 6 | 6 | in | LIST |
+| New torpedo upgrade cards | 1 | 1 | in | LIST |
+| New modification upgrade cards | 3 | 3 | in | LIST |
+| New title upgrade cards | 1 | 1 | in | LIST |
+| New condition cards | 2 | 2 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 42 | 27 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Ship abilities fixed | adds: wing configuration upgrades: flip between open and closed at start of Activation | missing |  |
-| Coordinate and jam on huge or few ships | exception: crew give coordinate; small ships jam | missing |  |
-| Lock stays until replaced | exception: a modification may shed an enemy lock when placed | missing |  |
+| Ship abilities fixed | adds: wing configuration upgrades: flip between open and closed at start of Activation | in | box-x25-test.js Folding Wings |
+| Coordinate and jam on huge or few ships | exception: crew give coordinate; small ships jam | in: reach of the small ship jam: range 1-2, from common knowledge | box-x25-test.js Jam; u_tacoff |
+| Lock stays until replaced | exception: a modification may shed an enemy lock when placed | in | box-x25-test.js m_baffler |
 
-### Combinations of expansions (2018, off by default): incomplete
+### Combinations of expansions (2018, some of them play already, with the boxes that are on): incomplete
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Combination x1+x2 | combination: turret primary ship with turret upgrade: both ignore the arc; large ship needs 2 ion | in: built; R126 | logic-test.js R126; boxes-test.js x1+x2 |
 | Combination x2+x7 | combination: a large ion-immune-to-one ship and 2-token ion missile: ionised at once | in | boxes-test.js ion missile |
-| Combination x7+x14 | combination: tractor lowers agility after the +2 of cloak (all modifiers add up, floor 0) | missing |  |
-| Combination x10+x23 | combination: loop bearings may be turned into half rolls by one pilot only | missing |  |
-| Combination x13+base | combination: use one damage deck: the newer one replaces the first | missing |  |
+| Combination x7+x14 | combination: tractor lowers agility after the +2 of cloak (all modifiers add up, floor 0) | in | box-x14-test.js tractor counts after the +2 of a cloak |
+| Combination x10+x23 | combination: loop bearings may be turned into half rolls by one pilot only | in: the pilot comes with x22 | box-x22-test.js ecke |
+| Combination x13+base | combination: use one damage deck: the newer one replaces the first | in | boxes-test.js second damage deck |
 | Combination x5/x6/x11/x15/x20 | combination: huge ships only in Epic or missions, never in 100-point play | missing |  |
 | Combination x5+x12 | combination: bombs and huge ships: an effect that hits both sections, the opponent picks one | missing |  |
 | Combination any | combination: a squad never mixes factions; unique names once across pilots and upgrades | in | boxes-test.js third side; unit.js unique character |

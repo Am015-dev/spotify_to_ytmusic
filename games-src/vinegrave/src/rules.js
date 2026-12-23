@@ -86,13 +86,13 @@ const PAGES=[
   ['line','You are second. A rival crew plays 10 tiles a round, one after each of your main actions. 5 block a place. 5 discover, climb, hunt and buy.'],
   ['line','Its level, 0 to 5, is the number of <b>bold</b> tiles: they buy the best card and still act in round 5. An arrow on the next tile settles every tie. More: [[alone|Two add-ons]].']]},
  {id:'alone',title:'Alone: two add-ons',blocks:[
-  ['line','Pick <b>Alone</b> on the title, then <b>More for the table</b>.'],
+  ['line','Pick <b>Alone</b> on the title: they lie right below it.'],
   ['heading','Goals of the crew'],
   ['line','Each round 2, 3 or 4 of five goals lie open. If the crew is first, it takes 2 points. If you are first, nobody does.'],
   ['heading','Fierce crew'],
   ['line','Levels 6 to 10 bring fierce tiles. They buy two cards, climb twice in round 5, and make each idol worth 1 more. A fierce hunt also moves a notebook, never above the magnifier.']]},
  {id:'boxes',title:'More for the table',blocks:[
-  ['line','Pick them on the title: <b>Rivals and island</b>, then <b>More for the table</b>. All are off in your first game, and any mix works.'],
+  ['line','Pick them on the title: <b>Rivals and island</b>, then <b>More for the table</b>. Your first game is without them, and any mix works.'],
   ['row',card('balloon'),'New finds','18 items, 11 artifacts, 5 guardians, 8 ruins, 4 idols and 3 helpers join the stacks.'],
   ['row',()=>PIC.leader('hawker'),'[[leaders|Leaders]]','Own cards, own shrines, one special power.'],
   ['row',()=>PIC.temple(),'[[temples|Two climbs]]','Laid over either shore.'],
@@ -118,6 +118,7 @@ const PAGES=[
   ['row',()=>PIC.encBack(2),'[[enc|Encounters]]','Five new ruins make you draw one.'],
   ['row',()=>PIC.leader('reporter'),'[[leaders3|Reporter and tinkerer]]','Two more leaders, and two simple ones.'],
   ['row',()=>PIC.temple(),'[[temples2|Two more climbs]]','Water stairs and root caves.'],
+  ['row',()=>PIC.lantern('#2bb3a6'),'[[temples3|Night and day temples]]','Two more islands, 30 pieces.'],
   ['row',card('patched-plane'),'[[tale|The second story]]','Six chapters alone against a crew.']]},
  {id:'tale',title:'The second story',blocks:[
   ['line','Each chapter has a <b>goal</b>. Miss it and you play again, or go on with −10 and a handicap.'],
@@ -136,6 +137,12 @@ const PAGES=[
   ['line','Water covers one price on steps 3 and 7 and slides when somebody climbs there. Behind it lie ruins: a magnifier uses one. From step 7 an arrowhead, a jewel and an idol lead straight to the temple.'],
   ['heading','Root caves'],
   ['line','A notebook picks a hidden idol on steps 3 and 5. A magnifier may give an unused idol to a pedestal there for its gift; each pedestal takes one. Step 6 costs an artifact.']]},
+ {id:'temples3',title:'Night and day temples',blocks:[
+  ['line','Each is an island of its own: other camps, other trips, another climb.'],
+  ['heading','Night'],
+  ['line','Dark tablets pay like tablets. With one of them and a marker higher up you use an <b>altar</b>: lay an artifact there or use the one that lies there. The most tablets on an altar win its points, but each one costs points at the end.'],
+  ['heading','Day'],
+  ['line','Buy day tiles where your markers stand; two make one more shrine. A <b>way into the rock</b> keeps your magnifier for good, and a lantern climbs from the bottom.']]},
  {id:'signs2',title:'Signs of the new finds',blocks:[
   ['table',[['Words','Meaning'],['Stall −1','One card of the stall leaves the game.'],['Ready','A used guardian gift works once more.'],['Gift off','Turn down an unused gift as a price.'],['Look 4','Drop up to two of your next four cards, or keep one.'],['See 2','On a discovery this turn, draw two and keep one.'],['0+, 1+, 3+','What you have reached: pick one of those.']]],
   ['line','A gift that says \"instead\" may be used either way.']]},

@@ -131,7 +131,7 @@
   function spend(p, n) { var P = G.pl[p], a = Math.min(P.mc, n); P.mc -= a; if (n > a) P.heat -= n - a; }
   function cardCost(p, id) {
     var c = CARDS[id], d = 0;
-    effects(p).forEach(function (x) { if (kindOf(x.e) === 'disc') { var t = x.e.tag; if (!t || t === 'req' && c.req || (c.tags || []).indexOf(t) >= 0 || (t === 'event' && c.type === 'event')) d += x.e.n; } });
+    effects(p).forEach(function (x) { if (kindOf(x.e) === 'disc') { var t = x.e.tag; d += x.e.n * (!t || t === 'req' && c.req || t === 'event' && c.type === 'event' ? 1 : (c.tags || []).filter(function (y) { return y === t; }).length); }   /* each tag of the kind counts */ });
     if (G.pl[p].next && G.pl[p].next.disc) d += G.pl[p].next.disc;
     if (G.pl[p].tuck && G.pl[p].tuck[id]) d += G.pl[p].tuck[id];   // cubes on a card that waits under another
     return Math.max(0, c.cost - d);
@@ -176,6 +176,7 @@
       else if (k === 'nopass') { if (G.pl.some(function (Q) { return Q.passed; })) return false; }
       else if (k === 'chair') { if (!G.co || G.co.chair !== p) return false; }
       else if (k === 'coup') { if (!G.co || G.co.chair !== -1 || !leads(p) || !G.pl[p].del) return false; }
+      else if (k === 'leads') { if (!G.co || leads(p) < q) return false; }
       else if (k === 'tr') { if (G.pl[p].tr < q) return false; }
       else if (k === 'citiesAll') { if (cities(p, true) < q) return false; }
       else if (k === 'greeneries') { if (greeneries(p) < q) return false; }
@@ -747,7 +748,7 @@
       case 'zohraTags': return tagCount(p, 'Zohra', strict);
       case 'topProd': return Math.max.apply(null, pr);
       case 'lifeRes': return Object.keys(P.res).reduce(function (n, id) { return n + (/^(microbe|animal)$/.test(card(id).res) ? P.res[id] : 0); }, 0);
-      case 'vpCards': return laid(function (c) { return c.vp && !(c.vp < 0); });   // printed points, 0 or more, events too
+      case 'vpCards': return laid(function (c) { return c.type !== 'event' && c.vp && !(c.vp < 0); });   // printed points, 0 or more; played events are out of sight
       case 'fireTiles': return land(function (S) { return S.volcanic || S.adj.some(function (a) { return sp(a).volcanic; }); });
       case 'cardKinds': return cardKinds(p).length;
       case 'resKinds': return cardKinds(p).length + RES.filter(function (r) { return P[r] > 0; }).length;
@@ -948,7 +949,7 @@
   function playOpener(p, id) {
     var P = G.pl[p], c = CARDS[id];
     if (!opsPossible(p, c.play, id)) { P.mc += 15; ev({ k: 'gain', p: p, r: 'mc', n: 15 }); log(p, who(p) + ' could not use ' + c.name + ' and took 15 credits.'); return; }
-    P.played.push(id); ev({ k: 'play', p: p, id: id }); log(p, who(p) + ' opened with ' + c.name + '.'); queueOps(p, c.play, id); if (P.echo && id !== 'eo04') { P.echo = false; queueOps(p, c.play, id); } watch(p, id); openTiles();
+    P.played.push(id); ev({ k: 'play', p: p, id: id }); log(p, who(p) + ' opened with ' + c.name + '.'); queueOps(p, c.play, id); if (P.echo && id !== 'eo04') { P.echo = false; queueOps(p, [{ op: 'echo' }], 'eo04'); } watch(p, id); openTiles();
   }
   function keepOk(p, d, ids) { return Array.isArray(ids) && ids.every(function (id, i) { return d.cards.indexOf(id) >= 0 && ids.indexOf(id) === i; }) && (ids.length === d.keep || d.any || d.pay > 0 && !ids.length) && d.pay * ids.length <= cash(p); }
   function performMove(m) {

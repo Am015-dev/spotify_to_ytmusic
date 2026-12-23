@@ -198,9 +198,53 @@ addBox('x12',{
   u_double:{n:'Double Laser Turret',slot:'Tu',pts:6,t:'Attack 3, range 2-3, any direction, twice. Each hit deals 1 damage; then cancel all dice.',wpn:WPN(3,[2,3],{arc:'T',twice:1,one:1})},
   u_scatter:{n:'Scatter Mines',slot:'Bo',pts:4,t:'Action: discard this card to drop 3 small mines. The ship that touches one rolls 2 attack dice and suffers 1 damage for each hit and crit.',act:'PC',actL:'Drop scatter mines'},
   u_bay:{n:'Bay Chief',slot:'C',pts:1,t:'You may drop bombs along a straight 2 instead of a straight 1.'},
-  u_crack:{n:'Crack Shot',slot:'T',pts:1,t:'When attacking a ship in your firing arc, before dice are compared, you may discard this card to cancel 1 evade result.'},
+  u_crack:{n:'Parting Word',slot:'T',pts:1,t:'When attacking a ship in your firing arc, before dice are compared, you may discard this card to cancel 1 evade result.'},
   u_pierce:{n:'Piercing Missiles',slot:'Ms',pts:3,t:'Attack (target lock): discard this card. Attack 3, range 2. On a hit, deal 1 faceup damage card straight past the shields; then cancel all dice.',wpn:WPN(3,[2,2],{need:'TL',discard:1,face:1})},
   m_slam:{n:'Smooth Slam',slot:'Mo',pts:2,needAct:'SA',t:'After a slam, if you touched no ship and no obstacle, you may take 1 free action.'},
   m_bank:{n:'Twin Ion Mark Two',slot:'Mo',pts:1,ships:['talon','talonx','maul','trident','razor','shade','bulwark','talon2','seed','brute','ferry','whisper','hatchet','talonops'],t:'All your bank maneuvers count as green. Only for small Armada hulls.'},
   m_fins:{n:'Steering Fins',slot:'Mo',pts:1,ship:'barge',t:'When you reveal a turn, you may switch to the bank of the same speed and side.'},
   m_ionbump:{n:'Ion Bumper',slot:'Mo',pts:2,large:1,t:'After an enemy maneuver makes it overlap you, roll 1 attack die: on a hit or crit it gets 1 ion token.'}});
+
+// ---------- x13: The second core box: a new damage deck, debris, half rolls and tech ----------
+EXPS.push({k:'x13',n:'Second generation',d:'Lancer II and Talon II, tech cards, half rolls, debris clouds and a new damage deck for everybody.'});
+SLOTN.Te='Tech';
+// dial columns 9 and 10 are the half rolls, left and right
+Object.assign(SHIPS,{
+  lancer2:{n:'Lancer II heavy fighter',model:'lancer2',ex:'x13',fac:0,atk:3,agi:2,hull:3,sh:3,acts:['F','TL','BO'],dial:dialFrom([[0,0,0,0,0,0],[0,2,2,2,0,0],[1,1,2,1,1,0],[1,1,2,1,1,0,0,0,3,3],[0,0,1,0,0,3]])},
+  talon2:{n:'Talon II light fighter',model:'talon2',ex:'x13',fac:1,atk:2,agi:3,hull:3,sh:1,acts:['F','TL','BR','E'],dial:dialFrom([[0,0,0,0,0,0],[1,0,0,0,1,0],[2,2,2,2,2,0,3,3],[1,1,2,1,1,0],[0,0,1,0,0,3],[0,0,1,0,0,0]])}});
+addBox('x13',{
+  ashw:{n:'Ash Squadron Pilot',ship:'lancer2',ps:2,pts:24,u:['Tp','M','Te']},
+  corsq:{n:'Coral Squadron Veteran',ship:'lancer2',ps:4,pts:26,u:['T','Tp','M','Te']},
+  brisa:{n:'"Brisa"',ship:'lancer2',ps:5,pts:27,u:['Tp','M','Te'],uniq:1,ab:'brisa',t:'When you boost, you may use the turn 1 templates.'},
+  rafe:{n:'Rafe Dunmore',ship:'lancer2',ps:8,pts:31,u:['T','Tp','M','Te'],uniq:1,uid:'rafe',ab:'rafe',t:'While you have a focus token, you may change 1 of your focus results to a hit or an evade in every attack.'},
+  zedsq:{n:'Zed Squadron Pilot',ship:'talon2',ps:1,pts:15,u:['Te']},
+  epsq:{n:'Eclipse Squadron Pilot',ship:'talon2',ps:3,pts:16,u:['Te']},
+  omsq:{n:'Omen Squadron Pilot',ship:'talon2',ps:4,pts:17,u:['T','Te']},
+  slide:{n:'"Longstep"',ship:'talon2',ps:5,pts:18,u:['T','Te'],uniq:1,ab:'slide',t:'When you barrel roll, you may use the straight 2 template.'},
+  muster:{n:'"Muster"',ship:'talon2',ps:6,pts:19,u:['Te'],uniq:1,ab:'muster',t:'At the start of combat, remove 1 stress token from each friendly ship at range 1, yourself included.'},
+  omend:{n:'"Omen"',ship:'talon2',ps:7,pts:20,u:['T','Te'],uniq:1,ab:'omend',t:'When attacking, you may spend a focus token and your lock on the defender to change all your results to crits.'}},{
+  u_roller:{n:'Mech "Roller"',slot:'M',pts:2,uniq:1,t:'When you reveal a green maneuver, you may take a free barrel roll.'},
+  u_sweep:{n:'Mech "Sweeper"',slot:'M',pts:1,uniq:1,t:'Before you reveal your maneuver, you may discard this card to ignore obstacles until the end of the round.'},
+  u_wired:{n:'Live Nerves',slot:'T',pts:1,t:'When attacking or defending while stressed, you may reroll any of your focus results.'},
+  u_guide:{n:'Weapon Guidance',slot:'Te',pts:2,t:'When attacking, you may spend a focus token to change 1 blank to a hit.'}});
+// the second damage deck: 33 cards, 14 kinds. x = copies in the first deck, x2 = copies in the second; four cards are the same in both
+Object.assign(DAMAGE,{
+  dazzle:{n:'Dazzled Pilot',tr:'Pilot',k:'noatk',t:'You cannot attack. After your next chance to attack, flip this card facedown.',x:0,x2:2},
+  deaf:{n:'Dead Sensors',tr:'Ship',k:'noact2',t:'You cannot take any action except those on damage cards. Action: roll 1 attack die; on a hit or crit, flip this card facedown.',x:0,x2:2,fix:'hitcrit'},
+  loose:{n:'Loose Fin',tr:'Ship',k:'loose',t:'After you fly a white maneuver, take 1 stress token. Action: flip this card facedown.',x:0,x2:2,fix:'any'},
+  bigblast:{n:'Chain Blast',tr:'Ship',k:'major',t:'Roll 1 attack die: on a hit, suffer 1 critical damage. Then flip this card facedown.',x:0,x2:2},
+  gash:{n:'Open Gash',tr:'Ship',k:'faceup',t:'From the next round on, every damage card you are dealt is dealt faceup. Action: flip this card facedown.',x:0,x2:2,fix:'any'},
+  shaken:{n:'Shaken Pilot',tr:'Pilot',k:'shaken',t:'You cannot choose straight maneuvers on your dial. When you reveal a maneuver, flip this card facedown.',x:0,x2:2},
+  warped:{n:'Warped Frame',tr:'Ship',k:'frame',t:'Reduce your agility by 1 (minimum 0). Action: roll 1 attack die; on a hit or crit, flip this card facedown.',x:0,x2:2,fix:'hitcrit'},
+  dizzy:{n:'Dizzy Pilot',tr:'Pilot',k:'stunned2',t:'After you fly a maneuver, if you touch another ship or lie on an obstacle, suffer 1 damage.',x:0,x2:2},
+  misfire:{n:'Misfiring Guns',tr:'Ship',k:'weak2',t:'When attacking, roll 1 attack die fewer. Action: roll 1 attack die; on a hit or crit, flip this card facedown.',x:0,x2:2,fix:'hitcrit'}});
+Object.assign(DAMAGE.rupture,{x2:7});for(const k of ['cfire','canopy','stutter','flare'])DAMAGE[k].x2=2;
+// ---------- on by default: every finished wave (owner, 23 Dec). allEx() = all switches on, the ready squadrons of the later waves fly when their boxes are on ----------
+const allEx=()=>Object.fromEntries(EXPS.map(e=>[e.k,true]));
+const wing=l=>l.map(e=>Array.isArray(e)?{p:e[0],u:e.slice(1)}:{p:e,u:[]});
+// the ready squadrons of a battle: both sides fly the same page of this list; with the boxes off (tests, lessons, base box only) always the first one
+const READYS=[[{n:'First wing',sq:READY[0]},{n:'New wing',sq:wing(['corinne','brisa',['harlan','u_calm'],'odile'])},{n:'Heavy wing',sq:wing(['mirel','miro','junia','fenvet'])}],
+  [{n:'First wing',sq:READY[1]},{n:'New wing',sq:wing(['murk','sidle','omend','slide'])},{n:'Heavy wing',sq:wing(['sten','ysolde','omend','slide'])}],
+  [{n:'First wing',sq:READY[2]},{n:'Heavy wing',sq:wing(['edda','jory','orla','pip'])}]];
+const sqIn=(sq,ex)=>sq.every(e=>[PILOTS[e.p],...e.u.map(u=>UPGRADES[u])].every(c=>!c.ex||ex[c.ex]));
+function readySquad(f,fac,ex,seed){const n=[1,2].filter(i=>fac.every(g=>{const l=READYS[g];return sqIn(l[i%l.length].sq,ex)})).concat(Object.keys(READYX).filter(b=>ex[b]&&fac.every(g=>sqIn(READYX[b][g],ex)))),l=READYS[f];if(!n.length)return l[0].sq;const i=n[(seed>>>4)%n.length];return READYX[i]?READYX[i][f]:l[i%l.length].sq}

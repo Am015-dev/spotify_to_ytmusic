@@ -1,0 +1,37 @@
+{
+ "slug": "short-fuse",
+ "commit": "5d8cd8e0",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 197,
+   "far": 0,
+   "worst": 629,
+   "jumps": 58,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 168,
+   "far": 1,
+   "worst": 415,
+   "jumps": 57,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0
+ },
+ "emptyTouch": 10,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 10,
+  "easy": 12.5,
+  "hint": 97.5,
+  "empty": 1.7,
+  "decisions": 178
+ }
+}

@@ -34,8 +34,8 @@ async function run(b, W, H) {
   const smash = () => tapSel('#pacts [data-act="resolve"]', 'SMASH');
   const roll = () => tapSel('#pacts [data-act="reroll"]', 'Roll');
   const endT = () => tapSel('#pacts [data-act="end"]', 'End turn');
-  const buyCard = async () => {   // first tap reads on a phone, second buys
-    for (let i = 0; i < 3; i++) { if (await p.evaluate(() => G.pl.filter(q => q.human)[0].cards.length > 0 || (G.tf && G.tf.bought))) break; await tapSel('#pshop [data-shop="0"], #buymini [data-card="0"]', 'card 0'); }
+  const buyCard = async () => {   // a tap on the card reads it, its Buy button buys
+    await tapSel('#pshop [data-shop="0"]', 'card 0'); await tapSel('#obcard.on [data-obbuy]', 'Buy');
   };
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 20000 }).then(() => true, () => false);
   const SOLVE = {

@@ -2,14 +2,18 @@
 var XT = (function () {
   'use strict';
   var KEY = 'sw_extras', NAME = 'Paper Pat', X = {};
-  var P = { five: false, solo: false, lvl: 1, deck: 'plain' };
-  try { var sv = JSON.parse(localStorage.getItem(KEY)) || {}; P.five = sv.five === true; P.solo = sv.solo === true; if (sv.lvl >= 1 && sv.lvl <= 5) P.lvl = sv.lvl | 0; if (sv.deck === 'plan') P.deck = 'plan'; } catch (e) { }
+  // v:2 (22 Dec): the small ribbon is on by default. A memory without v:2 keeps lvl, deck and solo, but its five is ignored once, so everybody starts with the ribbon on; any later save writes v:2 and the player's choice (also off) is kept
+  var P = { v: 2, five: true, solo: false, lvl: 1, deck: 'plain', told: false };
+  try { var raw = localStorage.getItem(KEY), sv = JSON.parse(raw) || {}; if (sv.v === 2) P.five = sv.five === true; P.solo = sv.solo === true; if (sv.lvl >= 1 && sv.lvl <= 5) P.lvl = sv.lvl | 0; if (sv.deck === 'plan') P.deck = 'plan'; P.told = sv.told === true; if (raw !== null && sv.v !== 2) localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { }
   X.on = P;
   function set(k, v) { P[k] = v; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { } }
   // what newGame hands to swNew: never in the tutorial or on the journey, the paper rival never with two people
   X.opts = function (mode, o) { var free = (mode === 'vs' || mode === 'hot') && !o.camp && !o.coach && !o.rule; return { five: free && P.five, solo: free && mode === 'vs' && P.solo ? { lvl: P.lvl, deck: P.deck } : null }; };
   X.name = function () { return NAME; };
-  X.line = function () { var a = []; if (P.five) a.push('small ribbon'); if (P.solo) a.push('paper rival'); return a.length ? 'With ' + a.join(' and ') : ''; };
+  // rule pages: those of the running game; at the title and the set-up those of the next one
+  X.shown = function (k) { return G && $('#start').hidden ? !!(k === 'five' ? G.five !== undefined : G.solo) : P[k]; };
+  // one wording for the title's Play button and the set-up line
+  X.line = function () { var a = []; if (P.five) a.push('small ribbon'); if (P.solo) a.push('paper rival'); return a.length ? 'With ' + (a.length === 1 ? '1 extra' : '2 extras') + ': ' + a.join(', ') : 'Base box only'; };
   // painted pictures take the place of the drawings when they are there (prompts: next-wave/flow-2d/stitchwise/prompts-exp-*.json)
   function pic(stem, svg) { return (window.SW_HAVE || []).indexOf(stem) >= 0 ? '<img alt="" src="media/' + stem + '.webp">' : svg; }
   X.ribbon = function () { return '<span class="xrib">' + pic('exp-x2-ribbon', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13l-3 9 7-4 7 4-3-9" fill="#23706b"/><rect x="4" y="2" width="16" height="16" rx="3" fill="#e9b24a" stroke="#6b431a" stroke-width="1.4"/><text x="12" y="15" text-anchor="middle" font-size="13" font-weight="800" fill="#3a2418">5</text></svg>') + '</span>'; };
@@ -38,15 +42,23 @@ var XT = (function () {
   X.mark = function (cell, i) { if (G.solo && i === SW.TRACK) $$('.bfin,img[alt="7x7 bonus"]', cell).forEach(function (e) { e.style.display = 'none'; }); /* one 7 on the track: the marker */
     if (G.solo && G.solo.mark === i) { cell.classList.add('xmark'); cell.appendChild(h('span.xm', { title: 'Here ' + NAME + ' takes the 7\u00D77 bonus', html: bonusIc() })); } };
   // ---------- the choice before the game
-  X.rows = function (redraw) { return [
-    GX.row('Small ribbon', GX.onoff(P.five, function (v) { set('five', v); }, 'Small ribbon'), 'First full 5\u00D75: choose from 4 patches'),
-    GX.row('Paper rival', GX.onoff(P.solo, function (v) { set('solo', v); redraw(); }, 'Paper rival'), 'Play alone against a deck of cards')]; };
+  // the set-up: one line on what is on, two buttons (both off / both on), then the two switches; the summary is redrawn with each change
+  X.preset = function (on) { set('five', on); set('solo', on); };
+  X.rows = function (redraw) {
+    var base = h('button.btn.alt', { type: 'button' }, 'Base box only'), all = h('button.btn', { type: 'button' }, 'All extras');
+    base.onclick = function () { X.preset(false); redraw(); }; all.onclick = function () { X.preset(true); redraw(); };
+    return [
+      h('p.xsum', X.line()),
+      h('div.xpresets', base, all),
+      GX.row('Small ribbon', GX.onoff(P.five, function (v) { set('five', v); redraw(); }, 'Small ribbon'), 'First full 5\u00D75: choose from 4 patches'),
+      GX.row('Paper rival', GX.onoff(P.solo, function (v) { set('solo', v); redraw(); }, 'Paper rival'), 'Play alone against a deck of cards')]; };
   var SAYS = ['Only the 7\u00D77 bonus', '7\u00D77 bonus and buttons', 'Also 1 a patch with buttons', 'Also 1 a button on patches', 'Everything counts'];
   X.paper = function (redraw) { return [
     GX.row('Level', GX.seg([1, 2, 3, 4, 5].map(function (n) { return [n, String(n)]; }), P.lvl, function (v) { set('lvl', v); redraw(); }, 'Level'), 'It scores: ' + SAYS[P.lvl - 1]),
     GX.row('Cards', GX.seg([['plain', 'Hidden'], ['plan', 'Open']], P.deck, function (v) { set('deck', v); redraw(); }, 'Cards'), P.deck === 'plan' ? 'You see what it can pay next' : 'Every card is a surprise')]; };
   X.goal = function () { var a = []; if (G && G.five !== undefined) a.push('Small ribbon: first full 5\u00D75 chooses from 4.'); if (G && G.solo) a.push(NAME + ' plays from cards. You start.'); return a; };
   X.score = function () { return 'Level ' + G.solo.lvl + ': ' + SAYS[G.solo.lvl - 1]; };
-  X.news = function (evs, s) { var t = ''; evs.forEach(function (e) { if (e.k === 'five') t = s === 0 || UI.mode === 'hot' ? '5\u00D75 filled! Now tap one of 4 patches' : ', 5\u00D75 ribbon'; if (e.k === 'bonus' && G.solo && s === 1) t = ', 7\u00D77 bonus'; }); return t; };
+  // the first time the ribbon matters for me (or two people here), the table line says what it is, once: remembered in the prefs
+  X.news = function (evs, s) { var t = ''; evs.forEach(function (e) { if (e.k === 'five') { if (s === 0 || UI.mode === 'hot') { if (P.told) t = '5\u00D75 filled! Now tap one of 4 patches'; else { set('told', true); t = 'Small ribbon: first full 5\u00D75 lets you choose from 4 patches'; } } else t = ', 5\u00D75 ribbon'; } if (e.k === 'bonus' && G.solo && s === 1) t = ', 7\u00D77 bonus'; }); return t; };
   return X;
 })();

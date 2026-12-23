@@ -131,7 +131,7 @@ html.bf-wide .bf-chs{grid-template-columns:repeat(5,36px)}
 .bf-ch{position:relative;display:block;width:var(--chd,24px);height:var(--chd,24px);border-radius:50%;background:#fffaf0;box-shadow:0 0 0 2px #c99a3e,0 2px 4px rgba(0,0,0,.4);transition:opacity .2s}
 html.bf-wide .bf-ch{width:36px;height:36px}
 .bf-ch svg{width:100%;height:100%;display:block}
-.bf-ch i{position:absolute;right:-5px;top:-5px;font:900 9px/1 var(--ff);font-style:normal;color:#fff;background:#c0392b;border-radius:6px;padding:1px 2px;box-shadow:0 0 0 1px #fff}
+.bf-ch i{position:absolute;right:-5px;top:-5px;font:900 13px/1 var(--ff);font-style:normal;color:#fff;background:#c0392b;border-radius:6px;padding:1px 2px;box-shadow:0 0 0 1px #fff}
 .bf-ch.off{opacity:.25}
 .bf-chip .bf-chm{position:absolute;top:1px;right:5px;width:15px;height:15px;border-radius:50%;flex:none;display:block;background:#fffaf0;box-shadow:0 0 0 2px #c99a3e;overflow:visible}.bf-chip.hm{position:relative}.bf-chip.hm .bf-sc{margin-top:14px}
 .bf-chip .bf-chm svg{width:100%;height:100%;display:block}
@@ -264,15 +264,15 @@ function bfBanTap(){const d=BF.banOn;if(d&&d.__end&&Date.now()-(d.__t0||0)>0)d._
 // W388: the instruction line says whose turn it is, before every rival move
 function bfTurn(t){BF.say=t;try{bfDraw()}catch(e){}}   // the instruction line announces the turn (a floating pill failed the text-topmost check and covered the score chips)
 // one idea at a time, in two short lines at most, above the action (guided game only, each once)
-const BF_TIPS={nofit:'Red ✗ colours fit no rack.',slide:'Leftovers slid to the middle.',tiling:'Each full rack sends one tile to the wall!',chain:'Touching tiles score more!',
+const BF_TIPS={nofit:'A red ✗ fits none of your racks.',slide:'Leftovers slid to the middle.',tiling:'Each full rack sends one tile to the wall!',chain:'Touching tiles score more!',
   floor:'Extra tiles break: minus points.',sun:'☀ is the start tile: −1 on your floor, but you go first next round.',bonus:'Full column +7 at the end!',
      end:'A full wall row ends the game.',keep:'Unfinished racks wait for next round.',
-   b_keep:'Walled kiln: what you leave stays there.', b_share:'Sharing kiln: you send the rest left or right.', b_chip:'A ×2 chip doubles one tile. Once a game!', b_glassx2:'Tiles on ×2 spaces score double.', b_glassbonus:'Printed spaces take only their own colour.', b_extra:'The +1 kiln holds one tile more.', b_pull:'This gold kiln pulled tiles from its neighbours.', b_spare:'Take from the 0 kiln: next floor tile is free.', b_mix:'Mixed kiln: you get one of each colour.', b_big:'The big kiln opens last.'};
+   b_keep:'Walled kiln: what you leave stays there.', b_share:'Sharing kiln: you send the rest left or right.', b_chip:'A ×2 chip doubles one tile. Once a game!', b_glassx2:'New wall: you choose every space. ×2 counts double.', b_glassbonus:'New wall: you choose the space. Printed ones take their colour.', b_extra:'The +1 kiln holds one tile more.', b_pull:'This gold kiln pulled tiles from its neighbours.', b_spare:'Take from the 0 kiln: next floor tile is free.', b_mix:'Mixed kiln: you get one of each colour.', b_big:'The big kiln opens last.', b_prism:'A Prism tile stands for any colour.'};
 // the one new extra-box tip to show now (glass side first, then the first kiln kind present with tiles and an unseen tip)
-function bfNewTip(){if(G.ex.glass){const k='b_glass'+G.ex.glass;return bfTipSeen(k)?null:k}if(!G.fk)return null;for(const w of ['keep','share','extra','pull','spare','mix','big']){const has=G.fk.some((k,i)=>k&&(w==='pull'?k.slice(0,4)==='pull':k===w)&&G.fac[i]&&G.fac[i].length);if(has&&!bfTipSeen('b_'+w))return 'b_'+w}return null}
+function bfNewTip(){if(G.ex.prism&&!bfTipSeen('b_prism')&&G.fac.some(k=>k.includes(PRISM)))return 'b_prism';if(G.ex.glass){const k='b_glass'+G.ex.glass;return bfTipSeen(k)?null:k}if(!G.fk)return null;for(const w of ['keep','share','extra','pull','spare','mix','big']){const has=G.fk.some((k,i)=>k&&(w==='pull'?k.slice(0,4)==='pull':k===w)&&G.fac[i]&&G.fac[i].length);if(has&&!bfTipSeen('b_'+w))return 'b_'+w}return null}
 function bfTipSeen(k){try{return (localStorage.getItem('sgz_tips')||'').split(',').includes(k)}catch(e){return false}}
 function bfTipMark(k){try{const a=(localStorage.getItem('sgz_tips')||'').split(',').filter(Boolean);if(!a.includes(k)){a.push(k);localStorage.setItem('sgz_tips',a.join(','))}}catch(e){}}
-function bfTip(k,force){if(UI.tut)return;if(!force&&(!UI.coach||(typeof GXH!=='undefined'&&!GXH.enabled())||bfTipSeen(k)))return;if(BF.seen['tip_'+k])return;BF.seen['tip_'+k]=1;if(!force)bfTipMark(k);BF.tip=BF_TIPS[k];bfHintSet();
+function bfTip(k,force){if(UI.tut)return;if(!force&&((!UI.coach&&!k.startsWith('b_'))||(typeof GXH!=='undefined'&&!GXH.enabled())||bfTipSeen(k)))return;if(BF.seen['tip_'+k])return;BF.seen['tip_'+k]=1;if(!force)bfTipMark(k);BF.tip=BF_TIPS[k];bfHintSet();
   clearTimeout(BF.tipT);BF.tipT=setTimeout(()=>{BF.tip=null;bfHintSet()},bfReadMs(BF.tip))}
 function bfHintSet(){if(!BF.hint||!BF.disp||!G)return;BF.hint.innerHTML=bfHintHTML(BF.disp,BF.busy?null:me());if(typeof hlpAfter==='function')hlpAfter()}
 // ---------- the engine's events go into a queue; each is played on the board in turn ----------
@@ -295,7 +295,7 @@ async function bfStep(e){const S=BF.disp;
   if(e.t==='burn'){BF.say='The kiln burns every rack that is not full';for(const p of S.pl)for(let r=0;r<5;r++){p.lines[r].forEach((t,k)=>{const el=bfEl(`l${p.i}_${r}_${k}`);if(el)bfDrop(t,bfR(el))});p.lines[r]=[]}bfDraw();sfx('floor');await bfWaitR(1500);return}
   if(e.t==='round'){if(S.phase==='wall'||S.pl.some(p=>p.floor.length)){if(UI.tut)await tutPause('floor');await bfFloors();}
     BF.tile=false;S.fac=e.fac;if(e.fk)S.fk=e.fk;for(const p of S.pl)delete p.sp;S.ctr=[];S.round=e.round;S.phase='offer';S.markerIn='ctr';S.first=e.first;BF.say='';const first=BF.deal&&e.round===1;BF.deal=false;
-    bfDraw({deal:true});bfBanner('Round '+e.round,first?'Most points wins':'');if(UI.cg)try{cgRound()}catch(er){}sfx('round');if(e.round===2){const fp=S.pl[bfFocus()];setTimeout(()=>bfTip(fp&&fp.lines.some(l=>l.length)?'keep':'bonus'),bfD(1600))}if(e.round===3)setTimeout(()=>bfTip('bonus'),bfD(1600));
+    BF.did=[first?'Most points win. A full row ends the game.':`Round ${e.round}.`+(BF.rs?' '+BF.rs:'')];BF.rs='';bfDraw({deal:true});if(UI.cg)try{cgRound()}catch(er){}sfx('round');if(e.round===2){const fp=S.pl[bfFocus()];setTimeout(()=>bfTip(fp&&fp.lines.some(l=>l.length)?'keep':'bonus'),bfD(1600))}if(e.round===3)setTimeout(()=>bfTip('bonus'),bfD(1600));
     await bfWait(Math.min(800,300+S.fac.length*4*25));return}
   if(e.t==='win'){if(UI.tut)await tutPause('floor');await bfFloors();if(UI.tut)await tutPause('bonus');await bfBonus();if(UI.tut)await tutPause('final');sfx('win');return}}
 // a tool used by anyone at the table: say it, show where, move the tiles, let it rest
@@ -325,7 +325,7 @@ async function bfTake(x){let q=null;try{q=rvPre(x)}catch(e){}await bfTake0(x);tr
 async function bfTake0(x){const S=BF.disp;const a=x.src<0?S.ctr:S.fac[x.src];if(!a)throw Error('take: no source');const kd=kindOf(S,x.src),stay=x.gl||kd==='keep'||kd==='share'||kd==='mix';const sp0=S.pl[x.p].sp===-1||kd==='spare';
   const m={src:x.src,c:x.c,j:(x.nj||x.c===PRISM)?1:0,line:x.line};if(x.gl)m.gl=1;const pre=x.src<0?'c':'f'+x.src;const picked=[],rest=[];
   a.forEach((t,k)=>((t===m.c||(t===PRISM&&m.j))?picked:rest).push({t,k,key:pre+'_'+k}));if(picked.length!==x.n)throw Error('take: out of step');
-  const focus=x.p===bfFocus(),pl=P(x.p);BF.actor=x.p;
+  const focus=x.p===bfFocus(),pl=P(x.p);BF.actor=x.p;if(focus){BF.did=[];BF.didR=null}
   if(!focus||!pl||!pl.human||NET.on){BF.lastRival=1;bfTurn(pl.nm+"'s turn");await bfWait(120)}
   if(!focus||!pl||!pl.human||NET.on){BF.say=`${S.pl[x.p].nm} takes ${x.n} ${x.c===PRISM?'prism':TNAME[x.c].toLowerCase()} → ${x.line<5?'rack '+(x.line+1):'floor'}${x.gl?', the glove keeps the rest there':''}`;bfDraw();
     const se=bfQ(`[data-bfsrc="${x.src}"]`);if(se&&bfAnimOK()){se.classList.add('rv-src');await bfWait(UI.tut?150:1100)}}   // W466: show which kiln the rival takes from
@@ -357,8 +357,11 @@ async function bfTake0(x){const S=BF.disp;const a=x.src<0?S.ctr:S.fac[x.src];if(
       const fr=bfR(bfQ('.bf-fl'));if(pen)bfPop((brk.length?brk.length+' to floor ':'')+String(pen).replace('-','−'),fr,'bad',true);const me=bfQ('.bf-me');if(me&&brk.length){me.classList.remove('shake');void me.offsetWidth;me.classList.add('shake')}}
     else if(pen&&!(BF.rvp&&!BF.rvp.hidden))bfChipPop(x.p,String(pen).replace('-','−'),'bad');
     if(brk.length)sfx('floor');if(hadSun&&!UI.tut){const mine=focus&&pl&&pl.human,k=mine?'sunfloor':'sunrival';if(!bfTipSeen(k)){bfTipMark(k);BF.say=mine?'Sun token: −1, you start next round':`${pl.nm} took the Sun: −1, starts next round`;bfDraw();await bfWaitR(1900)}}
-    if(hadSun){sfx('sun');if(focus)bfPop('☀ you start next round',bfR(bfSlot(sunKey)),'good');if(focus&&pl&&pl.human)bfTip('sun')}if(brk.length&&focus&&pl&&pl.human)bfTip('floor');await bfWait(focus?(brk.length?820:420):(brk.length?300:0))}
+    if(hadSun){sfx('sun');if(focus&&pl&&pl.human)bfTip('sun')}if(brk.length&&focus&&pl&&pl.human)bfTip('floor');await bfWait(focus?(brk.length?820:420):(brk.length?300:0))}
   else if(!focus){if(!(BF.rvp&&!BF.rvp.hidden))bfChipPop(x.p,x.line<5?'rack '+(x.line+1)+(p.lines[x.line].length===cap(x.line)?' full':''):'',x.line<5?'':'bad');await bfWait(UI.tut?100:450)}
+  if(!focus||!pl||!pl.human){   // what the rival did stays beside the line, and ringed on its board, until I act
+    const n=got.length,pn=floorPenalty(p.floor.length)-floorPenalty(f0);if(!Array.isArray(BF.did)||BF.didN!==G.round){BF.did=[];BF.didN=G.round}
+    BF.did.push(`${p.nm} took ${n} ${x.c===PRISM?'prism':TNAME[x.c].toLowerCase()}${x.line<5?` for rack ${x.line+1}${p.lines[x.line].length===cap(x.line)?', now full':''}`:' to the floor'}${pn?` (${String(pn).replace('-','−')})`:''}.`);BF.did=BF.did.slice(-(S.np-1));BF.didR={p:x.p,r:x.line};bfDraw();await bfWaitR(UI.tut?100:800)}
   if(focus&&pl&&pl.human)BF.seen.took=1}
 // end of round: each full rack sends one tile to the wall; the lines it joins light up and the points pop
 function bfRun1(w,r,c){const o=[[r,c]];for(let x=c-1;x>=0&&w[r][x]>=0;x--)o.push([r,x]);for(let x=c+1;x<5&&w[r][x]>=0;x++)o.push([r,x]);
@@ -367,7 +370,7 @@ async function bfWall(x){const S=BF.disp,p=S.pl[x.p];const L=p.lines[x.r];if(!L|
   const focus=x.p===bfFocus();const lc=lineColour(L);const k=L.indexOf(PRISM);const v=k>=0?(lc>=0?10+lc:S.ex.gray?(printAt(x.r,x.c)>=0?10+printAt(x.r,x.c):15):10+WALLC(x.r,x.c)):lc;const mc=v<5?v:PRISM;
   const from=[];for(let i=0;i<L.length;i++)from.push({t:L[i],r:bfR(bfEl(`l${x.p}_${x.r}_${i}`))});
   p.wall[x.r][x.c]=v;p.lines[x.r]=[];if(x.x2){const ck=lc>=0?lc:WALLC(x.r,x.c);p.chip=ck;if(S.chips)S.chips=S.chips.filter(q=>q!==ck)}const wk=`w${x.p}_${x.r}_${x.c}`;BF.say=focus?`Row ${x.r+1}: +${x.pts}`:`${p.nm} tiles row ${x.r+1}`;
-  if(!focus){bfDraw();BF.rv=BF.rv&&BF.rv.p===x.p?BF.rv:{p:x.p,marks:[]};BF.rv.marks.push({r:x.r,c:x.c,pts:x.pts});p.score+=x.pts;bfScore(x.p,p.score);bfRival();sfx('wall',Math.min(3,x.pts));await bfWait(180);
+  if(!focus){BF.actor=x.p;bfDraw();if(BF.rvp&&!BF.rvp.hidden){p.score+=x.pts;bfDraw();bfScore(x.p,p.score);sfx('wall',Math.min(3,x.pts));bfPop('+'+x.pts,bfR(bfSlot(wk)),'good');bfChipPop(x.p,'+'+x.pts,'good');await bfWait(700);return}BF.rv=BF.rv&&BF.rv.p===x.p?BF.rv:{p:x.p,marks:[]};BF.rv.marks.push({r:x.r,c:x.c,pts:x.pts});p.score+=x.pts;bfScore(x.p,p.score);bfRival();sfx('wall',Math.min(3,x.pts));await bfWait(180);
     const sv=BF.tbl&&BF.tbl.querySelector('.bf-rvw svg');if(sv){const b=sv.getBoundingClientRect(),k=b.width/512;bfPop('+'+x.pts,{left:b.left+(x.c*100+6)*k,top:b.top+(x.r*100+6)*k,width:100*k,height:100*k},'good',true)}
     bfChipPop(x.p,'+'+x.pts,'good');await bfWait(420);return}
   BF.rv=null;BF.hide=new Set([wk]);bfDraw();BF.rd=!UI.tut;
@@ -394,7 +397,7 @@ async function bfFloors(){BF.rv=null;const S=BF.disp;BF.say='Floor tiles cost po
     else if(loss){bfChipPop(p.i,'−'+loss+' floor','bad');sfx('floor');await bfWait(420)}
     p.score-=loss;bfScore(p.i,p.score);if(p.floor.includes(SUN))S.first=p.i;p.floor=[]}
   S.markerIn='ctr';bfDraw();
-  if(BF.r0){const d=S.pl.map((p,i)=>p.score-(BF.r0[i]||0));BF.r0=null;const f=n=>(n>=0?'+':'−')+Math.abs(n);bfBanner('Round score',S.pl.map((p,i)=>(isYou(p.i)?'You ':S.pl.length>2?'':p.nm+' ')+f(d[i])).join('  ·  '),2200);await bfWait(450)}
+  if(BF.r0){const d=S.pl.map((p,i)=>p.score-(BF.r0[i]||0));BF.r0=null;const f=n=>(n>=0?'+':'−')+Math.abs(n);BF.rs='Last round: '+S.pl.map((p,i)=>(isYou(p.i)?'you ':p.nm+' ')+f(d[i])).join(', ')+'.';BF.say=BF.rs;bfDraw();await bfWaitR(1500)}
   await bfWait(200)}
 async function bfBonus(){const S=BF.disp;BF.say='End bonuses';
   for(const p of S.pl){const b=endBonus(p),B=bonusOf(P(p.i));const add=b.rows*B.row+b.cols*B.col+b.colours*B.colour;if(!add)continue;const focus=p.i===bfFocus();
@@ -409,34 +412,42 @@ async function bfBonus(){const S=BF.disp;BF.say='End bonuses';
 // ---------- drawing ----------
 function bfEnsure(){if(BF.root)return BF.root;const r=document.createElement('div');r.id='bf';r.setAttribute('aria-label','The table');
   r.innerHTML=`<div class="bf-top"></div><div class="bf-mid"><div class="bf-riv" hidden aria-label="Rival board"></div><div class="bf-table"></div><div class="bf-side"><div class="bf-line" aria-live="polite" data-fa-skip></div><div class="bf-me"></div></div></div><div class="bf-tip" hidden></div><div class="bf-ov" hidden></div><div class="bf-flyl" aria-hidden="true"></div><div class="bf-fing" hidden aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M18 4c2.8 0 5 2.2 5 5v15l2-.4V18c0-2.6 2-4.6 4.6-4.6S34 15.4 34 18v6.6l1.4-.2c2.4 0 4.4 2 4.4 4.4V40c0 8-6 14-14 14h-4c-5 0-8-2.6-10.4-6.2L4.8 38c-1.6-2.4-1-5.4 1.2-7 2.2-1.6 5.2-1 6.8 1.2l.2.4V9c0-2.8 2.2-5 5-5z" fill="#fff" stroke="#3a2a1a" stroke-width="2.4"/></svg></div>`;
-  document.body.appendChild(r);BF.root=r;BF.top=r.querySelector('.bf-top');BF.tbl=r.querySelector('.bf-table');BF.hint=r.querySelector('.bf-line');BF.me=r.querySelector('.bf-me');BF.ov=r.querySelector('.bf-ov');BF.fl=r.querySelector('.bf-flyl');BF.rvp=r.querySelector('.bf-riv');BF.rvp.addEventListener('click',e=>{if(!document.documentElement.classList.contains('bf-wide')){BF.rvp.classList.toggle('open');bfSizes();bfDraw()}});r.addEventListener('pointerover',e=>{try{rvHover(e)}catch(_){}});
+  document.body.appendChild(r);BF.root=r;BF.top=r.querySelector('.bf-top');BF.tbl=r.querySelector('.bf-table');BF.hint=r.querySelector('.bf-line');BF.me=r.querySelector('.bf-me');BF.ov=r.querySelector('.bf-ov');BF.fl=r.querySelector('.bf-flyl');BF.rvp=r.querySelector('.bf-riv');r.addEventListener('pointerover',e=>{try{rvHover(e)}catch(_){}});
   r.addEventListener('click',bfClick);r.addEventListener('pointerdown',e=>{bfBanTap();try{if(!BF.busy&&aiTimer&&G&&!G.over&&!UI.pause&&!UI.modal&&!UI.tut&&!BF.menu&&BF.peek==null&&!e.target.closest('button,[data-bf],[data-gx]')){const s=sideToAct();if(s>=0&&!P(s).human&&!NET.on){clearTimeout(aiTimer);aiTimer=null;const m=aiMove(s);if(m)go(m)}}}catch(er){}if(BF.busy)bfSpeedUp();else bfDragDown(e)});return r}
-function bfSizes(){const I=phInsets();const V=vpDims(),W=V.w-I.l-I.r,H=V.h-I.t-I.b;const land=W>H*1.1;document.documentElement.classList.toggle('bf-land',land);
-  const rv=typeof bfRivHTML==='function'&&G&&G.np>=2;let cs=land?Math.min((H-44-44-24)/6.5,(W*(rv&&W>=900?(W>=1600?.46:.4):.52)-60)/10.45,Math.max(46,Math.min(W>=1600?100:62,H/(W>=1600?11:14)))):Math.min((W-52)/10.45,(H-44-44-(rv&&H>=640?34:0))*(rv&&H>=640?.4:.43)/6.5,48);cs=Math.max(18,Math.floor(cs));BF.cs=cs;BF.root.style.setProperty('--cs',cs+'px');BF.root.style.setProperty('--rc',(land?(W>=900?Math.max(16,Math.floor(cs*.46)):6):(H<640?6:W<400?10:12))+'px');document.documentElement.classList.toggle('bf-short',H<640);document.documentElement.classList.toggle('bf-wide',land&&W>=900);
-  const tb=BF.tbl;BF.tw=tb.clientWidth||(land?W*.5:W);BF.th=tb.clientHeight||(land?H-44:H-44-38-6.5*cs-40)}
-function bfRing(W,H,n){const cx=W/2,cy=H/2;let ks=Math.min(W,H)*(n<=5?.32:n<=7?.26:.22);ks=Math.max(44,Math.min(ks,W*(n<=5?.3:n<=7?.25:.21),H*(n<=5?.34:.28),Math.max(130,Math.min(W,H)*.3)));   // W466: big kilns on big screens
-  const big=W>=440,ax=Math.max(10,W/2-ks/2-12),ay=Math.max(10,Math.min(H/2-ks/2-6,ax*(big?1.75:1.4)));/* big screens: the ring uses the full height *//* R5: a tall table keeps the ring round, so the middle stays a tray, not a strip *//* F1: 12px side margin keeps side kilns and their hit boxes inside the frame */const K=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;K.push({x:cx+Math.cos(a)*ax,y:cy+Math.sin(a)*ay})}
-  let pw=Math.max(70,2*(ax-ks*.6)),ph=Math.max(54,2*(ay-ks*.6));if(big)ph=Math.min(ph,pw*1.5);   // the middle tray must not run under a kiln: shrink the side that touches one
-  for(let it=0;it<60;it++){let hit=null;for(const k of K){const ex=Math.abs(k.x-cx)-pw/2,ey=Math.abs(k.y-cy)-ph/2;if(Math.hypot(Math.max(ex,0),Math.max(ey,0))<ks/2+5){hit={ex,ey};break}}if(!hit)break;
-    if(hit.ey>=hit.ex&&ph>54)ph=Math.max(54,ph-4);else if(pw>70)pw=Math.max(70,pw-4);else break}
-  return {ks,K,cx,cy,pw,ph}}
-function bfTableHTML(S,hp,o){const R=bfRing(BF.tw,BF.th-24,S.fac.length);const ts=R.ks*.33;const NN=S.ctr.length+(S.markerIn==='ctr'?1:0),PHH=R.ph,CY=R.cy;const live=!BF.busy;const sel=live&&hp&&G.phase==='offer'?UI.sel:null;const shm=live&&hp&&G.phase==='offer'&&G.go&&G.go.t==='share'?shareMoves(G):null;const shT=i=>shm&&(i===shm[0].to||i===shm[1].to);const can=live&&hp&&G.phase==='offer'&&!sel&&!(G.go&&G.go.t==='share');const cn=i=>can&&(!G.go||G.go.src===i);const tsG=G?takeSets(G):[];
+// The eye stays: kilns, line and racks stand above each other, close together, on every size; the rival's board has its own place (phones: above the kilns, laptops: at the right).
+function bfSizes(){const I=phInsets();const V=vpDims(),W=V.w-I.l-I.r,H=V.h-I.t-I.b;const land=W>H*1.1,wide=land&&W>=900,short=H<640,D=document.documentElement;D.classList.toggle('bf-land',land);
+  const n=BF.disp?BF.disp.fac.length:5,rows=bfRows(n).length,rv=!!G&&G.np>=2;let cs,th=0,rc=6;
+  if(wide){const h=H-60-64;cs=Math.floor(Math.min(59,h*.5/6.9,(W-60)*.6/11.4));th=Math.min(h-cs*6.9-26,rows*(rows>2?114:140));rc=Math.floor(Math.min(cs*.64,(W-cs*11.4-110)/10.6))}
+  else if(land)cs=Math.floor(Math.min((H-44-44-24)/6.5,(W*.52-60)/10.45,46));
+  else{const me=short?40:41,mh=6*Math.max(me,(W-52)/10.45)+28;cs=Math.floor(Math.min((W-52)/10.45,(H-88)*.43/6.5,48));const free=H-46-50-Math.max(6*me+28,cs*6.6+24)-8;th=Math.max(rows*(short?66:72),Math.min(rows*(rows>2?78:98),free-(rv&&!short?84:0)));th=Math.min(th,free);rc=short?6:Math.max(9,Math.min(18,Math.floor((free-th-18)/6.5)))}
+  cs=Math.max(18,cs);BF.cs=cs;const st=BF.root.style;st.setProperty('--cs',cs+'px');st.setProperty('--rc',Math.max(6,rc)+'px');if(th)st.setProperty('--th',Math.floor(th)+'px');else st.removeProperty('--th');D.classList.toggle('bf-short',short);D.classList.toggle('bf-wide',wide);
+  const tb=BF.tbl;BF.tw=tb.clientWidth||(land?W*.5:W);BF.th=tb.clientHeight||th||H-44}
+// two rows (three with 7 kilns or more): the middle tray lies between two kilns of the row below the top
+function bfRows(n){return n<=6?[Math.max(1,n-2),0]:n===7?[3,0,2]:n===8?[3,0,3]:n===9?[4,0,3]:[4,0,n-6]}
+function bfRing(W,H,n){const L=bfRows(n),rh=H/L.length,mc=Math.max(3,...L),wide=document.documentElement.classList.contains('bf-wide');let ks=Math.max(44,Math.min(rh-12,(W-12)/mc-8,150));
+  const gw=Math.min(W-14,Math.max(mc*(ks+(wide?34:22))-(wide?34:22),ks*2+110)),cx=wide?Math.min(W/2,14+gw/2):W/2,K=[];let my=0;
+  L.forEach((c,i)=>{const y=rh*(i+.5);if(!c){my=y;K.push({x:cx-gw/2+ks/2,y},{x:cx+gw/2-ks/2,y});return}for(let j=0;j<c;j++)K.push({x:c===1?cx:cx-gw/2+ks/2+j*(gw-ks)/(c-1),y})});
+  return {ks,K,cx,cy:my,pw:gw-2*ks-18,ph:Math.min(rh-10,ks),gr:cx+gw/2}}
+// the doubling chips nobody has used yet: beside the kilns on a laptop, beside the rival's board on a phone, never over a kiln
+function bfChipsHTML(S,st){return `<div class="bf-chs" style="${st||''}" aria-label="Doubling chips left">${[0,1,2,3,4].map(c=>`<b class="bf-ch${S.chips.includes(c)?'':' off'}">${bfChip(c)}<i>×2</i></b>`).join('')}</div>`}
+function bfTableHTML(S,hp,o){const R=bfRing(BF.tw,BF.th,S.fac.length);const ts=R.ks*.33;const NN=S.ctr.length+(S.markerIn==='ctr'?1:0),PHH=R.ph,CY=R.cy;const live=!BF.busy;const sel=live&&hp&&G.phase==='offer'?UI.sel:null;const shm=live&&hp&&G.phase==='offer'&&G.go&&G.go.t==='share'?shareMoves(G):null;const shT=i=>shm&&(i===shm[0].to||i===shm[1].to);const can=live&&hp&&G.phase==='offer'&&!sel&&!(G.go&&G.go.t==='share');const cn=i=>can&&(!G.go||G.go.src===i);const tsG=G?takeSets(G):[];
   const am=can&&UI.coach&&G.jy&&BF.seen.took?bfAdvice(hp):null;const isAdv=(src,t)=>am&&am.act==='take'&&am.src===src&&(t===am.c);
-  const nofit=new Set();if(can)for(let c=0;c<NC;c++){let ok=false;for(let r=0;r<5;r++)if(lineOk(G,hp,r,c))ok=true;if(!ok)nofit.add(c)}const nf=t=>nofit.has(t)?' nofit':'';
+  const nofit=new Set();if(can)for(let c=0;c<NC;c++){let ok=false;for(let r=0;r<5;r++)if(lineOk(G,hp,r,c))ok=true;if(!ok)nofit.add(c)}const all=can&&!legalTakes(G,hp.i).some(m=>m.line<5);if(all)nofit.clear();   // nothing fits at all: every tile may go to the floor, so no cross says no
+  const nf=t=>nofit.has(t)?' nofit':'';
   let h=`<div class="bf-pool${cn(-1)&&S.ctr.length?' can':''}" data-bfsrc="-1" style="left:${R.cx-R.pw/2}px;top:${R.cy-R.ph/2}px;width:${R.pw}px;height:${R.ph}px"><span class="bf-pl" data-fa-skip>Middle</span></div>`;
   S.fac.forEach((a,i)=>{const K=R.K[i];const dx=R.cx-K.x,dy=R.cy-K.y,dl=Math.hypot(dx,dy)||1,kk=S.fk?S.fk[i]:null;if(kk==='gone')return;const shut=kk==='big'&&!tsG.some(s=>s.src===i);
     h+=`<div class="bf-k${shT(i)?' can shto':cn(i)&&a.length&&!shut?' can':''}${a.length?'':' empty'}${can&&a.length&&a.every(t=>nofit.has(t))?' allno':''}${kk?' kx k-'+kk+(S.ex.kilns==='gold'?' k-gold':''):''}${shut?' shut':''}" data-bfsrc="${i}" style="left:${K.x-R.ks/2}px;top:${K.y-R.ks/2}px;width:${R.ks}px;height:${R.ks}px${kk?bfKilnPic(S,kk):''}">`;
     a.forEach((t,k)=>{const key=`f${i}_${k}`;const tight=Math.max(ts,44)>ts*1.12,off=tight?R.ks/4:.56*ts;const x=(k%2?off:-off),y=(k<2?-off:off);let hs=Math.max(44,tight?R.ks/2:ts);let lx=R.ks/2+x-hs/2,ly=R.ks/2+y-hs/2,vz=ts;if(a.length>4){const gc=Math.ceil(Math.sqrt(a.length)),gp=R.ks*.76/gc,rr=Math.ceil(a.length/gc),ccx=R.ks/2-gc*gp/2+(k%gc)*gp+gp/2,ccy=R.ks/2-rr*gp/2+Math.floor(k/gc)*gp+gp/2;vz=gp*.92;hs=Math.max(30,vz);lx=ccx-hs/2;ly=ccy-hs/2}   // F1: always a 44px hit box (boxes may overlap on small kilns; bfClick takes the tile nearest the tap)   // small kilns: the four hit boxes are the kiln's quadrants, never overlapping (a 44px box on a 20px pitch covered its neighbours)
       const up=(sel&&sel.src===i&&(t===sel.c||(t===PRISM&&sel.j)))||(shm&&i===G.go.src&&t===shm[0].c);const nud=sel&&sel.src===i&&!up;
       h+=`<i class="bf-t${up?' up':''}${nud?' nud':''}${nf(t)}${isAdv(i,t)?' adv':''}${o.deal?' deal':''}${BF.hide.has(key)?' hid':''}" data-k="${key}" role="img" aria-label="${TNAME[t]}" style="left:${lx}px;top:${ly}px;width:${hs}px;height:${hs}px;--v:${vz}px;--nx:${dx/dl*ts*.3}px;--ny:${dy/dl*ts*.3}px;${o.deal?`animation-delay:${(i*4+k)*45}ms;`:''}">${bfUse(t)}</i>`});
-    if(kk){const ax=Math.min(Math.max(K.x-dx/dl*R.ks/2-13,0),BF.tw-26),ay=Math.min(Math.max(K.y-dy/dl*R.ks/2-13,0),BF.th-26);h+=`<button type="button" class="bf-km" data-km="${kk}" aria-label="${KMARK[kk].t}" style="left:${ax-(K.x-R.ks/2)}px;top:${ay-(K.y-R.ks/2)}px"><svg viewBox="0 0 40 40" aria-hidden="true">${KMARK[kk].s}</svg></button>`}
+    if(kk){const ax=K.x-13,ay=Math.max(K.y-R.ks/2-12,0);h+=`<button type="button" class="bf-km" data-km="${kk}" aria-label="${KMARK[kk].t}" style="left:${ax-(K.x-R.ks/2)}px;top:${ay-(K.y-R.ks/2)}px"><svg viewBox="0 0 40 40" aria-hidden="true">${KMARK[kk].s}</svg></button>`}
     h+='</div>'});
   const items=S.ctr.map((t,k)=>({t,k})).sort((u,v)=>u.t-v.t||u.k-v.k);if(S.markerIn==='ctr')items.unshift({t:SUN,k:'sun'});const N=items.length;
   if(N){let b=null;for(let c=1;c<=N;c++){const rr=Math.ceil(N/c);const s=Math.min(ts*1.05,R.pw*.96/c,PHH*.9/rr);if(!b||s>b.s)b={c,rr,s}}const p=b.s,gx=R.cx-b.c*p/2,gy=CY-b.rr*p/2;const tz=p*.96,hz=Math.max(tz,44);   // 44px hit box; the drawn tile stays --v (bfClick takes the nearest)
     items.forEach((it,j)=>{const x=gx+(j%b.c)*p,y=gy+Math.floor(j/b.c)*p;const key=it.k==='sun'?'sun':'c_'+it.k;const up=sel&&sel.src<0&&(it.t===SUN||it.t===sel.c||(it.t===PRISM&&sel.j));
       h+=`<i class="bf-t${up?' up':''}${it.t===SUN?' sun':nf(it.t)+(isAdv(-1,it.t)?' adv':'')}${BF.hide.has(key)?' hid':''}" data-k="${key}"${it.t===SUN?' title="Sun token"':` role="img" aria-label="${TNAME[it.t]}"`} style="left:${x+p/2-hz/2}px;top:${y+p/2-hz/2}px;width:${hz}px;height:${hz}px;--v:${p*.9}px">${bfUse(it.t)}</i>`});
-    if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="left:${R.cx}px;bottom:4px;max-width:${Math.max(120,BF.tw-16)}px">☀ First taker: −1, leads next round</div>`}
-  if(S.chips)h+=`<div class="bf-chs" aria-label="Doubling chips left">${[0,1,2,3,4].map(c=>`<b class="bf-ch${S.chips.includes(c)?'':' off'}">${bfChip(c)}<i>×2</i></b>`).join('')}</div>`;
+    if(S.markerIn==='ctr'&&!G.over){const fw=BF.tw-R.gr-20;if(fw>=96)h+=`<div class="bf-sunlbl" style="left:${R.gr+10+fw/2}px;top:${R.cy}px;width:${Math.min(fw,170)}px">☀ First taker: −1, leads next round</div>`}}
+  BF.chT=BF.tw-R.gr>=136;if(S.chips&&(BF.rvp.hidden||BF.chT))h+=bfChipsHTML(S,`left:${R.gr+10}px;top:14px`);
   return h}
 function bfBoardHTML(S,p,hp){const pi=p.i,live=!BF.busy;const sel=live&&hp&&hp.i===pi&&G.phase==='offer'?UI.sel:null;const ok={};
   if(sel)for(const m of movesFor(sel)){try{ok[m.line]={m,X:phNow(m,pi)}}catch(e){ok[m.line]={m,X:null}}}
@@ -451,7 +462,7 @@ function bfBoardHTML(S,p,hp){const pi=p.i,live=!BF.busy;const sel=live&&hp&&hp.i
     const blk=sel&&!o?phReason(p,r,sel.c):'';const clashC=blk.startsWith('wall')&&sel.c<NC?WALLCOL(sel.c,r):-1;
     let wl='';for(let c=0;c<5;c++){const key=`w${pi}_${r}_${c}`;const v=p.wall[r][c];let inner=v>=0?bfTile(v<5?v:PRISM,key):S.ex.gray?(printAt(r,c)>=0?`<i class="pr">${bfUse(printAt(r,c))}</i>`:''):`<i class="pr">${bfUse(WALLC(r,c))}</i>`;let cls='';
       if(c===tc&&v<0){cls=' tgt';if(!X.tp)inner+=`<em>+${X.pv.pts}</em>`}
-      else if(c===tc2&&v<0){cls=' tgt2';inner+=`<em class="soon" title="Scores this when rack ${r+1} is full at round end">+${adjPts2(p.wall,r,c)}</em>`}
+      else if(c===tc2&&v<0){cls=' tgt2';}
       else if(v<0&&!S.ex.gray&&p.lines[r].length===cap(r)&&lineColour(p.lines[r])>=0&&WALLCOL(lineColour(p.lines[r]),r)===c){cls=' ready';inner=bfTile(lineColour(p.lines[r]),null,'gh')+(rdy[r]!=null?`<em class="soon on" title="Rack ${r+1} is full: this tile scores +${rdy[r]} at round end">+${rdy[r]}</em>`:'')}
       if(S.ex.gray?(blk.startsWith('wall')&&v>=0&&(v<5?v:v-10)===sel.c):c===clashC)cls=' clash';
       if(wq&&wq.r===r&&wq.cells.includes(c)){cls=' pick';const dbl=UI.dbl&&validMoves(hp.i).some(m=>m.r===r&&m.c===c&&m.x2);inner+=`<em>+${(dbl?2:1)*adjPts2(p.wall,r,c)}</em><i class="bf-hit" aria-hidden="true"></i>`}
@@ -471,15 +482,16 @@ function bfWinLine(){if(!G.over)return '';const w=G.over.win.map(i=>P(i));const 
 function bfHintHTML(S,hp){let say='',chip='',tg='',thk='';const live=!BF.busy;
   if(!live)say=BF.say||'';
   else if(G.over)say=bfWinLine();
-  else if(hp&&G.phase==='wall'){const x2=validMoves(hp.i).find(m=>m.x2);say=x2?'Tap the space':'Tap a glowing wall space';if(x2)tg=`<button class="bf-pz bf-dbl${UI.dbl?' on':''}" data-gxh-avoid data-bf="dbl" aria-pressed="${!!UI.dbl}" aria-label="Use your one doubling chip">${bfUse(chipCol(hp,x2.r,x2.c))}${UI.dbl?'×2 ✓':'Use ×2'}</button>`}
+  else if(hp&&G.phase==='wall'){const x2=validMoves(hp.i).find(m=>m.x2);{const q=G.wt&&G.wt.q,lc=q?lineColour(hp.lines[q.r]):-1,w=lc>=0?TNAME[lc].toLowerCase():'prism';say=x2?`Tap the space for your ${w} tile`:`Tap a glowing space for your ${w} tile`}if(x2)tg=`<button class="bf-pz bf-dbl${UI.dbl?' on':''}" data-gxh-avoid data-bf="dbl" aria-pressed="${!!UI.dbl}" aria-label="Use your one doubling chip">${bfUse(chipCol(hp,x2.r,x2.c))}${UI.dbl?'×2 ✓':'Use ×2'}</button>`}
   else if(hp&&G.go&&G.go.t==='share')say=`Send ${TNAME[shareMoves(G)[0].c].toLowerCase()}: tap a glowing kiln`;
   else if(hp&&G.go&&G.go.t==='mix')say='Place the next tile';
   else if(hp&&UI.sel){const a=UI.sel.src<0?G.ctr:G.fac[UI.sel.src]||[];const n=kindOf(G,UI.sel.src)==='mix'?1:a.filter(t=>t===UI.sel.c||(t===PRISM&&UI.sel.j)).length;chip=`<span class="bf-n">${bfUse(UI.sel.c)}<b>×${n}</b></span>`;say=movesFor(UI.sel).every(m=>m.line===5)?(hp.floor&&hp.floor.length>=7?'Floor full: tap it to discard':'No room: tap the floor'):'Tap a glowing rack';
     const nj=a.filter(t=>t===PRISM).length;if(UI.sel.c<NC&&nj)tg=`<button class="bf-pz${UI.sel.j?' on':''}" data-gxh-avoid data-bf="prism" aria-pressed="${!!UI.sel.j}" aria-label="Also take the prism tiles">${bfUse(PRISM)}${UI.sel.j?'✓':'✗'}</button>`}
-  else if(hp){const allBad=!legalTakes(G,hp.i).some(m=>m.line<5);/* asks the rules, not the drawing */say=(G.pl.filter(q=>q.human).length>1&&!NET.on?hp.nm+': ':'')+(allBad?'Nothing fits: tap any tile':'Your turn: tap a colour');}
+  else if(hp){const allBad=!legalTakes(G,hp.i).some(m=>m.line<5);/* asks the rules, not the drawing */say=(G.pl.filter(q=>q.human).length>1&&!NET.on?hp.nm+': ':'')+(allBad?'No rack fits. Tap a tile: it goes to the floor':'Your turn: tap a colour');}
   else{const s=sideToAct();say=s>=0?(NET.on&&P(s).human?'Waiting for '+P(s).nm+'…':P(s).nm+' is choosing…'):'';if(s>=0&&!P(s).human)thk=' thk'}
-  if(BF.tip&&!G.over){say=BF.tip;chip='';tg=''}   // the end line wins over a leftover tip
-  return `<span class="bf-say${BF.tip?' bf-tipl':''}${thk}">${chip}<span>${esc(say)}</span></span>${tg}${!G.over&&typeof jyChip==='function'?jyChip(S,live&&hp):''}${live&&hp&&!G.over&&!UI.tut?`<span class="bf-bw" data-gxh-avoid><button class="bf-ib bf-bulb gxh-bulb" id="bulbbtn" data-help type="button" aria-label="Hint: what should I do?"></button></span>`:''}${live&&G.over&&BF.resHide&&!UI.tut?`<button class="bf-b" data-gxh-avoid data-bf="res">Result</button>`:''}`}
+  if(UI.toolm&&BF.tip){say=BF.tip;chip='';tg=''}
+  const did=G.over?'':BF.tip&&!UI.toolm?BF.tip:live&&BF.did&&BF.did.length?BF.did.join(' '):'';   // the small line above: a word of help, or what the rival did; the line itself always says what to do now
+  return `<span class="bf-sayw">${did?`<small class="bf-did${BF.tip?' help':''}">${esc(did)}</small>`:''}<span class="bf-say${thk}">${chip}<span>${esc(say)}</span></span></span>${tg}${!G.over&&typeof jyChip==='function'?jyChip(S,live&&hp):''}${live&&hp&&!G.over&&!UI.tut?`<span class="bf-bw" data-gxh-avoid><button class="bf-ib bf-bulb gxh-bulb" id="bulbbtn" data-help type="button" aria-label="Hint: what should I do?"></button></span>`:''}${live&&G.over&&BF.resHide&&!UI.tut?`<button class="bf-b" data-gxh-avoid data-bf="res">Result</button>`:''}`}
 // the end card: where the points came from, one line on what decided it, one thing to try (the lines and buttons live in journey-ui.js)
 const bfCat=()=>{const B=bonusOf(null),e=k=>G.pl.some(p=>p.tool)?'':' (+'+B[k]+' each)';/* a tool changes what they pay for its owner */return [['place','Wall tiles'],['rows','Full rows'+e('row')],['cols','Full columns'+e('col')],['colours','Whole colours'+e('colour')],['extra','Rule of this game'],['order','Orders'],['floor','Floor']].filter(([k])=>k!=='extra'&&k!=='order'||(k==='extra'?G.rule&&(G.rule.pat||G.rule.sunpay||G.rule.clean):G.pl.some(p=>p.order)))};
 function bfResHTML(L,you){const w=jyWhy(L,you);const ord=L.slice().sort((x,y)=>(isYou(y.p)?1:0)-(isYou(x.p)?1:0)||x.p-y.p);const n=ord.length;
@@ -519,7 +531,7 @@ function bfGuide(hp){clearTimeout(BF.idleT);if(G&&G.go&&G.go.t==='share')hp=null
   const guided=UI.coach&&!BF.seen.took&&hp&&G.phase==='offer'&&!G.over&&!UI.tut&&(typeof GXH==='undefined'||!GXH.enabled());
   if(hp&&!G.over&&(guided||BF.fingerOn))bfFinger(bfFingerTarget(hp));else bfFinger(null);
   if(hp&&!G.over&&!BF.fingerOn&&!guided)BF.idleT=setTimeout(()=>{if(!BF.busy&&me()){BF.fingerOn=true;bfDraw()}},UI.coach?9000:16000);
-  if(hp&&G.phase==='offer'&&!G.over){try{if(!UI.tut&&phLast()&&BF.lastWarn!==G.round){BF.lastWarn=G.round;bfBanner('Last round!',rl('rounds',0)||lateEnd()&&G.round>=LASTR?'Then we count':rl('endcol',0)?'A wall column will be full':'A wall row will be full');bfTip('end',true)}}catch(e){}
+  if(hp&&G.phase==='offer'&&!G.over){try{if(!UI.tut&&phLast()&&BF.lastWarn!==G.round){BF.lastWarn=G.round;rvTip(rl('rounds',0)||lateEnd()&&G.round>=LASTR?'Last round! Then we count.':rl('endcol',0)?'Last round! A wall column will be full.':'Last round! A wall row will be full.')}}catch(e){}
      const nt=bfNewTip();if(nt)bfTip(nt);else if(G.markerIn==='ctr')bfTip('sun');else if(BF.seen.took&&BF.tbl&&BF.tbl.querySelector('.nofit'))bfTip('nofit')}
   if(hp&&G.phase==='wall'&&!G.over&&validMoves(hp.i).some(m=>m.x2))bfTip('b_chip')}
 // ---------- input: everything is a tap on the thing itself ----------
@@ -531,7 +543,7 @@ document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.tar
 function bfShake(el){if(!el)return;el.classList.remove('no');void el.offsetWidth;el.classList.add('no')}
 // no rack can take that colour: one tap sends it straight to the floor (a short line says so)
 function bfNoRoom(){if(UI.tut||!UI.sel||G.phase!=='offer'||BF.busy)return;const ms=movesFor(UI.sel);if(!ms.length||!ms.every(m=>m.line===5))return;
-  const fr=bfR(bfQ('.bf-fl'));if(fr)bfPop('No rack fits: to the floor',fr,'bad');go(ms[0])}
+  go(ms[0])}
 function bfClick(e){if(BF.dragEnd&&Date.now()-BF.dragEnd<450&&!e.__bfdrag)return;const t=e.target;if(t.closest('[data-help]'))return;if(window.__hlpDown&&Date.now()-window.__hlpDown<700){window.__hlpDown=0;return}const a=t.closest('[data-bf]');if(a){e.preventDefault();return bfAct(a.dataset.bf)}if(t.closest('[data-jy]'))return;
   if(t.closest('[data-a],[data-gx],[data-ui]')){if(BF.menu){BF.menu=false;setTimeout(()=>{if(!BF.busy)bfDraw()},0)}return}
   if(BF.busy){bfSpeedUp();BF.root.classList.toggle('tapfx');return}   // W466: a tap during the rival's move speeds it up (and shows it: the line gets a fast-forward mark)

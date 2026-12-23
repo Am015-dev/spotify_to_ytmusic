@@ -47,6 +47,7 @@ button[hidden], [hidden] { display: none !important; }
 /* 3 to 5 players on a phone: one narrow mat each, points first; a tap opens the rest */
 @media (max-width: 899px) { body.many .strips { grid-template-columns: repeat(var(--np), minmax(0, 1fr)); gap: 4px; } body.many .strip { grid-template-columns: 22px 1fr; gap: 0 3px; padding: 3px 5px; } body.many .strip .pi { width: 22px; height: 22px; } body.many .strip .nm { grid-column: 1 / 3; grid-row: 2; } body.many .strip .sc { text-align: right; } body.many .strip .sc::after { content: ''; } body.many .strip .cnt { display: none; } }
 .seg.pick { align-items: center; } .seg.pick span { flex: 1.4; font-weight: 700; padding-left: 6px; } 
+.seg.ways button { font-size: 15px; line-height: 1.15; padding: 4px; } #start .btn small { display: block; font-size: 14px; font-weight: 400; line-height: 1.2; } .bx[disabled] { opacity: .75; } #prompt .lnk { padding: 8px 6px; margin: -8px 0; font-size: inherit; }
 .bxs { display: grid; gap: 8px; margin-bottom: 10px; } .bx { display: block; width: 100%; min-height: 48px; padding: 8px 12px; text-align: left; font: inherit; color: inherit; background: none; border: 2px solid var(--line, #b79a6b); border-radius: 10px; } .bx b, .bx span { display: block; } .bx[aria-checked="true"] { border-color: var(--terra2); background: rgba(168, 69, 31, .1); }
 .tinfo { margin: 4px 0 8px !important; } .lnk { border: 0; background: none; padding: 10px 4px; margin: -10px 0; color: var(--terra2); font-weight: 700; text-decoration: underline; }
 .mc .note .pi { width: 18px; height: 18px; vertical-align: -3px; }
@@ -366,3 +367,6 @@ body:has(#start:not([hidden])) .gxst-card.gxst-picker { left: 50% !important; to
 .track .cell.glow .cellbg { stroke: #d08a00; stroke-width: 5; fill: #ffe9a8; }
 @media (min-width: 900px) { body.hastrack .zoom { bottom: auto; top: 72px; } }
 .moor { fill: none; stroke: #2f6f92; stroke-width: 2; stroke-dasharray: 2 4; opacity: .8; } .lab.sealab { font-style: italic; fill: #174a66; }
+/* boxes on: a phone on its side keeps the prompt and every good whole */
+@media (max-height: 520px) and (orientation: landscape) { .prow:has(#ptrow) { flex-wrap: wrap; } body.hassalt #store { --tok: 20px; gap: 2px; } body.hassalt .storebtn { padding: 0 2px; font-size: 14px; } body.hassalt .coins, body.hassalt .room { font-size: 14px; gap: 1px; } body.hassalt .sl { gap: 1px; } }
+#hand.paged .cd.off { visibility: hidden; } #hand .hmore { position: sticky; right: -3px; z-index: 3; flex: none; box-sizing: border-box; align-self: stretch; margin: 6px 0 2px; padding: 0; border: 2px solid var(--grout); border-radius: 8px; background: var(--marble); color: var(--ink); font: 700 16px/1.1 inherit; font-family: inherit; }

@@ -3,7 +3,7 @@
   var HB = g.HB = g.HB || {};
   var R = HB.RIDGE = {
     name: 'The Bell Ridge', steps: 4, climbs: 2,
-    price: [1, 2, 2, 3], cairn: [1, 1, 2, 2], bell: [4, 3, 2, 1],
+    price: [1, 2, 2, 3], cairn: [1, 1, 2, 2], bell: [4, 3, 2, 1], bear: 5,
     cards: [
       { key: 'rope_bridge', name: 'Rope Bridge', text: 'Each climb costs you 1 good less.', copies: 2, type: 'governance', color: 'blue', kind: 'construction', unique: true, cost: { twig: 2, resin: 1 }, pts: 1, linked: 'ledge_porter' },
       { key: 'ledge_porter', name: 'Ledge Porter', text: 'Climb 1 step at once. It is free and does not count as a climb.', copies: 3, type: 'traveler', color: 'tan', kind: 'critter', unique: false, cost: { berry: 3 }, pts: 1, linked: 'rope_bridge' },

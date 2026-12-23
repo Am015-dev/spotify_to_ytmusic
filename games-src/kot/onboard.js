@@ -3,23 +3,21 @@
 // out of the side panel onto the city, so every selector (#dice, #pacts, #pshop, #choice) and every handler keeps working:
 //   - the dice, Roll, and End turn sit along the bottom of the board
 //   - SMASH! (the real resolve button) hangs over Downtown: tap the city to use your dice
-//   - the cards for sale are painted cards on the board: hold (400 ms, or hover) to read, tap to buy (touch: tap twice)
+//   - the cards for sale are painted cards on the board: a tap (finger or mouse) opens the card with its text; only its Buy button buys
 //   - your power cards sit in a row at the top of the board: hold or tap to read
 //   - Stay / Yield and the other questions open in the middle of the board
 // The panel keeps only the status, the result line and the advice. It stays one tap away (☰ Panel).
 const OB={t:0,shown:'',suppress:0,toastT:0,pin:0,pinK:-1};
-// touch: the first tap on a card shows it big with its text and a Buy button; Buy (or a second tap on the card) buys
-function obWillBuy(k){return !obTwo()||OB.pinK===k}
+// reading and buying are two different touches on every screen: a tap on a card opens it (again: closes it), its Buy button buys
+function obWillBuy(k){return OB.buy===k}
 const $ob=id=>document.getElementById(id);
-const obCoarse=()=>{try{return matchMedia('(pointer:coarse)').matches||!matchMedia('(hover:hover)').matches}catch(e){return true}};
-const obTwo=()=>phOn()||obCoarse();   // touch: tap a card to pick it, tap again to buy. Mouse: one click.
 function obBuild(){if($ob('ob'))return true;const bd=document.querySelector('.gx-board');if(!bd||!$ob('dicewrap')||!$ob('pacts'))return false;
   if(!$ob('pshop')){const e=document.createElement('div');e.id='pshop';document.body.appendChild(e)}
   const ob=document.createElement('div');ob.id='ob';
   ob.innerHTML='<div id="obown" aria-label="Your power cards"></div><div id="obmid"></div><div id="obtoast" aria-live="polite"></div><div id="obact"></div><div id="obmkt"></div><div id="obcard" aria-hidden="true"></div>';
   bd.appendChild(ob);
   $ob('obmid').appendChild($ob('choice'));$ob('obact').appendChild($ob('pacts'));$ob('obmkt').appendChild($ob('pshop'));
-  ob.insertBefore($ob('dicewrap'),$ob('obmkt'));ob.appendChild($ob('obact'));
+  ob.insertBefore($ob('dicewrap'),$ob('obmkt'));const ln=document.createElement('div');ln.id='obline';ob.appendChild(ln);ob.appendChild($ob('obact'));
   document.documentElement.classList.add('ob');
   return true}
 // ---- one line of feedback on the board (the phone has its own line; desktop uses this toast) ----
@@ -35,17 +33,20 @@ function obPlace(){const ob=$ob('ob');if(!ob||!G)return;const bd=ob.getBoundingC
   ob.style.setProperty('--cx',Math.round(bd.left+x)+'px');ob.style.setProperty('--cy',Math.round(bd.top+y)+'px')}
 // ---- the painted card on the board ----
 function obCardHTML(id,k,o){const C=CARDS[base(id)],p=o.p,c=costOf(p,id);
-  return `<button class="ptile bcard obc ${C.t} ${o.sg?'sugg':''} ${o.ok?'ok':'no'} ${o.arm?'sel':''}" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy${o.ok?'':', not affordable'}. ${esc(C.x)} ${o.ok?(obTwo()?(o.arm?'Tap to buy.':'Tap to read it.'):'Click to buy.'):''}">
-    <span class="cost">${c}</span>${o.sg?'<i class="star">★</i>':''}<span class="oart" aria-hidden="true">${cardIcon(id)}</span><b>${esc(C.n)}</b><span class="fx">${esc(C.x)}</span>${o.ok&&(!obTwo()||o.arm)?`<em class="go">BUY ${c}⚡</em>`:''}</button>`}
-function obShop(){const el=$ob('pshop');if(!el||!G)return;
-  if(!phShopOK()||!G.market.length||cur().en<2&&!G.market.some((_,k)=>canBuy(cur(),k))){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
+  return `<button class="ptile bcard obc ${C.t} ${o.sg?'sugg':''} ${o.ok?'ok':'no'} ${o.arm?'sel':''}" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy${o.ok?'':', not affordable'}. ${esc(C.x)} Tap to read it.">
+    <span class="cost">${c}</span>${o.sg?'<i class="star">★</i>':''}<span class="oart" aria-hidden="true">${cardIcon(id)}</span><b>${esc(C.n)}</b><span class="fx">${esc(C.x)}</span></button>`}
+// before the buying they already lie open, small: they are the reason to collect energy or not. A tap reads one
+function obMini(){return G&&!G.winner&&!UI.intro&&G.market.length?G.market.map((id,k)=>{const C=CARDS[base(id)],c=costOf(cur(),id);return `<button class="obm" data-shop="${k}" aria-label="${esc(C.n)}, costs ${c} energy. ${esc(C.x)} Tap to read it."><i>${c}${pnIcon('E')}</i><b>${esc(C.n)}</b></button>`}).join(''):''}
+function obShop(){const el=$ob('pshop');if(!el||!G)return;const mini=!phShopOK()||cur().en<2&&!G.market.some((_,k)=>canBuy(cur(),k));el.classList.toggle('mini',mini);
+  if(mini){if(OB.pin&&!phShopOK()&&!OB.look)obHideCard();const h=obMini();if(el.dataset.h!==h||!el.innerHTML&&h){el.dataset.h=h;el.innerHTML=h}return}delete el.dataset.h;
+  if(!G.market.length){BF.sel=-1;if(OB.pin)obHideCard();if(el.innerHTML)el.innerHTML='';return}
   const p=cur(),sg=UI.hints?suggestCard(p):-1;if(BF.sel>=G.market.length)BF.sel=-1;
-  const arm=obTwo()?OB.pinK:(BF.sel>=0?BF.sel:sg);
+  const arm=OB.pinK;
   el.innerHTML=G.market.map((id,k)=>obCardHTML(id,k,{p,sg:k===sg,ok:canBuy(p,k),arm:k===arm})).join('')}
-bfShop=obShop;
-function obTapCard(k,el){const p=cur();if(!phShopOK())return;
+bfShop=phTiles=obShop;
+function obTapCard(k,el){const p=cur();if(!phShopOK()){if(OB.pin&&OB.pinK===k){obHideCard();return}OB.look=1;obShowCard(G.market[k],humanTurn()?'You buy after your dice are scored.':'',{k,ok:false});OB.pin=1;OB.pinK=k;return}
   if(!canBuy(p,k)){BF.sel=k;obShop();obPin(k);const t=document.querySelector(`#pshop [data-shop="${k}"]`);if(t){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}if(typeof sfx==='function')sfx('click');obFlash(whyNot(p,G.market[k])||'You can’t buy this one',1600);return}
-  if(!obWillBuy(k)){BF.sel=k;obPin(k);obShop();if(phOn())phRender();if(typeof sfx==='function')sfx('click');return}
+  if(!obWillBuy(k)){if(OB.pin&&OB.pinK===k){BF.sel=-1;obHideCard();return}BF.sel=k;obPin(k);obShop();if(phOn())phRender();if(typeof sfx==='function')sfx('click');return}
   obHideCard();
   const nm=CARDS[base(G.market[k])].n;let from=null,to=null;try{if(phOn()){from=bfCenter(el);to=bfChipXY(meSeat()>=0?meSeat():G.active)}}catch(e){}
   BF.sel=-1;if(typeof bfTut==='function')bfTut('buy',1);
@@ -55,11 +56,11 @@ bfTapCard=obTapCard;
 // ---- hold to read: the big card ----
 function obPin(k){const p=cur(),id=G.market[k];if(id===undefined)return;obShowCard(id,canBuy(p,k)?'':(whyNot(p,id)||''),{k,ok:canBuy(p,k)});OB.pin=1;OB.pinK=k;const v=$ob('obcard');if(v){v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',CARDS[base(id)].n)}}
 function obShowCard(id,extra,o){const C=CARDS[base(id)];if(!C)return;const v=$ob('obcard');if(!v)return;const p=cur(),c=costOf(p,id);
-  v.innerHTML=`<div class="obbig ${C.t}"><span class="cost">${c}</span><div class="bart">${cardIcon(id)}</div><h3>${esc(C.n)}</h3><p class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</p><p>${cx(C.x)}</p>${extra?`<p class="ex">${esc(extra)}</p>`:''}${o?`<div class="obbtns dlg">${o.ok?`<button class="btn obbuy dlg" data-obbuy="${o.k}">Buy · ${c} ⚡</button>`:''}<button class="btn obx dlg" data-obclose="1">${o.ok?'Not now':'OK'}</button></div>`:''}</div>`;
+  v.innerHTML=`<div class="obbig ${C.t}"><span class="cost">${c}</span><div class="bart">${cardIcon(id)}</div><h3>${esc(C.n)}</h3><p class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</p><p>${cx(C.x)}</p>${extra?`<p class="ex">${esc(extra)}</p>`:''}${o?`<div class="obbtns dlg">${o.ok?`<button class="btn obbuy dlg" data-obbuy="${o.k}">Buy for ${c} ${pnIcon('E')}</button>`:''}<button class="btn obx dlg" data-obclose="1">${o.ok?'Not now':'OK'}</button></div>`:''}</div>`;
   // the card sits above the shop row (its Buy / Not now buttons must never lie over a shop card: the next tap on it has to reach it)
   const ob=$ob('ob'),sh=$ob('pshop');let pb=0;if(o&&ob&&sh&&sh.firstElementChild){pb=Math.max(0,Math.round(ob.getBoundingClientRect().bottom-sh.getBoundingClientRect().top+22))}v.style.paddingBottom=pb?pb+'px':'';v.style.boxSizing='border-box';
   v.classList.add('on');v.setAttribute('aria-hidden','false');OB.shown=String(id)}
-function obHideCard(){const v=$ob('obcard');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true');v.removeAttribute('role');v.removeAttribute('aria-modal')}const was=OB.pinK;OB.shown='';OB.pin=0;OB.pinK=-1;if(was>=0&&G)setTimeout(()=>{obShop();if(phOn())phRender()},0)}
+function obHideCard(){const v=$ob('obcard');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true');v.removeAttribute('role');v.removeAttribute('aria-modal')}const was=OB.pinK;OB.look=0;OB.shown='';OB.pin=0;OB.pinK=-1;if(was>=0&&G)setTimeout(()=>{obShop();if(phOn())phRender()},0)}
 function obCardOf(t){const s=t.closest&&t.closest('#ob [data-shop]');if(s&&G&&G.market[+s.dataset.shop]!==undefined){const id=G.market[+s.dataset.shop];const p=cur();return {id,extra:canBuy(p,+s.dataset.shop)?'':(whyNot(p,id)||'')}}
   const o=t.closest&&t.closest('#ob [data-own]');if(o)return {id:o.dataset.own,extra:''};return null}
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const c=obCardOf(e.target);if(!c)return;OB.sx=e.clientX;OB.sy=e.clientY;clearTimeout(OB.t);OB.t=setTimeout(()=>{if(OB.pin)return;OB.suppress=1;obShowCard(c.id,c.extra)},400)},true);
@@ -73,7 +74,7 @@ document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||OB.pin)re
 // the tap after a hold must not buy; a tap on a card of ours is handled here for every screen
 window.addEventListener('click',e=>{if(!G)return;
   if(OB.suppress){OB.suppress=0;if(e.target.closest&&e.target.closest('#ob [data-shop],#ob [data-own]')){e.stopPropagation();e.preventDefault();return}}
-  const t=e.target,bb=t.closest&&t.closest('[data-obbuy]');if(bb){e.stopPropagation();e.preventDefault();const k=+bb.dataset.obbuy;const sh=document.querySelector(`#pshop [data-shop="${k}"]`);if(phShopOK()&&OB.pinK===k)bfTapCard(k,sh||bb);else obHideCard();return}
+  const t=e.target,bb=t.closest&&t.closest('[data-obbuy]');if(bb){e.stopPropagation();e.preventDefault();const k=+bb.dataset.obbuy;const sh=document.querySelector(`#pshop [data-shop="${k}"]`);if(phShopOK()&&OB.pinK===k){OB.buy=k;try{bfTapCard(k,sh||bb)}finally{OB.buy=-1}}else obHideCard();return}
   if(t.closest&&t.closest('[data-obclose]')){e.stopPropagation();e.preventDefault();BF.sel=-1;obHideCard();return}
   const sh=t.closest&&t.closest('#pshop [data-shop]');if(sh){e.stopPropagation();e.preventDefault();if(!OB.pin)obHideCard();bfTapCard(+sh.dataset.shop,sh);return}
   const ow=t.closest&&t.closest('#ob [data-own]');if(ow){e.stopPropagation();e.preventDefault();OB.shown===ow.dataset.own?obHideCard():obShowCard(ow.dataset.own,'');clearTimeout(OB.ownT);OB.ownT=setTimeout(obHideCard,4000);return}
@@ -84,18 +85,34 @@ function obOwn(){const el=$ob('obown');if(!el)return;if(!G){el.innerHTML='';retu
   const me=G.mode==='solo'?G.pl.find(q=>q.human):null,w=me||cur();
   const cards=w.cards,key=w.i+':'+cards.join(',');if(el.dataset.k===key)return;el.dataset.k=key;
   el.innerHTML=cards.map(id=>{const C=CARDS[base(id)];return `<button class="obo ${C.t}" data-own="${esc(String(id))}" aria-label="${esc(C.n)}: ${esc(C.x)}">${cardIcon(id)}<i>${esc(C.n)}</i></button>`}).join('')}
+// ---- the curse in play: its rule stands on the table (it binds everybody); a tap opens what the Omen Die does with it ----
+const OMEN={FE:['EYE','a new curse comes'],FW:['WATER','nothing happens'],FS:['SNAKE',''],FA:['ANKH','']};
+function omenSays(f){const C=CURSES[G.curse];return `Omen Die, ${OMEN[f][0].toLowerCase()}: ${f==='FS'?C.s:f==='FA'?C.a:OMEN[f][1]+'.'}`}
+function curseFaces(){return ['FE','FW','FS','FA'].map(f=>`<li>${faceSVG(f)}<span><b>${OMEN[f][0]}</b> ${esc(f==='FS'?CURSES[G.curse].s:f==='FA'?CURSES[G.curse].a:OMEN[f][1]+'.')}</span></li>`).join('')}
+function obCurse(){let el=$ob('curse');const on=!!(G&&exOn('curse')&&G.curse&&!G.winner&&!UI.intro);document.documentElement.classList.toggle('cursed',on);if(!on){if(el)el.remove();return}
+  if(!el){el=document.createElement('details');el.id='curse';document.querySelector('.gx-board').appendChild(el)}
+  const C=CURSES[G.curse],h=scarab(),key=G.curse+':'+h;if(el.dataset.k===key)return;const fresh=el.dataset.c&&el.dataset.c!==G.curse;el.dataset.k=key;el.dataset.c=G.curse;
+  el.innerHTML=`<summary><b>Curse: ${esc(C.n)}</b><span>${esc(C.x)}</span></summary><div><p>Everybody rolls the Omen Die too:</p><ul>${curseFaces()}</ul><p>${h>=0?`Brass Beetle: ${humanTurn()&&h===G.active||G.mode==='solo'&&G.pl[h].human?'you hold it':esc(mname(P(h)))+' holds it'}.`:'Nobody holds the Brass Beetle.'}</p></div>`;
+  if(fresh){el.classList.remove('fresh');void el.offsetWidth;el.classList.add('fresh')}}
+document.addEventListener('pointerdown',e=>{const c=$ob('curse');if(c&&c.open&&!c.contains(e.target))c.open=false},true);
 // ---- labels: the words on the board say what the button does ----
 function obSync(){const ob=$ob('ob'),dk=document.querySelector('.gx-dock');if(!ob)return;const v=dk&&dk.dataset.bf;if(v)ob.dataset.bf=v;else delete ob.dataset.bf}
+// one place for every line of the turn: between the dice (or the cards) and the buttons
+function obLine(){const w=$ob('obline');if(w)['bsub','bpcln','bline','fgline','pppreview'].forEach(id=>{const e=$ob(id);if(e&&e.parentNode!==w)w.appendChild(e)})}
 function obLabels(){const pa=$ob('pacts');if(!pa||!G||!humanTurn())return;
-  const d=pa.querySelector('[data-act="resolve"]');if(d){d.innerHTML='<span class="bl"> SMASH!</span>';d.setAttribute('aria-label','Smash: use these dice');d.classList.toggle('pulse',G.rolls<=0||!G.dice.some(x=>!x.k))}
-  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':'save your ⚡'}</small>`}
+  const d=pa.querySelector('[data-act="resolve"]');if(d){const more=G.rolls>0&&G.dice.some(x=>!x.k);d.innerHTML=`<span class="bl"> SMASH!</span><small>${more?'stop and score':'score the dice'}</small>`;d.setAttribute('aria-label','Smash: stop and score these dice');d.classList.toggle('quiet',more);d.classList.toggle('pulse',G.rolls<=0||!G.dice.some(x=>!x.k))}
+  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':obIdleEnd()?'or wait a moment':'save your ⚡'}</small>`}
 }
+// nothing to buy, to swap or to play: a turn without a choice ends by itself after a moment to read the result (a tap on End turn is faster)
+function obIdleEnd(){const p=G&&cur();if(!G||G.winner||G.tut||G.bug||G.phase!=='buy'||!humanTurn()||UI.busy||UI.choice||UI.info||OB.pin||NET.on||G.mode!=='solo'||/[?&]scn=/.test(location.search)||typeof FG!=='undefined'&&FG.on()||window.GXST&&GXST.active&&GXST.active())return false;
+  if(p.vp>=GOAL()||p.cards.length||p.evo.length||p.hand.length||p.mb||p.cult||G.market.some((_,k)=>canBuy(p,k)))return false;const b=[...document.querySelectorAll('#pacts .btn:not([disabled])')];return b.length===1&&b[0].dataset.act==='end'}
+setInterval(()=>{try{if(!obIdleEnd()||document.querySelector('.gx-drawer.on,.gxh-rules')){OB.idle=0;return}const id=G.tid+':'+G.phase;if(OB.idleId!==id||!OB.idle){OB.idleId=id;OB.idle=Date.now();return}if(Date.now()-OB.idle>3200){OB.idle=0;uiAct({act:'end'})}}catch(e){}},300);
 function obRender(){if(!obBuild())return;const ob=$ob('ob');
   ob.dataset.ph=G&&!G.winner?(humanTurn()?G.phase:'watch'):'';
   if(!phOn()){obShop();try{if(typeof bfRollWatch==='function'){bfRollWatch();bfDice()}}catch(e){}}
-  obSync();obLabels();obOwn();obPlace()}
+  obSync();obLabels();obOwn();obCurse();obLine();obPlace()}
 {const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);try{obRender()}catch(e){console.error(e)}}}
-{const _pr=phRender;phRender=function(){_pr.apply(this,arguments);try{if(obBuild()){obSync();obLabels();obOwn();obPlace()}}catch(e){console.error(e)}}}
+{const _pr=phRender;phRender=function(){_pr.apply(this,arguments);try{if(obBuild()){obSync();obLabels();obOwn();obCurse();obLine();obPlace()}}catch(e){console.error(e)}}}
 setInterval(()=>{try{if(G&&$ob('ob'))obPlace()}catch(e){}},500);
 addEventListener('resize',()=>setTimeout(()=>{try{obPlace()}catch(e){}},200));
 if(window.ResizeObserver){try{new ResizeObserver(()=>{try{obPlace()}catch(e){}}).observe(document.querySelector('.gx-board'))}catch(e){}}

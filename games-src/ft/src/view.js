@@ -2,8 +2,8 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PCOL=['#33302e','#0f827c','#c93f7e','#83502a','#5b6b80'];
-Object.assign(UI,{modal:null,setup:{np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','normal','normal','normal','normal'],ex:{artisans:false,sultan:false,thieves:false,promos:false}},fxSeen:0,
-  from:null,pick2:null,plan:null,handC:null,pend:null,mk:[],sell:null,shot:null,sheet:null,say:'',rings:[],rep:[],rest:0,undo:null,last:null,overFor:null,mine:[],holdLine:null,hint:null,mode:''});
+Object.assign(UI,{modal:null,setup:{np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','normal','normal','normal','normal'],ex:{artisans:true,sultan:true,thieves:true,promos:true}},fxSeen:0,
+  dropAt:null,pend:null,mk:[],sell:null,shot:null,sheet:null,say:'',rings:[],rep:[],rest:0,undo:null,last:null,overFor:null,mine:[],holdLine:null,hint:null,mode:''});
 // ---------- signs: one shape, one colour and one sign per tribe, the same everywhere ----------
 const SIGN={vizier:'M4 19h16l1.500-11-5.500 4L12 4l-4 8-5.500-4z',elder:'M3 5c3.500-1.200 7-.8 9 1.200C14 4.200 17.500 3.800 21 5v14c-3.500-1.200-7-.8-9 1.200C10 18.200 6.500 17.800 3 19z',merchant:'M9 3h6l-1.600 3.600C18 9 20.500 13 20.500 16.500 20.500 20 18 21 12 21s-8.500-1-8.500-4.500C3.500 13 6 9 10.600 6.600z',
   builder:'M4 3h13l4 4-4 3h-3v12h-4V10H4z',assassin:'M12 1l3.200 11H20v3h-6v7h-4v-7H4v-3h4.800z',artisan:'M12 2l8 7-8 13L4 9z'};
@@ -38,10 +38,9 @@ function people(m,hand){const n={};for(const c of m)n[c]=(n[c]||0)+1;const tot=m
 const sortP=a=>a.slice().sort((x,y)=>TRIBES.indexOf(x)-TRIBES.indexOf(y));
 function tileIn(t,L){const own=owner(t),mv=G.move,hand=mv&&mv.at===t.i?mv.hand:[];const s=SIGNS[t.k];
   const built=pic('token-palace').repeat(t.pal>2?1:t.pal)+(t.pal>2?`<b>${t.pal}</b>`:'')+pic('token-palm').repeat(t.palm>2?1:t.palm)+(t.palm>2?`<b>${t.palm}</b>`:'');
-  const f=L.flag[t.i];
   return `<img class="land" src="media/tile-${t.k}.webp" alt="">${t.wish?`<span class="does wish">${wishIcon(t.wish)}<b>${WISHES[t.wish].g}</b></span>`:s?`<span class="does">${s()}</span>`:''}${t.block?'':`<b class="val">${t.v}</b>`}
    <span class="ppl" data-n="${Math.min(7,t.m.length+hand.length)}">${people(sortP(t.m),sortP(hand))}</span>
-   ${own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}${f?`<span class="flag ${f.k}">${f.h}</span>`:''}`}
+   ${own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}`}
 function tileSay(t){const o=owner(t),n=handCounts(t.m);return `${TILEDEF[t.k].n}, ${t.v} points. ${Object.keys(n).map(c=>nPeople(n[c],c)).join(', ')||'Nobody here'}.${o!=null?' Held by '+P(o).nm+'.':''}${t.wish?` Wish card ${WISHES[t.wish].n}: ${WISHES[t.wish].x} ${WISHES[t.wish].g} coins.`:''}`}
 function cols(){const a=Math.max(G.W,G.H),b=Math.min(G.W,G.H);return UI.mode==='ph'?b:a}
 // the engine's grid is W wide; a tall screen shows it turned, neighbours stay neighbours
@@ -49,15 +48,15 @@ function slots(){const C=cols(),turn=C!==G.W,o=[];if(!turn){for(let i=0;i<G.W*G.
 function renderGrid(L){const g=$('#grid'),order=slots();g.style.setProperty('--C',cols());g.style.setProperty('--R',order.length/cols());
   if(g.children.length!==order.length||g.dataset.o!==order.join()){g.innerHTML=order.map(i=>`<div class="tile" data-tile="${i}" role="button" tabindex="0"></div>`).join('');g.dataset.o=order.join()}
   for(const e of g.children){const t=G.board[+e.dataset.tile],own=owner(t);
-    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',UI.from===t.i?'from':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':UI.mine.includes(t.i)?'ring me':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
+    const cls=['tile',t.block?'blk':t.blue?'blue':'red','k-'+t.k,own!=null?'held':'',L.lit.has(t.i)?(L.soft?'soft':'lit'):L.dim?'dim':'',L.point===t.i?'hint':'',L.sel===t.i?'sel':'',UI.rings.includes(t.i)?'ring':UI.mine.includes(t.i)?'ring me':'',G.move&&G.move.at===t.i?'at':''].filter(Boolean).join(' ');
     if(e.className!==cls)e.className=cls;const oc=own!=null?PCOL[own]:'';if(e.style.getPropertyValue('--oc')!==oc)e.style.setProperty('--oc',oc);
     const h=tileIn(t,L);if(e._h!==h){e.innerHTML=h;e._h=h;e.setAttribute('aria-label',tileSay(t));e.title=tileSay(t)}}
   // mountains (Crafters) stand between two tiles
   for(const e of g.children)e.classList.remove('wr','wb');for(const k in G.walls){let [a,b]=k.split('_').map(Number);const turn=cols()!==G.W;const e=g.querySelector(`[data-tile="${a}"]`);if(e)e.classList.add((b-a===1)!==turn?'wr':'wb')}
-  drawWay(L.way)}
-function mid(i){const e=$(`#grid [data-tile="${i}"]`);return e?[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2]:[0,0]}
-function drawWay(w){const s=$('#way');if(!w||w.length<2){if(s.innerHTML)s.innerHTML='';return}const p=w.map(mid);const g=$('#grid');s.setAttribute('viewBox',`0 0 ${g.offsetWidth} ${g.offsetHeight}`);
-  const d='M'+p.map(a=>a.join(' ')).join('L');s.innerHTML=`<path class="w1" d="${d}"/><path class="w2" d="${d}"/>${p.slice(1).map((a,i)=>`<circle cx="${a[0]}" cy="${a[1]}" r="${i===p.length-2?9:6}"/>`).join('')}`}
+  drawStay()}
+// who stays on the touched tile, or whom my Shadows take there: the people themselves, above it, so its own people stay in sight
+function drawStay(){const s=$('#stay'),i=G.move?UI.dropAt:UI.shot?UI.shot[0].kill.tile:null,e=i!=null&&$(`#grid [data-tile="${i}"]`);s.hidden=!e;if(!e)return;s.innerHTML=!G.move?shotBtns():sortP(dropsOn(i)).map(c=>`<button type="button" class="hp" data-drop="${c}" aria-label="${MNAME[c]} stays">${pawn(c)}</button>`).join('');
+  const w=s.offsetWidth,h=s.offsetHeight,g=$('#grid');s.style.left=Math.max(0,Math.min(g.offsetWidth-w,e.offsetLeft+e.offsetWidth/2-w/2))+'px';s.style.top=(e.offsetTop>=h?e.offsetTop-h+4:e.offsetTop+e.offsetHeight-4)+'px'}
 // ---------- the bid path ----------
 // places of one price: the last to come stands first, exactly as on the real track
 function track(){const st=G.track.map((t,s)=>({s,cost:t.cost,b:G.bids.find(b=>b.spot===s)||null}));for(const c of new Set(st.map(x=>x.cost))){const z=st.filter(x=>x.cost===c),zb=z.map(x=>x.b).filter(Boolean).sort((a,b)=>b.n-a.n);z.forEach((x,i)=>{x.b=zb[i]||null})}
@@ -79,13 +78,13 @@ function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c
 const COST={EF:'1 Sage or 1 Mystic',EEF:'2 Sages, or 1 Sage and 1 Mystic',F:'1 Mystic','F+':'Mystics'};
 const payHtml=c=>{const s=pawn('elder'),f=pic('good-fakir');return {EF:s+'<em>or</em>'+f,EEF:s+s+'<em>or</em>'+s+f,F:f,'F+':f}[c]||''};
 // no Crafters in the game, no Crafters in a djinn's words
-const djX=s=>G&&G.ex&&G.ex.artisans?s:s.replace(', Sages or Crafters',' or Sages');
+const djX=s=>mixEx().artisans?s:s.replace(', Sages or Crafters',' or Sages').replace(', a Crafter joins you with an item','');
 function djCard(k,x){const d=DJ[k];x=x||{};return `<article class="dj ${x.cls||''}" data-dj="${k}"><button type="button" class="djp" ${x.a||`data-info="dj:${k}"`} title="${esc(djX(d.x))}" aria-label="${esc(d.n)}, ${d.vp} points. ${esc(d.x)}"><img src="media/djinn-${k}.webp" alt=""></button>
   <div class="djt"><h3>${esc(d.n)}<b class="vp">${d.vp}<i>&nbsp;points</i></b></h3><p>${esc(djX(d.s||d.x))}</p>${x.btn||(d.cost?`<div class="use">Use: ${payHtml(d.cost)}</div>`:'<div class="use">Always works</div>')}</div></article>`}
 const thCard=(k,x)=>`<article class="dj th ${x.cls||''}"><button type="button" class="djp" data-info="th:${k}" aria-label="${esc(THIEVES[k].n)}"><img src="media/thief-${k}.webp" alt=""></button><div class="djt"><h3>${esc(THIEVES[k].n)}<b class="vp">${THIEFVP}<i>&nbsp;points</i></b></h3><p>${esc(THIEVES[k].x)}</p>${x.btn||''}</div></article>`;
 const payTxt=p=>[p.el?`${p.el} Sage${p.el>1?'s':''}`:'',p.fk?`${p.fk} Mystic${p.fk>1?'s':''}`:''].filter(Boolean).join(' + ');
 const doBtn=(m,l,c)=>`<button type="button" class="btn ${c||''}" data-do='${esc(JSON.stringify(m))}'>${l}</button>`;
-function djinnsHtml(L){const pays=(f)=>{const ms=L.dj.filter(f);return ms.length?`<div class="pay">${ms.map(m=>doBtn(m,m.act==='item'?'Take it free':`Summon <span class="pp" role="img" aria-label="for ${payTxt(m.pay)}">${pawn('elder').repeat(m.pay.el)}${pic('good-fakir').repeat(m.pay.fk)}</span>`,'go')).join('')}</div>`:''};
+function djinnsHtml(L){const pays=(f)=>{const ms=L.dj.filter(f);return ms.length&&bigTray()?' ':ms.length?`<div class="pay">${ms.map(m=>doBtn(m,m.act==='item'?'Take it free':`Summon <span class="pp" role="img" aria-label="for ${payTxt(m.pay)}">${pawn('elder').repeat(m.pay.el)}${pic('good-fakir').repeat(m.pay.fk)}</span>`,'go')).join('')}</div>`:''};
   return head('Djinns','djinns',`<span class="deck">${pic('back-lamp')}<b>${G.djDeck.length}</b></span>`)+`<p class="note">Summon one at a Shrine for 2 Sages, or 1 Sage and 1 Mystic.</p><div class="djs">${G.djRow.map(k=>{const b=pays(m=>m.dj===k);return djCard(k,{cls:b?'lit':'',btn:b})}).join('')}${G.djRow.length<3?`<p class="gap">New djinns come when everyone has played.</p>`:''}${(G.thRow||[]).map(k=>{const b=pays(m=>m.thief===k);return thCard(k,{cls:b?'lit':'',btn:b})}).join('')}</div>`}
 function pilesHtml(){const s=SUP();return `<button type="button" class="pile" data-info="palm">${pic('token-palm')}<b>${s.palm}</b><span>palms<em>, 3 points each</em></span></button><button type="button" class="pile" data-info="palace">${pic('token-palace')}<b>${s.pal}</b><span>palaces<em>, 5 points each</em></span></button>${G.ex.artisans?`<button type="button" class="pile" data-info="items">${pic('back-copper')}<b>${G.items.length}</b><span>items</span></button>`:''}${G.ex.sultan&&G.wishDeck?`<button type="button" class="pile" data-info="wishes"><span class="wback">${pic('icon-star')}</span><b>${G.wishDeck.length}</b><span>wishes</span></button>`:''}`}
 // ---------- mats ----------
@@ -110,12 +109,13 @@ function edgesHtml(L){const b=track().filter(x=>x.b);
    <button type="button" data-sheet="djinns" class="${L.dj.length?'lit':''}"><span>${G.djRow.map(k=>`<img class="por" src="media/djinn-${k}.webp" alt="">`).join('')}</span><b>Djinns</b></button>`}
 // ---------- put it on screen ----------
 function put(s,h){const e=$(s);if(e&&e._h!==h){e.innerHTML=h;e._h=h}}
-function render(){if(!G){document.body.classList.add('nogame');renderModal();return}document.body.classList.remove('nogame');layout();const L=lights(),mp=viewP();
+function render(){if(G&&!UI.modal)document.documentElement.setAttribute('data-gx-wide','off');else document.documentElement.removeAttribute('data-gx-wide');   // the table fills a wide screen by itself
+  if(!G){document.body.classList.add('nogame');renderModal();return}document.body.classList.remove('nogame');layout();const L=lights(),mp=viewP();
   put('#round',`Round ${G.round}${JR.on&&JR.st&&JR.st.tw.limit?' of '+JR.st.tw.limit:''}${G.endTrig&&!G.over?' <b>last round</b>':''}`);put('#goal',JR.on&&JR.st?`<b>${jName(JR.st)}</b> ${esc(jGoalShort(JR.st))}`:'');
   $('#foes').dataset.n=G.pl.length-1;put('#foes',G.pl.filter(p=>p!==mp).map(p=>matHtml(p,L)).join(''));put('#mine',matHtml(mp,L,UI.mode==='pc'));
   put('#bids',bidsHtml(L));put('#market',marketHtml(L));put('#djinns',djinnsHtml(L));put('#piles',pilesHtml());put('#edges',edgesHtml(L));renderGrid(L);renderTray(L);
   document.body.dataset.sheet=UI.mode==='pc'?'':UI.sheet||'';document.body.classList.toggle('jr',JR.on);document.body.dataset.frame=JR.on?jS().skin:'';renderModal();animate();UI.last=capture();overCheck();autoStep()}
-function renderTray(L){const t=tray(L||lights());put('#tray',`<div class="say${t.cls?' '+t.cls:''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}</div>${t.btns?`<div class="btns">${t.btns}</div>`:''}`)}
+function renderTray(L){const t=tray(L||lights());$('#tray').classList.toggle('two',!!t.two);$('#tray').classList.toggle('col',t.two===2);put('#tray',`<div class="say${t.cls?' '+t.cls:''}">${t.who||''}<p>${t.text}</p>${t.pts!=null?`<b class="pts${t.pts<0?' less':''}">${t.pts>=0?'+':'−'}${Math.abs(t.pts)}<small> point${Math.abs(t.pts)===1?'':'s'}</small></b>`:''}</div>${t.btns?`<div class="btns">${t.btns}</div>`:''}`)}
 // tile size from the room that is left; it only changes when the window does
 function layout(){const W=innerWidth,H=document.documentElement.clientHeight||innerHeight,m=W>=1200&&H>=640?'pc':W>H?'side':'ph';UI.mode=m;const R=document.documentElement;if(R.dataset.mode!==m)R.dataset.mode=m;const key=[W,H,m,G.W,G.H].join();if(UI.lkey===key)return;UI.lkey=key;
   const C=cols(),Rw=G.W*G.H/C;const b=$('#bwrap');const w=b.clientWidth,h=b.clientHeight,gap=m==='pc'?6:3;let tw=(w-gap*(C-1))/C,th=(h-gap*(Rw-1))/Rw;

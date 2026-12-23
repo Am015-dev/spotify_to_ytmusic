@@ -11,22 +11,21 @@ const CR=n=>()=>crestEl(n,60),FR=(a,b)=>()=>pairEl({a,b},29),ST=()=>h('div.stone
 /* the add-on boxes: what each one changes, one page each */
 const BOXPAGES=[
  {id:'boxes',title:'Add-ons',blocks:[
-  ['line','Switch them on before a full game. Leave them off while you learn.'],
-  ['step','[[box-x1|More estates]], [[box-x4|Boundary stones]]'],['step','[[box-x2|Odd tiles, pale halls, waystations]]'],['step','[[box-x8|Pedlar\u2019s road]], [[box-x11|Crests]]'],['step','[[box-x13|Orchard terraces]]'],['step','[[box-x9|Two on one estate]], [[box-x10|Lone steward]], [[box-x14|Paper steward]]'],
-  ['note','Most of them go together. The page says when two do not.']]},
+  ['line',m=>m.page?'Every add-on has its own switch, under Add-ons before a full game.':'These are in this game:'],
+  ['step','[[box-x1|More estates]]',m=>m.x1||m.x3||m.x7],['step','[[box-x4|Boundary stones]]',m=>m.x4],['step','[[box-x2|Odd tiles and halls]]',m=>m.x2||m.x5||m.x6],['step','[[box-x8|Pedlar\u2019s road]]',m=>m.x8],['step','[[box-x11|Crests]]',m=>m.x11],['step','[[box-x13|Orchard terraces]]',m=>m.x13],['step','[[box-x9|Two on one estate]]',m=>m.x9],['step','[[box-x10|Lone steward]]',m=>m.x10],['step','[[box-x14|Paper steward]]',m=>m.x14]]},
  {id:'box-x1',title:'More estates',blocks:[
-  ['line','Eight more estates. Everybody is dealt one of them. The two contest estates are chosen like the first ten.'],
-  ['heading','Keep ties (a choice)'],['line','A new tile must touch a keep, or reach one over built spaces of its own colour. A new keep goes anywhere next to your land.'],
-  ['row',T('castle'),'Fetch a keep','Both dice and 5 points bring a keep nobody took into your storage.']]},
+  ['line','Eight more estates. Everybody is dealt one of them.',m=>m.x1],['line','A contest estate is chosen like the first ten.',m=>m.x3||m.x7],
+  ['heading','Keep ties (a choice)',m=>m.x1],['line','A new tile must touch a keep, or reach one over built spaces of its own colour. A new keep goes anywhere next to your land.',m=>m.x1],
+  ['row',T('castle'),'Fetch a keep','Both dice and 5 points bring a keep nobody took into your storage.',m=>m.x1]]},
  {id:'box-x4',title:'Boundary stones',blocks:[
   ['row',ST,'Three stones','They stand at three corners of your estate.'],
   ['line','Join two of them with built spaces: 10, 8, 6, 4 or 2 points, by season. Join the third: the same again.'],
   ['line','First to join all three: 5, 6 or 7 points more with 2, 3 or 4 players. Second: 2, 3 or 4.'],
   ['note','You are dealt one of eight estates made for the stones. Seven of those are our own drawings.']]},
  {id:'box-x2',size:[68,68],title:'Odd tiles and halls',blocks:[
-  ['row',T('bld','hoist'),'Hoist','Use any building\u2019s effect at once. At the end it counts as any one building.'],['row',T('pas','flock',2),'Swans','2 points and one other herd in the field. 2 again for every later pasture there.'],
-  ['row',T('know','k27'),'Front Bench','Level on the banner track, you go first.'],['row',T('know','k28'),'Hiring Bell','1 silver buys 2 workers, any time in your turn.'],
-  ['row',T('bld','pale'),'Pale Hall','An action with the white die. Workers may change its number.'],['row',T('way'),'Waystation','2 silver, beside the back lane. Fits any colour, one in a field. The field counts one larger.']]},
+  ['row',T('bld','hoist'),'Hoist','Use any building\u2019s effect at once. At the end it counts as any one building.',m=>m.x2],['row',T('pas','flock',2),'Swans','2 points and one other herd in the field. 2 again for every later pasture there.',m=>m.x2],
+  ['row',T('know','k27'),'Front Bench','Level on the banner track, you go first.',m=>m.x2],['row',T('know','k28'),'Hiring Bell','1 silver buys 2 workers, any time in your turn.',m=>m.x2],
+  ['row',T('bld','pale'),'Pale Hall','An action with the white die. Workers may change its number.',m=>m.x5],['row',T('way'),'Waystation','2 silver, beside the back lane. Fits any colour, one in a field. The field counts one larger.',m=>m.x6]]},
  {id:'box-x8',title:'Pedlar\u2019s road',blocks:[
   ['line','You get 5, 4 or 3 road tiles with 2, 3 or 4 players. Each has three spaces.'],
   ['step','Sell crates: they go on your road one by one, from the left.'],['step','A crate with the number of its space earns the reward at once.'],['step','Road full? The rest is sold as always.'],
@@ -48,6 +47,17 @@ const BOXPAGES=[
  {id:'box-x14',title:'Paper steward',blocks:[
   ['line','It has two cards. The white die picks one, its own die picks a stall. It takes the first tile that fits.'],['line','A full card scores. It also sells, buys in the back lane and wins colour bonuses. It hires nobody and reads no lore.'],
   ['line','At the end: 4 a lore tile, 1 a crate, silver and reserve tile, 2 a tile on open cards. You need more points than it has.'],['note','Not with waystations, one estate for two, or the lone steward.']]}];
+/* a page of the add-ons is in the book when one of these is in play; what an add-on changes on a base page is one line there with a link */
+const NEED={boxes:'x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x13 x14','box-x1':'x1 x3 x7','box-x2':'x2 x5 x6'},MORE={
+ turn:[['x11','Two equal dice may fetch a [[box-x11|crest]] instead.'],['x13','A die may also take or plant a pair of trees in the [[box-x13|orchard]].']],
+ sell:[['x8','Sold crates go on your [[box-x8|road]] and may bring rewards.']],
+ lane:[['x6','A [[box-x2|waystation]] lies beside the back lane for the same price.'],['x13','Or buy a pair of trees from the [[box-x13|orchard]] store.']],
+ fields:[['x4','Joining the [[box-x4|boundary stones]] scores too.']],
+ seasons:[['x11','At the end of a season every [[box-x11|crest]] costs 1 silver.']],
+ end:[['x11','[[box-x11|Crests]]: 12, 8 or 4 points each.'],['x13','Every bonus fruit scores its area in the [[box-x13|orchard]].']]};
+function book(){const m=boxMix(),fit=p=>{const n=NEED[p.id]||(/^box-/.test(p.id)?p.id.slice(4):'');if(n&&!n.split(' ').some(x=>m[x]))return null;
+ const B=p.blocks.filter(b=>{const f=b[b.length-1];return b[1]===f&&b.length===2||typeof f!=='function'||b[0]==='example'||b[0]==='row'&&b.length<5||f(m)}).map(b=>b[0]==='line'&&typeof b[1]==='function'?['line',b[1](m)]:b).concat((MORE[p.id]||[]).filter(x=>m[x[0]]).map(x=>['line',x[1]]));
+ return Object.assign({},p,{blocks:B})};return PAGES.map(fit).filter(Boolean)}
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line','You look after an estate of 37 spaces. Fill it with tiles. <b>Most points after five seasons wins.</b>'],
@@ -143,14 +153,14 @@ const PAGES=[
  {id:'modes',title:'Ways to play',blocks:[
   ['heading','Against the computer'],['line','Gentle, Easy, Normal or Hard. Friends can share the screen.'],
   ['heading','Solo'],['line','25 rounds. You start with 2 workers and may hold any number of crate kinds. Win by filling all 37 spaces.'],
-  ['heading','Teams'],['line','With 4 players, 2 against 2. Partners share silver, workers and crates.'],['heading','More'],['line','See the [[boxes|add-ons]].'],
+  ['heading','Teams'],['line','With 4 players, 2 against 2. Partners share silver, workers and crates.'],['heading','More',m=>Object.keys(m).length],['line','See the [[boxes|add-ons]].',m=>Object.keys(m).length],
   ['heading','Learning'],['line','Try the First game on the title, or Lessons in the menu.']]},
  ...BOXPAGES,
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow the first edition of a published dice and tiles game.'],
   ['line','All names, words and pictures are ours. So are these choices: which 6 of the 26 Lore tiles are sold only in the back lane, and how many animals each pasture tile shows (2, 3 or 4).'],
-  ['line','In the [[boxes|add-ons]] ours are: seven stone estates, the harder river land, 3 of 12 road tiles, most cards of the paper steward.'],
+  ['line','Ours are also seven stone estates.',m=>m.x4],['line','Ours are also 3 of the 12 road tiles.',m=>m.x8],['line','Ours are also the harder river land and most cards of the paper steward.',m=>m.x10||m.x14],
   ['line','Pictures: Kenney, Quaternius, Poly Haven (CC0).']]}];
-GXR.init({key:'vale-of-banners',title:'Rules',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
+GXR.init({key:'vale-of-banners',title:'Rules',pages:book,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fbf6ea',ink:'#2a2014',soft:'#5a4c37',line:'#ddd0b0',head:'#2f5d3a',go:'#e0a92a',goInk:'#1d140a'}});
 })();

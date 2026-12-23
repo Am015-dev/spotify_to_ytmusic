@@ -1,0 +1,37 @@
+{
+ "slug": "meadowfold",
+ "commit": "468438a2",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 345,
+   "far": 5,
+   "worst": 1003,
+   "jumps": 62,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 244,
+   "far": 7,
+   "worst": 568,
+   "jumps": 60,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0
+ },
+ "emptyTouch": 14.3,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 52.5,
+  "empty": 16,
+  "decisions": 1878
+ }
+}

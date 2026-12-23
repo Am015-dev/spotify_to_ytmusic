@@ -1,7 +1,7 @@
 # Vale of Banners: expansion rules, our own words
 
-Base game follows the FIRST edition (2011). Expansions follow the newest collected rule book (2023) unless a line says otherwise. All boxes except x12 are built, each behind its own switch, off by default
-(`src/boxes.js`, `src/engine.js`, `src/steward.js`, `src/box-ui.js`; what was read from pictures and what is ours: BOXES-DESIGN.md; proof: `coverage.json`, `test/box-test.js`).
+Base game follows the FIRST edition (2011). Expansions follow the newest collected rule book (2023) unless a line says otherwise. All boxes except x12 are built, each behind its own switch, on by default since 23 Dec (Add-ons on the set-up page, key `vob_extras`; new estates are then in the choice of the estate; x9, x10 and x14 are ways to play, chosen with the players)
+(`src/boxes.js`, `src/engine.js`, `src/steward.js`, `src/box-ui.js`; what was read from pictures and what is ours: BOXES-DESIGN.md; proof: `coverage.json`, `test/box-test.js`, `test/mix-test.js`).
 
 ## Where a box could come into the journey (nothing of the journey was changed)
 x3 and x7 any stop after 9 (one more estate); x8 at stop 5 or 8 (selling is known); x6 at stop 8 (back lane); x2 and x5 at stop 9; x4 at stop 7 (closing the land); x11 at stop 11 (Haskel's crests); x13 at stop 12 (what I plant for the next one);
@@ -107,6 +107,8 @@ Pieces: Solo estates (beginner side, advanced side): 2; the beginner side read, 
 - [replaces] End-scoring lore scores at game end: scores at once when placed
 - [replaces] Colour bonus points: no points: take a back-lane tile and place it directly with its effect; repeats if that completes a colour
 - [adds] Points only count up: target marker at 50; after scoring you may buy points at 1 silver each; reaching the target resets the counter to 0 (excess lost), lowers the target by 5 (minimum 5 in the newest collected book) and gives a free die action
+- [adds] Order of points (designer's answer, 2020): first everything the built tile gives, then its field
+- [combination] With crest 5: the one kind comes from every stall before the other crates leave the game; with lore 5 the rest leaves after the second stall, also when both neighbours are empty
 - [adds] Difficulty: start the target below 50 (easier) or above (harder)
 - [combination] Combination: paper steward does not use these estates
 
@@ -121,8 +123,9 @@ Pieces: Crest tokens, all different: 18.
 - [adds] Crest 2: you gain a worker whenever another player gains workers; worth 12 points at game end
 - [adds] Crest 3: upkeep may be paid in workers, silver or both; worth 12 points at game end
 - [adds] Crest 4: unlimited tile storage; worth 12 points at game end
+- [combination] Crest 4 lost by a team with one estate (x9): the team keeps 2 own and 2 shared places; what the partner holds too many of goes at once, the oldest first (ours: the books are silent)
 - [adds] Crest 5: on placing a barge also take all crates of one chosen kind from all stalls; worth 12 points at game end
-- [adds] Crest 6: copy every lore tile of one chosen player (not tile 27), including its end scoring with your own buildings; worth 12 points at game end
+- [adds] Crest 6 (the player is chosen when the crest is taken or at any later time): copy every lore tile of one chosen player (not tile 27), including its end scoring with your own buildings; worth 12 points at game end
 - [adds] Crest 7: your new colour bonuses score double; worth 8 points at game end
 - [adds] Crest 8: mines pay double; worth 8 points at game end
 - [adds] Crest 9: 1 silver per crate sold; worth 8 points at game end

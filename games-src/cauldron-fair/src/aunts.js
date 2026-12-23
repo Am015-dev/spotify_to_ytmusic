@@ -14,7 +14,7 @@ Object.assign(QINFO, {
   y6: ['Ruby leap', p => 'You have ' + plural(p.rubies, 'ruby', 'rubies') + '. Pay 1 for 3 more spaces?'],
   g5: ['Early start', (p, d) => 'Pick a chip up to ' + d.max + ' for tomorrow\'s pot'],
   gold: ['The gold aunt', (p, d) => D.X2.aunts.g[d.k].text],
-  coins: ['The bronze aunt', (p, d) => 'You have ' + p.res.coins + ' coins. ' + d.n + ' more for a penny?'],
+  coins: ['The bronze aunt', (p, d) => d.own ? 'You took the points. Shop with ' + d.n + ' coins for a penny?' : 'You have ' + p.res.coins + ' coins. ' + d.n + ' more for a penny?'],
   polish: ['Aunt Polish', () => 'Swap chips of today\'s pot for bigger ones'],
   again: ['Aunt Again', () => 'One of today\'s chips once more, free']
 });
@@ -27,7 +27,7 @@ function renderAunts() {
   AK.forEach(k => e.appendChild(h('span', { html: pennySVG(k, p.pen[k], 30) })));
   // the bowl: chips that no longer fit in the pot; and the chips laid aside
   let b = $('#bowl'); const inb = p.pot.filter(c => c.o); if (!inb.length) { if (b) b.remove(); } else { if (!b) { b = h('div#bowl'); bd.appendChild(b); } b.innerHTML = ''; b.append(h('b', 'Bowl'), ...inb.slice(-6).map(c => chipN(c.c + c.v, 24)), h('span', '+' + Math.floor(CF.bowlSum(p) / 2) + ' points')); }
-  if (!UI.prefs.auntSeen && !UI.sim && G.phase === 'brew' && viewSeat() >= 0 && !hotSeat() && !$('#goalcard') && !$('#auntsheet') && !UI.rsOpen) { UI.prefs.auntSeen = true; savePrefs(); auntSheet(); }   // the box explains itself once
+  if (!UI.prefs.auntSeen && !UI.sim && G.phase === 'brew' && viewSeat() >= 0 && !hotSeat() && !$('#goalcard') && !$('#auntsheet') && !UI.rsOpen) { UI.prefs.auntSeen = true; savePrefs(); say('Aunts by your pot: each helps once, for a penny.'); }   // one line, once; no window over the first move
 }
 function auntSheet() {
   const old = $('#auntsheet'); if (old) { old.remove(); return; }
@@ -55,6 +55,6 @@ function ownSets(o) { const r = {}; OWNC(o).forEach(c => { const l = ownList(o, 
 function ownEl(o) { const r = ownSets(o); return h('div.ownsets', OWNC(o).map(c => h('div.seg', h('span.lbl', chipN(c + '1', 24), D.COLORS[c].name), h('div.setpick', ownList(o, c).map(v => h('button.chipb' + (r[c] === v ? '.on' : ''), { 'data-a': 'ownset', 'data-c': c, 'data-v': v, type: 'button', 'aria-pressed': r[c] === v ? 'true' : 'false', title: D.BOOKS[c][v].title }, D.BOOKS[c][v].title)))))); }
 function auntChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.aunts === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'aunts', 'data-v': v, type: 'button', 'aria-pressed': !!o.aunts === !!v ? 'true' : 'false', 'aria-label': 'The Hedge Aunts ' + n }, n)); }
 function setAunts(o, on) {
-  o.aunts = on ? 1 : 0; UI.prefs.aunts = o.aunts; try { savePrefs(); } catch (e) { }
+  o.aunts = on ? 1 : 0; UI.prefs.aunts2 = o.aunts; try { savePrefs(); } catch (e) { }
   if (!on) { if (o.me > 3) o.me = 0; o.seats = o.seats.filter(c => c < 4 && c !== o.me); if (!o.seats.length) o.seats = [o.me ? 0 : 1]; if (o.sets > 4) o.sets = 1; o.np = o.seats.length + 1; }
 }

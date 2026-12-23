@@ -1,11 +1,11 @@
 /* Vale of Banners: the add-on boxes, data only (node + page). What was read from public pictures and what is ours: BOXES-DESIGN.md. */
 (function (V) {
-  /* built: the switch is offered. opts: small switches inside a box */
+  /* built: the switch is offered (box-ui.js: on by default; x9, x10 and x14 are ways to play). opts: small switches inside a box */
   V.BOXES = [
-    { id: 'x1', name: 'More estates', line: 'Eight more estates. Everybody plays one of them.', opts: [{ id: 'x1o', name: 'Keep ties', line: 'Tiles must link to a keep in their own colour.' }] },
+    { id: 'x1', name: 'More estates', line: 'Eight more estates in the choice, dealt by chance.', opts: [{ id: 'x1o', name: 'Keep ties', line: 'Tiles must link to a keep in their own colour.' }] },
     { id: 'x2', name: 'Four odd tiles', line: 'Two lore tiles, a hoist and a pair of swans.' },
     { id: 'x3', name: 'Contest estate one', line: 'One more estate to choose.' },
-    { id: 'x4', name: 'Boundary stones', line: 'Link three stones at the edge of your estate.' },
+    { id: 'x4', name: 'Boundary stones', line: 'Eight estates in the choice, with three stones to link.' },
     { id: 'x5', name: 'Pale halls', line: 'A building that lets you use the white die.' },
     { id: 'x6', name: 'Waystations', line: 'A tile for any colour. It makes a field larger.' },
     { id: 'x7', name: 'Contest estate two', line: 'One more estate to choose.' },
@@ -75,7 +75,7 @@
 
   /* ---- crests: [points at the end, name, what it does] by number ---- */
   V.CRESTS = [null, [12, 'Open Gates', 'All your pastures count as one meadow.'], [12, 'Hired Hands', 'Whenever another player gains workers, you take 1.'], [12, 'Paid in Sweat', 'Workers may pay the season price of your crests.'], [12, 'Deep Cellars', 'Your storage has no limit.'],
-    [12, 'Harbour Lord', 'A barge also takes all crates of one kind, from every stall.'], [12, 'Borrowed Books', 'The lore of one other player also works for you.'], [8, 'Twice Proud', 'New colour bonuses count double.'], [8, 'Deep Veins', 'Your mines pay double.'],
+    [12, 'Harbour Lord', 'A barge also takes all crates of one kind, from every stall.'], [12, 'Borrowed Books', 'The lore of one other player also works for you. Choose whose at any time.'], [8, 'Twice Proud', 'New colour bonuses count double.'], [8, 'Deep Veins', 'Your mines pay double.'],
     [8, 'Fair Coin', 'A sale brings 1 silver per crate.'], [8, 'Long Memory', 'Your end-of-game lore scores double.'], [8, 'Herald', 'Building a keep: you may take a crest instead of the free action.'], [8, 'Market King', 'Crates sell for double points.'],
     [4, 'Double Seal', 'At the end your crests count double.'], [4, 'Late Cart', 'Season end: build a tile from a stall at once.'], [4, 'Night Cart', 'Season end: build a tile from the back lane at once.'], [4, 'Loaded Die', 'Once a turn one die may be any number.'],
     [4, 'Tall Tales', 'A closed field scores one size larger.'], [4, 'Far Land', 'Build anywhere, touching or not.']];

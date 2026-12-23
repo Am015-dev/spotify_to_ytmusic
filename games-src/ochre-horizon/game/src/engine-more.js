@@ -25,11 +25,11 @@
     return {
       per: {
         kinds: function (p) { return E.goalMetric(p, 'tagKinds'); }, hand: function (p) { return G().pl[p].hand.length; },
-        shore: function (p) { var g = G(); return MAP.order.filter(function (s) { var T = g.tiles[s]; return T && T.o === p && (T.t === 'city' || T.t === 'special') && E.sp(s).adj.some(function (a) { return g.tiles[a] && g.tiles[a].t === 'ocean'; }); }).length; }
+        shore: function () { var g = G(); return MAP.order.filter(function (s) { var T = g.tiles[s]; return T && (T.t === 'city' || T.t === 'special') && E.sp(s).adj.some(function (a) { return g.tiles[a] && g.tiles[a].t === 'ocean'; }); }).length; }
       },
       req: {
         hurt: function (p) { return whoElse(p).length > 0; },
-        eaten: function (p) { return G().pl.some(function (Q, q) { return q !== p && Q.eaten; }); },
+        eaten: function () { return G().pl.some(function (Q) { return Q.eaten; }); },
         resKinds: function (p, n) { return E.goalMetric(p, 'resKinds') >= n; },
         shoreCity: function (p, w) { var g = G(); return MAP.order.some(function (s) { var T = g.tiles[s]; return T && T.t === 'city' && (w === 'any' || T.o === p) && E.sp(s).adj.some(function (a) { return g.tiles[a] && g.tiles[a].t === 'ocean'; }); }); }
       },
@@ -52,7 +52,7 @@
         backevents: function (p, o, it) { var l = events(p); if (l.length) pend(p, 'backevents', { list: l, n: o.n, may: true, src: it.src }); },
         cathedral: function (p, o, it) { var l = bare(); if (l.length) pend(p, 'cathedral', { spaces: l, src: it.src }); },
         merge: function (p, o, it) { var l = pile(p), g = G(); if (l.length) pend(p, 'merge', { list: l, pay: o.pay, src: it.src }); else E.log(p, 'No company could be paid for.'); if (g.corpPile) g.corpPile.splice(-4); },
-        echo: function (p, o, it, P) { var other = P.played.filter(function (id) { return CARDS[id].type === 'opener' && id !== it.src; })[0]; if (!other) { P.echo = true; return; } G().q = E.items(p, CARDS[other].play, other).concat(G().q); E.log(p, OH.who(p) + ' repeated ' + CARDS[other].name + '.'); },
+        echo: function (p, o, it, P) { var other = P.played.filter(function (id) { return CARDS[id].type === 'opener' && id !== it.src; })[0]; if (!other) { P.echo = true; return; } if (!OH.opsPossible(p, CARDS[other].play, other)) { P.mc += 15; E.log(p, OH.who(p) + ' could not repeat ' + CARDS[other].name + ' and took 15 credits.'); return; } /* like any head start that cannot be carried out */ G().q = E.items(p, CARDS[other].play, other).concat(G().q); E.log(p, OH.who(p) + ' repeated ' + CARDS[other].name + '.'); },
         twoacts: function (p) { var g = G(); if (g.phase === 'openers') { g.extra = { left: 2, fresh: true }; g.phase = 'action'; g.turn = p; g.acts = 0; } else g.acts -= 2; },
         twostd: function (p, o, it) { var l = projects(p); if (l.length) pend(p, 'twostd', { list: l, left: o.n, src: it.src }); else E.fewer(p, 'mc', o.n > 1 ? 20 : 10); },
         heal: function (p, o, it, P) { if (P.res[it.src] > 0) { P.res[it.src]--; E.ev({ k: 'res', p: p, id: it.src, n: -1 }); E.rate(p, 1); } else if (E.corpsOf(p).indexOf(it.src) >= 0) G().q.unshift({ p: p, op: may([{ op: 'tr', n: 3 }, { op: 'closedown' }]), src: it.src }); },
@@ -84,7 +84,7 @@
       },
       // a new tile: rivals' tiles next to it
       placed: function (p, s, front) {
-        var g = G(), T = g.tiles[s]; if (!T || T.o < 0 || !g.x.x1) return;
+        var g = G(), T = g.tiles[s]; if (!T || T.o < 0) return; if (g.tree && E.sp(s).adj.indexOf(g.tree) >= 0) front.push({ p: p, op: { op: 'gain', r: 'plant', n: 2 }, src: 'tree' }); if (!g.x.x1) return;   // the last stop of the journey: the apple tree gives its neighbours 2 plants
         E.sp(s).adj.forEach(function (a) { var q = g.tiles[a] ? g.tiles[a].o : -1; if (q < 0 || q === p) return; [p, q].forEach(function (z) { if (E.has(z, 'neighbour')) front.push({ p: z, op: { op: 'anyres', n: 1 }, src: 'site' }); }); });
       },
       // somebody loses something through somebody else

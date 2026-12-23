@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tiles of the added boxes, read from public tile pictures. Writes ../game/src/exp-data.js.
-hill = tie-breaker hill, vin = vineyard, split = one side shared by two pieces (1 = side 1 by both towns, 2 = side 1 by both fields), own = our own face (the published one is not public).
+hill = tie-breaker hill, vin = vineyard, split = one side shared by two pieces (1 = side 1 by both towns, 2 = side 1 by both fields), own = our own face (the published one is not public). cir = circus ring, acr = acrobat spots: all faces of set ci are our own, only the counts are published.
 Line: id | set | name | copies | edges NESW | towns | roads | fields | flags. Sides 0..3 = N,E,S,W; halves 0..7 clockwise from the NW corner.
 Towns "01p" = sides 0 and 1 with a banner, "02pp" two banners; roads "23"; fields "4567" or "in01" = no half edge, touches towns 0 and 1."""
 import json, os
@@ -95,6 +95,166 @@ HI_F_v|hi|Vineyard in the fields|1|FFFF|||01234567|vin=1 own=1
 HI_C_v|hi|Town edge and a vineyard|1|CFFF|0||234567|vin=1 own=1
 HI_Rr_v|hi|Bend round a vineyard|1|FFRR||23|012347 56|vin=1 own=1
 HI_CRR_v|hi|Town edge, straight road, vineyard|1|CRFR|0|13|27 3456|vin=1 own=1
+CI_C|ci|Ring by a town edge|1|CFFF|0||234567|cir=1
+CI_Cc|ci|Ring by a corner town|1|CCFF|01||4567|cir=1
+CI_CFc|ci|Ring between two towns|1|CFCF|0 2||23 67|cir=1
+CI_Ccc|ci|Ring before a town of three sides|1|CCCF|012||67|cir=1
+CI_CFR|ci|Road from a ring by a town edge|1|CFRF|0|2|234 567|cir=1
+CI_CcR|ci|Corner town and a road to the ring|1|CCRF|01|2|4 567|cir=1
+CI_CRR|ci|Town edge, two roads meet at the ring|1|CRRF|0|1 2|2 34 567|cir=1
+CI_CRFR|ci|Town edge, roads from both sides to the ring|1|CRFR|0|1 3|2 3456 7|cir=1
+CI_R|ci|A road ends at the ring|1|FFRF||2|01234567|cir=1
+CI_RR|ci|Two roads meet at the ring|1|FFRR||2 3|012347 56|cir=1
+CI_RFR|ci|A road runs into the ring from both sides|1|FRFR||1 3|0127 3456|cir=1
+CI_RRR|ci|Three roads meet at the ring|1|FRRR||1 2 3|0127 34 56|cir=1
+CI_aF|ci|Acrobats in the fields|1|FFFF|||01234567|acr=1
+CI_aR|ci|A road ends at the acrobats|2|FFRF||2|01234567|acr=1
+CI_aRR|ci|Two roads end at the acrobats|2|FFRR||2 3|012347 56|acr=1
+CI_aRFR|ci|A road runs into the acrobats from both sides|1|FRFR||1 3|0127 3456|acr=1
+CI_aRRR|ci|Three roads end at the acrobats|1|FRRR||1 2 3|0127 34 56|acr=1
+CI_aRRRR|ci|Four roads end at the acrobats|1|RRRR||0 1 2 3|07 12 34 56|acr=1
+SG_Cc|sg|Besieged corner town|1|CCFF|01||4567|siege=1
+SG_CcRr|sg|Besieged corner town, bending road|1|CCRR|01|23|47 56|siege=1
+SG_C|sg|Besieged town edge|1|CFFF|0||234567|siege=1
+SG_CRR|sg|Besieged town edge over a road|1|CRFR|0|13|27 3456|siege=1
+SK_CcR|sk|Camp before a corner town, road to its gate|1|CCRF|01|2|4 567|siege=1
+SK_Ccc|sk|Camp before a town of three sides|1|CCFC|013||45|siege=1
+SK_CRr|sk|Camp at a town edge, bend south to west|1|CFRR|0|23|2347 56|siege=1
+SK_CFR|sk|Camp at a town edge, road to its gate|1|CFRF|0|2|234 567|siege=1
+SK_CcR2|sk|Camp at a corner town, road to its other gate|1|CCFR|01|3|456 7|siege=1
+SK_CRr2|sk|Camp at a town edge, bend east to south|1|CRRF|0|12|2567 34|siege=1
+SH_C|sh|Shrine below a town edge|1|CFFF|0||234567|mon=1 shr=1
+SH_CR|sh|Shrine between a town edge and a road|1|CFRF|0|2|234567|mon=1 shr=1
+SH_F|sh|Shrine in the fields|1|FFFF|||01234567|mon=1 shr=1
+SH_R|sh|Shrine at the end of a road|1|FFRF||2|01234567|mon=1 shr=1
+SH_RR|sh|Shrine between two roads|1|RFRF||0 2|1234 0567|mon=1 shr=1
+FE_CcCc|fe|Two corner towns, a strip of field, fireworks|1|CCCC|01 23||in01|fes=1
+FE_CcCF|fe|Town band beside a town edge, fireworks|1|CCCF|02 1||67 in01|fes=1
+FE_CR|fe|Town edge, road west from its gate, fireworks|1|CFFR|0|3|23456 7|fes=1
+FE_CFR|fe|Town edge, road south from its gate, fireworks|1|CFRF|0|2|234 567|fes=1
+FE_CRr|fe|Town edge, bend south to west, fireworks|1|CFRR|0|23|2347 56|fes=1
+FE_CRCR|fe|Crossroads between two towns, fireworks|1|CRCR|0 2|1 3|2 3 6 7|fes=1
+FE_CR2|fe|Town edge, road east from its gate, fireworks|1|CRFF|0|1|2 34567|fes=1
+FE_CRr2|fe|Town edge, bend east to south, fireworks|1|CRRF|0|12|2567 34|fes=1
+FE_LRR|fe|Priory at two roads, fireworks|1|FFRR||2 3|012347 56|mon=1 fes=1
+FE_RrRr|fe|Two bends, fireworks|1|RRRR||01 23|12 0347 56|fes=1
+CS_CC_s|cs|Two town edges, shield sign|1|CCFF|0 1||4567|sign=s
+CS_Cc_s|cs|Corner town, shield sign|1|CCFF|01||4567|sign=s
+CS_CRr_f|cs|Town edge, bending road, fork sign|1|CFRR|0|23|2347 56|sign=f
+CS_CR_f|cs|Town edge, a road ends at the fork sign|1|CRFF|0|1|234567|sign=f
+CS_Rr_c|cs|Bend in the road, club sign|1|FFRR||23|012347 56|sign=c
+CS_RRR_c|cs|Three roads meet, club sign|1|RFRR||0 2 3|1234 56 07|sign=c
+C2_CR_f|c2|Town edge, a road ends at the fork sign|1|CFRF|0|2|234567|sign=f
+C2_CRR_f|c2|Town edge, two roads end at the fork sign|1|CRFR|0|1 3|27 3456|sign=f
+C2_CC_s|c2|Two town edges, shield sign between|1|CFCF|0 2||23 67|sign=s
+C2_RRRr_c|c2|Two roads to the club sign, a bend beside it|1|RRRR||0 1 23|07 12 34 56|sign=c
+C2_RRr_c|c2|A road to the club sign, a bend beside it|1|FRRR||1 23|0127 34 56|sign=c
+C2_CcCc_s|c2|Two corner towns, shield sign between|1|CCCC|01 23|||sign=s
+PL_Ccp|pl|Corner town with a banner, fever house|1|CCFF|01p||4567|fev=1
+PL_CC|pl|Two town edges, fever house|1|CCFF|0 1||4567|fev=1
+PL_CCRR|pl|Two town edges, a road to each, fever house|1|RCCR|1 2|0 3|07t01 1 6|fev=1
+PL_RCR|pl|Road to a town gate, a bridge over it, fever house|1|RCFR|1|3 0|07 1 456|fev=1
+PL_Rr|pl|Bend in the road, fever house|1|FFRR||23|012347 56|fev=1
+PL_RRRR|pl|Crossroads, fever house|1|RRRR||0 1 2 3|07 12 34 56|fev=1
+FL_F6|fl|Glider hill, wind to the west|1|FFFF|||01234567|dir=6
+FL_F7|fl|Glider hill, wind to the northwest|1|FFFF|||01234567|dir=7
+FL_R4|fl|Straight road, glider south|1|RFRF||02|1234 0567|dir=4
+FL_R5|fl|Straight road, glider southwest|1|RFRF||02|1234 0567|dir=5
+FL_r4|fl|Bend in the road, glider south|1|FRRF||12|012567 34|dir=4
+FL_r7|fl|Bend in the road, glider northwest|1|FRRF||12|012567 34|dir=7
+FL_r2|fl|Bend in the road, glider east|1|FRRF||12|012567 34|dir=2
+FL_R6|fl|Straight road, glider west|1|RFRF||02|1234 0567|dir=6
+FR_CRRR|fr|Town edge, three roads to a ferry lake|3|CRRR|0|1 2 3|27 34 56|lakef=1
+FR_RRR|fr|Three roads to a ferry lake|4|FRRR||1 2 3|0127 34 56|lakef=1
+FR_RRRR|fr|Four roads to a ferry lake|1|RRRR||0 1 2 3|07 12 34 56|lakef=1
+GO_LCc|go|Priory by a corner town, gold|1|CCFF|01||4567|mon=1 gold=1
+GO_RCRC|go|Road bridge over a town band, gold|1|RCRC|13|02|0 1 4 5|gold=1
+GO_LCcRr|go|Priory by a corner town, bending road, gold|1|CCRR|01|23|47 56|mon=1 gold=1
+GO_CcRr|go|Corner town, bending road, gold|1|CCRR|01|23|47 56|gold=1
+GO_LRrRr|go|Priory between two bends, gold|1|RRRR||01 23|12 0347 56|mon=1 gold=1
+GO_RrRr|go|Two bends, gold|1|RRRR||03 12|07 1256 34|gold=1
+GO_RRx|go|Road bridge over a road, gold|1|RRRR||02 13|07 12 34 56|gold=1
+GO_LRr|go|Priory by a bend, gold|1|FRRF||12|012567 34|mon=1 gold=1
+MG_CCRr|mg|Two town edges, bending road, spell sign|1|CCRR|0 1|23|47 56|mag=1
+MG_CRRr|mg|Road from a town gate, a bend, spell sign|1|CRRR|0|1 23|2 347 56|mag=1
+MG_CccR|mg|Town of three sides, road to its gate, spell sign|1|CRCC|023|1|2 3|mag=1
+MG_CCCR|mg|Three town edges, road to a gate, spell sign|1|CCRC|0 1 3|2|4 5t012|mag=1
+MG_CRcR|mg|Town band, a road to each side, spell sign|1|CRCR|02|1 3|2 3 6 7|mag=1
+MG_CcRr|mg|Corner town, bending road, spell sign|1|CCRR|01|23|47 56|mag=1
+MG_CRRR|mg|Town edge, three roads meet, spell sign|1|CRRR|0|1 2 3|27 34 56|mag=1
+MG_CFC|mg|Two town edges, spell sign|1|CFCF|0 2||2367|mag=1
+RB_Rr|rb|Bend in the road, money bag|2|FFRR||23|012347 56|bag=1
+RB_RRR|rb|Three roads meet, money bag|1|FRRR||1 2 3|0127 34 56|bag=1
+RB_CFc|rb|Town band, money bag|1|CFCF|02||23 67|bag=1
+RB_RFR|rb|Straight road, money bag|2|RFRF||02|1234 0567|bag=1
+RB_CRr|rb|Town edge, bending road, money bag|1|CRRF|0|12|2567 34|bag=1
+RB_C|rb|Town edge, money bag|1|CFFF|0||234567|bag=1
+WR_Rr|wr|Bend in the road, great wind rose|1|FFRR||23|012347 56|rose=5
+WR_CR|wr|Road to a town gate, wind rose|1|FCFR|1|3|017 456|rose=5
+WR_Cc|wr|Corner town, northeast rose|1|CFFC|03||2345|rose=1
+WR_CFc|wr|Town band, northwest rose|1|CFCF|02||23 67|rose=0
+WR_CC|wr|Two town edges, southeast rose|1|CFFC|0 3||2345|rose=2
+WR_CRr|wr|Town edge, bending road, southwest rose|1|CFRR|0|23|2347 56|rose=3
+TU_CRr|tu|Tunnel below a town edge|1|CRFR|0|1 3|27 3456|tun=13
+TU_CRRR|tu|Three tunnels below a town edge|1|CRRR|0|1 2 3|27 34 56|tun=123
+TU_RR|tu|Two tunnels under a rock|1|FRRF||1 2|012567 34|tun=12
+TU_RRRR|tu|A village road and three tunnels|1|RRRR||0 1 2 3|0127 34 56|tun=123
+SC_W|sc|Schoolhouse, west wing|0|RFRR||0 2 3|07 12 34 56|school=1
+SC_E|sc|Schoolhouse, east wing|0|RFRF||0 2|07 1234 56|school=2
+TR_F|tr|Open field, apples|1|FFFF|||01234567|tree=1 own=1
+TR_C|tr|Town edge, elder|1|CFFF|0||234567|tree=2 own=1
+TR_Rr|tr|Bend in the road, cherries|1|FFRR||23|012347 56|tree=3 own=1
+TR_RFR|tr|Straight road, plums|1|RFRF||02|1234 0567|tree=4 own=1
+TR_CFc|tr|Town band, apricots|1|CFCF|02||23 67|tree=5 own=1
+TR_CRr|tr|Town edge, bending road, quinces|1|CRRF|0|12|2567 34|tree=6 own=1
+RI_C|ri|Town edge, town rising|1|CFFF|0||234567|rise=1 own=1
+RI_CFc|ri|Town band, town rising|1|CFCF|02||23 67|rise=1 own=1
+RI_Cc|ri|Corner town, town rising|1|CCFF|01||4567|rise=1 own=1
+RI_CcRr|ri|Corner town, bending road, town rising|1|CCRR|01|23|47 56|rise=1 own=1
+RI_CRl|ri|Town edge, bend to the west, town rising|1|CFRR|0|23|2347 56|rise=1 own=1
+RI_Rr|ri|Bend in the road, road rising|1|FFRR||23|012347 56|rise=2 own=1
+RI_RFR|ri|Straight road, road rising|1|RFRF||02|1234 0567|rise=2 own=1
+RI_RRR|ri|Three roads meet, road rising|1|FRRR||1 2 3|0127 34 56|rise=2 own=1
+RI_CRr|ri|Town edge, bending road, road rising|1|CRRF|0|12|2567 34|rise=2 own=1
+RI_F|ri|Open field, priory rising|1|FFFF|||01234567|rise=3 own=1
+RI_CC|ri|Two town edges, priory rising|1|CCFF|0 1||4567|rise=3 own=1
+RI_CRs|ri|Road below a town edge, priory rising|1|CRFR|0|13|27 3456|rise=3 own=1
+SI_Rr|si|Bend in the road, signs left and ahead|1|FFRR||23|012347 56|way=1 own=1
+SI_RFR|si|Straight road, signs left and ahead|1|RFRF||02|1234 0567|way=1 own=1
+SI_CRr|si|Town edge, bending road, signs left and ahead|1|CRRF|0|12|2567 34|way=1 own=1
+SI_CcRr|si|Corner town, bending road, signs left and ahead|1|CCRR|01|23|47 56|way=1 own=1
+SI_RFR2|si|Straight road, signs left and right|1|RFRF||02|1234 0567|way=2 own=1
+SI_Rr2|si|Bend in the road, signs left and right|1|FFRR||23|012347 56|way=2 own=1
+SI_CRl|si|Town edge, bend to the west, signs left and right|1|CFRR|0|23|2347 56|way=2 own=1
+SI_CRs|si|Road below a town edge, signs left and right|1|CRFR|0|13|27 3456|way=2 own=1
+SI_RFR3|si|Straight road, signs ahead and right|1|RFRF||02|1234 0567|way=3 own=1
+SI_Rr3|si|Bend in the road, signs ahead and right|1|FFRR||23|012347 56|way=3 own=1
+SI_CRr2|si|Town edge, bending road, signs ahead and right|1|CRRF|0|12|2567 34|way=3 own=1
+SI_CRl2|si|Town edge, bend to the west, signs ahead and right|1|CFRR|0|23|2347 56|way=3 own=1
+LO_Rr|lo|Bend in the road, lookout tower (followers)|1|FFRR||23|012347 56|look=1 own=1
+LO_Cc|lo|Corner town, lookout tower (followers)|1|CCFF|01||4567|look=1 own=1
+LO_CFc|lo|Town band, lookout tower (followers)|1|CFCF|02||23 67|look=1 own=1
+LO_Ccp|lo|Corner town with a banner, lookout tower (banners)|1|CCFF|01p||4567|look=2 own=1
+LO_CRr|lo|Town edge, bending road, lookout tower (banners)|1|CRRF|0|12|2567 34|look=2 own=1
+LO_C|lo|Town edge, lookout tower (banners)|1|CFFF|0||234567|look=2 own=1
+LO_RFR|lo|Straight road, lookout tower (priories)|1|RFRF||02|1234 0567|look=3 own=1
+LO_CRl|lo|Town edge, bend to the west, lookout tower (priories)|1|CFRR|0|23|2347 56|look=3 own=1
+LO_CRRR|lo|Town edge, three roads meet, lookout tower (roads)|1|CRRR|0|1 2 3|27 34 56|look=4 own=1
+LO_CcRr|lo|Corner town, bending road, lookout tower (roads)|1|CCRR|01|23|47 56|look=4 own=1
+LO_RRR|lo|Three roads meet, lookout tower (towns)|1|FRRR||1 2 3|0127 34 56|look=5 own=1
+LO_Cp|lo|Town edge with a banner, lookout tower (towns)|1|CFFF|0p||234567|look=5 own=1
+MO_F|mo|The great abbey|1|FFFF|||01234567|mon=1 mona=1 own=1
+MO_F2|mo|The abbey on the rock|1|FFFF|||01234567|mon=1 mona=1 own=1
+MO_R|mo|The abbey at the lane|1|FFFR||3|01234567|mon=1 mona=1 own=1
+MO_C|mo|The abbey by the town|1|CFFF|0||234567|mon=1 mona=1 own=1
+MO_Rr|mo|The abbey at the bend|1|FFRR||23|012347 56|mon=1 mona=1 own=1
+MO_F3|mo|The abbey in the woods|1|FFFF|||01234567|mon=1 mona=1 own=1
+M2_F|m2|The abbey on the river|1|FFFF|||01234567|mon=1 mona=1 own=1
+M2_R|m2|The pilgrim abbey|1|FFFR||3|01234567|mon=1 mona=1 own=1
+M2_R2|m2|The hill abbey|1|FFFR||3|01234567|mon=1 mona=1 own=1
+M2_CFc|m2|The abbey between towns|1|CFCF|02||23 67|mon=1 mona=1 own=1
+M2_RFR|m2|The abbey on the highway|1|RFRF||02|1234 0567|mon=1 mona=1 own=1
+M2_F2|m2|The old abbey|1|FFFF|||01234567|mon=1 mona=1 own=1
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -125,12 +285,13 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)
 assert cnt('baz', 'sp') == 8
 assert (cnt('hill', 'hi'), cnt('vin', 'hi'), cnt('mon', 'hi')) == (8, 8, 2)
+assert (cnt('cir', 'ci'), cnt('acr', 'ci')) == (12, 8)
 assert (cnt('vol'), cnt('wyr'), cnt('gate'), cnt('lady')) == (6, 12, 6, 6)
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))

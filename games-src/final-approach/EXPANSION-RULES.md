@@ -2,7 +2,7 @@
 
 Own words. Player count stays exactly 2 in every box; win, scoring and turn order stay as in the base game unless a row says otherwise.
 Sources: printed rule sheets and flight cards as published (BOOK, PHOTO). Years are approximate for x1. Airports P1-P7 and Q1-Q10 are placeholders until named.
-Each box gets its own switch, off by default. Full item list and states: `coverage.json`.
+Each box gets its own switch, on by default ("Base box only" is one tap). Full item list and states: `coverage.json`.
 
 ## x1 Postcard airports (2023-2024): 7 airports, 14 flights
 | Base rule | Kind | Change |

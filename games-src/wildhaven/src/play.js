@@ -815,6 +815,12 @@ var WHP = (function () {
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
   var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); 18 rounds is a labelled variant
+  // the extra boxes: every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
+  var EXTRA = [['sea', 'Sea Wing'], ['guests', 'Guests'], ['maps', 'New maps']];
+  function allSets() { return { sea: 1, guests: 1, maps: 1 }; }
+  function saveSets() { try { localStorage.setItem('wh-extras', JSON.stringify(quick.sets)); } catch (e) { } }
+  function extraWord(on) { var n = EXTRA.filter(function (x) { return on[x[0]]; }).length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; }
+  quick.sets = allSets(); try { quick.sets = JSON.parse(localStorage.getItem('wh-extras')) || quick.sets; } catch (e) { }
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
   /* start screen: the drawn scene (animals walking to the gate), big title, Play = the full real game
      (playbook 3.5c; Continue lies above it while a game is saved), two tiles (Journey, Lessons), settings in a window */
@@ -831,7 +837,7 @@ var WHP = (function () {
     gear.onclick = function () { T.style.zIndex = '40'; var m = $('#menubtn'); if (m) m.click(); };
     T.appendChild(gear);
     var box = el('div', 'wh-tbox');
-    var sg = el('div', 'wh-tsign'); sg.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven')); sg.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.')); try { var on = JSON.parse(localStorage.getItem('wh-sets')) || {}, nm = [['sea', 'Sea Wing'], ['guests', 'Guests'], ['maps', 'New maps']].filter(function (x) { return on[x[0]]; }).map(function (x) { return x[1]; }); if (nm.length) sg.appendChild(el('p', 'tag', 'With ' + nm.join(', '))); } catch (e) { } box.appendChild(sg);
+    var sg = el('div', 'wh-tsign'); sg.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven')); sg.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.')); box.appendChild(sg);
     var cont = hasSave(), big = el('div', 'wh-bigs'), go = function () { T.hidden = true; document.body.classList.remove('wh-titleon'); };
     if (cont) {
       var ct = el('button', 'wh-primary wh-big wh-pulse', 'Continue'); ct.id = 'wh-cont'; ct.type = 'button'; ct.setAttribute('data-gx-primary', '');
@@ -840,6 +846,7 @@ var WHP = (function () {
     }
     var st = el('button', 'wh-primary wh-big' + (cont ? ' wh-big2' : ' wh-pulse'), 'Play'); st.id = 'wh-start'; st.type = 'button'; if (!cont) st.setAttribute('data-gx-primary', '');
     if (cont) st.textContent = 'Play a new game';
+    st.appendChild(el('small', 'wh-withx', extraWord(quick.sets)));
     st.onclick = function () { sfx('select'); playWin(); };
     big.appendChild(st); box.appendChild(big);
     var tiles = el('div', 'wh-tiles');
@@ -861,14 +868,18 @@ var WHP = (function () {
     var who1 = function () { sl.hidden = three.hidden = quick.n !== 0; att.hidden = quick.n === 0; }; who1();
     op.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; who1(); if (quick.how === 'row') cards(); }));
     op.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
-    if (!quick.sets) { try { quick.sets = JSON.parse(localStorage.getItem('wh-sets')) || {}; } catch (e) { quick.sets = {}; } }
     if (ch) quick.sets = ch.sets || {};
-    var xb = el('div', 'wh-seg'); xb.setAttribute('role', 'group'); xb.setAttribute('aria-label', 'Extra boxes'); xb.appendChild(el('span', '', 'Extra boxes'));
-    [['sea', 'Sea Wing'], ['guests', 'Guests'], ['maps', 'New maps']].forEach(function (it) {   // any of them together
-      var b = el('button', '', it[1]), show = function () { b.className = quick.sets[it[0]] ? 'on' : ''; b.setAttribute('aria-pressed', quick.sets[it[0]] ? 'true' : 'false'); }; b.type = 'button'; show();
-      b.onclick = function () { if (quick.sets[it[0]]) delete quick.sets[it[0]]; else quick.sets[it[0]] = 1; show(); try { localStorage.setItem('wh-sets', JSON.stringify(quick.sets)); } catch (e) { } if (it[0] === 'maps') { pool(); quick.deal = shuffled(ADV).slice(0, 2); row = null; cards(); } }; xb.appendChild(b);
-    });
-    op.appendChild(xb);
+    var xl = el('p', 'wh-solo wh-xline'), xa = el('div', 'wh-seg'), xb = el('div', 'wh-seg'), bt = function (box, label, f) { var b = el('button', '', label); b.type = 'button'; b.onclick = f; box.appendChild(b); return b; }, press = function (b, on) { b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    [[xa, 'Play with'], [xb, 'Extra boxes']].forEach(function (q) { q[0].setAttribute('role', 'group'); q[0].setAttribute('aria-label', q[1]); q[0].appendChild(el('span', '', q[1])); });
+    var setX = function (sets) { var m = quick.sets.maps; quick.sets = sets; saveSets(); showX(); if (m !== sets.maps) { pool(); quick.deal = shuffled(ADV).slice(0, 2); row = null; cards(); } };
+    var none = bt(xa, 'Base box only', function () { setX({}); }), all = bt(xa, 'All extras', function () { setX(allSets()); });
+    var one = EXTRA.map(function (it) { return bt(xb, it[1], function () { var o = Object.assign({}, quick.sets); if (o[it[0]]) delete o[it[0]]; else o[it[0]] = 1; setX(o); }); });   // any of them together
+    var showX = function () {
+      var on = EXTRA.filter(function (x) { return quick.sets[x[0]]; }).map(function (x) { return x[1]; }), w = extraWord(quick.sets);
+      xl.textContent = w[0].toUpperCase() + w.slice(1) + (on.length ? ': ' + on.join(', ') : '') + '.'; press(none, !on.length); press(all, on.length === EXTRA.length); one.forEach(function (b, i) { press(b, !!quick.sets[EXTRA[i][0]]); });
+    }; showX();
+    op.insertBefore(xa, op.firstChild); op.insertBefore(xl, op.firstChild); op.appendChild(xb);
+    op.appendChild(el('p', 'wh-solo', 'Sea Wing: sea animals, tanks, schools and twists. Guests: 3 more zoo cards. New maps: 2 more maps to be dealt.'));
     op.appendChild(sl); op.appendChild(three); op.appendChild(att);
     // the zoo map: dealt two and keep one (the real setup), any of the ten, or the first-game map for everybody
     var ADV, ALL, pool = function () { ALL = allMaps(quick.sets).map(function (m) { return m.id; }); ADV = allMaps(quick.sets).filter(function (m) { return m.ability; }).map(function (m) { return m.id; }); }; pool();
@@ -1014,6 +1025,7 @@ var WHP = (function () {
     tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     sponsorWhy: sponsorWhy, animalWhy: animalWhy, noUse: noUse, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '', aiTap: !!(aiWait && aiWait.tap) }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
+    mix: function () { var T = $('#wh-title'); return !G || T && !T.hidden ? quick.sets : G.sets || {}; },   // the extra boxes of the game on the table, on the title the switches
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };
 })();

@@ -1,0 +1,1104 @@
+{
+ "game": "ochre-horizon",
+ "title": "Who Waters the Tree?",
+ "version": 1,
+ "journey": true,
+ "cast": {
+  "you": {
+   "name": "You"
+  },
+  "marek": {
+   "name": "Marek"
+  },
+  "ildi": {
+   "name": "Ildi"
+  },
+  "bucket": {
+   "name": "Bucket"
+  },
+  "vesna": {
+   "name": "Vesna Gray"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "The Landing Ground"
+  },
+  {
+   "act": 2,
+   "title": "The Red Road"
+  },
+  {
+   "act": 3,
+   "title": "The Sky Road"
+  },
+  {
+   "act": 4,
+   "title": "The Valley"
+  }
+ ],
+ "twists": [],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "Wet Earth",
+   "boss": false,
+   "stop": {
+    "line": "He flies cargo. He is always late.",
+    "new": "A short game: everybody starts with 1 production of each kind.",
+    "after": "The earth round the tree is still wet.",
+    "also": "The planet is already half done, for everybody."
+   },
+   "opponent": {
+    "name": "Marek",
+    "cast": "marek",
+    "personality": "He flies cargo. He is always late.",
+    "aiLevel": "normal",
+    "slip": [
+     170,
+     137,
+     80
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "basic": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -6,
+     "oxy": 8,
+     "oceans": 5
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 8",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Sixty Percent",
+   "boss": false,
+   "stop": {
+    "line": "She measures everything twice and guesses the rest.",
+    "new": "All 208 cards, and nobody starts with production.",
+    "after": "The tree is real. That is now a hundred percent.",
+    "also": "The planet is already half done, for everybody."
+   },
+   "opponent": {
+    "name": "Ildi",
+    "cast": "ildi",
+    "personality": "She measures everything twice and guesses the rest.",
+    "aiLevel": "normal",
+    "slip": [
+     165,
+     130,
+     78
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2
+    },
+    "n": 2,
+    "at": {
+     "temp": -12,
+     "oxy": 6,
+     "oceans": 4
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Claim 2 goals",
+     "test": {
+      "k": "goals",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 8",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Rings in the Wood",
+   "boss": true,
+   "stop": {
+    "line": "She plays science first and hides her good cards.",
+    "new": "You take one card of four and pass the rest on.",
+    "after": "Forty rings. But the first ship landed three years ago.",
+    "also": "Some of the work is done, for everybody."
+   },
+   "opponent": {
+    "name": "Ildi",
+    "cast": "ildi",
+    "personality": "She plays science first and hides her good cards.",
+    "aiLevel": "normal",
+    "slip": [
+     155,
+     115,
+     68
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "draft": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -18,
+     "oxy": 4,
+     "oceans": 3
+    },
+    "plans": [
+     "lab"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Play 15 cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 15
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 2,
+   "title": "Alone in the Dust",
+   "boss": false,
+   "stop": {
+    "line": "A storm. No rivals, only you and the clock.",
+    "new": "You play alone, against the clock.",
+    "after": "One wheel track, from our tank to the tree."
+   },
+   "opponent": {
+    "name": "Bucket",
+    "cast": "bucket",
+    "personality": "A storm. No rivals, only you and the clock.",
+    "aiLevel": "normal",
+    "slip": [
+     0,
+     0,
+     0
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 1
+    },
+    "n": 1,
+    "at": {
+     "temp": -6,
+     "oxy": 8,
+     "oceans": 6
+    },
+    "gens": [
+     15,
+     14,
+     13
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Finish the planet in time."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Finish a generation early",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "Six Cups",
+   "boss": false,
+   "stop": {
+    "line": "He knows this side of the planet. He does not say why.",
+    "new": "Another map, with its own goals and prizes.",
+    "after": "A table, six cups and a very small chair.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Marek",
+    "cast": "marek",
+    "personality": "He knows this side of the planet. He does not say why.",
+    "aiLevel": "normal",
+    "slip": [
+     145,
+     110,
+     60
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "x2": "a"
+    },
+    "n": 2,
+    "at": {
+     "temp": -20,
+     "oxy": 3,
+     "oceans": 2
+    },
+    "plans": [
+     "sky"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "A Bucket Plays Cards",
+   "boss": false,
+   "stop": {
+    "line": "It turns over a card and does what the card says.",
+    "new": "This rival has no hand and pays nothing. Its cards move its tracks.",
+    "after": "Fourteen litres go into it. Exactly fourteen.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Bucket",
+    "cast": "bucket",
+    "personality": "It turns over a card and does what the card says.",
+    "aiLevel": "normal",
+    "slip": [
+     0,
+     0,
+     0
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 1,
+     "x11": "gentle"
+    },
+    "n": 1,
+    "at": {
+     "temp": -20,
+     "oxy": 3,
+     "oceans": 2
+    },
+    "lead": [
+     -6,
+     0,
+     3
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "The Lady from Greyline",
+   "boss": true,
+   "stop": {
+    "line": "She builds in steel and stone and never looks down.",
+    "new": "Three at the table.",
+    "after": "She has bought the valley. The last ocean goes there.",
+    "also": "Some of the work is done, for everybody."
+   },
+   "opponent": {
+    "name": "Vesna Gray",
+    "cast": "vesna",
+    "personality": "She builds in steel and stone and never looks down.",
+    "aiLevel": "normal",
+    "slip": [
+     160,
+     118,
+     88
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 3
+    },
+    "n": 3,
+    "at": {
+     "temp": -18,
+     "oxy": 4,
+     "oceans": 3
+    },
+    "plans": [
+     "works",
+     "lab"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 6",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 6
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "Two Presents",
+   "boss": false,
+   "stop": {
+    "line": "She unwraps presents along the edges.",
+    "new": "Head starts: two gifts before the first turn.",
+    "after": "The order is forty years old. A child wrote it.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Ildi",
+    "cast": "ildi",
+    "personality": "She unwraps presents along the edges.",
+    "aiLevel": "normal",
+    "slip": [
+     105,
+     58,
+     35
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "x4": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -22,
+     "oxy": 2,
+     "oceans": 1
+    },
+    "plans": [
+     "heat"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Claim 2 goals",
+     "test": {
+      "k": "goals",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "The Yellow Neighbour",
+   "boss": false,
+   "stop": {
+    "line": "She always wanted a second planet, to compare.",
+    "new": "Zohra, the sister planet, wants air too.",
+    "after": "From up there you can see the old streets.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Ildi",
+    "cast": "ildi",
+    "personality": "She always wanted a second planet, to compare.",
+    "aiLevel": "normal",
+    "slip": [
+     125,
+     78,
+     48
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "x3": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -22,
+     "oxy": 2,
+     "oceans": 1
+    },
+    "plans": [
+     "green"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c10",
+   "act": 3,
+   "title": "What Marek Carried",
+   "boss": false,
+   "stop": {
+    "line": "He knows every moon and every excuse.",
+    "new": "Outposts, ships and trade.",
+    "after": "He flew them all away. In one night.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Marek",
+    "cast": "marek",
+    "personality": "He knows every moon and every excuse.",
+    "aiLevel": "normal",
+    "slip": [
+     95,
+     55,
+     38
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "x5": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -22,
+     "oxy": 2,
+     "oceans": 1
+    },
+    "plans": [
+     "sky"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Play 20 cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c11",
+   "act": 3,
+   "title": "Show of Hands",
+   "boss": true,
+   "stop": {
+    "line": "She counts votes before anybody has voted.",
+    "new": "The council: six parties, news and influence.",
+    "after": "She signs. Her V looks like a bird.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Vesna Gray",
+    "cast": "vesna",
+    "personality": "She counts votes before anybody has voted.",
+    "aiLevel": "normal",
+    "slip": [
+     112,
+     78,
+     50
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "x6": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -22,
+     "oxy": 2,
+     "oceans": 1
+    },
+    "plans": [
+     "towns"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Claim 2 goals",
+     "test": {
+      "k": "goals",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win by 8",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c12",
+   "act": 4,
+   "title": "Everybody Brings Something",
+   "boss": false,
+   "stop": {
+    "line": "She brought a list of what everybody brought.",
+    "new": "73 new projects, and goals and prizes drawn from a box.",
+    "after": "The very small chair fits nobody. Except one.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Ildi",
+    "cast": "ildi",
+    "personality": "She brought a list of what everybody brought.",
+    "aiLevel": "normal",
+    "slip": [
+     90,
+     56,
+     32
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "x1": true,
+     "x10": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -24,
+     "oxy": 2,
+     "oceans": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c13",
+   "act": 4,
+   "title": "Three Shovels",
+   "boss": false,
+   "stop": {
+    "line": "He is on time. It frightens everybody.",
+    "new": "A cold map with thin ice, and three at the table.",
+    "after": "A dry ring round the tree. Now let the sea come.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Marek",
+    "cast": "marek",
+    "personality": "He is on time. It frightens everybody.",
+    "aiLevel": "normal",
+    "slip": [
+     122,
+     62,
+     40
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 3,
+     "x8": "d"
+    },
+    "n": 3,
+    "at": {
+     "temp": -20,
+     "oxy": 3,
+     "oceans": 2
+    },
+    "plans": [
+     "sky",
+     "lab"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 3 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 6",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 6
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c14",
+   "act": 4,
+   "title": "The Last Ocean",
+   "boss": true,
+   "stop": {
+    "line": "She came down herself. In white shoes.",
+    "new": "Nobody builds on the tree. A tile beside it brings 2 plants.",
+    "after": "She came back.",
+    "also": "A little is done, for everybody."
+   },
+   "opponent": {
+    "name": "Vesna Gray",
+    "cast": "vesna",
+    "personality": "She came down herself. In white shoes.",
+    "aiLevel": "normal",
+    "slip": [
+     70,
+     46,
+     16
+    ]
+   },
+   "setup": {
+    "game": {
+     "players": 2,
+     "x9": "f",
+     "draft": true
+    },
+    "n": 2,
+    "at": {
+     "temp": -22,
+     "oxy": 2,
+     "oceans": 1
+    },
+    "plans": [
+     "towns"
+    ],
+    "tree": "s4_4"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Plant 4 greeneries",
+     "test": {
+      "k": "green",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Win by 10",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "maxStars": 2,
+    "setup": {},
+    "twist": null,
+    "text": "The rivals make more mistakes."
+   },
+   "unlock": []
+  }
+ ]
+}

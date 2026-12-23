@@ -13,6 +13,22 @@ The old "25 to 52 %, 28 points apart" came from 60 games a plan, where 13 points
 | Hint, all boxes x2 to x7 | 67 % (100 games) | 55 % (160 games; Normal slips less with three boxes and more) |
 | Random, base box | 0 % | rivals only got stronger |
 
+## 23 Dec 2026: the new boxes and the journey
+Hint against Normal, 2 players, seats change every game. Random legal play won 0 games in every box that was measured.
+
+| Box | Hint | Games |
+|---|---|---|
+| x8, cold map | 60 % before, 54 % now (Normal slips less there) | 240 each |
+| x8, first map | 58 % | 120 |
+| x9, north flats | 56 % | 120 |
+| x9, southern heights | 54 % (62 % in the first 100) | 240 |
+| x10 | 55 % | 120 |
+| x1 | 52 % | 100 |
+| x1, x2 to x7 and x10 together | 43 % | 120 |
+
+The lone rival (x11), advice against it: gentle (our own step) 88 %, easy 35 %, normal about 2 % (40, 40 and 26 games). It is meant to be hard: nobody plans ahead in these games.
+The journey has its own table (JOURNEY.md): 14 stops, three levels, 100 games a cell, `node game/campsim.js`.
+
 # Older proof (24 Nov 2026)
 
 Sim: `node game/sim-balance.js 300 both` (headless, engine + ai only, seeds fixed, 300 games per policy, seat order alternates every game).

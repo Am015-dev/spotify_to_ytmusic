@@ -130,15 +130,84 @@ const PAGES=[
       ['line','After the turn that lays a bazaar tile, as many tiles are turned up as there are players.'],
       ['line','The next player picks one and says a bid. The others may each bid higher once, or pass.'],
       ['line','Then the picker pays the highest bidder and keeps the tile, or sells it to them for that bid. If nobody bids, the picker keeps it at his own bid, paid to nobody.'],
-      ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+       ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+       ['line','You may also play without bidding: then everyone takes one tile in turn.'],
+
       ['note','Too few tiles left? Then there is no bazaar. A bought bazaar tile starts no new one.']]},
-     {id:'special',title:'Special cases',blocks:[
+      {id:'shepherd',title:'Shepherd',blocks:[
+       ['row',()=>xpSvg('sheep'),'Shepherd','Instead of a follower, put your shepherd on a field of your new tile. A farmer may be there, another shepherd may not. Draw one sheep token at once.'],
+       ['line','When a later tile of yours makes his field bigger, choose: draw again, or drive the flock home.'],
+       ['line','Driving home pays 1 point for each sheep in the field. Every shepherd there gets the full sum and goes home.'],
+       ['row',()=>xpSvg('wolf'),'Wolf','You drew a wolf? All sheep of that field are lost, and all its shepherds go home.'],
+       ['line','A field closed all round drives home by itself.'],
+       ['note','Sheep still out at the end pay nothing. The bag holds 16 sheep tokens (1 to 4 sheep) and 2 wolves.']]},
+      {id:'hills',title:'Hills and vineyards',blocks:[
+       ['row',()=>xpSvg('hill'),'Hill','A tie for the most followers? A follower on a hill tile wins it, and scores alone. This works for towns, roads and fields.'],
+       ['line','Each hill tile hides one more tile under it. That tile is out of the game.'],
+       ['row',()=>xpSvg('vine'),'Vineyard','A finished priory pays 3 more points for each vineyard on the eight tiles round it.'],
+        ['note','An unfinished priory gets nothing for vineyards.']]},
+       {id:'circus',title:'Circus',blocks:[
+        ['row',()=>xpSvg('tent'),'Circus','The first ring tile gets the tent, with a hidden animal under it.'],
+        ['line','Someone lays the next ring tile? First finished towns, roads and priories score. Then the animal is shown.'],
+        ['line','Every follower on the tent tile or the eight tiles round it brings its owner the value of the animal, 1 to 7 points. The followers stay.'],
+        ['line','Then the tent moves to the new ring with a new animal.'],
+        ['note','The last animal scores once more at the end of the game. A ring ends roads and parts fields.']]},
+       {id:'acrobats',title:'Acrobats',blocks:[
+        ['row',()=>xpSvg('acro'),'Acrobats','Lay an acrobat tile, or any tile beside one, corners too. Then you may put a follower up there. Two stand below, the third goes on top.'],
+        ['line','Is a stack full? On a later turn anyone may score it instead of placing a follower. Each acrobat brings its owner 5 points and goes home.'],
+        ['note','At the end every acrobat still out brings 5 points. Only plain followers can be acrobats.']]},
+       {id:'showmaster',title:'Showmaster',blocks:[
+        ['row',()=>xpSvg('showmaster'),'Showmaster','He works like any follower, but not as an acrobat.'],
+        ['line','When his town, road, priory or field scores, you also get 2 points for each ring or acrobat tile on his tile and the eight round it. You get them even without the most followers.']]},
+        {id:'small1',title:'Sieges, shrines, festival',blocks:[
+         ['row',()=>xpSvg('camp'),'Besieged town','Pays 1 per tile and banner when finished, 0 at the end if open. For farmers it counts double.'],
+         ['line','A priory beside a siege tile, corners too, lets one follower a turn slip out of the town.'],
+         ['row',()=>xpSvg('shrine'),'Shrine','Works like a priory. No tile may put two shrines beside one priory, or two priories beside one shrine.'],
+         ['line','Followers on a shrine and a priory side by side race. The first finished scores 9, the other gets nothing.'],
+         ['row',()=>xpSvg('firework'),'Festival','After a firework tile, place a follower as usual, or take any one figure of yours home.']]},
+         {id:'small2',title:'Signs, shadow, houses',blocks:[
+          ['row',()=>xpSvg('meeple'),'Field signs','On a sign tile, all players add a follower beside one of their own, or all take one home.'],
+          ['line','More field signs follow the same rule on six more tiles.'],
+          ['row',()=>xpSvg('meeple'),'Shadow helper','A second follower on the same turn. It is half see-through.'],
+           ['row',()=>xpSvg('tower'),'Little buildings','A house makes its tile worth 1 more. Tap a house in the tray to place it.']]},
+          {id:'small4',title:'Mage, witch, wind roses',blocks:[
+           ['row',()=>xpSvg('mage'),'Mage and witch','After a tile with the purple hat, put the mage or the witch on an open road or town. Never both on one.'],
+           ['line','When it is finished, the mage adds 1 point per tile, the witch halves the points, rounded up. Then the figure leaves the map.'],
+           ['row',()=>xpSvg('rose'),'Wind roses','The start tile shows a rose. It parts the map into four quarters.'],
+           ['line','A quarter rose laid in its own quarter pays 3 points at once.'],
+           ['line','The blue rose becomes the new middle when it is laid.']]},
+          {id:'small5',title:'Robbers',blocks:[
+           ['row',()=>xpSvg('robber'),'Robbers','After a money bag tile you may put your robber beside a rival on the score track. The next player with a robber may do the same.'],
+           ['line','When that rival scores, you get half of it, rounded up, and your robber comes home. The rival loses nothing.'],
+            ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
+           {id:'small6',title:'Schoolhouse',blocks:[
+            ['row',()=>xpSvg('teacher'),'Schoolhouse','The two school tiles lie beside the start tile. Five roads leave the school.'],
+            ['line','Finish one of them and take the teacher.'],
+            ['line','The next feature that pays anybody pays you the same points. Then the teacher goes back to school.'],
+            ['line','When all five roads are finished, the teacher stays at school. Not with the river or the wind roses.']]},
+           {id:'small7',title:'Ferries',blocks:[
+            ['row',()=>xpSvg('ferry'),'Ferries','Roads end at the lake. After laying a lake tile, lay a ferry: it joins two of the roads.'],
+            ['line','Make a road with a ferry longer, and you may turn the first ferry on it.'],
+            ['line','A mason left alone by a ferry comes home. Moving a ferry gives no extra turn.']]},
+           {id:'small8',title:'Royal messages',blocks:[
+            ['line','You have two score markers. Points move one of them.'],
+            ['line','On your turn, if a marker stops on a number that ends in 5 or 0, a royal message comes.'],
+            ['line','Do what it says, or take 2 points instead. The points may bring one more message.'],
+            ['line','The game moves the marker that brings a message, else the lower one.']]},
+           {id:'small3',title:'Gold and gliders',blocks:[
+           ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
+           ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],
+           ['line','At the end 1 to 3 bars pay 1 each, 4 to 6 pay 2, 7 to 9 pay 3, 10 or more pay 4.'],
+           ['row',()=>xpSvg('glider'),'Gliders','Instead of placing a follower, send it off the glider tile. A die says 1 to 3 tiles along the arrow.'],
+           ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
+
+      {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],
    ['heading','Hog'],['line','It pays only if your farmers hold the field.'],
    ['heading','Abbot'],['line','He is not offered home when this tile completes his ring: it then scores 9 by itself. On a mason\'s extra turn you may call him home too.'],
    ['heading','No farmers'],['line','A choice for an easier first game: nobody lies in the fields.']]},
   {id:'about',title:'About this version',blocks:[
-   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box and the bridge box are in.'],
+   ['line','The base game, the river, the abbot, the first two big expansions, the crown box, the wyrm box, the tower box, the abbey box, the bridge box, the hills box, the circus box and the first small sets are in.'],
    ['line','More of the published expansions are on the way.'],
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],

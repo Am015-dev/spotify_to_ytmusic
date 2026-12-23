@@ -56,20 +56,40 @@
   "litjs": "T2.myTurn()&&!DIR.busy()?Object.keys(T2.tg&&T2.tg.r||{}).map(function(r){return [].slice.call(document.querySelectorAll('[data-tap=\"r:'+r+'\"]')).pop()}):[]"
  },
  "sunglaze": {
-  "start": [],
+  "play": "Play: the box game against one computer player on Easy, extras as offered",
+  "start": [
+   "[data-ui=\"start\"]"
+  ],
+  "line": ".bf-line .bf-say",
+  "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
+  "go": ".bf-floor.ok,.bf-line button.big",
+  "can": ".bf-table .bf-t.nofit",
+  "pop": ".mbox",
+  "mine": "typeof G!=='undefined'&&!!G&&!UI.modal&&!BF.busy&&!!me()",
+  "move": "[G.logN]",
+  "over": "G&&!!G.over",
   "sim": {
    "init": "UI.sim=1;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:[level,level],ex:UI.setup.ex});return {}",
    "mine": "sideToAct()===0",
    "legal": "validMoves(0)",
    "rival": "aiMove(sideToAct())",
-   "hint": "var a=adviceFor(0);return a&&a.m||hlpFallback(P(0))",
+   "hint": "var a=!(G.go&&G.go.t==='share')&&adviceFor(0);return a&&a.m||!(G.go&&G.go.t==='share')&&hlpFallback(P(0))||validMoves(0)[0]",
    "apply": "performMove(m,sideToAct())",
    "over": "!!G.over",
    "won": "P(0).score>P(1).score"
   }
  },
  "sands-of-qamar": {
-  "start": [],
+  "play": "Play (one rival on Normal)",
+  "start": [
+   "Play"
+  ],
+  "line": "#tray .say",
+  "lit": ".lit",
+  "go": "#tray .btn",
+  "mine": "sideToAct()===0&&!UI.modal",
+  "move": "[G.round,G.phase,G.phase==='bid'?G.bidQueue.length:G.turnIdx]",
+  "over": "!!G.over",
   "sim": {
    "init": "UI.sim=1;AIPLAN=null;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:['hard',level],mode:'x'});return {}",
    "mine": "sideToAct()===0",
@@ -79,10 +99,26 @@
    "apply": "var r=performMove(m,sideToAct());if(m.act==='start'&&G.cur===0&&!AIPLAN)AIPLAN=null;return r",
    "over": "!!G.over",
    "won": "!!G.over&&G.over.win.length===1&&G.over.win[0]===0"
-  }
+  },
+  "goWaits": false,
+  "can": "#brd .tile",
+  "canIf": "G.phase==='turn'&&!document.querySelector('.lit')",
+  "skip": "^(menu|hint|rules|show again|skip|faster|stop|by hand)"
  },
  "rampart-and-vine": {
-  "start": [],
+  "play": "Play vs computer (one rival, Easy)",
+  "start": [
+   "Play vs",
+   "?Play now"
+  ],
+  "line": "#status .ins,#status",
+  "lit": ".glow,[aria-label^=\"Place follower\"],[aria-label*=\"follower here\"]",
+  "can": "#hturn",
+  "canIf": "!!UI.sel",
+  "go": "#hok,#hskip",
+  "mine": "myTurn()",
+  "move": "[G.turn]",
+  "over": "!!G.over",
   "sim": {
    "init": "UI.sim=1;setSeed(seed);newGame({np:2,seats:['human','ai'],lv:[level,level],draw:true,ex:setupOpts().ex});return {}",
    "mine": "sideToAct()===0",
@@ -92,10 +128,25 @@
    "apply": "performMove(m,sideToAct())",
    "over": "!!G.over",
    "won": "!!G.over&&G.over.win.length===1&&G.over.win[0]===0"
-  }
+  },
+  "skip": "^(menu|hint|rules|diary)"
  },
  "short-fuse": {
-  "start": [],
+  "start": [
+   "[data-a=\"start\"]"
+  ],
+  "play": "Play: job 1, a crew of three (you and two computer mates on Normal)",
+  "line": "#say",
+  "lit": "#tb .tile.glow,#tb .plate.glow",
+  "can": "#tb .eqk.glow",
+  "go": "#tray .chip,#mine .chip",
+  "pop": "#cover:not([hidden]) .card2",
+  "popline": ".bgoal",
+  "pri": ".go",
+  "skip": "^(menu|hint|undo|notes|✕)",
+  "mine": "!!G&&UI.started&&!G.over&&!UI.brief&&!!UI.V&&decider()===UI.V.seat",
+  "move": "[G.turn,(G.hist||[]).length]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "setSeed(seed);newGame({np:3,mission:1,mode:'x',level:level,lv:['hard',level,level],captain:seed%3});return {}",
    "mine": "sideToAct()===0",
@@ -109,7 +160,18 @@
   }
  },
  "meadowfold": {
-  "start": [],
+  "play": "Play now: you and one computer player on Easy, base box or as offered",
+  "start": [
+   "#goB"
+  ],
+  "line": "#line",
+  "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
+  "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
+  "can": "#strip .acard.playable,.htok:not(.sel):not(:disabled)",
+  "pop": ".gx-drawer.on",
+  "mine": "typeof G!=='undefined'&&!!G&&(myTurn()||!!UI.go)",
+  "move": "[G.round,G.cur,!!UI.busy]",
+  "over": "G&&G.over",
   "sim": {
    "init": "E.newGame({np:2,seats:[{human:true},{ai:level}]});return {}",
    "mine": "G.cur===0",
@@ -122,7 +184,16 @@
   }
  },
  "onyx-atelier": {
-  "start": [],
+  "play": "Play (one rival)",
+  "start": [
+   ".btn:not(.pri)"
+  ],
+  "line": "#status",
+  "lit": ".glow,.can",
+  "go": "#takebtn,#clearbtn",
+  "mine": "G.turn===0&&!OA_TEST.U.busy",
+  "move": "[G.n]",
+  "over": "!!G.over",
   "sim": {
    "init": "return {G:OA_TEST.E.newGame(seed,seed%2)}",
    "mine": "S.G.turn===0",
@@ -135,7 +206,21 @@
   }
  },
  "stitchwise": {
-  "start": [],
+  "play": "Play: the base game against one computer player on Normal, no extra box",
+  "start": [
+   "[data-a=start]",
+   "#start .menu .btn.go"
+  ],
+  "line": "#rvrest,#prompt",
+  "lit": "#offers .offer.can,#quilt .qc.lg,#quilt .qc.tgt",
+  "go": "[data-a=adv],[data-a=rot],[data-a=flip],[data-a=sew],#rvrest",
+  "pri": "[data-a=sew],#rvrest",
+  "pop": "#goalcard",
+  "popline": "h2",
+  "mine": "typeof G!=='undefined'&&!!G&&UI.started&&!G.over&&!UI.goal&&!UI.busy&&!UI.rest&&isHuman(swWho(G))",
+  "move": "[G&&G.turns]",
+  "state": "[G,UI.sel,UI.o,UI.gx,UI.gy]",
+  "over": "!!G&&!!G.over",
   "sim": {
    "init": "return {G:swNew({seed:seed,first:seed%2})}",
    "mine": "swWho(S.G)===0",
@@ -148,7 +233,24 @@
   }
  },
  "emberclimb": {
-  "start": [],
+  "play": "First game: one hero, Easy, with the coach",
+  "start": [
+   "#firstT"
+  ],
+  "line": ".w7now,.reward .say1,#map .w7now",
+  "lit": ".hand .card.ok,.whom,#map .node.glow,#shiv,#mir",
+  "go": "#end,#pk-no,#pk-done,.pkw .btn,.dw .btn,.reward .btn,.reward button.item,.reward .picks .card,#die-ok,.xs .btn",
+  "pop": ".ov",
+  "popline": "h2",
+  "skip": [
+   "Rules",
+   "Menu",
+   "Hints",
+   "Undo"
+  ],
+  "mine": "!!EC.E.G()&&UI.mode==='game'&&!UI.busy&&!UI.rolling&&!document.querySelector('.w4boss')&&!(EC.E.G().b&&EC.E.G().b.ph!=='p')&&!/^Walking/.test((document.querySelector('.w7now')||{}).textContent||'')",
+  "move": "(function(){var g=EC.E.G(),b=g.b;return JSON.stringify([g.floor,g.scr,g.td.length,g.gold,b&&[b.turn,b.cur,!!b.pk,b.en.map(function(e){return e.hp}),g.hs.map(function(h){return [h.hand.length,h.draw.length,h.blk]})]])})()",
+  "over": "!!EC.E.G()&&EC.E.G().scr==='over'",
   "sim": {
    "init": "EC.E.newGame({heroes:['w'],acts:3,bless:1,gentle:level==='easy'?1:0,seed:seed});return {G:EC.E.G()}",
    "mine": "!(S.G.b&&S.G.b.ph==='e')",
@@ -162,22 +264,38 @@
   }
  },
  "crown-city-smash": {
-  "start": [],
+  "start": [
+   "[data-start=\"solo\"]"
+  ],
+  "play": "Play now: you against three computer monsters",
+  "line": "#ob #obline #bpcln:not([hidden]),#ob #obline #bline:not(.hid)",
+  "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
+  "go": "#pacts .btn",
+  "pop": "#choice:not(.hidden),#obcard.on",
+  "popline": ".aim,.ctext",
+  "skip": "^(menu|hint|undo|new here)",
+  "pri": ".primary",
+  "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
+  "move": "[G.round,G.active,G.phase]",
+  "over": "!!G&&!!G.winner",
   "sim": {
    "setup": "window.__Q=[];window.setTimeout=function(f){__Q.push(f);return 0};window.clearTimeout=function(){};window.setInterval=function(){return 0};schedule=function(){};aiWait=function(){return false};render=function(){};try{ANIM=0;AIDELAY=0}catch(e){}",
-   "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {}",
-   "mine": "!__Q.length&&(UI.choice?UI.choice.who===0:!!cur().human)",
+   "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {me:G.pl.findIndex(function(p){return p.human})}",
+   "mine": "!__Q.length&&(UI.choice?UI.choice.who===S.me:!!cur().human)",
    "legal": "if(UI.choice)return UI.choice.options.map(function(o){return {opt:o.k}});var p=cur();if(G.phase==='roll'){var R=function(){return {roll:G.dice.map(function(){return Math.random()<.5})}};return G.rolls>0?[{done:1},R(),R()]:[{done:1}]}var L=[{end:1}];G.market.forEach(function(id,k){if(canBuy(p,k))L.push({buy:k})});return L",
    "rival": "'step'",
    "hint": "if(UI.choice){var o=UI.choice.options;return {opt:(o.find(function(x){return x.rec||/Recommended/.test(x.d||'')})||o[0]).k}}var p=cur();if(G.phase==='roll'){if(G.rolls>0){var m=suggestMask(p);if(!m.every(Boolean))return {roll:m}}return {done:1}}var k=suggestCard(p);return k>=0&&canBuy(p,k)?{buy:k}:{end:1}",
    "apply": "if(m==='step'){if(__Q.length){__Q.shift()();return 0}if(UI.choice){var c=UI.choice;UI.choice=null;var o=c.options,k=c.ai?c.ai():o[0].k;if(!o.some(function(x){return x.k===k}))k=o[0].k;c.cb(k);return 0}UI.busy=false;UI.pending=false;aiStep();return 0}UI.busy=false;UI.pending=false;if(m.opt!==undefined){var d=UI.choice;UI.choice=null;d.cb(m.opt)}else if(m.roll){G.dice.forEach(function(x,k){x.d=0;x.k=!!m.roll[k]});if(G.dice.every(function(x){return x.k}))resolve();else doReroll('roll')}else if(m.done)resolve();else if(m.buy!==undefined)buy(m.buy);else endTurn();return 0",
    "over": "!!G.winner",
-   "won": "G.winner==='P1'",
+   "won": "G.winner==='P'+(S.me+1)",
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
-  }
+  },
+  "can": "#pshop .obm",
+  "query": "&gfx=low",
+  "after": "UI.speed=2"
  },
  "hollowbough": {
-  "play": "Play: a whole game against one computer player, all extra boxes off",
+  "play": "Play: a whole game against one computer player, the four extras as offered",
   "start": [
    "[data-a=\"play\"]"
   ],
@@ -190,7 +308,7 @@
   "move": "[G.turn,G.cur]",
   "over": "G&&G.phase==='over'",
   "sim": {
-   "init": "({G:HB.newGame({players:[{name:'A',ai:level},{name:'B',ai:level}],seed:seed}),me:seed%2})",
+   "init": "({G:HB.newGame({players:[{name:'A',ai:level},{name:'B',ai:level}],seed:seed,boxes:{ridge:true,lodgers:true,players:true,plans:true}}),me:seed%2})",
    "mine": "HB.actor(S.G)===S.me",
    "legal": "var a=HB.moves(S.G,S.me),b=a.filter(function(m){return m.type!=='pass'});return b.length?b:a",
    "rival": "HB.AI.choose(S.G,1-S.me,level)",
@@ -201,12 +319,42 @@
   }
  },
  "via-tessera": {
-  "line": ["#prompt"], "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))", "lit": ["#map .colhit.glow", "#map .slothit", "#map .city.glow .hit", "#map .prov.glow .hit", "#map .cell.glow .hit"],
-  "go": ["#acts .btn"], "pop": ["#sheet:not([hidden])"], "pri": ".glow,.pri", "skip": ["Rules", "Menu", "Goals", "Cards", "Lessons", "Undo", "?"],
-  "start": ["#tvs"], "play": "two players, small map, Normal",
-  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)", "move": "G.turn", "over": "!!G&&G.phase!=='play'",
+  "line": [
+   "#prompt"
+  ],
+  "litjs": "G.pend?[]:[].slice.call(document.querySelectorAll('#hand .cd:not([disabled])'))",
+  "lit": [
+   "#map .colhit.glow",
+   "#map .slothit",
+   "#map .city.glow .hit",
+   "#map .prov.glow .hit",
+   "#map .cell.glow .hit"
+  ],
+  "go": [
+   "#acts .btn"
+  ],
+  "pop": [
+   "#sheet:not([hidden])"
+  ],
+  "pri": ".glow,.pri",
+  "skip": [
+   "Rules",
+   "Menu",
+   "Goals",
+   "Cards",
+   "Lessons",
+   "Undo",
+   "?"
+  ],
+  "start": [
+   "#tvs"
+  ],
+  "play": "two players, small map, Normal, all five boxes on as offered",
+  "mine": "!!G&&G.phase==='play'&&VT.sideToAct(G)===0&&!UI.busy&&!/Skip to my|Tap to go on/.test($('#acts').textContent+$('#prompt').parentNode.textContent)",
+  "move": "G.turn",
+  "over": "!!G&&G.phase!=='play'",
   "sim": {
-   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2})}",
+   "init": "return {G:VT.newGame({np:2,seed:seed,first:seed%2,salt:1,forum:1,forum8:1,fish:1,venus:1})}",
    "mine": "VT.sideToAct(S.G)===0",
    "legal": "return VT.validMoves(S.G)",
    "rival": "VAI.choose(S.G,level)",
@@ -214,6 +362,87 @@
    "apply": "VT.performMove(S.G,m);return 0",
    "over": "S.G.phase==='end'",
    "won": "VT.winner(S.G)===0"
+  }
+ },
+ "ochre-horizon": {
+  "play": "Play: the full game, as offered (you and one computer player on Normal, no extra box)",
+  "start": [
+   "[data-do=\"quick\"]",
+   "[data-do=\"start\"]"
+  ],
+  "line": "#lt",
+  "lit": "#hand .card.can,#map .hex.tgt,#mat .well.ready,#right [data-std]:not(.gone),#left [data-mile].ready",
+  "litjs": "[].slice.call(document.querySelectorAll('#right [data-mine]')).filter(function(e){return e.querySelector('.ac')&&!e.classList.contains('used')&&!UI.win})",
+  "go": "#lb button",
+  "pop": "#win",
+  "pri": ".go,[data-play],[data-act],[data-claim],[data-fund],[data-stdgo],.dc,.opt",
+  "skip": "^(menu|hint|ask for|undo|rules|close|table|look at|show again|back|not yet|the plain|plan)",
+  "mine": "UI.on&&!UI.busy&&OH.sideToAct()===0&&!OH.G.over",
+  "move": "[OH.G.gen,OH.G.phase,OH.G.acts,OH.G.pl[0].passed]",
+  "over": "OH.G.over",
+  "state": "OH.G",
+  "sim": {
+   "init": "OH.newGame({seed:seed,players:2});return {}",
+   "mine": "OH.sideToAct()===0",
+   "legal": "var P=OH.G.pl[0],L=OH.validMoves(),pick=function(a,n){return a.filter(function(){return Math.random()<.45}).slice(0,Math.max(0,n))};if(L[0].t==='buy'){var o=[];for(var i=0;i<6;i++)o.push({t:'buy',ids:pick(P.research,Math.floor(P.mc/3))});return o}if(L[0].t==='setup')return L.concat(L).map(function(m){return Object.assign({},m,{buy:pick(P.offer.cards,6)})});return L",
+   "rival": "OHAI.decide(level)",
+   "hint": "OHAI.suggest()",
+   "apply": "return OH.performMove(m)",
+   "over": "OH.G.over",
+   "won": "OH.G.winners.indexOf(0)>=0"
+  }
+ },
+ "eternal-decks": {
+  "play": "Play, 2 players, Beginner",
+  "start": [
+   "[data-go=\"quick\"]"
+  ],
+  "line": "#bd .line span",
+  "lit": "#bd .tgt,#bd .card.hand.can",
+  "go": "#bd .line .go,#bd .line .nb",
+  "pop": ".win-bg .win",
+  "pri": "[data-do],.big",
+  "skip": "^(menu|hint|undo|rules|close|i know)",
+  "mine": "!!(EDUI.G&&!EDUI.G.over&&(EDUI.rest||EDUI.ask||EDUI.h.myTurn()))",
+  "state": "[EDUI.G,EDUI.sel,EDUI.pend,EDUI.flip]",
+  "move": "EDUI.G.turn",
+  "over": "!!EDUI.G.over",
+  "sim": {
+   "init": "return {G:ED.newGame({players:2,seed:seed,gentle:level==='easy'})}",
+   "mine": "S.G.cur===0",
+   "legal": "ED.legalMoves(S.G)",
+   "rival": "EDBOT.teamMove(S.G)||EDBOT.best(S.G)",
+   "hint": "EDBOT.best(S.G)",
+   "apply": "ED.play(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.over==='win'"
+  }
+ },
+ "thornbound": {
+  "play": "Play: the full game against one computer player, as offered (every switch off)",
+  "start": [
+   "[data-a=play]",
+   "[data-a=np][data-v=\"2\"]",
+   "[data-a=start][data-start=go]"
+  ],
+  "line": "#tbturn .tbt-line",
+  "lit": ".hc.glow,.kcb.glow,.bspot.glow,.tb-loc.glow .tb-ring,.tbx-pan g.rglow rect",
+  "go": "#act [data-a=mv],#main [data-a=mv],#ppop [data-a=mv]",
+  "pop": "#tbgoal,#ppop:not([hidden])",
+  "pri": ".pri,.primary",
+  "skip": "^(menu|hint|undo|rules|help|cancel|back|read|log|show again|skip|faster|stop|set it aside|a plan|.*what does it mean|full text)",
+  "mine": "typeof G!=='undefined'&&!!G&&!!G.q&&viewSeatForQ()!=null&&!UI.card",
+  "move": "[UI.nMoves]",
+  "over": "!!(G&&G.over)",
+  "sim": {
+   "init": "var f=['nobility','clans','uprising','gathering'],a=f[seed%4],b=f[(seed+1+seed%3)%4];return {G:TB.newGame({players:[{faction:a,name:'A'},{faction:b,name:'B'}],seed:seed}),me:seed%2}",
+   "mine": "TB.pending(S.G).seats[0]===S.me",
+   "legal": "TB.moves(S.G,S.me)",
+   "rival": "TB.AI.choose(S.G,TB.pending(S.G).seats[0],level)",
+   "hint": "TB.AI.choose(S.G,S.me,'normal')",
+   "apply": "TB.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.over.winner===S.me"
   }
  }
 }

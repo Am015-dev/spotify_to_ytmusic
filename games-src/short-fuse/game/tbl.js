@@ -70,7 +70,9 @@ function fuseHTML(){const tot=fuseTotal();if(!tot)return '';const left=G.dial!=n
   let seg='';for(let i=0;i<tot;i++)seg+=`<i class="${i<burnt?'ash':'rope'}${i===burnt?' next':''}"></i>`;
   return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg></div>`}
 function trackHTML(V){if(V.validOff)return '';let h='';for(let v=1;v<=12;v++){if(V.blueMax&&v>V.blueMax)break;const done=V.valid.includes(v);h+=`<i class="cn12${done?' done':''}">${done?'✓':v}</i>`}return `<div class="trk">${h}</div>`}
-function cutCountHTML(V){const tot=G.st.reduce((a,s)=>a+s.w.length,0),cut=G.st.reduce((a,s)=>a+s.w.filter(x=>x.cut).length,0);return `<div class="cc"><b>${cut}</b>/${tot}</div>`}
+// the wires the crew must cut: reds are not among them (never named, they show themselves at the end), except where the job is to grab the reds
+function wires(f){const reds=hasRule(G.mission,'redTriple');return G.st.reduce((a,s)=>a+s.w.filter(x=>(reds||!isRed(x.id))&&(!f||f(x))).length,0)}
+function cutCountHTML(V){const tot=wires(),cut=wires(x=>x.cut);return `<div class="cc"><b>${cut}</b>/${tot}</div>`}
 function clockHTML(V){const c=timedJob()?clockLeft(V):null;if(!c)return '';return `<div class="clk${c.real<30?' low':''}" id="timerpill">${ico('clock')}<span>${fmt(c.left)}${UI.pause?' ⏸':''}</span></div>`}
 // ---------- the felt: gear cards and job chips ----------
 function eqMovesFor(V,id){if(V.seat<0||G.over)return [];let ms=[];try{ms=validMoves(V.seat).filter(m=>m.a==='eq'&&m.id===id)}catch(e){}return ms}
@@ -102,9 +104,9 @@ function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||
   if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate'||X_ONSHEET[q.kind])return items;
     q.opts.forEach((o,i)=>{const d=o.d||{};if(d.u!=null||(d.st!=null&&d.k!=null))return;items.push({t:'q',i,label:chipLabelOpt(o,q)})});return items}
   if(sel&&sel.mode==='choose'){const step=nextStep(sel);const rem=selRemaining(sel);const m0=sel.opts[0];
-    if(step&&step.key&&!(step.key==='who'||step.key==='to'||step.key==='next')){const vals=[...new Set(rem.map(m=>JSON.stringify(m[step.key])))].map(x=>JSON.parse(x));vals.forEach(v=>items.push({t:'param',key:step.key,v,label:paramLabel(step.key,v,m0,V)}))}
+    if(step&&step.key&&!(step.key==='who'||step.key==='to'||step.key==='next')){const vals=[...new Set(rem.map(m=>JSON.stringify(m[step.key])))].map(x=>JSON.parse(x));vals.filter(v=>!(step.key==='v'&&v>V.blueMax)).forEach(v=>items.push({t:'param',key:step.key,v,label:paramLabel(step.key,v,m0,V)}))}
     else if(!step&&rem.length>1)rem.forEach((m,i)=>items.push({t:'pick',i,label:shortOpt(nice(describeMove(m),V))}));
-    else if(!step&&rem.length===1)items.push({t:'pick',i:0,go:true,label:'Use it: '+shortOpt(nice(describeMove(rem[0]),V))});   // one choice left: say what it does and let the player confirm (never a dead end)
+    else if(!step&&rem.length===1)items.push({t:'pick',i:0,go:true,mine:1,label:'Use it'});   // one choice left: say what it does and let the player confirm (never a dead end)
     items.push({t:'cancel',label:'✕',mine:1});return items}
   if(sel&&sel.mode==='multi'){items.push({t:'cancel',label:'✕',mine:1});return items}
   if(sel&&sel.mode==='flipown'){items.push({t:'cancel',label:'✕',mine:1});return items}
@@ -122,13 +124,20 @@ function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||
   return items}
 function trayHTML(V,items,mineSide){return items.map((it,n)=>{if(!!it.mine!==!!mineSide)return '';const cls='chip'+(mineSide||items.filter(i=>!i.mine).length>3?' sm':'')+(it.t==='cancel'?' x':'')+(it.on?' on':'')+(it.go?' go':'')+(it.t==='q'||it.t==='param'||it.t==='pick'||it.t==='off'||it.t==='grp'||it.t==='multi'?' glow g-chip':'');
   return `<button class="${cls}" data-chip="${n}">${esc(it.label)}</button>`}).join('')}
+// what a card does, said on the line before it is used (key = moveKey)
+const USE={eq1:'tap the left one of two neighbours that differ',eq2:'tap your wire to trade away',eq4:'tap a blue wire of yours to show its number',eq6:'the fuse goes back one step. Use it?',
+  eq8:'tap a number, everybody says if they hold it',eq9:'a wrong guess this turn does no harm. Use it?',eq11:'you skip your cut. Tap who goes next',eq12:'tap the left one of two equal neighbours',
+  eq22:'tap a wire whose number stands only once there',eq1111:'tap a crew wire to pull it into your hand','item:sweep':'tap a number, everybody says if they hold it','item:handsets':'tap your wire to trade away'};
+function useSay(sel){const m=sel.opts[0],k=sel.key,n=keyName(m);if(k==='eq7'){const st=nextStep(sel),w=[].concat(m.who||[]);return st?n+': tap whose used tool works again':`${n}: ${w.map(s=>UI.V&&s===UI.V.seat?'your':nm(s)+"'s").join(' and ')} used tool works once more. Use it?`}return USE[k]?n+': '+USE[k]:''}
+// my crewmate's number fits several of my wires: which one goes
+function hitSay(V){const o=V.q.opts,v=cvOf(V,o[0].d.u),s=G.actor>=0?nm(G.actor):'Your crewmate';return v==null?'Which wire is cut?':`${s} hit ${o.length===2?'both':'all '+o.length} your ${v==='Y'?'yellows':v+'s'}: tap the one to cut.`}
 // ---------- the status line (8 words or fewer) ----------
 function sayText(V){if(!G)return '';if(G.over)return G.over.win?'Defused!':'BOOM!';if(UI.brief)return 'Ready?';const p=passTo();if(p>=0)return 'Pass the phone';
   const me=V.seat,s=decider();
   if(me<0)return s>=0?nm(s)+(G.q?' is choosing':' is thinking'):'Watching the crew';
-  if(V.q&&V.q.who===me&&V.q.opts)return ({infoStd:'Tap one of your wires',tagPick:'Tag a wire',pickMatch:'Which wire is cut?',swapPick:'Pick a wire to give',designate:'Who must cut?',declare:'Turn a card',infoNeg:'Pick a number you lack',infoFalse:'Tag a wire with a lie',lackTag:'Tag one of your wires',draftCon:'Pick your rule',robotStand:'Which stand?',leakStand:'Which stand?',bkMove:'Where to?'})[V.q.kind]||shortOpt(nice(V.q.title,V));
+  if(V.q&&V.q.who===me&&V.q.opts)return ({infoStd:'Tap one of your wires',tagPick:'Tap the wire that gets the token',pickMatch:hitSay(V),swapPick:'Pick a wire to give',designate:'Who must cut?',declare:'Turn a card',infoNeg:'Pick a number you lack',infoFalse:'Tap a wire to give it a false token',lackTag:'Tap one of your wires to tag it',draftCon:'Pick your rule',robotStand:'Which stand?',leakStand:'Which stand?',bkMove:'Where to?'})[V.q.kind]||shortOpt(nice(V.q.title,V));
   const sel=UI.sel;
-  if(sel&&sel.mode==='choose'){const st=nextStep(sel);return st&&st.board?'Tap a glowing wire':st&&(st.key==='who'||st.key==='to'||st.key==='next')?'Tap a player':'Pick one'}
+  if(sel&&sel.mode==='choose'){const st=nextStep(sel);const say=!Object.keys(sel.fixed).length&&useSay(sel);if(say)return say;return st&&st.board?'Tap a glowing wire':st&&(st.key==='who'||st.key==='to'||st.key==='next')?'Tap a player':st?'Pick one':'Use it?'}
   if(sel&&sel.mode==='multi')return sel.n-sel.tg.length>0?`Tap ${sel.n-sel.tg.length} more wire${sel.n-sel.tg.length>1?'s':''}`:'Ready';
   if(sel&&sel.mode==='flipown')return 'Tap your face-down wire';
   if(V.legal&&s===me){
@@ -155,12 +164,12 @@ function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!
   let mine='';if(me>=0){const sts=V.stands.filter(st=>st.owner===me).sort((a,b)=>a.i-b.i);const q=V.seats[me];
     const T=V.legal?V.legal.tools:{};const toolBtns=[];
     mine=`<div class="sg me${curSeat()===me&&!G.over?' cur':''}" style="--sc:${SEATC[posOf(me)%5]}"><div class="mh">${plateHTML(V,q,true,g)}@@MC@@</div>${standsHTML(V,sts,true,g)}</div>`}
-  const items=trayItems(V);TBL.items=items;mine=mine.replace('@@MC@@',noteBtn()+trayHTML(V,items,true));
+  const items=trayItems(V);TBL.items=items;mine=mine.replace('@@MC@@',(UI.sel&&UI.sel.mode==='choose'?'':noteBtn())+trayHTML(V,items,true));
   const set=(id,h,sig)=>{const el=document.getElementById(id);if(!el)return el;if(sig===undefined)sig=h;if(el._s!==sig){el._s=sig;el.innerHTML=h}return el};
   set('fuse',fuseHTML(),fuseHTML());set('cutc',cutCountHTML(V));set('track',trackHTML(V));set('clk',clockHTML(V));
   set('gear',gearHTML(V));set('crew',crew+'<div class="mcue" aria-hidden="true"><span>&#9662; more wires below</span></div>');set('mine',mine);
   const trh=trayHTML(V,items,false);const tr=set('tray',trh);tr.classList.toggle('on',trh.length>0);
-  tb.classList.toggle('over',!!G.over);tb.classList.toggle('up',!!G.up);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
+  tb.classList.toggle('over',!!G.over);tb.classList.toggle('pick',!!UI.sel||!!(V.q&&V.q.who===me));tb.classList.toggle('learn',G.mission<=3||!!UI.coach||!!UI.tut);tb.classList.toggle('up',!!G.up);tb.classList.toggle('mineon',!!mine);tb.classList.toggle('dng',G.dial!=null&&G.dial<=1&&!G.over);
   setSay(sayText(V));
   renderOverlays(V);
   layoutTable();flushFx();placeGhost(V);
@@ -227,11 +236,12 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
   const cs=[...crew.querySelectorAll('.sg')].map(s=>[...s.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length));
   const ms=[...mine.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length);
   const used0=[...tb.children].filter(e=>e!==felt&&e!==mine&&getComputedStyle(e).position!=='absolute'&&!e.hidden).reduce((a,e)=>a+e.offsetHeight,0);
-  const gh=gear.offsetHeight,cw=W-16-gutC;const huge=W>=1500&&H>=850;const maxM=huge?150:big?92:land?52:60;
-  const CMIN=mineMinW();const crewFit=ch=>{if(land&&cs.length>1){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}))}
-    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:land?54:56,plate:plateH,seatGap:13})};
+  const huge=W>=1500&&H>=850,duo=land&&cs.length>(huge?2:1);   // a big screen keeps the table together (law 1): crewmates stacked up to two, seven wires a row, everything within a hand's width of the line
+  const gh=gear.offsetHeight,cw=huge?(duo?1190:600):W-16-gutC;const maxM=huge?84:big?92:land?52:60;
+  const CMIN=mineMinW();const crewFit=ch=>{if(duo){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:54,plate:plateH,seatGap:13}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:54,plate:plateH,seatGap:13}))}
+    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:land?54:56,plate:plateH,seatGap:13})};
   const setMine=tw=>{mine.style.setProperty('--tw',tw+'px');mine.style.setProperty('--th',tileH(tw,1.32)+'px');balance(mine,tw,4,gutM)};
-  let tm=0,t1=0;crew.classList.toggle('two',land&&cs.length>1);
+  let tm=0,t1=0;crew.classList.toggle('two',duo);
   if(ms.length){mine.style.maxHeight='';mine.style.overflow='';
     // my stand first, as big as it can be while the crew keeps a tile a thumb can still tap
     const capC=Math.min(52,crewFit(1e4));const MINEW=mineMinW();let pick=MINEW;
@@ -258,15 +268,18 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
   crew.classList.toggle('tn',t1<30);mine.classList.toggle('tn',tm<30);
   TBL.lay={W,H,tw:t1,tm,zm:zmOn};
   placeGhost(UI.V)}
+// the rule that ends a job at once, and where the reds may hide (public: the markers on the board)
+function redRule(V){const M=V.markers||{},at=(M.red||[]).map(String);if(G.ms.fakeRed)return `<p class="bred"><b>Every ${G.ms.fakeRed} counts as red: point at one and the bomb explodes at once.</b></p>`;if(!M.redN&&!at.length)return '';const n=M.redN||0,l=at.length>1?at.slice(0,-1).join(', ')+' or '+at[at.length-1]:at[0];
+  return `<p class="bred"><b>Never point at a red wire: the bomb explodes at once.</b>${at.length?` ${n===1?'One red is':n+' reds are'} in play, at ${at.length===n&&n>1?at.slice(0,-1).join(', ')+' and '+at[n-1]:l}.`:''}</p>`}
 // ---------- overlays: briefing, pass-the-phone, the end ----------
 function renderOverlays(V){const ov=document.getElementById('over'),cv=document.getElementById('cover');if(!ov||!cv)return;
   const p=G.over?-1:passTo();
   if(UI.brief&&!G.over){const n=G.mission,M=MISSIONS[n];const chips=ruleChips(n).slice(0,4);cv.hidden=false;
-    const h=`<div class="card2 briefc"><div class="bn">${n}</div><div class="bvil" aria-hidden="true"></div><h2>Goal</h2><p class="bgoal">Cut all ${G.st.reduce((x,st)=>x+st.w.length,0)} wires before the fuse (${G.dial==null?'timer':G.dial+' steps'}) runs out.</p><ul class="bpts"><li>Match a crew wire. Both wires are cut.</li><li>Wrong guess. The fuse burns one step.</li><li>Hold all of a number? Cut them alone.</li></ul>${n===1?'<p class="blg">Warm-up job: try a match, a solo cut and your Twin Probe.</p>':''}<p class="blg"><span class="star">★</span> = foreman, goes first. ${(()=>{const me=V.seat>=0?V.seats[V.seat]:null;const it=me&&me.ch&&CHARS[me.ch]&&ITEMS[CHARS[me.ch].item];return it?`<u class="tl" style="--ai:var(--a-${CHARS[me.ch].item})"></u> = your ${esc(it.n)}, once per job. `:''})()}Tap a name for help.</p><p class="bjob">Job ${n}: ${esc(M.nm)}</p>${JOBTIP[n]?`<p class="btip"><b>Tip</b> ${esc(JOBTIP[n])}</p>`:''}<p class="bstar">&#9733; Clean job: ${cleanCap(n)?'at most '+cleanCap(n)+' miss':'no misses'}</p><div class="bch">${chips.map(c=>`<span class="rc">${ico(c[0])}<b>${esc(c[1])}</b></span>`).join('')}</div><button class="big go" data-a="briefok">Go</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=paintHTML(h)}}
+    const h=`<div class="card2 briefc"><div class="bn">${n}</div><div class="bvil" aria-hidden="true"></div><h2>Goal</h2><p class="bgoal">Cut all ${wires()} wires before the fuse (${G.dial==null?'timer':G.dial+(G.dial===1?' step':' steps')}) runs out.</p>${redRule(V)}<ul class="bpts"><li>Match a crew wire. Both wires are cut.</li><li>Wrong guess. The fuse burns one step.</li><li>Hold all of a number? Cut them alone.</li></ul>${chips.map(c=>`<p class="brule">${ico(c[0])}<b>${esc(c[1])}</b>: ${esc(c[2]||'')}</p>`).join('')}${n===1?'<p class="blg">Warm-up job: try a match, a solo cut and your Twin Probe.</p>':''}<p class="blg"><span class="star">★</span> = foreman, goes first. ${(()=>{const me=V.seat>=0?V.seats[V.seat]:null;const it=me&&me.ch&&CHARS[me.ch]&&ITEMS[CHARS[me.ch].item];return it?`<u class="tl" style="--ai:var(--a-${CHARS[me.ch].item})"></u> = your ${esc(it.n)}, once per job. `:''})()}Tap a name for help.</p><p class="bjob">Job ${n}: ${esc(M.nm)}</p>${JOBTIP[n]?`<p class="btip"><b>Tip</b> ${esc(JOBTIP[n])}</p>`:''}<p class="bstar">&#9733; Clean job: ${cleanCap(n)?'at most '+cleanCap(n)+' miss':'no misses'}</p><button class="big go" data-a="briefok">Go</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=paintHTML(h)}}
   else if(p>=0){cv.hidden=false;const h=`<div class="card2 pass"><h2>${esc(nm(p))}</h2><button class="big go" data-a="take" data-seat="${p}">${ico('eye')}I am ${esc(nm(p))}</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=h}}
   else{cv.hidden=true;cv._s=''}
   if(G.over){if(UI.camp&&UI.campShown){ov.hidden=true}else{ov.hidden=false;const w=!!G.over.win;const next=jobStep(G.mission,1);const why=w?'':overWhy(G.over.why,G.over.by,V);const crewBlame=!w&&blameCrew(G.over.why,G.over.by,V);
-    const h=`<div class="card2 end ${w?'win':'lose'}"><div class="endart" aria-hidden="true"></div><h2>${w?'DEFUSED!':'BOOM!'}</h2>${why?`<p>${esc(why)}</p>`:''}<p class="endline">${esc(UI.coach?(w?STORY.coach.winText:STORY.coach.loseText):(crewBlame?crewBlame:(w?STORY.quick.win:STORY.quick.lose)[G.mission%3]))}</p>${job1Check()}${!UI.coach&&w?`<p class="endstar ${(G.stats.miss||0)<=cleanCap(G.mission)?'got':''}">${(G.stats.miss||0)<=cleanCap(G.mission)?'&#9733; Clean job!':'Clean job needs '+(cleanCap(G.mission)?'at most '+cleanCap(G.mission)+' miss':'no misses')+'. Try again?'}</p>`:''}<p class="endstat">${G.stats.turns||G.turn} turns · ${G.stats.miss||0} miss${(G.stats.miss||0)===1?'':'es'} · ${G.st.reduce((x,st)=>x+st.w.filter(q=>q.cut).length,0)}/${G.st.reduce((x,st)=>x+st.w.length,0)} wires cut</p>${UI.coach?`<div class="row"><button class="big go" data-ce="${UI.coach.pro?'chapter':'play'}">${ico('play')}${UI.coach.pro?'Start chapter 1':'Play a real game'}</button><button class="big" data-ce="again">${ico('flip')}Play it again</button></div>`:isClient()?'<p>Wait for the host</p>':`<div class="row">${w&&next&&!UI.camp?`<button class="big go" data-a="next">${ico('fwd')}Next job</button>`:''}<button class="big${w&&next&&!UI.camp?'':' go'}" data-a="again">${ico('flip')}Again</button><button class="big" data-a="board">${ico('map')}Jobs</button></div>`}</div>`;
+    const h=`<div class="card2 end ${w?'win':'lose'}"><div class="endart" aria-hidden="true"></div><h2>${w?'DEFUSED!':'BOOM!'}</h2>${why?`<p>${esc(why)}</p>`:''}<p class="endline">${esc(UI.coach?(w?STORY.coach.winText:STORY.coach.loseText):(crewBlame?crewBlame:(w?STORY.quick.win:STORY.quick.lose)[G.mission%3]))}</p>${job1Check()}${!UI.coach&&w?`<p class="endstar ${(G.stats.miss||0)<=cleanCap(G.mission)?'got':''}">${(G.stats.miss||0)<=cleanCap(G.mission)?'&#9733; Clean job!':'Clean job needs '+(cleanCap(G.mission)?'at most '+cleanCap(G.mission)+' miss':'no misses')+'. Try again?'}</p>`:''}<p class="endstat">${G.stats.turns||G.turn} turns · ${G.stats.miss||0} miss${(G.stats.miss||0)===1?'':'es'} · ${wires(q=>q.cut)}/${wires()} wires cut</p>${UI.coach?`<div class="row"><button class="big go" data-ce="${UI.coach.pro?'chapter':'play'}">${ico('play')}${UI.coach.pro?'Start chapter 1':'Play a real game'}</button><button class="big" data-ce="again">${ico('flip')}Play it again</button></div>`:isClient()?'<p>Wait for the host</p>':`<div class="row">${w&&next&&!UI.camp?`<button class="big go" data-a="next">${ico('fwd')}Next job</button>`:''}<button class="big${w&&next&&!UI.camp?'':' go'}" data-a="again">${ico('flip')}Again</button><button class="big" data-a="board">${ico('map')}Jobs</button></div>`}</div>`;
     if(ov._s!==h){ov._s=h;ov.innerHTML=h}}}
   else{ov.hidden=true;ov._s=''}}
 function paintHTML(h){return h}
@@ -279,7 +292,7 @@ function redBy(w,by){return /pointed at|probe pointed|called red/.test(w)&&by!=n
 function overWhy(w,by,V){w=String(w||'');if(/end wire/.test(w))return (V&&V.seat===by?'You':G.seats[by]?G.seats[by].nm:'Someone')+' said a wrong number at an end wire';if(/fuse|step|burn/i.test(w))return 'The fuse ran out';const s=redBy(w,by);
   if(s!=null){const me=V&&V.seat===s;const nmS=me?'You':G.seats[s].nm;return nmS+(/called red/.test(w)?' called red on a wire that was not red':' cut a red wire')}
   if(/red/i.test(w))return 'A red wire was cut';return w.split(/\s+/).slice(0,6).join(' ')}
-function blameCrew(w,by,V){if(/fuse|step|burn/i.test(String(w||''))&&G.stats.miss&&G.seats.some(q=>q.human)&&!G.hist.some(h=>h.ok===0&&G.seats[h.seat].human))return 'None of the misses were yours. The crew guessed wrong. Go again.';
+function blameCrew(w,by,V){if(/fuse|step|burn/i.test(String(w||''))&&G.stats.miss&&G.seats.some(q=>q.human)&&!G.hist.some(h=>h.ok===0&&G.seats[h.seat].human))return `None of the misses were yours. ${[...new Set(G.hist.filter(h=>h.ok===0).map(h=>nm(h.seat)))].join(' and ')} had no sure cut left and had to guess. Go again.`;
   const s=redBy(String(w||''),by);if(s==null||(V&&V.seat===s))return '';const q=G.seats[s];return q.human?`${q.nm} took that risk. Go again together.`:`${q.nm} took a risky guess. Not your fault. Go again.`}
 // ---------- effects ----------
 // diffFx() queues effects; they are played right after the DOM was rebuilt
@@ -314,7 +327,8 @@ function announce(m,seat){if(!ANIM||!m)return 0;const n=nm(seat);let t='';
     if(TBL.zm&&!me&&UI.zoom!==ow&&ow!==seat){UI.zoom=ow;const c=document.getElementById('crew');if(c)c._s=null;renderTable(UI.V)}
     const vv=m.v===undefined?'?':VNm(m.v)+(m.v2!=null?' or '+VNm(m.v2):'');
     const whose=me?'your':ow===seat?'their own':nm(ow)+"'s";
-    t=m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} ${signs()?'signs':'says'} ${vv} at ${whose} wire: ${factWhy(UI.V,m.st,m.ks[0],m.v)}.`}
+    const risk=UI.why!==false&&typeof AILAST==='object'&&AILAST&&AILAST.p<.9?`${n} has no sure cut and must guess. `:'';   // his risk is said before he takes it
+    t=risk+(m.ks.length>1?`${n} tests ${m.ks.length} of ${whose} wires for ${vv}: one hit is enough.`:`${n} ${signs()?'signs':'says'} ${vv} at ${whose} wire${UI.why===false?'':': '+factWhy(UI.V,m.st,m.ks[0],m.v)}.`)}
   else if(m.a==='solo')t=`${n} holds every ${VNm(m.v)} that is left, so ${n} cuts them.`;
   else if(m.a==='eq'||m.a==='item')t=`${n} uses ${keyName(m)}.`;
   if(!t)return 0;const ms=Math.max(1800/(UI.speed||1),plRead(t)*.8);
@@ -368,13 +382,13 @@ function onMine(si,k){const V=UI.V;const sl=G.st[si].w[k];const me=V.seat;
   if(sel&&sel.mode==='dual'&&sel.tg.length){const need=toolN(sel.tool);if(need!==99&&need>sel.tg.length){toast('Tap '+(need-sel.tg.length)+' more wire'+(need-sel.tg.length>1?'s':''));return}
     const vs=dualVals(sel);
     if(sel.two&&sel.v!=null&&sel.v2==null){if(v!==sel.v&&vs.includes(v)){sel.v2=v;sfx('select');if(!autoFire())refresh()}return}
-    if(vs.includes(v)){sel.v=v;if(sel.v2===v)sel.v2=null;sfx('select');if(!autoFire())refresh();return}
+    if(vs.includes(v)){sel.v=v;sel.own=sl.u;if(sel.v2===v)sel.v2=null;sfx('select');if(!autoFire())refresh();return}
     toast('You cannot say that here');return}
   if(sel&&sel.mode==='dual'&&sel.v===v&&!sel.tg.length){UI.sel=null;refresh();return}
   const solo=L.solo.filter(m=>m.v===v&&!m.flip);
   if(solo.length&&!(sel&&sel.mode==='dual'&&(sel.tool||sel.two))){const m=solo.find(x=>!x.ep)||solo[0];if(UI.ghost&&UI.ghost.turn)ghostDone('turn');act(m,me);return}
   const ok=L.plain.some(m=>m.v===v);if(!ok){toast('Nobody to point at');return}
-  UI.sel=Object.assign(sel&&sel.mode==='dual'?sel:{mode:'dual',tool:null,tg:[],v:null,v2:null,two:null,fu:null},{v});sfx('select');refresh()}
+  UI.sel=Object.assign(sel&&sel.mode==='dual'?sel:{mode:'dual',tool:null,tg:[],v:null,v2:null,two:null,fu:null},{v,own:sl.u});sfx('select');refresh()}
 // the crew wires: onTile (ui.js) sets the target; a number picked first fires here
 function afterTile(){const V=UI.V;if(UI.sel&&UI.sel.mode==='multi'&&UI.sel.tg.length===UI.sel.n){const m={a:'multi',kind:UI.sel.kind,tg:UI.sel.tg};const err=legal(m,V.seat);if(err){toast(err);UI.sel.tg.pop();refresh();return}act(m,V.seat);return}
   if(UI.sel&&UI.sel.mode==='dual')autoFire();else if(UI.sel&&UI.sel.mode==='choose'&&V&&!nextStep(UI.sel)){const rem=selRemaining(UI.sel);if(rem.length===1)act(rem[0],V.seat)}}
@@ -389,8 +403,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('#tb .tile.glow,#
 function plateTap(seat){const V=UI.V;if(!V||V.seat<0)return;
   if(V.q&&V.q.who===V.seat&&V.q.kind==='designate'){const i=V.q.opts.findIndex(o=>o.d&&o.d.seat===seat);if(i>=0){answer(i);return}}
   const sel=UI.sel;if(sel&&sel.mode==='choose'){const step=nextStep(sel);if(step&&step.key){const vals=[...new Set(selRemaining(sel).map(m=>m[step.key]))];const hit=vals.find(v=>Array.isArray(v)?v.includes(seat):v===seat);if(hit!==undefined){sel.fixed[step.key]=hit;sfx('select');const rem=selRemaining(sel);if(rem.length===1&&!nextStep(sel)){act(rem[0],V.seat);return}refresh()}}}}
-function eqTap(id){const V=UI.V;if(!V||V.seat<0)return;let moves=eqMovesFor(V,id);if(!moves.length)return;const k=moveKey(moves[0]);
-  if(moves.length===1&&!stepsOf(k).length){act(moves[0],V.seat);return}startChoose(moves,!(V.legal&&decider()===V.seat))}
+function eqTap(id){const V=UI.V;if(!V||V.seat<0)return;let moves=eqMovesFor(V,id);if(!moves.length)return;startChoose(moves,!(V.legal&&decider()===V.seat))}
 function chipTap(n){const V=UI.V;const it=TBL.items&&TBL.items[n];if(!it||!V)return;const me=V.seat;
   switch(it.t){
   case 'q':answer(it.i);return;
@@ -414,7 +427,7 @@ function chipTap(n){const V=UI.V;const it=TBL.items&&TBL.items[n];if(!it||!V)ret
     if(e.type==='pointercancel')return;const o=document.elementFromPoint(e.clientX,e.clientY);const ct=o&&o.closest&&o.closest('#crew .tile');const V=UI.V;if(!ct||!V||V.seat<0||!V.legal)return;
     const si=+ct.dataset.s,k=+ct.dataset.k;const sl=V.stands[si]&&V.stands[si].slots[k];const mv=V.stands.filter(s=>s.mine).map(s=>s.slots).flat().find(x=>x.u===+was.t.dataset.u);if(!sl||!mv||mv.v==null)return;
     if(!V.legal.plain.some(m=>m.st===si&&m.ks[0]===k&&m.v===mv.v)){toast('Not that wire');return}
-    if(ownerOf(si)===V.seat)return;UI.sel={mode:'dual',tool:null,tg:[{st:si,k}],v:mv.v,v2:null,two:null,fu:null};if(UI.ghost&&UI.ghost.turn)ghostDone('turn');autoFire()};
+    if(ownerOf(si)===V.seat)return;UI.sel={mode:'dual',tool:null,tg:[{st:si,k}],v:mv.v,own:mv.u,v2:null,two:null,fu:null};if(UI.ghost&&UI.ghost.turn)ghostDone('turn');autoFire()};
   document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true)})();
 // ---------- keeping the layout right on every size change (iOS reports the old size right after a rotation) ----------
 // the felt grows or shrinks when a sibling (scorecard, strip, banner) changes height after a pass: lay out again

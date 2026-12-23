@@ -19,6 +19,9 @@ var WH_RULEBOOK = (function () {
     var sign = function (t) { return '<b style="font-size:26px">' + t + '</b>'; };
     return '<div style="display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 6px">' + box(WHR.IC.appeal, '80', 'appeal') + sign('+') + box(WHR.IC.cons, '38', 'conservation') + sign('−') + box(WHR.IC.zoo, '114', 'finish') + sign('=') + sign('4') + '</div>';
   };
+  // the book follows the boxes of the game on the table, on the title the switches (WHP.mix): no page and no word of a box that is off
+  return function () {
+  var x = window.WHP && WHP.mix ? WHP.mix() : {}, plus = function (n, sea, guests) { return n + (x.sea ? sea : 0) + (x.guests ? guests : 0); };
   var PAGES = [
     { id: 'win', sec: 'How to win', title: 'How you win', blocks: [
       ['line', 'Build a zoo that draws crowds. The <b>highest score</b> wins.'],
@@ -151,7 +154,7 @@ var WH_RULEBOOK = (function () {
     { id: 'setup2', sec: 'Setup', title: 'The table and maps', blocks: [
       ['line', 'The display has 6 cards. Put 3 base projects out (4 with 4 players). With 2 players, three base project levels and the left donation column are not used.'],
       ['row', map('A'), 'First-game map', 'It starts with a kiosk and an empty size-3 enclosure.'],
-      ['row', map('C'), 'Zoo maps', 'You are dealt two of the eight special maps and keep one, before you see your cards. Or lay out one map more than there are players: whoever plays last picks first.']], size: [120, 120] },
+      ['row', map('C'), 'Zoo maps', 'You are dealt two of the ' + (x.maps ? 'ten' : 'eight') + ' special maps and keep one, before you see your cards. Or lay out one map more than there are players: whoever plays last picks first.']], size: [120, 120] },
     { id: 'solo', sec: 'Solo mode', title: 'Solo mode', blocks: [
       ['row', ic('again'), 'Against the clock', 'Six rounds of 7, 6, 5, 4, 3 and 2 turns (27 turns in all). A break follows each of the first five.'],
       ['row', ic('appeal'), 'Start appeal', 'It depends on difficulty: easy and normal 20, hard 10, expert 0.'],
@@ -161,33 +164,36 @@ var WH_RULEBOOK = (function () {
     { id: 'bonus1', sec: 'Map bonus spaces', title: 'Map bonus spaces', size: [48, 48], blocks: [['line', 'A bonus space pays once, when you build over it.']].concat(legend(['x', 'm2', 'm5', 'm10', 'card'])) },
     { id: 'bonus2', sec: 'Map bonus spaces', title: 'More bonus spaces', size: [48, 48], blocks: legend(['rep', 'worker', 'clever', 'spon', 'mult']) },
     { id: 'bonus3', sec: 'Map bonus spaces', title: 'Zoos and patrons', size: [48, 48], blocks: legend(['zoo', 'uni', 'kiosk', 'patron']) },
-    { id: 'small', sec: 'Small boxes', title: 'Guests and new maps', size: [96, 96], blocks: [
-      ['line', 'Two small boxes of our own design, each with its own switch in the New game window.'],
-      ['line', 'Guests: the Speckled Hen, the School Trip and the Merry-Go-Round join the zoo deck.'],
+    x.guests && { id: 'guests', sec: 'Guests', title: 'Guests', blocks: [
+      ['line', 'A small box of our own design. The New game window switches it off.'],
+      ['line', 'Three cards join the zoo deck: the Speckled Hen, the School Trip and the Merry-Go-Round. No other rule changes.']] },
+    x.maps && { id: 'newmaps', sec: 'New maps', title: 'New maps', size: [96, 96], blocks: [
+      ['line', 'Two zoo maps of our own design join the maps to be dealt. The New game window switches them off.'],
       ['row', map('K'), 'Ferry Steps', 'A building beside water brings 1 money.'],
       ['row', map('L'), 'Old Quarry', 'A building beside 2 or more rock spaces brings 1 appeal.']] },
-    { id: 'sea1', sec: 'Sea Wing', title: 'The Sea Wing', size: [64, 64], blocks: [
-      ['line', 'An extra box of our own design. Switch it on in the New game window.'],
+    x.sea && { id: 'sea1', sec: 'Sea Wing', title: 'The Sea Wing', size: [64, 64], blocks: [
+      ['line', 'An extra box of our own design. The New game window switches it off.'],
       ['row', bld('tank2'), 'Two tanks', 'Small Tank: size 2, room for 2. Big Tank: size 5, room for 6. One of each, always beside water. Each counts as 1 water icon.'],
       ['row', animal, 'Sea animals', 'They live in a tank. The seal and the penguin may also live in a pen beside water, the turtle in the reptile house.'],
       ['row', bld('tank5'), 'Moving in', 'Your first tank may take in fitting animals from your pens, once. The second tank takes none.'],
       ['row', ic('again'), 'Reef', 'Play an animal with a Reef line and every Reef line in your zoo works again, the newest first.']] },
-    { id: 'sea2', sec: 'Sea Wing', title: 'Twists and schools', blocks: [
+    x.sea && { id: 'sea2', sec: 'Sea Wing', title: 'Twists and schools', blocks: [
       ['row', act('build'), 'Twists', 'Before the first cards you see 4 twists and keep 2, for two different action cards. They work all game.'],
       ['row', ic('uni'), 'Schools', 'One animal school lies beside the universities. It gives 1 research, 1 icon of its animal and the next card of that kind from the deck. One school for each zoo.'],
       ['line', 'At every break the next school comes out.'],
       ['line', 'New in the decks: 16 animals, 5 sponsors, 2 projects and 2 final cards. Turns, breaks, the end and the score stay the same.']] },
     { id: 'box', sec: 'Components', title: 'What is in the box', blocks: [
-      ['row', animal, 'Cards', '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards.'],
-      ['row', ic('uni'), 'Pieces', '3 university kinds, 5 partner zoos, 9 bonus tiles and 10 zoo maps.'],
-      ['line', 'The zoo deck is the animal, sponsor and non-starting project cards together (212 cards).']] },
+      ['row', animal, 'Cards', plus(128, 16, 1) + ' animal cards, ' + plus(64, 5, 2) + ' sponsor cards, ' + plus(32, 2, 0) + ' conservation project cards, ' + plus(11, 2, 0) + ' final scoring cards.'],
+      ['row', ic('uni'), 'Pieces', '3 university kinds, ' + (x.sea ? '6 animal schools, ' : '') + '5 partner zoos, 9 bonus tiles and ' + (x.maps ? 12 : 10) + ' zoo maps.'],
+      ['line', 'The zoo deck is the animal, sponsor and non-starting project cards together (' + plus(212, 22, 3) + ' cards).']] },
     { id: 'about', sec: 'About', title: 'About this version', blocks: [
       ['line', 'Names, words and drawings are ours. Numbers, costs and card effects follow the published game.'],
-      ['line', 'All ten zoo maps have the published spaces.']] }];
+      ['line', x.maps ? 'Ten zoo maps have the published spaces, the two new ones are ours.' : 'All ten zoo maps have the published spaces.']].concat(x.sea || x.guests ? [['line', 'The extra boxes are our own design.']] : []) }].filter(Boolean);
   // every page ends with a picture of the book; it is drawn when its page is opened (String() of the line asks for it)
   var PIC = { win: 'f-007', turn: 's-262', xtok: 's-209', strength: 's-230', actions: 's-254', animals: 'ui-act-animals', animals2: 'a-426', build: 'ui-act-build', place: 's-217', cards: 'ui-act-cards', assoc: 'ui-act-association', partners: 'z-PZ-Africa', projects: 'p-113', sponsors: 'ui-act-sponsors', tokens: 'a-475', appeal: 's-261', income: 's-220', cons: 'f-005', rep: 's-215', break: 's-256', kiosk: 's-246', end: 'f-009', end2: 's-264', example: 's-207', finals: 'f-001', setup: 's-208', setup2: 's-219', solo: 'a-410', bonus1: 's-262', bonus2: 'f-004', bonus3: 's-257', box: 's-229', about: 's-222' };
   PAGES.forEach(function (p) { if (PIC[p.id]) p.blocks.push(['line', { toString: function () { return '<img class="wh-rulepic" alt="" src="' + WHART.url(PIC[p.id]) + '">'; } }]); });
   return PAGES;
+  };
 })();
 GXR.init({ key: 'wildhaven', title: 'Rules', pages: WH_RULEBOOK, drawer: 'rulesd',
   font: 'var(--head)', colors: { paper: '#fffaf0', ink: '#4a3540', soft: '#7a5f6c', line: '#f0dcb8', head: '#fde3ad', headInk: '#4a3540', go: '#f7c23c', goInk: '#4a3540', tile: '#fdf0dc' } });

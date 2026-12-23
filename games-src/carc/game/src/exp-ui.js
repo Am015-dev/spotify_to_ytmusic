@@ -31,6 +31,11 @@ function xpSvg(n){
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#3a1a10" stroke-width="4.4"/>'+
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#f0c040" stroke-width="2"/>'+
       '<circle cx="32" cy="42" r="3.2" fill="#f0c040" stroke="#3a1a10" stroke-width="1"/>',
+    robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" style="fill:var(--c,#1e1a18)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<ellipse cx="23" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/><ellipse cx="41" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/>',
+    letter:'<rect x="10" y="14" width="44" height="30" rx="14" fill="#f6ead2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 20 Q32 26 54 20 M10 38 Q32 32 54 38" fill="none" stroke="#9a6a3a" stroke-width="1.4"/>'+
+      '<circle cx="32" cy="32" r="7" fill="#c8372d" stroke="#3a1a10" stroke-width="1.6"/><path d="M29 32 H35" stroke="#ffd0c8" stroke-width="1.4"/>',
     cart:'<path d="M6 32 Q6 14 24 14 L40 14 Q56 14 56 32 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect x="6" y="32" width="50" height="10" rx="1.5" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M56 38 L62 46" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
@@ -63,15 +68,82 @@ function xpSvg(n){
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linecap="round"/>'+
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
       '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
+    sign:'<circle cx="32" cy="32" r="22" fill="#e8cf74" stroke="#3a1a10" stroke-width="2"/><path d="M32 46 V20 M23 20 V28 Q23 33 32 33 Q41 33 41 28 V20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
+    ferry:'<rect x="6" y="30" width="52" height="16" rx="3" fill="#a06a36" stroke="#3a1a10" stroke-width="2"/><path d="M14 31 V45 M24 31 V45 M34 31 V45 M44 31 V45" stroke="#6b4324" stroke-width="1.6"/><path d="M52 38 Q58 26 48 16" fill="none" stroke="#c9a36a" stroke-width="2.4" stroke-linecap="round"/>',
+    mage:'<path d="M32 4 L44 26 H20 Z" fill="#6a3d9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#7d4fb8" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
+    teacher:'<circle cx="32" cy="16" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M24 14 Q32 6 40 14 Z" fill="#3a2a1a" stroke="#3a1a10" stroke-width="1.2"/><path d="M18 60 Q18 30 32 28 Q46 30 46 60 Z" fill="#2e5e3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="38" width="16" height="12" rx="1.5" fill="#f4ecd8" stroke="#3a1a10" stroke-width="1.4"/><path d="M32 38 V50" stroke="#3a1a10" stroke-width="1"/>',
+    witch:'<path d="M32 4 L44 26 H20 Z" fill="#d9822b" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#e88b35" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
+    rose:'<circle cx="32" cy="32" r="26" fill="#f4ecd2" stroke="#3a1a10" stroke-width="2"/><path d="M32 6 L37 32 L32 58 L27 32 Z M6 32 L32 27 L58 32 L32 37 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.4" stroke-linejoin="round"/><circle cx="32" cy="32" r="4" fill="#3a1a10"/>',
     keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M10 26 H54 V20 H48 V14 H42 V20 H36 V14 H28 V20 H22 V14 H16 V20 H10 Z" fill="#cfcac2" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
       '<path d="M26 56 V44 Q32 38 38 44 V56" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
       '<path d="M18 34 H22 M42 34 H46" stroke="#3a1a10" stroke-width="1.4"/>',
+    // the hills box (ex.hi): the shepherd with his crook, a sheep and the wolf (round tokens), a hill and a vineyard
+    shepherd:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
+      '<path d="M25 18 Q32 9 39 18 Z" fill="#6b4a2a" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
+      '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#d9b070" stroke-width="1.4" stroke-linecap="round"/>',
+    // the circus box (ex.ci): the showmaster with his top hat in the seat's colour, the tent (also for the setup row as 'circus'), the acrobats
+    esc:'<path d="M8 58 V26 Q8 8 32 8 Q56 8 56 26 V58" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="34" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M26 42 L38 42 L40 58 L24 58 Z" fill="#2f6fb0" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>',
+    firework:'<g stroke="#e0412f" stroke-width="3" stroke-linecap="round"><path d="M32 30 V10 M32 30 V50 M32 30 L14 20 M32 30 L50 20 M32 30 L14 40 M32 30 L50 40"/></g>'+
+      '<circle cx="32" cy="30" r="4.5" fill="#ffd54a" stroke="#3a1a10" stroke-width="1.2"/>',
+    camp:'<path d="M8 58 L32 14 L56 58 Z" fill="#c9a26a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M32 58 V36 M32 36 L24 58 M32 36 L40 58" fill="none" stroke="#3a1a10" stroke-width="1.6"/>',
+    shrine:'<path d="M12 58 V30 L32 14 L52 30 V58 Z" fill="#e8dcc0" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="26" y="38" width="12" height="20" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.4"/>',
+    showmaster:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
+      '<rect x="22" y="14" width="20" height="4" rx="1" fill="#2a1a10" stroke="#3a1a10" stroke-width="1.2"/>'+
+      '<rect x="25" y="3" width="14" height="11" fill="#2a1a10" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<path d="M25 9 H39" stroke="var(--c,#c8372d)" stroke-width="2.4"/>',
+    tent:'<path d="M32 8 L6 54 H32 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M32 8 L58 54 H32 Z" fill="#fbf4e2" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M26 54 V42 Q32 36 38 42 V54" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.4"/>',
+    acro:'<path d="M4 58 V40 Q4 32 13 32 Q22 32 22 40 V58 Z M42 58 V40 Q42 32 51 32 Q60 32 60 40 V58 Z M24 38 V28 Q24 22 32 22 Q40 22 40 28 V38 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<circle cx="13" cy="25" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/><circle cx="51" cy="25" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/><circle cx="32" cy="15" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/>',
+    shadow:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d);opacity:.5" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="7" fill="#f3c9a0" opacity=".5" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/>',
+    house:'<path d="M12 30 L32 14 L52 30 V56 H12 Z" fill="#e8cfa2" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/>'+
+      '<path d="M8 31 L32 12 L56 31 L52 34 L32 18 L12 34 Z" fill="#b24a2c" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<rect x="27" y="40" width="10" height="16" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.6"/>',
+    minitower:'<rect x="20" y="16" width="24" height="42" fill="#d9cdb4" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M18 16 L32 4 L46 16 Z" fill="#b24a2c" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="29" y="40" width="6" height="10" fill="#7a4a2a"/>',
+    shed:'<rect x="12" y="32" width="40" height="26" fill="#c9a26a" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M8 34 L32 22 L56 34 Z" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="26" y="42" width="12" height="16" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.4"/>',
+    sheep:'<circle cx="32" cy="32" r="24" fill="#fbf4e2" stroke="#3a1a10" stroke-width="2"/>'+
+      '<ellipse cx="32" cy="34" rx="12" ry="9" fill="#fff" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="24" cy="26" r="5" fill="#5a4334" stroke="#3a1a10" stroke-width="1.2"/>'+
+      '<circle cx="23" cy="25" r="1" fill="#fff"/>',
+    wolf:'<circle cx="32" cy="32" r="24" fill="#7d8590" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M16 20 L22 10 L28 20 Z M36 20 L42 10 L48 20 Z" fill="#5a6068" stroke="#3a1a10" stroke-width="1.4" stroke-linejoin="round"/>'+
+      '<ellipse cx="32" cy="36" rx="13" ry="10" fill="#9aa2ab" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="26" cy="30" r="2" fill="#ffd54a" stroke="#3a1a10" stroke-width=".8"/><circle cx="38" cy="30" r="2" fill="#ffd54a" stroke="#3a1a10" stroke-width=".8"/>'+
+      '<path d="M29 42 L32 45 L35 42" fill="none" stroke="#3a1a10" stroke-width="1.4"/>',
+    hill:'<path d="M6 54 Q18 22 32 22 Q46 22 58 54 Z" fill="#6f9c4a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M20 44 Q28 34 36 36" fill="none" stroke="#9cc476" stroke-width="2" stroke-linecap="round"/>',
+    vine:'<path d="M8 46 H56" stroke="#7a5233" stroke-width="2.6" stroke-linecap="round"/>'+
+      '<path d="M16 46 V36 M32 46 V36 M48 46 V36" stroke="#6a4427" stroke-width="2.4"/>'+
+      '<circle cx="16" cy="32" r="6" fill="#7f9c42" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="32" cy="32" r="6" fill="#8aa54c" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<circle cx="48" cy="32" r="6" fill="#7f9c42" stroke="#3a1a10" stroke-width="1.4"/>',
     chain:'<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/>'+
       '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
-      '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>'
+      '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>',
+    // the gold box (ex.go): a gold bar; the glider box (ex.fl): a yellow kite
+    coins:'<ellipse cx="22" cy="46" rx="13" ry="5" fill="#e0a830" stroke="#3a1a10" stroke-width="2"/><ellipse cx="22" cy="41" rx="13" ry="5" fill="#f0c040" stroke="#3a1a10" stroke-width="2"/><ellipse cx="40" cy="44" rx="13" ry="5" fill="#e0a830" stroke="#3a1a10" stroke-width="2"/><ellipse cx="40" cy="39" rx="13" ry="5" fill="#f0c040" stroke="#3a1a10" stroke-width="2"/><ellipse cx="31" cy="30" rx="13" ry="5" fill="#f0c040" stroke="#3a1a10" stroke-width="2"/>',
+    gold:'<path d="M8 42 L16 24 H48 L56 42 Z" fill="#f0c040" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M16 24 L22 14 H54 L48 24 Z" fill="#ffe27a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M22 33 H42" stroke="#d99a22" stroke-width="2"/>',
+    glider:'<path d="M32 6 L56 30 L32 54 L8 30 Z" fill="#ffd23f" stroke="#3a1a10" stroke-width="2.2" stroke-linejoin="round"/>'+
+      '<path d="M32 6 V54 M8 30 H56" stroke="#3a1a10" stroke-width="1.4"/>'+
+      '<path d="M32 54 V62" stroke="#3a1a10" stroke-width="2" stroke-linecap="round"/>'
   };
-  const body=S[n]||'';
+  const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
 }
 
@@ -91,7 +163,73 @@ function renderNeutrals(){
   if(!G)return;
   if(G.wyr)renderWyrm();
   renderTowers();
+  if(G.ex&&G.ex.hi)renderFlocks();   // the hills box: the sheep badge by each shepherd (the old badges go away when a flock is gone)
+  if(G.keeps&&G.keeps.length)renderKeeps();
+  else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
+  if(G.ex&&G.ex.ci)renderCircus();
+  if(G.bl)renderHouses();
+  if(G.mag)renderMage();
+  if(G.fer)renderFerries();
+  if(G.ex&&G.ex.go)renderGold();
+  if(G.ex&&G.ex.sc)renderTeacher();
 }
+// the teacher in the schoolhouse (switch sc): an npc figure between the two school tiles while he is at school; no pointer events
+function renderTeacher(){
+  if(!G||!G.tea)return;
+  $('#ov').querySelectorAll('.school-fig').forEach(e=>e.remove());
+  if(G.tea.at!=='school')return;
+  const e=document.createElement('div');e.className='npc school-fig';e.style.pointerEvents='none';e.innerHTML=xpSvg('teacher');addOv(e,200,50)}
+// the gold on the tiles (switch go): a small gold bar in the lower left of each tile, the number beside it when more than one
+function renderGold(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.gold'))have[e._id]=e;
+  for(const k in (G.gold||{})){
+    const n=G.gold[k];if(!n)continue;
+    const [x,y]=unkey(k),id=k+'|'+n;
+    let el=have[id];
+    if(!el){el=document.createElement('div');el.className='npc gold';el.setAttribute('role','img');el.setAttribute('aria-label',n>1?n+' gold bars':'Gold bar');el.innerHTML=xpSvg('gold')+(n>1?'<b>'+n+'</b>':'');el._id=id}
+    xpPlace(el,x*100+16,y*100+84,{});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
+// little buildings (switch lb): the houses, towers and sheds on each tile, in its lower right corner, one beside the next
+const HOUSE_KIND={h:['house','House'],t:['minitower','Tower'],s:['shed','Shed']};
+function renderHouses(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.bldg'))have[e._id]=e;
+  for(const k in G.bl){
+    const [x,y]=unkey(k);
+    (G.bl[k]||[]).slice(0,3).forEach((b,i)=>{
+      const id=k+'|'+i+'|'+b;let el=have[id];
+      if(!el){el=document.createElement('div');el.className='npc bldg';el.setAttribute('role','img');el.setAttribute('aria-label',HOUSE_KIND[b][1]);el.innerHTML=xpSvg(HOUSE_KIND[b][0]);el._id=id}
+      xpPlace(el,x*100+91-i*19,y*100+91,{});delete have[id];
+    });
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
+// the circus box (ex.ci): the tent on the middle of its tile (no value shown), and the acrobats of each stack
+function renderCircus(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const at=G.cir&&G.cir.at;
+  let tent=ov.querySelector('.npc.tent');
+  if(at!=null){
+    const [x,y]=unkey(at);
+    if(!tent){tent=document.createElement('div');tent.className='npc tent';tent.setAttribute('role','img');tent.setAttribute('aria-label','The circus tent');tent.innerHTML=xpSvg('tent')}
+    xpPlace(tent,x*100+50,y*100+50,{});
+  }else if(tent)tent.remove();
+  const acr=G.acr||{},have={};
+  for(const e of ov.querySelectorAll('.npc.acro'))have[e._id]=e;
+  for(const k in acr){
+    const [x,y]=unkey(k);
+    (acr[k]||[]).slice(0,3).forEach((seat,i)=>{
+      const id=k+'|'+i+'|'+seat,[sx,sy]=i===0?[38,50]:i===1?[62,50]:[50,31];
+      let el=have[id];
+      if(!el){el=document.createElement('div');el.className='npc acro';el.setAttribute('role','img');el.setAttribute('aria-label','Acrobat');el.style.setProperty('--c',PCOL[seat]);el.innerHTML=pcHtml('meeple',seat);el._id=id}
+      xpPlace(el,x*100+sx,y*100+sy,{});delete have[id];
+    });
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 function renderWyrm(){
   const ov=$('#ov');if(!ov)return;
   const wyrEl=ov.querySelector('.npc.wyrm'),sprEl=ov.querySelector('.npc.sprite');
@@ -104,7 +242,8 @@ function renderWyrm(){
   }else if(wyrEl)wyrEl.remove();
   if(G.spr){
     let wx,wy,o={};
-    const f=G.spr.id&&G.figs.find(q=>q.s+q.k+q.p===G.spr.id);
+    const acro=!!(G.spr.id&&String(G.spr.id).startsWith('acro:'));   // a sprite on an acrobat stack: beside the middle of its tile, no figure
+    const f=!acro&&G.spr.id&&G.figs.find(q=>q.s+q.k+q.p===G.spr.id);
     if(f){[wx,wy]=spotWorld(G.sk[f.s],G.sl[f.s]);o={dx:24,dy:-26}}
     else{const [x,y]=unkey(G.spr.k);wx=x*100+78;wy=y*100+22}
     let el=sprEl;
@@ -135,7 +274,7 @@ function renderTowers(){
   for(const q in have)have[q].remove();
   placeOverlay()}
 // the key of the tile a expansion move stands on (a tower move names its tile by q)
-const xpKey=m=>m.s!=null?G.sk[m.s]:m.q;
+const xpKey=m=>m.s!=null?G.sk[m.s]:m.q!=null?m.q:m.ac!=null?m.ac:m.k;
 // a prisoner or a tower top to take: a glowing ring with the figure, 'Take' (own ones 'Take back') or the label on the tower
 function capGlow(m,wx,wy,owner,k,dy){const me=sideToAct(),own=owner===me;
   const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[owner]);
@@ -148,6 +287,7 @@ function capSpots(){
   if(!G||!myTurn('cap'))return;
   for(const m of validMoves(sideToAct())){
     if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);capGlow(m,wx,wy,f.p,f.k,0)}
+    else if(m.act==='capacro'){const seats=(G.acr||{})[m.k]||[],n=seats.length||1,i=Math.max(0,seats.indexOf(m.p));const [ax,ay]=unkey(m.k);capGlow(m,ax*100+50+(i-(n-1)/2)*26,ay*100+50,m.p,'f',0)}
     else if(m.act==='captop'){const W=G.tow[m.q],[wx,wy]=towBase(m.q)||[0,0];if(!W||!W.f)continue;capGlow(m,wx,wy,W.f.p,W.f.k,-(9*Math.min(W.h,5)+36))}
   }
   placeOverlay()}
@@ -155,13 +295,13 @@ function capSpots(){
 function capCam(){
   if(!G||!myTurn('cap'))return;
   const keys=new Set([G.cur.cap]);
-  for(const m of validMoves(sideToAct()))if(m.act==='cap'||m.act==='captop')keys.add(xpKey(m));
+  for(const m of validMoves(sideToAct()))if(m.act==='cap'||m.act==='captop'||m.act==='capacro')keys.add(xpKey(m));
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,sideToAct());markSeen()}
 
 // ---------- the abbey box: the abbey tile, the reeve, the cart and the granaries ----------
 // a figure's piece in its player's colour (the reeve's coat, the cart's cover, the granary roof)
-function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary'}[k])+'</span>'}
+function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow',shadow:'shadow'}[k])+'</span>'}
 function xpClearSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove()}
 function xpGlowBtn(m,s,wx,wy,html,label,aria,onClick){
   const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[s]);
@@ -225,6 +365,285 @@ function cartCam(){
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 function onCart(m){if(UI.moved||!myTurn('cart'))return;buzz(10);performMove(m,sideToAct());markSeen()}
 
+// ---------- the bridge box (switch ex.sp): bridges while placing, keeps on a small town ----------
+// the bridge placements as glow entries: one per x,y,r, the bridge on the new tile first
+function bridgeLegal(){const seen={},out=[],L=bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged);
+  const rank=q=>q.b[0]===key(q.x,q.y)?0:1;L.sort((a,b)=>rank(a)-rank(b));
+  for(const q of L){const id=q.x+','+q.y+','+q.r;if(seen[id])continue;seen[id]=1;out.push({x:q.x,y:q.y,r:q.r,b:q.b})}
+  return out}
+// the move for a tapped or dropped spot: a bridge placement keeps its b
+function placeMove(x,y,r){const e=UI.legal.find(q=>q.x===x&&q.y===y&&q.r===r&&q.b);return e?{act:'place',x,y,r,b:e.b}:{act:'place',x,y,r}}
+// the bridge button in the tray (step fig): a glowing bridge on each tile it can go on; two axes on one tile sit 28 px apart
+function bridgeSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='bridge')continue;
+    const [x,y]=unkey(m.k),both=figMoves(p).some(q=>q.act==='bridge'&&q.k===m.k&&q.a!==m.a);
+    const wx=x*100+50+(both?(m.a===0?-28:28):0);
+    xpGlowBtn(m,p,wx,y*100+50,xpSvg('bridge'),'Bridge',`Lay a bridge ${m.a===0?'north and south':'east and west'} here`,()=>onExtra(m));
+  }
+  placeOverlay()}
+// the siege and festival buttons in the tray (step fig): a glow on each follower that may slip out, or on each own figure to take home
+function escSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='esc')continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,xpSvg('esc'),'Escape','Slip this follower out of the town',()=>onExtra(m));
+  }
+  placeOverlay()}
+function backSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='back')continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,xpSvg('firework'),'Take home','Take this figure home',()=>onExtra(m));
+  }
+  placeOverlay()}
+// the camera frames the siege or festival spots and the newest tile
+function festCam(){
+  if(!G||!myTurn('fig'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of figMoves(sideToAct()))if((m.act==='esc'||m.act==='back')&&m.s!=null)keys.add(G.sk[m.s]);
+  if(keys.size<2)return;
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the keep step: a glowing keep on each town tile; a tap builds the keep
+function keepAns(yes){if(UI.moved||!myTurn('keep'))return;buzz(10);performMove({act:'keep',yes},sideToAct());markSeen()}
+function keepSpots(){
+  if(!G||!myTurn('keep'))return;
+  const s=sideToAct(),F=G.fd[G.cur.keepQ[0].r];
+  for(const k of (F&&F.tiles)||[]){
+    const [x,y]=unkey(k);
+    xpGlowBtn({act:'keep',yes:1},s,x*100+50,y*100+50,xpSvg('keep'),'Keep','Build a keep here',()=>keepAns(1));
+  }
+  placeOverlay()}
+// the big buttons: build the keep, or score the town as it is
+function keepHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('keep'))return;
+  const mk=(id,txt,yes)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>keepAns(yes));return b};
+  h.appendChild(mk('hkeep','Build a keep',1));h.appendChild(mk('hscore','Score the town',0))}
+// the camera frames the two town tiles
+function keepCam(){
+  if(!G||!myTurn('keep'))return;
+  const F=G.fd[G.cur.keepQ[0].r];
+  tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
+
+// ---------- field signs (switches cs and c2): a sign calls on the followers of its kind ----------
+function signAns(m){if(UI.moved||!myTurn('sign'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the sign step: a glow on each spot where a follower may be added, or taken home (the big buttons are in the hand)
+function signSpots(){
+  if(!G||!G.sq||G.sq.add==null||!myTurn('sign'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act==='sadd'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Add one','Add a follower beside one of yours here',()=>signAns(m))}
+    else if(m.act==='stake'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('firework'),'Take home','Take this follower home',()=>signAns(m))}
+  }
+  placeOverlay()}
+// the big buttons: first the choice for all players, then 'No, thanks' while a seat may still add one
+function signHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.sq||!myTurn('sign'))return;
+  const mk=(id,txt,m)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>signAns(m));return b};
+  if(G.sq.add==null){h.appendChild(mk('hsign1','All may add one',{act:'sign',add:1}));h.appendChild(mk('hsign0','All take one home',{act:'sign',add:0}));return}
+  if(validMoves(sideToAct()).some(m=>m.act==='spass'))h.appendChild(mk('hspass','No, thanks',{act:'spass'}))}
+// the camera frames the sign tile and the tiles of the spots
+function signCam(){
+  if(!G||!G.sq||!myTurn('sign'))return;
+  const keys=new Set([G.cur.k]);
+  if(G.sq.add!=null)for(const m of validMoves(sideToAct()))if((m.act==='sadd'||m.act==='stake')&&m.s!=null&&G.sk[m.s]!=null)keys.add(G.sk[m.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+
+// ---------- mage and witch (switch mg): after a purple-hat tile, one figure goes on a road or town ----------
+// UI.magW is the figure chosen now: 'm' or 'w' (the first one that has a move)
+function magMoves(){return G&&G.cur?validMoves(sideToAct()).filter(m=>m.act==='mage'):[]}
+function magPick(){const ms=magMoves();if(!ms.length)return 'm';if(!UI.magW||!ms.some(m=>m.w===UI.magW))UI.magW=ms.some(m=>m.w==='m')?'m':'w';return UI.magW}
+function magAns(m){if(UI.moved||!myTurn('mage'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the spots for the chosen figure: a glow on each road or town it may stand on
+function mageSpots(){
+  if(!G||!G.cur||!myTurn('mage'))return;
+  const s=sideToAct(),w=magPick();
+  xpClearSpots();
+  for(const m of magMoves()){
+    if(m.w!==w||m.s==null||m.s<0)continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]),T=G.tiles[G.sk[m.s]],lab=TSEG[T.t][G.sl[m.s]].ty==='C'?'Town':'Road';
+    xpGlowBtn(m,s,wx,wy,xpSvg(w==='m'?'mage':'witch'),lab,'Put the '+(w==='m'?'mage':'witch')+' on this '+lab.toLowerCase(),()=>magAns(m));
+  }
+  placeOverlay()}
+// the big buttons: 'Mage' and 'Witch' (the chosen one pressed; one without a move is disabled), then 'Take it off the map'
+function mageHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.cur||!myTurn('mage'))return;
+  const ms=magMoves(),w=magPick(),hasW=k=>ms.some(m=>m.w===k);
+  const mk=(id,txt,k,pic)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.setAttribute('aria-pressed',String(w===k));b.disabled=!hasW(k);b.addEventListener('click',()=>{UI.magW=k;mageSpots();mageHand()});return b};
+  h.appendChild(mk('hmage','Mage','m'));h.appendChild(mk('hwitch','Witch','w'));
+  const off=ms.find(m=>m.w===w&&m.s===-1);
+  if(off){const b=document.createElement('button');b.id='hoff';b.type='button';b.className='btn big';b.textContent='Take it off the map';b.addEventListener('click',()=>magAns(off));h.appendChild(b)}}
+// the camera frames the new tile and at most the 9 nearest places for the figure
+function mageCam(){
+  if(!G||!G.cur||!myTurn('mage'))return;
+  const [cx,cy]=unkey(G.cur.k),w=magPick();
+  const near=magMoves().filter(m=>m.w===w&&m.s>=0&&G.sk[m.s]!=null).map(m=>{const [x,y]=unkey(G.sk[m.s]);return {k:G.sk[m.s],d:Math.abs(x-cx)+Math.abs(y-cy)}}).sort((a,b)=>a.d-b.d).slice(0,9);
+  const keys=new Set([G.cur.k,...near.map(n=>n.k)]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the royal message steps (switch ms): step 'msg1' puts a glow on each own follower the moves name; the label is the points it would pay
+function msgSpots(){
+  if(!G||!G.cur||!G.ex||!G.ex.ms||!myTurn('msg1'))return;
+  const s=sideToAct();
+  xpClearSpots();
+  for(const m of validMoves(s).filter(q=>q.act==='msg1')){
+    if(m.s==null||m.s<0||G.sk[m.s]==null)continue;
+    const r=find(m.s),pts=majority(figsIn(r)).includes(s)?featPoints(G.fd[r],false):0;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+' pts','Score this follower alone: '+pts+' points',()=>performMove(m,s));
+  }
+  placeOverlay()}
+// the camera frames the cells of the follower spots (at most 9)
+function msgCam(){
+  if(!G||!G.cur||!myTurn('msg1'))return;
+  const keys=[...new Set(validMoves(sideToAct()).filter(q=>q.act==='msg1'&&q.s!=null&&G.sk[q.s]!=null).map(q=>G.sk[q.s]))].slice(0,9);
+  if(!keys.length)return;
+  tweenView(frameCells(keys.map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the figures on the map (switch mg): the mage or the witch on its spot, 24 of 100 right of the middle, no pointer events
+function renderMage(){
+  if(!G||!G.mag)return;
+  $('#ov').querySelectorAll('.mage-fig').forEach(e=>e.remove());
+  for(const w of ['m','w']){const s=G.mag[w];if(s==null||G.sk[s]==null)continue;const [wx,wy]=spotWorld(G.sk[s],G.sl[s]),e=document.createElement('div');e.className='npc mage-fig mage-'+w;e.style.pointerEvents='none';e.innerHTML=xpSvg(w==='m'?'mage':'witch');addOv(e,wx+24,wy)}
+  placeOverlay()}
+
+// ---------- ferries (switch fr): the steps 'ferry' and 'fmove', the model is the mage ----------
+// the lake tile of the step: the tile of the first ferry move
+function ferryKey(){const ms=validMoves(sideToAct()).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);return ms.length?ms[0].k:G.cur.k}
+// a road's end on its tile: the middle of its edge points, turned with the tile
+function ferryEnd(T,seg){const pts=TSEG[T.t][seg].e.map(i=>rotP(MID[i],T.r));return [pts.reduce((a,p)=>a+p[0],0)/pts.length,pts.reduce((a,p)=>a+p[1],0)/pts.length]}
+function ferrySide(T,seg){return SIDE[(TSEG[T.t][seg].e[0]+T.r)%4]}
+// one spot per pair, in world units: halfway between the lake middle and the road ends; a spot on another spot moves 20 right
+function ferryPlaces(ms){const used=[];return ms.map(m=>{const [x,y]=unkey(m.k),T=G.tiles[m.k],A=ferryEnd(T,m.a),B=ferryEnd(T,m.b);
+  let px=(50+(A[0]+B[0])/2)/2,py=(50+(A[1]+B[1])/2)/2;
+  while(used.some(u=>Math.hypot(u[0]-(x*100+px),u[1]-(y*100+py))<14))px+=20;
+  used.push([x*100+px,y*100+py]);return {m,T,A,B,wx:x*100+px,wy:y*100+py}})}
+// a small svg layer over one tile on the map (world units, no pointer events)
+function ferryLayer(k,inner,cls){const [x,y]=unkey(k),s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class',cls);s.style.cssText=`position:absolute;left:${x*100}px;top:${y*100}px;width:100px;height:100px;overflow:visible;pointer-events:none;z-index:2`;
+  s.innerHTML=inner;$('#world').appendChild(s);return s}
+// the spots: one round button per pair on the lake tile, with a thin dashed line between its two road ends
+function ferrySpots(){
+  document.querySelectorAll('.ferry-guide').forEach(e=>e.remove());
+  if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;
+  const s=sideToAct(),ms=validMoves(s).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);
+  for(const q of ferryPlaces(ms)){
+    ferryLayer(q.m.k,`<line x1="${q.A[0]}" y1="${q.A[1]}" x2="${q.B[0]}" y2="${q.B[1]}" stroke="#fff6dc" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/>`,'ferry-guide');
+    const b=document.createElement('button');b.type='button';b.className='fglow xp ferry-btn';b.style.setProperty('--c',PCOL[s]);
+    b.setAttribute('aria-label',`Ferry from ${ferrySide(q.T,q.m.a)} to ${ferrySide(q.T,q.m.b)}`);b.innerHTML=xpSvg('ferry');
+    b.addEventListener('click',()=>ferryAns(q.m));addOv(b,q.wx,q.wy)}
+  placeOverlay()}
+function ferryAns(m){if(UI.moved||!(myTurn('ferry')||myTurn('fmove')))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the big button in the hand for the step 'fmove': 'Leave it' (the ferry stays where it is)
+function fmoveHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.cur||!myTurn('fmove'))return;
+  const b=document.createElement('button');b.id='hleave';b.type='button';b.className='btn big';b.textContent='Leave it';
+  b.addEventListener('click',()=>{if(UI.moved||!myTurn('fmove'))return;buzz(10);performMove({act:'fkeep'},sideToAct());markSeen()});h.appendChild(b)}
+// the camera frames the lake tile large
+function ferryCam(){if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;const [x,y]=unkey(ferryKey());tweenView(frameCells([[x,y]],GLOWMIN(),CAMMAX()),400)}
+// the ferries on the map (switch fr): a brown wooden raft between the two road ends, no pointer events, under the figures
+function renderFerries(){
+  if(!G||!G.fer)return;
+  document.querySelectorAll('.ferry-line').forEach(e=>e.remove());
+  for(const k in G.fer){const T=G.tiles[k];if(!T)continue;const [a,b]=G.fer[k],A=ferryEnd(T,a),B=ferryEnd(T,b);
+    ferryLayer(k,`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
+
+// ---------- gold and gliders (switches go and fl) ----------
+// the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
+function goldAns(m){if(UI.moved||!myTurn('gold'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+function goldSpots(){
+  if(!G||!G.cur||!myTurn('gold'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='gold'||m.k==null)continue;
+    const [x,y]=unkey(m.k);
+    xpGlowBtn(m,s,x*100+50,y*100+50,xpSvg('gold'),'Gold here','Put a gold bar on this tile',()=>goldAns(m));
+  }
+  placeOverlay()}
+// the camera frames the gold tile and the tiles that can take the second bar
+function goldCam(){
+  if(!G||!G.cur||!myTurn('gold'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of validMoves(sideToAct()))if(m.act==='gold'&&m.k!=null)keys.add(m.k);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the glider's landing step: a glowing spot on each open road, town or priory it may land on
+function landAns(m){if(UI.moved||!myTurn('land'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+function landSpots(){
+  if(!G||!G.cur||!G.cur.fly||!myTurn('land'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act!=='land'||m.s==null)continue;
+    const k=G.sk[m.s],[wx,wy]=spotWorld(k,G.sl[m.s]);
+    const lab=FEATW[TSEG[G.tiles[k].t][G.sl[m.s]].ty]||'',L=lab.charAt(0).toUpperCase()+lab.slice(1);
+    xpGlowBtn(m,s,wx,wy,pcHtml(FIGICON[G.cur.fly.k],s),L,'Land the glider here',()=>landAns(m));
+  }
+  placeOverlay()}
+// the camera frames the glider's tile and the places it may land on
+function landCam(){
+  if(!G||!G.cur||!myTurn('land'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of validMoves(sideToAct()))if(m.act==='land'&&m.s!=null&&G.sk[m.s]!=null)keys.add(G.sk[m.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the glider button in the tray: it flies at once (the first fly move of kind f, else the first one)
+function flyTap(){
+  if(UI.moved||!myTurn('fig'))return;
+  const fm=figMoves(sideToAct()).filter(m=>m.act==='fly');
+  const m=fm.find(q=>q.kind==='f')||fm[0];if(!m)return;
+  buzz(10);performMove(m,sideToAct());markSeen()}
+
+// ---------- the hills box (switch ex.hi): the shepherd's flock ----------
+// the sheep his field has brought in so far (f.sh holds one token per sheep; the wolf is 0)
+function flockSum(p){if(!G||!G.figs)return 0;let n=0;for(const f of G.figs)if(f.k==='shp'&&f.p===p)n+=(f.sh||[]).reduce((a,t)=>a+t,0);return n}
+// the flock step: two big buttons, draw again or drive the flock home for its sum
+function flockAns(go){if(UI.moved||!myTurn('flock'))return;buzz(10);performMove({act:'flock',go},sideToAct());markSeen()}
+function flockHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('flock'))return;
+  const mk=(id,txt,go)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>flockAns(go));return b};
+  h.appendChild(mk('hflock','Draw again',1));h.appendChild(mk('hhome','Drive home: '+flockSum(sideToAct())+' points',0))}
+// the camera frames his field tile and the new tile
+function flockCam(){
+  if(!G||!myTurn('flock'))return;
+  const keys=new Set([G.cur.k]);const f=G.figs.find(q=>q.k==='shp'&&q.p===G.cur.p);
+  if(f)keys.add(G.sk[f.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the sum of his sheep on the map: a small round badge with a sheep and the number beside his shepherd
+function renderFlocks(){
+  const ov=$('#ov');if(!ov||!G||!G.figs)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.flock'))have[e._id]=e;
+  for(const f of G.figs){
+    if(f.k!=='shp')continue;
+    const n=flockSum(f.p),id=f.s+'|'+f.p+'|'+n;
+    let el=have[id];
+    if(!el){
+      el=document.createElement('div');el.className='npc flock';el.setAttribute('role','img');el.setAttribute('aria-label',`${P(f.p).nm}'s flock: ${n} sheep`);
+      el.style.setProperty('--c',PCOL[f.p]);el.innerHTML=xpSvg('sheep')+'<b>'+n+'</b>';el._id=id}
+    const [wx,wy]=spotWorld(G.sk[f.s],G.sl[f.s]);
+    xpPlace(el,wx,wy,{dx:26,dy:-20});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
+// the keeps on the map: one stone keep across its two tiles, in the seat colour; paler once paid
+function renderKeeps(){
+  const ov=$('#ov');if(!ov||!G||!G.keeps)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.keep'))have[e._id]=e;
+  for(const K of G.keeps){
+    const id=K.ks.join('|')+'|'+K.p+'|'+(K.k||'')+'|'+(K.paid?1:0);
+    let el=have[id];
+    if(!el){
+      el=document.createElement('div');el.className='npc keep'+(K.paid?' paid':'');el.setAttribute('role','img');el.setAttribute('aria-label',K.paid?'Keep, paid':'Keep');
+      el.style.setProperty('--c',PCOL[K.p]);el.innerHTML=xpSvg('keep')+(K.k?'<i class="kfol">'+pcHtml(FIGICON[K.k],K.p)+'</i>':'');el._id=id}
+    const [ax,ay]=unkey(K.ks[0]),[bx,by]=unkey(K.ks[1]);
+    xpPlace(el,(ax+bx+1)/2*100,(ay+by+1)/2*100,{});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
+
 // the granary step: a glowing granary on each grid corner where one can be built
 function barnSpots(p){
   xpClearSpots();
@@ -232,6 +651,16 @@ function barnSpots(p){
   for(const m of figMoves(p)){
     if(m.act!=='barn')continue;
     xpGlowBtn(m,p,m.x*100,m.y*100,xpPiece('brn',p),'Granary','Build a granary here',()=>onExtra(m));
+  }
+  placeOverlay()}
+// the circus tray buttons (ex.ci): acrobat spots on the middle of each tile, and score spots on each full stack
+function acroSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='acro'&&m.act!=='pyr')continue;
+    const [x,y]=unkey(m.k);
+    if(m.act==='acro')xpGlowBtn(m,p,x*100+50,y*100+50,xpSvg('acro'),'Acrobat','Put an acrobat up on this tile',()=>onExtra(m));
+    else xpGlowBtn(m,p,x*100+50,y*100+50,xpSvg('showmaster'),'Score 15','Score this full stack',()=>onExtra(m));
   }
   placeOverlay()}
 // the granaries on the map (the abbey tiles are on the grid already)
@@ -261,10 +690,10 @@ function xpMoves(p){
 
 // buttons for the expansion moves
 function xpSpots(p){
-  if(!G||(!G.wyr&&!G.tow)||!UI.figK)return;
+  if(!G||(!G.wyr&&!G.tow&&!(G.ex&&G.ex.ci))||!UI.figK)return;
   for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
   UI.figs=UI.figs||[];
-  const moves=xpMoves(p),cur=G.cur.k,[cx,cy]=unkey(cur);
+  const moves0=xpMoves(p),moves=moves0.filter(m=>m.ac==null),cur=G.cur.k,[cx,cy]=unkey(cur);
   const dist=m=>{const [x,y]=unkey(G.sk[m.s]);return Math.abs(x-cx)+Math.abs(y-cy)};
   const mk=(m,wx,wy,html,label,aria,onClick)=>{
     const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[p]);
@@ -272,6 +701,11 @@ function xpSpots(p){
     if(label){const a=document.createElement('span');a.className='flab';a.textContent=label;b.appendChild(a)}
     b.addEventListener('click',onClick);
     addOv(b,wx,wy);UI.figs.push(b);return b};
+  // the moves onto an acrobat tile (gate, spr with ac): a spot on the middle of that tile
+  for(const m of moves0.filter(m=>m.ac!=null)){const [ax,ay]=unkey(m.ac);
+    if(m.act==='spr')mk(m,ax*100+50,ay*100+50,xpSvg('sprite'),'Acrobat','Call the sprite to this acrobat',()=>onExtra(m));
+    else mk(m,ax*100+50,ay*100+50,pcHtml(FIGICON[m.k]||'meeple',p),'Acrobat','Send a follower through the gate to this acrobat',()=>onExtra(m));
+  }
   if(UI.figK==='lady'||UI.figK==='spr'){
     for(const m of moves){
       const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
@@ -316,7 +750,7 @@ function xpSpots(p){
 
 // tilt the camera to the expansion targets when they lie on other tiles
 function xpCam(){
-  if(!G||(!G.wyr&&!G.tow)||!UI.figK||!myTurn('fig'))return;
+  if(!G||(!G.wyr&&!G.tow&&!(G.ex&&G.ex.ci))||!UI.figK||!myTurn('fig'))return;
   const keys=new Set([G.cur.k]);
   for(const m of xpMoves(sideToAct()))keys.add(xpKey(m));
   if(keys.size<2)return;
@@ -350,9 +784,13 @@ function wyrmSpots(){
 function xpAI(m,s,end){
   const txt={
     wyrm:`${who(s)} moves the wyrm.`,
+    msg:`${who(s)} reads a royal message.`,
+    msg1:`${who(s)} reads a royal message.`,
     lady:`${who(s)} lets the lady call a knight home.`,
     gate:`${who(s)} steps through the magic gate.`,
     spr:`${who(s)} calls the sprite.`,
+    acro:`${who(s)} puts an acrobat up.`,
+    pyr:`${who(s)} scores an acrobat stack.`,
     tower:`${who(s)} builds a tower floor.`,
     top:`${who(s)} puts a follower on the tower.`,
     cap:`${who(s)} takes a prisoner.`,
@@ -363,10 +801,39 @@ function xpAI(m,s,end){
     abbey:`${who(s)} lays an abbey.`,
     pass:`${who(s)} keeps the abbey.`,
     barn:`${who(s)} builds a granary.`,
-    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`
+    bridge:`${who(s)} lays a bridge.`,
+    esc:`${who(s)} slips a follower out of the town.`,
+    back:`${who(s)} takes a figure home.`,
+    keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
+    flock:`${who(s)} ${m.go?'draws for the flock.':'drives the flock home.'}`,
+    cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
+    pick:`${who(s)} picks a tile and bids ${m.b}.`,
+    bid:`${who(s)} bids ${m.b}.`,
+    nobid:`${who(s)} passes.`,
+    take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    capacro:`${who(s)} takes a prisoner.`,
+    sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
+    sadd:`${who(s)} adds a follower.`,
+    ferry:`${who(s)} lays a ferry.`,
+    fmove:`${who(s)} moves a ferry.`,
+    fkeep:`${who(s)} leaves the ferry.`,
+    mage:`${who(s)} ${m.w==='w'?'moves the witch.':'moves the mage.'}`,
+    stake:`${who(s)} takes a follower home.`,
+    house:`${who(s)} puts up a house.`,
+    gold:`${who(s)} lays a gold bar.`,
+    fly:`${who(s)} takes off with a glider.`,
+    land:`${who(s)} lands.`,
+    rob:`${who(s)} ${m.v!=null?'sends out the robber.':'keeps the robber.'}`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
-  if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
+  if(m.act==='gold'&&G&&m.k){const [gx,gy]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,gx*100+50,gy*100+50);placeOverlay()}
+  else if(m.act==='mage'&&G&&m.s>=0&&G.sk[m.s]!=null){const [mx,my]=unkey(G.sk[m.s]),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,mx*100+50,my*100+50);placeOverlay()}
+  else if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
+  else if(m.act==='keep'&&G&&m.yes&&G.cur&&G.cur.keepQ&&G.cur.keepQ[0]){const F=G.fd[G.cur.keepQ[0].r],k0=F&&F.tiles&&F.tiles[0];if(k0){const [kx,ky]=unkey(k0),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,kx*100+50,ky*100+50);placeOverlay()}}
+  else if((m.ac!=null||m.act==='capacro')&&G){const [ax,ay]=unkey(m.ac!=null?m.ac:m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
+  else if((m.act==='acro'||m.act==='pyr')&&G){const [ax,ay]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
+  else if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
   else if(m.act==='abbey'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100+50,m.y*100+50);placeOverlay()}
   else if(m.act==='cart'&&m.s>=0&&G){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay()}
   else if(['tower','top','captop'].includes(m.act)&&G){
@@ -381,8 +848,10 @@ function xpAI(m,s,end){
 
 // small crown / outlaw icons for the seat that holds them
 function xpHeld(i){
-  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)))return '';
+  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)&&!(G.ex&&G.ex.sp)&&!(G.ex&&G.ex.go)))return '';
   let h='';
+  if(G.ex&&G.ex.go&&P(i)&&P(i).bars!=null)h+=`<span class="xpheld" title="Gold bars" data-w="1">${xpSvg('gold')}<em>${P(i).bars}</em></span>`;
+  if(G.ex&&G.ex.sp&&P(i)){const p=P(i);h+=`<span class="xpheld" title="Bridges left" data-w="1">${xpSvg('bridge')}<em>${p.brg}</em></span><span class="xpheld" title="Keeps left" data-w="1">${xpSvg('keep')}<em>${p.kee}</em></span>`}
   if(G.kr){
     if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
     if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
@@ -411,14 +880,13 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
   const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].filter(v=>v[0]<=cap-o.people);
-  const rows=XPBOX.map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
+  const rows=XPBOX.filter(b=>!b.h).map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${esc(b.t)}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>`}).join('');
   $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>More players and boxes</h1>
     <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
     <p class="sub xpl">Computer rivals</p><div class="opts">${chips('rivals',rivalVals)}</div>
@@ -428,3 +896,81 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
   m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x;o[k]=!o[k];setupSave();showMore(card?card.scrollTop:top)});
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
+
+// ---------- the robbers, table side (switch ex.rb): the robber panel on step 'rob', and the masks in the seat strip ----------
+function robMasks(q){return G.pl.filter(o=>o.i!==q.i&&o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+// the teacher in a seat's score plate (switch sc): a small picture beside the robber masks
+function teachMark(q){return G.tea&&G.tea.at===q.i?`<span class="tchm" title="${esc(who(q.i))} has the teacher">${xpSvg('teacher')}</span>`:''}
+function robMasks(q){return G.pl.filter(o=>o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+// ---------- royal messages, table side (switch ex.ms): the message panel on step 'msg' ----------
+const MSG_SHORT={road:'smallest road',town:'smallest town',priory:'smallest priory',pen:'banners',kn:'knights',fa:'farmers',tile:'one more tile',one:'one follower'};
+const MSG_SAY={road:'Points of your smallest open road.',town:'Points of your smallest open town.',priory:'Points of your smallest open priory.',pen:'2 points for each banner in your towns.',kn:'2 points for each of your followers in towns.',fa:'2 points for each of your farmers.',tile:'Lay one more tile now.',one:'Score one follower alone. It comes home.'};
+function msgPanel(){
+  let p=$('#msgp');
+  if(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='msgp';p.setAttribute('role','group');p.setAttribute('aria-label','A royal message');document.body.appendChild(p)}
+  const s=sideToAct(),w=G.msgUp,pts=msgPts(w,s);
+  const take=w==='tile'?'Lay one more tile':w==='one'?'Choose a follower':`Take it: ${pts} points`;
+  p.innerHTML=`<h3 class="bzh">A royal message</h3><p class="bzl">${esc(MSG_SAY[w]||'')}</p><div class="bzbtns"><button type="button" class="bzb" data-do="1">${esc(take)}</button></div><div class="bzbtns"><button type="button" class="bzb" data-do="0">Take 2 points</button></div>`;
+  p.querySelector('[data-do="1"]').onclick=()=>performMove({act:'msg',do:1},s);
+  p.querySelector('[data-do="0"]').onclick=()=>performMove({act:'msg',do:0},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+function robPanel(){
+  let p=$('#robp');
+  if(!G||!G.ex||!G.ex.rb||G.step!=='rob'||G.over||UI.show||!myTurn('rob')){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='robp';p.setAttribute('role','group');p.setAttribute('aria-label','Robber');document.body.appendChild(p)}
+  const s=sideToAct(),vs=[...new Set(G.pl.filter(q=>q.i!==s).map(q=>q.score))].sort((a,b)=>a-b);
+  const btns=vs.map(v=>`<button type="button" class="rbb" data-v="${v}">${G.pl.filter(q=>q.i!==s&&q.score===v).map(q=>fi('meeple',q.i)).join('')}<span>at ${v} points</span></button>`).join('');
+  p.innerHTML=`<h3 class="bzh">Robber</h3><p class="bzl">Put your robber beside a rival. He takes half of their next points.</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
+  p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
+  p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+
+// ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
+function bazKey(){const b=G.baz;return [b.tiles.length,b.pick?1:0,b.who,b.bid,b.top,b.ask.join(','),Object.keys(b.own).length].join('|')}
+function bazPanel(){
+  let p=$('#baz');
+  if(!G||!G.ex||!G.ex.sp||G.step!=='baz'||!G.baz||G.over||UI.show){if(p)p.remove();return}
+  if(!p){p=document.createElement('div');p.id='baz';p.setAttribute('role','group');p.setAttribute('aria-label','The bazaar');document.body.appendChild(p)}
+  const b=G.baz,s=sideToAct(),mine=myTurn('baz'),multi=G.pl.filter(q=>q.human).length>1,nm=shortName(s),tk=bazKey();
+  if(UI.bazKey!==tk){UI.bazKey=tk;UI.bazB=b.pick==null?0:b.bid+1}
+  const lo=b.bid+1,hi=99,floor=b.pick==null?0:lo;
+  const top=b.top!=null?b.top:b.who,wh=who(top),lead=`${wh} ${wh==='You'?'bid':'bids'} ${b.bid}.`;
+  const tiles=b.tiles,cols=PHONE()?(tiles.length>4?3:Math.max(1,tiles.length)):Math.min(6,Math.max(1,tiles.length));
+  const owned=Object.keys(b.own).map(q=>`<span class="bzown">${tileSvg(b.own[q],0)}${fi('meeple',+q)}</span>`).join('');
+  const pts=mine?`<span class="bzpts">${multi?esc(nm)+' has':'You have'} ${P(s).score} points</span>`:'';
+  const rival=(UI.step&&UI.step.t)||`${nm} is choosing.`;
+  let art='',ctl='',line=rival;
+  if(b.pick==null){
+    if(UI.bazI==null||UI.bazI>=tiles.length)UI.bazI=0;
+    const nobid=!!(G.rules&&G.rules.nobid);
+    line=mine?(nobid?'Take a tile.':multi?`${nm}, pick a tile and say your bid.`:'Pick a tile and say your bid.'):rival;
+    if(mine){
+      art=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map((t,i)=>`<button type="button" class="bzt" data-i="${i}" aria-pressed="${i===UI.bazI}" aria-label="Tile ${i+1}">${tileSvg(t,0)}</button>`).join('')}</div>`;
+      ctl=nobid?`<div class="bzbtns"><button type="button" class="bzb pri" data-a="offer">Take this tile</button></div>`:`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="offer">Offer this tile</button></div>`;
+    }
+  }else{
+    const grid=`<div class="bzgrid" style="grid-template-columns:repeat(${cols},1fr)">${tiles.map(t=>`<span class="bzt off">${tileSvg(t,0)}</span>`).join('')}</div>`;
+    const up=`<div class="bzup">${tileSvg(b.pick.t,0)}</div>`;
+    if(b.ask.length){
+      line=mine?`${lead} ${multi?esc(nm)+', bid more, or pass.':'Bid more, or pass.'}`:rival;
+      if(mine){UI.bazB=Math.min(hi,Math.max(lo,UI.bazB));
+        art=up+grid;
+        ctl=`<div class="bzrow"><button type="button" class="bzb" data-d="-1" aria-label="Less">&minus;</button><b class="bzn">${UI.bazB}</b><button type="button" class="bzb" data-d="1" aria-label="More">+</button>${pts}</div><div class="bzbtns"><button type="button" class="bzb pri" data-a="bid">Bid ${UI.bazB}</button><button type="button" class="bzb" data-a="nobid">Pass</button></div>`}
+    }else{
+      line=mine?`${lead}${multi?' '+esc(nm)+', keep it or sell it.':''}`:rival;
+      if(mine){art=up+grid;
+        ctl=`<div class="bzbtns"><button type="button" class="bzb pri" data-a="take">Keep it: pay ${b.bid}</button><button type="button" class="bzb" data-a="sell">Sell it: get ${b.bid}</button></div>`}
+    }
+  }
+  p.innerHTML=`<h2 class="bzh">The bazaar</h2>${owned?`<div class="bzowned">${owned}</div>`:''}${art}<p class="bzl">${esc(line)}</p>${ctl}`;
+  const act=m=>{if(!UI.moved)performMove(m,s)};
+  p.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{UI.bazI=+e.dataset.i;sfx('click');bazPanel()});
+  p.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{UI.bazB=Math.min(hi,Math.max(floor,UI.bazB+ +e.dataset.d));sfx('click');bazPanel()});
+  p.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;
+    if(a==='offer')act({act:'pick',i:UI.bazI,b:G.rules&&G.rules.nobid?0:UI.bazB});
+    else if(a==='bid')act({act:'bid',b:UI.bazB});
+    else act({act:a})});
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;
+  p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px';
+}

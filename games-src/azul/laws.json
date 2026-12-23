@@ -1,0 +1,37 @@
+{
+ "slug": "sunglaze",
+ "commit": "468438a2",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 330,
+   "far": 1,
+   "worst": 727,
+   "jumps": 51,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 197,
+   "far": 5,
+   "worst": 440,
+   "jumps": 49,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0
+ },
+ "emptyTouch": 8.6,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 0,
+  "easy": 0,
+  "hint": 35,
+  "empty": 3,
+  "decisions": 1509
+ }
+}

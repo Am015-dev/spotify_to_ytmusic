@@ -8,8 +8,8 @@ function rowCard(id, attr) { var u = UPG[id]; return '<button class="upc" ' + (a
 var BOXES = { 1: ['Rain', 'water, deep cooling'], 2: ['Tunnels', 'dark road, draft'], 3: ['Gravel', 'stones, slipstream again'] };
 function boxOn(b) { return !b || (UI.set.exp || []).indexOf(b) >= 0; }
 function maxCars() { return 6 + (UI.set.exp || []).length; }
-function boxHtml() { return '<div class="lbl">Added boxes: 2 circuits, a car, cards, a season each</div><div class="seg">' + Object.keys(BOXES).map(function (b) { var on = boxOn(+b); return '<button data-box="' + b + '"' + (on ? ' class="on"' : '') + ' aria-pressed="' + on + '">' + BOXES[b][0] + '<small>' + BOXES[b][1] + '</small></button>'; }).join('') + '</div>'; }
-function wireBoxes(again) { document.querySelectorAll('[data-box]').forEach(function (e) { e.onclick = function () { var b = +e.dataset.box, a = UI.set.exp || []; UI.set.exp = (boxOn(b) ? a.filter(function (x) { return x !== b; }) : a.concat(b)).sort(); boxFix(); setSave(); again(); }; }); }
+function boxHtml() { var a = UI.set.exp || [], n = a.length; return '<p class="xline"><b>' + (n ? 'With ' + plural(n, 'extra') + ': ' + andList(a.map(function (b) { return BOXES[b][0]; })) + '.' : 'The base box only.') + '</b></p><div class="seg"><button data-boxes="0"' + (n ? '' : ' class="on"') + ' aria-pressed="' + !n + '">Base box only</button><button data-boxes="1"' + (n === 3 ? ' class="on"' : '') + ' aria-pressed="' + (n === 3) + '">All extras</button></div>' + '<div class="lbl">Added boxes: 2 circuits, a car, cards, a season each</div><div class="seg">' + Object.keys(BOXES).map(function (b) { var on = boxOn(+b); return '<button data-box="' + b + '"' + (on ? ' class="on"' : '') + ' aria-pressed="' + on + '">' + BOXES[b][0] + '<small>' + BOXES[b][1] + '</small></button>'; }).join('') + '</div>'; }
+function wireBoxes(again) { document.querySelectorAll('[data-boxes]').forEach(function (e) { e.onclick = function () { UI.set.exp = +e.dataset.boxes ? [1, 2, 3] : []; boxFix(); setSave(); again(); }; }); document.querySelectorAll('[data-box]').forEach(function (e) { e.onclick = function () { var b = +e.dataset.box, a = UI.set.exp || []; UI.set.exp = (boxOn(b) ? a.filter(function (x) { return x !== b; }) : a.concat(b)).sort(); boxFix(); setSave(); again(); }; }); }
 function boxFix() {   /* a box is off: nothing of it may stay chosen */
   var s = UI.set; s.exp = (Array.isArray(s.exp) ? s.exp : []).filter(function (b, i, a) { return BOXES[b] && a.indexOf(b) === i; }); [s, s.f].forEach(function (q) { var d = TRACKDEFS[q.track]; if (!d || (d.exp && !boxOn(d.exp))) { q.track = 'canyon'; q.laps = 0; } }); if (+s.sea > 3 && !boxOn(s.sea - 3)) s.sea = 1;
 }
@@ -25,11 +25,16 @@ function lot(ids, at) { return '<div class="lot">' + ids.map(function (u) { retu
 function condHtml() {
   var h = '', e = G.event && EVENTS.filter(function (x) { return x.id === G.event; })[0], w = G.weather && WEATHERS[G.weather], tk = T(G);
   if (e) h += '<li><b>' + esc(e.name) + '.</b> ' + esc(e.txt) + '</li>';
-  h += roadHtml(); if (G.press.length) h += '<li><b>Press at corner ' + G.press.map(function (p) { return tk.list.map(function (q) { return q.idx; }).indexOf(p) + 1; }).join(' and ') + '.</b> ' + (e && e.fx.pressslow ? 'Cross it slower than its limit: you get a sponsor card.' : 'Cross it by slipstream, or 2 or more above its limit, without a spin: you get ' + (e && e.fx.press2 ? '2 sponsor cards.' : 'a sponsor card.')) + '</li>';
+  h += roadHtml(); if (G.press.length) h += '<li><b>Press at corner ' + G.press.map(function (p) { return cornerName(tk.list.map(function (q) { return q.idx; }).indexOf(p)); }).join(' and ') + '.</b> ' + (e && e.fx.pressslow ? 'Cross it slower than its limit: you get a sponsor card.' : 'Cross it by slipstream, or 2 or more above its limit, without a spin: you get ' + (e && e.fx.press2 ? '2 sponsor cards.' : 'a sponsor card.')) + '</li>';
   if (w) h += '<li><b>' + esc(w.name) + '.</b> ' + esc(w.txt) + (G.roads && Object.keys(G.roads).some(function (k) { return G.roads[k] === 'sky'; }) ? ' In a Weather Zone: ' + zoneTxt() : '') + '</li>';
-  if (G.roads) h += tk.list.map(function (q, k) { var r = ROADS[G.roads[q.idx]], ch = (TRACKDEFS[G.track].chic || []).filter(function (z) { return z[0] === k || z[1] === k; })[0]; if (!r || (ch && ch[1] === k && !r.sector)) return ''; if (ch && !r.sector) k = k + 1 + ' and ' + (k + 1); return '<li><b>' + (r.sector ? 'After corner ' : 'Corner ') + (k + 1) + (r.lim ? '' : ' (limit ' + climit(G, q.limit) + ')') + ': ' + esc(r.name) + '.</b> ' + (r.lim ? 'Limit ' + (climit(G, q.limit) + r.lim) + ' instead of ' + climit(G, q.limit) + '.' : esc(r.txt)) + '</li>'; }).join('');
+  if (G.roads) h += tk.list.map(function (q, k) { var r = ROADS[G.roads[q.idx]], ch = (TRACKDEFS[G.track].chic || []).filter(function (z) { return z[0] === k || z[1] === k; })[0]; if (!r || (ch && ch[1] === k && !r.sector)) return ''; var nm = ch && !r.sector ? cornerName(ch[0]) + ' and ' + cornerName(ch[1]) : cornerName(k); return '<li><b>' + (r.sector ? 'After corner ' : nm.length > 1 ? 'Corners ' : 'Corner ') + nm + (r.lim ? '' : ' (limit ' + climit(G, q.limit) + ')') + ': ' + esc(r.name) + '.</b> ' + (r.lim ? 'Limit ' + (climit(G, q.limit) + r.lim) + ' instead of ' + climit(G, q.limit) + '.' : esc(r.txt)) + '</li>'; }).join('');
   if (G.leg) h += '<li><b>Automated rivals.</b> One card a round moves them all. Past the yellow line they take the corner: its limit plus 0 to 3. Before the line they drive up to it. They never pay heat and never slipstream.</li>';
   return '<ul class="cond">' + h + '</ul>';
+}
+function condBrief() {   /* beside the garage: one line, and all of it when touched. The signs explain themselves on the road */
+  var w = G.weather && WEATHERS[G.weather], at = G.roads ? T(G).list.map(function (q, k) { return G.roads[q.idx] ? cornerName(k) : ''; }).filter(Boolean) : [];
+  var t = [w ? esc(w.name) : '', at.length ? 'road signs at corner' + (at.length > 1 ? 's ' : ' ') + andList(at) : ''].filter(Boolean).join(', ');
+  return '<details class="more"><summary>This race' + (t ? ': ' + t : '') + '</summary>' + condHtml() + '</details>';
 }
 function zoneTxt() { return Object.keys(WEATHERS[G.weather].zone).map(function (z) { return ZONETXT[z]; }).join(' '); }
 function raceInfo() {
@@ -57,7 +62,7 @@ function garageSheet(done, note) {
     }; return paint();
   }
   sheet('<h2>' + who + 'Garage, pick ' + (g.round + 1) + ' of ' + g.rounds + '</h2><p>' + (g.round % 2 ? 'The front of the grid picks first.' : 'The back of the grid picks first.') + ' Your card goes into your deck.</p>' + (note ? '<p class="took">' + esc(note) + '.</p>' : '') + lot(g.market, 'data-u') +
-    (c.upg.length ? '<h3>You have</h3><p>' + c.upg.map(function (u) { return esc(UPG[u].name) + ' (' + esc(UPG[u].txt) + ')'; }).join('<br>') + '</p>' : '') + '<h3>This race</h3>' + condHtml() + '<div class="col"><button class="btn" id="wordB">What the cards say</button></div>', true);
+    (c.upg.length ? '<h3>You have</h3><p>' + c.upg.map(function (u) { return esc(UPG[u].name) + ' (' + esc(UPG[u].txt) + ')'; }).join('<br>') + '</p>' : '') + condBrief() + '<div class="col"><button class="btn" id="wordB">What the cards say</button></div>', true);
   $('#wordB').onclick = function () { words(function () { garageSheet(done, note); }); };
   document.querySelectorAll('.upc[data-u]').forEach(function (b) { b.onclick = function () { sfx('card'); garagePick(G, c.i, b.dataset.u); next(); }; });
 }
@@ -81,22 +86,24 @@ function fullMap() {
 function roadSay(k) { if (k === 'press') return say('The press: cross by slipstream or 2 over the limit, get a sponsor card.'); var id = G.roads[k]; say(ROADS[id].name + ': ' + (id === 'sky' ? WEATHERS[G.weather] ? WEATHERS[G.weather].name + '. ' + zoneTxt() : ROADS[id].txt : ROADS[id].txt)); }
 
 /* ---------- my questions: a row of buttons over the dashboard ---------- */
-function strip(list, end) {   /* list: [{id, t, s (small), cls}]; end: text and small text of the button on the dashboard, or null. Resolves with the id, or 'end' */
-  UI.asking = true; var box = $('#react'); if (!box) { $('#foot').insertAdjacentHTML('beforeend', '<div id="react" role="group" aria-label="Your choices"></div>'); box = $('#react'); }
-  box.innerHTML = list.map(function (b) { return '<button class="btn ' + (b.cls || '') + '" data-id="' + b.id + '"' + (b.off ? ' disabled' : '') + '>' + esc(b.t) + (b.s ? '<small>' + esc(b.s) + '</small>' : '') + '</button>'; }).join(''); box.hidden = !list.length; $('#game').classList.add('asks');
-  drawMat({ acts: end ? '<button class="btn go" id="endB">' + end[0] + (end[1] ? '<small>' + end[1] + '</small>' : '') + '</button>' : '' }); drawHand(); $('#msg').style.setProperty('--up', box.hidden ? '0px' : box.offsetHeight + 8 + 'px');
-  return new Promise(function (res) { var fin = function (x) { box.innerHTML = ''; box.hidden = true; $('#game').classList.remove('asks'); $('#msg').style.removeProperty('--up'); ghost(null); setTags([]); drawMat({ acts: '' }); res(x); }; box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { sfx('card'); fin(b.dataset.id); }; }); if ($('#endB')) $('#endB').onclick = function () { fin('end'); }; });
+function strip(list, ends) {   /* one row of equal buttons beside the line. list: [{id, t, s (small), cls}]; ends: the ways to finish [{id, t, s}], the first one is #endB. Resolves with the id */
+  UI.asking = true; var box = $('#react'); $('#game').classList.add('asks'); drawMat({ acts: '' }); drawHand();
+  box.innerHTML = list.concat(ends || []).map(function (b) { return '<button class="btn ' + (b.cls || '') + '"' + (ends && b === ends[0] ? ' id="endB"' : '') + ' data-id="' + b.id + '"' + (b.off ? ' disabled' : '') + '>' + esc(b.t) + (b.s ? '<small>' + esc(b.s) + '</small>' : '') + '</button>'; }).join(''); box.hidden = false;
+  return new Promise(function (res) { box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { sfx('card'); box.innerHTML = ''; box.hidden = true; $('#game').classList.remove('asks'); ghost(null); setTags([]); drawMat({ acts: '' }); res(b.dataset.id); }; }); });
 }
 function draftCost(c, n) { var q = c.pl2, o = outcome(c, q.from, c.pos + n, q.speed, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no speed, no heat'; return o; }
 function costAt(c, add) { var q = c.pl2, L = landing(G, c, c.pos + add), o = outcome(c, q.from, L, q.speed + add, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no heat'; return o; }
 function situation(c) {   /* what this turn has done so far and what it costs now. Only the facts, never advice */
-  var q = c.pl2, o = costAt(c, 0), ks = o.ks, S = 'Speed ' + q.speed + '. ', left = c.eng - q.heat, lim = function (k) { return k.limit + q.lim; };
+  var q = c.pl2, o = costAt(c, 0), ks = o.ks, left = c.eng - q.heat, tail = left + ' heat in the engine.';
   var need = function (k) { var n = Math.max(0, q.speed - k.limit - q.lim); return n ? n + k.over : 0; };
-  if (!ks.length && c.pos >= total(G)) return S + 'Over the finish line.';
-  var nc = nextCorner(c.pos); if (!ks.length) return S + (c.pos + nc.d > total(G) ? total(G) - c.pos + ' to the finish line. ' : 'Next: limit ' + (nc.limit + q.lim) + ' in ' + plural(nc.d, 'space') + '. ') + c.eng + ' heat in the engine.';
-  var tot = o.paid + (o.spin ? need(o.spin) : 0), pay = tot ? tot + ' heat to pay' : 'nothing to pay', tail = o.spin ? ', you have ' + left + '.' : (ks.length === 1 ? '. ' + c.eng + ' in the engine.' : '.');
-  if (ks.length > 1) return S + 'Limits ' + andList(ks.map(function (k) { return String(lim(k)); })) + ': ' + pay + tail;
-  return S + 'Limit ' + lim(ks[0]) + ': ' + pay + tail;
+  if (!ks.length) { var nc = nextCorner(c.pos); return (c.pos >= total(G) ? 'You are over the finish line.' : c.pos + nc.d > total(G) ? 'The finish line is ' + (total(G) - c.pos) + ' ahead. ' : 'Limit ' + (nc.limit + q.lim) + ' is ' + plural(nc.d, 'space') + ' ahead. ') + (c.pos >= total(G) ? '' : tail); }
+  var tot = o.paid + (o.spin ? need(o.spin) : 0);
+  return 'Limit ' + andList(ks.map(function (k) { return String(k.limit + q.lim); })) + ' at speed ' + q.speed + ': ' + (tot ? tot + ' heat to pay, you have ' + left + '.' : 'nothing to pay. ' + tail);
+}
+var VERB = { heat: 'pay for your cards', scrap: 'scrap', ice: 'deep cool', calm: 'drop stress', dig: 'salvage', boost: 'boost', draft: 'draft', adr: 'go 1 further', adrcool: 'cool 1 heat', gas: 'full gas' };
+function choices(list) {   /* the line begins with what I can do */
+  var v = []; list.forEach(function (b) { var t = b.id === 'cool' ? b.t.toLowerCase() + ' heat' : b.id.slice(0, 3) === 'now' ? 'play a card' : VERB[b.id]; if (v.indexOf(t) < 0) v.push(t); });
+  var t = v.join(', ') + ' or finish. '; return t.charAt(0).toUpperCase() + t.slice(1);
 }
 async function fullAsk() {
   var p = G.pend, c = G.cars[p.car], id, o, now;
@@ -106,33 +113,34 @@ async function fullAsk() {
     say(UPG[p.id].name + ': choose the speed. The rest makes ' + p.speed + '.'); id = await strip(p.vals.map(function (v) { o = valCost(c, v); return { id: v, t: 'Speed ' + (p.speed + v), s: o.txt, cls: o.spin ? 'warnb' : '' }; }), null); return fullValue(G, +id);
   }
   if (p.t === 'slip') {   /* only asked when it is possible; every length is offered, also the ones that would spin */
-    if (UI.stage && UI.stage.hide.slip) return fullSlip(G, 0);
     var far = p.opts[p.opts.length - 1], fo = outcome(c, p.from, far.L, p.speed, p.lim, c.eng, ''), so = costAt(c, 0);
-    ghost({ i: c.i, from: p.L0, to: far.L }); setTags(fo.ks.length ? fo.tags : []); peek(p.L0, far.L); say(situation(c), so.spin || so.paid ? 'warn' : '');
-    id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : 'free' }; }), ['Stay']); return fullSlip(G, id === 'end' ? 0 : +id);
+    ghost({ i: c.i, from: p.L0, to: far.L }); setTags(fo.ks.length ? fo.tags : []); peek(p.L0, far.L); var ld = G.cars.filter(function (o) { return o.i !== c.i && !gone(G, o) && (o.pos === p.L0 || o.pos === p.L0 + 1); })[0], more = fo.paid - so.paid, n1 = far.L - p.L0;
+    say((ld ? 'You are ' + (ld.pos === p.L0 ? 'beside ' : 'behind ') + nameOf(ld.i) : 'You are in a slipstream') + ': go ' + (p.opts.length > 1 ? 'up to ' : '') + plural(n1, 'space') + ' further ' + (fo.spin ? 'and spin' : more > 0 ? 'for ' + more + ' heat more' : 'for nothing') + ', or stay.', fo.spin || more > 0 ? 'warn' : '');
+    id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : 'free' }; }), [{ id: 'end', t: 'Stay', s: 'where you are' }]); return fullSlip(G, id === 'end' ? 0 : +id);
   }
-  if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : UPG[upgId(p.cards[0])].name + ' may come straight back to your hand.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, ['Discard']); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
+  if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : UPG[upgId(p.cards[0])].name + ' may come straight back to your hand.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, [{ id: 'end', t: 'Discard' }]); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
   /* reactions, in any order. The button on the dashboard does what is still open (cool, pay, scrap, throw stress away) and drives on */
-  var q = c.pl2, has = function (k) { return p.opts.filter(function (y) { return y.id === k; })[0]; }, list = [], hd = UI.stage ? UI.stage.hide : {}, o2;
+  var q = c.pl2, has = function (k) { return p.opts.filter(function (y) { return y.id === k; })[0]; }, list = [], o2;
   p.opts.forEach(function (y) {
     if (y.id === 'heat') list.push({ id: 'heat', t: 'Pay ' + y.n + ' heat', s: y.ok ? 'for your cards' : 'cool first', off: !y.ok });
     if (y.id === 'scrap') list.push({ id: 'scrap', t: 'Scrap ' + y.n, s: 'from your deck' });
-    if (y.id === 'cool' && !hd.heat) list.push({ id: 'cool', t: 'Cool ' + y.n, s: 'gear ' + c.gear });
+    if (y.id === 'cool') list.push({ id: 'cool', t: 'Cool ' + y.n, s: 'gear ' + c.gear });
     if (y.id === 'calm') list.push({ id: 'calm', t: 'Drop ' + y.n + ' stress' });
     if (y.id === 'dig') list.push({ id: 'dig', t: 'Salvage ' + y.n, s: 'from your discard' });
     if (y.id === 'ice') list.push({ id: 'ice', t: 'Deep cool ' + y.n, s: 'from your discard' });
     if (y.id === 'draft') { o2 = draftCost(c, y.n); list.push({ id: 'draft', t: 'Draft ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
-    if (y.id === 'boost' && !hd.boost) list.push({ id: 'boost', t: 'Boost', s: (y.n ? '1 heat' : 'free') + ', +1 to 4' });
-    if (y.id === 'adr') list.push({ id: 'adr', t: '1 further', s: 'last car, +1 speed' });
-    if (y.id === 'adrcool' && !hd.heat) list.push({ id: 'adrcool', t: 'Cool 1', s: 'last car' });
+    if (y.id === 'boost') list.push({ id: 'boost', t: 'Boost', s: (y.n ? '1 heat' : 'free') + ', +1 to 4' });
+    if (y.id === 'adr') list.push({ id: 'adr', t: '1 further', s: '+1 speed' });
+    if (y.id === 'adrcool') list.push({ id: 'adrcool', t: 'Cool 1', s: 'last car' });
     if (y.id === 'gas') { o2 = costAt(c, y.n); list.push({ id: 'gas', t: 'Full gas: +' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
     if (y.id === 'now') { o2 = costAt(c, y.n); list.push({ id: 'now' + y.j, t: 'Play ' + UPG[upgId(y.card)].name + ' ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
   });
   if (!list.length) return fullDo(G, 'end'); now = costAt(c, 0); ghost(null); setTags(now.ks.length ? now.tags : []);
   var seq = ['heat', 'scrap', 'cool', 'ice', 'calm', 'dig', 'boost', 'draft', 'adr', 'adrcool']; list.sort(function (x, y) { return (seq.indexOf(x.id) + 1 || 99) - (seq.indexOf(y.id) + 1 || 99); });
-  say(situation(c), now.spin || now.paid ? 'warn' : '');
-  var open = list.some(function (b) { return b.id === 'cool' || b.id === 'adrcool' || b.id === 'ice'; });
-  id = await strip(list, ['Done', open ? 'without cooling' : '']);
+  say(choices(list) + situation(c), now.spin || now.paid ? 'warn' : '');
+  var swap = c.hand.some(function (x) { return x !== 'H' && x !== 'X'; }) && c.pos < total(G);   /* keeping every card is said with Finish, not in a question of its own */
+  id = await strip(list, [{ id: 'end', t: 'Finish', s: swap ? 'keep cards' : '' }].concat(swap ? [{ id: 'swap', t: 'Finish', s: 'change cards' }] : []));
+  if (id === 'end' || id === 'swap') { UI.keepAll = id === 'end' && swap; id = 'end'; }
   if (id === 'end') {   /* Done: the musts (heat, scrap of garage cards) first, then drive on. Cooling is never done here */
     var ev = [], r;
     while (G.pend && G.pend.t === 'react' && G.pend.car === c.i) { var nx = ['heat', 'scrap'].filter(function (k) { return G.pend.opts.some(function (y) { return y.id === k && y.ok; }); })[0]; r = fullDo(G, nx || 'end'); if (typeof r === 'string') break; ev = ev.concat(r); if (!nx) break; }

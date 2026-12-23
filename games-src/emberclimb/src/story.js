@@ -67,7 +67,7 @@ window.EC_STORY = {
       map: 'Ringed stones are your next rooms. Tap one.',
       intent: 'Its plan, and what it costs you if you end now.',
       energy: 'Three embers a turn. A card costs its corner number.',
-      attack: 'Lift an attack, then tap the foe.',
+      attack: 'Tap an attack, then tap the foe.',
       block: 'Block stops that hit. It is gone next turn.',
       endturn: 'No embers left for a card? End your turn.',
       target: 'Several foes: which one falls first is your choice.',
