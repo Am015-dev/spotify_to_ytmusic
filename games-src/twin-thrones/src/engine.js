@@ -284,7 +284,7 @@ var TT = (typeof TT !== 'undefined') ? TT : {};
       G.pend.shift(); X.Q[q.k].f(G, q, m.v); endMoveAfterPend(G); return G;
     }
     if (m.t === 'lead') { G.lastTaker = p; endMove(G, X.lead(G, m)); return G; }
-    if (m.t === 'plot') { if (!X.plotMoves(G, p).some(function (x) { return x.id === m.id; })) throw new Error('bad plot'); G.mid = 1; G.plotted = 1; X.trigger(G, p, m.id); finishTurn(G); return G; }   // on top of the turn
+    if (m.t === 'plot') { if (!X.plotMoves(G, p).some(function (x) { return x.id === m.id; })) throw new Error('bad plot'); G.mid = 1; G.plotted = 1; G.lastTaker = p; X.trigger(G, p, m.id); finishTurn(G); return G; }   // on top of the turn
     if (m.t === 'prep') { G.lastTaker = p; X.prep(G, p, m.i, m.id); endMove(G, false); return G; }
     if (m.t === 'god') { G.lastTaker = p; X.callGod(G, p, m); endMove(G, false); return G; }
     // board moves

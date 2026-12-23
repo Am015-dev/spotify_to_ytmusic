@@ -75,6 +75,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case 'snd':toggleSound();renderSettings();return;
   case 'mus':toggleMusic();renderSettings();return;
   case 'speed':UI.speed=+b.dataset.v;saveSettings();renderSettings();return;
+  case 'why':UI.why=!!+b.dataset.v;saveSettings();renderSettings();return;
   case 'newgame':GX.close();showStart();return;
   case 'restart':GX.close();if(UI.camp){const d=UI.camp;campStart(d)}else if(UI.lastSetup)startJob(UI.lastSetup);return;
   case 'job':UI.setup.job=+b.dataset.n;fixSetup();renderStart();sfx('select');return;

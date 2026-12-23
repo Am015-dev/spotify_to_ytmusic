@@ -247,4 +247,4 @@ const READYS=[[{n:'First wing',sq:READY[0]},{n:'New wing',sq:wing(['corinne','br
   [{n:'First wing',sq:READY[1]},{n:'New wing',sq:wing(['murk','sidle','omend','slide'])},{n:'Heavy wing',sq:wing(['sten','ysolde','omend','slide'])}],
   [{n:'First wing',sq:READY[2]},{n:'Heavy wing',sq:wing(['edda','jory','orla','pip'])}]];
 const sqIn=(sq,ex)=>sq.every(e=>[PILOTS[e.p],...e.u.map(u=>UPGRADES[u])].every(c=>!c.ex||ex[c.ex]));
-function readySquad(f,fac,ex,seed){const n=[1,2].filter(i=>fac.every(g=>{const l=READYS[g];return sqIn(l[i%l.length].sq,ex)})),l=READYS[f];return l[n.length?n[(seed>>>4)%n.length]%l.length:0].sq}
+function readySquad(f,fac,ex,seed){const n=[1,2].filter(i=>fac.every(g=>{const l=READYS[g];return sqIn(l[i%l.length].sq,ex)})).concat(Object.keys(READYX).filter(b=>ex[b]&&fac.every(g=>sqIn(READYX[b][g],ex)))),l=READYS[f];if(!n.length)return l[0].sq;const i=n[(seed>>>4)%n.length];return READYX[i]?READYX[i][f]:l[i%l.length].sq}

@@ -206,6 +206,17 @@ const PAGES=[
   ['row',X('uprising'),'Its card','Lose a Clash where it stands, and its card comes to your hand. Strength 13.'],
   ['row',X('gathering'),'Win with it','Card and piece in the same region, and you win: 1 Influence and 1 Lore more.'],
   ['line','In Winter the card goes back, unless it is still in your hand.']],size:[56,64]},
+ {id:'table',title:'The Long Table',blocks:[
+  ['line','For 3 or 4 players. After the bids everybody may talk: twice each, in turn order.'],
+  ['row',H('hand'),'Trade','Influence, Lore, Supporters, hand cards, Site cards, Tactics, Kingdom Cards, the Favour, markers, charms, deal cards. It happens at once.'],
+  ['row',H('star'),'Pay for a promise','Your partner does not claim a place this round. Who breaks a promise loses a deal card to you.'],
+  ['row',H('swords'),'Alliance','Until the next table your Strength counts together. One of you takes the reward. You never remove each other\'s cards.']],size:[52,60]},
+ {id:'deals',title:'Deal cards',blocks:[
+  ['line','Everybody starts with two. A promise or an alliance uses one for this round.'],
+  ['line','At the end of the game they count:'],
+  ['line','None: 6 Influence less. One: 3 less. Two: nothing. Three: 3 more. Four or more: 6 more.'],
+  ['line','A card you get from another faction is your <b>Ally</b> for the rest of the game.'],
+  ['note','Our own reading: a promise is always about one place and one round, so the game can check it.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Every place, Council, faction card and Kingdom Card has the published function and numbers.'],
   ['line','The names, sentences and pictures are our own.'],

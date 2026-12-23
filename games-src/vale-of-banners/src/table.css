@@ -308,3 +308,18 @@ body:has(#start:not([hidden])) :is(.gx-drawer.on,.gx-scrim.on){z-index:70}
 .tcard .btn small{display:block;font-size:14px;font-weight:600}
 @media (max-width:1800px),(max-height:900px){.sideon .road8{height:44px}}
 .tbon.side{right:auto;top:auto;flex-direction:column;align-items:flex-start;gap:3px;font-size:14px}
+
+.estdeal{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}#start .estdeal .btn{min-height:44px;padding:4px 8px;margin:0}.bxtwo{margin:0}
+@media (min-width:1000px),(orientation:landscape) and (max-height:520px){#start .boxc{width:min(860px,100%)}.boxc .boxlist{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;align-content:start}.boxc .boxr.sub{margin-left:0;padding-left:26px}}
+@media (orientation:landscape) and (max-height:520px){#start .boxc{gap:4px;padding:8px 16px}.boxc h1,.boxc p{margin:0}.boxc .boxlist{max-height:none;overflow:visible;margin:4px 0}.boxc #bxOk{position:sticky;bottom:0;flex:none;min-height:46px}}
+@media (orientation:landscape) and (max-height:520px){.boxc .boxr{scroll-margin-bottom:64px}}
+/* a phone on its side with crests: a stall is 75 px wide, so the crest shrinks, the rivals' small dice go and the crates hang at the corner of the stall */
+@media (max-height:560px){.land .tiny .sth .crb{min-width:22px;min-height:22px;width:22px;height:22px;padding:0;margin:0;position:relative}.land .tiny .sth .crb::after{content:'';position:absolute;inset:-6px -4px}.land .tiny .sth .crst{width:22px!important;height:22px!important}.land .tiny .stall:has(.crb){position:relative}.land .tiny .stall:has(.crb) .md{display:none}
+.land .tiny .stall:has(.crb) .stgoods{position:absolute;right:0;bottom:0;padding:0;z-index:4;pointer-events:none}.land .tiny .stall:has(.crb) .stgoods.glow{pointer-events:auto}}
+.block.tiny.sq .stall:not(.lane) .sttiles{display:grid;grid-template-columns:repeat(2,auto);gap:0 4px;justify-content:center;align-content:center}.block.tiny.sq .stall:not(.lane) .sth{min-height:22px}.block.tiny.sq .stall:not(.lane) .tilebtn+.tilebtn{margin:0}
+.block.tiny.sq .sth .crb,.block.tiny.sq .sth .crst{width:18px!important;height:18px!important;min-width:18px;min-height:18px}
+.block.tiny.sq .lane{display:flex;flex-direction:row;align-items:center}.block.tiny.sq .lane .sth{align-self:center;flex:none}.block.tiny.sq .lane .sttiles{flex:1;display:grid;grid-template-columns:repeat(5,auto);gap:0 3px;justify-content:center}
+/* laptop, three or four players: the tiles of a stall lie in two rows; with crests the sign over them is packed closer */
+.block.sq2 .stall:not(.lane) .sttiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px;justify-items:center;align-content:space-evenly}
+.block.sq2 .stall:not(.lane):has(.crb) .sth{gap:3px;padding:0 3px}.block.sq2 .sth .crb{min-width:28px;min-height:36px;width:28px;padding:0;margin:0}.block.sq2 .sth .crst{width:28px!important;height:28px!important}.block.sq2 .stall:has(.crb) .md{width:20px;height:20px;font-size:14px}.block.sq2 .stall:has(.crb) .stgoods{padding:0}.block.sq2 .stall:has(.crb) .stgoods .crate+.crate{margin-left:-18px}
+.block.nolab .stall:not(.lane) .tlab{display:none}.block.nolab .stall:not(.lane) .tilebtn{min-height:0;min-width:0;padding:0}.block.nolab .stall:has(.crb) :is(.pip,.wdie){width:22px;height:22px;font-size:15px}.block.nolab .sth .crb,.block.nolab .sth .crst{width:22px!important;height:22px!important;min-width:22px;min-height:22px}.block.nolab .stall:not(.lane) .sth{min-height:26px}.block.nolab .stall:has(.crb) .crate{width:22px;height:22px}

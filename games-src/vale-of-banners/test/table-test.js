@@ -14,7 +14,7 @@ async function run(b, mode, size) {
     const at = await p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y); return { x, y, ok: !!u && (u === e || e.contains(u)), by: u && (u.id || u.className) }; }, sel);
     if (!at) return note('not there: ' + sel); if (!at.ok) note(sel.replace(/\d+/g, 'N') + ' covered by ' + at.by); await p.touchscreen.tap(at.x, at.y);
   };
-  await tap(mode === 'first' ? '#tutB' : '#quickB'); if (mode === 'full') await tap('#goB');
+  await p.evaluate(() => { BOXSET = {}; });   /* the plain table: base box only */ await tap(mode === 'first' ? '#tutB' : '#quickB'); if (mode === 'full') await tap('#goB');
   let touches = 0, quiet = 0, end = false, size0 = null, seen = 0;   /* the first looks still see turbo's 1 ms transitions */ const t0 = Date.now();
   while (Date.now() - t0 < 110000 && quiet < 400) {
     const c = await p.evaluate(() => {
