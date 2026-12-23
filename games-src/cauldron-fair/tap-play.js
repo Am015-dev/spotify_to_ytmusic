@@ -53,7 +53,7 @@ async function play(browser, name, mode) {
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
   p.on('pageerror', e => errs.push(name + ' pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load/.test(m.text())) errs.push(name + ' console ' + m.text().slice(0, 160)); });
   await p.goto('https://gns.test/?phone=1'); await sleep(900); await p.evaluate(m => { try { localStorage.clear(); } catch (e) { } window.__tapmode = m; }, mode);
-  if (process.env.BOX) await p.evaluate(b => { setAunts(optObj(), b !== 'still'); setStill(optObj(), b !== 'aunts'); optObj().sets = b === 'aunts' ? 6 : 'random'; if (b !== 'still') setNp(3); renderStart(); }, process.env.BOX);   // BOX=aunts|still|both: the added boxes on
+  if (process.env.BOX) await p.evaluate(b => { const on = k => b === 'both' || b === 'all' || b === k ? 1 : 0; setAunts(optObj(), on('aunts')); setStill(optObj(), on('still')); setRack(optObj(), b === 'rack' || b === 'all' ? 1 : 0); if (b !== 'base') optObj().sets = b === 'aunts' ? 6 : 'random'; if (on('aunts')) setNp(3); renderStart(); }, process.env.BOX);   // BOX=aunts|still|both: the added boxes on
   const first = '[data-a=play]';
   const box = await p.locator(first).first().boundingBox(); await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); await sleep(700);
   let over = false, idle = 0, log = [];

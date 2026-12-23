@@ -51,10 +51,10 @@ function startX() {
   if (G.way) h += '<p class="g1">Five joined tiles of a land let you set a waymark.</p>'; if (G.x && G.x.quick) h += '<p class="g1">15 turns. Between them you lay your five own pairs.</p>'; return h;
 }
 // ---- set-up switches. Every finished box is on from the first visit (XV: a stored set-up of an older version gets them once)
-var XV = 2, XALL = { promo: 1, tiles: 1, cards: 1, way: 1, far: 1 };
-var XSW = [['promo', 'Rare Visitors', 'One more card for salmon, hawk and fox.'], ['cards', 'New animal cards', 'Three harder cards for every animal.'], ['tiles', 'New tiles', '45 more tiles, some with three lands. Up to 6 players.'], ['way', 'Waymarks', 'Mark five joined tiles and take a card. Brings the new tiles.'], ['far', 'Far Waymarks', 'Up to three more waymark cards for each land.'], ['quick', 'Quick rules', '15 turns. In between you lay five pairs of your own.']];
-function xStart(c) { if (c.xv !== XV) { c.x = Object.assign({}, XALL); c.xv = XV; } return c; }
-function xDrawn(k, c) { return c.cards === 'mix' || k !== 'promo' && k !== 'cards'; }   // the extra cards join only a drawn set
+var XV = 3, XALL = { promo: 1, duo: 1, tiles: 1, cards: 1, way: 1, far: 1 };
+var XSW = [['promo', 'Rare Visitors', 'One more card for four animals.'], ['duo', 'Two Strangers', 'One more card for bear and hawk.'], ['cards', 'New animal cards', 'Three harder cards for every animal.'], ['tiles', 'New tiles', '45 more tiles. Up to 6 players.'], ['way', 'Waymarks', 'Mark five joined tiles and take a card. Brings the new tiles.'], ['far', 'Far Waymarks', 'Up to three more waymark cards for each land.'], ['quick', 'Quick rules', '15 turns. In between you lay five pairs of your own.']];
+function xStart(c) { if (c.xv === 2 && c.x) c.x.duo = Object.keys(c.x).some(function (k) { return c.x[k]; }) ? 1 : 0; else if (c.xv !== XV) c.x = Object.assign({}, XALL); c.xv = XV;   /* version 2 had one box less: the player's own choice stays */ return c; }
+function xDrawn(k, c) { return c.cards === 'mix' || k !== 'promo' && k !== 'duo' && k !== 'cards'; }   // the extra cards join only a drawn set
 function xOn(c) { if (c.cards === 'scen') return WM.scenX(c.scen) || {}; var o = {}; for (var k in c.x) if (c.x[k] && xDrawn(k, c)) o[k] = 1; return o; }
 function xMix() { return $('#start').hidden && G ? G.x || {} : UI.setup ? xOn(UI.setup) : {}; }   // the extras of the game on the table, on the title the ones switched on
 function xMax(c) { var x = xOn(c); return x.tiles || x.way ? 6 : 4; }
@@ -71,7 +71,7 @@ function xTop(c) {   // the first line of the set-up: what is on, and two taps f
 }
 function xSwitches(c) {   // first on the page: every switch is in reach without a swipe
   var sw = function (s) { var on = !!xOn(c)[s[0]], no = s[0] === 'far' && !c.x.way ? 'Needs Waymarks.' : xDrawn(s[0], c) ? '' : 'Only with drawn cards.'; return '<button type="button" class="xs1' + (on ? ' on' : '') + '" data-act="x" data-k="' + s[0] + '" aria-pressed="' + on + '"' + (no ? ' disabled' : '') + '><b>' + s[1] + '</b><small>' + (no || s[2]) + '</small></button>'; };
-  return '<div class="lbl">Extras</div><div class="xs">' + XSW.slice(0, 5).map(sw).join('') + '</div><div class="lbl">Another way to play</div><div class="xs">' + sw(XSW[5]) + '</div>';
+  return '<div class="lbl">Extras</div><div class="xs">' + XSW.slice(0, 6).map(sw).join('') + '</div><div class="lbl">Another way to play</div><div class="xs">' + sw(XSW[6]) + '</div>';
 }
 function xSetup(c) {
   if (c.cards === 'scen') { var x = xOn(c), l = XSW.filter(function (s) { return x[s[0]]; }).map(function (s) { return s[1].toLowerCase(); }); return l.length ? '<p class="sum">Comes with ' + l.join(', ') + '.</p>' : ''; }
@@ -114,7 +114,8 @@ function rulePagesX(own) {
   return [
     { id: 'goals', title: 'Goals and the trail', blocks: [['line', 'Every scenario, goal and rule limit you finish is one step on the trail. It has 50 steps.'], ['step', 'Win a normal game against rivals and tick <b>one goal</b> you reached. There are 25.'], ['step', 'Win with a [[limits|rule limit]] and it is ticked.'], ['step', 'Pass a [[scen|scenario]], also alone, and it is ticked.'], ['note', 'The Trail button on the title shows all of them.']] },
     { id: 'limits', title: 'Rule limits', blocks: [['line', 'Play with one of them if you like. You find them in the game options.']].concat(L, [['note', 'If a tile fits nowhere under the first two, it may go anywhere. The bare start is for up to ' + (big ? 5 : 3) + ' players.']]) },
-    x.promo && { id: 'x-promo', title: 'Extra: Rare Visitors', size: [56, 56], blocks: [['line', 'One more card for three animals joins the draw.'], card('salmon', 'P'), card('hawk', 'P'), card('fox', 'P'), ['note', 'The cards for bear and elk are missing: their points are not public.']] },
+    x.promo && { id: 'x-promo', title: 'Extra: Rare Visitors', size: [56, 56], blocks: [['line', 'One more card for four animals joins the draw.'], card('bear', 'P'), card('salmon', 'P'), card('hawk', 'P'), card('fox', 'P'), ['note', 'The elk card is missing: its points are not public.']] },
+    x.duo && { id: 'x-duo', title: 'Extra: Two Strangers', size: [56, 56], blocks: [['line', 'One more card for bear and hawk joins the draw. Each looks for other animals.'], card('bear', 'T'), card('hawk', 'T')] },
     big && { id: 'x-tiles', title: 'Extra: New tiles', size: [84, 96], blocks: [['line', '45 tiles, 5 starts, 35 animals and 15 acorns join the box. <b>1 to 6</b> play.'], ['row', tl(0), 'Four and two', 'One land on four edges, another on two.'], ['row', tl(21), 'Three lands', 'Two edges each.'], ['row', tl(30), 'Keystone with three lands', 'Still one animal, still an acorn.'], ['line', 'With 5 or 6 players the land bonus works as with 3 or 4.'], ['note', 'About 30 of the animals on these tiles are our choice, because no list is public.']] },
     x.cards && { id: 'x-cards', title: 'Extra: New animal cards', size: [56, 56], blocks: [['line', 'Three more cards for every animal join the draw.']].concat(WM.ANI.reduce(function (o, a) { return o.concat(['E', 'F', 'G'].map(function (c) { return card(a, c); })); }, []), [['note', 'For Two Friends the card says 4 points and the printed rules 3. We use the card.']]) },
     x.way && { id: 'x-way', title: 'Extra: Waymarks', size: [56, 56], blocks: [['heading', 'Before the first turn'], ['line', 'Each player adds one more keystone. The last player chooses first.'], ['line', 'For each land as many cards lie open as players. Alone it is two.'], ['heading', 'In your turn'], ['row', way('forest'), 'Set a waymark', 'Your new tile makes an area of <b>5 or more</b>: you may set that land\'s waymark on this tile and take one card.'],

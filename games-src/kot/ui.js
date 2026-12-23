@@ -127,9 +127,13 @@ function renderChoice(on){const el=document.getElementById('choice'),dk=document
   const key=c.title+'|'+c.text;if(UI.choiceShown!==key){UI.choiceShown=key;if(window.GX&&GX.app){GX.showDock();if(GX.open)GX.close()}const b=document.getElementById('dockbody');if(b)b.scrollTop=0;const f=el.querySelector('button');if(f&&document.activeElement&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))try{f.focus({preventScroll:true})}catch(e){}}}
 /* the extras of the box in the open: name, how many cards, a switch (the long texts stay under Options) */
 const exOnSetup=e=>e.k==='evo'?UI.evo:!!UI.ex[e.k];
-function extrasLine(){const chip=(on,at,n,c)=>`<button class="xt ${on?'on':''}" ${at} aria-pressed="${on}"><b>${esc(n)}</b><small>${esc(c)}</small></button>`;
-  const L=EXPS.filter(e=>(!e.two||UI.n===2)&&(!e.more||UI.ex[e.k]));
-  return `<div class="xts" role="group" aria-label="Extras of the box"><p>Extras: tap to add</p>${chip(UI.xp!=='base',`data-xp="${UI.xp==='base'?'trial':'base'}"`,'Brainjack','24 cards')}${L.map(e=>chip(exOnSetup(e),`data-exk="${e.k}"`,e.n,e.k==='evo'?`${UI.xp==='base'?48:72} cards`:e.c)).join('')}</div>`}
+/* what is on: one line, "Base box only" and "All extras" (the single switches are under Options). The draft is another way to deal the secret powers: offered, never switched on by "All extras" */
+const EXOTHER=['draft','wick2','wmix','duo'];   /* offered, never switched on for the player: another way to deal the secret powers, the other sides of the Menace tiles, and Duel city (it made random play win more often) */
+const exNames=()=>[...(UI.xp!=='base'?['Brainjack']:[]),...EXPS.filter(e=>(!e.two||UI.n===2)&&exOnSetup(e)).map(e=>e.n)];
+const exCount=()=>{const k=exNames().length;return k?`with ${k} extra${k>1?'s':''}`:'base box only'};
+function setExtras(on){UI.evo=on;UI.xp=on?'trial':'base';EXPS.forEach(x=>{if(x.k!=='evo')UI.ex[x.k]=on&&!EXOTHER.includes(x.k)})}
+function extrasLine(){const all=exNames(),mon=EXPS.filter(e=>/monster/.test(e.c)&&exOnSetup(e)).map(e=>e.n),k=EXPS.filter(e=>/monster/.test(e.c)&&exOnSetup(e)).reduce((a,e)=>a+parseInt(e.c,10),0),
+  L=[...all.filter(n=>!mon.includes(n)),...(k?[`${k} more monsters`]:[])];return `<div class="xts" role="group" aria-label="Extras of the box"><p class="xsum">${all.length?`With ${all.length} extra${all.length>1?'s':''}: ${esc(L.join(', '))}`:'Base box only'}</p><div class="xbtns"><button type="button" class="btn" data-preset="none">Base box only</button><button type="button" class="btn" data-preset="all">All extras</button></div></div>`}
 const opt=(l,h,k,now,o)=>pnSeg(l,h,k,now,o).replace(/data-set="(\w+):([^"]*)"/g,'data-$1="$2"');   // the setup reads data-n, data-lvl, data-xp
 function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try{localStorage.removeItem(SAVE)}catch(e){}}const xp=UI.xp;
   const pool=monPool(xp,UI.ex);if(!pool.includes(UI.mon))UI.mon=0;
@@ -137,7 +141,7 @@ function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try
   return `<div class="dlg start" role="dialog" aria-modal="true"><h2>Crown City Smash</h2>
    <p class="lede">Giant monsters brawl for Crown City. First to <b>20 ★</b> wins.</p>
    <div class="acts" style="margin:.5rem 0">
-    <button class="btn primary big" data-start="solo" data-a="start"><span>▶ Play now (recommended)</span><small>You vs ${UI.n-1} computer monster${UI.n>2?'s':''}</small></button>
+    <button class="btn primary big" data-start="solo" data-a="start"><span>▶ Play now (recommended)</span><small>You vs ${UI.n-1} computer monster${UI.n>2?'s':''}, ${exCount()}</small></button>
     ${tutBtn('btn big').replace('<button ','<button data-a="offeryes" ')}
     ${campStartBtn()}
    </div>
@@ -181,7 +185,7 @@ document.addEventListener('click',e=>{
   if(ds.xp){UI.xp=ds.xp;saveSetup();render();return}
   if(ds.evo!==undefined){UI.evo=ds.evo==='1';render();return}
   if(ds.exk){if(ds.exk==='evo')UI.evo=!UI.evo;else UI.ex[ds.exk]=!UI.ex[ds.exk];saveSetup();render();return}
-  if(ds.preset){const on=ds.preset==='all';UI.evo=on;EXPS.forEach(x=>{if(x.k!=='evo')UI.ex[x.k]=on});saveSetup();render();return}
+  if(ds.preset){setExtras(ds.preset==='all');saveSetup();render();return}
   if(ds.lvl){UI.lvl=ds.lvl;UI.lvlUser=true;saveSetup();render();return}
   if(ds.start){const k=ds.start;UI.info=false;
     if(k==='load'){G=load();if(!saveOK(G)){G=null;try{localStorage.removeItem(SAVE)}catch(e){}render();return}if(!G.gid)G.gid=Math.random();G.xq=G.xq||[];G.log=G.log||[];G.tf=Object.assign(tfBase(),G.tf||{});G.disc=G.disc||[];G.curseDeck=G.curseDeck||[];G.curseDisc=G.curseDisc||[];G.tower=G.tower||[-1,-1,-1];G.pl.forEach(q=>{q.tok=q.tok||{};q.hand=q.hand||[];q.edeck=q.edeck||[];q.edisc=q.edisc||[];q.mb=q.mb||0;q.cult=q.cult||0;q.wk=q.wk||0;q.dmod=q.dmod||0;q.stats=q.stats||{dmg:0,stars:0,cards:0,city:0,kos:0}});G.revealed=G.revealed||[];UI.choice=null;UI.busy=false;UI.pending=null;UI.fx={};if(G.phase==='start')G.dice=[];if(G.phase==='end'){G.phase='buy';G.step=4}if(G.phase==='resolve'||G.phase==='start'){G.phase='roll';G.step=1}fixRoll();refresh()}
@@ -226,8 +230,10 @@ document.addEventListener('keydown',e=>{
   else if(G.phase==='buy'&&(e.key===' '||e.key==='Enter'||e.key==='e'||e.key==='E'))click('[data-act="end"]')});
 // G7: until the player picks a skill or wins a solo game, the rivals default to Easy (a newcomer's first game is winnable)
 function newbieLvl(){if(UI.lvlUser)return;let won=false;try{won=!!localStorage.getItem('ccs_won')}catch(e){}UI.lvl=won?'normal':'easy'}
-function saveSetup(){try{localStorage.setItem('ccs_setup',JSON.stringify({ex:UI.ex,evo:UI.evo,lvl:UI.lvl,lvlUser:!!UI.lvlUser,xp:UI.xp,n:UI.n,mon:UI.mon}))}catch(e){}}
-try{const st=JSON.parse(localStorage.getItem('ccs_setup')||'null');if(st){Object.assign(UI.ex,st.ex||{});if(st.evo!==undefined)UI.evo=st.evo;if(st.lvl&&st.lvlUser!==false)UI.lvl=st.lvl,UI.lvlUser=true;if(st.xp)UI.xp=st.xp;if(st.n)UI.n=st.n;if(Number.isInteger(st.mon))UI.mon=st.mon}}catch(e){}
+function saveSetup(){try{localStorage.setItem('ccs_setup2',JSON.stringify({ex:UI.ex,evo:UI.evo,lvl:UI.lvl,lvlUser:!!UI.lvlUser,xp:UI.xp,n:UI.n,mon:UI.mon}))}catch(e){}}
+/* every finished extra is on from the first visit. A choice saved before that (old key) keeps players, monster and skill, not the old "off". Scenarios and headless tests start with the base box. */
+const exDefault=typeof window!=='undefined'&&!/jsdom/i.test(navigator.userAgent||'')&&!/[?&]scn=/.test(location.search);
+try{const nw=JSON.parse(localStorage.getItem('ccs_setup2')||'null'),st=nw||JSON.parse(localStorage.getItem('ccs_setup')||'null');if(exDefault&&!nw)setExtras(true);if(st){if(nw||!exDefault){Object.assign(UI.ex,st.ex||{});if(st.evo!==undefined)UI.evo=st.evo;if(st.xp)UI.xp=st.xp}if(st.lvl&&st.lvlUser!==false)UI.lvl=st.lvl,UI.lvlUser=true;if(st.n)UI.n=st.n;if(Number.isInteger(st.mon))UI.mon=st.mon}}catch(e){}
 if(typeof window!=='undefined'&&!/jsdom/i.test(navigator.userAgent||''))newbieLvl();
 function suggestMask(p){const key=G.rollId+':'+G.rolls+':'+G.dice.map(d=>d.f).join('');if(UI.sugKey===key)return UI.sugMask;const saved=G.dice.map(d=>d.k);aiMarkHard0(p);const m=G.dice.map(d=>d.k);G.dice.forEach((d,k)=>d.k=saved[k]);UI.sugKey=key;UI.sugMask=m;return m}
 // a pair of numbers scores nothing: say so while there is still a reroll to chase the third
