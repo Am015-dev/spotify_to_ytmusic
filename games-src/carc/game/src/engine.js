@@ -94,8 +94,11 @@ const SETN={
   m2:'Pilgrim abbeys',
   lo:'Lookouts',
   tu:'Tunnels',
+  gi:'Gifts',
   };
 const GOODS=['wine','grain','cloth'];
+// the gift cards (switch gi): five of each kind; 'synod', 'sweep' and 'lie' are not offered yet (see giftMoves)
+const GIFTK=['synod','sweep','lie','cash','two'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
 function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const ex=Object.assign({river:false,ic:false,tb:false,abb:false},o.ex||{});
@@ -123,6 +126,8 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
       sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   // the royal messages (switch ms): the eight messages are shuffled into G.msg; each seat has two score markers p.mk=[a,b], a+b=score
   if(ex.ms){G.msg=shuffle(['road','town','priory','pen','kn','fa','tile','one']);G.msgUp=null;for(const p of G.pl)p.mk=[0,0]}
+  // gift cards (switch gi): the deck G.gft and the discard G.gfd; each seat holds p.gf (kinds), none at the start
+  if(ex.gi){G.gft=shuffle(GIFTK.flatMap(k=>[k,k,k,k,k]));G.gfd=[];for(const p of G.pl)p.gf=[]}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
   // little buildings (switch lb): G.bl maps a tile key to its buildings ('h','t','s'); each seat has floor(18/np) of them, dealt h,t,s,h,t,s...
   if(ex.lb){G.bl={};const n=Math.floor(18/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
@@ -291,6 +296,7 @@ function roseLaid(t,r,x,y,p){if(TT[t].rose===5){G.rose={k:5,r,x,y};return}
 // the questions before the figure step, asked one after the other (flags c.goldDone; the mage and robber switches do not exist here).
 // With no switch on it is the figure step alone: G.step='fig', or finishTurn when no figure can be placed.
 function preFig(){const c=G.cur;
+  if(G.ex.gi&&c.k&&c.giftDone==null){c.giftDone=1;giftCheck(c)}
   if(G.ex.tr&&c.k&&G.tiles[c.k])trInit(c.k);
   if(G.ex.go&&c.goldDone==null){c.goldDone=1;
     // one bar goes on the new tile by itself; the second is chosen by the seat among the placed tiles round it (step 'gold')
@@ -1104,6 +1110,8 @@ function finalScores(){// returns {per player breakdown} without changing G
   if(G.ex.tr)for(const p of G.pl){const n=p.frt.reduce((a,b)=>a+b,0);if(n){add[p.i].extra+=n;det.push({ty:'FR',r:-1,pts:n,win:[p.i],k:'fruit'})}}
   // the bars the seats hold pay (switch go); the bars left on the map are lost
   if(G.ex.go)for(const p of G.pl){const pts=goldPts(p.bars);if(pts){add[p.i].extra=(add[p.i].extra||0)+pts;det.push({ty:'G$',r:-1,pts,win:[p.i],k:'gold'})}}
+  // every gift card still held pays 2 points (switch gi)
+  if(G.ex.gi)for(const p of G.pl){const n=p.gf.length;if(n){add[p.i].extra+=2*n;det.push({ty:'GF',r:-1,pts:2*n,win:[p.i],k:'gift'})}}
   return {add,det}}
 // the abbey: a hole is a empty square with four placed neighbours
 function holes(){return Object.keys(G.frontier).map(unkey).filter(([x,y])=>[0,1,2,3].every(s=>G.tiles[key(x+DX[s],y+DY[s])])).filter(([x,y])=>shrOK(ABX,x,y))}
@@ -1130,7 +1138,7 @@ function endGame(){G.step=null;
   const robD=[];if(G.ex.rb){const owed=G.pl.filter(p=>p.rob!==null);for(const p of owed)p.rob=null;   // all cleared first: no robber is moved or paid twice
     for(const p of owed){pay(p.i,3,'extra','rob');lg(`${p.nm}’s robber stands on the board. ${p.nm} scores 3.`,'good');robD.push({ty:'R$',r:-1,pts:3,win:[p.i],k:'robber'})}}
   const {add,det}=finalScores();det.push(...robD);
-  for(const d of det){if(d.ty==='S'||d.ty==='K'||d.ty==='H'||d.ty==='A'||d.ty==='G$'||d.ty==='R$'||d.ty==='FR')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
+  for(const d of det){if(d.ty==='S'||d.ty==='K'||d.ty==='H'||d.ty==='A'||d.ty==='G$'||d.ty==='R$'||d.ty==='FR'||d.ty==='GF')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
     else{const F=G.fd[d.r];const k='end-'+(d.ty==='C'?'town':d.ty==='R'?'road':'priory');G.stats.scored[k]=(G.stats.scored[k]||0)+1;if(F.cat||F.inn)G.stats.scored[k+'-zero']=(G.stats.scored[k+'-zero']||0)+1}}
   if(G.ex.tb&&G.pl.some(p=>GOODS.some(g=>p.goods[g])))G.stats.scored['goods-majority']=1;
   for(const p of G.pl){const a=add[p.i];p.end=a;for(const k in a){p.score+=a[k];if(G.ex.ms)mkMove(p.i,a[k])}}
@@ -1167,7 +1175,7 @@ function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
-    if(G.tow)o.push(...buyMoves());return o}
+    if(G.tow)o.push(...buyMoves());if(G.ex.gi&&!G.cur.gfUsed)o.push(...giftMoves());return o}
   if(G.step==='pre'){const h=holes().map(([x,y])=>({act:'abbey',x,y}));return G.abq?h.concat([{act:'pass'}]):[{act:'draw'}].concat(h)}
   if(G.step==='fig')return figMoves(s);
   if(G.step==='gold')return goldCands(G.cur.k).map(k=>({act:'gold',k}));
@@ -1184,6 +1192,8 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='ferry')return ferryMoves();
   if(G.step==='fmove')return fmoveMoves();
   if(G.step==='fruit')return fruitMoves().concat([{act:'nofruit'}]);
+  if(G.step==='gcash')return cashCands(G.cur.p);
+  if(G.step==='gtwo')return G.cur.two.map((t,i)=>({act:'gtwo',i})).filter(m=>giftPlaceable(G.cur.two[m.i]));
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
@@ -1237,6 +1247,9 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'fkeep':doFkeep();break;
     case 'fruit':doFruit(m);break;
     case 'nofruit':doNofruit();break;
+    case 'gift':doGift(m);break;
+    case 'gcash':doGcash(m);break;
+    case 'gtwo':doGtwo(m);break;
 
     case 'land':flyLand(m.s);break;
     case 'sign':doSign(m);break;
@@ -1350,6 +1363,37 @@ function roadsAnew(){
     if(tunL(T.t).includes(i)&&!tunJoined(k,i))G.fd[find(g)].oe.push(tunPseudo(k,i))})}
   // a road stays done only when it is closed and the same set of segments was scored before
   const now=roadSets();for(const q in now){const F=G.fd[now[q]];F.done=!F.oe.length&&done.has(q)?1:0}}
+// ---------- gift cards (switch gi): a seat that lays a tile on a road or town of another seat gets a card; a card is opened before a tile is laid ----------
+// the tile just laid joins a road or town that held other tiles, and the majority of that feature is some seat but not the active one: one card (top of the deck)
+function giftCheck(c){const T=G.tiles[c.k];if(!T)return;
+  const hit=segsOf(T.t).some((s,i)=>{if(s.ty!=='C'&&s.ty!=='R')return false;const r=find(T.s0+i);if(G.fd[r].tiles.length<2)return false;const w=majority(figsIn(r));return w.length>0&&!w.includes(c.p)});
+  if(hit)giftDraw(c.p)}
+// the top card of the deck; an empty deck takes the discard in and is shuffled first; both empty: no card
+function giftDraw(p){if(!G.gft.length){if(!G.gfd.length)return;G.gft=shuffle(G.gfd);G.gfd=[]}
+  P(p).gf.push(G.gft.shift());lg(`${P(p).nm} gets a gift.`,'good');fx('gift',{p})}
+function giftPlaceable(t){return legalPlacements(t).length>0||bridgePlacements(t,G.cur.p,false).length>0}
+// one more tile can be drawn and it fits somewhere (a sleeping wyrm tile is never drawn)
+function giftTwoOK(){const n=nextTile();return n!=null&&!(G.wyr&&TT[n].wyr&&G.wyr.at==null)&&giftPlaceable(n)}
+// the step 'place' offers one open per turn: each kind the seat holds that can do something now
+function giftMoves(){const p=G.cur.p,o=[];for(const k of new Set(P(p).gf)){if((k==='cash'&&cashCands(p).length)||(k==='two'&&giftTwoOK()))o.push({act:'gift',c:k})}return o}
+// the followers of seat p on a road, town, priory or field (one move per feature and kind)
+function cashCands(p){const o=[],seen=new Set();for(const f of G.figs){if(f.p!==p||!isFol(f.k)||!['C','R','M','F'].includes(G.fd[find(f.s)].ty))continue;const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'gcash',s:f.s,k:f.k})}}return o}
+// opening a card: it goes to the discard; 'cash' asks for a follower, 'two' draws one more tile; then the step goes on
+function doGift(m){const c=G.cur,p=P(c.p);p.gf.splice(p.gf.indexOf(m.c),1);G.gfd.push(m.c);c.gfUsed=1;
+  lg(`${p.nm} opens a ${m.c} gift.`,'good');fx('gift',{p:c.p,open:m.c});
+  if(m.c==='cash')G.step='gcash';
+  else if(m.c==='two'){c.two=[c.t,drawNext()];G.step='gtwo';lg(`${p.nm} draws one more tile.`)}}
+// 'cash': 2 points per follower of any seat on the feature (his own included); the chosen follower goes home
+function doGcash(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&isFol(q.k)),r=find(f.s);
+  const pts=2*figsIn(r).filter(q=>isFol(q.k)).length;
+  pay(c.p,pts,'extra','gift');
+  lg(`${p.nm}’s cash gift: the ${FIGN[f.k]} goes home for ${pts} point${pts===1?'':'s'}.`,'good');fx('score',{r,pts,win:[c.p],by:c.p,fs:[],extra:'gift'});
+  sprGone(f);sendHome([f]);G.step='place'}
+// 'two': he keeps one of the two tiles; the other goes back into the bag at a random place
+function doGtwo(m){const c=G.cur,p=P(c.p),keep=c.two[m.i],other=c.two[1-m.i];c.two=null;c.t=keep;
+  if(TT[other].lake&&G.lake==null)G.lake=other;else{const pile=isRiver(other)?G.rstack:G.stack;pile.splice(rnd(pile.length+1),0,other)}
+  G.step='place';lg(`${p.nm} keeps “${TT[keep].n}” and puts “${TT[other].n}” back in the bag.`,'good')}
+
 // ---------- invariants and test hooks ----------
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
 function heldOff(pi,k){let n=0;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;if(k==='f')for(const q in G.acr||{})n+=G.acr[q].filter(s=>s===pi).length;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
@@ -1357,7 +1401,7 @@ function heldOff(pi,k){let n=0;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)
 const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit'];
 function checkInvariants(){const v=[];if(!G)return v;
   // every tile counted exactly once
-  const inHand=G.cur&&G.step==='place'?1:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
+  const HOLD={place:1,gcash:1,gtwo:2};const inHand=G.cur?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
   // tower floors: the players' floors and the floors on the towers add up to the start
   if(G.tow){let s=0;for(const p of G.pl)s+=p.fl;for(const q in G.tow)s+=G.tow[q].h;if(s!==G.flTotal)v.push(`floors ${s} != ${G.flTotal}`)}
   // every figure counted exactly once
@@ -1414,6 +1458,8 @@ function checkInvariants(){const v=[];if(!G)return v;
     for(const k of ks){const T=G.tiles[k],[a,b]=G.fer[k],S=T?segsOf(T.t):[];if(!T||!TT[T.t].lakef||a===b||!S[a]||S[a].ty!=='R'||!S[b]||S[b].ty!=='R')v.push('ferry off a lake road '+k)}}
   // orchards (switch tr): the tokens on the trees, the ones held by the seats and the ones sold make up 4 per tree tile laid
   if(G.ex.tr){let on=0;for(const k in G.fru)on+=G.fru[k].v.length;const held=G.pl.reduce((a,p)=>a+p.frt.reduce((b,c)=>b+c,0),0);const nt=G.order.filter(k=>TT[G.tiles[k].t].tree).length;if(on+held+G.frS!==4*nt)v.push(`fruit ${on}+${held}+${G.frS} != ${4*nt}`)}
+  // gift cards (switch gi): the deck, the discard and the hands make up 25, five of each kind
+  if(G.gft){const all=[...G.gft,...G.gfd,...G.pl.flatMap(p=>p.gf)];if(all.length!==25)v.push(`gifts ${all.length} != 25`);for(const k of GIFTK){const m=all.filter(c=>c===k).length;if(m!==5)v.push(`gift ${k} ${m} != 5`)}}
   if(!G.over&&sideToAct()<0)v.push('stuck');if(!G.over&&!validMoves().length)v.push('no legal move in '+G.step);return v}
 // rebuild the whole feature graph from the placed tiles and compare (slow; used by the tests)
 function rebuildCheck(){const save=G;const v=[];const H=JSON.parse(JSON.stringify(G));G=Object.assign({},H,{tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},stats:{placed:0,scored:{}}});
