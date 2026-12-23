@@ -77,3 +77,6 @@ The four-module expansion named in the counting order (city goals, trading posts
 game, not to the duel game we built. It uses noble tiles and a gold-on-reserve market that this game does not have, so nothing of it is in `coverage.json`
 and it should not be built here. Public summaries give: 14 city goals replacing the nobles; 1 trading-post board with per-player markers; 30 extra market
 cards (10 per level, 2 shown per level); 12 strongholds (3 per player). Not counted further.
+
+## Checked by a second reader against the published rule book (23 Dec 2026)
+All rows agree: set-up, glass, the fourth action, 13 kinds of workshop card, 8 patrons. **Open:** the book says "pay its cost in tokens" for a workshop card; the base book says a jewel's bonus lowers "future card purchases". Ours: bonuses lower a workshop card too. The cost of most single workshop cards is not in the book (one list only).
