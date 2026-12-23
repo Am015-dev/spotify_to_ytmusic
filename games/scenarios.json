@@ -271,14 +271,6 @@
    "mut": 0
   },
   {
-   "id": "dk-tut-help",
-   "name": "Tutorial: ask for help",
-   "ask": "Can you read the Help button?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
    "id": "dk-fight-bonus",
    "name": "Fight with bonuses",
    "ask": "Is YOU vs MONSTERS big and clear?",
@@ -363,6 +355,14 @@
    "name": "Hand card names readable",
    "ask": "Can you read every card name?",
    "sizes": "phone",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "dk-hand-10",
+   "name": "10-card hand: every card visible and tappable",
+   "ask": "Can you see and tap all 10 cards?",
+   "sizes": "all",
    "group": "Board",
    "mut": 1
   },
@@ -471,16 +471,8 @@
    "mut": 0
   },
   {
-   "id": "story-scene",
-   "name": "Story scene: speech bubble",
-   "ask": "Is the speech bubble clean, with no sideways bar?",
-   "sizes": "all",
-   "group": "Story",
-   "mut": 0
-  },
-  {
    "id": "dk-rd-fight",
-   "name": "Readable: Fight: losing",
+   "name": "Readable: Fight: losing, the monster card big",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
@@ -488,7 +480,7 @@
   },
   {
    "id": "dk-rd-win",
-   "name": "Readable: Fight: winning",
+   "name": "Readable: Fight: winning, Fight! button",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
@@ -528,7 +520,7 @@
   },
   {
    "id": "dk-rd-won",
-   "name": "Readable: Fight won",
+   "name": "Readable: Fight won: loot and level",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
@@ -544,10 +536,18 @@
   },
   {
    "id": "dk-rd-run",
-   "name": "Readable: Run away",
+   "name": "Readable: Run away: the dice",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
    "mut": 0
   }
  ],

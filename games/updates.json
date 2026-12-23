@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "game": "doorkick-dungeon",
+  "title": "Expansions and Please Knock",
+  "items": [
+   "The finished expansions are on",
+   "A told journey: Please Knock, 20 stops",
+   "Curses end when their card says"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "cauldron-fair",
   "title": "Two big boxes and a small one",
   "items": [
