@@ -1,16 +1,25 @@
 // A whole Sea Wing game by real finger taps: node tests/sea-play.js phone|pc [shot folder] [seed]. The computer player says what to do, the taps do it on the lit things.
+// STOP=s08 in front: a stop of the journey instead, from the title over the map, the stage and the card to the result on the map (LV=easy|medium|hard).
 // "helped" counts the decisions no tap could finish within 8 tries (then the move is made in code); it must stay 0 for a clean run.
+const STOP = process.env.STOP;
 const { chromium } = require('playwright'), path = require('path'), H = process.env.WH_PAGE || path.join(__dirname, '..', 'wildhaven.html'), pc = process.argv[2] === 'pc', out = process.argv[3], seed = +process.argv[4] || 5, tag = pc ? 'pc' : 'ph';
 (async () => {
   const b = await chromium.launch(), c = await b.newContext({ viewport: pc ? { width: 2048, height: 1146 } : { width: 402, height: 724 }, isMobile: !pc, hasTouch: true }), p = await c.newPage(), er = []; p.on('pageerror', e => er.push(e.message)); p.setDefaultTimeout(5000);
   await p.addInitScript(() => { localStorage.setItem('wh-speed', 'instant'); });
-  await p.goto('file://' + H); await p.tap('#wh-start'); await p.waitForTimeout(300); await p.locator('.wh-seg[aria-label="Extra boxes"] button', { hasText: 'Sea Wing' }).tap(); if (out) await p.screenshot({ path: out + '/sea-new-' + tag + '.png' });
+  const read = async () => { await p.waitForSelector('.gxs-go', { timeout: 6000 }); if (out) { await p.waitForTimeout(500); await p.screenshot({ path: `${out}/${STOP}-stage-${tag}-${++reads}.png` }); } while (await p.$('.gxs-go')) { await p.tap('.gxs-go').catch(() => { }); await p.waitForTimeout(60); } }; let reads = 0;
+  await p.goto('file://' + H);
+  if (STOP) {
+    await p.waitForTimeout(500); await p.evaluate(([stop, lv]) => { const ch = {}; for (const c of WHJ.data().chapters) { if (c.id === stop) break; ch[c.id] = { beaten: true, stars: 2, tries: 1, losses: 0 }; } localStorage.setItem('gns-campaign-wildhaven', JSON.stringify({ v: 1, road: 1, level: lv, ch, unlocked: [], last: null })); GXC.load(); const l = WH.legal; WH.legal = G => WH_SCEN.filter(G, l(G)); }, [STOP, process.env.LV || 'easy']);
+    await p.tap('#wh-journey'); await p.waitForTimeout(500); await p.tap('.gxj-call .gxj-go'); await p.waitForTimeout(300); if (out) await p.screenshot({ path: `${out}/${STOP}-card-${tag}.png` }); await p.tap('.gxj-row .gxj-go'); await read(); await p.waitForTimeout(500);
+  } else {
+  await p.tap('#wh-start'); await p.waitForTimeout(300); await p.locator('.wh-seg[aria-label="Extra boxes"] button', { hasText: 'Sea Wing' }).tap(); if (out) await p.screenshot({ path: out + '/sea-new-' + tag + '.png' });
   await p.tap('#wh-qstart'); await p.waitForTimeout(600); if (!(await p.evaluate(() => WHP.game().sets.sea))) er.push('switch did nothing');
-  await p.evaluate(s => WHP.newGame({ rivals: 1, seed: s, level: 'normal', sets: { sea: 1 }, maps: ['A', 'A'], first: 0 }), seed); await p.waitForTimeout(300);
+  await p.evaluate(s => WHP.newGame({ rivals: 1, seed: s, level: 'normal', sets: { sea: 1 }, maps: ['A', 'A'], first: 0 }), seed); }
+  await p.waitForTimeout(300);
   let waitKey = '', waitT = Date.now(), taps = 0, helped = {}, t0 = Date.now(), n = 0, key = '', tries = 0, shot = 0, tanks = 0;
   while (Date.now() - t0 < +process.env.MS || 540000) {
     const s = await p.evaluate(() => {   // what the advice wants, and where a finger would go now
-      const G = WHP.game(); if (G.over) return { over: 1 }; const t = G.pend[G.pend.length - 1], S = e => { if (!e) return null; e.scrollIntoView && !(e instanceof SVGElement) && e.closest('.gx-drawer,.wht-hand,.wht-tray') && e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, q = document.elementFromPoint(x, y); return r.width > 4 && q && (e === q || e.contains(q) || q.contains(e)) ? { x, y } : null; }, Q = x => S(document.querySelector(x));
+      const G = WHP.game(); if (G.over || document.querySelector('.gxs-root')) return { over: 1 }; const t = G.pend[G.pend.length - 1], S = e => { if (!e) return null; e.scrollIntoView && !(e instanceof SVGElement) && e.closest('.gx-drawer,.wht-hand,.wht-tray') && e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, q = document.elementFromPoint(x, y); return r.width > 4 && q && (e === q || e.contains(q) || q.contains(e)) ? { x, y } : null; }, Q = x => S(document.querySelector(x));
       const br = document.querySelector('#wh-brkgo,#wh-break button,#wh-brkpay button,#wh-beat button'); if (br && S(br)) return { k: 'beat', key: 'beat' + G.log.length, at: S(br) };
       if (t.seat !== 0) return { wait: 1, at: { x: innerWidth / 2, y: innerHeight * .4 } };
       if (window.__k !== G.turn + '/' + G.pend.length + '/' + G.log.length + '/' + (t.kept || []).length + t.k + G.pl[0].hand.length + (t.n || '') + (t.opts || []).length) { window.__k = G.turn + '/' + G.pend.length + '/' + G.log.length + '/' + (t.kept || []).length + t.k + G.pl[0].hand.length + (t.n || '') + (t.opts || []).length; window.__m = WHAI.choose(G, 'normal'); }
@@ -37,6 +46,7 @@ const { chromium } = require('playwright'), path = require('path'), H = process.
     if (s.at) { await p.touchscreen.tap(s.at.x, s.at.y); taps++; } await p.waitForTimeout(45);
     if (out && !shot && await p.evaluate(() => WHP.game().pl[0].bld.some(x => /^tank/.test(x.type)))) { shot = 1; await p.waitForTimeout(500); await p.screenshot({ path: out + '/sea-tank-' + tag + '.png' }); }
   }
-  const e = await p.evaluate(() => { const G = WHP.game(); return { over: G.over, turn: G.turn, score: WH.score(G), sea: G.pl.map(p => p.zoo.filter(x => WH.CARD[x].set).length + ' sea, ' + p.bld.filter(x => /^tank/.test(x.type)).length + ' tanks') }; }); await p.waitForTimeout(1500); if (out) await p.screenshot({ path: out + '/sea-end-' + tag + '.png' });
+  if (STOP) { await read().catch(() => er.push('no story after the game')); await p.waitForSelector('.gxj-card', { timeout: 6000 }).catch(() => er.push('no result card')); await p.waitForTimeout(400); if (out) await p.screenshot({ path: `${out}/${STOP}-done-${tag}.png` }); console.log(STOP, tag, await p.textContent('.gxj-card h3').catch(() => '?')); }
+  const e = await p.evaluate(stop => { const G = WHP.game(); if (stop) return { over: true, rounds: Math.floor(G.turn / G.n), score: WH.score(G) }; return { over: G.over, turn: G.turn, score: WH.score(G), sea: G.pl.map(p => p.zoo.filter(x => WH.CARD[x].set).length + ' sea, ' + p.bld.filter(x => /^tank/.test(x.type)).length + ' tanks') }; }, STOP); await p.waitForTimeout(1500); if (out) await p.screenshot({ path: out + '/sea-end-' + tag + '.png' });
   console.log(tag, JSON.stringify(Object.assign(e, { decisions: n, taps, helped, errors: [...new Set(er)], s: Math.round((Date.now() - t0) / 1000) }))); await b.close(); process.exit(er.length || !e.over ? 1 : 0);
 })();

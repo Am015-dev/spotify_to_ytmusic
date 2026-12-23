@@ -1,4 +1,19 @@
-# Ochre Horizon balance proof (24 Nov 2026)
+# Ochre Horizon balance proof
+
+## 23 Dec 2026: win rates after the rivals were sharpened, and the heat plan (gauntlet.js, 2 players, against Normal, seat changes every game)
+What was wrong was the computer player, not a rule: it valued heat production to the end of the game, but the temperature is full two generations earlier. EVERY plan ended with 50 to 77 heat
+nobody could use. Now heat and energy count only until the temperature is full (`warmLeft` in ai.js). The repaired player beats the old one 58 : 42 (200 games, both without slips, +4 points).
+The old "25 to 52 %, 28 points apart" came from 60 games a plan, where 13 points up or down is chance.
+
+| | before (200 games) | now (240 games) |
+|---|---|---|
+| Plans, base box: towns / green / works / sky / lab / heat | 51 / 49 / 46 / 40 / 46 / 46 % | 51 / 50 / 49 / 48 / 45 / 49 % |
+| Plans apart, base box | 11 points | 6 points |
+| Hint, base box | 56 % | 57 % |
+| Hint, all boxes x2 to x7 | 67 % (100 games) | 55 % (160 games; Normal slips less with three boxes and more) |
+| Random, base box | 0 % | rivals only got stronger |
+
+# Older proof (24 Nov 2026)
 
 Sim: `node game/sim-balance.js 300 both` (headless, engine + ai only, seeds fixed, 300 games per policy, seat order alternates every game).
 Rival = AI level `normal`. "Good player" = scripted: claims milestones at once, plays engine cards in generations 1-3, then the best

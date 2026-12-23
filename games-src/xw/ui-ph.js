@@ -14,7 +14,7 @@ function insets(){if(framed()&&!/[?&]safe=/.test(location.search||''))return {t:
 function apply(){const w=innerWidth,h=innerHeight,short=Math.min(w,h);let coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
   const f=forced();const on=f!=null?f:(short<=500||(coarse&&short<=600));const big=short>600;const land=w>h&&!big;R.classList.toggle('ph-big',on&&big);const was=PHN.on;
   R.classList.toggle('ph',on);R.classList.toggle('ph-l',on&&land);R.classList.toggle('ph-p',on&&!land);PHN.on=on;PHN.land=land;
-  if(on){const sf=insets();const BAR=44,BARV=48,ROW=46,PANEL=210;const aw=w-sf.l-sf.r;let bs=land?Math.min(h-sf.t-sf.b,aw-BARV-300):Math.min(aw,h-sf.t-sf.b-BAR-ROW-PANEL);
+  if(on){const sf=insets();const BAR=44,BARV=56,ROW=46,PANEL=210;const aw=w-sf.l-sf.r;let bs=land?Math.min(h-sf.t-sf.b,aw-BARV-300):Math.min(aw,h-sf.t-sf.b-BAR-ROW-PANEL);
     if(!land&&!big)bs=Math.max(bs,Math.round(aw*.75));bs=Math.max(200,Math.floor(bs));PHN.bs=bs;
     const st=R.style;st.setProperty('--bs',bs+'px');st.setProperty('--sat',sf.t+'px');st.setProperty('--sar',sf.r+'px');st.setProperty('--sab',sf.b+'px');st.setProperty('--sal',sf.l+'px')}
   else{['--bs','--sat','--sar','--sab','--sal'].forEach(k=>R.style.removeProperty(k))}
