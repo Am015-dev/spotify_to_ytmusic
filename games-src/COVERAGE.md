@@ -271,7 +271,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Second core set | 9 of 11 | 5 of 5 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 8 | 23 of 25 | 4 of 4 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Large ship: brood carrier | 0 of 14 | 0 of 1 | 0 | 0 | 13 | 2 | not started |
-| nebula-aces | Armada veterans pack | 0 of 8 | 0 of 2 | 0 | 0 | 9 | 1 | not started |
+| nebula-aces | Armada veterans pack | 6 of 8 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 9 | 0 of 18 | 0 of 2 | 0 | 0 | 19 | 1 | not started |
 | nebula-aces | Compact heroes pack | 0 of 12 | 0 of 3 | 0 | 0 | 14 | 1 | not started |
 | nebula-aces | Wave 10 | 0 of 17 | 0 of 5 | 0 | 0 | 21 | 1 | not started |

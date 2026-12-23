@@ -81,7 +81,7 @@ function newGame(opts){if(typeof opts==='string'){const m=opts;opts={players:m==
   rollInitiative(()=>placeRocks(()=>pickEdge(()=>deploy(()=>startRound()))))}
 function addShip(side,e){const P=PILOTS[e.p],T=SHIPS[P.ship];const id='s'+(G.ships.length+1);
   const O=P.ov||{};const s={id,side,token:!!P.tk,pilot:e.p,type:P.ship,name:P.n,ps:P.ps,atk:O.atk!=null?O.atk:T.atk,agi:O.agi!=null?O.agi:T.agi,hull:O.hull||T.hull,sh:O.sh!=null?O.sh:T.sh,shMax:O.sh!=null?O.sh:T.sh,base:T.base||'S',arc:T.arc||'F',
-    x:0,y:0,h:0,dmg:[],crits:[],stress:0,focus:0,evade:0,ion:0,tl:null,tl2:null,dial:null,alive:true,ups:(e.u||[]).map(u=>({id:u,gone:false,used:0})),doneR:[],
+    x:0,y:0,h:0,dmg:[],crits:[],stress:0,focus:0,evade:0,ion:0,tl:null,tl2:null,dial:null,alive:true,ups:keptUps(e.u||[]).map(u=>({id:u,gone:false,used:0})),doneR:[],
     flags:{},bumped:false,rockHit:false,fired:false,moved:false,cost:pilotCost(e)};
   for(const u of s.ups){const U=UPGRADES[u.id];if(U&&U.onAdd)U.onAdd(s)}
   G.ships.push(s)}
@@ -401,8 +401,8 @@ function compareDice(){const A=G.atk,s=ship(A.a),d=ship(A.d);const r=preview(A);
   remaining(h)>remaining(d)?take():go()}
 // an attack out of turn (after defending, at the end of combat ...): o = {target, only: a slot, any: every weapon}; k runs when it is over, k(false) when there is nothing to fire
 const CST=[];
-function bonusAttack(s,o,k){const c={id:s.id,f:s.fired,cur:G.cur,k};G.bonus=Object.assign({id:s.id},o);if(!s.alive||G.winner||!weaponsFor(s).length){G.bonus=null;return k(false)}CST.push(c);s.fired=false;G.atk=null;G.phase='target';G.cur=s.id;refresh()}
-function afterAttackDone(s){if(CST.length&&CST[CST.length-1].id===s.id){const c=CST.pop();s.fired=c.f;G.atk=G.bonus=null;G.again=false;G.cur=c.cur;G.phase='combat';if(checkWin()){refresh();return}return c.k(true)}G.atk=null;if(G.late){G.late=null;s.fired=true;flushDeaths();if(!G.winner)endPhase();return}G.phase='combat';s.fired=true;G.oi++;refresh();if(checkWin())return;nextAttackerLater()}
+function bonusAttack(s,o,k){const c={id:s.id,f:s.fired,cur:G.cur,ph:G.phase,at:G.atk,k};G.bonus=Object.assign({id:s.id},o);if(!s.alive||G.winner||!weaponsFor(s).length){G.bonus=null;return k(false)}CST.push(c);s.fired=false;G.atk=null;G.phase='target';G.cur=s.id;refresh()}
+function afterAttackDone(s){if(CST.length&&CST[CST.length-1].id===s.id){const c=CST.pop();s.fired=c.f;G.atk=c.at;G.bonus=null;G.again=false;G.cur=c.cur;G.phase=['target','amod','dmod','damod','ask'].includes(c.ph)?'combat':c.ph;if(checkWin()){refresh();return}return c.k(true)}G.atk=null;if(G.late){G.late=null;s.fired=true;flushDeaths();if(!G.winner)endPhase();return}G.phase='combat';s.fired=true;G.oi++;refresh();if(checkWin())return;nextAttackerLater()}
 // damage: shields first, then cards; crits face up [R12]. With k the damage may stop for questions (Varn Kessik's choice, Brakk crew,
 // Munitions Jam) and k runs when it is done; without k it resolves at once and those choices are decided by the heuristics.
 function dealDamage(d,hits,crits,src,k,o){o=o||{};if(!d.alive&&d.flags.dyingPS==null){if(k)k();return}if(d.token){hits+=crits;crits=0}// the envoy shuttle never takes a faceup card
@@ -437,8 +437,9 @@ function dealOne(d,faceup,src,inter,o,k){if(!d.token&&d.dmg.some(x=>x.up&&DAMAGE
     const pick=j=>{const c=three.splice(j,1)[0];three.forEach(unhold);G.disc.push(...three);mark('varn');lg(src.side,`${sname(src)} draws 3 damage cards and deals ${DAMAGE[c].n}.`);place(c)};
     if(human(src.side))return ask(src.side,'varn',src.name,`Choose which of the 3 drawn damage cards to deal faceup to ${d.name}; the others are discarded.`,three.map((c,j)=>({k:''+j,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),a=>pick(+a));
     return pick(aiMaarek(three))}
-  if(faceup&&pilotHas(d,'bex')){const two=[hold(drawDamage()),hold(drawDamage())];const pick=j=>{const c=two[j],o=two[1-j];unhold(o);G.disc.push(o);mark('bex');lg(d.side,`${sname(d)} draws 2 damage cards and keeps ${DAMAGE[c].n}.`);place(c)};
-    if(human(d.side))return ask(d.side,'bex',d.name,'Choose the damage card to resolve. The other one is discarded.',two.map((c,j)=>({k:''+j,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),a=>pick(+a));return pick(critRank(two[0])<=critRank(two[1])?0:1)}
+  const fn=faceup?hkFold('faceups',pilotHas(d,'bex')?2:1,d):1;
+  if(fn>1){const two=Array.from({length:fn},()=>hold(drawDamage()));const pick=j=>{const c=two[j];two.forEach((o,i)=>{if(i!==j){unhold(o);G.disc.push(o)}});mark(fn>2?'vessane':'bex');lg(d.side,`${sname(d)} draws ${fn} damage cards and keeps ${DAMAGE[c].n}.`);place(c)};
+    if(human(d.side))return ask(d.side,'bex',d.name,fn>2?'Choose the damage card to resolve. The others are discarded.':'Choose the damage card to resolve. The other one is discarded.',two.map((c,j)=>({k:''+j,l:`${DAMAGE[c].n}: ${DAMAGE[c].t}`})),a=>pick(+a));let lo=0;two.forEach((c,i)=>{if(critRank(c)<critRank(two[lo]))lo=i});return pick(lo)}
   place(hold(drawDamage()))}
 function destroyCheck(d,src){if(hullDmg(d)>=d.hull&&d.alive&&exDelayDeath(d)){if(!d.flags.doomed){d.flags.doomed=true;mark('grudge');lg(d.side,`${sname(d)} is crippled but keeps fighting until the end of combat!`)}return}
   if(hullDmg(d)>=d.hull&&d.alive){if(hkAny('save',d,src))return;const same=G.inCombat&&!!src&&!d.token&&psOf(src)===psOf(d);destroy(d,`${sname(d)} is destroyed!`,same)}}

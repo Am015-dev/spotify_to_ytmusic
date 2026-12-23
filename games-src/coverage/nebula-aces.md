@@ -467,23 +467,23 @@
 |---|---|---|---|
 | Docking for one small ship | adds: carrier holds up to 4 small ships of one type and deploys 2 a round | missing |  |
 
-### Armada veterans pack (2016, off by default): not started
+### Armada veterans pack (2016, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Ship models in the box set | 2 | 0 | missing | LIST |
-| New pilot cards, Talon Maul | 3 | 0 | missing | LIST |
-| New pilot cards, Trident | 3 | 0 | missing | LIST |
-| New title upgrade cards | 3 | 0 | missing | LIST |
-| New modification upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 0 | missing | LIST |
+| Ship models in the box set | 2 | 2 | in | LIST |
+| New pilot cards, Talon Maul | 3 | 3 | in | LIST |
+| New pilot cards, Trident | 3 | 3 | in | LIST |
+| New title upgrade cards | 3 | 3 | in | LIST |
+| New modification upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 21 | 11 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Costs positive or small refit | adds: titles with cost -2 that remove slots | missing |  |
-| Lock at R1-3 | replaces: a modification locks only at R3 and beyond | missing |  |
+| Costs positive or small refit | adds: titles with cost -2 that remove slots | in | box-x16-test.js t_x7, t_shut |
+| Lock at R1-3 | replaces: a modification locks only at R3 and beyond | in | box-x16-test.js m_long |
 
 ### Wave 9 (2016, off by default): not started
 

@@ -47,16 +47,18 @@ const EXPS=[];// filled by exp.js
 function pilotCost(e){return PILOTS[e.p].pts+(e.u||[]).reduce((a,u)=>a+UPGRADES[u].pts,0)}
 function squadCost(sq){return sq.reduce((a,e)=>a+pilotCost(e),0)}
 function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk||P.pod)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||(P.fac===2||P.own)&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
-const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot)||sl==='Tb'&&!!U.tow;// one slot may take three kinds of card
+const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot)||sl==='Tb'&&!!U.tow||sl==='C4'&&U.slot==='C'&&U.pts<=4;// one slot may take three kinds of card
 function upgradesFor(pk,ex){const P=PILOTS[pk];return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return P.u.includes(U.slot)&&(!U.ex||(ex&&ex[U.ex]))&&(!U.only||U.only(P))})}
 // a random legal squadron up to the point limit (unique names only once)
 // unique cards: a pilot and a crew card of the same character share one name (uid) and can't both be fielded [#8]
 const uname=X=>X.uid||X.n;
+// a refit that takes slots away (rm) also takes the cards in them
+const lostSlots=us=>us.flatMap(u=>UPGRADES[u]&&UPGRADES[u].rm||[]),keptUps=us=>{const r=lostSlots(us);return us.filter(u=>!r.includes(UPGRADES[u].slot))};
 // a random legal squadron up to the point limit (unique names only once)
 function randomSquad(f,limit,ex,r){r=r||(n=>Math.floor(Math.random()*n));const pool=factionPilots(f,ex);const sq=[],used=new Set();let cost=0,guard=0;
   while(guard++<60){const opts=pool.filter(k=>PILOTS[k].pts+cost<=limit&&!(PILOTS[k].uniq&&used.has(uname(PILOTS[k]))));if(!opts.length)break;const k=opts[r(opts.length)];const e={p:k,u:[]};cost+=PILOTS[k].pts;if(PILOTS[k].uniq)used.add(uname(PILOTS[k]));sq.push(e)}
   // spend leftover points on upgrades, one per slot (a title that adds a slot adds it to the list)
-  for(const e of sq){const slots=PILOTS[e.p].u.slice();for(const s of slots){const ups=upgradesFor(e.p,ex).filter(k=>slotFits(s,UPGRADES[k])&&!e.u.includes(k)&&!(UPGRADES[k].uniq&&used.has(uname(UPGRADES[k])))&&UPGRADES[k].pts+(UPGRADES[k].must?UPGRADES[UPGRADES[k].must].pts:0)+cost<=limit);if(ups.length&&r(3)){const u=ups[r(ups.length)];e.u.push(u);cost+=UPGRADES[u].pts;if(UPGRADES[u].uniq)used.add(uname(UPGRADES[u]));slots.push(...addedSlots(UPGRADES[u]));const w=UPGRADES[u].must;if(w){e.u.push(w);cost+=UPGRADES[w].pts}}}}
+  for(const e of sq){const slots=PILOTS[e.p].u.slice();for(const s of slots){const ups=upgradesFor(e.p,ex).filter(k=>slotFits(s,UPGRADES[k])&&!e.u.includes(k)&&!(UPGRADES[k].uniq&&used.has(uname(UPGRADES[k])))&&UPGRADES[k].pts+(UPGRADES[k].must?UPGRADES[UPGRADES[k].must].pts:0)+cost<=limit);if(ups.length&&r(3)){const u=ups[r(ups.length)];e.u.push(u);cost+=UPGRADES[u].pts;if(UPGRADES[u].uniq)used.add(uname(UPGRADES[u]));slots.push(...addedSlots(UPGRADES[u]));if(UPGRADES[u].rm){const kept=keptUps(e.u);cost-=e.u.filter(x=>!kept.includes(x)).reduce((a,x)=>a+UPGRADES[x].pts,0);e.u=kept}const w=UPGRADES[u].must;if(w){e.u.push(w);cost+=UPGRADES[w].pts}}}}
   return sq}
 const CORE_DUEL=[[{p:'kael',u:['u_plasma','u_tinker']}],[{p:'knife',u:[]},{p:'slate',u:[]}]];// the core-set learning battle: one heavy fighter against two light fighters
 // the learning game behind "First game" (bench-first.js): one heavy fighter against two light fighters, no upgrades, normal start; no round limit (base rules: fight to destruction)

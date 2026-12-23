@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1107 rows of the box lists need pictures (**FLOW**), 264 are not clear from their name (**?**, the builder decides), 801 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1107 rows of the box lists need pictures (**FLOW**), 267 are not clear from their name (**?**, the builder decides), 801 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -90,7 +90,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | gloamwar | The five governors | x6 | 9 | 4 person or creature, 2 card picture, 1 figure (3D source), 1 tile, 1 board or map | 1 |  |  |
 | gloamwar | The seeing glass (small set) | x7 | 2 | 2 card picture |  |  |  |
 | gloamwar | Towers and catapults | x8 | 4 | 3 card picture, 1 token picture | 2 |  |  |
-| hoardbreakers | Duskholm (box B) | x1 | 13 | 5 card picture, 4 token picture, 2 person or creature, 2 tile | 13 |  |  |
+| hoardbreakers | Duskholm (box B) | x1 | 13 | 5 card picture, 4 token picture, 2 person or creature, 2 tile | 16 |  |  |
 | hollowbough | Old schemer cards | x1 | 3 | 3 card picture |  | 3 |  |
 | hollowbough | Fairground news cards | x2 | 5 | 5 card picture |  | 5 |  |
 | hollowbough | Renowned cards, first set | x3 | 1 | 1 tile |  | 10 |  |
