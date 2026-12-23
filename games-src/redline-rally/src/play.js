@@ -79,7 +79,7 @@ function drawPlan() {
   UI.sel = UI.sel.slice(0, need); full = UI.sel.length === need;
   for (var k = 0; k < UI.gear; k++) { var j = UI.sel[k], x = c.hand[j]; h += '<button class="place"' + (j != null ? ' data-back="' + j + '" aria-label="Take back: ' + esc(cardText(x)) + '"' : ' aria-label="Empty card place" tabindex="-1"') + '>' + (j != null ? '<span class="cd back laid">' + pic('back') + '<i>' + (x === 'X' ? '?' : upgId(x) ? valOf(x) : x) + '</i></span>' : '') + '</button>'; }
   var q = UI.sel.length ? planInfo() : null, stall = need < UI.gear;
-  drawMat({ gear: UI.gear, from: c.gear, opts: opts, cards: h, sum: q ? (q.nx ? q.base + '+?' : q.speed) : '', paid: cost, acts: '<button class="btn go" id="goB"' + (full ? '' : ' disabled') + '>' + (full ? 'Ready' : 'Lay ' + (need - UI.sel.length) + (UI.sel.length ? ' more' : '')) + '</button>' });
+  drawMat({ gear: UI.gear, from: c.gear, opts: opts, cards: h, sum: q ? (q.nx ? q.base + '+?' : q.speed) : '', paid: cost, acts: '<button class="btn go" id="goB"' + (full ? '' : ' disabled') + '>' + (full ? 'Ready' : UI.sel.length + ' of ' + need + ' laid') + '</button>' });
   if (UI.hint) { var hb = $('#gears .g' + UI.hint.gear); if (hb) hb.classList.add('hint'); }
   drawHand({ sel: UI.sel, live: true, lit: !full }); where();
   opts.forEach(function (o) { var b = $('#gears .g' + o.g); if (b) b.classList.toggle('lit', !UI.touched && !UI.hint); });   /* what I can touch now glows: gears and cards first, then the cards still missing, then Ready */
