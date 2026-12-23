@@ -557,5 +557,31 @@
    "won": "[].concat(S.G.winner).indexOf(0)>=0",
    "note": "2 players. Hint = the first step of the game's own round plan (the lamp); questions from cards have no hint, there the computer's Normal answer is used."
   }
+ },
+ "twin-thrones": {
+  "play": "Play: the full game against the computer, as offered (Easy, every add-on box on)",
+  "start": [
+   "[data-start=\"1\"][data-a=play]",
+   "?[data-goalgo]"
+  ],
+  "line": "#instr .tx",
+  "lit": "#pyr .card.av:not(.dim),#draft .wcard.go:not([disabled]),#tokrow .tok.pickable",
+  "go": "#zoom [data-a]:not(.off),#zoom [data-wpick],#acts button,#tapgo",
+  "pop": "#peek:not([hidden]) .pk",
+  "pri": ".go,[data-a=build],[data-goalgo]",
+  "skip": "^(menu|hint|undo|rules|help|close|back|read|log|show again|skip|i know this)",
+  "mine": "!!TT_TEST.U.G&&!TT_TEST.U.G.over&&!TT_TEST.U.busy&&TT_TEST.E.sideToAct(TT_TEST.U.G)===0",
+  "move": "[TT_TEST.U.seq]",
+  "over": "!!TT_TEST.U.G&&!!TT_TEST.U.G.over",
+  "sim": {
+   "init": "return {G:TT.E.newGame({seed:seed,x:TT_BOXUI.chosen()})}",
+   "mine": "TT.E.sideToAct(S.G)===0",
+   "legal": "TT.E.validMoves(S.G)",
+   "rival": "return TT.AI.pick(S.G,level,function(){return TT.E.rnd(S.G)})",
+   "hint": "return TT.AI.pick(S.G,'hint',function(){return 0.5})",
+   "apply": "TT.E.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.winner===0"
+  }
  }
 }
