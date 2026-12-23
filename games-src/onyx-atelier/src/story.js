@@ -46,22 +46,17 @@ var OST = (function () {
     return G;
   }
   // ---------- the floating objective card (never takes taps)
-  function strip(on) {   // reserve a strip under the bar for the goal card (inline, so layout() measures it at once)
-    var bar = document.getElementById('bar'); document.documentElement.classList.toggle('camp', on);
-    if (bar) { bar.style.flexBasis = on ? '88px' : ''; bar.style.paddingBottom = on ? 'var(--goal)' : ''; }
-    var again = function () { if (U().G) UI.layout(); };   // again once any transition on the bar has finished
-    if (bar) bar.addEventListener('transitionend', again, { once: true }); setTimeout(again, 1500);
-  }
+  function strip(on) { document.documentElement.classList.toggle('camp', on); setTimeout(function () { if (U().G) UI.layout(); }, 60); }
   function render() {
     var c = camp(), el = document.getElementById('obj');
     var root = document.documentElement, want = !!(c && U().G);
     if (root.classList.contains('camp') !== want) { strip(want); if (U().G) UI.layout(); }
     if (!want) { if (el) el.remove(); return; }
-    if (!el) { el = document.createElement('div'); el.id = 'obj'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+    if (!el) { el = document.createElement('div'); el.id = 'obj'; el.setAttribute('aria-live', 'polite'); var say = document.getElementById('say'); say.insertBefore(el, say.firstChild); }
     var def = c.def, m = metrics(U().G), n = D.chapters.findIndex(function (x) { return x.id === def.id; }) + 1, prog = 'Turn ' + (m.turns + 1);
     el.innerHTML = '';
-    var tip = !!def.tip && !def.setup.rule && m.turns < 3, h = document.createElement('b'); h.innerHTML = '<i>Stop ' + n + ': </i>'; h.appendChild(document.createTextNode(def.goal.short)); el.appendChild(h);
-    var p = document.createElement('span'); p.textContent = tip ? def.tip : prog; el.appendChild(p); el.classList.toggle('tip', tip);
+    var h = document.createElement('b'); h.innerHTML = '<i>Stop ' + n + ': </i>'; h.appendChild(document.createTextNode(def.goal.short)); el.appendChild(h);
+    var p = document.createElement('span'); p.textContent = prog; el.appendChild(p);
     UI.layout();   // places the card under the title
   }
   // ---------- the story: acted on the shared stage (gx-story.js)
