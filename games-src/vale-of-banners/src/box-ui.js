@@ -34,11 +34,12 @@ function showBoxes() {
 }
 
 /* ---------------- the strip: road, crests, target, small deals ---------------- */
+function boxRowOn() { return bx('x8') || bx('x10') || bx('x11') || bx('x13') || bx('x1o') || bx('x2') || bx('x14'); }
 function renderBoxRow() {
-  var r = $('#boxrow'), s = shownSeat(), p = G.P[s], mine = s === UI.view, on = bx('x8') || bx('x10') || bx('x11') || bx('x13') || bx('x1o') || bx('x2') || bx('x14'); $('#dock').classList.toggle('hasbox', on); r.innerHTML = ''; if (!on) return;
+  var r = $('#boxrow'), s = shownSeat(), p = G.P[s], mine = s === UI.view, on = boxRowOn(); $('#dock').classList.toggle('hasbox', on); r.innerHTML = ''; if (!on) return;
   var mt = mine && myTurn(), M = mt ? legalNow() : [], has = function (k) { return M.some(function (m) { return m.k === k; }); };
   if (p.road) {
-    var N = VB.roadNext(p), wide = sideOn(), all = p.road.length * 3, few = bx('x11') || bx('x13') ? 3 : 5, from = wide ? 0 : Math.max(0, Math.min(p.roadN, all - few)), to = wide ? all : Math.min(all, from + few), w = h('button.road8', { type: 'button', id: 'roadB', 'aria-label': "Pedlar's road, " + p.roadN + ' of ' + all + ' spaces full. Tap to read it', onclick: function () { roadCard(s); } });
+    var N = VB.roadNext(p), wide = sideOn(), all = p.road.length * 3, more = bx('x11') || bx('x13'), few = wide ? (more ? 7 : 9) : L.row ? (more ? 3 : 5) : (more ? 2 : 3), from = Math.max(0, Math.min(p.roadN, all - few)), to = Math.min(all, from + few), w = h('button.road8', { type: 'button', id: 'roadB', 'aria-label': "Pedlar's road, " + p.roadN + ' of ' + all + ' spaces full. Tap to read it', onclick: function () { roadCard(s); } });
     for (var i = from; i < to; i++) w.appendChild(roadSpace(p, i, s));
     if (to < all) w.appendChild(h('span.more', { text: '+' + (all - to) })); if (!N.length) w.appendChild(h('span.more', { text: 'full' })); r.appendChild(w);
   }
@@ -75,7 +76,7 @@ function renderOrchard() {
   o.style.cssText = 'left:' + L.ox + 'px;top:' + L.oy + 'px;width:' + W + 'px;height:' + H + 'px;--sc:' + VB.SEATCOL[s]; var top = h('div.orow'), fs = W < 420 ? 26 : 34;
   G.orow.forEach(function (t, k) { var gl = take.some(function (m) { return m.slot === k; }); top.appendChild(h('button.otile' + (gl ? '.glow' : '') + (t ? '' : '.gone'), { type: 'button', id: 'or-' + k, 'aria-label': t ? VB.tileName(t) + ', number ' + VB.rowNums(G, k).join(' or ') : 'Taken', onclick: function () { tapRow(k); } }, [h('b', { text: VB.rowNums(G, k).join(' ') }), t ? pairEl(t, fs) : h('span.pairt.e', { style: 'height:' + fs + 'px' })])); });
   var sto = h('div.ostore', {}, [coin(), h('b', { text: VB.blackCost(p) })]); G.ostore.forEach(function (t, k) { var gl = buy.some(function (m) { return m.slot === 'o' + k; }); sto.appendChild(h('button.otile' + (gl ? '.glow' : '') + (t ? '' : '.gone'), { type: 'button', id: 'os-' + k, 'aria-label': t ? VB.tileName(t) + ' in the store' : 'Sold', onclick: function () { tapStorePair(k); } }, [t ? pairEl(t, fs) : h('span.pairt.e', { style: 'height:' + fs + 'px' })])); });
-  var rowOf6 = G.orow.length === 6; o.appendChild(top); (rowOf6 ? o : top).appendChild(sto); if (rowOf6) o.classList.add('two'); else o.classList.remove('two');
+  var rowOf6 = G.orow.length === 6 || W < 360; o.appendChild(top); (rowOf6 ? o : top).appendChild(sto); if (rowOf6) o.classList.add('two'); else o.classList.remove('two');
   var hh = (rowOf6 ? 2 : 1) * (fs + 20) + 8, flat = W > (H - hh) * .95, foot = flat ? 6 : 34, S = flat ? Math.min((W - 10) / 10.6, (H - hh - foot) / 8.1) : Math.min((W - 12) / 8, (H - hh - foot) / 10.6), xm = W / 2, ym = hh + (H - hh - foot) / 2, turn = flat ? 30 : 0, svg = '',
     at = function (c) { return flat ? { x: xm + c.y * S * .866, y: ym + (2 - c.c) * S * 1.5 } : { x: xm + (c.c - 2) * S * 1.5, y: ym + c.y * S * .866 }; };   /* wide and low (phone): the lowest layer lies at the bottom */
   VB.TERR.forEach(function (x, i) {   /* a double space is one outline of two hexagons */
