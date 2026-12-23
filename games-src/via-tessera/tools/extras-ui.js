@@ -8,9 +8,10 @@ const path = require('path'), assert = require('assert'), { chromium } = require
   await open(); assert.match(await line(), /With 5 extras/); assert.match(await pg.textContent('#tvs'), /with 5 extras/);
   assert.deepStrictEqual(await start(), { np: 2, map: 'small', salt: true, tiles: 35, venus: true, mk: 'coast', team: false, lone: undefined, early: false, rich: false });
   await pg.click('#tbox'); await pg.click('[data-opt="hill"]'); await pg.click('#drawer [data-x]'); let g = await start(); assert.strictEqual(g.mk, 'hill');   // one side of the board at a time, and it is remembered
-  for (const [np, way, want] of [[1, 'solo', 'solo'], [1, 'camp', 'solo'], [2, 'coop', 'coop'], [2, 'third', 'third']]) { await pg.click(`[data-np="${np}"]`); await pg.click(`[data-way="${way}"]`); assert.match(await line(), /With 4 extras/); g = await start(); assert.strictEqual(g.lone, want); assert.ok(!g.venus && g.salt); }
+  for (const [np, way, want] of [[1, 'solo', 'solo'], [1, 'camp', 'solo'], [2, 'coop', 'coop'], [2, 'third', 'third']]) { await pg.click(`[data-np="${np}"]`); await pg.click(`[data-way="${way}"]`); assert.match(await line(), /With 2 extras/); g = await start(); assert.strictEqual(g.lone, want); assert.ok(!g.venus && !g.salt && !g.mk && g.tiles === 35); }
+  await pg.click('#tbox'); await pg.click('[data-opt="fish"]'); await pg.click('#drawer [data-x]'); assert.strictEqual((await start()).mk, 'coast');   // his games remember their own choice
   await pg.click('[data-np="4"]'); await pg.click('[data-way="team"]'); g = await start(); assert.ok(g.team && g.np === 4 && !g.lone); await pg.click('[data-np="6"]'); g = await start(); assert.ok(g.team && g.np === 6);
-  await pg.click('[data-np="5"]'); g = await start(); assert.ok(!g.team && g.np === 5 && g.venus);
+  await pg.click('[data-np="5"]'); g = await start(); assert.ok(!g.team && g.np === 5 && g.venus && g.salt && g.mk === 'hill');
   await pg.click('[data-np="2"]'); await pg.click('#tbox'); await pg.click('#bxnone'); await pg.click('#drawer [data-x]'); assert.match(await line(), /Base box only/);
   assert.deepStrictEqual(await start(), { np: 2, map: 'small', salt: false, tiles: 0, venus: false, mk: undefined, team: false, lone: undefined, early: false, rich: false }); assert.match(await line(), /Base box only/);
   await pg.click('#tbox'); await pg.click('#bxall'); await pg.click('[data-map="any"]'); await pg.click('#drawer [data-x]'); assert.match(await line(), /A surprise map.*With 5 extras/);
