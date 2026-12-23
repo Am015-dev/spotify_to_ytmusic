@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Measures laws 1, 2 and 3 of PLAYBOOK-MISTAKES.md on a locally built game and writes <game folder>/laws.json (table: python3 scripts/laws.py).
      node scripts/measure-laws.js <slug> [slug...]     builds the game, plays it with real touches at both sizes, then plays 3 x 40 games in its own engine
-       --stage DIR   use a finished build instead of building       --only eye|random   one half only, the other half of laws.json stays
+       --stage DIR   use a finished build instead of building (its commit in DIR/.rev, else HEAD)       --only eye|random   one half only, the other half of laws.json stays
        --touches 30  --games 40  --seed 1                          --probe DIR   print every step, keep every picture in DIR, write nothing else
      node scripts/measure-laws.js --self-test          two toy pages: the bad one must go red on every law, the good one must stay green
 
@@ -192,7 +192,7 @@ const SELFCFG = win => ({ line: '#line', lit: '.sq.lit', can: '.sq', skip: '^men
   else if (!opt('stage')) { const r = cp.spawnSync('python3', [path.join(__dirname, 'build-all.py'), ...list, '--no-check', '--no-look', '--out', stage], { encoding: 'utf8' }); if (r.status) { console.error(r.stdout.slice(-1500), r.stderr.slice(-800)); process.exit(2); } }
   if (PROBE) fs.mkdirSync(PROBE, { recursive: true });
   const srv = await gx.startServer({ stage }), b = await chromium.launch({ ...(fs.existsSync(exe) ? { executablePath: exe } : {}), args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] }), dir = path.join(SRC, 'REVIEWS', 'laws'); let red = 0;
-  const commit = slug => { const m = new RegExp(`"${slug}":\\s*\\("([^"]+)"`).exec(fs.readFileSync(path.join(__dirname, 'build-all.py'), 'utf8')); return cp.execSync(`git log -1 --format=%h -- ${m[1]}`, { cwd: SRC, encoding: 'utf8' }).trim(); };   // the last change of the game that was measured
+  const revF = path.join(stage, '.rev'), rev = fs.existsSync(revF) ? fs.readFileSync(revF, 'utf8').trim() : 'HEAD', commit = slug => { const m = new RegExp(`"${slug}":\\s*\\("([^"]+)"`).exec(fs.readFileSync(path.join(__dirname, 'build-all.py'), 'utf8')); return cp.execSync(`git log -1 --format=%h ${rev} -- ${m[1]}`, { cwd: SRC, encoding: 'utf8' }).trim(); };   // the last change of the game that was measured
   for (const slug of list) {
     if (self) { const { out } = await measure(b, srv.base, slug, SELFCFG(slug === 'bad')), e = out.eye, n = out.next, r = out.random, isBad = e.laptop.far > 20 && e.phone.far > 20 && e.laptop.median > 350 && e.phone.median > 181 && n.silent === n.waits && r.normal === 100 && r.hint === 100 && r.empty === 100, isGood = !e.laptop.far && !e.phone.far && e.laptop.median <= 350 && !n.silent && r.normal < 10 && r.hint < 60 && !r.empty, ok = slug === 'bad' ? isBad : isGood; console.log(`${ok ? 'PASS' : 'FAIL'} the ${slug} page is ${slug === 'bad' ? 'red' : 'green'}: ${JSON.stringify(out)}`); if (!ok) red = 1; continue; }
     const cfg = map[slug], { out, runs, rn } = await measure(b, srv.base, slug, JSON.parse(JSON.stringify(cfg))); if (PROBE) { console.log(JSON.stringify(out)); continue; }
