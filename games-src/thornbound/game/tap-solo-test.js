@@ -7,7 +7,7 @@ async function run(b,W,H){const tag=W+'x'+H,ph=W<900,say=m=>{bad++;console.log('
   const ctx=await b.newContext({viewport:{width:W,height:H},isMobile:ph,hasTouch:true});
   await ctx.route('**/*',r=>new URL(r.request().url()).host==='gns.test'?r.fulfill({status:200,contentType:'text/html',body:html}):r.abort());
   const p=await ctx.newPage();p.on('pageerror',e=>say('PAGE ERROR '+e.message));p.on('console',m=>{if(/ENGINE|move rejected/.test(m.text()))say(m.text().slice(0,300))});await p.goto('https://gns.test/'+(ph?'?phone=1':''));await sleep(1200);
-  if(PARTS)await p.evaluate(x=>{localStorage.setItem('tb_played','1');localStorage.setItem('tb_x1',x)},PARTS);
+  await p.evaluate(x=>{localStorage.setItem('tb_played','1');localStorage.setItem('tb_x2',x)},PARTS);
   for(const s of ['[data-a=play]','[data-a=np][data-v="'+NP+'"]'].concat(NP==='1'?['[data-a=solop][data-v=plain]']:[],['[data-a=start][data-start=go]'])){await p.locator(s+':visible').first().tap();await sleep(250)}
   await p.evaluate(()=>{UI.speed=8;if(!G.sim)return;G.sim.main=9;G.sim.side=[11];G.sim.deck=[15,9,11,15,9,11].slice(0,G.sim.deck.length)});
   const t0=Date.now(),kinds={},cards=new Set();let taps=0,last='',lastT=Date.now(),ends=null;
