@@ -124,10 +124,10 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x11: The lone rival
 
-3 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 72. Pictures in: 0. Prompt cards: `exp-x11-l01`, `exp-x11-l02`, `exp-x11-l03`, `exp-x11-l04`, `exp-x11-l05`, `exp-x11-l06`, `exp-x11-l07`, `exp-x11-l08`, `exp-x11-l09`, `exp-x11-l10`, `exp-x11-l11`, `exp-x11-l12`, `exp-x11-l13`, `exp-x11-l14`, `exp-x11-l15`, `exp-x11-l16`, `exp-x11-l17`, `exp-x11-l18`, `exp-x11-l19`, `exp-x11-l20`, `exp-x11-l21`, `exp-x11-l22`, `exp-x11-l23`, `exp-x11-l24`, `exp-x11-l25`, `exp-x11-l26`, `exp-x11-l27`, `exp-x11-l28`, `exp-x11-l29`, `exp-x11-l30`, `exp-x11-l31`, `exp-x11-l32`, `exp-x11-l33`, `exp-x11-l34`, `exp-x11-l35`, `exp-x11-l36`, `exp-x11-l37`, `exp-x11-l38`, `exp-x11-l39`, `exp-x11-l40`, `exp-x11-l41`, `exp-x11-l42`, `exp-x11-l43`, `exp-x11-l44`, `exp-x11-l45`, `exp-x11-l46`, `exp-x11-lb01`, `exp-x11-lb02`, `exp-x11-lb03`, `exp-x11-lb04`, `exp-x11-lb05`, `exp-x11-lb06`, `exp-x11-lb07`, `exp-x11-lb08`, `exp-x11-lb15`, `exp-x11-lb16`, `exp-x11-lb17`, `exp-x11-lb18`, `exp-x11-lb19`, `exp-x11-lb20`, `exp-x11-lb21`, `exp-x11-lb22`, `exp-x11-lb23`, `exp-x11-lb24`, `exp-x11-lb25`, `exp-x11-lb26`, `exp-x11-lb27`, `exp-x11-lb28`, `exp-x11-lb29`, `exp-x11-lb30`, `exp-x11-lb31`, `exp-x11-lb32`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Rival boards (per map) | 6 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Rival bonus cards | 32 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Rival company cards | 46 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Rival boards (per map) |  |  | in |
+| **FLOW** | Rival bonus cards | 26 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Rival company cards | 46 | card picture, 5:7 (Flow 3:4) | in |

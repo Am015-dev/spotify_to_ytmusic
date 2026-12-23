@@ -44,6 +44,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
+  if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null}   // the bazaar auction (switch ex.sp): see startBazaar
   const brN=np<=4?3:2;if(ex.sp){G.brTotal=brN*np;G.keeps=[];G.keepTotal=brN*np}   // bridge supply: each seat has brN bridges and brN keeps; G.keeps holds the keeps built
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
@@ -108,16 +109,18 @@ function symRots(t){return SYMR[t]}
 // ---------- turns ----------
 function drawNext(){if(G.rstack.length)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
 function nextTile(){if(G.rstack.length)return G.rstack[0];if(G.lake!=null)return G.lake;if(G.stack.length)return G.stack[0];return null}
-function tilesLeft(){return G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)}
+function tilesLeft(){return G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+bazHeld().length}
 function nextPlayer(first){const p=first?G.first||0:(G.cur.p+1)%G.np;startTurn(p,false)}
+// a sprite still on the board pays its owner 1 point at the start of each of his turns
+function spritePoint(p){if(G.spr&&G.spr.id){const sf=G.figs.find(f=>f.s+f.k+f.p===G.spr.id);if(sf&&sf.p===p){const o=P(p);o.score+=1;o.sc.extra+=1;lg(`${o.nm}’s sprite brings 1 point.`,'good');fx('score',{r:find(sf.s),pts:1,win:[p],by:p,fs:[],extra:'sprite'})}}}
 function startTurn(p,bonus){if(G.over)return;
   // a sprite still on the board pays its owner 1 point at the start of each of his turns
-  if(!bonus&&G.spr&&G.spr.id){const sf=G.figs.find(f=>f.s+f.k+f.p===G.spr.id);if(sf&&sf.p===p){const o=P(p);o.score+=1;o.sc.extra+=1;lg(`${o.nm}’s sprite brings 1 point.`,'good');fx('score',{r:find(sf.s),pts:1,win:[p],by:p,fs:[],extra:'sprite'})}}
+  if(!bonus)spritePoint(p);
   // with the abbey in hand and a hole on the board, the player first chooses: draw, or put the abbey on a hole
   if(G.ex.ab&&P(p).abbey&&nextTile()!=null&&holes().length){G.cur={p,t:null,bonus:!!bonus,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='pre';return}
   drawTurn(p,bonus)}
 function drawTurn(p,bonus){let t;
-  while(true){t=drawNext();if(t==null){finish(p);return}
+  while(true){t=drawNext();if(t==null){if((G.bazQ&&G.bazQ.length)||G.bazDue){turnsOver();return}finish(p);return}
     if(G.wyr&&TT[t].wyr&&G.wyr.at==null){G.wyr.aside.push(t);lg('The wyrm still sleeps. The tile is put aside; draw again.');continue}
     if(G.rules&&G.rules.noturn){const sr=symRots(t);G.fix={t,r:sr[rnd(sr.length)]}}
     if(legalPlacements(t).length||bridgePlacements(t,p,false).length)break;
@@ -136,6 +139,8 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv?ri
   if(wasRv){if(TT[t].V[0].length===1)G.rv=null;else G.rv={x:m.x,y:m.y,d:wasRv.nd,lt:wasRv.lt||G.rv.lt}}
   if(TT[t].lake){lg('The river ends at the pond. Normal tiles come next.','big')}
   lg(`${p.nm} places “${TT[t].n}”.`);fx('place',c.k);
+  // a bazaar tile drawn from the stack starts an auction once the turns are over (see turnsOver)
+  if(TT[t].baz&&!c.auct)G.bazDue={p:c.p};
   // mason: does this tile extend the road/town that holds my mason?
   if(G.ex.tb&&!c.bonus){const b=G.figs.find(f=>f.p===c.p&&f.k==='bld');if(b){const T=G.tiles[c.k];const br=find(b.s);if(TSEG[t].some((s,i)=>(s.ty==='C'||s.ty==='R')&&find(T.s0+i)===br)){c.bonusEarned=true;lg(`${p.nm}’s mason earns an extra turn after this one.`,'good')}}}
   if(!figMoves(c.p).some(x=>x.act!=='skip')){finishTurn()}}
@@ -300,7 +305,51 @@ function takeGoods(F,who){if(F.ty==='C'&&G.ex.tb){const got=GOODS.filter(g=>F.gd
 function endTurn(){const c=G.cur;G.step=null;
   if(G.abq){abAdvance();return}
   if(c.bonusEarned&&tilesLeft()>0){G.stats.bonus++;startTurn(c.p,true);return}
+  turnsOver()}
+// ---------- the bazaar auction (switch ex.sp) ----------
+// the tiles of a running auction, in hand or owned, not yet laid; plus the tiles waiting in the lay-out queue
+function bazHeld(){const b=G&&G.baz,o=[];if(b){o.push(...b.tiles);for(const p in b.own)o.push(b.own[p]);if(b.pick)o.push(b.pick.t)}if(G&&G.bazQ)for(const q of G.bazQ)o.push(q.t);return o}
+// after the mover's turn (and any mason extra turn): lay the queued bazaar tiles, or start a waiting auction, or the next seat
+function turnsOver(){
+  if(G.bazQ&&G.bazQ.length){bazTurn();return}
+  if(G.bazDue){const by=G.bazDue.p;G.bazDue=null;if(G.stack.length>=G.np){startBazaar(by);return}lg('Too few tiles are left for a bazaar. None is auctioned.')}
+  if(G.bazAfter!=null){G.cur.p=G.bazAfter;G.bazAfter=null}
   nextPlayer(false)}
+function startBazaar(by){const np=G.np;G.baz={by,tiles:G.stack.splice(0,np),own:{},who:null,pick:null,bid:0,top:null,ask:[],after:by};
+  G.step='baz';fx('bazaar',{by});lg(`${P(by).nm} draws a bazaar: ${np} tiles go up for auction.`,'big');nextPicker()}
+// the picker is the first seat after the placer (the placer comes last) that has no tile yet; the last seat gets the last tile free
+function nextPicker(){const b=G.baz,np=G.np;const left=[];for(let i=1;i<=np;i++){const p=(b.by+i)%np;if(b.own[p]==null)left.push(p)}
+  if(left.length===1){const p=left[0];b.own[p]=b.tiles.shift();fx('sold',{t:b.own[p],p,b:0,to:null});lg(`${P(p).nm} gets the last tile free.`);finishBazaar();return}
+  b.who=left[0];b.pick=null;b.bid=0;b.top=null;b.ask=[]}
+// the tiles are laid in turn order from the seat after the placer; the placer lays last
+function finishBazaar(){const b=G.baz,np=G.np;G.bazQ=[];for(let i=1;i<=np;i++){const p=(b.by+i)%np;G.bazQ.push({p,t:b.own[p]})}G.bazAfter=b.by;G.baz=null;bazTurn()}
+// one queued tile: its owner places it; a tile with no place goes aside and the turn is over
+function bazTurn(){const q=G.bazQ.shift(),p=P(q.p),t=q.t;spritePoint(q.p);G.turn++;
+  if(!legalPlacements(t).length&&!bridgePlacements(t,q.p,false).length){G.disc.push(t);G.stats.discards++;lg(`“${TT[t].n}” fits nowhere. It is set aside.`,'bad');fx('discard');G.step=null;turnsOver();return}
+  G.cur={p:q.p,t,bonus:false,k:null,bonusEarned:false,auct:1,figPlaced:null,scored:[]};G.step='place';
+  lg(`${p.nm} lays the bazaar tile “${TT[t].n}”.`,'turn');fx('turn',q.p)}
+// points move between seats (score and sc.extra; may go below 0). from/to may be null: nobody pays or gets it
+function bazPay(from,to,amt){if(from!=null){P(from).score-=amt;P(from).sc.extra-=amt}if(to!=null){P(to).score+=amt;P(to).sc.extra+=amt}}
+// the picked tile goes to its owner, the payment moves, then the next picker
+function bazEnd(owner,from,to,amt){const b=G.baz,t=b.pick.t;b.own[owner]=t;b.pick=null;bazPay(from,to,amt);
+  fx('sold',{t,p:owner,b:amt,to});lg(to==null?`${P(owner).nm} takes “${TT[t].n}” for ${amt}, paid to nobody.`:`${P(owner).nm} gets “${TT[t].n}”; ${amt} points ${from===owner?'to '+P(to).nm:'from '+P(from).nm}.`,'good');nextPicker()}
+function doBaz(m){const b=G.baz,pk=b.who,pp=P(pk);
+  if(m.act==='pick'){const t=b.tiles.splice(m.i,1)[0];b.pick={t,b:m.b};b.bid=m.b;b.top=null;b.ask=[];
+    for(let i=1;i<G.np;i++){const q=(pk+i)%G.np;if(b.own[q]==null)b.ask.push(q)}
+    lg(`${pp.nm} puts “${TT[t].n}” up at ${m.b}.`);
+    if(!b.ask.length)bazEnd(pk,pk,null,m.b);
+    return}
+  if(m.act==='bid'||m.act==='nobid'){const q=b.ask.shift();
+    if(m.act==='bid'){b.bid=m.b;b.top=q;lg(`${P(q).nm} bids ${m.b}.`)}else lg(`${P(q).nm} passes.`);
+    if(!b.ask.length&&b.top==null)bazEnd(pk,pk,null,b.bid);   // nobody outbid: the picker pays his bid to nobody
+    return}
+  if(m.act==='take')bazEnd(pk,pk,b.top,b.bid);   // the picker buys: pays the top bidder
+  if(m.act==='sell')bazEnd(b.top,b.top,pk,b.bid);   // the picker sells: the top bidder owns it and pays him
+}
+function bazMoves(){const b=G.baz;
+  if(b.pick==null){const o=[];b.tiles.forEach((t,i)=>{for(let x=0;x<=6;x++)o.push({act:'pick',i,b:x})});return o}
+  if(b.ask.length){const o=[];for(let x=b.bid+1;x<=b.bid+5;x++)o.push({act:'bid',b:x});return o.concat([{act:'nobid'}])}
+  return [{act:'take'},{act:'sell'}]}
 // the carts of this turn, in turn order from the mover: each drives to a free feature it can reach, or goes home
 function nextCart(){const c=G.cur;
   while(c.carts&&c.carts.length){const q=c.carts[0];
@@ -481,7 +530,7 @@ function abAdvance(){const q=G.abq.length?G.abq.shift():null;
   if(q==null||!holes().length){G.abq=[];G.abDone=true;finish();return}
   G.cur={p:q,t:null,bonus:false,k:null,bonusEarned:false,figPlaced:null,scored:[]};G.step='pre'}
 // the game ends, unless a seat with an abbey gets one more chance first (the seat that found no tile starts)
-function finish(p){if(G.over)return;
+function finish(p){if(G.over)return;if(G.baz)return;if((G.bazQ&&G.bazQ.length)||G.bazDue){turnsOver();return}   // the bazaar still has tiles: it goes first
   if(G.ex.ab&&G.abq==null&&!G.abDone&&p!=null){const seats=[];for(let i=0;i<G.np;i++){const q=(p+i)%G.np;if(P(q).abbey)seats.push(q)}if(seats.length&&holes().length){G.abq=seats;abAdvance();return}}
   endGame()}
 function endGame(){G.step=null;
@@ -521,7 +570,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&nbrCount(x+dx,y+dy)===8)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;if(G.step==='keep')return G.cur.keepQ[0].win[0];return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;if(G.step==='keep')return G.cur.keepQ[0].win[0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -531,16 +580,20 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='cap')return capMoves(G.cur.cap).concat([{act:'nocap'}]);
   if(G.step==='wyrm')return wyrmDirs().map(d=>({act:'wyrm',d}));
   if(G.step==='cart')return G.cur.carts[0].to.map(s=>({act:'cart',s})).concat([{act:'cart',s:-1}]);
-  if(G.step==='keep')return [{act:'keep',yes:1},{act:'keep',yes:0}];return[]}
+  if(G.step==='keep')return [{act:'keep',yes:1},{act:'keep',yes:0}];if(G.step==='baz')return bazMoves();return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
-function isLegal(m,s){if(m.act==='place'){if(G.step!=='place'||!TT[G.cur.t]||!symRots(G.cur.t).includes(m.r))return false;
+function isLegal(m,s){
+  // the auction: a pick may name any whole price 0 to 99, a bid any whole price above the top bid up to 99
+  if(G.step==='baz'&&m.act==='pick'&&G.baz.pick==null)return Number.isInteger(m.i)&&m.i>=0&&m.i<G.baz.tiles.length&&Number.isInteger(m.b)&&m.b>=0&&m.b<=99;
+  if(G.step==='baz'&&m.act==='bid'&&G.baz.ask.length)return Number.isInteger(m.b)&&m.b>G.baz.bid&&m.b<=99;
+  if(m.act==='place'){if(G.step!=='place'||!TT[G.cur.t]||!symRots(G.cur.t).includes(m.r))return false;
   if(m.b)return bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).some(q=>q.x===m.x&&q.y===m.y&&q.r===m.r&&q.b[0]===m.b[0]&&q.b[1]===m.b[1]);
   return canPlace(G.cur.t,m.r,m.x,m.y)}return validMoves(s).some(x=>same(x,m))}
 function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==sideToAct()||!m||!isLegal(m,s))return {success:false,error:'illegal move '+JSON.stringify(m)};
   const before=G.cur;
   switch(m.act){case 'place':doPlace(m);break;case 'fig':doFig(m);break;case 'abb':doAbbot();break;case 'skip':finishTurn();break;case 'wyrm':doWyrm(m);break;
      case 'lady':doLady(m);break;case 'gate':doGate(m);break;case 'spr':doSpr(m);break;
-     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break;case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}case 'abbey':doAbbey(m);break;case 'pass':abAdvance();break;case 'cart':doCart(m);break;case 'barn':doBarn(m);break;case 'bridge':doBridge(m);break;case 'keep':doKeep(m);break}
+     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break;case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}case 'abbey':doAbbey(m);break;case 'pass':abAdvance();break;case 'cart':doCart(m);break;case 'barn':doBarn(m);break;case 'bridge':doBridge(m);break;case 'keep':doKeep(m);break;case 'pick':case 'bid':case 'nobid':case 'take':case 'sell':doBaz(m);break}
   UI.mv={p:s,m,k:before.k};
   if(typeof onMoveDone==='function')onMoveDone(m,s,before);
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
@@ -549,7 +602,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
 function heldOff(pi,k){let n=0;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
 function checkInvariants(){const v=[];if(!G)return v;
   // every tile counted exactly once
-  const inHand=G.cur&&G.step==='place'?1:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand;if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
+  const inHand=G.cur&&G.step==='place'?1:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length;if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
   // tower floors: the players' floors and the floors on the towers add up to the start
   if(G.tow){let s=0;for(const p of G.pl)s+=p.fl;for(const q in G.tow)s+=G.tow[q].h;if(s!==G.flTotal)v.push(`floors ${s} != ${G.flTotal}`)}
   // every figure counted exactly once
