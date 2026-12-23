@@ -13,7 +13,9 @@ var TEAM = [
   { no: '5', prof: [[-43, 14], [-38, 16], [0, 16], [18, 13], [40, 13], [45, 11]], top: 19, wheels: [-27, 27, 22, 12], hel: '#ff9a4c', two: '#ffb347', blower: 1 },
   { no: '4', prof: [[-46, 9], [-36, 15], [-8, 13], [22, 11], [42, 6], [50, 2.5]], top: 15, wheels: [-28, 28, 21, 12], hel: '#1f7f8c', two: '#fff2d6', fin: 1, pipes: 1 },
   { no: '8', prof: [[-48, 6], [-34, 17], [2, 19], [30, 16], [46, 9], [50, 4]], top: 13, wheels: null, hel: '#ffd35a', two: '#5a2a5c', roof: 1 },
-  { no: '11', prof: [[-45, 12], [-32, 15], [2, 14], [28, 11], [45, 7], [49, 4]], top: 16, wheels: [-27, 27, 22, 11], hel: '#e2452b', two: '#c93a25', grille: 1 }   /* the cars of the added boxes */
+  { no: '11', prof: [[-45, 12], [-32, 15], [2, 14], [28, 11], [45, 7], [49, 4]], top: 16, wheels: [-27, 27, 22, 11], hel: '#e2452b', two: '#c93a25', grille: 1 },   /* the cars of the added boxes */
+  { no: '16', prof: [[-47, 8], [-34, 16], [-4, 17], [26, 13], [44, 9], [50, 3]], top: 14, wheels: [-28, 27, 22, 11], hel: '#ffd35a', two: '#fff2d6', roof: 1 }, { no: '2', prof: [[-46, 6], [-34, 12], [-6, 15], [24, 14], [42, 8], [49, 3]], top: 15, wheels: [-29, 28, 21, 11], hel: '#5a2a5c', two: '#fff6e0', pipes: 1 },
+  { no: '14', prof: [[-44, 13], [-36, 17], [2, 17], [26, 14], [42, 13], [46, 9]], top: 17, wheels: [-27, 27, 23, 12], hel: '#fff6e0', two: '#e9c48f', blower: 1 }   /* automated rivals of box 4 */
 ];
 function smoothPath(p) {
   var a = p.concat(p.slice().reverse().map(function (q) { return [q[0], -q[1]]; })), P = new Path2D(), n = a.length, m = function (i) { var u = a[i % n], v = a[(i + 1) % n]; return [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2]; }, s = m(n - 1);
@@ -114,7 +116,7 @@ function carsLive(c, dt, s) {
     LIVE.mark = function () { c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - 13 * z, by - 19 * z * up); c.lineTo(bx + 13 * z, by - 19 * z * up); c.closePath(); c.lineJoin = 'round'; c.strokeStyle = '#2a2140'; c.lineWidth = 11 * z; c.stroke(); c.strokeStyle = '#fffaf0'; c.lineWidth = 6 * z; c.stroke(); c.fillStyle = COLS[G.cars[UI.seat].col].hex; c.fill(); }; } else LIVE.mark = null;   /* this one is mine */
   if (MAP.ghost) { c.globalAlpha = .55; drawCar(c, G.cars[MAP.ghost.i].col, MAP.ghost.x, MAP.ghost.y, MAP.ghost.a, { k: k }); c.globalAlpha = 1; }
   list.sort(function (a, b) { return a.y - b.y; }).forEach(function (e) {
-    var v = e.v, car = G.cars[e.i], bend = tk.bend ? tk.bend((v.p + .5) * tk.seg) : 0, sp = v.spd || 0, hot = !car.legend && v.eng <= 1 , a = e.a + (v.rot || 0) / 57.2958 + bend * .16 * Math.min(1, sp * 90), sh = noAnim() ? 0 : Math.sin(t * 38 + e.i * 2) * (sp ? .5 : .28);
+    var v = e.v, car = G.cars[e.i], bend = tk.bend ? tk.bend((v.p + .5) * tk.seg) : 0, sp = v.spd || 0, hot = !car.legend && v.eng <= 1 , a = e.a + (v.rot || 0) / 57.2958 + bend * .16 * Math.min(1, sp * 90) + (v.across && !sp ? 1.25 : 0), sh = noAnim() ? 0 : Math.sin(t * 38 + e.i * 2) * (sp ? .5 : .28);
     drawCar(c, car.col, e.x, e.y + sh, a, { k: k, lean: Math.max(-.34, Math.min(.34, -bend * sp * 70)), steer: Math.max(-.6, Math.min(.6, bend * 1.3)), roll: v.p * tk.seg });
     var tx = e.x - Math.cos(a) * 46 * k, ty = e.y - Math.sin(a) * 46 * K * k - 8 * k;
     if (sp && !CALM && Math.random() < dt * 34) puff(tx, ty, 1, { r: 4 * k, g: 20, c: '#efe2dc', d: .7, vx: -Math.cos(a) * 40, vy: -Math.sin(a) * 24 });
