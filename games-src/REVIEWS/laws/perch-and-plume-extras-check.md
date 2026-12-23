@@ -17,7 +17,7 @@ By somebody who did not build them. Sources read: the publisher's rule book of t
 4. **Wrong and open:**
    - A copied power that itself copies (copy of a copy) is still not offered: two such birds could go on for ever.
    - Wing widths of the 180 base birds are ours, inside the classes 30, 50, 65, 75 and 100 cm. Added powers ask for 40, 45, 49 and 110 cm, so a few base birds fall on the other side. Their beaks follow our pictures (103 right, 72 left; published 108 and 63).
-   - The title is slow: about 3 seconds to show here without a graphics card, 13 and 26 on reloads in the same tab; the build that was live before needed 0.2. Not from this check: the branch before it is the same. For the worker of the table.
+   - The title is slow: about 3 seconds to show here without a graphics card, 13 and 26 on reloads in the same tab; the page published on 22 Dec needed 0.2. Not from this check: the branch before it is the same. The page published on 23 Dec 05:17 has it too. For the worker of the table.
    - On the phone the switches lie below the players: two touches, but a scroll between them. "Base box only" and "All extras" are at the top.
 5. **Open questions, not changed:** friendly goal side for the five hummingbird goals and "room for eggs": our own values, no public ones found. The printed tiles of the hummingbird box were not seen by me, nor its solo cards.
 6. **Mixes played** (`tests/extras-mix.js`): none, all, each alone, every pair, the modes, 100 random mixes with 2 games each, for 1 to 7 players: 1,331 games, 542,602 moves, 55 ties. Points, goal places, nectar, turns, eggs and leftovers of boxes that are off counted again by hand: 0 faults. Boxes off = the same game move for move.
