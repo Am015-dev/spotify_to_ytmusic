@@ -22,6 +22,9 @@ for(let t=0;t<BR0;t++){const d=TT[t];if(d.V.length||d.id==='ABX')continue;
     if(d.gar){BRV[t+'~'+a+'n']=TT.length;TT.push({...d,gar:0,id:d.id+'~'+a+'n',set:'brv',c:0,start:0,e,br:[a,a+2],base0:t})}}}   // n: no abbots in the game, so the garden is only a picture and must not take a segment number
 const brKind=(t,a)=>BRV[t+'~'+a+(TT[t].gar&&!G.ex.abb?'n':'')];
 const TSEG=TT.map((_,t)=>tileSegs(t));
+// the tunnel mouths of a tile: the local numbers of its road segments that a tile-local side listed in the flag tun leads to (none for other tiles)
+const TUL=TT.map((d,t)=>{const o=[];if(d.tun==null)return o;for(const ch of String(d.tun))TSEG[t].forEach((s,i)=>{if(s.ty==='R'&&s.e.includes(+ch))o.push(i)});return o});
+const tunL=t=>G&&G.ex.tu?TUL[t]:[];   // no mouths unless the switch is on
 // local lookup: which town/road segment owns a side, which field owns a half-edge
 const SIDESEG=TT.map((d,t)=>{const o=[-1,-1,-1,-1];TSEG[t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')for(const e of s.e)o[e]=i});return o});
 // split sides (the hills box, switch ex.hi): a side listed by two town segments; SIDESEG2[t][side] = the second owner, -1 otherwise
@@ -90,6 +93,7 @@ const SETN={
   mo:'Great abbeys',
   m2:'Pilgrim abbeys',
   lo:'Lookouts',
+  tu:'Tunnels',
   };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -130,6 +134,8 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
    // the gold switch (ex.go): 16 bars; G.gold maps a tile key to its bars on the map, p.bars are the bars a seat holds (see goldShare)
    if(ex.go){G.gold={};G.goldLeft=16;for(const p of G.pl)p.bars=0}
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
+  // tunnels (switch tu): G.tun maps a claimed mouth 'key,local seg' to its seat; G.tunq[seat] the open token of a pair; G.tunJ the joined mouth pairs (see tunnels below)
+  if(ex.tu){const pr=np===2?3:np===3?2:1;G.tun={};G.tunq=G.pl.map(()=>null);G.tunJ=[];G.tunTotal=2*pr*np;for(const p of G.pl)p.tun=2*pr}
   // the wind roses (switch ex.wr) with no river: WR_CR starts the game in place of the normal start tile, which stays in the box
   const wrStart=!!ex.wr&&!ex.river&&!ex.r2;
   // the schoolhouse (switch sc): its two halves lie to the right of the normal start tile; off with the river or the wind roses (see G.tea)
@@ -159,7 +165,7 @@ function find(a){let r=a;while(G.par[r]!==r)r=G.par[r];while(G.par[a]!==r){const
 function segWorld(t,r,i){const s=TSEG[t][i];return s.e?s.e.map(e=>(e+r)%4):null}
 function initFd(t,r,i,x,y){const s=TSEG[t][i],k=key(x,y);
   if(s.ty==='C'){const g={wine:0,grain:0,cloth:0};if(s.g)g[s.g]++;return {ty:'C',tiles:[k],oe:sidesOf(t,i).map(e=>k+','+((e+r)%4)),pen:s.p,gd:g,cat:s.cat,done:0,...(TT[t].siege?{sg:1}:{})}}
-  if(s.ty==='R')return {ty:'R',tiles:[k],oe:segWorld(t,r,i).map(e=>k+','+e),inn:s.inn,done:0};
+  if(s.ty==='R')return {ty:'R',tiles:[k],oe:segWorld(t,r,i).map(e=>k+','+e).concat(tunL(t).includes(i)?[tunPseudo(k,i)]:[]),inn:s.inn,done:0};
   if(s.ty==='F')return {ty:'F',tiles:[k],ct:[]};
   return {ty:s.ty,x,y,done:0}}
 function merge(a,b){const ra=find(a),rb=find(b);if(ra===rb)return ra;const A=G.fd[ra],B=G.fd[rb];
@@ -337,7 +343,10 @@ function doMage(m){const c=G.cur,p=P(c.p),was=G.mag[m.w]!=null,old=was?magRoot(m
 function magPts(pts,F,on){for(const w of on)pts=w==='m'?pts+F.tiles.length:Math.ceil(pts/2);return pts}
 // the figures on the road or town r leave the map (after they have been paid, or with no winner)
 function magLeave(r){for(const w of magOn(r))G.mag[w]=null}
-function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;if(G.ex.ph&&c.ph){phMoves(pi,T,o);return o}const nf=G.rules&&G.rules.nofield;
+function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!T)return o;
+  // tunnels (switch tu): once a turn, a token goes on any unclaimed mouth on the map; it does not end the step (see doTun)
+  if(G.ex.tu&&!c.tund&&p.tun>0)for(const m of tunMouths())o.push({act:'tun',k:m.k,l:m.l});
+  if(G.ex.ph&&c.ph){phMoves(pi,T,o);return o}const nf=G.rules&&G.rules.nofield;
   const ab=abbotOut(pi);if(ab!=null)o.push({act:'abb'});
   if(!TT[T.t].vol)segsOf(T.t).forEach((s,i)=>{const root=find(T.s0+i),fs=figsIn(root);
      // the shepherd (hills box): a field with no other shepherd; he is no follower, so he may share a field with anything but a shepherd; nofield does not stop him
@@ -424,6 +433,27 @@ function doBridge(m){const c=G.cur,p=P(c.p),T=G.tiles[m.k],[x,y]=unkey(m.k);cons
   for(const s of [m.a,(m.a+2)%4]){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;const b=N.s0+SIDESEG[N.t][(OPP(s)-N.r+4)%4];
     const root=merge(T.s0+n,b);const e1=m.k+','+s,e2=key(x+DX[s],y+DY[s])+','+OPP(s);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==e1&&e!==e2)}
   lg(`${p.nm} lays a bridge over the field.`,'good');fx('bridge',{k:m.k,a:m.a})}
+// ---------- tunnels (switch ex.tu) ----------
+// A tunnel tile's flag tun names the tile-local sides whose road ends at a tunnel mouth; each such road segment has one more open edge,
+// the pseudo edge k+',m'+local segment, which faces no square. A mouth is claimed by a token (G.tun['k,l']=seat). The second token of one seat
+// (tokens go in pairs: 1st+2nd, 3rd+4th) joins its two mouths: both pseudo edges go and the two roads merge (G.tunJ keeps the joins).
+// A token is an extra move of the figure step, once a turn (c.tund); it does not end the step. Scoring: scoreAfter looks at the roads joined (c.tunS).
+const mouthOf=m=>{const p=m.split(',');return [p[0]+','+p[1],+p[2]]};   // 'x,y,l' -> ['x,y', l]
+const tunPseudo=(k,i)=>k+',m'+i;
+const tunSeg=m=>{const [k,l]=mouthOf(m);return G.tiles[k].s0+l};
+const tunJoined=(k,i)=>{const m=k+','+i;return (G.tunJ||[]).some(([a,b])=>a===m||b===m)};
+const tunE=e=>e.indexOf(',m')>=0;   // a pseudo edge: it faces no square
+// the unclaimed mouths on the map: {k,l} for each tunnel road segment of a placed tile that no token has claimed
+function tunMouths(){const o=[];for(const k of G.order){const T=G.tiles[k];for(const l of tunL(T.t))if(G.tun[k+','+l]==null)o.push({k,l})}return o}
+// a token: the mouth is claimed for the seat; the seat's second token joins its open mouth with this one
+function doTun(m){const c=G.cur,p=P(c.p),seat=c.p,mk=m.k+','+m.l;c.tund=1;p.tun--;G.tun[mk]=seat;
+  if(G.tunq[seat]==null){G.tunq[seat]=mk;lg(`${p.nm} lays a tunnel token at a mouth.`,'good');return}
+  const a=G.tunq[seat];G.tunq[seat]=null;G.tunJ.push([a,mk]);
+  const [ka,la]=mouthOf(a),sa=G.tiles[ka].s0+la,sb=G.tiles[m.k].s0+m.l;
+  const root=find(sa)===find(sb)?find(sa):merge(sa,sb);
+  const pa=tunPseudo(ka,la),pb=tunPseudo(m.k,m.l);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==pa&&e!==pb);
+  (c.tunS=c.tunS||[]).push(sa,sb);
+  lg(`${p.nm}’s two tunnel tokens join the roads: they are one road now.`,'good')}
 // the corners of four placed tiles that the tile k closes: each with its four parts [{k,seg:[global field segments]}]; a granary is allowed only where every part is field and no field there holds a granary
 function barnCorners(k){const [x,y]=unkey(k),o=[];
   for(const cx of [x,x+1])for(const cy of [y,y+1]){
@@ -952,6 +982,8 @@ function scoreAfter(){const c=G.cur,T=G.tiles[c.k];const [x,y]=unkey(c.k);const 
   TSEG[T.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(T.s0+i))});
   // the roads of tiles bridged this turn
   for(const bk of c.br||[]){const B=G.tiles[bk];TSEG[B.t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')roots.add(find(B.s0+i))})}
+  // the roads joined by a tunnel token this turn (see doTun)
+  for(const g of c.tunS||[])roots.add(find(g));
   // ferries (switch fr): a road that a ferry joined or reopened may be finished anywhere on the map: every road is looked at
   if(G.ex.fr)for(const r in G.fd)if(G.fd[r].ty==='R')roots.add(+r);
   // the abbey closes the roads and towns of its neighbours: check them too
@@ -1121,7 +1153,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   for(const id in grp){const g=grp[id];if(!g.segs.length)continue;const ty=g.ty;
     if(ty==='C'||ty==='R'){const tiles=new Set([k]);let oe=[],pen=0,inn=0,cat=0;const gd={wine:0,grain:0,cloth:0};
       for(const rt of g.roots){const F=G.fd[rt];for(const q of F.tiles)tiles.add(q);oe=oe.concat(F.oe);if(ty==='C'){pen+=F.pen;cat=cat||F.cat;for(const q of GOODS)gd[q]+=F.gd[q]}else inn=inn||F.inn}
-      for(const i of g.segs){const s=segs[i];for(const e of s.e)oe.push(k+','+((e+r)%4));if(ty==='C'){pen+=s.p;cat=cat||s.cat;if(s.g)gd[s.g]++}else inn=inn||s.inn}
+      for(const i of g.segs){const s=segs[i];for(const e of s.e)oe.push(k+','+((e+r)%4));if(ty==='R'&&tunL(t).includes(i))oe.push(tunPseudo(k,i));if(ty==='C'){pen+=s.p;cat=cat||s.cat;if(s.g)gd[s.g]++}else inn=inn||s.inn}
       oe=oe.filter(e=>!cut.has(e));g.tiles=tiles.size;g.oe=oe;g.pen=pen;g.cat=cat;g.inn=inn;g.gd=gd;g.done=oe.length===0}
     else if(ty==='F'){const cs=new Set();for(const rt of g.roots)for(const c of G.fd[rt].ct)cs.add(find(c));g.cityRoots=[...cs];g.localCities=[];for(const i of g.segs)for(const c of segs[i].ac)g.localCities.push(c)}
     else{g.nb=nb;g.done=nb===9}
@@ -1190,6 +1222,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'cart':doCart(m);break;
     case 'barn':doBarn(m);break;
     case 'bridge':doBridge(m);break;
+    case 'tun':doTun(m);break;
     case 'esc':doEsc(m);break;
     case 'back':doBack(m);break;
     case 'prot':doProt(m);break;
@@ -1311,8 +1344,10 @@ function roadsAnew(){
     for(const a of mine)for(const b of nb)merge(a,b)}}
   // the segments of one road stay in its set; the open edges below are rebuilt from scratch
   for(const k in G.fer){const T=G.tiles[k],[a,b]=G.fer[k];merge(T.s0+a,T.s0+b)}
+  for(const [a,b] of G.tunJ||[])merge(tunSeg(a),tunSeg(b));
   for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);segsOf(T.t).forEach((s,i)=>{if(s.ty!=='R')return;const g=T.s0+i;
-    for(const e of segWorld(T.t,T.r,i))if(!G.tiles[key(x+DX[e],y+DY[e])])G.fd[find(g)].oe.push(k+','+e)})}
+    for(const e of segWorld(T.t,T.r,i))if(!G.tiles[key(x+DX[e],y+DY[e])])G.fd[find(g)].oe.push(k+','+e)
+    if(tunL(T.t).includes(i)&&!tunJoined(k,i))G.fd[find(g)].oe.push(tunPseudo(k,i))})}
   // a road stays done only when it is closed and the same set of segments was scored before
   const now=roadSets();for(const q in now){const F=G.fd[now[q]];F.done=!F.oe.length&&done.has(q)?1:0}}
 // ---------- invariants and test hooks ----------
@@ -1331,12 +1366,15 @@ function checkInvariants(){const v=[];if(!G)return v;
   if(G.cir){const n=G.cir.bag.length+G.cir.out.length+(G.cir.at!=null?1:0);if(n!==16)v.push(`circus ${n} != 16`);if(G.cir.at!=null&&!TT[G.tiles[G.cir.at].t].cir)v.push('tent off the circus tile')}
   // the hills box: the sheep bag and the tokens of all shepherds make up the 18 sheep; at most one shepherd per seat
   if(G.bag){let n=G.bag.length;for(const f of G.figs)if(f.k==='shp'){n+=(f.sh||[]).length}if(n!==18)v.push(`sheep ${n} != 18`);for(const p of G.pl)if(G.figs.filter(f=>f.p===p.i&&f.k==='shp').length>1)v.push('two shepherds of one seat')}
+  // tunnels (switch tu): the tokens in hand and claimed make up the whole supply
+  if(G.ex.tu){const held=G.pl.reduce((a,p)=>a+p.tun,0),on=Object.keys(G.tun).length;if(held+on!==G.tunTotal)v.push(`tunnel tokens ${held}+${on} != ${G.tunTotal}`)}
   for(const f of G.figs){const r=find(f.s),F=G.fd[r];if(!F)v.push('figure on a dead root');else{if(F.done&&F.ty!=='F'&&!(G.step==='keep'&&(G.cur.keepQ||[]).some(e=>e.r===r)))v.push(`figure left in a finished ${F.ty}`);
     if(f.pr&&!['C','R','M'].includes(F.ty))v.push('protected figure off a road, town or priory');
     if(f.k==='bld'&&!figsIn(r).some(q=>q.p===f.p&&isFol(q.k)))v.push('mason without its owner');if(f.k==='pig'&&!figsIn(r).some(q=>q.p===f.p&&isFol(q.k)))v.push('hog without its farmer');
     if(F.ty==='G'&&f.k!=='abb'||f.k==='abb'&&F.ty!=='G'&&F.ty!=='M')v.push('abbot rule broken');if((f.k==='bld'&&F.ty!=='C'&&F.ty!=='R')||(f.k==='pig'&&F.ty!=='F'))v.push('special figure on the wrong feature')}}
   for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(N){const a=edgeT(T.t,T.r,s),b=edgeT(N.t,N.r,OPP(s));if(a!==b&&a!=='A'&&b!=='A')v.push('edge mismatch at '+k)}}}
-  for(const r in G.fd){const F=G.fd[r];if(G.par[r]!=+r)v.push('fd on non-root');if(F.oe)for(const e of F.oe){const [x,y,s]=e.split(',').map(Number);if(G.tiles[key(x+DX[s],y+DY[s])])v.push('open edge faces a tile '+e)}if((F.ty==='C'||F.ty==='R')&&!F.oe.length&&!F.done&&!(OPENSTEP.includes(G.step)&&((G.ex.fr&&F.ty==='R')||F.tiles.includes(G.cur.k)||G.cur.t===ABX||(G.cur.br||[]).some(q=>F.tiles.includes(q)))))v.push('closed but unscored '+F.ty)}
+  for(const r in G.fd){const F=G.fd[r];if(G.par[r]!=+r)v.push('fd on non-root');if(F.oe)for(const e of F.oe){if(tunE(e))continue;   // a tunnel mouth's pseudo edge faces no square
+     const [x,y,s]=e.split(',').map(Number);if(G.tiles[key(x+DX[s],y+DY[s])])v.push('open edge faces a tile '+e)}if((F.ty==='C'||F.ty==='R')&&!F.oe.length&&!F.done&&!(OPENSTEP.includes(G.step)&&((G.ex.fr&&F.ty==='R')||F.tiles.includes(G.cur.k)||G.cur.t===ABX||(G.cur.br||[]).some(q=>F.tiles.includes(q))||(G.cur.tunS||[]).some(q=>find(q)===+r))))v.push('closed but unscored '+F.ty)}
   // the gold switch: the 16 bars are on the map, in the supply or held by the seats
   if(G.gold){let n=G.goldLeft;for(const k in G.gold)n+=G.gold[k];for(const p of G.pl)n+=p.bars;if(n!==16)v.push(`bars ${n} != 16`)}
   // bridges: the bridges in hand plus the bridged tiles on the board are the whole supply
