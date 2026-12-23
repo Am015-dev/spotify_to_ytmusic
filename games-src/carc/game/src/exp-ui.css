@@ -115,3 +115,6 @@
 @media (max-width:600px){#hand:has(.btn.big + .btn.big) .btn.big{font-size:16px!important;padding-left:10px!important;padding-right:10px!important;min-width:0!important}}
 /* the shadow helper: the plain follower, half see-through */
 .shd{opacity:.5!important;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)!important}
+#hand .btn[aria-pressed=true]{box-shadow:0 0 0 3px #f6d36b;filter:none}
+#hand .btn[aria-pressed=false]{filter:saturate(.45) brightness(.82)}
+#modal .card .btn[data-a=more] small{display:block;margin-left:.5em}

@@ -451,7 +451,7 @@ function mageSpots(){
   xpClearSpots();
   for(const m of magMoves()){
     if(m.w!==w||m.s==null||m.s<0)continue;
-    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]),T=G.tiles[G.sk[m.s]],lab=TSEG[T.t][G.sl[m.s]].ty==='M'?'Town':'Road';
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]),T=G.tiles[G.sk[m.s]],lab=TSEG[T.t][G.sl[m.s]].ty==='C'?'Town':'Road';
     xpGlowBtn(m,s,wx,wy,xpSvg(w==='m'?'mage':'witch'),lab,'Put the '+(w==='m'?'mage':'witch')+' on this '+lab.toLowerCase(),()=>magAns(m));
   }
   placeOverlay()}
