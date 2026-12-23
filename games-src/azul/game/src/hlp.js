@@ -11,9 +11,9 @@ const HPIC={
   racks:()=>hSVG([0,1,2,3,4].map(r=>Array.from({length:r+1},(_,k)=>`<rect x="${52-(k+1)*10}" y="${4+r*12}" width="9" height="9" rx="2" fill="#d6c29a" stroke="#9a7a4e" stroke-width="1"/>`).join('')).join('')+hT(4,42,4,9)+hT(2,32,16,9)+hT(2,42,16,9)+hT(0,22,28,9)),
   oneColour:()=>hSVG(`<rect x="6" y="8" width="52" height="14" rx="3" fill="#d6c29a" stroke="#9a7a4e" stroke-width="1.5"/>${hT(1,20,9,12)}${hT(1,33,9,12)}${hT(1,46,9,12)}<rect x="6" y="28" width="52" height="14" rx="3" fill="#d6c29a" stroke="#9a7a4e" stroke-width="1.5"/>${hT(0,33,29,12)}${hT(3,46,29,12)}<path d="M22 31l8 8m0-8l-8 8" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>`),
   blocked:()=>hSVG(`<rect x="4" y="10" width="26" height="14" rx="3" fill="#d6c29a" stroke="#9a7a4e" stroke-width="1.5"/><path d="M34 17h6" stroke="#a07040" stroke-width="3" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>`<rect x="${4+i*12}" y="34" width="11" height="11" rx="2" fill="#fffaf0" stroke="#cdb995"/>`).join('')}${hT(2,4+24,35,9)}${hT(2,6,11,12)}<path d="M8 12l16 10m0-10L8 22" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>`),
-  floor:()=>hSVG(`${[0,1,2,3,4,5,6].map(i=>`<rect x="${3+i*8.6}" y="12" width="7.6" height="14" rx="2" fill="#ecd3c7" stroke="#a8493a" stroke-width="1"/><text x="${6.8+i*8.6}" y="22.5" font-size="6.5" font-weight="800" text-anchor="middle" fill="#a8302a" font-family="sans-serif">${['−1','−1','−2','−2','−2','−3','−3'][i]}</text>`).join('')}${hT(0,6,34,13)}${hT(0,22,40,13)}<path d="M13 49v7M29 55v7" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>`),
+  floor:()=>hSVG(`${[0,1,2,3,4,5,6].map(i=>`<rect x="${3+i*8.6}" y="12" width="7.6" height="14" rx="2" fill="#ecd3c7" stroke="#a8493a" stroke-width="1"/><text x="${6.8+i*8.6}" y="22.5" font-size="6.5" font-weight="800" text-anchor="middle" fill="#a8302a" font-family="sans-serif">${String(floorAt(i)).replace('-','−')}</text>`).join('')}${hT(0,6,34,13)}${hT(0,22,40,13)}<path d="M13 49v7M29 55v7" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>`),
   wall:()=>hSVG(`${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<rect x="${4+c*11.4}" y="${4+r*11.4}" width="10.4" height="10.4" rx="2" fill="#fffaf0" stroke="#cdb995"/>`).join('')).join('')}${hT(1,4+11.4*1,4+11.4*2,10.4)}${hT(2,4+11.4*2,4+11.4*2,10.4)}${hT(0,4+11.4*2,4+11.4*1,10.4)}${hT(4,4+11.4*2,4+11.4*3,10.4)}${hRing(4+11.4*2-1,4+11.4*2-1,12.4,12.4,3)}`),
-  bonus:()=>hSVG(`${[0,1,2,3,4].map(c=>hT(c,3+c*11.6,3,10.4)).join('')}<text x="32" y="26" text-anchor="middle" font-size="9" font-weight="800" fill="#2f8a4a" font-family="sans-serif">row +2</text>${[0,1,2].map(r=>hT(r+1,6,31+r*11.4,10.4)).join('')}<text x="22" y="44" font-size="9" font-weight="800" fill="#2f8a4a" font-family="sans-serif">column +7</text><text x="22" y="58" font-size="9" font-weight="800" fill="#2f8a4a" font-family="sans-serif">colour +10</text>`),
+  bonus:()=>hSVG(`${[0,1,2,3,4].map(c=>hT(c,3+c*11.6,3,10.4)).join('')}<text x="32" y="26" text-anchor="middle" font-size="9" font-weight="800" fill="#2f8a4a" font-family="sans-serif">row +${bonusOf(null).row}</text>${[0,1,2].map(r=>hT(r+1,6,31+r*11.4,10.4)).join('')}<text x="22" y="44" font-size="9" font-weight="800" fill="#2f8a4a" font-family="sans-serif">column +${bonusOf(null).col}</text><text x="22" y="58" font-size="9" font-weight="800" fill="#2f8a4a" font-family="sans-serif">colour +${bonusOf(null).colour}</text>`),
   goal:()=>hSVG(`${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<rect x="${4+c*11.4}" y="${4+r*11.4}" width="10.4" height="10.4" rx="2" fill="#fffaf0" stroke="#cdb995"/>`).join('')).join('')}${[0,1,2,3,4].map(r=>[0,1,2,3,4].filter(c=>c<=r).map(c=>hT(((c-r)%5+5)%5,4+c*11.4,4+r*11.4,10.4)).join('')).join('')}`)
 };
 const HLP_STEPS={
@@ -21,7 +21,7 @@ const HLP_STEPS={
   wall:{target:()=>bfQ('.bf-c.pick'),title:'Set a tile',text:'Tap a glowing wall space. It scores for the tiles it touches.',pic:HPIC.wall}
 };
 const HLP_RULES=[
-  {phase:'pick',title:'Take one colour',text:'Pick a kiln and a colour. You take every tile of that colour. The rest slide to the middle.',pic:HPIC.kiln},
+  {phase:'pick',title:'Take one colour',get text(){return G&&G.fk?'Take every tile of one colour from a kiln. The rest slide to the middle, but not from a special kiln.':'Pick a kiln and a colour. You take every tile of that colour. The rest slide to the middle.'},pic:HPIC.kiln},
   {phase:'pick',title:'The middle',text:'Taking from the middle first also takes the Sun token. It costs floor points, but you start next round.',pic:HPIC.middle},
   {phase:'pick',title:'Round end',text:'When every kiln and the middle are empty, the round ends. Each full rack sends one tile to your wall.',pic:HPIC.racks},
   {phase:'pick',title:'Game end',get text(){const b=bonusOf(null);return `A full wall row ends the game. Bonuses: row +${b.row}, column +${b.col}, all five of a colour +${b.colour}.`},pic:HPIC.bonus},
@@ -45,7 +45,9 @@ function hlpFallback(hp){try{if(G.phase==='wall'){const q=G.wt&&G.wt.q;if(!q||q.
 function hlpDeny(m,hp){try{if(m.act!=='take'||G.np!==2)return '';const o=G.pl[(hp.i+1)%2];const w=rvNeeds(G,o).find(x=>x.c===m.c);if(!w)return '';const S=cloneS(G);applyTake(S,hp.i,m);return rvCount(S,m.c)<w.n?` It blocks ${o.nm}'s rack ${w.r+1}.`:''}catch(e){return ''}}
 // the "why" (<= 15 words), from the same move the advice function picked
 function hlpWhy(m,hp){try{
-  if(m.act==='wall')return capW(`Column ${m.c+1} touches the most tiles: +${adjPts2(hp.wall,m.r,m.c)} now.`,15);
+  if(m.act==='share')return capW(`Send ${TNAME[m.c].toLowerCase()} to kiln ${m.to+1}: it helps the next player least.`,15);
+  if(m.act==='wall'){const chip=validMoves(hp.i).some(x=>x.x2&&x.c===m.c)?(w=>w.x2&&w.c===m.c)(aiWall(hp.i))?' Use the ×2 chip now.':' Keep the ×2 chip.':'';
+    return capW(`Column ${m.c+1}: +${adjPts2(hp.wall,m.r,m.c)} now.${chip}`,15)}
   const pv=preview(m,hp.i);let t;
   if(m.line===5)t='No better choice: every other move scores less this round.';
   else if(pv.full&&pv.pts!=null)t=`Fills rack ${m.line+1}: about +${pv.pts} when the round ends${pv.pen?`, minus ${-pv.pen} floor`:''}.`;
@@ -53,7 +55,9 @@ function hlpWhy(m,hp){try{
   const d=hlpDeny(m,hp);return capW(t,15-(d?d.trim().split(/\s+/).length:0))+d}catch(e){return ''}}
 const hlpTile=m=>{const a=m.src<0?G.ctr:G.fac[m.src];if(!a)return null;const k=a.findIndex(t=>t===m.c);return k<0?null:bfEl((m.src<0?'c':'f'+m.src)+'_'+k)};
 // the plan for the bulb (and for the sweep): where the ghost finger goes
-function hlpPlan(){if(!BF.on||BF.busy||UI.tut||UI.modal||!G||G.over||isClient())return null;const hp=me();if(!hp)return null;const m=bfAdvice(hp)||hlpFallback(hp);if(!m)return null;
+function hlpPlan(){if(!BF.on||BF.busy||UI.tut||UI.modal||!G||G.over||isClient())return null;const hp=me();if(!hp)return null;
+  if(G.go&&G.go.t==='share'){const m=aiShare(hp.i);return m?{m,hp,target:()=>bfQ(`[data-bfsrc="${m.to}"]`),from:null}:null}
+  const m=bfAdvice(hp)||hlpFallback(hp);if(!m)return null;
   if(m.act==='wall'){const q=G.wt&&G.wt.q;if(!q||m.r!==q.r)return null;return {m,hp,target:()=>bfSlot(`w${hp.i}_${q.r}_${m.c}`),from:null}}
   if(m.act!=='take'||G.phase!=='offer')return null;
   const sel=UI.sel;

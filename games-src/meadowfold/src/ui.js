@@ -235,7 +235,7 @@ function renderCentral() {
 // beside the instruction: the pouch, or the button this moment needs. Everything here has its fixed place, nothing pushes the valley.
 function renderSide() {
   var e = $('#tside'); if (!e) return; var i, B = function (id, l, c, a) { return '<button type="button" class="btn ' + c + '" id="' + id + '"' + (a ? ' aria-label="' + a + '"' : '') + '>' + l + '</button>'; };
-  e.innerHTML = UI.busy ? (UI.go ? B('goOn', 'Continue', 'primary') : UI.skip ? '' : B('skipB', 'Skip', 'ghostb', 'Skip to the end of this turn')) : UI.foeOpen ? B('backB', 'Back', 'primary', 'Back to your cards') :
+  e.innerHTML = UI.busy ? (UI.go ? B('goOn', 'Continue', 'primary') : UI.skip ? '' : B('skipB', 'Skip', 'ghostb', 'Skip to the end of this turn')) : UI.foeOpen ? B('backB', 'Back', 'primary', 'Back to your cards') : myTurn() && E.seat().offer ? B('spB', 'Choose', 'primary', 'Choose your spirit card') :
     UI.sel && UI.sel.kind === 'row' ? B('readB', 'Read card', 'ghostb') : myTurn() && G.turn.took < 0 && UI.undo.length ? undoBtn() :
     (i = endInfo()) ? '<button type="button" class="pouch endc' + (i.last ? ' last' : '') + '" id="endC"><b>' + esc(i.k) + '</b></button>' :
     '<span class="pouch" title="Tokens left in the pouch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1.5 3h-3zM7.5 8.5C4 11 3.5 20 12 20s8-9 4.5-11.5z"/></svg><span><b>' + E.bagCount() + '</b><i> left</i></span></span>';
@@ -505,7 +505,7 @@ function renderLine() {   // one instruction (bold) and one short reason; during
   else if (UI.say) { b = UI.say.b; t = UI.say.s; }
   else if (s.ai) b = s.name + '\'s turn';
   else if (UI.foeOpen) { var fs = G.seats[foeNow()]; b = 'Look at ' + fs.name + '\'s valley'; t = E.empties(fs) + ' empty hexes, ' + E.score(fs).total + ' points. Tap Back to go on.'; }
-  else if (s.offer) b = 'Keep one spirit card';
+  else if (s.offer) { b = 'Choose one spirit card to keep'; t = 'Give it a home and its bonus counts.'; }
   else if (UI.sel && UI.sel.kind === 'row' && G.row[UI.sel.i]) {
     var rc = E.card(G.row[UI.sel.i]), rp = planFor(s, rc.id), no = noTake(s, rc.id); b = no || 'Tap Invite: ' + rc.name;
     t = (rp ? rp.cost ? 'Needs ' + planText(rp) + '.' : 'Its habitat is ready in your valley.' : 'No room for its habitat.');
@@ -549,6 +549,7 @@ function onTap(e) {
   if (t.closest('#skipB')) { skipTurn(); return; }
   if (UI.busy && UI.next && !t.closest('.gx-drawer,.gx-bar')) { hurry(); return; }   // a tap during a move finishes that move
   if (t.closest('#backB')) { UI.foeOpen = false; render(); return; }
+  if (t.closest('#spB')) { showSpiritPick(); return; }
   if (t.closest('#endC')) { toast(endInfo().t); return; }
   if (t.closest('#fgSkip')) { FG.skip(); return; }
   if (t.closest('#readB')) { bigCard(UI.sel.i); return; }

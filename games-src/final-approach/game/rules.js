@@ -155,7 +155,7 @@
     flights('yellow', 'Exceptional conditions 1', 'yellow', 0, 4), flights('yellow2', 'Exceptional conditions 2', 'yellow', 4, 7),
     flights('red', 'Elite pilots only 1', 'red', 0, 3), flights('red2', 'Elite pilots only 2', 'red', 3, 5), flights('black', 'Heroic landings', 'black', 0, 3),
     { id: 'x1', title: 'Box: Postcard Airports', blocks: [
-      ['line', 'Switch it on under <b>More boxes</b> when you choose a flight.'],
+      ['line', 'Its flights are in the list. Switch it off under <b>More boxes</b>.'],
       ['row', hp('stop'), FD.mods.glide.name, 'Nobody uses the engines. Each of you rolls 4 dice and places 3. After every round the plane glides 1 space: tabs and planes count as always.'],
       ['line', 'You land without a speed, but all four icy columns must be done.'],
       ['row', hp('gauge'), FD.mods.head.name, 'The wind dial starts at −3 and lowers your speed. The tilt turns it as usual.'],

@@ -102,8 +102,8 @@ var WHW = (function () {
   // open the Rules book (rules.js) at the subject whose name starts with `name` (the sentence line and refusals point here)
   function page(name) {
     if (!window.GXR) return;
-    var n = String(name || '').toLowerCase(), p = WH_RULEBOOK.filter(function (x) { return x.id === name; })[0] || WH_RULEBOOK.filter(function (x) { return x.sec.toLowerCase().indexOf(n) === 0; })[0];
-    GXR.open((p || WH_RULEBOOK[0]).id);
+    var n = String(name || '').toLowerCase(), B = WH_RULEBOOK(), p = B.filter(function (x) { return x.id === name; })[0] || B.filter(function (x) { return x.sec.toLowerCase().indexOf(n) === 0; })[0];
+    GXR.open((p || B[0]).id);
   }
   // ------------------------------------------------------------------ boot
   var done = false;

@@ -15,3 +15,4 @@ Sources read by the checker: two published English prints of the box behind the 
 - **Page, by taps at 402x724 and 2048x1085:** 36 checks (both switches stand on the title, reload, running game both ways, nothing left behind while off).
 - **Off, with a good reason:** Night Distillers, because the words of 17 of its 20 fortune cards are not public; everything else of it works and has its switch. "All extras" leaves it off, the line says "Not finished yet". The Exchange Rack is not built: its numbers are not public.
 - Tests: `cauldron-fair/extras-check-test.js`, `x2-test.js` (4 new), `extras-page-test.js`. Picture: `cauldron-fair-extras-check.jpg`.
+- **Quick gate:** 7 of 13; three miss their reference pictures, three failed in the same way before this check: `menu` (journey text under a button), `cf-art` (two pictures not painted), `cf-start` (it expects 2 to 4 makers, the title now offers 5).
