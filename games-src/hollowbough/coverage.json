@@ -1976,43 +1976,98 @@
    "id": "x1",
    "name": "Old schemer cards",
    "year": 2018,
-   "switch": "off by default",
+   "switch": "off by default (Three Odd Lodgers, our own design in its place)",
    "items": [
     {
      "what": "Cards in the pack",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X1 card 1: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X1 card 2: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X1 card 3: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Cost and points of the three cards",
      "published": null,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "face values not public: searched the publisher rule sheets (public copies), a fan data project and web search"
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: Attic Moth",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Crooked House",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Long Table",
+     "published": 0,
+     "ours": 1,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
     }
    ],
    "rules": [
@@ -2020,105 +2075,245 @@
      "rule": "Deck of 128",
      "change": "the 3 cards may be shuffled in",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js"
     },
     {
      "rule": "A card is always played into your own city",
      "change": "schemer card 3 moves into the robbed opponent city after its theft",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js"
     },
     {
      "rule": "A rival city card stays put",
      "change": "one card can be taken from a rival city",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js"
     },
     {
      "rule": "Solo with the spider queen (x10)",
      "change": "Card 3 used by her takes your highest-value green card even with a full city, goes to your city, you discard 2; if you play card 3 into her city it takes one green card, she discards 2 (1 pt token per card discarded) and it never fires again; card 1: she first discards down to 8 at random, renowned cards go back to her; card 2 counts in her score",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Three Odd Lodgers is our own box (three single cards that bend a habit of the game), tested in packs-test.js"
+    },
+    {
+     "rule": "Ours: 3 cards join the deck",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: each pack has its own switch"
+    },
+    {
+     "rule": "Ours: Attic Moth: 1 of the last 6 discards into the hand",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Attic Moth"
+    },
+    {
+     "rule": "Ours: Crooked House: 1 point per empty space, at most 6",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Crooked House"
+    },
+    {
+     "rule": "Ours: Long Table: 1 berry for every 4 cards, at most 3",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Long Table"
+    },
+    {
+     "rule": "Ours: may be mixed with every other extra box",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: 6 computer games with everything on"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x2",
    "name": "Fairground news cards",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "off by default (The Travelling Players, our own design in its place)",
    "items": [
     {
      "what": "Cards in the set",
      "published": 15,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Distinct cards",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Copies, cost, colour and points of each",
      "published": null,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "face values not public: searched the publisher rule sheets (public copies), a fan data project and web search"
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself)",
      "published": null,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more",
      "published": null,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them",
      "published": null,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18)",
      "published": null,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards",
      "published": null,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X2 card 6: green: may give 2 cards to an opponent for 3 point tokens",
      "published": null,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: Juggling Otter",
+     "published": 0,
+     "ours": 3,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Puppet Wagon",
+     "published": 0,
+     "ours": 3,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Drum Rabbit",
+     "published": 0,
+     "ours": 3,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Ticket Booth",
+     "published": 0,
+     "ours": 3,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: Grand Finale",
+     "published": 0,
+     "ours": 3,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
     }
    ],
    "rules": [
@@ -2126,118 +2321,237 @@
      "rule": "Deck of 128",
      "change": "15 cards are shuffled in (advised for experienced players)",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js"
     },
     {
      "rule": "One city space per card",
      "change": "all champion cards share one space",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js"
     },
     {
      "rule": "Solo with the spider queen (x10)",
      "change": "she ignores their text",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Travelling Players is our own box (a company of travelling players, five kinds of cards), tested in packs-test.js"
+    },
+    {
+     "rule": "Ours: 15 cards join the deck",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: each pack has its own switch"
+    },
+    {
+     "rule": "Ours: Juggling Otter: 1 point token per kind of good held",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Juggling Otter"
+    },
+    {
+     "rule": "Ours: Puppet Wagon: 2 cards with 3 or fewer in hand, else 1 twig",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Puppet Wagon"
+    },
+    {
+     "rule": "Ours: Drum Rabbit: 1 point token, 2 when a rival has more cards",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Drum Rabbit"
+    },
+    {
+     "rule": "Ours: Ticket Booth: 1 card after a shared basic place",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Ticket Booth"
+    },
+    {
+     "rule": "Ours: Grand Finale: 1 point per colour with 2 cards or more",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Grand Finale"
+    },
+    {
+     "rule": "Ours: may be mixed with every other extra box",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: 6 computer games with everything on"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x3",
    "name": "Renowned cards, first set",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "off by default (Master Plans, our own design in its place)",
    "items": [
     {
      "what": "Renowned cards (5 critters, 5 buildings)",
      "published": 10,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 1: on play: play 1 card from hand or Meadow worth up to 3 pts free",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 2: draw 2 after you play a critter; 1 good after you play a building",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 3: worker spot: achieve an event without its requirements; no second worker on the event",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 4: green: discard any hand cards, then draw to your hand limit",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 5: end: 2 pts per basic event and 3 per special event you achieved",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 6: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 7: green: gain 2 goods of any kind",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 8: end: 2 pts per unique critter in your city",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 9: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X3 card 10: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Cost, points and named home card of each",
      "published": null,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "face values not public: searched the publisher rule sheets (public copies), a fan data project and web search"
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: plans, 2 for each player",
+     "published": 0,
+     "ours": 10,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "tile"
+     }
     }
    ],
    "rules": [
@@ -2245,59 +2559,115 @@
      "rule": "No such cards",
      "change": "setup: split into buildings and critters, deal each player 1 of each face down; rest to the box unseen; they are not in your hand and ignore the hand limit",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js"
     },
     {
      "rule": "Pay the printed cost to play",
      "change": "or discard the named card from your city and play it free; from then on no more copies of the named card for you",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js"
     },
     {
      "rule": "A card leaves its worker/occupied token",
      "change": "when upgrading, the token or worker moves onto the renowned card (worker blocks, no activation)",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js"
     },
     {
      "rule": "Card identity",
      "change": "counts as the named card for events and free plays; the great tree cannot give a free renowned critter",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js"
     },
     {
      "rule": "City holds 15",
      "change": "each renowned card opens one extra space but still uses a space",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js"
     },
     {
      "rule": "Cards can be discarded or removed",
      "change": "renowned cards can never leave your city",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js"
     },
     {
      "rule": "Solo rival plays 1 card after yours",
      "change": "when you play a renowned card give him 3 point tokens and he plays 2 cards",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: Master Plans is our own box (two secret plans for everybody, finished as a turn while they are true), tested in packs-test.js"
+    },
+    {
+     "rule": "Ours: everybody gets 2 secret plans",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: each pack has its own switch; a rival never sees my plans"
+    },
+    {
+     "rule": "Ours: finishing a plan is a turn, costs nothing, gives points and a gift",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: plan"
+    },
+    {
+     "rule": "Ours: Early Roof only before Summer",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: Early Roof"
+    },
+    {
+     "rule": "Ours: an unfinished plan scores nothing",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: a rival never sees my plans"
+    },
+    {
+     "rule": "Ours: solo rival gets 3 points for each plan left",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: solo"
+    },
+    {
+     "rule": "Ours: may be mixed with every other extra box",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "packs-test.js: 6 computer games with everything on"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x4",
