@@ -1,5 +1,5 @@
 // Strategy gate (PLAYBOOK-MISTAKES 3.13): who wins against Normal? Runs in about a minute, one process per core.
-// BOX=x4|leaders|mimic|ember|x4all node balance.js 60 : the same with a box on; the rows can also be leaders (marshal,hawker,...): that leader, played by Normal, against another one drawn
+// BOX=x4|leaders|mimic|ember|x4all|x5|lead5|cascade|root|x5all node balance.js 60 : the same with a box on; the rows can also be leaders (marshal,hawker,...): that leader, played by Normal, against another one drawn
 // node balance.js [games per row]      random legal play < 10 %, always the hint < 60 %, the three plans within 15 points of each other, scores like the real game (60 to 70)
 const VG = require('./src/engine.js'), VAI = require('./src/ai.js'), V = VG.V, { fork } = require('child_process'), os = require('os');
 const ROWS = ['random', 'hint', 'research', 'explore', 'cards', 'easy', 'hard'], KEYS = ['research', 'temple', 'idols', 'slots', 'guards', 'cards', 'fear'];
@@ -11,7 +11,7 @@ function mover(kind) {
   return G => VAI.choose(G, 'normal', kind);
 }
 function game(kind, g, W) {
-  const B = { x4: { x4: true }, leaders: { x4: true, leaders: true }, mimic: { x4: true, leaders: true, track: 'mimic' }, ember: { x4: true, leaders: true, track: 'ember' }, x4all: { x4: true, leaders: true, track: ['mimic', 'ember'][(g >> 1) % 2], red: true } }[process.env.BOX] || {}, me = g % 2, G = VG.newGame(Object.assign({ np: 2, side: +process.env.SIDE || 1, seed: 9000 + g, seats: [{ name: 'A', style: 'mixed' }, { name: 'B', style: 'mixed' }] }, B, V.LEAD[kind] ? { leaders: me ? [null, kind] : [kind] } : {})), a = mover(kind), b = mover('normal'); let n = 0;
+  const B = { x4: { x4: true }, leaders: { x4: true, leaders: true }, mimic: { x4: true, leaders: true, track: 'mimic' }, ember: { x4: true, leaders: true, track: 'ember' }, x5: { x5: true }, lead5: { lead5: true }, cascade: { track: 'cascade' }, root: { track: 'root' }, x5all: { x5: true, lead5: true, track: ['cascade', 'root'][(g >> 1) % 2] }, x4all: { x4: true, leaders: true, track: ['mimic', 'ember'][(g >> 1) % 2], red: true } }[process.env.BOX] || {}, me = g % 2, G = VG.newGame(Object.assign({ np: 2, side: +process.env.SIDE || 1, seed: 9000 + g, seats: [{ name: 'A', style: 'mixed' }, { name: 'B', style: 'mixed' }] }, B, V.LEAD[kind] ? { leaders: me ? [null, kind] : [kind] } : {})), a = mover(kind), b = mover('normal'); let n = 0;
   while (G.phase === 'play' && n++ < 900) { const s = VG.actor(G); let m = (s === me ? a : b)(G); if (!VG.apply(G, m).ok) throw new Error('illegal ' + JSON.stringify(m)); }
   const S = VG.score(G, me), R = VG.score(G, 1 - me), p = G.p[me]; return { win: G.winner === me ? 1 : G.winner === -1 ? .5 : 0, S, opp: R.total, glass: p.glass, note: p.note, guards: p.guards.length, found: p.found, helpers: p.helpers.length, bought: p.deck.concat(p.play, p.hand).filter(i => V.CARDS[i].cost).length, turns: G.turns / 2, over: G.phase };
 }

@@ -239,6 +239,7 @@
   var n1 = function (t) { return t.map(function (x) { return TNAME[x]; }).join(' and '); };
   function opText(ops) {
     return (ops || []).map(function (o) {
+      var t5 = VD && VD.T5 && VD.T5(o); if (t5) return t5;
       if (o.xr) return (o.must ? 'drop ' : 'you may drop ') + (o.left ? 'the first item' : o.xr === 'i' ? 'an item' : 'a card') + ' of the stall';
       if (o.gr) return 'one guardian gift is ready again';
       if (o.gx) return 'turn down an unused guardian gift';
