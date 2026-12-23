@@ -12,7 +12,7 @@
   function copyP(p) { var r = p.res, q = { name: p.name, ai: p.ai, style: p.style, res: { coin: r.coin, compass: r.compass, tablet: r.tablet, arrow: r.arrow, jewel: r.jewel }, deck: p.deck.slice(), hand: p.hand.slice(), play: p.play.slice(), ex: p.ex, note: p.note, ns: p.ns, glass: p.glass, gs: p.gs, guards: p.guards.slice(), idols: p.idols.slice(), temple: p.temple.slice(), helpers: p.helpers.slice(), trav: p.trav.slice(), passed: p.passed, exiled: p.exiled.slice(), fearTiles: p.fearTiles, found: p.found, wild: p.wild, brave: p.brave };
     if (p.z) q.z = p.z; if (p.net) q.net = 1; if (p.block) q.block = true; if (p.rider) q.rider = 1; if (p.drawn) q.drawn = p.drawn; if (p.used1 != null) q.used1 = p.used1;
     if (p.lead) { q.lead = p.lead; q.bird = p.bird; q.tent = p.tent; q.pile = p.pile; q.pileT = p.pileT; q.dbl = p.dbl; q.blind = p.blind; q.more = p.more; if (p.shelf) q.shelf = p.shelf.slice(); if (p.box) q.box = { compass: p.box.compass, tablet: p.box.tablet }; if (p.snack) { q.snack = p.snack.slice(); q.left = p.left.slice(); } } return q; }
-  function copyS(x) { return { id: x.id, lvl: x.lvl, cost: x.cost, tile: x.tile, occ: x.occ, o2: x.o2, guard: x.guard, idol: x.idol, idol2: x.idol2, shut: x.shut, both: x.both }; }
+  function copyS(x) { return { id: x.id, lvl: x.lvl, cost: x.cost, tile: x.tile, occ: x.occ, o2: x.o2, guard: x.guard, idol: x.idol, idol2: x.idol2, shut: x.shut, both: x.both, c2: x.c2, xc: x.xc }; }
   function sim(G) {
     var H = Object.assign({}, G); H.mute = true; H.log = []; H.ev = []; H.p = G.p.map(copyP); H.sites = G.sites.map(copyS);
     ['row', 'items', 'arts', 's1', 's2', 'guards', 'temple', 'tstack', 'templeOrder', 'gone', 'rescue', 'seven'].forEach(function (k) { H[k] = (G[k] || []).slice(); }); H.helpers = G.helpers.map(function (a) { return a.slice(); }); H.tiles = Object.assign({}, G.tiles); if (G.x) { H.spare = G.spare.slice(); if (G.pool) { H.pool = {}; for (var z in G.pool) H.pool[z] = G.pool[z].slice(); } if (G.tg) H.tg = Object.assign({}, G.tg); }
@@ -33,16 +33,17 @@
         deck: shuf(G, V.START_DECK.slice()), hand: [], play: [], ex: V.EXPL, note: 0, ns: 0, glass: 0, gs: 0, guards: [], idols: [], temple: [], helpers: [], trav: [], passed: false, exiled: [], fearTiles: 0, found: 0 });
     }
     G.items = shuf(G, V.ITEMS.slice()); G.arts = shuf(G, V.ARTS.slice()); G.s1 = shuf(G, V.S1.slice()); G.s2 = shuf(G, V.S2.slice()); G.guards = shuf(G, V.GUARDS.slice());
-    if (o.x4 || o.leaders || o.track || o.red || o.x5 || o.lead5) box4(G, o); if (o.story) ST.mix(G, o);
-    var idols = shuf(G, V.IDOLS.concat(G.x && G.x.x4 ? V.X4.IDOLS : [], (G.x && G.x.x5) || o.story ? V.X5.IDOLS : [])), open2 = np === 4 ? [0, 1, 2, 3, 4] : np === 3 ? shuf(G, [0, 1, 2, 3, 4]).slice(0, 2) : [];   // the second space of a camp: all with 4, two with 3, none with 2
+    if (o.x4 || o.leaders || o.track || o.red || o.x5 || o.lead5 || o.x7) box4(G, o); if (o.story) ST.mix(G, o);
+    var idols = shuf(G, V.IDOLS.concat(G.x && G.x.x4 ? V.X4.IDOLS : [], (G.x && G.x.x5) || o.story ? V.X5.IDOLS : [], o.x7 ? V.X7.IDOLS : []).filter(function (i) { return !V.bd(G).day || !V.IDOL[i].gift.some(function (q) { return q.take2 || q.d; }); })), open2 = np === 4 ? [0, 1, 2, 3, 4] : np === 3 ? shuf(G, [0, 1, 2, 3, 4]).slice(0, 2) : [];   // the second space of a camp: all with 4, two with 3, none with 2
     if (V.bd(G).CHAM) preIdols(G, idols, tn);
-    V.CAMP.forEach(function (c, k) { G.sites.push({ id: c.id, lvl: 0, cost: c.cost.slice(), tile: c.id, occ: -1, o2: open2.indexOf(k) >= 0 ? -1 : null, guard: null, idol: null, idol2: null }); });
+    (V.bd(G).CAMP || V.CAMP).forEach(function (c, k) { G.sites.push({ id: c.id, lvl: 0, cost: c.cost.slice(), tile: c.id, occ: -1, o2: open2.indexOf(k) >= 0 ? -1 : null, guard: null, idol: null, idol2: null }); if (c.b) G.sites[k].c2 = c.b; });
     V.bd(G).SLOT1.forEach(function (c) { G.sites.push({ id: 'l1-' + G.sites.length, lvl: 1, cost: c.slice(), tile: null, occ: -1, o2: null, guard: null, idol: idols.pop(), idol2: null }); });
     V.bd(G).SLOT2.forEach(function (c) { G.sites.push({ id: 'l2-' + G.sites.length, lvl: 2, cost: c.slice(), tile: null, occ: -1, o2: null, guard: null, idol: idols.pop(), idol2: idols.pop() }); });
-    var help = shuf(G, G.x ? swapped(G, V.HELPERS, (G.x.x4 ? V.X4.HELPERS : []).concat(G.x.x5 ? V.X5.HELPERS : [])) : V.HELPERS.slice()); G.gone = []; G.seven = []; G.rescue = snake(G) ? help.splice(0, tn) : []; var h3 = (snake(G) ? 3 : 4) + (help.length > 12 || (snake(G) && help.length > 10) ? 1 : 0); if (G.x) { G.hn = help.length + G.rescue.length; G.spare = idols; } G.helpers = [help.slice(0, h3), help.slice(h3, 2 * h3), help.slice(2 * h3)];   // second side: the lost explorers wait on step 4
-    var T = shuf(G, V.TILES.map(function (x, k) { return k; })); G.tstack = T.splice(0, tn);
+    if (V.bd(G).x7) board7(G, idols, tn);
+    var help = shuf(G, G.x ? swapped(G, V.HELPERS, (G.x.x4 ? V.X4.HELPERS : []).concat(G.x.x5 ? V.X5.HELPERS : [], G.x.x7 ? V.X7.HELPERS : [])) : V.HELPERS.slice()); G.gone = []; G.seven = []; G.rescue = snake(G) ? help.splice(0, tn) : []; var h3 = (snake(G) ? 3 : 4) + (help.length > 12 || (snake(G) && help.length > 10) ? 1 : 0); if (G.x) { G.hn = help.length + G.rescue.length; G.spare = idols; } G.helpers = [help.slice(0, h3), help.slice(h3, 2 * h3), help.slice(2 * h3)];   // second side: the lost explorers wait on step 4
+    var T = shuf(G, V.TILES.slice(0, o.x7 ? 24 : 18).map(function (x, k) { return k; })); G.tstack = T.splice(0, tn);
     for (r = 1; r < V.bd(G).TOP; r++) V.bd(G).TRACK[r].sp.forEach(function (sp, n) { if (sp.tile && np >= sp.tile) G.tiles[r + '.' + n] = T.pop(); });
-    if (G.track) { G.pool = {}; V.bd(G).pool.forEach(function (q) { G.pool[q] = T.splice(0, tn); }); if (V.bd(G).guard) G.tg = { id: G.guards.pop(), open: false, done: false, r: V.bd(G).guard }; if (V.bd(G).mart) { var mi = G.arts.findIndex(function (id) { return card(id).cost === 3; }); G.mart = G.arts.splice(mi, 1)[0]; shuf(G, G.arts); } if (V.bd(G).x5) track5(G, T, tn); }
+    if (G.track) { G.pool = {}; V.bd(G).pool.forEach(function (q) { G.pool[q] = T.splice(0, tn); }); if (V.bd(G).guard) G.tg = { id: G.guards.pop(), open: false, done: false, r: V.bd(G).guard }; if (V.bd(G).mart) { var mi = G.arts.findIndex(function (id) { return card(id).cost === 3; }); G.mart = G.arts.splice(mi, 1)[0]; shuf(G, G.arts); } if (V.bd(G).x5 || V.bd(G).x7) track5(G, T, tn); }
     if (snake(G)) G.seven = T.splice(0, np > 2 ? 3 : 2);
     for (r = 0; r < V.ROW; r++) G.row.push(null);
     refillRow(G);
@@ -59,10 +60,11 @@
   function snake(G) { return G.side === 2 && (!G.track || !!V.CLIMBS[G.track].far); }   // the far shore's own climb: rescue on step 4, extras to choose from on step 7
   function swapped(G, L, more) { return L.concat(more).map(function (id) { return G.x.swap && V.X4.SWAP[id] || id; }); }   // with leaders two pieces are changed for their new printings
   function box4(G, o) {
-    var L = o.leaders === true ? [] : o.leaders || [], B = V.X4, n = !!o.x4; G.x = { x4: n, lead: !!(o.leaders || o.lead5), red: !!o.red, x5: !!o.x5 }; G.x.swap = !!o.leaders && (!o.lead5 || o.lead4 || o.leaders === true || L.some(function (id) { return V.LEADS.indexOf(id) >= 0; })) && (o.lead4 || !(L.length && L.every(function (id) { return !id || V.LEADS5.indexOf(id) >= 0; }))); G.spare = []; if (o.track) G.track = o.track;
+    var L = o.leaders === true ? [] : o.leaders || [], B = V.X4, n = !!o.x4; G.x = { x4: n, lead: !!(o.leaders || o.lead5), red: !!o.red, x5: !!o.x5, x7: !!o.x7 }; G.x.swap = !!o.leaders && (!o.lead5 || o.lead4 || o.leaders === true || L.some(function (id) { return V.LEADS.indexOf(id) >= 0; })) && (o.lead4 || !(L.length && L.every(function (id) { return !id || V.LEADS5.indexOf(id) >= 0; }))); G.spare = []; if (o.track) G.track = o.track;
     if (n) { G.items = shuf(G, G.items.concat(B.ITEMS)); G.s1 = shuf(G, G.s1.concat(B.S1)); G.s2 = shuf(G, G.s2.concat(B.S2)); G.guards = shuf(G, G.guards.concat(B.GUARDS)); }
     if (n || G.x.lead) G.arts = shuf(G, swapped(G, V.ARTS, n ? B.ARTS : []));
     if (o.x5) { var X = V.X5; G.items = shuf(G, G.items.concat(X.ITEMS)); G.arts = shuf(G, G.arts.concat(X.ARTS)); G.s1 = shuf(G, G.s1.concat(X.S1)); G.s2 = shuf(G, G.s2.concat(X.S2)); G.guards = shuf(G, G.guards.concat(X.GUARDS)); var en = {}; for (var ek = 1; ek < 6; ek++) en[ek] = shuf(G, X.DECK[ek].slice()); setz(G, { enc: en }); }
+    if (o.x7) { var Y = V.X7; G.s1 = shuf(G, G.s1.concat(Y.S1)); G.s2 = shuf(G, G.s2.concat(Y.S2)); G.guards = shuf(G, G.guards.concat(Y.GUARDS)); }
     if (!G.x.lead) return; var pool0 = o.lead5 ? (G.x.swap ? V.LEADS : []).concat(V.LEADS5.slice(0, 2)) : V.LEADS; if (pool0.length < G.np) pool0 = pool0.concat(V.LEADS5.slice(2)); var left = shuf(G, pool0.filter(function (id) { return L.indexOf(id) < 0; }));
     G.p.forEach(function (p, i) {
       var D = V.LEAD[p.lead = L[i] || left.pop()], deck = D.deck.concat('dread', 'dread'); p.ex = D.ex; if (D.x5) lead5(G, p, D);
@@ -81,10 +83,11 @@
     if (p.lead === 'seer' && G.dread > 0) { G.dread--; p.hand.push('dread'); }
   }
   function expl(p) { return p.lead ? V.LEAD[p.lead].ex : V.EXPL; }
-  function slotsOf(p) { return p.lead ? V.LEAD[p.lead].slots : V.IDOL_SLOT_VP.map(function (v) { return { v: v }; }); }
+  function slotsOf(p) { var S = p.lead ? V.LEAD[p.lead].slots : V.IDOL_SLOT_VP.map(function (v) { return { v: v }; }); for (var i = ext7(p); i > 0; i--) S = S.concat({ v: 0, ext: 1 }); return S; }
+  function ext7(p) { return p.z && p.z.dt ? Math.floor(p.z.dt / 2) : 0; }   // two day tiles make one more shrine
   function giftsOf(p) { return p.lead ? V.SHRINE.concat(V.LEAD[p.lead].blue.map(function (ops, i) { return { id: 'blue', blue: 1, ops: ops, main: V.LEAD[p.lead].main === i, text: V.opText(ops) }; })) : V.SHRINE; }
   function openSlots(p) { return slotsOf(p).map(function (x, i) { return i; }).filter(function (i) { return !p.idols.some(function (d) { return d.used && d.sl === i; }); }); }   // empty ones, for the points
-  function freeSlots(p) { var L = openSlots(p).filter(function (i) { return i || !p.block; }), S = slotsOf(p); if (p.lead && V.LEAD[p.lead].plain) return L.slice(0, 1); return p.z && p.z.news ? L.filter(function (i) { return S[i].lock == null || rowDone(p, S[i].lock); }) : L; }
+  function freeSlots(p) { var S = slotsOf(p), L = openSlots(p).filter(function (i) { return i || !p.block; }).sort(function (a, b) { return ext7(p) ? (S[b].ext || 0) - (S[a].ext || 0) || a - b : a - b; }); if (p.lead && V.LEAD[p.lead].plain) return L.slice(0, 1); return p.z && p.z.news ? L.filter(function (i) { return S[i].lock == null || rowDone(p, S[i].lock); }) : L; }
   // ---- who can travel: an explorer at home, or the rambler's only one, who moves on for a snack. null = nobody, -1 = from home, 0..2 = that snack
   function snacks(G, s) { var p = G.p[s]; if (p.ex > 0) return [-1]; if (!p.snack || !G.sites.some(function (x) { return mine(x, s); })) return []; return p.snack.map(function (u, i) { return u || !has(p, V.SNACK[i]) ? -9 : i; }).filter(function (i) { return i >= 0; }); }
   function snackCost(n) { return n >= 0 ? V.SNACK[n] : {}; }
@@ -110,7 +113,7 @@
   function rowMine(G, s) { return G.sites.filter(function (x) { return mine(x, s); }).map(function (x) { return rowOf(G, x); }); }
   function bind(ops, id) { return ops.map(function (o) { if (o.ex) return { ex: 1, id: id }; var k = o.or ? 'or' : o.alone ? 'alone' : null, q; if (!k) return o; q = Object.assign({}, o); q[k] = o[k].map(function (x) { return bind(x, id); }); return q; }); }
   // ------------------------------------------------------------ box x5: encounters, two more climbs, reporter and tinkerer. z = the state of this box; a change always makes a new object, because the look-ahead shares it
-  var X5OPS = ['st', 'fb', 'sig', 'spec', 'lamp', 'load', 'stick', 'ups', 'tale', 'bare', 'sift', 'gxc', 'ifb', 'plus', 'enc', 'peekg', 'strew', 'twice', 'crate', 'gw', 'tire', 'slate', 'flint', 'take2', 'gid', 'feat', 'shove', 'gear', 'cog', 'mates', 'cham', 'idp', 'hid', 'xa'];
+  var X5OPS = ['st', 'dark', 'cave', 'fb', 'sig', 'spec', 'lamp', 'load', 'stick', 'ups', 'tale', 'bare', 'sift', 'gxc', 'ifb', 'plus', 'enc', 'peekg', 'strew', 'twice', 'crate', 'gw', 'tire', 'slate', 'flint', 'take2', 'gid', 'feat', 'shove', 'gear', 'cog', 'mates', 'cham', 'idp', 'hid', 'xa'];
   function setz(o, more) { o.z = Object.assign({}, o.z || {}, more); }
   function mates(p) { return p.helpers.filter(function (h) { return h.id !== 'h-rusty'; }).length; }   // the monkey needs no place
   function dry(p, ops) { return p.z && p.z.lamp ? ops.filter(function (o) { return !o.fear; }) : ops; }
@@ -152,6 +155,7 @@
   }
   function ans5(G, s, q, a, each) {
     var p = G.p[s], d = q.d; switch (q.h) {
+      case 'altart': G.row.forEach(function (id, r) { if (id && card(id).t === 'art') a(r); }); if (p.shelf) p.shelf.forEach(function (id, r) { a('s' + r); }); break;
       case 'enc': a(0); a(1); if (d.dig) a(2); break;
       case 'sift': p.deck.forEach(function (id, i) { if ((d.back || card(id).t !== 'fear') && d.k.indexOf(i) < 0) a(i); }); a(null); break;
       case 'peekg': each(function (x) { return mine(x, s) && !x.guard; }); a(null); break;
@@ -170,6 +174,7 @@
   // 1 = a question is open or the rest has run already · 2 = the price cannot be paid, stop · 0 = go on
   function run5(G, s, p, o, rest, main, ask) {
     var on = function (ops) { runOps(G, s, ops.concat(rest), main); return 1; };
+    if (o.dark) { dark7(G, s); return 0; } if (o.cave != null) { cave7(G, s, o.cave); return 0; }
     if (o.st) return ST.run(G, s, o, rest, main, ask);
     if (o.fb) { p.play.splice(p.play.indexOf('dread'), 1); p.hand.push('dread'); return 0; }
     if (o.sig) return G.sites.some(function (x) { return mine(x, s) && x.cost.indexOf(o.sig) >= 0; }) ? on(o.of) : 0;
@@ -203,6 +208,7 @@
   // true = the rest has run already
   function do5(G, s, p, q, v, rest, main) {
     var d = q.d, on = function (ops) { runOps(G, s, ops.concat(rest), main); return true; }, again = function (h, dd) { G.q = { h: h, seat: s, ops: rest, main: main, d: dd }; return true; };
+    if (q.h === 'altart') return on(fill7(G, s, d.k, v));
     if (q.h === 'enc') { if (v === 2) { runOps(G, s, [rest[0], { st: 'meet', e: d.e }].concat(rest.slice(1)), main); return true; } if (v === 0) { if (ST.on(G)) ST.sign(G, V.ENC[d.e].ml); return on(V.ENC[d.e].l); } setz(p, { enc: (p.z && p.z.enc || []).concat(d.e) }); log(G, s, nm(G, s) + ' keeps ' + V.ENC[d.e].name + ' for later.', { k: 'enckeep', enc: d.e }); }
     else if (q.h === 'sift') { var K = d.k.concat(v); if (K.length < d.n) { again('sift', { k: K, n: d.n, back: d.back }); if (answers(G, s).length > 1) return true; G.q = null; } sifted(G, s, p, K, d.back); }
     else if (q.h === 'peekg') { G.guards.pop(); G.sites[v].guard = d.a; log(G, s, V.GUARD[d.a].name + ' comes to ' + V.SITE[G.sites[v].tile].name + '.', { k: 'guardian', site: v, guard: d.a }); }
@@ -222,6 +228,64 @@
   // what happens after a marker has moved: the water slides, goods on the marker are mine
   function after5(G, p, k, r, n) { if (G.z && G.z.cat && G.z.cat[r] != null) { var c = Object.assign({}, G.z.cat); c[r] = 1 - c[r]; setz(G, { cat: c }); } var w = k === 'g' ? 'glass' : 'note', L = p.z && p.z.load; if (!L || !L[w]) return []; var M = Object.assign({}, L); M[w] = null; setz(p, { load: M }); return [{ g: L[w] }]; }
   function rival5(G, r, n, k) { after5(G, {}, k, r, n); var P = G.pool && G.pool[r + '.' + n]; if (P) P.shift(); if (k === 'g' && V.bd(G).hid === r && G.z.hid.length) { var H = G.z.hid.slice(); G.s1.unshift(H.pop()); setz(G, { hid: H }); } if (k === 'n' && G.z.idp && G.z.idp[r] && G.z.idp[r].length) { var S = Object.assign({}, G.z.idp), L = S[r].slice(), id = L.pop(), f = V.opText(V.IDOL[id].gift), dup = G.rival.idols.indexOf(f) >= 0; S[r] = L; setz(G, { idp: S }); G.rival.vp += dup ? 2 : 3; if (!dup) G.rival.idols.push(f); if (G.rival.fierce) G.rival.ni++; } }
+  // ------------------------------------------------------------ box x7: night and day temples. G.z: alt = the five altars {id, n:[tablets by seat], rv:the crew's}, dk = dark tablets that left the supply, tt = day tiles on the climb, way = open ways into the rock, mark = the tile the crew marked. p.z: dk = dark ones among my tablets, lan = my lantern, dt = my day tiles
+  function posOf(G, s, k) { if (k === 'f') return G.z.st.fig; var p = G.p[s]; return k === 'n' ? { r: p.note, n: p.ns } : p.z && p.z.lan ? p.z.lan : { r: p.glass, n: p.gs }; }
+  function topOf(p) { return Math.max(p.glass, p.z && p.z.lan ? p.z.lan.r : 0); }
+  function vpAt(G, k, r, n) { var B = V.bd(G), x = B.x7 && B.TRACK[r].sp[n], v = x && x[k === 'g' ? 'vg' : 'vn']; return v != null ? v : (k === 'g' ? B.GLASS_VP : B.NOTE_VP)[r]; }
+  function tokens7(p) { return [[p.glass, p.gs], [p.note, p.ns]].concat(p.z && p.z.lan ? [[p.z.lan.r, p.z.lan.n]] : []); }
+  function board7(G, idols, tn) {
+    var B = V.bd(G); if (B.dark) return setz(G, { dk: 0, alt: B.ALTAR.map(function () { return { id: null, n: G.p.map(function () { return 0; }), rv: 0 }; }) });
+    var tt = {}; B.TRACK.forEach(function (t, r) { t.sp.forEach(function (x, n) { if (x.tt && tn >= x.tt.np) tt[r + '.' + n] = x.tt.vp; }); }); setz(G, { tt: tt, way: B.WAY.map(function (w) { return !w.np || tn >= w.np; }), mark: null });
+    var c = tn === 4 ? 3 : 2; G.temple = [1, 1, 1, c, c, c]; G.sites.forEach(function (x, i) { if (i > 8 && i < 13) { x.xc = B.xc.coin; x.idol2 = idols.pop(); } });
+  }
+  function dark7(G, s) { var p = G.p[s]; p.res.tablet++; if (G.z && G.z.dk != null && G.z.dk < 7 * Math.max(2, G.np)) { setz(G, { dk: G.z.dk + 1 }); setz(p, { dk: (p.z && p.z.dk || 0) + 1 }); log(G, s, nm(G, s) + ' takes a dark tablet.', { k: 'dark', g: { tablet: 1 } }); } else log(G, s, nm(G, s) + ' gains 1 tablet.', { k: 'gain', g: { tablet: 1 } }); }
+  function back7(G) { G.p.forEach(function (p) { var d = p.z && p.z.dk ? p.z.dk - p.res.tablet : 0; if (d > 0) { setz(p, { dk: p.z.dk - d }); setz(G, { dk: G.z.dk - d }); } }); }   // normal tablets are paid first; a dark one that is paid goes back to the supply
+  function altars7(G, s) { var p = G.p[s], B = V.bd(G), t = Math.max.apply(null, tokens7(p).map(function (x) { return x[0]; })); if (!B.dark || !(p.z && p.z.dk)) return []; return B.ALTAR.map(function (a, k) { return k; }).filter(function (k) { var a = G.z.alt[k]; return t >= B.ALTAR[k].r && a.n[s] < 3 && (a.id || (p.shelf && p.shelf.length) || G.row.some(function (id) { return id && card(id).t === 'art'; })); }); }
+  function altarOps(id) { var ops = bind(card(id).ops, id).map(function (o) { return o.or ? { or: o.or.filter(function (x) { return !x[0] || !x[0].hand; }) } : o; }); return [{ or: [ops], may: id }]; }
+  function fill7(G, s, k, v) { var p = G.p[s], id; if (typeof v === 'string') id = p.shelf.splice(+v.slice(1), 1)[0]; else { id = G.row[v]; G.row[v] = null; refillRow(G); } setz(G, { alt: G.z.alt.map(function (a, i) { return i === k ? Object.assign({}, a, { id: id }) : a; }) }); log(G, s, nm(G, s) + ' lays ' + card(id).name + ' on altar ' + (k + 1) + '.', { k: 'altar', card: id, at: k }); return altarOps(id); }
+  function ways7(G, s, off) { var p = G.p[s], B = V.bd(G); if (!B.day || (p.z && p.z.lan)) return []; return B.WAY.map(function (w, k) { return k; }).filter(function (k) { var w = B.WAY[k]; return G.z.way[k] && p.glass === w.r && p.gs === w.n && (!w.gx || p.guards.some(function (g) { return !g.used; })) && canTile(G, s, less(w.cost, off)); }); }
+  function payWay(G, s, k, off) { payTile(G, s, less(V.bd(G).WAY[k].cost, off)); }
+  function wayOps(G, k) { return (V.bd(G).WAY[k].gx ? [{ gx: 1 }] : []).concat({ cave: k }); }
+  function cave7(G, s, k) {
+    var w = V.bd(G).WAY[k], p = G.p[s]; setz(G, { way: G.z.way.map(function (o, i) { return i === k ? false : o; }) }); setz(p, { lan: { r: 0, n: 0 }, cave: k }); if (w.vp) { p.temple.push(w.vp); setz(p, { dt: (p.z.dt || 0) + 1 }); } else if (G.spare.length) p.idols.push({ id: G.spare.pop(), used: false });
+    log(G, s, nm(G, s) + ' takes a hidden way in the rock and finds ' + (w.vp ? 'a day tile worth ' + w.vp : 'an idol') + '. Now the lantern climbs.', { k: 'cave', row: w.r });
+  }
+  function tiles7(G, s, B, off) {
+    var p = G.p[s], T = B.day ? tokens7(p) : [[p.glass, p.gs]], t = Math.max.apply(null, T.map(function (x) { return x[0]; })), lo = B.buy[t], L = lo == null ? [] : B.TEMPLE.map(function (x, k) { return k; }).filter(function (k) { return k >= lo && G.temple[k] > 0 && canTile(G, s, less(B.TEMPLE[k].cost, off)); });
+    if (B.day) T.forEach(function (x) { var key = x[0] + '.' + x[1]; if (G.z.tt[key] && L.indexOf(key) < 0 && canTile(G, s, less(B.TRACK[x[0]].sp[x[1]].tt.cost, off))) L.push(key); }); return L;
+  }
+  function take7(G, s, k, off) {
+    var B = V.bd(G), p = G.p[s], here = typeof k === 'string', t = here ? B.TRACK[+k.split('.')[0]].sp[+k.split('.')[1]].tt : B.TEMPLE[k]; payTile(G, s, less(t.cost, off)); if (here) { var q = Object.assign({}, G.z.tt); delete q[k]; setz(G, { tt: q }); } else G.temple[k]--;
+    if (t.idol) { if (G.spare.length) p.idols.push({ id: G.spare.pop(), used: false }); log(G, s, nm(G, s) + ' buys an idol at the temple.', { k: 'temple', vp: 3 }); } else { p.temple.push(t.vp); setz(p, { dt: (p.z && p.z.dt || 0) + 1 }); log(G, s, nm(G, s) + ' takes a day tile worth ' + t.vp + '.' + (p.z.dt % 2 ? '' : ' Two of them make one more shrine.'), { k: 'temple', vp: t.vp }); }
+  }
+  function moves7(G, s, out) { altars7(G, s).forEach(function (k) { out.push({ t: 'altar', k: k }); }); ways7(G, s).forEach(function (k) { out.push({ t: 'cave', k: k }); }); }
+  function apply7(G, s, m) {
+    G.turns++; var p = G.p[s]; if (m.t === 'cave') { payWay(G, s, m.k); runOps(G, s, wayOps(G, m.k), true); return { ok: true }; }
+    p.res.tablet--; setz(p, { dk: p.z.dk - 1 }); setz(G, { alt: G.z.alt.map(function (a, i) { return i === m.k ? Object.assign({}, a, { n: a.n.map(function (x, z) { return x + (z === s ? 1 : 0); }) }) : a; }) }); var A = G.z.alt[m.k]; log(G, s, nm(G, s) + ' calls altar ' + (m.k + 1) + (A.id ? ': ' + card(A.id).name : '') + '.', { k: 'altar', at: m.k });
+    if (A.id) runOps(G, s, altarOps(A.id), true); else { G.q = { h: 'altart', seat: s, ops: [], main: true, d: { k: m.k } }; } return { ok: true };
+  }
+  // tablets on altars cost points: the more are gone from the supply for good, the more each. The most tablets on an altar win its points, a tie wins them too
+  function minus7(G) { var held = 0; G.p.forEach(function (p) { held += p.z && p.z.dk || 0; }); return V.bd(G).MINUS[Math.floor((G.z.dk - held) / Math.max(2, G.np))]; }
+  function score7(G, s) { var up = 0, n = 0, me = function (a) { return s < 0 ? a.rv : a.n[s]; }; G.z.alt.forEach(function (a, k) { n += me(a); if (a.id && me(a) && me(a) >= Math.max.apply(null, a.n.concat(a.rv))) up += V.bd(G).ALTAR[k].vp; }); return { up: up, down: s < 0 ? 0 : 0 - n * minus7(G) }; }
+  // ---- alone: what the crew's extra tile does, and its climb in the day temple
+  function crewAltar(G, R, side) {
+    var A = V.X7.ALT[G.round] || [0, 0], B = V.bd(G), did = [], put = function (k, id) { setz(G, { dk: G.z.dk + 1, alt: G.z.alt.map(function (a, i) { return i === k ? { id: id || a.id, n: a.n, rv: a.rv + 1 } : a; }) }); };
+    if (A[0] && G.z.dk < 14) { var hi = -1; G.z.alt.forEach(function (a, k) { if (a.id) hi = k; }); if (hi >= 0) { put(hi); did.push('calls altar ' + (hi + 1)); } }
+    if (A[1] && G.z.dk < 14) { var lo = G.z.alt.findIndex(function (a) { return !a.id; }), r = side(G.row.map(function (x, i) { return i; }).filter(function (i) { return G.row[i] && card(G.row[i]).t === 'art'; })); if (lo >= 0 && r != null && R.row >= B.ALTAR[lo].r) { var id = G.row[r]; G.row[r] = null; refillRow(G); put(lo, id); did.push('lays ' + card(id).name + ' on altar ' + (lo + 1)); } }
+    return did.join(' and ') || 'looks at the altars and waits';
+  }
+  function crewTile(G, R, side) {
+    var K = Object.keys(G.z.tt), lo = Math.min.apply(null, K.map(function (k) { return +k.split('.')[0]; })), k = side(K.filter(function (x) { return +x.split('.')[0] === lo; }).sort()); if (k == null) return 'finds no more day tiles'; var v = G.z.tt[k], q = Object.assign({}, G.z.tt);
+    if (v === 10 && G.z.mark !== k) { setz(G, { mark: k }); return 'marks the day tile worth 10 on step ' + lo + '; ' + [rivalClimb(G, R, side), rivalClimb(G, R, side)].filter(Boolean).join(' and '); }
+    delete q[k]; setz(G, { tt: q }); R.vp += v; return 'takes the day tile worth ' + v + ' from step ' + lo + (v === 1 ? ' and ' + rivalClimb(G, R, side) : '');
+  }
+  function crewDay(G, R, side) {
+    var B = V.bd(G), way = side(['left', 'right']), at = R.lan || { r: R.row, n: R.rs }, w = R.lan ? -1 : B.WAY.findIndex(function (x, i) { return G.z.way[i] && x.r === R.row && x.n === R.rs && x.d === way; });
+    if (w >= 0) { setz(G, { way: G.z.way.map(function (o, i) { return i === w ? false : o; }) }); R.vp += B.WAY[w].vp || 3; if (B.WAY[w].idol && G.spare.length) G.spare.pop(); R.lan = { r: 0, n: 0 }; met(G, -2, 'glass'); return 'takes a hidden way in the rock on step ' + R.row; }
+    var nr = at.r + 1, nx = nr < B.TOP ? side(B.TRACK[nr].sp.map(function (x, n) { return x.from.indexOf(at.n) >= 0 ? { n: x.same == null ? n : x.same } : null; }).filter(Boolean)) : null;
+    if (!nx) { var t5 = side([1, 2].filter(function (i) { return G.temple[i] > 0; })); if (t5 == null) return ''; G.temple[t5]--; R.vp += 5; return 'takes a day tile worth 5 at the temple'; }
+    if (R.lan) R.lan = { r: nr, n: nx.n }; else { R.row = nr; R.rs = nx.n; } delete G.tiles[nr + '.' + nx.n]; var P = G.pool && G.pool[nr + '.' + nx.n]; if (P) P.shift(); met(G, -2, 'glass'); return (R.lan ? 'brings its lantern' : 'climbs') + ' to step ' + nr;
+  }
   // rules of one stop (only ever passed in by the journey). Every one holds for everybody at the table
   function applyTwist(G, t) {
     if (!t) return; var n = t.param || 1;
@@ -284,13 +348,13 @@
   function known(x) { return !x.shut && (x.lvl === 0 || !!x.tile); }
   function lvlOf(x, l) { return x.lvl === l || (!!x.both && l === 0); }
   function freeSite(G, s, i) { var x = G.sites[i]; return !!x && known(x) && (x.occ === -1 || x.o2 === -1) && !(G.p[s] && G.p[s].left && G.p[s].left.indexOf(i) >= 0); }
-  function digCost(x) { return x.occ !== -1 && x.o2 === -1 ? V.CAMP2 : x.cost; }   // the second space of a camp costs two Boots
+  function digCost(x) { return x.occ !== -1 && x.o2 === -1 ? x.c2 || V.CAMP2 : x.cost; }   // the second space of a camp costs two Boots
   function mine(x, s) { return x.occ === s || x.o2 === s; }
   function canGuard(G, s, id, dbl) { var g = V.GUARD[id], p = G.p[s]; return has(p, priceOf(g, dbl)) && (!g.use || p.hand.length > 0) && (!g.tr.length || !!payPlan(G, s, g.tr, g.cost.coin)); }
   function priceOf(g, dbl) { if (!dbl) return g.cost; var c = {}; for (var k in g.cost) c[k] = 2 * g.cost[k]; return c; }
   // the stones a marker can step on next: [{n, cost, tile}]
   function steps(G, s, k) {
-    var p = G.p[s], B = V.bd(G), fig = k === 'f' ? G.z.st.fig : null, r = nextRow(G, k, fig ? fig.r : k === 'g' ? p.glass : p.note), at = fig ? fig.n : k === 'g' ? p.gs : p.ns; if (r > B.TOP || (k === 'n' && (r > p.glass + (p.lead === 'reporter' ? 1 : 0) || r >= B.TOP)) || (G.tg && !G.tg.done && r === G.tg.r + 1) || (ST.on(G) && ST.limit(G, r))) return [];
+    var p = G.p[s], B = V.bd(G), pos = posOf(G, s, k), r = nextRow(G, k, pos.r), at = pos.n; if (r > B.TOP || (k === 'n' && (r > topOf(p) + (p.lead === 'reporter' ? 1 : 0) || r >= B.TOP)) || (G.tg && !G.tg.done && r === G.tg.r + 1) || (ST.on(G) && ST.limit(G, r))) return [];
     var cov = G.z && G.z.cat ? G.z.cat[r] : null, one = function (x, n) { return { k: k, r: r, n: n, to: x.same == null ? n : x.same, only: x.k, cost: x.c, tr: x.tr || [], use: x.use || 0, gx: x.gx, xa: x.xa, off: x.off, from: x.from, tile: G.pool && G.pool[r] && G.pool[r].length ? G.pool[r][0] : G.tiles[r + '.' + n] }; }, out = B.TRACK[r].sp.map(one).filter(function (x) { return x.from.indexOf(at) >= 0 && (!x.only || x.only === k) && !x.off && x.n !== cov; });
     if (k === 'g') B.TRACK[B.TOP].sp.forEach(function (x, n) { if (x.off === p.glass) { var j = one(x, 9); j.r = B.TOP; out.push(j); } }); return out;   // 9 = the short way straight to the temple
   }
@@ -298,7 +362,7 @@
   // can this seat pay a step: goods, trip signs, a used-up card
   function canStep(G, s, x, off) { var p = G.p[s], c = flinty(p, less(x.cost, off)); if (x.gx && !p.guards.some(function (g) { return !g.used; })) return false; if (x.xa && !artsAt(p).length) return false; return has(p, c) && (!x.use || p.hand.length > 0) && (!x.tr.length || !!payPlan(G, s, x.tr, c.coin)); }
   // the temple tiles this seat can reach: all from the temple; on the climbs of box x4 the small ones also from the two steps below
-  function tilesFor(G, s, off) { var p = G.p[s], B = V.bd(G), d = B.TOP - p.glass; if (d > 0 && !(B.low && d < 3)) return []; return B.TEMPLE.map(function (t, k) { return k; }).filter(function (k) { return G.temple[k] > 0 && (d === 0 || (d === 1 ? k > 0 : k > 2)) && canTile(G, s, less(B.TEMPLE[k].cost, off)); }); }
+  function tilesFor(G, s, off) { var p = G.p[s], B = V.bd(G), d = B.TOP - p.glass; if (B.buy && (B.day || d > 0)) return tiles7(G, s, B, off); if (d > 0 && !(B.low && d < 3)) return []; return B.TEMPLE.map(function (t, k) { return k; }).filter(function (k) { return G.temple[k] > 0 && (d === 0 || (d === 1 ? k > 0 : k > 2)) && canTile(G, s, less(B.TEMPLE[k].cost, off)); }); }
   // ------------------------------------------------------------ whose turn
   function actor(G) { if (G.phase !== 'play') return -1; if (G.q) return G.q.seat; return G.turn; }
   // ------------------------------------------------------------ legal moves
@@ -306,12 +370,12 @@
     var s = actor(G); if (s < 0) return []; if (G.q) return answers(G, s); var p = G.p[s], out = [];
     p.guards.forEach(function (g, k) { if (g.used) return; if (canOps(G, s, V.GUARD[g.id].boon)) out.push({ t: 'boon', k: k, free: true }); if (p.rider && canOps(G, s, [V.UPG])) out.push({ t: 'boon', k: k, alt: 'up', free: true }); if (p.lead === 'hawker' && p.bird < V.BIRD.length) out.push({ t: 'boon', k: k, alt: 'bird', free: true }); if (p.z && p.z.tale) out.push({ t: 'boon', k: k, alt: 'tab', free: true }); });
     if (p.lead) idolMoves(G, s, out);
-    else if (p.idols.filter(function (d) { return d.used; }).length < V.SLOTS) p.idols.forEach(function (d, k) { if (!d.used) V.SHRINE.forEach(function (sh, j) { if (canOps(G, s, sh.ops)) out.push({ t: 'idol', k: k, sh: j, free: true }); }); });
+    else if (p.idols.filter(function (d) { return d.used; }).length < V.SLOTS + ext7(p)) p.idols.forEach(function (d, k) { if (!d.used) V.SHRINE.forEach(function (sh, j) { if (canOps(G, s, sh.ops)) out.push({ t: 'idol', k: k, sh: j, free: true }); }); });
     p.helpers.forEach(function (h, k) { if (h.used) return; var A = V.HELP[h.id]; if (canOps(G, s, h.gold ? A.g : A.s)) out.push(A.main ? { t: 'asst', k: k } : { t: 'asst', k: k, free: true }); });
     p.hand.forEach(function (id, i) { var c = card(id); if (c.t === 'fear' || (c.t === 'art' && artTab(p) < 1)) return; if (c.main && canOps(G, s, c.main.filter(function (o) { return !o.ex; }))) out.push({ t: 'play', i: i, b: 1 }); if (c.only || (c.lead && !canOps(G, s, c.ops))) return; out.push(c.free ? { t: 'play', i: i, free: true } : { t: 'play', i: i }); });
     snacks(G, s).forEach(function (sn) { var c = snackCost(sn), put = function (m) { if (sn >= 0) m.sn = sn; out.push(m); }; G.sites.forEach(function (x, i) { if (x.shut) return;
       if (known(x)) { if (freeSite(G, s, i) && payPlan(G, s, digCost(x), c.coin)) put({ t: 'dig', s: i }); }
-      else if (p.res.compass >= V.DISC[x.lvl] + (c.compass || 0) && (x.lvl === 1 ? G.s1 : G.s2).length && payPlan(G, s, x.cost, c.coin)) put({ t: 'disc', s: i });
+      else if ((!x.xc || p.res.coin >= x.xc + (c.coin || 0)) && p.res.compass >= V.DISC[x.lvl] + (c.compass || 0) && (x.lvl === 1 ? G.s1 : G.s2).length && payPlan(G, s, x.cost, (c.coin || 0) + (x.xc || 0))) put({ t: 'disc', s: i });
     }); });
     G.sites.forEach(function (x, i) { if (mine(x, s) && x.guard && canGuard(G, s, x.guard)) out.push({ t: 'beat', s: i }); });
     if (onStep(G, s) && canGuard(G, s, G.tg.id)) out.push({ t: 'beat', s: 't' });
@@ -322,14 +386,14 @@
     if (p.lead === 'marshal' && p.ex > 0 && !p.tent) G.helpers.forEach(function (L, k) { if (L.length && canOps(G, s, V.HELP[L[0]].s)) out.push({ t: 'camp', k: k }); });
     if (p.lead === 'hawker') for (var bk = 0; bk < p.bird; bk++) if (V.BIRD[bk].free) out.push({ t: 'bird', k: bk, free: true }); else if (canOps(G, s, V.BIRD[bk].ops)) out.push({ t: 'bird', k: bk });
     ['g', 'n'].forEach(function (k) { steps(G, s, k).forEach(function (x) { if (canStep(G, s, x)) out.push({ t: 'res', k: k, n: x.n }); }); });
-    tilesFor(G, s).forEach(function (k) { out.push({ t: 'temple', k: k }); });
+    tilesFor(G, s).forEach(function (k) { out.push({ t: 'temple', k: k }); }); if (V.bd(G).x7) moves7(G, s, out);
     out.push({ t: 'pass' });
     return out;
   }
   // a trip as a part of an effect (d.go = signs already paid, d.cp = compasses off a discovery): may this explorer go there?
   function mayGo(G, s, i, d) {
     var x = G.sites[i], sn = snacks(G, s)[0]; if (sn == null || x.shut || (d.do && known(x)) || (d.l != null && !lvlOf(x, d.l))) return false; var c = snackCost(sn); if (known(x)) return freeSite(G, s, i) && !!payPlan(G, s, digCost(x), c.coin || 0, d.go);
-    return G.p[s].res.compass >= V.DISC[x.lvl] - (d.cp || 0) + (c.compass || 0) && (x.lvl === 1 ? G.s1 : G.s2).length > 0 && !!payPlan(G, s, x.cost, c.coin || 0, d.go);
+    return (!x.xc || G.p[s].res.coin >= x.xc + (c.coin || 0)) && G.p[s].res.compass >= V.DISC[x.lvl] - (d.cp || 0) + (c.compass || 0) && (x.lvl === 1 ? G.s1 : G.s2).length > 0 && !!payPlan(G, s, x.cost, (c.coin || 0) + (x.xc || 0), d.go);
   }
   // leaders: every shrine in any order, blue gifts in blue shrines. The cheapest shrine that fits is offered, all of them when a shrine also brings Dread; apply() takes any other free one too
   function idolMoves(G, s, out) {
@@ -361,7 +425,7 @@
       case 'act': each(function (x, i) { return known(x) && lvlOf(x, q.d.l || 0) && (!q.d.un || empty(x)) && (!q.d.oc || !empty(x)) && (!q.d.row || rowMine(G, s).indexOf(rowOf(G, x)) >= 0) && act5(q.d, x, i, s) && q.d.no.indexOf(i) < 0; }); a(null); break;
       case 'beat': each(function (x, i) { return x.guard && (q.d.any ? alone(x, s) : mine(x, s)); }); if (onStep(G, s) && (!q.d.any || G.p.every(function (z, i) { return i === s || (z.glass !== G.tg.r && z.note !== G.tg.r); }))) a('t'); if (ST.on(G)) ST.refs(G, s, true).forEach(function (z) { a(z); }); a(null); break;
       case 'step': (ST.on(G) && G.z.st.fig && G.z.st.fig.met ? ['g', 'n', 'f'] : ['g', 'n']).forEach(function (k) { if (q.d.r && k !== q.d.r) return; steps(G, s, k).forEach(function (x) { if (q.d.r || canStep(G, s, x, q.d.off)) a({ k: k, n: x.n }); }); });
-        if (!q.d.r) tilesFor(G, s, q.d.off).forEach(function (k) { a({ t: k }); }); if (!q.d.r && ST.on(G)) ST.gates(G, s, q.d.off).forEach(function (k) { a({ gt: k }); }); a(null); break;
+        if (!q.d.r) tilesFor(G, s, q.d.off).forEach(function (k) { a({ t: k }); }); if (!q.d.r && ST.on(G)) ST.gates(G, s, q.d.off).forEach(function (k) { a({ gt: k }); }); if (!q.d.r && V.bd(G).day) ways7(G, s, q.d.off).forEach(function (k) { a({ cv: k }); }); a(null); break;
       case 'hire': case 'skill': G.helpers.forEach(function (L, k) { if (L.length && (q.h === 'hire' || (canOps(G, s, V.HELP[L[0]][q.d.l]) && !(q.d.nt && k === p.used1)))) a(k); }); if (q.h === 'skill') a(null); break;
       case 'up': p.helpers.forEach(function (h, k) { if (!h.gold) a(k); }); break;
       case 'wake': p.helpers.forEach(function (h, k) { if (h.used) a(k); }); break;
@@ -488,13 +552,13 @@
   }
   // both markers: the extra for the first on this stone, then the step's own effect
   function step(G, s, k, n, rest, main) {
-    var p = G.p[s], B = V.bd(G), r = nextRow(G, k, k === 'f' ? G.z.st.fig.r : k === 'g' ? p.glass : p.note), sp; if (n === 9) { r = B.TOP; n = B.TRACK[r].sp.findIndex(function (x) { return x.off; }); } sp = B.TRACK[r].sp[n]; if (sp.same != null) n = sp.same; var key = r + '.' + n, ops = [], t = G.tiles[key], what = k === 'g' ? 'magnifier' : 'notebook';
+    var p = G.p[s], B = V.bd(G), r = nextRow(G, k, posOf(G, s, k).r), lan = k === 'g' && !!(p.z && p.z.lan), sp; if (n === 9) { r = B.TOP; n = B.TRACK[r].sp.findIndex(function (x) { return x.off; }); } sp = B.TRACK[r].sp[n]; if (sp.same != null) n = sp.same; var key = r + '.' + n, ops = [], t = G.tiles[key], what = lan ? 'lantern' : k === 'g' ? 'magnifier' : 'notebook';
     if (k === 'f') { ST.moveFig(G, s, r, n); return runOps(G, s, rest || [], main); }
-    if (k === 'g') { p.glass = r; p.gs = n; met(G, s, 'glass'); } else { p.note = r; p.ns = n; }
+    if (lan) { setz(p, { lan: { r: r, n: n } }); met(G, s, 'glass'); } else if (k === 'g') { p.glass = r; p.gs = n; met(G, s, 'glass'); } else { p.note = r; p.ns = n; }
     log(G, s, nm(G, s) + '\'s ' + what + ' climbs to ' + (r === B.TOP ? 'the temple' : 'step ' + r) + '.', { k: 'research', row: r, what: what });
     if (G.tg && k === 'g' && r === G.tg.r && !G.tg.open) { G.tg.open = true; log(G, s, V.GUARD[G.tg.id].name + ' bars the climb!', { k: 'guardian', guard: G.tg.id }); }
     if (r === B.TOP) { G.templeOrder.push(s); ops = [{ tile: 1 }]; }
-    else { if (t != null) { delete G.tiles[key]; ops = ops.concat(V.TILES[t]); log(G, s, nm(G, s) + ' is first on this stone: ' + V.opText(V.TILES[t]) + '.', { k: 'first', row: r }); } if (r === 7 && snake(G)) ops.push({ tile: 1, from: 'seven' }); if (G.pool && (G.pool[r] || G.pool[key])) ops.push({ tile: 1, key: G.pool[r] ? String(r) : key }); ops = ops.concat(B.TRACK[r][k]); }
+    else { if (t != null) { delete G.tiles[key]; ops = ops.concat(V.TILES[t]); log(G, s, nm(G, s) + ' is first on this stone: ' + V.opText(V.TILES[t]) + '.', { k: 'first', row: r }); } if (r === 7 && snake(G)) ops.push({ tile: 1, from: 'seven' }); if (G.pool && (G.pool[r] || G.pool[key])) ops.push({ tile: 1, key: G.pool[r] ? String(r) : key }); ops = ops.concat(lan ? B.TRACK[r].l : B.TRACK[r].sp[n][k] || B.TRACK[r][k]); }
     if (G.z || p.z) ops = ops.concat(after5(G, p, k, r, n)); if (ST.on(G)) ops = ST.stepped(G, s, k, r, n).concat(ops);
     runOps(G, s, ops.concat(rest || []), main);
   }
@@ -506,7 +570,7 @@
   }
   // pay the compasses, take the idol and its gift, the place and what it does, then the guardian wakes
   function discover(G, s, i, cp, rest, main) {
-    var x = G.sites[i], p = G.p[s], S = x.lvl === 1 ? G.s1 : G.s2, sto = ST.on(G); if (cp !== true) p.res.compass -= Math.max(0, V.DISC[x.lvl] - (cp || 0));   // cp true: paid already, the place was chosen from two
+    var x = G.sites[i], p = G.p[s], S = x.lvl === 1 ? G.s1 : G.s2, sto = ST.on(G); if (cp !== true) p.res.compass -= Math.max(0, V.DISC[x.lvl] - (cp || 0)); if (cp !== true && x.xc) p.res.coin -= x.xc;   // cp true: paid already, the place was chosen from two
     if (p.dbl === 'site' && S.length > 1 && cp !== true) { G.q = { h: 'pair', seat: s, ops: rest || [], main: main, d: { of: 'site', i: i, a: [S.pop(), S.pop()] } }; return; }
     x.tile = S.pop(); p.found++; met(G, s, 'find'); log(G, s, nm(G, s) + ' discovers ' + V.SITE[x.tile].name + '!', { k: 'discover', site: i, tile: x.tile });
     var gift = []; if (x.idol) { p.idols.push({ id: x.idol, used: false }); gift = V.IDOL[x.idol].gift; log(G, s, nm(G, s) + ' finds the ' + V.IDOL[x.idol].name + '.', { k: 'idolfind', idol: x.idol }); }
@@ -515,10 +579,10 @@
     runOps(G, s, gift.concat([{ dig: i }], sto && sto.vil && sto.vil.esc ? [] : [{ wake: i }], rest || []), main);
   }
   function digSite(G, s, i, rest, main) {
-    var x = G.sites[i], p = G.p[s]; if (x.occ === -1) x.occ = s; else x.o2 = s; p.ex--; met(G, s, 'crew'); useSite(G, s, i, rest, main, ' digs at ');
+    var x = G.sites[i], p = G.p[s]; if (x.occ === -1) x.occ = s; else x.o2 = s; p.ex--; met(G, s, 'crew'); var dk7 = V.bd(G).DARK && V.bd(G).DARK[i]; useSite(G, s, i, dk7 ? dk7.concat(rest || []) : rest, main, ' digs at ');
   }
   function useSite(G, s, i, rest, main, verb) { var tile0 = G.sites[i].tile; if (ST.on(G)) ST.used(G, s, i);
-    var site = V.SITE[tile0], plain = !site.use && !site.alt, zc = G.p[s].z && G.p[s].z.coins; if (plain) gain(G.p[s], site.rew);
+    var site = V.SITE[tile0], plain = !site.use && !site.alt && !site.pays, zc = G.p[s].z && G.p[s].z.coins; if (plain) gain(G.p[s], site.rew);
     if (zc && zc.indexOf(i) >= 0) { var ci = zc.indexOf(i); setz(G.p[s], { coins: zc.filter(function (c, j) { return j !== ci; }) }); gain(G.p[s], { coin: 1 }); log(G, s, nm(G, s) + ' picks up the coin left there.', { k: 'gain', g: { coin: 1 } }); }
     log(G, s, nm(G, s) + verb + site.name + (plain ? ': +' + V.resText(site.rew) + '.' : '.'), { k: 'dig', site: i, g: plain ? site.rew : null });
     runOps(G, s, dry(G.p[s], plain ? site.more : V.siteOps(site)).concat(rest || []), main);
@@ -539,9 +603,10 @@
     if (m.t === 'ans') { if (G.q.h === 'go' && m.v != null && m.pay && !planOf(G, s, known(G.sites[m.v]) ? digCost(G.sites[m.v]) : G.sites[m.v].cost, m.pay, 0, G.q.d.go)) return no; answer(G, s, m.v === undefined ? null : m.v, m.pay); return { ok: true }; }
     if (m.t === 'boon' && m.alt === 'con') return ST.apply(G, s, m);
     if (m.t === 'boon') { var g = p.guards[m.k] = { id: p.guards[m.k].id, used: true }; log(G, s, nm(G, s) + ' uses the gift of ' + V.GUARD[g.id].name + '.', { k: 'boon' }); runOps(G, s, m.alt === 'up' ? [V.UPG] : m.alt === 'bird' ? [{ bird: 1 }] : m.alt === 'tab' ? [V.kit.g(0, 0, 1)] : V.GUARD[g.id].boon, false); return { ok: true }; }
-    if (m.t === 'idol') { var d = p.idols[m.k] = { id: p.idols[m.k].id, used: true }, sh = giftsOf(p)[m.sh]; if (p.lead) { d.sl = m.sl; if (sh.main) G.turns++; } log(G, s, nm(G, s) + ' sets the ' + V.IDOL[d.id].name + ' in a shrine: ' + sh.text + '.', { k: 'idol' }); runOps(G, s, p.lead && slotsOf(p)[m.sl].fear ? [{ fear: 1 }].concat(sh.ops) : sh.ops, !!sh.main); return { ok: true }; }
+    if (m.t === 'idol') { var d = p.idols[m.k] = { id: p.idols[m.k].id, used: true }, sh = giftsOf(p)[m.sh]; if (!p.lead && p.idols.filter(function (q) { return q.ext; }).length < ext7(p)) d.ext = 1; if (p.lead) { d.sl = m.sl; if (sh.main) G.turns++; } log(G, s, nm(G, s) + ' sets the ' + V.IDOL[d.id].name + ' in a shrine: ' + sh.text + '.', { k: 'idol' }); runOps(G, s, p.lead && slotsOf(p)[m.sl].fear ? [{ fear: 1 }].concat(sh.ops) : sh.ops, !!sh.main); return { ok: true }; }
     if (m.t === 'bird') { G.turns += V.BIRD[m.k].free ? 0 : 1; p.bird = 0; log(G, s, nm(G, s) + ' calls the hawk back.', { k: 'bird' }); runOps(G, s, V.BIRD[m.k].ops, !V.BIRD[m.k].free); return { ok: true }; }
     if (m.t === 'camp') { G.turns++; p.tent = true; p.ex--; var hc = V.HELP[G.helpers[m.k][0]]; log(G, s, hc.name + ' the ' + hc.job + ' helps ' + nm(G, s) + ' in the camp.', { k: 'help' }); runOps(G, s, hc.s, true); return { ok: true }; }
+    if (m.t === 'cave' || m.t === 'altar') return apply7(G, s, m);
     if (m.t === 'fog' || m.t === 'gate' || m.gd != null) return ST.apply(G, s, m);
     if (m.t === 'enc' || m.t === 'write' || m.t === 'news') return apply5(G, s, m);
     if (m.t === 'asst') { var h = p.helpers[m.k] = { id: p.helpers[m.k].id, gold: p.helpers[m.k].gold, used: true }, A = V.HELP[h.id]; if (A.main) G.turns++; log(G, s, A.name + ' the ' + A.job + ' helps ' + nm(G, s) + '.', { k: 'help' }); runOps(G, s, h.gold ? A.g : A.s, A.main); return { ok: true }; }
@@ -553,7 +618,7 @@
     var sc = snackCost(m.sn == null ? -1 : m.sn), sn = m.sn == null ? -1 : m.sn;
     if (m.t === 'dig') { x = G.sites[m.s]; plan = planOf(G, s, digCost(x), m.pay, sc.coin); if (!plan) return no; G.turns++; spendTravel(G, s, plan); moveOn(G, s, sn); digSite(G, s, m.s, [], true); return { ok: true }; }
     if (m.t === 'disc') {
-      x = G.sites[m.s]; plan = planOf(G, s, x.cost, m.pay, sc.coin); if (!plan) return no; G.turns++; spendTravel(G, s, plan); moveOn(G, s, sn); discover(G, s, m.s, 0, [], true); return { ok: true };
+      x = G.sites[m.s]; plan = planOf(G, s, x.cost, m.pay, (sc.coin || 0) + (x.xc || 0)); if (!plan) return no; G.turns++; spendTravel(G, s, plan); moveOn(G, s, sn); discover(G, s, m.s, 0, [], true); return { ok: true };
     }
     if (m.t === 'beat') { x = G.sites[m.s]; var ga = m.s !== 't' && typeof m.s === 'string' ? ST.guardAt(G, m.s) : { id: m.s === 't' ? G.tg.id : x.guard }, gd = V.GUARD[ga.id]; plan = gd.tr.length ? planOf(G, s, gd.tr, m.pay, gd.cost.coin) : null; if (gd.tr.length && !plan) return no; G.turns++; if (plan) spendTravel(G, s, plan); pay(p, priceOf(gd, ga.dbl)); runOps(G, s, gd.use ? [{ u: [{ bt: m.s }], must: 1 }] : [{ bt: m.s }], true); return { ok: true }; }
     G.turns++;
@@ -565,7 +630,7 @@
     if (m.t === 'temple') { takeTile(G, s, m.k); endTurn(G); return { ok: true }; }
     return { ok: false, err: 'unknown move' };
   }
-  function takeTile(G, s, k, off) { var t = V.bd(G).TEMPLE[k], p = G.p[s]; payTile(G, s, less(t.cost, off)); G.temple[k]--; p.temple.push(t.vp); log(G, s, nm(G, s) + ' takes a temple tile worth ' + t.vp + '.', { k: 'temple', vp: t.vp }); }
+  function takeTile(G, s, k, off) { if (V.bd(G).day) return take7(G, s, k, off); var t = V.bd(G).TEMPLE[k], p = G.p[s]; payTile(G, s, less(t.cost, off)); G.temple[k]--; p.temple.push(t.vp); log(G, s, nm(G, s) + ' takes a temple tile worth ' + t.vp + '.', { k: 'temple', vp: t.vp }); }
   function answer(G, s, v, own) {
     var q = G.q, p = G.p[s], rest = q.ops, main = q.main, d = q.d, x; G.q = null; if (v === null && q.h !== 'back' && q.h !== 'keep') { if (q.h === 'sift') sifted(G, s, p, d.k, d.back); if (q.h === 'crate') return runOps(G, s, [V.kit.g(0, 0, 0, 0, 1)].concat(rest), main); return runOps(G, s, rest, main); }
     switch (q.h) {
@@ -587,7 +652,7 @@
       case 'to': x = G.sites[d.a]; if (x.occ === s) x.occ = -1; else x.o2 = -1; p.ex++; if (d.ig && G.sites[v].occ !== -1) { if (G.sites[v].o2 == null) setz(G, { guest: (G.z && G.z.guest || []).concat(v) }); if (G.sites[v].o2 == null || G.sites[v].o2 === -1) G.sites[v].o2 = s; p.ex--; met(G, s, 'crew'); return useSite(G, s, v, rest, main, ' digs at '); } return digSite(G, s, v, rest, main);
       case 'act': return useSite(G, s, v, (d.n > 1 ? [{ act: d.n - 1, no: d.no.concat(v), l: d.l, un: d.un }] : d.tw ? [{ on: v }] : d.vol ? [{ lava: v }] : []).concat(rest), main, ' takes the goods of ');
       case 'beat': beatIt(G, s, v); if (ST.on(G)) rest = ST.after(G).concat(rest); break;
-      case 'step': if (v.gt != null) { ST.openGate(G, s, v.gt, d.off); break; } if (v.t != null) { takeTile(G, s, v.t, d.off); break; } if (d.r) return step(G, s, v.k, v.n, rest, main); climb(G, s, v.k, v.n, d.off, null, rest, main); return;
+      case 'step': if (v.cv != null) { payWay(G, s, v.cv, d.off); return runOps(G, s, wayOps(G, v.cv).concat(rest), main); } if (v.gt != null) { ST.openGate(G, s, v.gt, d.off); break; } if (v.t != null) { takeTile(G, s, v.t, d.off); break; } if (d.r) return step(G, s, v.k, v.n, rest, main); climb(G, s, v.k, v.n, d.off, null, rest, main); return;
       case 'hire': var hid = G.helpers[v].shift(); p.helpers.push({ id: hid, gold: false, used: false }); log(G, s, nm(G, s) + ' hires ' + V.HELP[hid].name + ' the ' + V.HELP[hid].job + '.', { k: 'hire', id: hid }); break;
       case 'skill': var hk = V.HELP[G.helpers[v][0]][d.l]; p.used1 = v; if (d.und && G.helpers[v].length > 1) G.helpers[v].push(G.helpers[v].shift()); return runOps(G, s, hk.concat(rest), main);
       case 'up': p.helpers[v] = { id: p.helpers[v].id, gold: true, used: false }; log(G, s, nm(G, s) + ' trains ' + V.HELP[p.helpers[v].id].name + ' to gold.', { k: 'train', id: p.helpers[v].id }); break;
@@ -601,7 +666,7 @@
       case 'aid': if (v.z === 'k') { p.hand.push(p.deck.splice(v.i, 1)[0]); log(G, s, nm(G, s) + ' keeps one of ' + d.n + ' cards.', { k: 'draw', n: 1 }); } else { exileCard(G, s, p.deck.splice(v.i, 1)[0]); if (d.out < 1 && d.n > 1) { G.q = { h: 'aid', seat: s, ops: rest, main: main, d: { n: d.n - 1, out: 1 } }; return; } } if (d.n > 2) { G.q = { h: 'order', seat: s, ops: rest, main: main, d: { n: d.n - 1, at: 0 } }; return; } break;
       case 'order': p.deck.splice(d.at, 0, p.deck.splice(v, 1)[0]); if (d.at < d.n - 2) { G.q = { h: 'order', seat: s, ops: rest, main: main, d: { n: d.n, at: d.at + 1 } }; return; } break;
       case 'bor': var bc = card(G.row[v]); log(G, s, nm(G, s) + ' uses ' + bc.name + ' at the stall.', { k: 'play', card: G.row[v] }); return runOps(G, s, bind(bc.ops, 'repairkit').concat(rest), main);
-      case 'enc': case 'sift': case 'peekg': case 'strew': case 'twice': case 'crate': case 'cog': case 'ped': case 'idp': case 'hid': case 'xa': case 'tire': case 'shove': if (do5(G, s, p, q, v, rest, main)) return; break;
+      case 'altart': case 'enc': case 'sift': case 'peekg': case 'strew': case 'twice': case 'crate': case 'cog': case 'ped': case 'idp': case 'hid': case 'xa': case 'tire': case 'shove': if (do5(G, s, p, q, v, rest, main)) return; break;
       case 'pair': var one1 = d.a[v], two1 = d.a[1 - v]; if (d.of === 'site') { var S5 = G.sites[d.i].lvl === 1 ? G.s1 : G.s2; S5.unshift(two1); S5.push(one1); return discover(G, s, d.i, true, rest, main); } G.guards.unshift(two1); G.sites[d.i].guard = one1; log(G, s, V.GUARD[one1].name + ' wakes at ' + V.SITE[G.sites[d.i].tile].name + '!', { k: 'guardian', site: d.i, guard: one1 }); break;
       case 'give': G.q = { h: 'take', seat: s, ops: rest, main: main, d: { a: v } }; return;
       case 'take': var sw1 = p.shelf[d.a]; p.shelf = p.shelf.slice(); p.shelf[d.a] = G.row[v]; G.row[v] = sw1; log(G, s, nm(G, s) + ' swaps ' + card(sw1).name + ' for ' + card(p.shelf[d.a]).name + '.', { k: 'swap' }); break;
@@ -644,17 +709,17 @@
     G.winner = win.length === 1 ? (win[0] === G.np ? -2 : win[0]) : -1; if (ST.on(G)) ST.over(G);
     log(G, -1, 'The expedition ends. ' + (G.winner === -1 ? 'A tie!' : (G.winner === -2 ? G.rival.name : G.p[G.winner].name) + ' wins.'), { k: 'over' });
   }
-  function glassVP(G, s, row) { if (row < V.bd(G).TOP) return V.bd(G).GLASS_VP[row]; var t = G.templeOrder.indexOf(s); return V.bd(G).ARRIVE[Math.min(3, t < 0 ? G.templeOrder.length : t)]; }
+  function glassVP(G, s, row, n) { if (row < V.bd(G).TOP) return vpAt(G, 'g', row, n); var t = G.templeOrder.indexOf(s); return V.bd(G).ARRIVE[Math.min(3, t < 0 ? G.templeOrder.length : t)]; }
   function score(G, s) {
     var p = G.p[s], cards = 0, fear = -2 * p.fearTiles; [p.deck, p.hand, p.play].forEach(function (L) { L.forEach(function (id) { var c = V.CARDS[id]; if (c.t === 'fear') fear += c.vp; else cards += c.vp; }); });
-    var research = V.bd(G).NOTE_VP[p.note] + glassVP(G, s, p.glass), temple = p.temple.reduce(function (a, b) { return a + b; }, 0), idols = p.idols.length * V.IDOL_VP, guards = p.guards.length * V.GUARD_VP;
-    var used = 0, slots = 0; p.idols.forEach(function (d) { if (d.used) used++; }); if (p.lead) { var S = slotsOf(p); openSlots(p).forEach(function (i) { if (i || !p.block) slots += S[i].v; }); } else for (var i = used; i < V.SLOTS; i++) slots += V.IDOL_SLOT_VP[i];
+    var D7 = V.bd(G).dark ? score7(G, s) : null, research = vpAt(G, 'n', p.note, p.ns) + glassVP(G, s, p.glass, p.gs) + (p.z && p.z.lan ? vpAt(G, 'g', p.z.lan.r, p.z.lan.n) : 0), temple = p.temple.reduce(function (a, b) { return a + b; }, 0), idols = p.idols.length * V.IDOL_VP, guards = p.guards.length * V.GUARD_VP;
+    var used = 0, slots = 0; p.idols.forEach(function (d) { if (d.used && !d.ext) used++; }); if (p.lead) { var S = slotsOf(p); openSlots(p).forEach(function (i) { if (i || !p.block) slots += S[i].v; }); } else for (var i = used; i < V.SLOTS; i++) slots += V.IDOL_SLOT_VP[i]; if (D7) { temple += D7.up; fear += D7.down; }
     return { research: research, temple: temple, idols: idols, slots: slots, guards: guards, cards: cards, fear: fear, total: research + temple + idols + slots + guards + cards + fear };
   }
   // ------------------------------------------------------------ the rival crew (alone): blocks places, takes cards, climbs. No goods, no Dread.
   function rvOf(id) { return V.RIVAL.concat(V.RIVALX).filter(function (c) { return c.id === id; })[0]; }
-  function rivalDeal(G) { G.rival.deck = ST.on(G) ? ST.tiles(G) : shuf(G, V.RIVAL.map(function (c) { return c.id; })); G.rival.played = []; }
-  function rivalScore(G) { var R = G.rival; return R.vp + glassVP(G, -2, R.row) + (R.note ? V.bd(G).NOTE_VP[R.note] : 0) + (fierce(R, 'rv-scout') ? R.ni : 0); }
+  function rivalDeal(G) { G.rival.deck = ST.on(G) ? ST.tiles(G) : shuf(G, V.RIVAL.map(function (c) { return c.id; }).concat(V.bd(G).dark ? 'rv-night' : V.bd(G).day ? 'rv-day' : [])); G.rival.played = []; }
+  function rivalScore(G) { var R = G.rival; return R.vp + glassVP(G, -2, R.row, R.rs) + (R.lan ? vpAt(G, 'g', R.lan.r, R.lan.n) : 0) + (V.bd(G).dark ? score7(G, -2).up : 0) + (R.note ? vpAt(G, 'n', R.note, R.ns) : 0) + (fierce(R, 'rv-scout') ? R.ni : 0); }
   function fierce(R, id) { return !!R.fierce && R.fierce.indexOf(id) >= 0; }
   // ---- solo add-on: the crew's goals of this round. The first who does the thing turns the card over; the crew takes a tile worth 2 for it
   function goalDeal(G) {
@@ -688,6 +753,7 @@
       for (var go = c.a === 'study' && wild && last ? 2 : 1, w = []; go > 0; go--) w.push(rivalClimb(G, R, side)); said = w.filter(Boolean).join(' and ') || said; if (c.a === 'hunt' && wild) said += rivalNote(G, R, side);
       if (c.a === 'study') { var hm = Math.max.apply(null, G.helpers.map(function (x) { return x.length; })); if (hm) side(G.helpers.filter(function (x) { return x.length === hm; })).shift(); }
     }
+    if (a === 'altar' || a === 'daytile') return rivalSaid(G, R, a === 'altar' ? crewAltar(G, R, side) : crewTile(G, R, side), id);
     if (a === 'buyi' || a === 'buya') {
       var take = function (want, top) {
         var C = G.row.map(function (x, r) { return r; }).filter(function (r) { return G.row[r] && card(G.row[r]).t === want && !card(G.row[r]).block; }), pv = function (r) { return card(G.row[r]).vp; }; if (!C.length) return null;
@@ -698,12 +764,12 @@
     rivalSaid(G, R, said, id);
   }
   function rivalClimb(G, R, side) {
-    var B = V.bd(G); if (R.row < B.TOP) { if (ST.on(G)) ST.leftStone(G, R); var nr = nextRow(G, 'g', R.row), nx = side(B.TRACK[nr].sp.map(function (x, n) { return x.from.indexOf(R.rs) >= 0 && x.k !== 'n' && !x.off ? { n: x.same == null ? n : x.same } : null; }).filter(Boolean)); R.row = nr; R.rs = nx.n; delete G.tiles[R.row + '.' + nx.n]; if (G.pool && G.pool[R.row]) G.pool[R.row].shift(); if (G.z) rival5(G, R.row, nx.n, 'g'); if (snake(G) && R.row === 4 && !ST.on(G)) G.rescue.shift(); if (snake(G) && R.row === 7) G.seven.shift(); if (R.row === B.TOP) { G.templeOrder.push(-2); G.tstack.shift(); } met(G, -2, 'glass'); return 'climbs to ' + (R.row === B.TOP ? 'the temple' : 'step ' + R.row); }
+    var B = V.bd(G); if (B.day) return crewDay(G, R, side); if (R.row < B.TOP) { if (ST.on(G)) ST.leftStone(G, R); var nr = nextRow(G, 'g', R.row), nx = side(B.TRACK[nr].sp.map(function (x, n) { return x.from.indexOf(R.rs) >= 0 && x.k !== 'n' && !x.off ? { n: x.same == null ? n : x.same } : null; }).filter(Boolean)); R.row = nr; R.rs = nx.n; delete G.tiles[R.row + '.' + nx.n]; if (G.pool && G.pool[R.row]) G.pool[R.row].shift(); if (G.z) rival5(G, R.row, nx.n, 'g'); if (snake(G) && R.row === 4 && !ST.on(G)) G.rescue.shift(); if (snake(G) && R.row === 7) G.seven.shift(); if (R.row === B.TOP) { G.templeOrder.push(-2); G.tstack.shift(); } met(G, -2, 'glass'); return 'climbs to ' + (R.row === B.TOP ? 'the temple' : 'step ' + R.row); }
     var t6 = side([1, 2].filter(function (i) { return G.temple[i] > 0; })); if (t6) { G.temple[t6]--; R.vp += 6; return 'takes a temple tile worth 6'; } return '';
   }
   // the fierce hunt: the notebook follows, never above the magnifier; it takes the extras on its way
   function rivalNote(G, R, side) {
-    var B = V.bd(G), nr = nextRow(G, 'n', R.note); if (nr == null || nr > R.row || nr >= B.TOP || !B.TRACK[nr]) return ''; var nx = side(B.TRACK[nr].sp.map(function (x, n) { return x.from.indexOf(R.ns) >= 0 && x.k !== 'g' ? { n: x.same == null ? n : x.same } : null; }).filter(Boolean)); if (!nx) return '';
+    var B = V.bd(G), nr = nextRow(G, 'n', R.note); if (nr == null || nr > Math.max(R.row, R.lan ? R.lan.r : 0) || nr >= B.TOP || !B.TRACK[nr]) return ''; var nx = side(B.TRACK[nr].sp.map(function (x, n) { return x.from.indexOf(R.ns) >= 0 && x.k !== 'g' ? { n: x.same == null ? n : x.same } : null; }).filter(Boolean)); if (!nx) return '';
     R.note = nr; R.ns = nx.n; delete G.tiles[nr + '.' + nx.n]; if (G.pool && G.pool[nr]) G.pool[nr].shift(); if (G.z) rival5(G, nr, nx.n, 'n'); if (snake(G) && nr === 7) G.seven.shift(); return ' and its notebook climbs to step ' + nr;
   }
   function rivalSaid(G, R, said, id) { log(G, -2, R.name + ' ' + said + '.', { k: 'rival', card: id }); }
@@ -713,10 +779,11 @@
     G.p.forEach(function (p, i) {
       for (var k in p.res) if (p.res[k] < 0 || p.res[k] !== Math.floor(p.res[k])) errs.push('seat ' + i + ' ' + k + ' = ' + p.res[k]);
       var on = 0; G.sites.forEach(function (x) { on += (x.occ === i) + (x.o2 === i); }); if (on + p.ex + (p.tent ? 1 : 0) !== expl(p)) errs.push('seat ' + i + ' explorers ' + on + '+' + p.ex);
-      if (p.note > p.glass + (p.lead === 'reporter' ? 1 : 0) && !(ST.on(G) && G.z.st.ch === 4)) errs.push('seat ' + i + ' notebook above magnifier'); dn += p.pile || 0; if (p.glass > V.bd(G).TOP) errs.push('seat ' + i + ' glass too high'); if (mates(p) > 2) errs.push('seat ' + i + ' has 3 helpers'); hs += mates(p);
+      if (p.note > topOf(p) + (p.lead === 'reporter' ? 1 : 0) && !(ST.on(G) && G.z.st.ch === 4)) errs.push('seat ' + i + ' notebook above magnifier'); dn += p.pile || 0; if (p.glass > V.bd(G).TOP) errs.push('seat ' + i + ' glass too high'); if (mates(p) > 2) errs.push('seat ' + i + ' has 3 helpers'); hs += mates(p);
       p.deck.concat(p.hand, p.play, p.exiled).forEach(function (id) { var c = card(id); if (!c) return errs.push('bad card ' + id); if (id === 'dread') dn++; else { if (seen[id + (c.t === 'basic' ? i : '')]) errs.push('dup owned ' + id); seen[id + (c.t === 'basic' ? i : '')] = 1; } });
     });
     G.row.concat(G.items, G.arts, G.gone || [], G.mart || [], [].concat.apply([], G.p.map(function (p) { return p.shelf || []; }))).forEach(function (id) { if (id) { if (seen[id]) errs.push('dup ' + id); seen[id] = 1; } });
+    if (G.z && G.z.dk != null) { var hd = 0; G.p.forEach(function (p) { hd += p.z && p.z.dk || 0; }); G.z.alt.forEach(function (a) { a.n.forEach(function (n) { hd += n; }); hd += a.rv; if (a.id) { if (seen[a.id]) errs.push('dup altar ' + a.id); seen[a.id] = 1; } }); if (hd !== G.z.dk || hd > 7 * Math.max(2, G.np)) errs.push('dark tablets ' + hd + ' of ' + G.z.dk); }
     if (dn !== V.DREAD_SUPPLY) errs.push('dread count ' + dn); if (tilesOut(G) > V.FEAR_TILES) errs.push('fear tiles ' + tilesOut(G));
     if (!G.rival && hs + G.helpers.reduce(function (a, L) { return a + L.length; }, 0) + (G.rescue || []).length !== (G.hn || 12)) errs.push('helpers lost');
     if (G.phase === 'play' && actor(G) >= 0 && !moves(G).length) errs.push('stuck: no moves');
@@ -726,7 +793,7 @@
     return 'Round ' + G.round + '/' + G.rounds + ' turn ' + G.turn + (G.q ? ' q=' + G.q.h : '') + '\n' + G.p.map(function (p, i) { return i + ' ' + p.name + ' ' + JSON.stringify(p.res) + ' hand ' + p.hand.join(',') + ' note ' + p.note + ' glass ' + p.glass + ' vp ' + score(G, i).total; }).join('\n');
   }
   // the second story (tale.js) works through these; outside of it ST.on(G) is null
-  var ST = V.STORY.make({ card: card, log: log, nm: nm, setz: setz, shuf: shuf, swapped: swapped, refillRow: refillRow, rivalClimb: rivalClimb, rivalTurn: rivalTurn, payPlan: payPlan, spendTravel: spendTravel, afford: afford, mine: mine, steps: steps, step: step, canStep: canStep, has: has, pay: pay, less: less, endTurn: endTurn, takeDread: takeDread, score: score, rivalScore: rivalScore });
-  var VG = { ST: ST, rvOf: rvOf, priceOf: priceOf, lvlOf: lvlOf, newGame: newGame, stopGame: stopGame, moves: moves, apply: function (G, m) { var r = apply(G, m); if (r.ok && ST.on(G)) ST.tick(G); return r; }, actor: actor, score: score, rivalScore: rivalScore, goalOf: goalOf, fierce: fierce, check: check, text: text, clone: clone, sim: sim, trOf: trOf, mayGo: mayGo, payPlan: payPlan, planOf: planOf, canOps: canOps, canGuard: canGuard, digCost: digCost, steps: steps, freeSite: freeSite, known: known, seen: seen, pile: pile, loose: loose, mine: mine, card: card, cardCost: cardCost, less: less, has: has, same: same, rowOf: rowOf, arrow: arrow, expl: expl, slotsOf: slotsOf, giftsOf: giftsOf, freeSlots: freeSlots, openSlots: openSlots, right5: right5, newsOpen: newsOpen, rowDone: rowDone, written: written, gone5: gone5, split5: split5, artsAt: artsAt, mates: mates, setz: setz, snacks: snacks, snackCost: snackCost, afford: afford, artTab: artTab, onStep: onStep, canStep: canStep, tilesFor: tilesFor, nextRow: nextRow, snake: snake, rites: rites, reached: reached, rng: rng, shuf: shuf, nItems: nItems, CAN: CAN, V: V };
+  var ST = V.SAGA.make({ card: card, log: log, nm: nm, setz: setz, shuf: shuf, swapped: swapped, refillRow: refillRow, rivalClimb: rivalClimb, rivalTurn: rivalTurn, payPlan: payPlan, spendTravel: spendTravel, afford: afford, mine: mine, steps: steps, step: step, canStep: canStep, has: has, pay: pay, less: less, endTurn: endTurn, takeDread: takeDread, score: score, rivalScore: rivalScore });
+  var VG = { ST: ST, posOf: posOf, topOf: topOf, vpAt: vpAt, ways7: ways7, altars7: altars7, minus7: minus7, score7: score7, rvOf: rvOf, priceOf: priceOf, lvlOf: lvlOf, newGame: newGame, stopGame: stopGame, moves: moves, apply: function (G, m) { var r = apply(G, m); if (r.ok && G.z && G.z.dk) back7(G); if (r.ok && ST.on(G)) ST.tick(G); return r; }, actor: actor, score: score, rivalScore: rivalScore, goalOf: goalOf, fierce: fierce, check: check, text: text, clone: clone, sim: sim, trOf: trOf, mayGo: mayGo, payPlan: payPlan, planOf: planOf, canOps: canOps, canGuard: canGuard, digCost: digCost, steps: steps, freeSite: freeSite, known: known, seen: seen, pile: pile, loose: loose, mine: mine, card: card, cardCost: cardCost, less: less, has: has, same: same, rowOf: rowOf, arrow: arrow, expl: expl, slotsOf: slotsOf, giftsOf: giftsOf, freeSlots: freeSlots, openSlots: openSlots, right5: right5, newsOpen: newsOpen, rowDone: rowDone, written: written, gone5: gone5, split5: split5, artsAt: artsAt, mates: mates, setz: setz, snacks: snacks, snackCost: snackCost, afford: afford, artTab: artTab, onStep: onStep, canStep: canStep, tilesFor: tilesFor, nextRow: nextRow, snake: snake, rites: rites, reached: reached, rng: rng, shuf: shuf, nItems: nItems, CAN: CAN, V: V };
   if (typeof module !== 'undefined' && module.exports) module.exports = VG; else root.VG = VG;
 })(typeof window !== 'undefined' ? window : this);
