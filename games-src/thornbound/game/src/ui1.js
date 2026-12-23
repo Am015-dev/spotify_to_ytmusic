@@ -32,6 +32,7 @@ const sgn=(n)=>n>0?'+'+n:''+n;
 const REG=DD.RNAMES,LOCN=DD.LOCS.map(l=>l[1]);
 const LOC_TYPE=['castle','forest','village','stones','abbey','mine'];
 const LOCID=DD.LOCIDS;
+const LK=l=>typeof G!=='undefined'&&G&&G.map?G.map[l]:l;   // Night Map: which Location stands on place l (names, art, texts); LOCID stays the place
 const regOfLoc=l=>l>>1;
 const humans=()=>G?G.pl.filter(p=>!p.ai).map(p=>p.seat):[];
 const isHuman=s=>!!G&&!G.pl[s].ai;
@@ -54,7 +55,9 @@ function cinfo(id){return TB.cardInfo(G,id)}
 function cardSpec(id,opt){opt=opt||{};
   if(id<0)return {faceDown:true,faction:FK[G.pl[-id-1].fac]};
   const i=cinfo(id),P=G.pl[i.owner],f=FK[P.fac];
-  const ar=i.archetype||(i.kind==='hq'?'':'ruse');const brm=!!G.sim&&G.sim.s===i.owner,bk=id%100,bc=brm&&bk<50?TB.SOLO.CARDS[bk]:null;   // the Bramble (solo): its cards and bid seeds
+  const ar=i.archetype||(i.kind==='hq'?'':'ruse');if(id%100>20&&id%100<50&&G.al&&G.al[id]){const a=G.al[id],nf=a.c!=null?'sky':a.b!=null?'bramble':FK[a.f];const bt=[];if(i.votes)bt.push(i.votes+' vote'+(i.votes>1?'s':''));if(i.lore)bt.push(i.lore+' lore');const k=a.c!=null?'c_crew_'+a.c:a.b!=null?'c_bramble_'+i.name.toLowerCase().replace(/ /g,'_'):'c_'+nf+'_'+a.k;
+    return {faction:nf,title:i.name,value:i.strength,cost:null,type:ARCH_TYPE[ar]||'unit',typeLabel:(ARCH_LBL[ar]||'Card')+' · Ally',art:k,img:k,text:((i.traits||[]).map(t=>TRAIT_N[t]||t).join(', ')+((i.traits||[]).length?'. ':'')+(i.commands||[]).map(c=>c[0].toUpperCase()+c.slice(1)).join(', ')+((i.commands||[]).length?'. ':'')+i.text).trim(),tag:bt.join(' · ')||undefined}}
+  if(id%100===20)return {faction:f,title:i.name,value:13,cost:null,type:'unit',typeLabel:'Creature',art:'c_beast_'+f,img:'c_beast_'+f,text:i.text};const brm=!!G.sim&&G.sim.s===i.owner,bk=id%100,bc=brm&&bk<50?TB.SOLO.CARDS[bk]:null;   // the Bramble (solo): its cards and bid seeds
   const art=brm?'c_bramble_'+(bk>=50?'seed_'+(bk-50):i.name.toLowerCase().replace(/ /g,'_')):'c_'+f+'_'+id%100;   // every card has its own drawing (kit.js); equal Bramble cards share one
   const tr=(i.traits||[]).map(t=>TRAIT_N[t]||t);
   const txt=((tr.length?tr.join(', ')+'. ':'')+(i.text||'')).trim();
@@ -141,7 +144,7 @@ function fallbackPick(seat,mv){const q=G.q,k=q.kind;
   if(k==='place'){const s=mv.map(m=>[m,cinfo(m.id).strength+rndAI()*3]).sort((a,b)=>b[1]-a[1]);return s[Math.floor(s.length/2)][0]}
   if(q.t==='menu'){const d=mv.find(m=>m.t==='done');const acts=mv.filter(m=>m.t==='act'&&m.a!=='supp');return acts.length&&rndAI()<.3?pickR(acts):(d||mv[0])}
   if(q.t==='sel'){const dn=mv.find(m=>m.t==='seldone');const its=mv.filter(m=>m.t==='sel');if(dn&&(!its.length||rndAI()<.5))return dn;return pickR(its.length?its:mv)}
-  if(k==='location')return mv.slice().sort((a,b)=>DD.LOCS[b.loc][2]-DD.LOCS[a.loc][2])[0];
+  if(k==='location')return mv.slice().sort((a,b)=>DD.LOCS[LK(b.loc)][2]-DD.LOCS[LK(a.loc)][2])[0];
   const ns=mv.filter(m=>!m.skip&&!m.pass&&m.k!=='skip'&&m.k!=='pass');return pickR(ns.length&&rndAI()<.8?ns:mv)}
 function aiChoose(seat,level){const mv=legal(seat);if(!mv.length)return null;if(mv.length===1)return mv[0];
   const A=TB.AI||TB.ai;level=level||aiLevel(seat);
@@ -175,8 +178,8 @@ function newGame(mode,o){o=o||{};mode=mode||'me';UI.camp=o.camp||null;UI.campDon
     return {faction:s.faction,name:s.human&&(cfg.mode==='hot'||hn.length>1)?'Player '+(i+1)+' ('+DD.FSHORT[s.faction].replace('Salt Crown','Crown').replace('Ember Guild','Guild').replace('Hollow Synod','Synod')+')':base,ai:s.human?null:s.level}});
   cfg.seats=seats;UI.cfg=cfg;UI.mode=cfg.mode;UI.guide=cfg.guide||(UI.guide||'off');
   hookEngine();
-  G=null;const g=TB.newGame({players:pl,length:cfg.length,advanced:!!o.advanced,seed:cfg.seed!=null?cfg.seed:(o.seed!=null?o.seed:undefined),order:o.order,sim:o.sim});
-  G=g;if(G.sim){cfg.sim=o.sim||{};seats.push({faction:'bramble',human:false,level:'bramble'})}if(UI.camp&&typeof campApply==='function')campApply(UI.camp);resetUI();UI.coachDone={};UI.started=true;UI.holder=hn[0]!=null?hn[0]:0;
+  G=null;const g=TB.newGame({players:pl,length:cfg.length,advanced:!!o.advanced,seed:cfg.seed!=null?cfg.seed:(o.seed!=null?o.seed:undefined),order:o.order,sim:o.sim,x:o.x});
+  G=g;if(G.x)cfg.x=o.x;if(G.sim){cfg.sim=o.sim||{};seats.push({faction:'bramble',human:false,level:'bramble'})}if(UI.camp&&typeof campApply==='function')campApply(UI.camp);resetUI();UI.coachDone={};UI.started=true;UI.holder=hn[0]!=null?hn[0]:0;
   UI.rs0=snapInf();UI.rsLog=0;
   try{localStorage.setItem('tb_played','1')}catch(e){}saveGame();hideStart();afterStart();return G}
 function resetUI(){UI.rush=0;UI._hid='';UI.evq=[];UI.card=null;UI.pop=null;UI.popArg=null;UI.busy=false;UI.tip={};UI.seen={};UI.clashRes={};UI.placed=[];UI.sel={};UI.toast='';UI.lastLog=G?G.logN:0;UI.nowT=null;UI.moreOpen=false;UI.watchPaused=false;UI.passed=null;UI.lastShown=null;UI.mapReset=true;UI.replay=null;turnMark()}

@@ -307,3 +307,6 @@ html.wm-placing #acts:has(.wpick){grid-template:minmax(0,1fr) auto/minmax(0,1fr)
 #map defs,#map defs *,#mk defs,#mk defs *{visibility:visible}   /* the title draws its lands with these patterns while the table is hidden */
 .trow .ab small{white-space:normal}
 @media (max-width:999px){html.wm-placing #chips{display:none}}   /* never over a spot I could tap */
+/* what is on, and the first look at a new kind of piece */
+.xtop{text-align:left}#line.xn{display:flex;align-items:center;gap:8px}#line.xn .lt{flex:1 1 auto;min-width:0}#line .xr{flex:none;min-height:44px;margin:-6px -4px -6px 0;padding:0 12px}#line.xn b{font-size:16px}#line.xn .lt{-webkit-line-clamp:3}#line.xn span{display:block}
+@media (orientation:landscape) and (max-width:999px),(orientation:landscape) and (max-height:520px){#line.xn span{font-size:14px}#line.xn .lt{line-height:1.1}.wpick .wcard{flex:0 0 88%;max-width:none;font-size:14px;padding:2px 10px;gap:0}.wpick .wcard:only-child{flex:1}.wpick .wcard .wic{width:20px;height:20px}.wpick .wcard .wh{font-size:15px}}

@@ -11,7 +11,7 @@ fs.writeFileSync(path.join(G, 'offline.json'), JSON.stringify(man));
   const listed = new Set(man.files.map(f => f.p).concat((man.optional || []).map(f => f.p))), b = await chromium.launch(EXE), p = await b.newPage({ viewport: { width: 390, height: 763 } }), extra = [], failed = [];
   await p.route('**/*', r => { const u = r.request().url(); if (u.startsWith('data:') || u.startsWith('blob:')) return r.continue(); const i = u.lastIndexOf('/wildmark/'), rel = decodeURIComponent(i >= 0 ? u.slice(i + 10) : '').split('?')[0]; if (listed.has(rel || 'index.html')) return r.continue(); extra.push(u); return r.abort(); });
   p.on('requestfailed', q => { if (!q.url().startsWith('data:')) failed.push(q.url()); });
-  await p.goto('file://' + G + '/index.html?fast=1'); await p.click('#quickB'); await p.click('#goB');
+  await p.goto('file://' + G + '/index.html?fast=1'); await p.click('#quickB'); await p.click('[data-act="xbase"]'); await p.click('#goB');
   await p.click('#mk .mt'); await p.click('#map .spot'); await p.click('#okB'); await p.waitForTimeout(300);
   if (await p.locator('#map .tgt').count()) await p.click('#map .tgt'); else await p.click('#backB');
   const turn = await p.evaluate(() => G.seats[0].done);

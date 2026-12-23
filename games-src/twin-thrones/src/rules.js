@@ -21,26 +21,29 @@
     return '<svg viewBox="0 0 300 192">' + h + '</svg>';
   };
   var lay = function (a) { return function () {   // the real layout of an age (data.js)
-    var L = TT.LAYOUT[a], m = Math.max.apply(null, L.map(function (r) { return Math.max.apply(null, r.xs.map(Math.abs)); })), h = '';
+    var L = (TT_BOXUI.mix().x6 ? TT.LAYOUTL : TT.LAYOUT)[a], m = Math.max.apply(null, L.map(function (r) { return Math.max.apply(null, r.xs.map(Math.abs)); })), h = '';
     L.forEach(function (r, y) { r.xs.forEach(function (x) { h += '<rect x="' + (x + m) * 6 + '" y="' + y * 9 + '" width="11" height="15" rx="1.5" fill="' + (r.up ? '#fff1cd' : '#2f405a') + '" stroke="#2b1d0e" stroke-width=".8"/>'; }); });
     return '<svg viewBox="-1 -1 ' + (m * 12 + 13) + ' ' + (L.length * 9 + 8) + '">' + h + '</svg>'; }; };
   var row = function (stem, b, t) { return ['row', u(stem), b, t]; };
   var list = function (id, title, items, from, to) { return { id: id, title: title, blocks: items.slice(from, to).map(function (c) { return row(c.stem, c.nm, c.text + '.'); }) }; };
 
   var PAGES = function () {
+    var x = TT_BOXUI.mix(), big = x.x6, wx = TT.wondersOf(x), tx = TT.tokensOf(x), more = function (c, l) { return c ? l : []; };   // the boxes in play change what the base pages say
     return [
       { id: 'win', title: 'How you win', blocks: [
         ['line', 'Build the better city. There are two players and three ages.'],
         row('icon-vp', 'Most points', 'After Age III, the most points wins.'),
         row('icon-shield', 'War', 'Reach 9 war steps and win at once.'),
         row('sci-globe', 'Science', 'Own 6 different science symbols and win at once.'),
-        ['line', 'A war or science win ends the game, whatever the points.'],
-        ['note', 'A Journey stop may change a rule. It says so before you play.']] },
+        ].concat(more(big, [row('c-left', 'All six halls', 'Hold them all and win at once. See [[x6|The Assembly]].')]), [
+        ['line', 'Such a win ends the game, whatever the points.'],
+        ['note', 'A Journey stop may change a rule. It says so before you play.']]) },
       { id: 'turn', title: 'Your turn in steps', blocks: [
-        ['step', 'Take one card that nothing covers. It glows.'],
-        ['step', 'Use it: [[build|Build]], [[sell|Sell]] or [[wonder|Wonder]].'],
+        ].concat(more(big, [['step', 'If you like, use one ready [[x6plots|plot]].']]), [
+        ['step', 'Take one card that nothing covers. It glows.' + (x.x3 ? ' Or, from Age II, [[x3call|call a god]] instead.' : '')],
+        ['step', 'Use it: [[build|Build]], [[sell|Sell]] or [[wonder|Wonder]]' + (big ? ', or lay it under a [[x6plots|plot]]' : '') + '.'],
         ['step', 'Then your rival moves, unless a wonder or token gives you an extra turn.'],
-        ['example', pyramid, 'Gold edge: free to take. A card turns face up once nothing covers it.']] },
+        ['example', pyramid, 'Gold edge: free to take. A card turns face up once nothing covers it.']]) },
       { id: 'build', title: 'Build', blocks: [
         ['example', faces(['a1-timber-stand', 'a1-bathhouse']), 'Pay the cost and add the card to your city. A card with no cost is free.'],
         ['line', 'Your brown and grey cards make resources for free, every time. A coin cost is paid in coins.'],
@@ -72,7 +75,7 @@
         ['line', 'Only <b>7 wonders</b> can be built in the whole game. After that the rest are lost.']] },
       { id: 'war', title: 'War', blocks: [
         ['example', war, 'The pawn starts in the middle. Each shield moves it one step toward your rival.'],
-        ['line', 'Crossing the 3-step mark makes your rival lose 2 coins, the 6-step mark 5. Each pays once, never below 0 coins.'],
+        ['line', big ? 'Crossing the 3-step and 6-step marks moves pieces in the halls: [[x6war|war with the Assembly]].' : 'Crossing the 3-step mark makes your rival lose 2 coins, the 6-step mark 5. Each pays once, never below 0 coins.'],
         ['line', 'Reaching 9 steps wins at once.'],
         ['table', [['Pawn on your side', 'Points at the end'], ['1 or 2 steps', '2'], ['3 to 5', '5'], ['6 to 8', '10']]]] },
       { id: 'science', title: 'Science', blocks: [
@@ -81,38 +84,39 @@
         row('sci-law', 'Six', 'Six different symbols win at once. The Code of Law token counts as one symbol.'),
         ['line', 'See the [[tokens|progress tokens]].']] },
       { id: 'ages', title: 'Ages and who starts', blocks: [
-        ['line', 'There are three ages. Each deals a new pyramid of 20 cards.'],
-        row('g-merchants', 'Guilds', 'Age III has 3 purple guild cards. They score from the richer city.'),
+        ['line', big ? 'There are three ages. They deal pyramids of 25, 25 and 23 cards.' : 'There are three ages. Each deals a new pyramid of 20 cards.'],
+        x.x3 ? row('s-civic', 'Great shrines', 'Age III has 3 of them, and no guilds. See [[x3shrine|great shrines]].') : row('g-merchants', 'Guilds', 'Age III has 3 purple guild cards. They score from the richer city.'),
         row('icon-shield', 'Who starts', 'The pawn is closer to the weaker player, who chooses who starts the next age.'),
         ['line', 'With the pawn in the middle, whoever took the last card chooses.'],
         ['line', 'An extra turn earned on the last card of an age is lost.'],
         ['note', 'The first player opens Age I.']] },
       { id: 'layouts', title: 'How the cards lie', size: [150, 104], blocks: [
-        ['row', lay(1), 'Age I', 'Six cards are open at the start. Light cards lie face up, dark ones face down.'],
-        ['row', lay(2), 'Age II', 'It stands on its head: two cards are open at the start.'],
+        ['row', lay(1), 'Age I', (big ? 'Seven' : 'Six') + ' cards are open at the start. Light cards lie face up, dark ones face down.'],
+        ['row', lay(2), 'Age II', 'It stands on its head: ' + (big ? 'three' : 'two') + ' cards are open at the start.'],
         ['row', lay(3), 'Age III', 'Two cards are open, and only two hold the middle together.'],
-        ['line', 'Three cards of each age and four of the seven guilds stay in the box unseen. Guild cards have their own back.']] },
+        ['line', 'Three cards of each age and ' + (x.x3 ? 'two of the five great shrines' : 'four of the seven guilds') + ' stay in the box unseen. ' + (x.x3 ? 'Shrine' : 'Guild') + ' cards have their own back.']] },
       { id: 'score', title: 'Scoring and ties', blocks: [
         row('icon-vp', 'Count', 'Points on cards, wonders and tokens.'),
         row('coin', 'Coins', '1 point per 3 coins.'),
-        row('icon-shield', 'War', 'The [[war|war points]].'),
+        row('icon-shield', 'War', 'The [[war|war points]].')].concat(more(x.x3, [row('s-civic', 'Gods and shrines', 'Some gods give points. Shrines give 5, 12 or 21.')]), more(big, [row('c-left', 'Halls', 'The points of every hall you hold.')]), [
         ['line', 'Most points wins. A tie goes to the player with more blue-card points. Still tied: you share the win.'],
-        ['note', 'Tap the score to see how the points add up.']] },
+        ['note', 'Tap the score to see how the points add up.']]) },
       { id: 'setup', title: 'Setting up', blocks: [
         row('coin', '7 coins', 'Each player starts with them.'),
-        row('w-sky-tomb', 'Wonders', 'Eight are dealt in two groups of four. You end with four each.'),
+        row('w-sky-tomb', 'Wonders', 'Eight of ' + wx.length + ' are dealt in two groups of four. You end with four each.'),
         ['step', 'Group 1: first player takes 1, second takes 2, first gets the last.'],
         ['step', 'Group 2: second player takes 1, first takes 2, second gets the last.'],
-        row('t-law', 'Tokens', 'Five lie face up.'),
+        row('t-law', 'Tokens', 'Five of ' + tx.length + ' lie face up.'),
         ['line', 'The war pawn starts in the middle.']] },
       { id: 'modes', title: 'Ways to play', blocks: [
         ['line', '<b>Play:</b> the full game against a computer rival. Pick its level.'],
         ['line', '<b>First game:</b> a whole game, explained as you play.'],
         ['line', '<b>Journey:</b> our story, stop by stop.'],
-        ['line', '<b>Two players:</b> on one screen. <b>Watch:</b> two computers play.'],
+        ['line', '<b>Two players:</b> on one screen. <b>Watch:</b> two computers play. <b>Play alone:</b> against a paper leader, very hard.'],
+        ['line', '<b>Extras</b> on the title: every add-on box has its own switch. A change counts from the next game.'],
         ['line', '<b>Practise one rule</b> is in the Menu and on the title.']] },
-      list('tokens', 'Progress tokens', TT.TOKENS, 0, 5), list('tokens2', 'More progress tokens', TT.TOKENS, 5, 10),
-      list('wonders', 'Wonders 1', TT.WONDERS, 0, 4), list('wonders2', 'Wonders 2', TT.WONDERS, 4, 8), list('wonders3', 'Wonders 3', TT.WONDERS, 8, 12),
+      list('tokens', 'Progress tokens', tx, 0, 5), list('tokens2', 'More progress tokens', tx, 5, 10), list('tokens3', 'Tokens of the extras', tx, 10, 15),
+      list('wonders', 'Wonders 1', wx, 0, 4), list('wonders2', 'Wonders 2', wx, 4, 8), list('wonders3', 'Wonders 3', wx, 8, 12), list('wonders4', 'Wonders of the extras 1', wx, 12, 15), list('wonders5', 'Wonders of the extras 2', wx, 15, 18),
       { id: 'symbols', title: 'Symbols: goods and coins', size: [56, 56], blocks: [
         row('res-wood', 'Wood', ''), row('res-clay', 'Clay', ''), row('res-stone', 'Stone', ''), row('res-glass', 'Glass', ''), row('res-papyrus', 'Papyrus', ''),
         row('coin', 'Coins', 'A price at the bottom left, a gain at the top.'),
@@ -124,9 +128,9 @@
         ['line', 'A pair earns a progress token, six different ones win.']] },
       { id: 'about', title: 'About this version', blocks: [
         ['line', 'The base game is complete: 73 cards, 12 wonders, 10 tokens.'],
-        ['line', 'The add-on boxes are off until you switch them on. Each has its own pages in this book.'],
+        ['line', 'The add-on boxes in play have their own pages in this book.'],
         ['line', 'Names, pictures and story are ours.']] }
-    ].concat(TT_BOXUI.pages());
+    ].filter(function (p) { return p.blocks.length; }).concat(TT_BOXUI.pages());
   };
   GXR.init({ key: 'twin-thrones', title: 'Rules', pages: PAGES, drawer: 'rulesd',
     colors: { paper: '#fbf0d6', ink: '#2b1d0e', soft: '#5a4424', line: '#d9c08c', head: '#2b1d0e', headInk: '#ffe9b0', go: '#f2c230', goInk: '#2b1d0e' } });

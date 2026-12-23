@@ -41,7 +41,7 @@ const STORY={
 
 STORY.coach={
  // id:[speaker,title,text]. Just-in-time: shown the first time the rule matters, one at a time, never blocking.
- goal:['brix','Prologue',()=>'We win when all '+G.st.reduce((a,s)=>a+s.w.length,0)+' wires are cut. A miss burns one of three fuse steps. A red wire ends it.'],
+ goal:['brix','Prologue',()=>'We win when all '+wires()+' wires are cut. A miss burns one of three fuse steps. A red wire ends it.'],
  mine:['brix','Your wires','The bottom wires are yours, lowest on the left. Teal and Plum hold the rest.'],
  crew:['brix','Your crew','Teal and Plum hold the rest. You only see their backs.'],
  fuse:['brix','The fuse','You have three fuse steps. A miss burns one; red ends it.'],

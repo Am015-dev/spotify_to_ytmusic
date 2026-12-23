@@ -283,7 +283,7 @@ var WHT = (function () {
     if (t.closest('[data-goals]')) { stop(); sfx('slide'); WHM.goalsWin(); return; }
     if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
     if ((x = t.closest('[data-edge]'))) { stop(); WHM.edgeWin(top(G) ? WHP.game() : G, +x.getAttribute('data-edge')); return; }
-    if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
+    if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(fresh1 || PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
     if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
     if ((x = t.closest('[data-tok]'))) { stop(); var f = TOK[+x.getAttribute('data-tok')]; if (f) { sfx('knock'); f(); } return; }
     if ((x = t.closest('[data-deck]'))) { stop(); if (DECK) { sfx('slide'); DECK(); } else shake(x); return; }
@@ -648,7 +648,15 @@ var WHT = (function () {
     return ['build', 'animals', 'sponsors', 'assoc'].filter(function (a) { return P.acts[a]; })[0] || null;
   }
   function drawWord(t) { return 'draw ' + t.draw + (t.drop ? ', discard ' + t.drop : ''); }
+  // a new kind of piece from an extra box: said once, for the whole turn in which it first matters; a tap on the line opens its rule page
+  var fresh1 = null;
+  function newKind(G, key, page, text) {
+    var seen = {}; try { seen = JSON.parse(localStorage.getItem('wh-new')) || {}; } catch (e) { }
+    var now = G.seed + '/' + G.turn; if (!seen[key]) { seen[key] = now; try { localStorage.setItem('wh-new', JSON.stringify(seen)); } catch (e) { } }
+    if (seen[key] !== now) return ''; fresh1 = page; return text;
+  }
   function caption(G, P, mine, step, rname) {
+    fresh1 = null;
     var t = top(G), H = WHP.seat(), p = G.pl[H], U = WHP.ui(), C = WH.CARD;
     if (G.over) return 'Game over: the result card shows the score';
     if ($('#wh-event')) return 'Story card: pick one of the two options';
@@ -660,6 +668,11 @@ var WHT = (function () {
     var L = window.WHL && WHL.cur && WHL.cur(); if (L && WHL.say && WHL.say()) return 'Lesson: ' + (L.short || L.title);   // the coach bubble on the target says the step (review r6: the generic line pointed at blank slots)
     if (P.dock) return P.prompt;
     if (k === 'keep') return P.keepWhy || (P.primary ? 'Keep the marked cards, or choose your own' : 'Pick your starting cards, then tap Keep');
+    var fish = G.sets && G.sets.sea && p.hand.some(function (c) { return C[c] && C[c].set === 'sea' && !C[c].std && C[c].type === 'animal'; }), nw = '';
+    if (k === 'turn' && !U.act && fish && !P.xpick && !peek) nw = newKind(G, 'tank', 'sea1', 'Pick a card. Sea animals need a tank beside water');
+    if (k === 'build' && !U.bld && fish) nw = newKind(G, 'tankb', 'sea1', 'Pick a tank for sea animals, or a pen');
+    if (k === 'assoc' && G.schools) nw = newKind(G, 'school', 'sea2', 'Pick a task. New: a school brings an animal icon');
+    if (nw) return nw;
     if (k === 'turn' && !U.act) {
       if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Your last turn: ' + (G.endBy === H ? 'your' : who(G, G.endBy) + '\'s') + ' markers met';
       if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : G.turn < 2 * G.n ? 'Pick a card. Its number is its strength this turn' : 'Your turn: the number is the strength of the card'; }
@@ -695,7 +708,7 @@ var WHT = (function () {
     }
     if (k === 'income' || k === 'breakEnd') return 'Break: every zoo collects its income';
     if (k === 'animRep') return 'Bonus: take 1 reputation?';
-    if (k === 'twist') return 'Sea Wing: pick ' + (t.n > 1 ? '2 twists' : '1 more twist') + ' for your action cards';
+    if (k === 'twist') { fresh1 = 'sea2'; return 'Pick ' + (t.n > 1 ? '2 twists: small powers' : '1 more twist: a small power') + ' for your action cards'; }
     if (k === 'again') return 'Double token: do ' + ACT[t.a] + ' again?';
     if (k === 'target') return 'Two zoos tie: pick the one to take from';
     return /^(Bonus|Keep)/.test(P.prompt || '') ? P.prompt : fit(P.prompt || 'Tap a lit piece to continue');

@@ -60,8 +60,8 @@
     id: 'mf-zoom', name: 'Read an animal card', ask: 'Is the big card clear?', seed: 10, when: booted,
     setup: function () { begin({ np: 2, humans: 1, ai: 'normal', seed: 10 }); return wait(300); },
     checks: [
-      { kind: 'tap', sel: '.acard[data-row="0"]', name: 'open the card', state: function () { return GX.open; }, expect: function (b, a) { return a === 'bigd' || 'open ' + a; } },
-      { kind: 'visible', sel: '#takeB', name: 'Invite button' }
+      { kind: 'tap', sel: '#strip .acard[data-row="0"]', name: 'look at the card on the table', state: function () { return UI.sel && UI.sel.kind + UI.sel.i; }, expect: function (b, a) { return a === 'row0' && !!document.querySelector('#map .plan') || 'picked ' + a; } },
+      { kind: 'visible', sel: '#takeB', name: 'Invite button on the card' }, { kind: 'visible', sel: '#readB', name: 'Read card button' }
     ]
   });
   GXS.add({
