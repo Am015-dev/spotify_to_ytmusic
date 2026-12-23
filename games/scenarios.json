@@ -271,14 +271,6 @@
    "mut": 0
   },
   {
-   "id": "dk-tut-help",
-   "name": "Tutorial: ask for help",
-   "ask": "Can you read the Help button?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
    "id": "dk-fight-bonus",
    "name": "Fight with bonuses",
    "ask": "Is YOU vs MONSTERS big and clear?",
@@ -363,6 +355,14 @@
    "name": "Hand card names readable",
    "ask": "Can you read every card name?",
    "sizes": "phone",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "dk-hand-10",
+   "name": "10-card hand: every card visible and tappable",
+   "ask": "Can you see and tap all 10 cards?",
+   "sizes": "all",
    "group": "Board",
    "mut": 1
   },
@@ -471,16 +471,8 @@
    "mut": 0
   },
   {
-   "id": "story-scene",
-   "name": "Story scene: speech bubble",
-   "ask": "Is the speech bubble clean, with no sideways bar?",
-   "sizes": "all",
-   "group": "Story",
-   "mut": 0
-  },
-  {
    "id": "dk-rd-fight",
-   "name": "Readable: Fight: losing",
+   "name": "Readable: Fight: losing, the monster card big",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
@@ -488,7 +480,7 @@
   },
   {
    "id": "dk-rd-win",
-   "name": "Readable: Fight: winning",
+   "name": "Readable: Fight: winning, Fight! button",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
@@ -528,7 +520,7 @@
   },
   {
    "id": "dk-rd-won",
-   "name": "Readable: Fight won",
+   "name": "Readable: Fight won: loot and level",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
@@ -544,10 +536,18 @@
   },
   {
    "id": "dk-rd-run",
-   "name": "Readable: Run away",
+   "name": "Readable: Run away: the dice",
    "ask": "Is the centre card big, its name, level and text readable?",
    "sizes": "all",
    "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
    "mut": 0
   }
  ],
@@ -646,6 +646,22 @@
    "ask": "Does the boss intro show its name and a Skip button?",
    "sizes": "all",
    "group": "Bosses",
+   "mut": 0
+  },
+  {
+   "id": "ec-tav-fight",
+   "name": "Fight in play: two heroes, two foes",
+   "ask": "Can you read every token?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ec-tav-map",
+   "name": "Tower map, some rooms behind us",
+   "ask": "Can you see where you are and where you can go?",
+   "sizes": "all",
+   "group": "Board",
    "mut": 0
   },
   {
@@ -750,6 +766,208 @@
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  }
+ ],
+ "gloamwar": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-table",
+   "name": "The table",
+   "ask": "Does it look like a board game on a table: board, tracks, dice tray, cards?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "gw-die",
+   "name": "A die lifted",
+   "ask": "With the Legion die lifted, do your armies glow?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-army",
+   "name": "An army lifted",
+   "ask": "Gold = march, red = attack: can you tell where it may go?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-battle",
+   "name": "Battle tray",
+   "ask": "Do both armies roll dice beside the region, hits lit?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-watch",
+   "name": "Watch roll",
+   "ask": "Do the Watch dice roll beside the relic, finds lit?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-card",
+   "name": "Card lifted",
+   "ask": "Can you read the card you lifted from your hand?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "gw-scen",
+   "name": "Scenario card",
+   "ask": "Does the scenario card say how to win this chapter?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "gw-own",
+   "name": "Own-hunt goal",
+   "ask": "Does the hunting chapter say only your own hunts (your dice, riders you sent) count?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-rival",
+   "name": "Rival seat",
+   "ask": "Is it clear the rival acts (seat token), with nothing to tap?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-small",
+   "name": "Smaller table",
+   "ask": "Chapter 2: is the rest of the map folded away, two dice faces in play?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "gw-gloam",
+   "name": "Play the Night Court",
+   "ask": "As the Night Court, can you send dice to the Watch box?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-book",
+   "name": "Rulebook page from the mat",
+   "ask": "Does the page match the phase on the mat, with a picture of the table?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-company",
+   "name": "The relic walks",
+   "ask": "Is the relic the one thing lit, and does tapping it walk on?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-result",
+   "name": "Result screen",
+   "ask": "Can you play again?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-rules",
+   "name": "Rules drawer",
+   "ask": "Do the rules read clearly?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-menu",
+   "name": "Game menu",
+   "ask": "Can you read the menu?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-event",
+   "name": "Fate card",
+   "ask": "Is a fate card dealt onto the table, and does tapping it show its two choices?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "gw-shot",
+   "name": "Rival shot",
+   "ask": "Is the camera on the rival's move (mover and target framed, central), with ONE sentence saying what it does?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-beat",
+   "name": "Battle beats",
+   "ask": "Does the battle play in beats on its region (attacker dice, then defender dice), with the battle sentence?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "gw-story-beat",
+   "name": "Story beat card",
+   "ask": "Do you see who speaks, their picture, one line, and how to go on?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "gw-story-brief",
+   "name": "Chapter briefing",
+   "ask": "Do you know why this chapter matters and what to do?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "gw-journal",
+   "name": "Journal",
+   "ask": "Can you read the story so far and see who is who?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "gw-opening",
+   "name": "Opening cutscene",
+   "ask": "Does the opening tell you who, what and why in six pictures?",
    "sizes": "all",
    "group": "Story",
    "mut": 0
@@ -1003,6 +1221,14 @@
    "mut": 0
   },
   {
+   "id": "ld-predict",
+   "name": "Predict step",
+   "ask": "Can you pick your number straight away?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "ld-zoom",
    "name": "Job card zoom",
    "ask": "Is the big job card readable?",
@@ -1014,6 +1240,22 @@
    "id": "ld-help",
    "name": "Rules cards",
    "ask": "Can you read the rules card?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ld-lesson",
+   "name": "Lesson card on the board",
+   "ask": "Does the lesson card stay off the cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "ld-end",
+   "name": "End of dive sheet",
+   "ask": "Is the whole result sheet reachable?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -1098,14 +1340,6 @@
    "id": "menu",
    "name": "Menus: clean and readable",
    "ask": "Is every menu clean and readable?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "nb-tutorial-play",
-   "name": "Tutorial: tap your ship",
-   "ask": "Tap the glowing ship",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -1222,6 +1456,192 @@
    "ask": "Is the speech bubble clean, with no sideways bar?",
    "sizes": "all",
    "group": "Story",
+   "mut": 0
+  }
+ ],
+ "onyx-atelier": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-board",
+   "name": "Board: gems, jewels and both players",
+   "ask": "Can you see what to take and buy?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "oa-take",
+   "name": "Take 3 gems in a line",
+   "ask": "Tap three gems, then Take: do they move to you?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "oa-zoom",
+   "name": "Jewel close-up: cost and Buy",
+   "ask": "Do you see the cost, Buy and Keep?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "oa-buy",
+   "name": "Buy a jewel",
+   "ask": "Tap a lit jewel, then Buy: is it yours?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "oa-result",
+   "name": "Result: who won and why",
+   "ask": "Can you read who won and how?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-panels",
+   "name": "Guide steps aside for Rules, Menu and Log",
+   "ask": "With the guide up, can you read and close every panel?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-power",
+   "name": "Powers lesson: ringed gem clear, Skip always moves on",
+   "ask": "After buying the power jewel, can you tap the ringed gem?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-practice",
+   "name": "Practice lesson rings something you can see",
+   "ask": "In Practice, does the ring point at a real button?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-guide-fit",
+   "name": "Favour button 44 px, one-line status, PC guide beside the board",
+   "ask": "Are the small controls big enough and the top line short?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "oa-status-line",
+   "name": "Top-bar instruction on one line",
+   "ask": "Is the top line one short line?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-rival-refill",
+   "name": "Rival refills, then takes gems",
+   "ask": "After it: what did the rival take, and what did you get?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-rival-patron",
+   "name": "Rival spends a Favour, buys, wins a patron",
+   "ask": "After it: what did the rival buy, and who came to it?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-rival-again",
+   "name": "Rival buys, goes again and keeps a jewel",
+   "ask": "After it: what are the two things the rival did?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
+   "id": "oa-journey-0",
+   "name": "Journey map: 0 stops done",
+   "ask": "Does it look like a place, with my piece on the road?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-journey-9",
+   "name": "Journey map: 9 stops done",
+   "ask": "Does it look like a place, with my piece on the road?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-journey-20",
+   "name": "Journey map: 20 stops done",
+   "ask": "Does it look like a place, with my piece on the road?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-1",
+   "name": "Journey: stop 1 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-4",
+   "name": "Journey: stop 4 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-9",
+   "name": "Journey: stop 9 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-17",
+   "name": "Journey: stop 17 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "oa-stop-20",
+   "name": "Journey: stop 20 starts",
+   "ask": "Is the rule of the stop readable without blocking the board?",
+   "sizes": "all",
+   "group": "Journey",
    "mut": 0
   }
  ],
@@ -1392,56 +1812,64 @@
   },
   {
    "id": "rr-board",
-   "name": "Race: pick gear and cards",
-   "ask": "Can you see your hand and Go?",
+   "name": "My mat, hand and the track",
+   "ask": "Do you see your mat, your hand and your car?",
    "sizes": "all",
    "group": "Cards",
    "mut": 0
   },
   {
    "id": "rr-corner",
-   "name": "Corner: brake or push",
-   "ask": "Does the corner warning show?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "rr-result",
-   "name": "Podium: results",
-   "ask": "Can you read the standings?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "rr-play",
-   "name": "Play: clean screen",
-   "ask": "Only board, hand, tracker, one score line and the top bar?",
-   "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "rr-lights",
-   "name": "Start lights",
-   "ask": "Do the start lights show?",
-   "sizes": "all",
-   "group": "Board",
-   "mut": 0
-  },
-  {
-   "id": "rr-preview",
-   "name": "Preview before Go",
-   "ask": "Do you see where you land and what the corner costs?",
+   "name": "Corner: the price is on the road",
+   "ask": "Does the corner say what it costs?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
   },
   {
    "id": "rr-spin",
-   "name": "Spin out",
-   "ask": "Is the spin-out loud and clear?",
+   "name": "Corner: not enough heat",
+   "ask": "Does it warn that you spin?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-first",
+   "name": "First game, part 1",
+   "ask": "Do you know what to do?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-water",
+   "name": "Added box 1: water",
+   "ask": "Does the stick show what a lower gear costs?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-tunnel",
+   "name": "Added box 2: tunnel",
+   "ask": "Can you see that you are in a tunnel?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-gravel",
+   "name": "Added box 3: gravel",
+   "ask": "Can you see where the gravel lies?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "rr-result",
+   "name": "The end of a race",
+   "ask": "Can you read who won and why?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -1564,42 +1992,34 @@
   },
   {
    "id": "si-board",
-   "name": "Start of game board",
-   "ask": "Is the island clear with glowing places?",
+   "name": "Day 1 of a game",
+   "ask": "Do I see what will hurt tonight and where pawns can go?",
    "sizes": "all",
    "group": "Board",
    "mut": 0
   },
   {
-   "id": "si-art",
-   "name": "Camp icons and 3D campfire, raft, palm",
-   "ask": "Do camp icons and models look painted?",
+   "id": "si-hold",
+   "name": "A pawn in the hand",
+   "ask": "Do all places it can go light up with their risk in words?",
    "sizes": "all",
-   "group": "UI",
-   "mut": 0
-  },
-  {
-   "id": "si-zoom",
-   "name": "Card zoom",
-   "ask": "Is the big card readable?",
-   "sizes": "phone",
    "group": "Cards",
    "mut": 0
   },
   {
-   "id": "si-help",
-   "name": "Help: rules cards",
-   "ask": "Can you read the help cards?",
+   "id": "si-first",
+   "name": "First game, day 1",
+   "ask": "Is the whole camp there, and is the aim clear?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
   },
   {
-   "id": "rc-uibar",
-   "name": "UI bar: top bar, dock, start screen",
-   "ask": "Is the top bar short, the dock calm and the start screen one button?",
+   "id": "si-help",
+   "name": "Rules window",
+   "ask": "Can you read the rules?",
    "sizes": "all",
-   "group": "Board",
+   "group": "UI",
    "mut": 0
   },
   {
@@ -2170,18 +2590,66 @@
   },
   {
    "id": "sg-guide",
-   "name": "Guide: switch it on and learn the rules",
+   "name": "Guide on, Lessons open",
    "ask": "Does Guide do something you can see?",
    "sizes": "pc",
    "group": "UI",
    "mut": 0
   },
   {
-   "id": "story-scene",
-   "name": "Story scene: speech bubble",
-   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "id": "sg-jwin",
+   "name": "Journey: stop won",
+   "ask": "Do you read what Tamsin says, what decided it, and is Go on the big button?",
    "sizes": "all",
-   "group": "Story",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sg-jlose",
+   "name": "Journey: stop lost",
+   "ask": "Can you try again, and also simply go on?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sg-jlast",
+   "name": "Journey: the last tile",
+   "ask": "Does the ending say who set the last tile and how many tiles you broke?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sg-jcard",
+   "name": "Journey: stop card",
+   "ask": "Do you know what is special here and how your rival plays?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sg-jmap",
+   "name": "Journey map: the palace",
+   "ask": "Can you see where you are and what is still to do?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sg-market",
+   "name": "Market: buy and give back",
+   "ask": "Is it clear what a tool gives and what it costs?",
+   "sizes": "all",
+   "group": "Journey",
+   "mut": 0
+  },
+  {
+   "id": "sg-orders",
+   "name": "Your game: with a secret goal",
+   "ask": "Three goals: do you know which one you want?",
+   "sizes": "all",
+   "group": "Quick game",
    "mut": 0
   }
  ],
@@ -2204,8 +2672,8 @@
   },
   {
    "id": "tb-story-start",
-   "name": "Story after Skip tutorial",
-   "ask": "Skip tutorial: is the chapter map next?",
+   "name": "Story opens the journey",
+   "ask": "Story button: is the forest map next, with stop 1 to play?",
    "sizes": "all",
    "group": "Story",
    "mut": 0
@@ -2331,14 +2799,6 @@
    "sizes": "all",
    "group": "UI",
    "mut": 0
-  },
-  {
-   "id": "story-scene",
-   "name": "Story scene: speech bubble",
-   "ask": "Is the speech bubble clean, with no sideways bar?",
-   "sizes": "all",
-   "group": "Story",
-   "mut": 0
   }
  ],
  "twin-thrones": [
@@ -2446,6 +2906,64 @@
    "ask": "Is the speech bubble clean, with no sideways bar?",
    "sizes": "all",
    "group": "Story",
+   "mut": 0
+  }
+ ],
+ "via-tessera": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "vt-board",
+   "name": "Board: your first turn",
+   "ask": "Can you see map, store and cards?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "vt-zoom",
+   "name": "Zoom: the map zooms in",
+   "ask": "Does + zoom the mosaic map?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "vt-build",
+   "name": "Build a house",
+   "ask": "Can you build next to your cart?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "vt-govern",
+   "name": "Governor: a region produces",
+   "ask": "Does the region give you goods?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "vt-market",
+   "name": "Market: buy a card",
+   "ask": "Can you buy a card with goods?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "vt-result",
+   "name": "Result: score table",
+   "ask": "Can you read every patron row?",
+   "sizes": "all",
+   "group": "Board",
    "mut": 0
   }
  ],
@@ -2746,6 +3264,264 @@
    "ask": "Pull the lever: does the water take everybody one hex down each round?",
    "sizes": "all",
    "group": "Road",
+   "mut": 0
+  }
+ ],
+ "wildhaven": [
+  {
+   "id": "menu",
+   "name": "Menus: clean and readable",
+   "ask": "Is every menu clean and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-board",
+   "name": "Table: your zoo board",
+   "ask": "Does it look like a board game on a table?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-coins",
+   "name": "Table view: your money",
+   "ask": "Does Table view show your money?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-track",
+   "name": "Track: appeal marker on the board edge",
+   "ask": "Is your marker on the right space?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-mat",
+   "name": "Turn mat: whose turn, which step, one caption",
+   "ask": "Can you tell whose turn it is and what to do?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-penzoom",
+   "name": "Tap an enclosure: its animal card",
+   "ask": "Tap the animal in your zoo",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-zoom",
+   "name": "Card: lift a card to read it",
+   "ask": "Can you read the whole card?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-keep",
+   "name": "First turn: keep 4 cards",
+   "ask": "Tap 4 cards, then Keep",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-act",
+   "name": "Action card: strength = its slot",
+   "ask": "Tap Build in slot 3",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-build",
+   "name": "Build: tile from the supply onto the board",
+   "ask": "Tap a tile, then a lit spot",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "wh-animal",
+   "name": "Animals: card into an enclosure",
+   "ask": "Tap the lit animal, then its lit enclosure",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-draw",
+   "name": "Cards: draw from the deck",
+   "ask": "Tap the lit deck",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-snap",
+   "name": "Cards: take a display card",
+   "ask": "Tap a lit display card",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-lift",
+   "name": "Tap a card: it lifts to read, nothing is played",
+   "ask": "Tap a hand card, read it, close it",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-seats",
+   "name": "Seats: look at every rival zoo and come back",
+   "ask": "Tap a rival seat, then yours",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-rival",
+   "name": "Rival turn: its pieces move, no text",
+   "ask": "Can you see what the rival did?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-xtok",
+   "name": "X-tokens: slide one onto the card",
+   "ask": "Tap Animals, an X-token, Animals again",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-starter",
+   "name": "Starter table: 3 action cards, small board",
+   "ask": "Are only 3 cards and part of the board in play?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-ghost",
+   "name": "Teaching: ghost hand on the one thing",
+   "ask": "Does the hand show what to touch?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "wh-view",
+   "name": "Table view: one status window (rival, display, log)",
+   "ask": "Tap the Table view icon",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "wh-result",
+   "name": "Result window: score breakdown",
+   "ask": "Is every scoring part listed?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wh-rules",
+   "name": "Rulebook window",
+   "ask": "Is the rulebook complete and readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-menu",
+   "name": "Menu: windows, speed, sound",
+   "ask": "Is everything else one tap away?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-devreport",
+   "name": "Dev: bug note with frozen shot",
+   "ask": "Press F1 or Bug, type a note, Add",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wh-jmap",
+   "name": "Journey map: open the next stop",
+   "ask": "Is it a place, and is the next stop clear?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "wh-jstart",
+   "name": "Stop 12: goal, little money, ice on eight spaces",
+   "ask": "Do you see the goal and the ice?",
+   "sizes": "all",
+   "group": "Board",
+   "mut": 1
+  },
+  {
+   "id": "wh-jgoal",
+   "name": "Scenario card: goal pips = engine",
+   "ask": "Does the scenario card track each goal and the rounds?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 1
+  },
+  {
+   "id": "wh-jstage",
+   "name": "Stage end: 2 homes filled, stars, Next scenario",
+   "ask": "Is there ONE big Next scenario button?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 2
+  },
+  {
+   "id": "wh-jshop",
+   "name": "Tool box: take a tool for tickets",
+   "ask": "Do you see what it gives and what it costs?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wh-jeasy",
+   "name": "Easier offer after 2 losses",
+   "ask": "Is \"Make it a bit easier\" offered?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 1
+  },
+  {
+   "id": "wh-jjend",
+   "name": "Journey end card after the final boss",
+   "ask": "Does the journey end with a clear finish card?",
+   "sizes": "all",
+   "group": "Bosses",
+   "mut": 1
+  },
+  {
+   "id": "story-scene",
+   "name": "Story scene: speech bubble",
+   "ask": "Is the speech bubble clean, with no sideways bar?",
+   "sizes": "all",
+   "group": "Story",
    "mut": 0
   }
  ],

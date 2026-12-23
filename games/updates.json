@@ -1,12 +1,232 @@
 [
  {
   "date": "2026-12-23",
+  "game": "hoardbreakers",
+  "title": "Rare guests and new adventures",
+  "items": [
+   "Heroes against monsters, card by card",
+   "The second box, Duskholm, with 13 stops",
+   "Told roads with a story",
+   "Rare guests can join",
+   "Three adventures for both boxes",
+   "You choose in a tie"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "perch-and-plume",
+  "title": "Moving eggs works again",
+  "items": [
+   "Comic look for all birds",
+   "Five boxes, with hummingbirds and up to 7 players",
+   "A told journey: The Lesser Smudge, 15 stops",
+   "No more freeze when eggs are moved",
+   "Copied powers follow the book"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "wickdeep",
-  "title": "25 adventures on the road",
+  "title": "Goals and traps by the book",
   "items": [
    "25 adventures as one campaign",
    "22 town events",
-   "A helper that finishes rooms"
+   "A helper that finishes rooms",
+   "Real goals for 17, 18 and 23",
+   "Three kinds of traps",
+   "Every modifier card"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "doorkick-dungeon",
+  "title": "Expansions and Please Knock",
+  "items": [
+   "The finished expansions are on",
+   "A told journey: Please Knock, 20 stops",
+   "Curses end when their card says"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "cauldron-fair",
+  "title": "Two big boxes and a small one",
+  "items": [
+   "The Hedge Aunts",
+   "The Night Distillers",
+   "Eight more fortune cards",
+   "A told journey: The One That Worked, 20 stops"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "final-approach",
+  "title": "Three extra boxes and a journey",
+  "items": [
+   "Rough Air: 10 airports, 20 flights",
+   "Return Visits: 4 flights",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "thornbound",
+  "title": "The first expansion",
+  "items": [
+   "All seven parts, each with its own switch",
+   "Solo play",
+   "Rules checked, ten faults repaired"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "emberclimb",
+  "title": "Tavern look, clearer choices",
+  "items": [
+   "One tavern look",
+   "Card choices say what to tap",
+   "Shop fits with several heroes"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "nebula-aces",
+  "title": "Hundreds of new ships and pilots",
+  "items": [
+   "Many new waves of ships, on from the start",
+   "Epic battle with huge ships",
+   "Easy, Medium and Hard clearly differ"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "sunglaze",
+  "title": "Prism tiles and odd kilns",
+  "items": [
+   "Prism tiles and four odd kilns",
+   "The hint knows your boxes",
+   "The story is acted at every stop"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "redline-rally",
+  "title": "Rain, tunnels and gravel",
+  "items": [
+   "Rain, tunnels and gravel are on",
+   "The stick stands beside your hand",
+   "Lettered corners"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "wildhaven",
+  "title": "Sea Wing and The Night Visitors",
+  "items": [
+   "Sea Wing, guests and new maps",
+   "A told journey: The Night Visitors, 15 stops",
+   "Drawn animals everywhere"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "gloamwar",
+  "title": "Five big boxes, paper look",
+  "items": [
+   "Five boxes for the full war",
+   "Paper-craft figures and board",
+   "Easier touches on the whole map"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "onyx-atelier",
+  "title": "The Glassworks",
+  "items": [
+   "The Glassworks: glass, new cards and patrons",
+   "Colored cards, line beside the tray",
+   "A journey with 20 stops"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "lantern-dive",
+  "title": "All dives as one descent",
+  "items": [
+   "A told journey: 32 dives through five depths",
+   "Two extra dives",
+   "Signal and Ready stay on the screen"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "vinegrave",
+  "title": "Every added box, checked",
+  "items": [
+   "Leaders, climbs, new temples",
+   "Six chapters to play alone",
+   "The board stays readable"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "tidewake",
+  "title": "Four extra pieces, The Far Light",
+  "items": [
+   "Four extra pieces",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "A told journey: The Far Light"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "via-tessera",
+  "title": "More maps, fish market, a lone rival",
+  "items": [
+   "New maps and the fish market",
+   "Nemo, a rival for solo games",
+   "Team play for 4 or 6",
+   "The finished extras are on; \"Base box only\" is one tap"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "shipwreck-isle",
+  "title": "The Driftwood Box and repaired rules",
+  "items": [
+   "Extras checked against the rule books",
+   "Base box repaired",
+   "The finished extras are on; \"Base box only\" is one tap",
+   "A told journey: from castaway to rescue"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
+  "game": "hollowbough",
+  "title": "Eight extra boxes",
+  "items": [
+   "Eight extra boxes, each with its own switch",
+   "Three small packs",
+   "The finished extras are on; \"Base box only\" is one tap"
   ],
   "check": ""
  },
@@ -35,17 +255,6 @@
  },
  {
   "date": "2026-12-23",
-  "game": "hoardbreakers",
-  "title": "New on the shelf",
-  "items": [
-   "Heroes against monsters, card by card",
-   "The second box, Duskholm, with 13 stops",
-   "Told roads with a story"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
   "game": "crown-city-smash",
   "title": "Extras on, gift cards",
   "items": [
@@ -62,17 +271,6 @@
    "Buttons and boards look like fabric",
    "One move happens in one place",
    "A told journey: 30 stops on a quilt"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "perch-and-plume",
-  "title": "Comic birds, five boxes, a journey",
-  "items": [
-   "Comic look for all birds",
-   "Five boxes, with hummingbirds and up to 7 players",
-   "A told journey: The Lesser Smudge, 15 stops"
   ],
   "check": ""
  },

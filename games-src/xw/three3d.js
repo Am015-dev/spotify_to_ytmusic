@@ -654,7 +654,7 @@ function placePlates(now){const cv=V3.r.domElement,Wd=cv.clientWidth,Ht=cv.clien
   for(const {s,c,r} of S){const el=V3.labels[s.id],off=c[0]<-r||c[0]>Wd+r||c[1]<-r||c[1]>Ht+r;el.style.display=off?'none':'';if(off)continue;const w=el.offsetWidth,h=el.offsetHeight,x=c[0],y=c[1],g=4;
     const at=[[x,y+r+g],[x,y-r-g-h],[x+r+g+w/2,y-h/2],[x-r-g-w/2,y-h/2],[x+r+w/2,y+r*.6],[x-r-w/2,y+r*.6],[x+r+w/2,y-r*.6-h],[x-r-w/2,y-r*.6-h],[x,y+r+g+h],[x,y-r-g-2*h]];
     const cost=at.map((p,i)=>{const b=[p[0]-w/2,p[1],p[0]+w/2,p[1]+h];let v=i*12+(w*h-over(b,[2,2,Wd-2,Ht-2]))*4;for(const o of S)v+=over(b,[o.c[0]-o.r,o.c[1]-o.r,o.c[0]+o.r,o.c[1]+o.r])*2;for(const q of done)v+=over(b,q)*2;for(const q of V3.av)v+=over(b,q)*2;for(const q of ends)v+=over(b,q);return v});
-    let k=cost.indexOf(Math.min(...cost));if(el._at!=null&&cost[el._at]<cost[k]+80)k=el._at;el._at=k;const p=at[k];el.style.left=p[0].toFixed(1)+'px';el.style.top=p[1].toFixed(1)+'px';done.push([p[0]-w/2-2,p[1]-2,p[0]+w/2+2,p[1]+h+2])}}
+    let k=cost.indexOf(Math.min(...cost));if(el._at!=null&&cost[el._at]<cost[k]+(/[?&]scn=/.test(location.search)?0:80))/* the test view has no memory: the same picture every time */k=el._at;el._at=k;const p=at[k];el.style.left=p[0].toFixed(1)+'px';el.style.top=p[1].toFixed(1)+'px';done.push([p[0]-w/2-2,p[1]-2,p[0]+w/2+2,p[1]+h+2])}}
 
 // While the title is up, build one of every material kind off-screen and compile its shaders, so the first Launch does not stall
 // on rock textures and shader compilation (about a second on slow GPUs). No game state is touched.

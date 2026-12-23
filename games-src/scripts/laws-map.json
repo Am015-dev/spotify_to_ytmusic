@@ -447,5 +447,59 @@
    "over": "!!S.G.over",
    "won": "S.G.over.winner===S.me"
   }
+ },
+ "wildmark": {
+  "play": "Play: the full game as offered (one computer ranger on Gentle, drawn cards, all extras)",
+  "start": [
+   "#playB",
+   "?#goalGo"
+  ],
+  "line": "#line .lt",
+  "lit": "#mk .mt:not([disabled]),#map .spot,#map .tgt",
+  "go": "#okB,#rotB,#backB,#undoB,#w3B,#wokB,#acornB,#freeB,#wipeB,#goalGo,[data-act=rowskip],#dock .rot:not([disabled]),#acts [data-act^=way]",
+  "pop": "#goal:not([hidden])",
+  "pri": ".pri,.big",
+  "skip": "^(menu|hint|rules|help|cancel|back|read|log|show again|skip$|×)",
+  "mine": "!!window.G&&!G.over&&!G.seats[G.cur].ai&&!UI.aiRun&&!UI.aiHold&&document.querySelector('#pass').hidden",
+  "move": "[G.seats[0].done]",
+  "over": "!!(window.G&&G.over)",
+  "state": "G",
+  "sim": {
+   "init": "var c=UI.setup;var G=WM.newGame({np:2,seed:seed,ai:[null,level],cards:c.cards,x:xOn(c)});return {G:G,auto:function(){var G=this.G,m;while(!G.over&&(G.stage==='key'&&G.keys.length===1||G.stage==='tok'&&(m=WM.moves(G)).length===1))WM.apply(G,G.stage==='key'?{t:'key',i:0}:m[0])}}",
+   "mine": "(S.auto(),S.G.cur===0)",
+   "legal": "WM.moves(S.G)",
+   "rival": "WM.AI.choose(S.G,level)",
+   "hint": "WM.AI.choose(S.G,'hard')",
+   "apply": "WM.apply(S.G,m);S.auto();return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.winner===0"
+  }
+ },
+ "wildhaven": {
+  "play": "Play, Start game as offered: one rival on Normal, basic map, all extras on",
+  "start": [
+   "#wh-start",
+   "#wh-qstart"
+  ],
+  "line": "body:not(:has(#wht-turnpill)) .wht-line,#wht-turnpill .wht-pilltx",
+  "lit": ".wht-lit,[data-legal],.wht-liftgo",
+  "go": "#wht-turnpill,.wh-evopt",
+  "can": ".wht-board .wh-ghost",
+  "pop": ".gx-drawer.on",
+  "pri": ".wht-prim,.wht-liftgo,.wh-primary",
+  "skip": "^(menu|hint|rules|words|undo|advisor)",
+  "mine": "!!window.WHP&&!!WHP.game()&&!WHP.game().over&&(WHP.idle()||WHP.state().aiTap)",
+  "move": "[WHP.game().turn,(WHP.game().log||[]).length]",
+  "over": "!!window.WHP&&!!WHP.game()&&!!WHP.game().over",
+  "sim": {
+   "init": "return {G:WH.newGame({players:2,seats:[{ai:null,name:'You'},{ai:level,name:'Juniper'}],seed:seed,first:seed%2,map:'A',maps:['A','A'],sets:{sea:1,guests:1,maps:1}})}",
+   "mine": "WH.toMove(S.G)===0",
+   "legal": "WH.legal(S.G)",
+   "rival": "WHAI.choose(S.G,level)",
+   "hint": "WHAI.choose(S.G,'hard')",
+   "apply": "WH.apply(S.G,m);return 0",
+   "over": "!!S.G.over",
+   "won": "!!S.G.over&&WH.score(S.G)[0]>WH.score(S.G)[1]"
+  }
  }
 }

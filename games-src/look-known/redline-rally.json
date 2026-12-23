@@ -6,11 +6,12 @@
 "menu-phone.json",
 "rr-board-phone.json",
 "rr-corner-phone.json",
-"rr-lights-phone.json",
-"rr-play-phone.json",
-"rr-preview-phone.json",
+"rr-first-phone.json",
+"rr-gravel-phone.json",
 "rr-result-phone.json",
 "rr-spin-phone.json",
+"rr-tunnel-phone.json",
+"rr-water-phone.json",
 "story-scene-phone.json"
 ]
 }

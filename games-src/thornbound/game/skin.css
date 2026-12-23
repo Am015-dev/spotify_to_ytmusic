@@ -343,3 +343,6 @@ html:not(.desk) #handw .hcb b{font-family:"TB Body",Georgia,serif;font-size:15px
 #start .xsw.on{border-color:var(--gold);background:rgba(232,200,103,.16)}#start .xsw[disabled]{opacity:.7;cursor:default}
 #start .xsw b{display:block;font-size:1rem}#start .xsw small{display:block;font-size:.95rem;line-height:1.3}
 #start .xsw i{flex:none;min-width:44px;text-align:center;font-style:normal;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.35)}#start .xsw.on i{background:var(--gold);color:#2b1808}
+
+/* phone: the rules book fills the screen, so the top bar behind it is out of reach for fingers, keys and screen readers */
+html.ph.gxr-on .gx-bar{visibility:hidden}

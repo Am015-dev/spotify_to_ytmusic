@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 79,
-  "silent": 26
+  "silent": 26,
+  "right": 9,
+  "who": "a small model that saw only the ten pictures; wrong: \"Decree: cards\": would have set the die aside instead of touching the cards"
  },
  "random": {
   "games": 40,

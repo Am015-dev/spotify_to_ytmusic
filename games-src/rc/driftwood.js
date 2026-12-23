@@ -38,8 +38,8 @@ FN.hfGo=fr=>{G[fr.pile].push(...fr.back);if(fr.back.length)shuffle(G[fr.pile]);c
 // weapon helps of this box: kept cards and finds
 const XBOOST={armour:{plus:1,l:()=>'Shield Up: 1 wound less (2 determination)'},x_pistol:{plus:4,l:n=>`Pocket Pistol (+4, ${n} use${n>1?'s':''} left)`},h_viper:{plus:3,l:()=>'Viper Venom (+3, one use)'},d_pistol:{plus:3,l:()=>'Loaded Pistol (+3, one use)',find:1}};
 const findAt=k=>G.own.findIndex(o=>o.k===k&&!o.fut);
-function xBoosts(c){return Object.keys(XBOOST).filter(k=>k==='armour'?c&&c.k==='gamer'&&!c.used.armour&&!c.noSkills&&c.det>=2&&G.phase==='act':XBOOST[k].find?findAt(k)>=0:G.kept[k]).map(k=>({k,l:XBOOST[k].l(G.kept[k]||1)}))}
-function xBoostUse(k,c){if(k==='armour'){c.used.armour=1;c.det-=2}else if(XBOOST[k].find)G.own.splice(findAt(k),1);else if(--G.kept[k]<1)delete G.kept[k]}
+function xBoosts(c){return Object.keys(XBOOST).filter(k=>k==='armour'?c&&c.k==='gamer'&&!c.used.armour&&!c.noSkills&&c.det>=2&&G.phase==='act':XBOOST[k].ok?XBOOST[k].ok():XBOOST[k].find?findAt(k)>=0:G.kept[k]).map(k=>({k,l:XBOOST[k].l(G.kept[k]||1)}))}
+function xBoostUse(k,c){if(k==='armour'){c.used.armour=1;c.det-=2}else if(XBOOST[k].use)XBOOST[k].use();else if(XBOOST[k].find)G.own.splice(findAt(k),1);else if(--G.kept[k]<1)delete G.kept[k]}
 // finds of this box: why not now (null = fine), what it does, its worth for the computer, asks = it puts a question
 const spare=r=>(r==='food'?food():G.res[r])-(G.phase==='plan'?committed()[r]:0);
 const XDISC={

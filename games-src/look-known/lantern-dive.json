@@ -1,11 +1,39 @@
 {
 "phone": {
 "look": [],
-"axe": [],
+"axe": [
+[
+"ld-end-phone.json",
+"color-contrast",
+"button[data-a=\"menu\"]",
+"Menu"
+],
+[
+"ld-end-phone.json",
+"color-contrast",
+"button[data-a=\"retrynew\"]",
+"Try again (new jobs)"
+],
+[
+"ld-end-phone.json",
+"color-contrast",
+"button[data-a=\"retrysame\"]",
+"Try again (same jobs)"
+],
+[
+"ld-end-phone.json",
+"color-contrast",
+"button[data-a=\"rsclose\"]",
+"Look at the table"
+]
+],
 "axe_pages": [
 "ld-art-phone.json",
 "ld-board-phone.json",
+"ld-end-phone.json",
 "ld-help-phone.json",
+"ld-lesson-phone.json",
+"ld-predict-phone.json",
 "ld-zoom-phone.json",
 "menu-phone.json",
 "story-scene-phone.json"

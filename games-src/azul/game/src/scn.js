@@ -37,7 +37,7 @@
         if (!ph() || G.cur !== 0 || UI.sel) return true; var p = G.pl[0], keep = p.lines, tip = BF.tip; BF.tip = '';
         p.lines = [0, 1, 2, 3, 4].map(function (r) { return Array(r + 1).fill(r); }); var shut = bfHintHTML(BF.disp, p);
         p.lines[4] = []; var one = bfHintHTML(BF.disp, p); p.lines = keep; BF.tip = tip;
-        return (/Nothing fits/.test(shut) && !/Nothing fits/.test(one)) || 'all shut: ' + /Nothing fits/.test(shut) + ', one open: ' + /Nothing fits/.test(one); } },
+        return (/No rack fits/.test(shut) && !/No rack fits/.test(one)) || 'all shut: ' + /No rack fits/.test(shut) + ', one open: ' + /No rack fits/.test(one); } },
       { kind: 'visible', get sel() { return pick('.bf-me .bf-rack', '#dockbody'); }, name: 'your rack / the pick list' },
       { kind: 'fn', name: 'every workshop and your whole rack are on screen', fn: function () { if (!ph()) return true; var bad = ''; [].forEach.call(document.querySelectorAll('.bf-k, .bf-me'), function (e) { if (!bad && !inView(e)) bad = (e.className || 'item') + ' off screen'; }); return !bad || bad; } },
       { kind: 'eq', name: 'your score', a: function () { return scoreOf(0); }, b: function () { return G.pl[0].score; } },

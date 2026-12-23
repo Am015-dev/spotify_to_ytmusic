@@ -6,7 +6,7 @@
   GXS.boardOpen = function () { if (!booted()) return; UI.fast = true; startGame('vs', { np: 2, lvl: 'normal', seed: 5 }); };
   GXS.add({ id: 'vg-board', name: 'Board: your first turn', ask: 'Can you see the map, market and hand?', seed: 5, when: booted,
     setup: function () { UI.fast = true; startGame('vs', { np: 2, lvl: 'normal', seed: 5 }); return calm(); },
-    checks: [{ kind: 'visible', sel: '#map .site', name: 'a dig site' }, { kind: 'visible', sel: '#aim .am', name: 'the score row' }, { kind: 'visible', sel: '#hand .cd', name: 'a hand card' }, { kind: 'visible', sel: '#track', name: 'research track' }, { kind: 'visible', sel: '#pawns .pawn.mine', name: 'your explorer pawn' },
+    checks: [{ kind: 'visible', sel: '#map .site', name: 'a dig site' }, { kind: 'visible', sel: '#goals .goal', name: 'a goal to go for' }, { kind: 'visible', sel: '#hand .cd', name: 'a hand card' }, { kind: 'visible', sel: '#track', name: 'research track' }, { kind: 'visible', sel: '#pawns .pawn.mine', name: 'your explorer pawn' },
       { kind: 'fn', name: 'five cards in hand', fn: function () { return G.p[0].hand.length === 5 || 'hand ' + G.p[0].hand.length; } },
       { kind: 'play', name: 'dig at a camp site', snap: function () { return { ex: G.p[0].ex }; }, steps: [{ sel: '.site.l0.glow' }, { sel: '#gobtn' }], idle: function () { return !UI.busy; }, verify: function (b, a) { return G.p[0].ex === b.ex - 1 || G.sites.some(function (x) { return x.occ === 0; }) || 'explorer not sent'; } }] });
   GXS.add({ id: 'vg-guardian', name: 'Discover: a guardian wakes', ask: 'Does the guardian show on the ruin?', seed: 7, when: booted,
