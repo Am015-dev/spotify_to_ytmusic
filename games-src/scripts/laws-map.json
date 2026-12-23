@@ -399,7 +399,7 @@
   ],
   "line": "#bd .line span",
   "lit": "#bd .tgt,#bd .card.hand.can",
-  "go": "#bd .line .go",
+  "go": "#bd .line .go,#bd .line .nb",
   "pop": ".win-bg .win",
   "pri": "[data-do],.big",
   "skip": "^(menu|hint|undo|rules|close|i know)",

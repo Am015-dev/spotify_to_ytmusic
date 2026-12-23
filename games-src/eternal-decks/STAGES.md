@@ -128,16 +128,18 @@ Clay One, Two, Three `c1 c2 c3` (Practice, Solo). The Old Wyrm `wyrm` (stage F).
 - Face down as a Prism: tap the picked card once more. In chapter A crowns cannot lie face down. BOOK
 - Goals: A one player wins four Stars, a 5th, all six; or win with two Stars taken out. B one player takes all Keys; top row without Prisms; all three 4th laps; Dusk Fair. C one player; Pro; silent; no stand-ins. D one player; no 8 or 9; four exact hits; every player their own colour. E Pro; no stones; all start tasks. Ticks for decks won, recipes, decks in one stage (3 to 5), hand size (4 to 9), stages by level.
 
-## Win rates (Beginner, `STAGES=B,C,D,E,F node rules-test.js`, 22 Dec 2026)
-Teammates with look-ahead, 16 games a cell (about +/-12 points). Random play: 0 % in 200 games in every cell. The rules are not bent for balance.
-| Chapter | 2 players | 3 | 4 |
-|---|---|---|---|
-| B | 25% | 6% | 0% |
-| C | 56% | 38% | 38% |
-| D | 50% | 25% | 13% |
-| E | 69% | 19% | 6% |
-| F | 0% (red and blue 0.8 Keys, green and yellow 1.9 of 4, 8 games each) | 0% | 0% |
-Open: the teammates never won chapter F; nobody has shown yet that it can be won with them. It needs its own job on `bot.js`. A deeper look-ahead (10 moves) did not help.
+## Win rates (Beginner, 23 Dec 2026)
+All seats played by the teammates, 100 games a cell (about +/-10 points; the gentle row 48 games, +/-14). Random play: 0 % in 200 games in every cell. No rule and no card was changed. Aim: 25 to 60 %.
+| Chapter | 2 players | 3 | 4 | before |
+|---|---|---|---|---|
+| B | 30% | 50% | 43% | 25 / 6 / 0 |
+| C | 45% | 31% | 47% | 56 / 38 / 38 |
+| D | 62% | 31% | 42% | 50 / 25 / 13 |
+| E | 53% | 45% | 42% | 69 / 19 / 6 |
+| F, published rows | 5% | 2% | 8% | 0 / 0 / 0 |
+| F, gentle rows (our own help, chosen under "Chapter and level") | 38% | 23% | 38% | - |
+How they plan (`src/bot.js`): the habits of B to F are number tables (`TUNE`) found by `tune.js` in self-play, one for each chapter and player count where the plain ones were weak; then a look-ahead (`plan`) tries the best moves on the same shuffles of the cards nobody can see and drops weak ones early. 10 to 75 ms a move in B to E, about 300 ms in F; the page stops thinking after 700 ms. Chapter A keeps its old habits (test `golden`).
+Chapter F by the published rows stays far under the aim. The team wins three Keys in most games with two players; the fourth, four Stars, needs the Egg AND a second hard Star and the cards run out first. Tried without effect: longer look-ahead, other values for the Stars, own habits for the end game, learning from the look-ahead's own choices, other Bright Sleepers for two.
 
 ## Expansions and promos
 None with rules. Looked 22 Dec 2026: the publisher's product page and shared folder, three web searches, the designer's answer that no expansion is planned (FORUM). Sold extras change only the look: shiny pictures of the 24 Sleepers, wooden pieces, stickers.
