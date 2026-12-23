@@ -135,7 +135,7 @@ function hitSay(V){const o=V.q.opts,v=cvOf(V,o[0].d.u),s=G.actor>=0?nm(G.actor):
 function sayText(V){if(!G)return '';if(G.over)return G.over.win?'Defused!':'BOOM!';if(UI.brief)return 'Ready?';const p=passTo();if(p>=0)return 'Pass the phone';
   const me=V.seat,s=decider();
   if(me<0)return s>=0?nm(s)+(G.q?' is choosing':' is thinking'):'Watching the crew';
-  if(V.q&&V.q.who===me&&V.q.opts)return ({infoStd:'Tap one of your wires',tagPick:'Tag a wire',pickMatch:hitSay(V),swapPick:'Pick a wire to give',designate:'Who must cut?',declare:'Turn a card',infoNeg:'Pick a number you lack',infoFalse:'Tag a wire with a lie',lackTag:'Tag one of your wires',draftCon:'Pick your rule',robotStand:'Which stand?',leakStand:'Which stand?',bkMove:'Where to?'})[V.q.kind]||shortOpt(nice(V.q.title,V));
+  if(V.q&&V.q.who===me&&V.q.opts)return ({infoStd:'Tap one of your wires',tagPick:'Tap the wire that gets the token',pickMatch:hitSay(V),swapPick:'Pick a wire to give',designate:'Who must cut?',declare:'Turn a card',infoNeg:'Pick a number you lack',infoFalse:'Tap a wire to give it a false token',lackTag:'Tap one of your wires to tag it',draftCon:'Pick your rule',robotStand:'Which stand?',leakStand:'Which stand?',bkMove:'Where to?'})[V.q.kind]||shortOpt(nice(V.q.title,V));
   const sel=UI.sel;
   if(sel&&sel.mode==='choose'){const st=nextStep(sel);const say=!Object.keys(sel.fixed).length&&useSay(sel);if(say)return say;return st&&st.board?'Tap a glowing wire':st&&(st.key==='who'||st.key==='to'||st.key==='next')?'Tap a player':st?'Pick one':'Use it?'}
   if(sel&&sel.mode==='multi')return sel.n-sel.tg.length>0?`Tap ${sel.n-sel.tg.length} more wire${sel.n-sel.tg.length>1?'s':''}`:'Ready';
@@ -236,11 +236,12 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
   const cs=[...crew.querySelectorAll('.sg')].map(s=>[...s.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length));
   const ms=[...mine.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length);
   const used0=[...tb.children].filter(e=>e!==felt&&e!==mine&&getComputedStyle(e).position!=='absolute'&&!e.hidden).reduce((a,e)=>a+e.offsetHeight,0);
-  const gh=gear.offsetHeight,cw=W-16-gutC;const huge=W>=1500&&H>=850;const maxM=huge?150:big?92:land?52:60;
-  const CMIN=mineMinW();const crewFit=ch=>{if(land&&cs.length>1){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}))}
-    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:land?54:56,plate:plateH,seatGap:13})};
+  const huge=W>=1500&&H>=850,duo=land&&cs.length>(huge?2:1);   // a big screen keeps the table together (law 1): crewmates stacked up to two, seven wires a row, everything within a hand's width of the line
+  const gh=gear.offsetHeight,cw=huge?(duo?1190:600):W-16-gutC;const maxM=huge?84:big?92:land?52:60;
+  const CMIN=mineMinW();const crewFit=ch=>{if(duo){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:54,plate:plateH,seatGap:13}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:54,plate:plateH,seatGap:13}))}
+    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:land?54:56,plate:plateH,seatGap:13})};
   const setMine=tw=>{mine.style.setProperty('--tw',tw+'px');mine.style.setProperty('--th',tileH(tw,1.32)+'px');balance(mine,tw,4,gutM)};
-  let tm=0,t1=0;crew.classList.toggle('two',land&&cs.length>1);
+  let tm=0,t1=0;crew.classList.toggle('two',duo);
   if(ms.length){mine.style.maxHeight='';mine.style.overflow='';
     // my stand first, as big as it can be while the crew keeps a tile a thumb can still tap
     const capC=Math.min(52,crewFit(1e4));const MINEW=mineMinW();let pick=MINEW;

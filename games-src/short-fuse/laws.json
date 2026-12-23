@@ -1,30 +1,30 @@
 {
  "slug": "short-fuse",
- "commit": "7086a27d8",
+ "commit": "5d8cd8e0",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 787,
-   "far": 32,
-   "worst": 1038,
-   "jumps": 46,
+   "median": 197,
+   "far": 0,
+   "worst": 629,
+   "jumps": 58,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 416,
-   "far": 30,
-   "worst": 587,
-   "jumps": 48,
+   "median": 168,
+   "far": 1,
+   "worst": 415,
+   "jumps": 57,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 34
+  "silent": 0
  },
- "emptyTouch": 0,
+ "emptyTouch": 10,
  "random": {
   "games": 40,
   "unfinished": 0,

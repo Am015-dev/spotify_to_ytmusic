@@ -220,3 +220,5 @@ html.gxt-on #bpcln{display:none}
 html.ph-p.ph.ph #ob #dice:has(.die:nth-child(7)){grid-template-columns:repeat(4,var(--dw));gap:20px 18px}   /* 7 dice or more: rows of four, the tray keeps its height */
 html:not(.ph) #tags .tag :is(.v,.e){display:none}   /* stars and energy stand once, in the list; the sign over the head shows who it is and its hearts */
 html.ph-p #ob#ob #pacts:has([data-act="resolve"])>:is([data-act="reroll"],[data-act="resolve"]){grid-row:1}
+#choice .how details p{margin:6px 0;font-size:16px;line-height:1.35}#choice .how details[open]{max-height:34vh;overflow:auto}#choice .how summary{cursor:pointer;font-weight:700;min-height:28px}
+html.ph #choice .how details[open]{max-height:21vh}

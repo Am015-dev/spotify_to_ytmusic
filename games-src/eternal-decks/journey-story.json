@@ -145,7 +145,7 @@
    "close": "lantern(cross): I almost faded away. Again. | lantern!shake",
    "lost": "lantern(cross): Boo. That one was on purpose. | lantern!laugh" },
   "n16": { "bg": "clock", "foe": "count", "post": "ten", "cast": "you@20 wren@44 count@80",
-   "before": ["count(cross): Do not talk. I am counting. Four thousand and six. | count!point", "you: What are you counting?", "count(cross): Interruptions. Four thousand and seven. | count!shake", "wren: He has mixed the rows. Two of them change now. | wren!shrug"],
+   "before": ["count(cross): Do not talk. I am counting. Four thousand and six. | count!point", "you: What are you counting?", "count(cross): Interruptions. Four thousand and seven. | count!shake", "wren: Puzzles again. And two of the rows change their rules. | wren!shrug"],
    "won": ["count: Nine, nine, nine. And one left over. I do not like it. | count!shake"],
    "close": "count: Two seconds to spare. I counted. | count!nod",
    "lost": "count: That is one. One defeat. I can go on like this. | count!laugh" },

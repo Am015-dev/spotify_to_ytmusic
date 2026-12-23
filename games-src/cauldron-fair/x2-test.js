@@ -65,6 +65,17 @@ test('bowl: chips after a full pot go into the bowl, no power, half their sum in
   T.dieOff(); evening(G); eq(P(G, 0).vp, 15 + 2); const H = X(2, {}, { s: 2 }); brew(H, 0, full.concat(['W3', 'W3', 'W3'])); yes(P(H, 0).boom);
 });
 test('bowl: a power for the next chip is lost when its chip fills the pot', () => { const G = X(2, { Y: 2 }); P(G, 0).droplet = 50; brew(G, 0, ['Y4', 'O1']); eq(P(G, 0).pot[1].o, 1); eq(P(G, 0).f.dbl, false); });
+test('bowl: a cover from before the last space goes on, chip by chip, over chips in the bowl', () => {
+  const G = X(2, { B: 2 }, { s: 3 }); P(G, 0).droplet = 47; brew(G, 0, ['B4', 'O1', 'W3', 'W3', 'W3', 'O1'], 5); yes(P(G, 0).pot.filter(c => c.o).length >= 3 && P(G, 0).boom && P(G, 0).prot, 'exploded on the fourth covered chip');
+});
+test('bowl: Peek and Pick and a red chip from beside the pot go into the bowl of a full pot, without exploding it', () => {
+  const G = X(2, {}, {}, { card: 'peek' }); P(G, 0).droplet = 51; brew(G, 0, ['O1', 'W3', 'W3', 'W3', 'O1'], 3); T.stop(G, 0); T.answer(G, 0, { t: 'peek', idx: P(G, 0).hold.findIndex(c => c.c === 'W') }); eq([P(G, 0).pot.map(c => c.o || 0), P(G, 0).boom, CF.bowlSum(P(G, 0))], [[0, 1, 1, 1], false, 9]);
+  const H = X(2, { R: 2 }); P(H, 0).droplet = 50; brew(H, 0, ['R4', 'O6']); T.stop(H, 0); T.answer(H, 0, { t: 'side', o: 'place' }); eq([T.pot(H, 0), CF.bowlSum(P(H, 0))], [['O6@52', 'R4@52'], 4]);
+});
+test('green 5: a chip in the bowl is not in the pot, it cannot start the next day', () => { const G = X(2, { G: 5 }); P(G, 0).droplet = 51; brew(G, 0, ['G4', 'R2']); let o = null; evening(G, (s, q, ms) => { if (q.h === 'g5') { o = ms.map(m => m.o); return ms[0]; } }); eq(o, ['', 'G4']); });
+test('bronze 4: exploded and the points taken, the coins of the rubies alone may still be spent', () => {
+  for (const o of ['vp', 'buy']) { const G = X(2, {}, { s: 3, b: 4 }, { rubies: 4 }); brew(G, 0, ['O6', 'W3', 'W3', 'W3']); yes(P(G, 0).boom); const c = []; let v = 0; evening(G, (s, q, ms) => { if (s) return; if (q.h === 'de') { v = o === 'vp' ? q.d.vp : 0; return ms.find(m => m.o === o); } if (q.h === 'coins') return ms.find(m => m.yes); if (q.h === 'shop') { c.push(q.d.coins); return ms.find(m => m.items.join() === 'O1'); } }); eq([c, P(G, 0).vp, P(G, 0).rubies], [[(o === 'buy' ? D.COINS[16] : 0) + 10], v, 5], o); }
+});
 // ---------- silver ----------
 test('silver 1: after an explosion with a full flask the white chip goes back and the brew goes on', () => {
   const G = X(2, {}, { s: 1 }); brew(G, 0, ['W3', 'W3', 'W3', 'O1'], 3); eq(P(G, 0).q.h, 's1'); T.answer(G, 0, { yes: true }); eq([P(G, 0).boom, P(G, 0).flask, P(G, 0).pen.s, P(G, 0).pot.length, P(G, 0).st], [false, false, 0, 2, 'draw']); T.draw(G, 0); T.inv(G);

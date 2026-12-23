@@ -57,7 +57,9 @@
  },
  "sunglaze": {
   "play": "Play: the box game against one computer player on Easy, extras as offered",
-  "start": ["[data-ui=\"start\"]"],
+  "start": [
+   "[data-ui=\"start\"]"
+  ],
   "line": ".bf-line .bf-say",
   "lit": ".bf-k.can .bf-t:not(.nofit),.bf-pool.can~.bf-t[data-k^=\"c_\"]:not(.nofit),.bf-k.shto,.bf-row.ok .bf-rack,[data-bfcell]",
   "go": ".bf-floor.ok,.bf-line button.big",
@@ -159,7 +161,9 @@
  },
  "meadowfold": {
   "play": "Play now: you and one computer player on Easy, base box or as offered",
-  "start": ["#goB"],
+  "start": [
+   "#goB"
+  ],
   "line": "#line",
   "lit": ".pocket.glow,#map .hx.glow,#strip .acard.ready",
   "go": "#goOn,#takeB,#endB:not([aria-disabled=true])",
@@ -229,18 +233,24 @@
   }
  },
  "emberclimb": {
-  "play": "Play: Garrick, Real rules",
+  "play": "First game: one hero, Easy, with the coach",
   "start": [
-   "#playT",
-   "#play"
+   "#firstT"
   ],
-  "line": ".w7now,.ov.tdw h1,.ov.tdw h2,.ov.tdw h3,.host,body:not(:has(.ov.tdw,.host)) #app .reward h2",
-  "lit": ".glow,.hand .card.ok",
-  "go": "#end,.reward .btn,.ov .btn,.ov.tdw .picks > *,.ov.tdw .grid .card,#app .btn",
-  "mine": "!UI.busy&&!(EC.E.G().b&&EC.E.G().b.ph==='e')&&!/^Walking/.test((document.querySelector('.w7now')||{}).textContent)",
-  "state": "EC.E.G()",
-  "move": "[EC.E.G().floor,EC.E.G().scr,EC.E.G().b&&EC.E.G().b.turn,EC.E.G().hs[0].hand&&EC.E.G().hs[0].hand.length]",
-  "over": "EC.E.G().scr==='over'",
+  "line": ".w7now,.reward .say1,#map .w7now",
+  "lit": ".hand .card.ok,.whom,#map .node.glow,#shiv,#mir",
+  "go": "#end,#pk-no,#pk-done,.pkw .btn,.dw .btn,.reward .btn,.reward button.item,.reward .picks .card,#die-ok,.xs .btn",
+  "pop": ".ov",
+  "popline": "h2",
+  "skip": [
+   "Rules",
+   "Menu",
+   "Hints",
+   "Undo"
+  ],
+  "mine": "!!EC.E.G()&&UI.mode==='game'&&!UI.busy&&!UI.rolling&&!document.querySelector('.w4boss')&&!(EC.E.G().b&&EC.E.G().b.ph!=='p')&&!/^Walking/.test((document.querySelector('.w7now')||{}).textContent||'')",
+  "move": "(function(){var g=EC.E.G(),b=g.b;return JSON.stringify([g.floor,g.scr,g.td.length,g.gold,b&&[b.turn,b.cur,!!b.pk,b.en.map(function(e){return e.hp}),g.hs.map(function(h){return [h.hand.length,h.draw.length,h.blk]})]])})()",
+  "over": "!!EC.E.G()&&EC.E.G().scr==='over'",
   "sim": {
    "init": "EC.E.newGame({heroes:['w'],acts:3,bless:1,gentle:level==='easy'?1:0,seed:seed});return {G:EC.E.G()}",
    "mine": "!(S.G.b&&S.G.b.ph==='e')",
@@ -251,10 +261,7 @@
    "over": "S.G.scr==='over'",
    "won": "!!S.G.won",
    "note": "One climber, the whole climb of 3 acts. Normal is the game's 'Real rules', Easy its 'Easy'."
-  },
-  "skip": "^(menu|hint|rules)",
-  "pri": "#none",
-  "goWaits": false
+  }
  },
  "crown-city-smash": {
   "start": [
@@ -273,14 +280,14 @@
   "over": "!!G&&!!G.winner",
   "sim": {
    "setup": "window.__Q=[];window.setTimeout=function(f){__Q.push(f);return 0};window.clearTimeout=function(){};window.setInterval=function(){return 0};schedule=function(){};aiWait=function(){return false};render=function(){};try{ANIM=0;AIDELAY=0}catch(e){}",
-   "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {}",
-   "mine": "!__Q.length&&(UI.choice?UI.choice.who===0:!!cur().human)",
+   "init": "__Q.length=0;UI.lvl=level;UI.lvlUser=true;UI.firstGame=false;UI.intro=false;UI.coach=-1;UI.tour=false;UI.choice=null;UI.wait=null;UI.banner='';setSeed(seed);newGame('solo');return {me:G.pl.findIndex(function(p){return p.human})}",
+   "mine": "!__Q.length&&(UI.choice?UI.choice.who===S.me:!!cur().human)",
    "legal": "if(UI.choice)return UI.choice.options.map(function(o){return {opt:o.k}});var p=cur();if(G.phase==='roll'){var R=function(){return {roll:G.dice.map(function(){return Math.random()<.5})}};return G.rolls>0?[{done:1},R(),R()]:[{done:1}]}var L=[{end:1}];G.market.forEach(function(id,k){if(canBuy(p,k))L.push({buy:k})});return L",
    "rival": "'step'",
    "hint": "if(UI.choice){var o=UI.choice.options;return {opt:(o.find(function(x){return x.rec||/Recommended/.test(x.d||'')})||o[0]).k}}var p=cur();if(G.phase==='roll'){if(G.rolls>0){var m=suggestMask(p);if(!m.every(Boolean))return {roll:m}}return {done:1}}var k=suggestCard(p);return k>=0&&canBuy(p,k)?{buy:k}:{end:1}",
    "apply": "if(m==='step'){if(__Q.length){__Q.shift()();return 0}if(UI.choice){var c=UI.choice;UI.choice=null;var o=c.options,k=c.ai?c.ai():o[0].k;if(!o.some(function(x){return x.k===k}))k=o[0].k;c.cb(k);return 0}UI.busy=false;UI.pending=false;aiStep();return 0}UI.busy=false;UI.pending=false;if(m.opt!==undefined){var d=UI.choice;UI.choice=null;d.cb(m.opt)}else if(m.roll){G.dice.forEach(function(x,k){x.d=0;x.k=!!m.roll[k]});if(G.dice.every(function(x){return x.k}))resolve();else doReroll('roll')}else if(m.done)resolve();else if(m.buy!==undefined)buy(m.buy);else endTurn();return 0",
    "over": "!!G.winner",
-   "won": "G.winner==='P1'",
+   "won": "G.winner==='P'+(S.me+1)",
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
   },
   "can": "#pshop .obm",

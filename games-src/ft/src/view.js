@@ -78,7 +78,7 @@ function marketHtml(L){let h='';for(let j=0;j<9;j++){const r=G.market[j];const c
 const COST={EF:'1 Sage or 1 Mystic',EEF:'2 Sages, or 1 Sage and 1 Mystic',F:'1 Mystic','F+':'Mystics'};
 const payHtml=c=>{const s=pawn('elder'),f=pic('good-fakir');return {EF:s+'<em>or</em>'+f,EEF:s+s+'<em>or</em>'+s+f,F:f,'F+':f}[c]||''};
 // no Crafters in the game, no Crafters in a djinn's words
-const djX=s=>G&&G.ex&&G.ex.artisans?s:s.replace(', Sages or Crafters',' or Sages');
+const djX=s=>mixEx().artisans?s:s.replace(', Sages or Crafters',' or Sages').replace(', a Crafter joins you with an item','');
 function djCard(k,x){const d=DJ[k];x=x||{};return `<article class="dj ${x.cls||''}" data-dj="${k}"><button type="button" class="djp" ${x.a||`data-info="dj:${k}"`} title="${esc(djX(d.x))}" aria-label="${esc(d.n)}, ${d.vp} points. ${esc(d.x)}"><img src="media/djinn-${k}.webp" alt=""></button>
   <div class="djt"><h3>${esc(d.n)}<b class="vp">${d.vp}<i>&nbsp;points</i></b></h3><p>${esc(djX(d.s||d.x))}</p>${x.btn||(d.cost?`<div class="use">Use: ${payHtml(d.cost)}</div>`:'<div class="use">Always works</div>')}</div></article>`}
 const thCard=(k,x)=>`<article class="dj th ${x.cls||''}"><button type="button" class="djp" data-info="th:${k}" aria-label="${esc(THIEVES[k].n)}"><img src="media/thief-${k}.webp" alt=""></button><div class="djt"><h3>${esc(THIEVES[k].n)}<b class="vp">${THIEFVP}<i>&nbsp;points</i></b></h3><p>${esc(THIEVES[k].x)}</p>${x.btn||''}</div></article>`;
