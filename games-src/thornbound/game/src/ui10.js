@@ -96,7 +96,7 @@ function locRect(l){try{const p=MAP.m.locPos(LOCID[l]);const c=mapToClient(p.x,p
 function regionRect(r){const b=REGBOX[r];const a=mapToClient(b.x,b.y),c=mapToClient(b.x+b.w,b.y+b.h);return {left:a.x,top:a.y,width:c.x-a.x,height:c.y-a.y}}
 function mapToClient(x,y){const el=MAP.m.el,M=el.getScreenCTM&&el.getScreenCTM();if(!M)return {x:0,y:0};return {x:M.a*x+M.e,y:M.d*y+M.f}}
 function mapPt(cx,cy){try{const M=MAP.m.el.getScreenCTM();return M?{x:(cx-M.e)/M.a,y:(cy-M.f)/M.d}:null}catch(e){return null}}
-function locFromText(t){for(let l=0;l<6;l++)if(t.indexOf(LOCN[l])>=0)return l;return -1}
+function locFromText(t){for(let l=0;l<6;l++)if(t.indexOf(LOCN[LK(l)])>=0)return l;return -1}
 function bfNews(c){if(!ANIM)return;
   for(const it of c.items){const m=it.m;if(!m||(m.k!=='inf'&&m.k!=='steal'))continue;
     const doPop=(seat,n)=>{if(!n)return;let rect=null;const l=locFromText(it.text||'');if(l>=0)rect=locRect(l);else if(G.clash&&G.clash.r!=null)try{const R=regionRect(G.clash.r);rect={left:R.left+R.width/2,top:R.top+R.height/2,width:0,height:0}}catch(e){}
@@ -170,7 +170,7 @@ document.addEventListener('pointerdown',e=>{if(!G||!UI.started)return;const tg=e
 // ---------------------------------------------------------------- long-press: a small tooltip near the thing (8 words or fewer)
 const LOC_SHORT=['Govern','Journey','Favour','','Deck bottom','Recover cards'];
 function tipFor(kind,arg){const V=UI.V;if(!V)return '';
-  if(kind==='loc'){const l=arg;const hd=G.pl.filter(p=>p.herald===l).map(p=>'<i class="td" style="background:'+fcol(p.seat)+'"></i>').join('');return '<b>'+esc(LOCN[l])+'</b> <em>+'+DD.LOCS[l][2]+'</em> '+esc(LOC_SHORT[l])+(hd?' '+hd:'')}
+  if(kind==='loc'){const l=arg;const hd=G.pl.filter(p=>p.herald===l).map(p=>'<i class="td" style="background:'+fcol(p.seat)+'"></i>').join('');return '<b>'+esc(LOCN[LK(l)])+'</b> <em>+'+DD.LOCS[LK(l)][2]+'</em> '+esc(LOC_SHORT[LK(l)])+(hd?' '+hd:'')}
   if(kind==='region'){const r=arg;const bk=UI.clashBrk&&UI.clashBrk[r];
     if(bk&&UI.clashRes[r])return '<b>'+esc(REG[r].replace('The ',''))+'</b> '+youFirst(bk.parts).map(s=>esc(s===vs()?'You':sideName(s))+' <b>'+bk.tot[s]+'</b>'+(bk.brk&&bk.brk[s]&&bk.brk[s].length?' = '+bk.brk[s].map(x=>x.n).join('+').replace(/\+-/g,'−'):'')).join(' · ');
     const R=V.reg[r];const parts=youFirst(V.pl.map(p=>p.seat)).map(s=>{let known=0,unk=0;for(const id of R.up)if(ownerOf(id)===s)known+=cinfo(id).strength;for(const id of R.down)if(ownerOf(id)===s){if(id>=0)known+=cinfo(id).strength;else unk++}
