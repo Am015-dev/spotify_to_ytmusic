@@ -224,14 +224,14 @@ function dropWays(s,u){const o=[{k:'y',l:'Drop it'}];if(up(s,'u_bay'))o.push({k:
   hkEach('ways',o,s,u);if(pilotHas(s,'deke'))o.push({k:'f',l:'Drop it in front',m:{s:1,t:'S',d:0,front:1}});return o}
 // drop one card's bomb; t = the way (undefined: ask when there is a choice). A mine dropped onto a ship goes off at once
 function exDrop(s,u,k,t){if(t===undefined){const w=dropWays(s,u);if(w.length>1&&isHuman(s.side))return ask(s.side,'dropway',UPGRADES[u.id].n,'Where do you drop it?',w,a=>exDrop(s,u,k,w.find(x=>x.k===a).m||null));t=null}
-  if(t)mark(t.front?'deke':t.s===2?'bay':'tovik');G.dropT=t;dropBomb(s,u);const b=G.bombs[G.bombs.length-1];if(b.k==='clus'){const l=leftOf(s.h);for(const d of [-32,32])G.bombs.push({id:'b'+(++G.nb),k:'clus',x:b.x+l.x*d,y:b.y+l.y*d,by:s.side})}
+  if(t)mark(t.why?t.why:t.front?'deke':t.s===2?'bay':'tovik');G.dropT=t;dropBomb(s,u);const b=G.bombs[G.bombs.length-1];if(b.k==='clus'){const l=leftOf(s.h);for(const d of [-32,32])G.bombs.push({id:'b'+(++G.nb),k:'clus',x:b.x+l.x*d,y:b.y+l.y*d,by:s.side})}
   const end=()=>s.alive&&pilotHas(s,'deke')?offerFree(s,a=>a.a==='BR','deke',`${s.name}: free barrel roll`,'After dropping a bomb you may take a free barrel roll.',ok=>k(),['BR']):k();
   if(FUSED.includes(b.k))return end();seqEach(alive(),(o,nx)=>checkMines(o,[],nx),end)}
 function exBomb(s,nx,late){const u=s.ups.find(u=>!u.gone&&UPGRADES[u.id].bomb);if(!u||s.flags.bombed)return nx();const U=UPGRADES[u.id],ways=dropWays(s,u);const drop=t=>{if(late)mark('tumble');exDrop(s,u,()=>{G.phase='activate';nx()},t)};
   if(isHuman(s.side)){const opts=ways.concat([{k:'n',l:up(s,'u_tumble')&&!late?'Not yet':'Keep it'}]);
     return ask(s.side,'bomb',U.n,`Drop ${BOMBN[U.bomb]}? It goes off at the end of the Activation phase and reaches every ship at range 1.`,opts,a=>{G.phase='activate';a==='n'?nx():drop(ways.find(w=>w.k===a).m||null)})}
   if(!aiWantsBomb(s)||up(s,'u_tumble')&&!late)return nx();if(ways.length<2)return drop(null);
-  const hurt=t=>{const p=t?tplAt(t.front?s:{x:s.x,y:s.y,h:s.h+Math.PI},B(s),t,tplLen(t)-12):s;return alive().reduce((n,o)=>n+(polyPointDist(p,corners(o,B(o)))<=RANGE+BOMB_R?o.side===s.side?-1:1:0),0)};drop(ways.map(w=>w.m||null).sort((a,b)=>hurt(b)-hurt(a))[0])}
+  const hurt=t=>{const p=t&&t.at==null?tplAt(t.front?s:{x:s.x,y:s.y,h:s.h+Math.PI},B(s),t,tplLen(t)-12):s;return alive().reduce((n,o)=>n+(polyPointDist(p,corners(o,B(o)))<=RANGE+BOMB_R?o.side===s.side?-1:1:0),0)};drop(ways.map(w=>w.m||null).sort((a,b)=>hurt(b)-hurt(a))[0])}
 const rockOn=(s,m)=>{const p=finalPose(s,B(s),m),tp=tplPoints(s,B(s),m,6);return G.rocks.some(o=>{const R=rockPoly(o);return polyOverlap(corners(p,B(s)),R)||tp.some(q=>polyPointDist(q,R)<=TPL_W/2)})};
 function aiValue(s,m){const enemyPoses=enemiesOf(s).map(e=>[e,[{x:e.x,y:e.y,h:e.h}]]);return scorePose(s,finalPose(s,B(s),m),exColor(s,m),enemyPoses,[],{noise:0})}
 function aiBetter(s,a,b){return aiValue(s,a)>aiValue(s,b)+.3}
@@ -245,7 +245,7 @@ function exIntel(s,k){if(!s.alive)return k();const es=enemiesOf(s).filter(e=>wit
   see(es.sort((a,b)=>psOf(b)-psOf(a))[0])}// the computer reads the most skilled enemy in reach, the one that moves after it
 // ---- bombs and mines ----
 const BOMBN={quake:'a quake charge',plasma:'a plasma bomb',ionb:'an ion charge',mine:'a contact mine',net:'a snare net',clus:'scatter mines'},FUSED=['quake','plasma','ionb'];// these go off at the end of the Activation phase, the others when a ship touches them
-function dropBomb(s,u){const U=UPGRADES[u.id];mark('bomb:'+u.id);if(!U.keep)spendCard(u);s.flags.bombed=true;const b=B(s),far=G.dropT;G.dropT=null;/* Tovik Brant's long templates: the bomb lies at their far end */const p=far&&far.front?tplAt(s,b,far,tplLen(far)-12):far?tplAt({x:s.x,y:s.y,h:s.h+Math.PI},b,far,tplLen(far)-12):sub(s,mul(fwd(s.h),b/2+GEO.straight/2+8));const t={id:'b'+(++G.nb),k:U.bomb||{u_mines:'mine',u_net:'net',u_scatter:'clus'}[u.id],x:p.x,y:p.y,by:s.side};
+function dropBomb(s,u){const U=UPGRADES[u.id];mark('bomb:'+u.id);if(!U.keep)spendCard(u);s.flags.bombed=true;const b=B(s),far=G.dropT;G.dropT=null;/* Tovik Brant's long templates: the bomb lies at their far end */const p=far&&far.at!=null?(a=>add(s,mul(V(Math.cos(a),Math.sin(a)),b/2/Math.max(Math.abs(Math.cos(far.at)),Math.abs(Math.sin(far.at)))+BOMB_R-1)))(s.h+far.at):far&&far.front?tplAt(s,b,far,tplLen(far)-12):far?tplAt({x:s.x,y:s.y,h:s.h+Math.PI},b,far,tplLen(far)-12):sub(s,mul(fwd(s.h),b/2+GEO.straight/2+8));const t={id:'b'+(++G.nb),k:U.bomb||{u_mines:'mine',u_net:'net',u_scatter:'clus'}[u.id],x:p.x,y:p.y,by:s.side};
   G.bombs.push(t);lg(s.side,`${sname(s)} drops ${BOMBN[t.k]}.`);fx('bomb',{b:t.id})}
 const BOMB_R=12;
 // dice rolled against a ship by a bomb token; a crew card may make them worse
@@ -255,7 +255,7 @@ function detonateBombs(k){seqEach(G.bombs.filter(t=>FUSED.includes(t.k)),(t,next
   ()=>{G.bombs=G.bombs.filter(t=>!FUSED.includes(t.k)||t.held===G.round);G.phase='combat';k()})}
 function blowUp(t,next9){G.bombT=t.k;const next=()=>{G.bombT=null;next9()};lg(t.by,`The ${BOMBN[t.k].replace(/^an? /,'')} detonates!`);fx('blast',{x:t.x,y:t.y});
     seqEach(alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE||hkAny('bombSafe',s,t))return nx();if(BOMBFX[t.k])return BOMBFX[t.k](s,nx,t);if(t.k==='ionb'){giveIon(s,2);lg(s.side,`${sname(s)} gets 2 ion tokens.`);return flushStress(nx)}if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},()=>hkSeq('bombGone',next,t))}
-function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,nx)=>{const P=bombPoly(t);const hit=(polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2))&&!hkAny('bombSafe',s,t);
+function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,nx9)=>{G.bombT=t.k;const nx=()=>{G.bombT=null;nx9()};const P=bombPoly(t);const hit=(polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2))&&!hkAny('bombSafe',s,t);
     if(hit&&s.alive&&t.k==='net'){mark('net');lg(s.side,`${sname(s)} flies into a snare net: 1 damage, 2 ion tokens, no action.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);s.flags.skipAct=true;giveIon(s,2);return dealDamage(s,1,0,null,()=>hkSeq('bombGone',()=>flushStress(nx),t))}
     if(hit&&s.alive&&t.k==='clus'){mark('clus');const d=bombDice(s,t,2);lg(s.side,`${sname(s)} triggers a scatter mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit')+cnt(d,'crit'),0,null,()=>hkSeq('bombGone',nx,t))}
     if(hit&&s.alive){mark('mine');const d=bombDice(s,t,3);lg(s.side,`${sname(s)} triggers a contact mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit'),cnt(d,'crit'),null,()=>hkSeq('bombGone',nx,t))}nx()},k)}

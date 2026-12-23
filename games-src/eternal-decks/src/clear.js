@@ -31,8 +31,9 @@
     var N = C.after(G, card, r, flip), nx = '<em>next: </em>'; if (!N) return null; if (!N.nums.length) return { dead: 1, html: '<span>' + nx + dead(G, N) + '</span>' };
     var no = COLS.filter(function (c) { return N.cols.indexOf(c) < 0; }), few = N.cols.length < 3, col = few ? 'only ' + dots(N.cols) : no.length ? dots(no) : '';
     var need = N.rule === 'up' || N.rule === 'down' ? N.open - N.nums.length : 0, but = N.nums.length === 9 ? '' : numbers(N.nums, N.rule === 'free'), any = /^any/.test(but);   // need: each number once at most, so the other spaces take Prisms
+    if (need > 0) return { dead: 1, html: '<span>blocks the row without ' + pl(need, 'Prism') + '</span>' };   // one thing: the consequence
     var t = !but ? (!col ? 'any card' : few ? col : 'any but ' + col) : but + (!col ? '' : few ? ', ' + col : any ? ' or ' + col : ', <u>not ' + col + '</u>');
-    return { html: '<span>' + nx + t + '</span>' + (need > 0 ? '<span><q>too few numbers: </q>' + pl(need, 'Prism') + ' to fill it</span>' : '') };
+    return { html: '<span>' + nx + t + '</span>'  };
   };
   C.sign = function (G, r) {   // printed small in the next free space, whether a card is picked or not
     var row = G.rows[r], N = row.cards.length && ED.openSkull(row) < 0 ? C.next(G, r) : null; if (!N) return null;   // an open skull is covered first
@@ -67,42 +68,43 @@
     return U.sel.length && C.picked ? C.picked : say(G)[0];
   };
   C.chain = function (G, st) {
-    var prac = G.mode === 'practice', star = !!ED.starSet(G).g13, at = C.step(G), P = ['Fill a row', 'Sleeper wakes: +8 cards'].concat(prac ? [] : ['Gem on it', star ? H.starIcon(1, 'mini') + 'Star' : 'curse stops']);
+    var prac = G.mode === 'practice', at = C.step(G), T = ED.gemTargets(G), star = !!ED.starSet(G).g13 && !(at === 3 && T.length && !T.some(function (i) { return wins(G, i); })), s13 = !G.stars.g13, s46 = !G.stars.g46, P = ['Fill a row', 'Sleeper wakes: 8 cards'].concat(prac ? [] : [!star ? 'Gem on it' : s13 ? 'Gem on 1 to 3' : s46 ? 'Gem on 4 to 6' : 'all 9 awake', star ? H.starIcon(1, 'mini') + 'Star' : 'curse stops']);   // the numbers are those printed on the waking line
     return '<div class="chain" style="' + st + '" data-what="stars">' + P.map(function (t, i) { return (i ? H.svg('<path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3"/>', 0, 'arr') : '') + '<span' + (at === i + 1 ? ' class="on"' : '') + '>' + t + '</span>'; }).join('') + '</div>';
   };
+
+  C.stops = function (id) { var cu = E[id].curse; return cu.n ? 'no ' + cu.n.join(', ') : cu.prism ? 'no Prism' : cu.c ? 'no ' + cu.c[0] : ''; };   // the curse in two words
 
   // ------------------------------------------------------------ the one line, at most 12 words: the next useful thing for this position
   function near(G) { return G.rows.filter(function (r) { return !r.closed && r.et.length && ED.wouldFill(r); })[0]; }
   function mineFills(G) {   // a row that one of my cards can fill and that wakes a Sleeper
     return G.rows.filter(function (row, r) { return !row.closed && row.et.length && ED.wouldFill(row) && G.seats[U.me].hand.some(function (c) { return ED.fieldOk(G, c, r, false) || ED.fieldOk(G, c, r, true); }); })[0];
   }
-  function closest(G) { return G.rows.filter(function (r) { return !r.closed && r.et.length && r.cards.length && ED.openSpaces(r) > 0 && C.next(G, G.rows.indexOf(r)).nums.length; }).sort(function (a, b) { return ED.openSpaces(a) - ED.openSpaces(b); })[0]; }
-  C.line = function (G) { return say(G)[1]; };
+  C.line = function (G) { var a = say(G); C.give = a[2] == null ? null : a[2]; return a[1]; };   // give: the teammate the button beside the line is for
   function say(G) {   // [step of the chain, the words]
-    var S = G.seats[U.me], n = left(S), nr = near(G), my = mineFills(G), cl = closest(G), T = ED.gemTargets(G), best = T.filter(function (i) { return wins(G, i); })[0], t = best != null ? best : T[0], te = t != null ? E[ED.gemAt(G, t).id] : null, nm = te ? te.name : '', of = nm + (/s$/.test(nm) ? '’' : '’s'), cu = te && (te.curse.n || te.curse.c || te.curse.prism);   // some later Sleepers have no curse to stop
+    var S = G.seats[U.me], n = left(S), my = mineFills(G), we = G.np > 2 ? 'we all lose' : 'we both lose', T = ED.gemTargets(G), best = T.filter(function (i) { return wins(G, i); })[0], t = best != null ? best : T[0], te = t != null ? E[ED.gemAt(G, t).id] : null, nm = te ? te.name : '', cu = te && (te.curse.n || te.curse.c || te.curse.prism);   // some later Sleepers have no curse to stop
     var few = G.seats.map(function (x, s) { return s; }).filter(function (s) { return s !== U.me && left(G.seats[s]) <= 2; })[0], star = !G.stage && !G.plus && !G.mode;
     if (G.river.length >= 4 && !G.bonus.length) return [1, 'Stay out of the River: no Prism left, its 5th card loses.'];
-    if (n <= C.LOW) return [1, 'Only ' + pl(n, 'card') + ' left! ' + (my ? 'Yours can fill the ' + H.ruleName(my) + ': 8 more.' : 'Fill a row to get 8 more.')];
-    if (few != null && !left(G.seats[few]) && G.favors) return [1, H.NAMES[few] + ' has no card: without a gift we lose. Give: 1 Favor.'];
-    if (few != null) return [1, H.NAMES[few] + ' has ' + (left(G.seats[few]) ? 'only ' + pl(left(G.seats[few]), 'card') : 'no card') + ' left. ' + (G.favors ? 'You can give one: 1 Favor.' : 'No Favor to give one.')];
-    if (Object.keys(C.pay(G)).length) return [3, !cu ? 'You can pay a Gem for ' + nm + (best != null ? ': it wins a Star.' : '.') : best != null ? 'You can pay a Gem: ' + of + ' curse stops, plus a Star.' : 'You can pay a Gem: it stops ' + of + ' curse.'];
-    if (my) return [1, 'Tap a card. Yours can fill the ' + H.ruleName(my) + ': 8 new cards.'];
+    if (n <= C.LOW) return [1, 'You have only ' + pl(n, 'card') + '. ' + (my ? (n === 1 ? 'It' : 'One') + ' fills a row: 8 new cards.' : 'Fill rows: at 0 ' + we + '.')];
+    if (few != null) {   // the answer is a button beside this line (ui.js near)
+      var can = H.moves().some(function (m) { return m.t === 'give' && m.to === few; });
+      return [0, H.NAMES[few] + (left(G.seats[few]) ? ' has only ' + pl(left(G.seats[few]), 'card') + ' left. ' : ' has no card left. ') + (!can ? 'No Favor is left to give.' : left(G.seats[few]) ? 'You can give one.' : 'Give one, or ' + we + '.'), can ? few : null];
+    }
+    if (Object.keys(C.pay(G)).length) return [3, !cu ? 'You can pay a Gem' + (best != null ? ' (wins a Star)' : '') + ', or play a card.' : best != null ? 'You can pay a Gem (wins a Star), or play a card.' : 'You can pay a Gem (stops ' + nm + '), or play a card.'];
+    if (my) return [1, 'Tap a card. One of yours fills a row: 8 new cards.'];
     if (star && ED.nStars(G) === 3) return [4, 'One more Star wins! Tap the Stars to see what is open.'];
-    if (nr) return [1, 'Tap a card. None of yours fills the ' + H.ruleName(nr) + ' yet.'];
     if (star && best != null) return [3, 'Tap a card. Later a Gem on ' + nm + ' wins a Star.'];
     if (G.stage === 'E' && S.tasks.length) { var tk = S.tasks.filter(function (x) { return x.t !== 'start'; })[0] || S.tasks[0]; if (!G.plus) return [1, 'Tap a card. Your task: ' + U.stage.taskText(tk).replace(/^./, function (x) { return x.toLowerCase(); })]; }
     if (G.stage) return [1, { B: 'Tap a card. The top row holds the Keys.', C: 'Tap a card. Copy one of the two colour shapes on the rows.', D: 'Tap a card. Numbers on skulls hurt the Doorkeeper.', E: 'Tap a card. Work on your tasks.', F: 'Tap a card. Each Key needs another way.' }[G.stage]];
     if (star && G.stars.g13 && G.woke.length === 3) return [1, 'Tap a card. Next Star: a Gem on the 4th Sleeper.'];
-    if (cl) return [1, 'Tap a card. The ' + H.ruleName(cl) + ' needs ' + ED.openSpaces(cl) + ' more to wake one.'];
     return [1, 'Tap a card. A full row wakes a Sleeper: 8 new cards.'];
   }
   C.pick = function (G, c, T, flip) {   // one card is picked and a row takes it
     var rs = Object.keys(T.rows).map(Number), full = rs.filter(function (r) { return ED.wouldFill(G.rows[r]); })[0], two = c.k === 'n' && c.c.length > 1;
     C.picked = 1; if (full != null) return G.rows[full].et.length ? 'Place it. The last space wakes a Sleeper: 8 new cards.' : 'This fills the ' + H.ruleName(G.rows[full]) + ' for the last time.';
+    if (c.k === 'p' && rs.length) return 'Place it. A Prism fits on any row, after any card.';
     var rec = Object.keys(T.recs)[0]; if (rec) { C.picked = 3; return 'It can also pay the “' + H.REC_LABEL[rec] + '” Gem.'; }
     if (two) return 'Tap it again to turn it: only the touching colour counts.';
-    rs.sort(function (a, b) { return ED.openSpaces(G.rows[a]) - ED.openSpaces(G.rows[b]); }); if (!rs.length) return null;
-    var k = ED.openSpaces(G.rows[rs[0]]) - 1; return 'Place it. Then the ' + H.ruleName(G.rows[rs[0]]) + ' needs ' + k + ' more.';
+    return rs.length ? 'Place it: each space says what can follow there.' : null;   // never one row by name: that would be advice
   };
   C.did = function (G, r) {   // after a card landed on row r of G: what that changed
     var row = G.rows[r], N = C.next(G, r), nm = 'the ' + H.ruleName(row); if (!N) return nm + ' is full.';

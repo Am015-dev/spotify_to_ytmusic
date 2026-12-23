@@ -8,7 +8,7 @@ yes = measured and kept. Everything else says what breaks it.
 | crown-city-smash | laptop: 38 jumps over 700 px, median 830 px; phone: 29 jumps over 362 px, median 569 px | not measured (10 pictures shown to a stranger) | touches without a choice: 35.2 % (under 25) | box "Anniversary crate" half built: write offered true or false |
 | doorkick-dungeon | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | box "Shifting Cellars" half built: write offered true or false |
 | emberclimb | laptop: 2 jumps over 700 px, median 514 px; phone: 0 jumps over 362 px, median 200 px | **yes** | **yes** | **yes** |
-| eternal-decks | laptop: 5 jumps over 700 px, median 412 px; phone: 3 jumps over 362 px, median 221 px | stranger right 9 of 10 | always the hint wins: 65 % (under 60) | **yes** |
+| eternal-decks | laptop: 4 jumps over 700 px, median 338 px; phone: 3 jumps over 362 px, median 156 px | stranger right 9 of 10; 1 of 70 waits without a clear line or a lit thing | always the hint wins: 65 % (under 60) | **yes** |
 | final-approach | laptop: 52 jumps over 700 px, median 549 px; phone: 49 jumps over 362 px, median 102 px | **yes** | **yes** | **yes** |
 | gloamwar | laptop: 32 jumps over 700 px, median 731 px; phone: 7 jumps over 362 px, median 130 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | hoardbreakers | laptop not measured (30 touches); phone not measured (30 touches) | not measured (10 pictures shown to a stranger) | not measured (40 games) | 5 of 84 rows of the base box open, first: Surges; box "Duskholm (box B)" half built: write offered true or false |

@@ -94,6 +94,17 @@ function xpSvg(n){
       '<path d="M26 54 V42 Q32 36 38 42 V54" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.4"/>',
     acro:'<path d="M4 58 V40 Q4 32 13 32 Q22 32 22 40 V58 Z M42 58 V40 Q42 32 51 32 Q60 32 60 40 V58 Z M24 38 V28 Q24 22 32 22 Q40 22 40 28 V38 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
       '<circle cx="13" cy="25" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/><circle cx="51" cy="25" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/><circle cx="32" cy="15" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.5"/>',
+    shadow:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d);opacity:.5" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="20" r="7" fill="#f3c9a0" opacity=".5" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/>',
+    house:'<path d="M12 30 L32 14 L52 30 V56 H12 Z" fill="#e8cfa2" stroke="#3a1a10" stroke-width="2.4" stroke-linejoin="round"/>'+
+      '<path d="M8 31 L32 12 L56 31 L52 34 L32 18 L12 34 Z" fill="#b24a2c" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<rect x="27" y="40" width="10" height="16" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.6"/>',
+    minitower:'<rect x="20" y="16" width="24" height="42" fill="#d9cdb4" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M18 16 L32 4 L46 16 Z" fill="#b24a2c" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="29" y="40" width="6" height="10" fill="#7a4a2a"/>',
+    shed:'<rect x="12" y="32" width="40" height="26" fill="#c9a26a" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M8 34 L32 22 L56 34 Z" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<rect x="26" y="42" width="12" height="16" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.4"/>',
     sheep:'<circle cx="32" cy="32" r="24" fill="#fbf4e2" stroke="#3a1a10" stroke-width="2"/>'+
       '<ellipse cx="32" cy="34" rx="12" ry="9" fill="#fff" stroke="#3a1a10" stroke-width="1.4"/>'+
       '<circle cx="24" cy="26" r="5" fill="#5a4334" stroke="#3a1a10" stroke-width="1.2"/>'+
@@ -138,7 +149,23 @@ function renderNeutrals(){
   if(G.keeps&&G.keeps.length)renderKeeps();
   else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
   if(G.ex&&G.ex.ci)renderCircus();
+  if(G.bl)renderHouses();
 }
+// little buildings (switch lb): the houses, towers and sheds on each tile, in its lower right corner, one beside the next
+const HOUSE_KIND={h:['house','House'],t:['minitower','Tower'],s:['shed','Shed']};
+function renderHouses(){
+  const ov=$('#ov');if(!ov||!G)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.bldg'))have[e._id]=e;
+  for(const k in G.bl){
+    const [x,y]=unkey(k);
+    (G.bl[k]||[]).slice(0,3).forEach((b,i)=>{
+      const id=k+'|'+i+'|'+b;let el=have[id];
+      if(!el){el=document.createElement('div');el.className='npc bldg';el.setAttribute('role','img');el.setAttribute('aria-label',HOUSE_KIND[b][1]);el.innerHTML=xpSvg(HOUSE_KIND[b][0]);el._id=id}
+      xpPlace(el,x*100+91-i*19,y*100+91,{});delete have[id];
+    });
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 // the circus box (ex.ci): the tent on the middle of its tile (no value shown), and the acrobats of each stack
 function renderCircus(){
   const ov=$('#ov');if(!ov||!G)return;
@@ -233,7 +260,7 @@ function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,side
 
 // ---------- the abbey box: the abbey tile, the reeve, the cart and the granaries ----------
 // a figure's piece in its player's colour (the reeve's coat, the cart's cover, the granary roof)
-function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster'}[k])+'</span>'}
+function xpPiece(k,seat){return '<span class="pc xpp" style="--c:'+PCOL[seat]+'">'+xpSvg({may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow',shadow:'shadow'}[k])+'</span>'}
 function xpClearSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove()}
 function xpGlowBtn(m,s,wx,wy,html,label,aria,onClick){
   const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[s]);
