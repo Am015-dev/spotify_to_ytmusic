@@ -37,12 +37,42 @@ const isRiver=t=>TT[t].V.length>0;
 // the garden is a feature only when the abbots play: without them its segment does not exist (old saves count on that)
 const TSEG0=TSEG.map(a=>a.filter(s=>s.ty!=='G'));const segsOf=t=>G&&G.ex.abb?TSEG[t]:TSEG0[t];
 const ring=t=>TT[t].mon||(TT[t].gar&&G.ex.abb);   // a tile that waits for eight neighbours
-const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster'};
+const FIGN={
+  f:'follower',
+  big:'champion',
+  bld:'mason',
+  pig:'hog',
+  abb:'abbot',
+  may:'reeve',
+  car:'cart',
+  brn:'granary',
+  shp:'shepherd',
+  shw:'showmaster',
+  };
 // the hills box (switch ex.hi): the sheep bag; 0 is the wolf. A shepherd draws one token at random when he is put down (see doShepherd).
 const SHEEP_BAG=[1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,0,0];
 const ROLE={C:'follower',R:'follower',M:'follower',F:'farmer',G:'abbot'};
 const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
-const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys',sp:'Bridges',hi:'Hills',ci:'Circus',sg:'Sieges',sk:'Camps',sh:'Shrines',fe:'Festival',cs:'Field signs',c2:'More field signs'};
+const SETN={
+  base:'Base game',
+  river:'River',
+  ic:'Taverns',
+  tb:'Merchants',
+  abb:'Abbots',
+  wy:'Wyrm',
+  kr:'Crown',
+  tw:'Towers',
+  ab:'Abbeys',
+  sp:'Bridges',
+  hi:'Hills',
+  ci:'Circus',
+  sg:'Sieges',
+  sk:'Camps',
+  sh:'Shrines',
+  fe:'Festival',
+  cs:'Field signs',
+  c2:'More field signs',
+  };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
@@ -803,10 +833,39 @@ function isLegal(m,s){
   return canPlace(G.cur.t,m.r,m.x,m.y)}return validMoves(s).some(x=>same(x,m))}
 function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==sideToAct()||!m||!isLegal(m,s))return {success:false,error:'illegal move '+JSON.stringify(m)};
   const before=G.cur;
-  switch(m.act){case 'place':doPlace(m);break;case 'fig':doFig(m);break;case 'abb':doAbbot();break;case 'skip':finishTurn();break;case 'wyrm':doWyrm(m);break;
-     case 'lady':doLady(m);break;case 'gate':doGate(m);break;case 'spr':doSpr(m);break;
-      case 'acro':doAcro(m);break;case 'pyr':doPyr(m);break;case 'capacro':doCapAcro(m);break;
-     case 'tower':doTower(m);break;case 'top':doTop(m);break;case 'cap':doCap(m);break;case 'captop':doCaptop(m);break;case 'nocap':doNocap(m);break;case 'buy':doBuy(m);break;case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}case 'abbey':doAbbey(m);break;case 'pass':abAdvance();break;case 'cart':doCart(m);break;case 'barn':doBarn(m);break;case 'bridge':doBridge(m);break;case 'esc':doEsc(m);break;case 'back':doBack(m);break;case 'keep':doKeep(m);break;case 'flock':doFlock(m);break;case 'sign':doSign(m);break;case 'sadd':doSadd(m);break;case 'stake':doStake(m);break;case 'spass':signAnswer();break;case 'pick':case 'bid':case 'nobid':case 'take':case 'sell':doBaz(m);break}
+  switch(m.act){
+    case 'place':doPlace(m);break;
+    case 'fig':doFig(m);break;
+    case 'abb':doAbbot();break;
+    case 'skip':finishTurn();break;
+    case 'wyrm':doWyrm(m);break;
+    case 'lady':doLady(m);break;
+    case 'gate':doGate(m);break;
+    case 'spr':doSpr(m);break;
+    case 'acro':doAcro(m);break;
+    case 'pyr':doPyr(m);break;
+    case 'capacro':doCapAcro(m);break;
+    case 'tower':doTower(m);break;
+    case 'top':doTop(m);break;
+    case 'cap':doCap(m);break;
+    case 'captop':doCaptop(m);break;
+    case 'nocap':doNocap(m);break;
+    case 'buy':doBuy(m);break;
+    case 'draw':{const c=G.cur;drawTurn(c.p,c.bonus);break}
+    case 'abbey':doAbbey(m);break;
+    case 'pass':abAdvance();break;
+    case 'cart':doCart(m);break;
+    case 'barn':doBarn(m);break;
+    case 'bridge':doBridge(m);break;
+    case 'esc':doEsc(m);break;
+    case 'back':doBack(m);break;
+    case 'keep':doKeep(m);break;
+    case 'flock':doFlock(m);break;
+    case 'sign':doSign(m);break;
+    case 'sadd':doSadd(m);break;
+    case 'stake':doStake(m);break;
+    case 'spass':signAnswer();break;
+    case 'pick':case 'bid':case 'nobid':case 'take':case 'sell':doBaz(m);break}
   UI.mv={p:s,m,k:before.k};
   if(typeof onMoveDone==='function')onMoveDone(m,s,before);
   if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
