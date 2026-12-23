@@ -40,7 +40,7 @@ const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : VAL
 const slugs = argv.filter((a, i) => !a.startsWith('--') && !(i && VAL.includes(argv[i - 1].slice(2)) && argv[i - 1].startsWith('--')));
 const TOUCHES = +opt('touches', 30), GAMES = +opt('games', 40), SEED = +opt('seed', 1), ONLY = opt('only'), PROBE = opt('probe');
 const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require(path.join(SRC, 'node_modules', 'playwright')); } })();
-const SIZES = { laptop: { far: 700, ctx: { viewport: { width: 2048, height: 1146 } } }, phone: { far: 362, ctx: { viewport: { width: 402, height: 724 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } } };
+const SIZES = { laptop: { far: 700, ctx: { viewport: { width: 2048, height: +process.env.LAPTOP_H || 1146 } } }, phone: { far: 362, ctx: { viewport: { width: 402, height: 724 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } } };
 const VERB = new RegExp('(^|[.:!?,;×·\\d]\\s*|\\b(to|then|or|and|now|may|can|must|please|just)\\s+)(bid|touch|tap|take|pick|play|choose|place|put|lay|pay|move|roll|throw|draw|build|buy|sell|keep|give|swap|cut|pass|end|start|go|drag|turn|use|answer|point|attack|fight|march|discard|spend|sow|set|drop|finish|continue|select|press|send|call|claim|collect|add|fill|store|skip|open|climb|rest|win|name|say|tell|guess|decide|stop|stay|leave|hold|defend|retreat|smash|heal|score|look|read|try|bring|carry|tuck|stitch|sew|fit|patch|raise|lower|recruit|muster|shut|hide|show|find|get|make|do)\\b', 'i');   // as an order: at the start of a sentence or after "now", "or", "to"; not "your 4 are cut"
 
 // is it an instruction? an order, a question with its answers as buttons, or a report with a button Continue
