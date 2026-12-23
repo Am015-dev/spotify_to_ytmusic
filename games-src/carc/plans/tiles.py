@@ -329,6 +329,15 @@ BE_CC|be|Two towns, a betting tent between them|1|CFCF|0 2||2367|bet=1
 BE_RRR|be|Three roads, a betting tent at the fork|1|FRRR||1 2 3|7012 34 56|bet=1
 BE_CCC|be|Town on three sides, a betting tent before it|1|CCFC|013||45|bet=1
 BE_CRF|be|Town edge, a straight road past a betting tent|1|CRFR|0|13|27 3456|bet=1
+R3_s|r3|A spring with a road that leads away|1|FVFR||3|7012 3456|riv=1 spring=1
+R3_IFI|r3|Straight river through the fields|2|FVFV|||7012 3456|riv=31
+R3_II|r3|River bend in the fields|3|FFVV|||701234 56|riv=32
+R3_CICI|r3|River between two towns|1|CVCV|0 2||27 36|riv=31
+R3_RIRI|r3|A road bridge over the river|1|RVRV||02|70 12 34 56|riv=31
+R3_RIIR|r3|River bend, a road bend across from it|1|RVVR||03|70 1256 34|riv=12
+R3_CcII|r3|River bend by a corner town|1|CCVV|01||47 56|riv=32
+R3_MII|r3|A priory in the river bend|1|FFVV|||701234 56|riv=32 mon=1
+R3_CIFI|r3|River past a town|1|CVFV|0||27 3456|riv=31
 '''
 out = []
 for l in T.strip().split('\n'):
@@ -364,7 +373,7 @@ for l in T.strip().split('\n'):
         assert k == (e[sd] in 'CR'), (i, 'side', sd)
         for q in (2*sd, 2*sd+1): assert sum(q in f['h'] for f in o['F']) == (e[sd] != 'C'), (i, 'half', q)
     out.append(o)
-want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0, 'wb': 0, 'wf': 19, 'sl': 12, 'da': 3, 'be': 10}; tot = {}
+want = {'wy': 30, 'kr': 5, 'tw': 18, 'ab': 12, 'sp': 12, 'hi': 18, 'ci': 20, 'sg': 4, 'sk': 6, 'sh': 5, 'fe': 10, 'cs': 6, 'c2': 6, 'pl': 6, 'fl': 8, 'fr': 8, 'go': 8, 'mg': 8, 'rb': 8, 'wr': 6, 'tu': 4, 'sc': 0, 'tr': 6, 'ri': 12, 'si': 12, 'lo': 12, 'mo': 6, 'm2': 6, 'r2': 12, 'cp': 0, 'wb': 0, 'wf': 19, 'sl': 12, 'da': 3, 'be': 10, 'r3': 12}; tot = {}
 for o in out: tot[o['set']] = tot.get(o['set'], 0) + o['c']
 assert tot == want, tot
 cnt = lambda k, s='wy': sum(o['c'] for o in out if o['set'] == s and k in o)

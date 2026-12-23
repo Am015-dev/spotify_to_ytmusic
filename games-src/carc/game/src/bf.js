@@ -39,6 +39,7 @@ const XPBOX=[
   {k:'m2',pic:'abbey2',n:'Pilgrim abbeys',t:'6 more abbeys. Works alone or with the great ones.',l:'Pilgrim abbeys'},
   {k:'tu',pic:'tunnel',n:'Tunnels',t:'4 tiles. Two of your tokens join two tunnel mouths.',l:'Tunnels'},
   {k:'r2',pic:'river2',n:'Second river',t:'12 tiles. A river that forks, with a fire hill at its end.',l:'Second river'},
+  {k:'r3',pic:'river2',n:'Third river',t:'12 more river tiles. A road leaves the spring.',l:'Third river'},
   {k:'gi',pic:'giftbox',n:'Gifts',t:'25 cards. Help a rival’s road or town and get a gift.',l:'Gifts'},
   {k:'pl',pic:'rat',n:'The fever',t:'6 outbreak tiles. The fever spreads by one tile each turn.',l:'Fever'},
   {k:'wf',pic:'wheel',n:'Wheel of luck',t:'A big wheel starts the map. 19 tiles make the hog walk.',l:'Wheel'},
@@ -496,11 +497,11 @@ function savedGame(){try{const g=JSON.parse(localStorage.getItem(SAVE));return g
 // the extras: every offered box is on from the first visit; a box not offered yet (h) stays off. The abbot belongs to today's base box.
 const XTRA=Object.fromEntries([['river','River'],['ic','Taverns'],['tb','Merchants'],...XPBOX.filter(q=>!q.r).map(q=>[q.k,q.l])]),XNOTYET=['ms'],XSTART=['sc','wr','cp','wf'],XDONE=Object.keys(XTRA).filter(k=>!XNOTYET.includes(k)&&!XSTART.includes(k)&&!XPBOX.some(q=>q.k===k&&q.h));   // XNOTYET: coverage.json still has open rows
 // boxes with a start of their own (XSTART) forbid the rivers and each other: the rivers are on by default; switching one on switches the others off
-function startPick(o,k){if(o[k]&&XSTART.includes(k))for(const q of ['river','r2',...XSTART])if(q!==k)o[q]=false;if(o[k]&&(k==='river'||k==='r2'))for(const q of XSTART)o[q]=false}
+function startPick(o,k){if(o[k]&&XSTART.includes(k))for(const q of ['river','r2','r3',...XSTART])if(q!==k)o[q]=false;if(k==='river'&&!o.river)o.r3=false;if(k==='r3'&&o.r3)o.river=true;if(o[k]&&(k==='river'||k==='r2'||k==='r3'))for(const q of XSTART)o[q]=false}
 const xOn=o=>Object.keys(XTRA).filter(k=>o[k]);
 const xLine=o=>{const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}: ${xOn(o).map(k=>XTRA[k]).join(', ')}`:'Base box only'};
 function setExtras(all){const o=UI.setup;for(const k in XTRA)o[k]=all&&XDONE.includes(k);setupSave()}
-function setupClamp(){const o=UI.setup,cap=o.ic?6:5;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
+function setupClamp(){const o=UI.setup,cap=o.ic?6:5;if(o.r3)o.river=true;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1?0:1,Math.min(cap-o.people,o.rivals))}
 function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;

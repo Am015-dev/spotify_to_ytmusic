@@ -92,6 +92,8 @@ function fairOf(d){if(!d.fair)return null;
   if(d.id==='SL_CC')return{kind:'band',x:50,y:50,r:17,rim:17,band:[46,0,54,100]};
   const c=FAIR_C[d.id]||[50,50];return{kind:'disc',x:c[0],y:c[1],r:17,rim:d.id==='SL_RRRR'?24:17}}
 const inBand=(x,y,b)=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];
+const BET_AT={BE_CcR:[80,80],BE_CcRp:[80,80],BE_CR:[22,36],BE_RFR:[30,24],BE_RR:[70,28],BE_C:[50,66],BE_CC:[22,50],BE_RRR:[50,22],BE_CCC:[50,86],BE_CRF:[70,76]};// the betting table's middle on each BE_ tile (a field, off roads and towns)
+const betFree=(x,y,b)=>!b||Math.hypot(x-b.x,y-b.y)>=15;// follower spots, houses and trees keep 15 from the betting table
 const fairFree=(x,y,f)=>!f||(f.kind==='disc'?Math.hypot(x-f.x,y-f.y)>=20:!(x>=f.band[0]-4&&x<=f.band[2]+4&&y>=f.band[1]-4&&y<=f.band[3]+4));// keeps follower spots and houses off the fair
 const rimTo=(A,f)=>{const dx=A[0]-f.x,dy=A[1]-f.y,L=Math.hypot(dx,dy)||1;return [f.x+dx/L*f.rim,f.y+dy/L*f.rim]};// a road from the edge ends at the rim of the fair's ground
 function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
@@ -100,6 +102,7 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   const segs=tileSegs(t),fix=GEO_FIX[d.id]||{};
   const nC=d.C.length,nR=d.R.length,nF=d.F.length;const ctx={capD:nC>1?24:26,c3D:30,bandT:32,bandB:68,cornerC:45};if(fix.bandB)ctx.bandB=fix.bandB;if(fix.bandT)ctx.bandT=fix.bandT;
   const g={towns:[],roads:[],rivers:[],ponds:[],islets:[],hubs:[],ring:ringOf(d),fair:fairOf(d),hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
+  if(d.bet)g.bet={x:BET_AT[d.id][0],y:BET_AT[d.id][1]};if(d.hall)g.hall={x:50,y:50};
   d.C.forEach((c,i)=>{const cc=Object.assign({},ctx);if(fix.cornerC)cc.cornerC=fix.cornerC[i]!=null?fix.cornerC[i]:ctx.cornerC;
          if(fix.shape&&fix.shape[i]){g.towns.push({seg:i,poly:fix.shape[i].poly,walls:fix.shape[i].walls});return}
      if(fix.poly&&fix.poly[i]){const walls=fix.poly[i];g.towns.push({seg:i,poly:walls.flat(),walls});return}
@@ -177,9 +180,9 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
     let best=null,bd=-1;for(let q=0;q<N*N;q++){if(!own(q))continue;const i=q%N,j=(q/N)|0;const v=D[q]-Math.hypot(i-N/2+.5,j-N/2+.5)*.05;if(v>bd){bd=v;best=[(i+.5)*100/N,(j+.5)*100/N]}}return best||[50,50]};
   segs.forEach((s,li)=>{let p;
     const cy=q=>((q/N|0)+.5)*100/N,cx=q=>(q%N+.5)*100/N;
-    if(s.ty==='C'){const T=(isOver&&li===1&&d.over!==1)||(d.over===1&&li===0),M=d.min&&g.mon;p=dist(q=>lab[q]===li&&(!T||cy(q)<30)&&(!M||Math.hypot(cx(q)-g.mon.x,cy(q)-g.mon.y)>=24)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=28)&&fairFree(cx(q),cy(q),g.fair))}
+    if(s.ty==='C'){const T=(isOver&&li===1&&d.over!==1)||(d.over===1&&li===0),M=d.min&&g.mon;p=g.hall?[22,78]:dist(q=>lab[q]===li&&(!T||cy(q)<30)&&(!M||Math.hypot(cx(q)-g.mon.x,cy(q)-g.mon.y)>=24)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=28)&&fairFree(cx(q),cy(q),g.fair)&&betFree(cx(q),cy(q),g.bet))}
     else if(s.ty==='R'){const R=g.roads.find(r=>r.seg===li);p=R.spotF!=null?along(R.pts,R.spotF):R.tunnel?along(R.pts,.6):along(R.pts,R.pts.length>2||r2len(R)>90?.5:.42)}
-    else if(s.ty==='F'){const c=g.fieldComp[li-nC-nR];const stubs=g.roads.filter(r=>r.tunnel||r.stub2).map(r=>[r.pts,r.stub2]);const near=q=>stubs.some(([a,b])=>dLine(cx(q),cy(q),a)<=9||dLine(cx(q),cy(q),b)<=9);const fsp=g.spots.filter((_,l)=>segs[l]&&segs[l].ty==='F'&&l<li);const apart=q=>fsp.every(p=>Math.hypot(p[0]-cx(q),p[1]-cy(q))>=14);p=c>=0?dist(q=>comp[q]===c&&!near(q)&&apart(q)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=20)&&fairFree(cx(q),cy(q),g.fair)):[50,50]}
+    else if(s.ty==='F'){const c=g.fieldComp[li-nC-nR];const stubs=g.roads.filter(r=>r.tunnel||r.stub2).map(r=>[r.pts,r.stub2]);const near=q=>stubs.some(([a,b])=>dLine(cx(q),cy(q),a)<=9||dLine(cx(q),cy(q),b)<=9);const fsp=g.spots.filter((_,l)=>segs[l]&&segs[l].ty==='F'&&l<li);const apart=q=>fsp.every(p=>Math.hypot(p[0]-cx(q),p[1]-cy(q))>=14);p=c>=0?dist(q=>comp[q]===c&&!near(q)&&apart(q)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=20)&&fairFree(cx(q),cy(q),g.fair)&&betFree(cx(q),cy(q),g.bet)):[50,50]}
     else if(s.ty==='G')p=g.gar=gardenSpot(g,segs);
     else p=[g.mon.x,g.mon.y+g.mon.r*.9];
     g.spots[li]=[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]});
@@ -223,14 +226,14 @@ function townRoofs(t,g,d,T,i){const N=GRID,sp=g.spots[i],c=d.C[i],o=[];let h=t*9
   const town=(x,y)=>x<0||y<0||x>=100||y>=100||g.lab[((y*N/100)|0)*N+((x*N/100)|0)]===T.seg,keep=[[sp[0],sp[1],11]];
   if(c.p)keep.push([sp[0]+13,sp[1]-10,15]);if(c.g)keep.push([sp[0]-12,sp[1]+8,13]);
   for(let gy=8;gy<100;gy+=13.5)for(let gx=9;gx<100;gx+=13.5){const x=gx+rnd()*4-2,y=gy+rnd()*4-2,a=rnd()<.5?0:90,w=9.5+rnd()*2.5;
-    if(x<6||y<6||x>94||y>94||!fairFree(x,y,g.fair)||keep.some(k=>Math.hypot(x-k[0],y-k[1])<k[2]))continue;let ok=true;for(let q=0;q<8&&ok;q++)ok=town(x+Math.cos(q*Math.PI/4)*7.5,y+Math.sin(q*Math.PI/4)*7.5);
+    if(x<6||y<6||x>94||y>94||!fairFree(x,y,g.fair)||!betFree(x,y,g.bet)||(g.hall&&Math.hypot(x-50,y-50)<26)||keep.some(k=>Math.hypot(x-k[0],y-k[1])<k[2]))continue;let ok=true;for(let q=0;q<8&&ok;q++)ok=town(x+Math.cos(q*Math.PI/4)*7.5,y+Math.sin(q*Math.PI/4)*7.5);
     if(ok)o.push(roof(x,y,w,8,a,ROOFS[(rnd()*3)|0]))}
   return o.join('')}
 function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   s+=`<rect width="100" height="100" fill="${TX('field',PAL.field)}"/>`;if(TEXSET.field)s+='<rect width="100" height="100" fill="#c9d67c" opacity=".38"/>';
   if(!TEXSET.field)s+=`<path d="M0 22H100M0 46H100M0 70H100M0 94H100" stroke="${PAL.field2}" stroke-width="6" opacity=".45"/>`;
   {let h=[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);for(let i=0;i<3;i++){h=(h*1664525+1013904223)>>>0;const x=9+h%82,y=9+(h>>>8)%82,r=3+(h>>>16)%3;   // a few trees on the grass (drawn first: roads, rivers and towns paint over them), so the field tiles are not one flat texture
-    s+=`<ellipse cx="${x+1.5}" cy="${y+r*.9}" rx="${r+1}" ry="${r*.5}" fill="#1c2a0e" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3f6b22"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.55}" fill="#5c8f33"/>`}}
+    if(betFree(x,y,g.bet))s+=`<ellipse cx="${x+1.5}" cy="${y+r*.9}" rx="${r+1}" ry="${r*.5}" fill="#1c2a0e" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3f6b22"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.55}" fill="#5c8f33"/>`}}
   for(const V of g.rivers)s+=`<path d="${lineD(V)}" stroke="${PAL.riverEdge}" stroke-width="19" fill="none" stroke-linecap="butt"/><path d="${lineD(V)}" stroke="${TX('river',PAL.river)}" stroke-width="14" fill="none"/>`;
   for(const p of g.ponds)s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${TX('lake',PAL.river)}" stroke="${PAL.riverEdge}" stroke-width="2.5"/>`;
   for(const I of g.islets)s+=`<circle cx="${I.x}" cy="${I.y}" r="${I.r}" fill="#8f8a80" stroke="#43200f" stroke-width="1"/><circle cx="${I.x-1.5}" cy="${I.y-1.5}" r="${(I.r*.45).toFixed(1)}" fill="#b9b0a2"/>`;
@@ -248,8 +251,10 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   for(const R of g.roads)if(R.arch)s+=`<g class="tun">${archSVG(R.arch)}</g>`;if(g.school)s+=schoolSVG(g.school.box,g.school.tower);
   for(const h of g.noHub?[]:g.hubs)s+=`<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${TX('hub','#e8d5ad')}" stroke="${PAL.roadEdge}" stroke-width="1.5"/><rect x="${h.x-4}" y="${h.y-4}" width="8" height="8" fill="${TX('roof',PAL.roof)}"/>`;
   if(g.mon&&d.shr)s+=altarSVG(g.mon);
+  else if(g.mon&&(d.id==='DA_RRRR'||d.id==='DA_RR'))s+=churchSVG(g.mon,d.id);
   else if(g.mon&&g.abbey)s+=abbeySVG(g.mon.x,g.mon.y);
   else if(g.mon)s+=`<circle cx="${g.mon.x}" cy="${g.mon.y}" r="${g.mon.r*1.75}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${roof(g.mon.x,g.mon.y,38,14,90,['#6f86a6','#4d6484'])}${roof(g.mon.x,g.mon.y-3,32,12,0,['#6f86a6','#4d6484'])}<rect x="${g.mon.x-7}" y="${g.mon.y-10}" width="14" height="14" fill="#f6ecd4" stroke="#43200f" stroke-width="1"/><path d="M${g.mon.x} ${g.mon.y-8}v10M${g.mon.x-4} ${g.mon.y-5}h8" stroke="#8e3a1c" stroke-width="2.4"/>`;
+  if(g.hall)s+=hallSVG();if(g.bet)s+=betSVG(g.bet.x,g.bet.y);if(d.lily||d.hall)s+=lilySVG(87,13);
   for(const I of g.inns)s+=`<ellipse cx="${I.x}" cy="${I.y}" rx="7" ry="5" fill="${PAL.river}"/>${roof(I.x+6,I.y-6,12,8,0,ROOFS[2])}`;
   d.C.forEach((c,i)=>{const sp=g.spots[i];if(c.cat)s+=`<path d="M${sp[0]-6} ${sp[1]+6}V${sp[1]-3}L${sp[0]} ${sp[1]-11}L${sp[0]+6} ${sp[1]-3}V${sp[1]+6}Z" fill="#f4ecdc" stroke="#6b4b2a"/>`;
      if(c.p){const bn=`<path d="M${sp[0]+7} ${sp[1]-17}h13v9l-6.5 5l-6.5-5z" fill="#23509f" stroke="#ffd76a" stroke-width="1.8"/><path d="M${sp[0]+13.5} ${sp[1]-15}v8M${sp[0]+10} ${sp[1]-12}h7" stroke="#ffd76a" stroke-width="1.7"/>`;s+=bn;if(c.p===2)s+=`<g transform="translate(-14 0)">${bn}</g>`}
@@ -324,6 +329,43 @@ function abbeySVG(x,y){const O='#43200f',W='#f6ecd4',AR=['#7f9fc2','#5b7ea6'];
   let walls='',roofs='';for(const [cx,cy,w,h] of B){walls+=wall(cx,cy,w,h);roofs+=roof(cx,cy,w,h,0,AR)}
   const ch=`<g transform="translate(${x} ${y}) scale(1.3)"><ellipse cx="2" cy="24" rx="22" ry="4" fill="#22150a" opacity=".3"/>${walls}<rect x="-7" y="-2" width="14" height="14" fill="#b7c98e" stroke="${O}" stroke-width=".9"/><circle cx="0" cy="5" r="2.4" fill="#4f7d34" stroke="${O}" stroke-width=".5"/>${roofs}<path d="M0 -11V-3M-3 -8H3" stroke="#8e3a1c" stroke-width="1.8" fill="none"/><circle cx="13" cy="-9.5" r="1.3" fill="#5a4a3a" stroke="${O}" stroke-width=".5"/></g>`;
   return `<g class="abbey"><circle cx="${x}" cy="${y}" r="${13*1.75*1.3}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/>${ch}</g>`}
+// the flag pictures: a modern hall in the middle of the town (40 x 24, hipped roof in four facets, glass front, stair)
+function hallSVG(){const O='#43200f',L='#6f9ab5';let s=`<g class="hall"><ellipse cx="53" cy="67" rx="23" ry="5" fill="#22150a" opacity=".3"/>`;
+  s+=`<rect x="30" y="62" width="40" height="4" fill="#bfe3f5" stroke="${O}" stroke-width=".8"/>`;for(let x=34;x<70;x+=4)s+=`<path d="M${x} 62.4V65.6" stroke="${L}" stroke-width=".4"/>`;
+  const F=(p,c)=>`<path d="${p}" fill="${c}" stroke="${O}" stroke-width=".8" stroke-linejoin="round"/>`;
+  s+=F('M30 38H70L62 50H38Z','#dfe3e6')+F('M30 62H70L62 50H38Z','#c4ccd2')+F('M30 38L38 50L30 62Z','#aab4bc')+F('M70 38L62 50L70 62Z','#eef1f3');
+  s+=`<path d="M38 50H62" stroke="${O}" stroke-width=".6"/>`;
+  s+=`<rect x="46" y="66" width="8" height="4" fill="#cfc7b8" stroke="${O}" stroke-width=".6"/><path d="M46 67.3H54M46 68.7H54" stroke="${O}" stroke-width=".4"/></g>`;return s}
+// the betting place: a round paved ground with stone joints, a wooden table under a blue and white striped awning, three coins on it
+function betSVG(x,y){const O='#43200f',J='#8a8070';let s=`<g class="bet"><ellipse cx="${x+2.5}" cy="${y+2.5}" rx="9.5" ry="9" fill="#22150a" opacity=".3"/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="9" fill="#b9b0a2" stroke="${O}" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="5.5" fill="none" stroke="${J}" stroke-width=".4"/>`;
+  let j='';for(let k=0;k<8;k++){const a=k*Math.PI/4;j+=`M${(x+Math.cos(a)*5.5).toFixed(1)} ${(y+Math.sin(a)*5.5).toFixed(1)}L${(x+Math.cos(a)*9).toFixed(1)} ${(y+Math.sin(a)*9).toFixed(1)}`}
+  s+=`<path d="${j}" stroke="${J}" stroke-width=".4"/>`;
+  s+=`<rect x="${x-6}" y="${y-1}" width="12" height="6" rx=".6" fill="#8a5a33" stroke="${O}" stroke-width=".8"/><rect x="${x-6}" y="${y+4}" width="12" height="1.6" fill="#5c3a1e"/>`;
+  for(let i=0;i<4;i++)s+=`<rect x="${x-7+i*3.5}" y="${y-6}" width="3.5" height="5" fill="${i%2?'#f6ead0':'#23509f'}" stroke="${O}" stroke-width=".5"/>`;
+  s+=`<rect x="${x-7}" y="${y-6}" width="14" height="5" fill="none" stroke="${O}" stroke-width=".6"/>`;
+  for(const [cx,cy] of [[x-2.5,y+2.2],[x+1,y+2.4],[x-.6,y+.9]])s+=`<circle cx="${cx}" cy="${cy}" r="1.4" fill="#f0c23c" stroke="${O}" stroke-width=".5"/>`;
+  return s+'</g>'}
+// the blue fleur-de-lis with a thin cream outline, 11 high (its middle at x,y)
+function lilySVG(x,y){const O='#f6ead0',B='#1f3f9a';return `<g class="lily"><ellipse cx="${x+1}" cy="${y+6}" rx="4" ry="1.2" fill="#22150a" opacity=".3"/>`+
+  `<path d="M${x} ${y-5.5}Q${x+2} ${y-2.5} ${x} ${y+1}Q${x-2} ${y-2.5} ${x} ${y-5.5}Z" fill="${B}" stroke="${O}" stroke-width=".6"/>`+
+  `<path d="M${x-.6} ${y-1.5}Q${x-4.6} ${y-2.2} ${x-3.6} ${y+2}Q${x-2} ${y+1} ${x} ${y+1}Z" fill="${B}" stroke="${O}" stroke-width=".6"/>`+
+  `<path d="M${x+.6} ${y-1.5}Q${x+4.6} ${y-2.2} ${x+3.6} ${y+2}Q${x+2} ${y+1} ${x} ${y+1}Z" fill="${B}" stroke="${O}" stroke-width=".6"/>`+
+  `<path d="M${x-3} ${y+3}Q${x} ${y+5.8} ${x+3} ${y+3}" fill="none" stroke="${B}" stroke-width="1.6"/></g>`}
+// the two church pictures on the priory's green yard: a round brick church with a grey dome (DA_RRRR), or a church with a turquoise roof and three golden domes (DA_RR)
+function churchSVG(m,id){const O='#43200f',x=m.x,y=m.y;let s=`<circle cx="${x}" cy="${y}" r="${m.r*1.75}" fill="${TX('mon','#d8e3a8')}" stroke="#8d7a55" stroke-width="2.4"/><g class="church">`;
+  if(id==='DA_RRRR'){s+=`<ellipse cx="${x+2.5}" cy="${y+2.5}" rx="12" ry="11" fill="#22150a" opacity=".3"/>`;
+    s+=`<circle cx="${x}" cy="${y}" r="12" fill="#b5533a" stroke="${O}" stroke-width=".9"/>`;
+    for(let k=0;k<8;k++){const a=k*Math.PI/4,px=x+Math.cos(a)*9.8,py=y+Math.sin(a)*9.8;s+=`<path d="M${(px-1).toFixed(1)} ${(py+1).toFixed(1)}V${py.toFixed(1)}A1 1 0 0 1 ${(px+1).toFixed(1)} ${py.toFixed(1)}V${(py+1).toFixed(1)}Z" fill="#3a2a1c"/>`}
+    s+=`<rect x="${x-3}" y="${y+10}" width="6" height="4.5" fill="#f6ead0" stroke="${O}" stroke-width=".6"/><rect x="${x-4}" y="${y+9.5}" width="8" height="2" fill="#8e3a1c" stroke="${O}" stroke-width=".5"/>`;
+    s+=`<circle cx="${x}" cy="${y}" r="8.5" fill="#8d8a80" stroke="${O}" stroke-width=".8"/>`;
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;s+=`<path d="M${x} ${y}L${(x+Math.cos(a)*8.5).toFixed(1)} ${(y+Math.sin(a)*8.5).toFixed(1)}" stroke="#6e6b62" stroke-width=".5"/>`}
+    s+=`<circle cx="${x}" cy="${y}" r="2.4" fill="#e6e2d4" stroke="${O}" stroke-width=".6"/>`}
+  else{s+=`<ellipse cx="${x+2}" cy="${y+8}" rx="18" ry="5" fill="#22150a" opacity=".3"/>`;
+    s+=`<rect x="${x-10}" y="${y-5}" width="20" height="11" fill="#f6ecd4" stroke="${O}" stroke-width=".9"/><rect x="${x-10}" y="${y+3}" width="20" height="3" fill="#b5533a" stroke="${O}" stroke-width=".5"/>`;
+    s+=roof(x,y-1,16,8,0,['#6fb4b9','#4f9aa0']);
+    for(const [tx,ty] of [[x-13,y+1],[x+13,y+1],[x,y-11]]){s+=`<rect x="${tx-4}" y="${ty-4}" width="8" height="8" fill="#f6ecd4" stroke="${O}" stroke-width=".7"/><circle cx="${tx}" cy="${ty}" r="3.6" fill="#e2b23a" stroke="${O}" stroke-width=".7"/><circle cx="${tx-1}" cy="${ty-1}" r="1.1" fill="#fff3b0"/>`}}
+  return s+'</g>'}
 // marks of the expansion tiles, painted like the priory, taverns and banners: dark #43200f outline, warm colours, soft shadow
 function markSVG(k,x,y,v){if(k==='vol'&&v==='s')return `<g transform="translate(${x} ${y}) scale(.55) translate(${-x} ${-y})">${markSVG0(k,x,y,v)}</g>`;if(!MARK_BOX[k])return markSVG0(k,x,y,v);const [cx,cy]=MARK_BOX[k];return `<g transform="translate(${x} ${y}) scale(1.35) translate(${-(x+cx)} ${-(y+cy)})">${markSVG0(k,x,y,v)}</g>`}
 function markSVG0(k,x,y,v){const sh=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#22150a" opacity=".3"/>`;const O='#43200f';
