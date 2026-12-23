@@ -95,6 +95,7 @@ const SETN={
   lo:'Lookouts',
   tu:'Tunnels',
   gi:'Gifts',
+  pl:'Fever',
   };
 const GOODS=['wine','grain','cloth'];
 // the gift cards (switch gi): five of each kind; 'synod', 'sweep' and 'lie' are not offered yet (see giftMoves)
@@ -155,6 +156,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
   const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
   if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(r2?rp.length+1:ex.river?river.length+2:scOn?3:1);
+  if(ex.pl){G.stack=fevBag(main,rp?rp.length:ex.river?river.length+1:0);G.fv={src:{},off:[],flea:{},left:18}}   // the fever (switch pl): see the fever block (the river and the lake are drawn first)
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(r2){G.rstack=rp;place(r2s,0,0,0);G.rvs=[{x:0,y:0,d:TT[r2s].V[0][0],lt:0}];G.rv=G.rvs[0];lg('The second river rises at its spring. The fork comes first. Each river tile must continue an open end. A river tile may not touch the other branch.','big')}
@@ -268,7 +270,7 @@ function doPlace(m){const c=G.cur,p=P(c.p),t=c.t;const wasRv=isRiver(t)&&G.rv&&!
   // a bridge with the placement: on a neighbour it comes first (the new tile is not linked to it yet); on the new tile right after place()
   const bk=m.b?m.b[0]:null,onNb=bk!==null&&bk!==key(m.x,m.y);
   if(onNb)doBridge({k:bk,a:m.b[1]});
-  place(t,m.r,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';
+  place(t,m.r,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';if(G.fv&&TT[t].fev)fevLaid(c.k);
   if(G.ex.wr)roseLaid(t,m.r,m.x,m.y,c.p);
   if(m.b&&!onNb)doBridge({k:bk,a:m.b[1]});
   if(G.wyr&&TT[t].vol){G.wyr.at=c.k;if(G.wyr.aside.length){G.stack=shuffle(G.stack.concat(G.wyr.aside));G.wyr.aside=[]}lg('The wyrm wakes on the fire hill.','big');fx('wyrm',c.k)}
@@ -307,7 +309,7 @@ function preFig(){const c=G.cur;
   if(robAsk())return;
   figStep()}
 // the figure step: asked after the questions above; no figure to place ends the turn
-function figStep(){const c=G.cur;G.step='fig';if(!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
+function figStep(){const c=G.cur;G.step='fig';if(fevNew()||!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
 // the gold step (switch go): the bars sit on tiles; G.gold[key]=bars there, G.goldLeft=bars still in the supply
 function goldCands(k){return ciNine(k).filter(q=>q!==k&&G.tiles[q])}
 function goldPut(k){G.gold[k]=(G.gold[k]||0)+1;G.goldLeft--}
@@ -576,7 +578,7 @@ function crownCheck(F,p){const K=G.kr;if(!K)return;
     if(first||ch){lg(`${P(p).nm} takes the crown: a town of ${F.tiles.length} tiles.`,'good');fx('crown',{p,k:'crown'})}}
   if(F.ty==='R'&&F.tiles.length>K.os){const first=K.outlaw==null;const ch=K.outlaw!==p;K.outlaw=p;K.os=F.tiles.length;
     if(first||ch){lg(`${P(p).nm} takes the outlaw: a road of ${F.tiles.length} tiles.`,'good');fx('crown',{p,k:'outlaw'})}}}
-function finishTurn(){if(secondFig())return;if(ferryDue())return;if(moveDue())return;if(fruitDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
+function finishTurn(){if(secondFig())return;if(fleaDue())return;if(ferryDue())return;if(moveDue())return;if(fruitDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
  
   if(G.wyr&&c.k&&TT[G.tiles[c.k].t].wyr&&G.wyr.at!=null&&!c.walked){c.walked=1;G.wyr.mv={seen:[G.wyr.at],left:6,p:c.p};if(wyrmDirs().length){G.step='wyrm';lg('The wyrm is loose. Six steps.','big');return}G.wyr.mv=null}
   // the hills box: the shepherd's flock. Once a turn, after the figure step: a seat whose shepherd (put down before this turn) stands in a field the new tile touches is asked to draw again or drive home
@@ -589,8 +591,35 @@ function finishTurn(){if(secondFig())return;if(ferryDue())return;if(moveDue())re
   // a finished two-tile town may be covered by a keep first (one question per entry, see doKeep)
   if(c.keepQ&&c.keepQ.length){G.step='keep';return}
   afterKeeps()}
+// ---------- the fever (switch pl, part 1) ----------
+// G.fv={src:{key:n},off:[],flea:{key:1},left}: a fever tile laid gets the next outbreak number n (its outbreak is active); no figure goes on it in its turn.
+// From the next turn on, once a turn before the scoring: a flea goes on a tile beside an active region (outbreak tiles and flea tiles joined to them side by side).
+// A flea sends the figures of every seat on its tile home (as the wyrm does, see doWyrm); keeps and granaries stay. Left 0: no flea (part 2 moves them).
+// the bag: no fever tile among the first 17 draws (the river tiles are drawn first, so the bag top holds 17 minus them); the fever tiles are mixed into the rest
+function fevBag(main,nRiver){const fv=main.filter(t=>TT[t].fev),rest=shuffle(main.filter(t=>!TT[t].fev)),top=Math.max(0,17-nRiver);return rest.slice(0,top).concat(shuffle(fv.concat(rest.slice(top))))}
+function fevNew(){const c=G.cur;return !!(G.fv&&c&&c.k&&G.fv.src[c.k]!=null)}   // the fever tile laid this turn: no figure step, no flea, no shadow
+function fevLaid(k){const n=Object.keys(G.fv.src).length+1;G.fv.src[k]=n;lg(`A fever outbreak starts on “${TT[G.tiles[k].t].n}”.`,'bad')}
+// the flea tiles: each tile beside the active region (the outbreak tiles and the flea tiles joined to them), with no flea and no fever tile
+function fevCands(){const F=G.fv,reg=Object.keys(F.src),seen=new Set(reg),o=[];
+  for(let i=0;i<reg.length;i++){const [x,y]=unkey(reg[i]);for(let s=0;s<4;s++){const n=key(x+DX[s],y+DY[s]),T=G.tiles[n];if(!T||seen.has(n))continue;seen.add(n);
+    if(F.flea[n]){reg.push(n);continue}
+    if(!TT[T.t].fev)o.push({act:'flea',k:n})}}
+  return o}
+function fleaDue(){const c=G.cur;if(!G.fv||c.fleaDone||!c.k)return false;c.fleaDone=1;   // asked once a turn
+  if(G.fv.left<=0||fevNew()||!fevCands().length)return false;
+  G.step='flea';lg(`${P(c.p).nm} must put a fever flea on a tile beside an outbreak.`,'bad');return true}
+function doFlea(m){const k=m.k,F=G.fv;F.flea[k]=1;F.left--;F.just=k;
+  const fs=G.figs.filter(f=>G.sk[f.s]===k&&f.k!=='brn'),t=G.tow&&G.tow[k]&&G.tow[k].f,hit=G.spr&&G.spr.id&&fs.some(f=>f.s+f.k+f.p===G.spr.id);
+  lg(`A fever flea lands on “${TT[G.tiles[k].t].n}”.`,'bad');
+  if(fs.length){lg(`The flea sends home the figures of ${[...new Set(fs.map(f=>P(f.p).nm))].join(', ')}.`,'bad');sendHome(fs);if(hit)G.spr.id=null}
+  if(t){G.tow[k].f=null;P(t.p).sup[t.k]++;lg(`The flea sends the ${FIGN[t.k]} home from the tower top.`,'bad')}
+  if(acrOn(k).length){for(const s of acrOn(k))P(s).sup.f++;G.acr[k]=[];lg('The flea sends the acrobats home.','bad')}
+  finishTurn()}
+function fevInv(v){const F=G.fv,n=Object.keys(F.flea).length;if(n+F.left!==18)v.push('fleas and left are not 18');
+  for(const k in F.flea){const T=G.tiles[k];if(!T)v.push('flea off the map');else if(TT[T.t].fev)v.push('flea on a fever tile')}
+  const j=F.just;if(j!=null&&(G.figs.some(f=>G.sk[f.s]===j&&f.k!=='brn')||(G.tow&&G.tow[j]&&G.tow[j].f)))v.push('figure on the tile that just got a flea '+j)}
 // the shadow helper (switch ex.ph): a second follower for the same turn, once the turn's first figure is down (or none). Returns true when the seat acts once more.
-function secondFig(){const c=G.cur;if(!(G.ex.ph&&c.k&&!c.ph&&!c.lady&&P(c.p).sup.ph>0)||(c.figPlaced&&c.figPlaced.k==='ph'))return false;
+function secondFig(){const c=G.cur;if(!(G.ex.ph&&c.k&&!c.ph&&!c.lady&&!fevNew()&&P(c.p).sup.ph>0)||(c.figPlaced&&c.figPlaced.k==='ph'))return false;
   c.ph=1;if(figMoves(c.p).some(x=>x.act==='fig'||x.act==='gate')){G.step='fig';return true}return false}
 // the shadow's places: a free segment of the new tile (the normal rule for a follower), a gate when the first figure did not use it, or skip
 function phMoves(pi,T,o){const c=G.cur,p=P(pi),nf=G.rules&&G.rules.nofield;if(p.sup.ph<=0)return;
@@ -1187,6 +1216,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='keep')return [{act:'keep',yes:1},{act:'keep',yes:0}];if(G.step==='baz')return bazMoves();
   if(G.step==='sign')return signMoves(s);
   if(G.step==='flock')return [{act:'flock',go:1},{act:'flock',go:0}];
+  if(G.step==='flea')return fevCands();
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
   if(G.step==='msg1'){const o=[],seen=new Set();for(const f of m1Own(G.cur.p)){const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'msg1',s:f.s,k:f.k})}}return o}
   if(G.step==='ferry')return ferryMoves();
@@ -1204,7 +1234,7 @@ function isLegal(m,s){
   if(m.b)return bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).some(q=>q.x===m.x&&q.y===m.y&&q.r===m.r&&q.b[0]===m.b[0]&&q.b[1]===m.b[1]);
   return canPlace(G.cur.t,m.r,m.x,m.y)}return validMoves(s).some(x=>same(x,m))}
 function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==sideToAct()||!m||!isLegal(m,s))return {success:false,error:'illegal move '+JSON.stringify(m)};
-  const before=G.cur;
+  const before=G.cur;if(G.fv)G.fv.just=null;   // the tile that just got a flea is named only for the move that put it
   switch(m.act){
     case 'place':doPlace(m);break;
     case 'fig':doFig(m);break;
@@ -1214,6 +1244,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'abb':doAbbot();break;
     case 'skip':finishTurn();break;
     case 'wyrm':doWyrm(m);break;
+    case 'flea':doFlea(m);break;
     case 'lady':doLady(m);break;
     case 'gate':doGate(m);break;
     case 'spr':doSpr(m);break;
@@ -1398,8 +1429,8 @@ function doGtwo(m){const c=G.cur,p=P(c.p),keep=c.two[m.i],other=c.two[1-m.i];c.t
 // figures of player pi that are on a tower top or held as prisoners (they are not on the map)
 function heldOff(pi,k){let n=0;if(G.cur&&G.cur.carts)for(const q of G.cur.carts)if(q.p===pi&&q.k===k)n++;if(k==='f')for(const q in G.acr||{})n+=G.acr[q].filter(s=>s===pi).length;for(const K of G.keeps||[])if(K.k&&K.p===pi&&K.k===k)n++;if(!G.tow)return n;for(const q in G.tow){const f=G.tow[q].f;if(f&&f.p===pi&&f.k===k)n++}for(const r of G.pl)for(const q of r.pris||[])if(q.p===pi&&q.k===k)n++;return n}
 // steps that come before the scoring of the turn: a road or town closed by the new tile is still unscored in them
-const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit'];
-function checkInvariants(){const v=[];if(!G)return v;
+const OPENSTEP=['fig','wyrm','cap','flock','gold','land','mage','rob','ferry','fmove','fruit','flea'];
+function checkInvariants(){const v=[];if(!G)return v;if(G.fv)fevInv(v);
   // every tile counted exactly once
   const HOLD={place:1,gcash:1,gtwo:2};const inHand=G.cur?HOLD[G.step]||0:0;const n=G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+G.order.length+G.disc.length+inHand+bazHeld().length+(G.under?G.under.length:0);if(n!==G.total)v.push(`tiles ${n} != ${G.total}`);
   // tower floors: the players' floors and the floors on the towers add up to the start
