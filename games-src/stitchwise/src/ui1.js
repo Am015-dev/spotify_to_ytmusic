@@ -29,18 +29,24 @@ function later(ms, f) { var q = UI.seq; return setTimeout(function () { if (q ==
 function isHuman(s) { return UI.mode === 'hot' ? true : s === 0; }
 function viewSeat() { if (!G) return 0; if (UI.mode === 'hot') { if (UI.peek >= 0) return UI.peek; var w = swWho(G); return w < 0 ? 0 : w; } return 0; } /* my quilt never gives its spot to the rival's */
 function isLap() { var l = innerWidth >= 1024 && innerWidth > innerHeight; document.documentElement.classList.toggle('lap', l); return l; }
-function oppQuilt(seat, cs) { if (G.solo && seat === 1) return XT.panel(UI.wide ? Math.max(300, 9 * cs + 30) : innerWidth - 20, UI.wide ? Math.max(6, Math.round(cs / 4.5)) : 0); var sv = UI.cs, q; UI.cs = cs; q = quiltEl(seat, 'opp'); UI.cs = sv; q.removeAttribute('id'); q.className = 'oppq'; q.style.setProperty('--cs', cs + 'px'); q.style.backgroundImage = 'none'; q.setAttribute('data-a', 'strip'); q.setAttribute('data-seat', seat); q.setAttribute('role', 'button'); q.setAttribute('aria-label', nameOf(seat) + ' quilt, tap to enlarge'); var e = h('div.oppwrap', h('span', seat === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(seat) + '\u2019s quilt'), q); if (FAB) FAB.opp(e, seat, cs); return e; }
+function oppQuilt(seat, cs) { if (G.solo && seat === 1) return XT.panel(UI.wide ? Math.max(300, 9 * cs + 30) : innerWidth - 20, isLap() ? Math.max(6, Math.round(cs / 4.5)) : 0); var sv = UI.cs, q; UI.cs = cs; q = quiltEl(seat, 'opp'); UI.cs = sv; q.removeAttribute('id'); q.className = 'oppq'; q.style.setProperty('--cs', cs + 'px'); q.style.backgroundImage = 'none'; q.setAttribute('data-a', 'strip'); q.setAttribute('data-seat', seat); q.setAttribute('role', 'button'); q.setAttribute('aria-label', nameOf(seat) + ' quilt, tap to enlarge'); var e = h('div.oppwrap', h('span', seat === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(seat) + '\u2019s quilt'), q); if (FAB) FAB.opp(e, seat, cs); return e; }
 function nameOf(s) { return UI.names[s] || (s === 0 ? 'You' : 'Computer'); }
 function lvlOf(s) { return UI.mode === 'hot' ? 'human' : (UI.camp ? UI.camp.opponent.aiLevel : UI.lvl); }
 // ---------- layout (board sized to the space the shell leaves)
+// the table has its own layout for big screens: the shell's enlarger (gx-wide.js) rests while it shows, else the ways would grow again; the title keeps it
+function ownSize() { var de = document.documentElement; if (de.getAttribute('data-gx-wide') === 'off') return; de.setAttribute('data-gx-wide', 'off'); if (window.GXW && GXW.z !== 1) GXW.eval(); }
+// one block for one move: my quilt, beside it one column (patches and Advance, then Rotate and Flip in the same place), the line under the quilt; Sew it on stands at the patch itself (drawGhost). Track and rival stay outside the block.
 function layout() {
-  document.documentElement.classList.toggle('sm', innerHeight < 700); var de = document.documentElement, ph = innerWidth <= 600 && innerHeight > innerWidth; de.classList.toggle('ph', ph); /* R2: phone portrait, the quilt is the hero */
-  de.classList.toggle('swplace', ph && !!G && !G.over && isHuman(swWho(G)) && (UI.sel >= 0 || !!G.pend) && UI.peek < 0); var lap = isLap(), b = GX.boardSize(), W = b.w, H = b.h, wide = lap || W > H * 1.12 && W >= 600; UI.wide = wide; var bd = $('#bd'); bd.classList.toggle('wide', wide);
-  var cs;
-  var fr = artHas('quilt-frame') ? (wide ? 20 : 8) : 0; if (wide) cs = Math.floor(Math.min((H - 20 - 12 - fr - (lap ? 26 : 0)) / 9, (W * (lap ? 0.42 : 0.55) - fr) / 9)); else cs = Math.floor(Math.min((W - 16 - 10 - fr) / 9, (H - 12 - 46 - 56 - 22 - 26 - (innerHeight < 800 ? -12 : 60) - fr) / 9)); /* W484: room for the track header */
-  var mn = innerHeight < 520 ? 13 : 18; cs = Math.max(mn, Math.min(lap ? 84 : 72, cs)); if (!wide && UI.csFit) cs = Math.max(mn, Math.min(UI.csFit, Math.floor((W - 16 - 10 - fr) / 9))); if (FAB) cs = FAB.cell(cs, lap); document.documentElement.style.setProperty('--cs', cs + 'px'); UI.cs = cs;
-  var tw = wide ? Math.max(190, Math.min(520, W - 9 * cs - 70)) : Math.min(W - 16, 560); var tr = $('#track'); if (tr) tr.style.width = tw + 'px';
+  var de = document.documentElement, ph = innerWidth <= 600 && innerHeight > innerWidth, lap = isLap(), b = GX.boardSize(), W = b.w, H = b.h, wide = lap || W > H * 1.12 && W >= 600, low = wide && innerHeight < 520; UI.wide = wide; UI.low = low;
+  de.classList.toggle('sm', innerHeight < 700); de.classList.toggle('ph', ph); de.classList.toggle('low', low); $('#bd').classList.toggle('wide', wide);
+  var gl = $('#goalline').offsetHeight, fr = ph ? 18 : 30, dw = lap ? Math.max(224, Math.round(innerWidth / 9.1)) : low ? 162 : ph ? 84 : 170, say = lap ? 56 : low ? 42 : 56, foot = (low ? 0 : lap && W > 1700 ? 92 : 52) + (gl ? gl + 6 : 0), cs;
+  if (wide) cs = Math.min((H - say - foot - 30 - fr) / 9, (W * .57 - dw - fr) / 9, lap ? Math.max(58, innerWidth / 34) : 72);   // the block stays within one look: no way in it over a third of the screen
+  else cs = Math.min((W - 22 - dw - fr) / 9, (H - say - foot - 90 - fr - (ph ? H > 600 ? 100 : 0 : 270)) / 9, ph ? 28 : 72);   // phone: 28 px squares, so no way from a card to the far corner is over half a screen
+  cs = Math.max(13, Math.floor(cs)); UI.cs = cs; var q = 9 * cs + fr, sw = wide ? W - q - dw - (lap ? 84 : 40) : W - 16; UI.duo = lap && sw >= 940;
+  UI.ocs = lap ? Math.round(cs * (UI.duo ? .9 : .55)) : Math.round(cs * .5);
+  [['--cs', cs], ['--dw', dw], ['--dh', wide ? q : q + say], ['--qw', q], ['--tw', Math.min(UI.duo ? sw - 9 * UI.ocs - 80 : sw, UI.duo ? 940 : 560)]].forEach(function (a) { de.style.setProperty(a[0], a[1] + 'px'); });
 }
+function shopBox(n) { return UI.low ? [52, 46, 14] : trPhone() ? [68, n > 3 ? 14 : 24, 16] : isLap() ? [UI.duo ? Math.round(innerWidth / 24) : 84, n > 3 ? 70 : 92, 34] : [80, 80, 26]; }   // room for the picture of a patch on its card: width, height, biggest square
 // ---------- quilt
 function patchBoxes(board) { var bx = {}; for (var i = 0; i < 81; i++) { var p = board[i]; if (p < 0 || p > 98) continue; var x = i % 9, y = (i / 9) | 0, b = bx[p] || (bx[p] = [9, 9, 0, 0]); if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; } return bx; }
 function quiltEl(seat, cls) {
@@ -126,21 +132,22 @@ function trackInfo() {
   return 'Gold spot (income) in ' + (nb == null ? '-' : nb - pos) + ' \u00B7 free patch in ' + (nl == null ? '-' : nl - pos);
 }
 // ---------- render everything
-function render(fit) {
-  if (!G) return; if (!fit) UI.csFit = 0; var lap = isLap(), nc = UI.newCells; var svNew = fit ? null : Object.assign({}, UI.newCells); renderDock(); layout(); var vs = viewSeat(), os = 1 - vs, qc = $('#qcol'), sd = $('#side'); qc.innerHTML = ''; sd.innerHTML = '';
-  var q = quiltEl(vs, 'me'); UI.newCells = {}; var theirs = UI.mode !== 'hot' && vs !== 0; var qf = h('div.qframe' + (theirs ? '.theirs' : '')); if (artBg(qf, 'quilt-frame')) { qf.style.backgroundSize = '100% 100%'; qf.classList.add('art'); }
+function oppPlace(sd, os) { // the rival's quilt is always on the table, as large as the room beside or under my block allows
+  var cs = UI.ocs, used = 0; $$('#side > *').forEach(function (e) { used += e.offsetHeight + 8; }); var room = $('#bd').clientHeight - (UI.wide ? 0 : sd.offsetTop) - (UI.duo ? 0 : used) - (UI.wide ? 16 : 6), solo = G.solo && os === 1; if (!UI.wide && solo) { sd.appendChild(oppQuilt(os, 16)); return; }
+  cs = Math.min(cs, Math.floor((room - (isLap() ? 160 : UI.wide ? 48 : trPhone() ? 30 : 84)) / 9)); if (cs >= (UI.wide ? 7 : 9)) sd.appendChild(oppQuilt(os, cs)); }
+function render() {
+  if (!G) return; var nc = UI.newCells; var gl = $('#goalline'); gl.hidden = !UI.camp || !UI.camp.goal.text; if (!gl.hidden) gl.textContent = UI.camp.goal.text; /* a stop without a rule has no line */
+  ownSize(); isLap(); layout(); renderDock(); var lap = isLap(), vs = viewSeat(), os = 1 - vs, qc = $('#qcol'), sd = $('#side'); qc.innerHTML = ''; sd.innerHTML = '';
+  var q = quiltEl(vs, 'me'), theirs = UI.mode !== 'hot' && vs !== 0; var qf = h('div.qframe' + (theirs ? '.theirs' : '')); if (artBg(qf, 'quilt-frame')) { qf.style.backgroundSize = '100% 100%'; qf.classList.add('art'); }
   var fsn = UI.frameSeat; UI.frameSeat = vs; if (fsn !== undefined && fsn !== vs) UI.frameT0 = Date.now(); /* the frame slides in once per seat change; later renders resume the same slide, never replay it */
   var fel = UI.frameT0 ? Date.now() - UI.frameT0 : 1e9; if (fel < 450) { qf.classList.add(vs === 0 ? 'slide-bot' : 'slide-top'); qf.style.animationDelay = (-fel) + 'ms'; }
-  artBg($('#board'), 'bg-table');
-  var ps = UI.peek >= 0 && UI.mode !== 'hot' ? 0 : vs, pills = h('div#pills', strip(ps), strip(1 - ps)), sbar = scoreBar();
-  qf.appendChild(q); var bch = $('#barchips'); if (bch) { bch.innerHTML = ''; bch.appendChild(pills); } var ph0 = h('div#phase' + (theirs ? '.theirs' : isHuman(swWho(G)) && UI.peek < 0 && !G.over ? '.me' : ''), theirs ? nameOf(vs) + '\u2019s quilt' : phaseText() + (trPhone() && !T2 && !G.over && UI.peek < 0 && UI.mode !== 'hot' && isHuman(swWho(G)) && G.inc[0] ? ' \u00B7 income +' + G.inc[0] : '')); qc.appendChild(ph0); if (UI.wide) { qc.appendChild(qf); if (hintsOn()) sd.appendChild(sbar); } else { qc.appendChild(qf); }
-  sd.appendChild(trackHead()); var tr = renderTrack(); sd.appendChild(tr);
-  if (UI.wide && (lap || !hintsOn())) { var mcs = lap ? Math.round(UI.cs * .65) : Math.max(14, Math.min(30, Math.floor(((innerHeight - 330) / 9)))), svn = UI.newCells; UI.newCells = nc; sd.appendChild(oppQuilt(os, mcs)); UI.newCells = svn; } if (UI.wide && !lap && hintsOn()) { sd.appendChild(h('div#tinfo', trackInfo())); var om = h('button.oppmini', { type: 'button', 'data-a': 'strip', 'data-seat': os, 'aria-label': nameOf(os) + ' quilt, tap to enlarge' }, thumb(os), h('span', h('b', os === 0 && UI.mode !== 'hot' ? 'Your quilt' : nameOf(os) + '\u2019s quilt'), h('small', swScore(G, os).empty + ' empty squares \u00B7 score now ' + swScore(G, os).total))); sd.appendChild(om); } placeTokens(); markLanding();
-  if (!fit && !UI.wide) { try { var bdE = $('#bd'), top = bdE.getBoundingClientRect().top, low = 0; Array.prototype.forEach.call(bdE.querySelectorAll('#qcol > *, #side > *'), function (e) { var r = e.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom - top); }); /* R2: fit the quilt to the real free height, measured */
-    var nc = UI.cs + Math.floor((Math.min(bdE.clientHeight, $('#board').clientHeight - 4) - low - 6) / 9); if (low && nc !== UI.cs) { UI.csFit = Math.max(innerHeight < 520 ? 13 : 18, nc); UI.newCells = svNew; return render(true); } } catch (e) { } }
+  artBg($('#board'), 'bg-table'); qf.appendChild(q); qc.appendChild(qf);
+  var ps = UI.peek >= 0 && UI.mode !== 'hot' ? 0 : vs, bch = $('#barchips'); if (bch) { bch.innerHTML = ''; bch.appendChild(h('div#pills', strip(ps), strip(1 - ps))); }
+  var pb = $('#phasebox'); pb.innerHTML = ''; pb.appendChild(h('div#phase' + (theirs ? '.theirs' : isHuman(swWho(G)) && UI.peek < 0 && !G.over ? '.me' : ''), phaseText()));
+  sd.className = UI.duo ? 'duo' : ''; if (UI.wide && hintsOn()) sd.appendChild(scoreBar()); var tr = renderTrack(); sd.appendChild(h('div#trbox', trackHead(), tr));
+  nextStrip(); UI.newCells = nc; oppPlace(sd, os); UI.newCells = {}; placeTokens(); markLanding();
   drawGhost();
   var bp = $('#barprompt'); if (bp) bp.textContent = G.over ? 'Game over' : UI.peek >= 0 ? nameOf(UI.peek) + ' is stitching' : (isHuman(swWho(G)) ? (UI.mode === 'hot' ? nameOf(swWho(G)) + ' to play' : 'Your turn') : nameOf(swWho(G)) + ' is stitching');
-  var gl = $('#goalline'); if (gl) { gl.hidden = !UI.camp || !UI.camp.goal.text; /* a stop without a rule has no line: the quilt gets the room */ if (UI.camp && UI.camp.goal.text) gl.textContent = UI.camp.goal.text; }
   try { if (typeof coachRender === 'function') coachRender(); } catch (e) { }
   try { if (typeof hlpRefresh === 'function') hlpRefresh(); } catch (e) { }
   JY.bag(); placeRest();
@@ -181,22 +188,21 @@ function rateMove(m) { // compare the human's move with the best value on offer 
   var d = best.v - mine.v, verdict = d <= 1 ? 'good' : d <= 4 ? 'okay' : 'poor';
   return 'Last turn: ' + verdict + ' (' + sgn(mine.v) + ').' + (d <= 1 ? ' Best value on offer.' : ' Best was ' + best.name + ' (' + sgn(best.v) + ').'); }
 function renderDock() {
-  var s = UI.peek >= 0 ? UI.peek : swWho(G), hum = !G.over && isHuman(s) && !(UI.peek >= 0), off = swOffer(G), box = $('#offers'), oh = box.offsetHeight, pr = $('#prompt'), ac = $('#acts'), dt = $('#detail'), dh = $('.gx-dt');
-  box.classList.toggle('four', off.length > 3); box.innerHTML = ''; box.style.height = box.style.boxSizing = ''; ac.innerHTML = ''; dt.innerHTML = ''; swComp(false); box.classList.toggle('placing', !UI.wide && UI.sel >= 0 && hum); pr.classList.toggle('rv-cap', !G.over && !hum && UI.mode !== 'hot');
+  var s = UI.peek >= 0 ? UI.peek : swWho(G), hum = !G.over && isHuman(s) && !(UI.peek >= 0), off = swOffer(G), box = $('#offers'), pr = $('#prompt'), ac = $('#acts'), dt = $('#detail'), dh = $('#why'), room = shopBox(off.length);
+  box.classList.toggle('four', off.length > 3); box.innerHTML = ''; ac.innerHTML = ''; dt.innerHTML = ''; box.classList.toggle('placing', UI.sel >= 0 && hum); pr.classList.toggle('rv-cap', !G.over && !hum && UI.mode !== 'hot');
   off.forEach(function (pid, k) {
     var p = swPriced(G, s, PATCHES[pid]), aff = hum && !G.pend && G.btn[s] >= p.cost, fits = hum && !G.pend && swPlacements(G.board[s], p).length > 0, why = !hum ? '' : G.pend ? '' : !fits ? 'no room' : !aff ? 'need ' + (p.cost - G.btn[s]) + ' more' : '';
     var can = hum && !G.pend && aff && fits, val = hintsOn() && hum && !G.pend && aff && fits ? patchValue(s, pid).net : null;
     var b = h('button.offer' + (UI.sel === k ? '.sel' : '') + (hum && !G.pend && (!aff || !fits) ? '.no.cant' : '') + (!hum ? '.no' : '') + (can && UI.sel < 0 && (!T2 || t2OfferOk(k)) ? '.can' : '') + (UI.sel >= 0 && UI.sel !== k ? '.dim' : ''), { type: 'button', 'data-a': 'offer', 'data-k': k, 'data-why': why, 'aria-disabled': hum && !G.pend && (!aff || !fits) ? 'true' : null, 'aria-label': p.name + ': cost ' + p.cost + ' buttons, time ' + p.time + ', earns ' + p.inc + ' per button spot, ' + p.n + ' squares' });
     if (artHas('ui-offer-card')) { artBg(b, 'ui-offer-card'); b.style.backgroundImage = 'linear-gradient(#fffaf0e6,#fffaf0e6),' + b.style.backgroundImage; b.style.backgroundSize = 'cover'; }
-    if (val != null) b.dataset.val = val; b.appendChild(h('span.onm', p.name)); var bb = bbox(p.cells), sm = document.documentElement.classList.contains('sm'), wd = innerWidth >= 1024; var ph = !sm && !wd && !UI.wide; /* W484: phone portrait: big pieces (box ~100x72, cells up to 26px, tap target is the whole card) */ b.appendChild(patchShape(pid, '', ph ? Math.max(11, Math.min(20, Math.floor(84 / (bb[0] + 1)), Math.floor(36 / (bb[1] + 1)))) : Math.max(9, Math.min(sm ? 12 : wd ? 30 : 18, Math.floor((sm ? 60 : wd ? 170 : 96) / bb[0]), Math.floor((sm ? 44 : wd ? 96 : 40) / bb[1]))))); b.appendChild(h('div.meta.ofx', { html: offerFacts(p) })); box.appendChild(b);
+    if (val != null) b.dataset.val = val; b.appendChild(h('span.onm', p.name)); var bb = bbox(p.cells); b.appendChild(patchShape(pid, '', Math.max(7, Math.min(room[2], Math.floor(room[0] / bb[0]), Math.floor(room[1] / bb[1]))))); b.appendChild(h('div.meta.ofx', { html: offerFacts(p) })); box.appendChild(b);
   });
+  if (!G.over && off.length) { var nt = h('span.ntok', { title: 'The spool: only the ' + off.length + ' patches after it are for sale', 'aria-label': 'Spool. The ' + off.length + ' patches after it are for sale' }, h('i')); box.insertBefore(nt, box.firstChild); if (FAB) FAB.marker(nt); }
   if (FAB) FAB.offers(); var vs = $$('.offer[data-val]', box); if (vs.length) { var bst = vs.reduce(function (a, b) { return +b.dataset.val > +a.dataset.val ? b : a; }); bst.appendChild(h('span.badge', 'Best ' + sgn(+bst.dataset.val))); }
   if (!off.length) box.appendChild(h('div', 'No patches left.'));
-  if (UI.rvShow && UI.peek > 0 && !UI.wide && !G.over) { box.innerHTML = ''; box.style.display = ''; var rh = Math.min(144, Math.max(96, oh)); /* 144 = the phone shop's height */ box.style.boxSizing = 'border-box'; box.style.height = rh + 'px'; box.appendChild(oppQuilt(UI.peek, Math.floor((rh - 30) / 9))); /* same height as the shop, so my quilt never resizes */ dh.textContent = nameOf(UI.peek) + '\u2019s move'; pr.textContent = UI.rest ? '' : UI.cap; return; } /* phone: the rival's patch lands where the shop is */
   if (G.over) { pr.textContent = 'The fair is over.'; dh.textContent = 'Result'; ac.appendChild(h('button.btn.go', { type: 'button', 'data-a': 'result' }, 'See the result')); return; }
-  pr.classList.remove('w484q'); dh.textContent = hum && !G.pend && UI.sel >= 0 && !UI.coach ? 'Drag it on your quilt. Red stripes = no room.' : hum && !G.pend && UI.sel < 0 && !UI.coach ? 'Goal: fill your quilt. Most points wins.' : turnTracker(s); /* W484: the goal in plain words on your turn */
-  if (G.pend) { pr.textContent = hum ? 'Free 1×1 patch! Tap any empty square on your quilt' : nameOf(s) + ' sews a free 1×1 patch'; if (hum) { box.style.display = 'none'; dt.textContent = T2 ? 'You passed a leather space. Sew the 1×1 patch into the single square gap.' : 'You passed a leather space on the track. The 1×1 patch is yours, sew it anywhere.'; } return; }
-  box.style.display = '';
+  dh.textContent = hum && !G.pend && !UI.coach ? (UI.sel >= 0 ? '' : 'Goal: fill your quilt. Most points wins.') : turnTracker(s); /* W484: the goal in plain words on your turn */
+  if (G.pend) { pr.textContent = hum ? 'Free 1×1 patch! Tap any empty square on your quilt' : nameOf(s) + ' sews a free 1×1 patch'; box.innerHTML = ''; box.appendChild(h('div.leacard', { html: leaIc() + '<b>Free 1\u00D71</b>' })); if (hum) dh.textContent = ''; return; }
   if (!hum) { pr.textContent = UI.cap || (nameOf(s) + ' is thinking…'); if (!UI.fast) pr.appendChild(h('small.skipn', ' Tap to skip')); return; }
   if (UI.sel >= 0) {
     var pid = off[UI.sel], p = PATCHES[pid], ok = ghostOk(), pv = patchValue(s, pid), gc = ok ? (curCells() || []).map(function (c) { return (UI.gy + c[1]) * 9 + UI.gx + c[0]; }) : [];
@@ -204,24 +210,19 @@ function renderDock() {
     dt.innerHTML = '<b>' + sgn(pv.pts) + '</b> for ' + pv.sq + ' squares \u00B7 <b>\u2212' + pv.cost + '</b> cost \u00B7 <b>+' + pv.incv + '</b> income \u00B7 time ' + p.time; if ((!UI.wide && UI.camp) || !hintsOn()) dt.innerHTML = '';
     ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'rot', 'aria-label': 'Rotate' }, h('span', { html: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg>' }), 'Rotate'));
     if (!(G.rule && G.rule.noflip)) ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'flip', 'aria-label': 'Flip' }, h('span', { html: '<svg viewBox="0 0 24 24"><path d="M12 3v18M8 7L3 12l5 5zM16 7l5 5-5 5z"/></svg>' }), 'Flip'));
-    ac.appendChild(h('button.btn.go.grow', { type: 'button', 'data-a': 'sew', disabled: ok ? null : 'disabled' }, 'Sew it on'));
-    ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'cancel', 'aria-label': 'Cancel' }, 'Cancel'));
     if (UI.hints && !UI.coach && !T2) ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'spot' }, 'Show a good spot'));
+    ac.appendChild(h('button.btn.alt.sm.wide', { type: 'button', 'data-a': 'cancel' }, 'Put back'));
   } else {
     var nCan = off.filter(function (pid) { var q = PATCHES[pid]; return G.btn[s] >= q.cost && swPlacements(G.board[s], q).length > 0; }).length;
     var fitOff = off.filter(function (pid) { return swPlacements(G.board[s], PATCHES[pid]).length > 0; }), needN = fitOff.length ? Math.min.apply(null, fitOff.map(function (pid) { return PATCHES[pid].cost - G.btn[s]; })) : 0; /* the real reason: short of buttons, or nothing fits the quilt */
     var noBuy = fitOff.length ? 'Need ' + needN + ' more button' + (needN === 1 ? '' : 's') + ': tap Advance' : 'Nothing fits: tap Advance';
-    pr.textContent = !nCan ? noBuy : !G.owned[s].length ? 'Tap a glowing patch to buy it' : UI.news ? UI.news : UI.again ? UI.again : 'Tap a glowing patch, or tap Advance'; pr.classList.toggle('w484q', !!nCan && !!G.owned[s].length && !UI.news && !UI.again && !UI.coach && !UI.wide); /* W484: phone hides the routine line after turn 1 (the glow says it) */
+    pr.textContent = !nCan ? noBuy : !G.owned[s].length ? 'Tap a glowing patch to buy it' : UI.news ? UI.news : UI.again ? UI.again : 'Tap a glowing patch, or tap Advance';
     var st = swAdvSteps(G, s), o = nameOf(1 - s);
+    if (UI.hints && !UI.coach) ac.appendChild(h('button.btn.alt.sm.wide', { type: 'button', 'data-a': 'whatdo' }, 'What should I do?'));
     ac.appendChild(h('button.btn.adv.grow', { type: 'button', 'data-a': 'adv', title: 'Move your token just ahead of ' + o + ' and take ' + st + ' button' + (st === 1 ? '' : 's') }, 'Advance +' + st + ' button' + (st === 1 ? '' : 's')));
     dt.textContent = hintsOn() && (UI.wide || !UI.camp) ? UI.rate || trackInfo() : '';
-    if (UI.hints && !UI.coach) ac.appendChild(h('button.btn.alt.sm', { type: 'button', 'data-a': 'whatdo' }, 'What should I do?'));
   }
-  try { ringStrip(); } catch (e) { console.error(e); }   // W491: the whole ring, clockwise from the spool
-  swComp(hum && !G.pend && UI.sel < 0 && ac.children.length === 1) /* R16: the tutorial gets the same compact phone dock (Advance in the header row) as the real game */;
 }
-/* R7: phone portrait (375x667, 390x844): Advance moves up into the dock header row so the quilt gets that height back */
-function swComp(on) { var de = document.documentElement; on = !!on && !UI.wide && innerWidth <= 600 && innerHeight > innerWidth; de.classList.toggle('swcomp', on); var pr = $('#prompt'); if (on && pr && pr.textContent === 'Tap a glowing patch, or tap Advance') pr.textContent = 'Tap a glowing patch, or'; if (on && pr && /: tap Advance$/.test(pr.textContent)) pr.textContent = pr.textContent.replace(/: tap Advance$/, ' \u2192'); }
 
 // score drawer: every number's why, on tap only
 function showScoreDrawer() {
@@ -240,6 +241,9 @@ function showGoal() { // one card before turn 1 in Play: the aim in one sentence
   UI.goal = true; clearTimeout(UI.tm.ai); UI.seq++; var ov = h('div#goalcard.ov', { role: 'dialog', 'aria-label': 'Goal' }), c = h('div.gcard');
   c.appendChild(h('h2', 'Win with the most points when time runs out.'));
   var ul = h('ul'); ['Score = your buttons, minus 2 for each empty square.', 'Cover squares with patches. Buttons pay for them.', 'Fill a 7\u00D77 block first: +7 points.'].concat(XT.goal()).forEach(function (t, i) { var li = h('li', t); if (i === 2 && typeof bonusTileHtml === 'function') li.insertAdjacentHTML('afterbegin', bonusTileHtml()); ul.appendChild(li); }); c.appendChild(ul);
-  var b = h('button.btn.go.grow', { type: 'button', 'data-a': 'goalok' }, 'Start'); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov);
+  var b = h('button.btn.go.grow', { type: 'button', 'data-a': 'goalok' }, 'Start'); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); goalOn();
+}
+function goalOn() { // laptop: the goal card lies on my quilt, also after the table has settled
+  var c = $('#goalcard .gcard'), q = $('.qframe'); if (!c) return; if (q) { var r = q.getBoundingClientRect(); c.style.setProperty('--qx', r.left + 15 + 'px'); c.style.setProperty('--qy', r.top + r.height / 2 + 'px'); } requestAnimationFrame(goalOn);
 }
 function closeGoal() { var g = $('#goalcard'); if (g) g.remove(); UI.goal = false; schedule(); }

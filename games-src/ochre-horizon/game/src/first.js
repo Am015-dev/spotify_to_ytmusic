@@ -28,7 +28,7 @@ function fgLine() {
   if (st === 2) t = once('planet', 'Projects raise the planet: +1 rating is a point and 1 credit each harvest.') || canGreen() && once('green', 'You have 8 plants: tap them for a greenery, it makes oxygen.') || canHeat() && once('heat', 'You have 8 heat: tap it to warm the planet one step.') || OH.cities(0) && once('city', 'Your city scores 1 point for each greenery beside it.');
   if (st === 3) t = Object.keys(G.milestones).length < 3 && once('goals', 'Goals are first come, first served: 8 credits for 5 points.') || OH.actionSources(0).length && once('acts', 'A card with a red arrow works once each generation.') || G.acts === 0 && once('prizes', 'A prize gives 5 points to whoever leads it at the end.');
   if (st === 4) t = once('all', 'The planet needs ' + OHAI.left(G) + ' more steps. Then the points count.');
-  if (t) { var r = { prod: '#hand .card.can', planet: L.wide ? '#proj' : '#sp', green: '.well.plant', heat: '.well.heat', goals: L.wide ? '#goals' : '#sg', acts: L.wide ? '#mine .mini' : '#me' }[UI.tell]; if (r) setTimeout(function () { ringOn(r); }, 30); }
+  if (t) { var r = { prod: '#hand .card.can', planet: L.wide ? '#proj' : '#sp', green: '.well.plant', heat: '.well.heat', goals: L.wide ? '#goals' : '#sg', acts: L.wide ? '#right .mini' : '#me' }[UI.tell]; if (r) setTimeout(function () { ringOn(r); }, 30); }
   return t;
 }
 function fgAim() {   // the first words on the table: how I win and where points come from (playbook 2.3b)

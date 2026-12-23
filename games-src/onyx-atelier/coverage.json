@@ -593,7 +593,7 @@
    "id": "x2",
    "name": "The Glassworks",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "on by default",
    "items": [
     {
      "what": "Glass tokens (new purple token kind)",

@@ -131,7 +131,7 @@ html.bf-wide .bf-chs{grid-template-columns:repeat(5,36px)}
 .bf-ch{position:relative;display:block;width:var(--chd,24px);height:var(--chd,24px);border-radius:50%;background:#fffaf0;box-shadow:0 0 0 2px #c99a3e,0 2px 4px rgba(0,0,0,.4);transition:opacity .2s}
 html.bf-wide .bf-ch{width:36px;height:36px}
 .bf-ch svg{width:100%;height:100%;display:block}
-.bf-ch i{position:absolute;right:-5px;top:-5px;font:900 9px/1 var(--ff);font-style:normal;color:#fff;background:#c0392b;border-radius:6px;padding:1px 2px;box-shadow:0 0 0 1px #fff}
+.bf-ch i{position:absolute;right:-5px;top:-5px;font:900 13px/1 var(--ff);font-style:normal;color:#fff;background:#c0392b;border-radius:6px;padding:1px 2px;box-shadow:0 0 0 1px #fff}
 .bf-ch.off{opacity:.25}
 .bf-chip .bf-chm{position:absolute;top:1px;right:5px;width:15px;height:15px;border-radius:50%;flex:none;display:block;background:#fffaf0;box-shadow:0 0 0 2px #c99a3e;overflow:visible}.bf-chip.hm{position:relative}.bf-chip.hm .bf-sc{margin-top:14px}
 .bf-chip .bf-chm svg{width:100%;height:100%;display:block}
@@ -267,12 +267,12 @@ function bfTurn(t){BF.say=t;try{bfDraw()}catch(e){}}   // the instruction line a
 const BF_TIPS={nofit:'Red ✗ colours fit no rack.',slide:'Leftovers slid to the middle.',tiling:'Each full rack sends one tile to the wall!',chain:'Touching tiles score more!',
   floor:'Extra tiles break: minus points.',sun:'☀ is the start tile: −1 on your floor, but you go first next round.',bonus:'Full column +7 at the end!',
      end:'A full wall row ends the game.',keep:'Unfinished racks wait for next round.',
-   b_keep:'Walled kiln: what you leave stays there.', b_share:'Sharing kiln: you send the rest left or right.', b_chip:'A ×2 chip doubles one tile. Once a game!', b_glassx2:'Tiles on ×2 spaces score double.', b_glassbonus:'Printed spaces take only their own colour.', b_extra:'The +1 kiln holds one tile more.', b_pull:'This gold kiln pulled tiles from its neighbours.', b_spare:'Take from the 0 kiln: next floor tile is free.', b_mix:'Mixed kiln: you get one of each colour.', b_big:'The big kiln opens last.'};
+   b_keep:'Walled kiln: what you leave stays there.', b_share:'Sharing kiln: you send the rest left or right.', b_chip:'A ×2 chip doubles one tile. Once a game!', b_glassx2:'Tiles on ×2 spaces score double.', b_glassbonus:'Printed spaces take only their own colour.', b_extra:'The +1 kiln holds one tile more.', b_pull:'This gold kiln pulled tiles from its neighbours.', b_spare:'Take from the 0 kiln: next floor tile is free.', b_mix:'Mixed kiln: you get one of each colour.', b_big:'The big kiln opens last.', b_prism:'A Prism tile stands for any colour.'};
 // the one new extra-box tip to show now (glass side first, then the first kiln kind present with tiles and an unseen tip)
-function bfNewTip(){if(G.ex.glass){const k='b_glass'+G.ex.glass;return bfTipSeen(k)?null:k}if(!G.fk)return null;for(const w of ['keep','share','extra','pull','spare','mix','big']){const has=G.fk.some((k,i)=>k&&(w==='pull'?k.slice(0,4)==='pull':k===w)&&G.fac[i]&&G.fac[i].length);if(has&&!bfTipSeen('b_'+w))return 'b_'+w}return null}
+function bfNewTip(){if(G.ex.prism&&!bfTipSeen('b_prism')&&G.fac.some(k=>k.includes(PRISM)))return 'b_prism';if(G.ex.glass){const k='b_glass'+G.ex.glass;return bfTipSeen(k)?null:k}if(!G.fk)return null;for(const w of ['keep','share','extra','pull','spare','mix','big']){const has=G.fk.some((k,i)=>k&&(w==='pull'?k.slice(0,4)==='pull':k===w)&&G.fac[i]&&G.fac[i].length);if(has&&!bfTipSeen('b_'+w))return 'b_'+w}return null}
 function bfTipSeen(k){try{return (localStorage.getItem('sgz_tips')||'').split(',').includes(k)}catch(e){return false}}
 function bfTipMark(k){try{const a=(localStorage.getItem('sgz_tips')||'').split(',').filter(Boolean);if(!a.includes(k)){a.push(k);localStorage.setItem('sgz_tips',a.join(','))}}catch(e){}}
-function bfTip(k,force){if(UI.tut)return;if(!force&&(!UI.coach||(typeof GXH!=='undefined'&&!GXH.enabled())||bfTipSeen(k)))return;if(BF.seen['tip_'+k])return;BF.seen['tip_'+k]=1;if(!force)bfTipMark(k);BF.tip=BF_TIPS[k];bfHintSet();
+function bfTip(k,force){if(UI.tut)return;if(!force&&((!UI.coach&&!k.startsWith('b_'))||(typeof GXH!=='undefined'&&!GXH.enabled())||bfTipSeen(k)))return;if(BF.seen['tip_'+k])return;BF.seen['tip_'+k]=1;if(!force)bfTipMark(k);BF.tip=BF_TIPS[k];bfHintSet();
   clearTimeout(BF.tipT);BF.tipT=setTimeout(()=>{BF.tip=null;bfHintSet()},bfReadMs(BF.tip))}
 function bfHintSet(){if(!BF.hint||!BF.disp||!G)return;BF.hint.innerHTML=bfHintHTML(BF.disp,BF.busy?null:me());if(typeof hlpAfter==='function')hlpAfter()}
 // ---------- the engine's events go into a queue; each is played on the board in turn ----------

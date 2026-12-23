@@ -64,6 +64,7 @@ A patron taken by crowns is not replaced; one taken through the workshop card is
 - A workshop card bought this turn (not public): works at the end of the same turn.
 - Jewel bonuses lower a workshop card ("bought like a jewel"); gold stands for glass in a cost and in an ability: same reading in a public summary and in a second fan implementation.
 - The first patron (keep a jewel) must keep one if there is room; "up to" powers may stop early.
+- Refill: only with an empty space on the board. In the base game a full board always means an empty bag; with this box 4 tokens stay in the bag, so the test is needed (`canRefill`).
 - One extra turn at a time: the Night lamp is not offered when another turn is already won.
 - Numbers checked again in second sources: 4 glass, 17 cards, 8 + 4 patrons, 3 cards on show, 29 tokens, 7 cards that lower gem costs, both 9-point/9-crown wins. The cost of each workshop card: one list only.
 
