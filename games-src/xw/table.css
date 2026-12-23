@@ -252,3 +252,4 @@ html.bf-wide #bfdial{left:calc(16.5% + 8px)}
 html.bf-wide #bfbtns{flex-wrap:wrap}
 /* phone: the dial's line stands over the middle of its moves, as near to Set as to them */
 html.bf:not(.bf-wide) #bfdial .dwd{text-align:center}
+html.bf:not(.bf-wide) #bfdial{bottom:calc(14px + var(--sab,0px))}html.bf:not(.bf-wide) #bfdial .dface{row-gap:3px}
