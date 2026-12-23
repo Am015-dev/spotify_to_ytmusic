@@ -74,13 +74,12 @@ function titleEl() {
   const sv = hasSave();
   return h('div.ttl', bg, h('div.ttl-in',
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Kaiten Kitchen')),
-    h('p.tag', 'You are Mina, a hungry diner. Most points wins.'), h('button.exbtn', { 'data-a': 'play', type: 'button' }, soyLine() + ' Change'),
+    h('p.tag', 'You are Mina, a hungry diner. Most points wins. ' + soyLine()),
     h('ol.menuboard', { 'aria-label': 'How a meal goes' }, h('li', h('b', '1'), 'Pick one dish'), h('li', h('b', '2'), 'Pass your hand'), h('li', h('b', '3'), 'Most points wins')),
     h('div.tbtns',
       firstTime() ? fgBtn('tbtn' + (sv ? '' : '.go')) : null,
       sv ? h('button.tbtn.go', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Resume'), h('span', (si => si ? 'your meal, round ' + si.round + ' of ' + D.rounds + ' · ' + si.np + ' diners' : 'your saved meal')(saveInfo()))) : null,
-      !lsGet('kk_seen') && !sv ? h('button.tbtn', { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'the full game, two easy chefs' + (soyWanted() ? ', with Dipping Bowls' : '')))   // the very first visit: one tap, no setup
-        : h('button.tbtn' + (sv || firstTime() ? '' : '.go'), { 'data-a': 'play', type: 'button' }, h('b', sv ? 'New game' : 'Play'), h('span', 'choose your rivals' + (soyWanted() ? ', with Dipping Bowls' : ', base box only'))),
+      h('button.tbtn' + (sv || firstTime() ? '' : '.go'), { 'data-a': 'play', type: 'button' }, h('b', sv ? 'New game' : 'Play'), h('span', 'choose your rivals' + (soyWanted() ? ', with Dipping Bowls' : ', base box only'))),
       h('button.tbtn.story', { 'data-a': 'story', type: 'button' }, h('b', 'Journey'), h('span', campLine())),
       h('button.tbtn', { 'data-a': 'online', type: 'button' }, h('b', 'Online'), h('span', 'with friends, free')))));
 }
