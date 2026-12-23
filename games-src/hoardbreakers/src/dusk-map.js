@@ -18,7 +18,7 @@ const cottage=(x,y,k,col)=>G(x,y,0,p([[-46,0],[-46,-52],[46,-52],[46,0]],c.kraft
 const castle=(x,y,k)=>G(x,y,0,p([[-250,40],[-210,-20],[-120,-60],[-20,-84],[110,-70],[210,-18],[270,40]],c.plumd,TORN+up(3))
   +p([[-150,-50],[-150,-190],[-126,-190],[-126,-250],[-98,-310],[-70,-250],[-70,-210],[-20,-210],[-20,-330],[16,-408],[52,-330],[52,-190],[96,-190],[96,-270],[122,-326],[148,-270],[148,-150],[176,-150],[176,-40]],c.night,f(16,-408,16,-50)+up(4))+[[-98,-318,c.wine],[16,-416,c.wine],[122,-334,c.wine]].map(z=>L(`M${z[0]} ${z[1]+14}V${z[1]-34}`,c.kraft,4)+p([[z[0],z[1]-34],[z[0]+34,z[1]-25],[z[0],z[1]-14]],z[2],up(2))).join('')
   +[[-98,-236,1.2,1],[16,-320,1.4,1],[16,-250,1.2,0],[122,-248,1.2,1],[-116,-130,1.1,1],[-60,-140,1.1,0],[-20,-130,1.1,1],[70,-120,1.1,1],[124,-110,1.1,0]].map(z=>win(z[0],z[1],z[2],z[3])).join('')+p([[-8,-56],[-8,-96],[16,-118],[40,-96],[40,-56]],c.bark,f(16,-118,16,-56)+up(2)),k);
-const map=(w,h)=>{const K=h>w?'tall':'wide',[W,H,pt]=AT[K],T=K==='tall';return draw('duskmap-'+K,W,H,{clip:1},()=>{const r=rng(57),ids=HBD.B.STOPS.filter(k=>pt[k]),x0=T?W*.5:W*.5;
+const drawEve=(w,h)=>{const K=h>w?'tall':'wide',[W,H,pt]=AT[K],T=K==='tall';return draw('duskmap-'+K,W,H,{clip:1},()=>{const r=rng(57),ids=HBD.B.STOPS.filter(k=>pt[k]),x0=T?W*.5:W*.5;
   let s=R(0,0,W,H,'#463c6e')+[[0,'#2c2f5e'],[.12,'#3a3568'],[.24,'#54407a'],[.36,'#7a4f86'],[.46,'#a5647c']].map((z,i)=>p([[-20,H*z[0]*(T?.62:1)],...[...Array(9)].map((_,j)=>[W*j/8,H*z[0]*(T?.62:1)+Math.sin(j*1.7+i)*18]),[W+20,H*z[0]*(T?.62:1)],[W+20,H],[-20,H]],z[1],TORN+up(2))).join('');
   for(let i=0;i<(T?22:40);i++)s+=spark(r()*W,r()*H*(T?.2:.34),3+r()*5,'#f3e4c6');
   const mx=T?W*.8:W*.84,my=T?150:170;s+=`<circle cx="${mx}" cy="${my}" r="${T?190:250}" fill="${glow('#f8da86',60)}"/>`+e(mx,my,T?64:84,T?64:84,c.butter).replace('/>',up(3)+'/>')+e(mx-24,my-16,15,12,c.gold)+e(mx+26,my+20,11,9,c.gold)+[[-150,30,1.6],[-90,-50,1.1],[70,80,1.2]].map(z=>bat(mx+z[0],my+z[1],z[2])).join('');
@@ -28,5 +28,5 @@ const map=(w,h)=>{const K=h>w?'tall':'wide',[W,H,pt]=AT[K],T=K==='tall';return d
   for(let i=1;i<road.length;i++){const a=road[i-1],d=road[i],n=Math.round(Math.hypot(d[0]-a[0],d[1]-a[1])/34),an=Math.atan2(d[1]-a[1],d[0]-a[0])*57.3;for(let j=1;j<n;j++){const t=j/n;s+=G(a[0]+(d[0]-a[0])*t+Math.sin(t*6.3)*16,a[1]+(d[1]-a[1])*t+Math.sin(t*3.14)*(T?0:34),an,R(-9,-19,17,38,j%2?'#b98a58':'#a3764a',2))}}
   s+=(T?[[120,1790,1.1,c.wine],[320,1830,1.2,c.teal],[520,1800,1.1,c.violet],[700,1846,1.2,c.wine]]:[[120,1010,1.2,c.wine],[300,1050,1.3,c.teal],[560,1040,1.2,c.violet],[1040,1050,1.3,c.wine],[1470,1050,1.2,c.teal]]).map(z=>cottage(z[0],z[1],z[2],z[3])).join('');
   ids.forEach(k=>{const q=pt[k],sc=T?.94:.98;s+=G(q[0],q[1]+96*sc,0,SC[k](),sc)});return s})};
-Object.assign(HB2,{duskmap:map,duskPLACES:PL});
+Object.assign(HB2,{duskmap:drawEve,duskPLACES:PL});
 })(window);
