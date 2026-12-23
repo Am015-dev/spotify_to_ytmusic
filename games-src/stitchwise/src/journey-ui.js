@@ -144,12 +144,12 @@ window.JY = JY;
 // ---------- step 5: the tool in my bag, and the saved journey game (wraps the page's functions; ES5)
 (function () {
   'use strict';
-  // the tool in my bag lies beside the quilt (on the laptop beside Advance's row): shown on my turn, dim when it cannot be used now
+  // the tool in my bag lies beside the quilt (under it, before the next patches): shown on my turn, dim when it cannot be used now
   JY.bag = function () { // called at the end of render (ui1)
     var old = $('#jytool'); if (old) old.remove();
     if (!G || G.over || !UI.camp || !G.tool || !G.tool[0] || UI.sel >= 0 || G.pend || !isHuman(swWho(G)) || UI.peek >= 0) return;
     var id = G.tool[0], it = JOURNEY.tools.filter(function (x) { return x.id === id; })[0];
-    $('#bd').appendChild(h('button#jytool' + (swToolOk(G, 0) ? '' : '.dim'), { type: 'button', 'data-a': 'jytool', 'data-tool': id, 'aria-label': it.name, 'aria-disabled': swToolOk(G, 0) ? null : 'true' }, h('img', { src: CLOTH.url(it.art, 40), alt: '' }), h('span', it.name.split(' ').pop())));
+    $(UI.low ? '#side' : '#foot').insertBefore(h('button#jytool' + (swToolOk(G, 0) ? '' : '.dim'), { type: 'button', 'data-a': 'jytool', 'data-tool': id, 'aria-label': it.name, 'aria-disabled': swToolOk(G, 0) ? null : 'true' }, h('img', { src: CLOTH.url(it.art, 40), alt: '' }), h('span', it.name.split(' ').pop())), $('.upchip'));
   };
 
   // the tool card: name, its one sentence, Use it, Not now

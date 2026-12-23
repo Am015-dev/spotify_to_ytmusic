@@ -24,7 +24,7 @@ function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');
 // ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
 function showAI(m,s){UI.aiFly=true;
   const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
-  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep','pick','bid','nobid','take','sell'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
 function aiPlace(m,s,end){const t=G.cur.t;showCap(s,m.b?`${who(s)} lays a ${tileWord(t)} tile and a bridge.`:`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
   const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
@@ -37,6 +37,7 @@ function aiFig(m,s,end){const k=G.cur.k,ty=TSEG[G.tiles[k].t][m.l].ty,[wx,wy]=sp
 // ---------- what the move caused: each score, then the followers going home, then the next turn ----------
 function showSteps(ev,mv){const L=[];
   if(mv&&mv.m.act==='place'&&!P(mv.p).human&&!(G.step==='fig'&&G.cur.p===mv.p&&G.cur.k===mv.k))L.push(n=>{showCap(mv.p,`${who(mv.p)} lays a ${tileWord(G.tiles[mv.k].t)} tile.`);beat(STEP,n)});
+  for(const f of ev)if(f.t==='bazaar')L.push(n=>{showCap(f.x.by,'Each player gets one tile.','The bazaar');beat(STEP,n)});
   for(const f of ev){if(f.t==='score')L.push(n=>showScore(f.x,n));
     else if(f.t==='goods')L.push(n=>{showCap(f.x,`${who(f.x)} ${who(f.x)==='You'?'take':'takes'} the goods.`,'Town finished');sfx('goods');beat(STEP,n)});
     else if(f.t==='discard')L.push(n=>{showCap(G.cur?G.cur.p:0,'The first one fits nowhere.','New tile');sfx('bad');beat(STEP,n)});
