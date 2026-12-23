@@ -2,7 +2,7 @@
 // and whole random games with the abbey sets. Run: node games-src/carc/x11-test.js
 // -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,ABX:null}';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},set G(v){G=v},newGame,setSeed,performMove,validMoves,checkInvariants,rebuildCheck,UI,sideToAct,find,figsIn,finalScores,place,TT,TSEG,SIDESEG,startTurn,figMoves,key,P,holes,finish,ABX:null}';
 function fresh(ex,np,seed){const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.setSeed(seed);X.UI.sim=1;X.newGame({np,mode:'ai',ex});return X}
 function gen(seed){let t=seed>>>0;return ()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^t>>>15,t|1);r^=r+Math.imul(r^r>>>7,r|61);return ((r^r>>>14)>>>0)/4294967296}}
 let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}};
@@ -83,6 +83,8 @@ tst('cart: from a finished road to the other roads of the crossing and to the pr
   ok(lastTile(X,1,'BA_LR',1,0,1),'the road is finished');eqT('cart step, its owner decides',['cart',0],[X.G.step,X.sideToAct()]);eqT('two points for the road',[2,0],scores(X));
   eqT('goals: west road and priory, not the held south road','MR',cartGoals(X));const m=X.validMoves().find(q=>q.s!==-1&&X.G.fd[X.find(q.s)].ty==='M');
   X.performMove(m,0);ok(X.G.figs.some(f=>f.k==='car'&&f.p===0&&X.G.fd[X.find(f.s)].ty==='M'),'the cart stands on the priory');eqT('not in the supply',0,X.P(0).sup.car)});
+tst('cart: never onto the tile of the wyrm',()=>{const X=fresh({ab:true,wy:true},2,1);clear(X);lay(X,'BA_CccR',0,0,0);fig(X,0,'car',0,0,roadAt(X,0,0,2));X.G.wyr.at='0,0';
+  ok(lastTile(X,0,'BA_LR',0,1,2),'the road is finished');ok(!X.validMoves().some(m=>m.act==='cart'&&X.G.sk[m.s]==='0,0'),'no place on the wyrm tile')});
 tst('cart: through the gate into the town, or home by choice',()=>{const X=fresh({ab:true},2,1);clear(X);lay(X,'BA_CccR',0,0,0);fig(X,0,'car',0,0,roadAt(X,0,0,2));
   ok(lastTile(X,0,'BA_LR',0,1,2),'the road is finished');eqT('goals: town and priory','CM',cartGoals(X));X.performMove({act:'cart',s:-1},0);eqT('home',1,X.P(0).sup.car)});
 tst('cart: two carts decide in turn order from the mover; the second may not take the same place',()=>{const X=fresh({ab:true},3,1);clear(X);lay(X,'BA_RRR',0,0,0);const l=roadAt(X,0,0,1);fig(X,0,'car',0,0,l);fig(X,2,'car',0,0,l);

@@ -73,17 +73,17 @@ function showKeep(s) {
   if (!UI.keep || UI.keep.s !== s) { var sug = PPAI.setup(G, s); UI.keep = { s: s, birds: sug.birds.slice(), food: sug.food.slice(), bonus: sug.bonus }; }
   var K = UI.keep;
   function draw() {
-    var n = K.birds.length + K.food.length;
-    var h = '<h2>' + (humans().length > 1 ? esc(p.name) + ': your' : 'Your') + ' starting hand</h2>' + (UI.camp && UI.camp.goal ? '<p class="goalline"><b>Chapter goal:</b> ' + esc(UI.camp.goal.text) + '</p>' : '') + (UI.camp && UI.camp.goal ? '' : '<p class="goalline"><b>Goal:</b> most points after ' + G.rounds + ' rounds. Birds, eggs, round goals and your bonus card score.</p>') + '<p>Keep 5 things in total: birds and food. We picked a good start; tap to change it.</p>' +
-      '<div class="keepgrid">' + off.birds.map(function (id, i) { return bigCardHTML(id, 'data-kb="' + i + '" role="button" tabindex="0"').replace('class="bc ', 'class="bc ' + (K.birds.indexOf(i) >= 0 ? 'on ' : 'off ')); }).join('') + '</div>' +
-      '<div class="keepgrid">' + PP.FOODS.map(function (f) { return '<button type="button" class="fbtn ' + (K.food.indexOf(f) >= 0 ? 'on' : 'off') + '" data-kf="' + f + '" aria-label="keep ' + f + '">' + foodIcon(f) + '</button>'; }).join('') + '</div>' +
-      '<p><b>' + K.birds.length + ' bird' + (K.birds.length === 1 ? '' : 's') + ' + ' + K.food.length + ' food = ' + n + '</b>' + (n === 5 ? ' ✓' : ' (need 5)') + '</p>' +
-      '<p>Secret bonus card (scores at the end):</p><div class="keepgrid">' + off.bonus.map(function (id, i) { var bc = PP.BON[id]; return '<button type="button" class="bonc' + (K.bonus === i ? ' on' : '') + '" data-bb="' + i + '"><b>' + esc(bc.n) + '</b>' + esc(bc.txt) + '<br>' + bonusTiers(bc) + '</button>'; }).join('') + '</div>' +
-      '<div class="tmenu"><button type="button" class="btn big primary" id="keepgo"' + (n === 5 ? '' : ' disabled') + '>Keep these</button></div>';
+    var n = K.birds.length + K.food.length, ph = isPhone();   // phone: one screen without scrolling; the other bonus card comes with a button beside the line
+    var h = '<h2>' + (humans().length > 1 ? esc(p.name) + ': your' : 'Your') + ' starting hand</h2>' + (UI.camp && UI.camp.goal ? '<p class="goalline"><b>Chapter goal:</b> ' + esc(UI.camp.goal.text) + '</p>' : '') + (UI.camp && UI.camp.goal ? '' : '<p class="goalline"><b>Goal:</b> most points after ' + G.rounds + ' rounds. Birds, eggs, round goals and your bonus card score.' + (G.hb ? ' Your five hummingbird tokens start at \u22123 each, so you begin at \u221215.' : '') + '</p>') +
+      '<div class="kp"><div class="kb">' + off.birds.map(function (id, i) { return bigCardHTML(id, 'data-kb="' + i + '" role="button" tabindex="0"').replace('class="bc ', 'class="bc ' + (K.birds.indexOf(i) >= 0 ? 'on ' : 'off ')); }).join('') +
+      '<div class="kf">' + PP.FOODS.map(function (f) { return '<button type="button" class="fbtn ' + (K.food.indexOf(f) >= 0 ? 'on' : 'off') + '" data-kf="' + f + '" aria-label="keep ' + f + '">' + foodIcon(f) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="kpl"><p class="ask">' + (n === 5 ? 'Keep these 5 things, or touch birds and food to change them.' : 'Touch birds and food until you keep 5 things. Now: ' + n + '.') + '</p><div><button type="button" class="btn big primary" id="keepgo"' + (n === 5 ? '' : ' disabled') + '>Keep these</button>' + (ph ? '<button type="button" class="btn" data-bt="1">Other bonus card</button>' : '') + '</div></div>' +
+      '<div class="kc"><p>Your secret bonus card, scored at the end. Keep one:</p>' + off.bonus.map(function (id, i) { var bc = PP.BON[id], e = ph ? 'div' : 'button'; return '<' + e + ' class="bonc' + (K.bonus === i ? ' on' : '') + '" data-bb="' + i + '"><b>' + esc(bc.n) + '</b>' + esc(bc.txt) + '<br>' + bonusTiers(bc) + '</' + e + '>'; }).join('') + '</div></div>';
     el.innerHTML = h; el.hidden = false;
     $$('[data-kb]', el).forEach(function (b) { b.onclick = function () { var i = +b.dataset.kb, k = K.birds.indexOf(i); if (k >= 0) K.birds.splice(k, 1); else { K.birds.push(i); if (K.birds.length + K.food.length > 5 && K.food.length) K.food.pop(); } draw(); }; });
     $$('[data-kf]', el).forEach(function (b) { b.onclick = function () { var f = b.dataset.kf, k = K.food.indexOf(f); if (k >= 0) K.food.splice(k, 1); else { K.food.push(f); if (K.birds.length + K.food.length > 5 && K.birds.length) K.birds.pop(); } draw(); }; });
     $$('[data-bb]', el).forEach(function (b) { b.onclick = function () { K.bonus = +b.dataset.bb; draw(); }; });
+    $$('[data-bt]', el).forEach(function (b) { b.onclick = function () { K.bonus = 1 - K.bonus; draw(); }; });
     $('#keepgo').onclick = function () { el.hidden = true; UI.keep = null; apply({ t: 'keep', birds: K.birds.slice(), food: K.food.slice(), bonus: K.bonus }, s); };
   }
   draw();

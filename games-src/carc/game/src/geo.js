@@ -53,6 +53,7 @@ const Qd=(a,c,b)=>quad(a,c,b,14);Object.assign(GEO_FIX,{
     SP_RFrM:{pts:{0:Qd([0,50],[50,100],[100,50])}},
     SP_CFR_b:{pts:{0:[[50,100],[50,66]]}},
     HI_CfCf_v:{mark:[62,15],hedges:[[[24,50],[76,50]]]},HI_CRc_v:{mark:[74,20],pts:{0:[[100,50],[20,50]]}},
+    SL_Ce:{shape:{0:{poly:Qd([0,0],[50,38],[100,0]).concat(Qd([100,100],[18,92],[0,0])),walls:[Qd([0,0],[50,38],[100,0]),Qd([100,100],[18,92],[0,0])]}}},
     HI_CcSp_v:{mark:[19,32],shape:{0:{poly:[[0,0],[100,0],[100,50]].concat(Qd([100,50],[50,30],[0,0])),walls:[Qd([100,50],[50,30],[0,0])]},1:{poly:[[100,50],[100,100],[0,100]].concat(Qd([0,100],[50,70],[100,50])),walls:[Qd([100,50],[50,70],[0,100])]}}},
     HI_FcSp_v:{mark:[64,14],hedges:[[[88,50],[102,50]]],shape:{0:{poly:Qd([0,0],[60,30],[100,50]).concat(Qd([100,50],[60,70],[0,100])),walls:[Qd([0,0],[60,30],[100,50]),Qd([100,50],[60,70],[0,100])]}}},
     HI_RxR_h:{mark:[78,76],hub:true},
@@ -84,12 +85,21 @@ function markSpot(g,own,rad,avoid){const N=GRID,cs=100/N;let best=[50,50],bv=-1e
   return best}
 const SIGN_MID=['CS_CR_f','C2_CR_f','C2_CRR_f','C2_RRRr_c','C2_RRr_c','C2_CC_s','C2_CcCc_s'];// the sign lies in the middle of these tiles: the roads end at its rim
 function ringOf(d){if(d.cir)return{x:50,y:50,r:17,kind:'cir'};if(d.acr)return{x:50,y:50,r:12,kind:'acr'};if(d.lakef)return{x:50,y:50,r:13,kind:'lake'};if(d.sign&&SIGN_MID.includes(d.id))return{x:50,y:50,r:15,kind:'sign',s:d.sign};return null}
+// the fair (set sl): a round trampled yellow ground with a tent in the middle (kind 'disc'), or a yellow band across the field (kind 'band': SL_L, SL_CC)
+const FAIR_C={SL_Ce:[56,58],SL_RRr:[44.3,44.3],SL_RrR:[44.3,55.7]};// the fair steps 8 units away from the bend of these two tiles
+function fairOf(d){if(!d.fair)return null;
+  if(d.id==='SL_L')return{kind:'band',x:76,y:50,r:17,rim:17,band:[0,46,100,54]};
+  if(d.id==='SL_CC')return{kind:'band',x:50,y:50,r:17,rim:17,band:[46,0,54,100]};
+  const c=FAIR_C[d.id]||[50,50];return{kind:'disc',x:c[0],y:c[1],r:17,rim:d.id==='SL_RRRR'?24:17}}
+const inBand=(x,y,b)=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];
+const fairFree=(x,y,f)=>!f||(f.kind==='disc'?Math.hypot(x-f.x,y-f.y)>=20:!(x>=f.band[0]-4&&x<=f.band[2]+4&&y>=f.band[1]-4&&y<=f.band[3]+4));// keeps follower spots and houses off the fair
+const rimTo=(A,f)=>{const dx=A[0]-f.x,dy=A[1]-f.y,L=Math.hypot(dx,dy)||1;return [f.x+dx/L*f.rim,f.y+dy/L*f.rim]};// a road from the edge ends at the rim of the fair's ground
 function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   // a bridged tile: the geometry of its base tile, one more follower spot on the bridge (its road is the last segment)
   if(d.br){const b=buildGeo(d.base0),a=d.br[0];return GEO[t]=Object.assign({},b,{bridge:{a},spots:b.spots.slice(0,tileSegs(t).length-1).concat([a===0?[50,70]:[70,50]])})}
   const segs=tileSegs(t),fix=GEO_FIX[d.id]||{};
   const nC=d.C.length,nR=d.R.length,nF=d.F.length;const ctx={capD:nC>1?24:26,c3D:30,bandT:32,bandB:68,cornerC:45};if(fix.bandB)ctx.bandB=fix.bandB;if(fix.bandT)ctx.bandT=fix.bandT;
-  const g={towns:[],roads:[],rivers:[],ponds:[],islets:[],hubs:[],ring:ringOf(d),hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
+  const g={towns:[],roads:[],rivers:[],ponds:[],islets:[],hubs:[],ring:ringOf(d),fair:fairOf(d),hedges:(fix.hedges||[]).map(h=>h.map(p=>p.slice())),mon:null,inns:[],spots:[],deco:{}};
   d.C.forEach((c,i)=>{const cc=Object.assign({},ctx);if(fix.cornerC)cc.cornerC=fix.cornerC[i]!=null?fix.cornerC[i]:ctx.cornerC;
          if(fix.shape&&fix.shape[i]){g.towns.push({seg:i,poly:fix.shape[i].poly,walls:fix.shape[i].walls});return}
      if(fix.poly&&fix.poly[i]){const walls=fix.poly[i];g.towns.push({seg:i,poly:walls.flat(),walls});return}
@@ -103,8 +113,9 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   if(d.mon){let m=[50,50];if(riverThroughCentre){const v=d.V[0];const free=[0,1,2,3].filter(s=>!v.includes(s)&&d.e[s]==='F');const s=free.length?free[0]:0;m=[50+(MID[s][0]-50)*.5,50+(MID[s][1]-50)*.5]}g.mon={x:m[0],y:m[1],r:13}}
   if(d.side)g.mon={x:50,y:32,r:13};
   if(d.min&&d.e[1]==='C'&&d.e[3]==='C')g.mon={x:68,y:50,r:11};else if(d.min)g.mon={x:66,y:34,r:13};
+  if(g.fair&&d.id==='SL_L')g.mon={x:30,y:30,r:13};// the priory stands left of the fair's band
   const ends=d.R.filter(r=>r.e.length===1).length;const hasTown=nC>0;
-  const hubNeeded=!g.ring&&(fix.hub||(!d.mon&&(ends>=3||(ends>=1&&!hasTown))));  if(hubNeeded&&!d.baz)g.hubs.push({x:50,y:50,r:ends>=3?9:8});// the bazaar covers the hub
+  const hubNeeded=!g.ring&&!g.fair&&(fix.hub||(!d.mon&&(ends>=3||(ends>=1&&!hasTown))));  if(hubNeeded&&!d.baz)g.hubs.push({x:50,y:50,r:ends>=3?9:8});// the bazaar covers the hub
   const inTown=(x,y)=>g.towns.some(T=>inPoly(x,y,T.poly));
   d.R.forEach((r,j)=>{const seg=nC+j;let pts,branch=null,spotF=null;
      if(g.ring&&!(fix.pts&&fix.pts[j])){}// circus roads are set below
@@ -112,7 +123,8 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
     else if(r.e.length===2){const [a,b]=r.e;const A=MID[a],B=MID[b];pts=fix.ctrl&&fix.ctrl[j]?quad(A,fix.ctrl[j],B,16):(a+2)%4===b?[A,B]:quad(A,[50+(A[0]+B[0]-100)*.1,50+(A[1]+B[1]-100)*.1],B,16)}
     else if(r.e.length===3){const [e0,e1,e2]=r.e.slice().sort((a,b)=>a-b);pts=[MID[e0],[50,50],MID[e2]];branch=[MID[e1],[50,50]];spotF=.25}
     else{const A=MID[r.e[0]];
-      if(g.mon)pts=[A,[g.mon.x+(A[0]-g.mon.x)*.25,g.mon.y+(A[1]-g.mon.y)*.25]];
+      if(g.fair)pts=[A,rimTo(A,g.fair)];// a road to the fair ends at the edge of its yellow ground
+      else if(g.mon)pts=[A,[g.mon.x+(A[0]-g.mon.x)*.25,g.mon.y+(A[1]-g.mon.y)*.25]];
       else if(hubNeeded)pts=[A,[50,50]];
       else{// walk toward the centre until a town wall is met; else bend to the nearest wall
         let aim=[50,50];if(ends>=2&&g.towns.length){const T=g.towns[0].poly;let cx=0,cy=0;for(const p of T){cx+=p[0];cy+=p[1]}cx=cx/T.length-50;cy=cy/T.length-50;const dx=50-A[0],dy=50-A[1],L=Math.hypot(dx,dy);const ux=dx/L,uy=dy/L;const dot=cx*ux+cy*uy;let px=cx-dot*ux,py=cy-dot*uy;const pl=Math.hypot(px,py)||1;aim=[50+px/pl*12,50+py/pl*12]}
@@ -139,8 +151,10 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5)*100/N,y=(j+.5)*100/N;let L=-1;
     for(const T of g.towns)if(inPoly(x,y,T.poly)){L=T.seg;if(isOver)break}// over: the first town (0) keeps the middle
     if(d.min&&Math.hypot(x-g.mon.x,y-g.mon.y)<=g.mon.r)L=-4;// the priory circle overrides the town here
+    if(g.fair&&g.fair.kind==='disc'&&Math.hypot(x-g.fair.x,y-g.fair.y)<=g.fair.rim)L=-4;// the fair's ground overrides the town here
     if(bazPos&&Math.hypot((x-bazPos[0])/17,(y-bazPos[1])/10)<=1)L=-4;// the bazaar sand is not field
     if(L<0){for(const R of g.roads){if(!R.tunnel&&dLine(x,y,R.pts)<=5.2)L=-2;if(R.extra&&g.ring&&g.ring.kind!=='cir'&&g.ring.kind!=='acr'&&R.extra.some(P=>dLine(x,y,P)<=5.2))L=-2;if(R.branch&&dLine(x,y,R.branch)<=5.2)L=-2}for(const V of g.rivers)if(dLine(x,y,V)<=8)L=-3;for(const p of g.ponds)if(Math.hypot(x-p.x,y-p.y)<=p.r)L=-3;
+      if(g.fair&&g.fair.kind==='band'&&inBand(x,y,g.fair.band))L=-4;
       for(const h of g.hubs)if(Math.hypot(x-h.x,y-h.y)<=h.r)L=-4;if(g.ring&&Math.hypot(x-50,y-50)<=g.ring.r)L=-4;if(g.mon&&Math.hypot(x-g.mon.x,y-g.mon.y)<=g.mon.r)L=-4;for(const h of g.hedges)if(dLine(x,y,h)<=2.6)L=-4}
     lab[j*N+i]=L}
   const comp=new Int16Array(N*N).fill(-1);let nc=0;const csize=[];
@@ -163,9 +177,9 @@ function buildGeo(t){if(GEO[t])return GEO[t];const d=TT[t];
     let best=null,bd=-1;for(let q=0;q<N*N;q++){if(!own(q))continue;const i=q%N,j=(q/N)|0;const v=D[q]-Math.hypot(i-N/2+.5,j-N/2+.5)*.05;if(v>bd){bd=v;best=[(i+.5)*100/N,(j+.5)*100/N]}}return best||[50,50]};
   segs.forEach((s,li)=>{let p;
     const cy=q=>((q/N|0)+.5)*100/N,cx=q=>(q%N+.5)*100/N;
-    if(s.ty==='C'){const T=(isOver&&li===1&&d.over!==1)||(d.over===1&&li===0),M=d.min&&g.mon;p=dist(q=>lab[q]===li&&(!T||cy(q)<30)&&(!M||Math.hypot(cx(q)-g.mon.x,cy(q)-g.mon.y)>=24)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=28))}
+    if(s.ty==='C'){const T=(isOver&&li===1&&d.over!==1)||(d.over===1&&li===0),M=d.min&&g.mon;p=dist(q=>lab[q]===li&&(!T||cy(q)<30)&&(!M||Math.hypot(cx(q)-g.mon.x,cy(q)-g.mon.y)>=24)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=28)&&fairFree(cx(q),cy(q),g.fair))}
     else if(s.ty==='R'){const R=g.roads.find(r=>r.seg===li);p=R.spotF!=null?along(R.pts,R.spotF):R.tunnel?along(R.pts,.6):along(R.pts,R.pts.length>2||r2len(R)>90?.5:.42)}
-    else if(s.ty==='F'){const c=g.fieldComp[li-nC-nR];const stubs=g.roads.filter(r=>r.tunnel||r.stub2).map(r=>[r.pts,r.stub2]);const near=q=>stubs.some(([a,b])=>dLine(cx(q),cy(q),a)<=9||dLine(cx(q),cy(q),b)<=9);const fsp=g.spots.filter((_,l)=>segs[l]&&segs[l].ty==='F'&&l<li);const apart=q=>fsp.every(p=>Math.hypot(p[0]-cx(q),p[1]-cy(q))>=14);p=c>=0?dist(q=>comp[q]===c&&!near(q)&&apart(q)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=20)):[50,50]}
+    else if(s.ty==='F'){const c=g.fieldComp[li-nC-nR];const stubs=g.roads.filter(r=>r.tunnel||r.stub2).map(r=>[r.pts,r.stub2]);const near=q=>stubs.some(([a,b])=>dLine(cx(q),cy(q),a)<=9||dLine(cx(q),cy(q),b)<=9);const fsp=g.spots.filter((_,l)=>segs[l]&&segs[l].ty==='F'&&l<li);const apart=q=>fsp.every(p=>Math.hypot(p[0]-cx(q),p[1]-cy(q))>=14);p=c>=0?dist(q=>comp[q]===c&&!near(q)&&apart(q)&&(!g.ring||Math.hypot(cx(q)-50,cy(q)-50)>=20)&&fairFree(cx(q),cy(q),g.fair)):[50,50]}
     else if(s.ty==='G')p=g.gar=gardenSpot(g,segs);
     else p=[g.mon.x,g.mon.y+g.mon.r*.9];
     g.spots[li]=[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]});
@@ -209,7 +223,7 @@ function townRoofs(t,g,d,T,i){const N=GRID,sp=g.spots[i],c=d.C[i],o=[];let h=t*9
   const town=(x,y)=>x<0||y<0||x>=100||y>=100||g.lab[((y*N/100)|0)*N+((x*N/100)|0)]===T.seg,keep=[[sp[0],sp[1],11]];
   if(c.p)keep.push([sp[0]+13,sp[1]-10,15]);if(c.g)keep.push([sp[0]-12,sp[1]+8,13]);
   for(let gy=8;gy<100;gy+=13.5)for(let gx=9;gx<100;gx+=13.5){const x=gx+rnd()*4-2,y=gy+rnd()*4-2,a=rnd()<.5?0:90,w=9.5+rnd()*2.5;
-    if(x<6||y<6||x>94||y>94||keep.some(k=>Math.hypot(x-k[0],y-k[1])<k[2]))continue;let ok=true;for(let q=0;q<8&&ok;q++)ok=town(x+Math.cos(q*Math.PI/4)*7.5,y+Math.sin(q*Math.PI/4)*7.5);
+    if(x<6||y<6||x>94||y>94||!fairFree(x,y,g.fair)||keep.some(k=>Math.hypot(x-k[0],y-k[1])<k[2]))continue;let ok=true;for(let q=0;q<8&&ok;q++)ok=town(x+Math.cos(q*Math.PI/4)*7.5,y+Math.sin(q*Math.PI/4)*7.5);
     if(ok)o.push(roof(x,y,w,8,a,ROOFS[(rnd()*3)|0]))}
   return o.join('')}
 function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
@@ -221,9 +235,11 @@ function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   for(const p of g.ponds)s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${TX('lake',PAL.river)}" stroke="${PAL.riverEdge}" stroke-width="2.5"/>`;
   for(const I of g.islets)s+=`<circle cx="${I.x}" cy="${I.y}" r="${I.r}" fill="#8f8a80" stroke="#43200f" stroke-width="1"/><circle cx="${I.x-1.5}" cy="${I.y-1.5}" r="${(I.r*.45).toFixed(1)}" fill="#b9b0a2"/>`;
   if(d.set==='r2'&&d.spring)for(const [rx,ry] of [[50,35],[50,65]])s+=`<ellipse cx="${rx}" cy="${ry}" rx="4" ry="3" fill="#9c9486" stroke="#43200f" stroke-width=".9"/>`;// the spring lies between two rocks
+  if(g.fair&&g.fair.kind==='band')s+=groundSVG(g.fair);// the yellow band lies under the town walls
   for(const T of (d.over!=null?g.towns.slice().reverse():g.towns)){s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/><path d="${polyD(T.poly)}" fill="#f3d9a6" opacity=".42"/>`;s+=townRoofs(t,g,d,T,T.seg);for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}
   for(const h of g.hedges)s+=`<path d="${lineD(h)}" stroke="${TX('hedge',PAL.hedge)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   if(g.ring)s+=ringSVG(g.ring);
+  if(g.fair){if(g.fair.kind==='disc')s+=groundSVG(g.fair);s+=tentSVG(g.fair.x,g.fair.y)}
   for(const R of g.roads){if(R.branch)s+=`<path d="${lineD(R.branch)}" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}" fill="none"/><path d="${lineD(R.branch)}" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}" fill="none"/>`;
     if(R.extra)for(const P of R.extra)s+=`<path d="${lineD(P)}" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}" fill="none"/><path d="${lineD(P)}" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}" fill="none"/>`;
     const stubs=(R.tunnel||R.stub2)?[R.pts,R.stub2]:[R.draw||R.pts];for(const P of stubs)s+=`<path d="${lineD(P)}" stroke="${PAL.roadEdge}" stroke-width="${TEXSET.road?13:10}" fill="none"/><path d="${lineD(P)}" stroke="${TX('road',PAL.road)}" stroke-width="${TEXSET.road?9.5:7}" fill="none"/>`;
@@ -252,6 +268,21 @@ function signSVG(x,y,s){const sym=s==='s'?'M-5-6H5V1Q5 6 0 8Q-5 6-5 1Z':s==='f'?
   return `<circle cx="${x}" cy="${y}" r="15" fill="#e8d27a" stroke="#8a6a2a" stroke-width="1.2"/><g transform="translate(${x} ${y})" fill="none" stroke="#43200f" stroke-width="1.3" stroke-linejoin="round"><path d="${sym}"/>${club}</g>`}
 // the lake: a blue pond with a ragged edge
 function lakeSVG(r){const pts=[];for(let i=0;i<=48;i++){const a=i/48*2*Math.PI,k=1+.07*Math.sin(3*a+.5)+.05*Math.sin(7*a)+.03*Math.cos(11*a);pts.push([r.x+Math.cos(a)*r.r*k,r.y+Math.sin(a)*r.r*k])}return `<path d="${polyD(pts)}" fill="#4d93c2" stroke="#2f6f99" stroke-width="1.6"/>`}
+// the fair: the yellow ground (round, with a sand ring for four roads, or a band) with straw strokes
+function groundSVG(f){const Y='#d9b64a',E='#a8862a',W='#b8923a';let s='';
+  if(f.kind==='band'){const [x0,y0,x1,y1]=f.band,hz=x1-x0>y1-y0;s+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${Y}"/>`;
+    s+=hz?`<path d="M${x0} ${y0+.6}H${x1}M${x0} ${y1-.6}H${x1}" stroke="${E}" stroke-width="1.4"/>`:`<path d="M${x0+.6} ${y0}V${y1}M${x1-.6} ${y0}V${y1}" stroke="${E}" stroke-width="1.4"/>`;
+    for(let i=0;i<6;i++){const t=(i+.5)/6,u=i%2?-2.5:2.5;const sx=hz?x0+(x1-x0)*t:(x0+x1)/2+u,sy=hz?(y0+y1)/2+u:y0+(y1-y0)*t;s+=`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}l3 -1" stroke="${W}" stroke-width=".9"/>`}
+    return s}
+  if(f.rim>f.r)s+=`<circle cx="${f.x}" cy="${f.y}" r="${f.rim}" fill="#e6d3a0" stroke="#b89a5a" stroke-width="1.2"/>`;
+  s+=`<circle cx="${f.x}" cy="${f.y}" r="${f.r}" fill="${Y}" stroke="${E}" stroke-width="1.4"/><circle cx="${f.x}" cy="${f.y}" r="${f.r-1.4}" fill="none" stroke="${E}" stroke-width="2" opacity=".5"/>`;
+  for(const [a,b] of [[-14,-2],[13,-4],[-6,13],[8,12],[-12,9],[14,8]])s+=`<path d="M${f.x+a} ${f.y+b}l3 -1.4" stroke="${W}" stroke-width=".9"/>`;
+  return s}
+// the tent of the fair, seen from above and a little from the side: eight red and yellow stripes, a red pennant on the pole (24 wide)
+function tentSVG(x,y){const O='#43200f',rx=12,ry=4;let s=`<ellipse cx="${x+2}" cy="${y+5}" rx="13" ry="4" fill="#22150a" opacity=".3"/>`;
+  const p=a=>`${(x+Math.cos(a)*rx).toFixed(1)} ${(y+2+Math.sin(a)*ry).toFixed(1)}`;
+  for(let i=0;i<8;i++){const a0=i/8*2*Math.PI,a1=(i+1)/8*2*Math.PI;s+=`<path d="M${x} ${y-8}L${p(a0)}L${p(a1)}Z" fill="${i%2?'#f0c23c':'#c8372d'}" stroke="${O}" stroke-width=".7"/>`}
+  return s+`<path d="M${x} ${y-8}V${y-15}" stroke="${O}" stroke-width="1.2"/><path d="M${x} ${y-15}L${x+8} ${y-12.5}L${x} ${y-10}Z" fill="#c8372d" stroke="${O}" stroke-width=".5"/>`}
 // the shrine: a low stone altar in a ring of dark trees, with two small fires (drawn in the priory's place and size)
 function altarSVG(m){let trees='';for(let i=0;i<10;i++){const a=i/10*2*Math.PI,rr=m.r*1.75-3.5;trees+=`<circle cx="${(m.x+Math.cos(a)*rr).toFixed(1)}" cy="${(m.y+Math.sin(a)*rr).toFixed(1)}" r="3.2" fill="#2f5a2a" stroke="#1c3a18" stroke-width=".8"/>`}
   let fires='';for(const fx of [m.x-7,m.x+7]){const fy=m.y+7;fires+=`<path d="M${fx-3} ${fy+2}Q${fx} ${fy-6} ${fx+3} ${fy+2}Z" fill="#ff7a2a" stroke="#43200f" stroke-width=".6"/><ellipse cx="${fx}" cy="${fy+1}" rx="1.3" ry="1.6" fill="#ffd05a"/>`}

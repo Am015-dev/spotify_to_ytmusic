@@ -31,14 +31,13 @@ function drawGarden(s) {
 }
 function humLine() {   // {t, b} of the question
   var d = humQ(), h = humRow(), o = humRows(), no = d.opt ? mvBtn({ t: 'skip' }, 'No, thanks') : '';
-  if (h == null) return { t: 'A hummingbird action: touch a place left of one of your rows.', b: no };
-  return o[h] === 'in' ? { t: 'Attract a hummingbird to your ' + HABN[h] + ': touch one in the garden' + (d.groups ? '.' : ', or the pile.'), b: no } : { t: 'Return the ' + HABN[h] + ' hummingbird: touch a space of the garden to lay it on.', b: no };
+  if (h == null) return { t: 'A hummingbird action: for which row?', b: Object.keys(o).map(function (r) { return aBtn('humrow', cap1(HABN[r]) + (o[r] === 'in' ? '' : ': return'), 'pri', 'data-h="' + r + '"'); }).join('') + no };
+  return o[h] === 'in' ? { t: 'A hummingbird for your ' + HABN[h] + ': touch one' + (d.groups ? '.' : ' or the pile.'), b: no } : { t: 'Return the ' + HABN[h] + ' hummingbird: touch its new space.', b: no };
 }
 function stepLine() { var o = G.q.d.opts; return { t: G.q.d.why === 'out' ? 'Step up for the bird you returned, or for the one below?' : 'One step up: which token?', b: o.map(function (g) { return mvBtn({ t: 'step', g: g }, groupIcon(g) + '<em>' + cap1(g) + '</em>', 'sm pay'); }).join('') }; }
 function lightHum(add) {
-  var Q = G.q; if (Q.h === 'step') { Q.d.opts.forEach(function (g) { add('.trk .tl[data-k="' + g + '"]'); }); return; }
-  var h = humRow(), o = humRows(); if (h == null || Object.keys(o).length > 1) Object.keys(o).forEach(function (r) { add('.mini[data-h="' + r + '"]>*'); }); if (h == null) return;
-  PP.validMoves(G, UI.view).forEach(function (m) { if (m.t === 'hum' && m.h === h) add('.gdn>[data-g="' + m.g + '"]'); });
+  var Q = G.q, h = Q.h === 'hum' ? humRow() : null; if (h == null) return;   // which token, which row: buttons in the line
+  PP.validMoves(G, UI.view).forEach(function (m) { if (m.t === 'hum' && m.h === h) add('#humbig .gdn>[data-g="' + m.g + '"]'); });
 }
 function touchHum(a, t) {   // true = the touch was for the hummingbirds
   var Q = myTurn() && G.q; if (a === 'lane') { if (Q && Q.h === 'step' && Q.d.opts.indexOf(t.dataset.k) >= 0) human({ t: 'step', g: t.dataset.k }); else nope(t, 'Returned hummingbirds move this token'); return true; }
@@ -48,10 +47,5 @@ function touchHum(a, t) {   // true = the touch was for the hummingbirds
   if (h == null) { nope(t, 'First touch one of your rows'); return true; }
   var m = PP.validMoves(G, UI.view).filter(function (x) { return x.t === 'hum' && x.h === h && x.g === +t.dataset.g; })[0]; if (!m) { nope(t, 'Not this one now'); return true; } UI.humRow = null; human(m); return true;
 }
-// the phone: garden, my three places and my tracks come up over my cards while I choose
-function humSheet() {
-  var el = $('#humbig'), Q = myTurn() && G.q, on = G && G.hb && isPhone() && Q && (Q.h === 'hum' || Q.h === 'step'); el.hidden = !on; if (!on) return; var s = S(), l = Q.h === 'hum' ? humLine() : stepLine(), p = s.pl[UI.view];
-  if (matchMedia('(orientation:landscape)').matches && UI.undo.length && (l.b || '').indexOf('data-a="undo"') < 0) l = { t: l.t, b: (l.b || '') + aBtn('undo', 'Undo') };   // on its side the picker covers the line, so Undo comes with it
-  if (Q.h === 'step') { setH(el, '<div class="mt"><b>' + esc(l.t) + '</b>' + (l.b || '') + '</div>' + trackHTML(p, UI.view)); return; }
-  setH(el, '<div class="mt"><b>' + esc(l.t) + '</b>' + l.b + '</div><div class="gdn">' + gardenHTML(s) + '</div><div class="hs"><div class="ht">' + [0, 1, 2].map(function (h) { return '<div class="mini" data-h="' + h + '" data-row="' + cap1(HABN[h]) + '">' + (p.hm[h] ? miniHTML(p.hm[h], 'data-a="mini" data-h="' + h + '"', humRow() === h ? 'on' : '') : '<div class="hbc none' + (humRow() === h ? ' on' : '') + '" data-a="mini" data-h="' + h + '" role="button" tabindex="0"></div>') + '</div>'; }).join('') + '</div>' + trackHTML(p, UI.view) + '</div>');
-}
+// the garden comes up over my cards, right under the line, while I choose from it
+function humSheet() { var el = $('#humbig'), on = !!(G && G.hb && humQ() && humRow() != null); el.hidden = !on; if (on) setH(el, '<div class="gdn">' + gardenHTML(S()) + '</div>'); }

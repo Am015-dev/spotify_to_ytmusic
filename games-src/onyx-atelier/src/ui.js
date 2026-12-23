@@ -97,26 +97,22 @@ var UI = (function () {
       (W.pts > 90 ? '' : '<span title="Points: ' + W.pts + ' wins" aria-label="' + E.points(P) + ' of ' + W.pts + ' points"><b class="ptd" data-engine="OA_TEST.pts[' + p + ']">' + E.points(P) + '</b><small>/' + W.pts + '</small></span>') +
       '<span title="Crowns: ' + W.crowns + ' wins" aria-label="' + E.crowns(P) + ' of ' + W.crowns + ' crowns">' + OART.icon('crown') + '<b>' + E.crowns(P) + '</b><small>/' + W.crowns + '</small></span>' +
       (W.colour > 90 ? '' : '<span title="Points on jewels of one colour: ' + W.colour + ' wins" aria-label="' + bc.v + ' of ' + W.colour + ' points on ' + NAME[bc.c] + ' jewels">' + OART.gm(bc.c) + '<b>' + bc.v + '</b><small>/' + W.colour + '</small></span>') + '</span>';
-    if (me && P.fav) h += '<button class="favb' + (human() && !q && !g.refilled && !(U.tut && U.tut.noFav) ? ' glow' : '') + (U.mode === 'fav' ? ' on' : '') + '" data-fav="1" aria-label="Use a Favour (' + P.fav + ')">' + OART.icon('scroll') + P.fav + '</button>';
+    if (me && P.fav) h += '<button class="favb' + (U.mode === 'fav' ? ' on' : '') + '" data-fav="1" aria-label="Use a Favour (' + P.fav + ')">' + OART.icon('scroll') + P.fav + '</button>';
     else h += '<span class="favs" aria-label="Favours held: ' + P.fav + '">' + OART.icon(P.fav ? 'scroll' : 'scroll0') + P.fav + '</span>';
     if (P.roy.length) h += patnHtml(P, P.roy.length);
-    h += me ? '<button class="resb" id="resbtn"' + (P.res.length ? '' : ' disabled') + ' aria-label="Your kept jewels: ' + P.res.length + ' of ' + LM.res + '">' : '<span class="resb" aria-label="Rival kept jewels: ' + P.res.length + ' of ' + LM.res + '">';
+    h += me ? '<button class="resb' + (human() && !q && !U.sel.length && !U.mode && !(U.tut && U.tut.allow) && E.validMoves(g).some(function (m) { return m.t === 'buy' && m.res !== undefined; }) ? ' glow' : '') + '" id="resbtn"' + (P.res.length ? '' : ' disabled') + ' aria-label="Your kept jewels: ' + P.res.length + ' of ' + LM.res + '">' : '<span class="resb" aria-label="Rival kept jewels: ' + P.res.length + ' of ' + LM.res + '">';
     h += OART.icon('cardi') + P.res.length + '<small>/' + LM.res + '</small>' + (me ? '</button>' : '</span>');
     h += '</div><div class="cols">';
     E.toks(g).forEach(function (c) {
-      var gl = false;
-      if (q && g.turn === 0 && !U.busy) {
-        if (me && q.h === 'disc' && legalMove({ t: 'disc', c: c })) gl = true;
-        if (me && q.h === 'wild' && c !== 'p' && c !== 'o' && P.cards.some(function (id) { return E.card(id).b === c; })) gl = true;
-        if (!me && q.h === 'steal' && c !== 'o' && P.t[c] > 0) gl = true;
-      }
       var bn = b[c] || 0;
-      h += '<button class="col' + (gl ? ' glow' : '') + (P.t[c] || bn ? '' : ' none') + '" data-c="' + c + '" data-p="' + p + '" aria-label="' + NAME[c] + ': ' + P.t[c] + (bn ? ', bonus ' + bn : '') + '">' + OART.gm(c) +
+      h += '<button class="col' + (P.t[c] || bn ? '' : ' none') + '" data-c="' + c + '" data-p="' + p + '" aria-label="' + NAME[c] + ': ' + P.t[c] + (bn ? ', bonus ' + bn : '') + '">' + OART.gm(c) +
         '<b class="tn" data-engine="G.pl[' + p + '].t.' + c + '">' + P.t[c] + '</b><span class="bnr">' + (c === 'v' && P.shop.length > 3 ? '<i class="wmk">' + OART.icon('wk-back') + '</i><b class="wn">' + P.shop.length + '</b>' : c === 'v' ? P.shop.map(function (s) { return '<i class="wmk' + (P.used[s] ? ' off' : '') + '">' + workMark(E.SHOP[s]).replace(/<b.*<\/b>/, '') + '</i>'; }).join('') : '') + stack(P, c) + '<span class="bn' + (bn ? '' : ' z') + '">+' + bn + '</span></span></button>';
     });
-    h += '<span class="tot' + (held >= LM.hand ? ' full' : '') + '" aria-label="' + held + ' of ' + LM.hand + ' tokens held"><b>' + held + '/' + LM.hand + '</b>held</span></div>';
+    h += '<span class="tot' + (held >= LM.hand ? ' full' : '') + '" aria-label="' + held + ' of ' + LM.hand + ' tokens held"><b>' + held + '/' + LM.hand + '</b>held<span class="pips" aria-hidden="true">' + pips(P, LM.hand, g) + '</span></span></div>';
     el.innerHTML = h; ringAll(); markAll();
   }
+  // PC: the hand as places, full ones with their gem, so the limit can be seen
+  function pips(P, n, g) { var a = []; E.toks(g).forEach(function (c) { if (c === 'v' && E.has(P, 'crate')) return; for (var i = 0; i < P.t[c]; i++) a.push(OART.gm(c)); }); while (a.length < n) a.push(''); return a.map(function (x, i) { return '<i' + (i >= n ? ' class="ov"' : '') + '>' + x + '</i>'; }).join(''); }
   // the jewels bought so far, lying under their colour (colourless ones under Gold), each with its points; where they no longer fit, one pile with the sum
   function stack(P, c) {
     var l = P.cards.filter(function (id) { var k = E.colourOf(P, id); return c === 'o' ? !k : k === c; }); if (!l.length) return '';
@@ -134,7 +130,8 @@ var UI = (function () {
     var g = G(), el = $('#pyr'), h = '';
     var buy = {}, res = {}, q = human() && g.pend, pick = U.mode === 'res' || q && q.h === 'keep', shop = {};
     if (q && (q.h === 'keep' || q.h === 'gift')) E.validMoves(g).forEach(function (m) { if (m.t === 'keep') res[m.deck ? 'd' + m.l : m.l + ':' + m.i] = 1; if (m.t === 'gift') shop[m.deck ? 'd' : m.i] = ' glow'; });
-    if (human() && !g.pend) E.validMoves(g).forEach(function (m) { if (m.t === 'shop' && !pick) shop[m.i] = ' can'; if (m.t === 'buy' && m.res === undefined) buy[m.l + ':' + m.i] = 1; if (m.t === 'reserve') res[m.deck ? 'd' + m.l : m.l + ':' + m.i] = 1; });
+    var calmT = U.sel.length || U.mode === 'fav';   // one step, one lit group: gems in hand or a Favour in use, then the cards rest
+    if (human() && !g.pend && !calmT) E.validMoves(g).forEach(function (m) { if (m.t === 'shop' && !pick) shop[m.i] = ' can'; if (m.t === 'buy' && m.res === undefined) buy[m.l + ':' + m.i] = 1; if (m.t === 'reserve') res[m.deck ? 'd' + m.l : m.l + ':' + m.i] = 1; });
     for (var l = 2; l >= 0; l--) {
       h += '<div class="prow" data-l="' + l + '">';
       var dn = g.decks[l].length, rg = pick && res['d' + l];
@@ -158,23 +155,38 @@ var UI = (function () {
       var gl = cellGlow(i), sel = U.sel.indexOf(i) >= 0 || U.resGold === i;
       h += '<button class="cell' + (gl ? ' glow' : '') + (sel ? ' sel' : '') + '" data-cell="' + i + '" aria-label="' + (t ? NAME[t] : 'Empty space') + ', row ' + (Math.floor(i / 5) + 1) + ', column ' + (i % 5 + 1) + '"' + (t ? '' : ' tabindex="-1"') + '>' + (t ? OART.gm(t) : '') + '</button>';
     });
-    el.innerHTML = h; markAll();
+    el.innerHTML = h; choose(); markAll();
+  }
+  // a gem to return, to match or to steal: those gems lie on the tray, under the line, so the eye stays (law 1). The mats keep their place
+  function canGem(c) { var q = G().pend; return human() && q && (q.h === 'disc' || q.h === 'wild' || q.h === 'steal') && legalMove({ t: q.h, c: c }); }
+  function choose() {
+    var g = G(), l = E.toks(g).filter(canGem), a = $('#ask'), p = l.length && g.pend.h === 'steal' ? 1 : 0; a.hidden = !l.length;
+    a.innerHTML = '<b class="askh">' + (p ? esc(who(1)) + "'s gems" : g.pend && g.pend.h === 'wild' ? 'Your colours' : 'Your own gems') + '</b>' + l.map(function (c) { var n = g.pend.h === 'wild' ? '' : g.pl[p].t[c]; return '<button class="col glow" data-c="' + c + '" data-p="' + p + '" aria-label="' + NAME[c] + (n ? ': ' + n : '') + '">' + OART.gm(c) + (n ? '<b class="tn">' + n + '</b>' : '') + '</button>'; }).join('');
   }
   function side() {
     var g = G(), h = '', P = g.pl[0], i;
     for (i = 0; i < 3; i++) h += OART.icon(i < g.fav ? 'scroll' : 'scroll0');
     var mf = human() && !g.pend && !g.refilled && P.fav > 0 && !(U.tut && U.tut.noFav);
-    $('#sfav').innerHTML = mf ? '<button class="sbox glow' + (U.mode === 'fav' ? ' on' : '') + '" data-fav="1" aria-label="Use your Favour (' + P.fav + ')">Use your Favour<span class="row">' + OART.icon('scroll') + P.fav + '</span></button>' : '<button class="sbox" data-info="fav" aria-label="Favours left in the supply: ' + g.fav + '. Tap to learn">Favours<span class="row">' + h + '</span></button>';
-    $('#spat').innerHTML = '<button class="sbox" data-info="pat" aria-label="Patrons: tap to read them">' + (g.x2 ? 'Patrons <small>' + g.royDeck.length + ' more</small>' : 'Patrons') + '<span class="pats4">' + (g.x2 ? g.royals : [0, 1, 2, 3]).map(function (n) { return '<span class="pat' + (g.royals.indexOf(n) < 0 ? ' gone' : '') + '" data-pt="' + n + '">' + OART.patron(n) + '</span>'; }).join('') + '</span></button>';
+    $('#sfav').innerHTML = mf ? '<button class="sbox' + (U.mode === 'fav' ? ' on' : U.sel.length || U.mode ? '' : ' glow') + '" data-fav="1" aria-label="Use your Favour (' + P.fav + ')">Use your Favour<span class="row">' + OART.icon('scroll') + P.fav + '</span></button>' : '<button class="sbox" data-info="fav" aria-label="Favours left in the supply: ' + g.fav + '. Tap to learn">Favours<span class="row">' + h + '</span></button>';
+    $('#spat').innerHTML = '<button class="sbox" data-info="pat" aria-label="Patrons: tap to read them">' + (g.x2 ? 'Patrons <small>' + g.royDeck.length + ' more</small>' : 'Patrons') + '<small class="pi">3 crowns bring you one, 6 crowns another</small>' + '<span class="pats4">' + (g.x2 ? g.royals : [0, 1, 2, 3]).map(function (n) { return '<span class="pat' + (g.royals.indexOf(n) < 0 ? ' gone' : '') + '" data-pt="' + n + '">' + OART.patron(n) + patShort(n) + '</span>'; }).join('') + '</span></button>';
     var on = U.sel.length > 0 && human(), rf = human() && !g.pend && canRefill() && !on && !U.mode;
     h = on || human() && (U.mode === 'res' || U.mode === 'fav') ? '<button class="btn" id="clearbtn">Cancel</button>' :
       '<button class="btn' + (rf && onlyRefill() ? ' pri glow' : '') + '" id="refillbtn"' + (rf ? '' : ' disabled') + '>Refill tray' + (rf && (g.fav > 0 || P.fav > 0) ? '<small class="warn">Rival gets a Favour</small>' : '<small>' + g.bag.length + ' in the bag</small>') + '</button>';
     var run = on && runFor(U.sel), got = on ? U.sel.map(function (s) { return g.board[s]; }) : [], sm = '';
     var many = E.held(P) + got.filter(function (c) { return c !== 'v' || !E.has(P, 'crate'); }).length; if (many > 10) sm = 'Over 10: return ' + (many - 10);
     if (got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2) sm = 'Rival gets a Favour';
-    h += on ? '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>' : '<button class="btn" id="takebtn" disabled>Take gems</button>';
+    var idle = human() && !g.pend && !U.mode && canTakeAny() ? 'Take<small>Pick gems first</small>' : 'Take gems'; h += on ? '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>' : '<button class="btn" id="takebtn" disabled>' + idle + '</button>';
     var q = human() && g.pend; if (q && (q.opt || q.h === 'bag')) h = '<button class="btn" id="clearbtn"' + (q.opt ? '' : ' disabled') + '>' + (q.h === 'end' ? 'End turn' : 'Done') + '</button>' + (q.h === 'bag' ? '<button class="btn pri" id="takebtn">Draw a token</button>' : q.h === 'end' ? '<button class="btn pri" id="takebtn">Workshop</button>' : '<button class="btn" id="takebtn" disabled>Take gems</button>');
-    $('#sact').innerHTML = h; ringAll(); markAll();
+    $('#sact').innerHTML = h; goals(); ringAll(); markAll();
+  }
+  // PC: the three ways to win, both of us side by side
+  function goals() {
+    var g = G(), W = E.goals(g.pl[0], g), R = [], el = $('#goal'); if (!el) return;
+    function row(ic, n, what, f) { R.push('<div class="gl"><span class="gh2">' + ic + '<b>' + n + '</b> ' + what + '</span>' + [0, 1].map(function (p) { var v = f(g.pl[p]); return '<span class="gb p' + p + '"><em>' + who(p) + '</em><i><u style="width:' + Math.min(100, v / n * 100) + '%"></u></i><b>' + v + '</b></span>'; }).join('') + '</div>'); }
+    if (W.pts <= 90) row('', W.pts, 'points', function (P) { return E.points(P); });
+    if (W.crowns <= 90) row(OART.icon('crown'), W.crowns, 'crowns', function (P) { return E.crowns(P); });
+    if (W.colour <= 90) row('', W.colour, 'points on one colour', function (P) { return E.bestColour(P).v; });
+    el.innerHTML = '<h3>' + (R.length > 1 ? 'First to reach one of these wins' : 'First to reach this wins') + '</h3>' + R.join('');
   }
   // the questions of The Glassworks
   var ASK = { tok: function (q) { return q.c === 'o' ? 'Take a Gold' : q.any ? 'Take 2 ' + many(q.c, 2).replace('2 ', '') + ', or any 1' : 'Take one more ' + NAME[q.c] + (q.opt ? ', or Done' : ''); }, fav2: function () { return 'Double seal: take a second token'; },
@@ -194,12 +206,12 @@ var UI = (function () {
     else {
       t = U.recap || '';
       if (q && ASK[q.h] && (q.h !== 'tok' || g.x2)) { s = ASK[q.h](q); t = q.roy !== undefined ? 'From ' + PAT[q.roy].n : t; }
-      else if (q) { s = q.h === 'wild' ? 'Tap a colour to match' : q.h === 'tok' ? 'Take one more ' + NAME[q.c] : q.h === 'steal' ? "Tap a rival's gem to take" : q.h === 'royal' ? 'Choose a patron' : 'Tap your gems to return ' + q.n; t = t || (q.h === 'disc' ? 'You may hold ' + lim().hand + ' at most' : q.h === 'steal' ? 'It is the row at the top' : ''); }
+      else if (q) { s = q.h === 'wild' ? 'Tap a colour to match' : q.h === 'tok' ? 'Take one more ' + NAME[q.c] : q.h === 'steal' ? "Tap a rival's gem to take" : q.h === 'royal' ? 'Choose a patron' : 'Tap your gems to return ' + q.n; t = (q.h === 'disc' || q.h === 'steal' ? '' : t) || (q.h === 'disc' ? 'You may hold ' + lim().hand + ' at most' : q.h === 'steal' ? 'It goes to your gems' : ''); }
       else if (U.mode === 'fav') { s = 'Favour: tap any gem'; t = 'It is yours, and you still get your turn'; }
-      else if (U.mode === 'res') { s = 'Gold: tap a jewel to keep'; t = 'You buy it later'; }
+      else if (U.mode === 'res') { s = 'Gold: tap a jewel to keep'; t = 'You take the Gold now and pay for the jewel later'; }
       else if (U.sel.length) { s = U.sel.length < 3 ? 'Add a ringed gem, or Take' : 'Tap Take'; t = U.why || U.sel.some(function (c) { return g.board[c] === 'v'; }) && news('glass', 'Glass buys workshop cards. Taking 3 gives your rival a Favour.') || t || lastLine() || gems(U.sel.map(function (c) { return g.board[c]; })); }
       else if (onlyRefill()) s = 'No moves: refill the tray';
-      else { s = 'Your turn: take gems or buy'; t = (g.x2 && g.pl[0].t.v ? news('shop', $('#dock').offsetParent ? 'Your glass buys workshop cards: open the Jewel market.' : 'Your glass buys workshop cards. Tap one to read it.') : '') || t || lastLine() || 'Up to 3 gems in a line'; }
+      else { s = 'Your turn: take up to 3 in a line, or buy'; t = (g.x2 && g.pl[0].t.v ? news('shop', $('#dock').offsetParent ? 'Your glass buys workshop cards: open the Jewel market.' : 'Your glass buys workshop cards. Tap one to read it.') : '') || t || lastLine() || 'Up to 3 gems in a line'; }
       t = t || lastLine();
     }
     if (U.guide && U.tut && !U.say && !g.over && g.turn === 0 && !U.busy && !g.pend && !U.mode && !U.sel.length) { s = U.guide.say; t = U.guide.sub; }
@@ -207,7 +219,7 @@ var UI = (function () {
   }
   // the one small button beside the line: skip while the rival plays, his turn once more while I think. It keeps its place when it has nothing to say
   function againBtn() {
-    var g = G(), b = $('#againbtn'), t = U.next ? 'Next' : U.rival && !g.over ? 'Skip' : human() && last() && !U.tut ? 'Show again' : '';
+    var g = G(), b = $('#againbtn'), t = U.next ? 'Next' : U.rival && !g.over ? 'Skip ' + (hot() ? 'ahead' : rivalName()) : human() && last() && !U.tut ? 'Show again' : '';
     b.style.visibility = t ? '' : 'hidden'; if (t && b.textContent !== t) b.textContent = t;
   }
   function fitStatus() { var el = $('#logbtn'); el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long'); }
@@ -229,26 +241,42 @@ var UI = (function () {
     if (w) { var e = $(WSEL[w]); if (!WIN.ph[w]) { WIN.ph[w] = document.createComment(w); e.parentNode.insertBefore(WIN.ph[w], e); } $('#wbody').appendChild(e); R.classList.add('w-' + w); $('#wtitle').textContent = WT[w]; }
     [].forEach.call(document.querySelectorAll('#dock [data-w]'), function (b) { b.setAttribute('aria-pressed', b.dataset.w === w ? 'true' : 'false'); });
   }
-  function winSync() { var g = G(), c = $('#app').classList, ph = !c.contains('wide') && !c.contains('tbl'); winSet(ph && g && !g.over ? winNeed() || (g.turn === 0 && !U.busy ? WIN.man : null) : null); }
+  function mustPick() { var g = G(), q = human() && !g.over && g.pend; return human() && !g.over && (q ? q.h === 'keep' || q.h === 'gift' : U.mode === 'res'); }
+  // every other table shows the market anyway: there it slides down beside the Gold while a jewel has to be kept (law 1), and back
+  function overTray() {
+    var w = $('#win'), a = $('#say').getBoundingClientRect(), b = $('#pyr').getBoundingClientRect(), on = WIN.open && !$('#app').classList.contains('drawer');
+    w.classList.toggle('over', !!on); w.style.scale = ''; if (!on) { w.style.top = w.style.left = w.style.width = ''; return; }
+    if ($('#app').classList.contains('lnd')) { var m = $('#mid').getBoundingClientRect(); w.style.top = Math.round(a.bottom + 2) + 'px'; w.style.left = Math.round(Math.max(2, m.right - 420)) + 'px'; w.style.width = Math.min(innerWidth - 4, 420) + 'px'; }
+    else { w.style.top = Math.round(a.bottom + 4) + 'px'; w.style.left = ''; w.style.width = ''; }
+    var room = innerHeight - parseFloat(w.style.top) - 4; if (w.offsetHeight > room) w.style.scale = Math.max(.7, room / w.offsetHeight).toFixed(3);
+  }
+  function winSync() { var g = G(), c = $('#app').classList, ph = !c.contains('wide') && !c.contains('tbl'); c.toggle('drawer', ph); if (!ph) { winSet(g && mustPick() ? 'mkt' : null); return overTray(); } overTray(); winSet(ph && g && !g.over ? winNeed() || (g.turn === 0 && !U.busy ? WIN.man : null) : null); }
   function winTap(w) { if (WIN.open === w) { WIN.man = null; if (winNeed() === 'mkt' && U.mode === 'res') { U.mode = null; U.resGold = null; } } else WIN.man = w; LS('oa_win', WIN.man || null); render(); }
   function layout() {
-    layoutGrid(); fitStatus();
+    layoutGrid(); fitStatus(); if (WIN.open) overTray();
   }
   function layoutGrid() {
     fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560, land = innerWidth > innerHeight, st = document.documentElement.style, bar = $('#bar'), x2 = !!(G() && G().x2), W;
-    function put(cell, cw, ch, dw, rg) { st.setProperty('--cell', Math.floor(cell) + 'px'); st.setProperty('--cw', Math.floor(cw) + 'px'); st.setProperty('--ch', Math.floor(ch) + 'px'); st.setProperty('--dw', Math.floor(dw) + 'px'); st.setProperty('--rg', Math.floor(rg) + 'px'); if (x2) st.setProperty('--ww', Math.floor(wide ? (2 * cw - 12) / 3 : Math.min(cw, (Math.min(W, 560) - dw - 3 * cw - 38) / 3)) + 'px'); }
-    app.classList.toggle('wide', wide); if (wide) app.classList.remove('tbl');
+    function put(cell, cw, ch, dw, rg) { st.setProperty('--cell', Math.floor(cell) + 'px'); st.setProperty('--cw', Math.floor(cw) + 'px'); st.setProperty('--ch', Math.floor(ch) + 'px'); st.setProperty('--dw', Math.floor(dw) + 'px'); st.setProperty('--rg', Math.floor(rg) + 'px'); st.setProperty('--mh', 3 * Math.floor(ch) + 2 * Math.floor(rg) + 4 + 'px'); if (x2) st.setProperty('--ww', Math.floor(wide ? (2 * cw - 12) / 3 : Math.min(cw, (Math.min(W, 560) - dw - 3 * cw - 38) / 3)) + 'px'); }
+    app.classList.toggle('wide', wide); if (wide) app.classList.remove('tbl', 'lnd');
+    var home = wide ? $('#say') : $('#side'); if ($('#sact').parentNode !== home) { home.appendChild($('#sact')); home.appendChild($('#sfav')); }   // PC: the buttons stand in the line's own box
     var cs = getComputedStyle(app), H = app.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); W = app.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var say = $('#say'), hd = function () { return getComputedStyle(bar).position === 'relative' ? say.offsetHeight : bar.offsetHeight + say.offsetHeight + 5; };
     app.classList.toggle('nar', wide && W < 1100); app.classList.toggle('big', wide && W >= 1500 && innerHeight >= 1000); app.classList.toggle('low', wide && innerHeight < 740); app.classList.remove('tiny'); var free = H - hd() - $('#rival').offsetHeight - $('#me').offsetHeight;
     if (wide) {
-      var MH = free - 34, sw = Math.max(150, Math.min(240, W * .12)), dw = Math.max(64, Math.min(130, W * .05)); st.setProperty('--sw', Math.floor(sw) + 'px');
-      var chw = Math.min((MH - 28) / 3, 330), cww = Math.min(chw / 1.24, (W * .5 - dw - 45) / 5, 160), cl = Math.min((MH - 18) / 5, (W - 5 * cww - dw - 45 - sw - 60) / 5, 124);
-      put(cl, cww, Math.min(chw, cww * 1.5), dw, Math.min(40, (MH - 3 * Math.min(chw, cww * 1.5)) / 2.2));
-      document.documentElement.style.setProperty('--sx', Math.round(Math.max(8, Math.min($('#mid').getBoundingClientRect().left, innerWidth - 670))) + 'px'); return;
+      // one stack in the middle: market, line, tray; the two mats left and right of the tray
+      var MH = H - say.offsetHeight - 36, chw = Math.min((MH - 20) / 5.5, W * .115), cl = Math.max(40, Math.min(chw * .52, 130)); chw = Math.min(chw, (MH - 20 - 5 * cl) / 3); var cww = Math.min(chw / 1.12, 215), dw = Math.max(60, Math.min(100, cww * .6)), rg = Math.min(14, Math.max(6, (MH - 16 - 3 * chw - 5 * cl) / 2));
+      put(cl, cww, chw, dw, rg);
+      var pw = 5 * Math.floor(cww) + Math.floor(dw) + 50, bw = 5 * Math.floor(cl) + 14, gp = Math.max(40, (pw - bw) / 2 - 12), mat = Math.min(Math.max(424, W * .207, gp + 212), (W - bw - 24) / 2); st.setProperty('--bw', bw + 'px'); st.setProperty('--gp', Math.floor(gp) + 'px'); st.setProperty('--fl', Math.floor(Math.max(0, mat - gp - 12)) + 'px');
+      return;
     }
-    var SIDE = 132, BW = 16, cell = 0, ch = 0, dk = 36, cwMax = Math.min((W - dk - 25) / 5, x2 ? (W - dk - 172) / 3 : 999), fr = free - 22;
-    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 40; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c <= 41 && ch >= 66) { cell = c; break; } }
+    var lnd = land && H >= 350 && W >= 640; app.classList.toggle('lnd', lnd);
+    if (lnd) {
+      app.classList.add('tbl'); app.classList.remove('tiny'); var mh = H - say.offsetHeight - $('#rival').offsetHeight - $('#me').offsetHeight - 15, lc = Math.min(64, (mh - 14) / 5), mw = W - 5 * Math.floor(lc) - 14 - 100 - 12, lw = Math.min((mw - 36 - 25) / 5, (mh - 14) / 3 / 1.1, 88);
+      put(lc, lw, Math.min((mh - 14) / 3, lw * 1.36), 36, 5); if (x2) st.setProperty('--ww', Math.floor(Math.min(lw, (mw - 36 - 3 * lw - 26) / 3)) + 'px'); return;
+    }
+    var html0 = document.documentElement, SIDE = 132, BW = 16, cell = 0, ch = 0, dk = 36, cwMax = Math.min((W - dk - 25) / 5, x2 ? (W - dk - 172) / 3 : 999), fr = free - 22;
+    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 40; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c <= 41 && ch >= (html0.classList.contains('camp') ? 60 : 66)) { cell = c; break; } }
     app.classList.toggle('tbl', !!cell);
     if (cell) { var cw = Math.min(cwMax, ch / 1.14); ch = Math.min(ch, cw * 1.36); put(cell, cw, ch, dk, Math.max(5, Math.min(12, (fr - 5 * cell - BW - 3 * ch) / 3))); }
     else {
@@ -479,14 +507,14 @@ var UI = (function () {
     if (g.pend && g.pend.roy !== undefined && m.t !== 'done') return 'From ' + PAT[g.pend.roy].n;
     if (m.t === 'royal') return 'A patron visits: ' + (p ? 'the rival' : 'you') + ' reached ' + (g.pl[p].roy.length ? 6 : 3) + ' crowns';
     if (m.t === 'fav') return 'The scroll goes back to the pile';
-    if (m.t === 'take') { var n = E.held(g.pl[p]) + m.cells.length; return (p ? 'The rival now holds ' : 'You now hold ') + n; }
+    if (m.t === 'take') { var n = E.held(g.pl[p]) + m.cells.length; return p ? 'The rival now holds ' + n : 'You now hold ' + n + '. Then ' + who(1) + ' plays'; }
     return '';
   }
   // why he takes these gems: the market jewel they bring closest (never one he keeps: that may be secret)
   function aim(m, g) {
     var P = g.pl[1], Q = E.clone(P), best = null; m.cells.forEach(function (s) { Q.t[g.board[s]]++; });
     g.pyr.forEach(function (row) { row.forEach(function (id) { if (id === null) return; var a = E.price(P, id), b = E.price(Q, id); if (a.why || b.short >= a.short) return; var c = E.card(id), v = A.worth(c) / (1 + b.short * .9); if (!best || v > best.v) best = { v: v, c: c, n: b.short }; }); });
-    return best && (best.n ? 'Now ' + best.n + ' short of the ' : 'Now it can buy the ') + (best.c.b && best.c.b !== 'x' ? NAME[best.c.b] + ' ' : '') + TIER[best.c.lvl - 1];
+    return best && (best.n ? 'Still needs ' + plural(best.n, 'gem') + ' for the ' : 'Now it can buy the ') + (best.c.b && best.c.b !== 'x' ? NAME[best.c.b] + ' ' : '') + TIER[best.c.lvl - 1];
   }
   function reason(m, g, next) {
     return m.t === 'take' && aim(m, g) || (m.t === 'fav' && next && next.t === 'buy' ? 'To pay for a jewel right after' : m.t === 'refill' ? 'To get fresh gems' : m.t === 'wild' ? 'The jewel counts as that colour' : detail(m, g, 1));
@@ -574,6 +602,8 @@ var UI = (function () {
     s.addEventListener('click', function (e) { if (e.target === s && !d.hasAttribute('data-lock')) closeSheet(); });
     return d;
   }
+  // a small window opens over the thing it speaks of, never at the far edge
+  function beside(d, at) { var w = d.offsetWidth, h = d.offsetHeight; d.style.right = d.style.bottom = 'auto'; d.style.transform = 'none'; d.style.left = Math.round(Math.max(0, Math.min(innerWidth - w, at.left + at.width / 2 - w / 2))) + 'px'; d.style.top = Math.round(Math.max(4, Math.min(innerHeight - h - 4, at.top + at.height / 2 - h / 2))) + 'px'; }
   function zoom(src) {
     var g = G(), P = g.pl[0], shop = src.shop !== undefined, id = shop ? g.shop[src.shop] : src.res !== undefined ? P.res[src.res] : g.pyr[src.l][src.i], c = shop ? E.SHOP[id] : E.card(id), use = {}, best = g.x2 && E.price(P, id, null, null, shop).ok ? null : E.bestUse(P, id, null, shop);
     if (best && E.price(P, id, null, best, shop).ok) use = E.clone(best);   // the workshop steps in by itself when I could not pay otherwise
@@ -589,10 +619,10 @@ var UI = (function () {
     if (pr.why === 'wild') h += '<p>You need a coloured jewel first.</p>';
     else if (pr.ok || g.x2) h += '<div class="pay" id="paybox"></div><div class="uses" id="uses"></div><div class="goldswap" id="goldswap"></div>';
     else { var bn = E.bonuses(P), nd = {}; Object.keys(c.c).forEach(function (k) { var v = Math.max(0, c.c[k] - (k === 'p' ? 0 : bn[k] || 0)); if (v) nd[k] = v; }); h += '<div class="pay">Costs you ' + chips(nd, 0) + '</div><p>You are short ' + plural(pr.short, 'gem') + ' (gold counts as any).</p>'; }
-    h += '</div></div>' + (U.tut ? '<p class="lsn">' + (c.ab === 'token' ? 'Its power gives one more gem. Tap Buy.' : c.cr ? 'Its crowns count toward a patron. Tap Buy.' : canBuy ? 'Cost is at the bottom. Tap Buy.' : 'Cost is at the bottom of the card.') + '</p>' : '') + '<div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
+    h += '</div></div>' + (!U.tut && human() && !g.pend && (canBuy || canRes) ? '<p class="ask">' + (canBuy && canRes ? 'Buy it now, or keep it for later?' : canBuy ? 'Buy it now?' : 'Keep it for later, and take a Gold?') + '</p>' : '') + (U.tut ? '<p class="lsn">' + (c.ab === 'token' ? 'Its power gives one more gem. Tap Buy.' : c.cr ? 'Its crowns count toward a patron. Tap Buy.' : canBuy ? 'Cost is at the bottom. Tap Buy.' : 'Cost is at the bottom of the card.') + '</p>' : '') + '<div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
     if (src.res === undefined && !shop) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small' + (canRes ? '>+1 Gold' : ' class="why">' + (!lim().res ? 'Not at this stop' : P.res.length >= E.resLim(P, g) ? E.resLim(P, g) + ' kept already' : gold < 0 ? 'No gold on the board' : '+1 Gold')) + '</small></button>';
     h += '</div>';
-    var d = sheet(h);
+    var from = document.querySelector(shop ? '[data-shop="' + src.shop + '"]' : src.res !== undefined ? '#resbtn' : '#pyr .card[data-l="' + src.l + '"][data-i="' + src.i + '"]'), at = from && from.getBoundingClientRect(), d = sheet(h); d.classList.add('at');
     var b = d.querySelector('[data-buy]'); if (b) b.onclick = function () { act(buyM); };
     // my workshop's discounts: a tap spends one more glass there, another tap after the last takes them back. U.use = what is chosen
     function usable() {
@@ -617,7 +647,7 @@ var UI = (function () {
       var q = Object.keys(swap).length ? E.goldPay(P, pr, swap) : pr, left = P.t.o - q.gold, all = [];
       if (Object.keys(swap).length) buyM.gold = swap; else delete buyM.gold;
       var may = able(); if (U.tut && U.tut.allow && may && !U.tut.allow(buyM)) may = false; b.disabled = !may;
-      d.querySelector('#paybox').innerHTML = pr.ok ? 'You pay ' + chips(q.pay, q.gold) : 'You are short ' + plural(pr.short, 'token') + ' (gold counts as any).';
+      d.querySelector('#paybox').innerHTML = pr.ok ? 'You pay ' + chips(q.pay, q.gold) + (q.gold ? '<small class="gfor">Gold stands in for the gem you ' + (Object.keys(swap).length ? 'keep' : 'lack') + '.</small>' : '') : 'You are short ' + plural(pr.short, 'token') + ' (gold counts as any).';
       if (!may || U.tut || !(P.t.o > pr.gold && Object.keys(pr.pay).length)) { sw.innerHTML = ''; return; }
       Object.keys(pr.pay).forEach(function (k) { for (var n = 0; n < pr.pay[k]; n++) { var on = n < (swap[k] || 0); all.push('<button class="gsw' + (on ? ' on' : '') + '" data-k="' + k + '" data-on="' + (on ? 1 : 0) + '"' + (on || left > 0 ? '' : ' disabled') + ' aria-pressed="' + on + '" aria-label="' + NAME[k] + (on ? ': paid with gold' : ': pay with gold instead') + '">' + OART.gm(on ? 'o' : k) + '</button>'); } });
       sw.innerHTML = '<p>' + (left ? 'Tap a gem to pay gold instead.' : 'No more gold.') + ' You hold ' + P.t.o + ' gold.</p><div class="gsr">' + all.join('') + '</div>';
@@ -625,6 +655,7 @@ var UI = (function () {
     }
     U.use = use; if (sw) paintUse();
     var r = d.querySelector('[data-res]'); if (r) r.onclick = function () { act(resM); };
+    if (at && at.width) beside(d, at);
   }
   function shopDeckInfo() { var g = G(); sheet('<div class="zoom"><div class="card back wback" style="--dw:90px;--ch:118px">' + OART.icon('wk-back') + '<span class="left">' + g.shopDeck.length + '</span></div><div class="info"><h3>Workshop deck</h3><p>' + g.shopDeck.length + ' left. 3 cards are for sale beside the Tiaras.</p><p>You cannot keep a workshop card with gold.</p></div></div>'); }
   function workPanel(p) { var P = G().pl[p]; sheet('<h2>' + (p ? "Rival's workshop" : 'Your workshop') + '</h2>' + P.shop.map(function (id) { return '<div class="wrow">' + workRow(id, P.used[id] ? ' <em>Used this turn.</em>' : '') + '</div>'; }).join('') + '<p>Each card works once a turn. Gold may stand for glass.</p>', true); }
@@ -682,6 +713,7 @@ var UI = (function () {
     var d = sheet(h + '</div>', true);
     [].forEach.call(d.querySelectorAll('[data-r]'), function (b) { b.onclick = function () { zoom({ res: +b.dataset.r }); }; });
   }
+  function patShort(i) { var R = E.royal(i); return '<span class="pi"><b>' + PAT[i].n.replace('The ', '') + '</b>' + plural(R.pts, 'point') + '<span class="px">' + (R.t ? ', ' + R.t[0].toLowerCase() + R.t.slice(1).replace(/\.$/, '') : R.ab ? ', ' + { again: 'one more turn', token: 'one more gem', priv: 'a Favour', steal: 'steal a gem' }[R.ab] : '') + '</span></span>'; }
   function patHtml(i, btn) { var R = E.royal(i); return '<' + (btn ? 'button' : 'div') + ' class="patc' + (btn ? ' glow' : '') + '" data-pick="' + i + '">' + OART.patron(i) + '<b>' + PAT[i].n + '</b>' + plural(R.pts, 'point') + (R.t ? '<br>' + R.t : R.ab ? '<br>' + ABN[R.ab] + ': ' + ABT[R.ab].replace('.', '') : '') + '</' + (btn ? 'button' : 'div') + '>'; }
   function patronInfo() { var g = G(), h = '<h2>Patrons</h2><p>' + OD.TXT.crowns + '</p><div class="pats">'; g.royals.forEach(function (i) { h += patHtml(i); }); sheet(h + '</div>' + (g.x2 ? '<p>' + g.royDeck.length + ' more wait in the patron deck. Only the Court mirror brings them out.</p>' : ''), true); }
   function patronPick() {
@@ -725,7 +757,7 @@ var UI = (function () {
     else if (m.t === 'keep') mark(m.deck ? '.card.back[data-deck="' + m.l + '"]' : '.card[data-l="' + m.l + '"][data-i="' + m.i + '"]');
     else if (m.t === 'end' || m.t === 'bag') mark('#takebtn'); else if (m.t === 'done') mark('#clearbtn');
     else if (m.t === 'tok' || m.t === 'many' || m.t === 'fav2') mark('.cell[data-cell="' + m.cell + '"]');
-    else if (m.t === 'steal' || m.t === 'disc' || m.t === 'wild') mark((m.t === 'steal' ? '#rival' : '#me') + ' .col[data-c="' + m.c + '"]');
+    else if (m.t === 'steal' || m.t === 'disc' || m.t === 'wild') mark('#ask .col[data-c="' + m.c + '"]');
     else if (m.t === 'royal') mark('[data-pick="' + m.id + '"]');
     U.say = 'Hint'; U.sub = A.hintText(g, m, true); status(); U.say = U.sub = null;
   }
@@ -759,7 +791,7 @@ var UI = (function () {
     if (human() && g.pend && g.pend.h === 'keep' && t.classList.contains('card')) return act(t.dataset.deck !== undefined ? { t: 'keep', l: +t.dataset.deck, deck: true } : { t: 'keep', l: +t.dataset.l, i: +t.dataset.i });
     if (t.dataset.deck !== undefined) { if (U.mode === 'res' && human()) return act({ t: 'reserve', gold: U.resGold, l: +t.dataset.deck, deck: true }); return deckInfo(+t.dataset.deck); }
     if (t.dataset.l !== undefined && t.classList.contains('card')) { var l = +t.dataset.l, i = +t.dataset.i; if (U.mode === 'res' && human()) return act({ t: 'reserve', gold: U.resGold, l: l, i: i }); return zoom({ l: l, i: i }); }
-    if (t.classList.contains('col') && !t.classList.contains('glow') && !U.busy) {   // a piece says what it is
+    if (t.classList.contains('col') && !t.classList.contains('glow') && !U.busy && !(canGem(t.dataset.c) && +t.dataset.p === (g.pend.h === 'steal' ? 1 : 0))) {   // a piece says what it is
       var pc = +t.dataset.p, k0 = t.dataset.c, bz = E.bonuses(g.pl[pc])[k0] || 0;
       if (k0 === 'v' && g.pl[pc].shop.length) return workPanel(pc);
       U.recap = NAME[k0] + ': ' + (pc ? 'rival has ' : 'you have ') + g.pl[pc].t[k0] + (bz ? ', and pays ' + bz + ' less' : k0 === 'o' ? '. Pays for any gem' : k0 === 'p' ? '. The rare gem' : k0 === 'v' ? '. Buys workshop cards' : ''); if (!pc) U.recap = U.recap.replace('and pays', 'and pay'); status(); return;
@@ -808,8 +840,8 @@ var UI = (function () {
     $('#title').hidden = true; render(); save();
     U.rings = []; U.news = null;
     if (U.G.turn === 1) aiTurn(); else {
-      toast(hot() ? who(0) + ' goes first. Up to 3 gems in a line' : 'You go first. Up to 3 gems in a line'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
-      setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast((hot() ? who(1) : 'Rival') + ' goes second: starts with a Favour'); startFav(dead); } }, 700);
+      toast(hot() ? who(0) + ' goes first. Up to 3 gems in a line' : '20 points, 10 crowns or 10 in a colour wins'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
+      setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast((hot() ? who(1) : 'Rival') + ' goes second: starts with a Favour'); startFav(dead); setTimeout(function () { if (!dead() && !U.tut && !U.sel.length) toast('20 points, 10 crowns or 10 in a colour wins'); }, 3200); } }, 700);
     }
   }
   function resume() { try { var s = JSON.parse(LS('oa_save')); U.G = s.G; U.level = s.level || 'normal'; } catch (e) { return newGame(U.level); } $('#title').hidden = true; render(); if (hot() && U.G.turn === 0 && !U.G.over) cover(); else after(); }
