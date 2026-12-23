@@ -70,7 +70,7 @@ T('G4b',()=>{
 // ---- Graft 8b: two Thorns at set-up, one more in year().
 T('G8b',()=>{
   const G=fresh({});const p=human(G);
-  G.sim.g={8:'b'};G.sim.main=0;G.sim.side=[];G.sim.deck=[11,12,13];G.fav.h=p;
+  G.sim.g={8:'b'};G.sim.main=11;G.sim.side=[];G.sim.deck=[12,13];G.fav.h=p;
   TB.solo.start();
   ok(G.sim.main===11,'main is '+G.sim.main+', want 11');
   ok(G.sim.side.join()==='12','side is '+G.sim.side.join()+', want 12');
@@ -211,7 +211,7 @@ T('G8a',()=>{
   ok(G.fav.h===h,'the Favour moved to '+G.fav.h);
 });
 
-// Graft 11: a draw that reshuffles loses one random tier-3 card (a), or tier 2 (else tier 1) (b).
+// Graft 11: a draw that reshuffles loses one random tier-3 card (a), or tier 1 (else tier 2) (b).
 T('G11a',()=>{
   const G=fresh({});const s=G.sim.s,P=G.pl[s];
   G.sim.g={11:'a'};
@@ -226,15 +226,15 @@ T('G11b',()=>{
   const G=fresh({});const s=G.sim.s,P=G.pl[s];
   G.sim.g={11:'b'};
   const t2=tierIds(2),t1=tierIds(1),t3=tierIds(3);ok(t2.length&&t1.length&&t3.length,'missing tier card');
-  // A tier-2 card goes to the Lost Pile.
-  P.deck=[];P.disc=[s*100+t2[0],s*100+t1[0]];
+  // A tier-1 card goes to the Lost Pile.
+  P.deck=[];P.disc=[s*100+t1[0],s*100+t2[0]];
   const got=TB.solo.draw();
-  ok(G.lost.includes(s*100+t2[0]),'the tier-2 card is not in the Lost Pile');
-  ok(got===s*100+t1[0],'draw returned '+got+', want the tier-1 card');
-  // With no tier-2 card, a tier-1 card goes to the Lost Pile.
-  P.deck=[];P.disc=[s*100+t1[0],s*100+t3[0]];
-  const got2=TB.solo.draw();
   ok(G.lost.includes(s*100+t1[0]),'the tier-1 card is not in the Lost Pile');
+  ok(got===s*100+t2[0],'draw returned '+got+', want the tier-2 card');
+  // With no tier-1 card, a tier-2 card goes to the Lost Pile.
+  P.deck=[];P.disc=[s*100+t2[0],s*100+t3[0]];
+  const got2=TB.solo.draw();
+  ok(G.lost.includes(s*100+t2[0]),'the tier-2 card is not in the Lost Pile');
   ok(got2===s*100+t3[0],'second draw returned '+got2+', want the tier-3 card');
 });
 

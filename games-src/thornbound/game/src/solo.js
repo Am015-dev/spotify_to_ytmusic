@@ -34,8 +34,8 @@ function bite(o){
     else b+=S.GRAFTS[n-1][side].bite+(n===16&&side==='b'?2*(o.sab||0):0);
   }
   if(Array.isArray(o.thorns)){
-    const above=o.thorns.filter(t=>t>6).length,below=o.thorns.filter(t=>t<6).length;
-    b+=Math.min(4,above)-below;
+    const k=o.thorns.length;   // more than 6 Thorns: +1 each, at most 4; fewer: -1 each
+    b+=k>6?Math.min(4,k-6):k-6;
   }
   if(Array.isArray(o.adv)&&!grafts.some(t=>t==='29a'||t==='29b')){
     const k=o.adv.length;
@@ -46,6 +46,7 @@ function bite(o){
 }
 
 function setup(seat,shuffle,o){
+  const mode=o&&(o.mode==='rival'||o.mode==='coop')?o.mode:'duel';
   o=options(o||{},shuffle);
   const g={};
   for(const t of (o.grafts||[])){const m=/^(\d+)([ab])$/.exec(t);if(m)g[+m[1]]=m[2];}
@@ -70,7 +71,7 @@ function setup(seat,shuffle,o){
   shuffle(nums);
   const sdeck=thornList?shuffle(thornList.slice()):nums.slice(0,thorns);
   const seeds=shuffle(S.SEEDS.slice()),mark=seeds.shift();
-  const sim={s:seat,mode:'duel',g,x4:o.x4||0,cache:0,sab:o.sab||0,bite:bite(o),preset:o.preset||'',will,root,cw:-1,cr:-1,
+  const sim={s:seat,mode,g,x4:o.x4||0,cache:0,sab:o.sab||0,bite:bite(o),preset:o.preset||'',will,root,cw:-1,cr:-1,
     deck:sdeck,main:0,side:[],briar:[0,0,0],seeds,used:[],mark,
     co:{relics:0,secrets:0,oaths:0},gates:[],site:advCount};
   sim.main=sim.deck.shift();
@@ -106,8 +107,8 @@ function draw(){
     if(!P.disc.length)return null;
     if(has(11,'a')||has(11,'b')){
       const tier=(id)=>S.CARDS[id%100].tier;
-      let pool=P.disc.filter(id=>tier(id)===(has(11,'a')?3:2));
-      if(has(11,'b')&&!pool.length)pool=P.disc.filter(id=>tier(id)===1);
+      let pool=P.disc.filter(id=>tier(id)===(has(11,'a')?3:1));
+      if(has(11,'b')&&!pool.length)pool=P.disc.filter(id=>tier(id)===2);
       if(pool.length)I.toLost(pool[I.rnd(pool.length)]);
     }
     P.deck=I.shuffle(P.disc.splice(0));
@@ -889,7 +890,7 @@ function start(){
   if(has(10,'a')&&P.deck.length)P.site.unshift(P.deck.shift());
   if(has(10,'b')&&P.site.length)P.deck.unshift(P.site.shift());
   sim.site=P.site.length;
-  if(has(8,'b')){reveal();reveal();}
+  if(has(8,'b'))reveal();   // two in all: the main one is open since the set-up
   if(has(16,'b')){
     for(const q of seats){
       const T=G.pl[q].tac;
@@ -953,7 +954,7 @@ function result(){
   const wd=S.SCORES.find(([n])=>out.score>=n);
   out.word=out.score>0&&wd?wd[1]:null;
   const p=sim.preset;
-  const shade=['relics','secrets','oaths'].every(c=>I.cvotes(w,c)>sim.co.relics+sim.co.secrets+sim.co.oaths);
+  const C=['relics','secrets','oaths'],shade=C.reduce((t,c)=>t+I.cvotes(w,c),0)>C.reduce((t,c)=>t+sim.co[c],0);
   out.aim=p==='hedge'?lead>=20:p==='weed'?sim.cache===0:p==='oak'?P.site.length>0:p==='shade'?shade:p==='seed'?lead>=10:false;
   return out;
 }
