@@ -58,8 +58,11 @@ function refInGame(it) {
   if (p.event === 's') return G.sev.some(e => e.k === p.i);
   return true;
 }
+// the sections of an add-on box that is not on the table are not listed (section id = box name)
+function refSecs() { return HB.refSections(D).filter(S => !HB.EXTRA.some(e => e.box === S.id) || boxShown(S.id)); }
 function kitReference() {
-  GX.reference(HB.refSections(D), { title: 'Cards & places', label: 'Cards', picture: refPic, inGame: refInGame, before: '[data-gx="rivald"]' });
+  GX.reference(refSecs(), { title: 'Cards & places', label: 'Cards', picture: refPic, inGame: refInGame, before: '[data-gx="rivald"]' });
+  GX.beforeShow(id => { if (id === 'gx-refd') GX.refData(refSecs()); });
 }
 function refCardId(id) { return 'c' + D.cards.indexOf(cdef(id)); }
 // ---- undo: snapshot the JSON state before each local human step; sealed once a card is drawn, the dice/shuffle moved,

@@ -8,9 +8,9 @@ list (some read only through a search engine). **FORUM** = rules primer on an on
 ## 0. NOT FOUND (do not guess; each has a safe way to build without it)
 | # | What | Build it like this until found |
 |---|---|---|
-| 1 | Cactus Bend: rival lines before corners 1b (limit 7, exit) and 2 (limit 6) | leave `legs` for these two marked `pub: 0`; ours: 5 (the chicane entry) and 6 |
-| 2 | Cactus Bend: aggressive marks on spaces 12-18, 34-36, 41, 42 (hidden in the picture) | no mark there |
-| 3 | Dune Ring: aggressive marks before corners 8 and 4 (spaces 22-25 and 30-33) | no mark there |
+| 1 | Cactus Bend: rival lines before corners 1b (limit 7, exit) and 2 (limit 6) | FOUND 23 Dec 2026 on a photo of the board: 5 and 9 |
+| 2 | Cactus Bend: aggressive marks on spaces 12-18, 34-36, 41, 42 | FOUND 23 Dec 2026: also on 12 and 13, none on the others |
+| 3 | Dune Ring: aggressive marks before corners 8 and 4 (spaces 22-25 and 30-33) | FOUND 23 Dec 2026: no mark there |
 | 4 | Cactus Bend: which corner carries press letter C (its circuit card could not be read) | ours: count each chicane once in racing order, so C = the limit 4 corner |
 | 5 | Event e18: which pile the lost heat card comes from, and what happens with no heat there | ours: engine, else hand, else discard; none left = nothing |
 | 6 | Event e16: does crossing by slipstream still earn a card? The card text says only "slower than the limit" | ours: speed below the limit is the only condition |
@@ -58,7 +58,7 @@ Two lines with one limit and "chicane" = section 3.1. `legs` = spaces between th
 | Circuit | Marks |
 |---|---|
 | Storm Bridge | 7, 8, 9: 1 each |
-| Cactus Bend | 10, 11: 1; 37: 1; 47, 48, 49: 1 (others hidden, see NOT FOUND 2) |
+| Cactus Bend | 10, 11, 12, 13: 1; 37: 1; 47, 48, 49: 1 |
 | Blackrock Pass | 8, 9, 10: 1; 26, 27, 28: 1; 90, 91: 1; 92, 93, 94: 1; 97: 1 |
 | Dune Ring | 6, 7: 1; **8: 2**; 10, 11, 12: 1 (none on 9, 13-15; see NOT FOUND 3) |
 | Foxmoor Park (base circuit) | the space directly before the limit 6, 5 and 4 corners: 1 each (BOOK, allowed as an extra) |

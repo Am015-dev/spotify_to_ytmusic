@@ -40,8 +40,11 @@ function renderDrawers() {
 // more tabs than a phone shows, so a new player starts with what we would put on a real table: one big box and the three small packs (86 turns)
 const BOXPICK = ['ridge', 'lodgers', 'players', 'plans'], BIGBOX = ['water', 'ridge', 'fair', 'rails', 'fog'];
 const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
+const BOXADDS = { water: 'A stream to sail, lanterns, floats and a secret promise.', ridge: 'A climb with cairns, songs and a bell.', fair: 'Four contests for spare cards, and a talent for you.', rails: 'One shared train, parcels and lamp posts.', fog: 'Fog on the places, wisps and rare wonders.', lodgers: 'Three single cards join the deck.', players: 'Fifteen cards join the deck.', plans: 'Two secret plans for each player.' };
 const boxSet = l => Object.fromEntries(HB.EXTRA.map(e => [e.box, l.includes(e.box)]));
 function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return b; } catch (e) { } return boxSet(BOXPICK); }
+// is box b in the game on the table (G.x holds it), or on the title while no game runs
+function boxShown(b) { return G && UI.started ? !!(G.x && G.x[b]) : !!boxesOn()[b]; }
 function boxLine() { const on = HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
 function boxWhy() { const n = BIGBOX.filter(b => boxesOn()[b]).length; return n > 1 ? n + ' big boxes: a longer game, more tabs to look at.' : 'One big box at a time keeps the game short. All extras take twice as long.'; }
 // the first time something of a box can be used: one line under the prompt, once on this device, one per turn; its rules are one tap away
@@ -71,7 +74,7 @@ function renderStart() {
     first ? learn('First game', 'A whole game, explained as you play', true) : null,
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
-      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off'))))] : []))),
+      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b]))))] : []))),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
       first ? null : learn('Learn to play', 'A whole game, explained as you play'),

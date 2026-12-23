@@ -8,9 +8,9 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Extra spirit card: +2 per animal cube next to the spirit cube | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Habitat of that card | 1 | card picture, 5:7 (Flow 3:4) | not public |
-| no picture | Clear spirit pawns that replace the spirit cubes (looks only) |  |  | missing |
+| **FLOW** | Extra spirit card: +2 per animal cube next to the spirit cube | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Habitat of that card | 1 | card picture, 5:7 (Flow 3:4) | ours |
+| no picture | Clear spirit pawns that replace the spirit cubes (looks only) |  |  | in |
 
 ## x2: Second picture for one base card (promo)
 
@@ -18,7 +18,7 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Same card with another picture (matches base card 13) | 1 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Same card with another picture (matches base card 13) | 1 | card picture, 5:7 (Flow 3:4) | in |
 
 ## x3: Three-colour habitats (mini expansion)
 
@@ -69,9 +69,8 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x5: Second picture for one card (event promo)
 
-2 rows need pictures. Prompts ready: 0. Pictures in: 0.
+1 rows need pictures. Prompts ready: 0. Pictures in: 0.
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | One card with another picture, usable instead of the original | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Which base card it replaces | 1 | card picture, 5:7 (Flow 3:4) | not public |
+| **FLOW** | One card with another picture, usable instead of the original | 1 | card picture, 5:7 (Flow 3:4) | in |

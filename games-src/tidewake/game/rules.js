@@ -9,7 +9,9 @@ const example=()=>{const sq=(p,x,y)=>TWKit.cardSVG(BASE_PATHS[p[0]],{rot:p[1],si
   const boat=(x,y,o)=>`<image href="${junkURL(1,{},112)}" x="${x-23}" y="${y-23}" width="46" height="46" opacity="${o}"/>`;
   const route='M10 70C55 70 55 40 100 40C145 40 160 55 160 100';
   return `<svg viewBox="-30 0 240 196">${sq(fit(6,2),10,10)}${sq(fit(7,4),100,10)}<rect x="103" y="103" width="84" height="84" rx="7" fill="#b4d8cf" stroke="#10262d" stroke-width="2" stroke-dasharray="7 5"/><path d="${route}" fill="none" stroke="#10262d" stroke-width="10" stroke-linecap="round"/><path d="${route}" fill="none" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/>${boat(2,70,.55)}${boat(160,112,1)}</svg>`};
-const PAGES=[
+const on=(...k)=>()=>k.some(xplays),when=(k,...b)=>xplays(k)?b:[],both=()=>[['wave','Rogue Wave'],['maelstrom','Maelstrom']].filter(x=>xplays(x[0]));
+// pages follow the mix: an extra that is off has no page and no word
+const PAGES=()=>{const W=both(),names=W.map(x=>`the [[${x[0]==='wave'?'wave':'mael'}|${x[1]}]]`).join(' and '),plain=W.map(x=>x[1]).join(' and '),C=xplays('cannon'),R=xplays('rift');return [
  {id:'win',title:'How you win',blocks:[
   ['line','Be the <b>last junk afloat</b>. The last one wins the lantern.'],
   ['row',J(1),'Your junk','You never steer it. You lay current tiles, and the wake lines carry it.'],
@@ -39,12 +41,12 @@ const PAGES=[
   ['row',HP.lev,'A leviathan square','Its wake ends in one, or a leviathan lands on its tile.'],
   ['row',lev(2),'In front of you','A leviathan there sinks you at once on your turn, otherwise when your turn starts.'],
   ['row',HP.crash,'Two junks','Both end on one wake heading the same way, or meet head on.'],
-  ['line','The [[wave|Rogue Wave]] and the [[mael|Maelstrom]] can sink you too.']]},
+  ...(W.length?[['line',`T${names.slice(1)} can sink you too.`]]:[])]},
  {id:'roll',title:'When leviathans wake',blocks:[
   ['row',HP.dice,'6, 7 or 8','Gold plus blue. Every leviathan then moves. Any other total is calm.'],
   ['line','They move one at a time, lowest number on the tile first. The gold arrow wins a tie.'],
   ['row',lev(0),'Each rolls one die','It does what its arrow for that number shows.'],
-  ['line','If fewer than three are left, the next captain skips the roll and new ones rise. The Rogue Wave and Maelstrom do not count.']]},
+  ['line','If fewer than three are left, the next captain skips the roll and new ones rise.'+(W.length?` The ${plain} ${W.length>1?'do':'does'} not count.`:'')]]},
  {id:'levs',title:'How leviathans move',blocks:[
   ['row',die(2,'r'),'1 to 5','Swim one square north, east, south or west, or make a quarter turn.'],
   ['row',die(6,'r'),'6','It stays, and a new leviathan rises.'],
@@ -64,22 +66,22 @@ const PAGES=[
   ['row',HP.dice,'Where they rise','Gold die is the column, blue die the row. Column 7 and row 7 have no number. A taken square is rolled again.'],
   ['row',HP.mark,'Start marks','All junks take a mark before the first tile. A new game starts with the first captain.'],
   ['line','If a leviathan blocks your start, you may move to another mark on that edge.']],size:[64,64]},
- {id:'interrupt',title:'Deck Cannon and Rift Gate',blocks:[
-  ['row',cannonArt,'Deck Cannon (5)','Fire it when a leviathan is about to sink you, even out of turn. Or, instead of a tile, shoot one beside your front square.'],
-  ['line','It goes to the bottom of its pile. You may show a new cannon and draw again. Hold two at most.'],
-  ['row',gateArt,'Rift Gate (1)','Play it instead of a current, or to escape a sinking.'],
+ {id:'interrupt',on:on('cannon','rift'),title:[C&&'Deck Cannon',R&&'Rift Gate'].filter(Boolean).join(' and '),blocks:[
+  ...when('cannon',['row',cannonArt,'Deck Cannon (5)','Fire it when a leviathan is about to sink you, even out of turn. Or, instead of a tile, shoot one beside your junk\'s tile or its front square.'],
+  ['line','It goes to the bottom of its pile. You may show a new cannon and draw again. Hold two at most.']),
+  ...when('rift',['row',gateArt,'Rift Gate (1)','Play it instead of a current, or to escape a sinking.']),
   ['note','Out of turn you have a short timer. Then the computer picks its best advice.']]},
- {id:'gate',title:'Through the Rift Gate',blocks:[
+ {id:'gate',on:on('rift'),title:'Through the Rift Gate',blocks:[
   ['row',gateArt,'It stays','On its square for the whole game.'],
   ['row',HP.dice,'Thrown','Junks and leviathans that touch it go to a square rolled on the dice.'],
   ['row',HP.line,'Ride on','On a current, choose a wake and a direction. On an empty square, lay a current from your hand first.'],
-  ['line','Junks move one at a time, the captain on turn last. Rescued out of turn, your gate goes beside your junk.']]},
- {id:'wave',title:'Rogue Wave',blocks:[
+  ['line','Junks move one at a time, the captain on turn last. Rescued out of turn, your gate lies at your bow. No room there? Beside your junk.']]},
+ {id:'wave',on:on('wave'),title:'Rogue Wave',blocks:[
   ['row',()=>expArt('wave'),'A wave across the chart','It sweeps the whole row or column across its heading.'],
   ['row',die(4,'r'),'Roll to stay afloat','A junk in its line, by sailing or because the wave moved, rolls one die. It must reach the strength, or it capsizes.'],
   ['table',[['The wave','Strength'],['New','2'],['After one or two moves','3'],['Later','4']]],
   ['line','It moves one square each round, spares the tiles, and is gone when it leaves the chart.']]},
- {id:'mael',title:'Maelstrom',blocks:[
+ {id:'mael',on:on('maelstrom'),title:'Maelstrom',blocks:[
   ['row',()=>expArt('mael'),'A whirlpool','It moves only on calm rolls, when the leviathans stay still.'],
   ['table',[['Die','It goes'],['1','East'],['2','South'],['3','West'],['4','North'],['5 or 6','Nowhere']]],
   ['line','It destroys whatever it enters, leviathans and junks too. A current it destroys leaves the game. Off the chart, it is gone.']]},
@@ -94,13 +96,13 @@ const PAGES=[
  {id:'about',title:'About this version',blocks:[
   ['line','Every tile, piece and rule of the box and its expansion is in. Names, pictures and texts are ours.'],
   ['line','No public list shows which 21 of the 35 currents come twice, or how the arrows lie on the leviathans. Both are our own spread.'],
-  ['line','Calm sea and None are choices we added. The Rogue Wave and Maelstrom count toward the leviathans at the start.']]},
+  ['line','Calm sea and None are choices we added.'+(W.length?` The ${plain} ${W.length>1?'count':'counts'} toward the leviathans at the start.`:'')]]},
  {id:'guess',title:'Our own choices',blocks:[
   ['line','Where the published rules did not say, we chose.'],
   ['line','The chart is 7 by 7. The dice numbers run over columns and rows 1 to 6.'],
   ['line','Head on wakes sink both junks.'],
   ['line','Easy solo starts with four leviathans and ends after 24 turns, because the dice squares cannot hold the whole pile.'],
-  ['line','The Rogue Wave rises to strength 3, then 4.']]}];
+  ...when('wave',['line','The Rogue Wave rises to strength 3, then 4.'])]}]};
 GXR.init({key:'tidewake',title:'How to play',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fbf6e8',ink:'#10262d',soft:'#3c545b',line:'#d9ceb2',head:'#0f3f49',headInk:'#fff3d6',go:'#e3b24b',goInk:'#10262d',tile:'#b4d8cf'}});
 })();

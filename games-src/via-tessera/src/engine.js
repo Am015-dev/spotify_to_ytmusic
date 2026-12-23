@@ -96,14 +96,24 @@
     return G;
   };
 
-  // ---- the forum: every player starts with one blue tile, four tiles lie open ----
+  // ---- the forum: every player starts with one blue tile, four tiles lie open. The small box alone: no open row; each player gets one lot, a blue tile or both green tiles ----
   function setupForum(G, o) {
-    var ids = Object.keys(T).filter(function (id) { return T[id].box === 1 ? o.forum : o.forum8; }), blue = shuffle(G, ids.filter(function (id) { return T[id].blue; }));
+    var ids = Object.keys(T).filter(function (id) { return T[id].box === 1 ? o.forum : o.forum8; }), blue = shuffle(G, ids.filter(function (id) { return T[id].blue; })), green = ids.filter(function (id) { return !T[id].blue; }), solo = !o.forum, rest, nemo = [];
     G.pl.forEach(function (p) { p.tiles = []; });
+    if (o.forum && o.forum8) blue.splice(0, 4);   // both boxes: 4 random blue tiles leave the game
     if (o.auction && blue.length > G.np) {   // option: the first blue tiles are bid for with points
       G.auc = { tiles: blue.splice(0, G.np + 1), k: null, high: -1, by: -1, out: [], turn: G.cur };
-    } else for (var t = 0; t < G.np; t++) if (blue.length) getTile(G, (G.cur + t) % G.np, blue.shift());
-    G.forum = { stack: shuffle(G, blue.concat(ids.filter(function (id) { return !T[id].blue; }))), open: [], gone: [], n: ids.length };
+    } else if (!solo) {
+      for (var t = 0; t < G.np; t++) if (blue.length) getTile(G, (G.cur + t) % G.np, blue.shift());
+    } else {   // the small box alone: no open row. Each player is dealt one lot: a blue tile, or both green tiles
+      var lots = shuffle(G, blue.map(function (id) { return [id]; }).concat([green]));
+      for (var s = 0; s < G.np; s++) lots[s].forEach(function (id) { getTile(G, (G.cur + s) % G.np, id); });
+      rest = [].concat.apply([], lots.slice(G.np));
+    }
+    rest = rest || blue.concat(green);   // the tiles not dealt
+    var nb = rest.filter(function (id) { return T[id].blue; })[0];
+    if (solo && G.lone && nb) { rest.splice(rest.indexOf(nb), 1); nemo = [nb]; }   // Nemo's blue tile waits in the stack until his seat takes it
+    G.forum = solo ? { stack: nemo, open: [], gone: rest, n: ids.length, closed: 1 } : { stack: shuffle(G, rest), open: [], gone: [], n: ids.length - (o.forum && o.forum8 ? 4 : 0), closed: 0 };
     refillForum(G);
   }
   // ---- the auction: the first player without a tile offers one with a bid of 0 or more, the others without a tile go higher or pass. The last one takes a tile for nothing ----
@@ -130,7 +140,7 @@
     return G;
   }
   function getTile(G, pi, id) { var p = G.pl[pi]; p.tiles.push(id); if (id === 'store') p.goods.brick++; }   // its 4 new spaces always hold the brick
-  function refillForum(G) { var f = G.forum; while (f.open.length < 4) { if (!f.stack.length) { if (!f.gone.length) return; f.stack = shuffle(G, f.gone); f.gone = []; } f.open.push(f.stack.shift()); } }
+  function refillForum(G) { var f = G.forum; if (f.closed) return; while (f.open.length < 4) { if (!f.stack.length) { if (!f.gone.length) return; f.stack = shuffle(G, f.gone); f.gone = []; } f.open.push(f.stack.shift()); } }
   // how many of the open tiles a Herald that takes n cards back may choose from
   VT.forumReach = function (n) { return D.FORUM_NEED.filter(function (k) { return n >= k; }).length; };
   function useUp(G, pi, id) { var p = G.pl[pi]; p.tiles.splice(p.tiles.indexOf(id), 1); G.forum.gone.push(id); }
@@ -422,7 +432,7 @@
     } else if (h === 'pref') {
       D.PROVS.forEach(function (pv) {
         if (!(G.prov[pv.id].up && (G.prov[pv.id].g || G.prov[pv.id].any))) return;
-        VT.bonusChoice(G, pi, pv.id).forEach(function (g) { var a = { t: 'prov', p: pv.id }; if (g !== G.prov[pv.id].g) a.g = g; m.push(a); if (has(p, 'clerk')) m.push(Object.assign({ sell: 1 }, a)); });
+        VT.bonusChoice(G, pi, pv.id).forEach(function (g) { var a = { t: 'prov', p: pv.id }; if (g !== G.prov[pv.id].g) a.g = g; m.push(a); if (has(p, 'clerk') && !G.prov[pv.id].ash) m.push(Object.assign({ sell: 1 }, a)); });
       });
       m.push({ t: 'pcoins' });
       if (VT.maySpy(G, pi)) m = m.concat(copyMoves(G, pi));
@@ -686,11 +696,11 @@
           pv.f = 0; pv.up = false; return endTurn(G);
         }
         var bonus = G.pm === pi || (pd.card != null && D.CARDS[pd.card].pm && G.lone && G.lone.mode !== 'third') ? 2 : 1, bg = m.g || pv.g;   // the Grand Governor doubles the bonus good, then passes to the right
-        if (VT.bonusChoice(G, pi, m.p).indexOf(bg) < 0 || (m.sell && !has(p, 'clerk'))) throw new Error('bad bonus');
+        if (VT.bonusChoice(G, pi, m.p).indexOf(bg) < 0 || (m.sell && (!has(p, 'clerk') || pv.ash))) throw new Error('bad bonus');
         if (pv.any) pv.g = bg;   // the marker lies there, coin side up, until taxes are collected
+        if (pv.ash) bonus = 0;   // ash rain: no bonus good, so nothing to sell either
         if (m.sell && bonus) { bonus--; p.coins += PRICE[bg]; }
         regionExtras(G, pi, m.p);
-        if (pv.ash) bonus = 0;   // ash rain: no bonus good
         if (has(p, 'tax')) p.coins += VT.coinsOf(G, m.p);
         if (bonus) gain(G, pi, bg, bonus);
         if (G.pm === pi && !(G.lone && G.lone.mode !== 'third')) G.pm = (pi + G.np - 1) % G.np;

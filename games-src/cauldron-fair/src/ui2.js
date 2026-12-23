@@ -7,8 +7,8 @@ const QINFO = {
   bribe: ['Rat Bribe', (p, d) => 'Rat back up to ' + d.max + ', rubies each'],
   bounty: ['Rat Bounty', p => p.ratTails > 0 ? 'Take a 4-chip or points' : 'Take a 4-chip. No rat tails, no points.'],
   fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Droplet +2. Dusk Sighs arrive on day 3.' : 'Droplet +2. The Dusk Sighs are gone.'],
-  tube: ['A droplet step', (p, d) => d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
-  tubep: ['A droplet step', (p, d) => d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
+  tube: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
+  tubep: ['A droplet step', (p, d) => G.opts.rack ? (d.n > 1 ? 'Place ' + d.n + ' steps: pot or rack' : 'Move the pot droplet or the rack droplet') : d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
   crow: ['Wren Feather: pick one', () => 'Place one as your next chip'],
   peek: ['Peek and Pick', () => 'Place one chip, or none'],
@@ -31,7 +31,7 @@ const EVAL_Q = { tube: 1, gift: 1, g2: 1, g4: 1, p1: 1, g3: 1, p2: 1, p4: 1, de:
 function qKeys(m, p) {   // chips to show on an option button
   const out = [];
   if (m.items) m.items.forEach(k => out.push(k));
-  else if (m.k && /^tube/.test(m.t)) D.TUBES.slice(p.tube + 1, p.tube + 1 + m.k).forEach(k => { if (/^[A-Z]/.test(k)) out.push(k); });
+  else if (m.k && /^tube/.test(m.t)) (G.opts.rack ? [] : D.TUBES).slice(p.tube + 1, p.tube + 1 + m.k).forEach(k => { if (/^[A-Z]/.test(k)) out.push(k); });
   else if (m.o && /^[A-Z][1-46]$/.test(m.o)) out.push(m.o);
   else if (m.to) out.push(m.to);
   else if (m.i > 0) { const c = (p.six || []).concat(p.aside || []).find(x => x && x.i === m.i); if (c) out.push(c.c + c.v); }
@@ -105,12 +105,14 @@ function renderMe() {
 }
 // the test tubes: 12 rewards on a rack, the tube droplet in its glass; lit = how many glasses the steps in hand can reach
 function tubesEl(p, lit) {
+  if (G.opts.rack) return h('button.tubes.rack', { type: 'button', 'data-a': 'tubes', 'aria-label': 'Exchange rack: ' + (p.seat === viewSeat() ? 'your' : p.name + '\'s') + ' number is ' + D.RACK[p.tube] + (p.tube < 12 ? ', next ' + D.RACK[p.tube + 1] : '') }, D.RACK.map((r, i) =>
+    h('span.tb' + (i < p.tube ? '.past' : i === p.tube ? '.here' : i <= p.tube + (lit || 0) ? '.lit' : ''), { html: (i === p.tube ? ico('drop', 14) : '') + '<b>' + r + '</b>' })));
   const pic = r => !r ? '' : r === 'ruby' ? ico('ruby', 18) : r.slice(0, 2) === 'vp' ? '<b>' + r[2] + '</b>' : chipHTML(r, 22);
   return h('button.tubes', { type: 'button', 'data-a': 'tubes', 'aria-label': 'Test tubes: droplet in glass ' + p.tube + ' of 12' + (p.tube < 12 ? ', next: ' + CF.tubeText(D.TUBES[p.tube + 1]) : '') }, D.TUBES.map((r, i) =>
     h('span.tb' + (i < p.tube ? '.past' : i === p.tube ? '.here' : i <= p.tube + (lit || 0) ? '.lit' : '') + (r.slice(0, 2) === 'vp' ? '.pt' : ''), { html: i === p.tube ? ico('drop', 20) : pic(r) })));
 }
 function renderTubes() {
-  let e = $('#tubes'); const on = G.opts && G.opts.tubes; if (!on) { if (e) e.remove(); return; }
+  let e = $('#tubes'); const on = G.opts && (G.opts.tubes || G.opts.rack); if (!on) { if (e) e.remove(); return; }
   if (!e) { e = h('div#tubes'); $('#me').after(e); } const p = G.players[focusSeat()]; e.innerHTML = ''; e.appendChild(tubesEl(p, p.q && /^tube/.test(p.q.h) ? p.q.d.max : 0));
 }
 function renderStage() {
@@ -181,7 +183,7 @@ function renderActs() {
 function qSide() { return innerWidth >= 1200 && !document.documentElement.classList.contains('ph'); }
 function renderQ(p, legal, qb) {
   const q = p.q, info = QINFO[q.h]; if (qb.hidden) { UI.qT = tapMark(); qb.classList.toggle('late', bfAnim() && !!BF.launch && Date.now() - BF.launch.t < 300); } qb.hidden = false;   // late: the drawn chip lands first, then its question slides in
-  const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1 }[q.h];
+  const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1, givetake: 1, basket: 1, strong: 1, trade: 1 }[q.h];
   qb.append(h('div.qt', fromCard && G.fcard ? fortImg(fcardOf(G.fcard) || { id: G.fcard }, 'qfimg') : null, h('b', info[0]), h('div.qx', info[1](p, q.d))));
   if (p.hold.length && p.hold[0] && p.hold[0].c) qb.append(h('div.hold', { 'data-priv': p.seat }, p.hold.map((c, i) => h('span.cb', chipN(c.c + c.v, 34)))));
   if (q.h === 'six') qb.classList.add('q-six'); else qb.classList.remove('q-six');

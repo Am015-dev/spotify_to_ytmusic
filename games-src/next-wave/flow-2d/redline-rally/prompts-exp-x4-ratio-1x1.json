@@ -1,0 +1,26 @@
+{
+ "box": "x4",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos.",
+ "wired": true,
+ "cards": [
+  [
+   "exp-x4-car-teal",
+   "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos. A small vintage open racing car seen exactly from the side, teal body with a cream stripe, two round wheels, facing right. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x4-car-rose",
+   "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos. A small vintage open racing car seen exactly from the side, light pink body with a white stripe, two round wheels, facing right. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ],
+  [
+   "exp-x4-car-umber",
+   "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos. A small vintage open racing car seen exactly from the side, brown body with a sand coloured stripe, two round wheels, facing right. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ],
+ "skipped": [
+  "rival cards and ability cards: numbers and words, drawn on the page",
+  "sponsor cards: share the family pictures of the base game",
+  "marker cards: the names stand in the race info"
+ ]
+}

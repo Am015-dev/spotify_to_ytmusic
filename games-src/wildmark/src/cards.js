@@ -5,7 +5,8 @@
   W.SETS = ['a', 'b', 'c', 'd'];
   W.CARDSX = {
     bear: { b: { title: 'Bear Trios', rule: 'Each group of exactly 3 bears scores 10.' }, c: { title: 'Mixed Dens', rule: 'Groups of 1, 2 or 3 bears score 2, 5, 8; +3 for one of each size.' }, d: { title: 'Big Dens', rule: 'Groups of 2, 3 or 4 bears score 5, 8, 13.' },
-      E: { title: 'Edge Bears', rule: 'Each bear with no bear beside it and a free space beside it scores 3.' }, F: { title: 'Bear Court', rule: 'Each group of 3 or more bears that touches all four other animals scores 12.' }, G: { title: 'Forest Dens', rule: 'Pairs of bears, one of them on forest. 1 to 4 pairs score 5, 12, 20, 29.' } },
+      E: { title: 'Edge Bears', rule: 'Each bear with no bear beside it and a free space beside it scores 3.' }, F: { title: 'Bear Court', rule: 'Each group of 3 or more bears that touches all four other animals scores 12.' }, G: { title: 'Forest Dens', rule: 'Pairs of bears, one of them on forest. 1 to 4 pairs score 5, 12, 20, 29.' },
+      P: { title: 'Same Size', rule: 'Groups of 1, 2, 3 or 4 bears score 2, 5, 9, 13 each. Only your best group size counts.' }, T: { title: 'Lone Fisher', rule: 'Bears beside a salmon and beside no other bear: 1 to 7 score 3, 6, 9, 13, 17, 22, 27.' } },
     elk: { b: { title: 'Elk Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk score 2, 5, 9, 13.' }, c: { title: 'Elk Meadow', rule: 'Any connected group of elk scores by size: 2, 4, 7, 10, 14, 18, 23, 28.' }, d: { title: 'Elk Rings', rule: 'Elk side by side around one space score by number: 2, 5, 8, 12, 16, 21.' },
       E: { title: 'Half Rings', rule: 'Groups of exactly 3 elk in a half ring. 1, 2, 3 groups score 10, 21, 33.' }, F: { title: 'Quiet Threes', rule: 'Each triangle of 3 elk scores 13, less 1 for each animal beside it.' }, G: { title: 'Meadow Herds', rule: 'Shapes of 1, 2, 3 (triangle) or 4 (diamond) elk with one on meadow score 3, 6, 10, 14.' } },
     salmon: { b: { title: 'Short Runs', rule: 'Salmon runs (each touching at most 2 salmon) of 1-5+: 2, 4, 9, 11, 17.' }, c: { title: 'Long Runs', rule: 'Only runs of 3, 4 or 5+ salmon score: 10, 12, 15.' }, d: { title: 'Busy Rivers', rule: 'Each run of 3 or more salmon scores 1 per salmon plus 1 per other animal touching it.' },
@@ -13,7 +14,7 @@
       P: { title: 'Company', rule: 'Runs of 3 or more. Each group of another animal beside the run scores 1, 3, 5 for 1, 2, 3 of them.' } },
     hawk: { b: { title: 'Watching Hawks', rule: 'Lone hawks that see another hawk in a straight line: 2-8+ score 5, 9, 12, 16, 20, 24, 28. Only a hawk blocks the view.' }, c: { title: 'Sight Lines', rule: 'Each straight line between two hawks scores 3. Only another hawk blocks it.' }, d: { title: 'Hawk Pairs', rule: 'Pairs of hawks in line score 4, 7, 9 for 1, 2, 3+ kinds of animals between them.' },
       E: { title: 'Only You', rule: 'Each pair of hawks that see only each other, with a gap, scores 7.' }, F: { title: 'Fox Watch', rule: 'Hawks that see a fox over a gap. 1 to 7 score 2, 5, 8, 10, 16, 18, 25.' }, G: { title: 'Wide View', rule: 'Pairs of hawks with 3 or more lands between them. 1 to 4 pairs score 7, 14, 22, 30.' },
-      P: { title: 'Open Sky', rule: 'Free spaces beside your hawks: 3, 6, 9, 12, 16, 20, 25, 30 score 2, 4, 7, 10, 14, 18, 22, 27.' } },
+      P: { title: 'Open Sky', rule: 'Free spaces beside your hawks: 3, 6, 9, 12, 16, 20, 25, 30 score 2, 4, 7, 10, 14, 18, 22, 27.' }, T: { title: 'Two in Sight', rule: 'Hawks that see both an elk and a fox in a straight line: 1 to 7 score 3, 6, 9, 13, 17, 22, 27. Only a hawk blocks the view.' } },
     fox: { b: { title: 'Fox Pairs Seen', rule: 'Each fox: 3, 5, 7 for 1, 2, 3 kinds of animal pairs next to it (not foxes).' }, c: { title: 'Fox Favourite', rule: 'Each fox: 1 point per animal of the most common kind next to it (not foxes).' }, d: { title: 'Fox Dens', rule: 'Each pair of foxes: 5, 7, 9, 11 for 1-4 kinds of animal pairs around it (not foxes).' },
       E: { title: 'In the Crowd', rule: 'Each fox: 4 with animals on all six sides, 2 with four or five.' }, F: { title: 'Two Friends', rule: 'Each fox with exactly two kinds of animals beside it scores 4 (foxes count).' }, G: { title: 'Many Lands', rule: 'Each fox: 1 for each land that touches its tile.' },
       P: { title: 'One, Two, Three', rule: 'Each fox: 1 for a single animal beside it, 2 for a pair, 2 for three of a kind (not foxes).' } }
@@ -21,7 +22,7 @@
   // one shared card for all five animals: every connected group scores by size (f = family, i = the step between family and the normal cards)
   W.SHARED = { f: { title: 'Family Card', rule: 'Each group of the same animal scores 2, 5 or 9 for 1, 2 or 3+.', pts: [0, 2, 5, 9] }, i: { title: 'Middle Card', rule: 'Each group of the same animal scores 5, 8 or 12 for 2, 3 or 4+.', pts: [0, 0, 5, 8, 12] } };
   W.cardInfo = function (a, set) { return set === 'x' ? { title: 'Secret card', rule: 'A rival knows this card. It opens when that rival uses an acorn, or at the end.' } : !set || set === 'a' ? W.CARDS[a] : W.SHARED[set] || W.CARDSX[a][set]; };
-  W.drawCards = function (rnd, X) { var o = {}; W.ANI.forEach(function (a) { var d = 'abcd' + (X && X.cards ? 'EFG' : '') + (X && X.promo && W.CARDSX[a].P ? 'P' : ''); o[a] = d[Math.floor(rnd() * d.length)]; }); return o; };   // the normal game: one of the four cards per animal, extras join the draw
+  W.drawCards = function (rnd, X) { var o = {}; W.ANI.forEach(function (a) { var d = 'abcd' + (X && X.cards ? 'EFG' : '') + (X && X.promo && W.CARDSX[a].P ? 'P' : '') + (X && X.duo && W.CARDSX[a].T ? 'T' : ''); o[a] = d[Math.floor(rnd() * d.length)]; }); return o; };   // the normal game: one of the four cards per animal, extras join the draw
   W.sameCards = function (x) { var o = {}; W.ANI.forEach(function (a) { o[a] = x; }); return o; };
   function cells(env, a) { var o = []; for (var c in env) if (env[c].tok === a) o.push(c); return o; }
   function groups(env, a) { var seen = {}, out = []; cells(env, a).forEach(function (c) { if (seen[c]) return; var g = [], st = [c]; seen[c] = 1; while (st.length) { var x = st.pop(); g.push(x); nb(x).forEach(function (n) { if (!seen[n] && env[n] && env[n].tok === a) { seen[n] = 1; st.push(n); } }); } out.push(g); }); return out; }
@@ -53,7 +54,7 @@
     };
     return rec(pairs.filter(function (x) { return x.v > 0; }).sort(function (x, y) { return y.v - x.v; }));
   }
-  // cards E, F, G (box x3) and P (box x1), in capitals: a small f is the Family card. Each returns points and fills lit
+  // cards E, F, G (box x3), P (box x1) and T (box x2), in capitals: a small f is the Family card. Each returns points and fills lit
   function land(env, c, t) { return env[c].t.indexOf(t) >= 0; }
   function around(env, g) { var o = []; g.forEach(function (x) { nb(x).forEach(function (y) { if (env[y] && env[y].tok && g.indexOf(y) < 0 && o.indexOf(y) < 0) o.push(y); }); }); return o; }   // animals beside a group, each once
   function dirOf(a, b) { return nb(a).indexOf(b); }
@@ -75,7 +76,12 @@
     return go(g.slice().sort());
   }
   function seesFox(env, c) { var p = pk(c); return DIRS.some(function (D) { for (var s = 1; s <= 30; s++) { var y = env[k(p[0] + s * D[0], p[1] + s * D[1])]; if (y && y.tok === 'hawk') return false; if (y && y.tok === 'fox') return s > 1; } return false; }); }
+  function sees(env, c, a) { var p = pk(c); return DIRS.some(function (D) { for (var s = 1; s <= 30; s++) { var y = env[k(p[0] + s * D[0], p[1] + s * D[1])]; if (y && y.tok === a) return true; if (y && y.tok === 'hawk') return false; } return false; }); }   // also right beside it
+  var DUO = [0, 3, 6, 9, 13, 17, 22, 27];
   var EXTRA = {
+    bearP: function (env, lit) { var by = {}, v = 0, best = 0; groups(env, 'bear').forEach(function (g) { (by[g.length] = by[g.length] || []).push(g); }); [2, 5, 9, 13].forEach(function (p, i) { var n = (by[i + 1] || []).length * p; if (n > v) { v = n; best = i + 1; } }); (by[best] || []).forEach(function (g) { g.forEach(function (c) { lit.push(c); }); }); return v; },
+    bearT: function (env, lit) { var n = 0; cells(env, 'bear').forEach(function (c) { var y = nb(c); if (y.some(function (z) { return tokAt(env, z, 'salmon'); }) && !y.some(function (z) { return tokAt(env, z, 'bear'); })) { n++; lit.push(c); } }); return T(DUO, n); },
+    hawkT: function (env, lit) { var h = cells(env, 'hawk').filter(function (c) { return sees(env, c, 'elk') && sees(env, c, 'fox'); }); h.forEach(function (c) { lit.push(c); }); return T(DUO, h.length); },
     bearE: function (env, lit) { var v = 0; cells(env, 'bear').forEach(function (c) { if (!nb(c).some(function (y) { return tokAt(env, y, 'bear'); }) && nb(c).some(function (y) { return !env[y]; })) { v += 3; lit.push(c); } }); return v; },
     bearF: function (env, lit) { var v = 0; groups(env, 'bear').forEach(function (g) { var o = {}; if (g.length < 3) return; around(env, g).forEach(function (y) { o[env[y].tok] = 1; }); if (Object.keys(o).length === 4) { v += 12; g.forEach(function (c) { lit.push(c); }); } }); return v; },
     bearG: function (env, lit) { var n = 0; groups(env, 'bear').forEach(function (g) { if (g.length === 2 && g.some(function (c) { return land(env, c, 'forest'); })) { n++; lit.push(g[0], g[1]); } }); return T([0, 5, 12, 20, 29], n); },

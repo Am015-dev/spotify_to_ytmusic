@@ -95,7 +95,7 @@ function showFinal() {
     const row = h('tr' + (G.winners.indexOf(p.seat) >= 0 ? '.w' : ''), h('td', p.seat === viewSeat() ? 'You' : p.name)); gains.forEach(x => row.appendChild(h('td', x))); row.append(h('td', p.vp - sum), h('td', h('b', p.vp))); t.appendChild(row);
   }
   body.appendChild(h('div', { style: 'overflow-x:auto' }, t));
-  body.appendChild(h('p.sm', 'D1 to D' + LASTD() + ' are the points each day brought (fortune cards included). Extra: leftover rubies, 2 rubies for 1 point at the end. Tie: the cauldron that went furthest on the last day wins.'));
+  body.appendChild(h('p.sm', 'D1 to D' + LASTD() + ' are the points each day brought (fortune cards included). Extra: leftover rubies, 2 rubies for 1 point at the end' + (G.opts.aunts ? ', 2 for each penny you kept' : '') + (G.opts.rack ? ', and the rack: all chip numbers divided by your glass' : '') + '. Tie: the cauldron that went furthest on the last day wins.'));
   const cfg = UI.cfg || {};
   const online = typeof NET !== 'undefined' && NET.on;
   box.appendChild(body);

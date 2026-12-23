@@ -58,7 +58,7 @@ function showResult() {
   rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (D.M.SQ) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Incense and gold</span></td>' + sc.map(function (s) { return '<td>' + (s.by.square ? s.by.square.pts : '–') + '</td>'; }).join('') + '</tr>';
-  if (G.forum) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Triumph tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.triumph ? s.by.triumph.pts : '–') + '</td>'; }).join('') + '</tr>';
+  if (G.forum && !G.forum.closed) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Triumph tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.triumph ? s.by.triumph.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (D.M.TRACK) rows += '<tr><td><span class="gi">' + icon('ship') + 'Ship track</span></td>' + sc.map(function (s) { return '<td>' + (s.by.byz ? s.by.byz.pts : '–') + '</td>'; }).join('') + '</tr>';
   rows += loneRows(sc);
   rows += '<tr class="tot"><td>Total</td>' + sc.map(function (s) { return '<td>' + s.total + '</td>'; }).join('') + '</tr>';
@@ -67,7 +67,7 @@ function showResult() {
   var youWin = le && le.h ? w < G.np : UI.mode !== 'hot' && (w === 0 || mateOf(w) === 0);
   r.innerHTML = '<div class="panel"><h2>' + (le && le.h ? le.h : winnerLine(w) ? esc(winnerLine(w)) : UI.mode === 'hot' ? esc(G.pl[w].name) + ' wins!' : youWin ? 'You win!' : G.np > 2 ? esc(G.pl[w].name) + ' wins' : 'The rival wins') + '</h2>' +
     '<table class="sc-table"><thead><tr><th>Patron</th>' + G.pl.map(function (p) { return '<th>' + esc(p.name) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<p class="small">' + (le && le.p ? le.p : sc.filter(function (s) { return s.total === sc[w].total; }).length > 1 ? 'Tie: the Grand Governor tile decides.' : 'Each patron scores once per card showing it.') + '</p>' +
+    '<p class="small">' + (le && le.p ? le.p : sc.filter(function (s) { return s.total === sc[w].total; }).length > 1 ? 'Tie: the ' + (G.mk ? 'Fish Master' : 'Grand Governor') + ' tile decides.' : 'Each patron scores once per card showing it.') + '</p>' +
     '<button type="button" class="btn" id="ragain">Play again</button><button type="button" class="btn alt" id="rmap">See the map</button><button type="button" class="btn alt" id="rhome">Title</button></div>';
   r.hidden = false; sfx(youWin ? 'win' : 'card');
   $('#ragain').onclick = function () { startGame(UI.mode, { lvl: UI.lvl, np: G.np, map: UI.map === 'any' ? drawMap() : G.map }); };

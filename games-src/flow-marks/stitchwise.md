@@ -8,10 +8,10 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Blue button tokens replacing the card ones | 50 | card picture, 5:7 (Flow 3:4) | missing |
-| ? | Black leather patches | 3 |  | missing |
-| ? | Grey leather patches | 2 |  | missing |
-| ? | Spool of thread | 1 |  | missing |
+| **FLOW** | Blue button tokens replacing the card ones | 50 | card picture, 5:7 (Flow 3:4) | in |
+| ? | Black leather patches | 3 |  | in |
+| ? | Grey leather patches | 2 |  | in |
+| ? | Spool of thread | 1 |  | in |
 
 ## x2: The small ribbon card (promo)
 

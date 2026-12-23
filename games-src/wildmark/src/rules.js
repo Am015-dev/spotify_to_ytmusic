@@ -77,7 +77,7 @@
       ['note', 'Alone: see [[solo|Playing alone]].']] },
     cardPage('bear'), cardPage('elk'), cardPage('salmon'), cardPage('hawk'), cardPage('fox'),
     { id: 'sets', title: 'Which cards score', blocks: [
-      ['line', 'Every animal has ' + (x.cards ? 'seven cards, A to G' : 'four cards, A to D') + (x.promo ? '. Salmon, hawk and fox have one more' : '') + '. Under <b>Scoring cards</b> you choose:'],
+      ['line', 'Every animal has ' + (x.cards ? 'seven cards, A to G' : 'four cards, A to D') + (x.promo ? '. Bear, salmon, hawk and fox have one more' : '') + (x.duo ? '. Bear and hawk have ' + (x.promo ? 'another one' : 'one more') : '') + '. Under <b>Scoring cards</b> you choose:'],
       ['row', rbAni('bear'), 'Drawn', 'One of them for each animal. The normal game.'],
       ['row', rbAni('elk'), 'First game', 'The A cards.'],
       ['row', rbAni('salmon'), 'Family', 'Groups of 1, 2, 3 or more: 2, 5, 9.'],

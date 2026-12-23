@@ -124,7 +124,7 @@ upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=P.fac!=null?P
   for(const k in UPGRADES){const U=UPGRADES[k];if((!U.ex||(ex&&ex[U.ex]))&&fits(U)&&slots.includes(U.slot))slots.push(...addedSlots(U))}
   return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return slots.some(sl=>slotFits(sl,U))&&(!U.ex||(ex&&ex[U.ex]))&&fits(U)&&(!U.small||T.base!=='L')&&(!U.large||T.base==='L')})};
 // ---------- rules hooks ----------
-const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone)||hkAny('lent',s,id);
+const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone&&!u.cov)||hkAny('lent',s,id);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
 const within=(a,b,r)=>baseDist(a,B(a),b,B(b))<=r*RANGE;
 function friendsOf(s){return alive().filter(o=>o.side===s.side&&o!==s)}
@@ -161,12 +161,12 @@ function exLateAttack(){const s=alive().find(o=>pilotHas(o,'corinne')&&!o.flags.
   if(isHuman(s.side)){ask(s.side,'corinne',s.name,'Attack now, at the start of the End phase? It then cannot attack next round.',[{k:'y',l:'Attack now'},{k:'n',l:'No'}],a=>a==='y'?go():no());return true}
   if(aiLate(s)){go();return true}s.fired=f;return exLateAttack()}
 function exCanActStressed(s){return pilotHas(s,'tamsin')||hkAny('actStress',s)}
-function isIonized(s){return s.base==='L'?s.ion>=2:s.ion>=1}// large ships need 2 ion tokens [R15]
+function isIonized(s){return s.huge?false:s.base==='L'?s.ion>=2:s.ion>=1}// large ships need 2 ion tokens [R15]
 // ---- stress: every token goes through here so "receive stress" abilities trigger. Captain Orrin may take a friend's token:
 // the computer decides at once; a human's choice waits in G.pendS until the next safe point (flushStress), where it is asked.
 function orrinFor(s){return friendsOf(s).find(o=>pilotHas(o,'orrin')&&o.stress<=2&&within(o,s,2))}
 // every focus token gained and every stress token removed goes through these two, so "after you gain / remove" powers trigger; their choices wait in G.pendF for the next flushStress
-function gainFocus(s,n,act){s.focus+=n;if(pilotHas(s,'perrin')||friendsOf(s).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
+function gainFocus(s,n,act){if(s.huge)return;s.focus+=n;if(pilotHas(s,'perrin')||friendsOf(s).some(o=>up(o,'u_ferro')))(G.pendF=G.pendF||[]).push({id:s.id,act:!!act});if(hkAny('focusIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'focused'})}
 function dropStress(s){s.stress--;hkEach('stressOff',s);if(up(s,'u_koa')){mark('koa');lg(s.side,`${sname(s)}'s engineer turns the relief into a focus token.`);gainFocus(s,1)}}
 // ion tokens go through here: Orla Finch may answer each one at the next safe point
 function giveIon(s,n){s.ion+=n;if(hkAny('ionIf',s))(G.pendF=G.pendF||[]).push({id:s.id,ev:'ionised'});if(enemiesOf(s).some(o=>pilotHas(o,'orla')))(G.pendF=G.pendF||[]).push({id:s.id,ion:1})}
@@ -180,7 +180,7 @@ function flushFocus(p,k){const s=ship(p.id);if(!s||!s.alive)return k();if(p.ev)r
   const swap=()=>{f.flags.ferro=true;token=false;s.focus--;s.evade++;mark('ferro');lg(f.side,`${sname(f)}'s decoy officer gives ${sname(s)} an evade token instead of the focus.`);move()};
   if(isHuman(f.side))return ask(f.side,'ferro','Decoy Officer Ferro',`${s.name} just got a focus token. Give it an evade token instead?`,[{k:'n',l:'Keep the focus'},{k:'y',l:'Evade instead'}],a=>a==='y'?swap():move());
   aiFerro(s)?swap():move()}
-function giveStress(t,from){t.stress++;if(from){mark('orrin');lg(t.side,`${sname(t)} takes the stress token meant for ${sname(from)}.`)}
+function giveStress(t,from){if(t.huge)return;t.stress++;if(from){mark('orrin');lg(t.side,`${sname(t)} takes the stress token meant for ${sname(from)}.`)}
   if(pilotHas(t,'sorin')){gainFocus(t,1);mark('sorin');lg(t.side,`${sname(t)} turns the pressure into focus.`)}if(hkAny('stressedIf',t))(G.pendF=G.pendF||[]).push({id:t.id,ev:'stressed'})}// [H] Sorin Vael always takes the focus: it has no downside
 function addStress(s,n){n=n||1;for(let i=0;i<n;i++){const y=orrinFor(s);if(y&&isHuman(y.side)){G.pendS.push(s.id);continue}if(y&&aiOrrin(y,s))giveStress(y,s);else giveStress(s)}fx('stress',{id:s.id})}
 function flushStress(k){if(G.pendF&&G.pendF.length)return flushFocus(G.pendF.shift(),()=>flushStress(k));if(!G.pendS||!G.pendS.length)return k();const s=ship(G.pendS.shift());if(!s||!s.alive)return flushStress(k);const y=orrinFor(s);if(!y){giveStress(s);return flushStress(k)}
@@ -254,7 +254,7 @@ function bombPoly(t){const out=[];for(let i=0;i<8;i++){const a=i/8*2*Math.PI;out
 function detonateBombs(k){seqEach(G.bombs.filter(t=>FUSED.includes(t.k)),(t,next)=>hkSeq('bombStop',()=>blowUp(t,next),t,next),
   ()=>{G.bombs=G.bombs.filter(t=>!FUSED.includes(t.k)||t.held===G.round);G.phase='combat';k()})}
 function blowUp(t,next9){G.bombT=t.k;const next=()=>{G.bombT=null;next9()};lg(t.by,`The ${BOMBN[t.k].replace(/^an? /,'')} detonates!`);fx('blast',{x:t.x,y:t.y});
-    seqEach(alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE||hkAny('bombSafe',s,t))return nx();if(BOMBFX[t.k])return BOMBFX[t.k](s,nx,t);if(t.k==='ionb'){giveIon(s,2);lg(s.side,`${sname(s)} gets 2 ion tokens.`);return flushStress(nx)}if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},()=>hkSeq('bombGone',next,t))}
+    seqEach(G.epic?oneSection(t):alive(),(s,nx)=>{const d=Math.max(0,polyPointDist(t,corners(s,B(s)))-BOMB_R);if(d>RANGE||hkAny('bombSafe',s,t))return nx();if(BOMBFX[t.k])return BOMBFX[t.k](s,nx,t);if(t.k==='ionb'){giveIon(s,2);lg(s.side,`${sname(s)} gets 2 ion tokens.`);return flushStress(nx)}if(t.k==='quake'){lg(s.side,`${sname(s)} is shaken: 1 damage.`);return dealDamage(s,1,0,null,nx)}lg(s.side,`${sname(s)} is seared: a faceup damage card, straight past the shields.`);dealCardDirect(s,null,nx)},()=>hkSeq('bombGone',next,t))}
 function checkMines(s,tp,k){seqEach(G.bombs.filter(t=>!FUSED.includes(t.k)),(t,nx9)=>{G.bombT=t.k;const nx=()=>{G.bombT=null;nx9()};const P=bombPoly(t);const hit=(polyOverlap(corners(s,B(s)),P)||tp.some(p=>polyPointDist(p,P)<=TPL_W/2))&&!hkAny('bombSafe',s,t);
     if(hit&&s.alive&&t.k==='net'){mark('net');lg(s.side,`${sname(s)} flies into a snare net: 1 damage, 2 ion tokens, no action.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);s.flags.skipAct=true;giveIon(s,2);return dealDamage(s,1,0,null,()=>hkSeq('bombGone',()=>flushStress(nx),t))}
     if(hit&&s.alive&&t.k==='clus'){mark('clus');const d=bombDice(s,t,2);lg(s.side,`${sname(s)} triggers a scatter mine: ${diceText(d)}.`);fx('blast',{x:t.x,y:t.y});G.bombs=G.bombs.filter(x=>x!==t);return dealDamage(s,cnt(d,'hit')+cnt(d,'crit'),0,null,()=>hkSeq('bombGone',nx,t))}

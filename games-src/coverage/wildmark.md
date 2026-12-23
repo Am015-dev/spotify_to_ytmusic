@@ -70,43 +70,47 @@
 | Limit 10: one secret card each, open once an acorn is spent |  | in | base-box-test.js: limit 10 |
 | Every tick is one step on the trail |  | in | base-box-test.js: trail |
 
-### Rare Visitors (small card pack) (2021, on by default (the two cards that are not public are left out and named on its rule page)): incomplete
+### Rare Visitors (small card pack) (2021, on by default (the elk card is not public: left out and named on its rule page)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Card P: salmon, hawk, fox | 3 | 3 | in | PHOTO |
-| Card P: bear, elk | 2 | 0 | not public: only the first line of each table can be seen; searched shops, publisher, databases, reviews | PHOTO |
+| Card P: bear, salmon, hawk, fox | 4 | 4 | in | PHOTO |
+| Card P: elk | 1 | 0 | not public: pairs by direction, 1 pair = 5; the other numbers and shapes are hidden in every picture; searched 23 Dec: 8 shops, publisher, two catalogues, reviews | PHOTO |
 | Rule sheet | 1 | 0 | not public: only its front is pictured | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One of four cards is drawn per animal | adds: one more card for salmon, hawk and fox joins the draw | in | x-test.js: x1 draw |
+| One of four cards is drawn per animal | adds: one more card for bear, salmon, hawk and fox joins the draw | in | x-test.js: x1 draw |
+| Bears score by groups | replaces: groups of 1, 2, 3, 4: 2, 5, 9, 13 each; only the best single group size | in | x-test.js: bear P |
 | Salmon score by the length of the run | replaces: a run of 3+ scores the groups of other animals beside it: 1, 3, 5 | in | x-test.js: salmon P |
 | Hawks score by number or sight | replaces: free spaces beside all hawks, each counted once | in | x-test.js: hawk P |
-| Foxes score what is beside them | replaces: a single, a pair and a triple of one kind: 1, 2, 2 | part: players ask whether the last number is a misprint; we use the printed one | x-test.js: fox P |
+| Foxes score what is beside them | replaces: a single, a pair and a triple of one kind: 1, 2, 2 | in: players ask whether the last number is a misprint; the printed one counts here | x-test.js: fox P |
 
-### Two Strangers (two cards) (2022, not built): not started
+### Two Strangers (two cards) (2022, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Card for the bear, card for the hawk | 2 | 0 | not public: the idea is described, the points are nowhere: publisher, shops, databases searched | LIST |
+| Card for the bear, card for the hawk | 2 | 2 | in | PHOTO |
+| Rule card | 1 | 1 | in: its text is our rule page | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One of four cards is drawn per animal | adds: one more card for bear and hawk | not public: no points known |  |
+| One of four cards is drawn per animal | adds: one more card for bear and hawk | in | x-test.js: x2 draw |
+| Bears score by groups | replaces: bears beside a salmon and beside no other bear, 1 to 7: 3 6 9 13 17 22 27 | in | x-test.js: bear T table / bear T: a salmon beside |
+| Hawks score by number or sight | replaces: hawks that see an elk and a fox in a line, 1 to 7: 3 6 9 13 17 22 27; only a hawk blocks | in | x-test.js: hawk T table / hawk T: both |
 
 ### Waymarks (the big box) (2023, on by default; quick rules = another way to play, offered in the set-up, off): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Tiles | 45 | 45 | part: number, keystones and splits as published; no public list; counts and split fit the book and the pictures; about 30 of the animals on them are ours | BOOK, PHOTO |
+| Tiles | 45 | 45 | not public: no list of the 45 tiles is public. Number, keystones and splits are as published and all 45 are in the game; about 30 of the animals on them are ours | BOOK, PHOTO |
 | of these keystones | 15 | 15 | in | BOOK |
 | Starting triads | 5 | 5 | in | BOOK |
 | Animals, 7 of each | 35 | 35 | in | BOOK |
 | Acorns | 15 | 15 | in | BOOK |
 | Scoring cards E, F, G | 15 | 15 | in | BOOK, PHOTO |
 | Waymark pieces, 6 per land | 30 | 30 | in | BOOK |
-| Waymark cards, 12 per land | 60 | 60 | part: all 12 kinds seen; which animals stand on 8 of the cards (meadow B D, marsh C D, river B C D, forest D) follows from the pattern of the others | BOOK, PHOTO |
+| Waymark cards, 12 per land | 60 | 60 | not public: all 12 kinds and 60 cards are in the game; which animals stand on 8 of the 60 (meadow B D, marsh C D, river B C D, forest D) is hidden in every picture and follows the pattern of the others | BOOK, PHOTO |
 | Scenarios | 20 | 20 | in | BOOK |
 | Season goals with waymarks | 20 | 20 | in | BOOK |
 | Trail: steps to walk | 40 | 40 | in | BOOK |
@@ -131,7 +135,7 @@
 | Card hawk G | adds: pairs over three lands: 7 14 22 30 | in | x-test.js: card hawk G |
 | Card fox E | adds: six around it 4, four or five 2 | in | x-test.js: card fox E |
 | Card fox G | adds: lands at its edges, 1 each | in | x-test.js: card fox G |
-| Card fox F | adds: exactly two kinds around it: 4 | part: the card says 4, the text of the book 3 | x-test.js: card fox F |
+| Card fox F | adds: exactly two kinds around it: 4 | in: the card says 4, the text of the book 3: the card counts here | x-test.js: card fox F |
 | Set-up of the stack | adds: one more tile per player | in | x-test.js: way stack |
 | Set-up of the valley | adds: an extra keystone each, last player picks first | in | x-test.js: way keystone |
 | Set-up of the table | adds: per land as many cards and pieces as players, solo two cards | in | x-test.js: way table |
@@ -145,13 +149,15 @@
 | Scenarios 11 to 20: a card taken is gone | exception: two players may take the same one | in | x-test.js: scen same card |
 | Goals: one tick for the winner | replaces: with waymarks everybody who reaches a goal may tick one, solo too | in | x-test.js: goals |
 
-### Far Waymarks (small card pack) (2024, on by default, needs Waymarks (the card that is not public is left out and named on its rule page)): incomplete
+### Far Waymarks (small card pack) (2024, on by default, needs Waymarks (the meadow card is not public: left out and named on its rule page)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Waymark cards P1 | 5 | 4 | part: the meadow card is half hidden in every picture | PHOTO |
-| Waymark cards P2, P3 | 10 | 10 | part: text seen for forest, taken over for the other lands | PHOTO |
+| Waymark cards P1: peak, forest, marsh, river | 4 | 4 | in | PHOTO |
+| Waymark card P1: meadow | 1 | 0 | not public: half hidden in every picture; searched 23 Dec: 7 shops, publisher, two catalogues | PHOTO |
+| Waymark cards P2, P3: forest | 2 | 2 | in | PHOTO |
+| Waymark cards P2, P3: the other four lands | 8 | 8 | not public: in the game with the function of the forest cards for their own land; the texts of these eight are in no picture | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 12 waymark cards per land | adds: up to 3 more join each pile | part: 14 of 15 built | x-test.js: x4 cards |
+| 12 waymark cards per land | adds: up to 3 more join each pile | in: the cards themselves are counted above | x-test.js: x4 cards |

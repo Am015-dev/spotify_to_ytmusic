@@ -521,7 +521,7 @@ function doAbbot(){const c=G.cur,p=P(c.p),r=abbotOut(c.p),F=G.fd[r],pts=nbrCount
 function figsIn(root){return G.figs.filter(f=>find(f.s)===root)}
 function isFol(k){return k==='f'||k==='big'||k==='abb'||k==='may'||k==='car'||k==='shw'||k==='ph'}
 // figures in the list go home; then masons and hogs left on the same roots without a follower of their owner go home too
-function sendHome(list){const roots=new Set(list.map(f=>find(f.s)));for(const f of list){P(f.p).sup[f.k]++;shepHome(f);G.figs.splice(G.figs.indexOf(f),1)}
+function sendHome(list){const roots=new Set(list.map(f=>find(f.s)));for(const f of list){sprGone(f);P(f.p).sup[f.k]++;shepHome(f);G.figs.splice(G.figs.indexOf(f),1)}
   for(const r of roots)for(const g of figsIn(r).slice()){if(g.k!=='bld'&&g.k!=='pig')continue;if(figsIn(r).some(q=>q.p===g.p&&isFol(q.k)))continue;P(g.p).sup[g.k]++;G.figs.splice(G.figs.indexOf(g),1)}}
 // the abbey switches (mo, m2): an abbot is a follower lying on an abbey's priory (f.ab=1); he never finishes it, see abbotPts
 function abbeyOn(){return !!(G.ex.mo||G.ex.m2)}
