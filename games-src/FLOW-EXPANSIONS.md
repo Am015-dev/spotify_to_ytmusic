@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1372 rows of the box lists need pictures (**FLOW**), 287 are not clear from their name (**?**, the builder decides), 365 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1283 rows of the box lists need pictures (**FLOW**), 284 are not clear from their name (**?**, the builder decides), 382 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -99,7 +99,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | hollowbough | The mountain box | x7 | 2 | 1 card picture, 1 tile |  | 18 |  |
 | hollowbough | Mountain box extras | x8 | 5 | 3 card picture, 2 figure (3D source) | 1 |  |  |
 | hollowbough | The railway box | x9 | 4 | 2 token picture, 1 card picture, 1 tile |  | 14 |  |
-| hollowbough | The misty wood box | x10 | 91 | 85 card picture, 3 figure (3D source), 2 token picture, 1 board or map |  |  |  |
+| hollowbough | The misty wood box | x10 | 4 | 2 token picture, 1 card picture, 1 tile |  | 15 |  |
 | hollowbough | Collector table pieces | x11 | 3 | 2 token picture, 1 figure (3D source) |  |  |  |
 | hollowbough | Give-away promo cards | x12 | 1 | 1 card picture |  |  |  |
 | kaiten-kitchen | Dipping Bowl promo | x1 | 1 | 1 card picture |  |  |  |
@@ -169,8 +169,8 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | short-fuse | Big crowd job (12-30 players, print-and-play) | x4 | 4 | 3 card picture, 1 board or map | 1 |  |  |
 | short-fuse | Upright wires and end wires kit | x5 | 7 | 3 tile, 3 card picture, 1 board or map | 9 |  |  |
 | stitchwise | The button box (cosmetic promo) | x1 | 1 | 1 card picture | 3 |  |  |
-| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 card picture |  |  |  |
-| stitchwise | The paper rival (solo cards) | x3 | 3 | 3 card picture | 3 |  |  |
+| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 token picture |  | 1 |  |
+| stitchwise | The paper rival (solo cards) | x3 | 1 | 1 card picture |  | 1 |  |
 | thornbound | The first expansion: Strange Season | x1 | 12 | 7 card picture, 3 tile, 2 token picture | 2 |  |  |
 | thornbound | The second expansion | x2 | 1 | 1 card picture |  |  |  |
 | thornbound | Promo cards | promo | 1 | 1 card picture |  |  |  |
