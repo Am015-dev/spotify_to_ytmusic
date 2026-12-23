@@ -1,7 +1,7 @@
 // Every finished extra on by default. node extras-on-sim.js mix <np> <from> <to>  |  node extras-on-sim.js win <np> <games>
 // mix: each switch alone, every pair, all on, all off and random mixes; invariants after every move. win: random play and the hint (normal computer) against easy.
 const fs=require('fs'),vm=require('vm'),D=__dirname+'/game/src/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},get TT(){return TT},get SIDESEG(){return SIDESEG},get TSEG(){return TSEG},newGame,setSeed,performMove,validMoves,sideToAct,aiMove,checkInvariants,UI};';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},get TT(){return TT},get SIDESEG(){return SIDESEG},get TSEG(){return TSEG},newGame,setSeed,performMove,validMoves,sideToAct,aiMove,checkInvariants,UI};';
 const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.UI.sim=1;
 const K=['river','ic','tb','kr','wy','tw','ab','sp','hi','ci','sg','sk','sh','fe','cs','c2','ph','lb','go','fl','wr','rb','sc'];let x=7;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return Math.floor(x/7)%n};
 function play(on,np,seed,lv,first,check){const ex={abb:true};for(const k of K)ex[k]=on.includes(k);X.setSeed(seed);X.newGame({np,seats:Array(np).fill('ai'),lv:Array.from({length:np},(_,i)=>i===0&&first==='hint'?'normal':lv),draw:true,ex});

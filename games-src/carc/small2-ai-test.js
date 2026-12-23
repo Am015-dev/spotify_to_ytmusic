@@ -1,7 +1,7 @@
 // small2-ai-test.js: computer players with the second group of small sets (signs, shadow, houses, gold, gliders, mage, roses).
 // Run: node games-src/carc/small2-ai-test.js  -> FAIL lines, then "N passed, M failed"; exit 1 on failure
 const fs=require('fs'),vm=require('vm');const D=(process.env.RV_SRC||__dirname+'/game/src')+'/';
-const src=['data.js','exp-data.js','geo.js','engine.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},UI,newGame,setSeed,performMove,validMoves,checkInvariants,sideToAct,aiMove}';
+const src=['data.js','exp-data.js','geo.js','engine.js','engine-exp.js','engine-exp2.js','ai.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+';globalThis.__X={get G(){return G},UI,newGame,setSeed,performMove,validMoves,checkInvariants,sideToAct,aiMove}';
 const ctx={console,Math,JSON};vm.createContext(ctx);vm.runInContext(src,ctx);const X=ctx.__X;X.UI.sim=1;
 let pass=0,fail=0;const ok=(c,n)=>{if(c)pass++;else{fail++;console.log('FAIL '+n)}};
 // one whole game; lv null = random legal moves. Counts every act, the shadow, the rose bonus and the bars taken

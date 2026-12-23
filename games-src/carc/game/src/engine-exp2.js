@@ -1,0 +1,329 @@
+// Rampart & Vine engine, the added boxes, part two (loaded after engine-exp.js)
+// ---------- the robbers (switch rb) ----------
+// asked once a turn, after the mage question: the tile laid has the money bag (flag bag in exp-data); the active seat may move his robber first
+function robAsk(){const c=G.cur;if(!G.ex.rb||c.robDone!=null)return false;c.robDone=1;
+  if(!TT[G.tiles[c.k].t].bag)return false;
+  G.rq=[c.p];G.step='rob';lg(`${P(c.p).nm} may put the robber on a score.`,'big');return true}
+// the next seat after the active one, in turn order, whose robber is in stock (null: none)
+function robNext(from){for(let i=1;i<G.np;i++){const q=(from+i)%G.np;if(P(q).rob===null)return q}return null}
+// the robber moves: a score where another seat than the asked one stands now, or no move
+function robMoves(s){const o=[],seen=new Set();for(const q of G.pl){if(q.i===s||seen.has(q.score))continue;seen.add(q.score);o.push({act:'rob',v:q.score})}
+  o.push({act:'rob',v:null,no:1});return o}
+// the answer: the robber goes to v (or stays); the active seat is asked first, then one more seat with a robber in stock
+function doRob(m){const c=G.cur,s=G.rq[0],p=P(s);c.robN=(c.robN||0)+1;
+  if(m.v!=null)p.rob=m.v;
+  lg(m.v==null?`${p.nm} leaves the robber where it is.`:`${p.nm} puts a robber on ${m.v} points.`,'good');fx('rob',{p:s,v:m.v});
+  const nx=c.robN===1?robNext(c.p):null;
+  if(nx!=null){G.rq=[nx];return}
+  G.rq=null;figStep()}
+// ---------- lookout towers (switch lo) ----------
+// a lookout tile (TT look 1 to 5) pays its seats when a road or town of that tile is finished and a follower of the seat stands on that tile's own segment of it (lookDo, before the feature pays)
+// lookPts(k): the points of the lookout on tile k, counted over the 3x3 squares round it (its own square included), before anyone goes home
+function lookPts(k){const T=G.tiles[k];if(!T||!TT[T.t].look)return 0;const L=TT[T.t].look,ks=ciNine(k).filter(q=>G.tiles[q]);
+  if(L===1)return 2*G.figs.filter(f=>isFol(f.k)&&ks.includes(G.sk[f.s])).length;
+  if(L===2)return 2*ks.reduce((a,q)=>a+TT[G.tiles[q].t].C.reduce((b,c)=>b+(c.p||0),0),0);
+  if(L===3)return 3*ks.filter(q=>TT[G.tiles[q].t].mon).length;
+  if(L===4)return ks.filter(q=>TSEG[G.tiles[q].t].some(s=>s.ty==='R')).length;
+  return ks.filter(q=>TSEG[G.tiles[q].t].some(s=>s.ty==='C')).length}
+// scoreAfter snapshots the points of every lookout on the board first (G.cur.lookS), so that two features finished in one turn both count the followers before either goes home
+function lookDo(F,r){if(!G.ex.lo||(F.ty!=='C'&&F.ty!=='R'))return;
+  for(const k of F.tiles){if(!TT[G.tiles[k].t].look)continue;
+    const seats=[...new Set(G.figs.filter(f=>isFol(f.k)&&find(f.s)===r&&G.sk[f.s]===k).map(f=>f.p))];if(!seats.length)continue;
+    const pts=G.cur.lookS&&k in G.cur.lookS?G.cur.lookS[k]:lookPts(k);
+    for(const p of seats){lg(`${P(p).nm}’s follower on the lookout tower scores ${pts} point${pts===1?'':'s'}.`,'good');if(!pts)continue;pay(p,pts,'extra','look');fx('score',{r,pts,win:[p],by:G.cur.p,fs:[],extra:'look',k})}}}
+function completeNow(r){const F=G.fd[r];lookDo(F,r);F.done=1;const fs=figsIn(r),win=majority(fs);let pts=featPoints(F,true);const c=G.cur;
+  if(G.ex.si&&F.ty==='R'&&win.length){const w=waySigns(F);if(w.n)lg(`Way signs on the road: ${w.n} correct, ${w.k} kind${w.k>1?'s':''}: +${w.n*w.k}.`,'good')}
+  // the mage and the witch on a finished road or town: they pay after the taverns and basilicas, then leave the map (see magPts)
+  if(G.mag&&(F.ty==='C'||F.ty==='R')&&magOn(r).length){const on=magOn(r);if(win.length)pts=magPts(pts,F,on);lg(`The ${on.map(w=>MAGN[w]).join(' and ')} leaves the ${FEAT[F.ty]}.`);magLeave(r)}
+  // little buildings: the buildings on the feature's tiles add to a feature that pays (see houseKeys)
+  if(G.ex.lb&&pts>0&&win.length)pts+=houseSum(houseKeys(F));
+  const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
+  const what=F.ty==='C'?`town of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.inn?' with a tavern':''}`:FEAT[F.ty];
+  for(const w of win)pay(w,pts,cat,'complete');
+  if(G.tea&&win.length)teaPay(pts,r,c);   // before any new teacher (teaAfter, at the end of the turn)
+  // the gold switch: a town, road or priory with a winner shares the bars on its tiles (its 3x3 for a priory); see goldShare
+  if(G.ex.go&&win.length&&(F.ty==='C'||F.ty==='R'||F.ty==='M'||F.ty==='G'))(c.gl=c.gl||[]).push({ks:F.ty==='C'||F.ty==='R'?F.tiles.slice():ciNine(key(F.x,F.y)),win:win.slice()});
+  if(win.length){lg(`The ${what} is finished. ${win.map(w=>P(w).nm).join(' and ')} score${win.length>1?'':'s'} ${pts}.`,'good');fx('score',{r,pts,win,by:c.p,fs:fs.map(f=>[f.p,f.k])})}
+  else if(F.ty==='C'||F.ty==='R')lg(`The ${what} is finished. Nobody has a follower there.`);
+  showAward(fs,r,c.p);
+  if(F.ty==='C'&&win.length&&pts>=16)storyBeat('bigtown',{win,pts});
+  // merchants: whoever closes a town takes its goods
+  takeGoods(F,c.p);
+  crownCheck(F,c.p);
+  // everyone standing in it goes home (masons too)
+  const spr=G.spr&&G.spr.id&&fs.find(f=>f.s+f.k+f.p===G.spr.id);
+  // a cart does not go home at once: it leaves the map and drives on this turn (see nextCart)
+  for(const f of fs){if(f.k==='car'){G.figs.splice(G.figs.indexOf(f),1);(c.carts=c.carts||[]).push({p:f.p,k:'car',to:null,r});continue}P(f.p).sup[f.k]++;shepHome(f);G.figs.splice(G.figs.indexOf(f),1)}
+  if(fs.length)fx('home',r);c.scored.push({r,pts,win,ty:F.ty});
+  // bridge box: a finished feature is offered to the keeps beside it (see payKeeps); roads and towns by their tiles, the rest by their square
+  if(G.ex.sp){const keys=F.ty==='C'||F.ty==='R'?F.tiles.slice():[key(F.x,F.y)];(c.fin=c.fin||[]).push({r,pts,keys})}
+  // the sprite's follower came home with the figures: its owner scores 3 even without a majority
+  if(spr){const o=P(spr.p);pay(spr.p,3,'extra','sprite');lg(`${o.nm}’s sprite was on the finished feature. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}}
+// a field with a granary and followers: the majority scores for each finished town of the field, then the farmers and hogs go home
+// (3 per town, 4 with a hog, when the granary was placed this turn here; 1, or 2 with a hog, when the field was joined to it)
+function barnScore(c){const seen=new Set();
+  for(const g of G.figs.slice()){if(g.k!=='brn')continue;const r=find(g.s);if(seen.has(r))continue;seen.add(r);
+    const F=G.fd[r],fs=figsIn(r).filter(f=>f.k!=='brn');if(!fs.some(f=>isFol(f.k)))continue;
+     const {n,q}=fieldCount(F),win=majority(fs),fresh=c.barn!=null&&find(c.barn)===r;
+     if(n&&win.length){const per={},hb=G.ex.lb?houseSum(F.tiles):0;for(const w of win){const hog=fs.some(f=>f.p===w&&f.k==='pig');per[w]=(fresh?3:1)*n+q+(hog?n:0)+hb}
+      const vals=win.map(w=>per[w]),top=Math.max(...vals);
+      for(const w of win)pay(w,per[w],'field','barn');
+      lg(`A granary on the field: ${win.map(w=>P(w).nm+' '+per[w]).join(', ')} points.`,'good');
+      fx('score',{r,pts:top,win,by1:vals.some(v=>v!==top)?per:undefined,by:c.p,fs:fs.map(f=>[f.p,f.k])});
+      G.stats.scored['granary']=(G.stats.scored['granary']||0)+1}
+    const spr=G.spr&&G.spr.id&&fs.find(f=>f.s+f.k+f.p===G.spr.id);
+         if(spr){const o=P(spr.p);pay(spr.p,3,'extra','sprite');lg(`${o.nm}’s sprite was on the field. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}
+     showAward(fs,r,c.p);
+     const gone=fs.filter(f=>f.k!=='shp');   // a shepherd stays on the field: the granary does not send him home
+    if(gone.length){sendHome(gone);fx('home',r)}}}
+function storyBeat(kind,d){let t='';
+  if(kind==='half')t='Half the tiles are down. Smoke rises from new hearths, and the valley is starting to look like a country.';
+  if(kind==='bigtown')t=`A big town is finished. ${d.win.map(w=>P(w).nm).join(' and ')} score ${d.pts} points.`;
+  G.story.push({t,n:G.turn});lg('📜 '+t,'story');fx('story',t)}
+// ---------- orchards (switch ex.tr): a tree tile gets four fruit tokens; a follower near it harvests a token or sells fruit (see fruitDue) ----------
+// the tokens of a laid tree tile are made once (from preFig): G.fru[k]={f: its fruit 1..6, v: the values, top first}
+function trInit(k){const t=TT[G.tiles[k].t];if(!t.tree||G.fru[k])return;G.fru[k]={f:t.tree,v:shuffle([5,4,3,2])}}
+// a tree tile (laid) among the tile k and its eight neighbours
+function treeNear(k){const [x,y]=unkey(k);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(G.fru[key(x+dx,y+dy)])return true;return false}
+// the tree tiles with tokens left among the tile k and its eight neighbours
+function frNear(k){const [x,y]=unkey(k),o=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const q=key(x+dx,y+dy);if(G.fru[q]&&G.fru[q].v.length)o.push(q)}return o}
+// every set of 1 to 4 different fruits of the list h (sorted in, so each set comes out sorted)
+function frSets(h){const o=[];const rec=(i,cur)=>{if(cur.length)o.push(cur.slice());if(cur.length<4)for(let j=i;j<h.length;j++){cur.push(h[j]);rec(j+1,cur);cur.pop()}};rec(0,[]);return o}
+const FRPTS=[3,6,10,15];
+function fruitMoves(){const p=P(G.cur.p),h=[1,2,3,4,5,6].filter(f=>p.frt[f-1]>0);return frNear(G.cur.k).map(k=>({act:'fruit',k})).concat(frSets(h).map(set=>({act:'sell',set})))}
+// the step 'fruit': once a turn, after the figure step and the questions; the seat's figure stands on the new tile, a tree is on or beside it, and a harvest or sale is possible
+function fruitDue(){const c=G.cur;if(!G.ex.tr||c.frDone||!c.k)return false;c.frDone=1;
+  if(!c.figPlaced||!treeNear(c.k)||!G.figs.some(f=>f.p===c.p&&G.sk[f.s]===c.k))return false;
+  if(!fruitMoves().length)return false;G.step='fruit';lg(`${P(c.p).nm} may harvest fruit or sell it.`,'big');return true}
+// harvest: the top token pays its value at once and goes to the seat's fruit
+function doFruit(m){const c=G.cur,p=P(c.p),F=G.fru[m.k],v=F.v.shift();p.frt[F.f-1]++;
+  pay(c.p,v,'extra','fruit');lg(`${p.nm} harvests a fruit token worth ${v}.`,'good');G.step='fig';finishTurn()}
+// sale: the tokens of the set leave the game; 3, 6, 10 or 15 points for 1, 2, 3 or 4 kinds
+function doFruitSell(m){const c=G.cur,p=P(c.p),n=m.set.length,pts=FRPTS[n-1];
+  for(const f of m.set){p.frt[f-1]--;G.frS++}
+  pay(c.p,pts,'extra','sell');lg(`${p.nm} sells ${n} kind${n>1?'s':''} of fruit for ${pts} points.`,'good');G.step='fig';finishTurn()}
+function doNofruit(){lg(`${P(G.cur.p).nm} lets the fruit be.`);G.step='fig';finishTurn()}
+// ---------- peasant risings (switch ex.ri): a rising tile sends the followers of one feature kind home, unless they are protected ----------
+const RISEF={1:'C',2:'R',3:'M'},RISEW={C:'towns',R:'roads',M:'priories'};   // the tile's flag: 1 towns, 2 roads, 3 priories
+// set-up: three of the rising tiles are kept out of the bag
+function riDrop(main){for(let n=0;n<3;n++){const R=main.map((t,i)=>TT[t].rise?i:-1).filter(i=>i>=0);if(!R.length)break;main.splice(R[rnd(R.length)],1)}}
+// a rising tile is drawn: from the active seat on, each seat pays 2 for each protected follower of that kind and sends its others home; the first seat that sends one home ends it
+function riseDo(t,p){const ty=RISEF[TT[t].rise],pts=G.pl.map(()=>0),home=[];let hit=null;
+  lg(`The peasants rise against the ${RISEW[ty]}.`,'big');
+  for(let i=0;i<G.np&&hit==null;i++){const s=(p+i)%G.np;
+    const mine=G.figs.filter(f=>f.p===s&&isFol(f.k)&&!G.fd[find(f.s)].done&&G.fd[find(f.s)].ty===ty);
+    for(const f of mine.filter(f=>f.pr)){pay(s,2,'extra','rise');pts[s]+=2;lg(`${P(s).nm}’s protected ${FIGN[f.k]} brings 2 points.`,'good')}
+    const open=mine.filter(f=>!f.pr);
+    if(open.length){hit=s;for(const f of open){sprGone(f);home.push({p:s,k:f.k});lg(`${P(s).nm}’s ${FIGN[f.k]} goes home.`,'bad')}sendHome(open)}}
+  if(hit==null)lg('No follower is hit.');
+  fx('rise',{kind:ty,hit,home,pts})}
+// protection, when the figure is put: a normal follower on a road, town or priory of the new tile may be protected at once (a move with pr:1)
+function riMoves(pi,T,o){const n=o.length;
+  for(let i=0;i<n;i++){const m=o[i];if(m.act==='fig'&&isFol(m.k)&&['C','R','M'].includes(TSEG[T.t][m.l].ty))o.push({...m,pr:1})}
+  // protection without a figure: one of my followers on an unfinished road, town or priory for 2 points; it ends the step like skip
+  if(!G.cur.figPlaced)for(const f of G.figs){if(f.p!==pi||!isFol(f.k)||f.pr)continue;if(['C','R','M'].includes(G.fd[find(f.s)].ty))o.push({act:'prot',s:f.s,k:f.k})}}
+function riCharge(seat,pts){const o=P(seat);o.score-=pts;o.sc.extra-=pts;if(G.ex.ms)mkMove(seat,-pts);lg(`${o.nm} pays ${pts} points to protect a follower.`,'bad')}
+function doProt(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);f.pr=1;riCharge(c.p,2);
+  lg(`${p.nm}’s ${FIGN[f.k]} is protected.`,'good');fx('prot',{p:c.p,k:f.k});finishTurn()}
+// ---------- ferries (switch ex.fr): a follower on a road of a new lake tile lets a ferry join two of its roads ----------
+// every pair a<b of the road segments (local numbers) of tile k
+function ferryPairs(k){const T=G.tiles[k],R=[];segsOf(T.t).forEach((s,i)=>{if(s.ty==='R')R.push(i)});const o=[];for(const a of R)for(const b of R)if(a<b)o.push([a,b]);return o}
+function ferryMoves(){const c=G.cur;return ferryPairs(c.k).map(([a,b])=>({act:'ferry',k:c.k,a,b}))}
+// the step 'ferry' follows the figure step of every new lake tile, with or without a follower on it (see finishTurn)
+function ferryDue(){const c=G.cur;if(!G.ex.fr||c.ferDone||!c.k||!TT[G.tiles[c.k].t].lakef)return false;
+  c.ferDone=1;if(G.ferL<=0||!ferryPairs(c.k).length)return false;G.step='ferry';lg('A ferry must be laid across the lake.','big');return true}
+// the ferry joins the two roads: G.fer, G.ferL down by one, all road roots rebuilt; then the turn goes on (scoring)
+function doFerry(m){const c=G.cur,p=P(c.p);G.fer[m.k]=[m.a,m.b];G.ferL--;
+  lg(`${p.nm} lays a ferry across the lake: two roads become one.`,'good');
+  G.step='fig';roadsAnew();finishTurn()}
+// moving a ferry (switch ex.fr): once a turn, the lake tiles whose ferry may be moved are listed in c.fmq (see fmqList); each entry is one step 'fmove'
+function moveDue(){const c=G.cur;if(!G.ex.fr)return false;
+  if(!c.fmqDone){c.fmqDone=1;c.fmq=fmqList(c)}
+  if(!c.fmq.length)return false;G.step='fmove';lg('A ferry may be moved.','big');return true}
+// the lake tiles with a ferry that the roads of the new tile c.k reach: each road segment of c.k is walked away from c.k, tile to tile across matching road sides;
+// through a lake tile only along its ferry pair; the first tile with a ferry on the way is listed (once). The ferry on c.k itself is never listed.
+function fmqList(c){const T=G.tiles[c.k],out=[];if(!T)return out;
+  TSEG[T.t].forEach((s,i)=>{if(s.ty!=='R')return;
+    for(const side of segWorld(T.t,T.r,i)){let [x,y]=unkey(c.k),tt=T.t,tr=T.r,e=side;
+      for(;;){const dx=x+DX[e],dy=y+DY[e],nk=key(dx,dy),N=G.tiles[nk];
+        if(!N||nk===c.k||edgeT(tt,tr,e)!=='R'||edgeT(N.t,N.r,OPP(e))!=='R')break;
+        const j=SIDESEG[N.t][(OPP(e)-N.r+4)%4];if(j<0||TSEG[N.t][j].ty!=='R')break;
+        if(G.fer[nk]){if(G.fer[nk].includes(j)&&!out.includes(nk))out.push(nk);break}
+        const ex=segWorld(N.t,N.r,j).find(q=>q!==OPP(e));if(ex===undefined)break;
+        x=dx;y=dy;tt=N.t;tr=N.r;e=ex}}});
+  return out}
+// the moves of the entry c.fmq[0]: every other ferry pair of that lake tile, or keep it
+function fmoveMoves(){const c=G.cur,k=c.fmq[0],cur=G.fer[k];
+  return ferryPairs(k).filter(([a,b])=>a!==cur[0]||b!==cur[1]).map(([a,b])=>({act:'fmove',k,a,b})).concat([{act:'fkeep'}])}
+// the ferry of the entry moves to the other pair; the roads are rebuilt; a mason whose road holds no follower of its seat goes home
+function doFmove(m){const c=G.cur,p=P(c.p);G.fer[m.k]=[m.a,m.b];c.fmq.shift();
+  fx('fmove',{k:m.k,a:m.a,b:m.b});lg(`${p.nm} moves a ferry across the lake.`,'good');
+  G.step='fig';roadsAnew();masonsHome();finishTurn()}
+function doFkeep(){const c=G.cur;c.fmq.shift();G.step='fig';finishTurn()}
+function masonsHome(){for(const f of G.figs.slice()){if(f.k!=='bld'||!G.figs.includes(f))continue;
+  if(!figsIn(find(f.s)).some(q=>q.p===f.p&&isFol(q.k))){lg(`${P(f.p).nm}’s mason has no follower left on its road and goes home.`,'bad');sendHome([f])}}}
+// every road on the map as a string of its sorted segment numbers, with its root: {set:root}
+function roadSets(){const m={};for(let i=0;i<G.par.length;i++){const k=G.sk[i];if(k==null||!G.tiles[k])continue;const s=TSEG[G.tiles[k].t][G.sl[i]];if(!s||s.ty!=='R')continue;const r=find(i);(m[r]=m[r]||[]).push(i)}
+  const o={};for(const r in m)o[m[r].join(',')]=+r;return o}
+// the roads of the map from scratch: each segment of type R is its own root, the matching road sides are merged (bridge roads too), then the ferries are merged.
+// Open edges are the road sides that face an empty square. A road is done only when it was scored already as the same set and has no open edge.
+function roadsAnew(){
+  const was=roadSets(),done=new Set(Object.keys(was).filter(q=>G.fd[was[q]].done));
+  for(const r in G.fd)if(G.fd[r].ty==='R')delete G.fd[r];
+  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);segsOf(T.t).forEach((s,i)=>{if(s.ty!=='R')return;const g=T.s0+i;G.par[g]=g;G.fd[g]=initFd(T.t,T.r,i,x,y);G.fd[g].oe=[]})}
+  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);for(let s=0;s<4;s++){const N=G.tiles[key(x+DX[s],y+DY[s])];if(!N)continue;
+    if(edgeT(T.t,T.r,s)!=='R'||edgeT(N.t,N.r,OPP(s))!=='R')continue;
+    const mine=sideOwn(T.t,T.s0,(s-T.r+4)%4),nb=sideOwn(N.t,N.s0,(OPP(s)-N.r+4)%4);
+    for(const a of mine)for(const b of nb)merge(a,b)}}
+  // the segments of one road stay in its set; the open edges below are rebuilt from scratch
+  for(const k in G.fer){const T=G.tiles[k],[a,b]=G.fer[k];merge(T.s0+a,T.s0+b)}
+  for(const [a,b] of G.tunJ||[])merge(tunSeg(a),tunSeg(b));
+  for(const k of G.order){const T=G.tiles[k],[x,y]=unkey(k);segsOf(T.t).forEach((s,i)=>{if(s.ty!=='R')return;const g=T.s0+i;
+    for(const e of segWorld(T.t,T.r,i))if(!G.tiles[key(x+DX[e],y+DY[e])])G.fd[find(g)].oe.push(k+','+e)
+    if(tunL(T.t).includes(i)&&!tunJoined(k,i))G.fd[find(g)].oe.push(tunPseudo(k,i))})}
+  // a road stays done only when it is closed and the same set of segments was scored before
+  const now=roadSets();for(const q in now){const F=G.fd[now[q]];F.done=!F.oe.length&&done.has(q)?1:0}}
+// ---------- gift cards (switch gi): a seat that lays a tile on a road or town of another seat gets a card; a card is opened before a tile is laid ----------
+// the tile just laid joins a road or town that held other tiles, and the majority of that feature is some seat but not the active one: one card (top of the deck)
+function giftCheck(c){const T=G.tiles[c.k];if(!T)return;
+  const hit=segsOf(T.t).some((s,i)=>{if(s.ty!=='C'&&s.ty!=='R')return false;const r=find(T.s0+i);if(G.fd[r].tiles.length<2)return false;const w=majority(figsIn(r));return w.length>0&&!w.includes(c.p)});
+  if(hit)giftDraw(c.p)}
+// the top card of the deck; an empty deck takes the discard in and is shuffled first; both empty: no card
+function giftDraw(p){if(!G.gft.length){if(!G.gfd.length)return;G.gft=shuffle(G.gfd);G.gfd=[]}
+  P(p).gf.push(G.gft.shift());lg(`${P(p).nm} gets a gift.`,'good');fx('gift',{p})}
+function giftPlaceable(t){return legalPlacements(t).length>0||bridgePlacements(t,G.cur.p,false).length>0}
+// one more tile can be drawn and it fits somewhere (a sleeping wyrm tile is never drawn)
+function giftTwoOK(){const n=nextTile();return n!=null&&!(G.wyr&&TT[n].wyr&&G.wyr.at==null)&&giftPlaceable(n)}
+// the step 'place' offers one open per turn: each kind the seat holds that can do something now
+function giftMoves(){const p=G.cur.p;return [...new Set(P(p).gf)].filter(k=>giftOK(k,p)).map(k=>({act:'gift',c:k}))}
+// a kind can do something now: a follower of his for 'cash' and 'lie', a priory for 'synod', a road with a follower for 'sweep', a tile that fits for 'two'
+function giftOK(k,p){if(k==='cash')return cashCands(p).length>0;if(k==='two')return giftTwoOK();if(k==='synod')return synodCands(p).length>0;
+  if(k==='sweep')return sweepCands().some(m=>figsIn(find(m.r)).some(f=>isFol(f.k)));if(k==='lie')return lieCands(p).length>0;return false}
+// the followers of seat p on a road, town, priory or field (one move per feature and kind)
+function cashCands(p){const o=[],seen=new Set();for(const f of G.figs){if(f.p!==p||!isFol(f.k)||!['C','R','M','F'].includes(G.fd[find(f.s)].ty))continue;const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'gcash',s:f.s,k:f.k})}}return o}
+// opening a card: it goes to the discard; 'cash' asks for a follower, 'two' draws one more tile; then the step goes on
+function doGift(m){const c=G.cur,p=P(c.p);p.gf.splice(p.gf.indexOf(m.c),1);G.gfd.push(m.c);c.gfUsed=1;
+  lg(`${p.nm} opens a ${m.c} gift.`,'good');fx('gift',{p:c.p,open:m.c});
+  if(m.c==='cash')G.step='gcash';
+  else if(m.c==='two'){c.two=[c.t,drawNext()];G.step='gtwo';lg(`${p.nm} draws one more tile.`)}
+  else G.step={synod:'gsyn',sweep:'gswp',lie:'glie'}[m.c];}
+// 'cash': 2 points per follower of any seat on the feature (his own included); the chosen follower goes home
+function doGcash(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&isFol(q.k)),r=find(f.s);
+  const pts=2*figsIn(r).filter(q=>isFol(q.k)).length;
+  pay(c.p,pts,'extra','gift');
+  lg(`${p.nm}’s cash gift: the ${FIGN[f.k]} goes home for ${pts} point${pts===1?'':'s'}.`,'good');fx('score',{r,pts,win:[c.p],by:c.p,fs:[],extra:'gift'});
+  sprGone(f);sendHome([f]);G.step='place'}
+// 'two': he keeps one of the two tiles; the other goes back into the bag at a random place
+function doGtwo(m){const c=G.cur,p=P(c.p),keep=c.two[m.i],other=c.two[1-m.i];c.two=null;c.t=keep;
+  if(TT[other].lake&&G.lake==null)G.lake=other;else{const pile=isRiver(other)?G.rstack:G.stack;pile.splice(rnd(pile.length+1),0,other)}
+  G.step='place';lg(`${p.nm} keeps “${TT[keep].n}” and puts “${TT[other].n}” back in the bag.`,'good')}
+// 'synod': a follower of his goes to an unfinished priory (shrines too); followers may already stand there, and a priory may take more than one
+const SYNK=['f','big','shw','ph'];   // the followers that may stand on a priory (no abbot, reeve, cart, mason or hog)
+function synodCands(p){const o=[],seen=new Set();
+  for(const k of G.order){const T=G.tiles[k];segsOf(T.t).forEach((s,i)=>{if(s.ty!=='M')return;const g=T.s0+i,r=find(g);if(seen.has(r)||G.fd[r].done||figsIn(r).some(f=>f.k==='abb'))return;seen.add(r);
+    for(const q of SYNK)if(P(p).sup[q]>0)o.push({act:'gsyn',s:g,k:q})})}
+  return o}
+function doGsyn(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.figs.push({p:c.p,k:m.k,s:m.s});
+  lg(`${p.nm}’s synod gift: a ${FIGN[m.k]} goes to the priory.`,'good');fx('fig',G.sk[m.s]);G.step='place'}
+// 'sweep': every unfinished road is listed by its lowest segment; the scoring is that of a finished road (followers go home), but the road stays open
+function sweepCands(){const o=[],seen=new Set();for(let g=0;g<G.par.length;g++){const r=find(g);if(seen.has(r))continue;seen.add(r);const F=G.fd[r];if(F&&F.ty==='R'&&!F.done)o.push({act:'gswp',r:g})}return o}
+function doGswp(m){const c=G.cur,r=find(m.r);
+  lg(`${P(c.p).nm}’s sweep gift scores the road as finished. It stays open.`,'good');
+  completeNow(r);G.fd[r].done=0;   // the followers went home; the road is open again and may be scored later
+  G.step='place'}
+// 'lie': a follower of his moves between a field and a road, town or priory of the same tile (no move between the three; the target may be occupied)
+const LIEK=['f','big','shw','ph'];
+function lieCands(p){const o=[];
+  for(const f of G.figs){if(f.p!==p||!LIEK.includes(f.k))continue;const from=find(f.s),F=G.fd[from],k=G.sk[f.s],T=G.tiles[k];
+    if(!F||F.done||!['C','R','M','F'].includes(F.ty)||!T||(G.wyr&&G.wyr.at===k))continue;
+    // a mason or hog of his stays only with another follower of his on the feature it leaves
+    const left=figsIn(from);if(left.filter(q=>q.p===p&&isFol(q.k)).length===1&&left.some(q=>q.p===p&&(q.k==='bld'||q.k==='pig')))continue;
+    segsOf(T.t).forEach((s,i)=>{const g=T.s0+i,to=find(g),G2=G.fd[to];if(!G2||G2.done||to===from)return;
+      if(!['C','R','M','F'].includes(G2.ty)||(G2.ty==='F')===(F.ty==='F'))return;
+      if(G2.ty==='F'&&(f.pr||figsIn(to).some(q=>q.k==='brn')))return;   // a protected figure stays off fields; no follower on a field with a granary
+      o.push({act:'glie',s:f.s,k:f.k,to:g})})}
+  return o}
+function doGlie(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.p===c.p&&q.s===m.s&&q.k===m.k&&LIEK.includes(q.k)),to=G.fd[find(m.to)].ty;
+  const id0=''+f.s+f.k+f.p,spr=G.spr&&G.spr.id===id0;f.s=m.to;if(spr){G.spr.id=''+f.s+f.k+f.p;G.spr.k=G.sk[f.s]}
+  lg(`${p.nm}’s ${FIGN[f.k]} ${to==='F'?'lies down on the field':`stands up in the ${FEAT[to]}`}.`,'good');fx('fig',G.sk[m.to]);G.step='place'}
+
+// ---------- the walled capital (switch cp) ----------
+// the twelve tiles CP_xy lie at (x,y); their inner sides are town, so the capital is one closed town (done at once, no points).
+// The ring of fields outside is joined by hand (the tiles' common sides are town). G.cap.q[quarter] lists the figures {p,k} there (not on the map).
+const CPQ=['castle','market','smithy','minster'];
+function cpLay(){for(let x=0;x<4;x++)for(let y=0;y<3;y++)place(TT.findIndex(t=>t.id==='CP_'+x+y),0,x,y);
+  const fld=(k,h)=>{const N=G.tiles[k];return N.s0+HALFSEG[N.t][h]};
+  const join=(...a)=>{for(let i=1;i<a.length;i++)merge(a[0],a[i])};
+  join(fld('0,0',7),fld('0,0',0),fld('1,0',0),fld('2,0',0),fld('3,0',0));   // north field
+  join(fld('3,0',1),fld('3,1',2),fld('3,2',4),fld('2,2',4));   // east field
+  join(fld('2,2',5),fld('1,2',4),fld('0,2',6),fld('0,1',6),fld('0,0',6));   // southwest field
+  const C=G.tiles[key(1,1)];G.fd[find(C.s0+TSEG[C.t].findIndex(s=>s.ty==='C'))].done=1}
+// after the scoring: the active seat got none of the points of the features this tile finished, and another seat did
+function capDue(c){if(!G.cap||c.capDone)return false;c.capDone=1;
+  const pts=(c.scored||[]).filter(s=>s.pts>0&&s.win.length);
+  if(!pts.length||pts.some(s=>s.win.includes(c.p))||!pts.some(s=>s.win.some(w=>w!==c.p)))return false;
+  G.step='capin';if(capinMoves().length<2){G.step=null;return false}lg(`${P(c.p).nm} may put a figure in the capital.`,'big');return true}
+const capOK=(q,k)=>k==='may'?q==='castle':k==='car'?q!=='market':k==='abb'?q==='minster':true;
+function capinMoves(){const p=P(G.cur.p),o=[];for(const q of CPQ)for(const k of ['f','big','shw','ph','may','car','abb'])if(p.sup[k]>0&&capOK(q,k))o.push({act:'capin',q,k});return o.concat([{act:'capno'}])}
+function doCapin(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.cap.q[m.q].push({p:c.p,k:m.k});
+  lg(`${p.nm} puts a ${FIGN[m.k]} in the ${m.q} of the capital.`,'good');fx('capin',{p:c.p,q:m.q,k:m.k});G.step='capov'}
+function doCapno(){lg(`${P(G.cur.p).nm} puts no figure in the capital.`);G.step=null;capEnd()}
+function doCapov(m){const c=G.cur;G.cap.ov=m.q;lg(`${P(c.p).nm}’s overseer is in the ${m.q}.`,'good');fx('capov',{q:m.q});G.step=null;capEnd()}
+function capEnd(){const c=G.cur;if(c.keepQ&&c.keepQ.length){G.step='keep';return}afterKeeps()}
+// step capout: the head of c.coq is the seat asked about one feature and quarter; it moves its figures one by one or says capstay
+function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>f.p===c.coq[0].p))c.coq.shift();
+  if(c.coq.length)return;c.coq=null;G.step=null;scoreDone()}
+function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>f.p===e.p).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
+function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);G.figs.push({p:e.p,k:m.k,s:e.r});
+  lg(`${P(e.p).nm}’s ${FIGN[m.k]} leaves the ${e.q} of the capital for the feature.`,'good');fx('capout',{p:e.p,q:e.q,k:m.k,r:e.r});capoutNext()}
+// step capend (the end of the game, when the market holds figures and the overseer is not in it): one figure at a time, round the table
+function capEndStart(){if(!G.cap||G.cap.ov==='market'||!G.cap.q.market.length)return false;
+  const L=G.cap.last==null?0:G.cap.last;G.cap.eq=[];for(let i=1;i<=G.np;i++)G.cap.eq.push((L+i)%G.np);
+  G.step='capend';lg('The last tile is down: the figures in the capital’s market go onto the fields beside a finished town.','big');capEndNext();return true}
+// the fields that touch a finished town, by their lowest segment number
+function capFields(){const low=new Map();for(let i=0;i<G.par.length;i++){const r=find(i);if(!low.has(r))low.set(r,i)}
+  return [...low].filter(([r])=>G.fd[r]&&G.fd[r].ty==='F'&&fieldCities(G.fd[r]).size>0).map(([r,s])=>s)}
+function capEndMoves(p){const o=[];for(const k of new Set(G.cap.q.market.filter(f=>f.p===p).map(f=>f.k)))for(const s of capFields())o.push({act:'capend',k,s});return o.concat([{act:'capstay'}])}
+function capEndNext(){const q=G.cap.eq;while(q.length&&!capEndMoves(q[0]).some(m=>m.act==='capend'))q.shift();if(q.length)return;G.cap.eq=null;endGame()}
+function doCapend(m){const p=G.cap.eq[0],i=G.cap.q.market.findIndex(f=>f.p===p&&f.k===m.k);G.cap.q.market.splice(i,1);G.figs.push({p,k:m.k,s:m.s});
+  lg(`${P(p).nm}’s ${FIGN[m.k]} goes from the market onto a field.`,'good');fx('capend',{p,k:m.k,s:m.s});G.cap.eq.push(G.cap.eq.shift());capEndNext()}
+// capstay: the seat asked is out of the step (capout: this feature and quarter; capend: the game's market)
+function doCapstay(){if(G.step==='capout'){const p=G.cur.coq[0].p;G.cur.coq.shift();lg(`${P(p).nm} leaves the rest of the capital’s figures where they are.`);capoutNext();return}
+  const p=G.cap.eq.shift();lg(`${P(p).nm} leaves the market’s figures in the capital.`);capEndNext()}
+
+// ---------- the wheel of luck (switch wf) ----------
+// the 16 tiles WB_xy lie at (x,y); the inner four are town on all sides, so the wheel is one closed town (done at once, no points, no crown; F.whb).
+// The field segments round it are joined by hand (WHEEL_FIELDS). G.whl.at is the sector of the hog; the sectors run clockwise from 0 (luck).
+function wheelLay(){for(let x=0;x<4;x++)for(let y=0;y<4;y++)place(TT.findIndex(t=>t.id==='WB_'+x+y),0,x,y);
+  const C=G.tiles[key(1,1)],r=find(C.s0+TSEG[C.t].findIndex(s=>s.ty==='C'));G.fd[r].done=1;G.fd[r].whb=1;
+  for(const L of WHEEL_FIELDS){const [a,...rest]=L.map(([id,h])=>{const N=G.tiles[key(+id[3],+id[4])];return N.s0+HALFSEG[N.t][h]});for(const b of rest)merge(a,b)}}
+// the points of seat s when the hog stops on sector at (the active seat p): luck 3, tax, famine, storm, inquisition; plague is for part 2
+function wheelPts(s,at,p){
+  if(at===0)return s===p?3:0;
+  if(at===1){let v=0;for(const r in G.fd){const F=G.fd[r];if(F.ty!=='C'||F.done)continue;const n=figsIn(+r).filter(f=>f.p===s&&isFol(f.k)).length;if(n)v+=n*(n+F.pen)}return v}
+  if(at===2){let v=0;for(const f of G.figs){const F=G.fd[find(f.s)];if(f.p===s&&isFol(f.k)&&F.ty==='F')v+=fieldCities(F).size}return v}
+  if(at===3)return Object.keys(P(s).sup).filter(isFol).reduce((a,k)=>a+P(s).sup[k],0);
+  if(at===4)return 2*G.figs.filter(f=>f.p===s&&isFol(f.k)&&(G.fd[find(f.s)].ty==='M'||G.fd[find(f.s)].ty==='G')).length;
+  return 0}
+const WHEEL_TXT=['the luck: the active seat gets 3','the tax: 1 per follower and banner of each town of the seat, times its followers','the famine: 1 per finished town beside each farmer','the storm: 1 per follower in supply','the inquisition: 2 per follower on a priory','the plague: from the active seat on, each seat with a follower on the map sends one home'];
+// a tile with the wheel mark (flag n) is drawn: the hog walks n sectors clockwise, then the event of the sector it stops on
+function wheelTurn(p,n){const W=G.whl;W.at=(W.at+n)%6;const at=W.at;
+  lg(`The hog walks ${n} sector${n>1?'s':''} to ${WHEEL_NAMES[at]}: ${WHEEL_TXT[at]}.`,'big');
+  const pts=[];for(let s=0;s<G.np;s++)pts.push(wheelPts(s,at,p));
+  pts.forEach((v,s)=>{if(v>0){pay(s,v,'extra','wheel');lg(`${P(s).nm} gets ${v} from the wheel.`,'good')}});
+  fx('wheel',{at,pts});
+  if(at===5){const q=[];for(let i=0;i<G.np;i++){const s=(p+i)%G.np;if(G.figs.some(f=>f.p===s&&isFol(f.k)))q.push(s)}
+    if(q.length){G.wq=q;G.step='wplag';lg('The plague: each seat with a follower on the map sends one home, from the active seat on.','bad');return}}
+  wheelCrowns(at)}
+// the crown spaces: a seat may put a follower on a free one in the figure step (no figure put yet this turn); these figures are not in G.figs
+function crownMoves(pi,o){G.whl.cr.forEach((C,i)=>{if(C.length<WHEEL_SPACES[i])for(const k of CROWNK)if(P(pi).sup[k]>0)o.push({act:'crown',i,k})})}
+function doCrown(m){const c=G.cur,p=P(c.p);p.sup[m.k]--;G.whl.cr[m.i].push({p:c.p,k:m.k});c.figPlaced={k:m.k,crown:m.i};if(G.ex.ph&&m.k==='ph')c.ph=1;
+  lg(`${p.nm} puts a ${FIGN[m.k]} on a crown space of the ${WHEEL_NAMES[m.i]} sector.`,'good');fx('crown',{p:c.p,i:m.i,k:m.k});finishTurn()}
+// the crown spaces of sector i are paid after its event: a lone figure 3 (6 in a two-space sector); two figures 3 each; then they go home
+function wheelCrowns(i){const C=G.whl.cr[i];if(!C.length)return;const pts=C.length===1&&WHEEL_SPACES[i]===2?6:3;
+  for(const q of C){pay(q.p,pts,'extra','crown');P(q.p).sup[q.k]++;lg(`${P(q.p).nm}’s ${FIGN[q.k]} on the crown space scores ${pts} and goes home.`,'good')}
+  G.whl.cr[i]=[]}
+// the plague: the seat asked (G.wq[0]) sends one follower on the map home, without points
+function wplagMoves(){const o=[],seen=new Set();for(const f of G.figs){if(f.p!==G.wq[0]||!isFol(f.k))continue;const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'wplag',s:f.s,k:f.k})}}return o}
+function doWplag(m){const s=G.wq[0],f=G.figs.find(q=>q.p===s&&q.s===m.s&&q.k===m.k&&isFol(q.k));sprGone(f);lg(`${P(s).nm}’s ${FIGN[f.k]} goes home from the plague.`,'bad');fx('home',find(f.s));sendHome([f]);
+  G.wq.shift();if(!G.wq.length){G.wq=null;wheelCrowns(5);G.step='place'}}
