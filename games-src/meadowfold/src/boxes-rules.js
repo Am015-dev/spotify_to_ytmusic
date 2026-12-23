@@ -3,7 +3,7 @@ window.MF_BOXPAGES = function (R) {
   var dry = function (s) { return function () { return R.land(E.cells(s).list.map(function (k) { var p = E.cells(s).pos[k]; return [p[0], p[1], null, null, !MF.FRESH[s][k]]; }))(); }; };
   return [
     { id: 'boxes', title: 'The extra boxes', blocks: [
-      ['line', 'Each box has its own switch under <b>Game options</b>. All are on at first. Any mix works, with or without spirit cards.'],
+      ['line', 'Each box has its own switch under <b>Game options</b>. All are on at first. Any mix works.'],
       ['valleys', 'row', R.side('C'), '[[valleys|New valleys]]', 'Two more boards: a city valley and a dry one.'],
       ['three', 'row', R.card(54), '[[three|Three-colour homes]]', '10 more animals. Their homes may be mirrored.'],
       ['refuge', 'row', function () { return '<svg viewBox="0 0 60 56">' + ART.pileIcon(['mount', 'mount', 'water', 'water'], 'rbr', true) + '</svg>'; }, '[[refuge|Refuges]]', '10 tiles with stacks nobody may build otherwise.'],
