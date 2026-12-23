@@ -55,6 +55,7 @@ Rules hold for everybody at the table; nobody starts ahead. Rivals differ only i
 Before: 8 regions of 14 numbered circles, each stage with coins as a head start for the player or the rival. Now stages 1, 6 and 14 of each old region are the stops; ids are unchanged, so stars, coins, things, chests and frames in `soq_journey1` stay.
 An old player stands at the first stop behind everything already won, and every stage that was open stays open (test: "saves from before the regrouping").
 Head starts are gone everywhere: more or fewer coins, goods and djinns are now given to everybody. Things from the camp are paid for: every rival gets their worth in coins.
+Measured at stop 13 (120 games each, error about 9 points): 61 % without, 53 to 72 % with one of the 14 things that are not just coins, 61 % on average. Two Mystics (72 %) and the Bazaar Pact (71 %) may be a little strong.
 After two losses: an easier game (two stars at most) or go on without the prize; a later win still brings it.
 
 ## Difficulty, measured
@@ -89,7 +90,7 @@ After two losses: an easier game (two stars at most) or go on without the prize;
 | 24 The Empty Throne (boss) | 66 % | 40 % | 24 % | 300, 311 | 10 | 56, 70, 100 | 200 |
 
 Easy is 19 points above Medium on average, Hard 17 below. Biggest step between neighbours on Medium: 9 points.
-The 88 extra games (40 games a cell, error about 15 points, only a rough check): Medium 20 to 93 %, on average 60 %; Easy 75 %, Hard 45 %. Every one can be won on every level by this beginner: yes.
+The 88 extra games (40 games a cell, error about 15 points, only a rough check): Medium 28 to 93 %, on average 60 %; Easy 76 %, Hard 46 %. Every one can be won on every level by this beginner: yes.
 A person who learns on the way does better than this fixed beginner; how much is not measured.
 
 ## Tests
