@@ -16,10 +16,13 @@ function xPieces(l){const X=G.x,o=[];if(!X)return o;const at=X.at||{};
   if(at.light===l)o.push({k:'light',nm:'The Leaning Light',col:'#c5bde8',txt:'Claim this place and you must climb it for charms. Then you move it.'});
   for(const p of G.pl)if(p.b===l)o.push({k:p.fac,nm:beastNm(p.seat),col:fcol(p.seat),txt:(p.seat===vs()?'Your':shortName(p.seat)+'\'s')+' second Herald.'});
   return o}
-function xOverlay(f,m,V,fs,F){if(!G.x)return;
+function xOverlay(f,m,V,fs,F){if(!G.x)return;xShip(f,fs,F);
   for(let l=0;l<6;l++){const p=m.locPos(LOCID[l]),side=l%2?1:-1,L=xPieces(l),x0=p.x-side*78;
     L.forEach((q,i)=>f.push('<g class="xpiece" data-x="'+q.k+'" transform="translate('+(x0-side*Math.floor(i/2)*56)+' '+(p.y+6+(i%2)*60)+')"><circle r="29" fill="'+q.col+'" stroke="#2a1608" stroke-width="3"/><circle r="25" fill="none" stroke="#fff3c4" stroke-width="2"/><g transform="scale(.86)">'+XICON[q.k]+'</g>'+(q.n?'<g transform="translate('+(-side*24)+' -22)"><circle r="17" fill="#f0c860" stroke="#4a3208" stroke-width="3"/><text y="9" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="26" fill="#2a1608">'+q.n+'</text></g>':'')+'</g>'));
     const n=G.x.li&&G.x.li[l];if(n)f.push('<g transform="translate('+(p.x+side*8)+' '+(p.y+30)+')"><circle r="19" fill="#f0c860" stroke="#7c1b2c" stroke-width="4"/><text y="10" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="28" fill="#2a1608">'+n+'</text></g>')}}
+// the ship stands in a Region with its 3 Strength
+function xShip(f,fs,F){const X=G.x;if(!X||X.ship==null||X.ship<0||X.shipR<0)return;
+  f.push('<g transform="translate('+Math.round(seatX(X.ship)+(G.np>2?48:84))+' '+(cardY(X.shipR)+12)+')'+(X.shipU?'" opacity=".55':'')+'"><circle r="31" fill="'+fcol(X.ship)+'" stroke="#fff3c4" stroke-width="4"/><g transform="scale(.9)">'+XICON.ferry+'</g><g transform="translate(24 -20)"><circle r="18" fill="'+fcol(X.ship)+'" stroke="#fff3c4" stroke-width="3"/><text y="10" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="28" fill="#fff">3</text></g></g>')}
 // the lines of the Location sheet
 function xLoc(l){if(!G.x)return '';let h=xPieces(l).map(q=>'<p class="lc-x"><b>'+esc(q.nm)+'.</b> '+esc(q.txt)+'</p>').join('');
   const n=G.x.li&&G.x.li[l];if(n)h+='<p class="lc-x"><b>'+n+' Influence lies here.</b> Whoever claims this place takes it.</p>';return h}
@@ -30,4 +33,5 @@ function xKingdom(){const X=G.x;if(!X)return '';let h='';
   if(X.mk)h+='<h5>The Walking Market</h5><p class="lc-h">At '+esc(LOCN[LK(X.at.market)])+', '+X.mkInf+' Influence on its card.</p><div class="road4">'+X.mk.map(m=>m?'<button class="kcth" data-a="kc" data-n="'+m.kc+'" aria-label="'+esc(TB.kingdomInfo(m.kc).name)+'">'+kcEl(m.kc,52).outerHTML+'<small>'+esc(shortName(m.o))+'</small></button>':'<span class="kcth empty"></span>').join('')+'</div>';
   return h}
 function xRival(s){const P=G.pl[s];let h='';if(P.sup2)h+='<p class="lc-h"><b>'+esc(beastNm(s))+':</b> '+(P.b>=0?'stands on '+esc(LOCN[LK(P.b)]):'at home')+'. Its card (13) is '+(P.sup2.length?'waiting':'in play')+'.</p>';
+  if(G.x&&G.x.ship===s)h+='<p class="lc-h"><b>The Sky Ferry</b> is '+(G.x.shipR<0?'at home':'in '+esc(REG[G.x.shipR]))+': a Supporter with 3 Strength.</p>';
   const c=xCards(s);if(c.length)h+='<p class="lc-h"><b>On the Market:</b> '+c.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+'</button>').join(', ')+'</p>';return h}

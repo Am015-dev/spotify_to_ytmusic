@@ -13,6 +13,8 @@ function setup(o){const I=TB.internal,G=I.G;
   G.x=G.x||{};const X=G.x;X.at=X.at||{};for(const p of ['ferry','light','market'])if(o[p])X[p]=1;
   if(o.ferry)X.at.ferry=chips.shift();
   if(o.light)X.at.light=chips.shift();
+  if(o.ferry)TB.x.ferrySetup();
+  if(o.light)TB.x.lightSetup();
   if(o.market){X.at.market=chips.shift();X.mkInf=1;X.mk=[null,null];X.mkV=false;X.li=[0,0,0,0,0,0]}
 }
 
@@ -22,14 +24,18 @@ function lying(seat,l){const I=TB.internal,G=I.G,X=G.x;
   const n=X.li[l];X.li[l]=0;I.gainInf(seat,n,'left by the Market');
 }
 
-// A claim of Location l. true = a question was asked (visit or reward); false = the normal reward runs now
-function claim(d){const I=TB.internal,G=I.G,X=G.x;
-  if(!X||!X.li)return false;          // no Walking Market in this game
+// A claim of Location l. true = a visit (or the question for one) replaces the reward; false = the normal reward runs now.
+// Must comes before may (the Light), one visit for each claim, the solo opponent never visits.
+function claim(d){const I=TB.internal,G=I.G,X=G.x,T=TB.x;
   lying(d.seat,d.l);
-  if(I.isSim(d.seat))return false;    // the solo opponent never visits
-  if(X.at.market!==d.l||!G.road.some(Boolean))return false;
-  I.askPick(d.seat,'visit','The Walking Market stands here. Visit it, or take the Location Reward.',
-    [{k:'visit',label:'Visit the Walking Market'},{k:'reward',label:'Take the Location Reward'}],'visit',Object.assign({},d));
+  if(I.isSim(d.seat))return false;
+  if(X.ch&&T.lightAt(d.l)){I.toll(d.l);I.now('lightVisit',{seat:d.seat});return true}
+  const o=[];
+  if(X.mk&&X.at.market===d.l&&G.road.some(Boolean))o.push({k:'visit',label:'Visit the Walking Market'});
+  if(X.crew&&T.ferryAt(d.l))o.push({k:'ferry',label:'Visit the Sky Ferry'});
+  if(!o.length)return false;
+  o.push({k:'reward',label:'Take the Location Reward'});
+  I.askPick(d.seat,'visit',(o.length>2?'Market and Ferry stand':o[0].k==='ferry'?'The Sky Ferry stands':'The Walking Market stands')+' here. Visit, or take the Location Reward?',o,'visit',Object.assign({},d));
   return true;
 }
 
@@ -49,7 +55,8 @@ function putMk(seat,i,kc){const I=TB.internal,G=I.G;
 
 // Winter: the Market gets Influence and a Location, then travels on
 function winter(){const I=TB.internal,G=I.G,X=G.x;
-  if(!X||!X.li)return;
+  if(X.crew)TB.x.ferryWinter();
+  if(!X.li)return;
   const add=X.mkV?1:2;X.mkInf+=add;
   const from=X.at.market;X.li[from]+=1;X.at.market=travel(from);X.mkV=false;
   I.lg('The Walking Market: '+add+' Influence ('+(add===2?'two':'one')+' on its card), 1 Influence on '+I.locName(from)+'. It moves on to '+I.locName(X.at.market)+'.');
@@ -58,6 +65,7 @@ function winter(){const I=TB.internal,G=I.G,X=G.x;
 function init(){const I=TB.internal;
   I.PICKH.visit=(seat,opt,d)=>{
     if(opt.k==='reward'){I.now('locReward',Object.assign({},d,{plain:true}));return}
+    if(opt.k==='ferry'){I.toll(d.l);TB.x.visitFerry(seat);return}
     visit(seat,d.l);
   };
   I.PICKH.market=(seat,opt)=>{const G=I.G,X=G.x;
@@ -77,7 +85,7 @@ function init(){const I=TB.internal;
   };
 }
 
-TB.x={setup,travel,claim,lying,winter,visit};
+Object.assign(TB.x=TB.x||{},{setup,travel,claim,lying,winter,visit});
 if(TB.internal)init();
 if(typeof module!=="undefined")module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
