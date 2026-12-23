@@ -24,8 +24,8 @@ function travel(html,cls,from,to,ms,turn){const e=document.createElement('div');
 // ---------- the rival's move: it draws (schedAI), lays the tile, then sends a follower or keeps it ----------
 function showAI(m,s){UI.aiFly=true;
   const end=()=>{UI.aiFly=false;if(sideToAct()!==s)return;UI.flown=!UI.reduce;const r=performMove(m,s);UI.flown=false;for(const e of document.querySelectorAll('.flyer,.aim,.spotring'))e.remove();if(!r.success)console.error('ai move failed',r.error)};
-  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','captop','nocap','buy','abbey','pass','barn','cart'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
-function aiPlace(m,s,end){const t=G.cur.t;showCap(s,`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
+  if(m.act==='place')aiPlace(m,s,end);else if(m.act==='fig')aiFig(m,s,end);else if(m.act==='draw')beat(200,end);else if(m.act==='abb'){showCap(s,`${who(s)} calls the abbot home.`);beat(STEP,end)}else if(['wyrm','lady','gate','spr','tower','top','cap','captop','nocap','buy','abbey','pass','barn','cart','bridge','keep'].includes(m.act))xpAI(m,s,end);else{showCap(s,`${who(s)} keeps the followers back.`);beat(STEP,end)}}
+function aiPlace(m,s,end){const t=G.cur.t;showCap(s,m.b?`${who(s)} lays a ${tileWord(t)} tile and a bridge.`:`${who(s)} lays a ${tileWord(t)} tile.`);if(!UI.user)camValley([[m.x,m.y]],[m.x,m.y],pace(450));
   const a=document.createElement('div');a.className='aim';a.style.left=m.x*100+'px';a.style.top=m.y*100+'px';a.style.setProperty('--pc',PCOL[s]);$('#world').appendChild(a);
   beat(750,()=>{const h=$('#htile');if(UI.reduce||!h){beat(800,end);return}
     const f=travel(tileSvg(t,0),'tile',boxOf(h),boxOf(a),1100,m.r===3?-90:m.r*90);f.style.setProperty('--c',PCOL[s]);h.classList.add('sent');sfx('turn');beat(1120,end)})}
@@ -43,7 +43,9 @@ function showSteps(ev,mv){const L=[];
     else if(f.t==='eaten')L.push(n=>{const c=f.x.fs.length;showCap(G.cur?G.cur.p:0,`The wyrm eats ${c} ${c===1?'figure':'figures'}.`,'The wyrm');sfx('bad');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='cap')L.push(n=>{showCap(G.cur?G.cur.p:0,'A follower is taken prisoner.','The tower');sfx('bad');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='ladyhome')L.push(n=>{showCap(G.cur?G.cur.p:0,'A knight goes home.','Knight');vanishHome(f.x.k);beat(STEP,n)});
-    else if(f.t==='crown')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} takes ${f.x.k==='crown'?'the crown':'the outlaw'}.`,'Crown');beat(STEP,n)})}
+    else if(f.t==='crown')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} takes ${f.x.k==='crown'?'the crown':'the outlaw'}.`,'Crown');beat(STEP,n)})
+    else if(f.t==='bridge')L.push(n=>{showCap(G.cur?G.cur.p:0,'A bridge carries the road.','Bridge');beat(STEP,n)});
+    else if(f.t==='keep')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} builds a keep.`,'Keep');vanishHome(f.x.ks[0]);beat(STEP,n)})}
   return L}
 // pieces that were on a tile and are gone from the engine now fly home, as in showScore
 function vanishHome(k){const home=Object.entries(UI.mp).filter(([id,e])=>!G.figs.some(f=>f.s+f.k+f.p===id)&&G.sk[e._f.s]===k);for(const [id,e] of home){delete UI.mp[id];flyHome(e)}return home.length}

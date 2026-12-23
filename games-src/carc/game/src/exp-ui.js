@@ -91,6 +91,8 @@ function renderNeutrals(){
   if(!G)return;
   if(G.wyr)renderWyrm();
   renderTowers();
+  if(G.keeps&&G.keeps.length)renderKeeps();
+  else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
 }
 function renderWyrm(){
   const ov=$('#ov');if(!ov)return;
@@ -419,10 +421,14 @@ function xpAI(m,s,end){
     abbey:`${who(s)} lays an abbey.`,
     pass:`${who(s)} keeps the abbey.`,
     barn:`${who(s)} builds a granary.`,
+    bridge:`${who(s)} lays a bridge.`,
+    keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
     cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
-  if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
+  if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
+  else if(m.act==='keep'&&G&&m.yes&&G.cur&&G.cur.keepQ&&G.cur.keepQ[0]){const F=G.fd[G.cur.keepQ[0].r],k0=F&&F.tiles&&F.tiles[0];if(k0){const [kx,ky]=unkey(k0),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,kx*100+50,ky*100+50);placeOverlay()}}
+  else if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
   else if(m.act==='abbey'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100+50,m.y*100+50);placeOverlay()}
   else if(m.act==='cart'&&m.s>=0&&G){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay()}
   else if(['tower','top','captop'].includes(m.act)&&G){
@@ -437,8 +443,9 @@ function xpAI(m,s,end){
 
 // small crown / outlaw icons for the seat that holds them
 function xpHeld(i){
-  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)))return '';
+  if(!G||(!G.kr&&!G.tow&&!(G.ex&&G.ex.ab)&&!(G.ex&&G.ex.sp)))return '';
   let h='';
+  if(G.ex&&G.ex.sp&&P(i)){const p=P(i);h+=`<span class="xpheld" title="Bridges left">${xpSvg('bridge')}<em>${p.brg}</em></span><span class="xpheld" title="Keeps left">${xpSvg('keep')}<em>${p.kee}</em></span>`}
   if(G.kr){
     if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
     if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;

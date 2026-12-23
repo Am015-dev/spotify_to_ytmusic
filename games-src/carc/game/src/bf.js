@@ -105,7 +105,8 @@ function renderTiles(){const w=$('#world');
   for(const k in UI.tl)if(!G.tiles[k]){UI.tl[k].remove();delete UI.tl[k]}
   const lastK=G.step==='fig'&&G.cur?G.cur.k:G.order[G.order.length-1];
   for(const k of G.order){const T=G.tiles[k];let e=UI.tl[k];const [x,y]=unkey(k);
-    if(!e){e=document.createElement('div');e.className='tl';e.style.left=x*100+'px';e.style.top=y*100+'px';e.innerHTML=tileSvg(T.t,T.r);if(G.order.length>1&&G.cur)e.style.setProperty('--pc',PCOL[G.cur.p]);if(UI.seenInit&&!UI.flown)e.classList.add('drop');w.appendChild(e);UI.tl[k]=e}
+    if(!e){e=document.createElement('div');e.className='tl';e.style.left=x*100+'px';e.style.top=y*100+'px';e.innerHTML=tileSvg(T.t,T.r);e._t=T.t;if(G.order.length>1&&G.cur)e.style.setProperty('--pc',PCOL[G.cur.p]);if(UI.seenInit&&!UI.flown)e.classList.add('drop');w.appendChild(e);UI.tl[k]=e}
+    else if(e._t!==T.t){e.innerHTML=tileSvg(T.t,T.r);e._t=T.t}   // the kind changed (a bridge went on): draw the picture anew
     e.classList.toggle('last',k===lastK&&G.order.length>1)}
   UI.seenInit=true}
 function renderGlows(){const w=$('#world');for(const e of w.querySelectorAll('.glow'))e.remove();
