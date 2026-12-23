@@ -6,7 +6,7 @@ const MINC=30,MAXC=118;// cell size in screen pixels
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
 Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{},mp:{},fxSeen:0,view:{s:.4,x:0,y:0},camp:null,first:false,moved:false,
-  legal:[],rots:[],figs:[],ov:[],setup:{people:1,nofield:false,rivals:1,lv:'easy',river:false,ic:false,tb:false,abb:true,ab:false,wy:false,kr:false,tw:false,sp:false},tween:0,overT:0,lastKey:null,humanTurns:0});
+  legal:[],rots:[],figs:[],ov:[],setup:{people:1,nofield:false,rivals:1,lv:'easy',river:false,ic:false,tb:false,abb:true,ab:false,wy:false,kr:false,tw:false,sp:false,hi:false},tween:0,overT:0,lastKey:null,humanTurns:0});
 try{UI.first=localStorage.getItem('rv_seen')!=='1';UI.speed=localStorage.getItem('rv_fast')==='1'?3:1}catch(e){}
 const human=()=>G&&G.pl.some(p=>p.human);
 // Addendum 7: PLAY is clean; HINTS (top-bar toggle, off by default) turns on previews, badges, ratings and the bulb; the coached game always teaches
@@ -159,7 +159,7 @@ function edgeGo(k){if(!myTurn('place'))return;sfx('click');const m=measure(),c=U
 function spotWorld(k,l){const T=G.tiles[k],[x,y]=unkey(k),sp=rotP(buildGeo(T.t).spots[l],T.r);if(TSEG[T.t][l].ty==='M')return [x*100+80,y*100+70];return [x*100+sp[0],y*100+sp[1]]}   // on a priory the follower stands beside the church, not on it
 function renderMeeples(){const live={};
   for(const f of G.figs){const bn=f.k==='brn',id=bn?'b'+f.x+','+f.y+'|'+f.p:f.s+f.k+f.p;live[id]=f;if(UI.mp[id])continue;const k=bn?0:G.sk[f.s],l=bn?0:G.sl[f.s],[wx,wy]=bn?barnPlace(f):spotWorld(k,l);
-    const sub=f.k==='bld'||f.k==='pig',ty=bn?'C':G.fd[find(f.s)].ty,e=document.createElement('div');e.className='mp'+(UI.flown?' set':'')+(ty==='F'&&f.k!=='pig'?' lie':'');e._f=f;e.setAttribute('role','button');e.setAttribute('aria-label',`${seatName(P(f.p))}: ${bn?'granary':FIGN[f.k]+' on the '+FEATW[ty]}`);e.style.setProperty('--c',PCOL[f.p]);e.innerHTML=pcHtml(FIGICON[f.k],f.p);
+    const sub=f.k==='bld'||f.k==='pig',ty=bn?'C':G.fd[find(f.s)].ty,e=document.createElement('div');e.className='mp'+(UI.flown?' set':'')+(ty==='F'&&f.k!=='pig'&&f.k!=='shp'?' lie':'');e._f=f;e.setAttribute('role','button');e.setAttribute('aria-label',`${seatName(P(f.p))}: ${bn?'granary':FIGN[f.k]+' on the '+FEATW[ty]}`);e.style.setProperty('--c',PCOL[f.p]);e.innerHTML=pcHtml(FIGICON[f.k],f.p);
     e._p=f.p;addOv(e,wx,wy,{dx:sub?26:0,dy:sub?-14:0});UI.mp[id]=e}
   if(!UI.show)for(const id in UI.mp)if(!live[id]){const e=UI.mp[id];delete UI.mp[id];flyHome(e)}
   placeOverlay()}
@@ -173,7 +173,7 @@ function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.c
   const [tx,ty]=unkey(G.cur.k),cx=tx*100+50,cy=ty*100+50,up=innerWidth>=1024?Math.max(1,170/(UI.view.s*100)):1;   // laptop, late game: the new tile is held up larger, so I see which road is which; the map keeps its size
   if(up>1&&UI.tl[G.cur.k]){const e=UI.tl[G.cur.k];e.classList.add('lift');e.style.scale=up;for(const id in UI.mp){const o=UI.mp[id]._o;if(o&&Math.max(Math.abs(o.wx-cx),Math.abs(o.wy-cy))<50*up+20)UI.mp[id].classList.add('under')}}
   for(const l in byL){const [sx,sy]=spotWorld(G.cur.k,+l),wx=cx+(sx-cx)*up,wy=cy+(sy-cy)*up,ms=byL[l];
-    ms.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+(TSEG[T.t][+l].ty==='F'&&m.k!=='pig'?' lie':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
+    ms.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+(TSEG[T.t][+l].ty==='F'&&m.k!=='pig'&&m.k!=='shp'?' lie':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
       b.setAttribute('aria-label',`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(nm&&ms.length===1||nm&&i===0){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
       addOv(b,wx,wy,{dx:ms.length>1?(i-(ms.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}
   if(ex.length)xpSpots(p);if(UI.figK==='brn')barnSpots(p);if(UI.figK==='bridge')bridgeSpots(p);
@@ -200,7 +200,7 @@ function renderTop(){const el=$('#seats'),cur=UI.step&&!myTurn()?UI.step.p:sideT
   $('#left').innerHTML=`<i class="pile"></i><svg class="plain" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span class="lt"><b>${tilesLeft()}</b><small>tiles</small></span>`+(G.rules&&G.rules.peek&&nextTile()!=null?`<span class="nextt" role="img" aria-label="Next tile"><em>Next</em>${tileSvg(nextTile(),0)}</span>`:'');renderMats()}
 // wide screens: a player mat on each side of the board (you left, rivals right) with the pieces still in hand and the points by kind
 function renderMats(){if(innerWidth<1200||UI.show&&$('#matL').firstChild)return;const me=Math.max(0,G.pl.findIndex(p=>p.human)),n=G.pl.length-1;
-  const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over&&!Object.values(UI.owe||{}).some(o=>o>0)?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig'],['abbot','abb'],['reeve','may'],['cart','car'],['granary','brn']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q]||0)+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,(all[q]||0)-(s[q]||0)))).join('');   // a faded slot = that piece is on the board
+  const mat=p=>{const s=p.sup,all=G.figTotal[p.i],v=k=>(p.sc[k]||0)+(G.over&&!Object.values(UI.owe||{}).some(o=>o>0)?p.end[k]||0:0),set=[['meeple','f'],['champ','big'],['mason','bld'],['hog','pig'],['abbot','abb'],['reeve','may'],['cart','car'],['granary','brn'],['shepherd','shp']].map(([k,q])=>`<i>${fi(k,p.i)}</i>`.repeat(s[q]||0)+`<i class="used">${fi(k,p.i)}</i>`.repeat(Math.max(0,(all[q]||0)-(s[q]||0)))).join('');   // a faded slot = that piece is on the board
     return `<section class="mat" style="--c:${PCOL[p.i]}"><div class="mhead"><img src="${rivalPic(p)||MEDIA+'camp-garnet.webp'}" alt=""><h2>${esc(who(p.i))}</h2></div><h3>Followers</h3><div class="mset">${set}</div><dl>${[['road','Roads'],['town','Towns'],['priory','Priories']].concat(G.over?[['field','Farms']]:[],G.ex.tb&&G.over?[['goods','Goods']]:[]).concat(p.sc.extra||p.end.extra?[['extra','Extras']]:[]).map(([k,l])=>`<div><dt>${l}</dt><dd>${v(k)}</dd></div>`).join('')}</dl></section>`};
   $('#matL').innerHTML=mat(G.pl[me]);const r=$('#matR');r.dataset.n=n;r.innerHTML=G.pl.filter(p=>p.i!==me).map(mat).join('')}
 // feedback: a tile lands with a thud + dust ring; a follower pops, then hops home to its owner's chip
@@ -373,7 +373,7 @@ function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
   const rivalVals=[[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals']].filter(v=>v[0]<=(o.ic?6:5)-o.people);
-  const moreOn=[...(o.people>1?[o.people+' people']:[]),...(o.rivals>3?[o.rivals+' rivals']:[]),...(o.wy?['Wyrm']:[]),...(o.kr?['Crown']:[]),...(o.tw?['Towers']:[]),...(o.ab?['Abbeys']:[]),...(o.sp?['Bridges']:[]),...(o.nofield?['no farmers']:[])].join(', ');
+  const moreOn=[...(o.people>1?[o.people+' people']:[]),...(o.rivals>3?[o.rivals+' rivals']:[]),...(o.wy?['Wyrm']:[]),...(o.kr?['Crown']:[]),...(o.tw?['Towers']:[]),...(o.ab?['Abbeys']:[]),...(o.sp?['Bridges']:[]),...(o.hi?['Hills']:[]),...(o.nofield?['no farmers']:[])].join(', ');
   $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${tutFirst()?tutBtn('btn alt'):''}<button class="btn big" data-a="play">${o.rivals===0?'Play together':'Play vs computer'}</button>
     <button class="btn alt" data-a="story">Journey</button>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${tutFirst()?'':tutBtn('btn alt')}
     <div class="opts">${chips('rivals',rivalVals)}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
@@ -404,7 +404,7 @@ function beginGame(o){UI.lesson=!!(o&&o.lesson);UI.camp=o&&o.camp?o.camp:null;if
 function showGoal(){const o=$('#goal');if(o)o.remove();return;if(UI.coach||UI.tut||UI.sim||!G||!human()||/[?&]scn=/.test(location.search))return;const d=document.createElement('section');d.id='goal';d.setAttribute('aria-label','Goal');
   d.innerHTML='<h2>How you win</h2><p class="gwin">Have the most points when the last tile is laid.</p><ul><li>Put a follower on a road, town or priory.</li><li>Finish it, and you score. Towns pay double.</li><li>Farmers in fields score at the very end.</li></ul><button type="button" id="goalok">Got it, start</button>';
   $('#app').appendChild(d);$('#goalok').addEventListener('click',()=>d.remove())}
-function setupOpts(){setupClamp();const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.lv),draw:true,ex:{river:s.river,ic:s.ic,tb:s.tb,abb:s.abb,wy:s.wy,kr:s.kr,tw:s.tw,ab:s.ab,sp:s.sp},...(s.nofield?{rules:{nofield:true}}:{})}}
+function setupOpts(){setupClamp();const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.lv),draw:true,ex:{river:s.river,ic:s.ic,tb:s.tb,abb:s.abb,wy:s.wy,kr:s.kr,tw:s.tw,ab:s.ab,sp:s.sp,hi:s.hi},...(s.nofield?{rules:{nofield:true}}:{})}}
 function resetUI(){stopShow();UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
 function loadSaved(){const g=savedGame();if(!g)return;resetUI();G=g;UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);schedAI()}
 // ---------- gestures: drag to move, pinch / wheel to zoom, tap during a computer turn to speed it up ----------

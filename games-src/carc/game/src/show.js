@@ -33,7 +33,7 @@ function aiFig(m,s,end){const k=G.cur.k,ty=TSEG[G.tiles[k].t][m.l].ty,[wx,wy]=sp
   showCap(s,`${who(s)} puts ${m.k==='abb'?'an':'a'} ${m.k==='f'?ROLE[ty]:FIGN[m.k]} on the ${FEATW[ty]}.`);
   const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
   beat(500,()=>{const c=document.querySelector(`.seat[data-i="${s}"] .fl`);if(UI.reduce||!c){beat(900,end);return}
-    travel(pcHtml(FIGICON[m.k],s),'piece'+(ty==='F'&&m.k!=='pig'?' lie':''),{...boxOf(c),w:30},{...boxOf(r),w:mpSize()},900,0);sfx('fig');beat(1650,end)})}
+    travel(pcHtml(FIGICON[m.k],s),'piece'+(ty==='F'&&m.k!=='pig'&&m.k!=='shp'?' lie':''),{...boxOf(c),w:30},{...boxOf(r),w:mpSize()},900,0);sfx('fig');beat(1650,end)})}
 // ---------- what the move caused: each score, then the followers going home, then the next turn ----------
 function showSteps(ev,mv){const L=[];
   if(mv&&mv.m.act==='place'&&!P(mv.p).human&&!(G.step==='fig'&&G.cur.p===mv.p&&G.cur.k===mv.k))L.push(n=>{showCap(mv.p,`${who(mv.p)} lays a ${tileWord(G.tiles[mv.k].t)} tile.`);beat(STEP,n)});
