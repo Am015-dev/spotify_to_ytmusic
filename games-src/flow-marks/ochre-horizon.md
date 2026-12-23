@@ -4,14 +4,14 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x1: Extra cards
 
-4 rows need pictures. Prompts ready: 0. Pictures in: 0.
+3 rows need pictures. Prompts ready: 94. Pictures in: 0. Prompt cards: `exp-x1-e01`, `exp-x1-e02`, `exp-x1-e03`, `exp-x1-e04`, `exp-x1-e05`, `exp-x1-e06`, `exp-x1-e07`, `exp-x1-e08`, `exp-x1-e09`, `exp-x1-e10`, `exp-x1-e11`, `exp-x1-e12`, `exp-x1-e13`, `exp-x1-e14`, `exp-x1-e15`, `exp-x1-e16`, `exp-x1-e17`, `exp-x1-e18`, `exp-x1-e19`, `exp-x1-e20`, `exp-x1-e21`, `exp-x1-e22`, `exp-x1-e23`, `exp-x1-e24`, `exp-x1-e25`, `exp-x1-e26`, `exp-x1-e27`, `exp-x1-e28`, `exp-x1-e29`, `exp-x1-e30`, `exp-x1-e31`, `exp-x1-e32`, `exp-x1-e33`, `exp-x1-e34`, `exp-x1-e35`, `exp-x1-e36`, `exp-x1-e37`, `exp-x1-e38`, `exp-x1-e39`, `exp-x1-e40`, `exp-x1-e41`, `exp-x1-e42`, `exp-x1-e43`, `exp-x1-e44`, `exp-x1-e45`, `exp-x1-e46`, `exp-x1-e47`, `exp-x1-e48`, `exp-x1-e49`, `exp-x1-e50`, `exp-x1-e51`, `exp-x1-e52`, `exp-x1-e53`, `exp-x1-e54`, `exp-x1-e55`, `exp-x1-e56`, `exp-x1-e57`, `exp-x1-e58`, `exp-x1-e59`, `exp-x1-e60`, `exp-x1-e61`, `exp-x1-e62`, `exp-x1-e63`, `exp-x1-e64`, `exp-x1-e65`, `exp-x1-e66`, `exp-x1-e67`, `exp-x1-e68`, `exp-x1-e69`, `exp-x1-e70`, `exp-x1-e71`, `exp-x1-e72`, `exp-x1-e73`, `exp-x1-ef1`, `exp-x1-ef10`, `exp-x1-ef2`, `exp-x1-ef3`, `exp-x1-ef4`, `exp-x1-ef5`, `exp-x1-ef6`, `exp-x1-ef7`, `exp-x1-ef8`, `exp-x1-ef9`, `exp-x1-eo01`, `exp-x1-eo02`, `exp-x1-eo03`, `exp-x1-eo04`, `exp-x1-eo05`, `exp-x1-eo06`, `exp-x1-eo07`, `exp-x1-eo08`, `exp-x1-eo09`, `exp-x1-eo10`, `exp-x1-eo11`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Extra project cards (3 of them replace base cards and bring a tile) | 73 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Extra opener cards | 11 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Extra companies | 10 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Tiles for the 3 replacement cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
+| **FLOW** | Extra project cards (3 of them replace base cards and bring a tile) | 73 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Extra opener cards | 11 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Extra companies | 10 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Tiles for the 3 replacement cards |  |  | in |
 
 ## x2: Two more maps
 
@@ -124,10 +124,10 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x11: The lone rival
 
-3 rows need pictures. Prompts ready: 0. Pictures in: 0.
+2 rows need pictures. Prompts ready: 72. Pictures in: 0. Prompt cards: `exp-x11-l01`, `exp-x11-l02`, `exp-x11-l03`, `exp-x11-l04`, `exp-x11-l05`, `exp-x11-l06`, `exp-x11-l07`, `exp-x11-l08`, `exp-x11-l09`, `exp-x11-l10`, `exp-x11-l11`, `exp-x11-l12`, `exp-x11-l13`, `exp-x11-l14`, `exp-x11-l15`, `exp-x11-l16`, `exp-x11-l17`, `exp-x11-l18`, `exp-x11-l19`, `exp-x11-l20`, `exp-x11-l21`, `exp-x11-l22`, `exp-x11-l23`, `exp-x11-l24`, `exp-x11-l25`, `exp-x11-l26`, `exp-x11-l27`, `exp-x11-l28`, `exp-x11-l29`, `exp-x11-l30`, `exp-x11-l31`, `exp-x11-l32`, `exp-x11-l33`, `exp-x11-l34`, `exp-x11-l35`, `exp-x11-l36`, `exp-x11-l37`, `exp-x11-l38`, `exp-x11-l39`, `exp-x11-l40`, `exp-x11-l41`, `exp-x11-l42`, `exp-x11-l43`, `exp-x11-l44`, `exp-x11-l45`, `exp-x11-l46`, `exp-x11-lb01`, `exp-x11-lb02`, `exp-x11-lb03`, `exp-x11-lb04`, `exp-x11-lb05`, `exp-x11-lb06`, `exp-x11-lb07`, `exp-x11-lb08`, `exp-x11-lb15`, `exp-x11-lb16`, `exp-x11-lb17`, `exp-x11-lb18`, `exp-x11-lb19`, `exp-x11-lb20`, `exp-x11-lb21`, `exp-x11-lb22`, `exp-x11-lb23`, `exp-x11-lb24`, `exp-x11-lb25`, `exp-x11-lb26`, `exp-x11-lb27`, `exp-x11-lb28`, `exp-x11-lb29`, `exp-x11-lb30`, `exp-x11-lb31`, `exp-x11-lb32`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Rival boards (per map) | 6 | board or map, 5:3 (Flow 16:9) | missing |
-| **FLOW** | Rival bonus cards | 32 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | Rival company cards | 46 | card picture, 5:7 (Flow 3:4) | missing |
+| no picture | Rival boards (per map) |  |  | in |
+| **FLOW** | Rival bonus cards | 26 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | Rival company cards | 46 | card picture, 5:7 (Flow 3:4) | in |

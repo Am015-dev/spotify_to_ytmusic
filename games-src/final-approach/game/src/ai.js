@@ -40,7 +40,7 @@ const hasEng = S => S.keys.includes('en0'), hasGear = S => S.keys.includes('lg0'
 const enginesDone = S => !!(S.slots.en0 && S.slots.en1);
 const axisDone = S => !!(S.slots.ax0 && S.slots.ax1);
 function remAdv(S) { if (FA.isFinal(S)) return 0; return (enginesDone(S) ? 0 : 1) + Math.max(0, finalIdx(S) - 1 - S.round); }
-const unplaced = (S, s) => FA.unusedDice(S, s).length;
+const unplaced = (S, s) => FA.leftDice(S, s);   // what that seat can still place this round
 const wm = S => FA.windMod(S);
 function advProbs(blue, orange, w) {
   const bl = blue - w, orr = orange - w;
@@ -72,12 +72,14 @@ function advOutcome(S, s) {
   }
   return { ok: true, adv };
 }
+// engines out: the plane leaves its space after every round, so the tilt must also be able to reach the tab of the next space (its last space: level)
+function glideNext(S, a) { const sp = trk(S).sp, n = sp[S.pl.pos], t = S.round + 1 >= finalIdx(S) ? [0] : n && n[2]; return t ? [0, .1, .3, .7, 1.4, 3][Math.min(5, Math.min(...t.map(x => Math.abs(x - a))))] : 0; }
 function axisBase(S, a) {
   const A = Math.abs(a);
   if (A >= FA.spinAt(S)) return W.disaster;
   if (FA.isFinal(S)) return a === 0 ? 0 : W.disaster;
   let c = A === 0 ? 0 : A === 1 ? W.axis1 : W.axis2;
-  if (S.mods.tabs) { const sp = trk(S).sp, cur = sp[Math.min(S.pl.pos, sp.length) - 1]; if (cur && cur[2] && !cur[2].includes(a)) c += W.tab; }
+  if (S.mods.tabs) { const sp = trk(S).sp, cur = sp[Math.min(S.pl.pos, sp.length) - 1]; if (cur && cur[2] && !cur[2].includes(a)) { if (S.mods.glide) return W.disaster; c += W.tab; } if (S.mods.glide) c += glideNext(S, a); }
   return c;
 }
 // nats of the expected survival chance of the best of k unknown dice, given the nats cost of each face 1..6
@@ -94,7 +96,7 @@ function faceCosts(costFn, coffee) { const o = []; for (let v = 1; v <= 6; v++) 
 function brakeFix(S, me, s) {
   if (S.landBrake >= 0) return FA.slowOk(S, s) ? 1 : 0;   // engines already down: the brake value was frozen then (published timing)
   const br = FA.brakeVal(S); if (br >= 2 && s <= br) return 1;
-  if (S.mods.ice || S.autoBrake || !hasBrakes(S)) return 0;
+  if (S.mods.ice || S.autoBrake || !hasBrakes(S) || FA.dead(S, 'br0')) return 0;
   const nb = S.pl.sw.br[0] + S.pl.sw.br[1] + S.pl.sw.br[2], need = [];
   for (let i = nb; i < 3; i++) { need.push(D.brakes[i]); if (D.brakes[i] >= s && D.brakes[i] >= 2) break; }
   if (!need.length || need[need.length - 1] < s) return 0;
@@ -202,7 +204,7 @@ function features(S, me) {
         // one half of the current column is down: the other half must come from a die of exactly that value, this round
         const v = D.iceBrakes[k], reach = Math.min(S.coffee, 3), q = Math.min(0.9, 1 / 6 + 0.11 * reach);
         const mineHas = s => FA.unusedDice(S, s).some(i => Math.abs(S.dice[s][i].v - v) <= reach);
-        const kOf = s => unplaced(S, s) - ((S.slots['ax' + s] ? 0 : 1) + (S.slots['en' + s] ? 0 : 1));
+        const kOf = s => unplaced(S, s) - ((S.slots['ax' + s] ? 0 : 1) + (hasEng(S) && !S.slots['en' + s] ? 1 : 0));
         const tryS = s => s === me ? (mineHas(s) ? 0.97 : 0) : 1 - Math.pow(1 - q, Math.max(0, kOf(s)));
         const needPilot = !tIn;      // the top space is the pilot's
         const pc = needPilot ? tryS(0) : 1 - (1 - tryS(0)) * (1 - tryS(1));
@@ -237,7 +239,7 @@ function features(S, me) {
   { const A = Math.abs(S.pl.axis); const base = A === 0 ? W.ax0 : A === 1 ? W.ax1 : W.ax2; const pa = Math.min(0.97, base + (A ? W.axR * Math.max(0, rem - 1) : 0) + W.axCoffee * S.coffee); f.axisBal = final ? (axisDone(S) ? (S.pl.axis === 0 ? 0 : W.disaster) : 0) : nats(pa); }
   if (S.mods.kero) {
     // burn still to come: this round (a low die goes on the fuel space, else 6 at the round end) plus about 2.8 in each later round
-    const later = Math.max(0, rem - 1), mnd = s => (S.slots['ax' + s] ? 0 : 1) + (S.slots['en' + s] ? 0 : 1);
+    const later = Math.max(0, rem - 1), mnd = s => (S.slots['ax' + s] ? 0 : 1) + (hasEng(S) && !S.slots['en' + s] ? 1 : 0);
     const freeT = inPlace ? Math.max(0, unplaced(S, 0) - mnd(0)) + Math.max(0, unplaced(S, 1) - mnd(1)) : 4;
     const cur = (S.fl.keroUsed) ? 0 : (!inPlace ? 2.8 : 2.8 + 3.2 * Math.pow(0.6, freeT));
     const mu = S.pl.kero - later * W.keroAvg - cur, sd = 1.5 + 0.9 * Math.sqrt(later + 1);
@@ -246,6 +248,15 @@ function features(S, me) {
   }
   if (S.mods.leak) { const later = Math.max(0, rem - (enginesDone(S) ? 1 : 0)), mu = S.pl.kero - later * W.leakAvg, sd = 1.5 + 0.9 * Math.sqrt(later + 1); f.fuel = nats(1 / (1 + Math.exp(-1.7 * mu / sd))); }
   if (S.mods.tabs && !final) { const cur = sp[Math.min(pos, size) - 1]; if (cur && cur[2] && !cur[2].includes(S.pl.axis)) f.tab = 1; }
+  // an open alarm on a system that is still needed: the chance that its die never comes, plus the die itself
+  if (S.alarm) for (const id of S.alarm.up) {
+    const y = FA.ALARMS[id].sys, need = y === 'flaps' ? fl > 0 : y === 'gear' ? gl > 0 : y === 'brakes' ? brLeft > 0 : y === 'conc' ? false : P2(S) > 0;
+    f.overload += need ? 0.5 + nats(1 - Math.pow(0.5, Math.max(0.5, Rf))) : 0.1;
+  }
+  if (S.mods.glide && !final) {   // the space is left for sure at the end of this round
+    const cur = sp[pos - 1]; if (axisDone(S) && cur && cur[2] && !cur[2].includes(S.pl.axis)) f.pairA_n += W.disaster;
+    const n = S.planes[pos - 1]; if (n) f.imminent += 2 * n * nats(Math.min(.8, .2 + .1 * S.coffee + .06 * (unplaced(S, 0) + unplaced(S, 1))));
+  }
   f.bias = 1;
   return f;
 }
@@ -302,6 +313,11 @@ function distinct(moves, G, seat) {
   }
   return out;
 }
+// the judgement of a move; when the weather rolls dice after it, the mean over four fixed rolls (never the real future ones: rng is stripped)
+function judge(G, m, seat) {
+  if (G.phase !== 'place' || !FA.weather(G) || m.d === 'p') { const S = afterMove(G, m, seat); return { c: cost(S, seat), x: doomed(S, seat) }; }
+  let c = 0, x = true; for (let k = 1; k <= 4; k++) { const W = FA.cloneLite(G); W.rng = k * 7919; FA.performMove(W, m, seat, true); c += cost(W, seat) / 4; x = x && doomed(W, seat); } return { c, x };
+}
 function afterMove(G, m, seat) { const S = FA.cloneLite(G); FA.performMove(S, m, seat, true); return S; }
 // how much a die of value v is worth for this seat right now: the best cost reduction over its legal placements
 function bestFor(G, seat, v, base) {
@@ -315,12 +331,12 @@ function bestFor(G, seat, v, base) {
 // ---------- briefing talk ----------
 function sayCodes(G, seat) {
   const V = FA.stripView(G, seat), out = [], size = trk(V).sp.length, pos = V.pl.pos, dist = size - pos, r = remAdv(V);
-  const w = wm(V), P = [0, 1, 2].map(a => (dist - a < 0 || (V.planes[pos - 1] > 0 && a > 0)) ? 1e9 : schedCost(dist - a, r - 1, V.pl.aeroB, V.pl.aeroO, w));
-  if (!FA.isFinal(V)) { const a = P.indexOf(Math.min(...P)); if (Math.min(...P) < W.disaster - 0.01) out.push('adv' + a); }
+  if (hasEng(V) || !V.mods.glide) { const w = wm(V), P = [0, 1, 2].map(a => (dist - a < 0 || (V.planes[pos - 1] > 0 && a > 0)) ? 1e9 : schedCost(dist - a, r - 1, V.pl.aeroB, V.pl.aeroO, w));
+  if (!FA.isFinal(V)) { const a = P.indexOf(Math.min(...P)); if (Math.min(...P) < W.disaster - 0.01) out.push('adv' + a); } }
   const near = V.planes.slice(pos - 1, pos + 1).reduce((s, x) => s + x, 0); if (near > 0) out.push('plane');
   if (Math.abs(V.pl.axis) >= 1) out.push('level');
   const rem = D.rounds - V.row0 - V.round;
-  if (FA.isFinal(V)) { if (!V.mods.ice && !V.autoBrake && V.pl.sw.br.some(x => !x)) out.push('brakes'); out.push('slow'); }
+  if (FA.isFinal(V)) { if (!V.mods.ice && !V.autoBrake && V.pl.sw.br.some(x => !x)) out.push('brakes'); if (!V.mods.glide) out.push('slow'); }
   else if (rem <= 3) { if (V.pl.sw.fl.some(x => !x)) out.push('flaps'); if (V.pl.sw.lg.some(x => !x)) out.push('gear'); if (V.pl.sw.br[0] + V.pl.sw.br[1] === 0 && !V.mods.ice) out.push('brakes'); }
   if (V.mods.intern && V.intern.length > rem * 1.5) out.push('trainee');
   if (V.mods.kero || V.mods.leak) if (V.pl.kero < 10) out.push('fuel');
@@ -362,7 +378,7 @@ function move(G0, seat, level, opt) {
     const rr = all.find(m => m.t === 'rrpick'); if (rr) return rrMask(G, seat, level, rand);
     const w2 = all.filter(m => m.t === 'wt2'); if (w2.length) return wtPick(G, seat, w2);
     const base = cost(G, seat);
-    let sc = distinct(all, G, seat).filter(m => m.t !== 'timeout').map(m => { const S = afterMove(G, m, seat); return { m, s: base - cost(S, seat), x: doomed(S, seat) }; });
+    let sc = distinct(all, G, seat).filter(m => m.t !== 'timeout').map(m => { const j = judge(G, m, seat); return { m, s: base - j.c, x: j.x }; });
     sc.sort((a, b) => b.s - a.s); if (sc.some(x => !x.x)) sc = sc.filter(x => !x.x);
     if (level === 'easy' && rand() < 0.2) { const top = sc[0].s, pool = sc.filter(x => x.s > top - 2.5); return pool[Math.floor(rand() * Math.min(pool.length, 3))].m; }
     return sc[0].m;
@@ -374,7 +390,7 @@ function move(G0, seat, level, opt) {
     const needN = (G.slots['ax' + seat] ? 0 : 1) + (G.keys.includes('en0') && !G.slots['en' + seat] ? 1 : 0), un = FA.unusedDice(G, seat).length;
     if (needN && un <= needN) { const keep = cand.filter(m => m.t !== 'place' || m.d === 'p' || /^(ax|en)/.test(m.to)); if (keep.length) cand2 = keep; }
   }
-  let scored = cand2.filter(m => m.t === 'place' || m.t === 'toss').map(m => { const S = afterMove(G, m, seat); return { m, s: base - cost(S, seat), x: doomed(S, seat) }; });
+  let scored = cand2.filter(m => m.t === 'place' || m.t === 'toss').map(m => { const j = judge(G, m, seat); return { m, s: base - j.c, x: j.x }; });
   scored.sort((a, b) => b.s - a.s);
   if (scored.some(x => !x.x)) scored = scored.filter(x => !x.x);   // never a placement that loses for sure while a safe one exists
   if (level !== 'easy' || rand() < 0.6) { const free = freeAction(G, seat, cand, base); if (free) return free; }

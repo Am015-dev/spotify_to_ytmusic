@@ -72,19 +72,19 @@
 | Solo: a neutral opponent takes attacks and can be stolen from |  | in | effects-test.js: solo: attacks hit a neutral company |
 | Solo: last greenery after generation 14 does not raise oxygen |  | in | rules-test.js: solo: a greenery after the last harvest does not raise oxygen |
 
-### Extra cards (2016, off by default): not started
+### Extra cards (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 0 | missing | LIST |
-| Extra opener cards | 11 | 0 | missing | LIST |
-| Extra companies | 10 | 0 | missing | LIST |
-| Tiles for the 3 replacement cards | 3 | 0 | missing | LIST |
+| Extra project cards (3 of them replace base cards and bring a tile) | 73 | 73 | in | LIST |
+| Extra opener cards | 11 | 11 | in | LIST |
+| Extra companies | 10 | 10 | in: a closed company is set aside; in the book it lies with the played events | LIST |
+| Tiles for the 3 replacement cards | 3 | 3 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Card pool | adds: the extra cards are shuffled in; openers only with x4 | missing |  |
-| Three base cards | replaces: replaced by versions that put a tile on the map | missing |  |
+| Card pool | adds: the extra cards are shuffled in; openers only with x4 | in | boxes-more-test.js x1: they are shuffled in |
+| Three base cards | replaces: replaced by versions that put a tile on the map | in | boxes-more-test.js x1: three base cards make room for versions with a tile |
 
 ### Two more maps (2017, off by default): complete
 
@@ -255,18 +255,18 @@
 | The map's goals and prizes | replaces: 5 and 5 chosen or drawn before dealing | in: which tiles the leaflet calls look-alikes is not public: that list is ours | boxes-more-test.js x10: five and five are drawn; or I choose them |
 | With x3 | combination: its goal and prize are still added | in | boxes-more-test.js x10: with the sister planet its goal and its prize are added |
 
-### The lone rival (2024, off by default): not started
+### The lone rival (2024, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Rival boards (per map) | 6 | 0 | missing | BOOK |
-| Rival bonus cards | 32 | 0 | missing | BOOK |
-| Rival company cards | 46 | 0 | missing | BOOK |
+| Rival boards (per map) | 6 | 6 | in: the board of the first map was checked against a picture in the rule leaflet; the five others and the Zohra track come from one public card list | LIST |
+| Rival bonus cards | 32 | 32 | in: seven of the 32 are the same card for other maps: one card with a list per prize here | LIST |
+| Rival company cards | 46 | 46 | in | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Solo goal and neutral opponent | replaces: a card-driven rival you must outscore | missing |  |
-| Rival turn | adds: action deck from unbought cards and bonus cards; tag tracks, no card text, no production | missing |  |
-| End | replaces: loss at generation 20 (18 with openers); rival scores its mc at a falling rate | missing |  |
-| Difficulty | adds: four levels | missing |  |
-| With x3, x4, x5, x6, x7 | combination: each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet) | missing |  |
+| Solo goal and neutral opponent | replaces: a card-driven rival you must outscore | in | boxes-more-test.js x11: set-up: like a game for two, no 14 generations |
+| Rival turn | adds: action deck from unbought cards and bonus cards; tag tracks, no card text, no production | in | boxes-more-test.js x11: it turns one card a turn; a project moves the track of each of its tags; no harvest for it |
+| End | replaces: loss at generation 20 (18 with openers); rival scores its mc at a falling rate | in | boxes-more-test.js x11: generation 20 (18 with head starts): you lose; credits for a point at the end; last gardens |
+| Difficulty | adds: four levels | in: a fifth level, Gentle, is ours: easy with one project less each generation | boxes-more-test.js x11: an event counts as a tag ... easy level; the easy level takes 5 off; hard: pays 8 for a goal; brutal: four projects |
+| With x3, x4, x5, x6, x7 | combination: each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet) | in: on the wide plain it uses the board of the first map (no board was published). You cannot take what lies in its outpost store | boxes-more-test.js x11: sister planet; head starts; outposts; the council |

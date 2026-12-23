@@ -112,6 +112,12 @@ const PAGES=[
   ['row',rbBird('dapper-weaver'),'New powers','Push your luck with dice or cards, give a card away, use a neighbour’s power, score a bonus card early.'],
   ['row',rbFood('nectar'),'With nectar','A bird that stores any food may store nectar too: then it is not lost.'],
   ['line','Solo: when a power of yours gives something away, the Flock stores 2 tokens for it (1 if it would have to pay). At the end 5, 4 or 3 tokens make an egg, by level.']]},
+ {id:'x5',title:'Extra box: Regional birds',blocks:[
+  ['line','150 birds, 25 from each of six parts of the world. They join the bird deck; nothing else changes.'],
+  ['row',rbFood('any'),'Food that pays later','Some birds store food that you may spend: to play a bird, for a power, or any time. The card says when.'],
+  ['row',rbCards,'Discarded cards count','Some birds look at the last discarded bird, or bring old birds and bonus cards back.'],
+  ['row',()=>kindIcon('yellow'),'Counts twice','One bird counts twice for each bonus card that it fits.'],
+  ['line','A bonus card laid open scores for every player at the end.']]},
  {id:'x6',title:'Extra box: Hummingbird Garden',blocks:[
   ['line','111 birds, 8 bonus cards, 8 round goals, 40 small hummingbirds and nectar, which pays for any food. Here nectar is not lost.'],
   ['row',rbBird('larch-hermit'),'After you use a row','Its birds work first. Then, if the place at its left end is empty, attract a hummingbird from the garden and get its gift. If the place is full, return that hummingbird to the garden.'],
