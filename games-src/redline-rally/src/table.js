@@ -50,13 +50,13 @@ function setDial(s) {   /* the needle shows my total, the red part begins above 
 }
 /* o: {gear, from, opts (choosing), places, sum, acts (html of the buttons)} */
 function drawMat(o) {
-  var i = UI.seat, v = UI.vis[i], hide = UI.stage && UI.stage.hide, noH = hide && hide.heat; o = o || UI.matO || {}; UI.matO = o;
+  var i = UI.seat, v = UI.vis[i]; o = o || UI.matO || {}; UI.matO = o;
   var g = o.gear || v.gear, n = o.places != null ? o.places : Math.max(v.cards.length, 0), s = o.sum != null ? o.sum : sumOf(v), hd = '<b class="sum" id="sum"></b>';
   if (!$('#gears')) $('#mat').innerHTML = '<div class="gw">' + gate(g, 1) + '</div><div class="dial" role="img">' + dialSvg() + hd + '</div><div class="store" id="store"></div><div class="play"><div class="places" id="table"></div><div class="acts" id="acts"></div></div>';
   $('#foot').style.setProperty('--cc', COLS[G.cars[i].col].hex); setGate(g, o.opts, o.from); setDial(s);
-  var en = Math.max(0, v.eng - (o.paid || 0)), st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = noH ? '' : pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
+  var en = Math.max(0, v.eng - (o.paid || 0)), st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
   if (was && !noAnim()) { fill = st.querySelector('.thermo i'); var to = fill && fill.style.height; if (fill && to !== was) fill.animate([{ height: was }, { height: to }], { duration: 500, easing: 'ease-out' }); }
-  $('#table').innerHTML = o.cards || placesHtml(v, n); $('#acts').innerHTML = o.acts || ''; $('#mat').classList.toggle('noheat', !!noH); $('#foot').classList.toggle('done', !o.opts && !n);
+  $('#table').innerHTML = o.cards || placesHtml(v, n); var ac = $('#acts'), home = isWide() ? $('#line') : $('#mat .play'); if (ac.parentNode !== home) home[isWide() ? 'prepend' : 'append'](ac); ac.innerHTML = o.acts || ''; $('#foot').classList.toggle('done', !o.opts && !n);
 }
 /* a card that leaves my hand leaves its place empty: the others lie still until cards are drawn or a new turn begins (UI.places = null) */
 function handPlaces(H) {
@@ -85,14 +85,14 @@ function ranks() { var k = seenRank().join(); if (k !== UI.rankK) { UI.rankK = k
 
 /* ---------- the rivals: people at the edge of the place. Built once, then only what changes is touched ---------- */
 function drawRivals() {
-  if (!G) return; var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), noH = UI.stage && UI.stage.hide.heat, rank = seenRank();
+  if (!G) return; var R = G.cars.filter(function (c) { return c.i !== UI.seat; }), key = UI.seat + ':' + UI.rtok0 + ':' + R.map(function (c) { return c.i + c.name; }).join(), rank = seenRank();
   if ($('#rivals')._k !== key) {
     $('#rivals')._k = key; var h = [[], []]; R.forEach(function (c, k) { h[k % 2].push('<button class="rm' + (c.legend ? ' auto' : '') + '" id="m' + c.i + '" data-car="' + c.i + '" style="--cc:' + COLS[c.col].hex + '"><span class="por">' + face(c.drv, COLS[c.col].hex) + '</span><b class="who">' + esc(nameOf(c.i)) + '</b><span class="mini"><span class="knob"></span>' + (c.legend ? '' : '<span class="tw"></span>') + '</span><i class="rk"></i><span class="places"></span></button>'); });
     $('#riv0').innerHTML = h[0].join(''); $('#riv1').innerHTML = h[1].join(''); $('#game').classList.toggle('solo', !R.length); $('#game').classList.toggle('many', R.length > 5);
   }
   R.forEach(function (c) {
-    var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = noH ? v.max : v.eng, t = tw && tw.firstChild; e.className = 'rm' + (c.legend ? ' auto' : '') + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
-    e.setAttribute('aria-label', nameOf(c.i) + ', ' + ord(rank.indexOf(c.i) + 1) + ': gear ' + v.gear + ', ' + plural(v.eng, 'heat card')); e.querySelector('.knob').textContent = v.gear; e.querySelector('.rk').textContent = rank.indexOf(c.i) + 1;
+    var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = v.eng, t = tw && tw.firstChild; e.className = 'rm' + (c.legend ? ' auto' : '') + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
+    e.setAttribute('aria-label', nameOf(c.i) + ', ' + ord(rank.indexOf(c.i) + 1) + ': gear ' + v.gear + ', ' + plural(v.eng, 'heat card')); e.querySelector('.knob').textContent = v.gear; e.querySelector('.rk').textContent = ord(rank.indexOf(c.i) + 1);
     if (tw && !t) { tw.innerHTML = thermo(n, v.max); } else if (tw) { t.className = 'thermo' + (n <= 1 ? ' hot' : ''); t.firstChild.style.height = Math.round((1 - Math.min(v.max, n) / v.max) * 100) + '%'; }
     e.querySelector('.places').innerHTML = v.cards.length ? placesHtml(v, v.cards.length) + (s != null ? '<b class="sum">' + s + '</b>' : '') : v.ready ? card('back') : '';
   });
@@ -122,11 +122,12 @@ function signXY(tk, k) {   /* the limit sign stands beside the road, on the side
   return best;
 }
 function inChic(G, idx) { var L = T(G).list; return (TRACKDEFS[G.track].chic || []).some(function (q) { return L[q[0]].idx === idx || L[q[1]].idx === idx; }); }   /* blue signs: two lines that belong together */
+function cornerName(k) { return String.fromCharCode(65 + k); }   /* full race: the letter on the post, the same one the pages use */
 function buildMap() {
   var tk = T(G), h = ''; MAP.flagAt = UI.stage && UI.stage.goal && UI.stage.goal < tk.N ? UI.stage.goal : 0;
   if (MAP.flagAt) { var fa = atp(MAP.flagAt); h += '<path d="M0-64V64" stroke="#fffaf0" stroke-width="16" stroke-dasharray="16 12" transform="translate(' + fa.x + ' ' + fa.y + ') scale(1 ' + K + ') rotate(' + fa.a * 57.2958 + ')"/>'; }
   h += '<g id="mTrail" fill="none" stroke-linecap="round"></g><g id="mPath" fill="none" stroke-linecap="round"></g><g id="mGhost"></g><g id="mSigns"></g><g id="mCars"></g>'; $('#map').innerHTML = h;
-  var sg = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '" data-idx="' + k.idx + '"><path d="M0 2V-40" stroke="#fff2d6" stroke-width="7"/><g class="sh"><circle cy="-62" r="33" fill="#fffaf0" stroke="' + (inChic(G, k.idx) ? '#2f7be0' : '#dd3f28') + '" stroke-width="10"/><text y="-46" text-anchor="middle" font-size="46" font-weight="700" fill="#2a2140">' + (climit(G, k.limit) + (roadAt(G, k.idx).lim || 0)) + '</text></g></g>'; }).join('');
+  var sg = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '" data-idx="' + k.idx + '"><path d="M0 2V-40" stroke="#fff2d6" stroke-width="7"/><g class="sh"><circle cy="-62" r="33" fill="#fffaf0" stroke="' + (inChic(G, k.idx) ? '#2f7be0' : '#dd3f28') + '" stroke-width="10"/><text y="-46" text-anchor="middle" font-size="46" font-weight="700" fill="#2a2140">' + (climit(G, k.limit) + (roadAt(G, k.idx).lim || 0)) + '</text></g>' + (G.full ? '<rect x="-17" y="-27" width="34" height="30" rx="7" fill="#2a2140" stroke="#fffaf0" stroke-width="3"/><text y="-4" text-anchor="middle" font-size="24" font-weight="700" fill="#fffaf0">' + cornerName(tk.list.indexOf(k)) + '</text>' : '') + '</g>'; }).join('');
   var fq = tk.at(MAP.flagAt * tk.seg), side = MAP.flagAt ? -1 : 1; sg += '<g class="sign" data-x="' + (fq.x - Math.sin(fq.a) * 88 * side) + '" data-y="' + (fq.y + Math.cos(fq.a) * 88 * side) * K + '"><path d="M0 4V-100" stroke="#4a2a3c" stroke-width="6"/><g class="fl"><path d="M3-100H69V-58H3Z" fill="#fffaf0"/>' + [0, 1, 2, 3, 4, 5].map(function (i) { return [0, 1, 2, 3].map(function (j) { return (i + j) % 2 ? '' : '<path d="M' + (3 + i * 11) + ' ' + (-100 + j * 10.5) + 'h11v10.5h-11z" fill="#2a2140"/>'; }).join(''); }).join('') + '</g></g>';
   $('#mSigns').innerHTML = tk.list.map(function (k) { var p = signXY(tk, k); return '<g class="sign" data-x="' + p.x + '" data-y="' + p.y + '"><path d="M0 0L-52 31" stroke="#342260" stroke-opacity=".34" stroke-width="7"/></g>'; }).join('') + sg;
   fullMap(); $('#mCars').innerHTML = G.cars.map(function (c) { return '<ellipse class="car" id="car' + c.i + '" data-car="' + c.i + '" rx="50" ry="34" fill="#fff" fill-opacity="0"/>'; }).join('');   /* where a car can be tapped; its body is drawn in live.js */
@@ -154,7 +155,7 @@ function ringCar(i) { MAP.ring = i; }
 
 /* ---------- the camera: the whole circuit on a wide screen, my stretch on a phone. It moves only when something is off screen ---------- */
 function sizeMap() {
-  var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (!G) return; var w = isWide(); MAP.pt = w ? 58 : UI.stage && G.cars.length < 2 ? 50 : 116; MAP.pb = w ? 46 : 60; MAP.px = w ? Math.max(104, MAP.W * .066) : 0;
+  var r = $('#mapw').getBoundingClientRect(); MAP.W = Math.max(50, r.width); MAP.H = Math.max(50, r.height); if (!G) return; var w = isWide(); MAP.pt = w ? 58 : 116; MAP.pb = w ? 66 : 84; MAP.px = w ? Math.max(104, MAP.W * .066) : 0;
   liveSize(); paintDash(); landFor(!$('#title').hidden ? gridCam().s : w ? wholeCam().s : zoom()); lookAtMe(true);
 }
 function landFor(s) {   /* paint the land when the circuit or the size is new, sharp for this screen but never above 13 million pixels */
@@ -205,6 +206,7 @@ function drawTags() {
   var c = MAP.cam, box = $('#tags'); if (!c || !G) return; var list = overview() ? nextOnly() : MAP.tags.slice(), h = '';
   list.forEach(function (t, k) { h += '<span class="tag ' + (t.cls || '') + '" data-k="' + k + '">' + esc(t.txt) + '</span>'; }); if (box._h !== h) { box.innerHTML = h; box._h = h; }
   var mb = $('#mapB'), put = mb.offsetWidth ? [{ x: mb.offsetLeft, y: mb.offsetTop, w: mb.offsetWidth, h: mb.offsetHeight }] : [], low = MAP.pb, top = MAP.pt - 8, ks = signK(c.s) * c.s, side = isWide() ? MAP.px : 5;
+  if (list.length && list[0].idx != null && UI.vis[UI.seat] && !UI.vis[UI.seat].gone) { var me = carXY(UI.seat), cw = 50 * carK() * c.s, mx = (me.x - c.x) * c.s + MAP.W / 2, my = (me.y - c.y) * c.s + MAP.H / 2; put.push({ x: mx - cw, y: my - cw * .7, w: cw * 2, h: cw * 1.4 }); }   /* a price never hides my car */
   list.forEach(function (t, k) {
     var e = box.children[k], w = e.offsetWidth, hh = e.offsetHeight, r = 38 * ks + 7, sx = 0, sy = t.dy || 0, up = t.side ? -62 * ks : 0; if (t.side) { if (Math.abs(t.side[0]) > Math.abs(t.side[1])) sx = (r + w / 2) * Math.sign(t.side[0]); else sy = (r + hh / 2) * Math.sign(t.side[1]); }
     var x = (t.x - c.x) * c.s + MAP.W / 2 + sx - w / 2, y = (t.y - c.y) * c.s + MAP.H / 2 + up + sy - hh / 2;
