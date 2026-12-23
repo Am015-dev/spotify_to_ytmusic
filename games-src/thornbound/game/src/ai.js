@@ -178,6 +178,10 @@ PICK.tie=(S,seat,q,mv,lv,rng)=>{const hand=S.pl[seat].hand;const c=S.clash;const
   if(rv>=1.8||rng()<0.6)return mid||mv.find(m=>m.pass);return mv.find(m=>m.pass)};
 PICK.location=(S,seat,q,mv,lv,rng)=>{let b=null,bs=-1e9;for(const m of mv){const s=locValue(S,seat,m.loc)+rng()*0.2*lv.noise;if(s>bs){bs=s;b=m}}return b};
 PICK.joustLoc=PICK.location;
+// advanced start: a new hand only for a weak one, the best Kingdom Card, a middling card under it (never the Heir)
+PICK.advMull=(S,seat,q,mv)=>{const poor=sum(S.pl[seat].hand.map(id=>cd(S,id).s))<27;return mv.find(m=>!!m.yes===poor)||mv[0]};
+PICK.advPick=(S,seat,q,mv)=>mv.slice().sort((a,b)=>kcv(b.kc)-kcv(a.kc))[0];
+PICK.advOcc=(S,seat,q,mv)=>{const v=m=>-Math.abs(cd(S,m.id).s-5)*0.5-keepValue(S,seat,m.id)*0.35;return mv.slice().sort((a,b)=>v(b)-v(a))[0]};
 PICK.castle=(S,seat,q,mv,lv)=>{let b=null,bs=0.9;for(const m of mv){if(m.skip)continue;const s=governScore(S,seat,{id:m.id,c:m.c},lv)+0.3;if(s>bs){bs=s;b=m}}return b||mv.find(m=>m.skip)};
 PICK.wilderness=(S,seat,q,mv,lv)=>{let b=null,bs=0.6;for(const m of mv){if(m.skip)continue;const s=journeyScore(S,seat,{id:m.id},lv)+0.4;if(s>bs){bs=s;b=m}}return b||mv.find(m=>m.skip)};
 PICK.harvest=(S,seat,q,mv)=>mv.find(m=>m.yes);

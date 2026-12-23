@@ -2,7 +2,7 @@
    Off by default. A chapter = newGame({story: {ch, lvl:'easy'|'normal'|'hard', pen, items, arts, help, plot, full, enc6}, leaders:[id]}); its state lives in G.z.st and is only ever replaced, never changed (the look-ahead shares it).
    V.story.make(E) = the hooks the engine calls; V.story.fresh / options / marks / close = the campaign between the chapters (one JSON-safe object). */
 (function (root) {
-  var V = (typeof module !== 'undefined' && module.exports) ? require('./data-x5.js') : root.VD, B = V.BOARDS, g = V.kit.g;
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./data-x7.js') : root.VD, B = V.BOARDS, g = V.kit.g;
   // ---- the climbs. A chapter lays its own gifts over some steps; fewer extras, other points. far = the far shore's climb with its rescue step
   var lay = function (b, over, more) { return Object.assign({ pool: [] }, { TRACK: b.TRACK.map(function (r, i) { return over[i] ? Object.assign({}, r, over[i]) : r; }) }, more); }, enc = function (k) { return [{ enc: k }]; };
   V.CLIMBS.st1 = lay(B[1], {}, { id: 'st1', st: 1, name: 'The heron\'s cliff' });
@@ -11,7 +11,7 @@
   V.CLIMBS.st4 = lay(B[2], { 3: { g: enc(4), n: [] }, 4: { n: [{ up: 1 }] }, 5: { g: enc(4), n: enc(4) }, 6: { g: [{ up: 1 }], n: [g(0, 0, 0, 1)] }, 7: { g: enc(4), n: [{ b: 'a', o: 3 }] } }, { id: 'st4', st: 4, far: 1, name: 'The drowning stair', GLASS_VP: [0, 1, 2, 4, 5, 8, 11, 14, 23], NOTE_VP: [0, 0, 3, 0, 7, 11, 14, 17, 17] });
   V.CLIMBS.st5 = Object.assign({}, V.CLIMBS.cascade, { id: 'st5', st: 5 }); V.CLIMBS.st6 = Object.assign({}, V.CLIMBS.root, { id: 'st6', st: 6, low: 0 });
   // two more crew tiles: a calm "buy an item" and a calm "climb"
-  V.RIVALX = [{ id: 'rv-buyi2', name: 'Buy an item', a: 'buyi', l: 'left', b: 'left', f: 'left' }, { id: 'rv-study2', name: 'Climb', a: 'study', l: 'left', b: 'left', f: 'left' }];
+  V.RIVALX = (V.RIVALX || []).concat([{ id: 'rv-buyi2', name: 'Buy an item', a: 'buyi', l: 'left', b: 'left', f: 'left' }, { id: 'rv-study2', name: 'Climb', a: 'study', l: 'left', b: 'left', f: 'left' }]);
   [1, 2].forEach(function (n) { V.CARDS['block' + n] = { id: 'block' + n, name: 'Blocked crate', t: 'item', cost: 99, vp: 0, tr: ['boot'], ops: [], block: 1, text: 'Dread sits in the stall: nobody can buy this place. It leaves with the moon, or when an effect drops a card.' }; });
   // ---- signs and their paths. Two letters on one place = a crossing; '*' = a plot point with its card
   var SIGN = { h: 'heart', m: 'mask', t: 'hat', g: 'gold', p: 'paw', d: 'drop', f: 'feather', s: 'stone' };
@@ -242,6 +242,6 @@
   function ending(C) { return C.end ? (C.end.win ? END[C.end.way][C.end.band] : END.lost) : ''; }
   // the short text when a plot point is reached
   var TALE = { 'odd-egg': 'A warm egg lies in the ash of a camp fire. It knocks back when you tap.', 'flint-feather': 'The beasts leave you a feather of stone. It writes like a pen.', 'leaf-parcel': 'The islanders send you off with lunch in a leaf.', 'small-beast': 'The egg has hatched. Something small now sits on your boot and does not want to leave.', 'first-tale': 'Carved on a wall: how the first guardians learnt to share their food.', 'mad-needle': 'Near the black stones your compass spins. It always finds a place, never the one you meant.', 'pail': 'A tin pail, washed clean by the tide. It holds water, and that is enough.', 'round-calendar': 'A stone wheel counts the days on this island. It has one day more than yours.', 'calm-drops': 'Mint, honey and something blue. The whole crew sleeps well.', 'lodestone': 'A piece of the black stone pulls coins and arrowheads out of the sand.', 'jinx-coin': 'You find a coin with your own face on it. Better not to think about it.', 'night-head': 'A stone head hums at night. If you listen, you know what comes next.', 'cave-lamp': 'A miner left a helmet with a good lamp, and a note: "I went up. You should too."', 'cane': 'The oldest member of the crew carves you a walking cane. "For the long way," is all you hear.' };
-  V.STORY = { CH: CH, TASK: TASK, SIGN: SIGN, LEN: LEN, CARD: CARD, TWIN: TWIN, ROAD: ROAD, TIDE: TIDE, TALE: TALE, END: END, ENC6: ENC6, SPOT6: SPOT6, WAYS: WAYS, make: make, fresh: fresh, options: options, alone: alone, close: close, choose: choose, places: places, spots: spots, next: next, full: full, count: count, way: way, ending: ending };
+  V.SAGA = { CH: CH, TASK: TASK, SIGN: SIGN, LEN: LEN, CARD: CARD, TWIN: TWIN, ROAD: ROAD, TIDE: TIDE, TALE: TALE, END: END, ENC6: ENC6, SPOT6: SPOT6, WAYS: WAYS, make: make, fresh: fresh, options: options, alone: alone, close: close, choose: choose, places: places, spots: spots, next: next, full: full, count: count, way: way, ending: ending };
   if (typeof module !== 'undefined' && module.exports) module.exports = V;
 })(typeof window !== 'undefined' ? window : this);

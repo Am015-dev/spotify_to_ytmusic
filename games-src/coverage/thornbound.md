@@ -58,7 +58,7 @@
 | Every Kingdom Card, Tactic, Favour and advanced card does what its text says |  | in | game/rules-test.js card tests |
 | Taking a Kingdom Card with the raid Tactic is not stealing: no steal bonus, no steal ban |  | in | game/rules-test.js Reed Ambush is a move, not a steal |
 | The Tactic that pays for Eliminating pays once for each Clash |  | in | game/rules-test.js Hot Iron pays once per Clash |
-| Advanced Set-up with one mulligan |  | in | logic-test.js 154-155 |
+| Advanced Set-up with one mulligan, a switch in the set-up |  | in | logic-test.js 154-155, game/advanced-test.js |
 | Solo S1 Set-up of the opponent |  | in | game/solo-test.js setup splits 20 distinct ids |
 | Solo S2 Start of the Year: threats |  | in | game/solo-test.js year: with the Favour reveals one more Thorn |
 | Solo S3 Spring: bid tokens, wish card, steal or take, suit bonus |  | in | game/solo-test.js bid: takes by suit order |
