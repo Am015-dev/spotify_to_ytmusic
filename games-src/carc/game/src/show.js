@@ -46,6 +46,7 @@ function showSteps(ev,mv){const L=[];
     else if(f.t==='ladyhome')L.push(n=>{showCap(G.cur?G.cur.p:0,'A knight goes home.','Knight');vanishHome(f.x.k);beat(STEP,n)});
     else if(f.t==='crown')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} takes ${f.x.k==='crown'?'the crown':'the outlaw'}.`,'Crown');beat(STEP,n)})
     else if(f.t==='bridge')L.push(n=>{showCap(G.cur?G.cur.p:0,'A bridge carries the road.','Bridge');beat(STEP,n)});
+    else if(f.t==='esc'||f.t==='back'){const k=mv&&mv.m&&mv.m.s!=null?G.sk[mv.m.s]:null;L.push(n=>{showCap(f.x.p,f.t==='esc'?`${who(f.x.p)} slips a follower out of the town.`:`${who(f.x.p)} takes a figure home.`,f.t==='esc'?'Siege':'Festival');if(k!=null)vanishHome(k);beat(STEP,n)})}
     else if(f.t==='keep')L.push(n=>{showCap(f.x.p,`${who(f.x.p)} builds a keep.`,'Keep');vanishHome(f.x.ks[0]);beat(STEP,n)})
     else if(f.t==='flock'&&f.x.n>0)L.push(n=>{showCap(f.x.p,`${f.x.n} sheep join the flock.`,'Shepherd');sfx('fig');beat(STEP,n)});
     else if(f.t==='flock')L.push(n=>{showCap(f.x.p,'A wolf! The flock runs off.','Wolf');sfx('bad');vanishHome(f.x.k);beat(STEP,n)})

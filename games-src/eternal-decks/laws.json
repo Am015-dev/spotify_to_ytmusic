@@ -1,0 +1,37 @@
+{
+ "slug": "eternal-decks",
+ "commit": "9296c1a48",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 412,
+   "far": 5,
+   "worst": 962,
+   "jumps": 56,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 221,
+   "far": 3,
+   "worst": 484,
+   "jumps": 58,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 70,
+  "silent": 0
+ },
+ "emptyTouch": 27.1,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 2.5,
+  "easy": 17.5,
+  "hint": 65,
+  "empty": 0.6,
+  "decisions": 515
+ }
+}

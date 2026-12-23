@@ -591,32 +591,32 @@
 | Bombs are the only dropped tokens | adds: container and cargo tokens | missing: token rules not public (web search) |  |
 | Upgrades fixed after squad building | exception: some crew swap an equipped card during play | missing |  |
 
-### Wave 11 (2017, off: not finished yet): not started
+### Wave 11 (2017, on by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 | 0 | missing | LIST |
-| Ship models in the box set | 3 | 0 | missing | LIST |
-| New maneuver dials (one kind per new class) | 3 | 0 | missing | LIST |
-| New pilot cards, Raptor bomber | 5 | 0 | missing | LIST |
-| New pilot cards, Talon Brute | 4 | 0 | missing | LIST |
-| New pilot cards, Bulldog gunship | 4 | 0 | missing | LIST |
-| New missile upgrade cards | 2 | 0 | missing | LIST |
-| New title upgrade cards | 1 | 0 | missing | LIST |
-| New turret upgrade cards | 1 | 0 | missing | LIST |
-| New crew upgrade cards | 3 | 0 | missing | LIST |
-| New talent upgrade cards | 3 | 0 | missing | LIST |
-| New bomb upgrade cards | 1 | 0 | missing | LIST |
-| New system upgrade cards | 1 | 0 | missing | LIST |
-| New salvaged mech upgrade cards | 1 | 0 | missing | LIST |
-| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 0 | missing | LIST |
+| New ship classes (model, stats): Bulldog gunship, Talon Brute, Raptor bomber | 3 | 3 | in: the wide arc of the Bulldog, and that one captain flies the Raptor for the Free Compact and all others for the outlaws: not in the card list, ours | LIST |
+| Ship models in the box set | 3 | 3 | in | LIST |
+| New maneuver dials (one kind per new class) | 3 | 3 | in | LIST |
+| New pilot cards, Raptor bomber | 5 | 5 | in | LIST |
+| New pilot cards, Talon Brute | 4 | 4 | in | LIST |
+| New pilot cards, Bulldog gunship | 4 | 4 | in | LIST |
+| New missile upgrade cards | 2 | 2 | in | LIST |
+| New title upgrade cards | 1 | 1 | in | LIST |
+| New turret upgrade cards | 1 | 1 | in | LIST |
+| New crew upgrade cards | 3 | 3 | in: Forest Commandos may need two crew slots on the printed card: not confirmed, built with one as in the list | LIST |
+| New talent upgrade cards | 3 | 3 | in | LIST |
+| New bomb upgrade cards | 1 | 1 | in: the Bomblet Rack may need two bomb slots on the printed card: not confirmed, built with one as in the list | LIST |
+| New system upgrade cards | 1 | 1 | in | LIST |
+| New salvaged mech upgrade cards | 1 | 1 | in | LIST |
+| Pilot and upgrade cards printed in the box set, reprints and copies included | 35 | 26 | ours: every different card is in once and may be fielded as often as the rules allow; paper copies are not needed | LIST |
 | Tokens, templates and mission sheets of the box | not public | 0 | not public: searched web and card list | FORUM |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Reinforce only on huge ships | adds: small ship reinforce: fore or aft, +1 E against attackers on that side until end of round | missing |  |
-| Bomb tokens | adds: bomblet: each ship at R1 rolls 2 attack dice | missing |  |
-| Bombs dropped in play | adds: one system places bombs during set-up | missing |  |
+| Reinforce only on huge ships | adds: small ship reinforce: fore or aft, +1 E against attackers on that side until end of round | in | box-x21-test.js brace |
+| Bomb tokens | adds: bomblet: each ship at R1 rolls 2 attack dice | in | box-x21-test.js bomblet |
+| Bombs dropped in play | adds: one system places bombs during set-up | in | box-x21-test.js u_mapper |
 
 ### Outlaw aces pack (2017, off: not finished yet): not started
 

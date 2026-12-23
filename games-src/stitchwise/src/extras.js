@@ -10,6 +10,8 @@ var XT = (function () {
   // what newGame hands to swNew: never in the tutorial or on the journey, the paper rival never with two people
   X.opts = function (mode, o) { var free = (mode === 'vs' || mode === 'hot') && !o.camp && !o.coach && !o.rule; return { five: free && P.five, solo: free && mode === 'vs' && P.solo ? { lvl: P.lvl, deck: P.deck } : null }; };
   X.name = function () { return NAME; };
+  // rule pages: those of the running game; at the title and the set-up those of the next one
+  X.shown = function (k) { return G && $('#start').hidden ? !!(k === 'five' ? G.five !== undefined : G.solo) : P[k]; };
   // one wording for the title's Play button and the set-up line
   X.line = function () { var a = []; if (P.five) a.push('small ribbon'); if (P.solo) a.push('paper rival'); return a.length ? 'With ' + (a.length === 1 ? '1 extra' : '2 extras') + ': ' + a.join(', ') : 'Base box only'; };
   // painted pictures take the place of the drawings when they are there (prompts: next-wave/flow-2d/stitchwise/prompts-exp-*.json)
