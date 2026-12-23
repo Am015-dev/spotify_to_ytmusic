@@ -168,6 +168,12 @@ const PAGES=[
           ['line','More field signs follow the same rule on six more tiles.'],
           ['row',()=>xpSvg('meeple'),'Shadow helper','A second follower on the same turn. It is half see-through.'],
            ['row',()=>xpSvg('tower'),'Little buildings','A house makes its tile worth 1 more. Tap a house in the tray to place it.']]},
+          {id:'small4',title:'Mage, witch, wind roses',blocks:[
+           ['row',()=>xpSvg('mage'),'Mage and witch','After a tile with the purple hat, put the mage or the witch on an open road or town. Never both on one.'],
+           ['line','When it is finished, the mage adds 1 point per tile, the witch halves the points, rounded up. Then the figure leaves the map.'],
+           ['row',()=>xpSvg('rose'),'Wind roses','The start tile shows a rose. It parts the map into four quarters.'],
+           ['line','A quarter rose laid in its own quarter pays 3 points at once.'],
+           ['line','The blue rose becomes the new middle when it is laid.']]},
           {id:'small3',title:'Gold and gliders',blocks:[
            ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
            ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],

@@ -103,6 +103,8 @@
 .npc.tent{width:calc(var(--sc,.6)*46px);min-width:28px}
 .npc.acro{width:calc(var(--sc,.6)*30px);min-width:16px}
 .npc.acro .pc{display:block;width:100%;height:100%;object-fit:contain}
+.npc.mage-fig{width:calc(var(--sc,.6)*36px);min-width:24px;transform:translate(-50%,-50%)}
+.npc.mage-fig svg{display:block;width:100%;height:100%}
 .npc.bldg{width:calc(var(--sc,.6)*30px);min-width:16px;translate:0 0}
 .npc.gold{width:calc(var(--sc,.6)*20px);min-width:12px;pointer-events:none}
 .npc.gold svg{display:block;width:100%;height:100%}

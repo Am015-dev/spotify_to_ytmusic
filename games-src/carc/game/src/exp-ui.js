@@ -64,6 +64,9 @@ function xpSvg(n){
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
       '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
     sign:'<circle cx="32" cy="32" r="22" fill="#e8cf74" stroke="#3a1a10" stroke-width="2"/><path d="M32 46 V20 M23 20 V28 Q23 33 32 33 Q41 33 41 28 V20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
+    mage:'<path d="M32 4 L44 26 H20 Z" fill="#6a3d9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#7d4fb8" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
+    witch:'<path d="M32 4 L44 26 H20 Z" fill="#d9822b" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#e88b35" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
+    rose:'<circle cx="32" cy="32" r="26" fill="#f4ecd2" stroke="#3a1a10" stroke-width="2"/><path d="M32 6 L37 32 L32 58 L27 32 Z M6 32 L32 27 L58 32 L32 37 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="1.4" stroke-linejoin="round"/><circle cx="32" cy="32" r="4" fill="#3a1a10"/>',
     keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M10 26 H54 V20 H48 V14 H42 V20 H36 V14 H28 V20 H22 V14 H16 V20 H10 Z" fill="#cfcac2" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
       '<path d="M26 56 V44 Q32 38 38 44 V56" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
@@ -157,6 +160,7 @@ function renderNeutrals(){
   else if(G.ex&&G.ex.sp)renderKeeps();   // no keeps left (a new game): the old keep elements go away
   if(G.ex&&G.ex.ci)renderCircus();
   if(G.bl)renderHouses();
+  if(G.mag)renderMage();
   if(G.ex&&G.ex.go)renderGold();
 }
 // the gold on the tiles (switch go): a small gold bar in the lower left of each tile, the number beside it when more than one
@@ -434,6 +438,45 @@ function signCam(){
   if(G.sq.add!=null)for(const m of validMoves(sideToAct()))if((m.act==='sadd'||m.act==='stake')&&m.s!=null&&G.sk[m.s]!=null)keys.add(G.sk[m.s]);
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 
+// ---------- mage and witch (switch mg): after a purple-hat tile, one figure goes on a road or town ----------
+// UI.magW is the figure chosen now: 'm' or 'w' (the first one that has a move)
+function magMoves(){return G&&G.cur?validMoves(sideToAct()).filter(m=>m.act==='mage'):[]}
+function magPick(){const ms=magMoves();if(!ms.length)return 'm';if(!UI.magW||!ms.some(m=>m.w===UI.magW))UI.magW=ms.some(m=>m.w==='m')?'m':'w';return UI.magW}
+function magAns(m){if(UI.moved||!myTurn('mage'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the spots for the chosen figure: a glow on each road or town it may stand on
+function mageSpots(){
+  if(!G||!G.cur||!myTurn('mage'))return;
+  const s=sideToAct(),w=magPick();
+  xpClearSpots();
+  for(const m of magMoves()){
+    if(m.w!==w||m.s==null||m.s<0)continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]),T=G.tiles[G.sk[m.s]],lab=TSEG[T.t][G.sl[m.s]].ty==='M'?'Town':'Road';
+    xpGlowBtn(m,s,wx,wy,xpSvg(w==='m'?'mage':'witch'),lab,'Put the '+(w==='m'?'mage':'witch')+' on this '+lab.toLowerCase(),()=>magAns(m));
+  }
+  placeOverlay()}
+// the big buttons: 'Mage' and 'Witch' (the chosen one pressed; one without a move is disabled), then 'Take it off the map'
+function mageHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.cur||!myTurn('mage'))return;
+  const ms=magMoves(),w=magPick(),hasW=k=>ms.some(m=>m.w===k);
+  const mk=(id,txt,k,pic)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.setAttribute('aria-pressed',String(w===k));b.disabled=!hasW(k);b.addEventListener('click',()=>{UI.magW=k;mageSpots();mageHand()});return b};
+  h.appendChild(mk('hmage','Mage','m'));h.appendChild(mk('hwitch','Witch','w'));
+  const off=ms.find(m=>m.w===w&&m.s===-1);
+  if(off){const b=document.createElement('button');b.id='hoff';b.type='button';b.className='btn big';b.textContent='Take it off the map';b.addEventListener('click',()=>magAns(off));h.appendChild(b)}}
+// the camera frames the new tile and at most the 9 nearest places for the figure
+function mageCam(){
+  if(!G||!G.cur||!myTurn('mage'))return;
+  const [cx,cy]=unkey(G.cur.k),w=magPick();
+  const near=magMoves().filter(m=>m.w===w&&m.s>=0&&G.sk[m.s]!=null).map(m=>{const [x,y]=unkey(G.sk[m.s]);return {k:G.sk[m.s],d:Math.abs(x-cx)+Math.abs(y-cy)}}).sort((a,b)=>a.d-b.d).slice(0,9);
+  const keys=new Set([G.cur.k,...near.map(n=>n.k)]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the figures on the map (switch mg): the mage or the witch on its spot, 24 of 100 right of the middle, no pointer events
+function renderMage(){
+  if(!G||!G.mag)return;
+  $('#ov').querySelectorAll('.mage-fig').forEach(e=>e.remove());
+  for(const w of ['m','w']){const s=G.mag[w];if(s==null||G.sk[s]==null)continue;const [wx,wy]=spotWorld(G.sk[s],G.sl[s]),e=document.createElement('div');e.className='npc mage-fig mage-'+w;e.style.pointerEvents='none';e.innerHTML=xpSvg(w==='m'?'mage':'witch');addOv(e,wx+24,wy)}
+  placeOverlay()}
+
 // ---------- gold and gliders (switches go and fl) ----------
 // the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
 function goldAns(m){if(UI.moved||!myTurn('gold'))return;buzz(10);performMove(m,sideToAct());markSeen()}
@@ -694,6 +737,7 @@ function xpAI(m,s,end){
     capacro:`${who(s)} takes a prisoner.`,
     sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
     sadd:`${who(s)} adds a follower.`,
+    mage:`${who(s)} ${m.w==='w'?'moves the witch.':'moves the mage.'}`,
     stake:`${who(s)} takes a follower home.`,
     house:`${who(s)} puts up a house.`,
     gold:`${who(s)} lays a gold bar.`,
@@ -702,6 +746,7 @@ function xpAI(m,s,end){
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
   if(m.act==='gold'&&G&&m.k){const [gx,gy]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,gx*100+50,gy*100+50);placeOverlay()}
+  else if(m.act==='mage'&&G&&m.s>=0&&G.sk[m.s]!=null){const [mx,my]=unkey(G.sk[m.s]),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,mx*100+50,my*100+50);placeOverlay()}
   else if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
   else if(m.act==='keep'&&G&&m.yes&&G.cur&&G.cur.keepQ&&G.cur.keepQ[0]){const F=G.fd[G.cur.keepQ[0].r],k0=F&&F.tiles&&F.tiles[0];if(k0){const [kx,ky]=unkey(k0),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,kx*100+50,ky*100+50);placeOverlay()}}
   else if((m.ac!=null||m.act==='capacro')&&G){const [ax,ay]=unkey(m.ac!=null?m.ac:m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
