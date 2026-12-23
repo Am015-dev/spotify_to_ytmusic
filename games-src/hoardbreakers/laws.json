@@ -1,4 +1,40 @@
 {
  "slug": "hoardbreakers",
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "commit": "df9fa760",
+ "eye": {
+  "laptop": {
+   "touches": 35,
+   "median": 728,
+   "far": 24,
+   "worst": 1292,
+   "jumps": 37,
+   "scrolled": 0
+  },
+  "phone": {
+   "touches": 35,
+   "median": 174,
+   "far": 3,
+   "worst": 490,
+   "jumps": 39,
+   "scrolled": 0
+  }
+ },
+ "next": {
+  "pictures": 10,
+  "waits": 71,
+  "silent": 46,
+  "right": 7,
+  "who": "a fresh reader who saw only the ten pictures"
+ },
+ "emptyTouch": 42.3,
+ "random": {
+  "games": 40,
+  "unfinished": 0,
+  "normal": 10,
+  "easy": 30,
+  "hint": 90,
+  "empty": 40.3,
+  "decisions": 1594
+ }
 }
