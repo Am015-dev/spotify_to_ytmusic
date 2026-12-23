@@ -1,8 +1,8 @@
   // Part of engine.js (same closure, put in by build.py at /*PART:engine-setup.js*/): a new climb, the reward piles, the act maps.
   // ---------- setup
   function newGame(opt) {
-    opt = opt || {}; var ks = (opt.heroes && opt.heroes.length ? opt.heroes : ['w']).slice(0, 4), one = ks.length === 1;
-    G = { v: 3, seed: opt.seed == null ? (Math.random() * 1e9) | 0 : opt.seed, uid: 0, q: [], msg: '', hs: [], gold: one ? 2 : 0, relics: [], pots: [], scr: 'map', b: null, rw: null, shop: null, evn: null, rest: null, td: [], at: -1, map: [], floor: 0, fights: 0, keys: {}, ch: {} };
+    opt = opt || {}; var xt = opt.extras && Object.keys(opt.extras).some(function (k) { return opt.extras[k]; }) ? Object.assign({}, opt.extras) : null, ks = (opt.heroes || []).filter(function (k) { return D.H[k] && (!D.H[k].box || (xt && xt[D.H[k].box])); }).slice(0, 4); if (!ks.length) ks = ['w']; var one = ks.length === 1;
+    G = { v: 3, seed: opt.seed == null ? (Math.random() * 1e9) | 0 : opt.seed, uid: 0, q: [], msg: '', hs: [], gold: one ? 2 : 0, relics: [], pots: [], scr: 'map', b: null, rw: null, shop: null, evn: null, rest: null, td: [], at: -1, map: [], floor: 0, fights: 0, keys: {}, ch: {} }; if (xt) G.xt = xt;
     G.rs = G.seed | 0; G.asc = Math.max(0, Math.min(13, opt.asc | 0)); G.pslots = (G.asc >= 4 ? 2 : 3) * ks.length;
     G.rk = []; G.bk = []; G.pk = []; G.cd = []; G.ed = {}; G.enc = {}; G.rd = {}; G.rr = {};
     Object.keys(D.RELICS).forEach(function (k) { var r = D.RELICS[k]; if (r.rar === 'c') G.rk.push(k); if (r.rar === 'b') G.bk.push(k); }); Object.keys(D.POTIONS).forEach(function (k) { for (var i = 0; i < D.POTIONS[k].n; i++) G.pk.push(k); });
@@ -14,7 +14,7 @@
     G.got = {}; G.daily = opt.daily ? 1 : 0; G.mods = opt.daily ? [X9.MODS[ri(6)].id, X9.MODS[6 + ri(6)].id] : (opt.mods || []).slice();
     G.gentle = opt.gentle ? 1 : 0; if (G.gentle) { var GM = D.GENTLE; G.hs.forEach(function (h) { h.mhp *= GM.hp; h.hp = h.mhp; }); for (var i = 0; i < GM.pots && G.pots.length < G.pslots; i++) G.pots.push(GM.pot); }
     G.fl = opt.floors || 0; G.ehp = opt.hpPct || 100; G.fix = opt.hpPct ? 1 : 0; G.acts = opt.acts === 4 || opt.final ? 4 : Math.max(1, Math.min(3, opt.acts || 1)); G.act = 1; if (opt.startAct > 1) { G.act = Math.min(4, opt.startAct | 0); G.acts = Math.max(G.acts, G.act); }
-    G.k4 = G.acts === 4 && !(opt.startAct > 1) ? 1 : 0;   // the finale needs the three keys
+    if (X('x2') && opt.giver) { G.giver = 1; G.acts = 4; } G.k4 = G.acts === 4 && !G.giver && !(opt.startAct > 1) ? 1 : 0;   // the finale needs the three keys
     G.lastStand = opt.lastStand ? 1 : 0; G.seq = opt.seq ? 1 : 0; if (opt.relic && !has(opt.relic)) gainRelic(opt.relic, 0);
     startAct(opt.boss); setMods();
     var quick = opt.quick && G.act > 1; if (quick) { G.qs = quickSteps(G.act, G.hs.map(function (h, i) { return i; })); opt = Object.assign({}, opt, { bless: 1 }); }
@@ -23,17 +23,17 @@
     return G;
   }
   /*PART:engine-modes.js*/
-  function packs(k) { var o = {}, l = function (q) { return D.ORDER.filter(function (id) { return D.CARDS[id].hero === k && D.CARDS[id].rar === q; }); }; l('u').slice(-6).forEach(function (id, i) { o[id] = 1 + (i >> 1); }); l('r').slice(-3).forEach(function (id, i) { o[id] = 1 + i; }); return o; }   // unlock packs 1-3 of a hero: which cards sit in them is not public, this split is ours
+  function packs(k) { var o = {}, l = function (q) { return D.ORDER.filter(function (id) { return D.CARDS[id].hero === k && !D.CARDS[id].box && D.CARDS[id].rar === q; }); }; l('u').slice(-6).forEach(function (id, i) { o[id] = 1 + (i >> 1); }); l('r').slice(-3).forEach(function (id, i) { o[id] = 1 + i; }); return o; }   // unlock packs 1-3 of a hero: which cards sit in them is not public, this split is ours
   function noCl(v) { return G.lock && !G.lock.c && JSON.stringify(v).indexOf('cless') >= 0; }
-  function pool(k, rare) { var a = [], pk = G.lock ? packs(k) : {}, op = G.lock ? G.lock[k] | 0 : 3; D.ORDER.forEach(function (id) { var d = D.CARDS[id]; if ((pk[id] || 0) <= op && d.hero === k && (rare ? d.rar === 'r' : d.rar === 'c' || d.rar === 'u')) for (var i = 0; i < d.n; i++) a.push(id); }); if (!rare) a.push('ticket', 'ticket'); return shuffle(a); }   // top = end of the array
+  function pool(k, rare) { var a = [], pk = G.lock ? packs(k) : {}, op = G.lock && !D.H[k].box ? G.lock[k] | 0 : 3; D.ORDER.forEach(function (id) { var d = D.CARDS[id]; if (!boxIn(d) || (id === 'a-claw' && X('x1'))) return; if ((pk[id] || 0) <= op && d.hero === k && (rare ? d.rar === 'r' : d.rar === 'c' || d.rar === 'u')) for (var i = 0; i < d.n; i++) a.push(id); }); if (!rare) a.push('ticket', 'ticket'); return shuffle(a); }   // top = end of the array
   function startAct(boss) {
-    var a = G.act, bp = D.ENC.b[a]; if (G.gentle && !G.fix) G.ehp = D.GENTLE.foe[a - 1]; G.boss = boss || bp[ri(bp.length)]; G.fights = 0; G.at = -1; G.floor = 0; G.scr = 'map';
+    var a = G.act, bp = bossPool(a); if (G.gentle && !G.fix) G.ehp = D.GENTLE.foe[a - 1]; G.boss = boss || bp[ri(bp.length)]; G.fights = 0; G.at = -1; G.floor = 0; G.scr = 'map';
     if (a < 4) { G.enc[a] = encDeck(a); G.enc['e' + a] = shuffle(D.ENC.e[a].slice()); G.ed[a] = evDeck(a); }
     G.hs.forEach(function (h) { shuffle(G.rd[h.k]); }); if (a === 4) map4(); else if (G.fl) genMap(G.fl); else actMap(a); resetCombat();
   }
   function encDeck(a) { var o = []; D.ENC[a].concat(D.ENC[a + 'a']).forEach(function (c, i) { if (i < D.ENC[a].length ? !(c.x && G.asc >= 7) : G.asc >= 7) o.push(i); }); return shuffle(o); }
   function evDeck(a) { return shuffle(D.EVDECK[a].concat(G.asc >= 3 ? D.EVDECK[a + 'a'] : []).filter(function (k) { return !noCl(D.EVENTS[k.replace('!', '')]); })); }
-  function resetCombat() { G.hs.forEach(function (h) { h.draw = []; h.hand = []; h.disc = []; h.exh = []; h.en = 0; h.blk = 0; h.st = {}; h.sT = 0; h.orbs = []; h.stance = 'n'; h.pw = {}; h.mir = 0; h.shiv = 0; h.cub = 0; h.npw = 0; h.done = 0; h.tn = tn0(); h.fl = {}; h.used = {}; }); }
+  function resetCombat() { G.hs.forEach(function (h) { h.draw = []; h.hand = []; h.disc = []; h.exh = []; h.en = 0; h.blk = 0; h.st = {}; h.sT = 0; h.orbs = []; h.stance = 'n'; h.pw = {}; h.mir = 0; h.shiv = 0; h.cub = 0; h.npw = 0; h.done = 0; h.tn = tn0(); h.fl = {}; h.used = {}; if (G.xt) { h.gear = 0; h.flm = 0; } }); }
   function tn0() { return { cards: 0, atk: 0, disc: 0, sw: 0 }; }
   // the act board: fixed rooms, shuffled tokens on the dark and light spaces. The finale needs the green key: one dark fight token is a burning elite until it is won
   function actMap(a) {

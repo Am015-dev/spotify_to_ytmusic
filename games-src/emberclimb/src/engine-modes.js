@@ -32,7 +32,7 @@
   // catch up: a new hero joins at the start of an act and plays the quick start table alone
   function canJoin() { return G.scr === 'map' && G.act > 1 && G.at < 0 && G.hs.length < 4 && !(G.qs && G.qs.length) && !G.td.length; }
   function join(k) {
-    if (!canJoin() || !D.H[k] || G.hs.some(function (h) { return h.k === k; })) return false;
+    if (!canJoin() || !D.H[k] || !boxIn(D.H[k]) || G.hs.some(function (h) { return h.k === k; })) return false;
     var H = D.H[k], i = G.hs.length, hp = H.hp - (G.asc >= 2 ? 1 : 0), h = { k: k, hp: hp - (G.asc >= 9 ? 1 : 0), mhp: hp, deck: H.start.map(function (id) { return mk(id); }), dead: 0, row: i, rel: [H.relic] };
     if (G.asc >= 5) h.deck.push(mk('climbers-bane')); if (G.gentle) { h.mhp *= D.GENTLE.hp; h.hp = h.mhp; }
     G.hs.push(h); G.relics.push(H.relic); G.pslots += G.asc >= 4 ? 2 : 3; var solo = G.hs[0].rel.indexOf('loaded-die'); if (solo >= 0) { G.hs[0].rel.splice(solo, 1); G.relics.splice(G.relics.indexOf('loaded-die'), 1); }   // the solo die is for one player
