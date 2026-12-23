@@ -46,7 +46,7 @@ function buildDamageDeck(){const d=[];for(const k in DAMAGE)for(let i=0;i<DAMAGE
 const EXPS=[];// filled by exp.js
 function pilotCost(e){return PILOTS[e.p].pts+(e.u||[]).reduce((a,u)=>a+UPGRADES[u].pts,0)}
 function squadCost(sq){return sq.reduce((a,e)=>a+pilotCost(e),0)}
-function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||P.fac===2&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
+function factionPilots(f,ex){return Object.keys(PILOTS).filter(k=>{const P=PILOTS[k];if(P.tk||P.pod)return false;const fac=SHIPS[P.ship].fac!=null?SHIPS[P.ship].fac:(P.ship==='lancer'?0:1);return (P.fac!=null?P.fac:fac)===f&&(!P.ex||(ex&&ex[P.ex]))&&(!SHIPS[P.ship].ex||(ex&&(ex[SHIPS[P.ship].ex]||P.fac===2&&ex[P.ex])))})}// an outlaw box brings its own copies of older hulls
 const addedSlots=U=>U.addSlots||(U.addSlot?[U.addSlot]:[]),slotFits=(sl,U)=>U.slot===sl||sl==='Wp'&&['Ca','Tp','Ms'].includes(U.slot);// one slot may take three kinds of card
 function upgradesFor(pk,ex){const P=PILOTS[pk];return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return P.u.includes(U.slot)&&(!U.ex||(ex&&ex[U.ex]))&&(!U.only||U.only(P))})}
 // a random legal squadron up to the point limit (unique names only once)

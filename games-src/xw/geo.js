@@ -44,6 +44,7 @@ function perimeter(P,step){const out=[];for(let i=0;i<P.length;i++){const a=P[i]
 function inArc(att,pt,arc,Ba){if(arc==='T')return true;Ba=Ba||40;const big=Ba>60,ins=big?3.95:2.95,half=(big?84.05:80.9)/2*Math.PI/180,t=Math.tan(half);
   const f=fwd(att.h),l=leftOf(att.h),d=sub(pt,att),x=dot(d,f),y=dot(d,l),h=Ba/2;
   const inF=x>=h-1e-6&&Math.abs(y)<=h-ins+(x-h)*t+1e-6;if(inF)return true;
+  if(arc==='H')return x>=-1e-6;// the whole front half: front arc plus both side arcs
   return arc==='A'&&(-x)>=h-1e-6&&Math.abs(y)<=h-ins+(-x-h)*t+1e-6}
 // closest distance from attacker base to the part of the defender base inside the arc; returns {d, p (on defender), q (on attacker)} or null
 function arcReach(att,Ba,def,Bd,arc){const PA=corners(att,Ba),pts=perimeter(corners(def,Bd),3).concat([V(def.x,def.y)]);let best=null;

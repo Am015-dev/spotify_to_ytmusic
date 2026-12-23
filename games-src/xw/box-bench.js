@@ -1,6 +1,6 @@
 // win rates per expansion box: side 0 plays at random against the Normal computer; and each faction with the box against the other without it.
-// Run: node box-bench.js [games=24] [boxes=x4,x7,x8,x9,x10]
-const {fork}=require('child_process'),os=require('os');const N=+process.argv[2]||24,BOX=(process.argv[3]||'x4,x7,x8,x9,x10').split(',');
+// Run: node box-bench.js [games=24] [boxes=x4,x7,x8,x9,x10,x12]
+const {fork}=require('child_process'),os=require('os');const N=+process.argv[2]||24,BOX=(process.argv[3]||'x4,x7,x8,x9,x10,x12').split(',');
 const JOBS=Array.from({length:N},(_,g)=>['none','with0',g]).concat(BOX.flatMap(b=>['random','with0','with1'].concat(b==='x10'?['out0','out1']:[]).flatMap(m=>Array.from({length:m==='random'?Math.min(N,12):N},(_,g)=>[b,m,g]))));// 'none' = nobody has a box: how good side 0 is by itself
 if(process.env.BW){const [i,w]=process.env.BW.split('/').map(Number),r=require('./headless.js')();
   for(let j=i;j<JOBS.length;j+=w){const [b,m,g]=JOBS[j],W={w1:true,w2:true,w3:true},X=Object.assign({},W,{[b]:true});
