@@ -250,7 +250,10 @@ function preFig(){const c=G.cur;
     if(G.goldLeft>0&&goldCands(c.k).length){G.step='gold';return}}
   if(G.ex.go)c.goldDone=2;
   if(mageAsk())return;
-  G.step='fig';if(!figMoves(c.p).some(x=>x.act!=='skip')){finishTurn()}}
+  if(robAsk())return;
+  figStep()}
+// the figure step: asked after the questions above; no figure to place ends the turn
+function figStep(){const c=G.cur;G.step='fig';if(!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
 // the gold step (switch go): the bars sit on tiles; G.gold[key]=bars there, G.goldLeft=bars still in the supply
 function goldCands(k){return ciNine(k).filter(q=>q!==k&&G.tiles[q])}
 function goldPut(k){G.gold[k]=(G.gold[k]||0)+1;G.goldLeft--}
@@ -287,7 +290,7 @@ function mageAsk(){const c=G.cur;if(!G.mag||c.mageDone!=null)return false;c.mage
 function doMage(m){const c=G.cur,p=P(c.p),was=G.mag[m.w]!=null,old=was?magRoot(m.w):null;
   if(m.s<0){G.mag[m.w]=null;lg(`${p.nm} takes the ${MAGN[m.w]} off the map.`,'bad');fx('home',old)}
   else{G.mag[m.w]=m.s;lg(`${p.nm} ${was?'moves':'puts'} the ${MAGN[m.w]} on the ${FEAT[G.fd[find(m.s)].ty]}.`,'good');fx('fig',G.sk[m.s])}
-  G.step='fig';if(!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
+  if(robAsk())return;figStep()}
 // the points of a road or town with the mage (1 more per tile) or the witch (half of its points, rounded up); an unfinished tavern road or basilica town pays 0, so 1 per tile with the mage and 0 with the witch
 function magPts(pts,F,on){for(const w of on)pts=w==='m'?pts+F.tiles.length:Math.ceil(pts/2);return pts}
 // the figures on the road or town r leave the map (after they have been paid, or with no winner)
@@ -785,6 +788,23 @@ function buyMoves(){const me=G.cur.p;if(G.cur.bought||P(me).score<3)return[];con
 function doBuy(m){const c=G.cur,p=P(c.p),H=P(m.i),j=H.pris.findIndex(q=>q.p===c.p&&q.k===m.k);H.pris.splice(j,1);p.sup[m.k]++;
   p.score-=3;p.sc.extra-=3;H.score+=3;H.sc.extra+=3;c.bought=1;
   lg(`${p.nm} buys back a ${FIGN[m.k]} from ${H.nm} for 3 points; ${H.nm} gets 3.`,'good');fx('buy',{i:m.i,k:m.k})}
+// ---------- the robbers (switch rb) ----------
+// asked once a turn, after the mage question: the tile laid has the money bag (flag bag in exp-data); the active seat may move his robber first
+function robAsk(){const c=G.cur;if(!G.ex.rb||c.robDone!=null)return false;c.robDone=1;
+  if(!TT[G.tiles[c.k].t].bag)return false;
+  G.rq=[c.p];G.step='rob';lg(`${P(c.p).nm} may put the robber on a score.`,'big');return true}
+// the next seat after the active one, in turn order, whose robber is in stock (null: none)
+function robNext(from){for(let i=1;i<G.np;i++){const q=(from+i)%G.np;if(P(q).rob===null)return q}return null}
+// the robber moves: a score where another seat than the asked one stands now, or no move
+function robMoves(s){const o=[],seen=new Set();for(const q of G.pl){if(q.i===s||seen.has(q.score))continue;seen.add(q.score);o.push({act:'rob',v:q.score})}
+  o.push({act:'rob',v:null,no:1});return o}
+// the answer: the robber goes to v (or stays); the active seat is asked first, then one more seat with a robber in stock
+function doRob(m){const c=G.cur,s=G.rq[0],p=P(s);c.robN=(c.robN||0)+1;
+  if(m.v!=null)p.rob=m.v;
+  lg(m.v==null?`${p.nm} leaves the robber where it is.`:`${p.nm} puts a robber on ${m.v} points.`,'good');fx('rob',{p:s,v:m.v});
+  const nx=c.robN===1?robNext(c.p):null;
+  if(nx!=null){G.rq=[nx];return}
+  G.rq=null;figStep()}
 // ---------- scoring ----------
 // every point a seat gains in the game goes through here: score and the sc part; with the robbers (switch rb) a seat's marker that
 // moves forward from v robs the robbers standing at v owned by other seats: each gives its owner half the points (rounded up) and goes home.
@@ -861,7 +881,7 @@ function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority
   // bridge box: a finished feature is offered to the keeps beside it (see payKeeps); roads and towns by their tiles, the rest by their square
   if(G.ex.sp){const keys=F.ty==='C'||F.ty==='R'?F.tiles.slice():[key(F.x,F.y)];(c.fin=c.fin||[]).push({r,pts,keys})}
   // the sprite's follower came home with the figures: its owner scores 3 even without a majority
-  if(spr){const o=P(spr.p);o.score+=3;o.sc.extra+=3;lg(`${o.nm}’s sprite was on the finished feature. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}}
+  if(spr){const o=P(spr.p);pay(spr.p,3,'extra','sprite');lg(`${o.nm}’s sprite was on the finished feature. ${o.nm} scores 3.`,'good');fx('score',{r,pts:3,win:[spr.p],by:c.p,fs:[],extra:'sprite'});G.spr.id=null}}
 // a field with a granary and followers: the majority scores for each finished town of the field, then the farmers and hogs go home
 // (3 per town, 4 with a hog, when the granary was placed this turn here; 1, or 2 with a hog, when the field was joined to it)
 function barnScore(c){const seen=new Set();
@@ -918,7 +938,8 @@ function doAbbey(m){const c=G.cur,p=P(c.p);p.abbey=0;G.total++;if(!G.abq)G.turn+
   c.t=ABX;place(ABX,0,m.x,m.y);c.k=key(m.x,m.y);G.step='fig';
   lg(`${p.nm} lays an abbey into the gap.`,'good');fx('place',c.k);
   if(mageAsk())return;
-  if(!figMoves(c.p).some(x=>x.act!=='skip'))finishTurn()}
+  if(robAsk())return;
+  figStep()}
 // the last round: the seats with an abbey, in turn order from the seat that found no tile, may lay it into a hole or pass
 function abAdvance(){const q=G.abq.length?G.abq.shift():null;
   if(q==null||!holes().length){G.abq=[];G.abDone=true;finish();return}
@@ -932,8 +953,11 @@ function endGame(){G.step=null;
   if(G.cir&&G.cir.at!=null){scoreCircus();G.cir.at=null;G.cir.val=null}
   // an unpaid keep lets its follower go home (supply); the keep itself scores nothing
   if(G.keeps)for(const K of G.keeps)if(K.k&&!K.paid){P(K.p).sup[K.k]++;K.k=null}
-  const {add,det}=finalScores();
-  for(const d of det){if(d.ty==='S'||d.ty==='K'||d.ty==='H'||d.ty==='A'||d.ty==='G$')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
+  // the robbers still standing pay their owners 3 each, before the final scoring (no robbing: why 'rob')
+  const robD=[];if(G.ex.rb){const owed=G.pl.filter(p=>p.rob!==null);for(const p of owed)p.rob=null;   // all cleared first: no robber is moved or paid twice
+    for(const p of owed){pay(p.i,3,'extra','rob');lg(`${p.nm}’s robber stands on the board. ${p.nm} scores 3.`,'good');robD.push({ty:'R$',r:-1,pts:3,win:[p.i],k:'robber'})}}
+  const {add,det}=finalScores();det.push(...robD);
+  for(const d of det){if(d.ty==='S'||d.ty==='K'||d.ty==='H'||d.ty==='A'||d.ty==='G$'||d.ty==='R$')continue;if(d.ty==='B'){G.stats.scored['granary']=(G.stats.scored['granary']||0)+1;continue}if(d.ty==='F'){if(!d.n)continue;G.stats.scored['field']=(G.stats.scored['field']||0)+1;if(G.figs.some(f=>f.k==='pig'&&find(f.s)===d.r&&d.win.includes(f.p)))G.stats.scored['field+hog']=(G.stats.scored['field+hog']||0)+1}
     else{const F=G.fd[d.r];const k='end-'+(d.ty==='C'?'town':d.ty==='R'?'road':'priory');G.stats.scored[k]=(G.stats.scored[k]||0)+1;if(F.cat||F.inn)G.stats.scored[k+'-zero']=(G.stats.scored[k+'-zero']||0)+1}}
   if(G.ex.tb&&G.pl.some(p=>GOODS.some(g=>p.goods[g])))G.stats.scored['goods-majority']=1;
   for(const p of G.pl){const a=add[p.i];p.end=a;for(const k in a)p.score+=a[k]}
@@ -966,7 +990,7 @@ function probe(t,r,x,y){const k=key(x,y),segs=segsOf(t),n=segs.length;const par=
   const mons=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const N=G.tiles[key(x+dx,y+dy)];if(!N||!ring(N.t))continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');const rt=find(N.s0+mi);if(!G.fd[rt].done&&nbrCount(x+dx,y+dy)===8)mons.push(rt)}
   return {groups:out,segGroup,mons}}
 // ---------- the move list ----------
-function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];return G.cur.p}
+function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=G.baz;return b.pick==null||!b.ask.length?b.who:b.ask[0]}if(G.step==='wyrm')return G.wyr.mv.p;if(G.step==='cart')return G.cur.carts[0].p;  if(G.step==='keep')return G.cur.keepQ[0].win[0];if(G.step==='sign')return G.sq.add==null?G.cur.p:G.sq.ask[0];if(G.step==='rob')return G.rq[0];return G.cur.p}
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
@@ -975,6 +999,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='fig')return figMoves(s);
   if(G.step==='gold')return goldCands(G.cur.k).map(k=>({act:'gold',k}));
   if(G.step==='mage')return mageMoves();
+  if(G.step==='rob')return robMoves(s);
   if(G.step==='cap')return capMoves(G.cur.cap).concat([{act:'nocap'}]);
   if(G.step==='wyrm')return wyrmDirs().map(d=>({act:'wyrm',d}));
   if(G.step==='cart')return G.cur.carts[0].to.map(s=>({act:'cart',s})).concat([{act:'cart',s:-1}]);
@@ -997,6 +1022,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'fig':doFig(m);break;
     case 'gold':doGold(m);break;
     case 'mage':doMage(m);break;
+    case 'rob':doRob(m);break;
     case 'abb':doAbbot();break;
     case 'skip':finishTurn();break;
     case 'wyrm':doWyrm(m);break;
@@ -1080,6 +1106,9 @@ function checkInvariants(){const v=[];if(!G)return v;
     if(magJoined()&&!OPENSTEP.includes(G.step))v.push('mage and witch on one root')}
   // the schoolhouse (switch sc): the teacher is in the school or with a seat
   if(G.tea&&!(G.tea.at==='school'||(Number.isInteger(G.tea.at)&&G.tea.at>=0&&G.tea.at<G.np))||G.tea&&![0,1].includes(G.tea.done))v.push('teacher at '+JSON.stringify(G.tea));
+  // the robbers (switch rb): a seat's robber is in stock (null) or on a score; the step's asked seats only in step 'rob'
+  if(G.ex.rb){for(const p of G.pl)if(p.rob!==null&&!Number.isInteger(p.rob))v.push(`${p.nm} robber ${p.rob}`)}
+  if(G.rq!=null&&G.step!=='rob')v.push('asked seats outside the rob step');
   if(!G.over&&sideToAct()<0)v.push('stuck');if(!G.over&&!validMoves().length)v.push('no legal move in '+G.step);return v}
 // rebuild the whole feature graph from the placed tiles and compare (slow; used by the tests)
 function rebuildCheck(){const save=G;const v=[];const H=JSON.parse(JSON.stringify(G));G=Object.assign({},H,{tiles:{},order:[],frontier:{},sk:[],sl:[],par:[],fd:{},stats:{placed:0,scored:{}}});

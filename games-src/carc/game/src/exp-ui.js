@@ -31,7 +31,7 @@ function xpSvg(n){
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#3a1a10" stroke-width="4.4"/>'+
       '<path d="M20 32 Q32 46 44 32" fill="none" stroke="#f0c040" stroke-width="2"/>'+
       '<circle cx="32" cy="42" r="3.2" fill="#f0c040" stroke="#3a1a10" stroke-width="1"/>',
-    robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" fill="#1e1a18" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+    robber:'<path d="M10 22 Q10 6 32 6 Q54 6 54 22 L54 32 Q54 36 50 36 L46 36 L46 58 L39 48 L32 58 L25 48 L18 58 L18 36 L14 36 Q10 36 10 32 Z" style="fill:var(--c,#1e1a18)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<ellipse cx="23" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/><ellipse cx="41" cy="26" rx="5.5" ry="3.4" fill="#f7e6c0"/>',
     cart:'<path d="M6 32 Q6 14 24 14 L40 14 Q56 14 56 32 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<rect x="6" y="32" width="50" height="10" rx="1.5" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2"/>'+
@@ -820,7 +820,7 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
 
 // ---------- the robbers, table side (switch ex.rb): the robber panel on step 'rob', and the masks in the seat strip ----------
-function robMasks(q){return G.pl.filter(o=>o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
+function robMasks(q){return G.pl.filter(o=>o.i!==q.i&&o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
 function robPanel(){
   let p=$('#robp');
   if(!G||!G.ex||!G.ex.rb||G.step!=='rob'||G.over||UI.show||!myTurn('rob')){if(p)p.remove();return}
@@ -829,7 +829,8 @@ function robPanel(){
   const btns=vs.map(v=>`<button type="button" class="rbb" data-v="${v}">${G.pl.filter(q=>q.i!==s&&q.score===v).map(q=>fi('meeple',q.i)).join('')}<span>at ${v} points</span></button>`).join('');
   p.innerHTML=`<h3 class="bzh">Robber</h3><p class="bzl">Put your robber beside a rival. He takes half of their next points.</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Not now</button></div>`;
   p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>performMove({act:'rob',v:+b.dataset.v},s));
-  p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s)}
+  p.querySelector('[data-no]').onclick=()=>performMove({act:'rob',v:null,no:1},s);
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
 
 // ---------- the bazaar, table side (switch ex.sp): one panel while the auction runs; rivals' steps are captions ----------
 function bazKey(){const b=G.baz;return [b.tiles.length,b.pick?1:0,b.who,b.bid,b.top,b.ask.join(','),Object.keys(b.own).length].join('|')}
