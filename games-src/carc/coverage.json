@@ -2284,9 +2284,9 @@
     {
      "what": "Land tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -2294,25 +2294,25 @@
      "rule": "Place a follower",
      "change": "After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small2-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Kinds",
      "change": "Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small2-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Shapes",
      "change": "The shapes cut roads and fields and take no follower",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
-     "source": "LIST"
+     "state": "in",
+     "test": "small2-test.js",
+     "source": "BOOK"
     }
    ]
   },
@@ -2961,8 +2961,8 @@
     {
      "what": "Land tiles",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -2971,24 +2971,24 @@
      "rule": "Place a follower",
      "change": "After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small2-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Kinds",
      "change": "Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small2-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Shapes",
      "change": "The shapes cut roads and fields and take no follower",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "small2-test.js",
      "source": "BOOK"
     }
    ]
