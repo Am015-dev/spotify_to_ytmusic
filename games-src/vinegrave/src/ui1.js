@@ -66,8 +66,8 @@ function movesFor(k, x) {
   if (k === 'site') return L.filter(m => siteOfRef(m.s) === x && (m.t === 'dig' || m.t === 'disc' || m.t === 'beat' || m.t === 'write'));
   if (k === 'row') return L.filter(m => m.t === 'buy' && m.r === x);
   if (k === 'hand') return L.filter(m => m.t === 'play' && m.i === x);
-  if (k === 'track') return L.filter(m => m.t === 'res' || m.t === 'temple' || (m.t === 'beat' && (m.s === 't' || String(m.s)[0] === 'b')) || m.t === 'gate' || m.t === 'fog' || m.t === 'altar' || m.t === 'cave');
-  if (k === 'chap') return L.filter(m => m.t === 'fog' || m.r === 'y0');
+  if (k === 'track') return L.filter(m => m.t === 'res' || m.t === 'temple' || (m.t === 'beat' && (m.s === 't' || String(m.s)[0] === 'b')) || m.t === 'gate' || m.t === 'fog' || m.t === 'back' || m.t === 'altar' || m.t === 'cave');
+  if (k === 'chap') return L.filter(m => m.t === 'fog' || m.r === 'y0' || m.t === 'back' || m.t === 'plane');
   if (k === 'enc') return L.filter(m => m.t === 'enc' && m.k === x); if (k === 'bag') return L.filter(m => m.t === 'buy' && typeof m.r === 'string' && m.r[0] === 'x');
   if (k === 'lead') return L.filter(m => m.t === 'news' || m.t === 'camp' || m.t === 'bird' || (m.t === 'buy' && typeof m.r === 'string' && m.r[0] === 's'));
   if (k === 'idol') return L.filter(m => m.t === 'idol' && m.k === x);

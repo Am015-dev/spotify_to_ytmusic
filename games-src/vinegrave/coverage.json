@@ -947,22 +947,32 @@
    "id": "x1",
    "name": "The lost scholar (free solo story)",
    "year": 2021,
-   "switch": "not built: its cards are not public",
+   "switch": "on by default: The lost scholar, at the choice Alone (also under More for the table when alone)",
    "items": [
     {
      "what": "Solo story chapters",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test scholar-test.js A1 to 4q, screens scholar-ui.js"
     },
     {
-     "what": "Story cards and tiles to print",
+     "what": "Story cards (two choices each)",
      "published": null,
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "count not found: the official address now redirects to the publisher shop page; a file-share copy did not load; web search gave only the chapter count"
+     "ours": 23,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "the printed cards are not public: our own cards of the published kind, marked ours (8 for chapter 1, 6 for chapter 2, 3 for chapter 3, 6 for chapter 4)"
+    },
+    {
+     "what": "Story markers on ruins (chapter 1)",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test 1b, 1h; chapter 3 uses three of them in the tunnels, test 3c"
     }
    ],
    "rules": [
@@ -970,18 +980,83 @@
      "rule": "One solo game, no chapters",
      "change": "four chapters played in order, each with its own set-up, goal and special rules",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "scholar-test.js: A1, C1",
      "source": "BOOK"
     },
     {
-     "rule": "Chapter set-ups and goals",
-     "change": "not public: see the note",
+     "rule": "Levels 0 to 10",
+     "change": "start goods by strength; or strength 10 with a purse of 15 coins for the whole story",
      "kind": "replaces",
-     "state": "not public",
-     "test": "",
-     "source": "FORUM",
-     "note": "searched the official campaign address, publisher page, file-share copy, web search; its content was rebuilt as the six-chapter story of x5"
+     "state": "in",
+     "test": "scholar-test.js: A2, A3, C7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Most points win",
+     "change": "every goal of the chapter reached wins, also with fewer points; else play it again",
+     "kind": "replaces",
+     "state": "in",
+     "test": "scholar-test.js: A6, A7, C1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chapter 1",
+     "change": "a find opens a step, pick 1 of 2 places, the heron on step 6 for 3 tablets, the plane for 5 coins, no idols, no deep ruins, crew takes random idols",
+     "kind": "replaces",
+     "state": "in",
+     "test": "scholar-test.js: 1a to 1o",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chapter 2",
+     "change": "items on the near ruins, deep ruins open at step 4, a beaten guardian pays a step, temple before the crew, last 11 tile, 2 idols",
+     "kind": "replaces",
+     "state": "in",
+     "test": "scholar-test.js: 2a to 2n",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chapter 3",
+     "change": "three tunnels with 1, 2, 3 guardians and an 11 tile, one more helper, tunnel guardians without points",
+     "kind": "replaces",
+     "state": "in",
+     "test": "scholar-test.js: 3a to 3k",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Chapter 4",
+     "change": "rising water, lost camps, the wreck, three artifacts under small tiles, notebook into the temple, 2-point tile back for a compass",
+     "kind": "replaces",
+     "state": "in",
+     "test": "scholar-test.js: 4a to 4q",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Presents between chapters",
+     "change": "cards and helpers carried over, a better choice with more tasks",
+     "kind": "adds",
+     "state": "in",
+     "test": "scholar-test.js: C2 to C5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of the story",
+     "change": "sum of four scores, four endings",
+     "kind": "adds",
+     "state": "in",
+     "test": "scholar-test.js: C6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ours: texts and gifts of the story cards",
+     "change": "two choices, or a gift instead of the temple extra",
+     "kind": "adds",
+     "state": "ours",
+     "test": "scholar-test.js: 1h, 2i, 2j, 3g",
+     "source": "OWN",
+     "own": true,
+     "note": "our own cards; the kind and the moments are published"
     }
    ]
   },
