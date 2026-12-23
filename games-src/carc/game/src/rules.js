@@ -130,7 +130,9 @@ const PAGES=[
       ['line','After the turn that lays a bazaar tile, as many tiles are turned up as there are players.'],
       ['line','The next player picks one and says a bid. The others may each bid higher once, or pass.'],
       ['line','Then the picker pays the highest bidder and keeps the tile, or sells it to them for that bid. If nobody bids, the picker keeps it at his own bid, paid to nobody.'],
-      ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+       ['line','The last player without a tile gets the last one free. Then everyone lays their tile.'],
+       ['line','You may also play without bidding: then everyone takes one tile in turn.'],
+
       ['note','Too few tiles left? Then there is no bazaar. A bought bazaar tile starts no new one.']]},
       {id:'shepherd',title:'Shepherd',blocks:[
        ['row',()=>xpSvg('sheep'),'Shepherd','Instead of a follower, put your shepherd on a field of your new tile. A farmer may be there, another shepherd may not. Draw one sheep token at once.'],
@@ -167,7 +169,23 @@ const PAGES=[
           ['row',()=>xpSvg('meeple'),'Field signs','On a sign tile, all players add a follower beside one of their own, or all take one home.'],
           ['line','More field signs follow the same rule on six more tiles.'],
           ['row',()=>xpSvg('meeple'),'Shadow helper','A second follower on the same turn. It is half see-through.'],
-          ['row',()=>xpSvg('tower'),'Little buildings','A house makes its tile worth 1 more. Tap a house in the tray to place it.']]},
+           ['row',()=>xpSvg('tower'),'Little buildings','A house makes its tile worth 1 more. Tap a house in the tray to place it.']]},
+          {id:'small4',title:'Mage, witch, wind roses',blocks:[
+           ['row',()=>xpSvg('mage'),'Mage and witch','After a tile with the purple hat, put the mage or the witch on an open road or town. Never both on one.'],
+           ['line','When it is finished, the mage adds 1 point per tile, the witch halves the points, rounded up. Then the figure leaves the map.'],
+           ['row',()=>xpSvg('rose'),'Wind roses','The start tile shows a rose. It parts the map into four quarters.'],
+           ['line','A quarter rose laid in its own quarter pays 3 points at once.'],
+           ['line','The blue rose becomes the new middle when it is laid.']]},
+          {id:'small5',title:'Robbers',blocks:[
+           ['row',()=>xpSvg('robber'),'Robbers','After a money bag tile you may put your robber beside a rival on the score track. The next player with a robber may do the same.'],
+           ['line','When that rival scores, you get half of it, rounded up, and your robber comes home. The rival loses nothing.'],
+           ['line','Stolen points cannot be stolen again. A robber still out at the end pays 3.']]},
+          {id:'small3',title:'Gold and gliders',blocks:[
+           ['row',()=>xpSvg('gold'),'Gold','After a gold tile, one bar lies on it and you put one on a tile beside it.'],
+           ['line','Finish a road, town or priory to take the bars on its tiles. A tie shares them, one bar each in turn.'],
+           ['line','At the end 1 to 3 bars pay 1 each, 4 to 6 pay 2, 7 to 9 pay 3, 10 or more pay 4.'],
+           ['row',()=>xpSvg('glider'),'Gliders','Instead of placing a follower, send it off the glider tile. A die says 1 to 3 tiles along the arrow.'],
+           ['line','It lands on an open road, town or priory there, even beside others. No place? It comes back.']]},
 
       {id:'special',title:'Special cases',blocks:[
    ['heading','Mason and hog'],['line','Neither counts as a follower for majority. The extra turn cannot chain, and counts even if that tile finishes the road or town.'],

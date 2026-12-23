@@ -564,25 +564,25 @@
     { "rule": "At most one of each bomb card effect", "change": "a rack title gives 3 spare charges", "kind": "adds", "state": "in", "test": "box-x24-test.js u_silos", "source": "LIST" },
     { "rule": "No damage from upkeep", "change": "a condition makes bomb hits worse", "kind": "adds", "state": "in", "test": "box-x24-test.js Rattled", "source": "LIST" }
    ] },
-  { "id": "x25", "name": "Wave 14", "year": 2018, "switch": "off: not finished yet", "items": [
-    { "what": "New ship classes (model, stats): Talon Ferry", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Ship models in the box set", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Lancer", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Talon Ferry", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New pilot cards, Dropship", "published": 4, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New system upgrade cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New crew upgrade cards", "published": 6, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New torpedo upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New modification upgrade cards", "published": 3, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New title upgrade cards", "published": 1, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "New condition cards", "published": 2, "ours": 0, "state": "missing", "source": "LIST" },
-    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 42, "ours": 0, "state": "missing", "source": "LIST" },
+  { "id": "x25", "name": "Wave 14", "year": 2018, "switch": "on by default", "offered": true, "items": [
+    { "what": "New ship classes (model, stats): Talon Ferry", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "Ship models in the box set", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New maneuver dials (one kind per new class)", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Lancer", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Talon Ferry", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New pilot cards, Dropship", "published": 4, "ours": 4, "state": "in", "source": "LIST" },
+    { "what": "New system upgrade cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "New crew upgrade cards", "published": 6, "ours": 6, "state": "in", "source": "LIST" },
+    { "what": "New torpedo upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New modification upgrade cards", "published": 3, "ours": 3, "state": "in", "source": "LIST" },
+    { "what": "New title upgrade cards", "published": 1, "ours": 1, "state": "in", "source": "LIST" },
+    { "what": "New condition cards", "published": 2, "ours": 2, "state": "in", "source": "LIST" },
+    { "what": "Pilot and upgrade cards printed in the box set, reprints and copies included", "published": 42, "ours": 27, "state": "ours", "source": "LIST", "note": "every different card is in once and may be fielded as often as the rules allow; paper copies are not needed" },
     { "what": "Tokens, templates and mission sheets of the box", "published": "not public", "ours": 0, "state": "not public", "source": "FORUM", "note": "searched web and card list" }
    ], "rules": [
-    { "rule": "Ship abilities fixed", "change": "wing configuration upgrades: flip between open and closed at start of Activation", "kind": "adds", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Coordinate and jam on huge or few ships", "change": "crew give coordinate; small ships jam", "kind": "exception", "state": "missing", "test": "", "source": "LIST" },
-    { "rule": "Lock stays until replaced", "change": "a modification may shed an enemy lock when placed", "kind": "exception", "state": "missing", "test": "", "source": "LIST" }
+    { "rule": "Ship abilities fixed", "change": "wing configuration upgrades: flip between open and closed at start of Activation", "kind": "adds", "state": "in", "test": "box-x25-test.js Folding Wings", "source": "LIST" },
+    { "rule": "Coordinate and jam on huge or few ships", "change": "crew give coordinate; small ships jam", "kind": "exception", "state": "in", "test": "box-x25-test.js Jam; u_tacoff", "source": "LIST", "note": "reach of the small ship jam: range 1-2, from common knowledge" },
+    { "rule": "Lock stays until replaced", "change": "a modification may shed an enemy lock when placed", "kind": "exception", "state": "in", "test": "box-x25-test.js m_baffler", "source": "LIST" }
    ] },
   { "id": "combos", "name": "Combinations of expansions", "year": 2018, "switch": "some of them play already, with the boxes that are on", "items": [
    ], "rules": [

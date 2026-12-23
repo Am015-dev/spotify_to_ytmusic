@@ -37,7 +37,7 @@ var TBSTORY={
     herald:()=>'Place your Herald: +1 if you win there. '+tbThreat(),
     place:()=>'One hidden card per region, highest wins. '+tbThreat(),
     clashOrder:()=>'Tap the regions in the order they fight. '+tbThreat(),
-    location:()=>'You won. '+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[l]+' pays +'+tbPays(vs(),l)).join(', ')+'.',
+    location:()=>'You won. '+[0,1].map(i=>G.clash?G.clash.r*2+i:-1).filter(l=>l>=0).map(l=>LOCN[LK(l)]+' pays +'+tbPays(vs(),l)).join(', ')+'.',
     castle:'Gift of Bell Tower: put a card with votes into a Council, or skip.',
     wilderness:'Gift of Standing Stones: send a card away for its Lore, or skip.',
     shrine:'Gift of Wishing Well: put used cards back under your deck, or skip.',
@@ -58,7 +58,7 @@ var TBSTORY={
 };
 
 // Influence seat s gets for claiming location l now: the place, +1 for his own Herald there, +1 from every rival Herald on it
-function tbPays(s,l){const h=G.pl[s].herald===l;return DD.LOCS[l][2]+(h?1+G.pl.filter(p=>p.seat!==s&&p.herald===l&&p.inf>0).length:0)}
+function tbPays(s,l){const h=G.pl[s].herald===l;return DD.LOCS[LK(l)][2]+(h?1+G.pl.filter(p=>p.seat!==s&&p.herald===l&&p.inf>0).length:0)}
 function tbBest(s,r){return Math.max(tbPays(s,2*r),tbPays(s,2*r+1))}
 // what the strongest rival is after: his Herald is public, and a win there pays him; a very short phone has no room for it
 function tbThreat(){if(innerHeight<620)return '';const me=vs(),R=G.pl.filter(p=>p.seat!==me&&p.herald>=0&&!G.reg[p.herald>>1].done).sort((a,b)=>tbPays(b.seat,b.herald)-tbPays(a.seat,a.herald))[0];if(!R)return '';
