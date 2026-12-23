@@ -157,7 +157,8 @@ function aiApply(m, a, src) {
   GX.recap.push(ls, a);
   // one whole action = one line; a power's follow-up choices belong to it
   if (!(G.q && G.q.who === a)) { const s = UI.snap; UI.snap = null;
-    if (rivalWaits()) { UI.hold = { g: G, a, line: rivalLine(s, a, m), m: s.m || m }; UI.aiRun0 = 0; } else rivalBack(700); }
+    const L = { g: G, a, t: rivalLine(s, a, m), m: s.m || m }, nx = G.phase === 'over' ? null : G.players[HB.actor(G)];
+    if (rivalWaits() && nx && nx.ai) { UI.hold = L; UI.rline = null; UI.aiRun0 = 0; } else { if (ANIM && !NET.on && !watching()) UI.rline = L; rivalBack(700); } }   // my turn next: nothing to tap away, the line stays until I act
   else UI.snap.m = UI.snap.m || m;
   afterMove();
   try { fxPost(fpre, m, src); fxLand(m, a, src, seatRect(a)); } catch (e) { console.error(e); }
@@ -182,20 +183,20 @@ function rivalLine(s, a, m0) {
   for (const g of got) { if (words + tail.join(' ').split(' ').filter(Boolean).length + g.split(' ').length > 12) break; tail.push(g); }
   return p.name + ' ' + did + (tail.length ? ': ' + tail.join(', ') : '') + '.';
 }
-function rivalBack(ms) { let t = UI.pvBack || (UI.pvTab === 'city' ? 'city' : null); if (!t) return; if (t === 'city') { const me = G && G.players[Math.max(0, viewSeat())]; t = me && availW(me) > 0 ? 'places' : 'meadow'; }   // my turn never opens on my city: there is nothing to do there
+function rivalBack(ms) { const me = G && G.players[Math.max(0, viewSeat())]; if (!me) return; const t = homeTab(); if (t === UI.pvTab && !UI.pvBack) return;   // my turn opens where its order points: the places while I have a worker, else the meadow
   UI.pvBack = null; const g = G, by = UI.tabTap; setTimeout(() => { if (G === g && by === UI.tabTap) pvSetTab(t); }, ms || 0); }   // a tab the player tapped meanwhile stays
 function rivalClear() { const e = document.getElementById('rivalhold'); if (e) e.remove(); UI.hold = null; }
 function rivalGo(skip) { rivalClear(); UI.skipRival = !!skip; UI.aiRun0 = 0; rivalBack(); render(); schedule(); }
 function rivalShow() {
-  const H = UI.hold; if (!H || H.g !== G) return;
+  const H = UI.hold || UI.rline; if (!H || H.g !== G) return;
   const m = H.m; if (m.type === 'worker' && m.k !== 'dest') { const k = m.k === 'event' ? (m.e === 'b' ? 'bev' : 'sev') : m.k; const t = $('#bd .tile[data-k="' + k + '"]' + (m.k === 'haven' || m.k === 'journey' ? '' : '[data-i="' + m.i + '"]')); if (t) t.classList.add('rival-used'); }
-  if (document.getElementById('rivalhold')) return;
+  if (!UI.hold || document.getElementById('rivalhold')) return;
   const skip = h('button', { type: 'button' }, 'Skip to my turn');
-  const o = h('div#rivalhold', h('div.rh', h('p', H.line, h('small', 'Tap')), HB.actor(G) === H.a ? skip : null));
+  const o = h('div#rivalhold', h('div.rh', h('p', H.t), h('button', { type: 'button' }, 'Continue'), skip));
   o.addEventListener('click', e => { e.stopPropagation(); rivalGo(e.target === skip); });
   document.body.appendChild(o);
 }
-(function () { const o = render; render = function () { const r = o.apply(this, arguments); if (UI.hold) rivalShow(); else rivalClear(); return r; }; })();
+(function () { const o = render; render = function () { const r = o.apply(this, arguments); if (!UI.hold) rivalClear(); rivalShow(); return r; }; })();
 function afterMove() { save(); render(); sndMusic(); schedule(); if (NET.on) netPush(); }
 function act(m) {
   if (!G || !m) return; const a = HB.actor(G);
@@ -206,7 +207,7 @@ function act(m) {
   if (!G.players[a].ai) GX.undo.snap(m.label || m.type);
   const qk = G.q ? G.q.kind + ':' + G.q.who : '', ackAt = src;
   const r = HB.apply(G, m);
-  closePop(); UI.rec = null;
+  closePop(); UI.rec = null; if (r.ok) UI.rline = null;
   if (r.ok) sndPost(pre, m, a);
   if (!r.ok) { snd('error'); GX.undo.drop(); toast(r.error || 'That move is not allowed.'); render(); return; }
   GX.undo.check(revealed); GX.recap.mark(a); GX.recap.push(logSince(n0), a);
