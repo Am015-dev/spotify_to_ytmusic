@@ -278,7 +278,7 @@
     var sc = W.pub.scene(D.SCEN[scId]), np = Math.max(2, party.length);
     if (o.tut && sc.map) { sc = Object.assign({}, sc, { map: sc.map.map(function (r, i) { return i === 3 ? '...o.a.' : r; }) }); }  // tutorial: a rat in the first room, two steps away
     var avg = party.reduce(function (s, p) { return s + (p.lvl || 1); }, 0) / party.length;
-    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0)));   // the published rule; tune.js never touches it
+    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0)));   // published; tune.js never touches it
     X.init(); var G = { v: 2, sc: scId, np: np, nh: party.length, flags: o.flags || {}, L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
     if (o.teach) G.teach = o.teach;   // the first two adventures leave out what is not taught yet: 1 = no losing cards for damage, 1 and 2 = no long rest
     if (o.hands) G.hands = 1;   // the player answers every open question himself (end of turn, foes' ties, order of targets, rests while picking cards)
@@ -711,7 +711,7 @@
         var occ = at[k];
         if (occ && occ.team !== f.team && !fly) return;
         if (occ && occ.kind === 'obj' && !fly) return;
-        var h = G.hex[k], step = o.smash && h.t === 'o' && !h.ob ? 0 : h.cost ? h.cost : (!fly && !o.free && (h.t === 'diff' || W.slow(G, h, f))) ? 2 : 1, pen = cur.p;
+        var h = G.hex[k], step = o.smash && h.t === 'o' && !h.ob ? 0 : h.cost || (!fly && !o.free && (h.t === 'diff' || W.slow(G, h, f)) ? 2 : 1), pen = cur.p;
         if (!fly && (h.t === 'trap' || h.t === 'haz') || G.devil && G.devil.k === k) pen += o.over || o.grab ? 20 : 1;
         if (o.over && !(occ && occ.team !== f.team) || o.grab && !h.coin && !h.tr) pen += 1;   // same length: rather over a foe, or past a coin
         if (h.t === 'door' && !h.open && f.team === 'h') { /* a hero may step into a closed door: it opens */ }

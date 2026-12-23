@@ -372,7 +372,7 @@
 | Night scoring | adds: unused dark tablets return; the rightmost empty supply space sets the minus points per tablet on altars; most tablets on an altar (ties all) get its printed points | in | x7-test N16 N17 |
 | Night supply values | adds: the points per supply space and per altar are printed on the board only | in | x7-test N16 N17 |
 | Temple tiles as in the box | replaces: day: own tile set and lanterns; tiles and face-down idols at the top and on the track (some spaces only with 3 or 4 players) | in | x7-test D6 D7 D18 |
-| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 compasses more | in | x7-test D2 |
+| One idol on deep ruins face up and one down | exception: day: second-row level 1 ruins also start with 1 up and 1 down idol and cost 2 coins more | in | x7-test D2 |
 | All new idols usable | removes: day: two x5 idol kinds are removed | in | x7-test D3 |
 | Day: secret passages | adds: 6 one-use passages: research with the magnifier pays in, gives the tile or idol, the magnifier stays; a lantern starts at the bottom; later move lantern or notebook (lantern has its own row rewards); notebook up to the higher of both; reporter may go one above either; only one passage per player | in | x7-test D13-D17 |
 | Day: buying tiles | replaces: a marker on a tile space may research-buy it; top: from row 5 a 1-point tile or idol, row 7 also 5-point, row 9 any; the notebook-only card buys nothing | in | x7-test D8-D10 |

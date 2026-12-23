@@ -237,7 +237,7 @@ three rounds; a false crowd (armour 14, 1 hit point) that counts as a hero; thro
 **Tiles** (BOOK for the names, NOT FOUND: walls and arrow of each, LIST has no data): start; 2 long halls beside the start; chapel; laboratory; fountain; magic circle; wolf's den; bone nook; workshop;
 the Host's crypt; the king's crypt; the brother's crypt; secret stair; 4 corner crypts (numbers 1-5, 6-10, 11-15, 16-20); 2 open ones; the rest plain. 20 tiles besides the corners show a skull.
 **Tokens** (BOOK): sun 1, coffins 10, time 5, monster tokens 40 (0, 1, 2, 3 monsters, the hag, five villains), items 17, reactions 6, the boy 1, mist 1, breath 1.
-NOT FOUND: how many coffins hold the Host; how many reactions are "calm" (at least 3 are needed). OURS: 3 of 10, and 3 of 6.
+Coffins (FORUM): 1 of 10 hides the Host, 1 a stake, 3 a treasure. NOT FOUND: what the other five show (ours: empty); how many reactions are "calm" (at least 3 are needed; ours: 3 of 6).
 
 ### 5e. The nineteen adventures (BOOK). Two surges, one treasure each, start tile, 2 to 5 heroes unless said
 "Room X" = as in 2a, tile 9 to 12. "With 4" = 9 to 13. Loss is always "0 hit points and no surge"; more ways to lose are named.
@@ -255,7 +255,7 @@ NOT FOUND: how many coffins hold the Host; how many reactions are "calm" (at lea
 | 10 The Way Out Is Shut | all leave by the secret stair | long halls; bone nook as tile 6 to 10, stair 11 to 14; 10 fog and terror cards go into the top 20 encounters | beaten undead do not buy off encounters | Old Mould |
 | 11 Patch Wants a Friend | calm him three times or beat him | long halls; room workshop; 6 things, 6 hidden reactions | instead of a treasure draw a thing; show it on his tile instead of a blow: calm, or rage (all there lose 1); 5 experience looks at one reaction | Patch |
 | 12 The Host, First Night | beat his guard and him | circle as tile 5 to 8, stair 9 to 12; without his crypt | black arrow: one of six useful things lies there | one of five by lot, then the Host |
-| 13 The Host, Last Night | break all coffins and beat him | room his crypt; 10 hidden coffins | every new tile has a coffin; end beside it: look, later break it; an unbroken one on his tile heals him 2 a turn; found crypt: he is back at full strength | the Host |
+| 13 The Host, Last Night | break all coffins and beat him | room his crypt; 10 hidden coffins | every new tile has a coffin; end beside it: look, then it is gone, no blow needed; an unbroken one on his tile heals him 2 a turn; found crypt: he is back at full strength | the Host |
 | 14 The Guards Who Will Not Lie Down | all leave by the stair | room stair; 3 zombies lie apart | every skull tile brings a zombie as well; no experience for them, and they come back | - |
 | 15 Half a Sword | bring the sword back to the start | room the brother's crypt | the first surge we spend calls Kasper onto that hero's tile. The sword may be taken along to 12 | Kasper |
 | 16 Oskar's Brother | beat the Forester | Oskar must be there; wolf's den and chapel as tiles 9 to 15; silver knife in the chapel | every skull tile costs Oskar 1; when he falls he gets up once for free and from then on turns wolf at every skull tile until his next turn; a bite below half hit points infects. Lost also when all are infected | the Forester |
@@ -365,7 +365,7 @@ Each part is shippable: a panel stays flat on the map until its first part passe
 
 ## 8. Not found, and what we do about it
 1. Walls, arrow colour and skull of each single tile, all boxes: we draw our own; share of black arrows as in box A until somebody counts photographs.
-2. B: contents of the coffins and of the reaction tokens (ours in 5d). F: numbers of one of the Twins, of Iron and of the Teacher.
+2. B: five of the ten coffins and the reaction tokens (ours in 5d). F: numbers of one of the Twins, of Iron and of the Teacher.
 3. Extra adventures for C to G; any box after 2021.
 4. Numbers in D to F come from the index; its card counts differ from the books in places (F monsters 53 against 49, E traps 17 against 12, because adventure cards are listed with them). The book wins.
 5. Before each slice: count our data against the table in 1a, as `count.js` does for box A.
