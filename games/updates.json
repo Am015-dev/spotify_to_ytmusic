@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-23",
+  "game": "hoardbreakers",
+  "title": "Rare guests and new adventures",
+  "items": [
+   "Heroes against monsters, card by card",
+   "The second box, Duskholm, with 13 stops",
+   "Told roads with a story",
+   "Rare guests can join",
+   "Three adventures for both boxes",
+   "You choose in a tie"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "perch-and-plume",
   "title": "Moving eggs works again",
   "items": [
@@ -236,17 +250,6 @@
    "The rival plays on its own",
    "Echo cards",
    "A told journey: Eleven Rooms"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "hoardbreakers",
-  "title": "New on the shelf",
-  "items": [
-   "Heroes against monsters, card by card",
-   "The second box, Duskholm, with 13 stops",
-   "Told roads with a story"
   ],
   "check": ""
  },
