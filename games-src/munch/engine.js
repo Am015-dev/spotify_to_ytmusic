@@ -178,7 +178,7 @@ const HERO_NAMES=['Pip','Morwen','Grub','Tansy','Bodkin','Wrenna'];
 // ---- levels and victory [R §12] ----
 function gainLv(p,n,why,canWin){if(n<=0||p.dead)return 0;if(dn('kill')&&!canWin&&why!=='helping'){lg(p.i,`${dunNow().n}: levels only from killing monsters.`);return 0}const cap=canWin?R.WIN:R.CAPL;const before=p.lvl;p.lvl=Math.max(before,Math.min(cap,p.lvl+n));const got=p.lvl-before;if(got>0){p.st.levels+=got;fx('lvl',p.i)}
   if(got<n&&!canWin&&p.lvl===R.CAPL)lg(p.i,`${p.nm} stays at level ${R.CAPL}. ${ep()?'The last two levels need':'The last level needs'} a monster kill.`);
-  if(p.lvl>=R.WIN&&!G.winner){G.winner='P'+(p.i+1);G.winText=`${p.nm} reaches level ${R.WIN} by ${why}!`;lg(p.i,G.winText);fx('win',p.i)}return got}
+  if(got>0&&p.lvl>=R.WIN&&!G.winner){G.winner='P'+(p.i+1);G.winText=`${p.nm} reaches level ${R.WIN} by ${why}!`;lg(p.i,G.winText);fx('win',p.i)}return got}
 function loseLv(p,n){const b=p.lvl;p.lvl=Math.max(1,p.lvl-n);return b-p.lvl}
 // ---- choices: anything a player must decide mid-effect becomes G.q (humans answer through validMoves, the AI through aiPick) ----
 function choose(who,why,opts,cont,text){if(!opts.length){resume(cont,null);return}
@@ -195,7 +195,7 @@ function itemPool(p,what){let es=p.eq.filter(e=>e.to==null);
   case 'headW':case 'footW':case 'armorW':es=es.filter(e=>e.on&&cd(e.id).slot===what.slice(0,-1));break;
   case 'big':es=es.filter(e=>cd(e.id).big);break;case 'small':es=es.filter(e=>!cd(e.id).big);break;
   case 'hands':es=es.filter(e=>cd(e.id).hands);break;
-  case 'below':es=es.filter(e=>cd(e.id).slot==='foot'||tagged(e.id,'below'));break;
+  case 'below':es=es.filter(e=>e.on&&(cd(e.id).slot==='foot'||tagged(e.id,'below')));break;
   case 'best':{const bb=e=>e.on?fullB(p,e.id):-1;const m=Math.max(-1,...es.map(bb));es=m<0?[]:es.filter(e=>bb(e)===m);break}}
   return es.map(e=>e.id)}
 function loseCard(p,id,why){const i=p.eq.findIndex(e=>e.id===id);if(i>=0){const e=p.eq[i];p.eq.splice(i,1);kidsGo(p,id);if(e.cheat!=null)discard(e.cheat);
@@ -424,7 +424,7 @@ function reopen(){const cb=G.cb;if(!cb)return;
   if(cb.forced&&cb.help>=0&&P(cb.who).lvl+fightLv(cb)>=R.WIN){lg(cb.help,`This fight is for the win: ${P(cb.help).nm} may not be forced and steps back.`);cb.help=-1;cb.offer=0;cb.forced=false}cb.stage='act';cb.oi=0}
 function endCombat(){const cb=G.cb;if(!cb)return;
   for(const m of cb.mons){discard(m.id);m.enh.forEach(discard)}for(const o of cb.os)discard(o.id);for(const k of cb.killed){discard(k.id);k.enh.forEach(discard)}
-  for(const f of fighters(cb)){f.sexPen=false;const mi=f.curse.findIndex(id=>cd(id).pers&&cd(id).pers.once);if(mi>=0)discard(f.curse.splice(mi,1)[0])}
+  for(const f of fighters(cb)){f.sexPen=false;for(const id of f.curse.slice()){const q=cd(id).pers||{};if(q.once&&(!q.run||(cb.runs||[]).some(r=>r.w===f.i))){f.curse.splice(f.curse.indexOf(id),1);discard(id)}}}   // 'the next time you run' waits for a run
   const lv=fighters(cb).map(f=>({i:f.i,d:f.lvl-((cb.lv0||{})[f.i]!=null?cb.lv0[f.i]:f.lvl)}));
   G.out={turn:G.turn,who:cb.who,help:cb.help,won:!!cb.won,lv:cb.wonLv||0,tr:cb.wonTr||0,mons:cb.mons.map(m=>mdef(m).n).concat(cb.killed.map(k=>k.def.n)),mlvl:Math.max(0,...cb.mons.map(m=>mdef(m).lvl||0),...cb.killed.map(k=>k.def.lvl||0)),runs:(cb.runs||[]).map(r=>({w:r.w,ok:!!r.ok})),lost:lv,dead:fighters(cb).filter(f=>f.dead).map(f=>f.i),stolen:!!cb.transfer};
   const tr=cb.transfer||cb.loot&&cb.who===G.active;G.cb=null;G.phase=tr?'after':'post';if(cb.transfer)G.fought=false;G.afterFight=true}

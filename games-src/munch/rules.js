@@ -5,12 +5,16 @@ const back=k=>()=>cardBack(k),H=(k,a)=>()=>HP[k](a),coin=n=>()=>HP.coin(String(n
 // the worked example: a real fight with real cards
 const exFight=()=>{const one=(k,t)=>`<span style="display:grid;justify-items:center;gap:4px;width:74px"><span style="width:74px;height:74px">${art(k)().replace('<img','<img style="width:74px;height:74px;object-fit:contain"')}</span><span style="font-size:13px;font-weight:700;text-align:center;line-height:1.2">${t}</span></span>`;
   return `<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:8px;padding:10px">${one('stompy','Stompy Boots +2')}${one('bucket','Brave Bucket +1')}${one('fizz','Doom Potion +5')}<b style="align-self:center">vs</b>${one('troll','Forum Troll, level 10')}</div>`};
+// the book follows the switches: at the table those of the running game, on the title those that are on now. x('ab') = with set a or b; sets b, c and d hold races and classes of the sets before them
+const ON=()=>typeof G!=='undefined'&&G?G.ex||{}:DEFEX,x=k=>()=>k.split('').some(e=>ON()[e==='z'?'ep':e]),no=k=>()=>!x(k)(),w=(on,...b)=>Object.assign(b,{on});
 const PAGES=[
  {id:'win',size:[88,88],title:'How you win',blocks:[
-  ['row',coin(10),'Reach level 10','Be the first hero there.'],
-  ['row',art('troll'),'Kill for the last level','You can only gain level 10 by killing a monster. A few special cards are exceptions.'],
-  ['row',art('favor'),'Heavenly Favor','It may also give Clerics the last level.'],
-  ['line','Selling items and go-up-a-level cards stop at level 9.']]},
+  w(no('z'),'row',coin(10),'Reach level 10','Be the first hero there.'),
+  w(no('z'),'row',art('troll'),'Kill for the last level','You can only gain level 10 by killing a monster. A few special cards are exceptions.'),
+  w(no('z'),'row',art('favor'),'Heavenly Favor','It may also give Clerics the last level.'),
+  w(no('z'),'line','Selling items and go-up-a-level cards stop at level 9.'),
+  w(x('z'),'row',coin(20),'Reach level 20','Be the first hero there. See [[epic|Beyond Level Ten]].'),
+  w(x('z'),'row',art('troll'),'Kill for the last two levels','You can only gain levels 19 and 20 by killing a monster. Selling and cards stop at level 18.')]},
  {id:'pieces',title:'The pieces',blocks:[
   ['row',coin(3),'Gold coin','A hero’s level.'],
   ['row',sh(5),'Blue shield','A hero’s strength, or what an item adds to it.'],
@@ -28,7 +32,7 @@ const PAGES=[
  {id:'ready',size:[88,88],title:'Get ready',blocks:[
   ['row',art('elf'),'Play cards','Play races, classes and items from your hand.'],
   ['row',art('stompy'),'Change what you wear','Only on your own turn, outside a fight.'],
-  ['row',H('coin','1000'),'Sell items','Items worth 1,000 gold in one go buy one level. No change is given. Never to level 10.'],
+  ['row',H('coin','1000'),'Sell items','Items worth 1,000 gold in one go buy one level. No change is given. Never to the winning level.'],
   ['row',H('gift'),'Trade','Swap or give an item on the table: tap <b>Trade</b>. Rivals can say no. It also works on their turn, outside a fight.'],
   ['note','Then tap <b>Kick open the door</b>.']]},
  {id:'door',size:[88,88],title:'Kick open the door',blocks:[
@@ -103,62 +107,63 @@ const PAGES=[
   ['row',back('tr'),'4 treasure cards','Dealt to each hero.'],
   ['line','Before the first turn you may play any races, classes and items from your hand. Then tap <b>Ready</b>.'],
   ['note','3 to 6 heroes. Choose computer skill and expansions under <b>Play</b>.']]},
- {id:'exp',title:'Expansions',blocks:[
+ {id:'exp',on:x('abcde'),title:'Expansions',blocks:[
   ['line','Each one is a switch under Play. Their cards carry a coloured letter.'],
-  ['table',[['Expansion','Letter','Brings'],['Orcs at the Door','O','[[orc|Orcs]], monsters, items'],['Songs and Small Folk','S','[[orc|Gnomes, Bards]]'],['Saddle Up','U','[[ride|Steeds, hirelings]]'],['Wild Things','W','[[ride|Rangers]], steeds'],['Shifting Cellars','C','[[dungeon|Dungeons, portals]]']]],
+  ['table',[['Expansion','Letter','Brings']].concat([w(x('a'),'Orcs at the Door','O','[[orc|Orcs]], monsters, items'),w(x('b'),'Songs and Small Folk','S','[[orc|Gnomes, Bards]]'),w(x('c'),'Saddle Up','U','[[ride|Steeds, hirelings]]'),w(x('d'),'Wild Things','W','[[ride|Rangers]], steeds'),w(x('e'),'Shifting Cellars','C','[[dungeon|Dungeons, portals]]')])],
   ['line','With a switch on, every hero starts with at least one new door card. The first doors (two for each hero) hold new cards from every expansion that is on.'],
   ['note','Rivals get the same deal. After that the deck is an ordinary shuffle.']]},
- {id:'orc',size:[88,88],title:'Orc, Gnome and Bard',blocks:[
+ {id:'orc',on:x('abcd'),size:[88,88],title:'Added races and classes',blocks:[
   ['row',art('orc'),'Orc (O)','When a curse hits you, you may lose a level instead, but not at level 1. Beat a monster alone by more than 10 for one extra level.'],
-  ['row',art('gnome'),'Gnome (S)','Alone in a fight, play a monster from your hand as an illusion and add its level. Items starting with G or N give +1. Monsters take you for a Halfling. The Sniffer never catches you.'],
-  ['row',art('bard'),'Bard (S)','See [[bard|the Bard’s song]].']]},
- {id:'bard',size:[88,88],title:'The Bard',blocks:[
+  w(x('bcd'),'row',art('gnome'),'Gnome (S)','Alone in a fight, play a monster from your hand as an illusion and add its level. Items starting with G or N give +1. Monsters take you for a Halfling. The Sniffer never catches you.'),
+  w(x('bc'),'row',art('bard'),'Bard (S)','See [[bard|the Bard’s song]].')]},
+ {id:'bard',on:x('bc'),size:[88,88],title:'The Bard',blocks:[
   ['row',art('bard'),'Charm a helper','In your own fight, discard a card and pick a rival. Both roll. Roll higher and they must help for free, but never for the winning level.'],
   ['row',H('chest'),'Lucky treasure','When you win on your turn, draw 1 extra treasure, then throw one back.']]},
- {id:'ride',size:[88,88],title:'Steeds, hirelings, Ranger',blocks:[
+ {id:'ride',on:x('cd'),size:[88,88],title:'Steeds and hirelings',blocks:[
   ['row',def(c=>c.steed)?()=>svgArt(def(c=>c.steed),def(c=>c.steed).k):H('run'),'Steeds (U, W)','One each. A Big item that carries itself. Its run bonus replaces yours. Behind a door you may fight it instead: level twice its bonus, 1 level, 1 treasure.'],
   ['row',art('porter'),'Hirelings (U, W)','One each, played any time. Lose a fight, and one can take the fall: you get away. Some [[hire|hold an item]].'],
-  ['row',art('ranger'),'Ranger (W)','Discard as many cards as a monster has treasures. It becomes your steed, with that bonus. No level, no treasure.']]},
- {id:'hire',size:[88,88],title:'More on hirelings and steeds',blocks:[
+  w(x('d'),'row',art('ranger'),'Ranger (W)','Discard as many cards as a monster has treasures. It becomes your steed, with that bonus. No level, no treasure.')]},
+ {id:'hire',on:x('cd'),size:[88,88],title:'More on hirelings and steeds',blocks:[
   ['row',art('xc-guide'),'They hold an item','Some hold one item that their own race or class may use. It counts for you and leaves with them. If they are fired, you keep it.'],
   ['row',art('horde'),'Monsters see them','A plus or minus against a race, class or sex also counts for your hireling. Send him away and it stops. A Mishap ignores him.'],
   ['row',art('loophole'),'Loophole','It may also give you a second steed or hireling, or let a hireling hold a forbidden item. Never the Budget Goblin.']]},
- {id:'dungeon',title:'Boosters and dungeons',blocks:[
-  ['heading','Boosters (O, S, U, W)'],
-  ['line','Fix one to an item you have in play, or to the steed you ride. It stays there for good and is sold, stolen, looted or lost with it.'],
-  ['heading','Dungeons (C)'],
+ {id:'boost',on:x('abcd'),title:'Boosters',blocks:[
+  w(x('abcd'),'line','Fix one to an item you have in play. It stays there for good and is sold, stolen, looted or lost with it.'),
+  w(x('cd'),'line','Some go on the steed you ride, in the same way.'),
+  w(x('ad'),'heading','Lasting curses (O, W)'),
+  w(x('ad'),'line','A few curses stay on you. The Ring of Undoing takes them off.')]},
+ {id:'dungeon',on:x('e'),title:'Dungeons and portals',blocks:[
   ['line','The big card beside the door is a rule for everybody.'],
   ['line','A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight.'],
   ['line','Some portals open a second dungeon beside the first. All open ones count. Where two say different things, the newer one wins.'],
-  ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.'],
-  ['heading','Lasting curses (O, W)'],
-  ['line','A few curses stay on you. The Ring of Undoing or A Small Blessing takes them off.']]},
- {id:'epic',title:'Beyond Level Ten',blocks:[
+  ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.']]},
+ {id:'epic',on:x('z'),title:'Beyond Level Ten',blocks:[
   ['line','A switch of its own under Play, off at first. Play to <b>level 20</b>. Level 10 needs no kill, levels 19 and 20 do.'],
   ['step','From level 10 on you kick open <b>two doors</b>.'],
   ['step','Curses first, then all other cards. A class or race may be played at once.'],
   ['step','Then the monsters, all together. A boost goes on the monster.'],
   ['line','From level 10 on your race and class can do more: [[epic1|races]], [[epic2|classes]]. Fall below 10 and it is gone.'],
-  ['line','Your steed carries one more Big item.']]},
- {id:'epic1',size:[88,88],title:'Epic races',blocks:[
+  w(x('cd'),'line','Your steed carries one more Big item.')]},
+ {id:'epic1',on:x('z'),size:[88,88],title:'Epic races',blocks:[
   ['row',H('hero'),'Human','Keep a monster of level 5 or less as a pet instead of fighting it. Use it once: its level for a hero, or as a guest monster.'],
   ['row',art('elf'),'Elf','Two arrows a turn into a fight of others: pay a card, -2 for either side.'],
   ['row',art('dwarf'),'Dwarf','No hand limit.'],
   ['row',art('halfling'),'Halfling','Two items a turn for double.'],
-  ['row',art('orc'),'Orc (O)','Eat a monster of level 1. It counts as a kill.'],
-  ['row',art('gnome'),'Gnome (S)','Two treasures when you get away from a fight.']]},
- {id:'epic2',size:[88,88],title:'Epic classes',blocks:[
+  w(x('abcd'),'row',art('orc'),'Orc (O)','Eat a monster of level 1. It counts as a kill.'),
+  w(x('bcd'),'row',art('gnome'),'Gnome (S)','Two treasures when you get away from a fight.')]},
+ {id:'epic2',on:x('z'),size:[88,88],title:'Epic classes',blocks:[
   ['row',art('warrior'),'Warrior','Two-handed things need one hand. Two Big items.'],
   ['row',art('wizard'),'Wizard','Pay a card and roll to outrun a curse, again and again.'],
   ['row',art('thief'),'Thief','Once on your turn: pay a card, take a random card from a rival’s hand. No roll.'],
   ['row',art('cleric'),'Cleric','Any time: two cards from hand or table for the top treasure.'],
-  ['row',art('bard'),'Bard (S)','Draw 2 extra treasures, then throw 2 back.'],
-  ['row',art('ranger'),'Ranger (W)','A monster is thrown away? Give up your whole hand (3 cards or more) and ride it.']]},
+  w(x('bc'),'row',art('bard'),'Bard (S)','Draw 2 extra treasures, then throw 2 back.'),
+  w(x('d'),'row',art('ranger'),'Ranger (W)','A monster is thrown away? Give up your whole hand (3 cards or more) and ride it.')]},
  {id:'about',title:'About this version',blocks:[
   ['line','Names, card texts and art are our own. The rules follow the card game it is based on.'],
-  ['line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'],
+  w(x('abcde'),'line','Expansion rules follow the public rule sheets. Many expansion card numbers are our own.'),
   ['line','Out of turn you play in set moments: fights, and before a rival kicks the door.'],
-  ['line','Left out: listening at the door, shared victory, and heroes who are in two different dungeons.']]}];
-GXR.init({key:'doorkick-dungeon',title:'How to play',pages:PAGES,drawer:'dkRules',opens:'[data-a="rules"]',onClose:()=>schedule(),
+  ['line','Left out: listening at the door and shared victory.'],
+  w(x('e'),'line','Also left out: heroes who are in two different dungeons.')]}];
+GXR.init({key:'doorkick-dungeon',title:'How to play',pages:()=>PAGES.filter(p=>!p.on||p.on()).map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.on||b.on()).map(b=>b[0]==='table'?['table',b[1].filter(r=>!r.on||r.on())]:b)})),drawer:'dkRules',opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f8f0dc',ink:'#2a1a0a',soft:'#553d22',line:'#d8c49a',head:'#3a2210',headInk:'#fbf1d2',go:'#7a1f31',goInk:'#fff6dc',tile:'#efe0bd'}});
 })();
