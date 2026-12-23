@@ -680,15 +680,15 @@ var WHT = (function () {
     if (P.dock) return P.prompt;
     if (k === 'keep') return P.keepWhy || (P.primary ? 'Keep the marked cards, or choose your own' : 'Pick your starting cards, then tap Keep');
     var fish = G.sets && G.sets.sea && p.hand.some(function (c) { return C[c] && C[c].set === 'sea' && !C[c].std && C[c].type === 'animal' && C[c].cat.indexOf('sea') >= 0; }), nw = '';
-    if (k === 'turn' && !U.act && fish && !P.xpick && !peek) nw = newKind(G, 'tank', 'sea1', 'Pick a card. Sea animals need a tank beside water');
+    if (k === 'turn' && !U.act && fish && !P.xpick && !peek) nw = newKind(G, 'tank', 'sea1', 'Pick an action. Sea animals need a tank');
     if (k === 'build' && !U.bld && fish) nw = newKind(G, 'tankb', 'sea1', 'Pick a tank for sea animals, or a pen');
     if (k === 'assoc' && G.schools) nw = newKind(G, 'school', 'sea2', 'Pick a task. New: a school brings an animal icon');
     if (!nw) nw = WH_PUI.caption(G, P, t, H, function (key, page, text) { return newKind(G, key, page, text); });
     if (nw) return nw;
     if (k === 'turn' && !U.act) {
-      if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Pick a card: this is your last turn';
-      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Pick a card: Sponsors can take money' : 'Pick a card: its number is its strength'; }
-      if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card: its number is its strength';
+      if (G.endLeft >= 0 && G.endBy != null && !P.xpick && !G.solo) return 'Pick an action: this is your last turn';
+      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Pick an action: Sponsors can take money' : 'Pick an action: its number is its strength'; }
+      if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick an action: its number is its strength';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
       if (a === 'build') return an ? 'Pick Build: your animal needs a pen' : 'Pick Build: animals need a pen first';

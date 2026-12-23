@@ -469,7 +469,7 @@
    "mine": "(S.auto(),S.G.cur===0)",
    "legal": "WM.moves(S.G)",
    "rival": "WM.AI.choose(S.G,level)",
-   "hint": "WM.AI.choose(S.G,'normal')",
+   "hint": "var G=S.G,s=G.seats[0],a=s.acorns,p;if(G.stage!=='pick')return WM.AI.choose(G,'normal');s.acorns=0;try{p=WM.AI.plan(G,'normal')}finally{s.acorns=a}G._plan=p;return p.pick",
    "apply": "WM.apply(S.G,m);S.auto();return 0",
    "over": "!!S.G.over",
    "won": "S.G.winner===0"

@@ -517,13 +517,13 @@ function lineText(pv) {
   var A = G.hold && G.hold.tok && WM.ANI_NAME[G.hold.tok];
   if (G.stage === 'key') return o('Choose a keystone to start with', 'You lay it next to your valley.');
   if (G.stage === 'row') return UI.rswap ? o('Tap two animals to swap them', 'It costs an acorn.') : o('Lay an own pair?', s.row.length + ' left, ' + (G.turns - s.done) + ' chances.');
-  if (G.hold && G.hold.first) return UI.ghost ? o('Place it here') : o('Lay your extra keystone', xNew('key', 'New: with waymarks everybody adds one first.', 'x-way') || 'It touches your valley.');
+  if (G.hold && G.hold.first) return UI.ghost ? o('Place it here') : o('Tap a spot for your extra keystone', xNew('key', 'New: with waymarks everybody adds one first.', 'x-way') || 'It touches your valley.');
   if (wayPend()) return o('Set a waymark here?', xNew('way', 'New: its card scores at the end. One per land.', 'x-way') || 'Take its card. This tile then takes no animal.');
   if (G.stage === 'pick') return UI.wipe ? o('Tap the animals to replace') : UI.free ? o(UI.free.ti == null ? 'Tap any tile' : 'Now tap any animal', 'The acorn joins any two.') : UI.acornMenu ? o('Spend an acorn') : o('Take a tile and its animal', UI.last && !L0 ? UI.last.said.join(' ') : '');
   if (hint && UI.negT && (G.stage === 'tok' || UI.ghost)) var neg = 'The \u2212' + Math.abs(UI.negT.d) + ' spot: ' + pvNegWhy(UI.negT.parts) + '.';
   var nt = G.stage === 'tile' && xNewTile(G.hold.tile); if (nt) return o(UI.ghost ? 'Place it here' : 'Tap a spot for the tile', nt);
-  if (G.stage === 'tile') return UI.ghost ? o(quickTok() && (ghostTakes() || WM.tokSpots(s.env, G.hold.tok).length) ? 'Place it, or tap a ring for the ' + A : 'Place it here', hint && pv ? pvReason(pv) : '') : o('Tap a spot for the tile', hint ? pv ? pvReason(pv) : 'The number is what it scores there.' : '');
-  return WM.tokSpots(s.env, G.hold.tok).length ? o('Settle the ' + A + ' on a ringed tile', hint && pv ? pvReason(pv) : neg || 'Or skip it: it goes back to the bag.') : o('No tile takes the ' + A, 'It goes back to the bag.');
+  if (G.stage === 'tile') return UI.ghost ? o(quickTok() && (ghostTakes() || WM.tokSpots(s.env, G.hold.tok).length) ? 'Tap Place, or a ringed tile for the ' + A : 'Place it here', hint && pv ? pvReason(pv) : '') : o('Tap a spot for the tile', hint ? pv ? pvReason(pv) : 'The number is what it scores there.' : '');
+  return WM.tokSpots(s.env, G.hold.tok).length ? o('Tap a ringed tile for the ' + A, hint && pv ? pvReason(pv) : neg || 'Or skip it: it goes back to the bag.') : o('No tile takes the ' + A, 'It goes back to the bag.');
 }
 function renderLine(pv) { if (!G) return; UI.xpage = null; var t = lineText(pv), l = $('#line'); l.innerHTML = '<div class="lt"><b>' + esc(t.b) + '</b>' + (t.s ? '<span>' + esc(t.s) + '</span>' : '') + '</div>' + (UI.xpage ? '<button type="button" class="ab xr" data-gxr-open="' + UI.xpage + '">Rule</button>' : ''); l.classList.toggle('xn', !!UI.xpage); l.classList.toggle('more', l.firstChild.scrollHeight > l.firstChild.clientHeight + 1); }
 // a cut line opens in full on a tap; the next tap anywhere closes it

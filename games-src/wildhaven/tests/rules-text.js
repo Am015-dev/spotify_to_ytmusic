@@ -56,5 +56,5 @@ row('lesson: conservation above 10 scores 3', LESSONS, /Conservation above (10) 
 row('lesson: projects need strength 5', LESSONS, /[Pp]rojects need strength (5)/, m => eqv(D.taskCost.proj, +m[1], 'project task cost'));
 row('lesson: a sponsor needs strength >= level', LESSONS, /[Aa] sponsor needs strength at least its level/, () => true);
 row('lesson: Cards in slot 5 can take a display card', LESSONS, /slot (5) it can take a display card/, m => { const G = g2(); T.setSlot(G, 0, 'cards', +m[1]); T.mv(G, { t: 'act', a: 'cards', x: 0 }); return WH.legal(G).some(x => x.t === 'snap') || 'no snap at strength 5: ' + WH.legal(G).map(x => x.t); });
-row('table sentence names the step', src('table.js'), /Pick a card: its number is its strength/, () => true);
+row('table sentence names the step', src('table.js'), /Pick an action: its number is its strength/, () => true);
 console.log(`${n} statements checked against the engine: ${fail ? 'RULES-TEXT FAIL (' + fail + ')' : 'RULES-TEXT PASS'}`); process.exit(fail ? 1 : 0);
