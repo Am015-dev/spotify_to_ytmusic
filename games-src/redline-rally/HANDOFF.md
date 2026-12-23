@@ -1,7 +1,9 @@
 # Redline Rally HANDOFF (race day, 22 Dec 2026)
 ## 22 Dec, evening: the real race is the default (read rules-notes.md first)
-- Play = Red Canyon, 69 spaces, 2 laps, 3 normal rivals, grid behind the line. First game = the same circuit in four parts, the last is the 1 lap race. Settings are kept in rr_set4; of the old rr_set3 only the pace and the full race's choices are read. A short practice circuit is never kept as the default.
-- Turn: reveal and move, ONE reaction step (fullAsk: cool, boost, 1 further, last car's cooling, any order, Done), slipstream if possible, corners, discard, draw. The line above the dashboard (situation()) gives facts only: speed, limit crossed and its price, or the next limit and how far, heat left. No odds, no suggestion.
+- Play = Red Canyon, 69 spaces, 2 laps, 3 normal rivals, grid behind the line. First game = ONE race of 1 lap with the whole table and three easy rivals; flags on the way part it in four (first.js, toStage()), nothing is hidden or restarted. Settings are kept in rr_set4; of the old rr_set3 only the pace and the full race's choices are read. A short practice circuit is never kept as the default.
+- Turn: reveal and move, ONE reaction step (fullAsk: cool, boost, 1 further, last car's cooling, any order; Finish with keep cards or change cards, so no empty discard question), slipstream if possible, corners, discard, draw. The line above the dashboard (situation()) gives facts only: speed, limit crossed and its price, or the next limit and how far, heat left. No odds, no suggestion.
+- Laptop dashboard: engine, dial, laid cards, gear stick, hand. #line stands above stick and hand: Ready or the row of choices (#react), then the text, verb first (choices() in full.js). On the phone Ready stays in the mat.
+- Full race: corners carry letters (cornerName()), pages and event texts use the same ones.
 - Rivals: one after the other from the front, each step shown (rivalSteps in play.js); those that change nothing for me are shorter and do not move the phone's view.
 - Side by side: car.spot 0 = inside = ahead (park() in engine.js).
 - Strength is only in AIP (ai.js). Measure with `node sim-race.js check`. Never change a rule for it.
@@ -15,7 +17,7 @@ Files in src/
 - art.js: card pictures (SVG symbols), drivers' faces with moods, speedometer, the wooden dashboard.
 - table.js: cards, my cockpit, rivals at the edge, camera, signs, notes, ghost. Draws from UI.vis.
 - play.js: the round. planFor -> drawPlan -> commit -> startRound ("Reveal!") -> driveResolve -> playEvents -> planFor. My choices after the move: fullAsk() in full.js.
-- first.js: the first game in four parts. title.js: title (the grid of the circuit), race choice, menu, rules, podium, championship.
+- first.js: the words of the first game and its flags. title.js: title (the grid of the circuit), race choice, menu, rules, podium, championship.
 - engine.js, ai.js, track.js, data.js: rules, no drawing. head.html: one look for both sizes, --cw (card width) drives the cockpit.
 
 Know this
