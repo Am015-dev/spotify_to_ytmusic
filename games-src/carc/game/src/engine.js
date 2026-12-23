@@ -24,6 +24,13 @@ const brKind=(t,a)=>BRV[t+'~'+a+(TT[t].gar&&!G.ex.abb?'n':'')];
 const TSEG=TT.map((_,t)=>tileSegs(t));
 // local lookup: which town/road segment owns a side, which field owns a half-edge
 const SIDESEG=TT.map((d,t)=>{const o=[-1,-1,-1,-1];TSEG[t].forEach((s,i)=>{if(s.ty==='C'||s.ty==='R')for(const e of s.e)o[e]=i});return o});
+// split sides (the hills box, switch ex.hi): a side listed by two town segments; SIDESEG2[t][side] = the second owner, -1 otherwise
+// split:1 (HI_CcSp_v): side 1 belongs to town segments 0 and 1; segment 1 lists only side 2
+const SIDESEG2=TT.map((d,t)=>{const o=[-1,-1,-1,-1];if(d.split===1)o[1]=1;return o});
+// the segments (global, from the tile's first segment s0) that own the tile-local side l
+const sideOwn=(t,s0,l)=>{const o=[];if(SIDESEG[t][l]>=0)o.push(s0+SIDESEG[t][l]);if(SIDESEG2[t][l]>=0)o.push(s0+SIDESEG2[t][l]);return o};
+// the tile-local sides of local segment i (a split side counts for its second owner too)
+const sidesOf=(t,i)=>{const l=TSEG[t][i].e.slice();SIDESEG2[t].forEach((o,side)=>{if(o===i)l.push(side)});return l};
 const HALFSEG=TT.map((d,t)=>{const o=Array(8).fill(-1);TSEG[t].forEach((s,i)=>{if(s.ty==='F')for(const h of s.h)o[h]=i});return o});
 const edgeT=(t,r,s)=>TT[t].e[(s-r+4)%4];
 const isRiver=t=>TT[t].V.length>0;
@@ -33,7 +40,7 @@ const ring=t=>TT[t].mon||(TT[t].gar&&G.ex.abb);   // a tile that waits for eight
 const FIGN={f:'follower',big:'champion',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary'};
 const ROLE={C:'follower',R:'follower',M:'follower',F:'farmer',G:'abbot'};
 const FEAT={C:'town',R:'road',M:'priory',F:'field',G:'garden'};
-const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys',sp:'Bridges'};
+const SETN={base:'Base game',river:'River',ic:'Taverns',tb:'Merchants',abb:'Abbots',wy:'Wyrm',kr:'Crown',tw:'Towers',ab:'Abbeys',sp:'Bridges',hi:'Hills'};
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
 // ---------- setup ----------
@@ -44,7 +51,8 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
-  if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null}   // the bazaar auction (switch ex.sp): see startBazaar
+  if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
+  if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
   const brN=np<=4?3:2;if(ex.sp){G.brTotal=brN*np;G.keeps=[];G.keepTotal=brN*np}   // bridge supply: each seat has brN bridges and brN keeps; G.keeps holds the keeps built
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
@@ -69,14 +77,14 @@ function exList(){const l=Object.keys(G.ex).filter(k=>G.ex[k]).map(k=>SETN[k]);r
 function find(a){let r=a;while(G.par[r]!==r)r=G.par[r];while(G.par[a]!==r){const n=G.par[a];G.par[a]=r;a=n}return r}
 function segWorld(t,r,i){const s=TSEG[t][i];return s.e?s.e.map(e=>(e+r)%4):null}
 function initFd(t,r,i,x,y){const s=TSEG[t][i],k=key(x,y);
-  if(s.ty==='C'){const g={wine:0,grain:0,cloth:0};if(s.g)g[s.g]++;return {ty:'C',tiles:[k],oe:segWorld(t,r,i).map(e=>k+','+e),pen:s.p,gd:g,cat:s.cat,done:0}}
+  if(s.ty==='C'){const g={wine:0,grain:0,cloth:0};if(s.g)g[s.g]++;return {ty:'C',tiles:[k],oe:sidesOf(t,i).map(e=>k+','+((e+r)%4)),pen:s.p,gd:g,cat:s.cat,done:0}}
   if(s.ty==='R')return {ty:'R',tiles:[k],oe:segWorld(t,r,i).map(e=>k+','+e),inn:s.inn,done:0};
   if(s.ty==='F')return {ty:'F',tiles:[k],ct:[]};
   return {ty:s.ty,x,y,done:0}}
 function merge(a,b){const ra=find(a),rb=find(b);if(ra===rb)return ra;const A=G.fd[ra],B=G.fd[rb];
   for(const k of B.tiles)if(!A.tiles.includes(k))A.tiles.push(k);
-  if(A.ty==='C'){A.oe=A.oe.concat(B.oe);A.pen+=B.pen;for(const g of GOODS)A.gd[g]+=B.gd[g];A.cat=A.cat||B.cat}
-  else if(A.ty==='R'){A.oe=A.oe.concat(B.oe);A.inn=A.inn||B.inn}
+  if(A.ty==='C'){A.oe=[...new Set(A.oe.concat(B.oe))];A.pen+=B.pen;for(const g of GOODS)A.gd[g]+=B.gd[g];A.cat=A.cat||B.cat}
+  else if(A.ty==='R'){A.oe=[...new Set(A.oe.concat(B.oe))];A.inn=A.inn||B.inn}
   else if(A.ty==='F')A.ct=A.ct.concat(B.ct);
   delete G.fd[rb];G.par[rb]=ra;return ra}
 function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.order.length};G.order.push(k);delete G.frontier[k];
@@ -87,10 +95,10 @@ function place(t,r,x,y){const k=key(x,y),s0=G.sk.length;G.tiles[k]={t,r,s0,n:G.o
   for(let s=0;s<4;s++){const nk=key(x+DX[s],y+DY[s]),N=G.tiles[nk];if(!N){if(!G.frontier[nk])G.frontier[nk]=1;continue}
     const ty=edgeT(t,r,s);
     // the abbey closes the road or town of the neighbour on that side: its open edge goes, the fields are not merged
-    if(ty==='A'){const i=SIDESEG[N.t][(OPP(s)-N.r+4)%4];if(i>=0){const root=find(N.s0+i);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==nk+','+OPP(s))}}
-    if(ty==='C'||ty==='R'){const a=s0+SIDESEG[t][(s-r+4)%4];
-      if(edgeT(N.t,N.r,OPP(s))==='A'){const root=find(a);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==k+','+s)}   // my road or town meets an abbey: it is closed here
-      else{const b=N.s0+SIDESEG[N.t][(OPP(s)-N.r+4)%4];const root=merge(a,b);const e1=k+','+s,e2=nk+','+OPP(s);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==e1&&e!==e2)}}
+    if(ty==='A'){for(const i of sideOwn(N.t,N.s0,(OPP(s)-N.r+4)%4)){const root=find(i);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==nk+','+OPP(s))}}
+    if(ty==='C'||ty==='R'){const mine=sideOwn(t,s0,(s-r+4)%4);
+      if(edgeT(N.t,N.r,OPP(s))==='A'){for(const a of mine){const root=find(a);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==k+','+s)}}   // my road or town meets an abbey: it is closed here, each owner loses the edge
+      else{const nb=sideOwn(N.t,N.s0,(OPP(s)-N.r+4)%4);for(const b of nb)for(const a of mine)merge(a,b);const root=find(mine[0]);const e1=k+','+s,e2=nk+','+OPP(s);G.fd[root].oe=G.fd[root].oe.filter(e=>e!==e1&&e!==e2)}}
     for(const [hh,nh] of [[2*s,2*OPP(s)+1],[2*s+1,2*OPP(s)]]){const a=HALFSEG[t][(hh-2*r+8)%8],b=HALFSEG[N.t][(nh-2*N.r+8)%8];if(a>=0&&b>=0)merge(s0+a,N.s0+b)}}
   if(G.tow&&TT[t].base&&!G.tow[k])G.tow[k]={h:0,f:null};
   G.stats.placed++}
@@ -281,7 +289,7 @@ function doKeep(m){const c=G.cur,e=c.keepQ[0],r=e.r;
   G.step=null;afterKeeps()}
 // a bridge-box keep: a finished town of exactly two tiles, each side of it a single open edge
 function isHamlet(r){const F=G.fd[r];if(!F||F.ty!=='C'||F.tiles.length!==2)return false;
-  for(let g=0;g<G.par.length;g++){if(find(g)!==r)continue;const s=TSEG[G.tiles[G.sk[g]].t][G.sl[g]];if(s&&s.e.length!==1)return false}
+  for(let g=0;g<G.par.length;g++){if(find(g)!==r)continue;const t=G.tiles[G.sk[g]].t;const s=TSEG[t][G.sl[g]];if(s&&s.e.length!==1)return false;if(SIDESEG2[t].some(x=>x>=0))return false}
   return true}
 // the keep covers the hamlet: its owner pays one keep, the follower he picks stays in the keep, the rest of the town goes home
 function buildKeep(r,p){const c=G.cur,F=G.fd[r],o=P(p);o.kee--;

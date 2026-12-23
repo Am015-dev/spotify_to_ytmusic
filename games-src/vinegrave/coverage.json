@@ -1628,7 +1628,7 @@
    "id": "x5",
    "name": "The second story and two more temples",
    "year": 2023,
-   "switch": "off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together)",
+   "switch": "off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together); The second story (own entry)",
    "items": [
     {
      "what": "Item cards",
@@ -1779,56 +1779,58 @@
      "published": 2,
      "ours": 0,
      "state": "missing",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
     },
     {
      "what": "Story: chapter overview cards (solo and two-player)",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "part",
+     "source": "BOOK",
+     "note": "the six solo cards are in (chapter card on the table); the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
     },
     {
      "what": "Story: rival figures in red",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "the crew uses its grey figures as in the base solo game, as many as it needs"
     },
     {
      "what": "Story: score sheet pad",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Story: fog / tide tile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Story: track reward overlay tiles",
-     "published": null,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "shown in the component picture without a number; chapters 2 and 4 use one each"
+     "published": 2,
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Story: achievement cards (3 per chapter, among the new cards)",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Story: reward cards from the story paths (counted in the story texts, among the new cards)",
      "published": 14,
-     "ours": 0,
-     "state": "missing",
+     "ours": 14,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -2005,16 +2007,16 @@
      "rule": "Standard solo game",
      "change": "story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test G1-G7, C1-C8",
      "source": "BOOK"
     },
     {
      "rule": "Story set-up",
      "change": "set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test G1-G5",
      "source": "BOOK"
     },
     {
@@ -2023,70 +2025,71 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it"
     },
     {
      "rule": "Story: achievements and paths",
-     "change": "3 achievement cards per chapter go on top of your deck when earned; story marks from encounters and achievements are filled on 3 paths; reaching a point gives a card at the bottom of the next chapter deck",
+     "change": "3 task cards per chapter go on top of your deck when earned; story signs from meetings and tasks are marked on 8 paths; reaching a plot point gives a card at the bottom of the next chapter deck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 1m 2i 3i 4l 5h 6n, C2-C5",
      "source": "BOOK"
     },
     {
      "rule": "Story: score and loss",
      "change": "chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test G7 C6 C7",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 1 (near side)",
      "change": "crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 1a-o",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 2 (far side)",
      "change": "each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 2a-k",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 3 (near side)",
      "change": "3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 3a-n",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 4 (far side)",
      "change": "no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 4a-n",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 5 (far side, cascade)",
      "change": "rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 5a-j",
      "source": "BOOK"
     },
     {
      "rule": "Chapter 6 (far side, root)",
      "change": "no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "tale-test 6a-o",
      "source": "BOOK"
     }
    ]

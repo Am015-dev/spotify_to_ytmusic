@@ -83,7 +83,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('cap')||myTurn('pre')||myTurn('cart'))return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep'))return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -111,8 +111,8 @@ function renderTiles(){const w=$('#world');
 function renderGlows(){const w=$('#world');for(const e of w.querySelectorAll('.glow'))e.remove();
   document.getElementById('gp').innerHTML='';
   if(!myTurn('place'))return;const t=G.cur.t;document.getElementById('gp').innerHTML=tileInner(t,UI.rot);
-  for(const g of UI.legal){if(g.r!==UI.rot)continue;const b=document.createElement('button');b.className='glow';b.style.left=g.x*100+'px';b.style.top=g.y*100+'px';b.setAttribute('aria-label',`Place tile here: column ${g.x}, row ${g.y}`);
-    b.dataset.x=g.x;b.dataset.y=g.y;b.innerHTML='<svg viewBox="0 0 100 100"><use href="#gp"/></svg>';
+  for(const g of UI.legal){if(g.r!==UI.rot)continue;    const b=document.createElement('button');b.className='glow'+(g.b?' gbr':'');b.style.left=g.x*100+'px';b.style.top=g.y*100+'px';b.setAttribute('aria-label',`Place tile here: column ${g.x}, row ${g.y}`);
+     b.dataset.x=g.x;b.dataset.y=g.y;b.innerHTML='<svg viewBox="0 0 100 100"><use href="#gp"/></svg>'+(g.b?'<span class="gbrp" aria-hidden="true">'+xpSvg('bridge')+'</span>':'');
     if(UI.hint&&UI.hint.x===g.x&&UI.hint.y===g.y&&UI.hint.r===UI.rot)b.classList.add('hintspot');if(UI.sel&&UI.sel.x===g.x&&UI.sel.y===g.y)b.classList.add('sel');
     try{const pv=prevCalc(g.x,g.y,UI.rot);if(pv.badge&&hintsOn()){b.insertAdjacentHTML('beforeend',`<span class="pvb ${pv.kind||''}">${esc(pv.badge)}</span>`);b._rk=pvRank(pv)}}catch(e){}
     const gx=g.x,gy=g.y;b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&hintsOn())pvShow(b,gx,gy)});b.addEventListener('pointerdown',()=>{if(hintsOn())pvShow(b,gx,gy)});
@@ -163,8 +163,8 @@ function renderMeeples(){const live={};
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
   for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
-  UI.figs=[];if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM=figMoves(p),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
-  {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK));
+  UI.figs=[];keepSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM=figMoves(p),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
+  {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK));
     if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
   const moves=all.filter(m=>m.k===UI.figK);
   const byL={};for(const m of moves)(byL[m.l]=byL[m.l]||[]).push(m);
@@ -174,7 +174,7 @@ function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.c
     ms.forEach((m,i)=>{const b=document.createElement('button');b.className='fglow'+(TSEG[T.t][+l].ty==='F'&&m.k!=='pig'?' lie':'');b.style.setProperty('--c',PCOL[p]);b.innerHTML=pcHtml(FIGICON[m.k],p);
       b.setAttribute('aria-label',`Place ${FIGN[m.k]} here`);{let nm='';try{nm=hintsOn()?prevFig(l):(FEATW[G.fd[find(T.s0+ +l)].ty]||'')}catch(e){const sg=TSEG[T.t][+l];nm=sg?FEATW[sg.ty]:''}if(nm&&ms.length===1||nm&&i===0){const lb=document.createElement('span');lb.className='flab';lb.textContent=nm;b.appendChild(lb)}}b.addEventListener('click',()=>onFig(m));
       addOv(b,wx,wy,{dx:ms.length>1?(i-(ms.length-1)/2)*62:0});b._m=m;if(UI.tw&&!UI.sim)b.classList.add('wait');UI.figs.push(b)})}
-  if(ex.length)xpSpots(p);if(UI.figK==='brn')barnSpots(p);
+  if(ex.length)xpSpots(p);if(UI.figK==='brn')barnSpots(p);if(UI.figK==='bridge')bridgeSpots(p);
   clearTimeout(UI.figT);UI.figT=setTimeout(figShow,700);
   if(G.step==='cap'&&myTurn('cap'))capSpots();
   placeOverlay()}
@@ -223,9 +223,10 @@ function renderHand(){const h=$('#hand');
     if(typeof buyChip==='function')buyChip()}
   else if(G.step==='pre'){UI.handKey=null;if(myTurn())preHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='cart'){UI.handKey=null;if(myTurn())cartHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='keep'){UI.handKey=null;if(myTurn())keepHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='wyrm'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='fig'){UI.handKey=null;
-    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb],['reeve',s.may],['cart',s.car]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}${FM.some(m=>m.act==='tower')?`<button type="button" data-k="tower" aria-label="Build a tower floor" aria-pressed="${UI.figK==='tower'}">${xpSvg('tower')}<b>${P(G.cur.p).fl}</b></button>`:''}${FM.some(m=>m.act==='top')?`<button type="button" data-k="top" aria-label="Put a follower on a tower" aria-pressed="${UI.figK==='top'}">${fi('meeple',G.cur.p)}<span style="display:inline-block;width:22px;height:22px">${xpSvg('tower')}</span></button>`:''}${FM.some(m=>m.act==='barn')?`<button type="button" data-k="brn" aria-label="Granary" aria-pressed="${UI.figK==='brn'}">${xpPiece('brn',G.cur.p)}</button>`:''}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
+    if(myTurn()){const ab=abbotOut(G.cur.p),s=P(G.cur.p).sup,FM=figMoves(G.cur.p),can=new Set(FM.filter(m=>m.act==='fig'||m.act==='gate').map(m=>m.k));h.innerHTML=`<div class="supply" aria-label="Your followers left">${[['meeple',s.f],['champ',s.big],['mason',s.bld],['hog',s.pig],['abbot',s.abb],['reeve',s.may],['cart',s.car]].filter(q=>q[1]).map(q=>{const k=Object.keys(FIGICON).find(x=>FIGICON[x]===q[0]);return `<button type="button" data-k="${k}" aria-pressed="${k===UI.figK}" aria-label="${FIGN[k]}, ${q[1]} left"${can.has(k)?'':' disabled'}>${fi(q[0],G.cur.p)}<b>${q[1]}</b></button>`}).join('')||'<em>None left</em>'}${FM.some(m=>m.act==='lady')?`<button type="button" data-k="lady" aria-label="Send a knight home" aria-pressed="${UI.figK==='lady'}">${xpSvg('lady')}</button>`:''}${FM.some(m=>m.act==='spr')?`<button type="button" data-k="spr" aria-label="Call the sprite" aria-pressed="${UI.figK==='spr'}">${xpSvg('sprite')}</button>`:''}${FM.some(m=>m.act==='tower')?`<button type="button" data-k="tower" aria-label="Build a tower floor" aria-pressed="${UI.figK==='tower'}">${xpSvg('tower')}<b>${P(G.cur.p).fl}</b></button>`:''}${FM.some(m=>m.act==='top')?`<button type="button" data-k="top" aria-label="Put a follower on a tower" aria-pressed="${UI.figK==='top'}">${fi('meeple',G.cur.p)}<span style="display:inline-block;width:22px;height:22px">${xpSvg('tower')}</span></button>`:''}${FM.some(m=>m.act==='barn')?`<button type="button" data-k="brn" aria-label="Granary" aria-pressed="${UI.figK==='brn'}">${xpPiece('brn',G.cur.p)}</button>`:''}${FM.some(m=>m.act==='bridge')?`<button type="button" data-k="bridge" aria-label="Bridge, ${P(G.cur.p).brg} left" aria-pressed="${UI.figK==='bridge'}">${xpSvg('bridge')}<b>${P(G.cur.p).brg}</b></button>`:''}</div>${ab!=null?`<button id="habb"><b>Abbot home</b><span>+${nbrCount(G.fd[ab].x,G.fd[ab].y)}</span></button>`:''}<button id="hskip">Skip</button>`;if(ab!=null)$('#habb').addEventListener('click',onAbbot);$('#hskip').addEventListener('click',()=>onSkip());for(const b of h.querySelectorAll('.supply button'))b.addEventListener('click',()=>holdFig(b.dataset.k))}
     else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='cap'){UI.handKey=null;
     if(myTurn()){h.innerHTML='<button id="hskip">Take nobody</button>';$('#hskip').addEventListener('click',()=>performMove({act:'nocap'},sideToAct()))}
@@ -240,7 +241,7 @@ function hookDrag(b){if(!b||b._dg)return;b._dg=1;
     const sz=Math.max(60,Math.min(120,UI.view.s*100));d.gh.style.width=d.gh.style.height=sz+'px';d.gh.style.transform=`translate(${e.clientX-sz/2}px,${e.clientY-sz/2}px)`;
     const g=glowAt(e.clientX,e.clientY);if(g!==d.over){if(d.over)d.over.classList.remove('dragover');if(g){g.classList.add('dragover');buzz(6)}d.over=g}});
   const end=e=>{const d=UI.drag;if(!d||d.id!==e.pointerId)return;UI.drag=null;b.classList.remove('lifted');if(!d.on)return;UI.dragJust=Date.now();if(d.gh)d.gh.remove();if(d.over)d.over.classList.remove('dragover');
-    if(e.type==='pointerup'&&d.over&&myTurn('place')){const x=+d.over.dataset.x,y=+d.over.dataset.y;if(isLegal({act:'place',x,y,r:UI.rot},sideToAct()))placeAt(x,y)}};
+    if(e.type==='pointerup'&&d.over&&myTurn('place')){const x=+d.over.dataset.x,y=+d.over.dataset.y;if(isLegal(placeMove(x,y,UI.rot),sideToAct()))placeAt(x,y)}};
   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)}
 function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   if(UI.why&&myTurn('place')){tn='Not this way';t=UI.why}
@@ -256,7 +257,9 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='wyrm'){tn='The wyrm';t='Step '+(7-G.wyr.mv.left)+' of 6. Tap an arrow.'}
     else if(me&&G.step==='pre')t=validMoves(sideToAct()).some(m=>m.act==='draw')?'Draw a tile, or tap a hole for your abbey.':'Last chance for your abbey.';
     else if(me&&G.step==='cart'){tn='Your cart';t='Tap where the cart goes on.'}
+    else if(me&&G.step==='keep'){tn='Small town';t='Make it a keep, or score it.'}
     else if(me&&G.step==='fig'&&UI.figK==='brn')t='Tap the corner for your granary.';
+    else if(me&&G.step==='fig'&&UI.figK==='bridge')t='Tap a tile for your bridge.';
     else if(me&&G.step==='fig'&&UI.figK==='lady')t='Tap the knight who goes home.';
     else if(me&&G.step==='fig'&&UI.figK==='spr')t='Tap a follower for the sprite.';
     else if(me&&G.step==='fig'&&UI.figK==='tower')t='Tap a base or tower to build on.';
@@ -267,14 +270,15 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else t=c||shortName(p.i)+' is choosing.'}
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
-function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;
-  if(myTurn('place')){UI.legal=legalPlacements(G.cur.t);UI.rots=[...new Set(UI.legal.map(g=>g.r))].sort();UI.hint=null;
+function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;
+  if(myTurn('place')){UI.legal=legalPlacements(G.cur.t);if(G.ex.sp)UI.legal=UI.legal.concat(bridgeLegal());UI.rots=[...new Set(UI.legal.map(g=>g.r))].sort();UI.hint=null;
     const cnt=r=>UI.legal.filter(g=>g.r===r).length;let best=UI.rots[0];for(const r of UI.rots)if(cnt(r)>cnt(best))best=r;UI.rot=best;
     if(hintOn()){try{const plan=aiPlan(G.cur.p,'normal');UI.hint={x:plan.place.x,y:plan.place.y,r:plan.place.r};UI.rot=plan.place.r;UI.hintFig=null}catch(e){UI.hint=null}}
     UI.deg=UI.rot*90;UI.user=false;UI.sel=null;UI.camDue=()=>camAim()}
   else if(myTurn('fig')){UI.legal=[];UI.hintFig=hintOn()?bestFigNow(G.cur.p,'normal'):null;UI.figK='f';if(!UI.user)UI.camDue=figMoves(G.cur.p).some(m=>m.act==='gate')?()=>xpCam():()=>zoomTile(G.cur.k,true)}
   else if(myTurn('pre')){UI.legal=[];UI.camDue=()=>preCam()}
   else if(myTurn('cart')){UI.legal=[];UI.camDue=()=>cartCam()}
+  else if(myTurn('keep')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>keepCam()}
   else if(myTurn('cap')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>capCam()}
   else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
@@ -289,9 +293,9 @@ function refresh(){if(UI.sim||!G)return;const mv=UI.mv,ev=UI.fx.slice(UI.fxSeen)
 function settle(){if(!G.over&&P(sideToAct()).human)UI.step=null;render();save();playFx();if(UI.coach)try{coachTick()}catch(e){console.error(e)}if(G.over)finishUp();else schedAI()}
 // ---------- actions ----------
 function rotate(){if(!myTurn('place')||UI.rots.length<2){return}if(!tutGate({what:'rotate'}))return;const i=UI.rots.indexOf(UI.rot),n=UI.rots[(i+1)%UI.rots.length];UI.deg+=((n-UI.rot+4)%4||4)*90;UI.rot=n;sfx('click');if(UI.sel){if(UI.legal.some(g=>g.r===n&&g.x===UI.sel.x&&g.y===UI.sel.y))UI.sel.r=n;else UI.sel=null}renderGlows();renderHand();renderStatus();if(UI.sel){try{pvHighlight(prevCalc(UI.sel.x,UI.sel.y,n).hl)}catch(e){}}else{pvHighlight(null);camAim(350)}updateGhost();placeOverlay();ensureGlowVisible();const b=$('#htile');if(b)b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`}
-function onGlow(x,y){if(UI.moved||!myTurn('place'))return;if(!isLegal({act:'place',x,y,r:UI.rot},sideToAct()))return;
+function onGlow(x,y){if(UI.moved||!myTurn('place'))return;if(!isLegal(placeMove(x,y,UI.rot),sideToAct()))return;
   if((UI.lastPT==='touch'||UI.lastPT==='pen')&&!UI.tut&&!(UI.sel&&UI.sel.x===x&&UI.sel.y===y&&UI.sel.r===UI.rot)){selSpot(x,y);return}placeAt(x,y)}
-function placeAt(x,y){if(!myTurn('place'))return;{const gc=$('#goal');if(gc)gc.remove()}const m={act:'place',x,y,r:UI.rot};if(!isLegal(m,sideToAct()))return;if(!tutGate({what:'place',x,y}))return;UI.sel=null;UI.hint=null;UI.humanTurns++;pvHide();buzz(14);ratingBegin(x,y,UI.rot);performMove(m,sideToAct())}
+function placeAt(x,y){if(!myTurn('place'))return;{const gc=$('#goal');if(gc)gc.remove()}const m=placeMove(x,y,UI.rot);if(!isLegal(m,sideToAct()))return;if(!tutGate({what:'place',x,y}))return;UI.sel=null;UI.hint=null;UI.humanTurns++;pvHide();buzz(14);ratingBegin(x,y,UI.rot);performMove(m,sideToAct())}
 function onFig(m){if(UI.moved||!myTurn('fig'))return;if(!tutGate({what:'fig',k:m.k,l:m.l}))return;UI.hintFig=null;ratingFig(m);buzz(10);const k=G.cur.k;performMove(m,sideToAct());ratingEnd();markSeen();camArea(k)}
 function onSkip(){if(!myTurn('fig'))return;if(!tutGate({what:'skip'}))return;UI.hintFig=null;ratingFig(null);const k=G.cur.k;performMove({act:'skip'},sideToAct());ratingEnd();markSeen();camArea(k)}
 function onAbbot(){if(!myTurn('fig'))return;UI.hintFig=null;ratingFig(null);const k=G.cur.k;performMove({act:'abb'},sideToAct());ratingEnd();markSeen();camArea(k)}   // my abbot comes home early and scores what stands around him

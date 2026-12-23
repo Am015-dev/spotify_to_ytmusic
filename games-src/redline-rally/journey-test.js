@@ -191,7 +191,7 @@ async function story(b, W, H) {
 }
 
 srv.listen(0, async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
   const jobs = SIZES.slice();
   const work = async () => {
     for (let s; (s = jobs.shift());) {

@@ -59,6 +59,14 @@ function xpSvg(n){
     tower:'<rect x="8" y="30" width="48" height="24" rx="2" fill="#9a958e" stroke="#3a1a10" stroke-width="2"/>'+
       '<path d="M8 40 H56 M8 48 H56 M24 30 V40 M40 40 V48" stroke="#3a1a10" stroke-width="1.4" fill="none"/>'+
       '<rect x="6" y="25" width="52" height="7" rx="1.5" fill="#b8b2aa" stroke="#3a1a10" stroke-width="1.8"/>',
+    bridge:'<path d="M4 30 H60 V40 H4 Z" fill="#9a6a3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
+      '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
+    keep:'<rect x="14" y="26" width="36" height="30" fill="#b9b4ac" stroke="#3a1a10" stroke-width="2"/>'+
+      '<path d="M10 26 H54 V20 H48 V14 H42 V20 H36 V14 H28 V20 H22 V14 H16 V20 H10 Z" fill="#cfcac2" stroke="#3a1a10" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<path d="M26 56 V44 Q32 38 38 44 V56" fill="#5a3a20" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M18 34 H22 M42 34 H46" stroke="#3a1a10" stroke-width="1.4"/>',
     chain:'<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#3a1a10" stroke-width="6"/>'+
       '<ellipse cx="22" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="none" stroke="#8a919a" stroke-width="3"/>'+
       '<path d="M26 33 L38 27" stroke="#3a1a10" stroke-width="5"/><path d="M26 33 L38 27" stroke="#8a919a" stroke-width="2"/>'
@@ -216,6 +224,62 @@ function cartCam(){
   for(const m of validMoves(sideToAct()))if(m.act==='cart'&&m.s>=0)keys.add(G.sk[m.s]);
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 function onCart(m){if(UI.moved||!myTurn('cart'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+
+// ---------- the bridge box (switch ex.sp): bridges while placing, keeps on a small town ----------
+// the bridge placements as glow entries: one per x,y,r, the bridge on the new tile first
+function bridgeLegal(){const seen={},out=[],L=bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged);
+  const rank=q=>q.b[0]===key(q.x,q.y)?0:1;L.sort((a,b)=>rank(a)-rank(b));
+  for(const q of L){const id=q.x+','+q.y+','+q.r;if(seen[id])continue;seen[id]=1;out.push({x:q.x,y:q.y,r:q.r,b:q.b})}
+  return out}
+// the move for a tapped or dropped spot: a bridge placement keeps its b
+function placeMove(x,y,r){const e=UI.legal.find(q=>q.x===x&&q.y===y&&q.r===r&&q.b);return e?{act:'place',x,y,r,b:e.b}:{act:'place',x,y,r}}
+// the bridge button in the tray (step fig): a glowing bridge on each tile it can go on; two axes on one tile sit 28 px apart
+function bridgeSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='bridge')continue;
+    const [x,y]=unkey(m.k),both=figMoves(p).some(q=>q.act==='bridge'&&q.k===m.k&&q.a!==m.a);
+    const wx=x*100+50+(both?(m.a===0?-28:28):0);
+    xpGlowBtn(m,p,wx,y*100+50,xpSvg('bridge'),'Bridge',`Lay a bridge ${m.a===0?'north and south':'east and west'} here`,()=>onExtra(m));
+  }
+  placeOverlay()}
+// the keep step: a glowing keep on each town tile; a tap builds the keep
+function keepAns(yes){if(UI.moved||!myTurn('keep'))return;buzz(10);performMove({act:'keep',yes},sideToAct());markSeen()}
+function keepSpots(){
+  xpClearSpots();
+  if(!G||!myTurn('keep'))return;
+  const s=sideToAct(),F=G.fd[G.cur.keepQ[0].r];
+  for(const k of (F&&F.tiles)||[]){
+    const [x,y]=unkey(k);
+    xpGlowBtn({act:'keep',yes:1},s,x*100+50,y*100+50,xpSvg('keep'),'Keep','Build a keep here',()=>keepAns(1));
+  }
+  placeOverlay()}
+// the big buttons: build the keep, or score the town as it is
+function keepHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!myTurn('keep'))return;
+  const mk=(id,txt,yes)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>keepAns(yes));return b};
+  h.appendChild(mk('hkeep','Build a keep',1));h.appendChild(mk('hscore','Score the town',0))}
+// the camera frames the two town tiles
+function keepCam(){
+  if(!G||!myTurn('keep'))return;
+  const F=G.fd[G.cur.keepQ[0].r];
+  tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
+// the keeps on the map: one stone keep across its two tiles, in the seat colour; paler once paid
+function renderKeeps(){
+  const ov=$('#ov');if(!ov||!G||!G.keeps)return;
+  const have={};for(const e of ov.querySelectorAll('.npc.keep'))have[e._id]=e;
+  for(const K of G.keeps){
+    const id=K.ks.join('|')+'|'+K.p+'|'+(K.k||'')+'|'+(K.paid?1:0);
+    let el=have[id];
+    if(!el){
+      el=document.createElement('div');el.className='npc keep'+(K.paid?' paid':'');el.setAttribute('role','img');el.setAttribute('aria-label',K.paid?'Keep, paid':'Keep');
+      el.style.setProperty('--c',PCOL[K.p]);el.innerHTML=xpSvg('keep')+(K.k?'<i class="kfol">'+pcHtml(FIGICON[K.k],K.p)+'</i>':'');el._id=id}
+    const [ax,ay]=unkey(K.ks[0]),[bx,by]=unkey(K.ks[1]);
+    xpPlace(el,(ax+bx+1)/2*100,(ay+by+1)/2*100,{});delete have[id];
+  }
+  for(const id in have)have[id].remove();
+  placeOverlay()}
 
 // the granary step: a glowing granary on each grid corner where one can be built
 function barnSpots(p){

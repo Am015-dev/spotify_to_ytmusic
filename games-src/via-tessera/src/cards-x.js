@@ -20,6 +20,7 @@ var procon = [2, 3, 4, 5].map(function (d) { return mk('procon', 'eagle', { clot
 var DUAL_OUT = ['pref', 'arch', 'merc', 'arch'];   // what each two-in-one card takes the place of in decks I to IV
 // market decks of a game
 VTD.STACKS = function (G) {
+  if (G.lone) return VTD.LONE.stacks(G);   // against Nemo: lone.js
   var s = VTD.DECK_STACKS(Math.min(5, G.np)); if (!G.venus && !G.team) return s;
   s = s.map(function (d) { return d.slice(); });
   var potter = s[0].filter(function (id) { return VTD.CARDS[id].spec === 'brick'; })[0]; s[0].splice(s[0].indexOf(potter), 1); s[1].push(potter);
@@ -31,6 +32,7 @@ VTD.STACKS = function (G) {
 };
 // starting hand of a seat. Teams: one Governor, the Quaestor for the Patron and the Courier; the first partner has no Envoy, the second no Builder
 VTD.HAND = function (G, seat) {
+  if (G.lone) return VTD.LONE.hand(G, seat);
   var h = VTD.START_HAND.slice(); if (G.venus) h.push(VTD.SCHOLAR); if (!G.team) return h;
   var a = function (id) { return VTD.CARDS[id].act; }, second = (seat - (G.fst || 0) + G.np) % G.np >= G.np / 2;
   h = h.filter(function (id, i) { return a(id) !== 'sen' && a(id) !== (second ? 'arch' : 'dipl') && !(a(id) === 'pref' && i > 2); });

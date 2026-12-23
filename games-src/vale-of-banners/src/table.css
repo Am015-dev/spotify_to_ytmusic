@@ -8,10 +8,13 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .gx-board,.gx-dock,#side{background-color:transparent!important}
 #side{display:none}
 .gx-reopen{display:none!important}
-.sideon .gx-main{grid-template-columns:minmax(0,1fr) clamp(330px,24vw,500px)!important;grid-template-rows:minmax(0,1fr) auto!important}
-.sideon #board{grid-column:1;grid-row:1}
-.sideon .gx-dock{grid-column:1;grid-row:2;overflow:visible}
-.sideon #side{display:flex;flex-direction:column;gap:10px;grid-column:2;grid-row:1/3;padding:6px 10px 10px 4px;min-height:0;overflow:hidden auto;box-sizing:border-box}
+/* the board and my hand share one place: the hand (line, dice, storage) lies between the stalls and my estate, so the eye stays. ui.js layout() puts it there */
+html body .gx-app .gx-main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+html body.sideon .gx-app .gx-main{grid-template-columns:minmax(0,1fr) clamp(330px,24vw,500px)!important}
+html body .gx-app .gx-main :is(#board,#dock){grid-column:1!important;grid-row:1!important}
+html body .gx-app #dock{position:relative;height:auto;max-height:none!important;padding:0;overflow:visible;box-shadow:none;pointer-events:none;z-index:7;display:block}
+#dock :is(#dockbody>*,#mat>*,#resrow>*,#docktitle>*){pointer-events:auto}#dock #mat,#dock #resrow{display:contents}
+.sideon #side{display:flex;flex-direction:column;gap:10px;grid-column:2;grid-row:1;padding:6px 10px 10px 4px;min-height:0;overflow:hidden auto;box-sizing:border-box}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:130;max-width:min(92vw,460px);background:#2a2014;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;font-size:16px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
 #toast.on{opacity:1;visibility:visible}
 /* the first line: everything that gives points; explained later = a little quieter */.vblit{outline:3px solid #ffd54a!important;outline-offset:2px;border-radius:8px;box-shadow:0 0 14px #ffd54a}body[data-first="1"] :is(#lane,#goods,#r-workers):not(:has(.glow),.glow,.vblit,.vbpoint){opacity:.78}
@@ -76,6 +79,7 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .stgoods.glow{min-width:44px;min-height:44px;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;background:#ffe3cf;outline:3px solid var(--lit)}
 .sttiles{display:flex;gap:6px;justify-content:center;--hex:var(--hc)}
 .lane{grid-column:1/-1}.lane::before{background:repeating-linear-gradient(90deg,#5b6770 0 12px,#fbf3df 12px 24px)}.lane .sttiles{gap:14px;--hex:var(--hl)}
+.line6 .lane{position:absolute;left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);box-sizing:border-box}.line6 .lane .sttiles{display:grid;grid-template-columns:repeat(var(--lc),1fr);gap:2px 4px;align-self:stretch;align-content:space-evenly;justify-items:center}.line6 .lane .sth{white-space:normal;line-height:1.15;padding:2px 8px}.line6 .lane .sth .coin{display:none}
 .block.two .tlab{font-size:17px;line-height:21px}.block.tiny .tlab{display:none}.block.tiny .tilebtn{min-width:0;min-height:0}.block.tiny .sttiles{gap:4px}.block.tiny .stall::before{height:4px}.block.tiny .sth{min-height:24px;padding:0 3px;gap:3px}.block.tiny .md{width:18px;height:18px}
 /* phone: one row over the estate. A stall opens large when my die points at it or when I touch it */
 #mk.row{display:flex;gap:4px}
@@ -93,7 +97,9 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .row .stall:not(.open) .wish{width:12px;height:18px;right:-4px;top:2px}.row .stall:not(.open) .wish::before{display:none}
 .row .stall.open{flex:0 0 206px;overflow:visible}.row.four .stall.open,.row .lane.open{flex:0 0 250px}
 .row .open .wish{right:-10px}.row .open .sttiles{--hex:var(--ho);gap:12px;padding:8px 0 0 14px}.row.four .open .sttiles,.row .lane.open .sttiles{gap:3px;padding-left:0}.row .lane.open .sttiles{--hex:min(var(--ho),52px)}
-.row .lane .sth{left:0;right:auto;background:#fbf3df;border-radius:0 0 8px 0;align-items:center}.row .lane .coin{width:18px;height:18px}
+.row .lane .sth{left:0;right:auto;background:#fbf3df;border-radius:0 0 8px 0;align-items:center}.row .lane .coin{width:18px;height:18px}.row .lane:not(.open) .sth{padding:0 1px;gap:0;font-size:14px}.row .lane:not(.open) .sth .coin{width:14px;height:14px}
+/* three and four players: the open back lane lays its tiles in two rows, inside its own stall */
+.row.lane2 .lane.open .sttiles{flex-wrap:wrap;gap:2px;padding:8px 0 0;align-content:center;--hex:var(--h2)}.row.lane2 .lane.open .tilebtn{flex:0 0 60px;min-width:0;min-height:0}.row.lane2 .lane.open .tlab{letter-spacing:-.7px}.row.lane2.low .lane.open .tlab{display:none}
 .row .stgoods.glow{min-width:0;min-height:0;pointer-events:none;background:none;outline:0}.row .stgoods.glow .crate{box-shadow:0 0 0 3px var(--lit)}
 .row .open .stgoods.glow{pointer-events:auto}
 .row .lane.shut .sth{position:static;font-size:14px;color:#4a3a22;background:none}
@@ -114,7 +120,7 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .minies .cell{width:calc(var(--hex) + 1px);height:calc(var(--hex)*.866)}.minies .num{min-width:0;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:14px!important}.minies .c-ship:not(.built) .hx{filter:saturate(.5) brightness(1.4)}.minies .c-castle .num,.minies .c-mine .num{color:#fff!important}
 .minies .cell.aipick .num{background:var(--lit)!important;padding:1px 6px;opacity:1}
 .ftag{position:absolute;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:4px;background:#fffdf4;color:#1d140a;border-radius:9px;padding:0 6px;font-size:14px;line-height:19px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(40,25,5,.55)}
-.ftag i{font-style:normal;color:#4a3a22}.ftag.one{background:var(--gold)}
+.ftag i{font-style:normal;color:#4a3a22}.ftag.one{background:var(--gold)}.ftag.tight i{display:none}
 .sideon .ftag{font-size:18px;line-height:26px;border-radius:12px;padding:0 9px}
 /* after his turn: what he changed */
 .rvm{outline:3px solid #2f6fd0!important;outline-offset:1px;border-radius:10px}.hx.empty.rvm{background:radial-gradient(circle,rgba(90,60,20,.12) 36%,#2f6fd0 38%,#2f6fd0 50%,rgba(90,60,20,.12) 52%)!important}.cell.rvm{outline:0!important}.cell.rvm::after{content:'';position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 3px #2f6fd0,inset 0 0 0 3px #2f6fd0;z-index:3;pointer-events:none}
@@ -122,64 +128,71 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 
 /* ---- my edge of the table ---- */
 .gx-dock{border-top:0;border-radius:0}
-#docktitle{display:none;gap:4px;padding:2px 8px 0}.hasgoals #docktitle{display:flex}
-#dockbody{flex:none;display:grid;gap:5px 8px;padding:2px 8px 10px;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"mat mat mat" "say say say" "dice res acts";grid-template-rows:78px 42px 60px;align-items:center;overflow:visible}   /* fixed rows: the board never changes size during a turn */
-#mat{grid-area:mat;align-self:stretch;display:flex;gap:6px;align-items:stretch;background:#f3e6c6;border-radius:12px;padding:4px;box-shadow:inset 0 0 0 2px var(--sc)}
-#store{display:flex;gap:4px;--hex:42px;flex:1 1 auto}
-#store .slot{flex:1 1 0;min-width:46px;min-height:68px;border-radius:8px;background:rgba(138,106,58,.16);display:flex;align-items:center;justify-content:center}
+#docktitle{display:none;gap:4px;position:absolute}.hasgoals #docktitle{display:flex}
+html body .gx-app #dockbody{position:absolute;display:grid;gap:var(--g);padding:0;overflow:visible;align-items:stretch;box-sizing:border-box}   /* fixed rows: nothing moves during a turn */
+.stack #dockbody{grid-template-columns:48px minmax(0,1fr) 48px 132px;grid-template-rows:var(--rows);grid-template-areas:"work good silv acts" "say say say say" "stor stor dice dice"}
+.stack .hasbox #dockbody{grid-template-areas:"box box box box" "work good silv acts" "say say say say" "stor stor dice dice"}
+#store,#goods{background:#f3e6c6;border-radius:12px;padding:4px;box-shadow:inset 0 0 0 2px var(--sc);box-sizing:border-box}
+#store{grid-area:stor;display:flex;gap:4px;--hex:36px;min-width:0}
+#store .slot{flex:1 1 0;min-width:0;border-radius:8px;background:rgba(138,106,58,.16);display:flex;align-items:center;justify-content:center}
+#store .slot:has(.tilebtn.glow){background:#ffe3cf;box-shadow:0 0 0 3px var(--lit)}   /* a lit thing has the same ring everywhere */
 #store .slot.sel{background:#ffe3cf;box-shadow:0 0 0 3px var(--lit)}
-#goods{display:flex;gap:2px;align-items:center;justify-content:center;flex:0 1 auto;min-width:92px}#goods[hidden]{display:none}
-.gbtn{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:2px;min-width:48px;min-height:60px;justify-content:center;color:var(--ink);cursor:pointer;position:relative}
-.gbtn .crate{width:36px;height:36px}.gw{font-size:14px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}
-#prompt{grid-area:say;font-size:17px;font-weight:800;line-height:1.22;min-height:2.44em;display:flex;align-items:center;gap:8px;padding:0 10px;background:#f3e6c6;border-radius:10px}
+#goods{grid-area:good;display:flex;gap:2px;align-items:center;justify-content:center;min-width:0}#goods[hidden]{display:none}
+.gbtn{display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;padding:0;min-width:44px;min-height:44px;justify-content:center;color:var(--ink);cursor:pointer;position:relative}
+.gbtn .crate{width:28px;height:28px}.gw{font-size:14px;line-height:16px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}
+#prompt{grid-area:say;font-size:16px;font-weight:800;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:0 8px;background:#f3e6c6;border-radius:10px;min-width:0}
 #prompt.note{color:#8f2f06}
 #againB{flex:0 0 auto;margin-left:auto;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid #2f6fd0;background:#f3e6c6;color:var(--ink);font-family:inherit;font-weight:800;font-size:14px!important;line-height:1.1;cursor:pointer}
-#dicerow{grid-area:dice;display:flex;gap:8px;align-items:center;min-height:60px}
+#dicerow{grid-area:dice;display:flex;gap:5px;align-items:center;justify-content:center;min-width:0}
 .dw{display:flex;align-items:center;gap:3px}
-.die{position:relative;width:56px;height:56px;border-radius:13px;background:linear-gradient(160deg,#fffdf6,#f1e7cf);border:4px solid var(--sc,#2a2014);padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:31px;font-weight:900;color:#1d140a;cursor:pointer;box-shadow:0 4px 0 rgba(60,35,5,.5),0 7px 10px rgba(60,35,5,.3);flex:none;box-sizing:border-box;font-family:inherit}
+.die{position:relative;width:52px;height:52px;border-radius:13px;background:linear-gradient(160deg,#fffdf6,#f1e7cf);border:4px solid var(--sc,#2a2014);padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:31px;font-weight:900;color:#1d140a;cursor:pointer;box-shadow:0 4px 0 rgba(60,35,5,.5),0 7px 10px rgba(60,35,5,.3);flex:none;box-sizing:border-box;font-family:inherit}
 .die.call{animation:breathe 1.9s ease-in-out infinite}
 @keyframes breathe{50%{box-shadow:0 4px 0 rgba(60,35,5,.5),0 7px 10px rgba(60,35,5,.3),0 0 0 6px rgba(255,210,58,.85)}}
 .die.used{width:40px;height:40px;background:#cdb98d;border:3px solid #a58f60;box-shadow:inset 0 2px 4px rgba(60,35,5,.35);cursor:default}
 .die.sel{border-color:var(--lit);box-shadow:0 10px 0 rgba(60,35,5,.28),0 16px 18px rgba(60,35,5,.4),0 0 0 5px var(--gold);transform:translateY(-7px) rotate(-3deg)}
-.die.free{background:linear-gradient(160deg,#ffe98a,#e8a800);border-color:#7a4410;animation:breathe 1.2s ease-in-out infinite;cursor:default}
+.die.free{background:linear-gradient(160deg,#ffe98a,#e8a800);border-color:#7a4410;cursor:default}
 .die .bk{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:#2a2014;color:#fff;border-radius:8px;font-size:14px;line-height:17px;padding:0 6px;white-space:nowrap}
-.step{appearance:none;width:44px;height:48px;border:0;border-radius:12px;background:#c0392b;color:#fff;font-family:inherit;font-weight:900;font-size:28px!important;line-height:1;cursor:pointer;box-shadow:0 3px 0 rgba(60,15,5,.45);flex:none}
+.step{appearance:none;width:36px;height:48px;border:0;border-radius:12px;background:#c0392b;color:#fff;font-family:inherit;font-weight:900;font-size:28px!important;line-height:1;cursor:pointer;box-shadow:0 3px 0 rgba(60,15,5,.45);flex:none;position:relative}.step::after{content:'';position:absolute;inset:-3px -4px}
 .chainn{display:inline-flex;align-items:center;gap:5px;background:#2a2014;color:#fff;border-radius:12px;padding:4px 9px;font-size:14px;font-weight:700;animation:pop .35s ease-out 1}.chainn b{font-size:22px;color:var(--gold);line-height:1}
-body:not(.sideon) #dicerow{position:relative}body:not(.sideon) .linked .chainn{position:absolute;right:-9px;top:-7px;padding:2px 6px;z-index:2}body:not(.sideon) .linked .chainn b{font-size:17px}body:not(.sideon) .chainn{font-size:0;gap:0}body:not(.sideon) .chainn b::before{content:'\00d7'}body:not(.sideon) #dicerow:has(.chainn) .dw:has(.used){display:none}
-#resrow{grid-area:res;display:flex;gap:5px}
-.res{appearance:none;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;min-width:48px;padding:0 7px;border-radius:12px;background:#f3e6c6;color:var(--ink);white-space:nowrap;cursor:pointer;position:relative}
+#dicerow{position:relative}.linked .chainn{position:absolute;right:0;top:-7px;padding:2px 6px;z-index:2}.linked .chainn b{font-size:17px!important}body:not(.sideon) .chainn{font-size:0;gap:0}body:not(.sideon) .chainn b::before{content:'\00d7'}#dicerow:has(.chainn) .dw:has(.used){display:none}
+#r-silver{grid-area:silv}#r-workers{grid-area:work}
+.res{appearance:none;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:48px;min-width:0;padding:0 2px;border-radius:12px;background:#f3e6c6;color:var(--ink);white-space:nowrap;cursor:pointer;position:relative}
 .res.sel{background:#fff;box-shadow:0 0 0 4px var(--gold),0 8px 14px rgba(60,35,5,.35);transform:translateY(-4px)}
 .res.call{animation:breathe2 1.9s ease-in-out infinite}@keyframes breathe2{50%{box-shadow:0 0 0 4px rgba(255,210,58,.85)}}
 .res i{display:flex}.res i svg{width:26px;height:26px;display:block}.rw{font-size:0}.rw b{font-size:18px;font-weight:900}
 .plus{position:absolute;top:-10px;right:-6px;background:var(--lit);color:#fff;border-radius:9px;font-weight:900;font-size:14px;line-height:20px;padding:0 6px}
-#acts{grid-area:acts;display:flex;gap:6px;justify-content:flex-end;min-width:0}
-#acts .btn{flex:0 1 auto;min-width:64px;min-height:48px;margin:0;padding:4px 10px;font-size:16px!important}
+#acts{grid-area:acts;display:flex;gap:4px;align-items:center;justify-content:flex-end;min-width:0}
+#acts .btn{flex:1 1 0;min-width:0;min-height:48px;margin:0;padding:2px 6px;font-size:16px!important;line-height:1.1}
 .btn.wait{background:#e2cfa2!important;border:2px dashed rgba(42,32,20,.45)!important;color:#4a3a22!important;font-weight:700}.sideon .btn.wait{background:none!important;border-color:rgba(255,255,255,.6)!important;color:#fff!important}
-#undoB svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}body:not(.sideon) #undoB{min-width:48px;flex:0 0 48px;padding:0}body:not(.sideon) #undoB span{display:none}.sideon #undoB{display:flex;align-items:center;justify-content:center;gap:8px}.sideon #undoB svg{margin:0}body:not(.sideon) .linked .dw:has(.used){display:none}
+#undoB svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}body:not(.sideon) #undoB{min-width:48px;flex:0 0 48px;padding:0}body:not(.sideon) #undoB span{display:none}.sideon #undoB{display:flex;align-items:center;justify-content:center;gap:8px}.sideon #undoB svg{margin:0}.linked .dw:has(.used){display:none}
 #endB{background:#c0392b;flex:1 1 auto!important}
 #goon{background:#e2cfa2!important;color:var(--ink)!important;box-shadow:none;visibility:hidden}.gated #goon{visibility:visible}
-@media (max-width:640px) and (orientation:portrait){
-  html body .gx-app .gx-dock{max-height:none;overflow:visible;box-shadow:none}
-  html body .gx-app .gx-dock-body{overflow:visible}
-  @media (min-height:700px){#dockbody{padding-bottom:18px}}
-}
-@media (max-width:640px) and (orientation:portrait) and (max-height:690px){#dockbody{gap:3px 6px;padding:1px 8px 4px;grid-template-rows:66px 37px 54px}#store .slot{min-height:58px}#store{--hex:34px}.gbtn{min-height:50px}.gbtn .crate{width:30px;height:30px}#prompt{font-size:16px;min-height:2.3em;line-height:1.15}.die{width:50px;height:50px}#dicerow{min-height:52px}}
-/* laptop: my edge is one long tray under market and estate, the dice at the left hand, large */
-.sideon #dockbody{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:46px 104px;grid-template-areas:"dice say say acts" "dice mat res acts";gap:8px 18px;padding:10px 14px 12px 12px;margin:0 6px 6px;border-radius:16px;background:#5d7a5a;box-shadow:inset 0 3px 10px rgba(20,30,10,.45);overflow:visible}
-.sideon #dicerow{min-width:450px;box-sizing:border-box;gap:14px;padding:6px 0 10px}
-.sideon .dw{gap:6px}.sideon .die{width:112px;height:112px;font-size:64px;border-radius:24px;border-width:7px}.sideon .die.used{width:84px;height:84px;border-width:5px;background:#8fa585;border-color:#748c6c}
+.stack #store{justify-content:flex-end;padding:2px 4px;--hex:33px}.stack #store:not(.many) .slot{flex:0 1 56px}.stack #store .tilebtn{min-width:0}.stack #store .tlab{letter-spacing:-.6px}.stack #dicerow{justify-content:flex-start}.stack .step{width:34px}.stack #goods{padding:2px;gap:0;justify-content:space-evenly}.stack .gw{letter-spacing:-.5px}.stack .gbtn .crate{width:26px;height:26px}.stack .gbtn .crate b{margin:0 -11px 0 0}
+.stack .dw:has(.used){order:2}.stack #dicerow:has(.step) .dw:not(.in) .die{width:44px;height:44px;font-size:26px}
+.stack .res i svg{width:20px;height:22px}.stack .res .coin{width:20px;height:20px}
+/* laptop: the line, then storage, dice and End turn in one row; workers and crates at the left hand, silver and the back lane it buys from at the right */
+.sideon #dockbody{grid-template-columns:var(--cols);grid-template-rows:var(--rows);grid-template-areas:"say say say" "stor dice acts";justify-content:center}
+.sideon .hasbox #dockbody{grid-template-areas:"box box box" "say say say" "stor dice acts"}
+.sideon #dock :is(#goods,#r-workers,#r-silver){position:absolute;width:var(--fl)}
+.sideon #dock #r-workers{left:var(--lo);top:0;height:var(--rh)}.sideon #dock #r-silver{right:0;top:0;height:var(--rh)}.sideon #dock #goods{left:var(--lo);top:calc(var(--rh) + var(--g))}
+.sideon #dicerow{gap:12px}
+.sideon .dw{display:grid;grid-template-columns:auto 40px;gap:3px;align-items:center}.sideon .dw .die{grid-column:1;grid-row:1/3}.sideon .dw .step{grid-column:2;width:40px;height:44px;font-size:32px!important}.sideon .dw .step[id^=up]{grid-row:1}.sideon .dw .step[id^=dn]{grid-row:2}
+.sideon .die{width:88px;height:88px;font-size:52px;border-radius:21px;border-width:6px}.sideon .die.used{width:70px;height:70px;margin:9px;border-width:5px}
 .sideon .die .bk{font-size:17px;line-height:24px;bottom:-17px}
-.sideon .step{width:46px;height:74px;font-size:36px!important}
-.sideon .chainn{font-size:18px;padding:8px 14px}.sideon .chainn b{font-size:34px}
-.sideon #againB{min-height:32px;position:relative;font-size:16px!important}.sideon #againB::after{content:'';position:absolute;inset:-8px 0}.sideon #prompt{font-size:22px;min-height:0;box-sizing:border-box;height:100%;background:#f3e6c6;border-radius:12px;padding:8px 14px}
-.sideon #store{--hex:60px}.sideon #store .slot{min-height:92px;min-width:84px}.sideon #goods{flex:0 0 auto;min-width:220px;gap:10px}.sideon .gbtn{flex:none}.sideon .gbtn .crate{width:48px;height:48px}
-.sideon .res{min-height:92px;padding:0 16px;flex-direction:column}.sideon .rw{font-size:16px}.sideon .rw b{font-size:24px}.sideon .coin{width:32px;height:32px}.sideon .res i svg{width:34px;height:34px}
-.sideon #acts{display:grid;grid-template-rows:1fr 1fr;width:190px;align-self:stretch}.sideon #acts>*{grid-row:2}.sideon #acts>#undoB{grid-row:1}.sideon #acts .btn{min-height:56px;font-size:20px!important}
+.sideon #dicerow:not(.linked) .chainn{font-size:17px;padding:6px 10px;white-space:nowrap}.sideon #dicerow:not(.linked) .chainn b{font-size:28px}.sideon .linked .chainn{font-size:0;gap:0}.sideon .linked .chainn b::before{content:'\00d7'}
+.sideon #againB{min-height:32px;position:relative;font-size:16px!important}.sideon #againB::after{content:'';position:absolute;inset:-8px 0}.sideon #prompt{font-size:20px;line-height:1.05;border-radius:12px;padding:4px 14px}
+.sideon #store{--hex:58px}.sideon #store .tilebtn{min-width:0}.sideon #goods{flex-direction:column;align-items:stretch;padding:8px 10px;gap:4px;min-height:72px}.sideon .gbtn{flex-direction:row;justify-content:flex-start;gap:14px;min-height:60px}.sideon .gbtn .crate{width:52px;height:52px}
+.sideon .res{min-height:0;gap:10px}.sideon .rw{font-size:18px}.sideon .rw b{font-size:26px}.sideon .coin{width:34px;height:34px}.sideon .res i svg{width:36px;height:36px}
+.sideon #acts{flex-direction:column;align-items:stretch;justify-content:center}.sideon #skipTurnB{max-height:none!important;font-size:18px!important}.sideon #skipTurnB+#goon{flex:0 1 44px!important}.sideon #acts .btn{flex:1 1 0;max-height:64px;min-height:44px;font-size:20px!important}
 .sideon :is(.gw,.tip,.sth,.crate b,.lab .tlab,.stripb,.gchip){font-size:16px}
 .sideon #tt{font-size:20px;height:44px}.sideon .seas{height:32px;font-size:16px;padding:0 10px}.sideon .rds u{width:11px;height:11px}.sideon .stripb{min-height:36px}
-@media (min-width:1000px) and (max-width:1800px),(min-width:1000px) and (max-height:900px){.sideon .die{width:68px;height:68px;font-size:40px;border-radius:16px;border-width:5px}.sideon .die.used{width:60px;height:60px}.sideon .step{width:44px;height:54px;font-size:28px!important}.sideon #store{--hex:44px}.sideon #store .slot{min-height:70px;min-width:54px}.sideon #goods{flex:0 0 auto}.sideon .gbtn{flex:none;min-width:52px}.sideon .gbtn .gw{font-size:14px}.sideon .res{min-height:70px;padding:0 6px}.sideon .gbtn .crate{width:36px;height:36px}.sideon #goods{min-width:150px;gap:4px}.sideon #dockbody{padding:6px 10px 8px;gap:6px 10px;grid-template-rows:36px 80px}.sideon #prompt{font-size:18px;padding:5px 12px}.sideon #acts{width:112px}.sideon #acts .btn{min-height:46px;font-size:17px!important}.sideon #dicerow{gap:6px;min-width:336px}.sideon .dw{gap:3px}}
-@media (max-width:999px) and (orientation:landscape){.gx-main{grid-template-columns:minmax(0,1fr) clamp(280px,38vw,360px)!important;grid-template-rows:minmax(0,1fr)!important}#dockbody{align-content:center;grid-template-rows:none}.block .tlab{font-size:14px}.block .sth{min-height:26px}.block .pip{width:22px;height:22px;font-size:15px}}
-@media (max-width:999px) and (orientation:landscape) and (max-height:560px){#store{--hex:32px}#store .slot{min-height:54px}.gbtn{min-height:44px}.gbtn .crate{width:28px;height:28px}#dockbody{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"mat mat" "say say" "dice dice" "res acts"}#prompt{font-size:16px}.die{width:48px;height:48px}.block .stall::before{height:5px}.block .lane .sth{min-height:20px}}
+@media (max-width:1800px),(max-height:900px){.sideon .die{width:66px;height:66px;font-size:38px;border-radius:15px;border-width:5px}.sideon .die.used{width:56px;height:56px;margin:5px}.sideon .dw{grid-template-columns:auto 40px;gap:2px 3px}.sideon .dw .step{width:40px;height:34px;font-size:24px!important;border-radius:9px}.sideon #dicerow{gap:8px}.sideon #store{--hex:40px}.sideon #prompt{font-size:18px}.sideon #acts .btn{font-size:16px!important}.sideon .gbtn{min-height:44px;gap:8px}.sideon .gbtn .crate{width:36px;height:36px}.sideon .res{gap:6px}.sideon .rw b{font-size:20px}.sideon .rw{font-size:16px}.sideon .coin{width:26px;height:26px}.sideon .res i svg{width:26px;height:26px}}
+/* a phone lying down, a tablet: stalls, my hand, my estate side by side */
+.land #dockbody{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:var(--rows);grid-template-areas:"say say say" "dice dice dice" "stor stor stor" "good good good" "silv work acts";align-content:start}
+.land .hasbox #dockbody{grid-template-areas:"box box box" "say say say" "dice dice dice" "stor stor stor" "good good good" "silv work acts"}
+.land .res i svg{width:20px;height:22px}.land .res .coin{width:20px;height:20px}
+@media (max-height:560px){.land .tiny .sth{gap:1px;padding:0 2px}.land .tiny .sth .stgoods{padding:0 3px 0 0}.land .tiny .sth .crate{width:22px;height:22px}.land .tiny .wdie{width:20px;height:20px;font-size:14px}.land #prompt{font-size:14px;gap:4px;padding:0 4px}.land #againB{padding:0 4px;width:56px}.land #store{--hex:30px}.land .die{width:48px;height:48px;font-size:28px}.land .step{height:44px}.land .die.used{width:38px;height:38px}.land .gbtn .crate{width:24px;height:24px}.land .gbtn{min-height:40px;gap:0}.land .gbtn .crate b{margin:0 -11px 0 0}.land :is(.gbtn,#acts .btn){font-size:14px!important}.land #acts .btn{min-height:42px;padding:0 3px}.block .stall::before{height:5px}}
+.land .block .tlab{font-size:14px}.land .block .sth{min-height:26px}.land .block .pip{width:22px;height:22px;font-size:15px}.land .block .lane .sth{min-height:20px}
 
 /* ---- the side: the rival's table and my plan ---- */
 .rvbox{background:#f3e6c6;border-radius:14px;padding:8px 10px;box-shadow:inset 0 0 0 3px var(--sc),0 3px 8px rgba(80,55,20,.3);transition:box-shadow .2s;flex:none}
@@ -239,14 +252,12 @@ body:has(.gx-drawer.on) .gxst-card{display:none}   /* one window at a time */
 .gxc{background:#2f7ba4 url(media/bg-title.webp) center/cover no-repeat!important}
 /* Rules opened from the title lies above it, not behind it */
 body:has(#start:not([hidden])) :is(.gx-drawer.on,.gx-scrim.on){z-index:70}
-#mat:not(:has(#store *)),#prompt:not(:has(*)){visibility:hidden}   /* no empty boxes under the list of lessons */
+#store:empty,#goods:empty,#prompt:not(:has(*)){visibility:hidden}   /* no empty boxes under the list of lessons */
 #rs .card h2{text-align:center}#rs .emb.flag{border:0;background-color:transparent!important}
 
 /* ==== the add-on boxes (box-ui.js): nothing here shows while they are off ==== */
 #boxrow{display:none;grid-area:box;align-items:center;gap:6px;min-width:0;height:100%}
 .hasbox #boxrow{display:flex}
-.hasbox #dockbody{grid-template-areas:"box box box" "mat mat mat" "say say say" "dice res acts";grid-template-rows:46px 78px 42px 60px}
-.sideon .hasbox #dockbody{grid-template-areas:"dice box box acts" "dice say say acts" "dice mat res acts";grid-template-rows:56px 46px 104px}
 #boxrow .btn{min-height:44px;margin:0;padding:4px 12px;font-size:16px!important;white-space:nowrap;flex:0 0 auto;width:auto}
 #boxrow .obtn{margin-left:auto}#boxrow .obtn.glow{box-shadow:0 0 0 4px var(--lit)}
 #boxrow>.tip{background:#f3e6c6;border-radius:10px;padding:8px 12px;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -295,7 +306,5 @@ body:has(#start:not([hidden])) :is(.gx-drawer.on,.gx-scrim.on){z-index:70}
 .boxr.on{border-color:#2f5d3a;background:#eef4e2}.boxr.sub,.srow.sub{margin-left:22px;min-height:48px}.boxr[disabled]{opacity:.72;cursor:default;background:#e8dcc0}
 .sw2{flex:0 0 46px;height:26px;border-radius:14px;background:#a8976f;position:relative}.sw2::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}.boxr.on .sw2{background:#2f5d3a}.boxr.on .sw2::after{left:23px}
 .tcard .btn small{display:block;font-size:14px;font-weight:600}
-@media (max-width:640px) and (orientation:portrait) and (max-height:690px){.hasbox #dockbody{grid-template-rows:44px 60px 37px 54px}}
-@media (min-width:1000px) and (max-width:1800px),(min-width:1000px) and (max-height:900px){.sideon .hasbox #dockbody{grid-template-rows:48px 42px 84px}.sideon .road8{height:46px}}
-@media (max-width:999px) and (orientation:landscape){.hasbox #dockbody{grid-template-rows:none!important;grid-template-areas:"box box" "mat mat" "say say" "dice dice" "res acts"!important;grid-template-columns:auto minmax(0,1fr)!important}}
+@media (max-width:1800px),(max-height:900px){.sideon .road8{height:44px}}
 .tbon.side{right:auto;top:auto;flex-direction:column;align-items:flex-start;gap:3px;font-size:14px}
