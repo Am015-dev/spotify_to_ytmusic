@@ -34,6 +34,7 @@ function xKingdom(){const X=G.x;if(!X)return '';let h='';
   return h}
 function xRival(s){const P=G.pl[s];let h='';if(P.sup2)h+='<p class="lc-h"><b>'+esc(beastNm(s))+':</b> '+(P.b>=0?'stands on '+esc(LOCN[LK(P.b)]):'at home')+'. Its card (13) is '+(P.sup2.length?'waiting':'in play')+'.</p>';
   if(G.x&&G.x.ch){const L=xMyCharms(s);h+='<p class="lc-h"><b>Charms:</b> '+(s===vs()?(L.length?'</p>'+L.map(n=>'<p class="lc-x"><b>'+esc(charmOf(n).nm)+'.</b> '+esc(charmOf(n).txt)+'</p>').join('')+'<p class="hint">In Spring, put them on your hidden cards (Powers).':'<em>none</em>'):L.length+' hidden')+'</p>'}
+  if(G.x&&G.x.dc){const n=G.x.dc[s].length,al=G.x.al.find(p=>p.includes(s)),pr=G.x.pr.filter(p=>p.by===s);h+='<p class="lc-h"><b>Deal cards:</b> '+n+' ('+(TB.x.dealScore(s)>0?'+':'')+TB.x.dealScore(s)+' Influence at the end)</p>'+(al?'<p class="lc-h"><b>Allied</b> with '+esc(shortName(al.find(x=>x!==s)))+' this round.</p>':'')+pr.map(p=>'<p class="lc-h"><b>Promise:</b> does not claim '+esc(LOCN[LK(p.l)])+' this round.</p>').join('')}
   if(G.x&&G.x.ship===s)h+='<p class="lc-h"><b>The Sky Ferry</b> is '+(G.x.shipR<0?'at home':'in '+esc(REG[G.x.shipR]))+': a Supporter with 3 Strength.</p>';
   const c=xCards(s);if(c.length)h+='<p class="lc-h"><b>On the Market:</b> '+c.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+'</button>').join(', ')+'</p>';return h}
 // ---- the Leaning Light: charms
@@ -46,3 +47,7 @@ function xRegion(r){const V=UI.V;if(!V.x||!V.x.ch)return '';return V.pl.map(p=>{
 function xMyCharms(s){return G.x&&G.x.ch?G.x.ch.own[s]:[]}
 // a chip beside my Kingdom Cards
 function xChip(s){const L=s===vs()?xMyCharms(s):[];return L.length?'<button class="mk" data-a="rival" data-s="'+s+'" style="--fc:#8f7fd0" aria-label="'+L.length+' charms. Tap to read them"><span class="kt gemt"><svg viewBox="-20 -20 40 40">'+GEM+'</svg></span><span class="mt"><b>'+L.length+' charm'+(L.length>1?'s':'')+'</b><span>'+esc(L.length>1?'Tap to read them':charmOf(L[0]).nm)+'</span></span></button>':''}
+// ---- strange Kingdom Cards 52..66: a short word for the chips, and their drawing as a picture address
+const XKC={52:'+3 at the end, wins ties',53:'Hand size +2',54:'Pays 2 when you pass',55:'Burn lost cards: 2 Lore',56:'Influence at once',57:'Holds more road cards',58:'Double Influence once',59:'Move Council pieces',60:'Buy rivals\u2019 cards',61:'Take any lost card',62:'Herald fights: +5',63:'Eliminations pay you',64:'Nobody is Invulnerable',65:'Blanks a region',66:'Take a used Tactic'};
+const _xk={};function xkcImg(n){if(!_xk[n]){const a=TBKit.art('c_kc_'+n,'neutral',330).innerHTML,d=TBKit.defsSVG().replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
+  _xk[n]=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 152" width="440" height="304">'+d+a+'</svg>'],{type:'image/svg+xml'}))}return _xk[n]}

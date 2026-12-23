@@ -74,6 +74,15 @@ function xpSvg(n){
       '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>'+
       '<path d="M50 58 V24 Q50 14 58 14 Q62 14 62 20" fill="none" stroke="#d9b070" stroke-width="1.4" stroke-linecap="round"/>',
     // the circus box (ex.ci): the showmaster with his top hat in the seat's colour, the tent (also for the setup row as 'circus'), the acrobats
+    esc:'<path d="M8 58 V26 Q8 8 32 8 Q56 8 56 26 V58" fill="none" stroke="#3a1a10" stroke-width="5" stroke-linejoin="round"/>'+
+      '<circle cx="32" cy="34" r="6" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.6"/>'+
+      '<path d="M26 42 L38 42 L40 58 L24 58 Z" fill="#2f6fb0" stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"/>',
+    firework:'<g stroke="#e0412f" stroke-width="3" stroke-linecap="round"><path d="M32 30 V10 M32 30 V50 M32 30 L14 20 M32 30 L50 20 M32 30 L14 40 M32 30 L50 40"/></g>'+
+      '<circle cx="32" cy="30" r="4.5" fill="#ffd54a" stroke="#3a1a10" stroke-width="1.2"/>',
+    camp:'<path d="M8 58 L32 14 L56 58 Z" fill="#c9a26a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M32 58 V36 M32 36 L24 58 M32 36 L40 58" fill="none" stroke="#3a1a10" stroke-width="1.6"/>',
+    shrine:'<path d="M12 58 V30 L32 14 L52 30 V58 Z" fill="#e8dcc0" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+      '<rect x="26" y="38" width="12" height="20" fill="#7a4a2a" stroke="#3a1a10" stroke-width="1.4"/>',
     showmaster:'<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
       '<circle cx="32" cy="20" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>'+
       '<rect x="22" y="14" width="20" height="4" rx="1" fill="#2a1a10" stroke="#3a1a10" stroke-width="1.2"/>'+
@@ -164,7 +173,8 @@ function renderWyrm(){
   }else if(wyrEl)wyrEl.remove();
   if(G.spr){
     let wx,wy,o={};
-    const f=G.spr.id&&G.figs.find(q=>q.s+q.k+q.p===G.spr.id);
+    const acro=!!(G.spr.id&&String(G.spr.id).startsWith('acro:'));   // a sprite on an acrobat stack: beside the middle of its tile, no figure
+    const f=!acro&&G.spr.id&&G.figs.find(q=>q.s+q.k+q.p===G.spr.id);
     if(f){[wx,wy]=spotWorld(G.sk[f.s],G.sl[f.s]);o={dx:24,dy:-26}}
     else{const [x,y]=unkey(G.spr.k);wx=x*100+78;wy=y*100+22}
     let el=sprEl;
@@ -195,7 +205,7 @@ function renderTowers(){
   for(const q in have)have[q].remove();
   placeOverlay()}
 // the key of the tile a expansion move stands on (a tower move names its tile by q)
-const xpKey=m=>m.s!=null?G.sk[m.s]:m.q;
+const xpKey=m=>m.s!=null?G.sk[m.s]:m.q!=null?m.q:m.ac!=null?m.ac:m.k;
 // a prisoner or a tower top to take: a glowing ring with the figure, 'Take' (own ones 'Take back') or the label on the tower
 function capGlow(m,wx,wy,owner,k,dy){const me=sideToAct(),own=owner===me;
   const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[owner]);
@@ -208,6 +218,7 @@ function capSpots(){
   if(!G||!myTurn('cap'))return;
   for(const m of validMoves(sideToAct())){
     if(m.act==='cap'){const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===m.p);if(!f)continue;const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);capGlow(m,wx,wy,f.p,f.k,0)}
+    else if(m.act==='capacro'){const seats=(G.acr||{})[m.k]||[],n=seats.length||1,i=Math.max(0,seats.indexOf(m.p));const [ax,ay]=unkey(m.k);capGlow(m,ax*100+50+(i-(n-1)/2)*26,ay*100+50,m.p,'f',0)}
     else if(m.act==='captop'){const W=G.tow[m.q],[wx,wy]=towBase(m.q)||[0,0];if(!W||!W.f)continue;capGlow(m,wx,wy,W.f.p,W.f.k,-(9*Math.min(W.h,5)+36))}
   }
   placeOverlay()}
@@ -215,7 +226,7 @@ function capSpots(){
 function capCam(){
   if(!G||!myTurn('cap'))return;
   const keys=new Set([G.cur.cap]);
-  for(const m of validMoves(sideToAct()))if(m.act==='cap'||m.act==='captop')keys.add(xpKey(m));
+  for(const m of validMoves(sideToAct()))if(m.act==='cap'||m.act==='captop'||m.act==='capacro')keys.add(xpKey(m));
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 function onCap(m){if(UI.moved||!myTurn('cap'))return;buzz(10);performMove(m,sideToAct());markSeen()}
 
@@ -303,6 +314,30 @@ function bridgeSpots(p){
     xpGlowBtn(m,p,wx,y*100+50,xpSvg('bridge'),'Bridge',`Lay a bridge ${m.a===0?'north and south':'east and west'} here`,()=>onExtra(m));
   }
   placeOverlay()}
+// the siege and festival buttons in the tray (step fig): a glow on each follower that may slip out, or on each own figure to take home
+function escSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='esc')continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,xpSvg('esc'),'Escape','Slip this follower out of the town',()=>onExtra(m));
+  }
+  placeOverlay()}
+function backSpots(p){
+  if(!G||!myTurn('fig'))return;
+  for(const m of figMoves(p)){
+    if(m.act!=='back')continue;
+    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,xpSvg('firework'),'Take home','Take this figure home',()=>onExtra(m));
+  }
+  placeOverlay()}
+// the camera frames the siege or festival spots and the newest tile
+function festCam(){
+  if(!G||!myTurn('fig'))return;
+  const keys=new Set([G.cur.k]);
+  for(const m of figMoves(sideToAct()))if((m.act==='esc'||m.act==='back')&&m.s!=null)keys.add(G.sk[m.s]);
+  if(keys.size<2)return;
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 // the keep step: a glowing keep on each town tile; a tap builds the keep
 function keepAns(yes){if(UI.moved||!myTurn('keep'))return;buzz(10);performMove({act:'keep',yes},sideToAct());markSeen()}
 function keepSpots(){
@@ -420,10 +455,10 @@ function xpMoves(p){
 
 // buttons for the expansion moves
 function xpSpots(p){
-  if(!G||(!G.wyr&&!G.tow)||!UI.figK)return;
+  if(!G||(!G.wyr&&!G.tow&&!(G.ex&&G.ex.ci))||!UI.figK)return;
   for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
   UI.figs=UI.figs||[];
-  const moves=xpMoves(p),cur=G.cur.k,[cx,cy]=unkey(cur);
+  const moves0=xpMoves(p),moves=moves0.filter(m=>m.ac==null),cur=G.cur.k,[cx,cy]=unkey(cur);
   const dist=m=>{const [x,y]=unkey(G.sk[m.s]);return Math.abs(x-cx)+Math.abs(y-cy)};
   const mk=(m,wx,wy,html,label,aria,onClick)=>{
     const b=document.createElement('button');b.className='fglow xp';b._m=m;b.style.setProperty('--c',PCOL[p]);
@@ -431,6 +466,11 @@ function xpSpots(p){
     if(label){const a=document.createElement('span');a.className='flab';a.textContent=label;b.appendChild(a)}
     b.addEventListener('click',onClick);
     addOv(b,wx,wy);UI.figs.push(b);return b};
+  // the moves onto an acrobat tile (gate, spr with ac): a spot on the middle of that tile
+  for(const m of moves0.filter(m=>m.ac!=null)){const [ax,ay]=unkey(m.ac);
+    if(m.act==='spr')mk(m,ax*100+50,ay*100+50,xpSvg('sprite'),'Acrobat','Call the sprite to this acrobat',()=>onExtra(m));
+    else mk(m,ax*100+50,ay*100+50,pcHtml(FIGICON[m.k]||'meeple',p),'Acrobat','Send a follower through the gate to this acrobat',()=>onExtra(m));
+  }
   if(UI.figK==='lady'||UI.figK==='spr'){
     for(const m of moves){
       const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
@@ -475,7 +515,7 @@ function xpSpots(p){
 
 // tilt the camera to the expansion targets when they lie on other tiles
 function xpCam(){
-  if(!G||(!G.wyr&&!G.tow)||!UI.figK||!myTurn('fig'))return;
+  if(!G||(!G.wyr&&!G.tow&&!(G.ex&&G.ex.ci))||!UI.figK||!myTurn('fig'))return;
   const keys=new Set([G.cur.k]);
   for(const m of xpMoves(sideToAct()))keys.add(xpKey(m));
   if(keys.size<2)return;
@@ -525,6 +565,8 @@ function xpAI(m,s,end){
     pass:`${who(s)} keeps the abbey.`,
     barn:`${who(s)} builds a granary.`,
     bridge:`${who(s)} lays a bridge.`,
+    esc:`${who(s)} slips a follower out of the town.`,
+    back:`${who(s)} takes a figure home.`,
     keep:`${who(s)} ${m.yes?'builds a keep.':'scores the small town.'}`,
     flock:`${who(s)} ${m.go?'draws for the flock.':'drives the flock home.'}`,
     cart:`${who(s)} ${m.s===-1?'takes the cart home.':'drives the cart on.'}`,
@@ -532,11 +574,13 @@ function xpAI(m,s,end){
     bid:`${who(s)} bids ${m.b}.`,
     nobid:`${who(s)} passes.`,
     take:`${who(s)} keeps the tile for ${G&&G.baz?G.baz.bid:0}.`,
-    sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`
+    sell:`${who(s)} sells the tile for ${G&&G.baz?G.baz.bid:0}.`,
+    capacro:`${who(s)} takes a prisoner.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
   if(m.act==='bridge'&&G&&m.k){const [bx,by]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,bx*100+50,by*100+50);placeOverlay()}
   else if(m.act==='keep'&&G&&m.yes&&G.cur&&G.cur.keepQ&&G.cur.keepQ[0]){const F=G.fd[G.cur.keepQ[0].r],k0=F&&F.tiles&&F.tiles[0];if(k0){const [kx,ky]=unkey(k0),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,kx*100+50,ky*100+50);placeOverlay()}}
+  else if((m.ac!=null||m.act==='capacro')&&G){const [ax,ay]=unkey(m.ac!=null?m.ac:m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
   else if((m.act==='acro'||m.act==='pyr')&&G){const [ax,ay]=unkey(m.k),r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,ax*100+50,ay*100+50);placeOverlay()}
   else if(m.act==='barn'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100,m.y*100);placeOverlay()}
   else if(m.act==='abbey'&&G){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,m.x*100+50,m.y*100+50);placeOverlay()}
@@ -584,7 +628,7 @@ function buyChip(){
 }
 
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'ci',pic:'circus',n:'Circus and acrobats',t:'20 tiles. Followers near the tent score. Stack acrobats.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'ab',pic:'abbey',n:'Abbeys and reeves',t:'12 tiles. An abbey for the holes. Reeve, cart, granary.'},{k:'sp',pic:'bridge',n:'Bridges, keeps and bazaars',t:'12 tiles. Bridge a field, turn small towns into keeps, bid for tiles.'},{k:'hi',pic:'sheep',n:'Hills, flocks and vineyards',t:'18 tiles. A shepherd gathers sheep. Hills win ties.'},{k:'ci',pic:'circus',n:'Circus and acrobats',t:'20 tiles. Followers near the tent score. Stack acrobats.'},{k:'sg',pic:'camp',n:'Besieged towns',t:'4 tiles. These towns pay half, but their farmers double.'},{k:'sk',pic:'camp',n:'Camps',t:'6 more tiles for besieged towns.'},{k:'sh',pic:'shrine',n:'Shrines',t:'5 tiles. A shrine and a priory race for the points.'},{k:'fe',pic:'firework',n:'Festival',t:'10 tiles. Take any figure of yours back home.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);

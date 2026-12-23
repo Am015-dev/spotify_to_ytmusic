@@ -8,11 +8,12 @@ const travel=l=>((l>>1)+1)%3*2+(1-(l&1));
 // Start places for the parts that are on: chips=shuffle([0..5]); ferry first, then light, then market
 function setup(o){const I=TB.internal,G=I.G;
   if(o.beasts){(G.x=G.x||{}).beasts=1;for(const P of G.pl)if(!I.isSim(P.seat)){P.b=-1;P.sup2=[P.seat*100+20]}}
-  if(!o.ferry&&!o.light&&!o.market)return;
+  if(!o.ferry&&!o.light&&!o.market&&!o.table)return;
   const chips=[0,1,2,3,4,5];I.shuffle(chips);
   G.x=G.x||{};const X=G.x;X.at=X.at||{};for(const p of ['ferry','light','market'])if(o[p])X[p]=1;
   if(o.ferry)X.at.ferry=chips.shift();
   if(o.light)X.at.light=chips.shift();
+  if(o.table&&G.np>2&&!G.sim){X.table=1;TB.x.tableSetup()}
   if(o.ferry)TB.x.ferrySetup();
   if(o.light)TB.x.lightSetup();
   if(o.market){X.at.market=chips.shift();X.mkInf=1;X.mk=[null,null];X.mkV=false;X.li=[0,0,0,0,0,0]}
@@ -20,6 +21,7 @@ function setup(o){const I=TB.internal,G=I.G;
 
 // Influence lying on Location l goes to the first player who claims it
 function lying(seat,l){const I=TB.internal,G=I.G,X=G.x;
+  if(X&&X.pr)TB.x.broken(seat,l);
   if(X&&X.out)TB.x.caravan(seat,l);   // the Gold Caravan pays at every claim
   if(!X||!X.li||!X.li[l])return;
   const n=X.li[l];X.li[l]=0;I.gainInf(seat,n,'left by the Market');

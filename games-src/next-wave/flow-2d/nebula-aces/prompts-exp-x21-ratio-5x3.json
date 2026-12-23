@@ -1,0 +1,20 @@
+{
+ "box": "x21",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x21-bulldog",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A thick wedge-shaped gunship with a low brow and two side sponsons carrying long guns. Cream hull, orange trim."
+  ],
+  [
+   "exp-x21-brute",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A heavy arrowhead fighter with bent armour plates at its edges and a turret behind the cockpit. Black and dark grey hull, white edges, red lamps."
+  ],
+  [
+   "exp-x21-raptor",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A rounded bomber that forks into two long prongs in front, with a ball turret and bomb cells underneath. Bronze and brown hull, green trim."
+  ]
+ ]
+}

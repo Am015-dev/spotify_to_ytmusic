@@ -12,6 +12,14 @@ Rules: REAL-GAME-SPEC.md. Working rules: ../PLAYBOOK-MISTAKES.md (chapter number
 Holding a finger on any piece for half a second always opens its sheet. Closing a sheet changes nothing: same picked card, same frame, same turn.
 Sheet, always in this order: picture, name, curse in words, power, its 8 cards, "Now:" one line about this very moment, at most one button.
 
+## What the table says by itself, in every mode (src/clear.js; facts only, the bulb is the only advice)
+- Beside a glowing space: what my card leaves there ("next: 4 to 9, not red", "next: only a Prism fits", "too few numbers: 2 Prisms to fill it"). A last space says what it does ("wakes one").
+- In the next free space of a row, always: the numbers that still fit, or "only" and a Prism.
+- Between board and hand the chain: Fill a row > Sleeper wakes: +8 cards > Gem on it > Star. The lit step and the line come from the same decision (`say`), so they never disagree.
+- The line: at most 12 words, a verb first; danger (short of cards, River without a Prism) comes before every lesson. After a move: what it changed.
+- Cards left (hand and deck) for everyone, red from 3 down. Recipes I can pay have a blue frame. A curse asleep is grey, awake it is red and the hand cards it stops say "not on rows".
+- After a loss: one sentence about this very table that would have helped (`helped`).
+
 ## A teammate's turn (4.5)
 One tap per move. Name tag on the played card, white ring, the card travels, one line says it ("Wren plays blue 4 on the Up row").
 If it causes more (a Sleeper wakes, a Gem, a Star) that follows inside the same move at 1.5 s or more each. The last picture rests until a tap.

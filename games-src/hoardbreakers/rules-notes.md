@@ -175,8 +175,7 @@ Why the published places were lost almost every time. Numbers of heroes, monster
 Three faults were ours: a tie went to the weakest hero; companions packed the beginners' hands; the brain looked only at its own turn. Now: ties and lost treasures as above; `D.HEROES[id].strong` = the hand
 that wins most (4,200 games with random hands); weights in `ai.js` found by search; `look.js` tries its best plans on shuffled copies one round ahead, `judge.js` (a small net) says how good the end looks.
 It never sees the order of a deck (`look-test.js`). Win rates: `node sim-look.js <no> <level> <heroes> <seconds>`. `sim-adv.js` measures the quick brain with beginners' hands, far lower.
-Measured 22 Dec, two heroes, nine hard places of the road: Normal 39 % of 176 games (shut 11, dozen 78, first 39, satchel 72, guard 50, five 33, candles 47, crown 35, out 24, wake 0); Easy with its help 68 % of
-102 games (satchel 100, guard 100, first 83, five 82, crown 64, out 64, candles 64, shut 33, wake 18). About 12 games a place: a place can be 15 points off. Still too hard: Shut Doors and The Red One.
+Measured 23 Dec, two heroes, ten places of the road: Normal 43 %, Easy with its help 77 % of 102 games each; Duskholm, eleven places: Normal 18 % of 195, Easy 44 % of 194. Place by place: `../REVIEWS/publish/hoardbreakers-complete.md`. Still too hard: The Red One, and in Duskholm Robbing the Host, One After the Other and both nights with the Host (never won).
 
 ## Open points
 - Which printed tiles have which arrow and walls. What the thirteen adventures ask, beyond a few names.

@@ -392,7 +392,8 @@
      "source": "BOOK"
     }
    ],
-   "offered": true
+   "offered": true,
+   "checked": "23 Dec 2026, independent check: stitchwise/extras-check-test.js (240 games, own book-keeping), extras-page-test.js"
   },
   {
    "id": "x3",
@@ -688,7 +689,8 @@
      "note": "nothing is published for the pair; it follows from the opponent having no board"
     }
    ],
-   "offered": true
+   "offered": true,
+   "checked": "23 Dec 2026, independent check: stitchwise/extras-check-test.js (240 games, own book-keeping), extras-page-test.js"
   }
  ],
  "searched": "Publisher rule books (anniversary, solo, bonus card), a public encyclopedia article and web searches. The big fan database answered 403. Retheme and stand-alone sibling games are separate games, not counted."

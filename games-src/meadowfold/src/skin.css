@@ -653,6 +653,11 @@ html body .gxst-q.gxst-qfix{display:none}
 .acard.ekc{background:#e3f6f3!important;border-top:5px solid #2b9a8f!important}
 .track.ek{display:flex;align-items:center;justify-content:center;gap:3px;font-size:15px;white-space:nowrap}.track.ek .slot i{color:#2b9a8f}
 #strip .donec{min-width:max-content}
+.setup .xsum{grid-column:1/-1;text-align:center}
+.xsum p{margin:0 0 6px;font-size:16px;font-weight:700}
+.xbtns{display:flex;gap:8px}
+.xbtns .btn{flex:1;min-height:44px}
+.twob .btn small{display:block;font-size:14px;font-weight:600}
 
 /* ===== v5 ONE TABLE: my valley, under it the tray (line and tokens), under that the cards. The rival's valley has its own place. Nothing changes size during a turn. =====
    wide (1100 px and more): my cards | valley + tray | rival, the offered animals below. Everything else: one column; the rival's valley opens over tokens and cards. */
@@ -779,3 +784,9 @@ html body .gxst-card{border:0;border-radius:14px;box-shadow:0 8px 24px rgba(60,3
 html body .gxst-btn{border:2px solid #cdb389;background:#fff}html body .gxst-btn.pri{background:var(--go);border-color:#fff;color:#fff}
 @media (max-width:899px){html body .gxst-card.gxst-picker{left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(380px,94vw);box-shadow:0 0 0 100vmax rgba(40,26,10,.6),0 8px 24px rgba(0,0,0,.4)}}
 @media (max-width:1099px),(max-height:520px){html.mfls #strip>*{visibility:hidden}}html.mfls #tally{visibility:hidden}
+/* all extras on, laptop: the refuges never lie on the offered animals, and the score table gives way (short rows) once my cards take two rows */
+@media (min-width:1100px) and (min-height:521px){
+  .hasref #strip .sg-row .srow.srow{width:auto;justify-content:center}.hasref #strip .sg-row .acard{width:auto;flex:1 1 0;max-width:216px;min-width:0}
+  #board:has(#strip .sg-mine .acard:nth-child(3)) #tally td span{display:none}
+  .hasref #strip .sg-row .acard .slot,.hasref #strip .sg-row .acard .slot i{min-width:19px!important}.hasref #strip .sg-row .acard .track{gap:1px}
+}
