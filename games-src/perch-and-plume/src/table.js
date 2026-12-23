@@ -210,7 +210,7 @@ function drawHand(s, me) {
   var tuck = mine && Q && /^(pwTuck|toss|bonus)$/.test(Q.h) && (Q.h !== 'bonus' || Q.d.kind === 'card' || Q.d.also);
   var xh = mine && Q && Q.h === 'x' ? Q.d.opts.filter(function (o) { return o.id && o.i != null; }).map(function (o) { return o.id; }) : [];
   var at = el.scrollLeft;
-  el.classList.toggle('ch', !!(isPhone() && ids.length > 2 && (xh.length || tuck && !gate(Q)))); el.classList.toggle('few', ids.length < 4);   // phone: a card to choose from my hand, then all of it lies in view, nothing slides
+  el.classList.toggle('ch', !!(isPhone() && matchMedia('(orientation:portrait)').matches && ids.length > 2 && (xh.length || tuck && !gate(Q)))); el.classList.toggle('few', ids.length < 4);   // phone: a card to choose from my hand, then all of it lies in view, nothing slides
   el.style.setProperty('--n', Math.max(ids.length, 1));
   setH(el, hide ? '' : ids.length ? ids.map(function (id) {
     var sel = UI.sel && UI.sel.id === id, can = mine && (!Q || Q.h === 'play2') && (!UI.sel || sel) && canPlay(id);   // something chosen: the other cards rest

@@ -275,8 +275,8 @@ var UI = (function () {
       app.classList.add('tbl'); app.classList.remove('tiny'); var mh = H - say.offsetHeight - $('#rival').offsetHeight - $('#me').offsetHeight - 15, lc = Math.min(64, (mh - 14) / 5), mw = W - 5 * Math.floor(lc) - 14 - 100 - 12, lw = Math.min((mw - 36 - 25) / 5, (mh - 14) / 3 / 1.1, 88);
       put(lc, lw, Math.min((mh - 14) / 3, lw * 1.36), 36, 5); if (x2) st.setProperty('--ww', Math.floor(Math.min(lw, (mw - 36 - 3 * lw - 26) / 3)) + 'px'); return;
     }
-    var SIDE = 132, BW = 16, cell = 0, ch = 0, dk = 36, cwMax = Math.min((W - dk - 25) / 5, x2 ? (W - dk - 172) / 3 : 999), fr = free - 22;
-    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 40; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c <= 41 && ch >= 66) { cell = c; break; } }
+    var html0 = document.documentElement, SIDE = 132, BW = 16, cell = 0, ch = 0, dk = 36, cwMax = Math.min((W - dk - 25) / 5, x2 ? (W - dk - 172) / 3 : 999), fr = free - 22;
+    if (!land) for (var c = Math.floor(Math.min((W - SIDE - BW - 8) / 5, 96)); c >= 40; c--) { ch = (fr - 5 * c - BW - 10) / 3; if (ch >= Math.min(76, cwMax * 1.2) || c <= 41 && ch >= (html0.classList.contains('camp') ? 60 : 66)) { cell = c; break; } }
     app.classList.toggle('tbl', !!cell);
     if (cell) { var cw = Math.min(cwMax, ch / 1.14); ch = Math.min(ch, cw * 1.36); put(cell, cw, ch, dk, Math.max(5, Math.min(12, (fr - 5 * cell - BW - 3 * ch) / 3))); }
     else {
