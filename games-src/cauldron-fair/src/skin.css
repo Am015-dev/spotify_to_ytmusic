@@ -214,12 +214,11 @@ html.ph{--gx-bar-h:48px}html.ph .gx-bar{height:48px;min-height:48px;overflow:vis
 .rboard .rhelp{grid-column:1/-1;font-size:15px;line-height:1.3;color:#fff6df;background:rgba(40,24,10,.82);border:1px solid rgba(255,240,210,.35);border-radius:10px;padding:5px 10px;text-align:center}
 .rbt.big{flex-direction:column;height:auto;min-height:78px;padding:4px 8px}.rbt .rlb,.rdp .rlb{display:block;font-style:normal;font-size:13px;font-weight:800;color:#fff6df;white-space:nowrap}
 .rdp{display:inline-flex;flex-direction:column;align-items:center}
-.rboard{grid-template-rows:auto auto minmax(0,1fr) auto}
-@media (orientation:landscape) and (max-height:520px){.rboard{grid-template-rows:auto auto minmax(0,1fr)}.rside{grid-row:3}.rpot{grid-row:3}.rboard .rhelp{font-size:13px;padding:2px 8px}}
+.rboard{grid-template-rows:auto minmax(0,1fr) auto auto}   /* gems, pot, its line, flask */
+@media (orientation:landscape) and (max-height:520px){.rboard{grid-template-rows:auto minmax(0,1fr) auto}.rside{grid-row:2}.rpot{grid-row:2}.rboard .rhelp{font-size:13px;padding:2px 8px}}
 #fortchip{min-height:44px;border-radius:22px;box-sizing:border-box}
 /* R3 fix (375x667 shop): rows size to their content, so a price is never cut under the next awning; the short stall line stays; the list scrolls if it must */
 @media (max-height:760px) and (orientation:portrait){
-  .mkt .stalls .rbar{order:-1}   /* rubies first: they never hide below the scroll */
   .mkt .stalls{grid-auto-rows:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
   .stall .sdo{display:block;font-size:12px;min-height:14px;margin:-1px 0 0}
   html.sk-stall .stall{border-width:26px 12px 8px;border-image-width:26px 12px 8px}
@@ -406,10 +405,7 @@ html.ph-l body .meter .mboom{display:none}html.ph-l body .meter{gap:4px;padding:
 html body .tok.no svg.chip{opacity:.5}
 html body .tok.no .pc{color:#e6d6b4}
 html body .tok.pick{outline:3px solid #ffe9a8;outline-offset:-3px;border-radius:10px}
-html body .mkt .sinfo.act{display:flex;align-items:center;gap:10px;max-height:none;overflow:visible;flex:0 0 auto}
-html body .mkt .sinfo.act .stx{flex:1}
 html body .mkt .sinfo .sbuy{flex:none;min-height:44px;min-width:110px;font-size:16px;margin:0}
-html body .mkt .sinfo .swhy{flex:none;max-width:40%;color:#ffc9b0}
 /* the rival's pot is not mine: blue table light, a blue rim and a plain name plate */
 #potowner{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:6;background:#24508f;color:#fff;font-weight:800;font-size:18px;padding:5px 16px;border-radius:8px;border:2px solid #dbe8ff;white-space:nowrap;pointer-events:none}
 #potowner[hidden]{display:none}
@@ -441,9 +437,30 @@ html:not(.ph) .tb{height:44px}html:not(.ph) .tb b{font-size:20px}html:not(.ph) .
 .gxst-docked.gxst-picker .gxst-list{max-height:calc(100dvh - 170px)}
 .gxc-node.next .gxc-disc{border-radius:50%}
 .rsfoot .btn.go:not(.off),#acts .btn.hurryb,#acts .btn.backb{background-clip:content-box!important}
-/* laptop: a question is a card beside the pot, not a form across the whole dock; the pot keeps its size */
-@media (min-width:1200px){html:not(.ph) #qbox:not([hidden]){position:fixed;right:24px;top:176px;width:clamp(300px,23vw,480px);max-height:calc(100vh - 380px);overflow:auto;z-index:40;padding:16px;gap:12px;background:#f3e2bd;border:4px solid #6b3a1e;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
-html:not(.ph) #qbox .opts.g2{grid-template-columns:1fr}html body:not(.x) #qbox .opts .btn{white-space:normal;text-align:left}}
+/* laws, 23 Dec: one place to look. Laptop: the order stands over the bag and Stop, in the middle under the pot; a question lies there too, over the bag, as on the phone */
+@media (min-width:1024px){
+html:not(.ph) .gx-dock-body.deckon{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;width:min(100%,800px);margin-inline:auto}
+html:not(.ph) .gx-dock-body.deckon #acts{flex:0 0 auto}html:not(.ph) #instr{justify-content:center;min-height:42px}
+html:not(.ph) #toast{bottom:auto;top:150px}
+html:not(.ph) #ratchip{right:auto;left:calc(50% - 400px);align-items:flex-start}html:not(.ph) #x2act{right:calc(50% - 400px)}   /* what I can call stands over the bag's row, not at the edge of the screen */
+}
+@media (min-width:1200px){html:not(.ph) #qbox:not([hidden]){position:fixed;left:0;right:0;bottom:8px;margin-inline:auto;width:min(calc(100vw - 32px),800px);min-height:290px;max-height:62vh;box-sizing:border-box;overflow:auto;z-index:40;padding:14px 16px;gap:12px;background:#f3e2bd;border:4px solid #6b3a1e;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+html:not(.ph) .gx-dock:has(#qbox:not([hidden])) #instr{visibility:hidden}
+html body:not(.x) #qbox .opts .btn{white-space:normal;text-align:left}
+html body:not(.x) #qbox .opts.many{grid-template-columns:repeat(4,minmax(0,1fr))}html body:not(.x) #qbox .opts.many .btn{min-height:44px;padding:2px 8px}html body:not(.x) #qbox .opts.many .cb svg{width:28px;height:28px}}
+html.ph.ph-p:not(.ph-short) #qbox:not([hidden]){min-height:270px;box-sizing:border-box}   /* the order keeps its place */
+/* the shop: order, bag and buttons across the middle of the stalls */
+.smid{position:sticky;top:0;bottom:0;z-index:3;background:rgba(40,24,10,.9);border-radius:12px;grid-column:1/-1;align-self:center;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sinfo .sord{display:block;font-size:17px;text-align:center;color:#ffe9a8}.sinfo .sdesc{display:block}
+html body .mkt .smid .sinfo{flex:0 0 auto;height:88px;max-height:none!important;overflow:auto!important;box-sizing:border-box;padding:5px 10px;font-size:15px;line-height:1.2;text-align:center}
+@media (max-width:1023px){html body .mkt .smid .sinfo{height:78px}.smid .shopfoot .shopbag,.smid .shopfoot .btn.go{min-height:50px!important}.smid{gap:4px}}
+.smid .shopfoot .shopbag{flex:1 1 0;min-width:0}.smid .shopfoot .sbuy{flex:0 0 104px;min-height:56px;min-width:0;margin:0;padding-inline:6px}.smid .shopfoot .btn.go.confirm{flex:0 0 128px;background-color:#a8481a!important;color:#fff7e0!important}
+@media (min-width:1024px) and (min-height:900px){
+  html:not(.ph) body .mkt .stalls{max-width:900px}html body .mkt .stalls .stall{min-height:200px}html body .mkt .stalls .tok svg.chip{width:88px;height:88px}html body .mkt .stalls .tok{min-height:124px}
+}
+@media (min-width:1024px){.smid .shopfoot .sbuy{flex-basis:200px}.smid .shopfoot .btn.go.confirm{flex-basis:220px}html body .mkt .smid .sinfo .sord{font-size:20px!important}}
+/* a patient is one big button */
+.patpick{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;margin:0 0 8px;padding:7px 10px;background:#fff;border:3px solid #f2b81e;border-radius:14px;cursor:pointer}.patpick .atx>*{display:block}.patpick .atx>span{font-size:15px;line-height:1.25}
 @media (min-width:1024px){.stg .dsheet{width:min(100%,860px);box-sizing:border-box;margin-inline:auto}}
 .cfgfoot{bottom:calc(-12px - env(safe-area-inset-bottom,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2}.cfgfoot .btn{width:100%;min-height:52px}   /* cards showed under the Done button */
 

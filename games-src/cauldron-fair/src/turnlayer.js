@@ -32,7 +32,7 @@ function instrInfo() {
     if (G.round === LASTD()) return { who: 'YOUR TURN', text: 'Last day! Draw or Stop. All reveal together.' };
     if (!me.pot.length) return { who: 'YOUR TURN', text: 'Tap the bag to draw a chip.' };
     const ws = CF.whiteSum(me), lim = CF.limitOf(G, me), safe = lim - ws;
-    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + ' of ' + lim + '. One more white explodes!' : 'Whites ' + ws + ' of ' + lim + '. Draw or stop?' };
+    return { who: 'YOUR TURN', text: safe <= 0 ? 'At ' + ws + ' of ' + lim + '! Draw anyway, or stop?' : 'Whites ' + ws + ' of ' + lim + '. Draw or stop?' };
   }
   if (G.phase === 'brew' && me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 };   // R28: once decided it is never "YOUR TURN" (day 9)
   if (me.q && !evalQ(me)) {
@@ -67,7 +67,7 @@ function dayCard() {
   const e = h('div#goalcard.dayc', { role: 'dialog', 'aria-label': 'Day ' + G.round }), li = [];
   for (const p of G.players) { if (p.seat === v) continue; const r = G.hist.find(x => x.round === G.round - 1 && x.seat === p.seat), b = (r && r.bought) || []; if (!r) continue; li.push(h('li', h('span.dcav', { html: avHTML(p.seat, 36) }), h('span', p.name + (b.length ? ' bought' : ' bought nothing')), b.map(k => h('span.cb', { 'aria-label': keyName(k) }, chipN(k, 36))))); }
   if (me.rat > me.droplet) li.push(h('li', h('span.dcav', { html: ico('rat', 36) }), h('span', 'You are behind: start ' + plural(me.rat - me.droplet, 'space') + ' further.')));
-  e.appendChild(h('div.gc', h('h3', 'Day ' + G.round + ' of ' + LASTD()), h('div.dcf.' + c.kind, fortImg(c, 'dcimg'), h('div', h('b', c.name), h('p', fortShort(c)), h('small', c.kind === 'blue' ? 'Lasts all day' : 'Happens now'))), h('ul.dcl', li), h('button.gcok', { type: 'button' }, 'Start brewing')));
+  e.appendChild(h('div.gc', h('h3', 'Day ' + G.round + ' of ' + LASTD()), h('div.dcf.' + c.kind, fortImg(c, 'dcimg'), h('div', h('b', c.name), h('p', fortShort(c)), h('small', c.kind === 'blue' ? 'Lasts all day' : 'Happens now'))), h('ul.dcl', li), h('button.gcok', { type: 'button' }, 'Got it, start day ' + G.round)));
   e.addEventListener('click', () => { e.remove(); schedule(); }); document.body.appendChild(e); snd('page');
 }
 setInterval(() => { try { rfScan(); instrBar(); dayCard(); if (UI.rsOpen && $('#lpb') && !(LP.src && LP.src.closest && LP.src.closest('#rs'))) lpHide(); } catch (e) { } }, 200);
@@ -91,7 +91,7 @@ function goalCard(force) {
 
   const n = LASTD();
   e = h('div#goalcard', { role: 'dialog', 'aria-label': 'The goal' });
-  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Let\u2019s brew</button></div>';
+  e.innerHTML = '<div class="gc"><h3>Have the most points after ' + n + ' days.</h3><ul><li>Chips from your bag move along your pot.</li><li>Stop before the whites pass 7, or it explodes.</li><li>Your last space pays coins and points.</li></ul><button type="button" class="gcok">Got it, let\u2019s brew</button></div>';
   e.addEventListener('click', () => { e.remove(); schedule(); });
   document.body.appendChild(e);
 }

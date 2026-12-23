@@ -811,5 +811,33 @@
    "note": "The hint is the lightbulb's own advice (hlpSuggest in ui10.js)."
   },
   "after": "AIDELAY=150"
+ },
+ "cauldron-fair": {
+  "play": "Play: you against one computer maker on Easy, Hedge Aunts, Night Distillers and Exchange Rack on (as offered)",
+  "start": [
+   "[data-a=start][data-m=vs]"
+  ],
+  "line": "#qbox:not([hidden]) .qx,#instr:not(.rv)",
+  "lit": "#acts .bagb:not(.off):not(.rbag),#acts .stopb:not(.off),#acts .flb,#qbox [data-a=mv],#ratchip .ratb,#patsheet .patpick,#x2act button,.dec [data-a=mv],.dpick,#rs .tok.tglow:not([disabled]),#rs .rtg.tglow:not(.here),#rs .rbt.tglow",
+  "go": "#ratchip .ratrow button",
+  "pop": "#goalcard,#patsheet,#auntsheet,#rs:not([hidden])",
+  "popline": ".dsheet .dec .sm,.sord,.rhelp,.drhl,#goalcard h3,#patsheet h3,#auntsheet h3",
+  "pri": ".go,.gcok,.stopb",
+  "skip": "^(menu|hint|undo|rules|close|×|back|log|speed|exchange rack|distilling|the three aunts|patient)",
+  "mine": "UI.started&&!!G&&G.phase!=='over'&&!UI.rsOpen&&!BF.pulling&&Date.now()>BF.fxUntil&&(!!G.players[0].q||G.phase==='brew'&&G.players[0].st==='draw'&&!G.players[0].lock)",
+  "move": "[G&&G.round,G&&G.phase,G&&G.players[0].pot.length,G&&G.players[0].q&&G.players[0].q.h]",
+  "over": "!!G&&G.phase==='over'",
+  "state": "[G,UI.shopSel,UI.shopInfo,UI.rubySel,UI.ratOpen]",
+  "sim": {
+   "init": "var o=optObj();return CF.newGame({players:2,seed:seed,ai:[null,level],setMode:o.sets==='own'?1:o.sets,aunts:!!o.aunts,still:!!o.still,rack:!!o.rack})",
+   "mine": "CF.pending(S)[0]===0",
+   "legal": "CF.moves(S,0)",
+   "rival": "CF.AI.choose(S,CF.pending(S)[0],level)",
+   "hint": "CF.AI.choose(S,0,'normal')",
+   "apply": "return CF.apply(S,CF.pending(S)[0],m)",
+   "over": "S.phase==='over'",
+   "won": "S.winners.length===1&&S.winners[0]===0",
+   "note": "The hint is the lightbulb's own advice (hlpSuggest in ui10.js)."
+  }
  }
 }

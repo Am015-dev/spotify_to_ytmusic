@@ -10,13 +10,13 @@ Object.assign(QINFO, {
   s1: ['Aunt Mend', () => 'Your pot exploded. Pay the silver penny to undo it?'],
   s4: ['Aunt Hush', p => 'Pay the silver penny: points, shopping and the die?'],
   six: ['Aunt Rummage', () => 'Tap the chips you want, in your order'],
-  asidep: ['Laid aside', () => 'This chip must go in your pot now'],
+  asidep: ['Laid aside', () => 'Put this chip in your pot now'],
   y6: ['Ruby leap', p => 'You have ' + plural(p.rubies, 'ruby', 'rubies') + '. Pay 1 for 3 more spaces?'],
   g5: ['Early start', (p, d) => 'Pick a chip up to ' + d.max + ' for tomorrow\'s pot'],
-  gold: ['The gold aunt', (p, d) => D.X2.aunts.g[d.k].text],
+  gold: ['The gold aunt', (p, d) => 'Pay the penny? ' + D.X2.aunts.g[d.k].text],
   coins: ['The bronze aunt', (p, d) => d.own ? 'You took the points. Shop with ' + d.n + ' coins for a penny?' : 'You have ' + p.res.coins + ' coins. ' + d.n + ' more for a penny?'],
   polish: ['Aunt Polish', () => 'Swap chips of today\'s pot for bigger ones'],
-  again: ['Aunt Again', () => 'One of today\'s chips once more, free']
+  again: ['Aunt Again', () => 'Take one of today\'s chips again, free?']
 });
 ['s4', 'g5', 'gold', 'coins', 'polish', 'again'].forEach(k => { EVAL_Q[k] = 1; });
 // ---- the three aunts beside the pot: a button with the pennies of the maker you look at
@@ -34,7 +34,7 @@ function auntSheet() {
   const v = viewSeat(), p = G.players[v >= 0 ? v : focusSeat()], legal = v >= 0 ? (UI.legal[v] = mvList(v)) : [];
   const row = k => { const a = D.X2.aunts[k][G.aunts[k]], ms = k === 's' ? legal.filter(m => m.t === 'aunt') : [];
     return h('div.auntrow' + (p.pen[k] ? '' : '.spent'), h('span.apic', { html: auntSVG(k, 72) }), h('div.atx', h('b', a.name), h('p', a.text), ms.length ? h('div.abtn', ms.map(m => h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.indexOf(m) }, m.label.replace(/^Aunt \w+: /, '').replace(/^./, c => c.toUpperCase())))) : h('small', p.pen[k] ? { s: G.aunts.s === 1 ? 'Asked after an explosion.' : G.aunts.s === 4 ? 'Asked in the evening.' : 'While you brew, before you stop.', b: 'Asked at the shop.', g: 'Asked in the evening.' }[k] : 'Penny spent.')), h('span.apen', { html: pennySVG(k, p.pen[k], 40) })); };
-  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Your three aunts'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row)));
+  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Call an aunt, or close'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row)));
   s.addEventListener('pointerdown', e => { if (e.target === s) s.remove(); });  s.addEventListener('click', e => { if (e.target.closest('[data-a=mv]')) setTimeout(() => s.remove(), 0); }); document.body.appendChild(s);
 }
 addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#auntsheet') || (G && !G.pre && $('#patsheet')); if (s) s.remove(); } });
