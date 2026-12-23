@@ -23,24 +23,36 @@ function pDone(oe,lv,virt){if(!oe.length)return 1;const left=tilesLeft();if(left
     let q=1;for(const c of cells){const [x,y]=unkey(c);const f=fitCount(x,y,virt);if(!f)return 0.02;q*=Math.min(1,.55+f/left*3)}return base*q}
   return base}
 // summary of a feature for valuing: from a board root or a probe group
-function descRoot(r,lv){const F=G.fd[r];if(F.ty==='C'||F.ty==='R')return {ty:F.ty,tiles:F.tiles.length,oe:F.oe,pen:F.pen||0,cat:F.cat,inn:F.inn,done:F.done,p:F.done?1:pDone(F.oe,lv)};
-  if(F.ty==='M'||F.ty==='G'){const nb=nbrCount(F.x,F.y);return {ty:'M',nb,done:F.done,vin:F.ty==='M'&&G.ex&&G.ex.hi?priVin(F.x,F.y):0}}
-  const cs=[];const seen=new Set();for(const c of F.ct){const q=find(c);if(seen.has(q))continue;seen.add(q);const C=G.fd[q];cs.push(C.done?1:pDone(C.oe,lv))}return {ty:'F',cities:cs,roots:[r]}}
+function descRoot(r,lv){const F=G.fd[r];if(F.ty==='C'||F.ty==='R')return {ty:F.ty,tiles:F.tiles.length,oe:F.oe,pen:F.pen||0,cat:F.cat,inn:F.inn,done:F.done,p:F.done?1:pDone(F.oe,lv),sg:!!F.sg};
+  if(F.ty==='M'||F.ty==='G'){const nb=nbrCount(F.x,F.y);return {ty:'M',nb,done:F.done,vin:F.ty==='M'&&G.ex&&G.ex.hi?priVin(F.x,F.y):0,duel:F.done?1:duelMul(F.x,F.y)}}
+  const cs=[],sgc=[];const seen=new Set();for(const c of F.ct){const q=find(c);if(seen.has(q))continue;seen.add(q);const C=G.fd[q];cs.push(C.done?1:pDone(C.oe,lv));sgc.push(!!C.sg)}return {ty:'F',cities:cs,sgc,roots:[r]}}
 // the hills box: a group of the new tile with the new tile on a hill sets hillNew (see shares)
 function descGroup(g,pr,lv,virt){const d=descGroup0(g,pr,lv,virt);if(virt&&G.ex&&G.ex.hi&&TT[virt.t].hill)d.hillNew=1;return d}
-function descGroup0(g,pr,lv,virt){if(g.ty==='C'||g.ty==='R')return {ty:g.ty,tiles:g.tiles,oe:g.oe,pen:g.pen||0,cat:g.cat,inn:g.inn,done:g.done,p:g.done?1:pDone(g.oe,lv,virt)};
-  if(g.ty==='M'||g.ty==='G'){let vin=0;if(g.ty==='M'&&G.ex&&G.ex.hi){if(g.roots.length){const F=G.fd[g.roots[0]];vin=priVin(F.x,F.y,virt)}else if(virt)vin=priVin(virt.x,virt.y)}return {ty:'M',nb:g.nb,done:g.done,vin}}
+function descGroup0(g,pr,lv,virt){if(g.ty==='C'||g.ty==='R')return {ty:g.ty,tiles:g.tiles,oe:g.oe,pen:g.pen||0,cat:g.cat,inn:g.inn,done:g.done,p:g.done?1:pDone(g.oe,lv,virt),sg:g.ty==='C'&&sgOf(g,virt)};
+  if(g.ty==='M'||g.ty==='G'){let vin=0;if(g.ty==='M'&&G.ex&&G.ex.hi){if(g.roots.length){const F=G.fd[g.roots[0]];vin=priVin(F.x,F.y,virt)}else if(virt)vin=priVin(virt.x,virt.y)}const at=g.roots.length?G.fd[g.roots[0]]:virt;return {ty:'M',nb:g.nb,done:g.done,vin,duel:g.done||!at?1:duelMul(at.x,at.y,virt)}}
   // field: its towns after this placement (a town joined by this tile is looked up in its new group)
-  const rootToG={};pr.groups.forEach((q,j)=>{if(q.ty==='C')for(const r of q.roots)rootToG[r]=j});const seen=new Set();const cs=[];
-  const addG=j=>{if(seen.has('g'+j))return;seen.add('g'+j);const q=pr.groups[j];cs.push(q.done?1:pDone(q.oe,lv,virt))};
-  for(const r of g.cityRoots){if(rootToG[r]!=null)addG(rootToG[r]);else if(!seen.has(r)){seen.add(r);const C=G.fd[r];cs.push(C.done?1:pDone(C.oe,lv))}}
-  for(const c of g.localCities)addG(pr.segGroup[c]);return {ty:'F',cities:cs,roots:g.roots,virt}}
+  const rootToG={};pr.groups.forEach((q,j)=>{if(q.ty==='C')for(const r of q.roots)rootToG[r]=j});const seen=new Set();const cs=[],sgc=[];
+  const addG=j=>{if(seen.has('g'+j))return;seen.add('g'+j);const q=pr.groups[j];cs.push(q.done?1:pDone(q.oe,lv,virt));sgc.push(sgOf(q,virt))};
+  for(const r of g.cityRoots){if(rootToG[r]!=null)addG(rootToG[r]);else if(!seen.has(r)){seen.add(r);const C=G.fd[r];cs.push(C.done?1:pDone(C.oe,lv));sgc.push(!!C.sg)}}
+  for(const c of g.localCities)addG(pr.segGroup[c]);return {ty:'F',cities:cs,sgc,roots:g.roots,virt}}
+// besieged towns (switches sg, sk): a probe group always holds the new tile's town segments, so it is besieged when the new tile is or a joined root is
+function sgOf(q,virt){if(!(G.ex.sg||G.ex.sk))return false;const newSg=!!(virt&&TT[virt.t].siege&&q.segs&&q.segs.some(i=>segsOf(virt.t)[i].ty==='C'));return newSg||q.roots.some(r=>G.fd[r].sg)}
+// shrine duel (switch sh): a priory or shrine open beside a rival of the other kind; the chance to be first = own laid neighbours / (own + rival's), 1 when no rival
+function duelKind2(x,y,virt){if(virt&&virt.x===x&&virt.y===y)return TT[virt.t].shr?'shr':TT[virt.t].mon?'pri':null;return duelKind(x,y)}
+function duelMul(x,y,virt){if(!G.ex.sh)return 1;const kb=duelKind2(x,y,virt);if(!kb)return 1;
+  // laid neighbours (the centre itself excluded), the new tile counted when it touches the square
+  const near=(ax,ay)=>nbrCount(ax,ay)-(G.tiles[key(ax,ay)]?1:0)+(virt&&!(virt.x===ax&&virt.y===ay)&&Math.max(Math.abs(virt.x-ax),Math.abs(virt.y-ay))===1?1:0);
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const qx=x+dx,qy=y+dy,kp=duelKind2(qx,qy,virt);if(!kp||kp===kb)continue;
+    if(!(virt&&virt.x===qx&&virt.y===qy)){const N=G.tiles[key(qx,qy)];if(!N)continue;const mi=TSEG[N.t].findIndex(s=>s.ty==='M'||s.ty==='G');if(mi<0)continue;const q=G.fd[find(N.s0+mi)];if(q.done)continue}
+    const own=near(x,y),riv=near(qx,qy);return own/Math.max(1,own+riv)}
+  return 1}
 // expected final points of a feature for whoever holds the majority there
 function worth(d,lv){const left=tilesLeft(),prog=1-left/Math.max(1,G.total);
-  if(d.ty==='C'){const n=d.tiles,pen=d.pen,m=d.oe.length;if(d.done)return (d.cat?3:2)*(n+pen);return d.p*((d.cat?3:2)*(n+pen+m*.6))+(1-d.p)*(d.cat?0:n+pen)}
+  if(d.ty==='C'){const n=d.tiles,pen=d.pen,m=d.oe.length;if(d.sg){return d.done?(d.cat?2:1)*(n+pen):0}   // besieged: 1 per tile and banner (2 with a basilica) when finished, 0 while open (callers multiply by the chance to close)
+    if(d.done)return (d.cat?3:2)*(n+pen);return d.p*((d.cat?3:2)*(n+pen+m*.6))+(1-d.p)*(d.cat?0:n+pen)}
   if(d.ty==='R'){const n=d.tiles;if(d.done)return d.inn?2*n:n;return d.p*(d.inn?2:1)*(n+.8)+(1-d.p)*(d.inn?0:n)}
-  if(d.ty==='M'){const ch=Math.min(.9,left/(G.np*6)),v=3*(d.vin||0);if(d.done)return 9+v;return d.nb+(9-d.nb)*ch+v*ch}   // hills box: 3 per vineyard round, times the chance unless finished
-  let v=0;for(const p of d.cities)v+=p>=1?3:(lv==='hard'?3*p:1.2)*(lv==='hard'?1:.8+prog*.4);return v}
+  if(d.ty==='M'){const ch=Math.min(.9,left/(G.np*6)),v=3*(d.vin||0);if(d.done)return 9+v;return (d.nb+(9-d.nb)*ch+v*ch)*(d.duel!=null?d.duel:1)}   // hills box: 3 per vineyard round, times the chance unless finished; shrine duel: times the chance to be first
+  let v=0;d.cities.forEach((p,i)=>{let c=p>=1?3:(lv==='hard'?3*p:1.2)*(lv==='hard'?1:.8+prog*.4);if(d.sgc&&d.sgc[i])c*=2;v+=c});return v}   // a besieged town counts as two towns
 // the hills box: with a tie for the most, only tied seats with a follower on a hill tile count (as majority does); a planned follower counts as on a hill when the new tile is one (hillNew)
 function shares(figs,extra,hillNew){const s=strength(figs);if(extra){for(const k in extra)s[k]=(s[k]||0)+extra[k]}const top=Math.max(0,...Object.values(s));const o={};if(top>0)for(const k in s)if(s[k]===top)o[k]=1;
   if(G.ex&&G.ex.hi&&Object.keys(o).length>1){const on={};for(const k in o){const p=+k;if(hillNew&&extra&&extra[k])on[k]=1;else if(figs.some(f=>f.p===p&&isFol(f.k)&&onHill(f)))on[k]=1}if(Object.keys(on).length)return on}
@@ -195,6 +207,16 @@ function aiCap(s){const lv=lvOf(s),top=Math.max(...G.pl.map(q=>q.score));let bes
     if(P(o).score===top)v*=1.2;
     if(v>bv){bv=v;best=m}}
   return best||{act:'nocap'}}
+// siege escape (switches sg, sk): the follower of seat s in a besieged town leaves at once when the town, if it closed, is worth under 2.5 times its chance to close; never on easy, only with at most 2 followers in supply
+function escMove(s,lv){if(lv==='easy'||!(G.ex.sg||G.ex.sk)||P(s).sup.f>2)return null;let best=null,bv=Infinity;
+  for(const m of figMoves(s)){if(m.act!=='esc')continue;const r=find(m.s),d=descRoot(r,lv);const v=worth({...d,done:true},lv)*(d.p!=null?d.p:1);if(v<2.5&&v<bv){bv=v;best=m}}
+  return best}
+// festival (switch fe): a figure of seat s goes home instead of placing one. Value: 1.2 with no followers in supply, .6 with one, plus (1.5 - w) when the figure's feature is worth w < 1.5 and the bag is deep enough; the cheapest figure (w times chance) is the one taken; never on easy
+function backBest(s,lv){if(lv==='easy'||!G.ex.fe||tilesLeft()<=0)return null;const p=P(s);let best=null,bw=Infinity;
+  for(const m of figMoves(s)){if(m.act!=='back')continue;const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===s);if(!f)continue;const r=find(f.s),d=descRoot(r,lv);const w=worth(d,lv)*(d.p!=null?d.p:1);if(w<bw){bw=w;best=m}}
+  if(!best)return null;let v=p.sup.f===0?1.2:p.sup.f===1?.6:0;
+  if(bw<1.5&&tilesLeft()>4*G.np)v+=1.5-bw;
+  return v>0?{m:best,v}:null}
 // the best lady / gate / sprite / tower move for seat s (null when there is none)
 function extraFig(s,lv){const cache={};let best=null;
   for(const m of figMoves(s)){let v;
@@ -204,6 +226,7 @@ function extraFig(s,lv){const cache={};let best=null;
     else if(m.act==='spr'&&m.ac!=null){v=1}   // the sprite to a stack: worth 1
     else if(m.act==='spr'){const sv=q=>{const d=descRoot(find(q.s),lv);return 1.2*Math.min(4,tilesLeft()/G.np)*.7+3*((d.ty==='M'||d.ty==='F')?.5:d.p)};v=sv(m);
       const cur=G.spr&&G.spr.id&&G.figs.find(q=>q.p===s&&q.s+q.k+q.p===G.spr.id);if(cur)v-=sv(cur)}   // already with me: only the gain counts
+    else if(m.act==='back'){const b=backBest(s,lv);if(!b||b.m.s!==m.s||b.m.k!==m.k)continue;v=b.v}
     else if(m.act==='acro'){v=acroVal(m.k,s,lv);if(v<=0)continue}
     else if(m.act==='pyr'){v=pyrVal(m.k,s);if(v<=3)continue}
     else if(m.act==='tower'){const W=G.tow[m.q],tl=towTiles(m.q,W.h+1),top=Math.max(...G.pl.map(q=>q.score));let rb=null,rv=0,own=0;
@@ -230,7 +253,8 @@ function aiMove(s){if(s==null)s=sideToAct();if(s<0)return null;
   if(G.step==='wyrm')return aiWyrm(s);
   if(G.step==='cap')return aiCap(s);
   if(G.step==='fig'){const ok=AIPLAN&&AIPLAN.turn===G.turn&&AIPLAN.p===s&&isLegal(AIPLAN.plan.fig,s);
-    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
+    if(G.ex.sg||G.ex.sk){const es=escMove(s,lvOf(s));if(es)return es}   // the escape comes before the figure; the step stays 'fig'
+    if(G.wyr||G.tow||G.ex.ab||G.ex.hi||G.ex.ci||G.ex.fe){const lv=lvOf(s),e=extraFig(s,lv),pv=ok&&AIPLAN.plan.figOpt?AIPLAN.plan.bfv:0;
       // easy: an acrobat or pyramid only when no other figure is chosen, one time in three
       const ciE=e&&(e.m.act==='acro'||e.m.act==='pyr'||(e.m.act==='gate'&&e.m.ac!=null));
       if(e&&e.v>Math.max(pv,.8)&&(lv!=='easy'||(ciE?!(ok&&AIPLAN.plan.figOpt)&&rnd(3)===0:rnd(3)===0)))return e.m}
@@ -245,7 +269,7 @@ function abbotHome(s){if(!figMoves(s).some(m=>m.act==='abb'))return null;const r
 // follower choice on an already placed tile (used when no plan exists, e.g. a human asks the advisor after placing)
 function bestFigNow(s,lvIn){const lv=lvIn||lvOf(s);const T=G.tiles[G.cur.k];let best={act:'skip'},bv=0;
   for(const m of figMoves(s)){if(m.act!=='fig')continue;const r=find(T.s0+m.l);const v=figValue(m.k,descRoot(r,lv),figsIn(r),s,lv);if(v>bv){bv=v;best=m}}
-  if(G.wyr||G.tow||G.ex.ab){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
+  if(G.wyr||G.tow||G.ex.ab||G.ex.fe){const e=extraFig(s,lv);if(e&&e.v>Math.max(bv,.8)&&(lv!=='easy'||rnd(3)===0))best=e.m}
   return best.act==='skip'?abbotHome(s)||best:best}
 // ---------- the abbey box: the abbey, the cart (the granary is in extraFig) ----------
 // gain of laying the abbey into hole (x,y) for seat s: a road or town it closes (its last open edge) pays me or costs me when a rival leads alone; a priory it surrounds frees its monk; my own monk may stand on the abbey

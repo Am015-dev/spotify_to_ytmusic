@@ -1,4 +1,6 @@
 // ===================== box x3 on the screen (the Night Distillers: patients, the distilling board, open chips) =====================
+// for the rules and the card list: the boxes of the game on the table; at the title and the set-up those of the next game
+const boxShown = k => { const s = $('#start'); return G && s && s.hidden ? !!(k === 'tubes' ? G.opts.tubes : G.opts[k]) : !!optObj()[k]; };
 const X3ON = () => !!(G && G.opts && G.opts.still), BOXES = () => X2ON() || X3ON();
 const PATC = { jitters: ['#e3c04a', '#8a4c24'], tune: ['#6f4a8f', '#d8b48c'], root: ['#4f7d3a', '#c07030'], kite: ['#c8643c', '#e39a78'], goose: ['#5a7fa8', '#d9542f'], camel: ['#7a9a4a', '#a8432f'], thread: ['#4a6f9a', '#d9a94a'], tooth: ['#8a3a4a', '#b43a24'] };   // coat, hair
 // one face, eight complaints: drawn in the ink-line style of the journey people

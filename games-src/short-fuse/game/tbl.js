@@ -236,11 +236,12 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
   const cs=[...crew.querySelectorAll('.sg')].map(s=>[...s.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length));
   const ms=[...mine.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length);
   const used0=[...tb.children].filter(e=>e!==felt&&e!==mine&&getComputedStyle(e).position!=='absolute'&&!e.hidden).reduce((a,e)=>a+e.offsetHeight,0);
-  const gh=gear.offsetHeight,cw=W-16-gutC;const huge=W>=1500&&H>=850;const maxM=huge?150:big?92:land?52:60;
-  const CMIN=mineMinW();const crewFit=ch=>{if(land&&cs.length>1){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:13}))}
-    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:land?54:56,plate:plateH,seatGap:13})};
+  const huge=W>=1500&&H>=850,duo=land&&cs.length>(huge?2:1);   // a big screen keeps the table together (law 1): crewmates stacked up to two, seven wires a row, everything within a hand's width of the line
+  const gh=gear.offsetHeight,cw=huge?(duo?1190:600):W-16-gutC;const maxM=huge?84:big?92:land?52:60;
+  const CMIN=mineMinW();const crewFit=ch=>{if(duo){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:54,plate:plateH,seatGap:13}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:54,plate:plateH,seatGap:13}))}
+    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?84:big?88:land?54:56,plate:plateH,seatGap:13})};
   const setMine=tw=>{mine.style.setProperty('--tw',tw+'px');mine.style.setProperty('--th',tileH(tw,1.32)+'px');balance(mine,tw,4,gutM)};
-  let tm=0,t1=0;crew.classList.toggle('two',land&&cs.length>1);
+  let tm=0,t1=0;crew.classList.toggle('two',duo);
   if(ms.length){mine.style.maxHeight='';mine.style.overflow='';
     // my stand first, as big as it can be while the crew keeps a tile a thumb can still tap
     const capC=Math.min(52,crewFit(1e4));const MINEW=mineMinW();let pick=MINEW;

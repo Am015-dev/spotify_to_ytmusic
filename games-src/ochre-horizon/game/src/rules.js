@@ -109,9 +109,25 @@
       ['line', 'Tags are the small round pictures on a card. Some cards, goals and prizes count them.']].concat(Object.keys(OHART.TAG).map(function (t) { return ['row', rbTag(t), OHART.TAG[t][1], '']; })) },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'The rules, prices and card functions follow the published base game. Names, words and pictures of cards, companies and places are our own.'],
-      ['line', 'The extra boxes are off until you turn them on in a new game.'],
+      ['line', 'Every extra box has its own switch in a new game. A change counts from the next game.'],
       ['note', 'Letters: Righteous (Astigmatic) and Space Grotesk (Florian Karsten), SIL Open Font License.']] }];
   rbPages.splice(rbPages.length - 1, 0, ...boxPages());   // a page for each extra box, before the last one
-  GXR.init({ key: 'ochre-horizon', title: 'Rules and symbols', pages: rbPages, opens: '[data-do="rules"]',
+  // what a box changes on a base page: one line there, with a link. A box that is not in play has no page and no line
+  var rbMore = {
+    win: [['x3', '[[box-x3|Zohra]], the sister planet, does not end the game.'], ['c', 'On the Wide Plain the planet needs 14 degrees, 18 % oxygen and 11 oceans.']],
+    gen: [['x3', 'After the harvest the government raises one track: [[box-x3|the sister planet]].'], ['x5', 'After the harvest the ships come home: [[box-x5|moon outposts]].'], ['x6', 'Last comes [[box-x6|the council]]: rating, news and a new ruling party.']],
+    actions: [['x5', 'Trade with an [[box-x5|outpost]]: 9 credits, 3 energy or 3 titanium.'], ['x6', 'Send a delegate to [[box-x6|the council]].']],
+    projects: [['x3', '[[box-x3|Zohra]]: 15 credits for a step.'], ['x5', 'Settle an [[box-x5|outpost]]: 17 credits.']],
+    goals: [['x10', 'Those are the goals of the first map. With [[box-x10|the goals box]] five others are drawn.'], ['map', 'Another map brings its own five goals.'], ['x6', 'With [[box-x6|the council]] High Standing needs 26.']],
+    prizes: [['x10', 'With [[box-x10|the prizes box]] five others are drawn.'], ['map', 'Another map brings its own five prizes.']],
+    points: [['x6', 'Each party you lead and the chairman: 1 point ([[box-x6|the council]]).']],
+    setup: [['x4', 'You also choose two of four [[box-x4|head starts]].']],
+    alone: [['x4', 'With [[box-x4|head starts]]: 12 generations.'], ['x3', 'Zohra must be full too.'], ['x5', 'With [[box-x5|outposts]] you start with 2 credit production less.'], ['x11', 'Or play against [[box-x11|the lone rival]].']] };
+  var rbBook = function () {
+    var m = boxMix(); if (m.x2 || m.x8 || m.x9) m.map = 1; if (m.x8 === 'c') m.c = 1;
+    var none = { Zohra: !m.x3, 'Wild (any)': !(m.x4 || m.x6 || m.x7) };   // tags that no card in play has
+    return rbPages.filter(function (p) { return !p.box || m[p.box]; }).map(function (p) { if (p.id === 'tags') return Object.assign({}, p, { blocks: p.blocks.filter(function (b) { return !none[b[2]]; }) }); var l = (rbMore[p.id] || []).filter(function (x) { return m[x[0]]; }); return l.length ? Object.assign({}, p, { blocks: p.blocks.concat(l.map(function (x) { return ['line', x[1]]; })) }) : p; });
+  };
+  GXR.init({ key: 'ochre-horizon', title: 'Rules and symbols', pages: rbBook, opens: '[data-do="rules"]',
     colors: { paper: '#fbf1d8', ink: '#2a1a22', soft: '#5a3f45', line: '#d8bd8a', head: '#5a3324', headInk: '#fbe9c4', go: '#a8431f', goInk: '#fff', tile: '#e8cf9c' } });
 })();
