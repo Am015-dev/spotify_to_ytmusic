@@ -28,9 +28,6 @@ L.stacks = function (G) {
   s[1][find(s[1], 'pref')] = two(0); s[1][find(s[1], 'arch')] = two(1); s[2][find(s[2], 'merc')] = two(2);
   return s;
 };
-var hand0 = VTD.HAND, stacks0 = VTD.STACKS;
-VTD.HAND = function (G, seat) { return G.lone ? L.hand(G, seat) : hand0(G, seat); };
-VTD.STACKS = function (G) { return G.lone ? L.stacks(G) : stacks0(G); };
 var DOWN = ['cloth', 'wine', 'tool', 'food', 'brick'];
 
 // E = what the engine lends: gain, lg, addHouse, triggerEnd, routesAt, toSquares, refill, finishTurn, settle

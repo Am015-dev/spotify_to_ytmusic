@@ -3,19 +3,19 @@
 One table, no tabs, nothing hidden behind a button. The dice are the turn.
 
 ```
-LAPTOP 2048x1085                                                   PHONE 402x724
-+ bar: scores, bulb, rules, menu ------------------------------+   + bar: scores, bulb, rules, menu +
-| season track: Spring o o . . . +10 | Summer +8 | ...  | side |   | whose turn, season, "Plan"     |
-| MARKET 2x3 stalls |  MY ESTATE                         | rival|   | MARKET one row: 1 2 3 4 5 6 $  |
-| each: number,     |  big numbers only where I can      | his  |   | the stall of my die opens      |
-| my dice mark,     |  reach; a tag on each field I can  | dice,|   | MY ESTATE                      |
-| rival dice mark,  |  start: 2/5 +25                    | tiles|   |                                |
-| two tiles, crates |                                    | PLAN |   | storage 3, crates              |
-| back lane         |                                    | race |   | one line                       |
-+--------------------------------------------------------+ goals|   | DICE  silver workers  End turn |
-| MY DICE (large, - and +) | one line, storage | crates, | pts  |   +--------------------------------+
-|                          |                   | silver, workers, End turn                      |
+LAPTOP 2048x1085                                                  PHONE 402x724
++ bar: scores, bulb, rules, menu ---------------------------+    + bar: scores, bulb, rules, menu +
+| season track                                       | side |    | whose turn, season, "Plan"     |
+|   STALLS 1  2  3  4  5  6 in one row               | rival|    | STALLS 1 2 3 4 5 6 $, my die's |
+| workers |        the one line         | silver     |      |    |   stall opens large            |
+| crates  | storage | MY DICE | End turn | back lane | plan |    | workers crates silver End turn |
+|         |      MY ESTATE               | 2 x 2     | race |    | the one line                   |
+|         |  hexes as large as the hand  | (bought   | pts  |    | storage            MY DICE     |
+|         |  reaches                     | by silver)|      |    | MY ESTATE                      |
++---------------------------------------------------+-------+    +--------------------------------+
 ```
+(23 Dec: the hand lies between the stalls and the estate, law 1. A phone lying down: stalls, hand, estate from left to right.
+`tools/reach-test.js` measures every pair one move can touch and that nothing overlaps at five sizes.)
 
 | I do | The table answers |
 |---|---|

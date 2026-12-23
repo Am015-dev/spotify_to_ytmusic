@@ -86,12 +86,9 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 .cell .hx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 @media (max-width:999px) and (orientation:landscape) and (max-height:560px){
   :root{--gx-dock-w:clamp(250px,34vw,330px);--gx-bar-h:44px}
-  .gx-main{grid-template-columns:minmax(0,1fr) var(--gx-dock-w)!important;grid-template-rows:minmax(0,1fr)!important}
-  .gx-dock{max-height:none!important;border-radius:0!important}
   .gx-dock-head [data-gx="dock"]{display:none}.gx-grab{display:none}
   .gx-bar{min-height:44px;padding-top:calc(2px + var(--sat,env(safe-area-inset-top,0px)));padding-bottom:2px}
   .gx-bar h1 .tt{display:none}.gx-bar .gx-ibtn span{display:none}
-  #dockbody{overflow:auto}
 }
 .gchips{display:flex;gap:4px;flex-wrap:wrap}
 .gchip{font-size:13px;font-weight:800;line-height:1.1;padding:3px 7px;border-radius:999px;background:rgba(42,32,20,.1);border:1px solid rgba(42,32,20,.3);color:#2a2014;white-space:nowrap}

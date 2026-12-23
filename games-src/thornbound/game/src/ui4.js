@@ -128,6 +128,7 @@ function popLoc(l){const s=vs();const L=DD.LOCS[l],V=UI.V;const q=G.q;let h='';
 function cardPicker(s,mv){const ids=[...new Set(mv.filter(m=>m.id!=null).map(m=>m.id))];return '<div class="picker">'+ids.map(id=>'<button class="hc pk" data-a="hand" data-id="'+id+'" data-owner="'+s+'" data-up="1" aria-label="'+esc(cinfo(id).name)+'">'+cardEl(id,52).outerHTML+'</button>').join('')+'</div>'}
 function popRegion(r){const s=vs(),V=UI.V,q=G.q;let h='';
   h+='<p class="lc-r">Locations: <button class="lk" data-a="loc" data-l="'+2*r+'">'+esc(LOCN[2*r])+'</button> and <button class="lk" data-a="loc" data-l="'+(2*r+1)+'">'+esc(LOCN[2*r+1])+'</button></p>';
+  if(V.sim&&V.sim.briar[r])h+='<p class="lc-h"><b>A Briar lies here:</b></p>'+briarThorns(V.sim).map(t=>'<p class="lc-x"><b>'+esc(t.nm)+'.</b> '+esc(t.txt)+'</p>').join('');
   const ci=V.cord.indexOf(r);h+='<p class="lc-h">'+(ci>=0?'Clash marker '+['I','II','III'][ci]+(V.reg[r].done?' (resolved)':''):'Clash order not set yet')+'</p>';
   h+='<div class="rg">';for(const p of V.pl){const t=p.seat;const up=V.reg[r].up.filter(id=>ownerOf(id)===t),dn=V.reg[r].down.filter(id=>ownerOf(id)===t);const sp=p.supp.r[r]+p.supp.x[r];
     h+='<div class="rg-r" style="--fc:'+fcol(t)+'"><b>'+esc(shortName(t))+'</b><span class="rg-c">'+up.map(id=>'<span class="th">'+cardEl(id,40).outerHTML+'</span>').join('')+
@@ -135,7 +136,28 @@ function popRegion(r){const s=vs(),V=UI.V,q=G.q;let h='';
   h+='</div>';const mv=s>=0&&q&&q.seats.includes(s)&&!G.pl[s].ai?legal(s):[];
   if(q&&(q.kind==='place'||q.kind==='tie')&&mv.some(x=>x.r===r||q.kind==='tie'))h+='<p class="lc-h"><b>Play a face-down card here:</b></p>'+cardPicker(s,mv.filter(x=>x.r===r||q.kind==='tie'));
   return popShell(esc(REG[r]),h,'reg-b')}
-function popRival(s){const V=UI.V,P=V.pl[s],f=TBKit.FACTIONS[FK[P.fac]];let h='';
+// the Bramble (solo opponent): its open Will and Root cards, Thorns, tokens and Kingdom Cards. Words kept short for phones.
+const TIER_N=['','Twig (weak, 1 dot)','Leaf (2 dots)','Bloom (strong, 3 dots)'],shortReg=r=>esc(REG[r].replace(/^The /,''));
+function briarThorns(S){const T=TB.SOLO.THORNS,out=[];if(S.main>0)out.push(T[S.main-1]);for(const n of S.side)if(n>0&&T[n-1])out.push(T[n-1]);return out}
+function seedNo(id){return id!=null&&id>=0&&id%100>=50?String(id%100-50):'?'}
+function popBramble(s){const V=UI.V,P=V.pl[s],S=V.sim,W=S.cw>=0?TB.SOLO.WILL[S.cw]:null,R=S.cr>=0?TB.SOLO.ROOT[S.cr]:null;let h='';
+  const sup=P.supp.r.reduce((a,b)=>a+b,0)+P.supp.x.reduce((a,b)=>a+b,0);
+  h+='<ul class="kv"><li class="ki ki-influence"><b>Influence</b> '+P.inf+'</li>'+
+    '<li class="ki ki-lore"><b>Lore</b> '+P.lore+' (3 Lore buy a card; '+P.site.length+' Site cards left)</li>'+
+    '<li class="ki ki-supporter"><b>Supporters</b> '+P.supp.b+' at home, '+sup+' on the map, '+P.supp.l+' lost</li>'+
+    '<li><b>Bid seeds left</b> '+S.seeds.length+'</li></ul>';
+  if(W)h+='<p class="lc-h"><b>This round it wants:</b> '+W.r.map(shortReg).join(', ')+' ('+(W.a==='L'?'left':'right')+')'+(W.st?'. It will try to steal':'')+'</p>';
+  else h+='<p class="lc-h">'+(S.nextWill?'<b>Next wish:</b> '+esc(REG[S.nextWill.r]):'<b>Next wish:</b> hidden')+'</p>';
+  if(R)h+='<p class="lc-h"><b>It spreads:</b> '+R.r.map(shortReg).join(', then ')+'</p>';
+  else h+='<p class="lc-h">'+(S.nextRoot!=null?'<b>It spreads:</b> next root points to '+esc(REG[S.nextRoot])+' (it may lie)':'<b>It spreads:</b> hidden')+'</p>';
+  const nt=S.tiers.next[0];
+  h+='<p class="lc-h"><b>Next card:</b> '+(nt?'<span class="tier t'+nt+'">'+TIER_N[nt]+'</span>':'hidden')+'</p>';
+  const th=briarThorns(S);h+='<p class="lc-h"><b>Thorns:</b></p>'+(th.length?th.map(t=>'<p class="lc-x"><b>'+esc(t.nm)+'.</b> '+esc(t.txt)+'</p>').join(''):'<p class="lc-x"><em>none yet</em></p>');
+  h+='<p class="lc-h"><b>Council tokens:</b> '+S.co.relics+' Purse · '+S.co.secrets+' Veil · '+S.co.oaths+' Bond</p>';
+  const ks=P.ks.filter(T=>T);h+='<p class="lc-h"><b>Kingdom Cards:</b></p><div class="rv-kc">'+(ks.length?ks.map(T=>'<span class="kcs">'+esc(TB.kingdomInfo(T.kc).name)+' <small>'+esc(SUIT_N[TB.kingdomInfo(T.kc).suit])+'<br>seed '+seedNo(T.occ)+'</small></span>').join(''):'<em>none</em>')+'</div>';
+  h+='<p class="hint">Its Kingdom Cards have no text, only their suit counts.</p>';
+  return popShell(esc(P.name),h,'rv-b')}
+function popRival(s){if(G&&G.sim&&G.sim.s===s&&UI.V.sim)return popBramble(s);const V=UI.V,P=V.pl[s],f=TBKit.FACTIONS[FK[P.fac]];let h='';
   h+='<div class="rv-top" style="--fc:'+f.main+'"><span>'+emb(s,40)+'</span><div><b>'+esc(f.name)+'</b><br><small>'+esc(DD.FBLURB[P.fac])+'</small></div></div>';
   h+='<ul class="kv"><li class="ki ki-influence"><b>Influence</b> '+P.inf+'</li><li><b>Cards in hand</b> '+P.hand.length+' (limit '+P.hs+')</li><li><b>Deck / Discard / Lost</b> '+P.deck.length+' / '+P.disc.length+' / '+V.lost.filter(id=>ownerOf(id)===s).length+'</li><li class="ki ki-lore"><b>Lore</b> '+P.lore+'</li><li class="ki ki-supporter"><b>Supporters</b> '+P.supp.b+' at home, '+(P.supp.r.reduce((a,b)=>a+b,0)+P.supp.x.reduce((a,b)=>a+b,0))+' on the map, '+P.supp.l+' lost</li>'+(V.fav.h===s?'<li><b>Kingdom\'s Favour</b> '+V.fav.u+' uses left</li>':'')+'</ul>';
   const ks=P.ks.map((T,j)=>T?'<button class="lk" data-a="kc" data-n="'+T.kc+'">'+esc(TB.kingdomInfo(T.kc).name)+'</button>':'').filter(Boolean).concat(P.sup.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+' (Supply)</button>'));
@@ -219,13 +241,23 @@ function playClash(ev,root){const panel=root.querySelector('#clp');if(!panel)ret
   if(!ANIM){cp.el.querySelectorAll('.tb-flipcard').forEach(f=>f.classList.add('tb-up'));cp.el.querySelectorAll('.tb-clash-col').forEach(c=>c.classList.add('tb-shown'));fin();return}
   mapReveal(ev);
   setTimeout(()=>{const key=UI._cardKey;cp.play().then(()=>{if(UI._cardKey===key)fin()})},350)}
+// solo: trophy, lead, score and extra aim; the best result stays on this device
+function soloEnd(r){let best=null;try{best=JSON.parse(localStorage.getItem('tb_trophies')||'null')}catch(e){}const cap=w=>w?w[0].toUpperCase()+w.slice(1):'',t=r.trophy?cap(r.metal)+' '+r.trophy:'';
+  const pr=TB.SOLO.PRESETS.find(p=>p.id===(G.sim&&G.sim.preset)),val=x=>x.bite*1000+x.lead;
+  if(r.win&&(!best||val(r)>val(best))){best={t,bite:r.bite,lead:r.lead,score:r.score};try{localStorage.setItem('tb_trophies',JSON.stringify(best))}catch(e){}}
+  const L=r.win?['<b>'+esc(t)+'</b>','You lead by '+r.lead+' at Bite '+r.bite+'.']:['It leads by '+(-r.lead)+' at Bite '+r.bite+'.'];
+  if(r.score>0)L.push('Score '+r.score+(r.word?': '+esc(r.word):'')+'.');
+  if(r.win&&pr&&pr.aim)L.push((r.aim?'Extra aim reached: ':'Extra aim missed: ')+esc(pr.aim));
+  if(!r.win&&r.bite>-13)L.push('Try the Practice Hedge, or add easier Grafts.');
+  if(best)L.push('Your best: '+esc(best.t)+', '+best.lead+' ahead at Bite '+best.bite+'.');
+  return '<div class="soloend">'+L.map(x=>'<p>'+x+'</p>').join('')+'</div>'}
 function overHTML(){const o=G.over;const rk=o.ranking;const win=o.winner;const me=vs();const iWon=(NET.on||humans().length===1)&&win===me;
-  const head=iWon?'You win the throne!':esc(nameOf(win).replace(/^You$/,'You'))+' takes the throne';const nmS=s=>(s===me&&(NET.on||humans().length===1))?'You ('+sideName(s)+')':shortName(s);
+  const md=G.sim?G.sim.mode:'',solo=md==='duel'?o.solo||null:null;const head=md==='coop'?(o.coop.won?'Together you beat the Bramble!':'The Bramble grows over the throne'):solo?(iWon?'You beat the Bramble!':'The Bramble grows over the throne'):iWon?'You win the throne!':esc(nameOf(win).replace(/^You$/,'You'))+' takes the throne';const nmS=s=>(s===me&&(NET.on||humans().length===1))?'You ('+sideName(s)+')':shortName(s);
   const endImg='<img class="endart" src="media/end-'+((iWon||(!NET.on&&humans().length!==1))?'win':'lose')+'.webp" alt="" draggable="false" onerror="this.remove()">';
   const crown=UI.lowGfx?'':'<div class="crownrow" aria-hidden="true"><img class="crown3" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" decoding="async" onerror="this.parentNode.remove()"></div>';
   const por=s=>'<img class="ovp" src="media/'+(TB_LEAD[FK[G.pl[s].fac]]||'camp-ysolde')+'.webp" alt="" draggable="false" onerror="this.style.visibility=\'hidden\'">';
   const card='<div class="ovcard">'+endImg+'<div class="ovwin" style="--fc:'+fcol(win)+'">'+crown+por(win)+'</div></div>';
-  const body=card+'<h3>'+head+'</h3><p class="sub">'+esc(DD.FNAME[G.pl[win].fac])+' ends with <b>'+G.pl[win].inf+'</b> Influence'+(o.tieBreak?'. Tie broken by '+(o.tieBreak==='favour'?'the Kingdom\'s Favour':'turn order'):'')+'.</p><ol class="rank pic">'+rk.map((s,i)=>'<li style="--fc:'+fcol(s)+'"'+(s===win?' class="w"':'')+'>'+por(s)+'<b>'+esc(nmS(s))+'</b><span class="rn">'+G.pl[s].inf+'</span>'+(o.bonus&&o.bonus[s]?'<small>+'+o.bonus[s]+' from the emptied Site of Power</small>':'')+'</li>').join('')+'</ol>'+(typeof overBreakdown==='function'?'<details class="ovwhy"><summary>Where the Influence came from</summary>'+overBreakdown()+'</details>':'');
+  const body=card+'<h3>'+head+'</h3><p class="sub">'+esc(DD.FNAME[G.pl[win].fac])+' ends with <b>'+G.pl[win].inf+'</b> Influence'+(o.tieBreak?'. Tie broken by '+(o.tieBreak==='favour'?'the Kingdom\'s Favour':'turn order'):'')+'.</p>'+(solo?soloEnd(solo):md==='coop'&&!o.coop.won?'<div class="soloend"><p>Everybody had to end ahead of it.</p></div>':'')+'<ol class="rank pic">'+rk.map((s,i)=>'<li style="--fc:'+fcol(s)+'"'+(s===win?' class="w"':'')+'>'+por(s)+'<b>'+esc(nmS(s))+'</b><span class="rn">'+G.pl[s].inf+'</span>'+(o.bonus&&o.bonus[s]?'<small>+'+o.bonus[s]+' from the emptied Site of Power</small>':'')+'</li>').join('')+'</ol>'+(typeof overBreakdown==='function'?'<details class="ovwhy"><summary>Where the Influence came from</summary>'+overBreakdown()+'</details>':'');
   const foot=NET.on?(isHost()?'<button class="btn pri" data-a="again">Play again</button><button class="btn" data-a="netopen">Lobby</button>':'<button class="btn" data-a="netleave">Leave</button>'):'<button class="btn pri" data-a="again">Play again</button><button class="btn" data-a="menu">Main menu</button>';
   const gnote=typeof isGuided==='function'&&isGuided()?'<p class="coach">'+gloss('You have played a whole game. Next time, try a full game from Play. Choose the faction whose story you like. Pick 3 players, 5 rounds. Suggestions show in rounds 1 and 2. After that, tap Suggest a move when you want one.')+'</p>':'';
   return cdWrap('cd-over',body+gnote+(NET.on&&!isHost()?'<p class="sub">The host can start another game.</p>':''),foot)}

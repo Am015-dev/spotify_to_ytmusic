@@ -268,7 +268,7 @@
 | With or without | combination: leaders and new tracks can be used separately; new tracks are harder and meant for leaders; near/far tracks with leaders are easier | in | rules-test.js x4, leaders, mimic, ember, x4all |
 | Card effects on other cards | exception: notes: lens card gives 2 of 3 options after 5 rows; first-aid card: cards looked at must be handled before free actions; camera card reaches the whole row of level 1 ruins; net card applies to all items for the rest of the round; belt card options in any order; splitting rod may exile the card it discarded | in | x4-test.js i47, i48, i50, i57, i58, a41 |
 
-### The second story and two more temples (2023, off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together)): incomplete
+### The second story and two more temples (2023, off by default: More for the table: More finds, More leaders, Water stairs, Root caves (each alone or together); The second story (own entry)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -290,14 +290,14 @@
 | Newspaper tiles | 4 | 4 | in: test x5-test.js N5, N6 | BOOK |
 | Article tokens | 15 | 15 | in: test x5-test.js N3, N4 | BOOK |
 | Random leader tokens | 2 | 2 | ours: the program draws a leader ("Draw one"), no token to see | BOOK |
-| Story: message birds | 2 | 0 | missing | BOOK |
-| Story: chapter overview cards (solo and two-player) | 12 | 0 | missing | BOOK |
-| Story: rival figures in red | 4 | 0 | missing | BOOK |
-| Story: score sheet pad | 1 | 0 | missing | BOOK |
-| Story: fog / tide tile | 1 | 0 | missing | BOOK |
-| Story: track reward overlay tiles | None | 0 | not public: shown in the component picture without a number; chapters 2 and 4 use one each | BOOK |
-| Story: achievement cards (3 per chapter, among the new cards) | 18 | 0 | missing | BOOK |
-| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 0 | missing | BOOK |
+| Story: message birds | 2 | 0 | missing: the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it | BOOK |
+| Story: chapter overview cards (solo and two-player) | 12 | 6 | part: the six solo cards are in (chapter card on the table); the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it | BOOK |
+| Story: rival figures in red | 4 | 4 | ours: the crew uses its grey figures as in the base solo game, as many as it needs | BOOK |
+| Story: score sheet pad | 1 | 1 | in | BOOK |
+| Story: fog / tide tile | 1 | 1 | in | BOOK |
+| Story: track reward overlay tiles | 2 | 2 | in | BOOK |
+| Story: achievement cards (3 per chapter, among the new cards) | 18 | 18 | in | BOOK |
+| Story: reward cards from the story paths (counted in the story texts, among the new cards) | 14 | 14 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -322,17 +322,17 @@
 | Cascade and root numbers | replaces: row prices and row points printed only as pictures (book p.11-12), readable: transcribe before building | in | x5-test.js C1 to C4, C9, R1 to R4, R9 |
 | Alone: rival idols | adds: 3 for the first of a kind, 2 for repeats, also kinds not on its board | in | x5-test.js R11 |
 | Card notes | exception: diary card: 2 of 3 options after 3 notebook rows; statuette card: look through deck, keep up to 2 non-Dread, rest to play area; loupe and feather cards collect goods until the marker moves; helmet card removes Dread only from ruin tiles | in | x5-test.js i71, a51, i78, a56, i77 |
-| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | missing |  |
-| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | missing |  |
-| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing |  |
-| Story: achievements and paths | adds: 3 achievement cards per chapter go on top of your deck when earned; story marks from encounters and achievements are filled on 3 paths; reaching a point gives a card at the bottom of the next chapter deck | missing |  |
-| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | missing |  |
-| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | missing |  |
-| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | missing |  |
-| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | missing |  |
-| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | missing |  |
-| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | missing |  |
-| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | missing |  |
+| Standard solo game | adds: story: 6 chapters for 1 or 2 co-op players, in order; a chapter may be replayed alone | in | tale-test G1-G7, C1-C8 |
+| Story set-up | replaces: set up for one more player than real; no camps blocked; red rival with the base solo stack; you choose order so the rival is last in round I, start marker passes normally; any leader, any level (student / normal / expert per chapter) | in | tale-test G1-G5 |
+| Story: two players | adds: each may send 1 good a round by message bird (free for both); two players may have different difficulty | missing: the two-player co-op version is not built: no computer partner shares a goal here; the story for one is complete without it |  |
+| Story: achievements and paths | adds: 3 task cards per chapter go on top of your deck when earned; story signs from meetings and tasks are marked on 8 paths; reaching a plot point gives a card at the bottom of the next chapter deck | in | tale-test 1m 2i 3i 4l 5h 6n, C2-C5 |
+| Story: score and loss | adds: chapter score = your score (two players: average) minus rival; a loss may be replayed or accepted (-10 and a penalty next chapter); campaign total picks 1 of 12 endings by path and score bands <=19, 20-59, 60-99, 100+ | in | tale-test G7 C6 C7 |
+| Chapter 1 (near side) | replaces: crash ruin replaces the compass camp until 4 (two: 7) activations; encounters on the level 1 ruins and four outer deep ruins; no research bonus tiles; guardian on row 6 (two: 2) bars the climb; fog tile covers from row 2, moves 1 row per 1 (two: 2) discovered ruins as a free action; rival never discovers, buys an extra item; goal: beat the bird guardian(s) | in | tale-test 1a-o |
+| Chapter 2 (far side) | replaces: each ruin space has a face-up item of set price gained on discovery (rival too); 1 (two: 2) new helpers on the rescue space; row rewards overlaid with encounter draws; may discard a guardian instead of a research price; 4 rounds; goal: temple before the rival | in | tale-test 2a-k |
+| Chapter 3 (near side) | replaces: 3 (two: 6) tunnel ruins with 2, 2, 3 face-down guardians, usable bottom up; 2-point tiles bar three rows and are removed from below for one of the top prices; rival starts with an 11 tile and skips guarded tunnels; goal: clear tunnels and reach temple | in | tale-test 3a-n |
+| Chapter 4 (far side) | replaces: no starting goods, 1 idol and 1 helper; notebook starts row 3; tide rises each round (rows 1, 2, 4, 5, below temple) and a magnifier under it loses; ruins flood after round II; rescue figure moved by research actions; rival takes all row items instead of researching; goal: survive with magnifier and rescued scholar in temple | in | tale-test 4a-n |
+| Chapter 5 (far side, cascade) | replaces: rival supply truck moves on each rival dig and loses the game at the end of its path; buying a card in its column or spending a guardian gift on its site pushes it back; rival keeps encounters for 3 points; goal: hold out 5 rounds | in | tale-test 5a-j |
+| Chapter 6 (far side, root) | replaces: no temple tiles; usurper moves down the track; 9 (two: 18) guardians in its pile; new guardians on found ruins rounds II, III; two ceremonies in the idol chambers: place 1 (two: 2) idols before its 4th fear tile and again before its last action; goal: stop both | in | tale-test 6a-o |
 
 ### Extra card of 2024 (2024, off by default): not started
 
