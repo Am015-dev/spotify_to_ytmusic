@@ -9,7 +9,7 @@ addBox('x18',{
   hal:{n:'Hal Dekker',ship:'hauler',ps:9,pts:46,u:['T','Ms','C','C'],uniq:1,ab:'hal',t:'You may start the battle anywhere on the mat beyond range 3 of every enemy.'},
   suri:{n:'Suri Dunn',ship:'hauler',ps:8,pts:45,u:['T','Ms','C','C'],uniq:1,uid:'suri',ab:'suri',t:'When attacking or defending, if the enemy is in your firing arc, you may reroll up to 2 of your blanks.'},
   gruff:{n:'"Gruff"',ship:'hauler',ps:5,pts:42,u:['T','Ms','C','C'],uniq:1,ab:'gruff',t:'After another friendly ship at range 1-3 is destroyed, you may attack at once.'},
-  rimsm:{n:'Rim Smuggler',ship:'hauler',ps:3,pts:38,u:['Ms','C','C']}},{
+  rimsm:{n:'Rim Drifter',ship:'hauler',ps:3,pts:38,u:['Ms','C','C']}},{
   t_loop:{n:'Backyard Rebuild',slot:'Ti',pts:1,ship:'hauler',uniq:1,t:'After you fly a bank 3 without stress and touch no ship, you may take 1 stress token to turn your ship round.'},
   t_arrow:{n:'Black Arrow',slot:'Ti',pts:1,ship:'lancer2',uniq:1,minPs:7,t:'After you boost or barrel roll, you may remove 1 enemy lock from a friendly ship at range 1. Pilot skill 7 or higher only.'},
   m_hidden:{n:'Hidden Hold',slot:'Mo',pts:0,ships:['hauler','drifter'],lim:1,addSlots:['Il','M3'],t:'You gain an illicit slot and may carry a second modification of up to 3 points.'},
