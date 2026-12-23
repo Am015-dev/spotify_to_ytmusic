@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 23 Dec 05:56 | wickdeep, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:47 | doorkick-dungeon, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:45 | cauldron-fair, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |
 | 23 Dec 05:45 | nebula-aces emberclimb thornbound final-approach, all checks on, green ones counted once (owner 04:25: "Publish all now") | published |

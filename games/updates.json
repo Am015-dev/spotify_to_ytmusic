@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-23",
+  "game": "wickdeep",
+  "title": "Goals and traps by the book",
+  "items": [
+   "25 adventures as one campaign",
+   "22 town events",
+   "A helper that finishes rooms",
+   "Real goals for 17, 18 and 23",
+   "Three kinds of traps",
+   "Every modifier card"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-23",
   "game": "doorkick-dungeon",
   "title": "Expansions and Please Knock",
   "items": [
@@ -186,17 +200,6 @@
    "Eight extra boxes, each with its own switch",
    "Three small packs",
    "The finished extras are on; \"Base box only\" is one tap"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-23",
-  "game": "wickdeep",
-  "title": "25 adventures on the road",
-  "items": [
-   "25 adventures as one campaign",
-   "22 town events",
-   "A helper that finishes rooms"
   ],
   "check": ""
  },
