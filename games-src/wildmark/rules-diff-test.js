@@ -1,5 +1,5 @@
 // One check per row of proof/RULES-DIFF.md (engine only). Usage: node rules-diff-test.js
-global.window = global; require('./src/data.js'); require('./src/engine.js'); require('./src/ai.js');
+global.window = global; require('./src/data.js'); require('./src/engine.js'); require('./src/cards.js'); require('./src/ai.js');
 const W = window.WM; let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log('FAIL', m); } };
 const total = g => g.supply.length + g.market.tiles.filter(Boolean).length;
 // R2 supply: players x 20 + 3 (solo 43)
