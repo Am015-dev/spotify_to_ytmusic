@@ -1,0 +1,24 @@
+{
+ "box": "x17",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x17-steadfast",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A long heavy recon fighter with broad split wings, two big engine drums beside the nose and a tail gun. Cream hull, orange trim."
+  ],
+  [
+   "exp-x17-talonops",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A broad arrowhead fighter with two canopies, a pod underneath and a small gun to the rear. Black and dark grey hull, red trim."
+  ],
+  [
+   "exp-x17-duelist",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A slim fighter with long swept wings that fold up at the ends. Bronze and brown hull, green trim."
+  ],
+  [
+   "exp-x17-prowler",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A flat hunter ship with two long side booms, a stepped back and a gun ring on top. Bronze and brown hull, green trim."
+  ]
+ ]
+}
