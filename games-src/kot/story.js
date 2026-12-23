@@ -65,12 +65,13 @@ function storyBanner(R){const p=R.p;const out=[...R.out];
 function mbHold(q){if(!(UI.firstGame&&G.mode==='solo'&&!UI.hadTurn))return false;lg(q.i,`${mname(q)} keeps its Brainjack token for a better roll.`);return true}
 
 // ---------- the opening story card ----------
+const curseLi=()=>exOn('curse')&&G.curse?`<li class="cu"><b>Curse in play, for everybody:</b> ${esc(CURSES[G.curse].x)} The extra Omen Die can change it, hurt you or help you.</li>`:'';
 function introHTML(){const me=meSeat(),q=me>=0?G.pl[me]:null;const names=G.pl.map(x=>mname(x));
   const cast=names.slice(0,-1).join(', ')+' and '+names[names.length-1];
   return `<div class="intro"><h2> Dawn over Crown City</h2>
    ${q?`<p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span></p>`:G.mode==='hot'?'<p>Pass the screen to whoever’s turn it is.</p>':'<p>Sit back and watch the computer play.</p>'}
    <div class="goal nocut"><p class="aim">Be first to <b>${GOAL()} ★</b>, or the last monster standing.</p>
-   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li></ul></div>
+   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
    <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn&&q?'<small>First you pick a secret power</small>':''}</button>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</div></div>`}
 
 // ---------- tips: the help kit (hlp.js) shows each first-time bubble; the old four-tip tour is retired ----------

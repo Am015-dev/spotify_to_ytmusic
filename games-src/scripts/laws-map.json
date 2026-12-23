@@ -180,11 +180,11 @@
    "[data-start=\"solo\"]"
   ],
   "play": "Play now: you against three computer monsters",
-  "line": "#bpc:not([hidden]),#bline:not(.hid)",
+  "line": "#ob #obline #bpcln:not([hidden]),#ob #obline #bline:not(.hid)",
   "lit": "#dice .die:not([disabled]),#pshop .obc.ok",
-  "go": "#pacts .btn,#choice:not(.hidden) .btn",
-  "pop": "#choice:not(.hidden):has(.intro)",
-  "popline": ".aim",
+  "go": "#pacts .btn",
+  "pop": "#choice:not(.hidden),#obcard.on",
+  "popline": ".aim,h2,h3",
   "skip": "^(menu|hint|undo|new here)",
   "pri": ".primary",
   "mine": "!!G&&!G.winner&&!UI.intro&&!UI.busy&&(UI.choice?UI.choice.who===meSeat():humanTurn())",
@@ -201,7 +201,9 @@
    "over": "!!G.winner",
    "won": "G.winner==='P1'",
    "note": "Against three computer monsters, as the Play button offers; a fair share would be 25 %."
-  }
+  },
+  "can": "#pshop .obm",
+  "query": "&gfx=low"
  },
  "hollowbough": {
   "play": "Play: a whole game against one computer player, all extra boxes off",

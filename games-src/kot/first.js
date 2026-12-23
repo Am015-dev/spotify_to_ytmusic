@@ -57,21 +57,21 @@ const FG = (function () {
 
   // ---- the one line: a rule when it first matters, help after 8 quiet seconds, else what the game says itself
   const RULE = {
-    three: ['Tap dice to keep them. Three alike score. 20 stars win.', () => pairSel()],
+    three: ['Tap dice to keep them. Three alike score. 20 stars win.', () => '#dice .die'],
     city: ['You took Downtown: +1 star now, +2 each turn you start here.', () => '#pacts [data-act="end"]'],
     heart: [() => inCity(cur().i) ? 'Hearts never heal in Downtown. Yield later to heal outside.' : 'Each heart die heals one heart, but never in Downtown.', () => dieSel(d => d.f === 'H')],
     cards: ['Energy buys cards, and a card can bend a rule. Tap one.', () => '#pshop [data-shop]'],
     sweep: ['Nothing you like? 2 energy deals three new cards.', () => '#pacts [data-act="sweep"]'] };
   const dieSel = fn => G.dice.map((d, k) => fn(d, k) ? `#dice .die[data-die="${k}"]` : '').filter(Boolean).join(',');
-  function pairSel() { const f = ['3', '2', '1'].find(x => G.dice.filter(d => d.f === x).length > 1); return f ? dieSel(d => d.f === f) : '' }
   function due() { const f = F(), p = cur(), roll = G.phase === 'roll' && G.dice.length, buy = G.phase === 'buy', want = k => !f.told[k];
     if (f.nowTurn === f.turn && f.turn > 1) return null;   // one new rule per turn at most (the first turn has two: stars, then Downtown)
+    if (f.stage > 1 && buy && want('cards') && G.market.some((_, k) => canBuy(p, k))) return 'cards';
     if (f.stage === 1) return roll && want('three') ? 'three' : buy && want('city') && inCity(p.i) ? 'city' : null;
     if (f.stage === 2) return roll && want('heart') && p.hp < maxhp(p) && G.dice.some(d => d.f === 'H') ? 'heart' : null;
-    if (f.stage === 3) return !buy ? null : want('cards') && G.market.some((_, k) => canBuy(p, k)) ? 'cards' : want('sweep') && p.en >= 2 ? 'sweep' : null;
+    if (f.stage === 3) return !buy ? null : want('sweep') && p.en >= 2 ? 'sweep' : null;
     return null }
   function tip() { const p = cur();   // one good move with its reason
-    if (G.phase === 'buy') { const k = F().stage > 2 ? suggestCard(p) : -1; return k >= 0 ? [`${CARDS[base(G.market[k])].n} is a good buy for your ${p.en} energy.`, `#pshop [data-shop="${k}"]`] : ['Nothing more to do here. End your turn.', '#pacts [data-act="end"]'] }
+    if (G.phase === 'buy') { const k = suggestCard(p); return k >= 0 ? [`${CARDS[base(G.market[k])].n} is a good buy for your ${p.en} energy.`, `#pshop [data-shop="${k}"]`] : ['Nothing more to do here. End your turn.', '#pacts [data-act="end"]'] }
     const m = suggestMask(p), keep = G.dice.filter((d, k) => m[k]), s = scoreDice(p, G.dice), word = { E: 'energy', H: 'hearts', C: 'claws' };
     if (!G.rolls || keep.length === G.dice.length) return [s.vp ? `SMASH! now for ${many(s.vp, 'star')}.` : 'No better roll to hope for: tap SMASH!', '#pacts [data-act="resolve"]'];
     if (!keep.length) return ['Nothing matches yet. Roll all six again.', '#pacts [data-act="reroll"]'];
@@ -87,12 +87,12 @@ const FG = (function () {
     if (!f.now) { const k = due(); if (k) { f.now = k; f.nowTurn = f.turn } }
     if (f.now) { const r = RULE[f.now]; return [typeof r[0] === 'function' ? r[0]() : r[0], r[1]()] }
     if (idle) return tip();
-    if (G.phase === 'buy' && f.stage < 3) return ['End your turn. Your energy is saved for later.', ''];
+    if (G.phase === 'buy' && f.stage < 3 && !G.market.some((_, k) => canBuy(cur(), k))) return ['End your turn. Your energy is saved for later.', ''];
     return [bfLineText(), ''] }
 
   // ---- the end of a stage, in words
   const WHY = { dice: 'three alike', city: 'Downtown', card: 'cards' };
-  const NEXT = { 1: ['Next: claws', 'Each claw takes a heart, and your rival wants Downtown.'], 2: ['Next: cards', 'Your energy buys powers.'], 3: ['Next: the full game', 'Every rule is on. Play this game to 20 stars.'] };
+  const NEXT = { 1: ['Next: claws', 'Each claw takes a heart, and your rival wants Downtown.'], 2: ['Next: new cards', '2 energy deals three other cards.'], 3: ['Next: the full game', 'Every rule is on. Play this game to 20 stars.'] };
   function verdict() { const [a, b] = G.pl; if (a.vp === b.vp) return `You are level at ${many(a.vp, 'star')}.`;
     const me = a.vp > b.vp, w = me ? a : b, s = F().src[w.i], k = Object.keys(WHY).sort((x, y) => (s[y] || 0) - (s[x] || 0))[0];
     return `${me ? 'You lead' : mname(b) + ' leads'} ${w.vp} to ${me ? b.vp : a.vp}${s[k] ? `, because of ${WHY[k]} (+${s[k]})` : ''}.` }

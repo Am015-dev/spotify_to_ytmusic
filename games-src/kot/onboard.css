@@ -175,3 +175,48 @@ html.ph-p #ob #obcard .obbig h3{font-size:22px;margin:0;line-height:1.1}
 html.ph-p #ob #obcard .obbig p{font-size:15px!important;line-height:1.2;margin:2px 0}
 html.ph-p #ob #obcard .obbig .obbtns{gap:4px}
 html.ph-p #ob #obcard .obbig .obbtns .btn{min-height:40px}
+/* the curse in play: a plate with the rule itself, never only its name. Phone: under the line on top; laptop: under the list of monsters */
+#curse{position:absolute;z-index:6;box-sizing:border-box;border:2px solid #1a1320;border-radius:12px;background:#4b2a86;color:#fff;font:700 15px/1.3 var(--gx-body,Nunito,sans-serif);box-shadow:0 4px 12px rgba(10,4,24,.4)}
+#curse summary{list-style:none;cursor:pointer;padding:7px 12px}#curse summary::-webkit-details-marker{display:none}
+#curse summary b{display:block;color:#ffe066}#curse summary span{display:block;font-weight:400}
+#curse summary:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:10px}
+#curse div{padding:6px 12px 10px;background:#fff6e0;color:#1f1730;border-radius:0 0 9px 9px;font-weight:400}
+#curse p{margin:0 0 4px}#curse ul{list-style:none;margin:0;padding:0}#curse li{display:flex;gap:8px;align-items:center;margin:3px 0}#curse li svg{width:30px;height:30px;flex:none}
+#curse.fresh{animation:curseIn .7s cubic-bezier(.16,1,.3,1)}@keyframes curseIn{from{transform:scale(1.12);background:#a874ff}}
+@media (prefers-reduced-motion:reduce){#curse.fresh{animation:none}}
+html.ph #curse{left:8px;right:8px;top:6px}
+html:not(.ph) #curse{left:16px;top:340px;width:330px;font-size:18px}
+html:has(.gx-drawer.on) #curse,html.gxt-on #curse{visibility:hidden}
+#pppreview .om{display:block}
+/* ===== one place for the turn's line (law 1): between the dice or the cards and the buttons, the same on every screen ===== */
+#ob #obline{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;pointer-events:none;box-sizing:border-box}
+#ob #obline #bline,#ob #obline #fgline,#ob #obline #bsub{position:static;left:auto;top:auto;bottom:auto;transform:none;z-index:auto;max-width:100%}
+#ob #obline #pppreview{margin:0;max-width:100%;box-sizing:border-box}
+#ob:has(#choice:not(.hidden)) #obline,#ob:has(#choice:not(.hidden)) #obact{visibility:hidden}   /* a question is open: it is the line, and nothing else can be pressed */
+#ob #pacts [data-act="resolve"] small{display:block;font-size:15px;line-height:1.1}
+#ob #pshop.mini{gap:8px}
+#ob .obm{appearance:none;pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:44px;min-width:0;padding:4px 10px;border:2px solid #1f1730;border-radius:10px;background:#fffdf6;color:#1f1730;font:700 14px/1.1 var(--gx-body,Nunito,sans-serif);text-align:left;cursor:pointer;box-shadow:0 3px 8px rgba(31,23,48,.35)}
+#ob .obm i{flex:none;font-style:normal;color:#0b5a34}#ob .obm b{min-width:0;font:inherit;overflow-wrap:anywhere}
+html.ph #ob>#obmkt{order:-1}html.ph #ob>#obline{order:1}html.ph #ob>#obact{order:2}
+html.ph-p #ob #obact{min-height:60px}
+html.ph #ob .obm{flex:1 1 0;padding:4px 6px;gap:4px}
+html.ph.ph.ph #ob #pacts [data-act="resolve"].quiet.quiet{background:#fffdf6;box-shadow:0 3px 8px rgba(31,23,48,.3)}
+html.ph.ph.ph #ob#ob #pacts [data-act="resolve"].quiet :is(.bl,small){color:#1f1730!important}
+html:not(.ph) #ob#ob>#obmkt{order:-3}html:not(.ph) #ob#ob>#obline{order:0;flex:0 0 100%}
+html:not(.ph) #ob:has(#dicewrap.off):not(:has(#pacts>.btn))>#obline{margin-bottom:calc(var(--dw) + 50px)}   /* the line keeps its height on the screen when no dice and no buttons are out */
+html:not(.ph) #ob #obline #bpcln,html:not(.ph) #ob #obline #fgline{font-size:22px!important;padding:8px 22px;max-width:900px}
+html:not(.ph) #ob #obline #pppreview{font-size:18px;padding:6px 16px}
+html:not(.ph) #ob .obm{font-size:17px;padding:6px 14px;min-height:48px;max-width:260px}
+html:not(.ph) #ob #pacts [data-act="resolve"]{width:auto!important;min-width:170px;padding:0 18px}
+html:not(.ph) #ob #pacts [data-act="resolve"].quiet{background:#fff6e0!important;border-image:none;color:#1f1730;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+html:not(.ph) #ob#ob #pacts [data-act="resolve"].quiet :is(.bl,small){color:#1f1730!important;background:none;text-shadow:none}
+html:not(.ph) #ob .obc{--cw:230px}html:not(.ph) #ob .obc .fx{display:block;-webkit-line-clamp:none;overflow:visible}   /* the whole text of a card, never cut */
+html:not(.ph) #aiwait{padding-bottom:calc(var(--sab,0px) + 310px)}
+html.gxt-on #bpcln{display:none}
+#choice .how .cu{font-weight:400}
+#ob #obline>#pppreview{order:1}#ob #obline>:is(#bline,#bpcln,#fgline){order:2}   /* the line itself is always the lowest: right at the dice and buttons, whatever stands above it */
+#ob .obm svg,#ob .obbuy svg{width:18px;height:18px;vertical-align:-4px;flex:none}#ob .obm i{display:flex;align-items:center;gap:1px}
+#ob#ob #pshop.mini{align-items:stretch}
+html.ph-p.ph.ph #ob #dice:has(.die:nth-child(7)){grid-template-columns:repeat(4,var(--dw));gap:20px 18px}   /* 7 dice or more: rows of four, the tray keeps its height */
+html:not(.ph) #tags .tag :is(.v,.e){display:none}   /* stars and energy stand once, in the list; the sign over the head shows who it is and its hearts */
+html.ph-p #ob#ob #pacts:has([data-act="resolve"])>:is([data-act="reroll"],[data-act="resolve"]){grid-row:1}

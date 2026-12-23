@@ -1,7 +1,7 @@
 // Crown City Smash: play ON the board. Drives a real turn with taps on the board controls (no panel), at 390x763, 375x553, 844x390, 1280x800.
 //   NODE_PATH=/opt/node-tools/node_modules node onboard-test.js      env: FILE=kot2.html  SHOTS=playtest  ONLY=390,375,844,1280
 // Per size: SMASH! hangs over the city and is tappable; dice keep/roll/smash work from the board; the painted cards for sale sit on the board
-// (hold shows the big card and does not buy; tap buys, twice on touch); End turn is on the board; the panel is not needed (it is hidden for the whole turn).
+// (hold shows the big card and does not buy; a tap opens the card, its Buy button buys); End turn is on the board; the panel is not needed (it is hidden for the whole turn).
 const PW = require('/opt/node22/lib/node_modules/playwright'), path = require('path'), fs = require('fs'), http = require('http');
 const E = process.env, FILE = path.resolve(E.FILE || path.join(__dirname, 'kot2.html')), LIVE = path.resolve(__dirname, '../../games/crown-city-smash');
 const SHOTS = path.resolve(E.SHOTS || path.join(__dirname, 'playtest')); fs.mkdirSync(SHOTS, { recursive: true });
@@ -61,9 +61,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     else { await p.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); await sleep(700); const on = await p.evaluate(() => document.getElementById('obcard').classList.contains('on')); on ? ok(tag, 'hover shows the big card') : fail(tag, 'hover did not show the card'); await shot('4-hold'); await p.mouse.move(5, 5); await sleep(300) }
     const off = await p.evaluate(() => !document.getElementById('obcard').classList.contains('on')); off || fail(tag, 'big card stayed');
     const c1 = await p.evaluate(() => G.pl[G.active].cards.length + 100 * G.pl[G.active].en); c1 === c0 ? ok(tag, 'holding does not buy') : fail(tag, 'a hold bought a card');
-    // tap to buy (touch: tap reads the card, then Buy)
+    // tap to read, then Buy (finger and mouse alike)
     const k = await p.evaluate(() => { const q = cur(), sg = suggestCard(q); const a = G.market.map((_, j) => j).filter(j => canBuy(q, j)); return a.find(j => j !== sg) ?? a[0] ?? -1 }); if (k < 0) fail(tag, 'nothing affordable to buy');
-    else { await tap(`#ob #pshop [data-shop="${k}"]`); await sleep(500); if (touch) { const sel = await p.evaluate(() => BF.sel + ':' + document.getElementById('obcard').classList.contains('on') + ':' + !!document.querySelector('#obcard [data-obbuy]')); sel === k + ':true:true' ? ok(tag, 'first tap shows the card big with its text and Buy') : fail(tag, 'first tap did not show the card ' + sel); await shot('5-picked'); await tap(`#obcard.on [data-obbuy="${k}"]`); await sleep(900) }
+    else { await tap(`#ob #pshop [data-shop="${k}"]`); await sleep(500); { const sel = await p.evaluate(() => BF.sel + ':' + document.getElementById('obcard').classList.contains('on') + ':' + !!document.querySelector('#obcard [data-obbuy]')); sel === k + ':true:true' ? ok(tag, 'first tap shows the card big with its text and Buy') : fail(tag, 'first tap did not show the card ' + sel); await shot('5-picked'); await tap(`#obcard.on [data-obbuy="${k}"]`); await sleep(900) }
       const c2 = await p.evaluate(() => G.pl[G.active].cards.length + 100 * G.pl[G.active].en); c2 !== c0 ? ok(tag, 'tap buys from the board') : fail(tag, 'card not bought ' + c0 + '->' + c2); await shot('6-bought') }
     await tap('#ob [data-act="end"]'); await sleep(2500); await shot('7-bots');
     const own = await p.evaluate(() => document.querySelectorAll('#ob #obown .obo').length === G.pl.find(q => q.human).cards.length ? 9 : 0); own ? ok(tag, 'owned cards show on the board (' + own + ')') : fail(tag, 'owned cards missing');
