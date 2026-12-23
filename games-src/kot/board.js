@@ -36,15 +36,15 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   if(UI.intro||UI.choice)return '';
   if(!humanTurn()){if(NET.on&&G.pl[G.active].human)return `${mname(p)}’s turn`;return `${mname(p)}’s turn`}
   if(G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;
-    if(G.rolls<=0||!nk)return 'No rolls left: tap SMASH';
-    if(!G.dice.some(d=>d.k))return 'Keep dice, then Roll';
-    return `Roll ${nk} more, or SMASH`}
+    if(G.rolls<=0||!nk)return G.rolls>0?'You keep all your dice: tap SMASH':'No rolls left: tap SMASH';
+    if(!G.dice.some(d=>d.k))return 'Tap dice to keep, then roll the rest';
+    return `Keep more, roll the other ${nk}, or SMASH`}
   if(G.phase==='buy'&&!G.bug&&p.vp>=GOAL())return GOAL()+'★ reached: End turn to win';
   if(G.phase==='buy'){if(BF.sel>=0&&G.market[BF.sel]!==undefined&&!canBuy(p,BF.sel))return whyNot(p,G.market[BF.sel])||'Can’t buy this one';
-    const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read it':noBuyLine(p)}
+    const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read, or End turn':noBuyLine(p)}
   return ''}
 function noBuyLine(p){const c=G.market.map(id=>costOf(p,id));if(!c.length)return 'No cards for sale: End turn';const m=Math.min(...c);
-  return p.en<m?`You have ${p.en}⚡, cheapest card costs ${m}⚡`:(whyNot(p,G.market[c.indexOf(m)])||'Nothing to buy: End turn')}
+  return p.en<m?`Cards cost ${m}⚡, you have ${p.en}⚡: End turn`:(whyNot(p,G.market[c.indexOf(m)])||'Nothing to buy: End turn')}
 function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
   const rv=!!(t&&G&&!G.winner&&!humanTurn()&&!NET.on&&!UI.choice&&!UI.intro&&!bfOut());
   if(!fl&&G&&humanTurn()&&G.phase==='roll'&&BF.spin&&bfNow()<BF.spin.end&&!UI.choice&&!UI.intro)t='Rolling the dice…';
@@ -165,7 +165,7 @@ function bfFinger(){const f=$bf('bfinger');if(!f)return;let el=null;
 {const _ih=introHTML;introHTML=function(){if(!(phOn()&&!PHONE.land))return _ih.apply(this,arguments);const me=meSeat(),q=me>=0?G.pl[me]:null;if(!q)return _ih.apply(this,arguments);
   return `<div class="intro bfintro"><p class="you" style="--mc:${MONS[q.m].c}">${monFace(q.m)}<span>You are <b>${esc(UP(mname(q)))}</b></span>${typeof tutOffer==='function'&&tutOffer()?tutMini():''}</p>
    <div class="goal nocut"><p class="aim">Be first to <b>${GOAL()} ★</b>, or the last monster standing.</p>
-   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li></ul></div>
+   <ul class="how"><li>Three of a kind scores stars: three 3s = 3 ★.</li><li>Downtown pays: ${payIn()} going in, ${payStay()} each turn.</li><li>Claws knock hearts off rivals. 0 ♥ is out.</li>${curseLi()}</ul></div>
    <div class="acts"><button class="btn primary" data-a="story">▶ Let's smash${G.evoOn?'<small>First you pick a secret power</small>':''}</button></div></div>`}}
 // ---- render hook ----
 // the score strip: in the top bar in portrait; landscape keeps its bar buttons and the chips stay in the rail
@@ -174,7 +174,7 @@ function bfPlaceChips(){const bar=document.querySelector('header.gx-bar'),ch=$bf
 // G7: when the dice tray sits over Downtown (short phones), a tag above the tray still says who holds the city
 function bfCityTag(){const bd=document.querySelector('.gx-board');if(!bd)return;let el=$bf('bcity');if(!el){el=document.createElement('div');el.id='bcity';el.setAttribute('aria-live','polite');bd.appendChild(el)}
   const tr=document.querySelector('#dicewrap');let show=false;
-  if(G&&!G.winner&&tr&&tr.offsetParent){const r=tr.getBoundingClientRect(),c=bfCityXY();if(c&&r.width&&c.x>r.left-20&&c.x<r.right+20&&c.y>r.top-30&&c.y<r.bottom+20){show=true;const br=bd.getBoundingClientRect();el.style.top=Math.max(4,r.top-br.top-34)+'px'}}
+  if(G&&!G.winner&&tr&&tr.offsetParent){const r=tr.getBoundingClientRect(),c=bfCityXY();if(c&&r.width&&c.x>r.left-20&&c.x<r.right+20&&c.y>r.top-30&&c.y<r.bottom+20){show=true;const br=bd.getBoundingClientRect(),m=$bf('obmkt'),q=m&&m.getBoundingClientRect();el.style.top=Math.max(4,(q&&q.height?Math.min(q.top,r.top):r.top)-br.top-34)+'px'}}
   if(!show){el.classList.remove('on');return}
   const nm=i=>{const q=G.pl[i];return q?(q.i===meSeat()?'You':mname(q)):''};
   const t=G.city>=0?` Downtown: ${nm(G.city)}${G.bayOn&&G.bay>=0?' + '+nm(G.bay):''}`:' Downtown is empty';
@@ -246,6 +246,6 @@ if(typeof GX!=='undefined'&&GX.app){const _sd=GX.showDock,_td=GX.toggleDock;GX.s
   let pin=false;try{pin=localStorage.getItem('ccs_pin')==='1'}catch(e){}if(!phOn())GX.app.classList.toggle('gx-dock-min',!pin)}
 // ---- PC (W666): the phase banner and the one prompt line on the board; the side panel stays closed unless pinned ----
 function bfPc(){if(phOn()||!G)return;let w=$bf('bpc');if(!w){const b=document.querySelector('.gx-board');if(!b)return;w=document.createElement('div');w.id='bpc';w.setAttribute('aria-live','polite');w.innerHTML='<b id="bpcph"></b><span id="bpcln"></span>';b.appendChild(w)}
-  const dt=$bf('docktitle'),ph=dt?dt.textContent:'',ln=G.winner?'':bfLineText(),a=w.firstChild,l=w.lastChild;if(a.textContent!==ph)a.textContent=ph;if(l.textContent!==ln)l.textContent=ln;l.hidden=!ln;w.hidden=!ph}
+  const dt=$bf('docktitle'),ph=dt?dt.textContent:'',ln=G.winner?'':bfLineText(),a=$bf('bpcph'),l=$bf('bpcln');if(a.textContent!==ph)a.textContent=ph;if(l.textContent!==ln)l.textContent=ln;l.hidden=!ln;w.hidden=!ph}
 setInterval(()=>{bfPc();if(!bfOn())return;bfMarks();bfFinger();bfLine()},400);
 phLayout();

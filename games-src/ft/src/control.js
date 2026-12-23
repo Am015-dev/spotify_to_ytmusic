@@ -52,6 +52,7 @@ function tray(L){const p=me();
   if(UI.replaying)return {cls:'foe',who:'<span class="tag">Again</span>',text:esc(UI.say),btns:ui('stoprep','Stop','')};
   if(!p){const s=sideToAct(),q=s>=0?P(s):null;const wait=online()&&q&&q.human;const by=UI.say&&UI.sayBy!=null&&G.pl[UI.sayBy]||q;return {cls:'foe',who:by?face(by):'',text:esc(UI.say||(q?`${q.nm} is thinking.`:'')),btns:wait||!human()?'':ui('hurry','Faster','')+ui('skip','Skip to my turn','')}}
   const t=myTray(p,L);const h=typeof learnLine==='function'?learnLine(t,p,L):null;if(h){t.text=h;t.who=pic('camp-hadiya','face');t.cls='help';if(UI.holdLine&&autoMove())t.btns=ui('read','Go on','go')+(t.btns||'')}else if(!t.who)t.who='';
+  const nl=newLine();if(nl)t.text='Bid: higher plays earlier.'+nl;
   if(UI.rep.length&&!G.move&&!UI.pend&&!online()&&((G.phase==='bid'&&UI.mode==='pc')||G.step==='move'))t.btns=(t.btns||'')+ui('again','Show again','quiet');return t}
 function undoBtn(){return UI.undo&&!online()&&UI.undo.h===hiddenKey()?ui('undo','Undo',''):''}
 const hiddenKey=()=>[G.rng,G.rdeck.length,G.djDeck.length,G.items.length,G.turn].join();
@@ -162,8 +163,11 @@ function closeSheet(q){UI.sheet=null;UI.sheetBy=null;if(!q){render();schedule()}
 function hideInfo(){UI.info=null;const e=$('#info');if(e)e.hidden=true}
 function beside(e,at,w,h){const r=at.getBoundingClientRect(),W=innerWidth,H=innerHeight,side=W>700,x=side?(r.right+w+10<W?r.right+8:r.left-w-8):r.left+r.width/2-w/2,y=side?r.top+r.height/2-h/2:r.top-h-8>4?r.top-h-8:r.bottom+8;e.style.left=Math.max(8,Math.min(W-w-8,x))+'px';e.style.top=Math.max(8,Math.min(H-h-8,y))+'px'}
 function showInfo(k){const h=infoHtml(k);if(!h)return;UI.info=k;const e=$('#info');e.innerHTML=`<div class="card" role="dialog" aria-label="What is this"><button type="button" class="x" data-ui="noinfo" aria-label="Close">×</button>${h}</div>`;e.hidden=false;const [a,b]=k.split(':'),at=a==='tile'?$(`#grid [data-tile="${b}"]`):a==='spot'?[...$$(`[data-spot="${b}"]`)].reverse().find(x=>x.offsetWidth):null;e.classList.toggle('near',!!at);if(at){const c=e.firstChild;beside(c,at,c.offsetWidth,c.offsetHeight)}}
-// a box I play for the first time says what is new, once
-function newSlip(){if(!G||G.round!==1||G.phase!=='bid'||!me()||UI.info||UI.modal||online())return;let seen=[];try{seen=JSON.parse(localStorage.getItem('soq_new'))||[]}catch(e){}const n=['artisans','thieves','sultan'].filter(k=>G.ex[k]&&!seen.includes(k));if(!n.length)return;try{localStorage.setItem('soq_new',JSON.stringify(seen.concat(n)))}catch(e){}showInfo('new:'+n.join())}
+// a box I play for the first time says what is new, once: one line under the first bids, the list one tap away (no window over the first move)
+function newLine(){if(G.round!==1||G.phase!=='bid'||online()||G.learn)return '';
+  if(UI.newSeed!==G.seed){let seen=[];try{seen=JSON.parse(localStorage.getItem('soq_new'))||[]}catch(e){}UI.newSeed=G.seed;UI.newN=['artisans','thieves','sultan'].filter(k=>G.ex[k]&&!seen.includes(k));try{localStorage.setItem('soq_new',JSON.stringify(seen.concat(UI.newN)))}catch(e){}}
+  const n=UI.newN;if(!n.length)return '';const N={artisans:'Crafters',thieves:'cutpurses',sultan:'cities'};
+  return `<button type="button" class="newl" data-info="new:${n.join()}">New: ${n.map(k=>N[k]).join(', ')} ›</button>`}
 const NEWS={artisans:()=>[[pawn('artisan'),'Crafters',MHELP.artisan],['<i class="wallpic"></i>','Mountains','Nobody walks across a brown bar.'],[pic('tile-ravine'),'Ravine','Nobody can stand here.'],[pic('glyph-workshop'),'Workshop',TILEDEF.workshop.x],[pic('glyph-exchange'),'Spice Exchange',TILEDEF.exchange.x],[pic('token-tent-0'),'Your tent','Claims one tile like a camel, and is worth 1 for each red tile around it.']],
   thieves:()=>[[pic('thief-'+Object.keys(THIEVES)[0]),'Cutpurses',`They lie beside the djinns. Hire one at a Shrine for the same price and send it on a later turn, or keep it: ${THIEFVP} points.`]],
   sultan:()=>[[pic('tile-city'),'Wonder Cities',TILEDEF.city.x],[pic('tile-lake'),'Great Lake','Nobody can stand here. Palms and palaces beside it score double.']]};

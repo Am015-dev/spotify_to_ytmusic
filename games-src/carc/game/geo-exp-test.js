@@ -5,8 +5,11 @@ const ctx={console,Math,JSON};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(D+'data.js','utf8')+fs.readFileSync(D+'exp-data.js','utf8')+fs.readFileSync(D+'geo.js','utf8')+';globalThis.__X={TT,buildGeo,tileSVG}',ctx);
 const X=ctx.__X;let fail=0;const check=(ok,msg)=>{if(!ok){fail++;console.log('FAIL',msg)}};
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-const COUNT={wy:30,kr:5,tw:18};
-for(const set of ['wy','kr','tw']){
+const COUNT={wy:30,kr:5,tw:18,hi:18,ci:20};
+const SMALL=['sg','sk','sh','fe','cs','c2','pl','fl','fr','go','mg','rb','wr'];
+const SMALLN={sg:4,sk:6,sh:5,fe:10,cs:6,c2:6,pl:6,fl:8,fr:8,go:8,mg:8,rb:8,wr:6};// copies per set in exp-data.js
+const SIGN_OK=d=>['CS_CR_f','C2_CR_f','C2_CRR_f','C2_RRRr_c','C2_RRr_c','C2_CC_s','C2_CcCc_s'].includes(d.id);// sign in the middle of the tile (see geo.js SIGN_MID)
+for(const set of ['wy','kr','tw','hi','ci',...SMALL]){
   let n=0;
   X.TT.forEach((d,t)=>{if(d.set!==set)return;n+=d.c;
     let g,svg;
@@ -17,16 +20,18 @@ for(const set of ['wy','kr','tw']){
     for(let i=0;i<fs2.length;i++)for(let j=i+1;j<fs2.length;j++)check(dist(fs2[i],fs2[j])>=14,`${d.id} follower spots ${i},${j} only ${dist(fs2[i],fs2[j]).toFixed(1)} apart`);
     check(typeof svg==='string'&&svg.length>0,`${d.id} empty svg`);
     // marks: one per flag, away from the follower spots and inside the tile
-    const want=['vol','wyr','gate','lady','base'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:!!d[k]);
-    const got=(g.marks||[]).map(m=>m.k);
-    check(want.every(k=>got.includes(k))&&got.length===want.length,`${d.id} marks ${got} want ${want}`);
+     const want=['vol','wyr','gate','lady','base','hill','vin','siege','fes','fev','gold','mag','bag','dir','rose','sign'].filter(k=>k==='base'?d.base!=null:k==='lady'?d.lady!=null:k==='dir'?d.dir!=null:k==='rose'?d.rose!=null:k==='sign'?!!d.sign&&!SIGN_OK(d):!!d[k]);
+     const got=(g.marks||[]).map(m=>m.k);
+     check(want.every(k=>got.includes(k))&&got.length===want.length,`${d.id} marks ${got} want ${want}`);
+     if(d.lakef)check(g.ring&&g.ring.kind==='lake'&&g.roads.every(R=>[R.pts].concat(R.extra||[]).every(P=>Math.abs(dist(P[P.length-1],[50,50])-g.ring.r)<0.5)),`${d.id} roads do not end at the lake rim`);
+     if(d.sign&&SIGN_OK(d))check(g.ring&&g.ring.kind==='sign',`${d.id} sign not in the middle`);
     for(const m of g.marks||[]){
       check(m.x>=8&&m.x<=92&&m.y>=8&&m.y<=92,`${d.id} mark ${m.k} at ${m.x},${m.y} outside 8..92`);
       // the 'm' base is fixed at the centre by the spec, so the spacing rule does not apply to it
       if(m.k!=='base'||m.x!==50||m.y!==50)g.spots.forEach((p,i)=>check(dist([m.x,m.y],p)>=13,`${d.id} mark ${m.k} ${dist([m.x,m.y],p).toFixed(1)} from follower spot ${i}`));
     }
   });
-  check(n===COUNT[set],`set ${set} has ${n} tiles, want ${COUNT[set]}`);
+  check(n===(COUNT[set]||SMALLN[set]),`set ${set} has ${n} tiles, want ${COUNT[set]||SMALLN[set]}`);
 }
 // the abbot and the sp sets: drawing must give no errors, follower spots 12 apart, copies 12 each (sp: bazaar tiles 8)
 for(const set of ['ab','sp']){

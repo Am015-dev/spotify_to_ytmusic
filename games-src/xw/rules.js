@@ -10,6 +10,7 @@ const mv={green:()=>S(line('M32 50V20','#56e39a')+ship(32,50,0,B)+`<g opacity=".
   roll:()=>S(line('M22 34H40')+ship(16,34,0,B)+`<g opacity=".7">${ship(48,34,0,'#7fd4ff')}</g>`),boost:()=>S(line('M32 44V26')+ship(32,50,0,B)+`<g opacity=".7">${ship(32,18,0,'#7fd4ff')}</g>`),
   turret:()=>S('<circle cx="32" cy="32" r="28" fill="rgba(255,200,107,.3)" stroke="#ffc86b" stroke-width="2.5"/>'+ship(32,32,0,B)),rear:()=>S('<path d="M32 32L14 4h36zM32 32L14 60h36z" fill="rgba(255,200,107,.3)" stroke="#ffc86b" stroke-width="2.5" stroke-linejoin="round"/>'+ship(32,32,0,R)),
   ion:()=>S('<circle cx="32" cy="32" r="24" fill="#0b1430" stroke="#7fd4ff" stroke-width="4"/><path d="M36 12L22 35h9l-3 17 15-24h-9z" fill="#7fd4ff"/>'),bomb:()=>S('<circle cx="30" cy="42" r="11" fill="#30364f" stroke="#ff9d4a" stroke-width="3"/><circle cx="30" cy="42" r="4" fill="#ff9d4a"/>'+ship(30,14,0,B)),
+  tow:()=>S('<circle cx="32" cy="32" r="24" fill="#0b1430" stroke="#c79bff" stroke-width="4"/><path d="M20 16v18a12 12 0 0 0 24 0V16h-8v18a4 4 0 0 1-8 0V16z" fill="#c79bff"/>'),dock:()=>S(line('M32 34V60','#7fd4ff')+ship(32,20,0,B)+`<g opacity=".8">${ship(32,52,180,'#7fd4ff')}</g>`),
   sat:()=>S('<circle cx="32" cy="32" r="9" fill="#cfd6ea"/><path d="M6 24h15v16H6zM43 24h15v16H43z" fill="#3f6fc4" stroke="#cfd6ea" stroke-width="2"/>'),init:()=>S('<circle cx="32" cy="32" r="25" fill="#ffc86b"/><text x="32" y="43" text-anchor="middle" font-size="32" font-weight="800" fill="#1a1a2e">1</text>')};
 // hulls with a painted picture show it, the others the drawn model from the battlefield, else a plain ship
 const PAINTED=['lancer','talon','anvil','needle','razor','warden','maul','herald','hauler','keel','kestrel'],pic=(k,col)=>PAINTED.includes(k)&&col==null?'media/ship-'+k+'.webp':()=>{const u=typeof V3!=='undefined'&&V3.art&&V3.art[k+':'+(col!=null?col:SHIPS[k].fac)];return u?'<img alt="" src="'+u+'">':S(ship(32,34,0,[B,R,'#39c27f'][col!=null?col:SHIPS[k].fac]))},dv=(f,k)=>die(f,k).match(/<svg.*<\/svg>/s)[0],D=(f,k)=>()=>dv(f,k).replace('0 0 48 52','-8 -6 64 64'),H=k=>()=>HP[k]();
@@ -115,7 +116,7 @@ const PAGES=[
   ['row',pic('hauler'),'Longhaul freighter','Wave 2. Large, with a turret.'],
   ['row',pic('keel'),'Keel','Wave 3. Strike fighter with 5 shields.'],
   ['row',pic('kestrel'),'Kestrel','Wave 3. Small courier. It never turns back.'],
-  ['note','Tap <b>Ships</b> to read every ship in play. Options switches the waves on or off.']]},
+  ['note','Tap <b>Ships</b> to read every ship in play. All finished waves are on. The title switches them on or off.']]},
  {id:'ships2',title:'Ships of the Iron Armada',size:[112,56],blocks:[
   ['row',pic('talon'),'Talon','Light fighter of the core set. Focus, barrel roll and evade.'],
   ['row',pic('talon'),'Talon Prime','Wave 1. A Talon with shields and a target lock.'],
@@ -190,6 +191,7 @@ const PAGES=[
   ['line','<b>Dazzled Pilot</b>: no attack at your next chance.'],['line','<b>Shaken Pilot</b>: no straight moves on your next dial.'],['line','<b>Loose Fin</b>: white moves give stress.'],
   ['line','<b>Open Gash</b>: from the next round, all damage cards come faceup.'],['line','<b>Chain Blast</b>: a die that may deal another crit.'],['line','<b>Misfiring Guns</b>: 1 attack die fewer with every weapon.'],
   ['line','Most of them can be repaired with an action. The card on the ship says how.']]},
+ ...BOXPAGES.flatMap(f=>f(mv,pic,H)),
  {id:'modes',title:'Squads and teams',blocks:[
   ['heading','Build your own squad'],['line','In Options choose <b>Custom squads</b>. You have 100 points. A named pilot or crew member may be in it once.'],
   ['heading','Upgrades'],['line','A pilot shows which kinds it can carry. Every ship has room for one modification.'],

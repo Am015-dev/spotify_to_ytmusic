@@ -225,9 +225,11 @@ var JY = (function () {
   }
   // ---------- the story: scenes on the shared stage (gx-story.js), words in journey-story.json, pictures in journey-art.js ----------
   if (window.GXStory) GXStory.init({ story: window.JSTORY, figures: MJ.figures, things: MJ.things, backdrops: MJ.backdrops, colours: MJ.colours, theme: 'jstage' });
-  function tell(list, done) { var q = list.slice(); (function step() { var a = q.shift(); if (!a) return done && done(); if (!window.GXStory) return step(); GXStory.play(a[0], a[1], step, a[2]); })(); }
+  function tell(list, done, oneSkip) {   // oneSkip: one tap on Skip leaves all scenes of this list, not only the first
+    var q = list.slice(), sk = function (e) { if (e.type === 'keydown' ? e.key === 'Escape' : e.target.closest && e.target.closest('.gxs-skip')) q.length = 0; }; if (oneSkip) ['click', 'keydown'].forEach(function (t) { document.addEventListener(t, sk, true); });
+    (function step() { var a = q.shift(); if (!a) { ['click', 'keydown'].forEach(function (t) { document.removeEventListener(t, sk, true); }); return done && done(); } if (!window.GXStory) return step(); GXStory.play(a[0], a[1], step, a[2]); })(); }
   function seen(k) { P.seen = P.seen || {}; if (P.seen[k]) return true; P.seen[k] = 1; keep(); return false; }
-  function play(i) { var l = []; if (!seen('open')) l.push(['open']); if (!flowers(i) && !seen(S[i].id)) l.push([S[i].id, 'before']); tell(l, function () { start(i); }); }   // each scene once; a done stop has a Story button
+  function play(i) { var l = []; if (!seen('open')) l.push(['open']); if (!flowers(i) && !seen(S[i].id)) l.push([S[i].id, 'before']); tell(l, function () { start(i); }, true); }   // each scene once; a done stop has a Story button
   function goOn(i) { P.pass = P.pass || {}; P.pass[S[i].id] = 1; keep(); tell(i === N - 1 && !seen('end') ? [['end'], ['home']] : [], function () { map(); }); }
   // ---------- in play: one strip with the goal; a tap opens the stop's card. The pile of face-down animals shows your card back ----------
   function strip() {

@@ -1,38 +1,38 @@
 {
  "slug": "via-tessera",
- "commit": "a54f3058",
+ "commit": "e27e3d60",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 389,
-   "far": 16,
-   "worst": 1077,
-   "jumps": 60,
+   "median": 386,
+   "far": 19,
+   "worst": 1093,
+   "jumps": 64,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 195,
-   "far": 8,
-   "worst": 358,
-   "jumps": 57,
-   "scrolled": 8
+   "median": 173,
+   "far": 4,
+   "worst": 393,
+   "jumps": 60,
+   "scrolled": 1
   }
  },
  "next": {
-  "pictures": 0,
+  "pictures": 10,
   "waits": 71,
-  "silent": 9,
+  "silent": 16,
   "who": "not judged yet by a stranger"
  },
- "emptyTouch": 11.3,
+ "emptyTouch": 9.9,
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
   "hint": 52.5,
-  "empty": 22,
-  "decisions": 3769
+  "empty": 19.5,
+  "decisions": 4373
  }
 }

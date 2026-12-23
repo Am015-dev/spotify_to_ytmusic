@@ -32,6 +32,7 @@ ok(X.ROYALS.map(r => r.pts + r.ab).join() === '2keep,1gold,1col9,1cr9,1gift,1fou
 { const G = T([], {}, { fav: 1, b: { 0: 'v', 1: 'r' } }); go(G, { t: 'fav', cell: 0 }); ok(G.pl[0].t.v === 1 && G.turn === 0 && !G.pend, 'a Favour may take a glass'); }
 { const G = T([], { g: 4, k: 3 }, { t: { v: 1 } }); go(G, face(G, 33)); ok(G.pend.h === 'steal' && has(G, { t: 'steal', c: 'v' }), 'Pinch may take a glass'); go(G, { t: 'steal', c: 'v' }); ok(G.pl[0].t.v === 1, 'and the glass changes hands'); }
 { const G = T([], { v: 4, r: 4, g: 2 }, { b: { 0: 'u' } }); go(G, one); ok(G.pend && G.pend.h === 'disc' && has(G, { t: 'disc', c: 'v' }), 'glass counts for the 10 tokens'); }
+{ const G = E.newGame(5, 0, true); ok(G.bag.length === 4 && !has(G, { t: 'refill' }), 'a full tray cannot be refilled, though the bag holds tokens'); go(G, { t: 'take', cells: [G.board.findIndex(x => x !== 'o')] }); ok(has(G, { t: 'refill' }), 'with an empty space it can'); const f = G.fav + G.pl[0].fav; go(G, { t: 'refill' }); ok(G.turn === 1 && !has(G, { t: 'refill' }) && G.bag.length > 0, 'and only once'); void f; }
 // ---- buying workshop cards
 { const G = T([], { v: 1, g: 2 }, { shop: [0], b: { 0: 'r' } }), top = G.shopDeck[0], bag = G.bag.length; ok(has(G, { t: 'shop', i: 0 }), 'fourth action: buy a workshop card'); go(G, { t: 'shop', i: 0 });
   ok(G.pl[0].shop[0] === 0 && G.shop[0] === top && G.bag.length === bag + 3 && G.turn === 1, 'tokens into the bag, the place is refilled, the turn is over'); }

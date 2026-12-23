@@ -1,7 +1,7 @@
 // Headless rules test (W391): loads geo/data/exp/engine/ai into a vm with no page. Run: node rules-test.js
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const C = { console, Math, Date, JSON, setTimeout, clearTimeout, performance: { now: Date.now } }; vm.createContext(C);
-for (const f of ['geo', 'data', 'exp', 'engine', 'ai']) vm.runInContext(fs.readFileSync(path.join(__dirname, f + '.js'), 'utf8'), C, { filename: f });
+for (const f of ['geo', 'data', 'hooks', 'exp', 'engine', 'ai']) vm.runInContext(fs.readFileSync(path.join(__dirname, f + '.js'), 'utf8'), C, { filename: f });
 const run = s => vm.runInContext(s, C); run('refresh=function(){};');
 const fails = []; const T = (n, f) => { try { const r = f(); if (r !== true) fails.push(n + ': ' + r); } catch (e) { fails.push(n + ': threw ' + e.message); } };
 T('tied-squads-second-faction-has-initiative', () => run(`(function(){ newGame({players:[{human:true},{human:true}],seed:4}); G.pts=[30,30]; G.init=0; G.q=null; var done=false; rollInitiative(function(){done=true}); return done && G.init===1 && !G.q; })()`));

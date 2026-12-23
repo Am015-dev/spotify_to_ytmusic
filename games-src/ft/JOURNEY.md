@@ -55,40 +55,42 @@ Rules hold for everybody at the table; nobody starts ahead. Rivals differ only i
 Before: 8 regions of 14 numbered circles, each stage with coins as a head start for the player or the rival. Now stages 1, 6 and 14 of each old region are the stops; ids are unchanged, so stars, coins, things, chests and frames in `soq_journey1` stay.
 An old player stands at the first stop behind everything already won, and every stage that was open stays open (test: "saves from before the regrouping").
 Head starts are gone everywhere: more or fewer coins, goods and djinns are now given to everybody. Things from the camp are paid for: every rival gets their worth in coins.
+Measured at stop 13 (120 games each, error about 9 points): 61 % without, 53 to 72 % with one of the 14 things that are not just coins, 61 % on average. Two Mystics (72 %) and the Bazaar Pact (71 %) may be a little strong.
 After two losses: an easier game (two stars at most) or go on without the prize; a later win still brings it.
 
 ## Difficulty, measured
-`node journey-sim.js 100 stops`, 22 Dec 2026: 100 games per stop and level, 200 at the stops that were corrected (column "games"). The player is a sensible beginner: a computer that misjudges a walk by up to 4 points and takes a loose one every fourth turn.
-"Win" includes the goal of the stop. Error about 7 points either way at 100 games, 5 at 200. Points on Medium. Rivals: 0 to 100 on our own scale, 100 is the Hard rival of the quick game; no rival ever eases off.
+`node journey-sim.js 100 stops`, 23 Dec 2026, on the expansion rules of 22 Dec: 100 games per stop and level, 200 at the stops that were corrected (column "games"). The player is a sensible beginner: a computer that misjudges a walk by up to 4 points and takes a loose one every fourth turn.
+"Win" includes the goal of the stop. Error about 9 points either way at 100 games, 7 at 200. Points on Medium. Rivals: 0 to 100 on our own scale, 100 is the Hard rival of the quick game; no rival ever eases off.
 
 | Stop | Easy | Medium | Hard | points, best rival | rounds | rivals play at | games |
 |---|---|---|---|---|---|---|---|
-| 1 The First Tent | 96 % | 83 % | 65 % | 170, 142 | 5.3 | 24, 41, 56 | 200 |
-| 2 The Coin Counter | 96 % | 80 % | 63 % | 245, 206 | 8.3 | 26, 43, 58 | 200 |
-| 3 The Dry Oasis | 98 % | 77 % | 64 % | 232, 198 | 8.3 | 17, 43, 49 | 200 |
+| 1 The First Tent | 96 % | 82 % | 67 % | 169, 141 | 5.2 | 24, 41, 56 | 100 |
+| 2 The Coin Counter | 97 % | 81 % | 60 % | 246, 203 | 8.2 | 26, 43, 58 | 100 |
+| 3 The Dry Oasis | 98 % | 75 % | 69 % | 232, 195 | 8.3 | 17, 43, 49 | 100 |
 | 4 White Salt | 97 % | 78 % | 59 % | 174, 147 | 11 | 14, 31, 41 | 100 |
 | 5 Half Price | 93 % | 76 % | 60 % | 244, 213 | 8.3 | 27, 47, 55 | 100 |
 | 6 The Gate of Scales (boss) | 88 % | 76 % | 57 % | 226, 196 | 8.3 | 31, 43, 59 | 100 |
-| 7 The Big Hammer | 88 % | 68 % | 60 % | 269, 245 | 9.5 | 37, 50, 59 | 200 |
-| 8 One of Us Lies | 81 % | 69 % | 55 % | 187, 172 | 11 | 29, 37, 50 | 200 |
-| 9 Rockfall | 91 % | 75 % | 60 % | 204, 175 | 7 | 31, 45, 54 | 100 |
-| 10 The Night Bazaar | 80 % | 68 % | 44 % | 268, 249 | 9.6 | 44, 55, 66 | 100 |
-| 11 Lanterns Out | 87 % | 66 % | 45 % | 207, 196 | 12.3 | 26, 40, 50 | 100 |
-| 12 The Polite Thief (boss) | 81 % | 71 % | 47 % | 256, 230 | 9.5 | 45, 51, 70 | 200 |
-| 13 The Drowned Streets | 81 % | 63 % | 51 % | 290, 273 | 9.9 | 42, 57, 66 | 200 |
-| 14 Low Water | 76 % | 62 % | 47 % | 296, 275 | 9.9 | 47, 55, 64 | 100 |
-| 15 Two Ferrymen | 76 % | 63 % | 45 % | 226, 213 | 13.5 | 39, 46, 54 | 100 |
-| 16 The Valley of Lamps | 78 % | 58 % | 42 % | 300, 288 | 10 | 46, 55, 64 | 200 |
-| 17 Please and Thank You | 80 % | 56 % | 43 % | 286, 282 | 9.8 | 48, 61, 67 | 200 |
-| 18 The Oldest Lamp (boss) | 71 % | 56 % | 41 % | 290, 278 | 9.8 | 54, 66, 77 | 100 |
-| 19 The Mirage | 81 % | 53 % | 39 % | 186, 181 | 10.9 | 24, 39, 49 | 100 |
-| 20 The Queue | 70 % | 56 % | 31 % | 201, 196 | 11.3 | 30, 36, 48 | 200 |
-| 21 All Is Well | 73 % | 48 % | 38 % | 285, 285 | 10 | 51, 64, 72 | 200 |
-| 22 The Great Audience | 71 % | 45 % | 43 % | 155, 158 | 9.1 | 15, 29, 38 | 200 |
-| 23 The Fountain | 66 % | 46 % | 32 % | 226, 234 | 13.6 | 43, 57, 68 | 200 |
-| 24 The Empty Throne (boss) | 57 % | 44 % | 27 % | 281, 286 | 9.8 | 62, 70, 100 | 200 |
+| 7 The Big Hammer | 90 % | 72 % | 60 % | 275, 245 | 9.4 | 37, 47, 59 | 200 |
+| 8 One of Us Lies | 84 % | 69 % | 52 % | 191, 173 | 11.2 | 29, 37, 50 | 100 |
+| 9 Rockfall | 89 % | 71 % | 61 % | 205, 183 | 7 | 31, 49, 58 | 200 |
+| 10 The Night Bazaar | 84 % | 65 % | 49 % | 264, 247 | 9.5 | 44, 55, 70 | 200 |
+| 11 Lanterns Out | 85 % | 65 % | 44 % | 209, 194 | 12.7 | 26, 40, 54 | 200 |
+| 12 The Polite Thief (boss) | 81 % | 69 % | 44 % | 249, 231 | 9.5 | 45, 55, 70 | 200 |
+| 13 The Drowned Streets | 86 % | 61 % | 51 % | 310, 291 | 10 | 42, 57, 66 | 100 |
+| 14 Low Water | 79 % | 55 % | 42 % | 303, 299 | 9.9 | 45, 62, 67 | 200 |
+| 15 Two Ferrymen | 80 % | 64 % | 43 % | 227, 215 | 13.7 | 35, 46, 58 | 200 |
+| 16 The Valley of Lamps | 79 % | 63 % | 46 % | 333, 308 | 10.2 | 46, 55, 69 | 200 |
+| 17 Please and Thank You | 79 % | 62 % | 47 % | 314, 293 | 10 | 48, 57, 67 | 200 |
+| 18 The Oldest Lamp (boss) | 82 % | 59 % | 47 % | 310, 298 | 9.9 | 50, 68, 77 | 200 |
+| 19 The Mirage | 75 % | 56 % | 37 % | 187, 180 | 11.1 | 24, 36, 49 | 200 |
+| 20 The Queue | 64 % | 49 % | 35 % | 203, 198 | 11.3 | 30, 36, 48 | 100 |
+| 21 All Is Well | 71 % | 52 % | 29 % | 309, 308 | 10.1 | 51, 64, 85 | 200 |
+| 22 The Great Audience | 73 % | 51 % | 28 % | 161, 159 | 9 | 15, 32, 45 | 200 |
+| 23 The Fountain | 67 % | 48 % | 28 % | 236, 237 | 13.6 | 43, 53, 68 | 200 |
+| 24 The Empty Throne (boss) | 66 % | 40 % | 24 % | 300, 311 | 10 | 56, 70, 100 | 200 |
 
-Easy is 17 points above Medium on average, Hard 16 below. Biggest step between neighbours on Medium: 8 points.
+Easy is 19 points above Medium on average, Hard 17 below. Biggest step between neighbours on Medium: 9 points.
+The 88 extra games (40 games a cell, error about 15 points, only a rough check): Medium 28 to 93 %, on average 60 %; Easy 76 %, Hard 46 %. Every one can be won on every level by this beginner: yes.
 A person who learns on the way does better than this fixed beginner; how much is not measured.
 
 ## Tests

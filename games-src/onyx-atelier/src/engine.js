@@ -171,6 +171,7 @@ var OE = (function () {
   }
   function keeps(G) { var o = []; slots(G).forEach(function (x) { o.push({ t: 'keep', l: x.l, i: x.i }); }); G.decks.forEach(function (d, l) { if (d.length) o.push({ t: 'keep', l: l, deck: true }); }); return o; }
   function gems(G, c) { return G.board.some(function (t) { return t && (c ? t === c : t !== 'o'); }); }
+  function canRefill(G) { return G.bag.length > 0 && G.board.indexOf(null) >= 0; }   // with The Glassworks the bag is never empty: a full tray needs no refill
   function validMoves(G) {
     if (G.over) return [];
     var P = G.pl[G.turn], O = G.pl[other(G.turn)], q = G.pend, out = [];
@@ -192,9 +193,9 @@ var OE = (function () {
     }
     var man = mandatory(G);
     if (P.fav > 0 && !G.refilled) G.board.forEach(function (t, s) { if (t && t !== 'o') out.push({ t: 'fav', cell: s }); });
-    if (G.bag.length) out.push({ t: 'refill' });
+    if (canRefill(G)) out.push({ t: 'refill' });
     if (man.length) return out.concat(man);
-    if (!G.bag.length && !out.length) out.push({ t: 'pass' });   // nothing at all is possible (never seen in play)
+    if (!out.length) out.push({ t: 'pass' });   // nothing at all is possible (never seen in play)
     return out;
   }
   // paying with gold although I hold the gem: move.gold = {colour: how many of the gems of the usual payment are paid with gold instead}

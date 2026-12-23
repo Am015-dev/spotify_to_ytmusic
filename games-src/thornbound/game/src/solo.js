@@ -420,7 +420,7 @@ function heraldReward(l){
   I.gainInf(s,m,'Herald Reward');
   for(const o of G.order){
     if(o===s)continue;
-    if(G.pl[o].herald===l)I.stealInf(s,o,m,'Herald Reward');
+    if(I.standsAt(o,l))I.stealInf(s,o,m,'Herald Reward');
   }
   if(sim.co.relics>0){
     I.gainInf(s,sim.co.relics*m,'its Council tokens');
@@ -558,10 +558,12 @@ function decided(w){
 // Location reward for l: Influence, then the Toll Bridges, then the Location's own effect.
 function loc(l){
   if(gate(l,true))return;
+  if(TB.internal.G.x&&TB.x){TB.x.lying(TB.internal.G.sim.s,l);if(TB.internal.G.x.out&&TB.x.dark(l))return}
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  I.gainInf(s,S.LOC[l][0],I.locName(l));
+  const k=I.lt(l);   // the kind of place l: what the Location does
+  I.gainInf(s,S.LOC[k][0],I.locName(l));
   for(const e of G.loc[l].kc)if(e.n===11)I.gainInf(e.o,1,'Toll Bridge');
-  switch(l){
+  switch(k){
     case 0: {
       const order=S.WILL[sim.cw].r.map(r=>S.SUIT_OF_REGION[r]);
       const players=G.order.filter(q=>q!==s);

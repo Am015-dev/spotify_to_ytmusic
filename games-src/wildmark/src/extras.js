@@ -50,22 +50,38 @@ function startX() {
   if (G.lim === 6 && !G.seats[meSeat()].done) h += '<div class="seg" role="group" aria-label="Your set of cards">' + [0, 1].map(function (i) { return '<button type="button" class="sg' + (G.seats[meSeat()].set === i ? ' on' : '') + '" data-act="set" data-i="' + i + '" aria-pressed="' + (G.seats[meSeat()].set === i) + '">Set ' + (i + 1) + '</button>'; }).join('') + '</div>';
   if (G.way) h += '<p class="g1">Five joined tiles of a land let you set a waymark.</p>'; if (G.x && G.x.quick) h += '<p class="g1">15 turns. Between them you lay your five own pairs.</p>'; return h;
 }
-// ---- set-up switches
-var XSW = [['promo', 'Rare Visitors', 'One more card for salmon, hawk and fox.'], ['tiles', 'New tiles', '45 more tiles, some with three lands. Up to 6 players.'], ['cards', 'New animal cards', 'Three harder cards for every animal.'], ['way', 'Waymarks', 'Set a waymark on five joined tiles and take its card. Brings the new tiles.'], ['far', 'Far Waymarks', 'Up to three more waymark cards for each land.'], ['quick', 'Quick rules', '15 turns. In between you lay five pairs of your own.']];
-function xOn(c) { return c.cards === 'scen' ? WM.scenX(c.scen) || {} : c.x || {}; }
+// ---- set-up switches. Every finished box is on from the first visit (XV: a stored set-up of an older version gets them once)
+var XV = 2, XALL = { promo: 1, tiles: 1, cards: 1, way: 1, far: 1 };
+var XSW = [['promo', 'Rare Visitors', 'One more card for salmon, hawk and fox.'], ['cards', 'New animal cards', 'Three harder cards for every animal.'], ['tiles', 'New tiles', '45 more tiles, some with three lands. Up to 6 players.'], ['way', 'Waymarks', 'Set a waymark on five joined tiles and take its card. Brings the new tiles.'], ['far', 'Far Waymarks', 'Up to three more waymark cards for each land.'], ['quick', 'Quick rules', '15 turns. In between you lay five pairs of your own.']];
+function xStart(c) { if (c.xv !== XV) { c.x = Object.assign({}, XALL); c.xv = XV; } return c; }
+function xDrawn(k, c) { return c.cards === 'mix' || k !== 'promo' && k !== 'cards'; }   // the extra cards join only a drawn set
+function xOn(c) { if (c.cards === 'scen') return WM.scenX(c.scen) || {}; var o = {}; for (var k in c.x) if (c.x[k] && xDrawn(k, c)) o[k] = 1; return o; }
 function xMax(c) { var x = xOn(c); return x.tiles || x.way ? 6 : 4; }
 function xFix(c) {   // keeps the set-up playable: number of players, limits, boxes that need each other
   c.x = c.x || {}; if (c.x.far && !c.x.way) c.x.far = 0; if (c.x.way) c.x.tiles = 1; if (c.cards === 'scen') c.lim = 0;
   var m = xMax(c); if (c.lim === 7) m = m === 6 ? 5 : 3; if (c.humans > m) c.humans = m; if (c.humans + c.opp > m) c.opp = m - c.humans; if (c.humans + c.opp < 1) c.opp = 0;
 }
+function xList(c) { var x = xOn(c); return XSW.filter(function (s) { return s[0] !== 'quick' && x[s[0]]; }).map(function (s) { return s[1]; }); }
+function xWord(c) { var n = xList(c).length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; }
+function xTop(c) {   // the first line of the set-up: what is on, and two taps for none and all
+  var l = xList(c), w = xWord(c); if (c.cards === 'scen') return '';
+  return '<p class="sum xtop"><b>' + w[0].toUpperCase() + w.slice(1) + (l.length ? ':</b> ' + l.join(', ') + '.' : '.</b>') + '</p><div class="seg xall"><button type="button" class="sg' + (l.length ? '' : ' on') + '" data-act="xbase" aria-pressed="' + !l.length + '">Base box only</button><button type="button" class="sg' + (l.length === XSW.filter(function (s) { return XALL[s[0]] && xDrawn(s[0], c); }).length ? ' on' : '') + '" data-act="xall">All extras</button></div>';
+}
 function xSetup(c) {
   if (c.cards === 'scen') { var x = xOn(c), l = XSW.filter(function (s) { return x[s[0]]; }).map(function (s) { return s[1].toLowerCase(); }); return l.length ? '<p class="sum">Comes with ' + l.join(', ') + '.</p>' : ''; }
-  var h = '<div class="lbl">Extras</div><div class="xs">' + XSW.map(function (s) { var on = !!c.x[s[0]], need = s[0] === 'far' && !c.x.way; return '<button type="button" class="xs1' + (on ? ' on' : '') + '" data-act="x" data-k="' + s[0] + '" aria-pressed="' + on + '"' + (need ? ' disabled' : '') + '><b>' + s[1] + '</b><small>' + (need ? 'Needs Waymarks.' : s[2]) + '</small></button>'; }).join('') + '</div>';
+  var sw = function (s) { var on = !!xOn(c)[s[0]], no = s[0] === 'far' && !c.x.way ? 'Needs Waymarks.' : xDrawn(s[0], c) ? '' : 'Only with drawn cards.'; return '<button type="button" class="xs1' + (on ? ' on' : '') + '" data-act="x" data-k="' + s[0] + '" aria-pressed="' + on + '"' + (no ? ' disabled' : '') + '><b>' + s[1] + '</b><small>' + (no || s[2]) + '</small></button>'; };
+  var h = '<div class="lbl">Extras</div><div class="xs">' + XSW.slice(0, 5).map(sw).join('') + '</div><div class="lbl">Another way to play</div><div class="xs">' + sw(XSW[5]) + '</div>';
   var d = UI.prefs.trail && UI.prefs.trail.l || {};
   h += '<div class="lbl">Rule limit</div><div class="scens">' + [0].concat(WM.LIMITS.map(function (l) { return l.id; })).map(function (i) { return '<button type="button" class="sc' + (i === c.lim ? ' on' : '') + '" data-act="lim" data-i="' + i + '" aria-pressed="' + (i === c.lim) + '" aria-label="' + (i ? esc(WM.LIMITS[i - 1].title) + (d[i] ? ', done' : '') : 'No limit') + '">' + (i || 'None') + (d[i] ? '<i>\u2713</i>' : '') + '</button>'; }).join('') + '</div><p class="sum">' + (c.lim ? esc(WM.LIMITS[c.lim - 1].title + ': ' + WM.LIMITS[c.lim - 1].text) : 'The normal rules.') + '</p>';
   return h;
 }
-function xNames(c) { var x = xOn(c), l = XSW.filter(function (s) { return x[s[0]] && !(s[0] === 'tiles' && x.way); }).map(function (s) { return s[1]; }); if (c.lim && c.cards !== 'scen') l.push('limit ' + WM.LIMITS[c.lim - 1].title); return l.length ? ' with ' + l.join(', ') : ''; }
+function xNames(c) { var l = c.cards === 'scen' ? [] : [xWord(c)]; if (xOn(c).quick) l.push('quick rules'); if (c.lim && c.cards !== 'scen') l.push('limit ' + WM.LIMITS[c.lim - 1].title); return l.length ? ', ' + l.join(', ') : ''; }
+// ---- a new kind of piece: one line at the table the first time it matters (it stays for that turn), with its rule one tap away
+function xNew(k, text, page) {
+  if (UI.mode !== 'quick' || UI.tut || UI.lesson || UI.humans > 1) return ''; var P = UI.prefs.xnew || (UI.prefs.xnew = {}), now = G.seed + '.' + G.seats[G.cur].done;
+  if (!P[k]) { P[k] = now; savePrefs(); } if (P[k] !== now) return ''; UI.xpage = page; return text;
+}
+function xNewTile(t) { return !t ? '' : t.t.length === 3 ? xNew('three', 'New tile: three lands, two edges each.', 'x-tiles') : t.n ? xNew('four', 'New tile: one land on four edges, one on two.', 'x-tiles') : ''; }
 // ---- ticks and the trail
 function trailData() { var t = UI.prefs.trail || {}; return { s: UI.prefs.scen || {}, g: t.g || {}, l: t.l || {}, g2: t.g2 || {} }; }
 function tick(kind, id) { var t = UI.prefs.trail || (UI.prefs.trail = {}); if (kind === 's') { UI.prefs.scen = UI.prefs.scen || {}; UI.prefs.scen[id] = 1; } else (t[kind] || (t[kind] = {}))[id] = 1; savePrefs(); }
@@ -106,6 +122,8 @@ document.addEventListener('click', function (e) {
   if (a === 'way') wayGo(t.dataset.t, t.dataset.c); else if (a === 'wayno') { UI.wayNo = 1; wayThen(); autoTok(); }
   else if (a === 'ways') waysOpen(); else if (a === 'lims') toastNow(limText()); else if (a === 'trail') trailOpen();
   else if (a === 'x') { c.x[t.dataset.k] = c.x[t.dataset.k] ? 0 : 1; if (t.dataset.k === 'tiles' && !c.x.tiles) c.x.way = 0; keepScroll(showTitle); }
+  else if (a === 'xbase' || a === 'xall') { c.x = Object.assign({ quick: c.x.quick }, a === 'xall' ? XALL : {}); keepScroll(showTitle); }
+
   else if (a === 'lim') { c.lim = +t.dataset.i; keepScroll(showTitle); }
   else if (a === 'set') { WM.pickSet(G, meSeat(), +t.dataset.i); render(); goalShow(1); }
   else if (a === 'goal') { var T = t.dataset.k === 'g2' ? WM.GOALS2 : WM.GOALS; tick(t.dataset.k, +t.dataset.i); UI.ticked = T[t.dataset.i - 1].text; $('#tickb').outerHTML = tickHTML(); sfx('score'); }

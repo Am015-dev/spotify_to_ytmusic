@@ -1,6 +1,6 @@
 // The second story of box x5: every chapter rule against the real engine. Expected values are the published ones, typed from the story book (22 Dec 2026).
 // node tale-test.js        node tale-test.js --md    print the rule list        node tale-test.js --fuzz 10   random legal play, that many games a chapter
-const VG = require('./src/engine.js'), V = VG.V, S5 = V.STORY, ST = VG.ST, T = [], rule = (id, text, fn) => T.push({ id, text, fn }), eq = (e, g) => [e, g];
+const VG = require('./src/engine.js'), V = VG.V, S5 = V.SAGA, ST = VG.ST, T = [], rule = (id, text, fn) => T.push({ id, text, fn }), eq = (e, g) => [e, g];
 const st = G => ST.on(G), RES = o => Object.assign({ coin: 0, compass: 0, tablet: 0, arrow: 0, jewel: 0 }, o), many = RES({ coin: 9, compass: 20, tablet: 9, arrow: 9, jewel: 9 });
 const N = (ch, more, lvl, seed) => { const o = S5.alone(ch, lvl, 'panner'); Object.assign(o.story, more || {}); o.seed = seed || 7; const G = VG.newGame(o); if (G.q && ch === 4) VG.apply(G, VG.moves(G)[0]); return G; };
 const go = (G, m) => { const r = VG.apply(G, m); if (!r.ok) throw new Error(r.err); return G; }, can = (G, m) => VG.moves(G).some(x => VG.same(x, m)), ans = (G, v) => go(G, { t: 'ans', v }), qs = G => VG.moves(G).filter(m => m.v !== null).map(m => m.v);

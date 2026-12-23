@@ -16,7 +16,7 @@ var OTUT = (function () {
     for (var i = 0; i < 25; i++) if (G.board[i] === null && all.length) G.board[i] = all.pop();
     G.bag = all;
     var d = G.decks[0], at = d.indexOf(TARGET);
-    if (at >= 0) { d[at] = G.pyr[0][2]; G.pyr[0][2] = TARGET; } else { var k = G.pyr[0].indexOf(TARGET); G.pyr[0][k] = G.pyr[0][2]; G.pyr[0][2] = TARGET; }
+    if (at >= 0) { d[at] = G.pyr[0][4]; G.pyr[0][4] = TARGET; } else { var k = G.pyr[0].indexOf(TARGET); G.pyr[0][k] = G.pyr[0][4]; G.pyr[0][4] = TARGET; }
     G.turn = 0;
     E.checkInvariants(G);
     return G;
@@ -29,7 +29,9 @@ var OTUT = (function () {
     throw new Error('no ' + c);
   }
   function putCell(G, cell, c) { if (G.board[cell] === c) return; var old = G.board[cell]; G.board[cell] = null; G.board[cell] = pull(G, c, [cell]); if (old) G.bag.push(old); }
-  function topUp(G, spec) { var P = G.pl[0]; Object.keys(spec).forEach(function (c) { while (P.t[c] < spec[c]) { pull(G, c); P.t[c]++; } }); }
+  function topUp(G, spec) { var P = G.pl[0], got = []; Object.keys(spec).forEach(function (c) { var n = 0; while (P.t[c] < spec[c]) { pull(G, c); P.t[c]++; n++; } if (n) got.push(n + ' ' + NM[c]); }); if (T && got.length) T.gift = 'Lesson gift: ' + got.join(' and '); }
+  // the colours the lesson's ring still needs
+  function lacking() { var P = U.G.pl[0], c = E.card(TARGET).c, b = E.bonuses(P); return Object.keys(c).filter(function (k) { return c[k] - (b[k] || 0) > P.t[k]; }); }
   function trim(G) { var P = G.pl[0]; while (E.tokens(P) > 8) { var c = ['p', 'r', 'w', 'u', 'g', 'k'].filter(function (k) { return P.t[k] > 0; })[0]; if (!c) break; P.t[c]--; G.bag.push(c); } }
   function scrolls(G, mine) { G.pl[0].fav = mine; G.pl[1].fav = 0; G.fav = 3 - mine; }
   function pluck(G, id) {
@@ -38,7 +40,7 @@ var OTUT = (function () {
     var k = G.pyr[l].indexOf(id); if (k >= 0) { G.pyr[l][k] = G.decks[l].length ? G.decks[l].pop() : null; return true; }
     return false;   // already owned or kept by someone: leave it
   }
-  function place(G, id) { var l = E.card(id).lvl - 1; if (G.pyr[l][2] === id) return true; if (!pluck(G, id)) return false; var old = G.pyr[l][2]; G.pyr[l][2] = id; if (old !== null && old !== undefined) G.decks[l].push(old); return true; }
+  function place(G, id) { var l = E.card(id).lvl - 1; var at = G.pyr[l].length - 1; if (G.pyr[l][at] === id) return true; if (!pluck(G, id)) return false; var old = G.pyr[l][at]; G.pyr[l][at] = id; if (old !== null && old !== undefined) G.decks[l].push(old); return true; }
   function own(G, ids) { ids.forEach(function (id) { var P = G.pl[0]; if (P.cards.indexOf(id) < 0 && pluck(G, id)) P.cards.push(id); }); }
   function isMain(m) { return /^(take|buy|reserve)$/.test(m.t); }
   var NM = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'pearl', o: 'gold' };
@@ -53,7 +55,7 @@ var OTUT = (function () {
     { sel: '#rival', name: 'Rival', say: 'Your rival\'s gems, bonuses, points and crowns.' },
     { sel: '#pyr', name: 'Jewels', say: 'Jewels for sale: Rings at the bottom, Tiaras on top. Tap one to see it up close.' },
     { sel: '#board', name: 'Gem board', say: 'Take gems from here: 1 to 3 touching, in one straight line.' },
-    { sel: '#side .sbox[data-info="fav"]', name: 'Favours', say: 'Favours still in the supply. You get one when your rival refills or takes greedily.' },
+    { sel: '#sfav .sbox', name: 'Favours', say: 'Favours still in the supply. You get one when your rival refills or takes greedily.' },
     { sel: '#spat .sbox', name: 'Patrons', say: 'Patrons: you choose one at 3 crowns and another at 6.' },
     { sel: '#refillbtn', name: 'Refill', say: 'Refills the board from the bag. Your rival gets a Favour.' },
     { sel: '#me .cols', name: 'Your gems', say: 'Your gems, and the bonus your jewels give in each colour.' },
@@ -66,14 +68,14 @@ var OTUT = (function () {
       checks: ['Look over the labelled screen', 'Tap a label to learn that part'], next: 'Start' },
     { key: 'take', no: 2, m: ['Tap 3 gems in a line, then Take', 'They pay for the Ruby Ring, ringed blue'], title: 'Your first turn: take gems', say: X.take, why: 'Gems are the money you pay for jewels with. ' + X.limit, cells: [0, 1, 2],
       checks: ['Tap 3 touching gems in a line', 'Tap Take'], on: function (m) { return m.t === 'take'; } },
-    { key: 'buy', no: 3, m: ['Tap the ringed jewel', 'Jewels score and make buys cheaper'], title: 'Read a jewel, then buy it', say: 'A jewel shows its cost at the bottom, its colour and points at the top, and any crowns or power.', why: X.buy,
+    { key: 'buy', no: 3, m: ['Tap the ringed jewel', 'This ring makes every Ruby cheaper'], title: 'Read a jewel, then buy it', say: 'A jewel shows its cost at the bottom, its colour and points at the top, and any crowns or power.', why: X.buy,
       card: TARGET, checks: ['Tap the ringed jewel to see it up close', 'Check what you pay', 'Tap Buy'],
-      stage: function (G) { if (place(G, TARGET)) topUp(G, { w: 1, u: 1, g: 1, k: 1 }); }, on: function (m) { return m.t === 'buy'; } },
+      stage: function (G) { if (place(G, TARGET) && T.skipped) topUp(G, { w: 1, u: 1, g: 1, k: 1 }); }, on: function (m) { return m.t === 'buy'; } },
     { key: 'bonus', no: 4, m: ['Your jewel makes buys cheaper', 'See +1 under your gems, then Next'], title: 'Bonuses make jewels cheaper', say: X.bonus, why: 'Cheap jewels early make the big ones nearly free later.', at: '#me .cols',
       checks: ['Find the bonus under your gems'], next: 'Next', on: isMain },
     { key: 'keep', no: 5, m: ['Tap a gold, then a jewel to keep', 'Gold pays for any gem'], title: 'Keep a jewel with gold', say: X.keep, why: 'Gold is the only wild token, and a kept jewel is safe from your rival.', gold: true,
       checks: ['Tap a gold on the board', 'Tap any jewel to keep it'], stage: function (G) { if (G.pl[0].res.length < 3) putCell(G, 12, 'o'); }, on: function (m) { return m.t === 'reserve'; } },
-    { key: 'fav', no: 6, m: ['Tap your scroll, then any gem', 'A Favour is one free gem'], title: 'Favours and refills', say: X.fav + ' ' + X.refill, why: X.takeFav + ' So a refill or a greedy take hands your rival a free gem.', at: '#me .favb',
+    { key: 'fav', no: 6, m: ['Tap Use your Favour, then a gem', 'A Favour is one free gem'], title: 'Favours and refills', say: X.fav + ' ' + X.refill, why: X.takeFav + ' So a refill or a greedy take hands your rival a free gem.', at: '#me .favb',
       checks: ['Tap your scroll, then a gem (a Favour)', 'If you like, tap Refill', 'Make your move'],
       stage: function (G) { scrolls(G, 1); G.refilled = false; [20, 21, 22].forEach(function (c) { if (G.board[c]) { G.bag.push(G.board[c]); G.board[c] = null; } }); }, on: isMain },
     { key: 'power', no: 7, m: ['Buy the ringed jewel', 'Its power gives one more gem'], title: 'Powers', say: X.power, why: 'A power happens once, the moment you buy the jewel.', card: 13,
@@ -108,7 +110,7 @@ var OTUT = (function () {
     if (m.t === 'buy') return $('#sheet [data-buy]') ? '#sheet [data-buy]' : m.res !== undefined ? '#resbtn' : '.card[data-l="' + m.l + '"][data-i="' + m.i + '"]';
     if (m.t === 'reserve') return U.mode === 'res' ? (m.deck ? '.card.back[data-deck="' + m.l + '"]' : '.card[data-l="' + m.l + '"][data-i="' + m.i + '"]') : '.cell[data-cell="' + m.gold + '"]';
     if (m.t === 'refill') return '#refillbtn';
-    if (m.t === 'fav') return U.mode === 'fav' ? '.cell[data-cell="' + m.cell + '"]' : '#me .favb';
+    if (m.t === 'fav') return U.mode === 'fav' ? '.cell[data-cell="' + m.cell + '"]' : '#sfav [data-fav]';
     if (m.t === 'tok') return '.cell[data-cell="' + m.cell + '"]';
     if (m.t === 'steal') return '#rival .col[data-c="' + m.c + '"]';
     if (m.t === 'disc' || m.t === 'wild') return '#me .col[data-c="' + m.c + '"]';
@@ -130,7 +132,7 @@ var OTUT = (function () {
     if ($('#sheet [data-buy]:not([disabled])')) return '#sheet [data-buy]';
     if (s.cells) { var nx = s.cells.filter(function (x) { return U.sel.indexOf(x) < 0; }); if (U.sel.length >= 3 || !nx.length) return '#takebtn'; return '.cell[data-cell="' + nx[0] + '"]'; }
     if (s.gold) { if (U.mode === 'res') return '#pyr .card.glow'; var gi = g.board.indexOf('o'); return gi >= 0 ? '.cell[data-cell="' + gi + '"]' : null; }
-    if (s.key === 'fav') { if (U.mode === 'fav') return '#board .cell.glow'; if (s.ticks[0] && !g.refilled && g.bag.length) return '#refillbtn'; return g.pl[0].fav ? '#me .favb' : s.ticks[0] ? hintSel(hint()) : null; }   // last check: ring a real move
+    if (s.key === 'fav') { if (U.mode === 'fav') return '#board .cell.glow'; if (s.ticks[0] && !g.refilled && g.bag.length) return '#refillbtn'; return g.pl[0].fav ? '#sfav [data-fav]' : s.ticks[0] ? hintSel(hint()) : null; }   // last check: ring a real move
     if (s.card !== undefined) return $(cardSel(s.card)) ? cardSel(s.card) : null;
     return s.at || null;
   }
@@ -239,6 +241,8 @@ var OTUT = (function () {
     if (s.key === 'fav' && s.ticks[0]) gs = 'Now take gems or buy';
     if (s.key === 'win') gb = 'Points ' + E.points(U.G.pl[0]) + '/20 · Crowns ' + E.crowns(U.G.pl[0]) + '/10';
     if (s.practice) { var hm = !U.G.over && hint(); gs = U.G.over ? (U.G.over.winner === 0 ? 'You won!' : 'Your rival won') : { take: 'Take the ringed gems', buy: 'Buy the ringed jewel', reserve: 'Gold first, then the ringed jewel', refill: 'Tap Refill' }[hm && hm.t] || 'Tap the ringed piece'; gb = U.G.over ? 'Tap End' : 'Practice: any move is fine'; }   // phone: the ring shows where, the bar says what
+    if (s.key === 'take' && T.warn) { gs = T.warn; gb = 'That does not pay. Nothing taken'; }
+    if (T.gift) gb = T.gift;
     U.guide = { say: gs, sub: gb };
     phoneBar();
     w.style.display = 'none'; chip.style.display = 'none';
@@ -252,7 +256,7 @@ var OTUT = (function () {
 
   function go(i) {
     step = i; var s = STEPS[i]; if (!s) return end();
-    T.card = s.card;   // the UI opens the market and lights only this jewel
+    T.card = s.card; T.gift = ''; T.warn = null;   // the UI opens the market and lights only this jewel
     s.ticks = s.checks.map(function () { return false; });
     if (s.stage) { try { var g2 = E.clone(U.G); s.stage(g2); E.checkInvariants(g2); U.G = g2; } catch (e) { /* the position cannot be staged: the lesson still teaches by text */ } U.sel = []; U.mode = null; }
     if (s.map !== T.mapOn) showMap(!!s.map);
@@ -261,6 +265,7 @@ var OTUT = (function () {
   function next() {
     var s = STEPS[step]; if (!s) return end();
     if (s.practice) return end();
+    if (s.key === 'take') T.skipped = true;
     if (U.G.turn === 0 && !U.busy && U.G.pend) { var pm = E.validMoves(U.G)[0]; T.waitNext = step + 1; if (pm) UI.act(pm); return; }   // a pick is pending: make it, then move on
     if (U.G.turn !== 0 || U.busy || U.G.pend) { T.waitNext = step + 1; return; }
     go(step + 1);
@@ -271,6 +276,13 @@ var OTUT = (function () {
   }
   function start() {
     T = { mapOn: false,
+      // the first take must bring what the ring lacks: anything else is said aloud and not taken, so it can be done again
+      allow: function (m) {
+        var s = STEPS[step]; if (!s || s.key !== 'take' || !isMain(m)) return true;
+        var need = lacking(), got = m.t === 'take' ? m.cells.map(function (c) { return U.G.board[c]; }) : [], miss = need.filter(function (c) { return got.indexOf(c) < 0; });
+        if (!miss.length) return true;
+        T.warn = 'Not yet: you need ' + miss.map(function (c) { return NM[c]; }).join(' and '); U.sel = []; U.mode = null; U.resGold = null; setTimeout(function () { UI.render(); }, 0); return false;
+      },
       onMove: function (m, ev) {
         if (ev && ev.p === 1) return;   // the rival's moves never advance a lesson
         var s = STEPS[step]; if (!s) return;
