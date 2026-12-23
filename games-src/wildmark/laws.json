@@ -1,21 +1,21 @@
 {
  "slug": "wildmark",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "472d146a",
+ "commit": "17bf4594",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 451,
-   "far": 11,
-   "worst": 753,
+   "median": 316,
+   "far": 1,
+   "worst": 713,
    "jumps": 62,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 243,
-   "far": 12,
-   "worst": 532,
+   "median": 213,
+   "far": 8,
+   "worst": 471,
    "jumps": 62,
    "scrolled": 0
   }
@@ -24,17 +24,17 @@
   "pictures": 10,
   "waits": 70,
   "silent": 0,
-  "right": 10,
-  "who": "a fresh reader who saw only the ten pictures"
+  "right": 9,
+  "who": "a second fresh reader (small model) who saw only ten pictures; thought the held tile must be tapped first in one; first reader 7"
  },
  "emptyTouch": 0,
  "random": {
-  "games": 40,
+  "games": 120,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 72.5,
+  "hint": 40,
   "empty": 0,
-  "decisions": 2448
+  "decisions": 7331
  }
 }

@@ -55,5 +55,5 @@
 #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-turnpill { width: auto; min-width: 460px; min-height: 0; max-width: 760px; max-height: 96px; padding: 4px 16px; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray .wht-pillart { height: 76px; width: 64px; object-fit: cover; }
 #wht .wht-turnpill:not(:has(.wht-pillart)) { justify-content: center; } #wht .wht-turnpill:not(:has(.wht-pillart)) .wht-pilltx { text-align: center; }
 #wht.wht-ph .wht-tray .wht-tile { min-height: 66px; padding: 2px 3px; gap: 1px; }
-#wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray:has(.wht-turnpill) { align-items: center; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray > .wht-skipme { margin: 0; }
+#wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray:has(.wht-turnpill) { align-items: center; } #wht.wht-pc:not(.wht-sl) .wht-mat > .wht-tray > .wht-skipme { display: none; }   /* it would do the same as "Tap to go on": one next step only */
 @media (min-width: 1200px) { #wh-brkpay { justify-content: flex-end !important; padding-right: 330px !important; } }   /* the break is said beside the action cards, my next touch */
