@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1522 rows of the box lists need pictures (**FLOW**), 307 are not clear from their name (**?**, the builder decides), 321 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1532 rows of the box lists need pictures (**FLOW**), 304 are not clear from their name (**?**, the builder decides), 323 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -84,7 +84,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | sands-of-qamar | Wonder Cities | x4 | 26 | 22 card picture, 3 board or map, 1 tile | 3 |  |  |
 | gloamwar | The old oak (small set) | x1 | 2 | 1 card picture, 1 figure (3D source) |  |  |  |
 | gloamwar | Keepers of the lamps | x2 | 6 | 3 card picture, 1 figure (3D source), 1 tile, 1 token picture | 5 |  |  |
-| gloamwar | The hidden peoples | x3 | 13 | 7 card picture, 6 figure (3D source) |  |  |  |
+| gloamwar | The hidden peoples | x3 | 14 | 8 card picture, 6 figure (3D source) |  |  |  |
 | gloamwar | Straight to the Furnace (joke cards) | x4 | 2 | 2 card picture |  |  |  |
 | gloamwar | The fallen smithy | x5 | 4 | 2 tile, 2 card picture | 2 |  |  |
 | gloamwar | The five governors | x6 | 9 | 4 person or creature, 2 card picture, 1 figure (3D source), 1 tile, 1 board or map | 1 |  |  |
@@ -105,14 +105,14 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | kaiten-kitchen | Dipping Bowl promo | x1 | 1 | 1 card picture |  |  |  |
 | crown-city-smash | Gift cards of the first year | x1 | 11 | 11 card picture |  |  |  |
 | crown-city-smash | Secret powers | x2 | 11 | 8 card picture, 2 board or map, 1 token picture |  |  |  |
-| crown-city-smash | Costume Party | x3 | 6 | 4 card picture, 2 board or map |  |  |  |
+| crown-city-smash | Costume Party | x3 | 8 | 6 card picture, 2 board or map |  |  |  |
 | crown-city-smash | Cult pack | x4 | 4 | 1 tile, 1 token picture, 1 board or map, 1 card picture |  |  |  |
-| crown-city-smash | Spire pack | x5 | 3 | 2 card picture, 1 board or map | 1 |  |  |
-| crown-city-smash | Curse pack | x6 | 4 | 3 card picture, 1 board or map |  |  |  |
-| crown-city-smash | Rampage pack | x7 | 5 | 2 card picture, 1 token picture, 1 board or map, 1 figure (3D source) |  |  |  |
+| crown-city-smash | Spire pack | x5 | 4 | 3 card picture, 1 board or map | 1 |  |  |
+| crown-city-smash | Curse pack | x6 | 5 | 4 card picture, 1 board or map |  |  |  |
+| crown-city-smash | Rampage pack | x7 | 6 | 3 card picture, 1 token picture, 1 board or map, 1 figure (3D source) |  |  |  |
 | crown-city-smash | Anniversary crate | x8 | 3 | 2 card picture, 1 board or map |  |  |  |
-| crown-city-smash | Menace gauge | x9 | 4 | 2 tile, 1 board or map, 1 person or creature |  |  |  |
-| crown-city-smash | Mask pack | x10 | 4 | 2 card picture, 1 token picture, 1 board or map | 1 |  |  |
+| crown-city-smash | Menace gauge | x9 | 5 | 3 tile, 1 board or map, 1 person or creature |  |  |  |
+| crown-city-smash | Mask pack | x10 | 6 | 4 card picture, 1 person or creature, 1 board or map | 1 |  |  |
 | crown-city-smash | Brainjack | x11 | 12 | 7 card picture, 3 board or map, 1 token picture, 1 person or creature |  |  |  |
 | crown-city-smash | Stray gifts (later promo cards and monsters) | x12 | 6 | 4 card picture, 2 board or map |  |  |  |
 | lantern-dive | Stand-in Commander dives | x1 | 1 | 1 card picture | 1 |  |  |
@@ -169,8 +169,8 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | short-fuse | Big crowd job (12-30 players, print-and-play) | x4 | 4 | 3 card picture, 1 board or map | 1 |  |  |
 | short-fuse | Upright wires and end wires kit | x5 | 7 | 3 tile, 3 card picture, 1 board or map | 9 |  |  |
 | stitchwise | The button box (cosmetic promo) | x1 | 1 | 1 card picture | 3 |  |  |
-| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 card picture |  |  |  |
-| stitchwise | The paper rival (solo cards) | x3 | 3 | 3 card picture | 3 |  |  |
+| stitchwise | The small ribbon card (promo) | x2 | 1 | 1 token picture |  | 1 |  |
+| stitchwise | The paper rival (solo cards) | x3 | 1 | 1 card picture |  | 1 |  |
 | thornbound | The first expansion: Strange Season | x1 | 12 | 7 card picture, 3 tile, 2 token picture | 2 |  |  |
 | thornbound | The second expansion | x2 | 1 | 1 card picture |  |  |  |
 | thornbound | Promo cards | promo | 1 | 1 card picture |  |  |  |
@@ -201,7 +201,7 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | via-tessera | Two western maps | x3 | 5 | 5 board or map |  |  |  |
 | via-tessera | Eight more forum tiles | x4 | 2 | 2 tile |  |  |  |
 | via-tessera | Great river and bull island | x5 | 3 | 3 board or map |  |  |  |
-| via-tessera | Partners | x6 | 8 | 5 card picture, 3 board or map | 1 |  |  |
+| via-tessera | Partners | x6 | 11 | 6 board or map, 5 card picture | 1 |  |  |
 | via-tessera | Fish market | x7 | 4 | 3 board or map, 1 tile |  |  |  |
 | via-tessera | Lone rival | x8 | 4 | 4 card picture |  |  |  |
 | via-tessera | City and volcano | x9 | 3 | 3 board or map |  |  |  |
