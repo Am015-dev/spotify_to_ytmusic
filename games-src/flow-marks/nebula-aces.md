@@ -277,34 +277,34 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 ## x14: Wave 8
 
-21 rows need pictures. Prompts ready: 0. Pictures in: 0.
+21 rows need pictures. Prompts ready: 5. Pictures in: 0. Prompt cards: `exp-x14-homestead`, `exp-x14-lurker`, `exp-x14-scow`, `exp-x14-seed`, `exp-x14-skiff`
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| ? | New ship classes (model, stats): Homestead, Skiff, Scow, Lurker, Talon Seed | 5 |  | missing |
-| **FLOW** | Ship models in the box set | 7 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| ? | New maneuver dials (one kind per new class) | 5 |  | missing |
-| **FLOW** | New pilot cards, Talon II | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Lancer II | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Homestead | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Scow | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Lurker | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Talon Seed | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Skiff | 4 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New talent upgrade cards | 6 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New tech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 5 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New cannon upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 11 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New turret upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New system upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New salvaged mech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New bomb upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| ? | New ship classes (model, stats): Homestead, Skiff, Scow, Lurker, Talon Seed | 5 |  | in |
+| **FLOW** | Ship models in the box set | 7 | figure (3D source), 1:1 (Flow 1:1) | in |
+| ? | New maneuver dials (one kind per new class) | 5 |  | in |
+| **FLOW** | New pilot cards, Talon II | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Lancer II | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Homestead | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Scow | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Lurker | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Talon Seed | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Skiff | 4 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New talent upgrade cards | 6 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New tech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 5 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New cannon upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New illicit upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New missile upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 11 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New turret upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New system upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New mech upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New salvaged mech upgrade cards | 2 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New bomb upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x15: Large ship: brood carrier
@@ -334,13 +334,13 @@ FLOW = needs a picture. "?" = not clear from its name, the builder decides. Drop
 
 | Mark | Piece | Pieces in the box | Kind and shape | In the game |
 |---|---|---|---|---|
-| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | missing |
-| **FLOW** | New pilot cards, Talon Maul | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New pilot cards, Trident | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New title upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| **FLOW** | New crew upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | missing |
-| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | missing |
+| **FLOW** | Ship models in the box set | 2 | figure (3D source), 1:1 (Flow 1:1) | in |
+| **FLOW** | New pilot cards, Talon Maul | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New pilot cards, Trident | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New title upgrade cards | 3 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New modification upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| **FLOW** | New crew upgrade cards | 1 | card picture, 5:7 (Flow 3:4) | in |
+| no picture | Pilot and upgrade cards printed in the box set, reprints and copies included |  |  | ours |
 | no picture | Tokens, templates and mission sheets of the box |  |  | not public |
 
 ## x17: Wave 9

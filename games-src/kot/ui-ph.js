@@ -18,8 +18,8 @@ window.phFit=function(asp){if(!phOn()||typeof V3==="undefined"||!V3.cam)return f
   const cv=V3.r&&V3.r.domElement,H=cv?cv.clientHeight:0,vh=H?Math.max(H*.4,Math.min(H,phOcc()-cv.getBoundingClientRect().top-6)):0;V3.phOcc=H?phOcc():0;
   cam.clearViewOffset();if(vh&&vh<H-2)asp=asp*H/vh;
   cam.fov=asp<1?34:30;cam.aspect=asp;cam.updateProjectionMatrix();
-  const el=Math.max(0,Math.min(1,(1.25-asp)/.45));/* portrait looks down more */
-  const off=V3.camOff=new T.Vector3(0,17+el*3,10.5-el*2.5);V3.look.set((mnx+mxx)/2,1.2,(mnz+mxz)/2+.4);
+  const el=Math.max(0,Math.min(1,(1.25-asp)/.45));/* portrait: about 46 degrees, so a monster shows its face and not only its back */
+  const off=V3.camOff=new T.Vector3(0,17-el*4,10.5+el*2);V3.look.set((mnx+mxx)/2,1.2,(mnz+mxz)/2+.4);
   const mx=.95,my=.93,v=new T.Vector3();
   const ok=()=>{cam.lookAt(V3.look);cam.updateMatrixWorld();for(const p of pts){v.copy(p).project(cam);if(Math.abs(v.x)>mx||Math.abs(v.y)>my||v.z>1)return false}return true};
   const fits=k=>{for(const sw of [.9,-.9]){cam.position.copy(V3.look).addScaledVector(off,k);cam.position.x+=sw;if(!ok())return false}return true};
@@ -27,7 +27,7 @@ window.phFit=function(asp){if(!phOn()||typeof V3==="undefined"||!V3.cam)return f
   const d=off.length()*hi;V3.scene.fog.near=Math.max(34,d+4);V3.scene.fog.far=Math.max(105,d+72);
   if(vh&&vh<H-2){const W=cv.clientWidth;cam.setViewOffset(W,vh,0,0,W,H)}return true};
 // top of the bottom stack inside the board (layout boxes, so a die hidden mid-resolve does not move the camera)
-function phOcc(){const cv=V3.r.domElement,r=cv.getBoundingClientRect();let t=r.bottom;for(const id of ['choice','dicewrap','obact']){const e=$ph(id);if(!e||!e.closest('#ob'))continue;const b=e.getBoundingClientRect();if(b.height<8||getComputedStyle(e).display==='none')continue;if(b.top>r.top+r.height*.3)t=Math.min(t,b.top)}return t}
+function phOcc(){const cv=V3.r.domElement,r=cv.getBoundingClientRect();let t=r.bottom;for(const id of ['choice','dicewrap','obact','obmkt','obline']){const e=$ph(id);if(!e||!e.closest('#ob'))continue;const b=e.getBoundingClientRect();if(b.height<8||getComputedStyle(e).display==='none')continue;if(b.top>r.top+r.height*.3)t=Math.min(t,b.top)}return t}
 setInterval(()=>{try{if(phOn()&&typeof V3!=='undefined'&&V3.cam&&V3.r&&Math.abs(phOcc()-(V3.phOcc||0))>12&&typeof resize3D==='function')resize3D()}catch(e){}},400);
 // the tap finder for monsters: nearest monster within 44 px of the finger when the ray misses every mesh
 window.phNearMon=function(ev){if(!V3.cam||!V3.mons)return -1;const r=ev.target.getBoundingClientRect();let best=-1,bd=44;

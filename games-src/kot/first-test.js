@@ -16,7 +16,7 @@ async function game(b, w, h, seed) {
         shop: vis('#pshop [data-shop]'), sweep: vis('#pacts [data-act="sweep"]'), end: vis('#fgend .fgcard'), undo: vis('#fgundo'), rolls: G.rolls, vp: G.pl.map(q => q.vp), sig: G.tid + G.phase + G.rolls + JSON.stringify(G.dice) + G.pl.map(q => q.en) } });
     if (s.over) break;
     if (s.now) { (texts[s.stage] = texts[s.stage] || {})[s.now] = s.line; }
-    if (s.stage < 3) ok(!s.shop && !s.sweep, tag + `stage ${s.stage}: cards are on the table`);
+    if (s.stage < 3) ok(!s.sweep, tag + `stage ${s.stage}: new cards for 2 energy is not taught yet`); if (s.me && s.ph === 'roll' && !s.hold && !s.ch && !s.busy) ok(s.shop, tag + 'the three cards do not lie open');
     if (s.hold) { ok(s.end, tag + 'stage window not shown'); wins.push(await p.innerText('#fgend')); 
       if (!resumed && s.stage === 2) { resumed = 1; await p.reload(); await p.waitForSelector('.start [data-gxt-open]'); ok(/stage 2 of 4/.test(await p.innerText('.start [data-gxt-open]')), tag + 'title does not offer to go on'); await p.click('.start [data-gxt-open]'); await p.waitForSelector('#fgend .fgcard'); await p.evaluate(() => { ANIM = 0; AIDELAY = 0 }) }
       await p.click('#fgend [data-fg="next"]'); await p.waitForTimeout(30); continue }
@@ -27,7 +27,7 @@ async function game(b, w, h, seed) {
     if (s.ph === 'roll') { const roll = s.rolls > 0 && (seed + i) % 5; await p.evaluate(r => { if (r) { suggestMask(cur()).forEach((m, k) => { if (!!m !== !!G.dice[k].k) uiAct({ die: String(k) }) }); uiAct({ act: G.dice.every(d => d.k) ? 'resolve' : 'reroll' }) } else uiAct({ act: 'resolve' }) }, roll); await p.waitForTimeout(15) }
     else if (s.ph === 'buy') {
       if (!undone && s.undo) { undone = 1; await p.click('#fgundo'); ok(await p.evaluate(() => G.phase === 'roll'), tag + 'Undo did not give the dice back'); continue }
-      await p.evaluate(() => { const k = G.first.stage > 2 ? suggestCard(cur()) : -1; uiAct(k >= 0 && canBuy(cur(), k) ? { card: String(k) } : { act: 'end' }) }); await p.waitForTimeout(15) }
+      await p.evaluate(() => { const k = suggestCard(cur()); uiAct(k >= 0 && canBuy(cur(), k) ? { card: String(k) } : { act: 'end' }) }); await p.waitForTimeout(15) }
   }
   const e = await p.evaluate(() => ({ w: G.winner, left: localStorage.getItem('ccs_first'), mine: localStorage.getItem('ccs_save2'), stage: G.first.stage, turn: G.first.turn, vp: G.pl.map(q => q.vp) }));
   ok(e.w, tag + 'the game never ended'); ok(e.left === null, tag + 'the finished first game is still saved'); if (seed === 1) ok(e.mine === 'mine', tag + 'the normal saved game was overwritten');

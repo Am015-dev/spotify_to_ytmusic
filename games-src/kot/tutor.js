@@ -96,7 +96,7 @@ const TUT_RULES=[['goal: 20 stars or last standing','goal'],['keep dice','keep']
   ['sweep the cards for 2 energy','sweep'],['yield Downtown','yield'],['outside: hearts heal, claws hit Downtown','done3'],
   ['extra matching die adds 1 star','later'],['20 stars win at the end of the turn','win20'],['how the game is won','result']];
 function tutSteps(){
-  const phone=obTwo();   // touch: tap a card to read it, tap again to buy (a mouse buys with one click)
+  const phone=true;   // finger or mouse: a tap reads the card, its Buy button buys
   const S=[
  {id:'goal',title:'Your goal',say:'Win with 20 ★, or be the last monster standing.',target:tChips,wait:null,ready:()=>myRoll()&&G.rolls===2&&!G.dice.some(d=>d.k)},
  {id:'keep',title:'Keep dice',say:'Tap both 3s. Kept dice stay put when you roll.',target:()=>tDie(G.dice[0].k?1:0)(),also:()=>G.dice[0].k||G.dice[1].k?null:tDie(1)(),wait:{type:'tap',times:2,match:isDie('3')},
