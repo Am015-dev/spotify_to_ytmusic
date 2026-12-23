@@ -152,7 +152,7 @@
       { on: 'end', every: 1, if: function (Q) { return Q.foes('acolyte') > 0; }, do: function (Q) { Q.swallow('acolyte', 'hush', 3, 'bat'); } }],
     win: function (Q) { return Q.open(3) && !Q.left() && Q.clear(); }, unlock: [316], reward: { gold: 10, shop: D.SHOP_AT[15].slice() } });
 
-  add(16, { n: 'Three Waves', act: 4, look: 'market', place: 'The old corn hall', kind: 'Hold against three waves', mins: 35, goal: { t: 'pub', text: 'Beat all three waves' },
+  add(16, { n: 'Three Waves', act: 4, look: 'market', place: 'The old corn hall', kind: 'Hold against three waves', mins: 35, goal: { t: 'pub', text: 'Beat two waves, then hold the last for two rounds' }, note: 'The last wave is gone at daylight, two rounds after it came.',
     intro: ['The corn hall has one door, and you are on the wrong side of it.', 'It is quiet. Then the walls begin to scratch.'],
     outro: ['Morning comes in through the holes they made. One tunnel goes further down than the rest.'],
     lines: { start: ['Warden: Backs together. Eat something. They are coming.', 'Ratter: One round to choose your ground. Use it.'] },
@@ -160,8 +160,8 @@
     map: ['....AB....', '...BACB...', '...ACEB...', '..^.^^.^..', '####^^####', '..........', '...o1..o..', '..S.SS.S..', ' ...SS... '],
     rules: [{ on: 'start', say: 'The first wave.', if: function (Q) { return Q.round >= 2; }, do: function (Q) { Q.place('mother 0 / 3n / 3e', 'A'); Q.place('mother 4n / 4e / 4n', 'B'); Q.place('mother 2e / 0 / 2e', 'C'); Q.place('mother 0 / 1n / 1e', 'E'); } },
       { on: 'start', say: 'The second wave. Something flutters inside them.', if: function (Q) { return Q.fired(0) && Q.round > 2 && !Q.foes(); }, do: function (Q) { Q.place('motherC1 0 / 3e / 3n', 'A'); Q.place('motherC1 4n / 0 / 4e', 'B'); Q.place('motherC1 0 / 2n / 0', 'C'); Q.place('motherC1 1e / 1n / 1n', 'E'); } },
-      { on: 'start', say: 'The last wave. These burst, and then it is quiet.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
-    win: function (Q) { return Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
+      { on: 'start', say: 'The last wave. Hold until daylight, two rounds.', if: function (Q) { return Q.fired(1) && !Q.foes() && !Q.now(1); }, do: function (Q) { Q.place('motherC2 0 / 3n / 3n', 'A'); Q.place('motherC2 4n / 4n / 4e', 'B'); Q.place('motherC2 2n / 2e / 2e', 'C'); Q.place('motherC2 1e / 1n / 1n', 'E'); } }],
+    win: function (Q) { return Q.since(2) > 1 || Q.fired(2) && !Q.foes(); }, unlock: [317], reward: { xp: 15, item: 'i29' } });
 
   add(17, { n: 'The Unlit', act: 4, boss: 'unlit', look: 'void', place: 'The bottom of everything', kind: 'Boss', mins: 40, goal: { t: 'pub', text: 'Defeat the Unlit' }, note: 'The last door is a gap: it costs 4 moves to cross. Once it is open, a ghoul comes every round.', toll: 3,
     intro: ['The stair ends where the light does. Nobody built this part.', 'Seven missing people, a hundred lost monks, and one thing that ate them all.'],

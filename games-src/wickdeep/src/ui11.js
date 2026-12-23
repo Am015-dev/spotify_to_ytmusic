@@ -22,18 +22,29 @@
     return { x0: x0, x1: x1, y0: y0, y1: y1, w: x1 - x0 + SQ3 + 0.3, h: y1 - y0 + 2.3 };
   }
   function inLesson() { return !!(window.GXST && GXST.active && GXST.active()); }
+  // the line stands on the side of the map where my heroes begin, the whole adventure long
+  var side = { k: '', up: false };
+  function lineUp() { if (!isDesk() || !G || !G.starts || !G.starts.length) return side.up; var k = G.sc; if (side.k !== k) { var ys = Object.keys(G.hex).map(function (h) { return hexWorld(h).y; }), m = G.starts.reduce(function (a, h) { return a + hexWorld(h).y; }, 0) / G.starts.length; side = { k: k, up: m < (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2 }; } return side.up; }
   function topRes() {   // board px kept free for the guide line (or the lesson card) and the order row: a fixed number, so a longer sentence never moves the map
-    if (isDesk()) return 104; if (PH()) return (inLesson() ? 118 : 44) + 48;
+    if (isDesk()) return 104 + (lineUp() ? 66 : 0); if (PH()) return (inLesson() ? 118 : 0) + 48;
     var b = $('board').getBoundingClientRect(), t = 0;
     ['nstrip', 'order', 'goalchip'].forEach(function (id) { var e = $(id); if (!e || e.hidden || !e.offsetParent || !b.height || !$('board').contains(e)) return; var r = e.getBoundingClientRect(); if (r.height && r.top < b.top + b.height * 0.4) t = Math.max(t, r.bottom - b.top); });
     return t;
   }
+  function botRes() { return isDesk() ? lineUp() ? 0 : 84 : PH() ? (G.hands ? 46 : 0) + (inLesson() ? 0 : 44) : 0; }   // and below the map: the line, my small buttons
+  // PC: what is answered on the board (a tile, a foe) is asked on the board: the line, its buttons and my modifier card stand under the map. Everything about cards stays over the cards
+  var bs = document.createElement('div'), bl = document.createElement('div'); bs.id = 'bstrip'; bl.id = 'bline'; bs.hidden = true; bs.appendChild(bl); $('board').appendChild(bs);
+  window.WDSEAT = function () {
+    var ns = $('nstrip'), pb = $('pbtns'), on = isDesk() && !!G && !G.done && !UI.busy && !UI.insp && UI.mode === 'play' && !!G.ask && !ns.hidden && /^(start|move|target|place|push|summon|heal|cmd|cmdtgt|cmdhex|aoe|dig|end)$/.test(UI.walk === G.ask ? 'move' : G.ask.h), home = on ? bs : $('promptrow');
+    if (bl.textContent !== ns.textContent) bl.textContent = ns.textContent; if (bs.hidden === on) bs.hidden = !on; bs.classList.toggle('up', lineUp()); ns.style.visibility = on ? 'hidden' : ''; if (pb.parentNode !== home) home.appendChild(pb);
+    var c = q('#tray #mycard'), t = q('#tray .aimt'); if (c && on || !UI.aim || !on) bs.querySelectorAll('#mycard,.aimt').forEach(function (e) { e.remove(); }); if (c && on) { bs.insertBefore(c, pb); if (t) bs.insertBefore(t, pb); }
+  };
   var M = function () { return BW < 500 ? 8 : 12; };
   var ZROOM = 20.5, ZMIN = 23, held = '';   // hex radius. ZROOM: the whole open map shows as long as a piece stays 32 px
   fitCam = function (force) {
     if (!G || (!CAM.fit && !force)) return;
     var r = roomBox(); if (!r) return;
-    var dk = isDesk(), top = topRes() + 4, bot = underDock() + M() + (PH() && G.hands ? 46 : 0), aw = dk ? BW * 0.92 : BW - 2 * M(), ah = dk ? (BH - top) * 0.95 : BH - top - bot, yc = dk ? top + (BH - top) / 2 : top + ah / 2, cap = BW >= 800 || dk ? 84 : 60;
+    var dk = isDesk(), top = topRes() + 4, bot = underDock() + M() + botRes(), aw = dk ? BW * 0.92 : BW - 2 * M(), ah = dk ? (BH - top - botRes()) * 0.97 : BH - top - bot, yc = dk ? top + (BH - top - botRes()) / 2 : top + ah / 2, cap = BW >= 800 || dk ? 84 : 60;
     var key = [G.sc, Object.keys(G.rev || {}).join(), BW, BH, top].join('|'), z = Math.min(cap, aw / r.w, ah / r.h), off = (yc - BH / 2 - 18);
     if (z >= ZROOM) { CAM.z = z; CAM.x = (r.x0 + r.x1) / 2; CAM.y = (r.y0 + r.y1) / 2 - off / z; held = key; return; }
     // the open rooms do not fit at a readable size: one zoom for this map, and a pan only when the actor or a lit hex is off the screen
@@ -71,7 +82,7 @@
   }
   function figKeys() { var ks = G.figs.filter(function (f) { return f.pos && f.hp > 0 && E.seen(G, f.pos); }).map(function (f) { return f.pos; }); return ks; }
   function figScreenBox(ks) { var b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, R = CAM.z; ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * 0.95); b.r = Math.max(b.r, s.x + R * 0.95); b.t = Math.min(b.t, s.y - R * 1.15); b.b = Math.max(b.b, s.y + R * 1.05); }); return b; }
-  function figsOff() { if (!G || G.done || !BH) return false; var ks = needKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2 - (PH() && G.hands ? 46 : 0); return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
+  function figsOff() { if (!G || G.done || !BH) return false; var ks = needKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2 - botRes(); return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
   var userAt = 0, pd = null, bd0 = $('board');   // a real pan, pinch or zoom (not a tap to speed turns up): leave the player's view alone for a while
   if (bd0) { bd0.addEventListener('pointerdown', function (e) { pd = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true });
     bd0.addEventListener('pointermove', function (e) { if (pd && Math.abs(e.clientX - pd.x) + Math.abs(e.clientY - pd.y) > 10) userAt = Date.now(); }, { passive: true, capture: true });
@@ -159,7 +170,7 @@
   // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
   var _to = toast; toast = function (t) { if (UI.busy && UI.cap) return; _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP() || isDesk())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; el.style.setProperty('height', 'auto', 'important'); el.style.setProperty('min-height', Math.round(Math.max(nr.height, ns.scrollHeight)) + 'px', 'important'); ns.style.visibility = 'hidden'; clearTimeout(ns._tt); ns._tt = setTimeout(function () { ns.style.visibility = ''; }, 1700); } else if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
   var _rd = renderDock; renderDock = function () {
-    _rd(); toBar(); goInPlan(); pickGrid(); dockMode(); fitHand(); if (window.renderFoePlan && isDesk()) renderFoePlan();
+    _rd(); WDSEAT(); toBar(); goInPlan(); pickGrid(); dockMode(); fitHand(); if (window.renderFoePlan && isDesk()) renderFoePlan();
   };
   addEventListener('resize', function () { toBar(); fitHand(); });
   var _rs = window.resize; if (typeof _rs === 'function') resize = function () { glide(_rs); fitHand(); };

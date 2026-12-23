@@ -2412,11 +2412,11 @@
      "source": "LIST"
     },
     {
-     "rule": "Adventure 16, goal: all three waves",
+     "rule": "Adventure 16, goal: two waves, then hold the last",
      "state": "not public",
      "test": "test/pub.test.js: 16 three waves",
      "source": "LIST",
-     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: all three waves beaten. Photo wanted: adventure book, first page of adventure 16 (goal and special rules)"
+     "note": "Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: two waves beaten, then two rounds against the third; with all three to beat no floor plan of ours was ever won. Photo wanted: adventure book, first page of adventure 16 (goal and special rules)"
     },
     {
      "rule": "Adventure 16: the waves by party size; the second leaves bats, the third elite floaters",
