@@ -28,9 +28,9 @@ const XPBOX=[
   {k:'wr',pic:'rose',n:'Wind roses',t:'6 tiles. The right quarter of the map pays 3.',l:'Roses'},
   {k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.',l:'no farmers',r:1},
   {k:'rb',pic:'robber',n:'Robbers',t:'8 tiles. A robber takes half of a rival\'s next points.',l:'Robbers'},
-  {k:'rb',pic:'robber',n:'Robbers',t:'8 tiles. A robber takes half of a rival\'s next points.',l:'Robbers'},
-  {k:'ms',pic:'letter',n:'Messages',t:'Land on a 5 or 0 and a royal message comes.',l:'Messages',h:1},
+  {k:'ms',pic:'letter',n:'Messages',t:'Land on a 5 or 0 and a royal message comes.',l:'Messages'},
   {k:'sc',pic:'teacher',n:'Schoolhouse',t:'2 school tiles. Finish a school road and the teacher scores with you.',l:'School'},
+  {k:'fr',pic:'ferry',n:'Ferries',t:'8 lake tiles. A ferry joins two roads, and can move.',l:'Ferries'},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
@@ -118,7 +118,7 @@ function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x
 function hiddenGlows(){return [...$('#world').querySelectorAll('.glow')].filter(g=>g.style.visibility==='hidden').map(g=>[+g.dataset.x,+g.dataset.y])}
 function camGlows(){const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);if(!gl.length)return;const gm=GLOWMIN();if(fitsAt(gl,gm)){tweenView(frameCells(gl,gm,CAMMAX()),420);return}
   const h=hiddenGlows(),c=h[0]||gl[0],by=gl.slice().sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1])),out=[];for(const q of by){out.push(q);if(!fitsAt(out,gm)){out.pop();break}}tweenView(frameCells(out.length?out:[c],gm,CAMMAX()),420)}
-function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('gold')||myTurn('land')||myTurn('msg'))return;camValley(null,unkey(k),ms)}
+function camArea(k,ms){if(UI.user||!G||UI.show||myTurn('wyrm')||myTurn('cap')||myTurn('pre')||myTurn('cart')||myTurn('keep')||myTurn('sign')||myTurn('mage')||myTurn('flock')||myTurn('baz')||myTurn('gold')||myTurn('land')||myTurn('msg')||myTurn('ferry')||myTurn('fmove'))return;camValley(null,unkey(k),ms)}
 function recentre(){UI.free=1;try{recentreNow()}finally{UI.free=0}}   // Recentre is my own tap: it may zoom
 function recentreNow(){UI.user=false;if(!G||!G.order.length||G.over){if(G&&G.order.length)refit(true);return}sfx('click');if(myTurn('place')){if(UI.sel)camSpot(UI.sel.x,UI.sel.y);else if(hiddenGlows().length&&UI.rcT===G.order.length+':'+UI.rot)camGlows();else{UI.rcT=G.order.length+':'+UI.rot;camAim()}}else if(myTurn('fig'))zoomTile(G.cur.k,true);else if(G.cur&&G.cur.k&&G.tiles[G.cur.k])camArea(G.cur.k);else camArea(G.order[G.order.length-1])}
 function selSpot(x,y){UI.sel={x,y,r:UI.rot};sfx('click');UI.user=false;renderGlows();renderHand();if(hintsOn())try{pvHighlight(prevCalc(x,y,UI.rot).hl)}catch(e){}renderStatus();camSpot(x,y)}
@@ -204,7 +204,7 @@ function renderMeeples(){const live={},seen={};
   placeOverlay()}
 function renderFigSpots(){for(const e of [...$('#ov').children])if(e.classList.contains('fglow'))e.remove();
   for(const e of document.querySelectorAll('.tl.lift,.mp.under')){e.classList.remove('lift','under');e.style.scale=''}
-  UI.figs=[];keepSpots();signSpots();mageSpots();msgSpots();goldSpots();landSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM=figMoves(p),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
+  UI.figs=[];keepSpots();signSpots();mageSpots();ferrySpots();msgSpots();goldSpots();landSpots();if(!myTurn('fig')){if(G&&myTurn('cap'))capSpots();if(G&&myTurn('pre'))preSpots();if(G&&myTurn('cart'))cartSpots();return}const p=sideToAct(),T=G.tiles[G.cur.k],FM=figMoves(p),all=FM.filter(m=>m.act==='fig'),ex=FM.filter(m=>m.act==='gate'||m.act==='lady'||m.act==='spr'||m.act==='tower'||m.act==='top');
   {const keep=FM.some(m=>(m.act==='fig'||m.act==='gate')&&m.k===UI.figK)||(UI.figK==='brn'&&FM.some(m=>m.act==='barn'))||(UI.figK==='bridge'&&FM.some(m=>m.act==='bridge'))||(['lady','spr','tower','top'].includes(UI.figK)&&ex.some(m=>m.act===UI.figK))||(UI.figK==='acro'&&FM.some(m=>m.act==='acro'))||(UI.figK==='pyr'&&FM.some(m=>m.act==='pyr'))||(UI.figK==='esc'&&FM.some(m=>m.act==='esc'))||(UI.figK==='back'&&FM.some(m=>m.act==='back'));
     if(!keep){const g=FM.find(m=>m.act==='gate');UI.figK=all.length?all[0].k:g?g.k:ex.some(m=>m.act==='lady')?'lady':ex.some(m=>m.act==='spr')?'spr':ex.some(m=>m.act==='tower')?'tower':ex.some(m=>m.act==='top')?'top':'f'}}
   const moves=all.filter(m=>m.k===UI.figK);
@@ -267,6 +267,7 @@ function renderHand(){const h=$('#hand');
   else if(G.step==='keep'){UI.handKey=null;if(myTurn())keepHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='sign'){UI.handKey=null;if(myTurn())signHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='mage'){UI.handKey=null;if(myTurn())mageHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
+  else if(G.step==='ferry'||G.step==='fmove'){UI.handKey=null;if(myTurn()&&G.step==='fmove')fmoveHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='flock'){UI.handKey=null;if(myTurn())flockHand(h);else h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='gold'||G.step==='land'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
   else if(G.step==='wyrm'){UI.handKey=null;h.innerHTML='<div class="slot" aria-hidden="true"></div>'}
@@ -313,6 +314,8 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='flock'){tn='Your flock';t=`${flockSum(G.cur.p)} sheep. Draw again, or drive home?`}
     else if(me&&G.step==='fig'&&UI.figK==='brn')t='Tap the corner for your granary.';
     else if(G.step==='mage'){tn='Mage or witch';t='Mage: 1 more per tile. Witch: half the points.'}
+    else if(G.step==='ferry'){tn='Lay the ferry';t='Which two roads does it join?'}
+    else if(G.step==='fmove'){tn='Move the ferry?';t='You made this road longer.'}
     else if(me&&G.step==='fig'&&UI.figK==='bridge')t='Tap a tile for your bridge.';
     else if(me&&G.step==='fig'&&UI.figK==='lady')t='Tap the knight who goes home.';
     else if(me&&G.step==='fig'&&UI.figK==='spr')t='Tap a follower for the sprite.';
@@ -342,6 +345,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else if(myTurn('sign')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>signCam()}
   else if(myTurn('mage')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>mageCam()}
   else if(G.ex&&G.ex.ms&&(myTurn('msg')||myTurn('msg1'))){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>myTurn('msg1')?msgCam():zoomTile(G.cur.k,true)}
+  else if(myTurn('ferry')||myTurn('fmove')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>ferryCam()}
   else if(myTurn('gold')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>goldCam()}
   else if(myTurn('land')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>landCam()}
   else if(myTurn('flock')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>flockCam()}

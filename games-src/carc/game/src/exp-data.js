@@ -196,7 +196,7 @@ TT.push({"id":"WY_CcCc_l","set":"wy","n":"Two corner towns, a lady (banner)","c"
 {"id":"SC_W","set":"sc","n":"Schoolhouse, west wing","c":0,"e":["R","F","R","R"],"C":[],"R":[{"e":[0]},{"e":[2]},{"e":[3]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2],"ac":[]},{"h":[3,4],"ac":[]},{"h":[5,6],"ac":[]}],"school":1},
 {"id":"SC_E","set":"sc","n":"Schoolhouse, east wing","c":0,"e":["R","F","R","F"],"C":[],"R":[{"e":[0]},{"e":[2]}],"V":[],"F":[{"h":[0,7],"ac":[]},{"h":[1,2,3,4],"ac":[]},{"h":[5,6],"ac":[]}],"school":2},
 {"id":"TR_F","set":"tr","n":"Open field, apples","c":1,"e":["F","F","F","F"],"C":[],"R":[],"V":[],"F":[{"h":[0,1,2,3,4,5,6,7],"ac":[]}],"tree":1,"own":1},
-{"id":"TR_C","set":"tr","n":"Town edge, pears","c":1,"e":["C","F","F","F"],"C":[{"e":[0]}],"R":[],"V":[],"F":[{"h":[2,3,4,5,6,7],"ac":[0]}],"tree":2,"own":1},
+{"id":"TR_C","set":"tr","n":"Town edge, elder","c":1,"e":["C","F","F","F"],"C":[{"e":[0]}],"R":[],"V":[],"F":[{"h":[2,3,4,5,6,7],"ac":[0]}],"tree":2,"own":1},
 {"id":"TR_Rr","set":"tr","n":"Bend in the road, cherries","c":1,"e":["F","F","R","R"],"C":[],"R":[{"e":[2,3]}],"V":[],"F":[{"h":[0,1,2,3,4,7],"ac":[]},{"h":[5,6],"ac":[]}],"tree":3,"own":1},
 {"id":"TR_RFR","set":"tr","n":"Straight road, plums","c":1,"e":["R","F","R","F"],"C":[],"R":[{"e":[0,2]}],"V":[],"F":[{"h":[1,2,3,4],"ac":[]},{"h":[0,5,6,7],"ac":[]}],"tree":4,"own":1},
 {"id":"TR_CFc","set":"tr","n":"Town band, apricots","c":1,"e":["C","F","C","F"],"C":[{"e":[0,2]}],"R":[],"V":[],"F":[{"h":[2,3],"ac":[0]},{"h":[6,7],"ac":[0]}],"tree":5,"own":1},

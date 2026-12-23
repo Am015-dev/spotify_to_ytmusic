@@ -69,6 +69,7 @@ function xpSvg(n){
       '<path d="M4 36 Q32 16 60 36" fill="none" stroke="#c9a060" stroke-width="2.2" stroke-linecap="round"/>'+
       '<path d="M16 34 V42 M32 30 V40 M48 34 V42" stroke="#3a1a10" stroke-width="2"/>',
     sign:'<circle cx="32" cy="32" r="22" fill="#e8cf74" stroke="#3a1a10" stroke-width="2"/><path d="M32 46 V20 M23 20 V28 Q23 33 32 33 Q41 33 41 28 V20" fill="none" stroke="#3a1a10" stroke-width="3" stroke-linecap="round"/>',
+    ferry:'<rect x="6" y="30" width="52" height="16" rx="3" fill="#a06a36" stroke="#3a1a10" stroke-width="2"/><path d="M14 31 V45 M24 31 V45 M34 31 V45 M44 31 V45" stroke="#6b4324" stroke-width="1.6"/><path d="M52 38 Q58 26 48 16" fill="none" stroke="#c9a36a" stroke-width="2.4" stroke-linecap="round"/>',
     mage:'<path d="M32 4 L44 26 H20 Z" fill="#6a3d9a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#7d4fb8" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
     teacher:'<circle cx="32" cy="16" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M24 14 Q32 6 40 14 Z" fill="#3a2a1a" stroke="#3a1a10" stroke-width="1.2"/><path d="M18 60 Q18 30 32 28 Q46 30 46 60 Z" fill="#2e5e3a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="38" width="16" height="12" rx="1.5" fill="#f4ecd8" stroke="#3a1a10" stroke-width="1.4"/><path d="M32 38 V50" stroke="#3a1a10" stroke-width="1"/>',
     witch:'<path d="M32 4 L44 26 H20 Z" fill="#d9822b" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="30" r="7" fill="#e9c9a0" stroke="#3a1a10" stroke-width="1.6"/><path d="M18 60 Q18 34 32 34 Q46 34 46 60 Z" fill="#e88b35" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>',
@@ -168,6 +169,7 @@ function renderNeutrals(){
   if(G.ex&&G.ex.ci)renderCircus();
   if(G.bl)renderHouses();
   if(G.mag)renderMage();
+  if(G.fer)renderFerries();
   if(G.ex&&G.ex.go)renderGold();
   if(G.ex&&G.ex.sc)renderTeacher();
 }
@@ -509,6 +511,48 @@ function renderMage(){
   for(const w of ['m','w']){const s=G.mag[w];if(s==null||G.sk[s]==null)continue;const [wx,wy]=spotWorld(G.sk[s],G.sl[s]),e=document.createElement('div');e.className='npc mage-fig mage-'+w;e.style.pointerEvents='none';e.innerHTML=xpSvg(w==='m'?'mage':'witch');addOv(e,wx+24,wy)}
   placeOverlay()}
 
+// ---------- ferries (switch fr): the steps 'ferry' and 'fmove', the model is the mage ----------
+// the lake tile of the step: the tile of the first ferry move
+function ferryKey(){const ms=validMoves(sideToAct()).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);return ms.length?ms[0].k:G.cur.k}
+// a road's end on its tile: the middle of its edge points, turned with the tile
+function ferryEnd(T,seg){const pts=TSEG[T.t][seg].e.map(i=>rotP(MID[i],T.r));return [pts.reduce((a,p)=>a+p[0],0)/pts.length,pts.reduce((a,p)=>a+p[1],0)/pts.length]}
+function ferrySide(T,seg){return SIDE[(TSEG[T.t][seg].e[0]+T.r)%4]}
+// one spot per pair, in world units: halfway between the lake middle and the road ends; a spot on another spot moves 20 right
+function ferryPlaces(ms){const used=[];return ms.map(m=>{const [x,y]=unkey(m.k),T=G.tiles[m.k],A=ferryEnd(T,m.a),B=ferryEnd(T,m.b);
+  let px=(50+(A[0]+B[0])/2)/2,py=(50+(A[1]+B[1])/2)/2;
+  while(used.some(u=>Math.hypot(u[0]-(x*100+px),u[1]-(y*100+py))<14))px+=20;
+  used.push([x*100+px,y*100+py]);return {m,T,A,B,wx:x*100+px,wy:y*100+py}})}
+// a small svg layer over one tile on the map (world units, no pointer events)
+function ferryLayer(k,inner,cls){const [x,y]=unkey(k),s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class',cls);s.style.cssText=`position:absolute;left:${x*100}px;top:${y*100}px;width:100px;height:100px;overflow:visible;pointer-events:none;z-index:2`;
+  s.innerHTML=inner;$('#world').appendChild(s);return s}
+// the spots: one round button per pair on the lake tile, with a thin dashed line between its two road ends
+function ferrySpots(){
+  document.querySelectorAll('.ferry-guide').forEach(e=>e.remove());
+  if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;
+  const s=sideToAct(),ms=validMoves(s).filter(m=>(m.act==='ferry'||m.act==='fmove')&&m.k!=null);
+  for(const q of ferryPlaces(ms)){
+    ferryLayer(q.m.k,`<line x1="${q.A[0]}" y1="${q.A[1]}" x2="${q.B[0]}" y2="${q.B[1]}" stroke="#fff6dc" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/>`,'ferry-guide');
+    const b=document.createElement('button');b.type='button';b.className='fglow xp ferry-btn';b.style.setProperty('--c',PCOL[s]);
+    b.setAttribute('aria-label',`Ferry from ${ferrySide(q.T,q.m.a)} to ${ferrySide(q.T,q.m.b)}`);b.innerHTML=xpSvg('ferry');
+    b.addEventListener('click',()=>ferryAns(q.m));addOv(b,q.wx,q.wy)}
+  placeOverlay()}
+function ferryAns(m){if(UI.moved||!(myTurn('ferry')||myTurn('fmove')))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the big button in the hand for the step 'fmove': 'Leave it' (the ferry stays where it is)
+function fmoveHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.cur||!myTurn('fmove'))return;
+  const b=document.createElement('button');b.id='hleave';b.type='button';b.className='btn big';b.textContent='Leave it';
+  b.addEventListener('click',()=>{if(UI.moved||!myTurn('fmove'))return;buzz(10);performMove({act:'fkeep'},sideToAct());markSeen()});h.appendChild(b)}
+// the camera frames the lake tile large
+function ferryCam(){if(!G||!G.cur||!(myTurn('ferry')||myTurn('fmove')))return;const [x,y]=unkey(ferryKey());tweenView(frameCells([[x,y]],GLOWMIN(),CAMMAX()),400)}
+// the ferries on the map (switch fr): a brown wooden raft between the two road ends, no pointer events, under the figures
+function renderFerries(){
+  if(!G||!G.fer)return;
+  document.querySelectorAll('.ferry-line').forEach(e=>e.remove());
+  for(const k in G.fer){const T=G.tiles[k];if(!T)continue;const [a,b]=G.fer[k],A=ferryEnd(T,a),B=ferryEnd(T,b);
+    ferryLayer(k,`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#6b3f1e" stroke-width="7" stroke-linecap="round"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#c9915a" stroke-width="1.4" stroke-dasharray="4 3"/>`,'ferry-line')}}
+
 // ---------- gold and gliders (switches go and fl) ----------
 // the gold step: a glowing gold bar on each tile that may take a second bar (no button in the hand)
 function goldAns(m){if(UI.moved||!myTurn('gold'))return;buzz(10);performMove(m,sideToAct());markSeen()}
@@ -771,6 +815,9 @@ function xpAI(m,s,end){
     capacro:`${who(s)} takes a prisoner.`,
     sign:`${who(s)} ${m.add?'lets everyone add a follower.':'sends one follower of each player home.'}`,
     sadd:`${who(s)} adds a follower.`,
+    ferry:`${who(s)} lays a ferry.`,
+    fmove:`${who(s)} moves a ferry.`,
+    fkeep:`${who(s)} leaves the ferry.`,
     mage:`${who(s)} ${m.w==='w'?'moves the witch.':'moves the mage.'}`,
     stake:`${who(s)} takes a follower home.`,
     house:`${who(s)} puts up a house.`,

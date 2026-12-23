@@ -495,7 +495,7 @@ function crownCheck(F,p){const K=G.kr;if(!K)return;
     if(first||ch){lg(`${P(p).nm} takes the crown: a town of ${F.tiles.length} tiles.`,'good');fx('crown',{p,k:'crown'})}}
   if(F.ty==='R'&&F.tiles.length>K.os){const first=K.outlaw==null;const ch=K.outlaw!==p;K.outlaw=p;K.os=F.tiles.length;
     if(first||ch){lg(`${P(p).nm} takes the outlaw: a road of ${F.tiles.length} tiles.`,'good');fx('crown',{p,k:'outlaw'})}}}
-function finishTurn(){if(secondFig())return;if(ferryDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
+function finishTurn(){if(secondFig())return;if(ferryDue())return;if(moveDue())return;const c=G.cur;if(G.ex.ph)c.ph=1;   // a shadow that comes home later this turn (the wyrm) is not asked for again
  
   if(G.wyr&&c.k&&TT[G.tiles[c.k].t].wyr&&G.wyr.at!=null&&!c.walked){c.walked=1;G.wyr.mv={seen:[G.wyr.at],left:6,p:c.p};if(wyrmDirs().length){G.step='wyrm';lg('The wyrm is loose. Six steps.','big');return}G.wyr.mv=null}
   // the hills box: the shepherd's flock. Once a turn, after the figure step: a seat whose shepherd (put down before this turn) stands in a field the new tile touches is asked to draw again or drive home
@@ -1073,6 +1073,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
   if(G.step==='msg1'){const o=[],seen=new Set();for(const f of m1Own(G.cur.p)){const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'msg1',s:f.s,k:f.k})}}return o}
   if(G.step==='ferry')return ferryMoves();
+  if(G.step==='fmove')return fmoveMoves();
   if(G.step==='land')return flyCands(G.cur.k,G.cur.roll,G.cur.fly.k).map(q=>({act:'land',s:q.s}));return[]}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function isLegal(m,s){
@@ -1119,7 +1120,10 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'msg':doMsg(m);break;
     case 'msg1':doMsg1(m);break;
     case 'fly':doFly(m);break;
-    case 'ferry':doFerry(m);break;
+     case 'ferry':doFerry(m);break;
+    case 'fmove':doFmove(m);break;
+    case 'fkeep':doFkeep();break;
+
     case 'land':flyLand(m.s);break;
     case 'sign':doSign(m);break;
     case 'sadd':doSadd(m);break;
@@ -1140,6 +1144,32 @@ function ferryDue(){const c=G.cur;if(!G.ex.fr||c.ferDone||!c.k||!TT[G.tiles[c.k]
 function doFerry(m){const c=G.cur,p=P(c.p);G.fer[m.k]=[m.a,m.b];G.ferL--;
   lg(`${p.nm} lays a ferry across the lake: two roads become one.`,'good');
   G.step='fig';roadsAnew();finishTurn()}
+// moving a ferry (switch ex.fr): once a turn, the lake tiles whose ferry may be moved are listed in c.fmq (see fmqList); each entry is one step 'fmove'
+function moveDue(){const c=G.cur;if(!G.ex.fr)return false;
+  if(!c.fmqDone){c.fmqDone=1;c.fmq=fmqList(c)}
+  if(!c.fmq.length)return false;G.step='fmove';lg('A ferry may be moved.','big');return true}
+// the lake tiles with a ferry that the roads of the new tile c.k reach: each road segment of c.k is walked away from c.k, tile to tile across matching road sides;
+// through a lake tile only along its ferry pair; the first tile with a ferry on the way is listed (once). The ferry on c.k itself is never listed.
+function fmqList(c){const T=G.tiles[c.k],out=[];if(!T)return out;
+  TSEG[T.t].forEach((s,i)=>{if(s.ty!=='R')return;
+    for(const side of segWorld(T.t,T.r,i)){let [x,y]=unkey(c.k),tt=T.t,tr=T.r,e=side;
+      for(;;){const dx=x+DX[e],dy=y+DY[e],nk=key(dx,dy),N=G.tiles[nk];
+        if(!N||nk===c.k||edgeT(tt,tr,e)!=='R'||edgeT(N.t,N.r,OPP(e))!=='R')break;
+        const j=SIDESEG[N.t][(OPP(e)-N.r+4)%4];if(j<0||TSEG[N.t][j].ty!=='R')break;
+        if(G.fer[nk]){if(G.fer[nk].includes(j)&&!out.includes(nk))out.push(nk);break}
+        const ex=segWorld(N.t,N.r,j).find(q=>q!==OPP(e));if(ex===undefined)break;
+        x=dx;y=dy;tt=N.t;tr=N.r;e=ex}}});
+  return out}
+// the moves of the entry c.fmq[0]: every other ferry pair of that lake tile, or keep it
+function fmoveMoves(){const c=G.cur,k=c.fmq[0],cur=G.fer[k];
+  return ferryPairs(k).filter(([a,b])=>a!==cur[0]||b!==cur[1]).map(([a,b])=>({act:'fmove',k,a,b})).concat([{act:'fkeep'}])}
+// the ferry of the entry moves to the other pair; the roads are rebuilt; a mason whose road holds no follower of its seat goes home
+function doFmove(m){const c=G.cur,p=P(c.p);G.fer[m.k]=[m.a,m.b];c.fmq.shift();
+  fx('fmove',{k:m.k,a:m.a,b:m.b});lg(`${p.nm} moves a ferry across the lake.`,'good');
+  G.step='fig';roadsAnew();masonsHome();finishTurn()}
+function doFkeep(){const c=G.cur;c.fmq.shift();G.step='fig';finishTurn()}
+function masonsHome(){for(const f of G.figs.slice()){if(f.k!=='bld'||!G.figs.includes(f))continue;
+  if(!figsIn(find(f.s)).some(q=>q.p===f.p&&isFol(q.k))){lg(`${P(f.p).nm}’s mason has no follower left on its road and goes home.`,'bad');sendHome([f])}}}
 // every road on the map as a string of its sorted segment numbers, with its root: {set:root}
 function roadSets(){const m={};for(let i=0;i<G.par.length;i++){const k=G.sk[i];if(k==null||!G.tiles[k])continue;const s=TSEG[G.tiles[k].t][G.sl[i]];if(!s||s.ty!=='R')continue;const r=find(i);(m[r]=m[r]||[]).push(i)}
   const o={};for(const r in m)o[m[r].join(',')]=+r;return o}

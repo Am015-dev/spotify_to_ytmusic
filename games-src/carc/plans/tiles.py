@@ -202,7 +202,7 @@ TU_RRRR|tu|A village road and three tunnels|1|RRRR||0 1 2 3|0127 34 56|tun=123
 SC_W|sc|Schoolhouse, west wing|0|RFRR||0 2 3|07 12 34 56|school=1
 SC_E|sc|Schoolhouse, east wing|0|RFRF||0 2|07 1234 56|school=2
 TR_F|tr|Open field, apples|1|FFFF|||01234567|tree=1 own=1
-TR_C|tr|Town edge, pears|1|CFFF|0||234567|tree=2 own=1
+TR_C|tr|Town edge, elder|1|CFFF|0||234567|tree=2 own=1
 TR_Rr|tr|Bend in the road, cherries|1|FFRR||23|012347 56|tree=3 own=1
 TR_RFR|tr|Straight road, plums|1|RFRF||02|1234 0567|tree=4 own=1
 TR_CFc|tr|Town band, apricots|1|CFCF|02||23 67|tree=5 own=1

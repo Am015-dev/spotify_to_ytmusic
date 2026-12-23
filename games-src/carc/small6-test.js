@@ -83,10 +83,52 @@ tst('invariants: ferries on the map plus the supply make 8',()=>{const X=fresh({
 tst('invariants: a ferry must join two different road segments of a lake tile',()=>{const X=fresh({fr:true},2,1);clear(X);lay(X,'FR_RRRR',0,0,0);
   X.G.fer['0,0']=[1,1];ok(X.checkInvariants().some(s=>/ferry off/.test(s)),'same segment twice breaks it');X.G.fer={};});
 
+// ---- moving a ferry (switch fr): c.fmq, the step 'fmove', fkeep, masons ----
+// a lake tile L at 0,0 (sides: 0 north, 1 east, 2 south, 3 west) with its ferry on pair [0,1]; a straight road tile at 1,0 (roads east and west)
+const walkBoard=(X)=>{clear(X);lay(X,'FR_RRRR',0,0,0);X.G.fer={'0,0':[0,1]};X.G.ferL=7;lay(X,'BA_RFr',0,1,0);X.roadsAnew()};
+tst('fmove: the lake tile a road reaches through matching sides is listed in c.fmq, and the step fmove follows',()=>{const X=fresh({fr:true},2,1);walkBoard(X);
+  lay(X,'BA_RFr',0,2,0);X.roadsAnew();putFig(X,'2,0',segOf(X,'2,0','R'),0);
+  eqT('step fmove','fmove',X.G.step);eqT('fmq is the lake tile',['0,0'],X.G.cur.fmq);});
+tst('fmove: the moves are the other ferry pairs of that lake tile plus fkeep',()=>{const X=fresh({fr:true},2,1);walkBoard(X);
+  lay(X,'BA_RFr',0,2,0);X.roadsAnew();putFig(X,'2,0',segOf(X,'2,0','R'),0);
+  const ms=X.validMoves(0);eqT('five other pairs and keep',6,ms.length);
+  ok(!ms.some(m=>m.act==='fmove'&&m.a===0&&m.b===1),'the present pair is not offered');ok(ms.some(m=>m.act==='fkeep'),'fkeep offered');});
+tst('fmove: a ferry on a road the new tile does not reach is not listed',()=>{const X=fresh({fr:true},2,1);clear(X);
+  lay(X,'FR_RRRR',0,0,0);X.G.fer={'0,0':[0,1]};X.G.ferL=7;lay(X,'BA_RFr',1,0,1);X.roadsAnew();   // the new tile is north of the lake, its road runs north-south
+  putFig(X,'0,1',segOf(X,'0,1','R'),0);eqT('no fmove, the turn goes on',false,X.G.step==='fmove');});
+tst('fmove: a walk stops at a lake tile whose ferry does not join the road it comes in on',()=>{const X=fresh({fr:true},2,1);walkBoard(X);
+  X.G.fer={'0,0':[2,3]};X.roadsAnew();lay(X,'BA_RFr',0,2,0);X.roadsAnew();putFig(X,'2,0',segOf(X,'2,0','R'),0);
+  eqT('no fmove: the road enters on the east, the ferry is south-west',false,X.G.step==='fmove');});
+tst('fmove: doFmove sets the pair, keeps the ferry count, joins the new roads, and gives no extra turn',()=>{const X=fresh({fr:true},2,1);walkBoard(X);
+  lay(X,'BA_RFr',0,2,0);X.roadsAnew();putFig(X,'2,0',segOf(X,'2,0','R'),0);
+  const r=X.performMove({act:'fmove',k:'0,0',a:0,b:2},0);ok(r.success,'fmove ok');eqT('fer moved',{'0,0':[0,2]},X.G.fer);eqT('ferries left',7,X.G.ferL);
+  eqT('joined roads',rootOf(X,'0,0',0),rootOf(X,'0,0',2));ok(X.G.step!=='fmove','the turn went on');eqT('no bonus turn',false,!!(X.G.cur&&X.G.cur.bonusEarned));
+  ok(X.checkInvariants().length===0,'invariants: '+X.checkInvariants().join(';'));});
+tst('fmove: fkeep changes nothing and takes the entry off the list',()=>{const X=fresh({fr:true},2,1);walkBoard(X);
+  lay(X,'BA_RFr',0,2,0);X.roadsAnew();putFig(X,'2,0',segOf(X,'2,0','R'),0);
+  const r=X.performMove({act:'fkeep'},0);ok(r.success,'fkeep ok');eqT('ferry unchanged',{'0,0':[0,1]},X.G.fer);eqT('ferries left',7,X.G.ferL);
+  ok(X.G.step!=='fmove','turn went on');});
+tst('fmove: fmove and fkeep are not offered with the switch off',()=>{const X=fresh({},2,1);ok(!('fer' in X.G)&&!('ferL' in X.G),'no ferry state with the switch off');
+  clear(X);lay(X,'FR_RRRR',0,0,0);turnOn(X,'0,0',0);ok(!X.validMoves(0).some(m=>m.act==='fmove'||m.act==='fkeep'),'no fmove moves');});
+tst('fmove: a mason whose road holds no follower of its seat after the move goes home',()=>{const X=fresh({fr:true},2,1);clear(X);
+  lay(X,'FR_RRRR',0,0,0);X.G.fer={'0,0':[0,1]};X.G.ferL=7;X.roadsAnew();const s0=X.G.tiles['0,0'].s0;
+  X.G.pl[0].sup.bld--;X.G.figs.push({p:0,k:'bld',s:s0+0});X.G.pl[0].sup.f--;X.G.figs.push({p:0,k:'f',s:s0+1});
+  X.roadsAnew();turnOn(X,'0,0',0);X.G.cur.fmq=['0,0'];X.G.cur.fmqDone=1;X.G.step='fmove';
+  const b0=X.G.pl[0].sup.bld;const r=X.performMove({act:'fmove',k:'0,0',a:2,b:3},0);ok(r.success,'fmove ok');
+  eqT('mason gone from the map',0,X.G.figs.filter(f=>f.k==='bld').length);eqT('mason back in supply',b0+1,X.G.pl[0].sup.bld);
+  eqT('follower stays',1,X.G.figs.filter(f=>f.k==='f').length);eqT('no bonus turn',false,!!X.G.cur.bonusEarned);});
+tst('fmove: a mason keeps its place while a follower of its seat is on its road',()=>{const X=fresh({fr:true},2,1);clear(X);
+  lay(X,'FR_RRRR',0,0,0);X.G.fer={'0,0':[0,1]};X.G.ferL=7;X.roadsAnew();const s0=X.G.tiles['0,0'].s0;
+  X.G.pl[0].sup.bld--;X.G.figs.push({p:0,k:'bld',s:s0+0});X.G.pl[0].sup.f--;X.G.figs.push({p:0,k:'f',s:s0+0});
+  X.roadsAnew();turnOn(X,'0,0',0);X.G.cur.fmq=['0,0'];X.G.cur.fmqDone=1;X.G.step='fmove';
+  X.performMove({act:'fmove',k:'0,0',a:2,b:3},0);eqT('mason stays',1,X.G.figs.filter(f=>f.k==='bld').length);});
+
 // ---- random whole games ----
+let fmoves=0;
 function playOut(X,seedR,limit){const r=gen(seedR);const bad=[];let n=0;
   while(!X.G.over&&n<limit){const s=X.sideToAct();if(s<0){bad.push('stuck');break}const ms=X.validMoves(s);if(!ms.length){bad.push('no move '+X.G.step);break}
     const m=ms[Math.floor(r()*ms.length)];const res=X.performMove(m,s);if(!res.success){bad.push('refused '+JSON.stringify(m));break}
+    if(m.act==='fmove')fmoves++;
     const v=X.checkInvariants();if(v.length){bad.push('move '+n+': '+v.slice(0,2).join('; '));break}n++}
   return {bad,over:!!X.G.over,n}}
 const t0=Date.now();
@@ -94,6 +136,7 @@ for(const np of [2,3,4,5]){for(let j=0;j<2;j++){tst(`random game {fr} np ${np} #
   eqT(`np ${np} #${j} invariants`,[],o.bad);ok(o.over,`np ${np} #${j} game ends (moves ${o.n})`)})}}
 tst('random game np 3 all switches',()=>{const ex={hi:true,sp:true,ic:true,tb:true,abb:true,wy:true,tw:true,kr:true,ab:true,sg:true,sk:true,sh:true,fe:true,fr:true};
   const X=fresh(ex,3,950);const o=playOut(X,250,8000);eqT('invariants',[],o.bad);ok(o.over,'game ends (moves '+o.n+')')});
+ok(fmoves>0,'the random games make at least one fmove ('+fmoves+')');
 ok(Date.now()-t0<40000,'random games under 40 seconds');
 
 console.log(pass+' passed, '+fail+' failed');
