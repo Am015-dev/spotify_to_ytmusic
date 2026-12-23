@@ -5,8 +5,8 @@ const CAMP_KEY = 'gns-campaign-lantern-dive', CAMP_OLD = { c1: 1, c2: 2, c3: 5, 
 UI.camp = null;
 function campTanks(def) { def = def || UI.camp; return def ? def.setup.tanks : 0; }
 function campIsWon(g) { return !!(g && g.phase === 'over' && g.result && g.result.ok); }
-function campMetrics(g) { return { won: campIsWon(g), attempts: g.att, left: campTanks() - g.att, flare: g.distress ? 1 : 0, pings: g.pings.filter(p => p.seat === 0).length, myJobs: g.tasks.filter(t => t.owner === 0).length }; }
-function campHow(def) { const n = def.setup.tanks; return G.att === 1 ? 'big' : G.att >= n ? 'close' : ''; }
+function campMetrics(g) { return { won: campIsWon(g), attempts: LD.tries(g), left: campTanks() - LD.tries(g), flare: g.distress ? 1 : 0, pings: g.pings.filter(p => p.seat === 0).length, myJobs: g.tasks.filter(t => t.owner === 0).length }; }
+function campHow(def) { const n = def.setup.tanks; return LD.tries(G) === 1 ? 'big' : LD.tries(G) >= n ? 'close' : ''; }
 // how hard: how well Dag and Sumi dive and how many tries the air is good for; an easier game: they play their best, and three more tries
 function campLevel(d, l) {
   const q = d.setup.crew[l]; d.setup.mates = q[0]; d.setup.tanks = q[1];
@@ -25,7 +25,7 @@ function campOpen() { if (typeof GXC === 'undefined') return; closeRS(); GXC.ope
 function campOn() { return !!(UI.camp && typeof GXC !== 'undefined' && GXC.active()); }
 // result footer inside a stop (called from showResult)
 function campResult(box, ok) {
-  const left = campTanks() - G.att, bt = h('div.cbtns');
+  const left = campTanks() - LD.tries(G), bt = h('div.cbtns');
   if (!ok) box.append(h('p.camair', left > 0 ? 'Air for ' + left + ' more ' + (left === 1 ? 'try.' : 'tries.') : 'No air left. Up to the surface.'));
   if (!ok && left > 0) {
     bt.append(h('button.btn.go', { 'data-a': 'retrysame', type: 'button' }, LD.noJobs(G.mission) ? 'Try again' : 'Try again (same jobs)'));

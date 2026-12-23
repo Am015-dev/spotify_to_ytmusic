@@ -3,9 +3,9 @@ EXPS.push({k:'x11',n:'Raiding party',d:'The huge Marauder frigate for the epic b
 titleSlot('talonx');
 addBox('x11',{
   steed:{n:'Commander Steed',ship:'talonx',ps:8,pts:28,u:['T','Ms'],uniq:1,ab:'steed',t:'When you reveal your maneuver, you may change its speed by 1. The lowest speed is 1.'},
-  kress:{n:'Juno Kress',ship:'talonx',ps:6,pts:26,u:['T','Ms'],uniq:1,ab:'kress',t:'Enemies at range 1 of you roll no extra attack die for the short range.'},
-  marrow:{n:'Zertik Marrow',ship:'talonx',ps:5,pts:25,u:['T','Ms'],uniq:1,ab:'marrow',t:'At the start of combat, you may lock an enemy at range 1.'},
-  colz:{n:'Lieutenant Colt',ship:'talonx',ps:3,pts:23,u:['Ms'],uniq:1,ab:'colt',t:'At the start of the end phase, you may spend your lock to turn 1 random facedown damage card of that ship faceup.'}},{
+  kress:{n:'Petra Kress',ship:'talonx',ps:6,pts:26,u:['T','Ms'],uniq:1,ab:'kress',t:'Enemies at range 1 of you roll no extra attack die for the short range.'},
+  marrow:{n:'Edrik Marrow',ship:'talonx',ps:5,pts:25,u:['T','Ms'],uniq:1,ab:'marrow',t:'At the start of combat, you may lock an enemy at range 1.'},
+  bray:{n:'Lieutenant Bray',ship:'talonx',ps:3,pts:23,u:['Ms'],uniq:1,ab:'bray2',t:'At the start of the end phase, you may spend your lock to turn 1 random facedown damage card of that ship faceup.'}},{
   t_prime:{n:'Prime Refit',slot:'Ti',pts:0,ship:'talonx',addSlots:['Sy'],cheapSy:1,t:'You gain a system slot. The system card there costs 4 points less, at least 0.'},
   u_atc:{n:'Precision Computer',slot:'Sy',pts:5,ship:'talonx',t:'When attacking with your primary weapon a ship you have locked, you may add 1 crit result. Then you cannot spend locks in this attack.'},
   u_sovereign:{n:'The Sovereign',slot:'C',pts:8,uniq:1,fac:1,t:'Once a round, before a friendly ship rolls dice, name a die result. After the roll, 1 of its dice must show that result.'}});
@@ -13,7 +13,7 @@ on('reveal',(s,R,k)=>{const m=R.m;if(!pilotHas(s,'steed')||!m||m.s<1)return k();
   if(isHuman(s.side))return ask(s.side,'steed',s.name,`Fly ${mText(m)} at another speed?`,[{k:'-',l:'Keep '+mText(m),p:finalPose(s,b,m),b}].concat(l.map((x,i)=>({k:''+i,l:mText(x),p:finalPose(s,b,x),b}))),a=>{if(a!=='-')go(l[+a]);k()});const x=l.filter(x=>aiBetter(s,x,m)).sort((a,b)=>aiValue(s,b)-aiValue(s,a))[0];if(x)go(x);k()});
 on('atkDice',(s,d,w,t)=>w.bonus&&t.rg===1&&pilotHas(d,'kress')?-1:0);
 on('startCombat',(s,k)=>{if(!pilotHas(s,'marrow'))return k();const l=enemiesOf(s).filter(o=>!o.token&&within(s,o,1)&&!lockOn(s,o));if(!l.length)return k();const go=o=>{if(!o)return k();mark('marrow');lg(s.side,`${sname(s)} locks ${sname(o)} at close range.`);acquireLock(s,o,k)};if(isHuman(s.side))return askShip(s.side,'marrow',s.name,'Lock which enemy at range 1?',l.map(o=>o.id),'Nobody',go);go(s.tl?null:l[0])});
-on('lateCombat',(s,k)=>{const t=pilotHas(s,'colt')&&s.tl&&ship(s.tl),l=t&&t.alive?t.dmg.filter(x=>!x.up):[];if(!l.length)return k();may(s,'colt',s.name,`Spend the lock on ${t.name} to turn 1 of its damage cards faceup?`,'Spend it','No',true,()=>{const x=l[rnd(l.length)];dropLock(s,t);x.up=true;x.r=G.round;mark('colt');lg(s.side,`${sname(s)} finds the weak spot of ${sname(t)}: ${DAMAGE[x.c].n}.`);destroyCheck(t,s);exLockSpent(s,k)},k)});
+on('lateCombat',(s,k)=>{const t=pilotHas(s,'bray2')&&s.tl&&ship(s.tl),l=t&&t.alive?t.dmg.filter(x=>!x.up):[];if(!l.length)return k();may(s,'bray2',s.name,`Spend the lock on ${t.name} to turn 1 of its damage cards faceup?`,'Spend it','No',true,()=>{const x=l[rnd(l.length)];dropLock(s,t);x.up=true;x.r=G.round;mark('bray2');lg(s.side,`${sname(s)} finds the weak spot of ${sname(t)}: ${DAMAGE[x.c].n}.`);destroyCheck(t,s);exLockSpent(s,k)},k)});
 on('amods',(o,A,s,d)=>{if(up(s,'u_atc')&&A.w==='P'&&lockOn(s,d)&&!A.lockSpent&&!A.used.includes('atc')&&!pilotHas(d,'hex'))o.push({k:'atc',l:'Precision Computer: add a crit',d:'Then no lock can be spent in this attack.',ai:!isHuman(s.side)})});
 AMOD.atc=(A,s,d,k)=>addDie(A,s,'crit',k);on('amodsEnd',(o,A)=>{if(A.used.includes('atc'))for(let i=o.length;i--;)if(['tl','gunhand','odessa'].includes(o[i].k))o.splice(i,1)});
 // the Sovereign: named before the roll, one die changed after it
