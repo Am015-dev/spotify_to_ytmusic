@@ -91,7 +91,7 @@ function capoutPanel(){
   p.innerHTML=`<h3 class="bzh">The capital</h3><p class="bzl">Send a follower to the finished town (road, priory) before it scores?</p><div class="bzbtns">${btns}</div><div class="bzbtns"><button type="button" class="bzb" data-no="1">Stay</button></div>`;
   p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>performMove({act:'capout',k:b.dataset.k},s));
   p.querySelector('[data-no]').onclick=()=>performMove({act:'capstay'},s);
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
 
 // ---------- the wheel of luck (switch wf): a wooden wheel over the middle tiles, the hog on its sector, no pointer events ----------
 // the crown spaces sit on the rim (radius 140 from the centre 200,200): one space at the middle of a sector, two at 20 and 40 degrees into it
@@ -206,7 +206,7 @@ function betPanel(){
     p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>performMove({act:'bet',c:+b.dataset.c},s));
     p.querySelector('[data-no]').onclick=()=>performMove({act:'bet',no:1},s);
   }
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
 // step 'betw': a glow on each road or town the wager may count for; label 'Town' or 'Road'
 function betSpots(){
   if(!G||!G.cur||!myTurn('betw'))return;
@@ -335,4 +335,4 @@ function marketPanel(){
   p.querySelectorAll('[data-kk]').forEach(b=>b.onclick=()=>{UI.mktK=b.dataset.kk;marketPanel()});
   p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const m=ms.find(x=>x.q===b.dataset.q&&x.k===b.dataset.k)||ms.find(x=>x.q===b.dataset.q);if(m)performMove(m,s)});
   const scBtn=p.querySelector('[data-sc]');if(scBtn)scBtn.onclick=()=>performMove({act:'mktno'},s);
-  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;p.style.bottom=(hr&&hr.height?Math.max(0,innerHeight-hr.top+6):8)+'px'}
+  const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr)}
