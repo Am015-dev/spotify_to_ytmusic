@@ -1,31 +1,29 @@
-# meadowfold: laws 1 to 3, measured (scripts/measure-laws.js, 2026-12-23 00:53 UTC)
+# meadowfold: laws 1 to 3, measured (scripts/measure-laws.js, 2026-12-23 02:14 UTC)
 
-Played: Play now (one rival). The numbers stand in laws.json; the faults, most frequent first:
+Played: Play now: you and one computer player on Easy, base box or as offered. The numbers stand in laws.json; the faults, most frequent first:
 
 ## laptop
 
-- Law 1: 35 touches, 64 distances, median 525 px (at most 350), 20 far (over 700 px), longest 1722 px.
-  - 2 x line to touch: "Place a building on a yellow hex On grey, trunk or red. # co" to lit "hx glow"
-  - 2 x line to touch: "Place a mountain on a yellow hex Stack up to #, beside anoth" to lit "hx glow"
-  - 2 x line to touch: "Place leaves on a yellow hex On trunks it makes a taller tre" to lit "hx glow"
-  - 2 x touch to touch: "An animal can move in Tap the card marked Ready." to go "End turn"
-  - 1 x touch to touch: "Place a building on a yellow hex On grey, trunk or red. # co" to lit "hx glow"
-  - 1 x line to touch: "Tap a pocket: take # tokens Rival scored #: trees +#." to lit "Meadow Butterfly, animal card"
-  - 1 x touch to touch: "Tap a pocket: take # tokens Rival scored #: trees +#." to lit "Meadow Butterfly, animal card"
-  - 1 x line to touch: "Tap a pocket: take # tokens Rival scored #: trees +#." to go "Invite this animal"
-- Law 2: 35 waits, 1 silent.
-  - 1 x the line is covered
+- Law 1: 35 touches, 62 distances, median 345 px (at most 350), 5 far (over 700 px), longest 1003 px.
+  - 1 x touch to touch: "Place leaves on a yellow hex Ford Tortoise joins your cards." to lit "hx glow"
+  - 1 x touch to touch: "Tap a pocket: take # tokens Meadow Butterfly joins your card" to can "Drowned Wood, refuge: water, t"
+  - 1 x touch to touch: "Place leaves on a yellow hex +# river (river # long)." to can "Lane Donkey, animal card"
+  - 1 x touch to touch: "Tap Invite: Lane Donkey Needs # leaves, # trunk, # field." to can "Old Mill, refuge: field, then "
+  - 1 x touch to touch: "Place leaves on a yellow hex Old Mill joins your cards." to lit "hx glow"
+- Law 2: 35 waits, 0 silent.
+- Touched although not lit (the rules allow it): 2 x "Drowned Wood, refuge: water, t", 1 x "Ford Tortoise, animal card", 1 x "Meadow Butterfly, animal card", 1 x "Lane Donkey, animal card", 1 x "Old Mill, refuge: field, then ". At 28 waits something could be touched that was not lit.
 
 ## phone
 
-- Law 1: 35 touches, 64 distances, median 229 px (at most 181), 4 far (over 362 px), longest 532 px.
-  - 1 x touch to touch: "Place water on a yellow hex A longer river scores more." to lit "hx glow"
-  - 1 x line to touch: "Place a building on a yellow hex On grey, trunk or red. # co" to lit "Mill Turtle, animal card"
-  - 1 x touch to touch: "Place a building on a yellow hex On grey, trunk or red. # co" to lit "Mill Turtle, animal card"
-  - 1 x touch to touch: "All placed. End your turn" to go "End turn"
-- Law 2: 36 waits, 1 silent.
-  - 1 x the line is covered
-- Touches that changed nothing: 1 x lit "Place building, token 1 of 3"
+- Law 1: 35 touches, 60 distances, median 244 px (at most 181), 7 far (over 362 px), longest 568 px.
+  - 2 x touch to touch: "All placed. End your turn" to go "End turn"
+  - 1 x touch to touch: "Place a field on a yellow hex Each group of # or more scores" to lit "hx glow"
+  - 1 x touch to touch: "Place a trunk on a yellow hex Leaves go on top of it later." to lit "hx glow"
+  - 1 x line to touch: "Place a trunk on a yellow hex Leaves go on top of it later." to lit "hx glow"
+  - 1 x touch to touch: "Place a trunk on a yellow hex Leaves go on top of it later." to can "Ridge Ram, animal card"
+  - 1 x touch to touch: "Place a trunk on a yellow hex Meadow Butterfly joins your ca" to lit "hx glow"
+- Law 2: 35 waits, 0 silent.
+- Touched although not lit (the rules allow it): 2 x "Meadow Butterfly, animal card", 2 x "Ridge Ram, animal card", 1 x "Place building, token # of #". At 26 waits something could be touched that was not lit.
 
 ## Law 3
 
@@ -33,17 +31,16 @@ Played: Play now (one rival). The numbers stand in laws.json; the faults, most f
 
 ## Pictures for the blind test (a stranger says what to do next; the key is here, do not show it)
 
-- 01.jpg: laptop touch 1: "Tap a pocket: take 3 tokens You may also invite one animal."
-- 02.jpg: not my move: "Rival invites Grove Monkey It goes to Rival's cards."
-- 03.jpg: not my move: "Rival takes a pocket leaf, water, trunk"
-- 04.jpg: laptop touch 2: "Place a building on a yellow hex On grey, trunk or red. 3 colours around: 5."
-- 05.jpg: phone touch 2: "Place water on a yellow hex A longer river scores more."
-- 06.jpg: laptop touch 4: "Place a mountain on a yellow hex Stack up to 3, beside another mountain."
-- 07.jpg: laptop touch 5: "All placed. End your turn"
-- 08.jpg: laptop touch 8: "Rival places water Token 1 of 3"
-- 09.jpg: laptop touch 9: "Rival places a trunk Token 2 of 3"
-- 10.jpg: laptop touch 10: "Rival places leaves +1 trees (tree 1 tall)."
+- 01.jpg: laptop touch 1: "Rival scored no points. Tap Continue Invited Pool Snail. New pieces have a blue ring."
+- 02.jpg: not my move: "Rival keeps a spirit card"
+- 03.jpg: not my move: "Rival invites Pool Snail It goes to Rival's cards."
+- 04.jpg: laptop touch 2: "Choose your spirit Keep one spirit. Settle it for its bonus."
+- 05.jpg: laptop touch 3: "Tap a pocket: take 3 tokens New: refuge tiles. Build one for more points."
+- 06.jpg: laptop touch 4: "Place leaves on a yellow hex On trunks it makes a taller tree."
+- 07.jpg: phone touch 4: "Place a field on a yellow hex Each group of 2 or more scores 5."
+- 08.jpg: laptop touch 5: "Tap Invite: Ford Tortoise Needs 2 water, 1 mountain."
+- 09.jpg: laptop touch 6: "Place leaves on a yellow hex Ford Tortoise joins your cards."
+- 10.jpg: phone touch 6: "Place a building on a yellow hex On grey, trunk or red. 3 colours around: 5."
 
-- silent-1.jpg: laptop touch 13: the line is covered
 
 Eye path of the worst move: ../laws/meadowfold-eye.jpg (blue = the line, black = my touch, red = too far)
