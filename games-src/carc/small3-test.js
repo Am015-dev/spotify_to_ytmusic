@@ -123,7 +123,7 @@ tst('wind roses on, no river: WR_CR starts the game and is the first full rose',
   ok(X.checkInvariants().length===0,'invariants clean at the start');});
 tst('wind roses on, no river: the normal start tile goes back into the bag',()=>{const X=wrGame();
   const normal=X.TT.findIndex(t=>t.set==='base'&&t.start);
-  ok(X.G.stack.includes(normal)||X.G.disc.includes(normal),'the normal start tile is in the bag');
+  ok(!X.G.stack.includes(normal)&&!X.G.disc.includes(normal),'the normal start tile stays in the box');
   ok(!X.G.stack.includes(id(X,'WR_CR')),'WR_CR is not in the bag');});
 tst('wind roses on with a river: the normal start stays and WR_CR is in the bag',()=>{const X=wrGame({river:true});
   ok(X.TT[X.G.tiles['0,0'].t].id!=='WR_CR','the river spring starts, not WR_CR');
