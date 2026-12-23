@@ -56,9 +56,9 @@ bfTapCard=obTapCard;
 // ---- hold to read: the big card ----
 function obPin(k){const p=cur(),id=G.market[k];if(id===undefined)return;obShowCard(id,canBuy(p,k)?'':(whyNot(p,id)||''),{k,ok:canBuy(p,k)});OB.pin=1;OB.pinK=k;const v=$ob('obcard');if(v){v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',CARDS[base(id)].n)}}
 function obShowCard(id,extra,o){const C=CARDS[base(id)];if(!C)return;const v=$ob('obcard');if(!v)return;const p=cur(),c=costOf(p,id);
-  v.innerHTML=`<div class="obbig ${C.t}"><span class="cost">${c}</span><div class="bart">${cardIcon(id)}</div><h3>${esc(C.n)}</h3><p class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</p><p>${cx(C.x)}</p>${extra?`<p class="ex">${esc(extra)}</p>`:''}${o?`<div class="obbtns dlg">${o.ok?`<button class="btn obbuy dlg" data-obbuy="${o.k}">Buy for ${c} ${pnIcon('E')}</button>`:''}<button class="btn obx dlg" data-obclose="1">${o.ok?'Not now':'OK'}</button></div>`:''}</div>`;
+  v.innerHTML=`<div class="obbig ${C.t}"><span class="cost">${c}</span><div class="bart">${cardIcon(id)}</div><h3>${esc(C.n)}</h3><p class="ty">${chipOf(C)}${C.kw?' · '+esc(C.kw.toUpperCase()):''}</p><p>${cx(C.x)}</p>${extra?`<p class="ex">${esc(extra)}</p>`:''}${o&&o.ok?'<p class="ex obask">Buy it, or keep your ⚡?</p>':''}${o?`<div class="obbtns dlg">${o.ok?`<button class="btn obbuy dlg" data-obbuy="${o.k}">Buy for ${c} ${pnIcon('E')}</button>`:''}<button class="btn obx dlg" data-obclose="1">${o.ok?'Not now':'OK'}</button></div>`:''}</div>`;
   // the card sits above the shop row (its Buy / Not now buttons must never lie over a shop card: the next tap on it has to reach it)
-  const ob=$ob('ob'),sh=$ob('pshop');let pb=0;if(o&&ob&&sh&&sh.firstElementChild){pb=Math.max(0,Math.round(ob.getBoundingClientRect().bottom-sh.getBoundingClientRect().top+22))}v.style.paddingBottom=pb?pb+'px':'';v.style.boxSizing='border-box';
+  const ob=$ob('ob'),sh=$ob('pshop');let pb=0;if(o&&ob&&sh&&sh.firstElementChild){pb=Math.max(0,Math.round(ob.getBoundingClientRect().bottom-sh.getBoundingClientRect().top+22))}v.style.paddingBottom=pb?pb+'px':'';v.style.boxSizing='border-box';v.classList.toggle('look',!!OB.look);
   v.classList.add('on');v.setAttribute('aria-hidden','false');OB.shown=String(id)}
 function obHideCard(){const v=$ob('obcard');if(v){v.classList.remove('on');v.setAttribute('aria-hidden','true');v.removeAttribute('role');v.removeAttribute('aria-modal')}const was=OB.pinK;OB.look=0;OB.shown='';OB.pin=0;OB.pinK=-1;if(was>=0&&G)setTimeout(()=>{obShop();if(phOn())phRender()},0)}
 function obCardOf(t){const s=t.closest&&t.closest('#ob [data-shop]');if(s&&G&&G.market[+s.dataset.shop]!==undefined){const id=G.market[+s.dataset.shop];const p=cur();return {id,extra:canBuy(p,+s.dataset.shop)?'':(whyNot(p,id)||'')}}
@@ -99,14 +99,22 @@ document.addEventListener('pointerdown',e=>{const c=$ob('curse');if(c&&c.open&&!
 function obSync(){const ob=$ob('ob'),dk=document.querySelector('.gx-dock');if(!ob)return;const v=dk&&dk.dataset.bf;if(v)ob.dataset.bf=v;else delete ob.dataset.bf}
 // one place for every line of the turn: between the dice (or the cards) and the buttons
 function obLine(){const w=$ob('obline');if(w)['bsub','bpcln','bline','fgline','pppreview'].forEach(id=>{const e=$ob(id);if(e&&e.parentNode!==w)w.appendChild(e)})}
-function obLabels(){const pa=$ob('pacts');if(!pa||!G||!humanTurn())return;
-  const d=pa.querySelector('[data-act="resolve"]');if(d){const more=G.rolls>0&&G.dice.some(x=>!x.k);d.innerHTML=`<span class="bl"> SMASH!</span><small>${more?'stop and score':'score the dice'}</small>`;d.setAttribute('aria-label','Smash: stop and score these dice');d.classList.toggle('quiet',more);d.classList.toggle('pulse',G.rolls<=0||!G.dice.some(x=>!x.k))}
-  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':obIdleEnd()?'or wait a moment':'save your ⚡'}</small>`}
+// portrait phone: evolutions and card actions stand under the dice, above the line, so the line, Roll, SMASH and End turn never leave their place
+function obExtras(){const pa=$ob('pacts'),ob=$ob('ob');if(!pa||!ob)return;let xa=$ob('obxa');if(!xa){xa=document.createElement('div');xa.id='obxa';ob.insertBefore(xa,$ob('dicewrap'))}
+  if(pa.dataset.xm&&pa.querySelector('[data-xm]'))return;xa.innerHTML='';const main=pa.querySelector('[data-act="resolve"],[data-act="end"]');if(!main||!phOn()||PHONE.land||!humanTurn())return;
+  main.dataset.xm=pa.dataset.xm='1';xa.append(...[...pa.querySelectorAll(':scope>.btn[data-act]')].filter(b=>!['reroll','resolve','end','sweep','hint','again'].includes(b.dataset.act)))}
+function obLabels(){obExtras();const pa=$ob('pacts');if(!pa||!G||!humanTurn())return;
+  const d=pa.querySelector('[data-act="resolve"]');if(d){const more=G.rolls>0&&G.dice.some(x=>!x.k);d.innerHTML=`<span class="bl"> SMASH!</span><small>${more?'stop and score':obIdle()?'or wait a moment':'score the dice'}</small>`;d.setAttribute('aria-label','Smash: stop and score these dice');d.classList.toggle('quiet',more);d.classList.toggle('pulse',G.rolls<=0||!G.dice.some(x=>!x.k))}
+  const e=pa.querySelector('[data-act="end"]');if(e&&G.phase==='buy'){const win=!G.bug&&cur().vp>=20;e.innerHTML=`<span class="bl">✔ ${G.bug?'Finish turn':'End turn'}</span><small>${win?'end your turn to win':obIdle()?'or wait a moment':'save your ⚡'}</small>`}
 }
-// nothing to buy, to swap or to play: a turn without a choice ends by itself after a moment to read the result (a tap on End turn is faster)
-function obIdleEnd(){const p=G&&cur();if(!G||G.winner||G.tut||G.bug||G.phase!=='buy'||!humanTurn()||UI.busy||UI.choice||UI.info||OB.pin||NET.on||G.mode!=='solo'||/[?&]scn=/.test(location.search)||typeof FG!=='undefined'&&FG.on()||window.GXST&&GXST.active&&GXST.active())return false;
-  if(p.vp>=GOAL()||p.cards.length||p.evo.length||p.hand.length||p.mb||p.cult||G.market.some((_,k)=>canBuy(p,k)))return false;const b=[...document.querySelectorAll('#pacts .btn:not([disabled])')];return b.length===1&&b[0].dataset.act==='end'}
-setInterval(()=>{try{if(!obIdleEnd()||document.querySelector('.gx-drawer.on,.gxh-rules')){OB.idle=0;return}const id=G.tid+':'+G.phase;if(OB.idleId!==id||!OB.idle){OB.idleId=id;OB.idle=Date.now();return}if(Date.now()-OB.idle>3200){OB.idle=0;uiAct({act:'end'})}}catch(e){}},300);
+// the one thing left on this turn ('resolve' or 'end'), or '' while there is a choice
+function obOnly(p){if(!p||G.winner||G.bug||actionsFor(p).some(a=>!a.dis))return '';
+  if(G.phase==='roll')return G.dice.length&&G.rolls<=0?'resolve':'';
+  return G.phase==='buy'&&p.vp<GOAL()&&(p.en<2||!G.market.length)&&!G.market.some((_,k)=>canBuy(p,k))?'end':''}
+// a step without a choice (no rolls left, or nothing to buy, to swap or to play) goes on by itself after a moment to read (a tap is faster)
+function obIdle(){if(!G||G.winner||G.tut||!humanTurn()||UI.busy||UI.choice||UI.info||OB.pin||NET.on||G.mode!=='solo'||/[?&]scn=/.test(location.search)||typeof FG!=='undefined'&&FG.on()||window.GXST&&GXST.active&&GXST.active())return '';
+  const a=obOnly(cur()),b=[...document.querySelectorAll('#pacts .btn:not([disabled])')];return a&&b.length===1&&b[0].dataset.act===a?a:''}
+setInterval(()=>{try{const act=obIdle();if(!act||document.querySelector('.gx-drawer.on,.gxh-rules')){OB.idle=0;return}const id=G.tid+':'+G.phase+G.rollId;if(OB.idleId!==id||!OB.idle){OB.idleId=id;OB.idle=Date.now();return}if(Date.now()-OB.idle>3200){OB.idle=0;uiAct({act})}}catch(e){}},300);
 function obRender(){if(!obBuild())return;const ob=$ob('ob');
   ob.dataset.ph=G&&!G.winner?(humanTurn()?G.phase:'watch'):'';
   if(!phOn()){obShop();try{if(typeof bfRollWatch==='function'){bfRollWatch();bfDice()}}catch(e){}}

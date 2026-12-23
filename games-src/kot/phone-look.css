@@ -208,3 +208,16 @@ html.ph .bm.you,html.ph .bm.who{transform:translate(-50%,30px)}   /* below the s
 html.ph.gxst-dock-top #bline{display:none}
 html.sk.ph.ph.ph #ob #pacts .btn,html.sk.ph.ph.ph #ob #pacts .btn *{text-shadow:none!important}
 html.ph .dlg.start .xts>p{margin-left:8px}
+/* a question is open: the curse never lies over its headline (law 2) */
+html.ph body:has(#ob #choice:not(.hidden)) #curse{visibility:hidden}
+/* the eye stays (law 1): what I can play besides stands right under the dice (onboard.js obExtras), and a card read during the roll opens over the dice, its OK near those buttons */
+#obxa{display:none}html.ph-p:not(.ph-l) #ob #obxa:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;order:1;pointer-events:auto}
+#obxa .btn{margin:0;width:100%;min-height:46px;padding:4px 8px;box-sizing:border-box;display:block;font-size:15px;line-height:1.15;color:var(--ink);text-shadow:none;max-width:none}#obxa .btn:only-child{grid-column:1/-1}
+#obxa .btn small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--ink);background:none;padding:0}
+#ob:has(#choice:not(.hidden)) #obxa{visibility:hidden}
+html.ph.ph.ph #ob #choice:not(:has(.intro))>h2{position:sticky;top:-14px;z-index:2;background:#fff6e0;padding:6px 0 4px}   /* a long question scrolls under its headline */
+html.ph-p #obcard.look{align-items:flex-end;padding-bottom:128px!important}
+/* a question never sticks out over the top of the board; one with pictures lies over the dice, which are used by then */
+html.ph-p.ph.ph #ob #obmid:not(:has(.intro)){top:6px;transform:none;align-items:flex-end}html.ph-p.ph.ph #ob:not(.ondice) #obmid:not(:has(.intro)){bottom:10px;align-items:center}
+html.ph-p.ph.ph #ob #obmid #choice:not(:has(.intro)){max-height:100%}
+html.ph-p.ph.ph #ob#ob #obmid:has(.evopic){bottom:10px}html.ph-p.ph.ph #ob:has(#choice:not(.hidden) .evopic) #dicewrap{visibility:hidden}

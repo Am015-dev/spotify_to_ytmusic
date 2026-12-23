@@ -122,7 +122,7 @@ const chText=p=>{const c=CHAL[p.ch];return `Your card: ${c.n}, strength ${c.s}. 
 function chPay(p,r){if(r.v)gainVP(p,r.v);if(r.h)heal(p,r.h);if(r.e)gainE(p,r.e)}
 function challengeStep(p,R,done){if(!exOn('mask')||R.inT||!p.alive||p.hp<=0){done();return}
   const L=R.stay.filter(q=>q.hp>0&&inCity(q.i));if(!L.length||G.bayOn&&!(L.length===2&&G.city>=0&&G.bay>=0)){done();return}
-  ask(p.i,'Challenge?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)} The winner takes a mask (2 ★).`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
+  ask(p.i,'Challenge a monster?',`${L.map(mname).join(' and ')} stayed in the city. ${chText(p)} The winner takes a mask (2 ★).`,[...L.map(q=>({k:String(q.i),l:'Challenge '+mname(q)})),{k:'n',l:'No'}],()=>CHAL[p.ch].s>=4?String(L.slice().sort((a,b)=>b.vp-a.vp)[0].i):'n',k=>{if(k==='n'){done();return}
     const q=P(+k),ally={};cov('challenge');lg(p.i,`${mname(p)} challenges ${mname(q)}!`);
     /* the caller may ask for help; the others say if they would; the caller picks one */
     const help=(c,foe,next)=>{const T=others(p).filter(x=>x!==q&&!Object.values(ally).includes(x));if(!T.length){next();return}

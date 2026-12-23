@@ -110,3 +110,13 @@ html:not(.ph) #ob #obown{left:252px;right:auto;top:16px;max-width:300px}html:not
 /* the result: dark ink on the newspaper, no empty tray on the table */
 
 html.cc-over:not(.ph) #ob #obact{display:none}
+/* the eye stays (law 1, 23 Dec): on a tall screen Roll and SMASH stand right under the dice, not at the far end of a long row */
+@media (min-width:1024px) and (min-height:900px){
+html:not(.ph) #ob{--dw:92px;flex-flow:column nowrap;align-items:center;justify-content:flex-end;row-gap:6px}
+html:not(.ph) #ob#ob>#obmkt,html:not(.ph) #ob#ob>#btip,html:not(.ph) #ob#ob>#obline{flex:0 0 auto;width:100%}
+html:not(.ph) #ob #dicewrap,html:not(.ph) body:not(.three) #ob #dicewrap{padding:18px 26px!important}
+html:not(.ph) #ob #obact{padding:0}html.sk-tray:not(.ph) #ob #obact::before{display:none}
+html:not(.ph) #ob #pacts>.btn,html:not(.ph) #ob #pacts [data-act="resolve"],html:not(.ph) #ob #pacts [data-act="resolve"].pulse{height:auto;min-height:66px}
+html:not(.ph) #ob #pacts [data-act="resolve"]{width:190px}html:not(.ph) #ob #pacts [data-act="reroll"]{min-width:190px}
+html:not(.ph) #ob:has(#pacts>.btn) #dicewrap #preview{left:50%!important}
+}
