@@ -7,9 +7,9 @@ const [W, H] = (process.argv[2] || '402x724').split('x').map(Number), seed = +pr
   await p.goto('file://' + path.join(__dirname, 'hollowbough.html')); await p.waitForTimeout(800);
   await p.evaluate(s => { localStorage.setItem('hb_offer', '1'); UI.noGoal = true; ANIM = 0; AIDELAY = 0; UI.opt = Object.assign({}, DEF, { mode: 'vs' }); UI.seed = s; showStart(); }, seed);
   const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await (phone ? l.tap() : l.click()); };
-  for (const x of boxes) await tap(`[data-a=box][data-v=${x}]`); await tap('[data-a=play]');
+  await tap('.xbox summary'); for (const x of boxes) await tap(`[data-a=box][data-v=${x}]`); await tap('[data-a=play]');
   const t0 = Date.now(); let steps = 0, miss = 0, last = '', same = 0, shot = 0;
-  while (Date.now() - t0 < 100000) {
+  while (Date.now() - t0 < (+process.env.LIMIT || 100) * 1000) {
     // the page tells what the computer would do for this seat; the hand does it only through what is on the screen
     const s = await p.evaluate(() => { if (G.phase === 'over') return { over: 1 }; if (UI.cards.length) return { card: 1 }; const a = HB.actor(G); if (G.players[a].ai || UI.hold || UI.animBusy) return { wait: 1, hold: !!UI.hold };
       const m = HB.AI.choose(G, a, 'coach'), tg = tgOf(m), ways = myMoves().filter(x => tgOf(x) === tg), i = (UI.tm2 || []).findIndex(x => sameM(x, m)); return { type: m.type, tg, i, ways: ways.length, sel: !!UI.sel, kind: m.kind, sig: G.logN + ':' + G.turn + ':' + (G.q ? G.q.kind + G.q.opts.length : '') + !!UI.sel }; });

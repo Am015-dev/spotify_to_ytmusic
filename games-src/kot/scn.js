@@ -248,7 +248,7 @@
       { kind: 'fn', name: '20 stops on the map', fn: function () { var n = document.querySelectorAll('.gxj-stop').length; return n === 20 || n + ' stops'; } },
       { kind: 'fn', name: '4 region signs', fn: function () { var n = document.querySelectorAll('.gxj-sign').length; return n === 4 || n + ' signs'; } },
       { kind: 'fn', name: 'three bosses still ahead stand on the map', fn: function () { var n = document.querySelectorAll('.gxj-bossfig image').length; return n === 3 || n + ' bosses'; } },
-      { kind: 'fn', name: 'region 1 perk earned', fn: function () { return campRelics().indexOf('spark') >= 0 || 'no spark perk'; } },
+      { kind: 'fn', name: 'region 1 trophy earned', fn: function () { return campRelics().indexOf('spark') >= 0 || 'no spark trophy'; } },
       { kind: 'fn', name: 'my monster stands on the next stop, on screen', fn: function () { var a = document.querySelector('.gxj-me image'), b = document.querySelector('.gxj-stop.next .top'); if (!a || !b) return 'missing'; a = a.getBoundingClientRect(); b = b.getBoundingClientRect(); return Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 4 && a.bottom > b.top && inside('.gxj-me image') === true || 'not on the stop'; } },
       { kind: 'fn', name: 'Play plate inside the screen', fn: function () { return inside('.gxj-call .gxj-go'); } },
       { kind: 'fn', name: 'Play plate does not cover my monster', fn: function () { var a = document.querySelector('.gxj-call').getBoundingClientRect(), b = document.querySelector('.gxj-me image').getBoundingClientRect(); return a.right <= b.left + 6 || a.left >= b.right - 6 || a.bottom <= b.top + 6 || a.top >= b.bottom - 6 || 'covers it'; } }
@@ -258,8 +258,7 @@
     id: 'cc-camp-sheet', name: 'Journey stop card: rival, goal, the new thing, Play', ask: 'Do I know who, the goal and what is new, at one look?', seed: 62, when: campReady, group: 'Story',
     setup: function () { campSave(8); GXC.open(); GXC.data() && document.querySelector('.gxj-call .gxj-go').click(); },
     checks: [
-      { kind: 'text', sel: '.gxj-card dl', re: /Goal[\s\S]*3 or more hearts[\s\S]*New[\s\S]*tremor/, name: 'goal and the new thing' },
-      { kind: 'text', sel: '.gxj-card dl', re: /Start[\s\S]*You start with 3 stars and 2 energy/, name: 'head starts are said' },
+      { kind: 'text', sel: '.gxj-card dl', re: /Goal[\s\S]*2 or more hearts[\s\S]*New[\s\S]*tremor/, name: 'goal and the new thing' },
       { kind: 'text', sel: '.gxj-card dl', re: /Prize[\s\S]*Fan Club/, name: 'the prize' },
       { kind: 'fn', name: 'the rival is shown', fn: function () { var i = document.querySelector('.gxj-face'); return (i && i.naturalWidth > 0) || 'no picture'; } },
       { kind: 'fn', name: 'Play inside the screen', fn: function () { return inside('.gxj-row .gxj-go'); } },
@@ -267,12 +266,11 @@
     ]
   });
   GXS.add({
-    id: 'cc-camp-twist', name: 'Journey stop with a special rule in play (Tremor Town)', ask: 'Is the tremor stop running with its rule and perks?', seed: 63, ls: LS, when: campReady, group: 'Story',
+    id: 'cc-camp-twist', name: 'Journey stop with a special rule in play (Tremor Town)', ask: 'Is the tremor stop running with its rule, and does nobody start ahead?', seed: 63, ls: LS, when: campReady, group: 'Story',
     setup: function () { campSave(8); var c = window.CAMPAIGN.chapters.filter(function (x) { return x.id === 'a2q'; })[0]; GXC.close(); campStart(GXC.resolve(c, false)); UI.intro = false; render(); },
     checks: [
       { kind: 'fn', name: 'tremor twist active', fn: function () { return (G && G.twist && G.twist.id === 'quake' && G.twist.every === 2) || 'twist ' + JSON.stringify(G && G.twist); } },
-      { kind: 'fn', name: 'perk and head start applied (2 energy, 3 stars)', fn: function () { var me = G.pl.filter(function (p) { return p.human; })[0]; return (me.en === 2 && me.vp === 3) || 'en ' + me.en + ' vp ' + me.vp; } },
-      { kind: 'fn', name: 'rivals start with 8 hearts', fn: function () { return G.pl.filter(function (p) { return !p.human; }).every(function (p) { return p.hp === 8; }) || 'rival hp ' + G.pl.map(function (p) { return p.hp; }); } }
+      { kind: 'fn', name: 'nobody starts ahead', fn: function () { return G.pl.every(function (p) { return p.hp === 10 && p.vp === 0 && p.en === 0; }) || JSON.stringify(G.pl.map(function (p) { return [p.hp, p.vp, p.en]; })); } }
     ]
   });
 })();
