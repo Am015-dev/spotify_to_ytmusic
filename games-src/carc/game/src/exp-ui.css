@@ -37,6 +37,10 @@
 /* the keep on the map: one stone keep across its two tiles, in the seat colour (an outline), paler once paid */
 .npc.keep{width:calc(var(--sc,.6)*74px);min-width:44px;pointer-events:none}
 .npc.keep svg{border-radius:8px;outline:3px solid var(--c,#3a1a10);outline-offset:-3px}
+/* the hills box: the flock badge, a round sheep with his number beside the shepherd */
+.npc.flock{display:flex;align-items:center;gap:2px;pointer-events:none;--sc:.6}
+.npc.flock svg{width:calc(var(--sc)*44px);height:calc(var(--sc)*44px);border-radius:50%;outline:3px solid var(--c,#3a1a10);outline-offset:-3px}
+.npc.flock b{font-size:13px;font-weight:700;line-height:1;color:#3a1a10;background:#fff6e0;border-radius:8px;padding:2px 5px}
 .npc.keep.paid{opacity:.55;filter:drop-shadow(0 2px 2px rgba(58,26,16,.3)) saturate(.6)}
 .npc.keep .kfol{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;display:block;pointer-events:none}
 .npc.keep .kfol svg,.npc.keep .kfol .pc{display:block;width:100%;height:100%}
