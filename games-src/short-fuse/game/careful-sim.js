@@ -33,6 +33,10 @@ const bound=(target)=>[{i:0,mine:false,slots:[sl({cut:1,v:2,s:2}),target,sl({cut
   const K=mkK(bound(sl({v:9,s:9})),{2:4,3:4,4:4,5:4,6:4},{2:1,6:1});
   same(F.factRead(K,0,1).vals,[2,3,4,5,6]);
 }
+{// the hint's wire: the sure one before the open one, and never the one that may be red
+  const K=mkK(bound(sl({})),{2:4,3:4,4:4,5:4,6:4},{2:1,6:1},{red:[4.5],redN:1,redQ:0,yel:[],yelQ:0,yelN:0});K.stands.push({i:1,mine:false,slots:[sl({cut:1,v:5,s:5}),sl({}),sl({cut:1,v:6,s:6})]});
+  K.legal={plain:[{a:'dual',st:0,ks:[1],v:5},{a:'dual',st:1,ks:[1],v:5}]};assert.strictEqual(F.factPick(K).st,1);
+}
 assert.strictEqual(F.factList([3,4,5]),'3, 4 or 5');
 assert.strictEqual(F.factList([3,4,5,6,7]),'3 to 7');
 assert.strictEqual(F.factList([3]),'3');
