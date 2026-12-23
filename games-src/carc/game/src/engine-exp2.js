@@ -273,9 +273,11 @@ function doCapno(){lg(`${P(G.cur.p).nm} puts no figure in the capital.`);G.step=
 function doCapov(m){const c=G.cur;G.cap.ov=m.q;lg(`${P(c.p).nm}’s overseer is in the ${m.q}.`,'good');fx('capov',{q:m.q});G.step=null;capEnd()}
 function capEnd(){const c=G.cur;if(c.keepQ&&c.keepQ.length){G.step='keep';return}afterKeeps()}
 // step capout: the head of c.coq is the seat asked about one feature and quarter; it moves its figures one by one or says capstay
-function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>f.p===c.coq[0].p))c.coq.shift();
+// a garden takes only an abbot
+const capoutOK=(e,f)=>f.p===e.p&&(G.fd[find(e.r)].ty!=='G'||f.k==='abb');
+function capoutNext(){const c=G.cur;while(c.coq.length&&!G.cap.q[c.coq[0].q].some(f=>capoutOK(c.coq[0],f)))c.coq.shift();
   if(c.coq.length)return;c.coq=null;G.step=null;scoreDone()}
-function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>f.p===e.p).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
+function capoutMoves(){const e=G.cur.coq[0];const ks=[...new Set(G.cap.q[e.q].filter(f=>capoutOK(e,f)).map(f=>f.k))];return ks.map(k=>({act:'capout',k})).concat([{act:'capstay'}])}
 function doCapout(m){const c=G.cur,e=c.coq[0],i=G.cap.q[e.q].findIndex(f=>f.p===e.p&&f.k===m.k);G.cap.q[e.q].splice(i,1);G.figs.push({p:e.p,k:m.k,s:e.r});
   lg(`${P(e.p).nm}’s ${FIGN[m.k]} leaves the ${e.q} of the capital for the feature.`,'good');fx('capout',{p:e.p,q:e.q,k:m.k,r:e.r});capoutNext()}
 // step capend (the end of the game, when the market holds figures and the overseer is not in it): one figure at a time, round the table
