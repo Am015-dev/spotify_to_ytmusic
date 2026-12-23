@@ -12,8 +12,8 @@ function rvColour(){if(UI.sel&&UI.sel.c<NC)return UI.sel.c;return BF.hov!=null?B
 // the two lines under her board: what she needs of this colour, and what your pick leaves her
 function rvSay(S,p){const nm=esc(p.nm);if(!G||G.over||G.phase!=='offer'||BF.busy)return {a:BF.busy&&BF.actor===p.i?`${nm} is moving`:`${nm}'s board`,b:''};
   const c=rvColour();const nd=rvNeeds(S,p);
-  if(c<0){if(!nd.length)return {a:`${nm} has no rack started`,b:(BF.mouse?'Point at':'Tap')+' a colour to compare'};
-    return {a:`${nm} needs ${nd[0].n} ${rvCol(nd[0].c)} for rack ${nd[0].r+1}`,b:nd[1]?`and ${nd[1].n} ${rvCol(nd[1].c)} for rack ${nd[1].r+1}`:(BF.mouse?'Point at':'Tap')+' a colour to compare'}}
+  if(c<0){if(!nd.length)return {a:`${nm} has no rack started`,b:(BF.mouse?'Point at a colour to compare':'')};
+    return {a:`${nm} needs ${nd[0].n} ${rvCol(nd[0].c)} for rack ${nd[0].r+1}`,b:nd[1]?`and ${nd[1].n} ${rvCol(nd[1].c)} for rack ${nd[1].r+1}`:(BF.mouse?'Point at a colour to compare':'')}}
   const want=nd.find(x=>x.c===c);const room=rvRoom(S,p,c);
   const a=want?`${nm} needs ${rvCol(c)} for rack ${want.r+1}`:room.n?`${nm} could start ${rvCol(c)} on rack ${room.r+1}`:`${nm} can't use ${rvCol(c)}`;
   let b='';const hp=me();const sel=UI.sel;

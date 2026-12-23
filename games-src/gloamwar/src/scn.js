@@ -41,7 +41,7 @@
   GXS.add({ id: 'gw-army', name: 'An army lifted', ask: 'Gold = march, red = attack: can you tell where it may go?', seed: 6, when: booted,
     setup: function () { chapterAct('c09', 6); actNow(); if (liftUse('amove') >= 0 || liftUse('attack') >= 0) { var tg = T2.targets(), r = Object.keys(tg.r).filter(function (x) { return tg.r[x].some(function (a) { return a.kind === 'from'; }); })[0]; if (r) { T2.from = r; render(); } } return wait(400); },
     checks: [{ kind: 'fn', name: 'home + destinations glow', fn: function () { return document.querySelectorAll('#t2L .t2g.home').length === 1 && document.querySelectorAll('#t2L .t2g.go, #t2L .t2g.atk').length >= 1 || 'glows ' + document.querySelectorAll('#t2L .t2g').length; } }, budgetC,
-      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: '#t2L .t2g.go, #t2L .t2g.atk' }], assist: function () { return document.querySelector(window.PH && PH.on ? '#phSheet[data-mode=ask] .twr' : '[data-sp="0"]'); }, idle: function () { return !(T2.split && T2.split.length); }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
+      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ name: 'the first glowing destination', sel: function () { var g = document.querySelector('#t2L .t2g.go, #t2L .t2g.atk'); return g && document.querySelector('#dyn .tok.tbf[data-rid="' + g.getAttribute('data-tap').slice(2) + '"]') || g; } }], assist: function () { return document.querySelector(window.PH && PH.on ? '#phSheet[data-mode=ask] .twr' : '[data-sp="0"]'); }, idle: function () { return !(T2.split && T2.split.length); }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
   GXS.add({ id: 'gw-battle', name: 'Battle tray', ask: 'Do both armies roll dice beside the region, hits lit?', seed: 3, when: booted,
     setup: function () {
       chapterAct('c09', 3); G.A.drakeford = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
@@ -95,7 +95,7 @@
     checks: [{ kind: 'visible', sel: '#gxr .gxr-book', name: 'rulebook page' }, { kind: 'visible', sel: '#gxr footer .go', name: 'Next' },
       { kind: 'tap', sel: '#gxr footer .go', name: 'next page', state: function () { return document.querySelector('#gxr h2').textContent; }, expect: function (b, a) { return b !== a || 'page did not turn'; } },
       { kind: 'tap', sel: '#gxr .gxr-x', name: 'close the rulebook', state: function () { return GXR.isOpen(); }, expect: function (b, a) { return (b === true && a === false) || 'rulebook did not close'; } },
-      { kind: 'tap', sel: '#t2rules', name: 'Rules icon opens the page of this phase', state: function () { return GXR.isOpen(); }, expect: function (b, a) { return (b === false && a === true) || 'no rulebook'; } }] });
+      { kind: 'tap', get sel() { return shown('#t2rules').length ? '#t2rules' : '#dkPhase'; }, name: 'Rules icon (phone: the strip of phases) opens the page of this phase', state: function () { return GXR.isOpen(); }, expect: function (b, a) { return (b === false && a === true) || 'no rulebook'; } }] });
   GXS.add({ id: 'gw-menu', name: 'Game menu', ask: 'Can you read the menu?', seed: 4, when: booted,
     setup: function () { chapterAct('c09', 4); GX.show('setd'); return wait(400); },
     checks: [{ kind: 'visible', sel: '#setd .gx-drawer-head h2', name: 'Menu title' },

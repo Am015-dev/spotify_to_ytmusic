@@ -84,7 +84,7 @@
   });
   GXS.add({
     id: 'oa-guide-power', name: 'Powers lesson: ringed gem clear, Skip always moves on', ask: 'After buying the power jewel, can you tap the ringed gem?', seed: 1, when: booted,
-    setup: function () { var P = window.__pw = {}; return learnTo('power').then(function () { T().act({ t: 'buy', l: OA_TEST.E.card(13).lvl - 1, i: 2 }); return wait(300); }).then(function () {
+    setup: function () { var P = window.__pw = {}; return learnTo('power').then(function () { var l = OA_TEST.E.card(13).lvl - 1; T().act({ t: 'buy', l: l, i: G().pyr[l].indexOf(13) }); return wait(300); }).then(function () {
       P.ring = G().pend && G().pend.h === 'tok' && !!rr(OTUT.target()); var w = twin();
       P.cover = [].some.call(document.querySelectorAll('#board .cell.glow'), function (c) { return ovl(rr(c), w); });
       P.tno = document.getElementById('lsnbtn').textContent; OTUT.next(); return wait(600); }).then(function () { P.after = OTUT.steps[OTUT.stepNo()].key; }); },
