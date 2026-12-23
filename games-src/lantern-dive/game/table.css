@@ -116,7 +116,7 @@ html.ph-short .seat .bdg.n i:nth-child(n+3),#table.flat .seat .bdg.n i:nth-child
   html body .seat .jc,html body #mine .mjobs .jc{font-size:18px;min-height:34px;padding:3px 11px 3px 6px}.seat .jc .sm,#mine .jc .sm{width:22px;height:22px}
   .tslot .pln,.tslot .wtag{font-size:18px}
   html body #lead,html body #lead span{font-size:20px}
-  html body #acts.pocket{gap:12px;justify-content:flex-start;padding-left:24px}html body #acts.pocket .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}
+  html body #acts.pocket{gap:12px;justify-content:flex-start;align-items:flex-end;padding-left:8px}html body #acts.pocket .go{order:-1}html body #acts.pocket .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}
   html body #bd #acts:not(.many) .btn{min-height:56px;min-width:130px;font-size:20px;padding:4px 22px}html body #bd #acts.many .btn{min-height:56px;min-width:64px;font-size:22px}
   #tapon{font-size:20px;min-height:56px;padding:0 24px}
   #pile .pbtn,html body #pile .pbtn span{font-size:18px}#lead,#pile{padding-left:16px}
