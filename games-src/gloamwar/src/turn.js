@@ -21,13 +21,13 @@ TN.relic = function () {
   var m = TN.moves(function (x) { return x.a === 'cmove' || x.a === 'chide'; })[0], F = G.F, t = SIMPLE.track(), n = G.hb.g, r = Math.round(riskOfMove(G) * 100);
   if (!m) return TN.say(F.loc, T2.me() !== 'D' ? '' : T2.sel >= 0 ? 'The relic needs an Envoy die' : TN.moves(function () { return true; }).length ? 'No Envoy die left: the relic rests this round' : '');
   if (m.a === 'chide') return TN.ask({ id: 'relic', i: m.i, rids: [], t: 'Hide the relic', cta: 'Hide it', y: 'The Watch saw it. Hidden, it can walk again with your next Envoy die.', go: function () { T2.play(m); } });
-  return TN.ask({ id: 'relic', i: m.i, rids: [], cta: 'Walk one step', t: 'Walk the relic: step ' + (Math.max(0, t.w) + 1) + ' of ' + t.n,
+  return TN.ask({ id: 'relic', i: m.i, rids: [], cta: 'Walk one step', t: 'Take the relic to step ' + (Math.max(0, t.w) + 1) + ' of ' + t.n,
     y: F.road >= 0 ? 'On the Furnace Road a watch tile is drawn at every step. Corruption is ' + F.taint + ' of 12.' : n ? n + (n === 1 ? ' die hunts it' : ' dice hunt it') + ': found ' + r + ' times in 100. Found means corruption. Each step makes the next one riskier this round.' : 'No die hunts it now: this step is safe.', go: function () { T2.play(m); } });
 };
 // ---------------------------------------------------------------- nations, decks, champions
 TN.nation = function (n, now) {   // now = the window I came from has said it all
   var m = TN.moves(function (x) { return x.a === 'dip' && x.n === n; })[0], p = G.pol[n]; if (!m) return false; if (now) { T2.play(m); return true; } var c = T2.capOf(n), w = NATIONS[n].short.replace(/^The /, '');
-  return TN.ask({ id: 'nat' + n, i: m.i, rids: c ? [c] : [], t: p.s === 1 ? 'The ' + w + ' go to war' : 'Call the ' + w + ': ' + p.s + ' to ' + (p.s - 1) + (p.s === 2 ? ' step' : ' steps') + ' from war', cta: p.s === 1 ? 'To war' : 'Call them', y: p.s === 1 ? 'From now on they attack, raise troops and march abroad.' : 'Only a nation at war can attack, raise troops and march abroad.', go: function () { T2.play(m); } });
+  return TN.ask({ id: 'nat' + n, i: m.i, rids: c ? [c] : [], t: p.s === 1 ? 'Send the ' + w + ' to war' : 'Call the ' + w + ': ' + p.s + ' to ' + (p.s - 1) + (p.s === 2 ? ' step' : ' steps') + ' from war', cta: p.s === 1 ? 'To war' : 'Call them', y: p.s === 1 ? 'From now on they attack, raise troops and march abroad.' : 'Only a nation at war can attack, raise troops and march abroad.', go: function () { T2.play(m); } });
 };
 TN.deck = function (d, now) {
   var m = TN.moves(function (x) { return x.a === 'draw' && x.d.slice(1) === d; })[0]; if (!m) return false; T2.zoomClose(); if (now) { T2.play(m); return true; } var h = evHand(G, T2.me()).length;
@@ -112,7 +112,7 @@ TN.bubble = function () {
 TN.line = function () {   // the die in my hand and what it may touch
   var tg = T2.tg || {}, u = [], k = {}; Object.keys(tg.r || {}).forEach(function (r) { tg.r[r].forEach(function (x) { k[x.k] = 1; }); });
   if (tg.relic) u.push('the relic'); if (k.army) u.push('an army'); if (k.raise) u.push('a city'); if (Object.keys(tg.nat || {}).length) u.push('a nation'); if (k.call) u.push('a champion'); if (k.hero || tg.sep) u.push('a hero'); if (Object.keys(tg.card || {}).length || tg.deck && (tg.deck.C || tg.deck.S)) u.push('your cards');
-  u = u.slice(0, 4); return DICE.word(G.dice[T2.me()][T2.sel]) + (u.length ? (PH.wide() ? ': touch ' + u.join(', ').replace(/, ([^,]*)$/, ' or $1') : ': ' + u.join(', ').replace(/\b(the|an|a|your) /g, '')) : ': nothing it can do now');
+  u = u.slice(0, 4); if (!u.length) return 'No use now: set this die aside'; var w = 'ouch ' + u.join(', ').replace(/, ([^,]*)$/, ' or $1'); if (u.length > 1) w = w.replace(/\b(the|an|a|your) /g, ''); return PH.wide() ? DICE.word(G.dice[T2.me()][T2.sel]) + ': t' + w : 'T' + w;
 };
 TN.info = function (rid) {   // what is this place? a small note beside it, gone with the next touch
   var r = REG[rid]; if (!r || DIR.cur) return false; var n = r.nat, p = n && G.pol[n], c = r.set && controller(G, rid), pts = VP[r.set] || 0, L = [], who = function (a) { return natsIn(a).map(function (q) { var u = a[q], w = []; if (u[0]) w.push(u[0] + ' foot'); if (u[1]) w.push(u[1] + ' armoured'); if (u[2]) w.push(u[2] + (q === 'pt' ? u[2] === 1 ? ' Wraith' : ' Wraiths' : u[2] === 1 ? ' leader' : ' leaders')); return NATIONS[q].short + ': ' + w.join(', '); }).join('. '); };
@@ -129,7 +129,7 @@ TN.aim = function (line) {
   rd = 'M' + F + 'L' + REG.wraithpass.x + ',' + REG.wraithpass.y + 'L' + KILN;
   var map = '<svg viewBox="0 0 ' + MAPW + ' ' + MAPH + '" aria-hidden="true"><path d="' + own.N + '" fill="#cfc3a0"/><path d="' + own.D + '" fill="#7f9fcf"/><path d="' + own.G + '" fill="#c98178"/><path d="' + rd + '" class="rd" stroke-width="' + 4 * s + '" stroke-dasharray="' + 2 * s + ' ' + 7 * s + '"/>' + pts + '<g class="k"><circle cx="' + F[0] + '" cy="' + F[1] + '" r="' + 9 * s + '"/><circle cx="' + KILN[0] + '" cy="' + KILN[1] + '" r="' + 12 * s + '" class="f"/></g></svg>';
   var li = function (k, a, b) { return '<li class="' + k + '"><i></i><span><b>' + a + '</b> ' + b + '</span></li>'; }, left = t.n - t.w, relic = li('k', 'The relic reaches the Furnace.', left + ' steps, from the gold dot to the fire.'), taint = li('t', 'Corruption reaches 12.', 'It rises when his hunt finds the relic.'), vp = function (sd) { return li(sd === 'D' ? 'g' : 'd', VPWIN[sd] + ' points of cities.', 'A city is 1, a stronghold 2.'); };
-  T2.zoom('<div class="scard aimw"><h3>You are the ' + (D ? 'Empire' : 'Night Court') + '</h3>' + (line ? '<p>' + T2.esc(line) + '</p>' : '') + '<div class="aimg"><div class="aimap">' + map + '</div><div><h4>You win with one of these</h4><ul>' + (D ? relic + vp('D') : taint.replace('his hunt finds', 'your hunt finds') + vp('G')) + '</ul><h4 class="bad">He wins with one of these</h4><ul>' + (D ? taint + vp('G') : relic + vp('D')) + '</ul></div></div><button type="button" class="phdo" id="warGo">Begin</button></div>', null);
+  T2.zoom('<div class="scard aimw"><h3>You are the ' + (D ? 'Empire' : 'Night Court') + '</h3>' + (line ? '<p>' + T2.esc(line) + '</p>' : '') + '<div class="aimg"><div class="aimap">' + map + '</div><div><h4>Win with one of these</h4><ul>' + (D ? relic + vp('D') : taint.replace('his hunt finds', 'your hunt finds') + vp('G')) + '</ul><h4 class="bad">He wins with one of these</h4><ul>' + (D ? taint + vp('G') : relic + vp('D')) + '</ul></div></div><button type="button" class="phdo" id="warGo">Begin</button></div>', null);
   document.getElementById('warGo').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); };
 };
 // ---------------------------------------------------------------- the six phases of a round, always on the table

@@ -57,7 +57,7 @@ function placeWhy(q,x,y,h){const F=q&&q.free;if(!F||![x,y,h].every(Number.isFini
   const by=F.near&&(d=>d<=2*RANGE)(baseDist({x,y,h},F.b,ship(F.near),B(ship(F.near))));// a pilot who lets friends start near its own ship
   const P=corners({x,y,h},F.b),inZ=z=>P.every(c=>c.x>=z[0]-1e-6&&c.y>=z[1]-1e-6&&c.x<=z[2]+1e-6&&c.y<=z[3]+1e-6);
   const over=z=>F.b>60&&(z[1]<1||z[3]>MAT-1)&&inZ([0,0,MATX,MAT])&&P.some(c=>z[1]<1?c.y<3:c.y>MAT-3);// a turned large base may stick out of the band when it stands right at its own edge
-  if(!F.zones.some(z=>inZ(z)||over(z))&&!((free||by)&&inZ([0,0,MATX,MAT])))return F.roam?'Too close to an enemy':'Outside your start zone';
+  if(!F.zones.some(z=>inZ(z)||over(z))&&!((free||by)&&inZ([0,0,MATX,MAT])))return F.roam?'Too close to an enemy':'Drag it back into your start zone';
   if(alive().some(o=>o.id!==F.id&&!o.flags.unplaced&&polyOverlap(P,corners(o,B(o)))))return 'On top of another ship';
   const on=G.rocks.find(o=>polyOverlap(P,rockPoly(o)));return on?'On top of '+(on.wreck?'the wreck':'an asteroid'):''}
 function askShip(side,key,title,text,ids,none,fn){const opts=ids.map(id=>({k:id,l:ship(id).name,p:{x:ship(id).x,y:ship(id).y,h:ship(id).h},b:B(ship(id))}));if(none)opts.push({k:'-',l:none});return ask(side,key,title,text,opts,a=>fn(a==='-'?null:ship(a)))}

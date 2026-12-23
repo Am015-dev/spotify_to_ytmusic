@@ -181,7 +181,7 @@ html body.t2 #t2bt { transform: none; z-index: 5; } html body.t2 #t2bt .btray { 
 /* windows: opaque, they scroll, the X never covers a word */
 html body.gwp #t2zoom { background: rgba(10, 5, 2, .72) !important; } html body.gwp #t2zoom .zc { width: min(340px, 88vw); animation: none; opacity: 1; }
 #t2zoom .zc .phdo { display: block; width: 100%; margin-top: 12px; font: 700 18px/1 'Alegreya Sans', sans-serif; }
-html body.gwp #t2zoom .zx { top: calc(8px + var(--sat, 0px)) !important; }
+html body.gwp #t2zoom.phfull .zx { top: calc(8px + var(--sat, 0px)) !important; } html body.gwp #t2zoom:not(.phfull) .zx { top: auto !important; bottom: calc(10px + var(--sab, 0px)); right: calc(50% - 24px); } html body.gwp #t2zoom:not(.phfull) { padding-bottom: calc(68px + var(--sab, 0px)); }   /* under the window, near the hand that opened it */
 #t2zoom.phfull { padding: 0; background: #f6ead0 !important; place-items: stretch; } html body.gwp #t2zoom.phfull .zc { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; background: #f6ead0; overflow-y: auto; touch-action: pan-y; }
 .scard.phwar { min-height: 100%; max-width: 600px; margin: 0 auto; box-sizing: border-box; padding: calc(18px + var(--sat, 0px)) 18px calc(28px + var(--sab, 0px)); border: 0; border-radius: 0; background: #f6ead0; font-size: 16px; }
 .phwar h2 { margin: 0 60px 4px 0; font: 700 26px/1.2 'IM Fell English SC', serif; } .phwar section { margin-top: 20px; } .phwar h3 { margin: 0 0 6px; font: 700 20px/1.2 'IM Fell English SC', serif; color: #5a3a14; } .phwar p { margin: 0 0 8px; } .phwar ul { margin: 4px 0; }
@@ -344,3 +344,11 @@ html body.gwp #t2tray .t2d.gvd { box-shadow: 0 0 0 3px #7a4fb0, 0 3px 0 #4a2a78 
   html body.gwp.dkfull #phSheet:has(#dkSide:not([hidden]) [data-h=wait]) #twActs.lone { right: 160px; } html body.gwp.dkfull #phSheet:has(#dkSide:not([hidden]) [data-h=wait]):has(#twActs.lone) #t2mat { padding-right: 252px; }
   html body.gwp.dkfull #phSheet:has(#dkPhase .seats) #twActs.lone { top: 54px; }
 }
+/* what he did, beside the place; and the question beside the army I chose */
+#dkDid, #dkWhere { position: absolute; z-index: 6; padding: 6px 12px; border-radius: 3px; background: #f6ead0; color: #24180e; box-shadow: 2px 4px 7px rgba(20, 8, 30, .5); font: 700 16px/1.25 var(--ui); white-space: nowrap; pointer-events: none; } #dkWhere button { min-height: 36px; margin: 0 -6px 0 10px; padding: 0 12px; border: 1px solid #a87b3e; border-radius: 2px; background: #3a2110; color: #fff3d2; font: 700 16px/1 var(--ui); cursor: pointer; pointer-events: auto; } #dkWhere button:focus-visible { outline: 3px solid #1f4f9a; } #dkDid { background: #8e1b1b; color: #fff3d2; } :is(#dkDid, #dkWhere)[hidden], body.scr-on :is(#dkDid, #dkWhere), body:has(#t2zoom) :is(#dkDid, #dkWhere) { display: none; }
+#gwK path.did { stroke: #8e1b1b; stroke-dasharray: none; } #gwK path.didtip { fill: #8e1b1b; stroke: none; }
+.trin { flex: 1 0 100%; } .trin #dkTroop { flex-wrap: wrap; gap: 4px; }
+@media (orientation: portrait) { html body.gwp #t2zoom:not(.phfull) { place-items: end center; } html body.dkfull.trow #phSheet > #twActs { order: 1; } html body.dkfull.trow #phSheet > #dkTroop { order: 2; } }
+/* the line keeps its place when no dice lie to its left */
+@media (orientation: landscape) and (min-height: 561px) { html body.gwp.dkfull #phSheet { grid-template-columns: minmax(200px, auto) minmax(0, 1fr) auto; } }
+@media (orientation: landscape) and (min-width: 1701px) { html body.gwp.dkfull #phSheet { grid-template-columns: minmax(276px, auto) minmax(0, 1fr) auto; } }

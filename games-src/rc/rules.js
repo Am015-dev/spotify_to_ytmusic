@@ -242,6 +242,37 @@ const PAGES=[
   ['line','<b>Search for animals</b> on land with animal signs: one more card for the hunt, once on each land.'],
   ['line','Rain every day, animals from day 3, a storm every night from day 6. Book cards: everybody loses 1 determination. There is a morning card on day 1 too.'],
   ['line','After a won first island you can go on with the same castaways. The storm takes half of your tools, and more points give a better start.']]),
+ scen('survey3','The Open Sea',[
+  ['example',goal('survey3'),'Survey Ship, third part. 12 days at sea. The goal is ours.'],
+  ['line','Every night the ship sails <b>1 place</b>, the way it looks. Turning it is an explore job. Take <b>5 soundings</b> at shoals (only the Naturalist can), then reach the harbour.'],
+  ['line','Every day two dice break <b>two parts</b> of the ship, from I to V. One more after V, and the ship is lost.'],
+  ['table',[['At damage V',''],['Mast','no sailing'],['Cabin','morale -2, once'],['Cannons','no hunting'],['Rudder','no turning'],['Main hold','1 barrel lost each morning'],['Fore hold','1 chest set lost each morning']]]]),
+ scen('survey3b','Life on board',[
+  ['line','<b>Repair</b>: a build job, one step better. From IV it costs 1 wood, from V 2 wood. A part repaired before: a good throw must be thrown again.'],
+  ['line','<b>What we meet</b> happens in the morning. Bad things can be stopped by one of us for 2 determination, or cleared away the day before.'],
+  ['line','<b>Fights</b>: three dice, our weapon stops that many wounds, then it loses 1.'],
+  ['line','<b>Sea tools</b> work once, then hang loose and do harm every morning until a pawn stows them.'],
+  ['line','1 food comes in each morning. Nothing spoils. Of a morning card only the sign counts.']]),
+ scen('survey4','The Neighbours',[
+  ['example',goal('survey4'),'Survey Ship, fourth island. 10 days. The goal is ours.'],
+  ['line','On the evening of day 10 we need <b>3 culture points for each tribe</b> and 1 secret. Two tribes live here, three or four with as many castaways.'],
+  ['table',[['Mood','At night, on our land or next to it'],['0 to 1','palisade -1, everybody loses 1 determination'],['2 to 3','everybody loses 1 determination'],['4 to 6','nothing'],['7 to 8','1 culture point'],['9 to 10','1 culture point and the secret']]]]),
+ scen('survey4b','Friends and gifts',[
+  ['line','Every morning each tribe moves one land on. Over the edge it comes back at the other side.'],
+  ['line','<b>Invite</b>: 1 pawn, and we own what they want. They come to our land, mood +1. <b>Ask for a secret</b> from mood 7 on: an explore job.'],
+  ['line','<b>At night</b> we may give each tribe near us 1 of what it wants: mood +1. Finds can be traded for tools, up to 3.'],
+  ['line','<b>Talk It Over</b> (skill of the Naturalist): all of us pay determination, 2 ideas are drawn, 1 stays.'],
+  ['line','Book cards: every mood -1. The animal die makes the nearest tribe angry.']]),
+ scen('survey5','The Fever',[
+  ['example',goal('survey5'),'Survey Ship, fifth island. 8 days. The goal is ours.'],
+  ['line','On the evening of day 8 the collection must be worth <b>12 points</b>. Only the Naturalist can care for it.'],
+  ['table',[['Job','Cost','Points'],['Feed a plant','1 food','2, then 5'],['Heal an animal','1 herb','2, then 5'],['Mend a chest set','1 wood','4'],['Fossils','a throw','hills 2, mountains 1']]],
+  ['line','From day 4 a plant nobody has fed dies every evening, from day 5 an animal too.']]),
+ scen('survey5b','Fever, herbs and the beach',[
+  ['line','Every evening a die: 1 pawn less, morale -1, all lose 1 life, a rain cloud, 1 food lost, or an old disease. <b>1 herb</b> stops it. Herbs grow on plains.'],
+  ['line','<b>Diseases</b> lie among the morning cards. They hit the first castaway at once, then another card comes.'],
+  ['line','<b>Beach cards</b>: 1 pawn turns 2 of 9. A pair is ours: wood, food, herbs or determination. One is a crab.'],
+  ['line','We start sick: 4 life lost, morale below 0. We have Knife, Rope, Pot and a few helpers for one job each.']]),
  {id:'mystery',title:'Mystery cards',blocks:[
   ['line','A search says what counts: treasures, traps or creatures. Other cards are put aside and do not count.'],
   ['step','Turn cards until one counts. A trap or creature strikes at once.'],

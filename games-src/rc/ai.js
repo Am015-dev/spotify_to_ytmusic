@@ -101,7 +101,7 @@ function aiCandidates(st){const o=[];const ex=explored();const np=living().lengt
   // hunting
   if(G.hunt.length){const short=Math.max(0,4-G.weapon);add('hunt',null,AIW.hunt-short*AIW.huntw+(G.res.fur<2?1:0))}
   // scenario actions
-  for(const k in SPECS()){const v={temple:6,ada:18,reclaim:1.5}[k]||(SPEC(k).worth?SPEC(k).worth():3);add('special',k,v)}
+  for(const k in SPECS()){const v={temple:6,ada:18,reclaim:1.5}[k]||(SPEC(k).worth?SPEC(k).worth():3);add('special',k,v,SPEC(k).nat&&natC()?{owner:natC().i}:undefined)}
   if(G.kept.m_tmap)add('tmap',null,4);
   return o}
 // Marooned: wood a day that the signal pile still needs beyond what the camp makes

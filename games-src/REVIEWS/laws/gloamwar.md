@@ -1,67 +1,45 @@
-# gloamwar: laws 1 to 3, measured (scripts/measure-laws.js, 2026-12-23 02:06 UTC)
+# gloamwar: laws 1 to 3, measured (scripts/measure-laws.js, 2026-12-23 07:57 UTC)
 
 Played: Play the full war (you are the Empire, rival on Easy). The numbers stand in laws.json; the faults, most frequent first:
 
 ## laptop
 
-- Law 1: 35 touches, 62 distances, median 731 px (at most 350), 32 far (over 700 px), longest 2166 px.
-  - 2 x line to touch: "Envoy: touch the relic, an army or a hero" to lit "Dendropolis"
-  - 2 x touch to touch: "Envoy: touch the relic, an army or a hero" to lit "Dendropolis"
-  - 1 x line to touch: "You are the Empire # # # # # # # # # # You win with one of t" to go "Close"
-  - 1 x touch to touch: "Turn #: roll your dice" to go "Roll your dice The relic stays"
-  - 1 x touch to touch: "From Dendropolis: tap where to march" to go "Put it back"
-  - 1 x line to touch: "Envoy: touch the relic, an army or a hero" to lit "Lychnia"
-  - 1 x touch to touch: "Envoy: touch the relic, an army or a hero" to lit "Lychnia"
-  - 1 x touch to touch: "Envoy: touch the relic, an army or a hero" to lit "Envoy die"
-- Law 2: 35 waits, 5 silent.
-  - 1 x no instruction: "You are the Empire # # # # # # # # # # You win with one of these The relic reach"
-  - 1 x the line left its place (#,#, usually #,#): "Turn #: roll your dice"
-  - 1 x no instruction: "The lamp turns this die into:"
-  - 1 x no instruction: "The lamp turns your weakest die into:"
-  - 1 x no line
+- Law 1: 35 touches, 60 distances, median 372 px (at most 350), 12 far (over 700 px), longest 1428 px.
+  - 1 x line to touch: "Any: touch relic, army, nation or hero" to lit "Pontika"
+  - 1 x touch to touch: "From Pontika: tap where to march" to lit "Levy die"
+  - 1 x touch to touch: "Turn this die into:" to go "The Lamp of Lychnia Can also k"
+  - 1 x line to touch: "Levy: touch a nation" to lit "Dytika"
+  - 1 x line to touch: "Any: touch relic, army, nation or hero" to lit "Porthmos"
+  - 1 x touch to touch: "Any: touch relic, army, nation or hero" to lit "Porthmos"
+  - 1 x line to touch: "From Porthmos: tap where to march" to lit "Orichal"
+  - 1 x touch to touch: "One more army may march with this die" to lit "Akanthi"
+- Law 2: 35 waits, 0 silent.
 
 ## phone
 
-- Law 1: 35 touches, 57 distances, median 130 px (at most 181), 7 far (over 362 px), longest 451 px.
-  - 2 x line to touch: "Your heroes The strongest guides the relic. A hero can fall " to go "Close"
-  - 1 x touch to touch: "Who leaves the relic? Touch Send beside a hero. Then you tap" to go "Send"
-  - 1 x touch to touch: "Your cards" to go "Draw a hero card"
-  - 1 x line to touch: "Your cards" to go "The Prayer Rope Can play now"
-  - 1 x line to touch: "Track Corruption The relic carries # of # corruption. At # t" to go "Close"
-  - 1 x line to touch: "Track Furnace Road The relic has walked # of # steps. Walk i" to go "Close"
-- Law 2: 44 waits, 21 silent.
-  - 9 x no instruction: "Decree: cards"
-  - 2 x no instruction: "Levy: nation, cards"
-  - 2 x no instruction: "Your cards"
-  - 1 x no instruction: "You are the Empire # # # # # # # # # # You win with one of these The relic reach"
-  - 1 x no instruction: "Envoy: relic, army, hero, cards"
-  - 1 x no instruction: "The lamp turns this die into:"
-  - 1 x no instruction: "The lamp turns your weakest die into:"
-  - 1 x no instruction: "Character card The Prayer Rope Put aside the tile Prayer rope (#). It joins the "
-- Nothing offered worked any more, the tool searched the other buttons 9 times: 8 x at "Your move: pick a die, 1 left", 1 x at "no line"
-
-## Law 3
-
-- 40 games each: random wins 0 % on Normal (under 10), 0 % on Easy (under 20), always the hint wins 47.5 % on Normal (under 60). One legal move only: 4 % of 4925 decisions (under 25).
+- Law 1: 35 touches, 58 distances, median 191 px (at most 181), 8 far (over 362 px, 2 of them because the screen scrolled), longest 443 px.
+  - 2 x line to touch: "Touch a card to read it" to go "Draw a hero card"
+  - 2 x touch to touch: "The nations' road to war Only a nation at war can attack, ra" to go "Call"
+  - 1 x touch to touch (scrolled): "Turn your weakest die into:" to go "The Lamp of Argyra Can also pu"
+  - 1 x touch to touch: "Touch army, nation or cards" to lit "Lychnia"
+  - 1 x touch to touch: "Muster card Men of the Ruins Raise # Anatol unit and # strat" to go "Play it with the Legion die"
+  - 1 x touch to touch (scrolled): "Touch army, nation or cards" to lit "# of # at war"
+- Law 2: 38 waits, 0 silent.
+- Nothing offered worked any more, the tool searched the other buttons 1 times: 1 x at "Your move: pick a die, 1 left"
+- Touches that changed nothing: 1 x go "The Lamp of Kosmas Has no other use", 1 x go "A cataphract Armoured, takes 2 hits"
 
 ## Pictures for the blind test (a stranger says what to do next; the key is here, do not show it)
 
-- 01.jpg: laptop touch 1: "You are the Empire 1 2 2 2 2 2 1 2 2 2 You win with one of these The relic reaches the Furnace. 15 steps, from the gold dot to the fire. 4 p"
+- 01.jpg: laptop touch 1: "Who sets out? Each hero has two forms. Not sure? Let them set out as they are. Kosmas As before After you play a card with a Decree die, dra"
 - 02.jpg: not my move: "Your dice. They stay here until you use them"
-- 03.jpg: not my move: "Night Court rolled. Two dice hunt your relic"
+- 03.jpg: not my move: "Night Court rolled. Three dice hunt your relic"
 - 04.jpg: laptop touch 2: "Turn 1: roll your dice"
 - 05.jpg: laptop touch 3: "Your move: pick a die, 4 left"
-- 06.jpg: laptop touch 4: "Envoy: touch the relic, an army or a hero"
-- 07.jpg: phone touch 4: "Decree: cards"
-- 08.jpg: laptop touch 6: "From Dendropolis: tap where to march"
-- 09.jpg: phone touch 6: "Envoy: relic, army, hero, cards"
-- 10.jpg: phone touch 8: "Kosmas leaves the relic. Tap where to"
+- 06.jpg: laptop touch 4: "Decree: touch your cards"
+- 07.jpg: phone touch 4: "Touch army, nation or cards"
+- 08.jpg: laptop touch 5: "Any: touch relic, army, nation or hero"
+- 09.jpg: laptop touch 6: "From Diavata: tap where to march"
+- 10.jpg: laptop touch 8: "From Pontika: tap where to march"
 
-- silent-1.jpg: laptop touch 1: no instruction: "You are the Empire 1 2 2 2 2 2 1 2 2 2 You win with one of these The relic reach"
-- silent-2.jpg: laptop touch 2: the line left its place (135,1007, usually 489,1007): "Turn 1: roll your dice"
-- silent-3.jpg: laptop touch 10: no instruction: "The lamp turns this die into:"
-- silent-4.jpg: laptop touch 17: no instruction: "The lamp turns your weakest die into:"
-- silent-5.jpg: laptop touch 22: no line
-- silent-6.jpg: phone touch 4: no instruction: "Decree: cards"
 
 Eye path of the worst move: ../laws/gloamwar-eye.jpg (blue = the line, black = my touch, red = too far)

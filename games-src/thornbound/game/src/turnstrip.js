@@ -38,7 +38,9 @@ html.desk #tbturn .tbt-again{width:auto;padding:0 12px;font-size:16px}
 #tbturn.voice{background:#2a1838}
 #tbturn.pulse .tbt-chip{animation:tbtp .45s ease-out}
 @keyframes tbtp{0%{transform:scale(.8);opacity:.3}100%{transform:scale(1);opacity:1}}
-html:not(.bf-w) .gx-main{grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"rv" "tb" "bd" "dk"!important}
+#tbturn .tbt-sub{display:block;font-weight:500;font-size:.86em;color:#d9c8a2}
+/* the line stands between the board and the hand, beside the buttons that answer it */
+html:not(.bf-w) .gx-main{grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-areas:"rv" "bd" "tb" "dk"!important}
 html.bf-w .gx-main{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"bd rv" "bd tb" "bd dk"!important}
 html:not(.bf-w) #board{margin-bottom:0!important}
 body:has(.gxh-bub.on) #tbturn:not(.voice) .tbt-line{display:none}
@@ -70,8 +72,8 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
   else if(G.over){key='over';html='<span class="tbt-chip">Game over</span><span class="tbt-line">The last round is done.</span>'}
   else if(G.q){const s=viewSeatForQ();
     if(s!=null){const k=G.q.kind;const ask=(ST().ask||{});const mph=(k==='menu'||G.q.t==='menu')?menuPhase(G.q):'';key='me'+k+(G.q.t||'')+mph+(UI.autCard!=null?'c':'');const line=mph?(UI.autCard!=null&&ask.menuAutumnCard?ask.menuAutumnCard:(ask['menu'+mph]||ask.menu)):ask[k];
-      const bn=k==='bidRes'?bidNote():null;const t=bn?bn.why+': your '+bn.pr+' is '+bn.v+'. Take or keep.':(typeof line==='function'?line():line)||(typeof promptText==='function'?(t0=>t0.replace(/[.!?…]+$/,'')+'.')(String(promptText(G.q,s)).trim()):'Make your move.');key+=t;html='<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(t,20)))+'</span>';
-      if(UI.hand!=null&&typeof cardLine==='function'){try{const ci=cinfo(UI.hand),tt=cardTitle(ci);key+='h'+UI.hand;html='<span class="tbt-chip">'+esc2(ci.strength)+'</span><span class="tbt-line"><b>'+esc2(tt)+'</b>: '+esc2(cardSay(UI.hand))+'</span><button class="tbt-info" data-tbinfo="'+UI.hand+'" type="button" aria-label="Full text of '+esc2(tt)+'">i</button>'}catch(x){}}}
+      const bn=k==='bidRes'?bidNote():null;const t=bn?bn.why+': your '+bn.pr+' is '+bn.v+'. Take or keep.':(typeof line==='function'?line():line)||(typeof promptText==='function'?(t0=>t0.replace(/[.!?…]+$/,'')+'.')(String(promptText(G.q,s)).trim()):'Make your move.');const [t1,t2]=String(t).split('\n');key+=t;const say=(a,b)=>'<span class="tbt-chip">Your turn</span><span class="tbt-line">'+jargon(esc2(eight(a,14)))+(b&&b.trim()?'<small class="tbt-sub">'+b+'</small>':'')+'</span>';html=say(t1,t2&&esc2(eight(t2,14)));
+      if(UI.hand!=null&&typeof cardLine==='function'){try{const ci=cinfo(UI.hand),tt=cardTitle(ci);key+='h'+UI.hand;const sd=typeof cardDriven==='function'&&cardDriven(UI.bf);html=say(k==='bid'?'Bid it: tap the lit spot.':sd?'Place it: tap a lit region.':t1,'<b>'+esc2(tt)+'</b>: '+esc2(cardSay(UI.hand)))+'<button class="tbt-info" data-tbinfo="'+UI.hand+'" type="button" aria-label="Full text of '+esc2(tt)+'">i</button>'}catch(x){}}}
     else{const w=whoActs();const a=w.ai[0];if(a!=null){if(UI._aiAt!==G.logN){UI._aiAt=G.logN;UI._aiT=Date.now();setTimeout(paint,600)}if(e.dataset.key&&Date.now()-UI._aiT<550)return;
       key='ai'+a;e.style.setProperty('--c',fcol(a));html='<span class="tbt-chip rv">'+esc2(shortName(a))+'</span><span class="tbt-line">'+esc2(shortName(a))+' is thinking\u2026</span><button class="tbt-skip2" data-tbskip type="button" aria-label="Skip the rest of the rivals\u2019 turn">Skip</button>'}
       else{key='w';html='<span class="tbt-chip wt">Wait</span><span class="tbt-line">Waiting for the other players.</span>'}}}
@@ -81,7 +83,7 @@ function paint(){const e=strip();if(!e)return;if(!G||!UI.started||UI.card&&UI.ca
   if(e.dataset.key!==key&&/^me/.test(key)&&UI.pop&&UI._popRival){try{closePop(true)}catch(x){}}   // an info card opened during the rival's turn must not cover your own move
   if(cls==='voice')e.removeAttribute('data-fa-skip');else e.setAttribute('data-fa-skip','');
   if(e.dataset.key!==key)UI._jgKey=key;
-  if(e.dataset.key!==key){e.dataset.key=key;e.className=cls+(cls==='voice'?' pulse':'');e.innerHTML=html;try{const ln=e.querySelector('.tbt-line');if(ln&&tbLineOver(ln))ln.classList.add('sm');if(ln&&tbLineOver(ln)){ln.classList.add('xs');e.classList.add('tbxs')}}catch(x){}try{document.documentElement.classList.toggle('tb-dim',!!(UI.bf&&(UI.bf.kind==='herald'||UI.bf.kind==='location')&&!UI.card))}catch(x){}}
+  if(e.dataset.key!==key){e.dataset.key=key;e.className=cls+(cls==='voice'?' pulse':'');e.innerHTML=html;document.documentElement.style.setProperty('--tbh',e.offsetHeight+'px');try{const ln=e.querySelector('.tbt-line');if(ln&&tbLineOver(ln))ln.classList.add('sm');if(ln&&tbLineOver(ln)){ln.classList.add('xs');e.classList.add('tbxs')}}catch(x){}try{document.documentElement.classList.toggle('tb-dim',!!(UI.bf&&(UI.bf.kind==='herald'||UI.bf.kind==='location')&&!UI.card))}catch(x){}}
   else{try{document.documentElement.classList.toggle('tb-dim',!!(UI.bf&&(UI.bf.kind==='herald'||UI.bf.kind==='location')&&!UI.card))}catch(x){}}}
 // the full text of the message on screen (news, clash, bids, round end): shown whole in the strip, timed by its length
 const one=t=>{t=String(t||'').trim();const m=t.match(/^.+?[.!?](?=\s|$)/);t=m?m[0]:t;

@@ -1,6 +1,6 @@
 {
  "slug": "thornbound",
- "commit": "aa6419a6",
+ "commit": "c470724d",
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -13,28 +13,67 @@
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 813,
-   "far": 32,
-   "worst": 1422,
-   "jumps": 48,
+   "median": 406,
+   "far": 3,
+   "worst": 880,
+   "jumps": 46,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 366,
-   "far": 23,
-   "worst": 567,
-   "jumps": 44,
+   "median": 163,
+   "far": 5,
+   "worst": 501,
+   "jumps": 46,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 29,
-  "right": 10,
-  "who": "a fresh reader who saw only the ten pictures (pictures of commit aa6419a6; 5 and 10 inferred from the glow)"
+  "silent": 0,
+  "right": 9,
+  "who": "a fresh reader who saw only the ten pictures; not counted: 07, a real choice (take a road card or keep my card)"
  },
  "emptyTouch": 48.6,
- "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+ "own": {
+  "commit": "aa6419a6",
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 10,
+   "hint": 57.5,
+   "empty": 8.1,
+   "decisions": 3828
+  },
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 813,
+    "far": 32,
+    "worst": 1422,
+    "jumps": 48,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 366,
+    "far": 23,
+    "worst": 567,
+    "jumps": 44,
+    "scrolled": 0
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 70,
+   "silent": 29,
+   "right": 10,
+   "who": "a fresh reader who saw only the ten pictures (pictures of commit aa6419a6; 5 and 10 inferred from the glow)"
+  },
+  "emptyTouch": 48.6,
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers"
+ }
 }
