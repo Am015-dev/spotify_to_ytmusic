@@ -38,7 +38,7 @@ const kcMoves=n=>{const s=viewSeatForQ();return s==null||UI.card||!G.q||G.q.t!==
 // a seat's place on the table: the cards it took lie open there. big = picture tiles (laptop, two players), else a small picture beside the words
 function placeHTML(s,big,K){const P=UI.V.pl[s],me=s===vs(),L=P.ks.filter(Boolean).map(T=>T.kc).concat(P.sup,xCards(s));
   const t=n=>{const on=me&&kcMoves(n).length,cls='mk'+(big?' big':'')+(on?' use':'')+(K&&K.kc.includes(n)?' nw':'');return '<button class="'+cls+'" data-a="kc" data-n="'+n+'" style="--fc:'+fcol(s)+'" aria-label="'+esc(TB.kingdomInfo(n).name)+': '+esc(kcShort(n))+(on?'. Tap to use it':'')+'"><span class="kt" style="background-image:url('+kcImg(n)+')"></span><span class="mt"><b>'+esc(TB.kingdomInfo(n).name)+'</b><span>'+esc(kcShort(n))+'</span></span></button>'};
-  return L.length?L.map(t).join(''):'<span class="mk0">'+(me?'Road cards you take lie here and work for you':'No road card yet')+'</span>'}
+  const xc=xChip(s);return L.length||xc?L.map(t).join('')+xc:'<span class="mk0">'+(me?'Road cards you take lie here and work for you':'No road card yet')+'</span>'}
 // phone: my place lies between the board and my hand; while the road lies there (bids) my cards show as small pictures on my plate
 const roadTime=()=>!!(G&&(G.q&&(G.q.kind==='bid'||G.q.kind==='bidRes')&&viewSeatForQ()!=null&&!UI.card||bidRoadHTML()));
 function renderMine(){const el=$('#mine');if(!el)return;const on=!!(G&&UI.V&&!UI.desk&&!UI.land&&vs()>=0&&!isPassing()&&!G.over),rt=on&&(roadTime()||innerHeight<620);document.documentElement.classList.toggle('tb-road',rt);el.hidden=!on||rt;
@@ -130,6 +130,7 @@ function cardPicker(s,mv){const ids=[...new Set(mv.filter(m=>m.id!=null).map(m=>
 function popRegion(r){const s=vs(),V=UI.V,q=G.q;let h='';
   h+='<p class="lc-r">Locations: <button class="lk" data-a="loc" data-l="'+2*r+'">'+esc(LOCN[LK(2*r)])+'</button> and <button class="lk" data-a="loc" data-l="'+(2*r+1)+'">'+esc(LOCN[LK(2*r+1)])+'</button></p>';
   if(V.sim&&V.sim.briar[r])h+='<p class="lc-h"><b>A Briar lies here:</b></p>'+briarThorns(V.sim).map(t=>'<p class="lc-x"><b>'+esc(t.nm)+'.</b> '+esc(t.txt)+'</p>').join('');
+  h+=xRegion(r);
   const ci=V.cord.indexOf(r);h+='<p class="lc-h">'+(ci>=0?'Clash marker '+['I','II','III'][ci]+(V.reg[r].done?' (resolved)':''):'Clash order not set yet')+'</p>';
   h+='<div class="rg">';for(const p of V.pl){const t=p.seat;const up=V.reg[r].up.filter(id=>ownerOf(id)===t),dn=V.reg[r].down.filter(id=>ownerOf(id)===t);const sp=p.supp.r[r]+p.supp.x[r];
     h+='<div class="rg-r" style="--fc:'+fcol(t)+'"><b>'+esc(shortName(t))+'</b><span class="rg-c">'+up.map(id=>'<span class="th">'+cardEl(id,40).outerHTML+'</span>').join('')+

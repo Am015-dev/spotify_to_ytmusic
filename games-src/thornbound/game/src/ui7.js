@@ -269,7 +269,7 @@ function soloSetSide(n,v){const L=soloOwn().filter(t=>parseInt(t,10)!==n);if(v!=
 function soloSurprise(){const N=[];for(let i=1;i<=30;i++)N.push(i);for(let i=N.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=N[i];N[i]=N[j];N[j]=x}soloSetOwn(N.slice(0,4).sort((a,b)=>a-b).map(n=>n+(Math.random()<.5?'a':'b')));soloSet('own')}
 // 2 or 3 players: the Bramble may sit down too, as one more rival or as the enemy of all (kept on this device)
 // ---- the first expansion: one switch for each finished part, all off at first, kept on this device
-const XDONE=['night','ferry','beasts','market'];
+const XDONE=['night','ferry','beasts','market','light'];
 function xOn(){try{return (localStorage.getItem('tb_x1')||'').split(',').filter(p=>XDONE.includes(p)&&!(p==='table'&&(sv.np<3||joinMode()!=='off')))}catch(e){return []}}
 function xOpts(){const L=xOn();if(!L.length||NET.on)return undefined;const o={};for(const p of L)o[p]=1;return o}
 function xLabel(){const n=xOn().length;return n&&!NET.on?' · '+(n===1?esc(TB.X1.PARTS.find(p=>p.id===xOn()[0]).nm):esc(TB.X1.NAME)+' ('+n+' parts)'):''}
