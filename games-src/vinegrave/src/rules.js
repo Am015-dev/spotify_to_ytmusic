@@ -117,7 +117,13 @@ const PAGES=[
   ['row',card('motorbike'),'More finds','21 items, 13 artifacts, 3 guardians, 5 ruins, 8 idols and 4 helpers join the stacks.'],
   ['row',()=>PIC.encBack(2),'[[enc|Encounters]]','Five new ruins make you draw one.'],
   ['row',()=>PIC.leader('reporter'),'[[leaders3|Reporter and tinkerer]]','Two more leaders, and two simple ones.'],
-  ['row',()=>PIC.temple(),'[[temples2|Two more climbs]]','Water stairs and root caves.']]},
+  ['row',()=>PIC.temple(),'[[temples2|Two more climbs]]','Water stairs and root caves.'],
+  ['row',card('patched-plane'),'[[tale|The second story]]','Six chapters alone against a crew.']]},
+ {id:'tale',title:'The second story',blocks:[
+  ['line','Each chapter has a <b>goal</b>. Miss it and you play again, or go on with −10 and a handicap.'],
+  ['line','<b>Three tasks</b> bring cards on top of your deck. Tasks and encounters bring signs for your paths; a gold ring there is a card for the next chapter.'],
+  ['line','Your score minus the crew\'s is the chapter score. Paths and total decide one of twelve endings.'],
+  ['line','You start rounds 1, 3 and 5. The chapter card beside your finds shows the goal, the tasks and the rules.']]},
  {id:'enc',title:'Encounters',blocks:[
   ['line','An encounter has two sides. Take the left one <b>now</b>, and the card is gone.'],
   ['line','Or <b>keep it</b>: it lies among your finds. With a bolt it is free, even at once. Without one it is your main action. Then it is gone.'],

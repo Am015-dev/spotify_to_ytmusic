@@ -1,0 +1,24 @@
+{
+ "box": "x12",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters.",
+ "cards": [
+  [
+   "exp-x12-barge",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A large slab-sided transport with wide shoulders, a stepped bridge tower at the back and two forward guns. Tan and olive hull, green engine glow."
+  ],
+  [
+   "exp-x12-jackal",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A small brawler with a snub nose, four short swept wings in an X and one fat engine. Tan and olive hull, green engine glow."
+  ],
+  [
+   "exp-x12-mule",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A blunt bomber with a big cab window, a round gun turret on its back and three fat engine drums on stub wings. Cream hull, orange trim."
+  ],
+  [
+   "exp-x12-bulwark",
+   "Painted science fiction starfighter in the same look as the other ship pictures of this game: side view, nose to the right, worn metal, glowing engine, plain dark navy background, no text, no letters. A heavy bomber of three armoured pods side by side between two thick bent end plates, bomb hatches below. Dark grey hull, red trim."
+  ]
+ ]
+}

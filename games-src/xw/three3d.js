@@ -301,7 +301,8 @@ const DESIGN={
     K.add('metal',cyl(.42,.42,.3,16),[-.1,.75,0],[0,0,PI/2]);K.add('hull',new THREE.SphereGeometry(.4,16,8,0,PI*2,0,PI/2),[-.1,.9,0]);K.pair('metal',()=>cyl(.06,.06,1.2,8),[.6,1.,.16]);
     K.pair('metal',()=>cyl(.1,.08,.9,10),[3.5,0,1.5]);for(let i=0;i<5;i++)K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,1.8]),K.add('metal',box(.12,.7,.1),[-.8-i*.45,0,-1.8]);
     for(const sd of [1,-1]){engine(K,[-3.45,0,.7*sd],.45);K.fx.push({k:'lamp',p:[2.6,.65,1.95*sd],c:0xff3040,blink:1,ph:sd})}}};
-const MODELS={};for(const k in DESIGN)MODELS[k]=c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
+const modelOf=k=>c=>{const K=new Kit();DESIGN[k](K);return K.build(facMats(c),c.eng)};
+const MODELS={};for(const k in DESIGN)MODELS[k]=modelOf(k);
 // ---- bases: glossy black plastic with a printed pilot token (name, skill, firing arc), a lit faction rim and a clear acrylic peg ----
 function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{};return canvasTex(512,512,(x,w,h)=>{
   const g=x.createRadialGradient(w/2,h/2,40,w/2,h/2,w*.75);g.addColorStop(0,'#1d2130');g.addColorStop(1,'#07080d');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -310,6 +311,7 @@ function tokenTex(s){const col=sideCol3(s.side).base;const P=PILOTS[s.pilot]||{}
   // firing arcs (the model faces +x): front 90 degree wedge, a turret gets a full ring, an auxiliary arc gets the rear wedge
   const arc=(SHIPS[s.type]||{}).arc;x.save();x.translate(w/2,h/2);x.fillStyle=col;x.globalAlpha=.22;x.beginPath();x.moveTo(0,0);x.lineTo(w/2,-h/2);x.lineTo(w/2,h/2);x.closePath();x.fill();
   if(arc==='A'){x.beginPath();x.moveTo(0,0);x.lineTo(-w/2,-h/2);x.lineTo(-w/2,h/2);x.closePath();x.fill()}x.globalAlpha=1;x.strokeStyle=col;x.lineWidth=6;
+  if(arc==='H')for(const sgn of [1,-1]){x.globalAlpha=.14;x.beginPath();x.moveTo(0,0);x.lineTo(w/2,sgn*h/2);x.lineTo(0,sgn*h/2);x.closePath();x.fill();x.globalAlpha=1;x.beginPath();x.moveTo(0,0);x.lineTo(0,sgn*(h/2-14));x.stroke()}
   for(const sgn of [1,-1]){x.beginPath();x.moveTo(0,0);x.lineTo(w/2-14,sgn*(h/2-14));x.stroke();if(arc==='A'){x.beginPath();x.moveTo(0,0);x.lineTo(-w/2+14,sgn*(h/2-14));x.stroke()}}
   if(arc==='T'){x.lineWidth=5;x.setLineDash([14,10]);x.beginPath();x.arc(0,0,w*.36,0,7);x.stroke();x.setLineDash([])}
   x.fillStyle='#fff';x.beginPath();x.moveTo(w/2-44,-20);x.lineTo(w/2-18,0);x.lineTo(w/2-44,20);x.fill();
@@ -331,11 +333,11 @@ function shieldMat(){return new THREE.ShaderMaterial({uniforms:{amp:{value:0},hi
     void main(){if(amp<.002)discard;float f=pow(1.-abs(dot(vN,vV)),2.2);float d=acos(clamp(dot(vL,normalize(hit)),-1.,1.));float wave=exp(-pow((d-(1.-amp)*2.4)*4.,2.))*amp;
       float h=1.-smoothstep(0.,.12,hex(vUv*vec2(28.,12.)));float spot=exp(-d*d*6.)*amp;
       float a=(f*.6+h*(.12+wave*1.3)*(.35+f)+spot*1.1+wave*.7)*amp;gl_FragColor=vec4(col*a*1.3,1.);\n#include <colorspace_fragment>\n}`})}
-function bombMesh(t){const g=new THREE.Group();const mine=t.k==='mine';const H=hullMaps();
+function bombMesh(t){const g=new THREE.Group();const mine=!['quake','plasma'].includes(t.k);const H=hullMaps();
   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:mine?0x3c424e:0x4a3022,roughness:.4,metalness:.85,normalMap:H.nor,emissive:mine?0x0a2440:0x401000,emissiveIntensity:.6}));core.position.y=.9;core.castShadow=true;g.add(core);
   for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.08,.14,.7,6),core.material);const d=new THREE.Vector3().setFromSphericalCoords(1,Math.acos(1-2*(i+.5)/6),i*2.4);sp.position.copy(d.clone().multiplyScalar(1.1)).add(new THREE.Vector3(0,.9,0));sp.lookAt(core.position.clone().add(d.multiplyScalar(3)));sp.rotateX(PI/2);g.add(sp)}
   const lamp=new THREE.Mesh(sphere(.25),new THREE.MeshBasicMaterial({color:new THREE.Color(mine?0x66ccff:0xff7733).multiplyScalar(3)}));lamp.position.y=1.9;g.add(lamp);
-  const l=glow(mine?0x66ccff:0xff7733,3.2,.8);l.position.y=1.9;g.add(l);g.userData.lamp=l;g.position.copy(W(t.x,t.y));g.userData.bomb=t.id;return g}
+  const l=glow(mine?0x66ccff:0xff7733,3.2,.8);l.position.y=1.9;g.add(l);g.userData.lamp=l;if(t.k==='clus')g.scale.setScalar(.7);if(t.k==='net'){const r=new THREE.Mesh(new THREE.TorusGeometry(1.5,.1,6,24).rotateX(PI/2),core.material);r.position.y=.5;g.add(r)}g.position.copy(W(t.x,t.y));g.userData.bomb=t.id;return g}
 // a cloaked ship: the same hull as clear, glowing glass (its own materials come back when it decloaks)
 function cloakLook(g,on){if(!!g.userData.cloak===!!on)return;g.userData.cloak=!!on;const M=V3.ghost=V3.ghost||new THREE.MeshBasicMaterial({color:0x7fd8ff,transparent:true,opacity:.2,depthWrite:false,blending:THREE.AdditiveBlending});
   g.userData.mdl.traverse(o=>{if(!o.isMesh||o.isSprite)return;if(on){if(!o.userData.mat0)o.userData.mat0=o.material;o.material=M;o.castShadow=false}else if(o.userData.mat0){o.material=o.userData.mat0;o.castShadow=true}})}
@@ -381,7 +383,7 @@ function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine
 // ---- sync the scene with G ----
 function sync3D(){if(!V3.on||!G)return;if(PH)PH.wake();
   const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
-    G.rocks.forEach((o,i)=>{const m=rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
+    G.rocks.forEach((o,i)=>{const m=o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
   for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
@@ -456,7 +458,7 @@ function outline(p,b,col,op){const c=corners(p,b);const grp=new THREE.Group();co
   grp.add(new THREE.Mesh(g,fm));const fill=new THREE.BufferGeometry().setFromPoints([0,1,2,0,2,3].map(i=>W(c[i].x,c[i].y,.4)));grp.add(new THREE.Mesh(fill,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op*.12,depthWrite:false,side:THREE.DoubleSide})));
   const f=fwd(p.h);const tip=W(p.x+f.x*S3(b)*6,p.y+f.y*S3(b)*6,.45);const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([W(cen.x,cen.y,.45),tip]),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op*.9}));grp.add(ln);return grp}
 function arcFan(s,arc,rmax,col){const g=new THREE.Group();const b=B(s);const mk=(r,span,h0)=>{const pts=[W(s.x,s.y,.3)];for(let i=0;i<=32;i++){const a=h0-span+i/32*span*2;const rr=r*RANGE+b/2/Math.max(.72,Math.cos(Math.min(Math.PI/4,Math.abs(normA(a-h0)))));pts.push(W(s.x+Math.cos(a)*rr,s.y+Math.sin(a)*rr,.3))}return pts};
-  const span=arc==='T'?Math.PI:Math.PI/4;
+  const span=arc==='T'?Math.PI:arc==='H'?Math.PI/2:Math.PI/4;
   for(let r=3;r>=1;r--){if(r>rmax)continue;const pts=mk(r,span,s.h);const v=[],uv=[];for(let i=1;i<pts.length-1;i++){v.push(pts[0].x,pts[0].y,pts[0].z,pts[i].x,pts[i].y,pts[i].z,pts[i+1].x,pts[i+1].y,pts[i+1].z);uv.push(0,0,1,0,1,0)}
     const shp=new THREE.BufferGeometry();shp.setAttribute('position',new THREE.Float32BufferAttribute(v,3));shp.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:.05+.05*(4-r)}},transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -580,7 +582,7 @@ function dieMesh(kind,face){const col=kind==='atk'?['#e1283c','#7a0a18','#fff4ea
 function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=true;if(V3.soft&&!V3.pinned)return;/* software GL: each readback blocks ~0.25 s and delays the first taps */
   // ship art for the pilot cards (one per model and faction colour set)
   V3.art={};const scam=new THREE.PerspectiveCamera(28,1,.1,80);scam.position.set(4.2,3.4,8.2);scam.lookAt(0,-.2,0);
-  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1])todo.push([t,col])}
+  const todo=[];for(const t in SHIPS){const T=SHIPS[t];for(const col of [0,1])todo.push([t,col]);if(Object.values(PILOTS).some(P=>P.ship===t&&P.fac===2))todo.push([t,2])}
   const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=(MODELS[T.model]||MODELS.lance)(FACCOL[col]);const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
       V3.art[t+':'+col]=portrait(m,scam,160)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}

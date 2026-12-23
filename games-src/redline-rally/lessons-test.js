@@ -135,7 +135,7 @@ async function run(b, W, H) {
   await ctx.close();
 }
 (async () => {
-  const stopB = budget(+(process.env.BUDGET || 110000), 'redline lessons test'); const b = await PW.chromium.launch();
+  const stopB = budget(+(process.env.BUDGET || 110000), 'redline lessons test'); const b = await PW.chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
   for (const [W, H] of SIZES) { const n = probs.length, t0 = Date.now(); await run(b, W, H).catch(e => probs.push(W + 'x' + H + ': CRASH ' + e.message.split('\n')[0])); console.log((probs.length === n ? 'PASS ' : 'FAIL ') + W + 'x' + H + ' ' + ((Date.now() - t0) / 1000).toFixed(1) + 's'); }
   await b.close(); probs.forEach(x => console.log('  ' + x)); process.exit(probs.length ? 1 : 0);
 })();

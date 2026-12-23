@@ -1434,23 +1434,39 @@
     {
      "what": "Rival boards (per map)",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x11: six boards; every board has seven tracks; spaces: one more step, rating, warmth, a sea ...",
+     "note": "the board of the first map was checked against a picture in the rule leaflet; the five others and the Zohra track come from one public card list",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Rival bonus cards",
      "published": 32,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 32,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x11: stones; the cupboard; one more idea; town in a hurry; friends; the listening post; the contest; its companies: every one plays 30 cards",
+     "note": "seven of the 32 are the same card for other maps: one card with a list per prize here",
+     "pic": {
+      "kind": "card",
+      "count": 26
+     }
     },
     {
      "what": "Rival company cards",
      "published": 46,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 46,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-more-test.js x11: its companies: every one starts, plays 30 cards and stays within the rules; some companies by numbers",
+     "pic": {
+      "kind": "card",
+      "count": 46
+     }
     }
    ],
    "rules": [
@@ -1458,36 +1474,43 @@
      "rule": "Solo goal and neutral opponent",
      "change": "a card-driven rival you must outscore",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: set-up: like a game for two, no 14 generations"
     },
     {
      "rule": "Rival turn",
      "change": "action deck from unbought cards and bonus cards; tag tracks, no card text, no production",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: it turns one card a turn; a project moves the track of each of its tags; no harvest for it"
     },
     {
      "rule": "End",
      "change": "loss at generation 20 (18 with openers); rival scores its mc at a falling rate",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: generation 20 (18 with head starts): you lose; credits for a point at the end; last gardens"
     },
     {
      "rule": "Difficulty",
      "change": "four levels",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: an event counts as a tag ... easy level; the easy level takes 5 off; hard: pays 8 for a goal; brutal: four projects",
+     "note": "a fifth level, Gentle, is ours: easy with one project less each generation"
     },
     {
      "rule": "With x3, x4, x5, x6, x7",
      "change": "each has set-up changes for the rival (rating 10 with the council, no government step with the sister planet)",
      "kind": "combination",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-more-test.js x11: sister planet; head starts; outposts; the council",
+     "note": "on the wide plain it uses the board of the first map (no board was published). You cannot take what lies in its outpost store"
     }
    ]
   }

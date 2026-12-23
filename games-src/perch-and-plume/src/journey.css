@@ -2,7 +2,7 @@
 .pp-story{--gxs-room:#2b2135;--gxs-cloth:#e9604c;--gxs-cloth2:#d24b3a;--gxs-paper:#fffdf6;--gxs-ink:#2b2135;--gxs-go:#ffcf3f;--gxs-go-ink:#2b2135;--gxs-mark:#e9604c;--gxs-mark-off:#e6dcc6;--gxs-font:var(--body);--gxs-round:18px}
 .pp-story .gxs-stage,.pp-story .gxs-label,.pp-story .gxs-go,.pp-story .gxs-skip{border:2.5px solid #2b2135}
 .pp-story .gxs-go,.pp-story .gxs-skip{border-radius:14px;font-weight:850}
-.pp-story .gxs-text{font-size:19px;line-height:1.35;font-weight:650}
+.pp-story .gxs-text{line-height:1.35;font-weight:650}
 .pp-story .gxs-name{font-weight:850}
 .pp-smudge{display:flex;gap:18px;align-items:center}
 .pp-smudge img{flex:0 0 40%;width:40%;background:#fff8e6;border:2.5px solid #2b2135;border-radius:14px}

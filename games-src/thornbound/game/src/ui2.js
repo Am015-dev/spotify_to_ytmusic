@@ -23,7 +23,7 @@ function buildMap(){const wrap=$('#mapwrap');if(!wrap)return;
   MAP.pan=document.createElementNS(NSS,'g');MAP.pan.setAttribute('class','tbx-pan');svg.insertBefore(MAP.pan,svg.querySelector('.tb-m-throne'));
   MAP.ov=document.createElementNS(NSS,'g');MAP.ov.setAttribute('class','tbx-ov');MAP.ov.setAttribute('pointer-events','none');svg.appendChild(MAP.ov);
   MAP.sg=document.createElementNS(NSS,'g');MAP.sg.setAttribute('class','tbx-selname');MAP.sg.setAttribute('pointer-events','none');svg.appendChild(MAP.sg);
-  svg.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('.tb-loc'))return;if(!G||!UI.started)return;const g=t.closest('[data-reg]');if(g){regionTap(+g.getAttribute('data-reg'));return}
+  svg.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('.tb-loc,.briar'))return;if(!G||!UI.started)return;const g=t.closest('[data-reg]');if(g){regionTap(+g.getAttribute('data-reg'));return}
     // a card redrawn under the finger loses its element: the spot on the board still counts
     const p=mapPt(e.clientX,e.clientY),r=p?REGBOX.findIndex(b=>p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h):-1;if(r>=0&&!t.closest('.tb-throne'))regionTap(r)});
   drawPanels();relayoutSlots();
@@ -117,6 +117,10 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
       f.push('<g transform="translate('+(500-REG[r].replace(/^The /,'').length*Math.max(38,fs)*.33-36)+' '+(LANE[r]+26)+')"><path d="M-26 -23H26V16L0 26L-26 16Z" fill="'+(cur?'#f0c860':done?'#5a5048':'#7c1b2c')+'" stroke="#3a1a0c" stroke-width="3"/><text y="'+Math.round(fs*.32)+'" text-anchor="middle" font-family="'+F+'" font-weight="700" font-size="'+fs+'" fill="'+(cur?'#2b1808':'#fff')+'">'+(ci+1)+'</text></g>')}
     for(let s=0;s<G.np;s++){const sp=V.pl[s].supp,cnt=sp.r[r]+sp.x[r];if(!cnt)continue;
       f.push('<g class="tbx-sup" data-seat="'+s+'" transform="translate('+Math.round(seatX(s)+(G.np>2?48:80))+' '+(cardY(r)+66)+')"><path d="'+PAWN+'" fill="'+fcol(s)+'" stroke="#fff3c4" stroke-width="5"/><text y="32" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#fff" font-family="'+F+'">'+cnt+'</text></g>')}}
+  // solo: a Briar beside the region's name (the Thorns work here), and the tier on the back of each face-down card of the Bramble (3 gold, 2 silver, 1 bronze pips)
+  if(V.sim)for(let r=0;r<3;r++){if(V.sim.briar[r])f.push('<g class="briar" data-a="rival" data-s="'+V.sim.s+'" pointer-events="all" transform="translate('+Math.round(500+REG[r].replace(/^The /,'').length*Math.max(38,fs)*.33+40)+' '+(LANE[r]+22)+')"><circle r="27" fill="#4e5f22" stroke="#fff3c4" stroke-width="4"/><path d="M-17 11C-7 -13 8 13 17 -11M-9 1L-14 -9M0 0L3 -13M8 2L12 13" fill="none" stroke="#f3eec4" stroke-width="5" stroke-linecap="round"/></g>');
+    const mineS=id=>ownerOf(id)===V.sim.s,t=V.reg[r].down.some(mineS)&&!V.reg[r].up.some(mineS)?V.sim.tiers.down[r][0]:0;
+    if(t)f.push('<g class="tier" transform="translate('+Math.round(seatX(V.sim.s))+' '+(cardY(r)+24)+')">'+Array.from({length:t},(_,i)=>'<circle cx="'+((i-(t-1)/2)*25)+'" r="11" fill="'+['','#c07a3a','#dfe3e6','#ffcf4a'][t]+'" stroke="#1f1408" stroke-width="4"/>').join('')+'</g>')}
   regionChips(f);
   // steady rings round what the rivals changed since my last move
   {const K=rivalMarks(),ring=(x,y,w,h,s,rx)=>{for(const [c,k] of [[fcol(s),9],['#fff3c4',16]])f.unshift('<rect class="tb-mark" pointer-events="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="none" stroke="'+c+'" stroke-width="'+k+'"/>')};
