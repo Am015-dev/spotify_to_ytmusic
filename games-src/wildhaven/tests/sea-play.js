@@ -4,7 +4,7 @@
 const STOP = process.env.STOP;
 const { chromium } = require('playwright'), path = require('path'), H = process.env.WH_PAGE || path.join(__dirname, '..', 'wildhaven.html'), pc = process.argv[2] === 'pc', out = process.argv[3], seed = +process.argv[4] || 5, tag = pc ? 'pc' : 'ph';
 (async () => {
-  const b = await chromium.launch(), c = await b.newContext({ viewport: pc ? { width: 2048, height: 1146 } : { width: 402, height: 724 }, isMobile: !pc, hasTouch: true }), p = await c.newPage(), er = []; p.on('pageerror', e => er.push(e.message)); p.setDefaultTimeout(5000);
+  const b = await chromium.launch(), c = await b.newContext({ viewport: pc ? { width: 2048, height: 1085 } : { width: 402, height: 724 }, isMobile: !pc, hasTouch: true }), p = await c.newPage(), er = []; p.on('pageerror', e => er.push(e.message)); p.setDefaultTimeout(5000);
   await p.addInitScript(() => { localStorage.setItem('wh-speed', 'instant'); });
   const read = async () => { await p.waitForSelector('.gxs-go', { timeout: 6000 }); if (out) { await p.waitForTimeout(500); await p.screenshot({ path: `${out}/${STOP}-stage-${tag}-${++reads}.png` }); } while (await p.$('.gxs-go')) { await p.tap('.gxs-go').catch(() => { }); await p.waitForTimeout(60); } }; let reads = 0;
   await p.goto('file://' + H);
@@ -12,9 +12,9 @@ const { chromium } = require('playwright'), path = require('path'), H = process.
     await p.waitForTimeout(500); await p.evaluate(([stop, lv]) => { const ch = {}; for (const c of WHJ.data().chapters) { if (c.id === stop) break; ch[c.id] = { beaten: true, stars: 2, tries: 1, losses: 0 }; } localStorage.setItem('gns-campaign-wildhaven', JSON.stringify({ v: 1, road: 1, level: lv, ch, unlocked: [], last: null })); GXC.load(); const l = WH.legal; WH.legal = G => WH_SCEN.filter(G, l(G)); }, [STOP, process.env.LV || 'easy']);
     await p.tap('#wh-journey'); await p.waitForTimeout(500); await p.tap('.gxj-call .gxj-go'); await p.waitForTimeout(300); if (out) await p.screenshot({ path: `${out}/${STOP}-card-${tag}.png` }); await p.tap('.gxj-row .gxj-go'); await read(); await p.waitForTimeout(500);
   } else {
-  await p.tap('#wh-start'); await p.waitForTimeout(300); await p.locator('.wh-seg[aria-label="Extra boxes"] button', { hasText: 'Sea Wing' }).tap(); if (out) await p.screenshot({ path: out + '/sea-new-' + tag + '.png' });
+  await p.tap('#wh-start'); await p.waitForTimeout(300); if (process.env.SETS === 'sea') { await p.locator('button', { hasText: 'Base box only' }).tap(); await p.locator('.wh-seg[aria-label="Extra boxes"] button', { hasText: 'Sea Wing' }).tap(); } if (out) await p.screenshot({ path: out + '/sea-new-' + tag + '.png' });
   await p.tap('#wh-qstart'); await p.waitForTimeout(600); if (!(await p.evaluate(() => WHP.game().sets.sea))) er.push('switch did nothing');
-  await p.evaluate(s => WHP.newGame({ rivals: 1, seed: s, level: 'normal', sets: { sea: 1 }, maps: ['A', 'A'], first: 0 }), seed); }
+  await p.evaluate(([s, sets]) => WHP.newGame({ rivals: 1, seed: s, level: 'normal', sets, maps: sets.maps ? ['K', 'L'] : ['A', 'A'], first: 0 }), [seed, process.env.SETS === 'sea' ? { sea: 1 } : { sea: 1, guests: 1, maps: 1 }]); }   // Play as it stands (all extras), or SETS=sea
   await p.waitForTimeout(300);
   let waitKey = '', waitT = Date.now(), taps = 0, helped = {}, t0 = Date.now(), n = 0, key = '', tries = 0, shot = 0, tanks = 0;
   while (Date.now() - t0 < +process.env.MS || 540000) {

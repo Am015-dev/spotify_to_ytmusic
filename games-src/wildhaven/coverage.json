@@ -1286,7 +1286,7 @@
    "id": "x1",
    "name": "Ravine Maps",
    "year": 2022,
-   "switch": "off by default",
+   "switch": "on by default: our two own maps are in the deal (New maps)",
    "items": [
     {
      "what": "Zoo map 9 (five lands)",
@@ -1356,7 +1356,7 @@
    "id": "x2",
    "name": "Sea Wing",
    "year": 2023,
-   "switch": "off by default",
+   "switch": "on by default (Sea Wing, our own design, finished as designed; the missing rows are published parts we do not copy, nobody meets them)",
    "items": [
     {
      "what": "Sea animal cards 529-554",
@@ -1766,7 +1766,7 @@
    "id": "x3",
    "name": "Five Plots",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "not built, not finished yet",
    "items": [
     {
      "what": "Zoo maps 11-14 and tournament map 15",
@@ -1846,7 +1846,7 @@
    "id": "x4",
    "name": "Guest Cards",
    "year": 2024,
-   "switch": "off by default",
+   "switch": "on by default (Guests)",
    "items": [
     {
      "what": "Promo petting animal",
@@ -1899,7 +1899,7 @@
    "id": "x5",
    "name": "Game Hall",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "on by default (Guests)",
    "items": [
     {
      "what": "Promo unique building tile and its card",
@@ -1926,7 +1926,7 @@
    "id": "x6",
    "name": "Redrawn Maps",
    "year": 2026,
-   "switch": "off by default",
+   "switch": "nothing public to build",
    "items": [
     {
      "what": "Rebalanced zoo maps printed with a 2026 accessory set",
