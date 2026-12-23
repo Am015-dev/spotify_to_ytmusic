@@ -1,0 +1,20 @@
+{
+ "box": "x1",
+ "ratio": "5:3",
+ "flow_aspect": "16:9",
+ "style": "Hand-painted storybook illustration for a calm survival board game, warm daylight, cream paper and sea green palette, dark brown ink outlines, soft watercolour shading, one clear subject, no text, no letters, no numbers.",
+ "cards": [
+  [
+   "exp-x1-survey3",
+   "Hand-painted storybook illustration for a calm survival board game, warm daylight, cream paper and sea green palette, dark brown ink outlines, soft watercolour shading, one clear subject, no text, no letters, no numbers. A small three-masted survey ship on the open sea among shoals and tiny islets, seen from above and behind."
+  ],
+  [
+   "exp-x1-survey4",
+   "Hand-painted storybook illustration for a calm survival board game, warm daylight, cream paper and sea green palette, dark brown ink outlines, soft watercolour shading, one clear subject, no text, no letters, no numbers. A friendly village of straw huts on a green island shore, people around a drum and a fire."
+  ],
+  [
+   "exp-x1-survey5",
+   "Hand-painted storybook illustration for a calm survival board game, warm daylight, cream paper and sea green palette, dark brown ink outlines, soft watercolour shading, one clear subject, no text, no letters, no numbers. A linen camp tent on a beach, a naturalist caring for plants in crates and a sleepy caged animal."
+  ]
+ ]
+}
