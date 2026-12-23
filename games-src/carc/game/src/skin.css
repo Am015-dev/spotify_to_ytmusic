@@ -540,5 +540,4 @@ html.sk .menu.mset .opt{color:#2a1608;background:#fbf3de;border:2px solid #b89a6
 @media(min-width:1024px) and (min-height:561px){#status,html.sk #status{bottom:calc(var(--hh,148px) + 16px)}html.sk #hand{min-height:148px}}
 #spotbar{position:absolute;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center}#spotbar:empty{display:none}
 #spotbar #hturn{flex-direction:row;width:auto;min-height:52px;padding:2px 12px 2px 4px}#spotbar #hturn .tarr{width:42px;height:42px}#spotbar #hturn .tarr svg{width:32px;height:32px}
-#spotbar #hplace,html.sk #spotbar #hskip{min-height:52px}
 body:has(#modal .scrim) #spotbar,body:has(#menu) #spotbar{visibility:hidden}

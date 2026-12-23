@@ -406,7 +406,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='pre')t=validMoves(sideToAct()).some(m=>m.act==='draw')?'Draw a tile, or tap a hole for your abbey.':'Place your abbey now, or pass.';
     else if(me&&G.step==='cart'){tn='Your cart';t='Tap where the cart goes on.'}
     else if(me&&G.step==='keep'){tn='Small town';t='Make it a keep, or score it.'}
-    else if(G.step==='gold'){tn='Gold';t='Put a second bar beside it.'}
+    else if(G.step==='gold'){tn='Gold';t='Put the second bar on a lit tile.'}
     else if(G.step==='land'){tn='Glider';t=`You flew ${G.cur.roll}. Choose where to land.`}
     else if(G.step==='sign'){tn='Field sign';t=!G.sq||G.sq.add==null?'Choose for all players.':G.sq.add===1?'Add a second follower beside one of yours.':'Take one of these home.';if(G.pl.filter(q=>q.human).length>1&&G.sq&&G.sq.ask&&G.sq.ask.length)tn=`Field sign: ${shortName(P(G.sq.ask[0]).i)}`}
     else if(me&&G.step==='flock'){tn='Your flock';t=`${flockSum(G.cur.p)} sheep. Draw again, or drive home?`}
