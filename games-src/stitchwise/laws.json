@@ -29,12 +29,12 @@
   "games": 200,
   "unfinished": 0,
   "normal": 1.5,
-  "easy": 4.5,
-  "hint": 56,
-  "empty": 27.5,
-  "decisions": 4264
+  "easy": 7,
+  "hint": 59.5,
+  "empty": 0,
+  "decisions": 3090
  },
- "commit": "0cbb3b3e",
+ "commit": "e068ea1b",
  "own": {
   "eye": {
    "laptop": {

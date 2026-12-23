@@ -15,7 +15,7 @@ Played: Play: the base game against one computer player on Normal, no extra box.
 
 ## Law 3
 
-- 200 games each: random wins 1.5 % on Normal (under 10), 4.5 % on Easy (under 20), always the hint wins 56 % on Normal (under 60). One legal move only: 27.5 % of 4264 decisions (under 25).
+- 200 games each: random wins 1.5 % on Normal (under 10), 7 % on Easy (under 20), always the hint wins 59.5 % on Normal (under 60). One legal move only: 0 % of 3090 decisions (under 25).
 
 ## Pictures for the blind test (a stranger says what to do next; the key is here, do not show it)
 
