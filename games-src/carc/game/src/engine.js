@@ -75,6 +75,7 @@ const SETN={
   cs:'Field signs',
   c2:'More field signs',
   go:'Gold',
+  lb:'Little buildings',
   };
 const GOODS=['wine','grain','cloth'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -99,6 +100,8 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
       sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
+  // little buildings (switch lb): G.bl maps a tile key to its buildings ('h','t','s'); each seat has floor(18/np) of them, dealt h,t,s,h,t,s...
+  if(ex.lb){G.bl={};const n=Math.floor(18/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
   if(G.rules&&G.rules.nochamp)for(const p of G.pl)p.sup.big=0;
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
    G.figTotal=G.pl.map(p=>Object.assign({},p.sup));
@@ -256,6 +259,8 @@ function figMoves(pi){const c=G.cur,p=P(pi),T=G.tiles[c.k],o=[{act:'skip'}];if(!
     if(mine&&s.ty==='F'&&p.sup.pig>0)o.push({act:'fig',k:'pig',l:i})});
   // the granary: at a corner of four placed tiles whose eight halves next to it are fields
   if(G.ex.ab&&!nf&&p.sup.brn>0)barnCorners(c.k).forEach(q=>o.push({act:'barn',x:q.x,y:q.y}));
+  // little buildings (switch lb): a house of one of the seat's buildings is the figure of the turn (see doHouse)
+  if(G.ex.lb)for(const b of ['h','t','s'])if(p.bld[b]>0)o.push({act:'house',b});
   if(G.wyr)wyrFigMoves(pi,T,o);
   if(G.tow)towFigMoves(pi,o);
   if(G.acr)acroFigMoves(pi,o);
@@ -278,6 +283,13 @@ function doEsc(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k==
 function doBack(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);
   sprGone(f);
   lg(`${p.nm}’s ${FIGN[f.k]} goes home for the festival.`,'big');fx('back',{p:c.p});sendHome([f]);finishTurn()}
+// little buildings (switch lb): the house takes the figure step; the building stays on the tile
+function doHouse(m){const c=G.cur,p=P(c.p);p.bld[m.b]--;(G.bl[c.k]=G.bl[c.k]||[]).push(m.b);c.figPlaced={k:'house'};
+  lg(`${p.nm} builds a ${m.b} house on the tile.`);fx('house',{k:c.k,b:m.b,p:c.p});finishTurn()}
+// the points of the buildings on these tiles: 1 each (h 2, t 3, s 1 with the rule bigbl)
+function houseSum(keys){if(!G.bl)return 0;const W=G.rules&&G.rules.bigbl?{h:2,t:3,s:1}:null;let n=0;for(const k of keys)for(const b of G.bl[k]||[])n+=W?W[b]:1;return n}
+// the tiles of a feature for its buildings: a town or road its tiles, a priory or garden the 3x3 square round it
+function houseKeys(F){if(F.ty==='M'||F.ty==='G'){const o=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)o.push(key(F.x+dx,F.y+dy));return o}return F.tiles}
 // a bridge over a field: the tile k gets the bridge kind on world axis a (0 north-south, 1 east-west)
 function canBridge(k,a){const T=G.tiles[k];if(!T||TT[T.t].br||isRiver(T.t))return false;if(acrOn(k).length)return false;const d=TT[T.t],la=(a-T.r+4)%2;
   if(!BRV[T.t+'~'+la]||d.e[la]!=='F'||d.e[la+2]!=='F')return false;
@@ -728,7 +740,9 @@ function complete(r){// a hamlet whose winner still has a keep may cover it inst
     if(win.length){const c=G.cur,T=[];for(let i=0;i<G.np;i++){const q=(c.p+i)%G.np;if(win.includes(q))T.push(q)}
       G.fd[r].done=1;(c.keepQ=c.keepQ||[]).push({r,win:T});return}}
   completeNow(r)}
-function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs),pts=featPoints(F,true);const c=G.cur;
+function completeNow(r){const F=G.fd[r];F.done=1;const fs=figsIn(r),win=majority(fs);let pts=featPoints(F,true);const c=G.cur;
+  // little buildings: the buildings on the feature's tiles add to a feature that pays (see houseKeys)
+  if(G.ex.lb&&pts>0&&win.length)pts+=houseSum(houseKeys(F));
   const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]=(G.stats.scored[cat+(F.cat?'+basilica':F.inn?'+tavern':'')]||0)+1;
   const what=F.ty==='C'?`town of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.pen?` and ${F.pen} banner${F.pen>1?'s':''}`:''}${F.cat?' with a basilica':''}`:F.ty==='R'?`road of ${F.tiles.length} tile${F.tiles.length>1?'s':''}${F.inn?' with a tavern':''}`:FEAT[F.ty];
   for(const w of win){P(w).score+=pts;P(w).sc[cat==='priory'?'priory':cat]+=pts}
@@ -756,7 +770,7 @@ function barnScore(c){const seen=new Set();
   for(const g of G.figs.slice()){if(g.k!=='brn')continue;const r=find(g.s);if(seen.has(r))continue;seen.add(r);
     const F=G.fd[r],fs=figsIn(r).filter(f=>f.k!=='brn');if(!fs.some(f=>isFol(f.k)))continue;
      const {n,q}=fieldCount(F),win=majority(fs),fresh=c.barn!=null&&find(c.barn)===r;
-    if(n&&win.length){const per={};for(const w of win){const hog=fs.some(f=>f.p===w&&f.k==='pig');per[w]=(fresh?3:1)*n+q+(hog?n:0)}
+     if(n&&win.length){const per={},hb=G.ex.lb?houseSum(F.tiles):0;for(const w of win){const hog=fs.some(f=>f.p===w&&f.k==='pig');per[w]=(fresh?3:1)*n+q+(hog?n:0)+hb}
       const vals=win.map(w=>per[w]),top=Math.max(...vals);
       for(const w of win){P(w).score+=per[w];P(w).sc.field+=per[w]}
       lg(`A granary on the field: ${win.map(w=>P(w).nm+' '+per[w]).join(', ')} points.`,'good');
@@ -783,8 +797,8 @@ function finalScores(){// returns {per player breakdown} without changing G
   // the showmaster on an open feature or field scores 2 per circus or acrobat tile round him, with or without the majority
   for(const r in G.fd){if(G.fd[r].done)continue;for(const f of figsIn(+r)){if(f.k!=='shw')continue;const pts=showPts(G.sk[f.s]);if(!pts)continue;add[f.p].extra+=pts;det.push({ty:'H',r:-1,pts,win:[f.p],k:'shw'})}}
   for(const r in G.fd){const F=G.fd[r];const root=+r;if(F.done)continue;const fs=figsIn(root);if(!fs.length)continue;const win=majority(fs);if(!win.length)continue;
-    if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={};for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
-    const pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
+         if(F.ty==='F'){const {n,q}=fieldCount(F);if(!n)continue;const ptsBy={},hb=G.ex.lb?houseSum(F.tiles):0;for(const w of win){const pig=fs.some(f=>f.p===w&&f.k==='pig');ptsBy[w]=n*(pig?4:3)+q+hb;add[w].field+=ptsBy[w]}det.push({ty:'F',r:root,n,win,ptsBy});continue}
+    let pts=featPoints(F,false);const cat=F.ty==='C'?'town':F.ty==='R'?'road':'priory';if(G.ex.lb&&pts>0)pts+=houseSum(houseKeys(F));for(const w of win)add[w][cat]+=pts;det.push({ty:F.ty,r:root,pts,win})}
   if(G.ex.tb)for(const g of GOODS){const top=Math.max(...G.pl.map(p=>p.goods[g]));if(top>0)for(const p of G.pl)if(p.goods[g]===top)add[p.i].goods+=10}
   // every granary scores 4 per finished town of its field for its owner (all granaries of one field each score)
   for(const g of G.figs){if(g.k!=='brn')continue;const r=find(g.s),F=G.fd[r];const {n,q}=fieldCount(F);if(!n)continue;const pts=4*n+q;add[g.p].field+=pts;det.push({ty:'B',r,n,pts,win:[g.p]})}
@@ -904,6 +918,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'bridge':doBridge(m);break;
     case 'esc':doEsc(m);break;
     case 'back':doBack(m);break;
+    case 'house':doHouse(m);break;
     case 'keep':doKeep(m);break;
     case 'flock':doFlock(m);break;
     case 'sign':doSign(m);break;
@@ -944,6 +959,8 @@ function checkInvariants(){const v=[];if(!G)return v;
   // (checked once the turn is scored: while a figure is chosen or the wyrm walks, a joined field may still hold farmers)
   if(G.ex.sp){const kp=G.pl.reduce((a,p)=>a+p.kee,0)+G.keeps.length;if(kp!==G.keepTotal)v.push(`keeps ${kp} != ${G.keepTotal}`)}
   if(G.ex.ab&&!['fig','wyrm','cap','keep','flock'].includes(G.step)){for(const f of G.figs)if(f.k==='brn'&&figsIn(find(f.s)).some(q=>isFol(q.k)))v.push('follower on a field with a granary')}
+  // little buildings: the buildings on the map and in the supplies make up floor(18/np) per seat
+  if(G.ex.lb){let n=0;for(const k in G.bl)n+=G.bl[k].length;for(const p of G.pl)n+=p.bld.h+p.bld.t+p.bld.s;if(n!==Math.floor(18/G.np)*G.np)v.push(`buildings ${n} != ${Math.floor(18/G.np)*G.np}`)}
   if(G.wyr&&G.wyr.at!=null&&G.step!=='wyrm'){for(const f of G.figs)if(f.k!=='brn'&&G.sk[f.s]===G.wyr.at&&!(G.cur&&G.cur.k===G.wyr.at&&G.step==='fig'))v.push('figure on the wyrm tile '+G.wyr.at)}
   // the acrobats: at most three per stack, only on open acrobat tiles
   if(G.acr)for(const k in G.acr){const L=G.acr[k];if(!L.length)continue;if(L.length>3)v.push('more than three acrobats on '+k);

@@ -361,6 +361,32 @@ function keepCam(){
   const F=G.fd[G.cur.keepQ[0].r];
   tweenView(frameCells(((F&&F.tiles)||[G.cur.k]).map(unkey),GLOWMIN(),CAMMAX()),400)}
 
+// ---------- field signs (switches cs and c2): a sign calls on the followers of its kind ----------
+function signAns(m){if(UI.moved||!myTurn('sign'))return;buzz(10);performMove(m,sideToAct());markSeen()}
+// the sign step: a glow on each spot where a follower may be added, or taken home (the big buttons are in the hand)
+function signSpots(){
+  xpClearSpots();
+  if(!G||!G.sq||G.sq.add==null||!myTurn('sign'))return;
+  const s=sideToAct();
+  for(const m of validMoves(s)){
+    if(m.act==='sadd'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Add one','Add a follower beside one of yours here',()=>signAns(m))}
+    else if(m.act==='stake'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('firework'),'Take home','Take this follower home',()=>signAns(m))}
+  }
+  placeOverlay()}
+// the big buttons: first the choice for all players, then 'No, thanks' while a seat may still add one
+function signHand(h){
+  h=h||$('#hand');if(!h)return;h.innerHTML='';
+  if(!G||!G.sq||!myTurn('sign'))return;
+  const mk=(id,txt,m)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='btn big';b.textContent=txt;b.addEventListener('click',()=>signAns(m));return b};
+  if(G.sq.add==null){h.appendChild(mk('hsign1','All may add one',{act:'sign',add:1}));h.appendChild(mk('hsign0','All take one home',{act:'sign',add:0}));return}
+  if(validMoves(sideToAct()).some(m=>m.act==='spass'))h.appendChild(mk('hspass','No, thanks',{act:'spass'}))}
+// the camera frames the sign tile and the tiles of the spots
+function signCam(){
+  if(!G||!G.sq||!myTurn('sign'))return;
+  const keys=new Set([G.cur.k]);
+  if(G.sq.add!=null)for(const m of validMoves(sideToAct()))if((m.act==='sadd'||m.act==='stake')&&m.s!=null&&G.sk[m.s]!=null)keys.add(G.sk[m.s]);
+  tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
+
 // ---------- the hills box (switch ex.hi): the shepherd's flock ----------
 // the sheep his field has brought in so far (f.sh holds one token per sheep; the wolf is 0)
 function flockSum(p){if(!G||!G.figs)return 0;let n=0;for(const f of G.figs)if(f.k==='shp'&&f.p===p)n+=(f.sh||[]).reduce((a,t)=>a+t,0);return n}
