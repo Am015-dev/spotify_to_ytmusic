@@ -614,23 +614,77 @@ function finishTurn(){if(secondFig())return;if(fleaDue())return;if(ferryDue())re
 // the bag: no fever tile among the first 17 draws (the river tiles are drawn first, so the bag top holds 17 minus them); the fever tiles are mixed into the rest
 function fevBag(main,nRiver){const fv=main.filter(t=>TT[t].fev),rest=shuffle(main.filter(t=>!TT[t].fev)),top=Math.max(0,17-nRiver);return rest.slice(0,top).concat(shuffle(fv.concat(rest.slice(top))))}
 function fevNew(){const c=G.cur;return !!(G.fv&&c&&c.k&&G.fv.src[c.k]!=null)}   // the fever tile laid this turn: no figure step, no flea, no shadow
-function fevLaid(k){const n=Object.keys(G.fv.src).length+1;G.fv.src[k]=n;lg(`A fever outbreak starts on “${TT[G.tiles[k].t].n}”.`,'bad')}
-// the flea tiles: each tile beside the active region (the outbreak tiles and the flea tiles joined to them), with no flea and no fever tile
-function fevCands(){const F=G.fv,reg=Object.keys(F.src),seen=new Set(reg),o=[];
-  for(let i=0;i<reg.length;i++){const [x,y]=unkey(reg[i]);for(let s=0;s<4;s++){const n=key(x+DX[s],y+DY[s]),T=G.tiles[n];if(!T||seen.has(n))continue;seen.add(n);
-    if(F.flea[n]){reg.push(n);continue}
-    if(!TT[T.t].fev)o.push({act:'flea',k:n})}}
+function fevLaid(k){const n=Object.keys(G.fv.src).length+1;G.fv.src[k]=n;lg(`A fever outbreak starts on “${TT[G.tiles[k].t].n}”.`,'bad');fevSettle()}
+// the fever regions: from each active outbreak (a src key not in off), the fever and flea tiles joined to it side by side (an over outbreak tile still joins).
+// Returns [{tiles,outs}]: outs = the active outbreaks of the region. Computed on each call, never stored; connection does not depend on off.
+function feverMap(){const F=G.fv,comps=[],seen=new Set();
+  for(const a of Object.keys(F.src)){if(F.off.includes(a)||seen.has(a))continue;
+    const tiles=[a],inR=new Set([a]);
+    for(let i=0;i<tiles.length;i++){const [x,y]=unkey(tiles[i]);for(let s=0;s<4;s++){const n=key(x+DX[s],y+DY[s]),T=G.tiles[n];if(!T||inR.has(n)||!(TT[T.t].fev||F.flea[n]))continue;inR.add(n);tiles.push(n)}}
+    const outs=tiles.filter(k=>F.src[k]!=null&&!F.off.includes(k));outs.forEach(k=>seen.add(k));comps.push({tiles,outs})}
+  return comps}
+// two or more active outbreaks in one region: all but the highest number are over at once (into off)
+function fevSettle(){for(const c of feverMap()){if(c.outs.length<2)continue;const by=c.outs.slice().sort((a,b)=>G.fv.src[b]-G.fv.src[a]);
+  for(const k of by.slice(1)){G.fv.off.push(k);lg(`The fever outbreak on “${TT[G.tiles[k].t].n}” is over.`,'good');fx('over',{k})}}}
+// no flea left in the supply: with two or more active outbreaks the lowest number is over (only when no flea is passive)
+function fevLowest(){const outs=feverMap().flatMap(c=>c.outs);if(outs.length<2)return;const k=outs.sort((a,b)=>G.fv.src[a]-G.fv.src[b])[0];
+  G.fv.off.push(k);lg(`The fever outbreak on “${TT[G.tiles[k].t].n}” is over.`,'good');fx('over',{k})}
+// a flea is passive when its tile is in no active region
+function passiveFleas(){const inR=new Set(feverMap().flatMap(c=>c.tiles));return Object.keys(G.fv.flea).filter(k=>!inR.has(k))}
+// the flea tiles: each tile beside an active region (fever and flea tiles of the region), with no flea and no fever tile
+function fevCands(){const o=[],seen=new Set();
+  for(const c of feverMap())for(const k of c.tiles){const [x,y]=unkey(k);for(let s=0;s<4;s++){const n=key(x+DX[s],y+DY[s]),T=G.tiles[n];if(!T||seen.has(n))continue;seen.add(n);
+    if(!G.fv.flea[n]&&!TT[T.t].fev)o.push({act:'flea',k:n})}}
   return o}
+// the moves of the flea step: a new flea from the supply; with none left, a passive flea moves to any tile beside an active region;
+// with all 18 fleas active in the last region, a flea whose removal keeps the others active moves the same way
+function fleaMoves(){if(G.fv.left>0)return fevCands();
+  const C=feverMap(),pas=passiveFleas();
+  if(pas.length)return pas.flatMap(from=>fevCands().map(m=>({act:'flea',k:m.k,from})));
+  if(C.length!==1||C[0].outs.length!==1)return [];
+  const o=[];for(const f of C[0].tiles){if(!G.fv.flea[f])continue;const saved=G.fv.flea[f];delete G.fv.flea[f];
+    const keep=passiveFleas().length===0;   // the removal leaves every flea active
+    const cand=keep?fevCands().filter(m=>m.k!==f):[];G.fv.flea[f]=saved;cand.forEach(m=>o.push({act:'flea',k:m.k,from:f}))}
+  return o}
+// once a turn, asked at the start of the flea step: the supply is empty, so the lowest active outbreak is over (the first time);
+// afterwards the next one ends only when no passive flea is left
 function fleaDue(){const c=G.cur;if(!G.fv||c.fleaDone||!c.k)return false;c.fleaDone=1;   // asked once a turn
-  if(G.fv.left<=0||fevNew()||!fevCands().length)return false;
+  fevSettle();
+  if(G.fv.left===0&&feverMap().flatMap(q=>q.outs).length>=2&&(!G.fv.dry||!passiveFleas().length)){G.fv.dry=1;fevLowest()}
+  if(fevNew()||!fleaMoves().length)return false;
   G.step='flea';lg(`${P(c.p).nm} must put a fever flea on a tile beside an outbreak.`,'bad');return true}
-function doFlea(m){const k=m.k,F=G.fv;F.flea[k]=1;F.left--;F.just=k;
+// a flea lands from the supply (from undefined) or moves from a passive flea tile m.from; the figures on the tile go home; then the regions settle again
+function doFlea(m){const k=m.k,F=G.fv;
+  if(m.from!=null){delete F.flea[m.from];lg(`A fever flea moves from “${TT[G.tiles[m.from].t].n}”.`,'bad')}else F.left--;
+  F.flea[k]=1;F.just=k;
   const fs=G.figs.filter(f=>G.sk[f.s]===k&&f.k!=='brn'),t=G.tow&&G.tow[k]&&G.tow[k].f,hit=G.spr&&G.spr.id&&fs.some(f=>f.s+f.k+f.p===G.spr.id);
-  lg(`A fever flea lands on “${TT[G.tiles[k].t].n}”.`,'bad');
+  lg(`A fever flea lands on “${TT[G.tiles[k].t].n}”.`,'bad');fx('flea',{k,home:fs.length});
   if(fs.length){lg(`The flea sends home the figures of ${[...new Set(fs.map(f=>P(f.p).nm))].join(', ')}.`,'bad');sendHome(fs);if(hit)G.spr.id=null}
   if(t){G.tow[k].f=null;P(t.p).sup[t.k]++;lg(`The flea sends the ${FIGN[t.k]} home from the tower top.`,'bad')}
   if(acrOn(k).length){for(const s of acrOn(k))P(s).sup.f++;G.acr[k]=[];lg('The flea sends the acrobats home.','bad')}
-  finishTurn()}
+  fevSettle();finishTurn()}
+// flight (switch pl, part 2): in step 'place', once a turn, one own follower may flee. Offered only for a follower on a tile with a side in common with a
+// flea tile or an active outbreak (shortcut: the book lets every follower flee; this only narrows the list). The way runs tile to tile inside the feature,
+// never into a tile with a flea or an active outbreak; a junction is not crossed (a tile's segments are never joined inside the tile).
+function fleeMoves(){const c=G.cur,bl=new Set(Object.keys(G.fv.flea));for(const C of feverMap())for(const k of C.outs)bl.add(k);
+  const near=k=>{const [x,y]=unkey(k);return [0,1,2,3].some(s=>bl.has(key(x+DX[s],y+DY[s])))};
+  const o=[];for(const f of G.figs){if(f.p!==c.p||!isFol(f.k))continue;const k=G.sk[f.s],T=G.tiles[k];if(!T||!near(k))continue;
+    const ty=TSEG[T.t][G.sl[f.s]].ty;if(!['C','R','F'].includes(ty)||G.fd[find(f.s)].done)continue;
+    for(const g of fleeReach(f.s,bl))if(G.sk[g]!==k)o.push({act:'flee',s:f.s,k:f.k,to:g})}
+  return o}
+// the segments reached from segment g0 across its sides, inside its feature (same root), not entering a tile in bl
+function fleeReach(g0,bl){const r=find(g0),seen=new Set([g0]),q=[g0],out=[];
+  for(let i=0;i<q.length;i++)for(const h of fleeNext(q[i]))if(!seen.has(h)&&find(h)===r&&!bl.has(G.sk[h])){seen.add(h);q.push(h);out.push(h)}
+  return out}
+// the segments that touch segment g across its sides (roads and towns by side, fields by half edge); the same type only
+function fleeNext(g){const k=G.sk[g],T=G.tiles[k],[x,y]=unkey(k),s=TSEG[T.t][G.sl[g]],o=[];
+  if(s.ty==='F'){for(const hl of s.h){const hw=(hl+2*T.r)%8,d=hw>>1,N=G.tiles[key(x+DX[d],y+DY[d])];if(!N)continue;const li=HALFSEG[N.t][((hw%2===0?2*OPP(d)+1:2*OPP(d))-2*N.r+8)%8];if(li>=0)o.push(N.s0+li)}}
+  else for(const e of s.e){const d=(e+T.r)%4,N=G.tiles[key(x+DX[d],y+DY[d])];if(!N)continue;for(const h of sideOwn(N.t,N.s0,(OPP(d)-N.r+4)%4))if(TSEG[N.t][h-N.s0].ty===s.ty)o.push(h)}
+  return o}
+// the flight: the follower goes to the target segment; it scores nothing and the step stays 'place' (once a turn)
+function doFlee(m){const c=G.cur,p=P(c.p),f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);const id0=''+f.s+f.k+f.p,spr=G.spr&&G.spr.id===id0;
+  f.s=m.to;if(spr){G.spr.id=''+f.s+f.k+f.p;G.spr.k=G.sk[f.s]}
+  c.fled=1;lg(`${p.nm}’s ${FIGN[f.k]} flees to the ${FEAT[TSEG[G.tiles[G.sk[f.s]].t][G.sl[f.s]].ty]}.`,'good');fx('flee',{p:c.p,s:m.s,to:m.to})}
 function fevInv(v){const F=G.fv,n=Object.keys(F.flea).length;if(n+F.left!==18)v.push('fleas and left are not 18');
   for(const k in F.flea){const T=G.tiles[k];if(!T)v.push('flea off the map');else if(TT[T.t].fev)v.push('flea on a fever tile')}
   const j=F.just;if(j!=null&&(G.figs.some(f=>G.sk[f.s]===j&&f.k!=='brn')||(G.tow&&G.tow[j]&&G.tow[j].f)))v.push('figure on the tile that just got a flea '+j)}
@@ -1220,7 +1274,7 @@ function sideToAct(){if(!G||G.over||!G.cur)return -1;if(G.step==='baz'){const b=
 function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(s!==sideToAct()||s<0)return[];
   if(G.step==='place'){const o=legalPlacements(G.cur.t).map(q=>({act:'place',x:q.x,y:q.y,r:q.r}));
     o.push(...bridgePlacements(G.cur.t,G.cur.p,!!G.cur.bridged).map(q=>({act:'place',x:q.x,y:q.y,r:q.r,b:q.b})));
-    if(G.tow)o.push(...buyMoves());if(G.ex.gi&&!G.cur.gfUsed)o.push(...giftMoves());return o}
+    if(G.tow)o.push(...buyMoves());if(G.ex.gi&&!G.cur.gfUsed)o.push(...giftMoves());if(G.fv&&!G.cur.fled)o.push(...fleeMoves());return o}
   if(G.step==='pre'){const h=holes().map(([x,y])=>({act:'abbey',x,y}));return G.abq?h.concat([{act:'pass'}]):[{act:'draw'}].concat(h)}
   if(G.step==='fig')return figMoves(s);
   if(G.step==='gold')return goldCands(G.cur.k).map(k=>({act:'gold',k}));
@@ -1232,7 +1286,7 @@ function validMoves(s){if(!G||G.over)return[];if(s===undefined)s=sideToAct();if(
   if(G.step==='keep')return [{act:'keep',yes:1},{act:'keep',yes:0}];if(G.step==='baz')return bazMoves();
   if(G.step==='sign')return signMoves(s);
   if(G.step==='flock')return [{act:'flock',go:1},{act:'flock',go:0}];
-  if(G.step==='flea')return fevCands();
+  if(G.step==='flea')return fleaMoves();
   if(G.step==='capin')return capinMoves();if(G.step==='capov')return CPQ.map(q=>({act:'capov',q}));
   if(G.step==='msg')return [{act:'msg',do:1},{act:'msg',do:0}];
   if(G.step==='msg1'){const o=[],seen=new Set();for(const f of m1Own(G.cur.p)){const id=f.s+'|'+f.k;if(!seen.has(id)){seen.add(id);o.push({act:'msg1',s:f.s,k:f.k})}}return o}
@@ -1263,6 +1317,7 @@ function performMove(m,s){if(s===undefined)s=sideToAct();if(!G||G.over||s!==side
     case 'skip':finishTurn();break;
     case 'wyrm':doWyrm(m);break;
     case 'flea':doFlea(m);break;
+    case 'flee':doFlee(m);break;
     case 'lady':doLady(m);break;
     case 'gate':doGate(m);break;
     case 'spr':doSpr(m);break;
