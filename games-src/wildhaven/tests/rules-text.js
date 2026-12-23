@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const T = require('./helpers.js'), { WH, A, D, CARD } = T;
 const src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
 // the Rules book as data: run rules.js with a stub page; a subject's text is every sentence of its pages
-let BOOK = null; const box = { GXR: { init: o => { BOOK = o.pages; } }, WHR: { BONUS: new Proxy({}, { get: () => ['', '', ''] }) } };
+let BOOK = null; const box = { GXR: { init: o => { BOOK = o.pages(); } }, WHR: { BONUS: new Proxy({}, { get: () => ['', '', ''] }) } };
 box.window = box; vm.createContext(box); vm.runInContext(src('rules.js'), box);
 const pages = h => BOOK.filter(p => p.sec === h), page = h => ({ table: { rows: pages(h).flatMap(p => p.blocks).filter(b => b[0] === 'table').flatMap(b => b[1].slice(1)) } });
 const text = h => pages(h).flatMap(p => p.blocks).flatMap(b => b[0] === 'table' ? [0, 2].flatMap(c => b[1].slice(1).map(r => r[c] + ' = ' + r[c + 1])) : b[0] === 'row' ? [b[2], b[3]] : [b[1]]).filter(x => typeof x === 'string').join(' ');

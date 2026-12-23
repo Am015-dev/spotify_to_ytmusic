@@ -83,8 +83,9 @@ on('agi',s=>-(s.tractor||0));on('cleanup',s=>{if(s.tow!==G.round)s.tractor=0});
 HITFX.beacon=(s,d,A,r,k)=>{mark('beacon');lg(s.side,`${sname(d)} is marked: friends at range 1-2 may lock it.`);seqEach(friendsOf(s).filter(o=>within(o,s,2)&&lockTargets(o).includes(d.id)&&!lockOn(o,d)),(o,nx)=>may(o,'beacon','Beacon Missiles',`${o.name}: lock ${d.name}?`,'Lock on','No',!(o.tl&&ship(o.tl).alive),()=>acquireLock(o,d,nx),nx),k)};
 BOMBN.thermal='a thermal charge';FUSED.push('thermal');BOMBFX.thermal=(s,nx)=>{mark('thermal');lg(s.side,`${sname(s)} is scorched: 1 damage and 1 stress.`);dealDamage(s,1,0,null,()=>{if(s.alive)addStress(s);flushStress(nx)})};
 // ---- docking: the shuttle is off the mat until its mother ship lets it go. It leaves over her rear edge with any maneuver of its own dial, right after her activation, and then acts and fights as usual ----
+const DOCKS=[['t_nest','t_pup']];// titles of mother ship and shuttle that belong together
 const shuttleOf=s=>G.ships.find(o=>o.docked===s.id);
-on('squads',()=>{for(const k of [0,1]){const m=G.ships.find(s=>s.side===k&&up(s,'t_nest')),s=G.ships.find(s=>s.side===k&&up(s,'t_pup'));if(m&&s)dock(s,m)}});
+on('squads',()=>{for(const k of [0,1]){for(const [a,b] of DOCKS){const m=G.ships.find(s=>s.side===k&&up(s,a)&&!shuttleOf(s)),s=G.ships.find(s=>s.side===k&&up(s,b));if(m&&s)dock(s,m)}}});
 function dock(s,m){s.docked=m.id;s.alive=false;m.arc='A';lg(s.side,`${sname(s)} starts docked on ${sname(m)}.`)}
 function launchOptions(s,m){const h=m.h+Math.PI,p=add(m,mul(fwd(h),B(m)/2-B(s)/2)),at={x:p.x,y:p.y,h:normA(h)},b=B(s);return {at,l:dialOf(s).map((x,i)=>({m:x,i,p:finalPose(at,b,x)})).filter(o=>!offBoard(o.p,b)&&!alive().some(a=>polyOverlap(corners(o.p,b),corners(a,B(a)))))}}
 on('flown',(s,m,green,k)=>{const c=shuttleOf(s);if(!c||c.launch||!launchOptions(c,s).l.length)return k();const go=()=>{c.launch=true;G.order.splice(G.oi+1,0,c.id);k()};
