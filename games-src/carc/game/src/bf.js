@@ -27,6 +27,7 @@ const XPBOX=[
   {k:'mg',pic:'mage',n:'Mage and witch',t:'8 tiles. One lifts a road or town, one halves it.',l:'Mage'},
   {k:'wr',pic:'rose',n:'Wind roses',t:'6 tiles. The right quarter of the map pays 3.',l:'Roses'},
   {k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.',l:'no farmers',r:1},
+  {k:'rb',pic:'robber',n:'Robbers',t:'8 tiles. A robber takes half of a rival\'s next points.',l:'Robbers',h:1},
 ];
 const FIGICON={f:'meeple',big:'champ',bld:'mason',pig:'hog',abb:'abbot',may:'reeve',car:'cart',brn:'granary',shp:'shepherd',shw:'showmaster',ph:'shadow'};
 AIDELAY=Math.max(AIDELAY,950);   // rival steps are shown one at a time with a caption; tap the board to speed up
@@ -53,6 +54,7 @@ const FEATW={C:'town',R:'road',M:'priory',F:'field',G:'garden'},isRing=F=>!!F&&(
 function scoreCap(d,final){const F=G.fd[d.r];const ty=F?FEATW[F.ty]:'feature',n=F&&!isRing(F)?(F.tiles||[]).length:0;
   const ws=d.win&&d.win.length?d.win:[d.by||0],nm=ws.length>2?ws.length+' players':ws.length===2?(ws.some(i=>P(i).human)?'You both':'Both'):who(ws[0]);   // a shared score stays short
   if(d.extra==='sprite')return `${nm} +${d.pts}: the sprite`;
+  if(d.extra==='rob')return `${nm} +${d.pts}: the robber`;
   if(d.extra==='flock')return `${nm} +${d.pts}: the flock`;
   if(d.extra==='show')return `${nm} +${d.pts}: the showmaster`;
   if(d.extra==='pyr')return `${nm} +${d.pts}: the acrobats`;
@@ -229,7 +231,7 @@ function updateGhost(){const old=$('#ghost');if(old)old.remove();if(!hintOn()||!
     else{const [wx,wy]=spotWorld(G.cur.k,UI.hintFig.l);const b=UI.figs.find(q=>q._m.k===UI.hintFig.k&&q._m.l===UI.hintFig.l);if(b)b.classList.add('hintspot');showGhost(wx,wy,null,null,b?b._o.dx:0)}}}
 // ---------- top strip, hand, status ----------
 function renderTop(){const el=$('#seats'),cur=UI.step&&!myTurn()?UI.step.p:sideToAct();el.dataset.n=G.pl.length;el.innerHTML=G.pl.map(p=>{const s=p.sup,wait=UI.show?goneFrom().filter(([,e])=>e._f.p===p.i&&e._f.k==='f').length:0;   // followers whose walk home has not been shown yet
-    return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${s.abb?fi('abbot',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}${xpHeld(p.i)}</span></div>`}).join('');
+    return `<div class="seat${cur===p.i?' cur':''}" style="--c:${PCOL[p.i]}" data-i="${p.i}"><span class="fl" title="followers left">${fi('meeple',p.i)}<em>${s.f-wait}</em></span><span class="sl1"><span class="nm">${esc(who(p.i))}</span><b>${p.score-((UI.owe||{})[p.i]||0)}</b></span><span class="sl2">${s.big?fi('champ',p.i):''}${s.bld?fi('mason',p.i):''}${s.pig?fi('hog',p.i):''}${s.abb?fi('abbot',p.i):''}${p.goods.wine+p.goods.grain+p.goods.cloth?`<span class="gd" title="goods">${ico('wine')}${p.goods.wine+p.goods.grain+p.goods.cloth}</span>`:''}${xpHeld(p.i)}${G.ex&&G.ex.rb?robMasks(p):''}</span></div>`}).join('');
   $('#left').innerHTML=`<i class="pile"></i><svg class="plain" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span class="lt"><b>${tilesLeft()}</b><small>tiles</small></span>`+(G.rules&&G.rules.peek&&nextTile()!=null?`<span class="nextt" role="img" aria-label="Next tile"><em>Next</em>${tileSvg(nextTile(),0)}</span>`:'');renderMats()}
 // wide screens: a player mat on each side of the board (you left, rivals right) with the pieces still in hand and the points by kind
 function renderMats(){if(innerWidth<1200||UI.show&&$('#matL').firstChild)return;const me=Math.max(0,G.pl.findIndex(p=>p.human)),n=G.pl.length-1;
@@ -340,7 +342,7 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else if(myTurn('wyrm')){UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null;UI.camDue=()=>{const [x,y]=unkey(G.wyr.at);if(PHONE())tweenView(frameCells([[x-1,y-1],[x+1,y+1]],GLOWMIN(),CAMMAX()),420);else camSpot(x,y)}}
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
 // ---------- the main render ----------
-function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();renderStatus();bazPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
+function render(){if(!G)return;syncTurn();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderFigSpots();wyrmSpots();renderHand();renderStatus();bazPanel();robPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
 function save(){if(UI.tut||UI.coach||UI.lesson)return;try{if(G&&!G.over&&G.pl.some(p=>p.human)&&!UI.camp)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
 function refresh(){if(UI.sim||!G)return;const mv=UI.mv,ev=UI.fx.slice(UI.fxSeen),keep=UI.step;UI.mv=null;const fl=UI.flown;stopShow();UI.flown=fl;UI.step=keep;const L=showOn()?showSteps(ev,mv):[];
   if(!L.length){settle();return}
