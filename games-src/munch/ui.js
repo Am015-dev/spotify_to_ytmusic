@@ -60,7 +60,7 @@ function render(){const root=$('#app');if(!root)return;syncMenu();if(typeof netR
   const hs=(root.querySelector('.hand')||{}).scrollLeft||0,os=(root.querySelector('.opps')||{}).scrollLeft||0,gs=(root.querySelector('.gear')||{}).scrollLeft||0;
   UI.arRes=92;const ar=arenaHTML();const snapS=typeof GFX!=='undefined'?GFX.snap(root):null;
   setHTML(root,`<div class="tbl${G.dun!==undefined||G.house?' hasdun':''}" data-board>${oppsHTML(me)}${trackHTML(me)}${dunHTML()}<div class="table"><div class="felt paper">${matsHTML(me)}${pilesHTML()}<div class="arena" aria-label="The table" style="--res:${UI.arRes}px">${ar}</div>${pileR()}</div></div>${mineHTML(me)}</div>`);
-  if(typeof GFX!=='undefined'){GFX.after(root,snapS);GFX.clash(root)}const hd=root.querySelector('.hand');if(hd)hd.scrollLeft=hs;const od=root.querySelector('.opps');if(od)od.scrollLeft=os;const gd=root.querySelector('.gear');if(gd)gd.scrollLeft=gs;
+  if(typeof GFX!=='undefined'){GFX.after(root,snapS);GFX.clash(root)}const hd=root.querySelector('.hand');if(hd)hd.scrollLeft=UI.hand0?0:hs;UI.hand0=0;const od=root.querySelector('.opps');if(od)od.scrollLeft=os;const gd=root.querySelector('.gear');if(gd)gd.scrollLeft=gs;
   const sd=$('#side'),st=sd.scrollTop;setHTML(sd,promptHTML(me)+recentHTML());sd.scrollTop=st;
   $('#docktitle').textContent=dockTitle(me);
   setHTML($('#dkLogBody'),logHTML());setHTML($('#dkOppBody'),oppsFullHTML(me));if(GX.open==='dkTrade')setHTML($('#dkTradeBody'),tradeHTML(me));
@@ -160,7 +160,11 @@ const stOn=()=>!!(G.ex&&(G.ex.c||G.ex.d));
 function stPlace(p){if(!stOn())return '';const full=phOn()&&(p.eq.length+p.race.length+p.cls.length)>=4;const s=steedId(p),h=p.hire;const one=(id,cl,nm,b)=>id==null?full?'':`<span class="stp ${cl} empty" aria-label="No ${nm} yet"><i>${nm==='steed'?'Steed':'Hireling'}</i></span>`:`<button class="stp ${cl}${cd(id).x3?' x3 x-'+cd(id).x3:''}" data-card="${id}" aria-label="Your ${nm}: ${esc(cname(id))}${b?', +'+b:''}"><span class="gth">${svgArt(cd(id),cd(id).k)}</span>${b?`<b>+${b}</b>`:''}<i>${esc(cname(id))}</i>${cd(id).x3&&!phOn()?`<span class="xr">${xOf(cd(id)).r}</span>`:''}</button>`;
   return one(s,'steedp','steed',steedB(p))+one(h,'hirep','hireling',h!=null?hireC(p).b||0:0)}
 // a played card leaves its place empty: the others lie still until the turn is over or cards are drawn
-function handPlaces(p){const S=UI.places,k=G.gid+':'+G.turn+':'+p.i;if(S&&S.k===k&&p.hand.length&&p.hand.every(id=>S.ids.includes(id)))return S.ids;UI.places={k,ids:p.hand.slice()};return UI.places.ids}
+function handPlaces(p){const S=UI.places,ph=phOn(),mv=ph&&sideToAct()===p.i,k=G.gid+':'+G.turn+':'+p.i+(ph?':'+mv+!!G.cb:'');if(S&&S.k===k&&p.hand.length&&p.hand.every(id=>S.ids.includes(id)))return S.ids;
+  let ids=p.hand.slice();if(ph&&S&&S.g===G.gid+p.i){const old=S.ids.filter(id=>ids.includes(id));ids=old.concat(ids.filter(id=>!old.includes(id)))}
+  // phone: three cards are in sight, so the ones I can play now come first (once, when my turn or a fight starts)
+  if(mv&&ids.length>3&&!(S&&S.k===k)){const on=ids.filter(id=>bfMoves(p.i,id).length&&!(cd(id).t==='item'&&(equipWhy(p,id)||bigWhy(p,id))));if(on.length){ids=on.concat(ids.filter(id=>!on.includes(id)));UI.hand0=1}}
+  UI.places={k,ids,g:G.gid+p.i};return ids}
 // each item with its boosters right behind it; the first steed has its own place
 function gearOrder(p){const s=steedId(p);return p.eq.filter(e=>e.to==null&&(e.id!==s||!stOn())).flatMap(e=>[e].concat(p.eq.filter(x=>x.to===e.id))).concat(p.eq.filter(e=>e.to!=null&&stOn()&&e.to===s))}
 const onWhat=id=>{for(const p of G?G.pl:[]){const e=p.eq.find(e=>e.id===id&&e.to!=null);if(e)return cname(e.to)}return ''};

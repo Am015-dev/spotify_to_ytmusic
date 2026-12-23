@@ -199,3 +199,17 @@ html.rd.ph #prompt.p2cap.hurt .p2av{display:none}
 .rmats.two .rmt i,.rmat.many .rmt i{display:none}
 .rmt:focus-visible,.rmat:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
 .rme{font:16px/1.3 var(--hand);font-style:normal;color:#e6d2a4}
+
+/* ---------- laptop: line and buttons meet in the middle, between the table and my hand (the eye stays) ---------- */
+html.rd.gx:not(.ph):not(.dk-title) .gx-dock{position:absolute;left:0;right:0;bottom:var(--mineh,320px);border-bottom:2px solid var(--brass2);z-index:6}
+html.rd.gx:not(.ph) .mine{margin-top:var(--dockh,64px)}
+html.rd:not(.ph) #prompt:not(:has(>.sellbar)){display:grid!important;grid-template-columns:1fr 1fr!important;gap:2px 20px!important;align-items:center!important;max-width:1500px!important;margin:0 auto!important;padding:0!important;min-height:52px}
+html.rd:not(.ph) #prompt:not(:has(>.sellbar))>*{grid-column:1/-1}
+html.rd.rd:not(.ph) #prompt>:is(.bfline,.say){grid-column:1!important;justify-self:end;text-align:right!important;margin:0!important}
+html.rd.rd:not(.ph) #prompt .bfline{font-size:22px!important}
+html.rd.rd:not(.ph) #prompt>:is(.acts,.p2next,.p2next~.btn){grid-column:2!important;justify-self:start;margin:0!important;align-self:center!important}
+html.rd:not(.ph) #prompt.bfq>.acts{grid-row:1/span 2;flex-wrap:wrap!important}
+html.rd:not(.ph) #prompt.p2cap{grid-template-columns:minmax(52px,1fr) fit-content(calc(50% - 90px)) 140px calc(50% - 170px)!important}
+html.rd.rd.rd:not(.ph) #prompt.p2cap>*{grid-row:1!important;justify-self:start!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.p2av{grid-column:1!important;justify-self:end!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.bfline{grid-column:2!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.p2next{grid-column:3!important}html.rd.rd.rd:not(.ph) #prompt.p2cap>.p2next~.btn{grid-column:4!important}
+html:not(.ph) #dkCard.near{left:var(--nx);right:auto;top:var(--ny)}
+html.rd.rd:not(.ph) #prompt.bfq .bfline{display:block!important;color:#fff4d8!important}html.rd.rd:not(.ph) #prompt.bfq>.say{font-size:17px!important;opacity:.85}

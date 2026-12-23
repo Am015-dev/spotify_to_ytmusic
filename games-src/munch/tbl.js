@@ -47,25 +47,7 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
 (function(){
   const _t=toastHTML;toastHTML=function(){if(!tbPh())return _t();const t=UI.toast;if(!t||t.until<Date.now())return '';const fresh=UI.toastSeen!==t;UI.toastSeen=t;
     const first=String(t.t).replace(/\([^)]*\)/g,'').split(/(?<=[.!?:;])\s|:\s|\.\s/)[0].replace(/[.:;]+$/,'');
-    return `<div class="toast${fresh?' fresh':''}" role="alert" title="${esc(t.t)}"><b>💥 Ouch!</b> ${esc(bfCap(first,6))}</div>`};
-  const _p=promptHTML;promptHTML=function(me){let h=_p(me);if(!tbPh()||!G||!G.q||me<0||sideToAct()!==me||!P(me).human)return h;const q=G.q;let s='';
-    if(q.kind==='help')s=`${P(q.from).nm.split(/[ ,]/)[0]} offers ${q.item!=null?cname(q.item):`${q.n} treasure${q.n===1?'':'s'}`}. Help?`;
-    else if(q.kind==='now')s=`Play ${cname(q.card)} right now?`;
-    else if(q.kind==='dodge')s='Pay a card to outrun the curse?';
-    else if(q.kind==='eat')s=`Eat ${cname(q.card)}?`;
-    else if(q.kind==='stray')s='Whole hand for this steed?';
-    else if(q.kind==='trade')s=`${cname(q.give)} for your ${cname(q.get)}?`;
-    else if(q.kind==='rescue')s='Caught! Escape, or take Mishap?';
-    else if(q.kind==='pick')s=bfCap(String(q.text||'Choose one.').replace(/<[^>]+>/g,''),8);
-    else if(q.kind==='ward')s='A curse is coming! Cancel it?';
-    else if(q.kind==='orc')s=`${cname(q.curse)}: take it, or lose a level?`;
-    else if(q.kind==='wild')s=`${cname(q.card)}: ride it or fight it?`;
-    else if(q.kind==='shed')s='Your steed is slow. Leave it?';
-    else if(q.kind==='fall')s=`Let ${cname(P(me).hire)} take the fall?`;
-    else if(q.kind==='glue')s='Make them roll again?';
-    else if(q.kind==='lawyer')s='Swap 2 treasures for 2 new?';
-    else if(q.kind==='fetch')s='Throw it to escape?';
-    return s?h.replace(/<p class="say">.*?<\/p>/,`<p class="say">${esc(s)}</p>`):h}})();
+    return `<div class="toast${fresh?' fresh':''}" role="alert" title="${esc(t.t)}"><b>💥 Ouch!</b> ${esc(bfCap(first,6))}</div>`};})();
 
 // a rival one fight from winning: one short banner; the best counter is a button in the dock
 (function(){
@@ -146,8 +128,8 @@ function rdGrow(){const ar=document.querySelector('.arena');if(!ar)return;const 
 // the picked hand card grows to a readable size but never over the stage: it slides down/sideways (and only shrinks if there is no room)
 function rdLift(){document.querySelectorAll('.rd-lift').forEach(x=>x.remove());const e=document.querySelector('.mine .hand>.card.bf-picked');if(!e||e.closest('.rdrow'))return;const tr=e.style.transition;e.style.transition='none';e.style.setProperty('--ls','1');e.style.setProperty('--lx','0px');e.style.setProperty('--ly','0px');
   const r=e.getBoundingClientRect();e.offsetWidth;e.style.transition=tr;if(!r.width)return;const ph=document.documentElement.classList.contains('ph');let s=(ph?168:206)/r.width;if(s<1)s=1;
-  const bar=document.querySelector('.gx-bar'),pr=document.querySelector('#prompt');let top=bar?bar.getBoundingClientRect().bottom+4:0;document.querySelectorAll('.arena .card.stg,.arena .bfbig,.arena .bfdoor,.arena .fbtns').forEach(x=>{const q=x.getBoundingClientRect();if(q.width&&q.right>r.left-r.width&&q.left<r.right+r.width)top=Math.max(top,q.bottom+6)});
-  const bot=Math.min(innerHeight,pr&&!document.documentElement.classList.contains('ph-l')?pr.getBoundingClientRect().top:innerHeight)-4;if(r.height*s>bot-top)s=Math.max(1,(bot-top)/r.height);const H=r.height*s,W=r.width*s;
+  const bar=document.querySelector('.gx-bar'),pr=document.querySelector('#prompt');let top=bar?bar.getBoundingClientRect().bottom+4:0;document.querySelectorAll('.arena .card.stg,.arena .bfbig,.arena .bfdoor,.arena .fbtns'+(ph?'':',#prompt')).forEach(x=>{const q=x.getBoundingClientRect();if(q.width&&q.right>r.left-r.width&&q.left<r.right+r.width)top=Math.max(top,q.bottom+6)});
+  const bot=Math.min(innerHeight,ph&&pr&&!document.documentElement.classList.contains('ph-l')?pr.getBoundingClientRect().top:innerHeight)-4;if(r.height*s>bot-top)s=Math.max(1,(bot-top)/r.height);const H=r.height*s,W=r.width*s;
   let y=0;if(r.bottom-H<top)y=top-(r.bottom-H);if(r.bottom+y>bot)y=bot-r.bottom;
   const cx=r.left+r.width/2;let x=0;if(cx-W/2<4)x=4-(cx-W/2);if(cx+W/2>innerWidth-4)x=innerWidth-4-(cx+W/2);
   if(ph){// phone: the hand scrolls and would crop the grown card, so a copy floats above the board (taps still go to the real card)
@@ -173,3 +155,10 @@ document.addEventListener('click',e=>{if(!G||BF.pick!=null||BF.drag)return;const
   else rdTip(pl,`Treasure deck: ${G.tr.length} cards left, ${G.td.length} thrown away.`)});
 // phone: a tap on the board outside an open panel closes the panel (and does nothing else), like any phone sheet
 document.addEventListener('pointerdown',e=>{if(!document.documentElement.classList.contains('ph')||typeof GX==='undefined'||!GX.open||!G)return;if(e.target.closest('.gx-drawer,.gx-bar,.dlg,#modal,.gx-reopen'))return;GX.close();BF.eat=Date.now()+450},true);
+// ---- laptop: the line and its buttons lie between the table and my hand; a card opens next to the place I touched ----
+function rdBar(){const R=document.documentElement;if(R.classList.contains('ph'))return;const m=document.querySelector('.mine'),d=document.querySelector('.gx-dock');if(!m||!d)return;
+  R.style.setProperty('--dockh',d.offsetHeight+'px');R.style.setProperty('--mineh',m.offsetHeight+'px')}
+(function(){let at=null;addEventListener('pointerdown',e=>{if(!e.target.closest('.gx-drawer'))at={x:e.clientX,y:e.clientY}},true);
+  const _r=render;render=function(){const x=_r.apply(this,arguments);rdBar();return x};addEventListener('resize',()=>setTimeout(rdBar,480));
+  const _s=GX.show;GX.show=function(id){const r=_s.apply(this,arguments),e=id==='dkCard'&&document.getElementById(id);if(e){const on=at&&!document.documentElement.classList.contains('ph');e.classList.toggle('near',!!on);
+    if(on){const w=e.offsetWidth,h=e.offsetHeight,bar=document.querySelector('.gx-bar').offsetHeight+8;e.style.setProperty('--nx',Math.max(8,Math.min(innerWidth-w-8,at.x-w/2))+'px');e.style.setProperty('--ny',Math.max(bar,Math.min(innerHeight-h-8,at.y-h*.6))+'px')}}return r}})();

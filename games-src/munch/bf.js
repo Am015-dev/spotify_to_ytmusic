@@ -178,7 +178,7 @@ function bfTeach(me){bfFinger(null);return;if(!G||!G.learn||me<0||G.winner||side
   bfFinger(null)}
 // ---- one short line for "what to do now" (≤ 8 words) ----
 // the first time a new kind of card is in your hand, the one guidance line explains it (while you have a legal move with it)
-const XTELL={orc:'Orc: hit by a curse? Lose a level instead.',gnome:'Gnome: a monster card adds its level.',bard:'Bard: roll higher, a rival helps free.',ranger:'Ranger: pay cards to ride a monster.',steed:'Steed: put it on your hero.',gear:'Steed booster: put it on the steed you ride.',boost:'Booster: fix it to one of your items.',hire:'Hireling: takes the fall for you, once.',centaur:'Centaur: ride every steed you find.',scale:'Scalefolk: no armor? Your scales give +2.',rank:'Title: put it on your race or class.',junior:'Epic powers for you, from now on.',portal:'Portal: put it on the door.',dungeon:'The big card rules everybody. Tap it.'};
+const XTELL={orc:'Play the Orc: trade curses for a level.',gnome:'Play the Gnome: monster cards add their level.',bard:'Play the Bard: roll high, get free help.',ranger:'Play the Ranger: pay cards, ride a monster.',steed:'Put the steed on your hero.',gear:'Put the booster on your steed.',boost:'Put the booster on one of your items.',hire:'Play the hireling: he falls for you once.',centaur:'Play the Centaur: ride every steed you find.',scale:'Play the Scalefolk: no armor gives you +2.',rank:'Put the title on your race or class.',junior:'Play the epic card: new powers for you.',portal:'Put the portal on the door.',dungeon:'Tap the big card: it rules everybody.'};
 const xKind=c=>!c.x3?'':c.t==='race'?c.race:c.t==='class'?c.cls:c.steed?'steed':c.gear?'gear':c.att?'boost':c.sp==='hire'?'hire':['portal','rank','junior'].includes(c.sp)?c.sp:'';
 function xTell(me){if(!UI.xk||UI.xk.gid!==G.gid)UI.xk={gid:G.gid,told:{},cur:null};const K=UI.xk;if(K.cur&&K.cur.ln!==G.ln){K.told[K.cur.k]=1;K.cur=null}
   const live=!!G&&!G.winner&&['setup','main','post'].includes(G.phase)&&me>=0&&sideToAct()===me&&P(me).human&&!G.q&&!PB.cur&&!G.les&&!G.tut&&!(typeof tutOn==='function'&&tutOn());
@@ -187,9 +187,17 @@ function xTell(me){if(!UI.xk||UI.xk.gid!==G.gid)UI.xk={gid:G.gid,told:{},cur:nul
   if(!k&&G.dun&&!K.told.dungeon){k='dungeon';x3=DUN[G.dun].box||'e'}
   if(!k)return null;K.cur={k,x3,ln:G.ln};return K.cur}
 function bfNow(me){const xt=xTell(me);return xt&&BF.pick==null?XTELL[xt.k]:bfLine(me)}
+// a question: the order itself (the card's own text stands below it on a laptop)
+function qLine(me){const q=G.q;switch(q.kind){
+  case 'help':return `Help ${P(q.from).nm.split(/[ ,]/)[0]} for ${q.item!=null?cname(q.item):`${q.n} treasure${q.n===1?'':'s'}`}?`;
+  case 'now':return `Play ${cname(q.card)} right now?`;case 'dodge':return 'Pay a card to outrun the curse?';case 'eat':return `Eat ${cname(q.card)}, or fight it?`;
+  case 'stray':return 'Give your whole hand for this steed?';case 'trade':return `Swap your ${cname(q.get)} for ${cname(q.give)}?`;case 'rescue':return 'Caught! Use an escape card, or take it?';
+  case 'pick':return bfCap(String(q.text||'Choose one.').replace(/<[^>]+>/g,''),8);case 'ward':return 'A curse is coming! Cancel it?';case 'orc':return `${cname(q.curse)}: take it, or lose a level?`;
+  case 'wild':return `${cname(q.card)}: ride it or fight it?`;case 'shed':return 'Your steed is slow. Leave it?';case 'fall':return `Let ${cname(P(me).hire)} take the fall?`;
+  case 'glue':return 'Make them roll again?';case 'lawyer':return 'Swap 2 treasures for 2 new?';case 'fetch':return 'Throw it to escape?'}return 'Choose one.'}
 function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return '';const p=P(s);const mine=me>=0&&s===me&&P(me).human;
   if(!mine){if(p.human)return 'Waiting for '+p.nm+'…';const cb=G.cb;if(cb&&cb.who!==s&&cb.help!==s)return p.nm+' may meddle in the fight…';return p.nm+'’s turn…'}
-  if(G.q)return '';const vm=validMoves(me);const cardy=vm.some(m=>m.card!=null&&m.act!=='sell'&&!bfHarm(m)&&bfZone(m,me));const cb=G.cb;
+  if(G.q)return qLine(me);const vm=validMoves(me);const cardy=vm.some(m=>m.card!=null&&m.act!=='sell'&&!bfHarm(m)&&bfZone(m,me));const cb=G.cb;
   switch(G.phase){
     case 'setup':return vm.some(m=>m.card!=null&&!bfHarm(m)&&bfZone(m,me)==='hero')?'Tap or drag glowing cards onto your hero':cardy?'Tap or drag a curse onto a rival':'All set? Tap Ready';
     case 'window':return cardy?'Curse '+curPl().nm+'? Drag a card on them':curPl().nm+' is about to kick the door';
