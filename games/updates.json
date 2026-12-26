@@ -2,13 +2,16 @@
  {
   "date": "2026-12-26",
   "game": "doorkick-dungeon",
-  "title": "Orcs at the Door, as printed",
+  "title": "Songs and Small Folk, as printed",
   "items": [
    "Choose the base box and expansions on the start screen",
    "See every card, box by box",
    "Every box counted: no card missing",
    "Every card of the first expansion now does what the printed one does",
-   "The cards page says which cards are printed ones and which are ours"
+   "The cards page says which cards are printed ones and which are ours",
+   "Every card of the second expansion now does what the printed one does",
+   "New: a cat that makes you roll again, a backpack that eats your cards, a couch that makes you a Wizard",
+   "The Weighted Die now works on every roll of your own"
   ],
   "check": ""
  },
