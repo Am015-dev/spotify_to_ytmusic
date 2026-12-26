@@ -1,5 +1,6 @@
 {
  "slug": "sands-of-qamar",
+ "note": "26 Dec: counts are pieces only. Before, printed point values, a second row for the same 7 Shrines, the track spots and a Wish card subtotal were added up as pieces (626 / 474). Now 536 printed, 384 ours; the 152 not made are the bag, coins, summary sheets and score pads.",
  "boxes": [
   {
    "id": "base",
@@ -16,20 +17,12 @@
      "test": "logic-test.js 36"
     },
     {
-     "what": "Shrine tiles, blue (all values together)",
+     "what": "Shrine tiles, blue: four of 6, one each of 10, 12, 15",
      "published": 7,
      "ours": 7,
      "state": "in",
      "source": "PHOTO",
      "test": "logic-test.js 36"
-    },
-    {
-     "what": "Shrine tiles with different values (four of 6, one each of 10, 12, 15)",
-     "published": 7,
-     "ours": 7,
-     "state": "in",
-     "source": "PHOTO",
-     "test": "rules-ext-test.js B1"
     },
     {
      "what": "Oasis tiles, red, value 8",
@@ -176,9 +169,9 @@
      "test": "rules-ext-test.js X23; logic-test.js 97-118"
     },
     {
-     "what": "Turn order track (spots)",
-     "published": 9,
-     "ours": 9,
+     "what": "Turn order track (one, with 9 spots)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js B2"
@@ -474,17 +467,17 @@
    "switch": "on by default",
    "items": [
     {
-     "what": "Promo djinn A (ours Amir): points on the card",
-     "published": 6,
-     "ours": 6,
+     "what": "Promo djinn A (ours Amir): points on the card (6)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "LIST",
      "test": "rules-ext-test.js P1, P2, X20"
     },
     {
-     "what": "Promo djinn B (ours Majlis): bonus per djinn you own, itself included",
-     "published": 5,
-     "ours": 5,
+     "what": "Promo djinn B (ours Majlis): bonus per djinn you own, itself included (5)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "LIST",
      "test": "rules-ext-test.js X17"
@@ -498,9 +491,9 @@
      "note": "searched shops, fan listings and web search; no card picture found; ours 0"
     },
     {
-     "what": "Promo djinn C (ours Dukkan): points on the card",
-     "published": 0,
-     "ours": 0,
+     "what": "Promo djinn C (ours Dukkan): points on the card (0)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js P1"
@@ -692,36 +685,36 @@
      "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
-     "what": "New djinn: more for each precious item (ours Jawhar): points on the card",
-     "published": 6,
-     "ours": 6,
+     "what": "New djinn: more for each precious item (ours Jawhar): points on the card (6)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js A1, X18, X19",
      "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
-     "what": "New djinn: more for each Crafter (ours San'a): points on the card",
-     "published": 6,
-     "ours": 6,
+     "what": "New djinn: more for each Crafter (ours San'a): points on the card (6)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js A1, X18, X19",
      "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
-     "what": "Replaced djinn: protection (ours Sadim): points",
-     "published": 6,
-     "ours": 6,
+     "what": "Replaced djinn: protection (ours Sadim): points (6)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js A1, A9",
      "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
-     "what": "Replaced djinn: keep what Shadows remove (ours Sirra): points",
-     "published": 6,
-     "ours": 6,
+     "what": "Replaced djinn: keep what Shadows remove (ours Sirra): points (6)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js A1, A12",
@@ -890,7 +883,7 @@
    "switch": "on by default",
    "items": [
     {
-     "what": "Cutpurse cards, one per tribe colour",
+     "what": "Cutpurse cards, one per tribe colour, 6 points each",
      "published": 6,
      "ours": 6,
      "state": "in",
@@ -899,17 +892,9 @@
      "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
-     "what": "Points on a cutpurse card (all six)",
-     "published": 6,
-     "ours": 6,
-     "state": "in",
-     "source": "PHOTO",
-     "test": "rules-ext-test.js T1"
-    },
-    {
-     "what": "New djinn: immune to cutpurses (ours Hafiz): points on the card",
-     "published": 9,
-     "ours": 9,
+     "what": "New djinn: immune to cutpurses (ours Hafiz): points on the card (9)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js T1, T9"
@@ -1115,9 +1100,9 @@
      "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {
-     "what": "5-player turn order track (spots)",
-     "published": 12,
-     "ours": 12,
+     "what": "5-player turn order track (one, with 12 spots)",
+     "published": 1,
+     "ours": 1,
      "state": "in",
      "source": "PHOTO",
      "test": "rules-ext-test.js X3",
@@ -1148,15 +1133,6 @@
      "state": "in",
      "source": "BOOK",
      "test": "rules-ext-test.js X3, W24",
-     "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
-    },
-    {
-     "what": "Wish cards in all",
-     "published": 22,
-     "ours": 22,
-     "state": "in",
-     "source": "PHOTO",
-     "test": "rules-ext-test.js W3",
      "checked": "23 Dec, second reader: published booklet, extras-check-test.js"
     },
     {

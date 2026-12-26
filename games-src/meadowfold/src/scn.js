@@ -56,6 +56,12 @@
     ],
     mut: [{ name: 'track scores wrong', js: 'MF.CARDS[4].pts=[1,4,6,10,15]' }]
   });
+  GXS.add({ id: 'mf-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'every box holds the published cards', fn: function () { return BXP.missing().join(', ') || true; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return !!(UI.setup && UI.setup.gift); }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="x3"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 10 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
   GXS.add({
     id: 'mf-zoom', name: 'Read an animal card', ask: 'Is the big card clear?', seed: 10, when: booted,
     setup: function () { begin({ np: 2, humans: 1, ai: 'normal', seed: 10 }); return wait(300); },
