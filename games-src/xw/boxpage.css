@@ -1,0 +1,3 @@
+/* colours of the page Boxes and cards (shell/gx-boxes.css) */
+#gxBoxes{--bx-bg:#100e2a;--bx-ink:#f1f0ff;--bx-soft:#bdbbe4;--bx-line:#6660b4;--bx-rule:#48428c;--bx-sheet:#211d50;--bx-off:#151331;--bx-hover:#2f2a70;--bx-acc:#ffc86b;--bx-accink:#1a1230;--bx-link:#ffd592;--bx-head:#1a1642;--bx-headink:#ffc86b;--bx-pic:#0a0820;--bx-font:"Exo 2",system-ui,sans-serif;color-scheme:dark}
+#gxBoxes .bpnone{display:grid;place-items:center;width:84px;height:84px;font-size:44px;color:var(--mc)}#gxBoxes .bps i::after{background:var(--bx-ink)}#gxBoxes .bps[aria-checked=true] i::after{background:var(--bx-accink)}

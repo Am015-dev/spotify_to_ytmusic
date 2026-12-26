@@ -81,11 +81,11 @@ function fleetNow(){return UI.size==='ready'||UI.size==='custom'?UI.size:UI.size
 function fleetHTML(){const now=fleetNow();return `<div class="row fleet" role="group" aria-label="What you fly">${FLEETS.map(([k,n,d])=>{const c=fleetCount(k==='all');return `<button class="btn ${now===k?'on':''}" data-fleet="${k}" aria-pressed="${now===k}">${n}<small>${typeof d==='function'?d():d||`${c.ships} classes, ${c.pilots} pilots`}</small></button>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fleet]');if(!b)return;const k=b.dataset.fleet;sfx('click');UI.size=k==='all'?'std':k;if(k==='custom'){UI.squads=UI.squads||[[],[]];UI.build=0}saveSetup();render()});
 // ---- which boxes are on: the title says it, one tap opens the switches; and who flies for whom ----
-const exOnN=()=>EXPS.filter(e=>UI.ex[e.k]).length;
-const exShort=()=>{const n=exOnN();return n?`With ${n} extra${n>1?'s':''}`:'Base box only'};
-const exLine=()=>exOnN()?`${exShort()}: ${EXPS.filter(e=>UI.ex[e.k]).map(e=>e.n.replace(/:.*/,'')).join(', ')}.`:'Base box only: three ship classes.';
+const exOnN=()=>EXPS.filter(e=>e.k!=='wreck'&&UI.ex[e.k]).length;/* the wreck is a piece of the box x5 */
+const exShort=()=>{const n=exOnN();return n?`With ${n} expansion${n>1?'s':''}`:'Base box only'};
+const exLine=()=>exOnN()?`${exShort()}: ${EXPS.filter(e=>e.k!=='wreck'&&UI.ex[e.k]).map(e=>e.n.replace(/:.*/,'')).join(', ')}.`:'Base box only: three ship classes.';
 function sidesHTML(){const sel=k=>`<label>${k?'Rival':'You'} <select data-fac="${k}" title="${esc(FACTION_BIO[UI.fac[k]]||'')}">${sidesOn().map(i=>`<option value="${i}" ${UI.fac[k]===i?'selected':''}>${esc(FACTIONS[i].n)}</option>`).join('')}</select></label>`;
-  return `<div class="row sides">${sel(0)}${sel(1)}<button class="btn" type="button" data-exopen="1">${exShort()}<small>Change</small></button></div>`}
+  return `<div class="row sides">${sel(0)}${sel(1)}<button class="btn" type="button" data-a="boxes">Boxes and cards<small>Choose, or look</small></button></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-exall],[data-exopen]');if(!t)return;sfx('click');
   if(t.dataset.exall){const c=UI.ex.clockMin;UI.ex=t.dataset.exall==='1'?allEx():{};if(c)UI.ex.clockMin=c;saveSetup()}else UI.optsOpen=true;render();const h=$('exphead');if(h)h.scrollIntoView({block:'start'})});
 // the first time a ship class of a box takes part: one line under "tap your ship", once on this device, one per round
