@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-26",
+  "game": "wildhaven",
+  "title": "Only printed boxes",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing",
+   "Two extra maps, two extra cards and a new building, each doing what the printed one does",
+   "Cards we made up ourselves have their own switch and start off",
+   "Everything we made up ourselves is out of the game",
+   "The Sea Wing and more maps are being built from the printed pieces"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "crown-city-smash",
   "title": "Every power card as printed",
   "items": [
@@ -43,18 +57,6 @@
    "The Weighted Die now works on every roll of your own",
    "No card we made up is in the game any more",
    "The first two expansions are in, as printed; the others come back one by one, built from the printed cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-26",
-  "game": "wildhaven",
-  "title": "Extras as printed",
-  "items": [
-   "See every card and piece, box by box",
-   "Each box shows how many it has and what is missing",
-   "Two extra maps, two extra cards and a new building, each doing what the printed one does",
-   "Cards we made up ourselves have their own switch and start off"
   ],
   "check": ""
  },
