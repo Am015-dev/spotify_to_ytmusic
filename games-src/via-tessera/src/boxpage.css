@@ -1,0 +1,11 @@
+/* "Boxes and cards": the game's colours and the size of its own faces inside the page */
+#gxBoxes{--bx-bg:#efdcb2;--bx-ink:#2b2018;--bx-font:'Alegreya Sans',sans-serif;--bx-acc:#f0c04e;--bx-accink:#2b2018;--bx-line:#5a3a22;--bx-rule:#c9ad78;--bx-sheet:#fdf8ec;--bx-off:#e6d3a8;--bx-link:#7d3014;--bx-soft:#4d3a28;--bx-hover:#fbeec4;--bx-pic:#dcc48e;--bx-head:#3b2416;--bx-headink:#fdf8ec}
+#gxBoxes .bpf .cd{width:122px;height:150px}#gxBoxes .bpf .cd .nm{height:28px;line-height:27px;font-size:16px}#gxBoxes .bpf .cd .art{width:48px;height:48px}#gxBoxes .bpf .cd .does{font-size:16px;line-height:18px}#gxBoxes .bpf .cd .two .art{width:34px;height:34px}
+#gxBoxes .bpf .ft{width:122px;min-height:120px;font-size:16px}#gxBoxes .bpf .ft b{font-size:16px}
+#gxBoxes .bpf .bxg{width:72px;height:72px}
+#gxBoxes .bpf .stall{width:122px;opacity:1;grid-template-columns:1fr;justify-items:center;text-align:center}#gxBoxes .bpf .stall .fc{grid-row:auto;flex-direction:row}#gxBoxes .bpf .stall>span:last-child{font-size:16px}
+#gxBoxes .bpf :is(.bxst,.bxdie){display:grid;gap:4px;width:100%;max-width:280px}#gxBoxes .bpf .bxst{grid-template-columns:1fr}#gxBoxes .bpf .bxdie{grid-template-columns:1fr 1fr}
+#gxBoxes .bpf :is(.bxst,.bxdie) i{padding:2px 4px;border:1.5px solid var(--bx-line);border-radius:6px;background:#fffaf0;font-size:16px;line-height:1.15;text-align:center}
+#gxBoxes .bpf :is(.bxvo,.bxsp){display:grid;justify-items:center;gap:6px}#gxBoxes .bpp .bxvo .bxpic{width:80px;height:76px}#gxBoxes .bpp .bxsp .bxpic{width:110px;height:66px;max-width:100%}.bxsp .num{font-size:14px;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:#2b2018}
+@media (max-width:899px){#gxBoxes .bpc{grid-template-columns:136px minmax(0,1fr)}}
+@media (max-width:899px){#gxBoxes .bpc .bpx{top:auto;bottom:6px}#gxBoxes .bpc:has(.bpx){min-height:200px}}

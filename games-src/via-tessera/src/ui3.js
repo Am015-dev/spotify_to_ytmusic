@@ -35,6 +35,7 @@ function showTitle() {
     (ways.length > 1 ? '<div class="seg ways" role="group" aria-label="Way to play">' + ways.map(function (w) { return '<button type="button" data-way="' + w + '" aria-pressed="' + (w === UI.way) + '">' + WAYS[w].n + '</button>'; }).join('') + '</div>' : '') +
     '<p class="small tinfo">' + (UI.map === 'any' ? 'A surprise map' : D.mapName(map) + ', ' + D.MAPS[map].PROVS.length + ' regions') + '. ' + left + ' market cards. ' + boxLine() + ' ' + loneLine() + '</p>' +
     '<button type="button" class="btn alt" id="tbox">Boxes and maps</button>' +
+    '<button type="button" class="btn alt" data-bx-open>Boxes and cards</button>' +
     '<button type="button" class="btn alt" id="tlvl" aria-label="Rival level">Level: ' + UI.lvl[0].toUpperCase() + UI.lvl.slice(1) + ' \u25B8</button>' +
     (UI.np < 2 ? '' : '<button type="button" class="btn alt" id="thot">' + ['Two', 'Three', 'Four', 'Five', 'Six'][UI.np - 2] + ' players, one device</button>') +
     '<button type="button" class="btn alt" id="trules">How to play</button></div></div>';
@@ -92,7 +93,7 @@ function showMenu(set) {   // two pages: the short menu, and behind it the switc
     return;
   }
   drawer('Settings', '<button type="button" class="btn alt" id="mback">Back to the menu</button><div class="seg"><button type="button" id="mh" aria-pressed="' + UI.hints + '">Hints ' + (UI.hints ? 'on' : 'off') + '</button><button type="button" id="ms" aria-pressed="' + !UI.mute + '">Sound ' + (UI.mute ? 'off' : 'on') + '</button></div>' +
-    '<button type="button" class="btn alt" id="mspd">Speed: ' + (UI.speed === 'run' ? 'Run on' : 'Wait for tap') + '</button><button type="button" class="btn alt" id="mcards">Every card</button><button type="button" class="btn alt" id="mcred">Credits</button>');
+    '<button type="button" class="btn alt" id="mspd">Speed: ' + (UI.speed === 'run' ? 'Run on' : 'Wait for tap') + '</button><button type="button" class="btn alt" id="mcards">Every card</button><button type="button" class="btn alt" data-bx-open>Boxes and cards</button><button type="button" class="btn alt" id="mcred">Credits</button>');
   $('#mh').onclick = function () { UI.hints = !UI.hints; UI.learn = UI.hints && UI.learn; LS.set('hints', UI.hints ? '1' : '0'); render(); showMenu(true); };
   $('#ms').onclick = function () { UI.mute = !UI.mute; LS.set('mute', UI.mute ? '1' : '0'); showMenu(true); };
   $('#mspd').onclick = function () { UI.speed = UI.speed === 'run' ? 'tap' : 'run'; LS.set('speed', UI.speed); if (UI.speed === 'run' && UI._tapw) { UI._tapw = false; hurry(); } showMenu(true); };

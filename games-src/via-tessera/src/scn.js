@@ -31,6 +31,13 @@
     checks: [{ kind: 'play', name: 'buy', snap: function () { return { h: G.pl[0].hand.length }; }, steps: [{ sel: '#sheet .mc.can .cd' }], idle: function () { return !VTUI.UI.busy; },
       verify: function (b) { return G.pl[0].hand.length === b.h + 1 || 'no card bought'; } }],
     mut: [{ name: 'cannot buy', js: 'VT.canBuyCard = function(){ return false; }' }] });
+  GXS.add({ id: 'vt-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 9, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'only the card display is missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Partners 78 of 79 cards, tiles and maps' || m || 'no gap named'; } },
+      { kind: 'fn', name: 'every map holds the printed numbers', fn: function () { return BXP.mapGaps().join(', ') || true; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x4"]', name: 'switch one box', state: function () { return !!VTUI.UI.opt.forum8; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="x4"]', name: 'see its tiles', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 8 || b + ' tiles shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one tile big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big tile'; } }] });
   GXS.add({ id: 'vt-result', name: 'Result: score table', ask: 'Can you read every patron row?', seed: 8, when: booted,
     setup: function () { return go(8).then(function () { var n = 0; G.pl[0].ai = 'easy'; while (G.phase === 'play' && n++ < 4000) VT.performMove(G, VAI.choose(G, 'easy')); VTUI.render(); VTUI.showResult(); }); },
     checks: [{ kind: 'visible', sel: '#result .sc-table', name: 'score table' }, { kind: 'visible', sel: '#ragain', name: 'Play again' }] });
