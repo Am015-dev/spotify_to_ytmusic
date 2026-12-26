@@ -20,6 +20,7 @@ function showTitle() {
   m.appendChild(btn(saved || camp ? 'Continue' : 'Play', 'go', function () { quickPlay(); }, 'playbtn0'));
   m.appendChild(btn('First game: learn while you play', '', function () { WDROOMS.first(); }, 'learnbtn'));
   if (camp) { var nc = btn('New campaign', 'quiet', function () { if (nc.dataset.sure) { showParty(); return; } nc.dataset.sure = 1; nc.textContent = 'Your campaign ends. Tap again'; }, 'newcampbtn'); m.appendChild(nc); }
+  m.appendChild(btn('Boxes and cards', 'quiet', function () { BXP.open(); }, 'boxesbtn'));
   s.appendChild(m);
   s.appendChild(el('p', 'sub', '2 to 4 heroes. Playing alone? You lead them all.'));
   showOnly('start');
@@ -278,7 +279,7 @@ function initDrawers() {
   GX.onShow = function (id) { if (prev) try { prev(id); } catch (e) { } if (id === 'logd') $('logd').querySelector('.gx-drawer-body').innerHTML = logHTML(); if (id === 'refd') $('refd').querySelector('.gx-drawer-body').innerHTML = refHTML(); };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', function () { GX.show('rulesd'); }]].concat(window.GXST ? [['Lessons', function () { GX.close(); GXST.picker(); }]] : [], G && !G.done ? [['Restart', function () { GX.close(); var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); }, true]] : [], [['Leave', function () { GX.close(); save(); showTitle(); }]]); },
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Boxes and cards', function () { GX.close(); BXP.open(); }]].concat(window.GXST ? [['Lessons', function () { GX.close(); GXST.picker(); }]] : [], G && !G.done ? [['Restart', function () { GX.close(); var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); }, true]] : [], [['Leave', function () { GX.close(); save(); showTitle(); }]]); },
       game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }, 'setcamp'), btn('New campaign', '', function () { var nc = $('setnewc'); if (CAMP && !nc.dataset.sure) { nc.dataset.sure = 1; nc.textContent = 'Your campaign ends. Tap again'; return; } GX.close(); save(); showParty(); }, 'setnewc')])); S.querySelector('#setcamp').hidden = !(UI.tut || (CAMP || (CAMP = C.load()))); },
       help: function (S) { if (window.WDGuide) { var gm = WDGuide.mode(), gb = function (m, t) { var b = btn(t, '', function () { WDGuide.set(m); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); b.setAttribute('aria-pressed', gm === m ? 'true' : 'false'); return b; }; S.appendChild(GX.row('Guide', [gb('auto', 'Auto'), gb('on', 'Always'), gb('off', 'Off')], 'Auto: the glowing next step for the lessons and your first two scenarios, then only when you tap Hint.')); }
         S.appendChild(GX.row('Read', [btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })])); },

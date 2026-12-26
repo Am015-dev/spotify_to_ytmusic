@@ -89,7 +89,7 @@ function renderCrew() {
   for (const a of G.abil) b.appendChild(h('div.why', h('b', D.abilities[a].name + ': '), D.abilities[a].text));
   for (const s of [0, 1]) b.appendChild(h('div.rcard', ART['crew-' + s] ? h('img.ri', { src: ART['crew-' + s], alt: '' }) : null, h('div.rt', h('b', D.crew[s].name + (G.ai[s] ? ' (computer ' + G.ai[s] + ')' : '')), h('div.sm', D.crew[s].story))));
 }
-function renderMenu() { GX.short('setd', $('#setbody'), () => [['Rules', () => GX.show('rulesd')]].concat([['Flight briefing', 'goalopen']], typeof NET !== 'undefined' && NET.on ? [] : [['First flight', 'offeryes', !!(G && !G.over)], ['New flight', 'menu']]), renderPrefs); }
+function renderMenu() { GX.short('setd', $('#setbody'), () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', 'boxes']].concat([['Flight briefing', 'goalopen']], typeof NET !== 'undefined' && NET.on ? [] : [['First flight', 'offeryes', !!(G && !G.over)], ['New flight', 'menu']]), renderPrefs); }
 document.documentElement.classList.add('gx-plain');   // plain reading windows (shell.css), also before the menu was opened once
 function renderPrefs() {
   const b = $('#setbody'); b.innerHTML = ''; const row = (l, ...k) => b.appendChild(h('div.mrow', h('div.lbl', l), h('div.mbt', k)));

@@ -1,0 +1,7 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the deep */
+#gxBoxes{--bx-bg:#0d0b10;--bx-ink:#efe4cc;--bx-soft:#c4b9a2;--bx-line:#6a5a70;--bx-rule:#3a3040;--bx-sheet:#1c1822;--bx-off:#16121b;--bx-hover:#2f2838;--bx-acc:#e8a33c;--bx-accink:#1a0f05;--bx-link:#ffd98a;--bx-head:#241c28;--bx-headink:#ffd98a;--bx-pic:#2b2533;--bx-font:'Alegreya Sans',system-ui,sans-serif;color:var(--bx-ink);user-select:text;font-size:17px}
+#gxBoxes .bpp{position:relative;overflow:hidden}#gxBoxes .bpp>:not(i){position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;object-fit:contain}
+#gxBoxes .bpn{background:#3a2e3e}#gxBoxes .bpn i{color:var(--bx-link);font-style:normal}
+/* this game has no box to switch: no quick buttons, no line about the next game */
+#gxBoxes .bpq,#gxBoxes .bplist>p{display:none}
+#start #boxesbtn{font-size:16px}

@@ -24,6 +24,7 @@ function titleEl() {
   return h('div.ttl', bg, h('div.ttl-in', h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Final Approach')), h('p.tag', 'Two seats. Eight dice. One runway.'),
     h('div.tbtns', done ? h('button.tbtn.go', { 'data-a': 'play', type: 'button' }, h('b', 'Play the full flight'), h('span', 'Seven rounds with Ravi')) : tutEl('tbtn.go'),
       h('button.tsec', { 'data-a': 'setup', type: 'button' }, h('b', 'Choose your flight'), h('span', flightList().length + ' flights, ' + boxSays())),
+      h('button.tsec', { 'data-a': 'boxes', type: 'button' }, h('b', 'Boxes and cards'), h('span', 'Every card, box by box')),
       h('div.qrow', done ? h('button.qseg', { 'data-a': 'offeryes', type: 'button' }, 'First flight') : h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Full flight'),
         camp ? h('button.qseg', { 'data-a': 'camp', type: 'button' }, 'Journey') : null, h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'), sv ? h('button.qseg', { 'data-a': 'loadsave', type: 'button' }, 'Resume') : null))));
 }
@@ -39,9 +40,7 @@ function setupEl() {
   const head = h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Choose your flight'));
   const sum = h('div.ssum', h('span.sline', D.crew[o.role].role + ' · ' + D.airports[sc.ap].name + ' (' + sc.title + ') · computer ' + o.level), h('button.btn.alt', { 'data-a': 'cfgopen', type: 'button', 'aria-expanded': open ? 'true' : 'false' }, 'Configure'));
   const scn = h('div'); for (const col of ['green', 'yellow', 'red', 'black']) { scn.appendChild(h('div.band', h('i', { style: 'background:' + D.diffs[col].c }), D.diffs[col].name)); const g = h('div.scn'); for (const s of flightList().filter(x => x.col === col)) g.appendChild(h('button.scb' + (o.scenario === s.id ? '.on' : ''), { type: 'button', 'data-a': 'scen', 'data-id': s.id, style: 'border-left-color:' + D.diffs[col].c, 'aria-pressed': o.scenario === s.id ? 'true' : 'false' }, UI.won[s.id] ? h('i.ld', '✓') : null, boxMark(s), h('b', D.airports[s.ap].name + ': ' + s.title), h('span', scLine(s)))); scn.appendChild(g); }
-  const bx = h('div.seg.bxs', h('span.lbl', 'More boxes'), FA.BOXES.map(b => h('button.chipb.bxb' + (boxOn(b.id) ? '.on' : ''), { type: 'button', role: 'switch', 'data-a': 'boxsw', 'data-id': b.id, 'aria-checked': boxOn(b.id) ? 'true' : 'false' }, h('b', b.name + (boxOn(b.id) ? ': on' : ': off')), h('span', b.line))));
-  const all = boxesOn().length === FA.BOXES.length, none = !boxesOn().length;
-  const extras = h('div.seg.exline', h('b', boxesLine()), none ? null : h('button.chipb', { type: 'button', 'data-a': 'boxall', 'data-v': '0' }, 'Base box only'), all ? null : h('button.chipb', { type: 'button', 'data-a': 'boxall', 'data-v': '1' }, 'All extras'));
+  const extras = h('div.seg.exline', h('b', boxesLine()), h('button.chipb', { type: 'button', 'data-a': 'boxes' }, 'Boxes and cards'));
   const ab = h('div.seg', h('span.lbl', 'Ability cards'));
   if (sc.ab) { const ids = Object.keys(D.abilities), cur = o.abil && o.abil.length ? o.abil : suggestAbil(sc); ids.forEach(id => ab.appendChild(h('button.chipb' + (cur.includes(id) ? '.on' : ''), { type: 'button', 'data-a': 'abil', 'data-id': id, title: D.abilities[id].text, 'aria-pressed': cur.includes(id) ? 'true' : 'false' }, D.abilities[id].name))); ab.appendChild(h('span.sm', 'Take ' + sc.ab + '. ' + cur.map(a => D.abilities[a].name + ': ' + D.abilities[a].text).join(' ') )); }
   else ab.appendChild(h('span.sm', 'This scenario uses no ability cards.'));
@@ -49,10 +48,10 @@ function setupEl() {
     ph ? h('div.cfghead', h('b', 'Configure the flight'), h('button.btn', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null,
     h('div.rolegrid', roleCard(0), roleCard(1)),
     h('div.seg', h('span.lbl', 'Computer crewmate'), ['easy', 'normal', 'hard'].map(v => h('button.chipb' + (o.level === v ? '.on' : ''), { 'data-a': 'level', 'data-v': v, type: 'button', 'aria-pressed': o.level === v ? 'true' : 'false' }, v))),
-    ph ? null : bx, scn, ab, ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
+    scn, ab, ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   const go = h('div.sgo', tutEl('sbtn'), h('button.sbtn.big', { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the flight'), h('span', D.airports[sc.ap].name + ': you as ' + D.crew[o.role].role + ' with a computer ' + D.crew[1 - o.role].role.toLowerCase())),
     h('div.sgrid3', h('button.sbtn', { 'data-start': 'guided', 'data-a': 'guided', type: 'button' }, h('b', 'Flight school'), h('span', 'learn one control at a time')), h('button.sbtn', { 'data-start': 'hot', 'data-a': 'start', 'data-m': 'hot', type: 'button' }, h('b', 'Hot-seat'), h('span', 'two people, one device')), h('button.sbtn', { 'data-start': 'ai', 'data-a': 'start', 'data-m': 'watch', type: 'button' }, h('b', 'Watch'), h('span', 'a computer crew flies it'))));
-  return h('div.setup.scard', head, extras, ph ? bx : null, ph ? sum : h('p.ssub', 'Pick an airport, your seat and how sharp the computer crewmate is. New to the game? Start with flight school.'), cfg, go);
+  return h('div.setup.scard', head, extras, ph ? sum : h('p.ssub', 'Pick an airport, your seat and how sharp the computer crewmate is. New to the game? Start with flight school.'), cfg, go);
 }
 function onlineEl() {
   return h('div.scard.onlv', h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Play online')),
@@ -95,8 +94,6 @@ document.addEventListener('click', ev => {
     case 'role': optObj().role = +d.r; renderStart(); break;
     case 'level': optObj().level = d.v; renderStart(); break;
     case 'scen': { const o = optObj(); o.scenario = d.id; o.abil = []; renderStart(); break; }
-    case 'boxall': { const o = optObj(); UI.prefs.boxes2 = Object.fromEntries(FA.BOXES.map(b => [b.id, d.v === '1'])); savePrefs(); if (!flightList().some(s => s.id === o.scenario)) { o.scenario = 'g1'; o.abil = []; } renderStart(); break; }
-    case 'boxsw': { const o = optObj(); UI.prefs.boxes2 = Object.assign({}, UI.prefs.boxes2, { [d.id]: !boxOn(d.id) }); savePrefs(); if (!flightList().some(s => s.id === o.scenario)) { o.scenario = 'g1'; o.abil = []; } renderStart(); break; }
     case 'closed': toast(CLOSED[d.k]); break;
     case 'abil': { const o = optObj(), sc = FA.scen(o.scenario); let cur = (o.abil && o.abil.length ? o.abil : suggestAbil(sc)).slice(); const i = cur.indexOf(d.id); if (i >= 0) cur.splice(i, 1); else { cur.push(d.id); if (cur.length > sc.ab) cur.shift(); } o.abil = cur; renderStart(); break; }
     case 'menu': showStart(); break;

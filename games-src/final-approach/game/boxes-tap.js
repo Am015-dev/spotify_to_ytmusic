@@ -14,10 +14,10 @@ async function fly(browser, url, id, W, H) {
   try {
     await p.goto(url); await sleep(900);
     await p.evaluate(() => { AIDELAY = 120; UI.sv = 'setup'; UI.seed = 4711; UI.prefs.sound = false; renderStart(); }); await sleep(150);
-    await tapOn('[data-a=boxall][data-v="0"]');   // base box only, asked by name
+    await tapOn('[data-a=boxes]'); await tapOn('[data-bpall="base"]'); await tapOn('[data-bpback]');   // base box only, asked by name
     if (phone && await p.locator('#cfg[hidden]').count()) await tapOn('[data-a=cfgopen]');
     if (await p.locator('[data-a=scen][data-id=' + id + ']').count()) bad.add('the flight is offered although its box is off');
-    await tapOn('[data-a=boxsw][data-id=' + box + ']'); if (!await p.locator('[data-a=scen][data-id=' + id + ']').count()) bad.add('the switch does not bring the flight');
+    await tapOn('[data-a=boxes]'); await tapOn('.bplist [data-bpsw=' + box + ']'); await tapOn('[data-bpback]'); if (!await p.locator('[data-a=scen][data-id=' + id + ']').count()) bad.add('the switch does not bring the flight');
     await shot('0switch'); await tapOn('[data-a=scen][data-id=' + id + ']'); if (phone) await tapOn('[data-a=cfgclose]'); await tapOn('[data-start=vs]'); await sleep(400);
     await sleep(1300); const card = p.locator(phone ? '.fa-goal' : '#rs.story'); await card.first().waitFor({ timeout: 6000 }).catch(() => { }); if (!await card.count() || !await p.evaluate(([id, t]) => flightMods(FA.scen(id)).filter(m => D.mods[m].box).every(m => t.includes(D.mods[m].text)) && t.includes(setupNote(FA.scen(id))), [id, await card.innerText()])) bad.add('no card explains the new rules'); await shot('1card'); await tapOn(phone ? '.fa-goal .rgo' : '#rs [data-a=rsclose]');
     let prev = null, last = '', at = Date.now(), t0 = Date.now(), round = -1;

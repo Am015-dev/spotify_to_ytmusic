@@ -16,6 +16,12 @@
         steps: [{ sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }], idle: idle,
         verify: function () { return G.phase === 'turns' || G.phase === 'over' || 'still ' + G.phase; } }],
     mut: [{ name: 'Ready does nothing', js: 'document.getElementById("readybtn") && (doMove = function(){})' }] });
+  GXS.add({ id: 'wd-boxes', name: 'Boxes and cards', ask: 'Can you see every box and its cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'only the known gap: 12 reference and warning cards', fn: function () { var m = BXP.missing().join(', '); return m === 'Base box 887 of 899 cards and pieces' || m || 'no gap reported'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base box', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b >= 500 || b + ' cards shown'; } },
+      { kind: 'fn', name: 'no card text is broken', fn: function () { var bad = [].filter.call(document.querySelectorAll('.bpcards [data-bpcard]'), function (e) { return /undefined|NaN|\[object|(^|[ ,:])\?([ ,.]|$)/.test(e.textContent); }).map(function (e) { return e.dataset.bpcard; }); return !bad.length || bad.slice(0, 8).join(' '); } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
   GXS.add({ id: 'wd-zoom', name: 'Zoom the map', ask: 'Do + and − zoom the map?', seed: 6, when: booted,
     setup: function () { fresh(1); return calm(); },
     checks: [{ kind: 'tap', sel: '#zin', name: 'zoom in', state: function () { return CAM.z; }, expect: function (b, a) { return a > b || 'zoom ' + b + ' -> ' + a; } }] });

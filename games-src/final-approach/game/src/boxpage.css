@@ -1,0 +1,5 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the cockpit */
+#gxBoxes{--bx-font:var(--font);--bx-bg:#eef2f5;--bx-ink:#14202c;--bx-soft:#4a5a6a;--bx-line:#14202c;--bx-rule:#c3ced8;--bx-sheet:#ffffff;--bx-off:#dde4ea;--bx-hover:#fdf0cf;--bx-acc:#f2b92c;--bx-accink:#1a1208;--bx-link:#1d55a8;--bx-pic:#2c5f6c;user-select:text}
+#gxBoxes .bpp>svg{width:100%;height:100%;max-width:100%}#gxBoxes .bpp>svg:not(.cpic){height:86%;max-width:90%}
+#gxBoxes .bpc .bpt>span,#gxBoxes .bpc .bpt strong{font-size:16px}
+@media (max-width:899px){#gxBoxes .bpc:has(.wide){display:flex}#gxBoxes .bpc:has(.wide) .bpp{height:auto;aspect-ratio:360/220;border-right:0;border-bottom:2px solid var(--bx-line);border-radius:10px 10px 0 0}}
