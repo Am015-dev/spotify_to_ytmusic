@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-26",
+  "game": "vinegrave",
+  "title": "A first game that teaches the rules",
+  "items": [
+   "The aim and your turn first, then every action once, on the table",
+   "Boxes and cards: see every card, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "wildmark",
   "title": "A first game that explains itself",
   "items": [
