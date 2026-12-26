@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 26 Dec 22:26 | doorkick-dungeon, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 16:23 | rampart-and-vine wickdeep via-tessera, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 16:17 | sunglaze cauldron-fair emberclimb final-approach eternal-decks sands-of-qamar gloamwar hoardbreakers hollowbough kaiten-kitchen meadowfold lantern-dive shipwreck-isle onyx-atelier short-fuse redline-rally thornbound stitchwise twin-thrones tidewake vale-of-banners wildhaven wildmark, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 15:23 | vinegrave, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |

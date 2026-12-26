@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-26",
+  "game": "doorkick-dungeon",
+  "title": "Orcs at the Door, as printed",
+  "items": [
+   "Choose the base box and expansions on the start screen",
+   "See every card, box by box",
+   "Every box counted: no card missing",
+   "Every card of the first expansion now does what the printed one does",
+   "The cards page says which cards are printed ones and which are ours"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "via-tessera",
   "title": "Boxes and cards",
   "items": [
@@ -310,17 +323,6 @@
   "items": [
    "Choose the base box and 12 expansions",
    "See every card, box by box, with the count"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-26",
-  "game": "doorkick-dungeon",
-  "title": "Boxes and cards",
-  "items": [
-   "Choose the base box and expansions on the start screen",
-   "See every card, box by box",
-   "Every box counted: no card missing"
   ],
   "check": ""
  },
