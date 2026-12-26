@@ -454,17 +454,17 @@ var PATX = {
   foxE: '0,0x 1,0b 0,1s 1,-1h 0,-1h -1,0e -1,1s', foxF: '0,0x 1,0b 1,-1b 0,-1b -1,1x 0,1x -1,0.', foxG: '0,0x 1,0. 1,-1. 0,-1. -1,0. -1,1. 0,1.', foxP: '0,0x 1,0b 0,1e -1,1e 1,-1s 0,-1s -1,0s', x: '0,0. 1,0. 0,1. 1,-1.',
   f: '0,0? 1,0? 0,1? 1,-1. -1,1. 1,1.', i: '0,0? 1,0? 0,1? 1,-1? -1,1. 2,-1.'
 };
-function patOf(a) {
-  var s = cset(a), t = s === 'a' ? null : PATX[a + s] || PATX[s], K = { b: 'bear', e: 'elk', s: 'salmon', h: 'hawk', x: 'fox', '?': a };
+function patOf(a, set) {
+  var s = set || cset(a), t = s === 'a' ? null : PATX[a + s] || PATX[s], K = { b: 'bear', e: 'elk', s: 'salmon', h: 'hawk', x: 'fox', '?': a };
   return t ? t.split(' ').map(function (c) { var p = c.slice(0, -1).split(','); return [+p[0], +p[1], K[c.slice(-1)] || 0]; }) : PAT[a];
 }
-function patSvg(a) {
+function patSvg(a, set) {
   var s = 13, out = '', xs = [], ys = [];
-  patOf(a).forEach(function (c) { var x = s * SQ3 * (c[0] + c[1] / 2), y = s * 1.5 * c[1]; xs.push(x); ys.push(y);
+  patOf(a, set).forEach(function (c) { var x = s * SQ3 * (c[0] + c[1] / 2), y = s * 1.5 * c[1]; xs.push(x); ys.push(y);
     out += '<polygon points="' + poly(x, y, s - 0.6, [0, 1, 2, 3, 4, 5]) + '" fill="' + (c[2] ? 'rgba(243,234,210,.9)' : 'rgba(120,140,110,.22)') + '" stroke="rgba(20,30,20,.55)" stroke-width="1"/>';
     if (c[2]) out += tokenSvg(c[2], x, y, s * 0.62); });
   var x0 = Math.min.apply(null, xs) - s, x1 = Math.max.apply(null, xs) + s, y0 = Math.min.apply(null, ys) - s, y1 = Math.max.apply(null, ys) + s;
-  return '<svg class="pat" viewBox="' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (x1 - x0).toFixed(1) + ' ' + (y1 - y0).toFixed(1) + '" role="img" aria-label="Example: a scoring ' + esc(cinfo(a).title) + ' shape">' + out + '</svg>';
+  return '<svg class="pat" viewBox="' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (x1 - x0).toFixed(1) + ' ' + (y1 - y0).toFixed(1) + '" role="img" aria-label="Example: a scoring ' + esc((set ? WM.cardInfo(a, set) : cinfo(a)).title) + ' shape">' + out + '</svg>';
 }
 function mkTok(a, plate) { return '<svg viewBox="-12 -12 24 24" aria-hidden="true">' + tokenSvg(a, 0, 0, 11, plate ? ' plate' : '') + '</svg>'; }
 function cset(a) { var c = G && WM.cardsOf(G, UI.view, meSeat()); return c && c[a] || 'a'; }
@@ -734,7 +734,7 @@ function showTitle() {
     '<button type="button" class="' + (sv || !UI.prefs.first ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + (c.cards === 'scen' ? '' : ', ' + xWord(c)) + '</small></button>' +
     (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
     '<div class="trow">' + (UI.prefs.first ? '<button type="button" class="ab" id="firstB">First game<small>in 4 stages</small></button>' : '') + '<button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
-    '<button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button></div></div>';
+    '<div class="tlinks"><button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button><button type="button" class="tlink" data-bx-open>Boxes and cards</button></div></div></div>';
 }
 // the title shows the game's own pieces: a few land tiles with their animals, on the wooden table
 function titleTiles() {
@@ -819,7 +819,7 @@ function boot() {
     GX.settings({ id: 'setd', title: 'Menu',
       menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['First game', function () { GX.close(); fgStart(); }, !!(G && !G.over)], ['Lessons', function () { GX.close(); tutStart(); }],
         ['New game', function () { GX.close(); if (UI.mode === 'camp' && UI.camp) campStart(UI.camp); else if (UI.cfg && UI.mode === 'quick') newGame(Object.assign({}, UI.cfg, { seed: null })); else { UI.sv = 'setup'; showTitle(); } }, !!(G && !G.over)], ['Leave', function () { GX.close(); UI.sv = 'title'; showTitle(); }]]; },
-      game: function (S) { S.appendChild(GX.row('Hints', GX.onoff(hintsOn(), function () { hintsFlip(); }, 'Hints'), 'Point previews and the best pick')); },
+      game: function (S) { S.appendChild(GX.row('Hints', GX.onoff(hintsOn(), function () { hintsFlip(); }, 'Hints'), 'Point previews and the best pick')); var bx = document.createElement('button'); bx.type = 'button'; bx.className = 'gx-sb'; bx.textContent = 'Boxes and cards'; bx.setAttribute('data-bx-open', ''); S.appendChild(GX.row('Box by box', [bx])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; savePrefs(); }))); if (window.GXMUS && (window.WM_MUSIC || []).length) { var m = document.createElement('button'); m.type = 'button'; m.className = 'gx-sb'; m.textContent = 'Choose tracks'; m.onclick = function () { GXMUS.open(); }; S.appendChild(GX.row('Music', [m])); } },
       about: { name: 'Wildmark', version: '1.0', text: 'Original names and rules text. Temporary art icons: game-icons.net (Delapouite, Lorc), CC BY 3.0.' } });
     AIDELAY = GX.aiDelay ? GX.aiDelay(650) : 650; if (GX.onPref) GX.onPref(function (k) { if (k === 'ai') AIDELAY = GX.aiDelay(650); });

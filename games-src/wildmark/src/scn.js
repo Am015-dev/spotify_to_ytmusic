@@ -72,6 +72,14 @@
       { kind: 'eq', name: 'your total', a: function () { var r = document.querySelectorAll('#rs .st .tot td b'); return +r[0].textContent; }, b: function () { return G.res[0].total; } }]
   });
   GXS.add({
+    id: 'wm-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { UI.sv = 'title'; showTitle(); BXP.open(); return wait(300); },
+    checks: [{ kind: 'fn', name: 'only the two cards that are not public are missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Rare Visitors 4 of 5 cards and tiles, Far Waymarks 14 of 15 cards and tiles' || m || 'no gaps named'; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one box out', state: function () { return !!UI.setup.x.duo; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards h3').length; }, expect: function (a, b) { var n = BXP.total('base'); return n === 162 && !!document.querySelector('.bpg [data-bpcard="sc:15"]') || n + ' counted'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }]
+  });
+  GXS.add({
     id: 'wm-first', name: 'First game: a whole game in four stages', ask: 'Do I know what to do and why?', seed: 3, when: function () { return booted() && typeof fgStart === 'function'; },
     setup: function () { try { GXH.setEnabled(false); } catch (e) { } UI.fast = true; window.ANIM = false; AIDELAY = 30; fgStart(); return wait(400); },
     checks: [

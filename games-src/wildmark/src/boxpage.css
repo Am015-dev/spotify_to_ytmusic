@@ -1,0 +1,8 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the wooden table */
+#gxBoxes{--bx-font:var(--font,system-ui,sans-serif);--bx-bg:#f3e7cc;--bx-ink:#33261a;--bx-soft:#665240;--bx-line:#5e4527;--bx-rule:#e0cda6;--bx-sheet:#fdf7e8;--bx-off:#e8d9b8;--bx-hover:#fbeec4;--bx-acc:#e9b44a;--bx-accink:#33261a;--bx-link:#8c3b1f;--bx-head:#5e4527;--bx-headink:#fdf7e8;--bx-pic:#d9c495;user-select:text}
+#gxBoxes .bpp .wic{width:auto;height:80%}#gxBoxes .bpp:not(.bpf) .bxart{width:100%;height:94%;max-width:96%}
+#gxBoxes .bxrow{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px;width:100%;max-width:200px}#gxBoxes .bpp:not(.bpf) .bxrow svg{width:31%;height:auto}
+#gxBoxes .bpt .pat{height:70px;width:auto;max-width:100%}
+@media (max-width:899px){#gxBoxes .bpt{min-width:0}#gxBoxes .bpt .pat{height:60px}}
+#gxBoxes .bpc,#gxBoxes .bpt span{font-size:16px}#gxBoxes .bpt em,#gxBoxes .bps,#gxBoxes .bpin,#gxBoxes .bpx{font-size:16px}
+.tlinks{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px}
