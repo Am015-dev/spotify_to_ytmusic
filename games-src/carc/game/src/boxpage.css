@@ -2,4 +2,5 @@
 #gxBoxes{--bx-bg:#f6ead2;--bx-ink:#2d2016;--bx-soft:#554332;--bx-line:#6b1c2c;--bx-rule:#e0cda6;--bx-sheet:#fbf3e0;--bx-off:#ecdfc2;--bx-hover:#fdeec2;--bx-acc:#a94a29;--bx-accink:#fff;--bx-link:#8a3420;--bx-head:#6b1c2c;--bx-headink:#fdf1d8;--bx-pic:#e7dcbb;user-select:text}
 #gxBoxes .bpp>svg,#gxBoxes .bpp .pc,#gxBoxes .bpp .pc>*,#gxBoxes .bpp>.ic,#gxBoxes .bpp>.ic svg,#gxBoxes .bpp>span>svg,#gxBoxes .bpp>span>.ic,#gxBoxes .bpp>span>.ic svg{width:100%;height:100%;object-fit:contain}
 #gxBoxes .bpp>span{display:block;width:100%;height:100%}
-.bxrow{display:flex;gap:8px;align-self:stretch;justify-content:center}#modal .bxrow .btn{flex:1 1 0;min-width:0;margin-top:0;margin-bottom:0}
+.bxrow{display:flex;gap:8px;align-self:stretch;justify-content:center}#modal .bxrow .btn{flex:1 1 0;padding-inline:0;min-width:0;margin-top:0;margin-bottom:0}
+@media (max-width:759px){#modal .bxrow{gap:4px}#modal .bxrow .btn{flex:1 1 34%;font-size:16px;white-space:nowrap}#modal .bxrow .btn+.btn{flex:1 1 58%}}

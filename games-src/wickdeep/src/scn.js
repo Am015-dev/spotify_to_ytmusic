@@ -68,7 +68,7 @@
       { kind: 'tap', sel: '#tray .plan .slot', name: 'tap the 1st slot: what the number means', state: function () { return !!document.querySelector('.kwtip'); }, expect: function (b, a) { return (!b && a) || 'no tip'; } }] });
   GXS.add({ id: 'wd-title', name: 'Title', ask: 'Is there one lit Start button, with the first game beside it?', seed: 1, when: booted,
     setup: function () { localStorage.setItem('wickdeep-intro-v1', '1'); WDUI.showTitle(); return calm(); },
-    checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'visible', sel: '#learnbtn', name: 'First game' }, { kind: 'fn', name: 'one lit button of two', fn: function () { var b = document.querySelectorAll('#start .menu button'); return (b.length === 2 && document.querySelectorAll('#start .menu .go').length === 1) || b.length + ' buttons'; } }] });
+    checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'visible', sel: '#learnbtn', name: 'First game' }, { kind: 'fn', name: 'one lit button of two', fn: function () { var b = document.querySelectorAll('#start .menu button:not(#boxesbtn)'); /* the quiet link to the cards is no way to start */ return (b.length === 2 && document.querySelectorAll('#start .menu .go').length === 1) || b.length + ' buttons'; } }] });
   GXS.add({ id: 'wd-gloss', name: 'Rules glossary', ask: 'Can you look up a word?', seed: 1, when: booted,
     setup: function () { fresh(1); GXR.open('words'); return calm(); },
     checks: [{ kind: 'visible', sel: '#gxr h2', name: 'glossary' }] });
