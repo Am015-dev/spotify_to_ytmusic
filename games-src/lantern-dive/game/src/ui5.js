@@ -55,7 +55,7 @@ function renderPrefs() {
   row('Sound', tog('sound', UI.prefs.sound, 'Sound effects'), tog('music', UI.prefs.music, 'Music'), h('button.btn.alt', { 'data-a': 'musicopen', type: 'button' }, 'Choose music'));
   { const gg = gfxPref(); row('Graphics' + (PX.on ? (gg === 'auto' ? ' (now ' + PX.q + ')' : '') : ' (simple view)'), ...[['auto', 'Auto'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']].map(([v, n]) => h('button.btn' + (gg === v ? '' : '.alt'), { 'data-a': 'gfx', 'data-v': v, type: 'button', 'aria-pressed': gg === v ? 'true' : 'false' }, n))); }
   let sp = ''; try { sp = /[?&]perf=1/.test(location.search) && window.PerfHUD && PerfHUD.buttonsHTML ? PerfHUD.buttonsHTML('btn alt') : ''; } catch (e) { }   // Show speed / Test speed only behind ?perf=1
-  row('Info', h('button.btn.alt', { 'data-a': 'ref', type: 'button' }, 'Cards, jobs, dives'), h('span.tinyc', { html: sp }));
+  row('Info', h('button.btn.alt', { 'data-a': 'ref', type: 'button' }, 'Cards, jobs, dives'), h('button.btn.alt', { 'data-bx-open': '', type: 'button' }, 'Boxes and cards'), h('span.tinyc', { html: sp }));
   if (NET.on) row('Emotes (no card talk)', ...['👍', '👋', '👏', '🫧'].map(e => h('button.btn.alt', { 'data-a': 'emote', 'data-v': e, type: 'button', 'aria-label': 'Emote ' + e }, e)));
   b.appendChild(h('p.sm', 'Lantern Dive is an original co-op card game.'));
 }
@@ -112,7 +112,8 @@ function titleEl() {
           window.CAMPAIGN ? h('button.qseg.jseg', { 'data-a': 'story', type: 'button' }, h('b', 'Journey'), h('small', campLine())) : null,
           firstTime() ? h('button.qseg', { 'data-a': 'play', type: 'button' }, 'Play') : null,
           h('button.qseg', { 'data-a': 'online', type: 'button' }, 'Online'),
-          firstTime() ? null : h('div.tutw', { html: firstBtn('qseg') }))))));
+          firstTime() ? null : h('div.tutw', { html: firstBtn('qseg') })),
+        h('div.qrow', h('button.qseg', { 'data-bx-open': '', type: 'button' }, 'Boxes and cards'))))));
 }
 function dinerCard(c, o) {
   const b = D.blurbs[c], on = o.seats.indexOf(c) >= 0, lv = o.lv[c] || b.lv || 'normal', pc = KIT.DIVERS[c];

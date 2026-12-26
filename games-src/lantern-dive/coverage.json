@@ -4,6 +4,7 @@
   {
    "id": "base",
    "name": "The base game",
+   "count_note": "the base rows add up to 292, but 182 are pieces: the 21 job-card group rows are a breakdown of the 96 job cards, and the drone row is 14 of the 40 cards, not extra pieces",
    "year": 2021,
    "switch": "always",
    "items": [

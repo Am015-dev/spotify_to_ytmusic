@@ -1,0 +1,5 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the deep */
+#gxBoxes{--bx-bg:#0b1f3a;--bx-ink:#eef5ff;--bx-soft:#b8cbe6;--bx-line:#6d97d0;--bx-rule:#2b4a78;--bx-sheet:#132c52;--bx-off:#0f2444;--bx-hover:#1d3f70;--bx-acc:#f1c04a;--bx-accink:#2a1d04;--bx-link:#ffd873;--bx-head:#081a33;--bx-headink:#ffe9a6;--bx-pic:#08172d;--bx-font:Nunito,'Trebuchet MS','Segoe UI',system-ui,'DejaVu Sans',sans-serif;user-select:text}
+#gxBoxes .bpn{background:#173f70}#gxBoxes .bpf .jcard{text-align:left}#gxBoxes .bpf .jcard b{font-size:16px}
+#gxBoxes .bpt em{font-size:16px}#gxBoxes .bpo,#gxBoxes .bpk button,#gxBoxes .bps,#gxBoxes .bpin,#gxBoxes .bpx{font-size:16px}
+@media (max-width:899px){#gxBoxes .bpc .bpf .jcard{width:104px!important;padding:6px 6px 6px 12px}}

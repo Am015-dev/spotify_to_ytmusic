@@ -125,4 +125,11 @@
     ]
   });
 
+  GXS.add({ id: 'ld-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { try { GX.close(); } catch (e) { } try { localStorage.removeItem('ld_x1v2'); } catch (e) { } showStart(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'every box holds the published cards', fn: function () { return BXP.missing().join(', ') || (BXP.total('base') === 180 && BXP.total('x1') === 2) || 'base ' + BXP.total('base') + ', x1 ' + BXP.total('x1'); } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave the extra dives out', state: function () { return BXP.on('x1'); }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base box', state: function () { return [].reduce.call(document.querySelectorAll('.bpcards [data-bpcard]'), function (n, c) { var x = c.querySelector('.bpx'); return n + (x ? parseInt(x.textContent, 10) : 1); }, 0); }, expect: function (a, b) { return b === 180 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
+
 })();
