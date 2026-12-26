@@ -1,0 +1,2150 @@
+{
+ "box": "x2",
+ "name": "Sea Wing",
+ "switch": "wing (off by default)",
+ "cards": [
+  {
+   "id": "a529",
+   "no": 529,
+   "name": "Waving Anemone",
+   "kind": "animal",
+   "cost": 6,
+   "size": 1,
+   "points": [
+    3,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "aus"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: After the action, put your token on a display animal: thrown away, it comes to you; taken any other way, you get 2 money.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a530",
+   "no": 530,
+   "name": "Clown Darter",
+   "kind": "animal",
+   "cost": 10,
+   "size": 1,
+   "points": [
+    3,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "aus"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: +2 appeal.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a531",
+   "no": 531,
+   "name": "Palette Tang",
+   "kind": "animal",
+   "cost": 9,
+   "size": 1,
+   "points": [
+    4,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "asi"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: Change 1 X-token into 5 money, or 5 money into 1 X-token.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a532",
+   "no": 532,
+   "name": "Drifting Bloom",
+   "kind": "animal",
+   "cost": 4,
+   "size": 1,
+   "points": [
+    1,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 0
+    }
+   ],
+   "copies": 1,
+   "effect": "Take every sea card in the display.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a533",
+   "no": 533,
+   "name": "Pearl Nautilus",
+   "kind": "animal",
+   "cost": 11,
+   "size": 2,
+   "points": [
+    4,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "aus"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: Place a kiosk or pavilion for free.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a534",
+   "no": 534,
+   "name": "Bluering Octopus",
+   "kind": "animal",
+   "cost": 12,
+   "size": 2,
+   "points": [
+    4,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "aus"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Sting: each zoo ahead on appeal gets 1 sting token (alone: 1 X-token). Reef: +3 money.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a535",
+   "no": 535,
+   "name": "Mimic Cuttle",
+   "kind": "animal",
+   "cost": 7,
+   "size": 1,
+   "points": [
+    2,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "ame"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Use one ability of another sea animal of yours (never a reef effect).",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a536",
+   "no": 536,
+   "name": "Zebra Moray",
+   "kind": "animal",
+   "cost": 9,
+   "size": 2,
+   "points": [
+    4,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "afr"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: After the action, Sponsors may go to slot 1 or 5.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a537",
+   "no": 537,
+   "name": "Coil Kraken",
+   "kind": "animal",
+   "cost": 14,
+   "size": 2,
+   "points": [
+    5,
+    0,
+    0
+   ],
+   "needs": {
+    "uni": 1
+   },
+   "icons": [
+    "sea",
+    "afr"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Squeeze: each zoo ahead of you gets squeeze tokens (alone: a card to slot 1). Reef: Take 1 card from the deck or within reputation range.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a538",
+   "no": 538,
+   "name": "Spine Lionfish",
+   "kind": "animal",
+   "cost": 16,
+   "size": 2,
+   "points": [
+    6,
+    0,
+    0
+   ],
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "sea",
+    "asi"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Sting: each zoo ahead on appeal gets 1 sting token (alone: 1 X-token). Reef: +1 X-token.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a539",
+   "no": 539,
+   "name": "Sunburst Grouper",
+   "kind": "animal",
+   "cost": 12,
+   "size": 1,
+   "points": [
+    5,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "ame"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: After the action, any action card may go to slot 1.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a540",
+   "no": 540,
+   "name": "Banded Sea Snail",
+   "kind": "animal",
+   "cost": 15,
+   "size": 2,
+   "points": [
+    5,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "asi"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 2
+    }
+   ],
+   "copies": 1,
+   "effect": "Sting: each zoo ahead on appeal gets 1 sting token (alone: 1 X-token). Reef: +1 reputation.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a541",
+   "no": 541,
+   "name": "Goatfish Shoal",
+   "kind": "animal",
+   "cost": 16,
+   "size": 2,
+   "points": [
+    7,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "asi"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: Once: throw away a display card, or swap a hand card for a new one.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a542",
+   "no": 542,
+   "name": "Cleaner Wrasse Court",
+   "kind": "animal",
+   "cost": 22,
+   "size": 3,
+   "points": [
+    6,
+    1,
+    0
+   ],
+   "needs": {
+    "uni": 1
+   },
+   "icons": [
+    "sea",
+    "afr"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 2
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: Bring 1 helper back from the board.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a543",
+   "no": 543,
+   "name": "Cloak Manta",
+   "kind": "animal",
+   "cost": 23,
+   "size": 5,
+   "points": [
+    8,
+    0,
+    1
+   ],
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "sea",
+    "asi"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 4
+    }
+   ],
+   "copies": 1,
+   "effect": "Discard up to 3 cards. For each sea icon on them: 1 reputation, 2 appeal or a free kiosk or pavilion. Reef: +1 conservation.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a544",
+   "no": 544,
+   "name": "Sand Fang Shark",
+   "kind": "animal",
+   "cost": 20,
+   "size": 4,
+   "points": [
+    5,
+    0,
+    1
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "pred",
+    "ame"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 3
+    }
+   ],
+   "copies": 1,
+   "effect": "Reef: Throw away up to 1 display animal in reputation range and gain half their appeal, rounded down.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a545",
+   "no": 545,
+   "name": "Longcomb Sawfish",
+   "kind": "animal",
+   "cost": 21,
+   "size": 4,
+   "points": [
+    9,
+    1,
+    0
+   ],
+   "needs": {
+    "sea": 1
+   },
+   "icons": [
+    "sea",
+    "sea",
+    "afr"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 3
+    }
+   ],
+   "copies": 1,
+   "effect": "Remove 1 empty standard enclosure and get 2 money for each of its spaces.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a546",
+   "no": 546,
+   "name": "Great Banner Shark",
+   "kind": "animal",
+   "cost": 32,
+   "size": 5,
+   "points": [
+    8,
+    1,
+    0
+   ],
+   "needs": {
+    "a2": 1,
+    "rock": 1
+   },
+   "icons": [
+    "sea",
+    "pred",
+    "aus"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 4
+    }
+   ],
+   "copies": 1,
+   "effect": "Throw away up to 2 display animals in reputation range and gain half their appeal, rounded down.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a547",
+   "no": 547,
+   "name": "Stone Mimic",
+   "kind": "animal",
+   "cost": 8,
+   "size": 1,
+   "points": [
+    3,
+    0,
+    0
+   ],
+   "needs": {
+    "rock": 1
+   },
+   "icons": [
+    "sea",
+    "eur"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 0
+    }
+   ],
+   "copies": 1,
+   "effect": "Use one ability of another sea animal of yours (never a reef effect).",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a548",
+   "no": 548,
+   "name": "Sand Sole",
+   "kind": "animal",
+   "cost": 7,
+   "size": 1,
+   "points": [
+    2,
+    0,
+    0
+   ],
+   "needs": {
+    "rock": 1
+   },
+   "icons": [
+    "sea",
+    "eur"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "The next animal you play this turn may miss 1 condition. Tuck 1 hand card under it for 2 appeal.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a549",
+   "no": 549,
+   "name": "Rock Octopus",
+   "kind": "animal",
+   "cost": 9,
+   "size": 3,
+   "points": [
+    5,
+    0,
+    0
+   ],
+   "needs": {
+    "sci": 1,
+    "rock": 1
+   },
+   "icons": [
+    "sea",
+    "eur"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 2
+    }
+   ],
+   "copies": 1,
+   "effect": "The next animal you play this turn may miss 1 condition.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a550",
+   "no": 550,
+   "name": "Fan Ray",
+   "kind": "animal",
+   "cost": 10,
+   "size": 3,
+   "points": [
+    6,
+    0,
+    0
+   ],
+   "needs": {
+    "rep": 3
+   },
+   "icons": [
+    "sea",
+    "eur"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 2
+    }
+   ],
+   "copies": 1,
+   "effect": "Discard up to 2 cards. For each sea icon on them: 1 reputation, 2 appeal or a free kiosk or pavilion.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a551",
+   "no": 551,
+   "name": "Old Shellback",
+   "kind": "animal",
+   "cost": 23,
+   "size": 4,
+   "points": [
+    8,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "rept",
+    "eur"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 3
+    },
+    {
+     "t": "rh",
+     "n": 3
+    }
+   ],
+   "copies": 1,
+   "effect": "Turn over one card per sea and reptile icon of yours, keep 1 sponsor. You may play a hand sponsor by paying its level.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a552",
+   "no": 552,
+   "name": "Reef Hawksbill",
+   "kind": "animal",
+   "cost": 17,
+   "size": 3,
+   "points": [
+    6,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "rept",
+    "ame"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 2
+    },
+    {
+     "t": "rh",
+     "n": 2
+    }
+   ],
+   "copies": 1,
+   "effect": "Turn over one card per sea and reptile icon of yours, keep 1 sponsor.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a553",
+   "no": 553,
+   "name": "Seagrass Cow",
+   "kind": "animal",
+   "cost": 15,
+   "size": 1,
+   "points": [
+    5,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "sea",
+    "herb",
+    "ame"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Draw 1 final card, then discard 1.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a554",
+   "no": 554,
+   "name": "Cape Waddler",
+   "kind": "animal",
+   "cost": 18,
+   "size": 3,
+   "points": [
+    6,
+    0,
+    1
+   ],
+   "needs": {
+    "a2": 1,
+    "rock": 1,
+    "water": 1
+   },
+   "icons": [
+    "sea",
+    "bird",
+    "afr"
+   ],
+   "home": [
+    {
+     "t": "aq",
+     "n": 2
+    }
+   ],
+   "copies": 1,
+   "effect": "Draw 2 final cards, then discard 2.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a555",
+   "no": 555,
+   "name": "Ridge Baboon",
+   "kind": "animal",
+   "cost": 18,
+   "size": 3,
+   "points": [
+    6,
+    1,
+    0
+   ],
+   "needs": {
+    "sci": 1,
+    "rock": 1
+   },
+   "icons": [
+    "prim",
+    "asi"
+   ],
+   "home": [],
+   "copies": 1,
+   "effect": "The zoo with most appeal gives you 5 money or a hand card (alone: draw 1).",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a556",
+   "no": 556,
+   "name": "Glutton Cub",
+   "kind": "animal",
+   "cost": 15,
+   "size": 3,
+   "points": [
+    5,
+    0,
+    1
+   ],
+   "needs": {
+    "rock": 1
+   },
+   "icons": [
+    "bear",
+    "pred",
+    "eur"
+   ],
+   "home": [],
+   "copies": 1,
+   "effect": "After the action, Association may go to slot 1 or 5.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a557",
+   "no": 557,
+   "name": "Meadow Alpaca",
+   "kind": "animal",
+   "cost": 7,
+   "size": 1,
+   "points": [
+    0,
+    0,
+    0
+   ],
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "home": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "3 appeal for each farm friend icon in your zoo.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a558",
+   "no": 558,
+   "name": "Treetop Howler",
+   "kind": "animal",
+   "cost": 16,
+   "size": 4,
+   "points": [
+    6,
+    1,
+    0
+   ],
+   "needs": {
+    "uni": 1,
+    "rock": 1
+   },
+   "icons": [
+    "prim",
+    "ame"
+   ],
+   "home": [],
+   "copies": 1,
+   "effect": "Turn cards over until a primate icon shows, keep that card; the others go under the deck.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a559",
+   "no": 559,
+   "name": "Cliff Gelada",
+   "kind": "animal",
+   "cost": 17,
+   "size": 3,
+   "points": [
+    7,
+    0,
+    0
+   ],
+   "needs": {
+    "rock": 1
+   },
+   "icons": [
+    "prim",
+    "afr"
+   ],
+   "home": [],
+   "copies": 1,
+   "effect": "Turn cards over until a primate icon shows, keep that card; the others go under the deck. Break marker +2, gain 2 money.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "a560",
+   "no": 560,
+   "name": "Sunset Galah",
+   "kind": "animal",
+   "cost": 12,
+   "size": 3,
+   "points": [
+    6,
+    0,
+    0
+   ],
+   "needs": {
+    "rock": 1,
+    "water": 1
+   },
+   "icons": [
+    "bird",
+    "aus"
+   ],
+   "home": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "copies": 1,
+   "effect": "Turn over 2 cards, keep 1 animal.",
+   "sources": [
+    "photo / fan list (numbers)",
+    "glossary (effect words)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s265",
+   "no": 265,
+   "name": "Stall Chain",
+   "kind": "sponsor",
+   "level": 4,
+   "needs": {
+    "kiosk": 1
+   },
+   "icons": [],
+   "copies": 1,
+   "effect": "Now: a free kiosk. Each break: 1 money per kiosk in the other zoos. End: 1 conservation for 5 kiosks.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s266",
+   "no": 266,
+   "name": "Tide Scholar",
+   "kind": "sponsor",
+   "level": 4,
+   "needs": {},
+   "icons": [
+    "sea"
+   ],
+   "copies": 1,
+   "effect": "Each sea icon played into any zoo: 3 money.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s267",
+   "no": 267,
+   "name": "Barn Mouser",
+   "kind": "sponsor",
+   "level": 5,
+   "needs": {
+    "maxAppeal": 25
+   },
+   "icons": [
+    "pred"
+   ],
+   "copies": 1,
+   "effect": "Now: 1, 3 or 5 appeal for 1, 4 or 7 kiosks and pavilions. End: 1 conservation per kiosk with 3 empty spaces beside it, at most 3.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s268",
+   "no": 268,
+   "name": "Europe Congress",
+   "kind": "sponsor",
+   "level": 5,
+   "needs": {},
+   "icons": [
+    "eur"
+   ],
+   "copies": 1,
+   "effect": "Now: 2, 5 or 10 money for 1, 3 or 5 Europe icons. Each Europe icon you add: mark a display animal after the action. End: 1 conservation for 3 donations.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s273",
+   "no": 273,
+   "name": "Field Journal",
+   "kind": "sponsor",
+   "level": 4,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "sci"
+   ],
+   "copies": 1,
+   "effect": "Now: you may make 1 donation. Every donation costs 1 less per research icon of yours.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s275",
+   "no": 275,
+   "name": "Pony Whisperer",
+   "kind": "sponsor",
+   "level": 3,
+   "needs": {
+    "rep": 6
+   },
+   "icons": [
+    "pet"
+   ],
+   "copies": 1,
+   "effect": "Now: you may take 1 farm friend from the discard pile. Each farm friend icon played into any zoo: 2 money.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s276",
+   "no": 276,
+   "name": "Path Gardener",
+   "kind": "sponsor",
+   "level": 6,
+   "needs": {},
+   "icons": [],
+   "copies": 1,
+   "effect": "Now: a free pavilion, then 1 appeal per pavilion of yours. Each pavilion you place: 1 X-token, at most 1 an action.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s277",
+   "no": 277,
+   "name": "Orca Survey",
+   "kind": "sponsor",
+   "level": 3,
+   "needs": {
+    "sci": 2,
+    "sea": 1
+   },
+   "icons": [
+    "sci"
+   ],
+   "copies": 1,
+   "effect": "Now: 3 reputation.",
+   "sources": [
+    "glossary",
+    "photo / fan list (level, needs)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "p133",
+   "name": "Ocean Fund",
+   "kind": "base project",
+   "effect": "5 / 4 / 2 sea icons: 5 / 4 / 2 conservation",
+   "copies": 1,
+   "sources": [
+    "photo / fan list",
+    "glossary"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "f012",
+   "name": "Shape Parade",
+   "kind": "final scoring",
+   "thresholds": [
+    4,
+    6,
+    7,
+    8
+   ],
+   "effect": "Different building shapes in your zoo",
+   "copies": 1,
+   "sources": [
+    "glossary (what counts)",
+    "photo (thresholds)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "f013",
+   "name": "One Homeland",
+   "kind": "final scoring",
+   "thresholds": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "effect": "Icons of one continent you supported no continent project for",
+   "copies": 1,
+   "sources": [
+    "glossary (what counts)",
+    "photo (thresholds)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "f014",
+   "name": "One Family",
+   "kind": "final scoring",
+   "thresholds": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "effect": "Icons of one animal kind you supported no kind project for",
+   "copies": 1,
+   "sources": [
+    "glossary (what counts)",
+    "photo (thresholds)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "f015",
+   "name": "Picnic Corners",
+   "kind": "final scoring",
+   "thresholds": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "effect": "Pairs of a kiosk and a pavilion",
+   "copies": 1,
+   "sources": [
+    "glossary (what counts)",
+    "photo (thresholds)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "f016",
+   "name": "Open Gates",
+   "kind": "final scoring",
+   "thresholds": [
+    4,
+    7,
+    10,
+    12
+   ],
+   "effect": "Conditions printed on the cards in your zoo",
+   "copies": 1,
+   "sources": [
+    "glossary (what counts)",
+    "photo (thresholds)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "f017",
+   "name": "World Zoo",
+   "kind": "final scoring",
+   "thresholds": [],
+   "effect": "1 conservation for each continent where you have more icons than the zoo on your right, partner zoos count twice, at most 4",
+   "copies": 1,
+   "sources": [
+    "glossary (what counts)",
+    "photo (thresholds)"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "id": "s269",
+   "name": "Sponsor 269",
+   "kind": "sponsor",
+   "effect": "per Australia icon enlarge a standard enclosure by 1 or 2 appeal; end 1 appeal per tucked card, max 5",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "s270",
+   "name": "Sponsor 270",
+   "kind": "sponsor",
+   "effect": "per sea icon: discard a person sponsor for 1 conservation, or turn 3 cards and keep 1 sponsor",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "s271",
+   "name": "Sponsor 271",
+   "kind": "sponsor",
+   "effect": "building; its placement bonuses count twice; end all covered: 1 conservation",
+   "public": "partly: outline not public",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "s272",
+   "name": "Sponsor 272",
+   "kind": "sponsor",
+   "effect": "free 3-space enclosure; bordering 3-spaces count as 5; end border covered: 1 conservation",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "s274",
+   "name": "Sponsor 274",
+   "kind": "sponsor",
+   "effect": "building; 1 appeal now and each break; end 2 appeal per zoo ahead",
+   "public": "partly: outline not public",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "s278",
+   "name": "Sponsor 278",
+   "kind": "sponsor",
+   "effect": "building beside water and rock; 1 reputation, 2 conservation, 4 appeal",
+   "public": "partly: outline not public",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "s279",
+   "name": "Sponsor 279",
+   "kind": "sponsor",
+   "effect": "building on 2 water, holds 2 sea tokens; 2 appeal; end 3 or 5 for adjacent aquariums",
+   "public": "partly: outline not public",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "s280",
+   "name": "Sponsor 280",
+   "kind": "sponsor",
+   "effect": "no more placement bonuses; move 3 buildings, place a pavilion and a kiosk; end full map: 5 appeal",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "p134",
+   "name": "Plan 134",
+   "kind": "plan project",
+   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
+   "public": "partly",
+   "why": "the extra of each place is not public in words",
+   "in": false
+  },
+  {
+   "id": "p135",
+   "name": "Plan 135",
+   "kind": "plan project",
+   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
+   "public": "partly",
+   "why": "the extra of each place is not public in words",
+   "in": false
+  },
+  {
+   "id": "p136",
+   "name": "Plan 136",
+   "kind": "plan project",
+   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
+   "public": "partly",
+   "why": "the extra of each place is not public in words",
+   "in": false
+  },
+  {
+   "id": "p137",
+   "name": "Plan 137",
+   "kind": "plan project",
+   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
+   "public": "partly",
+   "why": "the extra of each place is not public in words",
+   "in": false
+  },
+  {
+   "id": "p138",
+   "name": "Plan 138",
+   "kind": "plan project",
+   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
+   "public": "partly",
+   "why": "the extra of each place is not public in words",
+   "in": false
+  },
+  {
+   "id": "p139",
+   "name": "Plan 139",
+   "kind": "plan project",
+   "effect": "2 icons of one kind; three equal places of 2 conservation, each with its own extra",
+   "public": "partly",
+   "why": "the extra of each place is not public in words",
+   "in": false
+  },
+  {
+   "id": "r001",
+   "name": "Replacement 001",
+   "kind": "replaced final",
+   "effect": "base card 001 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r003",
+   "name": "Replacement 003",
+   "kind": "replaced final",
+   "effect": "base card 003 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r005",
+   "name": "Replacement 005",
+   "kind": "replaced final",
+   "effect": "base card 005 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r008",
+   "name": "Replacement 008",
+   "kind": "replaced final",
+   "effect": "base card 008 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r009",
+   "name": "Replacement 009",
+   "kind": "replaced final",
+   "effect": "base card 009 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r010",
+   "name": "Replacement 010",
+   "kind": "replaced final",
+   "effect": "base card 010 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r011",
+   "name": "Replacement 011",
+   "kind": "replaced final",
+   "effect": "base card 011 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r101",
+   "name": "Replacement 101",
+   "kind": "replaced project",
+   "effect": "base card 101 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r102",
+   "name": "Replacement 102",
+   "kind": "replaced project",
+   "effect": "base card 102 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r131",
+   "name": "Replacement 131",
+   "kind": "replaced project",
+   "effect": "base card 131 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r207",
+   "name": "Replacement 207",
+   "kind": "replaced sponsor",
+   "effect": "base card 207 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r208",
+   "name": "Replacement 208",
+   "kind": "replaced sponsor",
+   "effect": "base card 208 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r225",
+   "name": "Replacement 225",
+   "kind": "replaced sponsor",
+   "effect": "base card 225 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r226",
+   "name": "Replacement 226",
+   "kind": "replaced sponsor",
+   "effect": "base card 226 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r227",
+   "name": "Replacement 227",
+   "kind": "replaced sponsor",
+   "effect": "base card 227 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r250",
+   "name": "Replacement 250",
+   "kind": "replaced sponsor",
+   "effect": "base card 250 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r261",
+   "name": "Replacement 261",
+   "kind": "replaced sponsor",
+   "effect": "base card 261 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "r262",
+   "name": "Replacement 262",
+   "kind": "replaced sponsor",
+   "effect": "base card 262 with \"all kinds\" read as \"different kinds\"; some re-powered",
+   "public": "partly",
+   "why": "new values of the re-powered ones not found",
+   "in": false
+  },
+  {
+   "id": "x-animals-1",
+   "name": "Alternate animals 1",
+   "kind": "action card",
+   "effect": "may ignore 1 condition when playing only 1 card",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-animals-2",
+   "name": "Alternate animals 2",
+   "kind": "action card",
+   "effect": "no animal in hand: turn 4 (II 6), keep 1",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-animals-3",
+   "name": "Alternate animals 3",
+   "kind": "action card",
+   "effect": "I first animal 2 cheaper; II pay 2 per animal for 1 appeal",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-animals-4",
+   "name": "Alternate animals 4",
+   "kind": "action card",
+   "effect": "mark a display animal after the action",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-association-1",
+   "name": "Alternate association 1",
+   "kind": "action card",
+   "effect": "partner zoo from the supply (II university too)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-association-2",
+   "name": "Alternate association 2",
+   "kind": "action card",
+   "effect": "I hire a helper instead of a project; II extra helper lowers a task by 2",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-association-3",
+   "name": "Alternate association 3",
+   "kind": "action card",
+   "effect": "I strength above the task: 1 X-token; II donation 1 cheaper per X-token",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-association-4",
+   "name": "Alternate association 4",
+   "kind": "action card",
+   "effect": "I at 5: move to slot 1 and act again; II draw 1 instead of donating",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-build-1",
+   "name": "Alternate build 1",
+   "kind": "action card",
+   "effect": "one extra pavilion, +3 money (II +2)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-build-2",
+   "name": "Alternate build 2",
+   "kind": "action card",
+   "effect": "one extra kiosk, +3 money (II +2)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-build-3",
+   "name": "Alternate build 3",
+   "kind": "action card",
+   "effect": "strength +1 (II several of a size)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-build-4",
+   "name": "Alternate build 4",
+   "kind": "action card",
+   "effect": "pay 2 to build over water or rock (II gain 2)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-cards-1",
+   "name": "Alternate cards 1",
+   "kind": "action card",
+   "effect": "no discard",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-cards-2",
+   "name": "Alternate cards 2",
+   "kind": "action card",
+   "effect": "discard and redraw once (II twice) before drawing",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-cards-3",
+   "name": "Alternate cards 3",
+   "kind": "action card",
+   "effect": "take from the display at strength 3+ (II 2+, two at 5)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-cards-4",
+   "name": "Alternate cards 4",
+   "kind": "action card",
+   "effect": "after the action pay 2 to move a card to slot 1 (II free)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-sponsors-1",
+   "name": "Alternate sponsors 1",
+   "kind": "action card",
+   "effect": "X-token for 5 money or back (II also reputation)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-sponsors-2",
+   "name": "Alternate sponsors 2",
+   "kind": "action card",
+   "effect": "+3 money on money gained (II +5)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-sponsors-3",
+   "name": "Alternate sponsors 3",
+   "kind": "action card",
+   "effect": "discard a sponsor for 4 money (II any card, or level -2)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "x-sponsors-4",
+   "name": "Alternate sponsors 4",
+   "kind": "action card",
+   "effect": "discard a sponsor to take a display sponsor (II after a break play a hand sponsor by paying)",
+   "public": "yes",
+   "why": "not built yet",
+   "in": false
+  },
+  {
+   "id": "n-animals-1",
+   "name": "New layout animals",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-animals-2",
+   "name": "New layout animals",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-animals-3",
+   "name": "New layout animals",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-animals-4",
+   "name": "New layout animals",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-association-1",
+   "name": "New layout association",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-association-2",
+   "name": "New layout association",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-association-3",
+   "name": "New layout association",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-association-4",
+   "name": "New layout association",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-build-1",
+   "name": "New layout build",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-build-2",
+   "name": "New layout build",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-build-3",
+   "name": "New layout build",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-build-4",
+   "name": "New layout build",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-cards-1",
+   "name": "New layout cards",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-cards-2",
+   "name": "New layout cards",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-cards-3",
+   "name": "New layout cards",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-cards-4",
+   "name": "New layout cards",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-sponsors-1",
+   "name": "New layout sponsors",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-sponsors-2",
+   "name": "New layout sponsors",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-sponsors-3",
+   "name": "New layout sponsors",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "n-sponsors-4",
+   "name": "New layout sponsors",
+   "kind": "replacement action card",
+   "effect": "same power as the base card; side I may also build aquariums",
+   "public": "yes",
+   "why": "the game already uses these powers",
+   "in": false
+  },
+  {
+   "id": "tank2",
+   "name": "Small aquarium",
+   "kind": "building",
+   "effect": "2 spaces, holds 2, beside water, counts as 1 water",
+   "copies": 4,
+   "public": "yes",
+   "sources": [
+    "rule book",
+    "review"
+   ],
+   "why": "in: our tank buildings with the printed room",
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "tank5",
+   "name": "Large aquarium",
+   "kind": "building",
+   "effect": "5 spaces, holds 5, beside water, counts as 1 water",
+   "copies": 4,
+   "public": "yes",
+   "sources": [
+    "rule book",
+    "review"
+   ],
+   "why": "in: our tank buildings with the printed room",
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "ub1",
+   "name": "Unique building 1",
+   "kind": "unique building",
+   "effect": "goes with sponsor 271, 274, 278, 279",
+   "public": "no",
+   "why": "outline not public",
+   "in": false
+  },
+  {
+   "id": "ub2",
+   "name": "Unique building 2",
+   "kind": "unique building",
+   "effect": "goes with sponsor 271, 274, 278, 279",
+   "public": "no",
+   "why": "outline not public",
+   "in": false
+  },
+  {
+   "id": "ub3",
+   "name": "Unique building 3",
+   "kind": "unique building",
+   "effect": "goes with sponsor 271, 274, 278, 279",
+   "public": "no",
+   "why": "outline not public",
+   "in": false
+  },
+  {
+   "id": "ub4",
+   "name": "Unique building 4",
+   "kind": "unique building",
+   "effect": "goes with sponsor 271, 274, 278, 279",
+   "public": "no",
+   "why": "outline not public",
+   "in": false
+  },
+  {
+   "id": "ubird",
+   "name": "bird school",
+   "kind": "school",
+   "effect": "1 icon of the kind, 1 research, search the deck for a card of the kind; one per zoo, one taken between two breaks",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "rule book"
+   ],
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "upred",
+   "name": "pred school",
+   "kind": "school",
+   "effect": "1 icon of the kind, 1 research, search the deck for a card of the kind; one per zoo, one taken between two breaks",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "rule book"
+   ],
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "uherb",
+   "name": "herb school",
+   "kind": "school",
+   "effect": "1 icon of the kind, 1 research, search the deck for a card of the kind; one per zoo, one taken between two breaks",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "rule book"
+   ],
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "urept",
+   "name": "rept school",
+   "kind": "school",
+   "effect": "1 icon of the kind, 1 research, search the deck for a card of the kind; one per zoo, one taken between two breaks",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "rule book"
+   ],
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "uprim",
+   "name": "prim school",
+   "kind": "school",
+   "effect": "1 icon of the kind, 1 research, search the deck for a card of the kind; one per zoo, one taken between two breaks",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "rule book"
+   ],
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "usea",
+   "name": "sea school",
+   "kind": "school",
+   "effect": "1 icon of the kind, 1 research, search the deck for a card of the kind; one per zoo, one taken between two breaks",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "rule book"
+   ],
+   "in": false,
+   "built": true
+  },
+  {
+   "id": "ugeneric",
+   "name": "generic school",
+   "kind": "school",
+   "effect": "1 icon of the kind, 1 research, search the deck for a card of the kind; one per zoo, one taken between two breaks",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "rule book"
+   ],
+   "in": false,
+   "built": true
+  }
+ ]
+}

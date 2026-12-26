@@ -1,0 +1,14 @@
+[
+ {
+  "id": "s281",
+  "name": "Penny Parlour",
+  "kind": "sponsor with 1-space building, level 3",
+  "cost": 0,
+  "points": 2,
+  "copies": 1,
+  "effect": "Printed appeal 2. Each break: 1 money per 10 appeal. End: 2 appeal per zoo with less appeal, counted first",
+  "source": "fan card database; game database page; building size from one fan ranking only",
+  "public": "yes",
+  "test": "tests/printed-test.js C3"
+ }
+]

@@ -1,0 +1,108 @@
+{
+ "box": "epic",
+ "checked": "2026-12-26",
+ "source": [
+  "public summary of the rule sheet"
+ ],
+ "cards": [
+  {
+   "name": "Human",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "keep a monster of level 5 or less as a pet, one at a time, used once",
+   "same": "yes"
+  },
+  {
+   "name": "Cleric",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "two cards buy the top treasure unseen",
+   "same": "yes"
+  },
+  {
+   "name": "Thief",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "once a turn, outside a fight, one card for a random card of a rival",
+   "same": "yes"
+  },
+  {
+   "name": "Warrior",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "two-handed items need one hand; two Big items",
+   "same": "yes"
+  },
+  {
+   "name": "Wizard",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "discard a card to escape a curse, repeatable",
+   "same": "yes"
+  },
+  {
+   "name": "Elf",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "up to two arrows of -2 into fights of others",
+   "same": "yes"
+  },
+  {
+   "name": "Dwarf",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "no hand limit",
+   "same": "yes"
+  },
+  {
+   "name": "Halfling",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "two items a turn sold at double",
+   "same": "yes"
+  },
+  {
+   "name": "Orc",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "eat a level 1 monster; counts as a kill",
+   "same": "yes"
+  },
+  {
+   "name": "Gnome",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "two unseen treasures per escape",
+   "same": "yes",
+   "note": "our Gnome has no run-away penalty, so none needs removing"
+  },
+  {
+   "name": "Bard",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "draws two more treasures and throws two back",
+   "same": "not public"
+  },
+  {
+   "name": "Ranger",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "tame a discarded monster as steed for the whole hand (3 cards or more)",
+   "same": "yes"
+  },
+  {
+   "name": "Epic steed",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "carries one more Big item, lost below level 10",
+   "same": "yes"
+  },
+  {
+   "name": "Winning and doors",
+   "kind": "rule",
+   "copies": 1,
+   "effect": "play to 20, the last two levels by kills; two doors from level 10: curses, then other cards, then monsters; all lost below 10",
+   "same": "yes"
+  }
+ ]
+}

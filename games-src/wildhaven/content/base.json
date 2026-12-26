@@ -1,0 +1,6282 @@
+{
+ "box": "base",
+ "checked": "2026-12-26",
+ "same": "yes = numbers, copies and abilities (by name and number) match the public data; not public = some part has no public source",
+ "not_listed": "the 5 action cards (two sides) are rules and were not compared here",
+ "cards": [
+  {
+   "id": "a401",
+   "name": "Dune Sprinter",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 17,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "pred",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Dash: Draw 3 deck cards.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a402",
+   "name": "Pride Mane",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pred": 3
+   },
+   "icons": [
+    "pred",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 9,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a403",
+   "name": "Rosette Stalker",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 20,
+   "size": 3,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "pred",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a404",
+   "name": "Tuft-eared Desert Cat",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 9,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Prowl: Reveal the top 2 deck cards; keep 1 animal among them, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a405",
+   "name": "Sand Ear Fox",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 8,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a406",
+   "name": "Snowstripe Tiger",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 30,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "asi": 3
+   },
+   "icons": [
+    "pred",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 10,
+   "conservation": 2,
+   "reputation": 1,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a407",
+   "name": "Rainforest Tiger",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 26,
+   "size": 4,
+   "rock": 0,
+   "water": 2,
+   "needs": {
+    "sci": 2
+   },
+   "icons": [
+    "pred",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 8,
+   "conservation": 2,
+   "reputation": 1,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a408",
+   "name": "Shaggy Termite Bear",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 14,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "bear",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rally: After this action, you may move your Association card to slot 1 or slot 5.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a409",
+   "name": "Honey Moon Bear",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "pred",
+    "bear",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Extra Errand: After this action, take a bonus Association action at its current strength (X-tokens may help); that card then goes to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a410",
+   "name": "Goldthroat Marten",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a411",
+   "name": "Silvertip Bear",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 22,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pred": 2,
+    "a2": 1
+   },
+   "icons": [
+    "pred",
+    "bear",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 9,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Den Tinker: Gain 1 X-token per bear icon in all zoos (max 3). Rally Call: Wake 1 more helper (association worker).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a412",
+   "name": "River Jaguar",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "ame": 1
+   },
+   "icons": [
+    "pred",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 8,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Prowl: Reveal the top 4 deck cards; keep 1 animal among them, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a413",
+   "name": "Canyon Cat",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 3,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Leap: Move the break marker 3 spaces and gain 3 money.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a414",
+   "name": "Ringtail Coati",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 11,
+   "size": 2,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "bear",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Tinker: Gain 1 X-token.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a415",
+   "name": "Masked Forager",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 11,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "bear",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rally: After this action, you may move your Association card to slot 1 or slot 5.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a416",
+   "name": "Forest Brown Bear",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 20,
+   "size": 5,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "bear": 1,
+    "a2": 1
+   },
+   "icons": [
+    "pred",
+    "bear",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 8,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Echo: Put a Double token on your Association card. Rally Call: Wake 1 more helper (association worker).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a417",
+   "name": "Timber Wolf",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a418",
+   "name": "Pine Lynx",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 11,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "eur": 2
+   },
+   "icons": [
+    "pred",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 2,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Icon: Gain 1 appeal per Europe icon in all zoos (max 8).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a419",
+   "name": "Stripeface Badger",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 5,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rally: After this action, you may move your Animals card to slot 1 or slot 5.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a420",
+   "name": "Ermine Dart",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 4,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "eur": 1
+   },
+   "icons": [
+    "pred",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Prowl: Reveal the top 1 deck cards; keep 1 animal among them, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a421",
+   "name": "Southern Fur Seal",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 17,
+   "size": 5,
+   "rock": 1,
+   "water": 1,
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "pred",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 8,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rally Call: Wake 1 more helper (association worker).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a422",
+   "name": "Reef Sea Lion",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 18,
+   "size": 4,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "pred",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a423",
+   "name": "Kelp Sea Lion",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 17,
+   "size": 3,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "pred",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a424",
+   "name": "Outback Dog",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Pack: Gain 1 appeal per predator icon in your zoo.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a425",
+   "name": "Night Leafnose",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 11,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "pred",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a426",
+   "name": "Savanna Elephant",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 36,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "herb",
+    "afr",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 10,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Grit: Draw 2 final scoring cards, keep 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a427",
+   "name": "Broadlip Rhino",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 24,
+   "size": 4,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "herb",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 9,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Claim: Take any 1 base conservation project that is not in play into your hand.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a428",
+   "name": "Treetop Giraffe",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rally: After this action, you may move your Sponsors card to slot 1 or slot 5.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a429",
+   "name": "Pinstripe Zebra",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "afr": 3
+   },
+   "icons": [
+    "herb",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Rally: After this action, you may move your Sponsors card to slot 1 or slot 5. Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a430",
+   "name": "Little River Hippo",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 15,
+   "size": 2,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "herb",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Extra Errand: After this action, take a bonus Sponsors action at its current strength (X-tokens may help); that card then goes to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a431",
+   "name": "Temple Elephant",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 33,
+   "size": 5,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "herb",
+    "asi",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 8,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Grit: Draw 2 final scoring cards, keep 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a432",
+   "name": "Armored Rhino",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 25,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "herb",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 9,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Claim: Take any 1 base conservation project that is not in play into your hand.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a433",
+   "name": "Bamboo Bear",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 27,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "herb": 1,
+    "bear": 1,
+    "pz": 1
+   },
+   "icons": [
+    "herb",
+    "bear",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 10,
+   "conservation": 2,
+   "reputation": 1,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a434",
+   "name": "Ember Panda",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 2
+   },
+   "icons": [
+    "herb",
+    "bear",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Echo: Put a Double token on your Sponsors card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a435",
+   "name": "Saddleback Tapir",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 17,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Rummage: Up to 3 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a436",
+   "name": "Prairie Bison",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 18,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "ame": 3
+   },
+   "icons": [
+    "herb",
+    "ame",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Icon: Gain 1 appeal per Americas icon in all zoos (max 8).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a437",
+   "name": "Tundra Ox",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "ame": 1
+   },
+   "icons": [
+    "herb",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Draw Crowds: Take every sponsor card in the display into your hand.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a438",
+   "name": "Snow Deer",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a439",
+   "name": "Highland Llama",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Herd: May join a grazer already living in a standard enclosure of size 2 or more, needing no new enclosure.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a440",
+   "name": "Cloud Tapir",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 15,
+   "size": 2,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a441",
+   "name": "Woodland Bison",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 19,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "herb",
+    "eur",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Draw Crowds: Take every sponsor card in the display into your hand.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a442",
+   "name": "Marsh Moose",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 19,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "herb": 2
+   },
+   "icons": [
+    "herb",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Echo: Put a Double token on your Sponsors card. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a443",
+   "name": "Royal Stag",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Herd: May join a grazer already living in a standard enclosure of size 3 or more, needing no new enclosure.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a444",
+   "name": "Cliff Ibex",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 2,
+   "rock": 2,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Leap: Move the break marker 2 spaces and gain 2 money.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a445",
+   "name": "Quill Porcupine",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 8,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rummage: Up to 2 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a446",
+   "name": "Sea Grazer",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 25,
+   "size": 5,
+   "rock": 0,
+   "water": 2,
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "herb",
+    "aus",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 9,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Rummage: Up to 4 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a447",
+   "name": "Bounding Kangaroo",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 23,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Pouch: Tuck up to 2 hand cards under this card; 2 appeal each. Herd: May join a grazer already living in a standard enclosure of size 4 or more, needing no new enclosure.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a448",
+   "name": "Gum Leaf Koala",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 21,
+   "size": 3,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "aus": 1
+   },
+   "icons": [
+    "herb",
+    "bear",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 8,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Pouch: Tuck up to 2 hand cards under this card; 2 appeal each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a449",
+   "name": "Duckbill",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 2,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "herb",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Sting: Every zoo ahead of you on appeal gets a Sting token on its lowest card. A turn that removes none costs it 2 money. Solo or friendly game: gain 1 X-token.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a450",
+   "name": "Burrow Wombat",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 9,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Pouch: Tuck up to 1 hand cards under this card; 2 appeal each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a451",
+   "name": "Longnose Monkey",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 32,
+   "size": 5,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "prim": 2,
+    "a2": 1
+   },
+   "icons": [
+    "prim",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 10,
+   "conservation": 2,
+   "reputation": 0,
+   "effect": "Troop Call: Take the base primate project into your hand if it is not in play.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a452",
+   "name": "Night Bushbaby",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "afr": 2
+   },
+   "icons": [
+    "prim",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 1,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Icon: Gain 1 appeal per Africa icon in all zoos (max 8).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a453",
+   "name": "Whitecap Mangabey",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 20,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "afr": 1
+   },
+   "icons": [
+    "prim",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 8,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Extra Errand: After this action, take a bonus Cards action at its current strength (X-tokens may help); that card then goes to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a454",
+   "name": "Banded Tail Lemur",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 3,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a455",
+   "name": "Cape Colobus",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a456",
+   "name": "Rock Macaque",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "prim",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Swipe: The zoo with the most appeal gives you 1 hand card or 5 money (they choose). Solo or friendly game: draw 1 deck card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a457",
+   "name": "Painted Mandrill",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 28,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "prim": 3
+   },
+   "icons": [
+    "prim",
+    "prim",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 9,
+   "conservation": 2,
+   "reputation": 0,
+   "effect": "Echo: Put a Double token on your Cards card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a458",
+   "name": "Hot Spring Macaque",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 18,
+   "size": 3,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "asi": 1
+   },
+   "icons": [
+    "prim",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Double Swipe: Swipe from the rival with most appeal and from the rival with most conservation. Solo or friendly game: draw 2 deck cards.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a459",
+   "name": "Whitehand Gibbon",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 17,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "prim",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a460",
+   "name": "Crested Leaf Langur",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a461",
+   "name": "Slim Night Loris",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 14,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "prim",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 2,
+   "effect": "Leap: Move the break marker 4 spaces and gain 4 money.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a462",
+   "name": "Plains Langur",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 3,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Leap: Move the break marker 3 spaces and gain 3 money.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a463",
+   "name": "Whiteface Capuchin",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 11,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "prim",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Swipe: The zoo with the most appeal gives you 1 hand card or 5 money (they choose). Solo or friendly game: draw 1 deck card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a464",
+   "name": "Long-limb Spider Monkey",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 17,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "prim": 1
+   },
+   "icons": [
+    "prim",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Troop Tinker: Gain 1/2/3 X-tokens for 1/3/5 primate icons in your zoo.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a465",
+   "name": "Golden Mane Tamarin",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a466",
+   "name": "Red Howler",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rally: After this action, you may move your Cards card to slot 1 or slot 5.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a467",
+   "name": "Canopy Squirrel Monkey",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a468",
+   "name": "Crested Tamarin",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 15,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 2
+   },
+   "icons": [
+    "prim",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 1,
+   "reputation": 1,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a469",
+   "name": "Great River Crocodile",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 5,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "rept": 3
+   },
+   "icons": [
+    "rept",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 3
+    }
+   ],
+   "appeal": 9,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Double Snap: Twice: take any 1 card from the display (refill in between).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a470",
+   "name": "Emerald Tree Snake",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "afr": 1,
+    "rept": 1
+   },
+   "icons": [
+    "rept",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Sting: Every zoo ahead of you on appeal gets Sting tokens on its 2 lowest cards. A turn that removes none costs it 2 money. Solo or friendly game: gain 2 X-tokens.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a471",
+   "name": "Desert Tortoise",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 22,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 2
+    }
+   ],
+   "appeal": 6,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a472",
+   "name": "Boulder Monitor",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 2,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Bask: Sell up to 3 hand cards for 4 money each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a473",
+   "name": "Sunrise Agama",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 9,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Bask: Sell up to 2 hand cards for 4 money each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a474",
+   "name": "Jungle Python",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 14,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "rept": 2
+   },
+   "icons": [
+    "rept",
+    "asi"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Squeeze: Every zoo ahead of you on appeal or conservation gets a token on its highest card (on two if ahead on both): 2 strength less, once. Solo or friendly game: after this action you may move any action card to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a475",
+   "name": "Hooded Cobra",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 2,
+    "a2": 1
+   },
+   "icons": [
+    "rept",
+    "asi"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Trance: After this action, use the card in slot 1, 2 or 3 of the zoo with the most appeal (X-tokens may help); it then goes to slot 1. Solo or friendly game: after this action, take 1 other action.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a476",
+   "name": "Island Dragon",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 14,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "asi": 2
+   },
+   "icons": [
+    "rept",
+    "asi"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 2
+    }
+   ],
+   "appeal": 2,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Icon: Gain 1 appeal per Asia icon in all zoos (max 8).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a477",
+   "name": "Crowned Chameleon",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 14,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "asi"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Snap: Take any 1 card from the display.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a478",
+   "name": "Jade Water Dragon",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 8,
+   "size": 1,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "rept",
+    "asi"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Bask: Sell up to 2 hand cards for 4 money each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a479",
+   "name": "Swamp Alligator",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 18,
+   "size": 4,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "rept",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 2
+    }
+   ],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Snap: Take any 1 card from the display.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a480",
+   "name": "Broadnose Caiman",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 4,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "rept",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 2
+    }
+   ],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Snap: Take any 1 card from the display.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a481",
+   "name": "Ancient Giant Tortoise",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 30,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "ame": 2,
+    "a2": 1
+   },
+   "icons": [
+    "rept",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 2
+    }
+   ],
+   "appeal": 8,
+   "conservation": 2,
+   "reputation": 1,
+   "effect": "Bask: Sell up to 4 hand cards for 4 money each.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a482",
+   "name": "Green Anaconda",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 2,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "rept",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Squeeze: Every zoo ahead of you on appeal or conservation gets a token on its highest card (on two if ahead on both): 2 strength less, once. Solo or friendly game: after this action you may move any action card to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "no",
+   "printed": "water 0 (one source)"
+  },
+  {
+   "id": "a483",
+   "name": "Forest Boa",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 2
+   },
+   "icons": [
+    "rept",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Squeeze: Every zoo ahead of you on appeal or conservation gets a token on its highest card (on two if ahead on both): 2 strength less, once. Solo or friendly game: after this action you may move any action card to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a484",
+   "name": "Pond Turtle",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 9,
+   "size": 1,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "rept",
+    "eur"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a485",
+   "name": "Heath Adder",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "rept",
+    "eur"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 2,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Trance: After this action, use the card in slot 1, 2 or 3 of the zoo with the most appeal (X-tokens may help); it then goes to slot 1. Solo or friendly game: after this action, take 1 other action.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a486",
+   "name": "Wall Lizard",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 4,
+   "size": 1,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "eur"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 2,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a487",
+   "name": "Ribbon Snake",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 8,
+   "size": 1,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "rept",
+    "eur"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Quick Wit: After this action, you may move any 1 of your action cards to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a488",
+   "name": "Glass Lizard",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 4,
+   "size": 1,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "rept",
+    "eur"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 2,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a489",
+   "name": "Estuary Crocodile",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 23,
+   "size": 5,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "rept",
+    "rept",
+    "aus"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 3
+    }
+   ],
+   "appeal": 9,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Double Snap: Twice: take any 1 card from the display (refill in between).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a490",
+   "name": "Sand Goanna",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 15,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "aus"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 2
+    }
+   ],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a491",
+   "name": "Frillneck",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 2,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "aus"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Dash: Draw 1 deck cards.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a492",
+   "name": "Desert Death Adder",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 2,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "aus": 1,
+    "sci": 1
+   },
+   "icons": [
+    "rept",
+    "aus"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 1
+    }
+   ],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Sting: Every zoo ahead of you on appeal gets Sting tokens on its 2 lowest cards. A turn that removes none costs it 2 money. Solo or friendly game: gain 2 X-tokens.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a493",
+   "name": "Spike Devil",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 6,
+   "size": 1,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept",
+    "aus"
+   ],
+   "enclosure": [
+    {
+     "t": "rh",
+     "n": 0
+    }
+   ],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a494",
+   "name": "Plains Ostrich",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 20,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 4
+    }
+   ],
+   "appeal": 8,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Dash: Draw 2 deck cards.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a495",
+   "name": "Quill Hunter",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 14,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 4,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a496",
+   "name": "Undertaker Stork",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Scavenge: Shuffle the discards, draw 2, keep 1, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a497",
+   "name": "Rose Flamingo",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 15,
+   "size": 2,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "bird",
+    "afr"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Strut: Up to 1 times: place a free kiosk or pavilion.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a498",
+   "name": "Clog Bill",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 9,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 2
+   },
+   "icons": [
+    "bird",
+    "afr"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 3,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a499",
+   "name": "Monk Vulture",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "asi"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a500",
+   "name": "Cliff Vulture",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 20,
+   "size": 4,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "bird",
+    "asi"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 5,
+   "conservation": 1,
+   "reputation": 1,
+   "effect": "Scavenge: Shuffle the discards, draw 3, keep 1, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a501",
+   "name": "Jewel Peacock",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 18,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "asi": 1
+   },
+   "icons": [
+    "bird",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Strut: Up to 2 times: place a free kiosk or pavilion.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a502",
+   "name": "Casque Hornbill",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rally: After this action, you may move your Build card to slot 1 or slot 5.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a503",
+   "name": "Arctic Owl",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 11,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "bird": 2
+   },
+   "icons": [
+    "bird",
+    "asi"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Keen Eye: Draw 4 deck cards; keep 2, discard 2.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a504",
+   "name": "Mountain Condor",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 17,
+   "size": 5,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "bird": 1
+   },
+   "icons": [
+    "bird",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Scavenge: Shuffle the discards, draw 4, keep 1, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a505",
+   "name": "Whitehead Eagle",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 23,
+   "size": 4,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "bird",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 8,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Drive: After this action, take 1 other action of your choice.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a506",
+   "name": "Crowned Vulture",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "bird": 3
+   },
+   "icons": [
+    "bird",
+    "ame"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 9,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Scavenge: Shuffle the discards, draw 5, keep 1, discard the rest.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a507",
+   "name": "Pampas Runner",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Dash: Draw 1 deck cards.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a508",
+   "name": "Flame Macaw",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "bird",
+    "ame"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Strut: Up to 3 times: place a free kiosk or pavilion.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a509",
+   "name": "Crag Eagle",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 20,
+   "size": 5,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "a2": 1
+   },
+   "icons": [
+    "bird",
+    "eur"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Drive: After this action, take 1 other action of your choice.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a510",
+   "name": "Chimney Stork",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 9,
+   "size": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "eur": 1
+   },
+   "icons": [
+    "bird",
+    "eur"
+   ],
+   "enclosure": [
+    {
+     "t": "av",
+     "n": 1
+    }
+   ],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Echo: Put a Double token on your Build card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a511",
+   "name": "Sunset Flamingo",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 16,
+   "size": 3,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "bird",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Strut: Up to 1 times: place a free kiosk or pavilion.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a512",
+   "name": "Horned Owl",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 10,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "bird",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Keen Eye: Draw 4 deck cards; keep 2, discard 2.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a513",
+   "name": "Ghost Owl",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "eur"
+   ],
+   "enclosure": [],
+   "appeal": 3,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Keen Eye: Draw 4 deck cards; keep 2, discard 2.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a514",
+   "name": "Scrub Emu",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 22,
+   "size": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "aus": 2
+   },
+   "icons": [
+    "bird",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 7,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Display: Place a big bird aviary for free if there is room.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a515",
+   "name": "Pouch Pelican",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 13,
+   "size": 4,
+   "rock": 0,
+   "water": 2,
+   "needs": {},
+   "icons": [
+    "bird",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Extra Errand: After this action, take a bonus Build action at its current strength (X-tokens may help); that card then goes to slot 1.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a516",
+   "name": "Helmet Cassowary",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 12,
+   "size": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 1
+   },
+   "icons": [
+    "bird",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 6,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Echo: Put a Double token on your Build card.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a517",
+   "name": "Chuckle Kingfisher",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 9,
+   "size": 2,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "aus": 1
+   },
+   "icons": [
+    "bird",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Icon: Gain 1 appeal per Oceania icon in all zoos (max 8).",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a518",
+   "name": "Plume Dancer",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 15,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird",
+    "aus"
+   ],
+   "enclosure": [],
+   "appeal": 5,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Strut: Up to 1 times: place a free kiosk or pavilion.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a519",
+   "name": "Billy Goat",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a520",
+   "name": "Blackface Ewe",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a521",
+   "name": "Pony",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 1,
+   "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a522",
+   "name": "Little Donkey",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Tinker: Gain 1 X-token. Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a523",
+   "name": "Burrow Rabbit",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a524",
+   "name": "Curly Pig",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Rummage: Up to 1 times: discard 1 display card and refill it, or swap 1 hand card for the top deck card. Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a525",
+   "name": "Cavy",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a526",
+   "name": "Fleece Alpaca",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a527",
+   "name": "Rainbow Lorikeet",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "a528",
+   "name": "Scrub Wallaby",
+   "kind": "animal",
+   "copies": 1,
+   "cost": 7,
+   "size": 1,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pet"
+   ],
+   "enclosure": [
+    {
+     "t": "pz",
+     "n": 1
+    }
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Pouch: Tuck up to 1 hand cards under this card; 2 appeal each. Cuddle: Gain 3 appeal per farm friend in your zoo, this one too.",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s201",
+   "name": "Field Laboratory",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "s2": 1
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: take 1 card (deck or reputation range). Now: take 1 card. End: 1/2 conservation for 3/6 research icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s202",
+   "name": "Public Speaker",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each research icon you add to your zoo: +1 reputation.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s203",
+   "name": "Wildlife Vet",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Supporting a conservation project needs Association strength 4 instead of 5. Now: 2/5/10 money for 1/2/3 universities. End: 1 conservation for 3 universities.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame, immediate part"
+  },
+  {
+   "id": "s204",
+   "name": "Natural History Hall",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 4
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each research icon you add to your zoo: +1 conservation. Now: 2 money per research icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s205",
+   "name": "Great Ape Station",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 3
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 1,
+   "reputation": 2,
+   "effect": "No ability; brings conservation and reputation.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s206",
+   "name": "Cure Discovery",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 4
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: +1 conservation. Now: 2 appeal per project support you have made.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s207",
+   "name": "Pure Science Grant",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "s2": 1,
+    "maxAppeal": 25
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: +1 conservation per 2 different continent/category icons you own; rivals gain 2 money per point.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s208",
+   "name": "Research Archive",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each research icon added to any zoo: +2 money. Now: 1 appeal per research icon you own. End: 1 conservation for 5 different category icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s209",
+   "name": "Tech Academy",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: +1 X-token. Now: +1 X-token. End: 1 conservation for 3 universities.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame, immediate part"
+  },
+  {
+   "id": "s210",
+   "name": "Americas Scout",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "ame"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each Americas icon you add: you may place a free kiosk. Now: 1 appeal per Americas icon you own. End: 1 conservation for 5 kiosks.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame, immediate part"
+  },
+  {
+   "id": "s211",
+   "name": "Europe Scout",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "eur"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each Europe icon you add: you may place a free size-1 enclosure. Now: 1 appeal per Europe icon you own. End: 1 conservation for 5 occupied size-1 enclosures.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame, immediate part"
+  },
+  {
+   "id": "s212",
+   "name": "Oceania Scout",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "aus"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each Oceania icon you add: you may tuck 1 hand card here for 2 appeal. Now: 1 appeal per Oceania icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s213",
+   "name": "Asia Scout",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "asi"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each Asia icon you add: you may place a free pavilion. Now: 1 appeal per Asia icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s214",
+   "name": "Africa Scout",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "afr"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each Africa icon you add: after the action you may move any action card to slot 1. Now: 1 appeal per Africa icon you own. End: 1 appeal per X-token you hold.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame, immediate part"
+  },
+  {
+   "id": "s215",
+   "name": "Twin Zoo Pact",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pz": 2
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Holds 2 tokens; when supporting a base project, spend 1 as any icon. End: 1 conservation if you made 5 project supports.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s216",
+   "name": "Gifted Speaker",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "s2": 1
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: wake 1 more helper. End: 1 conservation for 9 reputation.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s217",
+   "name": "Site Engineer",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "When you build with the Build action, you may build 1 more of the same kind (not special enclosures) at normal cost. End: +5 appeal if your map is fully covered.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s218",
+   "name": "Lab Breeding Plan",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 2
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Holds 2 tokens; when supporting a base project, spend 1 as any icon. End: 1 conservation if you made 5 project supports.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s219",
+   "name": "Terrain Survey",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "s2": 1
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "You may build over rock and water and ignore rock/water needs. Now: 2 money per rock or water icon in your zoo. End: 2 appeal per pair of 1 rock and 1 water icon, at most 3 pairs.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s220",
+   "name": "State Funding",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: +3 money. Now: +3 money. End: 1 conservation for 9 reputation.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame, immediate part"
+  },
+  {
+   "id": "s221",
+   "name": "Dig Site",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each time you take a placement bonus on a border space, also gain any 1 bonus still open on your map. End: 1 conservation if all border spaces are built on.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s222",
+   "name": "Open Patents",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "maxAppeal": 25
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: +1 conservation per research icon you own, at most 3; rivals gain 2 money per point.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "no",
+   "printed": "+1 conservation per research icon with no upper limit (one source; ours stops at 3)"
+  },
+  {
+   "id": "s223",
+   "name": "Study Center",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "sci",
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "No ability; brings 2 research icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s224",
+   "name": "Flight Path Study",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "sci": 1
+   },
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each Return project support: +1 conservation, and you may support each Return project more than once. Now: +1 X-token.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s225",
+   "name": "Clean Room",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Sting, Squeeze, Trance and Swipe cannot hit you. Now: +1 X-token. End: 1 conservation for 5 different continent icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s226",
+   "name": "Overseas Institute",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 6,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "sci"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 2,
+   "effect": "Brings 2 reputation. End: 1 conservation for 5 different continent icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s227",
+   "name": "Global Pledge",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 6,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "rep": 6
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: pick small or large; reveal deck cards until an animal of that kind and take it. You may never play the other kind; each animal of your kind: +2 (small) or +4 (large) appeal.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s228",
+   "name": "Small Wonders Pledge",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "rep": 3
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "When an Animals action plays only small animals, you may play 1 more small animal from your hand at normal cost, then take a small animal from the display. Now: 2 money per small animal in your zoo.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s229",
+   "name": "Small Creature Keeper",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Small animals (size 1-2) cost you 3 less. Now: 1 appeal per small animal in your zoo.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s230",
+   "name": "Big Beast Keeper",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Large animals (size 4-5) cost you 4 less. Now: 2 appeal per large animal in your zoo.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s231",
+   "name": "Ape Patronage",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "prim": 1
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: 3/6/9 money for 1/3/5 primate icons. Now: 1 appeal per primate icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s232",
+   "name": "Scale Patronage",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "rept": 1
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: 3/6/9 money for 1/3/5 reptile icons. Now: 1 appeal per reptile icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s233",
+   "name": "Wing Patronage",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "bird": 1
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: 3/6/9 money for 1/3/5 bird icons. Now: 1 appeal per bird icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s234",
+   "name": "Claw Patronage",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "pred": 1
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: 3/6/9 money for 1/3/5 predator icons. Now: 1 appeal per predator icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s235",
+   "name": "Hoof Patronage",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "herb": 1
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each break: 3/6/9 money for 1/3/5 grazer icons. Now: 1 appeal per grazer icon you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s236",
+   "name": "Ape Scholar",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each primate icon added to any zoo: +3 money.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s237",
+   "name": "Reptile Scholar",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rept"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each reptile icon added to any zoo: +3 money.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s238",
+   "name": "Bird Scholar",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each bird icon added to any zoo: +3 money.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s239",
+   "name": "Predator Scholar",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each predator icon added to any zoo: +3 money.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s240",
+   "name": "Grazer Scholar",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 4,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each grazer icon added to any zoo: +3 money.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s241",
+   "name": "Water Engineer",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "water"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "+1 money per space you cover next to water. Now: 1 appeal per water icon you own. End: 1 conservation if all water spaces touch your buildings.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "one source gives a water need of 1, ours has none"
+  },
+  {
+   "id": "s242",
+   "name": "Stone Surveyor",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "rock"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "+1 money per space you cover next to rock. Now: 3 appeal per 2 rock icons you own. End: 1 conservation if all rock spaces touch your buildings.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "one source gives a rock need of 1, ours has none"
+  },
+  {
+   "id": "s243",
+   "name": "Burrow Mound",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 1,
+   "water": 0,
+   "needs": {
+    "rep": 3
+   },
+   "icons": [
+    "herb"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 rock. Each grazer icon you add: +2 appeal. End: 1 conservation for 6 grazer icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s244",
+   "name": "Ice Pool",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 1,
+   "needs": {
+    "rep": 3
+   },
+   "icons": [
+    "bird"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 water. Each bird icon you add: +2 appeal. End: 1 conservation for 6 bird icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s245",
+   "name": "Glass Tank Hall",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 2,
+   "needs": {
+    "rep": 3
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 2 water. Each water icon you add: +2 appeal. End: 1 conservation for 6 water icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s246",
+   "name": "Sky Gondola",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 6,
+   "rock": 2,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 2 rock. Each rock icon you add: +2 appeal. End: 1 conservation for 6 rock icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s247",
+   "name": "Ape Crag",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 6,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 rock. Each primate icon you add: +2 appeal. End: 1 conservation for 6 primate icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame part"
+  },
+  {
+   "id": "s248",
+   "name": "Monkey Grove",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "prim"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building. Each primate icon you add: +1 X-token.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s249",
+   "name": "Owl Lodge",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 6,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "bird"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building. Each bird icon you add: draw 2, keep 1.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s250",
+   "name": "Turtle Lagoon",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "rept"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 water. Each reptile icon you add: sell up to 2 hand cards for 4 money each.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s251",
+   "name": "Frost Den",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [
+    "bear",
+    "pred"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 water. Each bear icon added to any zoo: +2 appeal. End: 1/2 conservation for 3/6 bear icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our endgame, immediate part"
+  },
+  {
+   "id": "s252",
+   "name": "Hyena Yard",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "pred"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 rock. Each predator icon you add: reveal cards equal to your predator icons, keep 1 animal.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s253",
+   "name": "Forest Stable",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 6,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [
+    "herb"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building with 3 tokens. Each grazer icon you add: spend a token to play a hand sponsor paying money equal to its level.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "visible parts match; no public wording for our immediate part"
+  },
+  {
+   "id": "s254",
+   "name": "Nature School",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 0,
+   "conservation": 1,
+   "reputation": 1,
+   "effect": "Building on 2 border spaces. Now: take 1 card (deck or reputation range).",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "not public",
+   "note": "the older list marks a lasting ability that neither our card nor the card data has"
+  },
+  {
+   "id": "s255",
+   "name": "Rope Playground",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 1,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 rock.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s256",
+   "name": "Splash Playground",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 1,
+   "needs": {},
+   "icons": [],
+   "appeal": 4,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building next to 1 water.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s257",
+   "name": "Back Gate",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Building on 2 border spaces, need not touch others. Each break: +2 money per adjacent building (not empty enclosures). End: +5 appeal if your map is fully covered.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s258",
+   "name": "Shore Birds",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "maxAppeal": 25
+   },
+   "icons": [
+    "bird"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: +1 appeal per water space touching your buildings. End: 1 conservation per 2 untouched water spaces.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s259",
+   "name": "Sun Lizards",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "maxAppeal": 25
+   },
+   "icons": [
+    "rept"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: +1 appeal per rock space touching your buildings. End: 1 conservation per 2 untouched rock spaces.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s260",
+   "name": "Heritage Farm",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "maxAppeal": 25
+   },
+   "icons": [
+    "herb"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: +1 appeal per empty border space touching your buildings. End: 1 conservation per 6 empty building spaces that lie together.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s261",
+   "name": "School Trips",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 3,
+   "rock": 0,
+   "water": 0,
+   "needs": {},
+   "icons": [],
+   "appeal": 1,
+   "conservation": 1,
+   "reputation": 0,
+   "effect": "Brings 1 conservation and 1 appeal. End: 1 conservation for 5 different category icons.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s262",
+   "name": "Pathfinder",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "s2": 1
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Each new continent or category icon type you gain: +1 appeal and 2 money. Now: 2 money per different continent/category icon type you own.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s263",
+   "name": "Grand Beasts Pledge",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "s2": 1,
+    "rep": 6
+   },
+   "icons": [],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "A large animal may ignore 1 condition. Now: you may place a free size-5 enclosure.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "s264",
+   "name": "Wild Roaming Area",
+   "kind": "sponsor",
+   "copies": 1,
+   "level": 5,
+   "rock": 0,
+   "water": 0,
+   "needs": {
+    "maxAppeal": 25
+   },
+   "icons": [
+    "prim"
+   ],
+   "appeal": 0,
+   "conservation": 0,
+   "reputation": 0,
+   "effect": "Now: +1 appeal per placement-bonus space touching your buildings. End: 1 conservation per 2 untouched bonus spaces.",
+   "source": [
+    "fan card data",
+    "older fan list"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p101",
+   "name": "Many Kinds Fund",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "kinds",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     3,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p102",
+   "name": "Many Lands Fund",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "lands",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     3,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p103",
+   "name": "Savanna Trust",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "afr",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p104",
+   "name": "Two Americas Trust",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "ame",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p105",
+   "name": "Outback Trust",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "aus",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p106",
+   "name": "Monsoon Trust",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "asi",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p107",
+   "name": "Old Woods Trust",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "eur",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p108",
+   "name": "Ape Refuge",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "prim",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p109",
+   "name": "Scale Refuge",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "rept",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p110",
+   "name": "Hunter Refuge",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "pred",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p111",
+   "name": "Grazer Refuge",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "herb",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p112",
+   "name": "Wing Refuge",
+   "kind": "project base",
+   "copies": 1,
+   "watches": "bird",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p113",
+   "name": "Alpine Woods Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "eur",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p114",
+   "name": "Big Valley Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "ame",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p115",
+   "name": "Island Bay Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "asi",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p116",
+   "name": "Great Plains Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "afr",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p117",
+   "name": "Blue Ridge Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "aus",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p118",
+   "name": "Grassland Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "pred",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p119",
+   "name": "Highland Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "bird",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p120",
+   "name": "Green Thicket Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "herb",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p121",
+   "name": "Coastal Cave Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "rept",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p122",
+   "name": "Rainforest Return",
+   "kind": "project release",
+   "copies": 1,
+   "watches": "prim",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     3,
+     4,
+     0
+    ],
+    [
+     2,
+     3,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p123",
+   "name": "Wing Breeding Circle",
+   "kind": "project breed",
+   "copies": 1,
+   "watches": "bird",
+   "slots(need,conservation,reputation)": [
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p124",
+   "name": "Hunter Breeding Circle",
+   "kind": "project breed",
+   "copies": 1,
+   "watches": "pred",
+   "slots(need,conservation,reputation)": [
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p125",
+   "name": "Scale Breeding Circle",
+   "kind": "project breed",
+   "copies": 1,
+   "watches": "rept",
+   "slots(need,conservation,reputation)": [
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p126",
+   "name": "Grazer Breeding Circle",
+   "kind": "project breed",
+   "copies": 1,
+   "watches": "herb",
+   "slots(need,conservation,reputation)": [
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p127",
+   "name": "Ape Breeding Circle",
+   "kind": "project breed",
+   "copies": 1,
+   "watches": "prim",
+   "slots(need,conservation,reputation)": [
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p128",
+   "name": "Wetland Study",
+   "kind": "project normal",
+   "copies": 1,
+   "watches": "water",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     4,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p129",
+   "name": "Stone Study",
+   "kind": "project normal",
+   "copies": 1,
+   "watches": "rock",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     4,
+     0
+    ],
+    [
+     3,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "no",
+   "printed": [
+    [
+     5,
+     4,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "p130",
+   "name": "Little Lives Study",
+   "kind": "project normal",
+   "copies": 1,
+   "watches": "small",
+   "slots(need,conservation,reputation)": [
+    [
+     8,
+     4,
+     0
+    ],
+    [
+     5,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p131",
+   "name": "Giants Study",
+   "kind": "project normal",
+   "copies": 1,
+   "watches": "large",
+   "slots(need,conservation,reputation)": [
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     3,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "p132",
+   "name": "Science Push",
+   "kind": "project normal",
+   "copies": 1,
+   "watches": "sci",
+   "slots(need,conservation,reputation)": [
+    [
+     5,
+     4,
+     0
+    ],
+    [
+     4,
+     3,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "source": [
+    "fan card data",
+    "rule book (release sizes)"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f001",
+   "name": "Giant Keepers",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "effect": "Large animals (size 4-5) in your zoo",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f002",
+   "name": "Little Lives Haven",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    3,
+    6,
+    8,
+    10
+   ],
+   "effect": "Small animals (size 1-2) in your zoo",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f003",
+   "name": "Lab Zoo",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "effect": "Research icons in your zoo",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f004",
+   "name": "Builder's Pride",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [],
+   "effect": "1 each: all water touched, all rock touched, all border spaces covered, map fully covered",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f005",
+   "name": "Rescue Champion",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "effect": "Conservation projects you supported",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f006",
+   "name": "Open Meadows",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    6,
+    12,
+    18,
+    24
+   ],
+   "effect": "Empty building spaces on your map",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f007",
+   "name": "Crowd Favorite",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    6,
+    9,
+    12,
+    15
+   ],
+   "effect": "Your reputation",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f008",
+   "name": "Patron Circle",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    3,
+    6,
+    8,
+    10
+   ],
+   "effect": "Sponsor cards in your zoo",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f009",
+   "name": "All Kinds Zoo",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [],
+   "effect": "1 per animal category where you have more icons than the player on your right (max 4)",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f010",
+   "name": "Rock Garden",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "effect": "Rock icons in your zoo",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "f011",
+   "name": "Water Garden",
+   "kind": "final scoring",
+   "copies": 1,
+   "thresholds": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "effect": "Water icons in your zoo",
+   "source": [
+    "fan card data"
+   ],
+   "same": "yes"
+  },
+  {
+   "id": "u1",
+   "name": "Keeper College",
+   "kind": "university",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "u2",
+   "name": "Twin Lab University",
+   "kind": "university",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "u3",
+   "name": "Field Studies Institute",
+   "kind": "university",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "zafr",
+   "name": "Savanna Partner Zoo",
+   "kind": "partner zoo",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "zame",
+   "name": "Americas Partner Zoo",
+   "kind": "partner zoo",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "zasi",
+   "name": "Asia Partner Zoo",
+   "kind": "partner zoo",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "zaus",
+   "name": "Oceania Partner Zoo",
+   "kind": "partner zoo",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "zeur",
+   "name": "Europe Partner Zoo",
+   "kind": "partner zoo",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "A",
+   "name": "Meadow Gate",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "B",
+   "name": "River Bend",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "C",
+   "name": "Lookout Hill",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "D",
+   "name": "Open Range",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "E",
+   "name": "Mirror Lake",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "F",
+   "name": "Trade Dock",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "G",
+   "name": "Garden Kitchen",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "H",
+   "name": "Study House",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "I",
+   "name": "Kiosk Lane",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "J",
+   "name": "Patron Heights",
+   "kind": "zoo map",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "x3",
+   "name": "x3",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "enc3",
+   "name": "enc3",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "card3",
+   "name": "card3",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "m10",
+   "name": "m10",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "mult",
+   "name": "mult",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "uni",
+   "name": "uni",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "zoo",
+   "name": "zoo",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "spon",
+   "name": "spon",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  },
+  {
+   "id": "rep2",
+   "name": "rep2",
+   "kind": "bonus tile",
+   "copies": 1,
+   "source": [],
+   "same": "not public",
+   "note": "not compared in this run"
+  }
+ ]
+}

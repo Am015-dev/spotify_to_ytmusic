@@ -1,0 +1,26 @@
+[
+ {
+  "id": "a561",
+  "name": "Marsh Capybara",
+  "kind": "farm friend, size 1 petting yard",
+  "cost": 7,
+  "points": 0,
+  "copies": 1,
+  "effect": "3 appeal per farm friend icon (itself too); 2 more if the petting yard touches water",
+  "source": "fan card database; fan rules page",
+  "public": "yes",
+  "test": "tests/printed-test.js C1"
+ },
+ {
+  "id": "s282",
+  "name": "Publicity Crew",
+  "kind": "person sponsor, level 5",
+  "cost": 0,
+  "points": 0,
+  "copies": 1,
+  "effect": "Now: find a person sponsor. Any person sponsor played in any zoo: 2 money, 1 appeal. End: 1 conservation for 5 person sponsors (the fan database omits this line; a rules page and a shop text have it)",
+  "source": "fan card database; fan rules page; shop text",
+  "public": "yes",
+  "test": "tests/printed-test.js C2"
+ }
+]

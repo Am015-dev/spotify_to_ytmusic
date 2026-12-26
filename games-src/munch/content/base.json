@@ -1,0 +1,2088 @@
+{
+ "box": "base",
+ "checked": "2026-12-26",
+ "same": "yes = kind, numbers, copies and effect match; not public = some part has no public source (see note)",
+ "cards": [
+  {
+   "key": "warrior",
+   "name": "Warrior",
+   "kind": "class",
+   "copies": 3,
+   "effect": "Berserk: in a fight, discard up to 3 cards, +1 each. You win ties.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "wizard",
+   "name": "Wizard",
+   "kind": "class",
+   "copies": 3,
+   "effect": "Flight: after your roll to run away, discard up to 3 cards, +1 each. Charm: discard your whole hand (3+ cards). One monster leaves. Take its treasure, no level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "thief",
+   "name": "Thief",
+   "kind": "class",
+   "copies": 3,
+   "effect": "Backstab: discard a card to give a fighter -2. Once per victim per fight. Steal: discard a card to try for a small item. Roll 4+, or lose a level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "cleric",
+   "name": "Cleric",
+   "kind": "class",
+   "copies": 3,
+   "effect": "Resurrection: when you draw cards face up, take them from the top of the discards instead. Then discard a card for each. Turning: discard up to 3 cards against undead, +3 each.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "elf",
+   "name": "Elf",
+   "kind": "race",
+   "copies": 3,
+   "effect": "+1 to run away. Go up a level for each monster you help someone kill.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "dwarf",
+   "name": "Dwarf",
+   "kind": "race",
+   "copies": 3,
+   "effect": "Carry any number of Big items. Hold up to 6 cards.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "halfling",
+   "name": "Halfling",
+   "kind": "race",
+   "copies": 3,
+   "effect": "Once per turn, sell one item for double its price. If you fail your first roll to run away, discard a card and roll again.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "mixed",
+   "name": "Mixed Heritage",
+   "kind": "special",
+   "copies": 2,
+   "effect": "You may have two races. With one race, you get its perks and none of its drawbacks.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "double",
+   "name": "Double Major",
+   "kind": "special",
+   "copies": 2,
+   "effect": "You may have two classes. With one class, you get its perks and none of its drawbacks.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "horde",
+   "name": "The Endless Goblin Horde",
+   "kind": "monster",
+   "copies": 1,
+   "level": 10,
+   "treasures": 3,
+   "levels_won": 1,
+   "effect": "+6 against Dwarves (it is a long story). If you lose: orcs",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "amazon",
+   "name": "Shieldmaiden Champion",
+   "kind": "monster",
+   "copies": 1,
+   "level": 8,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "Never attacks a woman. A female fighter just gets 1 treasure. If you lose: clsOr,3",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hatmuncher",
+   "name": "Hairy Hat-Muncher",
+   "kind": "monster",
+   "copies": 1,
+   "level": 12,
+   "treasures": 3,
+   "levels_won": 1,
+   "effect": "+3 against Dwarves and Halflings. If you lose: item,headW",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "inferno",
+   "name": "Horned Inferno",
+   "kind": "monster",
+   "copies": 1,
+   "level": 18,
+   "treasures": 5,
+   "levels_won": 2,
+   "effect": "Won’t chase anyone of level 4 or lower. If you lose: death",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "mites",
+   "name": "Pinch Mites",
+   "kind": "monster",
+   "copies": 1,
+   "level": 1,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "You can’t run away from them. If you lose: item,armor,all,item,below,all",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "slurper",
+   "name": "Sock Slurper",
+   "kind": "monster",
+   "copies": 1,
+   "level": 1,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "+4 against Elves. If you lose: itemOr,footW,1",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "leech",
+   "name": "Kissy Leech",
+   "kind": "monster",
+   "copies": 1,
+   "level": 8,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "+6 against Elves. If you lose: item,head,all,lvl,1",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "sniffer",
+   "name": "Hovering Sniffer",
+   "kind": "monster",
+   "copies": 1,
+   "level": 10,
+   "treasures": 3,
+   "levels_won": 1,
+   "effect": "Bribe it with an item worth 200+ gold. Then it leaves. A garlic gargle kills it outright. If you lose: lvl,3",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "toads",
+   "name": "Kamikaze Toads",
+   "kind": "monster",
+   "copies": 1,
+   "level": 2,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "-1 to run away. If you lose: lvl,2",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "pergola",
+   "name": "Menacing Pergola",
+   "kind": "monster",
+   "copies": 1,
+   "level": 8,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "Nobody can help you against it. If you lose: lvl,3",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "pyramid",
+   "name": "Jiggling Pyramid",
+   "kind": "monster",
+   "copies": 1,
+   "level": 2,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "+1 to run away. If you lose: item,big,all",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "gnawers",
+   "name": "Grave Gnawers",
+   "kind": "monster",
+   "copies": 1,
+   "level": 8,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "No items or bonuses count against them: fight with your level alone. If you lose: lowest",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "sirens",
+   "name": "Off-Key Sirens",
+   "kind": "monster",
+   "copies": 1,
+   "level": 4,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "+5 against Wizards. If you lose: lvl,2",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "skygrif",
+   "name": "Stampeding Skygrif",
+   "kind": "monster",
+   "copies": 1,
+   "level": 16,
+   "treasures": 4,
+   "levels_won": 2,
+   "effect": "Won’t chase anyone of level 3 or lower. If you lose: hippo",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "pitchman",
+   "name": "Timeshare Pitchman",
+   "kind": "monster",
+   "copies": 1,
+   "level": 14,
+   "treasures": 4,
+   "levels_won": 1,
+   "effect": "Your level doesn’t count: fight him with bonuses only. If you lose: gold,1000",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "pharaoh",
+   "name": "Pharaoh Wrappington",
+   "kind": "monster",
+   "copies": 1,
+   "level": 16,
+   "treasures": 4,
+   "levels_won": 2,
+   "undead": true,
+   "effect": "Undead. Won’t chase level 3 or lower. Anyone higher who flees loses 2 levels, even if they escape. If you lose: item,any,all,hand,all",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: the Undead mark"
+  },
+  {
+   "key": "imp",
+   "name": "Limping Imp",
+   "kind": "monster",
+   "copies": 1,
+   "level": 1,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "+1 to run away. If you lose: lvl,1",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "rooster",
+   "name": "Furious Rooster",
+   "kind": "monster",
+   "copies": 1,
+   "level": 2,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "Beat it with fire or flame and gain an extra level. If you lose: lvl,1",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "lizards",
+   "name": "Litigation Lizards",
+   "kind": "monster",
+   "copies": 1,
+   "level": 6,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "Never attack a Thief. A Thief may swap 2 hand treasures for 2 new ones. If you lose: lawyer",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "pixie",
+   "name": "Pickpocket Pixie",
+   "kind": "monster",
+   "copies": 1,
+   "level": 4,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "+5 against Elves. If you lose: pixie",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hellmouse",
+   "name": "Hellmouse",
+   "kind": "monster",
+   "copies": 1,
+   "level": 1,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "+3 against Clerics. If you lose: lvl,1",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "rattle",
+   "name": "Rattlebones",
+   "kind": "monster",
+   "copies": 1,
+   "level": 2,
+   "treasures": 1,
+   "levels_won": 1,
+   "undead": true,
+   "effect": "Undead. If you flee, lose a level even if you get away. If you lose: lvl,2",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: the Undead mark"
+  },
+  {
+   "key": "troll",
+   "name": "Forum Troll",
+   "kind": "monster",
+   "copies": 1,
+   "level": 10,
+   "treasures": 3,
+   "levels_won": 1,
+   "effect": "No special powers, and very upset about it. If you lose: troll",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hound",
+   "name": "Snappy Hound",
+   "kind": "monster",
+   "copies": 1,
+   "level": 2,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "Can’t win? Drop a pole or staff to distract it. You get away. If you lose: lvl,2",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "duckbill",
+   "name": "Duck-Billed Terror",
+   "kind": "monster",
+   "copies": 1,
+   "level": 6,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "+6 against Wizards. If you lose: handOr,2",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "wyrm",
+   "name": "Uranium Wyrm",
+   "kind": "monster",
+   "copies": 1,
+   "level": 20,
+   "treasures": 5,
+   "levels_won": 2,
+   "effect": "Won’t chase anyone of level 5 or lower. If you lose: death",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "ficus",
+   "name": "Ficus of Menace",
+   "kind": "monster",
+   "copies": 1,
+   "level": 1,
+   "treasures": 1,
+   "levels_won": 1,
+   "effect": "An Elf who beats it draws an extra treasure. If you lose: ",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "barfabunny",
+   "name": "Barfabunny",
+   "kind": "monster",
+   "copies": 1,
+   "level": 6,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "Beat it alone with no bonuses at all. Gain an extra level. If you lose: hand,all",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "nerd",
+   "name": "Nitpicking Nerd",
+   "kind": "monster",
+   "copies": 1,
+   "level": 6,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "+6 against Warriors. If you lose: race,all,cls,all",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "slugs",
+   "name": "Turbo Slugs",
+   "kind": "monster",
+   "copies": 1,
+   "level": 4,
+   "treasures": 2,
+   "levels_won": 1,
+   "effect": "-2 to run away. If you lose: slugs",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "tentacles",
+   "name": "Tentaclopolis",
+   "kind": "monster",
+   "copies": 1,
+   "level": 18,
+   "treasures": 4,
+   "levels_won": 2,
+   "effect": "+4 against Elves. Won’t chase anyone of level 4 or lower, except Elves. If you lose: death",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "boulder",
+   "name": "Sleepy Boulderman",
+   "kind": "monster",
+   "copies": 1,
+   "level": 14,
+   "treasures": 4,
+   "levels_won": 1,
+   "effect": "You may walk past him and skip the fight. Halflings look tasty and must fight. If you lose: death",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "slobber",
+   "name": "Slobber Fiend",
+   "kind": "monster",
+   "copies": 1,
+   "level": 12,
+   "treasures": 3,
+   "levels_won": 1,
+   "effect": "+4 against Clerics. Before the fight, discard one item of your choice. If you lose: lvlIf,[object Object],3,2",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "pony",
+   "name": "Zombie Pony",
+   "kind": "monster",
+   "copies": 1,
+   "level": 4,
+   "treasures": 2,
+   "levels_won": 1,
+   "undead": true,
+   "effect": "Undead. +5 against Dwarves. If you lose: lvl,2",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: the Undead mark"
+  },
+  {
+   "key": "dread",
+   "name": "The Nameless Dread",
+   "kind": "monster",
+   "copies": 1,
+   "level": 14,
+   "treasures": 4,
+   "levels_won": 1,
+   "effect": "+4 against Warriors. If you lose: dread",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "poser",
+   "name": "Bat-Cape Poser",
+   "kind": "monster",
+   "copies": 1,
+   "level": 12,
+   "treasures": 3,
+   "levels_won": 1,
+   "effect": "A Cleric can shoo him off without a fight. The Cleric takes all his treasure, no level. If you lose: lvl,3",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "twins",
+   "name": "The Grave Twins",
+   "kind": "monster",
+   "copies": 1,
+   "level": 16,
+   "treasures": 4,
+   "levels_won": 2,
+   "undead": true,
+   "effect": "Undead. Won’t chase level 3 or lower. Anyone higher who flees loses 2 levels, even if they escape. If you lose: lvl,all",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: the Undead mark"
+  },
+  {
+   "key": "primordial",
+   "name": "Primordial",
+   "kind": "enh",
+   "copies": 1,
+   "bonus": 10,
+   "effect": "+10 to a monster. If it is beaten, 2 more treasures.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "gargantuan",
+   "name": "Gargantuan",
+   "kind": "enh",
+   "copies": 1,
+   "bonus": 10,
+   "effect": "+10 to a monster. If it is beaten, 2 more treasures.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "furious",
+   "name": "Furious",
+   "kind": "enh",
+   "copies": 1,
+   "bonus": 5,
+   "effect": "+5 to a monster. If it is beaten, 1 more treasure.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "genius",
+   "name": "Genius",
+   "kind": "enh",
+   "copies": 1,
+   "bonus": 5,
+   "effect": "+5 to a monster. If it is beaten, 1 more treasure.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "tiny",
+   "name": "Tiny",
+   "kind": "enh",
+   "copies": 1,
+   "bonus": -5,
+   "effect": "-5 to a monster. If it is beaten, 1 less treasure (never below 1).",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "plusone",
+   "name": "Plus-One",
+   "kind": "enh",
+   "copies": 1,
+   "bonus": 0,
+   "effect": "The monster brings a date. An identical second monster, same boosts. Beat both for double levels and treasure.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "uninvited",
+   "name": "Uninvited Guest",
+   "kind": "special",
+   "copies": 3,
+   "effect": "Play with a monster from your hand in any fight. It joins in.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "loophole",
+   "name": "Loophole",
+   "kind": "special",
+   "copies": 1,
+   "effect": "Wear one item the rules would not allow (any restriction or slot). Lose this card when you lose that item.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "favor",
+   "name": "Heavenly Favor",
+   "kind": "special",
+   "copies": 1,
+   "effect": "However it is drawn, every Cleric goes up a level. This can even win.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "borrow",
+   "name": "Mind If I Borrow That?",
+   "kind": "special",
+   "copies": 1,
+   "effect": "In your own fight, take one item from another player. Only if it turns your loss into a win.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "mirrors",
+   "name": "Smoke and Mirrors",
+   "kind": "special",
+   "copies": 1,
+   "effect": "In any fight, swap one monster and its boosts. Use a monster from your hand.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "fishing",
+   "name": "Gone Fishing",
+   "kind": "special",
+   "copies": 1,
+   "effect": "In any fight, all the monsters leave; the fighter draws 2 treasures.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexcls",
+   "name": "Career Change Hex",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Lose your class. Take the first class card in the door discards, if any.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexrace",
+   "name": "Family Tree Hex",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Lose your race. Take the first race card in the door discards, if any.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexsex",
+   "name": "Gender Swap Hex",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Your sex changes for good. You are at -5 in your next fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexhen",
+   "name": "Hen Hat Hex",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "A hen roosts on your head: -1 to your die rolls. It stays until your headgear is lost.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexgoose",
+   "name": "Goose of Gloom",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "You picked up a goose in a dungeon. Lose 2 levels.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hextax",
+   "name": "Tax Collector",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Discard an item of your choice. Everyone else discards items worth at least as much. Or they discard all items and lose a level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexbig",
+   "name": "Butterfingers",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Discard one Big item of your choice.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexlvl",
+   "name": "Rotten Luck",
+   "kind": "curse",
+   "copies": 2,
+   "effect": "Lose a level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexsmall",
+   "name": "Light-Fingered Gremlin",
+   "kind": "curse",
+   "copies": 2,
+   "effect": "Discard one small item of your choice.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexgrab",
+   "name": "Grabby Neighbours",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "The player on your left takes a random card from your hand. Then the player on your right does.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexcrisis",
+   "name": "Career Crisis",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Discard a class (your choice if you have two). With no class, lose a level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexid",
+   "name": "Identity Crisis",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Discard your race cards and become a plain Human.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexrust",
+   "name": "Rust Storm",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Lose the armor you are wearing.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexsock",
+   "name": "Sock Goblin",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Lose the footgear you are wearing.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexgust",
+   "name": "Sudden Gust",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Lose the headgear you are wearing.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexmirror",
+   "name": "Spiteful Mirror",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "In your next fight only, no item gives you a bonus. Armor still does.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hexrotten",
+   "name": "Utterly Rotten Hex",
+   "kind": "curse",
+   "copies": 1,
+   "effect": "Lose the item that gives you your biggest bonus.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l1",
+   "name": "Windfall of Coins",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Play on anyone, any time, but never to reach the winning level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l2",
+   "name": "Squash a Beetle Colony",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Play on anyone, any time, but never to reach the winning level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l3",
+   "name": "Snacks for the Referee",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Play on anyone, any time, but never to reach the winning level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l4",
+   "name": "Creative Arithmetic",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Play on anyone, any time, but never to reach the winning level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l5",
+   "name": "Obscure Footnote",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Play on anyone, any time, but never to reach the winning level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l6",
+   "name": "Tonic of Pure Swagger",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Play on anyone, any time, but never to reach the winning level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l7",
+   "name": "Fire the Porter",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level, only if any Porter is in play. That Porter is discarded.",
+   "source": [
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "the card is in the official list; its numbers and rule were not found in a public card list in this run"
+  },
+  {
+   "key": "l8",
+   "name": "Loot the Leftovers",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Only right after a fight (anyone’s).",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "l9",
+   "name": "Complain Loudly",
+   "kind": "level",
+   "copies": 1,
+   "effect": "Go up a level. Not if you are the highest level, or tied for it.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "porter",
+   "name": "Porter",
+   "kind": "special",
+   "copies": 1,
+   "bonus": 1,
+   "effect": "Play any time. +1 in a fight. Holds and uses one extra item for you, even one you could not use. Send the Porter away to escape a lost fight. The item goes too.",
+   "source": [
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "the card is in the official list; its numbers and rule were not found in a public card list in this run"
+  },
+  {
+   "key": "pile",
+   "name": "Treasure Pile!",
+   "kind": "special",
+   "copies": 1,
+   "effect": "When you get this card, draw 3 more treasures at once.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "heist",
+   "name": "Level Heist",
+   "kind": "special",
+   "copies": 1,
+   "effect": "Pick a player. They go down a level, you go up one. Never to win.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "headband",
+   "name": "Tough-Guy Headband",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "limit": "human",
+   "effect": "Humans only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "stompy",
+   "name": "Stompy Boots",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 2,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "sneakers",
+   "name": "Sprint Sneakers",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 0,
+   "effect": "+2 to run away.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "longbow",
+   "name": "Frilly Longbow",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 800,
+   "bonus": 4,
+   "hands": 2,
+   "limit": "elf",
+   "effect": "Elves only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "dame",
+   "name": "Dame’s Blade",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "hands": 1,
+   "limit": "female",
+   "effect": "Women only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "swash",
+   "name": "Swashbuckler Shield",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 2,
+   "hands": 1,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "buzzsaw",
+   "name": "Buzzsaw of Mayhem",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 3,
+   "hands": 2,
+   "big": true,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: the Big mark"
+  },
+  {
+   "key": "grater",
+   "name": "Holy Cheese Grater",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "hands": 1,
+   "limit": "cleric",
+   "effect": "Clerics only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "cloak",
+   "name": "Shady Cloak",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 4,
+   "limit": "thief",
+   "effect": "Thieves only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "shiv",
+   "name": "Backstabber’s Shiv",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "hands": 1,
+   "limit": "thief",
+   "effect": "Thieves only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "pole",
+   "name": "Extra-Long Pole",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 1,
+   "hands": 2,
+   "effect": "A pole.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "blazing",
+   "name": "Blazing Breastplate",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 2,
+   "effect": "Fire and flame.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "cudgel",
+   "name": "Fella’s Cudgel",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "hands": 1,
+   "limit": "male",
+   "effect": "Men only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "shinhammer",
+   "name": "Shin-Smasher Hammer",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 4,
+   "hands": 1,
+   "limit": "dwarf",
+   "effect": "Dwarves only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "bucket",
+   "name": "Brave Bucket",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 1,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "antler",
+   "name": "Antlered Helm",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 1,
+   "effect": "+1, or +3 for an Elf.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "boulderitem",
+   "name": "Enormous Boulder",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 0,
+   "bonus": 3,
+   "hands": 2,
+   "big": true,
+   "effect": "No value.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: the Big mark"
+  },
+  {
+   "key": "kneepads",
+   "name": "Charming Kneepads",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 0,
+   "limit": "!cleric",
+   "effect": "Not for Clerics. A hero of a higher level can’t refuse to help you or ask for treasure. Not for the winning level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "jerkin",
+   "name": "Scruffy Jerkin",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 1,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "sandwich",
+   "name": "Stinky Fish Sandwich",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "limit": "halfling",
+   "effect": "Halflings only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "mace",
+   "name": "Pointy Holy Mace",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 4,
+   "hands": 1,
+   "limit": "cleric",
+   "effect": "Clerics only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "moonsilver",
+   "name": "Moonsilver Plate",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 3,
+   "big": true,
+   "limit": "!wizard",
+   "effect": "Not for Wizards.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it, the Big mark"
+  },
+  {
+   "key": "leggings",
+   "name": "Leggings of Mighty Might",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 3,
+   "limit": "!warrior",
+   "effect": "Not for Warriors.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "zaphat",
+   "name": "Tall Hat of Zap",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "limit": "wizard",
+   "effect": "Wizards only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "rapier",
+   "name": "Cheater’s Rapier",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 3,
+   "hands": 1,
+   "limit": "elf",
+   "effect": "Elves only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "snackstick",
+   "name": "Snack on a Stick",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 0,
+   "bonus": 1,
+   "hands": 1,
+   "effect": "Discard it, worn or carried, to escape any monster of level 8 or lower.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "title",
+   "name": "Very Fancy Title",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 0,
+   "bonus": 3,
+   "effect": "No value.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "flipflops",
+   "name": "Lucky Flip-Flops",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 700,
+   "bonus": 0,
+   "effect": "Curses you draw when you kick open a door don’t affect you.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "wallshield",
+   "name": "Wall-Sized Shield",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 4,
+   "hands": 1,
+   "big": true,
+   "limit": "warrior",
+   "effect": "Warriors only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it, the Big mark"
+  },
+  {
+   "key": "stubby",
+   "name": "Stubby Plate",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "limit": "dwarf",
+   "effect": "Dwarves only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "tapsword",
+   "name": "Tap-Dancing Sword",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 2,
+   "limit": "!thief",
+   "effect": "Not for Thieves. Needs no hands.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "gooey",
+   "name": "Gooey Mail",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 1,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "rascal",
+   "name": "Rascal’s Sword",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 2,
+   "hands": 1,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "kneecaps",
+   "name": "Pointy Kneecaps",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 1,
+   "effect": "",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "wildfire",
+   "name": "Staff of Wildfire",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 800,
+   "bonus": 5,
+   "hands": 1,
+   "limit": "wizard",
+   "effect": "Wizards only. A fiery staff.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it"
+  },
+  {
+   "key": "stepstool",
+   "name": "Folding Stepstool",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 400,
+   "bonus": 3,
+   "big": true,
+   "limit": "halfling",
+   "effect": "Halflings only.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it, the Big mark"
+  },
+  {
+   "key": "halberd",
+   "name": "Everything Halberd",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 600,
+   "bonus": 4,
+   "hands": 2,
+   "big": true,
+   "limit": "human",
+   "effect": "Humans only. A pole.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: who may use it, the Big mark"
+  },
+  {
+   "key": "sousaphone",
+   "name": "Soothing Sousaphone",
+   "kind": "item",
+   "copies": 1,
+   "points_gold": 300,
+   "bonus": 0,
+   "hands": 1,
+   "big": true,
+   "effect": "+3 to run away. When you get away, draw a treasure.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "numbers and effect match; not in the public data: the Big mark"
+  },
+  {
+   "key": "cizzy",
+   "name": "Fonfusing Cizzy Potion",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 3,
+   "effect": "+3 to either side in any fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "fizz",
+   "name": "Fizzing Doom Potion",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 5,
+   "effect": "+5 to either side in any fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hotsauce",
+   "name": "Hot Sauce Potion",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 3,
+   "effect": "+3 to either side in any fight. Fire and flame.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "frosty",
+   "name": "Frosty Bang Potion",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 3,
+   "effect": "+3 to either side in any fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "dart",
+   "name": "Zappy Dart",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 300,
+   "bonus": 5,
+   "effect": "+5 to either side in any fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "sour",
+   "name": "Sour Energy Drink",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 2,
+   "effect": "+2 to either side in any fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "garlic",
+   "name": "Garlic Gargle",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 2,
+   "effect": "+2 to either side in any fight. Or kill a Hovering Sniffer outright.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "courage",
+   "name": "Liquid Courage",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 2,
+   "effect": "+2 to either side in any fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "balloons",
+   "name": "Shiny Balloons",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 0,
+   "bonus": 5,
+   "effect": "+5 to either side in any fight. No value.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "snooze",
+   "name": "Snooze Syrup",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 2,
+   "effect": "+2 to either side in any fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "water",
+   "name": "Artisanal Spring Water",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 2,
+   "effect": "Only for Elves: +2 for each Elf in the fight.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "twin",
+   "name": "Mirror Twin",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 300,
+   "bonus": 0,
+   "effect": "Only if you fight alone: your strength is doubled.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "paste",
+   "name": "Jar of Sticky Paste",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 100,
+   "bonus": 0,
+   "effect": "When someone gets away from a monster, they must roll again.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "hugjuice",
+   "name": "Hug Juice",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 0,
+   "effect": "In any fight, all the monsters leave. No treasure, but you may still loot the room.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "wall",
+   "name": "Pop-Up Wall",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 300,
+   "bonus": 0,
+   "effect": "When running away, you (and your helper) get away automatically.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "vanish",
+   "name": "Vanishing Tonic",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 200,
+   "bonus": 0,
+   "effect": "When you fail to run away, you get away after all.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "weighted",
+   "name": "Weighted Die",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 300,
+   "bonus": 0,
+   "effect": "After your own roll, change it to any number.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "lantern",
+   "name": "Wishing Lantern",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 500,
+   "bonus": 0,
+   "effect": "On your own turn, one monster vanishes, even after it caught you. If it was your only monster, take its treasure (no level).",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "parrot",
+   "name": "Parrotify Potion",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 1300,
+   "bonus": 0,
+   "effect": "In any fight, one monster turns into a parrot and flies off. It leaves its treasure, no level.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "notmine",
+   "name": "Not-My-Problem Potion",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 300,
+   "bonus": 0,
+   "effect": "In any fight, another player of your choice takes over. They get its rewards. The first player may still loot the room.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "not public",
+   "note": "gold value: the public data gives none"
+  },
+  {
+   "key": "undoring",
+   "name": "Ring of Undoing",
+   "kind": "oneshot",
+   "copies": 2,
+   "points_gold": 500,
+   "bonus": 0,
+   "effect": "Cancel a curse, any time (including one already on you).",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  },
+  {
+   "key": "rod",
+   "name": "Rummaging Rod",
+   "kind": "oneshot",
+   "copies": 1,
+   "points_gold": 1100,
+   "bonus": 0,
+   "effect": "Take any one card you want from the discard piles.",
+   "source": [
+    "fan card data",
+    "official-list index (names and copies)"
+   ],
+   "same": "yes"
+  }
+ ]
+}

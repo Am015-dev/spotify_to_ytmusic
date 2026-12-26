@@ -1,0 +1,38 @@
+{
+ "box": "x8",
+ "cards": [
+  {
+   "name": "Discard-pile beast",
+   "kind": "beast",
+   "cost": null,
+   "points": null,
+   "copies": 1,
+   "effect": "put it on the discard pile to draw 3 from it; while there it may take other players' discards up to the hand limit",
+   "source": "component listing only, timing not stated",
+   "public": "partly",
+   "in": false
+  },
+  {
+   "name": "Other great beasts",
+   "kind": "beast",
+   "cost": null,
+   "points": null,
+   "copies": 2,
+   "effect": null,
+   "source": "component listing",
+   "public": "no",
+   "in": false
+  },
+  {
+   "name": "Extra find cards",
+   "kind": "find",
+   "cost": null,
+   "points": null,
+   "copies": 9,
+   "effect": null,
+   "source": "component listing",
+   "public": "no",
+   "in": false
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "box": "x3",
+ "status": "not built: the price in goods of all 10 is not public (the replace-a-card route is)",
+ "cards": [
+  {
+   "name": "Gale Heron",
+   "kind": "critter",
+   "colour": "tan",
+   "unique": true,
+   "cost": "Or discard Parcel Dove from your city and play it free (no more Parcel Dove for you). Price in goods: not public.",
+   "points": 4,
+   "copies": 1,
+   "effect": "When played, also play 1 card worth up to 3 points free (from hand or meadow).",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app"
+   ],
+   "public": "partly",
+   "note": "hand or meadow comes from the publisher question sheet and fan pages"
+  },
+  {
+   "name": "Sage Tawny",
+   "kind": "critter",
+   "colour": "blue",
+   "unique": true,
+   "cost": "Or discard Chronicle Owl from your city and play it free (no more Chronicle Owl for you). Price in goods: not public.",
+   "points": 4,
+   "copies": 1,
+   "effect": "Draw 2 cards after you play a critter; take 1 good of any kind after you play a building.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "Queen Marigold",
+   "kind": "critter",
+   "colour": "red",
+   "unique": true,
+   "cost": "Or discard Thistle Regent from your city and play it free (no more Thistle Regent for you). Price in goods: not public.",
+   "points": 5,
+   "copies": 1,
+   "effect": "Put a worker here to take an event without its requirements (resource costs still paid). No second worker goes on the event.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app",
+    "publisher question sheet"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "Old Quill",
+   "kind": "critter",
+   "colour": "green",
+   "unique": true,
+   "cost": "Or discard Slate Schoolmarm from your city and play it free (no more Slate Schoolmarm for you). Price in goods: not public.",
+   "points": 4,
+   "copies": 1,
+   "effect": "When played and at production, discard any number of cards, then draw up to the hand limit.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "King Alder",
+   "kind": "critter",
+   "colour": "purple",
+   "unique": true,
+   "cost": "Or discard Bramble Sovereign from your city and play it free (no more Bramble Sovereign for you). Price in goods: not public.",
+   "points": 5,
+   "copies": 1,
+   "effect": "At game end 2 points per basic event and 3 per special event you achieved.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "Arch of Clouds",
+   "kind": "building",
+   "colour": "blue",
+   "unique": true,
+   "cost": "Or discard Pulley Lift from your city and play it free (no more Pulley Lift for you). Price in goods: not public.",
+   "points": 0,
+   "copies": 1,
+   "effect": "Once, a building you play may cost 3 goods less and sit on this card: one space for both, this card is also worth that building's printed points, neither can ever leave your city. Not combinable with another discount.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app",
+    "publisher question sheet"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "Grand Allotment",
+   "kind": "building",
+   "colour": "green",
+   "unique": true,
+   "cost": "Or discard Bramble Allotment from your city and play it free (no more Bramble Allotment for you). Price in goods: not public.",
+   "points": 4,
+   "copies": 1,
+   "effect": "When played and at production, take any 2 goods.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app",
+    "publisher question sheet"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "Songbird Hall",
+   "kind": "building",
+   "colour": "purple",
+   "unique": true,
+   "cost": "Or discard Glowworm Playhouse from your city and play it free (no more Glowworm Playhouse for you). Price in goods: not public.",
+   "points": 4,
+   "copies": 1,
+   "effect": "At game end 2 points for each unique critter in your city.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "Silver Well",
+   "kind": "building",
+   "colour": "tan",
+   "unique": true,
+   "cost": "Or discard Toppled Hall from your city and play it free (no more Toppled Hall for you). Price in goods: not public.",
+   "points": 2,
+   "copies": 1,
+   "effect": "Played only under a building of yours: get that building's cost in goods and draw 2. One space for both; the building can never leave your city.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app",
+    "publisher question sheet"
+   ],
+   "public": "partly"
+  },
+  {
+   "name": "Acorn Tavern",
+   "kind": "building",
+   "colour": "red",
+   "unique": true,
+   "cost": "Or discard Lantern Rest from your city and play it free (no more Lantern Rest for you). Price in goods: not public.",
+   "points": 4,
+   "copies": 1,
+   "effect": "Worker place, open to rivals: play a critter or building for 4 goods less (no goods back, no other discount). A visiting rival gives you 2 point tokens.",
+   "source": [
+    "publisher card list (public card data)",
+    "fan score app"
+   ],
+   "public": "partly",
+   "note": "the 2 tokens for a visit: fan listing"
+  }
+ ],
+ "open": [
+  "price in goods of each",
+  "colour and points have one source (score app)",
+  "all renowned cards: one extra city space each, can never be discarded"
+ ]
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "11",
+  "name": null,
+  "kind": "zoo map",
+  "public": "yes",
+  "built": false,
+  "effect": "3 store spaces; a stored hand card pays 2 money each break and may be taken back",
+  "source": "fan board picture and fan map texts"
+ },
+ {
+  "id": "12",
+  "name": null,
+  "kind": "zoo map",
+  "public": "yes",
+  "built": false,
+  "effect": "4 covers over action strengths, lowest open first, strength 3 stays",
+  "source": "fan board picture and fan map texts"
+ },
+ {
+  "id": "13",
+  "name": null,
+  "kind": "zoo map",
+  "public": "yes",
+  "built": false,
+  "effect": "4 areas; a filled area pays at once and each break",
+  "source": "fan board picture and fan map texts"
+ },
+ {
+  "id": "14",
+  "name": null,
+  "kind": "zoo map",
+  "public": "yes",
+  "built": false,
+  "effect": "find a person sponsor, also once at the start",
+  "source": "fan board picture and fan map texts"
+ },
+ {
+  "id": "T1",
+  "name": null,
+  "kind": "zoo map",
+  "public": "yes",
+  "built": false,
+  "effect": "after the top left space is freed: discard 1 hand card a turn for 1 strength",
+  "source": "fan board picture and fan map texts"
+ }
+]

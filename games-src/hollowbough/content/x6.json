@@ -1,0 +1,430 @@
+{
+ "box": "x6",
+ "name": "The Jubilee",
+ "pieces": [
+  {
+   "kind": "basic event",
+   "name": "Five Colours Bunting",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": null,
+   "points": 4,
+   "effect": "Needs a card of each of the 5 colours in your city. Worth 4 points.",
+   "source": "rule book; fan list"
+  },
+  {
+   "kind": "special event",
+   "name": "One of a Kind Street",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": null,
+   "points": 5,
+   "effect": "4 unique buildings in your city. Worth 5 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Open Doors Evening",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "resin": 2
+   },
+   "points": 6,
+   "effect": "4 red cards in your city. Pay 2 resin to claim. Worth 6 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Rows of Roofs",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": null,
+   "points": 5,
+   "effect": "5 common buildings in your city. Worth 5 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Long Table Supper",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": null,
+   "points": 5,
+   "effect": "5 common critters in your city. Worth 5 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Hall of Faces",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": null,
+   "points": 5,
+   "effect": "4 unique critters in your city. Worth 5 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Wayside Camp",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "twig": 2
+   },
+   "points": 6,
+   "effect": "4 tan cards in your city. Pay 2 twig to claim. Worth 6 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Harvest Cart Race",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "berry": 2
+   },
+   "points": 6,
+   "effect": "5 green cards in your city. Pay 2 berries to claim. Worth 6 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Lamplit Gala",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "cards": 3
+   },
+   "points": 6,
+   "effect": "4 purple cards in your city. Discard 3 cards to claim. Worth 6 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "special event",
+   "name": "Meeting of Wardens",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "pebble": 1
+   },
+   "points": 6,
+   "effect": "4 blue cards in your city. Pay 1 pebble to claim. Worth 6 points.",
+   "source": "fan list; rule book picture (points)"
+  },
+  {
+   "kind": "forest place",
+   "name": "Busy Orchard",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "Activate 2 green cards of yours.",
+   "source": "fan list"
+  },
+  {
+   "kind": "forest place",
+   "name": "Pitch Pines",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "Gain 3 resin.",
+   "source": "fan list"
+  },
+  {
+   "kind": "forest place",
+   "name": "Forked Bough",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "Gain 2 resin or 2 berries.",
+   "source": "rule book"
+  },
+  {
+   "kind": "forest place",
+   "name": "Twig Exchange",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "Pay all of 3 twigs, then gain any 3 goods.",
+   "source": "rule book"
+  },
+  {
+   "kind": "ribbon",
+   "name": "Green Fields Ribbon",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": "6 / 3",
+   "effect": "Most green cards: 6 points, second most: 3.",
+   "source": "rule book (picture)"
+  },
+  {
+   "kind": "ribbon",
+   "name": "Good Neighbours Ribbon",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": "6 / 3",
+   "effect": "Most critters: 6 points, second most: 3.",
+   "source": "rule book (picture)"
+  },
+  {
+   "kind": "ribbon",
+   "name": "Stout Walls Ribbon",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": "6 / 3",
+   "effect": "Most buildings: 6 points, second most: 3.",
+   "source": "earlier repo list"
+  },
+  {
+   "kind": "ribbon",
+   "name": "Ribbon not named 1",
+   "copies": 1,
+   "public": "no",
+   "in": false,
+   "effect": "what it counts is not public",
+   "source": "rule book says 7 tiles, shows 2"
+  },
+  {
+   "kind": "ribbon",
+   "name": "Ribbon not named 2",
+   "copies": 1,
+   "public": "no",
+   "in": false,
+   "effect": "what it counts is not public",
+   "source": "rule book says 7 tiles, shows 2"
+  },
+  {
+   "kind": "ribbon",
+   "name": "Ribbon not named 3",
+   "copies": 1,
+   "public": "no",
+   "in": false,
+   "effect": "what it counts is not public",
+   "source": "rule book says 7 tiles, shows 2"
+  },
+  {
+   "kind": "ribbon",
+   "name": "Ribbon not named 4",
+   "copies": 1,
+   "public": "no",
+   "in": false,
+   "effect": "what it counts is not public",
+   "source": "rule book says 7 tiles, shows 2"
+  },
+  {
+   "kind": "market token",
+   "name": "Twig Stall",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "twig": 3
+   },
+   "effect": "gain: 3 twigs and 1 card. trade: give the same for 3 point tokens and 2 goods",
+   "source": "review list; rule book picture"
+  },
+  {
+   "kind": "market token",
+   "name": "Resin Stall",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "resin": 2
+   },
+   "effect": "gain: 2 resin and 2 cards. trade: give the same for 3 point tokens and 2 goods",
+   "source": "review list; rule book picture"
+  },
+  {
+   "kind": "market token",
+   "name": "Pebble Stall",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "pebble": 1
+   },
+   "effect": "gain: 1 pebble and 3 cards. trade: give the same for 3 point tokens and 2 goods",
+   "source": "review list; rule book picture"
+  },
+  {
+   "kind": "market token",
+   "name": "Berry Stall",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "cost": {
+    "berry": 2
+   },
+   "effect": "gain: 2 berries and 2 cards. trade: give the same for 3 point tokens and 2 goods",
+   "source": "review list; rule book picture"
+  },
+  {
+   "kind": "power",
+   "name": "Pool Newt",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "A wild token lies on each basic place. Visit the place to take it; spend it once as any 1 good.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Red Crest",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "You may hold 2 more cards. After you draw, you may draw 1 more.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Sly Tail",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "At a forest place you may instead use any place, not a lasting one, where a rival worker stands.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Prickleback",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "A basic or forest visit that gave no berry gives 1. For a building, 2 berries may stand for any 1 good, as often as you like.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Sun Basker",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "Unused forest places form your own pile. Each season draw 3 and keep 1 that only you may visit.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Crumb Finder",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "After a basic or forest visit, gain 1 good you have none of.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Deep Digger",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "When a worker brings you goods, you may trade 1 of them for 1 pebble.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "River Slider",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "For a building, resin may stand for any good.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Night Eyes",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "You may hold 1 more card. After you place a worker: you may discard 1 card, and you may draw 1. Give the drawn card away to draw 2.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Flat Bill",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "Five point tokens start on this card. Once a turn, spend 1 for any 1 good and 1 card from the deck or meadow. Unspent ones score.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Sharp Whiskers",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "Mark a meadow card. When anyone plays it, gain 1 good you have none of, then mark another. Not in a solo game.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Bushy Tail",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "A worker that brings a twig brings 1 more. For a building, 2 twigs may stand for any 1 good, as often as you like.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Murmur",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "You may hold 3 more cards. Draw each card from the deck or the meadow; the meadow refills afterwards.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Pond Hopper",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "When you play a green card, you may first discard 1 card to use it twice.",
+   "source": "rule book; rules site mirror"
+  },
+  {
+   "kind": "power",
+   "name": "Slow Shell",
+   "copies": 1,
+   "public": "yes",
+   "in": true,
+   "points": 0,
+   "effect": "After you play a card, put 1 good on this power, or take back the one there with 1 more of it. What stays counts as yours at the end.",
+   "source": "rule book; rules site mirror"
+  }
+ ]
+}

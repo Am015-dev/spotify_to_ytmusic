@@ -1,0 +1,461 @@
+{
+ "box": "x4",
+ "cards": [
+  {
+   "name": "Stepstone Bridge",
+   "kind": "construction",
+   "color": "blue",
+   "unique": true,
+   "cost": {
+    "twig": 2,
+    "pebble": 1
+   },
+   "points": 1,
+   "copies": 2,
+   "effect": "You may hold 1 more card for every pearl you have. Each pearl you gain lets you draw 2 cards.",
+   "givenFreeBy": "Message Runner",
+   "source": "rule book; fan list",
+   "public": "partly: effect in rule book; cost, points and copies from fan list; which critter it gives free is read from the pairing of names"
+  },
+  {
+   "name": "Willow Wharf",
+   "kind": "construction",
+   "color": "green",
+   "unique": true,
+   "cost": {
+    "twig": 3,
+    "resin": 1,
+    "pebble": 1
+   },
+   "points": 3,
+   "copies": 2,
+   "effect": "When played and at production: if you have 2 pearls or more, gain any 2 goods.",
+   "givenFreeBy": "Boat Carver",
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Message Runner",
+   "kind": "critter",
+   "color": "tan",
+   "unique": false,
+   "cost": {
+    "berry": 2
+   },
+   "points": 0,
+   "copies": 3,
+   "effect": "Goes under one of your buildings and takes no space. Gain 1 point token and draw 1 card. At the river it counts as the colour of that building.",
+   "givenFreeBy": "Stepstone Bridge",
+   "source": "rule book; fan list",
+   "public": "partly: no-space rule from a forum answer and the rule book index; free-building pairing read from names"
+  },
+  {
+   "name": "Boat Carver",
+   "kind": "critter",
+   "color": "purple",
+   "unique": true,
+   "cost": {
+    "berry": 4
+   },
+   "points": 2,
+   "copies": 2,
+   "effect": "At the end: 1 point for each river card in your city, this one too.",
+   "givenFreeBy": "Willow Wharf",
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Silt Corsair",
+   "kind": "critter",
+   "color": "tan",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 1,
+   "copies": 3,
+   "effect": "Discard up to 4 cards and draw as many, face up. If their points add up to 7 or more, gain 1 pearl. Takes no space in your city.",
+   "givenFreeBy": "Rover Sloop",
+   "source": "rule book; fan list",
+   "public": "partly: free-building pairing read from names"
+  },
+  {
+   "name": "Rover Sloop",
+   "kind": "construction",
+   "color": "red",
+   "unique": false,
+   "cost": {},
+   "points": 0,
+   "copies": 3,
+   "effect": "Place a worker: move this card and the worker to a rival city. For each pearl that rival has (up to 3) gain any 1 good and 1 point token.",
+   "givenFreeBy": "Silt Corsair",
+   "source": "rule book; fan list",
+   "public": "partly"
+  },
+  {
+   "name": "Cable Crossing",
+   "kind": "construction",
+   "color": "red",
+   "unique": true,
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
+   "points": 2,
+   "copies": 3,
+   "effect": "Send your frog here to use any face-up river card, even a taken one and without its needs. A rival frog may visit: you gain 1 point token.",
+   "givenFreeBy": "Ferry Newt",
+   "source": "rule book; fan list",
+   "public": "partly: rule book allows a rival frog to visit"
+  },
+  {
+   "name": "Ferry Newt",
+   "kind": "critter",
+   "color": "green",
+   "unique": true,
+   "cost": {
+    "berry": 3
+   },
+   "points": 1,
+   "copies": 2,
+   "effect": "When played and at production: if you have 2 pearls or more, gain 2 point tokens.",
+   "givenFreeBy": "Cable Crossing",
+   "source": "rule book; fan list",
+   "public": "partly: free-building pairing read from names"
+  }
+ ],
+ "spots": [
+  {
+   "color": "green",
+   "n": 3,
+   "source": "rule book board picture",
+   "public": "yes"
+  },
+  {
+   "color": "red",
+   "n": 2,
+   "source": "rule book board picture",
+   "public": "yes"
+  },
+  {
+   "color": "blue",
+   "n": 2,
+   "source": "rule book board picture",
+   "public": "yes"
+  },
+  {
+   "color": "tan",
+   "n": 2,
+   "source": "rule book board picture",
+   "public": "yes"
+  }
+ ],
+ "river": [
+  {
+   "name": "The Pond Gardener",
+   "effect": "Discard 3 green cards: 1 point token and 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "The Shell Painter",
+   "effect": "Discard 3 cards of different colours: 1 point token and 1 pearl.",
+   "source": "rule book photo; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "The Deep Elder",
+   "effect": "Discard 2 blue cards: 1 point token and 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "The Tide Host",
+   "effect": "Discard 2 tan cards: 1 point token and 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "The Gate Keeper",
+   "effect": "Discard 2 red cards: 1 point token and 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "The Coral Lady",
+   "effect": "Discard 1 purple card: 1 point token and 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "Kelp Cellar",
+   "effect": "Pay 1 point token and 1 resin: draw 3 cards and gain 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "Driftwood Yard",
+   "effect": "Pay 1 point token and 1 twig: draw 2 cards and gain 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "Sunken Stalls",
+   "effect": "Pay 1 point token and any 1 good: take 2 meadow cards and gain 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "Bubble Library",
+   "effect": "Pay 1 point token and any 1 good: draw 3 cards and gain 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "Green Grotto",
+   "effect": "Pay 1 point token and 1 pebble: draw 4 cards and gain 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  },
+  {
+   "name": "Reed Orchard",
+   "effect": "Pay 1 point token and 1 berry: draw 3 cards and gain 1 pearl.",
+   "source": "fan list",
+   "public": "partly"
+  }
+ ],
+ "works": [
+  {
+   "name": "Lantern Gate",
+   "cost": {
+    "twig": 1,
+    "resin": 1,
+    "pebble": 1
+   },
+   "pearls": 2,
+   "discard": 2,
+   "points": 10,
+   "source": "rule book board picture; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Frost Fountain",
+   "cost": {
+    "twig": 2,
+    "resin": 2,
+    "pebble": 2
+   },
+   "pearls": 2,
+   "discard": 2,
+   "points": 15,
+   "source": "rule book board picture; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Sunset Arch",
+   "cost": {
+    "twig": 2,
+    "resin": 2,
+    "pebble": 2
+   },
+   "pearls": 3,
+   "discard": 3,
+   "points": 20,
+   "source": "rule book board picture; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Star Beacon",
+   "cost": {
+    "twig": 3,
+    "resin": 3,
+    "pebble": 3
+   },
+   "pearls": 3,
+   "discard": 3,
+   "points": 25,
+   "source": "rule book board picture; fan list",
+   "public": "yes"
+  }
+ ],
+ "keepsakes": [
+  {
+   "name": "Berry Chime",
+   "cost": "1 pearl",
+   "effect": "Gain 3 berries and draw 1 card per critter in your city.",
+   "end": "1 point per 2 critters in your city.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Way Needle",
+   "cost": "1 pearl",
+   "effect": "Use up to 2 different tan cards in your city again.",
+   "end": "1 point per tan card in your city.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Gold Ledger",
+   "cost": "1 pearl",
+   "effect": "Gain goods equal to the cost of one blue card in your city.",
+   "end": "1 point per blue card in your city.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Sand Timer",
+   "cost": "1 pearl",
+   "effect": "Use any forest place, even a taken one, and gain any 1 good.",
+   "end": "1 point per red card in your city.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Town Key",
+   "cost": "1 pearl",
+   "effect": "Gain any 2 goods and draw 1 card per building in your city.",
+   "end": "1 point per 2 buildings in your city.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Feast Mask",
+   "cost": "1 pearl",
+   "effect": "Play 1 card worth up to 3 points from your hand or the meadow for free.",
+   "end": "1 point per 3 point tokens you have.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Still Glass",
+   "cost": "1 pearl",
+   "effect": "Use the effect of a keepsake a rival has already played.",
+   "end": "1 point per card colour in your city, up to 5.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Trader Balance",
+   "cost": "1 pearl",
+   "effect": "Discard up to 4 cards and gain any 1 good for each.",
+   "end": "1 point per card left in your hand, up to 5.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Seaglass Charm",
+   "cost": "1 pearl",
+   "effect": "Gain any 3 goods, 2 cards and 1 point token.",
+   "end": "3 points.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Deep Scope",
+   "cost": "1 pearl",
+   "effect": "Gain any 1 good, 1 card and 1 pearl.",
+   "end": "3 points per great work you built.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Shadow Dial",
+   "cost": "1 pearl",
+   "effect": "Run the production of up to 3 of your green cards.",
+   "end": "1 point per 2 green cards in your city.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  },
+  {
+   "name": "Shell Crown",
+   "cost": "1 pearl",
+   "effect": "Gain any 1 good per purple card in your city.",
+   "end": "1 point per purple card in your city.",
+   "copies": 1,
+   "source": "rule book; fan list",
+   "public": "yes"
+  }
+ ],
+ "events": [
+  {
+   "name": "Twin Crews",
+   "points": 4,
+   "effect": "You may tuck your Ferry Newt here for 2 point tokens, or your raft for any 2 goods.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "A Match at the Crossing",
+   "points": 5,
+   "effect": "Search the deck for a goodwife and play that card free, or take 5 points instead.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "Hidden Haul",
+   "points": 0,
+   "effect": "Gain 1 point token per good on your Hoard Cellar, up to 6.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "Harbour Welcome",
+   "points": 0,
+   "effect": "Tuck up to 3 critters from the meadow here: 2 points each.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "Gifts Down the River",
+   "points": 0,
+   "effect": "Give up to 6 cards to rivals: 1 point token for each.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "Swinging Cargo",
+   "points": 0,
+   "effect": "Play 1 meadow card worth up to 3 points for free.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  }
+ ],
+ "forest": [
+  {
+   "name": "Stone Shallows",
+   "effect": "Gain 2 pebbles and draw 1 card.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "Washed-up Load",
+   "effect": "Gain 1 resin and 1 pebble, or draw 4 cards.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "Bank Picnic",
+   "effect": "Gain 1 berry and 1 pebble, and draw 1 card.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  },
+  {
+   "name": "Eddy Pool",
+   "effect": "Discard 2 meadow cards and refill, take 2 meadow cards and gain any 1 good.",
+   "source": "fan list (one also in a rule book photo)",
+   "public": "partly: one source"
+  }
+ ]
+}

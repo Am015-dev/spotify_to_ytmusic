@@ -1,0 +1,28 @@
+[
+ {
+  "id": "R",
+  "name": "Compass Park",
+  "kind": "zoo map",
+  "cost": 0,
+  "points": 0,
+  "copies": 1,
+  "effect": "5 continent areas of 6 spaces; an animal at home in its area: 1 of 1 reputation, 4 money, card to slot 1, 2 appeal, free kiosk or pavilion; once each; all five 1 conservation; left token clears any one",
+  "source": "fan board picture and fan map texts",
+  "public": "yes",
+  "test": "tests/printed-test.js M1",
+  "board": "src/printed.js"
+ },
+ {
+  "id": "S",
+  "name": "Mercy Station",
+  "kind": "zoo map",
+  "cost": 0,
+  "points": 0,
+  "copies": 1,
+  "effect": "3 rescue bonuses: swap 1 display or hand card; a thrown animal (no farm friend) may slide under the map, 3 at most, counts for icons only, cannot be released",
+  "source": "fan board picture and fan map texts",
+  "public": "yes",
+  "test": "tests/printed-test.js M2",
+  "board": "src/printed.js"
+ }
+]

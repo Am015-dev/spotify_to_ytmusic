@@ -1,0 +1,938 @@
+{
+ "box": "x9",
+ "rows": [
+  {
+   "key": "likeness_booth",
+   "name": "Likeness Booth",
+   "kind": "building",
+   "colour": "tan",
+   "unique": false,
+   "cost": {
+    "twig": 3
+   },
+   "points": 1,
+   "copies": 3,
+   "gold_mark": "tan",
+   "effect": "When played: use the when-played effect of a tan card in a rival city (never the Jester or the Toppled Hall). If a rival has a Likeness Booth, you may copy a tan card of your own.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "jam_steward",
+   "name": "Jam Steward",
+   "kind": "critter",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "green",
+   "effect": "At the end: 2 points for each berry you have left, up to 6.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "toll_arch",
+   "name": "Toll Arch",
+   "kind": "building",
+   "colour": "purple",
+   "unique": false,
+   "cost": {
+    "resin": 2,
+    "pebble": 2
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "purple",
+   "effect": "When played and each time green cards produce: put 1 point token on it. You may hold 1 more card for each token on it.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "partly",
+   "note": "listed purple but works in production: purple kept, it produces too"
+  },
+  {
+   "key": "work_foreman",
+   "name": "Work Foreman",
+   "kind": "critter",
+   "colour": "red",
+   "unique": false,
+   "cost": {
+    "berry": 2
+   },
+   "points": 1,
+   "copies": 3,
+   "gold_mark": "red",
+   "effect": "Send a worker here: make 2 different green cards of yours produce.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "lending_shelf",
+   "name": "Lending Shelf",
+   "kind": "building",
+   "colour": "blue",
+   "unique": false,
+   "cost": {
+    "twig": 2,
+    "resin": 1,
+    "pebble": 1
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "blue",
+   "effect": "After you play a building you may give a rival 1 card (discard it if their hands are full): take 1 point token and draw 1 card.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "understudy_jay",
+   "name": "Understudy Jay",
+   "kind": "critter",
+   "colour": "red",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "unique",
+   "effect": "Send a worker here: use a red card from a rival city (not the Glade, Shrine or Cloister). If a rival has an Understudy Jay, you may use a red card of your own.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "greeting_goose",
+   "name": "Greeting Goose",
+   "kind": "critter",
+   "colour": "blue",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "blue",
+   "effect": "After you play a critter you may give a rival 1 card (discard it if their hands are full): take 1 point token and draw 1 card.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "glass_pavilion",
+   "name": "Glass Pavilion",
+   "kind": "building",
+   "colour": "purple",
+   "unique": false,
+   "cost": {
+    "twig": 4,
+    "resin": 4,
+    "pebble": 3
+   },
+   "points": 6,
+   "copies": 2,
+   "gold_mark": "purple",
+   "effect": "Takes no space. At the end: 2 points for every 5 filled spaces in your city. Purple critters may move in free with a golden token.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "plenty_pantry",
+   "name": "Plenty Pantry",
+   "kind": "building",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "twig": 1,
+    "resin": 2,
+    "pebble": 2
+   },
+   "points": 3,
+   "copies": 2,
+   "gold_mark": "unique",
+   "effect": "When first played put 2 of each good on it. Then, and each time green cards produce, take any 2 of them. What is left on it is not yours.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "partly",
+   "note": "colour not stated; green taken because it works on play and production"
+  },
+  {
+   "key": "shift_vole",
+   "name": "Shift Whistler",
+   "kind": "critter",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 1,
+   "copies": 3,
+   "gold_mark": "green",
+   "effect": "When played: make up to 2 different green cards of yours produce.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "glass_nursery",
+   "name": "Glass Nursery",
+   "kind": "building",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "twig": 1,
+    "resin": 2
+   },
+   "points": 2,
+   "copies": 3,
+   "gold_mark": "green",
+   "effect": "May share one space with one Bramble Allotment. When played and in production: draw 1 card, plus 1 good while it shares.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "workshop_yard",
+   "name": "Workshop Yard",
+   "kind": "building",
+   "colour": "red",
+   "unique": false,
+   "cost": {
+    "twig": 2,
+    "pebble": 1
+   },
+   "points": 1,
+   "copies": 3,
+   "gold_mark": "tan",
+   "effect": "Send a worker here: play a card from your hand for 3 fewer goods (no other discount). Rivals may visit; you then take 2 point tokens.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "bargain_hare",
+   "name": "Bargain Hare",
+   "kind": "critter",
+   "colour": "blue",
+   "unique": false,
+   "cost": {
+    "berry": 2
+   },
+   "points": 1,
+   "copies": 3,
+   "gold_mark": "blue",
+   "effect": "When you play a card you may discard this from your city: the price is 3 goods less (no other discount).",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "twin_gleaner",
+   "name": "Twin Gleaner",
+   "kind": "critter",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "berry": 1
+   },
+   "points": 1,
+   "copies": 3,
+   "gold_mark": "common",
+   "effect": "When played and in production: draw 2 cards, each from the deck, the meadow or the station.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "colour_gallery",
+   "name": "Colour Gallery",
+   "kind": "building",
+   "colour": "blue",
+   "unique": false,
+   "cost": {
+    "twig": 2,
+    "resin": 1,
+    "pebble": 1
+   },
+   "points": 3,
+   "copies": 2,
+   "gold_mark": "blue",
+   "effect": "At the end: 1 point for each card colour in your city, up to 5.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "ticket_counter",
+   "name": "Ticket Counter",
+   "kind": "building",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "twig": 2,
+    "resin": 1,
+    "pebble": 1
+   },
+   "points": 3,
+   "copies": 2,
+   "gold_mark": "green",
+   "effect": "Send a worker here: play a card from the station for up to 3 fewer goods (no other discount).",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "partly",
+   "note": "listed green with a worker spot: green kept, a worker may use it"
+  },
+  {
+   "key": "rag_collector",
+   "name": "Rag Collector",
+   "kind": "critter",
+   "colour": "red",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "red",
+   "effect": "When played and in production: you may discard another card of yours from your hand for 1 point token and 1 good.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "partly",
+   "note": "listed red but works on play and production: red kept, it produces too; \"another card of yours\" read as a hand card"
+  },
+  {
+   "key": "side_annex",
+   "name": "Side Annex",
+   "kind": "building",
+   "colour": "tan",
+   "unique": false,
+   "cost": {
+    "pebble": 1
+   },
+   "points": 0,
+   "copies": 4,
+   "gold_mark": "common",
+   "effect": "Takes no space and gives your city 1 extra space. It can never be copied, removed or used again.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "partly",
+   "note": "colour not stated; tan taken"
+  },
+  {
+   "key": "census_duck",
+   "name": "Census Duck",
+   "kind": "critter",
+   "colour": "green",
+   "unique": true,
+   "cost": {
+    "berry": 4
+   },
+   "points": 1,
+   "copies": 2,
+   "gold_mark": "unique",
+   "effect": "When played and in production: take 1 point token, plus 1 for every 5 filled spaces in your city.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "pebble_tinker",
+   "name": "Pebble Tinker",
+   "kind": "critter",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "purple",
+   "effect": "When played and in production: you may pay 1 pebble for 3 point tokens.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "idea_loft",
+   "name": "Idea Loft",
+   "kind": "building",
+   "colour": "blue",
+   "unique": false,
+   "cost": {
+    "twig": 1,
+    "resin": 2,
+    "pebble": 1
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "unique",
+   "effect": "After you play a card: draw 2 cards.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "partly",
+   "note": "colour not stated; blue taken because it reacts to plays"
+  },
+  {
+   "key": "copying_dormouse",
+   "name": "Copying Dormouse",
+   "kind": "critter",
+   "colour": "purple",
+   "unique": false,
+   "cost": {
+    "berry": 4
+   },
+   "points": 2,
+   "copies": 2,
+   "gold_mark": "purple",
+   "effect": "At the end: take the end bonus of one purple card of a rival (the best one for you), counted in your own city.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "colour_buyer",
+   "name": "Colour Buyer",
+   "kind": "critter",
+   "colour": "tan",
+   "unique": false,
+   "cost": {
+    "berry": 3
+   },
+   "points": 0,
+   "copies": 3,
+   "gold_mark": "common",
+   "effect": "When played: name a colour and take every meadow card of it that fits in your hand, 1 point token each.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes",
+   "note": ""
+  },
+  {
+   "key": "swap_stall",
+   "name": "Swap Stall",
+   "kind": "building",
+   "colour": "green",
+   "unique": false,
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
+   "points": 1,
+   "copies": 3,
+   "gold_mark": "common",
+   "effect": "When played and in production: you may give a rival 1 card for 1 good and 1 card.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "partly",
+   "note": "colour not stated; green taken (works in production)"
+  },
+  {
+   "key": "forest_twig_stack",
+   "name": "Sleeper Stack",
+   "kind": "forest place",
+   "points": null,
+   "copies": 1,
+   "effect": "Gain 4 twigs.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "forest_resin_shed",
+   "name": "Tar Shed",
+   "kind": "forest place",
+   "points": null,
+   "copies": 1,
+   "effect": "Gain 2 twigs and 1 resin.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "forest_signpost",
+   "name": "Crooked Signpost",
+   "kind": "forest place",
+   "points": null,
+   "copies": 1,
+   "effect": "Use any forest place in play, even if it is taken.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "bev_full_house",
+   "name": "Full House",
+   "kind": "basic event",
+   "points": 5,
+   "copies": 1,
+   "effect": "15 cards in your city.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "bev_high_flags",
+   "name": "High Flags",
+   "kind": "basic event",
+   "points": 3,
+   "copies": 1,
+   "effect": "3 purple cards in your city.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_station_fete",
+   "name": "Station Fete",
+   "kind": "special event",
+   "points": 0,
+   "copies": 1,
+   "effect": "10 cards in your city. On claiming: 1 point token per basic event and 2 per special event you hold, this one too.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_roof_raising",
+   "name": "Roof Raising",
+   "kind": "special event",
+   "points": 5,
+   "copies": 1,
+   "effect": "9 buildings in your city: 5 points.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_clearance_day",
+   "name": "Clearance Day",
+   "kind": "special event",
+   "points": 3,
+   "copies": 1,
+   "effect": "3 green and 2 tan cards: 3 points. Then you may discard a card per green card you have, 1 point token each.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_moving_day",
+   "name": "Moving Day",
+   "kind": "special event",
+   "points": 4,
+   "copies": 1,
+   "effect": "2 tan and 2 blue cards: 4 points. Then discard a card per tan card for 1 token each.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_crowd_cheer",
+   "name": "Crowd Cheer",
+   "kind": "special event",
+   "points": 5,
+   "copies": 1,
+   "effect": "9 critters in your city: 5 points.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_grand_opening",
+   "name": "Grand Opening",
+   "kind": "special event",
+   "points": 4,
+   "copies": 1,
+   "effect": "2 red and 2 purple cards: 4 points. Then discard a card per red card for 1 token each.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_colour_march",
+   "name": "Colour March",
+   "kind": "special event",
+   "points": 4,
+   "copies": 1,
+   "effect": "2 purple and 3 green cards: 4 points. Then discard a card per purple card for 1 token each.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_council_picnic",
+   "name": "Council Picnic",
+   "kind": "special event",
+   "points": 4,
+   "copies": 1,
+   "effect": "2 blue and 2 red cards: 4 points. Then discard a card per blue card for 1 token each.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "sev_trophy_shelf",
+   "name": "Trophy Shelf",
+   "kind": "special event",
+   "points": 5,
+   "copies": 1,
+   "effect": "3 events achieved: 5 points.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_0",
+   "name": "Heron Duchess",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "6 red cards: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_1",
+   "name": "Twin Sisters",
+   "kind": "guest",
+   "points": 9,
+   "copies": 1,
+   "effect": "2 of each colour: 9 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_2",
+   "name": "Fat Badger",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "15 cards: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_3",
+   "name": "Stone Fancier",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "left over: 2 pebble: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_4",
+   "name": "Mason Frog",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "more buildings than critters: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_5",
+   "name": "Rare Collector",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "6 unique cards: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_6",
+   "name": "Weary Pilgrim",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "4 red cards: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_7",
+   "name": "Purple Poet",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "6 purple cards: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_8",
+   "name": "Road Friend",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "4 tan cards: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_9",
+   "name": "Rainbow Child",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "1 of each colour: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_10",
+   "name": "Sap Taster",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "left over: 4 resin: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_11",
+   "name": "Quiet Painter",
+   "kind": "guest",
+   "points": 4,
+   "copies": 1,
+   "effect": "4 purple cards: 4 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_12",
+   "name": "Globe Walker",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "6 tan cards: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_13",
+   "name": "Green Thumb",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "5 green cards: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_14",
+   "name": "Old Hiker",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "2 workers on the Long Road: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_15",
+   "name": "Party Host",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "more critters than buildings: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_16",
+   "name": "City Sparrow",
+   "kind": "guest",
+   "points": 10,
+   "copies": 1,
+   "effect": "at most 2 green cards: 10 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_17",
+   "name": "Twig Weaver",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "left over: 5 twig: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_18",
+   "name": "Clerk Otter",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "4 blue cards: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_19",
+   "name": "Fair Judge",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "6 critters and 6 buildings: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_20",
+   "name": "Medal Fan",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "3 basic events: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_21",
+   "name": "Lord Mayor",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "6 blue cards: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_22",
+   "name": "Star Gazer",
+   "kind": "guest",
+   "points": 8,
+   "copies": 1,
+   "effect": "2 special events: 8 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_23",
+   "name": "Plain Folk",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "6 common cards: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_24",
+   "name": "Full Basket",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "left over: 1 twig, 1 resin, 1 pebble, 1 berry: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_25",
+   "name": "Token Miser",
+   "kind": "guest",
+   "points": 5,
+   "copies": 1,
+   "effect": "10 point tokens: 5 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_26",
+   "name": "Herald Hare",
+   "kind": "guest",
+   "points": 8,
+   "copies": 1,
+   "effect": "2 basic and 1 special events: 8 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_27",
+   "name": "One Colour Aunt",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "6 cards of one colour that is not green: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_28",
+   "name": "Curio Keeper",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "7 unique cards: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_29",
+   "name": "Simple Sam",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "9 common cards: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_30",
+   "name": "Far Traveller",
+   "kind": "guest",
+   "points": 7,
+   "copies": 1,
+   "effect": "7 tan cards: 7 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "guest_31",
+   "name": "Berry Uncle",
+   "kind": "guest",
+   "points": 6,
+   "copies": 1,
+   "effect": "left over: 3 berry: 6 points, counted at the end.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "bat",
+   "name": "Bat: Hidden Attic",
+   "kind": "power",
+   "points": null,
+   "copies": 1,
+   "effect": "After each card you play, you may move 1 meadow card to your face-down attic. Attic cards are played like cards in hand and are never discarded.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "cat",
+   "name": "Cat: Shared Cushion",
+   "kind": "power",
+   "points": null,
+   "copies": 1,
+   "effect": "Your worker may share a taken basic place, forest place or red card (rivals’ too; not the Shrine or the Cellar).",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "bee",
+   "name": "Bee: Busy Afternoon",
+   "kind": "power",
+   "points": null,
+   "copies": 1,
+   "effect": "After a card that is not green, discard 1 card to make one of your green cards produce. Not in autumn.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "snail",
+   "name": "Snail: Slow Gifts",
+   "kind": "power",
+   "points": null,
+   "copies": 1,
+   "effect": "7 unseen cards. When a rival plays a green card, you may hand them one and use that card’s production yourself.",
+   "source": "fan data list (read into EXPANSION-RULES.md from publisher rule sheets and a component list)",
+   "public": "yes"
+  },
+  {
+   "key": "car_reward",
+   "name": "Car rewards",
+   "kind": "tile",
+   "copies": 18,
+   "effect": null,
+   "source": "rule book (count only); web search found no list of the rewards",
+   "public": "no"
+  }
+ ]
+}

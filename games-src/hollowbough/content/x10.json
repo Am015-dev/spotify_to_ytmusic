@@ -1,0 +1,515 @@
+{
+ "box": "x10",
+ "our_box": "mist",
+ "note": "Costs and points read from photos of the cards; effects from the rule book. Where a photo and the index differ (strongbox: not with other discounts) the card is taken.",
+ "cards": [
+  {
+   "name": "Honey Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry, or gain 1 resin.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Snowbound Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 1
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry, or draw 2 cards.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Rainpool Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry, or run 1 green card of your city.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Sheaf Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry, or take 1 point token.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Fallow Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 2
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry, or clear this allotment away for 1 twig, 1 resin and 1 drawn card.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Windowsill Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 1
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry. It needs no room in your city.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Coppice Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 1
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry, or gain 2 twigs.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Sprout Allotment",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 1,
+    "resin": 1
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry.",
+   "source": [
+    "photo",
+    "component photo"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Tansy the Crowned",
+   "kind": "critter",
+   "type": "prosperity",
+   "cost": {
+    "berry": 5
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "At the end, 1 point for each purple card in one rival city. Free by token on any of your purple buildings.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Tansy the Shield",
+   "kind": "critter",
+   "type": "traveler",
+   "cost": {
+    "berry": 4
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Hand rivals up to 8 cards or goods, 1 point token each. No room needed. Free by token on any red building.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Tansy the Guide",
+   "kind": "critter",
+   "type": "governance",
+   "cost": {
+    "berry": 3
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Whenever you draw, you may pass 1 of the new cards to a rival for 1 point token. Free by token on any blue building.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Tansy's Last Camp",
+   "kind": "construction",
+   "type": "destination",
+   "cost": {
+    "pebble": 1
+   },
+   "points": 0,
+   "copies": 1,
+   "effect": "Visit: use a place a rival stands on (not glade, shrine, cloister, legends, goals or road). No room needed. Houses any tan critter free.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Tansy's First Gourd",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 1,
+    "resin": 1,
+    "pebble": 1
+   },
+   "points": 1,
+   "copies": 1,
+   "effect": "Gain 1 berry and 1 more per allotment of your rivals; they draw 1 card per allotment. Houses any green critter free.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Ironroot Bastion",
+   "kind": "construction",
+   "type": "prosperity",
+   "cost": {
+    "twig": 4,
+    "resin": 4,
+    "pebble": 4
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "At the end, 2 points for each common building in your city.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Deepwater Gaol",
+   "kind": "construction",
+   "type": "traveler",
+   "cost": {
+    "twig": 2,
+    "resin": 2,
+    "pebble": 2
+   },
+   "points": 3,
+   "copies": 1,
+   "effect": "Send away up to 2 critters of your city: each gives any 3 goods and 3 point tokens.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Lantern Barrow",
+   "kind": "construction",
+   "type": "destination",
+   "cost": {
+    "twig": 1,
+    "pebble": 3
+   },
+   "points": 2,
+   "copies": 1,
+   "effect": "Visit: play a card free; the worker stays for good. A second spot opens with a Hollow Sexton.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Bustling Emporium",
+   "kind": "construction",
+   "type": "production",
+   "cost": {
+    "twig": 2,
+    "resin": 2,
+    "pebble": 1
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Gain 3 berries, and any 1 good for each of your allotments.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Cinderpaw Twice-Quick",
+   "kind": "critter",
+   "type": "production",
+   "cost": {
+    "berry": 4
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Run 2 different green cards of your city, once a turn. Not other legends.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Skylark Virtuoso",
+   "kind": "critter",
+   "type": "traveler",
+   "cost": {
+    "berry": 4
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Take 1 point token for each card in your hand, at most 8.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Founder's Strongbox",
+   "kind": "construction",
+   "type": "governance",
+   "cost": {
+    "twig": 3,
+    "pebble": 3
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Holds 4 point tokens. As you play a card, each token spent from here cuts 2 goods off; no other discount with it.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Matron Plumtail",
+   "kind": "critter",
+   "type": "prosperity",
+   "cost": {
+    "berry": 4
+   },
+   "points": 5,
+   "copies": 1,
+   "effect": "May share a space with a Goodman Vole: 5 more points if paired and you have an allotment.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Duskcoat Scout",
+   "kind": "critter",
+   "type": "destination",
+   "cost": {
+    "berry": 4
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "Visit: use up to 2 workers standing on basic or forest places, yours or a rival's, for yourself.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Old Clover Trader",
+   "kind": "critter",
+   "type": "governance",
+   "cost": {
+    "berry": 5
+   },
+   "points": 4,
+   "copies": 1,
+   "effect": "After you play a critter, gain any 1 good. After you play a building, draw 2 cards.",
+   "source": [
+    "photo",
+    "rule book card index"
+   ],
+   "public": "yes",
+   "in": true
+  },
+  {
+   "name": "Power: wide wings",
+   "kind": "player power",
+   "copies": 1,
+   "effect": "Hand limit +4; start with 12 cards (11 with 5 or 6 players); first player.",
+   "source": [
+    "rule book"
+   ],
+   "public": "yes",
+   "in": false
+  },
+  {
+   "name": "Power: allotment stack",
+   "kind": "player power",
+   "copies": 1,
+   "effect": "All allotments face up in your stack; play the top one free at the start and after each season turn; anyone may buy it (you take 2 tokens when a rival does); they need no room.",
+   "source": [
+    "rule book"
+   ],
+   "public": "yes",
+   "in": false
+  },
+  {
+   "name": "Power: marker on a place",
+   "kind": "player power",
+   "copies": 1,
+   "effect": "A marker on a place: whoever visits gains a good they lack and 1 card, then you move it; you play last.",
+   "source": [
+    "rule book"
+   ],
+   "public": "yes",
+   "in": false
+  },
+  {
+   "name": "Power: trade-in",
+   "kind": "player power",
+   "copies": 1,
+   "effect": "After playing a card: discard 2 cards for a twig, resin or berry, or 3 for a pebble.",
+   "source": [
+    "rule book"
+   ],
+   "public": "yes",
+   "in": false
+  },
+  {
+   "name": "Spider rival: action cards",
+   "kind": "solo rival",
+   "copies": 20,
+   "effect": "Icon actions of the 20 cards are not public, so this rival cannot be built.",
+   "source": [
+    "rule book"
+   ],
+   "public": "no",
+   "in": false
+  },
+  {
+   "name": "Spider rival: scoring cards",
+   "kind": "solo rival",
+   "copies": 5,
+   "effect": "Level bonuses known; needs the action cards.",
+   "source": [
+    "rule book"
+   ],
+   "public": "partly",
+   "in": false
+  },
+  {
+   "name": "Spider rival: moods",
+   "kind": "solo rival",
+   "copies": 8,
+   "effect": "Meadow effects beside the rival; needs the action cards.",
+   "source": [
+    "rule book"
+   ],
+   "public": "yes",
+   "in": false
+  },
+  {
+   "name": "Spider rival: long plans",
+   "kind": "solo rival",
+   "copies": 13,
+   "effect": "Needs the action cards.",
+   "source": [
+    "rule book"
+   ],
+   "public": "yes",
+   "in": false
+  },
+  {
+   "name": "Spider rival: plots",
+   "kind": "solo rival",
+   "copies": 33,
+   "effect": "Needs the action cards.",
+   "source": [
+    "rule book"
+   ],
+   "public": "yes",
+   "in": false
+  }
+ ]
+}
