@@ -1,0 +1,4 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the picture book */
+#gxBoxes{--bx-bg:#fdf3e1;--bx-ink:#4b2450;--bx-soft:#6b5468;--bx-line:#4b2450;--bx-rule:#ead8bd;--bx-sheet:#fffaf0;--bx-off:#f1e6d2;--bx-hover:#fdeec2;--bx-acc:#f2b53c;--bx-accink:#4b2450;--bx-link:#a33f28;--bx-head:#4b2450;--bx-headink:#fffaf0;--bx-pic:#d9efc4;--bx-font:Nunito,system-ui,sans-serif;user-select:text}
+#gxBoxes .bpp svg{display:block}
+.wh-tbox .wh-boxbtn{box-sizing:border-box;width:100%;min-height:48px;margin-top:10px;border:2px solid #4b2450;border-radius:14px;background:#fffaf0;color:#4b2450;font:800 18px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}

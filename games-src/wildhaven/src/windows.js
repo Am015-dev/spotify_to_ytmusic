@@ -72,6 +72,7 @@ var WHW = (function () {
 
   // ------------------------------------------------------------------ menu (GX.settings)
   function tableRows(S) {   // tabletop: everything that is not on the table lives in a window from here
+    var bx = el('button', 'gx-sb', 'Boxes and cards'); bx.type = 'button'; bx.setAttribute('data-a', 'boxes'); S.appendChild(GX.row('Box by box', [bx]));
     if (!(window.WHT && WHT.on())) return;
     var b = function (lab, fn) { var x = el('button', 'gx-sb', lab); x.type = 'button'; x.onclick = function () { closeAll(); setTimeout(function () { try { fn(); } catch (e) { } }, 60); }; return x; };
     S.appendChild(GX.row('Windows', [b('Scores', function () { WHP.sheetWin(); }), b('Scenario card', function () { WHT.scnWin(); }), b('Game log', function () { WHT.logWin(); }), b('Words', function () { var g = document.querySelector('#glossbtn'); if (g) g.click(); })]));
