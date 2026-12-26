@@ -8,5 +8,6 @@
 .swq{display:grid;grid-template-columns:repeat(9,10px);gap:1px;padding:4px;background:#23706b;border-radius:4px}.swq i{width:10px;height:10px;background:#f2e6cb}
 .swt{display:grid;grid-template-columns:repeat(9,10px);gap:1px;padding:3px;background:#5a3818;border-radius:4px}.swt i{display:grid;place-items:center;width:10px;height:13px;background:#f7eedb}.swt i>*{width:10px!important;height:10px!important}
 #gxBoxes .bpf{box-sizing:border-box}
-@media (min-width:900px){#gxBoxes .bpg .swf .shape{zoom:1.35}}
+#gxBoxes .bpg .swf .shape{zoom:1.05}#gxBoxes .bpc,#gxBoxes .bpc .bpf{min-width:0;max-width:100%;overflow:hidden}
+@media (min-width:900px){#gxBoxes .bpg .swf .shape{zoom:2.2}#gxBoxes .bpg .bpf{height:auto;min-height:150px}}
 @media (max-width:899px){#gxBoxes .bpc:has(.xcard){display:flex;flex-direction:column}#gxBoxes .bpc:has(.xcard) .bpf{height:auto;border:0;border-bottom:2px solid var(--bx-line);border-radius:10px 10px 0 0;place-items:center}}
