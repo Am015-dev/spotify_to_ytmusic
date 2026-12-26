@@ -325,5 +325,5 @@ var TT_BOXUI = (function () {
     ].filter(function (p) { var k = p.id.slice(0, 2); return x[k] || k === 'x5' && !$('start').hidden; });
   }
   function backOf(c) { return c.col === 'senate' ? { k: 'senate', nm: 'Hall', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20a10 10 0 0 1 20 0h-5a5 5 0 0 0-10 0z"/><circle cx="12" cy="5" r="3"/></svg>' } : c.shrine ? { k: 'shrine', nm: 'Shrine', svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6zM4 10h3v8H4zM10.500 10h3v8h-3zM17 10h3v8h-3zM2 19h20v3H2z"/></svg>' } : null; }
-  return { leader: leader, cityList: cityList, mayTap: mayTap, plotButton: plotButton, plotPick: plotPick, ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, tip: tip, mix: mix, solo: solo, pages: pages, badge: badge, backOf: backOf };
+  return { flip: flip, sign: sign, icon: icon, leader: leader, cityList: cityList, mayTap: mayTap, plotButton: plotButton, plotPick: plotPick, ASK: ASK, init: init, chosen: chosen, label: label, row: row, city: city, ask: ask, board: board, click: click, say: say, spot: spot, intent: intent, track: track, tip: tip, mix: mix, solo: solo, pages: pages, badge: badge, backOf: backOf };
 })();

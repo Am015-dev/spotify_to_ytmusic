@@ -1,0 +1,7 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#f3e6c4;--bx-ink:#2b1d0e;--bx-soft:#5c4a30;--bx-line:#4b3626;--bx-rule:#dcc79a;--bx-sheet:#fff8e6;--bx-off:#e6d6ae;--bx-hover:#fdeec2;--bx-acc:#f2c230;--bx-accink:#2b1d0e;--bx-link:#8c2f20;--bx-head:#0c171b;--bx-headink:#f3e7c9;--bx-pic:#dcc79a;--bx-font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;user-select:text}
+#gxBoxes .bpt{font-size:16px}#gxBoxes .bpt em,#gxBoxes .bpin,#gxBoxes .bps,#gxBoxes .bpx{font-size:16px}
+#gxBoxes .bxf{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;--tk:34px;flex:none}#gxBoxes .bxf .dcs{--tk:34px}
+#gxBoxes .bpp .cpic{object-fit:contain}#gxBoxes .bpp.bpf{box-sizing:border-box;place-items:center}
+@media (min-width:900px){#gxBoxes .bpg .bpp{aspect-ratio:1/1}}
+#gxBoxes .bpbig .bpp{aspect-ratio:auto;height:min(340px,46dvh);grid-template:minmax(0,1fr)/minmax(0,1fr)}

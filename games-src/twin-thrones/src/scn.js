@@ -56,6 +56,25 @@
     ]
   });
   GXS.add({
+    id: 'tt-boxes', name: 'Boxes and cards: every box counted', ask: 'Can you see all the boxes and open a card?', seed: 5, when: booted,
+    setup: function () {
+      try { localStorage.removeItem('tt_extras'); } catch (e) { }
+      var q = function (s) { return document.querySelector(s); }; q('[data-a="boxes"]') || TT_TEST.newGame('cpu', 5, null, {});
+      q('[data-a="boxes"]').click(); var miss = TT_BOXPAGE.missing(), n = TT_BOXPAGE.total('base');
+      q('[data-bpsw="x6"]').click(); var off = !TT_BOXPAGE.on('x6') && !TT_BOXPAGE.on('x7'); q('[data-bpsw="x7"]').click(); var on = TT_BOXPAGE.on('x6') && TT_BOXPAGE.on('x7');
+      var bad = [].concat.apply([], ['base', 'x3', 'x6', 'x5', 'x1', 'x2', 'x4', 'x7'].map(function (b) { q('[data-bpbox="' + b + '"]').click(); return [].filter.call(document.querySelectorAll('#gxBoxes .bpc'), function (c) { return !c.querySelector('.bpp img, .bpp .bxf'); }).map(function (c) { return c.dataset.bpcard; }); }));
+      q('[data-bpbox="base"]').click(); var shownN = document.querySelectorAll('#gxBoxes .bpc').length; q('[data-bpcard]').click();
+      window.TT_BX = { miss: miss, n: n, shown: shownN, off: off, on: on, bad: bad }; return wait(500);
+    },
+    checks: [
+      { kind: 'fn', name: 'no box is short', fn: function () { return !TT_BX.miss.length || TT_BX.miss.join('; '); } },
+      { kind: 'fn', name: 'the base box shows 95 cards', fn: function () { return (TT_BX.n === 95 && TT_BX.shown === 95) || TT_BX.n + '/' + TT_BX.shown; } },
+      { kind: 'fn', name: 'a switch moves, the needing box with it', fn: function () { return TT_BX.off && TT_BX.on; } },
+      { kind: 'fn', name: 'every card has its picture', fn: function () { return !TT_BX.bad.length || TT_BX.bad.join(' '); } },
+      { kind: 'visible', sel: '.bpbig [data-bpclose]', name: 'a card opens big' }
+    ]
+  });
+  GXS.add({
     id: 'tt-result', name: 'Result: how the duel ended', ask: 'Can you read who won and why?', seed: 3, when: booted,
     setup: function () { begin(3, 0); TT_TEST.forceEnd(0); return wait(300); },
     checks: [
