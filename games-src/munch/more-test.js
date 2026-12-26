@@ -1,5 +1,5 @@
 // rule tests of the later sets (f, g, h, i) and of the splitting portal: one position each. node more-test.js [games = also whole computer games]
-const fs=require('fs'),{load}=require('./xsim.js');const {run,errs}=load();run(fs.readFileSync(__dirname+'/x-test.js','utf8').split('run(`')[1].split('`);')[0]);
+const fs=require('fs'),{load}=require('./xsim.js');const {run,errs}=load();run('EXPS.push(...XOUT.splice(0))');run(fs.readFileSync(__dirname+'/x-test.js','utf8').split('run(`')[1].split('`);')[0]);
 run(`FULLMIX=1;globalThis.ok0=()=>{const v=checkInvariants();if(v.length)throw new Error(v[0]);return true};globalThis.others=(...o)=>{G.cb.stage='others';G.cb.ord=o;G.cb.oi=0};globalThis.pick=(s,v)=>{const i=G.q.opts.indexOf(v);if(i<0)throw new Error('no option '+v+' in '+G.q.opts);go('pick',s,{opt:i})};globalThis.play=(s,k,x)=>{const id=give(s,k);go('play',s,Object.assign({card:id},x||{}));return id}`);
 const T=[
 // ---- f: Stacked Decks ----

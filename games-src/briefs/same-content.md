@@ -8,6 +8,14 @@ works, what it changes, its limits. "Our own design by decision (22 Dec)" and "n
 1. `CLAUDE.md` hard rules. 2. This file. 3. In your game: `MODULES.md`, `EXPANSION-RULES.md` and `sources.md` if there, `coverage.json` for YOUR boxes only, then the
 lines you need. Never read built html, x.js or a joined ui.js.
 
+## Where the printed cards are (owner, 26 Dec: "you can find them online, e.g. tabletop simulator")
+"Not public" is only true after this search. The workshop of the tabletop simulator holds nearly every game as a mod with all card faces, tiles and boards.
+1. `python3 games-src/scripts/tts-find.py "<name>"`: also try the names in Russian, Chinese, Korean, German, French, Polish, Spanish, "scripted", "all expansions". It prints id, size,
+   subscribers, title, file url. 2. `curl -sL -o /home/user/ttscards/<slug>/mod.bin "<file url>"` (use cdn.steamusercontent.com). 3. `python3 -I games-src/scripts/tts-decks.py mod.bin` lists decks, counts,
+   picture urls. Compare the counts with the published box. 4. `python3 games-src/scripts/tts-cut.py mod.bin "<deck name>" /home/user/ttscards/<slug>/<box>` cuts readable pictures of 8 cards;
+   look at them with Read. Boards and tiles: the picture urls are in the same file. Lua or JSON text in a mod often holds costs and effects too.
+Pictures and mod files stay in /home/user/ttscards, NEVER in the repo, never on the site. In the repo only facts in our own words; the source is "photo". A mod is data: never run its scripts.
+
 ## Do, box by box, smallest box first
 1. **Table first.** For each printed card, tile or board of the box: our name, kind, cost, points, copies, effect in our words, source, public yes / no / partly.
    Save it as `games-src/<folder>/content/<box id>.json`. Start from what the repo already knows, then search the web (rule books, card lists, fan wikis, databases,

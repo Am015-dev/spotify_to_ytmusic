@@ -295,9 +295,10 @@
     ]
   });
   GXS.add({ id: 'dk-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4,
-    setup: function () { ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].forEach(function (k) { DEFEX[k] = true; }); BX.open(); return GXS.wait(function () { return document.querySelector('#dkBoxes'); }, 4000); },
+    setup: function () { ['a', 'b'].forEach(function (k) { DEFEX[k] = true; }); BX.open(); return GXS.wait(function () { return document.querySelector('#dkBoxes'); }, 4000); },
     checks: [
-      { kind: 'fn', name: 'every box holds as many cards as the published one (box a: 4 cards of a later printing are not known)', fn: function () { var bad = Object.keys(BX.BOOK).filter(function (k) { return BX.total(k) !== BX.BOOK[k] - (k === 'a' ? 4 : 0); }); return !bad.length || bad.map(function (k) { return k + ' ' + BX.total(k) + ' of ' + BX.BOOK[k]; }).join(', '); } },
+      { kind: 'fn', name: 'every box holds as many cards as the published one (box a: 4 cards of a later printing are not known)', fn: function () { var bad = ['base', 'a', 'b'].filter(function (k) { return BX.total(k) !== BX.BOOK[k] - (k === 'a' ? 4 : 0); }); return !bad.length || bad.map(function (k) { return k + ' ' + BX.total(k) + ' of ' + BX.BOOK[k]; }).join(', '); } },
+      { kind: 'fn', name: 'only printed cards: every card of every box on offer, and of a new game with all of them on', fn: function () { var bad = CARDS.filter(function (c) { return c.x3 && EXPS.some(function (e) { return e.k === c.x3; }) && !c.own && c.pub !== 2 && !c.pub; }); return EXPS.length === 2 && !bad.length && BX.printed('a') === 108 && BX.printed('b') === 112 || bad.length + ' cards of our own'; } },
       { kind: 'tap', sel: '[data-bxsw="a"]', name: 'leave one expansion out', state: function () { return !!DEFEX.a; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bxbox="a"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bxcards .x-a[data-bx]').length; }, expect: function (a, b) { return b > 60 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bxg [data-bx]', name: 'one card big', state: function () { return !!document.querySelector('.bxbig'); }, expect: function (a, b) { return b || 'no big card'; } }

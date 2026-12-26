@@ -1,5 +1,5 @@
 // ---------- the printed content of the expansions: kind, level, treasures, bonus, price, copies and effect of every card are the published ones; names, words and pictures are ours.
-// Facts and sources per card: content/x1.json. The cards of our own design leave the box (own:1) and come back with the switch "Our own extras" (DEFEX.own). ----------
+// Facts and sources per card: content/x1.json. The cards of our own design left the box (own:1); DEFEX.own brings them back for tests and old saves only. ----------
 // New fields: vs {or, human, day}; po = a potion; wear = clothing or armor; dw = counts as a Dwarf for items and monsters; helm = a Thief can do nothing to you;
 // over2 = may be worn over another piece of the same slot; rain = rivals' potions do nothing in your fight; saint = turn undead like a Cleric; what else a card does: P1 below.
 // bo = a monster boost, sx = a card with its own effect
@@ -160,8 +160,8 @@ i('swash','p-snicker','Snicker-Snack Sword','1h',3,400,'+10 more against any mon
 i('buzzsaw','p-lash','Ghostly Whip','1h',3,500,'+3 more against undead. Not for Bards.',{req:'!bard',vu:3});
 i('gooey','p-mailkini','Chain Mail for Warm Days','armor',3,600,'',{wear:1});
 i('hexsock','p-socks','The Terrible Socks','foot',4,200,'Not for Gnomes. +5 more against the Sniffer or its Shadow. Nobody lets you help. May be worn under other footgear; it all goes together.',{req:'!gnome',vnose:5,over2:1,socks:1,wear:1});
-i('stompy','p-kick','Mace for the Foot','foot',4,400,'-2 to run away.',{run:-2});
-i('longbow','p-lyre','The Fat Lyre','2h',4,500,'Bards only.',{req:'bard',big:true});
+i('stompy','p-kick','Mace for the Foot','-',4,400,'-2 to run away.',{run:-2});
+i('longbow','p-lyre','The Fat Lyre','1h',4,500,'Bards only.',{req:'bard',big:true});
 i('jerkin','p-gnomesuit','Gnome-Proof Suit','armor',4,600,'Gnomes only. May be worn over other armor; it all goes together.',{req:'gnome',over2:1,wear:1});
 i('favor','p-buzzer','Handshake Buzzer','1h',5,400,'Gnomes only.',{req:'gnome'});
 i('zaphat','p-shiny','The Very Shiny Hat','head',2,900,'It throws curses back. Each other player rolls a die: the lowest gets the curse.',{sp:'mirrorhat',wear:1});
@@ -198,3 +198,8 @@ l('l3','p-l4','A Kindness That Hurts','Go up a level. Or play it on a rival: the
 l('l9','p-l6','I Did That Too','Play when a rival wins a fight and goes up a level. So do you.',{sp:'credit'});
 for(const c of CARDS)if(c.x3==='b'&&!c.own)c.pub=2;
 })();
+// ---------- only printed cards in the game (owner, 26 Dec: nothing made up, else the balance is ruined) ----------
+// Of these expansions hardly any printed card is public: ours were made up. They are no longer offered; the cards stay in the code so that an old saved game still opens.
+const XOUT=EXPS.filter(e=>!'ab'.includes(e.k));for(const e of XOUT)EXPS.splice(EXPS.indexOf(e),1);
+// a choice of expansions from outside (saved on this device, the host of an online game): only what is still offered
+const exClean=o=>{for(const k in o)if(k!=='ep'&&!EXPS.some(e=>e.k===k))delete o[k];return o};

@@ -2,7 +2,7 @@
  "box": "x2",
  "printed": 112,
  "public": 112,
- "not_public": "which hands or slot 10 items take is in no public list; the numbers and effects are.",
+ "not_public": "nothing: slots and hands checked against photos of the cards",
  "copies_of_base": 16,
  "cards": [
   {
@@ -517,7 +517,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-snicker",
@@ -529,7 +529,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "hands from the publisher’s correction list"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-lash",
@@ -541,7 +541,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-mailkini",
@@ -553,7 +553,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-socks",
@@ -576,7 +576,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-lyre",
@@ -588,7 +588,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-gnomesuit",
@@ -611,7 +611,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-shiny",
@@ -623,7 +623,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-ring",
@@ -646,7 +646,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-stab",
@@ -658,7 +658,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "hands from a public rules document"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-slippers",
@@ -670,7 +670,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-amulet",
@@ -693,7 +693,7 @@
    },
    "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
    "public": "yes",
-   "slot": "not in any public list: taken from what the item is"
+   "slot": "checked against the photo of the card"
   },
   {
    "key": "xb-p-ears",

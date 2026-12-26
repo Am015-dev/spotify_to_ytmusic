@@ -20,7 +20,7 @@ function kindLabel(c){if(c.t==='monster')return 'monster'+(c.undead?' · undead'
 // conditional bonuses read "+2 (Elves)", not a bare "+2"
 const TRAITS={elf:'Elves',dwarf:'Dwarves',halfling:'Halflings',human:'Humans',warrior:'Warriors',wizard:'Wizards',thief:'Thieves',cleric:'Clerics',female:'women',male:'men',orc:'Orcs',gnome:'Gnomes',bard:'Bards',ranger:'Rangers',steed:'with a steed'};
 // expansion mark on a card: one letter in the expansion's colour (cards-x.js EXPS)
-const xOf=c=>c&&c.x3?EXPS.find(e=>e.k===c.x3):null;
+const xOf=c=>c&&c.x3?EXPS.concat(XOUT).find(e=>e.k===c.x3):null;
 const xMark=c=>{const e=xOf(c);return e?`<span class="xm" title="${esc(e.n)}">${e.m}</span>`:''};
 function tagOf(c){if(c.t==='monster')return `Lv ${c.lvl}`;if(c.t==='enh')return `${c.up?'±':c.b>0?'+':''}${c.b}`;if(c.t!=='item'&&c.t!=='oneshot')return '';
   if(c.sp==='elfwater')return `+${c.b} <small>(Elves)</small>`;if(!c.b)return '';if(c.elfb)return `+${c.b} <small>(+${c.elfb} Elf)</small>`;
@@ -377,7 +377,7 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(
   const k=e.key.toLowerCase();const m=k==='k'?f('kick'):k==='l'?f('loot'):k==='e'?f('end'):k==='f'?f('fight'):k==='r'?f('run'):k===' '||k==='enter'?(f('kick')||f('fight')||f('pass')||f('end')||f('ready')||f('loot')):null;
   if(m&&!UI.menu&&UI.pass==null){e.preventDefault();uiAct(m)}});
 function humanTurn(){if(!G||G.winner)return false;const s=sideToAct();return s>=0&&P(s).human}
-let dkdEx=null;try{dkdEx=JSON.parse(localStorage.getItem('dkd_ex2')||'null')}catch(e){}if(dkdEx){Object.assign(DEFEX,dkdEx);const on=EXPS.some(e=>dkdEx[e.k]);EXPS.forEach(e=>{if(dkdEx[e.k]===undefined)DEFEX[e.k]=on})}else if(!/[?&]scn=/.test(typeof location!=='undefined'?location.search:'')){EXPS.forEach(e=>DEFEX[e.k]=true);try{if(JSON.parse(localStorage.getItem('dkd_ex')||'{}').ep)DEFEX.ep=true}catch(e){}}// nothing saved under the new key (old saves of the choice are dropped once, the longer game is kept): all on, nothing written; a set that came later than the saved choice is on, unless the choice was the base box only; scn= scenarios keep the base deck
+let dkdEx=null;try{dkdEx=JSON.parse(localStorage.getItem('dkd_ex2')||'null')}catch(e){}if(dkdEx){Object.assign(DEFEX,exClean(dkdEx));const on=EXPS.some(e=>dkdEx[e.k]);EXPS.forEach(e=>{if(dkdEx[e.k]===undefined)DEFEX[e.k]=on})}else if(!/[?&]scn=/.test(typeof location!=='undefined'?location.search:'')){EXPS.forEach(e=>DEFEX[e.k]=true);try{if(JSON.parse(localStorage.getItem('dkd_ex')||'{}').ep)DEFEX.ep=true}catch(e){}}// nothing saved under the new key (old saves of the choice are dropped once, the longer game is kept): all on, nothing written; a set that came later than the saved choice is on, unless the choice was the base box only; scn= scenarios keep the base deck
 // ---- board-first shell: popups for the diary, rivals, card details and rules ----
 GX.init({key:'dkd'});
 // story map, stars and act banner need media/story-map.webp, ui-star-on/off.webp, ui-act-banner-c.webp for THIS game (none exist yet: 404s); switch each on when its file lands
