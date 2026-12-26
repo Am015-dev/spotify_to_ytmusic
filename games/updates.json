@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-26",
+  "game": "ochre-horizon",
+  "title": "Boxes and cards",
+  "items": [
+   "Choose the base box and 10 expansions",
+   "See every card, goal and prize, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "nebula-aces",
   "title": "Boxes and cards",
   "items": [

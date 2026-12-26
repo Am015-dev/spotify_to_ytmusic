@@ -521,7 +521,7 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
 .gxc.gxj-on .gxj-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#ede2c9;color:var(--gxj-ink)}
 @media (max-width:899px),(orientation:portrait){
   .gxj-head{flex-wrap:wrap;gap:6px 10px;padding:7px 10px 8px}
-  .gxj-t{flex:1 1 0}.gxj-t h2{font-size:18px;letter-spacing:0;white-space:nowrap}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
+  .gxj-t{flex:1 1 0;min-width:0}.gxj-t h2{font-size:18px;letter-spacing:0}.gxj-t p{font-size:16px;gap:0 12px;margin:0}
   .gxj-lv{order:5;flex:1 1 100%;padding:2px}.gxj-lv button{flex:1;min-width:0;min-height:44px;font-size:16px}
   .gxc.gxj-on .gxj-ib,.gxj-bx button{min-height:44px;min-width:44px;font-size:16px;padding:4px 10px}
   .gxj-bx{gap:6px}
@@ -561,6 +561,47 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
 @media (max-height:520px){.gxs-root{gap:8px}.gxs-label{min-height:0;padding:18px 18px 8px}.gxs-root .gxs-label .gxs-text{font-size:18px}.gxs-foot{padding-top:2px}}
 @media (prefers-reduced-motion:reduce){.gxs-root *{transition:none!important;animation:none!important}}
 html.gx-reduce .gxs-root *,html.gx-noanim .gxs-root *{transition:none!important;animation:none!important}
+
+/* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
+#gxBoxes{position:fixed;inset:0;z-index:2147480500;display:grid;grid-template:auto minmax(0,1fr)/430px minmax(0,1fr);background:var(--bx-bg);color:var(--bx-ink);font:400 18px/1.4 var(--bx-font)}
+#gxBoxes :is(h2,h3,p,b,em,i,strong){margin:0;font-family:var(--bx-font);font-style:normal;letter-spacing:0;text-transform:none;text-shadow:none;-webkit-text-stroke:0;color:inherit}
+#gxBoxes button{font-family:var(--bx-font);cursor:pointer}#gxBoxes button:focus-visible{outline:3px solid #1b63c9;outline-offset:2px}
+#gxBoxes>header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:calc(8px + var(--sat,0px)) 20px 8px;background:var(--bx-acc);border-bottom:3px solid var(--bx-line)}
+#gxBoxes>header h2{font-size:28px;line-height:1.15}#gxBoxes .bpsum{flex:1;text-align:right}
+.bplist,.bpcards{overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(24px + var(--sab,0px))}
+.bplist{display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;border-right:3px solid var(--bx-line)}.bpq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bpq .bpb{text-align:center}
+.bpr{display:grid;grid-template-columns:minmax(0,1fr) 78px;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-off);overflow:hidden}.bpr.on{background:var(--bx-sheet)}.bpr.cur{box-shadow:0 0 0 3px var(--bx-acc),0 0 0 5px var(--bx-line)}
+#gxBoxes .bpo{display:block;border:0;background:none;color:inherit;text-align:left;padding:10px 14px;font-size:16px;line-height:1.35}.bpo :is(b,span,em){display:block}#gxBoxes .bpo b{font-size:20px}#gxBoxes .bpo em{font-weight:700;color:var(--bx-link)}
+#gxBoxes .bps{display:grid;place-content:center;justify-items:center;gap:4px;border:0;border-left:1px solid var(--bx-rule);background:none;color:inherit;padding:0;font-size:15px;font-weight:700}
+.bps i{display:block;box-sizing:border-box;width:50px;height:28px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-rule);position:relative}.bps i::after{content:'';position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bx-line)}.bps[aria-checked=true] i{background:var(--bx-acc)}.bps[aria-checked=true] i::after{left:auto;right:2px}
+.bpin{align-self:center;text-align:center;font-weight:700;font-size:15px}
+.bph{display:flex;align-items:center;justify-content:space-between;gap:16px}#gxBoxes .bph h2{font-size:28px}#gxBoxes .bpcards h3{font-size:22px;margin:24px 0 10px}
+.bpk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#gxBoxes .bpk button{min-height:44px;padding:4px 16px;border:2px solid var(--bx-line);border-radius:22px;background:var(--bx-sheet);color:var(--bx-ink);font-size:16px;font-weight:700}#gxBoxes .bpk button[aria-pressed=true]{background:var(--bx-acc)}#gxBoxes .bpk i{font-weight:400}
+.bpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#gxBoxes .bpc{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-sheet);color:inherit;text-align:left;font-size:16px;line-height:1.4}
+#gxBoxes .bpc:hover{background:var(--bx-hover)}.bpp{display:grid;place-items:center;width:100%;aspect-ratio:360/220;overflow:hidden;border-bottom:2px solid var(--bx-line);border-radius:10px 10px 0 0;background:var(--bx-pic)}.bpp .cpic{display:block;width:100%;height:100%;object-fit:cover}.bpp:not(.bpf) :is(svg,img):not(.cpic){width:auto;height:86%;max-width:90%;object-fit:contain}
+.bpn{background:#6b2fa0}#gxBoxes .bpn i{font-weight:700;font-size:72px;line-height:1;color:#fff}
+.bpt{display:grid;gap:4px;align-content:start;padding:10px 14px 14px}#gxBoxes .bpt b{font-size:20px;line-height:1.2}#gxBoxes .bpt em{color:var(--bx-soft);font-size:15px}
+.bpx{position:absolute;right:8px;top:8px;padding:2px 10px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-acc);font-weight:700;font-size:15px}
+.bpm{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.bpm>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px;border:2px solid var(--bx-line);border-left:8px solid var(--mc);border-radius:12px;background:var(--bx-sheet);font-size:16px}.bpm :is(img,svg){width:84px;height:84px;object-fit:contain}.bpm span span,.bpm b{display:block}#gxBoxes .bpm b{font-size:20px}
+.bpbig{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(16,8,32,.75)}.bpbig>div{box-sizing:border-box;width:min(520px,100%);max-height:100%;overflow-y:auto;border:3px solid var(--bx-line);border-radius:16px;background:var(--bx-bg);padding-bottom:18px}.bpbig .bpp{border-radius:0}#gxBoxes .bpbig .bpt b{font-size:28px}#gxBoxes .bpbig .bpt em{font-size:16px}#gxBoxes .bpbig p,.bpbig .bpt{padding:0 20px;margin-top:12px}#gxBoxes .bpbig .bpb{display:block;width:calc(100% - 40px);margin:16px 20px 0;text-align:center}
+@media (max-width:899px){#gxBoxes{grid-template-columns:minmax(0,1fr)}#gxBoxes.list .bpcards,#gxBoxes.cards .bplist{display:none}#gxBoxes>header{gap:10px;padding-inline:10px}#gxBoxes>header h2{flex:1}#gxBoxes .bpsum,#gxBoxes .bph h2{display:none}.bplist,.bpcards{border:0;padding-inline:14px}
+ .bpk{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:0 14px 4px}#gxBoxes .bpk button{flex:none}.bpm{grid-template-columns:minmax(0,1fr)}
+ .bpg{grid-template-columns:minmax(0,1fr);gap:10px}#gxBoxes .bpc{display:grid;grid-template-columns:116px minmax(0,1fr)}.bpc>.bpt:first-child{grid-column:1/-1}.bpc .bpp{aspect-ratio:auto;height:100%;min-height:92px;border:0;border-right:2px solid var(--bx-line);border-radius:10px 0 0 10px}.bpc .bpx{right:auto;left:6px;top:6px}}
+#gxBoxes#gxBoxes :is(h2,h3){font-family:var(--bx-font)!important;font-weight:700;color:var(--bx-ink)!important}#gxBoxes#gxBoxes .bpsum{color:var(--bx-ink)!important}
+#gxBoxes .bpb{box-sizing:border-box;min-height:48px;padding:8px 18px;border:2px solid var(--bx-line);border-radius:10px;background:var(--bx-sheet);color:var(--bx-ink);font:700 18px/1.3 var(--bx-font);white-space:nowrap}
+#gxBoxes .bpb:hover{background:var(--bx-hover)}#gxBoxes :is(.bpb.go,.bpk button[aria-pressed=true],.bpx){background:var(--bx-acc);color:var(--bx-accink)}
+#gxBoxes>header{background:var(--bx-head)}#gxBoxes#gxBoxes>header :is(h2,.bpsum){color:var(--bx-headink)!important}#gxBoxes .bpnote{margin:-4px 0 10px;color:var(--bx-soft)}
+@media (max-width:899px){#gxBoxes>header h2{font-size:21px}#gxBoxes .bpb{padding-inline:14px;font-size:16px}#gxBoxes{font-size:16px}#gxBoxes .bpcards h3{font-size:19px}}
+#gxBoxes .bpf{aspect-ratio:auto;padding:10px;overflow:visible}.bpf>*{pointer-events:none}
+@media (max-width:899px){#gxBoxes .bpc .bpf{padding:6px;place-items:start center}}
+#gxBoxes :is(.bpc,.bpo){font-weight:400}
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#fbe9c4;--bx-ink:#2a1a22;--bx-soft:#5f4436;--bx-line:#4a281d;--bx-rule:#d8bd8b;--bx-sheet:#fff6df;--bx-off:#ecd8ad;--bx-hover:#ffe3a6;--bx-acc:#ffc861;--bx-accink:#2a1a22;--bx-link:#93320f;--bx-head:#5a3324;--bx-headink:#fbe9c4;--bx-pic:#f0dcb0;--bx-font:var(--bd);user-select:text}
+#gxBoxes#gxBoxes :is(h2,h3){font-family:var(--hd)!important;font-weight:400}#gxBoxes .bpf{--cw:200px}#gxBoxes .bpbig .bpf{--cw:240px}#gxBoxes .bpf .nm{display:none}
+#gxBoxes .bpsign{font-size:58px;color:var(--bx-line)}#gxBoxes .bpsign svg{width:1.2em;height:1.2em}#gxBoxes .bpp>svg.pic,#gxBoxes .bpp>.pic{width:100%;height:100%;max-width:none}
+#title .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#title .two .btn{width:100%;padding-inline:6px}
+@media (max-width:899px){#gxBoxes .bpc:has(.bpf){grid-template-columns:136px minmax(0,1fr)}#gxBoxes .bpg .bpf{--cw:122px}#gxBoxes .bpbig .bpf{--cw:190px}#gxBoxes .bpg .bpsign{font-size:40px}}
 /* the journey map and the stage in the colours of Ochre: cream paper, rust, teal, plum */
 .gxc.gxj-on{--gxj-card:#fbf0d6;--gxj-ink:#2a1a22;--gxj-dim:#6a4a3c;--gxj-line:#e2cfa4;--gxj-go:#b3391b;--gxj-road:#f0d9a6;--gxj-road-edge:#7a3a28;--gxj-walk:#2a9d94;--gxj-walk-edge:#14595a;--gxj-ahead:#9a5a3c;--gxj-next:#c8431f;--gxj-done:#2f7a5a;--gxj-head:#2c1611;--gxj-title:var(--hd);font-family:var(--bd);user-select:none}
 .gxj-on .gxj-lv{background:#160a08}.gxj-on .gxj-lv button[aria-pressed=true]{background:#d9a24a;color:#2a1a22}
@@ -922,12 +963,12 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       }
     });
     var dl = [].slice.call(document.querySelectorAll('.dlg,.gx-drawer,[role=dialog],[aria-modal=true],dialog')).filter(function (d) { return S.vis(d) && !d.closest(SKIPSEL); });
-    dl.forEach(function (d) {   // fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
+    dl.forEach(function (d) {   // (.gxj-call, the card of a stop, floats on the journey map with its own padding: its Play button is no panel column)  fault 4: text closer than 8 px to the dialog's inner edge (frame art counts as border)
       var cs = getComputedStyle(d), r = d.getBoundingClientRect(), L = r.left + parseFloat(cs.borderLeftWidth), R = r.right - parseFloat(cs.borderRightWidth);   // the frame art itself is judged by 'frame art under content'
-      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
+      var framed = [].slice.call(d.querySelectorAll('*')).filter(function (e) { var c = getComputedStyle(e); return S.vis(e) && !e.closest('.gxj-call') && ((c.borderImageSource && c.borderImageSource !== 'none') || (hasBg(c) && /BUTTON/.test(e.tagName))) && e.getBoundingClientRect().width > 60; });
       if (framed.length) { var fl = Math.min.apply(null, framed.map(function (e) { return e.getBoundingClientRect().left; })), fr2 = Math.max.apply(null, framed.map(function (e) { return e.getBoundingClientRect().right; })); if (fl >= L && fl < L + 40) L = fl; if (fr2 <= R && fr2 > R - 40) R = fr2; }   // the column the framed rows are drawn in is the panel's inner edge: bare text must sit inside it too
       [].slice.call(d.querySelectorAll('*')).forEach(function (e) {
-        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x') || framed.some(function (f) { return f.contains(e); })) return;
+        if (!ownText(e) || !S.vis(e) || e.closest('.gx-x,[data-gx-close],.gxc-x,.gxj-call') || framed.some(function (f) { return f.contains(e); })) return;
         var q = textRects(e)[0]; if (!q || q.left < r.left - 1 || q.right > r.right + 1 || q.bottom < r.top || q.top > r.bottom || q.top < 0 || q.bottom > innerHeight || ownText(e).length < 3) return;
         var dl_ = q.left - L, dr_ = R - q.right;
         if (dl_ < 8 || dr_ < 8) add('text hugs dialog edge (' + Math.round(Math.min(dl_, dr_)) + ' px < 8): "' + ownText(e).slice(0, 20) + '" <' + who(e) + '> in <' + who(d) + '>');
@@ -1223,6 +1264,11 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   GXS.add({ id: 'oh-buy', name: 'New cards: nothing is chosen for me', ask: 'Which would you buy?', seed: 8, when: booted, setup: function () { return to(8, function (G) { return G.phase === 'research' && OH.sideToAct() === 0; }); }, checks: [
     { kind: 'fn', name: 'no card pre-ticked', fn: function () { return !q('.dc.on') && document.querySelectorAll('.dc').length === 4 || 'ticked'; } }, { kind: 'tap', sel: '[data-do="buy"]', name: 'buy none', state: function () { return OH.G.pl[0].bought; }, expect: function (a, b) { return b === true || 'not bought'; } } ] });
   GXS.add({ id: 'oh-four', name: 'Four players', ask: 'Can you read three rivals?', seed: 9, when: booted, setup: function () { return to(9, turn(5), { players: 4 }); }, checks: [{ kind: 'fn', name: 'three rival mats', fn: function () { return document.querySelectorAll('.rm').length === 3 || 'bad'; } }] });
+  GXS.add({ id: 'oh-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: booted, setup: function () { boxAll(NG, true); BXP.open(); return GXS.wait(function () { return q('#gxBoxes'); }, 4000); }, checks: [
+    { kind: 'fn', name: 'every box holds as many cards as the published one', fn: function () { var m = BXP.missing(); return !m.length || m.join(', '); } },
+    { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return !!NG.x1; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
+    { kind: 'tap', sel: '[data-bpbox="x1"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 95 || b + ' cards shown'; } },
+    { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!q('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } } ] });
 })();
 
 </script>
@@ -4294,6 +4340,98 @@ function loneChoice(seg) {   // new game, alone: who it is against
 
 </script>
 <script>
+/* "Boxes and cards": one page to choose the base box and the expansions and to look at every card of each box. Shared; a game gives its data:
+   GXBOX({boxes:[{b,n,d,k,off,book,print,tiles,tilesN,groups,p}],get,put,save,card,render,title,play,tilesL})
+   b id, n name, d one line, k the switches it turns (none = base box), off switches that go off with it, book the number of different cards in the published box,
+   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. Any [data-a="boxes"] opens it. Colours: --bx-* in the game's css. */
+function GXBOX(C){
+  let el=null,box=C.boxes[0].b,kind='all',big=null,list=true,from=null;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const B=k=>C.boxes.find(b=>b.b===k),EX=C.boxes.filter(b=>b.k),TL=C.tilesL||'Monsters';
+  const total=k=>B(k).groups().reduce((s,g)=>s+(g.extra?0:g.ids.length),0);
+  const of=b=>`${total(b.b)} of ${b.book} ${b.what||'cards'}`;
+  const on=b=>!b.k||b.k.some(C.get),part=b=>on(b)&&!!b.k&&!b.k.every(C.get);
+  const set=(b,v)=>{b.k.forEach(s=>C.put(s,v));if(!v)(b.off||[]).forEach(s=>C.put(s,false))};
+  const sum=()=>{const n=EX.filter(on).length;return n?`Base box + ${n} expansion${n>1?'s':''}`:'Base box only'};
+  const body=c=>`${c.face?`<span class="bpp bpf">${c.face}</span>`:c.pic?`<span class="bpp">${c.pic}</span>`:c.big?`<span class="bpp bpn"><i>${esc(c.big)}</i></span>`:''}<span class="bpt"><b>${esc(c.n)}</b><em>${esc(c.ty)}</em>${c.x?`<span>${esc(c.x)}</span>`:''}${(c.y||[]).map(([a,t])=>`<span><strong>${esc(a)}:</strong> ${esc(t)}</span>`).join('')}</span>`;
+  function cardsOf(ids){const m={};ids.forEach(i=>m[i]=(m[i]||0)+1);return `<div class="bpg">${Object.keys(m).map(i=>`<button class="bpc" data-bpcard="${esc(i)}">${body(C.card(i))}${m[i]>1?`<span class="bpx">${m[i]} times</span>`:''}</button>`).join('')}</div>`}
+  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b)}. See\u00a0them\u00a0›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:`<span class="bpin">${esc(b.inL||'always in')}</span>`}</div>`}
+  function draw(keep){if(!el)return;const y=s=>{const e=el.querySelector(s);return e?e.scrollTop:0},yc=keep?y('.bpcards'):0,yk=el.querySelector('.bpk')?el.querySelector('.bpk').scrollLeft:0,yl=y('.bplist'),b=B(box),o=on(b),gs=b.groups().filter(g=>g.ids.length),title=C.title();
+    if(kind!=='all'&&kind!=='tiles'&&!gs.some(g=>g.k===kind))kind='all';
+    const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`,all=kind==='all';
+    el.className=list?'list':'cards';
+    el.innerHTML=`<header><button class="bpb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${title&&C.play?'<button class="bpb go" data-bpplay>Play</button>':''}</header>
+     <div class="bplist"><div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
+     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', '+esc(b.inT||'always on the table')}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
+      <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.tilesN?chip('tiles',TL,b.tilesN):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
+      ${b.tilesN&&(all||kind==='tiles')?`<h3>${esc(TL)}</h3><div class="bpm">${b.tiles()}</div>`:''}
+      ${gs.filter(g=>all||g.k===kind).map(g=>`<h3>${esc(g.l)}: ${g.ids.length}</h3>${g.note?`<p class="bpnote">${esc(g.note)}</p>`:''}${cardsOf(g.ids)}`).join('')}
+      ${b.p&&all?`<h3>Also in this box</h3><p>${esc(b.p)}</p>`:''}</div>
+     ${big!=null?(c=>`<div class="bpbig" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div>${body(c)}${(c.foot||[]).map(t=>`<p>${esc(t)}</p>`).join('')}<p>From: ${esc(b.n)}</p><button class="bpb go" data-bpclose>Close</button></div></div>`)(C.card(big)):''}`;
+    el.querySelector('.bpcards').scrollTop=yc;el.querySelector('.bplist').scrollTop=yl;el.querySelector('.bpk').scrollLeft=yk}
+  function close(){if(!el)return;el.remove();el=null;big=null;C.render();const f=from&&from.isConnected?from:document.querySelector('.dlg [data-a="boxes"]');if(f)f.focus({preventScroll:true})}
+  function shut(){const id=big;big=null;draw(1);const c=[...el.querySelectorAll('[data-bpcard]')].find(x=>x.dataset.bpcard===id);if(c)c.focus({preventScroll:true})}
+  function click(e){e.stopPropagation();const t=e.target.closest('button');if(big!=null){if(t&&t.dataset.bpclose!=null||!e.target.closest('.bpbig>div'))shut();return}if(!t)return;const d=t.dataset;
+    if(d.bpback!=null){if(!list&&innerWidth<900){list=true;return draw()}return close()}
+    if(d.bpplay!=null){close();C.play();return}
+    if(d.bpbox){box=d.bpbox;kind='all';list=false;return draw()}
+    if(d.bpkind){kind=d.bpkind;return draw()}
+    if(d.bpsw){const b=B(d.bpsw);set(b,!on(b));C.save();return draw(1)}
+    if(d.bpall){EX.forEach(b=>set(b,d.bpall==='on'));C.save();return draw(1)}
+    if(d.bpcard){big=d.bpcard;draw(1);el.querySelector('[data-bpclose]').focus()}}
+  function open(k){if(el)return;from=document.activeElement;try{if(GX.open)GX.close()}catch(e){}list=innerWidth<900;kind='all';if(k)box=k;el=document.createElement('section');el.id='gxBoxes';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Boxes and cards');
+    ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown','wheel'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();el.querySelector('[data-bpback]').focus()}
+  document.addEventListener('keydown',e=>{if(!el)return;if(e.key!=='Escape'){e.stopPropagation();return}e.stopImmediatePropagation();if(big!=null)shut();else close()},true);
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
+  return {open,close,sum,total,isOpen:()=>!!el,on:k=>on(B(k)),missing:()=>C.boxes.filter(b=>total(b.b)!==b.book).map(b=>`${b.n} ${of(b)}`)};
+}
+
+</script>
+<script>
+// "Boxes and cards" (shell/gx-boxes.js) for this game: every card, company, goal and prize, box by box. book = the published number (coverage.json).
+// The switches are those of a new game (NG, boxes.js); cards wear the game's own face (art.js).
+var BXP = (function () {
+  var BOOK = { base: 231, x1: 95, x2: 20, x3: 56, x4: 47, x5: 65, x6: 63, x7: 54, x8: 20, x9: 20, x10: 70, x11: 78 }, IDX = {}, sets = null;
+  // the goals and prizes of the maps: lay each map out once, then put back the one on the table
+  function mapSets() {
+    if (sets) return sets; sets = {}; var L = [['base', '', 'the first map']]; BOX.forEach(function (b) { (b.maps || []).forEach(function (m) { L.push([b.k, m[0], m[1]]); }); });
+    L.forEach(function (l) { var x = { x3: !!l[1], x5: !!l[1], x6: !!l[1] }, own = function (a) { return l[1] ? a.slice(0, -1) : a.slice(); }; if (l[1]) x[l[0]] = l[1]; OH.MAP.use(x); (sets[l[0]] = sets[l[0]] || []).push({ n: l[2], g: own(OH.MAP.MILESTONES), p: own(OH.MAP.AWARDS) }); });
+    OH.MAP.use({ x3: true }); sets.x3 = [{ n: '', g: OH.MAP.MILESTONES.slice(-1), p: OH.MAP.AWARDS.slice(-1) }]; OH.MAP.use(OH.G ? OH.G.x : {}); return sets;
+  }
+  function ids(t, l, from) { return l.map(function (c, i) { var id = t + ':' + (c.id || from + '.' + i); IDX[id] = c; return id; }); }
+  function signs(k) { return (mapSets()[k] || []).reduce(function (r, m, i) { var w = m.n ? ' of ' + m.n : ' for every map'; return r.concat([{ k: 'g' + i, l: 'Goals' + w, ids: ids('g', m.g, k + i) }, { k: 'p' + i, l: 'Prizes' + w, ids: ids('z', m.p, k + i) }]); }, []); }
+  function vals(o) { return Object.keys(o).map(function (k) { return o[k]; }); }
+  function groups(k) {
+    var X = k === 'base' ? { cards: OH_DATA.cards, corps: OH_DATA.corps, openers: [] } : OH.EXT[k], g = [], is = function (t) { return X.cards.filter(function (c) { return c.type === t; }); };
+    if (X) g.push({ k: 'op', l: 'Head starts', ids: ids('c', X.openers) }, { k: 'co', l: 'Companies', ids: ids('c', X.corps.filter(function (c) { return !/x$/.test(c.id); })) }, { k: 'auto', l: 'One-time projects', ids: ids('c', is('auto')) }, { k: 'act', l: 'Lasting projects', ids: ids('c', is('active')) }, { k: 'ev', l: 'Event projects', ids: ids('c', is('event')) });   // a company with a closed side is one card
+    if (k === 'x6') g.push({ k: 'ce', l: 'Council events', ids: ids('v', X.events) }, { k: 'pa', l: 'Parties', ids: ids('y', vals(OH.MAP.PARTY), 'pa') });
+    if (k === 'x5') g.push({ k: 'ou', l: 'Outposts', ids: ids('o', vals(OH.MAP.OUT), 'ou') });
+    if (k === 'x10') g.push({ k: 'g', l: 'Goals', ids: ids('g', OH.MAP.MORE.BOX.g.map(function (i) { return OH.MAP.MORE.GOALS[i]; }), k) }, { k: 'p', l: 'Prizes', ids: ids('z', OH.MAP.MORE.BOX.p.map(function (i) { return OH.MAP.MORE.PRIZES[i]; }), k) });
+    if (k === 'x11') { var L = OH_LONE, b = []; Object.keys(L.BONUS).forEach(function (i) { var one = ids('b', [Object.assign({ id: i }, L.BONUS[i])])[0]; for (var n = i === 'lb08' ? 7 : 1; n--;) b.push(one); }); g.push({ k: 'bo', l: 'Bonus cards', note: 'The contest card is printed 7 times, for different maps. Here one card knows them all.', ids: b }, { k: 'rc', l: 'Rival companies', ids: ids('r', Object.keys(L.CORP).map(function (i) { return Object.assign({ id: i }, L.CORP[i]); })) }); }
+    return g.concat(signs(k));
+  }
+  var TY = { auto: 'One-time project', active: 'Lasting project', event: 'Event project', opener: 'Head start' }, NEED = { x3: 'the sister planet', x5: 'the outposts', x6: 'the council', x4: 'the head starts' };
+  function sign(i) { var s = ''; try { s = A.kindIcon(i) || A.gl(i); } catch (e) { } return '<span class="bpsign">' + (s || A.gl('cup')) + '</span>'; }
+  function card(id) {
+    var c = IDX[id], t = id[0], need = [].concat(c.need && t !== 'g' ? c.need : [], c.need_box || []).filter(function (k) { return NEED[k]; }), foot = need.length ? ['Stays out unless ' + need.map(function (k) { return NEED[k]; }).join(' and ') + (need.length > 1 ? ' are' : ' is') + ' in the game.'] : [];
+    if (t === 'c') return { n: c.name, ty: c.type ? TY[c.type] + (c.type === 'opener' ? ', free' : ', costs ' + c.cost + ' credits') : 'Company, starts with ' + c.mc + ' credits', face: A.face(c, { flat: 1 }), x: (c.req ? reqSay(c.req) : '') + c.text, foot: (c.flavor ? [c.flavor] : []).concat(foot) };
+    if (t === 'v') return { n: c.name, ty: 'Council event', x: c.text, y: [['Brings a delegate to', OH.MAP.PARTY[c.up].name + ', later to ' + OH.MAP.PARTY[c.now].name]], foot: foot };
+    if (t === 'y') return { n: c.name, ty: 'Party', x: c.policy, y: [['When it takes power', c.bonus]] };
+    if (t === 'o') return { n: c.name, ty: 'Outpost, 7 steps', pic: sign(c.i), x: 'Its marker climbs each generation. Trade with it, or settle it.', y: [['Steps', c.steps.map(function (s) { return { mc: 'credit production', energy: 'energy production', plant: 'plant production' }[s] || s; }).join(', ')]] };
+    if (t === 'b' || t === 'r') return { n: c.name, ty: t === 'b' ? 'Bonus card of the lone rival' : 'Company of the lone rival', pic: root_pic(c.id), x: c.text, foot: foot };
+    return { n: c.name, ty: t === 'g' ? 'Goal, 5 points for the first' : 'Prize, 5 and 2 points at the end', pic: sign(c.i), x: c.text + '.', foot: foot };
+  }
+  function root_pic(id) { try { return OHPIC.pic(id); } catch (e) { return ''; } }
+  function box(k, n, d) { var tiles = /^x(2|8|9|10)$/.test(k); return { b: k, n: n, d: d, k: k === 'base' || k === 'x11' ? null : [k], book: BOOK[k], what: tiles ? 'goals and prizes' : /^(base|x3|x5|x6)$/.test(k) ? 'cards and tiles' : 'cards', groups: function () { return groups(k); } }; }
+  var L = [box('base', 'Base box', '208 projects, 13 companies, 5 goals and 5 prizes.')].concat(BOX.slice().sort(function (a, b) { return +a.k.slice(1) - +b.k.slice(1); }).map(function (b) { return box(b.k, b.name, b.line || 'Play alone against a rival made of cards.'); }));
+  L.forEach(function (b) { if (b.b === 'x11') { b.inL = 'play alone'; b.inT = 'choose it under Play, Alone'; } var m = (BOX.filter(function (x) { return x.k === b.b; })[0] || {}).maps; if (m) b.p = 'The maps ' + m.map(function (x) { return x[1]; }).join(' and ') + '. Choose the map under Play.'; });
+  return GXBOX({ boxes: L, card: card, get: function (k) { return !!NG[k]; }, title: function () { return !UI.on; }, play: function () { newWin(); }, render: function () { if (UI.on) { if (OH.sideToAct() === 0 && !UI.busy) mine(); } else title(); },
+    put: function (k, v) { if (!v) NG[k] = false; else if (!NG[k]) NG[k] = true; if (k === 'x7' && v && !NG.x4) NG.x4 = true; if (k === 'x4' && !v) NG.x7 = false; },
+    save: function () { if (NG.map && NG.map !== 'any' && !maps(NG).some(function (m) { return m[0] === NG.map; }) || !maps(NG).length) NG.map = ''; LS.set('oh3_ng2', NG); } });
+})();
+
+</script>
+<script>
 // The course of a game: my turn, the rivals' turns one move after the other, harvest, buying, the end, title and menu. Rules live in engine.js.
 var LS = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
 var RUN = 0, REST = { calm: 1500, fast: 650, wait: 1500 }, hurry = null, TEST = /[?&](fast|scn)=/.test(location.search);
@@ -4625,7 +4763,7 @@ function begin(o) {
 function title() {
   RUN++; if (hurry) hurry(); closeWin(); hideMove(); UI.on = false; document.body.classList.add('t'); var s = LS.get('oh3_save'), f = LS.get('oh3_first'), old = s && !(s.G && s.G.v === 3); if (old) { LS.del('oh3_save'); s = null; }   // a game with the old cards cannot go on
   if (!OH.G) OH.newGame({ seed: 5 }); $('map').innerHTML = ''; var G0 = OH.G; OH.newGame({ seed: 5 }); ['s4_4', 's4_5', 's5_5', 's5_6'].forEach(function (x) { OH.G.tiles[x] = { t: 'ocean', o: -1 }; }); [['s4_2', 'city'], ['s3_2', 'greenery'], ['s4_1', 'greenery'], ['s5_2', 'greenery'], ['s6_4', 'city'], ['s6_5', 'greenery'], ['s2_2', 'special'], ['s4_6', 'greenery'], ['s3_5', 'city']].forEach(function (x, i) { OH.G.tiles[x[0]] = { t: x[1], o: i % 2, card: 'p057' }; }); OH.G.temp = -10; OH.G.oxy = 5; OH.G.oceans = 4; $('map').innerHTML = mapSVG(); OH.G = G0;
-  $('title').innerHTML = '<h1>Ochre Horizon</h1><div class="tp wood' + (s && s.G ? ' known' : '') + '">Give a dry red planet warmth, air and seas. Score more points than your rivals.' + (old ? '<br><b>Your saved game used the old cards, so it could not be kept.</b>' : '') + '</div>' + (s && s.G ? '<button class="btn go" data-do="continue">Continue<small>Generation ' + s.G.gen + '</small></button>' : '') + '<button class="btn' + (s && s.G || f ? '' : ' go') + '" data-do="first">First game<small>Learn while you play, in 4 stages</small></button><button class="btn' + (f && !(s && s.G) ? ' go' : '') + '" data-do="quick">Play<small>' + boxLine(NG) + '</small></button><button class="btn" data-do="journey">Journey<small>' + OHJ.line() + '</small></button><button class="btn" data-do="menu">Rules and settings</button>'; $('title').classList.add('on'); layout();
+  $('title').innerHTML = '<h1>Ochre Horizon</h1><div class="tp wood' + (s && s.G ? ' known' : '') + '">Give a dry red planet warmth, air and seas. Score more points than your rivals.' + (old ? '<br><b>Your saved game used the old cards, so it could not be kept.</b>' : '') + '</div>' + (s && s.G ? '<button class="btn go" data-do="continue">Continue<small>Generation ' + s.G.gen + '</small></button>' : '') + '<button class="btn' + (s && s.G || f ? '' : ' go') + '" data-do="first">First game<small>Learn while you play, in 4 stages</small></button><button class="btn' + (f && !(s && s.G) ? ' go' : '') + '" data-do="quick">Play<small>' + boxLine(NG) + '</small></button><button class="btn" data-do="journey">Journey<small>' + OHJ.line() + '</small></button><div class="two"><button class="btn" data-a="boxes">Boxes and cards</button><button class="btn" data-do="menu">Rules and settings</button></div>'; $('title').classList.add('on'); layout();
 }
 function cont() { var s = LS.get('oh3_save'); if (!s || !s.G || s.G.v !== 3) return title(); if (s.jr && OHJ.again(s)) return; UI.jr = null; resume(s); }
 function resume(s) { RUN++; closeWin(); OH.G = s.G; OH.G.ev = []; UI.lv = s.lv; UI.fg = s.fg || 0; UI.seen = s.seen || {}; UI.on = true; UI.busy = false; UI.undo = []; UI.steps = []; UI.ring = {}; UI.setup = null; document.body.classList.remove('t'); $('title').classList.remove('on'); layout(); next(); }
@@ -4634,12 +4772,11 @@ function newWin() {
   var seg = function (k, l) { return '<div class="seg" role="group">' + l.map(function (x) { return '<button class="btn' + ((NG[k] || false) === x[0] ? ' on' : '') + '" data-ng="' + k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; };
   openWin('A full game', '<h3>Players</h3><p>' + (NG.players === 1 ? NG.x11 ? 'Alone against the lone rival.' : 'Alone against ' + (NG.x4 && NG.x4 !== 'cards' ? 12 : 14) + ' generations.' : 'You and ' + (NG.players - 1) + ' rival' + (NG.players > 2 ? 's' : '') + '. Each follows a plan you can read.') + '</p>' + seg('players', [[1, 'Alone'], [2, '2'], [3, '3'], [4, '4'], [5, '5']]) + (NG.players === 1 ? loneChoice(seg) : '') + (NG.players > 1 ? '<h3 style="margin-top:16px">Rivals</h3>' + seg('lv', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']]) + '<h3 style="margin-top:16px">New cards each generation</h3><p>' + (NG.draft ? 'Take one of four, pass the rest on. More to think about, and you see what others may get.' : 'Four cards of your own, buy what you like. Quicker.') + '</p>' + seg('draft', [[false, 'Deal four'], [true, 'Draft']]) : '') + mapRow() + boxRows() + '<h3 style="margin-top:16px">Cards</h3><p>' + (NG.basic ? '137 cards and 10 companies. Everybody starts with 1 production of each kind.' : 'All 208 cards and 12 companies. Nobody starts with production.') + '</p>' + seg('basic', [[false, 'All cards'], [true, 'Simple start']]), '<span class="sp"></span><button class="btn go" data-do="start">Start</button>', { w: 640 });
 }
-function menu() { openWin('Menu', '<div class="seg" style="flex-direction:column;align-items:stretch">' + (UI.on ? '<button class="btn go" data-do="close">Continue</button>' : '') + '<button class="btn" data-do="rules">Rules and symbols</button><button class="btn" data-do="allcards">All cards</button><button class="btn" data-do="settings">Settings</button><button class="btn" data-do="new">New game</button>' + (UI.on ? '<button class="btn" data-do="title">Leave to the title</button>' : '') + '</div>', '', { w: 520, k: 'menu' }); }
+function menu() { openWin('Menu', '<div class="seg" style="flex-direction:column;align-items:stretch">' + (UI.on ? '<button class="btn go" data-do="close">Continue</button>' : '') + '<button class="btn" data-do="rules">Rules and symbols</button><button class="btn" data-a="boxes">Boxes and cards</button><button class="btn" data-do="settings">Settings</button><button class="btn" data-do="new">New game</button>' + (UI.on ? '<button class="btn" data-do="title">Leave to the title</button>' : '') + '</div>', '', { w: 520, k: 'menu' }); }
 function settings() { var s = function (k, l) { return '<div class="seg">' + l.map(function (x) { return '<button class="btn' + (UI[k] === x[0] ? ' on' : '') + '" data-set="' + k + ',' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }; openWin('Settings', '<h3>Rivals move</h3><p>A tap on the planet hurries a move.</p>' + s('speed', [['calm', 'Calm'], ['fast', 'Fast'], ['wait', 'Wait for my tap']]) + '<h3 style="margin-top:16px">Sound</h3>' + s('sound', [[true, 'On'], [false, 'Off']]), '', { w: 560 }); }
-function allCards(k) { k = k || 'auto'; var X = OH.EXT[k], l = X ? X.openers.concat(X.corps, X.cards) : k === 'corp' ? OH_DATA.corps : OH_DATA.cards.filter(function (c) { return c.type === k; }); openWin('All cards', '<div class="seg" style="margin-bottom:12px">' + [['auto', 'Projects 112'], ['active', 'Lasting 59'], ['event', 'Events 37'], ['corp', 'Companies 13']].concat(BOX.filter(function (b) { return OH.EXT[b.k] && boxMix()[b.k]; }).map(function (b) { var e = OH.EXT[b.k]; return [b.k, b.name + ' ' + (e.cards.length + e.corps.length + e.openers.length)]; })).map(function (x) { return '<button class="btn' + (x[0] === k ? ' on' : '') + '" data-all="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="deal" style="--dw:' + (L.wide ? 190 : dw(2)) + 'px">' + l.map(function (c) { return '<div class="dc">' + A.face(c, { flat: 1 }) + '<span class="say">' + say(c) + '</span></div>'; }).join('') + '</div>', '', { w: 1500 }); }
 // ---------- taps ----------
 var DO = {
-  close: function () { closeWin(); if (UI.on && !UI.busy && OH.sideToAct() === 0) mine(); }, menu: menu, rules: function () { GXR.open(); }, settings: settings, allcards: function () { allCards(); }, title: title, journey: function () { OHJ.open(); }, jgo: function () { OHJ.finish(); }, 'continue': cont, quick: newWin, 'new': function () { newWin(); }, first: function () { fgStart(); }, aim: function () { UI.seen.aim = 1; render(); setupWin(); },
+  close: function () { closeWin(); if (UI.on && !UI.busy && OH.sideToAct() === 0) mine(); }, menu: menu, rules: function () { GXR.open(); }, settings: settings, title: title, journey: function () { OHJ.open(); }, jgo: function () { OHJ.finish(); }, 'continue': cont, quick: newWin, 'new': function () { newWin(); }, first: function () { fgStart(); }, aim: function () { UI.seen.aim = 1; render(); setupWin(); },
   start: function () { LS.set('oh3_ng2', NG); if (NG.x10 === 'pick' && UI.win !== 'tiles') { tilesWin(); return; } var go = Object.assign({}, NG); if (go.map === 'any') go.map = mapAny(go); if (go.players !== 1) delete go.x11; if (go.players !== 1 || go.x11) go.goal63 = false; delete go.seed; begin(go); }, same: function () { if (UI.last && UI.last.first) fgStart(); else begin(UI.last || {}); }, result: function () { theEnd(); }, look: function () { closeWin(); setLine('The game is over.', [['result', 'Points', UI.jr ? 'go' : '']].concat(UI.jr ? [] : [['new', 'New game', 'go']])); }, peek: peek, back: function () { mine(); }, ok: function () { mine(); render(); },
   firstact: function () { act({ t: 'first' }); }, undo: undo, hint: hint, again: again, hurry: function () { if (hurry) hurry(); }, skip: function () { UI.skip = true; if (hurry) hurry(); }, end: function () { act({ t: 'end' }); }, done: function () { act({ t: 'done' }); }, green: function () { act({ t: 'green' }); },
   pass: function () { var n = OH.validMoves().filter(function (m) { return m.t === 'play' || m.t === 'mile' || m.t === 'act' && !OH.card(m.id).action[m.i].do.every(function (o) { return o.per === 'citiesAll' && !OH.cities(0, true); }); }).length; if (n && !UI.sure) { UI.sure = true; setLine('Pass? You are out until the harvest.', [['ok', 'Not yet', ''], ['pass', 'Pass', 'go']], 'You could still do ' + n + ' thing' + (n > 1 ? 's' : '') + '.'); return; } UI.sure = false; act({ t: 'pass' }); },
@@ -4666,7 +4803,7 @@ function tap(e) {
     else if (d.corp) { UI.setup.corp = d.corp; UI.setup.step = 2; setupWin(); } else if (d.keep) { if (OH.G.phase === 'setup') { UI.setup.read = d.keep; if (!OH.CORPS[UI.setup.corp].beginner) UI.setup.buy[d.keep] = !UI.setup.buy[d.keep]; setupWin(); } else { UI.buy.sel[d.keep] = !UI.buy.sel[d.keep]; buyWin(); } }
     else if (d.draft) act({ t: 'draft', id: d.draft }); else if (d.target) { var td = OH.G.pending.d, tn = +d.target < 0 || td.op === 'rprod' ? undefined : askN(td); closeWin(); act({ t: 'target', p: +d.target, n: tn }); } else if (d.claim) { closeWin(); act({ t: 'mile', k: d.claim }); } else if (d.fund) { closeWin(); act({ t: 'award', k: d.fund }); }
     else if (d.pick) { UI.pick[d.pick] = !UI.pick[d.pick]; el.classList.toggle('on'); var n = Object.keys(UI.pick).filter(function (k) { return UI.pick[k]; }).length; $('okb').disabled = !n; $('cnt').textContent = n ? n + ' for ' + n + ' credit' + (n > 1 ? 's' : '') : 'Choose cards to sell.'; }
-    else if (d.mine) { if (UI.win === 'pick') { closeWin(); act({ t: 'pickres', id: d.mine }); } else if (UI.win === 'qspend') { closeWin(); act({ t: 'spend', id: d.mine }); } else look(d.mine, +d.own); } else if (d.ng) { var c = d.ng.split(','); if (c[0] === 'boxes') boxAll(NG, c[1] === 'true'); else if (c[0] === 'map') NG.map = c[1]; else if (c[0] === 'aim') { NG.x11 = c[1] === 'lone' ? NG.x11 || 'easy' : false; NG.goal63 = c[1] === 'tr'; } else NG[c[0]] = c[0] === 'players' ? +c[1] : ngVal(c[1]); if (c[0] === 'x7' && NG.x7) NG.x4 = true; if (c[0] === 'x4' && NG.x4 !== true) NG.x7 = false; /* the second helping needs the first */ if (NG.map && NG.map !== 'any' && !maps(NG).some(function (m) { return m[0] === NG.map; }) || !maps(NG).length) NG.map = ''; LS.set('oh3_ng2', NG); var nb = document.querySelector('#win .bd'), ny = nb.scrollTop; newWin(); document.querySelector('#win .bd').scrollTop = ny; } else if (d.set) { var s = d.set.split(','); UI[s[0]] = s[1] === 'true' ? true : s[1] === 'false' ? false : s[1]; opts(); settings(); } else if (d.gt) tileTap(d.gt); else if (d.all) allCards(d.all); else if (d.mile) goalWin(d.mile); else if (d.award) prizeWin(d.award); else if (d.std) stdTap(d.std);
+    else if (d.mine) { if (UI.win === 'pick') { closeWin(); act({ t: 'pickres', id: d.mine }); } else if (UI.win === 'qspend') { closeWin(); act({ t: 'spend', id: d.mine }); } else look(d.mine, +d.own); } else if (d.ng) { var c = d.ng.split(','); if (c[0] === 'boxes') boxAll(NG, c[1] === 'true'); else if (c[0] === 'map') NG.map = c[1]; else if (c[0] === 'aim') { NG.x11 = c[1] === 'lone' ? NG.x11 || 'easy' : false; NG.goal63 = c[1] === 'tr'; } else NG[c[0]] = c[0] === 'players' ? +c[1] : ngVal(c[1]); if (c[0] === 'x7' && NG.x7) NG.x4 = true; if (c[0] === 'x4' && NG.x4 !== true) NG.x7 = false; /* the second helping needs the first */ if (NG.map && NG.map !== 'any' && !maps(NG).some(function (m) { return m[0] === NG.map; }) || !maps(NG).length) NG.map = ''; LS.set('oh3_ng2', NG); var nb = document.querySelector('#win .bd'), ny = nb.scrollTop; newWin(); document.querySelector('#win .bd').scrollTop = ny; } else if (d.set) { var s = d.set.split(','); UI[s[0]] = s[1] === 'true' ? true : s[1] === 'false' ? false : s[1]; opts(); settings(); } else if (d.gt) tileTap(d.gt); else if (d.mile) goalWin(d.mile); else if (d.award) prizeWin(d.award); else if (d.std) stdTap(d.std);
     return;
   }
   if (UI.win || !UI.on) return;
