@@ -1,0 +1,15 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#f7eedc;--bx-ink:#3f2f22;--bx-soft:#6a5646;--bx-line:#4b3626;--bx-rule:#e3d3b6;--bx-sheet:#fffaf0;--bx-off:#efe3cb;--bx-hover:#fdeec2;--bx-acc:#f2bb3b;--bx-accink:#3f2f22;--bx-link:#a33f28;--bx-head:#4b3626;--bx-headink:#fffaf0;--bx-pic:#eadcc0;user-select:text}
+#gxBoxes .bpp{position:relative}#gxBoxes .bpp>*{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none;max-height:none}
+#gxBoxes .bpsg{display:flex;flex-wrap:wrap;align-items:center;gap:3px}#gxBoxes .bpsg b{margin-left:4px}#gxBoxes .bpsg .ic,#gxBoxes .bpsg .ic svg{width:22px;height:22px}
+@media (min-width:760px) and (min-height:501px){.ttag.tbx{left:calc(66% + 190px)}}
+@media (max-width:759px),(max-height:500px){.ttag{left:14px!important;right:calc(50% + 4px);transform:none!important;padding:4px 6px!important;font-size:16px!important}.ttag.tbx{left:calc(50% + 4px)!important;right:14px}}
+/* the two cards before the first move (first.js) */
+.tbox.fg{text-align:left;width:min(560px,100%);max-height:calc(100dvh - 16px);overflow:auto;padding:12px 16px 14px}.fg h2{text-align:center;margin:0 0 4px}.tbox.fg p{margin:6px 0;font-size:18px;line-height:1.25}
+.fgr{list-style:none;margin:0;padding:0}.fgr li{display:flex;align-items:center;gap:12px;padding:5px 2px;border-bottom:1px solid var(--line)}.fgr .fp{flex:0 0 52px;height:50px;display:grid;place-items:center}.fgr .fp .pi,.fgr .fp svg{width:auto;height:auto;max-width:52px;max-height:50px}
+.fgr span{flex:1;min-width:0}.fgr b,.fgr small{display:block}.fgr b{font-size:18px;line-height:1.15}.fgr small{font-size:16px;line-height:1.2;color:var(--soft)}.fgr em{font-style:normal;font-weight:700;font-size:22px;white-space:nowrap}.fgr em .ic{width:24px;height:24px;margin-left:4px}.fgr em.tick{font-size:16px;color:#2f6d2f}.tbox.fg p.fgn{font-size:16px}
+.fg .tbtns{position:sticky;bottom:-14px;background:var(--paper);padding:8px 0 4px;margin-bottom:-8px}
+#passbtn.lit,#stallB.lit{outline:4px solid var(--gc);outline-offset:2px}.fgq.sq{font-size:22px;font-weight:700}
+@media (min-width:760px) and (min-height:501px){.tbox.fg{padding:18px 26px 20px}}
+@media (max-width:759px){.fgr li{padding:3px 0}.fgr .fp{flex-basis:44px;height:42px}.fgr .fp .pi,.fgr .fp svg{max-width:44px;max-height:42px}}
+.site.l0.lit::after{display:none}

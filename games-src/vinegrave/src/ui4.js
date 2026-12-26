@@ -1,15 +1,15 @@
 // ===================== part 9 (last: it starts the page): the first game, the card after each round, Story (gx-campaign), boot =====================
 /* The first game IS the full game on the full table against a gentle rival. Nothing is hidden or locked: a round only decides what is explained. Saved in its own slot. */
-const STAGE = {
-  1: { tip: 'Most points after 5 rounds wins. What you can go for is lit.' },
-  2: { t: 'Helpers and guardians', p: 'Your notebook climbs behind the magnifier and hires helpers. A beaten guardian is 5 points.', pic: () => PIC.note(HEX[0]) + PIC.guard('stone-ape') + PIC.help('digger') },
-  3: { t: 'Shrines and the temple', p: 'An idol set in a shrine gives a gift at once. First in the temple: 23 points.', pic: () => PIC.idol('idol-sun') + PIC.temple() + PIC.glass(HEX[0]) }
+const STAGE = {   // round 1 is taught on the table (first.js); from round 2 the card after the round says what is new
+  2: { t: 'New: helpers on the climb', p: 'Climb with the magnifier first: it brings the points. The notebook follows it and hires helpers. A helper does something for you every round, for free.', pic: () => PIC.glass(HEX[0]) + PIC.note(HEX[0]) + PIC.help('digger') },
+  3: { t: 'New: gifts for idols', p: 'Touch an idol you found and set it in a shrine of your mat: you get a gift at once. The idol keeps its 3 points, only the small number under it is gone.', pic: () => PIC.idol('idol-sun') + PIC.temple() + PIC.glass(HEX[0]) },
+  4: { t: 'Two rounds left: count the points', p: 'Choose where your points come from now: the climb, a guardian, a ruin with an idol, or cards with stars.', pic: () => PIC.guard('stone-ape') + PIC.temple() + PIC.idol('idol-sun') },
+  5: { t: 'The last round', p: 'Goods you keep are worth nothing at the end. Turn them all into points: climb, beat guardians, buy cards with stars.', pic: () => PIC.obj('crate') + PIC.temple() + PIC.guard('stone-ape') }
 };
-function startFirst() { startGame('first', { np: 2, lvl: 'gentle', seed: 21 }); }
-function firstEnter() { if (STAGE[G.round] && STAGE[G.round].tip) UI.tip = STAGE[G.round].tip; }
+function startFirst() { startGame('first', { np: 2, lvl: 'gentle', seed: 21, setup: g => { g.fg = { did: {} }; } }); }
 function firstDone() { UI.prefs.firstDone = true; savePrefs(); try { localStorage.removeItem(FIRSTKEY); } catch (e) { } }
 function idleHelp() {   // about 10 seconds without a move in the first game: the line says where help is
-  clearTimeout(idleHelp.t); if (UI.mode !== 'first' || !myTurn()) return; const k = turnKey(); idleHelp.t = setTimeout(() => { if (G && myTurn() && turnKey() === k && !UI.sel && !G.q) { $('#note').textContent = 'Touch anything to see it. The lamp shows a plan.'; const b = $('#pacts [data-a=hint]'); if (b) b.classList.add('call'); } }, 10000);
+  clearTimeout(idleHelp.t); if (UI.mode !== 'first' || !myTurn()) return; const k = turnKey(); idleHelp.t = setTimeout(() => { if (G && myTurn() && turnKey() === k && !UI.sel && !G.q && !fgNow(legal())) { $('#note').textContent = 'Touch anything to see it. The lamp shows a plan.'; const b = $('#pacts [data-a=hint]'); if (b) b.classList.add('call'); } }, 10000);
 }
 function roundCard(was) {   // a new round: explorers are home, new cards in hand. In the first game a card says what happened and what is new
   const me = G.p[UI.view], got = was.p[UI.view], mine = me.hand.filter(id => V.CARDS[id].t === 'item' && got.hand.indexOf(id) < 0); UI.fresh = mine; UI.undo = []; UI.chain = []; UI.rung = {}; UI.got = null; UI.lastR = ''; const all = !!UI.batch; if (all) endBatch(); else { UI.seen = []; UI.tip = ''; }

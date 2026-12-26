@@ -23,4 +23,17 @@
   GXS.add({ id: 'vg-result', name: 'Result: score breakdown', ask: 'Can you read every score row?', seed: 3, when: booted,
     setup: function () { UI.fast = true; startGame('vs', { np: 3, lvl: 'normal', seed: 3 }); var n = 0; while (G.phase === 'play' && n++ < 4000) VG.apply(G, VAI.choose(G, 'easy')); render(); showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .rplayers', name: 'totals' }, { kind: 'visible', sel: '#rs .tbtn', name: 'Play again' },{ kind: 'fn', name: 'every kind of points has a row', fn: function () { return document.querySelectorAll('#rs .sct tr').length === 9 || 'rows'; } }] });
+  GXS.add({ id: 'vg-first', name: 'First game: the aim and your turn', ask: 'Do you know how to win and what to do on your turn?', seed: 21, when: booted,
+    setup: function () { startFirst(); return GXS.wait(function () { return document.querySelector('#stagec:not([hidden]) .fg'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'the aim comes first, with five kinds of points', fn: function () { var n = document.querySelectorAll('#stagec .fgr li').length; return n === 5 || n + ' rows'; } },
+      { kind: 'tap', sel: '#stagec .btn.go', name: 'then what a turn is', state: function () { return document.querySelector('#stagec h2').textContent; }, expect: function (a, b) { return b === 'Your turn' || b; } },
+      { kind: 'tap', sel: '#stagec .btn.go', name: 'then the table says the first thing to do', state: function () { return document.querySelector('#stagec').hidden ? document.querySelector('#prompt b').textContent : ''; }, expect: function (a, b) { return /lightning card/.test(b) || b; } },
+      { kind: 'fn', name: 'only the things of this step are lit', fn: function () { var g = document.querySelectorAll('.glow:not(.lit)').length, n = document.querySelectorAll('#hand .cd.lit').length; return (!g && n === 3) || g + ' others glow, ' + n + ' cards lit'; } },
+      { kind: 'fn', name: 'after a free card the next step is a trip', fn: function () { doMove(fgNow(legal()).L[0]); return (!!G.fg.did.free && fgNow(VG.moves(G)) === null || fgNow(VG.moves(G)).k === 'dig') || 'step not counted'; } }] });
+  GXS.add({ id: 'vg-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'every box holds the published cards', fn: function () { return BXP.missing().join(', ') || true; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x4"]', name: 'leave one expansion out', state: function () { return !!BOXES().x4; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="x4"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b >= 81 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
 })();

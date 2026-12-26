@@ -18,7 +18,7 @@
     if (name === 'list') return { actions: { legal: 'legal moves (or answers to a pending question) of the acting seat: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (doMove: render, rival turns, save); only on a human seat', newGame: '{players: 2-4 (default 2), seed?, first?}: start a quick game vs rivals, or the first game' } };
     if (name === 'newGame') { if (args.first) { startFirst(); return { ok: true }; } startGame('vs', { np: args.players || 2, seed: args.seed }); return { ok: true }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
-    var rc = document.querySelector('#stagec:not([hidden]) [data-a=stagego]'); if (rc) rc.click();   // the card after a round: a player presses Start round
+    var rc = document.querySelector('#stagec:not([hidden]) [data-a=stagego]'); if (rc) rc.click(); if (document.querySelector('#stagec:not([hidden]) .fg')) UIACT.fggo();   // the card after a round: a player presses Start round
     if (name === 'legal') return VG.moves(G).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') {
       var s = VG.actor(G); if (s < 0) throw new Error('game over');

@@ -230,6 +230,7 @@ function undo() { if (!canUndo() || UI.busy) return; G = UI.undo.pop(); UI.seen 
 function doMove(m) {
   if (!G) return; const s = VG.actor(G), was = deep(G), free = m.free || m.t === 'boon' || (m.t === 'idol' && !VG.giftsOf(G.p[s])[m.sh].main) || (m.t === 'bird' && V.BIRD[m.k].free) || (m.t === 'play' && !m.b && V.CARDS[G.p[s].hand[m.i]].free) || (m.t === 'asst' && !V.HELP[G.p[s].helpers[m.k].id].main) || m.t === 'ans', v0 = VG.score(G, s).total;
   if (m.t !== 'ans') { UI.undo = (UI.undo || []).slice(-11); UI.undo.push(was); if (!UI.chain.length) { UI.v0 = v0; UI.t0 = was; } UI.chain.push(m.t); UI.tip = ''; }
+  if (fgOn() && s === UI.view) { const k = fgKind(m); if (k) G.fg.did[k] = 1; }
   if (!free) { UI.acted = G.round; UI.seen = []; UI.rung = {}; UI.got = null; UI.lastR = ''; UI.fresh = null; UI.skip = false; }
   const wide = !phone(); if (m.t === 'buy' || (m.t === 'ans' && G.q.h === 'buy')) { if (!wide) UI.stallAfter = true; } else UI.stall = false;
   const F = before(m, s), q0 = G.q, pl0 = m.pay || (m.t === 'dig' || m.t === 'disc' ? VG.payPlan(G, s, VG.digCost(G.sites[m.s])) : m.t === 'beat' ? VG.payPlan(G, s, V.GUARD[gdAt(G, m.s)].tr, V.GUARD[gdAt(G, m.s)].cost.coin) : m.t === 'res' && m.gd == null ? resPlan(m, s) : q0 && q0.h === 'go' && m.v != null ? goPlan(m.v) : null); UI.lost = [].concat(m.t === 'play' ? m.i : [], pl0 && pl0.cards || [], q0 && m.v != null && (q0.h === 'use' ? m.v : q0.h === 'exile' && m.v.z === 'hand' ? m.v.i : []) || []);

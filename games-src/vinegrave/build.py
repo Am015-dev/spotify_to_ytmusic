@@ -5,15 +5,15 @@ D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.joi
 S = os.path.join(D, 'src')
 rd = lambda p: open(p, encoding='utf-8').read()
 parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))
-parts[-1:-1] = ['boxes-s5.js', 'boxes-scholar.js', 'boxes-x7.js', 'boxes-x5.js', 'boxes.js']   # the pieces of the added boxes; the last ui file starts the page, so it stays last
+parts[-1:-1] = ['boxes-s5.js', 'boxes-scholar.js', 'boxes-x7.js', 'boxes-x5.js', 'boxes.js', 'boxpage.js', 'first.js']   # the pieces of the added boxes; the last ui file starts the page, so it stays last
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
 mus = sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(REPO, 'games', 'vinegrave', 'music', '*.mp3')))
 pre = 'window.VG_MUSIC=' + json.dumps(mus) + ';\n'
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'),
        'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(D, 'lessons.js'), 'gx-journey.js': SH('gx-journey.js'), 'gx-story.js': SH('gx-story.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
-       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'data-x4.js': os.path.join(S, 'data-x4.js'), 'data-x5.js': os.path.join(S, 'data-x5.js'), 'data-x7.js': os.path.join(S, 'data-x7.js'), 'tale.js': os.path.join(S, 'tale.js'), 'scholar.js': os.path.join(S, 'scholar.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'pics.js': os.path.join(S, 'pics.js'), 'pics-x4.js': os.path.join(S, 'pics-x4.js'), 'pics-x5.js': os.path.join(S, 'pics-x5.js'), 'pics-x7.js': os.path.join(S, 'pics-x7.js'), 'cast.js': os.path.join(S, 'cast.js'), 'place.js': os.path.join(S, 'place.js'), 'journey.js': os.path.join(S, 'journey.js'), 'ui.js': os.path.join(D, 'ui.js'), 'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
-css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css')) + '\n' + rd(SH('gx-rules.css'))
+       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'data-x4.js': os.path.join(S, 'data-x4.js'), 'data-x5.js': os.path.join(S, 'data-x5.js'), 'data-x7.js': os.path.join(S, 'data-x7.js'), 'tale.js': os.path.join(S, 'tale.js'), 'scholar.js': os.path.join(S, 'scholar.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'pics.js': os.path.join(S, 'pics.js'), 'pics-x4.js': os.path.join(S, 'pics-x4.js'), 'pics-x5.js': os.path.join(S, 'pics-x5.js'), 'pics-x7.js': os.path.join(S, 'pics-x7.js'), 'cast.js': os.path.join(S, 'cast.js'), 'place.js': os.path.join(S, 'place.js'), 'journey.js': os.path.join(S, 'journey.js'), 'ui.js': os.path.join(D, 'ui.js'), 'gx-boxes.js': SH('gx-boxes.js'), 'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
+css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-campaign.css', 'gx-journey.css', 'gx-story.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css')) + '\n' + rd(SH('gx-rules.css')) + '\n' + rd(SH('gx-boxes.css')) + '\n' + rd(os.path.join(S, 'boxpage.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():
