@@ -76,6 +76,7 @@ function renderStart() {
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
       h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b]))))] : []))),
+    h('button.sbtn', { 'data-bx-open': '1', type: 'button' }, h('b', 'Boxes and cards'), h('span', 'Every card, box by box')),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
       first ? null : learn('Learn to play', 'A whole game, explained as you play'),

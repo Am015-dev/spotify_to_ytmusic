@@ -138,6 +138,17 @@
     ]
   });
   GXS.add({
+    id: 'hb-boxes', name: 'Boxes and cards', ask: 'Every box counted, every card shown?', seed: 5, when: booted,
+    setup: function () { try { GX.close(); } catch (e) { } try { localStorage.removeItem('hb_boxes2'); } catch (e) { } UI.started = false; showStart(); document.querySelector('#start [data-bx-open]').click(); return new Promise(function (r) { setTimeout(r, 400); }); },
+    checks: [
+      { kind: 'fn', name: '13 boxes, none short', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(); return (n === 13 && !m.length) || n + ' boxes; ' + m.join(', '); } },
+      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'lodgers', 'players', 'plans', 'water', 'waterx', 'fair', 'ridge', 'ridgex', 'rails', 'fog', 'none', 'promos'].map(BXP.total).join(); return got === '92,3,5,10,27,14,20,33,12,32,15,0,6' || got; } },
+      { kind: 'fn', name: 'a switch moves, and the add-on follows its box', fn: function () { var t = function () { document.querySelector('#gxBoxes .bps[data-bpsw="water"]').click(); return [boxesOn().water, boxesOn().waterx].join(); }; document.querySelector('#gxBoxes [data-bpall="on"]').click(); var a = t(), b = boxesOn().waterx; document.querySelector('#gxBoxes .bps[data-bpsw="waterx"]').click(); var c = BXP.on('water') && BXP.on('waterx'); return (a === 'false,false' && !b && c) || [a, b, c].join(' '); } },
+      { kind: 'fn', name: 'a box shows all its cards with pictures', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var c = document.querySelectorAll('#gxBoxes .bpc'), bare = [].filter.call(c, function (e) { return !e.querySelector('.bpp img, .bpp svg, .bpp .ic'); }).length; return (c.length === 92 && !bare) || c.length + ' cards, ' + bare + ' without picture'; } },
+      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['lodgers', 'players', 'plans', 'water', 'waterx', 'fair', 'ridge', 'ridgex', 'rails', 'fog', 'promos'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
+    ]
+  });
+  GXS.add({
     id: 'ui-log', name: 'UI bar: diary panel', ask: 'Is the diary panel readable?', seed: 5, when: booted,
     setup: function () { return table(5).then(function () { document.querySelector('[data-gx="logd"]').click(); return settle('#logd'); }); },
     checks: [

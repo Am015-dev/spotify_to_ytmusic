@@ -17,7 +17,7 @@ const ACH = [
 function kitSettings() {
   GX.settings({
     id: 'setd', title: 'Menu',
-    menu: () => [['Rules', () => GX.show('rulesd')]].concat(typeof GXST !== 'undefined' && GXST.picker ? [['Lessons', () => { GX.close(); GXST.picker(); }]] : [], NET.on ? [] : [['New game', () => { GX.close(); UI.camp = null; showStart(); }]]),
+    menu: () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat(typeof GXST !== 'undefined' && GXST.picker ? [['Lessons', () => { GX.close(); GXST.picker(); }]] : [], NET.on ? [] : [['New game', () => { GX.close(); UI.camp = null; showStart(); }]]),
     game: S => {
       if (NET.on) S.appendChild(GX.row('Online', [h('button.gx-sb', { 'data-a': 'netopen', type: 'button' }, 'Lobby'), h('button.gx-sb', { 'data-a': 'netleave', type: 'button' }, isHost() ? 'Close the room' : 'Leave the room')]));
       else S.appendChild(GX.row('This game', [h('button.gx-sb', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.gx-sb', { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load')]));

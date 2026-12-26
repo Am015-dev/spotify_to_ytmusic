@@ -3146,6 +3146,54 @@
      "state": "ours",
      "source": "LIST",
      "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
+    },
+    {
+     "what": "Ours: city cards, 6 kinds",
+     "published": 0,
+     "ours": 14,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece (row was missing from this list; High Water, data-water.js)",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: landings, 5 of 8 in play",
+     "published": 0,
+     "ours": 8,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece (row was missing from this list; High Water, data-water.js)",
+     "pic": {
+      "kind": "tile"
+     }
+    },
+    {
+     "what": "Ours: floats, 3 of 5 in play",
+     "published": 0,
+     "ours": 5,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece (row was missing from this list; High Water, data-water.js)",
+     "pic": {
+      "kind": "tile"
+     }
+    },
+    {
+     "what": "Ours: secret promises",
+     "published": 0,
+     "ours": 8,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece (row was missing from this list; High Water, data-water.js)",
+     "pic": {
+      "kind": "card"
+     }
     }
    ],
    "rules": [
