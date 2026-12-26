@@ -13,7 +13,7 @@ function cutMix(ids,C,own){if(FULLMIX||!DEFEX.f&&!DEFEX.g)return ids;const out=n
 // ---- more than two races or classes ----
 const capOf=id=>id==null?1:cd(id).cap||2;
 const capWord=(c,w)=>c.cap>3?`any number of ${w}`:c.cap===3?`three ${w}`:`two ${w}`;
-function playDual(p,id){const c=cd(id),z=c.sp==='half'?'half':'sup';if(p[z]!=null)discard(p[z]);p[z]=id;lg(p.i,`${p.nm} plays ${c.n}: ${capWord(c,z==='half'?'races':'classes')} allowed.`);revalidate(p);queue(p,[['trim']],id);if(!G.q)runOps()}
+function playDual(p,id){const c=cd(id),z=c.sp==='half'?'half':'sup';if(p[z]!=null)discard(p[z]);p[z]=id;lg(p.i,`${p.nm} plays ${c.n}: ${capWord(c,z==='half'?'races':'classes')} allowed.`);revalidate(p);DKF.dual(p,id,z);queue(p,[['trim']],id);if(!G.q)runOps()}
 const OPS2={
   // more races or classes than the card allows: the hero says which one goes
   trim(p,op,src){const z=p.race.length>capOf(p.half)?p.race:p.cls.length>capOf(p.sup)?p.cls:null;if(!z)return;G.ops.unshift({p:p.i,op,src});choose(p.i,'trait',z.slice(),{k:'trait',p:p.i},`One ${z===p.race?'race':'class'} too many. Which one goes?`)},
@@ -23,7 +23,7 @@ const OPS2={
     const id=p.hand.find(x=>cd(x).sp===(z==='half'?'half':'super'));if(id!=null)choose(p.i,'undual',[`Play ${cname(id)}`,'Let it go'],{k:'undual',p:p.i,id},'Play another such card at once?')},
   nocheat(p,op,src){let n=0;for(const e of p.eq.slice())if(e.cheat!=null){n++;const steed=cd(e.id).steed;discard(e.cheat);delete e.cheat;if(steed){loseCard(p,e.id,'only one steed each');continue}if(e.hb&&!hireOK(p,cd(e.id),hires(p)[e.hb-1]))e.hb=0;e.on=false;if(e.hb||!equipWhy(p,e.id))e.on=true;else lg(p.i,`${p.nm} can no longer wear ${cname(e.id)}.`)}
     if(p.hire2!=null){n++;const id=p.hire2;swapHire(p);p.hire=null;const h=p.eq.find(e=>e.hb===1);if(h)loseCard(p,h.id,'it went with the hireling');nextHire(p);discard(id);lg(p.i,`${p.nm} loses ${cname(id)}.`)}
-    if(!n)applyOp(p,['lvl',op[1]||1],src);fixBig(p);revalidate(p)},
+    if(!n&&op[1]!==0)applyOp(p,['lvl',op[1]||1],src);fixBig(p);revalidate(p)},
   // a guest card for several monsters: one more from the hand, as long as the player likes
   guest(p,op,src){const cb=G.cb,ms=p.hand.filter(id=>cd(id).t==='monster');if(!cb||cb.stage==='run'||!ms.length)return;choose(p.i,'guest',ms.concat('That is enough'),{k:'guest',p:p.i,n:op[1],src},'Send in one more monster?')},
   bareOr(p,op,src){const t=p.race.concat(p.cls);if(!t.length)return applyOp(p,['lvl',op[1]||1],src);choose(p.i,'trait',t,{k:'trait',p:p.i},'Which race or class goes?')},
@@ -42,10 +42,10 @@ const bare=p=>!p.eq.some(e=>e.on&&cd(e.id).slot==='armor');
 const traitB=p=>rankSum(p,'b')+(isRace(p,'scale')&&bare(p)?2:0)+(dn('hat',p)&&p.eq.some(e=>e.on&&cd(e.id).slot==='head')?dn('hat',p):0)
   +(steedIds(p).length?hires(p).reduce((a,h)=>a+(h.st||0),0):0)+p.eq.reduce((a,e)=>a+(e.on&&cd(e.id).set&&!curseOff(p,e)?['head','armor','foot'].filter(z=>p.eq.some(x=>x.on&&cd(x.id).slot===z)).length:0),0);
 // cards on the hero beside races, classes and items: for the pictures of the table
-const heroCards=p=>[p.half,p.sup,p.jr].filter(x=>x!=null).concat((p.rank||[]).map(r=>r.id));
-function moreCheck(p,v,note){for(const r of p.rank||[]){note(r.id,'rank'+p.i);if(!p.race.includes(r.to)&&!p.cls.includes(r.to))v.push(`${p.nm}: ${cname(r.id)} belongs to nothing`)}const ks=(p.rank||[]).map(r=>cd(r.id).k);if(new Set(ks).size!==ks.length)v.push(`${p.nm} has the same booster twice`)}
+const heroCards=p=>[p.half,p.sup,p.jr].filter(x=>x!=null).concat((p.rank||[]).map(r=>r.id),(p.dc||[]).map(d=>d.id));
+function moreCheck(p,v,note){DKF.check(p,v,note);for(const r of p.rank||[]){note(r.id,'rank'+p.i);if(!p.race.includes(r.to)&&!p.cls.includes(r.to))v.push(`${p.nm}: ${cname(r.id)} belongs to nothing`)}const ks=(p.rank||[]).map(r=>cd(r.id).k).filter(k=>!['retro','diaper'].includes(DEF[k].dk));if(new Set(ks).size!==ks.length)v.push(`${p.nm} has the same booster twice`)}
 // ---- a boost of a boost pushes the way the boosts below it push ----
-const enhSum=ids=>{let b=0,tr=0;for(const id of ids){const c=cd(id);if(!c.up){b+=c.b||0;tr+=c.trb||0}}const s=Math.sign(b);if(s)for(const id of ids){const c=cd(id);if(c.up){b+=s*c.b;if(s>0)tr+=c.trb||0}}return {b,tr}};
+const enhSum=ids=>{let b=0,tr=0;const w=[];for(const id of ids){const c=cd(id);if(!c.up){b+=c.b||0;tr+=c.trb||0;w.push(Math.sign(c.b||0))}}const s=Math.sign(b);for(const id of ids){const c=cd(id);if(!c.up)continue;const d=G&&G.upd&&G.upd[id]||s;if(d&&w.includes(d)){b+=d*c.b;if(d>0||c.neg)tr+=d*(c.trb||0)}}return {b,tr}};
 const monEnh=m=>{const src=m.like!=null&&G.cb?G.cb.mons.find(x=>x.id===m.src):null;return m.enh.concat(src?src.enh:m.snap||[])};
 const upSign=m=>Math.sign(monEnh(m).reduce((a,id)=>a+(cd(id).up?0:cd(id).b||0),0));
 const enhB=(m,c)=>c.up?upSign(m)*c.b:c.b||0;

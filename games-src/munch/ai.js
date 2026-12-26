@@ -28,6 +28,7 @@ function aiGlue(o,r){const w=P(r.w);const c=mdef(runMon(r));const nasty=(c.bad||
 function aiPick(p,why,opts,cont){const worth=id=>id==='hand'?3:itemWorth(p,id)+cardValue(p,id)/3;
   switch(why){
   case 'p1':return P1.ai(p,opts,cont);
+  case 'dk':return DKF.ai(p,opts,cont);
   case 'fly':case 'again':return opts[aiRisk(p)?0:1];
   case 'rez':{const v=G.td.length?cardValue(p,G.td[G.td.length-1]):0;return opts[v>=9&&p.hand.length>1?1:0]}
   case 'share':return opts.slice().sort((a,b)=>cardValue(p,b)-cardValue(p,a))[0];
@@ -62,7 +63,7 @@ const aiSlip=p=>p.sk!=null?Math.max(0,60-p.sk)*1.25:p.lv==='easy'?22:0;
 const aiIdle=p=>p.sk!=null&&rnd(100)>=p.sk*1.5;   // a gentle rival often lets it be
 const aiHold=(p,o)=>p.sty==='schemer'&&o.lvl<R.WIN-2;
 function aiMove(s){const p=P(s),vm=validMoves(s).filter(m=>m.act!=='ask2');if(!vm.length)return null;const by=a=>vm.filter(m=>m.act===a);
-  if(aiSlip(p)&&rnd(100)<aiSlip(p)){const safe=vm.filter(m=>!['toss','give','pick','use','sell','drop','load','unload','askitem','pray'].includes(m.act)&&!(['berserk','turn','enthrall','backstab','arrow'].includes(m.act)&&!p.hand.includes(m.card))&&!(m.act==='play'&&cd(m.card).t==='curse'&&m.tgt===s)&&!(m.act==='play'&&m.tgt==='m'&&G.cb&&G.cb.who===s));if(safe.length)return safe[rnd(safe.length)]}
+  if(aiSlip(p)&&rnd(100)<aiSlip(p)){const safe=vm.filter(m=>!['toss','give','pick','use','sell','drop','load','unload','askitem','pray','pitch'].includes(m.act)&&!(['berserk','turn','enthrall','backstab','arrow'].includes(m.act)&&!p.hand.includes(m.card))&&!(m.act==='play'&&cd(m.card).t==='curse'&&m.tgt===s)&&!(m.act==='play'&&m.tgt==='m'&&G.cb&&G.cb.who===s));if(safe.length)return safe[rnd(safe.length)]}
   if(G.q)return aiAnswer(p,vm);
   {const x=!p.dead&&P1.aiMove(p,vm);if(x)return x}
   const ph=G.phase;
@@ -125,6 +126,7 @@ function aiFight(p,vm){const cb=G.cb;vm=vm.filter(m=>!['berserk','turn','enthral
   if(p.pet!=null&&cd(p.pet).lvl>=gap)return by('petuse').find(m=>m.tgt==='p');
   // a hireling the monster hates more than he is worth goes first
   const bye=by('drop').find(m=>m.card===p.hire);if(bye){const a=monStr(cb),h=p.hire,b=hireC(p).b||0;p.hire=null;const g=a-monStr(cb);p.hire=h;if(g>b&&gap<=g-b)return bye}
+  const pitch=by('pitch').filter(m=>cardValue(p,m.card)<6);if(pitch.length&&pitch.length>=gap)return pitch[0];
   const skip=by('skip');if(skip.length)return skip[0];const shoo=by('shoo');if(shoo.length)return shoo[0];
   const ghost=by('phantom').filter(m=>cd(m.card).lvl>=gap).sort((a,b)=>cd(a.card).lvl-cd(b.card).lvl);if(ghost.length)return ghost[0];
   const avail=boosts.reduce((a,m)=>a+(cd(m.card).b||0),0)+bers.length+turn.length*R.TURN_B;

@@ -143,11 +143,11 @@ const PAGES=[
   ['line','Four cards from your hand also open a new dungeon. You may leave an old one behind.']]},
  {id:'stacked',on:x('f'),title:'Stacked Decks',blocks:[
   ['line','Your deck holds a third of its doors, or half when another expansion is on. Which ones changes every game.'],
-  ['row',art('xf-three'),'More races and classes','Three at once with one card, any number with the rarest. One such card at a time. You may swap it for another.'],
-  ['row',art('xf-very'),'Boosts on boosts','Only on a monster that has a boost. A stronger one gets stronger, a weaker one weaker.'],
-  ['row',art('xf-bus'),'Several guests','Send in up to 2 or 3 monsters from your hand.'],
-  ['row',art('xf-twohands'),'Bigger cheats','They are cheat cards too. One adds 2 to the item. One also works in a fight.'],
-  ['row',art('xf-gifted'),'Gifted Child','The epic powers of your race and class, at any level. See [[epic1|races]] and [[epic2|classes]].']]},
+  ['row',art('xf-p-mutt'),'More races and classes','Three at once, or any number. One such card at a time. You may swap it for another.'],
+  ['row',art('xf-p-jaw'),'Boosts on boosts','Only on a monster that has a boost. It pushes that boost further, and its treasures with it.'],
+  ['row',art('xf-p-party'),'Several guests','Send in any number of monsters from your hand, or let every player add one.'],
+  ['row',art('xf-p-fib'),'Cheats','One cheat covers two items. Another counts all your items for one fight.'],
+  ['row',art('xf-p-rerun'),'Asked at the moment','The pendant, the coin and the rerun ask you when their time comes.']]},
  {id:'hooves',on:x('gi'),size:[88,88],title:'Centaurs, Scalefolk, titles',blocks:[
   ['row',art('centaur'),'Centaur','Any number of steeds, all at once. +1 to run away while you have none. Your race goes? You keep the best steed.'],
   ['row',art('scale'),'Scalefolk','No armor on: +2. Caught while running, once a fight: leave an item behind and get away.'],

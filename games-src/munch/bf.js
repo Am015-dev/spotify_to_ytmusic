@@ -4,11 +4,11 @@
 const BF={pick:null,drag:null,eat:0,snap:null,rev:null,kicking:false,fing:null,
   motion(){if(typeof ANIM!=='undefined'&&!ANIM)return false;if(/jsdom/i.test(navigator.userAgent||'')||typeof Element==='undefined'||typeof Element.prototype.animate!=='function')return false;try{return !matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return true}}};
 // where a move lands on the board: hero / fight sides / one monster / a rival / the door / the discard
-function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const inMine=cb&&(cb.who===me||cb.help===me);
+function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const inMine=cb&&(cb.who===me||cb.help===me);if(c&&c.dk){const z=DKF.zone(m,me);if(z)return z}
   switch(m.act){
     case 'equip':case 'unequip':case 'use':case 'cheat':return 'hero';
     case 'arrow':return m.tgt==='p'?'fh':'ms';case 'shadow':return 'p'+m.tgt;
-    case 'berserk':case 'turn':case 'flight':case 'phantom':return cb?'fh':'hero';
+    case 'berserk':case 'turn':case 'flight':case 'phantom':case 'pitch':return cb?'fh':'hero';
     case 'enthrall':return 'p'+m.tgt;
     case 'trouble':case 'resurrect':return 'door';
     case 'toss':case 'drop':return 'disc';
@@ -23,7 +23,7 @@ function bfZone(m,me){const c=m.card!=null?cd(m.card):null;const cb=G.cb;const i
   return null}
 // self-harm moves (curse yourself, boost your own monster) never glow; they stay in the card's details pop-up
 const bfHarm=m=>/yourself!|against yourself|helps a rival/.test(moveLabel(m));
-const BFSIDE=['lift','berserk','turn','flight','toss','drop'];
+const BFSIDE=['lift','pitch','berserk','turn','flight','toss','drop'];
 function bfMoves(me,id){if(me<0||!G||G.winner)return [];return cardMoves(me,id).filter(m=>m.act!=='sell'&&!bfHarm(m)).map(m=>({m,z:bfZone(m,me)})).filter(x=>x.z&&!(x.z[0]==='p'&&+x.z.slice(1)>=G.pl.length)).sort((a,b)=>BFSIDE.includes(a.m.act)-BFSIDE.includes(b.m.act))}
 function bfEls(z){const q=s=>[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length);   // only targets on screen (the readable layout hides the duplicate fight badges)
   if(z==='hero')return q('.bfbig,.mine .top,.mine .gear');if(z==='fh'){const me=viewSeat();const cb=G.cb;return q('.arena .score.hero'+(cb&&(cb.who===me||cb.help===me)?',.mine .top,.mine .gear':''))}if(z==='ms')return q('.arena .score.mons,.arena .row.mons .mon');

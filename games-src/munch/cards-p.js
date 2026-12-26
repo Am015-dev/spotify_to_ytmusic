@@ -198,8 +198,77 @@ l('l3','p-l4','A Kindness That Hurts','Go up a level. Or play it on a rival: the
 l('l9','p-l6','I Did That Too','Play when a rival wins a fight and goes up a level. So do you.',{sp:'credit'});
 for(const c of CARDS)if(c.x3==='b'&&!c.own)c.pub=2;
 })();
+// ---------- Stacked Decks (f), printed content. Facts and sources per card: content/x6.json; effects: decks.js ----------
+// New fields: dk = what the card does (decks.js); min2 = needs two races or classes; human3 = two races count as Human too; all = every player may add a monster;
+// two = a cheat for one or two items; neg = a boost of a boost that also takes treasures away; notr = boosts change no treasure; anyjoin = may join any fight; auto = goes on the table as soon as you get it.
+(function(){const {m,cu,l,o,i,c,bo,reg}=PSET('f');
+for(const q of CARDS)if(q.x3==='f'&&q.k!=='xf-jobs')q.own=1;
+DEF['xf-jobs'].n='Triple-Threat Resume';
+const S=short=>{const q=CARDS[CARDS.length-1];if(short)SHORTY[q.k]=short;return q};
+const dk=(deck,pic,ref,t,n,x,short,z)=>{reg(Object.assign({ref,pic,d:deck,t,sp:'dk',dk:ref.slice(2),n,x},z||{}));S(short)};
+const it=(pic,ref,n,slot,b,g,x,short,z)=>{i(pic,ref,n,slot,b,g,x,z);S(short)};
+// ---- treasures: one-shots and tricks ----
+dk('tr','undoring','p-pass','oneshot','Pass-The-Hex Pendant','When a curse hits you, move it to the player on your left or right. They may dodge it too. Use once.','Move a curse to a neighbour.',{g:300,cp:4,dk:'pass',when:'When a curse hits you: you are asked.'});
+dk('tr','penny','p-coin','oneshot','Finders Keepers Coin','When a curse makes a rival lose items, throw this away and take one of them. Use once.','Take an item a rival’s curse cost them.',{g:200,when:'When a rival loses an item to a curse: you are asked.'});
+dk('tr','loophole','p-fib','special','Double-Fisted Fibbing','Cheat: wear one or two items the rules forbid. Add the second later with Wear it. This card goes when both items are gone.','Cheat for one or two items.',{sp:'cheat',dk:'fib',two:1,cp:3});
+it('flipflops','p-shoes','Spare Shoe Trick','-',0,null,'Humans only. You may wear two pairs of footgear at once.','Humans: two pairs of footgear.',{req:'human',shoes:1});
+dk('tr','hextax','p-louder','special','One Louder','Play any time. Winning now needs level 11 (22 in the long game). The new level comes only from killing a monster.','Winning now needs one more level.',{dk:'louder',when:'Any time.'});
+dk('tr','fizz','p-gene','oneshot','Sanctified Gene Juice','Any time, also in a fight: take any Race card from the discards and play it at once. Use once.','Take a race from the discards and play it.',{g:900,dk:'gene',when:'Any time, when a race is in the discards.'});
+dk('tr','title','p-book','oneshot','Fat Book Of Jobs','Any time, also in a fight: take any Class card from the discards and play it at once. Use once.','Take a class from the discards and play it.',{g:900,dk:'book',when:'Any time, when a class is in the discards.'});
+dk('tr','gargantuan','p-brew','oneshot','Embiggening Brew','One hero in a fight gets +10. But if they lose they cannot run away: the Mishap happens. Use once.','+10 to a hero, who then cannot run.',{g:400,b:10,dk:'brew',when:'During any fight.'});
+dk('tr','loophole','p-stripper','oneshot','Buff Stripper Scroll','In a fight, take one or all boosts that make one monster stronger off it. The weakening ones stay. Use once.','Take a monster’s stronger boosts off.',{g:900,dk:'stripper',when:'During any fight with a boosted monster.'});
+it('porter','p-pocket','Bottomless Pants Pocket','-',0,1000,'You may hold 1 more card at the end of your turn.','Hold 1 more card.',{hl:1});
+it('l2','p-grandma','Auction Off Grandma','-',0,500,'No help in a fight. Sell it: 500 gold, half a level.','Worth 500 gold. No bonus.');
+dk('tr','l7','p-voucher','oneshot','Freebie Voucher','Outside a fight: swap it for any items in the discards worth 1,000 gold or less together. No gold value itself.','Take items worth 1,000 gold from discards.',{g:null,dk:'voucher',when:'Outside a fight.'});
+it('paste','p-glue','Superglued Belongings','-',0,null,'On the table at once. Items only some heroes may use are never lost to a curse or a Mishap.','Your limited items cannot be lost.',{auto:1,sticky:1,cp:3});
+it('jerkin','p-getup','Scandalously Skimpy Getup','-',3,600,'+3. Each time you change sex it rips, and its bonus goes up by 1.','+3. +1 more each sex change.',{rag:1});
+it('sousaphone','p-track','Personal Soundtrack','-',2,null,'Your own music follows you: +2, or +5 for a Bard. No gold value.','+2, or +5 for a Bard.',{tb:{k:'bard',b:5}});
+dk('tr','loophole','p-flam','special','All-Out Flimflam','In your fight, use all your items in play, whatever the rules say. After it, throw away each one you could not use without this.','All your items count, for one fight.',{dk:'flam',when:'In a fight you are in.'});
+o('lantern','p-double','Blow-Up Body Double',0,300,'You and your helper run away from all monsters, no dice. Use once.',{sp:'wall'});S('Get away from all monsters, no dice.');
+o('hugjuice','p-critters','Hungry Closet Critters',0,100,'Stops an effect from a shirt, a bookmark or another thing that is not a card. This game has none: sell it for 100 gold.',{sp:'nocard',when:'Never in this game: it can be sold or traded.'});S('Nothing to stop here. Sell it: 100 gold.');
+const bst=(pic,ref,n,att,b)=>{const w={headgear:'headgear',weapon:'weapon',footgear:'footgear',armor:'armor'}[att];it(pic,ref,'…'+n,'-',b,null,`Fix it to ${att==='armor'?'armor':w==='weapon'?'a weapon':w} with a bonus, for good: +${b} more. It goes where the item goes.`,`+${b} more for one ${w}.`,{att})};
+bst('water','p-breezy','Breezy','headgear',2);bst('shiv','p-tank','Tank-Poking','weapon',3);bst('sousaphone','p-ear','Eardrum-Bursting','weapon',3);bst('pile','p-bling','Blinged-Out','weapon',2);
+bst('moonsilver','p-stuffed','Extra Stuffed','armor',2);bst('paste','p-lemon','Lemon-Fresh','weapon',2);bst('flipflops','p-stiletto','Stiletto-Fitted','footgear',2);bst('toads','p-boingy','Boingy','headgear',3);
+bst('kneecaps','p-anvil','Anvil-Nosed','footgear',3);bst('gooey','p-nonstick','Nonstick','armor',3);bst('halberd','p-porcupine','Porcupine-Style','weapon',4);
+// ---- level cards ----
+const dig=(pic,ref,n)=>{l(pic,ref,n,'Go up a level. Or, outside a fight, throw it away instead and take any Race or Class card from the discards.',{dk:'dig'});S('A level, or a race or class from discards.')};
+dig('nerd','p-bribe','Bribe: Shiny Polyhedron');dig('l4','p-plothole','Plot Hole Ambush');dig('loophole','p-spoiler','Sneaky Spoiler Peek');dig('favor','p-career','Career Change, Alive');
+// ---- monsters ----
+m('horde','p-platoon','Plastic Platoon',1,1,'Footgear gives twice its bonus against them.','You step on them. Lose a level.',[['lvl',1]],{sp:'dkfoot'});S('Footgear counts twice.');
+m('balloons','p-menace','Grinning Yellow Menace',1,1,'+2 against men.','Smile and give each other player one card, from your hand or table, going right.',[['dksmile',1]],{vs:[{sex:'m',b:2}]});S('+2 against men.');
+m('hexsock','p-handdemon','Darned Hand Demon',1,1,'Nobody may play cards from their hand for or against it.','It punches you: discard 2 cards of your choice from your hand.',[['handpick',2]],{sp:'dknohand'});S('No cards from any hand.');
+m('hexmirror','p-flat','Flat Fake Fiend',1,1,'From your hand into any fight: turns one monster into this cutout. Boosts stay.','In your next fight you count as level 1.',[['dkflat']],{dk:'flat'});S('Turns another monster into level 1.');
+m('inferno','p-tube','Boob Tube Brute',10,3,'Each card you throw away from hand or table is +1 against it.','No race or class powers until your next turn ends.',[['dkdumb']],{sp:'dktube'});S('Throw cards away: +1 each.');
+m('horde','p-stink','Mystery Stink',1,1,'They blame you: nobody helps in this fight.','You hold your nose. Lose your headgear.',[['item','headW']],{sp:'nohelp'});S('Nobody helps.');
+m('hexsock','p-sock','Sentient Sock Mountain',1,1,'Undead. +2 against women.','Your socks join the heap. Lose your footgear.',[['item','footW']],{undead:true,vs:[{sex:'f',b:2}]});S('Undead. +2 against women.');
+m('stompy','p-stompers','Muddy Mystery Stompers',1,1,'Boosts on it count twice. They change no treasure.','A level 1 monster tramples you. You are dead.',[['death']],{sp:'dblenh',notr:1});S('Boosts count twice.');
+m('snackstick','p-side','Side Order Horror',10,3,'May join any fight from your hand. Would they like a side of it?','It leaps into your mouth. Lose your armor.',[['item','armorW']],{anyjoin:1});S('Joins any fight from a hand.');
+m('pitchman','p-shopkeeper','Pushy Shopkeeper',10,3,'Kill it and roll a die: that many treasures.','Lose items from hand or table worth 1,000 gold or more.',[['dkgold',1000]],{sp:'dicetr'});S('Treasures: roll a die.');
+m('ficus','p-scrawl','Rude Wall Scrawl',1,1,'No item in your hands works against it.','Your sex changes, with -5 in your next fight.',[['sex']],{sp:'noweap'});S('Hand items do nothing.');
+// ---- monster boosts ----
+const boost=(pic,ref,n,b,trb,z)=>{const d=Math.abs(trb),t=`${d} ${trb>0?'more':'less'} treasure${d>1?'s':''}${trb<0?' (never below 1)':''}`;bo(pic,'p-'+ref,n,b,trb,`${b>0?'+':''}${b} to a monster. If it is beaten, ${t}.`,z);S(`${b>0?'+':''}${b} to a monster, ${d} ${trb>0?'more':'less'} treasure.`)};
+boost('sandwich','fondue','Smothered In Fondue',5,1);boost('hexrust','tin','Tin-Plated',10,2);boost('fizz','tipsy','Tipsy',-5,-1);boost('blazing','ticking','Ticking',10,2);boost('slurper','shaggy','Shaggy',5,1);
+boost('sandwich','jumbo','Jumbo Family Pack',5,1);boost('garlic','flu','Flu-Ridden',-5,-1);boost('courage','gym','Gym-Pumped',5,1);boost('dread','grumpy','Extra Grumpy',5,1);boost('vanish','tiptoe','Tiptoeing',10,2);boost('mites','gummy','Gummy',-5,-1);boost('pile','limited','Limited Edition',10,2);
+const again=(pic,ref,n,b,trb)=>{bo(pic,'p-'+ref,n,b,trb,`On a boost on a monster: ${b} more the same way, and ${trb} treasure${trb>1?'s':''} more (stronger) or less (weaker, never below 1).`,{up:1,neg:1});S(`Adds ${b} to a boost, ${trb} treasure its way.`)};
+again('primordial','jaw','Jaw-Droppingly',5,1);again('gargantuan','outrage','Outrageously',5,1);again('furious','flabber','Flabbergastingly',10,2);again('pile','stomach','Stomach-Turningly',5,1);again('l4','brain','Brain-Meltingly',10,2);again('troll','prepost','Preposterously',10,2);
+bo('gnawers','p-beyond','Back From Beyond',5,2,'+5 to a monster that is not undead yet. Now it is. If it is beaten, 2 more treasures.',{und:1,live:1,cp:3});S('+5, undead now. 2 more treasures.');
+// ---- curses ----
+cu('hexmirror','p-surprise','Mirror Surprise','Your sex changes. You get -5 in your next fight. After that there is no penalty, but the change stays.',[['sex']]);S('Sex changes. -5 next fight.');
+cu('loophole','p-lawyer','Rules Lawyer','All your cheat cards go. The items stay with you, unused if not allowed. Extra Big items must go.',[['dknocheat']]);S('Your cheat cards go.');
+// ---- other doors ----
+dk('door','hexmirror','p-kitten','special','Smitten Kitten Syndrome','Fight with exactly one monster: it ends. One-shots go back. Its treasures are dealt face up, from the player whose turn it is.','One monster: fight over, treasure shared.',{dk:'kitten',when:'During a fight with exactly one monster.'});
+dk('door','hexrace','p-rerun','special','Straight To Rerun','Right after a fight: the monsters come back, with their boosts. The heroes who survived must fight again.','A fight starts all over again.',{dk:'rerun',when:'Right after any fight: you are asked.'});
+c('door','horde','p-pileon','wander','Everybody Pile On','Send a monster from your hand into a fight. Then every player may add one too.',{all:1,cp:2});S('A monster joins, then everyone may add one.');
+c('door','uninvited','p-party','wander','Monster Party Crash','Send any number of monsters from your hand into a fight.',{many:99,cp:2});S('Send any monsters into a fight.');
+c('door','hexrace','p-grab','half','Grab Bag Ancestry','Any number of races, while you have two or more. Play it with a second race in hand. Fewer than two races: it goes.',{cap:99,min2:1});S('Any number of races, two or more.');
+c('door','mixed','p-mutt','half','Triple Mutt','Three races at once. With two you also count as Human. With one: all its perks, none of its drawbacks.',{cap:3,human3:1,cp:3});S('Three races. With one: only its perks.');
+c('door','title','p-everyjob','super','Every Job At Once','Any number of classes, while you have two or more. Play it with a second class in hand. Fewer than two classes: it goes.',{cap:99,min2:1});S('Any number of classes, two or more.');
+dk('door','nerd','p-diaper','special','Legend in Diapers','On a race or class of yours: its epic powers at any level, gone with it. Or, with no race, on you: the epic Human powers.','Epic powers of one race or class, at any level.',{dk:'diaper',cp:3,when:'On your own turn, outside a fight.'});
+dk('door','loophole','p-retro','special','Retro Rulebook','On your turn, play a race from your hand as a class, or a class as a race. It counts as that kind. This goes when it goes.','A race as a class, or the other way.',{dk:'retro',cp:3,when:'On your own turn, outside a fight, with a race or class in hand.'});
+for(const q of CARDS)if(q.x3==='f'&&!q.own)q.pub=2;
+})();
 // ---------- only printed cards in the game (owner, 26 Dec: nothing made up, else the balance is ruined) ----------
 // Of these expansions hardly any printed card is public: ours were made up. They are no longer offered; the cards stay in the code so that an old saved game still opens.
-const XOUT=EXPS.filter(e=>!'ab'.includes(e.k));for(const e of XOUT)EXPS.splice(EXPS.indexOf(e),1);
+const XOUT=EXPS.filter(e=>!'abf'.includes(e.k));for(const e of XOUT)EXPS.splice(EXPS.indexOf(e),1);
 // a choice of expansions from outside (saved on this device, the host of an online game): only what is still offered
 const exClean=o=>{for(const k in o)if(k!=='ep'&&!EXPS.some(e=>e.k===k))delete o[k];return o};
