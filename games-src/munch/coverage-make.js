@@ -1,7 +1,7 @@
 // node coverage-make.js  -> coverage.json (then: python3 ../scripts/coverage.py)
 // Counts "ours" from the card files: a card counts only when it carries pub:2 (published function AND numbers). Published numbers: card lists and card pictures, read 22 Dec.
 const fs=require('fs'),vm=require('vm');const c=vm.createContext({console});
-vm.runInContext(['cards.js','cards-x.js','cards-y.js','cards-f.js','cards-g.js','cards-h.js','cards-i.js'].filter(f=>fs.existsSync(__dirname+'/'+f)).map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';globalThis.Q={CARDS,DUNS,XCOPY,DEF}',c);const {CARDS,DUNS,XCOPY,DEF}=c.Q;
+vm.runInContext(['cards.js','cards-x.js','cards-y.js','cards-f.js','cards-g.js','cards-h.js','cards-i.js','cards-p.js'].filter(f=>fs.existsSync(__dirname+'/'+f)).map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n')+';globalThis.Q={CARDS,DUNS,XCOPY,DEF}',c);const {CARDS,DUNS,XCOPY,DEF}=c.Q;
 const n=f=>CARDS.filter(f).reduce((a,x)=>a+x.cp,0);
 const kind=x=>x.up?'up':x.sp==='wander'?'guest':x.sp==='half'||x.sp==='super'?'dual':x.sp==='junior'?'junior':x.sp==='rank'?'rank':x.sp==='cheat'?'cheat':x.x3>='f'&&x.d==='tr'&&!x.att&&!x.gear&&x.t!=='level'?'loot':x.blank?'blank':x.steed?'steed':x.t==='race'||x.t==='class'?'trait':x.sp==='hire'?'hire':(x.att&&!x.over)||x.gear?'boost':x.t==='special'?(x.d==='door'?'door':'treasure'):x.t;
 const row=(what,published,ours,source,note)=>{const r={what,published,ours,state:ours===published?'in':'ours',source};if(r.state!=='in')r.note=note||'the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one';return r};

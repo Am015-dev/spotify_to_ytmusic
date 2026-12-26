@@ -4,18 +4,20 @@ const BX=(function(){
   let el=null,box='base',kind='all',big=null,list=true,from=null;
   const KIND=[['all','All'],['monster','Monsters'],['curse','Curses'],['who','Races and classes'],['gear','Gear'],['shot','One-shots'],['more','Other cards'],['dun','Dungeons']];
   const kindOf=c=>c.t==='monster'?'monster':c.t==='curse'?'curse':c.t==='race'||c.t==='class'?'who':c.t==='item'?'gear':c.t==='oneshot'||c.t==='level'?'shot':'more';
-  const cards=k=>CARDS.filter(c=>k==='base'?!c.x3:c.x3===k),copies=c=>c.cp||1;
+  const cards=k=>CARDS.filter(c=>k==='own'?c.own:k==='base'?!c.x3:c.x3===k&&!c.own),copies=c=>c.cp||1;
   const duns=k=>k==='base'?[]:DUNS.filter(d=>(d.box||'e')===k&&d.only!=='short');
   const again=k=>{const m={};(XCOPY[k]||[]).forEach(q=>{const n=Array.isArray(q)?q[0]:q;m[n]=(m[n]||0)+1});return Object.entries(m)};
   const total=k=>cards(k).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).length;
   const BOOK={base:168,a:112,b:112,c:112,d:112,e:36,f:112,g:112,h:36,i:112};   // the number of cards in the published box; the page counts ours against it
-  const of=k=>`${total(k)} of ${BOOK[k]} cards`;
-  const name=k=>k==='base'?'Base box':EXPS.find(e=>e.k===k).n;
+  // as printed: kind, numbers and effect are the published ones (pub:2, and the copies of base cards). The rest of a box is our own design, and the page says so.
+  const printed=k=>k==='base'?total(k):cards(k).filter(c=>c.pub===2).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).filter(d=>d.pub===2).length;
+  const of=k=>{if(k==='own')return `${total(k)} cards`;const p=printed(k),r=total(k)-p;return `${p} of ${BOOK[k]} cards as printed${r?`, ${r} of our own`:''}`};
+  const name=k=>k==='base'?'Base box':k==='own'?'Our own extras':EXPS.find(e=>e.k===k).n;
   // cardHTML reads its card from the running game: lend it a table with this one card
   function face(c,o){const g=G;try{G=Object.assign({},g||{},{C:{0:c.k}});return cardHTML(0,Object.assign({notitle:1},o||{})).replace(' data-card="0"',` data-bx="${esc(c.k)}"`)}finally{G=g}}
   const n=()=>EXPS.filter(e=>DEFEX[e.k]).length;
   const sum=()=>n()?`Base box + ${n()} expansion${n()>1?'s':''}`:'Base box only';
-  function row(k){const e=k==='base'?null:EXPS.find(x=>x.k===k),on=!e||DEFEX[k];
+  function row(k){const e=k==='base'?null:k==='own'?{k,n:name(k),d:'Cards we made up ourselves. They join the expansion they were made for.'}:EXPS.find(x=>x.k===k),on=!e||DEFEX[k];
     return `<div class="bxr x-${k}${on?' on':''}${box===k?' cur':''}"><button class="bxn" data-bxbox="${k}" aria-label="See the cards: ${esc(name(k))}"><b>${esc(name(k))}</b><span>${esc(e?e.d:'The whole game. Always on the table.')}</span><em>${of(k)}. See them ›</em></button>${e?`<button class="exr bxsw x-${k}${on?' on':''}" role="switch" aria-checked="${!!on}" data-bxsw="${k}" aria-label="Play with ${esc(e.n)}"><span class="sw" aria-hidden="true"></span></button>`:'<span class="bxin">always in</span>'}</div>`}
   function grid(){const cs=cards(box),ds=duns(box),ks=KIND.filter(([k])=>k==='all'||(k==='dun'?ds.length:cs.some(c=>kindOf(c)===k)));if(!ks.some(([k])=>k===kind))kind='all';
     const num=k=>k==='all'?total(box)-(XCOPY[box]||[]).length:k==='dun'?ds.length:cs.filter(c=>kindOf(c)===k).reduce((s,c)=>s+copies(c),0);
@@ -27,9 +29,9 @@ const BX=(function(){
   function draw(keep){if(!el)return;const g=el.querySelector('.bxcards'),y=keep&&g?g.scrollTop:0,l=el.querySelector('.bxlist'),ly=l?l.scrollTop:0,on=box==='base'||DEFEX[box];
     el.className=list?'list':'cards';
     el.innerHTML=emo(`<header><button class="bxb" data-bxback aria-label="Back">‹ Back</button><b>${list?'Boxes and cards':esc(name(box))}</b><span class="bxs" role="status">${sum()}</span>${G?'':'<button class="bxp" data-bxplay>Play</button>'}</header>
-      <div class="bxlist"><div class="bxq"><button data-bxall="base">Base box only</button><button data-bxall="on">All expansions</button></div>${G?'<p class="bxnote">Your choice counts from the next game.</p>':''}${['base'].concat(EXPS.map(e=>e.k)).map(row).join('')}</div>
+      <div class="bxlist"><div class="bxq"><button data-bxall="base">Base box only</button><button data-bxall="on">All expansions</button></div>${G?'<p class="bxnote">Your choice counts from the next game.</p>':''}${['base'].concat(EXPS.map(e=>e.k),CARDS.some(c=>c.own)?'own':[]).map(row).join('')}</div>
       <div class="bxcards"><div class="bxh"><div><h2>${esc(name(box))}</h2><p>${of(box)}${box==='base'?', always on the table':on?', in the game':', not in the game'}</p></div>${box==='base'?'':`<button class="bxuse${on?' on':''}" data-bxsw="${box}">${on?'Leave it out':'Play with it'}</button>`}</div>${grid()}</div>
-      ${big?`<div class="bxbig" role="dialog" aria-modal="true" aria-label="${esc(DEF[big].n)}"><div class="zoom"><div class="zgrid">${face(DEF[big])}<div>${infoHTML(DEF[big])}<p class="bxfrom">From: ${esc(name(DEF[big].x3||'base'))}</p><button class="bxb" data-bxclose>Close</button></div></div></div></div>`:''}`);
+      ${big?`<div class="bxbig" role="dialog" aria-modal="true" aria-label="${esc(DEF[big].n)}"><div class="zoom"><div class="zgrid">${face(DEF[big])}<div>${infoHTML(DEF[big])}<p class="bxfrom">From: ${esc(name(DEF[big].own?'own':DEF[big].x3||'base'))}</p><button class="bxb" data-bxclose>Close</button></div></div></div></div>`:''}`);
     const g2=el.querySelector('.bxcards');if(g2)g2.scrollTop=y;el.querySelector('.bxlist').scrollTop=ly}
   const save=()=>{try{localStorage.setItem('dkd_ex2',JSON.stringify(DEFEX))}catch(e){}UI.exNote=''};
   function close(){if(!el)return;el.remove();el=null;big=null;render();if(from&&from.isConnected)from.focus()}
@@ -45,5 +47,5 @@ const BX=(function(){
     ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();const b=el.querySelector('.bxb');if(b)b.focus()}
   document.addEventListener('keydown',e=>{if(!el||e.key!=='Escape')return;e.stopImmediatePropagation();if(big){big=null;draw(1)}else close()},true);
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
-  return {open,close,sum,isOpen:()=>!!el,total,BOOK};
+  return {open,close,sum,isOpen:()=>!!el,total,printed,BOOK};
 })();

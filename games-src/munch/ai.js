@@ -27,6 +27,7 @@ function aiGlue(o,r){const w=P(r.w);const c=mdef(runMon(r));const nasty=(c.bad||
 // a choice the rules hand to this seat
 function aiPick(p,why,opts,cont){const worth=id=>id==='hand'?3:itemWorth(p,id)+cardValue(p,id)/3;
   switch(why){
+  case 'p1':return P1.ai(p,opts,cont);
   case 'fly':case 'again':return opts[aiRisk(p)?0:1];
   case 'rez':{const v=G.td.length?cardValue(p,G.td[G.td.length-1]):0;return opts[v>=9&&p.hand.length>1?1:0]}
   case 'share':return opts.slice().sort((a,b)=>cardValue(p,b)-cardValue(p,a))[0];
@@ -63,6 +64,7 @@ const aiHold=(p,o)=>p.sty==='schemer'&&o.lvl<R.WIN-2;
 function aiMove(s){const p=P(s),vm=validMoves(s).filter(m=>m.act!=='ask2');if(!vm.length)return null;const by=a=>vm.filter(m=>m.act===a);
   if(aiSlip(p)&&rnd(100)<aiSlip(p)){const safe=vm.filter(m=>!['toss','give','pick','use','sell','drop','load','unload','askitem','pray'].includes(m.act)&&!(['berserk','turn','enthrall','backstab','arrow'].includes(m.act)&&!p.hand.includes(m.card))&&!(m.act==='play'&&cd(m.card).t==='curse'&&m.tgt===s)&&!(m.act==='play'&&m.tgt==='m'&&G.cb&&G.cb.who===s));if(safe.length)return safe[rnd(safe.length)]}
   if(G.q)return aiAnswer(p,vm);
+  {const x=!p.dead&&P1.aiMove(p,vm);if(x)return x}
   const ph=G.phase;
   if(ph==='setup'||ph==='main'||ph==='after'||ph==='post'){const m=aiCalm(p,vm);if(m)return m;
     if(ph==='setup')return by('ready')[0];

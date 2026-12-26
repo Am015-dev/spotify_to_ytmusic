@@ -1,0 +1,976 @@
+{
+ "box": "x1",
+ "printed": 112,
+ "public": 109,
+ "not_public": "3 cards of a later printing: older lists show 4 blank cards there. One of the 4 is known.",
+ "copies_of_base": 15,
+ "cards": [
+  {
+   "key": "xa-p-hats",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 7,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-parade",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 7,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-palm",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 5,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-trio",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 7,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-spore",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 5,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-judge",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 17,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-ptero",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 11,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-rats",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 5,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-clowns",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 9,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-cute",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 9,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-nuts",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 3,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-jabber",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 17,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-frost",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 15,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-teddy",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 5,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-suit",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 11,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-demon",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 15,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-pinata",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 3,
+    "tr": 0,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-lust",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 13,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-skunk",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 9,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-germ",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 3,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-turtle",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 3,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-shade",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 11,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-snot",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 13,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-santa",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 9,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-homebrew",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 7,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-long",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 13,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-hydra",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 15,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-family",
+   "kind": "enhancer",
+   "is": {
+    "cp": 1,
+    "b": 10
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-asleep",
+   "kind": "enhancer",
+   "is": {
+    "cp": 1,
+    "b": -5
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-risen",
+   "kind": "enhancer",
+   "is": {
+    "cp": 1,
+    "b": 5
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-friendly",
+   "kind": "enhancer",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-dead",
+   "kind": "special",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-broke",
+   "kind": "special",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-mommy",
+   "kind": "enhancer",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-feet",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-smell",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-spooked",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-thingy",
+   "kind": "curse",
+   "is": {
+    "cp": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-tin",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-giving",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-big",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-small",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-newrules",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-hands",
+   "kind": "curse",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-swapdeck",
+   "kind": "special",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-map",
+   "kind": "special",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-erase",
+   "kind": "special",
+   "is": {
+    "cp": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-arms",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 500,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-fork",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 400,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-mallet",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 1200,
+    "b": 4
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-return",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 100,
+    "b": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-dragon",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 600,
+    "b": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-beard",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 100,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-pet",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 400,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-orcsword",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 600,
+    "b": 4
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-mirrors",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 600,
+    "b": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-lamp",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 400,
+    "b": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-roller",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 400,
+    "b": 4
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-rain",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 100,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-teeth",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 200,
+    "b": 1
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-siege",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 700,
+    "b": 4
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-skull",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 400,
+    "b": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-slug",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 800,
+    "b": 5
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-pants",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 600,
+    "b": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-almost",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 800,
+    "b": 4
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-foil",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 800,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-tweezers",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 400,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-axe",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 800,
+    "b": 5
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-book",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 400,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-doom",
+   "kind": "item_enhancer",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 2
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-caltrops",
+   "kind": "equipment",
+   "is": {
+    "cp": 1,
+    "g": 200,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-panic",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 300,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-doubt",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 1000,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-up",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 300,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-druid",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 100,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-lemming",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 100,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-lace",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 3
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-oil",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 300,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-itch",
+   "kind": "one_shot",
+   "is": {
+    "cp": 1,
+    "g": 200,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-horse",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-garage",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-l1",
+   "kind": "go_up_level",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-l2",
+   "kind": "go_up_level",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-l3",
+   "kind": "go_up_level",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-l4",
+   "kind": "go_up_level",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-l5",
+   "kind": "go_up_level",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-l6",
+   "kind": "go_up_level",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-p-l7",
+   "kind": "go_up_level",
+   "is": {
+    "cp": 1,
+    "g": 0,
+    "b": 0
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xa-orc",
+   "kind": "race",
+   "is": {
+    "cp": 4
+   },
+   "source": "fan list, corrected against the printed cards; effect also in a second list",
+   "public": "yes"
+  }
+ ]
+}
