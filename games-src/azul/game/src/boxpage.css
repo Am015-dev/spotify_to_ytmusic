@@ -1,0 +1,7 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this courtyard */
+#gxBoxes{--bx-bg:#fdf6e6;--bx-ink:#2a1608;--bx-soft:#5a4330;--bx-line:#6e4a26;--bx-rule:#dcc79a;--bx-sheet:#fffaf0;--bx-off:#f1e6c9;--bx-hover:#fff0c2;--bx-acc:#e0a53a;--bx-accink:#2a1608;--bx-link:#a83c18;--bx-head:#23407a;--bx-headink:#fff6dc;--bx-pic:#eadcba;--bx-font:var(--ff,system-ui,sans-serif);user-select:text}
+#gxBoxes .bpf{box-sizing:border-box}
+#gxBoxes .sgface{display:block;width:100%;height:170px}#gxBoxes .sgface>svg{display:block;width:100%;height:100%}
+#gxBoxes .bpbig .sgface{height:min(230px,34vh)}
+#gxBoxes#gxBoxes :is(.bpt em,.bps,.bpin){font-size:16px}
+@media (max-width:899px){#gxBoxes .bpc .sgface{height:104px}#gxBoxes .bpbig .sgface{height:min(230px,34vh)}}

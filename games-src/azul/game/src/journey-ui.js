@@ -41,7 +41,7 @@ function titleHtml(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}c
    ${sv?`<button type="button" class="jy-b go bigb" data-ui="continue">Continue ${sv.jy?'stop '+(sv.jy.i+1):'your game'}</button>`:''}
    <div class="jy-two"><button type="button" class="jy-b lg${sv?'':' go bigb'}" data-ui="start"><b>Play</b><span>${o.np===2?'Against '+fn(rivals()[0]||'tamsin'):o.np+' players'}, ${lv}, ${(n=>n?n+' extra'+(n>1?'s':''):'base box')(exNames(o.ex).length)}</span></button><button type="button" class="jy-b" data-jy="quick">Change</button></div>
    <button type="button" class="jy-b lg" data-ui="journey"><b>Journey</b><span>${nx<0?'The sun is set. Play any stop again':nx===0?'Build the great sun, in 24 games':`Stop ${nx+1} of ${N}: ${J.stops[nx].name}`}</span></button>
-   <button type="button" class="jy-b" data-a="tutorial">Practise one rule</button></div>`}
+   <div class="jy-go2"><button type="button" class="jy-b" data-a="tutorial">Practise one rule</button><button type="button" class="jy-b" data-a="boxes">Boxes and cards</button></div></div>`}
 const EXNAME={odd:'Odd kilns',gold:'Gold kilns',mix:'Mixed kiln',big:'Big kiln'},GLASSNAME={x2:'Glass doubling',bonus:'Glass bonus'};
 // the extras of a player's ex: prism, one special kiln, a glass board (the unmarked wall is part of the base box)
 const exNames=ex=>[ex.prism&&'Prism tiles',ex.kilns&&EXNAME[ex.kilns],GLASSNAME[ex.glass]].filter(Boolean);
