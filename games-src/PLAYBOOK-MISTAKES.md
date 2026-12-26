@@ -232,7 +232,7 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     Chapter 2 and this rule together: "First game" may be staged and shortened, it says so ("learn while you play", stage 2 of 4); "Play" beside it is
     always the full real game, visible from the first visit, and the lit button once the first game is done. Journey, story and quick modes never sit behind the word Play.
     Suite check of 22 Dec: REVIEWS/suite-22dec/PLAY-STARTS.md, 9 of 31 games failed. A game that fails it is not at gate A, whatever its row in chapter 7 says.
-3.5d **The board and the cards are the rules.** Own names, own pictures, own words; never an own geography, own card functions or own abilities where published ones exist. "By design" and
+3.5d **The board and the cards are the rules.** Owner, 26 Dec: "It's fine for design our own cards but not for the content (rephrasing also fine so the action is identical)": kind, cost, points, copies and effect of every card equal the printed one; what is not public is named as missing, never invented and counted (Hollowbough, Wildhaven and Doorkick Dungeon broke this until 26 Dec; brief: briefs/same-content.md). Own names, own pictures, own words; never an own geography, own card functions or own abilities where published ones exist. "By design" and
     "same structure" are not "same". The first two lines of every rules table: does the board have the published places and connections; do the cards do what the published ones do, counted.
 3.6 Undo until something hidden is revealed or dice are rolled.
 3.7 The rival plays to win, and I can see why its move was good.
