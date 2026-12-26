@@ -2680,6 +2680,36 @@ html.ph-p .gx-dock[data-card="pop"].gx-dock #pcx{top:calc(var(--sat,0px) + var(-
 .dlg.start details.custom:not([open])>:not(summary){display:none}
 html body #dr-menu.gx-drawer.gx-drawer .gx-drawer-head{padding-left:calc(var(--pad) + 22px)}   /* the page name stands over the words on the buttons */
 
+
+/* ---- Boxes and cards (boxpage.js): the boxes left, their cards right; on the phone one after the other ---- */
+#ccBoxes{position:fixed;inset:0;z-index:2147480500;display:grid;grid-template:auto minmax(0,1fr)/430px minmax(0,1fr);background:var(--cream);color:var(--ink0);color-scheme:light;font:400 var(--t3)/1.4 var(--gx-body)}
+#ccBoxes :is(h2,h3,p,b,em,i,strong){margin:0;font-family:var(--gx-body);font-style:normal;letter-spacing:0;text-transform:none;text-shadow:none;-webkit-text-stroke:0;color:inherit}
+#ccBoxes button{font-family:var(--gx-body);cursor:pointer}#ccBoxes button:focus-visible{outline:3px solid #1b63c9;outline-offset:2px}
+#ccBoxes>header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:calc(8px + var(--sat,0px)) 20px 8px;background:var(--sun);border-bottom:3px solid var(--ink0)}
+#ccBoxes>header h2{font-size:var(--t1);line-height:1.15}#ccBoxes .bpsum{flex:1;text-align:right}
+.bplist,.bpcards{overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(24px + var(--sab,0px))}
+.bplist{display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;border-right:3px solid var(--ink0)}.bpq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bpq .pb{text-align:center}
+.bpr{display:grid;grid-template-columns:minmax(0,1fr) 78px;border:2px solid var(--ink0);border-radius:12px;background:#efe6cf;overflow:hidden}.bpr.on{background:var(--sheet)}.bpr.cur{box-shadow:0 0 0 3px var(--sun),0 0 0 5px var(--ink0)}
+#ccBoxes .bpo{display:block;border:0;background:none;color:inherit;text-align:left;padding:10px 14px;font-size:var(--t4);line-height:1.35}.bpo :is(b,span,em){display:block}#ccBoxes .bpo b{font-size:20px}#ccBoxes .bpo em{font-weight:700;color:#8a2f0c}
+#ccBoxes .bps{display:grid;place-content:center;justify-items:center;gap:4px;border:0;border-left:1px solid var(--rule);background:none;color:inherit;padding:0;font-size:15px;font-weight:700}
+.bps i{display:block;box-sizing:border-box;width:50px;height:28px;border:2px solid var(--ink0);border-radius:14px;background:#cfc4a8;position:relative}.bps i::after{content:'';position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--ink0)}.bps[aria-checked=true] i{background:var(--sun)}.bps[aria-checked=true] i::after{left:auto;right:2px}
+.bpin{align-self:center;text-align:center;font-weight:700;font-size:15px}
+.bph{display:flex;align-items:center;justify-content:space-between;gap:16px}#ccBoxes .bph h2{font-size:var(--t1)}#ccBoxes .bpcards h3{font-size:var(--t2);margin:24px 0 10px}
+.bpk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#ccBoxes .bpk button{min-height:44px;padding:4px 16px;border:2px solid var(--ink0);border-radius:22px;background:var(--sheet);color:var(--ink0);font-size:var(--t4);font-weight:700}#ccBoxes .bpk button[aria-pressed=true]{background:var(--sun)}#ccBoxes .bpk i{font-weight:400}
+.bpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#ccBoxes .bpc{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid var(--ink0);border-radius:12px;background:var(--sheet);color:inherit;text-align:left;font-size:var(--t4);line-height:1.4}
+#ccBoxes .bpc:hover{background:#ffe9b0}.bpp{display:grid;place-items:center;width:100%;aspect-ratio:360/220;overflow:hidden;border-bottom:2px solid var(--ink0);border-radius:10px 10px 0 0;background:#dfeaf2}.bpp .cpic{display:block;width:100%;height:100%;object-fit:cover}.bpp :is(svg,img):not(.cpic){width:auto;height:86%;max-width:90%;object-fit:contain}
+.bpn{background:#6b2fa0}#ccBoxes .bpn i{font-weight:700;font-size:72px;line-height:1;color:#fff}
+.bpt{display:grid;gap:4px;align-content:start;padding:10px 14px 14px}#ccBoxes .bpt b{font-size:20px;line-height:1.2}#ccBoxes .bpt em{color:var(--soft);font-size:15px}
+.bpx{position:absolute;right:8px;top:8px;padding:2px 10px;border:2px solid var(--ink0);border-radius:14px;background:var(--sun);font-weight:700;font-size:15px}
+.bpm{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.bpm>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px;border:2px solid var(--ink0);border-left:8px solid var(--mc);border-radius:12px;background:var(--sheet);font-size:var(--t4)}.bpm :is(img,svg){width:84px;height:84px;object-fit:contain}.bpm span span,.bpm b{display:block}#ccBoxes .bpm b{font-size:20px}
+.bpbig{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(16,8,32,.75)}.bpbig>div{box-sizing:border-box;width:min(520px,100%);max-height:100%;overflow-y:auto;border:3px solid var(--ink0);border-radius:16px;background:var(--cream);padding-bottom:18px}.bpbig .bpp{border-radius:0}#ccBoxes .bpbig .bpt b{font-size:28px}#ccBoxes .bpbig .bpt em{font-size:var(--t4)}#ccBoxes .bpbig p,.bpbig .bpt{padding:0 20px;margin-top:12px}#ccBoxes .bpbig .pb{display:block;width:calc(100% - 40px);margin:16px 20px 0;text-align:center}
+@media (max-width:899px){#ccBoxes{grid-template-columns:minmax(0,1fr)}#ccBoxes.list .bpcards,#ccBoxes.cards .bplist{display:none}#ccBoxes>header{gap:10px;padding-inline:10px}#ccBoxes>header h2{flex:1}#ccBoxes .bpsum,#ccBoxes .bph h2{display:none}.bplist,.bpcards{border:0;padding-inline:14px}
+ .bpk{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:0 14px 4px}#ccBoxes .bpk button{flex:none}.bpm{grid-template-columns:minmax(0,1fr)}
+ .bpg{grid-template-columns:minmax(0,1fr);gap:10px}#ccBoxes .bpc{display:grid;grid-template-columns:116px minmax(0,1fr)}.bpc>.bpt:first-child{grid-column:1/-1}.bpc .bpp{aspect-ratio:auto;height:100%;min-height:92px;border:0;border-right:2px solid var(--ink0);border-radius:10px 0 0 10px}.bpc .bpx{right:auto;left:6px;top:6px}}
+#ccBoxes#ccBoxes :is(h2,h3){font-family:var(--gx-body)!important;font-weight:700;color:var(--ink0)!important}#ccBoxes#ccBoxes .bpsum{color:var(--ink0)!important}
+html body .dlg.start .bxacts{margin:10px 0 .5rem}
+
 </style>
 <script>
 // ===== phone mode switch (runs in <head>, before the first paint) =====
@@ -2924,6 +2954,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   <div id="menuwrap" class="pn-menu">
     <button class="pb go" data-gx="close"><b>Continue</b><small>Back to the table</small></button>
     <button class="pb" data-gx="dr-rules"><b>Rules</b><small>How to win, the dice, your turn</small></button>
+    <button class="pb" data-a="boxes"><b>Boxes and cards</b><small>Every card, expansion by expansion</small></button>
     <button class="pb" data-lessons="1"><b>Lessons</b><small>Ten short ones, one rule each</small></button>
     <button class="pb" data-gx="dr-settings"><b>Settings</b><small>Speed, hints, sound, picture</small></button>
     <button class="pb" data-restart="1"><b>New game</b><small>Same rules, same rivals</small></button>
@@ -3655,6 +3686,16 @@ const MONS=[
     checks: [
       { kind: 'fn', name: 'tremor twist active', fn: function () { return (G && G.twist && G.twist.id === 'quake' && G.twist.every === 2) || 'twist ' + JSON.stringify(G && G.twist); } },
       { kind: 'fn', name: 'nobody starts ahead', fn: function () { return G.pl.every(function (p) { return p.hp === 10 && p.vp === 0 && p.en === 0; }) || JSON.stringify(G.pl.map(function (p) { return [p.hp, p.vp, p.en]; })); } }
+    ]
+  });
+  GXS.add({
+    id: 'cc-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: booted, group: 'Story',
+    setup: function () { setExtras(true); BXP.open(); return GXS.wait(function () { return document.querySelector('#ccBoxes'); }, 4000); },
+    checks: [
+      { kind: 'fn', name: 'every box holds as many cards as the published one', fn: function () { var bad = Object.keys(BXP.BOOK).filter(function (k) { return BXP.total(k) !== BXP.BOOK[k]; }); return !bad.length || bad.map(function (k) { return k + ' ' + BXP.total(k) + ' of ' + BXP.BOOK[k]; }).join(', '); } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="evo"]', name: 'leave one expansion out, with its monsters', state: function () { return !!UI.evo || !!UI.ex.m2; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="evo"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard^="1"],.bpcards [data-bpcard^="3"]').length; }, expect: function (a, b) { return b >= 16 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }
     ]
   });
 })();
@@ -9621,6 +9662,89 @@ const pnCard=(id,name,kind,text,extra)=>`<div class="pn-card">${cardPic(id,'pn-p
 
 </script>
 <script>
+// "Boxes and cards": one page to choose the base box and the expansions, and to look at every card of each box. Opened from the title and the menu.
+// A box here is a box as it was sold; k = the switches of the set-up it turns (exp.js, saved by saveSetup). BOOK = its number of printed cards (coverage.json), the page counts ours against it.
+const BXP=(function(){
+  let el=null,box='base',kind='all',big=null,list=true,from=null;
+  const TOK={beetle:{n:'The Brass Beetle',ty:'Curse pack card',x:'Its holder is safe from some curses. The Omen Die and the curse cards decide who takes it.'},
+    darling:{n:'The Darling',ty:'Cragback’s card',x:'While you have it you roll 1 extra die. A monster that wounds its holder takes it.'},
+    form:{n:'Two Forms',ty:'Sabervolt’s card, two sides',x:'Upright: it buys cards as usual, and before buying it may pay 1 energy to drop to all fours. On all fours: once a turn it may reroll one die more, but it cannot buy cards.'}};
+  const BOX=[
+   {b:'base',n:'Base box',d:'The whole game. Always on the table.',cards:()=>BASEDECK,mon:[0,1,2,3,4,5],p:'6 black dice, 2 green dice, 12 shrink tokens, 12 poison tokens, 3 smoke counters, 1 copy token'},
+   {b:'xp',n:'Brainjack',k:['xp'],d:'Take over the dice of another monster. Cards you save for the right moment.',cards:()=>MBDECK,mon:[6,7,8],evo:1,p:'8 Brainjack tokens'},
+   {b:'evo',n:'Secret powers',k:['evo','m2'],off:['draft'],d:'Every monster gets its own 8 cards. Three hearts bring another one.',cards:()=>[],mon:[9,10,11],evo:[0,1,2,3,4,5,9,10,11],p:'8 tokens'},
+   {b:'cost',n:'Costume Party',k:['cost','m3'],d:'Everyone starts in a costume with a power. Two monsters of the night.',cards:()=>Object.keys(COSTUMES),mon:[12,13],evo:1,p:'6 orange dice'},
+   {b:'cult',n:'Cultists',k:['cult','m4'],d:'Four of a kind gains a cultist. Dreadmurk hands out madness.',cards:()=>[],mon:[14],evo:1,p:'15 cultist tiles, 16 madness tokens'},
+   {b:'tower',n:'The Spire',k:['tower','m5'],d:'Climb three levels with four 1s. The top wins at once.',cards:()=>['t:darling'],mon:[15],evo:1,p:'the Spire with 3 levels'},
+   {b:'curse',n:'Curses',k:['curse','m6'],d:'A curse changes the rules for everyone.',cards:()=>['t:beetle'].concat(Object.keys(CURSES)),mon:[16],evo:1,p:'the Omen Die'},
+   {b:'bers',n:'Rampage',k:['bers','m7'],d:'Four claws start a rampage and bring one die more.',cards:()=>['t:form'],mon:[17],evo:1,p:'the rampage die, 6 rampage tokens'},
+   {b:'baby',n:'Emberling',k:['m8'],d:'A small lava crab that is hard to hit.',cards:()=>[],mon:[18],evo:1,p:''},
+   {b:'wick',n:'Menace gauge',k:['wick'],off:['wick2','wmix'],d:'Sets of 1s and 2s raise your menace. Take a tile at 3, 6 and 10.',cards:()=>Object.keys(WTILES).concat(Object.keys(WTILES2)),mon:[],what:'tile sides',p:'10 tiles with two sides, the gauge, one counter for each monster. The second sides are a choice under Options'},
+   {b:'mask',n:'Masks and challenges',k:['mask','m10'],d:'Challenge the monster that stays in the city for its mask.',cards:()=>CHAL.map(c=>'x:'+c.k),mon:[19],evo:1,p:'6 masks'},
+   {b:'gift',n:'Gift cards',k:['gift'],d:'Eleven more power cards of the first year.',cards:()=>GIFTDECK,mon:[],p:''},
+   {b:'stray',n:'Stray gifts',k:['gift3','gift2'],d:'Eight single power cards, each once given away. Wild Mutation needs Secret powers.',cards:()=>GIFTDECK3.concat('gf_draw'),mon:[],p:''}];
+  const BOOK={base:66,xp:48,evo:72,cost:28,cult:8,tower:9,curse:33,bers:9,baby:8,wick:20,mask:26,gift:11,stray:8};
+  const B=k=>BOX.find(b=>b.b===k),EXB=BOX.slice(1);
+  const evoMons=b=>b.evo===1?b.mon:b.evo||[];
+  const evos=m=>evoDeckOf(m).filter(e=>EVO[e]);
+  const total=k=>B(k).cards().length+evoMons(B(k)).reduce((s,m)=>s+evos(m).length,0);
+  const of=k=>`${total(k)} of ${BOOK[k]} ${B(k).what||'cards'}`;
+  const get=s=>s==='xp'?UI.xp!=='base':s==='evo'?!!UI.evo:!!UI.ex[s];
+  const put=(s,v)=>{if(s==='xp')UI.xp=v?'trial':'base';else if(s==='evo')UI.evo=v;else UI.ex[s]=v};
+  const on=b=>!b.k||b.k.some(get),part=b=>on(b)&&!!b.k&&!b.k.every(get);
+  const set=(b,v)=>{b.k.forEach(s=>put(s,v));if(!v)(b.off||[]).forEach(s=>put(s,false))};
+  const n=()=>EXB.filter(on).length;
+  const sum=()=>n()?`Base box + ${n()} expansion${n()>1?'s':''}`:'Base box only';
+  const EK={P:'Secret power, permanent',T:'Secret power, one-shot',G:'Secret power, a gift'},CK={K:'Permanent',D:'One-shot',C:'Save for later',U:'Costume',W:'Menace tile'};
+  /* one shape for every kind of card: name, kind, cost, text, picture */
+  function info(id){
+    if(typeof id==='string'&&id.startsWith('t:'))return Object.assign({pic:id==='t:beetle'?'<img class="cpic" src="media/back-brass-beetle.webp" loading="lazy" alt="" draggable="false">':id==='t:form'?monFace(17):monFace(15)},TOK[id.slice(2)]);
+    if(typeof id==='string'&&id.startsWith('x:')){const c=CHAL[+id.slice(2)];return {n:c.n,ty:'Challenge',big:c.s,x:`Strength ${c.s}. If you win: ${gainText(c.r)}.`,y:[['As an ally: '+c.m,`adds ${c.b}. If your side wins: ${gainText(c.a)}.`]],own:c.k>0}}
+    if(CURSES[id]){const c=CURSES[id];return {n:c.n,ty:'Curse',x:c.x,y:[['Ankh',c.a],['Snake',c.s]]}}
+    if(EVO[id]){const c=EVO[id];return {n:c.n,ty:EK[c.t]+(c.kw?', '+c.kw:''),x:c.x,kws:c.kws,own:c.own,pic:cardPic(+id)}}
+    const c=CARDS[base(id)];return {n:c.n,ty:c.lv?`Menace tile, level ${c.lv}`:CK[c.t]+(c.kw?', '+c.kw:''),c:c.lv?null:c.c,x:c.x,kws:c.kws,own:c.own,pic:cardPic(id)||cardIcon(id)}}
+  const body=c=>`${c.pic?`<span class="bpp">${c.pic}</span>`:c.big?`<span class="bpp bpn"><i>${c.big}</i></span>`:''}<span class="bpt"><b>${esc(c.n)}</b><em>${esc(c.ty)}${c.c!=null?` · costs ${c.c} energy`:''}</em><span>${esc(c.x)}</span>${(c.y||[]).map(([a,t])=>`<span><strong>${esc(a)}:</strong> ${esc(t)}</span>`).join('')}</span>`;
+  const card=(id,m)=>`<button class="bpc" data-bpcard="${esc(id)}">${body(info(id))}${m>1?`<span class="bpx">${m} times</span>`:''}</button>`;
+  /* the cards of a box in groups; the chips above them show one group */
+  function groups(b){const g=[],add=(k,l,ids)=>{if(ids.length)g.push({k,l,ids})},cs=b.cards(),t=x=>cs.filter(id=>CARDS[base(id)]&&CARDS[base(id)].t===x&&!CARDS[base(id)].lv);
+    add('sp','Special card',cs.filter(id=>id.startsWith('t:')));add('K','Permanent',t('K'));add('D','One-shot',t('D'));add('C','Save for later',t('C'));add('U','Costumes',t('U'));
+    add('W','First sides',cs.filter(id=>WTILES[id]));add('W2','Second sides',cs.filter(id=>WTILES2[id]));add('cu','Curses',cs.filter(id=>CURSES[id]));add('ch','Challenges',cs.filter(id=>id.startsWith('x:')));
+    evoMons(b).forEach(m=>add('m'+m,'Powers of '+MONS[m].n,evos(m)));return g}
+  const mons=b=>`<div class="bpm">${b.mon.map(m=>`<div style="--mc:${MONS[m].c}">${monFace(m)}<span><b>${esc(MONS[m].n)}</b><span>${esc(MONS[m].d)}</span></span></div>`).join('')}</div>`;
+  function cardsOf(ids){const m={};ids.forEach(id=>{const k=typeof id==='number'?id:base(id);m[k]=(m[k]||0)+1});return `<div class="bpg">${[...new Set(ids.map(id=>typeof id==='number'?id:base(id)))].map(k=>card(k,m[k])).join('')}</div>`}
+  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b.b)}${b.mon.length?`, ${b.mon.length} monster${b.mon.length>1?'s':''}`:''}. See them ›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:'<span class="bpin">always in</span>'}</div>`}
+  function draw(keep){if(!el)return;const y=s=>{const e=keep&&el.querySelector(s);return e?e.scrollTop:0},yc=y('.bpcards'),e0=el.querySelector('.bplist'),yl=e0?e0.scrollTop:0,b=B(box),o=on(b),gs=groups(b);
+    if(kind!=='all'&&kind!=='mon'&&!gs.some(g=>g.k===kind))kind='all';
+    const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`;
+    el.className=list?'list':'cards';
+    el.innerHTML=`<header><button class="pb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${UI.info?'<button class="pb" data-bpplay>Play</button>':''}</header>
+     <div class="bplist"><div class="bpq"><button class="pb" data-bpall="base">Base box only</button><button class="pb" data-bpall="on">All expansions</button></div>${UI.info?'':'<p>Your choice counts from the next game.</p>'}${BOX.map(row).join('')}</div>
+     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(box)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', always on the table'}</p></div>${b.k?`<button class="pb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
+      <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.mon.length?chip('mon','Monsters',b.mon.length):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
+      ${b.mon.length&&(kind==='all'||kind==='mon')?`<h3>Monsters</h3>${mons(b)}`:''}
+      ${gs.filter(g=>kind==='all'||g.k===kind).map(g=>`<h3>${esc(g.l)}: ${g.ids.length}</h3>${cardsOf(g.ids)}`).join('')}
+      ${b.p&&kind==='all'?`<h3>Also in this box</h3><p>${esc(b.p[0].toUpperCase()+b.p.slice(1))}.</p>`:''}</div>
+     ${big!=null?(c=>`<div class="bpbig" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div>${body(c)}${(c.kws||[]).map(w=>`<p><strong>${KWN[w]}:</strong> ${esc(KWHELP[w])}</p>`).join('')}<p>From: ${esc(b.n)}${c.own?'. The printed text is not public, so this card is our own design.':''}</p><button class="pb go" data-bpclose>Close</button></div></div>`)(info(big)):''}`;
+    el.querySelector('.bpcards').scrollTop=yc;el.querySelector('.bplist').scrollTop=yl}
+  function close(){if(!el)return;el.remove();el=null;big=null;render();const f=document.querySelector('.dlg.start [data-a="boxes"]')||from;if(f&&f.isConnected)f.focus({preventScroll:true})}
+  function shut(){const id=big;big=null;draw(1);const c=el.querySelector(`[data-bpcard="${id}"]`);if(c)c.focus({preventScroll:true})}
+  function click(e){e.stopPropagation();const t=e.target.closest('button');if(big!=null){if(t&&t.dataset.bpclose!=null||!e.target.closest('.bpbig>div'))shut();return}if(!t)return;const d=t.dataset;
+    if(d.bpback!=null){if(!list&&innerWidth<900){list=true;return draw()}return close()}
+    if(d.bpplay!=null){close();const p=document.querySelector('.dlg.start [data-start="solo"]');if(p)p.click();return}
+    if(d.bpbox){box=d.bpbox;kind='all';list=false;return draw()}
+    if(d.bpkind){kind=d.bpkind;return draw()}
+    if(d.bpsw){const b=B(d.bpsw);set(b,!on(b));saveSetup();return draw(1)}
+    if(d.bpall){EXB.forEach(b=>set(b,d.bpall==='on'));saveSetup();return draw(1)}
+    if(d.bpcard){big=d.bpcard;draw(1);el.querySelector('[data-bpclose]').focus()}}
+  function open(k){if(el)return;from=document.activeElement;if(GX.open)GX.close();list=innerWidth<900;kind='all';if(k)box=k;el=document.createElement('section');el.id='ccBoxes';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Boxes and cards');
+    ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();el.querySelector('[data-bpback]').focus()}
+  document.addEventListener('keydown',e=>{if(!el||e.key!=='Escape')return;e.stopImmediatePropagation();if(big!=null)shut();else close()},true);
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
+  return {open,close,sum,total,BOOK,on:k=>on(B(k))};
+})();
+
+</script>
+<script>
 // W467: card effect text in short lines (a clause per line, never over 12 words), for the readable-text rule
 function cx(t){const w=s=>s.split(/\s+/).filter(Boolean).length;const parts=String(t).split(/(?<=[.;:,])\s+/);const out=[];
   for(const p of parts){const l=out.length-1;if(l>=0&&w(out[l])+w(p)<=12)out[l]+=' '+p;else out.push(p)}
@@ -9757,7 +9881,7 @@ const exNames=()=>[...(UI.xp!=='base'?['Brainjack']:[]),...EXPS.filter(e=>(!e.tw
 const exCount=()=>{const k=exNames().length;return k?`with ${k} extra${k>1?'s':''}`:'base box only'};
 function setExtras(on){UI.evo=on;UI.xp=on?'trial':'base';EXPS.forEach(x=>{if(x.k!=='evo')UI.ex[x.k]=on&&!EXOTHER.includes(x.k)})}
 function extrasLine(){const all=exNames(),mon=EXPS.filter(e=>/monster/.test(e.c)&&exOnSetup(e)).map(e=>e.n),k=EXPS.filter(e=>/monster/.test(e.c)&&exOnSetup(e)).reduce((a,e)=>a+parseInt(e.c,10),0),
-  L=[...all.filter(n=>!mon.includes(n)),...(k?[`${k} more monsters`]:[])];return `<div class="xts" role="group" aria-label="Extras of the box"><p class="xsum">${all.length?`With ${all.length} extra${all.length>1?'s':''}: ${esc(L.join(', '))}`:'Base box only'}</p><div class="xbtns"><button type="button" class="btn" data-preset="none">Base box only</button><button type="button" class="btn" data-preset="all">All extras</button></div></div>`}
+  L=[...all.filter(n=>!mon.includes(n)),...(k?[`${k} more monsters`]:[])];return `<div class="acts bxacts"><button class="btn camp" data-a="boxes">Boxes and cards<small>Choose them, or look at the cards</small></button></div><div class="xts" role="group" aria-label="Extras of the box"><p class="xsum">${all.length?`With ${all.length} extra${all.length>1?'s':''}: ${esc(L.join(', '))}`:'Base box only'}</p><div class="xbtns"><button type="button" class="btn" data-preset="none">Base box only</button><button type="button" class="btn" data-preset="all">All extras</button></div></div>`}
 const opt=(l,h,k,now,o)=>pnSeg(l,h,k,now,o).replace(/data-set="(\w+):([^"]*)"/g,'data-$1="$2"');   // the setup reads data-n, data-lvl, data-xp
 function startScreen(){let saved=load();if(saved&&!saveOK(saved)){saved=null;try{localStorage.removeItem(SAVE)}catch(e){}}const xp=UI.xp;
   const pool=monPool(xp,UI.ex);if(!pool.includes(UI.mon))UI.mon=0;

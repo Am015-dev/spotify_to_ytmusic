@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-26",
+  "game": "crown-city-smash",
+  "title": "Boxes and cards",
+  "items": [
+   "Choose the base box and 12 expansions",
+   "See every card, box by box, with the count"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "doorkick-dungeon",
   "title": "Boxes and cards",
   "items": [

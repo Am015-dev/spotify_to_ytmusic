@@ -179,6 +179,14 @@
    "mut": 0
   },
   {
+   "id": "cc-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Story",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
