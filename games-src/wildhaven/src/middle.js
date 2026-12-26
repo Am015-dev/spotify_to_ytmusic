@@ -124,7 +124,7 @@ var WHM = (function () {
   }
   // my final scoring cards, face up for me only: what is counted, how many I have, the four steps
   function goals(G) {
-    var b = el('div', 'whm-goals'), me = WHP.seat(), F = WH.DATA.finals.concat(WH.DATA.sea.finals);
+    var b = el('div', 'whm-goals'), me = WHP.seat(), F = WH.DATA.finals.concat(WH.DATA.sea.finals, WH.DATA.wing.finals);
     G.pl[me].finals.forEach(function (id) {
       var f = F.filter(function (x) { return x.id === id; })[0], n = WH.finalCount(G, me, id), v = WH.finalPoints(G, me, id), c = el('div', 'whm-goal');
       c.appendChild(el('b', '', f.name)); c.appendChild(el('span', 'whm-gtx', f.text + (n == null ? '' : ': ' + n)));

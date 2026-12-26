@@ -5,7 +5,7 @@ var WHR = (function () {
   var N = window.WH_NAMES || {}, D = WH.DATA, CARD = WH.CARD;
   if (N.icons) N.icons.sea = 'Sea animal'; if (N.buildings) { N.buildings.tank2 = 'Small Tank'; N.buildings.tank5 = 'Big Tank'; }   // the Sea Wing's own words
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nm(id) { return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || id; }
+  function nm(id) { return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || (D.sea.finals.concat(D.wing.finals).filter(function (f) { return f.id === id; })[0] || {}).name || id; }
   function actName(a) { return (N.actions && N.actions[a]) || a; }
   function bldName(b) { return (N.buildings && N.buildings[b]) || (CARD[b] && CARD[b].name) || b; }
   function homeName(c) { var b = !c.std && c.sp && c.sp[0] && { pz: 'petting', rh: 'reptile', av: 'aviary', aq: c.sp[0].n > 2 ? 'tank5' : 'tank2' }[c.sp[0].t]; return b ? bldName(b) : ''; }   // an animal that only lives in a special building
@@ -525,6 +525,15 @@ var WHR = (function () {
       case 'drive': return 'Push ' + actName(mv.a) + plusX(mv);
       case 'driveX': return 'Push ' + actName(mv.a) + ' (X-token)';
       case 'waza': return mv.o === 'small' ? 'Small animals' : 'Large animals';
+      case 'mark': return 'Mark ' + nm(G.disp[mv.i]);
+      case 'shark': return 'Throw away ' + nm(G.disp[mv.i]);
+      case 'cut': { var cb = G.pl[WH.toMove(G)].bld[mv.i]; return 'Remove the empty ' + bldName(cb.type); }
+      case 'glide': return 'Discard ' + nm(mv.c);
+      case 'glideGain': return mv.o === 'rep' ? '1 reputation' : mv.o === 'appeal' ? '2 appeal' : 'A free kiosk or pavilion';
+      case 'trade': return mv.o === 'money' ? '1 X-token for 5 money' : '5 money for 1 X-token';
+      case 'symb': return nm(mv.c) + ': ' + WH.CARD[mv.c].text;
+      case 'dive': return mv.c ? 'Retire ' + nm(mv.c) + ': 1 conservation' : 'Dive: 3 cards, keep 1 sponsor';
+      case 'horse': return 'Take ' + nm(mv.c);
       default: return WH_PUI.describe(G, mv);
     }
   }

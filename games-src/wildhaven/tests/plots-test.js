@@ -8,7 +8,7 @@ const flat = D.animals.find(a => a.size === 2 && a.std && !Object.keys(a.req).le
 const cover = (G, cs) => cs.forEach(k => quiet(G, 'enc1', [k]));
 
 t('P1', 'the switch adds five maps, off it adds none; every map has 58 spaces, one connected ground, 7 left-edge spaces and is like no other', () => {
-  eq(['M', 'N', 'O', 'P', 'Q'], D.plotMaps.map(m => m.id)); eq(17, new Set(D.everyMap.map(m => m.rows.join())).size); eq(17, new Set(D.everyMap.map(m => JSON.stringify(m.bonus))).size);
+  eq(['M', 'N', 'O', 'P', 'Q'], D.plotMaps.map(m => m.id)); eq(19, new Set(D.everyMap.map(m => m.rows.join())).size); eq(19, new Set(D.everyMap.map(m => JSON.stringify(m.bonus))).size);
   D.plotMaps.forEach(m => { const I = WH.MAP.info(m.id), b = I.keys.filter(I.buildable), seen = { [b[0]]: 1 }, st = [b[0]]; while (st.length) I.nb[st.pop()].forEach(x => { if (I.buildable(x) && !seen[x]) { seen[x] = 1; st.push(x); } }); eq([m.id, 58, b.length, 7, true], [m.id, I.keys.length, Object.keys(seen).length, m.left.length, Object.keys(m.bonus).every(k => I.cells[k] && I.buildable(k))]); }); });
 t('P2', 'Hollow Caves: a rock group with a building beside it opens a shelf, three at most', () => { const G = game({ map: 'M' }), I = A.mapInfo(P(G)); eq(0, PL.shelves(P(G))); WH.MAP.groups('M', 'R').forEach((g, i) => { const k = I.nb[g[0]].concat(I.nb[g[g.length - 1]]).find(x => I.buildable(x) && !A.covered(P(G))[x] && I.nb[x].some(y => g.includes(y))); quiet(G, 'enc1', [k]); eq(i + 1, PL.shelves(P(G))); }); });
 const cave = () => { const G = game({ map: 'M' }); quiet(G, 'enc1', ['1,0']); quiet(G, 'enc1', ['3,3']); eq(2, PL.shelves(P(G))); return G; };

@@ -19,7 +19,7 @@ var WH_SEA2 = (function () {
   var NEW = ['pocket', 'goal', 'kwork', 'kcond', 'kicon', 'kslot'];
   function tiles(l) { return l.map(function (t) { return t === 'spon' ? 'kspon' : t; }).concat(NEW); }
 
-  function on(G) { return !!(G.sets && G.sets.sea); }
+  function on(G) { return !!(G.sets && (G.sets.sea || G.sets.wing)); }
   function has(p, t) { return !!(p.saved && p.saved.indexOf(t) >= 0); }
   function drop(p, t) { p.saved.splice(p.saved.indexOf(t), 1); }
   function bonus(G, s, code, why) {

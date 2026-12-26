@@ -37,6 +37,15 @@ var WH_PLOTS = (function () {
   function loose(p) { var s = p.cave ? stored(p) : []; return s.length ? p.hand.filter(function (c) { return s.indexOf(c) < 0; }) : p.hand; }
   function gears(p) { if (!is(p, 'gears')) return 0; var cov = E.covered(p), b = E.mapInfo(p).m.bonus; return Object.keys(b).filter(function (k) { return b[k] === 'gear' && cov[k]; }).length; }
 
+  // ---- realms (Compass Park): one of five rewards, chosen each time, for each continent once
+  var REALM = ['rep', 'm4', 'clever', 'a2', 'kfree'];
+  function realm(G, s, z, o, why) {
+    var p = G.pl[s]; p.land = p.land || {}; if (p.land[z]) return; p.land[z] = 1;
+    E.log(G, s, 'clears the marker (' + z + ')', why);
+    if (o === 'm4') E.gainMoney(G, s, 4, why); else if (o === 'a2') E.gainAppeal(G, s, 2, why); else if (o === 'kfree') E.push(G, { k: 'freeBuild', seat: s, types: ['kiosk', 'pavilion'], n: 1, why: 'Compass Park' }); else E.bonus(G, s, o, 'Compass Park');
+    if (E.CONTS.every(function (c) { return p.land[c]; })) E.gainCons(G, s, 1, 'all five markers');
+  }
+
   // ---- zones (Ferry Steps): the first animal of a continent in a home that touches its landing takes what lies there
   function landing(G, s, z, why) {
     var p = G.pl[s]; p.land = p.land || {}; if (p.land[z]) return; p.land[z] = 1;
@@ -44,7 +53,8 @@ var WH_PLOTS = (function () {
     if (E.CONTS.every(function (c) { return p.land[c]; })) E.gainCons(G, s, 1, 'all five landings');
   }
   function animal(G, s, a, b) {
-    var p = G.pl[s]; if (!is(p, 'ferry')) return; var Z = zones(p.map);
+    var p = G.pl[s]; if (!is(p, 'ferry') && !is(p, 'realms')) return; var Z = zones(p.map);
+    if (is(p, 'realms')) return E.uniq(a.cont).forEach(function (c) { if (Z[c] && !(p.land || {})[c] && b && b.cells.some(function (k) { return Z[c].indexOf(k) >= 0; })) E.push(G, { k: 'zone', seat: s, only: c, why: a.name }); });
     a.cont.forEach(function (c) { if (Z[c] && b.cells.some(function (k) { return Z[c].indexOf(k) >= 0; })) landing(G, s, c, a.name); });
   }
   function placed(G, s, before) {
@@ -58,7 +68,7 @@ var WH_PLOTS = (function () {
   function bonus(G, s, code, why) {
     var p = G.pl[s];
     if (code === 'gear') return E.log(G, s, 'winds up gear ' + gears(p), why);
-    if (code === 'rescue') return E.push(G, { k: 'dig', seat: s, n: 1, rescue: true, why: 'Shelter' });
+    if (code === 'rescue') return E.push(G, is(p, 'rehab') ? { k: 'dig', seat: s, n: 1, tuck: true, why: 'Mercy Station' } : { k: 'dig', seat: s, n: 1, rescue: true, why: 'Shelter' });
     if (code === 'zone') return E.push(G, { k: 'zone', seat: s, why: why });
     if (code !== 'lantern') return;
     var c, out = [], n = 0;   // turn deck cards over until a sponsor shows; he comes to the hand and may be played at once, free
@@ -81,8 +91,21 @@ var WH_PLOTS = (function () {
       apply: function (G, e, mv) { if (mv.t === 'skip') return; var p = G.pl[e.seat]; p.cave = stored(p).concat(mv.c); E.log(G, e.seat, 'stores a card in a cave', ''); E.push(G, e); }
     };
     E.H.zone = {
-      moves: function (G, e) { var p = G.pl[e.seat], l = p.land || {}; return Object.keys(zones(p.map)).filter(function (z) { return LAND[z] && !l[z]; }).map(function (z) { return { t: 'zone', z: z }; }); },
-      apply: function (G, e, mv) { landing(G, e.seat, mv.z, e.why); }
+      moves: function (G, e) {
+        var p = G.pl[e.seat], l = p.land || {}, out = [];
+        Object.keys(zones(p.map)).forEach(function (z) { if (!LAND[z] || l[z] || e.only && e.only !== z) return; if (!is(p, 'realms')) return out.push({ t: 'zone', z: z }); REALM.forEach(function (o) { out.push({ t: 'zone', z: z, o: o }); }); });
+        return out;
+      },
+      apply: function (G, e, mv) { if (mv.o) realm(G, e.seat, mv.z, mv.o, e.why); else landing(G, e.seat, mv.z, e.why); }
+    };
+    E.H.tuck = {   // Mercy Station: the animal just thrown away may slide under the map; only its icons count
+      moves: function () { return [{ t: 'slide' }, { t: 'skip' }]; },
+      apply: function (G, e, mv) {
+        var s = e.seat, p = G.pl[s]; if (mv.t === 'skip') return E.discard(G, e.c);
+        var a = E.CARD[e.c], before = E.icons(G, s); shelter(G, s, e.c, e.why);
+        var ic = a.cat.concat(a.cont); for (var i = 0; i < a.water; i++) ic.push('water'); for (i = 0; i < a.rock; i++) ic.push('rock');
+        E.gainedIcons(G, s, ic, before, e.c);
+      }
     };
   }
   return { install: install, animal: animal, placed: placed, income: income, lift: lift, bonus: bonus, extra: extra, pep: pep, shelter: shelter, loose: loose, stored: stored, shelves: shelves, gears: gears, zones: zones, worth: worth, LAND: LAND };

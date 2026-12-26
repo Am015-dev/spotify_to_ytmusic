@@ -12,6 +12,7 @@ var WH_EFFECTS = (function () {
     for (var d = 1; d < G.n; d++) { var i = (s + d) % G.n, v = P(G, i)[track]; if (v >= (min || 0) && v >= bv && hittable(G, i)) { if (v > bv) best = []; bv = v; best.push(i); } }
     return bv >= P(G, s)[track] ? best : [];   // the zoo with the most; if that is mine: no effect
   }
+  function WG() { return typeof module !== 'undefined' && typeof require === 'function' ? require('./wing.js') : WH_WING; }
   function pool(G, s, cards, keep, why, filter) { E.push(G, { k: 'keepOf', seat: s, pool: cards, keep: keep, why: why, filter: filter || null }); }
 
   // ---------------------------------------------------------------- animal abilities (when the animal is played)
@@ -21,7 +22,9 @@ var WH_EFFECTS = (function () {
   }
   function ability(G, s, k, v, a) {
     var p = P(G, s), why = a ? a.name : '';
+    if (a && WG().ability(G, s, k, v, a)) return;
     switch (k) {
+      case 'WATERSIDE': if (p.bld.some(function (b) { return b.type === 'petting' && E.adjCount(p, b.cells, 'W'); })) E.gainAppeal(G, s, v, why); return;
       case 'PETTING_ZOO_ANIMAL': return E.gainAppeal(G, s, 3 * (E.icons(G, s).pet || 0), why);
       case 'TIP': return E.gainMoney(G, s, v, why);
       case 'WAVE': return E.gainAppeal(G, s, v, why);
@@ -102,6 +105,7 @@ var WH_EFFECTS = (function () {
   function gainedIcons(api, G, s, list, before, src) {
     var p = P(G, s), cnt = {};
     list.forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; });
+    WG().icons(G, s, cnt);
     // explorer: new continent / category types
     if (E.hasSp(p, 262) && before) {
       Object.keys(cnt).forEach(function (k) { if ((E.CATS.indexOf(k) >= 0 || E.CONTS.indexOf(k) >= 0) && !(before[k] > 0)) { E.gainAppeal(G, s, 1, 'Pathfinder'); E.gainMoney(G, s, 2, 'Pathfinder'); } });
@@ -143,7 +147,7 @@ var WH_EFFECTS = (function () {
   function cellsOf(p) { var l = []; p.bld.forEach(function (b) { l = l.concat(b.cells); }); return l; }
   function touched(p, t) { return E.M.adjOf(p.map, cellsOf(p), t); }
   function apart(p, t) { var I = E.mapInfo(p), cov = E.covered(p); return I.keys.filter(function (k) { return E.M.isT(I.cells[k].t, t) && !cov[k]; }).length - touched(p, t).length; }   // rock or water spaces no building touches (built-over ones do not count)
-  function sizes(p, f) { return p.zoo.filter(function (id) { return f(E.CARD[id].size); }).length; }
+  function sizes(p, f) { return p.zoo.concat(E.mapInfo(p).m.ability === 'rehab' ? p.shelter || [] : []).filter(function (id) { return f(E.CARD[id].size); }).length; }
   function emptyGroups(p) {   // sizes of the groups of empty building spaces that lie together
     var I = E.mapInfo(p), cov = E.covered(p), seen = {}, out = [], open = function (k) { return I.buildable(k) && !cov[k] && !seen[k]; };
     I.keys.forEach(function (k) { if (!open(k)) return; var st = [k], n = 0; seen[k] = 1; while (st.length) { n++; I.nb[st.pop()].forEach(function (x) { if (open(x)) { seen[x] = 1; st.push(x); } }); } out.push(n); });
@@ -152,6 +156,9 @@ var WH_EFFECTS = (function () {
   var OWNICON = { 208: 'sci', 210: 'ame', 211: 'eur', 212: 'aus', 213: 'asi', 214: 'afr', 231: 'prim', 232: 'rept', 233: 'bird', 234: 'pred', 235: 'herb', 241: 'water' };   // now: 1 appeal per own icon of this kind
   function sponsor(api, G, s, sp) {
     var p = P(G, s), c = E.icons(G, s), n;
+    if ((E.D.people || []).indexOf(sp.n) >= 0) G.pl.forEach(function (q, i) { if (E.hasSp(q, 282)) { E.gainMoney(G, i, 2, 'Publicity Crew'); E.gainAppeal(G, i, 1, 'Publicity Crew'); } });   // a person, played in any zoo
+    if (sp.set === 'wing') return WG().sponsor(G, s, sp);
+    if (sp.n === 282) return person(G, s, sp.name);
     if (OWNICON[sp.n]) return E.gainAppeal(G, s, c[OWNICON[sp.n]] || 0, sp.name);
     switch (sp.n) {
       case 203: return E.gainMoney(G, s, [0, 2, 5, 10][p.unis.length], sp.name);
@@ -182,6 +189,15 @@ var WH_EFFECTS = (function () {
       case 264: return E.gainAppeal(G, s, bonusTouched(p).length, sp.name);
     }
   }
+  function person(G, s, why) {   // turn deck cards over until a person sponsor shows: it goes to the hand, the others are discarded
+    var c, out = [];
+    while ((c = E.drawOne(G)) && !(E.CARD[c].type === 'sponsor' && E.D.people.indexOf(E.CARD[c].n) >= 0) && out.length < 400) out.push(c);
+    out.forEach(function (x) { E.discard(G, x); }); if (c) P(G, s).hand.push(c); E.log(G, s, c ? 'finds ' + E.nameOf(c) : 'finds no person', why);
+  }
+  function first(G) {   // the one end bonus that is counted before every other: the zoos' appeal is compared as it stands
+    var a = G.pl.map(function (p) { return p.appeal; });
+    G.pl.forEach(function (p, s) { if (E.hasSp(p, 281)) E.gainAppeal(G, s, 2 * a.filter(function (v, i) { return i !== s && v < a[s]; }).length, 'Penny Parlour (end)'); });
+  }
   function small(z) { return z <= 2; }
   function large(z) { return z >= 4; }
   function grant(G, s, n, why) { if (!n) return; E.gainCons(G, s, n, why); G.pl.forEach(function (q, i) { if (i !== s) E.gainMoney(G, i, 2 * n, why); }); }
@@ -197,8 +213,10 @@ var WH_EFFECTS = (function () {
     var p = P(G, s);
     p.spons.forEach(function (id) {
       var sp = E.CARD[id];
+      if (sp.set === 'wing') return WG().income(G, s, sp);
       switch (sp.n) {
         case 201: E.push(G, { k: 'take', seat: s, n: 1, why: sp.name + ' income' }); break;
+        case 281: E.gainMoney(G, s, Math.floor(p.appeal / 10), sp.name); break;
         case 206: E.gainCons(G, s, 1, sp.name); break;
         case 651: E.gainMoney(G, s, 2, sp.name); break;
         case 604: var ci = E.icons(G, s); E.gainMoney(G, s, Math.min(6, (ci.sea || 0) + (ci.water || 0)), sp.name); break;
@@ -226,7 +244,8 @@ var WH_EFFECTS = (function () {
     var p = P(G, s), c = E.icons(G, s);
     p.spons.forEach(function (id) {
       var sp = E.CARD[id], n = 0;
-      switch (sp.n) {
+      if (sp.set === 'wing') n = WG().endCons(G, s, sp); else switch (sp.n) {
+        case 282: n = p.spons.filter(function (x) { return E.D.people.indexOf(E.CARD[x].n) >= 0; }).length >= 5 ? 1 : 0; break;
         case 201: n = (c.sci || 0) >= 6 ? 2 : (c.sci || 0) >= 3 ? 1 : 0; break;
         case 602: n = (c.sea || 0) >= 7 ? 2 : (c.sea || 0) >= 4 ? 1 : 0; break;
         case 652: n = touching(p, 's652') >= 4 ? 1 : 0; break;
@@ -300,8 +319,10 @@ var WH_EFFECTS = (function () {
         var p = P(G, e.seat);
         if (mv.t === 'stop') return;
         if (e.rescue) { var rc = mv.c || G.disp[mv.i]; if (mv.t === 'digDisp') { G.disp[mv.i] = null; E.refill(G); } else p.hand.splice(p.hand.indexOf(rc), 1); return E.PLOTS.shelter(G, e.seat, rc, e.why); }
-        if (mv.t === 'digDisp') { E.discard(G, G.disp[mv.i]); G.disp[mv.i] = null; E.refill(G); }
-        else { p.hand.splice(p.hand.indexOf(mv.c), 1); E.discard(G, mv.c); E.draw(G, e.seat, 1, e.why); }
+        var gone = mv.t === 'digDisp' ? G.disp[mv.i] : mv.c, tuck = e.tuck && E.CARD[gone].type === 'animal' && E.CARD[gone].cat[0] !== 'pet' && (p.shelter || []).length < 3;
+        if (mv.t === 'digDisp') { if (!tuck) E.discard(G, gone); G.disp[mv.i] = null; E.refill(G); }
+        else { p.hand.splice(p.hand.indexOf(gone), 1); if (!tuck) E.discard(G, gone); E.draw(G, e.seat, 1, e.why); }
+        if (tuck) E.push(G, { k: 'tuck', seat: e.seat, c: gone, why: e.why });
         if (e.n > 1) E.push(G, { k: 'dig', seat: e.seat, n: e.n - 1, why: e.why });
       }
     };
@@ -331,7 +352,7 @@ var WH_EFFECTS = (function () {
     H.assert = {
       moves: function (G, e) {
         var used = {}; G.base.concat(G.played).forEach(function (x) { used[x] = 1; }); G.pl.forEach(function (q) { q.hand.forEach(function (x) { used[x] = 1; }); });
-        return E.BASE_PROJ.concat(E.sea(G) ? 'p601' : []).filter(function (x) { return !used[x] && (!e.only || x === e.only); }).map(function (x) { return { t: 'assert', p: x }; });
+        return E.BASE_PROJ.concat(G.sets && G.sets.sea ? 'p601' : [], G.sets && G.sets.wing ? 'p133' : []).filter(function (x) { return !used[x] && (!e.only || x === e.only); }).map(function (x) { return { t: 'assert', p: x }; });
       },
       apply: function (G, e, mv) { P(G, e.seat).hand.push(mv.p); E.log(G, e.seat, 'takes project ' + E.nameOf(mv.p), e.why); }
     };
@@ -426,6 +447,6 @@ var WH_EFFECTS = (function () {
     };
   }
   var WH_feasible = function (G, s, k, st) { return (typeof module !== 'undefined' && typeof require === 'function' ? require('./engine.js') : WH).feasible(G, s, k, st); };
-  return { install: install, animal: animal, ability: ability, gainedIcons: gainedIcons, sponsor: sponsor, income: income, endgame: endgame, animalsDone: animalsDone };
+  return { install: install, animal: animal, ability: ability, gainedIcons: gainedIcons, sponsor: sponsor, income: income, endgame: endgame, first: first, animalsDone: animalsDone };
 })();
 if (typeof module !== 'undefined') module.exports = WH_EFFECTS;

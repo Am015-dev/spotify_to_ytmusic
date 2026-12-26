@@ -33,6 +33,10 @@ var WH_PUI = (function () {
   T.P = 'Three lanterns: each finds a sponsor, and you may play it at once for free.';
   T.Q = 'After your first project: put away 1 hand card a turn, and your action is 1 stronger.';
 
+  T.R = 'Five continent areas: an animal at home in its own area clears the marker and you pick 1 of 5 rewards. All five: 1 conservation.';
+  T.S = 'Three rescue spaces: swap 1 card; a thrown-away animal may slide under the map, up to 3. It counts for its icons only.';
+  var GIFT = { rep: '1 reputation', m4: '4 money', clever: 'a card to slot 1', a2: '2 appeal', kfree: 'a free kiosk or pavilion' };
+
   var NEAR = { afr: '#f0a43c', ame: '#d8604c', asi: '#c98bd0', aus: '#3f9fb0', eur: '#5b7fd0', 1: '#d8604c', 2: '#5b7fd0', 3: '#c98bd0', 4: '#f0a43c' }, LET = { a: 'afr', m: 'ame', s: 'asi', u: 'aus', e: 'eur' };
   function put(g, sv, icon, x, y, w) { var h = sv('g', {}); h.innerHTML = icon.replace('<svg viewBox', '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" viewBox'); while (h.firstChild) g.appendChild(h.firstChild); }
   /* the marks of a map under its buildings. h = render.js helpers. A zone: one coloured outline and its sign on a rock or water space (never built over) */
@@ -44,11 +48,11 @@ var WH_PUI = (function () {
       Object.keys(Z).forEach(function (z) {
         var land = PL.LAND[z], done = land ? p.land && p.land[z] : p.gard && p.gard.indexOf(z) >= 0, g = sv('g', { class: 'wh-zone', 'data-zone': z, 'pointer-events': 'none' });
         g.appendChild(sv('path', { d: h.fenceD(I, Z[z]), stroke: NEAR[z], 'stroke-width': 3.6, 'stroke-linecap': 'round', fill: 'none', opacity: .85 }));
-        var sign = I.keys.filter(function (k) { var c = I.cells[k], q = (I.m.zones[c.r] || '')[c.c]; return (LET[q] || q) === z && !I.buildable(k) && !cov[k]; })[0];
+        var sign = I.keys.filter(function (k) { var c = I.cells[k], q = (I.m.zones[c.r] || '')[c.c]; return (LET[q] || q) === z && (I.m.ability === 'realms' ? !c.bonus : !I.buildable(k)) && !cov[k]; })[0];
         if (sign) { var c = at(sign), e = h.upright(sv('g', { class: 'wh-zsign' }), c[0], c[1]);
-          title(e, land ? h.name(z) + ' landing: ' + (done ? 'open' : B[land][1]) : 'Garden: ' + (done ? 'full, 2 money at each break' : 'fill it for 4 appeal and 2 money at every break'));
+          title(e, I.m.ability === 'realms' ? h.name(z) + ' area: ' + (done ? 'marker cleared' : 'marker still here') : land ? h.name(z) + ' landing: ' + (done ? 'open' : B[land][1]) : 'Garden: ' + (done ? 'full, 2 money at each break' : 'fill it for 4 appeal and 2 money at every break'));
           e.appendChild(sv('rect', { x: c[0] - 22, y: c[1] - 12, width: 44, height: 24, rx: 12, fill: '#fffaf0', stroke: NEAR[z], 'stroke-width': 2.4 }));
-          if (land) { e.appendChild(sv('image', { href: WHART.icon(z), x: c[0] - 20, y: c[1] - 9.500, width: 19, height: 19 })); put(e, sv, done ? IC.pass : IC[B[land][0]], c[0] + 1, c[1] - 9, 18); }
+          if (land) { e.appendChild(sv('image', { href: WHART.icon(z), x: c[0] - 20, y: c[1] - 9.500, width: 19, height: 19 })); put(e, sv, done ? IC.pass : IC[I.m.ability === 'realms' ? 'zone' : B[land][0]], c[0] + 1, c[1] - 9, 18); }
           else { put(e, sv, done ? IC.money : IC.appeal, c[0] - 19, c[1] - 9, 18); var n = sv('text', { x: c[0] + 9, y: c[1] + 5.500, 'text-anchor': 'middle', style: 'font-size:15px;font-weight:800', fill: '#4a3540' }); n.textContent = done ? '2' : '4'; e.appendChild(n); }
           g.appendChild(e); }
         s.appendChild(g);
@@ -63,7 +67,8 @@ var WH_PUI = (function () {
   function describe(G, m) {
     if (m.t === 'pep') return 'Put away ' + WHR.nm(m.c) + ': 1 strength more';
     if (m.t === 'cave') return 'Store ' + WHR.nm(m.c);
-    if (m.t === 'zone') return WHR.iconName(m.z) + ' landing: ' + B[PL.LAND[m.z]][1];
+    if (m.t === 'zone') return m.o ? WHR.iconName(m.z) + ' area: ' + GIFT[m.o] : WHR.iconName(m.z) + ' landing: ' + B[PL.LAND[m.z]][1];
+    if (m.t === 'slide') return 'Slide the animal under the map';
     if (m.t === 'saved') return B[m.o][1] + ': ' + { kwork: 'one helper comes home', kcond: 'an animal may miss 2 conditions this turn', kslot: 'move an action card to slot 1', kspon: 'play a hand sponsor for money' }[m.o];
     return m.t;
   }
@@ -72,15 +77,16 @@ var WH_PUI = (function () {
     var p = G.pl[me], id = p.map, k = t.k, U = WHP.ui();
     if (k === 'cave') return P.selCard ? 'Tap it again to store it in the cave' : 'Cave: store a card outside your hand limit?';
     if (k === 'dig' && t.rescue) return U.dighand ? 'Shelter a hand animal: only its icons count' : 'Shelter an animal: only its icons count';
-    if (k === 'zone') return 'Open a landing and take its reward';
+    if (k === 'zone') return id === 'R' ? 'Clear a marker: pick 1 reward' : 'Open a landing and take its reward';
+    if (k === 'tuck') return 'Keep ' + WHR.nm(t.c) + ' under the map for its icons?';
     if (k === 'tile15') return 'Reputation 15: take the tile or 1 appeal';
     if (k === 'okapi' && t.gift) return 'Lantern: play this sponsor for free, or skip';
     if (k === 'build' && id === 'O' && !p.bld.length) return U.mv ? '' : U.bld ? 'Tap a lit space: it must cover the star' : 'Pick a pen. It starts on the star in the middle';
     if (k !== 'turn' || U.act || P.xpick) return '';
     if (id === 'Q' && p.supports) { var q = fresh('ring', 'plots2', 'Put away a card: your action gets 1 stronger'); if (q) return q; }
     if (p.saved && p.saved.length) { q = fresh('kept', 'sea3', p.saved[0] === 'kicon' ? 'Kept tile: 1 missing icon for a base project' : 'You kept a tile: use it on a turn of yours'); if (q) return q; }
-    var S = { K: 'Animals open the landing of their continent', L: 'The shelter takes in an animal for its icons', M: 'Build beside a cave to store a hand card', N: 'Build over a gear: a slot gets stronger', O: 'Start on the star, then fill whole gardens', P: 'A lantern finds a sponsor to play for free' }[id];
-    return S ? fresh('map' + id, /[KL]/.test(id) ? 'newmaps' : /[PQ]/.test(id) ? 'plots2' : 'plots', S) : '';
+    var S = { R: 'An animal in its own area earns a reward', S: 'Rescue spaces keep animals for their icons', K: 'Animals open the landing of their continent', L: 'The shelter takes in an animal for its icons', M: 'Build beside a cave to store a hand card', N: 'Build over a gear: a slot gets stronger', O: 'Start on the star, then fill whole gardens', P: 'A lantern finds a sponsor to play for free' }[id];
+    return S ? fresh('map' + id, /[KLRS]/.test(id) ? 'newmaps' : /[PQ]/.test(id) ? 'plots2' : 'plots', S) : '';
   }
   function tilesWin(list) {   // before the action: the kept tiles and the ring, each with what it does
     var w = WHR.el('div', 'wh-tiles15');

@@ -20,8 +20,14 @@ var WHART = (function () {
   /* the big scenes behind the screens, as css variables: the meadow under the table at once, the journey's when nothing else is to do */
   function ground(v, stem) { var u = url(stem); if (u) document.documentElement.style.setProperty(v, 'url(' + u + ')'); }
   ground('--wh-meadow', 'bg-meadow'); ground('--wh-back', 'ui-cardback'); setTimeout(function () { ground('--wh-start', 'bg-start'); ground('--wh-scene', 'bg-scene'); ground('--wh-twist', 'bg-twist'); ground('--wh-result', 'bg-result'); }, 1500);
+  (function () { var W = window.WH_DATA && WH_DATA.wing; if (!W || !window.WH_TOY || !window.WH_WORLD) return; var B = window.WH_TOYBOX || {};
+    Object.keys(W.art).forEach(function (n) { WH_TOY[n] = WH_TOY[W.art[n]]; if (B[W.art[n]]) B[n] = B[W.art[n]]; });
+    Object.keys(W.sponsorArt).forEach(function (n) { WH_WORLD.sponsors[n] = WH_WORLD.sponsors[W.sponsorArt[n]]; });
+    Object.keys(W.finalArt).forEach(function (n) { WH_WORLD.finals[n] = WH_WORLD.finals[W.finalArt[n]]; });
+    WH_WORLD.projects[133] = WH_WORLD.projects[601]; })();
   function pad3(d) { while (d.length < 3) d = '0' + d; return d; }
   function cardStem(id) {
+    id = { a561: 'a525', s281: 's652', s282: 's651', 'b-s281': 's652' }[id] || id;   // our nearest drawings; own paintings still to come
     var m = /^([asp])(\d+)$/.exec(id) || /^(f)(\d+)$/.exec(id);
     if (m) return m[1] + '-' + pad3(m[2]);
     if ((m = /^u(\d+)$/.exec(id))) return 'u-U' + m[1];
@@ -37,6 +43,6 @@ var WHART = (function () {
     alone: function (id) { var m = /^a?(\d+)$/.exec(String(id)); return m ? url('c-' + m[1]) : null; },   /* the animal without its card, for the pen */
     box: function (id) { var m = /^a?(\d+)$/.exec(String(id)); return m && window.WH_WORLD ? WH_WORLD.box(m[1]) : null; },
     icon: function (key) { return ICON[key] ? url(ICON[key]) : null; },   /* sci (research) has no picture */
-    bld: function (type) { return url(BLD[type] || 'b-' + type); }   /* b-s243 ...: the special buildings of sponsor cards */
+    bld: function (type) { return url(BLD[type] || 'b-' + (type === 's281' ? 's652' : type)); }   /* b-s243 ...: the special buildings of sponsor cards */
   };
 })();
