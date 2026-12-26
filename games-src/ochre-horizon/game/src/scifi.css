@@ -1,0 +1,54 @@
+/* The sci-fi look (Settings, Look): a control room in orbit. Dark glass, thin light, cyan for what one reads, ember for what one does. The poster look is table.css alone. */
+html.sf{--ink:#eaf6ff;--cream:#e6f3fb;--brass:#58d5e8;--hd:'Oxanium','Space Grotesk',system-ui,sans-serif;--go:#ff9a45;--ln:#3f86a3;--gls:rgba(9,20,34,.93);color-scheme:dark}
+html.sf body{background:#070d18}
+html.sf :is(h1,h2,h3,h4),html.sf body :is(#gen,.q,.fl,#turn,.pt tr.tt td,.pay b,.sc span,.backs b,.ro,.well .n,.well .n span,.card .cost,.card .vp,.card .on,.mini .on,.cu b){font-weight:700}
+/* glass panel with four bright corners */
+html.sf .wood{border:1px solid var(--ln);border-radius:4px;box-shadow:0 0 0 1px rgba(4,10,18,.8),0 10px 24px rgba(0,0,0,.5);
+ background:linear-gradient(#7fe9f7,#7fe9f7) 0 0/14px 2px,linear-gradient(#7fe9f7,#7fe9f7) 0 0/2px 14px,linear-gradient(#7fe9f7,#7fe9f7) 100% 0/14px 2px,linear-gradient(#7fe9f7,#7fe9f7) 100% 0/2px 14px,linear-gradient(#7fe9f7,#7fe9f7) 0 100%/14px 2px,linear-gradient(#7fe9f7,#7fe9f7) 0 100%/2px 14px,linear-gradient(#7fe9f7,#7fe9f7) 100% 100%/14px 2px,linear-gradient(#7fe9f7,#7fe9f7) 100% 100%/2px 14px,linear-gradient(180deg,rgba(24,52,78,.94),var(--gls) 46px);background-repeat:no-repeat}
+html.sf .btn{border-radius:4px;background:linear-gradient(#1f4560,#143147);box-shadow:inset 0 0 0 1px #4a93b0;color:#eaf6ff}
+html.sf .btn.go{background:linear-gradient(#ffb060,#f7822e);box-shadow:inset 0 0 0 1px #ffd9ac,0 0 14px rgba(255,140,50,.35);color:#1c0d03}
+html.sf .seg .btn.on{background:#6fe3f2;box-shadow:none;color:#06202a}
+html.sf .btn[disabled]{opacity:1;background:#132333;box-shadow:inset 0 0 0 1px #2c4a5e;color:#8fa9b9}
+html.sf :is(.sg h3,.krow h4){color:#7fe9f7}html.sf .pt small{color:#a9cbdc}html.sf :is(.rm .r1 em,.well .pr){color:#ffc27d}
+/* cards: the picture is a screen, the words stand on dark glass */
+html.sf .card{background:#12253a;color:#eaf6ff;border-radius:calc(var(--cw)*.04);--k:#2f9a5c;box-shadow:0 0 0 2px var(--k),0 0 0 3px #050b14,0 6px 14px rgba(0,0,0,.6)}
+html.sf .card.active{--k:#2f7fd0}html.sf .card.event{--k:#d8483f}html.sf .card.corp{--k:#c98a1e}html.sf .card.opener{--k:#8a5fd0}
+html.sf .card .cost{border-radius:0;clip-path:polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%);background:#ffc93d;color:#241600;box-shadow:none}
+html.sf .card :is(.pw,.rq){border-color:#050b14}html.sf .card .rq{background:#1d3a55;color:#eaf6ff}html.sf .card .rq.mx{background:#6b2430}
+html.sf .card .vp{background:#f06a35;color:#1c0a02;box-shadow:0 0 0 2px #12253a}html.sf :is(.card,.mini) .on{background:#e6f3fb;color:#0b1a28;box-shadow:0 0 0 1px #050b14}
+html.sf .ar{color:#ffa266}html.sf .pb{background:#8a5a3a}
+html.sf .mini{background:#12253a;color:#eaf6ff;border-radius:4px;--k:#2f9a5c;box-shadow:0 0 0 2px var(--k),0 0 0 3px #050b14}html.sf .mini.active{--k:#4a9be8}html.sf .mini.event{--k:#ee6257}
+html.sf .mk{background:#6fe3f2;color:#06202a;box-shadow:0 0 0 2px #06202a}html.sf .mini.used .mk{background:#3a4c5a}
+html.sf .mp{border-radius:4px;box-shadow:0 0 0 2px var(--k),0 0 0 3px #050b14}
+html.sf #hand .card.can{box-shadow:0 0 0 2px var(--k),0 0 0 4px #6fe3f2,0 0 16px rgba(111,227,242,.45)}
+html.sf .backs i{background:repeating-linear-gradient(0deg,#1d5870 0 3px,#174559 3px 6px);box-shadow:0 0 0 1.500px #7fe9f7,0 0 0 2px #050b14}
+/* my resources: tanks with a scale */
+html.sf .well{border-radius:3px;background:repeating-linear-gradient(0deg,rgba(111,227,242,.07) 0 1px,transparent 1px 12px),rgba(3,9,17,.75);box-shadow:inset 0 0 0 1px #2b5a70;color:#eaf6ff}
+html.sf .well.ready{box-shadow:inset 0 0 0 2px #ff9a45,inset 0 0 18px rgba(255,154,69,.35)}
+html.sf .trk i{background:#4f8298;opacity:1}html.sf .trk i.at{background:#6fe3f2;box-shadow:0 0 0 1px #06202a,0 0 8px #6fe3f2;border-radius:2px}
+html.sf .por{box-shadow:0 0 0 2px #7fe9f7}html.sf .rm.on .por{box-shadow:0 0 0 3px #ff9a45,0 0 14px #ff9a45}
+html.sf .row .ii{background:#0a1a28;box-shadow:inset 0 0 0 1px #3f86a3}html.sf button.row:hover{background:rgba(111,227,242,.12)}html.sf .row.ready{background:rgba(255,154,69,.2);box-shadow:inset 0 0 0 2px #ff9a45}
+html.sf :is(.dc){border-radius:4px;background:rgba(3,9,17,.6);box-shadow:inset 0 0 0 1px #2b5a70}html.sf .dc .pick{border-radius:3px;background:#1a3d55;color:#eaf6ff}html.sf .dc.on{background:#0f4a58;color:#fff;box-shadow:inset 0 0 0 2px #6fe3f2}html.sf .dc.on .pick{background:#6fe3f2;color:#06202a}
+html.sf body.tall .small .dc.on{outline-color:#6fe3f2}html.sf body.tall .small .dc.on::after{background:#6fe3f2;color:#06202a}
+html.sf #shade{background:rgba(3,8,16,.74)}html.sf #win .hd{border-bottom:1px solid #2b5a70;margin-bottom:8px}html.sf #win .ft{border-top:1px solid #2b5a70}html.sf .why{background:#64222c;border-radius:4px}
+html.sf #win{background:linear-gradient(#7fe9f7,#7fe9f7) 0 0/26px 2px no-repeat,linear-gradient(#7fe9f7,#7fe9f7) 100% 0/26px 2px no-repeat,linear-gradient(180deg,#17344c,#0b1a2b 70px)}html.sf body.tall #win{border-radius:8px 8px 0 0}
+html.sf .fl{background:#0a1a28;border-radius:4px;box-shadow:0 0 0 1px #7fe9f7}html.sf .fl.bad{box-shadow:0 0 0 2px #ff6a50}
+html.sf #bar .sc{border-radius:4px}html.sf .ro{text-shadow:0 1px 3px #000,0 0 8px #000}
+html.sf .chg{animation-name:chgs}@keyframes chgs{to{box-shadow:0 0 0 3px #6fe3f2}}html.sf .card.chg{animation:none;outline-color:#6fe3f2}
+/* the planet */
+html.sf .hex .ho{fill:rgba(20,16,34,.3);stroke:rgba(190,236,246,.55)}html.sf .hex.oc .ho{fill:rgba(28,110,190,.42);stroke:#7fd8ff}html.sf .hex.vo .ho{fill:rgba(74,12,18,.6)}html.sf .hex.rs .ho{fill:rgba(96,120,150,.45)}
+html.sf .hex.tgt .ho{fill:rgba(111,227,242,.4);stroke:#d8fbff;animation-name:tgs}@keyframes tgs{to{fill:rgba(160,244,255,.66)}}html.sf .hex.sel .ho{fill:#d8fbff}
+/* no posts: the screens hang in the glass of the control room */
+html.sf .post{display:none}
+html.sf #title h1{color:#f2fbff;font-weight:800;letter-spacing:-.01em;text-shadow:0 0 28px rgba(255,140,60,.55),0 2px 10px #050b14}
+html.sf #turn{background:#0b1a2b}
+/* boxes and cards, journey card */
+html.sf #gxBoxes{--bx-bg:#0a1828;--bx-ink:#eaf6ff;--bx-soft:#a9cbdc;--bx-line:#3f86a3;--bx-rule:#2b5a70;--bx-sheet:#12283d;--bx-off:#0c1c2c;--bx-hover:#1b3c56;--bx-acc:#6fe3f2;--bx-accink:#06202a;--bx-link:#ffb673;--bx-head:#10283c;--bx-headink:#eaf6ff;--bx-pic:#0d2233;color-scheme:dark}
+html.sf #gxBoxes .bps i::after{background:#eaf6ff}html.sf #gxBoxes .bps[aria-checked=true] i::after{background:#06202a}html.sf #gxBoxes#gxBoxes :is(h2,h3){font-weight:700}
+html.sf .gxc.gxj-on{--gxj-card:#10263a;--gxj-ink:#eaf6ff;--gxj-dim:#a9cbdc;--gxj-line:#2b5a70;--gxj-go:#c2500f;--gxj-head:#0b1a2b}
+html.sf .gxc.gxj-on{--gxj-road:#173650;--gxj-road-edge:#4a93b0;--gxj-ahead:#7fe9f7;--gxj-walk:#ff9a45;--gxj-walk-edge:#8a3f10;--gxj-next:#d8551c}
+html.sf .gxj-puck .rim{fill:#06121e}html.sf .gxj-puck .top{fill:#4a93b0}html.sf .gxj-puck .in{fill:#12304a}html.sf .gxj-puck.done .in{fill:#1f6b4c}html.sf .gxj-puck.next .in{fill:#c2500f}
+html.sf .gxj-on .gxj-lv{background:#050b14}html.sf .gxj-on .gxj-lv button[aria-pressed=true]{background:#6fe3f2;color:#06202a}
+html.sf .gxj-on :is(.gxj-t h2,.gxj-card h3){font-weight:700}
+/* the rules book */
+html.sf #gxr#gxr.gxr{--gxr-paper:#0d1f31!important;--gxr-ink:#eaf6ff!important;--gxr-soft:#a9cbdc!important;--gxr-line:#2b5a70!important;--gxr-head:#10283c!important;--gxr-headInk:#eaf6ff!important;--gxr-go:#ff9a45!important;--gxr-goInk:#1c0d03!important;color-scheme:dark}

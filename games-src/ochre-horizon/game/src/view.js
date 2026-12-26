@@ -39,7 +39,7 @@ function layout(m) {
   if (b.classList.contains('t')) {   // title: the planet beside (laptop) or above (phone) the words, never under them
     var d3 = wide ? Math.min(H * .78, W * .44) : Math.min(W * .8, H - 460); L.cx = wide ? W * .3 : W / 2; L.cy = wide ? H * .47 : 104 + d3 / 2; L.R = d3 * .45; box('pl', L.cx - d3 / 2, L.cy - d3 / 2, d3, d3); $('title').style.cssText = wide ? 'left:' + W * .54 + 'px;right:' + W * .06 + 'px' : '--gap:' + (d3 + 24) + 'px';
   }
-  var w = $('world'); w.setAttribute('viewBox', '0 0 ' + W + ' ' + H); var key = [W, H, Math.round(L.cx), Math.round(L.cy)].join(); if (L.key !== key) { L.key = key; w.innerHTML = A.scene(W, H, L.cx, L.cy, L.R); }
+  var w = $('world'); w.setAttribute('viewBox', '0 0 ' + W + ' ' + H); var key = [W, H, Math.round(L.cx), Math.round(L.cy)].join(); if (L.key !== key) { L.key = key; w.innerHTML = (UI.look === 'scifi' ? A.orbit : A.scene)(W, H, L.cx, L.cy, L.R); }
   if (UI.on) render();
 }
 // ---------- the planet ----------
@@ -53,7 +53,7 @@ function mapCube(k, x, y) {
   return '<g transform="translate(' + (x - 3) + ' ' + (y - 3) + ')"><rect width="6" height="6" rx="1.2" fill="' + c[0] + '" stroke="#2a1a22" stroke-width=".5"/><svg x=".6" y=".6" width="4.8" height="4.800" style="color:' + c[1] + '">' + A.gl(k).replace('class="gl"', 'width="4.8" height="4.8"') + '</svg></g>';
 }
 function mapSVG() {
-  var G = OH.G, s = '<defs><radialGradient id="plg" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#f2a062"/><stop offset=".5" stop-color="#cf6236"/><stop offset=".85" stop-color="#8f3523"/><stop offset="1" stop-color="#5a2020"/></radialGradient><clipPath id="plc"><circle r="92"/></clipPath></defs><circle r="103" fill="rgba(42,14,20,.72)"/><circle r="93.5" fill="#2a1a22"/><circle r="92" fill="url(#plg)"/>', i, a;
+  var G = OH.G, s = '<defs><radialGradient id="plg" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#f2a062"/><stop offset=".5" stop-color="#cf6236"/><stop offset=".85" stop-color="#8f3523"/><stop offset="1" stop-color="#5a2020"/></radialGradient><clipPath id="plc"><circle r="92"/></clipPath></defs>' + (UI.look === 'scifi' ? '<circle r="104" fill="#0a1828" stroke="#4a93b0" stroke-width=".8"/><circle r="93.5" fill="#050b14" stroke="#7fe9f7" stroke-width=".8"/>' : '<circle r="103" fill="rgba(42,14,20,.72)"/><circle r="93.5" fill="#2a1a22"/>') + '<circle r="92" fill="url(#plg)"/>', i, a;
   var land = { a: '<ellipse cx="-8" cy="14" rx="62" ry="44" fill="#9a4a34"/><ellipse cx="-8" cy="16" rx="46" ry="31" fill="#b5623e"/><path d="M-95-40Q-40-70 20-48T95-58V-95H-95z" fill="#8f3f30"/><path d="M-52 74Q0 58 52 74L40 96H-40z" fill="#e9f3f2"/>', b: '<path d="M-95-10L-60-52-34-18-12-60 14-22 40-56 62-20 95-46V-95H-95z" fill="#8a3a33"/><path d="M-95 44Q-40 26 0 42T95 34V60Q30 74-20 62T-95 72z" fill="#c9784a"/><ellipse cx="-58" cy="-30" rx="12" ry="5" fill="#6d2a2a"/><ellipse cx="0" cy="88" rx="40" ry="12" fill="#e9f3f2"/>',
     c: '<ellipse cx="4" cy="-6" rx="84" ry="52" fill="#d98a52"/><ellipse cx="10" cy="-2" rx="58" ry="32" fill="#e8a468"/><path d="M-95 52Q-40 40 10 54T95 46V95H-95z" fill="#9a4630"/><circle cx="-52" cy="-52" r="11" fill="#a8523a"/><ellipse cx="0" cy="88" rx="40" ry="12" fill="#e9f3f2"/>',
     d: '<ellipse cx="0" cy="0" rx="78" ry="78" fill="#7d4a46"/><ellipse cx="0" cy="0" rx="56" ry="56" fill="#a9b9bd"/><ellipse cx="0" cy="0" rx="30" ry="28" fill="#eef7f7"/><path d="M-26 6Q-4-8 24 4" stroke="#a9c4c8" stroke-width="3" fill="none"/><ellipse cx="0" cy="88" rx="40" ry="12" fill="#e9f3f2"/>',
