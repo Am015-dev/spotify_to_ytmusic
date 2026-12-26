@@ -23,7 +23,7 @@ function showTitle() {
     (sv ? '<button type="button" class="btn" data-t="resume">Continue your game <small>(round ' + (sv.G.round + 1) + ')</small></button>' : '') +
     '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="quick">Play: the full game' + (boxNames(CFG.box).length ? '<span>with ' + boxNames(CFG.box).length + (boxNames(CFG.box).length > 1 ? ' extra boxes' : ' extra box') + '</span>' : '') + '</button>' +
     '<button type="button" class="btn" data-t="story">Story: The Lesser Smudge</button>' +
-    '<button type="button" class="btn" data-t="how">How to play</button>' + (first ? '' : tut) + '</div>';
+    '<div class="two"><button type="button" class="btn" data-a="boxes">Boxes and cards</button><button type="button" class="btn" data-t="how">How to play</button></div>' + (first ? '' : tut) + '</div>';
   el.hidden = false;
   $$('#title [data-t]').forEach(function (b) { b.onclick = function () { var t = b.dataset.t; sfx('tap'); if (t === 'resume') resume(loadSave()); if (t === 'story') openStory(); if (t === 'quick') showConfig(); if (t === 'first') tutStart(); if (t === 'how') { GX.show('rulesd'); } }; });
   musicSync();
@@ -42,7 +42,7 @@ function showConfig() {
     h += '<div class="lab">Computer skill</div><div class="seg">' + ['easy', 'normal', 'hard'].map(function (l) { return '<button type="button" class="btn' + (CFG.lvl === l ? ' on' : '') + '" data-l="' + l + '">' + l[0].toUpperCase() + l.slice(1) + '</button>'; }).join('') + '</div>' +
       '<div class="lab">Round goals</div><div class="seg">' + [['green', 'Race (most wins)'], ['blue', '1 point each, max 5']].map(function (o) { return '<button type="button" class="btn' + ((CFG.side || 'green') === o[0] ? ' on' : '') + '" data-side="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>' + (CFG.side === 'blue' && CFG.box.x1 ? '<div class="note">With Old World birds the race is the better game: some new goals come nearly by themselves.</div>' : '') +
       '<div class="lab">Who starts</div><div class="seg">' + [['you', 'You'], ['random', 'Random']].map(function (o) { return '<button type="button" class="btn' + ((CFG.first || 'random') === o[0] ? ' on' : '') + '" data-first="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="lab">Extra boxes</div><div class="boxes">' + BOXES.map(function (x) { return '<button type="button" class="btn boxb' + (CFG.box[x[0]] ? ' on' : '') + '" data-box="' + x[0] + '" aria-pressed="' + !!CFG.box[x[0]] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') +
+      '<div class="lab">Extra boxes</div><button type="button" class="btn" data-a="boxes">See the cards of each box</button><div class="boxes">' + BOXES.map(function (x) { return '<button type="button" class="btn boxb' + (CFG.box[x[0]] ? ' on' : '') + '" data-box="' + x[0] + '" aria-pressed="' + !!CFG.box[x[0]] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') +
       (CFG.box.x2 ? '' : '<button type="button" class="btn boxb' + (CFG.box.mats ? ' on' : '') + '" data-box="mats" aria-pressed="' + !!CFG.box.mats + '"><b>Only the new mats</b><span>of Southern Isles: other gains and trades.</span></button>') +
       (CFG.n <= 2 ? '<button type="button" class="btn boxb' + (CFG.box.pair ? ' on' : '') + '" data-box="pair" aria-pressed="' + !!CFG.box.pair + '"><b>The pair map</b><span>of Eastern birds, for 2: each bird puts a token on it.</span></button>' : '') +
       (CFG.box.x6 ? [['calm', 'Without the hummingbirds', 'Only the birds of Hummingbird Garden.'], ['short', 'A shorter game', '1 turn less in every round.']].map(function (x) { return '<button type="button" class="btn boxb' + (CFG.box[x[0]] ? ' on' : '') + '" data-box="' + x[0] + '" aria-pressed="' + !!CFG.box[x[0]] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') : '') + '</div></div>';
@@ -169,7 +169,7 @@ function bootDrawers() {
         S.appendChild(GX.row('Ask me about optional powers', GX.onoff(askOpt(), setAsk), 'Off: trades, tucking a card and paying an egg are passed by.')); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; try { localStorage.setItem('pp-snd', v ? '1' : '0'); } catch (e) { } }))); var mb = document.createElement('button'); mb.className = 'btn'; mb.type = 'button'; mb.textContent = (window.PP_MUSIC || []).length ? 'Pick songs' : 'No songs yet'; mb.disabled = !(window.PP_MUSIC || []).length; mb.onclick = function () { try { GXMUS.open(); } catch (e) { } }; S.appendChild(GX.row('Music', [mb], 'Songs play here once the music files are added.')); },
       help: function (S) {
-        var c = document.createElement('button'); c.className = 'btn'; c.type = 'button'; c.textContent = 'All cards'; c.onclick = function () { GX.close(); try { GX.refOpen(); } catch (e) { } };
+        var c = document.createElement('button'); c.className = 'btn'; c.type = 'button'; c.textContent = 'Boxes and cards'; c.dataset.a = 'boxes';
         S.appendChild(GX.row('Read', [c])); try { if (window.GXH) S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Perch & Plume', version: '1.0', text: 'Original birds and names. Food, egg and cube icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.' } });
   } catch (e) { }

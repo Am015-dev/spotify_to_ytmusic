@@ -75,4 +75,14 @@
     setup: function () { showTitle(); openStory(); return GXS.wait(function () { return document.querySelector('.gxc'); }); },
     checks: [{ kind: 'visible', sel: '.gxc', name: 'story map' }, { kind: 'fn', name: 'fifteen stops', fn: function () { return window.CAMPAIGN.chapters.length === 15 || 'n=' + window.CAMPAIGN.chapters.length; } }]
   });
+  GXS.add({
+    id: 'pp-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { CFG.box = Object.assign({}, DEFBOX); showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [
+      { kind: 'fn', name: 'every box holds the published cards; only one goal tile (2 goals) is not public', fn: function () { var m = BXP.missing(); return m.length === 1 && /167 of 169/.test(m[0]) || m.join(', ') || 'none missing: update the check'; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return !!CFG.box.x1; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="x1"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 96 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }
+    ]
+  });
 })();
