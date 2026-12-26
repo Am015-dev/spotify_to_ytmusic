@@ -35,6 +35,11 @@
     });
     return !bad.length || bad.join('; ');
   }
+  GXS.add({ id: 'ed-boxes', name: 'Boxes and cards', ask: 'Is every card of every box listed, with its picture?', when: function () { return ready() && window.EDBX; }, setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); EDBX.open(); return wait(200); },
+    checks: [{ kind: 'fn', name: 'every box holds its printed number', fn: function () { return !EDBX.missing().length || EDBX.missing().join('; '); } },
+      { kind: 'fn', name: '365 pieces, each with a name, a text and a picture', fn: function () { var n = 0, bad = []; ['base-a', 'base-b', 'base-c', 'base-d', 'base-e', 'base-f', 'base-plus', 'base-modes'].forEach(function (b) { n += EDBX.total(b); document.querySelector('[data-bpbox="' + b + '"]').click(); document.querySelectorAll('#gxBoxes .bpc').forEach(function (c) { if (!c.querySelector('.bpf .edbx *') || /undefined|NaN|\[object/.test(c.textContent) || !c.querySelector('.bpt b').textContent || c.querySelector('.bpt').children.length < 3) bad.push(c.dataset.bpcard); }); }); return n === 365 && !bad.length || n + ' pieces; ' + bad.slice(0, 8).join(); } },
+      { kind: 'fn', name: 'chapter D: 59 pieces and a card opens big', fn: function () { document.querySelector('[data-bpbox="base-d"]').click(); if (EDBX.total('base-d') !== 59) return EDBX.total('base-d'); document.querySelector('#gxBoxes .bpc').click(); var big = document.querySelector('#gxBoxes .bpbig'); if (!big || !big.querySelector('.eternal')) return 'no big card'; big.querySelector('[data-bpclose]').click(); return !document.querySelector('#gxBoxes .bpbig') || 'stays open'; } },
+      { kind: 'fn', name: 'back to the table', fn: function () { EDBX.close(); return !document.querySelector('#gxBoxes') || 'open'; } }] });
   var awake = function (g) { g.woke = [{ id: 'mirror', gem: null, by: 1 }]; g.rows[2].et = ['maze', 'coil']; g.rows[2].lap = 1; g.decks.mirror = []; };
   GXS.add({ id: 'ed-info', name: 'Info on my turn', ask: 'Tap any piece: does a sheet explain it?', when: ready,
     setup: function () { base({ hand: [N(2, 'red'), N(5, 'blue'), N(4, 'red')], f: awake }); }, checks: [{ kind: 'fn', name: 'every piece, nothing picked', fn: pieces },

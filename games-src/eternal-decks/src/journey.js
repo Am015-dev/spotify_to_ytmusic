@@ -98,6 +98,7 @@
       '<h1>Nine Sleepers</h1><p class="edj-tag">Together, win 4 stars before anyone is stuck without a move.</p></div><div class="edj-go">' +
       (learned ? quick + jour + first : first + quick + jour) +
       '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="setup">Chapter and level</button><button type="button" class="edj-b sec small wide" data-go="record">My record</button></div>' +
+      '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-bx-open>Boxes and cards</button></div>' +
       (cont ? '<div class="edj-row"><button type="button" class="edj-b sec small wide" data-go="continue">Continue the game in progress</button></div>' : '') +
       (tables.length > 1 ? '<div class="edj-row"><span>Table</span>' + seg('felt', tables.map(function (k) { return [k, REWARD.table[k] || k]; }), D.body.dataset.felt) + '</div>' : '') +
       (backs.length > 1 ? '<div class="edj-row"><span>Card back</span>' + seg('back', backs.map(function (k) { return [k, REWARD.cardback[k] || k]; }), D.body.dataset.back) + '</div>' : '') +

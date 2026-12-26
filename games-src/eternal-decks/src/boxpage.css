@@ -1,0 +1,22 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the picture book */
+#gxBoxes{--bx-bg:#fdf5e4;--bx-ink:#2a1d12;--bx-soft:#6b4a34;--bx-line:#a5714c;--bx-rule:#ead9b8;--bx-sheet:#fffaf0;--bx-off:#fffaf0;--bx-hover:#ffeaa6;--bx-acc:#f2c84b;--bx-accink:#2a1d12;--bx-link:#8f3d22;--bx-head:#45292e;--bx-headink:#fdf6e6;--bx-pic:#dfe9e2;--bx-font:'Alegreya Sans',system-ui,sans-serif;user-select:text}
+/* no box has a switch: the two "all boxes" buttons and the count of expansions would say nothing */
+#gxBoxes .bpq,#gxBoxes .bpsum,#gxBoxes .bplist>p{display:none}#gxBoxes>header h2{flex:1}
+#gxBoxes .bpt em,#gxBoxes .bpin,#gxBoxes .bpx{font-size:16px}
+#gxBoxes .bpf{background:var(--bx-pic);box-sizing:border-box;min-width:0}
+#gxBoxes .edbx{display:flex;justify-content:center;align-items:center;min-height:56px}#gxBoxes .edbx :is(.card,.eternal,.stone){position:relative!important;left:auto!important;top:auto!important;box-sizing:border-box}
+#gxBoxes .edbx .stone{display:grid;place-items:center;flex:none}#gxBoxes .edbx .stone b{color:#fff}
+#gxBoxes .edbx-col{display:flex;flex-direction:column;align-items:center;gap:6px}#gxBoxes .edbx-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#gxBoxes .edbx-pl{width:76px;height:64px}#gxBoxes .edbx-pl>svg,#gxBoxes .edbx-pl .pic>svg{width:36px;height:36px;fill:currentColor}#gxBoxes .edbx .plaque .rt{font-size:18px}
+#gxBoxes .edbx-sm{width:44px;height:48px}#gxBoxes .edbx-sm>svg{width:24px;height:24px;fill:currentColor}#gxBoxes .edbx-sm .rt{font-size:16px}
+#gxBoxes .edbx-gem{width:34px;height:34px;margin:8px}
+#gxBoxes .edbx-disc{width:72px;height:72px;border-radius:50%;background:#96613d;color:#fff3d8;display:grid;place-items:center}#gxBoxes .edbx-disc svg{width:46px;height:46px}#gxBoxes .edbx-disc .sk{fill:#efe6d0}#gxBoxes .edbx-hp{color:#fff;background:#b8372b;border-radius:8px;padding:4px 10px;font-size:24px}
+#gxBoxes .edbx-ll{width:66px;height:88px}#gxBoxes .edbx-ll svg{width:56%;height:56%}
+#gxBoxes .edbx-slot{width:70px;height:80px;box-sizing:border-box}
+#gxBoxes .edbx-die svg{width:72px;height:72px}
+#gxBoxes .edbx .star.edbx-big{width:66px;height:66px}
+#gxBoxes .edbx .puz.big{padding:8px;gap:3px}#gxBoxes .edbx .puz.big i{width:16px;height:16px}
+#gxBoxes .edbx .stask{min-width:64px;height:48px}#gxBoxes .edbx .stask :is(b,i){font-size:18px}
+#gxBoxes .edbx .rv5{gap:2px}#gxBoxes .edbx .rv5 i{width:16px;height:26px}#gxBoxes .edbx .rv5 svg{width:17px;height:24px}
+@media (max-width:899px){#gxBoxes .edbx-col .card{--w:28px!important;width:28px!important;height:40px!important}}
+#gxBoxes .edbx .card.dk .cap{color:#efe6d0}

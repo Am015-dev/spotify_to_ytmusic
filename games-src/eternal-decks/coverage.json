@@ -33,7 +33,8 @@
      "published": 11,
      "ours": 11,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "Ten different row rules and a second Any card (the bonus of the top row). The Mirror row card is counted under stage C. The printed box lists 16 row cards: these 11, the 4 ghost rows and the Mirror row."
     },
     {
      "what": "River Prisms",
@@ -422,7 +423,8 @@
      "test": "rules-test.js L4",
      "source": "BOOK"
     }
-   ]
+   ],
+   "not_counted": "The printed box also lists stage cards (boards for a chapter's own places) and aid and player reminder cards. They add no rule; the table and the rules book do their job, so they are not among the 365."
   },
   {
    "id": "base-b",

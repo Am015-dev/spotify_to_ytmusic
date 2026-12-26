@@ -46,7 +46,7 @@
     }
     return o.join('');
   }
-  var X = U.stage = { taskText: function (x) { return taskText(x); }, STAGES: STAGES, DUSK: DUSK, MODES: MODES };
+  var X = U.stage = { taskText: function (x) { return taskText(x); }, taskHTML: taskHTML, puzzleHTML: puzzleHTML, five: five, DKN: DKN, KEY: KEY, STAGES: STAGES, DUSK: DUSK, MODES: MODES };
   X.title = function (G) { return G.mode === 'practice' ? 'Practice' : (G.story ? 'Story: ' : '') + STAGES[G.stage || 'A'].name + (G.plus ? ' at Dusk' : ''); };
   X.strip = function (G, L, T, pos) {
     var g = L.goal, left = G.stage ? (L.port ? '' : '<b>Keys ' + G.keys + ' of 4</b>') + keys(G) : '<b>' + (G.mode === 'practice' ? 'Awake ' + G.woke.length + ' of 9' : 'Stars ' + ED.nStars(G) + ' of 4') + '</b>' + (G.mode === 'practice' ? '' : [0, 1, 2, 3].map(function (k) { return H.starIcon(k < ED.nStars(G), 'goal'); }).join(''));

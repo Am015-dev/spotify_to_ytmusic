@@ -24,6 +24,7 @@
     brew: 'Make any unused Gem without paying cards, but not 1·5·9.', mirror: 'A Prism from the Used pile goes back on the Prism pile.', maze: 'Swap it with any card on the rows. It stays there as a Prism, that card comes to your hand.',
     coil: 'Take any two cards from the River into your hand.', dust: 'Draw 3 cards from any decks, yours or your teammates’.'
   };
+  U.powers = POWER;
   // Bright, Drift and Clay Sleepers: a help or one effect in place of a curse
   function later(id, w, r, a) {
     var g = G(), L = E[id], cs = ED.eternalDeck(id), HELP = { two: 'Everybody may play one or two cards a turn, on rows or into the River.', colour: 'Two cards of one colour may lie side by side, never three.', four: 'Everybody draws back to 4 cards.', number: 'Two equal numbers may lie side by side, never three. Up and Down rows still need higher or lower.' };

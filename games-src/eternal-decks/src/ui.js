@@ -713,6 +713,7 @@ if (e.ev === 'camp') step('The Any card goes on the ' + rowName(V.rows[e.row]) +
     var w = win('<h3>Settings</h3><button class="btn" data-back="1">Back to the menu</button><div class="mrow"><span>New game, same level: players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
 '<div class="mrow"><span>Teammates’ moves</span><span><button class="btn" data-auto="0" aria-pressed="' + !U.auto + '">I tap</button><button class="btn" data-auto="1" aria-pressed="' + !!U.auto + '">On their own</button></span></div>' +
       '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
+      '<div class="mrow"><span>Every card, box by box</span><span><button class="btn" data-bx-open>Boxes and cards</button></span></div>' +
       (window.EDJ ? '<div class="mrow"><span>First game, Journey</span><span><button class="btn" data-home="1">Title screen</button></span></div>' : ''));
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
