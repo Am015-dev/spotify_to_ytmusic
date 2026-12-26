@@ -1,0 +1,4 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this sea chart */
+#gxBoxes{--bx-bg:#fbf6e8;--bx-ink:#10262d;--bx-soft:#3c545b;--bx-line:#10262d;--bx-rule:#d9ceb2;--bx-sheet:#fffdf6;--bx-off:#ece3cb;--bx-hover:#fdeec2;--bx-acc:#e3b24b;--bx-accink:#10262d;--bx-link:#8a3412;--bx-head:#0f3f49;--bx-headink:#fff3d6;--bx-pic:#b4d8cf;font-family:var(--fb);user-select:text}
+#gxBoxes .bpp{position:relative}#gxBoxes .bpp>*{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;object-fit:contain;margin:0}
+#gxBoxes .bpp .die svg{width:100%;height:100%}

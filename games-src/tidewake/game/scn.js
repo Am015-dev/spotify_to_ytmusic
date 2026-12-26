@@ -90,6 +90,13 @@
       skin
     ]
   });
+  GXS.add({
+    id: 'tw-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their pieces?', seed: 4, group: 'UI', when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { showStart(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'every box holds the printed pieces', fn: function () { return BXP.missing().join(', ') || BXP.total('base') + BXP.total('x1') === 86 || 'wrong total'; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave the expansion out', state: function () { return !!UI.setup.exp.cannon; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base box', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 56 || b + ' different pieces shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one piece big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big piece'; } }] });
   // painted art wired: each plate is painted on the element, its skin switch is on, the element visible
   function art(name, sel, file, pseudo, cls) { return { kind: 'fn', name: name, fn: function () { var e = document.querySelector(sel); if (!e) return 'missing ' + sel; var r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return 'not visible'; var c = getComputedStyle(e, pseudo || null); if ((c.backgroundImage + ' ' + c.borderImageSource).indexOf(file) < 0) return file + ' not painted'; if (cls && GXSK.classes().indexOf(cls) < 0) return cls + ' not loaded'; return true; } }; }
   GXS.add({

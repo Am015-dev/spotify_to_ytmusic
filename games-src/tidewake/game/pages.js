@@ -24,6 +24,7 @@ function homeHTML(){const s=UI.setup,n=soloV(s.variant)?1:teamN(s),r=n-1,fg=FG.s
    ${sv?bt('Continue','data-a="cont"',{go:!first,sub:contLine()}):''}
    ${NET.on?'':first?F(1):J(!sv)}
        <div class="rw big">${bt('Play','data-pg="quick" id="quickgo"',{sub:(n===1?'Solo':`The full game, ${r} rival${r>1?'s':''}`)+', '+xsub(s)})}${NET.on?'':first?J():F()}</div>
+   ${bt('Boxes and cards','data-a="boxes"',{cls:'bxb'})}
    <div class="rw">${bt(NET.on?'Online game':'Friends','data-pg="friends"')}${bt('Settings','data-gx="optd"')}${bt('Rules','data-gx="rulesd"')}</div></nav></div>`}
 function quickHTML(){const s=UI.setup,onl=isHost(),solo=soloV(s.variant),n=solo?1:teamN(s),ppl=s.seats.slice(0,n).filter(x=>x.h).length,lv=levelOf(s);
   const what=solo?'Alone against the deep':s.variant==='teams'?`${n} captains, two teams`:ppl>1?`${ppl} people at this screen, ${n-ppl} computer${n-ppl===1?'':'s'}`:ppl===0?'The computers play, you watch':'';
@@ -65,6 +66,7 @@ function startAction(a,t){const s=UI.setup=UI.setup||defaultSetup();const D=t.da
 function renderMenu(){const play=!!(G&&UI.started),cl=isClient();$('#setbody').innerHTML=`<nav class="mn">
   ${bt('Continue','data-gx="close"',{go:1})}
   ${bt('Rules','data-gx="rulesd"')}
+  ${bt('Boxes and cards','data-a="boxes"')}
   ${cl||NET.on?'':bt('Practise one rule','data-m="lessons"')}
   ${bt('Settings','data-gx="optd"')}
   ${cl||!play?'':bt(UI.jr?'Start this voyage again':UI.fg?'Start this stage again':'New game','data-m="again"')}
