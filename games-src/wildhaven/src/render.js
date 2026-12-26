@@ -485,11 +485,20 @@ var WHR = (function () {
       case 'take': return mv.from === 'deck' ? 'Take a card from the deck' : 'Take ' + nm(G.disp[mv.from]);
       case 'drop': return 'Discard ' + nm(mv.c);
       case 'sponsor': return 'Play ' + nm(mv.c);
-      case 'sbreak': { var sb = G.pend[G.pend.length - 1]; return 'Take ' + (sb.side === 2 ? 2 * sb.st : sb.st) + ' money instead (break track moves)'; }
+      case 'sbreak': { var sb = G.pend[G.pend.length - 1]; return 'Take ' + WH.sbreakPay(G.pl[sb.seat], sb) + ' money instead (break track moves)'; }
       case 'done': return 'Finish this action';
       case 'skip': return 'Skip';
       case 'stop': return 'Stop';
+      case 'alt': { var al = D.wing.alts.filter(function (a) { return a.id === mv.c; })[0]; return D.wing.altName[al.kind] + ', ' + al.name + ': ' + al.text; }
+      case 'pay': return mv.yes ? 'Pay 2 money for 1 appeal' : 'Keep the money';
+      case 'spCard': { var sc = G.pend[G.pend.length - 1]; return sc.alt === 4 ? 'Swap a sponsor with the display' : sc.side === 2 ? 'Sell a card for 4 money' : 'Sell a sponsor for 4 money'; }
+      case 'spLess': return 'One sponsor counts 2 levels less';
+      case 'shift': { var mb = G.pl[WH.toMove(G)].bld[mv.i]; return 'Move the ' + bldName(mb.type); }
+      case 'grow': return 'Enlarge the enclosure';
+      case 'cheer': return 'Take 2 appeal';
       case 'task':
+        if (mv.help) { var bare = Object.assign({}, mv); delete bare.help; return describe(G, bare) + ' with 1 more helper'; }
+        if (mv.k === 'hire') return 'Wake a new helper';
         if (mv.k === 'rep') return 'Gain reputation';
         if (mv.k === 'zoo') return 'Partner zoo: ' + iconName(mv.c);
         if (mv.k === 'uni') return 'University: ' + (unis(mv.u));
@@ -502,7 +511,7 @@ var WHR = (function () {
       case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + '' : ''); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action' + plusX(mv);
-      case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to + (mv.to === 5 ? ': strength 5 next time' : ': the cards above it gain 1 strength');
+      case 'slot': return (G.pend[G.pend.length - 1].cost ? 'Pay ' + G.pend[G.pend.length - 1].cost + ' money: ' : '') + 'Move ' + actName(mv.a) + ' to slot ' + mv.to + (mv.to === 5 ? ': strength 5 next time' : ': the cards above it gain 1 strength');
       case 'tok': return 'Token on ' + actName(mv.a);
       case 'mult': return 'Multiplier on ' + actName(mv.a);
       case 'zoo': return 'Partner zoo: ' + iconName(mv.c);

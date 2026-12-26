@@ -93,7 +93,31 @@ var WH_WING = (function () {
     { id: 'f015', name: 'Picnic Corners', key: 'pairs', th: [2, 3, 4, 5], text: 'Pairs of a kiosk and a pavilion' },
     { id: 'f016', name: 'Open Gates', key: 'conds', th: [4, 7, 10, 12], text: 'Conditions printed on the cards in your zoo' },
     { id: 'f017', name: 'World Zoo', key: 'intl', th: [], text: '1 conservation for each continent where you have more icons than the zoo on your right, partner zoos count twice, at most 4' }];
-  D.wing = { animals: animals, sponsors: sponsors, projects: projects, finals: finals, art: art, sponsorArt: { 270: 209, 272: 263, 265: 210, 266: 236, 267: 252, 268: 211, 273: 208, 275: 253, 276: 215, 277: 209 }, finalArt: { 12: 4, 13: 9, 14: 9, 15: 2, 16: 3, 17: 9 } };
+  // ---- alternate action cards: two a zoo, each replaces the card of that kind. short: what the action row says (side I, side II)
+  var KNAME = { animals: 'Animals', build: 'Build', cards: 'Cards', assoc: 'Association', sponsors: 'Sponsors' }, alts = [];
+  function L(kind, v, name, short, short2, text) { alts.push({ id: 'x-' + (kind === 'assoc' ? 'association' : kind) + '-' + v, kind: kind, v: v, name: name, short: short, short2: short2 || short, text: text }); }
+  L('animals', 1, 'Easygoing Keeper', 'Waive 1 need', null, 'If you play only 1 animal, it may miss 1 condition.');
+  L('animals', 2, 'Field Scout', 'Scout if none', null, 'With no animal in hand afterwards, turn over 4 cards (side II: 6) and keep 1.');
+  L('animals', 3, 'Welcome Deal', '1st 2 cheaper', '2 money: +1', 'Side I: the first animal costs 2 less. Side II: for each animal you may pay 2 money for 1 appeal.');
+  L('animals', 4, 'Window Shopper', 'Mark a card', null, 'After the action, mark a display animal: thrown away, it comes to you; taken any other way, you get 2 money.');
+  L('build', 1, 'Picnic Builder', 'Extra pavilion', null, 'You may build 1 extra pavilion for 3 money more than its price (side II: 2).');
+  L('build', 2, 'Snack Builder', 'Extra kiosk', null, 'You may build 1 extra kiosk for 3 money more than its price (side II: 2).');
+  L('build', 3, 'Roomy Plans', '+1 size', '+1, repeats', 'This action is 1 stronger. Side II: you may also build several buildings of one kind.');
+  L('build', 4, 'Terrain Crew', 'Rock & water', null, 'You may build over rock and water. Each such space costs 2 money (side II: pays you 2).');
+  L('cards', 1, 'Full Basket', 'No discard', null, 'You never discard after drawing with this card.');
+  L('cards', 2, 'Second Look', 'Swap 1 first', 'Swap 2 first', 'Before drawing, throw away a display or hand card for a new one, once (side II: twice).');
+  L('cards', 3, 'Early Bird', 'Snap from 3', 'Snap from 2', 'Take a display card at strength 3 (side II: 2, and two cards at 5).');
+  L('cards', 4, 'Quick Shuffle', '2: to slot 1', 'Free slot 1', 'After the action, you may move an action card to slot 1 for 2 money (side II: free).');
+  L('sponsors', 2, 'Fund Drive', '+3 money', '+5 money', 'Taking money instead of a sponsor gives 3 more (side II: 5 more).');
+  L('sponsors', 3, 'Clear Out', 'Sell 1 sponsor', 'Sell or -2', 'Once an action: discard a hand sponsor for 4 money. Side II: any hand card, or instead one sponsor counts 2 levels less.');
+  L('sponsors', 4, 'Talent Swap', 'Swap a sponsor', 'Swap + break', 'Once an action: discard a hand sponsor to take a display sponsor. Side II: also, after each break, you may play a hand sponsor by paying its level.');
+  L('assoc', 1, 'Long Distance', 'Any partner', 'Any + school', 'A partner zoo may come from the supply, not only the board. Side II: a university too.');
+  L('assoc', 2, 'Extra Hands', 'Hire a helper', 'Helper: -2', 'Side I: instead of a project you may wake a new helper. Side II: one more helper on a task makes it 2 cheaper.');
+  L('assoc', 3, 'Spare Time', 'Spare: X', 'Cheap donation', 'Side I: strength left over gives 1 X-token. Side II: a donation costs 1 less per X-token you hold.');
+  sponsors.push(S(269, 'Paddock Stretcher', 5, {}, ['aus'], 0, 'Each Australia icon you add: make an empty standard enclosure 1 space larger, or take 2 appeal. End: 1 appeal per tucked card, at most 5.', ['PASSIVE', 'ENDGAME']));
+  sponsors.push(S(280, 'Grand Makeover', 3, {}, [], 0, 'No more map bonuses. Now: move up to 3 buildings, then you may build a pavilion and a kiosk. End: 5 appeal if your map is full.', ['IMMEDIATE', 'ENDGAME']));
+  sponsors.sort(function (a, b) { return a.n - b.n; });
+  D.wing = { alts: alts, altName: KNAME, animals: animals, sponsors: sponsors, projects: projects, finals: finals, art: art, sponsorArt: { 269: 252, 280: 215, 270: 209, 272: 263, 265: 210, 266: 236, 267: 252, 268: 211, 273: 208, 275: 253, 276: 215, 277: 209 }, finalArt: { 12: 4, 13: 9, 14: 9, 15: 2, 16: 3, 17: 9 } };
 
   // ---------------------------------------------------------------- abilities the base game does not have
   function after(G, e) { (G.afterQ = G.afterQ || []).push(e); }
@@ -130,6 +154,10 @@ var WH_WING = (function () {
       case 265: return E.push(G, { k: 'freeBuild', seat: s, types: ['kiosk'], n: 1, why: sp.name });
       case 267: var st = count(p, 'kiosk') + count(p, 'pavilion'); return E.gainAppeal(G, s, st >= 7 ? 5 : st >= 4 ? 3 : st >= 1 ? 1 : 0, sp.name);
       case 268: var e = E.icons(G, s).eur || 0; return E.gainMoney(G, s, e >= 5 ? 10 : e >= 3 ? 5 : e >= 1 ? 2 : 0, sp.name);
+      case 280:
+        E.push(G, { k: 'freeBuild', seat: s, types: ['kiosk'], n: 1, why: sp.name });
+        E.push(G, { k: 'freeBuild', seat: s, types: ['pavilion'], n: 1, why: sp.name });
+        return E.push(G, { k: 'shift', seat: s, moved: [], why: sp.name });
       case 272: return E.push(G, { k: 'freeBuild', seat: s, types: ['enc3'], n: 1, why: sp.name });
       case 273: return E.push(G, { k: 'gift', seat: s, why: sp.name });
       case 275: return E.push(G, { k: 'horse', seat: s, why: sp.name });
@@ -139,6 +167,8 @@ var WH_WING = (function () {
   function income(G, s, sp) { if (sp.n === 265) E.gainMoney(G, s, G.pl.reduce(function (n, q, i) { return n + (i === s ? 0 : count(q, 'kiosk')); }, 0), sp.name); }
   function endCons(G, s, sp) {
     var p = P(G, s);
+    if (sp.n === 269) { E.gainAppeal(G, s, Math.min(5, Object.keys(p.tuck).reduce(function (m, k) { return m + p.tuck[k]; }, 0)), sp.name); return 0; }
+    if (sp.n === 280) { var all = E.mapInfo(p), used = E.covered(p); if (all.keys.every(function (k) { return !all.buildable(k) || used[k]; })) E.gainAppeal(G, s, 5, sp.name); return 0; }
     if (sp.n === 265) return count(p, 'kiosk') >= 5 ? 1 : 0;
     if (sp.n === 268) return (p.donations || 0) >= 3 ? 1 : 0;
     if (sp.n === 272) return Object.keys(E.mapInfo(p).border).every(function (k) { return E.covered(p)[k]; }) ? 1 : 0;
@@ -152,6 +182,7 @@ var WH_WING = (function () {
       for (j = 0; j < (cnt.pet || 0); j++) if (has(q, 275)) E.gainMoney(G, i, 2, 'Stable Friend');
     });
     for (j = 0; j < (cnt.sea || 0); j++) if (has(P(G, s), 270)) E.push(G, { k: 'dive', seat: s, why: 'Deep Dive Crew' });
+    for (j = 0; j < (cnt.aus || 0); j++) if (has(P(G, s), 269)) E.push(G, { k: 'grow', seat: s, why: 'Paddock Stretcher' });
     for (j = 0; j < (cnt.eur || 0); j++) if (has(P(G, s), 268)) after(G, { k: 'mark', seat: s, why: 'Europe Summit' });
   }
   function placed(G, s, type) { var p = P(G, s); if (type === 'pavilion' && has(p, 276) && !p.x276) { p.x276 = true; E.gainX(G, s, 1, 'Path Gardener'); } }
@@ -195,8 +226,82 @@ var WH_WING = (function () {
     }
   }
 
+  // ---------------------------------------------------------------- the draft: 3 cards, keep 1 pass 2, keep 1 pass 1, then the best 2 of 3 (two kinds)
+  function altOf(id) { return alts.filter(function (a) { return a.id === id; })[0]; }
+  function draft(G) {
+    var pool = E.shuffle(G, alts.map(function (a) { return a.id; })), d = G.draft = { hand: [], kept: [], pool: pool }, i;
+    for (i = 0; i < G.n; i++) { d.hand.push(pool.splice(0, 3)); d.kept.push([]); G.pl[i].alt = {}; }
+    for (i = G.n - 1; i >= 0; i--) E.push(G, { k: 'altKeep', seat: i });
+    if (G.n === 1) return otherKind(G, 0);
+    for (var r = 0; r < 2; r++) { E.push(G, { k: 'altPass', seat: 0 }); for (i = G.n - 1; i >= 0; i--) E.push(G, { k: 'altPick', seat: i }); }
+    d.pass = 0;
+  }
+  function otherKind(G, s) {   // three of one kind: one more card of another kind joins them
+    var d = G.draft, l = d.kept[s].concat(d.hand[s]), k = altOf(l[0]).kind;
+    if (l.every(function (c) { return altOf(c).kind === k; })) d.hand[s].push(d.pool.splice(d.pool.findIndex(function (c) { return altOf(c).kind !== k; }), 1)[0]);
+  }
+
   function install(api) {
     E = api; var H = E.H;
+    H.altPick = {
+      moves: function (G, e) { return G.draft.hand[e.seat].map(function (c) { return { t: 'alt', c: c }; }); },
+      apply: function (G, e, mv) { var h = G.draft.hand[e.seat]; h.splice(h.indexOf(mv.c), 1); G.draft.kept[e.seat].push(mv.c); }
+    };
+    H.altPass = { auto: function (G) { var d = G.draft; d.hand.unshift(d.hand.pop()); if (++d.pass === 2) for (var i = 0; i < G.n; i++) otherKind(G, i); } };
+    H.altKeep = {
+      moves: function (G, e) {
+        var p = P(G, e.seat), had = Object.keys(p.alt);
+        if (had.length === 2) return [];
+        return G.draft.kept[e.seat].concat(G.draft.hand[e.seat]).filter(function (c) { return had.indexOf(altOf(c).kind) < 0; }).map(function (c) { return { t: 'alt', c: c }; });
+      },
+      apply: function (G, e, mv) { var a = altOf(mv.c); P(G, e.seat).alt[a.kind] = a.v; E.log(G, e.seat, 'takes the ' + KNAME[a.kind] + ' card ' + a.name, ''); E.push(G, e); }
+    };
+    H.altPay = {   // Welcome Deal, side II
+      moves: function (G, e) { return P(G, e.seat).money >= 2 ? [{ t: 'pay', yes: true }, { t: 'pay', yes: false }] : []; },
+      apply: function (G, e, mv) { if (mv.yes) { P(G, e.seat).money -= 2; E.gainAppeal(G, e.seat, 1, e.why); } }
+    };
+    H.spDrop = {   // Clear Out (money) and Talent Swap (then a display sponsor)
+      moves: function (G, e) { return E.uniq(P(G, e.seat).hand).filter(function (c) { return e.any || E.CARD[c].type === 'sponsor'; }).map(function (c) { return { t: 'drop', c: c }; }); },
+      apply: function (G, e, mv) { var p = P(G, e.seat); p.hand.splice(p.hand.indexOf(mv.c), 1); E.discard(G, mv.c); if (e.take) E.push(G, { k: 'spTake', seat: e.seat, why: e.why }); else E.gainMoney(G, e.seat, 4, e.why); }
+    };
+    H.spTake = {
+      moves: function (G) { var out = []; G.disp.forEach(function (c, i) { if (c && E.CARD[c].type === 'sponsor') out.push({ t: 'snap', i: i }); }); return out; },
+      apply: function (G, e, mv) { var c = E.takeDisp(G, e.seat, mv.i); E.log(G, e.seat, 'takes ' + E.nameOf(c), e.why); }
+    };
+    H.shift = {   // Grand Makeover: up to 3 buildings, each once
+      moves: function (G, e) {
+        var out = [];
+        if (e.moved.length < 3) P(G, e.seat).bld.forEach(function (b, i) { if (!b.printed && e.moved.indexOf(i) < 0 && spots(G, e.seat, i).length) out.push({ t: 'shift', i: i }); });
+        return out.length ? out.concat({ t: 'done' }) : [];
+      },
+      apply: function (G, e, mv) { if (mv.t === 'done') return; e.moved.push(mv.i); E.push(G, e); E.push(G, { k: 'relocate', seat: e.seat, i: mv.i, why: e.why }); }
+    };
+    function spots(G, s, i) {   // where building i could stand instead; its animals keep their rock and water
+      var p = P(G, s), b = p.bld.splice(i, 1)[0], was = b.cells.slice().sort().join(), size = b.type.indexOf('enc') === 0 ? +b.type.slice(3) : 0;
+      var l = E.legalPlacements(G, s, b.type, E.CARD[b.type] ? { sponsor: b.type } : {}).filter(function (cs) {
+        return cs.slice().sort().join() !== was && (b.cells.length === cs.length || !size) && b.an.every(function (id) { var a = E.CARD[id]; return E.hasSp(p, 219) || (E.adjCount(p, cs, 'R') >= a.rock && E.adjCount(p, cs, 'W') >= a.water); });
+      });
+      p.bld.splice(i, 0, b); return l;
+    }
+    H.relocate = {
+      moves: function (G, e) { var b = P(G, e.seat).bld[e.i], out = spots(G, e.seat, e.i).map(function (cs) { return { t: 'build', b: b.type, cells: cs }; }); return out.length ? out.concat({ t: 'skip' }) : []; },
+      apply: function (G, e, mv) { if (mv.t === 'skip') return; P(G, e.seat).bld[e.i].cells = mv.cells.slice(); E.log(G, e.seat, 'moves a building', e.why); E.cover(G, e.seat, mv.cells, e.why); }
+    };
+    H.grow = {   // Paddock Stretcher
+      moves: function (G, e) {
+        var p = P(G, e.seat), I = E.mapInfo(p), cov = E.covered(p), out = [];
+        p.bld.forEach(function (b, i) {
+          if (!/^enc[1-4]$/.test(b.type) || b.occ || b.an.length) return;
+          var seen = {};
+          b.cells.forEach(function (k) { I.nb[k].forEach(function (n) { if (!seen[n] && !cov[n] && I.buildable(n) && (I.cells[n].t !== '2' || E.upg(p, 'build'))) { seen[n] = 1; out.push({ t: 'grow', i: i, cell: n }); } }); });
+        });
+        return out.concat({ t: 'cheer' });
+      },
+      apply: function (G, e, mv) {
+        if (mv.t === 'cheer') return E.gainAppeal(G, e.seat, 2, e.why);
+        var b = P(G, e.seat).bld[mv.i]; b.cells.push(mv.cell); b.type = 'enc' + (+b.type.slice(3) + 1); E.log(G, e.seat, 'enlarges an enclosure', e.why); E.cover(G, e.seat, [mv.cell], e.why);
+      }
+    };
     function freeSpot(G) { var out = []; G.disp.forEach(function (c, i) { if (c && E.CARD[c].type === 'animal' && !(G.marks && G.marks[c] != null)) out.push(i); }); return out; }
     H.mark = { moves: function (G) { return freeSpot(G).map(function (i) { return { t: 'mark', i: i }; }); }, apply: function (G, e, mv) { (G.marks = G.marks || {})[G.disp[mv.i]] = e.seat; E.log(G, e.seat, 'marks ' + E.nameOf(G.disp[mv.i]), e.why); } };
     H.trade = {
@@ -246,6 +351,6 @@ var WH_WING = (function () {
     };
     H.gardener = { auto: function (G, e) { E.gainAppeal(G, e.seat, count(P(G, e.seat), 'pavilion'), e.why); } };
   }
-  return { install: install, on: on, ability: ability, sponsor: sponsor, income: income, endCons: endCons, icons: icons, placed: placed, finalCount: finalCount, intl: intl, marks: marks, shape: shape };
+  return { install: install, on: on, ability: ability, sponsor: sponsor, income: income, endCons: endCons, icons: icons, placed: placed, finalCount: finalCount, intl: intl, marks: marks, shape: shape, draft: draft, altOf: altOf };
 })();
 if (typeof module !== 'undefined') module.exports = WH_WING;

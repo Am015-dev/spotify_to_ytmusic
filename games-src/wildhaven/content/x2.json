@@ -1381,12 +1381,16 @@
   },
   {
    "id": "s269",
-   "name": "Sponsor 269",
+   "name": "Paddock Stretcher",
    "kind": "sponsor",
    "effect": "per Australia icon enlarge a standard enclosure by 1 or 2 appeal; end 1 appeal per tucked card, max 5",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true,
+   "level": 5,
+   "needs": {},
+   "icons": [
+    "aus"
+   ]
   },
   {
    "id": "s271",
@@ -1426,12 +1430,14 @@
   },
   {
    "id": "s280",
-   "name": "Sponsor 280",
+   "name": "Grand Makeover",
    "kind": "sponsor",
    "effect": "no more placement bonuses; move 3 buildings, place a pavilion and a kiosk; end full map: 5 appeal",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true,
+   "level": 3,
+   "needs": {},
+   "icons": []
   },
   {
    "id": "p134",
@@ -1651,66 +1657,59 @@
   },
   {
    "id": "x-animals-1",
-   "name": "Alternate animals 1",
+   "name": "Easygoing Keeper",
    "kind": "action card",
    "effect": "may ignore 1 condition when playing only 1 card",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-animals-2",
-   "name": "Alternate animals 2",
+   "name": "Field Scout",
    "kind": "action card",
    "effect": "no animal in hand: turn 4 (II 6), keep 1",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-animals-3",
-   "name": "Alternate animals 3",
+   "name": "Welcome Deal",
    "kind": "action card",
    "effect": "I first animal 2 cheaper; II pay 2 per animal for 1 appeal",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-animals-4",
-   "name": "Alternate animals 4",
+   "name": "Window Shopper",
    "kind": "action card",
    "effect": "mark a display animal after the action",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-association-1",
-   "name": "Alternate association 1",
+   "name": "Long Distance",
    "kind": "action card",
    "effect": "partner zoo from the supply (II university too)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-association-2",
-   "name": "Alternate association 2",
+   "name": "Extra Hands",
    "kind": "action card",
    "effect": "I hire a helper instead of a project; II extra helper lowers a task by 2",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-association-3",
-   "name": "Alternate association 3",
+   "name": "Spare Time",
    "kind": "action card",
    "effect": "I strength above the task: 1 X-token; II donation 1 cheaper per X-token",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-association-4",
@@ -1718,80 +1717,72 @@
    "kind": "action card",
    "effect": "I at 5: move to slot 1 and act again; II draw 1 instead of donating",
    "public": "yes",
-   "why": "not built yet",
+   "why": "which action is taken again is not recorded; the two records of side II differ",
    "in": false
   },
   {
    "id": "x-build-1",
-   "name": "Alternate build 1",
+   "name": "Picnic Builder",
    "kind": "action card",
    "effect": "one extra pavilion, +3 money (II +2)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-build-2",
-   "name": "Alternate build 2",
+   "name": "Snack Builder",
    "kind": "action card",
    "effect": "one extra kiosk, +3 money (II +2)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-build-3",
-   "name": "Alternate build 3",
+   "name": "Roomy Plans",
    "kind": "action card",
    "effect": "strength +1 (II several of a size)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-build-4",
-   "name": "Alternate build 4",
+   "name": "Terrain Crew",
    "kind": "action card",
    "effect": "pay 2 to build over water or rock (II gain 2)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-cards-1",
-   "name": "Alternate cards 1",
+   "name": "Full Basket",
    "kind": "action card",
    "effect": "no discard",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-cards-2",
-   "name": "Alternate cards 2",
+   "name": "Second Look",
    "kind": "action card",
    "effect": "discard and redraw once (II twice) before drawing",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-cards-3",
-   "name": "Alternate cards 3",
+   "name": "Early Bird",
    "kind": "action card",
    "effect": "take from the display at strength 3+ (II 2+, two at 5)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-cards-4",
-   "name": "Alternate cards 4",
+   "name": "Quick Shuffle",
    "kind": "action card",
    "effect": "after the action pay 2 to move a card to slot 1 (II free)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-sponsors-1",
@@ -1799,35 +1790,32 @@
    "kind": "action card",
    "effect": "X-token for 5 money or back (II also reputation)",
    "public": "yes",
-   "why": "not built yet",
+   "why": "what side II does with reputation is not recorded",
    "in": false
   },
   {
    "id": "x-sponsors-2",
-   "name": "Alternate sponsors 2",
+   "name": "Fund Drive",
    "kind": "action card",
    "effect": "+3 money on money gained (II +5)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-sponsors-3",
-   "name": "Alternate sponsors 3",
+   "name": "Clear Out",
    "kind": "action card",
    "effect": "discard a sponsor for 4 money (II any card, or level -2)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "x-sponsors-4",
-   "name": "Alternate sponsors 4",
+   "name": "Talent Swap",
    "kind": "action card",
    "effect": "discard a sponsor to take a display sponsor (II after a break play a hand sponsor by paying)",
    "public": "yes",
-   "why": "not built yet",
-   "in": false
+   "in": true
   },
   {
    "id": "n-animals-1",

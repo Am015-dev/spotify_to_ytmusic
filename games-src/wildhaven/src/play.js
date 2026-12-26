@@ -241,7 +241,9 @@ var WHP = (function () {
         U.x = Math.max(minX, Math.min(U.x || 0, maxX));
         var n = WH.strength(G, t.seat, U.act) + U.x, mv = { t: 'act', a: U.act, x: U.x };
         P.selAct = U.act; P.prompt = WHR.actName(U.act) + ' at strength ' + n;
-        P.sub = strengthLine(U.act, n, p.up[U.act] && !p.upNext[U.act] ? 2 : 1);
+        var sd = p.up[U.act] && !p.upNext[U.act] ? 2 : 1, av = p.alt && p.alt[U.act];
+        P.sub = strengthLine(U.act, U.act === 'build' && av === 3 ? n + 1 : n, sd);
+        if (av) { var ac = WH.DATA.wing.alts.filter(function (a) { return a.kind === U.act && a.v === av; })[0]; if (U.act === 'cards' && av === 1) P.sub = P.sub.replace(/, then discard \d+/, ''); P.sub = ac.name + ': ' + ac.text + ' ' + P.sub; }
         if (maxX > minX) P.xstep = { x: U.x, max: maxX, min: minX };
         if (minX > 0) P.sub += ' (needs ' + minX + ' X-token' + (minX > 1 ? 's' : '') + ')';
         P.primary = { label: 'Use ' + WHR.actName(U.act) + ' (' + n + ')', fn: function () { act(mv); } };
@@ -263,18 +265,26 @@ var WHP = (function () {
       else if (U.card) { P.prompt = 'Tap a glowing enclosure'; }
       else { P.prompt = am.length ? 'Pick an animal to place' : 'No animal fits right now'; P.sub = am.length ? 'Lit cards fit an empty enclosure you can afford.' : 'Build an enclosure first, or finish.'; }
       P.showDisp = am.some(function (m) { return m.from !== 'hand'; }) && !am.some(function (m) { return m.from === 'hand'; });
-    } else if (k === 'build' || k === 'freeBuild') {
+    } else if (k === 'shift' || k === 'grow') {   // tap the building (shift) or the space it grows onto
+      var tm = by(function (m) { return m.t === k; }), at = {};
+      tm.forEach(function (m) { use(m); (k === 'shift' ? p.bld[m.i].cells : [m.cell]).forEach(function (c) { (at[c] = at[c] || []).push(m); }); });
+      Object.keys(at).forEach(function (c) { P.hex[c] = function () { var l = at[c], i = U.mv ? l.findIndex(function (x) { return same(x, U.mv); }) : -1; if (k === 'shift') act(l[0]); else setMv(l[(i + 1) % l.length]); }; });
+      if (U.mv && U.mv.t === 'grow') { P.ghost = p.bld[U.mv.i].cells.concat(U.mv.cell); P.step = 2; P.prompt = 'Enlarge it like this?'; P.primary = { label: 'Enlarge', fn: function () { act(U.mv); } }; }
+      else { P.prompt = k === 'shift' ? 'Tap a building to move it' : 'Tap a space to enlarge an enclosure'; P.sub = t.why; }
+    } else if (k === 'build' || k === 'freeBuild' || k === 'relocate') {
       var bm = by(function (m) { return m.t === 'build'; }); bm.forEach(use);
-      var types = []; bm.forEach(function (m) { if (types.indexOf(m.b) < 0) types.push(m.b); });
+      var kind = function (m) { return m.b + (m.xb ? '+' : ''); };   // the alternate Build card's extra kiosk or pavilion is a choice of its own
+      var types = []; bm.forEach(function (m) { if (types.indexOf(kind(m)) < 0) types.push(kind(m)); });
       if (types.length === 1) U.bld = types[0];
       if (U.bld && types.indexOf(U.bld) < 0) U.bld = null;
-      P.chips = types.map(function (b) { var bd = WH.DATA.buildings[b] || {}; return { b: b, label: WHR.bldName(b), cost: k === 'freeBuild' ? 0 : bd.cost, size: bd.size, sel: U.bld === b, fn: function () { if (U.bld === b) { if (types.length > 1) { U.bld = null; U.mv = null; sfx('select'); render(); } else if (window.WHT && WHT.say) WHT.say(WHR.bldName(b) + ' is picked: tap a lit space'); else toast(WHR.bldName(b) + ' is picked: tap a lit space'); return; } U.bld = b; U.mv = null; sfx('select'); render(); } }; });
+      var bn = function (b) { return (b.slice(-1) === '+' ? 'Extra ' : '') + WHR.bldName(b.replace('+', '')); };
+      P.chips = types.map(function (b) { var bd = WH.DATA.buildings[b.replace('+', '')] || {}; return { b: b, label: bn(b), cost: k !== 'build' ? 0 : bd.cost + (b.slice(-1) === '+' ? (t.side === 2 ? 2 : 3) : 0), size: bd.size, sel: U.bld === b, fn: function () { if (U.bld === b) { if (types.length > 1) { U.bld = null; U.mv = null; sfx('select'); render(); } else if (window.WHT && WHT.say) WHT.say(bn(b) + ' is picked: tap a lit space'); else toast(bn(b) + ' is picked: tap a lit space'); return; } U.bld = b; U.mv = null; sfx('select'); render(); } }; });
       if (U.bld) {
-        var bmm = bm.filter(function (m) { return m.b === U.bld; });
-        bmm.forEach(function (m) { m.cells.forEach(function (c) { P.hex[c] = function () { var cs = bmm.filter(function (x) { return x.cells.indexOf(c) >= 0; }); var i = U.mv && U.mv.b === U.bld && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i], cs.length, i, c); }; }); });
+        var bmm = bm.filter(function (m) { return kind(m) === U.bld; });
+        bmm.forEach(function (m) { m.cells.forEach(function (c) { P.hex[c] = function () { var cs = bmm.filter(function (x) { return x.cells.indexOf(c) >= 0; }); var i = U.mv && kind(U.mv) === U.bld && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i], cs.length, i, c); }; }); });
       }
-      if (U.mv && U.mv.t === 'build') { P.ghost = U.mv.cells; P.step = 2; P.turn = U.turn; P.prompt = 'Build here? Tap again to turn it'; P.primary = { label: 'Build ' + WHR.bldName(U.mv.b), fn: function () { act(U.mv); } }; }
-      else { P.prompt = U.bld ? 'Tap a glowing space' : (types.length ? 'Pick a building' : 'Nothing more to build'); P.sub = t.left != null ? 'Size left this action: ' + t.left : ''; }
+      if (U.mv && U.mv.t === 'build') { P.ghost = U.mv.cells; P.step = 2; P.turn = U.turn; P.prompt = k === 'relocate' ? 'Move it here? Tap again to turn it' : 'Build here? Tap again to turn it'; P.primary = { label: (k === 'relocate' ? 'Move ' : 'Build ') + bn(kind(U.mv)), fn: function () { act(U.mv); } }; }
+      else { P.prompt = U.bld ? 'Tap a glowing space' : (types.length ? 'Pick a building' : 'Nothing more to build'); P.sub = t.left != null ? 'Size left this action: ' + t.left + (t.alt === 4 ? '. Rock or water: ' + (t.side === 2 ? '+2' : '-2') + ' money a space' : '') : ''; }
     } else if (k === 'sponsors' || k === 'okapi') {
       var sm = by(function (m) { return m.t === 'sponsor'; }); sm.forEach(use);
       var skey = function (m) { return m.c + '|' + m.from; };
@@ -297,7 +307,7 @@ var WHP = (function () {
       }
       P.showDisp = by(function (m) { return m.t === 'snap'; }).length > 0;
       P.prompt = P.showDisp ? 'Take a lit card or draw' : 'Draw new cards';
-    } else if (/^(drop|handLimit|sell|pouch|cave)$/.test(k)) {
+    } else if (/^(drop|handLimit|sell|pouch|cave|spDrop)$/.test(k)) {
       var dm = by(function (m) { return m.c && (m.t === 'drop' || m.t === 'sell' || m.t === 'tuck' || m.t === 'cave'); }); dm.forEach(use);
       var needD = k === 'drop' ? (t.n || 1) : k === 'handLimit' ? Math.max(1, WH.over(G, t.seat)) : 1;
       if (needD > 1 && dm.every(function (m) { return m.t === 'drop'; })) { multi(dm, needD, 'drop', function (n) { return 'Discard these ' + n; }); P.prompt = 'Discard ' + needD + ' cards'; P.sub = k === 'handLimit' ? 'You may keep ' + p.handLimit + ' after the break.' : ''; }
@@ -312,18 +322,18 @@ var WHP = (function () {
       by(function (m) { return m.t === 'digHand'; }).forEach(function (m) { use(m); P.hand[m.c] = function () { act(m); }; });
       by(function (m) { return m.t === 'digDisp'; }).forEach(use);
       P.prompt = 'Swap a hand card'; P.alt.push({ label: 'Show the display', fn: function () { U.dighand = 0; sfx('select'); render(); } });
-    } else if (/^(take|snap|dig|smallSnap)$/.test(k)) {
+    } else if (/^(take|snap|dig|smallSnap|spTake)$/.test(k)) {
       if (k === 'dig') { var dh = by(function (m) { return m.t === 'digHand'; }); dh.forEach(use); if (dh.length) P.alt.push({ label: 'Swap a hand card', fn: function () { U.dighand = 1; sfx('select'); render(); } }); }
       L.forEach(function (m) {
         var i = m.t === 'take' ? m.from : (m.t === 'snap' || m.t === 'digDisp') ? m.i : null;
         if (typeof i === 'number') { use(m); P.disp[i] = function () { act(m); }; }
         else if (m.t === 'take' && m.from === 'deck') { use(m); P.primary = { label: 'Take from the deck', fn: function () { act(m); } }; }
       });
-      P.showDisp = true; P.prompt = k === 'dig' ? 'Discard a display card' : 'Take a lit card';
+      P.showDisp = true; P.prompt = k === 'dig' ? 'Discard a display card' : k === 'spTake' ? 'Take a lit sponsor' : 'Take a lit card';
     } else {
       // every other decision: a plain list of choices with their previews
       L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), card: m.t === 'keepOf' ? m.c : null, sub: (previewLines(m)[0] || ''), note: taskNote(m), fn: function () { act(m); } }); });
-      P.prompt = k === 'assoc' ? 'Pick an association task' : k === 'keepOf' ? (L.length > 1 ? 'Keep ' + t.keep + ' of these ' + L.length + ' cards' : 'Keep this card') : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
+      P.prompt = k === 'altPick' || k === 'altKeep' ? (k === 'altPick' ? 'Draft an alternate action card' : 'Choose ' + (2 - Object.keys(p.alt).length) + ' to play with') : k === 'assoc' ? 'Pick an association task' : k === 'keepOf' ? (L.length > 1 ? 'Keep ' + t.keep + ' of these ' + L.length + ' cards' : 'Keep this card') : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
       if (k === 'assoc') P.sub = 'Helpers free: ' + p.wFree;
     }
     L.forEach(function (m) { if (used.indexOf(m) < 0) { var lab = WHR.describe(G, m); if (m.t === 'sbreak') lab += ': ' + preview(m); P.alt.push({ label: lab, fn: function () { act(m); } }); } });

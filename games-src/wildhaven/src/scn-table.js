@@ -200,7 +200,7 @@
       { kind: 'fn', name: 'state snapshot behind window.__devState', fn: function () { var s = window.__devState(); return (s.game.summary.players.length === 2 && s.scn === 'wh-devreport' && /^[0-9a-f]{32}$/.test(s.build)) || JSON.stringify(s).slice(0, 80); } }] });
   GXS.add({ id: pre('boxes'), name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', ls: LS, when: function () { return when() && typeof WHBX !== 'undefined'; },
     setup: function () { WHP.title(); WHBX.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
-    checks: [{ kind: 'fn', name: 'only the known gap is left', fn: function () { var m = WHBX.missing().join(', '); return m === 'Sea Wing 57 of 139 cards and tiles' || m; } },
+    checks: [{ kind: 'fn', name: 'only the known gap is left', fn: function () { var m = WHBX.missing().join(', '); return m === 'Sea Wing 77 of 139 cards and tiles' || m; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one expansion out', state: function () { return WHP.boxes.get('wing'); }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 297 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });

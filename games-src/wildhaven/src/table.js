@@ -387,6 +387,7 @@ var WHT = (function () {
   }
 
   // ------------------------------------------------------------------ the regions
+  function altCard(p, a) { var v = p.alt && p.alt[a]; return v ? WH.DATA.wing.alts.filter(function (x) { return x.kind === a && x.v === v; })[0] : null; }
   function drawActs(G, P, seat, mine, host) {
     host.innerHTML = ''; host.setAttribute('data-rk', 'acts-' + seat);   // the row's own rect: a re-laid-out dock must not read as cards moving
     var p = G.pl[seat], U = WHP.ui(), H = WHP.seat(), ph = narrow();
@@ -397,11 +398,12 @@ var WHT = (function () {
       if (lk.indexOf(a) >= 0) { var cb = cardBack('act-' + seat + '-' + a); cb.classList.add('wht-actback'); slot.appendChild(cb); host.appendChild(slot); return; }
       var c = el('button', 'wht-act' + (p.up[a] ? ' wht-up' : '')); c.type = 'button'; c.style.setProperty('--ac', ACTCOL[a]);
       c.setAttribute('data-k', 'act-' + seat + '-' + a);
-      if (seat === H) c.setAttribute('data-act', a); c.setAttribute('aria-label', ACT[a] + ' card in slot ' + (i + 1) + ': ' + POWER[a]);
+      var al = altCard(p, a), say = al && (p.up[a] ? al.short2 : al.short); if (al) { c.classList.add('wht-alt'); c.title = al.name + ': ' + al.text; }
+      if (seat === H) c.setAttribute('data-act', a); c.setAttribute('aria-label', ACT[a] + ' card in slot ' + (i + 1) + ': ' + (al ? 'alternate ' + al.name + '. ' + al.text : POWER[a]));
       var noArt = function () { return el('span', 'wht-aart wht-anone'); }; c.appendChild(art(ACTIMG[a], 'wht-aart', noArt) || noArt());   // empty slot keeps the picture column, so the label never slides under the slot badge
-      if (seat === H) { c.appendChild(el('b', 'wht-an', (ph || (p.up[a] && innerHeight < 520)) && a === 'assoc' ? 'Assoc.' : ACT[a])); c.appendChild(el('span', 'wht-apow', ph ? POWERPH[a] : POWER[a])); }
+      if (seat === H) { c.appendChild(el('b', 'wht-an', (ph || (p.up[a] && innerHeight < 520)) && a === 'assoc' ? 'Assoc.' : ACT[a])); c.appendChild(el('span', 'wht-apow', say || (ph ? POWERPH[a] : POWER[a]))); }
       else if (view === 'rival') c.appendChild(el('b', 'wht-an wht-ran', ph && a === 'assoc' ? 'Assoc.' : ACT[a]));
-      if (p.up[a]) c.appendChild(el('span', 'wht-upmark', 'II'));
+      if (p.up[a] || al) c.appendChild(el('span', 'wht-upmark', (al ? '★' : '') + (p.up[a] ? 'II' : '')));
       if (mine && seat === H && P.acts[a]) c.classList.add('wht-lit');
       if (seat === H && (U.act === a || P.selAct === a)) c.classList.add('wht-sel');
       if (last && last.actSeat === seat && last.act === a && last.fresh) c.classList.add('wht-played');

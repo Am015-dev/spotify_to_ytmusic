@@ -1357,10 +1357,10 @@
     {
      "what": "New sponsor cards 265-280",
      "published": 16,
-     "ours": 10,
+     "ours": 12,
      "state": "missing",
      "source": "PHOTO",
-     "note": "265-268, 270, 272, 273, 275-277 in (tests/wing-test.js S265-S277); 6 open: 269, 280 not built; 271, 274, 278, 279 need unpublished building outlines"
+     "note": "265-270, 272, 273, 275-277, 280 in (tests/wing-test.js S265-S280); 4 open: 271, 274, 278, 279 need unpublished building outlines"
     },
     {
      "what": "New base project 133",
@@ -1413,10 +1413,10 @@
     {
      "what": "Alternate action cards (4 per action)",
      "published": 20,
-     "ours": 0,
+     "ours": 18,
      "state": "missing",
      "source": "BOOK",
-     "note": "effects in content/x2.json, not built; our ten twists moved to Our own extras"
+     "note": "18 in with the draft (tests/wing-test.js D1, x-*); open: one Association (side I act again) and one Sponsors card (side II reputation), record not complete"
     },
     {
      "what": "Replacement standard action cards",

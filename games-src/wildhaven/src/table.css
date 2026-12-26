@@ -1141,3 +1141,8 @@ body.wh-table.wh-coached:has(.gx-drawer.on):not(:has(.gx-drawer.on .wht-liftgo))
 /* ... and the sentence stands above the log, never pushed out by it */
 #wht.wht-sl .wht-left > .wht-mat { order: -1; flex: none; margin: 0; } #wht.wht-sl .whm-racehd { padding-left: 100px; justify-content: space-between; } #wht.wht-sl .whm-aim { display: none; } #wht.wht-sl .whm-racehd .wht-stlab { width: auto; flex: none; }
 #wht.wht-sl .whm-race > .whm-racehd { padding: 0; margin-left: 60px; gap: 6px; } #wht.wht-sl .wht-dock > .wht-tray .wht-tok.wht-xtok { max-height: none; line-height: 1; padding: 3px 4px; }
+/* alternate action cards (Sea Wing): a short phone still says which one lies there */
+#wht.wht-ph.wht-short .wht-acts .wht-act.wht-alt .wht-aart { height: calc(100% - 45px); }
+#wht.wht-ph.wht-short .wht-acts .wht-act.wht-alt .wht-an { top: calc(100% - 45px); height: 18px; }
+#wht.wht-ph.wht-short .wht-acts .wht-act.wht-alt .wht-apow { display: grid; top: calc(100% - 27px); font-size: 11px; line-height: 1.1; padding: 0 1px; letter-spacing: -.2px; }
+#wht.wht-ph.wht-short .wht-acts .wht-act.wht-alt .wht-upmark { top: 0; right: 0; font-size: 11px; line-height: 13px; padding: 0 3px; }

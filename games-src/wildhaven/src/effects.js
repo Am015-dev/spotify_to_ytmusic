@@ -343,8 +343,9 @@ var WH_EFFECTS = (function () {
       }
     };
     H.snap = {
-      moves: function (G, e) { var out = []; G.disp.forEach(function (c, i) { if (c) out.push({ t: 'snap', i: i }); }); return out; },
+      moves: function (G, e) { var out = []; G.disp.forEach(function (c, i) { if (c) out.push({ t: 'snap', i: i }); }); return e.may && out.length ? out.concat({ t: 'stop' }) : out; },
       apply: function (G, e, mv) {
+        if (mv.t === 'stop') return;
         var c = E.takeDisp(G, e.seat, mv.i); E.log(G, e.seat, 'snaps ' + E.nameOf(c), e.why);
         if (e.n > 1) { E.refill(G); E.push(G, { k: 'snap', seat: e.seat, n: e.n - 1, why: e.why }); }
       }
@@ -380,10 +381,11 @@ var WH_EFFECTS = (function () {
     H.slotMove = {
       moves: function (G, e) {
         var out = [];
-        (e.kinds || E.KINDS).forEach(function (k) { e.to.forEach(function (t) { out.push({ t: 'slot', a: k, to: t }); }); });
+        if (e.cost > P(G, e.seat).money) return [];
+        (e.kinds || E.KINDS).forEach(function (k) { e.to.forEach(function (t) { if (e.cost == null || P(G, e.seat).slots[0] !== k) out.push({ t: 'slot', a: k, to: t }); }); });
         return out.concat([{ t: 'skip' }]);
       },
-      apply: function (G, e, mv) { if (mv.t === 'skip') return; E.moveCard(P(G, e.seat), mv.a, mv.to); E.log(G, e.seat, E.NAMES_ACT(mv.a) + ' card to slot ' + mv.to, e.why); }
+      apply: function (G, e, mv) { if (mv.t === 'skip') return; P(G, e.seat).money -= e.cost || 0; E.moveCard(P(G, e.seat), mv.a, mv.to); E.log(G, e.seat, E.NAMES_ACT(mv.a) + ' card to slot ' + mv.to, e.why); }
     };
     H.extraAct = {   // bonus action of a named kind, X-tokens allowed; then that card goes to slot 1 (no X-token action instead)
       moves: function (G, e) { return withX(G, e.seat, 'extra', e.a).concat([{ t: 'skip' }]); },
@@ -422,7 +424,7 @@ var WH_EFFECTS = (function () {
         P(G, e.seat).x -= mv.x; delete q.venom[mv.a]; delete q.constr[mv.a]; E.moveCard(q, mv.a, 1);   // the used card goes to its owner's slot 1
         var side = q.up[mv.a] ? 2 : 1;
         E.log(G, e.seat, 'uses the ' + E.NAMES_ACT(mv.a) + ' card of seat ' + (mv.who + 1) + ' at strength ' + st, e.why);
-        E.push(G, { k: 'action', seat: e.seat, a: mv.a, st: st, side: side });
+        E.push(G, { k: 'action', seat: e.seat, a: mv.a, st: st, side: side, v: q.alt && q.alt[mv.a] });
       }
     };
     H.waza = {

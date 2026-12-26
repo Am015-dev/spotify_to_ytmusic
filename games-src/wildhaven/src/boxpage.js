@@ -24,7 +24,7 @@ var WHBX = (function () {
     x1: function () { return [G('m', 'Zoo maps', tag('m', ids(D.printedMaps)))]; },
     x2: function () {
       var W = D.wing;
-      return [G('a', 'Sea and shore animals', tag('c', ids(W.animals))), G('s', 'Sponsors', tag('c', ids(W.sponsors))), G('p', 'Projects', tag('c', ids(W.projects))), G('f', 'Final scoring', tag('c', ids(W.finals))),
+      return [G('a', 'Sea and shore animals', tag('c', ids(W.animals))), G('s', 'Sponsors', tag('c', ids(W.sponsors))), G('p', 'Projects', tag('c', ids(W.projects))), G('f', 'Final scoring', tag('c', ids(W.finals))), G('x', 'Alternate action cards', tag('x', ids(W.alts))),
         G('b', 'Tanks', tag('b', tanks(true))), G('u', 'Animal schools', tag('u', ids(D.sea.schools)))];
     },
     x3: function () { return []; },
@@ -73,6 +73,7 @@ var WHBX = (function () {
     var t = id[0], k = id.slice(2);
     if (t === 'c') return play(WH.CARD[k] || D.finals.concat(D.sea.finals, D.wing.finals).filter(function (f) { return f.id === k; })[0] || D.projects.concat(D.sea.projects).filter(function (p) { return p.id === k; })[0]);
     if (t === 'A') { var a = k.split('-')[0], two = k.split('-')[1] === '2', L = rule(a === 'animals' && two ? 'animals2' : PAGE[a]); return { n: N.actions[a] + (two ? ', side II' : ', side I'), ty: 'Action card', pic: actPic(a), y: L.map(function (s) { var i = s.indexOf(': '); return i > 0 && i < 24 ? [s.slice(0, i), s.slice(i + 2)] : ['Rule', s]; }) }; }
+    if (t === 'x') { var x = D.wing.alts.filter(function (a) { return a.id === k; })[0]; return { n: x.name, ty: 'Alternate ' + D.wing.altName[x.kind] + ' card', pic: actPic(x.kind), x: x.text }; }
     if (t === 'u') { var u = WH.API.uniOf(k); return { n: u.name, ty: u.cat ? 'Animal school' : 'University', pic: img(WHART.url(u.cat ? 'ui-cat-' + { bird: 'bird', pred: 'predator', herb: 'herbivore', rept: 'reptile', prim: 'primate', sea: 'sea' }[u.cat] : 'u-U' + k.slice(1))), x: [u.cat ? 'One ' + icon(u.cat) + ' icon and the next card of that kind.' : '', u.hand ? 'Hand limit ' + u.hand + '.' : '', u.sci ? u.sci + ' Research.' : '', u.rp ? u.rp + ' reputation.' : ''].filter(Boolean).join(' ') }; }
     if (t === 'z') { var z = D.zoos.filter(function (x) { return x.id === k; })[0]; return { n: z.name, ty: 'Partner zoo', pic: img(WHART.url('z-PZ-' + { afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' }[z.cont])), x: 'One ' + icon(z.cont) + ' icon. Animals of that continent cost 3 money less.' }; }
     if (t === 't') { var b = WHR.BONUS[k] || ({ x3: ['x', '3 X-tokens', 'Take 3 X-tokens.'], enc3: ['pen', 'Size 3 pen', 'Build a size 3 pen for free.'], card3: ['card', '3 cards', 'Take 3 cards.'] })[k]; return { n: b[1], ty: 'Bonus tile', pic: WHR.IC[b[0]] || WHR.IC.x, x: b[2] }; }
@@ -85,7 +86,7 @@ var WHBX = (function () {
   var B = [
     box('base', 'Base box', 'Animals, sponsors, projects, action cards, maps and buildings.', null, 297, { p: 'Also in the box, with no text of their own: the game board and the helper board, enclosure, kiosk and pavilion tiles without limit, money, X-tokens, double, sting and squeeze tokens, the break token, the solo tile and each player’s counters, helpers and cubes. The rules are under Rules and Words.' }),
     box('x1', 'Ravine Maps', 'Two more zoo maps. Switch: New maps.', ['maps'], 2, { what: 'maps' }),
-    box('x2', 'Sea Wing', 'Sea animals, tanks, schools, sponsors and final cards. Not complete, so it starts off.', ['wing'], 139, { p: 'Missing: 6 sponsors (four of them with special buildings whose outlines were never published), 6 plan projects, 7 replaced final cards, 3 replaced projects, 8 replaced sponsors, 20 alternate action cards (their text is known, they are not built yet) and 4 special buildings. The 20 new layouts of the action cards work as the base cards do.' }),
+    box('x2', 'Sea Wing', 'Sea animals, tanks, schools, sponsors, alternate action cards and final cards. Not complete, so it starts off.', ['wing'], 139, { p: 'Missing: 4 sponsors (their special buildings have outlines that were never published), 6 plan projects, 7 replaced final cards, 3 replaced projects, 8 replaced sponsors, 2 alternate action cards (one Association, one Sponsors: the record of what they do is not complete) and 4 special buildings. The 20 new layouts of the action cards work as the base cards do.' }),
     box('x3', 'Five Plots', 'Five more zoo maps with their own powers.', null, 5, { what: 'maps', say: 'missing: all 5 maps', inL: 'missing', inT: 'not in the game', p: 'Missing, all five: the map with caves that store cards, the map with four strength covers, the map with four areas to fill, the map that finds people and the tournament map. Their powers are public; their spaces are not recorded yet, so they are not built.' }),
     box('x4', 'Guest Cards', 'Two more cards. The Guests switch also turns the Game Hall.', ['guests'], 2, { what: 'cards' }),
     box('x5', 'Game Hall', 'One card and its building. The Guests switch also turns the Guest Cards.', ['guests'], 2),
