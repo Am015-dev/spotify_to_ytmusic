@@ -1,0 +1,23 @@
+/* Boxes and cards (boxes.js): the boxes on the left, their cards on the right; on the phone one after the other */
+#dkBoxes{position:fixed;inset:0;z-index:170;display:grid;grid-template:auto minmax(0,1fr)/400px minmax(0,1fr);background:#2a180c;color:#2b1a0c;font:500 16px/1.3 var(--hand)}
+#dkBoxes button{font:inherit;color:inherit;cursor:pointer}
+#dkBoxes>header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:#1b0f07;color:#ffe9c4}
+#dkBoxes>header>b{font:800 22px/1.1 var(--title)}#dkBoxes .bxs{flex:1;text-align:right;font-size:17px}
+#dkBoxes .bxb,#dkBoxes .bxp,#dkBoxes .bxq button,#dkBoxes .bxuse{min-height:44px;padding:4px 16px;border-radius:10px;border:2px solid #b08b52;background:#fbf0d3;color:#2b1a0c;font-weight:700;white-space:nowrap}
+#dkBoxes .bxp{background:#e8792b;border-color:#ffcf8a;color:#241000}
+.bxlist,.bxcards{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px}
+.bxlist{display:grid;gap:8px;align-content:start;grid-auto-rows:max-content;background:#3a2212}.bxq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bxnote{margin:0;color:#ffe9c4}
+.bxr{display:grid;grid-template-columns:minmax(0,1fr) 74px;align-items:stretch;border:2px solid #b08b52;border-left:8px solid #8d7a5c;border-radius:10px;background:#efe0bb;overflow:hidden}
+.bxr.on{background:#fff8e4;border-left-color:var(--xc,#a3541c)}.bxr.cur{outline:3px solid #ffcf5a}
+#dkBoxes .bxn{display:block;text-align:left;border:0;background:none;padding:8px 10px;min-height:64px}.bxn b{display:block;font:800 18px/1.15 var(--title)}.bxn span{display:block}.bxn em{display:block;font-style:normal;font-weight:700;color:#7a3208}
+#dkBoxes .bxsw{display:grid;place-items:center;grid-template-columns:auto;width:auto;min-height:44px;border:0;border-left:1px solid #d9c08c;border-radius:0;padding:0;background:none}
+.bxin{align-self:center;text-align:center;font-weight:700;font-size:15px;color:#5a4326}
+.bxcards{background:#4a2d18;color:#ffe9c4}.bxh{display:flex;align-items:center;justify-content:space-between;gap:12px}.bxh h2,.bxcards h3{margin:0;color:#ffe9c4;font:800 26px/1.1 var(--title)}.bxcards h3{font-size:21px;margin:20px 0 8px}.bxh p{margin:2px 0 0}
+.bxk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#dkBoxes .bxk button{min-height:44px;padding:2px 14px;border-radius:22px;border:2px solid #b08b52;background:#2a180c;color:#ffe9c4;font-weight:700}.bxk i{font-style:normal;font-weight:500}#dkBoxes .bxk button.on{background:#ffcf5a;color:#241000}
+.bxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px 12px;justify-items:center}.bxc{position:relative}
+#dkBoxes .bxg .card{--w:186px;margin:0;rotate:none;translate:none;transform:none;font-size:16px}
+.bxx{position:absolute;right:-4px;top:-8px;z-index:3;padding:2px 9px;border-radius:12px;background:#ffcf5a;color:#241000;font-weight:800;font-size:15px}
+.bxd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}#dkBoxes .bxd .dung{position:static;width:auto;max-width:none;margin:0;cursor:default}.bxre{margin:0 0 20px;font-size:17px}
+.bxbig{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(12,6,2,.8)}.bxbig .zoom{width:min(800px,100%);max-width:none;box-sizing:border-box;padding:18px;border-radius:14px;background:#fbf0d3;color:#2b1a0c}.bxbig .zgrid{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:18px;align-items:start}#dkBoxes .bxbig .card{--w:320px!important;width:min(320px,100%);margin:0;transform:none;rotate:none}.bxfrom{font-weight:700}
+@media (max-width:899px){#dkBoxes{grid-template-columns:minmax(0,1fr)}#dkBoxes.list .bxcards,#dkBoxes.cards .bxlist{display:none}#dkBoxes>header{gap:8px;padding-left:8px;padding-right:8px}#dkBoxes>header>b{font-size:17px;flex:1}#dkBoxes .bxs{display:none}#dkBoxes .bxb,#dkBoxes .bxp{padding:4px 12px}.bxcards .bxh h2{display:none}
+ .bxg{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px 8px}#dkBoxes .bxg .card{--w:166px;font-size:15px}.bxk{flex-wrap:nowrap;overflow-x:auto;margin:10px -12px;padding:0 12px 4px}#dkBoxes .bxk button{flex:none}.bxd{grid-template-columns:minmax(0,1fr)}.bxbig{padding:8px}.bxbig .zoom{padding:12px}.bxbig .zgrid{gap:12px}#dkBoxes .bxbig .card{--w:158px!important;width:158px}}
