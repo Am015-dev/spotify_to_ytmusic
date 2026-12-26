@@ -18,7 +18,7 @@
     GX.settings({
       id: 'setd', title: 'Menu',
       menu: function () {
-        var gg = g(), inRun = !!gg && UI.mode !== 'title', on = inRun && gg.scr !== 'over', L = [['Rules', function () { GX.close(); GXR.open(); }]];
+        var gg = g(), inRun = !!gg && UI.mode !== 'title', on = inRun && gg.scr !== 'over', L = [['Rules', function () { GX.close(); GXR.open(); }], ['Boxes and cards', function () { GX.close(); UI.ov = null; BXP.open(); }]];
         if (window.GXST) L.push(['Lessons', function () { GX.close(); UI.ov = null; GXST.picker(); }]);
         if (inRun) L.push(['New game', function () { GX.close(); if (UI.camp && UI.camp.setup) { var d = UI.camp; UI.camp = null; UI.fin = 0; UI.campStart(d); } else { UI.restart(); } }, true]);
         if (UI.mode !== 'title') L.push(['Leave', function () { GX.close(); UI.ov = null; if (UI.camp) { UI.campExit(); } else { UI.mode = 'title'; UI.sub = ''; UI.render(); } }, on]);

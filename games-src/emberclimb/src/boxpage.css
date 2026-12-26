@@ -1,0 +1,8 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#f4e6c8;--bx-ink:#2a1608;--bx-soft:#5c4330;--bx-line:#3a2210;--bx-rule:#d9c39a;--bx-sheet:#fff6e0;--bx-off:#e8d5ad;--bx-hover:#ffe9b0;--bx-acc:#f0b64a;--bx-accink:#2a1608;--bx-link:#8a2f16;--bx-head:#3a2210;--bx-headink:#fff6e0;--bx-pic:#4a3020;--bx-font:'Alegreya Sans',sans-serif}
+#gxBoxes .bpp .art.bxa{position:relative;width:100%;height:100%;background-size:contain;background-position:center;background-repeat:no-repeat;border-radius:0}
+#gxBoxes .bpp .art.bxa.tva .tvp{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;margin:0;object-fit:contain}
+#gxBoxes .bpf .card{--cw:200px;flex:none;margin:0 auto}
+#gxBoxes .bpbig .bpf .card{--cw:260px}
+#gxBoxes .bpp .still{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;margin:0}#gxBoxes .bpp .still .tvp{width:auto;flex:0 1 46%;height:80%;max-width:none;object-fit:contain}
+@media (max-width:899px){#gxBoxes .bpc .bpf .card{--cw:180px;zoom:.56}#gxBoxes .bpbig .bpf .card{--cw:240px}#gxBoxes .bpc .bpx{top:auto;bottom:4px}}
