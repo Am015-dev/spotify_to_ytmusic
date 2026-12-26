@@ -36,6 +36,7 @@ function renderPrefs() {
   if (!NET.on) { const cur = UI.prefs.waitTap ? 'tap' : AIDELAY <= 150 ? '150' : '650'; row('Speed of the rivals', ...[['Calm', '650'], ['Fast', '150'], ['Wait for my tap', 'tap']].map(([n, v]) => h('button.btn' + (cur === v ? '' : '.alt'), { 'data-a': 'speed', 'data-v': v, type: 'button', 'aria-pressed': cur === v ? 'true' : 'false' }, n))); }
   try { hlpInit(); const t = h('div'); t.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); b.append(...t.childNodes); } catch (e) { }
   row('Help on the belt', tog('hints', UI.prefs.hint, 'Show +N scores'), tog('grab1', UI.prefs.grab1 !== false, 'One tap grabs'), UI.prefs.grab1 === false ? tog('tap2', UI.prefs.tap2, 'Tap twice to serve') : null);
+  row('Every card', h('button.btn.alt', { 'data-bx-open': '', type: 'button' }, 'Boxes and cards'));
   row('Sound', tog('sound', UI.prefs.sound, 'Sound effects'), tog('music', UI.prefs.music, 'Music'), h('button.btn.alt', { 'data-a': 'musicopen', type: 'button' }, 'Pick the songs\u2026'));
   { const g = gfxPref(); row('Graphics' + (PX.on ? (g === 'auto' ? ' (now ' + PX.q + ')' : '') : ' (simple view)'), ...[['auto', 'Auto'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']].map(([v, n]) => h('button.btn' + (g === v ? '' : '.alt'), { 'data-a': 'gfx', 'data-v': v, type: 'button', 'aria-pressed': g === v ? 'true' : 'false' }, n))); }
   if (!NET.on) b.appendChild(h('div.mrow', fgOn() ? FG.stage < 4 ? h('button.btn.gxt-menu', { 'data-a': 'fgknow', type: 'button' }, 'I know this: skip stage ' + FG.stage) : null : fgBtn('btn.gxt-menu')));
@@ -81,7 +82,8 @@ function titleEl() {
       sv ? h('button.tbtn.go', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Resume'), h('span', (si => si ? 'your meal, round ' + si.round + ' of ' + D.rounds + ' · ' + si.np + ' diners' : 'your saved meal')(saveInfo()))) : null,
       h('button.tbtn' + (sv || firstTime() ? '' : '.go'), { 'data-a': 'play', type: 'button' }, h('b', sv ? 'New game' : 'Play'), h('span', 'choose your rivals' + (soyWanted() ? ', with Dipping Bowls' : ', base box only'))),
       h('button.tbtn.story', { 'data-a': 'story', type: 'button' }, h('b', 'Journey'), h('span', campLine())),
-      h('button.tbtn', { 'data-a': 'online', type: 'button' }, h('b', 'Online'), h('span', 'with friends, free')))));
+      h('button.tbtn', { 'data-a': 'online', type: 'button' }, h('b', 'Online'), h('span', 'with friends, free'))),
+    h('button.bxt', { 'data-bx-open': '', type: 'button' }, 'Boxes and cards')));
 }
 function dinerCard(c, o) {
   const d = DINERS[c], on = o.seats.indexOf(c) >= 0, lv = o.lv[c - 1] || 'normal', pc = KIT.PLAYERS[c];
@@ -118,7 +120,7 @@ function setupEl() {
       first ? bMeal('') : bGuide(''),
       h('button.sbtn', { 'data-start': 'hot', 'data-a': 'start', 'data-m': 'hot', type: 'button' }, h('b', 'Hot-seat'), h('span', o.np + ' people, one device')),
       h('button.sbtn', { 'data-start': 'ai', 'data-a': 'start', 'data-m': 'ai', type: 'button' }, h('b', 'Watch'), h('span', 'the chefs play'))));
-  const extras = h('div.variants.exline', h('b', soyLine()), h('button.chipb', { 'data-a': 'x1', type: 'button' }, soyWanted() ? 'Base box only' : 'All extras'));
+  const extras = h('div.variants.exline', h('b', soyLine()), h('button.chipb', { 'data-bx-open': '', type: 'button' }, 'Boxes and cards'));
   return h('div.setup.scard', head, extras, ph ? sum : h('p.ssub', 'Invite the chefs you want at the belt. Each one has a temper; change their level if you like.'), cfg, go);
 }
 function onlineEl() {

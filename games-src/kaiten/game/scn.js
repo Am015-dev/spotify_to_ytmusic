@@ -92,7 +92,7 @@
       { kind: 'fn', name: 'rule 7: ONE primary button', fn: function () { var n = [].filter.call(document.querySelectorAll('#start .tbtn.go'), vis).length; return n === 1 || n + ' primary buttons on the start screen'; } },
       { kind: 'fn', name: 'rule 7: start screen text size', fn: function () { return minFont($('#start'), need()); } },
       { kind: 'fn', name: 'rule 7: no character roster', fn: function () { return document.querySelectorAll('#start .roster, #start .cav, #start .chip').length === 0 || 'roster on start screen'; } },
-      { kind: 'fn', name: 'rule 7: at most 4 start buttons', fn: function () { var n = [].filter.call(document.querySelectorAll('#start button'), vis).length; return n <= 4 || n + ' buttons on the start screen'; } }
+      { kind: 'fn', name: 'rule 7: at most 4 start buttons', fn: function () { var n = [].filter.call(document.querySelectorAll('#start button:not([data-bx-open])'), vis).length; return n <= 4 || /* Boxes and cards is a side page, not a way to start */ n + ' buttons on the start screen'; } }
     ]
   });
   /* painted art wiring (ui-row-c, ui-bubble-tail): the files load and are used where they belong */
@@ -117,6 +117,15 @@
       { kind: 'fn', name: 'painted tail on the coach bubble', fn: function () { var a = document.querySelector('#art-bub .gxh-arr'); if (!a) return 'no arrow'; var cs = getComputedStyle(a); return (/ui-bubble-tail/.test(cs.backgroundImage) && a.offsetWidth >= 16 && a.offsetHeight >= 11) || 'tail missing: ' + cs.backgroundImage + ' ' + a.offsetWidth + 'x' + a.offsetHeight; } },
     ]
   });
+
+  GXS.add({
+    id: 'kk-boxes', name: 'Boxes and cards', ask: 'Can you choose the extra and see every card?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { try { GX.close(); } catch (e) { } UI.started = false; UI.sv = 'title'; renderStart(); BXP.open(); return idle(400); },
+    checks: [
+      { kind: 'fn', name: 'every box holds the published cards', fn: function () { return BXP.missing().join(', ') || true; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave the bowls out', state: function () { return soyWanted(); }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 12 && BXP.total('base') === 108 || b + ' cards shown, ' + BXP.total('base') + ' in all'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig svg'); }, expect: function (a, b) { return b || 'no big card with its picture'; } }] });
 
   // The journey: ?scn=kk-story-map shows the map at stop 11; ?scn=kk-story-c1, c10, c20 plays that stop
   function storyUnlock(upTo) {

@@ -1,0 +1,6 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this counter */
+#gxBoxes{--bx-bg:#fbf0da;--bx-ink:#3a2116;--bx-soft:#6d5142;--bx-line:#3a2116;--bx-rule:#e6d2ae;--bx-sheet:#fffaf0;--bx-off:#f0e2c4;--bx-hover:#ffedc0;--bx-acc:#f2b53b;--bx-accink:#3a2116;--bx-link:#a33522;--bx-head:#3a2116;--bx-headink:#fff6e2;--bx-pic:#8a5230;--bx-font:inherit;user-select:text}
+#gxBoxes .bpf svg{display:block;width:auto;height:auto;max-width:100%;max-height:260px}
+#gxBoxes .bpbig .bpf svg{max-height:min(360px,42vh)}
+#start .ttl .bxt{margin-top:10px;width:min(360px,100%);min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-family:inherit;font-weight:800;font-size:17px;cursor:pointer}
+#start .exline .chipb[data-bx-open]{white-space:nowrap}
