@@ -69,6 +69,7 @@ function tileSvg(tile, x, y, s, rot, opt) {
 function seatHuman(i) { return G && !G.seats[i].ai; }
 function meSeat() { if (!G) return 0; if (UI.humans > 1) return seatHuman(G.cur) ? G.cur : UI.lastHuman || 0; return 0; }
 function newGame(cfg) {
+  if (cfg && cfg.fg && cfg.seed == null) return fgStart();   // the first game again
   UI.rivLay = null; UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.aiKey = null; UI.side = null; UI.turn0 = null; UI.showAI = null; UI.ring = null; UI.rivPick = null; UI.pans = {}; UI.whyA = null; UI.rec = UI.last = UI.replay = null;
   cfg = Object.assign({ np: 2, ai: 'gentle', humans: 1, seed: null, turns: 20 }, cfg || {});
   var ai = [], names = [];
@@ -78,7 +79,7 @@ function newGame(cfg) {
   UI.aiHold = null; UI.aiRun = false; UI.cfg = cfg; UI.humans = cfg.humans; UI.view = 0; UI.lastHuman = 0; UI.ghost = null; UI.free = null; UI.wipe = null; UI.undo = null; UI.lit = null; UI.userPan = 0; UI.passed = -1;
   $('#start').hidden = true; document.documentElement.classList.remove('wm-title'); $('#rs').hidden = true; try { GX.close(); } catch (e) { }
   fitView(true); render(); step(); save(); musicSync(); goalShow();
-  var q = window.CAMPAIGN && CAMPAIGN.quick; if (q && q.intro && UI.mode === 'quick' && !UI.fast && !G.way) setTimeout(function () { toast(q.intro[Math.floor(Math.random() * q.intro.length)], 2600); }, 500);   // one-line flavour (text in campaign.json)
+  var q = window.CAMPAIGN && CAMPAIGN.quick; if (q && q.intro && UI.mode === 'quick' && !cfg.fg && !UI.fast && !G.way) setTimeout(function () { toast(q.intro[Math.floor(Math.random() * q.intro.length)], 2600); }, 500);   // one-line flavour (text in campaign.json)
   return G;
 }
 function quickLine() { var q = window.CAMPAIGN && CAMPAIGN.quick; if (!q || UI.mode !== 'quick' || !G) return ''; var t = G.solo ? q.solo : G.winner === -2 ? q.tie : G.winner === 0 ? q.win : q.lose; return t ? '<p class="qline">' + esc(t) + '</p>' : ''; }
@@ -90,11 +91,12 @@ function step() {
   clearTimeout(UI.aiT);
   if (!G) return;
   if (G.over) { render(); setTimeout(showResult, ANIM ? 450 : 50); return; }
+  if (G.seats[G.cur].ai && fg()) G.tutRival = G.seats[G.cur].done % 3 !== 2;   // first game: on two turns of three Bram takes the weakest pair (measured: random taps lose 16 of 16, a thinking player wins)
   if (G.seats[G.cur].ai) { UI.aiT = setTimeout(aiStep, UI.fast ? 30 : G.seats[G.cur].done >= G.turns - 1 ? 200 : AIDELAY); return; }
   if (UI.humans > 1 && UI.passed !== G.cur && (G.stage === 'pick' || G.stage === 'key' || G.hold && G.hold.first)) { showPass(); return; }
   UI.lastHuman = G.viewer = G.cur; if (UI.view !== G.cur) { UI.view = G.cur; fitView(false, true); }
   if (G.stage === 'key' && G.keys.length === 1) WM.apply(G, { t: 'key', i: 0 });   // the last keystone is no choice
-  render(); if (G.hold && G.hold.first || G.stage === 'pick' || G.stage === 'key' || G.stage === 'row') fitView(); if (typeof tutFix === 'function') tutFix();   // a new frame, if the valley needs one, only between turns
+  render(); if (G.hold && G.hold.first || G.stage === 'pick' || G.stage === 'key' || G.stage === 'row') fitView(); fgStage(); if (typeof tutFix === 'function') tutFix();   // a new frame, if the valley needs one, only between turns
   autoTok();
 }
 function autoTok() {   // no legal tile at all: the animal must go back (the only forced case)
@@ -562,6 +564,7 @@ function render() {
   if (window.GXH && GXH.phase) try { GXH.phase($('#goal') && !$('#goal').hidden || window.GXT && GXT.running() || UI.mode === 'quick' || UI.mode === 'coach' ? null : myTurn() ? (G.stage === 'pick' && G.seats[G.cur].acorns > 0 && !UI.prefs.seenAcorn ? 'acorn' : G.stage) : null); } catch (e) { }
   artApply();
   if (typeof coachCheck === 'function') coachCheck();
+  fgRender();
 }
 UI.redraw = function () { if (G) render(); };
 // the cells the rival changed: during their turn, and afterwards until my move
@@ -704,6 +707,7 @@ function showResult() {
   rs.innerHTML = '<div class="rbox" data-art="' + (good ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + (sg ? scenHTML(sg) : '') + marginLine(sc) + standHTML(sc, me) + tickHTML() + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : (pass && G.scen < 35 && G.scen !== 15 ? '<button type="button" class="big" id="nextB">Next scenario</button>' : '') + '<button type="button" class="' + (pass && G.scen < 35 && G.scen !== 15 ? 'ab' : 'big') + '" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
   try { if (!camp && window.GNS && GNS.result) GNS.result({ game: 'wildmark', mode: UI.mode === 'tutorial' || UI.mode === 'coach' ? 'tutorial' : G.solo ? 'solo' : 'vs', seats: G.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai || undefined }; }), winner: G.winner, scores: sc.map(function (x) { return x.total; }), turns: G.turns }); } catch (e) { }
   if (typeof coachEnd === 'function') coachEnd();
+  fgEnd();
 }
 // ---------------------------------------------------------------- title + setup
 function showTitle() {
@@ -726,9 +730,10 @@ function showTitle() {
   st.innerHTML = '<div class="tcard"><div class="tban">' + titleTiles() + '</div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p>' +
     '<div class="tbot">' +
     (sv ? '<button type="button" class="big" id="resumeB">Resume game</button>' : '') +
-    '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + (c.cards === 'scen' ? '' : ', ' + xWord(c)) + '</small></button>' +
+    (UI.prefs.first ? '' : '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="firstB">First game<small>learn while you play, in 4 stages</small></button>') +
+    '<button type="button" class="' + (sv || !UI.prefs.first ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + (c.cards === 'scen' ? '' : ', ' + xWord(c)) + '</small></button>' +
     (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
-    '<div class="trow"><button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
+    '<div class="trow">' + (UI.prefs.first ? '<button type="button" class="ab" id="firstB">First game<small>in 4 stages</small></button>' : '') + '<button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
     '<button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button></div></div>';
 }
 // the title shows the game's own pieces: a few land tiles with their animals, on the wooden table
@@ -812,7 +817,7 @@ function boot() {
   GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['Lessons', function () { GX.close(); tutStart(); }],
+      menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['First game', function () { GX.close(); fgStart(); }, !!(G && !G.over)], ['Lessons', function () { GX.close(); tutStart(); }],
         ['New game', function () { GX.close(); if (UI.mode === 'camp' && UI.camp) campStart(UI.camp); else if (UI.cfg && UI.mode === 'quick') newGame(Object.assign({}, UI.cfg, { seed: null })); else { UI.sv = 'setup'; showTitle(); } }, !!(G && !G.over)], ['Leave', function () { GX.close(); UI.sv = 'title'; showTitle(); }]]; },
       game: function (S) { S.appendChild(GX.row('Hints', GX.onoff(hintsOn(), function () { hintsFlip(); }, 'Hints'), 'Point previews and the best pick')); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; savePrefs(); }))); if (window.GXMUS && (window.WM_MUSIC || []).length) { var m = document.createElement('button'); m.type = 'button'; m.className = 'gx-sb'; m.textContent = 'Choose tracks'; m.onclick = function () { GXMUS.open(); }; S.appendChild(GX.row('Music', [m])); } },

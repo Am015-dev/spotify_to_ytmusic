@@ -195,7 +195,7 @@ function goalShow(again) {   // again = opened from the Goals button during a sc
     e.innerHTML = '<div class="gcard drawn" role="dialog" aria-label="Cards of this game"><h2>' + (G.scen ? WM.scenName(G.scen) : one ? 'One card for all animals' : 'The cards of this game') + '</h2>' +
       (G.scen ? scenHTML(WM.scenCheck(G, 0)) : '<p class="g1">' + esc(aim) + '</p>') + startX() +
       '<ul>' + (one ? li('bear', cinfo('bear').title + ':', cinfo('bear').rule) : WM.ANI.map(function (a) { return li(a, WM.ANI_NAME[a] + (G.lim === 10 && G.seats[meSeat()].secret === a ? ' (only you know):' : ':'), pvSetA(a) && a !== 'fox' ? cinfo(a).rule.replace(/\.$/, '') + ': ' + PV_TABLE[a] + '.' : cinfo(a).rule); }).join('')) + '</ul><button type="button" class="big" id="goalGo">' + (again ? 'Close' : 'Start') + '</button></div>';
-  } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(aim) + '</p><ul>' +
+  } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>' + (fg() ? 'Your first game' : 'Goal') + '</h2><p class="g1">' + esc(aim) + '</p>' + (fg() ? '<p class="fgp">A whole game, explained in 4 stages. Every move is yours, and Bram takes it easy.</p>' : '') + '<ul>' +
     '<li>' + mkTok('bear') + '<span><b>Animals</b> score in patterns.</span></li>' +
     '<li><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="' + poly(0, 0, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT.forest + '" stroke="' + TER_BAND.forest + '" stroke-width="2"/></svg><span><b>Land</b> scores when matching tiles join.</span></li>' +
     '<li>' + mkTok('acorn') + '<span><b>Acorns</b> are 1 point each.</span></li></ul><button type="button" class="big" id="goalGo">Start</button></div>';

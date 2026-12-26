@@ -71,4 +71,15 @@
     checks: [{ kind: 'visible', sel: '#againB', name: 'Play again' }, { kind: 'fn', name: 'score table sits behind Details (closed)', fn: function () { var d = document.querySelector('#rs .rdet'); return !!(d && !d.open && d.querySelector('.st')) || 'details missing or open'; } },
       { kind: 'eq', name: 'your total', a: function () { var r = document.querySelectorAll('#rs .st .tot td b'); return +r[0].textContent; }, b: function () { return G.res[0].total; } }]
   });
+  GXS.add({
+    id: 'wm-first', name: 'First game: a whole game in four stages', ask: 'Do I know what to do and why?', seed: 3, when: function () { return booted() && typeof fgStart === 'function'; },
+    setup: function () { try { GXH.setEnabled(false); } catch (e) { } UI.fast = true; window.ANIM = false; AIDELAY = 30; fgStart(); return wait(400); },
+    checks: [
+      { kind: 'text', sel: '#fgt', re: /take one column/, name: 'the first rule' },
+      { kind: 'visible', sel: '#fgt', name: 'the strip' },
+      { kind: 'play', name: 'four turns bring stage 2 with the five animals', snap: function () { return UI.cfg.fg.st; },
+        steps: [{ sel: function () { var n = 0; while (G.seats[0].done < 4 && n++ < 80) WM.apply(G, WM.AI.choose(G, G.cur ? 'gentle' : 'easy')); while (G.cur !== 0 && n++ < 99) WM.apply(G, WM.AI.choose(G, 'gentle')); step(); return document.querySelector('#goalGo'); }, after: 400 }],
+        verify: function (a, b) { return a === 1 && b === 2 || 'stage ' + a + ' -> ' + b; } }
+    ]
+  });
 })();
