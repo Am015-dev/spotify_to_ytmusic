@@ -1,6 +1,6 @@
 // ===================== "Boxes and cards" (shell/gx-boxes.js) for this game: cards, tiles and maps, box by box =====================
 // book = the published number of different printed pieces with a face or a rule (coverage.json). Ids come from the game's tables.
-// The switches are those of "Boxes and maps" (UI.opt, saved by saveOpts). Printed counters without a face of their own are named in each box's note.
+// The switches are those of "Maps and options" (UI.opt, saved by saveOpts). Printed counters without a face of their own are named in each box's note.
 const BXP = (() => {
   const D = VT.D, L = D.LONE, T = (t, l) => l.map(x => t + ':' + x), flat = l => [].concat(...l), seq = n => [...Array(n).keys()];
   // printed numbers per map (coverage.json): cities, regions, roads, sea lanes or (one number) roads and lanes together
@@ -93,7 +93,7 @@ const BXP = (() => {
     return { n: 'Space ' + k, ty: 'Bonus space for a cart', face: `<span class="bxsp">${svg('-30 -18 60 36', s => prizePic(k, 0, 0, s))}</span>`, x: 'A cart that moves here may ' + (k === 'L' ? 'give ' : '') + PRIZE[k] + '.' };
   }
 
-  const box = (b, n, d, book, o) => Object.assign({ b, n, d, book, what: 'cards, tiles and maps', inL: 'maps', inT: 'choose a map under Boxes and maps', groups: GR[b] }, o);
+  const box = (b, n, d, book, o) => Object.assign({ b, n, d, book, what: 'cards, tiles and maps', inL: 'maps', inT: 'choose a map under Maps and options', groups: GR[b] }, o);
   const B = [box('base', 'Base box', 'Two maps, the starting cards and the market.', 99, { inL: 'always in', inT: 'always on the table', p: `Also: ${D.HOUSES} houses and ${D.START_COLS.length} carts and ships for each of ${seats} players, a storehouse with ${D.SLOTS} spaces, region markers and coins.` }),
     box('x1', 'Two northern maps', 'Misty Isle and River Forts.', 2),
     box('x2', 'Salt and forum', 'Salt, forum tiles and two maps.', 34, { k: ['salt', 'forum'] }),
@@ -101,7 +101,7 @@ const BXP = (() => {
     box('x4', 'Eight more forum tiles', 'Mixed into the forum.', 8, { k: ['forum8'] }),
     box('x5', 'River and bull maps', 'Great River and Bull Island.', 2),
     box('x6', 'Partners', 'The Scholar, team cards, a seventh patron and three maps.', 79, { k: ['venus'], inT: 'teams: choose In teams on the title at 4 or 6 players', p: 'Also a sixth player colour. Missing: the card display with other extra costs (1 card). Its costs are not public.' }),
-    box('x7', 'Fish market', 'Fish instead of region markers.', 4, { k: ['fish'], p: '35 fish markers: the game counts fish as a number. The hillside side of the board is chosen under Boxes and maps.' }),
+    box('x7', 'Fish market', 'Fish instead of region markers.', 4, { k: ['fish'], p: '35 fish markers: the game counts fish as a number. The hillside side of the board is chosen under Maps and options.' }),
     box('x8', 'Nemo, the lone rival', 'Alone, with a partner, or as a third player.', 76, { inL: 'on the title', inT: 'choose it on the title at 1 or 2 players' }),
     box('x9', 'City and volcano maps', 'Seven Quarters and the Volcano.', 23, { p: 'The 25 new region markers and the 6 special and no-building markers have no face here: the game keeps them as numbers on each region (1 coin more, stages of the volcano).' }),
     box('x10', 'Ships only maps', 'The Open Sea, big and small side.', 14)];

@@ -1,4 +1,4 @@
-// The title and "Boxes and maps": what is on at the first visit, base box only, all extras, ways to play, memory. node tools/extras-ui.js (run build.py first)
+// The title and "Maps and options": what is on at the first visit, base box only, all extras, ways to play, memory. node tools/extras-ui.js (run build.py first)
 const path = require('path'), assert = require('assert'), { chromium } = require('playwright');
 (async () => {
   const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 402, height: 724 } }), errs = []; pg.on('pageerror', e => errs.push(e.message));

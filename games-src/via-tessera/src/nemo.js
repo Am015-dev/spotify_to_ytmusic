@@ -1,4 +1,4 @@
-// nemo: the lone rival on the table. Owns his levels and the campaign in "Boxes and maps", what he will do and what he did in words, the veto, his page and the last line of the result.
+// nemo: the lone rival on the table. Owns his levels and the campaign in "Maps and options", what he will do and what he did in words, the veto, his page and the last line of the result.
 function lone() { return G && G.lone; }
 function soloNow() { return UI.opt && UI.opt.lone; }
 function levelNow() { var l = UI.opt.lvl; return l == null ? 0 : l; }

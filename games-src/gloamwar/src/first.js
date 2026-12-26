@@ -52,6 +52,7 @@ FG.title = function () {
   sb.innerHTML = done ? 'Play the full war<small>' + SEATS.with() + '</small>' : 'First game<small>The real war, with help</small>'; sb.onclick = startMain = done ? full : FG.start;
   add('fullB', done ? 'First game' : 'Play the full war<small>' + SEATS.with() + '</small>', done ? FG.start : full); add('shortB', 'Short war', short).title = 'Our own start in the middle of the war';
   var on = SEATS.words(); add('boxB', 'Players and boxes' + (on ? '<small>' + on + '</small>' : ''), SEATS.open);
+  add('bxB', 'Boxes and cards', null).setAttribute('data-bx-open', '');
   add('chapB', 'Chapters', function () { if (window.CAMP && CAMP.open) CAMP.open(); });
 };
 // ---------------------------------------------------------------- wiring

@@ -1,4 +1,4 @@
-// boxes: "Boxes and maps", the page behind the title button: which boxes, which map, which other rules, and the ways to play beside the number of players.
+// boxes: "Maps and options", the page behind the title button: which boxes, which map, which other rules, and the ways to play beside the number of players.
 // Every finished box is on from the first visit; the choice is remembered (key opt2). A new option = one line in OPTS (its key goes straight into VT.newGame).
 // box: 1 = on by default and counted as an extra; alt = the other form of a box that is on; the rest are other rules of the base box
 var OPTS = [
@@ -40,7 +40,7 @@ function boxLine() {
 function showBoxes() {
   var maps = mapList(), now = UI.map === 'any' ? 'any' : mapNow();
   var sw = function (o) { var no = shut(o.k); return '<button type="button" class="bx" role="switch" data-opt="' + o.k + '" aria-checked="' + (!!UI.opt[o.k] && !no) + '"' + (no ? ' disabled' : '') + '><b>' + o.n + ': ' + (UI.opt[o.k] && !no ? 'on' : 'off') + '</b><span>' + (no || (!UI.opt[o.k] && nemoWay(UI.way) && NEMO_OFF[o.k] || '') + o.t) + '</span></button>'; };
-  drawer('Boxes and maps', '<p class="lead">' + boxLine() + '</p><div class="seg"><button type="button" id="bxnone">Base box only</button><button type="button" id="bxall">All extras</button></div>' +
+  drawer('Maps and options', '<p class="lead">' + boxLine() + '</p><div class="seg"><button type="button" id="bxnone">Base box only</button><button type="button" id="bxall">All extras</button></div>' +
     '<div class="bxs">' + OPTS.filter(function (o) { return o.box || o.alt; }).map(sw).join('') + '</div>' +
     '<h3 class="ph">Map for ' + word(UI.np, 'player', 'players') + '</h3><div class="bxs" role="radiogroup" aria-label="Map">' + maps.map(function (m) {
     return '<button type="button" class="bx" role="radio" data-map="' + m + '" aria-checked="' + (m === now) + '"><b>' + D.mapName(m) + '</b><span>' + D.MAPS[m].PROVS.length + ' regions, ' + D.MAPS[m].CITIES.filter(function (c) { return c.L; }).length + ' cities' + (D.MAPS[m].t ? '. ' + D.MAPS[m].t : '') + '</span></button>'; }).join('') +

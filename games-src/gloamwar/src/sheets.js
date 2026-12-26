@@ -93,7 +93,7 @@ function menuInit() {
     var b = function (label, f) { var x = mk('button', 'btn', label); x.type = 'button'; x.onclick = function () { GX.close(); f(); }; return x; };
     var go = function (f) { return function () { GX.close(); f(); }; };
     GX.settings({ id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', go(function () { GXH.rules(); })]].concat(window.GWLESSONS ? [['Lessons', go(function () { GWLESSONS.open(); })]] : [],
+      menu: function () { return [['Rules', go(function () { GXH.rules(); })], ['Boxes and cards', go(function () { BXP.open(); })]].concat(window.GWLESSONS ? [['Lessons', go(function () { GWLESSONS.open(); })]] : [],
         [['New game', go(function () { if (G && G.scn && window.CAMP) CAMP.direct(G.scn.id); else startGame({ side: UI.side, level: UI.level }); }), !!(G && !G.over)], ['Leave', go(showTitle)]]); },
       game: function (S) { S.appendChild(GX.row('Look up', [b('Glossary', function () { glossary(); }), b('Chapters', function () { CAMP.open(); })])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Speed', GX.seg([['calm', 'Calm'], ['fast', 'Fast'], ['tap', 'Wait for my tap']], PACE.mode(), function (v) { PACE.setMode(v); DICE.setQuick(v === 'fast'); }, 'Game speed'))); },

@@ -34,7 +34,7 @@ function showTitle() {
     '<div class="seg pick" role="group" aria-label="Players">' + seatChoices().map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>' + (UI.np === 1 ? 'player' : 'players') + '</span></div>' +
     (ways.length > 1 ? '<div class="seg ways" role="group" aria-label="Way to play">' + ways.map(function (w) { return '<button type="button" data-way="' + w + '" aria-pressed="' + (w === UI.way) + '">' + WAYS[w].n + '</button>'; }).join('') + '</div>' : '') +
     '<p class="small tinfo">' + (UI.map === 'any' ? 'A surprise map' : D.mapName(map) + ', ' + D.MAPS[map].PROVS.length + ' regions') + '. ' + left + ' market cards. ' + boxLine() + ' ' + loneLine() + '</p>' +
-    '<button type="button" class="btn alt" id="tbox">Boxes and maps</button>' +
+    '<button type="button" class="btn alt" id="tbox">Maps and options</button>' +
     '<button type="button" class="btn alt" data-bx-open>Boxes and cards</button>' +
     '<button type="button" class="btn alt" id="tlvl" aria-label="Rival level">Level: ' + UI.lvl[0].toUpperCase() + UI.lvl.slice(1) + ' \u25B8</button>' +
     (UI.np < 2 ? '' : '<button type="button" class="btn alt" id="thot">' + ['Two', 'Three', 'Four', 'Five', 'Six'][UI.np - 2] + ' players, one device</button>') +
