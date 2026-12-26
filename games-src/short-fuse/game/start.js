@@ -22,6 +22,7 @@ function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const 
    <button class="big go" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>${xTitle()}
    <div class="st-pair"><button class="btn wide" data-a="story">${ico('map')}Journey<small>${esc(campLine())}</small><span class="cast" aria-hidden="true"><i class="c-brix"></i><i class="c-quill"></i><i class="c-mole"></i></span></button>
    <button class="btn wide" data-a="offeryes">${ico('book')}Learn to play<small>10 short lessons</small></button>
+   <button class="btn wide" data-a="boxes">${ico('cards')}Boxes and cards<small>${esc(BXP.sum())}</small></button>
    ${saved?`<button class="btn wide" data-a="resume">${ico('fwd')}Continue<small>Job ${saved.G.mission}</small></button>`:''}</div>
    <details class="more"${more?' open data-full="1"':''}><summary>More: seats, online play, all jobs <span aria-hidden="true">▾</span></summary>${more?`
     <div class="seg"><button class="btn small${seatMode(s)==='solo'?' on':''}" data-a="preset" data-v="solo">${ico('user')}Solo</button><button class="btn small${seatMode(s)==='hot'?' on':''}" data-a="preset" data-v="hot">${ico('four')}One phone</button><button class="btn small${seatMode(s)==='watch'?' on':''}" data-a="preset" data-v="watch">${ico('eye')}Watch</button></div>

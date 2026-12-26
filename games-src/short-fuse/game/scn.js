@@ -68,6 +68,16 @@
   });
 
   GXS.add({
+    id: 'sf-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 16, when: function () { return booted() && typeof BXP !== 'undefined'; }, group: 'UI',
+    setup: function () { try { GX.close(); } catch (e) { } showStart(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [
+      { kind: 'fn', name: 'six boxes, each with its printed number; only the two known gaps', fn: function () { var t = [].map.call(document.querySelectorAll('.bplist .bpo em'), function (e) { return e.textContent; }); return (t.length === 6 && !BXP.missing().length && /^missing: 0 of 48/.test(t[4]) && /^0 of 11 job cards, 72 of 72/.test(t[5])) || BXP.missing().join(', ') + ' | ' + t.join(' | '); } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return !!xGet().x1; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'base box shows its 129 cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 129 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpk [data-bpkind="eq"]', name: 'only the gear cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 12 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig img'); }, expect: function (a, b) { return b || 'no big card with its picture'; } }] });
+
+  GXS.add({
     id: 'sf-help', name: 'Help: how this works', ask: 'Can you read the help cards?', seed: 13, when: booted, group: 'UI',
     setup: function () { return table(13).then(function () { GXH.rules(null); return GXS.wait(function () { return document.querySelector('.gxh-rules .gxh-card'); }, 5000); }).then(function () { return idle(400); }); },
     checks: [

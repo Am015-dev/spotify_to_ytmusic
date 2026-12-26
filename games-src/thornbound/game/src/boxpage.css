@@ -1,0 +1,3 @@
+/* "Boxes and cards": the game's parchment, ink and gold */
+:root{--bx-bg:#f3e6bf;--bx-ink:#231a10;--bx-acc:#e8c867;--bx-accink:#231a10;--bx-line:#5b3f18;--bx-sheet:#fbf3d8;--bx-off:#e2d3a6;--bx-rule:#cdb87d;--bx-link:#7c1b2c;--bx-hover:#fffaea;--bx-soft:#54432a;--bx-pic:#2a171c;--bx-head:#1a0f13;--bx-headink:#f6e6b4;--bx-font:var(--fb)}
+#gxBoxes .bpf{box-sizing:border-box}

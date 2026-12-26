@@ -35,6 +35,20 @@
   });
 
   GXS.add({
+    id: 'tb-boxes', name: 'Boxes and cards', ask: 'Is every box listed, with all its cards?', seed: 8, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () {
+      try { GXH.setEnabled(false); } catch (e) { }
+      localStorage.removeItem('tb_x2'); showStart(); $('#start [data-a="boxes"]').click();
+      return GXS.wait(function () { return document.querySelector('#gxBoxes [data-bpbox]'); }, 10000);
+    },
+    checks: [
+      { kind: 'fn', name: 'four boxes, nothing missing, 297 and 60', fn: function () { var m = BXP.missing(), n = document.querySelectorAll('#gxBoxes .bpr').length; return (!m.length && n === 4 && BXP.total('base') === 297 && BXP.total('x1') === 60) || n + ' boxes, ' + BXP.total('base') + '/' + BXP.total('x1') + ' ' + m.join('; '); } },
+      { kind: 'fn', name: 'the switch moves the game\'s own choice', fn: function () { var sw = function () { document.querySelector('#gxBoxes [data-bpsw="x1"]').click(); return xWant().length; }, a = sw(), b = sw(); return (a === 0 && b === 7) || a + ',' + b; } },
+      { kind: 'fn', name: 'the expansion box shows its cards, one opens big', fn: function () { document.querySelector('#gxBoxes [data-bpbox="x1"]').click(); var c = document.querySelectorAll('#gxBoxes [data-bpcard]'), times = document.querySelectorAll('#gxBoxes .bpx').length; c[0].click(); var big = !!document.querySelector('#gxBoxes .bpbig .tb-card, #gxBoxes .bpbig .bpf'); document.querySelector('#gxBoxes [data-bpclose]').click(); return (c.length === 56 && times === 4 && big) || c.length + ' tiles, ' + times + ' doubled, big ' + big; } }
+    ]
+  });
+
+  GXS.add({
     // the tutorial is the spotlight walk (GXT) since W489; the old coached game (GXCOACH) still counts
     id: 'tb-story-start', name: 'Story opens the journey', ask: 'Story button: is the forest map next, with stop 1 to play?', seed: 6, when: function () { return booted() && typeof storyOpen === 'function' && typeof GXC !== 'undefined' && !!window.CAMPAIGN; },
     setup: function () {

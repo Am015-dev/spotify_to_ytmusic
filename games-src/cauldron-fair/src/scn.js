@@ -20,6 +20,15 @@
   // no coach bubble over the scene
   function quiet() { try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } return new Promise(function (r) { setTimeout(r, 700); }); }
   GXS.add({
+    id: 'cf-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 5, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { showStart(); setAunts(optObj(), 1); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [
+      { kind: 'fn', name: 'only the two known gaps are missing', fn: function () { var m = BXP.missing().join(' | '); return m === 'Night Distillers 24 of 33 chips, pages and cards | Exchange Rack 13 of 26 glasses' || m; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one box out', state: function () { return !!optObj().aunts; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="x2"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b >= 47 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }]
+  });
+  GXS.add({
     id: 'cf-board', name: 'Cauldron: draw or stop', ask: 'Can you see Draw and Stop?', seed: 5, when: booted,
     setup: function () {
       try { GXH.setEnabled(false); } catch (e) { }

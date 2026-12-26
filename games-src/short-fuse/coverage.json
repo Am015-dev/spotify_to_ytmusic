@@ -1584,14 +1584,6 @@
      "note": "the page mixes and deals; there is nothing to draw from by hand"
     },
     {
-     "what": "New job cards",
-     "published": 11,
-     "ours": 0,
-     "state": "not public",
-     "source": "BOOK",
-     "note": "the 11 kit jobs are on sealed cards, one row each below; searched the kit rule book, publisher pages, shops"
-    },
-    {
      "what": "Rule and job booklet",
      "published": 1,
      "ours": 0,
@@ -1613,7 +1605,7 @@
      "ours": 0,
      "state": "not public",
      "source": "BOOK",
-     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops"
+     "note": "setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops. The 11 kit job rows are the only rows for the 11 new job cards (a summary row counted them twice and was removed)"
     },
     {
      "what": "Kit job 2 of 11 (end wires must be a player's last cut)",

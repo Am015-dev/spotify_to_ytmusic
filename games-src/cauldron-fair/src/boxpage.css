@@ -1,0 +1,6 @@
+/* colours and pictures of the page Boxes and cards (shell/gx-boxes.css): the fair's paper, wood and teal */
+#gxBoxes{--bx-bg:#f1e2bd;--bx-ink:#3a2416;--bx-soft:#5d4433;--bx-line:#8a5a2a;--bx-rule:#c9a66c;--bx-sheet:#fff8e6;--bx-off:#e6d5ae;--bx-hover:#fbeccb;--bx-acc:#1f6f66;--bx-accink:#fff8e6;--bx-link:#1f5f8f;--bx-head:#2d1f3a;--bx-headink:#fff8e6;--bx-pic:#e9d6a8;--bx-font:Nunito,"Trebuchet MS","Segoe UI",sans-serif;color-scheme:light}
+#gxBoxes>header .bpsum{color:var(--bx-headink)!important}
+#gxBoxes .bpf img.bxf{width:100%;max-width:150px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#gxBoxes .bpf svg{max-width:100%;height:auto}
+.ttl .tsb.tbx{flex:0 0 auto;min-width:220px}

@@ -113,7 +113,7 @@ const PAGES=[
   ['line','<b>Timed jobs:</b> Pause stops the clock and the crew.'],
   ['line','Keys: Esc closes, F9 shows speed.']]},
  {id:'about',title:'About this version',blocks:[
-  ['line','All 66 jobs and every card of the box are in. Names, pictures and story are ours. Extra boxes: More, on the start page.'],
+  ['line','All 66 jobs and every card of the box are in. Names, pictures and story are ours. Extra boxes: Boxes and cards, on the start page.'],
   ['line','House rule: four full rounds without progress end the job.'],
   ['line','<b>Journey:</b> at most stops everyone shows extra wires before the start, and the fuse may be longer. The stop card says so. At stop 10 you are never the stranger.'],
   ['line','Quick jobs use the printed rule: one wire each.']]}];

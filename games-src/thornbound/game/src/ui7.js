@@ -218,7 +218,7 @@ function renderStart(){const el=$('#start');if(!el||el.hidden)return;const top=e
       (fd?'':'<button class="tbtn go" data-a="first"><b>First game</b><span>5 rounds, you learn while you play</span></button>')+(window.CAMPAIGN&&typeof GXC!=='undefined'?'<button class="tbtn'+(fd?' go':'')+' story" data-a="story"><b>Journey</b><span>'+campLine()+'</span></button>':'')+'<button class="tbtn'+(window.CAMPAIGN&&typeof GXC!=='undefined'||!fd?'':' go')+'" data-a="play"><b>Play</b><span>the full game'+xLabel().replace(' · ',', ')+'</span></button>'+
       '<button class="tbtn" data-a="online"><b>Online</b><span>with friends, free, no sign-up</span></button>'+
       (sav?'<button class="tbtn" data-a="cont"><b>Resume</b><span>your game, round '+Math.max(1,sav.G.round)+' of '+sav.G.rounds+'</span></button>':'')+
-      '</div><div class="tlinks">'+tutBtn('tlink')+(fd?'<button class="tlink" data-a="first">First game</button>':'')+'<button class="tlink" data-a="rules">How to play</button><button class="tlink" data-a="music">Music</button></div></div></div>';return}
+      '</div><div class="tlinks">'+tutBtn('tlink')+(fd?'<button class="tlink" data-a="first">First game</button>':'')+'<button class="tlink" data-a="rules">How to play</button><button class="tlink" data-a="music">Music</button><button class="tlink" data-a="boxes">Boxes and cards</button></div></div></div>';return}
   const ONL=view==='online';
   el.innerHTML='<div class="setup"><div class="bgart">'+titleArt()+'</div>'+(ONL?onlineSetupHTML():setupHTML())+'</div>'+(UI.phone&&UI.cfgOpen&&!ONL?cfgDialogHTML():'');
   el.scrollTop=top}

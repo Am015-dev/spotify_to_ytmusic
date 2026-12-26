@@ -60,8 +60,6 @@ function x3Extras(legal, p) {
   return out;
 }
 function stillChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.still === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'still', 'data-v': v, type: 'button', 'aria-pressed': !!o.still === !!v ? 'true' : 'false', 'aria-label': 'The Night Distillers ' + n }, n)); }
-// the title: both boxes in one line, each a switch of its own
-function boxChips(o) { return [['aunts', 'Hedge Aunts'], ['still', 'Distillers'], ['rack', 'Rack']].map(([k, n]) => h('button.chipb' + (o[k] ? '.on' : ''), { 'data-a': 'opt', 'data-k': k, 'data-v': o[k] ? 0 : 1, type: 'button', 'aria-pressed': o[k] ? 'true' : 'false' }, n)); }
 function setStill(o, on) { o.still = on ? 1 : 0; UI.prefs.still2 = o.still; try { savePrefs(); } catch (e) { } }
 // the Exchange Rack: it shares the second droplet with the test tubes, so one of the two is off
 function rackChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.rack === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'rack', 'data-v': v, type: 'button', 'aria-pressed': !!o.rack === !!v ? 'true' : 'false', 'aria-label': 'The Exchange Rack ' + n }, n)); }
