@@ -1,0 +1,12 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-font:'Stitch Sans',system-ui,sans-serif;--bx-bg:#f7eedb;--bx-ink:#33261f;--bx-soft:#5a4433;--bx-line:#5a3818;--bx-rule:#e3d3b6;--bx-sheet:#fffaf0;--bx-off:#efe3cb;--bx-hover:#fdeec2;--bx-acc:#e9b24a;--bx-accink:#33261f;--bx-link:#8c3b46;--bx-head:#23706b;--bx-headink:#fdf6e4;--bx-pic:#eadcc0}
+#gxBoxes .swf{display:grid;place-items:center;min-height:100px;margin:auto}#gxBoxes .bpbig .swf{zoom:1.7;padding:6px 0}
+#gxBoxes .swf>img{max-width:80px;max-height:96px;object-fit:contain}#gxBoxes .swf>svg{width:64px;height:64px}
+#gxBoxes .swf .shape{display:grid;gap:2px}#gxBoxes .swf .sc{background:var(--pc);border-radius:3px}#gxBoxes .swf .sc.e{background:none}
+#gxBoxes .swf .xcard{font-size:16px;text-align:left;min-width:150px}#gxBoxes .swf .xcard svg,#gxBoxes .swf .xcard img{width:18px;height:18px}
+#gxBoxes .swf .xrib,#gxBoxes .swf .xrib :is(svg,img){width:72px;height:72px}
+.swq{display:grid;grid-template-columns:repeat(9,10px);gap:1px;padding:4px;background:#23706b;border-radius:4px}.swq i{width:10px;height:10px;background:#f2e6cb}
+.swt{display:grid;grid-template-columns:repeat(9,10px);gap:1px;padding:3px;background:#5a3818;border-radius:4px}.swt i{display:grid;place-items:center;width:10px;height:13px;background:#f7eedb}.swt i>*{width:10px!important;height:10px!important}
+#gxBoxes .bpf{box-sizing:border-box}
+@media (min-width:900px){#gxBoxes .bpg .swf .shape{zoom:1.35}}
+@media (max-width:899px){#gxBoxes .bpc:has(.xcard){display:flex;flex-direction:column}#gxBoxes .bpc:has(.xcard) .bpf{height:auto;border:0;border-bottom:2px solid var(--bx-line);border-radius:10px 10px 0 0;place-items:center}}

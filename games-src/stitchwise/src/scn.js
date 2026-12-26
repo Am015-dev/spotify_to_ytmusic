@@ -45,6 +45,13 @@
   GXS.add({ id: 'sw-paper', name: 'Paper rival plays a card', ask: 'Tap Advance. What did Paper Pat do, and why?', seed: 11, when: booted,
     setup: function () { XT.on.solo = true; XT.on.lvl = 3; try { game({ setup: function (g) { g.btn[0] = 9; } }); } finally { XT.on.solo = false; XT.on.lvl = 1; } },
     checks: [{ kind: 'play', name: 'its card is played', snap: function () { return { p: G.pos[1], c: G.solo.disc.length }; }, steps: [{ sel: '[data-a=adv]' }], idle: function () { return G.pos[1] > 0 && !!document.querySelector('.xcard .xrule'); }, verify: function (a, b) { return b.p > a.p && b.c > a.c || 'no card played'; } }] });
+  GXS.add({ id: 'sw-boxes', name: 'Boxes and cards', ask: 'Are all boxes listed, with every piece?', seed: 11, when: booted,
+    setup: function () { XT.put('five', true); showStart(); BXP.open('base'); },
+    checks: [{ kind: 'visible', sel: '#gxBoxes .bpr', name: 'the boxes' },
+      { kind: 'fn', name: 'only the button values are missing', fn: function () { var m = BXP.missing().join('; '); return m === 'Base box 40 of 44 pieces' || m; } },
+      { kind: 'fn', name: 'a switch moves the game setting', fn: function () { var s = document.querySelector('#gxBoxes .bps[data-bpsw=x2]'), was = XT.on.five; s.click(); var now = XT.on.five; document.querySelector('#gxBoxes .bps[data-bpsw=x2]').click(); return (now !== was && XT.on.five === was) || 'small ribbon stayed ' + now; } },
+      { kind: 'fn', name: 'the paper rival box shows 24 cards', fn: function () { document.querySelector('#gxBoxes [data-bpbox=x3]').click(); var n = document.querySelectorAll('#gxBoxes .bpc').length; return n === 24 || 'cards ' + n; } },
+      { kind: 'fn', name: 'a patch opens big, with its picture', fn: function () { document.querySelector('#gxBoxes [data-bpback]').offsetWidth; document.querySelector('#gxBoxes [data-bpbox=base]').click(); document.querySelector('#gxBoxes .bpc').click(); var b = document.querySelector('#gxBoxes .bpbig .swf'); return !!(b && b.getBoundingClientRect().width > 40) || 'no big card'; } }] });
   for (var jn = 1; jn <= 30; jn++) (function (n) {   // journey stops: one scenario per stop, played at the table
     GXS.add({ id: 'sw-j' + n, name: 'Journey stop ' + n, ask: 'Can you see the quilt and an offer for stop ' + n + '?', seed: 11, when: function () { return booted() && typeof JY !== 'undefined'; },
       setup: function () { JY.play(n - 1, { seed: 11 }); quiet(); UI.rvTaps = 2; return GXS.wait(function () { return !UI.busy && isHuman(swWho(G)) && document.querySelector('#offers .offer'); }); },   // the rival opens the even stops: its moves run through, then it is my turn

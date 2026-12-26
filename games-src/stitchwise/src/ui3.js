@@ -17,6 +17,7 @@ function showStart(view) {
   m.appendChild(h('button.btn' + (hasSave() || JY.saved() >= 0 ? '' : '.go'), { type: 'button', 'data-a': 'learn', 'data-tut': '1' }, 'Learn to play', h('small', 'Every rule in 5 minutes, then a real game'))); /* R16: Learn is the first, highlighted title button; Story second */
   m.appendChild(h('button.btn', { type: 'button', 'data-a': 'start' }, 'Play', h('small', XT.line())));
   m.appendChild(h('button.btn', { type: 'button', 'data-a': 'journey' }, 'Journey', h('small', JYS.titleLine())));
+  m.appendChild(h('button.btn.alt', { type: 'button', 'data-a': 'boxes' }, 'Boxes and cards'));
   m.appendChild(h('button.btn.alt', { type: 'button', 'data-a': 'rules' }, 'How to play'));
   var lr = lookRow(); lr.classList.add('lookrow'); card.appendChild(m); card.appendChild(lr); st.innerHTML = ''; st.appendChild(card);
   if (FAB) FAB.title(); try { GX.showDock && 0; } catch (e) { }
@@ -48,9 +49,10 @@ function showOppQuilt(seat) { if (G.solo && seat === 1) { var xb = XT.panel(Math
   var d = $('#oppd .gx-drawer-body') || null; var body = h('div', { style: 'display:flex;flex-direction:column;align-items:center;gap:8px' }); var saved = UI.cs; UI.cs = Math.min(34, Math.floor((Math.min(innerWidth, 420) - 60) / 9)); var q = quiltEl(seat, 'opp'); body.appendChild(q); var sc = swScore(G, seat); body.appendChild(h('div', { html: '<b>' + nameOf(seat) + '</b>: ' + G.btn[seat] + ' buttons, income ' + G.inc[seat] + ' per spot, ' + sc.empty + ' empty squares' })); UI.cs = saved;
   q.style.setProperty('--cs', Math.min(34, Math.floor((Math.min(innerWidth, 420) - 60) / 9)) + 'px'); GX.drawer('oppd', nameOf(seat) + '’s quilt', body); var dr = $('#oppd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(body); GX.show('oppd'); }
 // ---------- patch pictures
+function patchText(p) { return p.n + ' squares. Pay ' + p.cost + ' button' + (p.cost === 1 ? '' : 's') + ', move your time token ' + p.time + ' space' + (p.time === 1 ? '' : 's') + '. ' + (p.inc ? 'Every time you pass a button spot it pays you ' + p.inc + ' button' + (p.inc === 1 ? '' : 's') + '.' : 'It earns no buttons at button spots.') + ' Covering ' + p.n + ' squares saves ' + p.n * 2 + ' points at the end.'; }
 function showPatch(pid) {
   var p = PATCHES[pid], b = h('div.big'); b.appendChild(patchShape(pid, '', 34)); b.appendChild(h('h2', p.name)); b.appendChild(h('div.facts', { html: '<span>' + btnIc() + ' costs ' + p.cost + '</span><span>' + timeIc() + ' takes ' + p.time + '</span><span>' + btnIc() + ' earns ×' + p.inc + '</span>' }));
-  b.appendChild(h('p', { style: 'text-align:center;margin:4px 0' }, p.n + ' squares. Pay ' + p.cost + ' button' + (p.cost === 1 ? '' : 's') + ', move your time token ' + p.time + ' space' + (p.time === 1 ? '' : 's') + '. ' + (p.inc ? 'Every time you pass a button spot it pays you ' + p.inc + ' button' + (p.inc === 1 ? '' : 's') + '.' : 'It earns no buttons at button spots.') + ' Covering ' + p.n + ' squares saves ' + p.n * 2 + ' points at the end.')); b.appendChild(h('p.sub', { style: 'text-align:center;font-size:.85rem' }, 'You can turn and flip it when you place it.'));
+  b.appendChild(h('p', { style: 'text-align:center;margin:4px 0' }, patchText(p))); b.appendChild(h('p.sub', { style: 'text-align:center;font-size:.85rem' }, 'You can turn and flip it when you place it.'));
   GX.drawer('bigd', p.name, b); var dr = $('#bigd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(b); GX.show('bigd');
 }
 function buildPatchList() {
@@ -61,7 +63,7 @@ function buildPatchList() {
 function buildMenu() {
   var btn = function (txt, f, cls) { var b = h('button.btn.alt.sm' + (cls || ''), { type: 'button' }, txt); b.onclick = f; return b; };
   GX.settings({ id: 'setd', title: 'Menu',
-    menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['First game', function () { GX.close(); tutStart(); }, !!(G && UI.started && !G.over && !UI.tutorial)], ['New game', restart, !!(G && UI.started && !G.over && !UI.tutorial)], ['Leave', function () { GX.close(); showStart(); }]]; },
+    menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Boxes and cards', function () { BXP.open(); }], ['First game', function () { GX.close(); tutStart(); }, !!(G && UI.started && !G.over && !UI.tutorial)], ['New game', restart, !!(G && UI.started && !G.over && !UI.tutorial)], ['Leave', function () { GX.close(); showStart(); }]]; },
     sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(UI.sound, function (v) { UI.sound = !!v; try { localStorage.setItem('sw_sound', v ? '1' : '0'); } catch (e) { } if (v) sfx('pick'); }))); if (window.SW_MUSIC && window.SW_MUSIC.length) S.appendChild(GX.row('Music', [btn('Music picker', function () { try { GXMUS.open(); } catch (e) { } })])); },
     help: function (S) { if (!UI.camp && !UI.tutorial) { S.appendChild(lookRow()); S.appendChild(boxRow()); } try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
     about: { name: 'Stitchwise', version: '1.0', text: 'An original quilting duel. All names, patches and art are our own.' }, shelf: '../' });

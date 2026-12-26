@@ -7,6 +7,7 @@ var XT = (function () {
   try { var raw = localStorage.getItem(KEY), sv = JSON.parse(raw) || {}; if (sv.v === 2) P.five = sv.five === true; P.solo = sv.solo === true; if (sv.lvl >= 1 && sv.lvl <= 5) P.lvl = sv.lvl | 0; if (sv.deck === 'plan') P.deck = 'plan'; P.told = sv.told === true; if (raw !== null && sv.v !== 2) localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { }
   X.on = P;
   function set(k, v) { P[k] = v; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { } }
+  X.card = card; X.ruleName = function (f) { return RULE[f][0]; };
   // the button box (x1): nicer pieces, no rule. Blue sewn buttons, leather squares in black (the first 3 won) and grey (the last 2), a spool as my marker. A look for either cloth or classic, off by default, never on the journey (its stall sells its own)
   var BOX = false, LEA = ['3a3532', '8d8f93'], won = {}; try { BOX = localStorage.getItem('sw_box') === '1'; } catch (e) { }
   X.box = function () { return BOX && !UI.camp; };
@@ -14,6 +15,8 @@ var XT = (function () {
   X.boxUrl = function (s) { return s === 'box-spool' ? CLOTH.url('spool:3f74b5', 48) : s === 'box-button' ? CLOTH.url('button:3f74b5', 32) : CLOTH.url('leather:' + LEA[+s.slice(-1)], 48); };
   X.leaNo = function (seat, i) { var k = seat + ':' + i; if (!(k in won)) won[k] = Object.keys(won).length > 2 ? 1 : 0; return won[k]; };   // black or grey: by the order they are sewn on
   X.leaCol = function (n) { return '#' + LEA[n]; };
+  // the switches of the Boxes and cards page: the same settings, the same memory
+  X.has = function (k) { return k === 'box' ? BOX : !!P[k]; }; X.put = function (k, v) { if (k === 'box') X.setBox(v); else set(k, !!v); };
   // what newGame hands to swNew: never in the tutorial or on the journey, the paper rival never with two people
   X.opts = function (mode, o) { won = {}; var free = (mode === 'vs' || mode === 'hot') && !o.camp && !o.coach && !o.rule; return { five: free && P.five, solo: free && mode === 'vs' && P.solo ? { lvl: P.lvl, deck: P.deck } : null }; };
   X.name = function () { return NAME; };
