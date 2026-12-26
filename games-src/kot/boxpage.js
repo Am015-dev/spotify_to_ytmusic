@@ -16,19 +16,20 @@ const BXP=(function(){
    {b:'bers',n:'Rampage',k:['bers','m7'],d:'Four claws start a rampage and bring one die more.',cards:()=>['t:form'],mon:[17],evo:1,p:'the rampage die, 6 rampage tokens'},
    {b:'baby',n:'Emberling',k:['m8'],d:'A small lava crab that is hard to hit.',cards:()=>[],mon:[18],evo:1,p:''},
    {b:'wick',n:'Menace gauge',k:['wick'],off:['wick2','wmix'],d:'Sets of 1s and 2s raise your menace. Take a tile at 3, 6 and 10.',cards:()=>Object.keys(WTILES).concat(Object.keys(WTILES2)),mon:[],what:'tile sides',p:'10 tiles with two sides, the gauge, one counter for each monster. The second sides are a choice under Options'},
-   {b:'mask',n:'Masks and challenges',k:['mask','m10'],d:'Challenge the monster that stays in the city for its mask.',cards:()=>CHAL.map(c=>'x:'+c.k),mon:[19],evo:1,p:'6 masks'},
+   {b:'mask',n:'Masks and challenges',no:'Not in the game: the printed cards are not public. Only 1 of 18 challenge cards and 1 of 8 secret powers are.',d:'Challenge the monster that stays in the city for its mask.',cards:()=>['x:0'],mon:[],p:''},
+   {b:'ring',n:'Suplexor',k:['m10'],d:'The four-armed star of the ring. Plays only with Secret powers off.',cards:()=>[],mon:[19],evo:1,p:''},
    {b:'gift',n:'Gift cards',k:['gift'],d:'Eleven more power cards of the first year.',cards:()=>GIFTDECK,mon:[],p:''},
    {b:'stray',n:'Stray gifts',k:['gift3','gift2'],d:'Eight single power cards, each once given away. Wild Mutation needs Secret powers.',cards:()=>GIFTDECK3.concat('gf_draw'),mon:[],p:''}];
-  const BOOK={base:66,xp:48,evo:72,cost:28,cult:8,tower:9,curse:33,bers:9,baby:8,wick:20,mask:26,gift:11,stray:8};
+  const BOOK={base:66,xp:48,evo:72,cost:28,cult:8,tower:9,curse:33,bers:9,baby:8,wick:20,mask:26,ring:8,gift:11,stray:8};
   const B=k=>BOX.find(b=>b.b===k),EXB=BOX.slice(1);
   const evoMons=b=>b.evo===1?b.mon:b.evo||[];
-  const evos=m=>evoDeckOf(m).filter(e=>EVO[e]);
+  const evos=m=>evoDeckOf(m).filter(e=>EVO[e]&&!EVO[e].own);
   const total=k=>B(k).cards().length+evoMons(B(k)).reduce((s,m)=>s+evos(m).length,0);
-  const of=k=>`${total(k)} of ${BOOK[k]} ${B(k).what||'cards'}`;
+  const of=k=>B(k).no?'Not in the game':`${total(k)} of ${BOOK[k]} printed ${B(k).what||'cards'}`;
   const get=s=>s==='xp'?UI.xp!=='base':s==='evo'?!!UI.evo:!!UI.ex[s];
   const put=(s,v)=>{if(s==='xp')UI.xp=v?'trial':'base';else if(s==='evo')UI.evo=v;else UI.ex[s]=v};
-  const on=b=>!b.k||b.k.some(get),part=b=>on(b)&&!!b.k&&!b.k.every(get);
-  const set=(b,v)=>{b.k.forEach(s=>put(s,v));if(!v)(b.off||[]).forEach(s=>put(s,false))};
+  const on=b=>!b.no&&(!b.k||b.k.some(get)),part=b=>on(b)&&!!b.k&&!b.k.every(get);
+  const set=(b,v)=>{if(!b.k)return;b.k.forEach(s=>put(s,v));if(!v)(b.off||[]).forEach(s=>put(s,false))};
   const n=()=>EXB.filter(on).length;
   const sum=()=>n()?`Base box + ${n()} expansion${n()>1?'s':''}`:'Base box only';
   const EK={P:'Secret power, permanent',T:'Secret power, one-shot',G:'Secret power, a gift'},CK={K:'Permanent',D:'One-shot',C:'Save for later',U:'Costume',W:'Menace tile'};
@@ -48,19 +49,19 @@ const BXP=(function(){
     evoMons(b).forEach(m=>add('m'+m,'Powers of '+MONS[m].n,evos(m)));return g}
   const mons=b=>`<div class="bpm">${b.mon.map(m=>`<div style="--mc:${MONS[m].c}">${monFace(m)}<span><b>${esc(MONS[m].n)}</b><span>${esc(MONS[m].d)}</span></span></div>`).join('')}</div>`;
   function cardsOf(ids){const m={};ids.forEach(id=>{const k=typeof id==='number'?id:base(id);m[k]=(m[k]||0)+1});return `<div class="bpg">${[...new Set(ids.map(id=>typeof id==='number'?id:base(id)))].map(k=>card(k,m[k])).join('')}</div>`}
-  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b.b)}${b.mon.length?`, ${b.mon.length} monster${b.mon.length>1?'s':''}`:''}. See them ›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:'<span class="bpin">always in</span>'}</div>`}
+  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.no||b.d)}</span><em>${of(b.b)}${b.mon.length?`, ${b.mon.length} monster${b.mon.length>1?'s':''}`:''}. See them ›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:`<span class="bpin">${b.no?'left out':'always in'}</span>`}</div>`}
   function draw(keep){if(!el)return;const y=s=>{const e=keep&&el.querySelector(s);return e?e.scrollTop:0},yc=y('.bpcards'),e0=el.querySelector('.bplist'),yl=e0?e0.scrollTop:0,b=B(box),o=on(b),gs=groups(b);
     if(kind!=='all'&&kind!=='mon'&&!gs.some(g=>g.k===kind))kind='all';
     const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`;
     el.className=list?'list':'cards';
     el.innerHTML=`<header><button class="pb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${UI.info?'<button class="pb" data-bpplay>Play</button>':''}</header>
      <div class="bplist"><div class="bpq"><button class="pb" data-bpall="base">Base box only</button><button class="pb" data-bpall="on">All expansions</button></div>${UI.info?'':'<p>Your choice counts from the next game.</p>'}${BOX.map(row).join('')}</div>
-     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(box)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', always on the table'}</p></div>${b.k?`<button class="pb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
+     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${b.no||of(box)}${b.no?'':b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', always on the table'}</p></div>${b.k?`<button class="pb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
       <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.mon.length?chip('mon','Monsters',b.mon.length):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
       ${b.mon.length&&(kind==='all'||kind==='mon')?`<h3>Monsters</h3>${mons(b)}`:''}
       ${gs.filter(g=>kind==='all'||g.k===kind).map(g=>`<h3>${esc(g.l)}: ${g.ids.length}</h3>${cardsOf(g.ids)}`).join('')}
       ${b.p&&kind==='all'?`<h3>Also in this box</h3><p>${esc(b.p[0].toUpperCase()+b.p.slice(1))}.</p>`:''}</div>
-     ${big!=null?(c=>`<div class="bpbig" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div>${body(c)}${(c.kws||[]).map(w=>`<p><strong>${KWN[w]}:</strong> ${esc(KWHELP[w])}</p>`).join('')}<p>From: ${esc(b.n)}${c.own?'. The printed text is not public, so this card is our own design.':''}</p><button class="pb go" data-bpclose>Close</button></div></div>`)(info(big)):''}`;
+     ${big!=null?(c=>`<div class="bpbig" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div>${body(c)}${(c.kws||[]).map(w=>`<p><strong>${KWN[w]}:</strong> ${esc(KWHELP[w])}</p>`).join('')}<p>From: ${esc(b.n)}${''}</p><button class="pb go" data-bpclose>Close</button></div></div>`)(info(big)):''}`;
     el.querySelector('.bpcards').scrollTop=yc;el.querySelector('.bplist').scrollTop=yl}
   function close(){if(!el)return;el.remove();el=null;big=null;render();const f=document.querySelector('.dlg.start [data-a="boxes"]')||from;if(f&&f.isConnected)f.focus({preventScroll:true})}
   function shut(){const id=big;big=null;draw(1);const c=el.querySelector(`[data-bpcard="${id}"]`);if(c)c.focus({preventScroll:true})}

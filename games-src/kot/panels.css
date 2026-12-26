@@ -140,3 +140,5 @@ html.ph .pcx-sub{margin:0 0 12px}html.ph .pcx-b .pn-monster{padding:0;border:0}
 html.ph-p .gx-dock[data-card="pop"].gx-dock #pcx{top:calc(var(--sat,0px) + var(--ph-bar,52px) + 76px)}   /* a page to read needs the height; the strip above still closes it */
 .dlg.start details.custom:not([open])>:not(summary){display:none}
 html body #dr-menu.gx-drawer.gx-drawer .gx-drawer-head{padding-left:calc(var(--pad) + 22px)}   /* the page name stands over the words on the buttons */
+/* a drawn card picture in a pick button keeps the shape of the painted ones, so the card text stays in view */
+.btn svg.cpic.evopic{height:auto;aspect-ratio:360/220;max-height:120px}

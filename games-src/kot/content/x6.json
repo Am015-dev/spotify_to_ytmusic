@@ -1,0 +1,85 @@
+{
+ "box": "Curse pack, pack monster",
+ "cards": [
+  {
+   "id": 141,
+   "name": "One Clean Bite",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you roll exactly one claw, every other monster loses 1 heart.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 211,
+   "name": "Chased Out",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play before a monster in the city resolves its dice: it leaves the city and its claws do nothing this turn.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 212,
+   "name": "Scales of Truth",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play on another monster’s turn: its claws wound itself instead of the others.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 213,
+   "name": "Pyramid Glory",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Gain 2 energy when you roll an ankh on the Omen Die. Without curses you still roll that die for this.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 214,
+   "name": "Soul Ferry",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play when a monster reaches 0 hearts: it loses 4 stars and gets 4 hearts. You gain 4 stars.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 215,
+   "name": "Wrapped Helper",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Roll an extra die before your first roll. It cannot be rerolled.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 216,
+   "name": "Lord of the Fallen",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play when another monster is knocked out: gain half its stars, rounded down.",
+   "source": "photo",
+   "public": "yes"
+  },
+  {
+   "id": 217,
+   "name": "Tomb Warden",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Once per turn, a monster that rolls a snake on the Omen Die gives you 1 energy. Without curses the others roll that die with their first roll.",
+   "source": "photo",
+   "public": "yes"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "box": "Costume Party",
+ "cards": [
+  {
+   "id": 101,
+   "name": "Loose Lantern",
+   "kind": "secret power, gift",
+   "cost": null,
+   "copies": 1,
+   "effect": "GIFT. Whoever has this card loses 1 extra heart each time Wickerwraith makes it lose hearts.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 102,
+   "name": "False Light",
+   "kind": "secret power, gift",
+   "cost": null,
+   "copies": 1,
+   "effect": "GIFT. Whoever has this card gets 1 reroll fewer.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 183,
+   "name": "Gourd Smash",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Every other monster with 12 or more stars loses 2 hearts.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 184,
+   "name": "Treat or Else",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you roll three or more 1s, each other monster gives you 1 energy or loses 2 hearts.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 185,
+   "name": "Barrel Dunk",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Once per turn, buy a power card for 2 energy less. If the card that takes its place has an odd cost, the bought card is discarded and you get your energy back.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 186,
+   "name": "Black Wings Banquet",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Each other monster gives you 1 heart, 1 star or 1 energy, its choice.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 187,
+   "name": "Harvest Blade",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Put 1 energy on this card when you play it and each time you knock out a monster. When your claws wound, each wound is 1 heart heavier for each energy on it.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 188,
+   "name": "Sugar Bribe",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Gain 1 heart. Or keep it until a monster wounds you: lose no hearts from that hit and that monster takes this card.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 111,
+   "name": "Under the Bed",
+   "kind": "secret power, gift",
+   "cost": null,
+   "copies": 1,
+   "effect": "GIFT. Whoever has this card rolls 1 die fewer.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 191,
+   "name": "Jump Scare",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play when a wounded monster stays in the city: it must leave. In your buy step you may pay 1 energy to take this card back.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 192,
+   "name": "Night Terror",
+   "kind": "secret power, gift",
+   "cost": null,
+   "copies": 1,
+   "effect": "GIFT. At the start of its turn, whoever has this card gives Nightnip 1 energy or loses 1 heart.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 194,
+   "name": "Monster Shuffle",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you roll four of the same face, gain 1 energy or 1 heart.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 195,
+   "name": "Dark Hollow",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Gain 2 hearts.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 196,
+   "name": "Creepy Crawlers",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Each other monster loses 2 hearts.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 197,
+   "name": "Night Owl",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Gain 1 heart each time you move into the city.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  },
+  {
+   "id": 198,
+   "name": "Midnight Rite",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play right after you buy a Keep card: gain 2 hearts and 2 energy.",
+   "source": "online implementation, photo",
+   "public": "yes"
+  }
+ ],
+ "differ": [
+  "183: the newer online text also hits the player of the card; the photo says the others (photo taken)",
+  "187: the newer text adds a claw per energy; the photo makes each wound heavier (photo taken)"
+ ]
+}

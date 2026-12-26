@@ -1,0 +1,85 @@
+{
+ "box": "Rampage pack",
+ "cards": [
+  {
+   "id": 151,
+   "name": "Self-Welding",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you start your turn upright, gain 1 heart.",
+   "source": "photo (two)",
+   "public": "yes"
+  },
+  {
+   "id": 152,
+   "name": "Cable Tail",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you start your turn upright, monsters in the city lose 1 heart unless they leave at once. If they leave, you take the city.",
+   "source": "photo (two)",
+   "public": "yes"
+  },
+  {
+   "id": 153,
+   "name": "Alpha Signal",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play while upright. Steal 2 stars from each monster on a rampage and end its rampage. Then go on a rampage and drop to all fours.",
+   "source": "photo (two)",
+   "public": "yes"
+  },
+  {
+   "id": 154,
+   "name": "Folding Plates",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play while upright. Lose 1 heart. You lose no more hearts this turn. Go on a rampage and drop to all fours.",
+   "source": "photo (two)",
+   "public": "yes"
+  },
+  {
+   "id": 155,
+   "name": "Docking Station",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play at the start of your turn while upright: gain 3 hearts and 3 energy, then skip your turn.",
+   "source": "photo (two)",
+   "public": "yes"
+  },
+  {
+   "id": 156,
+   "name": "Long Fangs",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you lose 3 or more hearts in one turn, gain 1 star. When you drop to all fours, gain 1 star.",
+   "source": "photo (two)",
+   "public": "yes"
+  },
+  {
+   "id": 157,
+   "name": "Fury Cells",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play while on all fours. Gain 2 energy for each heart you lost this turn.",
+   "source": "photo (two)",
+   "public": "yes"
+  },
+  {
+   "id": 218,
+   "name": "Wild Circuit",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "When you roll two or more claws, you may start a rampage.",
+   "source": "photo",
+   "public": "yes"
+  }
+ ]
+}

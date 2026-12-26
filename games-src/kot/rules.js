@@ -30,7 +30,7 @@ const rlEx={
     ['step','First you, then the other may call for one helper.'],['step','Both decide in secret whether to show their card.'],['step','If both show, the higher strength wins and takes a mask. A tie goes to the monster in the city.'],['step','If only one shows, it wins without a mask. If nobody shows, nothing happens.'],
     L('The winner and its helper get what is written on their cards. A challenger that wins takes the city. Everybody who took part draws a new card.'),
     H('Masks'),L('Every mask beyond the one you wear is worth 2 stars, for as long as you have it. If you must give up a mask and have none, you lose 2 stars.'),L('Who knocks a monster out takes all its masks.')],
-  m10:[L('Suplexor joins the monsters. Masks and challenges have their own switch.')]};
+  m10:[L('Suplexor joins the monsters, only with Secret powers off. Masks and challenges are not in the game: the printed cards are not public.')]};
 const RULE_PAGES=()=>{const goal=G&&!UI.info?GOAL():20;return [
  {id:'win',title:'How you win',blocks:[L(`Be the first to <b>${goal} stars</b> and survive your turn, or be the last monster standing.`),L('If everyone falls at once, nobody wins.'),
   ['row',rlIc('star'),'Stars','You get them from the [[dice|dice]] and from [[city|the city]].'],['row',rlIc('H'),'Hearts','You start with 10. At 0 you are out.'],['row',rlIc('E'),'Energy','It buys [[cards|power cards]].']]},

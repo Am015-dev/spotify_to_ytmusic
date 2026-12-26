@@ -119,9 +119,9 @@
 | Extra monster: Nightnip (board and figure) | 1 | 1 | in | BOOK |
 | Promo card for another game of the family | 1 | 0 | not public: belongs to a different game, not needed here | BOOK |
 | Wickerwraith: secret power cards with a public text (2 gifts) | 2 | 2 | in: one from the rule book, one from a review | BOOK |
-| Wickerwraith: the other secret power cards | 6 | 6 | ours: the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 6 cards of our own design under the published rules, marked own in box-data.js | BOOK |
+| Wickerwraith: the other secret power cards | 6 | 6 | in: printed effects, content/x3.json | PHOTO |
 | Nightnip: secret power card with a public text (gift) | 1 | 1 | in | FORUM |
-| Nightnip: the other secret power cards | 7 | 7 | ours: the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 7 cards of our own design under the published rules, marked own in box-data.js | BOOK |
+| Nightnip: the other secret power cards | 7 | 7 | in: printed effects, content/x3.json | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -152,7 +152,7 @@
 | Parts can be used apart | combination: tiles without the monster, or the monster without tiles; but its secret cards require the tiles | in | box-test.js x4.9 |
 | Monster cards | combination: need the Secret powers box, and bring the cult tiles | in | box-test.js x4.9 |
 
-### Spire pack (2017, on by default): incomplete
+### Spire pack (2017, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@
 | Two-sided sweetheart card: the Darling | 1 | 1 | in | PHOTO |
 | Pack monster: Cragback (board and figure) | 1 | 1 | in | BOOK |
 | Cragback: secret power cards with a public function | 2 | 2 | in: from two reviews; whether they are permanent is our reading | FORUM |
-| Cragback: the other secret power cards | 6 | 6 | ours: the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 6 cards of our own design under the published rules, marked own in box-data.js | BOOK |
+| Cragback: the other secret power cards | 6 | 6 | in: printed effects, content/x5.json | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -171,7 +171,7 @@
 | Sweetheart card | adds: set aside until the pack monster plays its matching card; effect depends on holder; returns if the holder is out; removed if the pack monster is out | in | box-test.js x5.7,x5.8,x5.9 |
 | Used with or without the pack monster | combination: the spire works alone; monster cards need the Secret powers box; the card only with that monster | in | box-test.js x5.10 |
 
-### Curse pack (2018, on by default): incomplete
+### Curse pack (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -180,7 +180,7 @@
 | Golden beetle card | 1 | 1 | in | BOOK |
 | Pack monster: Sandhowl (board and figure) | 1 | 1 | in | BOOK |
 | Sandhowl: secret power card with a public function | 1 | 1 | in | FORUM |
-| Sandhowl: the other secret power cards | 7 | 7 | ours: the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 7 cards of our own design under the published rules, marked own in box-data.js | BOOK |
+| Sandhowl: the other secret power cards | 7 | 7 | in: printed effects, content/x6.json | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -192,7 +192,7 @@
 | Conflicting effects | exception: between curse, power and secret cards the forbidding one wins | in | box-test.js x6.7 |
 | Parts can be used apart | combination: curses and die without the monster; monster without curses; die also without secret cards | in | box-test.js x6.8 |
 
-### Rampage pack (2019, on by default): incomplete
+### Rampage pack (2019, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -202,7 +202,7 @@
 | Its figures, one per form | 2 | 2 | in | BOOK |
 | Form card (two sides) | 1 | 1 | in | PHOTO |
 | Sabervolt: secret power cards seen in a photo | 7 | 7 | in | PHOTO |
-| Sabervolt: the eighth secret power card | 1 | 1 | ours: the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 1 card of our own design under the published rules, marked own in box-data.js | BOOK |
+| Sabervolt: the eighth secret power card | 1 | 1 | in: printed effects, content/x7.json | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -228,7 +228,7 @@
 |---|---|---|---|
 | Box | adds: bundles the base game, Secret powers and Costume Party with one more monster and 11 more power cards shuffled into the deck | in: every part has its own switch | box-test.js x2.1,x3.1,x1.1 |
 
-### Menace gauge (2022, on by default (first sides; the second and mixed sides stay a switch)): incomplete
+### Menace gauge (2022, on by default (first sides; the second and mixed sides stay a switch)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -236,7 +236,7 @@
 | Monster counters for the gauge | 15 | 15 | in: one for each monster sold until 2022; the later monsters of ours have one too | BOOK |
 | Tile faces, first side (4 at level 3, 4 at level 6, 2 at level 10) | 10 | 10 | in | LIST |
 | Tile faces, second side, text public | 5 | 5 | in: on one of them the icon of what the others lose is covered in the picture (stars, as on a card of the same name) | BOOK |
-| Tile faces, second side, text not public | 5 | 5 | ours: shown only as pictures without a readable text: five tiles of our own design (2 or 3 per level as printed), marked own in box-data.js | BOOK |
+| Tile faces, second side, text not public | 5 | 5 | in: printed effects, content/x9.json | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -246,17 +246,17 @@
 | Tile sides | adds: choose first side (first game), second side, or a mix at set-up; a tile is never flipped during play | in | box-test.js x9.3 |
 | Discard all cards effects | exception: tiles are removed too where an effect says so (see clarifications) | in | box-test.js x9.4 |
 
-### Mask pack (2025, on by default): incomplete
+### Mask pack (2025, not offered): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Masks with clips | 6 | 6 | in | BOOK |
-| Gauge counter of the pack monster | 1 | 1 | in: the rule sheet calls it the token of the monster | BOOK |
-| Pack monster: Suplexor (board and figure) | 1 | 1 | in | BOOK |
-| Challenge card printed in the rule sheet | 1 | 1 | in | BOOK |
-| The other challenge cards | 17 | 17 | ours: single values not public: ours run from strength 1 with high rewards to 6 with low ones, the ally bonus the other way round | BOOK |
-| Suplexor: secret power card with a public text | 1 | 1 | in | BOOK |
-| Suplexor: the other secret power cards | 7 | 7 | ours: the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 7 cards of our own design under the published rules, marked own in box-data.js | BOOK |
+| Masks with clips | 6 | 6 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
+| Gauge counter of the pack monster | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
+| Pack monster: Suplexor (board and figure) | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
+| Challenge card printed in the rule sheet | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
+| The other challenge cards | 17 | 0 | not public: not in the game: the mask box is not offered until these are public | BOOK |
+| Suplexor: secret power card with a public text | 1 | 1 | in: built and tested, but not offered: the printed challenge cards are not public | BOOK |
+| Suplexor: the other secret power cards | 7 | 0 | not public: not in the game: the mask box is not offered until these are public | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

@@ -1,5 +1,5 @@
 /* ---------- data of the later boxes. Names, words and pictures are ours. Function and numbers follow the published cards where a public source shows them;
-   cards marked own:1 are our own designs, because the printed text is not public (coverage.json says which and why). ---------- */
+   cards marked own:1 are retired designs of ours: no new game deals them, they stay only so an old save opens. ---------- */
 /* monsters 9 to 19; box = the switch (exp.js) that puts them on the table */
 MONS.push(
  {n:'Pangolash',c:'#c98a4b',d:'Rolling monk in a coat of armour plates',box:'m2'},
@@ -52,6 +52,12 @@ Object.assign(EVO,{
  106:{n:'Slow Burn',t:'P',w:'perm',own:1,x:'If you start your turn with 4 hearts or fewer, gain 1 heart.'},
  107:{n:'Candle Stub',t:'T',w:'now',own:1,fx:{h:1,e:2},x:'Gain 1 heart and 2 energy.'},
  108:{n:'Generous Spirit',t:'P',w:'perm',own:1,x:'When you hand over a gift card, gain 2 energy.'},
+ 183:{n:'Gourd Smash',t:'T',w:'now',x:'Every other monster with 12 or more stars loses 2 hearts.'},
+ 184:{n:'Treat or Else',t:'P',w:'perm',x:'If you roll three or more 1s, each other monster gives you 1 energy or loses 2 hearts.'},
+ 185:{n:'Barrel Dunk',t:'P',w:'perm',x:'Once per turn, buy a power card for 2 energy less. If the card that takes its place has an odd cost, the bought card is discarded and you get your energy back.'},
+ 186:{n:'Black Wings Banquet',t:'T',w:'now',x:'Each other monster gives you 1 heart, 1 star or 1 energy, its choice.'},
+ 187:{n:'Harvest Blade',t:'P',w:'perm',x:'Put 1 energy on this card when you play it and each time you knock out a monster. When your claws wound, each wound is 1 heart heavier for each energy on it.'},
+ 188:{n:'Sugar Bribe',t:'T',w:'now',fx:{h:1},x:'Gain 1 heart. Or keep it until a monster wounds you: lose no hearts from that hit and that monster takes this card.'},
  /* Nightnip: 111 published */
  111:{n:'Under the Bed',t:'G',w:'gift',x:'GIFT. Whoever has this card rolls 1 die fewer.'},
  112:{n:'Pocket Moth',t:'G',w:'gift',own:1,x:'GIFT. Whoever has this card gives Nightnip 1 energy at the start of its turn, if it has any.'},
@@ -61,6 +67,13 @@ Object.assign(EVO,{
  116:{n:'Warm Blanket',t:'P',w:'perm',own:1,x:'At the end of your turn, if you are outside the city, gain 1 heart.'},
  117:{n:'Creaking Door',t:'T',w:'now',own:1,x:'Pick the monster with the most hearts: it loses 3 hearts.'},
  118:{n:'Lullaby Trap',t:'P',w:'perm',own:1,x:'If you roll three or more hearts, each other monster in the city loses 1 heart.'},
+ 191:{n:'Jump Scare',t:'T',w:'react',x:'Play when a wounded monster stays in the city: it must leave. In your buy step you may pay 1 energy to take this card back.'},
+ 192:{n:'Night Terror',t:'G',w:'gift',x:'GIFT. At the start of its turn, whoever has this card gives Nightnip 1 energy or loses 1 heart.'},
+ 194:{n:'Monster Shuffle',t:'P',w:'perm',x:'If you roll four of the same face, gain 1 energy or 1 heart.'},
+ 195:{n:'Dark Hollow',t:'T',w:'now',fx:{h:2},x:'Gain 2 hearts.'},
+ 196:{n:'Creepy Crawlers',t:'T',w:'now',x:'Each other monster loses 2 hearts.'},
+ 197:{n:'Night Owl',t:'P',w:'perm',x:'Gain 1 heart each time you move into the city.'},
+ 198:{n:'Midnight Rite',t:'T',w:'now',x:'Play right after you buy a Keep card: gain 2 hearts and 2 energy.'},
  /* Dreadmurk: all 8 published */
  121:{n:'Harbor Whispers',t:'P',w:'perm',x:'If you roll three or more 1s, give a madness token to every other monster.'},
  122:{n:'Sunken Throne',t:'P',w:'perm',x:'If you start your turn outside the city, gain 1 star.'},
@@ -71,14 +84,28 @@ Object.assign(EVO,{
  127:{n:'Rude Awakening',t:'T',w:'react',x:'Play in the city when you would drop to 1 or 2 hearts: you lose none, and every other monster loses 2 hearts.'},
  128:{n:'Deep Sea Bulk',t:'P',w:'perm',x:'Your maximum is 12 hearts. You may lose 1 energy instead of 1 heart.'},
  /* Cragback: 131 and 132 published */
- 131:{n:'City Darling',t:'P',w:'perm',x:'Take the Darling card. While you have it you roll 1 extra die. A monster that wounds its holder takes it. If you wound that monster, you get it back.'},
- 132:{n:'Top of the World',t:'P',w:'perm',x:'If you are in the city and roll six 1s, you win at once.'},
+ 131:{n:'City Darling',t:'P',w:'perm',x:'Take the Darling card: 1 extra die while you have it. A monster that wounds its holder takes it. If you start a turn without it, you cannot reroll claws and your claws hit only its holder.'},
+ 132:{n:'Top of the World',t:'P',w:'perm',x:'In the city, gain 1 star for each 1 you roll. Roll six 1s there and you win at once.'},
  133:{n:'Cliff Perch',t:'P',w:'perm',own:1,x:'If you start your turn in the city, gain 1 heart.'},
  134:{n:'Drum Roll',t:'T',w:'roll',own:1,x:'Play before resolving: add a die showing 1 to your roll.'},
  135:{n:'Thick Plaster',t:'P',w:'perm',own:1,x:'When a monster wounds you in the city, gain 1 energy.'},
  136:{n:'Rock Garden',t:'T',w:'now',own:1,fx:{h:2,v:1},x:'Gain 2 hearts and 1 star.'},
  137:{n:'Landslide',t:'T',w:'roll',own:1,plus:1,x:'Play before resolving: each monster you wound this turn loses 1 extra heart.'},
  138:{n:'Falling Stones',t:'P',w:'perm',own:1,x:'If you roll three or more 1s, every other monster loses 1 heart.'},
+ 211:{n:'Chased Out',t:'T',w:'react',x:'Play before a monster in the city resolves its dice: it leaves the city and its claws do nothing this turn.'},
+ 212:{n:'Scales of Truth',t:'T',w:'react',x:'Play on another monster’s turn: its claws wound itself instead of the others.'},
+ 213:{n:'Pyramid Glory',t:'P',w:'perm',x:'Gain 2 energy when you roll an ankh on the Omen Die. Without curses you still roll that die for this.'},
+ 214:{n:'Soul Ferry',t:'T',w:'react',x:'Play when a monster reaches 0 hearts: it loses 4 stars and gets 4 hearts. You gain 4 stars.'},
+ 215:{n:'Wrapped Helper',t:'P',w:'perm',x:'Roll an extra die before your first roll. It cannot be rerolled.'},
+ 216:{n:'Lord of the Fallen',t:'T',w:'react',x:'Play when another monster is knocked out: gain half its stars, rounded down.'},
+ 217:{n:'Tomb Warden',t:'P',w:'perm',x:'Once per turn, a monster that rolls a snake on the Omen Die gives you 1 energy. Without curses the others roll that die with their first roll.'},
+ 218:{n:'Wild Circuit',t:'P',w:'perm',x:'When you roll two or more claws, you may start a rampage.'},
+ 201:{n:'Little Ape to the Rescue',t:'T',w:'react',x:'Play when you drop to 0 hearts: go to 4 hearts, leave the city and play on.'},
+ 202:{n:'Home Jungle',t:'T',w:'react',x:'Play when you leave the city after a hit: heal to your maximum and skip your next turn.'},
+ 203:{n:'Village Offering',t:'T',w:'now',x:'Roll 6 dice. Gain 1 energy for each energy and 1 heart for each heart, also in the city. With fewer than 2 such faces, take this card back.'},
+ 204:{n:'Great Bound',t:'T',w:'react',x:'Play in the move step of another monster, when the city is empty: you move in instead.'},
+ 205:{n:'Sky Swatter',t:'P',w:'perm',x:'While you are in the city, add a claw to your roll.'},
+ 206:{n:'Wonder of the World',t:'P',w:'perm',x:'If you roll four of the same face, gain 1 star.'},
  /* Sandhowl: 141 published */
  141:{n:'One Clean Bite',t:'P',w:'perm',x:'If you roll exactly one claw, every other monster loses 1 heart.'},
  142:{n:'Royal Tomb',t:'P',w:'perm',own:1,x:'If you start your turn with more energy than any other monster, gain 1 star.'},
@@ -115,6 +142,10 @@ Object.assign(EVO,{
  176:{n:'Double Slam',t:'T',w:'roll',own:1,plus:1,x:'Play before resolving: each monster you wound this turn loses 1 extra heart.'},
  177:{n:'Crowd Goes Wild',t:'P',w:'perm',own:1,x:'If you roll four or more claws, gain 1 star.'},
  178:{n:'Second Wind',t:'T',w:'now',own:1,fx:{h:2},x:'Gain 2 hearts.'}});
+/* the deck of a monster by evolution group, where it differs from 1..8: printed cards only. EVOOLD: our retired ones */
+const EVODECK={10:[101,102,183,184,185,186,187,188],11:[111,191,192,194,195,196,197,198],13:[131,132,201,202,203,204,205,206],14:[141,211,212,213,214,215,216,217],15:[151,152,153,154,155,156,157,218]};
+const EVOOLD={10:[103,104,105,106,107,108],11:[112,113,114,115,116,117,118],13:[133,134,135,136,137,138],14:[142,143,144,145,146,147,148],15:[158]};
+Object.assign(EVOG,{183:'Rivals on 12+ stars lose 2 ♥',184:'Three 1s: pay me or bleed',185:'2 ⚡ off, unless the next card is odd',186:'Everyone gives you something',187:'Claws that hit harder with each K.O.',188:'+1 ♥, or shrug off a hit and pass it on',191:'Throw a stubborn monster out',192:'Your victim pays 1 ⚡ or 1 ♥ each turn',194:'Four of a kind pays 1 ⚡ or 1 ♥',195:'Gain 2 hearts right now',196:'Everyone else loses 2 ♥',197:'+1 ♥ when you move in',198:'+2 ♥ and +2 ⚡ after buying a Keep card',201:'Survive one K.O. with 4 ♥',202:'Leave, heal fully, skip a turn',203:'Six dice for ⚡ and ♥',204:'Take the city before someone else',205:'+1 claw in the city',206:'Four of a kind: +1 star',211:'Throw them out before their dice count',212:'Their claws turn on them',213:'Ankh: +2 ⚡',214:'Save a fallen monster and take 4 star',215:'A free die, kept as it falls',216:'Half the stars of the fallen are yours',217:'Snakes pay you 1 ⚡',218:'Two claws: you may rampage'});
 EVO[148].x='If you roll exactly one heart, the other monster with the most stars loses 1 star.';
 Object.assign(EVOG,{71:'+6 ⚡ for you, +3 for everyone else',72:'Hit everyone outside, then slip out again',73:'Make a rival buy another card',74:'Trade 1 star for 2 ⚡ and 2 ♥',75:'One of each face: 2 star and another turn',76:'Save up free ⚡, take it when you need it',77:'Three hearts also score stars',78:'Flip all your dice before resolving',81:'Your hearts count twice',82:'Moving in hits everyone for 2',83:'Gain 2 hearts right now',84:'Up to 12 ♥, +1 when you move in',85:'Whoever you wound loses 1 star',86:'Some hits slide off',87:'1 star for each heart gained this turn',88:'Skip a turn: +3 ♥ and +3 ⚡',91:"Reroll one of a rival's dice, again and again",92:'Every card is 1 ⚡ cheaper',93:'Hits from the city cost 1 ♥ or 1 ⚡ more',94:'Double the ⚡ you gained this turn',95:'Lose no hearts this turn',96:'+1 star for every card you buy',97:'Pay 2 ⚡: claws hit harder and pay ⚡',98:'Gain 3 ⚡ right now',101:'Your victim takes +1 from you, always',102:'Your victim rerolls once less',103:'+1 star for you, −1 for the others',104:'Wound two at once: +1 star',105:'Your claws hit 1 harder this turn',106:'Low on hearts? +1 each turn',107:'+1 ♥ and +2 ⚡ right now',108:'Each gift pays you 2 ⚡',111:'Your victim rolls 1 die fewer',112:'Your victim pays you 1 ⚡ a turn',113:'Gain 3 hearts right now',114:'1 ⚡ for each monster in the game',115:'+1 ⚡ each turn outside the city',116:'+1 ♥ each turn outside the city',117:'The healthiest monster loses 3 ♥',118:'Three hearts also hurt the city',121:'Three 1s drive everyone mad',122:'+1 star each turn outside the city',123:'2 cultists now, and all the ones others use',124:'Your claws leave madness behind',125:'Four of a kind hurts your rivals',126:'Survive one K.O. and take all cultists',127:'Shrug off a big hit and strike back',128:'12 ♥, and ⚡ can take the hits',131:'An extra die while the Darling is yours',132:'Six 1s in the city win the game',133:'+1 ♥ when you start in the city',134:'Add a 1 to your roll',135:'Hits in the city pay you ⚡',136:'+2 ♥ and +1 star right now',137:'Your claws hit 1 harder this turn',138:'Three 1s also hit everyone for 1',141:'Exactly one claw hits everybody',142:'Richest in ⚡: +1 star a turn',143:'Everyone pays you 1 ⚡',144:'One rival loses 2 ♥',145:'+3 ♥ whenever a monster falls',146:'+1 star, or +3 when nearly out',147:'A single ⚡ die pays 3',148:'A single heart costs the leader 1 star',151:'+1 ♥ each turn upright',152:'Scare the city empty and walk in',153:'Rob everyone on a rampage, then join in',154:'Take 1, block the rest, go wild',155:'Skip a turn: +3 ♥ and +3 ⚡',156:'Big hits and changing form score stars',157:'2 ⚡ for each heart lost this turn',158:'On all fours: +1 claw',161:'Turn two dice into 1s, every turn',162:'Big hits often miss you',163:'Keep a card for yourself',164:'No hearts rolled? +1 ♥',165:'Whoever hurts you loses 1 star',166:'Everyone ahead of you pays 1 star',167:'+2 ♥ and +1 ⚡ right now',168:'Add 2 claws to your roll',171:'Three 1s also pay 1 ♥ and 1 ⚡',172:'+2 ⚡ and +1 star right now',173:'Staying in the city pays 1 ⚡',174:'Lose no hearts this turn',175:'Throw them out: they lose 1 star',176:'Your claws hit 1 harder this turn',177:'Four claws score 1 star',178:'Gain 2 hearts right now'});
 /* ---- Gift cards: 11 power cards of the first year, and one later one (only with secret powers) ---- */
@@ -143,17 +174,22 @@ const GIFTDECK3=['gf_horde','gf_blood','gf_undead','gf_team','gf_share','gf_coac
 const GIFTDECK=['gf_walk','gf_pal','gf_mirror','gf_leap','gf_swap','gf_bite','gf_truck','gf_roar','gf_stomp','gf_park','gf_army'];
 /* ---- Menace tiles, second sides: 4, 4, 2. Published text: spit, flux, defend, sonic, burst. The other five are ours. ---- */
 const WTILES2={
- w_barb:{n:'Barbed Coat',lv:3,t:'W',v:5,own:1,x:'If you roll at least two claws, add a claw to your roll.'},
+ w_barb:{n:'Barbed Coat',lv:3,t:'W',v:5,x:'If you roll at least two claws, add a claw to your roll.'},
  w_spit:{n:'Venom Breath',lv:3,t:'W',v:4,x:'Give 1 poison token to each monster you wound. It loses 1 heart per token at the end of its turn.'},
- w_dog:{n:'Dark Horse',lv:3,t:'W',v:3,own:1,x:'At the end of your turn, if nobody has fewer stars than you, gain 1 star.'},
- w_last:{n:'Final Curtain',lv:3,t:'W',v:2,own:1,x:'If you are knocked out with 16 stars or more, you win.'},
+ w_last:{n:'Final Curtain',lv:3,t:'W',v:2,x:'If you are knocked out with 16 stars or more, you win.'},
+ w_under:{n:'Giant Slayer',lv:3,t:'W',v:3,x:'When your claws hurt a monster with more stars than you, steal 1 of its stars.'},
  w_flux:{n:'Shapeling',lv:6,t:'W',v:5,x:'Copies a Keep card any monster has. At the start of your turn you may pick another one.'},
  w_defend:{n:'City Guard',lv:6,t:'W',v:5,x:'When you move into the city or start your turn there, every other monster loses 1 star.'},
  w_sonic:{n:'Thunder Voice',lv:6,t:'W',v:6,x:'At the start of your turn, gain 1 star.'},
- w_hoard:{n:'All Mine',lv:6,t:'W',v:4,own:1,x:'Gain 1 star each time you buy a power card.'},
+ w_all:{n:'Collector',lv:6,t:'W',v:4,x:'When you take this, gain 1 star for each Keep card you have. Then gain 1 star each time you buy a power card.'},
  w_burst:{n:'Star Fall',lv:10,t:'W',v:6,x:'Gain 12 energy. Then discard this tile.'},
+ w_final:{n:'Last Surge',lv:10,t:'W',v:7,x:'Gain 2 hearts and 2 energy. Take another turn after this one. Then discard this tile.'}};
+/* retired tiles of ours: in no new game, kept so an old save opens */
+const WTILESOLD={
+ w_dog:{n:'Dark Horse',lv:3,t:'W',v:3,own:1,x:'At the end of your turn, if nobody has fewer stars than you, gain 1 star.'},
+ w_hoard:{n:'All Mine',lv:6,t:'W',v:4,own:1,x:'Gain 1 star each time you buy a power card.'},
  w_dread:{n:'Open Maw',lv:10,t:'W',v:7,own:1,x:'You roll 1 extra die and get 1 extra reroll.'}};
-Object.assign(CARDS,WTILES2);
+Object.assign(CARDS,WTILES2,WTILESOLD);
 /* ---- Challenge cards (18). s strength, r the reward of the winner, b the bonus an ally adds, a the reward of the ally. The first one is the printed example, the rest are ours. ---- */
 const CHAL=[['Block','Classic Hold',4,{e:2},1,{e:2}],['Old Trick','Big Throw',2,{v:1},3,{v:1}],['Rescue Dive','Pile On',2,{h:2},4,{e:1}],
  ['Head Lock','Rope Swing',1,{v:3},3,{e:2}],['Leg Sweep','Spotlight',1,{h:3},4,{h:1}],['Eye Poke','Loud Boo',1,{e:4},3,{v:1}],

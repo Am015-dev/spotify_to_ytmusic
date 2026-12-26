@@ -696,10 +696,10 @@
      "what": "Wickerwraith: the other secret power cards",
      "published": 6,
      "ours": 6,
-     "state": "ours",
-     "source": "BOOK",
-     "test": "box-test.js evo 103 to 108",
-     "note": "the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 6 cards of our own design under the published rules, marked own in box-data.js"
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js new 183..198",
+     "note": "printed effects, content/x3.json"
     },
     {
      "what": "Nightnip: secret power card with a public text (gift)",
@@ -713,10 +713,10 @@
      "what": "Nightnip: the other secret power cards",
      "published": 7,
      "ours": 7,
-     "state": "ours",
-     "source": "BOOK",
-     "test": "box-test.js evo 112 to 118",
-     "note": "the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 7 cards of our own design under the published rules, marked own in box-data.js"
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js new 183..198",
+     "note": "printed effects, content/x3.json"
     }
    ],
    "rules": [
@@ -921,10 +921,10 @@
      "what": "Cragback: the other secret power cards",
      "published": 6,
      "ours": 6,
-     "state": "ours",
-     "source": "BOOK",
-     "test": "box-test.js evo 133 to 138",
-     "note": "the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 6 cards of our own design under the published rules, marked own in box-data.js"
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js new 201..206, new 131, new 132",
+     "note": "printed effects, content/x5.json"
     }
    ],
    "rules": [
@@ -1029,10 +1029,10 @@
      "what": "Sandhowl: the other secret power cards",
      "published": 7,
      "ours": 7,
-     "state": "ours",
-     "source": "BOOK",
-     "test": "box-test.js evo 142 to 148",
-     "note": "the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 7 cards of our own design under the published rules, marked own in box-data.js"
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js new 211..217",
+     "note": "printed effects, content/x6.json"
     }
    ],
    "rules": [
@@ -1152,10 +1152,10 @@
      "what": "Sabervolt: the eighth secret power card",
      "published": 1,
      "ours": 1,
-     "state": "ours",
-     "source": "BOOK",
-     "test": "box-test.js evo 158",
-     "note": "the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 1 card of our own design under the published rules, marked own in box-data.js"
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js new 218",
+     "note": "printed effects, content/x7.json"
     }
    ],
    "rules": [
@@ -1321,10 +1321,10 @@
      "what": "Tile faces, second side, text not public",
      "published": 5,
      "ours": 5,
-     "state": "ours",
-     "source": "BOOK",
-     "test": "box-test.js wick:w_barb,wick:w_dog,wick:w_last,wick:w_hoard,wick:w_dread",
-     "note": "shown only as pictures without a readable text: five tiles of our own design (2 or 3 per level as printed), marked own in box-data.js"
+     "state": "in",
+     "source": "PHOTO",
+     "test": "box-test.js wick:w_under,wick:w_all,wick:w_final",
+     "note": "printed effects, content/x9.json"
     }
    ],
    "rules": [
@@ -1374,7 +1374,7 @@
    "id": "x10",
    "name": "Mask pack",
    "year": 2025,
-   "switch": "on by default",
+   "switch": "not offered",
    "items": [
     {
      "what": "Masks with clips",
@@ -1382,7 +1382,8 @@
      "ours": 6,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js x10.1"
+     "test": "box-test.js x10.1",
+     "note": "built and tested, but not offered: the printed challenge cards are not public"
     },
     {
      "what": "Gauge counter of the pack monster",
@@ -1390,7 +1391,7 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "the rule sheet calls it the token of the monster"
+     "note": "built and tested, but not offered: the printed challenge cards are not public"
     },
     {
      "what": "Pack monster: Suplexor (board and figure)",
@@ -1398,7 +1399,8 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js evo 171"
+     "test": "box-test.js evo 171",
+     "note": "built and tested, but not offered: the printed challenge cards are not public"
     },
     {
      "what": "Challenge card printed in the rule sheet",
@@ -1406,16 +1408,16 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js x10.5"
+     "test": "box-test.js x10.5",
+     "note": "built and tested, but not offered: the printed challenge cards are not public"
     },
     {
      "what": "The other challenge cards",
      "published": 17,
-     "ours": 17,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "BOOK",
-     "test": "box-test.js x10.1",
-     "note": "single values not public: ours run from strength 1 with high rewards to 6 with low ones, the ally bonus the other way round"
+     "note": "not in the game: the mask box is not offered until these are public"
     },
     {
      "what": "Suplexor: secret power card with a public text",
@@ -1423,16 +1425,16 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "test": "box-test.js evo 171"
+     "test": "box-test.js evo 171",
+     "note": "built and tested, but not offered: the printed challenge cards are not public"
     },
     {
      "what": "Suplexor: the other secret power cards",
      "published": 7,
-     "ours": 7,
-     "state": "ours",
+     "ours": 0,
+     "state": "not public",
      "source": "BOOK",
-     "test": "box-test.js evo 172 to 178",
-     "note": "the printed text is not public (rule books, shops, reviews, photos searched 22 Dec): 7 cards of our own design under the published rules, marked own in box-data.js"
+     "note": "not in the game: the mask box is not offered until these are public"
     }
    ],
    "rules": [

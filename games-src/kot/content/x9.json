@@ -1,0 +1,185 @@
+{
+ "box": "Menace gauge",
+ "cards": [
+  {
+   "id": "w_dev",
+   "name": "Sly",
+   "kind": "menace tile level 3, first side",
+   "copies": 1,
+   "effect": "You get 1 extra reroll each turn.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_eter",
+   "name": "Undying",
+   "kind": "menace tile level 3, first side",
+   "copies": 1,
+   "effect": "At the start of your turn, gain 1 heart.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_skul",
+   "name": "Lurking",
+   "kind": "menace tile level 3, first side",
+   "copies": 1,
+   "effect": "When you roll three or more 1s, gain 1 extra star.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_tire",
+   "name": "Restless",
+   "kind": "menace tile level 3, first side",
+   "copies": 1,
+   "effect": "At the start of your turn, gain 1 energy.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_cyb",
+   "name": "Circuit Brain",
+   "kind": "menace tile level 6, first side",
+   "copies": 1,
+   "effect": "You get 1 extra die.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_lair",
+   "name": "Dark Den",
+   "kind": "menace tile level 6, first side",
+   "copies": 1,
+   "effect": "Power cards cost you 1 energy less.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_regen",
+   "name": "Total Renewal",
+   "kind": "menace tile level 6, first side",
+   "copies": 1,
+   "effect": "Your maximum is 12 hearts. Heal fully when you take this.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_panic",
+   "name": "Mass Hysteria",
+   "kind": "menace tile level 6, first side",
+   "copies": 1,
+   "effect": "Every other monster loses 4 stars. Then discard this tile.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_anti",
+   "name": "Null Beam",
+   "kind": "menace tile level 10, first side",
+   "copies": 1,
+   "effect": "Double all your claws.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_sky",
+   "name": "Sky Lance",
+   "kind": "menace tile level 10, first side",
+   "copies": 1,
+   "effect": "Gain 1 extra energy for each energy die and 1 extra heart for each heart die.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_barb",
+   "name": "Barbed Coat",
+   "kind": "menace tile level 3, second side",
+   "copies": 1,
+   "effect": "If you roll at least two claws, add a claw to your roll.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_spit",
+   "name": "Venom Breath",
+   "kind": "menace tile level 3, second side",
+   "copies": 1,
+   "effect": "Give 1 poison token to each monster you wound. It loses 1 heart per token at the end of its turn.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_last",
+   "name": "Final Curtain",
+   "kind": "menace tile level 3, second side",
+   "copies": 1,
+   "effect": "If you are knocked out with 16 stars or more, you win.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_under",
+   "name": "Giant Slayer",
+   "kind": "menace tile level 3, second side",
+   "copies": 1,
+   "effect": "When your claws hurt a monster with more stars than you, steal 1 of its stars.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_flux",
+   "name": "Shapeling",
+   "kind": "menace tile level 6, second side",
+   "copies": 1,
+   "effect": "Copies a Keep card any monster has. At the start of your turn you may pick another one.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_defend",
+   "name": "City Guard",
+   "kind": "menace tile level 6, second side",
+   "copies": 1,
+   "effect": "When you move into the city or start your turn there, every other monster loses 1 star.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_sonic",
+   "name": "Thunder Voice",
+   "kind": "menace tile level 6, second side",
+   "copies": 1,
+   "effect": "At the start of your turn, gain 1 star.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_all",
+   "name": "Collector",
+   "kind": "menace tile level 6, second side",
+   "copies": 1,
+   "effect": "When you take this, gain 1 star for each Keep card you have. Then gain 1 star each time you buy a power card.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_burst",
+   "name": "Star Fall",
+   "kind": "menace tile level 10, second side",
+   "copies": 1,
+   "effect": "Gain 12 energy. Then discard this tile.",
+   "source": "online implementation",
+   "public": "yes"
+  },
+  {
+   "id": "w_final",
+   "name": "Last Surge",
+   "kind": "menace tile level 10, second side",
+   "copies": 1,
+   "effect": "Gain 2 hearts and 2 energy. Take another turn after this one. Then discard this tile.",
+   "source": "online implementation",
+   "public": "yes"
+  }
+ ]
+}

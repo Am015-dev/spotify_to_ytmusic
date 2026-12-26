@@ -22,8 +22,7 @@ const EXPS=[
  {k:'m8',n:'Emberling',c:'1 monster',more:1,d:'A small lava crab that is hard to hit.'},
  {k:'wick2',n:'Menace: second sides',c:'10 tiles',more:1,d:'The Menace gauge with the other side of its ten tiles.'},
  {k:'wmix',n:'Menace: mixed sides',c:'10 tiles',more:1,d:'The Menace gauge with one side of each tile, drawn at random.'},
- {k:'mask',n:'Masks and challenges',c:'18 cards',more:1,d:'When a monster stays in the city, the attacker may challenge it with a secret card. The loser gives up a mask, and every extra mask is worth 2 stars.'},
- {k:'m10',n:'Suplexor',c:'1 monster',more:1,d:'The four-armed star of the ring.'},
+ {k:'m10',n:'Suplexor',c:'1 monster',more:1,d:'The four-armed star of the ring. Plays only with Secret powers off: its printed cards are not public.'},
  {k:'duo',n:'Duel city',c:'energy, no ★',two:true,d:'Only with two monsters: moving into the city gives 1 energy instead of 1 star, and starting your turn there gives 1 energy instead of 2 stars.'}];
 const BFACES=['C2','E2','O','C','C','E'];   /* rampage die: double claw, double energy, ouch (lose 1 heart), claw, claw, energy */
 const FFACES=['FE','FW','FS','FA'];        /* Omen Die: eye, water, snake, ankh */
@@ -41,4 +40,4 @@ function exSetup(done){
     ask(p.i,'Pick your costume',`${mname(p)}, choose the costume you start the game in. The other goes into the power card deck.`,two.map(k=>({k,l:COSTUMES[k].n,d:COSTUMES[k].x})),
       ()=>two.slice().sort((a,b)=>COSTUMES[b].v-COSTUMES[a].v)[0],k=>{p.cards.push(k);G.deck.push(two.find(x=>x!==k));lg(p.i,`${mname(p)} dresses up in the ${COSTUMES[k].n}.`);next()},{nocancel:true})},
     ()=>{G.deck.push(...pool);shuffle(G.deck);done()})}
-function exDice(p){const x=[];if(exOn('bers')&&p.tok.berserk)x.push({f:BFACES[rnd(6)],k:false,x:true,t:'b'});if(exOn('curse')&&!G.tf.nofate)x.push({f:FFACES[rnd(4)],k:false,x:true,t:'f'});return x}
+function exDice(p){const x=[];if(exOn('bers')&&p.tok.berserk)x.push({f:BFACES[rnd(6)],k:false,x:true,t:'b'});if((exOn('curse')&&!G.tf.nofate)||G.evoOn&&(hasE(p,213)||others(p).some(q=>hasE(q,217))))x.push({f:FFACES[rnd(4)],k:false,x:true,t:'f'});return x}

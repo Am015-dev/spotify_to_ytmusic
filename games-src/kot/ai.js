@@ -176,7 +176,8 @@ function aiRollEvo(p){const c=counts();const s=scoreDice(p,G.dice);
 function aiEvoToPlay(p){for(let k=0;k<p.hand.length;k++){if(!evoUsable(p,k))continue;const e=p.hand[k],E=EVO[e];
     if(E.w==='perm'||E.w==='city')return k;
     if(E.w!=='now'||AIWAIT[e]&&AIWAIT[e](p))continue;
-    if(e===23&&(G.tf.lost[p.i]||0)<2)continue;if(e===44&&maxhp(p)-p.hp<2)continue;if(e===62&&(G.tf.clawsRolled||0)<2)continue;if(e===621&&p.en<8)continue;
+    if(e===23&&(G.tf.lost[p.i]||0)<2)continue;
+    if(e===183&&!others(p).some(q=>q.vp>=12))continue;if(e===188&&(p.hp>4||p.hp>=maxhp(p)))continue;if(e===195&&maxhp(p)-p.hp<2)continue;if(e===44&&maxhp(p)-p.hp<2)continue;if(e===62&&(G.tf.clawsRolled||0)<2)continue;if(e===621&&p.en<8)continue;
     if(e===52&&maxhp(p)-p.hp<1&&p.en>6)continue;
     return k}
   return -1}

@@ -1,0 +1,30 @@
+{
+ "box": "Mask pack",
+ "offered": false,
+ "why": "only 1 of 18 challenge cards and 1 of 8 secret powers are public; workshop mods, card databases and shops searched 26 Dec",
+ "cards": [
+  {
+   "id": "x:0",
+   "name": "Block",
+   "kind": "challenge",
+   "strength": 4,
+   "copies": 1,
+   "source": "rule book",
+   "public": "yes"
+  },
+  {
+   "id": 171,
+   "name": "Friend of the Crowd",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you roll three or more 1s, also gain 1 star, 1 heart and 1 energy.",
+   "source": "rule book",
+   "public": "yes"
+  }
+ ],
+ "missing": {
+  "challenge": 17,
+  "secret power": 7
+ }
+}

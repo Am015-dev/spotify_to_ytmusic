@@ -1,0 +1,88 @@
+{
+ "box": "Spire pack",
+ "cards": [
+  {
+   "id": 131,
+   "name": "City Darling",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "Take the Darling card: 1 extra die while you have it. A monster that wounds its holder takes it. If you start a turn without it, you cannot reroll claws and your claws hit only its holder.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  },
+  {
+   "id": 132,
+   "name": "Top of the World",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "In the city, gain 1 star for each 1 you roll. Roll six 1s there and you win at once.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  },
+  {
+   "id": 201,
+   "name": "Little Ape to the Rescue",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play when you drop to 0 hearts: go to 4 hearts, leave the city and play on.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  },
+  {
+   "id": 202,
+   "name": "Home Jungle",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play when you leave the city after a hit: heal to your maximum and skip your next turn.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  },
+  {
+   "id": 203,
+   "name": "Village Offering",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Roll 6 dice. Gain 1 energy for each energy and 1 heart for each heart, also in the city. With fewer than 2 such faces, take this card back.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  },
+  {
+   "id": 204,
+   "name": "Great Bound",
+   "kind": "secret power, one-shot",
+   "cost": null,
+   "copies": 1,
+   "effect": "Play in the move step of another monster, when the city is empty: you move in instead.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  },
+  {
+   "id": 205,
+   "name": "Sky Swatter",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "While you are in the city, add a claw to your roll.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  },
+  {
+   "id": 206,
+   "name": "Wonder of the World",
+   "kind": "secret power, permanent",
+   "cost": null,
+   "copies": 1,
+   "effect": "If you roll four of the same face, gain 1 star.",
+   "source": "photo, online implementation",
+   "public": "yes"
+  }
+ ],
+ "differ": [
+  "203: \"fewer than 2 energy and/or hearts\" read as 2 such faces in total"
+ ]
+}
