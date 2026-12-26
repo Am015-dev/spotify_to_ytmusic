@@ -2720,6 +2720,30 @@ html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .pile .dn{display:none!important}
 html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .pile{gap:0!important;justify-content:flex-start!important}html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .pile .lbl{margin:-10px auto 0!important;position:relative;z-index:3}
 .dk2 .xsum{text-align:center}.dk2 .xsum p{margin:4px 0 6px;font-size:16px}.dk2 .xsum .seg{display:flex;gap:8px}.dk2 .xsum .seg .btn{flex:1 1 0;min-height:44px}
 
+/* Boxes and cards (boxes.js): the boxes on the left, their cards on the right; on the phone one after the other */
+#dkBoxes{position:fixed;inset:0;z-index:170;display:grid;grid-template:auto minmax(0,1fr)/400px minmax(0,1fr);background:#2a180c;color:#2b1a0c;font:500 16px/1.3 var(--hand)}
+#dkBoxes button{font:inherit;color:inherit;cursor:pointer}
+#dkBoxes>header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:#1b0f07;color:#ffe9c4}
+#dkBoxes>header>b{font:800 22px/1.1 var(--title)}#dkBoxes .bxs{flex:1;text-align:right;font-size:17px}
+#dkBoxes .bxb,#dkBoxes .bxp,#dkBoxes .bxq button,#dkBoxes .bxuse{min-height:44px;padding:4px 16px;border-radius:10px;border:2px solid #b08b52;background:#fbf0d3;color:#2b1a0c;font-weight:700;white-space:nowrap}
+#dkBoxes .bxp{background:#e8792b;border-color:#ffcf8a;color:#241000}
+.bxlist,.bxcards{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px}
+.bxlist{display:grid;gap:8px;align-content:start;grid-auto-rows:max-content;background:#3a2212}.bxq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bxnote{margin:0;color:#ffe9c4}
+.bxr{display:grid;grid-template-columns:minmax(0,1fr) 74px;align-items:stretch;border:2px solid #b08b52;border-left:8px solid #8d7a5c;border-radius:10px;background:#efe0bb;overflow:hidden}
+.bxr.on{background:#fff8e4;border-left-color:var(--xc,#a3541c)}.bxr.cur{outline:3px solid #ffcf5a}
+#dkBoxes .bxn{display:block;text-align:left;border:0;background:none;padding:8px 10px;min-height:64px}.bxn b{display:block;font:800 18px/1.15 var(--title)}.bxn span{display:block}.bxn em{display:block;font-style:normal;font-weight:700;color:#7a3208}
+#dkBoxes .bxsw{display:grid;place-items:center;grid-template-columns:auto;width:auto;min-height:44px;border:0;border-left:1px solid #d9c08c;border-radius:0;padding:0;background:none}
+.bxin{align-self:center;text-align:center;font-weight:700;font-size:15px;color:#5a4326}
+.bxcards{background:#4a2d18;color:#ffe9c4}.bxh{display:flex;align-items:center;justify-content:space-between;gap:12px}.bxh h2,.bxcards h3{margin:0;color:#ffe9c4;font:800 26px/1.1 var(--title)}.bxcards h3{font-size:21px;margin:20px 0 8px}.bxh p{margin:2px 0 0}
+.bxk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#dkBoxes .bxk button{min-height:44px;padding:2px 14px;border-radius:22px;border:2px solid #b08b52;background:#2a180c;color:#ffe9c4;font-weight:700}.bxk i{font-style:normal;font-weight:500}#dkBoxes .bxk button.on{background:#ffcf5a;color:#241000}
+.bxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px 12px;justify-items:center}.bxc{position:relative}
+#dkBoxes .bxg .card{--w:186px;margin:0;rotate:none;translate:none;transform:none;font-size:16px}
+.bxx{position:absolute;right:-4px;top:-8px;z-index:3;padding:2px 9px;border-radius:12px;background:#ffcf5a;color:#241000;font-weight:800;font-size:15px}
+.bxd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}#dkBoxes .bxd .dung{position:static;width:auto;max-width:none;margin:0;cursor:default}.bxre{margin:0 0 20px;font-size:17px}
+.bxbig{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(12,6,2,.8)}.bxbig .zoom{width:min(800px,100%);max-width:none;box-sizing:border-box;padding:18px;border-radius:14px;background:#fbf0d3;color:#2b1a0c}.bxbig .zgrid{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:18px;align-items:start}#dkBoxes .bxbig .card{--w:320px!important;width:min(320px,100%);margin:0;transform:none;rotate:none}.bxfrom{font-weight:700}
+@media (max-width:899px){#dkBoxes{grid-template-columns:minmax(0,1fr)}#dkBoxes.list .bxcards,#dkBoxes.cards .bxlist{display:none}#dkBoxes>header{gap:8px;padding-left:8px;padding-right:8px}#dkBoxes>header>b{font-size:17px;flex:1}#dkBoxes .bxs{display:none}#dkBoxes .bxb,#dkBoxes .bxp{padding:4px 12px}.bxcards .bxh h2{display:none}
+ .bxg{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px 8px}#dkBoxes .bxg .card{--w:166px;font-size:15px}.bxk{flex-wrap:nowrap;overflow-x:auto;margin:10px -12px;padding:0 12px 4px}#dkBoxes .bxk button{flex:none}.bxd{grid-template-columns:minmax(0,1fr)}.bxbig{padding:8px}.bxbig .zoom{padding:12px}.bxbig .zgrid{gap:12px}#dkBoxes .bxbig .card{--w:158px!important;width:158px}}
+
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -3731,6 +3755,14 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
         return bad.length ? bad.slice(0, 4).join('; ') : true; } }
     ]
   });
+  GXS.add({ id: 'dk-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4,
+    setup: function () { ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].forEach(function (k) { DEFEX[k] = true; }); BX.open(); return GXS.wait(function () { return document.querySelector('#dkBoxes'); }, 4000); },
+    checks: [
+      { kind: 'fn', name: 'every box holds as many cards as the published one', fn: function () { var bad = Object.keys(BX.BOOK).filter(function (k) { return BX.total(k) !== BX.BOOK[k]; }); return !bad.length || bad.map(function (k) { return k + ' ' + BX.total(k) + ' of ' + BX.BOOK[k]; }).join(', '); } },
+      { kind: 'tap', sel: '[data-bxsw="a"]', name: 'leave one expansion out', state: function () { return !!DEFEX.a; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bxbox="a"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bxcards .x-a[data-bx]').length; }, expect: function (a, b) { return b > 60 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bxg [data-bx]', name: 'one card big', state: function () { return !!document.querySelector('.bxbig'); }, expect: function (a, b) { return b || 'no big card'; } }
+    ] });
   GXS.add({
     id: 'dk-hand-10', name: '10-card hand: every card visible and tappable', ask: 'Can you see and tap all 10 cards?', ls: { dkd_offer: '1' }, seed: 35, when: booted, group: 'Board',
     setup: function () { gearUp(35, false); var h = P(0).hand; while (h.length < 10) { var id = G.door.shift(); if (id == null) break; h.push(id); } render(); return GXS.wait(function () { return document.querySelectorAll('.mine .hand .card').length >= 10; }, 6000).then(function () { return idle(700); }); },
@@ -11377,6 +11409,58 @@ function matsHTML(me){if(!G||phOn())return '';const cols={l:[],r:[]};G.pl.filter
 
 </script>
 <script>
+// "Boxes and cards": one page to choose the base box and the expansions, and to look at every card of each box. Opened from the title, the set-up and the menu.
+// The switches are the ones of the set-up (DEFEX, saved in dkd_ex2). Cards are drawn by cardHTML, so they look exactly as on the table.
+const BX=(function(){
+  let el=null,box='base',kind='all',big=null,list=true,from=null;
+  const KIND=[['all','All'],['monster','Monsters'],['curse','Curses'],['who','Races and classes'],['gear','Gear'],['shot','One-shots'],['more','Other cards'],['dun','Dungeons']];
+  const kindOf=c=>c.t==='monster'?'monster':c.t==='curse'?'curse':c.t==='race'||c.t==='class'?'who':c.t==='item'?'gear':c.t==='oneshot'||c.t==='level'?'shot':'more';
+  const cards=k=>CARDS.filter(c=>k==='base'?!c.x3:c.x3===k),copies=c=>c.cp||1;
+  const duns=k=>k==='base'?[]:DUNS.filter(d=>(d.box||'e')===k&&d.only!=='short');
+  const again=k=>{const m={};(XCOPY[k]||[]).forEach(q=>{const n=Array.isArray(q)?q[0]:q;m[n]=(m[n]||0)+1});return Object.entries(m)};
+  const total=k=>cards(k).reduce((s,c)=>s+copies(c),0)+(XCOPY[k]||[]).length+duns(k).length;
+  const BOOK={base:168,a:112,b:112,c:112,d:112,e:36,f:112,g:112,h:36,i:112};   // the number of cards in the published box; the page counts ours against it
+  const of=k=>`${total(k)} of ${BOOK[k]} cards`;
+  const name=k=>k==='base'?'Base box':EXPS.find(e=>e.k===k).n;
+  // cardHTML reads its card from the running game: lend it a table with this one card
+  function face(c,o){const g=G;try{G=Object.assign({},g||{},{C:{0:c.k}});return cardHTML(0,Object.assign({notitle:1},o||{})).replace(' data-card="0"',` data-bx="${esc(c.k)}"`)}finally{G=g}}
+  const n=()=>EXPS.filter(e=>DEFEX[e.k]).length;
+  const sum=()=>n()?`Base box + ${n()} expansion${n()>1?'s':''}`:'Base box only';
+  function row(k){const e=k==='base'?null:EXPS.find(x=>x.k===k),on=!e||DEFEX[k];
+    return `<div class="bxr x-${k}${on?' on':''}${box===k?' cur':''}"><button class="bxn" data-bxbox="${k}" aria-label="See the cards: ${esc(name(k))}"><b>${esc(name(k))}</b><span>${esc(e?e.d:'The whole game. Always on the table.')}</span><em>${of(k)}. See them ›</em></button>${e?`<button class="exr bxsw x-${k}${on?' on':''}" role="switch" aria-checked="${!!on}" data-bxsw="${k}" aria-label="Play with ${esc(e.n)}"><span class="sw" aria-hidden="true"></span></button>`:'<span class="bxin">always in</span>'}</div>`}
+  function grid(){const cs=cards(box),ds=duns(box),ks=KIND.filter(([k])=>k==='all'||(k==='dun'?ds.length:cs.some(c=>kindOf(c)===k)));if(!ks.some(([k])=>k===kind))kind='all';
+    const num=k=>k==='all'?total(box)-(XCOPY[box]||[]).length:k==='dun'?ds.length:cs.filter(c=>kindOf(c)===k).reduce((s,c)=>s+copies(c),0);
+    const show=kind==='dun'?[]:KIND.slice(1,-1).flatMap(([k])=>kind==='all'||kind===k?cs.filter(c=>kindOf(c)===k):[]),re=kind==='all'?again(box):[];
+    return `<div class="bxk" role="group" aria-label="Kind of card">${ks.map(([k,l])=>`<button class="${kind===k?'on':''}" data-bxkind="${k}" aria-pressed="${kind===k}">${l} <i>${num(k)}</i></button>`).join('')}</div>
+      <div class="bxg">${show.map(c=>`<div class="bxc">${face(c)}${copies(c)>1?`<span class="bxx">${copies(c)} times</span>`:''}</div>`).join('')}</div>
+      ${ds.length&&(kind==='all'||kind==='dun')?`<h3>Dungeons</h3><div class="bxd">${ds.map(d=>`<div class="dung"><span class="dpic">${svgArt({k:d.slot,pic:d.pic,t:'special',n:d.n},d.slot)}</span><span class="dtx"><b>${esc(d.n)}</b><span>${esc(d.x)}</span></span></div>`).join('')}</div>`:''}
+      ${re.length?`<h3>More copies of cards you know</h3><p class="bxre">${(XCOPY[box]||[]).length} in this box: ${re.map(([k,m])=>`${m} ${esc(DEF[k].n)}`).join(', ')}</p>`:''}`}
+  function draw(keep){if(!el)return;const g=el.querySelector('.bxcards'),y=keep&&g?g.scrollTop:0,l=el.querySelector('.bxlist'),ly=l?l.scrollTop:0,on=box==='base'||DEFEX[box];
+    el.className=list?'list':'cards';
+    el.innerHTML=emo(`<header><button class="bxb" data-bxback aria-label="Back">‹ Back</button><b>${list?'Boxes and cards':esc(name(box))}</b><span class="bxs" role="status">${sum()}</span>${G?'':'<button class="bxp" data-bxplay>Play</button>'}</header>
+      <div class="bxlist"><div class="bxq"><button data-bxall="base">Base box only</button><button data-bxall="on">All expansions</button></div>${G?'<p class="bxnote">Your choice counts from the next game.</p>':''}${['base'].concat(EXPS.map(e=>e.k)).map(row).join('')}</div>
+      <div class="bxcards"><div class="bxh"><div><h2>${esc(name(box))}</h2><p>${of(box)}${box==='base'?', always on the table':on?', in the game':', not in the game'}</p></div>${box==='base'?'':`<button class="bxuse${on?' on':''}" data-bxsw="${box}">${on?'Leave it out':'Play with it'}</button>`}</div>${grid()}</div>
+      ${big?`<div class="bxbig" role="dialog" aria-modal="true" aria-label="${esc(DEF[big].n)}"><div class="zoom"><div class="zgrid">${face(DEF[big])}<div>${infoHTML(DEF[big])}<p class="bxfrom">From: ${esc(name(DEF[big].x3||'base'))}</p><button class="bxb" data-bxclose>Close</button></div></div></div></div>`:''}`);
+    const g2=el.querySelector('.bxcards');if(g2)g2.scrollTop=y;el.querySelector('.bxlist').scrollTop=ly}
+  const save=()=>{try{localStorage.setItem('dkd_ex2',JSON.stringify(DEFEX))}catch(e){}UI.exNote=''};
+  function close(){if(!el)return;el.remove();el=null;big=null;render();if(from&&from.isConnected)from.focus()}
+  function click(e){e.stopPropagation();const t=e.target.closest('button');if(big&&(!t||t.dataset.bxclose!=null||t.dataset.bx)){big=null;return draw(1)}if(!t)return;const d=t.dataset;
+    if(d.bxback!=null){if(!list&&innerWidth<900){list=true;return draw()}return close()}
+    if(d.bxplay!=null){close();UI.quick=true;return render()}
+    if(d.bxbox){box=d.bxbox;kind='all';list=false;return draw()}
+    if(d.bxkind){kind=d.bxkind;return draw()}
+    if(d.bxsw){DEFEX[d.bxsw]=!DEFEX[d.bxsw];save();return draw(1)}
+    if(d.bxall){EXPS.forEach(x=>DEFEX[x.k]=d.bxall==='on');save();return draw(1)}
+    if(d.bx){big=d.bx;draw(1);const c=el.querySelector('[data-bxclose]');if(c)c.focus()}}
+  function open(k){if(el)return;from=document.activeElement;if(GX.open)GX.close();list=innerWidth<900;if(k)box=k;el=document.createElement('section');el.id='dkBoxes';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Boxes and cards');
+    ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();const b=el.querySelector('.bxb');if(b)b.focus()}
+  document.addEventListener('keydown',e=>{if(!el||e.key!=='Escape')return;e.stopImmediatePropagation();if(big){big=null;draw(1)}else close()},true);
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
+  return {open,close,sum,isOpen:()=>!!el,total,BOOK};
+})();
+
+</script>
+<script>
 // ---------- interface: render() reads G and UI only; every click becomes a move through uiAct -> gameAct ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -11462,7 +11546,7 @@ function expireFx(){if(!G)return;const now=Date.now();if(UI.toast&&UI.toast.unti
 // only touch the DOM when the markup really changed (a click in flight keeps its button)
 function setHTML(el,h){if(!el)return;h=emo(h);if(el._h===h)return;el._h=h;el.innerHTML=h}
 function syncMenu(){const b=$('#dkMenuBody');if(!b)return;const so=typeof SND!=='undefined'?SND.on:true,mu=typeof SND!=='undefined'?SND.music:true;const sp=UI.speed<1?'slow':UI.speed>1?'fast':'normal';
-  GX.short('dkMenu',b,()=>[['How to play',()=>{GX.close();GXR.open()}],['Diary',()=>GX.show('dkLog')],['New game','new']],()=>{b.innerHTML=`<div class="menu">${typeof tutBtn==='function'?tutBtn('btn'):''}<button class="btn" data-a="snd">${ic(so?'sound':'mute')} Sound effects: ${so?'on':'off'}</button><button class="btn" data-a="mus">${ic('music')} Music: ${mu?'on':'off'}</button><button class="btn" data-a="music">${ic('music')} Pick the songs…</button><button class="btn" data-a="speed">${ic(sp)} Rivals’ turns: ${sp==='normal'?'one stop after each':sp==='slow'?'play on, slowly':'play on by themselves'}</button><button class="btn" data-a="pause">${ic(UI.pause?'play':'pause')} ${UI.pause?'Resume':'Pause'} the computer</button>${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):''}<button class="btn" data-a="gfx">${ic('gem')} Graphics: ${typeof GFX!=='undefined'?GFX.name():'High'}</button>${typeof PerfHUD!=='undefined'?PerfHUD.buttonsHTML('btn'):''}</div>`})}
+  GX.short('dkMenu',b,()=>[['How to play',()=>{GX.close();GXR.open()}],['Boxes and cards',()=>{GX.close();BX.open()}],['Diary',()=>GX.show('dkLog')],['New game','new']],()=>{b.innerHTML=`<div class="menu">${typeof tutBtn==='function'?tutBtn('btn'):''}<button class="btn" data-a="snd">${ic(so?'sound':'mute')} Sound effects: ${so?'on':'off'}</button><button class="btn" data-a="mus">${ic('music')} Music: ${mu?'on':'off'}</button><button class="btn" data-a="music">${ic('music')} Pick the songs…</button><button class="btn" data-a="speed">${ic(sp)} Rivals’ turns: ${sp==='normal'?'one stop after each':sp==='slow'?'play on, slowly':'play on by themselves'}</button><button class="btn" data-a="pause">${ic(UI.pause?'play':'pause')} ${UI.pause?'Resume':'Pause'} the computer</button>${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):''}<button class="btn" data-a="gfx">${ic('gem')} Graphics: ${typeof GFX!=='undefined'?GFX.name():'High'}</button>${typeof PerfHUD!=='undefined'?PerfHUD.buttonsHTML('btn'):''}</div>`})}
 function syncGfxBtn(){const g=$('#gfxbtn');if(g&&typeof GFX!=='undefined')g.innerHTML=`${ic('gem')} ${GFX.name()}`;syncMenu()}
 function dockTitle(me){const s=sideToAct();if(G.winner)return 'Game over';if(s<0)return 'Turn '+G.turn;const p=P(s);return (s===me&&p.human?'Your move':p.human?p.nm+'’s move':p.nm+' is thinking…')+' · turn '+G.turn}
 function recentHTML(){if(!G||!G.log.length||PB.cur)return '';const me=viewSeat();const told=typeof sinceHTML==='function'&&sinceHTML(me);
@@ -11681,6 +11765,7 @@ function startHTML(){const n=UI.n||DEFN;let saved=null;try{saved=localStorage.ge
   // one column: title, tagline, ONE big button (Play, which opens the options), Continue only with a save, then Story (all segmented controls in one style); How to play and Music live in the top bar
   return `<div class="dlg paper start dk2"${typeof NET!=='undefined'&&NET.on?' style="animation:none"':''}><h2>Doorkick Dungeon</h2><p class="tagline">Kick doors. Fight monsters. Stab friends.</p>
    ${open?'':`<button class="btn primary bigb" data-a="quick" aria-expanded="false">Play the full game<small class="qsum">${quickSum()}</small></button>`}
+   ${open?'':`<button class="btn qrow" data-a="boxes">Boxes and cards<small class="qsum">${BX.sum()}: choose, or look at the cards</small></button>`}
    ${saved&&!open?'<button class="btn" data-a="load">Continue saved game</button>':''}
    ${story}
    ${open?`<div class="qopts"><h3>Who plays?</h3><div class="seg">${[['F','Me vs computer'],['hot','Friends on one device'],['ai','Watch the computer']].concat(net?[['net','🌐 Play online']]:[]).map(([k,l])=>`<button class="btn ${(UI.mode||'F')===k?'on':''}" data-set="mode" data-v="${k}">${l}</button>`).join('')}</div>
@@ -11688,7 +11773,7 @@ function startHTML(){const n=UI.n||DEFN;let saved=null;try{saved=localStorage.ge
    ${online||UI.mode==='ai'?'':`<div class="seg"><button class="btn tgl ${UI.learn===true?'on':''}" id="hintsBlearn" data-a="learnon" aria-pressed="${UI.learn===true}">${UI.learn===true?'✓':'○'} Hints while I play</button></div>`}
    ${online?'':`<button class="btn primary pulse" data-start="${UI.mode||'F'}">Start<small class="qsum">${quickSum()}</small></button>`}<button class="btn qback" data-a="quick" aria-expanded="true">Back</button></div>`:''}
    ${typeof tutBtn==='function'?tutBtn('btn'):''}${!net&&typeof onlineBlock==='function'&&!online?onlineBlock():''}</div>`}
-function startOpts(n,online){const xm=EXPS.filter(e=>DEFEX[e.k]);return `<div class="xsum"><p><b>${xm.length?`With ${xm.length} expansion${xm.length>1?'s':''}: ${xm.map(e=>esc(e.n)).join(', ')}`:'Base box only'}</b></p><div class="seg"><button class="btn" data-set="ex" data-v="base">Base box only</button><button class="btn" data-set="ex" data-v="on">All extras</button></div></div>
+function startOpts(n,online){const xm=EXPS.filter(e=>DEFEX[e.k]);return `<div class="xsum"><p><b>${xm.length?`With ${xm.length} expansion${xm.length>1?'s':''}: ${xm.map(e=>esc(e.n)).join(', ')}`:'Base box only'}</b></p><div class="seg"><button class="btn" data-set="ex" data-v="base">Base box only</button><button class="btn" data-set="ex" data-v="on">All extras</button></div><button class="btn qrow" data-a="boxes">Boxes and cards<small class="qsum">See every card, box by box</small></button></div>
    <h3>${online?'Seats (friends first, the computer fills the rest)':'Heroes at the table'}</h3><div class="seg">${[3,4,5,6].map(k=>`<button class="btn ${n===k?'on':''}" data-set="n" data-v="${k}">${k}</button>`).join('')}</div>
    <h3>Computer skill</h3><div class="seg">${['easy','normal','hard'].map(k=>`<button class="btn ${(UI.lvl||'normal')===k?'on':''}" data-set="lvl" data-v="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
    ${EXPS.length?`<h3>Expansions</h3><div class="exl"><button class="exr exall${exAllOn()?' on':''}" role="switch" aria-checked="${exAllOn()}" data-set="ex" data-v="all"><span class="xm">★</span><span class="ext"><b>All expansions</b><em class="exn2">+${EXPS.reduce((s,e)=>s+xCount(e.k),0)} new cards in all</em></span><span class="sw" aria-hidden="true"></span></button>${EXPS.map(e=>`<button class="exr x-${e.k}${DEFEX[e.k]?' on':''}" role="switch" aria-checked="${!!DEFEX[e.k]}" data-set="ex" data-v="${e.k}"><span class="xm">${e.m}</span><span class="ext"><b>${esc(e.n)}</b><span>${esc(e.d)}</span><em class="exn2">${e.k==='e'||e.k==='h'?`+${xCount(e.k)} new cards, 20 dungeons`:`+${xCount(e.k)} new cards${e.k==='f'?`, ${EXPS.some(x=>x.k!=='f'&&DEFEX[x.k])?'half':'a third'} of the doors each game`:''}`}</em></span><span class="sw" aria-hidden="true"></span></button>`).join('')}</div>${UI.exNote?`<p class="exn" role="status">${esc(UI.exNote)}</p>`:''}`:''}

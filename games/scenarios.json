@@ -359,6 +359,14 @@
    "mut": 1
   },
   {
+   "id": "dk-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "dk-hand-10",
    "name": "10-card hand: every card visible and tappable",
    "ask": "Can you see and tap all 10 cards?",
