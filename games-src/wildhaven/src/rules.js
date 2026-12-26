@@ -132,10 +132,9 @@ var WH_RULEBOOK = (function () {
       ['line', 'Your score = appeal + 2 per conservation up to 10 + 3 per conservation above 10, minus the finish line (114; on the printed tracks it is the lowest appeal space beside your conservation marker).'],
       ['line', 'Think of two tracks meeting: appeal and conservation points count up, and the finish line is the meeting point.'],
       ['row', ic('zoo'), 'The end', 'The first player whose score reaches 0 at the end of their turn ends the game. Every other player takes one more turn.']] },
-    { id: 'end2', sec: 'Game end and score', title: 'Breaks, ties, short game', blocks: [
+    { id: 'end2', sec: 'Game end and score', title: 'Breaks and ties', blocks: [
       ['row', ic('again'), 'In a break', 'If the line is reached in a break, everyone takes one more turn.'],
-      ['row', ic('cons'), 'Ties', 'Broken by the most project supports. If still tied, the win is shared.'],
-      ['row', ic('twice'), 'Short game', 'Our own house rule, not the printed rules: the game stops after 18 rounds and the most points (appeal + conservation points) wins.']] },
+      ['row', ic('cons'), 'Ties', 'Broken by the most project supports. If still tied, the win is shared.']] },
     { id: 'example', sec: 'Example', title: 'Counting a score', blocks: [
       ['example', meet, 'A zoo ends with 80 appeal and 16 conservation.'],
       ['step', 'The first 10 conservation: 20 points.'],
@@ -173,11 +172,11 @@ var WH_RULEBOOK = (function () {
       ['row', map('R'), 'Compass Park', 'Five continent areas, one marker each. Play an animal whose pen touches the area of its continent: clear that marker and pick 1 of: 1 reputation, 4 money, a card to slot 1, 2 appeal, a free kiosk or pavilion. All five cleared: 1 conservation.'],
       ['row', map('S'), 'Mercy Station', 'A rescue space: throw away a display card, or a hand card and draw 1. A thrown animal, no farm friend, may slide under the map, 3 at most. It is in your zoo for its icons only and cannot be released.']] },
     x.own && { id: 'own', sec: 'Our own extras', title: 'Our own extras', size: [96, 96], blocks: [
-      ['line', 'Our own design. Three cards: the Speckled Hen, the School Trip and the Merry-Go-Round. Seven maps.'],
+      ['line', 'Our own design, kept only for this older saved game. Three cards: the Speckled Hen, the School Trip and the Merry-Go-Round. Seven maps.'],
       ['row', map('K'), 'Ferry Steps', 'Five landings. The first animal of a continent whose home touches its landing wins the reward there; all five: 1 conservation. A home on two landings counts for both. A building beside water brings 1 money.'],
       ['row', map('L'), 'Old Quarry', 'The shelter space: take in an animal from your hand or the display, no farm friend. Only its icons count and it cannot be released. A building beside 2 rock spaces brings 1 appeal.']] },
     x.own && { id: 'plots', sec: 'Our own extras', title: 'Five Plots', size: [96, 96], blocks: [
-      ['line', 'Zoo maps of our own design, part of Our own extras. The New game window switches them on.'],
+      ['line', 'Zoo maps of our own design, kept only for this older saved game.'],
       ['row', map('M'), 'Hollow Caves', 'Each cave with a building beside it opens a shelf, up to 3. Store a hand card then or at any break: it stays playable, is outside your hand limit, safe from thieves and pays 1 money each break.'],
       ['row', map('N'), 'Wind-up Works', 'Cover a gear: slot 1 is 1 stronger. The second gear lifts slot 2, the third slot 3.'],
       ['row', map('O'), 'Drawing Table', 'Your first building covers the star. A full garden brings 4 appeal, and 2 money now and at every break.']] },
@@ -188,7 +187,7 @@ var WH_RULEBOOK = (function () {
       ['line', 'Sea and shore animals, two tanks, animal schools, sponsors and final scoring cards join the game. The New game window switches it off.'],
       ['line', 'This box is not complete. Boxes and cards names what is missing; each card says what it does.']] },
     x.sea && { id: 'sea1', sec: 'Our own extras', title: 'Our sea cards', size: [64, 64], blocks: [
-      ['line', 'Sea cards of our own design, part of Our own extras. The New game window switches them off.'],
+      ['line', 'Sea cards of our own design, kept only for this older saved game.'],
       ['row', bld('tank2'), 'Two tanks', 'Small Tank: size 2, room for 2. Big Tank: size 5, room for 6. One of each, always beside water. Each counts as 1 water icon.'],
       ['row', animal, 'Sea animals', 'They live in a tank. The seal and the penguin may also live in a pen beside water, the turtle in the reptile house.'],
       ['row', bld('tank5'), 'Moving in', 'Your first tank may take in fitting animals from your pens, once. The second tank takes none.'],

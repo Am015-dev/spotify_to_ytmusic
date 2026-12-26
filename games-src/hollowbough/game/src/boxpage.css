@@ -8,3 +8,5 @@
 #acts:has(.tchip.jpow) .tchip.jpow{flex:1 1 100%!important;width:100%;height:auto!important;min-height:48px;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px}
 #acts .tchip.jpow .eff{display:block;white-space:normal;font-weight:500;line-height:1.25;text-align:left}
 #acts:has(.tchip.jpow) :has(> .tchip.jpow){flex-wrap:wrap;height:auto!important;max-height:none!important;overflow:visible}
+#gxBoxes .bpo[data-bpbox="none"] span{white-space:pre-line}
+#gxBoxes .bpo[data-bpbox="none"] em,#gxBoxes .bpr:has([data-bpbox="none"]) .bpin{display:none}

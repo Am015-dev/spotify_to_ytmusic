@@ -836,13 +836,14 @@ var WHP = (function () {
   // ------------------------------------------------------------------ title, games, save
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { var s = localStorage.getItem('wh-save'); return !!s && !WH.deserialize(s).over; } catch (e) { return false; } }   // a finished game is nothing to continue
-  var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); 18 rounds is a labelled variant
-  // the extra boxes: every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
-  var EXTRA = [['wing', 'Sea Wing'], ['guests', 'Guests'], ['maps', 'New maps'], ['own', 'Our own extras']];
-  function allSets() { return { guests: 1, maps: 1 }; }   // Our own extras starts off
-  function saveSets() { try { localStorage.setItem('wh-extras', JSON.stringify(Object.assign({ known: 4 }, quick.sets))); } catch (e) { } }
+  var quick = { n: 1, lvl: 'normal', len: 0, how: null, map: null, deal: null };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); the 18-round house rule is no longer offered
+  // the boxes a player can switch on: printed content only. Every one is on from the first visit; what the player switches off is remembered (new key: an old "off" was only the old default)
+  var EXTRA = [['guests', 'Guests'], ['maps', 'New maps']];
+  function offered(o) { var k = {}; EXTRA.forEach(function (x) { if (o && o[x[0]]) k[x[0]] = 1; }); return k; }   // a saved choice of a box that is gone is dropped
+  function allSets() { return { guests: 1, maps: 1 }; }
+  function saveSets() { try { localStorage.setItem('wh-extras', JSON.stringify(quick.sets)); } catch (e) { } }
   function extraWord(on) { var n = EXTRA.filter(function (x) { return on[x[0]]; }).length; return n ? 'with ' + n + ' extra' + (n > 1 ? 's' : '') : 'base box only'; }
-  quick.sets = allSets(); try { var xs = JSON.parse(localStorage.getItem('wh-extras')); if (xs) { if (!xs.known) xs.plots = 1; delete xs.known; delete xs.sea; quick.sets = xs; } } catch (e) { }   // a choice made before Five Plots came: that box starts on, once
+  quick.sets = allSets(); try { var xs = JSON.parse(localStorage.getItem('wh-extras')); if (xs) quick.sets = offered(xs); } catch (e) { }
   var boxes = { get: function (k) { return !!quick.sets[k]; }, put: function (k, v) { if (v) quick.sets[k] = 1; else delete quick.sets[k]; }, save: saveSets };   // the same choice as in the New game window (boxpage.js)
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
   /* start screen: the drawn scene (animals walking to the gate), big title, Play = the full real game
@@ -892,18 +893,18 @@ var WHP = (function () {
     var who1 = function () { sl.hidden = three.hidden = quick.n !== 0; att.hidden = quick.n === 0; }; who1();
     op.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; who1(); if (quick.how === 'row') cards(); }));
     op.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
-    if (ch) quick.sets = ch.sets || {};
+    if (ch) { quick.sets = offered(ch.sets); if (Object.keys(ch.sets || {}).length > Object.keys(quick.sets).length) ch.box = null; }   // a challenge from before a box left the game goes on with a fresh deck
     var xl = el('p', 'wh-solo wh-xline'), xa = el('div', 'wh-seg'), xb = el('div', 'wh-seg'), bt = function (box, label, f) { var b = el('button', '', label); b.type = 'button'; b.onclick = f; box.appendChild(b); return b; }, press = function (b, on) { b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
     [[xa, 'Play with'], [xb, 'Extra boxes']].forEach(function (q) { q[0].setAttribute('role', 'group'); q[0].setAttribute('aria-label', q[1]); q[0].appendChild(el('span', '', q[1])); });
-    var setX = function (sets) { var m = [quick.sets.maps, quick.sets.own].join(); quick.sets = sets; saveSets(); showX(); if (m !== [sets.maps, sets.own].join()) { pool(); quick.deal = shuffled(ADV).slice(0, 2); row = null; cards(); } };
+    var setX = function (sets) { var m = !!quick.sets.maps; quick.sets = sets; saveSets(); showX(); if (m !== !!sets.maps) { pool(); quick.deal = shuffled(ADV).slice(0, 2); row = null; cards(); } };
     var none = bt(xa, 'Base box only', function () { setX({}); }), all = bt(xa, 'All extras', function () { setX(allSets()); });
     var one = EXTRA.map(function (it) { return bt(xb, it[1], function () { var o = Object.assign({}, quick.sets); if (o[it[0]]) delete o[it[0]]; else o[it[0]] = 1; setX(o); }); });   // any of them together
     var showX = function () {
       var on = EXTRA.filter(function (x) { return quick.sets[x[0]]; }).map(function (x) { return x[1]; }), w = extraWord(quick.sets);
-      xl.textContent = w[0].toUpperCase() + w.slice(1) + (on.length ? ': ' + on.join(', ') : '') + '.'; press(none, !on.length); press(all, !quick.sets.own && on.length === EXTRA.length - 2 && !quick.sets.wing); one.forEach(function (b, i) { press(b, !!quick.sets[EXTRA[i][0]]); });
+      xl.textContent = w[0].toUpperCase() + w.slice(1) + (on.length ? ': ' + on.join(', ') : '') + '.'; press(none, !on.length); press(all, on.length === EXTRA.length); one.forEach(function (b, i) { press(b, !!quick.sets[EXTRA[i][0]]); });
     }; showX();
     op.insertBefore(xa, op.firstChild); op.insertBefore(xl, op.firstChild); op.appendChild(xb);
-    op.appendChild(el('p', 'wh-solo', 'Sea Wing: sea animals, tanks, schools, sponsors (not complete). Guests: 3 zoo cards. New maps: 2 maps. Our own extras: our own cards, twists and 7 maps.'));
+    op.appendChild(el('p', 'wh-solo', 'Guests: 3 zoo cards. New maps: 2 maps.'));
     op.appendChild(sl); op.appendChild(three); op.appendChild(att);
     // the zoo map: dealt two and keep one (the real setup), any of the ten, or the first-game map for everybody
     var ADV, ALL, pool = function () { ALL = allMaps(quick.sets).map(function (m) { return m.id; }); ADV = allMaps(quick.sets).filter(function (m) { return m.ability; }).map(function (m) { return m.id; }); }; pool();
@@ -934,8 +935,7 @@ var WHP = (function () {
     };
     op.appendChild(seg('Zoo map', [['first', 'Basic'], ['deal', 'Deal two'], ['row', 'Shared row'], ['pick', 'All']], quick.how, function (v) { quick.how = v; cards(); }));
     mw.appendChild(note); mw.appendChild(box); cards(); w.appendChild(mw);
-    op.appendChild(seg('Length', [[0, 'Full game'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; if (row) cards(); }));
-    op.appendChild(el('p', 'wh-solo', 'Full game: it ends when somebody\'s appeal and conservation markers meet. 18 rounds is a short house rule.'));
+    op.appendChild(el('p', 'wh-solo', 'The game ends when somebody\'s appeal and conservation markers meet.'));
     var qb = el('button', 'wh-primary', ch ? 'Start game ' + ch.game + ' of 3' : 'Start game'); qb.id = 'wh-qstart'; qb.type = 'button';
     qb.onclick = function () { var cg = quick.n || !(ch || quick.three) ? null : { game: ch ? ch.game : 1, total: ch ? ch.total : 0, maps: (ch ? ch.maps : []).concat(quick.how === 'deal' ? quick.deal : [quick.map]), box: ch ? ch.box : null, sets: quick.sets }; try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); quick.deal = null; quick.how = quick.how === 'first' ? 'deal' : quick.how; try { localStorage.setItem('wh-played', '1'); } catch (e) { } if (row) { row.maps[0] = quick.map; var rest = row.left.filter(function (m) { return m !== quick.map; }); row.after.forEach(function (s) { row.maps[s] = rest.splice(Math.floor(Math.random() * rest.length), 1)[0]; }); }
       newGame({ sets: quick.sets, chal: cg, friendly: quick.n && quick.friendly, first: row ? row.first : quick.len ? 0 : 'random', rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0, maps: row ? row.maps : dealMaps(quick.map, quick.n, quick.sets) }); };
