@@ -1855,6 +1855,8 @@ html:has(#bd.lap:not(.lap-s)) #pc[data-card="goal"]{padding-right:788px}   /* St
 #acts:has(.tchip.jpow) .tchip.jpow{flex:1 1 100%!important;width:100%;height:auto!important;min-height:48px;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px}
 #acts .tchip.jpow .eff{display:block;white-space:normal;font-weight:500;line-height:1.25;text-align:left}
 #acts:has(.tchip.jpow) :has(> .tchip.jpow){flex-wrap:wrap;height:auto!important;max-height:none!important;overflow:visible}
+#gxBoxes .bpo[data-bpbox="none"] span{white-space:pre-line}
+#gxBoxes .bpo[data-bpbox="none"] em,#gxBoxes .bpr:has([data-bpbox="none"]) .bpin{display:none}
 
 :root{--ink:#3b2f2a;--paper:#f6ecd6;--paper2:#ecdcba;--wood:#a67c52;--wood2:#7c5636;--leaf:#5f8f4a;--gold:#e3b02e;--red:#b04a38;--gx-bg:#2c3b27;--gx-bar:#22301f;--gx-panel:#f6ecd6;--gx-ink:#3b2f2a;--gx-accent:#e3b02e;--gx-dock-w:clamp(330px,31vw,430px);--gx-bar-h:48px;
   --font:'Palatino Linotype','Book Antiqua',Palatino,'Iowan Old Style','Hoefler Text',Georgia,'DejaVu Serif',serif}
@@ -2993,11 +2995,11 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     id: 'hb-boxes', name: 'Boxes and cards', ask: 'Every box counted, every card shown?', seed: 5, when: booted,
     setup: function () { try { GX.close(); } catch (e) { } try { localStorage.removeItem('hb_boxes2'); } catch (e) { } UI.started = false; showStart(); document.querySelector('#start [data-bx-open]').click(); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [
-      { kind: 'fn', name: '20 boxes, none short', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(); return (n === 20 && !m.length) || n + ' boxes; ' + m.join(', '); } },
-      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'lodgers', 'players', 'plans', 'river', 'riverx', 'water', 'waterx', 'jubilee', 'fair', 'trail', 'trailx', 'ridge', 'ridgex', 'railway', 'rails', 'mist', 'fog', 'none', 'promos'].map(BXP.total).join(); return got === '92,3,5,10,46,0,27,14,36,20,42,0,33,12,74,32,23,15,0,6' || got; } },
-      { kind: 'fn', name: 'a switch moves, and the add-on follows its box', fn: function () { var t = function () { document.querySelector('#gxBoxes .bps[data-bpsw="water"]').click(); return [boxesOn().water, boxesOn().waterx].join(); }; document.querySelector('#gxBoxes [data-bpall="on"]').click(); var a = t(), b = boxesOn().waterx; document.querySelector('#gxBoxes .bps[data-bpsw="waterx"]').click(); var c = BXP.on('water') && BXP.on('waterx'); return (a === 'false,false' && !b && c) || [a, b, c].join(' '); } },
+      { kind: 'fn', name: '3 boxes, none short, one not-in list without a switch', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(), sw = [].map.call(document.querySelectorAll('#gxBoxes .bps'), function (e) { return e.dataset.bpsw; }).join(); return (n === 4 && !m.length && sw === 'river,jubilee') || n + ' rows; ' + sw + '; ' + m.join(', '); } },
+      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'river', 'jubilee', 'none'].map(BXP.total).join(); return got === '92,46,36,0' || got; } },
+      { kind: 'fn', name: 'a saved choice of a box that is gone is dropped', fn: function () { localStorage.setItem('hb_boxes2', '{"ridge":true,"fair":true,"river":true}'); var k = JSON.stringify(boxesOn()); document.querySelector('#gxBoxes [data-bpall="on"]').click(); return (k === '{"river":true,"jubilee":false}' && boxesOn().jubilee) || k; } },
       { kind: 'fn', name: 'a box shows all its cards with pictures', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var c = document.querySelectorAll('#gxBoxes .bpc'), bare = [].filter.call(c, function (e) { return !e.querySelector('.bpp img, .bpp svg, .bpp .ic'); }).length; return (c.length === 92 && !bare) || c.length + ' cards, ' + bare + ' without picture'; } },
-      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['lodgers', 'players', 'plans', 'river', 'water', 'waterx', 'jubilee', 'fair', 'trail', 'ridge', 'ridgex', 'railway', 'rails', 'mist', 'fog', 'promos'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
+      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['river', 'jubilee'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
     ]
   });
   GXS.add({
@@ -13487,22 +13489,19 @@ function renderDrawers() {
   if (GX.open === 'rivald') renderRival();
 }
 // ---- start screen
-// the add-on boxes in play, chosen on the title and remembered on this device (key hb_boxes2). All boxes at once double the length of a game (144 turns, not 69), so a new
-// player starts with the two printed boxes that play together without new screens of their own to learn first: The River Deep and The Jubilee
-const BOXPICK = ['river', 'jubilee'], BIGBOX = ['railway', 'trail', 'river', 'water', 'ridge', 'fair', 'rails', 'fog', 'mist', 'jubilee'];
+// The boxes a player can switch on: only printed content, and only a box whose printed rules all work. Everything else in HB.EXTRA stays in the engine
+// so that an old save still opens and plays on; a saved choice of such a box is dropped here. Chosen on the title, remembered on this device (key hb_boxes2)
+const OFFER = ['river', 'jubilee'], BOXPICK = OFFER;
 const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
-const BOXADDS = { railway: 'The railway box: station cards, guests, golden tokens, tickets, a power for you.', trail: 'The mountain box: weather each season, finds and great beasts. No maps.', mist: 'New allotments, five founder cards and two legends for each player.', river: 'The river box: frog, pearls, keepsakes, great works, 20 cards.', water: 'A stream to sail, lanterns, floats and a secret promise.', ridge: 'A climb with cairns, songs and a bell.', fair: 'Four contests for spare cards, and a talent for you.', jubilee: 'Market, ribbon prize, a power for you, more places and events.', rails: 'One shared train, parcels and lamp posts.', fog: 'Fog on the places, wisps and rare wonders.', lodgers: 'Three single cards join the deck.', players: 'Fifteen cards join the deck.', plans: 'Two secret plans for each player.', promos: 'Six single cards join the deck.', ridgex: 'Three great beasts, more ledges and songs. Goes with The Bell Ridge.', waterx: 'More promises, forest places and special events. Goes with High Water.' };
-// the three biggest printed boxes are each advised to be played without the others: one at a time, the switch just turned on wins
-const CLASH = ['railway', 'trail', 'river'];
-function oneBig(o, keep) { const w = o[keep] && CLASH.includes(keep) ? keep : CLASH.find(c => o[c]); CLASH.forEach(c => { if (c !== w && o[c]) o[c] = false; }); return o; }
-const clashLine = b => CLASH.includes(b) ? ' Not together with ' + CLASH.filter(c => c !== b).map(c => BOXNAME[c]).join(' or ') + '.' : '';
-const boxSet = l => oneBig(Object.fromEntries(HB.EXTRA.map(e => [e.box, l.includes(e.box)])));
-function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return oneBig(b); }   // a saved choice stays as it is: a box younger than it is off
+const BOXADDS = { river: 'The river box: frog, pearls, keepsakes, great works, 20 cards.', jubilee: 'Market, ribbon prize, a power for you, more places and events.' };
+const offered = o => Object.fromEntries(OFFER.map(k => [k, !!(o && o[k])]));
+const boxSet = l => offered(Object.fromEntries(l.map(k => [k, true])));
+function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return offered(b); }   // a saved choice stays as it is
   catch (e) { } return boxSet(BOXPICK); }
 // is box b in the game on the table (G.x holds it), or on the title while no game runs
 function boxShown(b) { return G && UI.started ? !!(G.x && G.x[b]) : !!boxesOn()[b]; }
-function boxLine() { const on = HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
-function boxWhy() { const n = BIGBOX.filter(b => boxesOn()[b]).length; return n > 1 ? n + ' big boxes: a longer game, more tabs to look at.' : 'One big box at a time keeps the game short. All extras take twice as long.'; }
+function boxLine() { const on = OFFER.filter(b => boxesOn()[b]).map(b => BOXNAME[b]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
+function boxWhy() { return OFFER.every(b => boxesOn()[b]) ? 'Both boxes: a longer game, more tabs to look at.' : 'Fewer boxes make a shorter game.'; }
 // the first time something of a box can be used: one line under the prompt, once on this device, one per turn; its rules are one tap away
 const BOXNEW = { railway: 'New: Yard. Station cards, guests and tickets.', trail: 'New: Trail. Your finds and the weather.', river: 'New: River. Send your frog for pearls.', plans: 'New: two secret Plans. Meet them for points.', ridge: 'New: Ridge. Pay goods, climb, score.', water: 'New: Stream. Sail to landings for rewards.', fair: 'New: Fair. Enter spare cards for points.', jubilee: 'New: Jubilee. A market, a ribbon and your power.', rails: 'New: Train. Deliver parcels for points.', fog: 'New: Fog. Catch wisps, buy wonders.' };
 function boxNew() {
@@ -13530,7 +13529,7 @@ function renderStart() {
     first ? learn('First game', 'A whole game, explained as you play', true) : null,
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
-      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b] + clashLine(b)))))] : []))),
+      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', OFFER.map(b => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b]))))] : []))),
     h('button.sbtn', { 'data-bx-open': '1', type: 'button' }, h('b', 'Boxes and cards'), h('span', 'Every card, box by box')),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
@@ -13569,7 +13568,7 @@ document.addEventListener('click', ev => {
     case 'cont': nextCard(); break;
     case 'reresult': if (G && G.phase === 'over' && !UI.cards.length) { UI.resultDone = true; queueOver(); } break;
     case 'take': takeDevice(); break;
-    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, boxes: c.boxes, solo: c.run ? 'run' : c.solo, run: c.run ? runNext(c.run, !!(G && G.over && G.over.win)) : 0 }); break; }
+    case 'again': { if (campOn()) { const dd = UI.camp; UI.cards = []; GXC.play(dd.id); break; } const m = UI.mode, c = UI.cfg || {}; UI.cards = []; newGame(m, { np: c.np, level: c.level, boxes: c.boxes && offered(c.boxes), solo: c.run ? 'run' : c.solo, run: c.run ? runNext(c.run, !!(G && G.over && G.over.win)) : 0 }); break; }
     case 'menu': UI.camp = null; showStart(); break;
     case 'story': storyOpen(); break;
     case 'campfin': campFinish(); break;
@@ -13579,7 +13578,7 @@ document.addEventListener('click', ev => {
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
     case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
-    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? HB.EXTRA.map(e => e.box) : d.v === 'pick' ? BOXPICK : []); if (a === 'box') { b[d.v] = !b[d.v]; const need = HB.NEEDS[d.v]; if (need && b[d.v]) b[need] = true; oneBig(b, d.v); HB.EXTRA.forEach(e => { if (HB.NEEDS[e.box] === d.v) b[e.box] = b[d.v]; }); } try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
+    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? OFFER : []); if (a === 'box') b[d.v] = !b[d.v]; try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;
@@ -14833,7 +14832,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 })();
 // ===================== "Boxes and cards" (shell/gx-boxes.js): every card and tile, box by box =====================
 // One entry per box of coverage.json. Ids and counts come from the data tables. The switches are those of the title (boxesOn, key hb_boxes2).
-// The boxes after the base box are our own design in place of a published one; `book` is that published box's number of different pieces with a text.
+// Only printed content is offered (OFFER in ui6.js); `book` is the published box's number of different pieces with a text.
 // the Station Yard borrows paintings and short lines the game already has
 const ARTAS = { forest_twig_stack: 'forest_bumper_bramble', forest_resin_shed: 'forest_sapwell_copse', forest_signpost: 'forest_echoing_meadow', bev_full_house: 'bev_elders_council', bev_high_flags: 'bev_harvest_gathering' };
 if (HB.RAILWAY) { HB.RAILWAY.sevs.forEach(e => { ARTAS[e.key] = 'sev_toll_holiday'; }); HB.RAILWAY.cards.forEach(c => { ARTAS[c.key] = c.pic; });
@@ -14890,34 +14889,27 @@ const BXP = (() => {
     none: () => [], promos: () => [cards('Cards', HB.PROMOS.cards)]
   };
   const box = (b, n, d, book, p, o) => Object.assign({ b, n, d, k: GR[b] && b !== 'base' && b !== 'none' ? [b] : null, book, what: 'cards and tiles', p, groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
+  // Printed boxes a player cannot start: one short list under the playable ones, no switch. Old saves with them still play on (data and engine stay).
+  const NOTIN = ['The Station Yard: not in the game yet (74 of 92 in; its 18 car rewards are missing)',
+    'The Mountain Trail: not in the game yet (42 of 69 in)',
+    'Deep in the Mist: not in the game yet (23 of 106 in)',
+    'River extras: not in the game yet (0 of 14)',
+    'Mountain extras: not in the game yet (0 of 9 find cards, 0 of 3 great beasts)',
+    'Old schemer cards: not in the game yet (0 of 3)',
+    'Fairground news cards: not in the game yet (0 of 15)',
+    'First renowned cards: not in the game yet (0 of 10)',
+    'Give-away promo cards: not in the game yet',
+    'Collector table pieces: not in the game yet (no cards, no rules)'];
   const B = [
     box('base', 'Base box', 'The deck, the places and the events.', 92, 'Also: workers in 4 colours (6 each), the four kinds of goods, point and occupied tokens, the die of the solo rival and the board. All drawn on the screen.'),
-    box('lodgers', 'Three Odd Lodgers', 'Our own box, in place of the old schemer cards.', 3, 'The 3 printed cards (swap hands; score a rival\'s events; steal a green card) are not here yet: their price in goods is not public.'),
-    box('players', 'The Travelling Players', 'Our own box, in place of the fairground news cards.', 6, 'The printed set (15 cards, 6 different: a fair, a caller, a juggler, a champion, a ball ground, a news sheet) is not here yet: the price in goods is not public.'),
-    box('plans', 'Master Plans', 'Our own box, in place of the first renowned cards.', 10, 'The 10 printed renowned cards are not here yet: their price in goods is not public.'),
     box('river', 'The River Deep', 'The river box as printed, in our words. On for a new player.', 46, 'All 46 printed cards and tiles work: 8 new deck cards (20 copies), 12 river cards, 12 keepsakes, 4 great works, 6 special events, 4 forest places. From one list only: the river cards, events, forest places and prices. Three free-building pairs are read from the names. New paintings are still to come.', { say: '46 of 46 printed cards and tiles' }),
-    box('riverx', 'River extras', 'The printed extras of the river box.', 14, 'None of the 14 printed cards is here: 4 keepsakes, 4 forest places and 6 special events whose names and effects are not public.', { k: null, say: 'none: 14 printed cards not public', inL: 'missing', inT: 'not in the game' }),
-    box('water', 'Our own extras: High Water', 'Our own box, not a printed one. Off unless you switch it on.', 0, '', { off: ['waterx'] }),
-    box('waterx', 'Our own extras: Further Upstream', 'Our own add-on to High Water. Off unless you switch it on.', 0, ''),
-    box('jubilee', 'The Jubilee', 'The jubilee box as printed, in our own words and pictures. On for a new player.', 40, 'Not here: 4 of the 7 ribbon prizes (what they count is not public), seats for 5 and 6 players, the 5 optional solo variants, its boards and figures. Pictures for the new places, events and powers still need painting.', { say: 'printed: 36 of 40 pieces with a text' }),
-    box('fair', 'Our own extras: The Harvest Fair', 'Our own box, not a printed one. Off unless you switch it on.', 0, ''),
-    box('trail', 'The Mountain Trail', 'The mountain box as printed, in our words. Off unless you switch it on.', 69, 'The printed weather (12), 30 find cards and 5 great beasts work, in our words. Off unless you switch it on. Not here: the 24 map tiles (cost and points not public), so no closing journey, and the 3 find cards that need it. Also not public: points on the other find cards, if any. New paintings are still to come.', { say: '42 of 69 printed cards and tiles' }),
-    box('ridge', 'Our own extras: The Bell Ridge', 'Our own box, not a printed one. Off unless you switch it on.', 0, '', { off: ['ridgex'] }),
-    box('ridgex', 'Our own extras: Ridge Companions', 'Our own add-on to The Bell Ridge. Off unless you switch it on.', 0, ''),
-    box('trailx', 'Mountain Trail extras', 'The printed extras of the mountain box.', 9, 'None is in the game: 2 great beasts and 9 find cards are not public, and the third beast is only partly known.', { k: null, say: 'none: the printed extras are not public', inL: 'missing', inT: 'not in the game' }),
-    box('railway', 'The Station Yard', 'The railway box as printed, in our own words and pictures. Off unless you switch it on.', 92, 'Not here: the 18 car rewards (no public list of them), so a station card brings no extra reward. Also not here: its board and figures. From one list only; 4 building colours are read from how the card works. New paintings are still to come.', { say: 'printed: 74 of 92 cards and tiles' }),
-    box('rails', 'Our own extras: The Acorn Line', 'Our own box, not a printed one. Off unless you switch it on.', 0, ''),
-    box('mist', 'Deep in the Mist', 'The cards of the misty wood box as printed, in our words. Off unless you switch it on.', 106, 'In the game: the 8 new allotments, the 5 founder cards and the 10 legends. Not here: the 4 player powers (not built yet) and the spider rival with her 20 action, 5 scoring, 8 mood, 13 long plan and 33 plot cards (the icon actions of her action cards are not public). Pictures for the new cards still need painting.', { say: 'printed: 23 of 106 cards' }),
-    box('fog', 'Our own extras: The Quiet Fog', 'Our own box, not a printed one. Off unless you switch it on.', 0, ''),
-    box('none', 'Collector table pieces', 'Nicer table pieces only, no rule changes.', 0, '30 metal point tokens, 6 rival figures, 20 occupied tokens and a deluxe die are not here. The game draws its own.', { say: 'no cards: 0 of 57 table pieces', inL: 'missing', inT: 'not in the game' }),
-    box('promos', 'Six Stray Cards', 'Our own box, in place of the give-away cards.', 0, 'No printed give-away card has both a public effect and a public price. None of them is here.')
+    box('jubilee', 'The Jubilee', 'The jubilee box as printed, in our own words and pictures. On for a new player.', 40, 'Not here: 4 of the 7 ribbon prizes (not in the game yet), seats for 5 and 6 players, the 5 optional solo variants, its boards and figures. Pictures for the new places, events and powers still need painting.', { say: 'printed: 36 of 40 pieces with a text' }),
+    box('none', 'Not in the game', NOTIN.join('\n'), 0, '', { say: 'these cannot be played', inL: 'missing', inT: 'not in the game' })
   ];
   const total = b => b.groups().reduce((s, g) => s + g.ids.length, 0);
-  B.forEach(b => { if (b.b === 'base' || b.say) return; const n = total(b); b.say = 'ours: ' + n + (b.book ? '; printed: 0 of ' + b.book : ' cards'); });
-  B.forEach(b => { b.d += clashLine(b.b); });
   const save = () => {};
   return GXBOX({ boxes: B, card: id => REG[id] ? REG[id]() : (B.forEach(b => b.groups()), REG[id]()), open: '[data-bx-open]', get: k => !!boxesOn()[k],
-    put: (k, v) => { const o = boxesOn(); o[k] = v; if (v && HB.NEEDS[k]) o[HB.NEEDS[k]] = true; oneBig(o, k); try { localStorage.setItem('hb_boxes2', JSON.stringify(o)); } catch (e) { } }, save,
+    put: (k, v) => { const o = boxesOn(); o[k] = v; try { localStorage.setItem('hb_boxes2', JSON.stringify(o)); } catch (e) { } }, save,
     title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) renderStart(); }, play: () => { const b = $('#start [data-a="play"]'); if (b) b.click(); } });
 })();
 
@@ -15216,7 +15208,7 @@ GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rule
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'b86b8e3adc0f18325f733335b8ea8d4e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '01aa352bda99e036f7a45860b34961af', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

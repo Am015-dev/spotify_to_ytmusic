@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-26",
+  "game": "hollowbough",
+  "title": "Only printed boxes",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing",
+   "Two boxes with the printed content are on: The River Deep and The Jubilee",
+   "The Station Yard, The Mountain Trail and Deep in the Mist can be switched on; what is missing is named",
+   "Cards we made up ourselves start off",
+   "On the phone no place or card text is cut off any more",
+   "Everything we made up ourselves is out of the game",
+   "The River Deep and The Jubilee are in; the other boxes are being built from the printed pieces"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "doorkick-dungeon",
   "title": "Only printed cards",
   "items": [
@@ -14,20 +30,6 @@
    "The Weighted Die now works on every roll of your own",
    "No card we made up is in the game any more",
    "The first two expansions are in, as printed; the others come back one by one, built from the printed cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-26",
-  "game": "hollowbough",
-  "title": "The river and the jubilee, as printed",
-  "items": [
-   "See every card and piece, box by box",
-   "Each box shows how many it has and what is missing",
-   "Two boxes with the printed content are on: The River Deep and The Jubilee",
-   "The Station Yard, The Mountain Trail and Deep in the Mist can be switched on; what is missing is named",
-   "Cards we made up ourselves start off",
-   "On the phone no place or card text is cut off any more"
   ],
   "check": ""
  },
