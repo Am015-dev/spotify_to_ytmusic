@@ -113,6 +113,8 @@ const WHEEL_NAMES=['luck','tax','famine','storm','inquisition','plague'];
 const WHEEL_SPACES=[1,2,1,2,1,2];   // crown spaces of each sector (assumed: the spec gives only the one- and two-space cases)
 const CROWNK=['f','big','shw','ph','may'];
 const GOODS=['wine','grain','cloth'];
+// what lies in the supply of each box (the Boxes and cards page counts from here): followers a colour, the little buildings, gold bars, fleas, ferries, cards of each gift, the circus animals, the royal messages
+const STOCK={fol:7,houses:18,gold:16,fleas:18,ferries:8,gifts:5,fruit:[5,4,3,2],animals:[7,6,6,5,5,5,4,4,4,4,4,3,3,3,3,1],msgs:['road','town','priory','pen','kn','fa','tile','one']};
 // the gift cards (switch gi): five of each kind; each kind is offered only when it can do something (see giftOK)
 const GIFTK=['synod','sweep','lie','cash','two'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -124,7 +126,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
-  if(ex.fr){G.fer={};G.ferL=8}   // ferries (switch fr): G.fer maps a lake tile's key to its two road segments (local numbers), see roadsAnew
+  if(ex.fr){G.fer={};G.ferL=STOCK.ferries}   // ferries (switch fr): G.fer maps a lake tile's key to its two road segments (local numbers), see roadsAnew
   if(ex.wr)G.rose=null;   // the wind roses (switch ex.wr): the last full rose laid, {k:5,r,x,y}; see roseLaid
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
    if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
@@ -133,20 +135,20 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
    if(ex.hi)G.bag=SHEEP_BAG.slice();   // the hills box: the sheep bag (see drawSheep)
    // the circus box (switch ex.ci): the ring tile holds the tent; the bag gives each circus tile its value (see scoreCircus)
-    if(ex.ci)G.cir={at:null,val:null,bag:shuffle([7,6,6,5,5,5,4,4,4,4,4,3,3,3,3,1]),out:[]};
+    if(ex.ci)G.cir={at:null,val:null,bag:shuffle(STOCK.animals.slice()),out:[]};
     // the acrobats (switch ex.ci): tile key -> the seats of the normal followers standing there, up to three (see acroFigMoves)
     if(ex.ci)G.acr={};
   const brN=np<=4?3:2;if(ex.sp){G.brTotal=brN*np;G.keeps=[];G.keepTotal=brN*np}   // bridge supply: each seat has brN bridges and brN keeps; G.keeps holds the keeps built
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
-      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
+      sup:{f:STOCK.fol,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   // the royal messages (switch ms): the eight messages are shuffled into G.msg; each seat has two score markers p.mk=[a,b], a+b=score
-  if(ex.ms){G.msg=shuffle(['road','town','priory','pen','kn','fa','tile','one']);G.msgUp=null;for(const p of G.pl)p.mk=[0,0]}
+  if(ex.ms){G.msg=shuffle(STOCK.msgs.slice());G.msgUp=null;for(const p of G.pl)p.mk=[0,0]}
   // gift cards (switch gi): the deck G.gft and the discard G.gfd; each seat holds p.gf (kinds), none at the start
-  if(ex.gi){G.gft=shuffle(GIFTK.flatMap(k=>[k,k,k,k,k]));G.gfd=[];for(const p of G.pl)p.gf=[]}
+  if(ex.gi){G.gft=shuffle(GIFTK.flatMap(k=>Array(STOCK.gifts).fill(k)));G.gfd=[];for(const p of G.pl)p.gf=[]}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
   // little buildings (switch lb): G.bl maps a tile key to its buildings ('h','t','s'); each seat has floor(18/np) of them, dealt h,t,s,h,t,s...
-  if(ex.lb){G.bl={};const n=Math.floor(18/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
+  if(ex.lb){G.bl={};const n=Math.floor(STOCK.houses/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
   // orchards (switch tr): G.fru maps a laid tree tile's key to its fruit tokens (see trInit); each seat's p.frt counts its harvested tokens per fruit
   if(ex.tr){G.fru={};G.frS=0;for(const p of G.pl)p.frt=[0,0,0,0,0,0]}
   // wagers (switch be): six chips a seat, G.bets the piles on the tiles (see betInit)
@@ -155,7 +157,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
    G.figTotal=G.pl.map(p=>Object.assign({},p.sup));
    // the gold switch (ex.go): 16 bars; G.gold maps a tile key to its bars on the map, p.bars are the bars a seat holds (see goldShare)
-   if(ex.go){G.gold={};G.goldLeft=16;for(const p of G.pl)p.bars=0}
+   if(ex.go){G.gold={};G.goldLeft=STOCK.gold;for(const p of G.pl)p.bars=0}
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
   // tunnels (switch tu): G.tun maps a claimed mouth 'key,local seg' to its seat; G.tunq[seat] the open token of a pair; G.tunJ the joined mouth pairs (see tunnels below)
   if(ex.tu){const pr=np===2?3:np===3?2:1;G.tun={};G.tunq=G.pl.map(()=>null);G.tunJ=[];G.tunTotal=2*pr*np;for(const p of G.pl)p.tun=2*pr}
@@ -180,7 +182,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
   const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
   if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(r2?rp.length+1:ex.river?river.length+2:scOn?3:cpOn?12:wfOn?16:fmOn?8:1);
-  if(ex.pl){G.stack=fevBag(main,rp?rp.length:ex.river?river.length+1:0);G.fv={src:{},off:[],flea:{},left:18}}   // the fever (switch pl): see the fever block (the river and the lake are drawn first)
+  if(ex.pl){G.stack=fevBag(main,rp?rp.length:ex.river?river.length+1:0);G.fv={src:{},off:[],flea:{},left:STOCK.fleas}}   // the fever (switch pl): see the fever block (the river and the lake are drawn first)
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(r2){G.rstack=rp;place(r2s,0,0,0);G.rvs=[{x:0,y:0,d:TT[r2s].V[0][0],lt:0}];G.rv=G.rvs[0];lg('The second river rises at its spring. The fork comes first. Each river tile must continue an open end. A river tile may not touch the other branch.','big')}

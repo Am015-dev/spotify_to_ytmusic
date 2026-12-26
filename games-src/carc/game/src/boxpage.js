@@ -1,0 +1,117 @@
+// ===================== "Boxes and cards" (shell/gx-boxes.js): every tile and piece of the base box and of each added box =====================
+// book = the printed number of pieces of the box (coverage.json, without rule books, score boards and score tiles). Tiles come from TT, supplies from STOCK and the engine's tables.
+// Switches are the title's and the Extras page's (UI.setup, rv_setup2).
+const BXP = (() => {
+  const SETS = {}; TT.forEach((d, i) => (SETS[d.set] = SETS[d.set] || []).push(i));
+  const TOK = {}, rep = (id, n) => Array(n).fill(id);
+  const clean = t => String(t).replace(/<[^>]+>/g, '');
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const PG = {}; RV_PAGES.forEach(p => PG[p.id] = p.blocks);
+  // rule lines of the rules book: page id and the blocks a..b of it
+  const rules = (id, a, b) => PG[id].slice(a || 0, b).filter(x => x[0] !== 'table' && x[0] !== 'example').map(x => x[0] === 'row' ? [x[2], clean(x[3])] : [x[0] === 'note' ? 'Note' : 'Rule', clean(x[1])]);
+  const R = (...l) => [].concat(...l.map(a => rules(...a)));
+  const NAME = { meeple: 'follower', champ: 'large follower', mason: 'mason', hog: 'hog', abbot: 'abbot', reeve: 'reeve', cart: 'cart', granary: 'granary', shepherd: 'shepherd', showmaster: 'showmaster', shadow: 'shadow helper' };
+  // one figure per colour (PNAMES from..to), n of each
+  const figs = (k, from, to, n, y) => [].concat(...PNAMES.slice(from, to).map((c, i) => { const s = from + i, id = `f:${k}:${s}`; TOK[id] = () => ({ n: `${c} ${NAME[k]}`, ty: 'Figure', pic: pcHtml(k, s), y: y() }); return rep(id, n || 1); }));
+  const tok = (id, n, name, ty, pic, y) => { TOK[id] = () => ({ n: name, ty, pic: typeof pic === 'function' ? pic() : xpSvg(pic), y: typeof y === 'function' ? y() : [['Rule', y]] }); return rep(id, n); };
+  const g = (k, l, ids, note) => ({ k, l, ids, note });
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const RULE = {};   // set -> the rule lines every tile of it carries
+  const tiles = (sets, note) => { const ids = []; sets.forEach(s => SETS[s].forEach(i => ids.push(...rep('t:' + i, TT[i].c || 1)))); return g('t', 'Tiles', ids, note); };
+  function tileCard(i) {
+    const d = TT[i], sd = e => list(e.map(x => SIDE[x])), x = [];
+    d.C.forEach(c => x.push(`Town on the ${sd(c.e)} side${c.e.length > 1 ? 's' : ''}${c.p ? ', with a banner' : ''}${c.g ? ', with ' + c.g : ''}.`));
+    d.R.forEach(c => x.push(c.e.length > 1 ? `Road from ${list(c.e.map(q => SIDE[q]))}.` : `Road to the ${sd(c.e)} side.`));
+    if ((d.V || []).length) x.push('A river runs on this tile.');
+    if (d.mon) x.push('A priory or abbey stands here.');
+    if (d.gar) x.push('A herb garden.');
+    if (!x.length) x.push(d.F.length ? 'Open field.' : 'A start board or special square.');
+    const y = [];
+    if (d.mon) y.push(...rules('priory', 0, 1));
+    if (d.gar) y.push(...rules('priory', 2, 3));
+    if (d.R.length) y.push(...rules('score', 0, 1));
+    if (d.C.length) y.push(...rules('score', 1, 2));
+    if (!y.length) y.push(...rules('farm', 0, 1));
+    if (d.set === 'wy') { if (d.vol) y.push(...rules('wyrm', 0, 1)); if (d.wyr) y.push(...rules('wyrm', 1)); if (d.lady != null) y.push(...rules('lady', 0, 1)); if (d.gate) y.push(...rules('lady', 1, 2)); }
+    else y.push(...(RULE[d.set] ? RULE[d.set]() : []));
+    return { n: d.n, ty: d.c ? 'Land tile' : 'Start board square', pic: tileSvg(i, 0), x: x.join(' '), y };
+  }
+  const card = id => id[0] === 't' ? tileCard(+id.slice(2)) : TOK[id]();
+  Object.assign(RULE, {
+    river: () => R(['river', 0, 5]), r2: () => R(['river', 4]), r3: () => R(['river', 0, 4]), ic: () => R(['taverns']), tb: () => R(['merchants']), kr: () => R(['crown']), tw: () => R(['towers']), ab: () => R(['abbey', 1]), sp: () => R(['bridge'], ['keep'], ['bazaar']),
+    hi: () => R(['shepherd'], ['hills']), ci: () => R(['circus'], ['acrobats']), sg: () => R(['small1', 0, 2]), sk: () => R(['small1', 0, 2]), sh: () => R(['small1', 2, 4]), fe: () => R(['small1', 4]), cs: () => R(['small2', 0, 1]), c2: () => R(['small2', 0, 2]),
+    go: () => R(['small3', 0, 3]), fl: () => R(['small3', 3]), mg: () => R(['small4', 0, 2]), wr: () => R(['small4', 2]), rb: () => R(['small5']), sc: () => R(['small6']), fr: () => R(['small7']), tr: () => R(['small9']), ri: () => R(['small10']), si: () => R(['small11']), tu: () => R(['small12']),
+    lo: () => R(['small13']), mo: () => R(['small14']), m2: () => R(['small14']), pl: () => R(['small16']), wf: () => R(['wheel']), sl: () => R(['fair']), da: () => R(['festival']), be: () => R(['wagers']), cp: () => R(['capital']), fm: () => R(['market']) });
+  const SHORT = { base: 'Land, roads, towns, priories and followers.', x1: '12 river tiles start the valley.', x2: 'Taverns, basilicas and a sixth colour.', x3: 'Goods, mason and hog.' };
+  const fol = () => R(['follow', 0, 4]);
+  // every box: id, name, switch (setup key), printed pieces, groups, words
+  const DEF = [
+    ['base', 'Base box', 0, 117, () => [tiles(['base']), g('f', 'Followers', figs('meeple', 0, 5, STOCK.fol, fol), 'The box prints 8 of each colour. The eighth only marks the score, which is a number here.'), g('a', 'Abbots', figs('abbot', 0, 5, 1, () => R(['priory', 1, 4])))],
+      { p: 'Missing against print: 5 score markers (the eighth follower). The score board, the score tiles and the rule books are not counted: the score stands on each seat and the rules are in How to play.' }],
+    ['x1', 'River (first set)', 'river', 12, () => [tiles(['river'])]],
+    ['x2', 'Taverns and basilicas', 'ic', 33, () => [tiles(['ic']), g('c', 'Large followers', figs('champ', 0, 6, 1, () => R(['taverns', 2, 3]))), g('f', 'Sixth colour', figs('meeple', 5, 6, STOCK.fol, fol)), g('a', 'Sixth abbot', figs('abbot', 5, 6, 1, () => R(['priory', 1, 4])))],
+      { p: 'Missing: the eighth follower of the sixth colour, which only marks the score.' }],
+    ['x3', 'Merchants and masons', 'tb', 57, () => { const gd = []; GOODS.forEach(k => { let n = 0; SETS.tb.forEach(i => TT[i].C.forEach(c => { if (c.g === k) n += TT[i].c; })); gd.push(...tok('g:' + k, n, cap(k) + ' token', 'Goods token', () => ico(k), () => R(['merchants', 0, 1]))); });
+      return [tiles(['tb']), g('g', 'Goods tokens', gd), g('m', 'Masons', figs('mason', 0, 6, 1, () => R(['merchants', 1, 2]))), g('h', 'Hogs', figs('hog', 0, 6, 1, () => R(['merchants', 2, 3])))]; }, { p: 'Missing: the cloth draw bag. The computer stack does its job.' }],
+    ['x4', 'Crown and outlaw', 'kr', 7, () => [tiles(['kr']), g('o', 'Markers', [...tok('o:crown', 1, 'Crown', 'Marker', 'crown', () => R(['crown', 0, 1])), ...tok('o:outlaw', 1, 'Outlaw', 'Marker', 'outlaw', () => R(['crown', 1]))])]],
+    ['x5', 'The walled capital', 'cp', 13, () => [tiles(['cp'], '12 squares: one city, printed as two big tiles or, first, as 12 small ones.'), g('o', 'Figure', tok('o:overseer', 1, 'Overseer', 'Figure', 'overseer', () => R(['capital'])))]],
+    ['x6', 'Besieged towns', 'sg', 4, () => [tiles(['sg'])]],
+    ['x7', 'The wyrm and the lady', 'wy', 32, () => [tiles(['wy']), g('o', 'Figures', [...tok('o:wyrm', 1, 'Wyrm', 'Figure', 'wyrm', () => R(['wyrm'])), ...tok('o:sprite', 1, 'Sprite', 'Figure', 'sprite', () => R(['lady', 2, 3]))])]],
+    ['x8', 'River (second set)', 'r2', 12, () => [tiles(['r2'])]],
+    ['x9', 'Watch keeps and hostages', 'tw', 49, () => [tiles(['tw']), g('o', 'Tower floors', tok('o:floor', FLOORS[PNAMES.length] * PNAMES.length, 'Tower floor', 'Piece', 'tower', () => R(['towers'], ['prisoners'])))], { p: 'Missing: the tower that hands out tiles. The tile pile at the top of the screen does its job.' }],
+    ['x10', 'Magazine river set', 'r3', 12, () => [tiles(['r3'], 'The faces are ours: the printed ones are not public.')]],
+    ['x11', 'Abbeys and reeves', 'ab', 36, () => [tiles(['ab']), g('b', 'Abbey tiles', [].concat(...PNAMES.map((c, i) => tok('b:' + i, 1, c + ' abbey', 'Abbey tile', () => tileSvg(ABX, 0), () => R(['abbey', 1, 3]))))),
+      g('r', 'Reeves', figs('reeve', 0, 6, 1, () => R(['abbey', 3]))), g('c', 'Carts', figs('cart', 0, 6, 1, () => R(['cart']))), g('y', 'Granaries', figs('granary', 0, 6, 1, () => R(['granary'])))]],
+    ['x12', 'Shrines and heretics', 'sh', 5, () => [tiles(['sh'])]],
+    ['x13', 'Shrines, sieges and blank tiles', 0, 12, () => [tiles(['sh', 'sg'], 'The same shrine and siege tiles as their own boxes, drawn again by another publisher.')], { inL: 'repeats', inT: 'play them with Shrines and Besieged towns', p: 'Missing: one crossroads tile of the shrine part (the same as a base tile) and 2 blank tiles.' }],
+    ['x14', 'The fair and the sling', 'sl', 38, () => [tiles(['sl']), g('o', 'Throwing tokens', [].concat(...Object.keys(FAIR_KIND_TXT).map(k => [].concat(...PNAMES.map((c, i) => tok(`k:${k}:${i}`, 1, `${c} token: ${FAIR_KIND_TXT[k].split(':')[0].toLowerCase()}`, 'Throwing token', () => `<span style="color:${PCOL[i]}">${ico('meeple')}</span>`, FAIR_KIND_TXT[k])))))),
+      g('s', 'Sling and board', [...tok('o:sling', 1, 'Sling', 'Piece', 'sling', () => R(['fair'])), ...tok('o:mboard', 1, 'Measuring board', 'Board', 'tent', () => R(['fair', 1, 2]))])]],
+    ['x15', 'Wheel of luck', 'wf', 74, () => { const ids = []; SETS.base.forEach(i => ids.push(...rep('t:' + i, TT[i].c - (WHEEL_REP[TT[i].id] || 0))));
+      return [g('b', 'Land tiles also in the base box', ids), tiles(['wf']), g('o', 'Wheel and pig', [...tok('o:wheel', 1, 'Wheel board', 'Board of 4 by 4 tiles', 'wheel', () => R(['wheel'])), ...tok('o:bigpig', 1, 'Big pig marker', 'Marker', () => ico('hog'), () => R(['wheel', 0, 1]))])]; }],
+    ['x16', 'Underpasses', 'tu', 16, () => [tiles(['tu']), g('o', 'Tokens', [].concat(...PNAMES.map((c, i) => tok('u:' + i, 2, c + ' underpass token', 'Token', () => `<span style="color:${PCOL[i]}">${xpSvg('tunnel')}</span>`, () => R(['small12'])))))]],
+    ['x17', 'Spans, keeps and market auctions', 'sp', 36, () => [tiles(['sp']), g('k', 'Keeps', tok('o:keep', 2 * PNAMES.length, 'Keep', 'Piece', 'keep', () => R(['keep']))), g('b', 'Bridges', tok('o:bridge', 2 * PNAMES.length, 'Bridge', 'Piece', 'bridge', () => R(['bridge'])))]],
+    ['x18', 'Field signs (first set)', 'cs', 6, () => [tiles(['cs'])]],
+    ['x19', 'The fever', 'pl', 30, () => [tiles(['pl']), g('o', 'Outbreak markers', tok('o:rat', SETS.pl.reduce((a, i) => a + TT[i].c, 0), 'Outbreak marker', 'Token', 'rat', () => R(['small16']))), g('f', 'Flea markers', tok('o:flea', STOCK.fleas, 'Flea marker', 'Token', 'flea', () => R(['small16'])))]],
+    ['x20', 'The arcade', 0, 1, () => [], { say: 'missing: 0 of 1 tile', p: 'A single tile that we do not have.' }],
+    ['x21', 'Jubilee festival', 'fe', 10, () => [tiles(['fe'])]],
+    ['x22', 'The shadow helper', 'ph', 6, () => [g('f', 'Shadow figures', figs('shadow', 0, 6, 1, () => R(['small2', 2, 3])))]],
+    ['x23', 'The schoolhouse', 'sc', 3, () => [tiles(['sc']), g('o', 'Figure', tok('o:teacher', 1, 'Teacher', 'Figure', 'teacher', () => R(['small6'])))]],
+    ['x24', 'Gliders', 'fl', 10, () => [tiles(['fl']), g('o', 'Die', tok('o:die', 1, 'Flight die: 1, 1, 2, 2, 3, 3', 'Die', 'glider', () => R(['small3', 3])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x25', 'Royal messengers', 'ms', 15, () => [g('t', 'Message tiles', [].concat(...STOCK.msgs.map(k => tok('n:' + k, 1, 'Message: ' + MSG_SHORT[k], 'Message tile', 'letter', MSG_SAY[k])))), g('f', 'Messenger figures', [].concat(...PNAMES.map((c, i) => tok('e:' + i, 1, c + ' messenger', 'Second score marker', () => pcHtml('meeple', i), () => R(['small8'])))))], { p: 'Not finished yet. Missing: one extra field sign tile. No public picture of it.' }],
+    ['x26', 'River crossings by ferry', 'fr', 17, () => [tiles(['fr']), g('o', 'Ferries', tok('o:ferry', STOCK.ferries, 'Ferry', 'Piece', 'ferry', () => R(['small7'])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x27', 'Buried silver-and-gold', 'go', 26, () => [tiles(['go']), g('o', 'Gold bars', tok('o:gold', STOCK.gold, 'Gold bar', 'Piece', 'gold', () => R(['small3', 0, 3]))), g('v', 'Value table', tok('o:value', 1, 'Value table', 'Tile', 'gold', () => R(['small3', 2, 3])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x28', 'The two spellcasters', 'mg', 11, () => [tiles(['mg']), g('o', 'Figures', [].concat(...Object.keys(MAGN).map(k => tok('o:' + k, 1, cap(MAGN[k]), 'Figure', MAGN[k], () => R(['small4', 0, 2])))))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x29', 'Toll thieves', 'rb', 15, () => [tiles(['rb']), g('f', 'Robbers', [].concat(...PNAMES.map((c, i) => tok('r:' + i, 1, c + ' robber', 'Figure', () => `<span style="color:${PCOL[i]}">${xpSvg('robber')}</span>`, () => R(['small5'])))))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x30', 'Field signs (second set)', 'c2', 6, () => [tiles(['c2'])]],
+    ['x31', 'Compass roses', 'wr', 6, () => [tiles(['wr'])]],
+    ['x32', 'Little buildings', 'lb', 18, () => [g('o', 'Buildings', [].concat(...[['h', 'House', 'house'], ['t', 'Tower', 'minitower'], ['s', 'Shed', 'shed']].map(([k, n, p]) => tok('l:' + k, STOCK.houses / 3, n, 'Building token', p, () => R(['small2', 3])))))]],
+    ['x33', 'Camped armies', 'sk', 6, () => [tiles(['sk'])]],
+    ['x34', 'Hills, flocks and vineyards', 'hi', 42, () => { const n = {}; SHEEP_BAG.forEach(v => n[v] = (n[v] || 0) + 1);
+      return [tiles(['hi']), g('s', 'Flock tokens', [].concat(...Object.keys(n).map(v => tok('s:' + v, n[v], +v ? v + ' sheep' : 'Wolf', 'Flock token', +v ? 'sheep' : 'wolf', () => R(['shepherd']))))), g('f', 'Shepherds', figs('shepherd', 0, 6, 1, () => R(['shepherd'])))]; }, { p: 'The cloth bag for the flock tokens is not counted: the computer draws.' }],
+    ['x35', 'Famous monasteries (first set)', 'mo', 6, () => [tiles(['mo'])]],
+    ['x36', 'Famous monasteries (second set)', 'm2', 6, () => [tiles(['m2'])]],
+    ['x37', 'Half tiles', 0, 24, () => [], { say: 'missing: 0 of 24 tiles', p: 'Two triangle tiles share one square. That needs a new kind of board, which is not built.' }],
+    ['x38', 'City festival promo', 'da', 3, () => [tiles(['da'])]],
+    ['x39', 'Fair promo tile', 0, 1, () => [], { say: 'missing: 0 of 1 tile', p: 'A single tile that we do not have.' }],
+    ['x40', 'Lookout towers', 'lo', 12, () => [tiles(['lo'])]],
+    ['x41', 'The big tent', 'ci', 43, () => { const n = {}; STOCK.animals.forEach(v => n[v] = (n[v] || 0) + 1);
+      return [tiles(['ci']), g('a', 'Animal tokens', [].concat(...Object.keys(n).map(v => tok('a:' + v, n[v], 'Animal worth ' + v, 'Animal token', 'circus', () => R(['circus']))))), g('o', 'Tent', tok('o:tent', 1, 'Tent', 'Piece', 'tent', () => R(['circus']))), g('f', 'Showmasters', figs('showmaster', 0, 6, 1, () => R(['showmaster'])))]; }],
+    ['x42', 'Fair-city markets', 'fm', 8, () => [tiles(['fm'], '4 double tiles, laid here as 8 squares. The outer faces are ours.')]],
+    ['x43', 'Orchards', 'tr', 30, () => [tiles(['tr']), g('o', 'Fruit tokens', [].concat(...[1, 2, 3, 4, 5, 6].map(f => [].concat(...STOCK.fruit.map(v => tok(`q:${f}:${v}`, 1, `Fruit ${f}, worth ${v}`, 'Fruit token', 'fruit' + f, () => R(['small9'])))))))]],
+    ['x44', 'Toll houses', 0, 12, () => [], { say: 'missing: 0 of 12 tiles and tokens', p: '6 tiles and 6 toll tokens. Their rules or faces are not public.' }],
+    ['x45', 'Country maps', 0, 30, () => [], { say: 'missing: 0 of 30 markers', p: 'Map sheets and 30 markers. The maps need another board; how many maps there are is not public.' }],
+    ['x46', 'Peasant risings', 'ri', 12, () => [tiles(['ri'], 'A game uses 9 of the 12.')]],
+    ['x47', 'Gift cards', 'gi', 25, () => [g('c', 'Cards', [].concat(...GIFTK.map(k => tok('w:' + k, STOCK.gifts, GIFT_NAME[k], 'Gift card', 'giftbox', GIFT_TXT[k]))))]],
+    ['x48', 'Way markers', 'si', 12, () => [tiles(['si'])]],
+    ['x49', 'Wagers', 'be', 46, () => [tiles(['be'], '3 faces follow the rule sheet, 7 are ours.'), g('c', 'Chips', [].concat(...CHIPS.map((c, j) => [].concat(...PNAMES.map((nm, i) => tok(`z:${j}:${i}`, 1, `${nm} chip ${c.n.join(' or ')}${c.plus ? ' or more' : ''}`, 'Betting chip', () => `<span style="color:${PCOL[i]}">${xpSvg('chip').replace(/>4<\/text>/, '>' + c.n.join('/') + (c.plus ? '+' : '') + '</text>')}</span>`, () => R(['wagers'])))))))]],
+    ['x50', 'Fog and ghosts', 0, 105, () => [], { say: 'missing: 0 of 105 tiles and figures', p: 'A game of its own: 60 tiles, 30 guards and 15 ghosts. Its faces are not public.' }],
+    ['x51', 'Other promo tiles and regional sets', 0, 0, () => [], { say: 'missing: number unknown', p: 'Small promos after 2014. No open, complete list exists, so they cannot be counted.' }]];
+  const desc = (id, k) => SHORT[id] || ((XPBOX.find(q => q.k === k) || {}).t || { r2: 'A river that forks.', r3: 'More river tiles.' }[k] || (id === 'x13' ? 'Repeats of two other boxes.' : 'Not in the game.'));
+  const boxes = DEF.map(([b, n, k, book, groups, o]) => Object.assign({ b, n, d: desc(b, k), k: k ? [k] : null, book, what: 'tiles and pieces', inL: b === 'base' ? 'always in' : 'missing', inT: b === 'base' ? 'always on the table' : 'not in the game', groups: () => groups().filter(q => q.ids.length) }, o || {}));
+  boxes.sort((a, b) => !!a.say - !!b.say);   // the boxes we do not have stand at the end
+  const bulk = () => window.event && window.event.target.closest && window.event.target.closest('[data-bpall]');
+  const title = () => !!$('#modal .card[aria-label="Start"]');
+  return GXBOX({ boxes, card, get: k => !!UI.setup[k],
+    put: (k, v) => { if (v && bulk() && !XDONE.includes(k)) return; UI.setup[k] = v; startPick(UI.setup, k); },   // "All expansions" = the Extras page's "All extras": boxes with their own start stay as they are
+    save: setupSave, title, render: () => { if (title()) showStart(); }, play: () => { const p = $('#modal [data-a=play]'); if (p) p.click(); } });
+})();

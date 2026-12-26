@@ -83,7 +83,7 @@ function storyBeat(kind,d){let t='';
   G.story.push({t,n:G.turn});lg('📜 '+t,'story');fx('story',t)}
 // ---------- orchards (switch ex.tr): a tree tile gets four fruit tokens; a follower near it harvests a token or sells fruit (see fruitDue) ----------
 // the tokens of a laid tree tile are made once (from preFig): G.fru[k]={f: its fruit 1..6, v: the values, top first}
-function trInit(k){const t=TT[G.tiles[k].t];if(!t.tree||G.fru[k])return;G.fru[k]={f:t.tree,v:shuffle([5,4,3,2])}}
+function trInit(k){const t=TT[G.tiles[k].t];if(!t.tree||G.fru[k])return;G.fru[k]={f:t.tree,v:shuffle(STOCK.fruit.slice())}}
 // a tree tile (laid) among the tile k and its eight neighbours
 function treeNear(k){const [x,y]=unkey(k);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(G.fru[key(x+dx,y+dy)])return true;return false}
 // the tree tiles with tokens left among the tile k and its eight neighbours

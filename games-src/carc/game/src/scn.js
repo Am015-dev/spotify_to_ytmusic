@@ -141,3 +141,18 @@
     ]
   });
 })();
+;(function () {
+  if (!window.GXS) return;
+  GXS.add({
+    id: 'rv-boxes', name: 'Boxes and cards', ask: 'Is every box listed with its count?', seed: 12, group: 'UI', when: function () { return typeof BXP !== 'undefined' && typeof showStart === 'function'; },
+    setup: function () { showStart(); document.querySelector('#modal [data-a="boxes"]').click(); },
+    checks: [
+      { kind: 'fn', name: 'only the known gaps', fn: function () { var m = BXP.missing(), want = ['Base box 112 of 117', 'Taverns and basilicas 32 of 33', 'Merchants and masons 56 of 57', 'Watch keeps and hostages 48 of 49', 'Shrines, sieges and blank tiles 9 of 12', 'Gliders 9 of 10', 'Royal messengers 14 of 15', 'River crossings by ferry 16 of 17', 'Buried silver-and-gold 25 of 26', 'The two spellcasters 10 of 11', 'Toll thieves 14 of 15'];
+        var got = m.map(function (s) { return s.replace(/ tiles and pieces$/, ''); }); return got.join('; ') === want.join('; ') || got.join('; '); } },
+      { kind: 'fn', name: 'a switch moves', fn: function () { BXP.open('x7'); var a = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); var b = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); return (a !== b && BXP.on('x7') === a) || 'switch stuck'; } },
+      { kind: 'fn', name: 'the base box shows its real number', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var t = document.querySelector('#gxBoxes .bph').textContent; return /112 of 117/.test(t) || t; } },
+      { kind: 'fn', name: 'every card has a picture and text', fn: function () { var bad = [], n = 0; document.querySelectorAll('#gxBoxes [data-bpbox]').forEach(function (x) { var id = x.getAttribute('data-bpbox'); document.querySelector('#gxBoxes [data-bpbox="' + id + '"]').click(); document.querySelectorAll('#gxBoxes .bpc').forEach(function (c) { n++; if (!c.querySelector('.bpp svg,.bpp img') || c.querySelector('.bpt').textContent.length < 20 || /undefined|NaN/.test(c.querySelector('.bpt').textContent)) bad.push(id + ' ' + c.getAttribute('data-bpcard')); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); return (n > 100 && !bad.length) || n + ' cards, bad: ' + bad.slice(0, 5).join(', '); } },
+      { kind: 'fn', name: 'a card opens big', fn: function () { document.querySelector('#gxBoxes [data-bpcard]').click(); return !!document.querySelector('#gxBoxes .bpbig') || 'no big card'; } }
+    ]
+  });
+})();
