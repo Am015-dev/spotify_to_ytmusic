@@ -2,7 +2,7 @@
 // node xsim.js <expansions: none | a,b,c> [games=300] [seats=4] [json] [first seed=5000]   -> length, stuck games, errors, win rate per race and class (the one a hero held longest)
 const fs=require('fs'),vm=require('vm'),path=require('path');
 function load(){const errs=[];const c=vm.createContext({console:{log(){},error:(...a)=>errs.push(a.map(String).join(' '))},Date,Math,JSON,setTimeout(){},clearTimeout(){},localStorage:{getItem(){return null},setItem(){}}});
-  const src=['cards.js','cards-x.js','cards-y.js','cards-f.js','cards-g.js','cards-h.js','cards-i.js','cards-p.js','engine.js','more.js','printed.js','ai.js'].filter(f=>fs.existsSync(path.join(__dirname,f))).map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n');
+  const src=['cards.js','cards-x.js','cards-y.js','cards-f.js','cards-g.js','cards-h.js','cards-i.js','cards-p.js','engine.js','more.js','printed.js','songs.js','ai.js'].filter(f=>fs.existsSync(path.join(__dirname,f))).map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n');
   vm.runInContext(src+'\nvar storyLog=()=>{},storyRec=f=>f(),refresh=()=>{},storyGear=()=>false,PB={q:[]};schedule=()=>{};ANIM=0;AIDELAY=0;globalThis.X=s=>eval(s);',c);return {run:s=>c.X(s),errs}}
 module.exports={load};
 if(require.main===module){const ex=(process.argv[2]||'none').split(',').filter(x=>x!=='none'),N=+process.argv[3]||300,NP=+process.argv[4]||4;const {run,errs}=load();

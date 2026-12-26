@@ -12,7 +12,7 @@ Object.assign(TRAITNAME,{orc:'Orc',gnome:'Gnome',bard:'Bard',ranger:'Ranger'});
 // copies of base cards each expansion adds (published card lists). [key, expansion that must also be on]
 const XCOPY={
  a:['elf','dwarf','halfling','warrior','wizard','thief','cleric','mixed','double','loophole','uninvited','uninvited','weighted','weighted','undoring'],
- b:['elf','dwarf','halfling','warrior','wizard','thief','cleric','mixed','double','loophole','uninvited','uninvited','weighted','undoring',['xa-orc','a']],
+ b:['elf','dwarf','halfling','warrior','wizard','thief','cleric','mixed','double','loophole','uninvited','uninvited','weighted','undoring','xa-orc'],
  c:['elf','dwarf','halfling','warrior','wizard','thief','cleric','mixed','double','loophole','uninvited','uninvited','weighted','undoring','l7',['xa-orc','a'],['xb-gnome','b'],['xb-bard','b']],
  d:['elf','dwarf','halfling','mixed','double','loophole','uninvited','uninvited','weighted','undoring','undoring',['xa-orc','a'],['xb-gnome','b']],e:[]};
 (function(){

@@ -79,7 +79,7 @@ function aiMove(s){const p=P(s),vm=validMoves(s).filter(m=>m.act!=='ask2');if(!v
   return vm[vm.length-1]}
 // outside combat: race/class, equip, sell, level up
 function aiCalm(p,vm){const by=a=>vm.filter(m=>m.act===a);
-  if(p.curse.length&&Object.values(G.ex||{}).some(Boolean)){const l=freeMoves(p.i).find(m=>m.act==='lift'&&!(cd(m.tgt).pers||{}).once);if(l)return l}
+  if(p.curse.length&&Object.values(G.ex||{}).some(Boolean)){const l=freeMoves(p.i).find(m=>m.act==='lift'&&cd(m.card).sp==='ward'&&!(cd(m.tgt).pers||{}).once);if(l)return l}
   for(const m of vm.filter(m=>m.act==='play')){const c=cd(m.card);
     if(c.t==='level'&&m.tgt===p.i)return m;
     if(c.t==='race'&&(p.race.length===0||(p.half!=null&&p.race.length<capOf(p.half)&&!p.race.some(x=>cd(x).race===c.race))))return m;

@@ -9,31 +9,32 @@ const P1={
   // ---- the start of a fight, or one more monster: true = the monster is gone again
   enter(id,first){const cb=G.cb,j=cb.mons.findIndex(m=>m.id===id),c=mdef(cb.mons[j]),fs=fighters(cb),f=fs[0];
     if(c.sp==='fear'&&fs.some(x=>isRace(x,c.fear))){lg(f.i,`${c.n} see an Orc and run. Their treasure stays.`);P1.away(j,false);return true}
-    if(c.sp==='wont'&&fs.some(x=>x.sex==='f'||P1.worn(x,'pants'))){lg(f.i,`${c.n} won't fight here and floats off.`);discard(id);cb.mons.splice(j,1);cb.loot=!cb.killed.length;checkEmpty();return true}
+    if(c.sp==='wont'&&fs.some(x=>P1.sex(x,'f')||P1.worn(x,'pants'))){lg(f.i,`${c.n} won't fight here and floats off.`);discard(id);cb.mons.splice(j,1);cb.loot=!cb.killed.length;checkEmpty();return true}
     if(c.sp==='squash'&&fs.some(x=>isRace(x,c.fear))){lg(f.i,`A Halfling steps on ${c.n}. Beaten!`);P1.away(j,true);return true}
     if(c.sp==='stench'){cb.nohelp=true;if(cb.help>=0){lg(cb.help,`${P(cb.help).nm} can't stand the smell and leaves.`);cb.help=-1;cb.offer=0}}
     if(P1.smelly(f))cb.nohelp=true;
     if(first&&eqItems(f).some(x=>cd(x).sp==='tower')&&cb.noTw==null){cb.noTw=false;if(!f.human)cb.noTw=(()=>{cb.noTw=true;const w=winning(cb);return w})();else choose(f.i,'p1',['Sit in the tower: +4, but -1 to run away','Leave it outside'],{k:'p1',f:'tower'},'Take the Tower on Wheels into this fight?')}
-    P1.spooked();return false},
+    if(P1.enter2(id,j,c,f,first))return true;P1.spooked();return false},
   // a monster leaves the fight and its treasure stays (kill = it counts as beaten)
-  away(j,kill){const cb=G.cb,m=cb.mons.splice(j,1)[0];cb.killed.push({id:m.id,def:mdef(m),tr:monTr(m,cb),enh:m.enh,kill});if(!checkEmpty())reopen()},
+  away(j,kill){const cb=G.cb,m=cb.mons.splice(j,1)[0];cb.killed.push({id:m.id,def:mdef(m),tr:monTr(m,cb),enh:m.enh,kill,rich:m.rich});if(!checkEmpty())reopen()},
   // undead in the fight: whoever fears the dead does not help, and gets no help
   spooked(){const cb=G.cb;if(!cb||!cb.mons.some(undeadM))return;const sc=fighters(cb).filter(f=>persMod(f,'spook'));if(!sc.length)return;if(cb.help>=0){lg(cb.help,`Undead! ${P(cb.help).nm} leaves the fight.`);cb.help=-1;cb.offer=0}if(sc[0].i===cb.who)cb.nohelp=true},
   smelly:p=>!!(p.stink&&p.stink.some(id=>p.eq.some(e=>e.id===id)||p.hand.includes(id))),
   // a fight nobody can win: the fighters have to run whatever their strength
   mustRun(cb){const fs=fighters(cb);
-    if(special(cb,'chap')&&!(cb.help>=0&&P(cb.help).sex!==P(cb.who).sex))return true;
+    if(special(cb,'chap')&&!(cb.help>=0&&P1.other(P(cb.help),P(cb.who))))return true;
     if(cb.mons.some(undeadM)&&persMod(P(cb.who),'spook'))return true;
     return cb.mons.some(m=>mdef(m).sp==='nopNotElf')&&fs.some(f=>f.eq.some(e=>cd(e.id).sp==='almost'))},
   // extra strength of one monster
   mon(m,cb,c,enh){let s=m.add||0;if(c.sp==='spore'&&enh.some(id=>cd(id).k==='gargantuan'))s+=15;
-    if(c.sp==='snot'&&cb.mons.some(x=>NOSE(mdef(x).sp))||NOSE(c.sp)&&special(cb,'snot'))s+=10;return s},
-  noItem:(p,c,cb)=>p.nh===true&&c.hands>0||c.sp==='tower'&&cb.noTw===true&&p.i===cb.who||c.sp==='almost'&&cb.mons.some(m=>mdef(m).sp==='nopNotElf'),
+    if(c.sp==='snot'&&cb.mons.some(x=>NOSE(mdef(x).sp))||NOSE(c.sp)&&special(cb,'snot'))s+=10;if(c.sp==='dblenh'){s+=enhSum(enh).b;for(const v of [].concat(...enh.map(id=>cd(id).vs||[])))if(fighters(cb).some(f=>vsHit(f,v,true)))s+=v.b}
+    if(c.sp==='arms'){const f=P(cb.who);if(f.eq.filter(e=>e.on&&!e.hb&&!curseOff(f,e)&&cd(e.id).hands>0&&(cd(e.id).b||0)>0).length<2)s+=5}return s},
+  noItem:(p,c,cb)=>c.req==='wizard'&&cb.noCouch===true&&!isCls(p,'wizard')&&P1.worn(p,'couch')||p.nh===true&&c.hands>0||c.sp==='tower'&&cb.noTw===true&&p.i===cb.who||c.sp==='almost'&&cb.mons.some(m=>mdef(m).sp==='nopNotElf'),
   run:(p,cb)=>cb&&eqItems(p).some(id=>cd(id).sp==='tower')&&!(cb.noTw===true&&p.i===cb.who)?-1:0,
   fightOver(f){if(f.nh==='new')f.nh=true;else if(f.nh)f.nh=false},
   // ---- cards from the hand ----
   plays(p,id,c,x){const o={act:'play',card:id},cb=G.cb;switch(c.p1){
-    case 'friendly':return x.inCb&&cb.mons.length&&!cb.mons.some(m=>m.enh.some(e=>cd(e).mood))?[o]:[];
+    case 'friendly':return x.inCb&&cb.mons.length&&!cb.mons.some(m=>m.enh.some(e=>cd(e).mood===1))?[o]:[];
     case 'dead':return x.inCb&&cb.mons.length?[o]:[];
     case 'broke':return x.inCb&&cb.mons.some(m=>!m.broke)?[o]:[];
     case 'mommy':return x.inCb&&P1.babies().length?[o]:[];
@@ -131,7 +132,7 @@ Object.assign(OPS2,{
   race1(p){if(p.race.length===1)dropTrait(p,p.race[0]);else if(p.race.length)choose(p.i,'trait',p.race.slice(),{k:'trait',p:p.i},'Which race do you lose?')},
   fitgone(p,op){const mine=op[1]==='race'?p.race.map(id=>cd(id).race):p.cls.map(id=>cd(id).cls);p.eq.filter(e=>{const c=cd(e.id);return e.to==null&&(mine.includes(c.req)||c.tb&&mine.includes(c.tb.k)||c.elfb&&mine.includes('elf')||(c.req1||[]).some(k=>mine.includes(k)))}).map(e=>e.id).forEach(id=>loseCard(p,id))},
   naughty(p){p.naughty=true;lg(p.i,`${p.nm} is on the naughty list: no treasure until a monster falls to ${p.nm} alone.`)},
-  homebrew(p,op,src){let n=0;if(isRace(p,'halfling'))n+=1;if(isRace(p,'elf'))n+=2;const none=!n&&p.sex!=='m';if(p.sex==='m')n++;if(n)applyOp(p,['lvl',n],src);queue(p,[['handpick',none?2:p.sex==='m'?1:0]],src,true)},
+  homebrew(p,op,src){let n=0;if(isRace(p,'halfling'))n+=1;if(isRace(p,'elf'))n+=2;const man=p.sex==='m'&&!p.nosex&&!P1.both(p),none=!n&&!man;if(man)n++;if(n)applyOp(p,['lvl',n],src);queue(p,[['handpick',none?2:man?1:0]],src,true)},
   lvlroll(p,op,src){const v=d6();G.lastRoll={v,mod:0,need:0,who:p.i,ok:false,id:(G.lastRoll?G.lastRoll.id:0)+1,what:'slugs'};lg(p.i,`${p.nm} rolls ${v}.`);applyOp(p,['lvl',v],src)},
   smell(p){const cb=G.cb;if(!cb||cb.stage==='run')return;for(let j=cb.mons.length-1;j>=0;j--)if(cb.who===p.i&&NOSE(mdef(cb.mons[j]).sp)){lg(p.i,`${mdef(cb.mons[j]).n} flees from ${p.nm} and leaves its treasure.`);const m=cb.mons.splice(j,1)[0];cb.killed.push({id:m.id,def:mdef(m),tr:monTr(m,cb),enh:m.enh,kill:false})}
     if(cb.who===p.i){cb.nohelp=true;if(cb.help>=0){lg(cb.help,`${P(cb.help).nm} backs out.`);cb.help=-1;cb.offer=0}}G.then='smelt'},

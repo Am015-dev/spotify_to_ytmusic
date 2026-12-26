@@ -263,7 +263,7 @@
   },
   {
    "key": "pyramid",
-   "name": "Jiggling Pyramid",
+   "name": "Wobbling Pyramid",
    "kind": "monster",
    "copies": 1,
    "level": 2,
@@ -1364,7 +1364,7 @@
   },
   {
    "key": "cudgel",
-   "name": "Fella’s Cudgel",
+   "name": "Gent’s Cudgel",
    "kind": "item",
    "copies": 1,
    "points_gold": 400,
@@ -1665,7 +1665,7 @@
   },
   {
    "key": "gooey",
-   "name": "Gooey Mail",
+   "name": "Sticky Mail",
    "kind": "item",
    "copies": 1,
    "points_gold": 200,

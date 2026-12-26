@@ -115,7 +115,7 @@
       setup: function () { return stage({ go: function () { lvl(0, 5); lvl(1, 2); lvl(2, 3); ['l1', 'l2', 'pole', 'gooey', 'rascal', 'kneecaps', 'sousaphone'].forEach(function (k) { give(0, k); }); G.phase = 'post'; G.fought = true; } }); },
       success: function () { return did() && G.active !== 0 && P(0).hand.filter(function (i) { return /^l[12]$/.test(G.C[i]); }).length === 2; },
       fail: function () { return did() && G.phase !== 'post' && G.phase !== 'charity' && P(0).hand.filter(function (i) { return /^l[12]$/.test(G.C[i]); }).length < 2 ? 'You gave away a level card. Give the cards you cannot use.' : false; },
-      hints: ['You hold 7 cards. Two of them are worth a level each.', { say: 'Tap End turn, then give Pole and Gooey Vest to Morwen.', target: q1('#prompt [data-mv*="end"]') }],
+      hints: ['You hold 7 cards. Two of them are worth a level each.', { say: 'Tap End turn, then give Pole and Sticky Mail to Morwen.', target: q1('#prompt [data-mv*="end"]') }],
       debrief: 'Five cards left, and the lowest hero got the spare two.' },
     { id: 'warrior', title: 'Warrior power', rule: 'Races and classes give powers. A Warrior wins ties; the other classes, and the Elf, Dwarf and Halfling, have their own.', par: 1,
       goal: 'Win this tied fight without playing a card.',

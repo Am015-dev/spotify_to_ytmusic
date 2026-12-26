@@ -1,0 +1,985 @@
+{
+ "box": "x2",
+ "printed": 112,
+ "public": 112,
+ "not_public": "which hands or slot 10 items take is in no public list; the numbers and effects are.",
+ "copies_of_base": 16,
+ "cards": [
+  {
+   "key": "xb-gnome",
+   "kind": "race",
+   "is": {
+    "cp": 5
+   },
+   "source": "publisher’s card list (5 copies); effect: fan list and a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xb-bard",
+   "kind": "class",
+   "is": {
+    "cp": 5
+   },
+   "source": "publisher’s card list (5 copies); effect: fan list and a second list",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-fish",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 1,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-stick",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 1,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-worm",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 1,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-nod",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 2,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-hare",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 2,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-beetle",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 2,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-arms",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 20,
+    "tr": 5,
+    "lv": 2
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-hoard",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 3,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-fop",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 3,
+    "tr": 1,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-guilt",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 4,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-gummy",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 4,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-boots",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 5,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-lord",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 5,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-monkeys",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 6,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-fuses",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 7,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-pig",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 8,
+    "tr": 2,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-dryad",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 9,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-gangsters",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 10,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-dancers",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 11,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-seatrolls",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 12,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-tree",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 13,
+    "tr": 3,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-bear",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 14,
+    "tr": 4,
+    "lv": 1
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-ivy",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 15,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-fowl",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 16,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-lich",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 17,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-aunt",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 18,
+    "tr": 4,
+    "lv": 2
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-snakes",
+   "kind": "monster",
+   "is": {
+    "cp": 1,
+    "lvl": 19,
+    "tr": 5,
+    "lv": 2
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-sword",
+   "kind": "enh",
+   "is": {
+    "cp": 1,
+    "b": 10
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-hell",
+   "kind": "enh",
+   "is": {
+    "cp": 1,
+    "b": 5
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-risen",
+   "kind": "enh",
+   "is": {
+    "cp": 1,
+    "b": 5
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-bare",
+   "kind": "enh",
+   "is": {
+    "cp": 1,
+    "b": 5
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-sad",
+   "kind": "enh",
+   "is": {
+    "cp": 1,
+    "b": -5
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-filthy",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-busy",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-typo",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-wake",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-ale",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-dying",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-knees",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-pack",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-amnesia",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-tourist",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-chest",
+   "kind": "curse",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-bells",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 400
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-snicker",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 400
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "hands from the publisher’s correction list"
+  },
+  {
+   "key": "xb-p-lash",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 500
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-mailkini",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 600
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-socks",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 4,
+    "g": 200
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-kick",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 4,
+    "g": 400
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-lyre",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 4,
+    "g": 500
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-gnomesuit",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 4,
+    "g": 600
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-buzzer",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 5,
+    "g": 400
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-shiny",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 2,
+    "g": 900
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-ring",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 2,
+    "g": 1000
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-hands",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 2,
+    "g": 800
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-stab",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 400
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "hands from a public rules document"
+  },
+  {
+   "key": "xb-p-slippers",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 600
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-amulet",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 600
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-couch",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 800
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes",
+   "slot": "not in any public list: taken from what the item is"
+  },
+  {
+   "key": "xb-p-ears",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 100
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-grips",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 100
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-holy",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 2,
+    "g": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-venom",
+   "kind": "item",
+   "is": {
+    "cp": 1,
+    "b": 2,
+    "g": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-gods",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-toss",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 6,
+    "g": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-takeme",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-last",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-order",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 100
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-royal",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 100
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-pie",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 100
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-boil",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 200
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-pepper",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 300
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-chow",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 5,
+    "g": 300
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-barmaid",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 3,
+    "g": 400
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-apathy",
+   "kind": "oneshot",
+   "is": {
+    "cp": 1,
+    "b": 0,
+    "g": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-cat",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-duck",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-fits",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-casino",
+   "kind": "special",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-l1",
+   "kind": "level",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-l2",
+   "kind": "level",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-l3",
+   "kind": "level",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-l5",
+   "kind": "level",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-l7",
+   "kind": "level",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-l4",
+   "kind": "level",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  },
+  {
+   "key": "xb-p-l6",
+   "kind": "level",
+   "is": {
+    "cp": 1,
+    "b": 0
+   },
+   "source": "fan list for the numbers, a second list for the effect; checked against the publisher’s list of card names",
+   "public": "yes"
+  }
+ ]
+}
