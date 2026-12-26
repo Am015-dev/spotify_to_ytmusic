@@ -1,0 +1,6 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#fbe9c4;--bx-ink:#2a1a22;--bx-soft:#5f4436;--bx-line:#4a281d;--bx-rule:#d8bd8b;--bx-sheet:#fff6df;--bx-off:#ecd8ad;--bx-hover:#ffe3a6;--bx-acc:#ffc861;--bx-accink:#2a1a22;--bx-link:#93320f;--bx-head:#5a3324;--bx-headink:#fbe9c4;--bx-pic:#f0dcb0;--bx-font:var(--bd);user-select:text}
+#gxBoxes#gxBoxes :is(h2,h3){font-family:var(--hd)!important;font-weight:400}#gxBoxes .bpf{--cw:200px}#gxBoxes .bpbig .bpf{--cw:240px}#gxBoxes .bpf .nm{display:none}
+#gxBoxes .bpsign{font-size:58px;color:var(--bx-line)}#gxBoxes .bpsign svg{width:1.2em;height:1.2em}#gxBoxes .bpp>svg.pic,#gxBoxes .bpp>.pic{width:100%;height:100%;max-width:none}
+#title .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#title .two .btn{width:100%;padding-inline:6px}
+@media (max-width:899px){#gxBoxes .bpc:has(.bpf){grid-template-columns:136px minmax(0,1fr)}#gxBoxes .bpg .bpf{--cw:122px}#gxBoxes .bpbig .bpf{--cw:190px}#gxBoxes .bpg .bpsign{font-size:40px}}

@@ -24,4 +24,9 @@
   GXS.add({ id: 'oh-buy', name: 'New cards: nothing is chosen for me', ask: 'Which would you buy?', seed: 8, when: booted, setup: function () { return to(8, function (G) { return G.phase === 'research' && OH.sideToAct() === 0; }); }, checks: [
     { kind: 'fn', name: 'no card pre-ticked', fn: function () { return !q('.dc.on') && document.querySelectorAll('.dc').length === 4 || 'ticked'; } }, { kind: 'tap', sel: '[data-do="buy"]', name: 'buy none', state: function () { return OH.G.pl[0].bought; }, expect: function (a, b) { return b === true || 'not bought'; } } ] });
   GXS.add({ id: 'oh-four', name: 'Four players', ask: 'Can you read three rivals?', seed: 9, when: booted, setup: function () { return to(9, turn(5), { players: 4 }); }, checks: [{ kind: 'fn', name: 'three rival mats', fn: function () { return document.querySelectorAll('.rm').length === 3 || 'bad'; } }] });
+  GXS.add({ id: 'oh-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: booted, setup: function () { boxAll(NG, true); BXP.open(); return GXS.wait(function () { return q('#gxBoxes'); }, 4000); }, checks: [
+    { kind: 'fn', name: 'every box holds as many cards as the published one', fn: function () { var m = BXP.missing(); return !m.length || m.join(', '); } },
+    { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return !!NG.x1; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
+    { kind: 'tap', sel: '[data-bpbox="x1"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 95 || b + ' cards shown'; } },
+    { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!q('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } } ] });
 })();

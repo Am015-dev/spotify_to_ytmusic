@@ -1,26 +1,26 @@
 /* "Boxes and cards": one page to choose the base box and the expansions and to look at every card of each box. Shared; a game gives its data:
    GXBOX({boxes:[{b,n,d,k,off,book,print,tiles,tilesN,groups,p}],get,put,save,card,render,title,play,tilesL})
    b id, n name, d one line, k the switches it turns (none = base box), off switches that go off with it, book the number of different cards in the published box,
-   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],pic,big,foot}. Any [data-a="boxes"] opens it. Colours: --bx-* in the game's css. */
+   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. Any [data-a="boxes"] opens it. Colours: --bx-* in the game's css. */
 function GXBOX(C){
   let el=null,box=C.boxes[0].b,kind='all',big=null,list=true,from=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const B=k=>C.boxes.find(b=>b.b===k),EX=C.boxes.filter(b=>b.k),TL=C.tilesL||'Monsters';
   const total=k=>B(k).groups().reduce((s,g)=>s+(g.extra?0:g.ids.length),0);
-  const of=b=>`${total(b.b)} of ${b.book} cards`;
+  const of=b=>`${total(b.b)} of ${b.book} ${b.what||'cards'}`;
   const on=b=>!b.k||b.k.some(C.get),part=b=>on(b)&&!!b.k&&!b.k.every(C.get);
   const set=(b,v)=>{b.k.forEach(s=>C.put(s,v));if(!v)(b.off||[]).forEach(s=>C.put(s,false))};
   const sum=()=>{const n=EX.filter(on).length;return n?`Base box + ${n} expansion${n>1?'s':''}`:'Base box only'};
-  const body=c=>`${c.pic?`<span class="bpp">${c.pic}</span>`:c.big?`<span class="bpp bpn"><i>${esc(c.big)}</i></span>`:''}<span class="bpt"><b>${esc(c.n)}</b><em>${esc(c.ty)}</em>${c.x?`<span>${esc(c.x)}</span>`:''}${(c.y||[]).map(([a,t])=>`<span><strong>${esc(a)}:</strong> ${esc(t)}</span>`).join('')}</span>`;
+  const body=c=>`${c.face?`<span class="bpp bpf">${c.face}</span>`:c.pic?`<span class="bpp">${c.pic}</span>`:c.big?`<span class="bpp bpn"><i>${esc(c.big)}</i></span>`:''}<span class="bpt"><b>${esc(c.n)}</b><em>${esc(c.ty)}</em>${c.x?`<span>${esc(c.x)}</span>`:''}${(c.y||[]).map(([a,t])=>`<span><strong>${esc(a)}:</strong> ${esc(t)}</span>`).join('')}</span>`;
   function cardsOf(ids){const m={};ids.forEach(i=>m[i]=(m[i]||0)+1);return `<div class="bpg">${Object.keys(m).map(i=>`<button class="bpc" data-bpcard="${esc(i)}">${body(C.card(i))}${m[i]>1?`<span class="bpx">${m[i]} times</span>`:''}</button>`).join('')}</div>`}
-  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b)}. See them ›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:'<span class="bpin">always in</span>'}</div>`}
+  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b)}. See\u00a0them\u00a0›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:`<span class="bpin">${esc(b.inL||'always in')}</span>`}</div>`}
   function draw(keep){if(!el)return;const y=s=>{const e=el.querySelector(s);return e?e.scrollTop:0},yc=keep?y('.bpcards'):0,yk=el.querySelector('.bpk')?el.querySelector('.bpk').scrollLeft:0,yl=y('.bplist'),b=B(box),o=on(b),gs=b.groups().filter(g=>g.ids.length),title=C.title();
     if(kind!=='all'&&kind!=='tiles'&&!gs.some(g=>g.k===kind))kind='all';
     const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`,all=kind==='all';
     el.className=list?'list':'cards';
     el.innerHTML=`<header><button class="bpb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${title&&C.play?'<button class="bpb go" data-bpplay>Play</button>':''}</header>
      <div class="bplist"><div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
-     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', always on the table'}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
+     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', '+esc(b.inT||'always on the table')}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
       <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.tilesN?chip('tiles',TL,b.tilesN):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
       ${b.tilesN&&(all||kind==='tiles')?`<h3>${esc(TL)}</h3><div class="bpm">${b.tiles()}</div>`:''}
       ${gs.filter(g=>all||g.k===kind).map(g=>`<h3>${esc(g.l)}: ${g.ids.length}</h3>${g.note?`<p class="bpnote">${esc(g.note)}</p>`:''}${cardsOf(g.ids)}`).join('')}
