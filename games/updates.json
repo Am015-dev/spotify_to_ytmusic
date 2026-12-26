@@ -1,21 +1,243 @@
 [
  {
   "date": "2026-12-26",
-  "game": "vinegrave",
-  "title": "A first game that teaches the rules",
+  "game": "wildmark",
+  "title": "Boxes and cards",
   "items": [
-   "The aim and your turn first, then every action once, on the table",
-   "Boxes and cards: see every card, box by box"
+   "One whole game in 4 stages, every rule when it first matters",
+   "Bram takes it easy; then the full game with all boxes",
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
   ],
   "check": ""
  },
  {
   "date": "2026-12-26",
-  "game": "wildmark",
-  "title": "A first game that explains itself",
+  "game": "wildhaven",
+  "title": "Boxes and cards",
   "items": [
-   "One whole game in 4 stages, every rule when it first matters",
-   "Bram takes it easy; then the full game with all boxes"
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "vale-of-banners",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "tidewake",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "twin-thrones",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "stitchwise",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "thornbound",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "redline-rally",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "short-fuse",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "onyx-atelier",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "shipwreck-isle",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "lantern-dive",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "meadowfold",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "kaiten-kitchen",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "hollowbough",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "hoardbreakers",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "gloamwar",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "sands-of-qamar",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "eternal-decks",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "final-approach",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "emberclimb",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "cauldron-fair",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "sunglaze",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "vinegrave",
+  "title": "A first game that teaches the rules",
+  "items": [
+   "The aim and your turn first, then every action once, on the table",
+   "Boxes and cards: see every card, box by box"
   ],
   "check": ""
  },

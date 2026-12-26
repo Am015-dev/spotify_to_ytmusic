@@ -9,6 +9,14 @@
    "mut": 0
   },
   {
+   "id": "cf-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "cf-board",
    "name": "Cauldron: draw or stop",
    "ask": "Can you see Draw and Stop?",
@@ -657,6 +665,14 @@
    "mut": 0
   },
   {
+   "id": "ec-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "bossintro",
    "name": "Boss intro",
    "ask": "Does the boss intro show its name and a Skip button?",
@@ -712,6 +728,14 @@
    "ask": "Does the bulb point at one card and say why?",
    "sizes": "all",
    "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "ed-boxes",
+   "name": "Boxes and cards",
+   "ask": "Is every card of every box listed, with its picture?",
+   "sizes": "all",
+   "group": "Cards",
    "mut": 0
   },
   {
@@ -1069,6 +1093,14 @@
    "mut": 0
   },
   {
+   "id": "fa-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
@@ -1092,6 +1124,14 @@
    "ask": "Does it look like a board game on a table: board, tracks, dice tray, cards?",
    "sizes": "all",
    "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "gw-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
    "mut": 0
   },
   {
@@ -1319,6 +1359,14 @@
    "sizes": "all",
    "group": "Board",
    "mut": 0
+  },
+  {
+   "id": "hb-boxes",
+   "name": "Boxes and cards",
+   "ask": "Is every box and every card there?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
   }
  ],
  "hollowbough": [
@@ -1392,6 +1440,14 @@
    "ask": "One big Play button, simple options?",
    "sizes": "all",
    "group": "Board",
+   "mut": 0
+  },
+  {
+   "id": "hb-boxes",
+   "name": "Boxes and cards",
+   "ask": "Every box counted, every card shown?",
+   "sizes": "all",
+   "group": "Cards",
    "mut": 0
   },
   {
@@ -1474,6 +1530,14 @@
    "ask": "Do the menu row and tip tail look painted?",
    "sizes": "all",
    "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "kk-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the extra and see every card?",
+   "sizes": "all",
+   "group": "Cards",
    "mut": 0
   },
   {
@@ -1583,6 +1647,14 @@
    "mut": 0
   },
   {
+   "id": "ld-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
@@ -1631,6 +1703,14 @@
    "sizes": "all",
    "group": "UI",
    "mut": 1
+  },
+  {
+   "id": "mf-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
   },
   {
    "id": "mf-zoom",
@@ -1876,6 +1956,14 @@
    "ask": "Is the top line one short line?",
    "sizes": "all",
    "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "oa-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
    "mut": 0
   },
   {
@@ -2205,6 +2293,14 @@
    "mut": 0
   },
   {
+   "id": "rr-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "rr-result",
    "name": "The end of a race",
    "ask": "Can you read who won and why?",
@@ -2266,6 +2362,14 @@
    "id": "end-lose",
    "name": "Result: you lose",
    "ask": "Is it clear who won and why?",
+   "sizes": "all",
+   "group": "Windows",
+   "mut": 0
+  },
+  {
+   "id": "sq-boxes",
+   "name": "Boxes and cards",
+   "ask": "Is every box there with all its pieces?",
    "sizes": "all",
    "group": "Windows",
    "mut": 0
@@ -2361,6 +2465,14 @@
    "mut": 0
   },
   {
+   "id": "si-boxes",
+   "name": "Boxes and cards",
+   "ask": "Is every box and card there, and are the gaps named?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
@@ -2398,6 +2510,14 @@
    "id": "sf-uibar",
    "name": "Title screen: one primary, readable, 5 top-bar buttons",
    "ask": "Is the title screen clean?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "sf-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
@@ -2520,6 +2640,14 @@
    "id": "sw-paper",
    "name": "Paper rival plays a card",
    "ask": "Tap Advance. What did Paper Pat do, and why?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "sw-boxes",
+   "name": "Boxes and cards",
+   "ask": "Are all boxes listed, with every piece?",
    "sizes": "all",
    "group": "Cards",
    "mut": 0
@@ -2983,6 +3111,14 @@
    "mut": 0
   },
   {
+   "id": "sg-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "sg-orders",
    "name": "Your game: with a secret goal",
    "ask": "Three goals: do you know which one you want?",
@@ -3005,6 +3141,14 @@
    "name": "PC: hand and Great Road",
    "ask": "Do hand and road fill the panel?",
    "sizes": "pc",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
+   "id": "tb-boxes",
+   "name": "Boxes and cards",
+   "ask": "Is every box listed, with all its cards?",
+   "sizes": "all",
    "group": "Cards",
    "mut": 0
   },
@@ -3131,6 +3275,14 @@
    "mut": 0
   },
   {
+   "id": "tw-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their pieces?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "tw-art",
    "name": "Painted art: frame, rings, tag, tail, rows",
    "ask": "Is the board framed, with brass rings?",
@@ -3189,6 +3341,14 @@
    "mut": 0
   },
   {
+   "id": "tt-boxes",
+   "name": "Boxes and cards: every box counted",
+   "ask": "Can you see all the boxes and open a card?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "tt-result",
    "name": "Result: how the duel ended",
    "ask": "Can you read who won and why?",
@@ -3228,6 +3388,14 @@
    "ask": "Can you read the final scores?",
    "sizes": "all",
    "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "vb-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you see every box and its pieces?",
+   "sizes": "all",
+   "group": "Cards",
    "mut": 0
   },
   {
@@ -3815,6 +3983,14 @@
    "mut": 0
   },
   {
+   "id": "wh-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "wh-jmap",
    "name": "Journey map: open the next stop",
    "ask": "Is it a place, and is the next stop clear?",
@@ -3950,6 +4126,14 @@
    "ask": "Can you read the score table?",
    "sizes": "all",
    "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "wm-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
    "mut": 0
   },
   {

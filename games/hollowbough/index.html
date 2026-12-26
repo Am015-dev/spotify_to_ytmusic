@@ -1799,6 +1799,48 @@ html:has(#bd.lap:not(.lap-s)) #pc[data-card="goal"]{padding-right:788px}   /* St
 @media (min-width:1500px) and (min-height:900px){#start.art .scard{zoom:1.3}}
 #start .more .sbtn{width:100%}
 
+
+/* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
+#gxBoxes{position:fixed;inset:0;z-index:2147480500;display:grid;grid-template:auto minmax(0,1fr)/430px minmax(0,1fr);background:var(--bx-bg);color:var(--bx-ink);font:400 18px/1.4 var(--bx-font)}
+#gxBoxes :is(h2,h3,p,b,em,i,strong){margin:0;font-family:var(--bx-font);font-style:normal;letter-spacing:0;text-transform:none;text-shadow:none;-webkit-text-stroke:0;color:inherit}
+#gxBoxes button{font-family:var(--bx-font);cursor:pointer}#gxBoxes button:focus-visible{outline:3px solid #1b63c9;outline-offset:2px}
+#gxBoxes>header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:calc(8px + var(--sat,0px)) 20px 8px;background:var(--bx-acc);border-bottom:3px solid var(--bx-line)}
+#gxBoxes>header h2{font-size:28px;line-height:1.15}#gxBoxes .bpsum{flex:1;text-align:right}
+.bplist,.bpcards{overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(24px + var(--sab,0px))}
+.bplist{display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;border-right:3px solid var(--bx-line)}.bpq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bpq .bpb{text-align:center}
+.bpr{display:grid;grid-template-columns:minmax(0,1fr) 78px;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-off);overflow:hidden}.bpr.on{background:var(--bx-sheet)}.bpr.cur{box-shadow:0 0 0 3px var(--bx-acc),0 0 0 5px var(--bx-line)}
+#gxBoxes .bpo{display:block;border:0;background:none;color:inherit;text-align:left;padding:10px 14px;font-size:16px;line-height:1.35}.bpo :is(b,span,em){display:block}#gxBoxes .bpo b{font-size:20px}#gxBoxes .bpo em{font-weight:700;color:var(--bx-link)}
+#gxBoxes .bps{display:grid;place-content:center;justify-items:center;gap:4px;border:0;border-left:1px solid var(--bx-rule);background:none;color:inherit;padding:0;font-size:15px;font-weight:700}
+.bps i{display:block;box-sizing:border-box;width:50px;height:28px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-rule);position:relative}.bps i::after{content:'';position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bx-line)}.bps[aria-checked=true] i{background:var(--bx-acc)}.bps[aria-checked=true] i::after{left:auto;right:2px}
+.bpin{align-self:center;text-align:center;font-weight:700;font-size:15px}
+.bph{display:flex;align-items:center;justify-content:space-between;gap:16px}#gxBoxes .bph h2{font-size:28px}#gxBoxes .bpcards h3{font-size:22px;margin:24px 0 10px}
+.bpk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#gxBoxes .bpk button{min-height:44px;padding:4px 16px;border:2px solid var(--bx-line);border-radius:22px;background:var(--bx-sheet);color:var(--bx-ink);font-size:16px;font-weight:700}#gxBoxes .bpk button[aria-pressed=true]{background:var(--bx-acc)}#gxBoxes .bpk i{font-weight:400}
+.bpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#gxBoxes .bpc{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-sheet);color:inherit;text-align:left;font-size:16px;line-height:1.4}
+#gxBoxes .bpc:hover{background:var(--bx-hover)}.bpp{display:grid;place-items:center;width:100%;aspect-ratio:360/220;overflow:hidden;border-bottom:2px solid var(--bx-line);border-radius:10px 10px 0 0;background:var(--bx-pic)}.bpp .cpic{display:block;width:100%;height:100%;object-fit:cover}.bpp:not(.bpf) :is(svg,img):not(.cpic){width:auto;height:86%;max-width:90%;object-fit:contain}
+.bpn{background:#6b2fa0}#gxBoxes .bpn i{font-weight:700;font-size:72px;line-height:1;color:#fff}
+.bpt{display:grid;gap:4px;align-content:start;padding:10px 14px 14px}#gxBoxes .bpt b{font-size:20px;line-height:1.2}#gxBoxes .bpt em{color:var(--bx-soft);font-size:15px}
+.bpx{position:absolute;right:8px;top:8px;padding:2px 10px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-acc);font-weight:700;font-size:15px}
+.bpm{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.bpm>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px;border:2px solid var(--bx-line);border-left:8px solid var(--mc);border-radius:12px;background:var(--bx-sheet);font-size:16px}.bpm :is(img,svg){width:84px;height:84px;object-fit:contain}.bpm span span,.bpm b{display:block}#gxBoxes .bpm b{font-size:20px}
+.bpbig{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(16,8,32,.75)}.bpbig>div{box-sizing:border-box;width:min(520px,100%);max-height:100%;overflow-y:auto;border:3px solid var(--bx-line);border-radius:16px;background:var(--bx-bg);padding-bottom:18px}.bpbig .bpp{border-radius:0}#gxBoxes .bpbig .bpt b{font-size:28px}#gxBoxes .bpbig .bpt em{font-size:16px}#gxBoxes .bpbig p,.bpbig .bpt{padding:0 20px;margin-top:12px}#gxBoxes .bpbig .bpb{display:block;width:calc(100% - 40px);margin:16px 20px 0;text-align:center}
+@media (max-width:899px){#gxBoxes{grid-template-columns:minmax(0,1fr)}#gxBoxes.list .bpcards,#gxBoxes.cards .bplist{display:none}#gxBoxes>header{gap:10px;padding-inline:10px}#gxBoxes>header h2{flex:1}#gxBoxes .bpsum,#gxBoxes .bph h2{display:none}.bplist,.bpcards{border:0;padding-inline:14px}
+ .bpk{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:0 14px 4px}#gxBoxes .bpk button{flex:none}.bpm{grid-template-columns:minmax(0,1fr)}
+ .bpg{grid-template-columns:minmax(0,1fr);gap:10px}#gxBoxes .bpc{display:grid;grid-template-columns:116px minmax(0,1fr)}.bpc>.bpt:first-child{grid-column:1/-1}.bpc .bpp{aspect-ratio:auto;height:100%;min-height:92px;border:0;border-right:2px solid var(--bx-line);border-radius:10px 0 0 10px}.bpc .bpx{right:auto;left:6px;top:6px}}
+#gxBoxes#gxBoxes :is(h2,h3){font-family:var(--bx-font)!important;font-weight:700;color:var(--bx-ink)!important}#gxBoxes#gxBoxes .bpsum{color:var(--bx-ink)!important}
+#gxBoxes .bpb{box-sizing:border-box;min-height:48px;padding:8px 18px;border:2px solid var(--bx-line);border-radius:10px;background:var(--bx-sheet);color:var(--bx-ink);font:700 18px/1.3 var(--bx-font);white-space:nowrap}
+#gxBoxes .bpb:hover{background:var(--bx-hover)}#gxBoxes :is(.bpb.go,.bpk button[aria-pressed=true],.bpx){background:var(--bx-acc);color:var(--bx-accink)}
+#gxBoxes>header{background:var(--bx-head)}#gxBoxes#gxBoxes>header :is(h2,.bpsum){color:var(--bx-headink)!important}#gxBoxes .bpnote{margin:-4px 0 10px;color:var(--bx-soft)}
+@media (max-width:899px){#gxBoxes>header h2{font-size:21px}#gxBoxes .bpb{padding-inline:14px;font-size:16px}#gxBoxes{font-size:16px}#gxBoxes .bpcards h3{font-size:19px}}
+#gxBoxes .bpf{aspect-ratio:auto;padding:10px;overflow:visible}.bpf>*{pointer-events:none}
+@media (max-width:899px){#gxBoxes .bpc .bpf{padding:6px;place-items:start center}}
+#gxBoxes :is(.bpc,.bpo){font-weight:400}
+
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#f3e7cb;--bx-ink:#3b2f2a;--bx-soft:#5f4f40;--bx-line:#3b2f2a;--bx-rule:#dcc9a4;--bx-sheet:#fbf4e2;--bx-off:#e9dbbb;--bx-hover:#fdeec2;--bx-acc:#e3b02e;--bx-accink:#3b2f2a;--bx-link:#8f3523;--bx-head:#2f4a2c;--bx-headink:#fbf4e2;--bx-pic:#dfe7c8;--bx-font:var(--font,system-ui,sans-serif);user-select:text}
+#gxBoxes .bpf .cd{position:relative;width:104px!important;height:auto!important}#gxBoxes .bpf .cd svg{width:100%!important;height:auto!important}
+#gxBoxes .bpbig .bpf .cd{width:220px!important}
+#gxBoxes .bpp{box-sizing:border-box}
+
 :root{--ink:#3b2f2a;--paper:#f6ecd6;--paper2:#ecdcba;--wood:#a67c52;--wood2:#7c5636;--leaf:#5f8f4a;--gold:#e3b02e;--red:#b04a38;--gx-bg:#2c3b27;--gx-bar:#22301f;--gx-panel:#f6ecd6;--gx-ink:#3b2f2a;--gx-accent:#e3b02e;--gx-dock-w:clamp(330px,31vw,430px);--gx-bar-h:48px;
   --font:'Palatino Linotype','Book Antiqua',Palatino,'Iowan Old Style','Hoefler Text',Georgia,'DejaVu Serif',serif}
 html,body{font-family:var(--font);color:var(--ink);font-size:15px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -2919,6 +2961,17 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       { kind: 'fn', name: 'rule 7: options are one style (chips)', fn: function () { var o = [].filter.call(document.querySelectorAll('#start .opts button'), uvis); return (o.length && o.every(function (b) { return b.classList.contains('chipb'); })) || 'mixed option buttons'; } },
       { kind: 'fn', name: 'rule 1: start text at least 13/16 px', fn: function () { return minFont('#start', ulim()); } },
       { kind: 'fn', name: 'rule 7: Continue only with a save', fn: function () { var c = document.querySelector('#start [data-a="loadsave"]'); var has = typeof hasSave === 'function' && hasSave(); return (!!c === !!has) || 'Continue shown without a save'; } }
+    ]
+  });
+  GXS.add({
+    id: 'hb-boxes', name: 'Boxes and cards', ask: 'Every box counted, every card shown?', seed: 5, when: booted,
+    setup: function () { try { GX.close(); } catch (e) { } try { localStorage.removeItem('hb_boxes2'); } catch (e) { } UI.started = false; showStart(); document.querySelector('#start [data-bx-open]').click(); return new Promise(function (r) { setTimeout(r, 400); }); },
+    checks: [
+      { kind: 'fn', name: '13 boxes, none short', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(); return (n === 13 && !m.length) || n + ' boxes; ' + m.join(', '); } },
+      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'lodgers', 'players', 'plans', 'water', 'waterx', 'fair', 'ridge', 'ridgex', 'rails', 'fog', 'none', 'promos'].map(BXP.total).join(); return got === '92,3,5,10,27,14,20,33,12,32,15,0,6' || got; } },
+      { kind: 'fn', name: 'a switch moves, and the add-on follows its box', fn: function () { var t = function () { document.querySelector('#gxBoxes .bps[data-bpsw="water"]').click(); return [boxesOn().water, boxesOn().waterx].join(); }; document.querySelector('#gxBoxes [data-bpall="on"]').click(); var a = t(), b = boxesOn().waterx; document.querySelector('#gxBoxes .bps[data-bpsw="waterx"]').click(); var c = BXP.on('water') && BXP.on('waterx'); return (a === 'false,false' && !b && c) || [a, b, c].join(' '); } },
+      { kind: 'fn', name: 'a box shows all its cards with pictures', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var c = document.querySelectorAll('#gxBoxes .bpc'), bare = [].filter.call(c, function (e) { return !e.querySelector('.bpp img, .bpp svg, .bpp .ic'); }).length; return (c.length === 92 && !bare) || c.length + ' cards, ' + bare + ' without picture'; } },
+      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['lodgers', 'players', 'plans', 'water', 'waterx', 'fair', 'ridge', 'ridgex', 'rails', 'fog', 'promos'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
     ]
   });
   GXS.add({
@@ -9149,6 +9202,54 @@ if (typeof module === 'object' && module.exports) module.exports = netStrip;
 
 </script>
 <script>
+/* "Boxes and cards": one page to choose the base box and the expansions and to look at every card of each box. Shared; a game gives its data:
+   GXBOX({boxes:[{b,n,d,k,off,book,print,tiles,tilesN,groups,p}],get,put,save,card,render,title,play,tilesL})
+   b id, n name, d one line, k the switches it turns (none = base box), off switches that go off with it, book the number of different cards in the published box,
+   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,html (ready html under the kind),foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. say: words instead of the count. Any [data-a="boxes"] (or C.open, a selector) opens it. Colours: --bx-* in the game's css. */
+function GXBOX(C){
+  let el=null,box=C.boxes[0].b,kind='all',big=null,list=true,from=null;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const B=k=>C.boxes.find(b=>b.b===k),EX=C.boxes.filter(b=>b.k),TL=C.tilesL||'Monsters';
+  const total=k=>B(k).groups().reduce((s,g)=>s+(g.extra?0:g.ids.length),0);
+  const of=b=>b.say||`${total(b.b)} of ${b.book} ${b.what||'cards'}`;
+  const on=b=>!b.k||b.k.some(C.get),part=b=>on(b)&&!!b.k&&!b.k.every(C.get);
+  const set=(b,v)=>{b.k.forEach(s=>C.put(s,v));if(!v)(b.off||[]).forEach(s=>C.put(s,false))};
+  const sum=()=>{const n=EX.filter(on).length;return n?`Base box + ${n} expansion${n>1?'s':''}`:'Base box only'};
+  const body=c=>`${c.face?`<span class="bpp bpf">${c.face}</span>`:c.pic?`<span class="bpp">${c.pic}</span>`:c.big?`<span class="bpp bpn"><i>${esc(c.big)}</i></span>`:''}<span class="bpt"><b>${esc(c.n)}</b><em>${esc(c.ty)}</em>${c.html||''}${c.x?`<span>${esc(c.x)}</span>`:''}${(c.y||[]).map(([a,t])=>`<span><strong>${esc(a)}:</strong> ${esc(t)}</span>`).join('')}</span>`;
+  function cardsOf(ids){const m={};ids.forEach(i=>m[i]=(m[i]||0)+1);return `<div class="bpg">${Object.keys(m).map(i=>`<button class="bpc" data-bpcard="${esc(i)}">${body(C.card(i))}${m[i]>1?`<span class="bpx">${m[i]} times</span>`:''}</button>`).join('')}</div>`}
+  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b)}. See\u00a0them\u00a0›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:`<span class="bpin">${esc(b.inL||'always in')}</span>`}</div>`}
+  function draw(keep){if(!el)return;const y=s=>{const e=el.querySelector(s);return e?e.scrollTop:0},yc=keep?y('.bpcards'):0,yk=el.querySelector('.bpk')?el.querySelector('.bpk').scrollLeft:0,yl=y('.bplist'),b=B(box),o=on(b),gs=b.groups().filter(g=>g.ids.length),title=C.title();
+    if(kind!=='all'&&kind!=='tiles'&&!gs.some(g=>g.k===kind))kind='all';
+    const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`,all=kind==='all';
+    el.className=list?'list':'cards';
+    el.innerHTML=`<header><button class="bpb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${title&&C.play?'<button class="bpb go" data-bpplay>Play</button>':''}</header>
+     <div class="bplist"><div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
+     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', '+esc(b.inT||'always on the table')}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
+      <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.tilesN?chip('tiles',TL,b.tilesN):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
+      ${b.tilesN&&(all||kind==='tiles')?`<h3>${esc(TL)}</h3><div class="bpm">${b.tiles()}</div>`:''}
+      ${gs.filter(g=>all||g.k===kind).map(g=>`<h3>${esc(g.l)}: ${g.ids.length}</h3>${g.note?`<p class="bpnote">${esc(g.note)}</p>`:''}${cardsOf(g.ids)}`).join('')}
+      ${b.p&&all?`<h3>Also in this box</h3><p>${esc(b.p)}</p>`:''}</div>
+     ${big!=null?(c=>`<div class="bpbig" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div>${body(c)}${(c.foot||[]).map(t=>`<p>${esc(t)}</p>`).join('')}<p>From: ${esc(b.n)}</p><button class="bpb go" data-bpclose>Close</button></div></div>`)(C.card(big)):''}`;
+    el.querySelector('.bpcards').scrollTop=yc;el.querySelector('.bplist').scrollTop=yl;el.querySelector('.bpk').scrollLeft=yk}
+  function close(){if(!el)return;el.remove();el=null;big=null;C.render();const f=from&&from.isConnected?from:document.querySelector('.dlg [data-a="boxes"]');if(f)f.focus({preventScroll:true})}
+  function shut(){const id=big;big=null;draw(1);const c=[...el.querySelectorAll('[data-bpcard]')].find(x=>x.dataset.bpcard===id);if(c)c.focus({preventScroll:true})}
+  function click(e){e.stopPropagation();const t=e.target.closest('button');if(big!=null){if(t&&t.dataset.bpclose!=null||!e.target.closest('.bpbig>div'))shut();return}if(!t)return;const d=t.dataset;
+    if(d.bpback!=null){if(!list&&innerWidth<900){list=true;return draw()}return close()}
+    if(d.bpplay!=null){close();C.play();return}
+    if(d.bpbox){box=d.bpbox;kind='all';list=false;return draw()}
+    if(d.bpkind){kind=d.bpkind;return draw()}
+    if(d.bpsw){const b=B(d.bpsw);set(b,!on(b));C.save();return draw(1)}
+    if(d.bpall){EX.forEach(b=>set(b,d.bpall==='on'));C.save();return draw(1)}
+    if(d.bpcard){big=d.bpcard;draw(1);el.querySelector('[data-bpclose]').focus()}}
+  function open(k){if(el)return;from=document.activeElement;try{if(GX.open)GX.close()}catch(e){}list=innerWidth<900;kind='all';if(k)box=k;el=document.createElement('section');el.id='gxBoxes';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Boxes and cards');
+    ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown','wheel'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();el.querySelector('[data-bpback]').focus()}
+  document.addEventListener('keydown',e=>{if(!el)return;if(e.key!=='Escape'){e.stopPropagation();return}e.stopImmediatePropagation();if(big!=null)shut();else close()},true);
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(C.open||'[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
+  return {open,close,sum,total,isOpen:()=>!!el,on:k=>on(B(k)),missing:()=>C.boxes.filter(b=>!b.say&&total(b.b)!==b.book).map(b=>`${b.n} ${of(b)}`)};
+}
+
+</script>
+<script>
 /* gameaudio.js - shared sample playback for the single-file board games.
  * Plain script (no modules). Defines window.GA. Every public call is wrapped so it never throws;
  * without Web Audio (jsdom, very old browsers) it stays silent and GA.has() returns false,
@@ -11676,6 +11777,7 @@ function renderStart() {
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
       h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b]))))] : []))),
+    h('button.sbtn', { 'data-bx-open': '1', type: 'button' }, h('b', 'Boxes and cards'), h('span', 'Every card, box by box')),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
       first ? null : learn('Learn to play', 'A whole game, explained as you play'),
@@ -11811,7 +11913,7 @@ const ACH = [
 function kitSettings() {
   GX.settings({
     id: 'setd', title: 'Menu',
-    menu: () => [['Rules', () => GX.show('rulesd')]].concat(typeof GXST !== 'undefined' && GXST.picker ? [['Lessons', () => { GX.close(); GXST.picker(); }]] : [], NET.on ? [] : [['New game', () => { GX.close(); UI.camp = null; showStart(); }]]),
+    menu: () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat(typeof GXST !== 'undefined' && GXST.picker ? [['Lessons', () => { GX.close(); GXST.picker(); }]] : [], NET.on ? [] : [['New game', () => { GX.close(); UI.camp = null; showStart(); }]]),
     game: S => {
       if (NET.on) S.appendChild(GX.row('Online', [h('button.gx-sb', { 'data-a': 'netopen', type: 'button' }, 'Lobby'), h('button.gx-sb', { 'data-a': 'netleave', type: 'button' }, isHost() ? 'Close the room' : 'Leave the room')]));
       else S.appendChild(GX.row('This game', [h('button.gx-sb', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.gx-sb', { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load')]));
@@ -12975,6 +13077,71 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   };
   setTimeout(go, 300);
 })();
+// ===================== "Boxes and cards" (shell/gx-boxes.js): every card and tile, box by box =====================
+// One entry per box of coverage.json. Ids and counts come from the data tables. The switches are those of the title (boxesOn, key hb_boxes2).
+// The boxes after the base box are our own design in place of a published one; `book` is that published box's number of different pieces with a text.
+const BXP = (() => {
+  const REG = {}, D = HB.DATA;
+  const grp = (k, l, t, list, mk) => ({ k, l, ids: list.map(e => { const id = t + ':' + e.key; REG[id] = () => mk(e); return id; }) });
+  const cid = k => { for (let i = 0; i < HB.NALL; i++) if (HB.cardKey(i) === k) return i; throw new Error('no card ' + k); };
+  const own = e => !e.x, ofBox = x => e => e.x === x, cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const art = k => '<img alt="" src="' + HBKit.paintedHref(k) + '">', icon = k => ic(k, 120).outerHTML;
+  const nameOf = k => { const c = D.cards.concat(...HB.EXTRA.map(e => e.cards)).find(x => x.key.replace(/_/g, '') === String(k).replace(/_/g, '')); return c ? c.name : ''; };
+  const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const deck = c => ({ n: c.name, ty: cap(c.type) + ' ' + (c.kind === 'critter' ? 'critter' : 'building') + (c.unique ? ', unique' : ', common'), face: cardEl(cid(c.key), 104).outerHTML, x: c.text,
+    foot: ['Costs ' + costText(c.cost) + '.', pl(c.pts, 'point') + ', a ' + c.color + ' card.', pl(c.copies, 'copy').replace('copys', 'copies') + ' in the deck.'].concat(c.linked && nameOf(c.linked) ? ['Goes with ' + nameOf(c.linked) + '.'] : []) });
+  const cards = (l, list) => grp('c', l, 'c', list, deck);
+  const tile = (ty, pic, extra) => e => Object.assign({ n: e.name, ty, pic: pic(e), x: e.text }, extra ? extra(e) : {});
+  const place = (l, list, ty, pic) => grp(ty, l, ty, list, tile(ty, pic));
+  const forest = list => place('Forest places', list, 'Forest place', e => art(e.key));
+  const events = (k, l, list, ty) => grp(k, l, k, list, tile(ty, e => art(e.key), e => { const req = (e.req || []).map(nameOf).filter(Boolean); return { ty: ty + (e.pts ? ', ' + pl(e.pts, 'point') : ''), y: req.length ? [['Needs', req.join(' and ') + ' in your city']] : [] }; }));
+  const promises = list => grp('pr', 'Promises', 'pr', list, tile('Secret promise', () => icon('flag')));
+  const W = HB.WATER, R = HB.RIDGE, RX = HB.RIDGEX, F = HB.FAIR, L = HB.RAILS, Q = HB.FOG, M = HB.PLANS;
+  const ledges = list => grp('lg', 'Ledges', 'lg', list, tile('Ledge', e => art('ledge_' + e.key), e => ({ ty: e.high ? 'Ledge, step 3 or 4' : 'Ledge, step 1 or 2' })));
+  const songs = list => grp('so', 'Songs', 'so', list, tile('Song of the bell', () => icon('star')));
+  const GR = {
+    base: () => [cards('Deck cards', D.cards),
+      grp('bp', 'Basic places', 'bp', D.basic, tile('Basic place', e => art(e.key))), forest(D.forest.filter(own)),
+      grp('hv', 'Haven', 'hv', [D.haven], tile('Basic place, shared', () => art('cranny_market'))),
+      grp('jr', 'Journey spots', 'jr', D.journey.map(j => Object.assign({ key: j.points }, j)), j => ({ n: D.journeyName + ': ' + j.points + ' points', ty: 'Journey spot' + (j.shared ? ', shared' : ''), pic: icon('road'), x: 'Autumn only. Discard ' + j.discard + ' cards; the worker stays there and scores ' + j.points + ' points.' })),
+      events('bv', 'Basic events', D.basicEvents, 'Basic event'), events('sv', 'Special events', D.specialEvents.filter(own), 'Special event')],
+    lodgers: () => [cards('Cards', HB.LODGERS.cards)],
+    players: () => [cards('Cards', HB.PLAYERS.cards)],
+    plans: () => [grp('pn', 'Plans', 'pn', M.plans, tile('Plan, everybody gets 2', e => art('plan_' + e.key)))],
+    water: () => [cards('Cards', W.cards), grp('la', 'Landings', 'la', W.landings, tile('Landing', e => art('land_' + e.key))),
+      grp('fl', 'Floats', 'fl', W.floats, e => ({ n: e.name, ty: 'Float of the parade', pic: art('float_' + e.key), x: W.parts.map(p => p.name + ': ' + pl(p.lantern, 'lantern') + ' and ' + p.goods + ' ' + rname(e.good, p.goods) + ', ' + pl(p.pts, 'point')).join('. ') + '.' })),
+      promises(W.promises.filter(own))],
+    waterx: () => [promises(W.promises.filter(ofBox('waterx'))), forest(D.forest.filter(ofBox('waterx'))), events('sv', 'Special events', D.specialEvents.filter(ofBox('waterx')), 'Special event')],
+    fair: () => [cards('Cards', F.cards), grp('ct', 'Contests', 'ct', F.contests, tile('Contest', e => art('contest_' + e.key))), grp('ta', 'Talents', 'ta', F.talents, tile('Talent, keep 1 of 2', () => icon('paw')))],
+    ridge: () => [cards('Cards', R.cards), ledges(R.ledges.filter(own)), grp('sk', 'Skies', 'sk', R.skies, tile('Sky of a season', e => icon(e.get ? Object.keys(e.get)[0] : 'flag'))), songs(R.songs.filter(own))],
+    ridgex: () => [grp('be', 'Great beasts', 'be', RX.beasts, tile('Great beast', e => art('beast_' + e.key))), ledges(R.ledges.filter(ofBox('ridgex'))), songs(R.songs.filter(ofBox('ridgex')))],
+    rails: () => [cards('Cards', L.cards), grp('st', 'Stations', 'st', L.stations, tile('Station', e => art('station_' + e.key))), grp('pa', 'Parcels', 'pa', L.parcels, tile('Parcel', () => icon('road'), e => ({ ty: 'Parcel for station ' + (e.to + 1) })))],
+    fog: () => [cards('Cards', Q.cards), grp('wo', 'Wonders', 'wo', Q.wonders, tile('Wonder', e => art('wonder_' + e.key), e => ({ ty: 'Wonder, costs ' + pl(e.price, 'wisp') })))],
+    none: () => [], promos: () => [cards('Cards', HB.PROMOS.cards)]
+  };
+  const box = (b, n, d, book, p, o) => Object.assign({ b, n, d, k: GR[b] && b !== 'base' && b !== 'none' ? [b] : null, book, what: 'cards and tiles', p, groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
+  const B = [
+    box('base', 'Base box', 'The deck, the places and the events.', 92, 'Also: workers in 4 colours (6 each), the four kinds of goods, point and occupied tokens, the die of the solo rival and the board. All drawn on the screen.'),
+    box('lodgers', 'Three Odd Lodgers', 'Our own box, in place of the old schemer cards.', 3, 'The 3 printed cards are not here: their cost and points are not public.'),
+    box('players', 'The Travelling Players', 'Our own box, in place of the fairground news cards.', 6, 'The printed set (15 cards, 6 different) is not here: cost, colour and points are not public.'),
+    box('plans', 'Master Plans', 'Our own box, in place of the first renowned cards.', 10, 'The 10 printed renowned cards are not here: cost and points are not public.'),
+    box('water', 'High Water', 'Our own box, in place of the river box.', 46, 'Not here from the printed box: 8 new deck cards, 12 keepsakes, 12 river places, 4 great works, 6 special events, 4 forest places, its boards, pearls, tokens and frog figures.', { off: ['waterx'] }),
+    box('waterx', 'Further Upstream', 'Our own add-on to High Water, in place of the river extras.', 14, 'The 14 printed cards are not here: their names and effects are not public. Goes with High Water.'),
+    box('fair', 'The Harvest Fair', 'Our own box, in place of the jubilee box.', 40, 'Not here from the printed box: 15 player powers, 9 special events, 4 forest places, 7 ribbon prizes, 4 market tokens, 1 basic event, its boards and figures.'),
+    box('ridge', 'The Bell Ridge', 'Our own box, in place of the mountain box.', 69, 'Not here from the printed box: 12 weather cards, 33 find cards, 24 map tiles, its board, figures and tokens. Also ours: cairns and the bell.', { off: ['ridgex'] }),
+    box('ridgex', 'Ridge Companions', 'Our own add-on to The Bell Ridge, in place of the mountain extras.', 12, 'The 9 printed find cards and 3 great beasts are not here: most are not public. Goes with The Bell Ridge.'),
+    box('rails', 'The Acorn Line', 'Our own box, in place of the railway box.', 92, 'Not here from the printed box: 24 new deck cards, 32 guests, 18 car rewards, 11 events, 4 player powers, 3 forest places, its board and figures. Also ours: the train and 3 lamp posts for each player.'),
+    box('fog', 'The Quiet Fog', 'Our own box, in place of the misty wood box.', 106, 'Not here from the printed box: the solo and rival set of the spider queen (her activity, plot, plan, mood and scoring cards), 5 founder cards, 8 allotment cards, 10 renowned cards, 4 player powers and its pieces. Also ours: wisps and fog patches.'),
+    box('none', 'Collector table pieces', 'Nicer table pieces only, no rule changes.', 0, '30 metal point tokens, 6 rival figures, 20 occupied tokens and a deluxe die are not here. The game draws its own.', { say: 'no cards: 0 of 57 table pieces', inL: 'missing', inT: 'not in the game' }),
+    box('promos', 'Six Stray Cards', 'Our own box, in place of the give-away cards.', 0, 'How many printed give-away cards have their own effect is not public. None of them is here.')
+  ];
+  const total = b => b.groups().reduce((s, g) => s + g.ids.length, 0);
+  B.forEach(b => { if (b.b === 'base' || b.say) return; const n = total(b); b.say = 'ours: ' + n + (b.book ? '; printed: 0 of ' + b.book : ' cards'); });
+  const save = () => {};
+  return GXBOX({ boxes: B, card: id => REG[id] ? REG[id]() : (B.forEach(b => b.groups()), REG[id]()), open: '[data-bx-open]', get: k => !!boxesOn()[k],
+    put: (k, v) => { const o = boxesOn(); o[k] = v; if (v && HB.NEEDS[k]) o[HB.NEEDS[k]] = true; try { localStorage.setItem('hb_boxes2', JSON.stringify(o)); } catch (e) { } }, save,
+    title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) renderStart(); }, play: () => { const b = $('#start [data-a="play"]'); if (b) b.click(); } });
+})();
 
 </script>
 <script>
@@ -13271,7 +13438,7 @@ GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rule
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'a13ba8abe76880e0906e0a704e456139', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '79f93c47604643e59da1d60191bc8df0', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

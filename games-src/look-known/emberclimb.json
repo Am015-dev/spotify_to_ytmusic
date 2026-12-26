@@ -1,9 +1,23 @@
 {
 "phone": {
 "look": [],
-"axe": [],
+"axe": [
+[
+"ec-boxes-phone.json",
+"color-contrast",
+"div > .bpf.bpp > .t-A.card > .cb > .cl",
+"Deal 1."
+],
+[
+"ec-boxes-phone.json",
+"color-contrast",
+"div > .bpf.bpp > .t-A.card > .ct",
+"Cinder Strike"
+]
+],
 "axe_pages": [
 "bossintro-phone.json",
+"ec-boxes-phone.json",
 "ec-event-phone.json",
 "ec-fight-phone.json",
 "ec-fight-two-phone.json",

@@ -1888,6 +1888,60 @@ html:not(.lesson) #tb #crew:not(.two):not(.scroll):not(.zm){justify-content:safe
   #gxr#gxr .gxr-toc{display:block}
 }
 
+
+/* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
+#gxBoxes{position:fixed;inset:0;z-index:2147480500;display:grid;grid-template:auto minmax(0,1fr)/430px minmax(0,1fr);background:var(--bx-bg);color:var(--bx-ink);font:400 18px/1.4 var(--bx-font)}
+#gxBoxes :is(h2,h3,p,b,em,i,strong){margin:0;font-family:var(--bx-font);font-style:normal;letter-spacing:0;text-transform:none;text-shadow:none;-webkit-text-stroke:0;color:inherit}
+#gxBoxes button{font-family:var(--bx-font);cursor:pointer}#gxBoxes button:focus-visible{outline:3px solid #1b63c9;outline-offset:2px}
+#gxBoxes>header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:calc(8px + var(--sat,0px)) 20px 8px;background:var(--bx-acc);border-bottom:3px solid var(--bx-line)}
+#gxBoxes>header h2{font-size:28px;line-height:1.15}#gxBoxes .bpsum{flex:1;text-align:right}
+.bplist,.bpcards{overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(24px + var(--sab,0px))}
+.bplist{display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;border-right:3px solid var(--bx-line)}.bpq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bpq .bpb{text-align:center}
+.bpr{display:grid;grid-template-columns:minmax(0,1fr) 78px;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-off);overflow:hidden}.bpr.on{background:var(--bx-sheet)}.bpr.cur{box-shadow:0 0 0 3px var(--bx-acc),0 0 0 5px var(--bx-line)}
+#gxBoxes .bpo{display:block;border:0;background:none;color:inherit;text-align:left;padding:10px 14px;font-size:16px;line-height:1.35}.bpo :is(b,span,em){display:block}#gxBoxes .bpo b{font-size:20px}#gxBoxes .bpo em{font-weight:700;color:var(--bx-link)}
+#gxBoxes .bps{display:grid;place-content:center;justify-items:center;gap:4px;border:0;border-left:1px solid var(--bx-rule);background:none;color:inherit;padding:0;font-size:15px;font-weight:700}
+.bps i{display:block;box-sizing:border-box;width:50px;height:28px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-rule);position:relative}.bps i::after{content:'';position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bx-line)}.bps[aria-checked=true] i{background:var(--bx-acc)}.bps[aria-checked=true] i::after{left:auto;right:2px}
+.bpin{align-self:center;text-align:center;font-weight:700;font-size:15px}
+.bph{display:flex;align-items:center;justify-content:space-between;gap:16px}#gxBoxes .bph h2{font-size:28px}#gxBoxes .bpcards h3{font-size:22px;margin:24px 0 10px}
+.bpk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#gxBoxes .bpk button{min-height:44px;padding:4px 16px;border:2px solid var(--bx-line);border-radius:22px;background:var(--bx-sheet);color:var(--bx-ink);font-size:16px;font-weight:700}#gxBoxes .bpk button[aria-pressed=true]{background:var(--bx-acc)}#gxBoxes .bpk i{font-weight:400}
+.bpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#gxBoxes .bpc{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-sheet);color:inherit;text-align:left;font-size:16px;line-height:1.4}
+#gxBoxes .bpc:hover{background:var(--bx-hover)}.bpp{display:grid;place-items:center;width:100%;aspect-ratio:360/220;overflow:hidden;border-bottom:2px solid var(--bx-line);border-radius:10px 10px 0 0;background:var(--bx-pic)}.bpp .cpic{display:block;width:100%;height:100%;object-fit:cover}.bpp:not(.bpf) :is(svg,img):not(.cpic){width:auto;height:86%;max-width:90%;object-fit:contain}
+.bpn{background:#6b2fa0}#gxBoxes .bpn i{font-weight:700;font-size:72px;line-height:1;color:#fff}
+.bpt{display:grid;gap:4px;align-content:start;padding:10px 14px 14px}#gxBoxes .bpt b{font-size:20px;line-height:1.2}#gxBoxes .bpt em{color:var(--bx-soft);font-size:15px}
+.bpx{position:absolute;right:8px;top:8px;padding:2px 10px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-acc);font-weight:700;font-size:15px}
+.bpm{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.bpm>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px;border:2px solid var(--bx-line);border-left:8px solid var(--mc);border-radius:12px;background:var(--bx-sheet);font-size:16px}.bpm :is(img,svg){width:84px;height:84px;object-fit:contain}.bpm span span,.bpm b{display:block}#gxBoxes .bpm b{font-size:20px}
+.bpbig{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(16,8,32,.75)}.bpbig>div{box-sizing:border-box;width:min(520px,100%);max-height:100%;overflow-y:auto;border:3px solid var(--bx-line);border-radius:16px;background:var(--bx-bg);padding-bottom:18px}.bpbig .bpp{border-radius:0}#gxBoxes .bpbig .bpt b{font-size:28px}#gxBoxes .bpbig .bpt em{font-size:16px}#gxBoxes .bpbig p,.bpbig .bpt{padding:0 20px;margin-top:12px}#gxBoxes .bpbig .bpb{display:block;width:calc(100% - 40px);margin:16px 20px 0;text-align:center}
+@media (max-width:899px){#gxBoxes{grid-template-columns:minmax(0,1fr)}#gxBoxes.list .bpcards,#gxBoxes.cards .bplist{display:none}#gxBoxes>header{gap:10px;padding-inline:10px}#gxBoxes>header h2{flex:1}#gxBoxes .bpsum,#gxBoxes .bph h2{display:none}.bplist,.bpcards{border:0;padding-inline:14px}
+ .bpk{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:0 14px 4px}#gxBoxes .bpk button{flex:none}.bpm{grid-template-columns:minmax(0,1fr)}
+ .bpg{grid-template-columns:minmax(0,1fr);gap:10px}#gxBoxes .bpc{display:grid;grid-template-columns:116px minmax(0,1fr)}.bpc>.bpt:first-child{grid-column:1/-1}.bpc .bpp{aspect-ratio:auto;height:100%;min-height:92px;border:0;border-right:2px solid var(--bx-line);border-radius:10px 0 0 10px}.bpc .bpx{right:auto;left:6px;top:6px}}
+#gxBoxes#gxBoxes :is(h2,h3){font-family:var(--bx-font)!important;font-weight:700;color:var(--bx-ink)!important}#gxBoxes#gxBoxes .bpsum{color:var(--bx-ink)!important}
+#gxBoxes .bpb{box-sizing:border-box;min-height:48px;padding:8px 18px;border:2px solid var(--bx-line);border-radius:10px;background:var(--bx-sheet);color:var(--bx-ink);font:700 18px/1.3 var(--bx-font);white-space:nowrap}
+#gxBoxes .bpb:hover{background:var(--bx-hover)}#gxBoxes :is(.bpb.go,.bpk button[aria-pressed=true],.bpx){background:var(--bx-acc);color:var(--bx-accink)}
+#gxBoxes>header{background:var(--bx-head)}#gxBoxes#gxBoxes>header :is(h2,.bpsum){color:var(--bx-headink)!important}#gxBoxes .bpnote{margin:-4px 0 10px;color:var(--bx-soft)}
+@media (max-width:899px){#gxBoxes>header h2{font-size:21px}#gxBoxes .bpb{padding-inline:14px;font-size:16px}#gxBoxes{font-size:16px}#gxBoxes .bpcards h3{font-size:19px}}
+#gxBoxes .bpf{aspect-ratio:auto;padding:10px;overflow:visible}.bpf>*{pointer-events:none}
+@media (max-width:899px){#gxBoxes .bpc .bpf{padding:6px;place-items:start center}}
+#gxBoxes :is(.bpc,.bpo){font-weight:400}
+
+/* Boxes and cards (shell/gx-boxes.css) in Short Fuse's colours */
+#gxBoxes{--bx-bg:#fff2d4;--bx-ink:#1c1838;--bx-soft:#4d4870;--bx-line:#1c1838;--bx-rule:#e6d3a8;--bx-sheet:#fff9ec;--bx-off:#f5dfb4;--bx-hover:#ffefb8;--bx-acc:#ffc928;--bx-accink:#1c1838;--bx-link:#9a2a0c;--bx-head:#1f2250;--bx-headink:#ffc928;--bx-pic:#2b2f63;--bx-font:var(--fb);user-select:text}
+#gxBoxes .bpt em,#gxBoxes .bpx,#gxBoxes .bps,#gxBoxes .bpin,#gxBoxes .bpk button{font-size:16px}
+#gxBoxes .bpp.bpf{box-sizing:border-box;display:grid;place-items:center;min-height:118px}
+#start .st-pair>[data-a=boxes]:last-child{grid-column:1/-1}
+#gxBoxes .bpm{grid-template-columns:minmax(0,1fr)}#gxBoxes .bpm>div{align-items:start}
+.bxf{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;width:78px;height:104px;box-sizing:border-box;padding:6px;border:2px solid #14110c;border-radius:9px;background:#fff6e2;color:#1c1838;font:40px/1 var(--fd)}
+#gxBoxes .bxf.num{background:linear-gradient(#2f86ff 0 18px,#fff6e2 18px)}.bxf.con{background:#ffd9d4;color:#7a0d06}.bxf.dare{background:#dff7e8}
+#gxBoxes .bxf.order svg{width:52px;height:52px}
+#gxBoxes .bxf.job b{width:100%;text-align:center;font:34px/1.1 var(--fd)}#gxBoxes .bxf.job svg{width:20px;height:20px}
+.bxf.bk{gap:5px;height:auto;min-height:104px}.bxf.bk>span{display:grid;grid-template-columns:repeat(3,13px);grid-auto-rows:11px;gap:1px}.bxf.bk i{background:#cdbb90}.bxf.bk i.on{background:#e8681c}
+#gxBoxes .bxf.sh{display:grid;gap:1px;padding:3px;font:700 8px/1.1 var(--fb)}#gxBoxes .bxf.sh b{display:flex;justify-content:center;gap:2px;font:inherit}#gxBoxes .bxf.sh.leftRight b{font-size:11px}
+#gxBoxes .bpbig .bxf{zoom:1.5}
+.bxw{display:inline-grid;place-items:center;min-width:34px;height:42px;padding-top:7px;box-sizing:border-box;border:2px solid #14110c;border-radius:6px;background:linear-gradient(#2f86ff 0 9px,#fff6e2 9px);color:#1c1838;font:700 16px/1 var(--fb);font-style:normal}
+.bxw.r{background:linear-gradient(#ef3b2d 0 9px,#fff6e2 9px)}.bxw.y{background:linear-gradient(#ffc928 0 9px,#fff6e2 9px)}.bxw.e{background:linear-gradient(#8f5bff 0 9px,#fff6e2 9px)}
+#gxBoxes .bxbig .bxw{min-width:56px;height:72px;font-size:26px}.bxws{display:flex!important;flex-wrap:wrap;gap:3px;margin-top:6px}
+@media (max-width:899px){#gxBoxes .bpc .bxf{zoom:.9}}
+
 /*W663 contrast plates*/html body .gx-drawer-body li,html body .rules li,html body .row>button.btn>b{background:#1b1208!important;color:#fff4d8!important;opacity:1!important;text-shadow:none!important;border-radius:6px;padding:1px 6px;box-shadow:none!important;background-image:none!important}
 /* drawers: children never fade in from hidden, so a panel is never captured or seen empty */
 .gx-drawer.on,.gx-drawer.on .gx-drawer-head,.gx-drawer.on .gx-drawer-body,.gx-drawer.on .gx-drawer-body *{visibility:visible;transition:none}
@@ -2612,6 +2666,16 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       { kind: 'fn', name: 'no character roster on the title', fn: function () { return !document.querySelector('#start .chars,#start .roster,#start .crew') || 'roster shown'; } }
     ]
   });
+
+  GXS.add({
+    id: 'sf-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 16, when: function () { return booted() && typeof BXP !== 'undefined'; }, group: 'UI',
+    setup: function () { try { GX.close(); } catch (e) { } showStart(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [
+      { kind: 'fn', name: 'six boxes, each with its printed number; only the two known gaps', fn: function () { var t = [].map.call(document.querySelectorAll('.bplist .bpo em'), function (e) { return e.textContent; }); return (t.length === 6 && !BXP.missing().length && /^missing: 0 of 48/.test(t[4]) && /^0 of 11 job cards, 72 of 72/.test(t[5])) || BXP.missing().join(', ') + ' | ' + t.join(' | '); } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return !!xGet().x1; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'base box shows its 129 cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 129 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpk [data-bpkind="eq"]', name: 'only the gear cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 12 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig img'); }, expect: function (a, b) { return b || 'no big card with its picture'; } }] });
 
   GXS.add({
     id: 'sf-help', name: 'Help: how this works', ask: 'Can you read the help cards?', seed: 13, when: booted, group: 'UI',
@@ -8497,13 +8561,13 @@ function renderRef(){const E=refEntries();let h='',sec='';for(const e of E){if(e
 function saveSettings(){lsSet('sf_set',{speed:UI.speed,why:UI.why})}
 function loadSettings(){const s=lsGet('sf_set',{});if(s.speed)UI.speed=s.speed;UI.why=s.why!==false}
 function renderSettings(){const sp=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very fast']];
-  GX.short('setd',$('#setbody'),()=>[['Rules',()=>GX.show('rulesd')],['Log',()=>GX.show('logd')],['Lessons','lessons']].concat(isClient()?[]:[['New game','newgame']]),()=>{$('#setbody').innerHTML=`<div class="setgrid">
+  GX.short('setd',$('#setbody'),()=>[['Rules',()=>GX.show('rulesd')],['Log',()=>GX.show('logd')],['Lessons','lessons'],['Boxes and cards','boxes']].concat(isClient()?[]:[['New game','newgame']]),()=>{$('#setbody').innerHTML=`<div class="setgrid">
   <div><div class="lbl">Sound</div><div class="row"><button class="btn${SND.on?' on':''}" data-a="snd" id="sndbtn">${ico('snd')}Sound ${SND.on?'on':'off'}</button><button class="btn${SND.music?' on':''}" data-a="mus" id="musbtn">${ico('music')}Music ${SND.music?'on':'off'}</button><button class="btn small" data-gx="musicd">${ico('music')}Pick songs</button></div></div>
   <div><div class="lbl">Pictures</div><div class="row"><button class="btn small${LOWGFX?' on':''}" data-a="gfx" id="gfxbtn">Low graphics ${LOWGFX?'on':'off'}</button></div></div>
   <div><div class="lbl">Computer crew speed</div><div class="row">${sp.map(([v,l])=>`<button class="btn small${UI.speed===v?' on':''}" data-a="speed" data-v="${v}">${l}</button>`).join('')}</div></div>
   <div><div class="lbl">The crew gives its reasons (not in the printed rules)</div><div class="row">${[[1,'Yes'],[0,'No']].map(([v,l])=>`<button class="btn small${(UI.why!==false)===!!v?' on':''}" data-a="why" data-v="${v}">${l}</button>`).join('')}</div></div>
   <div><div class="lbl">Game</div><div class="row">${isClient()?`<button class="btn small" data-a="netleave">${ico('back')}Leave the online game</button>`:`${G&&!G.over?`<button class="btn small" data-a="pause">${ico(UI.pause?'play':'pause')}${UI.pause?'Resume':'Pause'}</button><button class="btn small" data-a="restart">${ico('flip')}Restart</button>`:''}`}</div></div>
-  <div><div class="lbl">More</div><div class="row"><button class="btn small" data-gx="geard">${ico('gear')}Gear</button><button class="btn small" data-gx="refd">${ico('cards')}Cards</button><a class="btn small" href="cards.html" target="_blank" rel="noopener">${ico('cards')}Card list</a></div></div></div>${typeof GXH!=='undefined'?`<div><div class="lbl">Tips</div>${GXH.settingsHTML({rowClass:"row",btnClass:"btn small"})}</div>`:''}${typeof GXT!=='undefined'?`<div><div class="lbl">Learn</div><div class="row">${tutBtn('btn small')}</div></div>`:''}`})}
+  <div><div class="lbl">More</div><div class="row"><button class="btn small" data-gx="geard">${ico('gear')}Gear</button><button class="btn small" data-gx="refd">${ico('cards')}Cards</button><button class="btn small" data-a="boxes">${ico('cards')}Boxes and cards</button><a class="btn small" href="cards.html" target="_blank" rel="noopener">${ico('cards')}Card list</a></div></div></div>${typeof GXH!=='undefined'?`<div><div class="lbl">Tips</div>${GXH.settingsHTML({rowClass:"row",btnClass:"btn small"})}</div>`:''}${typeof GXT!=='undefined'?`<div><div class="lbl">Learn</div><div class="row">${tutBtn('btn small')}</div></div>`:''}`})}
 // ---------- campaign progress ----------
 function jobProg(){if(!UI.prog)UI.prog=lsGet('sf_camp',{v:1,jobs:{}});return UI.prog}
 function unlocked(n){const c=jobProg();return n===1||!!(c.jobs[n-1]&&c.jobs[n-1].w)||!!(c.jobs[n]&&c.jobs[n].p)}
@@ -9514,8 +9578,9 @@ function jobList(){const o=[];for(let n=1;n<=66;n++)o.push(n);for(const b of XBO
 function jobStep(n,d){const l=jobList(),i=l.indexOf(n);return i<0?null:l[i+d]||null}
 function xBoxes(){return XBOX.filter(b=>b.jobs&&xOn(b.id)).map(b=>[b.jobs[0],b.jobs[b.jobs.length-1],'Extra: '+b.nm])}
 function xTitle(){const on=XBOX.filter(b=>xOn(b.id)).map(b=>b.lv?b.lv[xGet()[b.id]-1]:b.nm);return on.length?`<p class="xon">With ${on.length} extra${on.length===1?'':'s'}: ${esc(on.join(', '))}${xGet().x5>1&&!ewOK(UI.setup.job)?'. Not in this job: end wires':''}</p>`:'<p class="xon">Base box only.</p>'}
-function xSwitches(){return `<h2>${ico('plus')} Extra boxes</h2>${xTitle()}<div class="xall"><button class="btn small" data-a="xbox" data-x="base">Base box only</button><button class="btn small" data-a="xbox" data-x="all">All extras</button></div><div class="xsw">${XBOX.map(b=>b.lv?xLevels(b):`<div class="xrow"><span><b>${esc(b.nm)}</b><small>${b.jobs.length>1?'Jobs '+b.jobs[0]+' to '+b.jobs[b.jobs.length-1]:'Job '+b.jobs[0]}. ${esc(b.tx)}</small></span><button class="btn small${xOn(b.id)?' on':''}" data-a="xbox" data-x="${b.id}" data-v="${xOn(b.id)?0:1}" role="switch" aria-checked="${xOn(b.id)}" aria-label="${esc(b.nm)}">${xOn(b.id)?'On':'Off'}</button></div>`).join('')}</div>`}
-function xToggle(id,v){if(id==='base'||id==='all'){UI.x=id==='all'?xAll():{};lsSet(X_KEY,UI.x);fixSetup();sfx('select');return renderStart()}const x=xGet(),b=XBOX.find(q=>q.id===id);if(+v)x[id]=+v;else delete x[id];lsSet(X_KEY,x);if(+v&&b.jobs){UI.setup.job=b.jobs[0]}fixSetup();sfx('select');renderStart()}
+// the boxes are switched on the "Boxes and cards" page (boxpage.js); under More only the kit's level is left, while the kit is on
+function xSwitches(){const b=XBOX.find(q=>q.lv);return xOn(b.id)?`<div class="xsw">${xLevels(b)}</div>`:''}
+function xToggle(id,v){xGet()[id]=+v;lsSet(X_KEY,xGet());sfx('select');renderStart()}
 // ---------- the pencil sheets (68-70): they lie on the table; when a choice is asked, the boxes themselves glow and are tapped ----------
 const X_ONSHEET={tickBox:1,drawLink:1};
 const X_MAP=[[0,0],[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[3,2],[2,2],[1,2],[0,2],[0,1],[1,1]];   // 70: column, row of each pair around the start (2,1)
@@ -9543,9 +9608,109 @@ function heartPic(){const u=typeof window!=='undefined'&&window.gxExp&&gxExp('to
 function xHeart(V,st){const h=V.ms.hearts;return h&&h.at[st.owner]===st.i?`<i class="hrt" title="${st.mine?'Your heart: your partner may point here':'The heart: you may point here'}">${heartPic()}</i>`:''}
 function xYears(s){if(!hasRule(s.job,'hearts'))return '';const y=s.years||0;return `<div class="seg" role="group" aria-label="Years together"><span class="seglbl">Couple</span><button class="btn small" data-a="years" data-v="-1" aria-label="One year less"${y?'':' disabled'}>−</button><span class="xyr">${y?y+(y===1?' year':' years'):'No'}</span><button class="btn small" data-a="years" data-v="1" aria-label="One year more">+</button></div>`}
 // ---------- the upright kit: one switch with three steps ----------
-function xLevels(b){const v=xGet()[b.id]||0;return `<div class="xrow xlv"><span><b>${esc(b.nm)}</b><small>${['Not finished yet: the kit jobs are not public. Wires stand; two end wires can join jobs 1 to 66.','The wires stand on the table, nothing else changes.','Two more wires, 0 and 13. A wrong number there is a plain miss.','Two more wires, 0 and 13. A wrong number there explodes.'][v]}</small></span><div class="seg" role="group" aria-label="${esc(b.nm)}">${['Off'].concat(b.lv).map((l,i)=>`<button class="btn small${v===i?' on':''}" data-a="xbox" data-x="${b.id}" data-v="${i}" aria-pressed="${v===i}">${esc(l)}</button>`).join('')}</div></div>`}
+function xLevels(b){const v=xGet()[b.id]||0;return `<div class="xrow xlv"><span><b>${esc(b.nm)}</b><small>${['The wires stand on the table, nothing else changes.','Two more wires, 0 and 13. A wrong number there is a plain miss.','Two more wires, 0 and 13. A wrong number there explodes.'][v-1]}</small></span><div class="seg" role="group" aria-label="${esc(b.nm)}">${b.lv.map((l,i)=>`<button class="btn small${v===i+1?' on':''}" data-a="xbox" data-x="${b.id}" data-v="${i+1}" aria-pressed="${v===i+1}">${esc(l)}</button>`).join('')}</div></div>`}
 const X_EWDOC={1:['probe','End wires','Two wires sort as 0 and 13: the very first or last of a stand. They match only each other. A wrong number there: no token, the owner just says so.'],
   2:['bomb','Live ends','Two wires sort as 0 and 13: the very first or last of a stand. They match only each other. A wrong number there explodes.']};
+
+</script>
+<script>
+/* "Boxes and cards": one page to choose the base box and the expansions and to look at every card of each box. Shared; a game gives its data:
+   GXBOX({boxes:[{b,n,d,k,off,book,print,tiles,tilesN,groups,p}],get,put,save,card,render,title,play,tilesL})
+   b id, n name, d one line, k the switches it turns (none = base box), off switches that go off with it, book the number of different cards in the published box,
+   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,html (ready html under the kind),foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. say: words instead of the count. Any [data-a="boxes"] (or C.open, a selector) opens it. Colours: --bx-* in the game's css. */
+function GXBOX(C){
+  let el=null,box=C.boxes[0].b,kind='all',big=null,list=true,from=null;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const B=k=>C.boxes.find(b=>b.b===k),EX=C.boxes.filter(b=>b.k),TL=C.tilesL||'Monsters';
+  const total=k=>B(k).groups().reduce((s,g)=>s+(g.extra?0:g.ids.length),0);
+  const of=b=>b.say||`${total(b.b)} of ${b.book} ${b.what||'cards'}`;
+  const on=b=>!b.k||b.k.some(C.get),part=b=>on(b)&&!!b.k&&!b.k.every(C.get);
+  const set=(b,v)=>{b.k.forEach(s=>C.put(s,v));if(!v)(b.off||[]).forEach(s=>C.put(s,false))};
+  const sum=()=>{const n=EX.filter(on).length;return n?`Base box + ${n} expansion${n>1?'s':''}`:'Base box only'};
+  const body=c=>`${c.face?`<span class="bpp bpf">${c.face}</span>`:c.pic?`<span class="bpp">${c.pic}</span>`:c.big?`<span class="bpp bpn"><i>${esc(c.big)}</i></span>`:''}<span class="bpt"><b>${esc(c.n)}</b><em>${esc(c.ty)}</em>${c.html||''}${c.x?`<span>${esc(c.x)}</span>`:''}${(c.y||[]).map(([a,t])=>`<span><strong>${esc(a)}:</strong> ${esc(t)}</span>`).join('')}</span>`;
+  function cardsOf(ids){const m={};ids.forEach(i=>m[i]=(m[i]||0)+1);return `<div class="bpg">${Object.keys(m).map(i=>`<button class="bpc" data-bpcard="${esc(i)}">${body(C.card(i))}${m[i]>1?`<span class="bpx">${m[i]} times</span>`:''}</button>`).join('')}</div>`}
+  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b)}. See\u00a0them\u00a0›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:`<span class="bpin">${esc(b.inL||'always in')}</span>`}</div>`}
+  function draw(keep){if(!el)return;const y=s=>{const e=el.querySelector(s);return e?e.scrollTop:0},yc=keep?y('.bpcards'):0,yk=el.querySelector('.bpk')?el.querySelector('.bpk').scrollLeft:0,yl=y('.bplist'),b=B(box),o=on(b),gs=b.groups().filter(g=>g.ids.length),title=C.title();
+    if(kind!=='all'&&kind!=='tiles'&&!gs.some(g=>g.k===kind))kind='all';
+    const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`,all=kind==='all';
+    el.className=list?'list':'cards';
+    el.innerHTML=`<header><button class="bpb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${title&&C.play?'<button class="bpb go" data-bpplay>Play</button>':''}</header>
+     <div class="bplist"><div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
+     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', '+esc(b.inT||'always on the table')}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
+      <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.tilesN?chip('tiles',TL,b.tilesN):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
+      ${b.tilesN&&(all||kind==='tiles')?`<h3>${esc(TL)}</h3><div class="bpm">${b.tiles()}</div>`:''}
+      ${gs.filter(g=>all||g.k===kind).map(g=>`<h3>${esc(g.l)}: ${g.ids.length}</h3>${g.note?`<p class="bpnote">${esc(g.note)}</p>`:''}${cardsOf(g.ids)}`).join('')}
+      ${b.p&&all?`<h3>Also in this box</h3><p>${esc(b.p)}</p>`:''}</div>
+     ${big!=null?(c=>`<div class="bpbig" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div>${body(c)}${(c.foot||[]).map(t=>`<p>${esc(t)}</p>`).join('')}<p>From: ${esc(b.n)}</p><button class="bpb go" data-bpclose>Close</button></div></div>`)(C.card(big)):''}`;
+    el.querySelector('.bpcards').scrollTop=yc;el.querySelector('.bplist').scrollTop=yl;el.querySelector('.bpk').scrollLeft=yk}
+  function close(){if(!el)return;el.remove();el=null;big=null;C.render();const f=from&&from.isConnected?from:document.querySelector('.dlg [data-a="boxes"]');if(f)f.focus({preventScroll:true})}
+  function shut(){const id=big;big=null;draw(1);const c=[...el.querySelectorAll('[data-bpcard]')].find(x=>x.dataset.bpcard===id);if(c)c.focus({preventScroll:true})}
+  function click(e){e.stopPropagation();const t=e.target.closest('button');if(big!=null){if(t&&t.dataset.bpclose!=null||!e.target.closest('.bpbig>div'))shut();return}if(!t)return;const d=t.dataset;
+    if(d.bpback!=null){if(!list&&innerWidth<900){list=true;return draw()}return close()}
+    if(d.bpplay!=null){close();C.play();return}
+    if(d.bpbox){box=d.bpbox;kind='all';list=false;return draw()}
+    if(d.bpkind){kind=d.bpkind;return draw()}
+    if(d.bpsw){const b=B(d.bpsw);set(b,!on(b));C.save();return draw(1)}
+    if(d.bpall){EX.forEach(b=>set(b,d.bpall==='on'));C.save();return draw(1)}
+    if(d.bpcard){big=d.bpcard;draw(1);el.querySelector('[data-bpclose]').focus()}}
+  function open(k){if(el)return;from=document.activeElement;try{if(GX.open)GX.close()}catch(e){}list=innerWidth<900;kind='all';if(k)box=k;el=document.createElement('section');el.id='gxBoxes';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Boxes and cards');
+    ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown','wheel'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();el.querySelector('[data-bpback]').focus()}
+  document.addEventListener('keydown',e=>{if(!el)return;if(e.key!=='Escape'){e.stopPropagation();return}e.stopImmediatePropagation();if(big!=null)shut();else close()},true);
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(C.open||'[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
+  return {open,close,sum,total,isOpen:()=>!!el,on:k=>on(B(k)),missing:()=>C.boxes.filter(b=>!b.say&&total(b.b)!==b.book).map(b=>`${b.n} ${of(b)}`)};
+}
+
+</script>
+<script>
+// ===================== boxpage.js: "Boxes and cards" (shell/gx-boxes.js): every box, its pieces and every card =====================
+// Ids come from the game's own tables, so each count is a real count; book = the printed number (../coverage.json).
+// The switches are the start page's own (xGet, key sf_boxes2). The kit jobs (x5) and the big crowd job (x4) are said as missing.
+const BXP=(()=>{
+  const job=n=>'j:'+n,jobs=b=>XBOX.find(x=>x.id===b).jobs.map(job);
+  const g=(k,l,ids,extra,note)=>({k,l,ids,extra,note});
+  const eq=p=>EQ_IDS.filter(k=>EQUIP[k].pool===p).map(k=>'e:'+k);
+  const base=()=>[g('eq','Gear cards',eq('base')),g('eqy','Yellow-pair gear card',eq('yellow')),g('eqd','Double-number gear cards',eq('double')),
+    g('crew','Crew cards, open box',BASE_CHARS.map(k=>'c:'+k)),g('crew2','Crew cards from a sealed box',Object.keys(CHARS).filter(k=>CHARS[k].newc).map(k=>'c:'+k)),
+    g('con','Restriction cards',CON_IDS.map(k=>'con:'+k)),g('dare','Dare cards',Object.keys(CHALLENGES).map(k=>'dare:'+k)),g('num','Number cards',NUMS.map(n=>'n:'+n)),
+    g('order','Order card',Object.keys(RULE_DOC).filter(k=>k==='gate').map(()=>'order')),g('bk','Bunker card',[BUNKER].map(()=>'bunker')),
+    ...BOXES.map(([a,b,l],i)=>g('j'+i,'Job cards, '+l,Object.keys(MISSIONS).map(Number).filter(n=>n>=a&&n<=b).map(job)))];
+  // the wire tiles, drawn as on the table
+  const COL={b:['#2f86ff','Blue wires','1 to 12, four of each'],r:['#ef3b2d','Red wires','1.5 to 11.5'],y:['#ffc928','Yellow wires','1.1 to 11.1'],e:['#8f5bff','End wires','one sorts as 0, one as 13']};
+  const wire=w=>`<i class="bxw ${w.c}">${w.c==='b'?w.v:w.c==='e'?(w.s?13:0):w.s}</i>`;
+  const tiles=cs=>()=>cs.map(c=>{const l=WIRES.filter(w=>w.c===c);return `<div style="--mc:${COL[c][0]}"><span class="bxbig">${wire(l[0])}</span><span><b>${COL[c][1]}: ${l.length}</b><span>${COL[c][2]}</span><span class="bxws">${l.map(wire).join('')}</span></span></div>`}).join('');
+  const nW=cs=>WIRES.filter(w=>cs.includes(w.c)).length;
+  const box=(b,n,d,k,book,groups,o)=>Object.assign({b,n,d,k,book,groups:()=>groups()},o);
+  const x=id=>XBOX.find(q=>q.id===id);
+  const B=[
+    box('base','The base game','Wires, gear, crew and jobs 1 to 66.',null,129,base,{tilesN:nW(['b','r','y']),tiles:tiles(['b','r','y']),
+      p:`Also in the box: the board with its fuse dial, five wire stands, info, validation, red and yellow markers, the equal and not-equal tags, the robot and hero standees and three rule stickers. The rule book is our own rules pages. The five sound jobs are told in our own words. Unsorted-wire, even/odd, count and oxygen tokens work in the game; their printed number is not known. Five sealed surprise boxes and eight bags are packing only: their cards arrive by job number.`}),
+    box('x1','Marked reds',x('x1').tx,['x1'],1,()=>[g('j','Job cards',jobs('x1'))],{what:'job card',p:'It uses only base box pieces.'}),
+    box('x2','Pencil sheets',x('x2').tx,['x2'],3,()=>[g('j','Job cards',jobs('x2')),g('sh','Pencil sheets',Object.keys(SHEETS).map(k=>'sh:'+k),true,'Our own grids with the printed counts.')],{what:'job cards',p:'The pencil is yours: you tap the boxes on the screen.'}),
+    box('x3','Two hearts',x('x3').tx,['x3'],1,()=>[g('j','Job cards',jobs('x3'))],{what:'job card',p:'Also two heart-shaped position tokens.'}),
+    box('x4','Big crowd job','A print-and-play job for 12 to 30 people.',null,48,()=>[],{say:'missing: 0 of 48 pieces',inL:'missing',inT:'not in the game',
+      p:'Missing: instruction sheets, job cards, value fuse cards, two-value wire cards, a shared dial and markers. It needs several tables and a coordinator; this game seats five.'}),
+    box('x5',x('x5').nm,'Wires stand up; two end wires can join. Its jobs are missing.',['x5'],11,()=>[],{say:`0 of 11 job cards, ${nW(['b','r','y','e'])} of 72 wire tiles`,tilesN:nW(['b','r','y','e']),tiles:tiles(['b','r','y','e']),
+      p:'Missing: the 11 kit job cards are sealed and their rules are not public, so this box is not finished. Its booklet and score sheet go with them (the start page ticks jobs you win), and the page deals, so there are no draw bags. Pick upright wires, end wires or live ends under More on the start page.'})];
+  // ---- one card
+  const face=(cls,h)=>`<span class="bxf ${cls}">${h}</span>`;
+  const pic=id=>typeof SF_ART!=='undefined'&&SF_ART[id]?`<img src="${SF_ART[id]}" alt="">`:'';
+  function card(id){const [t,k]=id.split(':');
+    if(t==='e'){const e=EQUIP[k];return {n:e.n,ty:`Gear card ${e.v==='Y'?'yellow':e.v}: unlocks at ${e.need===4?'four':'two'} of them`,x:e.text,pic:pic(k)}}
+    if(t==='c'){const c=CHARS[k],it=ITEMS[c.item];return {n:c.n,ty:'Crew card'+(c.newc?', from job 31':''),x:c.text,y:[[it.n,it.text]],pic:pic(k)}}
+    if(t==='con'){const c=CONSTRAINTS[k];return {n:c.n,ty:'Restriction card '+k,x:c.text,face:face('con',k)}}
+    if(t==='dare'){const c=CHALLENGES[k];return {n:c.n,ty:'Dare card '+k,x:c.text,face:face('dare',k)}}
+    if(t==='n')return {n:'Number '+k,ty:'Number card',x:'Jobs use it as an order to follow, a called value, a secret prediction or a value that acts as red.',face:face('num',k)};
+    if(id==='order')return {n:RULE_DOC.gate[1],ty:'Order card, two sides: two cuts or four',x:RULE_DOC.gate[2],face:face('order',ico(RULE_DOC.gate[0]))};
+    if(id==='bunker')return {n:'The bunker',ty:'Two-floor map for job 66',x:'Walls block moves. The door and the laser open with their objectives.',y:BUNKER.floors.map(f=>[f.name,[...new Set(Object.values(f.squares))].join(', ')]),
+      face:face('bk',BUNKER.floors.map(f=>`<span>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<i class="${f.squares[r+','+c]?'on':''}"></i>`).join('')).join('')}</span>`).join(''))};
+    if(t==='sh'){const D=SHEETS[k],n={dialGrid:68,leftRight:69,linkMap:70}[k];return {n:MISSIONS[n].nm+' sheet',ty:'Pencil sheet for job '+n,x:MISSIONS[n].text,
+      face:face('sh '+k,D.cells.map(r=>`<b>${r.map(v=>`<i>${v}</i>`).join('')}</b>`).join(''))}}
+    const M=MISSIONS[k],chips=ruleChips(+k);return {n:k+'. '+M.nm,ty:'Job card'+(M.audio||hasRule(+k,'timer')?', timed':''),x:M.text,y:chips.map(c=>[c[1],c[2]]),
+      face:face('job',`<b>${k}</b>${(chips.length?chips:[['check']]).slice(0,3).map(c=>ico(c[0])).join('')}`)}}
+  let was=Object.assign({},xGet());
+  return GXBOX({boxes:B,card,tilesL:'Wires',get:k=>xOn(k),put:(k,v)=>{const o=xGet();if(!v)delete o[k];else if(!o[k])o[k]=1},
+    save:()=>{lsSet(X_KEY,xGet());const fresh=XBOX.filter(b=>b.jobs&&xOn(b.id)&&!was[b.id]);if(fresh.length===1&&UI.setup)UI.setup.job=fresh[0].jobs[0];was=Object.assign({},xGet());if(UI.setup)fixSetup()},
+    title:()=>!$('#start').hidden,render:()=>{if(!$('#start').hidden)renderStart()},play:()=>{const b=$('#start [data-a="start"]');if(b)b.click()}})})();
 
 </script>
 <script>
@@ -9573,6 +9738,7 @@ function renderStart(){const s=UI.setup,n=s.job,M=MISSIONS[n],c=jobProg();const 
    <button class="big go" data-a="start">${ico('play')}${onl?'Start online ('+nOnl+')':nh===0?'Watch':'Play'}</button>${xTitle()}
    <div class="st-pair"><button class="btn wide" data-a="story">${ico('map')}Journey<small>${esc(campLine())}</small><span class="cast" aria-hidden="true"><i class="c-brix"></i><i class="c-quill"></i><i class="c-mole"></i></span></button>
    <button class="btn wide" data-a="offeryes">${ico('book')}Learn to play<small>10 short lessons</small></button>
+   <button class="btn wide" data-a="boxes">${ico('cards')}Boxes and cards<small>${esc(BXP.sum())}</small></button>
    ${saved?`<button class="btn wide" data-a="resume">${ico('fwd')}Continue<small>Job ${saved.G.mission}</small></button>`:''}</div>
    <details class="more"${more?' open data-full="1"':''}><summary>More: seats, online play, all jobs <span aria-hidden="true">▾</span></summary>${more?`
     <div class="seg"><button class="btn small${seatMode(s)==='solo'?' on':''}" data-a="preset" data-v="solo">${ico('user')}Solo</button><button class="btn small${seatMode(s)==='hot'?' on':''}" data-a="preset" data-v="hot">${ico('four')}One phone</button><button class="btn small${seatMode(s)==='watch'?' on':''}" data-a="preset" data-v="watch">${ico('eye')}Watch</button></div>
@@ -10015,7 +10181,7 @@ const PAGES=[
   ['line','<b>Timed jobs:</b> Pause stops the clock and the crew.'],
   ['line','Keys: Esc closes, F9 shows speed.']]},
  {id:'about',title:'About this version',blocks:[
-  ['line','All 66 jobs and every card of the box are in. Names, pictures and story are ours. Extra boxes: More, on the start page.'],
+  ['line','All 66 jobs and every card of the box are in. Names, pictures and story are ours. Extra boxes: Boxes and cards, on the start page.'],
   ['line','House rule: four full rounds without progress end the job.'],
   ['line','<b>Journey:</b> at most stops everyone shows extra wires before the start, and the fuse may be longer. The stop card says so. At stop 10 you are never the stranger.'],
   ['line','Quick jobs use the printed rule: one wire each.']]}];
@@ -10065,7 +10231,7 @@ GXR.init({key:'short-fuse',title:'How to play',pages:PAGES,drawer:'rulesd',onClo
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '17aa61a5ed0c036c6cf378226d07defa', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'de68d15d63d5ed7e712031dd6553d415', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

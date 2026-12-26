@@ -5,6 +5,7 @@
 "axe_pages": [
 "menu-phone.json",
 "tt-board-phone.json",
+"tt-boxes-phone.json",
 "tt-hud-phone.json",
 "tt-journey-phone.json",
 "tt-result-phone.json",
