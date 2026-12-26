@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-26",
+  "game": "hollowbough",
+  "title": "The river and the jubilee, as printed",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing",
+   "Two boxes with the printed content are on: The River Deep and The Jubilee",
+   "The Station Yard, The Mountain Trail and Deep in the Mist can be switched on; what is missing is named",
+   "Cards we made up ourselves start off",
+   "On the phone no place or card text is cut off any more"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "wildhaven",
   "title": "Extras as printed",
   "items": [
@@ -182,16 +196,6 @@
  {
   "date": "2026-12-26",
   "game": "kaiten-kitchen",
-  "title": "Boxes and cards",
-  "items": [
-   "See every card and piece, box by box",
-   "Each box shows how many it has and what is missing"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-26",
-  "game": "hollowbough",
   "title": "Boxes and cards",
   "items": [
    "See every card and piece, box by box",

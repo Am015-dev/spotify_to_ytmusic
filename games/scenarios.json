@@ -1443,6 +1443,14 @@
    "mut": 0
   },
   {
+   "id": "hb-yard",
+   "name": "Station Yard box",
+   "ask": "Are the station cards and the guest question clear?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "hb-boxes",
    "name": "Boxes and cards",
    "ask": "Every box counted, every card shown?",
@@ -1454,6 +1462,14 @@
    "id": "ui-log",
    "name": "UI bar: diary panel",
    "ask": "Is the diary panel readable?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
+   "id": "hb-mist",
+   "name": "Mist box: my legends",
+   "ask": "Are the legends readable and the playable one glowing?",
    "sizes": "all",
    "group": "UI",
    "mut": 0
