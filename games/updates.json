@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-26",
+  "game": "wildhaven",
+  "title": "Extras as printed",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing",
+   "Two extra maps, two extra cards and a new building, each doing what the printed one does",
+   "Cards we made up ourselves have their own switch and start off"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "doorkick-dungeon",
   "title": "Songs and Small Folk, as printed",
   "items": [
@@ -52,16 +64,6 @@
   "items": [
    "One whole game in 4 stages, every rule when it first matters",
    "Bram takes it easy; then the full game with all boxes",
-   "See every card and piece, box by box",
-   "Each box shows how many it has and what is missing"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-26",
-  "game": "wildhaven",
-  "title": "Boxes and cards",
-  "items": [
    "See every card and piece, box by box",
    "Each box shows how many it has and what is missing"
   ],
