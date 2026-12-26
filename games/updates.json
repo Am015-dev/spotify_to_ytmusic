@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-26",
+  "game": "crown-city-smash",
+  "title": "Every power card as printed",
+  "items": [
+   "Choose the base box and 12 expansions",
+   "See every card, box by box, with the count",
+   "The secret powers of five monsters now do exactly what the printed cards do",
+   "All 20 sides of the menace tiles are the printed ones",
+   "Nothing made up is left: the mask box waits until its printed cards are found"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "hollowbough",
   "title": "Only printed boxes",
   "items": [
@@ -326,16 +339,6 @@
   "items": [
    "Choose the base box and 25 expansions",
    "See every pilot, upgrade and damage card, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-26",
-  "game": "crown-city-smash",
-  "title": "Boxes and cards",
-  "items": [
-   "Choose the base box and 12 expansions",
-   "See every card, box by box, with the count"
   ],
   "check": ""
  },
