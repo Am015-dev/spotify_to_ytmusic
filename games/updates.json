@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-26",
+  "game": "perch-and-plume",
+  "title": "Boxes and cards",
+  "items": [
+   "Choose the base box and 5 expansions",
+   "See every bird, bonus card and goal, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "ochre-horizon",
   "title": "A sci-fi look",
   "items": [
