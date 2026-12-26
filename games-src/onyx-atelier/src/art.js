@@ -98,7 +98,7 @@ var OART = (function () {
   function gm(c, cls) { return (c === 'v' && pic('token-glass', 40, 40, 'gm ' + (cls || ''))) || use('gm-' + c, 'gm ' + (cls || '')); }
   function work(s, n, col) { return pic(s.k === 'dye' ? 'dye-' + DYE[s.a] : WORK[s.k], 60, 40, 'art', 'slice') || ware(n, col); }
   function icon(id, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
-  function patron(i) { var b = false; try { b = i < 4 && localStorage.getItem('oa_pats') === '2'; } catch (e) { } var own = pic('patron-' + (i >= 4 ? PATS2[i - 4] : b ? PATS1[i] : 'none'), 48, 48); if (own) return own; return '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#patron' + (b ? 'B' : '') + i + '"/></svg>'; }
+  function patron(i, set) { var b = false; try { b = i < 4 && (set ? set === 2 : localStorage.getItem('oa_pats') === '2'); } catch (e) { } var own = pic('patron-' + (i >= 4 ? PATS2[i - 4] : b ? PATS1[i] : 'none'), 48, 48); if (own) return own; return '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#patron' + (b ? 'B' : '') + i + '"/></svg>'; }
   // four settings, so that neighbouring cards of one tier and colour are not the same drawing
   var SET = ['', '<circle cx="9" cy="28" r="4.5" fill="currentColor" stroke="#a5741a" stroke-width="1.6"/><circle cx="51" cy="28" r="4.5" fill="currentColor" stroke="#a5741a" stroke-width="1.6"/>',
     '<g stroke="#c99a2e" stroke-width="1.8" stroke-linecap="round"><path d="M6 8l7 5M54 8l-7 5M3 21h9M57 21h-9M7 34l7-4M53 34l-7-4"/></g>',

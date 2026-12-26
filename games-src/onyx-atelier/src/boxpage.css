@@ -1,0 +1,5 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:var(--paper);--bx-ink:var(--ink);--bx-soft:var(--mute);--bx-line:var(--wood2);--bx-rule:var(--paper2);--bx-sheet:var(--card);--bx-off:var(--paper2);--bx-hover:#ffefc4;--bx-acc:var(--brass);--bx-accink:var(--ink);--bx-link:var(--riv);--bx-pic:var(--baize);--bx-font:var(--body)}
+#gxBoxes .bpp{--cw:104px;--ch:136px}#gxBoxes .bpp .card{--ww:104px;text-align:left}#gxBoxes .bpbig .bpp{--cw:150px;--ch:196px}#gxBoxes .bpbig .bpp .card{--ww:150px}
+#gxBoxes .bpp:not(.bpf)>svg{width:auto;height:86%;aspect-ratio:1}
+@media (max-width:899px){#gxBoxes .bpc .bpp{--cw:100px;--ch:132px}#gxBoxes .bpc .bpp .card{--ww:100px}}
