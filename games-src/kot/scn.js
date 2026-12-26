@@ -273,4 +273,14 @@
       { kind: 'fn', name: 'nobody starts ahead', fn: function () { return G.pl.every(function (p) { return p.hp === 10 && p.vp === 0 && p.en === 0; }) || JSON.stringify(G.pl.map(function (p) { return [p.hp, p.vp, p.en]; })); } }
     ]
   });
+  GXS.add({
+    id: 'cc-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: booted, group: 'Story',
+    setup: function () { setExtras(true); BXP.open(); return GXS.wait(function () { return document.querySelector('#ccBoxes'); }, 4000); },
+    checks: [
+      { kind: 'fn', name: 'every box holds as many cards as the published one', fn: function () { var bad = Object.keys(BXP.BOOK).filter(function (k) { return BXP.total(k) !== BXP.BOOK[k]; }); return !bad.length || bad.map(function (k) { return k + ' ' + BXP.total(k) + ' of ' + BXP.BOOK[k]; }).join(', '); } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="evo"]', name: 'leave one expansion out, with its monsters', state: function () { return !!UI.evo || !!UI.ex.m2; }, expect: function (a, b) { return (a && !b) || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="evo"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard^="1"],.bpcards [data-bpcard^="3"]').length; }, expect: function (a, b) { return b >= 16 || b + ' cards shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }
+    ]
+  });
 })();
