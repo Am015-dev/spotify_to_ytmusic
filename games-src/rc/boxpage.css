@@ -1,0 +1,6 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of the island */
+#gxBoxes{--bx-bg:#f6ead0;--bx-ink:#2f2419;--bx-soft:#5c4a35;--bx-line:#5a4320;--bx-rule:#e0cfa9;--bx-sheet:#fffaf0;--bx-off:#ecdfc0;--bx-hover:#fdeec2;--bx-acc:#f0c15a;--bx-accink:#2f2419;--bx-link:#8c3a1c;--bx-head:#17383c;--bx-headink:#f6ecd6;--bx-pic:#cfe3d6;--bx-font:Georgia,serif;user-select:text}
+#gxBoxes .bpp{position:relative}
+#gxBoxes .bpp>:is(img,svg){position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none;max-height:none;object-fit:contain}
+#gxBoxes .bpt span b{font-size:inherit;line-height:inherit}
+#gxBoxes .bpin,#gxBoxes .bps,#gxBoxes .bpt em,#gxBoxes .bpx{font-size:16px}
