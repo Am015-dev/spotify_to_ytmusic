@@ -63,7 +63,7 @@
     var maps = seatMaps(G, o), xt = V.boxPool(box);
     var all = shuffle(G, V.pool().concat(xt)); Object.keys(V.COLNAME).forEach(function (c) { G.bag[c] = all.filter(function (x) { return !x.b && x.t === c; }); }); G.bagB = shuffle(G, all.filter(function (x) { return x.b; }));   /* black-backed tiles feed only the back lane */
     if (R.lore) [G.bag.know, G.bagB].forEach(function (b) { var known = function (x) { return x.t !== 'know' || R.lore.indexOf(x.k) >= 0; }; b.splice.apply(b, [0, b.length].concat(b.filter(function (x) { return !known(x); }), b.filter(known))); });   /* dealt from the end: the lore of later stops lies at the bottom */
-    for (var g = 1; g <= 6; g++) for (var k = 0; k < 7; k++) G.gbag.push(g);
+    for (var g = 1; g <= 6; g++) for (var k = 0; k < V.CRATES; k++) G.gbag.push(g);
     shuffle(G, G.gbag);
     var first = []; for (i = 0; i < n; i++) first.push(i); shuffle(G, first);
     for (i = 0; i < n; i++) {
@@ -133,7 +133,7 @@
   function dealCrests(G) { var L = []; for (var i = 1; i <= 18; i++) if (!(i === 2 && G.box.x14)) L.push(i); shuffle(G, L); G.crests = {}; V.CRESTSON(G.n).forEach(function (k, d) { G.crests[d + 1] = L.splice(0, k); }); G.P.forEach(function (p) { p.cr = {}; }); }
   function dealOrchard(G) {
     var f = shuffle(G, [0, 1, 2, 3, 4, 5]), out = G.box.x13o ? f.slice(0, G.n <= 2 ? 2 : G.n === 3 ? 1 : 0) : []; G.fruitOut = out; G.obag = shuffle(G, V.treePool(out));
-    G.opool = {}; f.forEach(function (x) { if (out.indexOf(x) < 0) G.opool[x] = 4; }); var set = shuffle(G, Object.keys(G.opool).map(Number));
+    G.opool = {}; f.forEach(function (x) { if (out.indexOf(x) < 0) G.opool[x] = V.FRUITBONUS; }); var set = shuffle(G, Object.keys(G.opool).map(Number));
     G.P.forEach(function (p) { if (p.stew) { p.trees = 0; return; } p.tr = {}; p.tsp = {}; p.tl = {}; var b = set.pop(); G.opool[b]--; p.tb = [b]; });
   }
   V.rowNums = function (G, k) { return G.orow.length === 6 ? [k + 1] : [2 * k + 1, 2 * k + 2]; };

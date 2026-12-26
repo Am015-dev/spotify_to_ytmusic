@@ -1,0 +1,14 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#f4ecd8;--bx-ink:#2a2014;--bx-soft:#5d4c36;--bx-line:#4a3720;--bx-rule:#e0cfa8;--bx-sheet:#fffaf0;--bx-off:#e9dcbc;--bx-hover:#fbe9b4;--bx-acc:#d9a21b;--bx-accink:#2a2014;--bx-link:#8a2a1e;--bx-head:#2f5d3a;--bx-headink:#fffaf0;--bx-pic:#dfe6c4;--bx-font:inherit}
+#gxBoxes .bpp{container-type:size;padding:6px;box-sizing:border-box}
+#gxBoxes .vbhx{display:flex;align-items:center;justify-content:center;flex:0 1 auto;width:44px;height:50px;background-size:cover;background-position:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);color:#fff;font-weight:800;font-size:20px;text-shadow:0 1px 2px #000}
+#gxBoxes .vbtile{height:88cqh;width:76cqh;max-width:90cqw;max-height:104cqw}
+#gxBoxes .vbsq{clip-path:none;background-size:contain;background-repeat:no-repeat;width:min(70cqh,42cqw);height:min(70cqh,42cqw);border-radius:50%}
+.vbrow{display:flex;align-items:center;justify-content:center;gap:3px;max-width:100%;flex-wrap:wrap}
+#gxBoxes .vbrow .vbhx:not(.vbsq){width:min(30px,18cqw);height:min(35px,21cqw)}
+.vbroad{display:grid;justify-items:center;gap:2px;font-size:18px}.vbroad .gpic{width:30px;height:30px}
+.vbnum{font-weight:800;font-size:28px}
+.vbfig{display:block;height:88cqh;aspect-ratio:40/46;max-width:90cqw}#gxBoxes .vbfig svg{width:100%;height:100%;fill:var(--fig,#8a8577);stroke:#2a2014}#gxBoxes .vbfig .d{fill:#2a2014}#gxBoxes .vbfig .s{fill:#e8c9a0}#gxBoxes .vbfig .l{fill:none;stroke:#fffaf0;stroke-width:1.5}#gxBoxes .vbfig .b{fill:rgba(0,0,0,.2);stroke:none}
+.vbboard{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:70cqw;max-height:90cqh;padding:5px;border:4px solid;border-radius:8px;background:#8fbf5a}.vbboard i{background:#f4ecd8;border-radius:4px;text-align:center;font-size:16px;font-style:normal}
+.vbsheet{display:grid;gap:6px;align-content:center;width:52cqh;height:84cqh;max-width:80cqw;padding:8px;box-sizing:border-box;background:#fffaf0;border:2px solid #4a3720}.vbsheet i{height:3px;background:#4a3720}
+#start .tcard .tpair{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}

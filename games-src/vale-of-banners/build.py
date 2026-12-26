@@ -18,8 +18,9 @@ SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js
        'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'boxes.js': os.path.join(S, 'boxes.js'), 'engine.js': os.path.join(S, 'engine.js'), 'steward.js': os.path.join(S, 'steward.js'), 'ai.js': os.path.join(S, 'ai.js'), 'plan.js': os.path.join(S, 'plan.js'),
        'art.js': os.path.join(S, 'art.js'), 'story.js': os.path.join(S, 'story.js'), 'feel.js': os.path.join(S, 'feel.js'), 'first.js': os.path.join(S, 'first.js'), 'box-ui.js': os.path.join(S, 'box-ui.js'), 'figures.js': os.path.join(S, 'figures.js'), 'ui.js': os.path.join(S, 'ui.js'),
        'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
-       'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
-css = rd(SH('shell.css')) + '\n' + rd(SH('gx-kit.css')) + '\n' + rd(SH('gx-campaign.css')) + '\n' + rd(SH('gx-journey.css')) + '\n' + rd(SH('gx-story.css')) + '\n' + rd(os.path.join(S, 'journey.css')) + '\n' + rd(SH('gx-help.css')) + '\n' + rd(SH('gx-tutor.css')) + '\n' + rd(SH('gx-scenario-tutor.css')) + '\n' + rd(SH('gx-rules.css'))
+       'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js'),
+       'gx-boxes.js': SH('gx-boxes.js'), 'boxpage.js': os.path.join(S, 'boxpage.js')}
+css = rd(SH('shell.css')) + '\n' + rd(SH('gx-kit.css')) + '\n' + rd(SH('gx-campaign.css')) + '\n' + rd(SH('gx-journey.css')) + '\n' + rd(SH('gx-story.css')) + '\n' + rd(os.path.join(S, 'journey.css')) + '\n' + rd(SH('gx-help.css')) + '\n' + rd(SH('gx-tutor.css')) + '\n' + rd(SH('gx-scenario-tutor.css')) + '\n' + rd(SH('gx-rules.css')) + '\n' + rd(SH('gx-boxes.css')) + '\n' + rd(os.path.join(S, 'boxpage.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css).replace('/*TABLE_CSS*/', rd(os.path.join(S, 'table.css')))
 body = rd(os.path.join(S, 'body.html')); js = lambda p: json.dumps(json.load(open(p, encoding='utf-8')), separators=(',', ':'), ensure_ascii=False)
 for f, p in SRC.items():

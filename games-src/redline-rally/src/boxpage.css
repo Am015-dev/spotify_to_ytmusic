@@ -1,0 +1,6 @@
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-font:var(--face);--bx-bg:#fff6e2;--bx-ink:#2a2140;--bx-soft:#5a4a66;--bx-line:#2a2140;--bx-rule:#e3cda2;--bx-sheet:#fffaf0;--bx-off:#f1e2bd;--bx-hover:#fdeec2;--bx-acc:#ffd35a;--bx-accink:#2a2140;--bx-link:#c9301c;--bx-head:#2a2140;--bx-headink:#fff6e2;--bx-pic:#8fc7c0;user-select:text;-webkit-user-select:text}
+#gxBoxes .cd{--cw:66px;--ch:90px}#gxBoxes .bpcd{display:flex;gap:4px}#gxBoxes .bpcd .cd{--cw:30px;--ch:41px}#gxBoxes .bpcd .cd small{display:none}
+#gxBoxes .bpp svg:not(.pc){width:100%;height:100%}#gxBoxes .bpp .pc{width:100%;height:100%}
+#gxBoxes .bprv{display:flex;flex-wrap:wrap;gap:4px 12px}#gxBoxes .bprv span{white-space:nowrap}
+#gxBoxes .abcard p{color:#fff6e2}#gxBoxes .abcard b{color:#fff6e2}#gxBoxes .abcard{flex-wrap:wrap}#gxBoxes .abcard>div{min-width:150px}

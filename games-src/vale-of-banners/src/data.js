@@ -22,6 +22,8 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
   V.COLNAME = { castle: 'Keep', mine: 'Mine', know: 'Lore', bld: 'Building', pas: 'Pasture', ship: 'Barge' };
   V.COLHEX = { castle: '#2f5d3a', mine: '#7b7f86', know: '#e3c64a', bld: '#c9a273', pas: '#8fbf5a', ship: '#4f86c6' };
   V.REGION_PTS = [0, 1, 3, 6, 10, 15, 21, 28, 36];
+  V.CRATES = 7;   /* crates of each of the six goods */
+  V.FRUITBONUS = 4;   /* bonus tiles of each fruit */
   V.PHASE_BONUS = [10, 8, 6, 4, 2];
   V.COLOUR_BONUS = { 2: [5, 2], 3: [6, 3, 0], 4: [7, 4, 0, 0] };
   V.PHASES = ['Spring', 'Summer', 'Harvest', 'Autumn', 'Frost'];

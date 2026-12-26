@@ -833,7 +833,7 @@ function showTitle() {
   c.appendChild(h('button.btn' + (known ? '.big' : '.sec'), { type: 'button', id: 'quickB', 'data-a': 'start', html: 'Play the full game<small>' + boxLine() + '</small>', onclick: showSetup }));
   if (hasSave()) c.appendChild(h('button.btn.alt', { type: 'button', id: 'resumeB', text: 'Continue saved game', onclick: resume }));
   c.appendChild(h('button.btn.alt', { type: 'button', id: 'storyB', html: 'Journey<small>' + VBJ.line() + '</small>', onclick: VBJ.open }));
-  c.appendChild(h('button.btn.alt', { type: 'button', id: 'howB', text: 'Rules', onclick: function () { GX.show('rulesd'); } }));
+  c.appendChild(h('div.tpair', {}, [h('button.btn.alt', { type: 'button', id: 'howB', text: 'Rules', onclick: function () { GX.show('rulesd'); } }), h('button.btn.alt', { type: 'button', id: 'boxesB', 'data-a': 'boxes', text: 'Boxes and cards' })]));
   st.appendChild(c); try { artApply(st); } catch (e) { } musSync();
 }
 function showSetup() {
@@ -908,7 +908,7 @@ function drawers() {
   try {
     GX.settings({
       id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Lessons', function () { GX.close(); lessonsOpen(); }],
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Lessons', function () { GX.close(); lessonsOpen(); }], ['Boxes and cards', function () { GX.close(); BXP.open(); }],
         ['New game', function () { GX.close(); if (UI.camp && GXC.active()) startGame(Object.assign({}, UI.lastOpts)); else if (UI.first) FG.start(); else startGame(Object.assign({}, UI.lastOpts)); }, !!(G && !G.over)],
         ['Leave', function () { GX.close(); showTitle(); }]]; },
       sound: function (S) {

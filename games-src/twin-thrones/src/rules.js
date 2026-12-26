@@ -113,7 +113,7 @@
         ['line', '<b>First game:</b> a whole game, explained as you play.'],
         ['line', '<b>Journey:</b> our story, stop by stop.'],
         ['line', '<b>Two players:</b> on one screen. <b>Watch:</b> two computers play. <b>Play alone:</b> against a paper leader, very hard.'],
-        ['line', '<b>Extras</b> on the title: every add-on box has its own switch. A change counts from the next game.'],
+        ['line', '<b>Boxes and cards</b> on the title: every add-on box has its own switch. A change counts from the next game.'],
         ['line', '<b>Practise one rule</b> is in the Menu and on the title.']] },
       list('tokens', 'Progress tokens', tx, 0, 5), list('tokens2', 'More progress tokens', tx, 5, 10), list('tokens3', 'Tokens of the extras', tx, 10, 15),
       list('wonders', 'Wonders 1', wx, 0, 4), list('wonders2', 'Wonders 2', wx, 4, 8), list('wonders3', 'Wonders 3', wx, 8, 12), list('wonders4', 'Wonders of the extras 1', wx, 12, 15), list('wonders5', 'Wonders of the extras 2', wx, 15, 18),

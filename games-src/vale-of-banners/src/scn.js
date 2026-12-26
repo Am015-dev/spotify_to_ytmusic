@@ -41,6 +41,12 @@
     setup: function () { begin({ seed: 3 }); UI.forceEnd(); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [{ kind: 'visible', sel: '#again', name: 'Play again' }, { kind: 'visible', sel: '#rs .hbig', name: 'big score' }, { kind: 'visible', sel: '#rs .hl li', name: 'a highlight' }, { kind: 'visible', sel: '#rs details summary', name: 'Details toggle' }, { kind: 'visible', sel: '#titleB', name: 'Menu' }]
   });
+  GXS.add({ id: 'vb-boxes', name: 'Boxes and cards', ask: 'Can you see every box and its pieces?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
+    setup: function () { showTitle(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
+    checks: [{ kind: 'fn', name: 'only the castle figures are short', fn: function () { var m = BXP.missing().join(', '); return m === 'Third-collection extras 10 of 22 pieces' || m || 'no gap reported'; } },
+      { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one add-on out', state: function () { return !!BOXSET.x2; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
+      { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see the base box', state: function () { return [].reduce.call(document.querySelectorAll('.bpcards [data-bpcard]'), function (s, c) { var x = c.querySelector('.bpx'); return s + (x ? parseInt(x.textContent, 10) : 1); }, 0); }, expect: function (a, b) { return b === 228 || b + ' pieces shown'; } },
+      { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
   GXS.add({
     id: 'vb-x8', name: 'Add-on: a crate hits its road space', ask: 'Sell the crates: one pays a reward', seed: 4, when: booted,
     setup: function () { begin({ seed: 4, box: { x8: 1 } }); var p = G.P[0]; G.order = [0, 1]; G.ti = 0; p.road = [1, 5, 0, 2, 3]; p.goods = { 6: 2 }; p.dice = [6, 1]; p.used = [false, false]; render(); return new Promise(function (r) { setTimeout(r, 300); }); },
