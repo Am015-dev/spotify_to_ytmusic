@@ -1096,6 +1096,15 @@ html.wm-placing #acts:has(.wpick){grid-template:minmax(0,1fr) auto/minmax(0,1fr)
 @media (max-width:999px) and (orientation:portrait){html.wm-placing #acts:not(:has(.wpick)){grid-template:auto minmax(0,1fr)/minmax(0,1fr)}#acts:not(:has(.wpick)) .btns{grid-area:1/1}#acts:not(:has(.wpick)) :is(.held,.rots){grid-area:2/1}}
 @media (min-width:1000px){#trow{position:relative}#line,#line.xn{padding:0 250px;text-align:center}#line.xn .xr{position:absolute;right:8px;margin:0}#tside{position:absolute;right:6px}
   html.wm-placing #acts:not(:has(.wpick)){grid-template:minmax(0,1fr)/1fr auto 1fr}#acts:not(:has(.wpick)) .btns{grid-area:1/2;align-self:start}#acts:not(:has(.wpick)) .rots{grid-area:1/3;justify-self:end}}
+/* ===== the staged first game (first.js): one strip over the one line, always the same height, so nothing jumps ===== */
+#fgt{display:flex;align-items:center;gap:12px;box-sizing:border-box;height:58px;margin:0 0 6px;padding:6px 14px;border-radius:12px;background:#234f3a;color:#fff;font-size:17px;line-height:1.2}#fgt[hidden]{display:none}#fgt b{font-weight:700}
+.fgs{display:grid;grid-template-columns:repeat(2,10px);gap:4px;flex:none}.fgs i{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid #9fcbb0}.fgs i.on{background:#ffd45c;border-color:#ffd45c}
+.wm-first .tsug{outline:4px solid #ffc42e!important;outline-offset:2px;border-radius:12px;animation:fgr 1s infinite alternate}@keyframes fgr{to{outline-color:#fff3c4;outline-offset:5px}}
+.wm-first #map .tsug{outline:none!important;animation:none}
+.fgc .fgk{color:#2f6b4c;font-size:15px}.fgc .g1 span{font-weight:500}.fgc p{line-height:1.3}.fgb{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.fgb button{margin:0;width:auto}.gcard .fgp{font-weight:500}
+@media (min-width:1000px){#fgt{height:46px;justify-content:center;font-size:19px}.fgs{grid-template-columns:repeat(4,10px)}}
+@media (orientation:landscape) and (max-height:520px){#fgt{height:40px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.wm-first .tsug{animation:none}}
 
 /* The journey (campaign.js, place.js) in the colours of the wooden table. The map, the cards and the road themselves: shell/gx-journey.css */
 .gxc.gxj-on{--gxj-card:#fffaf0;--gxj-ink:#33261a;--gxj-dim:#6b5844;--gxj-line:#e2d2b2;--gxj-go:#a83a2a;--gxj-road:#c79d63;--gxj-road-edge:#8f6a3c;--gxj-walk:#fff0c4;--gxj-walk-edge:#a87a3e;--gxj-ahead:#fff6e2;--gxj-next:#c8452e;--gxj-done:#4f8f4a;--gxj-head:#5b3a26;font-family:inherit}
@@ -1837,6 +1846,17 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     setup: function () { begin({ np: 3, humans: 1, ai: 'normal', seed: 3 }); WM.forceEnd(G); step(); return wait(600); },
     checks: [{ kind: 'visible', sel: '#againB', name: 'Play again' }, { kind: 'fn', name: 'score table sits behind Details (closed)', fn: function () { var d = document.querySelector('#rs .rdet'); return !!(d && !d.open && d.querySelector('.st')) || 'details missing or open'; } },
       { kind: 'eq', name: 'your total', a: function () { var r = document.querySelectorAll('#rs .st .tot td b'); return +r[0].textContent; }, b: function () { return G.res[0].total; } }]
+  });
+  GXS.add({
+    id: 'wm-first', name: 'First game: a whole game in four stages', ask: 'Do I know what to do and why?', seed: 3, when: function () { return booted() && typeof fgStart === 'function'; },
+    setup: function () { try { GXH.setEnabled(false); } catch (e) { } UI.fast = true; window.ANIM = false; AIDELAY = 30; fgStart(); return wait(400); },
+    checks: [
+      { kind: 'text', sel: '#fgt', re: /take one column/, name: 'the first rule' },
+      { kind: 'visible', sel: '#fgt', name: 'the strip' },
+      { kind: 'play', name: 'four turns bring stage 2 with the five animals', snap: function () { return UI.cfg.fg.st; },
+        steps: [{ sel: function () { var n = 0; while (G.seats[0].done < 4 && n++ < 80) WM.apply(G, WM.AI.choose(G, G.cur ? 'gentle' : 'easy')); while (G.cur !== 0 && n++ < 99) WM.apply(G, WM.AI.choose(G, 'gentle')); step(); return document.querySelector('#goalGo'); }, after: 400 }],
+        verify: function (a, b) { return a === 1 && b === 2 || 'stage ' + a + ' -> ' + b; } }
+    ]
   });
 })();
 
@@ -5806,6 +5826,7 @@ function tileSvg(tile, x, y, s, rot, opt) {
 function seatHuman(i) { return G && !G.seats[i].ai; }
 function meSeat() { if (!G) return 0; if (UI.humans > 1) return seatHuman(G.cur) ? G.cur : UI.lastHuman || 0; return 0; }
 function newGame(cfg) {
+  if (cfg && cfg.fg && cfg.seed == null) return fgStart();   // the first game again
   UI.rivLay = null; UI.aiHold = null; UI.aiRun = false; UI.aiSkip = false; UI.aiKey = null; UI.side = null; UI.turn0 = null; UI.showAI = null; UI.ring = null; UI.rivPick = null; UI.pans = {}; UI.whyA = null; UI.rec = UI.last = UI.replay = null;
   cfg = Object.assign({ np: 2, ai: 'gentle', humans: 1, seed: null, turns: 20 }, cfg || {});
   var ai = [], names = [];
@@ -5815,7 +5836,7 @@ function newGame(cfg) {
   UI.aiHold = null; UI.aiRun = false; UI.cfg = cfg; UI.humans = cfg.humans; UI.view = 0; UI.lastHuman = 0; UI.ghost = null; UI.free = null; UI.wipe = null; UI.undo = null; UI.lit = null; UI.userPan = 0; UI.passed = -1;
   $('#start').hidden = true; document.documentElement.classList.remove('wm-title'); $('#rs').hidden = true; try { GX.close(); } catch (e) { }
   fitView(true); render(); step(); save(); musicSync(); goalShow();
-  var q = window.CAMPAIGN && CAMPAIGN.quick; if (q && q.intro && UI.mode === 'quick' && !UI.fast && !G.way) setTimeout(function () { toast(q.intro[Math.floor(Math.random() * q.intro.length)], 2600); }, 500);   // one-line flavour (text in campaign.json)
+  var q = window.CAMPAIGN && CAMPAIGN.quick; if (q && q.intro && UI.mode === 'quick' && !cfg.fg && !UI.fast && !G.way) setTimeout(function () { toast(q.intro[Math.floor(Math.random() * q.intro.length)], 2600); }, 500);   // one-line flavour (text in campaign.json)
   return G;
 }
 function quickLine() { var q = window.CAMPAIGN && CAMPAIGN.quick; if (!q || UI.mode !== 'quick' || !G) return ''; var t = G.solo ? q.solo : G.winner === -2 ? q.tie : G.winner === 0 ? q.win : q.lose; return t ? '<p class="qline">' + esc(t) + '</p>' : ''; }
@@ -5827,11 +5848,12 @@ function step() {
   clearTimeout(UI.aiT);
   if (!G) return;
   if (G.over) { render(); setTimeout(showResult, ANIM ? 450 : 50); return; }
+  if (G.seats[G.cur].ai && fg()) G.tutRival = G.seats[G.cur].done % 3 !== 2;   // first game: on two turns of three Bram takes the weakest pair (measured: random taps lose 16 of 16, a thinking player wins)
   if (G.seats[G.cur].ai) { UI.aiT = setTimeout(aiStep, UI.fast ? 30 : G.seats[G.cur].done >= G.turns - 1 ? 200 : AIDELAY); return; }
   if (UI.humans > 1 && UI.passed !== G.cur && (G.stage === 'pick' || G.stage === 'key' || G.hold && G.hold.first)) { showPass(); return; }
   UI.lastHuman = G.viewer = G.cur; if (UI.view !== G.cur) { UI.view = G.cur; fitView(false, true); }
   if (G.stage === 'key' && G.keys.length === 1) WM.apply(G, { t: 'key', i: 0 });   // the last keystone is no choice
-  render(); if (G.hold && G.hold.first || G.stage === 'pick' || G.stage === 'key' || G.stage === 'row') fitView(); if (typeof tutFix === 'function') tutFix();   // a new frame, if the valley needs one, only between turns
+  render(); if (G.hold && G.hold.first || G.stage === 'pick' || G.stage === 'key' || G.stage === 'row') fitView(); fgStage(); if (typeof tutFix === 'function') tutFix();   // a new frame, if the valley needs one, only between turns
   autoTok();
 }
 function autoTok() {   // no legal tile at all: the animal must go back (the only forced case)
@@ -6299,6 +6321,7 @@ function render() {
   if (window.GXH && GXH.phase) try { GXH.phase($('#goal') && !$('#goal').hidden || window.GXT && GXT.running() || UI.mode === 'quick' || UI.mode === 'coach' ? null : myTurn() ? (G.stage === 'pick' && G.seats[G.cur].acorns > 0 && !UI.prefs.seenAcorn ? 'acorn' : G.stage) : null); } catch (e) { }
   artApply();
   if (typeof coachCheck === 'function') coachCheck();
+  fgRender();
 }
 UI.redraw = function () { if (G) render(); };
 // the cells the rival changed: during their turn, and afterwards until my move
@@ -6441,6 +6464,7 @@ function showResult() {
   rs.innerHTML = '<div class="rbox" data-art="' + (good ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + (sg ? scenHTML(sg) : '') + marginLine(sc) + standHTML(sc, me) + tickHTML() + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : (pass && G.scen < 35 && G.scen !== 15 ? '<button type="button" class="big" id="nextB">Next scenario</button>' : '') + '<button type="button" class="' + (pass && G.scen < 35 && G.scen !== 15 ? 'ab' : 'big') + '" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
   try { if (!camp && window.GNS && GNS.result) GNS.result({ game: 'wildmark', mode: UI.mode === 'tutorial' || UI.mode === 'coach' ? 'tutorial' : G.solo ? 'solo' : 'vs', seats: G.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai || undefined }; }), winner: G.winner, scores: sc.map(function (x) { return x.total; }), turns: G.turns }); } catch (e) { }
   if (typeof coachEnd === 'function') coachEnd();
+  fgEnd();
 }
 // ---------------------------------------------------------------- title + setup
 function showTitle() {
@@ -6463,9 +6487,10 @@ function showTitle() {
   st.innerHTML = '<div class="tcard"><div class="tban">' + titleTiles() + '</div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p>' +
     '<div class="tbot">' +
     (sv ? '<button type="button" class="big" id="resumeB">Resume game</button>' : '') +
-    '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + (c.cards === 'scen' ? '' : ', ' + xWord(c)) + '</small></button>' +
+    (UI.prefs.first ? '' : '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="firstB">First game<small>learn while you play, in 4 stages</small></button>') +
+    '<button type="button" class="' + (sv || !UI.prefs.first ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + (c.cards === 'scen' ? '' : ', ' + xWord(c)) + '</small></button>' +
     (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
-    '<div class="trow"><button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
+    '<div class="trow">' + (UI.prefs.first ? '<button type="button" class="ab" id="firstB">First game<small>in 4 stages</small></button>' : '') + '<button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
     '<button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button></div></div>';
 }
 // the title shows the game's own pieces: a few land tiles with their animals, on the wooden table
@@ -6549,7 +6574,7 @@ function boot() {
   GX.onShow = function (id) { if (id === 'scored') $('#scoresb').innerHTML = G ? scoresHTML() : '<p>No game yet.</p>'; };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['Lessons', function () { GX.close(); tutStart(); }],
+      menu: function () { return [['Rules', function () { GX.close(); setTimeout(openRules, 50); }], ['First game', function () { GX.close(); fgStart(); }, !!(G && !G.over)], ['Lessons', function () { GX.close(); tutStart(); }],
         ['New game', function () { GX.close(); if (UI.mode === 'camp' && UI.camp) campStart(UI.camp); else if (UI.cfg && UI.mode === 'quick') newGame(Object.assign({}, UI.cfg, { seed: null })); else { UI.sv = 'setup'; showTitle(); } }, !!(G && !G.over)], ['Leave', function () { GX.close(); UI.sv = 'title'; showTitle(); }]]; },
       game: function (S) { S.appendChild(GX.row('Hints', GX.onoff(hintsOn(), function () { hintsFlip(); }, 'Hints'), 'Point previews and the best pick')); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(!UI.prefs.mute, function (v) { UI.prefs.mute = !v; savePrefs(); }))); if (window.GXMUS && (window.WM_MUSIC || []).length) { var m = document.createElement('button'); m.type = 'button'; m.className = 'gx-sb'; m.textContent = 'Choose tracks'; m.onclick = function () { GXMUS.open(); }; S.appendChild(GX.row('Music', [m])); } },
@@ -6771,7 +6796,7 @@ function goalShow(again) {   // again = opened from the Goals button during a sc
     e.innerHTML = '<div class="gcard drawn" role="dialog" aria-label="Cards of this game"><h2>' + (G.scen ? WM.scenName(G.scen) : one ? 'One card for all animals' : 'The cards of this game') + '</h2>' +
       (G.scen ? scenHTML(WM.scenCheck(G, 0)) : '<p class="g1">' + esc(aim) + '</p>') + startX() +
       '<ul>' + (one ? li('bear', cinfo('bear').title + ':', cinfo('bear').rule) : WM.ANI.map(function (a) { return li(a, WM.ANI_NAME[a] + (G.lim === 10 && G.seats[meSeat()].secret === a ? ' (only you know):' : ':'), pvSetA(a) && a !== 'fox' ? cinfo(a).rule.replace(/\.$/, '') + ': ' + PV_TABLE[a] + '.' : cinfo(a).rule); }).join('')) + '</ul><button type="button" class="big" id="goalGo">' + (again ? 'Close' : 'Start') + '</button></div>';
-  } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(aim) + '</p><ul>' +
+  } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>' + (fg() ? 'Your first game' : 'Goal') + '</h2><p class="g1">' + esc(aim) + '</p>' + (fg() ? '<p class="fgp">A whole game, explained in 4 stages. Every move is yours, and Bram takes it easy.</p>' : '') + '<ul>' +
     '<li>' + mkTok('bear') + '<span><b>Animals</b> score in patterns.</span></li>' +
     '<li><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="' + poly(0, 0, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT.forest + '" stroke="' + TER_BAND.forest + '" stroke-width="2"/></svg><span><b>Land</b> scores when matching tiles join.</span></li>' +
     '<li>' + mkTok('acorn') + '<span><b>Acorns</b> are 1 point each.</span></li></ul><button type="button" class="big" id="goalGo">Start</button></div>';
@@ -7217,6 +7242,72 @@ function tutStart(o) {
   window.GXCOACH = { running: true, explained: [], done: false };
   UI.mode = 'coach'; newGame({ np: 2, humans: 1, ai: 'novice', seed: TUT_SEED, turns: 20, names: [null, 'Bram'] }); UI.mode = 'coach'; G.tutRival = true;
   tutFix(); tutEnter(); render(); tutMapOpen();
+}
+
+</script>
+<script>
+/* The first game: one whole real game of 20 turns against Bram, in four stages. The whole table is there from the first second and every move is free;
+   a stage only decides what is explained (PLAYBOOK-MISTAKES 2.3). Each rule is said once, with its reason, in the strip over the one line, when it first matters.
+   Stage 1 (turns 1 to 4): a turn, land and bears. Stage 2 (5 to 9): the five animals. Stage 3 (10 to 14): acorns and the market. Stage 4 (15 to 20): how it ends.
+   The state lies in UI.cfg.fg = {st, told}, so a saved first game goes on where it was. */
+var FG_SEED = 140, FG_FROM = [0, 4, 9, 14], FG_NAME = ['', 'A turn', 'Five animals', 'Acorns and the market', 'The end'];   // a deal as it falls: a second bear on turn 2, gold-rimmed tiles early, three alike later
+var FG_AIM = ['', 'Aim: the same land side by side, and bears in twos.', 'Aim: the pair of tile and animal that adds the most.', 'Aim: animals on gold-rimmed tiles, for acorns.', 'Aim: finish pairs, lines and chains. Start nothing new.'];
+var FG_ANI = { bear: 'Bears score in twos: exactly two side by side. A third one spoils it.', elk: 'Elk score in a straight line. The longer the line, the more.', salmon: 'Salmon score in a chain. None may touch more than two others.', hawk: 'Hawks want to be alone: no other hawk beside them.', fox: 'A fox scores 1 for each different animal around it.' };
+function fg() { return G && UI.mode === 'quick' && UI.cfg && UI.cfg.fg || null; }
+function fgStart() {
+  UI.sv = 'title'; UI.mode = 'quick'; UI.prefs.played = 1; UI.prefs.hints = 1; savePrefs(); clearTimeout(UI.aiT);
+  newGame({ np: 2, humans: 1, ai: 'gentle', cards: 'a', seed: FG_SEED, turns: 20, fg: { st: 1, told: {} } });
+}
+// the one thing worth saying now: [name, words, what to light]
+function fgPick(F) {
+  var s = G.seats[0], n = s.done + 1, h = G.hold, T = F.told, split = h && h.tile.t.length > 1, my = myTurn(), all = F.know ? [] : [
+    [!my && G.seats[G.cur].ai, 'bram', 'Bram plays the same way in his own valley. He cannot touch yours.', '#rivp'],
+    [my && G.stage === 'pick' && n === 1, 'pair', 'Each turn you take one column: a tile and the animal under it.', '#mk'],
+    [G.stage === 'tile' && !UI.ghost, 'spot', 'Your biggest group of each land scores 1 point a tile. Build on it.', '#map .spot'],
+    [G.stage === 'tile' && UI.ghost && split, 'turn', 'Two lands on it? Turn it until the same lands touch.', '#rotB'],
+    [G.stage === 'tok', 'home', 'An animal lives only on a tile that shows it: one on each, for good.', '#map .tgt'],
+    [G.stage === 'tok' && T.home !== n, 'a-' + (h && h.tok), h && FG_ANI[h.tok], '#map .tgt'],
+    [my && G.stage === 'pick' && n === 2, 'num', 'The numbers show what each pair can score for you right now.', '#mk'],
+    [my && G.stage === 'pick' && n > 2 && G.market.tiles.some(function (t) { return t && t.key; }), 'gold', 'Gold rim: settle its animal there and you earn an acorn.', '#mk'],
+    [my && G.stage === 'pick' && s.acorns > 0 && n > 2, 'acorn', 'You have an acorn: it buys any tile with any animal. Kept, it is 1 point.', '#acornB'],
+    [my && G.stage === 'pick' && !G.used3 && WM.triple(G) && n > 2, 'sweep', 'Three alike in the market: you may sweep them away, free, once a turn.', '#w3B'],
+    [my && G.stage === 'pick' && n > 3, 'card', 'Tap an animal above to see how it scores and what you have.', '#cards'],
+    [my && G.stage === 'pick' && n >= 15, 'big', 'The bigger group of each land also brings 2 points. Look who leads.', '#terr'],
+    [my && G.stage === 'pick' && n >= 18, 'last', 'Only ' + (21 - n) + ' turns left. Take what scores at once.', '#mk']];
+  for (var i = 0; i < all.length; i++) if (all[i][0] && !T[all[i][1]]) return all[i];
+  return null;
+}
+function fgRender() {
+  var F = fg(), e = $('#fgt'); document.documentElement.classList.toggle('wm-first', !!F && !G.over); $$('.tsug').forEach(function (x) { x.classList.remove('tsug'); });
+  if (!F || G.over) { if (e) e.hidden = true; return; }
+  if (!e) { e = document.createElement('div'); e.id = 'fgt'; e.setAttribute('role', 'status'); $('#dock').insertBefore(e, $('#dock').firstChild); }
+  var at = G.seats[0].done + ':' + G.cur + G.stage + (UI.ghost ? 'g' : '');   // one word for one moment: it stays until I act
+  if (F.at !== at) { F.at = at; F.now = fgPick(F); if (F.now) F.told[F.now[1]] = G.seats[0].done + 1; }
+  e.hidden = false; e.innerHTML = '<span class="fgs" aria-label="Stage ' + F.st + ' of 4: ' + FG_NAME[F.st] + '">' + [1, 2, 3, 4].map(function (k) { return '<i class="' + (k <= F.st ? 'on' : '') + '"></i>'; }).join('') + '</span><b>' + esc(F.now ? F.now[2] : FG_AIM[F.st]) + '</b>';
+  if (F.now && myTurn()) $$(F.now[3]).forEach(function (x) { x.classList.add('tsug'); });
+}
+// between two stages: where I stand, and what comes now. True while the card lies on the table
+function fgStage() {
+  var F = fg(); if (!F || G.over || G.cur !== 0 || G.stage !== 'pick' || F.st > 3 || G.seats[0].done < FG_FROM[F.st]) return false;
+  F.st++; F.at = ''; save(); fgRender(); if (F.know) return false;
+  var a = WM.final(G), me = a[0], b = a[1], li = function (pic, t, r) { return '<li>' + pic + '<span>' + (t ? '<b>' + t + '</b> ' : '') + r + '</span></li>'; }, land = 0, bon = 0, lead = 0; WM.TER.forEach(function (t) { land += me.hab[t]; bon += me.bonus[t] || 0; if (me.hab[t] > b.hab[t]) lead++; });
+  var sum = 'Yours: animals <b>' + me.aniT + '</b>, land <b>' + land + '</b>, land lead <b>' + bon + '</b>, acorns <b>' + me.acorns + '</b>.';
+  var body = F.st === 2 ? ['You know a turn now', sum, 'Now: the five animals. Each scores in its own way.', WM.ANI.map(function (x) { return li(patSvg(x), '', FG_ANI[x]); }).join('')]
+    : F.st === 3 ? ['Your valley has a shape', sum, 'Now: getting what you need from the market.', li(mkTok('acorn'), 'Gold rim:', 'an animal settled on such a tile earns an acorn.') + li(mkTok('acorn'), 'An acorn', 'buys any tile with any animal, or new animals for the market.') + li(mkTok('elk'), 'Three alike:', 'sweep them away, free, once a turn. Four alike go by themselves.')]
+    : ['Six turns to go', sum + ' You lead in <b>' + lead + '</b> of 5 lands.', 'Now: how the game ends.', li(mkTok('bear'), 'Animals', 'score by their cards, as you see above the board.') + li('<svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="' + poly(0, 0, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT.forest + '" stroke="' + TER_BAND.forest + '" stroke-width="2"/></svg>', 'Land:', '1 point for each tile of your biggest group, and 2 more if it beats Bram\u2019s.') + li(mkTok('acorn'), 'Acorns', 'left over are 1 point each.')];
+  var e = $('#goal'); if (!e) { e = document.createElement('div'); e.id = 'goal'; $('#board').appendChild(e); }
+  e.innerHTML = '<div class="gcard drawn fgc" role="dialog" aria-label="Stage ' + F.st + ' of 4"><p class="fgk">Stage ' + F.st + ' of 4: ' + FG_NAME[F.st] + '</p><h2>' + body[0] + '</h2><p class="g1">You ' + me.total + ', Bram ' + b.total + '. <span>' + body[1] + '</span></p><p>' + body[2] + '</p><ul>' + body[3] + '</ul><div class="fgb"><button type="button" class="ab" id="fgKnow">I know the rest</button><button type="button" class="big" id="goalGo">Go on</button></div></div>';
+  e.hidden = false; document.documentElement.classList.add('wm-goal'); return true;
+}
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest && ev.target.closest('#firstB,#fgKnow,#fgFull'); if (!t) return;
+  if (t.id === 'firstB') { sfx('tap'); fgStart(); }
+  if (t.id === 'fgKnow') { var F = fg(); if (F) { F.know = 1; F.st = 4; F.at = ''; save(); } $('#goal').hidden = true; document.documentElement.classList.remove('wm-goal'); render(); }
+  if (t.id === 'fgFull') { $('#rs').hidden = true; UI.sv = 'title'; showTitle(); $('#playB').click(); }
+});
+function fgEnd() {   // the end of a first game: the full game is the next step
+  var F = fg(), a = $('#againB'); if (!F || !a) return; UI.prefs.first = 1; savePrefs();
+  a.id = 'fgFull'; a.textContent = 'Play the full game, ' + xWord(Object.assign({}, UI.setup || {}, { cards: 'mix' }));
 }
 
 </script>
@@ -7991,7 +8082,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', function
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '510f3d4daae70092e2e8e28c7bdc24d7', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '8c60591527e38ce1be4915d2e8bf24c3', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

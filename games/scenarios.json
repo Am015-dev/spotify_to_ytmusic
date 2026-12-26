@@ -3937,6 +3937,14 @@
    "mut": 0
   },
   {
+   "id": "wm-first",
+   "name": "First game: a whole game in four stages",
+   "ask": "Do I know what to do and why?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",

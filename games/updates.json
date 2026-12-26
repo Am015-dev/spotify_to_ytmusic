@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-26",
+  "game": "wildmark",
+  "title": "A first game that explains itself",
+  "items": [
+   "One whole game in 4 stages, every rule when it first matters",
+   "Bram takes it easy; then the full game with all boxes"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "perch-and-plume",
   "title": "Boxes and cards",
   "items": [
