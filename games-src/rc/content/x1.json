@@ -1,0 +1,150 @@
+{
+ "box": "x1",
+ "in_game": 76,
+ "published": 130,
+ "why_the_islands_are_out": "islands 3, 4 and 5: what wins them is in the campaign book, not found in rule book or photos; islands 1 and 2 are offered",
+ "public_found_26_dec": {
+  "source": "rule book",
+  "risk_cards_at_sea": {
+   "building": [
+    "1 pawn fewer next round",
+    "lose 1 wood from the hull",
+    "lose 1 rope from the hull",
+    "nothing",
+    "discard all determination",
+    "if possible remove a reroll token from a ship part of our choice"
+   ],
+   "exploring": [
+    "die: that ship part is damaged",
+    "nothing",
+    "face-down encounter on the sea place ahead",
+    "nothing",
+    "each castaway discards 1 determination",
+    "1 ship die fewer this round"
+   ],
+   "gathering": [
+    "combat",
+    "weapon -1",
+    "mark each castaway; next same roll each takes 1 wound, mark stays",
+    "nothing",
+    "discard 1 determination",
+    "get 1 rope, 1 wood or 1 food"
+   ]
+  },
+  "tribe_table": {
+   "tribes_by_players": {
+    "1-2": [
+     1,
+     2
+    ],
+    "3": [
+     1,
+     2,
+     3
+    ],
+    "4": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "wants": [
+    "wood",
+    "food",
+    "fur",
+    "weapon"
+   ],
+   "animal_die_face_lowers": [
+    "palisade",
+    "food",
+    "blank",
+    "fight"
+   ],
+   "boxes_worst_bad_calm_start_calm_good_best": [
+    [
+     1,
+     3,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     3,
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     3,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     3,
+     2,
+     1,
+     1,
+     2,
+     1
+    ]
+   ],
+   "night": {
+    "worst": "palisade -1, each -1 determination",
+    "bad": "each -1 determination",
+    "calm": "nothing",
+    "good": "1 culture point",
+    "best": "secret and 1 culture point"
+   },
+   "gift": "each gift raises the mood by 1",
+   "enticement": "1 pawn and the wanted good on a land next to camp; the tribe moves there, the good comes back"
+  },
+  "single_play_start": {
+   "sea_weapon_easy_normal_hard": [
+    3,
+    2,
+    1
+   ],
+   "fever_naturalist_tokens": [
+    3,
+    2,
+    1
+   ],
+   "beasts": [
+    2,
+    3,
+    5
+   ],
+   "plants": [
+    2,
+    4,
+    5
+   ],
+   "fossils": [
+    3,
+    3,
+    3
+   ],
+   "sets": [
+    3,
+    3,
+    3
+   ]
+  }
+ },
+ "still_not_public": [
+  "how islands 3, 4 and 5 are won",
+  "oars and protection tokens (effects of the tool cards' item side not all read)"
+ ],
+ "seen_in_photos_26_dec": "all five scenario sheets, sea reference tables, both ship boards, tribe table, cabin board, 6 sea tool threat sides, 5 diseases, 6 morning cards of the Naturalist (all book sign), 7 plant cards, 5 crew"
+}

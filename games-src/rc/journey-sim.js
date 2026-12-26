@@ -8,7 +8,7 @@ const CHAPTERS=()=>JSON.parse(fs.readFileSync(process.env.CAMP||path.join(__dirn
 const LEVELS=['easy','medium','hard'],WORKERS=4;
 
 function runOne(t){
-  const C=CHAPTERS()[t.stop-1];const setup=Object.assign({},C.setup,(C.help||{})[t.level]);const start=setup.start;
+  const C=CHAPTERS()[t.stop-1];const setup=Object.assign({},C.setup,(C.help||{})[t.level]);const start={};   // journey.js campLevel: no start goods
   const ctx={console:{log(){},error(){}},Math,JSON,Date,setTimeout:()=>0,clearTimeout(){},localStorage:{getItem(){return null},setItem(){},removeItem(){}},refresh(){},performance:{now:()=>Date.now()}};
   vm.createContext(ctx);let err=null,X=null;
   try{

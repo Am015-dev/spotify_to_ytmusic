@@ -1,0 +1,238 @@
+{
+ "box": "x8",
+ "printed": 36,
+ "cards": [
+  {
+   "n": 1,
+   "name": "Reeking Gulch",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Every monster's level is doubled. The bonuses of all single-use cards played against the players are doubled too.",
+   "letter": "H"
+  },
+  {
+   "n": 2,
+   "name": "Backwards Burrow",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Turns pass counterclockwise. The hand-limit (charity) step happens at the start of a turn (other steps keep their order). Running away succeeds only on a die result of 4 or less.",
+   "letter": "D"
+  },
+  {
+   "n": 3,
+   "name": "Mandatory Merriment Mall",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "All monsters count as Santa monsters and may be added to each other's fights without a wandering-monster card (as undead can). A monster that already was a Santa monster has its level doubled.",
+   "letter": "D"
+  },
+  {
+   "n": 4,
+   "name": "Poultry Bragging Parlor",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "If, when you enter, you have in play a card with the word \"chicken\" on it, or at that moment you are eating real chicken, you get +10 while in this dungeon.",
+   "letter": "D"
+  },
+  {
+   "n": 5,
+   "name": "Teetering Deck Tower",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "No hand limit here, so there is no charity step. This dungeon can collapse at any time. When you leave it, everyone must at once hand their excess cards to the lowest-level player as charity, with no chance to play them instead.",
+   "letter": "T"
+  },
+  {
+   "n": 6,
+   "name": "Everybody Adores You",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Before a fight the player rolls a die, doubles the result and adds it to their strength. Every monster also gives 1 extra treasure.",
+   "letter": "T"
+  },
+  {
+   "n": 7,
+   "name": "Primate Playpen",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Every fight here gets an extra virtual monster, a little monkey: level 5, worth 1 treasure. Its bad stuff is a copy of the bad stuff of the lowest-level monster in that fight.",
+   "letter": "T"
+  },
+  {
+   "n": 8,
+   "name": "Trickle-Down Level Lair",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Whenever someone goes up a level for any reason here, the lowest-level players also go up 1 level. This can be the winning level.",
+   "letter": "D"
+  },
+  {
+   "n": 9,
+   "name": "Ancient Droppings Den",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Every monster with \"Monkey\", \"Ape\" or \"Kong\" in its name gets +5.",
+   "letter": "D"
+  },
+  {
+   "n": 10,
+   "name": "Unmentionables City-State",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Any rule or card that concerns sex (including changing sex) may be ignored, at the choice of the player whose turn it is. If that let an item be used, the item may stay equipped until its owner leaves this dungeon.",
+   "letter": "C"
+  },
+  {
+   "n": 11,
+   "name": "Pickpocket Summit",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "All players get -1 to run away. \"Lose an item\" is added to every bad stuff.",
+   "letter": "S"
+  },
+  {
+   "n": 12,
+   "name": "Flaming Card Pile",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "All items count as fire (flaming) attacks.",
+   "letter": "T"
+  },
+  {
+   "n": 13,
+   "name": "Slime Suite",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Orcs get +5. Elves get -5.",
+   "letter": "C"
+  },
+  {
+   "n": 14,
+   "name": "Zombie Wading Pool",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "At the start of every fight roll a die and reveal that many cards from the Door deck. All monsters found join the fight and become undead; a monster that already was undead gets +5. If a helper joins the fight, do it all again.",
+   "letter": "D"
+  },
+  {
+   "n": 15,
+   "name": "Kitty Crypt",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "+5 if you are a cat. +5 if your surname is cat-like. +2 if you were actually wearing cat ears on your head when this dungeon was revealed. Every monster whose name contains the letters C, A and T (in any order) gets +5.",
+   "letter": "C"
+  },
+  {
+   "n": 16,
+   "name": "Secret Ghoul Society",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Rule one: while you are in this dungeon do not say its name. Every time someone says even ONE WORD of the dungeon's name (except when reading this card aloud), that player loses 1 level; say \"cheeseburger\" instead. Rule two: all undead monsters, and zombie player characters from the zombie game, get +5.",
+   "letter": "W"
+  },
+  {
+   "n": 17,
+   "name": "Glamorous Underworld Suburb",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "All demons and undead double their level. Any demon or undead may be added to a fight without a wandering-monster card.",
+   "letter": "B"
+  },
+  {
+   "n": 18,
+   "name": "Grinning Grotto",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "Monsters are hard to see and so hard to hit: every monster gets +3.",
+   "letter": "C"
+  },
+  {
+   "n": 19,
+   "name": "Seeing-Double Sanctum",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "When you meet a monster behind a kicked-open door, a twin joins it (same level and same boosts). If the monsters are beaten, take treasures and levels for each. However, all player levels are also doubled for the fight (this cannot cause an automatic game win).",
+   "letter": "D"
+  },
+  {
+   "n": 20,
+   "name": "Designer Label Dungeon",
+   "kind": "dungeon",
+   "deck": "dungeon",
+   "text": "The bonuses of all headgear, armor and footgear are doubled, and so is their sale value. If you lose a headgear, armor or footgear, you also lose 1 level from shame.",
+   "letter": "D"
+  },
+  {
+   "n": 21,
+   "name": "Looking-Glass Doorway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "You do NOT draw a new dungeon. All bonuses and penalties (combat and run away) given by monsters or dungeons swap their sign. Keep this card on the table as a reminder until another portal takes effect.",
+   "letter": "M"
+  },
+  {
+   "n": 22,
+   "name": "Low-Ceiling Gateway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "Discard all dungeons in play and draw a new one to replace them; attach this portal to it as a reminder. In that dungeon only Dwarves, Halflings and Gnomes can wear headgear. Others do not have to discard their headgear but cannot use it until they leave the dungeon.",
+   "letter": "S"
+  },
+  {
+   "n": 23,
+   "name": "Grim Gateway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "Discard all dungeons and draw one new one; attach this portal to it as a reminder. All undead in that dungeon get -5 and give 1 extra treasure.",
+   "letter": "M"
+  },
+  {
+   "n": 24,
+   "name": "Tryout Gateway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "Discard all dungeons in play. Deal every player one dungeon face up from the deck. Everyone rolls a die: the dungeons of the player(s) with the highest result come into play, the others are discarded.",
+   "letter": "S"
+  },
+  {
+   "n": 25,
+   "name": "Trade-In Gateway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "Discard all dungeons in play and draw a new one. On entering it, each player may discard as many of their items in play as they like and gain 1 level for each. This cannot give the winning level.",
+   "letter": "P"
+  },
+  {
+   "n": 26,
+   "name": "Frolic Gateway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "Everyone gains 1 level (not the winning level). Celebrate! Then discard all dungeons in play and draw a new one to replace them.",
+   "letter": "P"
+  },
+  {
+   "n": 27,
+   "name": "Loud Homecoming Gateway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "If more than one dungeon is in play, keep one of your choice and discard the rest. If exactly one is in play, either discard it and draw a new one, or stay partying in it and gain a level.",
+   "letter": "P"
+  },
+  {
+   "n": 28,
+   "name": "Totally Ordinary Gateway",
+   "kind": "portal",
+   "deck": "door",
+   "cp": 2,
+   "text": "Discard all dungeons and draw one new one. That is all.",
+   "letter": "S"
+  }
+ ]
+}

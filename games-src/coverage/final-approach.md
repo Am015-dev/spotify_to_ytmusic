@@ -168,26 +168,26 @@
 | Module: head wind | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
 | Module: penguins on the strip | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
 | Module: start at 5000 ft | 1 | 1 | in: test: boxes-test.js x3 | PHOTO |
-| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q1 (green): turbulence/visibility track B + fuel; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q2 (green): alarms; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q3 (green): altitude track A; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q4 (yellow): no module icon (total trust is a strip symbol); ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q5 (yellow): own rule (engines out) + ice; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
 | Flight x3 Q6 (yellow): own rule (gear stuck) + alarms + fuel; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip read complete from a picture. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip as far as visible, hidden spaces ours. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip taken from the x1 strip of the same airport. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
-| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 1 | in: card (modules, abilities, colour) as printed; strip side is our own design, not public. test: boxes-test.js x3: 20 flights | PHOTO |
+| Flight x3 Q7 (yellow): track B + start 5000 + trainee; ability cards 0 | 1 | 0 | not public: its altitude track is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q8 (yellow): track A + leak; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q9 (yellow): start 5000 + trainee; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q7 (red): track D + start 5000 + fuel + trainee; ability cards 0 | 1 | 0 | not public: its altitude track is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q2 (red): track C + alarms; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q6 (red): own rule + alarms + fuel + wind; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q8 (red): track C + leak + real time; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q10 (red): own rule (head wind, penguins) + wind + ice; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q3 (red): track C + wind; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q1 (black): track D + alarms + wind + trainee; ability cards 0 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q9 (black): start 5000 + fuel + real time; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q5 (black): own rule (engines out) + ice; ability cards 1 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q4 (black): alarms; ability cards 2 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
+| Flight x3 Q10 (black): own rule + fuel + head wind + ice + trainee; ability cards 0 | 1 | 0 | not public: this strip is not public: not in the game, old data kept for old saves; test: boxes-test.js | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

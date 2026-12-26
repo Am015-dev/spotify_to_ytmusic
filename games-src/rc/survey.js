@@ -26,12 +26,12 @@ const PLANTS=[
  pcard('p_acid','Rust Moss',[['weapon',-2]],'Dry It Over the Fire',1,{},[['det','actor',1]],[['finderReroll']])];
 const nat=l=>['nat',l];
 const NATEV=[
- {k:'n_lost',icon:'explore',n:'Where Is the Naturalist?',ev:[['natOff']],th:{n:'Go and Look',pw:1,rw:[['ldet','actor',1],['morale',-1]]},te:[['natOff']]},
- {k:'n_hurt',icon:'build',n:'A Fall in the Rocks',ev:[nat([['wound','actor',2]])],th:{n:'Carry Him Down',pw:1,rw:[nat([['ldet','actor',1]])]},te:[nat([['wound','actor',2]])]},
- {k:'n_sulk',icon:'gather',n:'A Lost Notebook',ev:[nat([['noSkills','actor']])],th:{n:'Search for It',pw:1,rw:[['det','actor',1]]},te:[['morale',-1],['ldet','all',1]]},
- {k:'n_fever',icon:'build',n:'Swamp Fever',ev:[nat([['onlyActs','actor',['rest']]])],th:{n:'A Bitter Drink',pw:1,req:{items:['medicine']},rw:[['det','actor',1]]},te:[nat([['wound','actor',2]])]},
- {k:'n_hungry',icon:'gather',n:'A Big Appetite',ev:[['natEats']],th:{n:'A Fire Against Flies',pw:1,req:{res:{wood:1}},rw:[['det','actor',1]]},te:[['wound','all',1]]},
- {k:'n_flood',icon:'explore',n:'The Collection Gets Wet',ev:[['findLost']],th:{n:'Dig in the Mud',pw:1,rw:[['ldet','actor',1],['fossil']]},te:[nat([['ldet','actor',2]])]}];
+ {k:'n_lost',icon:'book',n:'Where Is the Naturalist?',ev:[['natOff']],th:{n:'Go and Look',pw:1,rw:[['ldet','actor',1],['morale',-1]]},te:[['natOff']]},
+ {k:'n_hurt',icon:'book',n:'A Fall in the Rocks',ev:[nat([['wound','actor',2]])],th:{n:'Carry Him Down',pw:1,rw:[nat([['ldet','actor',1]])]},te:[nat([['wound','actor',2]])]},
+ {k:'n_sulk',icon:'book',n:'A Lost Notebook',ev:[nat([['noSkills','actor']])],th:{n:'Search for It',pw:1,rw:[['det','actor',1]]},te:[['morale',-1],['ldet','all',1]]},
+ {k:'n_fever',icon:'book',n:'Swamp Fever',ev:[nat([['onlyActs','actor',['rest']]])],th:{n:'A Bitter Drink',pw:1,req:{items:['medicine']},rw:[['det','actor',1]]},te:[nat([['wound','actor',2]])]},
+ {k:'n_hungry',icon:'book',n:'A Big Appetite',ev:[['natEats']],th:{n:'A Fire Against Flies',pw:1,req:{res:{wood:1}},rw:[['det','actor',1]]},te:[['wound','all',1]]},
+ {k:'n_flood',icon:'book',n:'The Collection Gets Wet',ev:[['findLost']],th:{n:'Dig in the Mud',pw:1,rw:[['ldet','actor',1],['fossil']]},te:[nat([['ldet','actor',2]])]}];
 for(const c of PLANTS.concat(NATEV))CARD[c.k]=c;
 const HAUL={plants:['plant','plants',5,6],beasts:['rare animal','rare animals',5,6],sets:['chest set','chest sets',4,5],fossils:['fossil','fossils',1,9]};
 const haulLoses=k=>{G.sc[k]--;lg(`We lose 1 ${HAUL[k][0]} of our collection.`,'bad')};
@@ -76,8 +76,8 @@ FN.chestOn=fr=>{(G.map[fr.p].box=G.map[fr.p].box||{})[fr.i]=1;G.sc.chests--;lg(`
 FN.mended=fr=>{delete G.map[fr.p].exh[fr.i];lg('A used-up spot recovers.','good')};
 function addNat(){const c={i:G.chars.length,k:'naturalist',nm:'Naturalist',nat:1,w:0,det:0,dead:false,used:{},sp:{},cov:[],human:G.chars.some(hum),lv:'normal',pawnMinus:0,only:null,noSkills:false,out:null,rr:0,rrNext:0,pmNext:0};G.chars.push(c);return c}
 function natDeck(){
-  const half=G.ev.deck.filter(k=>CARD[k].icon!=='book'),pool=shuffle(EVENTS.concat(XEVENTS.filter(e=>X(e.x)),NATEV).filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));   // the same number of cards, his six among them
-  G.ev.deck=shuffle(G.ev.deck.filter(k=>CARD[k].icon==='book').concat(pool.slice(0,half.length)));}
+  const n=G.ev.deck.filter(k=>CARD[k].icon==='book').length,pool=shuffle(EVENTS.concat(XEVENTS.filter(e=>X(e.x)),NATEV).filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k)));   // the same number of book cards, his six among those we draw from
+  G.ev.deck=shuffle(G.ev.deck.filter(k=>CARD[k].icon!=='book').concat(pool.slice(0,n)));}
 function mendNight(){if(!G.sc.mend)return;G.sc.mend=0;const o=tired();ask('team','Which spot recovers?',o.map(x=>({l:`${tileAt(x.p).src[x.i]==='wood'?'Wood':'Food'} at place ${x.p+1}`,frames:[{f:'fn',k:'mended',p:x.p,i:x.i}]})),{kind:'heal'})}
 SCEN.survey1={
  setup(){addNat();natDeck();

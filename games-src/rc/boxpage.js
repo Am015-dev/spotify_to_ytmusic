@@ -74,20 +74,14 @@ const BXP = (() => {
       G_('Mystery marks', ['mtreasure', 'mtrap', 'mcreature'].flatMap(k => MARK(k, 'Mark: ' + MNAME[k], 2, `Lies on a job or a land. Whoever works there meets ${MNAME[k]}.`, die(k === 'mtrap' ? 'cross' : k === 'mcreature' ? 'paw' : 'ask')))),
       G_('Crew cards', Object.keys(XPARTS).filter(k => XPARTS[k].b === 'crew').map(part)), G_('The Missionary', [who('missionary')]),
       G_('Sack and basket', ['sack', 'basket'].map(k => inv(k, 'Token for who uses the tool; our table shows it without a token'))),
-      G_('The Naturalist', [who('naturalist')]), G_('Morning cards of the Naturalist', NATEV.map(c => nat(c, 'Morning card of the Naturalist'))),
+      G_('The Naturalist', [who('naturalist')]), G_('Morning cards of the Naturalist', NATEV.map(c => nat(c, 'Morning card of the Naturalist, book sign'))),
       G_('Plant cards', PLANTS.map(c => nat(c, 'Plant card'))),
       G_('Cages, chests and numbers', [].concat(MARK('cage', 'Cage', 4, 'Holds one rare animal. Never more than 4 empty ones.', 'art/inv-corral.webp'), MARK('chest', 'Collection chest', 3, 'Stands on a source. A wood, a fishing and a bird spot under chests fill a set.', CHESTS), MARK('num', 'Red number', 6, 'The table writes these numbers itself.', icon('act-explore')))),
       G_('The ship board and its parts', [].concat(MARK('ship', 'Ship board, two sides', 1, 'The broken ship: what each part costs to repair.', SHIPPIC), Object.keys(PARTS2).flatMap(k => MARK('part' + k, 'Part: ' + PARTS2[k][0], 1, PARTS2[k][3] + ' ' + PARTS2[k][7], icon('act-build'))))),
       G_('Barrels and big trees', MARK('barrel', 'Barrel or big tree', 11, 'Barrels are filled at a river. Big trees are felled for the mast and the guns.', BARREL)),
-      G_('Tools of the sea', sheetInv('survey3'), { note: 'Names, prices and effects of these are ours: the printed ones are not public.' }),
-      G_('Risk cards at sea', [['ballast', 'Loose ballast'], ['ropes', 'Rotten ropes'], ['crew', 'The crew mutters']].flatMap(([k, n]) => MARK('risk' + k, n, 1, 'On days 3, 6 and 9 one risk card comes and we throw a die: 1 to 3 goes badly, 4 to 6 goes well. What it does is ours.', die('cross')))),
-      G_('Encounters at sea', Object.keys(MEET).flatMap(k => MARK('sea' + k, MEET[k][0], MEET[k][1], MEET[k][3], SHIP3))),
-      G_('Islets, turn token, ship and die', [].concat(MARK('islet', 'Islet', 3, 'Row there for a tree, 2 wood and 3 food.', 'media/hex-beach.webp'), MARK('turn', 'Turn token', 1, 'The ship turns left or right by chance.', SHIP3), MARK('pawn', 'Ship pawn', 1, 'Shows where the ship is and where it looks.', SHIP3), MARK('d6', 'Six-sided die', 1, 'Thrown for risk cards and other chances.', die('tick')))),
-      G_('Tribe table', MARK('tribe', 'Tribe table', 1, `The moods of the tribes, from 0 to 10: ${[0, 2, 4, 7, 9].map(FACE4).join(', ')}. The numbers are ours.`, HUTS)),
-      G_('Disease cards', ILLS.map(ill)), G_('Beach cards', Object.keys(BEACH5).flatMap(k => Array(k === 'crab' ? 1 : 2).fill(BCARD(k)))),
       G_('Cabin board', MARK('cabin', 'Cabin board', 1, 'Counts the collection: plants and rare animals 5 points each, chest sets 4, fossils 1.', TENT)),
-      G_('Linked scenarios', boxScen('survey').map(scen)),
-      G_('Also on these sheets', [].concat(...boxScen('survey').filter(k => k !== 'survey3').map(sheetInv), [inv('mdiary')]), { extra: 1 })
+      G_('Linked scenarios', boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(scen)),
+      G_('Also on these sheets', [].concat(...boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(sheetInv), [inv('mdiary')]), { extra: 1 })
     ],
     x2: () => [],
     x3: () => [
@@ -112,7 +106,7 @@ const BXP = (() => {
   const box = (b, n, d, k, book, o) => Object.assign({ b, n, d, k, book, what: 'cards and pieces', groups: () => GR[b]().filter(g => g.ids.length) }, o);
   const B = [
     box('base', 'The base game', 'The island, its cards, animals, tools, castaways and six scenarios.', null, 371, { p: 'Missing, 5 pieces: scenario sheet 7, which belongs to a film licence, so it is not built; and the second portrait side of the 4 castaway sheets, which plays the same as the first.' }),
-    box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and five linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Missing, 5 pieces: the 2 oars and 3 protection tokens of the third island. What they do is in no source we have. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and the five linked islands in the list of islands.' }),
+    box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and two linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Not in the game, 54 pieces: the third, fourth and fifth island with their cards, boards and tokens. What it takes to win them is not public, so we do not offer them. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and the two linked islands in the list of islands.' }),
     box('x2', 'The Whispering Dark', 'Not built: a horror mode and its own campaign.', null, sum2, { say: `missing: 0 of ${sum2} cards and pieces`, inL: 'missing', inT: 'not in the game', p: 'Nothing of this box is in the game. Most of its card texts are not public, and we do not invent them. In the box: ' + BX2.map(([w, c]) => `${c} ${w}`).join('; ') + '.' }),
     box('x3', 'The Driftwood Box', 'More cards, two castaways, glass, a crew and five scenarios.', xOf(''), 139, { off: ['crew', 'hdog'], p: 'Missing, 25 pieces: 9 blank cards to write on, which have no rules, and 16 coloured food pieces, which count as plain food. Choose one crew member or the dog under Change on the title screen; its scenarios are in the list of islands.' }),
     box('x4', 'The Thick Logbook', 'A book of scenarios sold on its own.', null, 0, { say: 'missing: its stories are not public', inL: 'missing', inT: 'not in the game', p: 'No public rule text or card list was found, only shop texts. How many pieces it has is not known.' })];

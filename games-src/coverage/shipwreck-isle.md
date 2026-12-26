@@ -110,21 +110,21 @@
 | The Missionary, a castaway for every island | 1 | 1 | in | PHOTO |
 | Sack and basket tokens | 2 | 2 | in: our board shows who uses them without a token | BOOK |
 | The Naturalist, castaway of the campaign (2 sides) | 1 | 1 | in | PHOTO |
-| Morning cards of the Naturalist | 6 | 6 | ours: all 6 with their effects; which job sign each one has is not public, so we share the signs 2, 2 and 2 | PHOTO |
+| Morning cards of the Naturalist | 6 | 6 | in: all 6 with the book sign and their effects, seen on the cards | PHOTO |
 | Plant cards | 7 | 7 | in | PHOTO |
 | Cages, chests and red numbers | 13 | 13 | in: 4 cages, 3 chests; the board shows the numbers itself | BOOK |
 | Ship board (2 sides) and 6 part tiles | 7 | 7 | in | PHOTO |
 | Barrels and big trees | 11 | 11 | in | BOOK |
-| Oars (2) and protection tokens (3) | 5 | 0 | not public: named in the list of pieces of island 3; what they do is in no source we have | BOOK |
-| Tools of the sea that turn into threats | 6 | 6 | ours: the building costs are not in the open pictures and what was read of the threat sides was not written down: names, prices and effects are ours | PHOTO |
-| Risk cards at sea | 3 | 3 | ours: what they do is not in our sources: effects ours, thrown with the die | PHOTO |
-| Encounters at sea (11 kinds) | 16 | 16 | ours: 11 kinds, 16 pieces; what they do and how many of each is ours | PHOTO |
-| Islets, turn token, ship pawn, six-sided die | 6 | 6 | in | BOOK |
-| Tribe table | 1 | 1 | ours: reactions of the four moods by the book; the boxes 0 to 10 and what moves the mood are ours | PHOTO |
-| Disease cards | 5 | 5 | ours: 5 cards that work at once by the book; what each one does is ours | PHOTO |
-| Beach cards (4 pairs and 1) | 9 | 9 | ours: 9 cards, 4 pairs and 1, two turned a job by the book; what the pairs give is ours | PHOTO |
+| Oars (2) and protection tokens (3) | 5 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | BOOK |
+| Tools of the sea that turn into threats | 6 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
+| Risk cards at sea | 3 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
+| Encounters at sea (11 kinds) | 16 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
+| Islets, turn token, ship pawn, six-sided die | 6 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | BOOK |
+| Tribe table | 1 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
+| Disease cards | 5 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
+| Beach cards (4 pairs and 1) | 9 | 0 | not public: not in the game: the printed cards are not public (the linked islands cannot be played with printed content alone: their goals are on sheets no public source shows) | PHOTO |
 | Cabin board | 1 | 1 | in | PHOTO |
-| Linked scenarios | 5 | 5 | in | PHOTO |
+| Linked scenarios | 5 | 2 | part: islands 1 and 2; what wins islands 3 to 5 is not public | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -139,7 +139,6 @@
 | Work far away needs 1 pawn more for each land walked over | exception: The Horse makes every land count as next to the camp | in | logic-test.js X1-21 |
 | One scenario is one game | adds: Five scenarios in a row, same castaways, a lost one is played again | in | logic-test.js X1-80 to 82, 86, 151 |
 | Who plays | adds: The Naturalist always plays too: 1 pawn, eats, sleeps, collects; not counted for costs or for the number of players | in | logic-test.js X1-42 to 47 |
-| How we win | replaces: Goal of each of the five scenarios | ours: the published goals stand on a page no public source shows. Island 1: 16 points on day 10. Island 2: 6 ship parts and full barrels. Island 3: 5 soundings and the harbour by day 12. Island 4: 3 culture points for each tribe and 1 secret on day 10. Island 5: a collection of 12 points on day 8 | logic-test.js X1-60, 85, 110, 132, 150 |
 | A win is a win | adds: Knowledge points for plants, beasts, sets and fossils; bonus table for the next scenario; 0 to 15 points end the campaign | in | logic-test.js X1-57, 60, 82 |
 | Scenario 1: jobs | adds: Catch rare beasts, gather fossils, find plants, place chests; a book card fills a set when all three kinds of source are under chests | in | logic-test.js X1-48, 50 to 52, 56, 57 |
 | Scenario 1: a beast lair on new land | adds: The hunting card as always, and a rare beast on the land | in | logic-test.js X1-49 |
@@ -155,7 +154,6 @@
 | Scenario 5: weather | replaces: A six-sided die with six troubles; a herb stops it | in | logic-test.js X1-142 to 144 |
 | Scenario 5: morning cards | adds: A disease works at once and another card is drawn | in | logic-test.js X1-141 |
 | Scenario 5: the finds of the campaign | replaces: Lose their worth and must be healed, restored or fed again by the Naturalist | in | logic-test.js X1-145, 146 |
-| Campaign only in a row | adds: Each scenario alone, with a table of set-up values for easy, normal and hard | ours: our notes keep the table of easy, normal and hard, but not which numbers belong to islands 1, 3 and 4: weapon 3/2/1 and helpers 3/2/1 are used on 4 and 5 (weapon also on 3), the rest of their start is ours | logic-test.js X1-84, 92, 149 |
 | Together with the Driftwood Box | combination: The trait of the Moaner cannot be used in this campaign | in | logic-test.js X1-86 |
 
 ### The Whispering Dark (2019, not finished yet, not offered): not started

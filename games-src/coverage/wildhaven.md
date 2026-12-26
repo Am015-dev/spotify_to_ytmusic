@@ -223,33 +223,33 @@
 | An animal in the area of its continent: 1 of 5 rewards, once per continent; all five 1 conservation | adds: new map power | in | tests/printed-test.js M1 |
 | Rescue spaces: swap 1 card; a thrown animal may go under the map, 3 at most, icons only | adds: new map power | in | tests/printed-test.js M2 |
 
-### Sea Wing (2023, on by default (Sea Wing)): not started
+### Sea Wing (2023, off by default (Sea Wing), not complete): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Sea animal cards 529-554 | 26 | 16 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 16 own sea animals | PHOTO |
-| Land animal cards 555-560 | 6 | 6 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. 6 own shore animals (herb, hunter, primate, bear, bird, farm friend) with own values | PHOTO |
-| New sponsor cards 265-280 | 16 | 5 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 5 own sponsors | PHOTO |
-| New base project 133 | 1 | 1 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own base project | PHOTO |
-| New management-plan projects 134-139 | 6 | 1 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own return project instead | PHOTO |
-| New final scoring cards 012-017 | 6 | 2 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 2 own final cards | PHOTO |
-| Replacement final cards | 7 | 0 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. no second printing: our base finals count sea animals as one more kind (tests/plots-test.js S29) | BOOK |
-| Replacement sponsor cards | 8 | 0 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. no second printing: our base sponsors count sea animals as one more kind | BOOK |
-| Replacement projects 101, 102, 131 | 3 | 0 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. no second printing: the base projects count sea animals as one more kind (tests/plots-test.js S29) | BOOK |
-| Alternate action cards (4 per action) | 20 | 10 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 10 own twists, 2 per action | BOOK |
-| Replacement standard action cards | 20 | 0 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. no second printing: tanks stand on the same Build card | BOOK |
-| Small aquariums | 4 | 4 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline | BOOK |
-| Large aquariums | 4 | 4 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own size, room and outline | BOOK |
-| Unique buildings | 4 | 1 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. one own building, the tunnel | BOOK |
+| Sea animal cards 529-554 | 26 | 26 | in: printed numbers and effects, our names; tests/wing-test.js T1, A0-A14. content/x2.json | PHOTO |
+| Land animal cards 555-560 | 6 | 6 | in: printed; tests/wing-test.js A1, A14 | PHOTO |
+| New sponsor cards 265-280 | 16 | 12 | missing: 265-270, 272, 273, 275-277, 280 in (tests/wing-test.js S265-S280); 4 open: 271, 274, 278, 279 need unpublished building outlines | PHOTO |
+| New base project 133 | 1 | 1 | in: tests/wing-test.js P133 | PHOTO |
+| New management-plan projects 134-139 | 6 | 0 | missing: the extra of each place is not public in words | PHOTO |
+| New final scoring cards 012-017 | 6 | 6 | in: tests/wing-test.js F012-F017 | PHOTO |
+| Replacement final cards | 7 | 0 | missing: not built; the game keeps the base cards, which count sea as one more kind | BOOK |
+| Replacement sponsor cards | 8 | 0 | missing: not built; the game keeps the base cards, which count sea as one more kind | BOOK |
+| Replacement projects 101, 102, 131 | 3 | 0 | missing: not built; the game keeps the base cards, which count sea as one more kind | BOOK |
+| Alternate action cards (4 per action) | 20 | 18 | missing: 18 in with the draft (tests/wing-test.js D1, x-*); open: one Association (side I act again) and one Sponsors card (side II reputation), record not complete | BOOK |
+| Replacement standard action cards | 20 | 0 | missing: not built; the game keeps the base cards, which count sea as one more kind | BOOK |
+| Small aquariums | 4 | 4 | in: holds 2 / 5; tests/wing-test.js A0, sea-test.js S4-S5 | BOOK |
+| Large aquariums | 4 | 4 | in: holds 2 / 5; tests/wing-test.js A0, sea-test.js S4-S5 | BOOK |
+| Unique buildings | 4 | 0 | missing: outlines not public | BOOK |
 | Kiosk / pavilion tiles | 3 | 0 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. digital supply without limit | BOOK |
-| Animal universities and the generic tile | 7 | 6 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. 6 own schools, no generic tile | BOOK |
-| New bonus tiles | 6 | 6 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. 6 own tiles: 2 act at once, 4 are kept | BOOK |
-| Replacement bonus tile | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. the sponsor tile is kept and used on a later turn | BOOK |
-| Replacement association board | 1 | 0 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. the animal school lies on the same board | BOOK |
+| Animal universities and the generic tile | 7 | 7 | in: all six on the board, one taken between two breaks; tests/wing-test.js U1 | BOOK |
+| New bonus tiles | 6 | 0 | missing: not built for the printed box; our kept tiles are in Our own extras | BOOK |
+| Replacement bonus tile | 1 | 0 | missing: not built; the game keeps the base cards, which count sea as one more kind | BOOK |
+| Replacement association board | 1 | 0 | missing: not built; the game keeps the base cards, which count sea as one more kind | BOOK |
 | Solo tile (35 / 45) | 1 | 0 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. no tile: the limit rises by itself | BOOK |
 | Alternate counters per colour | 3 | 0 | missing: Out by decision: only a second look of the wooden counters; on a screen each zoo already has its own colour | BOOK |
 | Animal-shaped project tokens per colour | 7 | 0 | missing: Out by decision: only a second look of the project cubes; the board shows who supported what in his colour | BOOK |
-| Outlines of aquariums and unique buildings, university bonuses | 6 | 3 | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. own outlines and bonuses | BOOK |
+| Outlines of aquariums and unique buildings, university bonuses | 6 | 0 | not public: outlines of the unique buildings were never published | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

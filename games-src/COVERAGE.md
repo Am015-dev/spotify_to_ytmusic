@@ -81,7 +81,7 @@ Things and rules: how many are in with the published number and function. A box 
 | final-approach | The base game | 53 of 55 | 33 of 36 | 0 | 4 | 0 | 1 | incomplete |
 | final-approach | Postcard Airports | 15 of 15 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | final-approach | Return Visits | 5 of 5 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
-| final-approach | Rough Air | 39 of 42 | 21 of 23 | 0 | 5 | 0 | 0 | incomplete |
+| final-approach | Rough Air | 20 of 42 | 21 of 23 | 0 | 5 | 0 | 19 | incomplete |
 | sands-of-qamar | The base game | 21 of 25 | 39 of 41 | 0 | 6 | 0 | 0 | incomplete |
 | sands-of-qamar | Three more djinns (promo cards) | 3 of 4 | 4 of 4 | 0 | 0 | 0 | 1 | incomplete |
 | sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
@@ -116,14 +116,14 @@ Things and rules: how many are in with the published number and function. A box 
 | crown-city-smash | The base game | 13 of 14 | 37 of 38 | 0 | 1 | 0 | 1 | incomplete |
 | crown-city-smash | Gift cards of the first year | 11 of 11 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | crown-city-smash | Secret powers | 11 of 11 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
-| crown-city-smash | Costume Party | 6 of 9 | 8 of 8 | 0 | 2 | 0 | 1 | incomplete |
+| crown-city-smash | Costume Party | 8 of 9 | 8 of 8 | 0 | 0 | 0 | 1 | incomplete |
 | crown-city-smash | Cult pack | 4 of 4 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
-| crown-city-smash | Spire pack | 4 of 5 | 6 of 6 | 0 | 1 | 0 | 0 | incomplete |
-| crown-city-smash | Curse pack | 5 of 6 | 7 of 7 | 0 | 1 | 0 | 0 | incomplete |
-| crown-city-smash | Rampage pack | 6 of 7 | 8 of 8 | 0 | 1 | 0 | 0 | incomplete |
+| crown-city-smash | Spire pack | 5 of 5 | 6 of 6 | 0 | 0 | 0 | 0 | complete |
+| crown-city-smash | Curse pack | 6 of 6 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
+| crown-city-smash | Rampage pack | 7 of 7 | 8 of 8 | 0 | 0 | 0 | 0 | complete |
 | crown-city-smash | Anniversary crate | 4 of 4 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
-| crown-city-smash | Menace gauge | 4 of 5 | 5 of 5 | 0 | 1 | 0 | 0 | incomplete |
-| crown-city-smash | Mask pack | 5 of 7 | 9 of 9 | 0 | 2 | 0 | 0 | incomplete |
+| crown-city-smash | Menace gauge | 5 of 5 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| crown-city-smash | Mask pack | 5 of 7 | 9 of 9 | 0 | 0 | 0 | 2 | incomplete |
 | crown-city-smash | Brainjack | 11 of 12 | 8 of 9 | 0 | 2 | 0 | 0 | incomplete |
 | crown-city-smash | Stray gifts (later promo cards and monsters) | 8 of 12 | 1 of 2 | 0 | 0 | 0 | 5 | incomplete |
 | lantern-dive | The base game | 31 of 32 | 55 of 58 | 0 | 3 | 0 | 1 | incomplete |
@@ -172,7 +172,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | Southern Garden hummingbirds | 9 of 18 | 20 of 21 | 1 | 7 | 0 | 2 | incomplete |
 | perch-and-plume | Learner pack | 1 of 2 | 0 of 1 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
-| shipwreck-isle | The Survey Ship | 13 of 21 | 27 of 29 | 0 | 9 | 0 | 1 | incomplete |
+| shipwreck-isle | The Survey Ship | 12 of 21 | 27 of 27 | 1 | 0 | 0 | 8 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
 | shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
@@ -245,7 +245,7 @@ Things and rules: how many are in with the published number and function. A box 
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |
 | wildhaven | Ravine Maps | 3 of 3 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
-| wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 44 | 3 | 0 | not started |
+| wildhaven | Sea Wing | 7 of 23 | 0 of 24 | 0 | 25 | 14 | 1 | incomplete |
 | wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
 | wildhaven | Guest Cards | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | wildhaven | Game Hall | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |

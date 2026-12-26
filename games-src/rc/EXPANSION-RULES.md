@@ -32,6 +32,8 @@ Five linked scenarios and pieces for every scenario. Same castaways and same num
 
 Built (`ship.js`, tests X1-1 to X1-35): the 14 cards, the marks, the 5 crew members, the Missionary. The Surgeon's pawn has nothing else to do, so he works by himself: herb one day, healing the next time somebody is hurt.
 
+**26 Dec (owner: nothing made up).** Islands 1 and 2 are offered: their sheets and cards were seen in photos; island 1 ends the voyage at 0 to 15 points (printed), island 2 asks for the six ship parts (rule book), barrels are no longer part of the goal; the Naturalist’s 6 mornings carry the book sign. Islands 3 to 5 cannot be chosen (how they are won is not public); their code and the notes below stay only for old saves. Public facts are in content/x1.json. Our two easier modes, the free food and wood of the first game and the extra start goods of journey stops are gone.
+
 **Campaign** (the goals of its five scenarios stand on a page that no public source shows, so the goals are OURS; islands 1 and 2 are built: `survey.js`, `survey-ship.js`, tests X1-40 to X1-86; islands 3 to 5 are not, see their open points below)
 - *The Naturalist* always plays, extra: 1 pawn, collects det, can be first player, eats, sleeps outside like all; not counted for costs or "number of players". Life 4 hearts, down arrow, 4 hearts (scenario 2 with bonus: 6, arrow, 4). Skills: 3 det cover a morale arrow on any sheet until the end of the scenario; 2 det when hunting: beast strength -1; own pawn + 2 det: remove a black marker from a place next to the camp (usable after the action phase).
 - *Crew* cards drawn per scenario: easy 2, standard 1, hard 0.

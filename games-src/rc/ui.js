@@ -1,7 +1,7 @@
 // ---------- the frame around the table: title, windows, menu, settings, start of a game, taps ----------
 const $=s=>document.querySelector(s);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // the end of a won island of the Survey Ship: the next one can go on from it
-const PREV={survey2:'survey1',survey3:'survey2',survey4:'survey3',survey5:'survey4'},NTH=['first','second','third','fourth','fifth'],nextOf=k=>Object.keys(PREV).find(n=>PREV[n]===k),carryKey=k=>'swi_survey'+(k==='survey2'?'':k.slice(6));
+const PREV={survey2:'survey1',survey3:'survey2',survey4:'survey3',survey5:'survey4'},NTH=['first','second','third','fourth','fifth'],nextOf=k=>Object.keys(PREV).find(n=>PREV[n]===k&&SCEN_ORDER.includes(n)),carryKey=k=>'swi_survey'+(k==='survey2'?'':k.slice(6));
 const carry1=k=>{try{const c=JSON.parse(localStorage.getItem(carryKey(k||'survey2'))||'null');return c&&c.chars&&(k&&k!=='survey2'||c.map)?c:null}catch(e){return null}};
 function carrySave(){const n=nextOf(G.scen);
   // the whole voyage without one lost island is worth 10 points more
@@ -10,7 +10,7 @@ function carrySave(){const n=nextOf(G.scen);
 const goesOn=s=>!!PREV[s.scen]&&s.goOn!==false&&!!carry1(s.scen);
 function goOnSet(on){const s=UI.setup,c=carry1(s.scen);s.goOn=on;if(on&&c){s.chars=c.chars.filter(x=>!x.nat).map(x=>x.k);if(s.chars.includes('missionary'))s.x.sfolk=1;if(s.chars.some(k=>k==='gamer'||k==='sailor'))s.x.folk=1}setMode(s)}
 const boxN=S=>S.box==='survey'?', Survey Ship':', Driftwood Box';
-const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2','survey3','survey4','survey5'];
+const SCEN_ORDER=['marooned','hexed','stranded','volcano','raiders','settlers','doctor','captain','cages','clocks','cove','survey1','survey2'];   // survey3 to survey5 are not offered: what wins them is not public. Their code stays so that an old save opens.
 // one die: an ivory cube, a drawn sign and the word for it
 const DSYM={tick:'<path d="M13 25l8 8 15-18" stroke="#2c7a36" stroke-width="6"/>',cross:'<path d="M15 15l18 18M33 15L15 33" stroke="#b3271c" stroke-width="6"/>',drop:'<path d="M24 9c-6 9-10 14-10 19a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="#b3271c"/>',ask:'<path d="M17 18c0-9 15-9 15 0 0 6-8 5-8 12M24 37v.5" stroke="#8a5200" stroke-width="5"/>',dot:'<circle cx="24" cy="24" r="4" fill="#6b5a3c"/>',
  cloud:'<path d="M14 28a6 6 0 0 1 2-11 9 9 0 0 1 17 2 5 5 0 0 1 0 9z" fill="#4c7ba3"/><path d="M17 33l-2 5M25 33l-2 5M33 33l-2 5" stroke="#4c7ba3" stroke-width="3"/>',snow:'<path d="M24 10v28M12 17l24 14M36 17L12 31" stroke="#3d7fb5" stroke-width="4"/>',paw:'<ellipse cx="24" cy="30" rx="8" ry="6.500" fill="#5a3a1c"/><circle cx="14" cy="22" r="3.500" fill="#5a3a1c"/><circle cx="21" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="28" cy="16" r="3.500" fill="#5a3a1c"/><circle cx="35" cy="22" r="3.500" fill="#5a3a1c"/>'};
@@ -83,10 +83,8 @@ const SHEETS={
 // Play = scenario 1 by the published rules (playbook 3.5c). Every other mode is a named choice that says what it changes; kind = our own arranged piles, weather dice from that day (0 = none)
 const MODES={standard:{n:'By the book',items:2,x:'The published rules: all piles shuffled, 2 starting items. Friday helps 1 or 2 castaways. The dog comes only when you are alone.'},
  easy:{n:'With help',items:4,dog:1,x:'The rule book’s own help: Friday, the dog, 4 starting items and kinder morning cards. Weather and piles as by the book.'},
- late:{n:'Late storms',items:4,dog:1,kind:7,x:'Our own easier game: With help, and weather dice only from day 7, mountains early in the land pile, weak animals first, 3 food and 3 wood on day 1.'},
- kind:{n:'Gentle island',items:4,dog:1,kind:0,x:'Our own easiest game: Late storms, but no weather dice at all. Rain comes only from cards.'},
  hard:{n:'Hard',items:1,x:'The rule book’s harder game: 1 starting item and harsher morning cards.'}};
-function setMode(s){if(!MODES[s.diff])s.diff='standard';if(MODES[s.diff].kind!=null&&s.scen!=='marooned')s.diff='easy';const m=MODES[s.diff],n=s.chars.length;s.items=m.items;s.friday=!!m.dog||n<=2;s.dog=!!m.dog||n===1}
+function setMode(s){if(typeof SCEN_ORDER!=='undefined'&&!SCEN_ORDER.includes(s.scen))s.scen='marooned';if(!MODES[s.diff])s.diff='standard';const m=MODES[s.diff],n=s.chars.length;s.items=m.items;s.friday=!!m.dog||n<=2;s.dog=!!m.dog||n===1}
 UI.setup={scen:'marooned',chars:['carpenter','cook'],ai:{},friday:true,dog:false,items:2,diff:'standard',x:{}};// the extras start on (owner, 23 Dec 2026): every card and rule of the finished boxes. The helpers stay off, they make the game easier than the rule book's
 const HDOGX='A pawn for the hunt only: weapon +1 there and 1 wound less.';
 const XDEF=()=>Object.fromEntries(Object.keys(XPARTS).filter(k=>XPARTS[k].b!=='crew').map(k=>[k,1]));UI.setup.x=XDEF();
@@ -126,14 +124,12 @@ function openStart(){if(UI.setup0){UI.setup=UI.setup0;UI.setup0=null}   // a cha
 function tutDeal(){G.learn=1;G.res.food=Math.max(3,G.res.food);G.res.wood=Math.max(3,G.res.wood);if(G.scen==='marooned')G.tileDeck=[4,5,10,6,3,1,2,7,9,11];G.ev.threat=[null,null];G.wxT={};
   const harm=k=>{try{return opsValue(CARD[k].ev||[])+opsValue(CARD[k].te||[])}catch(e){return 0}};const mild=[...new Set(EVENTS.map(e=>e.k))].filter(k=>k!=='chillrain').sort((a,b)=>harm(b)-harm(a)).slice(0,14);
   G.ev.deck=['chillrain'].concat(shuffle(mild)).slice(0,G.ev.deck.length);const st=k=>BEAST[k]?BEAST[k].str:3;G.beast.sort((a,b)=>st(a)-st(b))}
-// our own easier modes on Marooned (MODES with kind): the kind start with the real event cards, and weather from day wxFrom (0 = only from cards). Win rates: rules-notes.md
-function kindDeal(wxFrom){const wx=JSON.stringify(wxTab()),ev=G.ev.deck.slice(),th=G.ev.threat.slice();tutDeal();G.ev.deck=ev;G.ev.threat=th;G.wxT={};if(wxFrom){const w=JSON.parse(wx);for(const r in w)if(+r>=wxFrom)G.wxT[r]=w[r]}G.wxFrom=wxFrom||0}
 function clearTable(){UI.modal=null;UI.overSeen=false;UI.hold=UI.open=UI.idea=null;UI.hint=0;UI.fx.length=0;UI.cmpDone=false;UI.pg='isle';UI.ideaMemo=null;closeSheet();dayReset()}
-function beginGame(){const s=UI.setup;clearTable();const all=s.chars.every(k=>s.ai[k]);if(!UI.cmpDef)setMode(s);const m=UI.cmpDef?null:MODES[s.diff],kind=m&&m.kind!=null;
-  UI.recBusy=1;try{newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,wreck:!UI.cmpDef&&s.wreck,letters:lettersHad(),carry:!UI.cmpDef&&goesOn(s)?carry1(s.scen):null,x:UI.cmpDef?null:s.x,diff:kind?'easy':s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist,start:UI.cmpDef.start,level:UI.cmpDef.level,easy:UI.cmpDef.easy}:null,noIntro:true});if(kind)kindDeal(m.kind);if(m)G.modeK=s.diff}finally{UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);   // day 1 begins at the plan: the picture told the story, nothing has happened yet
+function beginGame(){const s=UI.setup;clearTable();const all=s.chars.every(k=>s.ai[k]);if(!UI.cmpDef)setMode(s);const m=UI.cmpDef?null:MODES[s.diff];
+  UI.recBusy=1;try{newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,wreck:!UI.cmpDef&&s.wreck,letters:lettersHad(),carry:!UI.cmpDef&&goesOn(s)?carry1(s.scen):null,x:UI.cmpDef?null:s.x,diff:s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist,start:UI.cmpDef.start,level:UI.cmpDef.level,easy:UI.cmpDef.easy}:null,noIntro:true});if(m)G.modeK=s.diff}finally{UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);   // day 1 begins at the plan: the picture told the story, nothing has happened yet
   UI.modal='intro';renderModal();refresh();page('isle')}
 // the first game: Marooned, Carpenter and Cook and Friday, the whole camp and island from the first second; day 1 explains the aim and the pawns, day 2 the rain, day 3 the shelter, then the tips stop
-function firstGame(){UI.cmpDef=null;clearTable();const keep=DEFSEED;DEFSEED=7;UI.recBusy=1;try{newGame({scen:'marooned',chars:['carpenter','cook'],humans:[true,true],mode:'solo',friday:true,dog:false,items:0,diff:'easy',noIntro:true,tutorial:true});G.ev.threat=[null,'crates'];G.first3=1;G.lesson=1}finally{DEFSEED=keep;UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);
+function firstGame(){UI.cmpDef=null;clearTable();const keep=DEFSEED;DEFSEED=7;UI.recBusy=1;try{newGame({scen:'marooned',chars:['carpenter','cook'],humans:[true,true],mode:'solo',friday:true,dog:false,items:0,diff:'easy',noIntro:true});G.first3=1;G.lesson=1}finally{DEFSEED=keep;UI.recBusy=0}UI.beats.splice(0,UI.beats.length-1);
   try{localStorage.setItem('swi_first','1')}catch(e){}UI.modal='intro';renderModal();refresh();page('isle')}
 function retryGame(){const o=G,s=UI.setup,old=DEFSEED;s.scen=o.scen;s.chars=o.chars.filter(c=>!c.npc&&!c.nat).map(c=>c.k);if(!UI.cmpDef)s.x=Object.assign({},o.x);s.goOn=!!o.from1;if(!UI.cmpDef)s.diff=o.modeK||(o.learn?'kind':'standard');DEFSEED=o.seed;try{beginGame()}finally{DEFSEED=old}}
 function loadSaved(){let g=null;try{g=JSON.parse(localStorage.getItem(SAVE))}catch(e){}if(!g||!g.v){toast('No saved game found.');openStart();return}

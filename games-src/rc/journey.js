@@ -8,9 +8,9 @@ function campMetrics(g){return {won:!!(g.over&&g.over.win),rounds:g.round,wounds
 // an old save of the ten chapters keeps its place: the new stops before the furthest one count as passed
 function campMigrate(){const p=cmpRead(CMPKEY);if(!p||!p.ch||p.road)return;let far=-1;CMP.chapters.forEach((c,i)=>{if(p.ch[c.id]&&p.ch[c.id].beaten)far=i});
   CMP.chapters.slice(0,far+1).forEach(c=>{if(!(p.ch[c.id]&&p.ch[c.id].beaten))p.ch[c.id]={beaten:true,passed:true,stars:0,tries:0,losses:0}});p.road=1;cmpWrite(CMPKEY,p)}
-// the level is help, never a hidden rule: set-up and start of the level replace those of the stop
-function campLevel(d,l){Object.assign(d.setup,(d.help||{})[l]||{});d.start=Object.assign({},d.setup.start);d.level=l;
-  if(d.easy){const n=(d.help||{})[l==='hard'?'medium':'easy']||{};Object.assign(d.setup,n);const s=d.start=Object.assign({},n.start);if(l==='easy'){s.food=(s.food||0)+2;s.wood=(s.wood||0)+2;s.wxFrom=0}}
+// the level is help, never a hidden rule: the set-up of the level (items, dog, Friday, the rule book's own easier mornings) replaces that of the stop.
+// Start goods that are not in the printed box are not given.
+function campLevel(d,l){Object.assign(d.setup,(d.help||{})[l]||{});if(d.easy)Object.assign(d.setup,(d.help||{})[l==='hard'?'medium':'easy']||{});d.start={};d.level=l;
   // the sea chest: a thing we chose is always among the starting items, in place of a random one
   d.chest=d.setup.scen==='raiders'?[]:(cmpRead(CHESTKEY)||[]).filter(Boolean).slice(0,d.setup.items);if(d.chest.length)d.start.chest=d.chest}
 const listWords=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
