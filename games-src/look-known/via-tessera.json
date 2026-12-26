@@ -5,6 +5,7 @@
 "axe_pages": [
 "menu-phone.json",
 "vt-board-phone.json",
+"vt-boxes-phone.json",
 "vt-build-phone.json",
 "vt-govern-phone.json",
 "vt-market-phone.json",

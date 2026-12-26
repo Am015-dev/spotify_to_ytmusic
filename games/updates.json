@@ -1,6 +1,36 @@
 [
  {
   "date": "2026-12-26",
+  "game": "via-tessera",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "wickdeep",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
+  "game": "rampart-and-vine",
+  "title": "Boxes and cards",
+  "items": [
+   "See every card and piece, box by box",
+   "Each box shows how many it has and what is missing"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "wildmark",
   "title": "Boxes and cards",
   "items": [

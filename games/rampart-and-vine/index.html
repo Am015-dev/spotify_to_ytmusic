@@ -1194,6 +1194,47 @@ html .seat:has(.xpheld) .sl1{flex:0 0 auto}html .seat:has(.xpheld) .sl2{min-widt
   #gxr#gxr .gxr-toc{display:block}
 }
 
+/* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
+#gxBoxes{position:fixed;inset:0;z-index:2147480500;display:grid;grid-template:auto minmax(0,1fr)/430px minmax(0,1fr);background:var(--bx-bg);color:var(--bx-ink);font:400 18px/1.4 var(--bx-font)}
+#gxBoxes :is(h2,h3,p,b,em,i,strong){margin:0;font-family:var(--bx-font);font-style:normal;letter-spacing:0;text-transform:none;text-shadow:none;-webkit-text-stroke:0;color:inherit}
+#gxBoxes button{font-family:var(--bx-font);cursor:pointer}#gxBoxes button:focus-visible{outline:3px solid #1b63c9;outline-offset:2px}
+#gxBoxes>header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:calc(8px + var(--sat,0px)) 20px 8px;background:var(--bx-acc);border-bottom:3px solid var(--bx-line)}
+#gxBoxes>header h2{font-size:28px;line-height:1.15}#gxBoxes .bpsum{flex:1;text-align:right}
+.bplist,.bpcards{overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(24px + var(--sab,0px))}
+.bplist{display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;border-right:3px solid var(--bx-line)}.bpq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bpq .bpb{text-align:center}
+.bpr{display:grid;grid-template-columns:minmax(0,1fr) 78px;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-off);overflow:hidden}.bpr.on{background:var(--bx-sheet)}.bpr.cur{box-shadow:0 0 0 3px var(--bx-acc),0 0 0 5px var(--bx-line)}
+#gxBoxes .bpo{display:block;border:0;background:none;color:inherit;text-align:left;padding:10px 14px;font-size:16px;line-height:1.35}.bpo :is(b,span,em){display:block}#gxBoxes .bpo b{font-size:20px}#gxBoxes .bpo em{font-weight:700;color:var(--bx-link)}
+#gxBoxes .bps{display:grid;place-content:center;justify-items:center;gap:4px;border:0;border-left:1px solid var(--bx-rule);background:none;color:inherit;padding:0;font-size:15px;font-weight:700}
+.bps i{display:block;box-sizing:border-box;width:50px;height:28px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-rule);position:relative}.bps i::after{content:'';position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bx-line)}.bps[aria-checked=true] i{background:var(--bx-acc)}.bps[aria-checked=true] i::after{left:auto;right:2px}
+.bpin{align-self:center;text-align:center;font-weight:700;font-size:15px}
+.bph{display:flex;align-items:center;justify-content:space-between;gap:16px}#gxBoxes .bph h2{font-size:28px}#gxBoxes .bpcards h3{font-size:22px;margin:24px 0 10px}
+.bpk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#gxBoxes .bpk button{min-height:44px;padding:4px 16px;border:2px solid var(--bx-line);border-radius:22px;background:var(--bx-sheet);color:var(--bx-ink);font-size:16px;font-weight:700}#gxBoxes .bpk button[aria-pressed=true]{background:var(--bx-acc)}#gxBoxes .bpk i{font-weight:400}
+.bpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#gxBoxes .bpc{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid var(--bx-line);border-radius:12px;background:var(--bx-sheet);color:inherit;text-align:left;font-size:16px;line-height:1.4}
+#gxBoxes .bpc:hover{background:var(--bx-hover)}.bpp{display:grid;place-items:center;width:100%;aspect-ratio:360/220;overflow:hidden;border-bottom:2px solid var(--bx-line);border-radius:10px 10px 0 0;background:var(--bx-pic)}.bpp .cpic{display:block;width:100%;height:100%;object-fit:cover}.bpp:not(.bpf) :is(svg,img):not(.cpic){width:auto;height:86%;max-width:90%;object-fit:contain}
+.bpn{background:#6b2fa0}#gxBoxes .bpn i{font-weight:700;font-size:72px;line-height:1;color:#fff}
+.bpt{display:grid;gap:4px;align-content:start;padding:10px 14px 14px}#gxBoxes .bpt b{font-size:20px;line-height:1.2}#gxBoxes .bpt em{color:var(--bx-soft);font-size:15px}
+.bpx{position:absolute;right:8px;top:8px;padding:2px 10px;border:2px solid var(--bx-line);border-radius:14px;background:var(--bx-acc);font-weight:700;font-size:15px}
+.bpm{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.bpm>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:8px 12px;border:2px solid var(--bx-line);border-left:8px solid var(--mc);border-radius:12px;background:var(--bx-sheet);font-size:16px}.bpm :is(img,svg){width:84px;height:84px;object-fit:contain}.bpm span span,.bpm b{display:block}#gxBoxes .bpm b{font-size:20px}
+.bpbig{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(16,8,32,.75)}.bpbig>div{box-sizing:border-box;width:min(520px,100%);max-height:100%;overflow-y:auto;border:3px solid var(--bx-line);border-radius:16px;background:var(--bx-bg);padding-bottom:18px}.bpbig .bpp{border-radius:0}#gxBoxes .bpbig .bpt b{font-size:28px}#gxBoxes .bpbig .bpt em{font-size:16px}#gxBoxes .bpbig p,.bpbig .bpt{padding:0 20px;margin-top:12px}#gxBoxes .bpbig .bpb{display:block;width:calc(100% - 40px);margin:16px 20px 0;text-align:center}
+@media (max-width:899px){#gxBoxes{grid-template-columns:minmax(0,1fr)}#gxBoxes.list .bpcards,#gxBoxes.cards .bplist{display:none}#gxBoxes>header{gap:10px;padding-inline:10px}#gxBoxes>header h2{flex:1}#gxBoxes .bpsum,#gxBoxes .bph h2{display:none}.bplist,.bpcards{border:0;padding-inline:14px}
+ .bpk{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:0 14px 4px}#gxBoxes .bpk button{flex:none}.bpm{grid-template-columns:minmax(0,1fr)}
+ .bpg{grid-template-columns:minmax(0,1fr);gap:10px}#gxBoxes .bpc{display:grid;grid-template-columns:116px minmax(0,1fr)}.bpc>.bpt:first-child{grid-column:1/-1}.bpc .bpp{aspect-ratio:auto;height:100%;min-height:92px;border:0;border-right:2px solid var(--bx-line);border-radius:10px 0 0 10px}.bpc .bpx{right:auto;left:6px;top:6px}}
+#gxBoxes#gxBoxes :is(h2,h3){font-family:var(--bx-font)!important;font-weight:700;color:var(--bx-ink)!important}#gxBoxes#gxBoxes .bpsum{color:var(--bx-ink)!important}
+#gxBoxes .bpb{box-sizing:border-box;min-height:48px;padding:8px 18px;border:2px solid var(--bx-line);border-radius:10px;background:var(--bx-sheet);color:var(--bx-ink);font:700 18px/1.3 var(--bx-font);white-space:nowrap}
+#gxBoxes .bpb:hover{background:var(--bx-hover)}#gxBoxes :is(.bpb.go,.bpk button[aria-pressed=true],.bpx){background:var(--bx-acc);color:var(--bx-accink)}
+#gxBoxes>header{background:var(--bx-head)}#gxBoxes#gxBoxes>header :is(h2,.bpsum){color:var(--bx-headink)!important}#gxBoxes .bpnote{margin:-4px 0 10px;color:var(--bx-soft)}
+@media (max-width:899px){#gxBoxes>header h2{font-size:21px}#gxBoxes .bpb{padding-inline:14px;font-size:16px}#gxBoxes{font-size:16px}#gxBoxes .bpcards h3{font-size:19px}}
+#gxBoxes .bpf{aspect-ratio:auto;padding:10px;overflow:visible}.bpf>*{pointer-events:none}
+@media (max-width:899px){#gxBoxes .bpc .bpf{padding:6px;place-items:start center}}
+#gxBoxes :is(.bpc,.bpo){font-weight:400}
+/* Boxes and cards (shell/gx-boxes.css) in the colours of this table */
+#gxBoxes{--bx-bg:#f6ead2;--bx-ink:#2d2016;--bx-soft:#554332;--bx-line:#6b1c2c;--bx-rule:#e0cda6;--bx-sheet:#fbf3e0;--bx-off:#ecdfc2;--bx-hover:#fdeec2;--bx-acc:#a94a29;--bx-accink:#fff;--bx-link:#8a3420;--bx-head:#6b1c2c;--bx-headink:#fdf1d8;--bx-pic:#e7dcbb;user-select:text}
+#gxBoxes .bpp>svg,#gxBoxes .bpp .pc,#gxBoxes .bpp .pc>*,#gxBoxes .bpp>.ic,#gxBoxes .bpp>.ic svg,#gxBoxes .bpp>span>svg,#gxBoxes .bpp>span>.ic,#gxBoxes .bpp>span>.ic svg{width:100%;height:100%;object-fit:contain}
+#gxBoxes .bpp>span{display:block;width:100%;height:100%}
+.bxrow{display:flex;gap:8px;align-self:stretch;justify-content:center}#modal .bxrow .btn{flex:1 1 0;padding-inline:0;min-width:0;margin-top:0;margin-bottom:0}
+@media (max-width:759px){#modal .bxrow{gap:4px}#modal .bxrow .btn{flex:1 1 34%;font-size:16px;white-space:nowrap}#modal .bxrow .btn+.btn{flex:1 1 58%}}
+
 :root{--gxh-btn:#b5532f;--gxh-accent:#e0a83a;--gxh-bg:#f6ead2;--gxh-font:var(--ff)}</style>
 <style>
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
@@ -2288,6 +2329,21 @@ const GXM={  menuList(list,settings,close){const m=document.createElement('div')
       { kind: 'fn', name: 'rule 1: every text node in the drawer at least 13/16 px', fn: function () { return minFont('#menu'); } },
       { kind: 'fn', name: 'rule 2: each menu label sits inside its row art with 12 px inset', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll('#menu button:not(.opt)'), function (b, i) { var a = window.__rowArt[i]; if (bad || !a) return; var R = b.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(b); var t = rg.getBoundingClientRect(); var al = R.left + a.l * R.width, ar = R.left + a.r * R.width; if (t.left < al + 12 || t.right > ar - 12) bad = '"' + b.textContent.trim().slice(0, 14) + '" text ' + Math.round(t.left) + '-' + Math.round(t.right) + ' art ' + Math.round(al) + '-' + Math.round(ar); }); return bad || true; } },
       { kind: 'fn', name: 'rule 3: tips switches use the same button style as the start screen', fn: function () { var o = [].filter.call(document.querySelectorAll('#menu [data-gxh]'), vis); return (o.length && o.every(function (b) { return b.classList.contains('opt'); })) || 'tips chips are a different style'; } }
+    ]
+  });
+})();
+;(function () {
+  if (!window.GXS) return;
+  GXS.add({
+    id: 'rv-boxes', name: 'Boxes and cards', ask: 'Is every box listed with its count?', seed: 12, group: 'UI', when: function () { return typeof BXP !== 'undefined' && typeof showStart === 'function'; },
+    setup: function () { showStart(); document.querySelector('#modal [data-a="boxes"]').click(); },
+    checks: [
+      { kind: 'fn', name: 'only the known gaps', fn: function () { var m = BXP.missing(), want = ['Base box 112 of 117', 'Taverns and basilicas 32 of 33', 'Merchants and masons 56 of 57', 'Watch keeps and hostages 48 of 49', 'Shrines, sieges and blank tiles 9 of 12', 'Gliders 9 of 10', 'Royal messengers 14 of 15', 'River crossings by ferry 16 of 17', 'Buried silver-and-gold 25 of 26', 'The two spellcasters 10 of 11', 'Toll thieves 14 of 15'];
+        var got = m.map(function (s) { return s.replace(/ tiles and pieces$/, ''); }); return got.join('; ') === want.join('; ') || got.join('; '); } },
+      { kind: 'fn', name: 'a switch moves', fn: function () { BXP.open('x7'); var a = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); var b = BXP.on('x7'); document.querySelector('#gxBoxes [data-bpsw="x7"]').click(); return (a !== b && BXP.on('x7') === a) || 'switch stuck'; } },
+      { kind: 'fn', name: 'the base box shows its real number', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var t = document.querySelector('#gxBoxes .bph').textContent; return /112 of 117/.test(t) || t; } },
+      { kind: 'fn', name: 'every card has a picture and text', fn: function () { var bad = [], n = 0; document.querySelectorAll('#gxBoxes [data-bpbox]').forEach(function (x) { var id = x.getAttribute('data-bpbox'); document.querySelector('#gxBoxes [data-bpbox="' + id + '"]').click(); document.querySelectorAll('#gxBoxes .bpc').forEach(function (c) { n++; if (!c.querySelector('.bpp svg,.bpp img') || c.querySelector('.bpt').textContent.length < 20 || /undefined|NaN/.test(c.querySelector('.bpt').textContent)) bad.push(id + ' ' + c.getAttribute('data-bpcard')); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); return (n > 100 && !bad.length) || n + ' cards, bad: ' + bad.slice(0, 5).join(', '); } },
+      { kind: 'fn', name: 'a card opens big', fn: function () { document.querySelector('#gxBoxes [data-bpcard]').click(); return !!document.querySelector('#gxBoxes .bpbig') || 'no big card'; } }
     ]
   });
 })();
@@ -5811,6 +5867,8 @@ const WHEEL_NAMES=['luck','tax','famine','storm','inquisition','plague'];
 const WHEEL_SPACES=[1,2,1,2,1,2];   // crown spaces of each sector (assumed: the spec gives only the one- and two-space cases)
 const CROWNK=['f','big','shw','ph','may'];
 const GOODS=['wine','grain','cloth'];
+// what lies in the supply of each box (the Boxes and cards page counts from here): followers a colour, the little buildings, gold bars, fleas, ferries, cards of each gift, the circus animals, the royal messages
+const STOCK={fol:7,houses:18,gold:16,fleas:18,ferries:8,gifts:5,fruit:[5,4,3,2],animals:[7,6,6,5,5,5,4,4,4,4,4,3,3,3,3,1],msgs:['road','town','priory','pen','kn','fa','tile','one']};
 // the gift cards (switch gi): five of each kind; each kind is offered only when it can do something (see giftOK)
 const GIFTK=['synod','sweep','lie','cash','two'];
 const FLOORS={2:10,3:9,4:7,5:6,6:5};   // tower floors each player has, by number of players
@@ -5822,7 +5880,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.wy){G.wyr={at:null,aside:[],mv:null};G.spr=null}
   if(ex.kr)G.kr={crown:null,cs:0,outlaw:null,os:0};
   if(ex.ab)G.abq=null;
-  if(ex.fr){G.fer={};G.ferL=8}   // ferries (switch fr): G.fer maps a lake tile's key to its two road segments (local numbers), see roadsAnew
+  if(ex.fr){G.fer={};G.ferL=STOCK.ferries}   // ferries (switch fr): G.fer maps a lake tile's key to its two road segments (local numbers), see roadsAnew
   if(ex.wr)G.rose=null;   // the wind roses (switch ex.wr): the last full rose laid, {k:5,r,x,y}; see roseLaid
   if(ex.sp){G.baz=null;G.bazQ=[];G.bazDue=null;G.br0=BR0}   // the bazaar auction (switch ex.sp): see startBazaar; br0: the bridge numbers (see fixSave)
    if(ex.cs||ex.c2)G.sq=null;   // field signs (see signDue): the sign question of the turn, only with the switch on
@@ -5831,20 +5889,20 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(ex.hi)G.under=[];   // the hills box: tiles taken unseen under a hill (see hillTake)
    if(ex.hi)G.bag=SHEEP_BAG.slice();   // the hills box: the sheep bag (see drawSheep)
    // the circus box (switch ex.ci): the ring tile holds the tent; the bag gives each circus tile its value (see scoreCircus)
-    if(ex.ci)G.cir={at:null,val:null,bag:shuffle([7,6,6,5,5,5,4,4,4,4,4,3,3,3,3,1]),out:[]};
+    if(ex.ci)G.cir={at:null,val:null,bag:shuffle(STOCK.animals.slice()),out:[]};
     // the acrobats (switch ex.ci): tile key -> the seats of the normal followers standing there, up to three (see acroFigMoves)
     if(ex.ci)G.acr={};
   const brN=np<=4?3:2;if(ex.sp){G.brTotal=brN*np;G.keeps=[];G.keepTotal=brN*np}   // bridge supply: each seat has brN bridges and brN keeps; G.keeps holds the keeps built
   for(let i=0;i<np;i++){const seat=o.seats?o.seats[i]:(o.mode==='hot'||(o.mode!=='ai'&&i===0))?'human':'ai';
     G.pl.push({i,nm:(o.names&&o.names[i])||PNAMES[i],human:seat==='human',lv:(o.lv&&o.lv[i])||'normal',score:0,brg:ex.sp?brN:0,kee:ex.sp?brN:0,
-      sup:{f:7,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
+      sup:{f:STOCK.fol,big:ex.ic?1:0,bld:ex.tb?1:0,pig:ex.tb?1:0,abb:ex.abb?1:0,may:ex.ab?1:0,car:ex.ab?1:0,brn:ex.ab?1:0,...(ex.hi?{shp:1}:{}),shw:ex.ci?1:0,...(ex.ph?{ph:1}:{})},...(ex.rb?{rob:null}:{}),abbey:ex.ab?1:0,goods:{wine:0,grain:0,cloth:0},sc:{road:0,town:0,priory:0,field:0,goods:0,extra:0},end:{road:0,town:0,priory:0,field:0,goods:0,extra:0}})}
   // the royal messages (switch ms): the eight messages are shuffled into G.msg; each seat has two score markers p.mk=[a,b], a+b=score
-  if(ex.ms){G.msg=shuffle(['road','town','priory','pen','kn','fa','tile','one']);G.msgUp=null;for(const p of G.pl)p.mk=[0,0]}
+  if(ex.ms){G.msg=shuffle(STOCK.msgs.slice());G.msgUp=null;for(const p of G.pl)p.mk=[0,0]}
   // gift cards (switch gi): the deck G.gft and the discard G.gfd; each seat holds p.gf (kinds), none at the start
-  if(ex.gi){G.gft=shuffle(GIFTK.flatMap(k=>[k,k,k,k,k]));G.gfd=[];for(const p of G.pl)p.gf=[]}
+  if(ex.gi){G.gft=shuffle(GIFTK.flatMap(k=>Array(STOCK.gifts).fill(k)));G.gfd=[];for(const p of G.pl)p.gf=[]}
   for(const p of G.pl){if(o.sk&&o.sk[p.i]!=null)p.sk=o.sk[p.i];if(o.style&&o.style[p.i])p.style=o.style[p.i]}
   // little buildings (switch lb): G.bl maps a tile key to its buildings ('h','t','s'); each seat has floor(18/np) of them, dealt h,t,s,h,t,s...
-  if(ex.lb){G.bl={};const n=Math.floor(18/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
+  if(ex.lb){G.bl={};const n=Math.floor(STOCK.houses/np);for(const p of G.pl){p.bld={h:0,t:0,s:0};for(let j=0;j<n;j++)p.bld['hts'[j%3]]++}}
   // orchards (switch tr): G.fru maps a laid tree tile's key to its fruit tokens (see trInit); each seat's p.frt counts its harvested tokens per fruit
   if(ex.tr){G.fru={};G.frS=0;for(const p of G.pl)p.frt=[0,0,0,0,0,0]}
   // wagers (switch be): six chips a seat, G.bets the piles on the tiles (see betInit)
@@ -5853,7 +5911,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(G.rules&&G.rules.nomason)for(const p of G.pl){p.sup.bld=0;p.sup.pig=0}
    G.figTotal=G.pl.map(p=>Object.assign({},p.sup));
    // the gold switch (ex.go): 16 bars; G.gold maps a tile key to its bars on the map, p.bars are the bars a seat holds (see goldShare)
-   if(ex.go){G.gold={};G.goldLeft=16;for(const p of G.pl)p.bars=0}
+   if(ex.go){G.gold={};G.goldLeft=STOCK.gold;for(const p of G.pl)p.bars=0}
   if(ex.tw){G.tow={};for(const p of G.pl){p.fl=FLOORS[np];p.pris=[]}G.flTotal=FLOORS[np]*np}
   // tunnels (switch tu): G.tun maps a claimed mouth 'key,local seg' to its seat; G.tunq[seat] the open token of a pair; G.tunJ the joined mouth pairs (see tunnels below)
   if(ex.tu){const pr=np===2?3:np===3?2:1;G.tun={};G.tunq=G.pl.map(()=>null);G.tunJ=[];G.tunTotal=2*pr*np;for(const p of G.pl)p.tun=2*pr}
@@ -5878,7 +5936,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   // the river pile with the second river: the fork first, R2_v last, the rest shuffled (with the river of set 'river' too: all middle tiles of both sets)
   const rp=r2?[r2f].concat(shuffle(r2Mid.concat(river)),[r2v]):null;
   if(ex.ri)riDrop(main);G.stack=shuffle(main);G.total=main.length+(r2?rp.length+1:ex.river?river.length+2:scOn?3:cpOn?12:wfOn?16:fmOn?8:1);
-  if(ex.pl){G.stack=fevBag(main,rp?rp.length:ex.river?river.length+1:0);G.fv={src:{},off:[],flea:{},left:18}}   // the fever (switch pl): see the fever block (the river and the lake are drawn first)
+  if(ex.pl){G.stack=fevBag(main,rp?rp.length:ex.river?river.length+1:0);G.fv={src:{},off:[],flea:{},left:STOCK.fleas}}   // the fever (switch pl): see the fever block (the river and the lake are drawn first)
   if(o.stack){G.stack=o.stack.slice();G.total=o.stack.length+1}   // the staged tutorial: a fixed tile order
   if(G.rules&&G.rules.tiles!=null&&G.total>G.rules.tiles){const k=G.total-G.rules.tiles;G.stack.splice(G.stack.length-k,k);G.total=G.rules.tiles}   // house rule: a shorter bag, cut from the end
   if(r2){G.rstack=rp;place(r2s,0,0,0);G.rvs=[{x:0,y:0,d:TT[r2s].V[0][0],lt:0}];G.rv=G.rvs[0];lg('The second river rises at its spring. The fork comes first. Each river tile must continue an open end. A river tile may not touch the other branch.','big')}
@@ -7277,7 +7335,7 @@ function storyBeat(kind,d){let t='';
   G.story.push({t,n:G.turn});lg('📜 '+t,'story');fx('story',t)}
 // ---------- orchards (switch ex.tr): a tree tile gets four fruit tokens; a follower near it harvests a token or sells fruit (see fruitDue) ----------
 // the tokens of a laid tree tile are made once (from preFig): G.fru[k]={f: its fruit 1..6, v: the values, top first}
-function trInit(k){const t=TT[G.tiles[k].t];if(!t.tree||G.fru[k])return;G.fru[k]={f:t.tree,v:shuffle([5,4,3,2])}}
+function trInit(k){const t=TT[G.tiles[k].t];if(!t.tree||G.fru[k])return;G.fru[k]={f:t.tree,v:shuffle(STOCK.fruit.slice())}}
 // a tree tile (laid) among the tile k and its eight neighbours
 function treeNear(k){const [x,y]=unkey(k);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(G.fru[key(x+dx,y+dy)])return true;return false}
 // the tree tiles with tokens left among the tile k and its eight neighbours
@@ -9364,7 +9422,7 @@ function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup
   const rivalVals=[[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals']].filter(v=>v[0]<=(o.ic?6:5)-o.people);
   const moreOn=[...(o.people>1?[o.people+' people']:[]),...(o.rivals>3?[o.rivals+' rivals']:[]),...XPBOX.filter(q=>q.r&&o[q.k]).map(q=>q.l)].join(', ');
   $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${tutFirst()?tutBtn('btn alt'):''}<button class="btn big" data-a="play">${o.rivals===0?'Play together':'Play vs computer'}${xOn(o).length?', '+xOn(o).length+' extra'+(xOn(o).length>1?'s':''):''}</button>
-    <button class="btn alt" data-a="story">Journey</button>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${tutFirst()?'':tutBtn('btn alt')}
+    <div class="bxrow"><button class="btn alt" data-a="story">Journey</button><button class="btn alt" data-a="boxes">Boxes and cards</button></div>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${tutFirst()?'':tutBtn('btn alt')}
     <div class="opts">${chips('rivals',rivalVals)}</div><div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>
     <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div>
     <button class="btn alt" data-a="more">Extras and more players${moreOn?`<small>${esc(moreOn)}</small>`:''}</button></div></div>`;
@@ -9375,9 +9433,9 @@ function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup
 function openMenu(page){const set=page==='set',was=$('#menu');if(was){if(!set)return closeMenu();was.remove();document.removeEventListener('pointerdown',menuAway,true)}
   const d=document.createElement('div');d.id='menu';d.className='menu'+(set?' mset':'');d.setAttribute('role','dialog');d.setAttribute('aria-label',set?'Settings':'Menu');
   if(set)d.innerHTML=`<button class="opt" data-a="back">Back to the menu</button><button data-a="hints">Hints: ${UI.hints?'on':'off'}</button><button data-a="fit">Show the whole valley</button><button data-a="snd">Sound: ${SND.on?'on':'off'}</button><button data-a="mus">Music: ${SND.music?'on':'off'}</button><button data-a="musicp">Choose music</button><button data-a="paint">Pictures: ${PAINT_ON?'painted':'simple'}</button><button data-a="spd">Computer speed: ${UI.speed>1?'fast':'normal'}</button><button data-a="story">Journey</button>${tutBtn('')}${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'srow',btnClass:'opt'}):''}`;
-  else d.appendChild(GXM.menuList([['How to play','rules'],['Diary','log'],['New game','new']].concat(UI.coach?[['Leave tutorial','leave']]:[]),()=>openMenu('set'),closeMenu));
+  else d.appendChild(GXM.menuList([['How to play','rules'],['Boxes and cards','bx'],['Diary','log'],['New game','new']].concat(UI.coach?[['Leave tutorial','leave']]:[]),()=>openMenu('set'),closeMenu));
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.gxh||b.hasAttribute('data-gxt-open')||!b.dataset.a)return;const a=b.dataset.a;closeMenu();if(a==='back')return openMenu();
-    if(a==='leave')coachLeave();else if(a==='fit')refit(true);else if(a==='rules')showRules();else if(a==='log')showLog();else if(a==='hints')setHints(!UI.hints);else if(a==='snd')toggleSound();else if(a==='mus')toggleMusic();else if(a==='musicp')musicOpen();else if(a==='paint')paintToggle();else if(a==='spd'){UI.speed=UI.speed>1?1:3;try{localStorage.setItem('rv_fast',UI.speed>1?'1':'0')}catch(e){}}
+    if(a==='leave')coachLeave();else if(a==='fit')refit(true);else if(a==='rules')showRules();else if(a==='bx')BXP.open();else if(a==='log')showLog();else if(a==='hints')setHints(!UI.hints);else if(a==='snd')toggleSound();else if(a==='mus')toggleMusic();else if(a==='musicp')musicOpen();else if(a==='paint')paintToggle();else if(a==='spd'){UI.speed=UI.speed>1?1:3;try{localStorage.setItem('rv_fast',UI.speed>1?'1':'0')}catch(e){}}
     else if(a==='story'&&typeof campOpen==='function')campOpen();else if(a==='new'){UI.camp=null;showStart()};
     if(/^(hints|snd|mus|paint|spd)$/.test(a))openMenu('set')};
   setTimeout(()=>document.addEventListener('pointerdown',menuAway,true),0)}
@@ -11931,6 +11989,7 @@ const PAGES=[
   ['line','Names, pictures, story and chapter twists are ours.'],
   ['line','The garden\'s place on its tile is our choice.'],
   ['note','Open <b>Diary</b> to read what happened in this game.']]}];
+window.RV_PAGES=PAGES.map(p=>({id:p.id,blocks:p.blocks}));   // the Boxes and cards page shows the same rule text
 // a page of an added box shows only when its box is in play (on the start screen: when it is switched on)
 const PAGE_ON={river:'river r2 r3',taverns:'ic',merchants:'tb',crown:'kr',wyrm:'wy',lady:'wy',towers:'tw',prisoners:'tw',abbey:'ab',cart:'ab',granary:'ab',bridge:'sp',keep:'sp',bazaar:'sp',shepherd:'hi',hills:'hi',circus:'ci',acrobats:'ci',showmaster:'ci',
   small1:'sg sk sh fe',small2:'cs c2 ph lb',small3:'go fl',small4:'mg wr',small5:'rb',small6:'sc',small7:'fr',small8:'ms',small9:'tr',small10:'ri',small11:'si',small12:'tu',small13:'lo',small14:'mo m2',small15:'gi',small16:'pl',wheel:'wf',fair:'sl',festival:'da',wagers:'be',capital:'cp',market:'fm'};
@@ -11941,6 +12000,174 @@ for(const p of PAGES){const ks=PAGE_ON[p.id],parts=PAGE_PARTS[p.id],all=p.blocks
   return has(ks)}}
 GXR.init({key:'rampart-and-vine',title:'How to play',pages:PAGES,onClose:()=>schedAI(),
   colors:{paper:'#fbf3e0',ink:'#2d2016',soft:'#554332',line:'#e0cda6',head:'#6b1c2c',headInk:'#fdf1d8',go:'#a94a29',goInk:'#ffffff',tile:'#e7dcbb'}});
+})();
+
+</script>
+<script>
+/* "Boxes and cards": one page to choose the base box and the expansions and to look at every card of each box. Shared; a game gives its data:
+   GXBOX({boxes:[{b,n,d,k,off,book,print,tiles,tilesN,groups,p}],get,put,save,card,render,title,play,tilesL})
+   b id, n name, d one line, k the switches it turns (none = base box), off switches that go off with it, book the number of different cards in the published box,
+   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,html (ready html under the kind),foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. say: words instead of the count. Any [data-a="boxes"] (or C.open, a selector) opens it. Colours: --bx-* in the game's css. */
+function GXBOX(C){
+  let el=null,box=C.boxes[0].b,kind='all',big=null,list=true,from=null;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const B=k=>C.boxes.find(b=>b.b===k),EX=C.boxes.filter(b=>b.k),TL=C.tilesL||'Monsters';
+  const total=k=>B(k).groups().reduce((s,g)=>s+(g.extra?0:g.ids.length),0);
+  const of=b=>b.say||`${total(b.b)} of ${b.book} ${b.what||'cards'}`;
+  const on=b=>!b.k||b.k.some(C.get),part=b=>on(b)&&!!b.k&&!b.k.every(C.get);
+  const set=(b,v)=>{b.k.forEach(s=>C.put(s,v));if(!v)(b.off||[]).forEach(s=>C.put(s,false))};
+  const sum=()=>{const n=EX.filter(on).length;return n?`Base box + ${n} expansion${n>1?'s':''}`:'Base box only'};
+  const body=c=>`${c.face?`<span class="bpp bpf">${c.face}</span>`:c.pic?`<span class="bpp">${c.pic}</span>`:c.big?`<span class="bpp bpn"><i>${esc(c.big)}</i></span>`:''}<span class="bpt"><b>${esc(c.n)}</b><em>${esc(c.ty)}</em>${c.html||''}${c.x?`<span>${esc(c.x)}</span>`:''}${(c.y||[]).map(([a,t])=>`<span><strong>${esc(a)}:</strong> ${esc(t)}</span>`).join('')}</span>`;
+  function cardsOf(ids){const m={};ids.forEach(i=>m[i]=(m[i]||0)+1);return `<div class="bpg">${Object.keys(m).map(i=>`<button class="bpc" data-bpcard="${esc(i)}">${body(C.card(i))}${m[i]>1?`<span class="bpx">${m[i]} times</span>`:''}</button>`).join('')}</div>`}
+  function row(b){const o=on(b);return `<div class="bpr${o?' on':''}${box===b.b?' cur':''}"><button class="bpo" data-bpbox="${b.b}" aria-label="See the cards: ${esc(b.n)}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><em>${of(b)}. See\u00a0them\u00a0›</em></button>${b.k?`<button class="bps" role="switch" aria-checked="${o}" data-bpsw="${b.b}" aria-label="Play with ${esc(b.n)}"><i></i><span>${part(b)?'Partly':o?'On':'Off'}</span></button>`:`<span class="bpin">${esc(b.inL||'always in')}</span>`}</div>`}
+  function draw(keep){if(!el)return;const y=s=>{const e=el.querySelector(s);return e?e.scrollTop:0},yc=keep?y('.bpcards'):0,yk=el.querySelector('.bpk')?el.querySelector('.bpk').scrollLeft:0,yl=y('.bplist'),b=B(box),o=on(b),gs=b.groups().filter(g=>g.ids.length),title=C.title();
+    if(kind!=='all'&&kind!=='tiles'&&!gs.some(g=>g.k===kind))kind='all';
+    const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`,all=kind==='all';
+    el.className=list?'list':'cards';
+    el.innerHTML=`<header><button class="bpb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${title&&C.play?'<button class="bpb go" data-bpplay>Play</button>':''}</header>
+     <div class="bplist"><div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
+     <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', '+esc(b.inT||'always on the table')}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
+      <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.tilesN?chip('tiles',TL,b.tilesN):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
+      ${b.tilesN&&(all||kind==='tiles')?`<h3>${esc(TL)}</h3><div class="bpm">${b.tiles()}</div>`:''}
+      ${gs.filter(g=>all||g.k===kind).map(g=>`<h3>${esc(g.l)}: ${g.ids.length}</h3>${g.note?`<p class="bpnote">${esc(g.note)}</p>`:''}${cardsOf(g.ids)}`).join('')}
+      ${b.p&&all?`<h3>Also in this box</h3><p>${esc(b.p)}</p>`:''}</div>
+     ${big!=null?(c=>`<div class="bpbig" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div>${body(c)}${(c.foot||[]).map(t=>`<p>${esc(t)}</p>`).join('')}<p>From: ${esc(b.n)}</p><button class="bpb go" data-bpclose>Close</button></div></div>`)(C.card(big)):''}`;
+    el.querySelector('.bpcards').scrollTop=yc;el.querySelector('.bplist').scrollTop=yl;el.querySelector('.bpk').scrollLeft=yk}
+  function close(){if(!el)return;el.remove();el=null;big=null;C.render();const f=from&&from.isConnected?from:document.querySelector('.dlg [data-a="boxes"]');if(f)f.focus({preventScroll:true})}
+  function shut(){const id=big;big=null;draw(1);const c=[...el.querySelectorAll('[data-bpcard]')].find(x=>x.dataset.bpcard===id);if(c)c.focus({preventScroll:true})}
+  function click(e){e.stopPropagation();const t=e.target.closest('button');if(big!=null){if(t&&t.dataset.bpclose!=null||!e.target.closest('.bpbig>div'))shut();return}if(!t)return;const d=t.dataset;
+    if(d.bpback!=null){if(!list&&innerWidth<900){list=true;return draw()}return close()}
+    if(d.bpplay!=null){close();C.play();return}
+    if(d.bpbox){box=d.bpbox;kind='all';list=false;return draw()}
+    if(d.bpkind){kind=d.bpkind;return draw()}
+    if(d.bpsw){const b=B(d.bpsw);set(b,!on(b));C.save();return draw(1)}
+    if(d.bpall){EX.forEach(b=>set(b,d.bpall==='on'));C.save();return draw(1)}
+    if(d.bpcard){big=d.bpcard;draw(1);el.querySelector('[data-bpclose]').focus()}}
+  function open(k){if(el)return;from=document.activeElement;try{if(GX.open)GX.close()}catch(e){}list=innerWidth<900;kind='all';if(k)box=k;el=document.createElement('section');el.id='gxBoxes';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Boxes and cards');
+    ['pointerdown','pointerup','pointermove','touchstart','touchend','mousedown','wheel'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation(),{passive:true}));el.addEventListener('click',click);document.body.appendChild(el);draw();el.querySelector('[data-bpback]').focus()}
+  document.addEventListener('keydown',e=>{if(!el)return;if(e.key!=='Escape'){e.stopPropagation();return}e.stopImmediatePropagation();if(big!=null)shut();else close()},true);
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(C.open||'[data-a="boxes"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
+  return {open,close,sum,total,isOpen:()=>!!el,on:k=>on(B(k)),missing:()=>C.boxes.filter(b=>!b.say&&total(b.b)!==b.book).map(b=>`${b.n} ${of(b)}`)};
+}
+
+</script>
+<script>
+// ===================== "Boxes and cards" (shell/gx-boxes.js): every tile and piece of the base box and of each added box =====================
+// book = the printed number of pieces of the box (coverage.json, without rule books, score boards and score tiles). Tiles come from TT, supplies from STOCK and the engine's tables.
+// Switches are the title's and the Extras page's (UI.setup, rv_setup2).
+const BXP = (() => {
+  const SETS = {}; TT.forEach((d, i) => (SETS[d.set] = SETS[d.set] || []).push(i));
+  const TOK = {}, rep = (id, n) => Array(n).fill(id);
+  const clean = t => String(t).replace(/<[^>]+>/g, '');
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const PG = {}; RV_PAGES.forEach(p => PG[p.id] = p.blocks);
+  // rule lines of the rules book: page id and the blocks a..b of it
+  const rules = (id, a, b) => PG[id].slice(a || 0, b).filter(x => x[0] !== 'table' && x[0] !== 'example').map(x => x[0] === 'row' ? [x[2], clean(x[3])] : [x[0] === 'note' ? 'Note' : 'Rule', clean(x[1])]);
+  const R = (...l) => [].concat(...l.map(a => rules(...a)));
+  const NAME = { meeple: 'follower', champ: 'large follower', mason: 'mason', hog: 'hog', abbot: 'abbot', reeve: 'reeve', cart: 'cart', granary: 'granary', shepherd: 'shepherd', showmaster: 'showmaster', shadow: 'shadow helper' };
+  // one figure per colour (PNAMES from..to), n of each
+  const figs = (k, from, to, n, y) => [].concat(...PNAMES.slice(from, to).map((c, i) => { const s = from + i, id = `f:${k}:${s}`; TOK[id] = () => ({ n: `${c} ${NAME[k]}`, ty: 'Figure', pic: pcHtml(k, s), y: y() }); return rep(id, n || 1); }));
+  const tok = (id, n, name, ty, pic, y) => { TOK[id] = () => ({ n: name, ty, pic: typeof pic === 'function' ? pic() : xpSvg(pic), y: typeof y === 'function' ? y() : [['Rule', y]] }); return rep(id, n); };
+  const g = (k, l, ids, note) => ({ k, l, ids, note });
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const RULE = {};   // set -> the rule lines every tile of it carries
+  const tiles = (sets, note) => { const ids = []; sets.forEach(s => SETS[s].forEach(i => ids.push(...rep('t:' + i, TT[i].c || 1)))); return g('t', 'Tiles', ids, note); };
+  function tileCard(i) {
+    const d = TT[i], sd = e => list(e.map(x => SIDE[x])), x = [];
+    d.C.forEach(c => x.push(`Town on the ${sd(c.e)} side${c.e.length > 1 ? 's' : ''}${c.p ? ', with a banner' : ''}${c.g ? ', with ' + c.g : ''}.`));
+    d.R.forEach(c => x.push(c.e.length > 1 ? `Road from ${list(c.e.map(q => SIDE[q]))}.` : `Road to the ${sd(c.e)} side.`));
+    if ((d.V || []).length) x.push('A river runs on this tile.');
+    if (d.mon) x.push('A priory or abbey stands here.');
+    if (d.gar) x.push('A herb garden.');
+    if (!x.length) x.push(d.F.length ? 'Open field.' : 'A start board or special square.');
+    const y = [];
+    if (d.mon) y.push(...rules('priory', 0, 1));
+    if (d.gar) y.push(...rules('priory', 2, 3));
+    if (d.R.length) y.push(...rules('score', 0, 1));
+    if (d.C.length) y.push(...rules('score', 1, 2));
+    if (!y.length) y.push(...rules('farm', 0, 1));
+    if (d.set === 'wy') { if (d.vol) y.push(...rules('wyrm', 0, 1)); if (d.wyr) y.push(...rules('wyrm', 1)); if (d.lady != null) y.push(...rules('lady', 0, 1)); if (d.gate) y.push(...rules('lady', 1, 2)); }
+    else y.push(...(RULE[d.set] ? RULE[d.set]() : []));
+    return { n: d.n, ty: d.c ? 'Land tile' : 'Start board square', pic: tileSvg(i, 0), x: x.join(' '), y };
+  }
+  const card = id => id[0] === 't' ? tileCard(+id.slice(2)) : TOK[id]();
+  Object.assign(RULE, {
+    river: () => R(['river', 0, 5]), r2: () => R(['river', 4]), r3: () => R(['river', 0, 4]), ic: () => R(['taverns']), tb: () => R(['merchants']), kr: () => R(['crown']), tw: () => R(['towers']), ab: () => R(['abbey', 1]), sp: () => R(['bridge'], ['keep'], ['bazaar']),
+    hi: () => R(['shepherd'], ['hills']), ci: () => R(['circus'], ['acrobats']), sg: () => R(['small1', 0, 2]), sk: () => R(['small1', 0, 2]), sh: () => R(['small1', 2, 4]), fe: () => R(['small1', 4]), cs: () => R(['small2', 0, 1]), c2: () => R(['small2', 0, 2]),
+    go: () => R(['small3', 0, 3]), fl: () => R(['small3', 3]), mg: () => R(['small4', 0, 2]), wr: () => R(['small4', 2]), rb: () => R(['small5']), sc: () => R(['small6']), fr: () => R(['small7']), tr: () => R(['small9']), ri: () => R(['small10']), si: () => R(['small11']), tu: () => R(['small12']),
+    lo: () => R(['small13']), mo: () => R(['small14']), m2: () => R(['small14']), pl: () => R(['small16']), wf: () => R(['wheel']), sl: () => R(['fair']), da: () => R(['festival']), be: () => R(['wagers']), cp: () => R(['capital']), fm: () => R(['market']) });
+  const SHORT = { base: 'Land, roads, towns, priories and followers.', x1: '12 river tiles start the valley.', x2: 'Taverns, basilicas and a sixth colour.', x3: 'Goods, mason and hog.' };
+  const fol = () => R(['follow', 0, 4]);
+  // every box: id, name, switch (setup key), printed pieces, groups, words
+  const DEF = [
+    ['base', 'Base box', 0, 117, () => [tiles(['base']), g('f', 'Followers', figs('meeple', 0, 5, STOCK.fol, fol), 'The box prints 8 of each colour. The eighth only marks the score, which is a number here.'), g('a', 'Abbots', figs('abbot', 0, 5, 1, () => R(['priory', 1, 4])))],
+      { p: 'Missing against print: 5 score markers (the eighth follower). The score board, the score tiles and the rule books are not counted: the score stands on each seat and the rules are in How to play.' }],
+    ['x1', 'River (first set)', 'river', 12, () => [tiles(['river'])]],
+    ['x2', 'Taverns and basilicas', 'ic', 33, () => [tiles(['ic']), g('c', 'Large followers', figs('champ', 0, 6, 1, () => R(['taverns', 2, 3]))), g('f', 'Sixth colour', figs('meeple', 5, 6, STOCK.fol, fol)), g('a', 'Sixth abbot', figs('abbot', 5, 6, 1, () => R(['priory', 1, 4])))],
+      { p: 'Missing: the eighth follower of the sixth colour, which only marks the score.' }],
+    ['x3', 'Merchants and masons', 'tb', 57, () => { const gd = []; GOODS.forEach(k => { let n = 0; SETS.tb.forEach(i => TT[i].C.forEach(c => { if (c.g === k) n += TT[i].c; })); gd.push(...tok('g:' + k, n, cap(k) + ' token', 'Goods token', () => ico(k), () => R(['merchants', 0, 1]))); });
+      return [tiles(['tb']), g('g', 'Goods tokens', gd), g('m', 'Masons', figs('mason', 0, 6, 1, () => R(['merchants', 1, 2]))), g('h', 'Hogs', figs('hog', 0, 6, 1, () => R(['merchants', 2, 3])))]; }, { p: 'Missing: the cloth draw bag. The computer stack does its job.' }],
+    ['x4', 'Crown and outlaw', 'kr', 7, () => [tiles(['kr']), g('o', 'Markers', [...tok('o:crown', 1, 'Crown', 'Marker', 'crown', () => R(['crown', 0, 1])), ...tok('o:outlaw', 1, 'Outlaw', 'Marker', 'outlaw', () => R(['crown', 1]))])]],
+    ['x5', 'The walled capital', 'cp', 13, () => [tiles(['cp'], '12 squares: one city, printed as two big tiles or, first, as 12 small ones.'), g('o', 'Figure', tok('o:overseer', 1, 'Overseer', 'Figure', 'overseer', () => R(['capital'])))]],
+    ['x6', 'Besieged towns', 'sg', 4, () => [tiles(['sg'])]],
+    ['x7', 'The wyrm and the lady', 'wy', 32, () => [tiles(['wy']), g('o', 'Figures', [...tok('o:wyrm', 1, 'Wyrm', 'Figure', 'wyrm', () => R(['wyrm'])), ...tok('o:sprite', 1, 'Sprite', 'Figure', 'sprite', () => R(['lady', 2, 3]))])]],
+    ['x8', 'River (second set)', 'r2', 12, () => [tiles(['r2'])]],
+    ['x9', 'Watch keeps and hostages', 'tw', 49, () => [tiles(['tw']), g('o', 'Tower floors', tok('o:floor', FLOORS[PNAMES.length] * PNAMES.length, 'Tower floor', 'Piece', 'tower', () => R(['towers'], ['prisoners'])))], { p: 'Missing: the tower that hands out tiles. The tile pile at the top of the screen does its job.' }],
+    ['x10', 'Magazine river set', 'r3', 12, () => [tiles(['r3'], 'The faces are ours: the printed ones are not public.')]],
+    ['x11', 'Abbeys and reeves', 'ab', 36, () => [tiles(['ab']), g('b', 'Abbey tiles', [].concat(...PNAMES.map((c, i) => tok('b:' + i, 1, c + ' abbey', 'Abbey tile', () => tileSvg(ABX, 0), () => R(['abbey', 1, 3]))))),
+      g('r', 'Reeves', figs('reeve', 0, 6, 1, () => R(['abbey', 3]))), g('c', 'Carts', figs('cart', 0, 6, 1, () => R(['cart']))), g('y', 'Granaries', figs('granary', 0, 6, 1, () => R(['granary'])))]],
+    ['x12', 'Shrines and heretics', 'sh', 5, () => [tiles(['sh'])]],
+    ['x13', 'Shrines, sieges and blank tiles', 0, 12, () => [tiles(['sh', 'sg'], 'The same shrine and siege tiles as their own boxes, drawn again by another publisher.')], { inL: 'repeats', inT: 'play them with Shrines and Besieged towns', p: 'Missing: one crossroads tile of the shrine part (the same as a base tile) and 2 blank tiles.' }],
+    ['x14', 'The fair and the sling', 'sl', 38, () => [tiles(['sl']), g('o', 'Throwing tokens', [].concat(...Object.keys(FAIR_KIND_TXT).map(k => [].concat(...PNAMES.map((c, i) => tok(`k:${k}:${i}`, 1, `${c} token: ${FAIR_KIND_TXT[k].split(':')[0].toLowerCase()}`, 'Throwing token', () => `<span style="color:${PCOL[i]}">${ico('meeple')}</span>`, FAIR_KIND_TXT[k])))))),
+      g('s', 'Sling and board', [...tok('o:sling', 1, 'Sling', 'Piece', 'sling', () => R(['fair'])), ...tok('o:mboard', 1, 'Measuring board', 'Board', 'tent', () => R(['fair', 1, 2]))])]],
+    ['x15', 'Wheel of luck', 'wf', 74, () => { const ids = []; SETS.base.forEach(i => ids.push(...rep('t:' + i, TT[i].c - (WHEEL_REP[TT[i].id] || 0))));
+      return [g('b', 'Land tiles also in the base box', ids), tiles(['wf']), g('o', 'Wheel and pig', [...tok('o:wheel', 1, 'Wheel board', 'Board of 4 by 4 tiles', 'wheel', () => R(['wheel'])), ...tok('o:bigpig', 1, 'Big pig marker', 'Marker', () => ico('hog'), () => R(['wheel', 0, 1]))])]; }],
+    ['x16', 'Underpasses', 'tu', 16, () => [tiles(['tu']), g('o', 'Tokens', [].concat(...PNAMES.map((c, i) => tok('u:' + i, 2, c + ' underpass token', 'Token', () => `<span style="color:${PCOL[i]}">${xpSvg('tunnel')}</span>`, () => R(['small12'])))))]],
+    ['x17', 'Spans, keeps and market auctions', 'sp', 36, () => [tiles(['sp']), g('k', 'Keeps', tok('o:keep', 2 * PNAMES.length, 'Keep', 'Piece', 'keep', () => R(['keep']))), g('b', 'Bridges', tok('o:bridge', 2 * PNAMES.length, 'Bridge', 'Piece', 'bridge', () => R(['bridge'])))]],
+    ['x18', 'Field signs (first set)', 'cs', 6, () => [tiles(['cs'])]],
+    ['x19', 'The fever', 'pl', 30, () => [tiles(['pl']), g('o', 'Outbreak markers', tok('o:rat', SETS.pl.reduce((a, i) => a + TT[i].c, 0), 'Outbreak marker', 'Token', 'rat', () => R(['small16']))), g('f', 'Flea markers', tok('o:flea', STOCK.fleas, 'Flea marker', 'Token', 'flea', () => R(['small16'])))]],
+    ['x20', 'The arcade', 0, 1, () => [], { say: 'missing: 0 of 1 tile', p: 'A single tile that we do not have.' }],
+    ['x21', 'Jubilee festival', 'fe', 10, () => [tiles(['fe'])]],
+    ['x22', 'The shadow helper', 'ph', 6, () => [g('f', 'Shadow figures', figs('shadow', 0, 6, 1, () => R(['small2', 2, 3])))]],
+    ['x23', 'The schoolhouse', 'sc', 3, () => [tiles(['sc']), g('o', 'Figure', tok('o:teacher', 1, 'Teacher', 'Figure', 'teacher', () => R(['small6'])))]],
+    ['x24', 'Gliders', 'fl', 10, () => [tiles(['fl']), g('o', 'Die', tok('o:die', 1, 'Flight die: 1, 1, 2, 2, 3, 3', 'Die', 'glider', () => R(['small3', 3])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x25', 'Royal messengers', 'ms', 15, () => [g('t', 'Message tiles', [].concat(...STOCK.msgs.map(k => tok('n:' + k, 1, 'Message: ' + MSG_SHORT[k], 'Message tile', 'letter', MSG_SAY[k])))), g('f', 'Messenger figures', [].concat(...PNAMES.map((c, i) => tok('e:' + i, 1, c + ' messenger', 'Second score marker', () => pcHtml('meeple', i), () => R(['small8'])))))], { p: 'Not finished yet. Missing: one extra field sign tile. No public picture of it.' }],
+    ['x26', 'River crossings by ferry', 'fr', 17, () => [tiles(['fr']), g('o', 'Ferries', tok('o:ferry', STOCK.ferries, 'Ferry', 'Piece', 'ferry', () => R(['small7'])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x27', 'Buried silver-and-gold', 'go', 26, () => [tiles(['go']), g('o', 'Gold bars', tok('o:gold', STOCK.gold, 'Gold bar', 'Piece', 'gold', () => R(['small3', 0, 3]))), g('v', 'Value table', tok('o:value', 1, 'Value table', 'Tile', 'gold', () => R(['small3', 2, 3])))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x28', 'The two spellcasters', 'mg', 11, () => [tiles(['mg']), g('o', 'Figures', [].concat(...Object.keys(MAGN).map(k => tok('o:' + k, 1, cap(MAGN[k]), 'Figure', MAGN[k], () => R(['small4', 0, 2])))))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x29', 'Toll thieves', 'rb', 15, () => [tiles(['rb']), g('f', 'Robbers', [].concat(...PNAMES.map((c, i) => tok('r:' + i, 1, c + ' robber', 'Figure', () => `<span style="color:${PCOL[i]}">${xpSvg('robber')}</span>`, () => R(['small5'])))))], { p: 'Missing: one extra field sign tile. No public picture of it.' }],
+    ['x30', 'Field signs (second set)', 'c2', 6, () => [tiles(['c2'])]],
+    ['x31', 'Compass roses', 'wr', 6, () => [tiles(['wr'])]],
+    ['x32', 'Little buildings', 'lb', 18, () => [g('o', 'Buildings', [].concat(...[['h', 'House', 'house'], ['t', 'Tower', 'minitower'], ['s', 'Shed', 'shed']].map(([k, n, p]) => tok('l:' + k, STOCK.houses / 3, n, 'Building token', p, () => R(['small2', 3])))))]],
+    ['x33', 'Camped armies', 'sk', 6, () => [tiles(['sk'])]],
+    ['x34', 'Hills, flocks and vineyards', 'hi', 42, () => { const n = {}; SHEEP_BAG.forEach(v => n[v] = (n[v] || 0) + 1);
+      return [tiles(['hi']), g('s', 'Flock tokens', [].concat(...Object.keys(n).map(v => tok('s:' + v, n[v], +v ? v + ' sheep' : 'Wolf', 'Flock token', +v ? 'sheep' : 'wolf', () => R(['shepherd']))))), g('f', 'Shepherds', figs('shepherd', 0, 6, 1, () => R(['shepherd'])))]; }, { p: 'The cloth bag for the flock tokens is not counted: the computer draws.' }],
+    ['x35', 'Famous monasteries (first set)', 'mo', 6, () => [tiles(['mo'])]],
+    ['x36', 'Famous monasteries (second set)', 'm2', 6, () => [tiles(['m2'])]],
+    ['x37', 'Half tiles', 0, 24, () => [], { say: 'missing: 0 of 24 tiles', p: 'Two triangle tiles share one square. That needs a new kind of board, which is not built.' }],
+    ['x38', 'City festival promo', 'da', 3, () => [tiles(['da'])]],
+    ['x39', 'Fair promo tile', 0, 1, () => [], { say: 'missing: 0 of 1 tile', p: 'A single tile that we do not have.' }],
+    ['x40', 'Lookout towers', 'lo', 12, () => [tiles(['lo'])]],
+    ['x41', 'The big tent', 'ci', 43, () => { const n = {}; STOCK.animals.forEach(v => n[v] = (n[v] || 0) + 1);
+      return [tiles(['ci']), g('a', 'Animal tokens', [].concat(...Object.keys(n).map(v => tok('a:' + v, n[v], 'Animal worth ' + v, 'Animal token', 'circus', () => R(['circus']))))), g('o', 'Tent', tok('o:tent', 1, 'Tent', 'Piece', 'tent', () => R(['circus']))), g('f', 'Showmasters', figs('showmaster', 0, 6, 1, () => R(['showmaster'])))]; }],
+    ['x42', 'Fair-city markets', 'fm', 8, () => [tiles(['fm'], '4 double tiles, laid here as 8 squares. The outer faces are ours.')]],
+    ['x43', 'Orchards', 'tr', 30, () => [tiles(['tr']), g('o', 'Fruit tokens', [].concat(...[1, 2, 3, 4, 5, 6].map(f => [].concat(...STOCK.fruit.map(v => tok(`q:${f}:${v}`, 1, `Fruit ${f}, worth ${v}`, 'Fruit token', 'fruit' + f, () => R(['small9'])))))))]],
+    ['x44', 'Toll houses', 0, 12, () => [], { say: 'missing: 0 of 12 tiles and tokens', p: '6 tiles and 6 toll tokens. Their rules or faces are not public.' }],
+    ['x45', 'Country maps', 0, 30, () => [], { say: 'missing: 0 of 30 markers', p: 'Map sheets and 30 markers. The maps need another board; how many maps there are is not public.' }],
+    ['x46', 'Peasant risings', 'ri', 12, () => [tiles(['ri'], 'A game uses 9 of the 12.')]],
+    ['x47', 'Gift cards', 'gi', 25, () => [g('c', 'Cards', [].concat(...GIFTK.map(k => tok('w:' + k, STOCK.gifts, GIFT_NAME[k], 'Gift card', 'giftbox', GIFT_TXT[k]))))]],
+    ['x48', 'Way markers', 'si', 12, () => [tiles(['si'])]],
+    ['x49', 'Wagers', 'be', 46, () => [tiles(['be'], '3 faces follow the rule sheet, 7 are ours.'), g('c', 'Chips', [].concat(...CHIPS.map((c, j) => [].concat(...PNAMES.map((nm, i) => tok(`z:${j}:${i}`, 1, `${nm} chip ${c.n.join(' or ')}${c.plus ? ' or more' : ''}`, 'Betting chip', () => `<span style="color:${PCOL[i]}">${xpSvg('chip').replace(/>4<\/text>/, '>' + c.n.join('/') + (c.plus ? '+' : '') + '</text>')}</span>`, () => R(['wagers'])))))))]],
+    ['x50', 'Fog and ghosts', 0, 105, () => [], { say: 'missing: 0 of 105 tiles and figures', p: 'A game of its own: 60 tiles, 30 guards and 15 ghosts. Its faces are not public.' }],
+    ['x51', 'Other promo tiles and regional sets', 0, 0, () => [], { say: 'missing: number unknown', p: 'Small promos after 2014. No open, complete list exists, so they cannot be counted.' }]];
+  const desc = (id, k) => SHORT[id] || ((XPBOX.find(q => q.k === k) || {}).t || { r2: 'A river that forks.', r3: 'More river tiles.' }[k] || (id === 'x13' ? 'Repeats of two other boxes.' : 'Not in the game.'));
+  const boxes = DEF.map(([b, n, k, book, groups, o]) => Object.assign({ b, n, d: desc(b, k), k: k ? [k] : null, book, what: 'tiles and pieces', inL: b === 'base' ? 'always in' : 'missing', inT: b === 'base' ? 'always on the table' : 'not in the game', groups: () => groups().filter(q => q.ids.length) }, o || {}));
+  boxes.sort((a, b) => !!a.say - !!b.say);   // the boxes we do not have stand at the end
+  const bulk = () => window.event && window.event.target.closest && window.event.target.closest('[data-bpall]');
+  const title = () => !!$('#modal .card[aria-label="Start"]');
+  return GXBOX({ boxes, card, get: k => !!UI.setup[k],
+    put: (k, v) => { if (v && bulk() && !XDONE.includes(k)) return; UI.setup[k] = v; startPick(UI.setup, k); },   // "All expansions" = the Extras page's "All extras": boxes with their own start stay as they are
+    save: setupSave, title, render: () => { if (title()) showStart(); }, play: () => { const p = $('#modal [data-a=play]'); if (p) p.click(); } });
 })();
 
 </script>
@@ -11984,7 +12211,7 @@ GXR.init({key:'rampart-and-vine',title:'How to play',pages:PAGES,onClose:()=>sch
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '0fd4e102dc03cc55ce4d6e7069dff4fd', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'c439672592b5de73d4a520f2e83aef8e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

@@ -2211,6 +2211,14 @@
    "mut": 0
   },
   {
+   "id": "rv-boxes",
+   "name": "Boxes and cards",
+   "ask": "Is every box listed with its count?",
+   "sizes": "all",
+   "group": "UI",
+   "mut": 0
+  },
+  {
    "id": "story-scene",
    "name": "Story scene: speech bubble",
    "ask": "Is the speech bubble clean, with no sideways bar?",
@@ -3465,6 +3473,14 @@
    "mut": 1
   },
   {
+   "id": "vt-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you choose the boxes and see their cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
+  },
+  {
    "id": "vt-result",
    "name": "Result: score table",
    "ask": "Can you read every patron row?",
@@ -3563,6 +3579,14 @@
    "sizes": "all",
    "group": "Cards",
    "mut": 1
+  },
+  {
+   "id": "wd-boxes",
+   "name": "Boxes and cards",
+   "ask": "Can you see every box and its cards?",
+   "sizes": "all",
+   "group": "Cards",
+   "mut": 0
   },
   {
    "id": "wd-zoom",
