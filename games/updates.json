@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-26",
+  "game": "nebula-aces",
+  "title": "Boxes and cards",
+  "items": [
+   "Choose the base box and 25 expansions",
+   "See every pilot, upgrade and damage card, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-26",
   "game": "crown-city-smash",
   "title": "Boxes and cards",
   "items": [
