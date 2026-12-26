@@ -33,7 +33,7 @@
     places.push({ id: 'haven', name: D.haven.name, count: 1, text: D.haven.text.replace(/ Shared\.$/, ''), tags: ['Basic place', 'Shared'], meta: 'Any number of workers', pic: { place: 'haven' } });
     places.push({ id: 'road', name: D.journeyName, count: D.journey.length, text: 'Autumn only. Discard ' + D.journey.map(function (j) { return j.discard; }).join(', ') + ' cards from your hand; that worker stays for the rest of the game and scores the same number of points. Only the 2-point spot takes more than one worker.', tags: ['Basic place', 'Autumn'], meta: D.journey.length + ' spots: ' + D.journey.map(function (j) { return j.points + ' pts'; }).join(', '), pic: { place: 'journey' } });
     var events = [];
-    D.basicEvents.forEach(function (e, i) { events.push({ id: 'e' + i, name: e.name, count: 1, text: e.text, tags: ['Basic event', e.pts + ' points'], meta: 'Always on the board · claimed with a worker', pic: { event: 'b', i: i } }); });
+    D.basicEvents.forEach(function (e, i) { if (shown(e)) events.push({ id: 'e' + i, name: e.name, count: 1, text: e.text, tags: ['Basic event', e.pts + ' points'], meta: 'Always on the board · claimed with a worker', pic: { event: 'b', i: i } }); });
     D.specialEvents.forEach(function (e, i) {
       if (!shown(e)) return;
       var req = (e.req || []).map(function (k) { var c = find(k); return c ? c.name : null; }).filter(Boolean);

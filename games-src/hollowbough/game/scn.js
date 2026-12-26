@@ -137,15 +137,26 @@
       { kind: 'fn', name: 'rule 7: Continue only with a save', fn: function () { var c = document.querySelector('#start [data-a="loadsave"]'); var has = typeof hasSave === 'function' && hasSave(); return (!!c === !!has) || 'Continue shown without a save'; } }
     ]
   });
+  // the Station Yard: its panel with station cards, places, tickets and guests; then the Guest House question
+  GXS.add({
+    id: 'hb-yard', name: 'Station Yard box', ask: 'Are the station cards and the guest question clear?', seed: 5, when: booted,
+    setup: function () {
+      return table(5).then(function () { UI.seed = 5; UI.opt = { np: 2, level: 'normal', solo: 1, boxes: { railway: true } }; newGame('vs'); UI.fingerSeen = true; try { GXH.setEnabled(false); } catch (e) { }
+        return GXS.wait(function () { return HB.actor(G) === 0 && !UI.animBusy && !UI.cards.length && !G.q; }, 15000); }).then(function () { UI.wPan = 'railway'; UI.pvForce = 'railway'; render(); return new Promise(function (r) { setTimeout(r, 700); }); });
+    },
+    checks: [
+      { kind: 'fn', name: 'the panel shows 3 station cards, 2 places and 2 guests', fn: function () { var b = document.querySelector('.wbox.b-railway'); if (!b) return 'no panel'; var t = b.textContent; return (G.x.railway.st.length === 3 && /Hill Halt/.test(t) && /Guest House/.test(t) && /Guests waiting/.test(t)) || t.slice(0, 200); } }
+    ]
+  });
   GXS.add({
     id: 'hb-boxes', name: 'Boxes and cards', ask: 'Every box counted, every card shown?', seed: 5, when: booted,
     setup: function () { try { GX.close(); } catch (e) { } try { localStorage.removeItem('hb_boxes2'); } catch (e) { } UI.started = false; showStart(); document.querySelector('#start [data-bx-open]').click(); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [
-      { kind: 'fn', name: '13 boxes, none short', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(); return (n === 13 && !m.length) || n + ' boxes; ' + m.join(', '); } },
-      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'lodgers', 'players', 'plans', 'water', 'waterx', 'fair', 'ridge', 'ridgex', 'rails', 'fog', 'none', 'promos'].map(BXP.total).join(); return got === '92,3,5,10,27,14,20,33,12,32,15,0,6' || got; } },
+      { kind: 'fn', name: '20 boxes, none short', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(); return (n === 20 && !m.length) || n + ' boxes; ' + m.join(', '); } },
+      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'lodgers', 'players', 'plans', 'river', 'riverx', 'water', 'waterx', 'jubilee', 'fair', 'trail', 'trailx', 'ridge', 'ridgex', 'railway', 'rails', 'mist', 'fog', 'none', 'promos'].map(BXP.total).join(); return got === '92,3,5,10,46,0,27,14,36,20,42,0,33,12,74,32,23,15,0,6' || got; } },
       { kind: 'fn', name: 'a switch moves, and the add-on follows its box', fn: function () { var t = function () { document.querySelector('#gxBoxes .bps[data-bpsw="water"]').click(); return [boxesOn().water, boxesOn().waterx].join(); }; document.querySelector('#gxBoxes [data-bpall="on"]').click(); var a = t(), b = boxesOn().waterx; document.querySelector('#gxBoxes .bps[data-bpsw="waterx"]').click(); var c = BXP.on('water') && BXP.on('waterx'); return (a === 'false,false' && !b && c) || [a, b, c].join(' '); } },
       { kind: 'fn', name: 'a box shows all its cards with pictures', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var c = document.querySelectorAll('#gxBoxes .bpc'), bare = [].filter.call(c, function (e) { return !e.querySelector('.bpp img, .bpp svg, .bpp .ic'); }).length; return (c.length === 92 && !bare) || c.length + ' cards, ' + bare + ' without picture'; } },
-      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['lodgers', 'players', 'plans', 'water', 'waterx', 'fair', 'ridge', 'ridgex', 'rails', 'fog', 'promos'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
+      { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['lodgers', 'players', 'plans', 'river', 'water', 'waterx', 'jubilee', 'fair', 'trail', 'ridge', 'ridgex', 'railway', 'rails', 'mist', 'fog', 'promos'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
     ]
   });
   GXS.add({
@@ -154,6 +165,21 @@
     checks: [
       { kind: 'fn', name: 'rule 1: diary text at least 13/16 px', fn: function () { return minFont('#logd', ulim()); } },
       { kind: 'fn', name: 'rule 6: diary panel fits its content (no tall empty parchment)', fn: function () { var b = document.querySelector('#logd .gx-drawer-body'); return b.scrollHeight - b.clientHeight <= 2 || 'panel scrolls'; } }
+    ]
+  });
+  // Deep in the Mist: my two legends are on the table beside the board, one of them playable (its banner card is in my city)
+  GXS.add({
+    id: 'hb-mist', name: 'Mist box: my legends', ask: 'Are the legends readable and the playable one glowing?', seed: 5, when: booted,
+    setup: function () {
+      return table(5).then(function () {
+        UI.opt.boxes = { mist: true }; newGame('vs'); UI.fingerSeen = true;
+        return GXS.wait(function () { return UI.started && HB.actor(G) === 0 && !UI.animBusy && !UI.cards.length && !!(G.x && G.x.mist) && !G.q; }, 15000);
+      }).then(function () {
+        G.players[0].res = { twig: 4, resin: 4, pebble: 4, berry: 5 }; UI.mmc = null; UI.wPan = 'mist'; UI.pvForce = 'mist'; render(); return new Promise(function (r) { setTimeout(r, 900); });
+      });
+    },
+    checks: [
+      { kind: 'fn', name: 'two legends, at least one glowing', fn: function () { var a = document.querySelectorAll('.b-mist .wland'), g = document.querySelectorAll('.b-mist .wland.glow'); return (a.length === 2 && g.length > 0) || a.length + ' rows, ' + g.length + ' glowing'; } }
     ]
   });
   GXS.add({

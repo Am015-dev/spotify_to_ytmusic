@@ -33,10 +33,12 @@ function world(G, seat, rng) {
   W.players.forEach(p => { p.hand.forEach(mark); p.city.forEach(e => { mark(e.id); e.pris.forEach(mark); }); });
   W.discard.forEach(mark); W.meadow.forEach(mark); W.limbo.forEach(mark); W.sev.forEach(e => e.tuck.forEach(mark));
   if (W.grim) W.grim.city.forEach(mark);
-  const un = []; for (let i = 0; i < NC; i++) if (!seen[i] && HB.inPlay(G, i)) un.push(i);
   if (W.x) for (const b in W.x) if (HB.BOX[b].strip) HB.BOX[b].strip(W, seat);
+  if (W.x) for (const b in W.x) if (HB.BOX[b].cards) X.withG(W, () => HB.BOX[b].cards(mark));
+  const un = []; for (let i = 0; i < NC; i++) if (!seen[i] && HB.inPlay(G, i)) un.push(i);
   shuf(un, rng); let k = 0; const fill = a => a.map(x => x < 0 ? un[k++] : x);
   W.players.forEach((p, i) => { if (i !== seat) p.hand = fill(p.hand); });
+  if (W.x) for (const b in W.x) if (HB.BOX[b].hidden) HB.BOX[b].hidden(W, seat, fill);
   W.limbo = fill(W.limbo); W.sev.forEach(e => { e.tuck = fill(e.tuck); }); W.deck = fill(W.deck);
   W.rng = Math.floor(rng() * 2147483647);
   return W;
@@ -107,7 +109,7 @@ function cardVal(W, p, id) {
   if (c.unique && p.city.some(e => key(e.id) === c.key)) return 0;
   return c.pts + extraVal(c.key, pe, p, remProd(p)) + projBonus(c.key, p);
 }
-const COLORKEY = { production: 'green', destination: 'red', governance: 'blue', traveler: 'tan' };
+const COLORKEY = { production: 'green', destination: 'red', governance: 'blue', traveler: 'tan', prosperity: 'purple' };
 function colorN(p, color) { let n = 0; for (const e of p.city) if (def(e.id).color === color) n++; return n; }
 function pubVal(W, i) { // cheap public value of an opponent seat
   const p = W.players[i]; const s = HB.score(W, i); let v = s.total; const rem = remProd(p);
@@ -143,10 +145,11 @@ function V(W, seat, noOpp) {
     const sp = D.specialEvents[e.k];
     if (e.o === -1) {
       let h = 0, tot = sp.req.length;
-      if (sp.colors) { tot = 10; for (const c in sp.colors) h += Math.min(colorN(p, COLORKEY[c] || (c === 'prosperity' ? 'purple' : 'tan')), 2); }
+      if (sp.need) { tot = sp.need.n; h = Math.min(tot, p.city.filter(x => { const c = def(x.id), q = sp.need; return q.color ? c.color === q.color : c.kind === q.kind && !!c.unique === q.unique; }).length); }
+      else if (sp.colors) { tot = 10; for (const c in sp.colors) h += Math.min(colorN(p, COLORKEY[c] || (c === 'prosperity' ? 'purple' : 'tan')), 2); }
       else for (const k of sp.req) { if (p.city.some(x => key(x.id) === k)) h += 1; else if (p.hand.some(id => key(id) === k)) h += 0.5; }
       const fr = h / Math.max(1, tot);
-      v += ek * 0.5 * (EVV[sp.key] + (W.grim ? 0.9 * grimPer : 0)) * fr * fr;
+      v += ek * 0.5 * ((EVV[sp.key] || sp.pts) + (W.grim ? 0.9 * grimPer : 0)) * fr * fr;
     } else if (e.o === seat) v += ek * (EVX[sp.key] || 0);
   }
   if (W.x) for (const b in W.x) if (HB.BOX[b].value) v += HB.BOX[b].value(W, seat);
@@ -227,7 +230,7 @@ function locVal(W, seat, l) {
   if (l.k === 'basic') { const b = D.basic[l.i]; let v = 0; for (const r of RES) if (b.gain[r]) v += b.gain[r] * resGain(W, seat, r); return v + 0.7 * b.draw + 1.0 * b.pts; }
   if (l.k === 'forest') {
     const fk = D.forest[W.forest[l.i]].key;
-    const t = { forest_berry_thicket: 0.9 + 0.7, forest_foragers_crossing: 1.4, forest_rummage_hollow: 1.0, forest_echoing_meadow: 2.2, forest_quarry_burrow: 0.7 + 2.0, forest_mixed_glade: 1.25, forest_bumper_bramble: 1.35, forest_sapwell_copse: 1.3, forest_postbag_clearing: 1.9, forest_barter_stump: 0.8, forest_meadow_bazaar: 2.3, forest_otter_slide: 1.5, forest_wishing_pool: 1.8, forest_duck_ferry: 1.3, forest_drying_nets: 1.5 };
+    const t = { forest_berry_thicket: 0.9 + 0.7, forest_foragers_crossing: 1.4, forest_rummage_hollow: 1.0, forest_echoing_meadow: 2.2, forest_quarry_burrow: 0.7 + 2.0, forest_mixed_glade: 1.25, forest_bumper_bramble: 1.35, forest_sapwell_copse: 1.3, forest_postbag_clearing: 1.9, forest_barter_stump: 0.8, forest_meadow_bazaar: 2.3, forest_otter_slide: 1.5, forest_wishing_pool: 1.8, forest_duck_ferry: 1.3, forest_drying_nets: 1.5, forest_busy_orchard: 1.3, forest_pitch_pines: 1.4, forest_forked_bough: 1.1, forest_twig_exchange: 1.0 };
     return t[fk] || 1;
   }
   return 0;

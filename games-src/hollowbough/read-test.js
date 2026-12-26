@@ -40,9 +40,15 @@ function collect() {
   });
   // hand chips: every card in hand must show its name, cost and points, unclipped, inside the screen row
   document.querySelectorAll('.sc.hc').forEach(c => {
-    const nm = c.querySelector('.hcn'), r = nm && nm.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    const nm = c.querySelector('.pvc-name'), r = nm && nm.getBoundingClientRect(), cr = c.getBoundingClientRect();
     out.push({ kind: 'chip', cat: 'chip', txt: nm ? nm.textContent : '?', fs: 99, cardW: 0, rect: [0, 0, 0, 0], color: 'rgb(0,0,0)', id: c.dataset.id,
-      clip: !nm || nm.scrollHeight > nm.clientHeight + 1 || !c.querySelector('.cost') || !c.querySelector('.hcp b') || [...c.querySelectorAll('.hcr > *')].some(e => e.getBoundingClientRect().right > cr.right - 1) });
+      clip: !nm || nm.scrollWidth > nm.clientWidth + 1 || !c.querySelector('.pvc-cost') || !c.querySelector('.pvc-pts') || [nm, ...c.querySelectorAll('.pvc-cost, .pvc-pts')].filter(e => e.getClientRects().length).some(e => { const q = e.getBoundingClientRect(); return q.right > cr.right + 1 || q.bottom > cr.bottom + 1; }) });
+  });
+  // place tiles on the phone board: name and reward inside their tile, one not over the other, no tile cut by the board
+  document.querySelectorAll('#bd .pv-panel.on .pv-board .tile.pv-place').forEach(t => {
+    const a = t.querySelector('.pv-nm'), b = t.querySelector('.pv-tin'); if (!a || !b) return; const r = t.getBoundingClientRect(), q = t.closest('.pv-board').getBoundingClientRect(), A = a.getBoundingClientRect(), B = b.getBoundingClientRect();
+    if (r.top >= q.bottom - 2 || r.bottom <= q.top + 2) return;   // a row further down the sliding board
+    out.push({ kind: 'chip', cat: 'tile', txt: a.textContent, fs: 99, cardW: 0, rect: [0, 0, 0, 0], color: 'rgb(0,0,0)', id: '', clip: B.top < A.bottom - 3 || r.bottom > q.bottom + 2 || r.top < q.top - 2 || [a, b].some(e => { const c = e.getBoundingClientRect(); return e.scrollWidth > e.clientWidth + 1 || c.right > r.right + 2 || c.left < r.left - 2; }) });
   });
   return out;
 }
@@ -70,6 +76,7 @@ async function measure(p, tag, scene, phone) {
   await p.evaluate(() => { const s = document.getElementById('rt-hide'); if (s) s.remove(); });
   const MIN = { chip: 0, name: phone ? 11 : 10, num: phone ? 11 : 10, rules: 10, label: 8, other: 8 };
   items.forEach((it, i) => {
+    if (it.cat === 'tile') { if (it.clip) fail(`${tag} ${scene}`, `place tile "${it.txt}" is cut or its words overlap`, scene + ' tile cut', 0); return; }
     if (it.cat === 'chip') { if (it.clip) fail(`${tag} ${scene}`, `hand chip "${it.txt}" #${it.id} clips its name/cost/points`, scene + ' chip clipped', 0); return; }
     const c = res[i], where = `${tag} ${scene}`, what = `${it.cat} "${it.txt}"${it.id ? ' #' + it.id : ''} (card ${Math.round(it.cardW)}px)`;
     if (it.fs < MIN[it.cat] - .05) fail(where, `font ${it.fs.toFixed(1)}px < ${MIN[it.cat]} ${what}`, scene + ' font ' + it.cat + ' <' + MIN[it.cat], it.fs);
@@ -115,8 +122,8 @@ async function play(p) {   // the human seat plays like the computer until the c
     { const hc = await p.evaluate(() => [document.querySelectorAll('.sc.hc').length, G.players[0].hand.length, Math.round(document.querySelector('.hscroll') ? document.querySelector('.hscroll').getBoundingClientRect().top : 0), innerHeight]); if (hc[0] !== hc[1]) fail(tag, 'hand chips ' + hc[0] + ' != hand ' + hc[1]); console.log(tag, 'hand chips', hc.join(' ')); }
     await shot('hand'); const n1 = await measure(p, tag, 'table', phone);
     // 2) zoom on a meadow card and a hand card
-    for (const [sel, nm] of [['.mc [data-card]', 'zoom-meadow'], ['.sc [data-card]', 'zoom-hand']]) {
-      const id = await p.evaluate(s => { const e = document.querySelector(s); return e ? e.dataset.card : null; }, sel);
+    for (const [sel, nm] of [['#bd .mc[data-id]', 'zoom-meadow'], ['#bd .sc.hc[data-id]', 'zoom-hand']]) {
+      const id = await p.evaluate(s => { const e = document.querySelector(s); return e ? e.dataset.id : null; }, sel);
       if (id == null) { fail(tag, 'no card for ' + nm); continue; }
       await p.evaluate(id => openZoom('card:' + id), id); await sleep(250); await shot(nm); await measure(p, tag, nm, phone); await p.evaluate(() => closeZoom());
     }

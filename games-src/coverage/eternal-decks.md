@@ -7,7 +7,7 @@
 | Sleepers of the three first families | 12 | 12 | in | BOOK |
 | Cards in their decks | 96 | 96 | in | BOOK |
 | Starting cards | 20 | 20 | in | BOOK |
-| Row cards, common | 11 | 11 | in | BOOK |
+| Row cards, common | 11 | 11 | in: Ten different row rules and a second Any card (the bonus of the top row). The Mirror row card is counted under stage C. The printed box lists 16 row cards: these 11, the 4 ghost rows and the Mirror row. | BOOK |
 | River Prisms | 3 | 3 | in | BOOK |
 | Last Light card | 1 | 1 | in | BOOK |
 | Signal stones | 8 | 8 | in | BOOK |

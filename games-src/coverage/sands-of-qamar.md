@@ -5,8 +5,7 @@
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Hamlet tiles, blue, value 5 | 5 | 5 | in | PHOTO |
-| Shrine tiles, blue (all values together) | 7 | 7 | in | PHOTO |
-| Shrine tiles with different values (four of 6, one each of 10, 12, 15) | 7 | 7 | in | PHOTO |
+| Shrine tiles, blue: four of 6, one each of 10, 12, 15 | 7 | 7 | in | PHOTO |
 | Oasis tiles, red, value 8 | 6 | 6 | in | PHOTO |
 | Bazaar Stall tiles, red, value 6 | 8 | 8 | in | PHOTO |
 | Grand Bazaar tiles, red, value 4 | 4 | 4 | in | PHOTO |
@@ -25,7 +24,7 @@
 | Goods cards: three common kinds, 6 each | 18 | 18 | in | BOOK |
 | Mystic cards | 18 | 18 | in | BOOK |
 | Djinn cards (points 5 8 6 6 6 4 8 10 8 8 6 6 6 10 4 6 6 6 6 4 8 4, one power each) | 22 | 22 | in | LIST |
-| Turn order track (spots) | 9 | 9 | in | PHOTO |
+| Turn order track (one, with 9 spots) | 1 | 1 | in | PHOTO |
 | Draw bag | 1 | 0 | ours: drawn by the program | BOOK |
 | Gold coins (48 of value 5, 48 of value 1) | 96 | 0 | ours: coins are a number per player, no coin pieces | BOOK |
 | Player summary sheets | 5 | 0 | ours: replaced by the in-game rules pages and card text | BOOK |
@@ -79,10 +78,10 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo djinn A (ours Amir): points on the card | 6 | 6 | in | LIST |
-| Promo djinn B (ours Majlis): bonus per djinn you own, itself included | 5 | 5 | in | LIST |
+| Promo djinn A (ours Amir): points on the card (6) | 1 | 1 | in | LIST |
+| Promo djinn B (ours Majlis): bonus per djinn you own, itself included (5) | 1 | 1 | in | LIST |
 | Promo djinn B: points printed on the card | ? | 0 | not public: searched shops, fan listings and web search; no card picture found; ours 0 | LIST |
-| Promo djinn C (ours Dukkan): points on the card | 0 | 0 | in | PHOTO |
+| Promo djinn C (ours Dukkan): points on the card (0) | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -111,10 +110,10 @@
 | 4-gold market tiles, red, value 10 | 2 | 2 | in | PHOTO |
 | Magic item: pipe (pull people to a tile) | 1 | 1 | in | LIST |
 | Magic item: rug (long last step) | 1 | 1 | in | LIST |
-| New djinn: more for each precious item (ours Jawhar): points on the card | 6 | 6 | in | PHOTO |
-| New djinn: more for each Crafter (ours San'a): points on the card | 6 | 6 | in | PHOTO |
-| Replaced djinn: protection (ours Sadim): points | 6 | 6 | in | PHOTO |
-| Replaced djinn: keep what Shadows remove (ours Sirra): points | 6 | 6 | in | PHOTO |
+| New djinn: more for each precious item (ours Jawhar): points on the card (6) | 1 | 1 | in | PHOTO |
+| New djinn: more for each Crafter (ours San'a): points on the card (6) | 1 | 1 | in | PHOTO |
+| Replaced djinn: protection (ours Sadim): points (6) | 1 | 1 | in | PHOTO |
+| Replaced djinn: keep what Shadows remove (ours Sirra): points (6) | 1 | 1 | in | PHOTO |
 | Summary sheets and new score pad | 5 | 0 | ours: in-game rules page and result screen instead | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -142,9 +141,8 @@
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Cutpurse cards, one per tribe colour | 6 | 6 | in | BOOK |
-| Points on a cutpurse card (all six) | 6 | 6 | in | PHOTO |
-| New djinn: immune to cutpurses (ours Hafiz): points on the card | 9 | 9 | in | PHOTO |
+| Cutpurse cards, one per tribe colour, 6 points each | 6 | 6 | in | BOOK |
+| New djinn: immune to cutpurses (ours Hafiz): points on the card (9) | 1 | 1 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -176,11 +174,10 @@
 | Great Lake tile | 1 | 1 | in | BOOK |
 | Extra people, 3 of each of the five base colours | 15 | 15 | in | BOOK |
 | Fifth player: camels | 8 | 8 | in | BOOK |
-| 5-player turn order track (spots) | 12 | 12 | in | PHOTO |
+| 5-player turn order track (one, with 12 spots) | 1 | 1 | in | PHOTO |
 | Fifth player: turn marker | 1 | 1 | in | BOOK |
 | Fifth player: tent | 1 | 1 | in | BOOK |
 | 5-player bid order track | 1 | 1 | in | BOOK |
-| Wish cards in all | 22 | 22 | in | PHOTO |
 | Wish cards: own 2 of one common good (3 kinds), 10 gold | 3 | 3 | in | PHOTO |
 | Wish card: hold a Bazaar Stall and a Grand Bazaar, 15 | 1 | 1 | in | PHOTO |
 | Wish card: 2 palaces on your tiles, 10 | 1 | 1 | in | PHOTO |

@@ -12,3 +12,6 @@
 | https://rules.dized.com/game/0GI6_zUiQh2U27DV_13LJw/... (card-types, forest-locations, FAQ pages) | Search-result confirmation that 2-player uses 3 forest cards and the Meadow-play forest location exists; page body did not render in fetch. |
 | The board-game catalogue page for the original game | Returned HTTP 403 to fetch; only used as a search-result identification of the game page. |
 | A fan wiki card list | Returned HTTP 503 / timeout; not used. |
+
+## River box (x4)
+Rule book (public copy on a rules-sharing host): set-up, river rules, the 8 new cards and 12 keepsakes, pictures of the board and great works. Fan list: prices, points, copies, river cards, events, forest places. Table: content/x4.json.

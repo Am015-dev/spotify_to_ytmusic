@@ -3,3 +3,8 @@
 #gxBoxes .bpf .cd{position:relative;width:104px!important;height:auto!important}#gxBoxes .bpf .cd svg{width:100%!important;height:auto!important}
 #gxBoxes .bpbig .bpf .cd{width:220px!important}
 #gxBoxes .bpp{box-sizing:border-box}
+/* the jubilee power choice says what each power does: the question grows to fit */
+#acts:has(.tchip.jpow){height:auto!important;top:auto!important;bottom:64px!important;max-height:62vh;overflow:auto;z-index:60}
+#acts:has(.tchip.jpow) .tchip.jpow{flex:1 1 100%!important;width:100%;height:auto!important;min-height:48px;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px}
+#acts .tchip.jpow .eff{display:block;white-space:normal;font-weight:500;line-height:1.25;text-align:left}
+#acts:has(.tchip.jpow) :has(> .tchip.jpow){flex-wrap:wrap;height:auto!important;max-height:none!important;overflow:visible}

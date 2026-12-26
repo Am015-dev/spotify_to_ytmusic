@@ -402,7 +402,7 @@
 | Adventure 15: tables (2 + L) x C / 2 rounded up; which of them send foes depends on C |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: an acolyte swallows one of them at the end of the round, an elite bat comes, the acolyte is stunned |  | in | test/pub.test.js: 15 tables |
 | Adventure 15: three tables open four doors |  | in | test/pub.test.js: 15 tables |
-| Adventure 16, goal: all three waves |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: all three waves beaten. Photo wanted: adventure book, first page of adventure 16 (goal and special rules) | test/pub.test.js: 16 three waves |
+| Adventure 16, goal: two waves, then hold the last |  | not public: Searched: excerpts of the adventure book, player wiki, two open data sets, forum threads of this adventure, video descriptions, a guide site, a campaign tracker, group blogs. Ours: two waves beaten, then two rounds against the third; with all three to beat no floor plan of ours was ever won. Photo wanted: adventure book, first page of adventure 16 (goal and special rules) | test/pub.test.js: 16 three waves |
 | Adventure 16: the waves by party size; the second leaves bats, the third elite floaters |  | in | test/pub.test.js: 16 three waves |
 | Adventure 16: a lift: the middle of the map sinks one floor each round past a fixed platform |  | not public: One garbled public text only: which hexes sink and what stands there is not in it, so it is not in the game. Photo wanted: adventure book, pages of adventure 16 |  |
 | Adventure 17, goal: the boss |  | in | test/pub.test.js: 17 a ghoul |

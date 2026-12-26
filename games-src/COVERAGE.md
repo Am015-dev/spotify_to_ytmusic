@@ -82,11 +82,11 @@ Things and rules: how many are in with the published number and function. A box 
 | final-approach | Postcard Airports | 15 of 15 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | final-approach | Return Visits | 5 of 5 | 3 of 3 | 0 | 0 | 0 | 0 | complete |
 | final-approach | Rough Air | 39 of 42 | 21 of 23 | 0 | 5 | 0 | 0 | incomplete |
-| sands-of-qamar | The base game | 22 of 26 | 39 of 41 | 0 | 6 | 0 | 0 | incomplete |
+| sands-of-qamar | The base game | 21 of 25 | 39 of 41 | 0 | 6 | 0 | 0 | incomplete |
 | sands-of-qamar | Three more djinns (promo cards) | 3 of 4 | 4 of 4 | 0 | 0 | 0 | 1 | incomplete |
 | sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
-| sands-of-qamar | The Cutpurses (mini box) | 3 of 3 | 17 of 18 | 0 | 1 | 0 | 0 | incomplete |
-| sands-of-qamar | Wonder Cities | 28 of 32 | 21 of 22 | 0 | 3 | 0 | 2 | incomplete |
+| sands-of-qamar | The Cutpurses (mini box) | 2 of 2 | 17 of 18 | 0 | 1 | 0 | 0 | incomplete |
+| sands-of-qamar | Wonder Cities | 27 of 31 | 21 of 22 | 0 | 3 | 0 | 2 | incomplete |
 | gloamwar | The base game | 45 of 46 | 88 of 89 | 0 | 1 | 0 | 1 | incomplete |
 | gloamwar | The old oak (small set) | 2 of 2 | 6 of 7 | 0 | 0 | 0 | 1 | incomplete |
 | gloamwar | Keepers of the lamps | 14 of 14 | 26 of 26 | 0 | 0 | 0 | 0 | complete |
@@ -102,13 +102,13 @@ Things and rules: how many are in with the published number and function. A box 
 | hollowbough | Old schemer cards | 0 of 8 | 0 of 9 | 0 | 17 | 0 | 0 | not started |
 | hollowbough | Fairground news cards | 0 of 14 | 0 of 10 | 0 | 24 | 0 | 0 | not started |
 | hollowbough | Renowned cards, first set | 0 of 13 | 0 of 13 | 0 | 26 | 0 | 0 | not started |
-| hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 78 | 0 | 0 | not started |
-| hollowbough | River box extras | 0 of 8 | 0 of 4 | 0 | 12 | 0 | 0 | not started |
-| hollowbough | The jubilee box | 0 of 49 | 0 of 27 | 0 | 76 | 0 | 0 | not started |
-| hollowbough | The mountain box | 0 of 61 | 0 of 22 | 0 | 83 | 0 | 0 | not started |
-| hollowbough | Mountain box extras | 0 of 9 | 0 of 7 | 0 | 16 | 0 | 0 | not started |
-| hollowbough | The railway box | 0 of 94 | 0 of 28 | 0 | 122 | 0 | 0 | not started |
-| hollowbough | The misty wood box | 0 of 96 | 0 of 37 | 0 | 133 | 0 | 0 | not started |
+| hollowbough | The river box | 58 of 59 | 18 of 19 | 0 | 0 | 2 | 0 | incomplete |
+| hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 6 | 0 | not started |
+| hollowbough | The jubilee box | 41 of 49 | 9 of 27 | 0 | 26 | 0 | 0 | incomplete |
+| hollowbough | The mountain box | 44 of 61 | 9 of 22 | 0 | 13 | 17 | 0 | incomplete |
+| hollowbough | Mountain box extras | 0 of 9 | 0 of 7 | 0 | 9 | 7 | 0 | not started |
+| hollowbough | The railway box | 87 of 94 | 19 of 28 | 0 | 14 | 2 | 0 | incomplete |
+| hollowbough | The misty wood box | 20 of 96 | 3 of 37 | 0 | 13 | 94 | 3 | incomplete |
 | hollowbough | Collector table pieces | 0 of 4 | 0 of 1 | 0 | 5 | 0 | 0 | not started |
 | hollowbough | Give-away promo cards | 0 of 7 | 0 of 8 | 0 | 15 | 0 | 0 | not started |
 | kaiten-kitchen | The base game | 13 of 14 | 28 of 31 | 0 | 3 | 0 | 1 | incomplete |
@@ -187,7 +187,7 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | Three pencil jobs (68-70) | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Pair job for two (71) | 2 of 2 | 6 of 7 | 0 | 1 | 0 | 0 | incomplete |
 | short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
-| short-fuse | Upright wires and end wires kit | 4 of 19 | 11 of 15 | 1 | 4 | 0 | 14 | incomplete |
+| short-fuse | Upright wires and end wires kit | 4 of 18 | 11 of 15 | 1 | 4 | 0 | 13 | incomplete |
 | stitchwise | The base game | 12 of 16 | 21 of 23 | 0 | 6 | 0 | 0 | incomplete |
 | stitchwise | The button box (cosmetic promo) | 4 of 4 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | stitchwise | The small ribbon card (promo) | 1 of 1 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
@@ -244,11 +244,11 @@ Things and rules: how many are in with the published number and function. A box 
 | wickdeep | Extra adventure of 2021 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wickdeep | Extra adventure of 2023 | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildhaven | The base game | 32 of 37 | 164 of 165 | 0 | 6 | 0 | 0 | incomplete |
-| wildhaven | Ravine Maps | 0 of 3 | 0 of 4 | 0 | 7 | 0 | 0 | not started |
+| wildhaven | Ravine Maps | 3 of 3 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
 | wildhaven | Sea Wing | 0 of 23 | 0 of 24 | 0 | 44 | 3 | 0 | not started |
-| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 8 | 0 | 0 | not started |
-| wildhaven | Guest Cards | 0 of 2 | 0 of 3 | 0 | 5 | 0 | 0 | not started |
-| wildhaven | Game Hall | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
+| wildhaven | Five Plots | 0 of 2 | 0 of 6 | 0 | 0 | 8 | 0 | not started |
+| wildhaven | Guest Cards | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
+| wildhaven | Game Hall | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | wildhaven | Redrawn Maps | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | wildmark | The base game | 14 of 15 | 46 of 47 | 0 | 2 | 0 | 0 | incomplete |
 | wildmark | Rare Visitors (small card pack) | 1 of 3 | 5 of 5 | 0 | 0 | 0 | 2 | incomplete |

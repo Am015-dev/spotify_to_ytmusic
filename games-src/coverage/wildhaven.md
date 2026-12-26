@@ -210,20 +210,18 @@
 | Several rivals tie for the highest appeal (or conservation): the attacker chooses which one is hit |  | in | logic-test.js R770 |
 | Double token: the second action may be declined, the token is spent either way |  | in | logic-test.js R769 |
 
-### Ravine Maps (2022, on by default (New maps): our two own maps, now with landings and shelters): not started
+### Ravine Maps (2022, on by default (New maps): the two printed maps): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Zoo map 9 (five lands) | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Ferry Steps, own layout and own power | FORUM |
-| Zoo map 10 (rescue post) | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Old Quarry, own layout and own power | FORUM |
-| Spaces, terrain and left edge of maps 9 and 10 | 2 | 2 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. own spaces and edges | LIST |
+| Zoo map 9 (five lands) | 1 | 1 | in: Compass Park; tests/printed-test.js M1 M3 | PHOTO |
+| Zoo map 10 (rescue post) | 1 | 1 | in: Mercy Station; tests/printed-test.js M2 M3 | PHOTO |
+| Spaces, terrain and left edge of maps 9 and 10 | 2 | 2 | in: read from the board pictures | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Advanced maps: dealt 2, keep 1 | adds: maps 9 and 10 join the pool | ours: our two maps join the choice when "New maps" is on | tests/sea-test.js M1 |
-| No zones on a map | adds: map 9: a marker per continent zone, a reward for the first matching animal, all five: +1 conservation | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Ferry Steps: five landings, one per continent, each with its own reward for the first animal at home there; all five: 1 conservation | tests/plots-test.js R1 R2 |
-| Zone rewards | combination: a left-edge project bonus completes one zone; a reptile house or aquarium across two zones counts twice | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. a project marker opens one landing of your choice; a home across two landings counts for both | tests/plots-test.js R2 |
-| Cards are in the zoo only when played | exception: map 10: 3 dig bonuses; a dug-out animal slid under the map counts for its top icons only and cannot be released | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Old Quarry: a shelter space; an animal from the hand or the display goes under the map, only its icons count, no release. No card is drawn for a hand card | tests/plots-test.js R3 |
+| An animal in the area of its continent: 1 of 5 rewards, once per continent; all five 1 conservation | adds: new map power | in | tests/printed-test.js M1 |
+| Rescue spaces: swap 1 card; a thrown animal may go under the map, 3 at most, icons only | adds: new map power | in | tests/printed-test.js M2 |
 
 ### Sea Wing (2023, on by default (Sea Wing)): not started
 
@@ -280,50 +278,47 @@
 | Turn order, end, final score, player counts | combination: unchanged | ours: Our own design by decision (22 Dec): the published cards, values and layouts are not copied, only the general rule idea is shared. unchanged | tests/sea-test.js S27 |
 | Map boxes used together with this one | combination: all maps stay usable; on map 9 a two-zone aquarium counts twice | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. all 17 maps play with this box; a tank across two landings counts for both | tests/plots-test.js R2, tests/extras-check.js 16 mixes |
 
-### Five Plots (2024, on by default (Five Plots)): not started
+### Five Plots (2024, none: not built (our own five maps moved to Our own extras)): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Zoo maps 11-14 and tournament map 15 | 5 | 5 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. 5 own maps, each with its own power | FORUM |
-| Spaces, left edges and exact numbers of maps 11-15 | 5 | 5 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. own spaces, edges and numbers; those of the published boards are not public (searched shop texts and hobby blogs) | LIST |
+| Zoo maps 11-14 and tournament map 15 | 5 | 0 | missing: board and rules are public (content/x3.json), not built yet | FORUM |
+| Spaces, left edges and exact numbers of maps 11-15 | 5 | 0 | missing: board and rules are public (content/x3.json), not built yet | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Advanced maps: dealt 2, keep 1 | adds: five more maps join the pool | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. five more maps join the deal, the shared row and the choice | tests/plots-test.js P1 |
-| Hand limit applies to all hand cards | exception: map 11: up to 3 stored cards do not count, cannot be stolen, pay 2 money each break | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Hollow Caves: a cave with a building beside it opens a shelf, 3 at most; stored cards are outside the limit, safe from thieves, pay 1 money each break | tests/plots-test.js P2 P3 P4 |
-| Strength is the slot number | replaces: map 12: covered numbers raise strengths (up to 3 on slots 1-2, 6 on slots 4-5) | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Wind-up Works: each covered gear makes one more slot 1 stronger, slot 1 first, 3 gears | tests/plots-test.js P5 |
-| Build from the border | replaces: map 13: start at a centre enclosure; full segments pay now and every break | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Drawing Table: start on the star in the middle; a full garden pays 4 appeal, and 2 money now and every break | tests/plots-test.js P6 P7 |
-| Sponsors need the Sponsors action | exception: map 14: bonuses search for sponsors and play one free | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Lantern Green: a lantern finds the next sponsor, free to play at once | tests/plots-test.js P8 |
-| Strength is raised only with X-tokens | adds: map 15: after the top project reward, discard a card to raise it | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Show Ring: from the first supported project on, 1 hand card a turn for 1 strength | tests/plots-test.js P9 |
+| Advanced maps: dealt 2, keep 1 | adds: five more maps join the pool | missing: not built yet |  |
+| Hand limit applies to all hand cards | exception: map 11: up to 3 stored cards do not count, cannot be stolen, pay 2 money each break | missing: not built yet |  |
+| Strength is the slot number | replaces: map 12: covered numbers raise strengths (up to 3 on slots 1-2, 6 on slots 4-5) | missing: not built yet |  |
+| Build from the border | replaces: map 13: start at a centre enclosure; full segments pay now and every break | missing: not built yet |  |
+| Sponsors need the Sponsors action | exception: map 14: bonuses search for sponsors and play one free | missing: not built yet |  |
+| Strength is raised only with X-tokens | adds: map 15: after the top project reward, discard a card to raise it | missing: not built yet |  |
 
-### Guest Cards (2024, on by default (Guests)): not started
+### Guest Cards (2024, on by default (Guests): the printed cards): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo petting animal | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Speckled Hen | LIST |
-| Promo person sponsor | 1 | 1 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip | LIST |
+| Petting animal and person sponsor | 2 | 2 | in: tests/printed-test.js C1 C2 | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Zoo deck of 212 cards | adds: the 2 cards are shuffled in (214) | ours: with our building card 3 cards join: 215 | tests/sea-test.js G1 |
-| Petting animal: +3 appeal per petting icon | adds: this one gives 2 more when the petting yard touches water | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. the hen draws a card | tests/sea-test.js G2 |
-| No trigger on person sponsors | adds: each one played anywhere pays 2 money and 1 appeal; 5 in your zoo: 1 conservation at the end | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. School Trip pays per animal kind and each break | tests/sea-test.js G3 |
+| Cards are shuffled into the zoo deck | adds: deck grows | in | tests/printed-test.js T1 |
 
-### Game Hall (2026, on by default (Guests)): not started
+### Game Hall (2026, on by default (Guests): the printed cards): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Promo unique building tile and its card | 2 | 2 | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. Merry-Go-Round, its card and building; the published function is not public | LIST |
+| Promo building with its sponsor card | 1 | 1 | in: tests/printed-test.js C3 | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 15 unique buildings | adds: one more building; function not public | ours: Our own design by decision (22 Dec): the published boards and cards are not copied. end: 1 conservation when 4 other buildings touch it | tests/sea-test.js G4 |
+| Cards are shuffled into the zoo deck | adds: deck grows | in | tests/printed-test.js T1 |
 
 ### Redrawn Maps (2026, nothing public to build): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Rebalanced zoo maps printed with a 2026 accessory set | None | 0 | not public: number of boards not stated; searched the web | LIST |
+| Rebalanced zoo maps printed with a 2026 accessory set | None | 0 | not public: the new drawings are public as pictures of the online version; not built yet | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|

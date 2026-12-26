@@ -242,10 +242,9 @@
 | Replacement upright wire tiles, yellow | 11 | 11 | in: as above; test game/x-test.js x5-2 | BOOK |
 | End wires (one sorts as 0, one as 13) | 2 | 2 | in: test game/x-test.js x5-1 | BOOK |
 | Draw bags (red, yellow, black) | 3 | 0 | ours: the page mixes and deals; there is nothing to draw from by hand | BOOK |
-| New job cards | 11 | 0 | not public: the 11 kit jobs are on sealed cards, one row each below; searched the kit rule book, publisher pages, shops | BOOK |
 | Rule and job booklet | 1 | 0 | part: the public rules are on our own page (game/rules.js, page x5); the job part is not public | BOOK |
 | Score sheet | 1 | 0 | ours: the job list on the start page ticks what you have won | LIST |
-| Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
+| Kit job 1 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops. The 11 kit job rows are the only rows for the 11 new job cards (a summary row counted them twice and was removed) | BOOK |
 | Kit job 2 of 11 (end wires must be a player's last cut) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
 | Kit job 3 of 11 (end wires may be swapped by the swap or hook cards) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |
 | Kit job 4 of 11 (an orphan wire exists; dual or solo cuts allowed) | 1 | 0 | not public: setup and rules are on the sealed mission cards; only the official answers page hints. Searched kit rule book, publisher pages, shops | BOOK |

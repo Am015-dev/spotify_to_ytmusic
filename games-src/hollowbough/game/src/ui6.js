@@ -36,20 +36,24 @@ function renderDrawers() {
   if (GX.open === 'rivald') renderRival();
 }
 // ---- start screen
-// the add-on boxes in play, chosen on the title and remembered on this device (key hb_boxes2). All boxes at once double the length of a game (144 turns, not 69) and need
-// more tabs than a phone shows, so a new player starts with what we would put on a real table: one big box and the three small packs (86 turns)
-const BOXPICK = ['ridge', 'ridgex', 'lodgers', 'players', 'plans', 'promos'], BIGBOX = ['water', 'ridge', 'fair', 'rails', 'fog'];
+// the add-on boxes in play, chosen on the title and remembered on this device (key hb_boxes2). All boxes at once double the length of a game (144 turns, not 69), so a new
+// player starts with the two printed boxes that play together without new screens of their own to learn first: The River Deep and The Jubilee
+const BOXPICK = ['river', 'jubilee'], BIGBOX = ['railway', 'trail', 'river', 'water', 'ridge', 'fair', 'rails', 'fog', 'mist', 'jubilee'];
 const BOXNAME = Object.fromEntries(HB.EXTRA.map(e => [e.box, HB[e.box.toUpperCase()].name]));
-const BOXADDS = { water: 'A stream to sail, lanterns, floats and a secret promise.', ridge: 'A climb with cairns, songs and a bell.', fair: 'Four contests for spare cards, and a talent for you.', rails: 'One shared train, parcels and lamp posts.', fog: 'Fog on the places, wisps and rare wonders.', lodgers: 'Three single cards join the deck.', players: 'Fifteen cards join the deck.', plans: 'Two secret plans for each player.', promos: 'Six single cards join the deck.', ridgex: 'Three great beasts, more ledges and songs. Goes with The Bell Ridge.', waterx: 'More promises, forest places and special events. Goes with High Water.' };
-const boxSet = l => Object.fromEntries(HB.EXTRA.map(e => [e.box, l.includes(e.box)]));
-function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) { if (Object.values(b).some(Boolean)) HB.EXTRA.forEach(e => { if (b[e.box] === undefined) b[e.box] = HB.NEEDS[e.box] ? !!b[HB.NEEDS[e.box]] : BOXPICK.includes(e.box); }); return b; } }   // a box younger than the saved choice is on once, unless the choice was the base box only
+const BOXADDS = { railway: 'The railway box: station cards, guests, golden tokens, tickets, a power for you.', trail: 'The mountain box: weather each season, finds and great beasts. No maps.', mist: 'New allotments, five founder cards and two legends for each player.', river: 'The river box: frog, pearls, keepsakes, great works, 20 cards.', water: 'A stream to sail, lanterns, floats and a secret promise.', ridge: 'A climb with cairns, songs and a bell.', fair: 'Four contests for spare cards, and a talent for you.', jubilee: 'Market, ribbon prize, a power for you, more places and events.', rails: 'One shared train, parcels and lamp posts.', fog: 'Fog on the places, wisps and rare wonders.', lodgers: 'Three single cards join the deck.', players: 'Fifteen cards join the deck.', plans: 'Two secret plans for each player.', promos: 'Six single cards join the deck.', ridgex: 'Three great beasts, more ledges and songs. Goes with The Bell Ridge.', waterx: 'More promises, forest places and special events. Goes with High Water.' };
+// the three biggest printed boxes are each advised to be played without the others: one at a time, the switch just turned on wins
+const CLASH = ['railway', 'trail', 'river'];
+function oneBig(o, keep) { const w = o[keep] && CLASH.includes(keep) ? keep : CLASH.find(c => o[c]); CLASH.forEach(c => { if (c !== w && o[c]) o[c] = false; }); return o; }
+const clashLine = b => CLASH.includes(b) ? ' Not together with ' + CLASH.filter(c => c !== b).map(c => BOXNAME[c]).join(' or ') + '.' : '';
+const boxSet = l => oneBig(Object.fromEntries(HB.EXTRA.map(e => [e.box, l.includes(e.box)])));
+function boxesOn() { try { const b = JSON.parse(localStorage.getItem('hb_boxes2')); if (b) return oneBig(b); }   // a saved choice stays as it is: a box younger than it is off
   catch (e) { } return boxSet(BOXPICK); }
 // is box b in the game on the table (G.x holds it), or on the title while no game runs
 function boxShown(b) { return G && UI.started ? !!(G.x && G.x[b]) : !!boxesOn()[b]; }
 function boxLine() { const on = HB.EXTRA.filter(e => boxesOn()[e.box]).map(e => BOXNAME[e.box]); return on.length ? 'With ' + on.length + (on.length === 1 ? ' extra: ' : ' extras: ') + on.join(', ') : 'Base box only'; }
 function boxWhy() { const n = BIGBOX.filter(b => boxesOn()[b]).length; return n > 1 ? n + ' big boxes: a longer game, more tabs to look at.' : 'One big box at a time keeps the game short. All extras take twice as long.'; }
 // the first time something of a box can be used: one line under the prompt, once on this device, one per turn; its rules are one tap away
-const BOXNEW = { plans: 'New: two secret Plans. Meet them for points.', ridge: 'New: Ridge. Pay goods, climb, score.', water: 'New: Stream. Sail to landings for rewards.', fair: 'New: Fair. Enter spare cards for points.', rails: 'New: Train. Deliver parcels for points.', fog: 'New: Fog. Catch wisps, buy wonders.' };
+const BOXNEW = { railway: 'New: Yard. Station cards, guests and tickets.', trail: 'New: Trail. Your finds and the weather.', river: 'New: River. Send your frog for pearls.', plans: 'New: two secret Plans. Meet them for points.', ridge: 'New: Ridge. Pay goods, climb, score.', water: 'New: Stream. Sail to landings for rewards.', fair: 'New: Fair. Enter spare cards for points.', jubilee: 'New: Jubilee. A market, a ribbon and your power.', rails: 'New: Train. Deliver parcels for points.', fog: 'New: Fog. Catch wisps, buy wonders.' };
 function boxNew() {
   if (!G || !G.x || UI.cards.length || G.q || UI.hold || !UI.cfg || !UI.cfg.boxes || /[?&]scn=/.test(location.search)) return null;
   const s = HB.actor(G), at = G.turn + ':' + s; if (s < 0 || G.players[s].ai) return null; if (UI.boxNote && UI.boxNote.at === at) return UI.boxNote;
@@ -75,7 +79,7 @@ function renderStart() {
     first ? learn('First game', 'A whole game, explained as you play', true) : null,
     play,
     h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
-      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b]))))] : []))),
+      h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['pick', 'Our pick'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', HB.EXTRA.map(({ box: b }) => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b] + clashLine(b)))))] : []))),
     h('button.sbtn', { 'data-bx-open': '1', type: 'button' }, h('b', 'Boxes and cards'), h('span', 'Every card, box by box')),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
     h('details.more', { open: UI.moreOpen ? true : null }, h('summary', 'More'),
@@ -124,7 +128,7 @@ document.addEventListener('click', ev => {
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
     case 'wsw': UI.wPan = d.v; snd('click', { vol: .4 }); render(); break;
-    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? HB.EXTRA.map(e => e.box) : d.v === 'pick' ? BOXPICK : []); if (a === 'box') { b[d.v] = !b[d.v]; const need = HB.NEEDS[d.v]; if (need && b[d.v]) b[need] = true; HB.EXTRA.forEach(e => { if (HB.NEEDS[e.box] === d.v) b[e.box] = b[d.v]; }); } try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
+    case 'boxes': case 'box': { UI.boxOpen = true; const mo = $('#start details.more:not(.xbox)'); UI.moreOpen = !!(mo && mo.open); const b = a === 'box' ? boxesOn() : boxSet(d.v === 'all' ? HB.EXTRA.map(e => e.box) : d.v === 'pick' ? BOXPICK : []); if (a === 'box') { b[d.v] = !b[d.v]; const need = HB.NEEDS[d.v]; if (need && b[d.v]) b[need] = true; oneBig(b, d.v); HB.EXTRA.forEach(e => { if (HB.NEEDS[e.box] === d.v) b[e.box] = b[d.v]; }); } try { localStorage.setItem('hb_boxes2', JSON.stringify(b)); } catch (e) { } renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;
