@@ -14,7 +14,7 @@ H.jOrder = () => {
   const G = gs(), np = G.np, wings = who('wings'), web = who('weaver'), pig = who('plough');
   if (pig >= 0) {   // every allotment leaves the deck, the meadow and the hands
     const out = []; const plot = i => isPlot(i) && !HB.cardOf(i).leg, pull = a => a.filter(i => plot(i) ? (out.push(i), false) : true);
-    G.deck = pull(G.deck); for (const p of G.players) p.hand = pull(p.hand); G.meadow = G.meadow.map(i => i >= 0 && plot(i) ? (out.push(i), -1) : i); X.refill(); S().stack = X.shuffle(out.sort((a, b) => a - b));
+    G.deck = pull(G.deck); for (const p of G.players) p.hand = pull(p.hand); if (G.x.spider) { const h = G.x.spider.hand = pull(G.x.spider.hand); if (!h.length) h.push(X.deckTake()); while (plot(h[0])) { out.push(h.pop()); h.push(X.deckTake()); }} G.meadow = G.meadow.map(i => i >= 0 && plot(i) ? (out.push(i), -1) : i); X.refill(); S().stack = X.shuffle(out.sort((a, b) => a - b));
   }
   // Wide Wings goes first, else the Web Weaver last; the hands follow the new order (with both, the first seat decides)
   const first = wings >= 0 ? wings : web >= 0 ? (web + 1) % np : G.cur;

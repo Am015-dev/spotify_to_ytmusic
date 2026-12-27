@@ -6,7 +6,7 @@ const key = X.key, cn = X.cn, CARD = X.def;
 const mine = (s, k) => P(s).city.filter(e => key(e.id) === k);
 const ask = (s, kind, title, opts) => X.ask(s, kind, title, opts);   // every option carries d.v: what the computer players think it is worth
 const skip = (label, v) => ({ label: label || 'No, thank you', h: 'noop', d: { v: v || 0.05 } });
-const rivals = s => { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s) o.push(i); return o; };
+const rivals = s => { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s) o.push(i); if (gs().x.spider && !gs().x.spider.done) o.push('G'); return o; };   // the spider, not the bear
 const worth = id => 0.4 + CARD(id).pts * 0.6 + (CARD(id).color === 'green' ? 0.5 : 0);
 const bonus = (o, e, n) => { if (n) { o.bonus += n; o.det.push({ card: e.id, bonus: n }); } };
 const entry = (co, id) => co === 'G' ? null : X.ent(P(co), id);
@@ -59,13 +59,14 @@ H.smCallGo = d => { const p = P(d.seat); for (const id of [d.a, d.id]) { p.hand.
 // ---------- the old schemer ----------
 HB.BOX.schemers = {
   score(s, o) {
-    for (const e of mine(s, 'sm_ruler')) bonus(o, e, Math.max(0, ...rivals(s).concat(gs().grim ? ['G'] : []).map(r => gs().bev.concat(gs().sev).filter(x => x.o === r).length)));
+    for (const e of mine(s, 'sm_ruler')) bonus(o, e, Math.max(0, ...rivals(s).concat(gs().grim && !rivals(s).includes('G') ? ['G'] : []).map(r => gs().bev.concat(gs().sev).filter(x => x.o === r).length)));
   },
 };
-const loot = s => { const out = []; for (const o of rivals(s)) for (const e of P(o).city) { const c = CARD(e.id); if (c.color === 'green' && !X.stuck(e) && e.pair == null && key(e.id) !== 'sm_rowdy' && X.placeable(s, e.id, null)) out.push({ o, id: e.id }); } return out; };
+const loot = s => { const out = []; for (const o of rivals(s)) for (const e of X.cityEntries(o)) { const c = CARD(e.id); if (c.color === 'green' && !X.stuck(e) && e.pair == null && key(e.id) !== 'sm_rowdy' && X.placeable(s, e.id, null)) out.push({ o, id: e.id }); } return out; };
 X.PROD.sm_rowdy = (s, co, eid) => { const e = entry(co, eid); if (!e) return; if (e.moved) X.now('smDrop', { seat: co, n: 2 }); else if (!e.tried) { e.tried = 1; X.now('smRowdy', { seat: s, id: eid }); } };
-H.smRowdy = d => { const l = loot(d.seat); if (l.length) ask(d.seat, 'smloot', 'Take which green card?', l.map(x => ({ label: cn(x.id) + ' of ' + P(x.o).name, card: x.id, h: 'smSteal', d: { seat: d.seat, o: x.o, card: x.id, id: d.id, v: worth(x.id) } }))); };
+H.smRowdy = d => { const l = loot(d.seat); if (l.length) ask(d.seat, 'smloot', 'Take which green card?', l.map(x => ({ label: cn(x.id) + ' of ' + X.pn(x.o), card: x.id, h: 'smSteal', d: { seat: d.seat, o: x.o, card: x.id, id: d.id, v: worth(x.id) } }))); };
 H.smSteal = d => {
+  if (d.o === 'G') { const c = gs().grim.city; c.splice(c.indexOf(d.card), 1); X.placeInCity(d.seat, d.card); X.removeFromCity(d.seat, d.id); X.use('sm:steal'); X.lg(P(d.seat).name + ' takes ' + cn(d.card) + ' from ' + X.pn('G') + ' and leaves ' + cn(d.id) + ' behind.'); HB.BOX.spider.robbed(d.id); X.now('onPlay', { seat: d.seat, id: d.card }); return; }
   const old = X.ent(P(d.o), d.card), keep = { tok: old.tok, stock: old.stock };
   X.removeFromCity(d.o, d.card); Object.assign(X.placeInCity(d.seat, d.card), keep);
   X.removeFromCity(d.seat, d.id); X.placeInCity(d.o, d.id).moved = true;
@@ -74,7 +75,7 @@ H.smSteal = d => {
 };
 H.smDrop = d => { const p = P(d.seat); if (d.n <= 0 || !p.hand.length) return; ask(d.seat, 'smdrop', 'The Schemer: discard ' + d.n + (d.n === 1 ? ' card' : ' cards'), p.hand.map(id => ({ label: 'Discard ' + cn(id), card: id, h: 'smDropOne', d: { seat: d.seat, n: d.n, id, v: 3 - worth(id) } }))); };
 H.smDropOne = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); gs().discard.push(d.id); X.now('smDrop', { seat: d.seat, n: d.n - 1 }); };
-X.ONPLAY.sm_robber = s => { const l = rivals(s).filter(o => !P(o).passed); if (l.length) ask(s, 'smswap', 'Swap hands with whom?', l.map(o => ({ label: P(o).name + ' (' + P(o).hand.length + ' cards)', h: 'smTrim', d: { seat: s, o, v: P(o).hand.length - P(s).hand.length } }))); };
+X.ONPLAY.sm_robber = s => { const l = rivals(s).filter(o => o === 'G' || !P(o).passed), n = o => o === 'G' ? gs().x.spider.hand.length : P(o).hand.length; if (l.length) ask(s, 'smswap', 'Swap hands with whom?', l.map(o => ({ label: X.pn(o) + ' (' + n(o) + ' cards)', h: o === 'G' ? 'spSwap' : 'smTrim', d: { seat: s, o, v: n(o) - P(s).hand.length } }))); };
 // a hand bigger than your limit is first cut down by its owner
 H.smTrim = d => { for (const [a, b] of [[d.o, d.seat], [d.seat, d.o]]) { const n = P(a).hand.length - X.lim(b); if (n > 0) X.now('smDrop', { seat: a, n }); } X.now('smSwap', d); };
 H.smSwap = d => { const a = P(d.seat), b = P(d.o), h = a.hand; a.hand = b.hand; b.hand = h; X.use('sm:swap'); X.lg(a.name + ' swaps hands with ' + b.name + '.'); };

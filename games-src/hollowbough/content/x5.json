@@ -5,6 +5,22 @@
   "forestPlaces": 4,
   "specialEvents": 6
  },
- "public": "no: counts from a shop listing and the fan list; no name or effect found",
- "cards": []
+ "public": "yes: they are part of the river box as printed today and of content/x4.json, marked extra",
+ "evidence": "The contents list of the rule book names 6 events, 12 keepsakes and 4 forest cards in all. On the photos 4 of the 12 keepsakes carry a star before their name. Two mods hold exactly 6 + 12 + 4 cards and no others.",
+ "cards": [
+  "Still Glass",
+  "Trader Balance",
+  "Seaglass Charm",
+  "Deep Scope",
+  "Stone Shallows",
+  "Washed-up Load",
+  "Bank Picnic",
+  "Eddy Pool",
+  "Twin Crews",
+  "A Match at the Crossing",
+  "Hidden Haul",
+  "Harbour Welcome",
+  "Gifts Down the River",
+  "Swinging Cargo"
+ ]
 }

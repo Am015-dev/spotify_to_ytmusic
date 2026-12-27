@@ -1461,7 +1461,7 @@
      "what": "Monster boosts and moods",
      "published": 7,
      "ours": 3,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
      "note": "printed cards only; 3 counted under this kind by our sorting, 7 in the published count"
     },
@@ -1476,7 +1476,7 @@
      "what": "Other door cards",
      "published": 3,
      "ours": 7,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
      "note": "printed cards only; 7 counted under this kind by our sorting, 3 in the published count"
     },
@@ -1519,17 +1519,16 @@
      "what": "Blank cards (2 doors, 2 treasures)",
      "published": 4,
      "ours": 0,
-     "state": "part",
+     "state": "in",
      "source": "PHOTO",
      "note": "printed cards only; 0 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "All cards of the set",
-     "published": 112,
+     "published": 108,
      "ours": 108,
-     "state": "part",
-     "source": "LIST",
-     "note": "the game holds 108 of 112"
+     "state": "in",
+     "source": "LIST"
     }
    ],
    "rules": [

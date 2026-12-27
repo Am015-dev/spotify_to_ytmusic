@@ -60,9 +60,9 @@
       { key: 'forest_river_swap', name: 'Eddy Pool', text: 'Discard 2 meadow cards and refill, take 2 meadow cards and gain any 1 good.' }
     ],
     events: [
-      ev('e1', 'Twin Crews', ['river_ferrymole', 'kindling_raft'], 4, { flat: 4 }, 'You may tuck your Ferry Newt here for 2 point tokens, or your raft for any 2 goods.'),
-      ev('e2', 'A Match at the Crossing', ['river_crossing', 'goodman_vole'], 5, { own: 1 }, 'Search the deck for a goodwife and play that card free, or take 5 points instead.', '5 points or a free goodwife'),
-      ev('e3', 'Hidden Haul', ['river_sloop', 'hoard_cellar'], 0, { flat: 0 }, 'Gain 1 point token per good on your Hoard Cellar, up to 6.', '1 token per stored good'),
+      ev('e1', 'Twin Crews', ['river_ferrymole', 'kindling_raft'], 4, { flat: 4 }, 'Tuck your Ferry Newt here for 2 point tokens, or your raft for any 2 goods.'),
+      ev('e2', 'A Match at the Crossing', ['river_crossing', 'goodman_vole'], 0, { flat: 0 }, 'Search the deck for a goodwife and play that card free, or take 5 point tokens.', '5 tokens or a free goodwife'),
+      ev('e3', 'Hidden Haul', ['river_sloop', 'hoard_cellar'], 0, { flat: 0 }, 'Put 1 point token on your Hoard Cellar for each good there, up to 6.', '1 token per stored good'),
       ev('e4', 'Harbour Welcome', ['river_wharf', 'hostler_hedgehog'], 0, { per_critter_beneath: 2 }, 'Tuck up to 3 critters from the meadow here: 2 points each.', '2 per tucked critter'),
       ev('e5', 'Gifts Down the River', ['river_runner', 'midsummer_green'], 0, { flat: 0 }, 'Give up to 6 cards to rivals: 1 point token for each.', '1 token per card given'),
       ev('e6', 'Swinging Cargo', ['river_corsair', 'pulley_lift'], 0, { flat: 0 }, 'Play 1 meadow card worth up to 3 points for free.')

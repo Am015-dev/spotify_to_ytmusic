@@ -34,7 +34,7 @@ X.ONPLAY.mist_gaol = s => X.now('mistGaol', { seat: s, left: 2 });
 H.mistGaol = d => { if (d.left <= 0) return; const c = P(d.seat).city.filter(e => def(e.id).kind === 'critter' && !def(e.id).leg); if (c.length) X.ask(d.seat, 'mistgaol', 'Send a critter away for 3 goods and 3 point tokens? (' + d.left + ' left)', c.map(e => ({ label: 'Send away ' + cn(e.id), card: e.id, h: 'mistGaolGo', d: { seat: d.seat, left: d.left, id: e.id } })).concat([{ label: 'Send nobody else', h: 'noop' }])); };
 H.mistGaolGo = d => { const e = X.removeFromCity(d.seat, d.id); gs().discard.push(e.id); P(d.seat).pts += 3; X.now('gainAny', { seat: d.seat, n: 3 }); X.now('mistGaol', { seat: d.seat, left: d.left - 1 }); };
 X.ONPLAY.mist_shield = s => X.now('mistGift', { seat: s, left: 8 });
-const canTake = (s, t) => t === 'G' || !P(t).passed;
+const canTake = (s, t) => t === 'G' ? !(gs().x.spider && gs().x.spider.done) : !P(t).passed;
 H.mistGift = d => {
   const s = d.seat, l = rivals(s).filter(t => canTake(s, t)), p = P(s); if (d.left <= 0 || !l.length || !(p.hand.length || X.rsum(p.res))) return;
   if (l.length === 1) return X.now('mistGiftTo', Object.assign({ to: l[0] }, d));
@@ -45,7 +45,7 @@ H.mistGiftTo = d => {
   if (X.cardRecips(s).includes(d.to)) for (const id of p.hand) o.push({ label: 'Give ' + cn(id) + ' to ' + X.pn(d.to), card: id, h: 'mistGiveCard', d: { seat: s, left: d.left, to: d.to, id } });
   if (o.length) X.ask(s, 'mistgift', 'Give a gift for 1 point token (' + d.left + ' left)', o.concat([{ label: 'Stop giving', h: 'noop' }]));
 };
-H.mistGiveRes = d => { P(d.seat).res[d.r]--; if (d.to !== 'G') P(d.to).res[d.r]++; P(d.seat).pts++; X.now('mistGift', { seat: d.seat, left: d.left - 1 }); };
+H.mistGiveRes = d => { P(d.seat).res[d.r]--; if (d.to === 'G' && gs().x.spider) HB.BOX.spider.givenRes(1); else if (d.to !== 'G') P(d.to).res[d.r]++; P(d.seat).pts++; X.now('mistGift', { seat: d.seat, left: d.left - 1 }); };
 H.mistGiveCard = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); X.giveCard(d.to, d.id); p.pts++; X.now('mistGift', { seat: d.seat, left: d.left - 1 }); };
 // Tansy the Guide: after a draw, one of the new cards may go to a rival
 H.mistDrawn = d => {
@@ -56,7 +56,7 @@ H.mistDrawn = d => {
 H.mistPass = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); X.giveCard(d.to, d.id); p.pts++; X.use('fx:mist_guide'); };
 
 // ---------- places of your own ----------
-const workers = () => { const o = []; gs().players.forEach((p, i) => p.dep.forEach((l, j) => o.push({ o: i, j, l }))); const gr = gs().grim; if (gr) { if (gr.bi >= 0) o.push({ o: 'G', j: 0, l: { k: 'basic', i: gr.bi } }); if (gr.fi >= 0) o.push({ o: 'G', j: 1, l: { k: 'forest', i: gr.fi } }); } return o; };
+const workers = () => { const o = []; gs().players.forEach((p, i) => p.dep.forEach((l, j) => o.push({ o: i, j, l }))); const gr = gs().grim; if (gr) { if (gr.bi >= 0) o.push({ o: 'G', j: 0, l: { k: 'basic', i: gr.bi } }); if (gr.fi >= 0) o.push({ o: 'G', j: 1, l: { k: 'forest', i: gr.fi } }); } if (gs().x.spider) gs().x.spider.at.forEach((l, j) => { if (['basic', 'forest', 'haven', 'dest'].includes(l.k)) o.push({ o: 'G', j, l }); }); return o; };
 const place = l => l.k === 'basic' ? D.basic[l.i].name : l.k === 'forest' ? D.forest[gs().forest[l.i]].name : l.k === 'haven' ? D.haven.name : cn(l.c);
 const NOCOPY = ['mossgrave_glade', 'candlewick_shrine', 'quietstone_cloister', 'mist_camp', 'river_sloop', 'understudy_jay'];   // the last two are ours: a card that copies must not copy another one without end
 function campList(s) {
@@ -129,7 +129,7 @@ HB.BOX.mist = {
   prePlay(d) { if (S().occ[d.id]) { delete S().occ[d.id]; P(d.seat).city.find(e => e.id === d.id).occ = true; } },
   played(d) {
     const c = def(d.id), gr = gs().grim;
-    if (c.leg && gr) { gr.pts += 3; X.now('grimPlay', { fromSeat: d.seat, id: d.id }); }
+    if (c.leg && gr && !gs().x.spider) { gr.pts += 3; X.now('grimPlay', { fromSeat: d.seat, id: d.id }); }
     const t = own(d.seat, 'mist_clover'); if (!t || t.id === d.id) return; X.use('fx:mist_clover');
     if (c.kind === 'critter') X.now('gainAny', { seat: d.seat, n: 1 }); else X.now('draw', { seat: d.seat, n: 2 });
   },

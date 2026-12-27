@@ -1,0 +1,32 @@
+{
+ "box": "x1",
+ "checked": "2026-12-27",
+ "note": "Facts only, in our own words. Look pieces: nothing here changes a number in play.",
+ "die": {
+  "count": 1,
+  "sides": 6,
+  "faces": [1, 2, 3, 4, 5, 6],
+  "how_shown": "each face shows its number as that many claw scratches",
+  "size": "larger than the normal die",
+  "for": "an optional stand-in for the normal round die; it goes with the claw pack as a joke",
+  "own_rule": "none found: the rule book knows one die only, and the 8 pack cards count red cubes and name no die",
+  "source": "search summaries of the campaign update, of a fan database picture caption and of an organiser listing; the pages themselves refused us",
+  "sure": "faces: one caption. Use as a stand-in: one organiser listing. No photo of all six sides seen",
+  "looked_at": "rule book PDF (24 pages), the base mod, its Russian version (both hold one plain six-sided die and the pack as an on/off choice), a fan extension (no die)"
+ },
+ "pack": {
+  "cards": 8,
+  "deck_with_pack": 66,
+  "source": "object list of the base mod: a reward deck of 60 without and 66 with the pack",
+  "other_count": "listings say 8 or 9"
+ },
+ "shiny_cards": {
+  "what": "extra shining copies of cards of the base box; look only",
+  "count": "?",
+  "counts_seen": {"28": "a post of the video game's makers and an unboxing", "32": "fan database and a shop", "36": "sleeve count in a production update", "40": "another fan database entry"},
+  "per_hero": "?",
+  "kinds_known": "chosen by backers' votes held per hero and rarity: votes seen for rare and for uncommon cards of heroes, and for relics and boss relics; two rare powers were in from the start. Two shiny relics were later swapped out because their backs did not match",
+  "ours_now": "28, the first 7 rares of each hero: our choice, not a printed fact",
+  "looked_at": "all mods named above (no shiny card in any), campaign pages and fan database (refused), shop listing, fan wiki card list, a card compendium"
+ }
+}

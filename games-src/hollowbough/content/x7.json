@@ -424,7 +424,7 @@
    "cost": "by place in the row: 0, 1 or 2 cards or goods",
    "points": 0,
    "copies": 1,
-   "effect": "A great beast, one of your workers. Put it on the deck and draw 3 cards. While it stays, draw 2 when another player draws, then discard down to your hand limit. Not in solo games.",
+   "effect": "A great beast, one of your workers. Put it on the deck and draw 3 cards. While it stays, draw 2 when another player draws, then discard down to your hand limit. Not against Old Grimbeard.",
    "area": "High passes",
    "source": "rule book (public copy); second public copy of the same text agrees",
    "public": "partly: effect printed; a points value on the card, if any, is not in the sources",

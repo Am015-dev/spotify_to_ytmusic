@@ -9,7 +9,7 @@ globalThis.pick=re=>{const q=G.q;if(!q||q.kind!=='pick')throw new Error('no ques
 globalThis.play=(s,k,tgt)=>{const m=validMoves(s).find(m=>m.act==='play'&&G.C[m.card]===k&&(tgt===undefined||m.tgt===tgt));if(!m)throw new Error('cannot play '+k);const r=performMove(m,s);if(!r.success)throw new Error(r.error)};
 globalThis.can=(s,k)=>validMoves(s).some(m=>m.act==='play'&&G.C[m.card]===k);globalThis.str=()=>monStr(G.cb);globalThis.win=()=>{performMove(validMoves(G.cb.who).find(m=>m.act==='fight'),G.cb.who);for(let i=0;i<9&&G.cb;i++)performMove({act:'pass'},sideToAct())}`);
 const T=[
-['the box holds 108 of the 112 cards: 52 new doors, 41 new treasures, 15 copies','start();const c=CARDS.filter(c=>c.x3==="a"&&!c.own),n=d=>c.filter(x=>x.d===d).reduce((s,x)=>s+(x.cp||1),0);return n("door")+n("tr")+XCOPY.a.length===108||[n("door"),n("tr"),XCOPY.a.length].join()'],
+['the box holds its 108 printed cards (4 more are blank): 52 new doors, 41 new treasures, 15 copies','start();const c=CARDS.filter(c=>c.x3==="a"&&!c.own),n=d=>c.filter(x=>x.d===d).reduce((s,x)=>s+(x.cp||1),0);return n("door")+n("tr")+XCOPY.a.length===108||[n("door"),n("tr"),XCOPY.a.length].join()'],
 ['none of our own cards is in the deck, with the switch they are','start();const a=Object.values(G.C).some(k=>DEF[k].own);DEFEX={a:true,own:true};newGame("ai",3);return !a&&Object.values(G.C).some(k=>DEF[k].own)'],
 ['+5 against Elf or Human, once','start();fight(0,"xa-p-hats");const a=str();race(0,"elf");const b=str();P(0).race=[];race(0,"dwarf");return a===12&&b===12&&str()===7'],
 ['3 levels, and a potion buys one back','start();hum(0);P(0).lvl=6;give(0,"cizzy");bad(0,"xa-p-parade");pick(P(0).hand[0]);return P(0).lvl===4&&!P(0).hand.length'],

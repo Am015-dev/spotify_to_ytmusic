@@ -2,7 +2,7 @@
  "box": "x1",
  "printed": 112,
  "public": 109,
- "not_public": "3 cards of a later printing: older lists show 4 blank cards there. One of the 4 is known.",
+ "blanks": "the published list names the other 4 cards as blanks: 2 doors, 2 treasures, nothing printed on them",
  "copies_of_base": 15,
  "cards": [
   {
