@@ -22,7 +22,7 @@
   function hooks() { U.allow = allow; U.line = line; U.felt = felt; U.onMove = onMove; U.onSettled = settled; U.onRender = dress; U.show = null; U.nosave = true; }
   function off() { U.show = U.allow = U.line = U.felt = U.onMove = U.onSettled = U.onRender = null; F.stage = 0; F.card = null; F.undo = []; U.nosave = false; }
   function enter(n, G) {
-    F.stage = n; F.card = null; F.undo = []; F.told = {}; F.gemAt = null; F.begin = ED.clone(G); F.base = G.woke.length; F.gems = G.woke.filter(function (w) { return w.gem; }).length;
+    F.stage = n; F.card = null; F.undo = []; F.told = n > 1 && F.told && F.told.favor != null ? { favor: F.told.favor } : {}; F.gemAt = null; F.begin = ED.clone(G); F.base = G.woke.length; F.gems = G.woke.filter(function (w) { return w.gem; }).length;
     hooks(); U.set(G); touch(); save(); if (G.cur !== 0 && !G.over) U.runAI();
   }
   F.open = function () {   // from the title: a new first game, or go on where it was left
@@ -50,10 +50,10 @@
   }
   function settled(A, m) { save(); touch(); return check(); }
   function finish() {
-    var G = U.G, w = G.woke, L = w[w.length - 1], n = F.stage;
+    var G = U.G, w = G.woke, L = w[w.length - 1], n = F.stage, on = w.filter(function (x) { return !x.gem; }).length, st = ED.nStars(G), fav = F.told.favor != null || G.favors < 3;
     F.card = n === 1 ? { t: 'The row is full, so ' + name(L) + ' woke.', p: 'Its 8 cards are in ' + (L.by ? 'Wren’s' : 'your') + ' deck now. That is why we wake Sleepers: without cards we lose.', n: 'what its curse does, and how the Up and Down rows work.' } :
-      n === 2 ? { t: name(L) + ' woke too: ' + w.length + ' curses.', p: 'We have more cards, but more of them get stuck.', n: 'Gems stop a curse and win Stars. The River takes stuck cards.' } :
-      { t: ED.nStars(G) ? ED.nStars(G) + (ED.nStars(G) > 1 ? ' Stars' : ' Star') + ' won, because a Gem covers one of the first three.' : 'The Gem stopped a curse.', p: (G.bonus.length < F.begin.bonus.length ? 'The full River gave you a Prism: it fits anywhere. ' : 'A full River gives a Prism. ') + 'With no Prism left, a full River loses the game.', n: 'Favors, signal stones and power cards. ' + (4 - ED.nStars(G)) + ' more Stars win.' };
+      n === 2 ? { t: name(L) + ' woke too: ' + (on > 1 ? on + ' curses are on.' : on ? 'one curse is on.' : 'no curse is on.'), p: 'We have more cards' + (on > 1 ? ', but more of them get stuck.' : '.' + (on < w.length ? ' A Gem stopped a curse already.' : '')), n: 'Gems stop a curse and win Stars. The River takes stuck cards.' } :
+      { t: 'A Gem stopped a curse.' + (st ? ' We have ' + st + (st > 1 ? ' Stars.' : ' Star.') : ''), p: (G.bonus.length < F.begin.bonus.length ? 'The full River gave you a Prism: it fits anywhere. ' : 'A full River gives a Prism. ') + 'With no Prism left, a full River loses the game.', n: (fav ? 'signal' : 'Favors, signal') + ' stones and power cards. ' + (4 - st) + ' more ' + (4 - st > 1 ? 'Stars win.' : 'Star wins.') };
     F.undo = []; U.busy = false; H.sfx('star'); U.render();
   }
   F.end = function (G) {   // ui.js endWin asks here first (through EDJ.onEnd)
@@ -77,10 +77,12 @@
     if (F.card) return ' ';
     if (F.quiet) return '';
     var G = U.G, sel = U.sel.length, S = G.seats[0], w = G.woke, n = F.stage, near = G.rows.filter(function (r) { return !r.closed && r.et.length && ED.openSpaces(r) === 1; })[0];
-    var mate = U.clear.left(G.seats[1]); if (!sel && !F.aim() && (mate <= 2 || U.clear.left(S) <= 3 || G.river.length === 4 && !G.bonus.length)) return '';   // danger comes before every lesson: clear.js says it
+    var mate = U.clear.left(G.seats[1]); if (!sel && !F.aim() && (mate <= 2 || U.clear.left(S) <= 3 || G.river.length === 4 && !G.bonus.length)) { if (mate <= 2) F.told.favor = G.turn; return ''; }
+    if (!sel && !F.aim() && !ED.gemTargets(G).length && U.clear.set159(G)) return '';   // danger comes before every lesson: clear.js says it
     if (!sel && S.hand.some(function (c) { return c.k === 'ab'; })) { var ab = once('ab', 'A power card! Pick it: the place to use it glows.'); if (ab) return ab; }
     // each rule once, when it first matters; else what holds in every game (clear.js)
-    if (n === 1) return sel ? Object.keys(U.targets().rows).some(function (r) { return ED.wouldFill(G.rows[r]); }) ? '' : once('tags', 'Each place shows what can follow your card there.') || '' : F.aim() ? 'Together, win 4 Stars before anyone runs out of cards. Tap a card.' : once('lose', 'No card on your turn: we both lose. Full rows bring 8.') || once('side', 'Side by side: never the same colour or the same number.') || '';
+    if (sel === 1) { var c1 = H.hcard(U.sel[0]); if (c1 && U.clear.turns(G, c1, U.flip[c1.id]) != null) return ''; }   // a two-colour card that fits when turned
+    if (n === 1) return sel ? Object.keys(U.targets().rows).some(function (r) { return ED.wouldFill(G.rows[r]); }) ? '' : once('tags', 'Each place shows what can follow your card there.') || '' : F.aim() ? D.querySelector('.port') ? 'Together, win 4 Stars before anyone runs out of cards. Tap a card.' : 'Tap a card. The glowing Stars show the ways to win one.' : once('side', 'Side by side: never the same colour or the same number.') || once('lose', 'No card on your turn: we both lose. Full rows bring 8.') || '';
     if (n === 2) return sel ? '' : (w.length && !w[w.length - 1].gem && once('curse', name(w[w.length - 1]) + ' is awake: ' + curse(w[w.length - 1]) + ' on any row.')) || once('rows', 'Up row: each card higher. Down row: each lower.') || '';
     if (n === 3) {
       if (sel) { var ms = H.moves().filter(function (m) { return m.t === 'gem' && U.sel.every(function (id) { return m.cards.indexOf(id) >= 0; }); }); return sel === 1 && ms.length && !ms.some(function (m) { return m.cards.length === 1; }) ? once('two', 'Pick another card for a Gem, or place this one.') || '' : ''; }
@@ -91,7 +93,7 @@
     if (sel) return '';
     var M = G.seats[1], few = M && M.hand.length + M.deck.length <= 3;
     if (few && G.favors && S.hand.length + S.deck.length > 5) return '';
-    if (!/full row wakes/.test(U.clear.line(G))) return '';   // something more pressing than a tip
+    U.clear.line(G); if (!U.clear.idle) return '';   // something more pressing than a tip
     return once('talk', 'Nobody may say their cards. The stone shows Wren’s plan.') || once('stone', 'Put your own stone on a row to show your plan.') || once('ways', 'Tap the Stars to see all six ways to win one.') || '';
   }
 
