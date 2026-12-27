@@ -1,4 +1,4 @@
-/* Crown City as a comic (?look=3d, fetched by look3d.js): giant monsters, the game's own drawings cut out and stood up, in a city of ink-lined blocks that break.
+/* Crown City as a comic (the normal look, fetched by look3d.js): giant monsters, the game's own drawings cut out and stood up, in a city of ink-lined blocks that break.
    Drawing only: it reads G and what the table already announces (fx3D -> popLabel) and never writes a rule.
    It puts itself in place of the drawing half of three3d.js: V3 (camera, monsters, name tags, hops) stays the one interface the rest of the page uses,
    only what is drawn, where the seats are and how the camera is framed is new. Anything that throws hands the screen back to the old arena (giveBack).
@@ -295,7 +295,7 @@ const put=(k,f)=>{switch(k){case 'buildMonster':buildMonster=f;break;case 'targe
 function free(){if(scene)scene.traverse(o=>{if(o.geometry)o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{if(m.map)m.map.dispose();m.dispose()});if(o.isInstancedMesh)o.dispose()});if(fxt)fxt.dispose()}
 const safe=fn=>function(){try{return fn.apply(this,arguments)}catch(e){giveBack(e)}};
 const drop=root=>root.traverse(o=>{if(o.geometry)o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();m.dispose()})});
-function takeOver(){const r=V3.r;oldScene=V3.scene;Object.assign(keep,{buildMonster,targetOf,fitCamera,setQuality,renderFrame,animWorld,popLabel,spawn,loop3D,sync3D});oldLabel=popLabel;
+function takeOver(){const r=V3.r;oldScene=V3.scene;Object.assign(keep,{buildMonster,targetOf,fitCamera,setQuality,renderFrame,animWorld,popLabel,spawn,loop3D,sync3D});{const say3=popLabel;oldLabel=(v,t,c)=>{say3(v,t,c);const e=document.getElementById('stage').lastElementChild;if(e&&e.classList.contains('pop'))e.style.top=Math.max(e.offsetTop,e.offsetHeight*2.4)+'px'}}   // a number rises by two of its own heights and stays inside the picture
   scene=new T.Scene();scene.background=new T.Color('#c9a5e8');scene.fog=new T.Fog('#c9a5e8',40,90);figs=new T.Group();scene.add(figs);const add=figs.add;figs.add=function(o){if(o&&o.geometry&&o.geometry.type==='PlaneGeometry')return this;return add.apply(this,arguments)};figs.fog=scene.fog;   // the painted table skins of the old plaza (paint.js) have no place in this city
   scene.add(V3.hemi3=new T.HemisphereLight(0xfff4ff,0xb79ad6,1.55));const sun=V3.sun3=new T.DirectionalLight(0xfff0cf,2.15);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-17,right:17,top:13,bottom:-13,near:2,far:46});sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;scene.add(sun,sun.target);
   mCity=comic({map:sheet(),vertexColors:true},1,1);mProp=comic({map:mCity.map,vertexColors:true});mFar=new T.MeshLambertMaterial({map:mCity.map,vertexColors:true});mFar.onBeforeCompile=s=>hazy(s,1);mInk=new T.MeshBasicMaterial({color:INK,side:T.BackSide});mInk.onBeforeCompile=s=>hazy(s,.8);buildGround();buildFx();buildSigns();
@@ -311,10 +311,11 @@ function takeOver(){const r=V3.r;oldScene=V3.scene;Object.assign(keep,{buildMons
     city.near.forEach((b,i)=>{if(b.st!==1&&b.st!==3)return;b.t=Math.min(1,b.t+dt/(b.st===1?.62:1.1));if(b.t>=0)place(b,i);if(b.t>=1){b.st=b.st===1?2:0;b.t=0;place(b,i)}busy=1});
     if(city.wave){const w=city.wave;w.t+=dt/.8;busy=1;city.cars.forEach((c,i)=>{const d=Math.hypot(c.x-w.x,c.z-w.z)/16,u=clamp((w.t-d*.5)*2.4,0,1);city.cr.set(i,mat(c.x,Math.sin(u*PI)*.55*(1-d),c.z,0,c.ry,Math.sin(u*PI*2)*.25,1))});if(w.t>=1)city.wave=null}
     if(flying(dt))busy=1;if(waves.length||feastG&&!calm.matches&&time-feastAt<32)busy=1;signs(dt);if(A.swirl&&!calm.matches)A.swirl.rotation.z-=dt*.25;if(++look%(phOn()?9:25)===0)watchTray();if(glide3(dt))busy=1;A.busy=busy}));
-  put('renderFrame',safe(cam=>{if(!V3.on||document.hidden)return;if(A.busy)V3.busy=true;cam.position.copy(camAt);cam.lookAt(camTo);cam.updateMatrixWorld();r.info.autoReset=false;r.info.reset();r.setRenderTarget(null);r.render(scene,cam);A.calls=r.info.render.calls;A.tris=r.info.render.triangles}));
+  put('renderFrame',safe(cam=>{if(!V3.on||document.hidden)return;if(A.busy)V3.busy=true;cam.position.copy(camAt);cam.lookAt(camTo);cam.updateMatrixWorld();r.info.autoReset=false;r.info.reset();r.setRenderTarget(null);r.render(scene,cam);A.calls=r.info.render.calls;A.tris=r.info.render.triangles;if(window.GXL3)GXL3.frame()}));
   put('loop3D',apart(function(){keep.loop3D();if(A.on&&V3.on&&G)names()}));put('sync3D',apart(keep.sync3D));
   A.on=true;buildTown(G&&G.pl?G.pl.length:4);setQuality(V3.q);render();
+  r.domElement.addEventListener('webglcontextlost',()=>{if(window.GXL3)GXL3.lost()});if(window.GXL3)GXL3.run(()=>giveBack('too slow'),()=>UI.busy||A.busy);
   addEventListener('pagehide',free)}   // three.js sends everything to the card again if the page comes back
 A.smash=smash;A.sim={occ:()=>occ,act:()=>act,gay:()=>bits.filter(b=>GAY.includes(b.c)).length};
-(document.fonts&&document.fonts.load?document.fonts.load('40px Bangers').catch(()=>{}):Promise.resolve()).then(()=>{if(!V3.on)return;try{apart(takeOver)()}catch(e){A.on=true;giveBack(e)}});
+(document.fonts&&document.fonts.load?document.fonts.load('40px Bangers').catch(()=>{}):Promise.resolve()).then(()=>{if(!V3.on)return;if(window.GXL3&&!GXL3.may())return;try{apart(takeOver)()}catch(e){A.on=true;giveBack(e)}});
 })();
