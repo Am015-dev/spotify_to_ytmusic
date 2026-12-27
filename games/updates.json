@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "All nine boxes, as printed",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "short-fuse",
   "title": "Every job as printed",
   "items": [
