@@ -1,0 +1,9 @@
+/* the first game's stage line and cards (first.js) */
+#lfbar{display:flex;align-items:center;gap:8px;min-width:0;padding:0 8px;color:#ffe9a6;font-size:14px;line-height:1.2}
+#lfbar b{min-width:0}#lfbar button{flex:none;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #6d8ec4;background:#173a6b;color:#fff;font:inherit;font-size:13px}
+#lfbar.over{position:fixed;left:0;top:0;min-height:44px;max-width:calc(100% - 140px);z-index:2147482000;background:#160c12}
+#lfcard{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,12,30,.6)}
+#lfcard>div{width:min(420px,100%);max-height:100%;overflow:auto;padding:18px;border-radius:16px;background:#fdf6e3;color:#14213d;display:flex;flex-direction:column;gap:8px}
+#lfcard h2{margin:0;font-size:21px;line-height:1.2}#lfcard p{margin:0;font-size:17px;line-height:1.35}
+#lfcard button{min-height:48px;border-radius:12px;border:2px solid #14213d;background:#fff;color:#14213d;font:inherit;font-weight:800;font-size:17px}
+#lfcard button:first-of-type{background:#f2b824}

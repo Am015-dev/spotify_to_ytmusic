@@ -1,52 +1,122 @@
 [
  {
   "date": "2026-12-27",
-  "game": "vale-of-banners",
+  "game": "rampart-and-vine",
   "title": "Learn it in four stages",
   "items": [
-   "All estates, road spaces, solo estates and steward cards are the printed ones now",
-   "Nothing made up is left, and no box is missing",
-   "The first game now teaches the rules in four visible stages, on the real board.",
-   "Each stage has one goal and ends with what you scored and why."
+   "436 tiles in 36 boxes were compared with the printed ones and corrected",
+   "Rising signs, way markers and the second river set are in as printed",
+   "Boxes with tiles we could not check are out; the boxes page names them",
+   "24 half tiles: lay one instead of drawing",
+   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
+   "A country map of 157 squares with printed towns",
+   "A game you win or lose together, in six levels, with two hounds",
+   "Two more country maps, with ferries and wine villages",
+   "The 30 markers of the maps",
+   "Seven more maps, each with its own marker rule",
+   "One switch, then choose your map",
+   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
+   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
+   "Two country maps can lie side by side as one big map",
+   "Three printed village rules to choose from",
+   "Tolls, village costs and the wheel are named correctly.",
+   "The big map starts larger and in the middle.",
+   "The first game now teaches roads, towns, priories and fields in one growing valley.",
+   "Towns, roads and followers now stand on the table in 3D."
   ],
   "check": ""
  },
  {
   "date": "2026-12-27",
   "game": "sunglaze",
-  "title": "A 3D table on the laptop",
+  "title": "Learn it in four stages",
   "items": [
    "Our own tools, secret orders and surprise rules are out",
    "All boards and tiles were compared: every number is as printed",
    "The market sells looks only; coins spent on tools are back",
    "Blue and red tiles can wear a second pattern",
    "It is only a look: switch it on under Boxes and cards",
-   "The table is now in 3D on the laptop. The phone keeps the flat table."
+   "The table is now in 3D on the laptop. The phone keeps the flat table.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "Every tile on the wall says how many points it scored and why."
   ],
   "check": ""
  },
  {
   "date": "2026-12-27",
-  "game": "onyx-atelier",
-  "title": "A jewel case in 3D",
+  "game": "kaiten-kitchen",
+  "title": "The belt in 3D",
   "items": [
-   "New gems now fill the board in the printed order: down first, then clockwise",
-   "The line about a long rival turn fits on a phone",
-   "The table is now in 3D, on the phone and the laptop.",
-   "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
+   "The promo bowl's dot is now orange, as on the printed card",
+   "Base cards and counts compared with the printed sheet: no difference",
+   "Counters, belt and dishes are now in 3D, on the phone and the laptop.",
+   "On the phone, messages no longer cover a counter."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "tidewake",
+  "title": "A sea in 3D",
+  "items": [
+   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
+   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
+   "The gate, the wave, the whirlpool and the five cannons work as printed",
+   "Each has its own switch, under Play or Boxes and cards",
+   "Three lessons show how they work",
+   "Ships and leviathans now sail a 3D sea, on the phone and the laptop.",
+   "The mark where your other turns end is larger."
   ],
   "check": ""
  },
  {
   "date": "2026-12-27",
   "game": "sands-of-qamar",
-  "title": "Arrows show your way",
+  "title": "Learn it in four stages",
   "items": [
    "The promo djinn of the extras is worth 5 points",
    "The gold on both wish cards was compared: as printed",
    "Majlis counts only your other djinns",
    "While you walk, arrows point to the tiles you may step on next.",
-   "A tile you hold shows a large camel in your colour."
+   "A tile you hold shows a large camel in your colour.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "The result explains your points row by row."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "via-tessera",
+  "title": "Learn it in four stages",
+  "items": [
+   "The rival in the solo game now uses the printed die and cards",
+   "Its levels are Standard, Veteran and Expert; our own levels are out",
+   "Partners get the printed team cards",
+   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
+   "The other side of the card display for partners is in, with a switch of its own",
+   "On a big screen the market cards no longer cover each other",
+   "Produce tells you exactly which goods you will get.",
+   "After the last lesson you go straight to a real game.",
+   "The rival's cards say whose cities pay, and your last turn is announced.",
+   "Equal cards lie in one pile, and the score table shows how each point is counted.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "Every card on offer shows what it scores for you now."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "Learn it in four stages",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were",
+   "The planet grows as a 3D landscape. Weak devices keep the drawn one.",
+   "The first game now teaches the rules in four visible stages of one real game.",
+   "You start with a given company and two cards.",
+   "Undo no longer disappears after a wrong space."
   ],
   "check": ""
  },
@@ -67,6 +137,30 @@
    "The level choice is in view on the phone, and passed markers show both numbers.",
    "An action you cannot play says why, and a card shows its real price.",
    "The two markers now visibly meet at the end."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "vale-of-banners",
+  "title": "Learn it in four stages",
+  "items": [
+   "All estates, road spaces, solo estates and steward cards are the printed ones now",
+   "Nothing made up is left, and no box is missing",
+   "The first game now teaches the rules in four visible stages, on the real board.",
+   "Each stage has one goal and ends with what you scored and why."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "A jewel case in 3D",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone",
+   "The table is now in 3D, on the phone and the laptop.",
+   "Stones that cannot join your pick fade clearly; those that can keep a gold ring."
   ],
   "check": ""
  },
@@ -102,37 +196,6 @@
    "Switch it on or off under Boxes and cards",
    "The victory screen always comes, also after the last step into the Furnace.",
    "Every battle shows its result, and card texts and the lamp fit on the phone."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "via-tessera",
-  "title": "Clearer turns",
-  "items": [
-   "The rival in the solo game now uses the printed die and cards",
-   "Its levels are Standard, Veteran and Expert; our own levels are out",
-   "Partners get the printed team cards",
-   "A salt token now takes the place of the printed goods: grain, tools, wine and brick",
-   "The other side of the card display for partners is in, with a switch of its own",
-   "On a big screen the market cards no longer cover each other",
-   "Produce tells you exactly which goods you will get.",
-   "After the last lesson you go straight to a real game.",
-   "The rival's cards say whose cities pay, and your last turn is announced.",
-   "Equal cards lie in one pile, and the score table shows how each point is counted."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "The planet in 3D",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference",
-   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
-   "Both goals we were not sure about are right as they were",
-   "The planet grows as a 3D landscape. Weak devices keep the drawn one."
   ],
   "check": ""
  },
@@ -179,19 +242,6 @@
    "Questions name the right players again.",
    "The big door opens a portal when you hold one.",
    "Headgear from every box can now be counted as footgear and back."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "tidewake",
-  "title": "Deepwater Perils are back",
-  "items": [
-   "The numbers on the edge, the five monster layouts and the double currents are the printed ones",
-   "Waves, whirlpools, the gate and cannons wait until their printed pieces are found",
-   "The gate, the wave, the whirlpool and the five cannons work as printed",
-   "Each has its own switch, under Play or Boxes and cards",
-   "Three lessons show how they work"
   ],
   "check": ""
  },
@@ -244,16 +294,6 @@
    "Six of the twelve plan cards had the wrong region on the back; now they are right",
    "Boxes and cards: see every card, box by box",
    "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "kaiten-kitchen",
-  "title": "The bowl's printed colour",
-  "items": [
-   "The promo bowl's dot is now orange, as on the printed card",
-   "Base cards and counts compared with the printed sheet: no difference"
   ],
   "check": ""
  },
@@ -400,31 +440,6 @@
    "Scouting the next lands works again when only one or two lands are left.",
    "Morning cards are shown before you start, and wrong card texts are corrected.",
    "Totem lands are marked, and lost mind is named at the end of the day."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "rampart-and-vine",
-  "title": "The new parts explain themselves",
-  "items": [
-   "436 tiles in 36 boxes were compared with the printed ones and corrected",
-   "Rising signs, way markers and the second river set are in as printed",
-   "Boxes with tiles we could not check are out; the boxes page names them",
-   "24 half tiles: lay one instead of drawing",
-   "Fog and ghosts: 60 tiles, guards and 15 ghosts, with its own start",
-   "A country map of 157 squares with printed towns",
-   "A game you win or lose together, in six levels, with two hounds",
-   "Two more country maps, with ferries and wine villages",
-   "The 30 markers of the maps",
-   "Seven more maps, each with its own marker rule",
-   "One switch, then choose your map",
-   "Fixed: a crash with ghosts and carts, and the score hidden on the phone",
-   "The walled capital, the wheel of luck, toll houses, the market city, the arcade, ten fair tiles and a sixth shrine",
-   "Two country maps can lie side by side as one big map",
-   "Three printed village rules to choose from",
-   "Tolls, village costs and the wheel are named correctly.",
-   "The big map starts larger and in the middle."
   ],
   "check": ""
  },

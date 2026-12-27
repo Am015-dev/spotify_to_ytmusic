@@ -156,7 +156,7 @@ function render() {
   B.toggle('stall-open', !!UI.stall); B.toggle('vg-mine', myTurn());
   drawChart();
   const S = UI.sel || {}, RC = reach();
-  $('#barstat').innerHTML = G.phase === 'over' ? (phone() ? G.rounds : 'The end') : `<span class="rw">Round </span>${G.round}<span class="ofw"> of ${G.rounds}</span>` + campToday();
+  $('#barstat').innerHTML = G.phase === 'over' ? (phone() ? G.rounds : 'The end') : `<span class="rw">Round </span>${G.round}<span class="ofw"> of ${G.rounds}</span>` + campToday(); if (fgOn() && G.phase !== 'over') stBar(); else document.body.classList.remove('fgbar');
   renderScores();
   const gS = {}, gR = {}, sS = {}, sR = {}; L.forEach(m => { if (m.s != null && m.t !== 'ans') gS[siteOfRef(m.s)] = 1; if (m.t === 'buy') gR[m.r] = 1; if (q && m.v != null) { if (SITEQ[q.h]) gS[siteOfRef(m.v)] = 1; if (q.h === 'buy' || ROWQ[q.h]) gR[m.v] = 1; } });
   Object.keys(RC.by).forEach(k => { const n = +k.slice(1); if (k[0] === 's' || k[0] === 'b') sS[n] = 1; if (k[0] === 'r') sR[n] = 1; });
@@ -301,7 +301,7 @@ function renderSay(L, q, me) {
   else if (mine) {
     const fx = fgNow(L); say(inLesson() ? 'Your turn.' : forWho(order(L))); const t = situation(L, me); const n = $('#note'), P = t.replace(/: \+/g, ' +').split(/\. (?=[A-Z])/); n.innerHTML = t !== UI.lastR ? esc(t) : tokens(phone() ? P.join('; ') : t);
     while (phone() && t === UI.lastR && P.length > 1 && n.scrollHeight > n.clientHeight + 3) { P.pop(); n.innerHTML = tokens(P.join('; ') + ' …'); }   // two lines: whole items only, Show again plays the rest
-    if (fx) fgSay(fx);
+    if (fx) fgSay(fx); stTip(L, fx);
     if (canUndo()) acts += `<button type="button" class="btn sq" data-a="undo" aria-label="Take my last move back" title="Take back">${SYM('undo')}</button>`;
     if (UI.seen.length && !inLesson() && !(canUndo() && innerWidth < 1700)) acts += `<button type="button" class="btn sq" data-a="replay" aria-label="Show the rival's turn again" title="Show again">${SYM('again')}</button>`;
     if (!inLesson()) acts += `<button type="button" class="btn sq" data-a="hint" aria-label="A plan for this round" title="A plan for this round">${SYM('bulb')}</button>`;
