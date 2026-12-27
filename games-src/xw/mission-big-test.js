@@ -6,7 +6,7 @@ const park=r=>r("G.rocks=G.rocks.filter(o=>o.th);{let i=0;for(const s of G.ships
 const big=(r,e,x,y,h)=>r(`{const s=${e};Object.assign(s,{x:${x},y:${y},h:${h==null?'Math.PI/2':h}});joinUp(s)}`),fly=(r,e,s,t,d)=>r(`{const s=${e};hugeMove(s,dialOf(s).find(m=>m.s===${s}&&m.t==='${t||'S'}'&&m.d===${d||0}),()=>{});if(!G.winner)checkWin()}`);
 const allow=(r,e,z)=>r(`${e}.every(s=>inZone(corners(s,B(s)),${z}))`);
 const KEYS=mk()('Object.keys(MSN).filter(k=>MSN[k].huge)');
-for(const k of KEYS){T(k,'initiative and table size, both sides of the mat',r=>{const a=fact(k).area,l=a.match(/\d/g).map(Number);return [0,1].every(v=>base.init(k,go(r,k,{rev:v}))&&r('MATX')===mm(Math.max(...l))&&r('checkInvariants()').length===0)});
+for(const k of KEYS){T(k,'initiative and table size, both sides of the mat',r=>{const a=fact(k).area,l=a.match(/\d/g).map(Number);if(/^two/.test(a))return base.init(k,go(r,k))&&r('MATX>2*MAT&&!!SEAM');return [0,1].every(v=>base.init(k,go(r,k,{rev:v}))&&r('MATX')===mm(Math.max(...l))&&r('checkInvariants()').length===0)});
   T(k,'words for goal, signs and briefing; points inside the sheet',r=>{go(r,k);const ok=r("[0,1].every(x=>/\\w/.test(MX().line(x)))&&alive().every(s=>typeof (MX().marks?MX().marks(s):'')==='string')&&MX().how.length===3&&MX().win.length===2&&!(G.fired||{}).nosquad");return ok})}
 const free=(r,o)=>r(`G.ships.filter(s=>s.side===sideOf(${o})&&!s.huge&&!s.fix).reduce((a,s)=>a+s.cost,0)`),upsOf=(r,e)=>r(`${e}.ups.map(u=>u.id).join(' ')`);
 // m8

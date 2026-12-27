@@ -49,7 +49,7 @@ const FG = (function () {
     if (a || ds.opt !== undefined) { if (f.now) { f.told[f.now] = 1; f.now = null } note = '' }
     if (mine() && (a === 'resolve' && G.phase === 'roll' || a === 'buy')) snap = JSON.stringify(G);
     if (a === 'resolve' && mine() && G.phase === 'roll') { const s = scoreDice(cur(), G.dice), left = G.rolls;
-      if (left && !s.vp && !s.en && !s.hl && !(s.dmg && s.targets.length)) note = `Those dice gave nothing. You had ${many(left, 'roll')} left.` }
+      if (left && !s.vp && !s.en && !s.hl && !(s.dmg && (s.targets.length || G.city < 0))) note = `Those dice gave nothing. You had ${many(left, 'roll')} left.` }
     if (a === 'sweep' || a === 'end' || a === 'reroll') snap = null;
     wake(); return true }
   const canUndo = () => !!snap && mine() && G.phase === 'buy';
@@ -64,6 +64,7 @@ const FG = (function () {
     sweep: ['Nothing you like? 2 energy deals three new cards.', () => '#pacts [data-act="sweep"]'] };
   const dieSel = fn => G.dice.map((d, k) => fn(d, k) ? `#dice .die[data-die="${k}"]` : '').filter(Boolean).join(',');
   function due() { const f = F(), p = cur(), roll = G.phase === 'roll' && G.dice.length, buy = G.phase === 'buy', want = k => !f.told[k];
+    if (f.stage === 1 && buy && want('city') && inCity(p.i)) return 'city';   // said on the turn it happens
     if (f.nowTurn === f.turn && f.turn > 1) return null;   // one new rule per turn at most (the first turn has two: stars, then Downtown)
     if (f.stage > 1 && buy && want('cards') && G.market.some((_, k) => canBuy(p, k))) return 'cards';
     if (f.stage === 1) return roll && want('three') ? 'three' : buy && want('city') && inCity(p.i) ? 'city' : null;
@@ -83,6 +84,7 @@ const FG = (function () {
   function line() { const f = F(); if (G.winner || f.hold || UI.choice) return ['', ''];
     if (!mine()) { const t = UI.wait ? UI.wline : bfLineText(); return [typeof ppLine === 'function' ? ppLine(t) : t, ''] }
     if (BF.spin && bfNow() < BF.spin.end) return ['Rolling the dice…', ''];
+    const w = winCard(cur()); if (w >= 0) return [`This card wins now: ${CARDS[base(G.market[w])].n}.`, `#pshop [data-shop="${w}"]`];
     if (note && G.phase === 'buy') return [note, ''];
     if (!f.now) { const k = due(); if (k) { f.now = k; f.nowTurn = f.turn } }
     if (f.now) { const r = RULE[f.now]; return [typeof r[0] === 'function' ? r[0]() : r[0], r[1]()] }
@@ -113,7 +115,10 @@ const FG = (function () {
     if (canUndo() && pa) { if (!u) { u = document.createElement('button'); u.id = 'fgundo'; u.type = 'button'; u.className = 'btn'; u.dataset.fg = 'undo'; u.innerHTML = '<span class="bl">Undo</span>' } if (u.parentNode !== pa) pa.appendChild(u) } else if (u) u.remove() }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const k = b.dataset.fg;
     if (k === 'next') next(false); else if (k === 'skip') next(true); else if (k === 'undo') undo(); else if (k === 'leave') { G = null; UI.info = true; render() } }, true);
-  setInterval(() => { if (on() && !UI.info) paint() }, 400);   // the dice finish rolling without a render
+  setInterval(() => { if (on() && !UI.info) paint(); frameWin() }, 400);   // the dice finish rolling without a render
+  function frameWin() { const w = typeof G !== 'undefined' && G && !UI.info && !UI.choice && humanTurn() && G.phase === 'buy' ? winCard(cur()) : -1;
+    document.querySelectorAll('.winring').forEach(e => e.classList.remove('winring'));
+    if (w >= 0) document.querySelectorAll(`[data-shop="${w}"]`).forEach(e => e.classList.add('winring')) }
 
   return { go, on, saved, undo, seat, hold, dice, star, act, save: save_, paint, state: () => on() ? Object.assign({ line: $('fgline') && $('fgline').textContent }, F()) : null };
 })();

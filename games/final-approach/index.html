@@ -6969,8 +6969,19 @@ function build(mode, LW, LH, mods, me, lad, sceneH, gap, slip) {
   r.lw = LW; r.lh = r.ch;
   return r;
 }
+// ?look=3d: the same cards under one big cockpit window that runs up behind the top bar (head px); the strip lies on the dash, the altitude at the window's edge
+function layoutWin(W, H, opt) {
+  const head = opt.look3, mode = W / H >= 1.08 ? 'L' : 'P', L = mode === 'L', mods = opt.mods || {}, min = L ? (mods.ice ? 1180 : 1120) : 800;
+  const make = lw => { const q = build(mode, lw, 3000, mods, opt.me, opt.lad || 0, 1, L ? 0 : -6, !!opt.slip); q.top = q.alt.y + q.alt.h + (q.gMain ? 6 : 22); return q; };
+  let q = make(min); const k = Math.min((L ? W : W * .95) / min, (H - Math.max(L ? 150 : 104, (H + head) * (L ? .46 : .27) - head)) / (q.lh - q.top)), lw = L ? clamp(W / k, min, 1400) : min;
+  if (lw !== min) q = make(lw); const win = H - (q.lh - q.top) * k, ox = (W - lw * k) / 2, r = {};
+  for (const n of Object.keys(q)) { const b = q[n]; if (b && typeof b === 'object') r[n] = { x: ox + b.x * k, y: win + (b.y - q.top) * k, w: b.w * k, h: b.h * k }; }
+  const sw = L ? Math.min(W - 24, 1100) : W - 8; r.appr = { x: (W - sw) / 2, y: win - (L ? 50 : 42), w: sw, h: L ? 46 : 40 };
+  r.alt = L ? { x: 10, y: 6, w: 168, h: win - 64 } : { x: 200, y: 2 - head, w: W - 204, h: head - 4 };
+  return { mode, k, ox, oy: win - q.top * k, lw, lh: q.lh, r, die: 72 * k, logical: q, W, H, win };
+}
 function layout(W, H, opt) {
-  opt = opt || {}; W = Math.max(60, W); H = Math.max(60, H);
+  opt = opt || {}; W = Math.max(60, W); H = Math.max(60, H); if (opt.look3) return layoutWin(W, H, opt);
   const mode = opt.mode || (W / H >= 1.08 ? 'L' : 'P');
   let LW, minH, maxH; const slip = !!opt.slip, W0 = W; if (slip && mode === 'L') W = Math.min(W, 1400);   // wider than this the eye has to travel: the panel stays together in the middle
   if (mode === 'L') { LW = Math.round(clamp(650 * W / H, opt.mods && opt.mods.ice ? 1180 : 1120, 1400)); minH = 300; maxH = 3000; } else { LW = 800; minH = 300; maxH = 3000; }
@@ -9057,7 +9068,7 @@ function render() {
   feedTick();
   if (UI.pvLast == null || UI.pvG !== G.sid + ':' + G.seed) { UI.pvLast = G.pl.axis; UI.pvG = G.sid + ':' + G.seed; UI.pvA = null; } else if (UI.pvLast !== G.pl.axis) { UI.pvA = { from: UI.pvLast, to: G.pl.axis, t0: Date.now() }; UI.pvLast = G.pl.axis; }
   const pos = dispPos();
-  const LY = UI.LY = FA.layout(W, Hh, { mods: G.mods, me, lad: G.lad || 0, slip: !document.documentElement.classList.contains('ph-l') }); UI.W = W; slipHome();
+  const LY = UI.LY = FA.layout(W, Hh, { mods: G.mods, me, lad: G.lad || 0, slip: !document.documentElement.classList.contains('ph-l'), look3: window.FA3 ? FA3.head() : 0 }); UI.W = W; slipHome();
   resultFx(LY.r);
   const legal = selectedLegal(), r = LY.r, rows = altRows(), tr = trackOf(), size = tr.sp.length;
   pz.innerHTML = '';
@@ -9159,6 +9170,7 @@ function render() {
   if (r.hud) { const row = rows[G.round + G.row0]; pz.appendChild(css(h('div.hudc', h('b', 'Round ' + (G.round + 1) + ' of ' + (D.rounds - G.row0) + (isPh() ? '' : ' · ' + row[0] + ' ft')), (tm => isPh() && tm ? tm : [h('span', G.result ? 'Flight over' : G.phase === 'brief' ? 'Briefing' : (G.pend ? pendLabel() : (G.turn === 0 ? 'Pilot' : 'Co-pilot') + ' places')), tm])(rtEl())), r.hud)); }   // phones: two short lines, the clock replaces the turn line (the prompt says whose turn it is)
   renderDock(); renderBar(); phPost();
   if (typeof pxSync === 'function') pxSync();
+  if (window.FA3) FA3.sync();
   if (typeof netRenderHook === 'function') netRenderHook();
   if (typeof ftAfter === 'function') try { ftAfter(); } catch (e) { }   // tracker, preview, slot needs, coach pointer (ui11.js)
 }
@@ -9489,6 +9501,7 @@ function onEnd() {
   if (UI.overShown) return; UI.overShown = true; const ff = tutGame(); if (!ff) clearSave(); hideRecap();   // no round card over the ending picture
   const win = G.result.win; try { if (win && !ff) { UI.won[G.sid] = 1; savePrefs(); } snd(win ? 'win' : 'lose'); } catch (e) { }
   const fin = () => { if (ff) { if (tutGame() && G.result) ffEnd(); } else if (typeof campOn === 'function' && campOn()) campFinish(); else showEndBoard(); };
+  if (window.FA3 && FA3.end(win, fin)) return;
   if (typeof pxEnd === 'function' && ANIM && typeof PX !== 'undefined' && PX.on) { pxEnd(win, fin); } else setTimeout(fin, ANIM ? 500 : 0);
 }
 // ===================== part 4: guided first flight script, end card, drawers =====================
@@ -9746,6 +9759,8 @@ function boot() {
   if (typeof netInit === 'function') netInit();
   window.render_game_to_text = () => G ? FA.toText(G, viewSeat()) : 'no game';
   renderStart();
+  // ?look=3d: the landing seen through the cockpit windows (world3d.js, cockpit3d.js), one extra file, fetched only then. No file, no WebGL: the painted window stays
+  if (/[?&]look=3d\b/.test(location.search)) { const s = document.createElement('script'); s.src = 'models/cockpit3d.js?v=ed013f57'; s.onload = () => { if (G && UI.started) render(); }; document.head.appendChild(s); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // ===================== part 6: sound (shared gameaudio samples; silent without Web Audio) =====================
@@ -11506,7 +11521,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '480f435de27cb34ad4b6bbe8b1562c2e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'afdc02e9ec7ed895f00a0c3e7b779169', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
