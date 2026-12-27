@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "The planet in 3D",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were",
+   "The planet grows as a 3D landscape. Weak devices keep the drawn one."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "crown-city-smash",
   "title": "The city in 3D",
   "items": [
@@ -409,18 +422,6 @@
    "Send goods to each other with the message birds",
    "Three rule mistakes in the solo story corrected",
    "In the second story for two, using a meeting your partner kept no longer stops the game."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "Every card compared",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference",
-   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
-   "Both goals we were not sure about are right as they were"
   ],
   "check": ""
  },
