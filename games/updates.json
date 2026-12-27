@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "crown-city-smash",
+  "title": "Gift monsters, as printed",
+  "items": [
+   "New: the mask box with its 18 challenge cards, as printed",
+   "New: 14 origin cards and four later single cards",
+   "The question about stealing a roll is easier to read",
+   "Eight new monsters, each with its own eight powers as printed",
+   "Two older powers corrected, and every new card has a picture",
+   "Last time: the mask box with 18 challenge cards",
+   "Ten secret powers of the five gift monsters corrected",
+   "Some react only to hearts lost to claws, some now wait for their condition"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "stitchwise",
   "title": "All in fabric",
   "items": [
@@ -327,20 +343,6 @@
    "Seven more maps, each with its own marker rule",
    "One switch, then choose your map",
    "Fixed: a crash with ghosts and carts, and the score hidden on the phone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "crown-city-smash",
-  "title": "Eight more monsters",
-  "items": [
-   "New: the mask box with its 18 challenge cards, as printed",
-   "New: 14 origin cards and four later single cards",
-   "The question about stealing a roll is easier to read",
-   "Eight new monsters, each with its own eight powers as printed",
-   "Two older powers corrected, and every new card has a picture",
-   "Last time: the mask box with 18 challenge cards"
   ],
   "check": ""
  },
