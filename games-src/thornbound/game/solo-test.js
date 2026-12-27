@@ -82,12 +82,17 @@ test('next matches the Will data',()=>{
 });
 
 test('back matches the Root data',()=>{
-  // root[0]=2 -> ROOT[2].back=1
-  eq(solo.back({root:[2]}),1,'back');
+  // root[0]=2 -> ROOT[2].back=0
+  eq(solo.back({root:[2]}),0,'back');
   eq(solo.back({root:[0]}),S.ROOT[0].back,'back from data');
 });
 
 // ---- seat: one player with 2 seats, Bramble first, Supporters and Lost Pile
+
+test('plan card backs are the printed ones: 3 lie, all on all-Supporter cards',()=>{
+  eq(S.ROOT.map(c=>c.back).join(''),'020121001122','backs');
+  eq(S.ROOT.filter(c=>c.back!==c.r[0]).map(c=>c.all).join(''),'111','lying backs');
+});
 
 test('seat: 2 seats, Bramble first, 3 on board, 7 lost, invariants clean',()=>{
   const G=scene();

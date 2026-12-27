@@ -606,10 +606,10 @@
     },
     {
      "rule": "Two divers: the players choose where the third member sits",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js: two divers choose the drone's seat",
      "source": "BOOK",
-     "note": "the drone has a fixed seat"
+     "note": "chosen on the setup screen beside Team size"
     },
     {
      "rule": "Two divers: flare passing and number of shared narcosis tokens",

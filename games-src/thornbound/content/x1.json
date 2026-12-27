@@ -1,0 +1,164 @@
+{
+"box": "x1",
+"printed": 19,
+"in_source": 19,
+"note": "spot check of strange Kingdom Cards and crew; creature cards, tiles and boons rest on the earlier list source",
+"cards": [
+{
+"key": 52,
+"kind": "strange kingdom relics",
+"copies": 1,
+"text": "At the end of the game before the final count gain 3 Influence; tied for most: you win.",
+"source": "photo"
+},
+{
+"key": 53,
+"kind": "strange kingdom relics",
+"copies": 1,
+"text": "On taking: burn your bid card, Hand Size +2, discard this.",
+"source": "photo"
+},
+{
+"key": 54,
+"kind": "strange kingdom relics",
+"copies": 1,
+"text": "On taking: discard bid, place on a Location. When you claim that reward gain 2 Influence, then it travels; a rival claiming it gains 1.",
+"source": "photo"
+},
+{
+"key": 55,
+"kind": "strange kingdom relics",
+"copies": 1,
+"text": "Winter: burn all your Lost Pile cards, gain 2 Lore; if none burned discard this.",
+"source": "photo"
+},
+{
+"key": 56,
+"kind": "strange kingdom relics",
+"copies": 1,
+"text": "On taking: burn bid, gain 7 minus Round number Influence, discard this.",
+"source": "photo"
+},
+{
+"key": 57,
+"kind": "strange kingdom secrets",
+"copies": 1,
+"text": "On taking: discard bid, place in Supply; holds any number of Kingdom Cards, each occupied at Strength 10; a would-be occupying card is discarded.",
+"source": "photo"
+},
+{
+"key": 58,
+"kind": "strange kingdom secrets",
+"copies": 1,
+"text": "Spring: this Round no Herald Rewards and all other Influence gains doubled; discard.",
+"source": "photo"
+},
+{
+"key": 59,
+"kind": "strange kingdom secrets",
+"copies": 1,
+"text": "Spring: move any cards, markers, tokens between Councils.",
+"source": "photo"
+},
+{
+"key": 60,
+"kind": "strange kingdom secrets",
+"copies": 1,
+"text": "You may pay Lore for rivals' Site of Power cards; they stay your Allies.",
+"source": "photo"
+},
+{
+"key": 61,
+"kind": "strange kingdom secrets",
+"copies": 1,
+"text": "Autumn: take any Lost Pile card to hand; yours for the rest of the game.",
+"source": "photo"
+},
+{
+"key": 62,
+"kind": "strange kingdom oaths",
+"copies": 1,
+"text": "Your Herald adds 5 Strength to the first Clash in its Region each Round. Winter: burn all your Supporters on the Map.",
+"source": "photo"
+},
+{
+"key": 63,
+"kind": "strange kingdom oaths",
+"copies": 1,
+"text": "Whenever cards are Eliminated in a Clash: 1 Influence and 1 Lore.",
+"source": "photo"
+},
+{
+"key": 64,
+"kind": "strange kingdom oaths",
+"copies": 1,
+"text": "Spring: for the Round all printed and gained Invulnerable counts as blank.",
+"source": "photo"
+},
+{
+"key": 65,
+"kind": "strange kingdom oaths",
+"copies": 1,
+"text": "On taking: discard bid, place on a Region; its Location Rewards blank until end of Summer. Autumn: claim one there. Winter: discard.",
+"source": "photo"
+},
+{
+"key": 66,
+"kind": "strange kingdom oaths",
+"copies": 1,
+"text": "Autumn: give a rival 1 Influence and 1 Lore, take one of their used Tactics, ready, run its setup; it is yours.",
+"source": "photo"
+},
+{
+"key": "crew0",
+"kind": "ferry crew",
+"copies": 1,
+"strength": 11,
+"archetype": "champion",
+"traits_commands": "resilient",
+"votes": 2,
+"lore": 0,
+"text": "While Active or in a Council: may discard this instead when your cards would be Eliminated.",
+"source": "photo"
+},
+{
+"key": "crew1",
+"kind": "ferry crew",
+"copies": 1,
+"strength": 5,
+"archetype": "agent",
+"traits_commands": "none; Retreat (day)",
+"votes": 0,
+"lore": 2,
+"text": "Day, in this Clash: gain Deadly for the Round, or move an Active card elsewhere to its owner's Discard; then no Retreat this Round.",
+"source": "photo"
+},
+{
+"key": "crew2",
+"kind": "ferry crew",
+"copies": 1,
+"strength": 1,
+"archetype": "trader",
+"traits_commands": "invulnerable; Rally any two (autumn)",
+"votes": 2,
+"lore": 0,
+"text": "Autumn: up to 3 cards from Discard to deck bottom; then no Rally this Round.",
+"source": "photo"
+},
+{
+"key": "crew3",
+"kind": "ferry crew",
+"copies": 1,
+"strength": 5,
+"archetype": "cavalry",
+"traits_commands": "invulnerable; Flank (day), Deploy 1 (autumn)",
+"votes": 0,
+"lore": 2,
+"text": "When it Flanks, any of your Supporters and Active cards in that Region may move with it.",
+"source": "photo"
+}
+],
+"unknown": [
+"great creature cards, night tiles, boons, trade cards: not re-read here"
+]
+}

@@ -1415,7 +1415,7 @@
      "change": "You start with 20, 10 or 0 points by level; the rival scores during the game",
      "kind": "replaces",
      "state": "in",
-     "test": "rules-test-x.js: Veteran, Strong veteran, Expert; taxes and Makers score for him at once",
+     "test": "rules-test-x.js: Veteran, Expert, removed levels fall back; taxes and Makers score for him at once",
      "source": "BOOK"
     },
     {

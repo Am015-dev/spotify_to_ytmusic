@@ -135,6 +135,7 @@
       ['line', 'Echo has 14 cards: 7 face down with 7 face up on top. Each diver gets 13. Lantern 4 always goes to a diver.'],
       ['line', 'The Captain takes Echo\'s jobs and plays its face-up cards, without discussion.'],
       ['line', 'A face-down card turns up after the trick, once the card on top is gone.'],
+      ['line', 'You choose where Echo sits, on your left or your right: set it beside Team size before the dive.'],
       ['note', 'Echo follows colour with its face-up cards only.']] },
     { id: 'setup', title: 'Setting up', blocks: [
       ['step', 'Tap <b>Play</b> on the title for your next logbook dive.'],

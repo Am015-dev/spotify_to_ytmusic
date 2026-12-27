@@ -1,0 +1,347 @@
+{
+"box": "base",
+"printed": 24,
+"in_source": 24,
+"note": "only the solo wish and plan cards (the open gap); the rest of the box was read from the public card library before",
+"cards": [
+{
+"key": "wish0",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+1,
+2,
+0
+],
+"a": "L",
+"st": 0,
+"text": "Regions in order Middle (sword suit), South (coin suit), North (book suit); arrow L. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish1",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+1,
+2,
+0
+],
+"a": "R",
+"st": 1,
+"text": "Regions in order Middle (sword suit), South (coin suit), North (book suit); arrow R; tries to steal. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish2",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+1,
+0,
+2
+],
+"a": "L",
+"st": 1,
+"text": "Regions in order Middle (sword suit), North (book suit), South (coin suit); arrow L; tries to steal. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish3",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+1,
+0,
+2
+],
+"a": "R",
+"st": 0,
+"text": "Regions in order Middle (sword suit), North (book suit), South (coin suit); arrow R. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish4",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+2,
+1,
+0
+],
+"a": "L",
+"st": 1,
+"text": "Regions in order South (coin suit), Middle (sword suit), North (book suit); arrow L; tries to steal. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish5",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+2,
+1,
+0
+],
+"a": "R",
+"st": 0,
+"text": "Regions in order South (coin suit), Middle (sword suit), North (book suit); arrow R. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish6",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+2,
+0,
+1
+],
+"a": "L",
+"st": 0,
+"text": "Regions in order South (coin suit), North (book suit), Middle (sword suit); arrow L. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish7",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+2,
+0,
+1
+],
+"a": "R",
+"st": 1,
+"text": "Regions in order South (coin suit), North (book suit), Middle (sword suit); arrow R; tries to steal. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish8",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+0,
+2,
+1
+],
+"a": "L",
+"st": 0,
+"text": "Regions in order North (book suit), South (coin suit), Middle (sword suit); arrow L. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish9",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+0,
+2,
+1
+],
+"a": "R",
+"st": 1,
+"text": "Regions in order North (book suit), South (coin suit), Middle (sword suit); arrow R; tries to steal. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish10",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+0,
+1,
+2
+],
+"a": "L",
+"st": 1,
+"text": "Regions in order North (book suit), Middle (sword suit), South (coin suit); arrow L; tries to steal. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "wish11",
+"kind": "solo wish",
+"copies": 1,
+"r": [
+0,
+1,
+2
+],
+"a": "R",
+"st": 0,
+"text": "Regions in order North (book suit), Middle (sword suit), South (coin suit); arrow R. Back names the first Region.",
+"source": "photo"
+},
+{
+"key": "plan0",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+0,
+1,
+2
+],
+"all": 0,
+"back": 0,
+"text": "Regions in order North (book suit), Middle (sword suit), South (coin suit); Supporters spread over all three. Back names North (book suit).",
+"source": "photo"
+},
+{
+"key": "plan1",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+0,
+1,
+2
+],
+"all": 1,
+"back": 0,
+"text": "Regions in order North (book suit), Middle (sword suit), South (coin suit); all Supporters to the first Region. Back names North (book suit).",
+"source": "photo"
+},
+{
+"key": "plan2",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+0,
+2,
+1
+],
+"all": 0,
+"back": 0,
+"text": "Regions in order North (book suit), South (coin suit), Middle (sword suit); Supporters spread over all three. Back names North (book suit).",
+"source": "photo"
+},
+{
+"key": "plan3",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+0,
+2,
+1
+],
+"all": 1,
+"back": 2,
+"text": "Regions in order North (book suit), South (coin suit), Middle (sword suit); all Supporters to the first Region. Back names South (coin suit).",
+"source": "photo"
+},
+{
+"key": "plan4",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+1,
+0,
+2
+],
+"all": 0,
+"back": 1,
+"text": "Regions in order Middle (sword suit), North (book suit), South (coin suit); Supporters spread over all three. Back names Middle (sword suit).",
+"source": "photo"
+},
+{
+"key": "plan5",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+1,
+0,
+2
+],
+"all": 1,
+"back": 0,
+"text": "Regions in order Middle (sword suit), North (book suit), South (coin suit); all Supporters to the first Region. Back names North (book suit).",
+"source": "photo"
+},
+{
+"key": "plan6",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+1,
+2,
+0
+],
+"all": 0,
+"back": 1,
+"text": "Regions in order Middle (sword suit), South (coin suit), North (book suit); Supporters spread over all three. Back names Middle (sword suit).",
+"source": "photo"
+},
+{
+"key": "plan7",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+1,
+2,
+0
+],
+"all": 1,
+"back": 1,
+"text": "Regions in order Middle (sword suit), South (coin suit), North (book suit); all Supporters to the first Region. Back names Middle (sword suit).",
+"source": "photo"
+},
+{
+"key": "plan8",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+2,
+0,
+1
+],
+"all": 0,
+"back": 2,
+"text": "Regions in order South (coin suit), North (book suit), Middle (sword suit); Supporters spread over all three. Back names South (coin suit).",
+"source": "photo"
+},
+{
+"key": "plan9",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+2,
+0,
+1
+],
+"all": 1,
+"back": 2,
+"text": "Regions in order South (coin suit), North (book suit), Middle (sword suit); all Supporters to the first Region. Back names South (coin suit).",
+"source": "photo"
+},
+{
+"key": "plan10",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+2,
+1,
+0
+],
+"all": 0,
+"back": 2,
+"text": "Regions in order South (coin suit), Middle (sword suit), North (book suit); Supporters spread over all three. Back names South (coin suit).",
+"source": "photo"
+},
+{
+"key": "plan11",
+"kind": "solo plan",
+"copies": 1,
+"r": [
+2,
+1,
+0
+],
+"all": 1,
+"back": 1,
+"text": "Regions in order South (coin suit), Middle (sword suit), North (book suit); all Supporters to the first Region. Back names Middle (sword suit).",
+"source": "photo"
+}
+],
+"unknown": [
+"rule-book facts the game reads itself: starting hand, trait icons"
+]
+}

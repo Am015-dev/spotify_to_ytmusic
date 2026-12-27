@@ -1,7 +1,7 @@
 // nemo: the lone rival on the table. Owns his levels and the campaign in "Maps and options", what he will do and what he did in words, the veto, his page and the last line of the result.
 function lone() { return G && G.lone; }
 function soloNow() { return UI.opt && UI.opt.lone; }
-function levelNow() { var l = UI.opt.lvl; return l == null ? 0 : l; }
+function levelNow() { return D.LONE.level(UI.opt.lvl); }
 function campPts() { var c = +LS.get('camp'); return c > 0 ? c : 20; }
 function loneOpt(np) {   // what startGame hands to the engine
   if (UI.opt.third) return { lone: 'third', lvl: levelNow() };
@@ -11,14 +11,15 @@ function loneOpt(np) {   // what startGame hands to the engine
 function loneLine() { return soloNow() || UI.opt.third ? (UI.opt.camp && UI.np === 1 && soloNow() ? 'Campaign: you start with ' + campPts() + ' points.' : D.LONE.LEVELS[levelNow()].n + ' level.') : ''; }
 function levelHTML() {
   if (!soloNow() && !UI.opt.third) return '';
-  return '<h3 class="ph">How strong is Nemo?</h3><div class="bxs" role="radiogroup" aria-label="Level">' + D.LONE.LEVELS.map(function (l, i) {
+  return '<h3 class="ph">How strong is Nemo?</h3><div class="bxs" role="radiogroup" aria-label="Level">' + D.LONE.PRINTED.map(function (i) {
+    var l = D.LONE.LEVELS[i];
     return '<button type="button" class="bx" role="radio" data-lv="' + i + '" aria-checked="' + (i === levelNow()) + '"><b>' + l.n + '</b><span>You start with ' + l.start + ' points' + (l.adv ? '. He starts with ' + word(l.adv, 'house', 'houses') : l.track ? '. A free house for him every ' + l.track + ' points, 5 times' : '') + '</span></button>'; }).join('') + '</div>';
 }
 var DIE_NAME = { L: 'a new cart', S: 'a new ship', best: 'his best Maker’s good', 1: 'the first card' };
 // his answer to a card, before you play it
 function answerText(c) {
   if (!lone() || (G.lone.mode === 'third' && G.cur === G.lone.fst)) return '';
-  var a = c.act, two = c.pm && G.lone.mode !== 'third' ? 2 : 1;
+  var a = c.act, two = c.pm ? 2 : 1;
   return 'Nemo then: ' + ({ pref: '1 point per house there, at least ' + two + '. Taxes: 2 points', arch: 'takes a card', merc: 'builds, and that region produces', trib: 'builds, then a cart, a ship or a card', colo: 'a cart, a ship or a card. Coins: 2 points', spec: '3 points', dipl: 'answers the card you use', legat: 'answers your partner’s card', dual: 'answers the role you choose' }[a] || (c.two ? '2 points' : 'builds a house')) + '.';
 }
 // what he just did: said once, his towns ringed, and kept under the next prompt

@@ -1,31 +1,38 @@
 // Via Tessera: Nemo, the lone rival. He has houses, carts, ships and cards, but no hand, goods or coins: after your card he answers as that card says.
 // Three ways to play: solo (you against him), coop (two partners against him), third (two players, he is the third one at the table).
-// His cards and the reactions are read from the rule books. The dice: three faces each are seen in the publisher's picture, the others are our best guess (rules-notes.md).
+// His cards and the reactions are read from the rule books. The dice: card and Trader die are read from the printed pieces, crew and Patron die are partly our best guess (rules-notes.md).
 (function (root) {
 var VTD = root.VTD, mk = VTD.mkCard, L = VTD.LONE = {};
 L.NAME = 'Nemo';
-L.DICE = { card: [1, 2, 3, 4, 5, 1], crew: ['L', 'S', 1, 'L', 'S', 1], trade: ['wine', 'food', 'wine', 'brick', 'tool', 'cloth'], buy: ['best', 'tool', 'food', 'brick', 'wine', 'cloth'] };
-// start = your points at the start; track = his houses waiting on the points track; adv = he starts beside the capital with that many houses
-L.LEVELS = [{ n: 'First steps', start: 40 }, { n: 'Standard', start: 20 }, { n: 'Veteran', start: 10, adv: 1 }, { n: 'Strong veteran', start: 10, adv: 2 }, { n: 'Expert', start: 0, track: 10 }, { n: 'Strong expert', start: 0, track: 8 }];
+L.DICE = { card: [1, 2, 3, 4, 5, 1], crew: ['L', 'S', 1, 'L', 'S', 1], trade: ['food', 'food', 'brick', 'brick', 'wine', 'tool'], buy: ['best', 'tool', 'food', 'brick', 'wine', 'cloth'] };
+// start = your points at the start; track = his houses waiting on the points track; adv = he starts beside the capital with a house
+// the cards show three levels. A choice or saved game from a removed level (six indexes before) falls to the printed one beside it
+var STD = { n: 'Standard', start: 20 }, VET = { n: 'Veteran', start: 10, adv: 1 }, EXP = { n: 'Expert', start: 0, track: 10 };
+L.LEVELS = [STD, STD, VET, VET, EXP, EXP]; L.PRINTED = [1, 2, 4];
+L.level = function (i) { return L.PRINTED[i >> 1] || 1; };
 var gov = function (o) { return mk('pref', 'sickle', {}, 0, Object.assign({ pm: 1, nm: 'Regent' }, o)); };
 L.GOV = gov(); L.GOV2 = gov({ gods: ['sickle', 'sickle'] });
 L.HIS = [mk('pref', 'sickle', {}, 0), gov(), mk('merc', 'wing', {}, 0, { coins: 3 }), mk('arch', 'eagle', {}, 0, { gods: ['eagle', 'eagle'] }), mk('sen', 'shield', {}, 0)];
 L.HIS2 = [mk('duo', 'shield', {}, 0), mk('pref', 'sickle', {}, 0, { gods: ['sickle', 'sickle'] }), gov({ god: 'rose' }), mk('merc', 'wing', {}, 0, { coins: 5 }), L.HIS[3]];
 L.HIS2.forEach(function (id) { var c = VTD.CARDS[id]; if (c.pm) c.god = 'rose'; });
+// deck II of his market holds the Regent with the double bonus
+L.GRAND = mk('pref', 'sickle', { wine: 1 }, 2, { pm: 1, nm: 'Regent' });
 // team hands against him: Quaestor of the first partner scores 2 for Nemo, that of the second builds; the Courier scores for Rose alone
 var DUO2 = mk('duo', 'hearth', {}, 0, { two: 1 }), COUR = mk('legat', 'rose', {}, 0), ENV2 = mk('dipl', 'eagle', {}, 0, { gods: ['eagle', 'eagle'] });
 var act = function (id) { return VTD.CARDS[id].act; }, H = VTD.START_HAND;
 L.hand = function (G, seat) {
   if (seat === G.np) return (G.lone.mode === 'coop' ? L.HIS2 : L.HIS).slice();
-  if (G.lone.mode === 'coop') return [H[0], seat === G.lone.fst ? H[1] : ENV2, L.GOV2, H[3], seat === G.lone.fst ? DUO2 : VTD.DUO, COUR];
+  if (G.lone.mode === 'coop') return [H[0], seat === G.lone.fst ? L.HIS[3] : ENV2, seat === G.lone.fst ? L.HIS2[1] : L.GOV2,   // the first partner: a Builder with 2 patrons and the plain Regent, the same faces as his
+       H[3], seat === G.lone.fst ? DUO2 : VTD.DUO, COUR];
   if (G.lone.mode === 'third' && seat === G.lone.fst) return H.slice();
   return H.map(function (id, i) { return i === 2 && G.lone.mode === 'solo' ? L.GOV : id; });
 };
 L.stacks = function (G) {
-  var s = VTD.DECK_STACKS(G.lone.mode === 'solo' ? 2 : 3).map(function (d) { return d.slice(); }); if (G.lone.mode !== 'coop') return s;
-  var t = VTD.STACKS({ np: 6, team: true }), find = function (d, a) { return d.findIndex(function (id) { return act(id) === a; }); }, two = function (k) { return t[k].filter(function (id) { return VTD.CARDS[id].acts; })[0]; };
+  var s = VTD.DECK_STACKS(G.lone.mode === 'solo' ? 2 : 3).map(function (d) { return d.slice(); }), find = function (d, a) { return d.findIndex(function (id) { return act(id) === a; }); };
+  s[1][find(s[1], 'pref')] = L.GRAND; if (G.lone.mode !== 'coop') return s;
+  var t = VTD.STACKS({ np: 6, team: true }), two = function (k) { return t[k].filter(function (id) { return VTD.CARDS[id].acts; })[0]; };
   s[1][find(s[1], 'cons')] = t[1].filter(function (id) { return act(id) === 'procon'; })[0]; s[2][find(s[2], 'cons')] = t[2].filter(function (id) { return act(id) === 'procon'; })[0];
-  s[1][find(s[1], 'pref')] = two(0); s[1][find(s[1], 'arch')] = two(1); s[2][find(s[2], 'merc')] = two(2);
+  s[0][find(s[0], 'pref')] = two(0); s[1][find(s[1], 'arch')] = two(1); s[2][find(s[2], 'merc')] = two(2);
   return s;
 };
 var DOWN = ['cloth', 'wine', 'tool', 'food', 'brick'];
@@ -45,7 +52,7 @@ L.make = function (VT, E) {
     if (lv.adv) {   // veteran: beside the dearest cities next to the start
       var opts = []; p.cols.forEach(function (c) { if (!c.at || !c.at.c) return; var r = VT.reach(G, me, p.cols.indexOf(c), 1); for (var id in r) [VT.ROUTE[id].a, VT.ROUTE[id].b].forEach(function (cid) { if (G.city[cid]) opts.push({ c: c, r: id, cid: cid, v: D.CITY_COIN[G.city[cid].g] || 5 }); }); });
       opts.sort(function (a, b) { return b.v - a.v || (a.cid < b.cid ? -1 : 1); }); var a = opts[0], b2 = a && opts.filter(function (o) { return o.c !== a.c && o.cid !== a.cid && o.r !== a.r; })[0];
-      if (a) { a.c.at = { r: a.r }; E.addHouse(G, me, a.cid); } if (b2) { b2.c.at = { r: b2.r }; if (lv.adv > 1) E.addHouse(G, me, b2.cid); }
+      if (a) { a.c.at = { r: a.r }; E.addHouse(G, me, a.cid); } if (b2) b2.c.at = { r: b2.r };
     }
     if (D.M.TRACK) S1.at = { tr: 0 };
     G.pl.forEach(function (q, i) { if (i < G.np) q.pts = G.lone.start; });
@@ -112,7 +119,7 @@ L.make = function (VT, E) {
   // the answer to a card: a list of steps; a step with a die may be asked about first (veto, third player only)
   L.plan = function (G) {
     var r = G.re, c = D.CARDS[r.id], a = r.a; if (!c) return [];
-    if (a === 'pref') return [{ k: 'pts', n: r.k === 'prov' ? Math.max(c.pm && G.lone.mode !== 'third' ? 2 : 1, r.n) : 2 }];
+    if (a === 'pref') return [{ k: 'pts', n: r.k === 'prov' ? Math.max(c.pm ? 2 : 1, r.n) : 2 }];
     if (a === 'arch') return [{ k: 'card', die: 'card' }]; if (a === 'merc') return [{ k: 'trade', die: 'trade' }];
     if (a === 'duo' && c.two) return [{ k: 'pts', n: 2 }];
     if (a === 'sen' || a === 'cons' || a === 'duo' || a === 'procon') return [{ k: 'build', die: 'buy' }];

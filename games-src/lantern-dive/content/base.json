@@ -1,0 +1,1467 @@
+{
+ "box": "base",
+ "printed": {
+  "playing_cards": 40,
+  "job_cards": 96,
+  "reminder_cards": 5,
+  "dives": 32
+ },
+ "in_source": {
+  "playing_cards": 40,
+  "job_cards": 96,
+  "reminder_cards": "back only",
+  "dives": 32
+ },
+ "cards": [
+  {
+   "key": "Coral",
+   "kind": "colour card",
+   "copies": 9,
+   "text": "Values 1 to 9, one card each.",
+   "source": "photo"
+  },
+  {
+   "key": "Tide",
+   "kind": "colour card",
+   "copies": 9,
+   "text": "Values 1 to 9, one card each.",
+   "source": "photo"
+  },
+  {
+   "key": "Kelp",
+   "kind": "colour card",
+   "copies": 9,
+   "text": "Values 1 to 9, one card each.",
+   "source": "photo"
+  },
+  {
+   "key": "Sunstar",
+   "kind": "colour card",
+   "copies": 9,
+   "text": "Values 1 to 9, one card each.",
+   "source": "photo"
+  },
+  {
+   "key": "Lantern",
+   "kind": "trump card",
+   "copies": 4,
+   "text": "Values 1 to 4, one card each.",
+   "source": "photo"
+  },
+  {
+   "key": "job84",
+   "printed_order": 1,
+   "kind": "run",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win two tricks in a row.",
+   "source": "photo"
+  },
+  {
+   "key": "job78",
+   "printed_order": 2,
+   "kind": "pos",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win the first trick.",
+   "source": "photo"
+  },
+  {
+   "key": "job66",
+   "printed_order": 3,
+   "kind": "avoidv",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win no 9s.",
+   "source": "photo"
+  },
+  {
+   "key": "job18",
+   "printed_order": 4,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win the Kelp 6.",
+   "source": "photo"
+  },
+  {
+   "key": "job16",
+   "printed_order": 5,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win the Sunstar 1.",
+   "source": "photo"
+  },
+  {
+   "key": "job15",
+   "printed_order": 6,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win the Coral 3.",
+   "source": "photo"
+  },
+  {
+   "key": "job17",
+   "printed_order": 7,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win the Tide 4.",
+   "source": "photo"
+  },
+  {
+   "key": "job95",
+   "printed_order": 8,
+   "kind": "morecol",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win more Coral than Kelp cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job94",
+   "printed_order": 9,
+   "kind": "morecol",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win more Sunstar than Tide cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job53",
+   "printed_order": 10,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win the Lantern 3.",
+   "source": "photo"
+  },
+  {
+   "key": "job56",
+   "printed_order": 11,
+   "kind": "avoidsub",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    1
+   ],
+   "text": "Win no Lanterns.",
+   "source": "photo"
+  },
+  {
+   "key": "job77",
+   "printed_order": 12,
+   "kind": "pos",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    1,
+    2
+   ],
+   "text": "Win the first two tricks.",
+   "source": "photo"
+  },
+  {
+   "key": "job11",
+   "printed_order": 13,
+   "kind": "with",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    2,
+    2
+   ],
+   "text": "Win a 5 using your 7.",
+   "source": "photo"
+  },
+  {
+   "key": "job71",
+   "printed_order": 14,
+   "kind": "skip",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    2,
+    2
+   ],
+   "text": "Win none of the first three tricks.",
+   "source": "photo"
+  },
+  {
+   "key": "job67",
+   "printed_order": 15,
+   "kind": "avoidv",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    2,
+    2
+   ],
+   "text": "Win no 5s.",
+   "source": "photo"
+  },
+  {
+   "key": "job70",
+   "printed_order": 16,
+   "kind": "skip",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    1,
+    2,
+    3
+   ],
+   "text": "Win none of the first four tricks.",
+   "source": "photo"
+  },
+  {
+   "key": "job42",
+   "printed_order": 17,
+   "kind": "avoidc",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win no Coral cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job62",
+   "printed_order": 18,
+   "kind": "avoidc",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win no Sunstar cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job61",
+   "printed_order": 19,
+   "kind": "avoidc",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win no Kelp cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job22",
+   "printed_order": 20,
+   "kind": "valn",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win at least two 7s.",
+   "source": "photo"
+  },
+  {
+   "key": "job83",
+   "printed_order": 21,
+   "kind": "ntr",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win exactly two tricks.",
+   "source": "photo"
+  },
+  {
+   "key": "job32",
+   "printed_order": 22,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win the Coral 1 and the Kelp 7.",
+   "source": "photo"
+  },
+  {
+   "key": "job68",
+   "printed_order": 23,
+   "kind": "avoidv",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win no 1s.",
+   "source": "photo"
+  },
+  {
+   "key": "job4",
+   "printed_order": 24,
+   "kind": "cmp",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    2
+   ],
+   "text": "Win fewer tricks than the Captain does.",
+   "source": "photo"
+  },
+  {
+   "key": "job60",
+   "printed_order": 25,
+   "kind": "nolead",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    1,
+    1
+   ],
+   "text": "Never lead a trick with Coral or Kelp.",
+   "source": "photo"
+  },
+  {
+   "key": "job27",
+   "printed_order": 26,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    3
+   ],
+   "text": "Win the Tide 6 and the Sunstar 7.",
+   "source": "photo"
+  },
+  {
+   "key": "job30",
+   "printed_order": 27,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    3
+   ],
+   "text": "Win the Tide 5 and the Coral 8.",
+   "source": "photo"
+  },
+  {
+   "key": "job29",
+   "printed_order": 28,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    3
+   ],
+   "text": "Win the Kelp 5 and the Tide 8.",
+   "source": "photo"
+  },
+  {
+   "key": "job31",
+   "printed_order": 29,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    3
+   ],
+   "text": "Win the Coral 9 and the Sunstar 8.",
+   "source": "photo"
+  },
+  {
+   "key": "job28",
+   "printed_order": 30,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    3
+   ],
+   "text": "Win the Coral 5 and the Sunstar 6.",
+   "source": "photo"
+  },
+  {
+   "key": "job2",
+   "printed_order": 31,
+   "kind": "cmp",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    3
+   ],
+   "text": "Win fewer tricks than every other diver.",
+   "source": "photo"
+  },
+  {
+   "key": "job3",
+   "printed_order": 32,
+   "kind": "cmp",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    2,
+    3
+   ],
+   "text": "Win more tricks than the Captain does.",
+   "source": "photo"
+  },
+  {
+   "key": "job38",
+   "printed_order": 33,
+   "kind": "coln",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win at least five Coral cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job25",
+   "printed_order": 34,
+   "kind": "valn",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win exactly two 9s.",
+   "source": "photo"
+  },
+  {
+   "key": "job8",
+   "printed_order": 35,
+   "kind": "with",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win a trick by playing a 6.",
+   "source": "photo"
+  },
+  {
+   "key": "job72",
+   "printed_order": 36,
+   "kind": "skip",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win none of the first five tricks.",
+   "source": "photo"
+  },
+  {
+   "key": "job75",
+   "printed_order": 37,
+   "kind": "pos",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win the very last trick.",
+   "source": "photo"
+  },
+  {
+   "key": "job33",
+   "printed_order": 38,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win the Sunstar 9 and the Tide 7.",
+   "source": "photo"
+  },
+  {
+   "key": "job6",
+   "printed_order": 39,
+   "kind": "trick",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win a trick where every card is below 7. No Lanterns.",
+   "source": "photo"
+  },
+  {
+   "key": "job0",
+   "printed_order": 40,
+   "kind": "cmp",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win more tricks than every other diver.",
+   "source": "photo"
+  },
+  {
+   "key": "job26",
+   "printed_order": 41,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win the Tide 1, 2 and 3.",
+   "source": "photo"
+  },
+  {
+   "key": "job93",
+   "printed_order": 42,
+   "kind": "eqcol",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win a trick with equal Coral and Tide cards. At least one each.",
+   "source": "photo"
+  },
+  {
+   "key": "job92",
+   "printed_order": 43,
+   "kind": "eqcol",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    3
+   ],
+   "text": "Win a trick with equal Kelp and Sunstar cards. At least one each.",
+   "source": "photo"
+  },
+  {
+   "key": "job13",
+   "printed_order": 44,
+   "kind": "with",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    4
+   ],
+   "text": "Win a 6 using your own 6.",
+   "source": "photo"
+  },
+  {
+   "key": "job9",
+   "printed_order": 45,
+   "kind": "with",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    4
+   ],
+   "text": "Win a trick by playing a 5.",
+   "source": "photo"
+  },
+  {
+   "key": "job85",
+   "printed_order": 46,
+   "kind": "run",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    4
+   ],
+   "text": "Win three tricks in a row.",
+   "source": "photo"
+  },
+  {
+   "key": "job76",
+   "printed_order": 47,
+   "kind": "pos",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    4
+   ],
+   "text": "Win the first three tricks.",
+   "source": "photo"
+  },
+  {
+   "key": "job43",
+   "printed_order": 48,
+   "kind": "allcol",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    4
+   ],
+   "text": "Win a card of every colour. Lanterns do not count.",
+   "source": "photo"
+  },
+  {
+   "key": "job7",
+   "printed_order": 49,
+   "kind": "trick",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    4
+   ],
+   "text": "Win a trick where every card is above 5.",
+   "source": "photo"
+  },
+  {
+   "key": "job74",
+   "printed_order": 50,
+   "kind": "run",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    2,
+    2
+   ],
+   "text": "Never win two tricks in a row.",
+   "source": "photo"
+  },
+  {
+   "key": "job82",
+   "printed_order": 51,
+   "kind": "ntr",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    2,
+    2
+   ],
+   "text": "Win exactly one trick.",
+   "source": "photo"
+  },
+  {
+   "key": "job89",
+   "printed_order": 52,
+   "kind": "pred",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    2,
+    2
+   ],
+   "text": "Say how many tricks you will win. Win exactly that many.",
+   "source": "photo"
+  },
+  {
+   "key": "job57",
+   "printed_order": 53,
+   "kind": "wsub",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win the Coral 7 with a Lantern.",
+   "source": "photo"
+  },
+  {
+   "key": "job64",
+   "printed_order": 54,
+   "kind": "avoidc",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win no Sunstar and no Kelp cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job63",
+   "printed_order": 55,
+   "kind": "avoidc",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win no Coral and no Tide cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job51",
+   "printed_order": 56,
+   "kind": "subx",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win the Lantern 1 and no other Lantern.",
+   "source": "photo"
+  },
+  {
+   "key": "job58",
+   "printed_order": 57,
+   "kind": "wsub",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win the Kelp 9 with a Lantern.",
+   "source": "photo"
+  },
+  {
+   "key": "job50",
+   "printed_order": 58,
+   "kind": "subx",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win exactly one Lantern.",
+   "source": "photo"
+  },
+  {
+   "key": "job88",
+   "printed_order": 59,
+   "kind": "run",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win exactly two tricks, in a row.",
+   "source": "photo"
+  },
+  {
+   "key": "job37",
+   "printed_order": 60,
+   "kind": "coln",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win at least seven Sunstar cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job52",
+   "printed_order": 61,
+   "kind": "subx",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win the Lantern 2 and no other Lantern.",
+   "source": "photo"
+  },
+  {
+   "key": "job69",
+   "printed_order": 62,
+   "kind": "avoidv",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    3
+   ],
+   "text": "Win no 1s, 2s or 3s.",
+   "source": "photo"
+  },
+  {
+   "key": "job49",
+   "printed_order": 63,
+   "kind": "trick",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    4
+   ],
+   "text": "Win a trick that adds up to 22 or 23. No Lanterns.",
+   "source": "photo"
+  },
+  {
+   "key": "job48",
+   "printed_order": 64,
+   "kind": "trick",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    4
+   ],
+   "text": "Win a trick under 8 (3 divers), 12 (4) or 16 (5). No Lanterns.",
+   "source": "photo"
+  },
+  {
+   "key": "job47",
+   "printed_order": 65,
+   "kind": "trick",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    4
+   ],
+   "text": "Win a trick over 23 (3 divers), 28 (4) or 31 (5). No Lanterns.",
+   "source": "photo"
+  },
+  {
+   "key": "job41",
+   "printed_order": 66,
+   "kind": "coln",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    4
+   ],
+   "text": "Win exactly one Coral card.",
+   "source": "photo"
+  },
+  {
+   "key": "job87",
+   "printed_order": 67,
+   "kind": "run",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    4
+   ],
+   "text": "Win exactly three tricks, one straight after the other.",
+   "source": "photo"
+  },
+  {
+   "key": "job54",
+   "printed_order": 68,
+   "kind": "subx",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    4
+   ],
+   "text": "Win exactly two Lanterns.",
+   "source": "photo"
+  },
+  {
+   "key": "job39",
+   "printed_order": 69,
+   "kind": "coln",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    4
+   ],
+   "text": "Win exactly two Kelp cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job79",
+   "printed_order": 70,
+   "kind": "pos",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    4
+   ],
+   "text": "Win both the first and the last trick.",
+   "source": "photo"
+  },
+  {
+   "key": "job40",
+   "printed_order": 71,
+   "kind": "coln",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    4
+   ],
+   "text": "Win exactly two Tide cards.",
+   "source": "photo"
+  },
+  {
+   "key": "job24",
+   "printed_order": 72,
+   "kind": "valn",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    4
+   ],
+   "text": "Win exactly three 6s.",
+   "source": "photo"
+  },
+  {
+   "key": "job34",
+   "printed_order": 73,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    4
+   ],
+   "text": "Win the Kelp 3, the Sunstar 4 and the Sunstar 5.",
+   "source": "photo"
+  },
+  {
+   "key": "job55",
+   "printed_order": 74,
+   "kind": "subx",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    4
+   ],
+   "text": "Win exactly three Lanterns.",
+   "source": "photo"
+  },
+  {
+   "key": "job20",
+   "printed_order": 75,
+   "kind": "valn",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win at least three 5s.",
+   "source": "photo"
+  },
+  {
+   "key": "job21",
+   "printed_order": 76,
+   "kind": "valn",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win at least three 9s.",
+   "source": "photo"
+  },
+  {
+   "key": "job19",
+   "printed_order": 77,
+   "kind": "valn",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win all four 3s.",
+   "source": "photo"
+  },
+  {
+   "key": "job14",
+   "printed_order": 78,
+   "kind": "with",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win a trick by playing a 2.",
+   "source": "photo"
+  },
+  {
+   "key": "job12",
+   "printed_order": 79,
+   "kind": "with",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win an 8 using your 4.",
+   "source": "photo"
+  },
+  {
+   "key": "job10",
+   "printed_order": 80,
+   "kind": "with",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win a trick by playing a 3.",
+   "source": "photo"
+  },
+  {
+   "key": "job1",
+   "printed_order": 81,
+   "kind": "cmp",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win more tricks than all other divers together.",
+   "source": "photo"
+  },
+  {
+   "key": "job44",
+   "printed_order": 82,
+   "kind": "onecol",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win every card of at least one colour.",
+   "source": "photo"
+  },
+  {
+   "key": "job35",
+   "printed_order": 83,
+   "kind": "cards",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    4,
+    5
+   ],
+   "text": "Win the Kelp 2 in the very last trick.",
+   "source": "photo"
+  },
+  {
+   "key": "job73",
+   "printed_order": 84,
+   "kind": "none",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    3,
+    3
+   ],
+   "text": "Win no tricks at all.",
+   "source": "photo"
+  },
+  {
+   "key": "job81",
+   "printed_order": 85,
+   "kind": "pos",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    3,
+    3
+   ],
+   "text": "Win the first trick and no other trick.",
+   "source": "photo"
+  },
+  {
+   "key": "job90",
+   "printed_order": 86,
+   "kind": "pred",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    3,
+    3
+   ],
+   "text": "Pick a secret number of tricks. Win exactly that many.",
+   "source": "photo"
+  },
+  {
+   "key": "job59",
+   "printed_order": 87,
+   "kind": "nolead",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    3,
+    3
+   ],
+   "text": "Never lead a trick with Coral, Sunstar or Tide.",
+   "source": "photo"
+  },
+  {
+   "key": "job5",
+   "printed_order": 88,
+   "kind": "cmp",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    3,
+    3
+   ],
+   "text": "Win exactly as many tricks as the Captain does.",
+   "source": "photo"
+  },
+  {
+   "key": "job80",
+   "printed_order": 89,
+   "kind": "pos",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    4,
+    4
+   ],
+   "text": "Win the last trick and no other trick.",
+   "source": "photo"
+  },
+  {
+   "key": "job91",
+   "printed_order": 90,
+   "kind": "eqcol",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    4,
+    4
+   ],
+   "text": "Win equal Coral and Sunstar cards. At least one of each.",
+   "source": "photo"
+  },
+  {
+   "key": "job36",
+   "printed_order": 91,
+   "kind": "colx",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    4,
+    4
+   ],
+   "text": "Win exactly one Coral card and exactly one Kelp card.",
+   "source": "photo"
+  },
+  {
+   "key": "job86",
+   "printed_order": 92,
+   "kind": "ntr",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    3,
+    5
+   ],
+   "text": "Win exactly four tricks.",
+   "source": "photo"
+  },
+  {
+   "key": "job46",
+   "printed_order": 93,
+   "kind": "trick",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    4,
+    5
+   ],
+   "text": "Win a trick with only odd numbers (1, 3, 5, 7, 9).",
+   "source": "photo"
+  },
+  {
+   "key": "job45",
+   "printed_order": 94,
+   "kind": "trick",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    2,
+    5,
+    6
+   ],
+   "text": "Win a trick with only even numbers (2, 4, 6, 8).",
+   "source": "photo"
+  },
+  {
+   "key": "job23",
+   "printed_order": 95,
+   "kind": "valn",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    4,
+    5,
+    6
+   ],
+   "text": "Win all four 9s.",
+   "source": "photo"
+  },
+  {
+   "key": "job65",
+   "printed_order": 96,
+   "kind": "avoidv",
+   "copies": 1,
+   "difficulty_3_4_5": [
+    3,
+    3,
+    2
+   ],
+   "text": "Win no 8s and no 9s.",
+   "source": "photo"
+  }
+ ],
+ "dives": [
+  {
+   "dive": 1,
+   "difficulty": 1,
+   "rule": "no special rule"
+  },
+  {
+   "dive": 2,
+   "difficulty": 2,
+   "rule": "no special rule"
+  },
+  {
+   "dive": 3,
+   "difficulty": 3,
+   "rule": "no special rule"
+  },
+  {
+   "dive": 4,
+   "difficulty": 4,
+   "rule": "no special rule"
+  },
+  {
+   "dive": 5,
+   "difficulty": 5,
+   "rule": "no special rule"
+  },
+  {
+   "dive": 6,
+   "difficulty": 5,
+   "rule": "team picks one diver for all jobs"
+  },
+  {
+   "dive": 7,
+   "difficulty": 6,
+   "rule": "no special rule"
+  },
+  {
+   "dive": 8,
+   "difficulty": null,
+   "rule": "no jobs; nobody ever two 9s ahead of another"
+  },
+  {
+   "dive": 9,
+   "difficulty": 7,
+   "rule": "murky signals"
+  },
+  {
+   "dive": 10,
+   "difficulty": 4,
+   "rule": "Captain takes all jobs or hands them to a willing diver; if handed over, all signals before trick 1"
+  },
+  {
+   "dive": 11,
+   "difficulty": 8,
+   "rule": "two-fewer shared tokens"
+  },
+  {
+   "dive": 12,
+   "difficulty": null,
+   "rule": "no jobs; no lead of Coral or a Lantern"
+  },
+  {
+   "dive": 13,
+   "difficulty": 5,
+   "rule": "Captain takes all jobs or hands them to a willing diver; if handed over, all signals before trick 1"
+  },
+  {
+   "dive": 14,
+   "difficulty": 6,
+   "rule": "one volunteer; 3:30, or murky without clock"
+  },
+  {
+   "dive": 15,
+   "difficulty": 6,
+   "rule": "one volunteer; 3:00, or shared tokens without clock"
+  },
+  {
+   "dive": 16,
+   "difficulty": 6,
+   "rule": "one volunteer; 2:30, or no signals without clock"
+  },
+  {
+   "dive": 17,
+   "difficulty": 9,
+   "rule": "open briefing on who takes jobs"
+  },
+  {
+   "dive": 18,
+   "difficulty": 9,
+   "rule": "no special rule"
+  },
+  {
+   "dive": 19,
+   "difficulty": 9,
+   "rule": "Captain first takes the hardest job"
+  },
+  {
+   "dive": 20,
+   "difficulty": 10,
+   "rule": "unknown waters"
+  },
+  {
+   "dive": 21,
+   "difficulty": null,
+   "rule": "unknown waters; no jobs; nobody two 1s ahead"
+  },
+  {
+   "dive": 22,
+   "difficulty": 11,
+   "rule": "unknown waters"
+  },
+  {
+   "dive": 23,
+   "difficulty": null,
+   "rule": "unknown waters; no jobs; first trick's winner always has most tricks; signals from just before trick 2"
+  },
+  {
+   "dive": 24,
+   "difficulty": 12,
+   "rule": "unknown waters"
+  },
+  {
+   "dive": 25,
+   "difficulty": 12,
+   "rule": "unknown waters; Captain takes no job"
+  },
+  {
+   "dive": 26,
+   "difficulty": "10 (12 untimed)",
+   "rule": "unknown waters; two volunteers; 5:00 at 10, or no clock at 12"
+  },
+  {
+   "dive": 27,
+   "difficulty": null,
+   "rule": "unknown waters; no jobs; Sunstar 5 is the very last card played"
+  },
+  {
+   "dive": 28,
+   "difficulty": 14,
+   "rule": "open briefing on who takes jobs"
+  },
+  {
+   "dive": 29,
+   "difficulty": 15,
+   "rule": "open briefing on who takes jobs"
+  },
+  {
+   "dive": 30,
+   "difficulty": 16,
+   "rule": "open briefing on who takes jobs"
+  },
+  {
+   "dive": 31,
+   "difficulty": 17,
+   "rule": "open briefing on who takes jobs"
+  },
+  {
+   "dive": 32,
+   "difficulty": null,
+   "rule": "four fixed jobs: job73, job87, job84, job79"
+  }
+ ],
+ "after_dive_32": "start at difficulty 18, +1 per success, open briefing, attempts not counted, flare use noted",
+ "unknown": [
+  "reminder card face (both sides in the mod show the same art)",
+  "two divers: flare passing and shared token count (the two-player pages do not say)"
+ ]
+}

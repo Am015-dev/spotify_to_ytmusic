@@ -156,6 +156,7 @@ function setupEl() {
     ph ? h('div.cfghead', h('b', 'Set up the dive'), h('button.btn', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null,
     diveCfg(o),
     h('div.seg', h('span.lbl', 'Team size'), [2, 3, 4, 5].map(v => h('button.chipb' + (o.np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': o.np === v ? 'true' : 'false' }, v))),
+    o.np !== 2 ? null : h('div.seg', h('span.lbl', 'Drone sits'), [['left', 'On your left'], ['right', 'On your right']].map(v => h('button.chipb' + (o.drone === v[0] ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'drone', 'data-v': v[0], type: 'button', 'aria-pressed': o.drone === v[0] ? 'true' : 'false' }, v[1]))),
     h('div.dgrid', [0, 1, 2, 3].map(c => dinerCard(c, o))),
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   // first visit (nothing in the logbook yet): the guided dive is the big button, so a player who taps the big button learns first

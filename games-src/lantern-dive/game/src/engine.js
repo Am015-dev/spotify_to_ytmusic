@@ -6,6 +6,7 @@
 //   LD.stripView(G, seat) / LD.checkInvariants(G) / LD.text(G)
 // 2 players: a third seat, the drone "Echo", plays 14 cards laid out in a double row (face-up top, face-down underneath). The Captain flies it.
 // Cards: 0..35 colour cards (suit*9 + value-1), 36..39 Lanterns 1..4 (trumps). Seats are clockwise: seat i+1 sits to the left of seat i.
+// With two divers they choose the drone's side (o.drone): 'right' of seat 0 (clockwise 0, 1, drone) or 'left' (0, drone, 1; G.step = 2).
 (function (g) {
 'use strict';
 const LD = g.LD = g.LD || {};
@@ -298,7 +299,7 @@ const secs = m => m.timer ? m.timer.sec : 0;
 function newGame(o) {
   o = o || {};
   const hn = Math.max(2, Math.min(5, o.players | 0 || 3)), two = hn === 2, np = two ? 3 : hn;
-  const G = { v: 1, rng: ((o.seed | 0) || 1) | 0, seed: (o.seed | 0) || 1, hn, np, two, helper: two ? 2 : -1, stack: o.stack || null, att: 0, logN: 0, evN: 0, log: [], events: [], used: {}, tdeck: [], tdisc: [], timerOn: !!o.timer, nolog: !!o.nolog };
+  const G = { v: 1, step: two && o.drone === 'left' ? 2 : 1, rng: ((o.seed | 0) || 1) | 0, seed: (o.seed | 0) || 1, hn, np, two, helper: two ? 2 : -1, stack: o.stack || null, att: 0, logN: 0, evN: 0, log: [], events: [], used: {}, tdeck: [], tdisc: [], timerOn: !!o.timer, nolog: !!o.nolog };
   G.players = [];
   for (let i = 0; i < hn; i++) G.players.push({ seat: i, name: (o.names && o.names[i]) || D.names[i % 5], ai: (o.ai && o.ai[i]) || null, hand: [], stacks: null, pingUsed: 0, mem: {} });
   if (two) G.players.push({ seat: 2, name: D.helper.name, ai: null, helper: 1, hand: [], stacks: [], pingUsed: 1, mem: {} });
@@ -344,8 +345,9 @@ function applyStack(G) {
 function nextAttempt(G, o) { if (G.phase !== 'over') return G; if (G.result && G.result.free) G.free = (G.free || 0) + 1; G.events = []; startAttempt(G, o || {}); return G; }
 
 // ---------- job selection ----------
+const nxt = (G, s) => (s + (G.step || 1)) % G.np;   // the seat that plays after s
 const rem = G => G.tasks.map((t, i) => t.owner < 0 ? i : -1).filter(i => i >= 0);
-function orderFrom(G, s0, skipCap) { const o = []; for (let k = 0; k < G.np; k++) { const s = (s0 + k) % G.np; if (skipCap && s === G.cap) continue; o.push(s); } return o; }
+function orderFrom(G, s0, skipCap) { const o = []; for (let k = 0; k < G.np; k++) { const s = (s0 + k * (G.step || 1)) % G.np; if (skipCap && s === G.cap) continue; o.push(s); } return o; }
 function initAssign(G) {
   const m = G.mission, K = G.tasks.length;
   const A = G.as = { mode: m.sel, order: orderFrom(G, G.cap), i: 0, K0: K, idle: 0, stage: '', votes: {}, asked: [], vol: [], need: 0, actor: G.cap, owners: [] };
@@ -354,7 +356,7 @@ function initAssign(G) {
   if (m.sel === 'hard') { A.mode = 'hardfirst'; A.actor = G.cap; }
   if (m.sel === 'cmd') { A.mode = 'cmd'; A.stage = 'keep'; A.actor = G.cap; }
   if (m.sel === 'vote') { A.mode = 'vote'; A.actor = -1; }
-  if (m.sel === 'one' || m.sel === 'two') { A.mode = 'vol'; A.need = m.sel === 'one' ? 1 : 2; A.cands = orderFrom(G, (G.cap + 1) % G.np).filter(s => s !== G.cap && isDiver(G, s)).concat([G.cap]); A.ci = 0; A.actor = A.cands[0]; }
+  if (m.sel === 'one' || m.sel === 'two') { A.mode = 'vol'; A.need = m.sel === 'one' ? 1 : 2; A.cands = orderFrom(G, nxt(G, G.cap)).filter(s => s !== G.cap && isDiver(G, s)).concat([G.cap]); A.ci = 0; A.actor = A.cands[0]; }
   // an open briefing has no fixed order: after everybody has said what they would like, the people choose before the computer divers
   if (m.sel === 'free') { A.mode = 'free'; A.order = A.order.filter(s => isDiver(G, s) && !G.players[s].ai).concat(A.order.filter(s => !isDiver(G, s) || G.players[s].ai)); }
   if (A.mode === 'draft' || A.mode === 'free') A.actor = A.order[0];
@@ -423,7 +425,7 @@ function assignApply(G, c, m) {
   const adv = () => { A.i++; A.actor = A.order[A.i % A.order.length]; };
   switch (m.t) {
     case 'take':
-      if (A.mode === 'hardfirst') { take(G, act, m.i); A.mode = 'draft'; A.order = orderFrom(G, (G.cap + 1) % G.np); A.i = -1; if (rem(G).length) { A.i = 0; A.actor = A.order[0]; } if (A.K0 < G.np) A.pass = true; break; }
+      if (A.mode === 'hardfirst') { take(G, act, m.i); A.mode = 'draft'; A.order = orderFrom(G, nxt(G, G.cap)); A.i = -1; if (rem(G).length) { A.i = 0; A.actor = A.order[0]; } if (A.K0 < G.np) A.pass = true; break; }
       take(G, act, m.i);
       if (A.mode === 'draft') { A.idle = 0; if (rem(G).length) adv(); }
       else if (A.mode === 'free') A.idle = 0;
@@ -432,7 +434,7 @@ function assignApply(G, c, m) {
     case 'pass': lg(G, sv(G, act, 'passes', 'pass') + '.'); ev(G, { t: 'pass', seat: act }); adv(); break;
     case 'done': A.idle++; if (A.mode === 'split') { const k = A.owners.indexOf(act); A.actor = A.owners[(k + 1) % A.owners.length]; } else adv(); break;
     case 'keep': for (const t of G.tasks) t.owner = G.cap; lg(G, sv(G, G.cap, 'keeps', 'keep') + ' every job.'); break;
-    case 'offer': A.stage = 'ask'; A.cands = orderFrom(G, (G.cap + 1) % G.np).filter(s => s !== G.cap && isDiver(G, s)); A.ci = 0; A.actor = A.cands[0]; ev(G, { t: 'offer' }); break;
+    case 'offer': A.stage = 'ask'; A.cands = orderFrom(G, nxt(G, G.cap)).filter(s => s !== G.cap && isDiver(G, s)); A.ci = 0; A.actor = A.cands[0]; ev(G, { t: 'offer' }); break;
     case 'accept': for (const t of G.tasks) t.owner = act; G.offered = true; lg(G, sv(G, act, 'takes', 'take') + ' every job. All signalling happens before the first trick.'); break;
     case 'decline': A.ci++; if (A.ci >= A.cands.length) { for (const t of G.tasks) t.owner = G.cap; lg(G, 'Nobody volunteers: ' + sv(G, G.cap, 'keeps', 'keep') + ' every job.'); } else A.actor = A.cands[A.ci]; break;
     case 'vote': {
@@ -673,7 +675,7 @@ function canWin(G, H0, own, left) {
       const c = check(), r = c < 0 ? false : c > 0 ? true : go(w, [], -1);
       flip.forEach(i => { st[i] = [-2, st[i][0]]; }); S.tricks.pop(); return r;
     }
-    const s = (lead + plays.length) % np, drone = st && s === G.helper; let cards = drone ? st.map(x => x[0]).filter(x => x >= 0) : H[s].slice();
+    const s = (lead + plays.length * (G.step || 1)) % np, drone = st && s === G.helper; let cards = drone ? st.map(x => x[0]).filter(x => x >= 0) : H[s].slice();
     if (!plays.length) { if (m.m12) { cards = cards.filter(x => suit(x) !== 0 && suit(x) !== LAN); } } else { const f = cards.filter(x => suit(x) === ls); if (f.length) cards = f; }
     if (m.m27 && !(S.tricks.length === S.ntr - 1 && plays.length === np - 1)) cards = cards.filter(x => x !== SU5);
     for (const c of cards) {
@@ -726,7 +728,7 @@ function doPlay(G, s, c) {
   ev(G, { t: 'play', seat: s, c, n: T.n });
   if (G.mission.m27 && c === SU5 && !(T.n === G.ntr - 1 && T.plays.length === G.np)) { T.bad27 = 1; finish(G, false, 'Trick ' + (T.n + 1) + ': ' + G.players[s].name + ' played the Sunstar 5 too early. It must be the very last card of the dive.'); return; }
   if (T.bad) { finish(G, false, 'Trick ' + (T.n + 1) + ': ' + G.players[T.lead].name + ' had to lead with ' + cn(T.plays[0].c) + ', but no trick may be led with a Coral card or a Lantern.'); return; }
-  if (T.plays.length < G.np) { T.turn = (s + 1) % G.np; return; }
+  if (T.plays.length < G.np) { T.turn = nxt(G, s); return; }
   const w = trickWinner(T.plays, T.ls, T.cu), wc = T.plays.find(p => p.s === w).c;
   const k = { n: T.n, lead: T.lead, ls: T.ls, plays: T.plays.map(p => ({ s: p.s, c: p.c })), w, wc, cu: T.cu || '' };
   G.tricks.push(k);
@@ -854,7 +856,7 @@ function checkInvariants(G) {
   if (G.phase === 'play' && G.cap >= 0 && !G.players[G.cap].hand.length && G.tricks.length === 0) e.push('captain lost lantern 4');
   return e;
 }
-Object.assign(LD, { tries, hopeless, reminder, curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
+Object.assign(LD, { tries, hopeless, reminder, curseAt, newGame, nextAttempt, moves, apply, pending, stripView, checkInvariants, text, expire, clone, jobStatus, condBroken, suit, val, trickWinner, explainJob, explainText, ntrOf, playable, canPing, pingMoves, ctl, isDiver, diverSeats, orderFrom, nxt, conflict, splitOK, claims, noJobs, talking, canTake, needRedeal,
   validMoves: moves, performMove: (G, m, s) => apply(G, s, m), sideToAct: pending, render_game_to_text: text,
   _: { rnd, shuffle, KIND, tw, ntrOf, startPlay, finish, afterTrick, dealHands, drawTasks, holdsMission, statusAll, doPlay, playable, remVal, remSuit, wonBy, cardsWon, longestRun, startAttempt, TASKS } });
 // the status functions read S.tricks: make G answer to it

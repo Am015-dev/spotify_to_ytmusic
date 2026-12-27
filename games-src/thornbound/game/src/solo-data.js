@@ -21,8 +21,8 @@ SUIT_OF_REGION:['secrets','oaths','relics'],
 WILL:[{r:[1,2,0],a:'R',st:1},{r:[2,0,1],a:'R',st:1},{r:[0,2,1],a:'R',st:1},{r:[0,1,2],a:'R',st:0},{r:[1,0,2],a:'R',st:0},{r:[2,1,0],a:'R',st:0},
  {r:[1,2,0],a:'L',st:0},{r:[2,0,1],a:'L',st:0},{r:[0,2,1],a:'L',st:0},{r:[0,1,2],a:'L',st:1},{r:[1,0,2],a:'L',st:1},{r:[2,1,0],a:'L',st:1}],
 // Root cards: r = the Regions in order, all = 1: all Supporters to the first Region, 0: spread; back = the Region named on the back
-ROOT:[{r:[0,1,2],all:1,back:0},{r:[0,2,1],all:1,back:0},{r:[1,0,2],all:1,back:1},{r:[1,2,0],all:1,back:1},{r:[2,0,1],all:1,back:2},{r:[2,1,0],all:1,back:2},
- {r:[0,1,2],all:0,back:0},{r:[0,2,1],all:0,back:1},{r:[1,0,2],all:0,back:2},{r:[1,2,0],all:0,back:1},{r:[2,0,1],all:0,back:2},{r:[2,1,0],all:0,back:0}],
+ROOT:[{r:[0,1,2],all:1,back:0},{r:[0,2,1],all:1,back:2},{r:[1,0,2],all:1,back:0},{r:[1,2,0],all:1,back:1},{r:[2,0,1],all:1,back:2},{r:[2,1,0],all:1,back:1},
+ {r:[0,1,2],all:0,back:0},{r:[0,2,1],all:0,back:0},{r:[1,0,2],all:0,back:1},{r:[1,2,0],all:0,back:1},{r:[2,0,1],all:0,back:2},{r:[2,1,0],all:0,back:2}],
 LOC:[[1,'Clears your strongest Council and puts 2 tokens there.'],[1,'2 Lore.'],[1,'The Favour. Has it already: 1 more Influence.'],[2,''],[1,'You discard two cards from your hand or Deck top.'],[1,'All its Blooms go back on top of its Deck.']],
 FAVOUR:{nm:'More Thorns',txt:'Start of the Year: the Bramble reveals one more Thorn.'},
 THORNS:[

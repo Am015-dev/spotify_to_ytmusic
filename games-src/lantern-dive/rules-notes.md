@@ -79,7 +79,7 @@ Nothing from it is copied here. The game follows the published rules; every name
 * Lantern 4 is set aside; 14 of the other 39 cards form the drone's double row (7 face-down, 7 face-up on top); Lantern 4 is shuffled back
   into the remaining 25 and each diver gets 13.
 * The drone is a third crew member (3-diver numbers apply). The Commander (always a diver) takes jobs for it, plays its face-up cards for it
-  and decides without discussion. A face-down card turns up only after the card on top of it was played and only after a trick.
+  and decides without discussion. The two divers choose its seat (setup screen: left or right of the first diver). A face-down card turns up only after the card on top of it was played and only after a trick.
 
 ## Confirmed vs guessed
 Confirmed from the rulebook text: everything in sections Cards, A trick, Signalling (except the "only" detail), Job cards (rules of choosing,

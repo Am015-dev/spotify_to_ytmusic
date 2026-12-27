@@ -36,7 +36,7 @@
     if (o.rich) G.rich = true;
     if (o.salt) G.salt = true;
     if (o.fish || o.hill) G.mk = { b: o.hill ? 'hill' : 'coast', pos: [], coins: D.FMARKET[o.hill ? 'hill' : 'coast'].map(function () { return 0; }) };   // the fish market
-    if (o.lone) { var lv = D.LONE.LEVELS[o.lvl == null ? 1 : o.lvl]; G.lone = { mode: o.lone, lvl: D.LONE.LEVELS.indexOf(lv), start: o.start != null ? o.start : lv.start, fst: (o.first || 0) % (o.lone === 'solo' ? 1 : 2) }; }
+    if (o.lone) { var li = D.LONE.level(o.lvl), lv = D.LONE.LEVELS[li]; G.lone = { mode: o.lone, lvl: li, start: o.start != null ? o.start : lv.start, fst: (o.first || 0) % (o.lone === 'solo' ? 1 : 2) }; }
     if (o.lone) { if (o.lone === 'coop') G.team = true; } else if (o.team) G.team = true; else if (o.venus) G.venus = true;   // the Partners box: solo cards or team play
     if (G.team) G.fst = o.first || 0;   // the start player is a first partner
     G.pl = [];
@@ -695,7 +695,7 @@
           regionExtras(G, pi, m.p); lg(G, p.name + ' rules ' + provName(m.p) + ' and takes ' + pv.f + ' fish.');
           pv.f = 0; pv.up = false; return endTurn(G);
         }
-        var bonus = G.pm === pi || (pd.card != null && D.CARDS[pd.card].pm && G.lone && G.lone.mode !== 'third') ? 2 : 1, bg = m.g || pv.g;   // the Grand Governor doubles the bonus good, then passes to the right
+        var bonus = G.pm === pi || (pd.card != null && D.CARDS[pd.card].pm && G.lone) ? 2 : 1, bg = m.g || pv.g;   // the Grand Governor doubles the bonus good, then passes to the right
         if (VT.bonusChoice(G, pi, m.p).indexOf(bg) < 0 || (m.sell && (!has(p, 'clerk') || pv.ash))) throw new Error('bad bonus');
         if (pv.any) pv.g = bg;   // the marker lies there, coin side up, until taxes are collected
         if (pv.ash) bonus = 0;   // ash rain: no bonus good, so nothing to sell either

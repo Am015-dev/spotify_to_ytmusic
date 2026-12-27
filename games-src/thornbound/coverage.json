@@ -165,17 +165,17 @@
      "what": "Solo: wish cards",
      "published": 12,
      "ours": 12,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them), the rest is our even spread"
+     "state": "in",
+     "source": "PHOTO",
+     "note": "regions, arrows, steal, Supporter split and backs checked against the printed faces"
     },
     {
      "what": "Solo: plan cards",
      "published": 12,
      "ours": 12,
-     "state": "ours",
-     "source": "BOOK",
-     "note": "the faces are only partly pictured in public; every known fact is kept (kinds, arrows, steal order on half of them, 3 backs that lie), the rest is our even spread"
+     "state": "in",
+     "source": "PHOTO",
+     "note": "regions, arrows, steal, Supporter split and backs checked against the printed faces"
     },
     {
      "what": "Solo: Herald",

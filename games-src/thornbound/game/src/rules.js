@@ -220,7 +220,7 @@ const PAGES=[
  {id:'about',title:'About this version',blocks:[
   ['line','Every place, Council, faction card and Kingdom Card has the published function and numbers.'],
   ['line','The names, sentences and pictures are our own.'],
-  ['line','Our own reading, where nothing is public: a starting hand of 6 and what the trait icons mean. The Bramble\'s wish and root cards are spread evenly.'],
+  ['line','Our own reading, where nothing is public: a starting hand of 6 and what the trait icons mean.'],
   ['note','Credits for fonts, art and music are in the Menu.']]}];
 GXR.init({key:'thornbound',title:'How to play',pages:PAGES,opens:'[data-a="rules"]',drawer:'rulesd',onClose:()=>pump(),
   colors:{paper:'#fbf4df',ink:'#231a10',soft:'#55412a',line:'#d8c596',head:'#5a1626',headInk:'#fff3c4',go:'#e8c867',goInk:'#231a10',tile:'#eadcb4'}});

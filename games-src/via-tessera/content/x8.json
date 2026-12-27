@@ -1,0 +1,1037 @@
+{
+ "box": "x8",
+ "printed": {
+  "dice": 4
+ },
+ "in_source": {
+  "dice": 4,
+  "cards": 71
+ },
+ "cards": [
+  {
+   "key": "solo arch",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "solo envoy",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "Envoy: use one face-up rival card; he answers as that card says and turns it face down.",
+   "source": "photo"
+  },
+  {
+   "key": "solo regent",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Regent: one region produces, bonus good; or coins and all markers flip. Rival: points = own houses in that region (min 1); 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo settler",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Settler: new pieces (grain+tool each) or 5 coins + 1 per piece. Rival: crew die (piece or card) on pieces, 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo trader5",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Trader: 5 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "solo mason",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "solo farmer",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "food": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "solo smith",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "tool": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "solo grand regent",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Grand Regent: as Regent, bonus good twice. Rival: points = houses there (min 2); 2 on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo arch",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "solo proconsul (buy without extra)",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "cloth": 1
+   },
+   "text": "Buy 1 card without extra cost. Rival builds by the buy die.",
+   "source": "photo"
+  },
+  {
+   "key": "solo trader5",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Trader: 5 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "solo vintner",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "wine": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "solo settler",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Settler: new pieces (grain+tool each) or 5 coins + 1 per piece. Rival: crew die (piece or card) on pieces, 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo weaver",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "cloth": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "solo envoy",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Envoy: use one face-up rival card; he answers as that card says and turns it face down.",
+   "source": "photo"
+  },
+  {
+   "key": "solo arch",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "solo settler",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Settler: new pieces (grain+tool each) or 5 coins + 1 per piece. Rival: crew die (piece or card) on pieces, 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo regent",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Regent: one region produces, bonus good; or coins and all markers flip. Rival: points = own houses in that region (min 1); 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo consul",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "cloth": 1
+   },
+   "text": "Buy 1 card without extra cost. Rival builds by the buy die.",
+   "source": "photo"
+  },
+  {
+   "key": "solo trader5",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Trader: 5 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "team envoy",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "Envoy: use one face-up rival card; he answers as that card says and turns it face down.",
+   "source": "photo"
+  },
+  {
+   "key": "team trader5",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Trader: 5 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "team Magistrate (Regent or Builder)",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "rose"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "choose one of the two, the partner does the other; rival reacts to yours.",
+   "source": "photo"
+  },
+  {
+   "key": "team smith",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "tool": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "team mason",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "team arch",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "team settler",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Settler: new pieces (grain+tool each) or 5 coins + 1 per piece. Rival: crew die (piece or card) on pieces, 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "team farmer",
+   "kind": "market",
+   "deck": "I",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "food": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "team trader5",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Trader: 5 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "team weaver",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "cloth": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "team Contractor (Builder or Trader)",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "rose"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "choose one of the two, the partner does the other; rival reacts to yours.",
+   "source": "photo"
+  },
+  {
+   "key": "team proconsul",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "cloth": 1
+   },
+   "text": "Buy 1 card without extra, then partner plays 1 card alone. Rival builds by buy die, does not react to the partner card.",
+   "source": "photo"
+  },
+  {
+   "key": "team grand regent",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Grand Regent: as Regent, bonus good twice. Rival: points = houses there (min 2); 2 on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "team settler",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Settler: new pieces (grain+tool each) or 5 coins + 1 per piece. Rival: crew die (piece or card) on pieces, 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "team vintner",
+   "kind": "market",
+   "deck": "II",
+   "copies": 1,
+   "patrons": [
+    "owl"
+   ],
+   "cost": {
+    "wine": 1,
+    "brick": 1
+   },
+   "text": "Maker: own houses of one good produce. Rival: 3 points.",
+   "source": "photo"
+  },
+  {
+   "key": "team envoy",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Envoy: use one face-up rival card; he answers as that card says and turns it face down.",
+   "source": "photo"
+  },
+  {
+   "key": "team arch",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "tool": 1
+   },
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "team settler",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {
+    "food": 1
+   },
+   "text": "Settler: new pieces (grain+tool each) or 5 coins + 1 per piece. Rival: crew die (piece or card) on pieces, 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "team regent",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "Regent: one region produces, bonus good; or coins and all markers flip. Rival: points = own houses in that region (min 1); 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "team Purveyor (Trader or Regent)",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "rose"
+   ],
+   "cost": {
+    "wine": 1
+   },
+   "text": "choose one of the two, the partner does the other; rival reacts to yours.",
+   "source": "photo"
+  },
+  {
+   "key": "team proconsul",
+   "kind": "market",
+   "deck": "III",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {
+    "cloth": 1
+   },
+   "text": "as in deck II",
+   "source": "photo"
+  },
+  {
+   "key": "solo hand envoy",
+   "kind": "start",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {},
+   "text": "Envoy: use one face-up rival card; he answers as that card says and turns it face down.",
+   "source": "photo"
+  },
+  {
+   "key": "solo hand herald",
+   "kind": "start",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {},
+   "text": "Herald: cards back, coins from the 4th, 1 new piece. Rival builds for his best maker and uses the crew die.",
+   "source": "photo"
+  },
+  {
+   "key": "solo hand regent",
+   "kind": "start",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {},
+   "text": "Regent: one region produces, bonus good; or coins and all markers flip. Rival: points = own houses in that region (min 1); 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo hand grand regent",
+   "kind": "start",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {},
+   "text": "Grand Regent: as Regent, bonus good twice. Rival: points = houses there (min 2); 2 on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "solo hand trader3",
+   "kind": "start",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {},
+   "text": "Trader: 3 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "solo hand senator",
+   "kind": "start",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "hearth"
+   ],
+   "cost": {},
+   "text": "Buy up to 2 cards. Rival builds by buy die.",
+   "source": "photo"
+  },
+  {
+   "key": "solo hand arch",
+   "kind": "start",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "eagle"
+   ],
+   "cost": {},
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "rival solo grand regent",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {},
+   "text": "Grand Regent: as Regent, bonus good twice. Rival: points = houses there (min 2); 2 on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "rival solo regent",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "sickle"
+   ],
+   "cost": {},
+   "text": "Regent: one region produces, bonus good; or coins and all markers flip. Rival: points = own houses in that region (min 1); 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "rival solo senator",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {},
+   "text": "as senator",
+   "source": "photo"
+  },
+  {
+   "key": "rival solo arch",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "eagle",
+    "eagle"
+   ],
+   "cost": {},
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "rival solo trader3",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {},
+   "text": "Trader: 3 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "rival team grand regent",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "rose"
+   ],
+   "cost": {},
+   "text": "Grand Regent: as Regent, bonus good twice. Rival: points = houses there (min 2); 2 on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "rival team regent",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "sickle",
+    "sickle"
+   ],
+   "cost": {},
+   "text": "Regent: one region produces, bonus good; or coins and all markers flip. Rival: points = own houses in that region (min 1); 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "rival team praetor (buy 1 card)",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {},
+   "text": "Rival builds 1 house.",
+   "source": "photo"
+  },
+  {
+   "key": "rival team trader5",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {},
+   "text": "Trader: 5 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "rival team arch",
+   "kind": "rival hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "eagle",
+    "eagle"
+   ],
+   "cost": {},
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "partner I hand praetor (buy 1 card)",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "hearth"
+   ],
+   "cost": {},
+   "text": "Rival: 2 points.",
+   "source": "photo"
+  },
+  {
+   "key": "partner I hand herald",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {},
+   "text": "Herald: cards back, coins from the 4th, 1 new piece. Rival builds for his best maker and uses the crew die.",
+   "source": "photo"
+  },
+  {
+   "key": "partner I hand regent",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "sickle",
+    "sickle"
+   ],
+   "cost": {},
+   "text": "Regent: one region produces, bonus good; or coins and all markers flip. Rival: points = own houses in that region (min 1); 2 points on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "partner I hand arch",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "eagle",
+    "eagle"
+   ],
+   "cost": {},
+   "text": "Builder: move and build. Rival takes 1 card from the display by the card die.",
+   "source": "photo"
+  },
+  {
+   "key": "partner I hand trader3",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {},
+   "text": "Trader: 3 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "partner I hand courier (partner plays 1 card)",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "rose"
+   ],
+   "cost": {},
+   "text": "Rival reacts to the partner card.",
+   "source": "photo"
+  },
+  {
+   "key": "partner II hand herald",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "shield"
+   ],
+   "cost": {},
+   "text": "Herald: cards back, coins from the 4th, 1 new piece. Rival builds for his best maker and uses the crew die.",
+   "source": "photo"
+  },
+  {
+   "key": "partner II hand trader3",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "wing"
+   ],
+   "cost": {},
+   "text": "Trader: 3 coins, trade 2 kinds. Rival builds by the trade die and that region produces.",
+   "source": "photo"
+  },
+  {
+   "key": "partner II hand praetor (buy 1 card)",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "hearth"
+   ],
+   "cost": {},
+   "text": "Rival builds 1 house.",
+   "source": "photo"
+  },
+  {
+   "key": "partner II hand envoy",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "eagle",
+    "eagle"
+   ],
+   "cost": {},
+   "text": "Envoy: use one face-up rival card; he answers as that card says and turns it face down.",
+   "source": "photo"
+  },
+  {
+   "key": "partner II hand courier",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "rose"
+   ],
+   "cost": {},
+   "text": "Rival reacts to the partner card.",
+   "source": "photo"
+  },
+  {
+   "key": "partner II hand grand regent",
+   "kind": "team hand",
+   "deck": "-",
+   "copies": 1,
+   "patrons": [
+    "sickle",
+    "sickle"
+   ],
+   "cost": {},
+   "text": "Grand Regent: as Regent, bonus good twice. Rival: points = houses there (min 2); 2 on coins.",
+   "source": "photo"
+  },
+  {
+   "key": "crew die",
+   "kind": "die",
+   "copies": 1,
+   "faces": [
+    "ship",
+    "ship",
+    "1 card",
+    "colonist on land",
+    "colonist on land",
+    "1 card"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "card die",
+   "kind": "die",
+   "copies": 1,
+   "faces": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "trade die",
+   "kind": "die",
+   "copies": 1,
+   "faces": [
+    "food",
+    "food",
+    "brick",
+    "brick",
+    "wine",
+    "tool"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "buy die",
+   "kind": "die",
+   "copies": 1,
+   "faces": [
+    "best maker",
+    "food",
+    "brick",
+    "wine",
+    "tool",
+    "cloth"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "building order card",
+   "kind": "aid",
+   "copies": 1,
+   "text": "Rival builds: within reach, then empty city, then new region, then city name A to Z (ties by maker order: brick, food, tool, wine, cloth).",
+   "source": "photo"
+  },
+  {
+   "key": "level cards",
+   "kind": "aid",
+   "copies": 2,
+   "text": "Your start points 20 / 10 / 0 for standard / veteran / expert; rival: plain start / one house beside the capital and a piece / houses waiting at 10,20,30,40,50 points.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "The crew die face showing a 1 in a card frame is read as \"take 1 card\"; our code stores it as 1.",
+  "Printed total card count of the box not checked against the mod."
+ ]
+}

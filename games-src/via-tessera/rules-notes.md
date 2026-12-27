@@ -124,8 +124,7 @@ Networks, letters and regions were read line by line from the publisher's flat b
 
 ### Nemo, the lone rival (src/lone.js)
 Read from both rule books: his cards with their patrons, every answer, the levels, the order he builds in, the variants. Market deck I of the solo game is card for card our deck I.
-**Guessed, not public:** three faces of each die. Seen: card die 1, 2, 4; crew die cart, ship, card; Trader die wine, wine, grain; Patron die S, tools, grain. We add 3, 5, 1; the same three again; brick, tools, cloth; brick, wine, cloth.
-**Guessed:** which cards of the team decks II and III are two-in-one cards or Wardens; both team hands hold the Regent.
+**Dice and team cards** are set by the printed pieces (content/x8.json): Trader die grain, grain, brick, brick, wine, tools; deck II of every market against him has the Regent with the double bonus; team deck I has the Regent-or-Builder card; the first partner's Builder has 2 patrons and his Regent is the plain one. Crew, card and Patron dice as checked there.
 If several lines are equally short, the player may choose the piece he moves; here the first one moves. "He follows the river upstream" on Great River is not built: he prefers his first town by the eastern sea and sets a ship there.
-Computer players at Standard level win about 1 of 4 solo games, at First steps 3 of 4, at Veteran and above hardly any.
+Computer players at Standard level win about 1 of 4 solo games, at Veteran and Expert hardly any.
 

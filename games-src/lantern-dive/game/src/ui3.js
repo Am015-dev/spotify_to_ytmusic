@@ -42,11 +42,11 @@ function newGame(mode, o) {
   const gs = mode === 'tutorial' ? tutorialStack(D.first) : (o.stack || null);
   const early = mode === 'vs' && !gs && opt.kind === 'log' && opt.mission <= 5 && UI.seed == null;
   do {
-    G = LD.newGame({ players: np, seed, names, ai, mission, timer: !!opt.timer, stack: gs, boss: mode === 'descent' ? opt.boss || null : null });
+    G = LD.newGame({ players: np, seed, names, ai, mission, timer: !!opt.timer, stack: gs, drone: opt.drone, boss: mode === 'descent' ? opt.boss || null : null });
   } while (early && G.tasks.some(t => FAST_JOBS.includes(t.id)) && ++tries < 20 && (seed = (seed + 7919) | 0, true));   // the first dives of a quick game deal other jobs than those a single early trick can lose
   if (mode !== 'tutorial') G.share = 1;   // the computer crew passes (when the rules let it) so every human diver holds a job: the crew does not carry you
   G.noProg = mode === 'tutorial' || (mission.kind !== 'log' && mission.kind !== 'deep');
-  resetUI(mode, { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null, kind: opt.kind, mission: opt.mission, d: opt.d, cmt: opt.cmt, deep: opt.deep, job: opt.job, timer: !!opt.timer });
+  resetUI(mode, { np, level: opt.level, lv: (opt.lv || DEF.lv).slice(), seats: chefs ? chefs.slice(1) : null, kind: opt.kind, mission: opt.mission, d: opt.d, cmt: opt.cmt, deep: opt.deep, job: opt.job, timer: !!opt.timer, drone: opt.drone });
   UI.news = [];
   UI.coach = { level: mode === 'tutorial' || !UI.prefs.hints ? 'off' : 'light', seen: {}, keep: false };
   UI.said = {}; UI.dlg = null; try { drawDlg(); } catch (e) { }

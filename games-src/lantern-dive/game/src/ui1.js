@@ -17,7 +17,7 @@ const suitOf = D.suitOf, valOf = D.valOf;
 const $ = s => /^#[\w-]+$/.test(s) ? document.getElementById(s.slice(1)) : document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const DEF = { np: 4, level: 'normal', lv: ['hard', 'normal', 'normal', 'easy'], seats: [0, 1, 2], mission: 1, kind: 'log', d: 7, cmt: 'normal', deep: 18, job: 1, timer: false };
+const DEF = { np: 4, level: 'normal', lv: ['hard', 'normal', 'normal', 'easy'], seats: [0, 1, 2], mission: 1, kind: 'log', d: 7, cmt: 'normal', deep: 18, job: 1, timer: false, drone: 'right' };
 const YOU = 4;     // diver portrait index of "you"
 // tiny element builder: h('div.cls#id', {attr:..}, ...kids)
 function h(sel, at) {
@@ -65,7 +65,7 @@ function jobSt(i) { if (!G) return 0; if (UI.holdJobs && UI.holdJobs.has(i)) ret
 function tricksWon() { const a = new Array(G.np).fill(0); for (const k of G.tricks) a[k.w]++; if (UI.fz && UI.fz.winner != null && a[UI.fz.winner] > 0) a[UI.fz.winner]--; return a; }
 // the cards a seat has shown with the ping and not yet played
 function shownBy(s) { return G.pings.filter(p => p.seat === s && !G.pl[p.c]); }
-function seatsClockwise(from) { const o = []; for (let k = 1; k < G.np; k++) o.push((from + k) % G.np); return o; }
+function seatsClockwise(from) { const o = []; for (let k = 1; k < G.np; k++) o.push((from + k * (G.step || 1)) % G.np); return o; }
 function myMoves() { const v = viewSeat(); return v >= 0 && G ? LD.moves(G, v) : []; }
 function mvKey(m) { return m ? m.t + ':' + (m.c != null ? m.c : '') + ':' + (m.i != null ? m.i : '') + ':' + (m.n != null ? m.n : '') + ':' + (m.f != null ? m.f : '') + ':' + (m.on != null ? m.on : '') + ':' + (m.dir || '') + ':' + (m.k || '') : ''; }
 function canAct() { const v = viewSeat(); return !!G && v >= 0 && !UI.busy && !UI.cards.length && !UI.fz && !isOver() && !(NET.on && NET.role === 'client' && !NET.hostPeer); }

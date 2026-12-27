@@ -30,7 +30,7 @@ const BXP = (() => {
   const team = () => ({ np: 6, team: true, fst: 0 });
   const seats = D.START_COINS.length;
   const coopHands = () => L.hand(coop(), 0).concat(L.hand(coop(), 1));
-  const special = () => [L.GOV].concat([...new Set(coopHands())].filter(id => D.START_HAND.indexOf(id) < 0 && id !== D.DUO && id !== D.COURIER));
+  const special = () => [L.GOV].concat([...new Set(coopHands())].filter(id => D.START_HAND.indexOf(id) < 0 && L.HIS.concat(L.HIS2).indexOf(id) < 0 && id !== D.DUO && id !== D.COURIER));
   const tiles = (box, blue) => T('f', Object.keys(D.TILES).filter(k => D.TILES[k].box === box && D.TILES[k].blue === blue));
   const maps = (...ids) => ({ k: 'm', l: 'Maps', ids: T('m', ids) });
   const volc = () => flat(Object.keys(D.MAPS.volcano.VOLC).map(r => seq(4).map(() => 'vr:' + r))).concat(D.VOLC_NEUTRAL.map((t, i) => 'vn:' + i));

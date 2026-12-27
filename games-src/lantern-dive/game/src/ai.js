@@ -97,7 +97,7 @@ function sampleHands(V, B, rng) {
 // ---------- a simulation state shaped like G (so the real rules run unchanged) ----------
 function simBase(V) {
   const W = {
-    v: 1, boss: V.boss || null, np: V.np, hn: V.hn, two: V.two, helper: V.helper, mission: V.mission, comm: V.comm, cap: V.cap, ntr: V.ntr, nolog: true, phase: 'play', att: V.att, logN: 0, evN: 0, log: [], events: [], pool: 0,
+    v: 1, step: V.step, boss: V.boss || null, np: V.np, hn: V.hn, two: V.two, helper: V.helper, mission: V.mission, comm: V.comm, cap: V.cap, ntr: V.ntr, nolog: true, phase: 'play', att: V.att, logN: 0, evN: 0, log: [], events: [], pool: 0,
     pl: V.pl.slice(), tricks: V.tricks.slice(), pings: V.pings, firstW: V.firstW, lastCard: V.lastCard, offered: V.offered, result: null, rng: 1, seed: 1,
     tasks: V.tasks.map(t => ({ id: t.id, owner: t.owner, pn: t.pn, st: 0 })),
     players: V.players.map(p => ({ seat: p.seat, helper: p.helper, hand: [], stacks: null })), trick: null
@@ -186,14 +186,14 @@ function ruleU(W, T, w, cur, last) {
   }
   if (m.m27) {   // the Sunstar 5 must be the very last card: its owner sits last in the final trick, so the next diver wins the one before
     const S5 = 3 * 9 + 4, own = W.players.findIndex(p => (p.helper ? p.stacks.some(st => st[0] === S5 || st[1] === S5) : p.hand.includes(S5)));
-    if (own >= 0) { if (T.n === W.ntr - 2) u += w === (own + 1) % np ? 30 : -30; const mine = cur.find(p => p.s === own); if (mine && suit(mine.c) === 3 && T.ls !== 3 && T.plays.length) u -= 2; if (!last && w !== own && suit(cur[0].c) === 3) u -= 1; }
+    if (own >= 0) { if (T.n === W.ntr - 2) u += w === LD.nxt(W, own) ? 30 : -30; const mine = cur.find(p => p.s === own); if (mine && suit(mine.c) === 3 && T.ls !== 3 && T.plays.length) u -= 2; if (!last && w !== own && suit(cur[0].c) === 3) u -= 1; }
   }
   return u;
 }
 function trickU(W, s, c, ori) {
   const T = W.trick, np = W.np; const cur = T.plays.map(p => ({ s: p.s, c: p.c })); cur.push({ s, c }); const ls = T.plays.length ? T.ls : suit(c);
-  let turn = (s + 1) % np; const added = [c];
-  while (cur.length < np) { const lc = lowestLegal(W, turn, ls, cur); if (lc < 0) return -99; cur.push({ s: turn, c: lc }); added.push(lc); turn = (turn + 1) % np; }
+  let turn = LD.nxt(W, s); const added = [c];
+  while (cur.length < np) { const lc = lowestLegal(W, turn, ls, cur); if (lc < 0) return -99; cur.push({ s: turn, c: lc }); added.push(lc); turn = LD.nxt(W, turn); }
   const w = LD.trickWinner(cur, ls, T.cu), wc = cur.find(p => p.s === w).c;
   const k = { n: T.n, lead: T.lead, ls, plays: cur, w, wc };
   const before = W.tasks.map((t, i) => soft(W, i));
@@ -281,7 +281,7 @@ function rate(V, me, ti, level, actor) {
   const key = stable(V, me) + '|' + ti + '|' + actor + '|' + level; if (RC.has(key)) return RC.get(key);
   if (RC.size > 4000) RC.clear();
   const mine = fit(V, me, ti, actor, K, null);
-  const others = LD.orderFrom(V, (actor + 1) % V.np).filter(s => s !== actor && !V.players[s].helper).slice(0, 2);
+  const others = LD.orderFrom(V, LD.nxt(V, actor)).filter(s => s !== actor && !V.players[s].helper).slice(0, 2);
   let oth = 0; for (const s of others) oth += fit(V, me, ti, s, Math.max(2, K >> 1), null); oth /= Math.max(1, others.length);
   const r = { mine, oth }; RC.set(key, r); return r;
 }
@@ -338,7 +338,7 @@ function rateAll(V, me, level, asOwner) {
   const lv = lvl(level), K = Math.max(2, Math.round(lv.K * .8));
   const wl = worlds(V, me, K, 77).W; let ok = 0, ok2 = 0, n = 0;
   for (const W0 of wl) {
-    for (const who of [me, V.cap === me ? (me + 1) % V.np : V.cap]) {
+    for (const who of [me, V.cap === me ? LD.nxt(V, me) : V.cap]) {
       const W = cloneW(W0); W.tasks.forEach(t => { t.owner = who; }); W.phase = 'play'; W.trick = { n: 0, lead: V.cap, turn: V.cap, plays: [], ls: -1, cu: LD.curseAt(W, 0) }; W.tricks = []; W.pl = new Array(40).fill(0); roll(W);
       if (who === me) { ok += W.result && W.result.ok ? 1 : 0; n++; } else ok2 += W.result && W.result.ok ? 1 : 0;
     }
