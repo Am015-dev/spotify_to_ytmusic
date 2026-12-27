@@ -1,9 +1,9 @@
-/* My cauldron at the fair in 3D (?look=3d, loaded by look3d.js; fair3d.js and chips3d.js come before it in the same file).
+/* My cauldron at the fair in 3D (the normal look, loaded by look3d.js; fair3d.js and chips3d.js come before it in the same file).
    It only looks. It reads G through the same helpers as the painted cauldron (ui7.js) and takes its place: pxDirty -> POT3D.sync, pxEvent -> POT3D.event,
    potTap -> POT3D.at. No rule, no save and no seeded number is touched (its own dice are Math.random, never G.rng).
    What the picture says: the brew stands as high, boils as hard and is as red as the white chips count (white sum / limit), and one rivet of the front rim
    glows for every white point. The cream discs are the spaces ahead, the big one with the ring is what Stop pays now. The camera never moves. */
-(function () { 'use strict';
+(function () { 'use strict'; if (window.GXL3 && !GXL3.may()) return;
 var T = THREE, C3 = window.C3, Mold = C3.Mold, KP = KIT.GEO.pts, $1 = function (s) { return document.querySelector(s); };
 var ELEV = 60 * Math.PI / 180, FOV = 18, TILT = 10 * Math.PI / 180, POOLR = 5.36, RIMR = 6.25, LOW = -.66, HIGH = -.02, STUDS = 9, FF = 'Nunito,Trebuchet MS,Segoe UI,sans-serif';
 var P3 = window.POT3D = { on: false }, S = null, opening = false, failed = false;      // S = everything of the running scene; null = nothing is held
@@ -76,7 +76,7 @@ function build(img) {
   var cv = document.createElement('canvas'); cv.id = 'c3d'; cv.setAttribute('aria-hidden', 'true'); $1('#bd').insertBefore(cv, $1('#bd').firstChild);
   S = { cv: cv, img: img, chips: new Map(), anims: [], bits: [], fly: {}, d: 0, dNow: 0, lvl: LOW, seat: -1, hour: -1, hourT: 1, hop: 0, squash: 0, last: 0, kick: 0, ready: false };
   var R = S.r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.outputColorSpace = T.SRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false;
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (S && S.cv === cv) { failed = true; shut(); } });
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (S && S.cv === cv) { if (window.GXL3) GXL3.lost(); failed = true; shut(); } });
   var sc = S.scene = new T.Scene(), cam = S.cam = new T.PerspectiveCamera(FOV, 1, 5, 220); cam.rotation.x = -ELEV; cam.updateMatrixWorld(); S.right = new T.Vector3(1, 0, 0); S.up = new T.Vector3(0, Math.cos(ELEV), -Math.sin(ELEV)); S.away = new T.Vector3(0, 0, -1); S.to = new T.Vector3(0, Math.sin(ELEV), Math.cos(ELEV));
   S.hemi = new T.HemisphereLight('#fff', '#888', 1.5); S.sun = new T.DirectionalLight('#fff', 2); S.sun.position.set(-14, 26, 12); S.sun.castShadow = true; Object.assign(S.sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 70 }); S.sun.shadow.mapSize.set(2048, 2048); S.sun.shadow.radius = 4; S.sun.shadow.bias = -.004; S.sun.shadow.normalBias = .14; sc.add(S.hemi, S.sun);
   S.pot = new T.Group(); S.pot.add(potMesh()); S.brew = new T.Group(); S.pot.add(S.brew); sc.add(S.pot); S.soup = brewMesh(); S.brew.add(S.soup, socketsMesh());
@@ -191,13 +191,13 @@ function step3(now) {
 function draw3() { if (S && S.ready) S.r.render(S.scene, S.cam); }
 function loop() { if (!S) return; S.raf = requestAnimationFrame(loop); var now = performance.now(); try { if (!G || !UI.started) { shut(); return; } if (document.hidden || !S.ready) return;
     var acting = now < (S.busy || 0) || S.party || G.phase === 'over' && UI.overShown && !S.fest && !still() || S.anims.length || S.bits.length > 14 || S.hand.visible || BF.pulling; if (UI.rsOpen && !acting) return; if (!acting && (still() || now - S.last < 30)) return;   // nothing happens: 30 pictures a second for the simmering, none at all with reduced motion
-    var gap = now - S.last; if (gapWatch(gap, acting)) lay(true); step3(now); draw3(); } catch (e) { console.warn('3D pot off:', e); failed = true; shut(); } }
+    var gap = now - S.last; if (gapWatch(gap, acting)) lay(true); step3(now); draw3(); if (window.GXL3) GXL3.frame(); } catch (e) { console.warn('3D pot off:', e); failed = true; shut(); } }
 /* a phone that cannot keep up gets fewer pixels, once: from 2 to 1.5 */
 function gapWatch(gap, acting) { if (S.slow || !acting || gap > 400 || gfxPref() === 'high') return false; S.gapN = (S.gapN || 0) + 1; S.gapS = (S.gapS || 0) + gap; if (S.gapN < 90) return false; var m = S.gapS / S.gapN; S.gapN = S.gapS = 0; return m > 30 ? S.slow = true : false; }
 
 // ---------- open and leave
 function open3() { if (opening || failed) return; opening = true; var img = {}, ids = Object.keys(KIT.ART).filter(function (k) { return /^(chip-|ruby|droplet|rat$|puff|splash|bubble)/.test(k); }), one = function (k, u) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { img[k] = i; ok(); }; i.onerror = no; i.src = u; }); };
-  Promise.all(ids.map(function (k) { return one(k, KIT.ART[k]); }).concat(one('pot', C3.POT_ART), document.fonts ? document.fonts.ready : 0)).then(function () { opening = false; if (!G || !UI.started || S) return; build(img); P3.on = true; document.documentElement.classList.add('l3d'); S.busy = performance.now() + 1500; sync(); loop(); }).catch(function (e) { opening = false; failed = true; console.warn('3D pot off:', e); shut(); }); }
+  Promise.all(ids.map(function (k) { return one(k, KIT.ART[k]); }).concat(one('pot', C3.POT_ART), document.fonts ? document.fonts.ready : 0)).then(function () { opening = false; if (!G || !UI.started || S) return; build(img); P3.on = true; document.documentElement.classList.add('l3d'); S.busy = performance.now() + 1500; sync(); loop(); if (window.GXL3) GXL3.run(function () { failed = true; shut(); }, function () { return !!(S && (S.anims.length || S.next || (typeof BF !== 'undefined' && BF.pulling))); }); }).catch(function (e) { opening = false; failed = true; console.warn('3D pot off:', e); shut(); }); }
 function drop3(root) { root.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); [].concat(o.material || []).forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); }); }); }
 function shut() { var s = S; S = null; P3.on = false; document.documentElement.classList.remove('l3d', 'l3-morn', 'l3-eve', 'l3-night'); if (s) { cancelAnimationFrame(s.raf); try { drop3(s.scene); C3.chipsShut(); if (s.sun) s.sun.dispose(); s.r.dispose(); s.r.forceContextLoss(); } catch (e) { } s.cv.remove(); } if (typeof PX !== 'undefined' && PX.on) { PX.seat = -1; pxDirty(); } }
 addEventListener('pagehide', function (e) { if (!e.persisted) shut(); }); addEventListener('resize', function () { if (S) setTimeout(function () { if (S && S.ready) lay(); }, 60); });
