@@ -1,6 +1,6 @@
 # Builds cauldron-fair.html (one self-contained file) and x.js (all our scripts joined, for node --check).
 # All paths are repo-relative (this file lives in games-src/cauldron-fair/).
-import re, os, sys, json, base64, io
+import re, os, sys, json, base64, io, hashlib
 D = os.path.dirname(os.path.abspath(__file__))
 SP = os.path.abspath(os.path.join(D, '..'))   # games-src
 def rd(p): return open(p, encoding='utf-8').read()
@@ -54,6 +54,13 @@ px = rd(os.path.join(D, 'vendor', 'pixi.min.js')).replace('//# sourceMappingURL=
 ptag = '<script type="text/plain" id="pixi-src" src="pixi.min.js"></script>'
 assert ptag in body
 body = body.replace(ptag, '<script type="text/plain" id="pixi-src">\n' + px + '\n</script>')
+# ?look=3d: three + the 3D files + the owner's cauldron painting go into games/cauldron-fair/models/pot3d.js, fetched only on demand (src/look3d.js)
+from PIL import Image
+_b = io.BytesIO(); Image.open(os.path.join(ART, 'cauldron.png')).convert('RGBA').save(_b, 'WEBP', quality=84, method=6)
+three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); three = '!' + three[three.index('),') + 2:]   # without its console note, as in the other games
+look = '\n;\n'.join([three, rd(os.path.join(S, 'fair3d.js')), 'C3.POT_ART = "data:image/webp;base64,' + base64.b64encode(_b.getvalue()).decode('ascii') + '"', rd(os.path.join(S, 'chips3d.js')), rd(os.path.join(S, 'pot3d.js'))])
+M3 = os.path.join(D, '..', '..', 'games', 'cauldron-fair', 'models'); open(os.path.join(M3, 'pot3d.js'), 'w', encoding='utf-8').write(look)
+body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'look3d.js')).replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]) + '</script>\n</body>', 1)
 out = h + body
 open(os.path.join(D, 'cauldron-fair.html'), 'w', encoding='utf-8').write(out)
 js = '\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S))
