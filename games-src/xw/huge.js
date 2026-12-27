@@ -3,10 +3,13 @@
 // Two ship cards (frigates): each section is a ship of its own (aft:1 on the rear one) with its cards, damage and action; energy lies on the rear card.
 // Sources: epic regulations (300 points, 2 to 5 epic points, 6 x 3 ft, set-up, obstacles in pairs), the huge-ship rows of EXPANSION-RULES.md and a public list of the damage decks.
 // OURS, because not public: base size, template lengths and angles, arcs of the guns, where a crippled section stops
-// Decks and dial energy are the printed ones (content/*.json). No Trader cruiser deck is printed anywhere we could read: that ship is off offer (pilot trader1 is hid)
+// Decks and dial energy are the printed ones (content/*.json). The Trader cruiser deck: card list and copies from a shop list and a fan list (content/x20.json)
 Object.assign(SLOTN,{Cg:'Cargo',Hp:'Hardpoint',Tm:'Team'});
 const mateOf=s=>s.mate?ship(s.mate):null,bodyOf=s=>s.body?ship(s.body):s,foreOf=s=>s.aft||s.body?mateOf(s):s,sects=s=>[foreOf(s),mateOf(foreOf(s))].filter(x=>x&&!x.body);// the cards of a huge ship: one or two
-const tank=s=>sects(s).find(x=>SHIPS[x.type].energy)||foreOf(s),cap=s=>SHIPS[tank(s).type].energy;
+const store=s=>sects(s).find(x=>SHIPS[x.type].energy)||foreOf(s);
+// energy limit: the ship card plus the number on a title (ecap); tokens above the limit go back
+const cap=s=>SHIPS[store(s).type].energy+sects(s).reduce((n,x)=>n+x.ups.reduce((a,u)=>a+(!u.gone&&!u.cov&&UPGRADES[u.id].ecap||0),0),0);
+const tank=s=>{const t=store(s);if(t.en>cap(s))t.en=cap(s);return t};
 const hup=(s,id)=>sects(s).find(x=>up(x,id)&&!x.crip),mid=s=>{const f=foreOf(s);return sub(f,mul(fwd(f.h),HGAP/2))};
 function joinUp(f){const a=mateOf(f);if(!a)return;const p=sub(f,mul(fwd(f.h),HGAP));Object.assign(a,{x:p.x,y:p.y,h:f.h,moved:f.moved});showBody(f)}
 function showBody(f){const a=mateOf(f);if(a&&a.body){a.hull=Math.max(1,f.hull-hullDmg(f));a.sh=f.sh;a.shMax=f.shMax}}// the rear target shows what is left of the whole ship
@@ -15,7 +18,7 @@ function hugePass(d,src,o,fn,k){const b=ship(d.body);o.hs=b.hs='a';return fn(b,(
 // ---- building the fleet ----
 on('squads',()=>{for(const s of G.ships.slice()){const T=SHIPS[s.type];if(!T.huge||T.aft)continue;s.huge=1;let a=T.two&&G.ships.find(x=>x.side===s.side&&x.type===T.two&&!x.mate);if(!a){addShip(s.side,{p:T.two||s.type+'_a',u:[]});a=G.ships[G.ships.length-1];a.own=s.own}
   a.huge=1;a.mate=s.id;s.mate=a.id;if(T.two)a.aft=1;else{a.body=s.id;a.token=true;a.ups=[]}showBody(s)}
-  for(const s of G.ships)if(s.huge&&!s.body){if(SHIPS[s.type].energy)s.en=SHIPS[s.type].energy;for(const u of s.ups)if(UPGRADES[u.id].en)u.en=UPGRADES[u.id].en}});// epic set-up: every card starts full
+  for(const s of G.ships)if(s.huge&&!s.body){if(SHIPS[s.type].energy)s.en=cap(s);for(const u of s.ups)if(UPGRADES[u.id].en)u.en=UPGRADES[u.id].en}});// epic set-up: every card starts full
 function epicSpots(){const F=G.ships.filter(s=>s.huge&&!s.aft&&!s.body);for(const side of [0,1]){const up1=side===0,h=up1?Math.PI/2:-Math.PI/2,hs=F.filter(s=>s.side===side),used=[];
     hs.forEach((s,i)=>{const x=MATX*(i+1)/(hs.length+1);Object.assign(s,{x,y:up1?HGAP+41:MAT-HGAP-41,h});joinUp(s);used.push([x-46,x+46])});
     const rest=G.ships.filter(s=>s.side===side&&!s.huge&&!s.docked),need=rest.reduce((t,s)=>t+B(s)+16,0),w=Math.min(MATX-60,Math.max(need+used.length*100,900));let x=(MATX-w)/2;const gap=Math.max(6,(w-need-used.length*92)/Math.max(1,rest.length));
@@ -63,7 +66,7 @@ on('acts',(s,o)=>{if(!s.huge||s.crip)return;const me=!isHuman(s.side),done=a=>(s
   if(onBar(s,'RV')&&!done('RV')&&!hx(s,'hplant')&&t.en&&sects(s).some(x=>!x.crip&&x.sh<x.shMax))o.push({a:'RV',l:'Recover',d:`Spend all ${t.en} energy of the ship: as many shields come back.`,ai:me&&sects(s).reduce((n,x)=>n+x.shMax-x.sh,0)>=Math.min(2,t.en)});
   if(onBar(s,'RI')&&!done('RI')&&!(hx(s,'hproj')&&t.en<3))o.push({a:'RI',l:'Reinforce',d:'One section gets 1 more evade against every attack this round.',opts:[0,1].map(i=>{const x=i?mateOf(foreOf(s)):foreOf(s);return {l:i?'Reinforce the stern':'Reinforce the bow',q:x.id,p:{x:x.x,y:x.y,h:x.h}}}),ai:me?(th=>th[0]+th[1]?+(th[1]>th[0]):null)([foreOf(s),mateOf(foreOf(s))].map(x=>enemiesOf(s).filter(e=>threatTo(e,e,x,x)>0).length)):null});
   if(onBar(s,'JS')&&!done('JS')&&!hx(s,'hnojam')){const r=hup(s,'t_longjam')?3:2,l=enemiesOf(s).filter(e=>!e.huge&&e.stress<2&&within(e,s,r));if(l.length)o.push({a:'JS',l:'Jam',d:`An enemy at range 1-${r} is filled up to 2 stress tokens.`,targets:l.map(e=>e.id),ai:me?l.sort((a,b)=>primary(b)-primary(a))[0].id:null})}});
-ACTS.RV=(s,x,rec,k)=>{const t=tank(s);if(!t.en)return false;rec();hkEach('recover',s);const all=t.en;let n=Math.min(all,hx(s,'hcowl')?2:99);const part=hup(s,'u_chief6'),l=()=>sects(s).filter(x=>!x.crip&&x.sh<x.shMax);let used=0;while(used<n&&l().length){const x=l().sort((a,b)=>(b.shMax-b.sh)-(a.shMax-a.sh))[0];x.sh++;used++;fx('shield',{id:x.id,n:0})}t.en=part?all-used:0;mark('recover');lg(s.side,`${sname(s)} turns energy into ${used} shield${used===1?'':'s'}.`);showBody(foreOf(s));hkSeq('recovered',k,s,all-used);return true};
+ACTS.RV=(s,x,rec,k)=>{const t=tank(s);if(!t.en)return false;rec();hkEach('recover',s);const all=t.en;let n=Math.min(all,hx(s,'hcowl')?2:99);const part=hup(s,'u_chief6'),l=()=>sects(s).filter(x=>!x.crip&&x.sh<x.shMax);let used=0;while(used<n&&l().length){const x=l().sort((a,b)=>(b.shMax-b.sh)-(a.shMax-a.sh))[0];x.sh++;used++;fx('shield',{id:x.id,n:0})}t.en=part?all-used:0;if(hup(s,'t_eel')){addEnergy(s,3);mark('eel')}mark('recover');lg(s.side,`${sname(s)} turns energy into ${used} shield${used===1?'':'s'}.`);showBody(foreOf(s));hkSeq('recovered',k,s,all-used);return true};
 ACTS.RI=(s,i,rec,k)=>{const x=i?mateOf(foreOf(s)):foreOf(s);if(i!==0&&i!==1)return false;rec();x.reinf=1;mark('reinforce');lg(s.side,`${sname(s)} reinforces its ${i?'stern':'bow'}.`);fx('token',{id:x.id,k2:'evade'});k();return true};
 ACTS.JS=(s,id,rec,k)=>{const t=ship(id);if(!t)return false;rec();jamHuge(s,t,()=>hkSeq('hugeJammed',k,s,t));return true};
 on('defRolled',(s,d,A,k)=>{if(d.reinf){const n=hkFold('reinforce',1,d);for(let i=0;i<n;i++)A.def.push('evade');mark('reinforced');lg(d.side,`${sname(d)} is reinforced: ${n} evade.`)}k()});on('cleanup',s=>{s.reinf=0;if(s.huge)s.evade=0});
@@ -92,9 +95,9 @@ Object.assign(DAMAGE,{
   h_pod:HD('hpod','Bridge in Panic','A friendly small or large ship takes 1 stress token. Then the enemy may stress another one. Then flip this card facedown.'),h_eng:HD('hengine','Engine Damage','Speed plus your engine damage cards is 5 or more: no action.'),
   h_proj:HD('hproj','Weak Projector','You cannot reinforce unless you have 3 energy.'),h_grid:HD('hgrid','Grid Overload','All energy of the rear section is lost. Then flip this card facedown.'),
   h_bridge:HD('hbridge','Bridge Hit','One crew card and one team card cannot be used. 3 energy: flip this card facedown.',{en:3}),h_thrust:HD('hopen','Stuck Thrusters','Everybody sees your maneuver as soon as you choose it. 1 energy: roll 1 attack die; on a hit or crit, flip this card facedown.')});
-// each deck: card and printed number of copies, 10 cards. crewq takes a team card only, crewqb (brood) crew or team. trader: OURS, kept for tests only (off offer)
+// each deck: card and printed number of copies, 10 cards. crewq takes a team card only, crewqb (brood) crew or team.
 const HDECK={};{const D={oxen:{f:'cast stab2 direct4 deck2 drive',a:'pod2 eng3 proj cowl leak3'},longf:{f:'comms deck crewq scope drive track gun2 direct2'},longa:{a:'deck grid2 crewq leak2 spine2 plant proj'},
-  marf:{f:'deck direct2 plant proj leak2 drive track gun'},mara:{a:'bridge comms deck crewq thrust2 scope spine2 gun'},brood:{f:'crewqb comms scope2 drive deckb2 clamp3',a:'stab2 off leak2 proj cowl clamp3'},trader:{f:'deck2 scope2 drive2 cargo2 crewqb2',a:'dish2 stab2 proj2 cowl2 leak2 cargo2 off2'}};
+  marf:{f:'deck direct2 plant proj leak2 drive track gun'},mara:{a:'bridge comms deck crewq thrust2 scope spine2 gun'},brood:{f:'crewqb comms scope2 drive deckb2 clamp3',a:'stab2 off leak2 proj cowl clamp3'},trader:{f:'deck2 scope2 drive2 cargo2 crewqb2',a:'dish stab2 proj cowl leak2 cargo2 off'}};
   for(const k in D){HDECK[k]={};for(const q in D[k])HDECK[k][q]=D[k][q].split(' ').flatMap(c=>{const [,n,x]=c.match(/^(\D+)(\d*)$/);return Array(+x||1).fill(n)}).join(' ')}}
 function hugeCard(d){const q=d.aft?'a':d.hs||'f',id=d.id+q;G.hd=G.hd||{};const alt=hkFold('hugeDeck',q,d);if(!G.hd[id]||!G.hd[id].length)G.hd[id]=shuffle(HDECK[d.type][alt].split(' ').map(c=>'h_'+c));return G.hd[id].pop()}
 const COVER=x=>{x.up=false};
@@ -115,7 +118,7 @@ on('save',d=>{if(!d.huge||d.body)return false;const m=mateOf(d);if(m&&!m.body&&m
 on('destroyed',d=>{if(!d.huge||d.body)return;const m=mateOf(d);if(m&&m.alive)hugeGone(m)});
 function hugeGone(m){m.alive=false;for(const o of G.ships){if(o.tl===m.id)o.tl=null;if(o.tl2===m.id)o.tl2=null}fx('boom',{id:m.id})}
 function hugeLost(s,t){for(const x of sects(s))x.crip=1;destroy(s,t)}
-TOKW.push(s=>!s.huge?'':s.body?`stern of ${foreOf(s).name}`+(s.reinf?', reinforced: 1 more evade':''):[SHIPS[s.type].energy?`energy ${s.en} of ${cap(s)}`:'',s.crip?'crippled: cannot fight or be targeted':'',s.reinf?'reinforced: 1 more evade':''].filter(Boolean).join(', '));
+TOKW.push(s=>!s.huge?'':s.body?`stern of ${foreOf(s).name}`+(s.reinf?', reinforced: 1 more evade':''):[SHIPS[s.type].energy?`energy ${tank(s).en} of ${cap(s)}`:'',s.crip?'crippled: cannot fight or be targeted':'',s.reinf?'reinforced: 1 more evade':''].filter(Boolean).join(', '));
 // a blast that reaches both sections of a huge ship hits one, the opponent's pick: always the section with less left
 const oneSection=t=>alive().filter(o=>{const m=o.huge&&mateOf(o);if(!m||!m.alive||m.crip)return !o.crip;if(o.crip)return false;const near=x=>polyPointDist(t,corners(x,80))-BOMB_R<=RANGE;if(!near(o)||!near(m))return true;const a=remaining(o),b=remaining(m);return a<b||a===b&&!o.aft&&!o.body});
 // ---- the computer's helm ----

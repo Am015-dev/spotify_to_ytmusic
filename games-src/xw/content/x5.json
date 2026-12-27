@@ -122,5 +122,13 @@
   "energy": 4,
   "source": "photo"
  },
- "unknown": []
+ "unknown": [],
+ "title_energy_limit": {
+  "values": {
+   "t_bright": 2,
+   "t_gale": 1,
+   "t_longjam": 0
+  },
+  "source": "card database; one title also photo of the card"
+ }
 }

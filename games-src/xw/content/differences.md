@@ -17,6 +17,8 @@
 - marf primary range: ours 1-3 | printed 2-4
 
 ## Cards
+- t_eel: ours gained the 3 energy before the recover | printed after it
+- u_quarter: ours trader and longf | printed any huge ship of the third faction only
 - vessane (pilot): ours "when you are dealt a faceup card, draw 3 and keep one" | printed "when your attack deals a faceup card, draw 3, choose which to deal" (same words as varn)
 - u_sovereign, u_crimelord, u_blackg: ours 1 crew slot | printed takes 2 crew slots
 - u_loosef: ours 1 missile slot | printed takes 2 missile slots
@@ -26,6 +28,10 @@
 - t_havoc: ours any salvaged mech | printed only unique salvaged mechs
 - protogun (condition): ours shield +1 and strip | printed also: after its primary attack, a friendly ship at range 1-2 carrying u_director may lock the defender
 
+## Trader cruiser
+- dial energy: ours 3/2/1/0 | printed straight 3/2/2/1, bank 2/1 (fixed); deck: ours two of each | printed fore 2 each of five kinds, aft dish 1, stab 2, proj 1, cowl 1, leak 2, cargo 2, off 1 (fixed)
+- title energy limit: ours ignored | printed Lantern +2, Gale +1, Open Gates +1, Quiet Threat +2, Trade Queen +1, Crooked Tusk +2, Hungry Eel -1 (fixed; frigate titles carry no number)
+
 ## Printed face differs, ours probably follows a later correction (confirm before changing)
 - u_sovereign: printed change any friendly die after the roll; ours name the face before the roll
 - brink: printed always on; ours once per game
@@ -34,11 +40,11 @@
 
 ## Checked, no difference
 - Base damage deck (33) and second core damage deck (33): kinds, copies, effects
-- Dials and stats of all small and large ships that have a picture (no picture: cradle, harbinger, stinger, whisper, fortress, ferry, raptor, bulldog, brute; trader cruiser)
+- Dials and stats of all small and large ships that have a picture (no picture: cradle, harbinger, stinger, whisper, fortress, ferry, raptor, bulldog, brute)
 - Scow turret, Bulldog wide arc, raptor one Free Compact captain: confirmed (were marked as ours)
 - About 300 pilot and upgrade cards read (cost, skill, effect): only the lines above differ
 - Envoy shuttle stats and dial; conditions debt, pinned, omen, faith, rattled, scrambled
 
 ## Not checked
 - Harpoon, cruise, jamming beam, linked battery and a few other cards without a readable picture; conditions mimic, shadowed, barb
-- Core booklet mission sheets (no scan found); trader cruiser damage deck and dial
+- Core booklet mission sheets (no scan found)

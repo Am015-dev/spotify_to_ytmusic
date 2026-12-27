@@ -165,8 +165,10 @@ html #modal .dlg.start .launchbar .na-play{font-size:26px!important}
 @media (max-height:620px){#bfdial .dface{gap:3px;padding:4px}#bfdial .dwin{padding:4px 6px}#bfbar{padding-top:6px;padding-bottom:calc(6px + var(--sab,0px));gap:4px}}
 
 /* the goal card: the painted frame keeps its corners at every size */
-#bfban:has([data-keep]){background:none;border:24px solid transparent;border-image:url(media/ui-panel-c.webp) 100 fill/24px stretch;border-radius:0;padding:4px 8px 8px;box-shadow:none}
+#bfban:has([data-keep]){background:#0b0920;border:24px solid transparent;border-image:url(media/ui-panel-c.webp) 100 fill/24px stretch;border-radius:0;padding:4px 8px 8px;box-shadow:none}
 #bfban:has([data-keep]){top:50%}
+/* opening card: ship name labels are hidden while it is open */
+html:has(#bfban:not([hidden]) .na-goal) #tags{visibility:hidden}
 
 /* wide screens: the two player mats beside the board */
 #bfside[hidden]{display:none}

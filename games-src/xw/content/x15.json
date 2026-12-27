@@ -136,5 +136,13 @@
  "unknown": [
   "both picture sets use the same scan; several faces there are retyped by the mod maker (viewport card, clamp, guns offline)",
   "ship card (hull, shields, energy, points) not found"
- ]
+ ],
+ "title_energy_limit": {
+  "values": {
+   "t_dirge": 0,
+   "t_gates": 1,
+   "t_quiet": 2
+  },
+  "source": "card database; one title also photo of the card"
+ }
 }

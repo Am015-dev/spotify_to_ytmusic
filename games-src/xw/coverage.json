@@ -1257,11 +1257,11 @@
         },
         {
           "what": "Damage decks of this huge ship",
-          "published": "not public",
-          "ours": "all cards",
-          "state": "ours",
+          "published": 20,
+          "ours": 20,
+          "state": "in",
           "source": "LIST",
-          "note": "names and effects from a second public list; the copies of each card are not public: two of each"
+          "note": "card faces and copies read from photos; huge-test.js decks"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -1933,11 +1933,11 @@
         },
         {
           "what": "Damage decks of this huge ship",
-          "published": "not public",
-          "ours": "all cards",
-          "state": "ours",
+          "published": 20,
+          "ours": 20,
+          "state": "in",
           "source": "LIST",
-          "note": "names and effects from a second public list; the copies of each card are not public: two of each"
+          "note": "card faces and copies read from photos; huge-test.js decks"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -2597,11 +2597,11 @@
         },
         {
           "what": "Damage decks of this huge ship",
-          "published": "not public",
-          "ours": "all cards",
-          "state": "ours",
+          "published": 20,
+          "ours": 20,
+          "state": "in",
           "source": "LIST",
-          "note": "names and effects from a second public list; the copies of each card are not public: two of each"
+          "note": "card faces and copies read from photos; huge-test.js decks"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",
@@ -3260,11 +3260,11 @@
         },
         {
           "what": "Damage decks of this huge ship",
-          "published": "not public",
-          "ours": "all cards",
-          "state": "ours",
+          "published": 20,
+          "ours": 20,
+          "state": "in",
           "source": "LIST",
-          "note": "names and effects from a second public list; the copies of each card are not public: two of each"
+          "note": "card list and copies: shop list and fan list; huge-test.js decks"
         },
         {
           "what": "Tokens, templates and mission sheets of the box",

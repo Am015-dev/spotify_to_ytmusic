@@ -1,4 +1,4 @@
-// ---------- the ships and cards of the five big-ship boxes (rules in huge.js). Numbers as printed (content/*.json); OURS: gun arcs; the Trader cruiser is off offer ----------
+// ---------- the ships and cards of the five big-ship boxes (rules in huge.js). Numbers as printed (content/*.json); OURS: gun arcs ----------
 // energy per speed, straight and bank printed apart; null = the dial has no such maneuver
 const hugeDial=(S,B)=>[1,2,3,4].flatMap(s=>[-1,0,1].flatMap(d=>{const e=d?B[s-1]:S[s-1];return e==null?[]:[{s,t:d?'B':'S',d,c:'w',hg:1,e}]}));
 const LONGDIAL=hugeDial([null,3,2,1],[3,2]),MARDIAL=hugeDial([3,3,2,2],[3,2]);
@@ -10,7 +10,7 @@ Object.assign(SHIPS,{
   marf:HUGE({n:'Marauder frigate, bow',model:'marf',ex:'x11',fac:1,two:'mara',atk:4,prim:[2,4],gun:'F',hull:8,sh:6,ep:3,acts:['RV','RI'],dial:MARDIAL}),
   mara:HUGE({n:'Marauder frigate, stern',model:'mara',ex:'x11',fac:1,aft:1,hull:8,sh:4,energy:6,ep:0,acts:['TL','CO'],dial:MARDIAL}),
   brood:HUGE({n:'Brood carrier',model:'brood',ex:'x15',fac:1,hull:9,sh:5,energy:4,ep:2,acts:['CO','RV','RI','TL'],dial:hugeDial([3,2,1,1],[2,1])}),
-  trader:HUGE({n:'Trader cruiser',model:'trader',ex:'x20',fac:2,hull:10,sh:4,energy:4,ep:2,acts:['JS','RV','RI','TL']})});
+  trader:HUGE({n:'Trader cruiser',model:'trader',ex:'x20',fac:2,hull:10,sh:4,energy:4,ep:2,acts:['JS','RV','RI','TL'],dial:hugeDial([3,2,2,1],[2,1])})});
 for(const k of ['oxen','brood','trader'])SHIPS[k+'_a']=HUGE({n:SHIPS[k].n+', stern',model:k+'_a',ex:SHIPS[k].ex,fac:SHIPS[k].fac,hull:SHIPS[k].hull,sh:SHIPS[k].sh,ep:0,acts:[]});
 addBox('x5',{oxcrew:{n:'Ox transport',ship:'oxen',ps:3,pts:30,u:['C','C','Cg','Cg','Cg']},oxen_a:{n:'Ox stern',ship:'oxen_a',ps:3,pts:0,u:[],hid:1}},{
   u_comms5:{n:'Rally Beacon',slot:'Cg',pts:4,huge:1,t:'1 energy: a friendly ship at range 1-3 loses all stress tokens and takes 1 focus token.'},
@@ -26,8 +26,8 @@ addBox('x5',{oxcrew:{n:'Ox transport',ship:'oxen',ps:3,pts:30,u:['C','C','Cg','C
   u_backgen:{n:'Backup Generator',slot:'Cg',pts:3,huge:1,lim:1,t:'At the end of the round, you may spend 1 energy to recover 1 shield.'},
   u_haze:{n:'Haze Emitter',slot:'Cg',pts:3,huge:1,lim:1,t:'When this ship obstructs an attack, the defender rolls 3 more defense dice instead of 1.'},
   u_booster5:{n:'Jam Amplifier',slot:'Cg',pts:4,huge:1,lim:1,t:'After you jam an enemy, you may give 1 stress token to an unstressed enemy at range 1 of it.'},
-  t_bright:{n:'Kind Lantern',slot:'Ti',pts:5,ship:'oxen',huge:1,uniq:1,t:'Reinforcing the bow gives 2 evades instead of 1.'},
-  t_gale:{n:'Winter Gale',slot:'Ti',pts:4,ship:'oxen',huge:1,uniq:1,t:'At the end of the round, if you have 1 energy or none, gain 1 energy.'},
+  t_bright:{n:'Kind Lantern',slot:'Ti',pts:5,ship:'oxen',huge:1,uniq:1,t:'Reinforcing the bow gives 2 evades instead of 1. Energy limit +2.',ecap:2},
+  t_gale:{n:'Winter Gale',slot:'Ti',pts:4,ship:'oxen',huge:1,uniq:1,t:'At the end of the round, if you have 1 energy or none, gain 1 energy. Energy limit +1.',ecap:1},
   t_longjam:{n:'Loud Whistle',slot:'Ti',pts:2,ship:'oxen',huge:1,uniq:1,t:'Your jam action reaches range 1-3.'},
   m_retro:{n:'War Refit',slot:'Mo',pts:10,ship:'oxen',huge:1,t:'+2 hull, +1 shield.',onAdd:s=>{s.hull+=2;s.sh++;s.shMax++}}});
 addBox('x6',{longbow:{n:'Longbow bow',ship:'longf',ps:4,pts:50,u:['C','Hp','Hp','Tm','Tm','Cg'],ab:'longf',t:'When attacking with your primary weapon, you may spend 1 energy to roll 1 more die.'},longst:{n:'Longbow stern',ship:'longa',ps:4,pts:40,u:['C','Hp','Tm','Cg']}},{
@@ -63,14 +63,14 @@ addBox('x15',{broodc:{n:'Brood carrier',ship:'brood',ps:2,pts:40,u:['C','C','Hp'
   u_corsair:{n:'Smooth Helmsman',slot:'C',pts:3,huge:1,fac:1,uniq:1,t:'Action: fly a white straight 1.'},
   u_volatile:{n:'Volatile Cargo',slot:'Cg',pts:4,huge:1,t:'After you defend, you may discard this card: every other ship at range 1 rolls 2 attack dice and suffers the result.'},
   t_dirge:{n:'Dirge of Night',slot:'Ti',pts:4,ship:'brood',huge:1,uniq:1,t:'Ships you launch have pilot skill 8 until the end of the round.'},
-  t_gates:{n:'Open Gates',slot:'Ti',pts:2,ship:'brood',huge:1,uniq:1,t:'You may launch up to 4 ships at once.'},
-  t_quiet:{n:'Quiet Threat',slot:'Ti',pts:6,ship:'brood',huge:1,uniq:1,t:'Once a round, after you lock a ship, you may remove 1 focus token, evade token or lock from it.'}});
-addBox('x20',{trader1:{n:'Trader cruiser',ship:'trader',ps:1,pts:35,u:['C','C','Hp','Tm','Cg','Cg','Cg'],hid:1},trader_a:{n:'Trader stern',ship:'trader_a',ps:1,pts:0,u:[],hid:1}},{
+  t_gates:{n:'Open Gates',slot:'Ti',pts:2,ship:'brood',huge:1,uniq:1,t:'You may launch up to 4 ships at once. Energy limit +1.',ecap:1},
+  t_quiet:{n:'Quiet Threat',slot:'Ti',pts:6,ship:'brood',huge:1,uniq:1,t:'Once a round, after you lock a ship, you may remove 1 focus token, evade token or lock from it. Energy limit +2.',ecap:2}});
+addBox('x20',{trader1:{n:'Trader cruiser',ship:'trader',ps:1,pts:35,u:['C','C','Hp','Tm','Cg','Cg','Cg']},trader_a:{n:'Trader stern',ship:'trader_a',ps:1,pts:0,u:[],hid:1}},{
   u_heavyt:{n:'Heavy Laser Turret',slot:'Hp',pts:5,ship:'trader',huge:1,en:2,t:'Attack (2 energy): attack 4, range 2-3, in any direction.',wpn:WPN(4,[2,3],{cost:2,arc:'T'})},
-  u_quarter:{n:'Quartermaster',slot:'C',pts:2,huge:1,ships:['trader','longf'],uniq:1,t:'At the end of the round, you may spend 1 energy to swap one of your crew or team cards for another that costs as much or less.'},
-  t_queen:{n:'Trade Queen',slot:'Ti',pts:2,ship:'trader',huge:1,uniq:1,addSlots:['C','Tm'],rm1:'Cg',t:'You gain a crew slot and a team slot and lose a cargo slot.'},
-  t_tusk:{n:'Crooked Tusk',slot:'Ti',pts:5,ship:'trader',huge:1,uniq:1,t:'When defending with a reinforced section, you may add 1 more evade. Then it is no longer reinforced.'},
-  t_eel:{n:'Hungry Eel',slot:'Ti',pts:1,ship:'trader',huge:1,uniq:1,t:'When you take a recover action, gain 3 energy first.'},
+  u_quarter:{n:'Quartermaster',slot:'C',pts:2,huge:1,fac:2,uniq:1,t:'At the end of the round, you may spend 1 energy to swap one of your crew or team cards for another that costs as much or less.'},
+  t_queen:{n:'Trade Queen',slot:'Ti',pts:2,ship:'trader',huge:1,uniq:1,addSlots:['C','Tm'],rm1:'Cg',t:'You gain a crew slot and a team slot and lose a cargo slot. Energy limit +1.',ecap:1},
+  t_tusk:{n:'Crooked Tusk',slot:'Ti',pts:5,ship:'trader',huge:1,uniq:1,t:'When defending with a reinforced section, you may add 1 more evade. Then it is no longer reinforced. Energy limit +2.',ecap:2},
+  t_eel:{n:'Hungry Eel',slot:'Ti',pts:1,ship:'trader',huge:1,uniq:1,t:'After you take a recover action, gain 3 energy. Energy limit -1.',ecap:-1},
   u_quick20:{n:'Hidden Magazine',slot:'Cg',pts:3,huge:1,lim:1,t:'When attacking, you may discard this card to roll 2 more attack dice.'},
   u_container:{n:'Loose Container',slot:'Cg',pts:2,huge:1,ships:['trader','oxen'],lim:1,t:'At the end of the Activation phase, you may discard this card to leave a container beside you. It is an obstacle like a debris cloud.'},
   u_aimteam:{n:'Marksman Crew',slot:'Tm',pts:1,huge:1,t:'When attacking, you may change 1 hit to a crit.'}});
@@ -102,7 +102,7 @@ ACTS.KS=(s,x,rec,k)=>{rec();mark('corsair');hugeMove(foreOf(s),{s:1,t:'S',d:0,c:
 on('acted',(s,a,was,k)=>{const c=s.huge&&s.alive&&hup(s,'m_autom');if(!c||once(c,'autom')||a==='RV'||a==='RI'||!tank(s).en)return k();const l=actionsFor(s).concat(sects(s).filter(x=>x!==s).flatMap(x=>actionsFor(x))).filter(x=>x.a==='RI'||x.a==='RV'&&tank(s).en>1);if(!l.length)return k();
   const o=l.flatMap(x=>x.opts?x.opts.map((y,i)=>({l:y.l,go:()=>ACTS.RI(foreOf(s),i,()=>{},k)})):[{l:'Recover',go:()=>ACTS.RV(s,0,()=>{},k)}]),go=x=>{setOnce(c,'autom');tank(s).en--;mark('autom');x.go()};if(isHuman(s.side))return ask(s.side,'autom','Practised Drills','Spend 1 energy for one more action?',o.map((x,i)=>({k:''+i,l:x.l})).concat([{k:'-',l:'No'}]),a=>a==='-'?k():go(o[+a]));inDanger(foreOf(s))?go(o.find(x=>/bow/.test(x.l))||o[0]):k()});
 on('hugeJammed',(s,t,k)=>{if(!hup(s,'u_booster5'))return k();const l=alive().filter(o=>o.side===t.side&&o!==t&&!o.huge&&!o.stress&&within(o,t,1));if(!l.length)return k();const go=o=>{if(!o)return k();mark('booster5');lg(s.side,`The jamming spreads to ${sname(o)}: 1 stress.`);addStress(o);flushStress(k)};if(isHuman(s.side))return askShip(s.side,'booster5','Jam Amplifier','Which ship next to it gets 1 stress token?',l.map(o=>o.id),'Nobody',go);go(l[0])});
-on('recover',s=>{if(hup(s,'t_eel')){addEnergy(s,3);mark('eel')}const c=hup(s,'u_repairc'),t=tank(s),x=c&&sects(s).find(x=>x.dmg.some(d=>!d.up));if(x&&t.en>1){t.en--;x.dmg.splice(x.dmg.findIndex(d=>!d.up),1);mark('repairc');lg(s.side,`${sname(x)}'s mech clears 1 damage card.`)}});
+on('recover',s=>{const c=hup(s,'u_repairc'),t=tank(s),x=c&&sects(s).find(x=>x.dmg.some(d=>!d.up));if(x&&t.en>1){t.en--;x.dmg.splice(x.dmg.findIndex(d=>!d.up),1);mark('repairc');lg(s.side,`${sname(x)}'s mech clears 1 damage card.`)}});
 on('recovered',(s,left,k)=>{if(hup(s,'t_tire')){const x=sects(s).filter(x=>!x.crip&&x.sh<x.shMax).sort((a,b)=>a.sh-b.sh)[0];if(x){x.sh++;mark('tire');fx('shield',{id:x.id,n:0});lg(s.side,`${sname(x)} gets 1 more shield.`)}}k()});
 on('acted',(s,a,was,k)=>{const o=a==='CO'&&s.huge&&up(s,'t_harbour')&&!once(s,'harbour');if(!o)return k();setOnce(s,'harbour');const l=(typeof cmdTargets==='function'?cmdTargets(s,isHuman(s.side)?0:1):[]);if(!l.length)return k();const go=t=>{if(!t)return k();mark('harbour');lg(s.side,`${sname(s)} commands ${sname(t)} as well.`);offerFree(t,x=>x.a!=='CO','command',`${t.name}: free action`,`${s.name} lets ${t.name} take 1 free action.`,()=>k())};if(isHuman(s.side))return askShip(s.side,'harbour','Blue Harbour','Which second ship may act?',l.map(o=>o.id),'Nobody',go);go(l[0])});
 on('locked',(s,t,k)=>{const o=s.huge&&hup(s,'t_quiet');if(!o||once(o,'quiet'))return k();const l=[t.focus>0&&'focus',t.evade>0&&'evade',t.tl&&'lock'].filter(Boolean);if(!l.length)return k();const go=x=>{if(x!=='-'){setOnce(o,'quiet');x==='lock'?(t.tl=t.tl2||null,t.tl2=null):t[x]--;mark('quiet');lg(s.side,`${sname(t)} loses ${x==='lock'?'its lock':x==='focus'?'a focus token':'an evade token'}.`)}k()};if(isHuman(s.side))return ask(s.side,'quiet','Quiet Threat',`What does ${t.name} lose?`,l.map(x=>({k:x,l:{focus:'A focus token',evade:'An evade token',lock:'Its target lock'}[x]})).concat([{k:'-',l:'Nothing'}]),go);go(l[0])});

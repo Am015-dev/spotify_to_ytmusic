@@ -2,11 +2,157 @@
  "box": "x20",
  "name": "Large ship: trader cruiser",
  "printed": 20,
- "in_source": 0,
- "cards": [],
+ "in_source": 20,
+ "cards": [
+  {
+   "key": "h_deck",
+   "name": "Open Deck",
+   "deck": "trader fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "One of your upgrade cards cannot be used. 2 energy: flip this card facedown.",
+   "source": "list"
+  },
+  {
+   "key": "h_scope",
+   "name": "Blurred Scopes",
+   "deck": "trader fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "You cannot lock ships. Action: roll 1 attack die; on a hit or crit, flip this card facedown.",
+   "source": "list"
+  },
+  {
+   "key": "h_drive",
+   "name": "Drive Power Lost",
+   "deck": "trader fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "You must spend 1 energy to take an action.",
+   "source": "list"
+  },
+  {
+   "key": "h_cargo",
+   "name": "Lost Cargo",
+   "deck": "trader fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "Discard 1 cargo card: a container drifts beside you. Without one, suffer 1 damage. Then flip this card facedown.",
+   "source": "list"
+  },
+  {
+   "key": "h_crewq",
+   "name": "Air Leak",
+   "deck": "trader fore",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "Discard 1 crew or team card. Then flip this card facedown.",
+   "source": "list"
+  },
+  {
+   "key": "h_dish",
+   "name": "Broken Dish",
+   "deck": "trader aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot jam. Action: flip this card facedown.",
+   "source": "list"
+  },
+  {
+   "key": "h_stab",
+   "name": "Worn Stabilizers",
+   "deck": "trader aft",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "After a bank maneuver you suffer 1 damage. Action: roll 1 attack die; on a hit, flip this card facedown.",
+   "source": "list"
+  },
+  {
+   "key": "h_proj",
+   "name": "Weak Projector",
+   "deck": "trader aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot reinforce unless you have 3 energy.",
+   "source": "list"
+  },
+  {
+   "key": "h_cowl",
+   "name": "Cracked Cowling",
+   "deck": "trader aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "Recover gives back at most 2 shields and still costs all energy.",
+   "source": "list"
+  },
+  {
+   "key": "h_leak",
+   "name": "Energy Leak",
+   "deck": "trader aft",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "You gain 1 energy less after every maneuver.",
+   "source": "list"
+  },
+  {
+   "key": "h_cargo",
+   "name": "Lost Cargo",
+   "deck": "trader aft",
+   "kind": "damage, Ship",
+   "copies": 2,
+   "text": "Discard 1 cargo card: a container drifts beside you. Without one, suffer 1 damage. Then flip this card facedown.",
+   "source": "list"
+  },
+  {
+   "key": "h_off",
+   "name": "Guns Offline",
+   "deck": "trader aft",
+   "kind": "damage, Ship",
+   "copies": 1,
+   "text": "You cannot attack. Action: flip this card facedown.",
+   "source": "list"
+  }
+ ],
+ "dial_energy_by_speed": {
+  "note": "energy gained per maneuver; straight and bank are printed separately; all maneuvers white",
+  "values": {
+   "1": {
+    "straight": 3,
+    "bank": 2
+   },
+   "2": {
+    "straight": 2,
+    "bank": 1
+   },
+   "3": {
+    "straight": 2
+   },
+   "4": {
+    "straight": 1
+   }
+  },
+  "source": "card database"
+ },
+ "ship": {
+  "key": "trader",
+  "skill": 1,
+  "points": 35,
+  "hull": 10,
+  "shields": 4,
+  "energy": 4,
+  "actions": "recover, reinforce, lock, jam",
+  "slots": "crew, crew, hardpoint, team, cargo x3",
+  "source": "photo"
+ },
  "unknown": [
-  "damage deck fore and aft: in no mod searched",
-  "dial energy: in no mod searched",
-  "ship card: in no mod searched"
- ]
+  "effect text of the damage cards: not read from a photo of this deck; taken as the same-named cards of the other huge-ship decks and the public list"
+ ],
+ "title_energy_limit": {
+  "values": {
+   "t_queen": 1,
+   "t_tusk": 2,
+   "t_eel": -1
+  },
+  "source": "card database; one title also photo of the card"
+ }
 }
