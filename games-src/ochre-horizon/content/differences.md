@@ -1,18 +1,29 @@
-# Ochre Horizon: ours against the printed pieces (workshop mod: map table, pictures, goal texts)
+# Ochre Horizon: ours against the printed pieces (workshop mods: card faces, board pictures, map table; publisher rule sheets for the four newest maps)
 
 ## Differences
-- map d (north sea), bottom row, spaces 4 and 5: ours steel, titanium | printed titanium, steel (mod table and board picture agree).
-- goal store3 on the board of map c (wide plain): ours 3 of each resource | mod text and tile picture say 2 of each. The tile is the goals box one: check the map's own rule sheet before changing.
-- goal moons3 on the board of map e: ours 3 outposts | mod text and tile picture say 4. Same caution.
+| key | ours was | printed | now |
+|---|---|---|---|
+| map d (north sea), bottom row, spaces 4 and 5 | steel, titanium | titanium, steel | fixed (earlier round) |
+| hf5 company | 48 credits | 45 credits, and its 3 for its own card | 45 + "Start: gain 3 credits" (same 48 in hand) |
+
+## Settled
+- Goal store3 (wide plain): 3 of each resource is right (publisher rule sheet of that map; two sellers say the same). The mod's "2 of each" is the goals-box tile.
+- Goal moons3: 3 outposts is right (publisher rule sheet and page of that map). The mod's 4 is the goals-box tile.
 
 ## Agrees
-- Maps base, a, b, e, f: every space, ocean, volcano and bonus. Maps c and d: all other spaces.
-- 11 outpost tiles: steps, settler bonus, gain on settling.
-- Goal numbers of the other maps and of the goals box; prize meanings.
-- Card samples: 8 council cards (t02 t04 t05 t06 t09 t12 t15 t16), 8 outpost box cards (k15 k16 k17 k20 k21 k22 k26 k30). Deck sizes of boxes x3 to x6 fit.
+- Base box: 208 projects (three of them in their first printing), 12 companies and the simple start.
+- x1: 64 projects, 9 starting cards, 10 companies. x3: 49 projects, 5 companies. x4: 35 starting cards, 7 projects, 5 companies.
+- x5: 49 projects, 5 companies, 11 outpost tiles. x6: 16 projects, 5 companies, 36 events (both parties and effect). x7: 25 starting cards, 24 projects, 5 companies.
+- x11: the six rival boards and its sister track, space by space; the 16 bonus cards and 46 companies of a fan summary (two points below).
+- Maps base, a to f (every space); goals and prizes of all maps and of the goals box.
 
-## Not looked at
-- The other card faces (base 208 are checked against a public list by data/compare.js), lone rival boards (no picture seen in the mod), the wide plain's standard project tile (only the ordinary six-project tile found).
+## No picture or no second source (left as they are)
+- x1: e64 to e73, eo10, eo11 (newest cards, in no mod; public card list only).
+- eo07: the card says "pay and perform 2 standard projects"; our "lose 10 if you cannot pay the second" is not on the card face.
+- x11 company l38: ours one extra project a generation, two from the 9th; a fan summary (not the printed card) says three from the 9th.
+- x11 company l06: the fan summary describes 10 credits laid on the card at set-up; its wording is too short to decide against the list.
+- x11 bonus cards the fan summary does not have: list only.
+- Wide plain: its own standard project tile is in the box (rule sheet) but no source shows its face. We use the ordinary six.
 
 ## Ours, not printed (a player can start these)
 - Journey / campaign stops with our story, cast and goals (journey*.js), "First game" staged in 4 stages.

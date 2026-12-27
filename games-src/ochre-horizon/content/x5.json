@@ -1,264 +1,67 @@
-{
- "box": "x5",
- "printed": "11 outpost tiles, 49 cards",
- "in_source": "11 tiles read; 8 cards sampled",
- "cards": [
-  {
-   "key": "power",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "energy",
-   "steps": [
-    0,
-    2,
-    3,
-    5,
-    7,
-    10,
-    13
-   ],
-   "settler_bonus": "3 energy",
-   "on_settling": "1 energy production",
-   "source": "photo"
-  },
-  {
-   "key": "steel",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "steel",
-   "steps": [
-    1,
-    2,
-    3,
-    4,
-    6,
-    8,
-    10
-   ],
-   "settler_bonus": "2 steel",
-   "on_settling": "1 steel production",
-   "source": "photo"
-  },
-  {
-   "key": "microbe",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "microbes",
-   "steps": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    4,
-    5
-   ],
-   "settler_bonus": "1 microbe",
-   "on_settling": "3 microbes",
-   "source": "photo"
-  },
-  {
-   "key": "sea",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "production",
-   "steps": [
-    "mc",
-    "mc",
-    "energy",
-    "energy",
-    "plant",
-    "plant",
-    "plant"
-   ],
-   "settler_bonus": "1 credit",
-   "on_settling": "place an ocean",
-   "source": "photo"
-  },
-  {
-   "key": "plant",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "plants",
-   "steps": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "settler_bonus": "1 plant",
-   "on_settling": "1 plant production",
-   "source": "photo"
-  },
-  {
-   "key": "heat",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "heat",
-   "steps": [
-    2,
-    3,
-    4,
-    6,
-    8,
-    10,
-    13
-   ],
-   "settler_bonus": "2 heat",
-   "on_settling": "1 heat production",
-   "source": "photo"
-  },
-  {
-   "key": "credit",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "credits",
-   "steps": [
-    1,
-    2,
-    4,
-    7,
-    10,
-    13,
-    17
-   ],
-   "settler_bonus": "2 credits",
-   "on_settling": "2 credit production",
-   "source": "photo"
-  },
-  {
-   "key": "animal",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "animals",
-   "steps": [
-    0,
-    1,
-    1,
-    2,
-    2,
-    3,
-    3
-   ],
-   "settler_bonus": "draw 1",
-   "on_settling": "1 animal",
-   "source": "photo"
-  },
-  {
-   "key": "cards",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "cards",
-   "steps": [
-    0,
-    1,
-    2,
-    2,
-    3,
-    3,
-    4
-   ],
-   "settler_bonus": "draw 1 then discard 1",
-   "on_settling": "draw 2",
-   "source": "photo"
-  },
-  {
-   "key": "floater",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "floaters",
-   "steps": [
-    0,
-    1,
-    1,
-    2,
-    3,
-    3,
-    4
-   ],
-   "settler_bonus": "1 floater",
-   "on_settling": "3 floaters",
-   "source": "photo"
-  },
-  {
-   "key": "ti",
-   "kind": "outpost tile",
-   "copies": 1,
-   "trade": "titanium",
-   "steps": [
-    0,
-    1,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "settler_bonus": "1 titanium",
-   "on_settling": "3 titanium",
-   "source": "photo"
-  },
-  {
-   "key": "k15",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "k16",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "k17",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "k20",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "k21",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "k22",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "k26",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  },
-  {
-   "key": "k30",
-   "kind": "card",
-   "copies": 1,
-   "text": "checked against its printed face: agrees",
-   "source": "photo"
-  }
- ],
- "unknown": [
-  "41 cards of the box not compared with pictures"
- ]
-}
+{"box":"x5","printed":"49 cards, 5 corps","in_source":"mods, card faces","unknown":["41 cards of the box not compared with pictures"],"cards":[
+{"key":"power","kind":"outpost tile","copies":1,"trade":"energy","steps":[0,2,3,5,7,10,13],"settler_bonus":"3 energy","on_settling":"1 energy production","source":"photo"},
+{"key":"steel","kind":"outpost tile","copies":1,"trade":"steel","steps":[1,2,3,4,6,8,10],"settler_bonus":"2 steel","on_settling":"1 steel production","source":"photo"},
+{"key":"microbe","kind":"outpost tile","copies":1,"trade":"microbes","steps":[0,1,2,3,4,4,5],"settler_bonus":"1 microbe","on_settling":"3 microbes","source":"photo"},
+{"key":"sea","kind":"outpost tile","copies":1,"trade":"production","steps":["mc","mc","energy","energy","plant","plant","plant"],"settler_bonus":"1 credit","on_settling":"place an ocean","source":"photo"},
+{"key":"plant","kind":"outpost tile","copies":1,"trade":"plants","steps":[0,1,2,3,4,5,6],"settler_bonus":"1 plant","on_settling":"1 plant production","source":"photo"},
+{"key":"heat","kind":"outpost tile","copies":1,"trade":"heat","steps":[2,3,4,6,8,10,13],"settler_bonus":"2 heat","on_settling":"1 heat production","source":"photo"},
+{"key":"credit","kind":"outpost tile","copies":1,"trade":"credits","steps":[1,2,4,7,10,13,17],"settler_bonus":"2 credits","on_settling":"2 credit production","source":"photo"},
+{"key":"animal","kind":"outpost tile","copies":1,"trade":"animals","steps":[0,1,1,2,2,3,3],"settler_bonus":"draw 1","on_settling":"1 animal","source":"photo"},
+{"key":"cards","kind":"outpost tile","copies":1,"trade":"cards","steps":[0,1,2,2,3,3,4],"settler_bonus":"draw 1 then discard 1","on_settling":"draw 2","source":"photo"},
+{"key":"floater","kind":"outpost tile","copies":1,"trade":"floaters","steps":[0,1,1,2,3,3,4],"settler_bonus":"1 floater","on_settling":"3 floaters","source":"photo"},
+{"key":"ti","kind":"outpost tile","copies":1,"trade":"titanium","steps":[0,1,1,2,3,4,5],"settler_bonus":"1 titanium","on_settling":"3 titanium","source":"photo"},
+{"key":"k01","kind":"auto","copies":1,"cost":11,"req":{"floaters":3},"vp":1,"play":[{"op":"prod","r":"mc","n":2},{"op":"addres","n":2,"to":"any","kind":"floater","mine":1}],"text":"+2 credit production. Add 2 floaters to any card of yours. Worth 1 point.","source":"photo"},
+{"key":"k02","kind":"event","copies":1,"cost":0,"play":[{"op":"spend","n":1,"kind":"floater"},{"op":"steal","r":"mc","n":5}],"text":"Take 1 floater from any card of yours. Steal up to 5 credits from another player.","source":"photo"},
+{"key":"k03","kind":"active","copies":1,"cost":15,"res":"floater","play":[{"op":"addres","n":2,"to":"any","kind":"floater","mine":1}],"action":[{"cost":[],"do":[{"op":"addres","n":1,"to":"self"}]},{"cost":[{"op":"useres","n":1}],"do":[{"op":"choose","opts":[[{"op":"gain","r":"ti","n":2}],[{"op":"gain","r":"energy","n":3}],[{"op":"gain","r":"heat","n":4}]]}]}],"text":"Add 2 floaters to any card of yours. Action: add 1 floater to this card, or take 1 floater from here to choose: gain 2 titanium, or gain 3 energy, or gain 4 heat.","source":"photo"},
+{"key":"k04","kind":"auto","copies":1,"cost":13,"vp":1,"play":[{"op":"prodper","r":"mc","n":1,"per":"plain"}],"text":"+1 credit production per card of yours without a tag, this one too. Worth 1 point.","source":"photo"},
+{"key":"k05","kind":"event","copies":1,"cost":5,"tags":["earth"],"req":{"tags":{"earth":2}},"vp":-1,"play":[{"op":"next","disc":16}],"text":"Your next card this generation costs 16 less. Costs you 1 point at the end.","source":"photo"},
+{"key":"k06","kind":"auto","copies":1,"cost":10,"tags":["space","power"],"req":{"tags":{"science":4}},"play":[{"op":"prod","r":"energy","n":4}],"text":"+4 energy production.","source":"photo"},
+{"key":"k07","kind":"active","copies":1,"cost":10,"tags":["science"],"vp":1,"effect":[{"e":"tradeDisc","n":1}],"text":"Trading costs you 1 less, whatever you pay with. Worth 1 point.","source":"photo"},
+{"key":"k08","kind":"auto","copies":1,"cost":43,"tags":["space","earth"],"vp":4,"play":[{"op":"prod","r":"ti","n":3}],"text":"+3 titanium production. Worth 4 points.","source":"photo"},
+{"key":"k09","kind":"auto","copies":1,"cost":21,"tags":["science","plant","animal","microbe"],"vp":1,"play":[{"op":"prodper","r":"plant","n":1,"per":"outposts"},{"op":"addres","n":1,"to":"any","kind":"animal","other":1,"mine":1},{"op":"addres","n":2,"to":"any","kind":"microbe","other":1,"mine":1}],"text":"+1 plant production per outpost of yours. Add 1 animal to another card. Add 2 microbes to another card. Worth 1 point.","source":"photo"},
+{"key":"k10","kind":"auto","copies":1,"cost":3,"play":[{"op":"prodper","r":"mc","n":1,"per":"floaters","div":3}],"text":"+1 credit production per 3 floaters you have.","source":"photo"},
+{"key":"k11","kind":"event","copies":1,"cost":2,"tags":["science"],"play":[{"op":"addres","n":2,"to":"any","kind":"floater","other":1,"mine":1}],"text":"Add 2 floaters to another card.","source":"photo"},
+{"key":"k12","kind":"active","copies":1,"cost":7,"tags":["science"],"action":[{"cost":[],"do":[{"op":"addres","n":1,"to":"any","kind":"floater","other":1,"mine":1}]}],"text":"Action: add 1 floater to another card.","source":"photo"},
+{"key":"k13","kind":"auto","copies":1,"cost":15,"tags":["space"],"vp":1,"play":[{"op":"prodper","r":"mc","n":1,"per":"tagAll:jovian"}],"text":"+1 credit production per jovian tag in all play. Worth 1 point.","source":"photo"},
+{"key":"k14","kind":"auto","copies":1,"cost":3,"tags":["earth"],"req":{"tags":{"earth":2}},"vp":-1,"play":[{"op":"prod","r":"mc","n":2},{"op":"gain","r":"mc","n":4}],"text":"+2 credit production. Gain 4 credits. Costs you 1 point at the end.","source":"photo"},
+{"key":"k15","kind":"auto","copies":1,"cost":23,"tags":["space"],"play":[{"op":"settle"},{"op":"ocean","n":1}],"text":"Settle an outpost. Place an ocean.","source":"photo"},
+{"key":"k16","kind":"event","copies":1,"cost":11,"tags":["space"],"req":{"tags":{"jovian":2}},"play":[{"op":"gain","r":"heat","n":12},{"op":"rres","r":"plant","n":2}],"text":"Gain 12 heat. You may remove up to 2 plants from a player.","source":"photo"},
+{"key":"k17","kind":"event","copies":1,"cost":12,"tags":["earth","space"],"play":[{"op":"settle"}],"text":"Settle an outpost.","source":"photo"},
+{"key":"k18","kind":"active","copies":1,"cost":20,"tags":["jovian"],"req":{"tags":{"jovian":1}},"vp":{"per":"res","every":2},"res":"floater","play":[{"op":"tr","n":1},{"op":"addres","n":2,"to":"any","kind":"floater","mine":1}],"action":[{"cost":[{"op":"lose","r":"ti","n":1}],"do":[{"op":"addres","n":2,"to":"self"}]}],"text":"+1 rating. Add 2 floaters to any card of yours. Action: pay 1 titanium to add 2 floaters to this card. 1 point per 2 floaters here.","source":"photo"},
+{"key":"k19","kind":"active","copies":1,"cost":9,"tags":["jovian"],"req":{"tags":{"science":3}},"vp":1,"res":"floater","action":[{"cost":[],"do":[{"op":"addres","n":1,"to":"any","kind":"floater","tag":"jovian","mine":1}]},{"cost":[],"do":[{"op":"gainper","r":"mc","n":1,"per":"here","max":4}]}],"text":"Action: add 1 floater to a jovian card, or gain 1 credit for each floater here, at most 4. Worth 1 point.","source":"photo"},
+{"key":"k20","kind":"auto","copies":1,"cost":4,"tags":["earth","earth"],"req":{"tags":{"earth":3}},"play":[{"op":"prod","r":"mc","n":2}],"text":"+2 credit production.","source":"photo"},
+{"key":"k21","kind":"auto","copies":1,"cost":19,"tags":["earth","space"],"play":[{"op":"choose","opts":[[{"op":"prod","r":"mc","n":5}],[{"op":"prod","r":"plant","n":2}]]}],"text":"Choose: +5 credit production, or +2 plant production.","source":"photo"},
+{"key":"k22","kind":"auto","copies":1,"cost":11,"tags":["earth"],"play":[{"op":"prodper","r":"ti","n":1,"per":"tag:earth","div":2}],"text":"+1 titanium production per 2 earth tags you have.","source":"photo"},
+{"key":"k23","kind":"event","copies":1,"cost":1,"tags":["earth"],"play":[{"op":"markers"}],"text":"Move the marker of one outpost tile up a step and that of another one down a step.","source":"photo"},
+{"key":"k24","kind":"active","copies":1,"cost":12,"tags":["animal","building"],"req":{"citiesAll":2},"vp":1,"res":"animal","action":[{"cost":[],"do":[{"op":"gainper","r":"mc","n":1,"per":"here"}]}],"effect":[{"e":"onTag","tag":"earth","do":[{"op":"addres","n":1,"to":"self"}]}],"text":"Each time you play an earth tag: add 1 animal to this card. Action: gain 1 credit for each animal here. Worth 1 point.","source":"photo"},
+{"key":"k25","kind":"auto","copies":1,"cost":20,"tags":["space"],"play":[{"op":"prod","r":"ti","n":1},{"op":"settle"}],"text":"+1 titanium production. Settle an outpost.","source":"photo"},
+{"key":"k26","kind":"auto","copies":1,"cost":5,"tags":["space"],"play":[{"op":"prod","r":"mc","n":-2},{"op":"settle"}],"text":"-2 credit production. Settle an outpost.","source":"photo"},
+{"key":"k27","kind":"auto","copies":1,"cost":11,"tags":["science"],"vp":1,"play":[{"op":"gainper","r":"mc","n":1,"per":"citiesAll"},{"op":"gainper","r":"mc","n":1,"per":"outpostsAll"}],"text":"Gain 1 credit per city in play. Gain 1 credit per outpost in play. Worth 1 point.","source":"photo"},
+{"key":"k28","kind":"auto","copies":1,"cost":25,"tags":["jovian","space"],"vp":1,"play":[{"op":"tr","n":2},{"op":"addres","n":2,"to":"any","kind":"floater","tag":"jovian","mine":1}],"text":"+2 rating. Add 2 floaters to a jovian card. Worth 1 point.","source":"photo"},
+{"key":"k29","kind":"auto","copies":1,"cost":13,"tags":["space"],"req":{"outposts":{"max":1}},"vp":2,"play":[{"op":"prod","r":"mc","n":-2},{"op":"settle"}],"text":"-2 credit production. Settle an outpost. Worth 2 points.","source":"photo"},
+{"key":"k30","kind":"auto","copies":1,"cost":0,"play":[{"op":"bonuses"}],"text":"Take the settler bonus of every outpost of yours.","source":"photo"},
+{"key":"k31","kind":"auto","copies":1,"cost":8,"req":{"tags":{"science":4}},"vp":1,"play":[{"op":"prodper","r":"mc","n":1,"per":"outpostsAll"}],"text":"+1 credit production per outpost in play. Worth 1 point.","source":"photo"},
+{"key":"k32","kind":"active","copies":1,"cost":17,"tags":["jovian","science"],"req":{"tags":{"science":3}},"vp":2,"res":"floater","play":[{"op":"draw","n":2}],"action":[{"cost":[],"do":[{"op":"addres","n":1,"to":"self"}]},{"cost":[{"op":"useres","n":1}],"do":[{"op":"draw","n":1}]}],"text":"Draw 2 cards. Action: add 1 floater to this card, or take 1 floater from here to draw 1 card. Worth 2 points.","source":"photo"},
+{"key":"k33","kind":"active","copies":1,"cost":10,"tags":["earth"],"vp":{"per":"res"},"res":"camp","action":[{"cost":[{"op":"prod","r":"mc","n":-1}],"do":[{"op":"addres","n":1,"to":"self"}]}],"text":"Action: give up 1 credit production to add 1 camp to this card. 1 point per camp here.","source":"photo"},
+{"key":"k34","kind":"auto","copies":1,"cost":20,"tags":["science","space"],"play":[{"op":"settle","any":1},{"op":"draw","n":2}],"text":"Settle an outpost, even where you already have one. Draw 2 cards.","source":"photo"},
+{"key":"k35","kind":"active","copies":1,"cost":4,"tags":["space"],"effect":[{"e":"tradeDisc","n":1}],"text":"Trading costs you 1 less, whatever you pay with.","source":"photo"},
+{"key":"k36","kind":"active","copies":1,"cost":18,"tags":["earth","space"],"req":{"tags":{"earth":2}},"vp":2,"play":[{"op":"fleet"}],"effect":[{"e":"disc","n":1}],"text":"You get one more ship. Your cards cost 1 less. Worth 2 points.","source":"photo"},
+{"key":"k37","kind":"event","copies":1,"cost":9,"tags":["science","space"],"vp":1,"play":[{"op":"drawper","n":1,"per":"tag:science","div":3}],"text":"Draw 1 card per 3 science tags you have. Worth 1 point.","source":"photo"},
+{"key":"k38","kind":"auto","copies":1,"cost":23,"tags":["space"],"play":[{"op":"prod","r":"heat","n":5}],"text":"+5 heat production.","source":"photo"},
+{"key":"k39","kind":"auto","copies":1,"cost":22,"tags":["building","city"],"req":{"outposts":{"min":1}},"play":[{"op":"prod","r":"energy","n":-1},{"op":"prod","r":"mc","n":4},{"op":"tile","t":"city"},{"op":"fleet"}],"text":"-1 energy production. +4 credit production. Place a city. You get one more ship.","source":"photo"},
+{"key":"k40","kind":"auto","copies":1,"cost":27,"tags":["space"],"req":{"outposts":{"min":1}},"vp":{"per":"outpostsAll","every":2},"play":[{"op":"settle","any":1},{"op":"fleet"}],"text":"Settle an outpost, even where you already have one. You get one more ship. 1 point per 2 outposts in play.","source":"photo"},
+{"key":"k41","kind":"active","copies":1,"cost":10,"tags":["building"],"play":[{"op":"prod","r":"mc","n":2}],"effect":[{"e":"onPay","min":20,"cards":1,"do":[{"op":"draw","n":1}]}],"text":"+2 credit production. Each time you play a card priced 20 or more: draw 1 card.","source":"photo"},
+{"key":"k42","kind":"active","copies":1,"cost":5,"tags":["animal"],"req":{"temp":{"min":-6}},"vp":{"per":"res","every":2},"res":"animal","play":[{"op":"rprod","r":"plant","n":1}],"action":[{"cost":[],"do":[{"op":"addres","n":1,"to":"self"}]}],"text":"One player you choose loses 1 plant production. Action: add 1 animal to this card. 1 point per 2 animals here.","source":"photo"},
+{"key":"k43","kind":"active","copies":1,"cost":21,"tags":["jovian"],"vp":2,"res":"floater","action":[{"cost":[{"op":"lose","r":"ti","n":1}],"do":[{"op":"addres","n":2,"to":"self"}]},{"cost":[{"op":"useres","n":2}],"do":[{"op":"tr","n":1}]}],"text":"Action: pay 1 titanium to add 2 floaters to this card, or take 2 floaters from here to get +1 rating. Worth 2 points.","source":"photo"},
+{"key":"k44","kind":"active","copies":1,"cost":18,"tags":["jovian"],"vp":1,"res":"floater","play":[{"op":"addres","n":2,"to":"any","kind":"floater","tag":"jovian","mine":1}],"action":[{"cost":[],"do":[{"op":"addres","n":1,"to":"any","kind":"floater","tag":"jovian","mine":1}]},{"cost":[{"op":"useres","n":1}],"do":[{"op":"freetrade"}]}],"text":"Add 2 floaters to a jovian card. Action: add 1 floater to a jovian card, or take 1 floater from here to trade for free. Worth 1 point.","source":"photo"},
+{"key":"k45","kind":"active","copies":1,"cost":23,"tags":["jovian","space"],"vp":1,"res":"floater","action":[{"cost":[],"do":[{"op":"addres","n":2,"to":"any","kind":"floater","tag":"jovian","mine":1}]},{"cost":[],"do":[{"op":"cashres","r":"ti","n":1}]}],"text":"Action: add 2 floaters to a jovian card, or take any number of floaters from here: 1 titanium for each. Worth 1 point.","source":"photo"},
+{"key":"k46","kind":"active","copies":1,"cost":6,"effect":[{"e":"tradeStep","n":1}],"text":"Before you trade you may move that marker up 1 step.","source":"photo"},
+{"key":"k47","kind":"active","copies":1,"cost":18,"tags":["space"],"play":[{"op":"settle"}],"effect":[{"e":"tradeStep","n":1}],"text":"Settle an outpost. Before you trade you may move that marker up 1 step.","source":"photo"},
+{"key":"k48","kind":"auto","copies":1,"cost":6,"tags":["microbe"],"req":{"citiesMine":1,"outposts":{"min":1}},"play":[{"op":"prod","r":"plant","n":1},{"op":"addres","n":2,"to":"any","kind":"microbe","other":1,"mine":1}],"text":"+1 plant production. Add 2 microbes to another card.","source":"photo"},
+{"key":"k49","kind":"active","copies":1,"cost":14,"tags":["science"],"req":{"tags":{"science":5}},"vp":2,"effect":[{"e":"disc","n":4,"tag":"space"}],"text":"Your space cards cost 4 less. Worth 2 points.","source":"photo"},
+{"key":"cf1","kind":"company","copies":1,"mc":40,"first":[{"op":"newtile"}],"effect":[{"e":"newKind","do":[{"op":"prod","r":"mc","n":1}]}],"text":"Your first action: add one more outpost tile of your choice to the table. Each time you play a kind of tag you did not have yet (not on events): +1 credit production.","source":"photo"},
+{"key":"cf2","kind":"company","copies":1,"mc":45,"tags":["animal"],"vp":{"per":"res","every":2},"res":"animal","start":[{"op":"prod","r":"mc","n":2},{"op":"addres","n":1,"to":"self"}],"effect":[{"e":"onTag","tag":["animal","plant"],"do":[{"op":"addres","n":1,"to":"self"}]}],"text":"Start: +2 credit production. Add 1 animal to this card. Each time you play an animal or plant tag: add 1 animal to this card. 1 point per 2 animals here.","source":"photo"},
+{"key":"cf3","kind":"company","copies":1,"mc":50,"start":[{"op":"prod","r":"mc","n":5},{"op":"gain","r":"ti","n":5}],"effect":[{"e":"cardPrice","n":5}],"text":"Start: +5 credit production. Gain 5 titanium. Each card you buy costs you 5 instead of 3, the first ones too.","source":"photo"},
+{"key":"cf4","kind":"company","copies":1,"mc":45,"first":[{"op":"settle"}],"effect":[{"e":"onSettle","do":[{"op":"prod","r":"mc","n":1}]}],"text":"Your first action: settle an outpost. Each time anyone settles an outpost: +1 credit production.","source":"photo"},
+{"key":"cf5","kind":"company","copies":1,"mc":48,"tags":["jovian"],"res":"floater","action":[{"cost":[],"do":[{"op":"addres","n":1,"to":"any","kind":"floater","mine":1}]}],"effect":[{"e":"heatFrom","n":2}],"text":"Each floater here may be spent as 2 heat. Action: add 1 floater to any card of yours.","source":"photo"}
+]}
