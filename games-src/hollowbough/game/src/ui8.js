@@ -3,7 +3,7 @@ const GAME_ID = 'hollowbough';
 // ---- achievements (stored by the shelf; shown in Stats & achievements on the home page)
 const ACH = [
   { id: 'first', name: 'First city', how: 'Finish a game.', test: r => true },
-  { id: 'guide', name: 'Guide graduate', how: 'Finish the guided first game.', test: r => r.mode === 'guided' },
+  { id: 'guide', name: 'Guide graduate', how: 'Finish the guided first game.', test: r => r.mode === 'guided' || r.mode === 'first' },
   { id: 'win', name: 'Top of the tree', how: 'Beat the computer players.', test: r => r.won && (r.mode === 'vs' || r.mode === 'guided') },
   { id: 'hard', name: 'Sharp claws', how: 'Beat hard computer players in a 3- or 4-player game.', test: r => r.won && r.mode === 'vs' && r.level === 'hard' && r.np >= 3 },
   { id: 'grumpy', name: 'Grumbles quieted', how: 'Beat Old Grimbeard on Grumpy.', test: r => r.won && r.mode === 'solo' },
@@ -17,7 +17,7 @@ const ACH = [
 function kitSettings() {
   GX.settings({
     id: 'setd', title: 'Menu',
-    menu: () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat(typeof GXST !== 'undefined' && GXST.picker ? [['Lessons', () => { GX.close(); GXST.picker(); }]] : [], NET.on ? [] : [['New game', () => { GX.close(); UI.camp = null; showStart(); }]]),
+    menu: () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat(typeof GXST !== 'undefined' && GXST.picker ? [['Practise one rule', () => { GX.close(); GXST.picker(); }]] : [], NET.on ? [] : [['New game', () => { GX.close(); UI.camp = null; showStart(); }]]),
     game: S => {
       if (NET.on) S.appendChild(GX.row('Online', [h('button.gx-sb', { 'data-a': 'netopen', type: 'button' }, 'Lobby'), h('button.gx-sb', { 'data-a': 'netleave', type: 'button' }, isHost() ? 'Close the room' : 'Leave the room')]));
       else S.appendChild(GX.row('This game', [h('button.gx-sb', { 'data-a': 'save', type: 'button' }, 'Save'), h('button.gx-sb', { 'data-a': 'loadsave', type: 'button', disabled: hasSave() ? null : true }, 'Load')]));
@@ -67,10 +67,10 @@ function kitReference() {
 function refCardId(id) { return 'c' + D.cards.indexOf(cdef(id)); }
 // ---- undo: snapshot the JSON state before each local human step; sealed once a card is drawn, the dice/shuffle moved,
 // a private pile changed or the turn passed (GX.undo.check). Off online.
-function revealed(a, b) { return !a || a.deck.length !== b.deck.length || a.rng !== b.rng || a.discard.length > b.discard.length || JSON.stringify(a.limbo) !== JSON.stringify(b.limbo) || a.phase !== b.phase; }
+function revealed(a, b) { if (b && b.fg) return b.phase === 'over'; return !a || a.deck.length !== b.deck.length || a.rng !== b.rng || a.discard.length > b.discard.length || JSON.stringify(a.limbo) !== JSON.stringify(b.limbo) || a.phase !== b.phase; }
 function kitUndo() {
   GX.undo.config({
-    get: () => G, owner: g => g && g.phase !== 'over' ? HB.actor(g) : null,   // R24: the seat that acts now, so the stack seals the moment the turn passes to a rival (no undo while Bramble plays) online: () => NET.on,
+    get: () => G, owner: g => g && g.phase !== 'over' ? (g.fg ? 0 : HB.actor(g)) : null,   // R24: the seat that acts now, so the stack seals the moment the turn passes to a rival (no undo while Bramble plays) online: () => NET.on,
     set: s => { G = s; UI.rec = null; UI.recKey = ''; UI.after = []; UI.mmc = null; fxClear(); closePop(); UI.lastAi = ''; save(); render(); schedule(); if (hintsActive()) toast('Step undone.'); },
     onChange: can => { if (can !== UI.undoCan) { UI.undoCan = can; if (G && UI.started && UI.lay) renderBoard(); } }
   });
