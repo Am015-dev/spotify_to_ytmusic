@@ -9,7 +9,7 @@ var WHART = (function () {
   var BLD = { kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary', tank2: 'ui-tank2', tank5: 'ui-tank5' };
   var made = {};
   function url(stem) {
-    if (!stem) return null; if (stem in made) return made[stem];
+    if (!stem) return null; stem = stem.replace(/(\d)w$/, '$1'); if (stem in made) return made[stem];
     var s = window.WH_WORLD ? WH_WORLD.svg(stem) : null;
     return (made[stem] = s ? URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })) : null);
   }
@@ -27,7 +27,7 @@ var WHART = (function () {
     [133, 134, 135, 136, 137, 138, 139].forEach(function (n) { WH_WORLD.projects[n] = WH_WORLD.projects[601]; }); })();
   function pad3(d) { while (d.length < 3) d = '0' + d; return d; }
   function cardStem(id) {
-    id = { a561: 'a525', s281: 's652', s282: 's651', 'b-s281': 's652' }[id] || id;   // our nearest drawings; own paintings still to come
+    id = { a561: 'a525', s281: 's652', s282: 's651', 'b-s281': 's652' }[id] || id.replace(/(\d)w$/, '$1');   // our nearest drawings; own paintings still to come
     var m = /^([asp])(\d+)$/.exec(id) || /^(f)(\d+)$/.exec(id);
     if (m) return m[1] + '-' + pad3(m[2]);
     if ((m = /^u(\d+)$/.exec(id))) return 'u-U' + m[1];

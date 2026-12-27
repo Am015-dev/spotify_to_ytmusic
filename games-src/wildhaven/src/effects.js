@@ -430,13 +430,14 @@ var WH_EFFECTS = (function () {
     H.waza = {
       moves: function () { return [{ t: 'waza', o: 'small' }, { t: 'waza', o: 'large' }]; },
       apply: function (G, e, mv) {
-        var p = P(G, e.seat); p.waza = mv.o;
+        var p = P(G, e.seat); p.waza = mv.o; var under = [];
         for (var i = 0; i < 300; i++) {
           var c = E.drawOne(G); if (!c) break;
           var a = E.CARD[c];
           if (a.type === 'animal' && (mv.o === 'small' ? a.size <= 2 : a.size >= 4)) { p.hand.push(c); E.log(G, e.seat, 'finds ' + a.name, e.why); break; }
-          E.discard(G, c);
+          if (WG().on(G)) under.unshift(c); else E.discard(G, c);   // the card of the Sea Wing puts them under the deck
         }
+        G.deck = under.concat(G.deck);
       }
     };
     H.smallSnap = {
@@ -444,7 +445,7 @@ var WH_EFFECTS = (function () {
       apply: function (G, e, mv) { E.takeDisp(G, e.seat, mv.i); }
     };
     H.okapi = {
-      moves: function (G, e) { var o = E.sponsorOptions(G, e.seat, 1, 99, { handOnly: true, payLevel: !e.gift }).filter(function (m) { return !e.only || m.c === e.only; }); return o.length ? o.concat([{ t: 'skip' }]) : []; },
+      moves: function (G, e) { var o = E.sponsorOptions(G, e.seat, 1, 99, { handOnly: true, payLevel: !e.gift }).filter(function (m) { return (!e.only || m.c === e.only) && (!e.person || E.D.people.indexOf(E.CARD[m.c].n) >= 0); }); return o.length ? o.concat([{ t: 'skip' }]) : []; },
       apply: function (G, e, mv) { if (mv.t === 'skip') return; var p = P(G, e.seat); if (!e.free) p.spTok.s253--; E.playSponsor(G, e.seat, mv, e.gift ? 0 : E.sponsorLvl(p, E.CARD[mv.c])); }
     };
   }

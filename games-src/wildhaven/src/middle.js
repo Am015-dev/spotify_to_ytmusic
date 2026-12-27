@@ -124,9 +124,9 @@ var WHM = (function () {
   }
   // my final scoring cards, face up for me only: what is counted, how many I have, the four steps
   function goals(G) {
-    var b = el('div', 'whm-goals'), me = WHP.seat(), F = WH.DATA.finals.concat(WH.DATA.sea.finals, WH.DATA.wing.finals);
+    var me = WHP.seat(), b = el('div', 'whm-goals' + (G.pl[me].finals.length > 2 ? ' whm-many' : ''));
     G.pl[me].finals.forEach(function (id) {
-      var f = F.filter(function (x) { return x.id === id; })[0], n = WH.finalCount(G, me, id), v = WH.finalPoints(G, me, id), c = el('div', 'whm-goal');
+      var f = WH.API.FINAL[id], n = WH.finalCount(G, me, id), v = WH.finalPoints(G, me, id), c = el('div', 'whm-goal');
       c.appendChild(el('b', '', f.name)); c.appendChild(el('span', 'whm-gtx', f.text + (n == null ? '' : ': ' + n)));
       var st = el('span', 'whm-steps');
       if (n == null) { var o = el('i', v ? 'whm-hit' : '', 'now +' + v); o.appendChild(WHR.ic('cons')); st.appendChild(o); }
@@ -153,18 +153,19 @@ var WHM = (function () {
       { h: 'Once', k: 'once', rows: L.filter(function (r) { return !r.inc; }), say: 'Support a project: take one marker away and gain this once.' },
       { h: 'Partner zoos', k: 'zoo', rows: [null].concat(m.zooBonus).map(function (c, i) { return row(c, p.partners.length > i, ord[i]); }), say: 'Each new partner zoo covers the next space and pays what is printed there.' },
       { h: 'Universities', k: 'uni', rows: [null].concat(m.uniBonus).map(function (c, i) { return row(c, p.unis.length > i, ord[i]); }), say: 'Each new university covers the next space and pays what is printed there.' },
-      { h: 'Helpers', k: 'help', rows: [null, null, m.helperBonus].map(function (c, i) { return row(c, p.wTotal > i + 1, ord[i + 1]); }), say: 'You start with one helper and can wake three more.' }];
+      { h: 'Helpers', k: 'help', rows: (Array.isArray(m.helperBonus) ? m.helperBonus : [null, null, m.helperBonus]).map(function (c, i) { var two = Array.isArray(c), r = row(two ? c[0] : c, p.wTotal > i + 1, ord[i + 1]); if (two) { r.name += ' and ' + WHR.BONUS[c[1]][1].toLowerCase(); r.text += ' ' + WHR.BONUS[c[1]][2]; } return r; }), say: 'You start with one helper and can wake three more.' }]
+      .concat(m.pairBonus ? [{ h: 'Zoo and university', k: 'pair', rows: m.pairBonus.map(function (c, i) { return row(c, (p.pairs || 0) > i, (i + 1) + ' + ' + (i + 1)); }), say: 'Paid as soon as you have that many partner zoos and as many universities.' }] : []);
   }
   function edge(G, seat, box, svg) {   // laptop: into the free board left and right of the map
     [].slice.call(box.querySelectorAll('.whm-edge')).forEach(function (e) { e.remove(); });
     if (!full(G)) return;
     var b = box.getBoundingClientRect(), s = svg.getBoundingClientRect(), w = Math.floor((b.width - Math.min(s.width, s.height * svg.viewBox.baseVal.width / svg.viewBox.baseVal.height)) / 2) - 8; if (w < 92) return;
     var D = edgeData(G, seat);
-    [[D[0], D[1]], [D[2], D[3], D[4]]].forEach(function (g, side) {
+    [[D[0], D[1]].concat(D.slice(5)), D.slice(2, 5)].forEach(function (g, side) {
       var c = el('button', 'whm-edge whm-edge' + side); c.type = 'button'; c.style.width = Math.min(w, 132) + 'px'; c.setAttribute('aria-label', side ? 'Spaces for partner zoos, universities and helpers' : 'Bonuses for supporting projects');
       g.forEach(function (x) {
         var d = el('span', 'whm-eg whm-eg-' + x.k); d.appendChild(el('b', '', x.h)); var r = el('span', 'whm-er');
-        x.rows.forEach(function (q) { var i = el('i', 'whm-et' + (q.used ? ' whm-eu' : '')); if (q.code) i.appendChild(tokIcon(q.code)); else i.appendChild(el('small', '', q.lab.slice(0, 1))); if (side === 0 && !q.used) i.appendChild(el('u')); if (side && q.used) i.appendChild(el('em', '', '\u2713')); r.appendChild(i); });
+        x.rows.forEach(function (q) { var i = el('i', 'whm-et' + (q.used ? ' whm-eu' : '')); if (q.code) i.appendChild(tokIcon(q.code)); else i.appendChild(el('small', '', q.lab.slice(0, 1))); if (side === 0 && x.k !== 'pair' && !q.used) i.appendChild(el('u')); if ((side || x.k === 'pair') && q.used) i.appendChild(el('em', '', '\u2713')); r.appendChild(i); });
         d.appendChild(r); c.appendChild(d);
       });
       c.onclick = function (e) { e.stopPropagation(); edgeWin(G, seat); }; box.appendChild(c);

@@ -36,4 +36,24 @@
     return Object.assign({}, was, { id: k + '2', name: was.name + ' II' }, redrawn[k]);
   });
   D.everyMap = D.everyMap.concat(D.redrawnMaps);
+  // the second map pack (content/x3.json, photo and rule sheet). pairBonus: for 1, 2, 3 partner zoos and as many universities; helperBonus: for each new helper;
+  // dark: spaces that lift action slots; areas: a full area pays now and at every break; enc2: the pen that already stands there; full: appeal of a full map
+  D.packMaps = [
+    { id: 'T', name: 'Notebook Caves', tag: 'advanced', ability: 'notes', rows: ['W.RR2....', '..2..RR..', '..R.R2...', 'R.....W..', 'W.......W', '....WW.WR', '-.-.-R-.-'],
+      bonus: { '2,0': 'x', '1,1': 'card', '5,1': 'store', '1,3': 'store', '1,4': 'shift', '4,4': 'card', '0,5': 'clever', '2,6': 'x', '1,7': 'm5', '4,7': 'store', '6,7': 'rep' },
+      left: left('upgrade'), zooBonus: [null, 'worker', 'cp1'], uniBonus: [null, null], pairBonus: ['upgrade', 'shift', 'cp1'], helperBonus: [null, 'upgrade', 'cp1'] },
+    { id: 'U', name: 'Thinking Machine', tag: 'advanced', ability: 'brain', rows: ['...W.R2R.', '.........', 'R.2.WR...', 'WW..RR.W.', 'W....2...', '...R..R..', '-R-.-W-.-'],
+      dark: ['0,8', '5,0'], bonus: { '0,0': 'rep', '2,1': 'clever', '4,1': 'clever', '5,2': 'x', '3,3': 'card', '0,4': 'm5', '5,5': 'x', '1,6': 'mark', '5,7': 'adapt1', '3,8': 'card' },
+      left: left('magnet'), zooBonus: [null, 'worker', 'cp2'], uniBonus: ['dark', null], pairBonus: ['upgrade', 'upgrade'], helperBonus: [null, 'dark', 'cp1'] },
+    { id: 'V', name: 'Four Corners', tag: 'advanced', ability: 'corners', full: 0, enc2: ['2,4', '3,4'], rows: ['R.......W', '.RR...WW2', '...R.W...', '.........', '..WW.RR.2', 'WW.....RR', '-.-.-.-.-'],
+      zones: ['-1111111-', '4-1111-22', '444---222', '4444-2222', '444-3-322', '--33333--', '-3-3-3-3-'], areas: { 1: 'm3', 2: 'a2', 3: 'rep', 4: 'hunter4' },
+      bonus: { '1,3': 'm2', '1,5': 'm2', '2,1': 'mark', '4,1': 'mark', '3,3': 'card', '3,5': 'clever', '2,7': 'a1', '4,7': 'a1', '4,4': 'x', '6,1': 'x', '6,7': 'x' },
+      left: ['isnap', 'ishark', 'im5', 'adapt3', 'worker', 'm12', 'x3'], zooBonus: ['upgrade', 'worker', 'cp1'], uniBonus: ['upgrade', 'cp2'], helperBonus: null },
+    { id: 'W', name: 'Palm Bay', tag: 'advanced', ability: 'bay', rows: ['......WRW', 'R..W..R.W', '.2.R.R..R', '.........', '.RW..2..W', '.....W2.W', '-.-.-.-W-'],
+      bonus: { '3,0': 'card', '1,1': 'rep', '5,1': 'x', '3,2': 'x', '0,3': 'clever', '4,3': 'wave', '1,5': 'card', '6,5': 'm5', '2,6': 'wave', '1,7': 'shark', '5,7': 'shark', '3,8': 'wave' },
+      left: ['isnap', 'ienc2', 'im5', 'iperson', 'worker', 'm12', 'x3'], zooBonus: ['upgrade', 'worker', 'cp1'], uniBonus: ['upgrade', 'cp1'], helperBonus: ['find', 'find', ['cp1', 'find']] },
+    { id: 'X', name: 'Champions Field', tag: 'advanced', ability: 'champion', rows: ['RR...2...', '....WW..W', '.WR..2..W', '..2R...W.', 'R...R....', 'R......RW', '-.-.-.-W-'],
+      bonus: { '1,1': 'x', '3,1': 'card', '5,1': 'm5', '0,3': 'x', '2,3': 'scav3', '3,4': 'spon', '5,4': 'mark', '2,6': 'card', '4,6': 'clever', '1,7': 'm5', '4,8': 'card' },
+      left: ['icard', 'ienc2', 'im5', 'rep3', 'worker', 'm12', 'x3'], zooBonus: [null, 'worker', 'cp1'], uniBonus: [null, 'cp1'], pairBonus: ['upgrade', 'upgrade'], helperBonus: ['rep', 'rep', 'cp1'] }];
+  D.everyMap = D.everyMap.concat(D.packMaps);
 })();

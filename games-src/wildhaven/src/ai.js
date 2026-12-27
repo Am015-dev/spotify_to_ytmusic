@@ -256,7 +256,7 @@ var WHAI = (function () {
   function aside(G, s, L) {
     var p = G.pl[s], C = WH_.CARD, find = function (o) { return L.filter(function (m) { return m.t === 'saved' && m.o === o; })[0]; }, t;
     if ((t = find('kwork')) && !p.wFree && slot(p, 'assoc') >= 3) return t;
-    if ((t = find('kcond')) && slot(p, 'animals') >= 2 && p.hand.some(function (c) { var a = C[c]; return a.type === 'animal' && a.ap >= 4 && !WH_.reqOk(G, s, a) && WH_.reqOk(G, s, a, { miss: 2 }) && WH_.homes(G, s, a).length && WH_.animalCost(G, s, a, 0) <= p.money; })) return t;
+    if ((t = find('kcond3') || find('kcond')) && slot(p, 'animals') >= 2 && p.hand.some(function (c) { var a = C[c]; return a.type === 'animal' && a.ap >= 4 && !WH_.reqOk(G, s, a) && WH_.reqOk(G, s, a, { miss: t.o === 'kcond' ? 2 : 3 }) && WH_.homes(G, s, a).length && WH_.animalCost(G, s, a, 0) <= p.money; })) return t;
     if ((t = find('kspon')) && p.money >= 12) return t;
     if ((t = find('kslot')) && slot(p, 'cards') >= 4) return t;
     var junk = L.filter(function (m) { return m.t === 'pep' && C[m.c].type !== 'project' && !(C[m.c].type === 'animal' && WH_.reqOk(G, s, C[m.c]) && C[m.c].cost <= p.money + 8); });

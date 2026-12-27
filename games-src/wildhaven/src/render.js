@@ -5,7 +5,7 @@ var WHR = (function () {
   var N = window.WH_NAMES || {}, D = WH.DATA, CARD = WH.CARD;
   if (N.icons) N.icons.sea = 'Sea animal'; if (N.buildings) { N.buildings.tank2 = 'Small Tank'; N.buildings.tank5 = 'Big Tank'; }   // the Sea Wing's own words
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nm(id) { return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || (D.sea.finals.concat(D.wing.finals).filter(function (f) { return f.id === id; })[0] || {}).name || id; }
+  function nm(id) { id = String(id).replace(/(\d)w$/, '$1'); return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || (D.sea.finals.concat(D.wing.finals).filter(function (f) { return f.id === id; })[0] || {}).name || id; }
   function actName(a) { return (N.actions && N.actions[a]) || a; }
   function bldName(b) { return (N.buildings && N.buildings[b]) || (CARD[b] && CARD[b].name) || b; }
   function homeName(c) { var b = !c.std && c.sp && c.sp[0] && { pz: 'petting', rh: 'reptile', av: 'aviary', aq: c.sp[0].n > 2 ? 'tank5' : 'tank2' }[c.sp[0].t]; return b ? bldName(b) : ''; }   // an animal that only lives in a special building
@@ -173,7 +173,7 @@ var WHR = (function () {
     ispon: ['spon', 'Sponsor for money', 'Play a sponsor from your hand: pay money equal to its level.', ''],
     iclever2: ['clever', 'Quick Wit twice', 'Move any action card to slot 1, twice.', '2'],
     tuck2: ['tuck', 'Tuck 2 cards', 'Tuck up to 2 hand cards for 2 appeal each.', '2'] };
-  var INCOME = /^(isnap|ienc2|im5|inccp|ispon|iclever2|tuck2)$/;   // left-edge spaces that pay now and at every break
+  var INCOME = /^(ishark|icard|iperson|isnap|ienc2|im5|inccp|ispon|iclever2|tuck2)$/;   // left-edge spaces that pay now and at every break
   var BONORDER = ['x', 'm2', 'm5', 'm10', 'card', 'rep', 'worker', 'clever', 'spon', 'mult', 'zoo', 'uni', 'kiosk', 'patron'];
   // one bonus badge: round cream disc, icon (nested svg from IC) and optional small number; <title> gives the plain name
   function bonusG(kind, cx, cy) {   // ONE style for every printed space: a 32-unit cream disc (32 px on a phone), one drop shadow, a 24-unit icon, the amount in a small white disc
@@ -477,7 +477,7 @@ var WHR = (function () {
       case 'act': return 'Use ' + actName(mv.a) + (mv.x ? ' with ' + mv.x + ' X-token' + (mv.x > 1 ? 's' : '') : '');
       case 'xtok': return 'Skip ' + actName(mv.a) + ': take 1 X-token';
       case 'keep': return 'Keep ' + nm(mv.c);
-      case 'animal': return 'Place ' + nm(mv.c);
+      case 'animal': return 'Place ' + nm(mv.c) + (mv.put ? ', shared by ' + mv.put.length + ' tanks' : '');
       case 'build': return 'Build ' + bldName(mv.b);
       case 'draw': return 'Draw from the deck';
       case 'pick': return 'Take from the display';
@@ -485,17 +485,17 @@ var WHR = (function () {
       case 'take': return mv.from === 'deck' ? 'Take a card from the deck' : 'Take ' + nm(G.disp[mv.from]);
       case 'drop': return 'Discard ' + nm(mv.c);
       case 'sponsor': return 'Play ' + nm(mv.c);
-      case 'sbreak': { var sb = G.pend[G.pend.length - 1]; return 'Take ' + WH.sbreakPay(G.pl[sb.seat], sb) + ' money instead (break track moves)'; }
+      case 'sbreak': { var sb = G.pend[G.pend.length - 1]; return 'Take ' + (WH.sbreakPay(G.pl[sb.seat], sb) + (G.pl[sb.seat].fund || 0)) + ' money instead (break track moves)'; }
       case 'done': return 'Finish this action';
       case 'skip': return 'Skip';
       case 'stop': return 'Stop';
       case 'alt': { var al = D.wing.alts.filter(function (a) { return a.id === mv.c; })[0]; return D.wing.altName[al.kind] + ', ' + al.name + ': ' + al.text; }
       case 'pay': return mv.yes ? 'Pay 2 money for 1 appeal' : 'Keep the money';
-      case 'spCard': { var sc = G.pend[G.pend.length - 1]; return sc.alt === 4 ? 'Swap a sponsor with the display' : sc.side === 2 ? 'Sell a card for 4 money' : 'Sell a sponsor for 4 money'; }
-      case 'spTrade': return { money: '1 X-token for 5 money', x: '5 money for 1 X-token', repx: '1 X-token for 1 reputation', repm: '5 money for 1 reputation' }[mv.o];
+      case 'spCard': { var sc = G.pend[G.pend.length - 1]; return sc.alt === 4 ? 'Swap a sponsor' : sc.side === 2 ? 'Sell card: 4 money' : 'Sell sponsor: 4 money'; }
+      case 'spTrade': return { money: '1 X: 5 money', x: '5 money: 1 X', repx: '1 X: 1 rep', repm: '5 money: 1 rep' }[mv.o];
       case 'assocGo': return 'Skip the task and take another action';
       case 'assocDraw': return 'Take a card instead of donating';
-      case 'spLess': return 'One sponsor counts 2 levels less';
+      case 'spLess': return 'Discard: sponsor level -2';
       case 'shift': { var mb = G.pl[WH.toMove(G)].bld[mv.i]; return 'Move the ' + bldName(mb.type); }
       case 'grow': return 'Enlarge the enclosure';
       case 'cheer': return 'Take 2 appeal';
@@ -519,7 +519,7 @@ var WHR = (function () {
       case 'mult': return 'Multiplier on ' + actName(mv.a);
       case 'zoo': return 'Partner zoo: ' + iconName(mv.c);
       case 'uni': return 'University: ' + unis(mv.u);
-      case 'dropFinal': return 'Drop final card ' + nm(mv.f);
+      case 'dropFinal': return 'Drop ' + nm(mv.f) + ': ' + WH.API.FINAL[mv.f].text;
       case 'keepFinal': return 'Keep final card ' + nm(mv.f);
       case 'tuck': return 'Tuck ' + nm(mv.c);
       case 'sell': return 'Sell ' + nm(mv.c);
@@ -553,7 +553,7 @@ var WHR = (function () {
   function unis(u) { var x = (D.unis || []).concat(D.sea.schools).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
   function chooseName(o) {
     var M = { m5: '+5 money', m10: '+10 money', enc3: 'Free size 3 enclosure', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', rep2: '+2 reputation', x3: '+3 X-tokens', card: 'Draw a card', worker: 'Wake a helper', tileOrMoney: 'Bonus tile or money', upgrade: 'Upgrade an action card', cp1: '+1 conservation', cp2: '+2 conservation', kiosk: 'Free kiosk', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', house: 'Free reptile house or aviary' };
-    if (/^(k(work|cond|icon|slot|spon)|gear|pocket|goal|a1)$/.test(o)) return BONUS[o][1] + ': ' + BONUS[o][2];
+    if (/^(k(work|cond3?|icon|slot|spon)|gear|pocket|goal|a1|stalls3|adapt[13]|store|shift|mark|shark|scav3|wave)$/.test(o)) return BONUS[o][1] + ': ' + BONUS[o][2];
     if (BONUS[o] && INCOME.test(o)) return BONUS[o][1] + ', now and at every break';
     if (!M[o] && BONUS[o]) return BONUS[o][1];
     return M[o] || String(o);

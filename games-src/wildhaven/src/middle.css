@@ -80,6 +80,7 @@
 .whm-steps i { font-style: normal; font-weight: 700; display: flex; align-items: center; gap: 2px; padding: 3px 5px; border-radius: 5px; background: #fbe8cb; white-space: nowrap; } .whm-steps small { font-size: var(--t2); font-weight: 800; margin-right: 3px; } .whm-steps small::after { content: ':'; }
 .whm-steps .whm-hit { background: #358246; color: #fffaf0; } .whm-steps .wh-ic, .whm-steps .wh-ic svg { width: 16px; height: 16px; display: inline-block; }
 .whm-goalwin, .wh-sheet .whm-goals, .whm-goalwin .whm-goals { display: flex; flex-direction: column; gap: 10px; } .whm-goalwin .whm-goal, .wh-sheet .whm-goal { grid-template-columns: 1fr; padding: 10px 12px; row-gap: 4px; } .whm-goalwin .whm-steps, .wh-sheet .whm-steps { grid-column: 1; grid-row: auto; }
+.whm-many .whm-gtx { display: none; }   /* 3 or more goals to choose from: the choice itself says what each counts */
 .whm-goalwin p { margin: 0; font-size: var(--t2); line-height: 1.35; }
 .wht-goalb { flex: 0 0 auto; min-height: 44px; max-width: 78px; padding: 2px 8px; border: 0; border-radius: 7px; background: #fff6e5; color: #4a3540; font: 700 var(--t1)/1.15 var(--body); box-shadow: 3px 3px 0 -1px #e6c9a0, 0 3px 6px rgba(110, 70, 80, .17); }
 @media (max-width: 719px) {

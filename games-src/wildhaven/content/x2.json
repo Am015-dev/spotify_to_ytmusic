@@ -1,7 +1,7 @@
 {
  "box": "x2",
  "name": "Sea Wing",
- "switch": "wing (off by default)",
+ "switch": "wing",
  "cards": [
   {
    "id": "a529",
@@ -218,7 +218,7 @@
     }
    ],
    "copies": 1,
-   "effect": "Use one ability of another sea animal of yours (never a reef effect).",
+   "effect": "Use one ability of another sea animal (never a reef effect). It is a reef dweller without an effect of its own: playing it wakes the reef.",
    "sources": [
     "photo / fan list (numbers)",
     "glossary (effect words)"
@@ -1146,7 +1146,8 @@
    "level": 5,
    "needs": {},
    "icons": [
-    "sci"
+    "sci",
+    "sea"
    ],
    "copies": 1,
    "effect": "Each sea icon you add: retire a person sponsor of yours for 1 conservation, or turn over 3 cards and keep 1 sponsor.",
@@ -1383,7 +1384,7 @@
    "id": "s269",
    "name": "Paddock Stretcher",
    "kind": "sponsor",
-   "effect": "per Australia icon enlarge a standard enclosure by 1 or 2 appeal; end 1 appeal per tucked card, max 5",
+   "effect": "per Australia icon you may enlarge a standard enclosure by 1 space (placement bonus on the new space counts); if an animal lives in it, 2 appeal; end 1 appeal per tucked card, max 5",
    "public": "yes",
    "in": true,
    "level": 5,
@@ -1458,7 +1459,8 @@
    "needs": {
     "s2": 1
    },
-   "icons": []
+   "icons": [],
+   "wave": true
   },
   {
    "id": "s280",
@@ -1541,171 +1543,334 @@
    "id": "r001",
    "name": "Replacement 001",
    "kind": "replaced final",
-   "effect": "base card 001 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "same count as the base card, 1, 2, 3, 4 conservation at 1, 2, 3, 4",
+   "public": "yes",
+   "in": true,
+   "game": "f001w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "th": [
+    1,
+    2,
+    3,
+    4
+   ]
   },
   {
    "id": "r003",
    "name": "Replacement 003",
    "kind": "replaced final",
-   "effect": "base card 003 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "same count as the base card, 1, 2, 3, 4 conservation at 3, 4, 5, 7",
+   "public": "yes",
+   "in": true,
+   "game": "f003w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "th": [
+    3,
+    4,
+    5,
+    7
+   ]
   },
   {
    "id": "r005",
    "name": "Replacement 005",
    "kind": "replaced final",
-   "effect": "base card 005 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "same count as the base card, 1, 2, 3, 4 conservation at 2, 3, 4, 5",
+   "public": "yes",
+   "in": true,
+   "game": "f005w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "th": [
+    2,
+    3,
+    4,
+    5
+   ]
   },
   {
    "id": "r008",
    "name": "Replacement 008",
    "kind": "replaced final",
-   "effect": "base card 008 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "same count as the base card, 1, 2, 3, 4 conservation at 3, 5, 7, 9",
+   "public": "yes",
+   "in": true,
+   "game": "f008w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "th": [
+    3,
+    5,
+    7,
+    9
+   ]
   },
   {
    "id": "r009",
    "name": "Replacement 009",
    "kind": "replaced final",
-   "effect": "base card 009 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "same as the base card; sea is one more animal kind that counts; not used in solo",
+   "public": "yes",
+   "in": true,
+   "game": "f009",
+   "sources": [
+    "photo of the printed card"
+   ]
   },
   {
    "id": "r010",
    "name": "Replacement 010",
    "kind": "replaced final",
-   "effect": "base card 010 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "same count as the base card, 1, 2, 3, 4 conservation at 1, 3, 5, 6",
+   "public": "yes",
+   "in": true,
+   "game": "f010w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "th": [
+    1,
+    3,
+    5,
+    6
+   ]
   },
   {
    "id": "r011",
    "name": "Replacement 011",
    "kind": "replaced final",
-   "effect": "base card 011 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "same count as the base card, 1, 2, 3, 4 conservation at 2, 4, 6, 7",
+   "public": "yes",
+   "in": true,
+   "game": "f011w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "th": [
+    2,
+    4,
+    6,
+    7
+   ]
   },
   {
    "id": "r101",
    "name": "Replacement 101",
    "kind": "replaced project",
-   "effect": "base card 101 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "different animal kinds, sea included",
+   "public": "yes",
+   "in": true,
+   "game": "p101",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "needs": [
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   {
    "id": "r102",
    "name": "Replacement 102",
    "kind": "replaced project",
-   "effect": "base card 102 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "different continents, unchanged",
+   "public": "yes",
+   "in": true,
+   "game": "p102",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "needs": [
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ]
   },
   {
    "id": "r131",
    "name": "Replacement 131",
    "kind": "replaced project",
-   "effect": "base card 131 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "large animals: one less needed on each place",
+   "public": "yes",
+   "in": true,
+   "game": "p131w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "needs": [
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ]
   },
   {
    "id": "r207",
    "name": "Replacement 207",
    "kind": "replaced sponsor",
-   "effect": "base card 207 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "unchanged; sea counts as a kind",
+   "public": "yes",
+   "in": true,
+   "game": "s207",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 4,
+   "icons": [
+    "sci"
+   ]
   },
   {
    "id": "r208",
    "name": "Replacement 208",
    "kind": "replaced sponsor",
-   "effect": "base card 208 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "unchanged; sea counts as a kind",
+   "public": "yes",
+   "in": true,
+   "game": "s208",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 4,
+   "icons": [
+    "sci"
+   ]
   },
   {
    "id": "r225",
    "name": "Replacement 225",
    "kind": "replaced sponsor",
-   "effect": "base card 225 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "unchanged",
+   "public": "yes",
+   "in": true,
+   "game": "s225",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 3,
+   "icons": [
+    "sci"
+   ]
   },
   {
    "id": "r226",
    "name": "Replacement 226",
    "kind": "replaced sponsor",
-   "effect": "base card 226 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "unchanged; 2 reputation",
+   "public": "yes",
+   "in": true,
+   "game": "s226",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 6,
+   "icons": [
+    "sci"
+   ]
   },
   {
    "id": "r227",
    "name": "Replacement 227",
    "kind": "replaced sponsor",
-   "effect": "base card 227 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "unchanged, but the cards turned over while searching go under the deck",
+   "public": "yes",
+   "in": true,
+   "game": "s227",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 6,
+   "icons": []
   },
   {
    "id": "r250",
    "name": "Replacement 250",
    "kind": "replaced sponsor",
-   "effect": "base card 250 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "one more icon (sea), and beside 2 water spaces instead of 1; each reptile icon: sell up to 2 cards for 4 money each",
+   "public": "yes",
+   "in": true,
+   "game": "s250w",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 5,
+   "icons": [
+    "rept",
+    "sea"
+   ]
   },
   {
    "id": "r261",
    "name": "Replacement 261",
    "kind": "replaced sponsor",
-   "effect": "base card 261 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "unchanged; sea counts as a kind; 1 conservation, 1 appeal",
+   "public": "yes",
+   "in": true,
+   "game": "s261",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 3,
+   "icons": []
   },
   {
    "id": "r262",
    "name": "Replacement 262",
    "kind": "replaced sponsor",
-   "effect": "base card 262 with \"all kinds\" read as \"different kinds\"; some re-powered",
-   "public": "partly",
-   "why": "new values of the re-powered ones not found",
-   "in": false
+   "effect": "unchanged; sea counts as a kind",
+   "public": "yes",
+   "in": true,
+   "game": "s262",
+   "sources": [
+    "photo of the printed card"
+   ],
+   "level": 5,
+   "icons": []
   },
   {
    "id": "x-animals-1",
    "name": "Easygoing Keeper",
    "kind": "action card",
-   "effect": "may ignore 1 condition when playing only 1 card",
+   "effect": "if the action allows 2 animals (side I at 5, II at 3+) and you play only 1, it may ignore 1 condition",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "x-animals-2",
@@ -1727,9 +1892,13 @@
    "id": "x-animals-4",
    "name": "Window Shopper",
    "kind": "action card",
-   "effect": "mark a display animal after the action",
+   "effect": "mark a display animal after the action; II also 1 reputation for an animal played from the display with your own mark",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "x-association-1",
@@ -1770,17 +1939,25 @@
    "id": "x-build-1",
    "name": "Picnic Builder",
    "kind": "action card",
-   "effect": "one extra pavilion, +3 money (II +2)",
+   "effect": "one extra pavilion for 3 money in all (II 2)",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "x-build-2",
    "name": "Snack Builder",
    "kind": "action card",
-   "effect": "one extra kiosk, +3 money (II +2)",
+   "effect": "one extra kiosk for 3 money in all (II 2)",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "x-build-3",
@@ -1794,9 +1971,13 @@
    "id": "x-build-4",
    "name": "Terrain Crew",
    "kind": "action card",
-   "effect": "pay 2 to build over water or rock (II gain 2)",
+   "effect": "1 rock or water space an action may be built over: pay 2 (II gain 2)",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "x-cards-1",
@@ -1845,25 +2026,37 @@
    "id": "x-sponsors-2",
    "name": "Fund Drive",
    "kind": "action card",
-   "effect": "+3 money on money gained (II +5)",
+   "effect": "if the action brings money (break option or a sponsor played), 3 more, once (II 5)",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "x-sponsors-3",
    "name": "Clear Out",
    "kind": "action card",
-   "effect": "discard a sponsor for 4 money (II any card, or level -2)",
+   "effect": "discard 1 sponsor for 4 money; II discard any card for 4 money or to count a played sponsor 2 levels less",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "x-sponsors-4",
    "name": "Talent Swap",
    "kind": "action card",
-   "effect": "discard a sponsor to take a display sponsor (II after a break play a hand sponsor by paying)",
+   "effect": "I discard a sponsor to take a display sponsor; II with the break option you may discard any card to play a hand sponsor by paying its level",
    "public": "yes",
-   "in": true
+   "in": true,
+   "sources": [
+    "photo",
+    "glossary"
+   ]
   },
   {
    "id": "n-animals-1",
@@ -1871,8 +2064,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-animals-2",
@@ -1880,8 +2073,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-animals-3",
@@ -1889,8 +2082,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-animals-4",
@@ -1898,8 +2091,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-association-1",
@@ -1907,8 +2100,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-association-2",
@@ -1916,8 +2109,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-association-3",
@@ -1925,8 +2118,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-association-4",
@@ -1934,8 +2127,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-build-1",
@@ -1943,8 +2136,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-build-2",
@@ -1952,8 +2145,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-build-3",
@@ -1961,8 +2154,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-build-4",
@@ -1970,8 +2163,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-cards-1",
@@ -1979,8 +2172,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-cards-2",
@@ -1988,8 +2181,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-cards-3",
@@ -1997,8 +2190,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-cards-4",
@@ -2006,8 +2199,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-sponsors-1",
@@ -2015,8 +2208,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-sponsors-2",
@@ -2024,8 +2217,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-sponsors-3",
@@ -2033,8 +2226,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "n-sponsors-4",
@@ -2042,8 +2235,8 @@
    "kind": "replacement action card",
    "effect": "same power as the base card; side I may also build aquariums",
    "public": "yes",
-   "why": "the game already uses these powers",
-   "in": false
+   "why": "the same action as the base card; aquariums on side I of build",
+   "in": true
   },
   {
    "id": "tank2",
@@ -2133,7 +2326,7 @@
    "sources": [
     "rule book"
    ],
-   "in": false,
+   "in": true,
    "built": true
   },
   {
@@ -2146,7 +2339,7 @@
    "sources": [
     "rule book"
    ],
-   "in": false,
+   "in": true,
    "built": true
   },
   {
@@ -2159,7 +2352,7 @@
    "sources": [
     "rule book"
    ],
-   "in": false,
+   "in": true,
    "built": true
   },
   {
@@ -2172,7 +2365,7 @@
    "sources": [
     "rule book"
    ],
-   "in": false,
+   "in": true,
    "built": true
   },
   {
@@ -2185,7 +2378,7 @@
    "sources": [
     "rule book"
    ],
-   "in": false,
+   "in": true,
    "built": true
   },
   {
@@ -2198,7 +2391,7 @@
    "sources": [
     "rule book"
    ],
-   "in": false,
+   "in": true,
    "built": true
   },
   {
@@ -2211,8 +2404,92 @@
    "sources": [
     "rule book"
    ],
-   "in": false,
+   "in": true,
    "built": true
+  },
+  {
+   "id": "t-kcond3",
+   "name": null,
+   "kind": "bonus tile",
+   "effect": "kept: ignore up to 3 conditions on 1 animal",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "glossary (text and picture)"
+   ],
+   "in": true
+  },
+  {
+   "id": "t-kwork",
+   "name": null,
+   "kind": "bonus tile",
+   "effect": "kept: 1 helper back from the board",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "glossary (text and picture)"
+   ],
+   "in": true
+  },
+  {
+   "id": "t-kicon",
+   "name": null,
+   "kind": "bonus tile",
+   "effect": "kept: any icon when supporting a base project",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "glossary (text and picture)"
+   ],
+   "in": true
+  },
+  {
+   "id": "t-stalls3",
+   "name": null,
+   "kind": "bonus tile",
+   "effect": "at once: 3 free kiosks or pavilions, any mix",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "glossary (text and picture)"
+   ],
+   "in": true
+  },
+  {
+   "id": "t-adapt3",
+   "name": null,
+   "kind": "bonus tile",
+   "effect": "at once: draw 3 final cards, then discard 3",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "glossary (text and picture)"
+   ],
+   "in": true
+  },
+  {
+   "id": "t-pocket",
+   "name": null,
+   "kind": "bonus tile",
+   "effect": "at once take 1 display card; hand limit +1 for good (4, or 6 with the hand university)",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "glossary (text and picture)"
+   ],
+   "in": true
+  },
+  {
+   "id": "t-kspon",
+   "name": null,
+   "kind": "bonus tile",
+   "effect": "replaces the base tile: play a hand sponsor for its level, now kept until used",
+   "copies": 1,
+   "public": "yes",
+   "sources": [
+    "glossary (text and picture)"
+   ],
+   "in": true
   }
  ]
 }

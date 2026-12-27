@@ -1,52 +1,317 @@
 [
  {
-  "id": "11",
-  "name": null,
+  "id": "T",
+  "printed": "11",
+  "name": "Notebook Caves",
   "kind": "zoo map",
   "public": "yes",
-  "built": false,
-  "effect": "caves: 3 notepad spaces; gaining one stores 1 hand card under the notepad (take back at any time), each break 2 money per stored card. Left edge: cards, enclosure of size 2, 5 money (3 pink), then determination-like II upgrade, helper, 12 money, 3 X-tokens",
-  "source": "photo (board picture read)",
-  "why": "needs new engine rules; not built yet"
+  "built": true,
+  "effect": "3 store places. A store bonus puts 1 hand card there; take it back at any time; not part of the hand (limit, thieves); each break 2 money for each. Pair bonuses for 1+1, 2+2, 3+3 partner zoos and universities.",
+  "source": "photo of the board; rule sheet",
+  "test": "tests/pack-test.js",
+  "rows": [
+   "W.RR2....",
+   "..2..RR..",
+   "..R.R2...",
+   "R.....W..",
+   "W.......W",
+   "....WW.WR",
+   "-.-.-R-.-"
+  ],
+  "bonus": {
+   "2,0": "x",
+   "1,1": "card",
+   "5,1": "store",
+   "1,3": "store",
+   "1,4": "shift",
+   "4,4": "card",
+   "0,5": "clever",
+   "2,6": "x",
+   "1,7": "m5",
+   "4,7": "store",
+   "6,7": "rep"
+  },
+  "left": [
+   "isnap",
+   "ienc2",
+   "im5",
+   "upgrade",
+   "worker",
+   "m12",
+   "x3"
+  ],
+  "zooBonus": [
+   null,
+   "worker",
+   "cp1"
+  ],
+  "uniBonus": [
+   null,
+   null
+  ],
+  "helperBonus": [
+   null,
+   "upgrade",
+   "cp1"
+  ],
+  "pairBonus": [
+   "upgrade",
+   "shift",
+   "cp1"
+  ]
  },
  {
-  "id": "12",
-  "name": null,
+  "id": "U",
+  "printed": "12",
+  "name": "Thinking Machine",
   "kind": "zoo map",
   "public": "yes",
-  "built": false,
-  "effect": "4 black cover spaces (map, one university, one helper place); each covers the lowest open action strength 1, 2, 4, 5; strength 3 stays; an action moves up to the next open number (up to 6)",
-  "source": "photo (board picture read)",
-  "why": "needs new engine rules; not built yet"
+  "built": true,
+  "effect": "4 dark bonuses: two map spaces, the second university, the third helper. Each covers the lowest open slot of 1, 2, 4, 5 (3 never); an action there has the next open number, up to 6. For the Cards and Animals actions 6 counts as 5. Uncovering a space gives the number back. Not placement bonuses.",
+  "source": "photo of the board; rule sheet",
+  "test": "tests/pack-test.js",
+  "rows": [
+   "...W.R2R.",
+   ".........",
+   "R.2.WR...",
+   "WW..RR.W.",
+   "W....2...",
+   "...R..R..",
+   "-R-.-W-.-"
+  ],
+  "bonus": {
+   "0,0": "rep",
+   "2,1": "clever",
+   "4,1": "clever",
+   "5,2": "x",
+   "3,3": "card",
+   "0,4": "m5",
+   "5,5": "x",
+   "1,6": "mark",
+   "5,7": "adapt1",
+   "3,8": "card"
+  },
+  "left": [
+   "isnap",
+   "ienc2",
+   "im5",
+   "magnet",
+   "worker",
+   "m12",
+   "x3"
+  ],
+  "zooBonus": [
+   null,
+   "worker",
+   "cp2"
+  ],
+  "uniBonus": [
+   "dark",
+   null
+  ],
+  "helperBonus": [
+   null,
+   "dark",
+   "cp1"
+  ],
+  "pairBonus": [
+   "upgrade",
+   "upgrade"
+  ],
+  "dark": [
+   "0,8",
+   "5,0"
+  ]
  },
  {
-  "id": "13",
-  "name": null,
+  "id": "V",
+  "printed": "13",
+  "name": "Four Corners",
   "kind": "zoo map",
   "public": "yes",
-  "built": false,
-  "effect": "4 corner areas split by rock and water lines; a fully covered area pays its bonus at once and at every break (3 money, a pouch-like card bonus, 2 appeal, 1 reputation); full map pays nothing; a 2-appeal space in the middle",
-  "source": "photo (board picture read)",
-  "why": "needs new engine rules; not built yet"
+  "built": true,
+  "effect": "Starts with a size-2 pen in the middle. 4 corners; a full one pays now and as income: top 3 money, right 2 appeal, bottom 1 reputation, left look at 4 cards and keep 1 animal. Uncovered and filled again: paid again. No 7 appeal for a full map.",
+  "source": "photo of the board; rule sheet",
+  "test": "tests/pack-test.js",
+  "rows": [
+   "R.......W",
+   ".RR...WW2",
+   "...R.W...",
+   ".........",
+   "..WW.RR.2",
+   "WW.....RR",
+   "-.-.-.-.-"
+  ],
+  "bonus": {
+   "1,3": "m2",
+   "1,5": "m2",
+   "2,1": "mark",
+   "4,1": "mark",
+   "3,3": "card",
+   "3,5": "clever",
+   "2,7": "a1",
+   "4,7": "a1",
+   "4,4": "x",
+   "6,1": "x",
+   "6,7": "x"
+  },
+  "left": [
+   "isnap",
+   "ishark",
+   "im5",
+   "adapt3",
+   "worker",
+   "m12",
+   "x3"
+  ],
+  "zooBonus": [
+   "upgrade",
+   "worker",
+   "cp1"
+  ],
+  "uniBonus": [
+   "upgrade",
+   "cp2"
+  ],
+  "helperBonus": null,
+  "areas": {
+   "1": "m3",
+   "2": "a2",
+   "3": "rep",
+   "4": "hunter4"
+  },
+  "zones": [
+   "-1111111-",
+   "4-1111-22",
+   "444---222",
+   "4444-2222",
+   "444-3-322",
+   "--33333--",
+   "-3-3-3-3-"
+  ],
+  "enc2": [
+   "2,4",
+   "3,4"
+  ]
  },
  {
-  "id": "14",
-  "name": null,
+  "id": "W",
+  "printed": "14",
+  "name": "Palm Bay",
   "kind": "zoo map",
   "public": "yes",
-  "built": false,
-  "effect": "3 wave spaces; find a person sponsor, once at the start and on each gain; left edge has a fourth pink place that finds one; partner zoo and university track differ",
-  "source": "photo (board picture read)",
-  "why": "needs new engine rules; not built yet"
+  "built": true,
+  "effect": "Find a person sponsor (others under the deck) at the start, before choosing cards: keep 5 of 9; and with each new helper. Wave space: the oldest display card is thrown away and replaced. Fourth pink left-edge place: play a person sponsor from the hand for free, at once and each break.",
+  "source": "photo of the board; rule sheet",
+  "test": "tests/pack-test.js",
+  "rows": [
+   "......WRW",
+   "R..W..R.W",
+   ".2.R.R..R",
+   ".........",
+   ".RW..2..W",
+   ".....W2.W",
+   "-.-.-.-W-"
+  ],
+  "bonus": {
+   "3,0": "card",
+   "1,1": "rep",
+   "5,1": "x",
+   "3,2": "x",
+   "0,3": "clever",
+   "4,3": "wave",
+   "1,5": "card",
+   "6,5": "m5",
+   "2,6": "wave",
+   "1,7": "shark",
+   "5,7": "shark",
+   "3,8": "wave"
+  },
+  "left": [
+   "isnap",
+   "ienc2",
+   "im5",
+   "iperson",
+   "worker",
+   "m12",
+   "x3"
+  ],
+  "zooBonus": [
+   "upgrade",
+   "worker",
+   "cp1"
+  ],
+  "uniBonus": [
+   "upgrade",
+   "cp1"
+  ],
+  "helperBonus": [
+   "find",
+   "find",
+   [
+    "cp1",
+    "find"
+   ]
+  ]
  },
  {
-  "id": "T1",
-  "name": null,
+  "id": "X",
+  "printed": "T1",
+  "name": "Champions Field",
   "kind": "zoo map",
   "public": "yes",
-  "built": false,
-  "effect": "3 university places and partner zoos as other maps; once the top left bonus space is freed: once a turn discard 1 hand card for +1 strength",
-  "source": "photo (board picture read)",
-  "why": "needs new engine rules; not built yet"
+  "built": true,
+  "effect": "Once the top left-edge bonus is freed: once in each of your turns discard 1 hand card for +1 strength of an action; goes together with X-tokens.",
+  "source": "photo of the board; rule sheet",
+  "test": "tests/pack-test.js",
+  "rows": [
+   "RR...2...",
+   "....WW..W",
+   ".WR..2..W",
+   "..2R...W.",
+   "R...R....",
+   "R......RW",
+   "-.-.-.-W-"
+  ],
+  "bonus": {
+   "1,1": "x",
+   "3,1": "card",
+   "5,1": "m5",
+   "0,3": "x",
+   "2,3": "scav3",
+   "3,4": "spon",
+   "5,4": "mark",
+   "2,6": "card",
+   "4,6": "clever",
+   "1,7": "m5",
+   "4,8": "card"
+  },
+  "left": [
+   "icard",
+   "ienc2",
+   "im5",
+   "rep3",
+   "worker",
+   "m12",
+   "x3"
+  ],
+  "zooBonus": [
+   null,
+   "worker",
+   "cp1"
+  ],
+  "uniBonus": [
+   null,
+   "cp1"
+  ],
+  "helperBonus": [
+   "rep",
+   "rep",
+   "cp1"
+  ],
+  "pairBonus": [
+   "upgrade",
+   "upgrade"
+  ]
  }
 ]

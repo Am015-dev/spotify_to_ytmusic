@@ -10,7 +10,7 @@ var WHBX = (function () {
   var G = function (k, l, list) { return { k: k, l: l, ids: list }; };
   var tanks = function (on) { return Object.keys(D.buildings).filter(function (k) { return !!D.buildings[k].set === on; }); };
   var bld = function (L) { return L.filter(function (s) { return s.bld; }).map(function (s) { return 'B:' + s.id; }); };
-  var newTiles = function () { return WH_SEA2.tiles(D.bonusTiles).filter(function (t) { return D.bonusTiles.indexOf(t) < 0; }); };
+  var newTiles = function (wing) { return WH_SEA2.tiles(D.bonusTiles, wing).filter(function (t) { return D.bonusTiles.indexOf(t) < 0; }); };
   var KINDS = [['pred', 'Predators'], ['herb', 'Grazers'], ['prim', 'Primates'], ['rept', 'Reptiles'], ['bird', 'Birds'], ['pet', 'Farm friends']];
   var GR = {
     base: function () {
@@ -25,9 +25,9 @@ var WHBX = (function () {
     x2: function () {
       var W = D.wing;
       return [G('a', 'Sea and shore animals', tag('c', ids(W.animals))), G('s', 'Sponsors', tag('c', ids(W.sponsors))), G('p', 'Projects', tag('c', ids(W.projects))), G('f', 'Final scoring', tag('c', ids(W.finals))), G('x', 'Alternate action cards', tag('x', ids(W.alts))),
-        G('b', 'Tanks', tag('b', tanks(true))), G('u', 'Animal schools', tag('u', ids(D.sea.schools)))];
+        G('b', 'Tanks', tag('b', tanks(true))), G('u', 'Animal schools', tag('u', ids(D.sea.schools))), G('t', 'Bonus tiles', tag('t', newTiles(true))), G('r', 'Base cards with new numbers or signs', tag('c', W.again)), G('B', 'Special buildings', bld(W.sponsors))];
     },
-    x3: function () { return []; },
+    x3: function () { return [G('m', 'Zoo maps', tag('m', ids(D.packMaps)))]; },
     x4: function () { return [G('c', 'Cards', tag('c', ['a561', 's282']))]; },
     x5: function () { return [G('c', 'Card', tag('c', ['s281'])), G('B', 'Special building', bld(D.promo.sponsors))]; },
     own: function () { var S = D.sea; return [G('s', 'Our sea cards', tag('c', ids(S.animals.concat(S.sponsors, S.projects, S.finals)))), G('w', 'Action twists', tag('w', ids(S.twists))), G('B', 'Sea buildings', bld(S.sponsors)), G('t', 'Kept tiles', tag('t', newTiles())), G('c', 'Cards', tag('c', ['a651', 's651', 's652'])), G('B', 'Special building', bld(D.guests.sponsors)), G('m', 'Zoo maps', tag('m', ids(D.newMaps.concat(D.plotMaps))))]; },
@@ -54,7 +54,7 @@ var WHBX = (function () {
     var out = { n: WHR.nm(c.id), pic: pic, y: y };
     if (c.type === 'animal') {
       out.ty = 'Animal, costs ' + c.cost + ' money';
-      y.push(['Kind', (c.cat || []).concat(c.cont || []).map(icon).join(', ')], ['Lives in', WHR.homeName(c) || 'an enclosure of size ' + c.size]);
+      y.push(['Kind', (c.cat || []).concat(c.cont || []).map(icon).join(', ')], ['Lives in', c.set === 'wing' ? c.sp.map(function (h) { return { aq: 'a tank, taking ' + h.n + ' of its room', rh: 'the reptile house', av: 'the aviary', pz: 'the petting yard' }[h.t]; }).concat(c.std ? ['an enclosure of size ' + c.size] : []).join(', or ') : WHR.homeName(c) || 'an enclosure of size ' + c.size]);
       if (c.rock || c.water) y.push(['Beside', [c.rock ? c.rock + ' rock' : '', c.water ? c.water + ' water' : ''].filter(Boolean).join(', ')]);
       out.x = c.text || 'No special ability.';
     } else if (c.type === 'sponsor') {
@@ -71,7 +71,7 @@ var WHBX = (function () {
   }
   function card(id) {
     var t = id[0], k = id.slice(2);
-    if (t === 'c') return play(WH.CARD[k] || D.finals.concat(D.sea.finals, D.wing.finals).filter(function (f) { return f.id === k; })[0] || D.projects.concat(D.sea.projects).filter(function (p) { return p.id === k; })[0]);
+    if (t === 'c') return play(WH.CARD[k] || WH.API.FINAL[k] || D.projects.concat(D.sea.projects).filter(function (p) { return p.id === k; })[0]);
     if (t === 'A') { var a = k.split('-')[0], two = k.split('-')[1] === '2', L = rule(a === 'animals' && two ? 'animals2' : PAGE[a]); return { n: N.actions[a] + (two ? ', side II' : ', side I'), ty: 'Action card', pic: actPic(a), y: L.map(function (s) { var i = s.indexOf(': '); return i > 0 && i < 24 ? [s.slice(0, i), s.slice(i + 2)] : ['Rule', s]; }) }; }
     if (t === 'x') { var x = D.wing.alts.filter(function (a) { return a.id === k; })[0]; return { n: x.name, ty: 'Alternate ' + D.wing.altName[x.kind] + ' card', pic: actPic(x.kind), x: x.text }; }
     if (t === 'u') { var u = WH.API.uniOf(k); return { n: u.name, ty: u.cat ? 'Animal school' : 'University', pic: img(WHART.url(u.cat ? 'ui-cat-' + { bird: 'bird', pred: 'predator', herb: 'herbivore', rept: 'reptile', prim: 'primate', sea: 'sea' }[u.cat] : 'u-U' + k.slice(1))), x: [u.cat ? 'One ' + icon(u.cat) + ' icon and the next card of that kind.' : '', u.hand ? 'Hand limit ' + u.hand + '.' : '', u.sci ? u.sci + ' Research.' : '', u.rp ? u.rp + ' reputation.' : ''].filter(Boolean).join(' ') }; }
@@ -83,16 +83,14 @@ var WHBX = (function () {
     var s = WH.CARD[k]; return { n: s.name, ty: 'Special building, ' + D.shapes[k].length + ' spaces', pic: shape(k), x: 'Built with its sponsor card. ' + s.text };
   }
   var box = function (b, n, d, k, book, o) { return Object.assign({ b: b, n: n, d: d, k: k, book: book, what: 'cards and tiles', groups: GR[b] }, o || {}); };
-  // Printed boxes a player cannot start: one short list under the playable ones, no switch. Old saves with them still play on (data and engine stay).
-  var NOTIN = ['Sea Wing: not in the game yet (93 of 139 cards and tiles in)',
-    'Five Plots: not in the game yet (0 of 5 maps)'];
   var B = [
     box('base', 'Base box', 'Animals, sponsors, projects, action cards, maps and buildings.', null, 297, { p: 'Also in the box, with no text of their own: the game board and the helper board, enclosure, kiosk and pavilion tiles without limit, money, X-tokens, double, sting and squeeze tokens, the break token, the solo tile and each player’s counters, helpers and cubes. The rules are under Rules and Words.' }),
     box('x1', 'Ravine Maps', 'Two more zoo maps. Switch: New maps.', ['maps'], 2, { what: 'maps' }),
+    box('x2', 'Sea Wing', 'Sea animals and their tanks, animal schools, other action cards and new tiles.', ['wing'], 118, { p: 'Also in the box: the action cards of the base box in a new layout with the same actions, a helper board with room for the schools, 3 more kiosk and pavilion tiles, the generic school tile, the solo tile, and other counters and cubes.' }),
+    box('x3', 'Five Plots', 'Five more zoo maps. Switch: Five plots.', ['pack'], 5, { what: 'maps' }),
     box('x4', 'Guest Cards', 'Two more cards. The Guests switch also turns the Game Hall.', ['guests'], 2, { what: 'cards' }),
     box('x5', 'Game Hall', 'One card and its building. The Guests switch also turns the Guest Cards.', ['guests'], 2),
-    box('x6', 'Redrawn Maps', 'Eight of the base maps with their spaces drawn anew.', ['redrawn'], 8, { what: 'maps' }),
-    box('none', 'Not in the game', NOTIN.join('\n'), null, 0, { say: 'these cannot be played', inL: 'missing', inT: 'not in the game', groups: function () { return []; } })];
+    box('x6', 'Redrawn Maps', 'Eight of the base maps with their spaces drawn anew.', ['redrawn'], 8, { what: 'maps' })];
   return GXBOX({
     boxes: B, card: card, title: function () { var T = document.querySelector('#wh-title'); return !!T && !T.hidden; },
     get: function (k) { return WHP.boxes.get(k); }, put: function (k, v) { WHP.boxes.put(k, v); }, save: function () { WHP.boxes.save(); },
