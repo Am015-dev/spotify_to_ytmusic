@@ -71,3 +71,17 @@ Built 27 Dec, box D (cards, tiles and town read from photos, both books read; co
 - A monster that comes to another hero while the monsters act waits for that hero's turn.
 - 100 gold for each neighbour saved (adventure 8) is dealt out one by one among the heroes who were there; in the town gold can be handed on.
 - Four players' roles, "the player on my left / right", go by the order of the heroes round the table.
+
+Built 27 Dec, box F (monsters, villains, encounters, treasures, spells, traps, runes, all 65 power cards and the hero cards read from card pictures of one workshop mod, both books read, the level 3 marker from a product photo of the printed piece; content/box-f.json). Where the print is silent, or we simplify:
+- Level 3 adds what its marker shows: +0 armour, +2 hit points, +0 speed, +1 surge value, one help and one master card. Level 4: the numbers stand in no source we can read, so it is out.
+- The Scorpion's sting says "weaken" without a number for a hit, its miss says 1: played as 1. An errata list that we could not open (only quoted by others) is said to print 3.
+- The same list is said to change four more cards: level 1 armour of the kite maker 14 (his card 16), speed of the gravedigger at level 2 5 (his card 6), the first two lines of the Wrong Teacher the other way round (as printed his staff can hardly ever strike), and names of spells on two villains. We play the printed cards.
+- Brook, planks, gravestones, coffins and pillars have no printed rule: they do not block. No source shows how much room the villains take: they stand on 1 space.
+- The living floor stands on one free space of its tile as a figure; everybody on the tile counts as standing next to it.
+- The rune about goblins: its bad side does nothing, because no goblin lives in this box.
+- The double tile that takes the place of the stone lies with its arrow half at the edge we came from. No room for both halves: only the near one. The change brings no encounter.
+- "Until the next surge" is the hero's own. Used runes go back into the pile when it is empty.
+- The game itself takes the cheapest experience card where a card says "discard a monster card"; the wellspring of the kite maker saves the first three cards by itself; who shouts or wears the crown is the nearest, the others are not even considered.
+- The die that sets a card right after a throw is offered when the throw was not enough.
+- Damage that somebody takes over or gets back (porter, shield of faith, waistcoat) is counted first and given back at once.
+- An adventure played alone (outside the campaign, not in the book) uses the starting deck, cards up to 184, level 1, no gold.

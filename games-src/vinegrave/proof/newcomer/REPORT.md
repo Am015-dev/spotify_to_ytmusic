@@ -1,0 +1,11 @@
+# Vinegrave, second story, two people on one screen: newcomer test, 27 Dec
+Played by real taps, both seats, moves picked by the game's own thinker: chapter 1 and 3 on phone 402x724, chapter 2 and chapter 1 easy on laptop 2048x1085, each to its end screen (all lost); the won screen was reached by a set-up table. Chapter 3 went on past fault 1 only after the kept meeting was taken out of the save.
+1. BLOCKER, chapter 3 phone, round 4: a player keeps a FREE meeting for later, the partner (who kept none) takes the device: no prompt, no Pass, nothing glows. A reload does not help, the chapter is lost. Page error "reading 'enc'" in reach(), src/ui1.js:88: it looks in my own kept meetings, not the partner's. Free meetings are in the decks of chapters 2 to 6. Picture 1.
+2. BLOCKER, chapter 1 phone and chapter 2 laptop: bird button > "Use it now" on a meeting the partner kept: the table freezes with the same page error (likely caption(), src/ui2.js, case 'enc'). A reload brings the game back. Picture 2.
+3. Secret cards: after Player 2 picks a leader, "Start the chapter" shows Player 1's hand at once, no pass screen. "Continue your last game" on a player's own turn does the same. Picture 3.
+4. Wrong words after every action: "You 1 plays Trail Notes", "You 2 buys ...". Asking the partner's bird for a good reads "You 2 sends tablet" though Player 1 sent it. Picture 4, left.
+5. Wrong fact: the climb slip puts the Glass Moth on the "right stone" of step 6; it sits on the left one, as the rules page says. Picture 4, right.
+6. Unclear: the task "Use the wreck 7 times" means the Hollow Tree with the 7; another camp is called Old Wreck. A newcomer goes there.
+7. Whose turn: on the phone only a red frame and a colour tell it, no name; the prompt "Touch a glowing place or card" never names the player, and nothing says what the partner just did.
+8. Small: a reload before the first move loses the chosen chapter and leaders. Lost screens do not say who missed the temple, name only the Heron when the Moth stands too, and show "chapter score 10" beside "Accept it: -10". The partner's goods can be taken with no yes from the partner.
+Good: pass screen hides all, turn order with the crew, birds, fog, task card to either deck, Go on to chapter 2. Not tested: chapters 4 to 6, a chapter won by play, hard level.
