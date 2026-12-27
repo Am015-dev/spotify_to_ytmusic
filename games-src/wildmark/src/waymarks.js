@@ -17,7 +17,8 @@
   // the animals of cards A, B, C (one each) and D (two)
   var ANI = { peak: ['hawk', 'bear', 'elk', 'fox salmon'], forest: ['bear', 'elk', 'fox', 'salmon hawk'], meadow: ['elk', 'fox', 'salmon', 'bear hawk'], marsh: ['fox', 'salmon', 'hawk', 'bear elk'], river: ['salmon', 'hawk', 'bear', 'elk fox'] };
   W.WAYS = 'ABCDEFGHIJKL'.split('');
-  W.wayOffered = function (t, c) { return (c !== 'P2' && c !== 'P3') || t === 'forest'; };   // the printed text of P2 and P3 is on record for the forest only
+  var ON = { P2: ['peak', 'forest', 'river'], P3: ['forest', 'meadow'] };   // the lands whose printed P2 and P3 card has been seen
+  W.wayOffered = function (t, c) { return !ON[c] || ON[c].indexOf(t) >= 0; };
   W.WAY_PIECE = { peak: 'Lone rock', forest: 'Old giant', meadow: 'Golden tuft', marsh: 'Reed island', river: 'Great fall' };
   var pl = { bear: 'bears', elk: 'elk', salmon: 'salmon', hawk: 'hawks', fox: 'foxes' };
   W.wayInfo = function (t, c) {   // {title, rule} of a card

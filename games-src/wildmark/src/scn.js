@@ -74,7 +74,7 @@
   GXS.add({
     id: 'wm-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { UI.sv = 'title'; showTitle(); BXP.open(); return wait(300); },
-    checks: [{ kind: 'fn', name: 'only the far cards that are not on record are missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Far Waymarks 6 of 15 cards and tiles' || m || 'no gaps named'; } },
+    checks: [{ kind: 'fn', name: 'only the far cards that are not on record are missing', fn: function () { var m = BXP.missing().join(', '); return m === 'Far Waymarks 9 of 15 cards and tiles' || m || 'no gaps named'; } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave one box out', state: function () { return !!UI.setup.x.duo; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="base"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards h3').length; }, expect: function (a, b) { var n = BXP.total('base'); return n === 162 && !!document.querySelector('.bpg [data-bpcard="sc:15"]') || n + ' counted'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }]

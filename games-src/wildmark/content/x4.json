@@ -1,7 +1,7 @@
 {
  "box": "x4",
  "printed": 15,
- "in_source": 3,
+ "in_source": 6,
  "cards": [
   {
    "key": "forest P2",
@@ -33,11 +33,40 @@
    "numbers": [
     4
    ]
+  },
+  {
+   "key": "peak P2",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point per two animals of the same kind on peak.",
+   "source": "photo"
+  },
+  {
+   "key": "river P2",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "1 point per two animals of the same kind on river.",
+   "source": "photo"
+  },
+  {
+   "key": "meadow P3",
+   "kind": "waymark",
+   "copies": 1,
+   "text": "Largest meadow area 5, 6-7, 8-9, 10-11, 12+ tiles: 1 2 3 4 5.",
+   "source": "photo",
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   }
  ],
  "unknown": [
   "meadow P1",
-  "P1 peak, forest, river: not in these mods (ours from earlier photos)",
-  "P2 and P3 of peak, meadow, marsh, river (8 cards): in no mod checked"
- ]
+  "P1 peak, forest, river: not in these mods (ours from earlier photos; forest also in the 27 Dec photo)",
+  "P2 of meadow and marsh, P3 of peak, marsh and river: in no picture seen"
+ ],
+ "rule_sheet": "The new cards work like the other waymark cards; they may be shuffled into the matching piles; no card is removed (photo)."
 }

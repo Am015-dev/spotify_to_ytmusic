@@ -8,7 +8,7 @@ eq(letters({ promo: 1 }), { bear: 'Pabcd', elk: 'Pabcd', salmon: 'Pabcd', hawk: 
 // ---- box x1
 eq(S('salmon', 'p', [row(2, 's') + ' 2,0b', row(3, 's'), row(3, 's') + ' 3,0b', row(3, 's') + ' 0,1e 1,1e 2,1e', row(3, 's') + ' 0,1e 1,1e 3,0h', row(3, 's') + ' 3,0b 4,0b', row(3, 's') + ' -1,0b 3,0b']), [0, 0, 1, 5, 4, 1, 2], 'salmon P');
 eq(S('hawk', 'p', [row(1, 'h'), row(2, 'h'), '0,0h 1,0b 1,-1b 0,-1b -1,0b', '0,0h 5,0h', '0,0h 5,0h 9,5h', '0,0h ' + W.nb('0,0').map(c => c + 'b').join(' ')]), [4, 4, 0, 10, 14, 0], 'hawk P'); eq([1, 2, 3, 4, 5].map(k => sc(many(k, q => q + ',0h'), 'hawk', 'p')), [4, 10, 14, 18, 27], 'hawk P long');
-eq(S('fox', 'p', ['0,0f', '0,0f 1,0b', '0,0f 1,0b 0,1b', '0,0f 1,0b 0,1b -1,0b', '0,0f 1,0b 0,1b -1,0b 1,-1e 0,-1e -1,1s', '0,0f 1,0f']), [0, 1, 2, 2, 5, 0], 'fox P');
+eq(S('fox', 'p', ['0,0f', '0,0f 1,0b', '0,0f 1,0b 0,1b', '0,0f 1,0b 0,1b -1,0b', '0,0f 1,0b 0,1b -1,0b 1,-1e 0,-1e -1,1s', '0,0f 1,0f', '0,0f 1,0b 0,1b -1,0b 1,-1b']), [0, 1, 2, 2, 5, 0, 0], 'fox P');
 eq(S('bear', 'p', ['0,0b', row(2, 'b'), row(3, 'b'), '0,0b 1,0b 0,1b 1,1b', row(5, 'b'), row(2, 'b') + ' 9,0b 9,3b 9,6b', row(2, 'b') + ' 9,0b', '0,0b 9,0b 0,9b']), [2, 5, 9, 13, 0, 6, 5, 6], 'bear P: best size only');
 // ---- box x2
 eq(letters({ duo: 1 }), { bear: 'Tabcd', elk: 'abcd', salmon: 'abcd', hawk: 'Tabcd', fox: 'abcd' }, 'x2 draw'); eq(letters({ promo: 1, duo: 1 }).bear, 'PTabcd', 'x1 and x2 draw');

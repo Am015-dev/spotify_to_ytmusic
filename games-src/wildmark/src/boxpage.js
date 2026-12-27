@@ -54,7 +54,7 @@ const BXP = (() => {
     box('x1', 'Rare Visitors', 'One more card for every animal.', ['promo'], 5, { p: 'The printed rule sheet is not public; the rules book has our own page. These cards join only a drawn set of cards.' }),
     box('x2', 'Two Strangers', 'One more card for bear and hawk.', ['duo'], 2, { p: 'The box also has a rule card; its text is in the rules book. These cards join only a drawn set of cards.' }),
     box('x3', 'Waymarks', '45 more tiles, waymarks, harder cards and far scenarios.', ['tiles', 'cards', 'way'], 165, { off: ['far'], p: 'The 20 far scenarios and 20 goals follow the rule book.' }),
-    box('x4', 'Far Waymarks', 'More waymark cards. Needs Waymarks.', ['far'], 15, { print: 'Not in the game yet: the cards In pairs and Wide land for peak, meadow, marsh and river (8 cards), and one meadow card. Their printed text is not on record.' })];
+    box('x4', 'Far Waymarks', 'More waymark cards. Needs Waymarks.', ['far'], 15, { print: 'Not in the game yet: In pairs for meadow and marsh, Wide land for peak, marsh and river, and one more meadow card (6 cards). Their printed text is not on record.' })];
   const cfg = () => { const c = UI.setup || (UI.setup = Object.assign({ opp: 1, ai: 'gentle', humans: 1, cards: 'mix', scen: scenNext(), lim: 0, x: {} }, UI.prefs.setup || {})); xStart(c); c.x = c.x || {}; return c; };
   const title = () => !$('#start').hidden;
   return GXBOX({ boxes: B, card, open: '[data-bx-open]', tilesL: 'Tiles', get: k => !!cfg().x[k], put: (k, v) => { const x = cfg().x; x[k] = v ? 1 : 0; if (k === 'far' && v) x.way = x.tiles = 1; if (k === 'tiles' && !v) x.way = 0; },

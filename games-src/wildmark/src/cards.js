@@ -17,7 +17,7 @@
       P: { title: 'Open Sky', rule: 'Free spaces beside your hawks: 3, 6, 9, 12, 16, 20, 25, 30 score 2, 4, 7, 10, 14, 18, 22, 27.' }, T: { title: 'Two in Sight', rule: 'Hawks that see both an elk and a fox in a straight line: 1 to 7 score 3, 6, 9, 13, 17, 22, 27. Only a hawk blocks the view.' } },
     fox: { b: { title: 'Fox Pairs Seen', rule: 'Each fox: 3, 5, 7 for 1, 2, 3 kinds of animal pairs next to it (not foxes).' }, c: { title: 'Fox Favourite', rule: 'Each fox: 1 point per animal of the most common kind next to it (not foxes).' }, d: { title: 'Fox Dens', rule: 'Each pair of foxes: 5, 7, 9, 11 for 1-4 kinds of animal pairs around it (not foxes).' },
       E: { title: 'In the Crowd', rule: 'Each fox: 4 with animals on all six sides, 2 with four or five.' }, F: { title: 'Two Friends', rule: 'Each fox with exactly two kinds of animals beside it scores 4 (foxes count).' }, G: { title: 'Many Lands', rule: 'Each fox: 1 for each land that touches its tile.' },
-      P: { title: 'One, Two, Three', rule: 'Each fox: 1 for a single animal beside it, 2 for a pair, 2 for three of a kind (not foxes).' } }
+      P: { title: 'One, Two, Three', rule: 'Each fox: 1 for a single animal beside it, 2 for a pair, 2 for three of a kind (not foxes). Four or more of a kind score nothing.' } }
   };
   // one shared card for all five animals: every connected group scores by size (f = family, i = the step between family and the normal cards)
   W.SHARED = { f: { title: 'Family Card', rule: 'Each group of the same animal scores 2, 5 or 9 for 1, 2 or 3+.', pts: [0, 2, 5, 9] }, i: { title: 'Middle Card', rule: 'Each group of the same animal scores 5, 8 or 12 for 2, 3 or 4+.', pts: [0, 0, 5, 8, 12] } };
@@ -114,7 +114,7 @@
       best.slice(0, 4).forEach(function (p) { lit.push(p[0], p[1]); });
       return T([0, 5, 12, 20, 29], best.length);
     },
-    foxP: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}, h = {}; around(env, [c]).forEach(function (y) { if (env[y].tok !== 'fox') o[env[y].tok] = (o[env[y].tok] || 0) + 1; }); for (var a in o) h[Math.min(3, o[a])] = 1; var p = (h[1] ? 1 : 0) + (h[2] ? 2 : 0) + (h[3] ? 2 : 0); if (p) { v += p; lit.push(c); } }); return v; }
+    foxP: function (env, lit) { var v = 0; cells(env, 'fox').forEach(function (c) { var o = {}, h = {}; around(env, [c]).forEach(function (y) { if (env[y].tok !== 'fox') o[env[y].tok] = (o[env[y].tok] || 0) + 1; }); for (var a in o) h[o[a]] = 1; var p = (h[1] ? 1 : 0) + (h[2] ? 2 : 0) + (h[3] ? 2 : 0); if (p) { v += p; lit.push(c); } }); return v; }
   };
   W.foxLands = function (env, c) { var o = {}; nb(c).forEach(function (y, d) { if (env[y]) o[W.edgeT(env[y], (d + 3) % 6)] = 1; }); return Object.keys(o).length; };
   var T = function (tab, i) { return tab[Math.max(0, Math.min(i, tab.length - 1))]; };
