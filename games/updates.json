@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Learn it in four stages",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards",
+   "The victory screen always comes, also after the last step into the Furnace.",
+   "Every battle shows its result, and card texts and the lamp fit on the phone.",
+   "The first war now has four named stages, and the board shows which places score.",
+   "The map is in 3D on the laptop. The phone keeps the drawn map."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildhaven",
   "title": "Watch it, then play it",
   "items": [
@@ -210,21 +227,6 @@
    "Choices show their full text, and name tags say what each number means.",
    "The city is a 3D model now, with your monster in the middle. Weak devices keep the drawn city.",
    "The curse no longer covers the card you are buying."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "Every war reaches its end",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found",
-   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
-   "Switch it on or off under Boxes and cards",
-   "The victory screen always comes, also after the last step into the Furnace.",
-   "Every battle shows its result, and card texts and the lamp fit on the phone."
   ],
   "check": ""
  },
