@@ -1,15 +1,11 @@
 // The paper rival (box x3): one person against a deck of 12 cards. G.solo = {lvl, deck, draw, disc, card, mark, why}; seat 1 is the deck. Loaded after engine.js, which calls these only when G.solo is set.
 // A card: [budget, filters from top to bottom, income]. t = does not pass your token, b = most buttons, s = most squares, d = furthest from the marker.
-// Third column of the comment: photo = read from a public picture, part = budget or filters read, rest ours; no mark = ours (the full list is not public, coverage.json).
+// All 24 are the printed cards (content/x3.json, card 1 to 12 then 13 to 24; logic-test.js R90 compares them).
+// Card 12: the first two rules could not be read; every card ends with d, and at budget 0 only one patch is free, so they never matter.
 var SOLO_CARDS = { plain: [
-  [1, 'tbd', 4],   // photo
-  [8, 'btd', 0],   // photo
-  [4, 'tsd', 0],   // part: income ours
-  [3, 'bsd', 1],   // part: budget and income ours
-  [0, 'tbd', 5], [0, 'std', 2], [1, 'sbd', 2], [2, 'tsd', 1], [2, 'std', 1], [3, 'sbd', 0], [5, 'tsd', 0], [7, 'std', 0]
+  [1, 'tbd', 4], [2, 'tbd', 4], [3, 'tsd', 3], [4, 'tsd', 1], [5, 'tbd', 1], [6, 'tsd', 0], [7, 'bsd', 0], [8, 'sbd', 0], [8, 'btd', 0], [10, 'bsd', 0], [10, 'bsd', 0], [0, 'd', 5]
 ], plan: [
-  [8, 'sbd', 0],   // photo
-  [0, 'tsd', 5], [0, 'std', 3], [1, 'tbd', 3], [1, 'std', 2], [2, 'tsd', 1], [2, 'sbd', 1], [3, 'tsd', 1], [3, 'std', 0], [4, 'sbd', 0], [5, 'std', 0], [7, 'tsd', 0]
+  [1, 'tbd', 5], [1, 'tsd', 4], [3, 'tbd', 4], [3, 'tsd', 3], [4, 'tbd', 1], [4, 'tsd', 1], [6, 'tsd', 0], [6, 'bsd', 0], [8, 'sbd', 0], [8, 'bsd', 0], [10, 'btd', 0], [10, 'sbd', 0]
 ] };
 var SOLO_BACK = [1, 9, 12, 15, 18]; // spaces before the last one where the 7x7 marker lies, levels 1 to 5
 function swShuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(swRand(G) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

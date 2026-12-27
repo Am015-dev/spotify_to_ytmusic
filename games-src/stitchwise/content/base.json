@@ -1,0 +1,392 @@
+{
+ "box": "base",
+ "printed": "33 patches + 5 leather, 2 quilt boards 9x9, 1 time board",
+ "in_source": "33 patch faces, leather face, quilt boards, time board, rule sheet",
+ "time_board": {
+  "income_marks": 9,
+  "leather_spots": 5,
+  "income_positions": "consistent with 5,11,17,23,29,35,41,47,53",
+  "leather_positions": "consistent with 20,26,32,44,50",
+  "note": "spiral of fabric squares, exact space borders at the turns not countable in the 1000 px scan; marks order and count match ours"
+ },
+ "cards": [
+  {
+   "key": "Ribbon Scrap",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##",
+   "cost": 2,
+   "time": 1,
+   "income": 0,
+   "text": "Buy for 2 buttons, move 1 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Bias Binding",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "###",
+   "cost": 2,
+   "time": 2,
+   "income": 0,
+   "text": "Buy for 2 buttons, move 2 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Corner Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#./##",
+   "cost": 1,
+   "time": 3,
+   "income": 0,
+   "text": "Buy for 1 buttons, move 3 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Tile Square",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##/##",
+   "cost": 6,
+   "time": 5,
+   "income": 2,
+   "text": "Buy for 6 buttons, move 5 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Long Strip",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "####",
+   "cost": 3,
+   "time": 3,
+   "income": 1,
+   "text": "Buy for 3 buttons, move 3 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Boot Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#./##",
+   "cost": 3,
+   "time": 1,
+   "income": 0,
+   "text": "Buy for 3 buttons, move 1 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Tab Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": ".#./###",
+   "cost": 2,
+   "time": 2,
+   "income": 0,
+   "text": "Buy for 2 buttons, move 2 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Wave Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##./.##",
+   "cost": 3,
+   "time": 2,
+   "income": 1,
+   "text": "Buy for 3 buttons, move 2 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Ruler Strip",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#../###",
+   "cost": 4,
+   "time": 2,
+   "income": 1,
+   "text": "Buy for 4 buttons, move 2 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Hook Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#../###",
+   "cost": 4,
+   "time": 6,
+   "income": 2,
+   "text": "Buy for 4 buttons, move 6 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Step Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##./.##",
+   "cost": 7,
+   "time": 6,
+   "income": 3,
+   "text": "Buy for 7 buttons, move 6 spaces, 3 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Pocket Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "###/#.#",
+   "cost": 1,
+   "time": 2,
+   "income": 0,
+   "text": "Buy for 1 buttons, move 2 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Anchor Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##./###",
+   "cost": 2,
+   "time": 2,
+   "income": 0,
+   "text": "Buy for 2 buttons, move 2 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Cup Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "###./..##",
+   "cost": 2,
+   "time": 3,
+   "income": 1,
+   "text": "Buy for 2 buttons, move 3 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Elbow Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "..#./####",
+   "cost": 3,
+   "time": 4,
+   "income": 1,
+   "text": "Buy for 3 buttons, move 4 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Stair Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": ".#./###/.#.",
+   "cost": 5,
+   "time": 4,
+   "income": 2,
+   "text": "Buy for 5 buttons, move 4 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Cross Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "###/.#./.#.",
+   "cost": 5,
+   "time": 5,
+   "income": 2,
+   "text": "Buy for 5 buttons, move 5 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Banner Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#####",
+   "cost": 7,
+   "time": 1,
+   "income": 1,
+   "text": "Buy for 7 buttons, move 1 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Lightning Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#.../####",
+   "cost": 10,
+   "time": 3,
+   "income": 2,
+   "text": "Buy for 10 buttons, move 3 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Leaf Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##./.##/..#",
+   "cost": 10,
+   "time": 4,
+   "income": 3,
+   "text": "Buy for 10 buttons, move 4 spaces, 3 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Wide Block",
+   "kind": "patch",
+   "copies": 1,
+   "shape": ".#../####/.#..",
+   "cost": "?",
+   "time": 3,
+   "income": 1,
+   "text": "Move 3 spaces, 1 button icon; the price half of the tag is blank in both scans.",
+   "source": "photo"
+  },
+  {
+   "key": "Ladder Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "...#/####/#...",
+   "cost": 1,
+   "time": 2,
+   "income": 0,
+   "text": "Buy for 1 buttons, move 2 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Kite Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "####/#..#",
+   "cost": 1,
+   "time": 5,
+   "income": 1,
+   "text": "Buy for 1 buttons, move 5 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Bridge Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": ".#../####/..#.",
+   "cost": 2,
+   "time": 1,
+   "income": 0,
+   "text": "Buy for 2 buttons, move 1 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Hammer Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": ".#./###/#.#",
+   "cost": 3,
+   "time": 6,
+   "income": 2,
+   "text": "Buy for 3 buttons, move 6 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Zigzag Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "###./.###",
+   "cost": 4,
+   "time": 2,
+   "income": 0,
+   "text": "Buy for 4 buttons, move 2 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Arch Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#.../####/#...",
+   "cost": 7,
+   "time": 2,
+   "income": 2,
+   "text": "Buy for 7 buttons, move 2 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Pennant Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": ".##./####",
+   "cost": 7,
+   "time": 4,
+   "income": 2,
+   "text": "Buy for 7 buttons, move 4 spaces, 2 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Windmill Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##./###/..#",
+   "cost": 8,
+   "time": 6,
+   "income": 3,
+   "text": "Buy for 8 buttons, move 6 spaces, 3 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Long Stair",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "##../####",
+   "cost": 10,
+   "time": 5,
+   "income": 3,
+   "text": "Buy for 10 buttons, move 5 spaces, 3 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Snowflake Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "..#../#####/..#..",
+   "cost": 1,
+   "time": 4,
+   "income": 1,
+   "text": "Buy for 1 buttons, move 4 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Frame Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": "#.#/###/#.#",
+   "cost": 2,
+   "time": 3,
+   "income": 0,
+   "text": "Buy for 2 buttons, move 3 spaces, 0 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "Flag Patch",
+   "kind": "patch",
+   "copies": 1,
+   "shape": ".##./####/.##.",
+   "cost": 5,
+   "time": 3,
+   "income": 1,
+   "text": "Buy for 5 buttons, move 3 spaces, 1 button icon(s).",
+   "source": "photo"
+  },
+  {
+   "key": "leather",
+   "kind": "leather patch",
+   "copies": 5,
+   "shape": "#",
+   "cost": 0,
+   "time": 0,
+   "income": 0,
+   "text": "Single square won on the time board.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "Wide Block price (blank on the scan)",
+  "exact numbering of time-board spaces at the turns"
+ ]
+}
