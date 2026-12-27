@@ -1,0 +1,39 @@
+{
+ "checked": "27 Dec",
+ "note": "ours against public pictures and rule files; only the points listed as differs are differences",
+ "sources": {
+  "a": "publisher rule files of the city map and the volcano map",
+  "b": "review photos of both boards",
+  "c": "news article photos of the ships-only board (copy dated Oct 2025, may be a prototype)",
+  "d": "a rules site's summary of the small forum box (one source, machine summarised)"
+ },
+ "equal": [
+  "city map: 25 sites, count per quarter (4,3,4,4,3,4,3), three roads at the east gate, one gate each north, west, south (a,b); single roads not compared one by one",
+  "city map ship track: order and prizes of all 9 stops, 2 sites at stop 4, 3 sites at stop 8 (a)",
+  "volcano map: 24 cities, count per region, goods of the three troubled regions, start city (a,b); roads and sea lanes not compared one by one",
+  "volcano rules: 12 region tiles, 9 other tiles, 3/6/9 of them at 3/4/5 players, 3/2/1/0 drawn before the start, the four stages, 1 coin more per marker (a)",
+  "ships-only board: extra costs of the seven card places: any, any, any, wine, cloth, any+cloth, cloth+cloth (c): all three uncertain ones confirmed",
+  "ships-only board: no roads, 10 seas (c)",
+  "small forum box: errand, short, taste, wine, bazaar, recall, veteran (d)"
+ ],
+ "differs": [
+  {
+   "key": "ships-only board, cart area",
+   "ours": "12 prize spaces in boxes, taken in any order",
+   "printed": "one track of 7 spaces left to right: 1 brick, 2 grain, 3 three coins, 4 tool, 5 wine, 6 cloth, 7 buy a card at full price; one move can go several spaces",
+   "source": "c",
+   "sure": "photo of a possibly early copy; our two sea maps may also follow another board: compare with the final rule file before any change"
+  },
+  {
+   "key": "forum tile pawn",
+   "ours": "goes with no card",
+   "printed": "listed under the patron card",
+   "source": "d",
+   "sure": "low"
+  }
+ ],
+ "unread": [
+  "ships-only board: city count per side of the final board (the photographed side shows about 24; ours 30 and 23)",
+  "the final rule file of the ships-only board"
+ ]
+}
