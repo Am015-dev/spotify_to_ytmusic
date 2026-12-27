@@ -91,18 +91,18 @@ function makeEnv(){const r=V3.r;const es=new THREE.Scene();
 const PQV='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 // ---- the play mat: a calm light star mat with a thin grid and the two deployment lines, on a plain dark table ----
 function playMat(){const g=new THREE.Group();const M=91.4,X=MATX/10;V3.matW=MATX;// an epic battle is played on a mat twice as wide
-  const plate=new THREE.Mesh(new THREE.BoxGeometry(X+1.2,.6,M+1.2),new THREE.MeshStandardMaterial({color:0x93a6c4,roughness:1,metalness:0,envMapIntensity:0}));
-  plate.position.set(X/2,-.32,M/2);V3.plate=plate;plate.renderOrder=-3;plate.receiveShadow=true;g.add(plate);
-  const grid=V3.gridMat=new THREE.ShaderMaterial({uniforms:{c0:{value:new THREE.Color(0x1457d9)},c1:{value:new THREE.Color(0xd3182c)},ed:{value:new THREE.Vector4(1,2,0,0)},W:{value:X}},transparent:true,depthWrite:false,
+  const pm=new THREE.MeshStandardMaterial({color:0x93a6c4,roughness:1,metalness:0,envMapIntensity:0}),parts=SEAM?[[0,M],[SEAM[1]/10,X]]:[[0,X]];// two separate tables: two mats
+  for(const [l,r] of parts){const plate=new THREE.Mesh(new THREE.BoxGeometry(r-l+1.2,.6,M+1.2),pm);plate.position.set((l+r)/2,-.32,M/2);V3.plate=plate;plate.renderOrder=-3;plate.receiveShadow=true;g.add(plate)}
+  const grid=V3.gridMat=new THREE.ShaderMaterial({uniforms:{c0:{value:new THREE.Color(0x1457d9)},c1:{value:new THREE.Color(0xd3182c)},c2:{value:new THREE.Color(0x16904a)},ed:{value:new THREE.Vector4(1,2,0,0)},W:{value:X},sm:{value:new THREE.Vector2(SEAM?SEAM[0]/10:-1,SEAM?SEAM[1]/10:-1)}},transparent:true,depthWrite:false,
     vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform vec3 c0,c1;uniform vec4 ed;uniform float W;varying vec2 vP;
+    fragmentShader:`uniform vec3 c0,c1,c2;uniform vec4 ed;uniform float W;uniform vec2 sm;varying vec2 vP;
       float line(float v,float w){float d=abs(fract(v)-.5);float fw=fwidth(v);return smoothstep(.5-w-fw,.5-w+fw*.2,d);}
-      void main(){vec2 p=vP;float M=91.4;
+      void main(){vec2 p=vP;float M=91.4;if(p.x>sm.x&&p.x<sm.y)discard;
         float h=fract(sin(dot(floor(p*.9),vec2(39.3,11.7)))*24634.63);float star=step(.93,h)*(1.-smoothstep(.05,.13+.1*fract(h*77.),length(fract(p*.9)-.5)));
         float g=max(line(p.x/10.+.5,.01),line(p.y/10.+.5,.01));
         vec4 c=vec4(1.,1.,1.,max(g*.3,star*.55));
         vec4 a=smoothstep(.35,.1,abs(vec4(p.y,M-p.y,p.x,W-p.x)-10.))*step(.5,ed);
-        for(int i=0;i<4;i++)c=mix(c,vec4(ed[i]<1.5?c0:c1,.8),a[i]);
+        for(int i=0;i<4;i++)c=mix(c,vec4(ed[i]<1.5?c0:ed[i]<2.5?c1:c2,.8),a[i]);
         gl_FragColor=c;
         #include <colorspace_fragment>
       }`});
@@ -111,10 +111,10 @@ function playMat(){const g=new THREE.Group();const M=91.4,X=MATX/10;V3.matW=MATX
   // PlaneGeometry is centred: shift its positions so vP runs 0..M along x and 0..M from the far edge (board y = MAT - z)
   gp.geometry.translate(X/2,M/2,0);gp.position.set(0,.03,M);gp.renderOrder=-1;g.add(gp);
   const fm=new THREE.MeshStandardMaterial({color:0x34415c,roughness:.9,metalness:0,envMapIntensity:0});
-  for(const [x,z,w,d] of [[X/2,-1.1,X+3.4,1.6],[X/2,M+1.1,X+3.4,1.6],[-1.1,M/2,1.6,M+3.4],[X+1.1,M/2,1.6,M+3.4]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
+  for(const [x,z,w,d] of parts.flatMap(([l,r])=>[[(l+r)/2,-1.1,r-l+3.4,1.6],[(l+r)/2,M+1.1,r-l+3.4,1.6],[l-1.1,M/2,1.6,M+3.4],[r+1.1,M/2,1.6,M+3.4]])){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.9,d),fm);b.position.set(x,.05,z);g.add(b)}
   return g}
 function matFit(){if(!V3.mat||V3.matW===MATX)return;V3.scene.remove(V3.mat);V3.mat.traverse(o=>{if(o.geometry)o.geometry.dispose()});V3.scene.add(V3.mat=playMat());const c=MATX/20,k=V3.key;if(k){k.target.position.x=c;k.position.x=c-55.7;const d=MATX>MAT?100:58;Object.assign(k.shadow.camera,{left:-d,right:d});k.shadow.camera.updateProjectionMatrix()}V3.fitDist=0;fitCam(V3.view)}
-function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(sideCol3(k).trim);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1);const e=G.ms&&MX()?matEdges():[1,2,0,0];V3.gridMat.uniforms.ed.value.set(e[0],e[1],e[2],e[3])}
+function setMatColors(){if(!V3.gridMat||!G||!G.fac)return;const c=k=>new THREE.Color(sideCol3(k).trim);V3.gridMat.uniforms.c0.value=c(0);V3.gridMat.uniforms.c1.value=c(1);if(G.fac.length>2)V3.gridMat.uniforms.c2.value=c(2);const e=G.ms&&MX()?matEdges():[1,2,0,0];V3.gridMat.uniforms.ed.value.set(e[0],e[1],e[2],e[3])}
 // world position of a board point (mm): board y maps to -z so the board's "up" is away from the first player
 const W=(x,y,hgt)=>new THREE.Vector3(S3(x),hgt||0,S3(MAT-y));
 // ---- hull paint: panel lines, rivets, weathering; shared tileable colour / roughness / normal maps (tinted per material colour) ----
@@ -135,8 +135,9 @@ function hullMaps(){if(V3.hm)return V3.hm;const S=512,H=new Float32Array(S*S),A=
 // faction material sets (cached): painted hull, secondary panels, faction trim paint, gunmetal, glass canopy, engine glow
 const FACCOL=[{hull:0xe6dccb,hull2:0x9c9486,trim:0xe8732a,eng:0xffa24f,glass:0x428cb3,base:'#f08a3a'},{hull:0x565e6e,hull2:0x2e3440,trim:0xc2203a,eng:0xff4f6a,glass:0x8c363b,base:'#e0304a'},{hull:0x8a7a52,hull2:0x4c4432,trim:0x3fc28a,eng:0x7dffb0,glass:0x3b8866,base:'#39c27f'}];
 // on the table a side has ONE colour whatever its faction: you blue, the rival red (FACCOL stays for the card portraits)
-const SIDECOL=[{hull:0x3f7bf0,hull2:0xb9d0fb,trim:0x1457d9,eng:0x3f8cff,glass:0x12305e,base:'#1457d9'},{hull:0xe8433a,hull2:0xfbbdb6,trim:0xd3182c,eng:0xff4a3a,glass:0x5e1218,base:'#d3182c'}];
-const sideIx=k=>{const m=typeof soloSide==='function'?soloSide():-1;return (m>=0?k===m:!k)?0:1};
+const SIDECOL=[{hull:0x3f7bf0,hull2:0xb9d0fb,trim:0x1457d9,eng:0x3f8cff,glass:0x12305e,base:'#1457d9'},{hull:0xe8433a,hull2:0xfbbdb6,trim:0xd3182c,eng:0xff4a3a,glass:0x5e1218,base:'#d3182c'},{hull:0x35b866,hull2:0xbdf0cf,trim:0x16904a,eng:0x4dff9a,glass:0x0d4022,base:'#16904a'}];
+// 0 = you (blue), 1 = the enemy (red), 2 = the second enemy of a battle with three sides (green)
+const sideIx=k=>{let m=typeof soloSide==='function'?soloSide():-1;if(m<0)m=0;return k===m?0:G&&G.fac&&G.fac.length>2&&k!==[0,1,2].find(x=>x!==m)?2:1};
 const sideCol3=k=>SIDECOL[sideIx(k)];
 // the owner's hull models are dark: same model and texture detail, repainted in the side's colour
 function sidePaint(mdl,c){V3.sp=V3.sp||{};mdl.traverse(o=>{if(!o.isMesh||!o.material||!o.material.isMeshStandardMaterial)return;const k=o.material.uuid+c.base;if(!V3.sp[k]){const m=V3.sp[k]=o.material.clone();m.metalness=Math.min(m.metalness,.15);m.roughness=Math.max(m.roughness,.6);m.metalnessMap=null;
@@ -488,7 +489,7 @@ function myPlanShip(s){return G.phase==='plan'&&isHuman(s.side)&&s.side===planSi
 function tags3D(){const box=document.getElementById('tags');if(!box)return;for(const s of G.ships){let el=V3.labels[s.id];if(!el){el=V3.labels[s.id]=document.createElement('div');el.className='tag';box.appendChild(el)}
     if(!s.alive){el.style.display='none';continue}const hp=s.hull-hullDmg(s);
     if(V3.ships[s.id])cloakLook(V3.ships[s.id],s.cloak);
-    el.classList.toggle('s0',!sideIx(s.side));el.classList.toggle('s1',!!sideIx(s.side));el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${s.cloak?' <em class="io">cloaked</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
+    el.classList.toggle('s0',!sideIx(s.side));el.classList.toggle('s1',sideIx(s.side)===1);el.classList.toggle('s2',sideIx(s.side)===2);el.title=s.name;const nm0=typeof shortName==='function'?shortName(s):s.name,ph0=document.documentElement.classList.contains('ph-p')&&!document.documentElement.classList.contains('ph-big');el.innerHTML=`<b>${esc(ph0&&!/#/.test(nm0)?String(nm0).split(' ')[0]:nm0)}</b><span><em class="ps">${psOf(s)}</em> <em class="h" title="hull left">${tok('hull')}${hp}</em>${s.shMax?` <em class="sh" title="shields left">${tok('shield')}${s.sh}</em>`:''}${s.stress?` <em class="st">${tok('stress')}${s.stress>1?s.stress:''}</em>`:''}${s.focus?` <em class="f">${tok('focus')}${s.focus>1?s.focus:''}</em>`:''}${s.evade?` <em class="e">${tok('evade')}${s.evade>1?s.evade:''}</em>`:''}${G.ships.some(o=>o.alive&&(o.tl===s.id||o.tl2===s.id))?` <em class="l">${tok('lock')}</em>`:''}${s.ion?' <em class="io">ion</em>':''}${s.cloak?' <em class="io">cloaked</em>':''}${G.phase==='plan'&&s.dial!=null?' <em class="dl">▣</em>':''}</span>`;
     el.classList.toggle('on',G.cur===s.id&&G.phase!=='plan');el.classList.toggle('sel',UI.sel===s.id);
     const tg=G.phase==='target'&&G.cur&&typeof humanTurn==='function'&&humanTurn()&&weaponsFor(ship(G.cur)).some(w=>w.targets.some(t=>t.id===s.id));el.classList.toggle('tgt',!!tg);}}
 // ---- camera: drag to orbit, right-drag or two fingers to pan, wheel/pinch to zoom ----
@@ -587,7 +588,7 @@ function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=tru
   const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=(MODELS[T.model]||MODELS.lance)(FACCOL[col]);const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
       V3.art[t+':'+col]=portrait(m,scam,160)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}
-function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+FACTIONS[G.fac[s.side]].col]:null;return k||null}
+function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+FACTIONS[facOf(s)].col]:null;return k||null}
 // ---- animation loop ----
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const _v=new THREE.Vector3();
