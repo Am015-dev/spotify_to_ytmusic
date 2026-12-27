@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "short-fuse",
+  "title": "Jobs 67 to 71 as printed",
+  "items": [
+   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
+   "Jobs and kits we could not check are out for now; the boxes page names them",
+   "The three pencil sheets carry the printed numbers",
+   "The upright kit with end wires can be switched on again"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hoardbreakers",
   "title": "Six more adventures",
   "items": [
@@ -369,16 +381,6 @@
   "items": [
    "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
    "Boxes and cards: see every piece, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "short-fuse",
-  "title": "Every job as printed",
-  "items": [
-   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
-   "Jobs and kits we could not check are out for now; the boxes page names them"
   ],
   "check": ""
  },
