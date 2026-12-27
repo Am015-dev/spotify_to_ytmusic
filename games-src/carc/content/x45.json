@@ -1,0 +1,90 @@
+{
+ "box": "x45",
+ "printed": "map sheets sold one per country; 30 markers",
+ "in_source": 2,
+ "key_to_fields": "grid rows top to bottom, 12 columns: o square, . nothing, C square with printed town (no tile there), t village square (normal), s start village (red edge)",
+ "boards": [
+  {
+   "key": "x45_map_a",
+   "name": "first country map",
+   "squares": 157,
+   "grid": [
+    "...oo.......",
+    "...ooto.ooo.",
+    "...oooosooo.",
+    ".oooCoooooo.",
+    ".ootooooooo.",
+    ".ooooooooCoo",
+    ".ooooCotoooo",
+    ".ooooooooooo",
+    "oCoooooototo",
+    "oCoooosooooo",
+    "ooooooooooo.",
+    ".oooCoooo...",
+    ".ooooooto...",
+    ".toooooooo..",
+    "...oooooooo.",
+    "..oosoooCo..",
+    "..oooooooo..",
+    ".....ooo...."
+   ],
+   "printed_city_shields": "by city, row/col: (3,4)2 (5,9)3 (6,5)2 (8,1)+(9,1) one double city with 3 shields (11,4)2 (15,8)2",
+   "border_links": "printed town stubs and road posts with shields round the edge; exact sides not transcribed"
+  },
+  {
+   "key": "x45_map_b",
+   "name": "second country map",
+   "squares": 136,
+   "grid": [
+    "..ooooo.....",
+    "..oooto.....",
+    "..ooCoC.....",
+    "..oooooo....",
+    "....oooo....",
+    "ooooosot....",
+    "toC..ooooo..",
+    "ooo...oooo..",
+    "ooo...otot..",
+    "ooo.ooCCooo.",
+    "ooC.oooooooo",
+    "ooo.oooCooot",
+    "oso.ooooooto",
+    "ooooooootoo.",
+    "o....tsooCCo",
+    "....oooooooo",
+    "...ooooooto.",
+    "..ooC......."
+   ],
+   "printed_city_shields": "(2,4)3 (2,6)3 (6,2)3 (9,6)+(9,7) 2 and ? (10,2)2 (11,7)2 (14,9)+(14,10) 3 (17,4)3",
+   "border_links": "ferry lines with shields join separate land parts",
+   "chip_spots": "coloured dots in three areas (10 each) for the island-figure variant",
+   "extra": "one oval island space that holds figures"
+  }
+ ],
+ "cards": [
+  {
+   "key": "x45_chip",
+   "kind": "map marker",
+   "copies": 30,
+   "text": "10 each of 3 colours, each worth 1 or 2 (split per colour ?)",
+   "source": "rule sheet"
+  }
+ ],
+ "rules": [
+  "Play only on printed squares. Put the dark-backed start tile and 1 or 2 random tiles on 2 or 3 start villages.",
+  "Suggested: 9 followers each; 110-120 tiles (90-100 for the second map's variant); expansion rules best left out, tiles kept.",
+  "A printed town square is never covered; once a tile touches it, it counts as a placed tile and anyone may build round it.",
+  "A printed town or lane stub at the map edge must be matched; a lane ending at the edge is finished there; a plain edge takes anything; a priory on the edge needs only the squares that exist and scores those.",
+  "A ferry line joins lanes: +1 point plus its shields when the lane finishes.",
+  "Every shield is worth 2 in scoring (town or lane), 1 at the end.",
+  "Village variants (pick one): covering a village grants one extra tile (once per turn); or costs 2 points; or a finished lane gets +2 per uncovered village beside it.",
+  "Variant wine (a third map): 30 markers face down, one per square, not orthogonal neighbours; covering one takes it; 2 points of one colour make a wine; sell one per turn: 5 when your tile reaches a border link, 9 when covering a village of that colour; unsold scores 0.",
+  "Variant islands (a fourth map): 20 markers on squares, 6 face-up stacks of 5 tiles on 3 islands (2 stacks each), 3 wave squares unusable; pay a marker of an island's colour to take its top tile instead of drawing.",
+  "Variant second turn (second map): markers on coloured spots; once per turn send a follower to the island space for an extra turn; 3 markers of equal value or of 3 different colours are spent at once and bring all your followers back."
+ ],
+ "unknown": [
+  "number of different maps sold",
+  "border link positions and sides",
+  "other maps' extra rules (rule sheets for one series read)"
+ ]
+}

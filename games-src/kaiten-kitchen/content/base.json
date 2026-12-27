@@ -1,0 +1,132 @@
+{
+ "box": "base",
+ "printed": 108,
+ "in_source": 108,
+ "cards": [
+  {
+   "key": "tempura",
+   "kind": "set",
+   "copies": 14,
+   "points": 5,
+   "per": 2,
+   "colour": "purple",
+   "text": "Each pair on your counter scores 5.",
+   "source": "photo"
+  },
+  {
+   "key": "sashimi",
+   "kind": "set",
+   "copies": 14,
+   "points": 10,
+   "per": 3,
+   "colour": "light green",
+   "text": "Each group of three scores 10.",
+   "source": "photo"
+  },
+  {
+   "key": "dumpling",
+   "kind": "set",
+   "copies": 14,
+   "scale": [
+    1,
+    3,
+    6,
+    10,
+    15
+   ],
+   "colour": "blue",
+   "text": "Score by how many you have: 1, 3, 6, 10, 15 (five or more).",
+   "source": "photo"
+  },
+  {
+   "key": "roll1",
+   "kind": "maki",
+   "copies": 6,
+   "symbols": 1,
+   "most": 6,
+   "second": 3,
+   "colour": "red",
+   "text": "One roll symbol. Most symbols in the round 6, second most 3.",
+   "source": "photo"
+  },
+  {
+   "key": "roll2",
+   "kind": "maki",
+   "copies": 12,
+   "symbols": 2,
+   "most": 6,
+   "second": 3,
+   "colour": "red",
+   "text": "Two roll symbols, same race.",
+   "source": "photo"
+  },
+  {
+   "key": "roll3",
+   "kind": "maki",
+   "copies": 8,
+   "symbols": 3,
+   "most": 6,
+   "second": 3,
+   "colour": "red",
+   "text": "Three roll symbols, same race.",
+   "source": "photo"
+  },
+  {
+   "key": "egg",
+   "kind": "nigiri",
+   "copies": 5,
+   "points": 1,
+   "colour": "yellow",
+   "text": "Worth 1.",
+   "source": "photo"
+  },
+  {
+   "key": "salmon",
+   "kind": "nigiri",
+   "copies": 10,
+   "points": 2,
+   "colour": "yellow",
+   "text": "Worth 2.",
+   "source": "photo"
+  },
+  {
+   "key": "squid",
+   "kind": "nigiri",
+   "copies": 5,
+   "points": 3,
+   "colour": "yellow",
+   "text": "Worth 3.",
+   "source": "photo"
+  },
+  {
+   "key": "wasabi",
+   "kind": "sauce",
+   "copies": 6,
+   "times": 3,
+   "colour": "yellow",
+   "text": "The next nigiri you play counts triple.",
+   "source": "photo"
+  },
+  {
+   "key": "chop",
+   "kind": "tool",
+   "copies": 4,
+   "colour": "light teal",
+   "text": "Later, trade it back into your hand to take two cards in one turn.",
+   "source": "photo"
+  },
+  {
+   "key": "pudding",
+   "kind": "dessert",
+   "copies": 10,
+   "most": 6,
+   "fewest": -6,
+   "colour": "pink",
+   "text": "Scored at game end: most 6, fewest minus 6.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "rule sheet text not read from a picture (two-diner and tie rules come from the game's earlier book source)"
+ ]
+}
