@@ -135,7 +135,7 @@
       { kind: 'tap', sel: '.bplist [data-bpsw="x2"]', name: 'leave the expansion out', state: function () { return localStorage.getItem('oa_extras'); }, expect: function (a, b) { return b === '0' || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="x2"]', name: 'see its cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 25 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bpg [data-bpcard]', name: 'one card big', state: function () { return !!document.querySelector('.bpbig'); }, expect: function (a, b) { return b || 'no big card'; } }] });
-  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 1, 17);
-  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 31, 52);
-  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 6, 46);
+  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 3, 34);
+  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 608, 42);
+  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 10, 78);
 })();

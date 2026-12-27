@@ -1,8 +1,8 @@
 // Onyx Atelier data: all 67 jewel cards (30/24/13), 4 patrons, token counts, the board spiral. Numbers match the original one for one; names are ours. (FLAG: none)
 var OD = {
   COUNTS: { gem: 4, pearl: 2, gold: 3 },
-  // refill order, centre outward, clockwise, first step up (cells 0-24 row by row). [unverified: first step direction]
-  SPIRAL: [12,7,8,13,18,17,16,11,6,1,2,3,4,9,14,19,24,23,22,21,20,15,10,5,0],
+  // refill order, centre outward, first step down, then clockwise (cells 0-24 row by row); as on the printed board (photo)
+  SPIRAL: [12,17,16,11,6,7,8,13,18,23,22,21,20,15,10,5,0,1,2,3,4,9,14,19,24],
   // id, lvl, b = bonus colour (w diamond, u sapphire, g emerald, r ruby, k onyx, x = matches a colour, null = none), n = bonus count, c = cost, pts, cr = crowns, ab = ability
   CARDS: [
     {"id":0,"lvl":1,"b":"r","n":1,"c":{"w":2,"k":2,"p":1},"pts":0,"cr":0,"ab":"again"},

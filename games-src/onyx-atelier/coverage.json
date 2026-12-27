@@ -189,7 +189,7 @@
      "ours": 1,
      "state": "in",
      "source": "BOOK",
-     "note": "test: rules-test.js 'refill spiral covers 25 spaces from the centre'; the book's board picture shows the same spiral as ours turned a quarter, which does not change play"
+     "note": "test: rules-test.js 'refill spiral covers 25 spaces from the centre'; spiral as on the printed board (photo): first step down, then clockwise"
     },
     {
      "what": "Player aid sheet (our rules panel)",

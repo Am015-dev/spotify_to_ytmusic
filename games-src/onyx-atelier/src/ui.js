@@ -333,7 +333,8 @@ var UI = (function () {
   }
   // his whole turn in one line, past tense
   function summary(a, b, rec) {
-    var L = rec.lines.slice(), spent = rec.moves.filter(function (m) { return m.t === 'fav'; }).length, his = b.pl[1].fav - a.pl[1].fav + spent, my = b.pl[0].fav - a.pl[0].fav, z = L.pop();
+    var L = rec.lines.slice(); if (L.filter(function (x) { return x === 'went again'; }).length > 1) L = L.reduce(function (o, x) { if (x === 'went again') o.t = 1; else { o.push((o.t ? 'then ' : '') + x); o.t = 0; } return o; }, []);
+    var spent = rec.moves.filter(function (m) { return m.t === 'fav'; }).length, his = b.pl[1].fav - a.pl[1].fav + spent, my = b.pl[0].fav - a.pl[0].fav, z = L.pop();
     if (L.join().length + z.length > 72) L = L.map(function (x) { return x.replace(/^(spent a Favour) on .*/, '$1'); });   // the line has three rows at most
     return 'Rival ' + (L.length ? L.join(', ') + (L.length > 1 ? ', ' : ', then ') : '') + z + (his > 0 ? ' and gained a Favour' : '') + (my > 0 ? '; you got a Favour' : my < 0 ? '; it was your Favour' : '');
   }

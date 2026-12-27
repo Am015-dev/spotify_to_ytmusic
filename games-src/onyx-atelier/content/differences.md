@@ -2,7 +2,10 @@
 Checked: 67/67 jewels (cost, bonus, points, crowns, power), 4 base patrons, 8 new patrons, 17 workshop cards (cost and effect): no difference.
 
 ## Differences
-- token board refill spiral: ours first step up, then clockwise; printed first step down, then clockwise (printed = ours turned a half turn; no effect on play). coverage.json says "a quarter": it is a half.
+- None. The token board refill spiral now starts as printed (down, then clockwise).
+
+## Full check (27 Dec)
+- Eight mods read (scripted, expansion, two Chinese, English, Korean, plain): no object kind and no box or promo beyond base, alternate patron pictures and the Glassworks.
 
 ## Ours that a player can start and that is not printed content
 - Journey "The Locked Box": 20 stops of our own (campaign.json), our rivals, story, stars, card backs, chain.

@@ -100,7 +100,6 @@ const PAGES=[
  {id:'about',title:'About this version',blocks:[
   ['line','Every rule and card of a published two-player gem game is in.'],
   ['line','Names, pictures and texts are ours. So are the Journey and the rules of its stops, which hold for both sides.'],
-  ['line','We could not check which way the refill spiral first turns. We start upwards.'],
   ['line','Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art is drawn in code.']]}];
 // with The Glassworks on, these sentences of the base pages change: [page, from, to]
 const X2=[
