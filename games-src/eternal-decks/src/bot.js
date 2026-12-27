@@ -22,8 +22,7 @@
     F4: '-0.7 -3.5 3.6 53.8 4.3 -0.5 67.1 0 0.2 8.3 79 33.5 5.9 5 65.5 -3.3 26.1 27.1 3.1 7.9 1.8 1.4 17.2 2.8 27.5 8 6.6 1.8 8.7 9.8 -0.3 12.3 -5.3 19.7 -1.4 11.3 0.4 52.7 3.6 28.6 25.2 21.4 -14.4 46.3 -5.3 0.6 -4.8 -1.8 -0.4 2.1 -10.6 17.2 3.8 9.6 13.2 1.5 6 20 3.6 105.3 0.6 2 25.2 -14.1 120.7 1 0.4 -3 -4.2 7.4 -14.7 5.3 9.3 3.5 4.5 6.4 0.9 -1 -4.2 -3.2 -1.2 5.8 5.2 10.3 16.7 -5.2 3.9 2.9 7.7 -5.7 1.8 -2.7 -1.2 4.6 -0.2 -0.5 0.8 1.1'
   };
   Object.keys(TUNE).forEach(function (k) { var o = JSON.parse(SHAPE), a = TUNE[k].split(' '); Object.keys(W0).forEach(function (q, i) { o[q] = a[i] == null ? W0[q] : +a[i]; }); TUNE[k] = o; });
-  function weights(G) { var W = weights0(G); return W === W0 && own ? OWN : W; }
-  function weights0(G) { var k = G.stage + (G.solo ? 3 : G.np); return G.stage && (G.stage === 'F' && G.keys >= 3 && TUNE[k + 'z'] || TUNE[k]) || W0; }   // chapter F: other habits once three Keys are won
+  function weights(G) { var k = G.stage + (G.solo ? 3 : G.np); return G.stage && (G.stage === 'F' && G.keys >= 3 && TUNE[k + 'z'] || TUNE[k]) || W0; }   // chapter F: other habits once three Keys are won
   function lastNum(row) { for (var i = row.cards.length - 1; i >= 0; i--) if (!ED.isPrism(row.cards[i].card)) return row.cards[i].card.n; return null; }
   function byId(S, id) { for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
   function curseOf(id) { return ED.ETERNALS[id].curse; }
@@ -187,9 +186,16 @@
     if (G.half && (m.t === 'field' || m.t === 'river' || m.t === 'cover')) v -= W.half;   // B4: a second card of a half turn
     return v - keep;
   }
-  // the bulb: what is good for my own cards. What the others need (who runs dry, whose stone lies where) is mine to see
-  var own = false, OWN = Object.assign({}, W0, { low: 0, low3: 0, lowO: 0, w1: 0, starve: 0, two: 0, two2: 0, two3: 0, two4: 0, disc: 0 });
-  function hint(G) { own = true; try { return best(G); } finally { own = false; } }
+  // the bulb: the move a teammate would make in my place, from my hand and the open table only
+  function hint(G) { return teamMove(G) || best(G); }
+  // the row my own stone promised (3 = River): between moves of about the same worth the promise is kept
+  function kept(G, m) { return G.seats[G.cur].discs.some(function (d) { return d != null && (m.t === 'field' || m.t === 'cover' ? m.row === d : m.t === 'river' && d === 3); }) ? KEEP : 0; }
+  var KEEP = 0.4;
+  // a seat with 3 cards or fewer keeps them, unless the other one has none at all; who has more than 3 needs no gift
+  function sane(G, M) {
+    var S = G.seats[G.cur], me = ED.cardsLeft(S), k = M.filter(function (m) { if (m.t !== 'give') return true; var n = ED.cardsLeft(G.seats[m.to]); return n <= 3 && (me > 3 || !n); });
+    return k.length ? k : M;
+  }
   function best(G, rnd, noise) {
     var M = ED.legalMoves(G), b = null, bv = -1e9;
     M.forEach(function (m) { var v = score(G, m) + (rnd ? rnd() * (noise || 0.5) : 0); if (v > bv) { bv = v; b = m; } });
@@ -202,6 +208,12 @@
     S.hand.forEach(function (c) { for (var r = 0; r < 3; r++) if (ED.fieldOk(G, c, r, false) || (c.c && c.c.length > 1 && ED.fieldOk(G, c, r, true))) {
       var v = ED.openSpaces(G.rows[r]) === 1 ? 5 : 1; if (v > bv) { bv = v; bestR = r; } } });
     ED.setDisc(G, seat, 0, bestR);
+  }
+  // the stone on the table: the row (3 = River) of the move this seat would make if it were its turn now. signal above is the quick guess for games played in the head
+  function stone(G, seat) {
+    if (!G.seats[seat] || G.over) return; if (G.asks && G.asks.length || G.half) return signal(G, seat);
+    var H = ED.clone(G); H.cur = seat; ED.setDisc(H, seat, 0, null); var m = ED.legalMoves(H).length ? teamMove(H) : null;
+    ED.setDisc(G, seat, 0, !m ? null : m.t === 'field' || m.t === 'cover' ? m.row : m.t === 'river' ? 3 : null);
   }
   function mixUp(a, rnd) { for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(rnd() * (j + 1)), t = a[j]; a[j] = a[k]; a[k] = t; } return a; }
   // from stage B on: the Doorkeeper's deck, Drift cards, later puzzles and closed tasks are not known either
@@ -231,7 +243,7 @@
   // before each try, so the seat never uses what it cannot see.
   function think(G, o) {
     o = o || {}; var K = o.k || 5, R = o.r || 6, cap = o.cap || 40, seed = (G.seed ^ (G.turn * 2654435761)) >>> 0, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-    var M = ED.legalMoves(G).map(function (m) { return { m: m, v: score(G, m) }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K);
+    var M = sane(G, ED.legalMoves(G)).map(function (m) { return { m: m, v: score(G, m) }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K);
     if (M.length < 2) return M[0] && M[0].m;
     var me = G.cur, b = null, bv = -1e9;
     M.forEach(function (c) {
@@ -248,7 +260,7 @@
         var pr = progress(H);
         tot += H.over === 'win' ? 3 : H.over === 'lose' ? pr * 0.3 + n * 0.005 : pr * 0.4 + 0.5;
       }
-      var v = tot / R + c.v * 0.002; if (v > bv) { bv = v; b = c.m; }
+      var v = tot / R + c.v * 0.002 + kept(G, c.m); if (v > bv) { bv = v; b = c.m; }
     });
     return b;
   }
@@ -262,7 +274,7 @@
   }
   function plan(G, o) {
     var t0 = Date.now(), seed = (G.seed ^ (G.turn * 2654435761) ^ (ED.legalMoves(G).length * 40503)) >>> 0, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, cap = o.cap;
-    var M = ED.legalMoves(G).map(function (m) { return { m: m, v: score(G, m), t: 0, n: 0 }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, o.k), me = G.cur, worlds = [];
+    var M = sane(G, ED.legalMoves(G)).map(function (m) { return { m: m, v: score(G, m), t: 0, n: 0 }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, o.k), me = G.cur, worlds = [];
     if (M.length < 2) return M[0] && M[0].m;
     var world = function () {
       var H = ED.clone(G), pool = []; H.log = [];
@@ -280,7 +292,7 @@
           var pr = progress(H); c.t += H.over === 'win' ? 4 : H.over === 'lose' ? pr * 0.35 + n * 0.004 : pr * 0.5 + 0.5; c.n++;
         }
       });
-      M.sort(function (a, b) { return b.t / b.n + b.v * 0.002 - a.t / a.n - a.v * 0.002; }); M = M.slice(0, Math.max(2, Math.ceil(M.length / 2))); from = upto; if (PLAN.ms && Date.now() - t0 > PLAN.ms) break;
+      M.sort(function (a, b) { return b.t / b.n + b.v * 0.002 + kept(G, b.m) - a.t / a.n - a.v * 0.002 - kept(G, a.m); }); M = M.slice(0, Math.max(2, Math.ceil(M.length / 2))); from = upto; if (PLAN.ms && Date.now() - t0 > PLAN.ms) break;
     }
     return M[0].m;
   }
@@ -297,6 +309,6 @@
     while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : o.policy === 'smart' ? think(G, o) : o.policy === 'team' ? teamMove(G) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
     return G;
   }
-  var B = { W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, hint: hint, think: think, teamMove: teamMove, signal: signal, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
+  var B = { W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, hint: hint, think: think, teamMove: teamMove, signal: signal, stone: stone, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
   if (typeof module !== 'undefined' && module.exports) module.exports = B; else root.EDBOT = B;
 })(this);

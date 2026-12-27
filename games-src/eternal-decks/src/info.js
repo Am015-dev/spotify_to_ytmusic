@@ -12,8 +12,8 @@
     return true;
   }
   function G() { return U.view || U.G; }
-  function blocked(id) {   // cards of my hand this curse blocks (not the ones I am playing or paying right now)
-    var cu = E[id].curse, p = U.pend || {}, m = (p.opts || [])[0] || {}, gone = [m.card].concat(m.cards || []);
+  function blocked(id) {   // cards of my hand this curse blocks (not the one I am playing right now)
+    var cu = E[id].curse, p = U.pend || {}, m = (p.opts || [])[0] || {}, gone = [m.card];
     return G().seats[U.me].hand.filter(function (c) { return gone.indexOf(c.id) < 0; }).filter(function (c) { return cu.prism ? c.k === 'p' : (c.k === 'n' || c.k === 's') && ((cu.n && cu.n.indexOf(c.n) >= 0) || (cu.c && c.c.some(function (x) { return cu.c.indexOf(x) >= 0; }))); });
   }
   function list(cs) { return cs.map(H.cname).join(', '); }
@@ -70,7 +70,7 @@
     crown: function () { var g = G(); return sheet({ name: 'Crown stand', rows: [['', 'The power cards of the top row’s Sleepers are crowns. Three crowns here win a Star.']], html: g.crown.length ? cards(g.crown) : '', now: g.crown.length + ' of 3' + (g.seats[U.me].hand.some(function (c) { return c.ab === 'crown'; }) ? '. You hold a crown: pick it and tap here.' : '.') }); },
     stars: function (one) {
       var g = G(), g13 = g.woke.slice(0, 3), g46 = g.woke.slice(3, 6), say = { g13: g13.length ? 'Sleepers 1 to 3: ' + g13.map(function (w) { return E[w.id].name; }).join(', ') : 'nobody is awake yet', g46: g.woke.length > 3 ? g46.map(function (w) { return E[w.id].name; }).join(', ') : g.woke.length + ' awake, needs a 4th', e9: g.woke.length + ' of 9 awake', r159: g.used.r159 ? 'made' : 'not made yet', lap4: 'filled ' + g.rows[2].lap + ' of 4 times', crown3: g.crown.length + ' of 3 crowns', rstar: 'not made yet', egg: 'filled ' + g.rows[2].lap + ' of 4 times' };
-      var how = { g13: 'A Gem on the 1st, 2nd or 3rd Sleeper awake', g46: 'A Gem on the 4th, 5th or 6th Sleeper awake', e9: 'All nine Sleepers awake', r159: 'The Gem made of a 1, a 5 and a 9', lap4: 'The bottom row filled a 4th time', crown3: 'Three crowns on the Crown stand', rstar: 'Two green 3 and three 8 in the River', egg: 'The bottom row filled a 4th time: the Egg opens' };
+      var how = { g13: 'A Gem on the 1st, 2nd or 3rd Sleeper awake', g46: 'A Gem on the 4th, 5th or 6th Sleeper awake', e9: 'All nine Sleepers awake', r159: 'The Gem made of a 1, a 5 and a 9', lap4: 'The ' + U.clear.third(g) + ' filled a 4th time', crown3: 'Three crowns on the Crown stand', rstar: 'Two green 3 and three 8 in the River', egg: 'The bottom row filled a 4th time: the Egg opens' };
       return sheet({ name: 'Stars: ' + ED.nStars(g) + (g.stage ? '' : ' of 4'), rows: [['', g.stage === 'F' ? 'Four of these bring a Key. Each brings a Doorkeeper card.' : g.stage === 'E' ? 'Star 1: stones. Star 2: all tasks open. Later ones: all hands shown.' : g.stage ? 'Here a Star does not win. Each one brings a card for your hand.' : g.plus ? 'At Dusk all four are needed.' : 'Win any 4 of these 6 together, before anyone has no card on their turn.']], html: '<ul class="slist">' + Object.keys(how).filter(function (k) { return ED.starSet(g)[k]; }).map(function (k) { return '<li class="' + (g.stars[k] ? 'lit' : '') + (k === one ? ' one' : '') + '">' + H.starIcon(g.stars[k]) + '<span><b>' + how[k] + '</b><br>' + (g.stars[k] ? 'Done.' : 'Open: ' + say[k] + '.') + '</span></li>'; }).join('') + '</ul>' });
     },
     mate: function (s, a) {

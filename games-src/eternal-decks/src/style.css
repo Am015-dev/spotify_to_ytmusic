@@ -506,3 +506,8 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .land .line.twoline { flex-wrap: wrap; justify-content: center; align-content: space-around; } .land .line.twoline > span:first-child { flex: 1 0 100%; text-align: center; }
 .land .line:not(.nearby):not(.rest) { padding-right: 166px; }   /* the words stand over the hand */
 .land .line:has([data-ask]) { justify-content: center; } .land .line:has([data-ask]) > span:first-child { flex: 0 1 auto; margin-right: 24px; }   /* yes and no beside the question */
+/* what a Gem does on each Sleeper; how often the Any row was filled; a pair of River cards */
+.nb i.does { color: #1f5d2e; } .nb i.does .star, .nb i.does .star svg { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; }
+.plbl .laps { display: block; font-style: normal; font-size: calc(14px * var(--tz, 1)); line-height: 1; margin-top: 1px; }
+.askc.pairc { display: inline-flex; gap: 2px; }
+.plaque:has(.laps) { gap: 1px; }
