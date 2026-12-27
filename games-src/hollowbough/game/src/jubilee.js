@@ -45,7 +45,7 @@ H.jMarkGo = d => { S().mark = d.id; };
 // Sly Tail: the non-lasting places where a rival worker stands and that would do something for this seat
 function slyOpts(s, here) {
   const out = [], seen = {};
-  gs().players.forEach((q, o) => { if (o !== s) q.dep.forEach((d, j) => {
+  gs().players.concat(gs().x.spider ? [{ dep: gs().x.spider.at }] : []).forEach((q, o) => { if (o !== s) q.dep.forEach((d, j) => {
     if (d.perm || !['basic', 'forest', 'haven', 'market', 'dest'].includes(d.k) || (d.k === 'dest' && !(d.c >= 0))) return; const tag = d.k + (d.i != null ? d.i : d.c != null ? d.c : ''); if (seen[tag] || (d.k === 'forest' && d.i === here.i)) return; seen[tag] = 1;
     if (d.k === 'dest') { if (d.c >= 0 && X.def(d.c).leg) return; const e = d.o === 'G' ? { id: d.c } : X.ent(P(d.o), d.c); if (!e) return; const t = q.dep.splice(j, 1)[0], ok = X.destOK(s, d.o, e); q.dep.splice(j, 0, t); if (!ok) return; }
     if (d.k === 'haven' && P(s).hand.length < 2) return; if (d.k === 'market' && !marketOpts(s).length) return;
@@ -60,9 +60,9 @@ H.jNight = d => { const p = P(d.seat); if (p.hand.length) X.ask(d.seat, 'night',
 H.jNightOut = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); gs().discard.push(d.id); note(d.seat, 'discards a card.'); };
 H.jNight2 = d => { if (P(d.seat).hand.length < HB.BOX.jubilee.hand(d.seat)) X.ask(d.seat, 'night2', 'Night Eyes: draw 1 card?', [{ label: 'Draw 1 card', h: 'jNightDraw', d }, { label: 'Draw nothing', h: 'noop' }]); };
 H.jNightDraw = d => { const id = X.deckTake(); if (id < 0) return; P(d.seat).hand.push(id); note(d.seat, 'draws a card.');
-  const rc = []; gs().players.forEach((q, o) => { if (o !== d.seat && !q.passed && q.hand.length < HB.BOX.jubilee.hand(o)) rc.push(o); }); if (gs().grim) rc.push('G');
+  const rc = []; gs().players.forEach((q, o) => { if (o !== d.seat && !q.passed && q.hand.length < HB.BOX.jubilee.hand(o)) rc.push(o); }); if (gs().grim && !(gs().x.spider && gs().x.spider.done)) rc.push('G');
   if (rc.length) X.ask(d.seat, 'nightGive', 'Keep ' + X.cn(id) + ', or give it away and draw 2?', [{ label: 'Keep it', h: 'noop' }].concat(rc.map(to => ({ label: 'Give it to ' + X.pn(to) + ' and draw 2', h: 'jNightGive', d: { seat: d.seat, id, to } })))); };
-H.jNightGive = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); if (d.to === 'G') gs().discard.push(d.id); else P(d.to).hand.push(d.id); X.draw(d.seat, 2); };
+H.jNightGive = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); if (d.to === 'G') X.giveCard('G', d.id); else P(d.to).hand.push(d.id); X.draw(d.seat, 2); };
 H.jCrest = d => { if (P(d.seat).hand.length < HB.BOX.jubilee.hand(d.seat)) X.ask(d.seat, 'crest', 'Red Crest: draw 1 more card?', [{ label: 'Draw 1 more', h: 'jCrestGo', d }, { label: 'No more', h: 'noop' }]); };
 H.jCrestGo = d => { note(d.seat, 'draws 1 more.'); X.draw(d.seat, 1, false, true); };
 // Murmur: every drawn card from the deck or the meadow
@@ -89,15 +89,17 @@ H.jDig = d => { P(d.seat).res[d.r]--; P(d.seat).res.pebble++; note(d.seat, 'trad
 
 // ---------- ribbon prize ----------
 const count = o => (o === 'G' ? gs().grim.city : P(o).city.map(e => e.id)).filter(id => { const r = J.ribbons[S().rib], c = X.def(id); return r.color ? c.color === r.color : c.kind === r.kind; }).length;
-function ribbon(o) { const who = gs().players.map((_, i) => i).concat(gs().grim ? ['G'] : []), all = who.map(count), v = count(o); if (v < 1) return 0; const top = Math.max(...all); if (v === top) return 6; return v === Math.max(...all.filter(x => x < top)) ? 3 : 0; }
+// against the spider a tie gives nobody the prize, and the second needs half of the winner's number
+function duel(o) { const v = count(o), w = count(o === 'G' ? 0 : 'G'); return v > w ? 6 : v < w && v > 0 && 2 * v >= w ? 3 : 0; }
+function ribbon(o) { if (gs().x.spider) return duel(o); const who = gs().players.map((_, i) => i).concat(gs().grim ? ['G'] : []), all = who.map(count), v = count(o); if (v < 1) return 0; const top = Math.max(...all); if (v === top) return 6; return v === Math.max(...all.filter(x => x < top)) ? 3 : 0; }
 
 HB.BOX.jubilee = {
-  did: 'uses the market',
+  did: 'uses the market', ribbon,
   hand: s => HB.HAND + ({ crest: 2, night: 1, murmur: 3, wings: 4 }[pow(s)] || 0),
   // what 1 good of a building's price may be paid with: k of res r
   subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2 }, bushy: { r: 'twig', k: 2 }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
   setup() {
-    const n = gs().np, rat = gs().grim ? J.powers.findIndex(p => p.key === 'whisker') : -1, t = X.shuffle(J.powers.map((_, i) => i).filter(i => i !== rat && (!J.powers[i].x || gs().x[J.powers[i].x])));
+    const n = gs().np, rat = gs().grim ? J.powers.findIndex(p => p.key === (gs().x.spider ? 'weaver' : 'whisker')) : -1, t = X.shuffle(J.powers.map((_, i) => i).filter(i => i !== rat && (!J.powers[i].x || gs().x[J.powers[i].x])));
     Object.assign(S(), { rib: X.rnd(J.ribbons.length), side: J.tokens.map(() => 0), mark: -1, wild: D.basic.map(() => false), pile: X.shuffle(D.forest.map((f, i) => i).filter(i => X.inBox(D.forest[i]) && !gs().forest.includes(i))),
       pl: gs().players.map((_, i) => ({ offer: [t[2 * i], t[2 * i + 1]], power: null, pts: 0, wild: 0, stash: null, spent: -1, own: [] })) });
     gs().players.forEach((_, i) => X.later('jPower', { seat: i }));
@@ -142,7 +144,7 @@ HB.BOX.jubilee = {
   played(d) { if (pow(d.seat) === 'shell') X.now('jShell', { seat: d.seat }); },
   prepare(s) { if (pow(s) === 'basker') X.later('jBask', { seat: s }); },
   score(s, o) { o.pts += ribbon(s) + (pow(s) === 'bill' ? me(s).pts : 0); },
-  grimEnd() { const n = ribbon('G'); gs().grim.pts += n; if (n) X.lg(X.pn('G') + ' takes ' + n + ' points for the ribbon.'); },
+  grimEnd() { if (gs().x.spider) return; const n = ribbon('G'); gs().grim.pts += n; if (n) X.lg(X.pn('G') + ' takes ' + n + ' points for the ribbon.'); },
   finish() { S().pl.forEach((m, s) => { if (m.stash) { P(s).res[m.stash]++; m.stash = null; } }); },
   check(err) { S().pl.forEach((m, i) => { if (m.pts < 0 || m.wild < 0 || m.own.length > 4) err.push('jubilee state off seat ' + i); }); },
   value(V, s) { return X.withG(V, () => { const m = me(s); return (m.wild || 0) * 1.1 + (m.pts || 0) * 0.8 + (m.stash ? 1 : 0); }); },

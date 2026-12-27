@@ -29,7 +29,12 @@
  "our_ruling": [
   "Turn deck empty (webs can keep her last worker at home): she prepares. The book does not cover this.",
   "Plan \"double\": cards turned over by the one-time plot come back at her next Prepare, not when the season plot of the same Prepare is shown.",
-  "Mood \"grabby\" also works at the Prepare that ends her year."
+  "Mood \"grabby\" also works at the Prepare that ends her year.",
+  "River: \"best fitting\" river card = the fewest cards missing for that place. A keepsake alone takes no worker.",
+  "Her market move, clockwise: stalls to take from left to right, then stalls to trade from left to right. The other arrow: the same row backwards.",
+  "Station: a number for the space she sits on gives her a deck card and nothing else. 12 with equal cards takes the upper one.",
+  "Rowdy schemer with no green card in my city: he stays in her city as a plain card. No swap of hands with a player who has passed.",
+  "A marked card that leaves the meadow unplayed: Sharp Whiskers marks a new one."
  ],
  "levels": [
   {
@@ -131,7 +136,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "w2",
@@ -160,7 +166,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "w3",
@@ -189,7 +196,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "w4",
@@ -218,7 +226,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "w5",
@@ -247,7 +256,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "w6",
@@ -276,7 +286,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "w7",
@@ -305,7 +316,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": true
   },
   {
    "key": "w8",
@@ -334,7 +346,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "w9",
@@ -363,7 +376,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "p1",
@@ -389,7 +403,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "p2",
@@ -415,7 +430,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "p3",
@@ -441,7 +457,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": true
   },
   {
    "key": "p4",
@@ -467,7 +484,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "s1",
@@ -490,7 +508,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "s2",
@@ -513,7 +532,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": true
   },
   {
    "key": "s3",
@@ -536,7 +556,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "s4",
@@ -559,7 +580,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "a1",
@@ -579,7 +601,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "a2",
@@ -599,7 +622,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   },
   {
    "key": "a3",
@@ -619,7 +643,8 @@
    "source": [
     "photo",
     "rule book, card list"
-   ]
+   ],
+   "guest_with_station_box": false
   }
  ],
  "codes": "f0 f1 f2 forest place top left, top right, bottom left; twig resin pebble berry basic place 3 twigs, 2 resin, 1 pebble, berry and card; enter play a meadow card and sit down; md mx m meadow card and draw, and discard for 1, alone; h top hand card; x discard for 1; own destination in her city +2; open open card of mine, else hers +1; j3-5 road; hv3 haven +3; hv haven + level; xl discard + level; lv level; frog, keep: river box",
@@ -1279,5 +1304,67 @@
   "season_tokens": 2,
   "die_8": "base box",
   "die_12": "1, for the railway box"
+ },
+ "with_other_boxes": {
+  "source": "rule book photo",
+  "never_with_mood_plan_plots": true,
+  "set_up": "as for 2 players",
+  "river": {
+   "workers": "a frog in place of the spring worker",
+   "frog": "hidden river card she fits best: 2 pearls; all open: best open one: 1 pearl",
+   "last_worker": "a worker card with only the frog at home sends the frog; no Prepare before",
+   "basic_event": "great work with the highest pearl price she can pay, pearls only; then a keepsake for 1 pearl, also without a work",
+   "end": "one last great work",
+   "score": "works as printed, 2 for each pearl, keepsakes by level",
+   "crossing": "a plain open card for a worker",
+   "sloop": "goes to my city with her worker, if there is room"
+  },
+  "mountain": {
+   "out": "Storm Tower",
+   "weather": "none for her",
+   "explore": "before each Prepare: 1 map and the first of 3 finds with a place or points, by the arrow, free",
+   "score": "all maps and finds in full",
+   "finds_with_a_place": "count as part of the city, limits on workers ignored",
+   "eagle_and_vulture": "in the game, they work when she draws or discards"
+  },
+  "jubilee": {
+   "special_events": "2 of the box at the ends, 2 others between",
+   "stalls": "chance order, all to trade",
+   "market": "always in place of the haven, also a second worker; moves 1 stall, in the last line of a card also without a worker",
+   "ribbon": "6 for the most, a tie gives nobody 6; second place needs half of the winner's number",
+   "five_colours": "middle basic event",
+   "event_needs": "2 of the cards",
+   "power_out": "Web Weaver",
+   "powers": "none for her"
+  },
+  "station": {
+   "die": 12,
+   "9-11": "station card from top to bottom",
+   "12": "station card worth most",
+   "basic_places": "never",
+   "sits_in_meadow": "station cards of the meadow go to her hand",
+   "sits_at_station": "better guest kept, other one gone; full city: the card is discarded",
+   "plays_from_station": "tokens for her level, all station cards renewed",
+   "bonus_sign": "3 turn cards: better guest kept, other one gone; not at a Prepare",
+   "special_events": "of this box or the jubilee only",
+   "score": "best guests, as many as her level; station cards like purple ones, once",
+   "tokens_tickets": "none"
+  },
+  "legends": {
+   "summer_autumn": "1 into her hand each",
+   "space": "none",
+   "discarded": "out of the game",
+   "score": "like purple cards, once",
+   "tavern": "2 tokens a visit"
+  },
+  "founder": "kept in her den, join the city at the end; my gifts: 1 card for each good, 1 token for each card",
+  "allotments": "text ignored",
+  "fairground_and_cubs": "text ignored",
+  "schemer": {
+   "rowdy": "takes my green card worth the most (I choose between equals), even into a full city, stays with me, I discard 2",
+   "rowdy_played_by_me": "takes a green card of hers, she drops 2 cards for 1 token each",
+   "robber": "her hand cut to 8 by chance, no token, legends stay hers",
+   "ruler": "counts my events"
+  }
  }
 }

@@ -42,7 +42,7 @@
       f('fallen_spire', 1, 'mine', 'Fallen Spire', 'Your worker here: gain 3 goods, each a twig, resin or pebble.', 'ledge_stone_garden'),
       f('storm_tower', 1, 'gear', 'Storm Tower', '3 cards lie face up here. Anyone may play them like meadow cards. You gain 1 point token when another player does. Refilled from the deck.', 'ledge_echo_wall'),
       f('shadow_lynx', 1, 'beast', 'Shadow Lynx', 'A great beast, one of your workers. It may join a place that is already taken, but it cannot claim a claimed event.', 'beast_moss_elk'),
-      f('great_eagle', 1, 'beast', 'Great Eagle', 'A great beast, one of your workers. Put it on the deck and draw 3 cards. While it stays, draw 2 when another player draws, then discard down to your hand limit. Not in solo games.', 'beast_cloud_goose'),
+      f('great_eagle', 1, 'beast', 'Great Eagle', 'A great beast, one of your workers. Put it on the deck and draw 3 cards. While it stays, draw 2 when another player draws, then discard down to your hand limit. Not against Old Grimbeard.', 'beast_cloud_goose'),
       f('critter_tracker', 2, 'once', 'Critter Tracker', 'Once: name a critter, search the deck and take it, even if your hand is full. Shuffle the deck.', 'ledge_porter'),
       f('builders_song', 2, 'once', 'Builder\'s Song', 'Once: name a building, search the deck and take it, even if your hand is full. Shuffle the deck.', 'ledge_spring_basin'),
       f('violet_town', 2, 'score', 'Violet Town', '6 points at the end, less 1 for each purple card.', 'station_amber_tunnel', { pts: 6 }),

@@ -16,8 +16,13 @@
 | echo_mole | could copy the Schemer and the Toll Arch | never | changed |
 | railway: jay, booth, foreman, cat, snail | could use a renowned card | never; the workshop yard may play one | changed |
 | solo rival | 3 levels | also 5 optional ways to make him harder | built, on the title under More |
-| spider rival: 18 turn cards, 5 levels, 8 moods, 13 plans, 33 plots | not in the game | read from photos and the card list (content/x10-spider.json) | built: solo, base box only, own button under More; 2 river turn cards, 2 people and other boxes wait |
+| spider rival: 18 turn cards, 5 levels, 8 moods, 13 plans, 33 plots | not in the game | read from photos and the card list (content/x10-spider.json) | built: solo, own button under More; a game for 2 people against her waits |
+| spider rival: 2 river turn cards, her frog, die of 12, all other boxes | base box only | a page of the rule book for each box (content/x10-spider.json, `with_other_boxes`) | built for every box on offer; moods, plans and plots stay with the base box, as printed |
+| river event e1 | both cards could be kept | one of the two must go under the event | changed |
+| river event e2 | 5 points for the event | 5 point tokens | changed (the Feast Mask counts tokens) |
+| river event e3 | tokens to the player, all cellars counted | tokens lie on the cellar, one cellar | changed |
+| rest of the river box: 8 deck cards (20 copies), 12 river cards, 12 keepsakes, 4 works, 4 river spots, the shallows, 4 forest places, 3 events | from a list | the same on the photos | nothing to change; the 3 free-building pairs are printed so |
+| river extras (4 keepsakes, 4 forest places, 6 events) | "not found" | they are in the river box: 4 of its 12 keepsakes carry a star, its 4 forest cards and 6 events are all there are | were in the game all the time; off the missing list |
 
 Sources that disagree: for `prickle` and `bushy` the card itself is short, the later rule book has an example with 6 berries for 3 goods; the rule book was taken. The Deepwater Gaol is printed tan although its banner card is blue; the card was taken.
-Read by nobody yet: the 14 river extras (4 keepsakes, 4 forest places, 6 special events); no mod or book holds them.
-The spider rival: three rulings of ours where the book is silent are listed in content/x10-spider.json (`our_ruling`).
+The spider rival: our rulings where the book is silent are listed in content/x10-spider.json (`our_ruling`).

@@ -777,7 +777,7 @@ function boxTabs() { return G && G.x ? Object.keys(G.x).filter(b => b === 'water
 // one panel for every other box: its rules file says what lies there (HB.BOX[b].view), this draws it
 function boxPanel(p, b, o) {
   const w = boxView(b, o.fs), moves = new Set(o.mm.map(tgOf)), box = h('div.wbox.pv-scrolly.b-' + b); p.appendChild(box); UI.boxWhy = UI.boxWhy || {};
-  const pawns = l => h('span.wsk', l.map(s => s === 'G' ? h('i.wbear', 'Bear') : pawn(s, 24)));
+  const pawns = l => h('span.wsk', l.map(s => s === 'G' && !spOn() ? h('i.wbear', 'Bear') : pawn(s, 24)));
   box.appendChild(h('div.whead', w.head.map(x => typeof x === 'string' ? h('span', x) : x.pawns.length ? h('span', x.t, pawns(x.pawns)) : null)));
   if (w.note) box.appendChild(h('div.wprom', h('b', w.note.h), h('span', w.note.t)));
   w.groups.forEach(g => {

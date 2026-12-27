@@ -1,4 +1,4 @@
-// Rules of the river box. State: G.x.river = { spot:[{k, up, pearl}], gw:[owner or -1 or 'G'], pl:[{ pearl, frog, keep:[], used:[] }], rv (rival frog spot), rp (rival pearls), e2 }.
+// Rules of the river box. State: G.x.river = { spot:[{k, up, pearl}], gw:[owner or -1 or 'G'], pl:[{ pearl, frog, keep:[], used:[] }], rv (rival frog spot), rp (rival pearls) }.
 // frog: null = at home, 'shoal', a spot number, or 'c' + card id (a Cable Crossing).
 (function (g) {
 'use strict';
@@ -12,7 +12,7 @@ const of = (s, color) => city(s, c => c.color === color).length, kind = (s, k) =
 // at the river a Message Runner is the colour of the building above it
 const riverColour = (s, color) => P(s).city.filter(e => { const under = e.under != null && P(s).city.find(x => x.id === e.under); return C((under || e).id).color === color; }).length;
 const meets = (s, i) => riverColour(s, R.spots[i].color) >= R.spots[i].n;
-const taken = i => S().pl.some(p => p.frog === i) || S().rv === i;
+const taken = i => S().pl.some(p => p.frog === i) || S().rv === i, SP = () => gs().x.spider;
 function pearls(s, n) {
   me(s).pearl += n; if (n > 0 && has(s, 'river_bridge')) { X.use('fx:river_bridge'); X.now('draw', { seat: s, n: 2 * n }); }
 }
@@ -20,7 +20,7 @@ const goods = s => X.rsum(P(s).res);
 const dropOK = (s, q) => { const h = P(s).hand; return q.mixed ? new Set(h.map(id => C(id).color)).size >= q.n : h.filter(id => C(id).color === q.color).length >= q.n; };
 function canUse(s, d) { if (d.drop) return dropOK(s, d.drop); return P(s).pts >= 1 && (d.pay === 'any' ? goods(s) > 0 : P(s).res[d.pay] > 0); }
 const workOK = (s, i) => { const w = R.works[i]; return S().gw[i] === -1 && me(s).pearl >= w.pearl && P(s).hand.length >= w.drop && RES.every(r => (w.cost[r] || 0) <= P(s).res[r]); };
-const crossings = () => { const out = []; for (let o = 0; o < gs().np; o++) for (const e of P(o).city) if (K(e.id) === 'river_crossing') out.push({ o, id: e.id }); return out; };
+const crossings = () => { const out = []; for (let o = 0; o < gs().np; o++) for (const e of P(o).city) if (K(e.id) === 'river_crossing') out.push({ o, id: e.id }); if (SP()) for (const id of gs().grim.city) if (K(id) === 'river_crossing') out.push({ o: 'G', id }); return out.filter(c => !SP() || !SP().at.some(l => l.c === c.id)); };   // a spiderling on the crossing blocks it
 const upUseful = s => S().spot.some(sp => sp.up && canUse(s, R.dests[sp.k]));
 const tokens = s => P(s).pts + P(s).city.reduce((n, e) => n + e.tok, 0);
 const END = {
@@ -37,10 +37,10 @@ HB.BOX.river = {
     const G = gs(), six = a => X.shuffle(a).slice(0, 2);
     const dests = X.shuffle(six([0, 1, 2, 3, 4, 5]).concat(six([6, 7, 8, 9, 10, 11])));
     const keeps = X.shuffle(R.keeps.map((_, i) => i).filter(i => !(G.grim && R.keeps[i].nosolo)));
-    Object.assign(S(), { spot: dests.map(k => ({ k, up: false })), gw: R.works.map(() => -1), rv: null, rp: 0, e2: false, pl: G.players.map((_, i) => ({ pearl: 0, frog: null, keep: keeps.slice(2 * i, 2 * i + 2), used: [] })) });
+    Object.assign(S(), { spot: dests.map(k => ({ k, up: false })), gw: R.works.map(() => -1), rv: null, rp: 0, pl: G.players.map((_, i) => ({ pearl: 0, frog: null, keep: keeps.slice(2 * i, 2 * i + 2), used: [] })) });
     G.bev = [];   // the great works take the place of the basic events
     const E = D.specialEvents; if (!G.sev.some(e => E[e.k].x === 'river')) { const L = E.map((e, i) => i).filter(i => E[i].x === 'river'); G.sev[G.sev.length - 1].k = L[X.rnd(L.length)]; }
-    if (G.grim) { const i = Math.floor(X.rnd(8) / 2); S().rv = i; S().spot[i].up = true; S().rp = 2; X.lg(X.pn('G') + ' takes the pearls of the river place ' + (i + 1) + '.'); }
+    if (G.grim && !SP()) { const i = Math.floor(X.rnd(8) / 2); S().rv = i; S().spot[i].up = true; S().rp = 2; X.lg(X.pn('G') + ' takes the pearls of the river place ' + (i + 1) + '.'); }
   },
   moves(s, out) {
     const at = out.findIndex(m => m.type === 'prepare' || m.type === 'pass'), add = [], w = me(s);
@@ -48,7 +48,7 @@ HB.BOX.river = {
     if (w.frog === null) {
       S().spot.forEach((sp, i) => { if (!taken(i) && meets(s, i) && (!sp.up || canUse(s, R.dests[sp.k]))) put('rfrog', i, 'Send your frog: ' + (sp.up ? R.dests[sp.k].name + ' - ' + R.dests[sp.k].text : 'turn up a river card and take its pearl')); });
       if (goods(s) >= 2 && P(s).hand.length >= 2) put('rshoal', 0, 'Frog to the shallows - pay any 2 goods and discard 2 cards: 1 pearl');
-      if (upUseful(s) || S().spot.some(sp => sp.up && R.dests[sp.k].drop && dropOK(s, R.dests[sp.k].drop))) crossings().forEach(c => { if (!S().pl.some(p => p.frog === 'c' + c.id)) put('rcross', c.id, 'Frog to the Cable Crossing' + (c.o === s ? '' : ' of ' + P(c.o).name) + ' - use any face-up river card'); });
+      if (upUseful(s) || S().spot.some(sp => sp.up && R.dests[sp.k].drop && dropOK(s, R.dests[sp.k].drop))) crossings().forEach(c => { if (!S().pl.some(p => p.frog === 'c' + c.id)) put('rcross', c.id, 'Frog to the Cable Crossing' + (c.o === s ? '' : ' of ' + X.pn(c.o)) + ' - use any face-up river card'); });
     }
     if (w.pearl > 0) w.keep.forEach(k => { if (kk(k) !== 'glass' || glassOpts(s).length) put('rkeep', k, 'Play ' + R.keeps[k].name + ' (1 pearl): ' + R.keeps[k].now); });
     if (X.availW(P(s)) > 0) R.works.forEach((q, i) => { if (workOK(s, i)) put('rwork', i, 'Build the ' + q.name + ' with a worker: ' + q.pts + ' points'); });
@@ -63,11 +63,11 @@ HB.BOX.river = {
       w.frog = 'shoal'; X.use('river:shoal'); say(s, 'sends a frog to the shallows.');
       X.now('rvGoods', { seat: s, left: 2, then: { h: 'dLoop', d: { seat: s, max: 2, min: 2, count: 0, then: { h: 'rvPearl', d: { seat: s } }, title: 'Discard 2 cards' } } });
     } else if (m.type === 'rcross') {
-      const c = crossings().find(x => x.id === m.i); w.frog = 'c' + m.i; X.use('visit:river_crossing'); if (c.o !== s) { P(c.o).pts++; say(c.o, 'gains 1 point token for the crossing.'); }
+      const c = crossings().find(x => x.id === m.i); w.frog = 'c' + m.i; X.use('visit:river_crossing'); if (c.o !== s) { (c.o === 'G' ? gs().grim : P(c.o)).pts++; X.lg(X.pn(c.o) + ' gains 1 point token for the crossing.'); }
       X.ask(s, 'rvdest', 'Which river card do you use?', S().spot.filter(sp => sp.up && canUse(s, R.dests[sp.k])).map(sp => ({ label: R.dests[sp.k].name + ': ' + R.dests[sp.k].text, h: 'rvUse', d: { seat: s, k: sp.k } })));
     } else if (m.type === 'rkeep') {
       w.pearl--; w.keep.splice(w.keep.indexOf(m.i), 1); w.used.push(m.i); X.use('river:keep:' + kk(m.i)); say(s, 'plays the keepsake ' + R.keeps[m.i].name + '.');
-      if (gs().grim) { gs().grim.pts += 5; X.lg(X.pn('G') + ' gets 5 point tokens.'); }
+      if (gs().grim && !SP()) { gs().grim.pts += 5; X.lg(X.pn('G') + ' gets 5 point tokens.'); }
       X.now('rvKeep', { seat: s, k: m.i });
     } else {
       const q = R.works[m.i]; X.payRes(s, q.cost); w.pearl -= q.pearl; S().gw[m.i] = s; P(s).dep.push({ k: 'gwork', i: m.i }); X.use('river:work:' + q.key); say(s, 'builds the ' + q.name + ' (' + q.pts + ' points).');
@@ -85,6 +85,7 @@ HB.BOX.river = {
   // the solo rival's frog goes one place on at each of his Prepares; a hidden card gives him 2 pearls, a face-up one 1
   grimPrep() { const w = S(); w.rv = (w.rv + 1) % R.spots.length; const sp = w.spot[w.rv], n = sp.up ? 1 : 2; sp.up = true; w.rp += n; X.lg(X.pn('G') + ' moves his frog and takes ' + n + ' pearl' + (n > 1 ? 's' : '') + '.'); },
   grimEnd() {
+    if (SP()) return;   // she builds and scores by her own rules
     const w = S(), gr = gs().grim; let n = 0;
     for (let i = R.works.length - 1; i >= 0; i--) if (w.gw[i] === -1 && w.rp >= R.works[i].pearl) { w.rp -= R.works[i].pearl; w.gw[i] = 'G'; n += R.works[i].pts; }
     n += 2 * w.rp; gr.pts += n; X.lg(X.pn('G') + ' takes ' + n + ' points from great works and pearls.');
@@ -105,7 +106,7 @@ HB.BOX.river = {
       return v; });
   },
   view(s) {
-    const w = me(s), nm = o => o === 'G' ? 'Bear' : o === s ? 'You' : P(o).name, who = i => S().pl.map((p, k) => p.frog === i ? k : -1).filter(k => k >= 0).concat(S().rv === i ? ['G'] : []);
+    const w = me(s), nm = o => o === 'G' ? (SP() ? HB.SPIDER.short : 'Bear') : o === s ? 'You' : P(o).name, who = i => S().pl.map((p, k) => p.frog === i ? k : -1).filter(k => k >= 0).concat(S().rv === i ? ['G'] : []);
     const rows = S().spot.map((sp, i) => { const d = R.dests[sp.k], need = 'Needs ' + R.spots[i].n + ' ' + R.spots[i].color + ' card' + (R.spots[i].n > 1 ? 's' : ''); return { tg: 'rfrog:' + i, name: sp.up ? d.name : 'River card, face down', text: sp.up ? d.text : 'First frog here takes the pearl and turns it up.', tag: need, pawns: who(i), why: w.frog !== null ? 'Your frog is out until you Prepare.' : taken(i) ? 'A frog sits here.' : !meets(s, i) ? need + ' in your city.' : 'You cannot pay this card yet.' }; });
     rows.push({ tg: 'rshoal:0', name: 'The shallows', text: 'Pay any 2 goods and discard 2 cards: 1 pearl.', tag: 'Any number of frogs', pawns: who('shoal'), why: w.frog !== null ? 'Your frog is out until you Prepare.' : 'You need 2 goods and 2 cards.' });
     crossings().forEach(c => rows.push({ tg: 'rcross:' + c.id, name: 'Cable Crossing of ' + nm(c.o), text: 'Use any face-up river card.', pawns: who('c' + c.id), why: 'No river card you can pay, or your frog is out.' }));
@@ -113,7 +114,7 @@ HB.BOX.river = {
       groups: [{ h: 'Your frog', rows },
         { h: 'Your keepsakes, 1 pearl each', rows: w.keep.map(k => ({ tg: 'rkeep:' + k, name: R.keeps[k].name, text: R.keeps[k].now, tag: 'End: ' + R.keeps[k].end, why: w.pearl < 1 ? 'A keepsake costs 1 pearl.' : 'No rival has played one yet.' })).concat(w.used.map(k => ({ name: R.keeps[k].name + ' (played)', text: 'End: ' + R.keeps[k].end }))) },
         { h: 'Great works', cols: 2, rows: R.works.map((q, i) => ({ tg: 'rwork:' + i, name: q.name, text: q.pts + ' points', tag: S().gw[i] !== -1 ? 'Built by ' + nm(S().gw[i]) : RES.filter(r => q.cost[r]).map(r => q.cost[r] + ' ' + X.rn(r, q.cost[r])).join(', ') + ', ' + q.pearl + ' pearls, ' + q.drop + ' cards', why: S().gw[i] !== -1 ? 'Already built.' : 'You need a free worker, the goods, pearls and cards.' })) },
-        { h: 'Rivals', rows: S().pl.map((p, i) => i !== s ? { name: P(i).name + ': ' + p.pearl + ' pearls', text: p.used.map(k => R.keeps[k].name).join(', ') || 'No keepsake played.' } : null).filter(Boolean) }] };
+        { h: 'Rivals', rows: S().pl.map((p, i) => i !== s ? { name: P(i).name + ': ' + p.pearl + ' pearls', text: p.used.map(k => R.keeps[k].name).join(', ') || 'No keepsake played.' } : null).filter(Boolean).concat(SP() ? [{ name: HB.SPIDER.short + ': ' + S().rp + ' pearls', text: SP().kept.map(k => R.keeps[k].name).join(', ') || 'No keepsake played.' }] : []) }] };
   },
 };
 
@@ -198,7 +199,7 @@ HB.DEST = Object.assign(HB.DEST || {}, { river_sloop: {
   ok: (s, o, e) => o === s && !X.stuck(e) && sloopTo(s).length > 0,
   go: (s, e) => { const o = sloopTo(s); if (o.length === 1) X.now('rvSail', { seat: s, id: e.id, to: o[0] }); else X.ask(s, 'recipient', 'Sail to whose city?', o.map(t => ({ label: 'Choose ' + X.pn(t), h: 'rvSail', d: { seat: s, id: e.id, to: t } }))); }
 } });
-function sloopTo(s) { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s && X.cityCount(P(i)) < HB.CITY) o.push(i); if (gs().grim) o.push('G'); return o; }
+function sloopTo(s) { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s && X.cityCount(P(i)) < HB.CITY) o.push(i); if (gs().grim && (!SP() || HB.BOX.spider.takes())) o.push('G'); return o; }
 H.rvSail = d => {
   const s = d.seat, w = gs().x.river, n = Math.min(3, d.to === 'G' ? w.rp : me(d.to).pearl);
   const mine = P(s).dep.filter(pl => pl.k === 'dest' && pl.c === d.id);
@@ -224,15 +225,16 @@ H.rvEddyGo = d => { const G = gs(); G.meadow[G.meadow.indexOf(d.id)] = -1; G.dis
 
 // ---- special events
 Object.assign(X.EVFX, {
-  river_e1: (s, ev, i) => { const o = city(s, (c, e) => (c.key === 'river_ferrymole' || c.key === 'kindling_raft') && !X.stuck(e)); if (!o.length) return; X.ask(s, 'rvtuck', 'Tuck one of the two?', o.map(e => ({ label: 'Tuck ' + X.cn(e.id) + (K(e.id) === 'kindling_raft' ? ' for any 2 goods' : ' for 2 point tokens'), card: e.id, h: 'rvTuck', d: { seat: s, i, id: e.id } })).concat([{ label: 'Keep both', h: 'noop' }])); },
-  river_e2: (s, ev, i) => { const c = gs().deck.find(id => K(id) === 'goodwife_vole' && X.placeable(s, id, null)); if (c != null) X.ask(s, 'rvmatch', 'A free goodwife, or 5 points?', [{ label: 'Keep the 5 points', h: 'noop' }, { label: 'Search the deck and play her free', h: 'rvMatch', d: { seat: s, id: c } }]); },
-  river_e3: s => { const n = Math.min(6, city(s, c => c.key === 'hoard_cellar').reduce((a, e) => a + X.rsum(e.stock || {}), 0)); P(s).pts += n; say(s, 'takes ' + n + ' point tokens.'); },
+  river_e1: (s, ev, i) => { const o = city(s, (c, e) => (c.key === 'river_ferrymole' || c.key === 'kindling_raft') && !X.stuck(e)); if (!o.length) return; X.ask(s, 'rvtuck', 'Tuck one of the two?', o.map(e => ({ label: 'Tuck ' + X.cn(e.id) + (K(e.id) === 'kindling_raft' ? ' for any 2 goods' : ' for 2 point tokens'), card: e.id, h: 'rvTuck', d: { seat: s, i, id: e.id } }))); },
+  river_e2: s => { const c = gs().deck.find(id => K(id) === 'goodwife_vole' && X.placeable(s, id, null)); if (c == null) H.rvFive({ seat: s }); else X.ask(s, 'rvmatch', 'A free goodwife, or 5 point tokens?', [{ label: 'Take 5 point tokens', h: 'rvFive', d: { seat: s } }, { label: 'Search the deck and play her free', h: 'rvMatch', d: { seat: s, id: c } }]); },
+  river_e3: s => { const n = e => X.rsum(e.stock || {}), e = city(s, c => c.key === 'hoard_cellar').sort((a, b) => n(b) - n(a))[0], k = Math.min(6, n(e)); e.tok += k; say(s, 'puts ' + k + ' point tokens on the ' + X.cn(e.id) + '.'); },
   river_e4: (s, ev, i) => X.now('rvGuests', { seat: s, i, left: 3 }),
   river_e5: s => X.now('rvGifts', { seat: s, left: 6 }),
   river_e6: s => { const c = X.meadowCards().filter(id => C(id).pts <= 3 && X.placeable(s, id, null)); if (c.length) X.ask(s, 'thistle_regent', 'Play which meadow card for free?', c.map(id => ({ label: 'Play ' + X.cn(id) + ' for free', card: id, h: 'queenGo', d: { seat: s, id, from: 'meadow' } })).concat([{ label: 'Play none', h: 'noop' }])); },
 });
 H.rvTuck = d => { const raft = K(d.id) === 'kindling_raft', e = X.removeFromCity(d.seat, d.id); gs().sev[d.i].tuck.push(e.id); if (raft) any(d.seat, 2); else P(d.seat).pts += 2; };
-H.rvMatch = d => { const G = gs(); G.deck.splice(G.deck.indexOf(d.id), 1); G.limbo.push(d.id); X.shuffle(G.deck); S().e2 = true; X.startPlay(d.seat, d.id, 'limbo', 'free'); };
+H.rvFive = d => { P(d.seat).pts += 5; };
+H.rvMatch = d => { const G = gs(); G.deck.splice(G.deck.indexOf(d.id), 1); G.limbo.push(d.id); X.shuffle(G.deck); X.startPlay(d.seat, d.id, 'limbo', 'free'); };
 H.rvGuests = d => {
   const c = X.meadowCards().filter(id => C(id).kind === 'critter');
   if (d.left <= 0 || !c.length) return X.refill();
@@ -245,7 +247,6 @@ H.rvGifts = d => {
   X.ask(d.seat, 'rvgift', 'Give up to ' + d.left + ' cards, 1 point token each', opts.concat([{ label: 'Stop giving', h: 'noop' }]));
 };
 H.rvGift = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); X.giveCard(d.to, d.id); p.pts++; X.now('rvGifts', { seat: d.seat, left: d.left - 1 }); };
-HB.SEVX = Object.assign(HB.SEVX || {}, { river_e2: () => S().e2 ? 0 : 5 });
 
 // ---- the computer's answers
 const worth = id => C(id).pts + 0.3 * X.rsum(C(id).cost);
@@ -254,7 +255,7 @@ Object.assign(HB.BOXQ = HB.BOXQ || {}, {
   rvuse: (W, s, o) => no(o) ? 0 : 1, rvdest: () => 1, rvgive: (W, s, o) => W.players[s].res[o.res], rvdrop: (W, s, o) => -worth(o.card), rvledger: (W, s, o) => X.rsum(X.def(o.card).cost),
   rvforest: (W, s, o) => -o.d.loc.i, rvglass: () => 0, rvdial: (W, s, o) => no(o) ? 0 : 1, rvneedle: (W, s, o) => no(o) ? 0 : X.def(o.card).key === 'mudpie_jester' ? 0.5 : X.def(o.card).key === 'toppled_hall' ? -1 : 1,
   rvunder: (W, s, o) => -X.def(o.card).pts, rvswap: (W, s, o) => o.card === undefined ? 0 : 1.5 - worth(o.card), rvtimber: (W, s, o) => o.h === 'draw' ? (W.players[s].hand.length < 3 ? 2 : 0) : 1,
-  rvtuck: (W, s, o) => no(o) ? 0.5 : 0, rvmatch: (W, s, o) => no(o) ? 1 : 0, rvguest: (W, s, o) => o.card === undefined ? 0 : 1, rvgift: (W, s, o) => o.card === undefined ? 0 : 1 - 0.5 * worth(o.card)
+  rvtuck: (W, s, o) => X.def(o.card).key === 'kindling_raft' ? 1 : 0, rvmatch: (W, s, o) => o.h === 'rvFive' ? 1 : 0, rvguest: (W, s, o) => o.card === undefined ? 0 : 1, rvgift: (W, s, o) => o.card === undefined ? 0 : 1 - 0.5 * worth(o.card)
 });
 Object.assign(HB.BOXV = HB.BOXV || {}, { river_bridge: (rem, fut) => 0.6 * fut, river_wharf: rem => 0.8 * rem, river_runner: () => 1.2, river_boatwright: () => 2, river_corsair: () => 0.8, river_sloop: () => 0.8, river_crossing: (rem, fut) => 0.5 * fut, river_ferrymole: rem => 0.7 * rem });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

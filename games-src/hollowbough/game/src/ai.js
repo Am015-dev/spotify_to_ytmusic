@@ -60,7 +60,7 @@ const GMAX = 0.135;
 const GSLOPE = 0.0075;
 const GFLOOR = [4, 10, 16, 25];
 // rough worth of achieving each special event (points + effect) and the extra growth expected after it is owned
-const EVV = { sev_lantern_parade: 6, sev_regatta_day: 6, sev_fish_supper: 5, sev_heron_post: 6.5, sev_bridge_of_boats: 6, sev_high_tide: 5, sev_grand_market_scheme: 6, sev_hurry_scurry_dash: 5.5, sev_night_of_sparklers: 5, sev_lost_parchments_unearthed: 4, sev_acorn_bandits_seized: 3.5, sev_marsh_fever_remedy: 2.5, sev_wingborne_healers: 3, sev_commencement_of_pupils: 4.5, sev_counsel_for_scoundrels: 3, sev_pilgrims_trail: 4, sev_resident_minstrel: 5, sev_gilded_shrine_vault: 5, sev_vigil_of_remembrance: 4, sev_toll_holiday: 6, sev_grand_hollow_games: 9, sev_change_of_proprietors: 5 };
+const EVV = { sev_lantern_parade: 6, sev_regatta_day: 6, sev_fish_supper: 5, sev_heron_post: 6.5, sev_bridge_of_boats: 6, sev_high_tide: 5, sev_grand_market_scheme: 6, sev_hurry_scurry_dash: 5.5, sev_night_of_sparklers: 5, sev_lost_parchments_unearthed: 4, sev_acorn_bandits_seized: 3.5, sev_marsh_fever_remedy: 2.5, sev_wingborne_healers: 3, sev_commencement_of_pupils: 4.5, sev_counsel_for_scoundrels: 3, sev_pilgrims_trail: 4, sev_resident_minstrel: 5, sev_gilded_shrine_vault: 5, sev_vigil_of_remembrance: 4, sev_toll_holiday: 6, sev_grand_hollow_games: 9, sev_change_of_proprietors: 5, river_e2: 5 };
 const EVX = { sev_counsel_for_scoundrels: 2, sev_pilgrims_trail: 2.5, sev_vigil_of_remembrance: 2.5, sev_wingborne_healers: 1 };
 const remProd = p => p.season === 0 ? 2 : p.season < 3 ? 1 : 0;
 const farms = p => { let n = 0; for (const e of p.city) if (key(e.id) === 'bramble_allotment') n++; return n; };

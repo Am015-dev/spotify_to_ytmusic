@@ -1,5 +1,5 @@
 // The spider rival of the misty wood box: 20 turn cards, 5 levels, 8 moods, 13 long plans, 33 plots. Numbers and effects as printed (content/x10-spider.json), words ours.
-// Turn card: s = first season, w = she needs a worker, n = she herself goes, cw = ties clockwise, a[season] = [first choice, second choice], d = what she does when neither works.
+// Turn card: s = first season, w = she needs a worker, n = she herself goes, cw = ties clockwise, b = a guest too, with the station box, a[season] = [first choice, second choice], d = what she does when neither works.
 // f0 f1 f2 = forest place top left / top right / bottom left; twig resin pebble berry = basic place; enter = meadow card and she sits down; md mx m = meadow card and draw / and discard / alone;
 // h = top hand card into her city; draw; x = discard for 1 token; open own basic special = where the worker goes; j3 j4 j5 = Long Road; hv3 = haven and 3 tokens; hv = haven and her level in tokens; xl = discard and her level.
 (function (g) {
@@ -17,15 +17,15 @@
       { key: 'w4', s: 0, w: 1, cw: 1, a: [['f2', 'pebble'], ['f1', 'berry'], ['f0', 'resin'], ['twig', 'f0']], d: 'hv' },
       { key: 'w5', s: 0, w: 1, cw: 0, a: [['pebble', 'f1'], ['f2', 'twig'], ['f1', 'berry'], ['f0', 'resin']], d: 'hv' },
       { key: 'w6', s: 0, w: 1, cw: 1, a: [['twig', 'f0'], ['pebble', 'f0'], ['f2', 'pebble'], ['f1', 'berry']], d: 'hv' },
-      { key: 'w7', s: 0, cw: 1, a: all('h', 'draw'), d: '' },
+      { key: 'w7', s: 0, b: 1, cw: 1, a: all('h', 'draw'), d: '' },
       { key: 'w8', s: 0, n: 1, cw: 1, a: all('enter', 'mx'), d: 'draw' },
       { key: 'w9', s: 0, cw: 0, a: all('m', 'x'), d: 'draw' },
       { key: 'p1', s: 1, w: 1, cw: 1, a: late(1, [['open', 'hv3'], ['basic', 'open'], ['special', 'own']]), d: 'hv' },
       { key: 'p2', s: 1, w: 1, cw: 0, a: late(1, [['own', 'basic'], ['open', 'own'], ['basic', 'open']]), d: 'hv' },
-      { key: 'p3', s: 1, cw: 1, a: late(1, [['h', 'draw'], ['h', 'draw'], ['h', 'draw']]), d: '' },
+      { key: 'p3', s: 1, b: 1, cw: 1, a: late(1, [['h', 'draw'], ['h', 'draw'], ['h', 'draw']]), d: '' },
       { key: 'p4', s: 1, river: 1, cw: 0, a: late(1, [['frog', 'keep'], ['frog', 'keep'], ['frog', 'keep']]), d: 'lv' },
       { key: 's1', s: 2, n: 1, cw: 0, a: late(2, [['enter', 'mx'], ['enter', 'mx']]), d: 'draw' },
-      { key: 's2', s: 2, w: 1, cw: 1, a: late(2, [['open', 'hv3'], ['open', 'j3']]), d: 'hv' },
+      { key: 's2', s: 2, w: 1, b: 1, cw: 1, a: late(2, [['open', 'hv3'], ['open', 'j3']]), d: 'hv' },
       { key: 's3', s: 2, w: 1, cw: 0, a: late(2, [['own', 'special'], ['special', 'hv3']]), d: 'hv' },
       { key: 's4', s: 2, river: 1, cw: 1, a: late(2, [['frog', 'keep'], ['frog', 'keep']]), d: 'lv' },
       { key: 'a1', s: 3, w: 1, cw: 1, a: late(3, [['j4', 'hv3']]), d: 'hv' },
@@ -92,7 +92,7 @@
   };
   // a turn card in words, for the boxes page and her panel
   var W = { f0: 'forest place top left', f1: 'forest place top right', f2: 'forest place bottom left', twig: 'the 3 twigs', resin: 'the 2 resin', pebble: 'the pebble', berry: 'the berry and card', enter: 'play a meadow card and sit down there', md: 'play a meadow card, draw 1', mx: 'play a meadow card, discard 1 for 1 token', m: 'play a meadow card', h: 'play a hand card', draw: 'draw 1', x: 'discard 1 for 1 token',
-    open: 'visit an open card', own: 'visit a card of her own, 2 tokens', basic: 'claim a basic event', special: 'claim a special event', j3: 'Long Road 3', j4: 'Long Road 4', j5: 'Long Road 5', hv3: 'the haven, 3 tokens', hv: 'the haven, tokens for her level', xl: 'discard 1, tokens for her level' };
+    open: 'visit an open card', own: 'visit a card of her own, 2 tokens', basic: 'claim a basic event', special: 'claim a special event', j3: 'Long Road 3', j4: 'Long Road 4', j5: 'Long Road 5', frog: 'send her frog to a river card', keep: 'play a keepsake for 1 pearl', lv: 'tokens for her level', hv3: 'the haven, 3 tokens', hv: 'the haven, tokens for her level', xl: 'discard 1, tokens for her level' };
   HB.SPIDER.words = function (a) {
     var S = ['Winter', 'Spring', 'Summer', 'Autumn'], l = [], i, t, same = a.a.filter(Boolean).every(function (o) { return o.join() === a.a[3].join(); });
     var one = function (o) { return W[o[0]] + ', or ' + W[o[1]]; };

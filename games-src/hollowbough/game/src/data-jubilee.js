@@ -47,7 +47,7 @@
     { key: 'slider', name: 'River Slider', text: 'For a building, resin may stand for any good.' },
     { key: 'night', name: 'Night Eyes', text: 'You may hold 1 more card. After you place a worker: you may discard 1 card, and you may draw 1. Give the drawn card away to draw 2.' },
     { key: 'bill', name: 'Flat Bill', text: 'Five point tokens start on this card. Once a turn, spend 1 for any 1 good and 1 card from the deck or meadow. Unspent ones score.' },
-    { key: 'whisker', name: 'Sharp Whiskers', text: 'Mark a meadow card. When anyone plays it, gain 1 good you have none of, then mark another. Not in a solo game.' },
+    { key: 'whisker', name: 'Sharp Whiskers', text: 'Mark a meadow card. When anyone plays it, gain 1 good you have none of, then mark another. Not against Old Grimbeard.' },
     { key: 'bushy', name: 'Bushy Tail', text: 'A worker that brings a twig brings 1 more. For a building, every 2 twigs may stand for 1 good.' },
     { key: 'murmur', name: 'Murmur', text: 'You may hold 3 more cards. Draw each card from the deck or the meadow; the meadow refills afterwards.' },
     { key: 'hopper', name: 'Pond Hopper', text: 'When you play a green card, you may first discard 1 card to use it twice.' },

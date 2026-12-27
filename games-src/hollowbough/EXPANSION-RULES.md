@@ -617,7 +617,6 @@ Seating note: the personality, plan and plot effects above are the whole list in
 - x1: Cost and points of the three cards
 - x2: Copies, cost, colour and points of each
 - x3: Cost, points and named home card of each
-- x5: Names and effects of all 14
 - x6: The other four ribbon categories
 - x6: Goods and cards on the 4 market tokens
 - x7: Cost and points of each of the 24 map tiles

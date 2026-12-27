@@ -10,7 +10,9 @@ function spiderOpt() {
 function spiderBlock(more) {
   const o = spiderOpt(), pick = (l, k, v, list) => h('label.seg.sppick', h('span.lbl', l), h('select', { 'data-sp': k }, list.map(([a, b]) => h('option', { value: a, selected: String(a) === String(v) ? true : null }, b))));
   const mood = SPQ.moods.find(m => m.key === o.mood), plan = SPQ.plans.find(p => p.key === o.plan);
-  return [more('The spider', 'spider', 'Solo against ' + SPQ.name + '. Base box only'),
+  const alone = o.mood || o.plan || o.plots, n = Object.keys(SPQ.with(o, boxesOn())).length;
+  return [more('The spider', 'spider', 'Solo against ' + SPQ.name + (n ? '. With ' + n + (n === 1 ? ' extra' : ' extras') : '. Base box only')),
+    alone ? h('p.sm', 'Moods and schemes go with the base box only.') : null,
     pick('She is', 'lv', o.lv, SPQ.levels.map((x, i) => [i, x.name])),
     pick('Her mood', 'mood', o.mood, [['', 'None']].concat(SPQ.moods.map(m => [m.key, m.name]))), mood ? h('p.sm', mood.text) : null,
     pick('Her schemes', 'extra', o.plots ? 'plots' : o.plan, [['', 'None'], ['plots', 'A new plot each season']].concat(SPQ.plans.filter(p => o.lv >= (p.min || 0)).map(p => [p.key, 'Long plan: ' + p.name]))),

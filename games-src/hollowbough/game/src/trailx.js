@@ -46,9 +46,9 @@ H.mxVultEnd = () => { S().vult = []; };
 const toks = s => P(s).pts + P(s).city.reduce((n, e) => n + e.tok, 0);
 T.step = () => {
   const G = gs(), t = S(), n = G.discard.length;
-  t.pl.forEach((w, s) => { if (!mine(s, 'gold_panner')) return; const a = toks(s), d = a - (w.toks == null ? a : w.toks); w.toks = a; if (d > 0 && G.cur === s && G.phase !== 'over') { X.use('trail:fx:gold_panner'); X.now('mxPan', { seat: s, n: d }); } });
+  t.pl.forEach((w, s) => { if (!mine(s, 'gold_panner')) return; const a = toks(s), d = a - (w.toks == null ? a : w.toks); w.toks = a; if (d > 0 && G.cur === s && !(G.x.spider && G.x.spider.now) && G.phase !== 'over') { X.use('trail:fx:gold_panner'); X.now('mxPan', { seat: s, n: d }); } });
   const v = vulture();
-  if (v >= 0 && t.disc != null && n > t.disc && G.cur !== v) { if (!(t.vult || []).length) { const i = G.ag.findIndex(a => a.h === 'endTurn'); G.ag.splice(i < 0 ? G.ag.length : i, 0, { h: 'mxVulture', d: { seat: v } }); } t.vult = (t.vult || []).concat(G.discard.slice(t.disc)); }
+  if (v >= 0 && t.disc != null && n > t.disc && (G.x.spider ? G.x.spider.now && !G.players[v].passed : G.cur !== v)) { if (!(t.vult || []).length) { const i = G.ag.findIndex(a => a.h === 'endTurn'); G.ag.splice(i < 0 ? G.ag.length : i, 0, { h: 'mxVulture', d: { seat: v } }); } t.vult = (t.vult || []).concat(G.discard.slice(t.disc)); }
   t.disc = v >= 0 ? n : null;
 };
 H.mxPan = d => X.now('dLoop', { seat: d.seat, max: d.n, min: 0, count: 0, then: { h: 'mxPanDraw', d: { seat: d.seat, n: d.n } }, title: 'Stream Panner: discard up to ' + d.n + ', then draw ' + d.n });
