@@ -4,13 +4,13 @@
 
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
-## 27 Dec 11:35 UTC (replaces 08:45)
+## 27 Dec 15:20 UTC (replaces 11:35)
 - Owner's rule: only printed content may be playable, wording and pictures ours; what is not found is off and named on the boxes page. Story modes keep our own goals.
-- Facts: `<game>/content/*.json`, `content/differences.md`. Sources: workshop mods (`scripts/tts-all.py` lists every object, use it before saying "not found"), publisher sheets; method `briefs/same-content.md`. Mod files stay outside the repo.
-- Published from the clean second worktree, one game at a time (`scripts/facts.py` says what is live).
-- Order of the owner today: finish the rest, tell him once when everything is done, with the list of complete and incomplete games.
-- In work: hoardbreakers box C, facts of D to F; rampart small promo boxes; facts of nebula missions and the shipwreck horror box; shipwreck logbook; nebula card check.
+- Owner 27 Dec: likes the three.js looks of redline-rally and hoardbreakers ("I like the current 3js implemented"): 3D becomes their normal look, flat only as fallback. Next trial: final-approach (cockpit view). Brief: 3D files are lazy, in `games/<slug>/models/`, written by the game's build.py; drawing only, never the rules.
+- Owner 27 Dec: stitchwise only in fabric (done, live 14:24).
+- Facts: `<game>/content/*.json`, `content/differences.md`. Workshop mods: search by foreign titles and look at unnamed decks (the shipwreck horror box was in a French mod). Mod files stay outside the repo.
+- Live today: every finished change (`scripts/facts.py`). In work: hoardbreakers box F, redline 3D on all circuits, final-approach 3D trial.
+- Then: tell the owner once that everything is done, with the list of complete and incomplete games; rerun `scripts/coverage.py`.
 - Waits for the owner: gloamwar "Towers and catapults" needs three details from the rule book (`gloamwar/content/todo.md`).
-- Not found so far: wildmark 6 far waymarks; perch-and-plume Eastern solo cards; via-tessera 4 maps, 8 forum tiles; tidewake 2 tiles; doorkick box "Out of Time"; ochre 1 project tile; short-fuse 11 kit jobs; kaiten original promo card.
-- Very hard for the test player: hoardbreakers A12, A13, B4, B6, B8, B9, B12, B13; wickdeep 9, 12, 15, 17, 22, 24, 25; hollowbough spider; rampart fog level 6; eternal-decks solo story; thornbound solo; shipwreck islands 3, 4.
-- Win rates not re-measured: tidewake, doorkick and shipwreck journeys.
+- Not found after the second search: wildmark 6 cards; perch-and-plume Eastern solo cards; via-tessera 4 maps, 8 forum tiles; tidewake 2 tiles; ochre 1 project tile; doorkick box "Out of Time"; short-fuse 11 kit jobs; wickdeep 2 paid adventures; hoardbreakers box E 9 treasures and 1 encounter; shipwreck 1 sheet and 7 pieces of the horror box.
+- Very hard for the test player: hoardbreakers A12, A13, B4, B6, B8, B9, B12, B13, C7, C8, C13; wickdeep 9, 12, 15, 17, 22, 24, 25; hollowbough spider; rampart fog level 6; eternal-decks solo story; thornbound solo; shipwreck: most logbook stories and linked islands 2 to 5 of the horror box; nebula m14 as the lone hunter.
