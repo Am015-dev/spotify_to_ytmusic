@@ -115,7 +115,7 @@ function renderWheel(){
     const dark=i===0||i===2;   // dark text on the light sectors, cream on the dark ones
     g+=`<text x="${px.toFixed(1)}" y="${(py+22).toFixed(1)}" text-anchor="middle" font-size="${names[i]==='Inquisition'?12:15}" font-weight="bold" fill="${dark?'#2a1a0a':'#fbf1d6'}">${names[i]}</text>`}
   for(let i=0;i<6;i++)for(let j=0;j<WHEEL_SPACES[i];j++){const [cx,cy]=crownPos(i,j);
-    g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="18" fill="#f7f1df" stroke="#6b4a22" stroke-width="1.5"/>`}
+    g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="18" fill="#f7f1df" stroke="#6b4a22" stroke-width="1.5"/><path class="crw" d="M${cx-10} ${cy+7}v-14l5 6 5-9 5 9 5-6v14z" fill="#e8b93a" stroke="#6b4a22" stroke-width="1.5" stroke-linejoin="round"/>`}
   const s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','40 40 320 320');s.setAttribute('class','wheel-svg');
   s.style.cssText='position:absolute;left:40px;top:40px;width:320px;height:320px;pointer-events:none;z-index:2';
   s.innerHTML=g;$('#world').appendChild(s);
@@ -130,7 +130,7 @@ function renderWheel(){
     document.getElementById('world').appendChild(hs)}
   hogWalk(W.at)}
 // the hog's place on its sector: the middle of the sector at radius 62 from the hub
-function hogPos(i){const m=(i*60+30)*Math.PI/180;return [200+62*Math.sin(m),200-62*Math.cos(m)]}
+function hogPos(i){const m=(i*60+30)*Math.PI/180;return [200+45*Math.sin(m),200-45*Math.cos(m)]}
 function hogSet(i){const h=document.querySelector('.wheel-hog');if(!h)return;const [x,y]=hogPos(i);h.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
 // the hog walks clockwise one sector at a time, 350 ms each; it returns the time the walk takes (0 when there is nothing to walk)
 function hogWalk(to){
@@ -153,7 +153,7 @@ function crownSpots(p){
   for(const m of validMoves(s)){
     if(m.act!=='crown'||m.i==null||seen.has(m.i))continue;seen.add(m.i);
     const C=G.whl.cr[m.i]||[],[cx,cy]=crownPos(m.i,C.length),pts=C.length===0&&WHEEL_SPACES[m.i]===2?6:3;
-    xpGlowBtn(m,s,cx,cy,xpSvg('wheel'),String(pts),'Put the '+FIGN[m.k]+' on a crown space of this sector',()=>performMove(m,s));
+    xpGlowBtn(m,s,cx,cy,xpSvg('wheel'),'Crown '+pts,'Put the '+FIGN[m.k]+' on a crown space of this sector',()=>performMove(m,s));
   }
   placeOverlay()}
 // step 'wplag': a glow on each follower the moves name, at most the 9 nearest to the board's middle; label 'Home'

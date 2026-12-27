@@ -541,3 +541,5 @@ html.sk .menu.mset .opt{color:#2a1608;background:#fbf3de;border:2px solid #b89a6
 #spotbar{position:absolute;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center}#spotbar:empty{display:none}
 #spotbar #hturn{flex-direction:row;width:auto;min-height:52px;padding:2px 12px 2px 4px}#spotbar #hturn .tarr{width:42px;height:42px}#spotbar #hturn .tarr svg{width:32px;height:32px}
 body:has(#modal .scrim) #spotbar,body:has(#menu) #spotbar{visibility:hidden}
+/* a village under a yellow square: said on the square itself */
+.glow .vilsq{position:absolute;left:50%;bottom:calc(4px/var(--sc,1));transform:translateX(-50%);z-index:2;background:#6b1d12;color:#fff3dc;border:calc(2px/var(--sc,1)) solid #ffd24a;border-radius:calc(8px/var(--sc,1));padding:calc(1px/var(--sc,1)) calc(5px/var(--sc,1));font:800 calc(12px/var(--sc,1))/1.15 var(--ff);white-space:nowrap;pointer-events:none}

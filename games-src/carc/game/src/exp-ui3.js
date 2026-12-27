@@ -57,7 +57,7 @@ function xp3Say(){const a=G.cur.ask||{};return {
   comark:['Whose marker?',`Pick who moves ${a.pts} on.`,'Picks a marker.'],
   cohound:['The hound is here','Pick a follower for it. Ghosts beside him will flee.','Calls the hound.'],
   codog:['The hound',(a.used||[]).length?'One more tile: tap its ghosts.':'Tap ghosts on two tiles, up to 3 each.','Sends the hound.'],
-  arc:UI.arcS==null?['The arcade','Pick one use. Swap: tap your follower first.','Picks a use of the arcade.']:['Swap with whom?','Tap a rival’s follower. He may refuse.','Picks a use of the arcade.'],
+  arc:UI.arcS==null?['The arcade','Once. Town bonus: at the end, open towns count as finished. Or swap: tap yours.','Picks a use of the arcade.']:['Swap with whom?','Tap a rival’s follower. He may refuse.','Picks a use of the arcade.'],
   arcr:['Swap?',G.step==='arcr'?`${who(G.arc.sw.p)} wants your ${FIGN[G.arc.sw.k2]}’s place. To refuse, give one follower out of the game.`:'','Thinks about the swap.'],
   codead:['Haunted graveyard','A hidden tile goes beside it. Pick a square.','Lays a hidden tile.']}[G.step]}
 const xp3Go=m=>{if(UI.moved||!myTurn())return;buzz(10);performMove(m,sideToAct());markSeen()};

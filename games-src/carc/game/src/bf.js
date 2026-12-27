@@ -114,7 +114,7 @@ function focusView(cx,cy,cell){const m=measure(),s=cell/100,top=topSafe(),bot=bo
 function fitCells(cells,m){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of cells){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const w=x1-x0+1,h=y1-y0+1,aw=m.W-14,ah=PHONE()?m.H-topSafe()-botSafe()-12:m.H-52,c0=Math.min(aw/w,ah/h);return {c:Math.max(MINC,Math.min(innerWidth>=1024?190:MAXC,c0)),fits:c0>=MINC,cx:(x0+x1+1)/2,cy:(y0+y1+1)/2,w,h}}
 function viewFor(f,m){const s=f.c/100,t=topSafe(),bt=botSafe();return {s,x:m.W/2-f.cx*100*s,y:PHONE()?t+(m.H-t-bt)/2-f.cy*100*s:m.H/2+16-f.cy*100*s}}
-function fitTarget(){const m=measure();if(!G.order.length)return {s:.4,x:0,y:0};{const pv=pcView();if(pv)return pv}const last=unkey(G.cur&&G.cur.k||G.order[G.order.length-1]);
+function fitTarget(){const m=measure();if(!G.order.length)return {s:.4,x:0,y:0};{const pv=pcView()||mapPhView();if(pv)return pv}const last=unkey(G.cur&&G.cur.k||G.order[G.order.length-1]);
   const gl=UI.legal.map(g=>[g.x,g.y]);let f=fitCells(laidKeys().map(unkey).concat(gl),m);if(f.fits)return viewFor(f,m);
   f=fitCells(gl.concat([last]),m);return viewFor(f,m)}
 function ensureGlowVisible(){if(!myTurn('place')||UI.tw||UI.user)return;if([...document.querySelectorAll('#world .glow')].some(g=>g.style.visibility!=='hidden'))return;
@@ -152,13 +152,17 @@ function valleyCells(extra,around){const all=laidKeys().map(unkey).concat(extra|
   for(const q of by){out.push(q);if(!fitsAt(out,cmin)){out.pop();if(out.length>=4)break}}return out.length?out:[c]}
 // PC (>=1024px): frame every placed tile plus a one-tile margin so the valley fills the play area; null when that would make cells too small (then the patch logic below takes over)
 const PCMAX=240;
-function pcView(){if(innerWidth<1024||!G||!G.order.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const k of laidKeys()){const [x,y]=unkey(k);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+function mapPcView(){const g=mapNow().grid,w=g[0].length,h=g.length,m=measure(),top=36,bot=m.H-botSafe(),c=Math.min(PCMAX,(m.W-24)/w,(bot-top-12)/h);return c<40?null:{s:c/100,x:m.W/2-w/2*c,y:(top+bot)/2-h/2*c}}
+// 9: phone country map: never start with squares too small to tap; the arrows lead to the other villages
+function mapPhView(){if(!PHONE()||!G||!G.ex||!G.ex.mp||!UI.legal||!UI.legal.length||!myTurn('place'))return null;const g=UI.legal.filter(q=>q.r===UI.rot),all=laidKeys().map(unkey).concat(g.map(q=>[q.x,q.y]));
+  if(!g.length||fitsAt(all,GLOWMIN()))return null;const a=g[0];return frameCells(g.filter(q=>Math.hypot(q.x-a.x,q.y-a.y)<=2.5).map(q=>[q.x,q.y]),CAMMIN(),CAMMIN())}
+function pcView(){if(innerWidth<1024||!G||!G.order.length)return null;if(G.ex&&G.ex.mp){const v=mapPcView();if(v)return v}let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const k of laidKeys()){const [x,y]=unkey(k);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   const box=[[x0-1,y0-1],[x1+1,y1+1]];if(!fitsAt(box,GLOWMIN()))return null;return frameCells(box,GLOWMIN(),PCMAX)}
 function camValley(extra,around,ms){if(!G||!G.order.length)return;{const pv=pcView();if(pv){tweenView(pv,ms==null?600:ms);return}}tweenView(frameCells(valleyCells(extra,around),CAMMIN(),CAMMAX()),ms==null?600:ms)}
 // a very long valley: the lit places decide, the view slides down until the farthest of them is within one look of the line (its far end may lie under the tray)
 function nearLit(v){const pt=plateTop(),c=v.s*100,L=UI.legal.map(q=>[(q.x+.5)*c+v.x,(q.y+.5)*c+v.y]);if(!pt||!L.length)return v;const m=measure(),R=PHONE()?345:610,lx=m.W/2-(PHONE()?50:80);
   const need=Math.max(...L.map(([x,y])=>pt+30-Math.sqrt(Math.max(0,R*R-(x-lx)*(x-lx)))-y)),room=m.H-botSafe()-6-c/2-Math.max(...L.map(q=>q[1])),d=Math.min(need,room);return d>0?{s:v.s,x:v.x,y:v.y+d}:v}
-function camAim(ms){if(!G||!myTurn('place')||UI.user||!G.order.length)return;{const pv=pcView();if(pv){tweenView(nearLit(pv),ms==null?600:ms);return}}const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);
+function camAim(ms){if(!G||!myTurn('place')||UI.user||!G.order.length)return;{const pv=pcView();if(pv){tweenView(G.ex.mp?pv:nearLit(pv),ms==null?600:ms);return}}{const pv=mapPhView();if(pv){tweenView(pv,ms==null?600:ms);return}}const gl=UI.legal.filter(q=>q.r===UI.rot).map(q=>[q.x,q.y]);
   {const all=laidKeys().map(unkey).concat(gl),gm=GLOWMIN();if(!fitsAt(all,CAMMIN())&&fitsAt(all,gm)){tweenView(nearLit(frameCells(all,gm,CAMMAX())),ms==null?600:ms);return}if(!fitsAt(all,gm)&&gl.length&&fitsAt(gl.concat([unkey(G.order[G.order.length-1])]),gm)){tweenView(nearLit(frameCells(gl.concat([unkey(G.order[G.order.length-1])]),gm,CAMMAX())),ms==null?600:ms);return}}
   const near=aimCells();const cells=valleyCells(gl);if(!near.slice(0,-1).some(q=>cells.some(c=>c[0]===q[0]&&c[1]===q[1]))){camValley(near,near[0],ms==null?600:ms);return}tweenView(nearLit(frameCells(cells,CAMMIN(),CAMMAX())),ms==null?600:ms)}
 function camSpot(x,y,ms){const m=measure(),c=UI.view.s*100,sx=(x+.5)*c+UI.view.x,sy=(y+.5)*c+UI.view.y,top=topSafe(),bot=botSafe();if(sx>=c*.5&&sx<=m.W-c*.5&&sy>=top+c*.5&&sy<=m.H-bot-c*.5){placeOverlay();return}tweenView(focusView(x+.5,y+.5,Math.max(c,CAMMIN())),ms==null?420:ms)}
@@ -202,6 +206,7 @@ function renderGlows(){const w=$('#world');for(const e of w.querySelectorAll('.g
   if(!myTurn('place'))return;const t=G.cur.t;document.getElementById('gp').innerHTML=tileInner(t,UI.rot,illNow(t));
   for(const g of UI.legal){if(g.r!==UI.rot)continue;    const b=document.createElement('button');b.className='glow'+(g.b?' gbr':'');b.style.left=g.x*100+'px';b.style.top=g.y*100+'px';b.setAttribute('aria-label',`Place tile here: column ${g.x}, row ${g.y}`);
      b.dataset.x=g.x;b.dataset.y=g.y;b.innerHTML='<svg viewBox="0 0 100 100"><use href="#gp"/></svg>'+(g.b?'<span class="gbrp" aria-hidden="true">'+xpSvg('bridge')+'</span>':'');
+    if(G.ex.vil&&G.ex.mp&&vilAt(key(g.x,g.y)))b.insertAdjacentHTML('beforeend',`<span class="vilsq">${['','Village +1 tile','Village −2','Village'][G.ex.vil]}</span>`);
     if(UI.hint&&UI.hint.x===g.x&&UI.hint.y===g.y&&UI.hint.r===UI.rot)b.classList.add('hintspot');if(UI.sel&&UI.sel.x===g.x&&UI.sel.y===g.y)b.classList.add('sel');
     try{const pv=prevCalc(g.x,g.y,UI.rot);if(pv.badge&&hintsOn()){b.insertAdjacentHTML('beforeend',`<span class="pvb ${pv.kind||''}">${esc(pv.badge)}</span>`);b._rk=pvRank(pv)}}catch(e){}
     const gx=g.x,gy=g.y;b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&hintsOn())pvShow(b,gx,gy)});b.addEventListener('pointerdown',()=>{if(hintsOn())pvShow(b,gx,gy)});
@@ -313,6 +318,7 @@ function flyHome(e){const chip=document.querySelector(`.seat[data-i="${e._p}"]`)
 function bumpSeat(i){const e=document.querySelector(`.seat[data-i="${i}"]`);if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
 function hname(t,p){return '';const mine=P(p).human;return `<div class="hname"><b>${mine?'Your tile':esc(P(p).nm)+'’s tile'}</b><span>${esc(TT[t].n)}</span></div>`}
 // the walled capital's glows: step capin (a quarter's middle, for the figure kind UI.capK), capov (Here), capend (Farmer on the fields)
+const CAPHELPS={castle:'towns',smithy:'roads',minster:'priories',market:'farmers'};
 function capKinds(){return [...new Set(validMoves(sideToAct()).filter(m=>m.act==='capin').map(m=>m.k))]}
 function capKind(){const ks=capKinds();return ks.includes(UI.capK)?UI.capK:ks.includes('f')?'f':ks[0]}
 function capSpotsIn(){
@@ -320,7 +326,7 @@ function capSpotsIn(){
   if(G.step==='capin'&&myTurn('capin')){
     const s=sideToAct(),k=capKind();
     for(const m of validMoves(s).filter(m=>m.act==='capin'&&m.k===k)){const [wx,wy]=CAPMID[m.q];
-      xpGlowBtn(m,s,wx,wy,xpSvg('overseer'),CAPNM[m.q],'Put a '+FIGN[m.k]+' in the '+CAPNM[m.q],()=>performMove(m,s))}}
+      xpGlowBtn(m,s,wx,wy,pcHtml(FIGICON[k]||'meeple',s),CAPNM[m.q]+': '+CAPHELPS[m.q],'Put '+(/^a/.test(FIGN[m.k])?'an ':'a ')+FIGN[m.k]+' in the '+CAPNM[m.q]+', which helps '+CAPHELPS[m.q],()=>performMove(m,s))}}
   else if(G.step==='capov'&&myTurn('capov')){
     const s=sideToAct();
     for(const m of validMoves(s).filter(m=>m.act==='capov')){const [wx,wy]=CAPMID[m.q];
@@ -402,7 +408,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
   else if(G.step==='rob'){tn=shortName(sideToAct());t='Choose who the robber stands beside.'}
   else if(G.cap&&(G.step==='capin'||G.step==='capov'||G.step==='capout'||G.step==='capend')){const s=sideToAct();
     if(!myTurn()){tn=shortName(s);t='Is in the capital.'}
-    else if(G.step==='capin'){tn='The capital';t='Put a follower inside, or not.'}
+    else if(G.step==='capin'){tn='The capital';t=capKinds().join()==='abb'?'Only your abbot is left: he may only join the minster.':'A follower inside can help you later. Or not.'}
     else if(G.step==='capov'){tn='The overseer';t='Move him. He blocks that quarter.'}
     else if(G.step==='capout'){tn='The capital';t='Send help, or stay.'}
     else {tn='The market opens';t='Send a farmer, or stay.'}}
@@ -425,7 +431,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     if(me&&c&&UI.cap.intro&&G.step==='place')t=c;
     else if(me&&G.step==='place'&&UI.prev)t=UI.prev.t;
     else if(me&&G.step==='place'&&UI.sel){let l='';try{l=prevCalc(UI.sel.x,UI.sel.y,UI.sel.r).line}catch(e){}t=(hintsOn()&&l&&!/^Nothing/.test(l)?l+' ':'')+'Place here, or turn the tile.'}
-    else if(me&&G.step==='place'){const f=G.pl[G.cur.p].sup.f;t=(G.cur.half?'A half tile: continue the land, or fit another half.':G.cur.bonus?'Extra turn! Place your tile.':isRiver(G.cur.t)?'Place it to continue the river.':'Place it on a yellow square.')+(f===0?' No followers left: just the tile.':f===1?' Last follower in hand.':'')}
+    else if(me&&G.step==='place'){const f=G.pl[G.cur.p].sup.f;t=(G.cur.half?'A half tile: continue the land, or fit another half.':G.cur.bonus?(G.cur.vil?'Village: one more tile! Place it.':'Extra turn! Place your tile.'):isRiver(G.cur.t)?'Place it to continue the river.':'Place it on a yellow square.')+(f===0?' No followers left: just the tile.':f===1?' Last follower in hand.':'')}
     else if(me&&G.step==='wyrm'){tn='The wyrm';t='Step '+(7-G.wyr.mv.left)+' of 6. Tap an arrow.'}
     else if(me&&G.step==='pre')t=validMoves(sideToAct()).some(m=>m.act==='half')?`Draw a tile, or lay one of your half tiles${validMoves(sideToAct()).some(m=>m.act==='abbey')?' or your abbey':''}.`:validMoves(sideToAct()).some(m=>m.act==='draw')?'Draw a tile, or tap a hole for your abbey.':'Place your abbey now, or pass.';
     else if(me&&G.step==='cart'){tn='Your cart';t='Tap where the cart goes on.'}
@@ -435,7 +441,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(G.step==='sign'){tn='Field sign';t=!G.sq||G.sq.add==null?'Choose for all players.':G.sq.add===1?'Add a second follower beside one of yours.':'Take one of these home.';if(G.pl.filter(q=>q.human).length>1&&G.sq&&G.sq.ask&&G.sq.ask.length)tn=`Field sign: ${shortName(P(G.sq.ask[0]).i)}`}
     else if(me&&G.step==='flock'){tn='Your flock';t=`${flockSum(G.cur.p)} sheep. Draw again, or drive home?`}
     else if(me&&G.step==='fig'&&UI.tun)t='Put tokens on two tunnel mouths.';
-    else if(me&&G.step==='fig'&&UI.crown)t='Put a follower on the wheel.';
+    else if(me&&G.step==='fig'&&UI.crown)t='A crown space pays 3 when the hog stops there, 6 if alone of two.';
     else if(me&&G.step==='fig'&&UI.prot&&figMoves(G.cur.p).some(m=>m.pr))t='Protected: 4 points here, 2 on the map.';
     else if(me&&G.step==='fig'&&UI.figK==='brn')t='Tap the corner for your granary.';
     else if(G.step==='mage'){tn='Mage or witch';t=me?'Place one of them.':'Places one of them.'}
