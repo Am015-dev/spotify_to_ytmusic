@@ -10,6 +10,7 @@
 'use strict';
 const LD = g.LD || require('./engine.js');
 const AI = LD.AI = {};
+if (!LD.jobClash && typeof require === 'function') require('./jobclash.js');
 const D = LD.DATA, TASKS = D.tasks, KIND = LD._.KIND;
 const suit = LD.suit, val = LD.val, LAN = 4;
 const P = AI.params = { easy: { K: 2, noise: .22, ping: 0, dist: 99, roll: 1 }, normal: { K: 16, noise: 0, ping: 1.6, dist: 3, roll: 1 }, hard: { K: 9, noise: 0, ping: 1.2, dist: 2, roll: 1 } };
@@ -288,7 +289,7 @@ function rate(V, me, ti, level, actor) {
 function chooseAssign(V, me, level, moves) {
   const lv = lvl(level), rng = mkrng(hash(V, me, 9)), act = V.as.actor;
   const A = V.as;
-  const takes = moves.filter(m => m.t === 'take');
+  let takes = moves.filter(m => m.t === 'take');
   const find = t => moves.find(m => m.t === t);
   if (A.mode === 'vote') {
     // vote for myself when the jobs fit my hand better than an average seat; otherwise for the Captain
@@ -302,6 +303,8 @@ function chooseAssign(V, me, level, moves) {
   if (A.mode === 'vol') { const sc = rateAll(V, me, level); const forced = !find('no'); return forced || sc.mine >= .3 ? find('yes') : find('no'); }
   if (A.mode === 'hardfirst') { return takes.sort((a, b) => a.i - b.i)[0]; }
   if (!takes.length) return find('pass') || find('done') || moves[0];
+  // never pair "win no tricks" with a job that needs a trick while there is another legal move
+  if (A.mode === 'draft' || A.mode === 'free') { const safe = takes.filter(m => !/held|strand/.test(LD.jobClash(V, act, m.i))); if (safe.length) takes = safe; else if (find('pass') || find('done')) return find('pass') || find('done'); }
   // x1 16b: only numbers count. Aim for the tricks my hand can expect (Lanterns and high cards), less what I already hold.
   if (V.mission.blind) {
     const num = i => TASKS[V.tasks[i].id].d[0], mine = V.tasks.reduce((s, t, i) => s + (t.owner === act ? num(i) : 0), 0), P = V.players[act], cards = P.helper ? P.stacks.map(st => st[0]).filter(x => x >= 0) : P.hand;
@@ -328,7 +331,7 @@ function chooseAssign(V, me, level, moves) {
     return find('done') || best.m;
   }
   if (A.mode === 'split') { return best.m; }
-  const pass = find('pass');
+  const pass = LD.draftSafe(V, act, -1) ? find('pass') : null;
   // Descent (G.share): the computer divers leave a job for every human diver who has none yet, when passing is allowed
   if (pass && V.share) { const left = V.tasks.filter(t => t.owner < 0).length, need = V.players.filter(p => !p.ai && !p.helper && !V.tasks.some(t => t.owner === p.seat)).length; if (need && left <= need) return pass; }
   if (pass && (best.r.mine < .12 || best.r.mine + .15 < best.r.oth)) return pass;

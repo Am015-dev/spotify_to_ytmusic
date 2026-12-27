@@ -62,7 +62,7 @@ function renderPrefs() {
 // ---------- start screens: painted title -> setup (dive, crew) / online ----------
 const SEAT_ORDER = [0, 1, 2, 3];
 const x1Wanted = () => lsGet('ld_x1v2') !== '0';   // on by default; the key is new so that an old stored 'off' does not count
-const x1Line = () => x1Wanted() ? 'With 1 extra: dives 16a and 16b.' : 'Base box only.';
+const x1Line = () => x1Wanted() ? 'Includes 2 bonus dives.' : 'Base box only.';
 // a new logbook opens on dive 1, like the printed one
 function startDive() { return Math.min(32, Prog.load().cur || 1); }
 function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { mission: startDive(), lv: DEF.lv.slice(), seats: DEF.seats.slice() }); if (!Array.isArray(o.seats)) o.seats = chefsFor(o.np || 4, o).slice(1); if (!o.lv) o.lv = DEF.lv.slice(); o.np = o.seats.length + 1; return o; }
@@ -129,10 +129,10 @@ function diveCfg(o) {
   const seg = (l, key, vals, lab) => h('div.seg', h('span.lbl', l), vals.map(v => h('button.chipb' + (o[key] === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': key, 'data-v': v, type: 'button', 'aria-pressed': o[key] === v ? 'true' : 'false' }, lab ? lab[v] : v)));
   const out = [h('div.seg', h('span.lbl', 'Kind of dive'), [['log', 'Logbook'], ['free', 'Free dive'], ['job', 'Job practice'], ['deep', 'Deep dive']].map(([v, n]) => h('button.chipb' + (kind === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'kind', 'data-v': v, type: 'button', 'aria-pressed': kind === v ? 'true' : 'false' }, n)))];
   if (kind === 'log') {
-    const cur = Math.min(32, o.mission | 0 || p.cur || 1);
+    const cur = o.mission > 100 ? o.mission | 0 : Math.min(32, o.mission | 0 || p.cur || 1);   // 101, 103 = the extra dives 16a, 16b
     out.push(h('p.ssub', missionLine(Object.assign({}, o, { mission: cur }))));
     const list = x1Wanted() ? D.missions.slice(0, 16).concat(D.x1[0], D.x1[2], D.missions.slice(16)) : D.missions;
-    const g = h('div.lgrid'); list.forEach(m => { const k = m.id === 101 ? 102 : m.id, dn = p.done[k]; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', (m.label || m.id) + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? 'timed' : ({ murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' }[m.cmt] || m.cmt)) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[k] ? h('span.at', p.tries[k] + ' failed') : null))); });
+    const g = h('div.lgrid'); list.forEach(m => { const k = m.id === 101 ? 102 : m.id, dn = p.done[k]; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', (m.label || m.id) + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? timerNote(m, o.timer) : CMT_WORD[m.cmt]) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[k] ? h('span.at', p.tries[k] + ' failed') : null))); });
     out.push(g);
     if (m32done(p)) out.push(h('p.sm', 'All 32 dives logged. Deep Dive starts at difficulty 18.'));
   } else if (kind === 'free') {
@@ -147,6 +147,9 @@ function diveCfg(o) {
   return out;
 }
 const m32done = p => !!p.done[32];
+const CMT_WORD = { normal: 'normal signals', murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' };
+// a timed dive says what is played instead while the clock switch is off
+const timerNote = (m, on) => on ? 'timed' : 'clock off: ' + (m.timer.alt ? CMT_WORD[m.timer.alt] : 'difficulty ' + m.timer.altD);
 function setupEl() {
   const o = optObj(), ph = isPh(), open = !!UI.cfgOpen;
   const head = h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Set up the dive'));
