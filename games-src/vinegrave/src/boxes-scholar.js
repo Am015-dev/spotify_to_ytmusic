@@ -18,12 +18,12 @@ function site1(S, x, i) {
   if (S.wreck && S.wreck.i === i) h += `<div class="grow">${PIC.obj('seaplane')}<p><b>${esc(V.CARDS.seaplane.name)}</b> for 5 coins, into your hand. No explorer needed.<br>${esc(cap1(V.opText(V.CARDS.seaplane.ops)))}.</p></div>` + plane1(); return h;
 }
 const plane1 = () => { const m = myTurn() && !G.q && VG.moves(G).find(m => m.t === 'plane'); return m ? mvBtn(m, 'Mend the plane ' + price({ coin: 5 }), 'go') : '<p class="sm">The plane at the wreck costs 5 coins, on your turn.</p>'; };
-const back1 = ms => { const m = ms.find(m => m.t === 'back'); return m ? mvBtn(m, `Give back a tile worth 2 for ${ic('compass')}`, 'alt') : ''; };
+const back1 = ms => { const m = ms.find(m => m.t === 'back' && !m.tag), t = ms.find(m => m.tag); return (m ? mvBtn(m, `Give back a tile worth 2 for ${ic('compass')}`, 'alt') : '') + (t ? mvBtn(t, `Make ${esc(helpName(in1().tag))} ready again`, 'go') : ''); };
 const hoard1 = S => S.hoard ? `<div class="wl">${[3, 4, 5].map(k => { const id = S5.HOARD1[k]; return `<div class="${S.hoard[k] ? '' : 'done'}"><span class="qp">${PIC.obj(id)}</span><span><b>${esc(V.CARDS[id].name)}</b><small>${S.hoard[k] ? 'under ' + pl1(G.temple[k], 'tile') + ' for ' : 'yours'}</small></span><span class="gb">${S.hoard[k] ? price(V.bd(G).TEMPLE[k].cost) : ''}</span></div>`; }).join('')}</div>` : '', pl1 = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 function climb1(S, ms) {
   let h = ''; if (S.rows) { const no = VG.ST.marks(G); h += `<p><b>Open: ${esc(list(Object.keys(S.rows).map(Number).sort((a, b) => a - b).map(rowW)))}.</b> ${no.length ? 'Find a ruin to open one more.' : ''}</p>`; }
   if (S.tide != null) { const t = G.phase === 'play' ? S5.WATER1[G.round] : 0; h += `<p><b>Tonight the water comes to step ${t}.</b> Your magnifier must be higher, or all is lost. The notebook takes a Dread card for each step up to the dry one.</p>` + hoard1(S) + back1(ms); }
-  if (S.ch === 12 && G.p[UI.view].guards.length) h += '<p class="sm">A guardian you beat can pay a step. It leaves the game.</p>'; return h;
+  if (S.tide == null) h += back1(ms); if (S.ch === 12 && G.p[UI.view].guards.length) h += '<p class="sm">A guardian you beat can pay a step. It leaves the game.</p>'; return h;
 }
 function chip1(S, L) { const g = VG.ST.goals(G), n = g.filter(x => x[1]).length; return `<button type="button" class="fnd ch5${L.some(m => m.t === 'back') ? ' glow' : ''}" data-a="chap" data-k="0" aria-label="Chapter ${S.ch - 10}: ${n} of ${g.length} goals reached">${PIC.encBack(S.ch - 10)}<b>${n}/${g.length}</b></button>`; }
 const T1PIC = { 11: [() => PIC.note('#f2bb3b'), () => PIC.obj('journal'), () => PIC.glass('#f2bb3b')], 12: [() => PIC.idol('idol-sun'), () => catPic('dread')], 13: [() => PIC.temple(), () => PIC.temple(), () => catPic('dread')], 14: [() => PIC.note('#f2bb3b'), () => PIC.guard('ash-jaguar'), () => catPic('dread')] };

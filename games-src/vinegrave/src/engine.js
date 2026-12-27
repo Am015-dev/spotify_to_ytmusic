@@ -1,10 +1,10 @@
 /* Vinegrave rules engine. All state in one JSON-safe G. Node + page (window.VG).
    VG.newGame(o) · VG.moves(G) (for the seat to act) · VG.apply(G, m) -> {ok, err} · VG.actor(G) · VG.score(G, s) · VG.check(G) (invariants) · VG.text(G)
-   Main actions: dig{s} disc{s} beat{s} buy{r} play{i} res{k:'g'|'n', n:stone} temple{k} pass{keep:[hand index]} · asst{k} (the buyer)
-   With the leaders of box x4: play{i, b:1} (a card's second, main effect) camp{k} (marshal: a waiting helper) bird{k} (hawker) idol{.., sl:shrine} boon{.., alt:'up'|'bird'} beat{s:'t'} (the guardian on the climb) buy{r:'s0'} (scholar's shelf) dig/disc{.., sn:snack}
-   Free actions: play{i} (cards marked free) boon{k} idol{k,sh} asst{k} · answers to G.q: ans{v}. dig, disc and beat take an optional pay:{cards:[hand index], coins:n}. */
+   Main: dig{s} disc{s} beat{s} buy{r} play{i} res{k:'g'|'n', n:stone} temple{k} pass{keep:[hand index]} · asst{k} (the buyer)
+   Leaders of x4: play{i, b:1} (second effect) camp{k} (marshal) bird{k} (hawker) idol{.., sl:shrine} boon{.., alt:'up'|'bird'} beat{s:'t'} (the guardian on the climb) buy{r:'s0'} dig/disc{.., sn:snack}
+   Free actions: play{i} (free) boon{k} idol{k,sh} asst{k} · answers to G.q: ans{v}. dig, disc and beat take an optional pay:{cards:[hand index], coins:n}. */
 (function (root) {
-  var V = (typeof module !== 'undefined' && module.exports) ? require('./scholar.js') : root.VD;
+  var V = (typeof module !== 'undefined' && module.exports) ? require('./story-cards.js') : root.VD;
   function rng(G) { var t = G.rng = (G.rng + 0x6D2B79F5) >>> 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   function shuf(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -33,7 +33,7 @@
         deck: shuf(G, V.START_DECK.slice()), hand: [], play: [], ex: V.EXPL, note: 0, ns: 0, glass: 0, gs: 0, guards: [], idols: [], temple: [], helpers: [], trav: [], passed: false, exiled: [], fearTiles: 0, found: 0 });
     }
     G.items = shuf(G, V.ITEMS.slice()); G.arts = shuf(G, V.ARTS.slice()); G.s1 = shuf(G, V.S1.slice()); G.s2 = shuf(G, V.S2.slice()); G.guards = shuf(G, V.GUARDS.slice());
-    if (o.x4 || o.leaders || o.track || o.red || o.x5 || o.lead5 || o.x7) box4(G, o); if (o.story) ST.mix(G, o);
+    if (o.x4 || o.leaders || o.track || o.red || o.x5 || o.lead5 || o.x7) box4(G, o); if (o.story || o.promo) ST.mix(G, o);
     var idols = shuf(G, V.IDOLS.concat(G.x && G.x.x4 ? V.X4.IDOLS : [], (G.x && G.x.x5) || (o.story && o.story.ch < 11) ? V.X5.IDOLS : [], o.x7 ? V.X7.IDOLS : []).filter(function (i) { return !V.bd(G).day || !V.IDOL[i].gift.some(function (q) { return q.take2 || q.d; }); })), open2 = np === 4 ? [0, 1, 2, 3, 4] : np === 3 ? shuf(G, [0, 1, 2, 3, 4]).slice(0, 2) : [];   // the second space of a camp: all with 4, two with 3, none with 2
     if (V.bd(G).CHAM) preIdols(G, idols, tn);
     (V.bd(G).CAMP || V.CAMP).forEach(function (c, k) { G.sites.push({ id: c.id, lvl: 0, cost: c.cost.slice(), tile: c.id, occ: -1, o2: open2.indexOf(k) >= 0 ? -1 : null, guard: null, idol: null, idol2: null }); if (c.b) G.sites[k].c2 = c.b; });
@@ -351,7 +351,7 @@
   function freeSite(G, s, i) { var x = G.sites[i]; return !!x && known(x) && (x.occ === -1 || x.o2 === -1) && !(G.p[s] && G.p[s].left && G.p[s].left.indexOf(i) >= 0); }
   function digCost(x) { return x.occ !== -1 && x.o2 === -1 ? x.c2 || V.CAMP2 : x.cost; }   // the second space of a camp costs two Boots
   function mine(x, s) { return x.occ === s || x.o2 === s; }
-  function canGuard(G, s, id, dbl) { var g = V.GUARD[id], p = G.p[s]; return has(p, priceOf(g, dbl)) && (!g.use || p.hand.length > 0) && (!g.tr.length || !!payPlan(G, s, g.tr, g.cost.coin)); }
+  function canGuard(G, s, id, dbl) { var g = ST.gd(G, id), p = G.p[s]; return has(p, priceOf(g, dbl)) && (!g.use || p.hand.length > 0) && (!g.tr.length || !!payPlan(G, s, g.tr, g.cost.coin)); }
   function priceOf(g, dbl) { if (!dbl) return g.cost; var c = {}; for (var k in g.cost) c[k] = 2 * g.cost[k]; return c; }
   // the stones a marker can step on next: [{n, cost, tile}]
   function steps(G, s, k) {
@@ -410,7 +410,7 @@
     switch (q.h) {
       case 'exile': p.hand.forEach(function (id, i) { a({ z: 'hand', i: i }); }); p.play.forEach(function (id, i) { a({ z: 'play', i: i }); }); if (p.fearTiles) a({ z: 'tile', i: 0 }); a(null); break;
       case 'use': p.hand.forEach(function (id, i) { if (!q.d.last || i >= p.hand.length - q.d.last) a(i); }); if (!q.d.must) a(null); break;
-      case 'or': q.d.opts.forEach(function (o, i) { if (canOps(G, s, o)) a(i); }); a(null); break;
+      case 'or': q.d.opts.forEach(function (o, i) { if (canOps(G, s, o)) a(i); }); q.d.must || a(null); break;
       case 'buy': G.row.forEach(function (id, r) { if (id && (q.d.k === 'i') === (card(id).t === 'item') && afford(p, id, q.d.o)) a(r); }); if (q.d.k === 'a' && p.shelf) p.shelf.forEach(function (id, r) { if (afford(p, id, q.d.o)) a('s' + r); }); if (q.d.k === 'a' && p.z && p.z.spec) gone5(G).forEach(function (id, r) { if (afford(p, id, q.d.o)) a('x' + r); }); if (q.d.top && afford(p, q.d.top, q.d.o)) a('top'); a(null); break;
       case 'site': each(function (x, i) { return freeSite(G, s, i) && (q.d.l == null || x.lvl <= q.d.l || x.both); }); a(null); break;
       case 'go': each(function (x, i) { return mayGo(G, s, i, q.d); }); a(null); break;
@@ -561,7 +561,7 @@
     if (G.tg && k === 'g' && r === G.tg.r && !G.tg.open) { G.tg.open = true; log(G, s, V.GUARD[G.tg.id].name + ' bars the climb!', { k: 'guardian', guard: G.tg.id }); }
     if (r === B.TOP) { G.templeOrder.push(s); ops = [{ tile: 1 }]; ops = ST.arrive(G, s, ops, k); }
     else { if (t != null) { delete G.tiles[key]; ops = ops.concat(V.TILES[t]); log(G, s, nm(G, s) + ' is first on this stone: ' + V.opText(V.TILES[t]) + '.', { k: 'first', row: r }); } if (r === 7 && snake(G)) ops.push({ tile: 1, from: 'seven' }); if (G.pool && (G.pool[r] || G.pool[key])) ops.push({ tile: 1, key: G.pool[r] ? String(r) : key }); ops = ops.concat(lan ? B.TRACK[r].l : B.TRACK[r].sp[n][k] || B.TRACK[r][k]); }
-    if (G.z || p.z) ops = ops.concat(after5(G, p, k, r, n)); if (ST.on(G)) ops = ST.stepped(G, s, k, r, n).concat(ops);
+    if (G.z || p.z) ops = ops.concat(after5(G, p, k, r, n)); if (ST.on(G)) ops = ST.stepped(G, s, k, r, n, ops).concat(ops);
     runOps(G, s, ops.concat(rest || []), main);
   }
   function comeHome(G, s, i) { var x = G.sites[i]; if (x.occ === s) x.occ = -1; else x.o2 = -1; G.p[s].ex++; log(G, s, nm(G, s) + '\'s explorer comes home from ' + V.SITE[x.tile].name + '.', { k: 'home', site: i }); }
@@ -583,7 +583,7 @@
   function digSite(G, s, i, rest, main) {
     var x = G.sites[i], p = G.p[s]; if (x.occ === -1) x.occ = s; else x.o2 = s; p.ex--; met(G, s, 'crew'); var dk7 = V.bd(G).DARK && V.bd(G).DARK[i]; useSite(G, s, i, dk7 ? dk7.concat(rest || []) : rest, main, ' digs at ');
   }
-  function useSite(G, s, i, rest, main, verb) { var tile0 = G.sites[i].tile; if (ST.on(G)) ST.used(G, s, i);
+  function useSite(G, s, i, rest, main, verb) { var tile0 = G.sites[i].tile; if (ST.on(G)) rest = ST.used(G, s, i, rest);
     var site = V.SITE[tile0], plain = !site.use && !site.alt && !site.pays, zc = G.p[s].z && G.p[s].z.coins; if (plain) gain(G.p[s], site.rew);
     if (zc && zc.indexOf(i) >= 0) { var ci = zc.indexOf(i); setz(G.p[s], { coins: zc.filter(function (c, j) { return j !== ci; }) }); gain(G.p[s], { coin: 1 }); log(G, s, nm(G, s) + ' picks up the coin left there.', { k: 'gain', g: { coin: 1 } }); }
     log(G, s, nm(G, s) + verb + site.name + (plain ? ': +' + V.resText(site.rew) + '.' : '.'), { k: 'dig', site: i, g: plain ? site.rew : null });
@@ -626,7 +626,7 @@
     if (m.t === 'disc') {
       x = G.sites[m.s]; plan = planOf(G, s, x.cost, m.pay, (sc.coin || 0) + (x.xc || 0)); if (!plan) return no; G.turns++; spendTravel(G, s, plan); moveOn(G, s, sn); discover(G, s, m.s, 0, [], true); return { ok: true };
     }
-    if (m.t === 'beat') { x = G.sites[m.s]; var ga = m.s !== 't' && typeof m.s === 'string' ? ST.guardAt(G, m.s) : { id: m.s === 't' ? G.tg.id : x.guard }, gd = V.GUARD[ga.id]; plan = gd.tr.length ? planOf(G, s, gd.tr, m.pay, gd.cost.coin) : null; if (gd.tr.length && !plan) return no; G.turns++; if (plan) spendTravel(G, s, plan); pay(p, priceOf(gd, ga.dbl)); runOps(G, s, gd.use ? [{ u: [{ bt: m.s }], must: 1 }] : [{ bt: m.s }], true); return { ok: true }; }
+    if (m.t === 'beat') { x = G.sites[m.s]; var ga = m.s !== 't' && typeof m.s === 'string' ? ST.guardAt(G, m.s) : { id: m.s === 't' ? G.tg.id : x.guard }, gd = ST.gd(G, ga.id); plan = gd.tr.length ? planOf(G, s, gd.tr, m.pay, gd.cost.coin) : null; if (gd.tr.length && !plan) return no; G.turns++; if (plan) spendTravel(G, s, plan); pay(p, priceOf(gd, ga.dbl)); runOps(G, s, gd.use ? [{ u: [{ bt: m.s }], must: 1 }] : [{ bt: m.s }], true); return { ok: true }; }
     G.turns++;
     if (m.t === 'pass') {   // cards left in hand: keep the ones named, the others go to the play area
       leave(G, s, m.keep || []); return { ok: true };
@@ -786,7 +786,7 @@
     var errs = [], seen = {}, dn = G.dread, hs = 0;
     G.p.forEach(function (p, i) {
       for (var k in p.res) if (p.res[k] < 0 || p.res[k] !== Math.floor(p.res[k])) errs.push('seat ' + i + ' ' + k + ' = ' + p.res[k]);
-      var on = 0; G.sites.forEach(function (x) { on += (x.occ === i) + (x.o2 === i); }); if (on + p.ex + (p.tent ? 1 : 0) !== expl(p)) errs.push('seat ' + i + ' explorers ' + on + '+' + p.ex);
+      var on = 0; G.sites.forEach(function (x) { on += (x.occ === i) + (x.o2 === i); }); if (on + p.ex + (p.tent ? 1 : 0) !== expl(p) + (p.loan | 0)) errs.push('seat ' + i + ' explorers ' + on + '+' + p.ex);
       if (p.note > topOf(p) + (p.lead === 'reporter' ? 1 : 0) && !(ST.on(G) && G.z.st.ch % 10 === 4)) errs.push('seat ' + i + ' notebook above magnifier'); dn += p.pile || 0; if (p.glass > V.bd(G).TOP) errs.push('seat ' + i + ' glass too high'); if (mates(p) > roomFor(p)) errs.push('seat ' + i + ' has 3 helpers'); hs += mates(p);
       p.deck.concat(p.hand, p.play, p.exiled).forEach(function (id) { var c = card(id); if (!c) return errs.push('bad card ' + id); if (id === 'dread') dn++; else { if (seen[id + (c.t === 'basic' ? i : '')]) errs.push('dup owned ' + id); seen[id + (c.t === 'basic' ? i : '')] = 1; } });
     });

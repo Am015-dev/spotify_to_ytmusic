@@ -1,0 +1,55 @@
+{
+ "box": "x2",
+ "printed": 3,
+ "in_source": 3,
+ "cards": [
+  {
+   "key": "xa_horn",
+   "name": "Street Band Horn",
+   "kind": "item",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "ship": 1,
+    "car": 1
+   },
+   "text": "Use the silver-side effect of up to three of the helpers lying available on the supply board.",
+   "source": "photo"
+  },
+  {
+   "key": "xb_stones",
+   "name": "Omen Stones",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "activation": "artifact rule as always: free effect when bought; later played from hand by paying 1 tablet",
+   "text": "Choose an opponent's deck. Take any one card from it, use a copy of its effect, then put that card on top of their deck.",
+   "source": "photo"
+  },
+  {
+   "key": "xc_spike",
+   "name": "Twisted Horn",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "activation": "artifact rule as always: free effect when bought; later played from hand by paying 1 tablet",
+   "text": "Pay 1 coin to overcome a guardian. Then turn that guardian face down without using its gift.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "how many cards of an opponent's deck may be looked through when the deck is empty; solo rival has no card deck (rule for alone not on the card)"
+ ]
+}

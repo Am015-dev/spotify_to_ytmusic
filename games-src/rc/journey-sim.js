@@ -5,7 +5,7 @@ const fs=require('fs'),vm=require('vm'),path=require('path'),cp=require('child_p
 const files=['data-gen.js','data.js','cards-ev.js','cards-adv.js','driftwood-cards.js','text.js','engine.js','phases.js','driftwood.js','scen.js','driftwood-isles.js','driftwood-letters.js','moves.js','ship.js','survey.js','survey-ship.js','survey-sea.js','survey-tribes.js','survey-fever.js','ai.js'];
 const SRC=files.map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')+'\n;globalThis.__={get G(){return G},newGame,setSeed,aiPlanBest,startActions,planOpen,answer,aiChoose,UI};';
 const CHAPTERS=()=>JSON.parse(fs.readFileSync(process.env.CAMP||path.join(__dirname,'campaign.json'),'utf8')).chapters;
-const LEVELS=['easy','medium','hard'],WORKERS=4;
+const LEVELS=['easy','medium','hard'],WORKERS=+process.env.WORKERS||4;
 
 function runOne(t){
   const C=CHAPTERS()[t.stop-1];const setup=Object.assign({},C.setup,(C.help||{})[t.level]);const start={};   // journey.js campLevel: no start goods

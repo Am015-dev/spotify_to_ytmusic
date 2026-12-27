@@ -1,0 +1,23 @@
+{
+ "box": "x6",
+ "printed": 1,
+ "in_source": 1,
+ "cards": [
+  {
+   "key": "xd_mouse",
+   "name": "Camp Mouse",
+   "kind": "item",
+   "copies": 1,
+   "cost": 1,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "car": 1,
+    "ship": 1
+   },
+   "text": "Return one of your placed explorers from a camp (starting) space to your board.",
+   "source": "photo"
+  }
+ ],
+ "unknown": []
+}

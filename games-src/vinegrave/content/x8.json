@@ -1,0 +1,734 @@
+{
+ "box": "x8",
+ "note": "a later card expansion not listed in the coverage table yet (30 artifacts, 20 items, 2 level 2 ruin tiles found in the mods)",
+ "printed": 52,
+ "in_source": 52,
+ "cards": [
+  {
+   "key": "pale-lizard",
+   "name": "Chalk Lizard",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Climb one step for 2 tablets less. If you moved the magnifier, drop a card for good; else draw 1 card.",
+   "source": "photo"
+  },
+  {
+   "key": "grief-beads",
+   "name": "Weeping Beads",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain a Dread card to hand. Then 1 upgrade for each Dread card in hand and play area, at most 3.",
+   "source": "photo"
+  },
+  {
+   "key": "petal-pipe",
+   "name": "Petal Pipe",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Refresh one helper OR use a level 1 ruin where another player stands.",
+   "source": "photo"
+  },
+  {
+   "key": "grief-coins",
+   "name": "Weeping Coins",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain a Dread card to hand. Then 1 coin for each Dread card in hand and play area, at most 3.",
+   "source": "photo"
+  },
+  {
+   "key": "hex-hide",
+   "name": "Hexed Hide",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain 2 tablets. You may take 1 Dread card from your play area back into hand.",
+   "source": "photo"
+  },
+  {
+   "key": "river-fins",
+   "name": "River Fins",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Two ship travel signs, and take one more main action this turn.",
+   "source": "photo"
+  },
+  {
+   "key": "road-pads",
+   "name": "Road Pads",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Two car travel signs, and take one more main action this turn.",
+   "source": "photo"
+  },
+  {
+   "key": "altar-jewel",
+   "name": "Red Offering Ring",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain 1 jewel. Its price may be paid in any mix of coins and compasses.",
+   "source": "photo",
+   "pay": "any mix of compasses and coins"
+  },
+  {
+   "key": "altar-arrow",
+   "name": "Green Offering Ring",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain 1 arrowhead. Its price may be paid in any mix of coins and compasses.",
+   "source": "photo",
+   "pay": "any mix of compasses and coins"
+  },
+  {
+   "key": "fang-skull",
+   "name": "Fanged Skull",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Turn one unused guardian face down (give up its gift) to gain 2 arrowheads.",
+   "source": "photo"
+  },
+  {
+   "key": "altar-draw",
+   "name": "Root Offering Ring",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Draw 1 card from the bottom of your deck (the icon: card and bottom of deck). Its price may be paid in any mix of coins and compasses.",
+   "source": "photo",
+   "pay": "any mix of compasses and coins"
+  },
+  {
+   "key": "glass-shard",
+   "name": "Looking Glass Shard",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Use an occupied camp or level 1 ruin.",
+   "source": "photo"
+  },
+  {
+   "key": "night-plumes",
+   "name": "Night Plumes",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Draw 1 card. Put an arrowhead on your notebook; after your next notebook research step, take it.",
+   "source": "photo"
+  },
+  {
+   "key": "dark-goblet",
+   "name": "Dark Goblet",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 1,
+   "cost_in": "compasses",
+   "points": -1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain 1 coin and 1 upgrade. If this card is ever exiled: gain a Dread card and 1 coin.",
+   "source": "photo"
+  },
+  {
+   "key": "dark-token",
+   "name": "Dark Pendant",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": -2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Take an item from the row for nothing (icon: item, price crossed). If this card is exiled: gain a Dread card.",
+   "source": "photo"
+  },
+  {
+   "key": "dark-paint",
+   "name": "Dark Paints",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": -3,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Overcome a guardian for nothing. If this card is exiled: gain 2 Dread cards.",
+   "source": "photo"
+  },
+  {
+   "key": "walker-cloak",
+   "name": "Far Walker Cloak",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 5,
+   "cost_in": "compasses",
+   "points": 3,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Move one placed explorer to a level 1 or level 2 ruin and use it.",
+   "source": "photo"
+  },
+  {
+   "key": "smoke-sticks",
+   "name": "Smoke Sticks",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Draw 1 card and use the silver effect of a helper (icon: silver helper with tick) OR, only when played from hand, exile this card to draw 1 card and use a gold helper effect.",
+   "source": "photo"
+  },
+  {
+   "key": "red-plinth",
+   "name": "Red Plinth",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Remove one of your slotted idols from the game to gain 1 jewel.",
+   "source": "photo"
+  },
+  {
+   "key": "rune-chime",
+   "name": "Rune Mobile",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain 1 tablet and turn one used guardian face up again.",
+   "source": "photo"
+  },
+  {
+   "key": "hand-rattle",
+   "name": "Hand Rattle",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain 1 arrowhead and turn one used guardian face up again.",
+   "source": "photo"
+  },
+  {
+   "key": "grief-stones",
+   "name": "Weeping Stones",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain a Dread card to hand. Then 1 tablet for each Dread card in hand and play area, at most 3.",
+   "source": "photo"
+  },
+  {
+   "key": "sun-pendant",
+   "name": "Sun Pendant",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Buy an artifact 3 compasses cheaper and put it into your hand without using its effect.",
+   "source": "photo"
+  },
+  {
+   "key": "gilt-wing",
+   "name": "Gilded Wing",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Gain 3 coins. This round you may buy a plane travel sign for 1 coin.",
+   "source": "photo"
+  },
+  {
+   "key": "barter-figure",
+   "name": "Barter Figure",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Two upgrades.",
+   "source": "photo"
+  },
+  {
+   "key": "blue-bird",
+   "name": "Blue Bird Figure",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Climb one step for 1 arrowhead less. If you moved the magnifier, drop a card for good; else draw 1 card.",
+   "source": "photo"
+  },
+  {
+   "key": "two-face",
+   "name": "Two Faced Dial",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Draw 1 card, and draw 1 card from the bottom of your deck.",
+   "source": "photo"
+  },
+  {
+   "key": "clear-ruby",
+   "name": "Clear Ruby",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "compasses",
+   "points": 2,
+   "travel": {
+    "plane": 1
+   },
+   "text": "If there is no Dread card in your play area, gain 1 jewel.",
+   "source": "photo"
+  },
+  {
+   "key": "way-stones",
+   "name": "Path Markers",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Swap two level 1 ruin tiles on the map, then use one of them.",
+   "source": "photo"
+  },
+  {
+   "key": "wing-mantle",
+   "name": "Feather Mantle",
+   "kind": "artifact",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "compasses",
+   "points": 1,
+   "travel": {
+    "plane": 1
+   },
+   "text": "Two plane travel signs, and take one more main action this turn.",
+   "source": "photo"
+  },
+  {
+   "key": "dune-cart",
+   "name": "Dune Cart",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "car": 2
+   },
+   "text": "Free action: 1 car travel sign and 1 compass.",
+   "source": "photo"
+  },
+  {
+   "key": "day-wheel",
+   "name": "Day Wheel",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "ship": 2
+   },
+   "text": "By round I to V gain: I coin + exile 1 card; II compass + exile 1 card; III compass + tablet; IV draw 1 + tablet; V draw 1 + turn a used guardian face up.",
+   "source": "photo"
+  },
+  {
+   "key": "crank-bow",
+   "name": "Crank Bow",
+   "kind": "item",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "car": 1
+   },
+   "text": "For each guardian on your occupied sites and each you overcame, up to 3: exile 1 card or gain 1 compass.",
+   "source": "photo"
+  },
+  {
+   "key": "dig-blade",
+   "name": "Digging Blade",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "car": 1
+   },
+   "text": "Free action: gain 1 arrowhead.",
+   "source": "photo"
+  },
+  {
+   "key": "tea-service",
+   "name": "Tea Service",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "ship": 1
+   },
+   "text": "Refresh one helper. The owner of this card wins ties.",
+   "source": "photo"
+  },
+  {
+   "key": "sail-wing",
+   "name": "Sail Wing",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "plane": 2
+   },
+   "text": "Free action: 1 plane travel sign and 1 compass.",
+   "source": "photo"
+  },
+  {
+   "key": "mallet",
+   "name": "Tent Mallet",
+   "kind": "item",
+   "copies": 1,
+   "cost": 1,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "ship": 1
+   },
+   "text": "Exile 1 card, gain 1 coin.",
+   "source": "photo"
+  },
+  {
+   "key": "idol-notes",
+   "name": "Statuette Notes",
+   "kind": "item",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "ship": 1
+   },
+   "text": "Use any one of the idol slot effects printed on your board.",
+   "source": "photo"
+  },
+  {
+   "key": "tabby",
+   "name": "Camp Tabby",
+   "kind": "item",
+   "copies": 1,
+   "cost": 1,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "car": 1
+   },
+   "text": "Use an occupied camp.",
+   "source": "photo"
+  },
+  {
+   "key": "pack-beast",
+   "name": "Woolly Carrier",
+   "kind": "item",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "car": 2
+   },
+   "text": "Gain 1 coin, draw 1 card, 1 upgrade.",
+   "source": "photo"
+  },
+  {
+   "key": "coil-finder",
+   "name": "Coil Finder",
+   "kind": "item",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "car": 2
+   },
+   "text": "Free action: 3 coins OR buy an artifact 2 compasses cheaper.",
+   "source": "photo"
+  },
+  {
+   "key": "speed-boat",
+   "name": "Speed Skiff",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "ship": 2
+   },
+   "text": "Free action: 1 ship travel sign and 1 compass.",
+   "source": "photo"
+  },
+  {
+   "key": "cast-kit",
+   "name": "Casting Kit",
+   "kind": "item",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "car": 1
+   },
+   "text": "Gain 1 compass and 1 tablet. For the rest of the round gain 1 tablet every time you overcome a guardian.",
+   "source": "photo"
+  },
+  {
+   "key": "pup",
+   "name": "Camp Pup",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "ship": 1
+   },
+   "text": "Use an unoccupied camp.",
+   "source": "photo"
+  },
+  {
+   "key": "rung-ladder",
+   "name": "Rung Ladder",
+   "kind": "item",
+   "copies": 1,
+   "cost": 4,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "car": 1,
+    "ship": 1
+   },
+   "text": "Use a site in the row directly above one of your explorers. If it is a level 2 ruin, gain 2 Dread cards.",
+   "source": "photo"
+  },
+  {
+   "key": "green-chest",
+   "name": "Green Chest",
+   "kind": "item",
+   "copies": 1,
+   "cost": 3,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "ship": 2
+   },
+   "text": "Buy an item 3 coins cheaper, and draw 1 card from the bottom of your deck.",
+   "source": "photo"
+  },
+  {
+   "key": "camp-pot",
+   "name": "Camp Pot",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "ship": 1
+   },
+   "text": "Use the gold effect of a helper that you or an opponent owns.",
+   "source": "photo"
+  },
+  {
+   "key": "wax-rubbing",
+   "name": "Charcoal Rubbing",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "car": 1
+   },
+   "text": "Free action: 1 compass and 1 tablet.",
+   "source": "photo"
+  },
+  {
+   "key": "survey-kit",
+   "name": "Survey Kit",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 2,
+   "travel": {
+    "ship": 2
+   },
+   "text": "Discover a site at 2 compasses less.",
+   "source": "photo"
+  },
+  {
+   "key": "glass-gauge",
+   "name": "Weather Glass",
+   "kind": "item",
+   "copies": 1,
+   "cost": 2,
+   "cost_in": "coins",
+   "points": 1,
+   "travel": {
+    "car": 1
+   },
+   "text": "Choose one by the number of other cards in your play area: 0 or more draw 1; 3 or more 1 compass + 1 upgrade; 8 or more 2 compasses + 1 upgrade.",
+   "source": "photo"
+  },
+  {
+   "key": "white-terraces",
+   "name": "White Terraces",
+   "kind": "level 2 ruin tile",
+   "copies": 1,
+   "text": "Gain 1 coin, 1 arrowhead, and the idol-into-slot icon (read as: you may put one of your idols into a slot now) ?",
+   "source": "photo"
+  },
+  {
+   "key": "red-colossi",
+   "name": "Red Colossi",
+   "kind": "level 2 ruin tile",
+   "copies": 1,
+   "text": "Gain 1 jewel and the idol-into-slot icon ?",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "rules sheet of this box (how it is mixed in; whether it has more pieces than the 52 seen)",
+  "exact meaning of the slot-an-idol icon on the two ruin tiles",
+  "the gilded wing: exact meaning of the plane-for-a-coin line",
+  "the pale altar draw icon: top or bottom draw"
+ ]
+}

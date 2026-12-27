@@ -79,6 +79,29 @@ After two lost games: an easier start, or go on.
 Win rates in percent on the corrected base box, 50 games a cell, played by the computer partner of the game, who plans every day with some care (`node journey-sim.js 50`).
 Not checked with people. Neighbours on Medium lie more than 10 points apart at stops 1 to 2, 6 to 7, 9 to 10 and 10 to 11.
 
+27 Dec, after the invented start goods left: Medium only, `node journey-sim.js`. Stops with a goal of their own again (4, 7, 9, 11, 12, 13, 15) have 16 games a cell, so read them as rough;
+the others 40 to 50. Easy and Hard below are from before and no longer hold.
+
+| Stop | Medium before the fix | Medium now |
+|---|---|---|
+| 1 | 94 | 94 |
+| 2 | 72 | 72 |
+| 3 | 82 | 82 |
+| 4 | 23 | 69 |
+| 5 | 62 | 62 |
+| 6 | 65 | 65 |
+| 7 | 0 | 63 |
+| 8 | 70 | 70 |
+| 9 | 0 | 69 |
+| 10 | 62 | 62 |
+| 11 | 0 | 63 |
+| 12 | 20 | 69 |
+| 13 | 3 | 44 |
+| 14 | 63 | 63 |
+| 15 | 0 | 69 |
+
+Older table:
+
 | Stop | Easy | Medium | Hard | last day |
 |---|---|---|---|---|
 | 1 Driftwood Dawn | 98 | 94 | 74 | 2.9 |

@@ -1,0 +1,535 @@
+{
+ "box": "x1",
+ "printed": 47,
+ "in_source": 47,
+ "cards": [
+  {
+   "key": "s1_c1_01",
+   "name": "Coconut Traders",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "exile 1 Item from hand, then take to hand an Item from the market row worth at most 2 coins more; starting Funds and Scouting cards count as cost 0; Dread cannot be exiled this way",
+    "gain: 1 Dread, 1 jewel"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_02",
+   "name": "Trampled Camp",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "gain: 1 coin, 1 tablet",
+    "mark any revealed guardian with a token over its price: beating that guardian now costs only 1 compass"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_03",
+   "name": "Wavering Comrade",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "swap one of your helpers for one on the supply board: same level, refreshed",
+    "gain: 1 arrowhead"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_04",
+   "name": "Glint in the Stream",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "gain: 3 coins",
+    "gain: 1 tablet, 1 upgrade (trade a good one step up)"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_05",
+   "name": "Offering Idol",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "gain: 2 upgrades",
+    "gain: 1 coin, 1 compass"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_06",
+   "name": "Toad Waystone",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "gain: 1 compass, 1 tablet",
+    "gain: exile 1 card, 1 compass"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_07",
+   "name": "Cellar Below",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "gain: 1 Dread, 1 compass, 1 arrowhead",
+    "move this explorer (the one that found the ruin) to a near-shore camp space and use it"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_08",
+   "name": "Still Pool",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "gain: draw 1 card, 1 coin",
+    "gain: 2 tablets"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_09",
+   "name": "Old Comrade",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "take 1 extra explorer from the rival's supply for one use; after use it is the rival's again at once (so it cannot beat a guardian with it on a later turn)",
+    "gain: exile 1 card, 1 tablet"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_10",
+   "name": "Loitering Beast",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "on discovering a near-shore ruin with a story marker (10 cards shuffled, one per discovery)",
+   "options": [
+    "use the gold (upgraded) side of one helper on the supply board",
+    "gain 1 coin and turn one of your used guardians face up (its gift works again)"
+   ],
+   "source": "photo"
+  },
+  {
+   "key": "s1_c1_11",
+   "name": "The Hoarding Bird",
+   "kind": "story card",
+   "chapter": 1,
+   "copies": 1,
+   "when": "special card, the bird guardian (not in the shuffle)",
+   "text": "The bird guardian can only be beaten by paying 3 tablets. Then keep it as a beaten guardian (its gift is usable) and add the diary item to your hand.",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_01",
+   "name": "Short Temper",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 0,
+   "text": "instead of the 2 coins of a climb row you may exile 1 card",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_02",
+   "name": "Turtle Guide",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 0,
+   "text": "instead of the 2 coins of a climb row you may draw 1 card and gain 1 coin",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_03",
+   "name": "Beckoning Stone",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 0,
+   "text": "instead of the 2 coins of a climb row you may gain 1 Dread and 1 idol",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_04",
+   "name": "Mound by the Tent",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 0,
+   "text": "instead of the 2 coins of a climb row you may buy an artifact at 2 compasses less",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_05",
+   "name": "Cave Mist",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 1,
+   "text": "you may pay 2 coins to avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_06",
+   "name": "Black Mood",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 1,
+   "text": "you may exhaust a helper to avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_07",
+   "name": "Uneasy Walk",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 1,
+   "text": "you may spend a guardian gift (no effect from it) to avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_08",
+   "name": "Eyes in the Leaves",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 1,
+   "text": "you may discard a non-Dread card to avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_09",
+   "name": "Sketchbook Day",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may pay 1 compass to gain 2 tablets",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_10",
+   "name": "Shut Door",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may discard a non-Dread card to return one explorer to your board",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_11",
+   "name": "Side Door",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may pay 1 coin and 1 compass to gain 1 jewel",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_12",
+   "name": "Familiar Shadow",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "revealed when your magnifier reaches a story marker on the climb (markers at the end of rows 2, 6, 8); the game draws 1 of 4 in each group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may turn one used guardian face up again",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c2_13",
+   "name": "One of Theirs",
+   "kind": "story card",
+   "chapter": 2,
+   "copies": 1,
+   "when": "special card at the helper-rescue space (row 4 marker)",
+   "text": "The chosen helper joins you exhausted (remember which one: it returns in chapter 3 and later rewards). From now on deep (level 2) ruins may be discovered.",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_01",
+   "name": "Hidden Niche",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "gain: 1 coin, draw 1 card",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_02",
+   "name": "Dripping Dark",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "gain: 1 Dread, draw 1 card, 2 tablets",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_03",
+   "name": "Lair Leftovers",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "gain: 1 Dread, 1 coin, 1 arrowhead",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_04",
+   "name": "Hiss in the Dark",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "gain: exile 1 card, 1 tablet",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_05",
+   "name": "Cheerful Mapper",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "gain 1 compass and put a story marker on one of your helpers; spend the marker at any time to refresh that helper (the marker survives upgrading)",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_06",
+   "name": "Wall Verses",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "mark a camp or level 1 ruin space with the story marker; the next time you visit it, use it twice",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_07",
+   "name": "Bone Chamber",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "gain: 1 Dread, 1 arrowhead, 1 upgrade",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_08",
+   "name": "Gentle Beast",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "when the last guardian leaves a tunnel site; the game draws 3 of these 8",
+   "text": "gain: exile 1 card, 2 coins",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c3_09",
+   "name": "Daylight and the Professor",
+   "kind": "story card",
+   "chapter": 3,
+   "copies": 1,
+   "when": "special card, end",
+   "text": "Story only, no game effect (end of the tunnels).",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_01",
+   "name": "Rising Stream",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 0,
+   "text": "instead of the 2 coins of a climb row you may draw 1 card and gain 1 compass",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_02",
+   "name": "Room Before the Flood",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 0,
+   "text": "instead of the 2 coins of a climb row you may use the effect of a camp space that is not flooded",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_03",
+   "name": "Ceiling Signs",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 0,
+   "text": "instead of the 2 coins of a climb row you may make 1 upgrade and gain 1 compass (read from the icon pair: upgrade, compass)",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_04",
+   "name": "Packed Surprise",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 0,
+   "text": "reveal item deck cards until the first item costing exactly 1 coin; take it to hand, shuffle the rest back",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_05",
+   "name": "Fish or Bird",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 1,
+   "text": "you may pay 1 compass to avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_06",
+   "name": "Alcove Statues",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 1,
+   "text": "you may pay 1 tablet to avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_07",
+   "name": "Greed Riddle",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 1,
+   "text": "you may pay 1 jewel to gain 1 arrowhead and avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_08",
+   "name": "Suspect Passage",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 1,
+   "text": "you may pay a ship travel sign to avoid the Dread of this climb row",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_09",
+   "name": "Out in the Sun",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may use the silver effect of one of your helpers (its refreshed or exhausted state does not change)",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_10",
+   "name": "Stumbled Upon",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may pay a boot travel sign to gain 1 arrowhead",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_11",
+   "name": "Words over the Arch",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may pay a plane travel sign and move 1 idol from a slot back to your supply crates",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_12",
+   "name": "Watch Wager",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "revealed when you gain a story marker on the climb (rows 2, 6, 8); 1 of 4 per group",
+   "group": 2,
+   "text": "instead of taking the research bonus tile you may pay 1 coin to refresh a helper",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_13",
+   "name": "The Second Lost One",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "special card",
+   "text": "Story only (the rescue at the helper space, row 4 marker).",
+   "source": "photo"
+  },
+  {
+   "key": "s1_c4_14",
+   "name": "Beasts at the Gate",
+   "kind": "story card",
+   "chapter": 4,
+   "copies": 1,
+   "when": "special card",
+   "text": "Story only, introduces the three temple artifacts.",
+   "source": "photo"
+  }
+ ],
+ "unknown": [
+  "whether an 'instead of the 2 coins' or 'avoid Dread' card stays usable for the rest of the chapter once revealed (card wording says 'this row'; in the app the card is read at its marker) - check the book's 'story markers' rule",
+  "the exact icon called upgrade in this story (used here as the normal good upgrade)"
+ ]
+}

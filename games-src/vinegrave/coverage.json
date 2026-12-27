@@ -958,13 +958,12 @@
      "note": "test scholar-test.js A1 to 4q, screens scholar-ui.js"
     },
     {
-     "what": "Story cards (two choices each)",
-     "published": null,
-     "ours": 23,
-     "state": "ours",
-     "source": "OWN",
-     "own": true,
-     "note": "the printed cards are not public: our own cards of the published kind, marked ours (8 for chapter 1, 6 for chapter 2, 3 for chapter 3, 6 for chapter 4)"
+     "what": "Story cards",
+     "published": 47,
+     "ours": 47,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "content-test.js compares every card with content/x1.json; names and words ours"
     },
     {
      "what": "Story markers on ruins (chapter 1)",
@@ -1049,14 +1048,12 @@
      "source": "BOOK"
     },
     {
-     "rule": "Ours: texts and gifts of the story cards",
-     "change": "two choices, or a gift instead of the temple extra",
+     "rule": "Story cards as printed",
+     "change": "chapter 1: 10 cards and the heron card; chapter 3: 3 of 8; chapters 2 and 4: 1 of 4 per row, each an optional swap for the reward of that row",
      "kind": "adds",
-     "state": "ours",
-     "test": "scholar-test.js: 1h, 2i, 2j, 3g",
-     "source": "OWN",
-     "own": true,
-     "note": "our own cards; the kind and the moments are published"
+     "state": "in",
+     "test": "content-test.js",
+     "source": "PHOTO"
     }
    ]
   },
@@ -1064,31 +1061,31 @@
    "id": "x2",
    "name": "Three extra cards of 2021",
    "year": 2021,
-   "switch": "not built: their texts are not public",
+   "switch": "on by default: Extra cards, with the other extras; not in the stories",
    "items": [
     {
      "what": "Extra card A (first crowdfunding extra)",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403)"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "content-test.js"
     },
     {
      "what": "Extra card B (second crowdfunding extra): a relic that can copy a rival card effect",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "only that one sentence is public; type, price, points, signs not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403)"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "content-test.js; needs another player, so it is left out of a solo game"
     },
     {
      "what": "Extra card C (autumn 2021 fair extra)",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "LIST",
-     "note": "type, price, points, signs and function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403)"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "content-test.js"
     }
    ],
    "rules": [
@@ -1096,10 +1093,10 @@
      "rule": "Market decks as in the box",
      "change": "each extra card is shuffled into its deck (item or artifact)",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "how to add them is not written on the pages read"
+     "state": "in",
+     "test": "content-test.js",
+     "source": "PHOTO",
+     "note": "shuffled into the item or artifact deck"
     }
    ]
   },
@@ -2173,15 +2170,15 @@
    "id": "x6",
    "name": "Extra card of 2024",
    "year": 2024,
-   "switch": "not built: its text is not public",
+   "switch": "on by default: Extra cards, with the other extras; not in the stories",
    "items": [
     {
      "what": "Extra card D (2024 fair extra): retrieves a placed explorer",
      "published": 1,
-     "ours": 0,
-     "state": "not public",
-     "source": "FORUM",
-     "note": "price, points, signs, type and exact function not found; searched publisher rule page for extra cards, four publisher shop pages, web search; the hobby database refused access (403)"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "content-test.js"
     }
    ],
    "rules": [
@@ -2189,10 +2186,10 @@
      "rule": "Market decks as in the box",
      "change": "shuffled into its deck",
      "kind": "adds",
-     "state": "not public",
-     "test": "",
-     "source": "LIST",
-     "note": "not written on the pages read"
+     "state": "in",
+     "test": "content-test.js",
+     "source": "PHOTO",
+     "note": "shuffled into the item or artifact deck"
     }
    ]
   },
@@ -2450,6 +2447,39 @@
      "source": "BOOK"
     }
    ]
+  },
+  {
+   "id": "x8",
+   "name": "A later card expansion",
+   "year": null,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "Artifacts",
+     "published": 30,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "facts in content/x8.json; named on the page under Not in the game yet"
+    },
+    {
+     "what": "Items",
+     "published": 20,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "facts in content/x8.json; named on the page under Not in the game yet"
+    },
+    {
+     "what": "Deep ruin tiles",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "PHOTO",
+     "note": "facts in content/x8.json; named on the page under Not in the game yet"
+    }
+   ],
+   "rules": []
   }
  ]
 }

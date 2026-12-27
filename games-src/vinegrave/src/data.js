@@ -192,7 +192,7 @@
   var FEAR_TILES = 10, DREAD_SUPPLY = 19;   // Dread cards in the box (2 start in each deck); when they run out, a fear tile worth -2 instead
   var GLASS_VP = [0, 1, 2, 4, 6, 9, 12, 16, 23], NOTE_VP = [0, 0, 1, 2, 4, 6, 8, 10, 10], TOP = 8;
   // temple tiles: three prices (a coin and 2 tablets | a jewel | a compass and an arrowhead); 2 points for one, 6 for two next to each other, 11 for all three
-  var TP = [{ coin: 1, tablet: 2 }, { jewel: 1 }, { compass: 1, arrow: 1 }], sum = function () { return Object.assign.apply(null, [{}].concat([].slice.call(arguments))); };
+  var TP = [{ coin: 1, tablet: 2 }, { jewel: 1 }, { compass: 1, arrow: 1 }], sum = function () { var o = {}; [].slice.call(arguments).forEach(function (c) { for (var k in c) o[k] = (o[k] || 0) + c[k]; }); return o; };
   var tiles = function (TP) { return [{ vp: 11, cost: sum(TP[0], TP[1], TP[2]) }, { vp: 6, cost: sum(TP[0], TP[1]) }, { vp: 6, cost: sum(TP[1], TP[2]) }, { vp: 2, cost: TP[0] }, { vp: 2, cost: TP[1] }, { vp: 2, cost: TP[2] }]; }, TEMPLE = tiles(TP);
   // ---- the second side of the board: other travel signs, another climb. An idol is the price of the lost explorer; two steps frighten the magnifier. ----
   var TRACK2 = [
@@ -227,7 +227,10 @@
   var STYLES = { research: { name: 'scholar', say: 'climbs to the temple' }, explore: { name: 'explorer', say: 'finds ruins and beats guardians' }, cards: { name: 'collector', say: 'collects strong cards' }, mixed: { name: 'all-rounder', say: 'takes what is best' } };
   var signs = function (t) { return t.split('').map(function (x) { return TL[x]; }); };
   function mk(arr, t) { var o = {}; arr.forEach(function (r) { o[r[0]] = { id: r[0], t: t, name: r[1], cost: r[2], tr: signs(r[3]), vp: r[4], ops: r[5], free: !!r[6], ref: r[7] }; }); return o; }
-  var CARDS = Object.assign({}, BASIC, mk(I, 'item'), mk(A, 'art'));
+  // ---- the four single cards given away with the game (content/x2.json, x6.json)
+  var PI = [['marching-cornet', 'Marching Cornet', 4, 'sc', 2, [{ st: 'cornet', val: 2.8, face: 'skills ×3', say: 'use the silver skill of up to three waiting helpers' }], 0, 'p01'], ['pocket-shrew', 'Pocket Shrew', 1, 'cs', 1, [{ st: 'shrew', val: 1.3, face: '1 home', say: 'one of your explorers comes home from a camp' }], 0, 'p04']],
+    PA = [['listening-stones', 'Listening Stones', 3, 'p', 1, [{ st: 'spy', val: 2.5, face: 'copy a card', say: 'choose a card in another player\'s deck, use a copy of it, then that card goes on top of their deck' }], 0, 'p02'], ['spiral-antler', 'Spiral Antler', 2, 'p', 1, [pay(1), { st: 'antler', val: 1.8, face: 'beat, no gift', say: 'beat a guardian where you stand, but its gift is lost' }], 0, 'p03']];
+  var CARDS = Object.assign({}, BASIC, mk(I, 'item'), mk(A, 'art'), mk(PI, 'item'), mk(PA, 'art'));
   var GUARD = {}; GU.forEach(function (r) { GUARD[r[0]] = { id: r[0], name: r[1], cost: r[2], tr: signs(r[3]), boon: r[4], ref: r[5], use: r[6] || 0 }; });
   var SITE = {}; [S1, S2].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
   CAMP.forEach(function (c) { SITE[c.id] = { id: c.id, lvl: 0, name: c.name, rew: c.rew, use: c.use, more: [] }; });
@@ -244,6 +247,7 @@
       if (o.gr) return 'one guardian gift is ready again';
       if (o.gx) return 'turn down an unused guardian gift';
       if (o.unset) return 'remove an idol in a shrine from the game';
+      if (o.say) return o.say;
       if (o.net) return 'items you buy this round may go on top of your deck';
       if (o.rider) return 'this round a guardian gift may also change a good one step up';
       if (o.pick) return (o.pick === 'lens' ? 'one, two or all three (by 2, 4 or 7 steps climbed): ' : 'pick ' + o.pick + ': ') + o.of.map(opText).join(' / ');
@@ -377,7 +381,7 @@
     [X.s1 || [], X.s2 || []].forEach(function (S, k) { S.forEach(function (r) { SITE[r[0]] = { id: r[0], lvl: k + 1, name: r[1], rew: r[2], more: r[3] || [], ref: r[4], alt: r[5] || 0 }; }); });
     (X.idol || []).forEach(function (r) { IDOL[r[0]] = { id: r[0], name: r[1], gift: r[2] }; }); (X.help || []).forEach(function (r) { HELP[r[0]] = { id: r[0], name: r[1], job: r[2], s: r[3], g: r[4], main: !!r[5] }; });
   }
-  var VD = { kit: { g: g, pay: pay, signs: signs, c: c, tiles: tiles, add: add }, STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }),
+  var VD = { kit: { g: g, pay: pay, signs: signs, c: c, tiles: tiles, add: add }, STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }), PROMO: { ITEMS: PI.map(function (r) { return r[0]; }), ARTS: PA.map(function (r) { return r[0]; }) },
     GUARD: GUARD, GUARDS: GU.map(function (r) { return r[0]; }), SITE: SITE, CAMP: CAMP, CAMP2: CAMP2, SLOT1: SLOT1, SLOT2: SLOT2, DISC: DISC, S1: S1.map(function (r) { return r[0]; }), S2: S2.map(function (r) { return r[0]; }),
     IDOL: IDOL, IDOLS: ID.map(function (r) { return r[0]; }), SHRINE: SHRINE, SLOTS: SLOTS, HELP: HELP, HELPERS: AS.map(function (r) { return r[0]; }), BOARDS: BOARDS, bd: bd, TRACK: TRACK, TILES: TILES, DREAD_SUPPLY: DREAD_SUPPLY, NOTE_VP: NOTE_VP, GLASS_VP: GLASS_VP, TOP: TOP, TEMPLE: TEMPLE, TEMPLE_ARRIVE: TEMPLE_ARRIVE,
     GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, RIVAL_FIND: RIVAL_FIND, GOALS: GOALS, FEAR_TILES: FEAR_TILES, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };

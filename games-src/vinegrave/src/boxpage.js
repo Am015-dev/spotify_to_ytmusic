@@ -9,7 +9,7 @@ const BXP = (() => {
     x4: () => G1(X4.ITEMS, X4.ARTS.concat('twin-idols2'), X4.S1.concat(X4.S2), X4.GUARDS, X4.IDOLS, X4.HELPERS.concat('h-digger2'), V.LEADS),
     x5: () => G1(X5.ITEMS, X5.ARTS, X5.S1.concat(X5.S2), X5.GUARDS, X5.IDOLS, X5.HELPERS.concat('h-rusty'), V.LEADS5.filter(k => !V.LEAD[k].plain)).concat({ k: 'e', l: 'Encounters', ids: T('e', Object.keys(V.ENC)) }, { k: 'pl', l: 'Two simple starts', extra: 1, note: 'No own rules, only two good items in the deck from the start.', ids: T('l', V.LEADS5.filter(k => V.LEAD[k].plain)) }),
     x7: () => G1([], [], X7.S1.concat(X7.S2), X7.GUARDS, X7.IDOLS, X7.HELPERS),
-    x1: () => [], x3: () => [{ k: 'w', l: 'What the crew wants', ids: T('w', V.GOALS.map(g => g.id)) }, { k: 'f', l: 'Fierce crew tiles', ids: T('f', Object.keys(TPIC)) }], x2: () => []
+    x1: () => [], x3: () => [{ k: 'w', l: 'What the crew wants', ids: T('w', V.GOALS.map(g => g.id)) }, { k: 'f', l: 'Fierce crew tiles', ids: T('f', Object.keys(TPIC)) }], x2: () => G1(V.PROMO.ITEMS, V.PROMO.ARTS, [], [], [], []), x8: () => []
   };
   const W = (n, a, b) => n + ' ' + (n === 1 ? a : b), dot = t => cap1(t).replace(/\.?$/, '.');
   const signs = c => `<span class="bpsg">${c.cost && c.cost < 90 ? `<b>${c.cost}</b>${ic(c.t === 'item' ? 'coin' : 'compass')}` : ''}${c.tr.map(x => ic(x)).join('')}${c.vp ? `<b>${c.vp}</b>${ic('star')}` : ''}</span>`;
@@ -31,8 +31,9 @@ const BXP = (() => {
     box('x4', 'Leaders and two temples', 'Six leaders with their own cards, new finds, two harder climbs.', ['x4', 'lead', 'red'], 81, { p: 'The Ape stairs and the ember climb: choose them under Rivals and island. The Red moon makes the stall move faster.' }),
     box('x5', 'The second story', 'Encounters, two leaders, two more climbs and a story in six chapters.', ['x5', 'lead5'], 121, { p: 'Two climbs, a waterfall, cogs and newspapers. The version of the story for two players together is missing.' }),
     box('x7', 'Night and day temples', 'A new island with two sides, guardians, helpers and idols.', ['x7'], 26, { p: 'The night temple and the day temple with their own camps, 24 temple tiles, dark tablets and lanterns. Choose the island under Rivals and island.' }),
-    box('x1', 'The lost scholar', 'A story in four chapters for one player.', ['saga1'], 0, { say: '4 chapters', p: 'Four chapters, played alone. The printed story cards are not public, so our 23 story cards are our own. You meet them in the story.' }),
+    box('x1', 'The lost scholar', 'A story in four chapters for one player.', ['saga1'], 0, { say: '4 chapters, 47 story cards', p: 'Four chapters, played alone. All 47 story cards do what the printed ones do; their names and words are ours. You meet them in the story.' }),
     box('x3', 'Two add-ons for playing alone', 'What the crew wants, and a fiercer crew.', null, 10, { inL: 'play alone', inT: 'choose them under Rivals and island, Alone' }),
-    box('x2', 'Four single cards', 'Given away in 2021 and 2024.', null, 0, { say: 'missing: 0 of 4 cards', inL: 'missing', inT: 'not in the game', p: 'What is printed on these four cards is not public, so they are missing here.' })];
+    box('x2', 'Four single cards', 'Given away in 2021 and 2024.', ['promo'], 4, { p: 'Listening Stones needs another player, so it stays out of a solo game. The stories use their own cards only.' }),
+    box('x8', 'Not in the game yet', 'A later card expansion.', null, 0, { say: '0 of 52 pieces', inL: 'missing', inT: 'not in the game', p: '30 artifacts, 20 items and 2 deep ruins of a later card expansion. Also missing: the version of the second story for two players together.' })];
   return GXBOX({ boxes: B, card, open: '[data-bx-open]', get: k => k === 'saga1' ? !!BOXES().saga1 : !!BOXES()[k], put: (k, v) => { BOXES()[k] = v; }, save: savePrefs, title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) showTitle(); }, play: () => { const b = $('#start [data-a="start"]'); if (b) b.click(); } });
 })();

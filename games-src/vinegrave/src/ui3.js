@@ -3,7 +3,7 @@ const RIVALS = ['Tamsin Reed', 'Dr Okoro Bell', 'Mira Holt'], LIKES = { 'Tamsin 
 function startGame(mode, o) {
   o = o || {}; clearTimeout(wait.t); wait.fn = null; const np = o.np || 2, seats = [];
   for (let i = 0; i < np; i++) seats.push(mode === 'hot' ? { name: 'Player ' + (i + 1) } : i === 0 ? { name: 'You' } : { name: (o.names && o.names[i - 1]) || RIVALS[(i - 1) % 3], ai: o.lvl || 'normal' }); seats.forEach(s => { if (s.ai) s.style = LIKES[s.name] || 'mixed'; }); if (o.seats) seats.splice(0, 9, ...o.seats);
-  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce, story: o.story, x7: o.x7 });
+  G = VG.newGame({ np, seats, side: o.side, seed: o.seed, solo: !!o.solo, rivalLevel: o.rivalLevel == null ? o.lvl : o.rivalLevel, rivalName: o.rivalName, first: o.first, twist: o.twist || null, rounds: o.rounds, x4: o.x4, x5: o.x5, lead5: o.lead5, lead4: o.lead4, leaders: o.leaders, track: o.track, red: o.red, goals: o.goals, goalTop: o.goalTop, fierce: o.fierce, story: o.story, x7: o.x7, promo: o.promo });
   UI.mode = mode; UI.humans = seats.map((s, i) => s.ai ? -1 : i).filter(i => i >= 0); UI.view = UI.humans[0] || 0; UI.camp = o.camp || null; UI.resDone = false;
   if (o.setup) o.setup(G); enterGame(); return G;
 }

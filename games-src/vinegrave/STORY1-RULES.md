@@ -1,6 +1,6 @@
 # The lost scholar (box x1): what is built
 
-Four chapters for one player against a rival crew, with the pieces of the base box only. Read from the public rule sheet (13 pages, 23 Dec 2026): set-up, special rules, goals, tasks and presents of every chapter are the published ones, in our own words. Names, texts and the **story cards are ours**: the printed cards (two choices each) are not public.
+Four chapters for one player against a rival crew, with the pieces of the base box only. Read from the public rule sheet (13 pages, 23 Dec 2026): set-up, special rules, goals, tasks and presents of every chapter are the published ones, in our own words. Names and texts are ours; the 47 **story cards do what the printed ones do** (content/x1.json, checked by content-test.js).
 Engine: `src/scholar.js` (chapters 11 to 14 of V.SAGA, beside the second story in `src/tale.js`); screens: `src/boxes-scholar.js`; tests: `scholar-test.js` (73 rules, `--md` prints them, `--play 20 0 normal` plays whole games) and `scholar-ui.js` (the book by taps).
 Start: Rivals and island > Alone > The lost scholar. Own switch right there, on by default; off, no word of it is left. It runs in no other game.
 
@@ -18,5 +18,6 @@ Presents between them, and one of four endings (below 0, to 20, to 40, more).
 ## Read this way
 - Chapter 1: the heron is beaten with the magnifier beside it, not with the notebook: the sheet lets you do it "once you have reached" its place and speaks of the magnifier there.
 - Chapter 3 names six tools for the first present. Five fit our cards by what they are (rope, axe, flask, torch, climbing hook); the sixth is our Pocket Sling. That one match is our reading.
-- A story card may be declined ("Neither"), as any gift in this game.
+- A chapter 1 card may be declined ("Neither"), as any gift in this game. Cards of chapters 2 to 4 give the reward, the swap or (chapter 3) the printed effect.
+- A borrowed explorer is the last one placed, and goes back once it has used its place.
 - When the crew must place an explorer and cannot, it scores 1 in chapter 4 (dig and discover tiles).

@@ -460,9 +460,9 @@
      "cook"
     ],
     "friday": true,
-    "dog": false,
-    "items": 2,
-    "diff": "standard"
+    "dog": true,
+    "items": 4,
+    "diff": "easy"
    },
    "help": {
     "easy": {
@@ -478,15 +478,9 @@
      }
     },
     "medium": {
-     "items": 3,
+     "items": 4,
      "dog": true,
-     "diff": "standard",
-     "start": {
-      "shelter": 1,
-      "roof": 1,
-      "food": 1,
-      "wood": 1
-     }
+     "diff": "easy"
     },
     "hard": {
      "items": 2,
@@ -499,24 +493,28 @@
    },
    "twist": null,
    "goal": {
-    "type": "mission",
-    "value": "marooned",
-    "text": "Have a fire and a pile of 15 wood. A ship looks this way on day 10, 11 and 12."
+    "type": "custom",
+    "value": {
+     "fire": true,
+     "pile": 8,
+     "byDay": 12
+    },
+    "text": "Have a fire and 8 wood on the pile before day 12 ends."
    },
    "hints": true,
    "stars": [
     {
-     "text": "Be seen",
+     "text": "Fire and 8 wood",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Lose 12 life or less in all",
+     "text": "Do it by day 11",
      "test": {
-      "k": "wounds",
+      "k": "rounds",
       "op": "<=",
-      "v": 12
+      "v": 11
      }
     },
     {
@@ -747,10 +745,10 @@
   {
    "id": "c7",
    "act": 2,
-   "title": "The Fifth Cross",
+   "title": "The Fourth Cross",
    "boss": true,
    "stop": {
-    "line": "Five crosses, five places. The fog sits on the best ones.",
+    "line": "Four crosses, four places. The fog sits on the best ones.",
     "new": "The whole second island. Fog on a place costs one pawn more.",
     "after": "The fog is gone, and the sea is back. Somebody is sitting out there."
    },
@@ -764,13 +762,13 @@
     "scen": "hexed",
     "chars": [
      "carpenter",
-     "explorer",
-     "soldier"
+     "cook",
+     "explorer"
     ],
     "friday": true,
-    "dog": false,
-    "items": 2,
-    "diff": "standard"
+    "dog": true,
+    "items": 4,
+    "diff": "easy"
    },
    "help": {
     "easy": {
@@ -789,18 +787,13 @@
     },
     "medium": {
      "items": 4,
-     "dog": false,
+     "dog": true,
      "diff": "easy",
-     "start": {
-      "shelter": 1,
-      "roof": 2,
-      "food": 3,
-      "wood": 4,
-      "pal": 1,
-      "built": [
-       "rope"
-      ]
-     }
+     "chars": [
+      "carpenter",
+      "cook",
+      "explorer"
+     ]
     },
     "hard": {
      "items": 2,
@@ -819,24 +812,27 @@
    },
    "twist": null,
    "goal": {
-    "type": "mission",
-    "value": "hexed",
-    "text": "Raise a cross on five different places within 10 days."
+    "type": "custom",
+    "value": {
+     "crosses": 4,
+     "byDay": 9
+    },
+    "text": "Raise a cross on four different places before day 9 ends."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Raise 5 crosses",
+     "text": "Raise 4 crosses",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Do it by day 9",
+     "text": "Do it by day 8",
      "test": {
       "k": "rounds",
       "op": "<=",
-      "v": 9
+      "v": 8
      }
     },
     {
@@ -955,12 +951,12 @@
   {
    "id": "n2",
    "act": 3,
-   "title": "Two Planks and a Wish",
+   "title": "Ahead of the Lava",
    "boss": false,
    "stop": {
     "line": "Lava takes the coast piece by piece. The Cook has something to say first.",
     "new": "The whole volcano island. Keep the camp ahead of the lava.",
-    "after": "The Skiff floats. Somebody on the next beach waves, with axes."
+    "after": "Behind the last shrine lies a beach. Somebody waves there, with axes."
    },
    "opponent": {
     "name": "The Cook",
@@ -975,7 +971,7 @@
      "cook"
     ],
     "friday": true,
-    "dog": false,
+    "dog": true,
     "items": 2,
     "diff": "standard"
    },
@@ -1002,17 +998,7 @@
     "medium": {
      "items": 2,
      "dog": true,
-     "diff": "standard",
-     "start": {
-      "shelter": 1,
-      "roof": 1,
-      "food": 2,
-      "wood": 2,
-      "built": [
-       "rope",
-       "map"
-      ]
-     }
+     "diff": "standard"
     },
     "hard": {
      "items": 2,
@@ -1031,24 +1017,28 @@
    },
    "twist": null,
    "goal": {
-    "type": "mission",
-    "value": "volcano",
-    "text": "Find 6 lands, search 3 shrines and leave in the Skiff within 8 days."
+    "type": "custom",
+    "value": {
+     "explored": 5,
+     "shrines": 2,
+     "byDay": 6
+    },
+    "text": "Find 4 new lands and search 2 shrines before day 6 ends."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Leave in the Skiff",
+     "text": "Lands and shrines",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Leave by day 7",
+     "text": "Do it by day 5",
      "test": {
       "k": "rounds",
       "op": "<=",
-      "v": 7
+      "v": 5
      }
     },
     {
@@ -1156,7 +1146,7 @@
    "boss": true,
    "stop": {
     "line": "The Chief collects what the sea brings. He has the last page of our log.",
-    "new": "The whole raiders’ island. The fort shows itself on day 4.",
+    "new": "The raiders’ island again: two villages this time.",
     "after": "The Chief gives up the page. It is Ada’s handwriting."
    },
    "opponent": {
@@ -1169,12 +1159,13 @@
     "scen": "raiders",
     "chars": [
      "carpenter",
-     "soldier"
+     "soldier",
+     "explorer"
     ],
     "friday": true,
-    "dog": false,
-    "items": 2,
-    "diff": "standard"
+    "dog": true,
+    "items": 4,
+    "diff": "easy"
    },
    "help": {
     "easy": {
@@ -1197,21 +1188,14 @@
      }
     },
     "medium": {
-     "items": 2,
+     "items": 4,
      "dog": true,
      "diff": "easy",
-     "start": {
-      "shelter": 1,
-      "roof": 1,
-      "pal": 2,
-      "weapon": 4,
-      "food": 5,
-      "wood": 4,
-      "built": [
-       "knife",
-       "rope"
-      ]
-     }
+     "chars": [
+      "carpenter",
+      "soldier",
+      "explorer"
+     ]
     },
     "hard": {
      "items": 2,
@@ -1233,24 +1217,27 @@
    },
    "twist": null,
    "goal": {
-    "type": "mission",
-    "value": "raiders",
-    "text": "Burn the fort within 9 days, and live to the end of that day."
+    "type": "custom",
+    "value": {
+     "burnt": 2,
+     "byDay": 7
+    },
+    "text": "Burn 2 raider villages before day 7 ends."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Burn the fort",
+     "text": "Burn 2 villages",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Burn it by day 8",
+     "text": "Do it by day 6",
      "test": {
       "k": "rounds",
       "op": "<=",
-      "v": 8
+      "v": 6
      }
     },
     {
@@ -1287,7 +1274,7 @@
      "cook"
     ],
     "friday": true,
-    "dog": false,
+    "dog": true,
     "items": 2,
     "diff": "standard"
    },
@@ -1304,13 +1291,9 @@
      }
     },
     "medium": {
-     "items": 1,
-     "dog": false,
-     "diff": "standard",
-     "start": {
-      "shelter": 1,
-      "roof": 1
-     }
+     "items": 2,
+     "dog": true,
+     "diff": "standard"
     },
     "hard": {
      "items": 0,
@@ -1326,25 +1309,25 @@
     "type": "custom",
     "value": {
      "fire": true,
-     "pile": 10,
-     "byDay": 7
+     "pile": 8,
+     "byDay": 8
     },
-    "text": "Have a fire and 10 wood on the pile before day 7 ends."
+    "text": "Have a fire and 8 wood on the pile before day 8 ends."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Fire and 10 wood",
+     "text": "Fire and 8 wood",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Do it by day 6",
+     "text": "Do it by day 7",
      "test": {
       "k": "rounds",
       "op": "<=",
-      "v": 6
+      "v": 7
      }
     },
     {
@@ -1370,9 +1353,9 @@
    "title": "Hearth and Home",
    "boss": false,
    "stop": {
-    "line": "Three children come out of the wood. They are hungry, and they know something.",
-    "new": "A real home: children arrive on days 7, 9 and 11, and each one eats.",
-    "after": "Nine tools, one roof, three children. And what Mo saw."
+    "line": "Three children watch from the wood. Get the house ready first.",
+    "new": "A real home: walls, a roof and a first tool.",
+    "after": "A roof, a tool, three children at the door. And what Mo saw."
    },
    "opponent": {
     "name": "Mo",
@@ -1388,9 +1371,9 @@
      "soldier"
     ],
     "friday": true,
-    "dog": false,
-    "items": 2,
-    "diff": "standard"
+    "dog": true,
+    "items": 4,
+    "diff": "easy"
    },
    "help": {
     "easy": {
@@ -1417,21 +1400,7 @@
     "medium": {
      "items": 4,
      "dog": true,
-     "diff": "easy",
-     "start": {
-      "shelter": 1,
-      "roof": 2,
-      "pal": 1,
-      "weapon": 1,
-      "food": 3,
-      "wood": 3,
-      "tools": 2,
-      "built": [
-       "rope",
-       "knife",
-       "shovel"
-      ]
-     }
+     "diff": "easy"
     },
     "hard": {
      "items": 2,
@@ -1454,9 +1423,14 @@
    },
    "twist": null,
    "goal": {
-    "type": "mission",
-    "value": "settlers",
-    "text": "Have shelter, roof, palisade, weapon and all 9 tools of this island within 12 days."
+    "type": "custom",
+    "value": {
+     "build": "shelter",
+     "roof": 1,
+     "tools": 1,
+     "byDay": 7
+    },
+    "text": "Have a shelter, a roof and 1 tool before day 7 ends."
    },
    "hints": false,
    "stars": [
@@ -1588,9 +1562,9 @@
    "title": "Is Everybody Alive?",
    "boss": true,
    "stop": {
-    "line": "First Ada, then the Lifeboat. Then the Cook wants to shout at her.",
-    "new": "The whole last island: two boats, and nobody may be lost.",
-    "after": "The Lifeboat is past the reef, with everybody in it."
+    "line": "Ada first. The Cook wants to shout at her.",
+    "new": "The whole last island: fetch her, and nobody may be lost.",
+    "after": "Ada is ashore, with everybody round her."
    },
    "opponent": {
     "name": "The Undertow",
@@ -1606,9 +1580,9 @@
      "explorer"
     ],
     "friday": true,
-    "dog": false,
-    "items": 2,
-    "diff": "standard"
+    "dog": true,
+    "items": 3,
+    "diff": "easy"
    },
    "help": {
     "easy": {
@@ -1634,21 +1608,7 @@
     "medium": {
      "items": 3,
      "dog": true,
-     "diff": "easy",
-     "start": {
-      "shelter": 1,
-      "roof": 2,
-      "pal": 1,
-      "weapon": 2,
-      "food": 2,
-      "wood": 1,
-      "built": [
-       "rope",
-       "knife",
-       "jraft",
-       "map"
-      ]
-     }
+     "diff": "easy"
     },
     "hard": {
      "items": 2,
@@ -1671,24 +1631,27 @@
    },
    "twist": null,
    "goal": {
-    "type": "mission",
-    "value": "stranded",
-    "text": "Fetch Ada with the Rescue Raft, then build the Lifeboat, within 8 days."
+    "type": "custom",
+    "value": {
+     "rescued": true,
+     "byDay": 6
+    },
+    "text": "Fetch Ada with the Rescue Raft before day 6 ends."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Sail home with Ada",
+     "text": "Ada is back",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "Do it by day 7",
+     "text": "Do it by day 5",
      "test": {
       "k": "rounds",
       "op": "<=",
-      "v": 7
+      "v": 5
      }
     },
     {
