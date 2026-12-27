@@ -80,8 +80,19 @@ function build(mode, LW, LH, mods, me, lad, sceneH, gap, slip) {
   r.lw = LW; r.lh = r.ch;
   return r;
 }
+// ?look=3d: the same cards under one big cockpit window that runs up behind the top bar (head px); the strip lies on the dash, the altitude at the window's edge
+function layoutWin(W, H, opt) {
+  const head = opt.look3, mode = W / H >= 1.08 ? 'L' : 'P', L = mode === 'L', mods = opt.mods || {}, min = L ? (mods.ice ? 1180 : 1120) : 800;
+  const make = lw => { const q = build(mode, lw, 3000, mods, opt.me, opt.lad || 0, 1, L ? 0 : -6, !!opt.slip); q.top = q.alt.y + q.alt.h + (q.gMain ? 6 : 22); return q; };
+  let q = make(min); const k = Math.min((L ? W : W * .95) / min, (H - Math.max(L ? 150 : 104, (H + head) * (L ? .46 : .27) - head)) / (q.lh - q.top)), lw = L ? clamp(W / k, min, 1400) : min;
+  if (lw !== min) q = make(lw); const win = H - (q.lh - q.top) * k, ox = (W - lw * k) / 2, r = {};
+  for (const n of Object.keys(q)) { const b = q[n]; if (b && typeof b === 'object') r[n] = { x: ox + b.x * k, y: win + (b.y - q.top) * k, w: b.w * k, h: b.h * k }; }
+  const sw = L ? Math.min(W - 24, 1100) : W - 8; r.appr = { x: (W - sw) / 2, y: win - (L ? 50 : 42), w: sw, h: L ? 46 : 40 };
+  r.alt = L ? { x: 10, y: 6, w: 168, h: win - 64 } : { x: 200, y: 2 - head, w: W - 204, h: head - 4 };
+  return { mode, k, ox, oy: win - q.top * k, lw, lh: q.lh, r, die: 72 * k, logical: q, W, H, win };
+}
 function layout(W, H, opt) {
-  opt = opt || {}; W = Math.max(60, W); H = Math.max(60, H);
+  opt = opt || {}; W = Math.max(60, W); H = Math.max(60, H); if (opt.look3) return layoutWin(W, H, opt);
   const mode = opt.mode || (W / H >= 1.08 ? 'L' : 'P');
   let LW, minH, maxH; const slip = !!opt.slip, W0 = W; if (slip && mode === 'L') W = Math.min(W, 1400);   // wider than this the eye has to travel: the panel stays together in the middle
   if (mode === 'L') { LW = Math.round(clamp(650 * W / H, opt.mods && opt.mods.ice ? 1180 : 1120, 1400)); minH = 300; maxH = 3000; } else { LW = 800; minH = 300; maxH = 3000; }

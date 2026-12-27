@@ -128,6 +128,8 @@ const PAGES=[
   ['row',()=>groupIcon('mango'),'Return one','Its group goes 1 step up on your board. Lay it on another hummingbird and you may move that one’s group instead.'],
   ['row',rbCube,'The five tokens','Each starts at −3 and can climb to 10 points. A marked step gives one more hummingbird action. A full group passes its step to any other.'],
   ['line','When a turn ends the garden is filled up. When a round ends all five are new.'],
+  ['line','Solo: after each Flock turn one of its ten garden cards moves a hummingbird, and that group’s token goes up. Or it rains and nothing moves.'],
+  ['line','Solo: the goals of this box come only in rounds 1 and 3. What the Flock counts in rounds 2 and 4 is not known.'],
   ['line','Hummingbirds count as birds for goals and bonus cards that look at beaks. A place without one never counts as the next free space.'],
   ['line','You can play with the birds alone, or one turn shorter each round. With 6 or 7 players the hummingbirds stay in the box.']]},
  {id:'pair',on:on('pair'),title:'The pair map (2 players)',blocks:[
@@ -136,7 +138,8 @@ const PAGES=[
   ['row',rbCube,'Gifts','9 spaces give a food, an egg or a card.'],
   ['line','No space, or none you like? Keep the token. Later it buys new dice or new birds, once.'],
   ['line','Goals count tokens: only the leader scores, 2, 3, 4 and 5 points. The other one starts the next round.'],
-  ['line','At the end: 1 point for each token in your largest group.']]},
+  ['line','At the end: 1 point for each token in your largest group.'],
+  ['line','Solo: the Flock puts a token down after a bird or a draw. The marks of the other rounds on its card say in which corner it starts to look and, after a draw, for what. Nothing fits: no token.']]},
  {id:'big',on:on('big'),title:'The big table (6 or 7 players)',blocks:[
   ['line','Two groups, each with its own birds for sale, deck and feeder. You see the ones of your group.'],
   ['line','Two players are at work at a time, one of each side. A power that gives something to the other one works when that turn is over.'],

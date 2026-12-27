@@ -1695,15 +1695,138 @@
   },
   {
    "id": "x5",
-   "name": "Box F",
+   "name": "The Upside-down Peak (box F)",
+   "switch": "SET.peak, off by default; its own map, a campaign with a market, or any stop alone",
    "items": [
     {
-     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
-     "published": 13,
+     "what": "Heroes, levels 1 to 3",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "Walburga, Konrad, Lorenz, Agathe, Till",
+     "test": "peak-test.js: heroes, three levels, first hands"
+    },
+    {
+     "what": "Level 4 of the heroes",
+     "published": 5,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+     "state": "open",
+     "source": "NOT FOUND",
+     "note": "armour, hit points and surge value of level 4 stand in no source we can read"
+    },
+    {
+     "what": "Power cards, 13 a hero",
+     "published": 65,
+     "ours": 65,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: every power has had its position"
+    },
+    {
+     "what": "Monster cards, 24 kinds",
+     "published": 49,
+     "ours": 49,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: 49 monster cards"
+    },
+    {
+     "what": "Villains",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "note": "the sting of the Scorpion has no number for a hit on the card: played as its miss, 1",
+     "test": "peak-test.js: every villain has had its position"
+    },
+    {
+     "what": "Ally",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js"
+    },
+    {
+     "what": "Encounters, 24 kinds",
+     "published": 34,
+     "ours": 34,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: every encounter has had its position"
+    },
+    {
+     "what": "Trap cards",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: every trap card has had its position"
+    },
+    {
+     "what": "Runes",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: both sides of every rune"
+    },
+    {
+     "what": "Spells",
+     "published": 15,
+     "ours": 15,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: every spell by a monster and by a hero"
+    },
+    {
+     "what": "Treasures, 20 kinds",
+     "published": 38,
+     "ours": 38,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: every treasure has had its position"
+    },
+    {
+     "what": "Trap tokens",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js"
+    },
+    {
+     "what": "Advance tokens, 5 kinds",
+     "published": 20,
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: prices"
+    },
+    {
+     "what": "Tiles, 40 and 4 double ones",
+     "published": 44,
+     "ours": 44,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "peak-test.js: 40 tiles, 8 halves"
+    },
+    {
+     "what": "Adventures",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK",
+     "test": "peak-test.js: each to its win and its loss"
+    },
+    {
+     "what": "Campaign",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "peak-test.js: the long story"
     }
    ]
   },
