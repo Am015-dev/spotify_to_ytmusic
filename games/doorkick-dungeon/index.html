@@ -2758,6 +2758,49 @@ html.rd.ph .tbl.hasdun .felt:not(:has(.vs)) .pile{gap:0!important;justify-conten
 
 .bxno{border:2px dashed #b08b52;border-radius:10px;padding:10px 12px;color:#ffe9c4;display:grid;gap:4px}.bxno b{font-size:17px}.bxno span{font-size:15px}.bxno ul{margin:2px 0 0;padding-left:18px;font-size:15px}.bxno i{font-style:normal;opacity:.8}
 
+/* the first game (first.js): stage in the bar, stage cards, the one ring */
+#fgundo{display:none}
+html.fg #fgundo{display:inline-grid;place-items:center}
+html.fg #fgundo.off{opacity:.5}
+html.fg #bulbbtn{display:none!important}
+html.fg .gx-bar #phchip{display:flex!important;flex-direction:column;justify-content:center;gap:2px;max-height:none!important;white-space:nowrap!important;letter-spacing:0!important;font-family:var(--body,inherit)!important;font-variant:normal!important;text-transform:none!important;line-height:1.15!important}
+html.fg #phchip .fgs{font-size:15px;font-weight:700}
+html.fg #phchip .fgt{font-size:14px;font-weight:500}
+html.fg #phchip .fgt b{color:#ffd54a;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+html.fg #phchip.p2skip .fgt b{color:inherit}
+html.fg:not(.ph) #phchip{padding:5px 18px!important;border-radius:14px}
+html.fg:not(.ph) #phchip .fgs{font-size:17px}
+html.fg:not(.ph) #phchip .fgt{font-size:15px}
+.fgpoint{outline:4px solid #ffd54a!important;outline-offset:3px;border-radius:10px;animation:fgp 1.3s ease-in-out infinite}
+@keyframes fgp{50%{outline-color:#fff6c8}}
+@media (prefers-reduced-motion:reduce){.fgpoint{animation:none}}
+#fgcard{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:14px;background:rgba(10,5,2,.62);overflow:auto}
+#fgcard .dkg{box-sizing:border-box;max-width:420px;width:100%;padding:20px 22px 18px;border-radius:14px;color:#2a1a0e;background-size:cover!important;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:left}
+#fgcard p{margin:0 0 10px;font-size:17px;line-height:1.35}
+#fgcard .fgk{margin:0 0 2px;font-size:16px;font-weight:700;color:#7a2410}
+#fgcard .fgh{font-size:26px;line-height:1.15;font-weight:800}
+#fgcard ul{margin:0 0 12px;padding-left:20px;font-size:17px;line-height:1.35}
+#fgcard li{margin:6px 0}
+#fgcard .btn{width:100%;min-height:48px;margin-top:8px;font-size:17px;justify-content:center;text-align:center}
+#fgcard .fglv{display:flex;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+#fgcard .fglv li{flex:1;margin:0;padding:6px;text-align:center;font-size:16px;border-radius:8px;background:rgba(90,50,15,.14)}
+#fgcard .fglv b{display:block;font-size:24px}
+.fgend h3{margin:12px 0 6px;font-size:18px}
+.fgend .fgrows{max-width:330px;margin:0 auto 10px;padding:0;list-style:none;text-align:left;font-size:17px;line-height:1.3}
+.fgend .fgrows li{display:flex;gap:12px;align-items:baseline;padding:4px 0;border-top:1px solid rgba(90,50,15,.25)}
+.fgend .fgrows b{min-width:1.2em;font-size:20px;text-align:right}
+.fgend .fgfull{font-size:16px}
+/* one row of buttons that can be read: a trade waits for my own calm turn */
+html.fg .p2cap [data-a="trademode"]{display:none}
+html.fg.ph #prompt .acts.main:has([data-mv*='"loot"']) [data-a="trademode"]{display:none}
+/* title on the phone: a button keeps both of its lines */
+html.sk.ph .dlg.dk2>.btn{flex:none;padding:10px 16px}   /* 9 px of painted frame above and below */
+/* the line itself says that this fight wins the game: no banner over the score. Asking for help: only what belongs to it */
+html.fg .winwarn.me{display:none}
+html.fg #prompt .fbtns:has(.askf) :is(.helpb,.runb){display:none}
+html.sk.ph .dlg.dk2:has(.fgles){max-height:calc(50vh + 108px)!important}
+html .dlg.dk2>.btn.fgles{min-height:44px}
+
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -13702,7 +13745,7 @@ function expireFx(){if(!G)return;const now=Date.now();if(UI.toast&&UI.toast.unti
 // only touch the DOM when the markup really changed (a click in flight keeps its button)
 function setHTML(el,h){if(!el)return;h=emo(h);if(el._h===h)return;el._h=h;el.innerHTML=h}
 function syncMenu(){const b=$('#dkMenuBody');if(!b)return;const so=typeof SND!=='undefined'?SND.on:true,mu=typeof SND!=='undefined'?SND.music:true;const sp=UI.speed<1?'slow':UI.speed>1?'fast':'normal';
-  GX.short('dkMenu',b,()=>[['How to play',()=>{GX.close();GXR.open()}],['Boxes and cards',()=>{GX.close();BX.open()}],['Diary',()=>GX.show('dkLog')],['New game','new']],()=>{b.innerHTML=`<div class="menu">${typeof tutBtn==='function'?tutBtn('btn'):''}<button class="btn" data-a="snd">${ic(so?'sound':'mute')} Sound effects: ${so?'on':'off'}</button><button class="btn" data-a="mus">${ic('music')} Music: ${mu?'on':'off'}</button><button class="btn" data-a="music">${ic('music')} Pick the songs…</button><button class="btn" data-a="speed">${ic(sp)} Rivals’ turns: ${sp==='normal'?'one stop after each':sp==='slow'?'play on, slowly':'play on by themselves'}</button><button class="btn" data-a="pause">${ic(UI.pause?'play':'pause')} ${UI.pause?'Resume':'Pause'} the computer</button>${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):''}<button class="btn" data-a="gfx">${ic('gem')} Graphics: ${typeof GFX!=='undefined'?GFX.name():'High'}</button>${typeof PerfHUD!=='undefined'?PerfHUD.buttonsHTML('btn'):''}</div>`})}
+  GX.short('dkMenu',b,()=>[['How to play',()=>{GX.close();GXR.open()}],['Practise one rule',()=>{GX.close();if(window.GXST)GXST.picker()}],['Boxes and cards',()=>{GX.close();BX.open()}],['Diary',()=>GX.show('dkLog')],['New game','new']],()=>{b.innerHTML=`<div class="menu">${typeof tutBtn==='function'?tutBtn('btn'):''}<button class="btn" data-a="snd">${ic(so?'sound':'mute')} Sound effects: ${so?'on':'off'}</button><button class="btn" data-a="mus">${ic('music')} Music: ${mu?'on':'off'}</button><button class="btn" data-a="music">${ic('music')} Pick the songs…</button><button class="btn" data-a="speed">${ic(sp)} Rivals’ turns: ${sp==='normal'?'one stop after each':sp==='slow'?'play on, slowly':'play on by themselves'}</button><button class="btn" data-a="pause">${ic(UI.pause?'play':'pause')} ${UI.pause?'Resume':'Pause'} the computer</button>${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'mrow',btnClass:'btn'}):''}<button class="btn" data-a="gfx">${ic('gem')} Graphics: ${typeof GFX!=='undefined'?GFX.name():'High'}</button>${typeof PerfHUD!=='undefined'?PerfHUD.buttonsHTML('btn'):''}</div>`})}
 function syncGfxBtn(){const g=$('#gfxbtn');if(g&&typeof GFX!=='undefined')g.innerHTML=`${ic('gem')} ${GFX.name()}`;syncMenu()}
 function dockTitle(me){const s=sideToAct();if(G.winner)return 'Game over';if(s<0)return 'Turn '+G.turn;const p=P(s);return (s===me&&p.human?'Your move':p.human?p.nm+'’s move':p.nm+' is thinking…')+' · turn '+G.turn}
 function recentHTML(){if(!G||!G.log.length||PB.cur)return '';const me=viewSeat();const told=typeof sinceHTML==='function'&&sinceHTML(me);
@@ -13742,7 +13785,7 @@ function arenaHTML(){const cb=G.cb;
   if(!cb){const o=G.out;if(o&&o.turn===G.turn&&['after','post','charity'].includes(G.phase)){const oh=outcomeHead(o);UI.arRes=150;const k=G.kicked!=null&&cd(G.kicked).t==='monster'?G.kicked:null;
       return `<div class="outcome ${oh.cls} ${isMe(o.who)&&o.won?animOnce(o.who,'pop'):''}"><div class="oh">${oh.h}</div><div class="os">${oh.sub}</div><div class="story">${narrate(o)}</div></div>${k!=null?`<div class="row">${cardHTML(k,{size:'xs'})}</div>`:''}${rollHTML()}`}
     if(G.kicked!=null&&G.phase!=='main'){const c=cd(G.kicked);UI.arRes=110;return `<div class="empty">${esc(curPl().nm)} kicked open the door and found…</div><div class="row">${cardHTML(G.kicked,{cls:animOnce(G.kicked,'flip')})}</div><div class="empty small">${c.t==='curse'?'A curse! It hit '+(isMe(G.active)?'you':esc(curPl().nm))+' at once.':'It went into '+(isMe(G.active)?'your':esc(curPl().nm)+'’s')+' hand.'}</div>${rollHTML()}`}
-    return G.phase==='post'||G.phase==='charity'||G.phase==='after'?`<div class="p2st">${p2Hero(G.active)}</div>${rollHTML()}`:`<div class="empty">${G.phase==='setup'?'Set up: play cards from hand.':G.phase==='window'?esc(curPl().nm)+' is about to kick.':`${isMe(G.active)?'You stand':esc(curPl().nm)+' stands'} before a closed door…`}</div>${rollHTML()}`}
+    return G.phase==='post'||G.phase==='charity'||G.phase==='after'?`<div class="p2st">${p2Hero(G.active)}</div>${rollHTML()}`:`<div class="empty">${G.phase==='setup'?'Set up: play cards from hand.':G.phase==='window'?esc(curPl().nm)+' is about to kick.':`${isMe(G.active)?'You stand':esc(curPl().nm)+' stands'} before ${G.kicked!=null?'an open':'a closed'} door…`}</div>${rollHTML()}`}
   UI.arRes+=34;const a=sideStr(cb),b=monStr(cb),win=winning(cb);
   const f=P(cb.who),h=cb.help>=0?P(cb.help):null;const chips=[];
   cb.killed.forEach(k=>chips.push(`<span class="chip">${esc(k.def.n)}${k.kill?' (killed)':' (gone, treasure kept)'}</span>`));
@@ -14316,7 +14359,7 @@ document.addEventListener('click',e=>{if(Date.now()<BF.eat){e.stopPropagation();
   const c=t.closest('.mine .hand [data-card],.mine .gear [data-card]');if(!c||UI.sell||t.closest('.dlg')||c.classList.contains('carry'))return;const id=+c.dataset.card;const me=viewSeat();
   const ms=bfMoves(me,id);if(!ms.length)return;if(c.closest('.gear')&&!ms.some(x=>x.m.act==='equip'))return;
   e.stopPropagation();e.preventDefault();BF.pick=id;if(typeof sfx==='function')sfx('click');bfFinger(null);bfMark()},true);
-document.addEventListener('pointerdown',e=>{if(BF.revClose){BF.revClose();BF.revClose=null}if(!G||e.button>0)return;const c=e.target.closest('.mine .hand [data-card],.mine .gear [data-card]');if(!c||UI.sell||c.classList.contains('carry'))return;const id=+c.dataset.card;
+document.addEventListener('pointerdown',e=>{if(BF.revClose){if(document.getElementById('bfrev'))BF.eat=Date.now()+350;BF.revClose();BF.revClose=null}if(!G||e.button>0)return;const c=e.target.closest('.mine .hand [data-card],.mine .gear [data-card]');if(!c||UI.sell||c.classList.contains('carry'))return;const id=+c.dataset.card;
   if(!bfMoves(viewSeat(),id).length)return;BF.down={id,x:e.clientX,y:e.clientY,el:c,pid:e.pointerId}},{passive:true});
 document.addEventListener('pointermove',e=>{const d=BF.down;if(!d||d.pid!==e.pointerId)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
   if(!BF.drag){if(Math.hypot(dx,dy)<10)return;if(e.pointerType==='touch'&&Math.abs(dx)>Math.abs(dy)*1.2&&(d.el.closest('.gear')||d.el.closest('.hand.scrolls'))){BF.down=null;return}
@@ -14877,7 +14920,7 @@ hlpAfter();
       if (e.detail.type === 'close' && L.on) { L.on = 0; window.TUTG = false; UI.pause = false; clearTimeout(window.aiTimer); window.aiTimer = null; if (G && G.les) { G = null; UI.info = true; BF.pick = null; BF.ask = null; try { GXH.hide(); } catch (x) { } render(); } }
     });
     // the title screen and the menu list Lessons (ui.js asks tutBtn for a button); the top-bar button sits under the title card on a phone
-    window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Lessons<small class="qsum">New here? Start with these</small></button>'; };
+    window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Practise one rule<small class="qsum">Ten short lessons</small></button>'; };
     document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-lessons]'); if (b) { e.stopPropagation(); try { GX.close(); } catch (x) { } GXST.picker(); } }, true);
     window.DKL = { L: L, stage: stage, give: give, inst: inst };
     if (!G) render();   // the title was drawn before tutBtn existed
@@ -14901,6 +14944,164 @@ hlpAfter();
   };
   setTimeout(go, 300);
 })();
+
+</script>
+<script>
+// ---------- the first game: one real game to level 6 against two easy rivals, told in four stages ----------
+// Rules are the engine's own (G.top = 6 is the journey's switch for a shorter game). Fixed here: the deal, the first doors and treasures, and what the rivals hold back until it is explained.
+// All of it lives in G.fg, so undo, the rivals' replay and "go on later" carry it along. Saved under its own key: a normal saved game stays as it is.
+const FG=(()=>{
+  const KEY='dkd_first4',LAST=4,TOP=6,NAME=['','Win a fight','An empty room','Rivals meddle','The last level'];
+  const HANDS=[['stompy','bucket','rascal','elf','cizzy','toads','pony','hexlvl'],['blazing','pole','gooey','antler','furious','genius','dwarf','mixed'],['headband','title','kneecaps','garlic','mirrors','uninvited','double','loophole']];
+  const DOORS={1:[['nerd','sirens'],['imp','hexid'],['hexsock','ficus']],2:[['primordial','halfling'],['ficus','hexid'],['pyramid','hexgust']],3:[['troll','sniffer'],['rattle','hexrust'],['hexgust','hellmouse']],4:[['skygrif','poser','sirens','pyramid'],[],[]]};
+  const LOOT={1:['rod','swash'],2:['sour','jerkin'],3:['fizz','balloons','dart','tapsword'],4:[]};
+  const PLAIN=['sneakers','grater','zaphat','cloak','longbow','mace'];   // what the rivals find before the last stage: nothing that jumps ahead
+  let making=0,undo=[],ring='';
+  const on=()=>!!(G&&G.fg),fg=()=>G.fg,nm=i=>P(i).nm.split(/[ ,]/)[0],me=()=>P(0),lead=()=>G.pl.slice(1).sort((a,b)=>b.lvl-a.lvl)[0];
+  const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+  const saved=()=>{try{const g=JSON.parse(localStorage.getItem(KEY));return g&&g.fg&&g.pl&&!g.winner?g:null}catch(e){return null}};
+  const isDone=()=>{try{return localStorage.getItem(KEY+'_done')==='1'}catch(e){return false}};
+  const fresh=s=>({s,t:0,n:{},card:'open'});
+  // take a card by key out of a deck or discard pile and lay it on top of its deck
+  function top(k){for(const [z,d] of [['door','door'],['tr','tr'],['dd','door'],['td','tr']]){const i=G[z].findIndex(id=>G.C[id]===k);if(i>=0){const id=G[z].splice(i,1)[0];G[d].push(id);return true}}return false}
+  function deal(){const ex=DEFEX,lv=UI.lvl,names=UI.names;making=1;
+    try{DEFEX={};UI.names=null;UI.lvl='normal';newGame('F',3);
+      G.pl.forEach(p=>p.hand.splice(0).concat(p.eq.splice(0).map(e=>e.id)).forEach(id=>G[cd(id).d==='door'?'door':'tr'].push(id)));
+      G.dd.splice(0).forEach(id=>G.door.push(id));G.td.splice(0).forEach(id=>G.tr.push(id));shuffle(G.door);shuffle(G.tr);
+      HANDS.forEach((ks,i)=>ks.forEach(k=>{if(!top(k))throw new Error('first game: no '+k);P(i).hand.push(G[DEF[k].d==='door'?'door':'tr'].pop())}));
+      G.pl.forEach(p=>{p.lvl=1;p.race=[];p.cls=[];p.curse=[]});G.top=TOP;G.log=[];G.ln=0;G.winner=null;
+      // the rivals dress first, unseen; I dress on my own turn (allowed there too), so nothing stands between me and the first door
+      G.phase='setup';G.active=0;G.first=0;G.setupOrd=[1,2];G.setupI=0;PB.sim=1;
+      for(let k=0;k<80&&G.phase==='setup';k++){const s=sideToAct();performMove(aiMove(s),s)}
+      G.fg=Object.assign(fresh(1),{lv:[]});G.learn=false}
+    finally{PB.sim=0;making=0;DEFEX=ex;UI.lvl=lv;UI.names=names}}
+  function enter(){p2Reset();undo=[];ring='';UI.pass=null;UI.lastSeat=-1;UI.menu=UI.zoom=UI.sell=null;BF.pick=null;BF.ask=null;BF.snap=null;UI.cmp=null;UI.goalGid=G.gid;UI.pause=false;clearTimeout(aiTimer);aiTimer=null;refresh()}
+  function start(){G=null;deal();enter()}
+  function resume(){const g=saved();if(!g)return start();G=g;enter()}
+  function full(){const ex=DEFEX;put(KEY,null);G=null;UI.lvl='easy';UI.mode='F';p2Reset();try{DEFEX={};newGame('F',UI.n||DEFN)}finally{DEFEX=ex}}   // the cards just learned: the base box; the chosen boxes come with the next game from the title
+
+  // ---- what happened: levels with their reasons, and what I did in this stage ----
+  function whyLv(i,up,n0){for(const l of G.log){if(l.n<=n0)break;let m;
+      if(up){if(l.s!==i)continue;if(m=l.t.match(/plays (.+?): go(?:es)? up/))return m[1];if(/ sells /.test(l.t))return 'sold items';if(m=l.t.match(/defeats (.+?)(?: with | \(|!)/))return 'beat '+m[1]}
+      else if(m=l.t.match(/(?:curses .+?|hit by a curse): ([^.]+)\./)||l.t.match(/Mishap from ([^.]+)\./))return m[1]}
+    return up?'a card':'a loss'}
+  const over=()=>{const f=fg(),n=f.n;return f.s<LAST&&f.t>0&&(met()||f.t>1)};
+  const met=()=>{const f=fg(),n=f.n;return f.s===2?!!n.up:f.s===LAST?G.winner==='P1':!!n.win};
+  function watch(m,seat){const f=fg(),b=f.b;delete f.b;if(!b)return;const n=f.n;
+    G.pl.forEach((p,i)=>{if(p.lvl===b.lv[i])return;const w=whyLv(i,p.lvl>b.lv[i],b.ln);f.lv.push([i,p.lvl,w,p.lvl>b.lv[i]?1:0]);if(!i&&p.lvl>b.lv[i])n.up=(n.up||0)+1});
+    if(G.out&&G.out.who===0&&G.out.won&&!b.out){n.win=G.out.mons[0];n.lvl=G.out.mlvl;if(G.out.help>=0)n.help=nm(G.out.help)}
+    if(seat===0){if(m.act==='sell')n.sold=1;if(m.act==='loot')n.loot=1;if(m.act==='trouble')n.own=1;if(m.act==='run')n.ran=1;if(m.act==='play'&&cd(+m.card).t==='curse')n.curse=cname(+m.card)}
+    else if(G.cb&&G.cb.who===0&&m.act==='play'&&cd(+m.card).t==='enh')n.med=[nm(seat),cd(+m.card).b];if(seat&&G.cb&&G.cb.who===0&&m.act==='play')G.cb.fgm=1;if(!seat&&G.cb&&G.cb.who!==0&&m.act==='play')n.mine=cname(+m.card);
+    if(G.turn!==b.turn&&G.active===0){f.t++;if(over())f.card='end'}}
+  {const _d=doMove;doMove=function(m,seat){if(!on()||making||PB.sim)return _d.apply(this,arguments);
+    const f=fg(),s=seat===undefined?sideToAct():seat;f.b={lv:G.pl.map(p=>p.lvl),ln:G.ln||0,out:!!G.out&&G.out.turn===G.turn&&G.out.won,turn:G.turn};
+    if(m.act==='kick'){const k=DOORS[f.s][s][f.t];if(k)top(k)}
+    if(m.act==='trouble')delete G.out;
+    if(G.cb&&G.cb.who===0&&!f.n.loot0&&(m.act==='fight'||m.act==='pass')){LOOT[f.s].slice().reverse().forEach(top)}
+    if(G.cb&&G.cb.who!==0&&f.s<LAST&&(m.act==='fight'||m.act==='pass'))PLAIN.forEach(top);
+    const r=_d.apply(this,arguments);if(r&&r.success)watch(m,s);else delete f.b;if(r&&r.success&&f.n.win)f.n.loot0=1;return r}}
+  // the rivals: the game's own computer; what a stage has not explained yet they do not do to me
+  {const _a=aiMove;aiMove=function(s){if(on()&&!making&&s===2&&G.q&&G.q.kind==='help'&&fg().s<LAST&&G.cb&&G.cb.who===0&&G.q.n>0&&sideStr(G.cb)+pStr(P(2))>monStr(G.cb))return {act:'opt',opt:'yes'};
+    if(!on()||making||PB.sim||s===0)return _a.apply(this,arguments);
+    const f=fg(),vm=validMoves(s),by=a=>vm.find(m=>m.act===a),p=P(s),mine=G.cb&&G.cb.who===0;
+    if(!G.q&&G.phase==='combat'&&G.cb.stage==='others'&&mine&&s!==G.cb.help){if(f.s<3||G.cb.fgm||f.s===LAST&&f.t>1||f.s===3&&(f.n.med||G.cb.help>=0))return by('pass');   // one rival card a fight; a long last stage gets easier
+      const b=vm.find(m=>m.act==='play'&&['furious','genius'].includes(G.C[m.card])&&m.tgt===0);if(b&&f.s===3)return b}
+    if(!G.q&&G.phase==='window'&&f.s<LAST)return by('pass');
+    p.lv=f.s===LAST&&G.active===s?'easy':'normal';const m=_a.apply(this,arguments);
+    if(m&&f.s<LAST&&!mine&&(m.act==='sell'||m.act==='trouble'||m.act==='play'&&m.tgt===0&&cd(m.card).t!=='enh'))return by('kick')||by('loot')||by('end')||by('pass')||m;
+    return m}}
+  {const _r=refresh;refresh=function(){if(making)return;if(!on())return _r.apply(this,arguments);
+    if(!G.winner)autoPass();if(G.winner){put(KEY,null);put(KEY+'_done','1')}else put(KEY,JSON.stringify(G));render();schedule();sounds()}}
+  {const _p=autoPass;autoPass=function(){_p.apply(this,arguments);if(!on()||fg().s>2)return;
+    for(let k=0;k<8&&!G.winner&&!G.q&&sideToAct()===0&&(G.phase==='window'||G.phase==='combat'&&G.cb.stage==='others'&&G.cb.who!==0);k++)if(!performMove({act:'pass'},0).success)return}}
+  {const _s=schedule;schedule=function(){if(on()&&document.getElementById('fgcard'))return;return _s.apply(this,arguments)}}
+  // undo: every move of my own turn, back to its start
+  {const _u=uiAct;uiAct=function(m){if(!on())return _u.apply(this,arguments);const live=!PB.cur&&!PB.q.length,b=live?JSON.stringify(G):'',t=G.turn;const r=_u.apply(this,arguments);
+    if(on()){if(G.turn!==t)undo=[];else if(b&&b!==JSON.stringify(G))undo.push(b)}drawUndo();return r}}
+  function back(){if(!undo.length||BF.kicking)return;const r=document.getElementById('bfrev');if(r)r.remove();bfHold(0);p2Reset();clearTimeout(aiTimer);aiTimer=null;G=JSON.parse(undo.pop());BF.snap=null;BF.pick=null;BF.ask=null;UI.sell=null;UI.fx=[];UI.toast=null;UI.autoNote=null;UI.hold=0;UI.ln=G.ln;refresh()}
+  function drawUndo(){let b=document.getElementById('fgundo');if(!b){b=document.createElement('button');b.id='fgundo';b.type='button';b.className='gx-ibtn';b.title='Undo';b.setAttribute('aria-label','Undo my last move');b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-4"/></svg>';b.onclick=()=>undo.length?back():rdTip(b,'Nothing to undo yet this turn.');const x=document.getElementById('bulbbtn');x.parentNode.insertBefore(b,x)}b.classList.toggle('off',!undo.length)}
+
+  // ---- the one line: a rule when it first matters, with the thing itself ringed: [text, selector] ----
+  const cardSel=id=>`.mine .hand [data-card="${id}"]`,has=k=>me().hand.find(id=>G.C[id]===k),of=f=>me().hand.filter(id=>f(cd(id),id));
+  const wearable=()=>of((c,id)=>c.t==='item'&&!equipWhy(me(),id)&&!bigWhy(me(),id)&&(c.b||c.run));
+  function due(){if(!on()||G.winner||G.q||sideToAct()!==0)return null;const f=fg(),n=f.n,s=f.s,cb=G.cb,vm=validMoves(0),w=wearable(),door='.bfdoor[data-a="bfkick"]';
+    const cls=of(c=>c.t==='class'&&!me().cls.length)[0],potM=G.cb&&vm.find(m=>m.act==='play'&&m.card!=null&&(cd(m.card).b>0&&cd(m.card).t==='oneshot'&&m.tgt==='p'||cd(m.card).b<0&&cd(m.card).t==='enh')),pot=potM?potM.card:null;
+    if(UI.sell){const r=has('rod');return UI.sell.length?['Sell for 1,000 gold or more: one level.','.sellbar .btn.primary']:['Tap items worth 1,000 gold together.',r!=null?cardSel(r):'']}
+    if(G.phase==='main'){
+      if(s===1&&w.length)return me().eq.length?['Wear the rest too: more strength wins fights.','']:['Tap an item, then your hero: it adds strength.',cardSel(w[0])];
+      if(s===2&&has('rod')!=null&&vm.some(m=>m.act==='sell'))return ['Sell the Rod (1,100 gold) and go up a level.','#prompt [data-a="sellmode"]'];
+      const c=s===3&&!n.curse?has('hexlvl'):null;if(c!=null&&lead().lvl>1)return [`Curse ${nm(lead().i)} down a level, or kick the door.`,cardSel(c)];
+      if(cls!=null)return [`Play the ${cname(cls)}: ${G.C[cls]==='warrior'?'you then win ties.':'it gives you a power.'}`,f.t?'':cardSel(cls)];
+      if(w.length)return ['New items first, then kick the door.',''];
+      return [s===1?'Kick the door: a monster behind it means a fight.':s===LAST?'Kick the door: a monster can win you the game.':'Kick the door: monster, curse or a card.',s===1?door:'']}
+    if(G.phase==='after'){const t=vm.filter(m=>m.act==='trouble');return cls!=null&&s===2?[`Your ${cname(cls)} is a class. Play it: you then win ties.`,cardSel(cls)]:t.length?['No monster: fight one from your hand, or loot.',n.own?'':cardSel(t.sort((a,b)=>cd(b.card).lvl-cd(a.card).lvl)[0].card)]:['No monster here. Loot the room: one free card.','']}
+    if(G.phase==='combat'&&cb.who===0&&cb.stage==='act'){const a=sideStr(cb),b=monStr(cb),ask=vm.some(m=>m.act==='ask'),helper=Math.max(0,...G.pl.slice(1).map(pStr))+a>b;
+      if(winning(cb)&&winThreat(cb))return [`${a} against ${b}: win this and you win the game!`,''];
+      if(winning(cb))return [`${a} against ${b}: ${a===b?'Warriors win ties':'you win'}. Tap Fight.`,s===1?'.fbtns .fightb':''];
+      if(s===1&&pot!=null)return a===b?[`${a} against ${b}: a tie loses. Add your potion.`,cardSel(pot)]:[`${a} against ${b}: too weak. Add your potion.`,cardSel(pot)];
+      if(n.med&&s===3)return [`${n.med[0]} added ${n.med[1]}! ${ask&&helper?'Ask a rival for help, or run.':'Add cards, or run.'}`,ask&&helper?'.fbtns .helpb':''];
+      return [`${a} against ${b}: ${pot!=null?`add potions${ask&&helper&&s<LAST?', get help':''}, or run`:ask&&helper&&s<LAST?'too weak. Get help, or run':'too weak. Run'}.`,'']}
+    if(G.phase==='post')return w.length?['Wear your new items, then end your turn.','']:cls!=null?[`Play the ${cname(cls)}: it gives you a power.`,'']:[me().hand.length>handLimit(me())?`End your turn, then give cards away: keep ${handLimit(me())}.`:'Done. End your turn: the rivals play.',s===1?'#prompt [data-mv*="end"]':''];
+    if((G.phase==='combat'||G.phase==='window')&&G.active!==0)return [G.cb?`${nm(cb.who)}: ${sideStr(cb)} against ${monStr(cb)}. Meddle with a card, or not.`:`${nm(G.active)} is at the door. Curse them, or not.`,''];
+    return null}
+  {const _n=bfNow;bfNow=function(m){const d=on()&&BF.pick==null&&!PB.cur?due():null;return d?d[0]:_n.apply(this,arguments)}}
+  {const _m=bfMark;bfMark=function(){const r=_m.apply(this,arguments);if(on()||document.querySelector('.fgpoint'))point();return r}}
+  function point(){document.querySelectorAll('.fgpoint').forEach(e=>e.classList.remove('fgpoint'));if(!on()||BF.pick!=null||BF.ask||PB.cur||document.getElementById('fgcard'))return;const d=due(),e=d&&d[1]&&document.querySelector(d[1]);if(!e){ring='';return}e.classList.add('fgpoint');ring=d[1];const h=e.closest('.hand');if(h)setTimeout(()=>{const c=document.querySelector('.fgpoint'),q=c&&c.closest('.hand')&&c.getBoundingClientRect(),v=h.isConnected&&h.getBoundingClientRect();if(q&&v&&(q.left<v.left-4||q.right>v.right+4))dkReveal(c)},90)}
+  // not explained yet: no glow, but it can be played and a touch says what it is
+  {const _g=bfNoGlow;bfNoGlow=function(m,id){return on()&&(fg().s<3&&cd(id).t==='curse'||cd(id).sp==='dowse')||_g.apply(this,arguments)}}
+  function tell(id){const c=cd(id),p=me(),s=fg().s,later=(k,t)=>t+(s<k?` Stage ${k} explains it.`:''),can=bfMoves(0,id).length;
+    if(can)return c.t==='curse'&&s<3?later(3,'A curse: it takes something from a rival.'):'';
+    if(!p.hand.includes(id))return '';
+    if(c.t==='monster')return later(2,'Your own monster: fight it when a room is empty.');
+    if(c.t==='oneshot')return c.sp==='dowse'?later(2,'No discards to search. It sells for 1,100 gold.'):'A potion: play it in a fight.';
+    if(c.t==='enh')return later(3,'Makes a monster stronger: play it in a rival’s fight.');
+    if(c.t==='class'||c.t==='race')return `You already have a ${c.t}.`;
+    if(c.t==='item'){const w=equipWhy(p,id)||bigWhy(p,id);return w&&G.phase!=='combat'?`Not now: ${w}.`:'Items go on before or after a fight.'}
+    return ''}
+  let told=null;
+  document.addEventListener('click',e=>{if(!on()||UI.sell||PB.cur||G.winner)return;const c=e.target.closest&&e.target.closest('.mine .hand [data-card]');if(!c)return;const id=+c.dataset.card,t=tell(id);if(!t)return;
+    const can=bfMoves(0,id).length;if(!can&&told&&told.id===id&&Date.now()-told.at<3000)return;   // a second tap opens the whole card
+    if(can&&BF.pick!==id)return;told={id,at:Date.now()};if(!can){e.stopPropagation();e.preventDefault()}rdTip(c,t)},true);
+
+  // ---- the bar: the stage, and under it the order of a turn with the step I am in ----
+  function chip(){const c=document.getElementById('phchip');if(!c)return;const f=fg(),mine=G.active===0&&!PB.cur||PB.cur&&G.active===0,q=G.phase,at=q==='main'||q==='window'?(wearable().length?0:1):q==='combat'||q==='after'?2:3;
+    const two=G.winner?'Game over':mine?['Gear','Door','Fight','End'].map((x,i)=>i===at?`<b>${x}</b>`:x).join(' › '):`${esc(nm(G.active))}’s turn${PB.cur?' · tap to skip':''}`;
+    const h=`<span class="fgs">Stage ${f.s} of ${LAST}: ${NAME[f.s]}</span><span class="fgt">${two}</span>`;if(c.innerHTML!==h)c.innerHTML=h;c.classList.toggle('p2skip',!!PB.cur)}
+  {const _c=PH.chip1;PH.chip1=function(){if(!on())return _c.apply(this,arguments);chip()}}
+
+  // ---- the cards of a stage ----
+  const NEWS=s=>s===1?[`First to level ${TOP} wins this game. The full game goes to 10.`,'Your turn: put on gear, kick the door, fight, end.','More strength than the monster wins: a level and treasure.']:
+    s===2?['No monster behind the door? The card is yours. A curse hits you.','Then fight a monster from your hand, or loot a free card.','Sell items worth 1,000 gold: one level.','Keep 5 cards at the end. Extras go to the lowest hero.']:
+    s===3?['After you tap Fight, a rival may make your monster stronger.','Too weak? One rival can help you, for some of the treasure.',`Or run: roll ${Math.max(2,R.RUN-runMod(me(),null,null))} or more. Caught, the monster hurts you.`,'Curses work on any hero.']:
+    [`Sales and level cards stop at level ${TOP-1}.`,`Level ${TOP} comes only from a beaten monster.`,'Nobody helps you to win. Expect rivals to meddle.'];
+  const GOAL=s=>['','Beat the monster behind your first door.','Go up a level without a monster at the door.','Beat a big monster, alone or with help.',`Reach level ${TOP} before ${nm(1)} and ${nm(2)}.`][s];
+  function did(){const f=fg(),n=f.n,o=[],a=x=>x&&o.push(x),L=f.lv.filter(l=>l[0]===0&&l[3]);
+    if(f.s===2){a(n.sold&&'You sold items for a level.');a(n.own&&n.win&&`You picked a fight with ${n.win} and won.`);a(n.loot&&'You looted the room: one free door card.');a(!n.up&&'No new level yet. You still can sell or pick a fight.')}
+    else{a(n.win?`You beat ${n.win}${n.help?` with ${n.help}’s help`:''}: a level and treasure.`:n.ran?'You ran. No level, but the next door is yours.':'No fight won yet. The next door is yours.');a(n.med&&`${n.med[0]} added ${n.med[1]} to your monster. You may do that too.`);a(n.mine&&`You meddled in a rival’s fight with ${n.mine}.`);a(n.curse&&`Your curse ${n.curse} hit a rival.`)}
+    return o}
+  const levels=()=>G.pl.map((p,i)=>`<li><b>${p.lvl}</b> ${i?esc(nm(i)):'You'}</li>`).join('');
+  function card(){if(document.getElementById('fgcard'))return;const f=fg(),end=f.card==='end',s=f.s,o=document.createElement('div');o.id='fgcard';o.setAttribute('role','dialog');o.setAttribute('aria-label',`Stage ${s} of ${LAST}`);
+    const li=l=>`<ul>${l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`,bt=(a,t,c)=>`<button class="btn ${c||''}" type="button" data-fg="${a}">${t}</button>`;
+    o.innerHTML=`<div class="dkg paper">`+(end?`<p class="fgk">Stage ${s} done</p><p class="fgh">${NAME[s]}</p>${li(did())}<ol class="fglv" aria-label="Levels now">${levels()}</ol><p class="fgg">Next: <b>Stage ${s+1} of ${LAST}: ${NAME[s+1]}</b></p>${bt('next','Go on','primary')}`:
+      `<p class="fgk">Stage ${s} of ${LAST}</p><p class="fgh">${NAME[s]}</p>${li(NEWS(s))}<p class="fgg"><b>Your goal:</b> ${esc(GOAL(s))}</p>${bt('go',s===LAST?'Play on':'Start','primary')}${s<LAST?bt('skip','I know this: skip this stage'):''}`)+'</div>';
+    document.body.appendChild(o);point();const b=o.querySelector('button');try{b.focus({preventScroll:true})}catch(e){}
+    o.addEventListener('click',e=>{const x=e.target.closest('[data-fg]');if(!x||!on())return;const g=fg(),lv=g.lv;
+      if(x.dataset.fg==='go')g.card=null;else G.fg=Object.assign(fresh(s+1),{lv});undo=[];o.remove();BF.eat=Date.now()+350;refresh()})}
+  function maybe(){if(!on()||G.winner||!fg().card||document.getElementById('fgcard'))return;if(PB.cur||PB.q.length||BF.kicking||document.getElementById('bfrev')||sideToAct()!==0||G.phase!=='main')return;card()}
+  // the end: each level and where it came from, then the full game
+  {const _e=endHTML;endHTML=function(){if(!on())return _e.apply(this,arguments);const won=G.winner==='P1',w=P(+G.winner.slice(1)-1),L=fg().lv.filter(l=>l[0]===0);
+    const row=l=>`<li><b>${l[1]}</b> ${l[3]?'':'down: '}${esc(l[2])}</li>`;
+    return `<div class="dlg paper end fgend">${dkPortrait(w.nm,'winp')}<h2 class="end-head">${won?'You win!':esc(nm(w.i))+' wins'}</h2><p class="end-by">${won?'You are':esc(nm(w.i))+' is'} first on level ${TOP}. ${G.pl.filter(p=>p!==w).map(p=>`${p.i?esc(nm(p.i)):'You'}: ${p.lvl}`).join(', ')}.</p>
+      <h3>Your levels, one by one</h3><ol class="fgrows"><li><b>1</b> everybody starts here</li>${L.map(row).join('')}</ol><p class="fgfull">The full game is the same, up to level 10. It starts with the base box; more boxes are on the title.</p>
+      <div class="acts end-acts"><button class="btn primary" data-fgt="full">Play the full game</button><button class="btn" data-fgt="start">First game again</button><button class="btn" data-a="new">Menu</button></div></div>`}}
+  // the title: the first button; the old lessons move to the menu as practice
+  {const _s=startHTML;startHTML=function(){const h=_s.apply(this,arguments),g=saved();if(UI.quick===true||UI.mode==='net')return h;
+    const les=(h.match(/<button[^>]*data-lessons[\s\S]*?<\/button>/)||[''])[0].replace(/<small[\s\S]*?<\/small>/,'').replace('class="btn','class="fgles btn');return h.replace(/<button[^>]*data-lessons[\s\S]*?<\/button>/g,'').replace(/<\/div>\s*$/,les+'</div>').replace(/(<p class="tagline">[\s\S]*?<\/p>)/,`$1<button class="btn ${isDone()?'qrow':'primary bigb'} fgbtn" type="button" data-fgt="${g?'resume':'start'}">First game: ${g?'go on':'learn in 4 stages'}<small class="qsum">${g?`Stage ${g.fg.s} of ${LAST}: ${NAME[g.fg.s]}`:'New here? A short real game'}</small></button>`)}}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fgt]');if(!b)return;e.stopPropagation();({start,resume,full})[b.dataset.fgt]()},true);
+  {const _r=render;render=function(){const r=_r.apply(this,arguments),h=document.documentElement;h.classList.toggle('fg',on());if(!on()){const c=document.getElementById('fgcard');if(c)c.remove();return r}drawUndo();chip();maybe();return r}}
+  setInterval(maybe,250);   // a door still opening or a replay holds the card back; this shows it as soon as they are gone
+  if(!G)render();
+  return {start,resume,full,saved,due,over,back,STAGES:LAST}})();
 
 </script>
 <script>
@@ -15864,12 +16065,103 @@ GXR.init({key:'doorkick-dungeon',title:'How to play',pages:()=>PAGES.filter(p=>!
 
 </script>
 <script>
-/* ?look=3d: the room behind the door in 3D (trial, off by default). This little piece is all that every player loads: it fetches
-   models/room3d.js (three + cast3d.js + room3d.js, joined by build.py) only when the address asks for it. No WebGL or no file: today's table stays. */
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
+(function () { 'use strict';
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+/* 3D is the normal look: the room behind the door as a model. The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   This little piece is all that every player loads: models/room3d.js (three + cast3d.js + room3d.js, joined by build.py) is fetched through GXL3. */
 (function(){
-  if(typeof IS_JSDOM!=='undefined'&&IS_JSDOM||!/[?&]look=3d(&|$)/.test(location.search))return;
-  try{const gl=document.createElement('canvas').getContext('webgl2');if(!gl)return;const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){return}
-  const s=document.createElement('script');s.src='models/room3d.js?v=8f693f41';s.async=true;document.head.appendChild(s);
+  if(typeof IS_JSDOM!=='undefined'&&IS_JSDOM)return;
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'doorkick-dungeon', on: DEFAULT_3D, src: 'models/room3d.js?v=981087ea' });
 })();
 
 </script>

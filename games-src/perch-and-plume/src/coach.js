@@ -33,24 +33,14 @@ function tutStart() {
   if (!UI.fast) aimShow();
   if (FG.on()) FG.open(1);
 }
+// the aim is written on the line, and the six ways to score are listed on the stage 1 card (stages.js): no labels float over the table
 function aimShow() {
-  clearTimeout(UI.pumpT); UI.busy = true; UI.need = 'pad'; UI.turnKey = G.turn; UI.score0 = 0; UI.cap = 'Most points after 4 rounds wins. Six ways:'; UI.capB = '<button type="button" class="btn pri" data-a="aimgo">Start</button>'; render(); aimTags();
-}
-function aimTags() {
-  $$('.aimtag').forEach(dropEl); if (UI.cap == null || !$('[data-a="aimgo"]')) return;
-  var ph = isPhone(), at = [['Birds: the yellow number', $('#hand .bird .vpb'), 1], ['Eggs in nests: 1 each', ph ? cellEl(1, 2) : $('#ebox'), 2], ['Stored food: 1 each', cellEl(0, 2), 5], ['Tucked cards: 1 each', cellEl(2, 2), 6]];
-  at.push(['Round goals', ph ? $('#tabs [data-t="goals"]') : $('#goals .gr'), 3], ['Your bonus card', $(ph ? '#pad .bon' : '#mine .bon'), 4]);
-  at.forEach(function (x) {
-    if (!seen(x[1])) return; var d = document.createElement('div'); d.className = 'aimtag'; d.innerHTML = '<i>' + x[2] + '</i>' + esc(x[0]); document.body.appendChild(d);
-    var r = x[1].getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight, small = r.width < 60;
-    d.style.left = Math.max(6, Math.min(innerWidth - w - 6, small ? r.left - 6 : r.left + r.width / 2 - w / 2)) + 'px'; d.style.top = (ph && x[2] === 3 ? r.top + r.height / 2 - h / 2 : ph && x[2] === 4 ? r.bottom - 6 : x[2] === 3 || x[2] === 4 || !ph && x[2] === 2 ? r.top - h - 2 : small ? r.top - 4 : r.top + r.height / 2 - h / 2) + 'px';   // the goals and the bonus card stay readable under their tags
-  });
+  clearTimeout(UI.pumpT); UI.busy = true; UI.need = 'pad'; UI.turnKey = G.turn; UI.score0 = 0; UI.cap = 'Most points after 4 rounds wins.'; UI.capB = '<button type="button" class="btn pri" data-a="aimgo">Start</button>'; render();
 }
 document.addEventListener('click', function (e) {
   if (!e.target.closest || !e.target.closest('[data-a="aimgo"]')) return;
-  $$('.aimtag').forEach(dropEl); UI.cap = null; UI.need = null; UI.busy = false; UI.tipsT = 0; render(); coachTurn(); pump();
+  UI.cap = null; UI.need = null; UI.busy = false; UI.tipsT = 0; render(); coachTurn(); pump();
 });
-addEventListener('resize', function () { if ($('.aimtag')) aimTags(); });
 // ---------------- when a thing matters for the first time
 // a new thing of an add-on box, the first time it is on the table before me (once ever, also outside the first game)
 var BOXTIPS = [

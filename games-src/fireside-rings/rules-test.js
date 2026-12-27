@@ -1,0 +1,109 @@
+// One test per rule: the table before, the shot, the table after. node rules-test.js [--table] (the table of measured shots). Rule numbers = rules-notes.md.
+const E = require('./engine.js'), A = require('./ai.js'), I = require('./input.js'), fs = require('fs'), path = require('path');
+const { B } = E, J = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'content', f), 'utf8'));
+let ok = 0; const bad = [], T = (name, f) => { try { const r = f(); if (r !== true) throw new Error('got ' + JSON.stringify(r)); ok++; } catch (e) { bad.push(name + ': ' + e.message); } };
+const near = (a, b, tol) => Math.abs(a - b) <= tol || [a, b], eq = (a, b) => JSON.stringify(a) === JSON.stringify(b) || a;
+const game = (discs, o = {}) => { const G = E.newGame(Object.assign({ seed: 1, lead: 0 }, o)); discs.forEach(([side, x, y]) => { G.discs.push({ id: G.nextId++, side, x, y }); const i = G.seats.findIndex((s, k) => s.side === side && G.left[k] === Math.max(...G.left.filter((_, q) => G.seats[q].side === side))); G.left[i]--; }); return G; };
+const S = (v, a = 0, dir = 0) => ({ a, dir, v }), types = R => R.events.map(e => e.type), slide = mm => A.slideV(mm), ev = (R, t) => R.events.find(e => e.type === t);
+const lastShot = (discs, twenties = [0, 0], o = {}, lead = 1) => { const G = game([], Object.assign({ lead }, o)); G.left = G.seats.map((_, i) => i === 0 ? 1 : 0); G.turn = 0; G.twenties = twenties; discs.forEach(([side, x, y]) => G.discs.push({ id: G.nextId++, side, x, y })); return G; };
+
+// ---- the table equals the engine ----
+T('C1 every measure equals content/board.json', () => J('board.json').parts.every(p => B[p.key] === (p.mm ?? p.value ?? p.count) && (!p.inch || Math.abs(p.inch * 25.4 - p.mm) < 1e-9)) || 'differs');
+T('C2 eight pegs on the inner circle, 22.5 degrees off the quadrant lines', () => E.PEG_XY.length === 8 && E.PEG_XY.every(([x, y]) => Math.abs(Math.hypot(x, y) - 101.6) < 1e-9 && Math.abs((((Math.atan2(y, x) * 180 / Math.PI - 45) % 45) + 45) % 45 - 22.5) < 1e-6));
+T('C3 every offered variant has rules, Play starts home', () => { const v = J('variants.json'); return v.play === 'home' && v.variants.filter(x => x.offered).every(x => E.newGame(x.change ? { change: x.change } : { rules: x.engine }).left.length === 2); });
+T('C4 discs: 12 a side, in pairs 6 each', () => eq([E.newGame().left, E.newGame({ players: 4 }).left], [[12, 12], [6, 6, 6, 6]]));
+T('C5 discs in the match rules: 8 each, in pairs 6 each, youth 6', () => eq([E.newGame({ rules: 'tour' }).left, E.newGame({ rules: 'tour', players: 4 }).left, E.newGame({ rules: 'youth' }).left], [[8, 8], [6, 6, 6, 6], [6, 6]]));
+
+// ---- set-up and turns ----
+T('R1 two players sit opposite, partners sit opposite', () => eq([E.newGame().seats, E.newGame({ players: 4 }).seats], [[{ side: 0, q: 0 }, { side: 1, q: 2 }], [{ side: 0, q: 0 }, { side: 1, q: 1 }, { side: 0, q: 2 }, { side: 1, q: 3 }]]));
+T('R2 the first leader is drawn by the seed, both happen', () => { const s = new Set(); for (let i = 0; i < 40; i++) s.add(E.newGame({ seed: i, players: 4 }).lead); return s.size === 4; });
+T('R3 play goes clockwise: bottom, left, top, right', () => { let G = E.newGame({ players: 4, lead: 0 }); const at = []; for (let i = 0; i < 5; i++) { const p = E.start(G, S(900)); at.push([Math.sign(Math.round(p.x)), Math.sign(Math.round(p.y))].join()); G = E.play(G, S(400)).G; } return eq(at, ['0,-1', '-1,0', '0,1', '1,0', '0,-1']); });
+T('R4 the shot disc stands on the start line, half of it in my quadrant', () => eq([E.check(E.newGame(), S(900, 45)), E.check(E.newGame(), S(900, 46)), E.check(E.newGame(), Object.assign(S(900), { r: 280 })), E.check(E.newGame(), Object.assign(S(900), { r: 320 }))], [null, 'not-my-quadrant', 'not-on-the-line', null]));
+T('R4b match rules: it may stick out as long as it touches my quadrant line', () => { const G = E.newGame({ rules: 'tour' }); return eq([E.check(G, S(900, 47.9)), E.check(G, S(900, 48.1))], [null, 'not-my-quadrant']); });
+T('R5 it may not stand on another disc, further back there is always room', () => { const G = game([[1, 0, -287]]); return eq([E.check(G, S(900)), E.check(G, Object.assign(S(900), { r: 320.8 }))], ['a-disc-is-in-the-way', null]); });
+T('R6 a force the hand does not have is refused', () => eq([E.check(E.newGame(), S(0)), E.check(E.newGame(), S(6000)), E.check(E.newGame(), S(NaN))], ['no-such-force', 'no-such-force', 'not-a-shot']));
+
+// ---- no rival disc on the board ----
+T('R7 a shot into the hole counts 20 and is set aside', () => { const R = E.play(E.newGame({ lead: 0 }), S(900)); return eq([R.G.discs.length, R.G.twenties, ev(R, 'twenty').why], [0, [1, 0], 'shot-in']); });
+T('R8 a shot that stops inside the inner circle stays', () => { const R = E.play(E.newGame({ lead: 0 }), S(slide(240))); return eq([R.G.discs.length, ev(R, 'foul')], [1, undefined]); });
+T('R9 touching the inner circle from outside is enough', () => { const R = E.play(E.newGame({ lead: 0 }), S(slide(304.8 - 101.6 - 14))); return eq([R.G.discs.length, E.ptsAt(R.G.discs[0].x, R.G.discs[0].y)], [1, 10]); });
+T('R10 stopping short of it: the disc goes into the ditch', () => { const R = E.play(E.newGame({ lead: 0 }), S(slide(150))); return eq([R.G.discs.length, R.G.ditch, ev(R, 'foul').why], [0, [1, 0], 'not-in-the-middle']); });
+T('R11 only own discs on the board: the same rule holds', () => eq(ev(E.play(game([[0, 60, 60]]), S(slide(150))), 'foul').why, 'not-in-the-middle'));
+const push = [[0, 0, -150]]; // my disc lies outside; the shot pushes it into the middle and stays behind
+T('R12a house rule: the shot disc itself must reach the middle; the pushed one stays', () => { const R = E.play(game(push), S(slide(230))); return eq([R.G.discs.map(d => d.id), ev(R, 'gone').disc], [[1], 2]); });
+T('R12b match rule: one pushed own disc in the middle saves the shot', () => { const R = E.play(game(push, { rules: 'tour' }), S(slide(230))); return eq([R.G.discs.length, ev(R, 'foul')], [2, undefined]); });
+T('R12c match rule: nobody reaches the middle, both leave', () => { const R = E.play(game([[0, 0, -240]], { rules: 'tour' }), S(slide(80))); return eq([R.G.discs.length, R.G.ditch], [0, [2, 0]]); });
+T('R12d match rule: an own disc knocked into the hole saves the shot', () => { const R = E.play(game([[0, 0, -60]], { rules: 'tour' }), S(Math.sqrt(slide(212.8) ** 2 + (450 / 0.925) ** 2))); return eq([R.G.twenties[0], ev(R, 'foul')], [1, undefined]); });
+T('R13 switched off, the disc may stop anywhere', () => eq(E.play(E.newGame({ lead: 0, change: { hide: 'off' } }), S(slide(150))).G.discs.length, 1));
+T('R14 strict: touching the circle is not enough', () => eq([E.play(E.newGame({ lead: 0, change: { hide: 'inside' } }), S(slide(189))).G.discs.length, E.play(E.newGame({ lead: 0, change: { hide: 'inside' } }), S(slide(250))).G.discs.length], [0, 1]));
+
+// ---- a rival disc on the board ----
+T('R15 missing every rival disc: my disc goes into the ditch', () => { const R = E.play(game([[1, 150, 60]]), S(slide(240))); return eq([R.G.discs.map(d => d.side), R.G.ditch, ev(R, 'foul').why], [[1], [1, 0], 'no-rival-hit']); });
+T('R16 missing, but own discs moved: they go too', () => { const R = E.play(game([[1, 150, 60], [0, 0, -150], [0, -150, 0]]), S(slide(230))); return eq([R.G.discs.map(d => d.id), R.G.ditch], [[1, 3], [2, 0]]); });
+T('R17 missing with a shot into the hole: no 20', () => { const R = E.play(game([[1, 150, 60]]), S(900)); return eq([R.G.twenties, R.G.ditch], [[0, 0], [1, 0]]); });
+T('R17b missing the rival, but an own disc falls into the hole: no 20, both leave', () => { const R = E.play(game([[1, 150, 60], [0, 0, -60]]), S(Math.sqrt(slide(212.8) ** 2 + (450 / 0.925) ** 2))); return eq([R.events.some(e => e.type === 'sunk'), R.G.twenties, R.G.ditch], [true, [0, 0], [2, 0]]); });
+T('R18 a direct hit is a good shot and my disc stays wherever it stops', () => { const R = E.play(game([[1, 0, -150]]), S(slide(150))); return eq([R.G.discs.length, ev(R, 'foul')], [2, undefined]); });
+T('R19 a hit by way of my own disc is good', () => { const R = E.play(game([[1, 0, -80], [0, 0, -150]]), S(1500)); return eq([ev(R, 'foul'), R.events.some(e => e.type === 'knock' && e.b + e.a === 3)], [undefined, true]); });
+T('R20 a hit off a peg is good', () => { const G = game([[1, 73, -127]]); for (let d = -30; d < 30; d += 0.25) { const R = E.play(G, S(2200, -25, d)), t = types(R), p = t.indexOf('peg'), k = t.indexOf('knock'); if (p > 0 && k > p && !t.includes('foul')) return true; } return false; });
+T('R21 a rival disc I knock into the hole counts 20 for its owner', () => { const R = E.play(game([[1, 0, -60]]), S(Math.sqrt(slide(212.8) ** 2 + (450 / 0.925) ** 2))); return eq([R.G.twenties, ev(R, 'twenty').why], [[0, 1], 'knocked-in']); });
+T('R22 my own disc knocked in by a good shot counts 20 for me', () => { const G = game([[1, 0, -150], [0, 0, -60]]); for (let v = 900; v < 3000; v += 10) if (eq(E.play(G, S(v)).G.twenties, [1, 0]) === true) return true; return false; });
+T('R23 without the duty to hit, a miss stays', () => eq(E.play(game([[1, 150, 60]], { change: { must: false } }), S(slide(150))).G.discs.length, 2));
+
+// ---- edge, start line, ditch ----
+T('R24 over the edge = into the ditch, also for the rival disc I hit', () => { const R = E.play(game([[1, 0, 260]]), S(3000)); return eq([R.G.ditch[1], ev(R, 'edge') != null], [1, true]); });
+T('R25 a disc that stops on the start line goes into the ditch', () => { const G = game([[1, 0, -258]]), R = E.play(G, S(slide(20))); return eq(R.events.filter(e => e.type === 'gone').map(e => [e.disc, e.why]), [[2, 'on-the-start-line']]); });
+T('R26 a disc that crosses the start line and comes back without touching wall or ditch stays in play', () => { // two moving discs meet outside the line, the inner one is sent home
+  const sim = E.createSim([{ id: 1, side: 0, x: 0, y: 287, vx: 0, vy: 900 }, { id: 2, side: 1, x: 0, y: 324, vx: 0, vy: -900 }]); let far = 0; while (sim.moving) { sim.step(); far = Math.max(far, sim.b[0].y); } const p = sim.b[0]; return far + B.DISC > B.START && p.st === 'on' && !p.dead && E.ptsAt(p.x, p.y) > 0 && !sim.events.some(e => e.type === 'edge' && e.a === 1) || [far, p]; });
+T('R27 a disc that springs back from the wall is out, what it moved stays moved, and that is no hit', () => {
+  const G = game([[1, 90, 230], [1, 200, 170], [1, -120, 215]]);
+  for (let d = -25; d < 25; d += 0.5) { const r = E.resolve(G, S(5000, 0, d)), t = r.events.map(e => e.type), b = t.indexOf('back'); if (b > 0 && t.indexOf('knock') > b && r.gone.some(g => g.id === r.id && g.why === 'came-back-from-the-ditch')) return eq([r.foul, r.discs.length < 3 || r.discs.some((p, i) => p.x !== G.discs[i].x)], ['no-rival-hit', true]); } return 'never came back'; });
+T('R27b a 20 made by a disc on its way back from the wall counts for its owner', () => { const G = game([[1, 6.4, 0]], { change: { must: false } }); for (let d = -30; d < 30; d += 0.05) for (const v of [4500, 4750, 5000]) { const r = E.resolve(G, S(v, 20, d)), b = r.events.findIndex(e => e.type === 'back' && e.a === 2), k = r.events.findIndex(e => e.type === 'knock'), s = r.events.findIndex(e => e.type === 'sunk' && e.a === 1); if (b >= 0 && k > b && s > k) return eq([r.twenties, r.gone.map(g => g.id)], [[0, 1], [2]]); } return 'never'; });
+T('R28 discs in the ditch touch nothing', () => { const s = E.createSim([{ id: 1, side: 0, x: 0, y: 300, vx: 0, vy: 1500 }, { id: 2, side: 1, x: 40, y: 290 }]); E.run(s); return s.b[0].st === 'out' && s.b[1].x === 40; });
+
+// ---- the hole ----
+T('R29 only a disc flat in the hole is a 20: leaning on the rim it is a 15 and stays', () => { const s = E.run(E.createSim([{ id: 1, side: 0, x: 6.5, y: 0 }])); return eq([s.b[0].st, E.ptsAt(6.5, 0), E.play(game([[1, 6.5, 0], [0, 0, 150]]), S(slide(290.3))).G.discs.length], ['on', 15, 3]); });
+T('R30 a leaning disc can be knocked in', () => { const G = game([[1, 0, -6.5]]); for (let v = 850; v < 1500; v += 10) if (E.play(G, S(v)).G.twenties[1]) return true; return false; });
+T('R31 too fast flies over the hole, slow enough drops', () => eq([800, 850, 900, 950, 1000, 1500].map(v => E.resolve(E.newGame({ lead: 0 }), S(v)).twenties[0]), [0, 1, 1, 1, 0, 0]));
+T('R32 a disc in the hole stops the next one until the shot is over', () => { const s = E.createSim([{ id: 1, side: 0, x: 0, y: 0 }, { id: 2, side: 0, x: 0, y: -150, vx: 0, vy: 700 }]); E.run(s); return eq([s.b[0].st, s.b[1].st, Math.hypot(s.b[1].x, s.b[1].y) >= 31.9], ['sunk', 'on', true]); });
+
+// ---- counting ----
+T('R33 15, 10, 5 by circle', () => eq([[0, 50], [0, 150], [0, 250]].map(p => E.ptsAt(...p)), [15, 10, 5]));
+T('R34 on a line the lower number counts', () => eq([[0, 86], [0, 101.6], [0, 117], [0, 188], [0, 203.2], [0, 288.5]].map(p => E.ptsAt(...p)), [10, 10, 10, 5, 5, 0]));
+T('R35 the better side scores the difference', () => { const R = E.play(lastShot([[1, 150, 0], [1, -150, 0]], [2, 1]), S(slide(150), -20)); return eq([ev(R, 'round').count, R.G.score], [[40, 40], [0, 0]]); });
+T('R35b an example of the rule sheet: 60 against 35 gives 25', () => { const G = lastShot([[1, 60, 0], [0, 50, 150], [0, -50, 150]], [2, 1]); const R = E.play(G, S(slide(60))); return eq([ev(R, 'round').count, R.G.score, R.G.round], [[60, 35], [25, 0], 2]); });
+T('R36 match rules: 2 points for the round, 1 each when level', () => eq([E.play(lastShot([[1, 60, 0]], [2, 1], { rules: 'tour' }), S(slide(60))).G.score, E.play(lastShot([[1, 150, 0]], [1, 1], { rules: 'tour' }), S(slide(60))).G.score, E.play(lastShot([[1, 150, 0], [0, -150, 0]], [1, 1], { rules: 'tour' }), S(slide(60))).G.score], [[2, 0], [0, 2], [1, 1]]));
+T('R37 the next round is led by the one to the left of the last leader', () => { const a = E.play(lastShot([], [1, 0], {}, 1), S(900)).G, b = E.play(lastShot([], [1, 0], { players: 4 }, 1), S(900)).G; return eq([a.lead, a.turn, b.lead, b.turn, b.left], [0, 0, 2, 2, [6, 6, 6, 6]]); });
+T('R38 first to 100 wins, 99 plays on', () => { const f = s => { const G = lastShot([], [0, 0]); G.score = [s, 95]; return E.play(G, S(900)).G; }; const w = f(80), n = f(75); return eq([w.over, w.winner, n.over, n.score[0]], [true, 0, false, 95]); });
+T('R39 match: 4 rounds; level after 4 a 5th is played', () => { const f = s => { const G = lastShot([], [0, 0], { rules: 'tour' }); G.round = 4; G.score = s; return E.play(G, S(900)).G; }; const w = f([4, 2]), l = f([2, 4]); return eq([w.over, w.winner, l.over, l.round], [true, 0, false, 5]); });
+T('R40 race: first to 9', () => { const G = lastShot([], [0, 0], { rules: 'race' }); G.score = [7, 7]; const R = E.play(G, S(900)).G; return eq([R.over, R.winner], [true, 0]); });
+T('R41 after the end nothing can be played', () => { const G = lastShot([], [0, 0]); G.score = [99, 0]; return eq(E.check(E.play(G, S(900)).G, S(900)), 'game-over'); });
+T('R42 every event names who; every loss names why', () => { let G = E.newGame({ seed: 9 }), r = E.rng(4), good = true; for (let i = 0; i < 24; i++) { const R = E.play(G, E.randomShot(G, r)); G = R.G; for (const e of R.events) if (['shot', 'foul', 'gone', 'twenty'].includes(e.type) && (e.seat == null || (e.type !== 'shot' && !e.why))) good = false; } return good; });
+T('R43 play leaves the old table as it was', () => { const G = game([[1, 0, -150]]), before = JSON.stringify(G); E.play(G, S(2000)); return JSON.stringify(G) === before; });
+
+// ---- physics against the real board ----
+T('P1 same table, same shot, same result, stepped or at once', () => { const G = game([[1, 20, -60], [0, 40, 60], [1, -90, 20]]), s = S(2700, 7, 1); const a = E.resolve(G, s), b = E.resolve(G, s); const sim = E.createSim(G.discs, Object.assign({ id: G.nextId, side: 0 }, E.start(G, s))); while (sim.moving) sim.step(); return JSON.stringify(a) === JSON.stringify(b) && a.discs.every(d => { const p = sim.b.find(q => q.id === d.id); return Math.abs(p.x - d.x) < 1e-3 && Math.abs(p.y - d.y) < 1e-3; }); });
+T('P2 half the step gives the same table within 1 mm', () => { const G = game([[1, 10, -150], [0, 60, 100]]), s = S(1800, 3), a = E.resolve(G, s), dt = B.DT; B.DT = dt / 2; let b; try { b = E.resolve(G, s); } finally { B.DT = dt; } return a.discs.length === b.discs.length && a.discs.every((d, i) => Math.hypot(d.x - b.discs[i].x, d.y - b.discs[i].y) < 1) || [a.discs, b.discs]; });
+T('P3 distance grows with the square of the speed', () => { const f = v => { const s = E.run(E.createSim([{ id: 1, side: 0, x: -200, y: 130, vx: v, vy: 0 }])); return s.b[0].x + 200; }; return near(f(800) / f(400), 4, 0.02); });
+const knockOf = (v, aim) => { const s = Math.sin(aim * Math.PI / 180), q = E.createSim([{ id: 1, side: 1, x: 150, y: 0 }, { id: 2, side: 0, x: 150 - 32 * s, y: -34, vx: 0, vy: v }]); while (!q.touch.length) q.step(); const [t, m] = q.b, c = Math.abs(Math.atan2(t.vx * m.vy - t.vy * m.vx, t.vx * m.vx + t.vy * m.vy)) * 180 / Math.PI, rest = (m.vx ** 2 + m.vy ** 2) / (2 * B.MU * B.G); return { carom: c, follow: rest }; };
+T('P4 film: thin hits part at about 85 degrees', () => near(knockOf(1500, 50).carom, 86, 2));
+T('P5 film: the angle closes slowly to 20 degrees of aim, quickly below 10', () => { const c = [50, 20, 10, 5].map(a => knockOf(1500, a).carom); return c[0] - c[1] < 12 && c[1] - c[3] > 25 && c[2] < c[1] || c; });
+T('P6 film: slow and full stops dead, fast follows half a disc or more', () => { const a = knockOf(800, 0).follow, b = knockOf(3000, 0).follow; return a < 2 && b > 16 && b < 40 || [a, b]; });
+T('P7 a knock never makes speed', () => { const r = E.rng(8); for (let i = 0; i < 300; i++) { const s = E.createSim([{ id: 1, side: 0, x: 0, y: 150 }, { id: 2, side: 1, x: 31 * (r() * 2 - 1), y: 110, vx: 0, vy: 1000 + 3000 * r() }]); let e = Infinity; while (s.moving) { s.step(); const n = s.b.reduce((q, p) => q + p.vx * p.vx + p.vy * p.vy, 0); if (n > e * 1.0001 + 400) return [i, n, e]; e = n; } } return true; });
+
+// ---- the finger and the rivals ----
+T('I1 drag straight back = straight ahead, from every seat', () => [0, 1, 2, 3].every(k => { const G = E.newGame({ players: 4, lead: k }), p = E.start(G, S(900, 0)), s = I.dragBack(G, 0, p, { x: p.x * 1.3, y: p.y * 1.3 }); return Math.abs(s.dir) < 1e-6 && s.v > 300 && s.v < 5000; }));
+T('I2 drag back to the left = the disc goes right; too short = nothing', () => { const G = E.newGame({ lead: 0 }); return I.dragBack(G, 0, { x: 0, y: -305 }, { x: -20, y: -380 }).dir > 5 && I.dragBack(G, 0, { x: 0, y: -305 }, { x: 2, y: -310 }) === null; });
+T('I3 a flick gives direction and force; backwards or standing still gives none', () => { const G = E.newGame({ lead: 0 }), f = (dx, dy) => I.flick(G, 0, [0, 20, 40].map(t => ({ x: dx * t, y: -305 + dy * t, t }))); const s = f(0, 1); return Math.abs(s.dir) < 1e-6 && Math.abs(s.v - 1000) < 1 && f(0, -1) === null && f(0, 0) === null; });
+T('I4 the disc slides on my part of the line only', () => { const G = E.newGame({ players: 4, lead: 1 }); return eq([I.place(G, { x: -300, y: 0 }), I.place(G, { x: 0, y: 300 }), I.place(G, { x: -1, y: -300 })].map(Math.round), [0, -45, 45]) === true || eq([I.place(G, { x: -300, y: 0 }), I.place(G, { x: 0, y: 300 }), I.place(G, { x: -1, y: -300 })].map(Math.round), [0, 45, -45]); });
+T('I5 the aim line has one length, whatever the force', () => { const G = E.newGame({ lead: 0 }), l = v => { const p = I.preview(G, S(v, 10, 5)); return Math.hypot(p.x2 - p.x1, p.y2 - p.y1); }; return near(l(400), 90, 0.01) === true && l(400) === l(4000); });
+T('A1 the rival repeats itself for one seed and names its plan', () => { const G = game([[1, 40, -60], [0, 0, 60]]), a = A.move(G, 'normal'), b = A.move(G, 'normal'); return JSON.stringify(a) === JSON.stringify(b) && ['take-out', 'off-a-peg', 'hide'].includes(a.meant.plan) && a.meant.target === 1; });
+T('A2 with a free board it goes for the hole', () => ['easy', 'normal', 'hard'].every(l => A.move(E.newGame({ seed: 3 }), l).meant.plan === 'hole'));
+T('A3 every level plays only allowed shots, also from a full board', () => { const r = E.rng(2); for (const l of ['easy', 'normal', 'hard']) for (let i = 0; i < 12; i++) { const G = game([]); for (let k = 0; k < 60 && G.discs.length < 14; k++) { const x = 560 * r() - 280, y = 560 * r() - 280; if (E.ptsAt(x, y) && Math.hypot(x, y) > 20 && !E.PEG_XY.some(p => Math.hypot(p[0] - x, p[1] - y) < 21) && G.discs.every(d => Math.hypot(d.x - x, d.y - y) > 33)) G.discs.push({ id: G.nextId++, side: k % 2, x, y }); } const m = A.move(G, l); if (E.check(G, m.shot)) return [l, i, E.check(G, m.shot)]; } return true; });
+
+if (process.argv.includes('--table')) {
+  console.log('| Speed at the finger | free slide | time to the hole | what a straight shot from the middle of the line does |\n|---|---|---|---|');
+  for (const v of [400, 600, 700, 800, 840, 900, 960, 1000, 1100, 1300, 2000, 3000, 5000]) { const G = E.newGame({ lead: 0, change: { hide: 'off' } }); let hit = 0; const r = E.resolve(G, S(v), s => { if (!hit && s.b[0].y > -B.TIP) hit = s.t; }), d = r.discs[0], stop = v * v / (2 * B.MU * B.G); console.log(`| ${(v / 1000).toFixed(2)} m/s | ${Math.round(stop / 10)} cm | ${hit ? hit.toFixed(2) + ' s' : '-'} | ${r.twenties[0] ? 'drops into the hole' : d ? 'stops ' + Math.abs(Math.round(d.y / 10)) + ' cm ' + (d.y < 0 ? 'before' : 'behind') + ' the hole: ' + E.ptsAt(d.x, d.y) : r.gone[0].why.replace(/-/g, ' ')} |`); }
+  console.log('\n| Knock at 1.5 m/s: aim off full | angle between the two | knock at full: speed | follow |\n|---|---|---|---|');
+  const sp = [600, 1000, 2000, 3000, 4000]; [0, 5, 10, 20, 50].forEach((a, i) => console.log(`| ${a} degrees | ${a ? Math.round(knockOf(1500, a).carom) + ' degrees' : '-'} | ${sp[i] / 1000} m/s | ${Math.round(knockOf(sp[i], 0).follow)} mm |`));
+}
+console.log(bad.length ? `RULES FAIL ${bad.length} of ${ok + bad.length}\n` + bad.join('\n') : `RULES PASS ${ok} tests`); process.exit(bad.length ? 1 : 0);

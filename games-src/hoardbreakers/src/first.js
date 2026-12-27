@@ -19,11 +19,13 @@ F.RULES = [
   { id: 'aim', if: function (G) { return my(G) && !G.act.mv && !G.act.atk; }, t: 'Find the bell, beat Chief Skrit. First the viper: touch a space.', at: '#goal' },
   { id: 'hit', if: function (G, u) { return u.tgt; }, t: 'The die plus the number on my card must reach its armour.', at: '#die' },
   { id: 'two', if: function (G) { return my(G) && G.act.mv === 1 && !G.act.atk && E.legal(G).some(function (m) { return m.tg; }); }, t: 'Walk and strike, in any order. Touch the lit monster.', at: '.fig.tgt' },
+  { id: 'xp', if: function (G) { return my(G) && G.xp.length > 0; }, t: 'Beaten monsters are experience: it buys off bad cards.', at: '#pXp' },
   { id: 'edge', if: function (G) { return my(G) && (G.tut.stage > 1 || E.canTile(G).length > 0); }, t: 'Green spaces lie at an open edge. End there: new tile.', at: '#pTiles' },
   { id: 'enc', if: function (G) { return my(G) && G.act.mv + G.act.atk > 0 && !E.canTile(G).length; }, t: 'No new tile this turn? Then an encounter card comes.', at: '#pEnc' },
   { id: 'mine', if: function (G) { return my(G) && G.heroes[0].cards.length > 0; }, t: 'Its card lies with you: it acts after each of your moves.', at: '#foes' },
   { id: 'once', if: function (G) { return my(G) && G.tut.stage > 1; }, t: 'A card marked "once" works once in the whole adventure.', at: '.card .once' },
-  { id: 'surge', if: function (G) { return my(G) && G.heroes.some(function (h) { return h.hp <= 3; }); }, t: 'At 0 a hero needs a surge. None left: all is lost.', at: '#pSurge' }
+  { id: 'waits', if: function (G) { return my(G) && E.deck(G.heroes[0]).some(function (k) { var p = D.POW[k]; return !p.atk && !p.sure && p.when && p.when !== 'hero'; }); }, t: 'A card that says waits is played when its moment comes.', at: '.card .wt' },
+  { id: 'surge', if: function (G) { return my(G) && G.heroes.some(function (h) { return h.hp < E.maxhp(h); }); }, t: 'At 0 a hero needs a surge. None left: all is lost.', at: '#pSurge' }
 ];
 F.rule = function (G, u) { var t = G.tut; if (!t) return null; var now = F.RULES.filter(function (q) { return t.said[q.id] === G.turn; }), L = F.RULES.filter(function (q) { return (!t.said[q.id] && now.length < 2 || t.said[q.id] === G.turn) && q.if(G, u); }), r = L.filter(function (q) { return !t.said[q.id]; })[0] || L[L.length - 1]; if (r) t.said[r.id] = G.turn; return r; };
 if (N) module.exports = F; else root.HBF = F;
