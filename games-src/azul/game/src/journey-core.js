@@ -2,12 +2,7 @@
 (function(root){'use strict';
 const PAY=5,LEVELS=['easy','medium','hard'],WHOLE=230;
 const OLD_PRICE={steady:300,eye:400,purse:350,patience:450,distract:500,steady2:1600,sun:2000,cool:1800,purse2:2200,eye2:2400,slot4:2600,ward:4500,seal:5000,master:6000,purse3:6500,fog:7500,slot5:8000,grand:8000,iron:12500,oracle:14000,ward2:15000,slot6:18000,sunfire:24000,deepfog:30000,twinsun:32000,crown:34000,masterwork:40000};
-const COLOURS=['blue','yellow','red','black','snow'];
-const DECIDE=['rounds','endrows','endcol'];
-const GRAY_TEXT='The wall is unmarked. You choose the place, but no colour twice in a row or column.';
-const GLASS_TEXT={x2:'Glass doubling: tiles on the ×2 spaces score double.',bonus:'Glass bonus: printed spaces take only their own colour.'};
-const KILN_TEXT={odd:'Odd kilns: one kiln keeps its tiles, one shares them.',gold:'Gold kilns: the kilns hold special kinds.',mix:'Mixed kiln: one kiln gives one tile of each colour.',big:'Big kiln: six tiles, and it opens last.'};
-const PRISM_TEXT='Prism tiles join the sack. A prism fits any rack.';
+const GONE_TOOLS=['tongs','glove','sponge','plumb','wheel','apron'];
 const LOOK_KINDS=['tile','board','table'];
 let D=null,ITEM=null;
 const r2=x=>Math.round(x*100)/100;
@@ -44,7 +39,7 @@ function load(s){const f=fresh();let o;
   if(isObj(o.done))for(const k of Object.keys(o.done)){const i=Number(k),e=o.done[k];
     if(Number.isInteger(i)&&i>=0&&i<n&&isObj(e)){const w=Number.isInteger(e.w)&&e.w>=-1&&e.w<=2?e.w:-1;
       f.done[i]={w,n:nat(e.n),br:nat(e.br)};if(e.old)f.done[i].old=1}}
-  if(isObj(o.own))for(const id of Object.keys(o.own))if(itemOf(id)&&o.own[id])f.own[id]=1;
+  if(isObj(o.own))for(const id of Object.keys(o.own))if(itemOf(id)&&o.own[id])f.own[id]=1;else if(GONE_TOOLS.includes(id)&&o.own[id])f.coins+=8;   // tools are gone: an old save gets their price back
   if(typeof o.tool==='string'&&isTool(o.tool)&&f.own[o.tool])f.tool=o.tool;
   if(isObj(o.look))for(const kind of LOOK_KINDS){const id=o.look[kind];const it=itemOf(id);
     if(it&&it.kind===kind&&f.own[id])f.look[kind]=id}
@@ -100,39 +95,6 @@ function convert(quest,story){need();const q=isObj(quest)?quest:{};
   const st=fresh();
   for(let i=0;i<stops;i++)st.done[i]={w:0,n:1,br:0,old:1};
   st.coins=coins;st.conv={stops,coins};return st}
-// ---- orders and stop surprises
-function drawOrders(rnd,n){const d=need();const pool=d.orders.slice();const out=[];let colour=false;
-  while(out.length<n&&pool.length){const o=pool.splice(pick(rnd,pool.length),1)[0];
-    const c=COLOURS.includes(o.id);if(c&&colour)continue;if(c)colour=true;out.push(o)}
-  return out}
-function okSet(rs){const keys=[];for(const s of rs)for(const k of Object.keys(s.rule))keys.push(k);
-  if(new Set(keys).size!==keys.length)return false;
-  if(keys.filter(k=>DECIDE.includes(k)).length>1)return false;
-  if(keys.includes('lone')&&keys.includes('clean'))return false;
-  return true}
-function take(rnd,arr,k){const pool=arr.slice();const out=[];while(out.length<k&&pool.length)out.push(pool.splice(pick(rnd,pool.length),1)[0]);return out}
-function pickRules(rnd,stops){const k=rnd(2)===1?2:1;
-  for(let t=0;t<40;t++){const got=take(rnd,stops,k);if(got.length===k&&okSet(got))return got}
-  return [stops[pick(rnd,stops.length)]]}
-// mine (optional): the player's extras. Then prism and kilns come from it, and the wall is drawn from painted, unmarked, glass x2, glass bonus
-function surprise(rnd,mine){const d=need();
-  const r=rnd(6);const np=r<3?2:r<5?3:4;
-  const cands=Object.keys(d.cast).filter(k=>k!=='guide');
-  const rivals=take(rnd,cands,np-1);
-  const ruleStops=d.stops.filter(s=>isObj(s.rule));
-  const chosen=pickRules(rnd,ruleStops);
-  const rule=Object.assign({},...chosen.map(s=>JSON.parse(JSON.stringify(s.rule))));
-  const text=chosen.map(s=>s.neu).filter(Boolean);
-  if(!mine){const gray=rnd(3)===0,prism=rnd(4)===0;
-    if(gray)text.push(GRAY_TEXT);if(prism)text.push(PRISM_TEXT);
-    return {np,rivals,rule,ex:{gray,prism},text}}
-  const w=['painted','unmarked','x2','bonus'][rnd(4)];
-  const ex={gray:w==='unmarked'||w==='x2'||w==='bonus',prism:!!mine.prism};
-  if(w==='x2'||w==='bonus')ex.glass=w;
-  if(mine.kilns&&KILN_TEXT[mine.kilns])ex.kilns=mine.kilns;
-  if(w==='unmarked')text.push(GRAY_TEXT);if(w==='x2'||w==='bonus')text.push(GLASS_TEXT[w]);
-  if(ex.prism)text.push(PRISM_TEXT);if(ex.kilns)text.push(KILN_TEXT[ex.kilns]);
-  return {np,rivals,rule,ex,text}}
 // ---- records
 function record(st,g){const R=st.rec;const first=Object.keys(R.riv).length===0;const won=!!g.won;const out=[];
   if(!first){
@@ -146,7 +108,7 @@ function record(st,g){const R=st.rec;const first=Object.keys(R.riv).length===0;c
   for(const id of g.rivals||[]){const e=R.riv[id]||(R.riv[id]=[0,0]);if(won)e[0]++;else e[1]++}
   return out}
 const SGJ={PAY,LEVELS,WHOLE,OLD_PRICE,init,skill,setup,fresh,save,load,finish:endStop,shards,open,next,wins,count,
-  buy,refund,wear,ending,convert,drawOrders,surprise,record};
+  buy,refund,wear,ending,convert,record};
 if(typeof module!=='undefined'&&module.exports)module.exports=SGJ;
 else{root.SGJ=SGJ;if(root.JOURNEY)SGJ.init(root.JOURNEY)}
 })(typeof window!=='undefined'?window:this);

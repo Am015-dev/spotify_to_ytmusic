@@ -65,7 +65,7 @@
  "items":[
   {"what": "Rack of glasses, 2 parts, first side: 15 13 11 9 7 6 5 5 4 4 3 3 2", "published": 13, "ours": 13, "state": "in", "source": "PHOTO, LIST"},
   {"what": "A second droplet for each maker (from the base box)", "published": 4, "ours": 4, "state": "in", "source": "LIST"},
-  {"what": "Second side of the rack, start 12", "published": 13, "ours": 0, "state": "not public", "source": "LIST", "note": "only the 12 is known; searched 23 Dec: rules pages of two shops and one player, encyclopedia, shop photo (shows the first side only), three review sites, two catalogues (refuse automatic reading)"}],
+  {"what": "Second side of the rack: 12 10 9 8 7 6 5 5 4 4 3 3 2, points bought while shopping", "published": 13, "ours": 13, "state": "in", "source": "PHOTO"}],
  "rules":[
   {"rule": "A droplet step moves the droplet in the pot", "change": "or a second droplet of yours one glass to the right on the shared rack", "kind": "adds", "state": "in", "test": "x1-test.js: a droplet step goes / several steps / 2 rubies / the last glass", "source": "LIST"},
   {"rule": "Pots may be used on either side", "change": "only with the front side of the pots: the test tubes and the rack use the same second droplet", "kind": "exception", "state": "in", "test": "x1-test.js: never together with the test tubes", "source": "LIST"},
@@ -131,7 +131,7 @@
   {"what": "Teal chips", "published": 30, "ours": 30, "state": "in", "source": "BOOK"},
   {"what": "White chips: 25 x 1, 10 x 2, 5 x 3", "published": 40, "ours": 0, "state": "ours", "source": "BOOK", "note": "the book: they only replace worn chips; nothing wears out here"},
   {"what": "Fortune cards readable in public pictures", "published": 11, "ours": 11, "state": "in", "source": "PHOTO"},
-  {"what": "Fortune cards with a text that is not public", "published": 9, "ours": 0, "state": "not public", "source": "FORUM", "note": "their texts are hidden in every picture; searched 23 Dec: rule book, rules sites, 15 review sites in English, German and French with their photos, two shops, card compendium"}],
+  {"what": "Fortune cards read from photos (content/x3.json)", "published": 9, "ours": 9, "state": "in", "source": "PHOTO"}],
  "rules":[
   {"rule": "Set-up", "change": "3 of 8 patients are drawn; each player picks one of them (the same one is allowed) and lays its essence card on the board", "kind": "adds", "state": "in", "test": "x3-test.js: set-up: 3 of 8 patients", "source": "BOOK"},
   {"rule": "Fortune deck of 24", "change": "20 more cards; those with a hat only with x2, those with a flask only with x3, the others also with the base game alone", "kind": "adds", "state": "in", "test": "x3-test.js: fortune deck: the readable / card The Last Drop to card Strong Drop", "source": "BOOK", "note": "the rule for the marks works; the cards themselves are counted above"},

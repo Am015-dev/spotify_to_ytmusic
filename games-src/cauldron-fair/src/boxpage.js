@@ -12,12 +12,12 @@ const BXP = (() => {
       g('t', 'Test-tube rewards', D.TUBES.map((r, i) => r && 't:' + i).filter(Boolean), { extra: 1, note: 'The back of the pots: an empty glass, then these 12 prizes.' }),
       g('d', 'Bonus die faces', [...new Set(D.DIE)].map(f => 'd:' + f), { extra: 1, note: 'The die has 6 faces. Only 5 of them are known from public sources, so the 1-point face is there twice here.' }),
       g('m', 'The four makers', D.CHARS.slice(0, 4).map((c, i) => 'm:' + i), { extra: 1 })],
-    x1: () => [g('r', 'Glasses, first side', D.RACK.map((v, i) => 'r:' + i), { note: 'Only the start number (12) of the second side is public, so its 13 glasses are missing.' })],
+    x1: () => [g('r', 'Glasses, first side: points at the end', D.RACK.map((v, i) => 'r:' + i)), g('r2', 'Glasses, second side: buy points while shopping', D.RACK2.map((v, i) => 'q:' + i))],
     x2: () => [g('c', 'Chips', chips('x2', X2.supply)), g('b', 'Ingredient book pages', books(['O'], 1, 1).concat(books(['G', 'B', 'R', 'Y', 'P', 'K'], 5, 6), books(['T'], 1, 2))),
       g('a', 'Aunt cards', [].concat(...AK.map(k => Object.keys(X2.aunts[k]).map(n => 'a:' + k + ':' + n)))),
       g('n', 'Pennies', AK.map(k => 'n:' + k), { extra: 1 }), g('m', 'The fifth maker', ['m:4'], { extra: 1 })],
     x3: () => [g('c', 'Chips', chips('x3', X3.supply)), g('b', 'Ingredient book pages', books(['T'], 3, 6)), g('p', 'Patients and their glasses', X3.patients.map(x => 'p:' + x.id)),
-      g('f', 'Fortune cards', X3.fortune.map(c => 's:' + c.id), { note: 'The box has 20. The text of 9 is not shown in any public picture, so those 9 are missing.' })]
+      g('f', 'Fortune cards', X3.fortune.map(c => 's:' + c.id))]
   };
   const dot = t => t.replace(/\.?$/, '.'), tidy = t => t.charAt(0).toUpperCase() + t.slice(1);
   const chip = (c, v) => KIT.chipSVG(c, v, { size: SIZE });
@@ -42,6 +42,7 @@ const BXP = (() => {
     if (t === 't') { const r = D.TUBES[+a], col = r.match(/^([BKRPY])(\d)$/); return { n: 'Glass ' + a, ty: 'Test-tube reward', face: col ? chip(col[1], +col[2]) : KIT.icon(r === 'ruby' ? 'ruby' : 'vp', SIZE), x: col ? 'You get a ' + D.COLORS[col[1]].name + ' ' + col[2] + '.' : r === 'ruby' ? 'You get 1 ruby.' : 'You get ' + r.slice(2) + (r === 'vp1' ? ' point.' : ' points.') }; }
     if (t === 'd') return { n: tidy(D.DIE_TEXT[a]), ty: 'Bonus die face', face: KIT.icon('die', SIZE, a), x: 'On ' + D.DIE.filter(f => f === a).length + ' of the 6 faces. You get ' + D.DIE_TEXT[a] + '.' };
     if (t === 'r') { const i = +a; return { n: 'Glass ' + D.RACK[i], ty: 'Exchange Rack, glass ' + (i + 1) + ' of 13', face: glass(D.RACK[i]), x: 'End here: add the numbers of all your chips, divide by ' + D.RACK[i] + ', and score that many points, rounded down.' }; }
+    if (t === 'q') { const i = +a; return { n: 'Glass ' + D.RACK2[i], ty: 'Exchange Rack, second side, glass ' + (i + 1) + ' of 13', face: glass(D.RACK2[i]), x: 'While you shop, buy points: each one costs ' + D.RACK2[i] + ' coins.' }; }
     const c = D.CHARS[+a]; return { n: c.name, ty: c.title, face: avHTML(+a, SIZE), x: c.story, foot: [c.like] };
   }
   const box = (b, n, d, k, book, what, o) => Object.assign({ b, n, d, k, book, what, groups: () => GR[b]() }, o || {});
@@ -51,6 +52,6 @@ const BXP = (() => {
     box('x3', 'Night Distillers', 'Patients, essence, four Moonbell pages and new fortune cards.', ['still'], 33, 'chips, pages and cards', { p: 'Five distilling boards and markers, and 8 patient tokens. The 40 extra white chips only replace worn ones, so they are left out.' }),
     box('x1', 'Exchange Rack', 'A shared rack that turns your chips into points. Not with the test tubes.', ['rack'], 26, 'glasses', { p: 'Each maker puts a second droplet from the base box on the rack.' })
   ];
-  return GXBOX({ boxes: B, card, open: '[data-bx-open]', get: k => !!optObj()[k], put: (k, v) => ({ aunts: setAunts, still: setStill, rack: setRack })[k](optObj(), v ? 1 : 0), save: savePrefs,
+  return GXBOX({ boxes: B, card, open: '[data-bx-open]', get: k => !!optObj()[k], put: (k, v) => ({ aunts: setAunts, still: setStill, rack: setRack })[k](optObj(), v ? (k === 'rack' && optObj().rack) || 1 : 0), save: savePrefs,
     title: () => !$('#start').hidden, render: () => { if (!$('#start').hidden) renderStart(); }, play: () => newGame('vs', optObj()) });
 })();

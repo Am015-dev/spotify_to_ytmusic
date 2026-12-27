@@ -1,5 +1,5 @@
-// ---------- title, quick game with orders, the journey (map, stop card, Market), tools in play, the lines and buttons on the result ----------
-// Words: ../../journey.json. Progress, coins, orders, surprise: journey-core.js. The palace: journey-map.js. The rules themselves: engine.js.
+// ---------- title, quick game, the journey (map, stop card, Market), the lines and buttons on the result ----------
+// Words: ../../journey.json. Progress, coins: journey-core.js. The palace: journey-map.js. The rules themselves: engine.js.
 var JY=(function(){
 const J=window.JOURNEY,C=SGJ,N=J.stops.length,KEY='sgz_journey2',LV=['Easy','Medium','Hard'];C.init(J);
 const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},rnd=n=>Math.floor(Math.random()*n);
@@ -9,7 +9,7 @@ function first(){const own=ls(KEY);if(own)return C.load(own);   // the old Story
   return C.convert(q,s)||C.fresh()}
 let st=first();const keep=()=>{try{localStorage.setItem(KEY,C.save(st))}catch(e){}};
 const cast=id=>J.cast[id],pic=id=>'media/'+cast(id).portrait,fn=id=>id==='guide'?cast(id).name:cast(id).name.replace(/^(Master|The) /,'').split(' ')[0];
-const face=(id,c)=>`<img class="jy-face${c?' '+c:''}" src="${pic(id)}" alt="">`,tool=id=>J.tools.find(t=>t.id===id),order=id=>J.orders.find(o=>o.id===id),theirs=t=>t.replace('tiles you do not take','tiles not taken').replace('one of your racks','one rack').replace('your first','the first').replace('costs you','costs').replace('pay you','pay');   // a tool in a rival's hands
+const face=(id,c)=>`<img class="jy-face${c?' '+c:''}" src="${pic(id)}" alt="">`;
 const jbtn=(act,t,c)=>`<button type="button" class="jy-b${c?' '+c:''}" data-jy="${act}">${t}</button>`;
 const X='<button type="button" class="jy-x" data-jy="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
 // ---- starting a game: o = the engine's options, meta = what the page remembers about it (stop, rule texts, rivals)
@@ -17,24 +17,11 @@ function start(o,meta,seed,last){UI.guideNote=null;UI.fx.length=0;UI.fxSeen=0;UI
   const was=DEFSEED;if(seed!=null)DEFSEED=seed>>>0;newGame(o);DEFSEED=was;Object.assign(G,meta);G.cfg={o,meta};if(last)G.last=last;UI.modal=null;shut(true);resetScene();refresh();try{schedule()}catch(e){}}
 const styleOf=nm=>{const r=sgRoster().find(x=>x.nm===nm);return r?r.style:null};
 // ---- quick game
-function begin(ord){const o=UI.setup,seats=o.seats.slice(0,o.np),RO=sgRoster(),ri=Math.max(0,RO.findIndex(r=>r.id===(o.rival||'tamsin')));let k=0;const ids=[];
+function begin(){const o=UI.setup,seats=o.seats.slice(0,o.np),RO=sgRoster(),ri=Math.max(0,RO.findIndex(r=>r.id===(o.rival||'tamsin')));let k=0;const ids=[];
   const names=seats.map((s,i)=>{if(s!=='ai'||!RO.length)return PNAMES[i];const r=RO[(ri+(k++))%RO.length];ids.push(r.id);return r.nm});
-  start({np:o.np,seats,names,lv:o.lv.slice(0,o.np),ex:Object.assign({},o.ex),mode:seats.every(s=>s==='ai')?'ai':'x',style:names.map((n,i)=>seats[i]==='ai'?styleOf(n):null),order:ord||null},{riv:ids})}
+  start({np:o.np,seats,names,lv:o.lv.slice(0,o.np),ex:Object.assign({},o.ex),mode:seats.every(s=>s==="ai")?"ai":"x",style:names.map((n,i)=>seats[i]==="ai"?styleOf(n):null)},{riv:ids})}
 function rivals(){const o=UI.setup,RO=sgRoster(),ri=Math.max(0,RO.findIndex(r=>r.id===(o.rival||'tamsin')));return o.seats.slice(1,o.np).filter(s=>s==='ai').map((s,i)=>RO[(ri+i)%RO.length].id)}
-const pay=o=>({id:o.id,pay:o.pay});
-function orders(stop){const riv=stop!=null?J.stops[stop].rivals:rivals();if(stop==null&&(NET.on||UI.setup.seats.slice(0,UI.setup.np).filter(s=>s==='human').length!==1||!riv.length))return begin();
-  const d=C.drawOrders(rnd,3+riv.length);UI.ord={stop:stop==null?null:stop,mine:d.slice(0,3),riv:d.slice(3),ids:riv};UI.modal='orders';sfx('click');render()}
 function rec(id){const r=st.rec.riv[id];return r?`You ${r[0]}, ${fn(id)} ${r[1]}`:'Not played yet'}
-function ordersHtml(){const o=UI.ord;if(!o)return '';const s=id=>J.styles[cast(id).style];
-  return `<div class="mbox jy-ord"><div class="jy-hd"><h2>Choose your order</h2><button type="button" class="jy-back" data-jy="${o.stop!=null?'map':'quick'}">Back</button></div><p class="jy-p">An extra goal that pays at the end.</p>
-   <div class="jy-os">${o.mine.map((q,i)=>`<button type="button" class="jy-o" data-jy="ord:${i}">${mini(q.id)}<span><b>${q.name}</b><span>${q.text}</span></span><em>+${q.pay}</em></button>`).join('')}</div>
-   <div class="jy-rv">${o.ids.map((id,i)=>`<div>${face(id)}<span><b>${fn(id)}</b><span>${o.stop!=null?'':s(id).does+' '}Order: ${o.riv[i].name.toLowerCase()}, +${o.riv[i].pay}.</span>${o.stop!=null?'':`<small>${rec(id)}</small>`}</span></div>`).join('')}</div>
-   ${o.stop!=null?'':`<button type="button" class="jy-b" data-ui="story-ok">Play without a secret goal</button>`}</div>`}
-// a small wall that shows an order; orders that are not a pattern get a sign of their own
-function mini(id){const c=(r,k)=>{if(PAT[id])return PAT[id].some(q=>q[0]===r&&q[1]===k);if(OCOL[id]!=null)return WALLC(r,k)===OCOL[id];return {col1:k===1,rows2:r===1||r===3,many:r<3||(r===3&&k===0),big:(r===2||k===2),trios:WALLC(r,k)<4&&r<3}[id]};
-  if(['clean','nosun','suns'].includes(id))return `<svg class="jy-mi" viewBox="0 0 50 50" aria-hidden="true">${id==='clean'?'<rect x="3" y="3" width="44" height="44" rx="5" fill="#fbe9e4" stroke="#a0493a" stroke-width="2"/><path d="M14 26l8 9 15-19" fill="none" stroke="#2f7d46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':`<use href="#gzsun" x="5" y="5" width="40" height="40"/>${id==='nosun'?'<path d="M8 42L42 8" stroke="#a0302a" stroke-width="5" stroke-linecap="round"/>':''}`}</svg>`;
-  let h='';for(let r=0;r<5;r++)for(let k=0;k<5;k++)h+=c(r,k)?`<use href="#gz${WALLC(r,k)}" x="${k*10+.4}" y="${r*10+.4}" width="9.2" height="9.2"/>`:`<rect x="${k*10+.8}" y="${r*10+.8}" width="8.4" height="8.4" rx="1.4" fill="#e6d5ae"/>`;
-  return `<svg class="jy-mi" viewBox="0 0 50 50" aria-hidden="true">${h}</svg>`}
 function titleHtml(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE))}catch(e){}if(sv&&(!sv.v||sv.over))sv=null;const nx=C.next(st),o=UI.setup,lv={easy:'easy',normal:'medium',hard:'hard'}[o.lv[1]]||'easy';
   if(NET.on)return `<div class="mbox start sg-title"><h2>Sunglaze</h2><div class="acts"><button class="btn go bigb" data-a="netopen">Back to the online lobby</button></div></div>`;
   return `<div class="mbox start jy-title"><h2>Sunglaze</h2><p class="lede">Take tiles, fill your wall. Most points wins.</p>
@@ -58,19 +45,13 @@ function quickHtml(){const o=UI.setup,RO=sgRoster(),cur=o.rival||'tamsin',s=J.st
    ${seg('Players',[2,3,4].map(n=>[`data-np="${n}"`,n,o.np===n]))}${seg('Strength',['easy','normal','hard'].map(l=>[`data-alv="${l}"`,l==='normal'?'medium':l,(o.lv[1]||'easy')===l]))}
        ${seg('Wall',(w=>[['painted','Painted'],['unmarked','Unmarked'],['x2','Glass ×2'],['bonus','Glass bonus']].map(([k,t])=>[`data-jy="wall:${k}"`,t,w===k]))(o.ex.glass||(o.ex.gray?'unmarked':'painted')),' data-wall')}
    ${exBlock(o.ex)}
-   <div class="jy-go2"><button type="button" class="jy-b go" data-ui="start">Play</button>${jbtn('sur','Surprise me')}</div>
-   ${UI.setup.seats.slice(0,o.np).filter(s=>s==='human').length===1?`<button type="button" class="jy-b jy-sg" data-jy="ords"><b>With a secret goal</b><span>Our own idea, not from the box: everybody gets an extra goal.</span></button>`:''}
+   <div class="jy-go2"><button type="button" class="jy-b go" data-ui="start">Play</button></div>
    ${R.best?`<p class="jy-rec">Your records: best score ${R.best}, biggest win ${R.margin}, best tile +${R.big}${R.clean!=null?`, cleanest win ${R.clean} broken`:''}.</p>`:''}
       <details class="more"><summary>More options</summary>${looks()}
    <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seat" style="--pc:${PCOL[i]}"><i></i><b>${PNAMES[i]}</b><button class="btn sm" data-seat="${i}">${o.seats[i]==='human'?IC('person')+' you / a friend':IC('cpu')+' computer'}</button></div>`).join('')}</div>
    <div class="exs"><label class="chk"><input type="checkbox" data-coach="1" ${UI.coach?'checked':''}> <b>Guided game</b> <small>the panel explains each step</small></label></div>${onlineBlock()}</details></div>`}
 function looks(){const o=UI.setup,row=(n,v,a,cur,p)=>`<div class="qrow sg-look"><span>${n}</span><div class="sg-thumbs">${v.map(([k,t])=>`<button class="sg-th${a==='back'?' sq':''}${k===cur?' on':''}" data-${a}="${k}" aria-pressed="${k===cur}" aria-label="${t}" title="${t}"><img src="media/${p}-${k}.webp" alt=""></button>`).join('')}</div></div>`;
   return row('Table',[['default','Workshop'],['prism-light','Prism light'],['unmarked-slate','Slate'],['sun-palace','Sun palace']],'tbl',o.table||'default','table')+row('Tile back',[['default','Clay'],['guild-seal','Guild seal'],['lamplight','Lamplight']],'back',o.back||'default','back')}
-// ---- surprise me: a fair mix of the stop rules, shown before it is played
-function mixUp(){UI.sur=C.surprise(rnd,UI.setup.ex);UI.modal='orders';UI.ord=null;render()}
-function surHtml(){const s=UI.sur;return `<div class="mbox jy-ord"><div class="jy-hd"><h2>A surprise mix</h2><button type="button" class="jy-back" data-jy="quick">Back</button></div><div class="jy-rv">${s.rivals.map(id=>`<div>${face(id)}<span><b>${fn(id)}</b><span>${J.styles[cast(id).style].does}</span></span></div>`).join('')}</div>
-   <div class="jy-neu"><b>For everyone</b>${s.text.map(t=>`<p>${t}</p>`).join('')}</div><div class="jy-go2">${jbtn('surgo','Play this','go')}${jbtn('sur','Another mix')}</div></div>`}
-function surGo(){const s=UI.sur,L=UI.setup.lv[1]||'easy',ai=v=>[null].concat(s.rivals.map(v));start({np:s.np,seats:['human'].concat(s.rivals.map(()=>'ai')),names:['You'].concat(s.rivals.map(fn)),lv:['normal'].concat(s.rivals.map(()=>L)),ex:Object.assign({},s.ex),rule:s.rule,style:ai(id=>cast(id).style)},{sur:1,riv:s.rivals,rtext:s.text})}
 // ---- the map and the windows over it
 const el=()=>{let e=$('#jy');if(!e){e=document.createElement('div');e.id='jy';e.hidden=true;document.body.appendChild(e);e.addEventListener('keydown',v=>{if((v.key==='Enter'||v.key===' ')&&v.target.closest('.jstop')){v.preventDefault();act(v.target.closest('[data-jy]').dataset.jy)}if(v.key==='Escape')act('shut')})}return e};
 let pop=-1;
@@ -88,22 +69,19 @@ function paint(){const m=$('#jy .jy-map');if(!m)return;const w=m.clientWidth,h=m
 addEventListener('resize',()=>{const e=$('#jy');if(e&&!e.hidden&&e.querySelector('.jy-map'))paint()});
 function over(h,c){shut();const o=document.createElement('div');o.className='jy-over';o.innerHTML=`<div class="jy-card ${c||''}" role="dialog" aria-modal="true" tabindex="-1">${h}</div>`;el().appendChild(o);try{o.firstChild.focus({preventScroll:true})}catch(e){}}
 const says=(who,t)=>who?`<div class="jy-sp">${face(who,'l')}<div><b>${fn(who)}</b><p>${t}</p></div></div>`:`<p class="jy-nar">${t}</p>`;
-function card(i){const s=J.stops[i],d=st.done[i],ok=C.open(st,i),sk=s.rivals.map((id,k)=>{const y=s.rstyle&&s.rstyle[k]!=null?s.rstyle[k]:cast(id).style,t=s.rtool&&s.rtool[k];return `<li>${s.who===id?'':face(id)}<span><b>${fn(id)}:</b> ${y?J.styles[y].does.charAt(0).toLowerCase()+J.styles[y].does.slice(1):'plays every way there is.'}${t?` Brings the ${tool(t).name.toLowerCase()}: ${theirs(tool(t).good.charAt(0).toLowerCase()+tool(t).good.slice(1)+' '+tool(t).cost)}`:''}</span></li>`}).join('');
-  const own=J.tools.filter(t=>st.own[t.id]),free=!(s.rule&&s.rule.tool),my=st.tool&&tool(st.tool);
-  over(`<header><h2>${i+1}. ${s.name}</h2>${X}</header><div class="jy-body">${says(s.who,s.say)}<div class="jy-neu"><b>${s.rule||s.ex||s.orders?'For everyone':'This game'}</b><p>${s.neu}</p></div><ul class="jy-ri">${sk}</ul>
-   ${free&&own.length?`<div class="jy-my"><b>Your tool</b><div class="jy-chips">${jbtn('use:','None',st.tool?'':'on')}${own.map(t=>jbtn('use:'+t.id,t.name,st.tool===t.id?'on':'')).join('')}</div>${my?`<p>${my.good} ${my.cost}</p>`:''}</div>`:''}
+function card(i){const s=J.stops[i],d=st.done[i],ok=C.open(st,i),sk=s.rivals.map((id,k)=>{const y=s.rstyle&&s.rstyle[k]!=null?s.rstyle[k]:cast(id).style;return `<li>${s.who===id?'':face(id)}<span><b>${fn(id)}:</b> ${y?J.styles[y].does.charAt(0).toLowerCase()+J.styles[y].does.slice(1):'plays every way there is.'}</span></li>`}).join('');
+  over(`<header><h2>${i+1}. ${s.name}</h2>${X}</header><div class="jy-body">${says(s.who,s.say)}<div class="jy-neu"><b>${s.ex?'For everyone':'This game'}</b><p>${s.neu}</p></div><ul class="jy-ri">${sk}</ul>
    ${d?`<p class="jy-was">${d.old?'Done in your old journey.':(d.w>=0?'Won on '+LV[d.w]+'. ':'Played, not won yet. ')+`Fewest broken tiles: ${d.br}.`}</p>`:''}</div>
    <footer>${ok?jbtn('play:'+i,`Play on ${LV[st.lvl]}`,'go')+(d&&!d.old?jbtn('tale:'+i,'Story'):''):`<p>Play stop ${i} first.</p>`}</footer>`)}
-function play(i){SGTALE.before(i,()=>{const s=J.stops[i];if(s.orders)return shut(true),orders(i);go2(i)})}
-function go2(i,ord){const s=J.stops[i],o=C.setup(i,C.LEVELS[st.lvl],st.tool);if(ord)o.order=ord;const t=[];if(s.rule||s.ex||s.orders||s.rivals.length>1)t.push(s.neu);start(o,{jy:{i,lvl:st.lvl},riv:s.rivals,rtext:s.rule||s.ex?t:[]})}
+function play(i){SGTALE.before(i,()=>{go2(i)})}
+function go2(i){const s=J.stops[i],o=C.setup(i,C.LEVELS[st.lvl]);start(o,{jy:{i,lvl:st.lvl},riv:s.rivals,rtext:s.ex?[s.neu]:[]})}
 // ---- the Market: looks and tools with a trade-off
-const ICON={tongs:'<path d="M20 8c2 14 4 20 9 27l-7 19M44 8c-2 14-4 20-9 27l7 19" /><circle cx="32" cy="33" r="4"/>',glove:'<path d="M20 56V34l-8-9c-2-4 3-7 6-4l5 5V12c0-5 7-5 7 0v11M30 22V9c0-5 7-5 7 0v14M37 23V12c0-5 7-5 7 0v14c4-3 8 0 6 4l-4 9v17z"/><path d="M20 48h26"/>',sponge:'<path d="M12 26c0-8 8-10 20-10s20 2 20 10v16c0 7-8 8-20 8s-20-1-20-8z"/><circle cx="24" cy="29" r="3"/><circle cx="38" cy="27" r="4"/><circle cx="31" cy="40" r="3"/><circle cx="43" cy="39" r="2.4"/>',plumb:'<path d="M32 6v28"/><path d="M24 34h16l-3 13-5 9-5-9z"/><path d="M22 6h20"/>',wheel:'<circle cx="32" cy="32" r="23"/><path d="M32 9v46M12 21l40 22M12 43l40-22"/><circle cx="32" cy="32" r="6"/>',apron:'<path d="M23 10c0 8 18 8 18 0M23 10l-1 14c-2 4-8 4-8 4v26h36V28s-6 0-8-4l-1-14"/><path d="M24 38h16v9H24z"/>'};
-function shot(it){if(!it.kind)return `<svg class="jy-ic" viewBox="0 0 64 64" aria-hidden="true">${ICON[it.id]}</svg>`;const v=it.id.split('-')[1];
+function shot(it){const v=it.id.split('-')[1];
   if(it.kind==='tile')return `<svg class="jy-ic pic" viewBox="0 0 64 64" aria-hidden="true">${[0,1,2,3].map(k=>`<svg x="${(k%2)*32+1}" y="${(k>>1)*32+1}" width="30" height="30" viewBox="0 0 100 100">${tileArt(v,k)}</svg>`).join('')}</svg>`;
   return `<i class="jy-ic ${it.kind==='board'?'jb-':'jt-'}${v}"></i>`}
-function market(){const e=el();e.hidden=false;const it=i=>{const own=st.own[i.id],on=i.kind?st.look[i.kind]===i.id:st.tool===i.id;
-    return `<div class="jy-it${on?' on':''}">${shot(i)}<div><b>${i.name}</b>${i.kind?`<p>${{tile:'New drawings, the same five colours.',board:'A frame for your board.',table:'A new table to play on.'}[i.kind]}</p>`:`<p>${i.good}</p><p class="c">${i.cost}</p>`}</div><span>${own?jbtn('use:'+i.id,on?(i.kind?'On the table':'With you'):'Use',on?'on':'')+jbtn('back:'+i.id,'Give back'):jbtn('buy:'+i.id,`${i.price} <i class="jy-c"></i>`,st.coins<i.price?'no':'')}</span></div>`};
-  over(`<header><h2>Market</h2><span class="jy-coins">${st.coins} coins</span>${X}</header><div class="jy-body"><p>Every stop pays 5 coins the first time, won or lost. That buys everything here, and you get the full price back for what you return.</p><h3>Tools</h3><p>Take one along to a stop. Each gives something and costs something, so it changes how you play, not how strong you are.</p><div class="jy-its">${J.tools.map(it).join('')}</div><h3>Looks</h3><div class="jy-its">${J.looks.map(it).join('')}</div></div>`,'mk')}
+function market(){const e=el();e.hidden=false;const it=i=>{const own=st.own[i.id],on=st.look[i.kind]===i.id;
+    return `<div class="jy-it${on?' on':''}">${shot(i)}<div><b>${i.name}</b><p>${{tile:'New drawings, the same five colours.',board:'A frame for your board.',table:'A new table to play on.'}[i.kind]}</p></div><span>${own?jbtn('use:'+i.id,on?'On the table':'Use',on?'on':'')+jbtn('back:'+i.id,'Give back'):jbtn('buy:'+i.id,`${i.price} <i class="jy-c"></i>`,st.coins<i.price?'no':'')}</span></div>`};
+  over(`<header><h2>Market</h2><span class="jy-coins">${st.coins} coins</span>${X}</header><div class="jy-body"><p>Every stop pays 5 coins the first time, won or lost. That buys everything here, and you get the full price back for what you return. Looks never change a rule.</p><h3>Looks</h3><div class="jy-its">${J.looks.map(it).join('')}</div></div>`,'mk')}
 // ---- looks on the table. The tile sets keep the five colours and the names, only the drawing changes
 const M0=MOTIF.slice(),SET={
  garden:[[{d:petals(50,50,6,4,38,13,0),f:'#f5ecd6'},{d:circ(50,50,10),f:'#f0b429'},{d:petals(0,0,5,0,30,8,.2)+petals(100,100,5,0,30,8,3.3),f:'#6fa3e6'}],[{d:petals(50,50,12,8,42,7,0),f:'#fff6d8'},{d:circ(50,50,14),f:'#8a4a10'},{d:circ(50,50,7),f:'#c2471b'}],
@@ -119,7 +97,7 @@ function tileArt(v,k){return `<rect width="100" height="100" rx="12" fill="${TBA
 function dress(){const v=st.look.tile?st.look.tile.split('-')[1]:'',H=document.documentElement;if(dress.v!==v){dress.v=v;for(let k=0;k<5;k++)MOTIF[k]=v?SET[v][k]:M0[k];const d=$('#defs');if(d)d.innerHTML=glazeDefs()}
   for(const k of ['board','table'])H.dataset['jy'+k]=st.look[k]?st.look[k].split('-')[1]:'';if(G)try{render()}catch(e){}}
 // ---- every tap on the new screens
-function act(a){const [k,v]=a.split(':'),i=+v;if(k!=='tool')sfx('click');
+function act(a){const [k,v]=a.split(':'),i=+v;sfx('click');
   if(k==='title'){shut(true);return openStart()}if(k==='map')return map();if(k==='quick'){UI.modal='quick';return render()}
   if(k==='wall'||k==='sw'||k==='base'||k==='allx'){const e=UI.setup.ex;   // the extras: every change is saved
     if(k==='base'){e.prism=false;delete e.kilns;delete e.glass;e.gray=false}
@@ -127,37 +105,24 @@ function act(a){const [k,v]=a.split(':'),i=+v;if(k!=='tool')sfx('click');
     else if(k==='wall'){delete e.glass;e.gray=v==='unmarked';if(v==='x2'||v==='bonus'){e.glass=v;e.gray=true}}
     else if(v==='prism')e.prism=!e.prism;
     else if(e.kilns===v)delete e.kilns;else e.kilns=v;   // one special kiln at a time: tapping the on one turns it off
-    saveExtras();const q=()=>$('.jy-quick'),y=q()?q().scrollTop:0;render();if(q())q().scrollTop=y;return}if(k==='ords')return orders();if(k==='sur')return mixUp();if(k==='surgo')return surGo();
-  if(k==='ord'){const o=UI.ord,L=[pay(o.mine[i])].concat(o.riv.map(pay));return o.stop!=null?go2(o.stop,L):begin(L)}
+    saveExtras();const q=()=>$('.jy-quick'),y=q()?q().scrollTop:0;render();if(q())q().scrollTop=y;return}
   if(k==='shut'){if($('#jy .jy-over')){shut();return $('#jy .jy-map')?map():null}return act('title')}
   if(k==='card')return card(i);if(k==='tale')return SGTALE.again(i,st.done[i],st.end);if(k==='play')return play(i);if(k==='market')return market();
   if(k==='lvl'){st.lvl=i;keep();$('#jy .jy-p2').innerHTML=panel();return}if(k==='told'){st.told=1;delete st.conv;keep();map();return C.next(st)===0?card(0):undefined}if(k==='told3'){st.told=3;keep();return map()}
   if(k==='buy'){if(C.buy(st,v)){C.wear(st,v);sfx('place')}else sfx('bad');keep();dress();return re(market)}if(k==='back'){C.refund(st,v);keep();dress();return re(market)}
-  if(k==='use'){const c=$('#jy .jy-card.mk');if(!v)st.tool=null;else if(c||st.tool!==v)C.wear(st,v);keep();dress();if(c)return re(market);const m=$('#jy .jy-card footer [data-jy^="play"]');return re(()=>card(+m.dataset.jy.split(':')[1]))}
-  if(k==='tool')return toolBtn();if(k==='same'){const g=G,p=g.pl[0];return start(g.cfg.o,g.cfg.meta,g.seed,{score:p.score,won:g.over.win.includes(0)})}
-  if(k==='again'){if(G.jy)return go2(G.jy.i,G.cfg.o.order);if(G.sur)return start(G.cfg.o,G.cfg.meta)}if(k==='on'){const j=G.jy.i;if(j===N-1&&st.told<3&&st.end)return SGTALE.end(st.end,()=>map(j));return map(j)}}
+  if(k==='use'){C.wear(st,v);keep();dress();return re(market)}
+  if(k==='same'){const g=G,p=g.pl[0];return start(g.cfg.o,g.cfg.meta,g.seed,{score:p.score,won:g.over.win.includes(0)})}
+  if(k==='again'){if(G.jy)return go2(G.jy.i)}if(k==='on'){const j=G.jy.i;if(j===N-1&&st.told<3&&st.end)return SGTALE.end(st.end,()=>map(j));return map(j)}}
 function re(f){const b=$('#jy .jy-body'),y=b?b.scrollTop:0;f();const c=$('#jy .jy-body');if(c)c.scrollTop=y}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-jy]');if(b){e.stopPropagation();return act(b.dataset.jy)}
   const u=e.target.closest&&e.target.closest('[data-ui="journey"]');if(u){e.stopPropagation();sfx('click');return map()}
-  if(UI.modal==='orders'&&e.target.closest('[data-ui="story-ok"]')){e.stopPropagation();return begin()}
   if(e.target.classList&&e.target.classList.contains('jy-over'))act('shut')},true);
-// ---- in play: the rule chip, the tool, their window
-const act1=p=>p&&p.tool&&TOOLS[p.tool].act&&!p.tu;
-function chip(S,hp){let h='';const p=G.pl.find(q=>q.human);if(!p||UI.tut||NET.on)return '';
-  if(hp&&act1(hp)&&G.phase==='offer'){const g=hp.tool==='glove',can=g?UI.sel&&UI.sel.src>=0&&gloveOk(UI.sel,hp.i):hp.tool==='tongs'?!UI.sel&&toolMoves(hp.i).length:!UI.sel&&toolMoves(hp.i).length;if(can)h+=`<button class="bf-bossb${UI.toolm||(g&&UI.glove)?' on':''}" data-gxh-avoid data-jy="tool">${UI.toolm?'Cancel':g?(UI.glove?'Glove on':'Glove'):hp.tool==='tongs'?'Tongs':'Sponge'}</button>`}
-  if(p.order||(G.rtext&&G.rtext.length)||G.pl.some(q=>q.tool)||G.last){let t='Rule';if(p.order){const [a,b]=orderState(Object.assign({},p,{wall:S.pl[p.i].wall}),p.order.id);t=p.order.id==='big'?(a>=b?'Order kept':'Order'):b>1?`Order ${a}/${b}`:a?'Order kept':['clean','nosun'].includes(p.order.id)?'Order lost':'Order'}else if(!(G.rtext&&G.rtext.length))t=G.pl.some(q=>q.tool)?'Tools':'Same tiles';h+=`<button class="bf-bossb" data-gxh-avoid data-bf="boss" aria-label="Rules, orders and tools of this game">${t}</button>`}
-  return h}
+// ---- in play: the rule chip and its window
+function chip(){if(!G.pl.some(q=>q.human)||UI.tut||NET.on)return '';
+  if(!(G.rtext&&G.rtext.length)&&!G.last)return '';
+  return `<button class="bf-bossb" data-gxh-avoid data-bf="boss" aria-label="Rules of this game">${G.rtext&&G.rtext.length?'Rule':'Same tiles'}</button>`}
 function rulesCard(){const li=(a,b)=>`<div class="jy-r"><b>${a}</b><p>${b}</p></div>`;let h='';if(G.rtext&&G.rtext.length)h+=li('For everyone',G.rtext.join(' '));
-  for(const p of G.pl){const nm=p.human?'Your':esc(p.nm)+"'s";if(p.order){const o=order(p.order.id),[a,b]=orderState(p,p.order.id);h+=li(`${nm} order: ${o.name}, +${p.order.pay}`,o.text+(p.order.id==='big'?` Best so far: ${p.tr.big}.`:b>1?` Now ${a} of ${b}.`:''))}if(p.tool&&!(G.rule&&G.rule.tool)){const t=tool(p.tool);h+=li(`${nm} tool: ${t.name}`,(p.human?t.good+' '+t.cost:theirs(t.good+' '+t.cost))+(act1(p)||!TOOLS[p.tool].act?'':' Used.'))}}
   if(G.last)h+=li('The same tiles again',`Last time you had ${G.last.score} points.`);return `<div class="bf-card bf-bosscard jy-rc" role="dialog" aria-modal="true" aria-label="Rules of this game">${h}<button class="bf-go" data-bf="close">Close</button></div>`}
-const line=t=>{clearTimeout(BF.tipT);BF.tip=t;bfHintSet()};
-function toolBtn(){const p=me();if(!p||!act1(p))return;if(p.tool==='glove'){UI.glove=!UI.glove;sfx('select');return bfDraw()}if(UI.toolm){UI.toolm=null;line(null);return bfDraw()}UI.toolm={};sfx('select');line(p.tool==='tongs'?'Tap a tile on a kiln':'Tap the rack to empty')}
-function toolTap(t,p){const m=UI.toolm;if(!m)return false;const say=x=>{sfx('bad');line(x)};
-  if(p.tool==='sponge'){const r=t.closest('[data-bfrow]');const q=r&&toolMoves(p.i).find(z=>z.line===+r.dataset.bfrow);if(!q)say('That rack is empty: tap another');else{UI.toolm=null;line(null);go(q)}return true}
-  const el=t.closest('.bf-table [data-k]'),k=el&&el.dataset.k;if(!k||k==='sun')return say(m.f==null?'Tap a tile on a kiln':'Tap a tile in the middle'),true;
-  if(k[0]==='f'){const [f,i]=k.slice(1).split('_').map(Number);m.f=f;m.a=G.fac[f][i];m.k=k;sfx('select');bfDraw();const u=bfEl(k);if(u)u.classList.add('up');line('Now one in the middle');return true}
-  if(m.f==null)return say('First a tile on a kiln'),true;const b=G.ctr[+k.slice(2)];if(b===m.a)return say('Same colour: tap another one'),true;UI.toolm=null;line(null);go({act:'tool',t:'tongs',f:m.f,a:m.a,b});return true}
-{const _go=go;go=function(m){if(UI.glove&&m&&m.act==='take'){const p=me();if(p&&gloveOk(m,p.i))m=Object.assign({},m,{gl:1});UI.glove=false}return _go.call(this,m)}}
 // ---- the end of a game: progress, records, what decided it, what to try
 {const _f=finish;finish=function(){const had=G.over;_f.apply(this,arguments);if(had||!G.over||UI.sim||G.out||NET.on||UI.tut||window.__lessons)return;const p=G.pl[0];if(!p.human||G.pl.filter(q=>q.human).length!==1)return;
   const won=G.over.win.includes(0),riv=Math.max(...G.pl.slice(1).map(q=>q.score)),r={won,score:p.score,margin:p.score-riv,broke:p.tr.broke,big:p.tr.big,rivals:G.riv||[]},old=Object.assign({},st.rec);G.out={rec:C.record(st,r),old};
@@ -176,11 +141,15 @@ function after(you){let h='';const u=G.out;if(!u)return '';if(G.jy){const s=J.st
   if(G.last)h+=`<p class="jy-pay">Same tiles: ${G.last.score} points last time, ${p.score} now.</p>`;else if(u.rec.length)h+=`<p class="jy-pay">${nm[u.rec[0]]}</p>`;return h}
 function buttons(you){const b=(a,t,g)=>`<button class="bf-go${g?' ghost':''}" ${a}>${t}</button>`,see=b('data-bf="close"','See boards',1);if(isClient())return `<div class="bf-btns">${see}</div>`;if(!G.cfg)return `<div class="bf-btns">${b('data-a="new"','Play again')}${see}</div>`;
   const same=G.out?b('data-jy="same"','Same tiles',1):'';if(G.jy)return `<div class="bf-btns">${you?b('data-jy="on"','Go on'):b('data-jy="again"','Try again')+b('data-jy="on"','Go on',1)}${same}${see}</div>`;
-  if(G.sur)return `<div class="bf-btns">${b('data-jy="again"','Play again')}${same}${b('data-jy="sur"','New mix',1)}${see}</div>`;const up=bfLvUp();
+ const up=bfLvUp();
   return `<div class="bf-btns">${up&&you?b('data-bf="lvup"','Try '+up.to):''}${b('data-ui="start"','Play again',up&&you)}${same}${see}</div>`}
 // games saved before today: give them the new fields (an old level goes on as a quick game)
-function fix(g){g.rule=g.rule||null;for(const p of g.pl){p.tr=p.tr||{broke:0,suns:0,big:0,ended:0};p.st.extra=p.st.extra||0;p.st.order=p.st.order||0;p.tu=p.tu||0}delete g.quest;delete g.camp;delete g.campId;return g}
-window.startHtml=titleHtml;window.quickHtml=quickHtml;window.ordersHtml=()=>UI.ord?ordersHtml():surHtml();window.beginGame=begin;window.jyOrders=()=>orders();window.jyOpen=map;window.jyFix=fix;window.jyChip=chip;window.jyRules=rulesCard;window.jyToolTap=toolTap;window.jyWhy=why;window.jyAfter=after;window.jyButtons=buttons;
+function fix(g){   // our own stop rules, tools and secret orders are gone: a saved game goes on with the printed rules
+  if(g.rule||g.sur||g.pl.some(p=>p.tool||p.order)){delete g.rtext;delete g.sur}g.rule=null;
+  for(const p of g.pl){p.tr=p.tr||{broke:0,suns:0,big:0,ended:0};p.st.extra=p.st.extra||0;p.st.order=p.st.order||0;p.tu=0;p.tool=null;p.order=null}
+  if(g.cfg){for(const k of ['rule','tool','order'])delete g.cfg.o[k];for(const k of ['rtext','sur'])if(!g.rtext)delete g.cfg.meta[k]}
+  delete g.quest;delete g.camp;delete g.campId;return g}
+window.startHtml=titleHtml;window.quickHtml=quickHtml;window.beginGame=begin;window.jyOpen=map;window.jyFix=fix;window.jyChip=chip;window.jyRules=rulesCard;window.jyWhy=why;window.jyAfter=after;window.jyButtons=buttons;
 document.addEventListener('DOMContentLoaded',()=>setTimeout(dress,0));if(document.readyState!=='loading')setTimeout(dress,0);
 try{const j=new URLSearchParams(location.search).get('journey');if(j!=null)setTimeout(()=>{map();if(j==='market')market();else if(+j>0)card(+j-1)},400)}catch(e){}
-return {map,card,market,play:go2,state:()=>st,set:s=>{st=s;keep();dress()},begin,orders,surprise:mixUp}})();
+return {map,card,market,play:go2,state:()=>st,set:s=>{st=s;keep();dress()},begin}})();

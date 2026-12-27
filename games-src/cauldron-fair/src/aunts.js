@@ -32,9 +32,12 @@ function renderAunts() {
 function auntSheet() {
   const old = $('#auntsheet'); if (old) { old.remove(); return; }
   const v = viewSeat(), p = G.players[v >= 0 ? v : focusSeat()], legal = v >= 0 ? (UI.legal[v] = mvList(v)) : [];
-  const row = k => { const a = D.X2.aunts[k][G.aunts[k]], ms = k === 's' ? legal.filter(m => m.t === 'aunt') : [];
+  const row = k => { const a = D.X2.aunts[k][G.aunts[k]], ms = k === 's' ? legal.filter(m => m.t === 'aunt' && m.n === G.aunts.s) : [];
     return h('div.auntrow' + (p.pen[k] ? '' : '.spent'), h('span.apic', { html: auntSVG(k, 72) }), h('div.atx', h('b', a.name), h('p', a.text), ms.length ? h('div.abtn', ms.map(m => h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.indexOf(m) }, m.label.replace(/^Aunt \w+: /, '').replace(/^./, c => c.toUpperCase())))) : h('small', p.pen[k] ? { s: G.aunts.s === 1 ? 'Asked after an explosion.' : G.aunts.s === 4 ? 'Asked in the evening.' : 'While you brew, before you stop.', b: 'Asked at the shop.', g: 'Asked in the evening.' }[k] : 'Penny spent.')), h('span.apen', { html: pennySVG(k, p.pen[k], 40) })); };
-  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Call an aunt, or close'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row)));
+  // today's visiting aunt (card "A Visiting Aunt"): free, once
+  const guest = () => { const g = G.guest, a = D.X2.aunts[g.k][g.n], ms = g.k === 's' ? legal.filter(m => m.t === 'aunt' && m.n === g.n) : [];
+    return h('div.auntrow' + (p.guest ? '' : '.spent'), h('span.apic', { html: auntSVG(g.k, 72) }), h('div.atx', h('b', 'Visiting today: ' + a.name), h('p', a.text), ms.length ? h('div.abtn', ms.map(m => h('button.btn.go', { type: 'button', 'data-a': 'mv', 'data-i': legal.indexOf(m) }, m.label.replace(/^Aunt \w+: /, '').replace(/^./, c => c.toUpperCase())))) : h('small', p.guest ? 'Free, once today.' : 'Used today.'))); };
+  const s = h('div#auntsheet', { role: 'dialog', 'aria-label': 'The three aunts' }, h('div.asbox', h('div.ashead', h('h3', 'Call an aunt, or close'), h('button.asx', { type: 'button', 'data-a': 'aunts', 'aria-label': 'Close' }, '×')), h('p', 'One penny each, one visit each. A penny you keep is 2 points at the end.'), AK.map(row), G.guest ? guest() : null));
   s.addEventListener('pointerdown', e => { if (e.target === s) s.remove(); });  s.addEventListener('click', e => { if (e.target.closest('[data-a=mv]')) setTimeout(() => s.remove(), 0); }); document.body.appendChild(s);
 }
 addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#auntsheet') || (G && !G.pre && $('#patsheet')); if (s) s.remove(); } });
@@ -42,7 +45,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { const s = $('#aunts
 function x2Extras() {   // both boxes
   let e = $('#x2act'); const v = viewSeat(), p = v >= 0 ? G.players[v] : null, on = p && G.phase === 'brew' && p.st === 'draw' && !p.q && focusSeat() === v && !(hotSeat() && UI.holder < 0), legal = on ? UI.legal[v] || [] : [];
   const out = (X3ON() && p ? x3Extras(legal, p) : []).concat(legal.filter(m => m.t === 'aside').map(m => { const c = p.aside.find(x => x.i === m.i); return h('button.btn.alt.sec', { 'data-a': 'mv', 'data-i': legal.indexOf(m), type: 'button' }, 'Place', c ? chipN(c.c + c.v, 26) : null); }));
-  if (legal.some(m => m.t === 'aunt')) out.push(h('button.btn.alt.sec.auntb', { 'data-a': 'aunts', type: 'button' }, h('span', { html: pennySVG('s', 1, 24) }), D.X2.aunts.s[G.aunts.s].name));
+  const am = legal.find(m => m.t === 'aunt'); if (am) out.push(h('button.btn.alt.sec.auntb', { 'data-a': 'aunts', type: 'button' }, h('span', { html: pennySVG('s', 1, 24) }), D.X2.aunts.s[am.n].name));
   if (!out.length) { if (e) e.remove(); return; } if (!e) { e = h('div#x2act'); $('#bd').appendChild(e); } e.innerHTML = ''; out.forEach(b => e.appendChild(b));
 }
 // ---- the options: the box, its makers, its books

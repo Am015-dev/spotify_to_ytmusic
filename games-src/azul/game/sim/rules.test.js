@@ -37,8 +37,8 @@ test('sponge: empties one rack, once; plumb, wheel, apron change what pays',()=>
   const h=start({tool:['plumb','wheel']});assert.equal(e.bonusOf(h.pl[0]).col,9);assert.equal(e.bonusOf(h.pl[0]).colour,6);assert.equal(e.bonusOf(h.pl[1]).colour,16)});
 test('a rule tool is given to everyone',()=>{assert.deepEqual(start({rule:{tool:'tongs'},tool:['plumb',null]}).pl.map(p=>p.tool),['tongs','tongs'])});
 test('200 random mixes end, and nothing gets lost',()=>{let x=11;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return Math.floor(x/7)%n};const pick=a=>a[r(a.length)];const J=require('../../journey.json');const rules=J.stops.map(s=>s.rule||null);
-  const tools=[null,...J.tools.map(t=>t.id)],styles=[null,...Object.keys(J.styles)];const seen=new Set();
-  for(let i=0;i<200;i++){const np=2+r(3),A=()=>Array(np).fill(0);const o={np,seed:i+1,seats:A().map(()=>'ai'),lv:A().map(()=>'normal'),slip:A().map(()=>r(2)?.3:0),rule:Object.assign({},pick(rules),pick(rules)),ex:{gray:!r(3),prism:!r(3)},tool:A().map(()=>pick(tools)),style:A().map(()=>pick(styles)),order:A().map(()=>{const q=pick(J.orders);return {id:q.id,pay:q.pay}})};
+  const tools=[null,'tongs','glove','sponge','plumb','wheel','apron'],styles=[null,...Object.keys(J.styles)];const seen=new Set();
+  for(let i=0;i<200;i++){const np=2+r(3),A=()=>Array(np).fill(0);const o={np,seed:i+1,seats:A().map(()=>'ai'),lv:A().map(()=>'normal'),slip:A().map(()=>r(2)?.3:0),rule:Object.assign({},pick(rules),pick(rules)),ex:{gray:!r(3),prism:!r(3)},tool:A().map(()=>pick(tools)),style:A().map(()=>pick(styles)),order:A().map(()=>({id:pick(['blue','corners','col1','clean','many']),pay:8}))};
     const g=start(o);let n=0;while(!g.over&&n++<500){const m=e.aiMove();if(m.t||m.gl)seen.add(m.t||'glove');const z=e.performMove(m);assert.ok(z.success,JSON.stringify([o.rule,m,z.error]));const v=e.checkInvariants();assert.deepEqual(v,[],JSON.stringify([i,o,m]))}
     assert.ok(g.over,'game '+i+' ends '+JSON.stringify(o.rule));for(const p of g.pl)assert.equal(p.score,p.st.place+p.st.floor+p.st.rows+p.st.cols+p.st.colours+p.st.extra+p.st.order)}
   assert.deepEqual([...seen].sort(),['glove','sponge','tongs'])});

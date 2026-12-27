@@ -101,7 +101,7 @@ test('K4 spare kiln: blue onto rack 1: one on the rack, one on the spare space, 
   assert.ok(take(0,0,0));assert.equal(p.sp,0);assert.equal(p.floor.length,1);assert.equal(h.fk[0],'gone');
   assert.ok(take(1,4,1));assert.equal(h.round,2,'the round ended');
   assert.equal(p.sp,undefined,'the spare tile is gone at the round end');assert.equal(p.st.floor,-1,'the one floor tile costs one');ok();
-  const k=start({kilns:'gold'});k.pl[0].sp=-1;clear(k);k.ctr=give(k,2,2);k.fac[1]=give(k,4,1);assert.ok(take(-1,2,5));assert.deepEqual(k.pl[0].floor,[6,2]);assert.equal(k.pl[0].sp,2);assert.equal(k.markerIn,0);ok()});
+  const k=start({kilns:'gold'});k.pl[0].sp=-1;clear(k);k.ctr=give(k,2,2);k.fac[1]=give(k,4,1);assert.ok(take(-1,2,5));assert.deepEqual(k.pl[0].floor,[2,2]);assert.equal(k.pl[0].sp,6,'the Sun token lies on the spare kiln');assert.equal(k.markerIn,0);ok()});
 test('K5 40 computer games with gold kilns, 2 to 4 players, glass bonus or prism',()=>{for(let i=0;i<40;i++)play({kilns:'gold',...(i%2?{glass:'bonus'}:{prism:true})},2+i%3,400+i)});
 test('O4 keep next to share: the keep kiln may receive tiles from the share kiln beside it (right neighbour)',()=>{
   const g=start({kilns:'gold'});g.fk=g.fk.map((_,i)=>i===0?'share':i===1?'keep':null);kiln(g,0,[0,1,1,2]);g.ctr=[];assert.ok(take(0,0,4));

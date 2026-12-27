@@ -25,7 +25,7 @@ const SGBX=(()=>{
     if(t==='g'){const x2=k==='x2';return {n:GLASSBOX[k]+' of the glass board',ty:'Board side, one for each player',face:face(onBoard({gray:true,glass:k},phWallSVG)),x:ref('Glass board').t,y:[['This side',x2?'A tile on a printed space scores double. Bonuses stay +'+BONUS.row+', +'+BONUS.col+' and +'+BONUS.colour+'.':'Nothing doubles. A full row pays +'+BONUS3.row+', a column +'+BONUS3.col+', a whole colour +'+BONUS3.colour+'.'],['Floor line',FLOOR3.join(', ')]]}}
     if(t==='k'){const pull=/^pull/.test(k),same=k==='keep'?ref('Walled kiln').t:k==='share'?ref('Sharing kiln').t:'';
       const x=same||KMARK[k].t.replace(/^[^:]+: /,'').replace(/^./,c=>c.toUpperCase())+'.';
-      return {n:'Gold kiln: '+(pull?'pulls '+TNAME[+k.slice(4)].toLowerCase():{extra:'one tile more',keep:'keeps',share:'shares',spare:'spare floor space'}[k]),ty:'Gold side of a two-sided kiln',face:face(goldDisc(k)),x,y:k==='spare'?[['Then','The kiln goes back at the end of the round. The Sun token never goes on it.']]:[]}}
+      return {n:'Gold kiln: '+(pull?'pulls '+TNAME[+k.slice(4)].toLowerCase():{extra:'one tile more',keep:'keeps',share:'shares',spare:'spare floor space'}[k]),ty:'Gold side of a two-sided kiln',face:face(goldDisc(k)),x,y:k==='spare'?[['Then','The kiln goes back at the end of the round. The Sun token counts as a floor tile, so it may lie there.']]:[]}}
     if(t==='f'){const e=ref(k==='mix'?'Mixed kiln':'Big kiln');return {n:e.n,ty:'Festival kiln',face:face(disc(k==='mix'?[0,1,2,3]:[0,0,1,2,3,3],k)),x:e.t}}
   }
   const G1=(k,l,L)=>({k,l,ids:L});

@@ -62,6 +62,6 @@ function x3Extras(legal, p) {
 function stillChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.still === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'still', 'data-v': v, type: 'button', 'aria-pressed': !!o.still === !!v ? 'true' : 'false', 'aria-label': 'The Night Distillers ' + n }, n)); }
 function setStill(o, on) { o.still = on ? 1 : 0; UI.prefs.still2 = o.still; try { savePrefs(); } catch (e) { } }
 // the Exchange Rack: it shares the second droplet with the test tubes, so one of the two is off
-function rackChips(o) { return [[0, 'Off'], [1, 'On']].map(([v, n]) => h('button.chipb' + (!!o.rack === !!v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'rack', 'data-v': v, type: 'button', 'aria-pressed': !!o.rack === !!v ? 'true' : 'false', 'aria-label': 'The Exchange Rack ' + n }, n)); }
-function setRack(o, on) { o.rack = on ? 1 : 0; if (o.rack && o.tubes) { o.tubes = 0; say('The test tubes are off: the rack uses the same droplet.'); } UI.prefs.rack1 = o.rack; try { savePrefs(); } catch (e) { } }
+function rackChips(o) { return [[0, 'Off'], [1, 'Score at end'], [2, 'Buy points']].map(([v, n]) => h('button.chipb' + ((+o.rack || 0) === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'rack', 'data-v': v, type: 'button', 'aria-pressed': (+o.rack || 0) === v ? 'true' : 'false', 'aria-label': 'The Exchange Rack ' + n }, n)); }
+function setRack(o, on) { o.rack = on === 2 ? 2 : on ? 1 : 0; if (o.rack && o.tubes) { o.tubes = 0; say('The test tubes are off: the rack uses the same droplet.'); } UI.prefs.rack1 = o.rack; try { savePrefs(); } catch (e) { } }
 const boxNames = o => (o.aunts ? ' · Hedge Aunts' : '') + (o.still ? ' · Night Distillers' : '') + (o.rack ? ' · Exchange Rack' : '');

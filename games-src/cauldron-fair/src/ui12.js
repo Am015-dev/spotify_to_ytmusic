@@ -14,6 +14,10 @@ const FORT_DRAW = (() => {
   const back = P('M74 64Q80 38 54 30M54 30l12 -6M54 30l10 9');
   return { lastdrop: drop(50, 46, '#9be08a') + P('M34 72h32'), bestnose: flask(50, 46) + P('M50 14l3 7h7l-6 5l3 7l-7 -4l-7 4l3 -7l-6 -5h7z', '#f2c14a'), pennyworth: coin(34, 50) + P('M52 50h12M60 44l7 6l-7 6') + C(78, 50, 10, '#e8862e'),
     whiteluck: C(50, 48, 22, '#f8f4ea') + T(50, 55, '3') + P('M50 12v7M22 26l6 5M78 26l-6 5'), softland: P('M24 60Q22 42 40 44Q46 28 60 40Q80 38 78 58Q76 70 60 68H36Q26 70 24 60z', '#fff') + P('M50 14l-5 13h9l-5 12', '#f2c14a'), bettertrade: C(30, 40, 14, '#3b82d6') + T(30, 47, '2', '#fff') + C(70, 58, 14, '#d6392f') + T(70, 65, '2', '#fff') + P('M48 30Q64 26 70 38M70 38l-9 -2M52 68Q36 72 30 60M30 60l9 2'),
+    auntguest: C(50, 56, 18, '#f3d3b4') + P('M26 44h48l-12 -6l-4 -22h-16l-4 22z', '#5a2f86') + P('M42 58h3M55 58h3M43 66q7 5 14 0'), twofold: C(36, 48, 16, '#e8862e') + C(64, 48, 16, '#e8862e') + T(50, 80, '2 = 3'),
+    redoffer: ruby(32, 40) + C(68, 40, 14, '#d6392f') + T(68, 46, '2', '#fff') + P('M26 70h44M60 62l10 8l-10 8'), nosy: P('M28 30Q48 30 50 56Q62 58 62 68Q52 74 42 68Q30 60 28 30z', '#f3d3b4') + C(42, 40, 4, '#3a2416') + T(70, 40, '?'),
+    rattrade: back + C(32, 44, 14, '#3b82d6') + T(32, 51, '4', '#fff'), rubydraw: ruby(34, 36) + ruby(66, 36) + P('M30 56h40l-6 24H36z', '#c98a4a'), rathire: back + ruby(30, 42),
+    kindreturn: C(36, 40, 16, '#f8f4ea') + T(36, 47, '3') + P('M54 34Q76 34 74 58M68 52l6 8l8 -7') + ruby(40, 72) + ruby(64, 72), ratcoin: coin(40, 40) + back,
     pennyback: coin(42, 52) + back, givetake: ruby(30, 46) + P('M46 40h14M54 34l7 6l-7 6M60 56H46M52 50l-7 6l7 6') + C(76, 48, 12, '#3fa04a'), fullbasket: P('M24 48h52l-7 26H31z', '#c98a4a') + P('M32 48Q34 20 50 20Q66 20 68 48') + C(40, 42, 8, '#e8862e') + C(58, 41, 8, '#3fa04a') + P('M28 60h44'), smallgift: P('M28 44h44v30H28z', '#7ab8d8') + P('M24 34h52v11H24z', '#d6392f') + P('M50 34v40M50 34Q34 18 32 28Q34 35 50 34Q66 18 68 28Q66 35 50 34', '#f2c14a'), strongdrop: drop(42, 50) + back };
 })();
 function fortSrc(c) {

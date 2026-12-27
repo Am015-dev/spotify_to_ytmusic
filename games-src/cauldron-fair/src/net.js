@@ -70,7 +70,7 @@ function netHumans() {
 }
 function netPlan() {
   const o = UI.opt || DEF, hum = netHumans(), np = Math.min(o.aunts ? 5 : 4, Math.max(2, o.np || 2, hum.length)), lvl = o.level || 'normal';
-  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets, own: o.sets === 'own' ? ownSets(o) : null, tubes: !!o.tubes, aunts: !!o.aunts, still: !!o.still, rack: !!o.rack };
+  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets, own: o.sets === 'own' ? ownSets(o) : null, tubes: !!o.tubes, aunts: !!o.aunts, still: !!o.still, rack: +o.rack || 0 };
 }
 function netPlayers() {
   if (isClient()) return Array.isArray(NET.opt && NET.opt.pl) ? NET.opt.pl.slice(0, 12).map(p => ({ nm: cleanName(p && p.nm) || 'Player', by: p && typeof p.by === 'string' ? p.by.slice(0, 40) : '', host: !!(p && p.host), seat: p && Number.isInteger(p.seat) ? p.seat : -1 })) : [];
@@ -212,7 +212,7 @@ function netLobbyEl() {
     if (host) {
       const oo = UI.opt = UI.opt || Object.assign({}, DEF);
       const seg = (l, key, vals, lab) => h('div.seg', h('span.lbl', l), vals.map(v => h('button.chipb' + (oo[key] === v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': key, 'data-v': v, type: 'button' }, lab ? lab(v) : v)));
-      box.appendChild(h('div.opts', seg('Makers', 'np', npChoices(oo)), seg('Computer level', 'level', ['easy', 'normal', 'hard']), seg('Books', 'sets', setChoices(oo).map(x => x[0]).filter(v => v !== 'own'), v => v === 1 ? 'Beginner' : v === 'random' ? 'Random' : 'Set ' + v), h('div.seg', h('span.lbl', 'Hedge Aunts'), [0, 1].map(v => h('button.chipb' + (!!oo.aunts === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'aunts', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Night Distillers'), [0, 1].map(v => h('button.chipb' + (!!oo.still === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'still', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Exchange Rack'), [0, 1].map(v => h('button.chipb' + (!!oo.rack === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'rack', 'data-v': v, type: 'button' }, v ? 'On' : 'Off')))));
+      box.appendChild(h('div.opts', seg('Makers', 'np', npChoices(oo)), seg('Computer level', 'level', ['easy', 'normal', 'hard']), seg('Books', 'sets', setChoices(oo).map(x => x[0]).filter(v => v !== 'own'), v => v === 1 ? 'Beginner' : v === 'random' ? 'Random' : 'Set ' + v), h('div.seg', h('span.lbl', 'Hedge Aunts'), [0, 1].map(v => h('button.chipb' + (!!oo.aunts === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'aunts', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Night Distillers'), [0, 1].map(v => h('button.chipb' + (!!oo.still === !!v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'still', 'data-v': v, type: 'button' }, v ? 'On' : 'Off'))), h('div.seg', h('span.lbl', 'Exchange Rack'), [0, 1, 2].map(v => h('button.chipb' + ((+oo.rack || 0) === v ? '.on' : ''), { 'data-a': 'netopt', 'data-k': 'rack', 'data-v': v, type: 'button' }, ['Off', 'Score at end', 'Buy points'][v])))));
     }
     box.appendChild(h('p.sm', o.np + ' makers' + (ai > 0 ? ' · ' + ai + ' computer seat' + (ai > 1 ? 's' : '') + ' (' + (o.lv || 'normal') + ')' : '') + '. Empty seats go to the computer; a friend who leaves is replaced by it.'));
   }
