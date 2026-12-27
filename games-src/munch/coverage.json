@@ -1453,89 +1453,83 @@
     {
      "what": "Monsters",
      "published": 27,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 27,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monster boosts and moods",
      "published": 7,
-     "ours": 0,
-     "state": "ours",
+     "ours": 3,
+     "state": "part",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 3 counted under this kind by our sorting, 7 in the published count"
     },
     {
      "what": "Curses",
      "published": 11,
-     "ours": 2,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other door cards",
      "published": 3,
-     "ours": 0,
-     "state": "ours",
+     "ours": 7,
+     "state": "part",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 7 counted under this kind by our sorting, 3 in the published count"
     },
     {
      "what": "Items",
      "published": 23,
-     "ours": 2,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 23,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Item boosters",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "One-shots",
      "published": 8,
-     "ours": 1,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Level cards",
      "published": 7,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other treasures",
      "published": 2,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Blank cards (2 doors, 2 treasures)",
      "published": 4,
      "ours": 0,
-     "state": "ours",
+     "state": "part",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 0 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "All cards of the set",
      "published": 112,
-     "ours": 112,
-     "state": "in",
-     "source": "LIST"
+     "ours": 108,
+     "state": "part",
+     "source": "LIST",
+     "note": "the game holds 108 of 112"
     }
    ],
    "rules": [
@@ -1612,74 +1606,67 @@
     {
      "what": "Monsters",
      "published": 27,
-     "ours": 2,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 27,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monster boosts",
      "published": 7,
-     "ours": 0,
-     "state": "ours",
+     "ours": 5,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 5 counted under this kind by our sorting, 7 in the published count"
     },
     {
      "what": "Curses",
      "published": 8,
-     "ours": 1,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other door cards",
      "published": 1,
-     "ours": 0,
-     "state": "ours",
+     "ours": 3,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 3 counted under this kind by our sorting, 1 in the published count"
     },
     {
      "what": "Items",
      "published": 17,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 17,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Item boosters",
      "published": 3,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 3,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "One-shots",
      "published": 12,
-     "ours": 3,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Level cards",
      "published": 7,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other treasures",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "All cards of the set",
@@ -1757,89 +1744,84 @@
     {
      "what": "Copies of cards from the base box and earlier sets",
      "published": 18,
-     "ours": 18,
+     "ours": 17,
      "state": "in",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "printed cards only; 17 counted under this kind by our sorting, 18 in the published count"
     },
     {
      "what": "Steeds",
      "published": 9,
-     "ours": 2,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Hirelings",
      "published": 14,
-     "ours": 1,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 14,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monsters",
      "published": 27,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 27,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monster boosts",
      "published": 8,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Curses",
      "published": 5,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Items",
      "published": 12,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 12,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Boosters for items, steeds and hirelings",
      "published": 8,
-     "ours": 0,
-     "state": "ours",
+     "ours": 6,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 6 counted under this kind by our sorting, 8 in the published count"
     },
     {
      "what": "One-shots",
      "published": 4,
      "ours": 0,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 0 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "Level cards",
      "published": 5,
-     "ours": 0,
-     "state": "ours",
+     "ours": 4,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 4 counted under this kind by our sorting, 5 in the published count"
     },
     {
      "what": "Other treasures",
      "published": 2,
-     "ours": 0,
-     "state": "ours",
+     "ours": 10,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 10 counted under this kind by our sorting, 2 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2010,74 +1992,68 @@
     {
      "what": "Hirelings",
      "published": 2,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monsters",
      "published": 27,
-     "ours": 1,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 27,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monster boosts",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
+     "ours": 3,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 3 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "Curses",
      "published": 9,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Items",
      "published": 25,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Boosters for items and steeds",
      "published": 5,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "One-shots",
      "published": 9,
-     "ours": 0,
-     "state": "ours",
+     "ours": 8,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 8 counted under this kind by our sorting, 9 in the published count"
     },
     {
      "what": "Level cards",
      "published": 7,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Other treasures",
      "published": 3,
-     "ours": 0,
-     "state": "ours",
+     "ours": 4,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 4 counted under this kind by our sorting, 3 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2410,18 +2386,16 @@
     {
      "what": "Dungeons",
      "published": 20,
-     "ours": 4,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Portals (8 kinds, 2 each)",
      "published": 16,
-     "ours": 2,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 16,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "All cards of the set",
@@ -2538,90 +2512,83 @@
     {
      "what": "Cards for three or more races or classes",
      "published": 8,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 8,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Guest cards for several monsters",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Early epic cards",
      "published": 3,
      "ours": 0,
-     "state": "ours",
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 0 counted under this kind by our sorting, 3 in the published count"
     },
     {
      "what": "Monsters",
      "published": 11,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monster boosts",
      "published": 20,
-     "ours": 0,
-     "state": "ours",
+     "ours": 15,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 15 counted under this kind by our sorting, 20 in the published count"
     },
     {
      "what": "Boosts of boosts",
      "published": 6,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 6,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Curses",
      "published": 2,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Item boosters",
      "published": 11,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 11,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Stronger cheat cards",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
+     "ours": 3,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 3 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "Level cards",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 4,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Items, one-shots and other treasures",
      "published": 21,
-     "ours": 0,
-     "state": "ours",
+     "ours": 22,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 22 counted under this kind by our sorting, 21 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2714,82 +2681,77 @@
     {
      "what": "Centaur and Scalefolk cards",
      "published": 14,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 14,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Titles for races and classes",
      "published": 9,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 9,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Curses",
      "published": 14,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 14,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Steeds",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
+     "ours": 5,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 5 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "Hirelings",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
+     "ours": 3,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 3 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "Monster boosts",
      "published": 5,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monsters",
      "published": 23,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 23,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Boosters for steeds",
      "published": 4,
-     "ours": 0,
-     "state": "ours",
+     "ours": 6,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 6 counted under this kind by our sorting, 4 in the published count"
     },
     {
      "what": "Level cards",
      "published": 6,
-     "ours": 0,
-     "state": "ours",
+     "ours": 5,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 5 counted under this kind by our sorting, 6 in the published count"
     },
     {
      "what": "Items, one-shots and other treasures",
      "published": 23,
-     "ours": 0,
-     "state": "ours",
+     "ours": 22,
+     "state": "in",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 22 counted under this kind by our sorting, 23 in the published count"
     },
     {
      "what": "All cards of the set",
@@ -2875,18 +2837,16 @@
     {
      "what": "Dungeons",
      "published": 20,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 20,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Portals (8 kinds, 2 each)",
      "published": 16,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 16,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "All cards of the set",
@@ -2948,80 +2908,77 @@
     {
      "what": "Copies of cards from the base box and earlier sets",
      "published": 22,
-     "ours": 22,
-     "state": "in",
-     "source": "LIST"
+     "ours": 19,
+     "state": "part",
+     "source": "LIST",
+     "note": "printed cards only; 19 counted under this kind by our sorting, 22 in the published count"
     },
     {
      "what": "Curses",
      "published": 7,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 7,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Steeds",
      "published": 5,
-     "ours": 0,
-     "state": "ours",
+     "ours": 6,
+     "state": "part",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 6 counted under this kind by our sorting, 5 in the published count"
     },
     {
      "what": "Hirelings",
      "published": 5,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monster boosts",
      "published": 6,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 6,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Monsters",
      "published": 26,
-     "ours": 0,
-     "state": "ours",
+     "ours": 25,
+     "state": "part",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 25 counted under this kind by our sorting, 26 in the published count"
     },
     {
      "what": "Boosters for steeds and items",
      "published": 2,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 2,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "Level cards",
      "published": 6,
-     "ours": 0,
-     "state": "ours",
+     "ours": 5,
+     "state": "part",
      "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "note": "printed cards only; 5 counted under this kind by our sorting, 6 in the published count"
     },
     {
      "what": "Items, one-shots and other treasures",
      "published": 33,
-     "ours": 0,
-     "state": "ours",
-     "source": "PHOTO",
-     "note": "the set has this many; the others are cards of our own design. We follow the rules of the set and its mix of kinds, but do not copy the published cards one by one"
+     "ours": 33,
+     "state": "in",
+     "source": "PHOTO"
     },
     {
      "what": "All cards of the set",
      "published": 112,
-     "ours": 112,
-     "state": "in",
-     "source": "LIST"
+     "ours": 111,
+     "state": "part",
+     "source": "LIST",
+     "note": "the game holds 111 of 112"
     }
    ],
    "rules": [
