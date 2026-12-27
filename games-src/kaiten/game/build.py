@@ -51,7 +51,7 @@ body = body.replace(ptag, '<script type="text/plain" id="pixi-src">\n' + px + '\
 body = body.replace('</body>', '<script>\n' + rd(os.path.join(D, 'dev.js')) + '\n</script>\n<script>\n' + rd(os.path.join(SP, 'shell', 'gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
 # ?look=3d: three.js and the 3D restaurant as one lazy file in games/kaiten-kitchen/models/, fetched only when the address asks for it (src/look3d.js)
 three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); three = '!' + three[three.index('),') + 2:]   # without its console note, as in the other games
-look = '\n;\n'.join([three] + [rd(os.path.join(D, 'src', f)) for f in ('dishes3d.js', 'belt3d.js')]) + '\n'
+look = '\n;\n'.join([three] + [rd(os.path.join(D, 'src', f)) for f in ('dishes3d.js', 'belt3d.js', 'map3d.js')]) + '\n'
 M3 = os.path.join(SP, '..', 'games', 'kaiten-kitchen', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'belt3d.js'), 'w', encoding='utf-8').write(look)
 body = body.replace('@V@', __import__('hashlib').md5(look.encode('utf-8')).hexdigest()[:8])
 out = h + body
