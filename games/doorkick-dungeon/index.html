@@ -1290,6 +1290,18 @@ html body .gx-bar h1 span{font-family:inherit!important}
 /* a rival's blue shield says what it is, where the seat has room */
 .strw{display:none}html.rd.ph-p .opps:is(.n1,.n2) .opp.seat .strw,html.rd.ph-p #phopps:not(:has(.opp:nth-child(3))) .opp.seat .strw{display:inline-block!important;font:600 14px/24px var(--hand);color:#f6e7c4;margin-left:4px;vertical-align:top}
 
+/* four or more monsters: on a phone two rows of small name-and-level cards, on a wide screen smaller cards, so nothing overlaps or leaves the table */
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;grid-column:1/-1!important;width:100%!important;margin:0!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4))>.mon{width:auto!important;min-width:0;transform:none!important;margin:0!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card{display:flex!important;flex-direction:column;align-items:center;gap:2px;width:100%!important;height:96px!important;min-height:0!important;max-height:96px!important;overflow:hidden;margin:0!important;padding:4px 2px!important;transform:none!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card>:not(.cn):not(.aw){display:none!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card>.aw{display:block!important;position:relative;width:100%;flex:1;min-height:40px}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card .aw>:not(.tag){display:none!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card .tag{display:grid!important;place-items:center;position:absolute!important;left:50%!important;top:0!important;right:auto!important;transform:translateX(-50%)}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4)) .card .cn{font-size:13px!important}
+html.ph.ph.ph .arena .row.mons:has(>.mon:nth-child(4))>.mon>:not(.card){display:none}
+html:not(.ph) .arena .row.mons:has(>.mon:nth-child(5)){zoom:.72}
+
 </style>
 <style>
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
@@ -12130,7 +12142,7 @@ add('h',[
  ['design','hats','zaphat','Designer Label Dungeon','wear counts double','Headgear, armor and footgear give and sell double. Lose one of them: also lose 1 level.',{ehdesign:1}]]);
 // the boxes are whole: back on sale, in alphabetical order
 for(const k of ['e','h']){const i=XOUT.findIndex(e=>e.k===k);if(i<0)continue;const [e]=XOUT.splice(i,1),j=EXPS.findIndex(x=>x.k>k);EXPS.splice(j<0?EXPS.length:j,0,e)}
-if(typeof SHORTY!=='undefined'){const s={'xe-p-fresh':'All dungeons go. One new one.','xe-p-ceil':'A player loses a level. Swap a dungeon.','xe-p-spring':'All go up a level. Lose a dungeon.','xe-p-squeeze':'You enter a new dungeon first.','xe-p-open':'One more dungeon opens.','xe-p-passed':'A discarded dungeon returns.','xe-p-pity':'The lowest choose new dungeons.','xe-p-zap':'Swap one dungeon for a new one.','xh-p-glass':'All bonuses swap their sign.','xh-p-low':'New dungeon: small folk keep hats.','xh-p-grim':'New dungeon: undead -5, +1 treasure.','xh-p-tryout':'Highest die rolls keep their dungeons.','xh-p-trade':'New dungeon. Trade items for levels.','xh-p-frolic':'All go up a level. New dungeon.','xh-p-loud':'Keep one dungeon, or party for a level.','xh-p-plain':'New dungeon. That is all.'};Object.assign(SHORTY,s);if(typeof SHORT!=='undefined')Object.assign(SHORT,s)}
+if(typeof SHORTY!=='undefined'){const s={'xe-p-fresh':'All dungeons go. One new one.','xe-p-ceil':'A player loses a level. Swap a dungeon.','xe-p-spring':'All go up a level. Lose a dungeon.','xe-p-squeeze':'You enter a new dungeon first.','xe-p-open':'One more dungeon opens.','xe-p-passed':'A discarded dungeon returns.','xe-p-pity':'Each lowest hero picks a new dungeon.','xe-p-zap':'Swap one dungeon for a new one.','xh-p-glass':'All bonuses swap their sign.','xh-p-low':'New dungeon: small folk keep hats.','xh-p-grim':'New dungeon: undead -5, +1 treasure.','xh-p-tryout':'Highest die rolls keep their dungeons.','xh-p-trade':'New dungeon. Trade items for levels.','xh-p-frolic':'All go up a level. New dungeon.','xh-p-loud':'Keep one dungeon, or party for a level.','xh-p-plain':'New dungeon. That is all.'};Object.assign(SHORTY,s);if(typeof SHORT!=='undefined')Object.assign(SHORT,s)}
 })();
 // which of our monsters have tentacles, are demons, or are bringers of gifts
 for(const k of ['tentacles','xa-p-demon','xc-pond'])if(DEF[k])DEF[k].ehtent=1;
@@ -13430,7 +13442,7 @@ const P2SHORT=[[/^— (.+?)'s turn.*$/,"$1's turn"],[/ is hit by a curse: ([^.]+
   [/ is ready to fight\. .*$/,' is ready to fight'],[/ makes (.+?) (tougher|weaker) with (.+?) \((.+?)\)\.$/,' makes $1 $2: $4'],[/ rolls (\d)( \+?-?\d+)? to escape .+?: (.*)$/,' rolls $1$2: $3'],
   [/ loots the room and draws .*$/,' loots the room: 1 door card'],[/^(New dungeon: [^.]+)\. .*$/,'$1'],[/ conjures an illusion of (.+?): \+(\d+)\.$/,' adds an illusion: $1, +$2'],[/ sings for (.+?): (\d) against (\d)\. (.*)$/,' sings, $2 to $3: $4'],[/ can't pay .*? Loses (.*)$/,' can’t pay: loses $1'],[/^💀 (.+? dies).*$/,'$1!'],[/^Mishap from [^.]+\. /,'Mishap: '],[/ won't sue a fellow Thief.*$/,' won’t sue a Thief and leave'],[/loses all items and a level/,'loses items and a level'],[/ \((charity|tax|to make room)\)/,''],[/ \(Halfling double price\)/,''],[/ finds a loophole: (.+?) is worn .*$/,' cheats: wears $1'],[/ plays (.+?): go(?:es)? up a level\.$/,' plays $1: level +1'],[/ plays (.+?): (.+?) brings a date!$/,' plays $1: a second $2 joins'],[/ plays (.+?): (.+?) goes up a level\.$/,' gives $2 a level'],[/ rolls (\d) and gets caught stealing .*$/,' rolls $1: caught stealing, level −1'],[/ rolls (\d) and steals (.+?) from .*$/,' rolls $1: steals $2'],[/ carries (.+?)\. Not worn.*$/,' carries $1, not worn'],[/, offering (\d)/,': offers $1'],[/ and gives? .* treasures?\.$/,'']];
 function p2You(t,nm){const e=nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const base=v=>({is:'are',has:'have',goes:'go',does:'do',"can't":'can’t'}[v]||(/ies$/.test(v)?v.slice(0,-3)+'y':/(ss|sh|ch|x)es$/.test(v)?v.slice(0,-2):/[^s]s$/.test(v)?v.slice(0,-1):v));
-  return t.replace(new RegExp(`${e}['’]s`,'g'),'your').replace(new RegExp(`^${e} (\\S+)`),(m,v)=>'You '+base(v)).replace(/^(You .*? and )(\w+s)\b/,(m,a,v)=>a+base(v)).replace(new RegExp(`\\b${e}\\b`,'g'),'you').replace(/^(You .*): gets away!/,'$1: you get away!').replace(/^./,x=>x.toUpperCase())}
+  return t.replace(new RegExp(`${e}['’]s`,'g'),'your').replace(new RegExp(`^${e} (\\S+)`),(m,v)=>'You '+base(v)).replace(/^(You .*? and )(\w+s)\b/,(m,a,v)=>a+base(v)).replace(new RegExp(`\\b${e}\\b`,'g'),'you').replace(/^(You .*): gets away!/,'$1: you get away!').replace(/\byou gets\b/gi,m=>m[0]+'ou get').replace(/([.!] )you\b/g,'$1You').replace(/^./,x=>x.toUpperCase())}
 function p2Cap(l){let t=l.t;for(const [r,x] of P2SHORT)t=t.replace(r,x);if(bfCap(t,12)!==t)t=t.split(/(?<=[.!])\s/)[0];const me=PB.me;if(me>=0&&G.pl[me]&&P(me).human&&G.mode!=='ai')t=p2You(t,P(me).nm);return bfCap(t.replace(/\.$/,''),12)}
 // the card an event is about: the longest card name in the line
 let p2Names=null;function p2Card(t){if(!p2Names||p2Names.gid!==G.gid){const m={};Object.keys(G.C).forEach(i=>{const n=cd(+i).n;if(!(n in m))m[n]=+i});p2Names={gid:G.gid,l:Object.entries(m).sort((a,b)=>b[0].length-a[0].length)}}
@@ -13802,7 +13814,7 @@ function promptHTML(me){const s=sideToAct();const p=s>=0?P(s):null;const mine=me
     if(q.kind==='help'){const f=P(q.from);say=`${esc(f.nm)} asks for your help against ${cb.mons.map(m=>esc(cname(m.id))).join(' and ')}. The offer: ${q.item!=null?esc(cname(q.item)):`${q.n} treasure${q.n===1?'':'s'}`}.${q.first?` ${esc(f.nm)} picks first.`:''}`;tip=`With you: ${sideStr(cb)+pStr(P(me))} vs ${monStr(cb)}. If you lose, you both run away.`;acts=btn({act:'opt',opt:'yes'},'Help','good')+btn({act:'opt',opt:'no'},'Refuse')}
     if(q.kind==='trade'){const it=id=>`<b>${esc(cname(id))}</b>${cd(id).b?` (+${cd(id).b})`:''}`;say=`${esc(P(q.from).nm)} offers you ${it(q.give)} for your ${it(q.get)}.`;acts=btn({act:'opt',opt:'yes'},'Swap','good')+btn({act:'opt',opt:'no'},'Keep mine')}
     if(q.kind==='rescue'){say='Caught! You can still get away.';ol=['Use an escape card, or take the Mishap.'];acts=by('use').map(m=>btn(m,'Use '+esc(cname(m.card)),'good')).join('')+btn({act:'opt',opt:'no'},'Take the Mishap','danger')}
-    if(q.kind==='pick'){say=q.text||'Choose one.';acts=q.why==='cave'?q.opts.map((v,i)=>btn({act:'pick',opt:i},esc(P(v).nm)+', level '+P(v).lvl)).join(''):q.why==='dunpick'||q.why==='ehdun'?q.opts.map((v,i)=>btn({act:'pick',opt:i},esc(DUN[v].n)+': '+esc(DUN[v].x))).join(''):q.why==='dunold'?q.opts.map((v,i)=>btn({act:'pick',opt:i},DUN[v]?'Leave '+esc(DUN[v].n):esc(v))).join(''):q.opts.map((v,i)=>v==='hand'?btn({act:'pick',opt:i},'A random card from their hand'):v==='lvl'?btn({act:'pick',opt:i},'Lose the levels'):typeof v==='number'?btn({act:'pick',opt:i},esc(cname(v))+(cd(v).b?` ${cd(v).b>0?'+':''}${cd(v).b}`:''),'pickchip'):typeof v==='number'?`<button class="btn opt${recK&&mvKey({act:'pick',opt:i})===recK?' rec':''}" data-mv='${esc(JSON.stringify({act:'pick',opt:i}))}' style="padding:2px">${cardHTML(v,{size:'xs',attr:'tabindex="-1"',notitle:1}).replace('<button','<span').replace(' data-card=',' data-pcard=').replace(/<\/button>$/,'</span>')}</button>`:btn({act:'pick',opt:i},v==='hand'?'Discard my hand':esc(v))).join('');if(q.why==='handOr')acts=btn({act:'pick',opt:0},'Discard my whole hand')+btn({act:'pick',opt:1},'Lose '+q.cont.n+' levels')}
+    if(q.kind==='pick'){say=q.text||'Choose one.';acts=q.why==='cave'||q.cont&&q.cont.f==='ceil'?q.opts.map((v,i)=>btn({act:'pick',opt:i},esc(P(v).nm)+', level '+P(v).lvl)).join(''):q.why==='dunpick'||q.why==='ehdun'?q.opts.map((v,i)=>btn({act:'pick',opt:i},esc(DUN[v].n)+': '+esc(DUN[v].x))).join(''):q.why==='dunold'?q.opts.map((v,i)=>btn({act:'pick',opt:i},DUN[v]?'Leave '+esc(DUN[v].n):esc(v))).join(''):q.opts.map((v,i)=>v==='hand'?btn({act:'pick',opt:i},'A random card from their hand'):v==='lvl'?btn({act:'pick',opt:i},'Lose the levels'):typeof v==='number'?btn({act:'pick',opt:i},esc(cname(v))+(cd(v).b?` ${cd(v).b>0?'+':''}${cd(v).b}`:''),'pickchip'):typeof v==='number'?`<button class="btn opt${recK&&mvKey({act:'pick',opt:i})===recK?' rec':''}" data-mv='${esc(JSON.stringify({act:'pick',opt:i}))}' style="padding:2px">${cardHTML(v,{size:'xs',attr:'tabindex="-1"',notitle:1}).replace('<button','<span').replace(' data-card=',' data-pcard=').replace(/<\/button>$/,'</span>')}</button>`:btn({act:'pick',opt:i},v==='hand'?'Discard my hand':esc(v))).join('');if(q.why==='handOr')acts=btn({act:'pick',opt:0},'Discard my whole hand')+btn({act:'pick',opt:1},'Lose '+q.cont.n+' levels')}
     if(q.kind==='ward'){say=`A curse is coming: ${esc(cname(q.curse))}. ${esc(cd(q.curse).x)}`;ol=['Cancel it with your '+esc(cname(q.ring))+'?'];acts=btn({act:'opt',opt:'yes'},'Cancel the curse','good')+btn({act:'opt',opt:'no'},'Let it happen')}
     if(q.kind==='orc'){say=`Curse: ${esc(cname(q.curse))}. ${esc(cd(q.curse).x)}`;ol=['As an Orc you may lose a level instead.'];acts=btn({act:'opt',opt:'yes'},'Lose a level instead','good')+btn({act:'opt',opt:'no'},'Take the curse')}
     if(q.kind==='wild'){const c=cd(q.card);say=`A wild steed: ${esc(c.n)}, +${c.b}. Keep it, or fight it (level ${c.asMon.lvl}) for a level?`;acts=btn({act:'opt',opt:'no'},'Keep it','good')+btn({act:'opt',opt:'yes'},`Fight it (${pStr(P(me))} vs ${Math.max(1,c.asMon.lvl+dn('mon'))})`)}
@@ -13881,7 +13893,7 @@ function moveLabel(m){const c=m.card!=null?cd(m.card):null;const me=viewSeat();c
   default:return m.act}}
 // who picks first from the treasure is part of the bargain
 const askAct=()=>UI.askFirst?'ask2':'ask';
-const firstBtn=()=>`<button class="btn" data-a="askfirst" aria-pressed="${!!UI.askFirst}">First pick: ${UI.askFirst?'you':'helper'}</button>`;
+const firstBtn=()=>`<button class="btn" data-a="askfirst" aria-pressed="${!!UI.askFirst}">Treasure: ${UI.askFirst?'you pick':'helper picks'} first</button>`;
 function askHTML(me){const cb=G.cb;const opts=validMoves(me).filter(m=>m.act===askAct());const who=[...new Set(opts.map(m=>m.tgt))];const co=coach(me);const recK=UI.hints&&co.rec?mvKey(co.rec):null;const offs=UI.hints?helpOffers(me,askAct()):[];
     return `<div class="asks" role="group" aria-label="Ask for help"><b>Ask for help</b><span class="small">Pick a helper and your offer, out of ${cbTreasure(cb)} treasures. They add their strength. If you still lose, you both run.</span>${firstBtn()}${who.map(i=>{const o=offs.find(x=>x.i===i);return `<div><b>${esc(P(i).nm)}</b> <span class="small">(strength ${pStr(P(i))}${pStr(P(i))+sideStr(cb)>monStr(cb)?', enough to win':', not enough'}${o&&o.yes!=null?`; will say yes for ${o.yes}`:o&&o.wins&&!o.human?'; will say no':''})</span><div class="acts" style="margin:.2rem 0">${opts.filter(m=>m.tgt===i).map(m=>`<button class="btn${recK&&mvKey(m)===recK?' rec':''}" data-mv='${esc(JSON.stringify(m))}'>offer ${m.opt}</button>`).join('')}</div></div>`}).join('')}<div><button class="btn" data-a="close">Cancel</button></div></div>`}
 function infoHTML(c){return `${phOn()&&c.x?`<p class="zx">${esc(c.x)}</p>`:''}${c.t==='monster'?`<p class="small">Level ${c.lvl} · ${c.tr} treasure${c.tr===1?'':'s'}${(c.lv||1)>1?` · worth ${c.lv} levels`:''}.<br>Mishap: ${esc(c.badt||'lose a level')}</p>`:''}${c.t==='item'?`<p class="small">${[kindLabel(c),tagOf(c).replace(/<[^>]+>/g,''),c.g?c.g+' gold':'no value'].filter(Boolean).join('. ')}${c.req?`. ${[].concat(c.req).map(r=>r[0]==='!'?'not for '+(TRAITS[r.slice(1)]||r.slice(1)):'only for '+(TRAITS[r]||r)).join(', ')}`:''}</p>`:''}<p class="when small"><b>When you can play it:</b> ${esc(whenText(c))}</p>`}
@@ -13905,6 +13917,7 @@ function startHTML(){const n=UI.n||DEFN;let saved=null;try{saved=localStorage.ge
   const open=UI.quick===true||online;const story=open||typeof campLine!=='function'?'':`<button class="btn qrow" data-a="story">📖 Story<small class="qsum">Please Knock: 20 stops, 4 bosses</small></button>${campLine()}`;
   // one column: title, tagline, ONE big button (Play, which opens the options), Continue only with a save, then Story (all segmented controls in one style); How to play and Music live in the top bar
   return `<div class="dlg paper start dk2"${typeof NET!=='undefined'&&NET.on?' style="animation:none"':''}><h2>Doorkick Dungeon</h2><p class="tagline">Kick doors. Fight monsters. Stab friends.</p>
+   ${open||saved||typeof tutBtn!=='function'?'':tutBtn('btn qrow')}
    ${open?'':`<button class="btn primary bigb" data-a="quick" aria-expanded="false">Play the full game<small class="qsum">${quickSum()}</small></button>`}
    ${open?'':`<button class="btn qrow" data-a="boxes">Boxes and cards<small class="qsum">${BX.sum()}: choose, or look at the cards</small></button>`}
    ${saved&&!open?'<button class="btn" data-a="load">Continue saved game</button>':''}
@@ -13913,7 +13926,7 @@ function startHTML(){const n=UI.n||DEFN;let saved=null;try{saved=localStorage.ge
    ${online?`<h3>🌐 Play online</h3>${onlineBlock()}`:''}${guest?'<p class="small muted">The host chooses the seats, the computer skill and the expansions.</p>':startOpts(n,online)}
    ${online||UI.mode==='ai'?'':`<div class="seg"><button class="btn tgl ${UI.learn===true?'on':''}" id="hintsBlearn" data-a="learnon" aria-pressed="${UI.learn===true}">${UI.learn===true?'✓':'○'} Hints while I play</button></div>`}
    ${online?'':`<button class="btn primary pulse" data-start="${UI.mode||'F'}">Start<small class="qsum">${quickSum()}</small></button>`}<button class="btn qback" data-a="quick" aria-expanded="true">Back</button></div>`:''}
-   ${typeof tutBtn==='function'?tutBtn('btn'):''}${!net&&typeof onlineBlock==='function'&&!online?onlineBlock():''}</div>`}
+   ${typeof tutBtn==='function'&&(open||saved)?tutBtn('btn'):''}${!net&&typeof onlineBlock==='function'&&!online?onlineBlock():''}</div>`}
 function startOpts(n,online){const xm=EXPS.filter(e=>DEFEX[e.k]);return `<div class="xsum"><p><b>${xm.length?`With ${xm.length} expansion${xm.length>1?'s':''}: ${xm.map(e=>esc(e.n)).join(', ')}`:'Base box only'}</b></p><div class="seg"><button class="btn" data-set="ex" data-v="base">Base box only</button><button class="btn" data-set="ex" data-v="on">All extras</button></div><button class="btn qrow" data-a="boxes">Boxes and cards<small class="qsum">See every card, box by box</small></button></div>
    <h3>${online?'Seats (friends first, the computer fills the rest)':'Heroes at the table'}</h3><div class="seg">${[3,4,5,6].map(k=>`<button class="btn ${n===k?'on':''}" data-set="n" data-v="${k}">${k}</button>`).join('')}</div>
    <h3>Computer skill</h3><div class="seg">${['easy','normal','hard'].map(k=>`<button class="btn ${(UI.lvl||'normal')===k?'on':''}" data-set="lvl" data-v="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
@@ -14098,7 +14111,7 @@ function bfMark(){document.querySelectorAll('.askf').forEach(x=>x.remove());if(t
 // where the picked card goes and what that does, in whole words
 function bfAim(id,ms){const c=cd(id),m=ms[0].m,z=ms[0].z;
   if(ms.some(x=>x.z!==z&&!BFSIDE.includes(x.m.act))&&z[0]!=='p')return ['the side','help it'];
-  if(isB(c))return ['your hero','fix it to a card'];if(m.act==='arrow')return ['a side','shoot an arrow'];if(m.act==='shadow')return ['a rival','steal a card'];if(m.act==='trouble')return ['the door','fight it'];if(m.act==='resurrect')return ['the door','use the last discard'];if(c.sp==='portal')return ['the door','open the portal'];if(m.act==='phantom')return ['your hero',`add its level (+${c.lvl})`];if(m.act==='enthrall')return ['a rival','sing for help'];if(c.steed)return ['your hero','ride it'];if(c.sp==='poach')return ['a rival','take their hireling'];
+  if(isB(c))return ['your hero','fix it to a card'];if(m.act==='arrow')return ['a side','shoot an arrow'];if(m.act==='shadow')return ['a rival','steal a card'];if(m.act==='trouble')return ['the door','fight it'];if(m.act==='resurrect')return ['the door','use the last discard'];if(c.sp==='portal')return ['the door','open the portal'];if(m.act==='phantom')return ['your hero',`add its level (+${c.lvl})`];if(m.act==='enthrall')return ['a rival','sing for help'];if(c.steed){const o=steedIds(P(viewSeat()))[0];return ['your hero',o!=null?`swap steeds: ${cname(o)} is thrown away`:'ride it']}if(c.sp==='poach')return ['a rival','take their hireling'];
   if(z==='hero')return ['your hero',c.t==='item'?'wear it':c.t==='race'||c.t==='class'?'become '+c.n:c.t==='level'?'go up a level':'use it'];
   if(z[0]==='p')return ['a rival',c.t==='curse'?'curse them':m.act==='give'?'give it':m.act==='backstab'?'backstab them':m.act==='steal'?'steal it':c.t==='level'?'give a level':'use it'];
   if(z==='disc')return ['the discard pile','throw it away'];return [z==='fh'?'the heroes':'the monster',m.act==='toss'?'throw it away':'use it']}
@@ -14241,20 +14254,21 @@ function qLine(me){const q=G.q;switch(q.kind){
   case 'help':return `Help ${P(q.from).nm.split(/[ ,]/)[0]} for ${q.item!=null?cname(q.item):`${q.n} treasure${q.n===1?'':'s'}`}?`;
   case 'now':return `Play ${cname(q.card)} right now?`;case 'dodge':return 'Pay a card to outrun the curse?';case 'eat':return `Eat ${cname(q.card)}, or fight it?`;
   case 'stray':return 'Give your whole hand for this steed?';case 'trade':return `Swap your ${cname(q.get)} for ${cname(q.give)}?`;case 'rescue':return 'Caught! Use an escape card, or take it?';
-  case 'pick':return bfCap(String(q.text||'Choose one.').replace(/<[^>]+>/g,''),8);case 'ward':return `Use ${cname(q.ring)} against the curse?`;case 'orc':return `${cname(q.curse)}: take it, or lose a level?`;
+  case 'pick':return String(q.text||'Choose one.').replace(/<[^>]+>/g,'');case 'ward':return `Use ${cname(q.ring)} against the curse?`;case 'orc':return `${cname(q.curse)}: take it, or lose a level?`;
   case 'wild':return `${cname(q.card)}: ride it or fight it?`;case 'shed':return 'Your steed is slow. Leave it?';case 'fall':return `Let ${cname(P(me).hire)} take the fall?`;
   case 'glue':return 'Make them roll again?';case 'lawyer':return 'Swap 2 treasures for 2 new?';case 'fetch':return 'Throw it to escape?'}return 'Choose one.'}
 function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return '';const p=P(s);const mine=me>=0&&s===me&&P(me).human;
   if(!mine){if(p.human)return 'Waiting for '+p.nm+'…';const cb=G.cb;if(cb&&cb.who!==s&&cb.help!==s)return p.nm+' may meddle in the fight…';return p.nm+'’s turn…'}
-  if(G.q)return qLine(me);const vm=validMoves(me);const cardy=vm.some(m=>m.card!=null&&m.act!=='sell'&&!bfHarm(m)&&bfZone(m,me));const cb=G.cb;
+  if(G.q)return qLine(me);const vm=validMoves(me);const ls=window.DKLS&&DKLS();if(ls&&ls.say&&G.phase===ls.at)return ls.say;const cardy=vm.some(m=>m.card!=null&&m.act!=='sell'&&!bfHarm(m)&&bfZone(m,me));const cb=G.cb;
   switch(G.phase){
-    case 'setup':return vm.some(m=>m.card!=null&&!bfHarm(m)&&bfZone(m,me)==='hero')?'Tap or drag glowing cards onto your hero':cardy?'Tap or drag a curse onto a rival':'All set? Tap Ready';
+    case 'setup':return vm.some(m=>m.card!=null&&!bfHarm(m)&&bfZone(m,me)==='hero')?(vm.some(m=>m.card!=null&&cd(m.card).t==='curse')?'Tap or drag items here, curses onto rivals':'Tap or drag glowing cards onto your hero'):cardy?'Tap or drag a curse onto a rival':'All set? Tap Ready';
     case 'window':return cardy?'Curse '+curPl().nm+'? Drag a card on them':curPl().nm+' is about to kick the door';
     case 'main':return cardy?'Play glowing cards, then kick the door':'Tap the door to kick it';
     case 'after':return vm.some(m=>m.act==='trouble'&&!bfHarm(m))?'Empty room: loot, or drag a monster in':'Empty room: tap Loot';
     case 'post':return cardy?'Play glowing cards, then end your turn':'End your turn';
     case 'charity':{const t=charityTargets(P(me));const x=Math.max(0,P(me).hand.length-handLimit(P(me)));const k=`Keep ${handLimit(P(me))}: `;return t.length?k+`give ${x} to `+P(t[0]).nm:k+`discard ${x}`}   // the limit and the count, on every screen (review r2 #10)
-    case 'combat':if(cb.stage==='act'&&(cb.who===me))return winning(cb)?'You’re winning! Tap Fight':'Losing! Add cards, get help, or run';
+    case 'combat':if(cb.stage==='act'&&(cb.who===me)){if(winning(cb))return 'You’re winning! Tap Fight';if(vm.some(m=>m.act==='run'))return 'Losing! Add cards, get help, or run';
+        const n=new Set(vm.filter(m=>m.act==='ask').map(m=>m.tgt)).size;return n?`Ask ${n===1?'the last rival':n===2?'both rivals':'every rival'} first, then you may run`:'Losing! Add cards'}
       return cardy?(cb.who===me?'Drag a card onto the fight':P(cb.who).nm+'’s fight: drag a card to meddle'):'Let the fight go on'}
   return ''}
 // ---- hooks into the existing screens ----
@@ -14277,15 +14291,16 @@ function bfAv(p,cls){const kind=classes(p)[0]||(races(p)[0]==='halfling'?'half':
     const i=h.indexOf('<p class="say">');const tag=`<p class="bfline${xs?' xtell x-'+xt.x3:''}">${esc(line)}</p>`;
     if(i>=0)h=h.slice(0,i)+tag+h.slice(i);else h=h.replace(/(<div class="who">.*?<\/div>)/,'$1'+tag);return h};
   const _render=render;render=function(){const S=BF.snap;const r=_render.apply(this,arguments);try{bfAfter(S)}catch(e){UI.lastErr='bf '+e}return r}})();
+function bfNoGlow(me,id){const ls=window.DKLS&&DKLS();if(ls&&ls.no&&ls.no(id))return true;const c=cd(id);return !!c.steed&&steedIds(P(me)).some(o=>o!==id&&(cd(o).b||0)>=(c.b||0))}
 function bfAfter(S){if(!G){BF.snap=null;BF.pick=null;bfFinger(null);return}
   {const me=viewSeat();const mine=me>=0&&sideToAct()===me&&!G.winner;document.documentElement.classList.toggle('bf-wait',!mine);
-    document.querySelectorAll('.mine .hand .card.play').forEach(c=>{const ms=mine?bfMoves(me,+c.dataset.card):[];if(!ms.length){c.classList.remove('play','sug');c.classList.add('bf-no');return}
+    document.querySelectorAll('.mine .hand .card.play').forEach(c=>{const id=+c.dataset.card,ms=mine&&!bfNoGlow(me,id)?bfMoves(me,id):[];if(!ms.length){c.classList.remove('play','sug');c.classList.add('bf-no');return}
       const cb=G.cb,myF=cb&&(cb.who===me||cb.help===me);const mean=ms.every(x=>x.z[0]==='p'||(!myF&&(x.z==='ms'||x.z[0]==='m'))||(!myF&&x.z==='fh'&&false));c.classList.toggle('bf-mean',mean)})}
   document.querySelectorAll('.mine .gear .gchip.eqoff').forEach(c=>{if(!c.querySelector('.bfx'))c.insertAdjacentHTML('beforeend','<span class="bfx" aria-hidden="true">✗ not worn</span>')});const N=bfSnap();BF.snap=N;bfMark();bfDiff(S,N);const me=viewSeat();setTimeout(()=>{try{bfTeach(me)}catch(e){}},30)}
 // ---- input: tap to pick up / tap a glowing spot; or drag with a finger or mouse ----
 document.addEventListener('click',e=>{if(Date.now()<BF.eat){e.stopPropagation();e.preventDefault();return}
   const t=e.target;if(!G)return;const k=t.closest('[data-a="bfkick"]')||(()=>{const b=t.closest('[data-mv]');try{return b&&JSON.parse(b.dataset.mv).act==='kick'?b:null}catch(x){return null}})();
-  if(k){e.stopPropagation();e.preventDefault();BF.pick=null;bfKick();return}
+  if(k){e.stopPropagation();e.preventDefault();if(BF.pick!=null&&bfMoves(viewSeat(),BF.pick).some(x=>x.z==='door')){bfDrop(BF.pick,'door',null);return}BF.pick=null;bfKick();return}
   if(BF.ask&&t.closest('[data-a="askfirst"]')){e.stopPropagation();e.preventDefault();UI.askFirst=!UI.askFirst;bfMark();return}
   if(BF.ask&&!t.closest('#bulbbtn')){const z=t.closest('[data-bfz^="ask"]');e.stopPropagation();e.preventDefault();BF.ask=null;
     if(z){const i=+z.dataset.bfz.slice(3);const n=BF.askN&&BF.askN[i];if(n!=null){const a=askAct();UI.askFirst=false;uiAct({act:a,tgt:i,opt:n});return}}bfMark();return}
@@ -14828,6 +14843,12 @@ hlpAfter();
       debrief: 'Level 10 from a monster kill: you won the dungeon.' }
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
+  // where a lesson's goal differs from the usual advice, the line and the glow follow the goal
+  var FOCUS = {
+    sell: { at: 'main', say: 'Tap Sell, pick items worth 1,000 gold', no: function () { return true; } },
+    charity: { at: 'post', say: 'Tap End turn and keep both level cards', no: function (id) { return /^l[12]$/.test(G.C[id]); } },
+    warrior: { at: 'combat', say: 'Tap Fight: a Warrior wins ties', no: function () { return true; } } };
+  window.DKLS = function () { return L.on && G && G.les ? FOCUS[GXST.state().id] : null; };
   // ---- hooks while a lesson runs: scripted rivals and dice, nothing saved over the player's real game
   function hook() {
     var of = refresh; refresh = function () {
@@ -14852,7 +14873,7 @@ hlpAfter();
       if (e.detail.type === 'close' && L.on) { L.on = 0; window.TUTG = false; UI.pause = false; clearTimeout(window.aiTimer); window.aiTimer = null; if (G && G.les) { G = null; UI.info = true; BF.pick = null; BF.ask = null; try { GXH.hide(); } catch (x) { } render(); } }
     });
     // the title screen and the menu list Lessons (ui.js asks tutBtn for a button); the top-bar button sits under the title card on a phone
-    window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Lessons</button>'; };
+    window.tutBtn = function (cls) { return G && G.mode === 'net' && !G.winner ? '' : '<button class="' + cls + '" type="button" data-lessons="1">Lessons<small class="qsum">New here? Start with these</small></button>'; };
     document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-lessons]'); if (b) { e.stopPropagation(); try { GX.close(); } catch (x) { } GXST.picker(); } }, true);
     window.DKL = { L: L, stage: stage, give: give, inst: inst };
     if (!G) render();   // the title was drawn before tutBtn existed
@@ -14865,13 +14886,13 @@ hlpAfter();
     var slot = function () {
       var st = GXST.state(), bar = document.querySelector('.gx-bar'), mine = document.querySelector('.tbl .mine'), opps = q1('.tbl .opps', '#phopps')();
       if (!document.documentElement.classList.contains('ph') || st.phase === 'picker' || !bar || !mine) return null;
-      var rival = opps && (st.id === 'curse' || G && G.phase === 'charity' || !!opps.querySelector('[data-bfz]')), top = (rival ? opps : bar).getBoundingClientRect().bottom + 2;
-      var score = rival ? null : q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
+      var skip = q1('#phchip.p2skip')(), rival = opps && (st.id === 'curse' || G && G.phase === 'charity' || !!opps.querySelector('[data-bfz]')), top = (rival ? opps : bar).getBoundingClientRect().bottom + 2;
+      var score = rival || skip ? null : q1('.arena .sline')();   // in a fight the score must stay in view: the card goes over the header and stops above it
       return { left: 6, top: score ? 4 : top, right: innerWidth - 6, bottom: score ? score.getBoundingClientRect().top - 2 : mine.getBoundingClientRect().top - 2 };
     };
     GXST.init({ game: 'doorkick-dungeon', scenarios: lessons, phoneSlot: slot, noBtn: true,   // the title and the menu list Lessons (tutBtn): no extra button that lands off screen
      
-      keepClear: ['.gx-bar', '.hand', '.mine .top', '.mine .gear', '#prompt', '.fbtns', '.opps', '#phopps'],
+      keepClear: ['.gx-bar', '.pile', '.trk', '.hand', '.mine .top', '.mine .gear', '#prompt', '.fbtns', '.opps', '#phopps'],
       settled: function () { return !!G && G.les && !BF.kicking && !document.getElementById('bfrev') && !UI.busy && UI.pass == null && (!!G.winner || sideToAct() === 0 || G.active !== 0); } });
   };
   setTimeout(go, 300);
@@ -15835,6 +15856,16 @@ const PAGES=[
   ['line','Left out: listening at the door and shared victory.']]}];
 GXR.init({key:'doorkick-dungeon',title:'How to play',pages:()=>PAGES.filter(p=>!p.on||p.on()).map(p=>Object.assign({},p,{blocks:p.blocks.filter(b=>!b.on||b.on()).map(b=>b[0]==='table'?['table',b[1].filter(r=>!r.on||r.on())]:b)})),drawer:'dkRules',opens:'[data-a="rules"]',onClose:()=>schedule(),
   colors:{paper:'#f8f0dc',ink:'#2a1a0a',soft:'#553d22',line:'#d8c49a',head:'#3a2210',headInk:'#fbf1d2',go:'#7a1f31',goInk:'#fff6dc',tile:'#efe0bd'}});
+})();
+
+</script>
+<script>
+/* ?look=3d: the room behind the door in 3D (trial, off by default). This little piece is all that every player loads: it fetches
+   models/room3d.js (three + cast3d.js + room3d.js, joined by build.py) only when the address asks for it. No WebGL or no file: today's table stays. */
+(function(){
+  if(typeof IS_JSDOM!=='undefined'&&IS_JSDOM||!/[?&]look=3d(&|$)/.test(location.search))return;
+  try{const gl=document.createElement('canvas').getContext('webgl2');if(!gl)return;const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){return}
+  const s=document.createElement('script');s.src='models/room3d.js?v=8f693f41';s.async=true;document.head.appendChild(s);
 })();
 
 </script>

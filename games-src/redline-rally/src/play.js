@@ -173,7 +173,14 @@ async function driveResolve(ev0, g0, tok) {
   }
   G.cars.forEach(function (c) { visSync(c.i); if (UI.vis[c.i].gone) placeCar(c.i); }); UI.busy = false; UI.skip = false; UI.hurry = false; UI.act = -1; $('#againB').hidden = true; $('#game').classList.remove('moving'); setTags([]); drawRivals();
   if (UI.stage) { if (UI.stage.after(G)) return; } else if (G.over) { say('The race is over.', 'good'); await wait(1200); if (off()) return; return showResult(); }
-  if (window.__noPlan) return; planFor(needPlans(G)[0]);
+  if (window.__noPlan) return; if (rivalsHome()) return offerEnd(); planFor(needPlans(G)[0]);
+}
+function rivalsHome() { return !G.offered && !G.over && !G.hot && !UI.season && !UI.cmpDef && G.cars.length > 1 && G.cars.every(function (c) { return c.i === UI.seat ? !c.fin : !!c.fin || !!c.out; }); }
+function offerEnd() {
+  G.offered = true; var me = UI.seat;
+  sheet('<h2>All rivals are home</h2><p>You are ' + ord(rankList(G).indexOf(me) + 1) + ' of ' + G.cars.length + '. Nobody can change the places now.</p><div class="col"><button class="btn go" id="endR">See the result</button><button class="btn" id="onR">Drive on to the line</button></div>', true);
+  $('#endR').onclick = function () { closeModal(); G.phase = 'over'; G.over = true; G.rank = rankList(G); if (UI.stage) { lsSet('rr_first', 'done'); UI.stage = null; $('#skipB').hidden = true; } showResult(); };
+  $('#onR').onclick = function () { closeModal(); planFor(needPlans(G)[0]); };
 }
 
 /* ---------- which rivals get a moment of their own: only one who passes me, fills a space ahead of me, or spins ---------- */
@@ -223,7 +230,10 @@ async function playLoud(ev, line, off) {
   await payOwed(i); if (off()) return; trail(i, from, Math.round(v.p)); await wait(1500); if (off()) return;
   visSync(i); placeCar(i); setTags([]); drawRivals(); where(); UI.act = -1; await tapToGo();
 }
-function cardsLine(ev) { var e = ev.filter(function (x) { return x.t === 'play'; })[0]; return e ? (e.cards.length > 1 ? ' plays ' + e.cards.map(function (x) { return x.v; }).join(' + ') : '') + ': speed ' + e.speed + '.' : ': too few cards, no move.'; }
+function stayLine(speed, me, who) { var n = me ? 'You' : who; return speed === 0 ? 'Speed 0: ' + n + (me ? ' stay' : ' stays') + ' where ' + (me ? 'you are.' : 'it is.') : n + (me ? ' are' : ' is') + ' boxed in and cannot move.'; }
+function pickable(x) { var u = upgId(x.card) && UPG[upgId(x.card)]; return !!(u && u.vals); }
+function cardSays(x) { return pickable(x) ? UPG[upgId(x.card)].vals.join(' or ') : x.v; }
+function cardsLine(ev) { var e = ev.filter(function (x) { return x.t === 'play'; })[0]; return e ? (e.cards.length > 1 ? ' plays ' + e.cards.map(cardSays).join(' + ') : '') + ': speed ' + e.speed + '.' : ': too few cards, no move.'; }
 function payOwed(i) { var d = UI.vis[i].eng - G.cars[i].eng; return d > 0 ? payHeat(i, d, 600 / d) : d < 0 ? coolHeat(i, -d) : 0; }
 
 /* a rival who changes nothing for me: the same steps, one car after the other from the front, only shorter and without moving my view */
@@ -257,7 +267,7 @@ async function playEvents(ev, off) {
     else if (e.t === 'play') {
       if (v.cards.length !== e.cards.length) v.cards = e.cards.map(function () { return { back: 1 }; });
       for (var q = 0; q < e.cards.length; q++) { var x = e.cards[q]; v.cards[q] = { x: x.card, v: x.v, fresh: 1 }; if (x.flips) { v.deck = Math.max(0, v.deck - x.flips.length); v.disc += x.flips.length; } sfx('card'); refresh(i); v.cards[q].fresh = 0; await wait(e.cards.length > 1 ? 420 : 300); if (off()) return; }
-      say(s('play', 'plays') + ' ' + (e.cards.length > 1 ? e.cards.map(function (x) { return x.v; }).join(' + ') + ': ' : '') + 'speed ' + e.speed + '.'); v.sp = e.speed; await wait(700);
+      say(s('play', 'plays') + ' ' + (e.cards.length > 1 ? e.cards.map(cardSays).join(' + ') + ': ' : '') + 'speed ' + (e.cards.some(pickable) ? e.speed + ' so far' : e.speed) + '.'); v.sp = e.speed; await wait(700);
     }
     else if (e.t === 'cool') { say(s('cool', 'cools') + ' ' + e.n + ' heat back into the engine.', me ? 'good' : ''); await coolHeat(i, e.n); await wait(me ? 700 : 450); }
     else if (e.t === 'boost') { say(s('boost', 'boosts') + (e.free ? ' for free: +' : ' for 1 heat: +') + e.add + '.'); if (!e.free) await payHeat(i, 1); sfx('boost'); v.fire = LIVE.t; var bq = carXY(i); puff(bq.x - Math.cos(bq.a) * 46, bq.y - Math.sin(bq.a) * 32, 16, { c: '#ff9a3c', r: 7, g: 24 }); v.deck = Math.max(0, v.deck - e.flips.length); v.disc += Math.max(0, e.flips.length - 1); v.cards.push({ x: String(e.add), v: e.add, fresh: 1 }); refresh(i); v.cards[v.cards.length - 1].fresh = 0; v.sp = e.speed; await wait(800); }
@@ -266,7 +276,7 @@ async function playEvents(ev, off) {
       if (e.t === 'step') say(stepSay(i, e.why));
       if (e.t === 'draft') { sfx('slip'); say(s('draft', 'drafts') + ' ' + plural(e.n, 'space') + ' further: no speed.'); }
       if (e.t === 'slip') { sfx('slip'); say(s('slipstream', 'slipstreams') + ' ' + plural(e.to - e.from, 'space') + ' further.'); }
-      if (e.to > v.p) { var w1 = v.p; setTags([]); if (e.t === 'move') sfx('engine'); v.slip = e.t === 'slip'; lookAt(Math.round(v.p), e.to, driveMs(e.to - v.p)); await drive(i, e.to, driveMs(e.to - v.p)); v.slip = false; if (off()) return; if (me) await myPass(i, w1, off); if (off()) return; } else if (e.to === e.from) { say(s('are', 'is') + ' boxed in and cannot move.'); await wait(700); }
+      if (e.to > v.p) { var w1 = v.p; setTags([]); if (e.t === 'move') sfx('engine'); v.slip = e.t === 'slip'; lookAt(Math.round(v.p), e.to, driveMs(e.to - v.p)); await drive(i, e.to, driveMs(e.to - v.p)); v.slip = false; if (off()) return; if (me) await myPass(i, w1, off); if (off()) return; } else if (e.to === e.from) { say(stayLine(v.sp, me, nameOf(i))); await wait(700); }
     }
     else if (e.t === 'corner') { var kk = cornerAt(e.idx); setTags([cornerTag(kk, 'Limit ' + e.limit + ', speed ' + e.speed + ': ' + (e.cost ? e.cost + ' heat' : 'fine'), (e.cost ? 'bad' : 'good') + ' flash')]); if (e.cost) { say(s('pay', 'pays') + ' ' + e.cost + ' heat: ' + e.speed + ' in a ' + e.limit + ' corner.', me ? 'warn' : ''); await payHeat(i, e.cost); await wait(500); } else if (me) { sfx('clean'); cheer(.45); say('Corner ' + e.limit + ' at speed ' + e.speed + ': no heat.', 'good'); await wait(900); } }
     else if (e.t === 'spin') {
