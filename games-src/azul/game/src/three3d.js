@@ -124,6 +124,8 @@ function buildTileMats(){V3.tmat=[];V3.gmat=[];const wf=fbm(77,4,3,128);const WH
       const m=emat(new THREE.MeshPhysicalMaterial({map:t.map,roughnessMap:t.rough,roughness:1,normalMap:t.nrm,normalScale:new THREE.Vector2(.8,.8),clearcoat:1,clearcoatRoughness:.04,clearcoatNormalMap:wob,clearcoatNormalScale:new THREE.Vector2(.22,.22),metalness:0,envMapIntensity:1.1}));
       if(k===PRISM){m.iridescence=.9;m.iridescenceIOR=1.5;m.iridescenceThicknessRange=[180,520]}vs.push([m,side])}
     V3.tmat.push(vs);V3.gmat.push([new THREE.MeshBasicMaterial({map:vs[0][0].map,transparent:true,opacity:.55,depthWrite:false}),new THREE.MeshBasicMaterial({color:TBASE[k],transparent:true,opacity:.4,depthWrite:false})])}}
+// a new tile look: paint the textures of the two changed glazes again
+function retile(){if(!V3.tmat)return;for(const k in LOOK2)V3.tmat[k].forEach(([m],v)=>{const t=tileTextures(+k,rng(1000+k*17+v*5));for(const [a,b] of [['map','map'],['roughnessMap','rough'],['normalMap','nrm']]){m[a].dispose();m[a]=t[b]}if(!v){V3.gmat[k][0].map=t.map}})}
 function tileGeo(){const s=TSZ/2-.06,r=.1,bt=.05,bs=.05,dp=TD-.1;const sh=rrPath(new THREE.Shape(),-s,-s,2*s,2*s,r);
   const g=new THREE.ExtrudeGeometry(sh,{depth:dp,bevelEnabled:true,bevelThickness:bt,bevelSize:bs,bevelSegments:3,curveSegments:4});
   extrudeUV(g,(x,y)=>[x/(2*s)+.5,y/(2*s)+.5],(x,y,z)=>[Math.atan2(y,x)/(2*Math.PI)+.5,(z+bt)/(dp+2*bt)]);g.rotateX(-Math.PI/2);g.translate(0,bt,0);g.computeBoundingSphere();return g}

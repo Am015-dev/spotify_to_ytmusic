@@ -357,7 +357,8 @@
    ]
   },
   {
-   "id": "x1", "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
+   "id": "x1",
+   "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
    "name": "Prism tiles (wild tiles promo)",
    "year": 2017,
    "switch": "on by default",
@@ -461,7 +462,8 @@
    ]
   },
   {
-   "id": "x2", "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
+   "id": "x2",
+   "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
    "name": "The two odd kilns and doubling chips",
    "year": 2018,
    "switch": "on by default",
@@ -548,7 +550,8 @@
    ]
   },
   {
-   "id": "x3", "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
+   "id": "x3",
+   "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
    "name": "Glass-frame boards",
    "year": 2020,
    "switch": "off: a board side, chosen under Wall; part of Surprise me",
@@ -658,7 +661,8 @@
    ]
   },
   {
-   "id": "x4", "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
+   "id": "x4",
+   "checked": "23 Dec 2026, independent check: azul/game/sim/extras-check.test.js, rule sheet read again",
    "name": "Five gold kilns (from a later special edition of the base game)",
    "year": 2022,
    "switch": "off: one special kiln set at a time, odd kilns are on",
@@ -852,15 +856,15 @@
    "id": "x6",
    "name": "Cosmetic extras",
    "year": "not public",
-   "switch": "off: not finished yet",
+   "switch": "off: a look, chosen on the Boxes page (it changes no rule)",
    "items": [
     {
      "what": "Alternate tile sets, 20 tiles each, that replace one colour",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 2,
+     "state": "part",
      "source": "LIST",
-     "note": "number of sets from shop listings only"
+     "note": "two looks (blue, red), our own patterns, checked by azul/game/sim/look.test.js; a workshop mod shows these two, the count of 6 is from shop listings only; the other 4 looks were not found in 5 mods"
     },
     {
      "what": "Resin first-player marker (replaces the card one of the first print)",
@@ -876,9 +880,10 @@
      "rule": "Tile look",
      "change": "a set only replaces the look of one colour; no rule changes",
      "kind": "replaces",
-     "state": "missing",
+     "state": "part",
      "test": "",
-     "source": "LIST"
+     "source": "LIST",
+     "note": "switch on the Boxes page; 2 of 6 looks"
     }
    ]
   }

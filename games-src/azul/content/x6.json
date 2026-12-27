@@ -1,0 +1,11 @@
+{
+ "box": "x6",
+ "kind": "look only, no rule",
+ "tile_sets_in_shops": 6,
+ "tiles_per_set": "20 (shop listings)",
+ "seen": [
+  {"key": "red-second-look", "replaces": "red", "source": "photo", "note": "a pattern of arrows from the corners to a star"},
+  {"key": "blue-second-look", "replaces": "blue", "source": "photo", "note": "a lattice of pointed ovals"}
+ ],
+ "unknown": "the other 4 sets: which colour each replaces and how it looks"
+}

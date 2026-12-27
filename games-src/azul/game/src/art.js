@@ -26,6 +26,17 @@ const MOTIF=[
   // Prism: soft rainbow bands and a four-point sparkle
   [{d:'M0 0H22L0 22ZM0 34L34 0H48L0 48ZM0 60L60 0H74L0 74Z',f:'#9ad1f0',a:.55},{d:'M100 100H78L100 78ZM100 66L66 100H52L100 52ZM100 40L40 100H26L100 26Z',f:'#f5b3d4',a:.55},
    {d:starPath(50,50,4,40,9,-Math.PI/2),f:'#8a63d2'},{d:starPath(50,50,4,20,5,-Math.PI/4),f:'#ffd66b'}]];
+// The second look of two glazes (a look only, no rule changes): a ring knot on blue, nested diamonds on red. Chosen on the Boxes page.
+const LOOK2={
+  0:[{d:circ(35,35,21)+circ(65,35,21)+circ(35,65,21)+circ(65,65,21),f:'#8fc0f0',a:.9},{d:circ(35,35,13)+circ(65,35,13)+circ(35,65,13)+circ(65,65,13),f:'#1d4aa3'},{d:starPath(50,50,4,20,7,0),f:'#f5ecd6'},{d:circ(50,50,5),f:'#2c5fbf'}],
+  2:[{d:'M50 9L91 50L50 91L9 50Z',f:'#f6dcb3'},{d:'M50 21L79 50L50 79L21 50Z',f:'#8f2420'},{d:'M50 33L67 50L50 67L33 50Z',f:'#f0b27a'},{d:circ(50,50,7),f:'#8f2420'},{d:circ(12,12,6)+circ(88,12,6)+circ(12,88,6)+circ(88,88,6),f:'#f0b27a'}]};
+const LOOK1={0:MOTIF[0],2:MOTIF[2]};
+let sgLook=false;try{sgLook=localStorage.getItem('sgz_look')==='1'}catch(e){}
+function sgUseLook(){for(const k in LOOK2)MOTIF[k]=(sgLook?LOOK2:LOOK1)[k]}
+sgUseLook();
+function sgSetLook(v){if(v===sgLook)return;sgLook=v;try{localStorage.setItem('sgz_look',v?'1':'0')}catch(e){}sgUseLook();
+  const d=document.querySelector('#defs');if(d)d.innerHTML=glazeDefs();if(typeof retile==='function')retile()}
+const motifSVG=paths=>paths.map(p=>`<path d="${p.d}" fill="${p.f}"${p.a?` opacity="${p.a}"`:''}/>`).join('');
 // SVG <symbol>s for every glaze, and a tile at (x,y) of size s
 function glazeDefs(){return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${MOTIF.map((m,k)=>`<symbol id="gz${k}" viewBox="0 0 100 100">${k===PRISM&&window.gxExp&&gxExp('tile-prism')?`<image href="${gxExp('tile-prism')}" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></symbol>`:`<rect width="100" height="100" rx="12" fill="${TBASE[k]}"/>${m.map(p=>`<path d="${p.d}" fill="${p.f}"${p.a?` opacity="${p.a}"`:''}/>`).join('')}<rect x="3" y="3" width="94" height="94" rx="10" fill="none" stroke="${TRIM[k]}" stroke-width="5"/><path d="M8 14Q12 8 22 8H60" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>`}`).join('')}
   <symbol id="gzsun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#f6c84c" stroke="#a8661a" stroke-width="5"/><path d="${rays(50,50,12,22,42,5)}" fill="#e07a1f"/><circle cx="50" cy="50" r="20" fill="#ffe7a0" stroke="#a8661a" stroke-width="3"/><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#8a4a10">1</text></symbol></defs></svg>`}

@@ -17,6 +17,7 @@ const SGBX=(()=>{
   const copies=e=>e.c+' in the box';
   function card(id){
     const t=id[0],k=id.slice(2);
+    if(t==='l'){const n=TNAME[k]+' tile, second look';return {n,ty:'A look, not a rule',face:face(svg('0 0 100 100',`<rect width="100" height="100" rx="12" fill="${TBASE[k]}"/>`+motifSVG(LOOK2[k])+`<rect x="3" y="3" width="94" height="94" rx="10" fill="none" stroke="${TRIM[k]}" stroke-width="5"/>`)),x:'With this box in, the '+TNAME[k].toLowerCase()+' tiles wear this pattern. They score as before.'}}
     if(t==='t'){const e=ref(TNAME[k]);return {n:TNAME[k]+' tile',ty:copies(e),face:face(tile(+k)),x:e.t}}
     if(t==='p'){const e=ref(k);return {n:k,ty:'Piece, '+copies(e),face:face(COMP[k]()),x:e.t,y:(e.sub||[]).map((s,i)=>[i?'Also':'Note',s]).concat(k==='Player board'?[['Printed wall','each colour has its own space in every row'],['Unmarked wall',ref('Unmarked wall').t.replace('Grey wall: s','S')],['Floor line',FLOOR.join(', ')]]:[])}}
     if(t==='w'){const e=ref('Prism tile');return {n:e.n,ty:'Wild tile, '+copies(e),face:face(tile(PRISM)),x:e.t,y:(e.sub||[]).map(s=>{const [a,...b]=s.split(': ');return [a,b.join(': ')]})}}
@@ -39,12 +40,12 @@ const SGBX=(()=>{
       {print:'4 two-sided boards and the clear frames for them.',p:'Missing: the 4 clear frames. Tiles cannot slip on a screen, so the board has a glass rim. Choose the side under Wall in Quick game, Change.'}),
     box('x4','Gold kilns','Kilns with a gold side and five kinds of effect.',['gold'],9,()=>[G1('k','Gold sides',ids('k',gold))],{print:'9 two-sided kilns: 1 adds a tile, 5 pull a colour, 1 keeps, 1 shares, 1 is a spare floor.',p:'One special kiln set at a time.'}),
     box('x5','Festival kilns','The mixed kiln and the big kiln.',['fest'],2,()=>[G1('f','Kilns',ids('f',fest))],{p:'One of the two is in a game. Choose which in Quick game, Change.'}),
-    box('x6','Other tile looks','Extra tile sets that change a look, not a rule.',null,6,()=>[G1('p','Solid first-player marker',['p:Sun token'])],{say:'missing: 0 of 6 tile sets',inL:'missing',inT:'not in the game',p:'Missing: 6 other tile sets of 20 tiles. Their looks are not public. The solid first-player marker is our Sun token.'})];
+    box('x6','Other tile looks','New patterns for two colours. A look, not a rule.',['looks'],6,()=>[G1('l','Tile looks',ids('l',Object.keys(LOOK2))),Object.assign(G1('p','Solid first-player marker',['p:Sun token']),{extra:true})],{what:'tile sets',p:'Not in the game yet: 4 other tile sets. Their looks are not public. The solid first-player marker is our Sun token.'})];
   const ex=()=>UI.setup.ex,one={odd:'kilns',gold:'kilns'};
   let bulk=false;   // "All expansions" turns every switch in one go: the first kiln set keeps the place
   return GXBOX({boxes:B,card,
-    get:k=>k==='prism'?!!ex().prism:k==='glass'?!!ex().glass:k==='fest'?fest.includes(ex().kilns):ex().kilns===k,
-    put:(k,v)=>{const e=ex();if(k==='prism')e.prism=v;else if(k==='glass')e.glass=v?e.glass||'x2':'';else{const now=k==='fest'?fest.includes(e.kilns):e.kilns===k;
+    get:k=>k==='looks'?sgLook:k==='prism'?!!ex().prism:k==='glass'?!!ex().glass:k==='fest'?fest.includes(ex().kilns):ex().kilns===k,
+    put:(k,v)=>{const e=ex();if(k==='looks')sgSetLook(v);else if(k==='prism')e.prism=v;else if(k==='glass')e.glass=v?e.glass||'x2':'';else{const now=k==='fest'?fest.includes(e.kilns):e.kilns===k;
         if(!v){if(now)e.kilns=''}else if(!bulk){if(!now)e.kilns=k==='fest'?fest[0]:k;bulk=true;queueMicrotask(()=>bulk=false)}}},
     save:saveExtras,title:()=>UI.modal==='start'||UI.modal==='quick',render:()=>{BF.menu=false;render()},play:()=>{const b=$('#modal [data-ui="start"]');if(b)b.click()}});
 })();
