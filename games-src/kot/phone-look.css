@@ -210,6 +210,10 @@ html.sk.ph.ph.ph #ob #pacts .btn,html.sk.ph.ph.ph #ob #pacts .btn *{text-shadow:
 html.ph .dlg.start .xts>p{margin-left:8px}
 /* a question is open: the curse never lies over its headline (law 2) */
 html.ph body:has(#ob #choice:not(.hidden)) #curse{visibility:hidden}
+/* the buy box is open: with many buttons under the shop it reaches up to the curse, so the curse steps aside (owner, 27 Dec: name and Buy were hidden) */
+html.ph body:has(#ob #obcard.on) #curse{visibility:hidden}
+/* the bar under the table is never wider than the screen, whatever its dock measures (owner, 27 Dec: Log was cut off) */
+html.ph.ph-p .gx-dock #bfrace:not([hidden]){right:auto;width:100%;max-width:100vw;box-sizing:border-box}
 /* the eye stays (law 1): what I can play besides stands right under the dice (onboard.js obExtras), and a card read during the roll opens over the dice, its OK near those buttons */
 #obxa{display:none}html.ph-p:not(.ph-l) #ob #obxa:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;order:1;pointer-events:auto}
 #obxa .btn{margin:0;width:100%;min-height:46px;padding:4px 8px;box-sizing:border-box;display:block;font-size:15px;line-height:1.15;color:var(--ink);text-shadow:none;max-width:none}#obxa .btn:only-child{grid-column:1/-1}

@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-27",
+  "game": "gloamwar",
+  "title": "Every war reaches its end",
+  "items": [
+   "All 34 pieces of the governors box and all 62 of the peoples box are in",
+   "More than 20 cards and warlords corrected",
+   "Towers and catapults wait until every printed piece is found",
+   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
+   "Switch it on or off under Boxes and cards",
+   "The victory screen always comes, also after the last step into the Furnace.",
+   "Every battle shows its result, and card texts and the lamp fit on the phone."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Clearer turns",
   "items": [
@@ -483,19 +498,6 @@
   "items": [
    "Green and yellow start with the printed step and prices",
    "At most four growth points a chapter, and rare cards in the River score"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "gloamwar",
-  "title": "The masked rider",
-  "items": [
-   "All 34 pieces of the governors box and all 62 of the peoples box are in",
-   "More than 20 cards and warlords corrected",
-   "Towers and catapults wait until every printed piece is found",
-   "A new hero card for the Empire: a strategos of the Thrakans becomes a hero for one battle",
-   "Switch it on or off under Boxes and cards"
   ],
   "check": ""
  },
