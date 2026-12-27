@@ -1094,18 +1094,18 @@
    },
    "setup": {
     "side": "D",
-    "lim": 10,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Anatol Plains, then Chaldon Smiths to war with 4 envoy steps of your own by the end of turn 10.",
+    "text": "Bring Anatol Plains, then Chaldon Smiths to war with 5 envoy steps of your own by the end of turn 9.",
     "k": "war",
     "nats": [
      "hl",
      "df"
     ],
-    "env": 4
+    "env": 5
    },
    "twist": null,
    "hints": true,
