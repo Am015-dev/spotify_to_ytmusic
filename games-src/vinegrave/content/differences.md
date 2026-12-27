@@ -20,7 +20,11 @@
 - Compared, no difference: base 40 items, 35 artifacts, 15 guardians, 12 helpers (both sides), 16 ruins; x4 18 items, 12 artifacts, 5 guardians, 4 helpers, 4 idols, 8 ruins, 23 of 24 leader cards, 6 leader boards; x5 21 items, 13 artifacts, 3 guardians, 4 helpers, 8 idols, 5 ruins, 8 leader cards, 2 leader boards; x7 4 guardians, 8 helpers, 10 idols, 4 ruins; x7 night and day crew tile schedules (rule sheet).
 - Fixed, card text only: "pass for this round and ." on the round calendar; a single choice that may be skipped now says "you may".
 - Base ruin with "2 compasses or a free item": a newer side (1 coin more) belongs to the later expansion x8; ours is the base side, correct.
-- x7 solo, arrow on the back of the two crew temple tiles: one source (tile backs in one mod); read as pictured it is what we have (night left, day right). The same mod disagrees with our printed-tile reading on many base crew tiles, so this is weak. Tiles kept: without them the computer player wins far more alone (day 36 of 40, with it 0 of 40).
+- x7 solo crew temple tiles: the rule book (second round) confirms both tiles and what they do, as built. The arrow on their backs is still from one mod only (night left, day right, as built), and that mod's arrows on the base tiles disagree with the other mods' sheets: "?".
+
+## Third pass (27 Dec): leader and promo rule sheets
+- x4 parcel card (leader rule book): travel plane, free, bought item to the hand, back in hand every round: as built.
+- Stones (promo rules), fixed: a solo rule exists (copy one of 3 random cards the rival has taken), copying nothing is allowed, a copied "exile this card" takes the Stones.
 
 ## Not compared
-- x4 parcel card (its picture was not found), x5 monkey helper and the two simple starts, x5 encounters, x7 day tiles, altars and board, bonus tile positions and step connections on the boards.
+- x5 monkey helper and the two simple starts, x5 encounters, x7 day tiles, altars and board, bonus tile positions and step connections on the boards.

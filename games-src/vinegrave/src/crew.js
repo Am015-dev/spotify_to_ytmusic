@@ -46,7 +46,7 @@
       if (a === 'buyi' || a === 'buya') {
         var take = function (want, top) {
           var C = G.row.map(function (x, r) { return r; }).filter(function (r) { return G.row[r] && card(G.row[r]).t === want && !card(G.row[r]).block; }), pv = function (r) { return card(G.row[r]).vp; }; if (!C.length) return null;
-          var bv = (top ? Math.max : Math.min).apply(null, C.map(pv)), best = side(C.filter(function (r) { return pv(r) === bv; })), cd = card(G.row[best]); R.vp += cd.vp; E.ST.crewTook(G, cd.id); G.row[best] = null; G.ev.push({ s: -2, k: 'rivalbuy', r: best }); refillRow(G); met(G, -2, want); return cd.name;
+          var bv = (top ? Math.max : Math.min).apply(null, C.map(pv)), best = side(C.filter(function (r) { return pv(r) === bv; })), cd = card(G.row[best]); R.vp += cd.vp; R.got = (R.got || []).concat(cd.id); E.ST.crewTook(G, cd.id); G.row[best] = null; G.ev.push({ s: -2, k: 'rivalbuy', r: best }); refillRow(G); met(G, -2, want); return cd.name;
         }, A = a === 'buyi' ? ['item', 'art'] : ['art', 'item'], got = [take(A[0], bold), wild ? take(A[1], false) : null].filter(Boolean);
         if (got.length) said = 'takes ' + got.join(' and ') + ' from the stall';
       }

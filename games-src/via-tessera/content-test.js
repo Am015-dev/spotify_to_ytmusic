@@ -1,5 +1,5 @@
 // compares the game's data with content/ (the facts read from the printed pieces): node content-test.js
-global.window = global; const D = require('./src/data.js'); global.VTD = D; require('./src/maps-x.js'); require('./src/tiles.js');
+global.window = global; const D = require('./src/data.js'); global.VTD = D; require('./src/maps-x.js'); require('./src/tiles.js'); require('./src/fish.js');
 const C = f => require('./content/' + f + '.json'), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let bad = 0, n = 0; const ok = (c, t) => { n++; if (!c) { bad++; console.log('FAIL ' + t); } };
 const card = id => { const c = D.CARDS[id], o = { act: c.act, patron: c.god, cost: c.cost, deck: c.deck }; if (c.coins) o.coins = c.coins; if (c.spec) o.good = c.spec; return JSON.stringify(o); };
@@ -14,4 +14,5 @@ for (const box of ['base', 'x1', 'x2', 'x3', 'x5', 'x6', 'x7']) for (const id in
 const x2 = C('x2'); ok(same(D.SALT_SWAP, x2.salt_takes_the_place_of), 'salt swap'); ok(same(D.FORUM_NEED, x2.cards_taken_back_for_place), 'forum places');
 ok(same(Object.values(D.TILES).filter(t => t.box === 1).map(t => ({ key: t.id, colour: t.blue ? 'blue' : 'green', with: t.role || null, effect: t.what, copies: 1 })), x2.forum_tiles), 'forum tiles');
 ok(same(D.WINE_SURCHARGE, C('x6').card_display_other_side), 'wine display');
+const x7 = C('x7'); ok(same(D.FMARKET, x7.fish_market), 'fish market sides'); ok(same(Object.fromEntries(Object.entries(D.STALLS).map(([k, v]) => [k, v.f])), x7.fish_to_pay), 'fish to pay');
 console.log((bad ? 'FAIL' : 'PASS') + ' content-test: ' + (n - bad) + ' of ' + n); process.exit(bad ? 1 : 0);

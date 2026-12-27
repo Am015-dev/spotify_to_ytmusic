@@ -30,7 +30,7 @@
     "plane": 1
    },
    "activation": "artifact rule as always: free effect when bought; later played from hand by paying 1 tablet",
-   "text": "Choose an opponent's deck. Take any one card from it, use a copy of its effect, then put that card on top of their deck.",
+   "text": "Choose an opponent's deck. Take any one card from it, use a copy of its effect (or none), then put that card on top of their deck. An effect that exiles the card exiles the Stones.",
    "source": "photo"
   },
   {
@@ -49,7 +49,6 @@
    "source": "photo"
   }
  ],
- "unknown": [
-  "how many cards of an opponent's deck may be looked through when the deck is empty; solo rival has no card deck (rule for alone not on the card)"
- ]
+ "unknown": [],
+ "solo_rule_for_omen_stones": "printed promo rules: shuffle the artifacts and items the rival has acquired, draw 3, these can be copied; copying none is allowed"
 }

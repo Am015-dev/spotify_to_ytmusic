@@ -21,10 +21,13 @@
 - city tokens, region markers, 27 forum tiles and their places 4/6/8/10, hillside fish market
 - solo deck III: only used with the rival as third player; its 6 cards have the cost and patron of base deck III, which the game deals there
 - boxes x1 to x5 and x7 print no cards
+- Misty Isle map (25 towns with the two start towns, 10 regions, 37 roads, 21 sea lanes, letters, start): all equal
+- fish market, coast side and hillside: order of the ten stalls and fish to pay all equal
 - market deck I Envoy costs tools in two card scans; one later scan shows grain: tools kept
 
 ## Not compared (no picture found in the mods searched)
-- maps misty, quarters, volcano, oursea, narrowsea; coast side of the fish market; the eight tiles of x4; fish markers
+- maps quarters, volcano, oursea, narrowsea: all 11 mods of the game list other maps only (every board and tile picture looked at); they stay as they are, unread
+- the eight tiles of x4: every mod holds the same 27 forum tiles and no others; fish markers: a picture only
 - volcano tiles and markers, ship track, bonus spaces for carts
 - Open Sea extra costs differ from the card display's other side; which is right for that board: ?
 

@@ -155,5 +155,73 @@
     "S": []
    }
   }
+ },
+ "fish_market": {
+  "coast": [
+   [
+    "card"
+   ],
+   [
+    "brick"
+   ],
+   [
+    "trade"
+   ],
+   [
+    "fine"
+   ],
+   [
+    "crew"
+   ],
+   [
+    "purse8"
+   ],
+   [
+    "food"
+   ],
+   [
+    "house"
+   ],
+   [
+    "tool"
+   ],
+   [
+    "purse3"
+   ]
+  ],
+  "hill": [
+   [
+    "purse8",
+    "purse3"
+   ],
+   [
+    "crew",
+    "brick"
+   ],
+   [
+    "house",
+    "food"
+   ],
+   [
+    "trade",
+    "tool"
+   ],
+   [
+    "card",
+    "fine"
+   ]
+  ]
+ },
+ "fish_to_pay": {
+  "card": 2,
+  "brick": 1,
+  "trade": 1,
+  "fine": 1,
+  "crew": 1,
+  "purse8": 2,
+  "food": 1,
+  "house": 1,
+  "tool": 1,
+  "purse3": 1
  }
 }

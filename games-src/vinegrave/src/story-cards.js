@@ -13,12 +13,28 @@
     FX.cornet2 = function (G, s, o, rest, main) { var no = o.no.concat(o.k); return then(G, s, V.HELP[G.helpers[o.k][0]].s.concat(no.length < 3 ? [{ st: 'cornet', no: no }] : []), rest, main); };
     // a card of another deck: use a copy, the card goes on top of that deck. Sorted, so the order of the deck stays secret
     FX.spy = function (G, s, o, rest, main) {
-      var L = []; G.p.forEach(function (z, j) { if (j !== s) z.deck.forEach(function (id) { if (!L.some(function (y) { return y.of === j && y.id === id; })) L.push({ st: 'copy', id: id, of: j, say: 'use a copy of ' + card(id).name + ' (' + z.name + ')' }); }); });
-      return ask(G, s, rest, main, L.sort(function (a, b) { return a.say < b.say ? -1 : 1; }).map(function (y) { return [y]; }));
+      if (G.rival) {   // alone: 3 at random of the items and artifacts the crew has taken; copying none is allowed
+        var some = E.shuf(G, (G.rival.got || []).slice()).slice(0, 3); if (!some.length) return 0;
+        G.q = { h: 'or', seat: s, ops: rest, main: main, d: { opts: some.map(function (id) { return [{ st: 'copy', id: id, say: card(id).name + ': ' + V.opText(card(id).ops) }]; }), why: 'spy' } }; return 1;
+      }
+      // two steps, so that the list stays short: which card to copy, or copy nothing and only choose the card that goes on top
+      var L = spyList(G, s, o.top); if (!L.length) return 0;
+      if (!o.top) L.push([{ st: 'spy', top: 1, say: 'Copy nothing, only put a card on top' }]);
+      G.q = { h: 'or', seat: s, ops: rest, main: main, d: { opts: L, why: o.top ? 'top' : 'spy', must: 1 } }; return 1;
+    };
+    var spyList = function (G, s, top) {
+      var L = [], many = G.p.length > 2;
+      G.p.forEach(function (z, j) { if (j !== s) z.deck.forEach(function (id) {
+        if (L.some(function (y) { return y[0].of === j && y[0].id === id; })) return;
+        var nam = card(id).name + (many ? ' (' + z.name + ')' : ''), does = V.opText(card(id).ops);
+        L.push([Object.assign({ st: 'copy', id: id, of: j, say: top ? nam : nam + ': ' + (does || 'nothing') }, top ? { none: 1 } : {})]); }); });
+      return L.sort(function (a, b) { return a[0].say < b[0].say ? -1 : 1; });
     };
     FX.copy = function (G, s, o, rest, main) {
-      var q = G.p[o.of], at = q.deck.indexOf(o.id); if (at >= 0) q.deck.unshift(q.deck.splice(at, 1)[0]); log(G, s, nm(G, s) + ' copies ' + card(o.id).name + '. It lies on top of ' + q.name + '\'s deck.', { k: 'play', card: o.id });
-      return then(G, s, card(o.id).ops.filter(function (x) { return !x.ex; }), rest, main);
+      var q = G.p[o.of], at = q ? q.deck.indexOf(o.id) : -1; if (at >= 0) q.deck.unshift(q.deck.splice(at, 1)[0]);
+      log(G, s, nm(G, s) + (o.none ? ' copies nothing.' : ' copies ' + card(o.id).name + '.') + (q ? ' ' + card(o.id).name + ' lies on top of ' + q.name + '\'s deck.' : ''), { k: 'play', card: o.id });
+      // "exile this card" in the copied effect takes the Stones themselves
+      return o.none ? 0 : then(G, s, card(o.id).ops.map(function (x) { return x.ex ? { ex: 1, id: 'listening-stones' } : x; }), rest, main);
     };
     // beat a guardian, its gift is lost
     FX.antler = function (G, s, o, rest, main) { return then(G, s, [{ beat: 1 }, { st: 'down', n: G.p[s].guards.length }], rest, main); };
@@ -31,7 +47,7 @@
     FX.home = function (G, s, o) { var x = G.sites[o.i]; if (x.occ === s) x.occ = -1; else x.o2 = -1; G.p[s].ex++; log(G, s, nm(G, s) + '\'s explorer comes home from ' + V.SITE[x.tile].name + '.', { k: 'home', site: o.i }); return 0; };
     H.run = function (G, s, o, rest, main) { var f = FX[o.st]; return f ? f(G, s, o, rest, main) : run0.apply(null, arguments); };
     H.mix = function (G, o) {
-      if (o.story) return mix0(G, o); G.items = E.shuf(G, G.items.concat(V.PROMO.ITEMS)); G.arts = E.shuf(G, G.arts.concat(o.solo ? V.PROMO.ARTS.filter(function (id) { return id !== 'listening-stones'; }) : V.PROMO.ARTS));   // alone there is no other deck
+      if (o.story) return mix0(G, o); G.items = E.shuf(G, G.items.concat(V.PROMO.ITEMS)); G.arts = E.shuf(G, G.arts.concat(V.PROMO.ARTS));
     };
     // the price of a guardian: 1 compass for the one a story card marked
     H.gd = function (G, id) { var S = H.on(G); return S && S.cheap === id ? Object.assign({}, V.GUARD[id], { cost: { compass: 1 }, tr: [], use: 0 }) : V.GUARD[id]; };

@@ -268,6 +268,168 @@
      "basilara"
     ]
    }
+  },
+  "misty": {
+   "cities": {
+    "londana": {
+     "letter": null,
+     "region": null,
+     "land": "dubrana durolia kamulora novamara venona ventara",
+     "sea": ""
+    },
+    "itiona": {
+     "letter": null,
+     "region": null,
+     "land": "",
+     "sea": "dubrana kamulora novamara"
+    },
+    "trimona": {
+     "letter": "B",
+     "region": "kaledona",
+     "land": "luguvara ponsara",
+     "sea": ""
+    },
+    "luguvara": {
+     "letter": "B",
+     "region": "kaledona",
+     "land": "devana kataracta trimona",
+     "sea": "devana monapa"
+    },
+    "ponsara": {
+     "letter": "B",
+     "region": "kaledona",
+     "land": "kataracta trimona",
+     "sea": "branoda monapa"
+    },
+    "kataracta": {
+     "letter": "B",
+     "region": "isora",
+     "land": "eborana luguvara mankuna ponsara",
+     "sea": ""
+    },
+    "eborana": {
+     "letter": "B",
+     "region": "isora",
+     "land": "kataracta lindara mankuna",
+     "sea": ""
+    },
+    "monapa": {
+     "letter": "B",
+     "region": "brigara",
+     "land": "",
+     "sea": "devana luguvara musidara ponsara segonta"
+    },
+    "devana": {
+     "letter": "B",
+     "region": "brigara",
+     "land": "glevana luguvara mankuna segonta",
+     "sea": "luguvara monapa segonta"
+    },
+    "mankuna": {
+     "letter": "B",
+     "region": "brigara",
+     "land": "devana eborana kataracta venona",
+     "sea": ""
+    },
+    "segonta": {
+     "letter": "C",
+     "region": "kambra",
+     "land": "devana moridara",
+     "sea": "devana monapa moridara"
+    },
+    "moridara": {
+     "letter": "C",
+     "region": "kambra",
+     "land": "glevana segonta",
+     "sea": "glevana musidara segonta"
+    },
+    "venona": {
+     "letter": "C",
+     "region": "dobuna",
+     "land": "durolia glevana lindara londana mankuna",
+     "sea": ""
+    },
+    "glevana": {
+     "letter": "C",
+     "region": "dobuna",
+     "land": "aquasa devana moridara venona ventara",
+     "sea": "moridara"
+    },
+    "lindara": {
+     "letter": "C",
+     "region": "ikena",
+     "land": "durolia eborana venona",
+     "sea": ""
+    },
+    "branoda": {
+     "letter": "C",
+     "region": "ikena",
+     "land": "durolia kamulora",
+     "sea": "kamulora ponsara"
+    },
+    "durolia": {
+     "letter": "C",
+     "region": "trinova",
+     "land": "branoda kamulora lindara londana venona",
+     "sea": ""
+    },
+    "kamulora": {
+     "letter": "C",
+     "region": "trinova",
+     "land": "branoda durolia londana",
+     "sea": "branoda dubrana itiona"
+    },
+    "musidara": {
+     "letter": "C",
+     "region": "dumnara",
+     "land": "iskara",
+     "sea": "iskara monapa moridara"
+    },
+    "iskara": {
+     "letter": "C",
+     "region": "dumnara",
+     "land": "aquasa durnova musidara",
+     "sea": "durnova musidara novamara"
+    },
+    "aquasa": {
+     "letter": "D",
+     "region": "durotra",
+     "land": "durnova glevana iskara ventara",
+     "sea": ""
+    },
+    "ventara": {
+     "letter": "D",
+     "region": "durotra",
+     "land": "aquasa durnova glevana londana novamara",
+     "sea": ""
+    },
+    "durnova": {
+     "letter": "D",
+     "region": "durotra",
+     "land": "aquasa iskara ventara",
+     "sea": "iskara novamara"
+    },
+    "novamara": {
+     "letter": "D",
+     "region": "kantara",
+     "land": "londana ventara",
+     "sea": "dubrana durnova iskara itiona"
+    },
+    "dubrana": {
+     "letter": "D",
+     "region": "kantara",
+     "land": "londana",
+     "sea": "itiona kamulora novamara"
+    }
+   },
+   "start": {
+    "L": [
+     "londana"
+    ],
+    "S": [
+     "itiona"
+    ]
+   }
   }
  }
 }
