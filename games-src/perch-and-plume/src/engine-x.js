@@ -467,7 +467,7 @@
   Object.keys(AUT).forEach(function (k) { if (K[k]) K[k].aut = AUT[k]; });
 
   // box x2 with the solo rival: the tokens it gets from a brown power, by what it would gain (food 1, die 1, nectar 2, card 2, egg 3); food you give it: 2, nectar 3
-  function hoard(k, x, v) {
+  function tokens(k, x, v) {
     var got = function (f) { return f === 'nectar' ? 2 : 1; }, gave = function (f) { return f === 'nectar' ? 3 : 2; }, a = v.a || {};
     var card = ['allDraw', 'drawTwo', 'bothDraw', 'drawGive', 'cardGift', 'drawIf', 'allDrawSwap'], egg = ['bothEgg', 'giftEgg', 'tuckEggs', 'layAll', 'allEggs', 'layTwoAll'], die = ['share', 'steal', 'tuckShare', 'resetShareDie', 'eachRoll', 'giftFew'];
     if (card.indexOf(k) >= 0) return 2;
@@ -488,9 +488,9 @@
   }
 
   // what a power of mine sends to the solo rival: with box x2 the values above replace the flat count of box x3
-  function gift(box, n, k, col, x, v) { return box.x2 ? (col === 'brown' ? hoard(k, x || [], v || {}) : 0) : box.x3 ? n : 0; }
+  function gift(box, n, k, col, x, v) { return box.x2 ? (col === 'brown' ? tokens(k, x || [], v || {}) : 0) : box.x3 ? n : 0; }
 
-  var PPX = { gift: gift, hoard: hoard, K: K, FW: FW, HW: HW, NW: NW, AUT: AUT, H: { kind: kind, or: or, fw: fw, eggsW: eggsW, FW: FW, HW: HW, NW: NW, SIDE: SIDE, NO: NO, ENOUGH: ENOUGH, inRow: inRow, row0: row0, cellO: cellO, eggy: eggy, room: room, feed: feed, reset: reset, rival: rival, pay: pay, tuckHand: tuckHand, tuckEach: tuckEach, deal: deal, fromDeck: fromDeck, bonus: bonus, trayFirst: trayFirst, fromTray: fromTray, layEach: layEach, newTuck: newTuck } };   // H = the step pieces, for engine-regional.js
+  var PPX = { gift: gift, hoard: tokens, K: K, FW: FW, HW: HW, NW: NW, AUT: AUT, H: { kind: kind, or: or, fw: fw, eggsW: eggsW, FW: FW, HW: HW, NW: NW, SIDE: SIDE, NO: NO, ENOUGH: ENOUGH, inRow: inRow, row0: row0, cellO: cellO, eggy: eggy, room: room, feed: feed, reset: reset, rival: rival, pay: pay, tuckHand: tuckHand, tuckEach: tuckEach, deal: deal, fromDeck: fromDeck, bonus: bonus, trayFirst: trayFirst, fromTray: fromTray, layEach: layEach, newTuck: newTuck } };   // H = the step pieces, for engine-regional.js
   root.PPX = PPX;
   if (typeof module !== 'undefined') { module.exports = PPX; require('./engine-regional.js'); }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -501,10 +501,11 @@ var WHT = (function () {
     if (wrap) { wrap.classList.add('wht-measure'); box.style.height = ''; }
     var bw = (box && box.clientWidth) || 1, bh = Math.max(1, ((box && box.clientHeight) || 1) - ledH);
     var fm = frameDims(narrow()), fw = 2 * fm.m, fh = fm.m + fm.mb;
-    var ar = (vb[2] + fw) / (vb[3] + fh);
+    var m3 = window.WH3 && WH3.takes && WH3.takes(host), ar = (vb[2] + fw) / (m3 ? WH3.tall(vb[3] + fh) : vb[3] + fh);   // ?look=3d (zoo3d.js): the same map as a model needs another shape
     if (wrap) { box.style.height = Math.max(60, Math.floor(Math.min(bh, bw / ar))) + 'px'; wrap.classList.remove('wht-measure'); }
     frame(svg, fm);
     if (box && pcBig()) WHM.edge(G, seat, box, svg);
+    if (m3) WH3.show(host, svg, G, seat, P);
     return svg;
   }
   // the two score tokens: the same picture as on cards, tracks and in the rules, with the number beside it

@@ -266,9 +266,10 @@ function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);forC
     for(const [k,n] of [[8,2],[4,4],[2,8]]){for(const e of L.slice(0,k))if(!late(1))more(e,AISIMS*n);const T=L.splice(0,k).sort((a,b)=>b.v-a.v);L.unshift(...T)}
     best=L[0]}
   finally{UI.sim=0;AITABOO=[];UI.fx.length=Math.min(UI.fx.length,fxn);G=G0}
+  UI.worth=best?best.v:null;   // what the search expects of this day (ai-learn.js)
   if(best){G=JSON.parse(best.js);G.log=G.log.concat(G0.log)}else{G=JSON.parse(JSON.stringify(G0));aiPlan(forChars)}}
 // a question to a computer castaway: play every answer on to the next dawn a few times; null = no opinion (then the rules of thumb of aiChoose)
-var AIASK=8;
-function aiAsk(opts,c,extra){if(UI.sim||!AIASK||!AIV||!c||hum(c)||opts.length<2||opts.length>12||['tiles','track'].includes((extra||{}).kind)||winLogit(G)==null)return null;const js=bareG(),fxn=UI.fx.length,s0=(G.seed*17+G.round*331+G.logN*7)>>>0;UI.sim=1;
-  try{const L=opts.map((o,i)=>({i,o:JSON.stringify(o),t:0,n:0})),more=(e,n)=>{while(e.n<n){e.t+=simOnce(js,s0+e.n*7919,e.o);e.n++}};for(const e of L)more(e,AIASK);L.sort((a,b)=>b.t-a.t);for(const e of L.slice(0,2))more(e,AIASK*4);L.sort((a,b)=>b.t/b.n-a.t/a.n);return L[0].t/L[0].n===L[1].t/L[1].n?null:L[0].i}
-  catch(e){return null}finally{UI.sim=0;UI.fx.length=Math.min(UI.fx.length,fxn)}}
+var AIASK=6,AIASKMS=220;   // AIASKMS: most time for all the questions of a day
+function aiAsk(opts,c,extra){if(UI.sim||!AIASK||!AIV||!c||hum(c)||opts.length<2||opts.length>12||['tiles','track'].includes((extra||{}).kind)||winLogit(G)==null)return null;const D=UI.askT&&UI.askT.d===G.seed+'/'+G.round?UI.askT:UI.askT={d:G.seed+'/'+G.round,t:0},t0=performance.now();if(AIMS&&D.t>AIASKMS)return null;const js=bareG(),fxn=UI.fx.length,s0=(G.seed*17+G.round*331+G.logN*7)>>>0;UI.sim=1;
+  try{const L=opts.map((o,i)=>({i,o:JSON.stringify(o),t:0,n:0})),more=(e,n)=>{while(e.n<n){e.t+=simOnce(js,s0+e.n*7919,e.o);e.n++}};for(const e of L)more(e,AIASK);L.sort((a,b)=>b.t-a.t);for(const e of L.slice(0,2))more(e,AIASK*3);L.sort((a,b)=>b.t/b.n-a.t/a.n);return L[0].t/L[0].n===L[1].t/L[1].n?null:L[0].i}
+  catch(e){return null}finally{D.t+=performance.now()-t0;UI.sim=0;UI.fx.length=Math.min(UI.fx.length,fxn)}}

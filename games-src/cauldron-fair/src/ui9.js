@@ -44,16 +44,16 @@ function lpShow(el) {
 }
 // a tap on the board: what is under the finger, in a few words -> true when it said something
 function potTap(ev) {
-  const cw = $('#cwrap'), p = G.players[focusSeat()]; if (!cw || !p) return false; const r = cw.getBoundingClientRect(), k = Math.min(r.width, r.height) / (2 * KIT.GEO.R);
+  const cw = $('#cwrap'), p = G.players[focusSeat()]; if (!cw || !p) return false; const at3 = window.POT3D && POT3D.on ? POT3D.at(ev) : null, r = cw.getBoundingClientRect(), k = at3 ? at3.k : Math.min(r.width, r.height) / (2 * KIT.GEO.R);
   const x = (ev.clientX - r.left - r.width / 2) / k, y = (ev.clientY - r.top - r.height / 2) / k; let i = -1, best = .62;
-  KIT.GEO.pts.forEach((q, n) => { const d = Math.hypot(q.x - x, q.y - y); if (d < best) { best = d; i = n; } }); if (i < 0) return false;
+  if (at3) i = at3.i; else KIT.GEO.pts.forEach((q, n) => { const d = Math.hypot(q.x - x, q.y - y); if (d < best) { best = d; i = n; } }); if (i < 0) return false;
   const c = p.pot.find(z => z.pos === i), q = KIT.GEO.pts[i]; let icon = '', title, text;
   if (c) { icon = chipHTML(c.c + c.v, 44); title = keyName(c.c + c.v); text = c.c === 'W' ? 'White chip: adds ' + c.v + ' to the limit of ' + CF.limitOf(G, p) + '.' : chipShort(c.c + c.v); }
   else if (i === p.droplet) { icon = ico('drop', 36); title = 'Droplet'; text = 'Every brew starts here. Rubies push it on.'; }
   else if (i === p.rat && p.rat > p.droplet) { icon = ico('rat', 36); title = 'Rat stone'; text = 'A head start for being behind on points.'; }
   else { title = 'Space ' + D.COINS[i]; text = 'Stop here: ' + plural(D.COINS[i], 'coin') + ', ' + plural(D.VP[i], 'point') + (D.RUBY[i] ? ' and a ruby' : '') + '.'; }
   lpHide(); const b = h('div#lpb', { role: 'status' }, icon ? h('span.lpi', { html: icon }) : null, h('div.lpt', h('b', title), h('div', text))); document.body.appendChild(b);
-  const px = r.left + r.width / 2 + q.x * k, py = r.top + r.height / 2 + q.y * k, bw = b.offsetWidth, bh = b.offsetHeight;
+  const px = at3 ? at3.x : r.left + r.width / 2 + q.x * k, py = at3 ? at3.y : r.top + r.height / 2 + q.y * k, bw = b.offsetWidth, bh = b.offsetHeight;
   b.style.left = Math.max(8, Math.min(innerWidth - bw - 8, px - bw / 2)) + 'px'; b.style.top = (py - k - bh > 60 ? py - k * .8 - bh : py + k * .8) + 'px'; LP.src = cw; snd('click'); return true;
 }
 (function () {
