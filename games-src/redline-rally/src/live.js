@@ -82,13 +82,14 @@ function drawCrowd(c, box, t) {   /* one path per colour: hundreds of people cos
   });
   b.forEach(function (q, k) { c.fillStyle = CROWD[k]; c.fill(q); }); hd.forEach(function (q, k) { c.fillStyle = SKIN[k]; c.fill(q); }); if (any) { c.strokeStyle = SKIN[0]; c.lineWidth = 1.8; c.stroke(arms); }
 }
-function puff(x, y, n, o) { if (noAnim() || CALM) return; o = o || {}; for (var i = 0; i < n; i++) LIVE.dust.push({ x: x + (Math.random() - .5) * (o.w || 10), y: y + (Math.random() - .5) * 8, vx: (o.vx || 0) + (Math.random() - .5) * (o.v || 26), vy: (o.vy || -10) - Math.random() * 14, r: (o.r || 5) * (.7 + Math.random() * .7), g: o.g || 14, a: 1, d: o.d || 1, c: o.c || '#fff6e6' }); if (LIVE.dust.length > 260) LIVE.dust.splice(0, LIVE.dust.length - 260); }
+function puff(x, y, n, o) { if (noAnim() || CALM) return; if (on3()) return ROAD3D.puff(x, y, n, o); o = o || {}; for (var i = 0; i < n; i++) LIVE.dust.push({ x: x + (Math.random() - .5) * (o.w || 10), y: y + (Math.random() - .5) * 8, vx: (o.vx || 0) + (Math.random() - .5) * (o.v || 26), vy: (o.vy || -10) - Math.random() * 14, r: (o.r || 5) * (.7 + Math.random() * .7), g: o.g || 14, a: 1, d: o.d || 1, c: o.c || '#fff6e6' }); if (LIVE.dust.length > 260) LIVE.dust.splice(0, LIVE.dust.length - 260); }
 function cheer(v) { LIVE.cheer = Math.max(LIVE.cheer, v == null ? 1 : v); }
 function gasp() { LIVE.gasp = 1; }
 
 /* ---------- one frame ---------- */
 function liveSize() { var cv = LIVE.cv = $('#live'); if (!cv) return; var d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(MAP.W * d); cv.height = Math.round(MAP.H * d); LIVE.d = d; LIVE.c = cv.getContext('2d'); }
 function drawLive(dt) {
+  if (on3()) return ROAD3D.frame(dt);
   var c = LIVE.c, m = MAP.cam; if (!c || !m || !G) return; var d = LIVE.d, t = LIVE.t, s = m.s; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height); c.setTransform(d * s, 0, 0, d * s, (MAP.W / 2 - m.x * s) * d, (MAP.H / 2 - m.y * s) * d);
   var hw = MAP.W / 2 / s, hh = MAP.H / 2 / s, box = [m.x - hw - 20, m.y - hh - 20, m.x + hw + 20, m.y + hh + 30], inb = function (q, r) { return q.x > box[0] - r && q.x < box[2] + r && q.y > box[1] - r && q.y < box[3] + r; };
   var wx = G.weather && $('#title').hidden ? G.weather : '', air = { rain: 'rgba(34,52,96,.2)', storm: 'rgba(28,40,84,.36)', fog: 'rgba(240,240,238,.3)', cloud: 'rgba(60,64,92,.22)', snow: 'rgba(214,230,246,.16)', sun: 'rgba(255,190,60,.12)' }[wx]; if (air) { c.fillStyle = air; c.fillRect(box[0], box[1], box[2] - box[0], box[3] - box[1]); }   /* the light of the day lies over everything */
@@ -132,7 +133,7 @@ function carsLive(c, dt, s) {
 function liveStart() {
   cancelAnimationFrame(LIVE.raf); var last = performance.now(); (function f() {
     LIVE.raf = requestAnimationFrame(f); if (!G || $('#game').hidden || noAnim() || CALM || document.hidden) { last = performance.now(); return; }
-    var busy = UI.busy || LIVE.cheer > .02 || LIVE.dust.length > 12; LIVE.odd ^= 1; if (!busy && LIVE.odd) return;   /* at rest every second frame is enough */
+    var busy = UI.busy || LIVE.cheer > .02 || LIVE.dust.length > 12 || on3() && ROAD3D.moving; LIVE.odd ^= 1; if (!busy && LIVE.odd) return;   /* at rest every second frame is enough */
     var n = performance.now(), dt = Math.min(.05, (n - last) / 1000); last = n; LIVE.t += dt; LIVE.cheer *= Math.pow(.42, dt); LIVE.gasp *= Math.pow(.3, dt); drawLive(dt);
   })();
 }

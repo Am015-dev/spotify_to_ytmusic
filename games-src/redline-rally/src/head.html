@@ -51,6 +51,10 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 #reveal b{font-size:clamp(34px,5vw,72px);line-height:1;font-weight:700;color:#fff6e2;text-shadow:0 0 3px var(--ink),0 0 8px var(--ink),0 0 18px var(--ink),0 4px 0 var(--ink);animation:rv .4s cubic-bezier(.2,1,.3,1)}
 @keyframes rv{from{transform:scale(1.5) rotate(-5deg)}}
 .attract #foot,.attract #rivals,.attract #tags,.attract #mapB,.attract #againB,.attract .gx-bar,.attract #mSigns{display:none!important}
+/* ---- ?look=3d: the race from behind my car ---- */
+#road3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.look3d #land,.look3d #map,.look3d #live{display:none}
+.look3d #mapB{display:block;bottom:12px;padding:64px 0 4px;font-size:14px;width:98px;min-height:0;line-height:20px;z-index:1}#mini3{position:absolute;z-index:2;right:13px;bottom:42px;pointer-events:none}.asks #mini3,.whole3 #mini3{display:none}#game.whole3 #mapB{padding:12px 0}
 /* ---- cards ---- */
 .cd{position:relative;display:block;flex:0 0 auto;width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.1);background:#fffaf0;color:var(--ink);box-shadow:inset 0 0 0 calc(var(--cw)*.04) #fffaf0,0 1px 3px rgba(30,12,30,.55);overflow:hidden;text-align:center}
 .cd::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(var(--cw)*.045) #fffaf0}
@@ -230,7 +234,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   #hand .cd.live:hover,#hand .cd:not(.still):not(.dead):hover{transform:translateY(-10px)}
   #msg{font-size:21px;height:auto;width:max-content;min-height:48px;padding:6px 22px 8px}#msg:empty{display:none}
   .gx-bar.gx-bar{padding:12px 16px 0}#where{font-size:21px;padding:7px 16px 9px}.gx-bar button,#againB{font-size:18px}
-  #mapB{display:none}#againB{left:16px;bottom:18px}
+  #mapB{display:none}.look3d #mapB{left:190px;right:auto;bottom:16px;width:224px;padding:154px 0 6px;font-size:18px;line-height:26px}#mini3{right:auto;left:202px;bottom:54px}#game.whole3 #mapB{padding:6px 0;width:150px}.look3d #againB{left:428px}#againB{left:16px;bottom:18px}
   #rivals{display:contents}
   .rc{position:absolute;z-index:3;top:62px;bottom:calc(var(--ch) + 100px);display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;--r:clamp(70px,5.2vw,116px)}
   #riv0{left:18px;align-items:flex-start}#riv1{right:18px;align-items:flex-end}

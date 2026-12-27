@@ -29,4 +29,7 @@ poster = open(os.path.join(D, 'fonts', 'limelight-400.woff2'), 'rb').read()
 out = out.replace('</head>', '<style>@font-face{font-family:Limelight;font-display:swap;src:url(data:font/woff2;base64,' + base64.b64encode(poster).decode() + ') format("woff2")}</style>\n<style id="gx-menu">' + face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2') + rd(os.path.join(SP, 'shell', 'gx-menu.css')) + '</style>\n</head>', 1)
 open(os.path.join(D, 'redline-rally.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
+# ?look=3d: one lazy file, three.js and the 3D race; the page asks for it only then. It is written to games/redline-rally/models/, which goes out with the page
+M3 = os.path.join(D, '..', '..', 'games', 'redline-rally', 'models'); os.makedirs(M3, exist_ok=True); three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); three = '!' + three[three.index('),') + 2:]   # without its console note, as in the other games
+open(os.path.join(M3, 'race3d.js'), 'w', encoding='utf-8').write('\n;\n'.join([three] + [rd(os.path.join(S, f)) for f in ('scenery3d.js', 'road3d.js')]) + '\n')
 print('redline-rally.html', len(out.encode('utf-8')), 'bytes;', len(have), 'pictures present')
