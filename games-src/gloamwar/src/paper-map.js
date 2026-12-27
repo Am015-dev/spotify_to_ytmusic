@@ -40,7 +40,7 @@ X.board=function(z){
   /* the sea has its own life */
   const fl=[],free=(m,x0)=>{for(let i=0;i<900;i++){const x=70+r()*(W-140),y=80+r()*(H-150);if(sea(x,y,m)&&fl.every(q=>Math.hypot(q[0]-x,q[1]-y)>m*2.4)){fl.push([x,y]);return[x,y]}}};
   let s=free(86)||free(64);if(s)sp('rose',S.rose,s[0],s[1]+50,1);[C.red,C.lapis,C.gold].forEach((c,i)=>{s=free(46);if(s)sp('boat'+i,S.boat(c),s[0],s[1]+20,[1,.84,.92][i])});s=free(54);if(s)sp('serpent',S.serpent,s[0],s[1]+20,1);
-  put.sort((a,b)=>a[0]-b[0]).forEach(q=>{if(!X.bare||q[2]==='rose')l.push([q[1]])});   /* bare: ?look=3d sets these up itself */
+  put.sort((a,b)=>a[0]-b[0]).forEach(q=>{if(!X.bare||q[2]==='rose')l.push([q[1]])});   /* bare: war3d.js sets these up itself, on a painting of its own */
   /* one lamp over the table, upper left */
   l.push({fn:g=>{const w=g.canvas.width,h=g.canvas.height,q=g.createRadialGradient(w*.22,h*.05,0,w*.3,h*.2,Math.hypot(w,h)*.86);q.addColorStop(0,'rgba(255,236,190,.2)');q.addColorStop(.45,'rgba(255,236,190,0)');q.addColorStop(1,'rgba(30,10,50,.26)');g.fillStyle=q;g.fillRect(0,0,w,h)}});
   return{w:W,h:H,l,put,coast};

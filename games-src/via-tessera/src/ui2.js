@@ -320,10 +320,10 @@ function runAI() {
     if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); if (G.phase === 'end') setTimeout(showResult, UI.fast ? 50 : 1800); } return; }   // a rival's silent "done" can end the game too
     var p2 = VT.sideToAct(G);
     if (isHuman(p2) && grp) { tell(p2, step); return; }
-    if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; if (lone()) nemoSays(); render(); tableSays(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
+    if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; if (lone()) nemoSays(); render(); tableSays(); if (UI._warn) banner(UI._warn); UI._warn = ''; FG.turn(); return; }
     list = lists[p2];
     if (grp && grp.pi !== p2) { tell(p2, step); return; }   // the next rival begins only after this one is read
-    var m = VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
+    var m = G.first ? VTFIRST.rival(G) : VAI.choose(G, G.pl[p2].ai || UI.lvl), t = phrase(m, p2), pts = ptsOf(m, p2);
     if (m.t === 'play') { UI._aiCard = G.pl[p2].hand[m.i]; renderRival(); }
     if (!t) { VT.performMove(G, m); render(); save(); wait(20, step); return; }   // "done" steps: nothing changes on the table
     if (grp && grp.k !== 'play' && grp.k !== m.t) { tell(p2, step, true); return; }   // the choice is made again after the tap
@@ -494,7 +494,7 @@ function hintTarget() {
 window.GXST_LESSON = function () { var s = window.GXST && GXST.active(); return s && GXST.state().phase === 'play' ? s : null; };
 function lessonStep() { var s = GXST_LESSON(); return s && s.step && G && !UI.busy ? s.step() : null; }
 function placeFinger() {
-  var st = lessonStep(), t = GXST_LESSON() ? st && document.querySelector(st[0]) : UI.hints && UI.learn ? hintTarget() : null, ck = st ? st.join() : UI._hk;
+  var st = lessonStep(), t = GXST_LESSON() ? st && document.querySelector(st[0]) : G && G.first ? FG.target() : UI.hints && UI.learn ? hintTarget() : null, ck = st ? st.join() : UI._hk;
   // a hinted map target outside the view: bring it in once (never fights the player's own panning)
   if (t && t.closest && t.closest('#map') && UI._centered !== ck) {
     UI._centered = ck; var r = t.getBoundingClientRect(), b = $('#board').getBoundingClientRect();

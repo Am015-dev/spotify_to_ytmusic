@@ -1,4 +1,4 @@
-/* A battle of mine in ?look=3d: the same field, places and order of events as battle.js and paper-battle.js, but the armies are thick cards that stand on the
+/* A battle of mine in 3D: the same field, places and order of events as battle.js and paper-battle.js, but the armies are thick cards that stand on the
    ground, step forward, are hit and fall over, before a city with real walls. Joined into models/war3d.js; war3d.js calls tick() and owns the canvas.
    The camera again keeps every place: a figure at f.x, f.y of the flat field stands on the ground exactly there. Dice, cards, words stay flat on top. */
 var FIGHT3D = (function () { 'use strict';
@@ -31,10 +31,13 @@ var FIGHT3D = (function () { 'use strict';
   function tick(el, now) {
     if (!el) { if (F) end(); return false; } var sv = el.querySelector('.bland'), S = W3().S; if (!sv || !T2.bs) return true; if (!F || F.sv !== sv || F.key !== T2.bs) begin(el, sv); if (S.c.parentNode !== el) el.insertBefore(S.c, el.firstChild);
     if (!F.whole) { Object.keys(F.st).forEach(function (id) { var f = F.st[id].f; W3().figure(f.ch && X.leader(f.ch) || f.t, F.sheet); }); if (F.sheet.cutting) return true; F.whole = 1; }   /* the flat figures stay until every card is cut */
-    var calm = TB.calm(), dt = Math.min(.1, (now - (F.last || now)) / 1000); if (F.last && now - F.last < 30) return true; F.last = now; if (!calm) S.time.value += dt; var t = S.time.value, i;
+    var calm = TB.calm(), dt = Math.min(.1, (now - (F.last || now)) / 1000); if (F.last && now - F.last < 30) return true; F.last = now; var i;
     if (!F.back.visible) { var im = sv.querySelector('image[data-pc^="field-"]'), u = im && im.getAttribute('href'); if (u && !F.asked) { F.asked = 1; var mine = F; new T.TextureLoader().load(u, function (x) { if (F !== mine) { x.dispose(); return; } x.colorSpace = T.SRGBColorSpace; F.back.material.map = x; F.back.material.needsUpdate = true; F.back.visible = true; }); } if (!F.back.visible) return true; }
     /* after a throw a side steps forward: mine with my dice, his with his */
     var cl = document.getElementById('t2bt').classList, m1 = cl.contains('b1') || cl.contains('b2') || cl.contains('b3') ? 1 : 0, h1 = cl.contains('b2') || cl.contains('b3') ? 1 : 0, go = function (k, to) { var d = to - F[k], v = dt * 1.7; F[k] = calm ? to : Math.abs(d) < v ? to : F[k] + Math.sign(d) * v; return Math.abs(d) > .001; }, g1 = go('me', m1), g2 = go('he', h1);
+    /* drawn while somebody steps, falls or flees, and for 20 seconds after a touch; else the picture rests */
+    var sg = m1 + ',' + h1, dl = 0; Object.keys(F.st).forEach(function (id) { var f = F.st[id].f, e = sv.querySelector('[data-f="' + id + '"]'); sg += (f.dead ? 'x' : f.hurt ? 'h' : '-') + (e && e.classList.contains('fled') ? 'f' : ''); dl = Math.max(dl, f.dl || 0); }); if (sg !== F.sg) { F.sg = sg; F.till = now + 1900 + dl; }
+    var live = now < F.till || g1 || g2, air = calm ? 0 : live ? 1 : W3().wind(now); if (!live && !air && F.fresh) return true; S.time.value += dt * air; var t = S.time.value;
     F.folk.count = F.foot.count = F.spark.count = F.puff.count = 0; var P = W3().pose, M = W3();
     Object.keys(F.st).forEach(function (id) {
       var p = F.st[id], f = p.f, a = M.figure(f.ch && X.leader(f.ch) || f.t, F.sheet); if (!a) return; var e = sv.querySelector('[data-f="' + id + '"]'), gone = e && e.classList.contains('fled'), side = p.he ? -1 : 1, step = ease(F[p.he ? 'he' : 'me']), walk = (p.he ? g2 : g1) && !calm, x = p.x + (p.up ? 0 : side * step * 74 * p.u * (innerWidth > 899 ? 1 : .45)), y = p.y, z = p.z, tilt = 0, lean = -.04, k = a.s * p.k * (f.k === 'elite' && !f.hurt ? 1.08 : 1), lum = 1, sd = p.he ? T2.bs.B.as === T2.me() ? T2.bs.B.ds : T2.bs.B.as : T2.me(); i = (f.x * 13 + f.y) % 7;
@@ -44,7 +47,7 @@ var FIGHT3D = (function () { 'use strict';
       if (!p.up && !f.dead) { P(x, 1.6 * p.k, z, 21 * p.k, 3 * p.k, 9.5 * p.k); F.foot.put('#f3e6c8'); P(x, 3.4 * p.k, z, 18.5 * p.k, 2.4 * p.k, 8 * p.k); F.foot.put(COL[sd]); }
       M.putCard(F.folk, a, x, y + (p.up || f.dead ? 0 : 4 * p.k), z, k, lean, p.tn + side * .05, tilt, lum, p.he); });
     F.fresh = 1; if (F.fire) [[-6, 12, 7], [5, 17, 8], [0, 9, 5]].forEach(function (q, j) { var h = q[1] * (calm ? 1 : 1 + .25 * Math.sin(t * 10 + j * 2)) * F.fire.u; P(F.fire.x + q[0] * F.fire.u, h * .7, F.fire.z + j, q[2] * F.fire.u, h, q[2] * F.fire.u); F.spark.put(j === 2 ? '#ffe07a' : j ? '#ff9a2c' : '#ff6a1c'); });
-    ['folk', 'foot', 'spark', 'puff'].forEach(function (k) { M.sent(F[k]); }); S.r.shadowMap.needsUpdate = true; var t0 = performance.now(); S.r.render(F.scene, F.cam); document.body.classList.add('l3f'); M.ms = M.ms * .9 + (performance.now() - t0) * .1; return true;
+    ['folk', 'foot', 'spark', 'puff'].forEach(function (k) { M.sent(F[k]); }); S.r.shadowMap.needsUpdate = true; var t0 = performance.now(); S.r.render(F.scene, F.cam); if (window.GXL3) GXL3.frame(); document.body.classList.add('l3f'); M.ms = M.ms * .9 + (performance.now() - t0) * .1; return true;
   }
   return { tick: tick, end: end, get now() { return F; } };
 })();
