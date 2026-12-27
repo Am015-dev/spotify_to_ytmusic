@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "wildhaven",
+  "title": "Redrawn Maps, as printed",
+  "items": [
+   "The 8 redrawn park maps are in",
+   "Every animal, sponsor, project and final card was compared with the printed one",
+   "The Sea Wing waits until all its cards are found"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "doorkick-dungeon",
   "title": "All nine boxes, as printed",
   "items": [
