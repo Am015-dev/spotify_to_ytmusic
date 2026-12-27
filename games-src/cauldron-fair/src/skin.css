@@ -506,3 +506,7 @@ body:has(#patsheet) .gxh-finger{display:none!important}
 .xrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0}
 .xtx{display:flex;flex-direction:column;min-width:0;text-align:left}.xnote{font-size:14px;font-weight:700}.xdesc{margin:0;font-size:14px;line-height:1.25}
 @media (max-height:450px){.ttl .logo{margin:0}.ttl .tag{display:none}.ttl .tbtns{gap:4px}.ttl .tbtn{min-height:44px;padding-top:4px;padding-bottom:4px}.ttl .tsegs,.ttl .tsec{margin:0}}
+
+/* rack, second side: the button that turns leftover coins into points */
+.shopfoot .btn.svp{flex:0 0 auto;min-height:56px;min-width:0;padding-inline:8px;margin:0;font-size:15px}
+.shopfoot .btn.svp[aria-pressed=true]{outline:3px solid #f2b83a}

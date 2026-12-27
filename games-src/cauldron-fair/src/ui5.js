@@ -80,8 +80,8 @@ function menuNote(t) { UI.menuNote = t; const n = $('#menunote'); if (n) n.textC
 // ---------- start screens: painted title -> setup (character cards) / online ----------
 const SETCHOICES = [[1, 'Beginner set', 'Easiest to learn. Best for a first game.'], [2, 'Set 2', 'Safe harbour, side pockets, double steps.'], [3, 'Set 3', 'Lucky sevens, pod pushers, roomier pots.'], [4, 'Set 4', 'Ruby treasure, upgrades, stretching roots.'], ['random', 'Random mix', 'Every colour gets a random set 1 to 4.']];
 // the table's options. Every finished box starts on for everybody once (prefs aunts2, still2, rack1; the old keys are ignored); a later "off" is kept.
-function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: UI.prefs.aunts2 === 0 ? 0 : 1, still: UI.prefs.still2 === 0 ? 0 : 1, rack: UI.prefs.rack1 === 0 ? 0 : 1 }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
-const extrasOn = o => [o.aunts ? 'Hedge Aunts' : null, o.still ? 'Night Distillers' : null, o.rack ? 'Exchange Rack' : null].filter(Boolean);
+function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { aunts: UI.prefs.aunts2 === 0 ? 0 : 1, still: UI.prefs.still2 === 0 ? 0 : 1, rack: UI.prefs.rack1 === 0 ? 0 : UI.prefs.rack1 === 2 ? 2 : 1 }, { seats: DEF.seats.slice(), lvBy: Object.assign({}, DEF.lvBy) }); o.np = o.seats.length + 1; return o; }
+const extrasOn = o => [o.aunts ? 'Hedge Aunts' : null, o.still ? 'Night Distillers' : null, o.rack ? (+o.rack === 2 ? 'Exchange Rack (buying side)' : 'Exchange Rack') : null].filter(Boolean);
 const extrasLine = o => { const on = extrasOn(o); return on.length ? 'With ' + plural(on.length, 'extra') + ': ' + nameList(on) : 'Base box only'; };
 // 'base': the base box only. 'all': every box on
 function setExtras(o, mode) { const on = mode === 'base' ? 0 : 1; setAunts(o, on); setStill(o, on); setRack(o, on); }
@@ -211,17 +211,18 @@ document.addEventListener('click', ev => {
     case 'tipmore': UI.tipOpen = !UI.tipOpen; renderTip(); break;
     case 'fort': t.classList.toggle('open'); break;
     case 'fortchip': lpShow(t); break;
-    case 'tubes': if (G.opts.rack) { say('The rack: at the end, all your chip numbers are divided by your glass. Those are extra points.'); break; } say('Test tubes: any droplet step may go here instead of the pot. You get what the next glass shows, at once.'); break;
+    case 'tubes': if (G.opts.rackShop) { say('The rack: whenever you shop, you may also buy points. Each costs the number at your glass.'); break; } if (G.opts.rack) { say('The rack: at the end, all your chip numbers are divided by your glass. Those are extra points.'); break; } say('Test tubes: any droplet step may go here instead of the pot. You get what the next glass shows, at once.'); break;
     case 'hurry': UI.fastAI = true; render(); break;
     case 'ratopen': if (!tutAct({ what: 'ratopen' })) break; UI.ratOpen = !UI.ratOpen; render(); break;
     case 'focus': UI.focus = +d.seat; UI.potSig = ''; render(); break;
     case 'rscont': if (!tutAct({ what: 'rscont' })) break; repContinue(); break;
     case 'shopinfo': UI.shopPick = d.k; UI.shopInfo = null; snd('click'); renderReport(); break;
     case 'shopsel': if (!tutAct({ what: 'shopsel', k: d.k })) break; UI.shopInfo = null; UI.shopPick = d.k; shopToggle(d.k); break;
-    case 'shopbuy': if (t.classList.contains('busy')) break; if (!(UI.shopSel || []).length && UI.noBuyWarn !== G.round && !tutOn() && document.querySelector('#rs .tok.tglow')) { UI.noBuyWarn = G.round; UI.shopInfo = null; renderReport(); break; } if (!tutAct({ what: 'shopbuy' })) break; pressFb(t); shopBuy(); break;
+    case 'shopbuy': if (t.classList.contains('busy')) break; if (!(UI.shopSel || []).length && !UI.shopVp && UI.noBuyWarn !== G.round && !tutOn() && document.querySelector('#rs .tok.tglow')) { UI.noBuyWarn = G.round; UI.shopInfo = null; renderReport(); break; } if (!tutAct({ what: 'shopbuy' })) break; pressFb(t); shopBuy(); break;
     case 'rubysel': if (!tutAct({ what: 'rubysel', k: d.k })) break; UI.shopInfo = d.ri || null; rubySelect(d.k); break;
     case 'rubygo': if (t.classList.contains('busy')) break; if (!tutAct({ what: 'rubygo' })) break; pressFb(t); rubyGo(); break;
     case 'shopclear': UI.shopSel = []; renderReport(); break;
+    case 'shopvp': UI.shopVp = !UI.shopVp; snd('coin'); renderReport(); break;
     case 'take': takeDevice(); break;
     case 'tipok': tipOk(); break;
     case 'tipoff': UI.coach.level = 'off'; tipOk(); savePrefs(); break;

@@ -5,6 +5,8 @@
 // and sends the same moves (act() with CF.moves()).
 const STG = { run: false, round: 0, tm: [], iv: [], dirty: false };
 const FORT_SHORT = {
+  auntguest: 'A visiting aunt helps once, free.', twofold: 'Buy 2: cheaper one twice.', redoffer: 'Ruby, die and rat +3, or red 2.', nosy: 'Your left neighbour gets a favour.',
+  rattrade: 'Rat back 2, 4, 6 for a chip.', rubydraw: 'Draw 1: its number in rubies.', rathire: 'Pay rubies: rat moves further.', kindreturn: 'Return your white 3 once.', ratcoin: '1 extra coin per rat tail.',
   bestnose: 'Most essence: roll the die, or flask.',
   lucky7: 'Exactly 7 white: droplet moves one.', spilled: 'If you boom, left rival takes a 2-chip.', doover: 'After chip 5: restart once.', twice: 'Bonus die rolls twice today.',
   thick: 'White limit is 9 today.', marrowfair: 'Orange chips move one extra today.', peek: 'Stop safely: draw 5, place one.', glint: 'Ruby space scores 2 points, even boomed.',
@@ -243,7 +245,7 @@ function marketEl(p, q) {
     });
     st.appendChild(row); stalls.appendChild(st);
   }
-  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight > innerWidth ? stalls.children[3] : null); UI.rubyShown = true; } else UI.rubyShown = false;
+  if (!q.d.extra && !(X2ON() && CF.may(G, p, 'g', 4)) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.insertBefore(rubyBar(p), innerWidth < 1024 && innerHeight > innerWidth ? stalls.children[3] : null); UI.rubyShown = true; } else UI.rubyShown = false;
   const more = h('button.smore', { type: 'button', hidden: true, 'aria-label': 'Scroll down to more stalls' });
   more.addEventListener('click', ev => { ev.stopPropagation(); stalls.scrollBy({ top: stalls.clientHeight * .8, behavior: 'smooth' }); });
   wrap.appendChild(h('div.stw', stalls, more)); stalls.addEventListener('scroll', () => smoreUpd(stalls, more), { passive: true });
@@ -263,9 +265,11 @@ function marketEl(p, q) {
     }
     if (UI.noBuyWarn === G.round && !sel.length) { ord = 'Coins do not keep. Buy, or start anyway.'; line = 'You have ' + coins + ' coins and no chip.'; }
     info = h('div.sinfo', h('span.stx', h('b.sord', ord), h('span.sdesc', line))); buyB = buy; }
+  const pts = q.d.one ? 0 : CF.rackBuys(G, p, coins - cost);   // rack, second side: leftover coins buy points
+  const ptsB = pts ? h('button.btn.alt.svp', { 'data-a': 'shopvp', type: 'button', 'aria-pressed': UI.shopVp ? 'true' : 'false', 'aria-label': (UI.shopVp ? 'Do not buy ' : 'Buy ') + pts + ' points for ' + pts * D.RACK2[p.tube] + ' coins' }, (UI.shopVp ? '\u2713 ' : '+') + pts + (pts > 1 ? ' points' : ' point')) : null;
   const bagArt = KIT.ART.bag ? h('img.sbimg', { src: KIT.ART.bag, alt: '' }) : h('span.sbimg', { html: ico('bag', 56) });
   const bagz = h('div.shopbag', { 'aria-label': 'Your bag' }, bagArt, h('div.sbin', sel.length ? sel.map(k => h('button.sbc', { 'data-a': 'shopsel', 'data-k': k, type: 'button', 'aria-label': 'Take ' + keyName(k) + ' out again' }, chipN(k, 40))) : h('span.sbe', { html: ico('bag', 22) })));
-  const foot = h('div.shopfoot', bagz, buyB, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()));
+  const foot = h('div.shopfoot', bagz, buyB, ptsB, h('button.btn.go.confirm', { 'data-a': 'shopbuy', type: 'button' }, nextLabel()));
   // the order, the bag and the buttons lie across the middle of the stalls: every chip is near them. Low screens keep them under the stalls
   if (matchMedia('(min-width:1024px) and (min-height:900px),(orientation:portrait) and (min-height:700px)').matches) {
     const n = stalls.children.length, cols = innerWidth >= 1024 ? 3 : 2; stalls.insertBefore(h('div.smid', info, foot), stalls.children[cols * Math.floor(Math.ceil(n / cols) / 2)]); UI.rsFoot = [];

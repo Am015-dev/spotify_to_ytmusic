@@ -113,7 +113,7 @@ const PAGES=[
     {id:'gold',on:()=>exNow().kilns==='gold',title:'Gold kilns',blocks:[
      ['line','Switch <b>Gold kilns</b> on in Quick game, Change. Each round as many kilns turn gold as there are players, drawn at random.'],
      ['table',[['Mark','What it does'],['+1','Starts with one tile more'],['Colour','Pulls one tile of that colour from both neighbours'],['Wall','The tiles you leave stay on it'],['Arrows','You send the tiles you leave left or right'],['0','You keep the kiln: your next floor tile is free']]],
-     ['note','The kiln with the 0 goes back at the end of the round. The Sun token never goes on it.']]},
+     ['note','The kiln with the 0 goes back at the end of the round. The Sun token counts as a floor tile: it may be the one that lies there.']]},
     {id:'fest',on:()=>/mix|big/.test(exNow().kilns||''),title:'Mixed kiln and Big kiln',blocks:[
      ['line','Switch one of them on in Quick game, Change. It takes the place of a normal kiln.'],
      ['heading','Mixed kiln'],['line','You take one tile of each colour on it. The rest go to the middle. Place your tiles one by one, on any racks they fit or on the floor.'],
@@ -126,13 +126,9 @@ const PAGES=[
     ['table',[['Floor space','1','2','3','4','5','6','7'],['Points','−1','0','−1','−2','−1','−2','−3']]],
     ['heading','Doubling side'],['line','A tile on a printed space scores double. Bonuses stay +2, +7 and +10.'],
     ['heading','Bonus side'],['line','Nothing doubles. A full row pays +3, a column +10, a whole colour +12.']]},
-  {id:'ours',title:'Journey, orders and surprise',blocks:[
-  ['line','These are our own additions.'],
-  ['line','A <b>Journey</b> stop or a <b>Surprise me</b> game may change what pays or when the game ends. The card says so before you play.'],
-  ['line','Every change holds for everyone at the table. Nobody starts ahead.'],
-  ['line','An <b>order</b> is an extra goal. It pays its owner at the end.'],
-  ['line','A <b>tool</b> gives one thing and costs another.'],
-  ['note','The button above your board shows them during the game. A plain Quick game has none.']]},
+  {id:'ours',title:'The Journey',blocks:[
+  ['line','24 games against the palace glaziers, with a story. Every stop uses the printed rules.'],
+  ['line','Each stop pays 5 coins the first time. Coins buy new looks in the Market: looks never change a rule.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow the published game. Names, card text and art are our own.'],
   ['line','There is no solo mode.']]}];

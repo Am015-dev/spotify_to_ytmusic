@@ -438,7 +438,7 @@ function sync3D(fast){if(!V3.on||!G||!V3.L)return;V3.dirty=3;if(PH)PH.wake();for
   for(const o of spare){const d=V3.L.lid;o.go={from:o.m.position.clone(),to:new THREE.Vector3(d.x+(Math.random()-.5),.3,d.z+(Math.random()-.5)*.8),t0:now+(walls?.5:0),dur:anim?.7:0,arc:1.2,s0:o.m.scale.x,s1:.7,die:1}}
   V3.dying=(V3.dying||[]).concat(spare);V3.tiles=next;
   let sp;if(G.markerIn==='ctr'){const cnt=G.ctr.length;const q=slotPos(`c_${cnt}`);sp={x:q.x,y:.04,z:q.z}}else{const pl=P(G.markerIn);const k=pl.floor.indexOf(SUN);const q=V3.L.bp[G.markerIn]?slotPos(`x${G.markerIn}_${Math.max(0,k)}`):{x:0,z:0,y:.1};sp={x:q.x,y:.15,z:q.z}}
-  V3.sunTok.userData.pos.set(sp.x,sp.y,sp.z);if(!anim)V3.sunTok.position.copy(V3.sunTok.userData.pos);V3.sunTok.visible=G.markerIn==='ctr'||!!V3.L.bp[G.markerIn];
+  V3.sunTok.userData.pos.set(sp.x,sp.y,sp.z);if(!anim)V3.sunTok.position.copy(V3.sunTok.userData.pos);V3.sunTok.visible=G.markerIn==='ctr'||!!V3.L.bp[G.markerIn]&&P(G.markerIn).sp!==SUN;
   syncHighlights()}
 function aim(o,sl,dur,arc,delay){const p=slotPos(sl);if(!p)return;const to=new THREE.Vector3(p.x,p.y,p.z);o.goal=to;o.sl=sl;const s=p.s||1;if(o.go&&o.go.to.distanceTo(to)<.01&&o.go.s1===s)return;if(!dur&&!(o.go&&V3.t<o.go.t0+o.go.dur)){o.m.position.copy(to);o.m.scale.setScalar(s);o.m.rotation.set(0,o.jr||0,0);o.go=null;return}
   o.go={from:o.m.position.clone(),to,t0:V3.t+(delay||0),dur:dur||.2,arc:arc||0,s0:o.m.scale.x,s1:s,sl}}

@@ -37,10 +37,10 @@ function gainOf(S,seat,m,near){let v=gainOf0(S,seat,m,near);if(kindOf(S,m.src)!=
   while(C.go){const b=legalTakes(C,seat).map(x=>({x,g:gainOf0(C,seat,x,near)})).sort((p,q)=>q.g-p.g)[0];v+=b.g;applyTake(C,seat,b.x)}return v}
 function gainOf0(S,seat,m,near){const p=S.pl[seat];const a=m.src<0?S.ctr:S.fac[m.src];let n=0,nj=0;for(const t of a){if(t===m.c&&m.c<NC)n++;else if(t===PRISM&&(m.j||m.c===PRISM))nj++}
   if(kindOf(S,m.src)==='mix'){n=Math.min(n,1);nj=Math.min(nj,1)}
-  let fl=p.floor.length;let v=0;const sun=m.src<0&&S.markerIn==='ctr';const sun0=p.floor.includes(SUN);if(sun){fl++;v+=near?0:.9;v+=rl('sunpay',0)+sw(p,'sun',0);if(p.order)v+=p.order.id==='suns'?1.2:p.order.id==='nosun'?-2:0}v+=sw(p,'take',0)*(n+nj);
+  let fl=p.floor.length;let v=0;const sun=m.src<0&&S.markerIn==='ctr';const sun0=p.floor.includes(SUN);const onSp=sun&&p.sp===-1;if(sun){if(!onSp)fl++;v+=near?0:.9;v+=rl('sunpay',0)+sw(p,'sun',0);if(p.order)v+=p.order.id==='suns'?1.2:p.order.id==='nosun'?-2:0}v+=sw(p,'take',0)*(n+nj);
   let over=n+nj;if(m.line<5){const L=p.lines[m.line];const room=cap(m.line)-L.length;const put=Math.min(room,over);const nl=L.slice();const add=[];for(let i=0;i<n;i++)add.push(m.c);for(let i=0;i<nj;i++)add.push(PRISM);
     nl.push(...add.slice(0,put));over-=put;v+=lineTerm(S,p,m.line,nl,near)-lineTerm(S,p,m.line,L,near)}
-  if(kindOf(S,m.src)==='spare')v+=.4;if((p.sp===-1||kindOf(S,m.src)==='spare')&&over>0)over--;   // a spare space takes one tile for free
+  if(kindOf(S,m.src)==='spare')v+=.4;if(((p.sp===-1&&!onSp)||kindOf(S,m.src)==='spare')&&over>0)over--;   // a spare space takes one tile for free
   const f0=p.floor.length;const fd=floorPenalty(fl+over,p,sun||sun0)-floorPenalty(f0,p,sun0);v+=fd*sw(p,'floor',1);if(!f0&&fl+over)v-=rl('clean',0);if(over&&p.order&&p.order.id==='clean')v-=.8*over;if(nj&&m.line<5)v-=.4*nj;if(p.style&&m.line>2&&m.line<5)v+=sw(p,'long',0)*(n+nj);
   const K=(AIWS&&AIWS[seat])||AIW;if(K.flex&&m.line<5){let left=0;for(const a of S.fac)left+=a.length;left+=S.ctr.length;left-=n+nj;
     if(left>0){const L=p.lines[m.line];const nl=L.concat(Array(Math.min(cap(m.line)-L.length,n+nj)).fill(m.c<NC?m.c:PRISM));v+=(p.style?sw(p,'flex',1):1)*K.flex*Math.min(1,left/12)*(flexOf(p,m.line,nl)-flexOf(p,m.line,L))}}

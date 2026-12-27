@@ -101,6 +101,8 @@ var FORTUNE = [
 var TUBES = ['', 'ruby', 'vp1', 'B1', 'vp2', 'K1', 'vp2', 'R2', 'vp3', 'P1', 'vp3', 'Y4', 'vp4'];
 // box x1, the Exchange Rack (switch opts.rack; never with the tubes, both use the second droplet): at the end all own chip numbers are divided by the number of the glass
 var RACK = [15, 13, 11, 9, 7, 6, 5, 5, 4, 4, 3, 3, 2];
+// the second side: no end scoring by chips; instead every shopping visit sells points, one for the number at your glass
+var RACK2 = [12, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2];
 var DIE = ['vp1', 'vp1', 'vp2', 'ruby', 'drop', 'orange'];   // guessed: the rules list five outcomes for six faces; the fan tool repeats 1 VP
 var DIE_TEXT = { vp1: '1 victory point', vp2: '2 victory points', ruby: '1 ruby', drop: 'droplet one space', orange: 'a Marrow chip in your bag' };
 
@@ -164,6 +166,15 @@ var X3 = {
     { id: 'tooth', name: 'Long Tooth', text: 'Right after the brew, buy one more chip for the coins in your glass.', glass: ['', 'rat', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n10', 'n12', 'n14'] }
   ],
   fortune: [
+    { id: 'auntguest', kind: 'blue', both: 1, name: 'A Visiting Aunt', text: 'Turn up one aunt who is not in this game. Everyone may use her once today, free.' },
+    { id: 'twofold', kind: 'blue', name: 'Two for One', text: 'Buy 2 chips today and you get a second copy of the cheaper one free.' },
+    { id: 'redoffer', kind: 'purple', name: 'Red Offer', text: 'Either take 1 ruby, roll the bonus die once and move your rat stone 3 further, or take a red 2.' },
+    { id: 'nosy', kind: 'purple', name: 'Nosy Neighbour', text: 'Choose: your left neighbour removes a white 1 from their bag for good, or takes any chip they like from the supply.' },
+    { id: 'rattrade', kind: 'purple', name: 'Rat Trade', text: 'You may move your rat stone back 2, 4 or 6 to take any 1, 2 or 4 chip, not purple.' },
+    { id: 'rubydraw', kind: 'purple', name: 'Ruby Draw', text: 'Everyone draws 1 chip, takes as many rubies as its number and puts it back.' },
+    { id: 'rathire', kind: 'purple', name: 'Rats for Hire', text: 'You may pay 1 ruby to move your rat stone 1 further, up to 3 times.' },
+    { id: 'kindreturn', kind: 'blue', name: 'Kind Return', text: 'While your pot has not exploded you may, once, put your white 3 back in the bag at any time. Your left neighbour then gets 2 rubies.' },
+    { id: 'ratcoin', kind: 'blue', name: 'Rat Coppers', text: 'When shopping, you have 1 coin more for each rat tail between you and the leader.' },
     { id: 'lastdrop', kind: 'blue', name: 'The Last Drop', text: 'Today your essence rises by the number of the last chip in your pot.' },
     { id: 'bestnose', kind: 'blue', name: 'The Best Nose', text: 'Most essence tonight? Roll the bonus die, or fill your flask. Ties all may.' },
     { id: 'pennyworth', kind: 'purple', both: 1, name: 'A Penny\'s Worth', text: 'You may hand in one aunt\'s penny for any chip you like.' },
@@ -187,7 +198,7 @@ CF.DATA = {
   game: 'Cauldron Fair', rounds: 9, limit: 7, maxPlayers: 4, LAST_CHIP: 52, SPOON: 53, TRACK_LEN: 54,
   COINS: COINS, VP: VP, RUBY: RUBY, RUBY_AT: RUBY_AT,
   COLORS: COLORS, SUPPLY: SUPPLY, START_BAG: START_BAG, SHOP_COLORS: SHOP_COLORS, BOOK_ROUND: BOOK_ROUND,
-  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, RACK: RACK, CHARS: CHARS, X2: X2, X3: X3,
+  BOOKS: BOOKS, SET_NAMES: SET_NAMES, FORTUNE: FORTUNE, DIE: DIE, DIE_TEXT: DIE_TEXT, TUBES: TUBES, RACK: RACK, RACK2: RACK2, CHARS: CHARS, X2: X2, X3: X3,
   startRubies: 1, dropletCost: 2, flaskCost: 2, endCoinsPerVp: 5, endRubiesPerVp: 2, extraWhiteRound: 6,
   rubySpend: 2,
   // rat tails on the printed 50-space loop: between n and n+1 for n = 1, 4, 7 and every even n from 10 to 48

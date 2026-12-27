@@ -86,7 +86,8 @@ function placeFloor(S,p,t,info){if(p.sp===-1){p.sp=t;if(info)info.sp=1;return}if
 function applyTake(S,seat,m){if(kindOf(S,m.src)==='mix'&&!S.go)openMix(S,seat,m.src);const p=S.pl[seat];const a=m.src<0?S.ctr:S.fac[m.src];const got=[],rest=[];
   for(const t of a){if(t===m.c||(t===PRISM&&(m.j||m.c===PRISM)))got.push(t);else rest.push(t)}
   const info={n:got.length,nj:got.filter(t=>t===PRISM).length,line:0,fl:0,lid:0,sun:false};
-  if(m.src<0){S.ctr=rest;if(S.markerIn==='ctr'){S.markerIn=seat;info.sun=true;if(p.floor.length>=7){S.lid.push(p.floor.pop());info.lid++}p.floor.push(SUN)}}
+  if(m.src<0){S.ctr=rest;if(S.markerIn==='ctr'){S.markerIn=seat;info.sun=true;if(p.sp===-1){p.sp=SUN;info.sp=1}   // the marker counts as a floor tile: a waiting spare kiln takes it, no penalty
+    else{if(p.floor.length>=7){S.lid.push(p.floor.pop());info.lid++}p.floor.push(SUN)}}}
   else if(kindOf(S,m.src)==='mix'){S.fac[m.src]=rest;if(!rest.length)delete S.go}
   else if(m.gl||kindOf(S,m.src)==='keep'||kindOf(S,m.src)==='share'){S.fac[m.src]=rest;if(kindOf(S,m.src)==='share'&&rest.length)S.go={p:seat,src:m.src,t:'share'}}else{const spare=kindOf(S,m.src)==='spare';S.fac[m.src]=[];S.ctr=S.ctr.concat(rest);
     if(spare){S.fk=S.fk.slice();S.fk[m.src]='gone';info.spk=1;if(p.sp==null)p.sp=-1}}
@@ -96,7 +97,7 @@ function applyTake(S,seat,m){if(kindOf(S,m.src)==='mix'&&!S.go)openMix(S,seat,m.
 function offerEmpty(){return !G.ctr.length&&G.fac.every(a=>!a.length)}
 function doTake(m,seat){if(kindOf(G,m.src)==='mix'&&!G.go){openMix(G,seat,m.src);fx('mixopen',{p:seat,src:m.src})}const p=P(seat);const info=applyTake(G,seat,m);p.tr.broke+=info.fl+info.lid;if(info.sun)p.tr.suns++;G.turn++;G.stats.takes++;if(m.src<0)G.stats.centre++;G.stats.floorTiles+=info.fl;G.stats.lidOver+=info.lid;if(info.nj)G.stats.prismTakes++;
   const what=m.c===PRISM?tn(PRISM,info.n):info.nj&&m.c<NC?`${tn(m.c,info.n-info.nj)} and ${tn(PRISM,info.nj)}`:tn(m.c,info.n);
-  lg(`${p.nm} takes ${what} from ${srcName(m.src)}${m.line<5?` onto rack ${m.line+1}`:' straight to floor'}${m.line<5&&(info.fl||info.lid)?` (${info.fl+info.lid} overflow to floor)`:''}${info.sun?'; takes the Sun token (it takes a floor space)':''}${info.lid?`; ${info.lid} into the shard box`:''}${m.gl?'; the glove keeps the rest in the kiln':''}${info.spk?'; keeps the spare kiln':''}${info.sp?'; one tile lies on the spare kiln':''}.`,info.fl||info.lid||m.line===5?'bad':'');
+  lg(`${p.nm} takes ${what} from ${srcName(m.src)}${m.line<5?` onto rack ${m.line+1}`:' straight to floor'}${m.line<5&&(info.fl||info.lid)?` (${info.fl+info.lid} overflow to floor)`:''}${info.sun?p.sp===SUN?'; takes the Sun token (it lies on the spare kiln, no penalty)':'; takes the Sun token (it takes a floor space)':''}${info.lid?`; ${info.lid} into the shard box`:''}${m.gl?'; the glove keeps the rest in the kiln':''}${info.spk?'; keeps the spare kiln':''}${info.sp&&!(info.sun&&p.sp===SUN)?'; one tile lies on the spare kiln':''}.`,info.fl||info.lid||m.line===5?'bad':'');
   p.last={src:m.src,c:m.c,line:m.line};fx('take',{p:seat,src:m.src,c:m.c,line:m.line,n:info.n,nj:info.nj,br:info.fl+info.lid,sun:info.sun,...(m.gl?{gl:1}:{}),...(info.sp?{sp:1}:{}),...(info.spk?{spk:1}:{})});if(info.fl||info.lid)fx('floor',seat);if(info.sun)fx('sun',seat);
   if(G.go)return;if(offerEmpty()){beginWall();return}G.cur=(G.cur+1)%G.np}
 // ---------- wall-tiling ----------
@@ -128,7 +129,7 @@ function placeWall(p,r,c,x2){const L=p.lines[r];const lc=lineColour(L);const k=L
 // n tiles on the floor of player p (without p: the plain rule). sun: the Sun token is one of them
 function floorPenalty(n,p,sun){let s=0,own=0;if(p){if(sun===undefined)sun=p.floor.includes(SUN);own=n-(sun?1:0);if(p.tool==='apron'&&own>0&&p.tu<TOOLS.apron.uses)n--}for(let i=0;i<Math.min(7,n);i++)s+=floorAt(i);
   if(rl('floorx',1)!==1)s*=rl('floorx',1);if(sun&&p&&p.tool==='tongs')s-=TOOLS.tongs.sun;return s}
-function scoreFloors(){for(const p of G.pl){if(p.sp!=null){if(p.sp>=0)G.lid.push(p.sp);delete p.sp}if(!p.floor.length){if(rl('clean',0))gain(p,rl('clean',0),'extra','clean','has a clean floor');continue}const pen=floorPenalty(p.floor.length,p);const loss=Math.min(p.score,-pen);p.score-=loss;p.st.floor-=loss;if(G.rsum){const R=G.rsum[p.i];R.floor-=loss;R.pen=pen;R.nb=p.floor.length;R.sun=p.floor.includes(SUN)}
+function scoreFloors(){for(const p of G.pl){if(p.sp!=null){if(p.sp===SUN)G.first=p.i;else if(p.sp>=0)G.lid.push(p.sp);delete p.sp}if(!p.floor.length){if(rl('clean',0))gain(p,rl('clean',0),'extra','clean','has a clean floor');continue}const pen=floorPenalty(p.floor.length,p);const loss=Math.min(p.score,-pen);p.score-=loss;p.st.floor-=loss;if(G.rsum){const R=G.rsum[p.i];R.floor-=loss;R.pen=pen;R.nb=p.floor.length;R.sun=p.floor.includes(SUN)}
     if(p.floor.includes(SUN)){G.first=p.i;if(rl('sunpay',0))gain(p,rl('sunpay',0),'extra','sun','holds the Sun token')}const tiles=p.floor.filter(t=>t!==SUN);if(p.tool==='apron'&&tiles.length&&p.tu<TOOLS.apron.uses)p.tu++;G.lid.push(...tiles);
     lg(`${p.nm} loses ${-pen} for floor${loss<-pen?` (only ${loss}: a score never drops below 0)`:''}.`,'bad');p.floor=[]}
   if(G.markerIn!=='ctr')G.markerIn='ctr'}
@@ -170,7 +171,7 @@ function checkInvariants(){const v=[];if(!G)return v;const cnt=[0,0,0,0,0,0];let
       const f=[0,0,0,0,0].map((_,i)=>eff(p.wall[i][k])).filter(x=>x>=0);if(new Set(f).size!==f.length)v.push(p.nm+' repeats a colour in column '+(k+1))}}
   for(let t=0;t<6;t++)if(cnt[t]!==G.counts[t])v.push(`${TNAME[t]} tiles ${cnt[t]} != ${G.counts[t]}`);
   const sunWant=G.markerIn==='ctr'?0:1;if(sun!==sunWant)v.push('sun token count '+sun+' (marker '+G.markerIn+')');
-  if(G.markerIn!=='ctr'&&!P(G.markerIn).floor.includes(SUN))v.push('sun token not with its holder');
+  if(G.markerIn!=='ctr'&&!P(G.markerIn).floor.includes(SUN)&&P(G.markerIn).sp!==SUN)v.push('sun token not with its holder');
   if(G.chips){const ch=[...G.chips,...G.pl.map(p=>p.chip)].filter(x=>x!=null).sort((a,b)=>a-b);if(ch.join()!=='0,1,2,3,4')v.push('doubling chips '+ch.join())}
   if(!G.over&&sideToAct()<0)v.push('stuck in '+G.phase);if(!G.over&&!validMoves().length)v.push('no legal move in '+G.phase);
   if(G.phase==='offer'&&offerEmpty())v.push('offer empty but still in offer');return v}

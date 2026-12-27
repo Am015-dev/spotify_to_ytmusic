@@ -322,7 +322,7 @@ async function bfMixOpen(x){const S=BF.disp,p=S.pl[x.p];BF.actor=x.p;BF.say=`${i
   await Promise.all(leave.map((o,i)=>bfFly(o.t,o.r,bfR(bfSlot('c_'+(c0+i))),{delay:i*70,dur:520,lift:12})));
   BF.hide.clear();bfDraw();sfx('place')}
 async function bfTake(x){let q=null;try{q=rvPre(x)}catch(e){}await bfTake0(x);try{if(q)rvPost(x,q)}catch(e){}}   // rival.js: the denial cheers
-async function bfTake0(x){const S=BF.disp;const a=x.src<0?S.ctr:S.fac[x.src];if(!a)throw Error('take: no source');const kd=kindOf(S,x.src),stay=x.gl||kd==='keep'||kd==='share'||kd==='mix';const sp0=S.pl[x.p].sp===-1||kd==='spare';
+async function bfTake0(x){const S=BF.disp;const a=x.src<0?S.ctr:S.fac[x.src];if(!a)throw Error('take: no source');const kd=kindOf(S,x.src),stay=x.gl||kd==='keep'||kd==='share'||kd==='mix';const sp0=S.pl[x.p].sp===-1||kd==='spare';const sunSp=x.src<0&&S.markerIn==='ctr'&&S.pl[x.p].sp===-1;   // the marker goes to a waiting spare kiln
   const m={src:x.src,c:x.c,j:(x.nj||x.c===PRISM)?1:0,line:x.line};if(x.gl)m.gl=1;const pre=x.src<0?'c':'f'+x.src;const picked=[],rest=[];
   a.forEach((t,k)=>((t===m.c||(t===PRISM&&m.j))?picked:rest).push({t,k,key:pre+'_'+k}));if(picked.length!==x.n)throw Error('take: out of step');
   const focus=x.p===bfFocus(),pl=P(x.p);BF.actor=x.p;if(focus){BF.did=[];BF.didR=null}
@@ -337,7 +337,7 @@ async function bfTake0(x){const S=BF.disp;const a=x.src<0?S.ctr:S.fac[x.src];if(
   // 2. the engine's take on the mirror; work out where each tile lands (glazes before prisms, rack first, then breakage)
   const p=S.pl[x.p];const f0=p.floor.length,L0=x.line<5?p.lines[x.line].length:0,c0=S.ctr.length;const hadSun=x.src<0&&S.markerIn==='ctr';
   applyTake(S,x.p,m);
-  const got=picked.slice().sort((u,v)=>u.t-v.t);let li=L0,fi=hadSun?Math.min(7,f0+1):f0;const sunKey=hadSun?`x${x.p}_${Math.min(6,f0)}`:null;let spFree=sp0;
+  const got=picked.slice().sort((u,v)=>u.t-v.t);let li=L0,fi=hadSun&&!sunSp?Math.min(7,f0+1):f0;const sunKey=hadSun?(sunSp?`sp${x.p}`:`x${x.p}_${Math.min(6,f0)}`):null;let spFree=sp0&&!(hadSun&&sunSp);
   for(const o of got){if(x.line<5&&li<cap(x.line))o.to=`l${x.p}_${x.line}_${li++}`;else if(spFree){o.to=`sp${x.p}`;spFree=false}else if(fi<7){o.to=`x${x.p}_${fi++}`;o.brk=1}else{o.to=null;o.brk=1}}
   const restTo=x.src>=0&&!stay?rest.map((o,i)=>'c_'+(c0+i)):[];
   BF.hide=new Set([...got.map(o=>o.to).filter(Boolean),...restTo,...(sunKey?[sunKey]:[])]);bfDraw();
