@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "kaiten-kitchen",
+  "title": "The bowl's printed colour",
+  "items": [
+   "The promo bowl's dot is now orange, as on the printed card",
+   "Base cards and counts compared with the printed sheet: no difference"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "onyx-atelier",
   "title": "Refill as printed",
   "items": [

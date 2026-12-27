@@ -8063,8 +8063,8 @@ KK.DATA = {
   // extra set x1 (a switch, off by default): four bowls join the deck after card 107
   x1: { id: 'soy', name: 'Dipping Bowl', copies: 4, group: 'soy', pts: 4, text: 'At the end of the round: 4 points if your counter shows the most different colours at the table. Ties all score.' },
   // the colour group of every dish (read from the card pictures on the published rule sheet); only x1 counts them
-  colour: { tempura: 'purple', sashimi: 'green', dumpling: 'blue', roll1: 'red', roll2: 'red', roll3: 'red', salmon: 'yellow', squid: 'yellow', egg: 'yellow', wasabi: 'yellow', chop: 'teal', pudding: 'pink', soy: 'brown' },
-  colourHex: { purple: '#a259c4', green: '#8fc31f', blue: '#2f6fd6', red: '#d8262f', yellow: '#f7b500', teal: '#14c4b0', pink: '#ff7fa6', brown: '#5a2c14' },
+  colour: { tempura: 'purple', sashimi: 'green', dumpling: 'blue', roll1: 'red', roll2: 'red', roll3: 'red', salmon: 'yellow', squid: 'yellow', egg: 'yellow', wasabi: 'yellow', chop: 'teal', pudding: 'pink', soy: 'orange' },
+  colourHex: { purple: '#a259c4', green: '#8fc31f', blue: '#2f6fd6', red: '#d8262f', yellow: '#f7b500', teal: '#14c4b0', pink: '#ff7fa6', orange: '#f2821a' },
   dumplingPts: [0, 1, 3, 6, 10, 15],
   tempuraPair: 5, sashimiSet: 10, makiFirst: 6, makiSecond: 3, puddingMost: 6, puddingFewest: 6
 };
@@ -12147,7 +12147,7 @@ const PAGES = [
  { id: 'bowls', title: 'Extra set: Dipping Bowls', size: [60, 84], on: () => UI.started && G && $('#start').hidden ? !!G.soy : soyWanted(), blocks: [
   ['line', 'A switch at set-up. It changes only this:'],
   R('soy', 'Four bowls join', 'The deck has 112 plates. Draft a bowl like any dish.'),
-  ['step', 'At the end of a round, count the different colours on each counter. Every dish has a colour dot; the bowl’s brown counts too.'],
+  ['step', 'At the end of a round, count the different colours on each counter. Every dish has a colour dot; the bowl’s orange counts too.'],
   ['step', 'A bowl scores <b>4</b> if its counter shows the most colours. Tied counters all score, and every bowl scores.'],
   ['table', [['Colour', 'Dishes'], ['Yellow', 'all nigiri, Fire Paste'], ['Red', 'all rolls'], ['Purple', 'Prawn'], ['Green', 'Fish Slice'], ['Blue', 'Bun'], ['Teal', 'Sticks'], ['Pink', 'Custard (this round only)']]]] },
  { id: 'special', title: 'Special cases', blocks: [
@@ -12226,7 +12226,7 @@ GXR.init({ key: 'kaiten-kitchen', title: 'How to play', pages: PAGES, drawer: 'r
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'caf7bca775372711503bcea7b949b05f', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '8b3220e067308980974ae8d002cd9367', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
