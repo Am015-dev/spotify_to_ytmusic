@@ -829,7 +829,7 @@ var WHP = (function () {
     cd.appendChild(el('p', 'wh-fstory', won ? 'The town keeps your land.' + (star ? ' Children queue for the ' + star + '.' : '') + (riv ? ' ' + riv + ' tips her hat: "Next year."' : '')
       : (riv ? riv + '\'s zoo came further this time. Warden Ada: "We plan better and go again."' : 'Warden Ada: "More animals, sooner. We go again."')));
     if (rt0) rt0.remove(); cd.appendChild(w);
-    ov.appendChild(cd); document.body.appendChild(ov);
+    ov.appendChild(cd); document.body.appendChild(ov); if (window.WH3 && WH3.end) WH3.end(ov, G, H);   // ?look=3d: my finished zoo beside the score
     again.onclick = function () { ov.remove(); if (!ch) return newGame(opts); if (ch.level) quick.lvl = ch.level; playWin(ch.game < 3 ? { game: ch.game + 1, total: sum, maps: ch.maps, box: WH.leftover(G) } : null); };
     tt.onclick = function () { ov.remove(); title(); };
   }
