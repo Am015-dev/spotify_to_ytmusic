@@ -67,7 +67,8 @@ async function pxTextures() {
   PX.tex.violet = mk(64, 64, radial([[0, 'rgba(170,120,255,.95)'], [.5, 'rgba(140,90,230,.45)'], [1, 'rgba(120,70,220,0)']]));
 }
 // ---- objects ----
-function pxRect(el) { const b = $('#bd').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; }
+const gxZ = () => (window.GXW && GXW.z) || 1;
+function pxRect(el) { const z = gxZ(), b = $('#bd').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: (r.left - b.left) / z, y: (r.top - b.top) / z, w: r.width / z, h: r.height / z }; }
 const tx = n => PX.tex[n] || PIXI.Texture.EMPTY;
 function pxObj(key, kind, make) { let o = PX.objs.get(key); if (!o) { o = make(); o.key = key; o.kind = kind; o.seen = 0; o.fresh = true; PX.objs.set(key, o); } else o.fresh = false; o.seen = PX.seq; return o; }
 function pxSprite(layer, texName, anchor) { const s = new PIXI.Sprite(tx(texName)); s.anchor.set(anchor == null ? .5 : anchor); layer.addChild(s); return s; }

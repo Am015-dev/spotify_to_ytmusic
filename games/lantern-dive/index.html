@@ -654,7 +654,7 @@ html.sk .gx-drawer-head button.gx-x{background:#0b1f3a!important;border-image:no
 #rstep .rsb{position:fixed;transform:none;width:min(340px,calc(100vw - 24px));max-width:none;box-sizing:border-box}
 /* R5: signal state in words beside your seat (the green token here is the legend for the green token on the other seats) */
 /* R5: while picking a card to signal, the picked card says which token it gets */
-#hand .hc .pkw{position:absolute;left:50%;top:-18px;transform:translateX(-50%);z-index:6;background:#1e8f5a;color:#fff;border:2px solid #bff5d6;border-radius:9px;padding:0 6px;font-size:14px;font-weight:900;line-height:18px;white-space:nowrap;pointer-events:none}
+#hand .hc .pkw{position:absolute;left:50%;top:42%;transform:translateX(-50%);z-index:6;background:#1e8f5a;color:#fff;border:2px solid #bff5d6;border-radius:9px;padding:0 6px;font-size:14px;font-weight:900;line-height:18px;white-space:nowrap;pointer-events:none}
 
 /* G4 review fix: phone header buttons carry a short word under the icon (44px targets), so nobody opens the Log by accident */
 @media (max-width:1023px){
@@ -811,6 +811,7 @@ html:has(#tapon) #acts [data-a="result"]{visibility:hidden}
 /* the jobs sheet is cream: dark names; the menu shows which choice is on */
 #jobbody .rjob b{color:#7a3d0c!important}
 #setbody .btn[aria-pressed="true"]{outline:4px solid #14606e;outline-offset:-3px;border-radius:14px}
+#drawnchip{position:absolute;left:320px;top:9px;white-space:nowrap;pointer-events:none;padding:4px 10px;border:2px solid #0b1f3a;border-radius:10px;background:#fbf3dd;color:#27261f;font-size:15px;font-weight:800;line-height:1.25}html.ph #drawnchip{left:8px;top:8px}
 
 /* The crew's wooden table, seen from above. This file owns the table: wood, seats, mat and places, my own strip, the buttons beside my place.
    Sizes and positions come from tableGeo() in src/ui2.js. The wood runs from the round far end to my own edge of the screen. */
@@ -7460,7 +7461,7 @@ const TASKS = [
   /* 94 */ J([1, 1, 1], 'Win more Sunstar than Tide cards.', { k: 'morecol', a: SU, b: TI }),
   /* 95 */ J([1, 1, 1], 'Win more Coral than Kelp cards.', { k: 'morecol', a: CO, b: KE })
 ];
-const SHORT = ["Win the most tricks", "Out-win all others together", "Win the fewest tricks", "Out-trick the Captain", "Trail the Captain", "Tie the Captain's tricks", "Win a trick all under 7", "Win a trick all over 5", "Win with a 6", "Win with a 5", "Win with a 3", "Win a 5 with your 7", "Win an 8 with your 4", "Win a 6 with your 6", "Win with a 2", "Win the Coral 3", "Win the Sunstar 1", "Win the Tide 4", "Win the Kelp 6", "Win all four 3s", "Win three 5s or more", "Win three 9s or more", "Win two 7s or more", "Win all four 9s", "Win exactly three 6s", "Win exactly two 9s", "Win Tide 1, 2 and 3", "Win Tide 6, Sunstar 7", "Win Coral 5, Sunstar 6", "Win Kelp 5, Tide 8", "Win Tide 5, Coral 8", "Win Coral 9, Sunstar 8", "Win Coral 1, Kelp 7", "Win Sunstar 9, Tide 7", "Win Kelp 3, Sunstar 4, 5", "Win Kelp 2 in last trick", "Win one Coral, one Kelp", "Win 7 Sunstars or more", "Win 5 Corals or more", "Win exactly 2 Kelp", "Win exactly 2 Tide", "Win exactly 1 Coral", "Win no Coral", "Win every colour", "Win one whole colour", "Win an all-even trick", "Win an all-odd trick", "Win a high-total trick", "Win a low-total trick", "Win a trick of 22 or 23", "Win exactly 1 Lantern", "Win only Lantern 1", "Win only Lantern 2", "Win the Lantern 3", "Win exactly 2 Lanterns", "Win exactly 3 Lanterns", "Win no Lanterns", "Lantern takes Coral 7", "Lantern takes Kelp 9", "Never lead 3 colours", "Never lead Coral or Kelp", "Win no Kelp", "Win no Sunstar", "Win no Coral or Tide", "Win no Sunstar or Kelp", "Win no 8s or 9s", "Win no 9s", "Win no 5s", "Win no 1s", "Win no 1s, 2s or 3s", "Skip the first 4 tricks", "Skip the first 3 tricks", "Skip the first 5 tricks", "Win no tricks", "Never win two in a row", "Win the last trick", "Win the first 3 tricks", "Win the first 2 tricks", "Win the first trick", "Win first and last", "Win only the last trick", "Win only the first trick", "Win exactly 1 trick", "Win exactly 2 tricks", "Win 2 tricks in a row", "Win 3 tricks in a row", "Win exactly 4 tricks", "Win just 3, in a row", "Win just 2, in a row", "Call your tricks aloud", "Call tricks secretly", "Win equal Coral, Sunstar", "Trick: equal Kelp, Sunstar", "Trick: equal Coral, Tide", "Win more Sunstar than Tide", "Win more Coral than Kelp"];
+const SHORT = ["Win the most tricks", "Out-win all others together", "Win the fewest tricks", "Out-trick the Captain", "Trail the Captain", "Tie the Captain's tricks", "Win a trick all under 7", "Win a trick all over 5", "Win with a 6", "Win with a 5", "Win with a 3", "Win a 5 with your 7", "Win an 8 with your 4", "Win a 6 with your 6", "Win with a 2", "Win the Coral 3", "Win the Sunstar 1", "Win the Tide 4", "Win the Kelp 6", "Win all four 3s", "Win three 5s or more", "Win three 9s or more", "Win two 7s or more", "Win all four 9s", "Win exactly three 6s", "Win exactly two 9s", "Win Tide 1, 2 and 3", "Win Tide 6, Sunstar 7", "Win Coral 5, Sunstar 6", "Win Kelp 5, Tide 8", "Win Tide 5, Coral 8", "Win Coral 9, Sunstar 8", "Win Coral 1, Kelp 7", "Win Sunstar 9, Tide 7", "Win Kelp 3, Sunstar 4, 5", "Win Kelp 2 in last trick", "Win one Coral, one Kelp", "Win 7 Sunstars or more", "Win 5 Corals or more", "Win exactly 2 Kelp", "Win exactly 2 Tide", "Win exactly 1 Coral", "Win no Coral", "Win every colour", "Win one whole colour", "Win an all-even trick", "Win an all-odd trick", "Win a trick over 23, 28 or 31", "Win a trick under 8, 12 or 16", "Win a trick of 22 or 23", "Win exactly 1 Lantern", "Win only Lantern 1", "Win only Lantern 2", "Win the Lantern 3", "Win exactly 2 Lanterns", "Win exactly 3 Lanterns", "Win no Lanterns", "Lantern takes Coral 7", "Lantern takes Kelp 9", "Never lead Coral, Sunstar, Tide", "Never lead Coral or Kelp", "Win no Kelp", "Win no Sunstar", "Win no Coral or Tide", "Win no Sunstar or Kelp", "Win no 8s or 9s", "Win no 9s", "Win no 5s", "Win no 1s", "Win no 1s, 2s or 3s", "Skip the first 4 tricks", "Skip the first 3 tricks", "Skip the first 5 tricks", "Win no tricks", "Never win two in a row", "Win the last trick", "Win the first 3 tricks", "Win the first 2 tricks", "Win the first trick", "Win first and last", "Win only the last trick", "Win only the first trick", "Win exactly 1 trick", "Win exactly 2 tricks", "Win 2 tricks in a row", "Win 3 tricks in a row", "Win exactly 4 tricks", "Win just 3, in a row", "Win just 2, in a row", "Call your tricks aloud", "Call tricks secretly", "As many Coral as Sunstar", "A trick: Kelp = Sunstar cards", "A trick: Coral = Tide cards", "Win more Sunstar than Tide", "Win more Coral than Kelp"];
 TASKS.forEach((t, i) => { t.id = i; t.s = SHORT[i]; });
 
 // ---- the 32 dives. d = overall difficulty (job cards are drawn until the 3/4/5-diver values add up to exactly d)
@@ -8580,6 +8581,44 @@ if (typeof module === 'object' && module.exports) module.exports = LD;
 
 </script>
 <script>
+// Job pairs one diver can never both meet: "win no tricks at all" beside any job that needs a trick. No rule changes: the table warns, the computer divers steer clear.
+(function (g) {
+'use strict';
+const LD = g.LD || require('./engine.js'), TASKS = LD.DATA.tasks;
+function needsTrick(id) {
+  const d = TASKS[id];
+  return !(['none', 'skip', 'nolead', 'avoidc', 'avoidv', 'avoidsub', 'pred'].includes(d.k) || d.k === 'run' && d.m === 'no' || d.k === 'cmp' && d.op !== 'more' || d.k === 'subx' && !d.n);
+}
+const isNone = id => TASKS[id].k === 'none';
+// Can the rest of the draft still be shared out with nobody holding both? Jobs only differ here as "no tricks", needs a trick, or neither.
+// has[seat]: 1 = holds "no tricks", 2 = holds a job that needs a trick. shortcut: ignores the Captain's barred jobs, add them if a dive ever pairs the two.
+function canDraft(A, has, none, need, other, i) {
+  const left = none + need + other; if (!left) return true;
+  const n = A.order.length, s = A.order[i % n];
+  const give = (bit, a, b, c) => { const h = has.slice(); h[s] |= bit; return h[s] !== 3 && canDraft(A, h, a, b, c, i + 1); };
+  return (none > 0 && give(1, none - 1, need, other)) || (need > 0 && give(2, none, need - 1, other)) || (other > 0 && give(0, none, need, other - 1)) ||
+    (!!A.pass && left <= n - 1 - (i % n) && canDraft(A, has, none, need, other, i + 1));
+}
+// would the draft still be winnable after `seat` takes job i (or passes, i < 0)?
+function draftSafe(S, seat, i) {
+  const A = S.as; if (!A || A.mode !== 'draft' || !S.tasks.some(t => isNone(t.id))) return true;
+  const has = new Array(S.np).fill(0), n = [0, 0, 0];
+  S.tasks.forEach((t, k) => { const kind = isNone(t.id) ? 1 : needsTrick(t.id) ? 2 : 0, o = k === i ? seat : t.owner; if (o >= 0) has[o] |= kind; else n[kind === 1 ? 0 : kind === 2 ? 1 : 2]++; });
+  return !has.includes(3) && canDraft(A, has, n[0], n[1], n[2], A.i + 1);
+}
+// 'held': taking job i gives `seat` an impossible pair now. 'strand': it leaves no way to share out the rest. 'later': i is "no tricks"
+// while jobs that need a trick are still open, so one may be forced on the seat. '' otherwise.
+function jobClash(S, seat, i) {
+  const id = S.tasks[i].id, mine = S.tasks.filter(t => t.owner === seat).map(t => t.id);
+  if (isNone(id) ? mine.some(needsTrick) : needsTrick(id) && mine.some(isNone)) return 'held';
+  if (!draftSafe(S, seat, i)) return 'strand';
+  return isNone(id) && S.tasks.some((t, k) => k !== i && t.owner < 0 && needsTrick(t.id)) ? 'later' : '';
+}
+Object.assign(LD, { needsTrick, jobClash, draftSafe });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
 // ===================== Lantern Dive computer divers =====================
 // Every computer diver decides from ITS OWN VIEW only: LD.stripView(G, seat) = its own hand, the cards played, the job cards, the shown
 // (pinged) cards and its own memory of a card it passed or received. It never reads another hand, the order of the job deck or the seed.
@@ -8592,6 +8631,7 @@ if (typeof module === 'object' && module.exports) module.exports = LD;
 'use strict';
 const LD = g.LD || require('./engine.js');
 const AI = LD.AI = {};
+if (!LD.jobClash && typeof require === 'function') require('./jobclash.js');
 const D = LD.DATA, TASKS = D.tasks, KIND = LD._.KIND;
 const suit = LD.suit, val = LD.val, LAN = 4;
 const P = AI.params = { easy: { K: 2, noise: .22, ping: 0, dist: 99, roll: 1 }, normal: { K: 16, noise: 0, ping: 1.6, dist: 3, roll: 1 }, hard: { K: 9, noise: 0, ping: 1.2, dist: 2, roll: 1 } };
@@ -8870,7 +8910,7 @@ function rate(V, me, ti, level, actor) {
 function chooseAssign(V, me, level, moves) {
   const lv = lvl(level), rng = mkrng(hash(V, me, 9)), act = V.as.actor;
   const A = V.as;
-  const takes = moves.filter(m => m.t === 'take');
+  let takes = moves.filter(m => m.t === 'take');
   const find = t => moves.find(m => m.t === t);
   if (A.mode === 'vote') {
     // vote for myself when the jobs fit my hand better than an average seat; otherwise for the Captain
@@ -8884,6 +8924,8 @@ function chooseAssign(V, me, level, moves) {
   if (A.mode === 'vol') { const sc = rateAll(V, me, level); const forced = !find('no'); return forced || sc.mine >= .3 ? find('yes') : find('no'); }
   if (A.mode === 'hardfirst') { return takes.sort((a, b) => a.i - b.i)[0]; }
   if (!takes.length) return find('pass') || find('done') || moves[0];
+  // never pair "win no tricks" with a job that needs a trick while there is another legal move
+  if (A.mode === 'draft' || A.mode === 'free') { const safe = takes.filter(m => !/held|strand/.test(LD.jobClash(V, act, m.i))); if (safe.length) takes = safe; else if (find('pass') || find('done')) return find('pass') || find('done'); }
   // x1 16b: only numbers count. Aim for the tricks my hand can expect (Lanterns and high cards), less what I already hold.
   if (V.mission.blind) {
     const num = i => TASKS[V.tasks[i].id].d[0], mine = V.tasks.reduce((s, t, i) => s + (t.owner === act ? num(i) : 0), 0), P = V.players[act], cards = P.helper ? P.stacks.map(st => st[0]).filter(x => x >= 0) : P.hand;
@@ -8910,7 +8952,7 @@ function chooseAssign(V, me, level, moves) {
     return find('done') || best.m;
   }
   if (A.mode === 'split') { return best.m; }
-  const pass = find('pass');
+  const pass = LD.draftSafe(V, act, -1) ? find('pass') : null;
   // Descent (G.share): the computer divers leave a job for every human diver who has none yet, when passing is allowed
   if (pass && V.share) { const left = V.tasks.filter(t => t.owner < 0).length, need = V.players.filter(p => !p.ai && !p.helper && !V.tasks.some(t => t.owner === p.seat)).length; if (need && left <= need) return pass; }
   if (pass && (best.r.mine < .12 || best.r.mine + .15 < best.r.oth)) return pass;
@@ -9815,7 +9857,8 @@ const ntrOf = () => G ? G.ntr : 10;
 const isOver = () => G && G.phase === 'over';
 function jobs(s) { const o = []; G.tasks.forEach((t, i) => { if (t.owner === s) o.push(i); }); return o; }
 const jobDef = i => TASKS[G.tasks[i].id];
-const jobShort = i => TASKS[G.tasks[i].id].s;
+// the trick-total jobs name the one number that counts at this table
+const jobShort = i => { const d = TASKS[G.tasks[i].id]; return d.th ? 'Win a trick ' + (d.p === 'sumgt' ? 'over ' : 'under ') + d.th[G.np - 3] : d.s; };
 const jobText = i => TASKS[G.tasks[i].id].t.replace(/(\d+) \(3 divers\), (\d+) \(4\) or (\d+) \(5\)/, (m, a, b, c) => [a, b, c][G.np - 3]);
 const jobDiff = i => TASKS[G.tasks[i].id].d[G.np - 3];
 function jobSt(i) { if (!G) return 0; if (UI.holdJobs && UI.holdJobs.has(i)) return 0; if (G.phase === 'over' && G.result) return G.result.tasks[i]; return LD.jobStatus(G, i); }
@@ -10184,9 +10227,9 @@ function tutSteps() {
   const mat = tq('#tpad'), lead = n => () => G.phase === 'play' && G.tricks.length === n && tutMy(), go = { type: 'tap', match: a => a.what === 'goon' }, on = 'Tap the cards to go on.';
   const pick = (a, b) => m => m.t === 'play' && (m.c === tcard(a) || m.c === tcard(b));
   return [
-    Object.assign(tutTap('lead', 'Your job: win the Coral 3. Lead your highest Coral, the 9.', tutHand('C9'), pick('C9', 'C9'), lead(0)), { title: 'The crew wins together', also: tq('#mine .mjobs .jc'), wrong: 'Not that one. Tap Coral 9.' }),
-    { id: 'win1', title: 'Coral 3 is yours', say: 'Everyone must follow Coral. Your 9 is highest, so you take all.', target: mat, also: tq('#mine .mjobs .jc'), ready: () => tutTrick(0), wait: go, wrong: on },
-    Object.assign(tutLook('readping', 'Dag\'s one signal: Tide 4 is Dag\'s only Tide. Tap it.', tutBox('#opp .seat[data-seat="1"]'), () => lead(1)() && G.pings.length > 0), { title: 'A signal', wrong: 'Tap Dag.' }),
+    Object.assign(tutTap('lead', 'Job: win Coral 3. Lead (play first) your Coral 9.', tutHand('C9'), pick('C9', 'C9'), lead(0)), { title: 'The crew wins together', also: tq('#mine .mjobs .jc'), wrong: 'Not that one. Tap Coral 9.' }),
+    { id: 'win1', title: 'Coral 3 is yours', say: 'All must follow Coral. Your 9 wins the trick: all three.', target: mat, also: tq('#mine .mjobs .jc'), ready: () => tutTrick(0), wait: go, wrong: on },
+    Object.assign(tutLook('readping', 'Dag shows Tide 4, Dag\'s only Tide. Tap Dag\'s picture.', tutBox('#opp .seat[data-seat="1"]'), () => lead(1)() && G.pings.length > 0), { title: 'A signal', wrong: 'Tap Dag.' }),
     Object.assign(tutTap('nowin', 'Dag must win that Tide 4. Lead your Tide 2 or 9?', tutHand('T2'), pick('T2', 'T9'), lead(1)), { title: 'Your choice', also: tutHand('T9'), wrong: 'Tap Tide 2 or Tide 9.' }),
     { id: 'theirs', title: () => tutLost() ? 'Too high' : 'Dag\'s job is done', say: () => tutLost() ? 'Your 9 won Dag\'s card: dive lost. Tap to take it back.' : 'Your 2 was lower, so Dag wins it. Well played.', target: mat, ready: () => tutTrick(1), wait: go, wrong: on },
     Object.assign(tutTap('trump', 'Sumi\'s Kelp 8 must win. Play your Sunstar 9 or Lantern 1?', tutHand('S9'), pick('S9', 'L1'), lead(2)), { title: 'You have no Kelp', also: tutHand('L1'), wrong: 'Tap Sunstar 9 or Lantern 1.' }),
@@ -10198,7 +10241,7 @@ function tutStart() {
   if (typeof GXT === 'undefined') return;
   GXT.start({
     game: TUT_GAME, steps: tutSteps(), story: !!(window.CAMPAIGN && typeof GXC !== 'undefined'),
-    endTitle: 'Dive won! You know the rules', endText: 'Now a whole dive on your own. Hints help if you are stuck.',
+    endTitle: 'Dive won! Know the rules of a real dive', endText: 'New there: a fourth diver. You take a job or pass. The flare lets all pass one card (+1 attempt). You may signal one card once.',
     endButtons: [{ id: 'play', label: 'Play a real game' }, { id: 'story', label: 'Journey' }],
     setup: () => { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } closePop(true); newGame('tutorial'); clearTimeout(UI.tm);
       [0, 1, 2].forEach(i => LD.apply(G, G.as.actor, { t: 'take', i })); if (G.phase === 'distress') LD.apply(G, G.cap, { t: 'dist', on: false });   // the jobs lie at their owners: the first tap is a card
@@ -10226,8 +10269,8 @@ const RULE_STEPS = [
   { id: 'handover', when: () => G.phase === 'assign' && G.as.mode === 'cmd', say: 'Captain keeps every job, or hands them all to a volunteer.', target: '#pool' },
   { id: 'volunteer', when: () => G.phase === 'assign' && (G.as.mode === 'vol' || G.as.mode === 'split'), say: 'Volunteers take every job. Say yes or no when asked.', target: '#pool' },
   // no 'predict' step: the number picker's own line says the rule ("Win exactly how many tricks?"); an OK-only card taught nothing (UI-BAR 11)
-  { id: 'murky', when: () => G.phase === 'play' && G.comm === 'murky', say: 'Murky water: a signal shows the card, but no token.', target: '#hand' },
-  { id: 'narc', when: () => G.phase === 'play' && G.comm === 'narc', say: 'Deep narcosis: shared tokens. Anyone may grab one between tricks.', target: '#hand' },
+  { id: 'murky', when: () => G.phase === 'play' && G.comm === 'murky', say: 'Murky water: no token, so nobody learns highest, lowest or only.', target: '#hand' },
+  { id: 'narc', when: () => G.phase === 'play' && G.comm === 'narc', say: 'Deep narcosis: few shared tokens, first come. None left, no signal.', target: '#hand' },
   { id: 'clock', when: () => G.phase === 'play' && !!G.clock, say: 'The clock is running. Finish every job before time runs out.', target: '#clk' },
   { id: 'drone', when: () => !!G.two && G.phase !== 'over', say: 'The drone is a third hand. The Captain plays its top cards.', target: '.seat.drone' }
 ];
@@ -10313,7 +10356,7 @@ function jobChip(i, o) {
   const lab = { 'aria-label': jobShort(i) + (st > 0 ? ', done' : st < 0 ? ', failed' : ', open'), 'data-job': i };
   const b = o.opp ? h('span' + cls, lab) : h('button' + cls, Object.assign({ type: 'button', 'data-a': 'job', 'data-i': i }, lab));
   const sm = h('span.sm'); if (st > 0) sm.innerHTML = TICK_SVG; else if (st < 0) sm.innerHTML = CROSS_SVG; else sm.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="#fff" stroke="none"/></svg>';
-  b.append(sm, h('span.t', d.s));
+  b.append(sm, h('span.t', jobShort(i)));
   if (o.me) { const df = h('span.df'); for (let k = 0; k < jobDiff(i); k++) df.append(h('i')); b.append(df); }
   if (st !== 0) {   // a stamp lands on the token the first time it shows
     UI.stampSeen = UI.stampSeen || {}; const k = G.seed + ':' + G.att + ':' + i + ':' + st, nw = !UI.stampSeen[k]; UI.stampSeen[k] = 1;
@@ -10493,6 +10536,7 @@ function renderLead(lead, pile, v) {
   if (G.tricks.length && !UI.fz && !UI.now) pile.append(h('button.pbtn', { type: 'button', 'data-a': 'last', 'aria-label': 'Last trick' }, h('span', { html: KIT.iconSVG('book', 20) }), h('span', 'Last')));
 }
 // ---- my seat and my jobs ----
+const noTokens = () => G.comm === 'narc' && !G.pool;   // deep narcosis: the shared tokens are gone, so there is no Signal button
 function renderMine(v) {
   const box = $('#mine'); box.innerHTML = ''; if (!G) return;
   const s = v >= 0 ? v : 0, p = G.players[s], act = UI.now ? UI.now.s : (G.phase === 'play' && G.trick ? G.trick.turn : actorSeat()), cm = s === G.cap, mk = seatMarks();
@@ -10501,8 +10545,8 @@ function renderMine(v) {
   me.append(av, h('span.nm', v >= 0 && (UI.mode !== 'hot' && !NET.on) ? 'You' : p.name), pileEl(tricksWon()[s]));
   if (LD.reminder(G, s)) me.append(remEl(14));
   box.append(me);
-  if (!p.helper && G.comm !== 'narc') box.append(h('span.sigst' + (p.pingUsed || G.comm === 'none' ? '.used' : ''), { title: 'Your signal token' }, h('span.tok', { html: KIT.pingSVG({ size: 22, spent: false }) }), h('span.sgt', isPh() ? (G.comm === 'none' ? 'None' : p.pingUsed ? 'Used' : 'Ready') : (G.comm === 'none' ? 'No signals' : p.pingUsed ? 'Signal used' : 'Signal ready'))));
-  if (G.comm === 'narc') box.append(h('span.pbtn.pool', { html: KIT.pingSVG({ size: 22 }) + '<b>' + G.pool + '</b>' }));
+  if (!p.helper && G.comm !== 'narc') box.append(h('span.sigst' + (p.pingUsed || G.comm === 'none' ? '.used' : ''), { title: 'Your signal token' }, h('span.tok', { html: KIT.pingSVG({ size: 22, spent: false }) }), h('span.sgt', isPh() ? (G.comm === 'none' ? 'None' : p.pingUsed ? 'Used' : 'Signal') : (G.comm === 'none' ? 'No signals' : p.pingUsed ? 'Signal used' : 'Signal ready'))));
+  if (G.comm === 'narc') box.append(h('span.pbtn.pool', { html: KIT.pingSVG({ size: 22 }) + '<b>' + (G.pool || 'none left') + '</b>', title: 'Shared signal tokens' }));
   const mj = h('div.mjobs'); const js = jobs(s);
   js.forEach(i => mj.append(jobChip(i, { me: true })));
   if (G.two && G.cap === s) { const hj = jobs(G.helper); hj.forEach(i => { const c = jobChip(i, { me: true }); c.prepend(h('span.dnl', { html: KIT.droneSVG({ size: 16 }) })); mj.append(c); }); }
@@ -10595,7 +10639,7 @@ function actModel(v) {
   const les = window.GXST && GXST.state ? GXST.state() : null, lesOn = !!(les && les.open && les.id);
   if (lesOn && (les.phase === 'win' || les.phase === 'fail')) { M.p = les.phase === 'win' ? 'Lesson won!' : 'Not quite. Try again.'; return M; }
   if (lesOn && ph === 'over') return M;   // the lesson card is about to say how it went; no stale 'Dive complete!' above it
-  if (ph === 'over') { M.p = G.result && G.result.ok ? 'Dive complete!' : 'The dive failed.'; if (UI.mode !== 'tutorial' && !lesOn) btn('Result', 'result'); return M; }
+  if (ph === 'over' && !UI.now) { M.p = G.result && G.result.ok ? 'Dive complete!' : 'The dive failed.'; if (UI.mode !== 'tutorial' && !lesOn) btn('Result', 'result'); return M; }
   if (hotSeat() && UI.holder < 0 && ph !== 'distress') { M.p = 'Pass the device on.'; return M; }
   if (UI.now) { M.p = (UI.now.s === v && !hotSeat() ? 'You play ' : pname(UI.now.s) + ' plays ') + cname(UI.now.c) + '.'; if (UI.now.s !== v) skipBtn(btn); return M; }   // the card that is on its way or has just landed
   switch (ph) {
@@ -10614,6 +10658,9 @@ function actModel(v) {
       else if (A.mode === 'hardfirst') M.p = 'Take the hardest job first.';
       else if (A.mode === 'split') M.p = 'Share the jobs fairly.';
       else M.p = G.players[act] && G.players[act].helper ? 'Tap a job for the drone.' : mv.some(m => m.t === 'pass') ? 'Tap a job to read it, or pass.' : 'Tap a job to read it.';
+      const takes = mv.filter(m => m.t === 'take'), stuck = !mv.some(m => m.t === 'pass' || m.t === 'done') && takes.length;
+      if (stuck && takes.every(m => LD.jobClash(G, act, m.i) === 'held')) { M.p = 'Only clashing jobs are left: this dive is lost.'; M.warn = 1; }
+      else if (stuck && A.mode === 'draft' && A.pass && !G.players[act].helper) M.p = A.K0 === 1 ? 'Everyone else passed, this one is yours.' : takes.length === 1 ? 'The others passed: this one is yours.' : 'The others passed: you must take one.';
       if (mv.some(m => m.t === 'pass')) btn('Pass', 'pass', { cls: 'alt' });
       if (mv.some(m => m.t === 'done')) btn('Done', 'done', { cls: 'go' });
       return M;
@@ -10621,7 +10668,7 @@ function actModel(v) {
     case 'distress': {
       if (!must) { M.p = who === 'You' ? 'Use the flare?' : who + ' decides on the flare…'; return M; }
       M.cls = 'mine'; const lit = G.distress;
-      M.p = lit ? 'Pass cards again?' : campOn() ? 'Pass a card each? It counts one try.' : 'Pass a card each? It costs an attempt.';
+      M.p = lit ? 'Pass cards again?' : campOn() ? 'Bad hand? All pass one card. Uses a try.' : 'Bad hand? All pass one card (+1 attempt).';
       btn(lit ? 'No passing' : 'No flare', 'dist', { on: false, cls: 'alt' });
       const two = G.hn === 2; if (two) btn(lit ? 'Pass a card' : 'Light it', 'dist', { on: true, dir: 1, cls: 'alt' });
       else { btn('Pass left', 'dist', { on: true, dir: 1, cls: 'alt' }); btn('Pass right', 'dist', { on: true, dir: -1, cls: 'alt' }); }
@@ -10640,7 +10687,7 @@ function actModel(v) {
       if (!must) { M.p = who + ' may signal…'; return M; }
       if (UI.pingSel) return sigActs(M, v);
       M.cls = 'mine'; const pm = mv.filter(m => m.t === 'ping');
-      M.p = pm.length ? 'Signal a card, or skip.' : 'Nothing to signal.';
+      M.p = pm.length ? 'Signal a card, or skip.' : noTokens() ? 'No signal tokens left.' : 'Nothing to signal.';
       if (pm.length) btn('Signal', 'signal', { cls: 'alt' });
       btn('No signal', 'nosig', { cls: pm.length ? 'alt' : 'go' });
       return M;
@@ -10652,7 +10699,7 @@ function actModel(v) {
       const sig = canSigNow(v) && T.plays.length === 0 && UI.mode !== 'tutorial';   // the first dive does not teach your own signal
       if (myTurn) {
         M.cls = 'mine';
-        M.p = helper ? 'Tap a drone card.' : (T.plays.length ? 'Your turn: play a card.' : 'You lead: play a card.');
+        M.p = helper ? 'Tap a drone card.' : (T.plays.length ? 'Your turn: play a card.' : noTokens() ? 'You lead. No signal tokens left.' : 'You lead: play a card.');
         { const k = G.seed + ':' + G.logN + ':' + G.att + ':' + G.tricks.length + ':' + T.plays.length + ':' + v; if (UI.abk !== k) { UI.abk = k; let r = null; try { r = LD.AI.allBreak(G, v); } catch (e) { } UI.ab = r; }
           if (UI.ab) { M.p = 'Play a card: each one breaks a ' + (UI.ab.job >= 0 ? 'job.' : 'rule.'); M.warn = 1; } }
         if (sig && !helper) { if (!UI.ab) M.p = 'Play a card, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
@@ -10751,7 +10798,7 @@ function newGame(mode, o) {
   UI.news = [];
   UI.coach = { level: mode === 'tutorial' || !UI.prefs.hints ? 'off' : 'light', seen: {}, keep: false };
   UI.said = {}; UI.dlg = null; try { drawDlg(); } catch (e) { }
-  if (mode === 'vs' && !NET.on && !o.noGoal) UI.dlg = LD.noJobs(G.mission) ? { who: 'mara', title: 'Goal', lead: ruleShort(G.mission), body: ['This dive has no job cards.', 'The rule must hold until the last trick.', 'Break it once and the attempt ends.'], btn: 'Dive' } : G.mission.blind ? { who: 'mara', title: 'Goal', lead: 'Everybody wins as many tricks as their numbers say.', body: ['The jobs stay face down. Only the numbers count.', '2 and 4 on your cards: exactly 6 tricks.', 'No card, no trick.'], btn: 'Dive' } : G.mission.l1 ? { who: 'mara', title: 'Goal', lead: 'The Captain wins exactly ' + (G.mission.id === 101 ? 2 : 3) + ' tricks.', body: ['Whoever holds Lantern 1 is the Captain.', 'No 7, 8 or 9 may lie in these tricks.'], btn: 'Dive' } : { who: 'mara', title: 'Goal', lead: 'Finish every job card to win the dive together.', body: ['Each job belongs to one diver.', 'A job is met by the tricks that diver wins.', 'One broken job ends the attempt.'], btn: 'Dive' }, drawDlg();
+  if (mode === 'vs' && !NET.on && !o.noGoal) UI.dlg = LD.noJobs(G.mission) ? { who: 'mara', title: 'Goal', lead: ruleShort(G.mission), body: ['This dive has no job cards.', 'The rule must hold until the last trick.', 'Break it once and the attempt ends.'], btn: 'Dive' } : G.mission.blind ? { who: 'mara', title: 'Goal', lead: 'Everybody wins as many tricks as their numbers say.', body: ['The jobs stay face down. Only the numbers count.', '2 and 4 on your cards: exactly 6 tricks.', 'No card, no trick.'], btn: 'Dive' } : G.mission.l1 ? { who: 'mara', title: 'Goal', lead: 'The Captain wins exactly ' + (G.mission.id === 101 ? 2 : 3) + ' tricks.', body: ['Whoever holds Lantern 1 is the Captain.', 'No 7, 8 or 9 may lie in these tricks.'], btn: 'Dive' } : { who: 'mara', title: 'Goal', lead: 'Finish every job card to win the dive together.', body: (G.mission.rule ? [G.mission.rule] : []).concat('Each job belongs to one diver.', 'A job is met by the tricks that diver wins.', 'One broken job ends the attempt.'), btn: 'Dive' }, G.unk >= 0 && UI.dlg.body.unshift(drawnLine()), drawDlg();
   placePrompt(); render(); sndMusic(); autosave(); schedule();
 }
 function tutorialStack(t) {   // t = D.first (the first dive) or, for the lesson, D.tutorial
@@ -11126,8 +11173,13 @@ function jobView(i) {
   const more = d.k === 'pred' && t.pn >= 0 ? h('p', 'Prediction: ' + (d.open || G.phase === 'over' || ctlSeat(t.owner) === viewSeat() ? (t.pn === -2 ? 'secret' : t.pn) : 'secret')) : null;
   return h('div.dbox.jview', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Job card' },
     h('small', who + (st > 0 ? ' \u00b7 done' : st < 0 ? ' \u00b7 failed' : '') + ' \u00b7 difficulty ' + jobDiff(i)),
-    h('h3', jobText(i)), talkRow(i), h('p.ex', h('b', 'Example: '), exampleFor(d)), h('p.sm', hintFor(d)), more, why ? h('p.why', why) : null,
+    h('h3', jobText(i)), talkRow(i), h('p.ex', h('b', 'Example: '), exampleFor(d)), h('p.sm', hintFor(d)), more, why ? h('p.why', why) : null, clashLine(open && can, i),
     h('div.cbtns', can ? h('button.btn.go', { 'data-a': 'takejob', 'data-i': i, type: 'button' }, 'Take this job') : null, h('button.btn' + (can ? '.alt' : '.go'), { 'data-a': 'jobback', type: 'button' }, 'Back')));
+}
+// the warning on a job that cannot sit beside another one (src/jobclash.js)
+function clashLine(on, i) {
+  const k = on && LD.jobClash(G, actorSeat(), i);
+  return !k ? null : h('p.why.clash', k === 'held' ? 'Warning: nobody can win no tricks and also win one. Taking this loses the dive.' : k === 'strand' ? (LD.needsTrick(G.tasks[i].id) ? 'Warning: this leaves \u201cWin no tricks\u201d to a diver who needs a trick. The dive would be lost.' : 'Warning: you would have to take a second job that needs a trick. The dive would be lost.') : 'Careful: if the choosing comes back to you, you may have to take a job that needs a trick. Then the dive is lost.');
 }
 // open briefing: say that you would like this job, or ask a partner to take it (talk about jobs only, it binds nobody)
 function talkRow(i) {
@@ -11320,7 +11372,7 @@ function renderPrefs() {
 // ---------- start screens: painted title -> setup (dive, crew) / online ----------
 const SEAT_ORDER = [0, 1, 2, 3];
 const x1Wanted = () => lsGet('ld_x1v2') !== '0';   // on by default; the key is new so that an old stored 'off' does not count
-const x1Line = () => x1Wanted() ? 'With 1 extra: dives 16a and 16b.' : 'Base box only.';
+const x1Line = () => x1Wanted() ? 'Includes 2 bonus dives.' : 'Base box only.';
 // a new logbook opens on dive 1, like the printed one
 function startDive() { return Math.min(32, Prog.load().cur || 1); }
 function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { mission: startDive(), lv: DEF.lv.slice(), seats: DEF.seats.slice() }); if (!Array.isArray(o.seats)) o.seats = chefsFor(o.np || 4, o).slice(1); if (!o.lv) o.lv = DEF.lv.slice(); o.np = o.seats.length + 1; return o; }
@@ -11387,10 +11439,10 @@ function diveCfg(o) {
   const seg = (l, key, vals, lab) => h('div.seg', h('span.lbl', l), vals.map(v => h('button.chipb' + (o[key] === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': key, 'data-v': v, type: 'button', 'aria-pressed': o[key] === v ? 'true' : 'false' }, lab ? lab[v] : v)));
   const out = [h('div.seg', h('span.lbl', 'Kind of dive'), [['log', 'Logbook'], ['free', 'Free dive'], ['job', 'Job practice'], ['deep', 'Deep dive']].map(([v, n]) => h('button.chipb' + (kind === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'kind', 'data-v': v, type: 'button', 'aria-pressed': kind === v ? 'true' : 'false' }, n)))];
   if (kind === 'log') {
-    const cur = Math.min(32, o.mission | 0 || p.cur || 1);
+    const cur = o.mission > 100 ? o.mission | 0 : Math.min(32, o.mission | 0 || p.cur || 1);   // 101, 103 = the extra dives 16a, 16b
     out.push(h('p.ssub', missionLine(Object.assign({}, o, { mission: cur }))));
     const list = x1Wanted() ? D.missions.slice(0, 16).concat(D.x1[0], D.x1[2], D.missions.slice(16)) : D.missions;
-    const g = h('div.lgrid'); list.forEach(m => { const k = m.id === 101 ? 102 : m.id, dn = p.done[k]; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', (m.label || m.id) + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? 'timed' : ({ murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' }[m.cmt] || m.cmt)) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[k] ? h('span.at', p.tries[k] + ' failed') : null))); });
+    const g = h('div.lgrid'); list.forEach(m => { const k = m.id === 101 ? 102 : m.id, dn = p.done[k]; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', (m.label || m.id) + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? timerNote(m, o.timer) : CMT_WORD[m.cmt]) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[k] ? h('span.at', p.tries[k] + ' failed') : null))); });
     out.push(g);
     if (m32done(p)) out.push(h('p.sm', 'All 32 dives logged. Deep Dive starts at difficulty 18.'));
   } else if (kind === 'free') {
@@ -11405,6 +11457,9 @@ function diveCfg(o) {
   return out;
 }
 const m32done = p => !!p.done[32];
+const CMT_WORD = { normal: 'normal signals', murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' };
+// a timed dive says what is played instead while the clock switch is off
+const timerNote = (m, on) => on ? 'timed' : 'clock off: ' + (m.timer.alt ? CMT_WORD[m.timer.alt] : 'difficulty ' + m.timer.altD);
 function setupEl() {
   const o = optObj(), ph = isPh(), open = !!UI.cfgOpen;
   const head = h('div.shead', h('button.px.sback', { 'data-a': 'title', type: 'button', 'aria-label': 'Back to the title' }, '‹'), h('h2', 'Set up the dive'));
@@ -12071,9 +12126,18 @@ function storyCheck() {
 // ---------- the boss bar on the table ----------
 // a dive without job cards: its one rule hangs over the table for the whole dive
 const ruleShort = m => m.gap ? 'Nobody may win two more ' + m.gap.v + 's than another diver.' : m.m12 ? 'Never lead a trick with Coral or a Lantern.' : m.m23 ? 'The winner of trick 1 must always have the most tricks.' : m.m27 ? 'The Sunstar 5 must be the very last card played.' : m.rule;
+// unknown waters: which colour card was drawn and what it does to signals
+const drawnLine = () => 'Drawn ' + cname(G.unk) + ': ' + ({ normal: 'normal signals', murky: 'murky water', narc: 'deep narcosis' }[G.comm]) + '.';
 const oneRule = () => LD.noJobs(G.mission) || !!(G.mission.plus && G.phase !== 'assign');   // the rule hangs over the table while it can be broken
+// unknown waters: the drawn card stays in the free part of the top bar (a plate over the table would hide the divers)
+function drawnChip() {
+  let c = $('#drawnchip'); if (G.unk < 0 || G.phase === 'over') { if (c) c.remove(); return; }
+  if (!c) { c = h('div#drawnchip', { role: 'note' }); (document.querySelector('.gx-bar') || document.body).append(c); }
+  c.textContent = drawnLine();
+}
 function rulePlate() {
   const fe = $('#table'); if (!fe) return; let rp = $('#ruleplate'); const on = oneRule() && G.phase !== 'over';
+  drawnChip();
   if (!on) { if (rp) rp.remove(); fe.classList.remove('ruleon'); return; }
   if (!rp) { rp = h('div#ruleplate', { role: 'note' }); fe.prepend(rp); } fe.classList.add('ruleon');
   rp.innerHTML = ''; rp.append(h('b', LD.noJobs(G.mission) ? 'No jobs, one rule: ' : 'The rule: '), ruleShort(G.mission));
@@ -12853,6 +12917,22 @@ const BXP = (() => {
 
 </script>
 <script>
+/* ?look=3d: the sea round the card table in 3D (trial, off by default). This little piece is all that every player loads: it fetches
+   models/sea3d.js (three + seathings3d.js + sea3d.js, joined by build.py) only when the address asks for it. No WebGL, or the file does not
+   come: today's table stays. The styles count only while html.sea3 is on, and that is only once the sea has been drawn. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  // the big-screen zoom (shell/gx-wide.js) counts the wooden table as content: without it the page looked empty, and grew and shrank in the middle of a trick
+  document.documentElement.setAttribute('data-gx-wide', 'off');
+  var c = document.createElement('style'); c.textContent = '#bd>#sea3#sea3{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s}html.sea3 #bd>#sea3#sea3{opacity:1}#bd:has(#start:not([hidden]))>#sea3#sea3{display:none}' +
+    'html.sea3 #bd>#tbl{visibility:hidden}html.sea3 #tpad{visibility:hidden!important}html.sea3 #lead.on{background:none}html.sea3 #lead.on>span:last-child{background:rgba(6,20,40,.86);color:#fff;border-radius:7px;padding:1px 8px}' +
+    'html.sea3 .tslot:not(:has(.tc)):not(.turn){background:rgba(6,20,40,.28)}@media (prefers-reduced-motion:reduce){#sea3{transition:none}}'; document.head.appendChild(c);
+  var s = document.createElement('script'); s.src = 'models/sea3d.js?v=a2baf873'; s.async = true; document.head.appendChild(s);
+})();
+
+</script>
+<script>
 /* Lantern Dive game state for the dev bug notes (shell/gx-devreport.js). Dev builds only (?dev=1); returns at once otherwise. */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -12893,7 +12973,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '7c7b64b98f99d4ddb0321108cec0d90e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '5c85ad166b210433a323defa5deb2033', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

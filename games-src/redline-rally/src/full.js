@@ -8,13 +8,15 @@ function rowCard(id, attr) { var u = UPG[id]; return '<button class="upc" ' + (a
 var BOXES = { 1: ['Rain', 'water, deep cooling'], 2: ['Tunnels', 'dark road, draft'], 3: ['Gravel', 'stones, slipstream again'], 4: ['Rivals', 'automated, with tricks'] };
 function boxOn(b) { return !b || (UI.set.exp || []).indexOf(b) >= 0; }
 function maxCars() { return 6 + carBoxes(UI.set.exp || []).length; }
-function boxHtml() { var a = UI.set.exp || [], n = a.length; return '<p class="xline"><b>' + (n ? 'With ' + plural(n, 'extra') + ': ' + andList(a.map(function (b) { return BOXES[b][0]; })) + '.' : 'The base box only.') + '</b></p><div class="seg"><button data-boxes="0"' + (n ? '' : ' class="on"') + ' aria-pressed="' + !n + '">Base box only</button><button data-boxes="1"' + (n === 4 ? ' class="on"' : '') + ' aria-pressed="' + (n === 4) + '">All extras</button></div>' + '<div class="lbl">Added boxes: three with circuits, a car, cards and a season, one with 11 automated rivals</div><div class="seg">' + Object.keys(BOXES).map(function (b) { var on = boxOn(+b); return '<button data-box="' + b + '"' + (on ? ' class="on"' : '') + ' aria-pressed="' + on + '">' + BOXES[b][0] + '<small>' + BOXES[b][1] + '</small></button>'; }).join('') + '</div>'; }
+function boxHtml() { var a = UI.set.exp || [], n = a.length; return '<p class="xline"><b>' + (n ? plural(n, 'extra') + ' switched on: ' + andList(a.map(function (b) { return BOXES[b][0]; })) + '.' : 'The base box only.') + '</b>' + (n ? '<br>Water, tunnels and gravel are on the circuits of those boxes: pick one below.' + (boxOn(4) ? ' Automated rivals: full race, Who are they.' : '') : '') + '</p><div class="seg"><button data-boxes="0"' + (n ? '' : ' class="on"') + ' aria-pressed="' + !n + '">Base box only</button><button data-boxes="1"' + (n === 4 ? ' class="on"' : '') + ' aria-pressed="' + (n === 4) + '">All extras</button></div>' + '<div class="lbl">Added boxes: three with circuits, a car, cards and a season, one with 11 automated rivals</div><div class="seg">' + Object.keys(BOXES).map(function (b) { var on = boxOn(+b); return '<button data-box="' + b + '"' + (on ? ' class="on"' : '') + ' aria-pressed="' + on + '">' + BOXES[b][0] + '<small>' + BOXES[b][1] + '</small></button>'; }).join('') + '</div>'; }
 function pileLine() { var f = UI.set.f; return carBoxes(UI.set.exp).length && (f.garage === 'regular' || f.garage === 'deal') ? '<p>The garage cards of the boxes lie in the piles Advanced and All, below.</p>' : ''; }   /* the book mixes them into the advanced pile only */
 function wireBoxes(again) { document.querySelectorAll('[data-boxes]').forEach(function (e) { e.onclick = function () { UI.set.exp = +e.dataset.boxes ? [1, 2, 3, 4] : []; boxFix(); setSave(); again(); }; }); document.querySelectorAll('[data-box]').forEach(function (e) { e.onclick = function () { var b = +e.dataset.box, a = UI.set.exp || []; UI.set.exp = (boxOn(b) ? a.filter(function (x) { return x !== b; }) : a.concat(b)).sort(); boxFix(); setSave(); again(); }; }); }
 function boxFix() {   /* a box is off: nothing of it may stay chosen */
   var s = UI.set; s.exp = (Array.isArray(s.exp) ? s.exp : []).filter(function (b, i, a) { return BOXES[b] && a.indexOf(b) === i; }); [s, s.f].forEach(function (q) { var d = TRACKDEFS[q.track]; if (!d || !d.full || (d.exp && !boxOn(d.exp))) { q.track = 'canyon'; q.laps = 0; } }); if (+s.sea > 3 && !boxOn(s.sea - 3)) s.sea = 1; if (!RIVAL_LEVELS[s.f.rlvl]) s.f.rlvl = 2; s.f.arch = !!s.f.arch;
 }
-function boxLine() { var a = UI.set.exp || []; return a.length ? ', with ' + andList(a.map(function (b) { return BOXES[b][0]; })) : ''; }
+function boxLine(s, full) {   /* only what of the added boxes is in THIS race */
+  var d = TRACKDEFS[s.track], h = d.exp ? ', ' + BOXES[d.exp][0] + ' box' : ''; return h + (full && s.aut && boxOn(4) ? ', automated rivals' : '');
+}
 function roadHtml() {   /* what this circuit has that others do not */
   var d = TRACKDEFS[G.track], h = ''; if (d.flood) h += '<li><b>Water.</b> Start your turn on it: every gear down costs 1 heat more.</li>'; if (d.tunnel) h += '<li><b>Tunnels.</b> Inside, no card leaves your hand for the discard.</li>';
   if (d.gravel) h += '<li><b>Gravel.</b> End your turn on it: 1 heat, if you have one. Often only the outside lane has it.</li>'; if (d.chic) h += '<li><b>Blue signs.</b> Two lines close together. Pay for each. They share one road sign.</li>';
@@ -34,7 +36,7 @@ function condHtml() {
 }
 function condBrief() {   /* beside the garage: one line, and all of it when touched. The signs explain themselves on the road */
   var w = G.weather && WEATHERS[G.weather], at = G.roads ? T(G).list.map(function (q, k) { return G.roads[q.idx] ? cornerName(k) : ''; }).filter(Boolean) : [];
-  var t = [w ? esc(w.name) : '', at.length ? 'road signs at corner' + (at.length > 1 ? 's ' : ' ') + andList(at) : ''].filter(Boolean).join(', ');
+  var t = [w ? esc(w.name) : '', at.length ? plural(at.length, 'road sign') : ''].filter(Boolean).join(', ');
   return '<details class="more"><summary>This race' + (t ? ': ' + t : '') + '</summary>' + condHtml() + '</details>';
 }
 function zoneTxt() { return Object.keys(WEATHERS[G.weather].zone).map(function (z) { return ZONETXT[z]; }).join(' '); }
@@ -94,6 +96,9 @@ function strip(list, ends) {   /* one row of equal buttons beside the line. list
 }
 function draftCost(c, n) { var q = c.pl2, o = outcome(c, q.from, c.pos + n, q.speed, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no speed, no heat'; return o; }
 function costAt(c, add) { var q = c.pl2, L = landing(G, c, c.pos + add), o = outcome(c, q.from, L, q.speed + add, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no heat'; return o; }
+function boostCost(c, pay) {   /* the worst of a boost: 4 more, after its own heat */
+  var q = c.pl2, L = landing(G, c, c.pos + 4), o = outcome(c, q.from, L, q.speed + 4, q.lim, c.eng - q.heat - (pay ? 1 : 0), ''); o.txt = (pay ? '1 heat' : 'free') + ', +1 to 4' + (o.spin ? ': may spin' : o.paid > costAt(c, 0).paid ? ': corner up to ' + o.paid + ' heat' : ''); return o;
+}
 function situation(c) {   /* what this turn has done so far and what it costs now. Only the facts, never advice */
   var q = c.pl2, o = costAt(c, 0), ks = o.ks, left = c.eng - q.heat, tail = left + ' heat in the engine.';
   var need = function (k) { var n = Math.max(0, q.speed - k.limit - q.lim); return n ? n + k.over : 0; };
@@ -130,8 +135,8 @@ async function fullAsk() {
     if (y.id === 'dig') list.push({ id: 'dig', t: 'Salvage ' + y.n, s: 'from your discard' });
     if (y.id === 'ice') list.push({ id: 'ice', t: 'Deep cool ' + y.n, s: 'from your discard' });
     if (y.id === 'draft') { o2 = draftCost(c, y.n); list.push({ id: 'draft', t: 'Draft ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
-    if (y.id === 'boost') list.push({ id: 'boost', t: 'Boost', s: (y.n ? '1 heat' : 'free') + ', +1 to 4' });
-    if (y.id === 'adr') list.push({ id: 'adr', t: '1 further', s: '+1 speed' });
+    if (y.id === 'boost') { o2 = boostCost(c, y.n); list.push({ id: 'boost', t: 'Boost', s: o2.txt, cls: o2.spin || o2.paid ? 'warnb' : '' }); }
+    if (y.id === 'adr') { o2 = costAt(c, 1); list.push({ id: 'adr', t: '1 further', s: '+1 speed, ' + o2.txt, cls: o2.spin || o2.paid > costAt(c, 0).paid ? 'warnb' : '' }); }
     if (y.id === 'adrcool') list.push({ id: 'adrcool', t: 'Cool 1', s: 'last car' });
     if (y.id === 'gas') { o2 = costAt(c, y.n); list.push({ id: 'gas', t: 'Full gas: +' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
     if (y.id === 'now') { o2 = costAt(c, y.n); list.push({ id: 'now' + y.j, t: 'Play ' + UPG[upgId(y.card)].name + ' ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
@@ -161,6 +166,7 @@ function digSheet(c, n) {
 /* ---------- what the engine says, shown ---------- */
 function addVal(v, e) { for (var k = 0; k < v.cards.length; k++) if (v.cards[k].x === 'u:' + e.id && !v.cards[k].set) { v.cards[k].v += e.v; v.cards[k].set = 1; break; } v.sp = e.speed; }
 function abilSay(i, id) { return nameOf(i) + ': ' + ABILITIES[id][0] + '! ' + { throttle: 'It drives up to 20.', speed2: 'Speed 2 higher in the corner.', reckless: 'It may cross one more corner.', nimble: 'It is never blocked.', impede: 'It stands across the road.' }[id]; }
+var RIVAL_HOW = 'Card L moves all automated rivals. Past the yellow line they take the corner: its limit plus 0 to 3. Before it they drive up to the line.';
 function stepSay(i, why) { return nameOf(i) + (why === 'last' ? ' is at the back: 1 further.' : ' has a star but cannot use the trick: 1 further.'); }
 function abilityFace(k, arch) {   /* the open ability card: left the trick for stars, right the one for arch-rivals */
   var a = abilityCard(k); return '<div class="abcard">' + [['\u2605 Star', a[0]], ['Arch-rival', a[1]]].slice(0, arch ? 2 : 1).map(function (x) { return '<div><small>' + x[0] + '</small><b>' + ABILITIES[x[1]][0] + '</b><p>' + ABILITIES[x[1]][1] + '</p></div>'; }).join('') + '</div>';
@@ -185,7 +191,7 @@ async function fullEvent(e, i, v, me, s) {
   else if (e.t === 'ice') { say(s('deep-cool', 'deep-cools') + ' ' + e.n + ' heat from the discard.', me ? 'good' : ''); await iceHeat(i, e.n); await wait(me ? 600 : 300); }
   else if (e.t === 'gravel') { say(s('stand', 'stands') + ' on gravel: 1 heat.', me ? 'warn' : ''); await payHeat(i, 1); await wait(500); }
   else if (e.t === 'lapheat') { say('Lap done: ' + plural(e.n, 'heat card').replace('cards', 'cards') + ' leaves the race.', me ? 'warn' : ''); v.eng = Math.min(v.eng, c.eng); refresh(i); await wait(700); }
-  else if (e.t === 'legcard') { var q = rivalOn(G, c.col), a = e.ab != null && abilityCard(e.ab); say('Rival card: ' + nameOf(i) + ' has corner number ' + q.c + ', top speed ' + q.top + '.' + (a ? ' Trick for a star: ' + ABILITIES[a[0]][0] + (G.leg.arch.length ? ', for arch-rivals: ' + ABILITIES[a[1]][0] : '') + '.' : '')); await wait(a ? 1300 : 700); }
+  else if (e.t === 'legcard') { var q = rivalOn(G, c.col), a = e.ab != null && abilityCard(e.ab); if (!G.toldLeg) { G.toldLeg = true; say(RIVAL_HOW); await wait(3500); } say('Rival card: ' + nameOf(i) + ' has corner number ' + q.c + ', top speed ' + q.top + '.' + (a ? ' Trick for a star: ' + ABILITIES[a[0]][0] + (G.leg.arch.length ? ', for arch-rivals: ' + ABILITIES[a[1]][0] : '') + '.' : '')); await wait(a ? 1300 : 700); }
   else if (e.t === 'abil') { sfx('card'); say(abilSay(i, e.id)); await wait(800); }
 }
 
@@ -220,14 +226,15 @@ function setSave() { lsSet('rr_set4', JSON.stringify(UI.set)); }
 function segHtml(s, lbl, key, items) { return '<div class="lbl">' + lbl + '</div><div class="seg">' + items.map(function (it) { return '<button data-k="' + key + '" data-v=\'' + JSON.stringify(it[0]) + '\'' + (s[key] === it[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + it[1] + (it[2] ? '<small>' + it[2] + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
 function nums(a) { return a.map(function (n) { return [n, String(n)]; }); }
 function wireSegs(s, again) { document.querySelectorAll('.seg button[data-k]').forEach(function (b) { b.onclick = function () { s[b.dataset.k] = JSON.parse(b.dataset.v); setSave(); var y = $('.sheet').scrollTop; again(); $('.sheet').scrollTop = y; }; }); }
+function whoSeg(f) { return segHtml(f, 'Who are they', 'aut', [[false, 'Drivers', 'cards and heat like you'], [true, 'Automated', 'quick, one card moves them all']]); }
 function fullSegs(f, race) {
   var riv = f.aut && UI.set.exp.indexOf(4) >= 0, most = riv ? 12 - f.hum : f.aut ? Math.min(5, maxCars() - f.hum) : maxCars() - f.hum; f.opp = Math.max(1, Math.min(most, f.opp)); var n = [], cnt = function (s) { return garageCards(s, UI.set.exp).length + ' cards'; }; for (var k = 1; k <= most; k++) n.push(k);
   return segHtml(f, 'Garage cards', 'garage', [['regular', 'Regular', cnt('regular') + (carBoxes(UI.set.exp).length ? ', none of the added boxes' : '')], ['advanced', 'Advanced', cnt('advanced')], ['all', 'All', cnt('all')]].concat(race ? [['deal', 'Quick', '3 by chance, no picking']] : [])) + (race ? segHtml(f, 'Weather and road signs', 'cond', [[true, 'With'], [false, 'Without']]) : '') +
-    segHtml(f, 'Rivals', 'opp', nums(n)) + segHtml(f, 'Who are they', 'aut', [[false, 'Drivers', 'cards and heat like you'], [true, 'Automated', 'quick, one card moves them all']]) + (riv ? segHtml(f, 'Level of the rivals', 'rlvl', [[1, '1', 'no tricks'], [2, '2', 'few tricks'], [3, '3', 'some'], [4, '4', 'more'], [5, '5', 'many'], [6, '6', 'most tricks']]) + (f.rlvl > 1 ? segHtml(f, 'Arch-rivals', 'arch', [[false, 'Without'], [true, 'With', 'two of them have a trick every round']]) : '') : '') + (f.aut ? '<p>Easier and harder automated rivals: Not in the game yet.</p>' : segHtml(f, 'Rivals drive', 'diff', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']])) + segHtml(f, 'People at this screen', 'hum', nums([1, 2, 3])) + moreSegs(f, race);
+    segHtml(f, 'Rivals', 'opp', nums(n)) + (race ? '' : whoSeg(f)) + (riv ? segHtml(f, 'Level of the rivals', 'rlvl', [[1, '1', 'no tricks'], [2, '2', 'few tricks'], [3, '3', 'some'], [4, '4', 'more'], [5, '5', 'many'], [6, '6', 'most tricks']]) + (f.rlvl > 1 ? segHtml(f, 'Arch-rivals', 'arch', [[false, 'Without'], [true, 'With', 'two of them have a trick every round']]) : '') : '') + (f.aut ? '' : segHtml(f, 'Rivals drive', 'diff', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']])) + segHtml(f, 'People at this screen', 'hum', nums([1, 2, 3])) + moreSegs(f, race);
 }
 function moreSegs(s, race) {   /* two rules of the book for people who know the game */
   if (s.tour == null) s.tour = false; if (s.less == null) s.less = 0;
   return segHtml(s, 'Gears', 'tour', [[false, 'Open', 'all sticks move together'], [true, 'Tournament', 'secret until the car reveals']]) + (race ? segHtml(s, 'Your heat, for experts', 'less', [[0, 'As printed'], [1, '1 less'], [2, '2 less']]) : '');
 }
 function fullRaceOpts() { var f = UI.set.f; return { full: true, track: f.track, laps: f.laps || undefined, n: f.aut ? f.hum : f.hum + f.opp, legends: f.aut ? f.opp : 0, legTop: legTop(f), rlvl: f.rlvl, arch: f.arch, soft: softOf(f), humans: f.hum, hum: f.hum, opp: f.opp, diff: f.diff, garage: f.garage, weather: f.cond, road: f.cond, exp: UI.set.exp, tour: f.tour, less: f.less }; }
-function fullLine() { var f = UI.set.f; return esc(TRACKDEFS[f.track].name) + ', ' + plural(f.laps || TRACKDEFS[f.track].laps || 2, 'lap') + ', ' + plural(f.opp, 'rival') + boxLine(); }
+function fullLine() { var f = UI.set.f; return esc(TRACKDEFS[f.track].name) + ', ' + plural(f.laps || TRACKDEFS[f.track].laps || 2, 'lap') + ', ' + plural(f.opp, 'rival') + boxLine(f, true); }

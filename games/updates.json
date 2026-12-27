@@ -1,6 +1,83 @@
 [
  {
   "date": "2026-12-27",
+  "game": "stitchwise",
+  "title": "All in fabric",
+  "items": [
+   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
+   "Boxes and cards: see every piece, box by box",
+   "Card 12 was right all along, so nothing is missing any more",
+   "The game now always looks like sewn cloth",
+   "The choice between two looks is gone"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "lantern-dive",
+  "title": "Choose where the drone sits",
+  "items": [
+   "With two divers you now choose the seat of the drone, as in the printed rules",
+   "All 96 job cards and 32 dives were compared: no difference"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "thornbound",
+  "title": "Solo cards compared",
+  "items": [
+   "Six of the twelve plan cards had the wrong region on the back; now they are right",
+   "Boxes and cards: see every card, box by box",
+   "One threat card has one mist mark, as printed"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "kaiten-kitchen",
+  "title": "The bowl's printed colour",
+  "items": [
+   "The promo bowl's dot is now orange, as on the printed card",
+   "Base cards and counts compared with the printed sheet: no difference"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "doorkick-dungeon",
+  "title": "Right names, right door",
+  "items": [
+   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
+   "You choose the boxes and can look at every card",
+   "Our own made-up cards and dungeons are out",
+   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
+   "Every count was checked against the published card lists again",
+   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
+   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it",
+   "Questions name the right players again.",
+   "The big door opens a portal when you hold one."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "redline-rally",
+  "title": "Every circuit in 3D",
+  "items": [
+   "The automated rivals and the 18 trick pairs are the printed ones",
+   "Our own short circuits are out: every race runs on a printed circuit",
+   "Corner letters as on the printed boards",
+   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
+   "All rival cards and abilities are the printed ones",
+   "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
+   "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
+   "Weak devices keep the drawn table."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "via-tessera",
   "title": "Promises that hold",
   "items": [
@@ -361,42 +438,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "redline-rally",
-  "title": "Every board compared",
-  "items": [
-   "The automated rivals and the 18 trick pairs are the printed ones",
-   "Our own short circuits are out: every race runs on a printed circuit",
-   "Corner letters as on the printed boards",
-   "Start lines, floods, tunnels, gravel and rival arrows match the printed boards",
-   "All rival cards and abilities are the printed ones"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "stitchwise",
-  "title": "All in fabric",
-  "items": [
-   "All 24 cards of the solo deck are the printed ones, and the rival is stronger",
-   "Boxes and cards: see every piece, box by box",
-   "Card 12 was right all along, so nothing is missing any more",
-   "The game now always looks like sewn cloth",
-   "The choice between two looks is gone"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "kaiten-kitchen",
-  "title": "The bowl's printed colour",
-  "items": [
-   "The promo bowl's dot is now orange, as on the printed card",
-   "Base cards and counts compared with the printed sheet: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "sunglaze",
   "title": "Other tile looks",
   "items": [
@@ -405,21 +446,6 @@
    "The market sells looks only; coins spent on tools are back",
    "Blue and red tiles can wear a second pattern",
    "It is only a look: switch it on under Boxes and cards"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "doorkick-dungeon",
-  "title": "The last card is in",
-  "items": [
-   "Six more boxes: steeds, wild things, centaurs, tooth and fossil, and two boxes of dungeons",
-   "You choose the boxes and can look at every card",
-   "Our own made-up cards and dungeons are out",
-   "All 108 printed cards of the first expansion are in; the other four in the box are blank",
-   "Every count was checked against the published card lists again",
-   "Flung Toy Saurs completes the ninth expansion: 112 of 112",
-   "Fixed: an Elf-only weapon stayed on after you sold what let you wear it"
   ],
   "check": ""
  },
@@ -448,17 +474,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "thornbound",
-  "title": "Solo cards compared",
-  "items": [
-   "Six of the twelve plan cards had the wrong region on the back; now they are right",
-   "Boxes and cards: see every card, box by box",
-   "One threat card has one mist mark, as printed"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "wickdeep",
   "title": "All floor plans compared",
   "items": [
@@ -472,16 +487,6 @@
    "Two road adventures are as hard as printed now: foes go for the ward lamps, and the last wave must be beaten",
    "The plans of all 25 adventures match the printed book",
    "The boxes page says which two extra adventures are not public"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "lantern-dive",
-  "title": "Choose where the drone sits",
-  "items": [
-   "With two divers you now choose the seat of the drone, as in the printed rules",
-   "All 96 job cards and 32 dives were compared: no difference"
   ],
   "check": ""
  },
