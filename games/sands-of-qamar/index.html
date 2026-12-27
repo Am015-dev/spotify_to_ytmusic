@@ -262,6 +262,13 @@ button{font:inherit;color:inherit}button:focus-visible,.tile:focus-visible{outli
 .pn{position:relative;display:inline-flex}.pn b{position:absolute;right:-3px;bottom:-3px;background:var(--ink);color:#fff;border-radius:9px;min-width:18px;height:18px;font-size:14px;line-height:18px;text-align:center}
 .pw.up{transform:translateY(-22%) scale(1.12);filter:drop-shadow(0 7px 4px rgba(50,30,5,.5))}
 .own{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:var(--sh);z-index:1}.ppl:not([data-n="0"])~.own{left:3px;top:3px;width:34%;transform:none;z-index:2}
+.own.cam{width:56%;left:46%;top:auto;bottom:3%;transform:translateX(-50%);aspect-ratio:1;border-radius:0;box-shadow:none;filter:drop-shadow(0 -1.5px 0 #fffaf0) drop-shadow(0 1.5px 0 #fffaf0) drop-shadow(-1.5px 0 0 #fffaf0) drop-shadow(1.5px 0 0 #fffaf0) drop-shadow(0 2px 3px rgba(80,50,15,.4))}
+html[data-mode=ph] .own.cam{width:50%;left:50%;bottom:0}.tile .own.cam:has(~.built){width:36%;left:4%;top:auto;bottom:3px;transform:none}
+.own.cam>i{position:absolute;inset:0;background:var(--oc);-webkit-mask:url(media/icon-camel.webp) center/contain no-repeat;mask:url(media/icon-camel.webp) center/contain no-repeat}
+.arr{position:absolute;z-index:3;pointer-events:none;width:calc(var(--th)*.3);height:calc(var(--th)*.3);overflow:visible;fill:var(--pick);stroke:var(--ink);stroke-width:13;stroke-linejoin:round;paint-order:stroke}
+.arr-r{left:0;top:44%;transform:translate(-50%,-50%) rotate(90deg)}.arr-l{left:100%;top:44%;transform:translate(-50%,-50%) rotate(-90deg)}
+.arr-d{top:1px;left:50%;transform:translateX(-50%) rotate(180deg)}.arr-u{bottom:1px;left:50%;transform:translateX(-50%)}html[data-mode=ph] .arr-u{bottom:-6px}
+.tile.sel .arr{fill:var(--go)}body.look3d .arr{display:none}
 .built{position:absolute;right:2px;bottom:2px;display:flex;align-items:center;z-index:2;background:rgba(255,250,240,.94);border-radius:10px;padding:0 2px}.built .pc{width:calc(var(--tw)*.27);height:calc(var(--tw)*.27)}.built b{padding:0 3px}.ppl:not([data-n="0"])~.built{bottom:auto;top:30px}
 .blk{cursor:default}.wr::before,.wb::before{content:'';position:absolute;z-index:4;background:#5b3d20;border-radius:4px}.wr::before{right:-6px;top:4%;bottom:4%;width:9px}.wb::before{bottom:-6px;left:4%;right:4%;height:9px}
 .tile.soft::after{box-shadow:inset 0 0 0 3px var(--pick),0 0 0 1px rgba(120,80,20,.5)}.tile.soft.held::after{box-shadow:inset 0 0 0 5px var(--oc),inset 0 0 0 8px var(--pick)}
@@ -3249,9 +3256,12 @@ function people(m,hand){const n={};for(const c of m)n[c]=(n[c]||0)+1;const tot=m
 const sortP=a=>a.slice().sort((x,y)=>TRIBES.indexOf(x)-TRIBES.indexOf(y));
 function tileIn(t,L){const own=owner(t),mv=G.move,hand=mv&&mv.at===t.i?mv.hand:[];const s=SIGNS[t.k];
   const built=pic('token-palace').repeat(t.pal>2?1:t.pal)+(t.pal>2?`<b>${t.pal}</b>`:'')+pic('token-palm').repeat(t.palm>2?1:t.palm)+(t.palm>2?`<b>${t.palm}</b>`:'');
+  // the way on the screen from the tile the move starts on to this one: only direct neighbours get an arrow
+  let arr='';if(mv&&mv.at!=null&&mv.at!==t.i&&me()&&L.lit.has(t.i)&&(L.sel==null||L.sel===t.i)){const o=slots(),C=cols(),pos=i=>[o.indexOf(i)%C,Math.floor(o.indexOf(i)/C)];const [fx,fy]=pos(mv.at),[tx,ty]=pos(t.i),dx=tx-fx,dy=ty-fy;
+    const d=Math.abs(dx)+Math.abs(dy)!==1?'':dx===1?'r':dx===-1?'l':dy===1?'d':'u';if(d)arr=`<svg class="arr arr-${d}" viewBox="0 0 128 128" aria-hidden="true"><path d="M64 10L116 70H84V116H44V70H12Z"/></svg>`}
   return `<img class="land" src="media/tile-${t.k}.webp" alt="">${t.wish?`<span class="does wish">${wishIcon(t.wish)}<b>${WISHES[t.wish].g}</b></span>`:s?`<span class="does">${s()}</span>`:''}${t.block?'':`<b class="val">${t.v}</b>`}
    <span class="ppl" data-n="${Math.min(7,t.m.length+hand.length)}">${people(sortP(t.m),sortP(hand))}</span>
-   ${own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}`}
+   ${own!=null&&t.tent==null&&!t.m.length&&!hand.length?`<i class="own cam" aria-hidden="true"><i></i></i>`:own!=null?`<img class="own" src="media/token-${t.tent!=null?'tent':'camel'}-${own}.webp" alt="">`:''}${built?`<span class="built">${built}</span>`:''}${arr}`}
 function tileSay(t){const o=owner(t),n=handCounts(t.m);return `${TILEDEF[t.k].n}, ${t.v} points. ${Object.keys(n).map(c=>nPeople(n[c],c)).join(', ')||'Nobody here'}.${o!=null?' Held by '+P(o).nm+'.':''}${t.wish?` Wish card ${WISHES[t.wish].n}: ${WISHES[t.wish].x} ${WISHES[t.wish].g} coins.`:''}`}
 function cols(){const a=Math.max(G.W,G.H),b=Math.min(G.W,G.H);return UI.mode==='ph'?b:a}
 // the engine's grid is W wide; a tall screen shows it turned, neighbours stay neighbours
@@ -4459,7 +4469,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '3bd3a8ee66156050a1876e47b4fc8b22', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'b1303bab95ee7124a5e5a9847097f718', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

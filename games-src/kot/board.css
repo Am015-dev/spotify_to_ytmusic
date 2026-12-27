@@ -267,3 +267,12 @@ html.ph #ob #obmid:has(.intro) #choice{max-height:none;width:100%}
 html.ph #ob:has(#obmid .intro) #dicewrap,html.ph #ob:has(#obmid .intro) #obact{visibility:hidden}
 @media (max-height:700px){html.ph #choice .bfintro .goal .how{display:none}html.ph #choice .bfintro .goal{margin:4px 0 0}}
 html.sk #choice .intro .acts .btn.primary{color:#1a1320!important;text-shadow:0 1px 0 rgba(255,255,255,.35)!important}   /* gate contrast: light text on the orange go-button art was 2.98:1; dark text is 5+:1 on every part of the art */
+
+/* what the rival did, held until a tap; high on the board, clear of the dice */
+#brival{position:fixed;left:8px;top:calc(var(--sat,0px) + 64px);z-index:28;display:flex;flex-direction:column;gap:2px;max-width:min(330px,calc(100vw - 16px));max-height:34vh;overflow:auto;padding:8px 12px;border-radius:14px;border:3px solid #1a1320;background:#fff6dc;color:#1a1320;font:800 15px/1.25 Nunito,sans-serif;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#brival small{font:700 13px/1.2 Nunito,sans-serif;opacity:.7}
+html:not(.ph) #brival{left:auto;right:8px;top:80px}
+/* the line under the dice keeps two lines of room, so the dice stay where they are */
+html.ph.ph-p #ob #obline :is(#bline:not(.hid),#fgline:not([hidden])){min-height:66px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;text-align:center}
+/* phones: a short strip just under the score chips, clear of the city's middle */
+html.ph.ph-p #brival{right:8px;max-width:none;max-height:66px;top:calc(var(--sat,0px) + 54px);flex-flow:row wrap;gap:0 10px;padding:4px 10px;font-size:13px}

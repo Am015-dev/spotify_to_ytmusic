@@ -26,7 +26,7 @@ face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:
 menu_faces = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2')   # the shelf's two menu faces, self-hosted
 h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n' + rd(os.path.join(S, 'simple.css')) + '\n' + re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'table.css'))) + '\n' + rd(os.path.join(S, 'byz.css')) + '\n' + rd(os.path.join(S, 'tab2.css')) + '\n' + rd(os.path.join(S, 'look.css')) + '\n' + rd(os.path.join(S, 'desk.css')) + '\n' + rd(os.path.join(S, 'battle.css')) + '\n' + rd(os.path.join(S, 'paper.css')) + '\n' + rbcss + '\n' + rd(os.path.join(SH, 'gx-boxes.css')) + '\n' + rd(os.path.join(S, 'boxpage.css')) + '\n</style>\n</head>', 1)
 body = rd(os.path.join(S, 'body.html'))
-# ?look=3d: three + the 3D files go into games/gloamwar/models/war3d.js, fetched only on demand (src/look3d.js)
+# 3D is the normal look on the laptop: three + the 3D files go into games/gloamwar/models/war3d.js, fetched through GXL3 (shell/gx-look3d.js + src/look3d.js)
 import hashlib
 look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('relief3d.js', 'fight3d.js', 'war3d.js')) + '\n'
 M3 = os.path.join(SP, '..', 'games', 'gloamwar', 'models'); os.makedirs(M3, exist_ok=True); open(os.path.join(M3, 'war3d.js'), 'w', encoding='utf-8').write(look)
@@ -44,6 +44,7 @@ body = body.replace('<script src="icons.js"></script>', '<script>var GWSLOTS=%s;
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     js = rd(p)
+    if f == 'look3d.js': js = rd(os.path.join(SH, 'gx-look3d.js')) + '\n' + js
     if f == 'campaign.js': js = 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':')) + ';\n' + js
     body = body.replace(tag, '<script>\n' + js.replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8]).replace('</script', '<\\/script') + '\n</script>')
 for _f in (os.path.join(S, 'dev.js'), os.path.join(SH, 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1

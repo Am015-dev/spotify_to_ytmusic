@@ -5,6 +5,7 @@
 var BELT3D = { on: false, dead: false, calls: 0, tris: 0, stats: function () { return { on: BELT3D.on, calls: BELT3D.calls, tris: BELT3D.tris, pr: K3.r ? K3.r.getPixelRatio() : 0, ms: Math.round(K3.ms || 0) }; } };
 var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
 (function () {
+  if (window.GXL3 && !GXL3.may()) return;
   var FOV = 21, TILT = 57 * Math.PI / 180, S = Math.sin(TILT), C = Math.cos(TILT), LEAN = -27 * Math.PI / 180, CAP = 90;
   var H = { table: 0, seat: 12, belt: 22, stage: 74 };   // how high things stand, in px
   var root = document.documentElement, V = function (x, y, z) { return new THREE.Vector3(x, y, z); };
@@ -36,13 +37,10 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     [170, 490, 782, 1072, 1378, 1700].forEach(function (m, i) { y.globalCompositeOperation = 'source-over'; y.clearRect(0, 0, 128, 128); y.drawImage(im, (m - 128) * q, 4 * q, 256 * q, 248 * q, 0, 2, 128, 124); y.globalCompositeOperation = 'destination-in'; var g = y.createRadialGradient(64, 64, 30, 64, 64, 62); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); y.fillStyle = g; y.fillRect(0, 0, 128, 128); x.drawImage(c, i * l + l * .12 - (i % 2 ? 0 : l * .1), h * (i % 2 ? .54 : .1), l * .72, l * .72); });
     x.globalAlpha = 1;
   }
-  function slats(x, w, h) {   // one link of the belt: the crescent plates that turn with it, moving to the left
-    x.fillStyle = '#4b4540'; x.fillRect(0, 0, w, h);
-    for (var s = -1; s < 2; s++) {
-      var ox = s * w, g = x.createLinearGradient(ox, 0, ox + w * 1.3, 0); g.addColorStop(0, '#6f6861'); g.addColorStop(.55, '#57504a'); g.addColorStop(1, '#3f3934');
-      x.fillStyle = g; x.beginPath(); x.moveTo(ox + w * .3, 0); x.quadraticCurveTo(ox - w * .3, h / 2, ox + w * .3, h); x.lineTo(ox + w * 1.3, h); x.quadraticCurveTo(ox + w * .7, h / 2, ox + w * 1.3, 0); x.closePath(); x.fill();
-      x.strokeStyle = 'rgba(20,14,12,.7)'; x.lineWidth = 4; x.beginPath(); x.moveTo(ox + w * .3, 0); x.quadraticCurveTo(ox - w * .3, h / 2, ox + w * .3, h); x.stroke();
-      x.strokeStyle = 'rgba(255,240,220,.22)'; x.lineWidth = 2; x.beginPath(); x.moveTo(ox + w * .3 + 5, 0); x.quadraticCurveTo(ox - w * .3 + 5, h / 2, ox + w * .3 + 5, h); x.stroke();
+  function slats(x, w, h) {   // one link of the belt: two flat plates with a fine straight joint, quiet behind the dishes
+    for (var s = 0; s < 2; s++) {
+      var ox = s * w / 2, g = x.createLinearGradient(ox, 0, ox + w / 2, 0); g.addColorStop(0, '#5f5852'); g.addColorStop(.5, '#5a534d'); g.addColorStop(1, '#544e48'); x.fillStyle = g; x.fillRect(ox, 0, w / 2 + 1, h);
+      x.fillStyle = 'rgba(24,17,14,.38)'; x.fillRect(ox, 0, 1.5, h); x.fillStyle = 'rgba(255,240,220,.1)'; x.fillRect(ox + 1.5, 0, 1.5, h);
     }
   }
   function metal(x, w, h) {   // what polished steel mirrors, seen as a ball (matcap)
@@ -99,8 +97,8 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     try {
       var cv = document.createElement('canvas'); cv.id = 'k3c'; cv.setAttribute('aria-hidden', 'true');
       var r = K3.r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false;
-      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (K3.cv !== cv) return; BELT3D.dead = true; shut(); render(); });
-      PX.cv.parentNode.insertBefore(cv, PX.cv); K3.cv = cv;
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (K3.cv !== cv) return; gone(); if (G && UI.started) render(); });
+      cv.removeAttribute('data-engine'); PX.cv.parentNode.insertBefore(cv, PX.cv); K3.cv = cv;
       var s = K3.scene = new THREE.Scene(); s.background = new THREE.Color('#3a2016'); K3.cam = new THREE.PerspectiveCamera(FOV, 1, 50, 9000);
       s.add(new THREE.HemisphereLight('#fff6ea', '#b98f70', 2.1)); var sun = K3.sun = new THREE.DirectionalLight('#fff0d8', 1.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 1.5; sun.shadow.bias = -.0006; s.add(sun, sun.target);
       K3.tx = { planks: canvasTex(1024, 512, planks, 1), slats: canvasTex(768, 256, belt6, 1), metal: canvasTex(128, 128, metal) };
@@ -111,10 +109,11 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
       K3.lid = inst(new THREE.LatheGeometry(dome, 32), steel, 24); K3.lid.receiveShadow = false;
       K3.dotW = inst(new THREE.CircleGeometry(.2, 20).rotateX(TILT - Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#fffaf0' }), CAP * 2, 0); K3.dot = inst(new THREE.CircleGeometry(.155, 20).rotateX(TILT - Math.PI / 2), new THREE.MeshBasicMaterial(), CAP * 2, 0);
       K3.sig = ''; K3.w = K3.sized = 0; root.classList.add('k3d'); BELT3D.on = true; layers(false); return true;
-    } catch (e) { console.warn('3D table off:', e); BELT3D.dead = true; shut(); return false; }
+    } catch (e) { console.warn('3D table off:', e); gone(); return false; }
   }
   function layers(v) { if (PX.L.seat) ['seat', 'belt', 'plate', 'hand'].forEach(function (k) { PX.L[k].visible = v; }); }
   function drop(o) { o.traverse(function (m) { if (m.geometry) m.geometry.dispose(); if (m.material) { if (m.material.map) m.material.map.dispose(); m.material.dispose(); } if (m.isInstancedMesh) m.dispose(); }); }
+  function gone() { BELT3D.dead = true; if (window.GXL3) GXL3.lost(); shut(); }
   function shut() {   // everything back: today's table draws itself again
     BELT3D.on = false; root.classList.remove('k3d', 'k3ride'); layers(true); if (!K3.r) return;
     var cv = K3.cv; K3.cv = null; try { drop(K3.scene); for (var k in K3.tx) K3.tx[k].dispose(); K3.r.dispose(); K3.r.forceContextLoss(); } catch (e) { }
@@ -208,17 +207,17 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     var sig = [K3.stR && Math.round(K3.stR.y) + ',' + Math.round(K3.stR.h), PX.beltR && [Math.round(PX.beltR.y), Math.round(PX.beltR.h)]].concat(Array.from(PX.seats.entries()).map(function (e) { var c = e[1].ctr; return [e[0], chefOf(e[0]), c && [c.x, c.y, c.w, c.h].map(Math.round)]; })).join('|');
     if (sig !== K3.sig) { K3.sig = sig; build(); }
     fill(now); if (K3.link) K3.tx.slats.offset.x = -(K3.bx / K3.link) % 1;
-    K3.r.info.reset(); K3.r.render(K3.scene, K3.cam); BELT3D.calls = K3.r.info.render.calls; BELT3D.tris = K3.r.info.render.triangles;
+    K3.r.info.reset(); K3.r.render(K3.scene, K3.cam); BELT3D.calls = K3.r.info.render.calls; BELT3D.tris = K3.r.info.render.triangles; if (window.GXL3) GXL3.frame();
     if (K3.last && now - K3.last < 400) { K3.ms = (K3.ms || 16) * .9 + (now - K3.last) * .1; K3.slow = Math.max(0, Math.min(30, (K3.slow || 0) + (now - K3.last > 40 ? 1 : -.5))); } K3.last = now;
   }
-  var moves = function () { return !!(K3.ride || document.getElementById('stage') || document.getElementById('dragc') || document.querySelector('.flyc.serve')); };
+  var moves = function () { var st = document.getElementById('stage'); return !!(K3.ride || st && !st.querySelector('.goon') || document.getElementById('dragc') || document.querySelector('.flyc.serve')); };
 
   /* ---------- hand over: the same calls the painted table gets ---------- */
-  var S0 = { sync: pxSync, frame: pxFrame, clear: pxClear, belt: pxDrawBelt, stage: stageReveal, clr: stageClear, pass: passAlong, over: dragOver };
+  var S0 = { sync: pxSync, frame: pxFrame, clear: pxClear, belt: pxDrawBelt, stage: stageReveal, clr: stageClear, pass: passAlong, over: dragOver, go: tapToGoOn };
   // where things lie: the rivals' trays, the belt, my tray. The page keeps its own order, both parts only change places
   function place() {
     var me = document.querySelector('#tbl .seat.me'), z = $('#beltz'), bw = $('#beltw'), bd = $('#bd'); if (!z || !bd) return; var on = me && z.offsetHeight > 0;
-    K3.w = K3.w || PX.w; K3.h = K3.h || PX.h; bd.style.setProperty('--k3z', on ? z.offsetHeight + 4 + 'px' : '0px'); bd.style.setProperty('--k3m', on ? -(me.offsetHeight + 6) + 'px' : '0px'); root.style.setProperty('--k3n', on && isPh() ? -(me.offsetHeight + 6) + 'px' : '0px'); if (bw) bd.style.setProperty('--k3w', bw.offsetHeight + 'px');
+    K3.w = K3.w || PX.w; K3.h = K3.h || PX.h; bd.style.setProperty('--k3z', on ? z.offsetHeight + 4 + 'px' : '0px'); bd.style.setProperty('--k3m', on ? -(me.offsetHeight + 6) + 'px' : '0px'); root.style.setProperty('--k3n', on && isPh() ? -(me.offsetHeight + 6) + 'px' : '0px'); if (bw) bd.style.setProperty('--k3w', bw.offsetHeight + 'px'); if (bw) root.style.setProperty('--k3t', z.getBoundingClientRect().top + 1 + 'px');
   }
   function ride(out, ms, cards) { if (!ANIM || pxRM()) { K3.ride = null; return 0; } K3.ride = { out: out, t0: performance.now(), ms: ms, d: spot(K3.w, PX.beltR ? PX.beltR.y + PX.beltR.h / 2 : K3.h / 2, H.belt).x * 2.3, b0: K3.bx, cards: cards }; root.classList.add('k3ride'); PX.dirty = true; return ms; }
   pxSync = function () {
@@ -230,10 +229,11 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
   var pace = function () { return AIDELAY > 0 ? Math.max(.4, Math.min(1.4, AIDELAY / 650)) : .4; };
   pxClear = function () { if (BELT3D.on) shut(); return S0.clear(); };
   pxDrawBelt = function () { if (!BELT3D.on) return S0.belt.apply(null, arguments); if (PX.beltBg) { PX.beltBg.clear(); PX.beltShade.clear(); } };
-  pxFrame = function (ts) { if (BELT3D.on && moves()) PX.dirty = true; if (BELT3D.on && !PX.k3r) { var r = PX.app.renderer, f = r.render; PX.k3r = 1; r.render = function (x) { try { draw(); } catch (e) { console.error(e); BELT3D.dead = true; shut(); } return f.call(r, x); }; } return S0.frame(ts); };
+  pxFrame = function (ts) { if (BELT3D.on && moves()) PX.dirty = true; if (BELT3D.on && !PX.k3r) { var r = PX.app.renderer, f = r.render; PX.k3r = 1; r.render = function (x) { try { draw(); } catch (e) { console.error(e); gone(); } return f.call(r, x); }; } S0.frame(ts); if (BELT3D.on && moves()) PX.dirty = true; };
+  tapToGoOn = async function () { await S0.go.apply(null, arguments); PX.dirty = true; };   // the table rests while it waits for the tap
   stageReveal = function (picks) {
     if (BELT3D.on) { var f = focusSeat(); K3.pods = []; K3.up = []; K3.now = null; for (var k = 0; k < G.np; k++) { var p = picks.find(function (q) { return q.seat === (f + k) % G.np; }); if (p) K3.pods.push(p.cards.map(function (c) { return c.key; })); } }
-    return S0.stage.apply(null, arguments);
+    var r = S0.stage.apply(null, arguments); PX.dirty = true; return r;
   };
   stageClear = function () { S0.clr(); PX.dirty = true; };
   dragOver = function (s, e) { if (!BELT3D.on) return S0.over(s, e); var w = $('#beltw'), r = w.getBoundingClientRect(); return e.clientY < r.top - 4 || e.clientY > r.bottom + 4; };
@@ -249,11 +249,12 @@ var K3 = { r: null, ride: null, bx: 0, sig: '', pods: null, t: 0 };
     + 'html.k3d #tbl .seat.me{transform:translateY(var(--k3z,0px))}html.k3d #beltz{transform:translateY(var(--k3m,0px))}'
     + 'html.k3d .seat,html.k3d .seat.me,html.k3d .seat.me.choose{background:transparent!important;box-shadow:none!important;border-color:transparent!important}'
     + 'html.k3d #stage{background:none!important;height:var(--k3w)!important}html.k3d #stage .sdish>*,html.k3d #stage .kk-cloche,html.k3d .flyc.serve>*,html.k3d #dragc>*{visibility:hidden!important}'
-    + 'html.k3d #stage .pod:not(.k3name) .slab{visibility:hidden}html.k3d .slot .sbox:not(.two)>*{visibility:hidden}html.k3d .grp.shelf{background:none!important}html.k3d:not(.ph) .seat.me:not(.wrap) .ctr{flex-wrap:nowrap}html.k3d #belt:not(.two) .hc .gn{top:-30px}html.k3d #belt:not(.two) .hc .hl{top:76%!important}html.k3d.ph #belt.few{align-items:center!important;align-content:center!important}html.k3d.ph #toast{top:52px!important;bottom:auto!important}'
+    + 'html.k3d #stage .pod:not(.k3name) .slab{visibility:hidden}html.k3d .slot .sbox:not(.two)>*{visibility:hidden}html.k3d .grp.shelf{background:none!important}html.k3d:not(.ph) .seat.me:not(.wrap) .ctr{flex-wrap:nowrap}html.k3d #belt:not(.two) .hc .gn{top:-30px}html.k3d #belt:not(.two) .hc .hl{top:76%!important}html.k3d.ph #belt.few{align-items:center!important;align-content:center!important}html.k3d.ph #toast{top:var(--k3t,52px)!important;bottom:auto!important;box-sizing:border-box;width:max-content;max-width:calc(100vw - 12px);padding:5px 12px;font-size:15px;text-wrap:balance}'   // a message lies on the line between the counters and the belt, never on a counter
     + 'html.k3ride .hc .hl,html.k3ride .hc .gn,html.k3ride .hc .rc{opacity:0;transition:none!important}html.k3ride #belt{pointer-events:none}html.k3d #rs:not(.kkfin) .rsbox.bar{transform:translateY(var(--k3n,0px))}html.k3d #bd:has(#stage) #belt .hc{visibility:hidden}'
     + 'html.k3d.kkend #bd .grp .pl>svg{visibility:hidden!important}html.k3d.kkend .ctr{background:none!important;border-color:transparent!important}html.k3d.kkend #beltz{background:none!important;border-color:transparent!important}'
     + 'html.k3d .slot .st{background:#fff8e6;color:#1f5a28;border-radius:7px;padding:0 5px}';
   document.head.appendChild(css);
   addEventListener('pagehide', function () { if (BELT3D.on) shut(); });
+  if (window.GXL3) GXL3.run(function () { BELT3D.dead = true; shut(); if (G && UI.started) render(); }, function () { return !!(UI.busy || moves()); });
   pxDirty();
 })();
