@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-27",
+  "game": "onyx-atelier",
+  "title": "Refill as printed",
+  "items": [
+   "New gems now fill the board in the printed order: down first, then clockwise",
+   "The line about a long rival turn fits on a phone"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "final-approach",
   "title": "Rough air, as printed",
   "items": [
@@ -245,16 +255,6 @@
   "items": [
    "The promo bowl's dot is now orange, as on the printed card",
    "Base cards and counts compared with the printed sheet: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "onyx-atelier",
-  "title": "Refill as printed",
-  "items": [
-   "New gems now fill the board in the printed order: down first, then clockwise",
-   "The line about a long rival turn fits on a phone"
   ],
   "check": ""
  },
