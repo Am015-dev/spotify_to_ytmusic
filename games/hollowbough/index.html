@@ -3006,7 +3006,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     setup: function () { try { GX.close(); } catch (e) { } try { localStorage.removeItem('hb_boxes2'); } catch (e) { } UI.started = false; showStart(); document.querySelector('#start [data-bx-open]').click(); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [
       { kind: 'fn', name: '15 boxes, none short, one not-in list without a switch', fn: function () { var n = document.querySelectorAll('#gxBoxes .bpr').length, m = BXP.missing(), sw = [].map.call(document.querySelectorAll('#gxBoxes .bps'), function (e) { return e.dataset.bpsw; }).join(); return (n === 16 && !m.length && sw === 'river,jubilee,railway,trail,cubs,news,schemers,renown,renownx,allots,founder,morepow,trailx') || n + ' rows; ' + sw + '; ' + m.join(', '); } },
-      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'river', 'jubilee', 'railway', 'trail', 'cubs', 'news', 'schemers', 'renown', 'renownx', 'allots', 'founder', 'morepow', 'trailx', 'spider', 'none'].map(BXP.total).join(); return got === '92,46,40,80,69,2,6,3,10,10,8,5,4,9,77,0' || got; } },
+      { kind: 'fn', name: 'real counts per box', fn: function () { var got = ['base', 'river', 'jubilee', 'railway', 'trail', 'cubs', 'news', 'schemers', 'renown', 'renownx', 'allots', 'founder', 'morepow', 'trailx', 'spider', 'none'].map(BXP.total).join(); return got === '92,46,40,80,69,2,6,3,10,10,8,5,4,9,79,0' || got; } },
       { kind: 'fn', name: 'a saved choice of a box that is gone is dropped', fn: function () { localStorage.setItem('hb_boxes2', '{"ridge":true,"fair":true,"river":true}'); var k = JSON.stringify(boxesOn()); document.querySelector('#gxBoxes [data-bpall="on"]').click(); return (k === '{"river":true,"railway":false,"trail":false,"jubilee":false,"cubs":false,"news":false,"schemers":false,"renown":false,"renownx":false,"allots":false,"founder":false,"morepow":false,"trailx":false}' && boxesOn().jubilee) || k; } },
       { kind: 'fn', name: 'a box shows all its cards with pictures', fn: function () { document.querySelector('#gxBoxes [data-bpbox="base"]').click(); var c = document.querySelectorAll('#gxBoxes .bpc'), bare = [].filter.call(c, function (e) { return !e.querySelector('.bpp img, .bpp svg, .bpp .ic'); }).length; return (c.length === 92 && !bare) || c.length + ' cards, ' + bare + ' without picture'; } },
       { kind: 'fn', name: 'every card of every box opens', fn: function () { var bad = []; ['river', 'jubilee', 'railway', 'trail', 'cubs', 'news', 'schemers', 'renown', 'renownx', 'allots', 'founder', 'morepow', 'trailx', 'spider'].forEach(function (b) { document.querySelector('#gxBoxes [data-bpbox="' + b + '"]').click(); if (document.querySelectorAll('#gxBoxes .bpc').length !== BXP.total(b)) bad.push(b); [].forEach.call(document.querySelectorAll('#gxBoxes .bpc'), function (e) { if (/undefined|null|NaN/.test(e.textContent + e.innerHTML.replace(/data:[^"]*/g, ''))) bad.push(b + ':' + e.dataset.bpcard); }); }); document.querySelector('#gxBoxes [data-bpbox="base"]').click(); document.querySelector('#gxBoxes .bpc').click(); return (!bad.length && !!document.querySelector('#gxBoxes .bpbig')) || bad.slice(0, 4).join(' '); } }
@@ -7169,7 +7169,7 @@ root.HBKit = HB;
     { key: 'slider', name: 'River Slider', text: 'For a building, resin may stand for any good.' },
     { key: 'night', name: 'Night Eyes', text: 'You may hold 1 more card. After you place a worker: you may discard 1 card, and you may draw 1. Give the drawn card away to draw 2.' },
     { key: 'bill', name: 'Flat Bill', text: 'Five point tokens start on this card. Once a turn, spend 1 for any 1 good and 1 card from the deck or meadow. Unspent ones score.' },
-    { key: 'whisker', name: 'Sharp Whiskers', text: 'Mark a meadow card. When anyone plays it, gain 1 good you have none of, then mark another. Not in a solo game.' },
+    { key: 'whisker', name: 'Sharp Whiskers', text: 'Mark a meadow card. When anyone plays it, gain 1 good you have none of, then mark another. Not against Old Grimbeard.' },
     { key: 'bushy', name: 'Bushy Tail', text: 'A worker that brings a twig brings 1 more. For a building, every 2 twigs may stand for 1 good.' },
     { key: 'murmur', name: 'Murmur', text: 'You may hold 3 more cards. Draw each card from the deck or the meadow; the meadow refills afterwards.' },
     { key: 'hopper', name: 'Pond Hopper', text: 'When you play a green card, you may first discard 1 card to use it twice.' },
@@ -7241,9 +7241,9 @@ root.HBKit = HB;
       { key: 'forest_river_swap', name: 'Eddy Pool', text: 'Discard 2 meadow cards and refill, take 2 meadow cards and gain any 1 good.' }
     ],
     events: [
-      ev('e1', 'Twin Crews', ['river_ferrymole', 'kindling_raft'], 4, { flat: 4 }, 'You may tuck your Ferry Newt here for 2 point tokens, or your raft for any 2 goods.'),
-      ev('e2', 'A Match at the Crossing', ['river_crossing', 'goodman_vole'], 5, { own: 1 }, 'Search the deck for a goodwife and play that card free, or take 5 points instead.', '5 points or a free goodwife'),
-      ev('e3', 'Hidden Haul', ['river_sloop', 'hoard_cellar'], 0, { flat: 0 }, 'Gain 1 point token per good on your Hoard Cellar, up to 6.', '1 token per stored good'),
+      ev('e1', 'Twin Crews', ['river_ferrymole', 'kindling_raft'], 4, { flat: 4 }, 'Tuck your Ferry Newt here for 2 point tokens, or your raft for any 2 goods.'),
+      ev('e2', 'A Match at the Crossing', ['river_crossing', 'goodman_vole'], 0, { flat: 0 }, 'Search the deck for a goodwife and play that card free, or take 5 point tokens.', '5 tokens or a free goodwife'),
+      ev('e3', 'Hidden Haul', ['river_sloop', 'hoard_cellar'], 0, { flat: 0 }, 'Put 1 point token on your Hoard Cellar for each good there, up to 6.', '1 token per stored good'),
       ev('e4', 'Harbour Welcome', ['river_wharf', 'hostler_hedgehog'], 0, { per_critter_beneath: 2 }, 'Tuck up to 3 critters from the meadow here: 2 points each.', '2 per tucked critter'),
       ev('e5', 'Gifts Down the River', ['river_runner', 'midsummer_green'], 0, { flat: 0 }, 'Give up to 6 cards to rivals: 1 point token for each.', '1 token per card given'),
       ev('e6', 'Swinging Cargo', ['river_corsair', 'pulley_lift'], 0, { flat: 0 }, 'Play 1 meadow card worth up to 3 points for free.')
@@ -7389,7 +7389,7 @@ root.HBKit = HB;
       f('fallen_spire', 1, 'mine', 'Fallen Spire', 'Your worker here: gain 3 goods, each a twig, resin or pebble.', 'ledge_stone_garden'),
       f('storm_tower', 1, 'gear', 'Storm Tower', '3 cards lie face up here. Anyone may play them like meadow cards. You gain 1 point token when another player does. Refilled from the deck.', 'ledge_echo_wall'),
       f('shadow_lynx', 1, 'beast', 'Shadow Lynx', 'A great beast, one of your workers. It may join a place that is already taken, but it cannot claim a claimed event.', 'beast_moss_elk'),
-      f('great_eagle', 1, 'beast', 'Great Eagle', 'A great beast, one of your workers. Put it on the deck and draw 3 cards. While it stays, draw 2 when another player draws, then discard down to your hand limit. Not in solo games.', 'beast_cloud_goose'),
+      f('great_eagle', 1, 'beast', 'Great Eagle', 'A great beast, one of your workers. Put it on the deck and draw 3 cards. While it stays, draw 2 when another player draws, then discard down to your hand limit. Not against Old Grimbeard.', 'beast_cloud_goose'),
       f('critter_tracker', 2, 'once', 'Critter Tracker', 'Once: name a critter, search the deck and take it, even if your hand is full. Shuffle the deck.', 'ledge_porter'),
       f('builders_song', 2, 'once', 'Builder\'s Song', 'Once: name a building, search the deck and take it, even if your hand is full. Shuffle the deck.', 'ledge_spring_basin'),
       f('violet_town', 2, 'score', 'Violet Town', '6 points at the end, less 1 for each purple card.', 'station_amber_tunnel', { pts: 6 }),
@@ -7536,7 +7536,7 @@ root.HBKit = HB;
     f('snow_walker', 0, 'gear', 'Snow Walker', 'The weather of spring does nothing to you. On the High passes you may keep 2 finds and pay for both.', 'weather_hare'),
     f('furrow_boar', 0, 'beast', 'Furrow Boar', 'A great beast, one of your workers. Place it on a green card in any city: use that card yourself, gain 1 good and draw 1 card. Not a legend, and no rival cellar or Schemer.', 'pumpkin_boar'),
     f('proud_peacock', 1, 'beast', 'Proud Peacock', 'A great beast, one of your workers. It achieves an event with half of the cards the event asks for, rounded up. The price is still paid.', 'beast_cloud_goose'),
-    f('red_vulture', 1, 'beast', 'Red Vulture', 'A great beast, one of your workers. Put it on the discard pile and draw 3 cards from there. While it stays, take any cards another player discards, up to your hand limit. Not in solo games.', 'beast_cloud_goose'),
+    f('red_vulture', 1, 'beast', 'Red Vulture', 'A great beast, one of your workers. Put it on the discard pile and draw 3 cards from there. While it stays, take any cards another player discards, up to your hand limit. Not against Old Grimbeard.', 'beast_cloud_goose'),
     f('tinkers_loft', 1, 'mine', 'Tinker\'s Loft', 'Your worker here: discard any number of cards, then play a card for that many goods less.', 'ledge_old_lookout'),
     f('sky_choir', 2, 'once', 'Sky Choir', 'Once: discard any number of cards, then draw up to your hand limit.', 'ledge_cloud_library'),
     f('bell_town', 2, 'score', 'Bell Town', '3 points at the end, and 1 more for each card of the colour you have fewest of. Colours you do not have do not count.', 'station_view_point', { pts: 4 }),
@@ -7547,7 +7547,7 @@ root.HBKit = HB;
   if (typeof module === 'object' && module.exports) module.exports = HB.TRAILX;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 // The spider rival of the misty wood box: 20 turn cards, 5 levels, 8 moods, 13 long plans, 33 plots. Numbers and effects as printed (content/x10-spider.json), words ours.
-// Turn card: s = first season, w = she needs a worker, n = she herself goes, cw = ties clockwise, a[season] = [first choice, second choice], d = what she does when neither works.
+// Turn card: s = first season, w = she needs a worker, n = she herself goes, cw = ties clockwise, b = a guest too, with the station box, a[season] = [first choice, second choice], d = what she does when neither works.
 // f0 f1 f2 = forest place top left / top right / bottom left; twig resin pebble berry = basic place; enter = meadow card and she sits down; md mx m = meadow card and draw / and discard / alone;
 // h = top hand card into her city; draw; x = discard for 1 token; open own basic special = where the worker goes; j3 j4 j5 = Long Road; hv3 = haven and 3 tokens; hv = haven and her level in tokens; xl = discard and her level.
 (function (g) {
@@ -7565,15 +7565,15 @@ root.HBKit = HB;
       { key: 'w4', s: 0, w: 1, cw: 1, a: [['f2', 'pebble'], ['f1', 'berry'], ['f0', 'resin'], ['twig', 'f0']], d: 'hv' },
       { key: 'w5', s: 0, w: 1, cw: 0, a: [['pebble', 'f1'], ['f2', 'twig'], ['f1', 'berry'], ['f0', 'resin']], d: 'hv' },
       { key: 'w6', s: 0, w: 1, cw: 1, a: [['twig', 'f0'], ['pebble', 'f0'], ['f2', 'pebble'], ['f1', 'berry']], d: 'hv' },
-      { key: 'w7', s: 0, cw: 1, a: all('h', 'draw'), d: '' },
+      { key: 'w7', s: 0, b: 1, cw: 1, a: all('h', 'draw'), d: '' },
       { key: 'w8', s: 0, n: 1, cw: 1, a: all('enter', 'mx'), d: 'draw' },
       { key: 'w9', s: 0, cw: 0, a: all('m', 'x'), d: 'draw' },
       { key: 'p1', s: 1, w: 1, cw: 1, a: late(1, [['open', 'hv3'], ['basic', 'open'], ['special', 'own']]), d: 'hv' },
       { key: 'p2', s: 1, w: 1, cw: 0, a: late(1, [['own', 'basic'], ['open', 'own'], ['basic', 'open']]), d: 'hv' },
-      { key: 'p3', s: 1, cw: 1, a: late(1, [['h', 'draw'], ['h', 'draw'], ['h', 'draw']]), d: '' },
+      { key: 'p3', s: 1, b: 1, cw: 1, a: late(1, [['h', 'draw'], ['h', 'draw'], ['h', 'draw']]), d: '' },
       { key: 'p4', s: 1, river: 1, cw: 0, a: late(1, [['frog', 'keep'], ['frog', 'keep'], ['frog', 'keep']]), d: 'lv' },
       { key: 's1', s: 2, n: 1, cw: 0, a: late(2, [['enter', 'mx'], ['enter', 'mx']]), d: 'draw' },
-      { key: 's2', s: 2, w: 1, cw: 1, a: late(2, [['open', 'hv3'], ['open', 'j3']]), d: 'hv' },
+      { key: 's2', s: 2, w: 1, b: 1, cw: 1, a: late(2, [['open', 'hv3'], ['open', 'j3']]), d: 'hv' },
       { key: 's3', s: 2, w: 1, cw: 0, a: late(2, [['own', 'special'], ['special', 'hv3']]), d: 'hv' },
       { key: 's4', s: 2, river: 1, cw: 1, a: late(2, [['frog', 'keep'], ['frog', 'keep']]), d: 'lv' },
       { key: 'a1', s: 3, w: 1, cw: 1, a: late(3, [['j4', 'hv3']]), d: 'hv' },
@@ -7640,7 +7640,7 @@ root.HBKit = HB;
   };
   // a turn card in words, for the boxes page and her panel
   var W = { f0: 'forest place top left', f1: 'forest place top right', f2: 'forest place bottom left', twig: 'the 3 twigs', resin: 'the 2 resin', pebble: 'the pebble', berry: 'the berry and card', enter: 'play a meadow card and sit down there', md: 'play a meadow card, draw 1', mx: 'play a meadow card, discard 1 for 1 token', m: 'play a meadow card', h: 'play a hand card', draw: 'draw 1', x: 'discard 1 for 1 token',
-    open: 'visit an open card', own: 'visit a card of her own, 2 tokens', basic: 'claim a basic event', special: 'claim a special event', j3: 'Long Road 3', j4: 'Long Road 4', j5: 'Long Road 5', hv3: 'the haven, 3 tokens', hv: 'the haven, tokens for her level', xl: 'discard 1, tokens for her level' };
+    open: 'visit an open card', own: 'visit a card of her own, 2 tokens', basic: 'claim a basic event', special: 'claim a special event', j3: 'Long Road 3', j4: 'Long Road 4', j5: 'Long Road 5', frog: 'send her frog to a river card', keep: 'play a keepsake for 1 pearl', lv: 'tokens for her level', hv3: 'the haven, 3 tokens', hv: 'the haven, tokens for her level', xl: 'discard 1, tokens for her level' };
   HB.SPIDER.words = function (a) {
     var S = ['Winter', 'Spring', 'Summer', 'Autumn'], l = [], i, t, same = a.a.filter(Boolean).every(function (o) { return o.join() === a.a[3].join(); });
     var one = function (o) { return W[o[0]] + ', or ' + W[o[1]]; };
@@ -9486,7 +9486,7 @@ H.jMarkGo = d => { S().mark = d.id; };
 // Sly Tail: the non-lasting places where a rival worker stands and that would do something for this seat
 function slyOpts(s, here) {
   const out = [], seen = {};
-  gs().players.forEach((q, o) => { if (o !== s) q.dep.forEach((d, j) => {
+  gs().players.concat(gs().x.spider ? [{ dep: gs().x.spider.at }] : []).forEach((q, o) => { if (o !== s) q.dep.forEach((d, j) => {
     if (d.perm || !['basic', 'forest', 'haven', 'market', 'dest'].includes(d.k) || (d.k === 'dest' && !(d.c >= 0))) return; const tag = d.k + (d.i != null ? d.i : d.c != null ? d.c : ''); if (seen[tag] || (d.k === 'forest' && d.i === here.i)) return; seen[tag] = 1;
     if (d.k === 'dest') { if (d.c >= 0 && X.def(d.c).leg) return; const e = d.o === 'G' ? { id: d.c } : X.ent(P(d.o), d.c); if (!e) return; const t = q.dep.splice(j, 1)[0], ok = X.destOK(s, d.o, e); q.dep.splice(j, 0, t); if (!ok) return; }
     if (d.k === 'haven' && P(s).hand.length < 2) return; if (d.k === 'market' && !marketOpts(s).length) return;
@@ -9501,9 +9501,9 @@ H.jNight = d => { const p = P(d.seat); if (p.hand.length) X.ask(d.seat, 'night',
 H.jNightOut = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); gs().discard.push(d.id); note(d.seat, 'discards a card.'); };
 H.jNight2 = d => { if (P(d.seat).hand.length < HB.BOX.jubilee.hand(d.seat)) X.ask(d.seat, 'night2', 'Night Eyes: draw 1 card?', [{ label: 'Draw 1 card', h: 'jNightDraw', d }, { label: 'Draw nothing', h: 'noop' }]); };
 H.jNightDraw = d => { const id = X.deckTake(); if (id < 0) return; P(d.seat).hand.push(id); note(d.seat, 'draws a card.');
-  const rc = []; gs().players.forEach((q, o) => { if (o !== d.seat && !q.passed && q.hand.length < HB.BOX.jubilee.hand(o)) rc.push(o); }); if (gs().grim) rc.push('G');
+  const rc = []; gs().players.forEach((q, o) => { if (o !== d.seat && !q.passed && q.hand.length < HB.BOX.jubilee.hand(o)) rc.push(o); }); if (gs().grim && !(gs().x.spider && gs().x.spider.done)) rc.push('G');
   if (rc.length) X.ask(d.seat, 'nightGive', 'Keep ' + X.cn(id) + ', or give it away and draw 2?', [{ label: 'Keep it', h: 'noop' }].concat(rc.map(to => ({ label: 'Give it to ' + X.pn(to) + ' and draw 2', h: 'jNightGive', d: { seat: d.seat, id, to } })))); };
-H.jNightGive = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); if (d.to === 'G') gs().discard.push(d.id); else P(d.to).hand.push(d.id); X.draw(d.seat, 2); };
+H.jNightGive = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); if (d.to === 'G') X.giveCard('G', d.id); else P(d.to).hand.push(d.id); X.draw(d.seat, 2); };
 H.jCrest = d => { if (P(d.seat).hand.length < HB.BOX.jubilee.hand(d.seat)) X.ask(d.seat, 'crest', 'Red Crest: draw 1 more card?', [{ label: 'Draw 1 more', h: 'jCrestGo', d }, { label: 'No more', h: 'noop' }]); };
 H.jCrestGo = d => { note(d.seat, 'draws 1 more.'); X.draw(d.seat, 1, false, true); };
 // Murmur: every drawn card from the deck or the meadow
@@ -9530,15 +9530,17 @@ H.jDig = d => { P(d.seat).res[d.r]--; P(d.seat).res.pebble++; note(d.seat, 'trad
 
 // ---------- ribbon prize ----------
 const count = o => (o === 'G' ? gs().grim.city : P(o).city.map(e => e.id)).filter(id => { const r = J.ribbons[S().rib], c = X.def(id); return r.color ? c.color === r.color : c.kind === r.kind; }).length;
-function ribbon(o) { const who = gs().players.map((_, i) => i).concat(gs().grim ? ['G'] : []), all = who.map(count), v = count(o); if (v < 1) return 0; const top = Math.max(...all); if (v === top) return 6; return v === Math.max(...all.filter(x => x < top)) ? 3 : 0; }
+// against the spider a tie gives nobody the prize, and the second needs half of the winner's number
+function duel(o) { const v = count(o), w = count(o === 'G' ? 0 : 'G'); return v > w ? 6 : v < w && v > 0 && 2 * v >= w ? 3 : 0; }
+function ribbon(o) { if (gs().x.spider) return duel(o); const who = gs().players.map((_, i) => i).concat(gs().grim ? ['G'] : []), all = who.map(count), v = count(o); if (v < 1) return 0; const top = Math.max(...all); if (v === top) return 6; return v === Math.max(...all.filter(x => x < top)) ? 3 : 0; }
 
 HB.BOX.jubilee = {
-  did: 'uses the market',
+  did: 'uses the market', ribbon,
   hand: s => HB.HAND + ({ crest: 2, night: 1, murmur: 3, wings: 4 }[pow(s)] || 0),
   // what 1 good of a building's price may be paid with: k of res r
   subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2 }, bushy: { r: 'twig', k: 2 }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
   setup() {
-    const n = gs().np, rat = gs().grim ? J.powers.findIndex(p => p.key === 'whisker') : -1, t = X.shuffle(J.powers.map((_, i) => i).filter(i => i !== rat && (!J.powers[i].x || gs().x[J.powers[i].x])));
+    const n = gs().np, rat = gs().grim ? J.powers.findIndex(p => p.key === (gs().x.spider ? 'weaver' : 'whisker')) : -1, t = X.shuffle(J.powers.map((_, i) => i).filter(i => i !== rat && (!J.powers[i].x || gs().x[J.powers[i].x])));
     Object.assign(S(), { rib: X.rnd(J.ribbons.length), side: J.tokens.map(() => 0), mark: -1, wild: D.basic.map(() => false), pile: X.shuffle(D.forest.map((f, i) => i).filter(i => X.inBox(D.forest[i]) && !gs().forest.includes(i))),
       pl: gs().players.map((_, i) => ({ offer: [t[2 * i], t[2 * i + 1]], power: null, pts: 0, wild: 0, stash: null, spent: -1, own: [] })) });
     gs().players.forEach((_, i) => X.later('jPower', { seat: i }));
@@ -9583,7 +9585,7 @@ HB.BOX.jubilee = {
   played(d) { if (pow(d.seat) === 'shell') X.now('jShell', { seat: d.seat }); },
   prepare(s) { if (pow(s) === 'basker') X.later('jBask', { seat: s }); },
   score(s, o) { o.pts += ribbon(s) + (pow(s) === 'bill' ? me(s).pts : 0); },
-  grimEnd() { const n = ribbon('G'); gs().grim.pts += n; if (n) X.lg(X.pn('G') + ' takes ' + n + ' points for the ribbon.'); },
+  grimEnd() { if (gs().x.spider) return; const n = ribbon('G'); gs().grim.pts += n; if (n) X.lg(X.pn('G') + ' takes ' + n + ' points for the ribbon.'); },
   finish() { S().pl.forEach((m, s) => { if (m.stash) { P(s).res[m.stash]++; m.stash = null; } }); },
   check(err) { S().pl.forEach((m, i) => { if (m.pts < 0 || m.wild < 0 || m.own.length > 4) err.push('jubilee state off seat ' + i); }); },
   value(V, s) { return X.withG(V, () => { const m = me(s); return (m.wild || 0) * 1.1 + (m.pts || 0) * 0.8 + (m.stash ? 1 : 0); }); },
@@ -9610,7 +9612,7 @@ Object.assign(HB.BOXQ, {
   shell: (W, s, o) => o.h === 'noop' ? 0 : 1, dig: (W, s, o) => o.h === 'noop' ? 0.5 : o.res === 'berry' || o.res === 'twig' ? 1 : 0,
 });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-// Rules of the river box. State: G.x.river = { spot:[{k, up, pearl}], gw:[owner or -1 or 'G'], pl:[{ pearl, frog, keep:[], used:[] }], rv (rival frog spot), rp (rival pearls), e2 }.
+// Rules of the river box. State: G.x.river = { spot:[{k, up, pearl}], gw:[owner or -1 or 'G'], pl:[{ pearl, frog, keep:[], used:[] }], rv (rival frog spot), rp (rival pearls) }.
 // frog: null = at home, 'shoal', a spot number, or 'c' + card id (a Cable Crossing).
 (function (g) {
 'use strict';
@@ -9624,7 +9626,7 @@ const of = (s, color) => city(s, c => c.color === color).length, kind = (s, k) =
 // at the river a Message Runner is the colour of the building above it
 const riverColour = (s, color) => P(s).city.filter(e => { const under = e.under != null && P(s).city.find(x => x.id === e.under); return C((under || e).id).color === color; }).length;
 const meets = (s, i) => riverColour(s, R.spots[i].color) >= R.spots[i].n;
-const taken = i => S().pl.some(p => p.frog === i) || S().rv === i;
+const taken = i => S().pl.some(p => p.frog === i) || S().rv === i, SP = () => gs().x.spider;
 function pearls(s, n) {
   me(s).pearl += n; if (n > 0 && has(s, 'river_bridge')) { X.use('fx:river_bridge'); X.now('draw', { seat: s, n: 2 * n }); }
 }
@@ -9632,7 +9634,7 @@ const goods = s => X.rsum(P(s).res);
 const dropOK = (s, q) => { const h = P(s).hand; return q.mixed ? new Set(h.map(id => C(id).color)).size >= q.n : h.filter(id => C(id).color === q.color).length >= q.n; };
 function canUse(s, d) { if (d.drop) return dropOK(s, d.drop); return P(s).pts >= 1 && (d.pay === 'any' ? goods(s) > 0 : P(s).res[d.pay] > 0); }
 const workOK = (s, i) => { const w = R.works[i]; return S().gw[i] === -1 && me(s).pearl >= w.pearl && P(s).hand.length >= w.drop && RES.every(r => (w.cost[r] || 0) <= P(s).res[r]); };
-const crossings = () => { const out = []; for (let o = 0; o < gs().np; o++) for (const e of P(o).city) if (K(e.id) === 'river_crossing') out.push({ o, id: e.id }); return out; };
+const crossings = () => { const out = []; for (let o = 0; o < gs().np; o++) for (const e of P(o).city) if (K(e.id) === 'river_crossing') out.push({ o, id: e.id }); if (SP()) for (const id of gs().grim.city) if (K(id) === 'river_crossing') out.push({ o: 'G', id }); return out.filter(c => !SP() || !SP().at.some(l => l.c === c.id)); };   // a spiderling on the crossing blocks it
 const upUseful = s => S().spot.some(sp => sp.up && canUse(s, R.dests[sp.k]));
 const tokens = s => P(s).pts + P(s).city.reduce((n, e) => n + e.tok, 0);
 const END = {
@@ -9649,10 +9651,10 @@ HB.BOX.river = {
     const G = gs(), six = a => X.shuffle(a).slice(0, 2);
     const dests = X.shuffle(six([0, 1, 2, 3, 4, 5]).concat(six([6, 7, 8, 9, 10, 11])));
     const keeps = X.shuffle(R.keeps.map((_, i) => i).filter(i => !(G.grim && R.keeps[i].nosolo)));
-    Object.assign(S(), { spot: dests.map(k => ({ k, up: false })), gw: R.works.map(() => -1), rv: null, rp: 0, e2: false, pl: G.players.map((_, i) => ({ pearl: 0, frog: null, keep: keeps.slice(2 * i, 2 * i + 2), used: [] })) });
+    Object.assign(S(), { spot: dests.map(k => ({ k, up: false })), gw: R.works.map(() => -1), rv: null, rp: 0, pl: G.players.map((_, i) => ({ pearl: 0, frog: null, keep: keeps.slice(2 * i, 2 * i + 2), used: [] })) });
     G.bev = [];   // the great works take the place of the basic events
     const E = D.specialEvents; if (!G.sev.some(e => E[e.k].x === 'river')) { const L = E.map((e, i) => i).filter(i => E[i].x === 'river'); G.sev[G.sev.length - 1].k = L[X.rnd(L.length)]; }
-    if (G.grim) { const i = Math.floor(X.rnd(8) / 2); S().rv = i; S().spot[i].up = true; S().rp = 2; X.lg(X.pn('G') + ' takes the pearls of the river place ' + (i + 1) + '.'); }
+    if (G.grim && !SP()) { const i = Math.floor(X.rnd(8) / 2); S().rv = i; S().spot[i].up = true; S().rp = 2; X.lg(X.pn('G') + ' takes the pearls of the river place ' + (i + 1) + '.'); }
   },
   moves(s, out) {
     const at = out.findIndex(m => m.type === 'prepare' || m.type === 'pass'), add = [], w = me(s);
@@ -9660,7 +9662,7 @@ HB.BOX.river = {
     if (w.frog === null) {
       S().spot.forEach((sp, i) => { if (!taken(i) && meets(s, i) && (!sp.up || canUse(s, R.dests[sp.k]))) put('rfrog', i, 'Send your frog: ' + (sp.up ? R.dests[sp.k].name + ' - ' + R.dests[sp.k].text : 'turn up a river card and take its pearl')); });
       if (goods(s) >= 2 && P(s).hand.length >= 2) put('rshoal', 0, 'Frog to the shallows - pay any 2 goods and discard 2 cards: 1 pearl');
-      if (upUseful(s) || S().spot.some(sp => sp.up && R.dests[sp.k].drop && dropOK(s, R.dests[sp.k].drop))) crossings().forEach(c => { if (!S().pl.some(p => p.frog === 'c' + c.id)) put('rcross', c.id, 'Frog to the Cable Crossing' + (c.o === s ? '' : ' of ' + P(c.o).name) + ' - use any face-up river card'); });
+      if (upUseful(s) || S().spot.some(sp => sp.up && R.dests[sp.k].drop && dropOK(s, R.dests[sp.k].drop))) crossings().forEach(c => { if (!S().pl.some(p => p.frog === 'c' + c.id)) put('rcross', c.id, 'Frog to the Cable Crossing' + (c.o === s ? '' : ' of ' + X.pn(c.o)) + ' - use any face-up river card'); });
     }
     if (w.pearl > 0) w.keep.forEach(k => { if (kk(k) !== 'glass' || glassOpts(s).length) put('rkeep', k, 'Play ' + R.keeps[k].name + ' (1 pearl): ' + R.keeps[k].now); });
     if (X.availW(P(s)) > 0) R.works.forEach((q, i) => { if (workOK(s, i)) put('rwork', i, 'Build the ' + q.name + ' with a worker: ' + q.pts + ' points'); });
@@ -9675,11 +9677,11 @@ HB.BOX.river = {
       w.frog = 'shoal'; X.use('river:shoal'); say(s, 'sends a frog to the shallows.');
       X.now('rvGoods', { seat: s, left: 2, then: { h: 'dLoop', d: { seat: s, max: 2, min: 2, count: 0, then: { h: 'rvPearl', d: { seat: s } }, title: 'Discard 2 cards' } } });
     } else if (m.type === 'rcross') {
-      const c = crossings().find(x => x.id === m.i); w.frog = 'c' + m.i; X.use('visit:river_crossing'); if (c.o !== s) { P(c.o).pts++; say(c.o, 'gains 1 point token for the crossing.'); }
+      const c = crossings().find(x => x.id === m.i); w.frog = 'c' + m.i; X.use('visit:river_crossing'); if (c.o !== s) { (c.o === 'G' ? gs().grim : P(c.o)).pts++; X.lg(X.pn(c.o) + ' gains 1 point token for the crossing.'); }
       X.ask(s, 'rvdest', 'Which river card do you use?', S().spot.filter(sp => sp.up && canUse(s, R.dests[sp.k])).map(sp => ({ label: R.dests[sp.k].name + ': ' + R.dests[sp.k].text, h: 'rvUse', d: { seat: s, k: sp.k } })));
     } else if (m.type === 'rkeep') {
       w.pearl--; w.keep.splice(w.keep.indexOf(m.i), 1); w.used.push(m.i); X.use('river:keep:' + kk(m.i)); say(s, 'plays the keepsake ' + R.keeps[m.i].name + '.');
-      if (gs().grim) { gs().grim.pts += 5; X.lg(X.pn('G') + ' gets 5 point tokens.'); }
+      if (gs().grim && !SP()) { gs().grim.pts += 5; X.lg(X.pn('G') + ' gets 5 point tokens.'); }
       X.now('rvKeep', { seat: s, k: m.i });
     } else {
       const q = R.works[m.i]; X.payRes(s, q.cost); w.pearl -= q.pearl; S().gw[m.i] = s; P(s).dep.push({ k: 'gwork', i: m.i }); X.use('river:work:' + q.key); say(s, 'builds the ' + q.name + ' (' + q.pts + ' points).');
@@ -9697,6 +9699,7 @@ HB.BOX.river = {
   // the solo rival's frog goes one place on at each of his Prepares; a hidden card gives him 2 pearls, a face-up one 1
   grimPrep() { const w = S(); w.rv = (w.rv + 1) % R.spots.length; const sp = w.spot[w.rv], n = sp.up ? 1 : 2; sp.up = true; w.rp += n; X.lg(X.pn('G') + ' moves his frog and takes ' + n + ' pearl' + (n > 1 ? 's' : '') + '.'); },
   grimEnd() {
+    if (SP()) return;   // she builds and scores by her own rules
     const w = S(), gr = gs().grim; let n = 0;
     for (let i = R.works.length - 1; i >= 0; i--) if (w.gw[i] === -1 && w.rp >= R.works[i].pearl) { w.rp -= R.works[i].pearl; w.gw[i] = 'G'; n += R.works[i].pts; }
     n += 2 * w.rp; gr.pts += n; X.lg(X.pn('G') + ' takes ' + n + ' points from great works and pearls.');
@@ -9717,7 +9720,7 @@ HB.BOX.river = {
       return v; });
   },
   view(s) {
-    const w = me(s), nm = o => o === 'G' ? 'Bear' : o === s ? 'You' : P(o).name, who = i => S().pl.map((p, k) => p.frog === i ? k : -1).filter(k => k >= 0).concat(S().rv === i ? ['G'] : []);
+    const w = me(s), nm = o => o === 'G' ? (SP() ? HB.SPIDER.short : 'Bear') : o === s ? 'You' : P(o).name, who = i => S().pl.map((p, k) => p.frog === i ? k : -1).filter(k => k >= 0).concat(S().rv === i ? ['G'] : []);
     const rows = S().spot.map((sp, i) => { const d = R.dests[sp.k], need = 'Needs ' + R.spots[i].n + ' ' + R.spots[i].color + ' card' + (R.spots[i].n > 1 ? 's' : ''); return { tg: 'rfrog:' + i, name: sp.up ? d.name : 'River card, face down', text: sp.up ? d.text : 'First frog here takes the pearl and turns it up.', tag: need, pawns: who(i), why: w.frog !== null ? 'Your frog is out until you Prepare.' : taken(i) ? 'A frog sits here.' : !meets(s, i) ? need + ' in your city.' : 'You cannot pay this card yet.' }; });
     rows.push({ tg: 'rshoal:0', name: 'The shallows', text: 'Pay any 2 goods and discard 2 cards: 1 pearl.', tag: 'Any number of frogs', pawns: who('shoal'), why: w.frog !== null ? 'Your frog is out until you Prepare.' : 'You need 2 goods and 2 cards.' });
     crossings().forEach(c => rows.push({ tg: 'rcross:' + c.id, name: 'Cable Crossing of ' + nm(c.o), text: 'Use any face-up river card.', pawns: who('c' + c.id), why: 'No river card you can pay, or your frog is out.' }));
@@ -9725,7 +9728,7 @@ HB.BOX.river = {
       groups: [{ h: 'Your frog', rows },
         { h: 'Your keepsakes, 1 pearl each', rows: w.keep.map(k => ({ tg: 'rkeep:' + k, name: R.keeps[k].name, text: R.keeps[k].now, tag: 'End: ' + R.keeps[k].end, why: w.pearl < 1 ? 'A keepsake costs 1 pearl.' : 'No rival has played one yet.' })).concat(w.used.map(k => ({ name: R.keeps[k].name + ' (played)', text: 'End: ' + R.keeps[k].end }))) },
         { h: 'Great works', cols: 2, rows: R.works.map((q, i) => ({ tg: 'rwork:' + i, name: q.name, text: q.pts + ' points', tag: S().gw[i] !== -1 ? 'Built by ' + nm(S().gw[i]) : RES.filter(r => q.cost[r]).map(r => q.cost[r] + ' ' + X.rn(r, q.cost[r])).join(', ') + ', ' + q.pearl + ' pearls, ' + q.drop + ' cards', why: S().gw[i] !== -1 ? 'Already built.' : 'You need a free worker, the goods, pearls and cards.' })) },
-        { h: 'Rivals', rows: S().pl.map((p, i) => i !== s ? { name: P(i).name + ': ' + p.pearl + ' pearls', text: p.used.map(k => R.keeps[k].name).join(', ') || 'No keepsake played.' } : null).filter(Boolean) }] };
+        { h: 'Rivals', rows: S().pl.map((p, i) => i !== s ? { name: P(i).name + ': ' + p.pearl + ' pearls', text: p.used.map(k => R.keeps[k].name).join(', ') || 'No keepsake played.' } : null).filter(Boolean).concat(SP() ? [{ name: HB.SPIDER.short + ': ' + S().rp + ' pearls', text: SP().kept.map(k => R.keeps[k].name).join(', ') || 'No keepsake played.' }] : []) }] };
   },
 };
 
@@ -9810,7 +9813,7 @@ HB.DEST = Object.assign(HB.DEST || {}, { river_sloop: {
   ok: (s, o, e) => o === s && !X.stuck(e) && sloopTo(s).length > 0,
   go: (s, e) => { const o = sloopTo(s); if (o.length === 1) X.now('rvSail', { seat: s, id: e.id, to: o[0] }); else X.ask(s, 'recipient', 'Sail to whose city?', o.map(t => ({ label: 'Choose ' + X.pn(t), h: 'rvSail', d: { seat: s, id: e.id, to: t } }))); }
 } });
-function sloopTo(s) { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s && X.cityCount(P(i)) < HB.CITY) o.push(i); if (gs().grim) o.push('G'); return o; }
+function sloopTo(s) { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s && X.cityCount(P(i)) < HB.CITY) o.push(i); if (gs().grim && (!SP() || HB.BOX.spider.takes())) o.push('G'); return o; }
 H.rvSail = d => {
   const s = d.seat, w = gs().x.river, n = Math.min(3, d.to === 'G' ? w.rp : me(d.to).pearl);
   const mine = P(s).dep.filter(pl => pl.k === 'dest' && pl.c === d.id);
@@ -9836,15 +9839,16 @@ H.rvEddyGo = d => { const G = gs(); G.meadow[G.meadow.indexOf(d.id)] = -1; G.dis
 
 // ---- special events
 Object.assign(X.EVFX, {
-  river_e1: (s, ev, i) => { const o = city(s, (c, e) => (c.key === 'river_ferrymole' || c.key === 'kindling_raft') && !X.stuck(e)); if (!o.length) return; X.ask(s, 'rvtuck', 'Tuck one of the two?', o.map(e => ({ label: 'Tuck ' + X.cn(e.id) + (K(e.id) === 'kindling_raft' ? ' for any 2 goods' : ' for 2 point tokens'), card: e.id, h: 'rvTuck', d: { seat: s, i, id: e.id } })).concat([{ label: 'Keep both', h: 'noop' }])); },
-  river_e2: (s, ev, i) => { const c = gs().deck.find(id => K(id) === 'goodwife_vole' && X.placeable(s, id, null)); if (c != null) X.ask(s, 'rvmatch', 'A free goodwife, or 5 points?', [{ label: 'Keep the 5 points', h: 'noop' }, { label: 'Search the deck and play her free', h: 'rvMatch', d: { seat: s, id: c } }]); },
-  river_e3: s => { const n = Math.min(6, city(s, c => c.key === 'hoard_cellar').reduce((a, e) => a + X.rsum(e.stock || {}), 0)); P(s).pts += n; say(s, 'takes ' + n + ' point tokens.'); },
+  river_e1: (s, ev, i) => { const o = city(s, (c, e) => (c.key === 'river_ferrymole' || c.key === 'kindling_raft') && !X.stuck(e)); if (!o.length) return; X.ask(s, 'rvtuck', 'Tuck one of the two?', o.map(e => ({ label: 'Tuck ' + X.cn(e.id) + (K(e.id) === 'kindling_raft' ? ' for any 2 goods' : ' for 2 point tokens'), card: e.id, h: 'rvTuck', d: { seat: s, i, id: e.id } }))); },
+  river_e2: s => { const c = gs().deck.find(id => K(id) === 'goodwife_vole' && X.placeable(s, id, null)); if (c == null) H.rvFive({ seat: s }); else X.ask(s, 'rvmatch', 'A free goodwife, or 5 point tokens?', [{ label: 'Take 5 point tokens', h: 'rvFive', d: { seat: s } }, { label: 'Search the deck and play her free', h: 'rvMatch', d: { seat: s, id: c } }]); },
+  river_e3: s => { const n = e => X.rsum(e.stock || {}), e = city(s, c => c.key === 'hoard_cellar').sort((a, b) => n(b) - n(a))[0], k = Math.min(6, n(e)); e.tok += k; say(s, 'puts ' + k + ' point tokens on the ' + X.cn(e.id) + '.'); },
   river_e4: (s, ev, i) => X.now('rvGuests', { seat: s, i, left: 3 }),
   river_e5: s => X.now('rvGifts', { seat: s, left: 6 }),
   river_e6: s => { const c = X.meadowCards().filter(id => C(id).pts <= 3 && X.placeable(s, id, null)); if (c.length) X.ask(s, 'thistle_regent', 'Play which meadow card for free?', c.map(id => ({ label: 'Play ' + X.cn(id) + ' for free', card: id, h: 'queenGo', d: { seat: s, id, from: 'meadow' } })).concat([{ label: 'Play none', h: 'noop' }])); },
 });
 H.rvTuck = d => { const raft = K(d.id) === 'kindling_raft', e = X.removeFromCity(d.seat, d.id); gs().sev[d.i].tuck.push(e.id); if (raft) any(d.seat, 2); else P(d.seat).pts += 2; };
-H.rvMatch = d => { const G = gs(); G.deck.splice(G.deck.indexOf(d.id), 1); G.limbo.push(d.id); X.shuffle(G.deck); S().e2 = true; X.startPlay(d.seat, d.id, 'limbo', 'free'); };
+H.rvFive = d => { P(d.seat).pts += 5; };
+H.rvMatch = d => { const G = gs(); G.deck.splice(G.deck.indexOf(d.id), 1); G.limbo.push(d.id); X.shuffle(G.deck); X.startPlay(d.seat, d.id, 'limbo', 'free'); };
 H.rvGuests = d => {
   const c = X.meadowCards().filter(id => C(id).kind === 'critter');
   if (d.left <= 0 || !c.length) return X.refill();
@@ -9857,7 +9861,6 @@ H.rvGifts = d => {
   X.ask(d.seat, 'rvgift', 'Give up to ' + d.left + ' cards, 1 point token each', opts.concat([{ label: 'Stop giving', h: 'noop' }]));
 };
 H.rvGift = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); X.giveCard(d.to, d.id); p.pts++; X.now('rvGifts', { seat: d.seat, left: d.left - 1 }); };
-HB.SEVX = Object.assign(HB.SEVX || {}, { river_e2: () => S().e2 ? 0 : 5 });
 
 // ---- the computer's answers
 const worth = id => C(id).pts + 0.3 * X.rsum(C(id).cost);
@@ -9866,7 +9869,7 @@ Object.assign(HB.BOXQ = HB.BOXQ || {}, {
   rvuse: (W, s, o) => no(o) ? 0 : 1, rvdest: () => 1, rvgive: (W, s, o) => W.players[s].res[o.res], rvdrop: (W, s, o) => -worth(o.card), rvledger: (W, s, o) => X.rsum(X.def(o.card).cost),
   rvforest: (W, s, o) => -o.d.loc.i, rvglass: () => 0, rvdial: (W, s, o) => no(o) ? 0 : 1, rvneedle: (W, s, o) => no(o) ? 0 : X.def(o.card).key === 'mudpie_jester' ? 0.5 : X.def(o.card).key === 'toppled_hall' ? -1 : 1,
   rvunder: (W, s, o) => -X.def(o.card).pts, rvswap: (W, s, o) => o.card === undefined ? 0 : 1.5 - worth(o.card), rvtimber: (W, s, o) => o.h === 'draw' ? (W.players[s].hand.length < 3 ? 2 : 0) : 1,
-  rvtuck: (W, s, o) => no(o) ? 0.5 : 0, rvmatch: (W, s, o) => no(o) ? 1 : 0, rvguest: (W, s, o) => o.card === undefined ? 0 : 1, rvgift: (W, s, o) => o.card === undefined ? 0 : 1 - 0.5 * worth(o.card)
+  rvtuck: (W, s, o) => X.def(o.card).key === 'kindling_raft' ? 1 : 0, rvmatch: (W, s, o) => o.h === 'rvFive' ? 1 : 0, rvguest: (W, s, o) => o.card === undefined ? 0 : 1, rvgift: (W, s, o) => o.card === undefined ? 0 : 1 - 0.5 * worth(o.card)
 });
 Object.assign(HB.BOXV = HB.BOXV || {}, { river_bridge: (rem, fut) => 0.6 * fut, river_wharf: rem => 0.8 * rem, river_runner: () => 1.2, river_boatwright: () => 2, river_corsair: () => 0.8, river_sloop: () => 0.8, river_crossing: (rem, fut) => 0.5 * fut, river_ferrymole: rem => 0.7 * rem });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -9889,7 +9892,8 @@ const skip = (label, v) => ({ label: label || 'No, thank you', h: 'noop', d: { v
 const pow = (s, k) => me(s).pow === k;
 const rivals = s => { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s) o.push(i); if (gs().grim) o.push('G'); return o; };
 const worth = id => 0.4 + CARD(id).pts * 0.6 + (CARD(id).color === 'green' ? 0.5 : 0);
-const refill = () => { const t = S().st; for (let i = 0; i < 3; i++) if (t[i] == null || t[i] < 0) { const c = X.deckTake(); t[i] = c; } };
+const SP = () => gs().x.spider, bear = () => gs().grim && !SP();   // what the bear gains from this box the spider does not
+const refill = () => { const t = S().st; for (let i = 0; i < 3; i++) if (!(SP() && SP().slot === 8 + i) && (t[i] == null || t[i] < 0)) { const c = X.deckTake(); t[i] = c; } };
 const stCards = () => S().st.filter(c => c >= 0);
 const topG = i => { const q = S(); if (!q.gp[0].length && !q.gp[1].length && q.gd.length) { X.shuffle(q.gd); const n = Math.ceil(q.gd.length / 2); q.gp = [q.gd.slice(0, n), q.gd.slice(n)]; q.gd = []; } const p = q.gp[i]; return p.length ? p[p.length - 1] : -1; };
 
@@ -10047,7 +10051,7 @@ X.EVFX.sev_station_fete = s => { P(s).pts += gs().bev.filter(e => e.o === s).len
 
 // ---------- paying: golden token, reserved card, Bargain Hare, the 3-goods spots ----------
 Object.assign(HB.PAY, {
-  gold: d => { const e = entry(d.seat, d.via); e.occ = true; me(d.seat).gold--; X.use('rl:gold'); X.lg(P(d.seat).name + ' plays ' + cn(d.id) + ' free with a golden token on ' + cn(d.via) + '.'); X.now('afterPay', d); if (gs().grim) { const n = [0, 2, 3][2 - me(d.seat).gold] || 0; gs().grim.pts += n; } },
+  gold: d => { const e = entry(d.seat, d.via); e.occ = true; me(d.seat).gold--; X.use('rl:gold'); X.lg(P(d.seat).name + ' plays ' + cn(d.id) + ' free with a golden token on ' + cn(d.via) + '.'); X.now('afterPay', d); if (bear()) { const n = [0, 2, 3][2 - me(d.seat).gold] || 0; gs().grim.pts += n; } },
   reserved: d => { X.use('rl:reserved'); X.now('waive', Object.assign({}, d, { rem: X.plain(CARD(d.id).cost), n: 1 })); },
   bargain_hare: d => { const e = X.removeFromCity(d.seat, d.via); gs().discard.push(e.id); X.lg(P(d.seat).name + ' sends ' + cn(e.id) + ' away: ' + cn(d.id) + ' costs 3 less.'); X.now('waive', Object.assign({}, d, { rem: X.plain(CARD(d.id).cost), n: 3 })); },
   cut3: d => X.now('waive', Object.assign({}, d, { rem: X.plain(CARD(d.id).cost), n: 3 })),
@@ -10087,8 +10091,8 @@ H.rlBee = d => {
 };
 H.rlBeeGo = d => { out1(P(d.seat).hand, d.id); gs().discard.push(d.id); X.use('rl:bee'); X.now('rlRun', { seat: d.seat, left: 1, done: [] }); };
 H.rlSnail = d => {
-  const w = me(d.seat), e = P(d.from).city.find(x => x.id === d.id); if (!w.snail.length || !e || CARD(d.id).leg || !X.PROD[key(d.id)]) return;
-  ask(d.seat, 'rlsnail', 'Give ' + P(d.from).name + ' a gift and use ' + cn(d.id) + ' yourself?', [{ label: 'Yes: use ' + cn(d.id), h: 'rlSnailGo', d: { seat: d.seat, from: d.from, id: d.id, v: 0.6 } }, skip('No', 0.3)]);
+  const w = me(d.seat), e = X.cityEntries(d.from).find(x => x.id === d.id); if (!w.snail.length || !e || CARD(d.id).leg || !X.PROD[key(d.id)]) return;
+  ask(d.seat, 'rlsnail', 'Give ' + X.pn(d.from) + ' a gift and use ' + cn(d.id) + ' yourself?', [{ label: 'Yes: use ' + cn(d.id), h: 'rlSnailGo', d: { seat: d.seat, from: d.from, id: d.id, v: 0.6 } }, skip('No', 0.3)]);
 };
 H.rlSnailGo = d => { const k = key(d.id); X.giveCard(d.from, me(d.seat).snail.pop()); X.use('rl:snail'); if (k === 'tinder_chipmunk') X.PROD[k](d.seat, d.seat, -1, ['m' + d.from + ':' + d.id]); else if (k === 'hoard_cellar') return; else X.PROD[k](d.seat, d.from, d.id, ['m' + d.from + ':' + d.id]); };
 
@@ -10096,11 +10100,11 @@ H.rlSnailGo = d => { const k = key(d.id); X.giveCard(d.from, me(d.seat).snail.po
 function catLocs(s, out) {
   const G = gs(), p = P(s), mine = (k, i, c) => p.dep.some(pl => pl.k === k && pl.i === i && pl.c === c), have = l => out.some(o => o.k === l.k && o.i === l.i && o.c === l.c);
   const add = l => { if (!have(l) && !mine(l.k, l.i, l.c)) out.push(Object.assign(l, { cat: true })); };
-  const taken = (k, i) => G.players.some(q => q.dep.some(pl => pl.k === k && pl.i === i)) || (G.grim && ((k === 'basic' && G.grim.bi === i) || (k === 'forest' && G.grim.fi === i)));
+  const hers = SP() ? SP().at : [], taken = (k, i) => hers.some(pl => pl.k === k && pl.i === i) || G.players.some(q => q.dep.some(pl => pl.k === k && pl.i === i)) || (G.grim && ((k === 'basic' && G.grim.bi === i) || (k === 'forest' && G.grim.fi === i)));
   D.basic.forEach((b, i) => { if (taken('basic', i)) add({ k: 'basic', i, label: b.name + ' (shared) - ' + b.text }); });
   G.forest.forEach((fi, i) => { if (taken('forest', i)) add({ k: 'forest', i, label: D.forest[fi].name + ' (shared) - ' + D.forest[fi].text }); });
   for (let o = 0; o < G.np; o++) for (const e of P(o).city) {
-    const c = CARD(e.id); if (c.color !== 'red' || (o !== s && c.leg) || c.key === 'candlewick_shrine' || !G.players.some(q => q.dep.some(pl => pl.k === 'dest' && pl.c === e.id))) continue;
+    const c = CARD(e.id); if (c.color !== 'red' || (o !== s && c.leg) || c.key === 'candlewick_shrine' || !(hers.some(pl => pl.c === e.id) || G.players.some(q => q.dep.some(pl => pl.k === 'dest' && pl.c === e.id)))) continue;
     const ok = HB.DEST[c.key] ? HB.DEST[c.key].ok(s, o, e) : c.key === 'lantern_rest' ? X.innCands(s).length > 0 : c.key === 'dovecote_depot' ? p.hand.length >= 2 : c.key === 'thistle_regent' ? X.queenCands(s).length > 0 : c.key === 'quietstone_cloister' ? rs(p.res) >= 2 : c.key === 'lorewood_college' ? p.city.some(x => x.id !== e.id) : true;
     if (ok) add({ k: 'dest', o, c: e.id, label: c.name + ' (shared) - ' + c.text, free: o !== s && !(c.open || c.key === 'lantern_rest' || c.key === 'dovecote_depot') });
   }
@@ -10125,8 +10129,8 @@ HB.BOX.railway = {
     if (!jub) G.players.forEach((p, i) => X.lg(p.name + ' has the power ' + R.powers.find(a => a.key === q.pl[i].pow).name + '.'));
   },
   sources(a) { const w = me(a.seat); for (const id of stCards()) a.srcs.push([id, 'station']); if (w.res >= 0) a.srcs.push([w.res, 'reserve']); for (const id of w.attic) a.srcs.push([id, 'attic']); },
-  take(d) { const w = me(d.seat); if (d.from === 'station') { const at = S().st.indexOf(d.id); if (S().car) atEnd('rlCar', { seat: d.seat, i: at }); S().st[at] = -1; const G = gs(); if (G.grim) G.grim.pts++; } else if (d.from === 'reserve') { w.res = -1; const G = gs(); if (G.grim) X.later('rlGrimRes', {}); } else if (d.from === 'attic') out1(w.attic, d.id); },
-  afterTake() { refill(); },
+  take(d) { const w = me(d.seat); if (d.from === 'station') { const at = S().st.indexOf(d.id); if (S().car) atEnd('rlCar', { seat: d.seat, i: at }); S().st[at] = -1; const G = gs(); if (bear()) G.grim.pts++; } else if (d.from === 'reserve') { w.res = -1; if (bear()) X.later('rlGrimRes', {}); } else if (d.from === 'attic') out1(w.attic, d.id); },
+  afterTake() { refill(); }, top: i => topG(i),
   how(a) {
     const { seat, id, from, out } = a, w = me(seat), c = CARD(id), p = P(seat);
     if (rs(c.cost) === 0) return; const open = X.placeable(seat, id, null);
@@ -10150,7 +10154,7 @@ HB.BOX.railway = {
     const w = me(s), G = gs();
     if (m.type === 'reserve') { const i = G.meadow.indexOf(m.i); if (i >= 0) G.meadow[i] = -1; else S().st[S().st.indexOf(m.i)] = -1; w.res = m.i; w.ready = false; X.use('rl:reserve'); X.lg(P(s).name + ' reserves ' + cn(m.i) + '.'); X.refill(); refill(); return; }
     w.t[m.i] = false; X.use('rl:ticket' + m.i); X.lg(P(s).name + ' uses a ticket.'); X.now('rangerPick', { seat: s });
-    if (G.grim) { const r = 1 + X.rnd(8); G.grim.pts += [0, 0, 1, 1, 2, 2, 0, 0, 1][r]; if (r >= 6) X.later('rlGrimCard', {}); }
+    if (bear()) { const r = 1 + X.rnd(8); G.grim.pts += [0, 0, 1, 1, 2, 2, 0, 0, 1][r]; if (r >= 6) X.later('rlGrimCard', {}); }
   },
   played(d) {
     const s = d.seat, w = me(s), c = CARD(d.id);
@@ -10171,7 +10175,7 @@ HB.BOX.railway = {
     for (const e of p.city) { const b = bonusOf(s, key(e.id)); if (b) { o.bonus += b; o.det.push({ card: e.id, bonus: b }); } if (key(e.id) === 'copying_dormouse') { const m = copyBest(s); if (m) { o.bonus += m; o.det.push({ card: e.id, bonus: m }); } } }
   },
   cards(add) { const q = S(); q.st.forEach(id => { if (id >= 0) add(id, 'station'); }); q.pl.forEach(w => { if (w.res >= 0) add(w.res, 'reserve'); w.attic.forEach(id => add(id, 'attic')); w.snail.forEach(id => add(id, 'snail')); }); },
-  check(err) { const q = S(); if (q.car && q.car.length + q.bag.length + q.used.length !== 18) err.push('wagons lost'); if (q.gp[0].length + q.gp[1].length + q.gd.length + q.pl.reduce((n, w) => n + w.guests.length, 0) !== R.guests.length) err.push('guests lost'); q.pl.forEach((w, i) => { if (w.gold < 0) err.push('golden tokens below 0 seat ' + i); }); },
+  check(err) { const q = S(); if (q.car && q.car.length + q.bag.length + q.used.length !== 18) err.push('wagons lost'); if (q.gp[0].length + q.gp[1].length + q.gd.length + q.pl.reduce((n, w) => n + w.guests.length, 0) + (SP() && SP().guests ? SP().guests.length : 0) !== R.guests.length) err.push('guests lost'); q.pl.forEach((w, i) => { if (w.gold < 0) err.push('golden tokens below 0 seat ' + i); }); },
   // piles are face down: the snail stacks and the order under the top guests
   strip(v, seat) { const q = v.x.railway; if (q.bag) q.bag.sort(); q.pl.forEach((w, i) => { w.snail = w.snail.map(() => -1); if (i !== seat) w.attic = w.attic.map(() => -1); }); q.gp = q.gp.map(p => p.length ? p.slice(0, -1).sort((a, b) => a - b).concat(p.slice(-1)) : p); },
   hidden(v, seat, fill) { const q = v.x.railway; q.pl.forEach(w => { w.snail = fill(w.snail); w.attic = fill(w.attic); }); },
@@ -10273,7 +10277,7 @@ function canPay(s, id, from, how) {
 // ---------- great beasts and places on find cards ----------
 const beasts = s => me(s).got.filter(e => F[e.k].kind === 'beast').map(e => F[e.k].key);
 const idle = (s, b) => !P(s).dep.some(d => d.big === b);
-function takenBy(o, key) { const out = []; G().players.forEach((p, s) => p.dep.forEach(d => { if (d.k === 'tfind' && d.o === o && d.f === key) out.push(s); })); return out; }
+function takenBy(o, key) { const out = [], sp = G().x.spider; if (sp) sp.at.forEach(d => { if (d.k === 'tfind' && d.o === o && d.f === key) out.push('G'); }); G().players.forEach((p, s) => p.dep.forEach(d => { if (d.k === 'tfind' && d.o === o && d.f === key) out.push(s); })); return out; }
 const movable = s => P(s).dep.filter(d => !d.perm && (d.k === 'basic' || d.k === 'forest' || d.k === 'haven' || d.k === 'dest') && !(d.k === 'forest' && wx(s) === 'glaze'));
 // why s cannot put a worker on o's card, '' = can
 function closed(s, o, c) {
@@ -10289,12 +10293,14 @@ function closed(s, o, c) {
   if (c.key === 'deep_diggings' && p.hand.length >= lim(s)) return 'Your hand is full.';
   return '';
 }
-function spots(s) { const out = []; S().pl.forEach((w, o) => w.got.forEach(e => { const c = F[e.k]; if ((c.kind === 'open' || c.kind === 'mine' || c.key === 'grey_hideaway') && !closed(s, o, c)) out.push({ o, c }); })); return out; }
+function spots(s) { const out = []; S().pl.forEach((w, o) => w.got.forEach(e => { const c = F[e.k]; if ((c.kind === 'open' || c.kind === 'mine' || c.key === 'grey_hideaway') && !closed(s, o, c)) out.push({ o, c }); })); if (G().x.spider) hers().forEach(c => { if (!closed(s, 'G', c)) out.push({ o: 'G', c }); }); return out; }
+const hers = () => G().x.spider ? (G().x.spider.finds || []).map(k => F[k]).filter(c => c.kind === 'open') : [];
 // every place a beast may join, taken or not (events that are claimed stay claimed)
 function allLocs(s) {
   const gm = G(), deps = gm.players.map(p => p.dep), gr = gm.grim, was = gr && [gr.bi, gr.fi, gr.ji];
+  const sp = gm.x.spider, at = sp && sp.at; if (sp) sp.at = [];
   gm.players.forEach(p => { p.dep = []; }); if (gr) gr.bi = gr.fi = gr.ji = -1;
-  let l; try { l = X.locOpts(s); } finally { gm.players.forEach((p, i) => { p.dep = deps[i]; }); if (gr) [gr.bi, gr.fi, gr.ji] = was; }
+  let l; try { l = X.locOpts(s); } finally { gm.players.forEach((p, i) => { p.dep = deps[i]; }); if (gr) [gr.bi, gr.fi, gr.ji] = was; if (sp) sp.at = at; }
   return l;
 }
 function beastLocs(s, b) {
@@ -10334,7 +10340,7 @@ function plays(s) {
   return out;
 }
 
-const inFinds = i => (!F[i].x || !!G().x[F[i].x]) && !(G().solo && ['great_eagle', 'red_vulture'].includes(F[i].key));   // the finds of this game
+const inFinds = i => (!F[i].x || !!G().x[F[i].x]) && !(G().solo && (G().x.spider ? ['storm_tower'] : ['great_eagle', 'red_vulture']).includes(F[i].key));   // the finds of this game
 HB.BOX.trail = {
   did: 'explores the trail',
   handExtra: (g0, s) => g0.x.trail.pl[s].over,
@@ -10343,14 +10349,14 @@ HB.BOX.trail = {
   setup() {
     const np = G().np, deck = [0, 1, 2].map(a => X.shuffle(F.map((c, i) => i).filter(i => F[i].area === a && inFinds(i))));
     Object.assign(S(), { wx: [X.rnd(3), X.rnd(3), X.rnd(3), X.rnd(3)], deck, row: [], hold: [], pl: Array.from({ length: np }, () => ({ got: [], berry: 0, over: 0, maps: [], done: 0 })) });
-    const m = X.shuffle(R.maps.map((_, i) => i)), k = G().solo ? 2 : np + 1; S().maps = [m.splice(0, k), m.splice(0, k), m.splice(0, k)];
+    const m = X.shuffle(R.maps.map((_, i) => i)), k = G().x.spider ? 3 : G().solo ? 2 : np + 1; S().maps = [m.splice(0, k), m.splice(0, k), m.splice(0, k)];
   },
   passed(d) { if (S().maps) X.now('mtJourney', { seat: d.seat }); },
   moves(s, out) {
     const p = P(s), w = wx(s);
     for (let i = out.length - 1; i >= 0; i--) { const m = out[i]; if ((m.type === 'worker' && m.k === 'forest' && w === 'glaze') || (m.type === 'play' && !canPay(s, m.card, m.from, m.how))) out.splice(i, 1); }
     const add = [];
-    for (const x of spots(s)) add.push({ type: 'tspot', box: 'trail', i: x.o + ':' + x.c.key, label: 'Worker to ' + x.c.name + (x.o !== s ? ' of ' + pn(x.o) : '') + ' - ' + x.c.text });
+    for (const x of spots(s)) add.push({ type: 'tspot', box: 'trail', i: x.o + ':' + x.c.key, label: 'Worker to ' + x.c.name + (x.o !== s ? ' of ' + X.pn(x.o) : '') + ' - ' + x.c.text });
     if (X.availW(p) > 0) for (const b of beasts(s)) if (idle(s, b) && beastLocs(s, b).length) add.push({ type: 'tbeast', box: 'trail', i: b, label: 'Send your ' + F[FI(b)].name + ' - ' + F[FI(b)].text });
     const seen = {};
     for (const x of plays(s)) if (!seen[x.id]) { seen[x.id] = 1; add.push({ type: 'tplay', box: 'trail', i: x.id, label: 'Play ' + HB.cardName(x.id) + ' from ' + (x.from === 'tuck' ? 'under your card' : 'the Storm Tower') }); }
@@ -10364,14 +10370,14 @@ HB.BOX.trail = {
       else X.ask(s, 'thow', 'How do you pay for ' + HB.cardName(m.i) + '?', l.map(x => ({ label: x.how === 'digger' ? 'Relic Digger: 1 good less' : x.how === 'guide' ? 'Cardinal Guide: 2 berries less' : x.how === 'occupy' ? 'Free: occupy ' + HB.cardName(x.via) : x.how === 'pay' ? 'Pay the price' : 'Use ' + x.how.replace(/_/g, ' '), h: 'mtPlay', d: go(x) })));
       return;
     }
-    const o = +m.i.split(':')[0], c = F[FI(m.i.split(':')[1])];
+    const o = m.i[0] === 'G' ? 'G' : +m.i.split(':')[0], c = F[FI(m.i.split(':')[1])];
     if (c.key === 'grey_hideaway') {
       X.ask(s, 'thide', 'Which worker moves to the Grey Hideaway?', movable(s).map((d, j) => ({ label: d.k === 'basic' ? HB.DATA.basic[d.i].name : d.k === 'forest' ? HB.DATA.forest[G().forest[d.i]].name : d.k === 'haven' ? HB.DATA.haven.name : HB.cardName(d.c), h: 'mtHide', d: { seat: s, j } })));
       return;
     }
     P(s).dep.push({ k: 'tfind', o, f: c.key }); X.use('trail:' + c.key); X.lg(pn(s) + ' sends a worker to ' + c.name + '.');
     X.now('mtSpot', { seat: s, key: c.key });
-    if (o !== s && c.kind === 'open') { P(o).pts++; X.lg(pn(o) + ' gains 1 point token for the visit.'); }
+    if (o !== s && c.kind === 'open') { (o === 'G' ? G().grim : P(o)).pts++; X.lg(X.pn(o) + ' gains 1 point token for the visit.'); }
   },
   placed() { },
   played(d) { if (wx(d.seat) === 'gusts') atEnd('mtDrop', { seat: d.seat }); },
@@ -10414,7 +10420,7 @@ HB.BOX.trail = {
     t.pl.forEach((w, s) => { const b = P(s).res.berry, d = b - w.berry; w.berry = b; if (d > 0 && G().cur === s && mine(s, 'berry_gatherer')) { X.use('trail:fx:berry_gatherer'); X.draw(s, d); } });
   },
   check(err) {
-    const t = S(), n = t.deck.reduce((a, d) => a + d.length, 0) + t.row.length + t.pl.reduce((a, w) => a + w.got.length, 0);
+    const t = S(), n = t.deck.reduce((a, d) => a + d.length, 0) + t.row.length + t.pl.reduce((a, w) => a + w.got.length, 0) + (G().x.spider ? G().x.spider.finds.length : 0);
     if (n !== F.filter((c, i) => inFinds(i)).length - (t.maps ? 0 : 3)) err.push('find cards lost or doubled: ' + n);
   },
   value(V, s) {
@@ -10428,6 +10434,7 @@ HB.BOX.trail = {
       return row(c, Object.assign({ tag: c.kind === 'beast' ? (idle(s, c.key) ? 'With you' : 'Out') : ids.length ? (e.tuck.length ? 'Under it: ' : 'On it: ') + ids.map(HB.cardName).join(', ') : c.kind === 'score' ? 'Counts at the end' : '' }, spot ? { tg: 'tspot:' + s + ':' + c.key, pawns: who, why: closed(s, s, c) } : c.kind === 'beast' ? { tg: 'tbeast:' + c.key, why: idle(s, c.key) ? 'No free worker.' : 'It is out already.' } : {})); });
     groups.push({ h: 'Your finds: ' + own.length, cols: 2, rows: own });
     const open = []; S().pl.forEach((x, o) => { if (o !== s) x.got.forEach(e => { const c = F[e.k]; if (c.kind === 'open') open.push(row(c, { tg: 'tspot:' + o + ':' + c.key, tag: 'Of ' + pn(o), pawns: takenBy(o, c.key), why: closed(s, o, c) })); }); });
+    hers().forEach(c => open.push(row(c, { tg: 'tspot:G:' + c.key, tag: 'Of ' + X.pn('G'), pawns: takenBy('G', c.key), why: closed(s, 'G', c) })));
     groups.push({ h: 'Open to you', cols: 2, rows: open });
     if (S().maps) {
       groups.push({ h: 'Your closing journey', cols: 2, rows: journey(s).map((t, i) => ({ pic: t.pic, name: t.name, text: t.text, tag: i < w.done ? 'Travelled' : 'Stop ' + (i + 1) })) });
@@ -10513,7 +10520,7 @@ H.mtExplore = d => {
 };
 H.mtChart = d => {
   const t = S(), row = t.maps[d.area]; row.splice(row.indexOf(d.i), 1); me(d.seat).maps.push(d.i); X.lg(pn(d.seat) + ' charts ' + R.maps[d.i].name + '.');
-  if (G().grim && row.length) G().grim.pts += R.maps[row.shift()].pts;   // the bear takes the one you leave
+  if (G().grim && !G().x.spider && row.length) G().grim.pts += R.maps[row.shift()].pts;   // the bear takes the one you leave
   X.now('mtDiscover', { seat: d.seat });
 };
 H.mtDiscover = d => {
@@ -10521,7 +10528,7 @@ H.mtDiscover = d => {
   const can = p.hand.length + X.rsum(p.res);
   X.ask(s, 'tfind', 'Keep 1: left free, next costs 1, last 2', row.map((k, i) => ({ label: F[k].name + ' (' + (i ? 'pay ' + i : 'free') + '): ' + F[k].text, h: 'mtKeep', d: { seat: s, i, area }, i })).filter(o => o.i <= can));
 };
-H.mtKeep = d => { const t = S(), k = t.row[d.i]; t.deck[d.area].push(...t.row.filter(x => x !== k)); t.row = [k]; if (G().grim) G().grim.pts += 3 - d.i; X.now('mtCost', { seat: d.seat, left: d.i }); };
+H.mtKeep = d => { const t = S(), k = t.row[d.i]; t.deck[d.area].push(...t.row.filter(x => x !== k)); t.row = [k]; if (G().grim && !G().x.spider) G().grim.pts += 3 - d.i; X.now('mtCost', { seat: d.seat, left: d.i }); };
 H.mtCost = d => {
   const p = P(d.seat); if (d.left <= 0) return X.now('mtGot', d);
   const opts = p.hand.map(id => ({ label: 'Discard ' + HB.cardName(id), card: id, h: 'mtUnit', d: Object.assign({}, d, { card: id }) })).concat(RES.filter(r => p.res[r] > 0).map(r => ({ label: 'Pay 1 ' + one(d.seat, r), res: r, h: 'mtUnit', d: Object.assign({}, d, { r }) })));
@@ -10560,7 +10567,7 @@ H.mtTuckOne = d => {
 H.mtSpot = d => {
   const s = d.seat, p = P(s);
   switch (d.key) {
-    case 'atlas_wagon': { let n = 0; G().players.forEach((q, o) => { n += takenBy(o, d.key).length; }); X.now('draw', { seat: s, n: 3 }); X.now('gainAny', { seat: s, n }); break; }
+    case 'atlas_wagon': { let n = 0; G().players.forEach((q, o) => { n += takenBy(o, d.key).length; }); if (G().x.spider) n += takenBy('G', d.key).length; X.now('draw', { seat: s, n: 3 }); X.now('gainAny', { seat: s, n }); break; }
     case 'chart_peddler': X.now('mtTake', { seat: s }); break;
     case 'old_orchard': X.gain(s, { berry: 5 }); break;
     case 'cloud_summit': X.now('mtColor', { seat: s, c: 0 }); break;
@@ -10620,6 +10627,7 @@ wrap('draw', (d, old) => {
   if (P(d.seat).hand.length <= n) return;
   G().players.forEach((p, s) => { if (s === d.seat || !p.dep.some(x => x.k === 'tdeck')) return; X.draw(s, 2, true); me(s).over = Math.max(0, p.hand.length - lim(s)); X.use('trail:fx:great_eagle'); if (p.hand.length > lim(s)) X.now('mtShed', { seat: s }); });
 });
+H.mtEagle = () => { const p = P(0); if (p.passed || !p.dep.some(x => x.k === 'tdeck')) return; X.draw(0, 2, true); me(0).over = Math.max(0, p.hand.length - lim(0)); X.use('trail:fx:great_eagle'); if (p.hand.length > lim(0)) X.now('mtShed', { seat: 0 }); };   // the spider draws
 H.mtShed = d => { const p = P(d.seat); if (p.hand.length <= lim(d.seat)) { me(d.seat).over = 0; return; } X.ask(d.seat, 'tshed', 'Discard down to ' + lim(d.seat) + ' cards', p.hand.map(id => ({ label: 'Discard ' + HB.cardName(id), card: id, h: 'mtShedOne', d: { seat: d.seat, card: id } }))); };
 H.mtShedOne = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.card), 1); G().discard.push(d.card); X.now('mtShed', { seat: d.seat }); };
 
@@ -10678,7 +10686,7 @@ X.ONPLAY.mist_gaol = s => X.now('mistGaol', { seat: s, left: 2 });
 H.mistGaol = d => { if (d.left <= 0) return; const c = P(d.seat).city.filter(e => def(e.id).kind === 'critter' && !def(e.id).leg); if (c.length) X.ask(d.seat, 'mistgaol', 'Send a critter away for 3 goods and 3 point tokens? (' + d.left + ' left)', c.map(e => ({ label: 'Send away ' + cn(e.id), card: e.id, h: 'mistGaolGo', d: { seat: d.seat, left: d.left, id: e.id } })).concat([{ label: 'Send nobody else', h: 'noop' }])); };
 H.mistGaolGo = d => { const e = X.removeFromCity(d.seat, d.id); gs().discard.push(e.id); P(d.seat).pts += 3; X.now('gainAny', { seat: d.seat, n: 3 }); X.now('mistGaol', { seat: d.seat, left: d.left - 1 }); };
 X.ONPLAY.mist_shield = s => X.now('mistGift', { seat: s, left: 8 });
-const canTake = (s, t) => t === 'G' || !P(t).passed;
+const canTake = (s, t) => t === 'G' ? !(gs().x.spider && gs().x.spider.done) : !P(t).passed;
 H.mistGift = d => {
   const s = d.seat, l = rivals(s).filter(t => canTake(s, t)), p = P(s); if (d.left <= 0 || !l.length || !(p.hand.length || X.rsum(p.res))) return;
   if (l.length === 1) return X.now('mistGiftTo', Object.assign({ to: l[0] }, d));
@@ -10689,7 +10697,7 @@ H.mistGiftTo = d => {
   if (X.cardRecips(s).includes(d.to)) for (const id of p.hand) o.push({ label: 'Give ' + cn(id) + ' to ' + X.pn(d.to), card: id, h: 'mistGiveCard', d: { seat: s, left: d.left, to: d.to, id } });
   if (o.length) X.ask(s, 'mistgift', 'Give a gift for 1 point token (' + d.left + ' left)', o.concat([{ label: 'Stop giving', h: 'noop' }]));
 };
-H.mistGiveRes = d => { P(d.seat).res[d.r]--; if (d.to !== 'G') P(d.to).res[d.r]++; P(d.seat).pts++; X.now('mistGift', { seat: d.seat, left: d.left - 1 }); };
+H.mistGiveRes = d => { P(d.seat).res[d.r]--; if (d.to === 'G' && gs().x.spider) HB.BOX.spider.givenRes(1); else if (d.to !== 'G') P(d.to).res[d.r]++; P(d.seat).pts++; X.now('mistGift', { seat: d.seat, left: d.left - 1 }); };
 H.mistGiveCard = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); X.giveCard(d.to, d.id); p.pts++; X.now('mistGift', { seat: d.seat, left: d.left - 1 }); };
 // Tansy the Guide: after a draw, one of the new cards may go to a rival
 H.mistDrawn = d => {
@@ -10700,7 +10708,7 @@ H.mistDrawn = d => {
 H.mistPass = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); X.giveCard(d.to, d.id); p.pts++; X.use('fx:mist_guide'); };
 
 // ---------- places of your own ----------
-const workers = () => { const o = []; gs().players.forEach((p, i) => p.dep.forEach((l, j) => o.push({ o: i, j, l }))); const gr = gs().grim; if (gr) { if (gr.bi >= 0) o.push({ o: 'G', j: 0, l: { k: 'basic', i: gr.bi } }); if (gr.fi >= 0) o.push({ o: 'G', j: 1, l: { k: 'forest', i: gr.fi } }); } return o; };
+const workers = () => { const o = []; gs().players.forEach((p, i) => p.dep.forEach((l, j) => o.push({ o: i, j, l }))); const gr = gs().grim; if (gr) { if (gr.bi >= 0) o.push({ o: 'G', j: 0, l: { k: 'basic', i: gr.bi } }); if (gr.fi >= 0) o.push({ o: 'G', j: 1, l: { k: 'forest', i: gr.fi } }); } if (gs().x.spider) gs().x.spider.at.forEach((l, j) => { if (['basic', 'forest', 'haven', 'dest'].includes(l.k)) o.push({ o: 'G', j, l }); }); return o; };
 const place = l => l.k === 'basic' ? D.basic[l.i].name : l.k === 'forest' ? D.forest[gs().forest[l.i]].name : l.k === 'haven' ? D.haven.name : cn(l.c);
 const NOCOPY = ['mossgrave_glade', 'candlewick_shrine', 'quietstone_cloister', 'mist_camp', 'river_sloop', 'understudy_jay'];   // the last two are ours: a card that copies must not copy another one without end
 function campList(s) {
@@ -10773,7 +10781,7 @@ HB.BOX.mist = {
   prePlay(d) { if (S().occ[d.id]) { delete S().occ[d.id]; P(d.seat).city.find(e => e.id === d.id).occ = true; } },
   played(d) {
     const c = def(d.id), gr = gs().grim;
-    if (c.leg && gr) { gr.pts += 3; X.now('grimPlay', { fromSeat: d.seat, id: d.id }); }
+    if (c.leg && gr && !gs().x.spider) { gr.pts += 3; X.now('grimPlay', { fromSeat: d.seat, id: d.id }); }
     const t = own(d.seat, 'mist_clover'); if (!t || t.id === d.id) return; X.use('fx:mist_clover');
     if (c.kind === 'critter') X.now('gainAny', { seat: d.seat, n: 1 }); else X.now('draw', { seat: d.seat, n: 2 });
   },
@@ -10813,7 +10821,7 @@ const key = X.key, cn = X.cn, CARD = X.def;
 const mine = (s, k) => P(s).city.filter(e => key(e.id) === k);
 const ask = (s, kind, title, opts) => X.ask(s, kind, title, opts);   // every option carries d.v: what the computer players think it is worth
 const skip = (label, v) => ({ label: label || 'No, thank you', h: 'noop', d: { v: v || 0.05 } });
-const rivals = s => { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s) o.push(i); return o; };
+const rivals = s => { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s) o.push(i); if (gs().x.spider && !gs().x.spider.done) o.push('G'); return o; };   // the spider, not the bear
 const worth = id => 0.4 + CARD(id).pts * 0.6 + (CARD(id).color === 'green' ? 0.5 : 0);
 const bonus = (o, e, n) => { if (n) { o.bonus += n; o.det.push({ card: e.id, bonus: n }); } };
 const entry = (co, id) => co === 'G' ? null : X.ent(P(co), id);
@@ -10866,13 +10874,14 @@ H.smCallGo = d => { const p = P(d.seat); for (const id of [d.a, d.id]) { p.hand.
 // ---------- the old schemer ----------
 HB.BOX.schemers = {
   score(s, o) {
-    for (const e of mine(s, 'sm_ruler')) bonus(o, e, Math.max(0, ...rivals(s).concat(gs().grim ? ['G'] : []).map(r => gs().bev.concat(gs().sev).filter(x => x.o === r).length)));
+    for (const e of mine(s, 'sm_ruler')) bonus(o, e, Math.max(0, ...rivals(s).concat(gs().grim && !rivals(s).includes('G') ? ['G'] : []).map(r => gs().bev.concat(gs().sev).filter(x => x.o === r).length)));
   },
 };
-const loot = s => { const out = []; for (const o of rivals(s)) for (const e of P(o).city) { const c = CARD(e.id); if (c.color === 'green' && !X.stuck(e) && e.pair == null && key(e.id) !== 'sm_rowdy' && X.placeable(s, e.id, null)) out.push({ o, id: e.id }); } return out; };
+const loot = s => { const out = []; for (const o of rivals(s)) for (const e of X.cityEntries(o)) { const c = CARD(e.id); if (c.color === 'green' && !X.stuck(e) && e.pair == null && key(e.id) !== 'sm_rowdy' && X.placeable(s, e.id, null)) out.push({ o, id: e.id }); } return out; };
 X.PROD.sm_rowdy = (s, co, eid) => { const e = entry(co, eid); if (!e) return; if (e.moved) X.now('smDrop', { seat: co, n: 2 }); else if (!e.tried) { e.tried = 1; X.now('smRowdy', { seat: s, id: eid }); } };
-H.smRowdy = d => { const l = loot(d.seat); if (l.length) ask(d.seat, 'smloot', 'Take which green card?', l.map(x => ({ label: cn(x.id) + ' of ' + P(x.o).name, card: x.id, h: 'smSteal', d: { seat: d.seat, o: x.o, card: x.id, id: d.id, v: worth(x.id) } }))); };
+H.smRowdy = d => { const l = loot(d.seat); if (l.length) ask(d.seat, 'smloot', 'Take which green card?', l.map(x => ({ label: cn(x.id) + ' of ' + X.pn(x.o), card: x.id, h: 'smSteal', d: { seat: d.seat, o: x.o, card: x.id, id: d.id, v: worth(x.id) } }))); };
 H.smSteal = d => {
+  if (d.o === 'G') { const c = gs().grim.city; c.splice(c.indexOf(d.card), 1); X.placeInCity(d.seat, d.card); X.removeFromCity(d.seat, d.id); X.use('sm:steal'); X.lg(P(d.seat).name + ' takes ' + cn(d.card) + ' from ' + X.pn('G') + ' and leaves ' + cn(d.id) + ' behind.'); HB.BOX.spider.robbed(d.id); X.now('onPlay', { seat: d.seat, id: d.card }); return; }
   const old = X.ent(P(d.o), d.card), keep = { tok: old.tok, stock: old.stock };
   X.removeFromCity(d.o, d.card); Object.assign(X.placeInCity(d.seat, d.card), keep);
   X.removeFromCity(d.seat, d.id); X.placeInCity(d.o, d.id).moved = true;
@@ -10881,7 +10890,7 @@ H.smSteal = d => {
 };
 H.smDrop = d => { const p = P(d.seat); if (d.n <= 0 || !p.hand.length) return; ask(d.seat, 'smdrop', 'The Schemer: discard ' + d.n + (d.n === 1 ? ' card' : ' cards'), p.hand.map(id => ({ label: 'Discard ' + cn(id), card: id, h: 'smDropOne', d: { seat: d.seat, n: d.n, id, v: 3 - worth(id) } }))); };
 H.smDropOne = d => { const p = P(d.seat); p.hand.splice(p.hand.indexOf(d.id), 1); gs().discard.push(d.id); X.now('smDrop', { seat: d.seat, n: d.n - 1 }); };
-X.ONPLAY.sm_robber = s => { const l = rivals(s).filter(o => !P(o).passed); if (l.length) ask(s, 'smswap', 'Swap hands with whom?', l.map(o => ({ label: P(o).name + ' (' + P(o).hand.length + ' cards)', h: 'smTrim', d: { seat: s, o, v: P(o).hand.length - P(s).hand.length } }))); };
+X.ONPLAY.sm_robber = s => { const l = rivals(s).filter(o => o === 'G' || !P(o).passed), n = o => o === 'G' ? gs().x.spider.hand.length : P(o).hand.length; if (l.length) ask(s, 'smswap', 'Swap hands with whom?', l.map(o => ({ label: X.pn(o) + ' (' + n(o) + ' cards)', h: o === 'G' ? 'spSwap' : 'smTrim', d: { seat: s, o, v: n(o) - P(s).hand.length } }))); };
 // a hand bigger than your limit is first cut down by its owner
 H.smTrim = d => { for (const [a, b] of [[d.o, d.seat], [d.seat, d.o]]) { const n = P(a).hand.length - X.lim(b); if (n > 0) X.now('smDrop', { seat: a, n }); } X.now('smSwap', d); };
 H.smSwap = d => { const a = P(d.seat), b = P(d.o), h = a.hand; a.hand = b.hand; b.hand = h; X.use('sm:swap'); X.lg(a.name + ' swaps hands with ' + b.name + '.'); };
@@ -10976,7 +10985,7 @@ H.jOrder = () => {
   const G = gs(), np = G.np, wings = who('wings'), web = who('weaver'), pig = who('plough');
   if (pig >= 0) {   // every allotment leaves the deck, the meadow and the hands
     const out = []; const plot = i => isPlot(i) && !HB.cardOf(i).leg, pull = a => a.filter(i => plot(i) ? (out.push(i), false) : true);
-    G.deck = pull(G.deck); for (const p of G.players) p.hand = pull(p.hand); G.meadow = G.meadow.map(i => i >= 0 && plot(i) ? (out.push(i), -1) : i); X.refill(); S().stack = X.shuffle(out.sort((a, b) => a - b));
+    G.deck = pull(G.deck); for (const p of G.players) p.hand = pull(p.hand); if (G.x.spider) { const h = G.x.spider.hand = pull(G.x.spider.hand); if (!h.length) h.push(X.deckTake()); while (plot(h[0])) { out.push(h.pop()); h.push(X.deckTake()); }} G.meadow = G.meadow.map(i => i >= 0 && plot(i) ? (out.push(i), -1) : i); X.refill(); S().stack = X.shuffle(out.sort((a, b) => a - b));
   }
   // Wide Wings goes first, else the Web Weaver last; the hands follow the new order (with both, the first seat decides)
   const first = wings >= 0 ? wings : web >= 0 ? (web + 1) % np : G.cur;
@@ -11077,9 +11086,9 @@ H.mxVultEnd = () => { S().vult = []; };
 const toks = s => P(s).pts + P(s).city.reduce((n, e) => n + e.tok, 0);
 T.step = () => {
   const G = gs(), t = S(), n = G.discard.length;
-  t.pl.forEach((w, s) => { if (!mine(s, 'gold_panner')) return; const a = toks(s), d = a - (w.toks == null ? a : w.toks); w.toks = a; if (d > 0 && G.cur === s && G.phase !== 'over') { X.use('trail:fx:gold_panner'); X.now('mxPan', { seat: s, n: d }); } });
+  t.pl.forEach((w, s) => { if (!mine(s, 'gold_panner')) return; const a = toks(s), d = a - (w.toks == null ? a : w.toks); w.toks = a; if (d > 0 && G.cur === s && !(G.x.spider && G.x.spider.now) && G.phase !== 'over') { X.use('trail:fx:gold_panner'); X.now('mxPan', { seat: s, n: d }); } });
   const v = vulture();
-  if (v >= 0 && t.disc != null && n > t.disc && G.cur !== v) { if (!(t.vult || []).length) { const i = G.ag.findIndex(a => a.h === 'endTurn'); G.ag.splice(i < 0 ? G.ag.length : i, 0, { h: 'mxVulture', d: { seat: v } }); } t.vult = (t.vult || []).concat(G.discard.slice(t.disc)); }
+  if (v >= 0 && t.disc != null && n > t.disc && (G.x.spider ? G.x.spider.now && !G.players[v].passed : G.cur !== v)) { if (!(t.vult || []).length) { const i = G.ag.findIndex(a => a.h === 'endTurn'); G.ag.splice(i < 0 ? G.ag.length : i, 0, { h: 'mxVulture', d: { seat: v } }); } t.vult = (t.vult || []).concat(G.discard.slice(t.disc)); }
   t.disc = v >= 0 ? n : null;
 };
 H.mxPan = d => X.now('dLoop', { seat: d.seat, max: d.n, min: 0, count: 0, then: { h: 'mxPanDraw', d: { seat: d.seat, n: d.n } }, title: 'Stream Panner: discard up to ' + d.n + ', then draw ' + d.n });
@@ -11115,6 +11124,7 @@ Object.assign(HB.BOXQ, { txloft: (W, s, o) => o.card === undefined ? 0 : def(o.c
 // Rules of the spider rival (data-spider.js), solo only. She is the solo opponent 'G' (G.grim holds her city and tokens); the rest of her lies in G.x.spider:
 // { lv, mood, plan, plots, season, slot (meadow space she sits on, -1 = at home), wk (workers at home), at [her placed workers], hand, deck, played, card (last turn card), lair [kept cards],
 //   sevd (special event taken this season), jr [road points], done, did / last [what she did, in words], plot [plots in force], pd {once, sea}, webs {spot: n}, down [my cards turned over], downN, held [my stuck hand cards], grab, lent }
+// with other boxes too: frog (her frog is at home), keep / kept [keepsakes unseen / played], stall [order of the market stalls], maps, finds [trail], gone [legends out of the game], now (it is her turn)
 (function (g) {
 'use strict';
 const HB = g.HB || require('./engine.js'), Q = HB.SPIDER, X = HB._, H = X.H, D = HB.DATA, RES = HB.RES, { gs } = HB.BOXKIT;
@@ -11124,7 +11134,9 @@ const goods = () => X.rsum(me().res), act = i => Q.acts[i], find = (l, k) => l.f
 const plot = k => S().plot.includes(k), plan = k => S().plan === k, mood = k => S().mood === k && S().slot >= 0;
 const say = t => { S().did.push(t[0].toUpperCase() + t.slice(1)); X.lg(Q.short + ': ' + t + '.'); };
 const pts = (n, why) => { if (n > 0) { R().pts += n; say((why ? why + ': ' : '') + 'takes ' + n + (n === 1 ? ' token' : ' tokens')); } };
-const OPEN = ['lantern_rest', 'dovecote_depot'], isOpen = id => OPEN.includes(key(id)), CAP = id => ['mossgrave_glade', 'quietstone_cloister'].includes(key(id)) ? 2 : 1;
+const OPEN = ['lantern_rest', 'dovecote_depot'], isOpen = id => OPEN.includes(key(id)) || !!def(id).open || key(id) === 'river_crossing', CAP = id => ['mossgrave_glade', 'quietstone_cloister', 'mist_barrow'].includes(key(id)) ? 2 : 1;
+const box = b => gs().x[b], tollOf = id => def(id).toll || 1, isTansy = id => def(id).box === 'mist' && !def(id).leg && !def(id).farm;   // founder cards never stand in her city before her year ends
+const toss = id => { if (def(id).leg) S().gone.push(id); else gs().discard.push(id); };   // a legend she discards leaves the game
 const count = c => R().city.filter(id => def(id).color === c).length;
 const COL = { production: 'green', destination: 'red', governance: 'blue', prosperity: 'purple', traveler: 'tan' };
 
@@ -11178,7 +11190,9 @@ H.spLess = d => { const o = d.num > 0 ? payOpts(d.only, 'spLessGo', d) : []; if 
 H.spLessGo = d => { paid(d); X.now('spLess', { num: d.h === 'spMirror' || d.h === 'spStrings' ? me().hand.length : d.num - 1, only: d.only, t: d.t, h: d.h }); };
 
 // ---------- her cards ----------
-const full = () => R().city.filter(id => !(plan('inns') && isOpen(id))).length >= HB.CITY;
+const full = () => R().city.filter(id => !def(id).leg && !(plan('inns') && isOpen(id))).length >= HB.CITY;
+const loot = () => { const l = me().city.filter(e => def(e.id).color === 'green' && !X.stuck(e) && e.pair == null), m = Math.max(...l.map(e => def(e.id).pts)); return l.filter(e => def(e.id).pts === m).map(e => e.id); };
+const room = id => !full() || (plan('inns') && isOpen(id)) || !!def(id).leg || isTansy(id) || (key(id) === 'sm_rowdy' && loot().length > 0);
 const foolOK = () => !S().done && !full() && !R().city.some(id => key(id) === 'mudpie_jester');
 function toCity(id, force) {
   if (id < 0) return;
@@ -11186,27 +11200,50 @@ function toCity(id, force) {
     if (HB.cityCount(gs(), 0) < HB.CITY && !me().city.some(e => key(e.id) === 'mudpie_jester')) { X.placeInCity(0, id); say('plants ' + cn(id) + ' in your city'); } else { gs().discard.push(id); say('discards ' + cn(id)); }
     return;
   }
-  if (!force && full() && !(plan('inns') && isOpen(id))) { S().lair.push(id); say('keeps ' + cn(id) + ' for later'); return; }
+  if (isTansy(id) || (!force && !room(id))) { S().lair.push(id); say('keeps ' + cn(id) + ' for later'); return; }
+  if (key(id) === 'sm_rowdy') { const l = loot(); if (l.length) { S().rowdy = id; say('plays ' + cn(id)); ask('spcard', 'The Schemer: she takes which green card?', l.map(c => ({ label: 'Give up ' + cn(c), card: c, h: 'spRowdy', d: { id, c, v: 0 } }))); return; } }
+  if (key(id) === 'sm_robber' && !me().passed) X.now('spSwap', {});
   R().city.push(id); say('plays ' + cn(id)); X.use('spider:city');
+  if (box('railway') && def(id).color === 'green' && box('railway').pl[0].pow === 'snail' && !me().passed) X.now('rlSnail', { seat: 0, from: 'G', id });
 }
+H.spRowdy = d => { const p = me(); delete S().rowdy; S().now = false; X.removeFromCity(0, d.c); R().city.push(d.c); say('takes your ' + cn(d.c)); X.use('spider:rowdy'); if (HB.cityCount(gs(), 0) >= HB.CITY) { gs().discard.push(d.id); return; } X.placeInCity(0, d.id).moved = true; X.now('smDrop', { seat: 0, n: 2 }); };
+// hands change owners: hers is cut to 8 at random first, and her legends stay hers
+H.spSwap = () => { const s = S(), p = me(); X.shuffle(s.hand); while (s.hand.length > 8) toss(s.hand.pop()); const legs = s.hand.filter(id => def(id).leg), mine = p.hand; p.hand = s.hand.filter(id => !def(id).leg); s.hand = X.shuffle(mine.concat(legs)); X.use('spider:swap'); say('swaps hands with you'); };
 const toHand = l => { S().hand.push(...l.filter(c => c >= 0)); X.shuffle(S().hand); };
 const deal = n => { const a = []; for (let i = 0; i < n; i++) { const c = X.deckTake(); if (c >= 0) a.push(c); } return a; };
-const drawOne = () => { toHand(deal(1)); say('draws a card'); return true; };
-const dropOne = gain => { const c = S().hand.pop(); if (c == null) return false; gs().discard.push(c); say('discards ' + cn(c)); if (gain) pts(gain); return true; };
+const eagle = () => { if (box('trail')) X.now('mtEagle', {}); };   // my Great Eagle hears her draw
+const drawOne = () => { toHand(deal(1)); say('draws a card'); eagle(); return true; };
+const dropOne = gain => { const c = S().hand.pop(); if (c == null) return false; toss(c); say('discards ' + cn(c)); if (gain) pts(gain); return true; };
 const adj = (slot, straight) => { const o = []; for (let i = 0; i < 8; i++) { const r = Math.abs((i >> 2) - (slot >> 2)), c = Math.abs((i & 3) - (slot & 3)); if (i !== slot && r <= 1 && c <= 1 && (!straight || r + c === 1)) o.push(i); } return o; };
 const near = i => S().slot >= 0 && !!S().mood && adj(S().slot).includes(i);
 const clear = l => { for (const i of l) if (gs().meadow[i] >= 0) { gs().discard.push(gs().meadow[i]); gs().meadow[i] = -1; } X.refill(); };
+const marked = id => { if (box('jubilee')) HB.BOX.jubilee.starts({ id }); };   // Sharp Whiskers: she plays the marked card
+// station box: a die of 12. 9-11 = the station cards from top to bottom, 12 = the one worth the most. slot 8-10 = she sits at the station
+const stIs = r => { const st = box('railway').st; if (r < 11) return r - 8; const m = Math.max(...st.filter(c => c >= 0).map(c => def(c).pts)); return st.findIndex(c => c >= 0 && def(c).pts === m); };
+const fillSt = () => HB.BOX.railway.afterTake();
+// she keeps the better of the two guests on show, the other one leaves
+const guest = cw => { const q = box('railway'), G0 = HB.RAILWAY.guests, t = [0, 1].map(i => HB.BOX.railway.top(i)), v = t.map(k => k < 0 ? -1 : G0[k].pts), i = v[0] === v[1] ? (cw ? 0 : 1) : v[0] > v[1] ? 0 : 1; if (t[i] < 0) return; q.gp[i].pop(); S().guests.push(t[i]); if (t[1 - i] >= 0) q.gd.push(q.gp[1 - i].pop()); X.use('spider:guest'); say('takes the guest ' + G0[t[i]].name); };
+function fromStation(r) {
+  const q = box('railway'), i = stIs(r), c = i >= 0 ? q.st[i] : -1; if (S().slot === 8 + i || c < 0) { toCity(X.deckTake()); return; }
+  q.st[i] = -1; X.use('spider:station'); toCity(c); pts(S().lv, 'Station'); q.st = q.st.map(x => { if (x >= 0) gs().discard.push(x); return -1; }); fillSt();
+}
 function fromMeadow() {
-  const G = gs(), r = X.rnd(8), sat = r === S().slot, id = sat ? X.deckTake() : G.meadow[r];
+  const G = gs(), r = X.rnd(box('railway') ? 12 : 8); if (r > 7) { fromStation(r); return; }
+  const sat = r === S().slot, id = sat ? X.deckTake() : G.meadow[r];
   if (!sat && id < 0) { toCity(X.deckTake()); return; }
   if (!sat) G.meadow[r] = -1;
+  if (!sat) marked(id);
   toCity(id); if (!sat) X.refill();
   if (!sat && mood('vain') && near(r)) pts(S().lv, 'Vain');
 }
-function enter() {
+function enter(cw) {
   const s = S(), G = gs(); if (s.slot >= 0) return false;
-  const r = X.rnd(8), id = G.meadow[r]; G.meadow[r] = -1; s.slot = r; X.use('spider:enter');
-  if (id >= 0) { if (full() && !(plan('inns') && isOpen(id))) { G.discard.push(id); say('clears ' + cn(id)); } else toCity(id); }
+  let r = X.rnd(box('railway') ? 12 : 8);
+  if (r > 7) { const q = box('railway'), i = stIs(r), c = q.st[i]; q.st[i] = -1; s.slot = 8 + i; X.use('spider:sitstation'); if (c >= 0) { if (room(c)) toCity(c); else { toss(c); say('clears ' + cn(c)); } } say('sits down at the station'); guest(cw); return true; }
+  while (box('jubilee') && box('jubilee').mark >= 0 && G.meadow[r] === box('jubilee').mark) r = X.rnd(8);   // she never sits down on the marked card
+  const id = G.meadow[r]; G.meadow[r] = -1; s.slot = r; X.use('spider:enter');
+  if (id >= 0) { if (!room(id)) { G.discard.push(id); say('clears ' + cn(id)); } else toCity(id); }
+  if (box('railway')) { const l = G.meadow.filter(c => c >= 0 && def(c).box === 'railway'); if (l.length) { G.meadow = G.meadow.map(c => l.includes(c) ? -1 : c); toHand(l); say('takes ' + l.map(cn).join(', ') + ' into her hand'); X.refill(); } }
   say('sits down on meadow space ' + (r + 1)); X.now('spEnter', {}); return true;
 }
 const doMeadow = then => { if (full()) return false; fromMeadow(); then(); return true; };
@@ -11214,7 +11251,7 @@ const doMeadow = then => { if (full()) return false; fromMeadow(); then(); retur
 // ---------- one place of a turn card ----------
 function visit(c, cw) {
   const s = S(), G = gs(); if (!hasW()) return false;
-  if (c === 'hv3') { if (web('haven').stay) return false; put({ k: 'haven' }); say('visits the ' + D.haven.name); pts(3); return true; }
+  if (c === 'hv3') { if (box('jubilee')) { put({ k: 'market' }); stall(cw); pts(3); return true; } if (web('haven').stay) return false; put({ k: 'haven' }); say('visits the ' + D.haven.name); pts(3); return true; }
   const go = (k, want, n, id, ok) => {   // the named place, else the next free one round the board
     const at = id(want); if (taken(k, at) || web(k, at).stay) X.now('spTease', {});
     const j = cyc(n, want, cw, x => !taken(k, id(x)) && !web(k, id(x)).stay && (!ok || ok(x))); if (j < 0) return false;
@@ -11222,11 +11259,15 @@ function visit(c, cw) {
   };
   let j;
   if (/^f\d/.test(c)) { j = go('forest', +c[1], G.forest.length, x => x); if (j === false) return false; say('visits ' + D.forest[G.forest[j]].name); X.use('spider:forest'); return true; }
+  if (box('railway') && ['twig', 'resin', 'pebble', 'berry'].includes(c)) return false;   // with the station box she stays off the basic places
   if (D && { twig: 1, resin: 1, pebble: 1, berry: 1 }[c]) { j = go('basic', ['twig', 'resin', 'pebble', 'berry'].indexOf(c), 4, x => BO[x]); if (j === false) return false; say('visits ' + D.basic[j].name); return true; }
   if (/^j\d/.test(c)) { j = go('journey', +c[1] - 3, 3, x => JO[x]); if (j === false) return false; s.jr.push(D.journey[j].points); say('takes the Long Road for ' + D.journey[j].points + ' points'); X.use('spider:road'); return true; }
   if (c === 'own') {
     if (plot('nests')) return false;
-    const id = R().city.find(x => def(x).color === 'red' && !isOpen(x) && destN(x) < CAP(x)); if (id == null) return false;
+    const boat = HB.cityCount(gs(), 0) < HB.CITY ? R().city.find(x => key(x) === 'river_sloop' && !destN(x)) : null;   // a sloop goes to my city, her worker on it
+    if (boat != null) { put({ k: 'dest', o: 0, c: boat }); R().city.splice(R().city.indexOf(boat), 1); X.placeInCity(0, boat); say('sails her ' + cn(boat) + ' to your city'); pts(2); X.use('spider:sail'); return true; }
+    const id = R().city.find(x => def(x).color === 'red' && key(x) !== 'river_sloop' && !isOpen(x) && destN(x) < CAP(x));
+    if (id == null) { const f = (s.finds || []).find(k => ['mine', 'gear'].includes(FD(k).kind) && !s.at.some(l => l.f === FD(k).key)); if (f == null) return false; put({ k: 'tfind', o: 'G', f: FD(f).key }); say('visits her own ' + FD(f).name); pts(2); X.use('spider:ownfind'); return true; }
     put({ k: 'dest', o: 'G', c: id }); say('visits her own ' + cn(id)); pts(2); X.use('spider:own'); return true;
   }
   if (c === 'open') {
@@ -11234,19 +11275,47 @@ function visit(c, cw) {
     const mine = me().city.filter(e => isOpen(e.id) && !destN(e.id)).map(e => e.id);
     if (mine.length > 1) { ask('spcard', 'Which card of yours does she visit?', mine.map(id => ({ label: 'Visit ' + cn(id), card: id, h: 'spOpen', d: { id, v: 0 } }))); return true; }
     if (mine.length) { H.spOpen({ id: mine[0] }); return true; }
-    const id = R().city.find(x => isOpen(x) && !destN(x)); if (id == null) return false;
-    put({ k: 'dest', o: 'G', c: id }); say('visits her own ' + cn(id)); pts(plan('inns') ? s.lv : 1); X.use('spider:open'); return true;
+    const fo = box('trail') && box('trail').pl[0].got.find(e => FD(e.k).kind === 'open'); if (fo) { put({ k: 'tfind', o: 0, f: FD(fo.k).key }); me().pts++; say('visits your ' + FD(fo.k).name + ' and pays you 1 token'); X.use('spider:find'); return true; }
+    const id = R().city.find(x => isOpen(x) && !destN(x));
+    if (id == null) { const f = (s.finds || []).find(k => FD(k).kind === 'open'); if (f == null) return false; put({ k: 'tfind', o: 'G', f: FD(f).key }); say('visits her own ' + FD(f).name); pts(1); return true; }
+    put({ k: 'dest', o: 'G', c: id }); say('visits her own ' + cn(id)); pts(plan('inns') ? s.lv : tollOf(id)); X.use('spider:open'); return true;
   }
+  if (c === 'basic' && box('river')) { const w = work(cw, true), k = keepsake(); return w || k; }   // the great works lie on the basic events
   if (c === 'basic') { j = bestBasic(cw); if (j < 0) return false; put({ k: 'event', e: 'b', i: j }); claimB(j); return true; }
   if (c === 'special') { if (s.sevd) return false; j = bestSpecial(cw); if (j < 0) return false; s.sevd = true; put({ k: 'event', e: 's', i: j }); claimS(j); return true; }
   return false;
 }
-H.spOpen = d => { put({ k: 'dest', o: 0, c: d.id }); X.use('spider:open'); say('visits your ' + cn(d.id)); if (plan('inns')) pts(S().lv); else { me().pts++; say('pays you 1 token'); } };
+H.spOpen = d => { put({ k: 'dest', o: 0, c: d.id }); X.use('spider:open'); say('visits your ' + cn(d.id)); if (plan('inns')) pts(S().lv); else { const n = tollOf(d.id); me().pts += n; say('pays you ' + n + (n === 1 ? ' token' : ' tokens')); } };
+// ---------- her part in the other boxes ----------
+const FD = k => HB.TRAIL.finds[k];
+// river: her frog goes to the hidden card her city fits best (2 pearls), when all are open to the best open one (1)
+function frog(cw) {
+  const s = S(); if (!s.frog) return false;
+  const w = box('river'), Z = HB.RIVER.spots, hid = w.spot.some(x => !x.up), ok = i => (hid ? !w.spot[i].up : w.pl[0].frog !== i), gap = i => Math.max(0, Z[i].n - count(Z[i].color));
+  const m = Math.min(...Z.map((_, i) => i).filter(ok).map(gap)), i = first(Z.length, cw, x => ok(x) && gap(x) === m);
+  w.rp += hid ? 2 : 1; w.spot[i].up = true; w.rv = i; s.frog = false; X.use('spider:frog'); say('sends her frog to the ' + HB.RIVER.dests[w.spot[i].k].name + ' and takes ' + (hid ? '2 pearls' : '1 pearl')); return true;
+}
+const keepsake = () => { const s = S(), w = box('river'); if (!w || w.rp < 1 || !s.keep.length) return false; w.rp--; const k = s.keep.pop(); s.kept.push(k); X.use('spider:keep'); say('plays the keepsake ' + (HB.RIVER.keeps[k] || { name: '' }).name); return true; };
+function work(cw, worker) {
+  const w = box('river'), L = HB.RIVER.works, ok = i => w.gw[i] === -1 && L[i].pearl <= w.rp, m = Math.max(0, ...L.map((q, i) => ok(i) ? q.pearl : 0)), i = first(L.length, cw, x => ok(x) && L[x].pearl === m); if (i < 0) return false;
+  if (worker) put({ k: 'gwork', i }); w.rp -= m; w.gw[i] = 'G'; X.use('spider:work'); say('builds the ' + L[i].name + ' for ' + m + ' pearls'); return true;
+}
+// jubilee: she moves one stall. Clockwise: the stalls to take from left to right, then the stalls to trade; the other arrow the other way round
+const stall = cw => { const j = box('jubilee'), o = S().stall, at = x => [o[x % 4], x < 4 ? 0 : 1], x = first(8, cw, y => j.side[at(y)[0]] === at(y)[1]), [t, side] = at(x); j.side[t] = 1 - side; X.use('spider:market'); say('moves the ' + HB.JUBILEE.tokens[t].name + ' at the market'); };
+// trail: before she prepares she takes a map and the first find with a place or points
+function explore(cw) {
+  const s = S(), t = box('trail'), a = s.season, m = t.maps[a], i = first(m.length, cw, () => true); if (i >= 0) { const k = m.splice(i, 1)[0]; s.maps.push(k); say('takes the map ' + HB.TRAIL.maps[k].name); }
+  const row = t.deck[a].splice(0, 3), j = first(row.length, cw, x => FD(row[x]).pts || ['mine', 'open'].includes(FD(row[x]).kind) || FD(row[x]).key === 'grey_hideaway');
+  if (j >= 0) { const k = row.splice(j, 1)[0]; s.finds.push(k); X.use('spider:findtake'); say('finds ' + FD(k).name); } t.deck[a].push(...row);
+}
 const tier = (n, cw, open, tests) => { for (const t of tests) { const j = first(n, cw, i => open(i) && t(i)); if (j >= 0) return j; } return -1; };
-const fits = (e, n) => { const need = D.basicEvents[e.k].need; let ok = true, got = 0; for (const c in need) { const h = count(COL[c]); if (h < need[c]) ok = false; got += Math.min(h, need[c]); } return n ? got >= n : ok; };
+const fits = (e, n) => { const need = D.basicEvents[e.k].need, all = D.basicEvents[e.k].count; if (all) return R().city.length >= (n || all); let ok = true, got = 0; for (const c in need) { const h = count(COL[c]); if (h < need[c]) ok = false; got += Math.min(h, need[c]); } return n ? got >= n : ok; };
 const bestBasic = cw => tier(gs().bev.length, cw, i => gs().bev[i].o === -1, [i => fits(gs().bev[i]), i => fits(gs().bev[i], 2), () => true]);
-const reqN = e => (D.specialEvents[e.k].req || []).filter(k => R().city.some(id => key(id) === k)).length;
-const bestSpecial = cw => tier(gs().sev.length, cw, i => gs().sev[i].o === -1, [i => reqN(gs().sev[i]) >= 2, i => reqN(gs().sev[i]) >= 1, () => true]);
+// with the jubilee or the station box she needs 2 of the cards an event asks for, not 1
+const reqN = e => { const c = D.specialEvents[e.k], q = c.need; if (c.test) return Object.keys(c.test).reduce((n, k) => n + Math.min(c.test[k], k === 'cards' ? R().city.length : k === 'events' ? gs().bev.concat(gs().sev).filter(x => x.o === 'G').length : COL_ON.includes(k) ? count(k) : R().city.filter(id => def(id).kind === k).length), 0); if (q) return R().city.filter(id => { const y = def(id); return q.color ? y.color === q.color : y.kind === q.kind && !!y.unique === q.unique; }).length; return (c.req || []).filter(k => R().city.some(id => key(id) === k)).length; };
+const COL_ON = Object.values(COL);
+const allOf = e => { const c = D.specialEvents[e.k]; return c.test ? Object.values(c.test).reduce((a, b) => a + b, 0) : c.need ? c.need.n : Math.max(1, (c.req || []).length); };
+const bestSpecial = cw => tier(gs().sev.length, cw, i => gs().sev[i].o === -1, [i => reqN(gs().sev[i]) >= allOf(gs().sev[i]), i => reqN(gs().sev[i]) >= (box('jubilee') || box('railway') ? 2 : 1), () => true]);
 const claimB = i => { gs().bev[i].o = 'G'; delete S().webs['bev:' + i]; X.use('spider:basic'); say('claims ' + D.basicEvents[gs().bev[i].k].name); };
 const claimS = i => { gs().sev[i].o = 'G'; delete S().webs['sev:' + i]; X.use('spider:special'); say('claims ' + D.specialEvents[gs().sev[i].k].name); };
 const freeBasic = cw => { const j = first(gs().bev.length, cw, i => gs().bev[i].o === -1 && fits(gs().bev[i])); if (j >= 0) claimB(j); };
@@ -11254,34 +11323,41 @@ const freeBasic = cw => { const j = first(gs().bev.length, cw, i => gs().bev[i].
 // ---------- her turn ----------
 function doit(c, a) {
   switch (c) {
-    case 'enter': return enter();
+    case 'enter': return enter(a.cw);
     case 'md': return doMeadow(drawOne);
     case 'mx': return doMeadow(() => dropOne(1));
     case 'm': return doMeadow(() => { });
-    case 'h': { if (full() || !S().hand.length) return false; toCity(S().hand.pop()); return true; }
+    case 'h': { const l = S().hand; if (!l.length || !room(l[l.length - 1])) return false; toCity(l.pop()); return true; }
+    case 'frog': return frog(a.cw);
+    case 'keep': return keepsake();
     case 'draw': return drawOne();
     case 'x': return dropOne(1);
   }
   return visit(c, a.cw);
 }
 H.spTurn = () => {
-  const s = S(); if (s.done) return;
+  const s = S(); if (s.done) return; s.now = true; X.now('spBonus', {});
   if (!s.deck.length) { s.way = 3; X.now('spPrep', { cw: act(s.card).cw }); return; }   // the book says nothing here: webs can keep her last worker at home for ever, so an empty turn deck ends her season
   const i = s.deck.pop(), a = act(i), o = a.a[s.season]; s.played.push(i); s.card = i; s.way = 0; X.use('spider:act:' + a.key);
-  if ((a.w || a.n) && s.slot >= 0 && !hasW()) { s.way = 3; X.now('spPrep', { cw: a.cw }); return; }
+  if (a.w && !hasW() && frog(a.cw)) return;   // the frog is her last worker
+  if ((a.w || a.n) && s.slot >= 0 && !hasW() && !s.frog) { s.way = 3; X.now('spPrep', { cw: a.cw }); return; }
   if (doit(o[0], a)) return;
   s.way = 1; if (doit(o[1], a)) return;
   s.way = 2; X.use('spider:default');
-  if (a.d === 'hv') { if (hasW() && !web('haven').stay) { put({ k: 'haven' }); say('visits the ' + D.haven.name); } pts(s.lv); }
+  if (a.d === 'hv' && box('jubilee')) { if (hasW()) put({ k: 'market' }); stall(a.cw); pts(s.lv); }
+  else if (a.d === 'hv') { if (hasW() && !web('haven').stay) { put({ k: 'haven' }); say('visits the ' + D.haven.name); } pts(s.lv); }
+  else if (a.d === 'lv') pts(s.lv);
   else if (a.d === 'xl') { dropOne(0); pts(s.lv); } else if (a.d === 'draw') drawOne(); else say('waits');
 };
 H.spTease = () => { if (!plan('teased') || !S().lv) return; offer('Her place is taken: she takes ' + S().lv, [[1]], ['noop', {}], ['spPts', { n: S().lv, why: 'Teased' }], 0.9 * S().lv); };
 H.spPts = d => pts(d.n, d.why);
+H.spBonus = () => { const s = S(), a = act(s.card); if (box('railway') && a && a.b && s.way < 3 && !s.done) guest(a.cw); };   // a guest after the turn cards with that sign, not when she prepares
 // after my turn she takes hers; when I have passed she plays on alone to her end
 const oldEnd = H.endTurn;
 H.endTurn = d => { if (!on()) return oldEnd(d); gs().turn++; X.now('spTurn', {}); X.now('spAfter', d); };
 H.spAfter = d => {
-  const s = S(), p = me(); if (s.did.length) s.last = p.passed && s.run ? s.last.concat(s.did) : s.did; s.did = []; s.run = p.passed;
+  const s = S(), p = me(), jm = box('jubilee'); s.now = false; if (jm && jm.mark >= 0 && !gs().meadow.includes(jm.mark) && HB.JUBILEE.powers[(jm.pl[0] || {}).power || 0].key === 'whisker') X.now('jMark', { seat: 0 });   // the marked card left the meadow unplayed
+  if (s.did.length) s.last = p.passed && s.run ? s.last.concat(s.did) : s.did; s.did = []; s.run = p.passed;
   if (!p.passed) { gs().cur = 0; return; }
   if (s.done) { oldEnd(d); return; }
   X.now('spTurn', {}); X.now('spAfter', d);
@@ -11291,19 +11367,25 @@ H.spAfter = d => {
 const pickMeadow = () => { const r = RING.indexOf(X.rnd(8)); const i = RING[cyc(8, r, true, k => gs().meadow[RING[k]] >= 0)]; if (i == null) return -1; const c = gs().meadow[i]; gs().meadow[i] = -1; return c; };
 H.spPrep = d => {
   const s = S(), G = gs(), end = s.season === 3; X.use('spider:prep:' + (s.season + 1));
+  if (box('trail') && !end) explore(d.cw);
   if (mood('grabby')) { const l = adj(s.slot, true).map(i => G.meadow[i]).filter(c => c >= 0); G.meadow = G.meadow.map(c => l.includes(c) ? -1 : c); s.lair.push(...l); if (l.length) say('keeps ' + l.map(cn).join(', ')); X.refill(); }
-  s.slot = -1; s.at = s.at.filter(l => l.mine); s.sevd = false;
+  if (s.slot > 7) { s.slot = -1; fillSt(); }
+  s.slot = -1; s.at = s.at.filter(l => l.mine); s.sevd = false; if (box('river')) box('river').rv = null;
   if (end) {
     say('ends her year'); s.wk = 8;
+    if (box('river')) work(d.cw, false);
     for (const id of s.lair) { if (key(id) === 'mudpie_jester') G.discard.push(id); else R().city.push(id); }
     if (s.lair.length) say('adds ' + s.lair.length + ' kept cards to her city'); s.lair = [];
     freeBasic(d.cw); X.refill(); s.done = true; return;
   }
-  s.season++; s.wk = [2, 3, 5, 8][s.season]; say('prepares for ' + HB.SEASONS[s.season]);
+  s.season++; s.wk = [2, 3, 5, 8][s.season]; if (box('river')) { s.wk--; s.frog = true; }   // the frog takes the place of the spring spiderling
+  say('prepares for ' + HB.SEASONS[s.season]);
   freeBasic(d.cw);
-  s.deck = X.shuffle(s.deck.concat(s.played, Q.acts.map((a, i) => i).filter(i => act(i).s === s.season && !act(i).river))); s.played = [];
+  s.deck = X.shuffle(s.deck.concat(s.played, Q.acts.map((a, i) => i).filter(i => act(i).s === s.season && (!act(i).river || box('river'))))); s.played = [];
+  const lb = s.season > 1 && HB.LEGBOX.find(b => box(b)), sp = lb && box(lb).spare, li = sp ? sp.map((id, i) => i).filter(i => def(sp[i]).leg) : [];
+  if (li.length) { toHand(sp.splice(li[X.rnd(li.length)], 1)); X.use('spider:legend'); }   // a legend joins her hand in summer and in autumn
   if (s.season === 2) toHand([pickMeadow(), pickMeadow()]);
-  else { toHand(deal(2)); for (let k = s.season === 1 ? 1 : 2; k > 0; k--) { const c = pickMeadow(); if (c >= 0) G.discard.push(c); } }
+  else { toHand(deal(2)); eagle(); for (let k = s.season === 1 ? 1 : 2; k > 0; k--) { const c = pickMeadow(); if (c >= 0) G.discard.push(c); } }
   X.refill();
   if (s.plots || plan('double')) X.now('spPlot', {});
 };
@@ -11465,25 +11547,32 @@ wrap('place', (d, old) => {
 
 let OPT = null;
 HB.BOX.spider = {
-  foolOK, web, near, adj,
+  foolOK, web, near, adj, takes: () => !S().done && !full(),
   setup() {
     const G = gs(), o = OPT || {}, s = G.x.spider, lv = Math.max(0, Math.min(4, o.lv == null ? 1 : +o.lv)), has = (l, k) => l.some(x => x.key === k) ? k : null;
-    Object.assign(s, { lv, mood: has(Q.moods, o.mood), plan: has(Q.plans, o.plan), plots: !!o.plots, season: 0, slot: -1, wk: 2, at: [], hand: [], deck: [], played: [], card: -1, way: 0, lair: [], sevd: false, jr: [], done: false, did: [], last: [], run: false, plot: [], webs: {}, down: [], downN: 0, held: [], grab: 0, lent: 0 });
+    Object.assign(s, { lv, mood: has(Q.moods, o.mood), plan: has(Q.plans, o.plan), plots: !!o.plots, season: 0, slot: -1, wk: 2, at: [], hand: [], deck: [], played: [], card: -1, way: 0, lair: [], sevd: false, jr: [], done: false, did: [], last: [], run: false, plot: [], webs: {}, down: [], downN: 0, held: [], grab: 0, lent: 0, frog: false, keep: [], kept: [], stall: [], maps: [], finds: [], gone: [], guests: [], now: false });
+    if (G.x.river) { const mine = G.x.river.pl[0].keep; s.keep = X.shuffle(HB.RIVER.keeps.map((k, i) => i).filter(i => !HB.RIVER.keeps[i].nosolo && !mine.includes(i))).slice(0, 2); }
     if (s.plan === 'swarm' && !lv) s.plan = null; if (s.plan) s.plots = false;   // plans and plots never together
     if (s.plan === 'whim' && !s.mood) s.mood = Q.moods[X.rnd(8)].key;
     if (s.plan === 'swarm') s.webs.haven = 1;
     Object.assign(G.grim, { bi: -1, fi: -1, ji: -1, mb: [] });
     const gone = D.specialEvents.findIndex(e => e.key === 'sev_grand_hollow_games'), at = G.sev.find(e => e.k === gone);
     if (at) { const l = D.specialEvents.map((e, i) => i).filter(i => i !== gone && X.inBox(D.specialEvents[i]) && !G.sev.some(e => e.k === i)); at.k = l[X.rnd(l.length)]; }
+    if (G.x.jubilee) {   // the stalls lie in a chance order, all to trade; 1 event of the jubilee at each end of the special ones; the five colours in the middle
+      s.stall = X.shuffle([0, 1, 2, 3]); G.x.jubilee.side = [1, 1, 1, 1]; const F = f => X.shuffle(D.specialEvents.map((e, i) => i).filter(i => i !== gone && f(D.specialEvents[i]))), J = F(e => e.x === 'jubilee'), B = F(e => G.x.railway ? e.x === 'railway' : !e.x), V = G.x.river ? F(e => e.x === 'river') : B;
+      [J[0], V.pop(), B.pop(), J[1]].forEach((k, i) => { G.sev[i].k = k; }); const f = G.bev.findIndex(e => D.basicEvents[e.k].x === 'jubilee'); if (f >= 0) G.bev.splice(2, 0, G.bev.splice(f, 1)[0]);
+    }
+    else if (G.x.railway) X.shuffle(D.specialEvents.map((e, i) => i).filter(i => D.specialEvents[i].x === 'railway')).slice(0, 4).forEach((k, i) => { G.sev[i].k = k; });   // events of the station box only
     s.hand = deal(1);
     const win = Q.acts.map((a, i) => i).filter(i => act(i).s === 0), two = X.shuffle(win.filter(i => act(i).w)).slice(0, 2);
     s.deck = X.shuffle(win.filter(i => !two.includes(i))).concat([two[0]]);   // the last one is on top; the other one leaves the game
     const pd = X.shuffle(Q.plots.map(p => p.key)); s.pd = s.plan === 'double' ? { once: pd.filter(k => find(Q.plots, k).once), sea: pd.filter(k => !find(Q.plots, k).once) } : { once: [], sea: pd };
     G.log = []; G.logN = 0; X.lg('A solo game against ' + Q.name + ' (' + Q.levels[lv].name + ') begins. She goes first.');
-    X.later('spTurn', {}); X.later('spAfter', { seat: 0 });
+    X.later('spStart', {});
   },
   given(id) { toHand([id]); pts(1, 'Your gift'); },
-  givenRes(n) { if (n > 0) { toHand(deal(n)); say('draws ' + n + ' for your goods'); } },
+  givenRes(n) { if (n > 0) { toHand(deal(n)); say('draws ' + n + ' for your goods'); eagle(); } },
+  robbed(id) { R().city.push(id); for (let i = 0; i < 2; i++) dropOne(1); },   // my Schemer the Rowdy: he stays with her and she drops 2 cards
   fit(where, c) { let k = 0; while (c >= 0 && on() && k++ < 60 && def(c).color === (where === 'hand' ? plot('whisper') && 'blue' : plot('rumours') && 'tan')) { gs().discard.push(c); c = X.deckTake(); } return c; },
   shut(i) { if (!on() || !near(i)) return false; const p = me(), c = gs().meadow[i]; return S().mood === 'vain' || (S().mood === 'greedy' && p.pts < 1) || (S().mood === 'contrary' && c >= 0 && !p.hand.some(id => def(id).color === def(c).color)); },
   evPay(k, i) { return !on() || canPay(web(k === 'b' ? 'bev' : 'sev', i).n); },
@@ -11498,7 +11587,10 @@ HB.BOX.spider = {
     const l = a.out.filter(o => { const f = fee(a.id, a.from, o.how, o.via), left = goods() - (o.how === 'occupy' ? 0 : ['pay', 'gavel_marten'].includes(o.how) ? c : Math.max(0, c - 3)); return h >= f.cards && left + h - f.cards >= f.n; });
     a.out.length = 0; a.out.push(...l);
   },
-  locs(a) { if (!on()) return; const l = a.out.filter(o => { const w = web(o.k, o.k === 'dest' ? o.c : o.i); return !w.shut && canPay(w.n, w.only); }); a.out.length = 0; a.out.push(...l); },
+  locs(a) {
+    if (!on()) return;
+    for (const id of R().city) if (isOpen(id) && !OPEN.includes(key(id)) && key(id) !== 'river_crossing' && X.destOK(0, 'G', { id })) a.out.push({ k: 'dest', o: 'G', c: id, label: cn(id) + ' in her city - ' + def(id).text });
+    const l = a.out.filter(o => { const w = web(o.k, o.k === 'dest' ? o.c : o.i); return !w.shut && canPay(w.n, w.only); }); a.out.length = 0; a.out.push(...l); },
   placed(d) { const s = S(); if (s.grab && !d.loc.perm) { const j = me().dep.map(l => l.k + l.i + l.c + l.e).lastIndexOf(d.loc.k + d.loc.i + d.loc.c + d.loc.e); if (j >= 0 && !me().dep[j].perm) { s.grab = 0; lair(j, true); say('takes the worker you just placed'); } } },
   played(d) {
     const c = def(d.id), s = S();
@@ -11507,32 +11599,40 @@ HB.BOX.spider = {
     if (c.color === 'green' && plan('silk')) { X.use('spider:plan:silk'); offer('Silk Cocoon: a web closes ' + cn(d.id), [[1]], ['noop', {}], ['spSilk', { id: d.id }], 0.35 * (4 - me().season)); }
   },
   left(d) { for (const l of S().at) if (l.k === 'dest' && l.c === d.id) l.c = -1; },
-  cards(add) { const s = S(); if (!s.webs) return; [s.hand, s.lair, s.held].forEach(l => l.forEach(id => add(id, 'spider'))); s.down.forEach(e => { add(e.id, 'spider'); e.pris.forEach(id => add(id, 'spider')); }); },
-  strip(v) { const s = v.x.spider; s.hand = s.hand.map(() => -1); s.deck = s.deck.slice().sort((a, b) => a - b); },
+  cards(add) { const s = S(); if (!s.webs) return; if (s.rowdy != null) add(s.rowdy, 'spider'); [s.hand, s.lair, s.held, s.gone || []].forEach(l => l.forEach(id => add(id, 'spider'))); s.down.forEach(e => { add(e.id, 'spider'); e.pris.forEach(id => add(id, 'spider')); }); },
+  strip(v) { const s = v.x.spider; if (s.keep) s.keep = s.keep.map(() => -1); s.hand = s.hand.map(() => -1); s.deck = s.deck.slice().sort((a, b) => a - b); },
   hidden(W, seat, fill) { const s = W.x.spider; s.hand = fill(s.hand); X.withG(W, () => { X.shuffle(s.deck); X.shuffle(s.pd.once); X.shuffle(s.pd.sea); }); },
   total() {
-    const G = gs(), s = S(), q = Q.levels[s.lv]; let base = 0, bonus = 0, basic = 0, sp = 0;
-    for (const id of R().city) { const c = def(id); base += c.pts; if (c.pts === 0) bonus += q.zero; if (c.color === 'purple') bonus += q.purple; }
+    const G = gs(), s = S(), q = Q.levels[s.lv], w = G.x.river; let more = 0, base = 0, bonus = 0, basic = 0, sp = 0;
+    for (const id of R().city) { const c = def(id); base += c.pts; if (c.pts === 0) bonus += q.zero; if (c.color === 'purple' || c.leg || c.box === 'railway') bonus += q.purple; if (c.key === 'sm_ruler') bonus += G.bev.concat(G.sev).filter(e => e.o === 0).length; }
     for (const e of G.bev) if (e.o === 'G') basic += D.basicEvents[e.k].pts;
     for (const e of G.sev) if (e.o === 'G') sp += q.special;
     const jr = (s.jr || []).reduce((a, b) => a + b, 0);
-    return { total: base + bonus + basic + sp + jr + R().pts, cards: R().city.length, cardPts: base + bonus, basic, special: sp, journey: jr, tokens: R().pts };
+    if (w && s.kept) { HB.RIVER.works.forEach((x, i) => { if (w.gw[i] === 'G') more += x.pts; }); more += 2 * w.rp + q.keep * s.kept.length; }
+    for (const k of s.maps || []) more += HB.TRAIL.maps[k].pts; for (const k of s.finds || []) more += FD(k).pts || 0;
+    if (G.x.jubilee && G.x.jubilee.pl) more += HB.BOX.jubilee.ribbon('G');
+    if (s.guests) more += s.guests.map(k => HB.RAILWAY.guests[k].pts).sort((a, b) => b - a).slice(0, s.lv).reduce((a, b) => a + b, 0);   // as many guests as her level
+    return { more, total: base + bonus + basic + sp + jr + more + R().pts, cards: R().city.length, cardPts: base + bonus, basic, special: sp, journey: jr, tokens: R().pts };
   },
   check(err) { const s = S(); if (s.wk < 0) err.push('spider workers'); if (s.slot >= 0 && gs().meadow[s.slot] >= 0) err.push('a card under the spider'); if (new Set(s.at.filter(l => l.i != null).map(l => l.k + l.e + l.i)).size !== s.at.filter(l => l.i != null).length) err.push('two spiders on one place'); },
   mark(k, i) { if (!on() || k === 'journey') return ''; const w = web(k, i); return !w.on ? '' : w.shut ? 'Closed' : [w.n ? 'Pay ' + w.n : '', w.soft ? 'Pay or she +1' : '', w.pts ? (w.n || w.soft ? 'she +' : 'She +') + w.pts : ''].filter(Boolean).join(', ') || 'Web'; },
   view() {
-    const s = S(), a = s.card >= 0 ? act(s.card) : null, row = (l, k, tag) => { const c = find(l, k); return { name: c.name, text: c.text, tag }; }, nm = id => cn(id) + ' ' + def(id).pts, kept = s.lair.length;
-    return { tab: 'Spider', title: Q.name + ': what she does', count: s.done ? 'end' : s.wk, head: s.done ? ['Her year is over. You play on alone.'] : [HB.SEASONS[s.season], s.wk + (s.wk === 1 ? ' worker left' : ' workers left'), s.hand.length + (s.hand.length === 1 ? ' hand card' : ' hand cards'), s.slot < 0 ? 'At home' : 'On meadow space ' + (s.slot + 1)],
+    const G = gs(), s = S(), a = s.card >= 0 ? act(s.card) : null, row = (l, k, tag) => { const c = find(l, k); return { name: c.name, text: c.text, tag }; }, nm = id => cn(id) + ' ' + def(id).pts, kept = s.lair.length;
+    return { tab: 'Spider', title: Q.name + ': what she does', count: s.done ? 'end' : s.wk, head: s.done ? ['Her year is over. You play on alone.'] : [HB.SEASONS[s.season], s.wk + (s.wk === 1 ? ' worker left' : ' workers left'), s.hand.length + (s.hand.length === 1 ? ' hand card' : ' hand cards'), s.slot < 0 ? 'At home' : s.slot > 7 ? 'At the station' : 'On meadow space ' + (s.slot + 1)].concat(G.x.river && s.season ? [s.frog ? 'Frog at home' : 'Frog on the river'] : []),
       note: { h: 'Her last turn' + (a ? ['', ', second choice', ', nothing else worked', ', Prepare'][s.way] : ''), t: s.last.length ? s.last.join('. ') + '.' : 'She has not moved yet.' },
       groups: [{ h: '', rows: a ? [{ name: 'Her card: ties go ' + (a.cw ? 'clockwise' : 'counter-clockwise'), text: Q.words(a) }] : [] }, { h: 'In force', rows: [].concat(s.mood ? [row(Q.moods, s.mood, s.slot < 0 ? 'Mood. Works while she sits in the meadow' : 'Mood. Works now')] : [], s.plan ? [row(Q.plans, s.plan, 'Long plan, the whole game')] : [], s.plot.map(k => row(Q.plots, k, find(Q.plots, k).once ? 'Plot, it hit once' : 'Plot, until she prepares'))) },
         { h: 'Yours, but out of use until she prepares', rows: [s.down.length ? { name: 'Turned over', text: s.down.map(e => cn(e.id)).join(', ') } : null, s.held.length ? { name: 'Stuck in your hand', text: s.held.map(cn).join(', ') } : null].filter(Boolean) },
-        { h: 'Her points: ' + HB.BOX.spider.total().total, rows: [{ name: 'City: ' + R().city.length + ' of 15', text: R().city.map(nm).join(', ') || 'Empty so far.' }, { name: R().pts + (R().pts === 1 ? ' token' : ' tokens'), text: 'Level ' + Q.levels[s.lv].name + ': she takes ' + s.lv + ' where a card says "her level".' }].concat(kept ? [{ name: kept + (kept === 1 ? ' kept card' : ' kept cards'), text: 'They join her city when her year ends.' }] : []) }] };
+        { h: 'Her points: ' + HB.BOX.spider.total().total, rows: [{ name: 'City: ' + R().city.length + ' of 15', text: R().city.map(nm).join(', ') || 'Empty so far.' }, { name: R().pts + (R().pts === 1 ? ' token' : ' tokens'), text: 'Level ' + Q.levels[s.lv].name + ': she takes ' + s.lv + ' where a card says "her level".' }].concat(kept ? [{ name: kept + (kept === 1 ? ' kept card' : ' kept cards'), text: 'They join her city when her year ends.' }] : [], G.x.river && s.kept ? [{ name: G.x.river.rp + (G.x.river.rp === 1 ? ' pearl' : ' pearls'), text: HB.RIVER.works.filter((x, i) => G.x.river.gw[i] === 'G').map(x => x.name + ' ' + x.pts).concat(s.kept.map(k => HB.RIVER.keeps[k].name + ' ' + Q.levels[s.lv].keep)).join(', ') || 'No great work, no keepsake yet.' }] : [], G.x.railway && s.guests ? [{ name: s.guests.length + (s.guests.length === 1 ? ' guest' : ' guests'), text: (s.guests.map(k => HB.RAILWAY.guests[k].name + ' ' + HB.RAILWAY.guests[k].pts).join(', ') || 'None yet') + '. ' + (s.lv ? 'Her best ' + s.lv + (s.lv === 1 ? ' counts.' : ' count.') : 'They count nothing on this level.') }] : [], s.maps && (s.maps.length || s.finds.length) ? [{ name: 'From the trail', text: s.maps.map(k => HB.TRAIL.maps[k].name + ' ' + HB.TRAIL.maps[k].pts).concat(s.finds.map(k => FD(k).name + (FD(k).pts ? ' ' + FD(k).pts : ''))).join(', ') }] : []) }] };
   }
 };
+H.spStart = () => { const j = box('jubilee'); if (j && HB.JUBILEE.powers[j.pl[0].power].key === 'wings') { X.lg('Wide Wings: you go first.'); return; } X.now('spTurn', {}); X.now('spAfter', { seat: 0 }); };
 H.spSilk = d => { const e = X.ent(me(), d.id); if (e) { e.web = true; say('closes ' + cn(d.id) + ' with a web'); } };
 
 const base = HB.newGame;
-HB.newGame = o => { if (!o || !o.spider) return base(o); OPT = o.spider; try { return base(Object.assign({}, o, { solo: { difficulty: 1 }, boxes: { spider: true } })); } finally { OPT = null; } };   // the plain deck only
+HB.newGame = o => { if (!o || !o.spider) return base(o); OPT = o.spider; try { return base(Object.assign({}, o, { solo: { difficulty: 1 }, boxes: Object.assign(Q.with(o.spider, o.boxes), { spider: true }) })); } finally { OPT = null; } };
+// moods, plans and plots are for the base box alone; without them these boxes may join
+Q.boxes = ['river', 'railway', 'trail', 'jubilee', 'cubs', 'news', 'schemers', 'renown', 'renownx', 'allots', 'founder', 'morepow', 'trailx'];
+Q.with = (s, b) => Object.fromEntries(s.mood || s.plan || s.plots ? [] : Q.boxes.filter(k => b && b[k]).map(k => [k, true]));
 // her name wherever the solo rival is named
 const bear = D.soloName; Object.defineProperty(D, 'soloName', { configurable: true, enumerable: true, get() { const G = gs() || (HB.onTable && HB.onTable()); return G && G.x && G.x.spider ? Q.name : bear; } });
 if (HB.BOXQ) Object.assign(HB.BOXQ, {
@@ -11606,7 +11706,7 @@ const GMAX = 0.135;
 const GSLOPE = 0.0075;
 const GFLOOR = [4, 10, 16, 25];
 // rough worth of achieving each special event (points + effect) and the extra growth expected after it is owned
-const EVV = { sev_lantern_parade: 6, sev_regatta_day: 6, sev_fish_supper: 5, sev_heron_post: 6.5, sev_bridge_of_boats: 6, sev_high_tide: 5, sev_grand_market_scheme: 6, sev_hurry_scurry_dash: 5.5, sev_night_of_sparklers: 5, sev_lost_parchments_unearthed: 4, sev_acorn_bandits_seized: 3.5, sev_marsh_fever_remedy: 2.5, sev_wingborne_healers: 3, sev_commencement_of_pupils: 4.5, sev_counsel_for_scoundrels: 3, sev_pilgrims_trail: 4, sev_resident_minstrel: 5, sev_gilded_shrine_vault: 5, sev_vigil_of_remembrance: 4, sev_toll_holiday: 6, sev_grand_hollow_games: 9, sev_change_of_proprietors: 5 };
+const EVV = { sev_lantern_parade: 6, sev_regatta_day: 6, sev_fish_supper: 5, sev_heron_post: 6.5, sev_bridge_of_boats: 6, sev_high_tide: 5, sev_grand_market_scheme: 6, sev_hurry_scurry_dash: 5.5, sev_night_of_sparklers: 5, sev_lost_parchments_unearthed: 4, sev_acorn_bandits_seized: 3.5, sev_marsh_fever_remedy: 2.5, sev_wingborne_healers: 3, sev_commencement_of_pupils: 4.5, sev_counsel_for_scoundrels: 3, sev_pilgrims_trail: 4, sev_resident_minstrel: 5, sev_gilded_shrine_vault: 5, sev_vigil_of_remembrance: 4, sev_toll_holiday: 6, sev_grand_hollow_games: 9, sev_change_of_proprietors: 5, river_e2: 5 };
 const EVX = { sev_counsel_for_scoundrels: 2, sev_pilgrims_trail: 2.5, sev_vigil_of_remembrance: 2.5, sev_wingborne_healers: 1 };
 const remProd = p => p.season === 0 ? 2 : p.season < 3 ? 1 : 0;
 const farms = p => { let n = 0; for (const e of p.city) if (key(e.id) === 'bramble_allotment') n++; return n; };
@@ -13607,7 +13707,7 @@ function boxTabs() { return G && G.x ? Object.keys(G.x).filter(b => b === 'water
 // one panel for every other box: its rules file says what lies there (HB.BOX[b].view), this draws it
 function boxPanel(p, b, o) {
   const w = boxView(b, o.fs), moves = new Set(o.mm.map(tgOf)), box = h('div.wbox.pv-scrolly.b-' + b); p.appendChild(box); UI.boxWhy = UI.boxWhy || {};
-  const pawns = l => h('span.wsk', l.map(s => s === 'G' ? h('i.wbear', 'Bear') : pawn(s, 24)));
+  const pawns = l => h('span.wsk', l.map(s => s === 'G' && !spOn() ? h('i.wbear', 'Bear') : pawn(s, 24)));
   box.appendChild(h('div.whead', w.head.map(x => typeof x === 'string' ? h('span', x) : x.pawns.length ? h('span', x.t, pawns(x.pawns)) : null)));
   if (w.note) box.appendChild(h('div.wprom', h('b', w.note.h), h('span', w.note.t)));
   w.groups.forEach(g => {
@@ -14293,7 +14393,7 @@ const runNext = (year, won) => won && year < 3 ? year + 1 : 1;
 function newGame(mode, o) {
   mode = mode || 'vs'; o = Object.assign({}, UI.opt || DEF, o || {});
   const cfg = { mode, np: o.np || 2, level: o.level || 'normal', solo: o.solo || 1, names: o.names };
-  if (mode === 'solo' && o.spider) { cfg.spider = o.spider; o.solo = cfg.solo = 1; }   // the spider in place of the bear: the plain deck, no other box
+  if (mode === 'solo' && o.spider) { cfg.spider = o.spider; o.solo = cfg.solo = 1; }   // the spider in place of the bear
   if (mode === 'solo' && o.solo === 'run') { cfg.run = o.run || 1; cfg.solo = cfg.run; }   // three years in a row, a harder rival each year; a lost year starts the run again
   if (mode === 'tutorial') { cfg.tutorial = true; cfg.coached = false; }   // Learn: the step-by-step coach (GXT), one exact target at a time
   else { try { localStorage.setItem('hb_played', '1'); } catch (e) { } }
@@ -14307,7 +14407,7 @@ function newGame(mode, o) {
   else { players = [{ name: 'You', ai: null }]; for (let i = 1; i < cfg.np; i++) players.push({ name: PNAMES[i - 1], ai: (o.levels && o.levels[i - 1]) || cfg.level }); }
   if (o.camp && mode === 'vs') { const cn = o.camp.names || []; players.forEach((p, i) => { if (i > 0 && cn[i - 1]) p.name = cn[i - 1]; }); }
   if (!o.camp && ['vs', 'solo', 'hot', 'ai'].includes(mode)) cfg.boxes = o.boxes || (/[?&]scn=/.test(location.search) ? {} : boxesOn());   // add-on boxes: never in the story, the lessons or the guided first game
-  if (cfg.spider) cfg.boxes = {};
+  if (cfg.spider) cfg.boxes = HB.SPIDER.with(cfg.spider, cfg.boxes);
   G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined, boxes: cfg.boxes, spider: cfg.spider });
   if (o.camp) campTwist(o.camp);
   if (mode === 'tutorial') tutStage(G);
@@ -14519,7 +14619,7 @@ function queueOver() {
       if (ov.tie) return 'A tie at ' + ov.scores[w].total + ' points';
       return nm + (nm === 'You' ? ' win, ' : ' wins, ') + (G.np === 2 ? ov.scores[w].total + ' to ' + ov.scores[ord[1]].total : 'with ' + ov.scores[w].total + ' points'); })(),
     sub: !ov.tie && ov.scores.some((s, i) => i !== ov.winner && s.total === ov.scores[ov.winner].total) ? 'Level on points: more goals win, then goods left' : 'Final score', body: () => h('div', h('div.seasonrow', h('img.hero-tree', { src: 'models/ever-tree@512.webp', alt: '', draggable: 'false' })), overTable(ov)) });
-  if (G.grim) UI.cards.push({ kind: 'over-score', title: 'Final score: ' + D.soloName, sub: 'Your solo rival', body: () => { const g = ov.grim, t = h('div.score'); [['Cards', g.cardPts], ['Events', g.basic + g.special], ['The Long Road', g.journey], ['Point tokens', g.tokens]].concat(g.gaps ? [['Empty spaces in your city', g.gaps]] : []).forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v)))); t.appendChild(h('div.kv.tot', h('span', 'Total'), h('b', g.total))); return t; } });
+  if (G.grim) UI.cards.push({ kind: 'over-score', title: 'Final score: ' + D.soloName, sub: 'Your solo rival', body: () => { const g = ov.grim, t = h('div.score'); [['Cards', g.cardPts], ['Events', g.basic + g.special], ['The Long Road', g.journey], ['Point tokens', g.tokens]].concat(g.gaps ? [['Empty spaces in your city', g.gaps]] : [], g.more ? [['From the extra boxes', g.more]] : []).forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v)))); t.appendChild(h('div.kv.tot', h('span', 'Total'), h('b', g.total))); return t; } });
   const order = G.players.map((p, i) => i).sort((a, b) => ov.scores[b].total - ov.scores[a].total);
   UI.cards.push({
     kind: 'over', title: G.grim && campOn() && campWon() !== !!ov.win ? (ov.win ? 'Ahead, but not far enough' : 'Close enough: goal reached!') : G.grim ? (UI.cfg && UI.cfg.run ? 'Year ' + UI.cfg.run + ' of 3: ' : '') + (ov.win ? 'You beat ' + D.soloName + '!' : D.soloName + ' wins this time') : (ov.tie ? 'A tie at the top' : G.players[ov.winner].name + (G.players[ov.winner].name === 'You' ? ' win!' : ' wins!')), sub: (UI.cfg && UI.cfg.tutorial) || G.grim || ov.tie || campOn() ? 'The game is over' : (G.players[ov.winner].ai ? HBS.quick.lose : HBS.quick.win),
@@ -15946,7 +16046,9 @@ function spiderOpt() {
 function spiderBlock(more) {
   const o = spiderOpt(), pick = (l, k, v, list) => h('label.seg.sppick', h('span.lbl', l), h('select', { 'data-sp': k }, list.map(([a, b]) => h('option', { value: a, selected: String(a) === String(v) ? true : null }, b))));
   const mood = SPQ.moods.find(m => m.key === o.mood), plan = SPQ.plans.find(p => p.key === o.plan);
-  return [more('The spider', 'spider', 'Solo against ' + SPQ.name + '. Base box only'),
+  const alone = o.mood || o.plan || o.plots, n = Object.keys(SPQ.with(o, boxesOn())).length;
+  return [more('The spider', 'spider', 'Solo against ' + SPQ.name + (n ? '. With ' + n + (n === 1 ? ' extra' : ' extras') : '. Base box only')),
+    alone ? h('p.sm', 'Moods and schemes go with the base box only.') : null,
     pick('She is', 'lv', o.lv, SPQ.levels.map((x, i) => [i, x.name])),
     pick('Her mood', 'mood', o.mood, [['', 'None']].concat(SPQ.moods.map(m => [m.key, m.name]))), mood ? h('p.sm', mood.text) : null,
     pick('Her schemes', 'extra', o.plots ? 'plots' : o.plan, [['', 'None'], ['plots', 'A new plot each season']].concat(SPQ.plans.filter(p => o.lv >= (p.min || 0)).map(p => [p.key, 'Long plan: ' + p.name]))),
@@ -16026,8 +16128,8 @@ const BXP = (() => {
     renown: () => [cards('Legends', HB.RENOWN.cards)], renownx: () => [cards('Legends', HB.RENOWNX.cards)], allots: () => [cards('Allotments', HB.ALLOTS.cards)], founder: () => [cards('Founder cards', HB.FOUNDER.cards)],
     morepow: () => [grp('pw', 'Powers', 'pw', HB.MOREPOW.powers, tile('Power, keep 1 of 2', () => icon('paw')))],
     spider: () => { const Z = HB.SPIDER, fig = () => spFig(110, true), t = (k, l, list, ty, x) => grp(k, l, k, list, e => Object.assign({ n: e.name, ty, pic: fig(), x: e.text }, x ? x(e) : {}));
-      return [t('ta', 'Turn cards', Z.acts.filter(a => !a.river).map((a, i) => Object.assign({ name: ['Winter', 'Spring', 'Summer', 'Autumn'][a.s] + ' card ' + a.key[1], text: Z.words(a) }, a)), 'Turn card', a => ({ ty: 'Turn card, ' + (a.w ? 'needs a spiderling' : a.n ? 'she goes herself' : 'no worker') })),
-        t('sl', 'Scoring cards', Z.levels.map((x, i) => Object.assign({ key: 'l' + i, i }, x)), 'Level', x => ({ ty: 'Level ' + x.i, x: 'Where a card says "her level" she takes ' + x.i + '. A special event scores ' + x.special + '. ' + (x.zero ? 'Each card worth 0 scores ' + x.zero + ' more. ' : '') + (x.purple ? 'Each purple card scores ' + x.purple + ' more. ' : '') + 'All else counts as printed.' })),
+      return [t('ta', 'Turn cards', Z.acts.map((a, i) => Object.assign({ name: ['Winter', 'Spring', 'Summer', 'Autumn'][a.s] + ' card ' + a.key[1], text: Z.words(a) }, a)), 'Turn card', a => ({ ty: 'Turn card, ' + (a.river ? 'only with The River Deep' : a.w ? 'needs a spiderling' : a.n ? 'she goes herself' : 'no worker') })),
+        t('sl', 'Scoring cards', Z.levels.map((x, i) => Object.assign({ key: 'l' + i, i }, x)), 'Level', x => ({ ty: 'Level ' + x.i, x: 'Where a card says "her level" she takes ' + x.i + '. A special event scores ' + x.special + '. ' + (x.zero ? 'Each card worth 0 scores ' + x.zero + ' more. ' : '') + (x.purple ? 'Each purple card, legend and station card scores ' + x.purple + ' more. ' : '') + 'A played keepsake scores ' + x.keep + '. ' + (x.i ? 'At most ' + x.i + (x.i === 1 ? ' guest counts. ' : ' guests count. ') : 'Guests do not count. ') + 'All else counts as printed.' })),
         t('sm', 'Moods', Z.moods, 'Mood, 1 a game'), t('sn', 'Long plans', Z.plans, 'Long plan, the whole game'), t('st', 'Plots', Z.plots, '', q => ({ ty: q.once ? 'Plot, hits once' : 'Plot, for a season' }))]; },
     mist: () => [cards('Cards', HB.MIST.cards)],
     fog: () => [cards('Cards', Q.cards), grp('wo', 'Wonders', 'wo', Q.wonders, tile('Wonder', e => art('wonder_' + e.key), e => ({ ty: 'Wonder, costs ' + pl(e.price, 'wisp') })))],
@@ -16037,12 +16139,11 @@ const BXP = (() => {
   };
   const box = (b, n, d, book, p, o) => Object.assign({ b, n, d, k: GR[b] && b !== 'base' && b !== 'none' ? [b] : null, book, what: 'cards and tiles', p, groups: () => GR[b]().filter(g => g.ids.length) }, o || {});
   // Printed boxes a player cannot start: one short list under the playable ones, no switch. Old saves with them still play on (data and engine stay).
-  const NOTIN = [    'The spider with a friend at the table, and together with other boxes (2 of her turn cards): not in the game yet',
-    'River extras: not in the game yet (0 of 14)',
+  const NOTIN = [    'The spider with a friend at the table: not in the game yet',
     'Collector table pieces: not in the game yet (no cards, no rules)'];
   const B = [
     box('base', 'Base box', 'The deck, the places and the events.', 92, 'Also: workers in 4 colours (6 each), the four kinds of goods, point and occupied tokens, the die of the solo rival and the board. All drawn on the screen.'),
-    box('river', 'The River Deep', 'The river box as printed, in our words. On for a new player.', 46, 'All 46 printed cards and tiles work: 8 new deck cards (20 copies), 12 river cards, 12 keepsakes, 4 great works, 6 special events, 4 forest places. From one list only: the river cards, events, forest places and prices. Three free-building pairs are read from the names. New paintings are still to come.', { say: '46 of 46 printed cards and tiles' }),
+    box('river', 'The River Deep', 'The river box as printed, in our words. On for a new player.', 46, 'All 46 printed cards and tiles work: 8 new deck cards (20 copies), 12 river cards, 12 keepsakes, 4 great works, 6 special events, 4 forest places. The 14 extras of the collector edition (4 keepsakes, 4 forest places, 6 events) are among them. New paintings are still to come.', { say: '46 of 46 printed cards and tiles' }),
     box('jubilee', 'The Jubilee', 'The jubilee box as printed, in our own words and pictures. On for a new player.', 40, 'Not here: seats for 5 and 6 players, the 5 optional solo variants, its boards and figures. Pictures for the new places, events and powers still need painting.', { say: '40 of 40 printed pieces with a text' }),
     box('railway', 'The Station Yard', 'The railway box as printed, in our words. Not with the river or the mountain box.', 80, 'All printed cards, tiles and powers work, the 18 wagon tiles (6 kinds) too. New paintings are still to come.', { say: '92 of 92 printed cards and tiles' }),
     box('trail', 'The Mountain Trail', 'The mountain box as printed, in our words. Not with the river or the station box.', 69, 'All 12 weather cards, 33 finds and 24 map tiles work. New paintings are still to come.', { say: '69 of 69 printed cards and tiles' }),
@@ -16055,7 +16156,7 @@ const BXP = (() => {
     box('founder', 'Tansy the Founder', 'The 5 founder cards as printed. Strong cards for players who know the game.', 5, 'All 5 work: one copy each in the deck. New paintings are still to come.', { say: '5 of 5 printed cards' }),
     box('morepow', 'Four More Powers', 'Four powers of the misty wood box as printed. They join the powers of The Jubilee and need that box.', 4, 'All 4 work.', { say: '4 of 4 printed powers' }),
     box('trailx', 'More Finds', 'The 9 extra finds of the mountain box as printed, 3 of them great beasts. They need The Mountain Trail.', 9, 'All 9 work. New paintings are still to come.', { say: '9 of 9 printed cards' }),
-    Object.assign(box('spider', 'The Spider', 'The solo rival of the misty wood box as printed. Start her on the title under More.', 77, 'Also hers: her den, her figure, 8 spiderlings, 14 webs and 2 season tokens, all drawn on the screen. Not yet: a game for two people against her, and her 2 turn cards for the river box. Paintings are still to come.', { say: '77 of 79 printed cards', inL: 'under More', inT: 'a solo game, on the title under More' }), { k: null }),
+    Object.assign(box('spider', 'The Spider', 'The solo rival of the misty wood box as printed. Start her on the title under More, with or without other boxes.', 79, 'Also hers: her den, her figure, 8 spiderlings, 14 webs and 2 season tokens, all drawn on the screen. Moods, plans and plots go with the base box only, as printed. Not yet: a game for two people against her. Paintings are still to come.', { say: '79 of 79 printed cards', inL: 'under More', inT: 'a solo game, on the title under More' }), { k: null }),
     box('none', 'Not in the game', NOTIN.join('\n'), 0, '', { say: 'these cannot be played', inL: 'missing', inT: 'not in the game' })
   ];
   const total = b => b.groups().reduce((s, g) => s + g.ids.length, 0);
@@ -16331,9 +16432,15 @@ const PAGES = () => [
     ['line', 'With no worker at home and herself in the meadow, the next worker card makes her prepare. She gets 1, 2, then 3 more workers.'],
     ['line', 'Give her a card: she takes it and 1 token. Give her goods: she draws as many cards.'],
     ['line', 'Your year may end before hers. She then plays on alone.'],
-    ['table', [['Her points', ''], ['Cards, tokens, road, basic events', 'as printed'], ['Special event, by level', '3, 4, 5, 6, 6'], ['Card worth 0, by level', '+0, 1, 1, 1, 2'], ['Purple card, by level', '+0, 0, 1, 2, 3']]],
+    ['table', [['Her points', ''], ['Cards, tokens, road, basic events', 'as printed'], ['Special event, by level', '3, 4, 5, 6, 6'], ['Card worth 0, by level', '+0, 1, 1, 1, 2'], ['Purple card, legend, station card, by level', '+0, 0, 1, 2, 3'], ['Keepsake, by level', '3, 4, 5, 6, 7']]],
     ['heading', 'To make her harder'], ['line', 'A <b>mood</b> changes the meadow cards around her while she sits there. A <b>long plan</b> holds the whole game. A new <b>plot</b> comes at each of her Prepares. Some can be stopped for a price, before anything else happens.'],
-    ['line', 'Plans and plots do not go together. She plays with the base box only here. No Grand Hollow Games event.']] },
+    ['line', 'Plans and plots do not go together. With a mood, a plan or plots no other box may be in the game. No Grand Hollow Games event.'],
+    ['heading', 'With other boxes'],
+    ['line', '<b>The River Deep</b>: a frog takes the place of her spring worker. It takes 2 pearls from a hidden river card, 1 from an open one. In place of a basic event she builds a great work for its pearls and plays a keepsake for 1 pearl. One last work when her year ends.'],
+    ['line', '<b>The Mountain Trail</b>: before she prepares she takes a map and the first find with a place or points. They all count. No weather for her. No Storm Tower.'],
+    ['line', '<b>The Jubilee</b>: she goes to the market, never to the haven, and moves a stall. The ribbon: a tie gives nobody the 6, and 3 need half of the winner\'s cards. For her an event takes 2 of its cards. No Web Weaver.'],
+    ['line', '<b>The Station Yard</b>: a die of 12 picks from the meadow and the station. She stays off the basic places and collects guests; as many as her level count.'],
+    ['line', '<b>Legends</b>: one joins her hand in summer and one in autumn. <b>Tansy</b>: her cards wait in the den until her year ends. <b>The Old Schemer</b>: the Rowdy takes your best green card, the Robber swaps hands.']] },
   { id: 'about', title: 'About this version', blocks: [
     ['line', 'This is the base game with solo play. The extra boxes hold the printed cards and tiles in our own words. The title says which ones are on.'],
     ['line', 'Names, pictures, texts and the story are ours.'],
@@ -16383,7 +16490,7 @@ GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rule
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'a329ae7301e9166a3fa9623fee2edab1', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'b3844c5f641515ff9592745fbc0b2486', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

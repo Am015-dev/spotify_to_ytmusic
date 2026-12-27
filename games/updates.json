@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-27",
+  "game": "hollowbough",
+  "title": "The spider in every box",
+  "items": [
+   "All 92 pieces of the Station Yard and all 69 of the Mountain Trail are in, as printed",
+   "Three small packs too: Little Ones, Fairground News and Old Schemer",
+   "One big box at a time: river, station or mountain",
+   "Twenty legends in two sets, allotments, a founder, more powers and finds",
+   "Each has its own switch under Boxes and cards",
+   "On the phone your city is no longer cut off",
+   "Dame Gossamer: a new solo rival with webs, moods, plans and plots",
+   "Five levels, on the title page under More",
+   "She plays with the base box for now",
+   "Dame Gossamer now plays with the river, mountain, jubilee, railway and small boxes",
+   "She uses the boxes you chose on the title page",
+   "Three river events corrected to the printed ones"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "Listening Stones, as printed",
   "items": [
@@ -15,23 +35,6 @@
    "The card now also works when you play alone",
    "You see what every card does before you copy it",
    "You may copy nothing and only put a card on top"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hollowbough",
-  "title": "Solo against the spider",
-  "items": [
-   "All 92 pieces of the Station Yard and all 69 of the Mountain Trail are in, as printed",
-   "Three small packs too: Little Ones, Fairground News and Old Schemer",
-   "One big box at a time: river, station or mountain",
-   "Twenty legends in two sets, allotments, a founder, more powers and finds",
-   "Each has its own switch under Boxes and cards",
-   "On the phone your city is no longer cut off",
-   "Dame Gossamer: a new solo rival with webs, moods, plans and plots",
-   "Five levels, on the title page under More",
-   "She plays with the base box for now"
   ],
   "check": ""
  },
