@@ -358,25 +358,28 @@ function renderEstate(box, seat, s) {
   var es = box || $('#es'), who = seat == null ? shownSeat() : seat, p = G.P[who], mp = VB.mapOf(p), S = s || L.s, W = box ? S * mp.w * 1.732 + 4 : L.ew, HH = box ? S * (mp.h * 1.5 + .5) + 4 : L.eh, mine = !box && who === UI.view;
   es.innerHTML = ''; if (p.stew) { es.appendChild(stewEl(p, !!box)); if (box) es.style.cssText = 'background:none;width:auto;height:auto'; return; } if (box) { es.style.width = W + 'px'; es.style.height = HH + 'px'; es.style.setProperty('--hex', Math.floor(S * 1.732 + 1) + 'px'); es.style.setProperty('--sc', VB.SEATCOL[who]); }
   var host = es; if (!box) { host = h('div', { id: 'esin', style: 'width:' + W + 'px;height:' + HH + 'px' }); es.appendChild(host); camClamp(); camApply(host); }
+  var E3 = !box && window.EST3 && EST3.ok(p) ? EST3.fit(mp, W, HH) : null, XY = function (c) { return E3 ? EST3.at(c) : cellXY(c, S, W, HH); }; if (E3) S = E3.s; if (!box) es.classList.toggle('est3', !!E3);   /* ?look=3d (estate3d.js): the same spaces, lying in the 3D land */
   var his = box && UI.last && UI.last.cells[seat] || [], glow = {}, xid = box && box.getAttribute('data-x');
   if (mine) litBy('place').forEach(function (m) { glow[m.cell] = 1; });
   VB.mapOf(p).CELLS.forEach(function (c) {
-    var xy = cellXY(c, S, W, HH), t = p.estate[c.i], near = c.nb.some(function (n) { return p.estate[n]; });
+    var xy = XY(c), t = p.estate[c.i], near = c.nb.some(function (n) { return p.estate[n]; });
     var b = h((box ? 'div.cell' : 'button.cell') + '.c-' + c.col + (t ? '.built' : near ? '.near' : '.afar') + (his.indexOf(c.i) >= 0 ? '.rvm' : '') + (glow[c.i] ? '.glow' : ''), { type: box ? null : 'button', id: box ? (xid ? 'xec-' + c.i : null) : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': 'Space ' + (c.i + 1) + ': ' + (t ? VB.tileName(t) : 'empty ' + VB.colWord(c.col) + ', number ' + c.num) + (glow[c.i] ? ', build here' : '') });
     b.appendChild(t ? hexEl(t) : hexEl(null, { col: c.col })); if (t && t.t === 'castle' && !t.crest && bx('x12')) b.appendChild(h('span.fig12', { 'aria-hidden': 'true', html: castleFig(c.i) })); b.appendChild(h('span.num', { text: c.num }));
     if (!box) b.addEventListener('click', function () { tapCell(c.i); });
     host.appendChild(b);
   });
-  host.insertAdjacentHTML('beforeend', regionSvg(S, W, HH, p));
+  if (!E3) host.insertAdjacentHTML('beforeend', regionSvg(S, W, HH, p));
   if (bx('x4')) [[-3, -2], [3, -2], [0, 3.62]].forEach(function (q, i) { var hot = (p.link || 0) === 3 || (p.link || 0) === 2 && VB.STONES[i].some(function (c) { return p.estate[c]; }); host.appendChild(h('button.stone' + (hot ? '.on' : ''), { type: 'button', 'aria-label': 'Boundary stone', style: 'left:' + (W / 2 + S * 1.732 * q[0]) + 'px;top:' + (HH / 2 + S * 1.5 * q[1]) + 'px;--z:' + S * 1.1 + 'px', onclick: function () { if (!box) lineSay(p.link === 3 ? 'All three stones are joined.' : 'Join two stones: ' + VB.PHASE_BONUS[Math.min(4, G.phase)] + ' points now. All three: a bonus.'); } })); });
   if (mp.river || mp.links) host.insertAdjacentHTML('afterbegin', riverSvg(mp, S, W, HH)); es.classList.toggle('land', !!(mp.river || mp.links));
   var tags = [];
   if (mine) VB.fields(G, who).forEach(function (f) {   /* a tag on every field I can build in: how far it is and what closing it brings now */
     if (!f.reach) return;
-    var at = f.left.map(function (c) { return cellXY(mp.CELLS[c], S, W, HH); }).sort(function (a, b) { return b.y - a.y || a.x - b.x; })[0];
-    var tg = host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * .66) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
+    var at = f.left.map(function (c) { return XY(mp.CELLS[c]); }).sort(function (a, b) { return b.y - a.y || a.x - b.x; })[0];
+    var tg = host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * (E3 ? E3.flat * .68 : .66)) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
+    if (E3) { $('#ec-' + at.i).classList.add('tagged'); if (mp.CELLS[at.i].nb.some(function (n) { return mp.CELLS[n].r > mp.CELLS[at.i].r && !p.estate[n] && mp.CELLS[n].nb.some(function (k) { return p.estate[k]; }); })) tg.classList.add('tight'); }   /* the rows lie closer together: the short tag leaves the number below it free */
     tags.forEach(function (o) { if (Math.abs(o.y - at.y) < 20 && Math.abs(o.x - at.x) < (S > 40 ? 92 : 72)) { o.e.classList.add('tight'); tg.classList.add('tight'); } }); tags.push({ x: at.x, y: at.y, e: tg });   /* two tags side by side on small spaces: only the points, so none hides the other */
   });
+  if (E3) EST3.show(es, p, mp, W, HH, who, glow);
 }
 /* ---- my edge of the table: dice, line, storage, crates, silver, workers, one or two buttons ---- */
 function dieEl(p, i, seat, mine) {
@@ -697,7 +700,7 @@ function doMove(m) {
       if (ev.e === 'score') {
         sfx(ev.why === 'region' || ev.why === 'colour' ? 'big' : 'score'); var why = '+' + ev.n + (ev.n === 1 ? ' point' : ' points') + (WHY[ev.why] ? ', ' + WHY[ev.why] : ''), at = ev.cell != null && rectOf(pid(ev.p, 'ec-' + ev.cell)) || rectOf('prompt');
         if (ev.why === 'region' && ev.cell != null) { flashRegion(ev.cell, far(ev.p) ? 'x' : '', ev.p); if (!riv && sideOn()) why += ' (' + V_early(ev.n) + ')'; }
-        if (riv) { won.n += ev.n; if (WHY[ev.why] && ev.why !== 'goods') won.why.push(WHY[ev.why]); riSay(); } else if (sold) sold.unshift(why.replace(', goods sold', '')); else popAt(at, why, ev.why === 'region' || ev.why === 'colour' ? '.bigp' : '');
+        if (riv) { won.n += ev.n; if (WHY[ev.why] && ev.why !== 'goods') won.why.push(WHY[ev.why]); riSay(); } else if (sold) sold.unshift(why.replace(', goods sold', '')); else popAt(ev.why === 'region' && window.EST3 && EST3.under(ev.p, ev.cell) || at, why, ev.why === 'region' || ev.why === 'colour' ? '.bigp' : '');
         return flyPts(at, scoreEl(ev.p), '+' + ev.n).then(function () { UI.vpHold && (UI.vpHold[ev.p] += ev.n); renderBar(); return wait(animMs(250)); });
       }
       if (ev.e === 'end') sfx('end');
@@ -824,6 +827,7 @@ function showResult() {
 /* ---------------- title + quick setup ---------------- */
 var SET = { alone: '', stew: 0, deal: '', n: 2, ai: 'normal', hot: 0, teams: 0, map: 1, keep: null, maps: {}, keeps: {} };
 function showTitle() {
+  if (window.EST3) EST3.free();
   replayOff(); clearTimeout(UI.aiT); UI.moveSeq = (UI.moveSeq || 0) + 1; UI.busy = false; UI.first = null; gateOff(); try { GXST.close(); } catch (e) { } try { GXC.close(); } catch (e) { } GX.close && GX.close();
   var st = $('#start'); st.innerHTML = ''; st.hidden = false; $('#rs').hidden = true; $('#tv').hidden = true;
   var c = h('div.tcard'), known = FG.done(), mid = FG.saved();

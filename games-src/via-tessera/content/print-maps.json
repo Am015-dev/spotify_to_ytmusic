@@ -1,0 +1,1034 @@
+{
+ "box": "maps of x9 and x10, tiles of x4",
+ "source": "publisher rule sheets with board drawings (German and English) and publisher shop picture, read 27 Dec",
+ "compared": {
+  "quarters": "all equal: 25 sites, letters, 7 regions, 56 lines with the gate lines, track, extra costs",
+  "volcano": "all equal: 24 towns, letters, 9 regions, 41 roads, 20 sea lanes, start",
+  "oursea": "all equal: 30 cities, letters, 11 regions, sea of every city, 10 seas and their borders (read from the board drawing), extra costs, prize boxes, 7 coins and 1 of each good",
+  "narrowsea": "equal: the 23 city names, sea of every city, 11 regions; the four south-east cities split two and two into the same two regions as ours (small board picture). Not readable: city letters (our B C D stay a guess; the rule sheet only says A tiles are not used; our B 8, C 10, D 5 equals the tile supply of the big side without A)"
+ },
+ "maps": {
+  "quarters": {
+   "cities": {
+    "camp": {
+     "letter": null,
+     "region": null,
+     "land": "",
+     "sea": ""
+    },
+    "northgate": {
+     "letter": null,
+     "region": null,
+     "land": "augustara",
+     "sea": ""
+    },
+    "westgate": {
+     "letter": null,
+     "region": null,
+     "land": "akvara",
+     "sea": ""
+    },
+    "southgate": {
+     "letter": null,
+     "region": null,
+     "land": "karakala",
+     "sea": ""
+    },
+    "eastgate": {
+     "letter": null,
+     "region": null,
+     "land": "isida kastrena mekena",
+     "sea": ""
+    },
+    "augustara": {
+     "letter": "A",
+     "region": "kampora",
+     "land": "domitia northgate pantea salustia",
+     "sea": ""
+    },
+    "domitia": {
+     "letter": "A",
+     "region": "kampora",
+     "land": "augustara pantea pompeia",
+     "sea": ""
+    },
+    "pantea": {
+     "letter": "A",
+     "region": "kampora",
+     "land": "augustara domitia forumna konstantia pompeia",
+     "sea": ""
+    },
+    "pompeia": {
+     "letter": "A",
+     "region": "kampora",
+     "land": "akvara domitia eskulapa forumna pantea",
+     "sea": ""
+    },
+    "forumna": {
+     "letter": "A",
+     "region": "kapitola",
+     "land": "cirkana eskulapa kolossea konstantia pantea pompeia",
+     "sea": ""
+    },
+    "kolossea": {
+     "letter": "A",
+     "region": "kapitola",
+     "land": "cirkana forumna isida klaudia konstantia trajara",
+     "sea": ""
+    },
+    "cirkana": {
+     "letter": "A",
+     "region": "kapitola",
+     "land": "dianara eskulapa forumna klaudia kolossea macella",
+     "sea": ""
+    },
+    "salustia": {
+     "letter": "B",
+     "region": "viminara",
+     "land": "augustara dioklea konstantia pretorana",
+     "sea": ""
+    },
+    "dioklea": {
+     "letter": "B",
+     "region": "viminara",
+     "land": "konstantia mekena pretorana salustia",
+     "sea": ""
+    },
+    "konstantia": {
+     "letter": "B",
+     "region": "viminara",
+     "land": "dioklea forumna kolossea pantea salustia trajara",
+     "sea": ""
+    },
+    "pretorana": {
+     "letter": "B",
+     "region": "viminara",
+     "land": "dioklea mekena salustia",
+     "sea": ""
+    },
+    "mekena": {
+     "letter": "B",
+     "region": "eskilina",
+     "land": "dioklea eastgate pretorana trajara",
+     "sea": ""
+    },
+    "trajara": {
+     "letter": "B",
+     "region": "eskilina",
+     "land": "isida kolossea konstantia mekena",
+     "sea": ""
+    },
+    "isida": {
+     "letter": "B",
+     "region": "eskilina",
+     "land": "eastgate kastranova kastrena kolossea trajara",
+     "sea": ""
+    },
+    "kastrena": {
+     "letter": "B",
+     "region": "eskilina",
+     "land": "eastgate isida kastranova",
+     "sea": ""
+    },
+    "akvara": {
+     "letter": "C",
+     "region": "transtera",
+     "land": "eskulapa naumaka pompeia westgate",
+     "sea": ""
+    },
+    "eskulapa": {
+     "letter": "C",
+     "region": "transtera",
+     "land": "akvara cirkana forumna naumaka pompeia",
+     "sea": ""
+    },
+    "naumaka": {
+     "letter": "C",
+     "region": "transtera",
+     "land": "akvara dianara eskulapa",
+     "sea": ""
+    },
+    "dianara": {
+     "letter": "C",
+     "region": "aventina",
+     "land": "cirkana emporia naumaka nevia",
+     "sea": ""
+    },
+    "emporia": {
+     "letter": "C",
+     "region": "aventina",
+     "land": "dianara nevia",
+     "sea": ""
+    },
+    "nevia": {
+     "letter": "C",
+     "region": "aventina",
+     "land": "dianara emporia karakala macella",
+     "sea": ""
+    },
+    "karakala": {
+     "letter": "C",
+     "region": "aventina",
+     "land": "macella nevia southgate",
+     "sea": ""
+    },
+    "klaudia": {
+     "letter": "C",
+     "region": "kaelia",
+     "land": "cirkana kastranova kolossea macella",
+     "sea": ""
+    },
+    "kastranova": {
+     "letter": "C",
+     "region": "kaelia",
+     "land": "isida kastrena klaudia macella",
+     "sea": ""
+    },
+    "macella": {
+     "letter": "C",
+     "region": "kaelia",
+     "land": "cirkana karakala kastranova klaudia nevia",
+     "sea": ""
+    },
+    "kartara1": {
+     "letter": null,
+     "region": "sea3",
+     "land": "",
+     "sea": ""
+    },
+    "kartara2": {
+     "letter": null,
+     "region": "sea3",
+     "land": "",
+     "sea": ""
+    },
+    "atenara1": {
+     "letter": null,
+     "region": "sea7",
+     "land": "",
+     "sea": ""
+    },
+    "atenara2": {
+     "letter": null,
+     "region": "sea7",
+     "land": "",
+     "sea": ""
+    },
+    "atenara3": {
+     "letter": null,
+     "region": "sea7",
+     "land": "",
+     "sea": ""
+    },
+    "portova": {
+     "letter": null,
+     "region": null,
+     "land": "",
+     "sea": ""
+    }
+   },
+   "start": {
+    "carts": "camp, first step through one of four gates",
+    "ships": "first space of the track"
+   },
+   "track": [
+    [
+     "start"
+    ],
+    [
+     "3 coins"
+    ],
+    [
+     "1 brick"
+    ],
+    [
+     "house site brick",
+     "house site food"
+    ],
+    [
+     "5 coins"
+    ],
+    [
+     "1 food or tool"
+    ],
+    [
+     "1 wine or cloth"
+    ],
+    [
+     "house site tool",
+     "house site wine",
+     "house site cloth"
+    ],
+    [
+     "score one god"
+    ]
+   ],
+   "extra_costs": [
+    {},
+    {
+     "any": 1
+    },
+    {
+     "any": 1
+    },
+    {
+     "cloth": 1
+    },
+    {
+     "cloth": 1
+    },
+    {
+     "any": 1,
+     "cloth": 1
+    },
+    {
+     "cloth": 2
+    }
+   ]
+  },
+  "volcano": {
+   "cities": {
+    "syrakosa": {
+     "letter": null,
+     "region": null,
+     "land": "helora katania menaia ragusina",
+     "sea": "helora katania lokrina messania"
+    },
+    "segestra": {
+     "letter": "D",
+     "region": "lilyba",
+     "land": "kurilia lilybara panora",
+     "sea": ""
+    },
+    "lilybara": {
+     "letter": "D",
+     "region": "lilyba",
+     "land": "segestra termana",
+     "sea": "panora termana"
+    },
+    "panora": {
+     "letter": "D",
+     "region": "panorma",
+     "land": "himerana kurilia segestra",
+     "sea": "himerana kaleakta lilybara"
+    },
+    "kurilia": {
+     "letter": "D",
+     "region": "panorma",
+     "land": "himerana panora segestra termana",
+     "sea": ""
+    },
+    "himerana": {
+     "letter": "D",
+     "region": "panorma",
+     "land": "kurilia montania panora petrina",
+     "sea": "kaleakta panora"
+    },
+    "termana": {
+     "letter": "C",
+     "region": "termara",
+     "land": "agrigena kurilia lilybara montania",
+     "sea": "agrigena lilybara"
+    },
+    "montania": {
+     "letter": "C",
+     "region": "termara",
+     "land": "agrigena ennalia himerana termana",
+     "sea": ""
+    },
+    "agrigena": {
+     "letter": "C",
+     "region": "termara",
+     "land": "gelania montania termana",
+     "sea": "gelania termana"
+    },
+    "petrina": {
+     "letter": "C",
+     "region": "ennara",
+     "land": "ennalia himerana kaleakta",
+     "sea": ""
+    },
+    "ennalia": {
+     "letter": "C",
+     "region": "ennara",
+     "land": "gelania hadrania menaia montania petrina",
+     "sea": ""
+    },
+    "kaleakta": {
+     "letter": "B",
+     "region": "kaleara",
+     "land": "hadrania petrina tyndaria",
+     "sea": "himerana panora tyndaria"
+    },
+    "hadrania": {
+     "letter": "B",
+     "region": "kaleara",
+     "land": "ennalia kaleakta katania tauromena",
+     "sea": ""
+    },
+    "tyndaria": {
+     "letter": "B",
+     "region": "tindara",
+     "land": "kaleakta messania tauromena",
+     "sea": "hipponia kaleakta messania"
+    },
+    "messania": {
+     "letter": "B",
+     "region": "tindara",
+     "land": "hipponia lokrina tauromena tyndaria",
+     "sea": "hipponia lokrina syrakosa tauromena tyndaria"
+    },
+    "tauromena": {
+     "letter": "B",
+     "region": "tindara",
+     "land": "hadrania katania messania tyndaria",
+     "sea": "katania messania"
+    },
+    "katania": {
+     "letter": "C",
+     "region": "katanara",
+     "land": "hadrania menaia syrakosa tauromena",
+     "sea": "syrakosa tauromena"
+    },
+    "menaia": {
+     "letter": "C",
+     "region": "katanara",
+     "land": "ennalia gelania katania ragusina syrakosa",
+     "sea": ""
+    },
+    "gelania": {
+     "letter": "C",
+     "region": "gelara",
+     "land": "agrigena ennalia menaia ragusina",
+     "sea": "agrigena helora"
+    },
+    "ragusina": {
+     "letter": "C",
+     "region": "gelara",
+     "land": "gelania helora menaia syrakosa",
+     "sea": ""
+    },
+    "helora": {
+     "letter": "C",
+     "region": "gelara",
+     "land": "ragusina syrakosa",
+     "sea": "gelania syrakosa"
+    },
+    "hipponia": {
+     "letter": "B",
+     "region": "bruttia",
+     "land": "messania skolacia",
+     "sea": "messania tyndaria"
+    },
+    "skolacia": {
+     "letter": "B",
+     "region": "bruttia",
+     "land": "hipponia lokrina",
+     "sea": "lokrina"
+    },
+    "lokrina": {
+     "letter": "B",
+     "region": "bruttia",
+     "land": "messania skolacia",
+     "sea": "messania skolacia syrakosa"
+    }
+   },
+   "start": "syrakosa",
+   "extra_costs": [
+    {},
+    {
+     "any": 1
+    },
+    {
+     "any": 1
+    },
+    {
+     "cloth": 1
+    },
+    {
+     "cloth": 1
+    },
+    {
+     "any": 1,
+     "cloth": 1
+    },
+    {
+     "cloth": 2
+    }
+   ],
+   "volcano": {
+    "regions": {
+     "kaleara": "tool",
+     "tindara": "food",
+     "katanara": "wine"
+    },
+    "region_tiles": 12,
+    "other_tiles": 9,
+    "other_tiles_used_by_players": {
+     "2": 0,
+     "3": 3,
+     "4": 6,
+     "5": 9
+    },
+    "tiles_drawn_before_the_start": {
+     "2": 3,
+     "3": 2,
+     "4": 1,
+     "5": 0
+    }
+   }
+  },
+  "oursea": {
+   "cities": {
+    "glevenna": {
+     "letter": "B",
+     "region": "britenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "britara"
+    },
+    "londrina": {
+     "letter": "B",
+     "region": "britenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "britara"
+    },
+    "lutessa": {
+     "letter": "A",
+     "region": "gallessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "britara"
+    },
+    "burdenna": {
+     "letter": "A",
+     "region": "gallessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "atlana"
+    },
+    "massenna": {
+     "letter": "A",
+     "region": "gallessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "ligusa"
+    },
+    "brigenna": {
+     "letter": "A",
+     "region": "hispenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "atlana"
+    },
+    "olisenna": {
+     "letter": "A",
+     "region": "hispenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "atlana"
+    },
+    "malagna": {
+     "letter": "A",
+     "region": "hispenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "ibera"
+    },
+    "valessa": {
+     "letter": "A",
+     "region": "hispenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "ibera"
+    },
+    "genessa": {
+     "letter": "B",
+     "region": "italessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "ligusa"
+    },
+    "romessa": {
+     "letter": "B",
+     "region": "italessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "tirena"
+    },
+    "neapessa": {
+     "letter": "B",
+     "region": "italessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "tirena"
+    },
+    "syressa": {
+     "letter": "B",
+     "region": "italessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "ionara"
+    },
+    "akilenna": {
+     "letter": "B",
+     "region": "dalmessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "adriana"
+    },
+    "salessa": {
+     "letter": "B",
+     "region": "dalmessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "adriana"
+    },
+    "tessenna": {
+     "letter": "D",
+     "region": "hellenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egeana"
+    },
+    "atessa": {
+     "letter": "D",
+     "region": "hellenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egeana"
+    },
+    "kesarenna": {
+     "letter": "D",
+     "region": "africana",
+     "land": "",
+     "sea": "",
+     "in_sea": "ibera"
+    },
+    "kartessa": {
+     "letter": "D",
+     "region": "africana",
+     "land": "",
+     "sea": "",
+     "in_sea": "ibera"
+    },
+    "leptenna": {
+     "letter": "D",
+     "region": "africana",
+     "land": "",
+     "sea": "",
+     "in_sea": "ionara"
+    },
+    "kyressa": {
+     "letter": "C",
+     "region": "egyptessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "ionara"
+    },
+    "alexenna": {
+     "letter": "C",
+     "region": "egyptessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "egypta"
+    },
+    "antessa": {
+     "letter": "C",
+     "region": "syrienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egypta"
+    },
+    "ptolenna": {
+     "letter": "C",
+     "region": "syrienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egypta"
+    },
+    "bizenna": {
+     "letter": "C",
+     "region": "asienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "euxina"
+    },
+    "efessa": {
+     "letter": "C",
+     "region": "asienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egeana"
+    },
+    "sidenna": {
+     "letter": "C",
+     "region": "asienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egypta"
+    },
+    "trapessa": {
+     "letter": "C",
+     "region": "asienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "euxina"
+    },
+    "tomessa": {
+     "letter": "C",
+     "region": "sarmenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "euxina"
+    },
+    "kersenna": {
+     "letter": "C",
+     "region": "sarmenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "euxina"
+    }
+   },
+   "seas": {
+    "britara": "atlana",
+    "atlana": "britara ibera",
+    "ibera": "atlana ionara ligusa tirena",
+    "ligusa": "ibera tirena",
+    "tirena": "ibera ionara ligusa",
+    "ionara": "adriana egeana egypta ibera tirena",
+    "adriana": "ionara",
+    "egeana": "egypta euxina ionara",
+    "egypta": "egeana ionara",
+    "euxina": "egeana"
+   },
+   "start": "any sea; one cart waits beside the prize boxes",
+   "extra_costs": [
+    {
+     "any": 1
+    },
+    {
+     "any": 1
+    },
+    {
+     "any": 1
+    },
+    {
+     "wine": 1
+    },
+    {
+     "cloth": 1
+    },
+    {
+     "any": 1,
+     "cloth": 1
+    },
+    {
+     "cloth": 2
+    }
+   ],
+   "prize_boxes": [
+    [
+     "1 brick",
+     "house for 12 coins and no goods",
+     "4 coins",
+     "buy 1 good, 1 more of it free"
+    ],
+    [
+     "1 brick",
+     "buy 1 market card at its price",
+     "swap 1 good for 1 cloth",
+     "sell 1 good for 2 coins more"
+    ],
+    [
+     "1 brick",
+     "1 food or 1 tool",
+     "swap 1 brick for any good",
+     "3 more ship steps, before other prizes"
+    ]
+   ]
+  },
+  "narrowsea": {
+   "cities": {
+    "londrina": {
+     "letter": "?",
+     "region": "britenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "britara"
+    },
+    "lutessa": {
+     "letter": "?",
+     "region": "gallessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "britara"
+    },
+    "burdenna": {
+     "letter": "?",
+     "region": "gallessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "atlana"
+    },
+    "massenna": {
+     "letter": "?",
+     "region": "gallessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "ligusa"
+    },
+    "olisenna": {
+     "letter": "?",
+     "region": "hispenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "atlana"
+    },
+    "valessa": {
+     "letter": "?",
+     "region": "hispenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "ibera"
+    },
+    "genessa": {
+     "letter": "?",
+     "region": "italessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "ligusa"
+    },
+    "romessa": {
+     "letter": "?",
+     "region": "italessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "tirena"
+    },
+    "neapessa": {
+     "letter": "?",
+     "region": "italessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "tirena"
+    },
+    "akilenna": {
+     "letter": "?",
+     "region": "dalmessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "adriana"
+    },
+    "salessa": {
+     "letter": "?",
+     "region": "dalmessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "adriana"
+    },
+    "tessenna": {
+     "letter": "?",
+     "region": "hellenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egeana"
+    },
+    "atessa": {
+     "letter": "?",
+     "region": "hellenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egeana"
+    },
+    "kesarenna": {
+     "letter": "?",
+     "region": "africana",
+     "land": "",
+     "sea": "",
+     "in_sea": "ibera"
+    },
+    "kartessa": {
+     "letter": "?",
+     "region": "africana",
+     "land": "",
+     "sea": "",
+     "in_sea": "ibera"
+    },
+    "leptenna": {
+     "letter": "?",
+     "region": "libyenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "ionara"
+    },
+    "kyressa": {
+     "letter": "?",
+     "region": "libyenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "ionara"
+    },
+    "alexenna": {
+     "letter": "?",
+     "region": "egyptessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "egypta"
+    },
+    "tyressa": {
+     "letter": "?",
+     "region": "egyptessa",
+     "land": "",
+     "sea": "",
+     "in_sea": "egypta"
+    },
+    "bizenna": {
+     "letter": "?",
+     "region": "asienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "euxina"
+    },
+    "efessa": {
+     "letter": "?",
+     "region": "asienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "egeana"
+    },
+    "trapessa": {
+     "letter": "?",
+     "region": "asienna",
+     "land": "",
+     "sea": "",
+     "in_sea": "euxina"
+    },
+    "kersenna": {
+     "letter": "?",
+     "region": "sarmenna",
+     "land": "",
+     "sea": "",
+     "in_sea": "euxina"
+    }
+   },
+   "seas": {
+    "britara": "atlana",
+    "atlana": "britara ibera",
+    "ibera": "atlana ionara ligusa tirena",
+    "ligusa": "ibera tirena",
+    "tirena": "ibera ionara ligusa",
+    "ionara": "adriana egeana egypta ibera tirena",
+    "adriana": "ionara",
+    "egeana": "egypta euxina ionara",
+    "egypta": "egeana ionara",
+    "euxina": "egeana"
+   },
+   "start": "any sea; one cart waits beside the prize boxes",
+   "extra_costs": [
+    {
+     "any": 1
+    },
+    {
+     "any": 1
+    },
+    {
+     "any": 1
+    },
+    {
+     "wine": 1
+    },
+    {
+     "cloth": 1
+    },
+    {
+     "any": 1,
+     "cloth": 1
+    },
+    {
+     "cloth": 2
+    }
+   ],
+   "prize_boxes": [
+    [
+     "1 brick",
+     "house for 12 coins and no goods",
+     "4 coins",
+     "buy 1 good, 1 more of it free"
+    ],
+    [
+     "1 brick",
+     "buy 1 market card at its price",
+     "swap 1 good for 1 cloth",
+     "sell 1 good for 2 coins more"
+    ],
+    [
+     "1 brick",
+     "1 food or 1 tool",
+     "swap 1 brick for any good",
+     "3 more ship steps, before other prizes"
+    ]
+   ]
+  }
+ },
+ "forum_tiles": [
+  {
+   "key": "errand",
+   "colour": "blue",
+   "with": "arch",
+   "effect": "Buy 1 good during your Builder turn",
+   "copies": 1
+  },
+  {
+   "key": "short",
+   "colour": "blue",
+   "with": "arch",
+   "effect": "Passing a busy line costs no step",
+   "copies": 1
+  },
+  {
+   "key": "taste",
+   "colour": "blue",
+   "with": "pref",
+   "effect": "Take any good of that region as your bonus",
+   "copies": 1
+  },
+  {
+   "key": "wine",
+   "colour": "blue",
+   "with": "merc",
+   "effect": "Sell wine for 8 coins each",
+   "copies": 1
+  },
+  {
+   "key": "pawn",
+   "colour": "blue",
+   "with": null,
+   "effect": "Sell 1 good a turn for 2 coins less",
+   "copies": 1
+  },
+  {
+   "key": "veteran",
+   "colour": "blue",
+   "with": "sen",
+   "effect": "A Patron may act as a Censor",
+   "copies": 1
+  },
+  {
+   "key": "bazaar",
+   "colour": "green",
+   "with": "merc",
+   "effect": "Trade 6 single goods of any kind",
+   "copies": 1
+  },
+  {
+   "key": "recall",
+   "colour": "green",
+   "with": null,
+   "effect": "Take 1 played card back into your hand",
+   "copies": 1
+  }
+ ],
+ "forum_tiles_compared": "all 8 equal (picture of the printed tiles); \"a turn\" on pawn is our wording, the tile gives no limit"
+}

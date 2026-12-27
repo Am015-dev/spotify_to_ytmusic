@@ -1,0 +1,97 @@
+{
+ "box": "x5",
+ "printed": "72 wire tiles, 11 kit jobs (each a job card and a rule card), leaflet, score sheet, 3 bags",
+ "in_source": 72,
+ "source": "free leaflet (two languages), official answers page (dated 29 Oct 2026), publisher's product photos, one player report with table photos (23 Dec 2026)",
+ "cards": [
+  {
+   "key": "end wires for jobs 1-66",
+   "effect": "sort as 0 and 13, one value of their own, cut together; level 1: like blue, no token on a miss, the owner says what it is; level 2: a wrong number explodes; probes may look for them, only end and red wires hit with another number: level 1 owner points out an end wire, level 2 boom; no note card, no sweep; the damper stops the explosion"
+  },
+  {
+   "key": "kit job 1",
+   "red": 1,
+   "yellow": "2 of 3",
+   "end": 2,
+   "effect": "end wires count 0 and 13 for set-up and for the job; swap and hook cards may move them; player report (not official): the two end wires are cut last and together; rest of the rule card ?"
+  },
+  {
+   "key": "kit job 2",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "player report with photo: each player pushes their even-valued blue wires a step forward of the row (toward the centre), so parity is public; no equipment cards; official answer: an end wire must be its holder's own last cut (not the game's last); counts ?"
+  },
+  {
+   "key": "kit job 3",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "story about hide and seek; card fragment speaks of more wires than needed (rest hidden); official answer: swap and hook cards may move an end wire; rest ?"
+  },
+  {
+   "key": "kit job 4",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "official answer: the one-star end wire and a lone 'orphan' wire may be cut by pair cut or solo cut; swap and hook cards may move an end wire; rest ?"
+  },
+  {
+   "key": "kit job 5",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "official answer: some wires lie resting on top of two others; picking a resting wire with the same number as one of the two below can leave that pair uncuttable; rest ?"
+  },
+  {
+   "key": "kit job 6",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "official answer: a player holding both end wires (after swap or hook) solo cuts them, always last; rest ?"
+  },
+  {
+   "key": "kit job 7",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "official answer: wires stand in columns; 2 or 4 top wires of a column may be solo cut; a player holding both end wires solo cuts them last; rest ?"
+  },
+  {
+   "key": "kit job 8",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "card fragment: a small boxed wire count on the set-up side (unread); EXPANSION-RULES hint: wires lie over others, probes need free wires, info tokens go on one row, the sweep also counts covered wires; rest ?"
+  },
+  {
+   "key": "kit job 9",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "official answer: an end wire copies the value of a blue wire (red or yellow may sit between them); for every equipment its value stays 'end'; a two-stand player does not say which stand holds it; rest ?"
+  },
+  {
+   "key": "kit job 10",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "official answer: wires are either standing or lying; probes may point only at standing wires; swap and hook keep a moved wire's posture; the vaporiser card cuts lying wires too; rest ?"
+  },
+  {
+   "key": "kit job 11",
+   "red": "?",
+   "yellow": "?",
+   "end": "?",
+   "effect": "two towers of wires in the middle; official answer: equipment cannot be used on tower tiles; card fragment: a number, split in two, at the centre, face up (rest hidden)"
+  }
+ ],
+ "unknown": [
+  "rule cards of kit jobs 1-11 (no photo or text of any full rule card found)",
+  "red, yellow and end counts of kit jobs 2-11",
+  "which of jobs 1-66 do not allow end wires"
+ ],
+ "disagree": [
+  "a shop article says the end wires must be cut together and a failure ends the game; the leaflet says it depends on the job (optional level 1 on base jobs has no explosion)"
+ ]
+}

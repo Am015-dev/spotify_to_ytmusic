@@ -1,0 +1,533 @@
+{
+ "box": "x3 (solo rival); x6 solo numbers found on the way are under x6_extra",
+ "printed": {
+  "solo action cards": 10,
+  "pair-map solo card": 1,
+  "solo bonus cards": 2
+ },
+ "codes": "P play a bird, D draw, F:<key> gain food (key order), E<n> lay n eggs, + goal cube on, - goal cube off, K wake pink powers (as in engine.js AUTO_CARDS)",
+ "cards": [
+  {
+   "key": "east-01",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "F:rfbxgs+"
+   ],
+   "source": "same as our base-box card; not seen on an Eastern-box face (inferred: the Eastern rule book calls its solo rules the complete original set)",
+   "remove_after_round": 1
+  },
+  {
+   "key": "east-02",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "E1-",
+    "D+"
+   ],
+   "source": "same as our base-box card; not seen on an Eastern-box face (inferred: the Eastern rule book calls its solo rules the complete original set)",
+   "remove_after_round": 2
+  },
+  {
+   "key": "east-03",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "D+",
+    "E2-",
+    "P+"
+   ],
+   "source": "same as our base-box card; not seen on an Eastern-box face (inferred: the Eastern rule book calls its solo rules the complete original set)",
+   "remove_after_round": 3
+  },
+  {
+   "key": "east-04",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "P",
+    "E2-",
+    "D-",
+    "F:rfbxgsK"
+   ],
+   "source": "Eastern-box face seen, same as our base card (official rule book; first two food keys hidden)"
+  },
+  {
+   "key": "east-05",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "E1",
+    "P+",
+    "P+",
+    "E3+"
+   ],
+   "source": "same as our base-box card; not seen on an Eastern-box face (inferred: the Eastern rule book calls its solo rules the complete original set)"
+  },
+  {
+   "key": "east-06",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "F:rfbxgsK",
+    "P",
+    "E2+",
+    "D+"
+   ],
+   "source": "same as our base-box card; not seen on an Eastern-box face (inferred: the Eastern rule book calls its solo rules the complete original set)"
+  },
+  {
+   "key": "east-07",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "P",
+    "D",
+    "F:frbxgsK",
+    "E3+"
+   ],
+   "source": "Eastern-box face seen, same as our base card (publisher photo)"
+  },
+  {
+   "key": "east-08",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "D-",
+    "F:xgsrfbK",
+    "F:bfrxgsK",
+    "P"
+   ],
+   "source": "same as our base-box card; not seen on an Eastern-box face (inferred: the Eastern rule book calls its solo rules the complete original set)"
+  },
+  {
+   "key": "east-09",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "F:xgsrfbK",
+    "E2+",
+    "D",
+    "E3-"
+   ],
+   "source": "Eastern-box face seen, same as our base card (official rule book)"
+  },
+  {
+   "key": "east-10",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "E1+",
+    "F:brfxgsK",
+    "E3-",
+    "D-"
+   ],
+   "source": "Eastern-box face seen, same as our base card (official rule book)"
+  },
+  {
+   "key": "pair-map-card",
+   "kind": "solo action card",
+   "copies": 1,
+   "rounds": [
+    "D+",
+    "E2-",
+    "P-",
+    "P+"
+   ],
+   "source": "official rule book picture, read in full; added to the deck only when the pair map is used"
+  },
+  {
+   "key": "likes-low",
+   "kind": "solo bonus card",
+   "copies": 1,
+   "takes_points_by_level": {
+    "easy": [
+     2,
+     3
+    ],
+    "normal": [
+     3,
+     4
+    ],
+    "hard": [
+     4,
+     5
+    ]
+   },
+   "keeps": "up to 2, lower value first",
+   "source": "official rule book picture"
+  },
+  {
+   "key": "likes-high",
+   "kind": "solo bonus card",
+   "copies": 1,
+   "takes_points_by_level": {
+    "easy": [
+     4,
+     5,
+     6
+    ],
+    "normal": [
+     5,
+     6,
+     7
+    ],
+    "hard": [
+     6,
+     7,
+     8
+    ]
+   },
+   "keeps": "1, the lowest valued",
+   "source": "publisher photo"
+  }
+ ],
+ "pair_map_tracker": {
+  "how": "after a bird or a draw, the marks on the three other rounds of the revealed card choose: start corner, then (after a draw only) space type and habitat. Scan row by row from that corner. At most 15 tokens, 1 a turn, no space bonus.",
+  "source": "official rule book, all four rounds read (vector pictures)",
+  "rounds": {
+   "1": {
+    "mark_rows_used_map_type_habitat": [
+     2,
+     3,
+     4
+    ],
+    "start_corner": {
+     "+": "top-left",
+     "K": "top-right",
+     "none": "bottom-left",
+     "-": "bottom-right"
+    },
+    "space_type": {
+     "+": "food",
+     "-": "nest",
+     "K or none": "other"
+    },
+    "habitat": {
+     "+": "forest",
+     "-": "prairie",
+     "K or none": "marsh"
+    }
+   },
+   "2": {
+    "mark_rows_used_map_type_habitat": [
+     1,
+     3,
+     4
+    ],
+    "start_corner": {
+     "none": "top-left",
+     "+": "top-right",
+     "-": "bottom-left",
+     "K": "bottom-right"
+    },
+    "space_type": {
+     "+": "other",
+     "-": "food",
+     "K or none": "nest"
+    },
+    "habitat": {
+     "+": "marsh",
+     "-": "forest",
+     "K or none": "prairie"
+    }
+   },
+   "3": {
+    "mark_rows_used_map_type_habitat": [
+     1,
+     2,
+     4
+    ],
+    "start_corner": {
+     "-": "top-left",
+     "none": "top-right",
+     "K": "bottom-left",
+     "+": "bottom-right"
+    },
+    "space_type": {
+     "+": "nest",
+     "-": "food",
+     "K or none": "other"
+    },
+    "habitat": {
+     "+": "prairie",
+     "-": "marsh",
+     "K or none": "forest"
+    }
+   },
+   "4": {
+    "mark_rows_used_map_type_habitat": [
+     1,
+     2,
+     3
+    ],
+    "start_corner": {
+     "K": "top-left",
+     "-": "top-right",
+     "+": "bottom-left",
+     "none": "bottom-right"
+    },
+    "space_type": {
+     "+": "nest",
+     "-": "other",
+     "K or none": "food"
+    },
+    "habitat": {
+     "+": "prairie",
+     "-": "forest",
+     "K or none": "marsh"
+    }
+   }
+  }
+ },
+ "goal_counts": {
+  "odd-points": {
+   "round1": 1,
+   "round2": "?",
+   "round3": 4,
+   "round4": "?"
+  },
+  "even-points": {
+   "round1": 1,
+   "round2": "?",
+   "round3": 4,
+   "round4": "?"
+  }
+ },
+ "x6_extra": {
+  "goal_counts": {
+   "t-bee, t-mango, t-emerald, t-topaz, t-brilliant (each)": {
+    "round1": 1,
+    "round2": "?",
+    "round3": 4,
+    "round4": "?"
+   },
+   "t-points": {
+    "round1": -1,
+    "round2": "?",
+    "round3": 11,
+    "round4": "?"
+   },
+   "all-values (different point values)": {
+    "round1": 1,
+    "round2": "?",
+    "round3": 3,
+    "round4": "?"
+   },
+   "total of egg limits": {
+    "round1": 8,
+    "round2": "?",
+    "round3": 20,
+    "round4": "?"
+   }
+  },
+  "goal_counts_source": "publisher photo of the two counting cards (round 1 and 3 faces up); same faces in the official German solo rule book",
+  "garden_cards": {
+   "how": "after each normal rival turn, reveal 1; only the current round's line counts; null = rain (nothing). Move 1 bird in the garden from space a to b (1 = leftmost of 5); that bird's track goes up 1, again on a marked step; a full track passes to the column on its right (last wraps to first). 10 in the deck.",
+   "source": "publisher photo, all 12 faces read",
+   "cards": [
+    {
+     "key": "h01",
+     "moves_from_to_by_round": [
+      [
+       5,
+       2
+      ]
+     ],
+     "remove_after_round": 1
+    },
+    {
+     "key": "h02",
+     "moves_from_to_by_round": [
+      [
+       5,
+       4
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "remove_after_round": 2
+    },
+    {
+     "key": "h03",
+     "moves_from_to_by_round": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "remove_after_round": 3
+    },
+    {
+     "key": "h04",
+     "moves_from_to_by_round": [
+      [
+       3,
+       1
+      ],
+      null,
+      [
+       4,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "key": "h05",
+     "moves_from_to_by_round": [
+      null,
+      [
+       2,
+       5
+      ],
+      null,
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "key": "h06",
+     "moves_from_to_by_round": [
+      [
+       4,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      null
+     ]
+    },
+    {
+     "key": "h07",
+     "moves_from_to_by_round": [
+      [
+       4,
+       2
+      ],
+      null,
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "key": "h08",
+     "moves_from_to_by_round": [
+      null,
+      [
+       2,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    {
+     "key": "h09",
+     "moves_from_to_by_round": [
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "key": "h10",
+     "moves_from_to_by_round": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "key": "h09-easy",
+     "moves_from_to_by_round": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "replaces": "h09 on easy"
+    },
+    {
+     "key": "h10-hard",
+     "moves_from_to_by_round": [
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "replaces": "h10 on hard"
+    }
+   ]
+  }
+ },
+ "differences_from_ours": [
+  "pair map: our rival draws corner, habitat and type at random; printed uses the tracker above and the card's marks",
+  "pair map: the pair-map solo card joins the deck (11 cards)",
+  "garden: our rival rains 1 time in 4 and moves random birds; printed has the 12 cards above",
+  "solo bonus cards: ours match the two printed ones"
+ ],
+ "unknown": [
+  "goal counts in rounds 2 and 4 for odd-points, even-points and the other x6 goals (other side of the two counting cards)",
+  "6 of the 10 action cards not seen on an Eastern-box face"
+ ]
+}
