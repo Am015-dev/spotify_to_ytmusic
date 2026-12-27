@@ -36,7 +36,7 @@ function flyAll(list, ms) {
     if (m.to.k === 'hand' && !m.to.id && m.to.seat === UI.view) bx = Math.min(innerWidth - w / 2, x.b.x + x.b.w + w / 2);   // it comes to lie after the last card
     d.className = 'fly' + (m.card ? ' card1' : ''); d.innerHTML = m.html; d.setAttribute('data-volatile', ''); d.setAttribute('aria-hidden', 'true');
     d.style.cssText = 'left:' + (ax - w / 2) + 'px;top:' + (ay - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px'; document.body.appendChild(d); els.push(d);
-    if (m.hide !== false && x.a.el && /^(die|tray|hand)$/.test(m.from.k)) x.a.el.classList.add('gone');
+    if (m.hide !== false && x.a.el && !x.a.el.closest('#tabs') && /^(die|tray|hand)$/.test(m.from.k)) x.a.el.classList.add('gone');
     var dx = bx - ax, dy = by - ay, lift = Math.min(70, 20 + Math.hypot(dx, dy) * .12);
     d.animate([{ transform: 'translate(0,0) scale(' + (m.start || 1) + ')' }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - lift) + 'px) scale(' + (1 + k) * .54 + ')', offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: Math.max(60, T - 40 * Math.min(i, 5)), delay: Math.min(60, T / 10) * Math.min(i, 5), easing: 'cubic-bezier(.35,.1,.25,1)', fill: 'both' });
   });
@@ -113,13 +113,13 @@ function step(e, A) {
     case 'pw': {
       return (e.seat === UI.actor && !e.pink && !e.white && UI.cube ? cubeTo(e.seat, e.moved ? UI.cube.h : e.h, e.moved ? UI.cube.c : e.c) : Promise.resolve()).then(function () {
         var el = slotEl(e.seat, e.h, e.c), t = powerSay(e); sfx(e.pink ? 'pink' : 'chirp'); if (el) el.classList.add('firing');
-        bubble(el, '<b>' + esc(B[e.id].n) + '</b> ' + t, me ? 'me' : ''); say(e.seat, B[e.id].n + (e.pink ? ' reacts: ' : ': ') + (e.txt || '').replace('cached', 'stored') + '.');
+        bubble(el, '<b>' + esc(B[e.id].n) + '</b> ' + t, me ? 'me' : ''); say(e.seat, B[e.id].n + (e.pink ? ' reacts: ' : ': ') + (e.txt || '').replace('cached', 'stored').replace(/!$/, '') + (/!$/.test(e.txt || '') ? '!' : '.'));
         return rest(350).then(function () { return fly(); }).then(function () { var f = slotEl(e.seat, e.h, e.c); if (f) { f.classList.add('firing'); stepFace(e, f); } return rest(me ? 800 : 1000); });
       });
     }
     case 'play': {
       sfx('play'); var pts = pl(B[e.id].p, 'point'); UI.cube = null;
-      say(e.seat, n + (me ? ' play ' : ' plays ') + B[e.id].n + ': ' + pts + '.');
+      var paid = e.paid ? ', ' + pl(e.paid, 'egg') + ' paid' : ''; say(e.seat, n + (me ? ' play ' : ' plays ') + B[e.id].n + ': ' + pts + paid + '.');
       var held = !me && !isPhone() ? holdUp(e.id) : null;
       return Promise.resolve(held).then(function () { return flyAll(movesOf(A, Z, e).concat(A.pl[e.seat].spent[3] !== Z.pl[e.seat].spent[3] ? [{ from: { k: 'heap', seat: e.seat }, to: { k: 'phead', seat: e.seat }, html: cube(e.seat), w: isPhone() ? 26 : 44 }] : []), 700); })
         .then(function () { show(Z); var f = slotEl(e.seat, e.h, e.c); if (f) { f.classList.add('landed'); stepFace(e, f); } bubble(f, '+' + pts, 'pts'); bump(me ? '#mine .me0 em' : '#rvl .rp.on em'); return rest(me ? 800 : 1100); });
@@ -160,7 +160,7 @@ function holdUp(id) {   // the rival holds the bird up over the rival's own mat,
 function goalStep(e, A) {
   var res = e.res, cnt = res.cnt.map(function (v, i) { return whoIs(i) + ' ' + v; }).join(', '); UI.need = 'goals'; UI.counting = true; sfx('goal'); render();
   var row = $('#goals .gr[data-r="' + e.r + '"]'); if (row) row.classList.add('count');
-  var none = PP.GOL[res.gid].test.t === 'none'; UI.capB = ''; UI.cap = 'Round ' + (e.r + 1) + ' is over. ' + (none ? 'No goal: the cubes come home.' : PP.GOL[res.gid].n + ': ' + cnt + '.'); if (G.pair && isPhone()) UI.mapUp = false; drawLine();
+  var none = PP.GOL[res.gid].test.t === 'none'; UI.capB = ''; UI.cap = 'Round ' + (e.r + 1) + ' is over. ' + (none ? 'No goal: the cubes come home.' : PP.GOL[res.gid].n + ': ' + cnt + '.' + (!G.pair && res.pts.some(function (v, i) { return v > 0 && res.cnt.filter(function (c) { return c === res.cnt[i]; }).length > 1; }) ? ' Tie: points shared.' : '')); if (G.pair && isPhone()) UI.mapUp = false; drawLine();
   return wait(aMs(2200)).then(function () {
     return flyAll(res.pts.map(function (v, i) { return i; }).filter(function (i) { return res.pts[i] > 0 && G.goalSide !== 'blue'; }).map(function (i) { return { from: { k: 'phead', seat: i }, to: { k: 'place', r: e.r }, html: cube(i), w: 40 }; }), 700);
   }).then(function () {

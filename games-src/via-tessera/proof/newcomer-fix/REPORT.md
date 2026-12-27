@@ -1,0 +1,5 @@
+# Via Tessera: fixes for the newcomer's test of 27 Dec (not deployed; printed numbers and effects unchanged)
+Fixed: 1 Produce shows only what fits and says the storehouse is full. 2 "Play a real game" after a lesson. 3 the Envoy warns before it is played. 4 "pays". 5 two stalls are named in one line, so the fish add up (checked on the line's text, not in a played game).
+6 the result says why the game ended; a last house now announces the last turn. 7 market places are numbered, the direction is said, your house is marked "you". 8 a second tap on a region produces. 9 fish words for Harbour Clerk, Tax Farmer, Quartermaster.
+10 a first visit is the base box ("All extras" stays one tap away; a saved choice is kept). 11 the title says "with extras" (no number to disagree with the box page); a lesson no longer changes your level. 12 "1 tool"; "roof prices" reworded.
+Tests: newcomer-test.js (new, phone and laptop), rules, content, extras-check, extras-check-ui (now picks All extras first) pass; 8 scenarios open. ?look=3d opens on both sizes with no page error (picture 6).

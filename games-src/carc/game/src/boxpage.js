@@ -17,7 +17,7 @@ const BXP = (() => {
   const g = (k, l, ids, note) => ({ k, l, ids, note });
   const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const RULE = {};   // set -> the rule lines every tile of it carries
-  const tiles = (sets, note) => { const ids = []; sets.forEach(s => SETS[s].forEach(i => ids.push(...rep('t:' + i, TT[i].c || 1)))); return g('t', 'Tiles', ids, note); };
+  const tiles = (sets, note) => { const ids = []; sets.forEach(s => SETS[s].forEach(i => ids.push(...rep('t:' + i, TT[i].c || 1)))); return g('t', 'Tiles', ids, [note, ...sets.map(s => RULE[s] ? RULE[s]().map(r => r[1]).join(' ') : '')].filter(Boolean).join(' ')); };
   function tileCard(i) {
     const d = TT[i], sd = e => list(e.map(x => SIDE[x])), x = [], y0 = [];
     d.C.forEach(c => x.push(`Town on the ${sd(c.e)} side${c.e.length > 1 ? 's' : ''}${c.p ? ', with a banner' : ''}${c.g ? ', with ' + c.g : ''}.`));
@@ -42,7 +42,6 @@ const BXP = (() => {
     if (d.C.length) y.push(...rules('score', 1, 2));
     if (!y.length) y.push(...rules('farm', 0, 1));
     if (d.set === 'wy') { if (d.vol) y.push(...rules('wyrm', 0, 1)); if (d.wyr) y.push(...rules('wyrm', 1)); if (d.lady != null) y.push(...rules('lady', 0, 1)); if (d.gate) y.push(...rules('lady', 1, 2)); }
-    else y.push(...(RULE[d.set] ? RULE[d.set]() : []));
     return { n: d.n, ty: d.set === 'mp' ? 'Printed on the sheet' : d.half ? 'Half tile' : d.c ? 'Land tile' : 'Start board square', pic: d.set === 'cp' ? `<svg viewBox="0 0 100 100" aria-hidden="true">${tileSVG(i, { town: 1 })}</svg>` : tileSvg(i, 0), x: x.join(' '), y };
   }
   const card = id => id[0] === 't' ? tileCard(+id.slice(2)) : TOK[id]();
@@ -99,17 +98,17 @@ const BXP = (() => {
     ['x35', 'Famous monasteries (first set)', 'mo', 6, () => [tiles(['mo'])]],
     ['x36', 'Famous monasteries (second set)', 'm2', 6, () => [tiles(['m2'])]],
     ['x37', 'Half tiles', 'hf', 24, () => [tiles(['hf'])]],
-    ['x38', 'City festival promo', 'da', 3, () => [tiles(['da'])]],
+    ['x38', 'City festival', 'da', 3, () => [tiles(['da'])]],
     ['x39', 'Fair tiles, one a year', 'fa', 10, () => [tiles(['fa'])]],
     ['x40', 'Lookout towers', 'lo', 12, () => [tiles(['lo'])]],
     ['x41', 'The big tent', 'ci', 43, () => { const n = {}; STOCK.animals.forEach(v => n[v] = (n[v] || 0) + 1);
       return [tiles(['ci']), g('a', 'Animal tokens', [].concat(...Object.keys(n).map(v => tok('a:' + v, n[v], 'Animal worth ' + v, 'Animal token', 'circus', () => R(['circus']))))), g('o', 'Tent', tok('o:tent', 1, 'Tent', 'Piece', 'tent', () => R(['circus']))), g('f', 'Showmasters', figs('showmaster', 0, 6, 1, () => R(['showmaster'])))]; }],
-    ['x42', 'Fair-city markets', 'fm', 4, () => [g('t', 'Double tiles', ['w', 'm', 'b', 't'].map((q, i) => tok('o:mk' + q, 1, 'Double tile: ' + ['wagon makers', 'mint', 'book binders', 'tanners'][i], 'Double tile, start of the map', () => `<svg viewBox="0 0 200 100" aria-hidden="true">${['a', 'd'].map((z, x) => `<g transform="translate(${x * 100} 0)">${tileSVG(TT.findIndex(d => d.id === 'FM_' + q + z), { town: 1, ill: ILLS['FM_' + q + z] })}</g>`).join('')}<g transform="translate(168 30) scale(.8)">${MKTBLD[['wagon', 'mint', 'binder', 'tanner'][i]]}</g></svg>`, () => [['Trade', Object.values(MKTTXT)[i]]].concat(R(['market'])))).flat())]],
+    ['x42', 'The market city', 'fm', 4, () => [g('t', 'Double tiles', ['w', 'm', 'b', 't'].map((q, i) => tok('o:mk' + q, 1, 'Double tile: ' + ['wagon makers', 'mint', 'book binders', 'tanners'][i], 'Double tile, start of the map', () => `<svg viewBox="0 0 200 100" aria-hidden="true">${['a', 'd'].map((z, x) => `<g transform="translate(${x * 100} 0)">${tileSVG(TT.findIndex(d => d.id === 'FM_' + q + z), { town: 1, ill: ILLS['FM_' + q + z] })}</g>`).join('')}<g transform="translate(168 30) scale(.8)">${MKTBLD[['wagon', 'mint', 'binder', 'tanner'][i]]}</g></svg>`, () => [['Trade', Object.values(MKTTXT)[i]]].concat(R(['market'])))).flat())]],
     ['x43', 'Orchards', 'tr', 30, () => [tiles(['tr']), g('o', 'Fruit tokens', [].concat(...[1, 2, 3, 4, 5, 6].map(f => [].concat(...STOCK.fruit.map(v => tok(`q:${f}:${v}`, 1, `${['Blue','Orange','Red','Black','Green','Yellow'][f-1]} fruit, worth ${v}`, 'Fruit token', 'fruit' + f, () => R(['small9'])))))))]],
     ['x44', 'Toll houses', 'tl', 16, () => [tiles(['tl']), g('o', 'Toll houses', [].concat(...PNAMES.map((c, i) => tok('o:tl' + i, 1, c + ' toll house, 1 and 2', 'Piece', () => `<span style="--c:${PCOL[i]}">${xpSvg('toll')}</span>`, () => R(['toll'])))))]],
     ['x45', 'Country maps', 'mp', 265, () => MAPS.slice(0, 10).map((M, i) => { const n = q => 't:' + TT.findIndex(d => d.id === q), y = q => (TT.find(d => d.id === q[0]).fy || 0), sq = M.grid.join('');
-      return g('m' + (i + 1), M.nm, tok('o:sheet' + i, 1, `Map ${i + 1}: ${M.nm}`, 'Map sheet', () => mapSheet(M), () => [['Map', MAPSAY(M)]].concat(R(['sheet']))).concat(M.town.map(([q]) => n(q)), M.link.filter(q => !y(q)).map(([q]) => n(q)),
-        M.link.filter(q => y(q) % 2).map(([q]) => n(q)), tok('o:sight', (sq.match(/H/g) || []).length, 'Sight', 'Printed on the sheet', () => xpSvg('sheet'), () => R(['chips2', 4, 6])), tok('o:cart', (sq.match(/k/g) || []).length, 'Cart square', 'Printed on the sheet', () => xpSvg('mapchip'), () => R(['chips2', 6, 9])))); }), { p: 'Ten sheets, one switch: choose the map and one of the three village rules on the Extras page. The eleventh map there, Coast to Coast, is maps 7 and 6 side by side.' }],
+      const G1 = g('m' + (i + 1), M.nm, tok('o:sheet' + i, 1, `Map ${i + 1}: ${M.nm}`, 'Map sheet', () => mapSheet(M), () => [['Map', MAPSAY(M)]]).concat(M.town.map(([q]) => n(q)), M.link.filter(q => !y(q)).map(([q]) => n(q)),
+        M.link.filter(q => y(q) % 2).map(([q]) => n(q)), tok('o:sight', (sq.match(/H/g) || []).length, 'Sight', 'Printed on the sheet', () => xpSvg('sheet'), () => R(['chips2', 4, 6])), tok('o:cart', (sq.match(/k/g) || []).length, 'Cart square', 'Printed on the sheet', () => xpSvg('mapchip'), () => R(['chips2', 6, 9])))); if (!i) G1.note = R(['sheet']).map(r => r[1]).join(' '); return G1; }), { p: 'Ten sheets, one switch: choose the map and one of the three village rules on the Extras page. The eleventh map there, Coast to Coast, is maps 7 and 6 side by side.' }],
     ['x45c', 'Map markers', 'mk', 30, () => [g('c', 'Markers', [].concat(...[0, 1, 2].map(c => [].concat(...[1, 2].map(v => tok(`mk:${c}:${v}`, MKV.filter(q => q === v).length, `${cap(MKC[c])} marker worth ${v}`, 'Marker', () => mkChip(c, v), () => R(['chips'])))))))], { p: 'They need a country map and play differently on each. The rule of each map is in How to play.' }],
     ['x46', 'Peasant risings', 'ri', 12, () => [tiles(['ri'])]],
     ['x47', 'Gift cards', 'gi', 25, () => [g('c', 'Cards', [].concat(...GIFTK.map(k => tok('w:' + k, STOCK.gifts, GIFT_NAME[k], 'Gift card', 'giftbox', GIFT_TXT[k]))))]],
