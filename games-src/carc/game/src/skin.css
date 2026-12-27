@@ -517,7 +517,7 @@ html.sk #modal .card .btn.big{background-color:#a8431f}
 .abbot{position:relative;display:block;width:100%;height:100%}.fi.abbot{display:inline-block}.abbot>.fi,.abbot>.ic,.abbot>.pc{width:100%!important;height:100%!important}.abbot .mitre{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #habb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px 12px;border:2px solid #ffe2a6;border-radius:12px;background:#2f6a22;color:#fff;font:700 16px/1.15 var(--ff)}#habb span{font-weight:800}
 #modal .card .xn{font-size:16px;line-height:1.3;margin:6px 0 0}
-@media (min-width:1024px) and (pointer:fine){.fglow{width:36px!important;height:36px!important;padding:3px}}   /* mouse: small circles, or six of them hide the tile */
+@media (min-width:1024px) and (pointer:fine){.fglow{width:44px!important;height:44px!important;padding:3px}}   /* mouse: small circles, or six of them hide the tile */
 .tl.lift{z-index:5;transition:scale .25s;filter:drop-shadow(0 calc(8px/var(--sc)) calc(8px/var(--sc)) rgba(20,10,0,.55))}.mp.under{visibility:hidden!important}
 .gxc-res>.endart{align-self:stretch;flex:none}   /* chapter page is a centred column: without this the picture was 0 px wide */
 .endart.win:has(.band)::after{display:none}   /* the cup stood on the hog */
@@ -541,3 +541,8 @@ html.sk .menu.mset .opt{color:#2a1608;background:#fbf3de;border:2px solid #b89a6
 #spotbar{position:absolute;left:0;top:0;z-index:6;display:flex;gap:8px;align-items:center}#spotbar:empty{display:none}
 #spotbar #hturn{flex-direction:row;width:auto;min-height:52px;padding:2px 12px 2px 4px}#spotbar #hturn .tarr{width:42px;height:42px}#spotbar #hturn .tarr svg{width:32px;height:32px}
 body:has(#modal .scrim) #spotbar,body:has(#menu) #spotbar{visibility:hidden}
+/* a village under a yellow square: said on the square itself */
+.glow .vilsq{position:absolute;left:50%;bottom:calc(4px/var(--sc,1));transform:translateX(-50%);z-index:2;background:#6b1d12;color:#fff3dc;border:calc(2px/var(--sc,1)) solid #ffd24a;border-radius:calc(8px/var(--sc,1));padding:calc(1px/var(--sc,1)) calc(5px/var(--sc,1));font:800 calc(12px/var(--sc,1))/1.15 var(--ff);white-space:nowrap;pointer-events:none}
+#htile .whl{transform:rotate(var(--unrot,0deg));transform-box:fill-box;transform-origin:center}   /* the number stays upright in the hand */
+/* quarter and sector names stay readable when the map is zoomed out: never under about 11 px on screen */
+.cap-svg text,.mkt-svg text,.wheel-svg text{font-size:clamp(13px,calc(11px / var(--sc,1)),19px)}

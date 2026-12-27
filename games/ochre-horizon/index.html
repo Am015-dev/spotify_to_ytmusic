@@ -4160,7 +4160,7 @@ function render(v) {
   var G = OH.G; if (!UI.on || !G) return; ['sg', 'sp'].forEach(function (i) { $(i).classList.remove('ring'); }); var s = G.pl.map(function (P, i) { return OH.score(i).total; });
   $('bar').innerHTML = '<button class="ib" id="bmenu" aria-label="Menu">' + A.gl('menu') + '</button><span id="gen">' + (L.wide ? 'Generation ' : 'Gen ') + G.gen + (G.solo ? '/' + OH.gens() : '') + '</span>' + (G.x.x3 && !L.wide ? '<button class="ib sisc' + (UI.ring.sister ? ' chg' : '') + '" data-w="sister" aria-label="Zohra, ' + G.sister + ' percent"><svg viewBox="-46 -46 92 92">' + sisterNow() + '</svg>' + (G.co && G.out ? '' : '<span>' + G.sister + '%</span>') + '</button>' : '') + (G.co && !L.wide ? '<button class="ib sisc" data-w="council" aria-label="The council, my influence ' + OH.influence(0) + '"><i class="gb cd" style="background:' + OH.MAP.PARTY[G.co.rule].col + ';color:#fff">' + A.gl('council') + '</i>' + (G.x.x3 && G.x.x5 ? '' : '<span>' + OH.influence(0) + '</span>') + '</button>' : '') + (G.out && !L.wide ? '<button class="ib sisc" data-w="out" aria-label="Outposts, ' + OH.freeShips(0) + ' of my ships free"><i class="gb cd">' + A.gl('ship') + '</i><span>' + OH.freeShips(0) + '</span></button>' : '') + '<button class="sc" id="syou" data-w="points" style="' + pc(0) + '"><small>You</small><span data-pts>' + s[0] + '</span></button>' + (G.solo || L.wide ? '' : '<button class="sc" data-w="points" style="' + pc(s.indexOf(Math.max.apply(null, s.slice(1)), 1)) + '"><small>' + (s.length > 2 ? 'Best' : 'Rival') + '</small><span>' + Math.max.apply(null, s.slice(1)) + '</span></button>');
   var one = G.pl.length === 2; $('riv').className = one ? 'one' : G.pl.length === 5 ? 'many n4' : 'many'; $('riv').innerHTML = G.solo ? '<div class="rm wood" style="--pc:#9a9a94"><span class="who"><b>Solo game</b><span>' + (G.opts.goal63 ? 'Rating ' + P0().tr + ' of 63, ' : OHAI.left(G) + ' steps to go, ') + (OH.gens() + 1 - G.gen) + ' generations left</span></span></div>' : OH.others(0).map(function (p) { return rivalMat(p, one); }).join('');
-  $('map').innerHTML = mapSVG(); UI.fresh = null;
+  $('map').innerHTML = mapSVG(); UI.fresh = null; if (window.OH3) OH3.sync();
   $('rt').innerHTML = '<i class="gb temp' + (UI.ring.temp ? ' chg' : '') + '">' + A.gl('temp') + '</i>' + G.temp + '°' + (L.wide && G.temp < OH.TEMP_MAX ? '<small>to ' + OH.TEMP_MAX + '°</small>' : ''); $('ro').innerHTML = G.oxy + '%<i class="gb oxy' + (UI.ring.oxy ? ' chg' : '') + '">' + A.gl('oxy') + '</i>';
   $('sg').innerHTML = A.gl('cup') + '<span>' + (G.solo ? 'Points' : 'Goals') + '</span>'; $('sp').innerHTML = A.gl('special') + '<span>Projects</span>';
   myMat(v); myHand();
@@ -4834,7 +4834,7 @@ function begin(o) {
 }
 function title() {
   RUN++; if (hurry) hurry(); closeWin(); hideMove(); UI.on = false; document.body.classList.add('t'); var s = LS.get('oh3_save'), f = LS.get('oh3_first'), old = s && !(s.G && s.G.v === 3); if (old) { LS.del('oh3_save'); s = null; }   // a game with the old cards cannot go on
-  if (!OH.G) OH.newGame({ seed: 5 }); $('map').innerHTML = ''; var G0 = OH.G; OH.newGame({ seed: 5 }); ['s4_4', 's4_5', 's5_5', 's5_6'].forEach(function (x) { OH.G.tiles[x] = { t: 'ocean', o: -1 }; }); [['s4_2', 'city'], ['s3_2', 'greenery'], ['s4_1', 'greenery'], ['s5_2', 'greenery'], ['s6_4', 'city'], ['s6_5', 'greenery'], ['s2_2', 'special'], ['s4_6', 'greenery'], ['s3_5', 'city']].forEach(function (x, i) { OH.G.tiles[x[0]] = { t: x[1], o: i % 2, card: 'p057' }; }); OH.G.temp = -10; OH.G.oxy = 5; OH.G.oceans = 4; $('map').innerHTML = mapSVG(); OH.G = G0;
+  if (!OH.G) OH.newGame({ seed: 5 }); $('map').innerHTML = ''; var G0 = OH.G; OH.newGame({ seed: 5 }); ['s4_4', 's4_5', 's5_5', 's5_6'].forEach(function (x) { OH.G.tiles[x] = { t: 'ocean', o: -1 }; }); [['s4_2', 'city'], ['s3_2', 'greenery'], ['s4_1', 'greenery'], ['s5_2', 'greenery'], ['s6_4', 'city'], ['s6_5', 'greenery'], ['s2_2', 'special'], ['s4_6', 'greenery'], ['s3_5', 'city']].forEach(function (x, i) { OH.G.tiles[x[0]] = { t: x[1], o: i % 2, card: 'p057' }; }); OH.G.temp = -10; OH.G.oxy = 5; OH.G.oceans = 4; $('map').innerHTML = mapSVG(); if (window.OH3) OH3.sync(); OH.G = G0;
   $('title').innerHTML = '<h1>Ochre Horizon</h1><div class="tp wood' + (s && s.G ? ' known' : '') + '">Give a dry red planet warmth, air and seas. Score more points than your rivals.' + (old ? '<br><b>Your saved game used the old cards, so it could not be kept.</b>' : '') + '</div>' + (s && s.G ? '<button class="btn go" data-do="continue">Continue<small>Generation ' + s.G.gen + '</small></button>' : '') + '<button class="btn' + (s && s.G || f ? '' : ' go') + '" data-do="first">First game<small>Learn while you play, in 4 stages</small></button><button class="btn' + (f && !(s && s.G) ? ' go' : '') + '" data-do="quick">Play<small>' + boxLine(NG) + '</small></button><button class="btn" data-do="journey">Journey<small>' + OHJ.line() + '</small></button><div class="two"><button class="btn" data-a="boxes">Boxes and cards</button><button class="btn" data-do="menu">Rules and settings</button></div>'; $('title').classList.add('on'); layout();
 }
 function cont() { var s = LS.get('oh3_save'); if (!s || !s.G || s.G.v !== 3) return title(); if (s.jr && OHJ.again(s)) return; UI.jr = null; resume(s); }
@@ -6327,6 +6327,16 @@ GXV.watch(layout); if (!/[?&]scn=/.test(location.search)) title(); UI.ready = tr
   };
   GXR.init({ key: 'ochre-horizon', title: 'Rules and symbols', pages: rbBook, opens: '[data-do="rules"]',
     colors: { paper: '#fbf1d8', ink: '#2a1a22', soft: '#5a3f45', line: '#d8bd8a', head: '#5a3324', headInk: '#fbe9c4', go: '#a8431f', goInk: '#fff', tile: '#e8cf9c' } });
+})();
+
+</script>
+<script>
+/* ?look=3d: the planet as a relief in 3D (trial, off by default). This little piece is all that every player loads: it fetches models/planet3d.js
+   (three + planet3d.js + tiles3d.js, joined by build.py) only when the address asks for it. No WebGL, or the file does not come: today's planet stays. */
+(function () { 'use strict';
+  if (new URLSearchParams(location.search).get('look') !== '3d') return;
+  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
+  var s = document.createElement('script'); s.src = 'models/planet3d.js?v=f116de3e'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>

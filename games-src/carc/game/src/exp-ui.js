@@ -222,6 +222,9 @@ function xpSvg(n){
   S.stall='<rect x="14" y="30" width="36" height="22" fill="#f4efe2" stroke="#3a1a10" stroke-width="2"/><path d="M8 32 L14 16 H50 L56 32 Z" fill="#c8372d" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/><path d="M25 17 L22 31 M39 17 L42 31" stroke="#fff8e0" stroke-width="5"/><rect x="18" y="40" width="28" height="5" fill="#a06a3a"/>';
   S.arcade='<rect x="12" y="32" width="40" height="20" fill="#6b5a48"/><path d="M14 32 V52 M26 32 V52 M38 32 V52 M50 32 V52" stroke="#3a1a10" stroke-width="6"/><path d="M14 32 V52 M26 32 V52 M38 32 V52 M50 32 V52" stroke="#f0e6cf" stroke-width="3.4"/><path d="M6 33 L16 16 H48 L58 33 Z" fill="#a4482a" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>';
   S.chip='<rect x="10" y="16" width="44" height="32" rx="6" fill="#f6ead2" stroke="#3a1a10" stroke-width="2.2"/><rect x="10" y="24" width="44" height="4" fill="#c8372d"/><rect x="10" y="36" width="44" height="4" fill="#c8372d"/><text x="32" y="34" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#3a1a10">4</text>';
+  // a plain follower (the field signs, the rules, the farmer): the body takes the player colour from --c, red when none is set
+  S.meeple='<path d="M16 58 V40 Q16 30 26 28 L38 28 Q48 30 48 40 V58 Z" style="fill:var(--c,#c8372d)" stroke="#3a1a10" stroke-width="2" stroke-linejoin="round"/>'+
+    '<circle cx="32" cy="20" r="7" fill="#f3c9a0" stroke="#3a1a10" stroke-width="1.8"/>';
   const body=(n==='circus'?S.tent:S[n])||'';
   return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(n==='crown'||n==='outlaw'||n==='gate'?'':sh)+body+'</svg>';
 }
@@ -563,7 +566,7 @@ function signSpots(){
   if(!G||!G.sq||G.sq.add==null||!myTurn('sign'))return;
   const s=sideToAct();
   for(const m of validMoves(s)){
-    if(m.act==='sadd'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Add one','Add a follower beside one of yours here',()=>signAns(m))}
+    if(m.act==='sadd'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,pcHtml('meeple',s),'Add one','Add a follower beside one of yours here',()=>signAns(m))}
     else if(m.act==='stake'){const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);xpGlowBtn(m,s,wx,wy,xpSvg('firework'),'Take home','Take this follower home',()=>signAns(m))}
   }
   placeOverlay()}
@@ -1054,7 +1057,7 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const peopleVals=[[1,'1 person'],[2,'2 people'],[3,'3 people'],[4,'4 people'],[5,'5 people'],...(o.ic?[[6,'6 people']]:[])];
   const rivalVals=[...(o.people>1?[[0,'No rivals']]:[]),[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals'],[4,'4 rivals'],[5,'5 rivals']].map(v=>o.co?[v[0],v[0]?v[0]+(v[0]>1?' helpers':' helper'):'No helpers']:v).filter(v=>v[0]<=cap-o.people);if(o.co&&o.people<2)rivalVals.unshift([0,'Alone']);
-  const rows=[{k:'river',pic:'meeple',n:'River',t:'12 tiles. A river starts the valley.'},{k:'ic',pic:'meeple',n:'Taverns and basilicas',t:'18 tiles. Taverns, basilicas and a champion.'},{k:'tb',pic:'meeple',n:'Merchants and masons',t:'24 tiles. Goods, a mason and a hog.'},...XPBOX.filter(b=>!b.h)].map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${XNOTYET.includes(b.k)?'Not finished yet. ':''}${esc(b.t)}${XSTART.includes(b.k)?' Has its own start: the river stays home.':''}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>${b.k==='mp'&&on?`<div class="opts mapick" role="group" aria-label="Which map">${chips('map',MAPS.map((m,i)=>[i+1,m.nm]))}</div><p class="sub">${esc(MAPSAY(MAPS[o.map-1]))}</p><div class="opts" role="group" aria-label="Village rule">${chips('vil',VILS.map((v,i)=>[i,v[0]]))}</div><p class="sub">${VILS[o.vil||0][1]}</p>`:''}`}).join('');
+  const rows=[{k:'river',pic:'meeple',n:'River',t:'12 tiles. A river starts the valley.'},{k:'ic',pic:'meeple',n:'Taverns and basilicas',t:'18 tiles. Taverns, basilicas and a champion.'},{k:'tb',pic:'meeple',n:'Merchants and masons',t:'24 tiles. Goods, a mason and a hog.'},...XPBOX.filter(b=>!b.h)].map(b=>{const on=!!o[b.k];return `<button type="button" class="xprow" data-x="${b.k}" aria-pressed="${on}"><span class="xppic">${b.pic==='meeple'?pcHtml('meeple',0):xpSvg(b.pic)}</span><span class="xptx"><b>${esc(b.n)}</b><span>${UI.xnote&&UI.xnote.k===b.k?`<b class="xnote">${esc(UI.xnote.t)}</b> `:''}${XNOTYET.includes(b.k)?'Not finished yet. ':''}${esc(b.t)}${XSTART.includes(b.k)?' Has its own start: the river stays home.':''}</span></span><span class="xpmark">${on?'On':'Off'}</span></button>${b.k==='mp'&&on?`<div class="opts mapick" role="group" aria-label="Which map">${chips('map',MAPS.map((m,i)=>[i+1,m.nm]))}</div><p class="sub">${esc(MAPSAY(MAPS[o.map-1]))}</p><div class="opts" role="group" aria-label="Village rule">${chips('vil',VILS.map((v,i)=>[i,v[0]]))}</div><p class="sub">${VILS[o.vil||0][1]}</p>`:''}`}).join('');
   $('#modal').innerHTML=`<div class="scrim"><div class="card drawer xpcard" role="dialog" aria-label="More players and boxes"><h1>Extras</h1>
     <p class="sub xpl xline">${xLine(o)}</p><div class="opts"><button type="button" class="opt" data-xs="0" aria-pressed="${!xOn(o).length}">Base box only</button><button type="button" class="opt" data-xs="1" aria-pressed="${XDONE.every(k=>o[k])}">All extras</button></div>
     <p class="sub xpl">People at this screen</p><div class="opts">${chips('people',peopleVals)}</div>
@@ -1065,10 +1068,11 @@ function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const m=$('#modal');const card=m.querySelector('.xpcard');if(card)card.scrollTop=top;
   m.querySelectorAll('[data-xs]').forEach(b=>b.onclick=()=>{setExtras(b.dataset.xs==='1');showMore(card?card.scrollTop:top)});
   m.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{o[b.dataset.k]=+b.dataset.v;setupSave();showMore(card?card.scrollTop:top)});
-  m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x;o[k]=!o[k];startPick(o,k);setupSave();showMore(card?card.scrollTop:top)});
+  m.querySelectorAll('.xprow').forEach(b=>b.onclick=()=>{const k=b.dataset.x,was=['river','r2','r3',...XSTART].filter(q=>o[q]);o[k]=!o[k];startPick(o,k);const off=was.filter(q=>q!==k&&!o[q]&&XSTART.includes(q));UI.xnote=off.length&&o[k]?{k,t:`${off.map(q=>XNAME(q)).join(' and ')} is off: a game has only one start.`}:null;setupSave();showMore(card?card.scrollTop:top)});
   m.querySelector('[data-a=done]').onclick=()=>showStart()}
 
 // ---------- the robbers, table side (switch ex.rb): the robber panel on step 'rob', and the masks in the seat strip ----------
+const XNAME=k=>(XPBOX.find(b=>b.k===k)||{n:k}).n;   // the name of a box, as the list shows it
 function robMasks(q){return G.pl.filter(o=>o.i!==q.i&&o.rob!=null&&o.rob===q.score).map(o=>`<span class="rbm" title="${esc(who(o.i))}'s robber" style="--c:${PCOL[o.i]}">${xpSvg('robber')}</span>`).join('')}
 // the teacher in a seat's score plate (switch sc): a small picture beside the robber masks
 function teachMark(q){return G.tea&&G.tea.at===q.i?`<span class="tchm" title="${esc(who(q.i))} has the teacher">${xpSvg('teacher')}</span>`:''}

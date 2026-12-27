@@ -85,7 +85,7 @@
         ['line', 'See the [[tokens|progress tokens]].']] },
       { id: 'ages', title: 'Ages and who starts', blocks: [
         ['line', big ? 'There are three ages. They deal pyramids of 25, 25 and 23 cards.' : 'There are three ages. Each deals a new pyramid of 20 cards.'],
-        x.x3 ? row('s-civic', 'Great shrines', 'Age III has 3 of them, and no guilds. See [[x3shrine|great shrines]].') : row('g-merchants', 'Guilds', 'Age III has 3 purple guild cards. They score from the richer city.'),
+        x.x3 ? row('s-civic', 'Great shrines', 'Age III has 3 of them, and no guilds. See [[x3shrine|great shrines]].') : row('g-merchants', 'Guilds', 'Age III has 3 purple guild cards. They score from the city that has more.'),
         row('icon-shield', 'Who starts', 'The pawn is closer to the weaker player, who chooses who starts the next age.'),
         ['line', 'With the pawn in the middle, whoever took the last card chooses.'],
         ['line', 'An extra turn earned on the last card of an age is lost.'],

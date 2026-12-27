@@ -151,7 +151,7 @@ function bigCardHTML(id, attrs, extra, cls) {
 function tintOf(b) { return '--hab:linear-gradient(90deg,' + b.h.split('').map(function (x, i, a) { return 'var(--' + x + ') ' + Math.round(i * 100 / a.length) + '% ' + Math.round((i + 1) * 100 / a.length) + '%'; }).join(',') + ')'; }
 function showCard(id, st, extra) {
   var b = B[id], el = $('#pop');
-  var facts = '<div class="facts"><span>' + nestIcon(b.nest) + esc(cap1(NESTN[b.nest])) + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '</span>' + (st ? '<span>' + eggIcon('', eggCol(id)) + (st.eggs || 0) + ' laid</span>' + (st.cache ? '<span>' + foodIcon('any') + st.cache + ' stored food</span>' : '') + (st.tuck ? '<span><i class="cardback"></i>' + st.tuck + ' tucked</span>' : '') : '') + '</div>';
+  var facts = '<div class="facts"><span>' + (b.ws ? 'Wings ' + b.ws + ' cm' : 'Cannot fly') + '</span><span>' + nestIcon(b.nest) + esc(cap1(NESTN[b.nest])) + (b.e ? ', holds ' + b.e + (b.e === 1 ? ' egg' : ' eggs') : '') + '</span>' + (st ? '<span>' + eggIcon('', eggCol(id)) + (st.eggs || 0) + ' laid</span>' + (st.cache ? '<span>' + foodIcon('any') + st.cache + ' stored food</span>' : '') + (st.tuck ? '<span><i class="cardback"></i>' + st.tuck + ' tucked</span>' : '') : '') + '</div>';
   el.innerHTML = '<div class="card" role="dialog" aria-label="' + esc(b.n) + '">' + bigCardHTML(id, '', facts, 'insp') + '<div class="acts">' + (extra || '') + '<button type="button" class="btn pri" data-a="popx">Close</button></div></div>';
   el.hidden = false; UI.popT = Date.now();
 }

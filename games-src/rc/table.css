@@ -213,3 +213,21 @@ body.evening .hex.no .hx.fog{filter:opacity(.8) brightness(.86) saturate(.8)}bod
 @media (max-width:760px){#tray.dk .face{gap:3px}#tray.dk .face .rx{width:15px;height:15px}#tray.dk .face .dt{margin-left:2px}#stores.many .store span{display:none}#stores.many .store{grid-template-columns:auto;padding:0 4px;min-width:33px}#stores.many .store .rx{width:19px;height:19px}}
 .hx.shipw{background-image:url(media/back-lifeboat.webp);background-size:cover}
 @media (max-width:760px){.hex:has(.shipw) .lab{display:none}.hex:has(.shipw) .srcs{translate:0 -60%}.hex:has(.shipw){z-index:2}}@media (min-width:761px){#say .story{margin-bottom:6px;padding-bottom:0;line-height:1.24;font-size:1em}#say:has(.story) .opt{padding-block:6px}}
+/* every camp tile stays readable: see fitTiles (table.js) */
+.pl>b,.pl>em,.pl>small{flex:0 0 auto}.pl>.pic{flex:1 1 0;min-height:0}
+.pl.t1>.pic{display:none}.pl.t2>em{display:none}.pl.t3{padding-inline:2px}.pl.t3>b,.pl.t3>small{font-size:12px;line-height:1.02;min-height:0}
+.lvl{white-space:nowrap}
+#say.play .bt{position:sticky;bottom:-2px;background:var(--paper);padding-top:4px;z-index:2}
+#say .vit{font-size:14px;font-weight:700;clear:both}
+/* pawns lie on top of a tile: the name stands under them */
+@media (min-width:761px){.cell.has .pl{justify-content:flex-end}.cell.has .pl>.pic,.cell.has .pl>em{display:none}}
+@media (max-width:760px){.who:not(.fr):not(.hp){min-width:max-content}.face small{white-space:nowrap}.sb.so>b::after,.sb.go2>b::after{content:' \25B8'}}
+@media (min-width:761px){#say.play.evc{align-self:end;height:max-content;max-height:34vh;z-index:32}}
+/* the name of a taken job stands clear under its pawns */
+.cell.has .pl{justify-content:flex-end;padding-bottom:2px}.cell.has .pl>b{margin-top:auto}.cell.has .pl>.pic,.cell.has .pl>em{display:none}.cell.has .pl>small{margin-top:0}
+.cell.has>.st{top:-6px}.cell.has>.st .pw{--pw:clamp(22px,2vw,40px)}
+.cell.has .pl>b,.cell.has .pl>small{align-self:center;text-align:center}
+.rx.totm,.rx.slowm{display:inline-grid;place-items:center;background:none;width:22px;height:22px}.rx.slowm{font-style:normal;font-weight:700;font-size:13px;border:2px solid var(--bad);border-radius:50%;color:var(--bad)}
+.src.dmk{position:relative}.slowm.on{position:absolute;right:-6px;top:-6px;width:20px;height:20px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--bad);border-radius:50%;color:var(--bad);font-size:12px;line-height:1}
+/* totem and danger marks stand on their own line under the sources */
+.srcs:has(.dmk){position:relative}.srcs .src.dmk{position:absolute;left:50%;top:calc(100% + 2px);translate:-50% 0;min-height:0;padding:2px 6px;flex-direction:row;gap:4px;width:max-content;height:auto;border-radius:10px;z-index:2}.srcs .src.dmk+.src.dmk{top:calc(100% + 32px)}
