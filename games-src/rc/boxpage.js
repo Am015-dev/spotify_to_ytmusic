@@ -101,7 +101,7 @@ const BXP = (() => {
       G_('Also on these sheets', [].concat(...boxScen('survey').filter(k => SCEN_ORDER.includes(k)).map(sheetInv), [inv('mdiary')]), { extra: 1 })
     ],
     x2: () => [
-      G_('Castaways with a helper side', DOWN.map(two), { note: SIGN }), G_('Surprise cards', all(DADV, c => dk(c, 'Surprise card, ' + c.deck))),
+      G_('Castaways with a helper side', DOWN.map(two)), G_('Surprise cards', all(DADV, c => dk(c, 'Surprise card, ' + c.deck))),
       G_('Madness cards', all(DMAD, c => dk(c, `Madness card, ${c.deck}: only when the ${DCREW[c.own].n} is mad`))),
       G_('Morning cards of the horror mode', all(DMORN, c => dk(c, 'Horror morning card, ' + (c.icon === 'book' ? 'book sign' : c.icon + ' sign')))),
       G_('Morning cards of the linked islands', all(DCEV, c => dk(c, `Morning card of linked island ${c.isle}`))),
@@ -109,7 +109,7 @@ const BXP = (() => {
       G_('Cultists', all(DCULT, cultC)), G_('Conditions', Object.keys(DCOND).map(k => ['co:' + k, () => ({ n: DCOND[k].n, ty: 'Condition, at most one each', pic: rx('mind'), x: DCOND[k].x })])),
       G_('Equipment', Object.keys(DGEAR).flatMap(k => Array(DGEAR[k].cp).fill(['ge:' + k, () => ({ n: DGEAR[k].n, ty: 'Equipment' + (DGEAR[k].uses ? `, ${DGEAR[k].uses} use${DGEAR[k].uses > 1 ? 's' : ''}` : ''), pic: pic(icon(DGEAR[k].gun || k === 'ammo' || k === 'bush' ? 'res-weapon' : k === 'tins' || k === 'stove' ? 'res-pfood' : k === 'tent' ? 'res-shelter' : /kit/.test(k) ? 'act-build' : k === 'glasses' ? 'act-explore' : 'act-rest')), x: DGEAR[k].x })]))),
       G_('Wreckage cards', all(DWRECK, c => dk(c, 'Wreckage card', pic('media/back-lifeboat.webp')))), G_('Islanders', ['n_priest', 'n_spear'].map(helpC)),
-      G_('The guide', [helper('guide', 'The guide, two sides', `Takes the place of Friday. ${FRIDAY.die - 1} life, 2 pawns with one or two castaways, else 1. When he would die he comes back hurt: a breakdown comes, and for two days he can do less.`, facePic('d_guide'))]),
+      G_('The guide', [helper('guide', 'The guide, two sides', `Takes the place of Friday. ${FRIDAY.die - 1} life, 2 pawns with one or two castaways, else 1. With one castaway, when he would die he comes back hurt: a breakdown comes, and for two days he can do less. With two or more, he is dead for good.`, facePic('d_guide'))]),
       G_('New ideas', invs(I => I.kind === 'dark').map(k => inv(k))), G_('Lair cards', LAIRC.map(k => ['la:' + k, () => ({ n: 'Sign of the lair: ' + k, ty: 'Lair card', pic: rx('eye'), x: 'Three of the five signs lie hidden. The land in the city that has all three is the lair.' })])),
       G_('Prisoner cards', Object.keys(RUN12).map(k => ['pr:' + k, () => ({ n: RUN12[k].n, ty: RUN12[k].str ? 'Prisoner card' : 'Prisoner card, a trace', pic: RUN12[k].str ? die('paw') : pic(icon('act-explore')), x: (RUN12[k].str ? `Strength ${RUN12[k].str}.${RUN12[k].wl ? ` Weapon -${RUN12[k].wl}.` : ''} ` : '') + (RUN12[k].x || '') })])),
       G_('New lands, side with the temple', TEMPLE.concat(GATE).map(land)), G_('The other side of these lands: the city', CITY.map(land), { extra: 1 }),
@@ -147,7 +147,7 @@ const BXP = (() => {
   const B = [
     box('base', 'The base game', 'The island, its cards, animals, tools, castaways and six scenarios.', null, 371, { p: 'Missing, 1 piece: scenario sheet 7, which belongs to a film licence, so it is not built.' }),
     box('x1', 'The Survey Ship', 'Mornings, mystery marks, a ship’s crew and five linked islands.', xOf('ship'), 130, { off: xOf('crew'), p: 'Everything of this box is in the game. The switch turns on the pieces for every island; choose the crew under Change on the title screen, and the five islands in the list of islands.' }),
-    box('x2', 'The Whispering Dark', 'A horror mode: mind, cultists, helpers, two more islands and five linked ones.', xOf('dark'), 354, { p: 'Off until you switch it on; it replaces the other extras. Missing, 7 pieces: 1 madness card (exploring, of the Novelist), 1 morning card of the horror mode and 1 prisoner card, because our source does not show them; and 4 painted signs, because no card we have says what they do.' }),
+    box('x2', 'The Whispering Dark', 'A horror mode: mind, cultists, helpers, two more islands and five linked ones. Switching it on switches the other boxes off.', xOf('dark'), 354, { p: 'Off until you switch it on; it replaces the other extras. Missing, 7 pieces: 1 madness card (exploring, of the Novelist), 1 morning card of the horror mode and 1 prisoner card, because our source does not show them; and 4 painted signs, because no card we have says what they do.' }),
     box('x3', 'The Driftwood Box', 'More cards, two castaways, glass, a crew and five scenarios.', xOf(''), 139, { off: ['crew', 'hdog'], p: 'Missing, 9 pieces: the blank cards, 3 morning cards and 6 surprise cards with nothing printed on them. The box leaves them to your pen. Choose one crew member or the dog under Change on the title screen; its scenarios are in the list of islands.' }),
     box('x4', 'The Thick Logbook', 'Easier and harder sheets of our islands, and new stories.', null, 52, { what: 'stories', inL: 'in the list', inT: 'in the list of stories on the title', p: LOGGAP })];
   let moved = {};   // what one tap has switched: the Whispering Dark goes alone, so it wins only when it was the one tapped

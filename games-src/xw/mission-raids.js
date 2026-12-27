@@ -18,7 +18,7 @@ MSN.m4={box:'w2',n:'Crate Snatchers',d:'Three crates drift across the mat. One s
       if(tokPoly(t).some(p=>p.y<0||p.y>MAT)){dropTok(t);M.away++;lg(F1(),`Crate ${t.n} reaches the far edge: ${M.away} of 2.`)}}lg(-1,'The crates drift on.');k()},
   endEnd(k){const M=G.ms,gone=M.esc.filter(id=>!ship(id).alive),l=fleet(1).filter(s=>!M.esc.includes(s.id));if(!gone.length||!l.length)return k();mWhich(F1(),'escort','Who escorts the crates now?',`${ship(gone[0]).name} is gone.`,l,'Nobody',strong,s=>{if(s)M.esc[M.esc.indexOf(gone[0])]=s.id;k()})},
   check(){return G.ms.got>=2?mWin(0,'two crates are stolen.'):G.ms.away>=2?mWin(1,'two crates got away.'):false},
-  line:r=>{const M=G.ms;return r?`Crates away: ${M.away} of 2. Escorts beside crates speed them up.`:`Crates stolen: ${M.got} of 2. Fly ${shortName(ship(M.run))} beside a crate.`},
+  line:r=>{const M=G.ms;return r?`Crates away: ${M.away} of 2. Stolen: ${M.got} of 2. Escorts beside crates speed them up.`:`Crates stolen: ${M.got} of 2. Got away: ${M.away} of 2. Fly ${shortName(ship(M.run))} beside one.`},
   marks:s=>[G.ms.run===s.id?`Thief${G.ms.trk?' +'+G.ms.trk:''}`:'',(G.ms.esc||[]).includes(s.id)?'Escort':''].filter(Boolean).join(', '),
   goal(s,p,m){const C=toksOf('crate');if(!C.length)return 0;if(s.side===F0()){if(s.id!==G.ms.run)return 0;const N=C.map(t=>Object.assign({},t,finalPose(t,40,{s:3,t:'S',d:0}))),f=T=>q=>{const d=Math.min(...T.map(t=>tokGap(s,t,q)));return d<=RANGE?22:-(d-RANGE)/9};return mLook(s,p,m,f(C),f(N))+(m&&m.c==='r'?-2:0)}
     return G.ms.esc.includes(s.id)?-Math.max(0,Math.min(...C.map(t=>tokGap(s,t,p)))-140)/40:0},
@@ -53,7 +53,7 @@ MSN.m6={box:'w3',n:'Stranded Convoy',d:'Twelve passengers wait on three disabled
   endStart(k){const l=(G.ms.back||[]).map(ship);G.ms.back=[];mSeq(l,(s,nx)=>{s.deadHull=null;mArrive([s],{zones:[band(1,1),sideBand('r',1)],ai:p=>-Math.min(...things('derelict').map(d=>near(d,p)))/6},nx)},k)},
   endEnd(k){const l=(G.ms.dead||[]).filter(x=>x.side===F0()&&x.r===G.round).map(x=>cheapest(ship(x.id).type));G.ms.dead=[];mReinforce(F0(),l,(p,i,fn)=>mCorner(F1(),2,`Where may the new ${PILOTS[p].n} start?`,z=>fn([z])),k)},
   check(){const M=G.ms;return M.cap>=6?mWin(0,'six passengers are captured.'):M.safe>=5?mWin(1,'five passengers are safe.'):crew(1).length?false:mWin(0,'every rescue ship is destroyed.')},
-  line:r=>{const M=G.ms;return r?`Passengers safe: ${M.safe} of 5. Pick up, then leave over the ${msTop()?'bottom or left':'top or right'} edge.`:`Captured: ${M.cap} of 6. Shoot rescuers, or crit the disabled ships.`},
+  line:r=>{const M=G.ms;return r?`Passengers safe: ${M.safe} of 5. Captured: ${M.cap} of 6. Pick up, then leave over the ${msTop()?'bottom or left':'top or right'} edge.`:`Captured: ${M.cap} of 6. Got home: ${M.safe} of 5. Shoot rescuers or crit the disabled ships.`},
   marks:s=>s.pax?pl(s.pax,'passenger'):'',
   goal(s,p,m){if(s.side!==F1())return 0;const D=things('derelict').filter(d=>d.pax),hands=fleet(1).filter(x=>!x.pax).sort((a,b)=>remaining(b)-remaining(a)).slice(0,G.round<3?1:3);if(s.pax&&(s.pax>1||!D.length||remaining(s)<s.hull+s.shMax-1))return mLook(s,p,m,q=>msFleeOK(s,q)?16:-Math.min(msTop()?q.y:MAT-q.y,msTop()?q.x:MATX-q.x)/14);if(!D.length||!s.pax&&!hands.includes(s))return 0;
     return mLook(s,p,m,q=>{const d=Math.min(...D.map(t=>baseDist(q,B(s),t,B(t))));return d<=RANGE?10-(m?m.s:1)*2-(near(q,{x:MATX/2,y:MAT/2})/200):-(d-RANGE)/16})},
@@ -141,5 +141,5 @@ MSN.m11={box:'x9',n:'Heavy Ambush',d:'Two fighters are caught by a siege barge. 
   cbtEnd(k){this.wreck(k)},endStart(k){this.wreck(k)},
   endEnd(k){if(G.round!==3||!G.ms.late.length)return k();const l=G.ms.late.map(ship);G.ms.late=[];mArrive(l,{key:'reinforce',zones:[band(0,1),band(1,1),sideBand('l',1),sideBand('r',1)],text:'Within range 1 of any edge.',ai:p=>-Math.abs(near(p,this.barge())-260)/5},k)},
   check(){return !crew(0).length?mWin(1,'all four fighters are destroyed.'):crew(1).length?false:mWin(0,'the ambush is broken.')},
-  line:r=>r?`Destroy the fighters: ${crew(0).length} of 4 left${G.ms.late.length?', 2 arrive after round 3':''}.`:G.ms.late.length?`Survive: 2 friends arrive after round 3, now ${Math.max(1,G.round)}.`:`Destroy the barge and its fighters: ${crew(1).length} left.`,
+  line:r=>r?`Destroy the fighters: ${crew(0).length} of 4 left${G.ms.late.length?', 2 arrive after round 3':''}.`:G.ms.late.length?`Survive: 2 friends arrive after round 3. This is round ${Math.max(1,G.round)}.`:`Destroy the barge and its fighters: ${crew(1).length} left.`,
   goal(s,p){return s.side===F0()&&G.ms.late.length?mDodge(s,p,.7):0},worth:(s,d)=>s.side===F0()&&d.pilot==='harrow'?1.2:1};

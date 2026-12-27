@@ -22,6 +22,7 @@ const whyText=w=>w.map(([l,n])=>`${n>0?'+':'−'}${Math.abs(n)} ${l}`).join(', '
 function dayChanges(i){const {r,A,B}=daySumData(i);const ch=[];if(!A||!B)return ch;
     const nm={food:'Food',pfood:'Dry food',wood:'Wood',fur:'Fur'};for(const k of ['food','pfood','wood','fur']){const a=A.res[k]+(A.fut&&A.fut[k]||0),z=B.res[k];{const w=resWhy(i,k);if(a!==z||w.length)ch.push({t:`${nm[k]}: ${a} → ${z}${w.length?` (${whyText(w)})`:''}`,c:z>a?'good':z<a?'bad':''})}}
     const why=dayWhy(r);B.chars.forEach((c,j)=>{const o=A.chars[j];if(!o||c.npc&&G.scen!=='stranded')return;const la=lifeOf(A,o),lz=lifeOf(B,c);const w=why.hurt[c.nm]?` (${why.hurt[c.nm].join(', ')})`:'';if(c.dead&&!o.dead)ch.push({t:`${c.nm} died${w}`,c:'bad'});else if(la!==lz)ch.push({t:`${c.nm}: ${la} → ${lz} life${lz<la?w:''}`,c:lz>la?'good':'bad'})});
+    if(B.dark){const why=mindWhy(l=>l.r===r).by;B.chars.forEach((c,j)=>{const o=A.chars[j];if(!o||c.npc||o.s===c.s)return;const w=why[c.nm]?` (${Object.keys(why[c.nm]).map(plain).join(', ')})`:'';ch.push({t:`${c.nm}: ${MINDMAX-o.s} → ${MINDMAX-c.s} mind${c.s>o.s?w:''}`,c:c.s>o.s?'bad':'good'})})}
     if(A.fri&&B.fri&&A.fri.w!==B.fri.w)ch.push({t:`${handN()}: ${FRIDAY.die-A.fri.w} → ${Math.max(0,FRIDAY.die-B.fri.w)} life`,c:B.fri.w>A.fri.w?'bad':'good'});
     if(A.morale!==B.morale)ch.push({t:`Morale: ${A.morale} → ${B.morale}`,c:B.morale>A.morale?'good':'bad'});
     const sa=withState(A,()=>hasShelter()),sz=withState(B,()=>hasShelter());if(sa!==sz)ch.push({t:sz?'Shelter built':'Shelter lost',c:sz?'good':'bad'});
@@ -39,6 +40,8 @@ function dayWhy(r){const hurt={};const cnt={};
     m=/^ (.+?) dies \((.+)\)/.exec(l.t);if(m){const k=m[1]+'|'+m[2];cnt[k]=(cnt[k]||0)+1;continue}}
   for(const k in cnt){const [nm,w]=k.split('|');(hurt[nm]=hurt[nm]||[]).push(`${w}${cnt[k]>1?' ×'+cnt[k]:''}`)}
   return {hurt,food}}
+// who lost mind and why, read from the log: {by:{name:{why:n}},all:{why:n}}
+function mindWhy(keep){const by={},all={};for(const l of G.log){const m=keep(l)&&/^(.+?) loses (\d+) mind(?: \((.+)\))?\./.exec(l.t);if(!m)continue;const w=m[3]||'a card',o=by[m[1]]=by[m[1]]||{};o[w]=(o[w]||0)+(+m[2]);all[w]=(all[w]||0)+(+m[2])}return {by,all}}
 // ---------- the ending, by its cause ----------
 const DEATH_LINE={hunger:'wasted away from hunger','sleeping in the open':'caught a deadly chill sleeping in the open','soaked and cold':'never got dry again','the cold':'froze in the night','low morale':'lost the will to go on','not enough determination':'lost the will to go on','a mishap':'was hurt once too often at work','no palisade left':'was crushed when the storm tore through the camp','hungry animals':'was mauled by hungry animals','fever':'burned up with fever'};
 function endLine(){const fs=(FL().scen||{})[G.scen]||{};if(!G.over)return '';if(G.over.win)return fs.win||'';const w=G.over.why;

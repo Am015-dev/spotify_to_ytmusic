@@ -18,7 +18,7 @@ function campStart(def){
 function campDone(){if(!campOn()||!G||G.camp!==UI.camp.id)return false;try{GXC.finish(G)}catch(e){console.error(e);return false}return true}
 {const _fx=fx;fx=function(k,o){if(k==='rock'&&G&&G.camp&&o){const s=G.ships.find(x=>x.id===o.id);if(s&&s.side===0)G.campRock=(G.campRock||0)+1}return _fx.apply(this,arguments)}}
 {const _sg=startGame;startGame=function(){UI.camp=null;return _sg.apply(this,arguments)}}
-function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,n=ch.filter(c=>p.ch[c.id]&&p.ch[c.id].beaten).length;return n?n+' of '+ch.length+' stops done':'20 stops, four bosses, one humming crate'}catch(e){return ''}}
+function campLine(){try{if(typeof GXC==='undefined'||!window.CAMPAIGN)return '';const p=GXC.progress(),ch=window.CAMPAIGN.chapters,n=ch.filter(c=>p.ch[c.id]&&p.ch[c.id].beaten).length;return n?n+' of '+ch.length+' stops done':'20 stops'}catch(e){return ''}}
 function campInit(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return;
   GXC.init({game:window.CAMPAIGN.game,headButtons:()=>{const b=document.createElement('button');b.type='button';b.className='gxc-ib';b.textContent='Tutorial';b.setAttribute('aria-label','Replay the tutorial');b.addEventListener('click',()=>{GXC.close();tutStart()});return [b]},data:window.CAMPAIGN,artBase:'media/',endArt:{win:'media/end-win.webp',lose:'media/end-lose.webp'},startChapter:campStart,isWon:campIsWon,metrics:campMetrics,
     journey:Object.assign({},window.NA_PLACE,window.NA_JOURNEY),
