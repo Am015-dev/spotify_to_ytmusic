@@ -213,9 +213,11 @@ function drawNow() {
     else if (h.t === 'diff') { CX.globalAlpha = 0.8; CX.drawImage(sprite(TILE.rubble), s.x - sz / 2, s.y - sz / 2, sz, sz); CX.globalAlpha = 1; }
     else if (h.t === 'door') { CX.drawImage(sprite(h.open ? TILE.doorOpen : TILE.door), s.x - sz / 2, s.y - sz / 2, sz, sz); if (h.lock) [-0.2, 0.2].forEach(function (d) { CX.fillStyle = '#1d1008'; CX.fillRect(s.x - R * 0.72, s.y + R * (d - 0.09), R * 1.44, R * 0.18); CX.fillStyle = '#c9cdd2'; CX.fillRect(s.x - R * 0.68, s.y + R * (d - 0.05), R * 1.36, R * 0.1); }); }   // iron bars: only a floor plate opens it
     if (h.plate) { hexPath(s.x, s.y, R * 0.6); CX.fillStyle = '#8f949b'; CX.fill(); CX.strokeStyle = '#1d1008'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); hexPath(s.x, s.y, R * 0.36); CX.strokeStyle = '#ffd98a'; CX.stroke(); }
-    var gt = (WDR.pub.aim(G) || {}).t || (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot') || (h.ob && (gt === 'light' && h.ob.t === 'candle' && !(h.ob.lit > 0) || gt === 'free' && h.ob.t === 'cage' && !h.ob.open || gt === 'look' && h.ob.t === 'crate' || gt === 'pull' && h.ob.t === 'lever'));   // fixall: the goal hex is lit
+    var gt = (WDR.pub.aim(G) || {}).t || (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot') || (h.ob && (gt === 'light' && h.ob.t === 'candle' && !(h.ob.lit > 0) || gt === 'free' && h.ob.t === 'cage' && !h.ob.open || gt === 'pull' && h.ob.t === 'lever')) || h.lot && gt === 'look';   // fixall: the goal hex is lit
     if (goalHex) { CX.save(); CX.shadowColor = '#ffd98a'; CX.shadowBlur = R * 0.6; CX.strokeStyle = 'rgba(255,217,138,.95)'; CX.lineWidth = Math.max(2, R * 0.09); hexPath(s.x, s.y, R * 0.86); CX.stroke(); CX.restore(); }
     if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.38)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); var xf = Math.max(14, Math.round(R * 0.44)), xw = xf * 2.5, xh = xf * 1.35; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.roundRect ? CX.roundRect(s.x - xw / 2, s.y - xh / 2, xw, xh, 5) : CX.rect(s.x - xw / 2, s.y - xh / 2, xw, xh); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + xf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + 1); }
+    if (h.gap) { var gf = Math.max(13, Math.round(R * 0.4)), gw = gf * 2.8; hexPath(s.x, s.y, R * 0.8); CX.fillStyle = 'rgba(120,190,200,.35)'; CX.fill(); CX.strokeStyle = '#bfe9ee'; CX.lineWidth = Math.max(2, R * 0.08); CX.stroke(); CX.fillStyle = '#12313a'; CX.fillRect(s.x - gw / 2, s.y - gf * 0.68, gw, gf * 1.36); CX.fillStyle = '#d9f6fa'; CX.font = '700 ' + gf + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(h.gap === 1 ? 'GAP' : 'LAND', s.x, s.y + 1); }   // the hole in the wall and where it leads
+    if (h.lot && window.WDLOOK) { var lc = SPR['lot|crate'] || (SPR['lot|crate'] = WDLOOK.thing('crate', 0, 160)); CX.drawImage(lc, s.x - R * 1.15, s.y - R * 1.3, R * 2.3, R * 2.3); tokDisc(s.x + R * 0.42, s.y + R * 0.42, Math.max(10, R * 0.26), '#1f5a22', '#fff', h.lot); }
     if (h.tr) CX.drawImage(sprite(TILE.chest), s.x - sz / 2, s.y - sz / 2, sz, sz);
     if (h.rub && h.t === 'f') { CX.fillStyle = 'rgba(30,20,14,.75)'; [[-0.42, 0.2, 0.15], [-0.1, 0.42, 0.1], [0.3, 0.3, 0.17], [0.12, -0.36, 0.09], [-0.34, -0.2, 0.08]].forEach(function (c) { CX.beginPath(); CX.moveTo(s.x + R * (c[0] - c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.lineTo(s.x + R * c[0], s.y + R * (c[1] - c[2])); CX.lineTo(s.x + R * (c[0] + c[2]), s.y + R * (c[1] + c[2] * 0.6)); CX.closePath(); CX.fill(); }); }   // rubble of a broken obstacle: some cards need it
     if (h.ward) { hexPath(s.x, s.y, R * 0.7); CX.fillStyle = '#17121d'; CX.fill(); CX.strokeStyle = '#a98cff'; CX.lineWidth = Math.max(2, R * 0.09); CX.stroke(); CX.beginPath(); CX.arc(s.x, s.y, R * 0.22, 0, 7); CX.stroke(); }
@@ -231,6 +233,7 @@ function drawNow() {
   if (UI.doorBest && UI.glow[UI.doorBest]) { var sb = toScreen(UI.doorBest); hexPath(sb.x, sb.y, R * 0.9); CX.fillStyle = 'rgba(255,217,138,.5)'; CX.fill(); CX.strokeStyle = '#fff3c4'; CX.lineWidth = Math.max(3, R * 0.14); CX.stroke(); }
   if (UI.doorK) { var sd = toScreen(UI.doorK); hexPath(sd.x, sd.y, R * 1.05); CX.strokeStyle = '#ffd98a'; CX.lineWidth = Math.max(3, R * 0.14); CX.setLineDash([R * 0.25, R * 0.2]); CX.stroke(); CX.setLineDash([]); var df = Math.max(14, Math.round(R * 0.4)); CX.font = '700 ' + df + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillStyle = '#2a1608'; CX.beginPath(); CX.rect(sd.x - df * 1.5, sd.y - R * 1.25 - df * 0.65, df * 3, df * 1.3); CX.fill(); CX.fillStyle = '#ffe7b0'; CX.fillText('DOOR', sd.x, sd.y - R * 1.25 + 1); }
   if (UI.preview) { UI.preview.forEach(function (k, i) { var s = toScreen(k); CX.fillStyle = '#ffd98a'; CX.beginPath(); CX.arc(s.x, s.y, Math.max(2, R * 0.12), 0, 7); CX.fill(); }); }
+  drawWalls(R, LK);
   // figures (display state while animating)
   var figs = view ? view.list() : G.figs.filter(function (f) { return f.pos; });
   figs.forEach(function (f) { drawFig(f); });
@@ -246,6 +249,12 @@ function drawNow() {
     var w = CX.measureText(txt).width + 12, y = s.y - R * 1.05;
     CX.fillStyle = '#2a1608'; CX.fillRect(s.x - w / 2, y - 11, w, 22); CX.fillStyle = t.kill ? '#ffd34a' : '#ffb4a4'; CX.fillText(txt, s.x, y);
   });
+}
+// walls between two touching spaces (walls.js): a stone bar on their shared side, over floor and things, under the pieces
+function drawWalls(R, LK) {
+  var l = WDR.walls(G).map(function (w) { var a = toScreen(w.a), b = toScreen(w.b), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = (b.y - a.y) / (2 * Math.sqrt(3)), dy = (a.x - b.x) / (2 * Math.sqrt(3)); return [mx - dx, my - dy, mx + dx, my + dy]; });
+  CX.lineCap = 'round';
+  [['#1d120b', 0.44, 0.04], [LK ? LK.wall : '#6b5442', 0.32, 0], ['rgba(255,240,214,.92)', 0.15, -0.05]].forEach(function (c) { CX.strokeStyle = c[0]; CX.lineWidth = Math.max(2, R * c[1]); CX.beginPath(); l.forEach(function (w) { CX.moveTo(w[0], w[1] + R * c[2]); CX.lineTo(w[2], w[3] + R * c[2]); }); CX.stroke(); });
 }
 function drawClapper(x, y, r) {   // the Bellringer's thrown bell tongue: a small bronze bell on a dark disc
   CX.fillStyle = '#1d3a52'; CX.strokeStyle = '#e8f4ff'; CX.lineWidth = Math.max(1.5, r * 0.14); CX.beginPath(); CX.arc(x, y, r, 0, 7); CX.fill(); CX.stroke();
@@ -280,7 +289,8 @@ function tokSprite(f) {
 function tokDisc(x, y, r, bg, fg, t) { CX.fillStyle = bg; CX.strokeStyle = '#1d1008'; CX.lineWidth = 2; CX.beginPath(); CX.arc(x, y, r, 0, 7); CX.fill(); CX.stroke(); CX.font = '800 ' + Math.round(Math.max(14, r * 1.3)) + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillStyle = fg; CX.fillText(t, x, y + 1); }
 function drawFig(f) {
   var R = CAM.z, pos = f.dpos || f.pos; if (!pos) return;
-  var s = f.dxy || toScreen(pos), big = f.kind === 'boss' ? 1.35 : 1, sz = Math.max(34, R * 1.5) * big, now = G.cur === f.id || (UI.actId && UI.actId === f.id), sh = tokShape(f), cy = s.y - R * 0.08, r = sz * 0.47;
+  var s = f.dxy || toScreen(pos), s2 = f.pos2 && toScreen(f.pos2); if (s2) { [s, s2].forEach(function (p) { hexPath(p.x, p.y, R * 0.86); CX.fillStyle = 'rgba(168,132,240,.3)'; CX.fill(); CX.strokeStyle = '#a884f0'; CX.lineWidth = Math.max(2, R * 0.09); CX.stroke(); }); CX.strokeStyle = '#7a532a'; CX.lineWidth = R * 0.8; CX.lineCap = 'round'; CX.beginPath(); CX.moveTo(s.x, s.y); CX.lineTo(s2.x, s2.y); CX.stroke(); s = { x: (s.x + s2.x) / 2, y: (s.y + s2.y) / 2 }; }   // a thing on two spaces: a long top over both, its token in the middle
+  var big = f.kind === 'boss' ? 1.35 : 1, sz = Math.max(34, R * 1.5) * big, now = G.cur === f.id || (UI.actId && UI.actId === f.id), sh = tokShape(f), cy = s.y - R * 0.08, r = sz * 0.47;
   CX.save(); CX.shadowColor = 'rgba(0,0,0,.6)'; CX.shadowBlur = R * 0.2; CX.shadowOffsetY = R * 0.1; tokPath(CX, sh, s.x, cy + sz * 0.09, r); CX.fillStyle = '#3a2414'; CX.fill(); CX.restore();   // the wooden edge of the token: it has weight on the table
   if (now && !(UI.hl && !UI.hl.path)) { tokPath(CX, sh, s.x, cy + 1, r + Math.max(4, R * 0.12)); CX.strokeStyle = '#fff3c4'; CX.lineWidth = 3; CX.stroke(); }
   if (f.flash) CX.globalAlpha = 0.6;

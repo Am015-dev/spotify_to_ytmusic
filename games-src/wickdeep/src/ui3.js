@@ -2,7 +2,13 @@
 // Wickdeep page, part 3: title, party, campaign map, briefing, results, hero sheet (cards, perks, shop), rules, tutorial coach, saves, boot.
 var GKEY = 'wickdeep-game-v1';
 function save() { try { if (G && !G.done && !UI.tut) localStorage.setItem(GKEY, JSON.stringify({ G: G, goals: UI.goals || null })); else localStorage.removeItem(GKEY); } catch (e) { } if (CAMP && !UI.tut) C.save(CAMP); }
-function loadGame() { try { var s = localStorage.getItem(GKEY); var o = s ? JSON.parse(s) : null; return o && o.G && o.G.v === 2 ? o : null; } catch (e) { return null; } }   // a fight saved with the old cards cannot go on: the campaign stays, the adventure starts again
+// only the printed content is played: a campaign of the old 34 scenarios is put away (null), a house hero in a road party becomes a free one of the four
+var loadAll = C.load; C.load = function () {
+  var c = loadAll.apply(C, arguments); C.retired = !!(c && !c.road); if (!c || !c.road) return null;
+  c.party.forEach(function (h) { if (D.HERO_ORDER.indexOf(h.cls) >= 0) return; h.cls = D.HERO_ORDER.filter(function (k) { return !c.party.some(function (x) { return x.cls === k; }); })[0]; h.picked = []; h.perks = []; h.hand = D.defaultHand(h.cls); delete h.goal; });
+  delete c.house; return c;
+};
+function loadGame() { try { var s = localStorage.getItem(GKEY); var o = s ? JSON.parse(s) : null, G = o && o.G; return G && G.v === 2 && (D.SCEN[G.sc] || {}).pub && G.figs.every(function (f) { return f.kind !== 'hero' || D.HERO_ORDER.indexOf(f.cls) >= 0; }) ? o : null; } catch (e) { return null; } }   // a fight saved with the old cards cannot go on: the campaign stays, the adventure starts again
 function showOnly(id) { ['start', 'camp', 'rs'].forEach(function (x) { $(x).hidden = x !== id; }); UI.mode = id || 'play'; document.documentElement.classList.toggle('gx-play', !id); if (!id) setTimeout(resize, 30); }
 function btn(t, cls, fn, id) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = t; if (id) b.id = id; b.addEventListener('click', fn); return b; }
 function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -23,6 +29,7 @@ function showTitle() {
   m.appendChild(btn('Boxes and cards', 'quiet', function () { BXP.open(); }, 'boxesbtn'));
   s.appendChild(m);
   s.appendChild(el('p', 'sub', '2 to 4 heroes. Playing alone? You lead them all.'));
+  if (C.retired) s.appendChild(el('p', 'sub', 'Your old campaign is put away. The road is the game now.'));
   showOnly('start');
 }
 function quickPlay() {

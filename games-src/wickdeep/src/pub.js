@@ -194,7 +194,7 @@
   add(20, { n: 'Lost Cargo', act: 3, side: 1, look: 'market', place: 'A warehouse on the quay', kind: 'Find 5 lost crates', mins: 30, goal: { t: 'pub', text: 'Find the 5 lost crates among 12' },
     intro: ['A captain has lost five crates in a warehouse with twelve. The rest are not hers. Some of the rest are not crates.'],
     outro: ['She counts them, spits, shakes your hand and forgets to ask what was in the other seven.'],
-    lines: { start: ['Ratter: Stand beside one and look inside. Then stand somewhere else.', 'Lamp: That one ticks. That one hums. That one is asleep.'] },
+    lines: { start: ['Ratter: Step on one and look inside. Then stand somewhere else.', 'Lamp: That one ticks. That one hums. That one is asleep.'] },
     foes: { a: 'thrall 2n / 1n+1e / 2n+1e' }, legend: { g: spot('A'), h: spot('B'), i: spot('C'), j: spot('D'), k: spot('E'), l: spot('F'), m: spot('G'), n: spot('H'), p: spot('J'), q: spot('K'), r: spot('L'), u: spot('M') },
     map: ['   .S.S.   ', '  .S..S.   ', ' .g..o..h. ', '....o......', '.i..a...j.o', '...o..k....', '.l.....a.m.', '..o.n..o...', '...a....p..', '.q..o.r....', '......o..u.', ' ......... '],
     rules: ['A', 'E', 'H', 'J', 'M'].map(function (t) { return { say: 'One of hers!', if: function (Q) { return Q.looked(t); }, do: function (Q) { Q.good(); } }; }).concat(
@@ -222,7 +222,7 @@
     rules: [{ on: 'start', every: 1, if: function (Q) { return Q.round > 1 && Q.foes('matron') > 0; }, do: function (Q) { Q.wound('matron', Math.floor(Q.C / 2)); Q.place('spider 2n / 1n+1e / 2e', '#matron'); } }],
     lose: function (Q) { return Q.out('warden') && 'The Wickwarden is down.'; }, unlock: [], reward: { item: 'i33' } });
 
-  add(23, { n: 'The Ring', act: 3, side: 1, hero: 'ringer', arena: 7, look: 'belfry', place: 'The market square', kind: 'One fights, the others cheer', mins: 25, goal: { t: 'pub', text: 'Beat all three rounds of the contest' }, note: 'The side with more fans hits harder: half the difference. A foe that hurts the Bellringer turns a fan away. The others stand behind the fans: strike or heal a red fan to win him back. If they hurt a foe themselves, a fan turns away. If the Bellringer drops out, you lose.',
+  add(23, { n: 'The Ring', act: 3, side: 1, hero: 'ringer', arena: 7, look: 'belfry', place: 'The market square', kind: 'One fights, the others cheer', mins: 25, goal: { t: 'pub', text: 'Beat all three rounds of the contest' }, note: 'The side with more fans hits harder: half the difference. A foe that hurts the Bellringer turns a fan away. The others stand behind the fans: strike or heal a red fan to win him back. If they hurt a foe themselves, a fan turns away. Two blue fans at most stay for the second round, none for the third. If the Bellringer drops out, you lose.',
     intro: ['A contest in the square: one fighter, three rounds, one prize. The Bellringer\'s name is on the list already.', 'It is on the list four times.'],
     outro: ['The crowd carries the Bellringer twice round the fountain and drops them only once.'],
     lines: { start: ['Ringer: Hello, everyone! Hold my drink. No, you. No, you!', 'Ratter: We are up here with the pies. Hit him left!'] },

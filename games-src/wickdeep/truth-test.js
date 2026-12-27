@@ -4,7 +4,7 @@
 global.window = global;
 const fs = require('fs'), store = {};
 global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'foes', 'gear', 'cards', 'heroes2', 'pub', 'regions', 'tune', 'story', 'craft', 'pubrules', 'engine', 'ai', 'camp', 'town', 'legacy'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'foes', 'gear', 'cards', 'heroes2', 'pub', 'regions', 'tune', 'story', 'craft', 'pubrules', 'walls', 'engine', 'ai', 'camp', 'town', 'legacy'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, T = E._t, AI = WDAI, C = WDC, TW = WDT, L = WDL;
 const R = {};
 function t(id, fn) { try { R[id] = fn() ? 'pass' : 'FAIL'; } catch (e) { R[id] = 'FAIL ' + e.message.slice(0, 80); } }

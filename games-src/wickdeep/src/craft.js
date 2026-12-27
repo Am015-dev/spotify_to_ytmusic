@@ -61,7 +61,7 @@
   X.off = function (G, f, a) {
     var c = A(G);
     if (a.ifd && !c.dz) return true; if (a.ifdoor && !c.opened) return true; if (a.ifgo && !c.go) return true; if (a.ifkill && !(f.rnd.kill > 0)) return true;
-    if (a.ifcl && !(f.clap && (f.clap.at ? E.dist(f.clap.at, f.pos) <= 1 : f.clap.on ? E.dist(E.fig(G, f.clap.on).pos, f.pos) <= 1 : false))) return true;
+    if (a.ifcl && !(f.clap && (f.clap.at ? E.dist(f.clap.at, f.pos, G) <= 1 : f.clap.on ? E.dist(E.fig(G, f.clap.on).pos, f.pos, G) <= 1 : false))) return true;
     return false;
   };
   // conditions that do not look at the target
@@ -91,9 +91,9 @@
 
   // ---------- one attack: what is added to it ----------
   function neg(t) { return ['poi', 'wnd', 'imm', 'dis', 'stn', 'mud'].some(function (c) { return t.cond[c]; }); }
-  X.atWall = function (G, k) { return E.nb(k).some(function (n) { return !G.hex[n]; }); };
+  X.atWall = function (G, k) { return E.nb(k, G).length < 6 || E.nb(k).some(function (n) { return !G.hex[n]; }); };
   function around(G, t) {   // walls, obstacles, objectives, figures, traps next to it
-    return E.nb(t.pos).filter(function (k) { var h = G.hex[k]; return !h || h.t === 'o' || h.t === 'trap' || E.figAt(G, k); }).length;
+    return E.nb(t.pos).filter(function (k) { var h = G.hex[k]; return !h || E.dist(t.pos, k, G) > 1 || h.t === 'o' || h.t === 'trap' || E.figAt(G, k); }).length;
   }
   X.clapOf = function (G, t) { return E.heroes(G).filter(function (h) { return h.clap && h.clap.on === t.id; })[0] || null; };
   X.when = function (G, a, t, c) {
@@ -101,7 +101,7 @@
     switch (c) {
       case 'clap': return !!(a.clap && a.clap.on === t.id); case 'wall': return X.atWall(G, t.pos); case 'neg': return neg(t); case 'obj': return t.kind === 'obj';
       case 'same': return hit(n - 2); case 'same2': return hit(n - 2) && hit(n - 3);
-      case 'pal': return G.figs.some(function (o) { return o !== a && o !== t && o.team === a.team && o.pos && o.kind !== 'obj' && E.dist(o.pos, t.pos) === 1; });
+      case 'pal': return G.figs.some(function (o) { return o !== a && o !== t && o.team === a.team && o.pos && o.kind !== 'obj' && E.dist(o.pos, t.pos, G) === 1; });
     }
     return false;
   };
@@ -112,7 +112,7 @@
     if (a.kind !== 'hero') return v;
     v += R.atk || 0; if (!s.r) v += R.matk || 0; v += N.atk || 0;
     if (R.imm) { s.cond = (s.cond || []).concat(['imm'], R.mud ? ['mud'] : []); }
-    if (own && N.ally && E.liveHeroes(G).some(function (h) { return h !== a && h.pos && E.dist(h.pos, a.pos) === 1; })) { v += N.ally; delete N.ally; }
+    if (own && N.ally && E.liveHeroes(G).some(function (h) { return h !== a && h.pos && E.dist(h.pos, a.pos, G) === 1; })) { v += N.ally; delete N.ally; }
     P(a, 'hit').forEach(function (p) { v += p.v; X.spend(G, a, p); });
     P(a, 'htw').forEach(function (p) { v += p.v; s.cond = (s.cond || []).concat('wnd'); X.spend(G, a, p); });
     if (X.when(G, a, t, 'clap')) P(a, 'cla').forEach(function (p) { v += p.v; X.spend(G, a, p); });
@@ -128,11 +128,11 @@
   };
   X.shield = function (G, a, t, s) {   // shield against this one attack
     if (s.nosh || (t.rnd.nosh && a.team === 'h')) return -99;
-    return (s.duck ? 1 : 0) + (t.rnd.xshd ? Math.min(t.rnd.xshd, G.figs.filter(function (o) { return o.team !== t.team && o.pos && o.kind !== 'obj' && E.dist(o.pos, t.pos) === 1; }).length) : 0);
+    return (s.duck ? 1 : 0) + (t.rnd.xshd ? Math.min(t.rnd.xshd, G.figs.filter(function (o) { return o.team !== t.team && o.pos && o.kind !== 'obj' && E.dist(o.pos, t.pos, G) === 1; }).length) : 0);
   };
   function hurtAll(G, list, n, src) { list.map(function (o) { return o.id; }).forEach(function (id) { var o = E.fig(G, id); if (o && o.pos && !o.exh) { if (src && src.kind === 'hero') src.dealt += n; T.damage(G, o, n, src); } }); }
   X.hurtAll = hurtAll;
-  function foesAt(G, team, k, r) { return G.figs.filter(function (o) { return o.team !== team && o.pos && !o.exh && o.kind !== 'obj' && E.dist(o.pos, k) <= r && o.pos !== k; }); }
+  function foesAt(G, team, k, r) { return G.figs.filter(function (o) { return o.team !== team && o.pos && !o.exh && o.kind !== 'obj' && E.dist(o.pos, k, G) <= r && o.pos !== k; }); }
   // after the damage: R0 = { a, t, spec, dmg, hp0, k (where the target stood) }
   X.after = function (G, R0) {
     var a = E.fig(G, R0.a), t = E.fig(G, R0.t), s = R0.spec, k = R0.k, on = !!(t && t.pos);
@@ -157,7 +157,7 @@
       if (X.has(h, 'kb') && !G.inburst) { var n = use(G, h, 'kb'); G.inburst = 1; hurtAll(G, foesAt(G, 'h', k, 1), n, h); delete G.inburst; }
       if (X.has(h, 'kh')) { var v = use(G, h, 'kh'), c = E.liveHeroes(G).filter(function (x) { return x.pos && E.rdist(G, h.pos || k, x.pos) <= 2; }).sort(function (x, y) { return (y.max - y.hp) - (x.max - x.hp); })[0]; if (c) { T.healFig(G, c, v, h); T.addCond(G, c, 'bls'); } }
     }
-    if (t.kind === 'mon') { var b = D.monStats(t.type, G.L, t.elite).boom; if (b) { ev(G, { e: 'burst', k: k, n: b }); hurtAll(G, G.figs.filter(function (o) { return o !== t && o.pos && !o.exh && o.kind !== 'obj' && E.dist(o.pos, k) === 1; }), b, t); } }
+    if (t.kind === 'mon') { var b = D.monStats(t.type, G.L, t.elite).boom; if (b) { ev(G, { e: 'burst', k: k, n: b }); hurtAll(G, G.figs.filter(function (o) { return o !== t && o.pos && !o.exh && o.kind !== 'obj' && E.dist(o.pos, k, G) === 1; }), b, t); } }
     if (t.kind === 'mon' && G.figs.some(function (o) { return o.kind === 'boss' && D.BOSS[o.type].raise === t.type; })) (G.dead = G.dead || []).push({ type: t.type, elite: !!t.elite, k: k });
   };
 
@@ -165,9 +165,9 @@
   X.stepped = function (G, f, k, o) {
     if (G.devil && G.devil.k === k && !(o && o.carried)) sting(G, f);
     if (!E.fig(G, f.id) || !f.pos || f.team !== 'm' || f.kind === 'obj') return;
-    if (E.nb(k).some(function (n) { return G.hex[n] && G.hex[n].ward; })) T.addCond(G, f, 'poi');
+    if (E.nb(k, G).some(function (n) { return G.hex[n] && G.hex[n].ward; })) T.addCond(G, f, 'poi');
     E.liveHeroes(G).forEach(function (h) {
-      if (!h.pos || E.dist(h.pos, k) !== 1 || !E.fig(G, f.id)) return;
+      if (!h.pos || E.dist(h.pos, k, G) !== 1 || !E.fig(G, f.id)) return;
       if (X.has(h, 'enh')) T.healFig(G, h, use(G, h, 'enh'), h);
       if (X.has(h, 'end')) { use(G, h, 'end'); T.addCond(G, f, 'dis'); }
       if (X.has(h, 'en2')) hurtAll(G, [f], use(G, h, 'en2'), h);
@@ -187,7 +187,7 @@
     var i;
     A(G).path = path;
     if (a.thru || a.thruc) path.slice(1, -1).forEach(function (k) { var o = E.figAt(G, k); if (o && o.team === 'm' && o.kind !== 'obj') { if (a.thru) hurtAll(G, [o], a.thru, f); if (a.thruc && E.fig(G, o.id)) T.addCond(G, o, a.thruc); } });
-    if (a.by) G.figs.filter(function (o) { return o.team === 'm' && o.pos && o.kind !== 'obj' && path.slice(1).some(function (k) { return E.dist(k, o.pos) === 1; }); }).forEach(function (o) { T.addCond(G, o, a.by); });
+    if (a.by) G.figs.filter(function (o) { return o.team === 'm' && o.pos && o.kind !== 'obj' && path.slice(1).some(function (k) { return E.dist(k, o.pos, G) === 1; }); }).forEach(function (o) { T.addCond(G, o, a.by); });
     if (a.grab) for (i = 1; i < path.length; i++) T.lootHex(G, f, path[i]);
   };
   X.wreck = function (G, f, hexes) {
@@ -208,13 +208,13 @@
       if (a.friend && o.kind === 'sum' && o.ally && !(a.t === 'heal')) return false;
       if (o.team !== f.team && o.cond.inv) return false;
       if (a.small && o.kind !== 'mon') return false; if (a.other && o.id === c.who) return false; if (a.wall && !X.atWall(G, o.pos)) return false;
-      if (a.carrier) return !!(f.clap && f.clap.on === o.id) && E.dist(o.pos, f.pos) === 1;
-      if (a.at === 'dz') return !!z && E.dist(o.pos, z) === 1; if (a.at === 'room') return !!z && G.hex[o.pos].room === G.hex[z].room;
-      if (a.at === 'hex') return E.dist(o.pos, a.hex) <= 1;
-      if (a.atlast) return !!last && E.dist(o.pos, last.k) === 1;
-      if (a.rico) return !!last && o.id !== last.id && E.dist(o.pos, last.k) <= 2;
+      if (a.carrier) return !!(f.clap && f.clap.on === o.id) && E.dist(o.pos, f.pos, G) === 1;
+      if (a.at === 'dz') return !!z && E.dist(o.pos, z, G) === 1; if (a.at === 'room') return !!z && G.hex[o.pos].room === G.hex[z].room;
+      if (a.at === 'hex') return E.dist(o.pos, a.hex, G) <= 1;
+      if (a.atlast) return !!last && E.dist(o.pos, last.k, G) === 1;
+      if (a.rico) return !!last && o.id !== last.id && E.dist(o.pos, last.k, G) <= 2;
       if (o === f) return true;
-      var r = a.within || a.r || (a.t === 'atk' ? a.reach : 0) || 1; return r === 1 ? E.dist(o.pos, f.pos) === 1 : E.rdist(G, f.pos, o.pos) <= r && E.los(G, f.pos, o.pos);
+      var r = a.within || a.r || (a.t === 'atk' ? a.reach : 0) || 1; var at = W.at(G, f.pos, o); return r === 1 ? E.dist(at, f.pos, G) === 1 : E.rdist(G, f.pos, at) <= r && E.los(G, f.pos, at);
     });
   };
   function hit1(G, f, a, o) {   // one figure gets it
@@ -248,18 +248,18 @@
     mbless: function (G, f, a) { T.addTmp(G, G.mamd, 'bless'); done(G, a); return null; },
     mktrap: function (G, f, a) {
       a.hits = a.hits || []; if (a.hits.length >= (a.n || 1)) return null;
-      var hs = Object.keys(G.hex).filter(function (k) { return emptyHex(G, k, a.tok) && (a.r ? E.rdist(G, f.pos, k) <= a.r && E.los(G, f.pos, k) : E.dist(f.pos, k) === 1); });
+      var hs = Object.keys(G.hex).filter(function (k) { return emptyHex(G, k, a.tok) && (a.r ? E.rdist(G, f.pos, k) <= a.r && E.los(G, f.pos, k) : E.dist(f.pos, k, G) === 1); });
       return hs.length ? pick(f, a, hs, 1) : a.hits.length ? null : noop(G, f, 'No free hex for a trap');
     },
     mtrap: function (G, f, a) {
-      if (a.fin) return null; var foes = X.pool(G, f, { t: 'aff' }), tr = E.nb(f.pos).filter(function (k) { return G.hex[k] && G.hex[k].t === 'trap'; });
+      if (a.fin) return null; var foes = X.pool(G, f, { t: 'aff' }), tr = E.nb(f.pos, G).filter(function (k) { return G.hex[k] && G.hex[k].t === 'trap'; });
       if (!foes.length || !tr.length) return noop(G, f, tr.length ? 'No foe next to you' : 'No trap next to you');
       return a.hex ? { h: 'cmdtgt', id: f.id, a: a, ids: foes.map(function (o) { return o.id; }) } : pick(f, a, tr, 1);
     },
-    token: function (G, f, a) { if (a.fin) return null; var hs = a.k === 'ward' ? T.heapHexes(G, f) : E.nb(f.pos).filter(function (k) { return emptyHex(G, k); }); return hs.length ? pick(f, a, hs, 1) : noop(G, f, 'No free hex next to you'); },
+    token: function (G, f, a) { if (a.fin) return null; var hs = a.k === 'ward' ? T.heapHexes(G, f) : E.nb(f.pos, G).filter(function (k) { return emptyHex(G, k); }); return hs.length ? pick(f, a, hs, 1) : noop(G, f, 'No free hex next to you'); },
     devil: function (G, f, a) { if (a.fin || !G.devil) return null; var R = whirl(G); return pick(f, a, Object.keys(R).filter(function (k) { return k !== G.devil.k; }), 1); }
   };
-  function whirl(G) { var R = {}; R[G.devil.k] = null; var q = [[G.devil.k, 0]]; while (q.length) { var x = q.shift(); if (x[1] < 2) E.nb(x[0]).forEach(function (k) { var h = G.hex[k]; if (h && R[k] === undefined && E.seen(G, k) && E.stand(h) && h.t !== 'door') { R[k] = x[0]; q.push([k, x[1] + 1]); } }); } return R; }
+  function whirl(G) { var R = {}; R[G.devil.k] = null; var q = [[G.devil.k, 0]]; while (q.length) { var x = q.shift(); if (x[1] < 2) E.nb(x[0], G).forEach(function (k) { var h = G.hex[k]; if (h && R[k] === undefined && E.seen(G, k) && E.stand(h) && h.t !== 'door') { R[k] = x[0]; q.push([k, x[1] + 1]); } }); } return R; }
   X.act = function (G, f, a) { return X.ask[a.t] ? X.ask[a.t](G, f, a) : null; };
   // the player's answer to a question asked above. Returns true when the ability is used up.
   X.answer = function (G, f, a, mv) {
@@ -293,7 +293,7 @@
       case 'rnd': m.rnd[a.k] = (m.rnd[a.k] || 0) + a.v; ev(G, { e: 'mood', id: m.id, k: a.k, v: a.v }); return true;
       case 'loot': Object.keys(G.hex).forEach(function (k) { if (E.seen(G, k) && E.dist(k, m.pos) <= a.v && G.hex[k].coin) { ev(G, { e: 'foeloot', id: m.id, k: k, n: G.hex[k].coin }); G.hex[k].coin = 0; } }); return true;
       case 'mktrap': {   // next to it, nearest to one of us
-        var hs = E.nb(m.pos).filter(function (k) { return emptyHex(G, k); }), us = E.liveHeroes(G).filter(function (h) { return h.pos; }), d = function (k) { return Math.min.apply(null, us.map(function (h) { return E.dist(h.pos, k); })); };
+        var hs = E.nb(m.pos, G).filter(function (k) { return emptyHex(G, k); }), us = E.liveHeroes(G).filter(function (h) { return h.pos; }), d = function (k) { return Math.min.apply(null, us.map(function (h) { return E.dist(h.pos, k); })); };
         hs.sort(function (x, y) { return d(x) - d(y) || (x < y ? -1 : 1); }); if (hs.length && us.length) { G.hex[hs[0]].t = 'trap'; G.hex[hs[0]].td = a.v; ev(G, { e: 'mktrap', id: m.id, k: hs[0] }); } return true;
       }
       case 'eye': {   // the nearest of us it can see, however far
@@ -306,15 +306,15 @@
         var far = (G.dead || []).filter(function (x) { return E.seen(G, x.k); }).sort(function (x, y) { return E.dist(y.k, m.pos) - E.dist(x.k, m.pos); })[0];
         if (far) { hop(G, m, far.k); raise(G, m, function (x) { return x === far; }); return true; }
         var t = E.liveHeroes(G).filter(function (h) { return h.pos; }).sort(function (x, y) { return E.dist(y.pos, m.pos) - E.dist(x.pos, m.pos); })[0];
-        if (t) { hop(G, m, t.pos); if (E.fig(G, m.id) && !m.cond.dis && E.dist(m.pos, t.pos) === 1) T.doAttack(G, m, t, { t: 'atk', v: info.atk }); } return true;
+        if (t) { hop(G, m, t.pos); if (E.fig(G, m.id) && !m.cond.dis && E.dist(m.pos, t.pos, G) === 1) T.doAttack(G, m, t, { t: 'atk', v: info.atk }); } return true;
       }
     }
     return false;
   };
-  function hop(G, m, k) { var s = E.nb(k).filter(function (x) { return G.hex[x] && E.seen(G, x) && E.stand(G.hex[x]) && G.hex[x].t !== 'door' && G.hex[x].t !== 'trap' && (!E.figAt(G, x) || E.figAt(G, x) === m); }).sort(function (a, b) { return E.dist(a, m.pos) - E.dist(b, m.pos) || (a < b ? -1 : 1); })[0]; if (!s || s === m.pos) return; var from = m.pos; m.pos = s; ev(G, { e: 'move', id: m.id, path: [from, s], jump: true }); X.stepped(G, m, s); }
+  function hop(G, m, k) { var s = E.nb(k, G).filter(function (x) { return G.hex[x] && E.seen(G, x) && E.stand(G.hex[x]) && G.hex[x].t !== 'door' && G.hex[x].t !== 'trap' && (!E.figAt(G, x) || E.figAt(G, x) === m); }).sort(function (a, b) { return E.dist(a, m.pos) - E.dist(b, m.pos) || (a < b ? -1 : 1); })[0]; if (!s || s === m.pos) return; var from = m.pos; m.pos = s; ev(G, { e: 'move', id: m.id, path: [from, s], jump: true }); X.stepped(G, m, s); }
   function raise(G, m, ok) {
     var back = (G.dead || []).filter(ok); G.dead = (G.dead || []).filter(function (x) { return back.indexOf(x) < 0; });
-    back.forEach(function (x) { var k = !E.figAt(G, x.k) && E.stand(G.hex[x.k]) ? x.k : E.nb(x.k).filter(function (n) { return emptyHex(G, n); })[0]; if (!k) return; T.spawn(G, { k: k, L: { m: x.type }, elite: x.elite }); var f = G.figs[G.figs.length - 1]; f.summoned = 1; ev(G, { e: 'spawn', id: f.id, summoned: 1, f: E.clone(f) }); });
+    back.forEach(function (x) { var k = !E.figAt(G, x.k) && E.stand(G.hex[x.k]) ? x.k : E.nb(x.k, G).filter(function (n) { return emptyHex(G, n); })[0]; if (!k) return; T.spawn(G, { k: k, L: { m: x.type }, elite: x.elite }); var f = G.figs[G.figs.length - 1]; f.summoned = 1; ev(G, { e: 'spawn', id: f.id, summoned: 1, f: E.clone(f) }); });
   }
   X.init = init;
 })(typeof window !== 'undefined' ? window : globalThis);

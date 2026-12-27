@@ -168,6 +168,7 @@ function computeGlow() {
     else if (at && f) E.attackTargets(G, f, at).forEach(function (t) { UI.glow[t.pos] = 'atk'; });
   }
   if (dt0) { var bd = 1e9; Object.keys(UI.glow).forEach(function (k) { if (UI.glow[k] === 'mv') { var d = k === dt0.k ? -1 : E.dist(k, dt0.k); if (d < bd) { bd = d; UI.doorBest = k; } } }); }
+  G.figs.forEach(function (t) { if (t.pos2 && UI.glow[t.pos] === 'atk') UI.glow[t.pos2] = 'atk'; });   // a thing on two spaces lights up on both
   TURN.glow(); PLACE.glow();
 }
 // what a blow is made of before the modifier card: items, lasting bonuses and poison counted, shield less pierce, one card or two
@@ -178,7 +179,7 @@ function hitSum(f, t, a) {
   f.pers = E.clone(f.pers || []); f.rnd = E.clone(f.rnd); f.tn = f.tn ? E.clone(f.tn) : f.tn; f.active = f.active.slice(); f.lost = f.lost.slice(); f.disc = f.disc.slice(); G.ev = []; G.log = [];
   if (G.act) { (G.act.hist = G.act.hist || []).push([]); G.act.hist.pop(); }
   var plus = X.boost(G, f, t, sim), od = X.odds(G, f, t, sim), xs = X.shield(G, f, t, sim); f.pers = was.pers; f.rnd = was.rnd; f.tn = was.tn; f.sxp = was.sxp; f.active = was.act; f.lost = was.lost; f.disc = was.disc; G.ev = was.ev; G.log = was.log;
-  var fit = (f.armed || []).filter(function (x) { return E.fits(x, a); }), arm = function (k) { return fit.reduce(function (n, x) { return n + (x.k === k ? x.v : 0); }, 0); }, near = !!(a.r && E.dist(f.pos, t.pos) === 1);
+  var fit = (f.armed || []).filter(function (x) { return E.fits(x, a); }), arm = function (k) { return fit.reduce(function (n, x) { return n + (x.k === k ? x.v : 0); }, 0); }, near = !!(a.r && E.dist(f.pos, WDR.at(G, f.pos, t), G) === 1);
   var adv = !!f.cond.str || !!sim.adv || od.adv || arm('adv') > 0, dis = !!f.cond.mud || near || od.dis, base = a.v + arm('atk') + bonus('atk') + plus + (a.clapOn ? 3 : 0); if (f.rnd.dbl) base *= 2;
   return { near: near, base: base + (t.cond.poi ? 1 : 0) + WDR.bonus(G, f, t), sh: Math.max(0, E.shieldOf(G, t) - (a.pierce || 0) + xs), mode: adv === dis ? 0 : adv ? 1 : -1 };
 }
@@ -412,7 +413,7 @@ function showFig(f) {
 function lastWords(f, c) { var C = D.CARD[c], half = [C.top, C.bot].filter(function (t) { return /\bp:|\btok:|\bsum:/.test(t); })[0] || C.top, p = (f.pers || []).filter(function (x) { return x.c === c && x.n < 99; })[0]; return E.parse(half).filter(function (a) { return /^(pers|token|summon)$/.test(a.t); }).map(function (a) { return actText(a).txt; }).join('. ') + (p ? ' (' + p.n + ' left)' : ''); }
 function showHex(k) {
   if (PLACE.hexInfo(k)) return;
-  var h = G.hex[k], t = { trap: 'Trap: ' + (h.td != null ? h.td : D.trapDmg(G.L)) + ' damage' + (h.tc ? ' and ' + D.COND_NAME[h.tc] : '') + ', then gone.', haz: 'Brine: ' + Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you enter.', diff: 'Rubble: costs 2 moves.', o: 'Blocks movement. You can see past it.', door: h.open ? 'An open door.' : h.lock ? 'A barred door. Only the floor plate opens it.' : 'Step in to open it.', f: 'Stone floor.' }[h.t] || '';
+  var h = G.hex[k], t = { trap: 'Trap: ' + WDR.pub.trap(G, h) + ', then gone.', haz: 'Brine: ' + Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you enter.', diff: 'Rubble: costs 2 moves.', o: 'Blocks movement. You can see past it.', door: h.open ? 'An open door.' : h.lock ? 'A barred door. Only the floor plate opens it.' : 'Step in to open it.', f: 'Stone floor.' }[h.t] || '';
   if (h.plate) t = 'A floor plate. End a walk on it: every barred door opens.';
   if (h.ward) t = 'The Black Lantern. Foes that step beside it are poisoned; foes within 3 draw two, worse counts.'; if (h.rub && h.t === 'f') t += ' Something was broken here.'; if (G.devil && G.devil.k === k) t += ' The Soot Whirl: 1 damage and Muddle.';
   if (h.tr) t += ' A treasure chest: step on it or loot it.'; if (h.coin) t += ' ' + h.coin + ' coin here.'; if (h.ex) t += ' The exit.';
@@ -451,7 +452,7 @@ function amdSnap(d) {
   return { draw: d.draw.length, disc: d.disc.length, resh: !!d.resh, last: l ? Object.assign({}, l) : null };
 }
 function snapView() {
-  var m = {}, amd = {}; G.figs.forEach(function (f) { if (f.pos) m[f.id] = { id: f.id, kind: f.kind, team: f.team, cls: f.cls, type: f.type, elite: f.elite, num: f.num, hp: f.hp, max: f.max, pos: f.pos, cond: Object.assign({}, f.cond), rnd: Object.assign({}, f.rnd), name: f.name }; });
+  var m = {}, amd = {}; G.figs.forEach(function (f) { if (f.pos) m[f.id] = { id: f.id, kind: f.kind, team: f.team, cls: f.cls, type: f.type, elite: f.elite, num: f.num, hp: f.hp, max: f.max, pos: f.pos, pos2: f.pos2, cond: Object.assign({}, f.cond), rnd: Object.assign({}, f.rnd), name: f.name }; });
   G.figs.forEach(function (f) { if (f.kind === 'hero' && f.amd) amd[f.id] = amdSnap(f.amd); });
   amd.mon = amdSnap(G.mamd);
   return { m: m, amd: amd, list: function () { var self = this; return Object.keys(self.m).map(function (k) { return self.m[k]; }); } };
@@ -634,7 +635,8 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'heal': v = vf(e.id); if (e.n > 0) await say(nm(e.id) + ' heals ' + e.n + ' HP', e.id); if (v) v.hp = Math.min(v.max, v.hp + e.n); if (e.n > 0) { float(e.id, '+' + e.n, 'heal'); var hp = toScreen((v || E.fig(G, e.id) || {}).pos || '0,0'); FX.play('heal', hp.x, hp.y + CAM.z * 0.5, { count: 8 }); WDFeel.heal(hp.x, hp.y); sfx('heal'); } draw(); return sleep(speed(e.n > 0 ? 300 : 0));
     case 'cure': float(e.id, 'Cured', 'heal'); v = vf(e.id); if (v) { delete v.cond.poi; delete v.cond.wnd; } return;
     case 'die': v = vf(e.id); await say(figName(v || { kind: e.kind, type: e.type }) + ' is defeated', null, e.id); float(e.id, 'Down', 'info'); if (v && v.pos && WDFeel.on()) { var ds = toScreen(v.pos); WDFeel.dissolve(ds.x, ds.y, sprite(figTile(v), figTint(v)), v.kind === 'boss' ? 1.45 : 1); } if (v && v.team === 'm') toast(figName(v) + ' defeated!'); sfx('die'); if (UI.view) delete UI.view.m[e.id]; draw(); logLine(figName(v || { kind: e.kind, type: e.type }) + ' is defeated.'); return sleep(speed(WDFeel.on() ? 600 : 250));
-    case 'exh': await say(nm(e.id) + ' is out of the fight', null, e.id, { ms: 1800 }); if (UI.view) delete UI.view.m[e.id]; f = E.fig(G, e.id); toast(figName(f) + ' is out!'); logLine(figName(f) + ' is exhausted.'); sfx('die'); draw(); return sleep(speed(600));
+    case 'exh': if (e.why === 'away') { await say(nm(e.id) + ' is out, safe and sound', e.id, null, { ms: 1500 }); if (UI.view) delete UI.view.m[e.id]; logLine(figName(E.fig(G, e.id)) + ' got out.'); draw(); return; }
+      await say(nm(e.id) + ' is out of the fight', null, e.id, { ms: 1800 }); if (UI.view) delete UI.view.m[e.id]; f = E.fig(G, e.id); toast(figName(f) + ' is out!'); logLine(figName(f) + ' is exhausted.'); sfx('die'); draw(); return sleep(speed(600));
     case 'cond': v = vf(e.id); await say(nm(e.id) + ': ' + D.COND_NAME[e.c] + '. ' + (D.COND_TIP[e.c] || ''), null, e.id, { ms: 1500 }); if (v) v.cond[e.c] = 1; float(e.id, D.COND_NAME[e.c], 'info'); draw(); return sleep(speed(120));
     case 'immune': await say(nm(e.id) + ' is immune', null, e.id); float(e.id, 'Immune', 'info'); return;
     case 'shield': v = vf(e.id); await say(nm(e.id) + ' gains Shield ' + e.v + ' this round', e.id); if (v) v.rnd.shd = (v.rnd.shd || 0) + e.v; float(e.id, 'Shield ' + e.v, 'info'); f = v || E.fig(G, e.id); if (f && f.pos) { var sp = toScreen(f.pos); FX.play('shield', sp.x, sp.y, {}); } draw(); return sleep(speed(200));
@@ -764,7 +766,7 @@ var TURN = (function () {
   // where I shove a foe or let it stop: a partner's face on the hexes he can strike this round
   function markHexes() {
     var A = mine() && G.ask; if (!A || A.h !== 'push') return;
-    E.liveHeroes(G).forEach(function (o) { if (o.id === A.id || o.acted || !o.pos) return; all('#hot .hot').forEach(function (h) { if (E.dist(h.dataset.k, o.pos) !== 1 || h.querySelector('.fitm')) return; var i = document.createElement('i'); i.className = 'fitm'; i.title = 'Next to ' + hn(o) + ', who still acts this round'; i.style.backgroundImage = 'url(' + P_OF(o.cls) + ')'; h.appendChild(i); }); });
+    E.liveHeroes(G).forEach(function (o) { if (o.id === A.id || o.acted || !o.pos) return; all('#hot .hot').forEach(function (h) { if (E.dist(h.dataset.k, o.pos, G) !== 1 || h.querySelector('.fitm')) return; var i = document.createElement('i'); i.className = 'fitm'; i.title = 'Next to ' + hn(o) + ', who still acts this round'; i.style.backgroundImage = 'url(' + P_OF(o.cls) + ')'; h.appendChild(i); }); });
   }
 
   // ---------- 2. undo until something is revealed ----------

@@ -25,3 +25,9 @@ series is the "do not open until level 5" stop card. rules-notes.md (the "one ca
 
 ## Not found
 - the extra adventures of 2021 and 2023: in none of the mods searched
+
+## Floor plans, all 25 (read from the board pictures, 27 Dec): what is still different
+- 24: foes never go for the ward lamps; printed: the lamps are enemies of every foe, with initiative 99. Ours is easier.
+- 16: our last wave ends after two rounds; printed: beat all of it. Ours is easier. Printed bats of the second wave have the rank of the foe that fell; ours are always normal.
+- 17: the crossing is one way, as the sentence on the page says ("from A to B"); the page says nothing about attacks across, the two rooms share no side.
+- 19, room 1, three heroes: the board shows 1 normal and 2 elite rats, the published table 2 and 1. We follow the board.

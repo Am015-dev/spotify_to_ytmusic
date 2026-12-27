@@ -259,33 +259,18 @@
       ['row', art('item', 'i12'), 'Uses', 'Back after a long rest, once per adventure, or always working.'],
       ['line', 'All are ready again after the adventure. Use one whenever it fits, even outside your turn, unless stunned. Armour is offered when you are hit.']] },
     { id: 'shop', title: 'The shop', blocks: [
-      ['row', art('item', 'i20'), 'Stock', 'It grows with the town level. Most things have one or two copies.'],
+      ['row', art('item', 'i20'), 'Stock', 'It grows as you win adventures. Most things have one or two copies.'],
       ['line', 'You cannot own two of the same item, or give items to another hero.'],
       ['line', 'Sell an item for half its price, rounded down.'],
       ['line', 'Menu, then Monsters &amp; items lists all 36 kinds and their prices.']] },
-    { id: 'town', title: 'Town and reputation', blocks: [
-      ['line', 'The town levels up with prosperity checks. A higher level opens more shop items, and new heroes may start that high.'],
-      ['table', [['Town level', '2', '3', '4', '5', '6', '7', '8', '9'], ['Checks', '4', '9', '15', '22', '30', '39', '50', '64']]],
-      ['line', 'Reputation runs from −20 to +20. A good name makes things cheaper.'],
-      ['line', 'Buy, sell, level up, donate and enhance in any order.']] },
-    { id: 'prices', title: 'Prices and events', blocks: [
-      ['table', [['Reputation', 'Price change'], ['−2 to 2', 'none'], ['3 to 6', '1 gold'], ['7 to 10', '2 gold'], ['11 to 14', '3 gold'], ['15 to 18', '4 gold'], ['19 or 20', '5 gold']]],
-      ['line', 'Good reputation takes it off the price, bad reputation adds it.'],
-      ['line', 'After a won adventure a town event may wait: two choices. They can give gold, XP, items or reputation, or change the next adventure.']] },
-    { id: 'quests', title: 'Quests and retiring', blocks: [
-      ['row', hero('ratter'), 'Personal quest', 'Each new hero keeps 1 of 2. Finish it and that hero must retire before the next adventure.'],
-      ['line', 'Retiring opens a new kind of hero, adds 1 prosperity check and returns their items to the shop.'],
-      ['line', 'You start a new hero, who gets one extra perk. A new hero has 15 × (level + 1) gold.']] },
-    { id: 'shrine', title: 'Shrine and enhancer', blocks: [
-      ['row', art('cond', 'bls'), 'Shrine', 'Give 10 gold: 2 bless cards for your next adventure. Every 10 gifts give 1 prosperity check.'],
-      ['row', art('item', 'i21'), 'Enhancer', 'Buy a permanent sticker on a card half, such as +1 move, +1 attack or poison.'],
-      ['line', 'A sticker costs more on a higher card (+25 gold a level) and on a card that has one (+75).']] },
+    { id: 'events', title: 'Town events', blocks: [
+      ['line', 'After a won adventure a town event may wait: two choices. They can give or cost gold, XP or items, open a side adventure, or change the next one.']] },
     { id: 'heroes', title: 'The heroes', blocks: [
       ['row', hero('warden'), 'Wickwarden', '10 cards. Pulls foes in and pins them. With Thorn Oath your Shield hurts whoever hits you.'],
       ['row', hero('ringer'), 'Bellringer', '10 cards. Throws the Clapper.'],
       ['row', hero('ratter'), 'Ratcatcher', '9 cards. Fights at walls and breaks obstacles.'],
       ['row', hero('lamp'), 'Lamplighter', '11 cards. Lets friends attack, turns foes on each other, curses and stuns.'],
-      ['note', 'House heroes, our own: Gravedigger (12 cards) and Veil (8 cards). Ask for them when you pick heroes.']] },
+      ['line', 'These four are the heroes of the game.']] },
     { id: 'clapper', title: 'The Clapper', blocks: [
       ['row', hero('ringer'), 'Throw it', 'Any ranged attack can throw it: +3, and it sticks in the foe.'],
       ['line', 'Some cards hit its carrier harder. Fetch and Call bring it back.'],
@@ -295,8 +280,7 @@
       ['line', 'Tap a card pile or your first card slot during a game to see a word explained.']] },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'Rules, hero cards, hit points, perks, foes, bosses and items work like those of a well-known boxed dungeon game. Names, words and pictures are ours.'],
-      ['line', '<b>Our own:</b> the shape of the maps, all names and the story; the 34 extra adventures with their place rules, prosperity and quests; the Old Well; two house heroes.'],
-      ['line', 'Town level, reputation, retiring, quests and card upgrades come from its bigger sister.'],
+      ['line', '<b>Our own:</b> all names, the story and the pictures. The boxes page says which floor plans are still ours.'],
       ['note', 'Card art icons by Lorc, game-icons.net (CC BY 3.0).']] }
   ];
   GXR.init({ key: 'wickdeep', title: 'Rules', pages: PAGES, drawer: 'rulesd',

@@ -49,15 +49,18 @@
   X.hexInfo = function (k) {   // true = explained here
     var h = G.hex[k], r = reg(); if (!r || h.ward || G.devil && G.devil.k === k) return false; var o = h.ob, t = [], n = 'Floor';
     if (o && h.t !== 'pit') { n = D.OB_NAME[o.t]; t.push(o.t === 'candle' && o.lit > 0 ? (o.lit >= 99 ? 'This one does not go out.' : 'Burns for ' + o.lit + ' more round' + (o.lit > 1 ? 's' : '') + '.') : o.t === 'bell' && o.cool > 0 ? 'Still humming: ' + o.cool + ' round' + (o.cool > 1 ? 's' : '') + '.' : o.t === 'cage' ? (o.open ? 'Empty.' : 'Breaks open at the end of round ' + (o.at || 4) + '.') : o.t === 'gate' && o.open ? 'Open.' : o.t === 'altar' && o.used ? 'Used.' : D.OB_TIP[o.t]); if (D.OB_USE[o.t] && R.usable(G, k)) t.push('Stand next to it on your turn to use it.'); }
+    else if (h.out) { n = 'Fallen in'; t.push('Nobody gets in there any more.'); }
     else if (h.t === 'pit') { n = 'A long drop'; t.push('Push a foe in and it is gone. The strong ones, and you, lose 4 HP.'); }
     else if (h.t === 'o') { n = 'In the way'; t.push('You cannot stand here, but you can see past it.'); }
-    else if (h.t === 'trap') { n = 'Trap'; t.push((h.td != null ? h.td : D.trapDmg(G.L)) + ' damage' + (h.tc ? ' and ' + D.COND_NAME[h.tc] : '') + ', then it is gone.'); }
+    else if (h.t === 'trap') { n = 'Trap'; if (h.tc2) n = D.COND_NAME[h.tc] + ' and ' + D.COND_NAME[h.tc2] + ' trap'; t.push(R.pub.trap(G, h) + ', then it is gone.'); }
     else if (h.t === 'haz') { n = D.SCEN[G.sc].reg === 'foundry' ? 'Molten copper' : 'Brine'; t.push(Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you step in.'); }
     else if (h.t === 'diff') { n = 'Rubble'; t.push('Costs 2 moves.'); }
     if (h.cost) { n = 'The gap'; t.push('Costs ' + h.cost + ' moves, for everybody.'); } if (h.sand) { n = 'Black sand'; t.push('A hero who stands here when the round ends takes ' + (1 + Math.ceil(G.L / 2)) + ' damage.'); }
     else if (h.t === 'door') { n = 'Door'; t.push(h.open ? 'Open.' : 'Step in to open it.'); }
     if (R.wet(G, h)) { n = 'Water'; t.push('Costs 2 moves. Standing in it at the end of a round costs 1 HP.'); } else if (h.lo) t.push(h.lo === (G.water || 0) + 1 ? 'Floods next.' : 'Floods later.');
     if (h.cur != null) { n = 'Current'; t.push('Carries you 2 hexes at the end of the round.'); } if (h.web) { n = 'Web'; t.push('End your turn here and you are stuck for the next one.'); } if (h.hi) { n = 'Ledge'; t.push('Shots from here do 1 more.'); }
+    if (h.gap) { n = 'The gap'; t.push(h.gap === 1 ? 'From here anybody can climb through to the other side for ' + D.SCEN[G.sc].cross.cost + ' moves. There is no way back.' : 'Who climbs through the gap comes out here.'); }
+    if (h.lot) { n = 'Crate ' + h.lot; t.push('End your turn here, or loot it, to look inside. Not every crate is a crate.'); }
     if (h.tr) { n = 'Chest'; t.push('Step on it to open it.'); } if (h.coin) t.push(h.coin + (h.coin > 1 ? ' coins lie here.' : ' coin lies here.')); if (h.ex) { n = 'Exit'; t.push('The way out.'); }
     if (R.cracked(G, k)) { if (n === 'Floor') n = 'Cracked floor'; t.push('Cracked. It will not hold for long.'); }
     if (!t.length) t.push('Nothing special.');
