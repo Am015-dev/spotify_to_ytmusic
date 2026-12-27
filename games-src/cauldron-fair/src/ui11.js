@@ -40,7 +40,7 @@ const TUT_RULES = [
 const TUT_GAME = 'cauldron-fair', TUT_SEED = 23;
 const tutOn = () => typeof GXT !== 'undefined' && GXT.active() && UI.mode === 'tutorial';
 const firstTime = () => !UI.prefs.played;
-const tutBtn = cls => '<button type="button" class="' + cls + ' gxt-menu" data-lessons-open="1" data-help><b>Lessons</b></button>';   // the old dimming guided game is retired: this opens the scenario lessons (lessons.js)
+const tutBtn = cls => '<button type="button" class="' + cls + ' gxt-menu" data-lessons-open="1" data-help><b>Practise one rule</b></button>';   // the old dimming guided game is retired: this opens the scenario lessons (lessons.js)
 function tutNode(cls, row) { const w = document.createElement('div'); w.innerHTML = tutBtn(cls); const b = w.firstChild; if (!b) return null; return row ? h('div.mrow', b) : b; }
 // the game's input handlers ask the kit BEFORE they act; false = not what this step asks (the click is ignored)
 function tutAct(x) { if (!tutOn()) return true; return GXT.act(Object.assign({ type: 'tap' }, x)); }

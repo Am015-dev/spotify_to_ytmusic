@@ -57,7 +57,7 @@ function renderDrawers() {
   if (GX.open === 'setd') renderMenu();
   if (GX.open === 'refd') { const b = $('#refbody'); const k = [G && G.seed, $('#start').hidden, boxShown('aunts'), boxShown('still')].join(); if (b && b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = ''; b.appendChild(buildRef()); } }
 }
-function renderMenu() { GX.short('setd', $('#setbody'), () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat([['Lessons', 'lessonsOpen:1']], typeof NET !== 'undefined' && NET.on ? [] : [['New game', 'menu']]), renderPrefs); }
+function renderMenu() { GX.short('setd', $('#setbody'), () => [['Rules', () => GX.show('rulesd')], ['Boxes and cards', () => BXP.open()]].concat([['Practise one rule', 'lessonsOpen:1']], typeof NET !== 'undefined' && NET.on ? [] : [['New game', 'menu']]), renderPrefs); }
 document.documentElement.classList.add('gx-plain');   // plain reading windows (shell.css), also before the menu was opened once
 function renderPrefs() {
   const b = $('#setbody'); b.innerHTML = '';
@@ -115,14 +115,13 @@ function titleEl() {
   return h('div.ttl', bg, h('div.ttl-in',
     h('div', h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Cauldron Fair')), h('p.tag', 'Brew bold. Stop wise.')),
     h('div.tbtns',
-      firstTime() ? tutNode('tbtn go') : null,   // W471: on a first visit Learn to play is the one big primary button
+      FG.titleBtn(),   // the first game in four stages (stages.js); the one-rule lessons are under Menu and Options
       sv ? h('button.tbtn.go', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), h('span', 'your fair goes on')) : null,
-      h('button.tbtn' + (firstTime() || sv ? '' : '.go'), { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'against the computer makers · ' + (extrasOn(optObj()).length ? 'with ' + nameList(extrasOn(optObj())) : 'base box only'))),
+      h('button.tbtn' + (!FG.done() || FG.saved() || sv ? '' : '.go'), { 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Play'), h('span', 'against the computer makers · ' + (extrasOn(optObj()).length ? 'with ' + nameList(extrasOn(optObj())) : 'base box only'))),
       h('div.tsegs', h('div.tseg', h('span.lbl', 'Table for'), npChoices(optObj()).map(v => h('button.chipb' + (optObj().np === v ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'np', 'data-v': v, type: 'button', 'aria-pressed': optObj().np === v ? 'true' : 'false' }, String(v)))),
       (() => { const o = optObj(), cur = o.seats.every(c => (o.lvBy[c] || TEMPER[c]) === o.lvBy[o.seats[0]]) ? o.lvBy[o.seats[0]] : ''; return h('div.tseg', h('span.lbl', 'Rivals'), ['easy', 'normal', 'hard'].map(v => h('button.chipb' + (cur === v ? '.on' : ''), { 'data-a': 'lvall', 'data-v': v, type: 'button', 'aria-pressed': cur === v ? 'true' : 'false', 'aria-label': 'Computer makers play ' + v }, v))); })()),
       h('div.tsegs', h('div.tseg', h('span.lbl', 'Pots'), tubeChips(optObj())), h('div.tseg', h('button.tsb.tbx', { 'data-bx-open': '1', type: 'button' }, 'Boxes and cards'))),
       h('div.tsec',
-        firstTime() ? null : h('button.tsb', { 'data-lessons-open': '1', type: 'button' }, 'Lessons'),   // never lost after the first visit
         h('button.tsb', { 'data-a': 'play', type: 'button' }, firstTime() ? 'More options' : 'Options'),
         h('button.tsb', { 'data-a': 'story', type: 'button' }, 'Journey: ' + campLine()),
         h('button.tsb', { 'data-a': 'online', type: 'button' }, 'Online')))));
