@@ -3129,7 +3129,7 @@
   {
    "id": "sg-market",
    "name": "Market: buy and give back",
-   "ask": "Is it clear what a tool gives and what it costs?",
+   "ask": "Is it clear what each look changes?",
    "sizes": "all",
    "group": "Journey",
    "mut": 0
@@ -3140,14 +3140,6 @@
    "ask": "Can you choose the boxes and see their cards?",
    "sizes": "all",
    "group": "Cards",
-   "mut": 0
-  },
-  {
-   "id": "sg-orders",
-   "name": "Your game: with a secret goal",
-   "ask": "Three goals: do you know which one you want?",
-   "sizes": "all",
-   "group": "Quick game",
    "mut": 0
   }
  ],

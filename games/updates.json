@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "sunglaze",
+  "title": "Only the printed rules",
+  "items": [
+   "Our own tools, secret orders and surprise rules are out",
+   "All boards and tiles were compared: every number is as printed",
+   "The market sells looks only; coins spent on tools are back"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "cauldron-fair",
   "title": "All fortune cards are in",
   "items": [
