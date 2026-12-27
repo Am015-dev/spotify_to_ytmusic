@@ -89,7 +89,7 @@ var WHR = (function () {
     var p = G.pl[seat], out = reqs(id, G, seat).map(function (q) { return [(q.max ? 'At most ' : '') + (q.flag ? 'Upgraded ' + (q.k === 'a2' ? 'Animals' : 'Sponsors') + ' card' : q.need + ' ' + q.name) + (q.have == null || q.flag ? '' : ' (you have ' + q.have + ')'), !q.bad, q.ic()]; });
     if (c.type === 'animal') {
       var fits = WH.homes(G, seat, c).length > 0, free = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked && b.cells.length >= c.size; });
-      out.push([homeName(c) && !c.std ? 'A free home: ' + homeName(c) : 'An empty pen of size ' + c.size + ' or more', fits || free.length > 0, ic('hexz')]);
+      out.push([homeName(c) && !c.std ? 'A free home: ' + homeName(c) : 'An empty pen of size ' + c.size + ' or more', fits || !(homeName(c) && !c.std) && free.length > 0, ic('hexz')]);
       ['rock', 'water'].forEach(function (k) { if (c[k]) out.push([c[k] + ' ' + k + ' space' + (c[k] > 1 ? 's' : '') + ' touching that pen', fits || free.some(function (b) { return WH.API.adjCount(p, b.cells, k === 'rock' ? 'R' : 'W') >= c[k]; }), ic(k)]); });
       var cost = WH.animalCost(G, seat, c); out.push([cost + ' money (you have ' + p.money + ')', p.money >= cost, ic('money')]);
     } else {
