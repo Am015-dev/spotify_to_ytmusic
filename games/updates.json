@@ -1,6 +1,31 @@
 [
  {
   "date": "2026-12-27",
+  "game": "final-approach",
+  "title": "Rough air, as printed",
+  "items": [
+   "Rough Air: all 20 strip sides are the printed ones now",
+   "Two altitude tracks and one airport corrected",
+   "Penguins on the strip can be seen again",
+   "All 59 flight cards, the ability cards and the extra boards match the printed ones",
+   "Two ability cards explain better what they do",
+   "On a big screen the phrases of your partner are no longer cut off",
+   "A die that is put aside no longer starts a reroll"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "meadowfold",
+  "title": "Four cards corrected",
+  "items": [
+   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
+   "Boxes and cards: see every card and piece, box by box"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "wildmark",
   "title": "Three more far waymarks",
   "items": [
@@ -320,21 +345,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "final-approach",
-  "title": "Rough air, as printed",
-  "items": [
-   "Rough Air: all 20 strip sides are the printed ones now",
-   "Two altitude tracks and one airport corrected",
-   "Penguins on the strip can be seen again",
-   "All 59 flight cards, the ability cards and the extra boards match the printed ones",
-   "Two ability cards explain better what they do",
-   "On a big screen the phrases of your partner are no longer cut off",
-   "A die that is put aside no longer starts a reroll"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "thornbound",
   "title": "Solo cards compared",
   "items": [
@@ -422,16 +432,6 @@
   "items": [
    "With two divers you now choose the seat of the drone, as in the printed rules",
    "All 96 job cards and 32 dives were compared: no difference"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "meadowfold",
-  "title": "Four cards corrected",
-  "items": [
-   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
-   "Boxes and cards: see every card and piece, box by box"
   ],
   "check": ""
  },
