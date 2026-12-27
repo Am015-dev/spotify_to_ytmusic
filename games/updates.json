@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-27",
+  "game": "ochre-horizon",
+  "title": "Every card compared",
+  "items": [
+   "Two spaces of the North Sea map were swapped; now they are as printed",
+   "All other maps and the outpost tiles were compared: no difference",
+   "The cards of all boxes were compared with the printed ones; one company was off by 3 credits",
+   "Both goals we were not sure about are right as they were"
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "vinegrave",
   "title": "Every box compared",
   "items": [
@@ -172,16 +184,6 @@
   "items": [
    "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
    "Boxes and cards: see every card and piece, box by box"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "ochre-horizon",
-  "title": "One map corrected",
-  "items": [
-   "Two spaces of the North Sea map were swapped; now they are as printed",
-   "All other maps and the outpost tiles were compared: no difference"
   ],
   "check": ""
  },
