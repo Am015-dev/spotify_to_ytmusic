@@ -844,10 +844,10 @@
     {
      "what": "Solo rival cards (2 of them solo-only bonus cards)",
      "published": 4,
-     "ours": 2,
-     "state": "part",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "the 2 solo-only bonus cards are in (B38); not in the game yet: the 2 action cards of this box, not found",
+     "note": "the box holds 2 solo-only bonus cards (B38) and 2 goal-count cards (logic-test.js PHOTO); its rule book names no other solo cards",
      "pic": {
       "kind": "none"
      }
@@ -1310,10 +1310,10 @@
     {
      "what": "Solo rival cards",
      "published": 7,
-     "ours": 5,
-     "state": "part",
+     "ours": 7,
+     "state": "in",
      "source": "LIST",
-     "note": "the extra action card is in (B84) and the goal counts of all rounds (logic-test.js PHOTO); the two nectar cards are in as printed (tests/box-rules.js B84, B84a, B84b); of the 7: action card, 2 nectar, 2 goal-count; not built: 2 helper cards",
+     "note": "the extra action card is in (B84) and the goal counts of all rounds (logic-test.js PHOTO); the two nectar cards are in as printed (tests/box-rules.js B84, B84a, B84b); the 2 helper cards are in (token values and giving things away, B84c)",
      "pic": {
       "kind": "none"
      }
@@ -2144,10 +2144,10 @@
      "rule": "Solo rival",
      "change": "Solo variant: rival hoard tokens per resource (other weights) instead of the token store",
      "kind": "adds",
-     "state": "part",
-     "test": "tests/box-rules.js B143",
-     "source": "BOOK",
-     "note": "the stored tokens are in; the other count (hoard) is not offered"
+     "state": "in",
+     "test": "tests/box-rules.js B143 B84c",
+     "source": "PHOTO",
+     "note": "the per-kind token values are used when the nectar box is on, the flat ones without it"
     },
     {
      "rule": "Unused nectar is discarded",

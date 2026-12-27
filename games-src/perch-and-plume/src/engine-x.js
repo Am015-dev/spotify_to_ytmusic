@@ -466,7 +466,31 @@
   var AUT = { share: 2, allFood: 2, allDraw: 2, layAll: 2, wFan: 2, steal: 2, drawTwo: 2, allPick: 2, bothDraw: 2, bothGain: 2, bothEgg: 2, allGain: 2, giftEgg: 2, resetGift: 2, friendReset: 2, drawGive: 2, tuckAll: 2, tuckEggs: 2, allEggFood: 1, halfSeed: 2, giveNectar: 2 };
   Object.keys(AUT).forEach(function (k) { if (K[k]) K[k].aut = AUT[k]; });
 
-  var PPX = { K: K, FW: FW, HW: HW, NW: NW, AUT: AUT, H: { kind: kind, or: or, fw: fw, eggsW: eggsW, FW: FW, HW: HW, NW: NW, SIDE: SIDE, NO: NO, ENOUGH: ENOUGH, inRow: inRow, row0: row0, cellO: cellO, eggy: eggy, room: room, feed: feed, reset: reset, rival: rival, pay: pay, tuckHand: tuckHand, tuckEach: tuckEach, deal: deal, fromDeck: fromDeck, bonus: bonus, trayFirst: trayFirst, fromTray: fromTray, layEach: layEach, newTuck: newTuck } };   // H = the step pieces, for engine-regional.js
+  // box x2 with the solo rival: the tokens it gets from a brown power, by what it would gain (food 1, die 1, nectar 2, card 2, egg 3); food you give it: 2, nectar 3
+  function hoard(k, x, v) {
+    var got = function (f) { return f === 'nectar' ? 2 : 1; }, gave = function (f) { return f === 'nectar' ? 3 : 2; }, a = v.a || {};
+    var card = ['allDraw', 'drawTwo', 'bothDraw', 'drawGive', 'cardGift', 'drawIf', 'allDrawSwap'], egg = ['bothEgg', 'giftEgg', 'tuckEggs', 'layAll', 'allEggs', 'layTwoAll'], die = ['share', 'steal', 'tuckShare', 'resetShareDie', 'eachRoll', 'giftFew'];
+    if (card.indexOf(k) >= 0) return 2;
+    if (egg.indexOf(k) >= 0) return 3;
+    if (die.indexOf(k) >= 0) return 1;
+    if (['allFood', 'allGain', 'bothGain', 'tuckAll', 'friendReset', 'allSeedEgg', 'gainShare', 'maybeTwo'].indexOf(k) >= 0) return got(x[0]);
+    if (k === 'allPick' || k === 'giftNone') return got(a.f);
+    if (k === 'resetShare') return got((v.got || [])[0]);
+    if (k === 'allEggFood') return got(x[1]);
+    if (k === 'allSwap') return x[1] === 'egg' ? 3 : 2;
+    if (k === 'allEither') return a.y === 'egg' ? 3 : 2;
+    if (k === 'halfSeed') return Math.floor((v.got || []).length / 2);
+    if (k === 'giveEggs') return gave(v.paid);
+    if (k === 'giveTuckEgg' || k === 'payFriend') return gave(x[0]);
+    if (k === 'giveNectar') return 3;
+    if (k === 'resetGift') return String(v.say).charAt(0) === '+' ? gave(x[0]) : 0;   // kept the food: nothing given
+    return 0;
+  }
+
+  // what a power of mine sends to the solo rival: with box x2 the values above replace the flat count of box x3
+  function gift(box, n, k, col, x, v) { return box.x2 ? (col === 'brown' ? hoard(k, x || [], v || {}) : 0) : box.x3 ? n : 0; }
+
+  var PPX = { gift: gift, hoard: hoard, K: K, FW: FW, HW: HW, NW: NW, AUT: AUT, H: { kind: kind, or: or, fw: fw, eggsW: eggsW, FW: FW, HW: HW, NW: NW, SIDE: SIDE, NO: NO, ENOUGH: ENOUGH, inRow: inRow, row0: row0, cellO: cellO, eggy: eggy, room: room, feed: feed, reset: reset, rival: rival, pay: pay, tuckHand: tuckHand, tuckEach: tuckEach, deal: deal, fromDeck: fromDeck, bonus: bonus, trayFirst: trayFirst, fromTray: fromTray, layEach: layEach, newTuck: newTuck } };   // H = the step pieces, for engine-regional.js
   root.PPX = PPX;
   if (typeof module !== 'undefined') { module.exports = PPX; require('./engine-regional.js'); }
 })(typeof window !== 'undefined' ? window : globalThis);

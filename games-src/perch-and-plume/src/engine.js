@@ -572,7 +572,7 @@
       case 'roam': { var to = roamTo(G, t.seat, t.h, t.c); if (to.length) { ask('pwMove', { opts: to }); return; } ev.txt = 'stays'; break; }
       case 'echo': { var cp = copyable(G, t.seat, t.h, t.c, pw, t.as); if (cp.length) { ask('pwCopy', { opts: cp }); return; } ev.txt = 'no power to copy'; break; }
     }
-    if (PPX.AUT && PPX.AUT[pw.k]) autoGift(G, PPX.AUT[pw.k]);
+    if (PPX.AUT && PPX.AUT[pw.k]) autoGift(G, PPX.AUT[pw.k], pw.k, 'brown', x);
     log(G, nameOf(G, t.seat) + ': ' + B[s.id].n + ' - ' + ev.txt + '.');
     fx(G, ev);
   }
@@ -608,7 +608,7 @@
       }
       default: return;
     }
-    if (PPX.AUT && PPX.AUT[pw.k]) autoGift(G, PPX.AUT[pw.k]);
+    if (PPX.AUT && PPX.AUT[pw.k]) autoGift(G, PPX.AUT[pw.k], pw.k, 'white', x);
     log(G, nameOf(G, t.seat) + ': ' + B[s.id].n + ' - ' + ev.txt + '.');
     fx(G, ev);
   }
@@ -753,7 +753,7 @@
       if (G.q) { G.q.d.t = t; if (t.sub.length) { G.work = t.sub.concat(G.work); t.sub = []; } delete t.sub; return; }   // the answer puts t back in front of the queue
       if (t.sub.length && t.pc < k.steps.length) { var sb = t.sub; delete t.sub; if (t.h != null && cell(G, t.seat, t.h, t.c)) fx(G, { k: 'xstep', seat: t.seat, h: t.h, c: t.c, id: t.id }); G.work = sb.concat([t], G.work); return; }
     }
-    if (k.aut && t.say && k.col !== 'pink') autoGift(G, k.aut);
+    if (t.say && k.col !== 'pink') { t.v.say = t.say; autoGift(G, k.aut, t.K, k.col, t.x, t.v); }
     var ev = { k: 'pw', seat: t.seat, h: t.h, c: t.c, id: t.id, txt: t.say || '' }; if (t.col === 'white') ev.white = 1; if (t.col === 'pink' || t.col === 'teal' || t.col === 'yellow') ev.pink = 1; if (t.faces) ev.faces2 = t.faces;
     if (t.say && t.h != null) { log(G, nameOf(G, t.seat) + ': ' + B[t.id].n + ' - ' + t.say + '.'); fx(G, ev); }
     G.work = t.sub.concat(G.work);
@@ -794,7 +794,7 @@
     if (p.auto.only != null) { var o = AUTO_ONLY[p.auto.only]; if (o.hb) return !!(XK[B[id].pw] && XK[B[id].pw].hb) || / Hummingbird$/.test(B[id].n); var u = o.up ? { easy: 0, normal: 1, hard: 2 }[p.lvl] || 0 : 0; return B[id].p >= o.lo + u && B[id].p <= o.hi + u; }
     return !!p.auto.bonus && bonusHit(p.auto.bonus, B[id], null);
   }
-  function autoGift(G, n) { if (!(G.box && G.box.x3)) return; G.pl.forEach(function (p) { if (p.auto) { p.auto.store = (p.auto.store || 0) + n; log(G, p.name + ' stores ' + n + ' tokens for your gift.'); } }); }   // box x3: what I give away also feeds the solo rival
+  function autoGift(G, n, k, col, x, v) { n = PPX.gift(G.box || {}, n, k, col, x, v); if (!n) return; G.pl.forEach(function (p) { if (p.auto) { p.auto.store = (p.auto.store || 0) + n; log(G, p.name + ' stores ' + n + ' tokens for your gift.'); } }); }
   function autoDown(G, a) { var id = drawCard(G); if (id) a.down.push(id); return id; }
   function autoTurn(G, seat) {
     var p = G.pl[seat], a = p.auto, k = a.deck.length ? a.deck.shift() : null, sec = k == null ? 'E1' : autoCard(k).r[G.round], parts = [];

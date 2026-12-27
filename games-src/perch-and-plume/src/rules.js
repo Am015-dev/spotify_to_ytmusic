@@ -103,6 +103,7 @@ const PAGES=[
   ['row',rbFood('nectar'),'Nectar','Pays for any 1 food. You start with 1. All you still have is lost when a round ends.'],
   ['row',rbCube,'Spent nectar','Lies by the row it paid in. At the end, for each row: most spent 5 points, second 2.'],
   ['line','Solo: the Flock starts with 3, 4 or 5 spent nectar in each row (easy, normal, hard). When a round ends, two of its cards are turned: a goal cube adds 1 to the row beside it, a crossed cube takes 1 away.'],
+  ['line','Solo: your brown powers also pay the Flock in tokens. What it would gain: 1 for a food or a die, 2 for a nectar or a card, 3 for an egg. Food you give it: 2, a nectar 3. At the end 5, 4 or 3 tokens make an egg, by level.'],
   ['row',()=>kindIcon('yellow'),'Yellow: at the end of the game','Works once, after round 4.'],
   ['line','Birds that cannot fly have no wings to measure: they fit where a power asks for any wing size.']]},
  {id:'x2mats',on:()=>boxOn('x2')||boxOn('mats'),title:'The new mats',blocks:[
@@ -114,7 +115,7 @@ const PAGES=[
   ['line','90 birds and 11 bonus cards, enough for a game of 1 or 2 without any others. The bonus card for names from the sky stays out.'],
   ['row',rbBird('dapper-weaver'),'New powers','Push your luck with dice or cards, give a card away, use a neighbour’s power, score a bonus card early.'],
   (boxOn('x2')||boxOn('x6'))&&['row',rbFood('nectar'),'With nectar','A bird that stores any food may store nectar too: then it is not lost.'],
-  ['line','Solo: when a power of yours gives something away, the Flock stores 2 tokens for it (1 if it would have to pay). At the end 5, 4 or 3 tokens make an egg, by level.']].filter(Boolean)}},
+  !boxOn('x2')&&['line','Solo: when a power of yours gives something away, the Flock stores 2 tokens for it (1 if it would have to pay). At the end 5, 4 or 3 tokens make an egg, by level.']].filter(Boolean)}},
  {id:'x5',on:on('x5'),title:'Extra box: Regional birds',blocks:[
   ['line','150 birds, 25 from each of six parts of the world. They join the bird deck; nothing else changes.'],
   ['row',rbFood('any'),'Food that pays later','Some birds store food that you may spend: to play a bird, for a power, or any time. The card says when.'],
