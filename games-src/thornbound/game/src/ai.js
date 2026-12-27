@@ -8,6 +8,7 @@
 //   hard   : heuristics plus determinised rollouts: for the big hidden-information decisions (bid, face-down cards, Herald, clash order, tied
 //            Clash, Day actions, Great Road choice) it samples worlds consistent with its view, plays each candidate to the end of the round
 //            with the normal policy for everybody, and keeps the best average result. Time-boxed (default 220 ms per decision).
+//   solo   : one player (or allies) against the Bramble: normal and hard, and so the hint, plan every answer to the end of the Round (soloChoose).
 // API: TB.AI.choose(G,seat,level) -> a move from TB.moves(G,seat);  TB.AI.step(G) plays every pending computer seat once;
 //      TB.AI.run(G,{maxSteps,stopFor:[humanSeats]}) plays until a human decision (or the end).
 (function(g){const TB=g.TB,D=TB.DATA;const AI=TB.AI={};
@@ -170,7 +171,7 @@ function G_lostStrong(S,seat){return G_ownLost(S,seat).some(id=>cd(S,id).s>=7)}
 function opponentsHave(S,seat){let n=0;for(const o of S.clash.parts)if(o!==seat)n+=(S.clash.cards[o]||[]).length;return n}
 function oppDeadly(S,seat){const c=S.clash;if(!c)return false;for(const o of c.parts){if(o===seat)continue;for(const id of (c.cards[o]||[]))if(TB.cardInfo(S,id).commands.includes('deadly'))return true}return false}
 function bestRegion(S,seat){let b=0,bs=-1;for(let r=0;r<NREG;r++){const s=regionValue(S,seat,r);if(s>bs){bs=s;b=r}}return b}
-function favScore(S,seat,p){switch(p.f){case 'nobility':return 2.8;case 'clans':return S.clash&&clashPic(S,seat)&&clashPic(S,seat).me<=clashPic(S,seat).best?2.0:0.6;case 'uprising':return 1.6;case 'gathering':return 1.2}return 0.5}
+function favScore(S,seat,p){switch(p.f){case 'nobility':return 2.8;case 'clans':return S.clash&&clashPic(S,seat)&&clashPic(S,seat).me<=clashPic(S,seat).best?2.0:0.6;case 'uprising':return 1.6;case 'gathering':return 1.2;case 'bramble':return -1}return 0.5}
 function governScore(S,seat,p,lv){lv=lv||LV.normal;const id=p.id,d=cd(S,id);const keep=keepValue(S,seat,id);if(d.kind==='heir')return -1;
   const v=TB.cardInfo(S,id).votes;const want=bestCouncil(S,seat,lv);const cb=p.c===want?0.8:0;const sc=1.0+v*0.7+cb-keep*0.18+(lv.gb||0);return sc>1.15?sc:-1}
 function bestCouncil(S,seat,lv){lv=lv||LV.normal;const v=c=>TB.votes(S,seat,c);let best='relics',b=-1;for(const c of ['relics','oaths','secrets']){const s=v(c)*1.0+(c==='relics'?0.6:c==='oaths'?0.5+(lv.oaths||0):0);if(s>b){b=s;best=c}}return best}
@@ -346,9 +347,31 @@ function hardChoose(G,seat,rng,budget,samples){const q=G.q,k=q.kind;const mv=TB.
 function menuCritical(G,seat,mv){return mv.some(m=>m.t==='act'&&['cmd:ambush','cmd:retreat','cmd:flank','kc46','kc50','kc51','kc45'].includes(m.a))}
 function menuCandidates(S,seat,mv){const sc=mv.map(m=>m.t==='act'?{m,s:scoreAct(S,seat,m,LV.hard)}:{m,s:0.5}).sort((a,b)=>b.s-a.s);const out=sc.filter(x=>x.s>0.5).slice(0,4).map(x=>x.m);const d=mv.find(m=>m.t==='done');if(d&&!out.includes(d))out.push(d);return out}
 function bidCandidates(S,seat,mv,rng){const hand=mv.slice().sort((a,b)=>cd(S,a.id).s-cd(S,b.id).s);const out=[];const pick=pickBidCard(S,seat,mv,LV.hard,rng);if(pick)out.push(pick);for(const m of hand){if(out.length>=4)break;if(!out.includes(m)&&cd(S,m.id).kind!=='heir')out.push(m)}return out}
+// ---------------------------------------------------------------- the solo game: plan against the Bramble
+// Its worth at the end of the Round: Influence, and what tokens, Lore, cards and Votes will still pay in the Rounds left
+function soloWorth(S,seat){const b=S.sim.s,A=S.pl[seat],B=S.pl[b],co=S.sim.co,rl=S.phase==='over'?0:Math.max(0,S.rounds-S.round+(S.phase==='winter'||S.phase==='start'?0:1));
+  if(S.over)return A.inf-B.inf+(S.over.winner===b?-6:6);
+  const mine=A.inf+sum(A.ks.filter(x=>x).map(x=>kcv(x.kc)))*0.12*rl+(5-A.site.length)*0.35*rl+A.lore*0.25+A.hs*0.1*rl+(A.supp.b*0.25+keepSum(S,seat)*0.05)*Math.min(1,rl)+0.35*rl*Math.min(4,TB.votes(S,seat,'oaths'))+0.3*rl*Math.min(4,TB.votes(S,seat,'secrets'))+0.5*Math.min(1,rl)*TB.votes(S,seat,'relics');
+  const its=B.inf+rl*(0.45*co.relics+0.42*Math.min(6,co.secrets)+0.3*Math.min(5,co.oaths))+B.lore*0.3+B.supp.b*0.25*Math.min(1,rl)+0.5*rl*B.ks.filter(x=>x).length+(S.fav.h===b?0.7*rl:0);
+  return mine-its}
+function keepSum(S,seat){const P=S.pl[seat];return sum(P.hand.concat(P.deck,P.disc).map(id=>cd(S,id).s))}
+// Every sensible answer is played to the end of the Round in worlds that fit what the seat sees (the Bramble's card backs, its open Will card); the best average wins.
+// opts.samples = worlds, else as many as fit in AI.soloMs. The answer is kept while the question stands: the hint asks more than once.
+const soloKept=new WeakMap();
+function soloChoose(G,seat,opts){const q=G.q,k=q.kind,mv=TB.moves(G,seat);if(mv.length<=1)return mv[0];
+  const key=[G.logN,seat,opts.samples||0].concat(mv.map(m=>m.k)).join('|'),old=soloKept.get(q);if(old&&old.key===key)return mv.find(m=>m.k===old.k);
+  const S=TB.poison(G,seat,mkRng(viewSeed(G,seat,5))),base=policy(S,seat,LV.hard,mkRng(viewSeed(G,seat,1)));if(q.t==='sel')return base;
+  let cs=k==='menu'?mv.filter(m=>m.t!=='act'||m.a==='supp'||scoreAct(S,seat,m,LV.hard)>-1):mv;cs=cs.slice(0,24);if(!cs.includes(base))cs.push(base);
+  const t0=Date.now(),pr=mkRng(viewSeed(G,seat,99)),tot=cs.map(()=>0);
+  for(let i=0;i<40&&(opts.samples?i<opts.samples:!i||Date.now()-t0<AI.soloMs);i++){const W=TB.poison(G,seat,pr),sd=(pr()*1e9)|0;cs.forEach((m,j)=>{tot[j]+=soloPlay(W,seat,m,mkRng(sd))+(m===base?0.2:0)})}
+  const m=cs[tot.indexOf(Math.max(...tot))];soloKept.set(q,{key,k:m.k});return m}
+function soloPlay(W,seat,m,rng){const S=JSON.parse(JSON.stringify(W));S.log=[];const r0=S.round;let n=0;if(!TB.apply(S,m).ok)return -99;
+  while(S.phase!=='over'&&S.round===r0&&n++<600){const p=TB.pending(S);if(!p)break;const x=policy(S,p.seats[0],LV.normal,rng);if(!x||!TB.apply(S,x).ok)return -99}
+  return soloWorth(S,seat)}
 // ---------------------------------------------------------------- public API
 AI.choose=function(G,seat,level,opts){opts=opts||{};level=level||(G.pl[seat].ai)||'normal';const rng=mkRng(viewSeed(G,seat,1));
   const lv=LV[level]||LV.normal;
+  if(G.sim&&(G.np===2||G.sim.mode==='coop')&&!G.pl[seat].ai&&(level==='normal'||level==='hard')&&(opts.samples||AI.soloMs))return soloChoose(G,seat,opts);
   if(level==='easy'&&!LV.easy.rnd){   // Easy plays by the rules and sensibly (no random moves): looser judgement, and a rival far ahead of every human eases off
     const mv=TB.moves(G,seat);if(mv.length<=1)return mv[0];const hum=G.pl.map((p,i)=>i).filter(i=>!G.pl[i].ai||G.pl[i].asHuman);
     const lead=hum.length?G.pl[seat].inf-Math.max.apply(null,hum.map(i=>G.pl[i].inf)):0;const e=LV.easy;
@@ -365,6 +388,7 @@ AI.choose=function(G,seat,level,opts){opts=opts||{};level=level||(G.pl[seat].ai)
   if(level==='hard')return hardChoose(G,seat,rng,opts.budget||AI.budgetMs,opts.samples);
   const S=TB.poison(G,seat,mkRng(viewSeed(G,seat,5)));return policy(S,seat,lv,rng)};
 AI.budgetMs=200;
+AI.soloMs=typeof document==='undefined'?0:150;   // in Node (tests that play hundreds of games) the plain heuristics answer unless samples are asked for
 AI.step=function(G,opts){opts=opts||{};const p=TB.pending(G);if(!p)return {moved:0,waiting:[]};const waiting=[];let moved=0;
   for(const s of p.seats.slice()){const q=TB.pending(G);if(!q||!q.seats.includes(s))continue;const ai=G.pl[s].ai;if(!ai||(opts.humans&&opts.humans.includes(s))){waiting.push(s);continue}
     const m=AI.choose(G,s,ai,opts);if(!m)throw new Error('AI found no move for seat '+s+' in '+q.kind);const r=TB.apply(G,m);if(!r.ok)throw new Error('AI made an illegal move ('+q.kind+' '+m.k+'): '+r.err+(r.stack?'\n'+r.stack:''));moved++}
