@@ -35,9 +35,13 @@ for f in ORDER:
     src=(('window.CAMPAIGN = '+json.dumps(json.load(open(os.path.join(HB,'campaign.json'),encoding='utf-8')),separators=(',',':'),ensure_ascii=False)+';') if f=='campaign-data.js' else ('window.JSTORY = '+json.dumps(json.load(open(os.path.join(HB,'journey-story.json'),encoding='utf-8')),separators=(',',':'),ensure_ascii=False)+';') if f=='story-data.js' else art_js() if f=='art-data.js' else ''.join(rd(os.path.join(D,'src',b+'.js')) for b in (['data-'+x for x in BOXES] if f=='boxes-data.js' else BOXES)) if f in ('boxes-data.js','boxes.js') else rd(SRC[f])).replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
 body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'dev.js'))+'\n</script>\n<script>\n'+rd(os.path.join(SP,'shell','gx-devreport.js'))+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
+body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'src','look3d.js'))+'\n</script>\n</body>',1)   # ?look=3d: a loader of a few lines, idle without it
 out=h+body
 out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D,'hollowbough.html'),'w',encoding='utf-8').write(out)
 js='\n'.join(re.findall(r'<script>(.*?)</script>',out,re.S))
 open(os.path.join(D,'x.js'),'w',encoding='utf-8').write(js)
 print('hollowbough.html',len(out.encode('utf-8')),'bytes')
+# ?look=3d: one lazy file, three.js and the 3D glade; the page asks for it only then. It goes out with the page in games/hollowbough/models/
+M3=os.path.join(SP,'..','games','hollowbough','models');os.makedirs(M3,exist_ok=True);three=rd(os.path.join(SP,'node_modules','three','build','three.min.js'));three='!'+three[three.index('),')+2:]   # without its console note, as in the other games
+open(os.path.join(M3,'look3d.js'),'w',encoding='utf-8').write('\n;\n'.join([three,rd(os.path.join(D,'src','glade3d.js'))])+'\n')
