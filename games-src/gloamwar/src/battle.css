@@ -40,3 +40,13 @@ body.bsc :is(#t2undo, #dkLast, #t2rules, #phMini, #dkPlan, #phSheet) { visibilit
 @media (max-width: 899px) { .bscene:not(:has(.bbt.hand)) .bcds { right: 6px; } .open .blaid.he { bottom: calc(var(--th) + 40px); } }   /* his card lies on the field, never on my hand; without my hand on the table the cards have the whole edge */
 @media (min-width: 900px) { .btable:has(.bcds .bcd) .bact { left: calc(var(--n, 0) * 116px + 90px); } }   /* my answers stand beside my cards, never on them */
 #t2bt.where .bact { flex-wrap: wrap; } #t2bt.where .bbt { flex: 1 1 42%; min-height: 52px; }   /* where to fall back to: every place in reach of the thumb */
+.bbt.hand:not(.gold) > span:not(.bhand) { background: linear-gradient(#e3c48c, #c29a5b); box-shadow: 0 4px 0 #6b4422, 0 8px 12px rgba(0, 0, 0, .45); }   /* gold is advice: not for a fight I shall probably lose */
+.bline.over { font-size: 25px; color: #ffe695; }
+@media (max-width: 899px) {   /* a phone: my cards are lines to read, one under the other, above the answers; laid cards never lie on the line of text */
+  .bline.over { font-size: 21px; } #t2bt .bscene .bwho { display: block; grid-column: 1 / 3; justify-self: center; height: 20px; line-height: 20px; margin-top: -4px; border-radius: 8px; font-size: 14px; }
+  .bcds, .bscene:not(:has(.bbt.hand)) .bcds, .bscene:has(.blaid.me .bcd) .bcds { left: 6px; right: 6px; top: 34px; flex-direction: column; gap: 4px; max-height: 122px; padding: 0; overflow: hidden auto; touch-action: pan-y; }
+  .bcds .bcd, .bcds .bcd:nth-child(2n) { display: block; width: 100%; height: auto; min-height: 37px; flex: 0 0 auto; border-width: 2px; text-align: left; font-size: 14px; line-height: 1.1; } .bcds .bcd i { float: left; width: 36px; height: 33px; margin-right: 7px; border: 0; } .bcds .bcd b, .bcds .bcd em { display: inline; padding: 0; line-height: 1.1; } .bcds .bcd b { font-size: 14.5px; } .bcds .bcd b::after { content: '. '; }
+  #t2bt.open .blaid.he .bcd.back { width: 78px; height: 74px; font-size: 13px; } #t2bt.open .blaid.he .bcd.back b { font-size: 13px; }
+  .btable:not([data-more=""])::after { content: attr(data-more); position: absolute; left: 8px; top: 160px; font: 700 14px/1.2 'Alegreya Sans', sans-serif; color: #ffe695; }
+  .blaid { bottom: auto; top: calc(100% - var(--th) + 36px); } .open .blaid, .open .blaid.he { top: auto; bottom: calc(var(--th) + 36px); }
+}

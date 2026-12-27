@@ -17,6 +17,16 @@ const isCannon=c=>c>=57,isGate=c=>c===56,isCur=c=>c<56;
 const inB=(x,y)=>x>=0&&y>=0&&x<BW&&y<BW;
 const SN=i=>SHIP_NAMES[i];
 const levName=id=>id<10?LEV[id].nm:id===WAVE_ID?WAVE_NAME:MAEL_NAME;
+// a square as the chart prints it: gold die = column, blue die = row (data.js SQ, SQY). The outer ring has no number, so it goes by its edge
+const GOLD_NM=['','1','2','3·4','5','6',''],BLUE_NM=['','6','5','3·4','2','1',''];
+function squareName(x,y){const L=BW-1,side=x===0?'left':x===L?'right':'',end=y===0?'top':y===L?'bottom':'';if(side&&end)return `the ${end} ${side} corner`;
+  return side?`the ${side} edge, blue ${BLUE_NM[y]}`:end?`the ${end} edge, gold ${GOLD_NM[x]}`:`gold ${GOLD_NM[x]}, blue ${BLUE_NM[y]}`}
+// the row or column the Rogue Wave sweeps
+function bandName(w){const col=w.r&1,i=col?w.x:w.y;return i===0||i===BW-1?`the ${col?(i?'right':'left')+' edge column':(i?'bottom':'top')+' edge row'}`:col?`the gold ${GOLD_NM[i]} column`:`the blue ${BLUE_NM[i]} row`}
+// "Vey lays" / "You lay": the single captain is called You
+const isYou=i=>G.seats[i].nm==='You';
+const does=(i,v3,v)=>isYou(i)?'You '+v:G.seats[i].nm+' '+v3;
+const junkOf=i=>isYou(i)?'Your junk':G.seats[i].nm+"'s junk";
 // ---------- board helpers (take the state B: G itself or a knowledge view; never touch G.rng) ----------
 const cellAt=(B,x,y)=>B.bd[y*BW+x];
 function monAt(B,x,y){for(const m of B.mons)if(m.x===x&&m.y===y)return m;return null}
@@ -66,7 +76,7 @@ function genMoves(B,seat){
   // prohibited placements (own wake to the edge or a leviathan, two ships on one wake in one direction) only when nothing else is legal
   const fine=out.some(m=>m.a==='place');const all=fine||out.length?out.concat(fine?[]:bad):bad;
   return all.length?all:[{a:'pass'}]}
-function describeMove(m){if(!m)return '';switch(m.a){case 'start':return `start at column ${m.x+1}, row ${m.y+1}, port ${m.e}`;
+function describeMove(m){if(!m)return '';switch(m.a){case 'start':return `start at ${squareName(m.x,m.y)}, port ${m.e}`;
   case 'place':return `place tile #${m.t+1} turned ${m.r*90} degrees`+(m.s!=null&&G&&m.s!==G.cur?` for ${SN(m.s)}`:'');case 'gate':return 'play the Rift Gate';
   case 'cannon':return `fire a Deck Cannon at ${levName(m.m)}`;case 'pass':return 'pass (no tile to play)';
   case 'q':return m.l||(G&&G.q&&G.q.opts[m.i]?G.q.opts[m.i].l:'answer '+m.i);default:return m.a}}
@@ -94,7 +104,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   const mids=[];for(let i=0;i<10;i++)mids.push(i);if(ex.wave)mids.push(WAVE_ID);if(ex.maelstrom)mids.push(MAEL_ID);
   if(G.opts.noMon){G.mgone=mids}else G.mdeck=shuffle(mids);
   if(!G.opts.noMon&&o.early)G.mdeck=o.early.filter(id=>G.mdeck.includes(id)).concat(G.mdeck.filter(id=>!o.early.includes(id)));   // Journey: this piece is on the chart from the start
-  lg(`Tidewake: ${np} captain${np>1?'s':''}${variant?' ('+variant+')':''}. ${SN(G.order[0])} sails first.`,'big');
+  lg(`Tidewake: ${np} captain${np>1?'s':''}${variant?' ('+variant+')':''}. ${does(G.order[0],'sails','sail')} first.`,'big');
   for(let i=0;i<np;i++)later('draw',{seat:G.order[i]});
   if(o.hold)for(const st in o.hold)later('give',{seat:+st,what:o.hold[st]});
   if(!G.opts.noMon)later('setupMon',{n:(solo?(o.soloLev||(variant==='easysolo'?4:6)):(o.startLev||LEV_AT_START[np])),placed:0});  // startLev: the 'Calm sea' option (fewer leviathans at the start; the min-3 rule still holds)
@@ -106,23 +116,23 @@ AG.setupMon=d=>{if(d.placed>=d.n||!G.mdeck.length){now('fill',{});return}  // mi
   now('spawn',{});now('setupMon',{n:d.n,placed:d.placed+1})}  // literal rule: every tile drawn at set-up (incl. Rogue Wave / Maelstrom) counts toward 6/5/4;
 // ---------- draw ----------
 AG.draw=d=>{if(!G.ships[d.seat].alive)return;const h=G.hands[d.seat];while(h.length<3&&G.deck.length){const c=G.deck.shift();
-  if(isCannon(c)){if(h.filter(isCannon).length>=2){G.gone.push(c);lg(`${G.seats[d.seat].nm} already holds two Deck Cannons and discards a third.`);stat('cannonDiscard');continue}
+  if(isCannon(c)){if(h.filter(isCannon).length>=2){G.gone.push(c);lg(`${does(d.seat,'already holds two Deck Cannons and discards','already hold two Deck Cannons and discard')} a third.`);stat('cannonDiscard');continue}
     G.limbo=c;ask(d.seat,'cannonDraw','You drew a Deck Cannon. Keep it, or show it and discard it for a replacement?',[{l:'Keep the Deck Cannon',h:'cKeep',d:{seat:d.seat}},{l:'Show it and discard it',h:'cDiscard',d:{seat:d.seat}}],{});return}
   h.push(c)}};
 QH.cKeep=d=>{G.hands[d.seat].push(G.limbo);G.limbo=null;stat('cannonKeep');now('draw',{seat:d.seat})};
-QH.cDiscard=d=>{G.gone.push(G.limbo);G.limbo=null;lg(`${G.seats[d.seat].nm} shows a Deck Cannon and discards it.`);stat('cannonDiscard');now('draw',{seat:d.seat})};
+QH.cDiscard=d=>{G.gone.push(G.limbo);G.limbo=null;lg(`${does(d.seat,'shows a Deck Cannon and discards','show a Deck Cannon and discard')} it.`);stat('cannonDiscard');now('draw',{seat:d.seat})};
 // ---------- monsters ----------
 const monById=id=>G.mons.find(m=>m.id===id)||null;
 const monExists=id=>!!monById(id)||(G.arr&&G.arr.id===id);
 function tileToDeck(c){if(G.variant==='easysolo')G.gone.push(c);else G.deck.push(c)}
-function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=null;if(gone)G.gone.push(c[0]);else tileToDeck(c[0]);stat('tileDestroyed');lg(`A current at column ${x+1}, row ${y+1} is torn from the sea.`)}
+function destroyTile(x,y,gone){const c=cellAt(G,x,y);if(!c)return;G.bd[y*BW+x]=null;if(gone)G.gone.push(c[0]);else tileToDeck(c[0]);stat('tileDestroyed');lg(`The tile at ${squareName(x,y)} is torn from the sea.`)}
 // the Rogue Wave and the Maelstrom may share the Rift Gate's square (share); leviathans are never put there
 function rollSq(avoidMon,share){let x,y,k=0;do{x=SQ[d6()-1];y=SQY[d6()-1];k++}while(k<200&&(monAt(G,x,y)&&avoidMon||!share&&gateAt(G,x,y)));return [x,y]}
 AG.spawn=d=>{if(!G.mdeck.length){lg('The deep stirs, but no leviathan is left to rise.');return}
   const id=G.mdeck.shift();
-  if(id===WAVE_ID){const [x,y]=rollSq(true,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at column ${x+1}, row ${y+1}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
+  if(id===WAVE_ID){const [x,y]=rollSq(true,true);const own=G.cur>=0?G.cur:(G.first+G.np-1)%G.np;G.wave={x,y,r:rnd(4),n:0,owner:own,pt:G.turn};stat('waveSpawn');lg(`A Rogue Wave rises at ${squareName(x,y)}, heading ${DNAME[G.wave.r]}.`,'big');if(G.phase==='play'&&G.cur>=0)now('waveRoll',{seat:G.cur});return}   // placed on the active junk's row: it rolls at once
   const [x,y]=rollSq(true,id===MAEL_ID);G.arr={id,k:id===MAEL_ID?'M':'L',x,y,r:rnd(4),dead:[],spawn:1};stat(id===MAEL_ID?'maelSpawn':'levSpawn');
-  lg(`${levName(id)} rises at column ${x+1}, row ${y+1}.`,'big');now('arrive',{})};
+  lg(`${levName(id)} rises at ${squareName(x,y)}.`,'big');now('arrive',{})};
 AG.arrive=d=>{const a=G.arr;if(!a)return;
   const sh=G.ships.filter(s=>s.alive&&s.on&&s.on[0]===a.x&&s.on[1]===a.y);
   for(const s of sh)now('doom',{seat:s.i,cause:{k:'mon',id:a.id,arr:1},near:[a.x,a.y]});now('arrFinal',{})};
@@ -132,12 +142,12 @@ AG.arrFinal=d=>{const a=G.arr;if(!a)return;G.arr=null;
   if(other&&other!==old){G.mons.splice(G.mons.indexOf(other),1);G.mgone.push(other.id);stat(a.k==='L'?'levCrush':'maelEatLev');lg(`${levName(a.id)} destroys ${levName(other.id)}.`)}
   if(cellAt(G,a.x,a.y)){destroyTile(a.x,a.y,a.k==='M');} // the whirlpool removes the tile from the game (leviathans recycle it)
   for(const sh of G.ships)if(sh.alive&&sh.on&&sh.on[0]===a.x&&sh.on[1]===a.y&&!a.dead.includes(sh.i))a.dead.push(sh.i); // e.g. a ship that rode a rift wake onto the doomed square meanwhile
-  for(const i of a.dead)if(G.ships[i].alive){eliminate(i,'was crushed by '+levName(a.id),false);stat(a.k==='L'?'levKillShip':'maelKillShip')}
+  for(const i of a.dead)if(G.ships[i].alive){eliminate(i,'was crushed by '+levName(a.id)+(a.spawn?' as it rose':''),false);stat(a.k==='L'?'levKillShip':'maelKillShip')}
   if(old){old.x=a.x;old.y=a.y;old.r=a.r}else G.mons.push({id:a.id,k:a.k,x:a.x,y:a.y,r:a.r})};
 function removeMon(id,why){const m=monById(id);if(m)G.mons.splice(G.mons.indexOf(m),1);if(G.arr&&G.arr.id===id)G.arr=null;if(why==='cannon')G.mdeck.push(id);else G.mgone.push(id)}
 AG.roll=d=>{if(G.opts.noMon)return;
-  if(G.refill){G.refill=false;stat('refill');lg('The sea restores its leviathans; no monster roll this turn.');now('fill',{});now('check',{clear:1});return}
-  const tv=TUT&&TUT('roll');const a=tv?tv[0]:d6(),b=tv?tv[1]:d6();G.dice=[a,b];const t=a+b;lg(`${G.seats[G.cur].nm} rolls ${a}+${b}=${t}.`);
+  if(G.refill){G.refill=false;stat('refill');lg('Fewer than three leviathans are left, so a new one rises instead of the roll.');now('fill',{});now('check',{clear:1});return}
+  const tv=TUT&&TUT('roll');const a=tv?tv[0]:d6(),b=tv?tv[1]:d6();G.dice=[a,b];const t=a+b;lg(`${does(G.cur,'rolls','roll')} ${a}+${b}=${t}.`);
   if(t>=6&&t<=8){stat('monRoll');now('monList',{})}else{stat('calmRoll');if(G.mons.some(m=>m.k==='M'))now('mael',{})}};
 AG.monList=d=>{G.mq=G.mons.filter(m=>m.k==='L').map(m=>m.id).sort((a,b)=>LEV[a].order-LEV[b].order||LEV[b].gold-LEV[a].gold||a-b);now('monStep',{});now('afterMon',{})};
 AG.monStep=d=>{while(G.mq.length&&!monById(G.mq[0]))G.mq.shift();if(!G.mq.length)return;const id=G.mq.shift();now('monAct',{id,die:(TUT&&TUT('mon',id))||d6()});now('monStep',{})};
@@ -167,8 +177,8 @@ function waveSlot(s){const w=G.wave;if(!w||w.owner!==s||G.turn+1<=w.pt)return fa
   if(!inB(w.x,w.y)){G.wave=null;G.mgone.push(WAVE_ID);stat('waveOff');lg('The Rogue Wave breaks on the far shore and is gone.');return true}
   lg(`The Rogue Wave rolls ${DNAME[w.r]} (strength ${waveStr()}).`);return true}
 AG.waveRoll=d=>{const s=G.ships[d.seat];if(!s.alive||!G.wave)return;const sq=posSq(s);if(!d.through&&!inRow(sq))return;const r=(TUT&&TUT('wave',d.seat))||d6(),need=waveStr();stat('waveCheck');
-  if(r>=need){lg(`${G.seats[d.seat].nm} rides the Rogue Wave (rolled ${r}, needed ${need}).`);return}
-  stat('waveCapsize');lg(`${G.seats[d.seat].nm} rolls ${r} against the Rogue Wave (needs ${need}) and capsizes!`,'bad');now('doom',{seat:d.seat,cause:{k:'wave'},near:sq})};
+  if(r>=need){lg(`${does(d.seat,'rides','ride')} the Rogue Wave (rolled ${r}, needed ${need}).`);return}
+  stat('waveCapsize');lg(`${does(d.seat,'rolls','roll')} ${r} against the Rogue Wave (needs ${need}) and ${isYou(d.seat)?'capsize':'capsizes'}!`,'bad');now('doom',{seat:d.seat,cause:{k:'wave'},near:sq})};
 // ---------- turns ----------
 AG.turnStart=d=>{if(G.phase!=='play')return;let s=G.cur,k=0,waved=false;
   for(;k<G.np*2;k++){s=(s+1)%G.np;if(waveSlot(s)&&G.ships[s].alive)waved=true;if(G.ships[s].alive)break;waved=false}
@@ -176,13 +186,13 @@ AG.turnStart=d=>{if(G.phase!=='play')return;let s=G.cur,k=0,waved=false;
   for(const sh of G.ships)sh.gc=0;G.cur=s;G.turn++;G.placeElim=[];G.batch=[];G.pool=[];G.step=null;lg(`Turn ${G.turn}: ${G.seats[s].nm}.`,'turn');
   if(waved){now('waveRoll',{seat:s});now('check',{clear:1})}now('roll',{});now('blockCheck',{});now('openAct',{})};
 AG.blockCheck=d=>{const s=G.ships[G.cur];if(!s.alive||s.x==null)return;const m=monAt(G,s.x,s.y);
-  if(m){stat('blocked');lg(`${levName(m.id)} sits in front of ${G.seats[G.cur].nm}'s junk.`);now('doom',{seat:G.cur,cause:{k:'mon',id:m.id,blk:1},near:[s.x,s.y]})}
+  if(m){stat('blocked');lg(`${levName(m.id)} sits in front of ${isYou(G.cur)?'your junk':junkOf(G.cur)}.`);now('doom',{seat:G.cur,cause:{k:'mon',id:m.id,blk:1},near:[s.x,s.y]})}
   now('check',{clear:1})};
 AG.openAct=d=>{if(G.phase!=='play')return;if(!G.ships[G.cur].alive){now('turnStart',{});return}G.step='act'};
 AG.endTurn=d=>{G.step=null;now('turnStart',{})};
 // ---------- elimination ----------
 function eliminate(seat,why,bonus){const s=G.ships[seat];if(!s.alive)return;s.alive=false;s.out=why;s.x=s.y=s.e=null;s.on=null;s.tp=null;stat('elim');
-  G.batch.push(seat);lg(`${G.seats[seat].nm}'s junk ${why}.`,'bad');
+  G.batch.push(seat);lg(`${junkOf(seat)} ${why}.`,'bad');
   const h=G.hands[seat];G.hands[seat]=[];
   if(bonus&&G.variant!=='teams'||bonus&&G.team[seat]!==G.team[G.cur]){G.pool.push(...h);G.placeElim.push(seat)}else for(const c of h)G.deck.push(c)}
 AG.check=d=>{const batch=G.batch;if(d.clear)G.batch=[];checkEnd(batch)};
@@ -197,7 +207,7 @@ function checkEnd(batch){if(G.phase!=='play')return;const A=G.ships.filter(s=>s.
   if(G.variant==='teams'){const T=new Set(A.map(i=>G.team[i]));
     if(T.size===1){const t=[...T][0];finish(G.ships.filter((s,i)=>G.team[i]===t).map(s=>s.i),`Team ${t+1} is the last afloat.`)}
     else if(!T.size){const t=new Set(batch.map(i=>G.team[i]));finish(G.ships.filter((s,i)=>t.has(G.team[i])).map(s=>s.i),'Every team went down together.')}return}
-  if(A.length===1)finish([A[0]],`${SN(A[0])} is the last junk afloat.`);
+  if(A.length===1)finish([A[0]],`${does(A[0],'is','are')} the last junk afloat.`);
   else if(!A.length)finish(batch.length?batch.slice():[G.cur],'The last junks sank together: they share the win.')}
 function finish(win,why){G.over={win,why};G.phase='over';G.step=null;G.q=null;G.ag=[];lg(why,'big');stat('over')}
 // ---------- dooms and interrupts ----------
@@ -211,10 +221,12 @@ AG.doom=d=>{const s=G.ships[d.seat];if(!s.alive)return;const c=d.cause;
   const hand=G.hands[d.seat],opts=[];
   if(c.k==='mon'&&c.id<10&&hand.some(isCannon))opts.push({l:`Fire a Deck Cannon at ${levName(c.id)}`,h:'dCannon',d:{seat:d.seat,cause:c,near:d.near}});
   if(hand.includes(GATE_ID)&&gateCands(d.seat,d.near).length)opts.push({l:'Play the Rift Gate to escape',h:'dGate',d:{seat:d.seat,cause:c,near:d.near}});
-  if(c.blk&&!s.on&&!s.moved){for(const k of startMarks(G,d.seat)){if((k.e>>1)===(s.e>>1)&&!(k.x===s.x&&k.y===s.y))opts.push({l:`Relocate to column ${k.x+1}, row ${k.y+1}`,h:'dReloc',d:{seat:d.seat,x:k.x,y:k.y,e:k.e}})}}
+  if(c.blk&&!s.on&&!s.moved){for(const k of startMarks(G,d.seat)){if((k.e>>1)===(s.e>>1)&&!(k.x===s.x&&k.y===s.y))opts.push({l:`Relocate to ${squareName(k.x,k.y)}`,h:'dReloc',d:{seat:d.seat,x:k.x,y:k.y,e:k.e}})}}
   if(!opts.length){doomEnd(d.seat,c);return}
   opts.push({l:'Accept your fate',h:'dAccept',d:{seat:d.seat,cause:c}});
-  ask(d.seat,'doom',`${G.seats[d.seat].nm}'s junk is about to be lost (${doomWhy(c)}).`,opts,{cause:c})};
+  ask(d.seat,'doom',doomTitle(d.seat,c),opts,{cause:c})};
+// a leviathan that comes onto a junk: say whether it rose there or swam there
+function doomTitle(seat,c){if(c.arr&&G.arr)return `${levName(c.id)} ${G.arr.spawn?'rises under':'swims onto'} ${isYou(seat)?'you':junkOf(seat)}.`;return `${junkOf(seat)} is about to be lost (${doomWhy(c)}).`}
 function doomWhy(c){return c.k==='edge'?'sailing off the board':c.k==='wave'?'capsized by the Rogue Wave':c.blk?`blocked by ${levName(c.id)}`:`${levName(c.id)}`}
 function doomEnd(seat,c){if(c.arr&&G.arr){G.arr.dead.push(seat);return}
   const why=c.k==='edge'?'sailed off the edge of the chart':c.k==='wave'?'capsized in the Rogue Wave':c.blk?'was blocked in by '+levName(c.id):'ran into '+levName(c.id);
@@ -222,32 +234,32 @@ function doomEnd(seat,c){if(c.arr&&G.arr){G.arr.dead.push(seat);return}
   eliminate(seat,why,!!c.bonus)}
 QH.dAccept=d=>doomEnd(d.seat,d.cause);
 QH.dCannon=d=>{const h=G.hands[d.seat];const i=h.findIndex(isCannon);G.gone.push(h.splice(i,1)[0]);const id=d.cause.id;
-  lg(`${G.seats[d.seat].nm} fires a Deck Cannon and destroys ${levName(id)}!`,'big');stat('cannonSave');removeMon(id,'cannon');
+  lg(`${does(d.seat,'fires a Deck Cannon and destroys','fire a Deck Cannon and destroy')} ${levName(id)}!`,'big');stat('cannonSave');removeMon(id,'cannon');
   if(!G.opts.noMon&&levCount(G)<3&&G.mdeck.some(x=>x<10))G.refill=true;
   if(d.cause.path)now('moveShip',{seat:d.seat,bonus:d.cause.bonus})};
-QH.dReloc=d=>{const s=G.ships[d.seat];s.x=d.x;s.y=d.y;s.e=d.e;stat('relocate');lg(`${G.seats[d.seat].nm} relocates the start.`)};
-QH.dGate=d=>{const opts=gateCands(d.seat,d.near).map(([x,y])=>({l:`Place the Rift Gate at column ${x+1}, row ${y+1}`,h:'dGateAt',d:{seat:d.seat,x,y,cause:d.cause}}));
+QH.dReloc=d=>{const s=G.ships[d.seat];s.x=d.x;s.y=d.y;s.e=d.e;stat('relocate');lg(`${does(d.seat,'relocates','relocate')} the start.`)};
+QH.dGate=d=>{const opts=gateCands(d.seat,d.near).map(([x,y])=>({l:`Place the Rift Gate at ${squareName(x,y)}`,h:'dGateAt',d:{seat:d.seat,x,y,cause:d.cause}}));
   ask(d.seat,'gateSq','Where does the Rift Gate go?',opts,{})};
 QH.dGateAt=d=>{const h=G.hands[d.seat];h.splice(h.indexOf(GATE_ID),1);stat('gateRescue');putGate(d.x,d.y);
-  const s=G.ships[d.seat];s.on=[d.x,d.y];s.x=s.y=s.e=null;lg(`${G.seats[d.seat].nm} escapes through a Rift Gate.`,'big');now('gateShip',{seat:d.seat});
+  const s=G.ships[d.seat];s.on=[d.x,d.y];s.x=s.y=s.e=null;lg(`${does(d.seat,'escapes','escape')} through a Rift Gate.`,'big');now('gateShip',{seat:d.seat});
   const ord=turnOrderFrom(((G.cur<0?0:G.cur)+1)%G.np);for(const i of ord){const o=G.ships[i];if(i!==d.seat&&o.alive&&o.x===d.x&&o.y===d.y){o.on=[d.x,d.y];o.x=o.y=o.e=null;o.moved=true;now('gateShip',{seat:i})}}};
 function putGate(x,y){G.gates.push({x,y});stat('gatePlay')}
 // ---------- Rift Gate transport ----------
 AG.gateShip=d=>{const s=G.ships[d.seat];if(!s.alive)return;const hasTile=G.hands[d.seat].some(isCur);let tx,ty,k=0;
   for(;k<50;k++){const a=d6(),b=d6();tx=SQ[a-1];ty=SQY[b-1];if(monAt(G,tx,ty)||gateAt(G,tx,ty))continue;if(!cellAt(G,tx,ty)&&!hasTile)continue;break}
   if(k>=50){eliminate(d.seat,'was lost in the rift',false);return}
-  s.tp={x:tx,y:ty};stat('gateTeleport');lg(`${G.seats[d.seat].nm} is carried to column ${tx+1}, row ${ty+1}.`);
+  s.tp={x:tx,y:ty};stat('gateTeleport');lg(`${does(d.seat,'is','are')} carried to ${squareName(tx,ty)}.`);
   if(cellAt(G,tx,ty))gateWake(d.seat,tx,ty);
   else{const opts=[];G.hands[d.seat].forEach((c,i)=>{if(isCur(c))for(let r=0;r<4;r++)opts.push({l:`Place tile #${i+1} turned ${r*90} degrees`,h:'gPlace',d:{seat:d.seat,i,r,tx,ty}})});
-    ask(d.seat,'gatePlace','Place a current where the rift lands you.',opts,{tx,ty})}};
-QH.gPlace=d=>{const h=G.hands[d.seat];const c=h.splice(d.i,1)[0];G.bd[d.ty*BW+d.tx]=[c,d.r];lg(`${G.seats[d.seat].nm} lays a current at column ${d.tx+1}, row ${d.ty+1}.`);
+    ask(d.seat,'gatePlace','Place a tile where the rift lands you.',opts,{tx,ty})}};
+QH.gPlace=d=>{const h=G.hands[d.seat];const c=h.splice(d.i,1)[0];G.bd[d.ty*BW+d.tx]=[c,d.r];lg(`${does(d.seat,'lays','lay')} a tile at ${squareName(d.tx,d.ty)}.`);
   for(const s of G.ships)if(s.alive&&s.i!==d.seat&&s.x===d.tx&&s.y===d.ty)now('moveShip',{seat:s.i});now('gateWakeAsk',{seat:d.seat,tx:d.tx,ty:d.ty})};
 AG.gateWakeAsk=d=>{if(G.ships[d.seat].alive)gateWake(d.seat,d.tx,d.ty)};
 function gateWake(seat,tx,ty){const taken=new Set(G.ships.filter(s=>s.alive&&s.i!==seat&&s.x!=null).map(s=>s.x+','+s.y+','+s.e));
   const all=[],good=[];for(let p=0;p<8;p++){const r=follow(G,tx,ty,p);const o={l:`${p+1}: ${r.st==='ok'?'open sea':r.st==='gate'?'Rift Gate':r.st==='edge'?'off the chart':'leviathan'}`,h:'gWake',d:{seat,tx,ty,p}};
     all.push(o);if(r.st==='gate'&&(G.ships[seat].gc||0)>=2)continue;if(!(r.st==='ok'&&taken.has(r.x+','+r.y+','+r.e)))good.push(o)}
   const fin=good.length?good:all.filter(o=>follow(G,tx,ty,o.d.p).st!=='gate'||(G.ships[seat].gc||0)<2);
-  ask(seat,'gateWake','Pick a numbered wake on the chart.',fin.length?fin:all,{tx,ty})}
+  ask(seat,'gateWake','A tile lies where you land. Pick which numbered wake your junk sails from there.',fin.length?fin:all,{tx,ty})}
 QH.gWake=d=>{const r=follow(G,d.tx,d.ty,d.p);G.ships[d.seat].tp=null;applyRes(d.seat,r,{});now('collide',{})};
 function applyRes(seat,r,o){const s=G.ships[seat];s.moved=true;
   if(r.st==='ok'){s.x=r.x;s.y=r.y;s.e=r.e;s.on=r.on;s.tp=null;if(r.path.length>=2)stat('chain')}
@@ -258,12 +270,12 @@ AG.moveShip=d=>{const s=G.ships[d.seat];if(!s.alive||s.x==null||!cellAt(G,s.x,s.
 // ---------- the placement step ----------
 function turnOrderFrom(f){const o=[];for(let k=0;k<G.np;k++)o.push((f+k)%G.np);return o}
 AG.place=d=>{const c=G.hands[G.cur].splice(d.t,1)[0];const S=G.ships[d.s];const fx=S.x,fy=S.y;G.bd[fy*BW+fx]=[c,d.r];G.batch=[];stat('place');
-  lg(`${G.seats[G.cur].nm} lays a current at column ${fx+1}, row ${fy+1}.`);
+  lg(`${does(G.cur,'lays','lay')} a tile at ${squareName(fx,fy)}.`);
   for(const i of turnOrderFrom(G.cur))if(G.ships[i].alive&&G.ships[i].x===fx&&G.ships[i].y===fy)now('moveShip',{seat:i,bonus:1});now('afterPlace',{})};
-AG.gatePlay=d=>{const S=G.ships[d.s];const fx=S.x,fy=S.y;const h=G.hands[G.cur];h.splice(d.t,1);G.batch=[];putGate(fx,fy);lg(`${G.seats[G.cur].nm} opens a Rift Gate at column ${fx+1}, row ${fy+1}.`,'big');
+AG.gatePlay=d=>{const S=G.ships[d.s];const fx=S.x,fy=S.y;const h=G.hands[G.cur];h.splice(d.t,1);G.batch=[];putGate(fx,fy);lg(`${does(G.cur,'opens','open')} a Rift Gate at ${squareName(fx,fy)}.`,'big');
   const who=G.ships.filter(s=>s.alive&&s.x===fx&&s.y===fy).map(s=>s.i);const ord=turnOrderFrom((G.cur+1)%G.np);
   const seq=ord.filter(i=>who.includes(i));for(const i of seq){const s=G.ships[i];s.on=[fx,fy];s.x=s.y=s.e=null;s.moved=true;now('gateShip',{seat:i})}now('afterPlace',{})};
-AG.cannonPlay=d=>{const h=G.hands[G.cur];G.gone.push(h.splice(d.t,1)[0]);G.batch=[];lg(`${G.seats[G.cur].nm} fires a Deck Cannon at ${levName(d.m)}!`,'big');stat('cannonShoot');removeMon(d.m,'cannon');
+AG.cannonPlay=d=>{const h=G.hands[G.cur];G.gone.push(h.splice(d.t,1)[0]);G.batch=[];lg(`${does(G.cur,'fires','fire')} a Deck Cannon at ${levName(d.m)}!`,'big');stat('cannonShoot');removeMon(d.m,'cannon');
   if(!G.opts.noMon&&levCount(G)<3&&G.mdeck.some(x=>x<10))G.refill=true;now('afterPlace',{})};
 function collideSweep(){const keys={};for(const s of G.ships)if(s.alive&&s.x!=null)(keys[s.x+','+s.y+','+s.e]=keys[s.x+','+s.y+','+s.e]||[]).push(s.i);
   for(const k in keys)if(keys[k].length>1){stat('collision');lg('Two junks meet on one wake and both go down!','bad');for(const i of keys[k])eliminate(i,'collided on the wake',i!==G.cur)}}
@@ -280,7 +292,7 @@ function bonusAsk(){const hand=G.hands[G.cur],opts=[];
     opts.push({l:`Swap your tile #${i+1} for pool tile #${j+1}`,h:'bSwap',d:{i,j}})})});
   if(!opts.length){bonusEnd();return}
   opts.push({l:'Keep your hand',h:'bDone',d:{}});ask(G.cur,'bonus','Elimination bonus: swap your tiles for those of the sunken crews.',opts,{})}
-QH.bSwap=d=>{const hand=G.hands[G.cur];const old=hand[d.i];hand[d.i]=G.pool[d.j];G.bq.mine.push(G.pool[d.j]);G.pool[d.j]=old;stat('bonusSwap');lg(`${G.seats[G.cur].nm} swaps a tile with the sunken crews.`);bonusAsk()};
+QH.bSwap=d=>{const hand=G.hands[G.cur];const old=hand[d.i];hand[d.i]=G.pool[d.j];G.bq.mine.push(G.pool[d.j]);G.pool[d.j]=old;stat('bonusSwap');lg(`${does(G.cur,'swaps','swap')} a tile with the sunken crews.`);bonusAsk()};
 QH.bDone=d=>bonusEnd();
 function bonusEnd(){for(const c of G.pool)G.deck.push(c);G.pool=[];G.bq=null}
 // ---------- moves ----------
@@ -292,13 +304,13 @@ function performMove(m,seat){if(seat==null)seat=sideToAct();const err=legal(m,se
   runMove(m,seat);if(typeof refresh==='function'&&!UI.sim)refresh();return {success:true}}
 function runMove(m,seat){G.agI=0;   // the move itself, already known to be legal
   switch(m.a){
-    case 'start':{const s=G.ships[seat];s.x=m.x;s.y=m.y;s.e=m.e;lg(`${G.seats[seat].nm} sets out from column ${m.x+1}, row ${m.y+1}.`);G.sp++;
+    case 'start':{const s=G.ships[seat];s.x=m.x;s.y=m.y;s.e=m.e;lg(`${does(seat,'sets','set')} out from ${squareName(m.x,m.y)}.`);G.sp++;
       if(G.sp>=G.np){G.phase='play';G.cur=(G.first+G.np-1)%G.np;later('turnStart',{})}break}
     case 'q':{const o=G.q.opts[m.i];G.q=null;QH[o.h](o.d);break}
     case 'place':G.step=null;AG.place(m);break;
     case 'gate':G.step=null;AG.gatePlay(m);break;
     case 'cannon':G.step=null;AG.cannonPlay(m);break;
-    case 'pass':G.step=null;lg(`${G.seats[seat].nm} has nothing to play.`);now('afterPlace',{});break}
+    case 'pass':G.step=null;lg(`${does(seat,'has','have')} nothing to play.`);now('afterPlace',{});break}
   flow()}
 function validMoves(seat){return G?genMoves(G,seat):[]}
 // ---------- knowledge: the view a seat is allowed to see ----------

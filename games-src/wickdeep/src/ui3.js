@@ -104,6 +104,7 @@ function showBrief(id) {
   p.appendChild(el('h3', '', 'Foes')); p.appendChild(ml);
   var st = WDT.startText((sc.start || []).concat(CAMP.done[id] ? [] : (CAMP.town || {}).next || []));
   if (st || sc.note && !sc.pub) p.insertAdjacentHTML('beforeend', '<h3>Mind this</h3>' + (st ? '<p>Every hero: ' + esc(st) + '.</p>' : '') + (sc.note && !sc.pub ? '<p>' + esc(sc.note) + '</p>' : ''));
+  if (CAMP.road && sc.pub === 2) { var nv = CAMP.party.map(function (h) { return C.newVersions(D.stageHand(h.cls, 1), D.stageHand(h.cls, 2)); }).filter(Boolean); if (nv.length) p.insertAdjacentHTML('beforeend', '<p><b>' + esc(nv.join(' ')) + '</b></p>'); }
   s.appendChild(p);
   // teaching ladder: the first five scenarios each teach one part of the real rules before you enter
   var NEW = {
@@ -113,7 +114,7 @@ function showBrief(id) {
     4: ['Monsters and bosses', ['A monster walks toward the hero it can hit soonest and attacks; gold-ringed <b>elites</b> are stronger.', 'The small number on a monster is its <b>standee number</b>: elites act first, then the lower numbers.', 'The <b>boss</b> uses its own special moves and shrugs off some conditions.']],
     5: ['Elements and holding out', ['Some halves <b>charge an element</b> (strong now, waning next round). Another half can <b>use it</b> for a bonus; you choose.', 'Here you must <b>hold out</b> for the rounds shown: more foes keep coming.']]
   }[id] || (sc.pub && CAMP.road ? D.PUB_TEACH[sc.pub] : null);
-  if (NEW && !CAMP.done[id]) { var np = el('div', 'panel newhere'); np.innerHTML = '<h3>New in this scenario: ' + NEW[0] + '</h3><ul>' + NEW[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; s.appendChild(np); }
+  if (NEW && !CAMP.done[id]) { var np = el('div', 'panel newhere'); np.innerHTML = '<h3>New in this scenario: ' + NEW[0] + '</h3><ul>' + NEW[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; s.insertBefore(np, p); }
   var kit = CAMP.road && sc.pub < 4, shut = sc.pub ? C.roadOpen(CAMP, sc) : '', pend = !kit && CAMP.party.some(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; });
   var m = el('div', 'menu entermenu'); m.style.marginTop = '10px';
   m.appendChild(btn(pend ? 'Level up your heroes first' : CAMP.done[id] ? 'Replay (no rewards)' : 'Enter', 'go', function () { if (pend) { showHero(CAMP.party.findIndex(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; })); return; } startScenario(id); }, 'enterbtn'));
@@ -135,7 +136,7 @@ function showBrief(id) {
   if (!C.noGoals(id)) s.appendChild(gp);
   var lvls = CAMP.party.map(function (h) { return C.lvl(h); }), L = Math.max(0, Math.min(7, Math.ceil(lvls.reduce(function (a, b) { return a + b; }, 0) / lvls.length / 2) + CAMP.diff + (CAMP.party.length === 1 ? 1 : 0)));
   var dp = el('div', 'panel'); dp.appendChild(el('h3', '', 'Danger level ' + L));
-  dp.appendChild(el('p', '', 'Traps ' + D.trapDmg(L) + ' · coins worth ' + D.goldPerCoin(L) + 'g · win bonus ' + D.bonusXp(L) + ' XP'));
+  dp.appendChild(el('p', '', 'Traps ' + D.trapDmg(L) + ' · ' + C.payLine(id, L).replace(/^C/, 'c'))); if (C.payNote(id)) dp.appendChild(el('p', 'paynote', C.payNote(id)));
   var dr = el('div', 'row'); [[-1, 'Easier'], [0, 'Normal'], [1, 'Harder']].forEach(function (x) { var b = btn(x[1], CAMP.diff === x[0] ? 'go' : '', function () { CAMP.diff = x[0]; C.save(CAMP); showBrief(id); }); dr.appendChild(b); });
   dp.appendChild(dr); s.appendChild(dp);
   showOnly('camp'); s.scrollTop = 0;
@@ -185,6 +186,7 @@ function showResult() {
   if (sum.items.length) p.appendChild(el('p', '', 'Found: ' + sum.items.map(function (i) { return esc(D.ITEM_BY[i].n); }).join(', ')));
   if (sum.unlocked.length) p.appendChild(el('p', '', 'New: ' + sum.unlocked.map(function (u) { return esc(D.SCEN[u].n); }).join(', ')));
   if (sum.shop.length) p.appendChild(el('p', '', 'Shop gets: ' + sum.shop.map(function (i) { return esc(D.ITEM_BY[i].n); }).join(', ')));
+  if (C.payNote(G.sc)) p.appendChild(el('p', 'paynote', C.payNote(G.sc)));
   s.appendChild(p);
   var id = G.sc, m = el('div', 'menu entermenu'); m.style.marginTop = '12px';
   m.appendChild(btn('Continue', 'go', function () { if (typeof GXSE !== 'undefined' && G && G.done) { stageEnd(sum, won, wasDone); return; } G = null; showCamp(); }, 'rsnext'));   // the story choice (ui10) is applied first, then the star card
@@ -204,14 +206,14 @@ function stageEnd(sum, won, wasDone) {
   var id = G.sc, sc = D.SCEN[id], fin = won && !wasDone && C.finished(CAMP), pth = CAMP.story && CAMP.story.next, nx = !won ? null : pth && !CAMP.done[pth] && C.available(CAMP).map(Number).indexOf(+pth) >= 0 ? +pth : C.nextScen(CAMP);   // a story choice can pick the next path
   var final = +id === (sc.pub ? D.PUB_FINAL : window.WDS ? WDS.FINAL : 21), next = !won || final ? { last: true } : nx != null ? { id: nx, locked: false, why: '' } : C.finished(CAMP) ? { last: true } : { id: 0, locked: true, why: 'pick a path on the campaign map.' };
   var xp = 0, gold = 0; sum.heroes.forEach(function (h) { xp += h.xp; gold += h.gold; });
-  var ex = [sum.casual ? 'Replay: no XP, gold or checks' : '', sum.stars > sum.prevStars ? '+' + (sum.stars - sum.prevStars) + ' new star' + (sum.stars - sum.prevStars > 1 ? 's' : '') : '']
+  var ex = [sum.casual ? 'Replay: no XP, gold or checks' : C.payNote(G.sc), sum.stars > sum.prevStars ? '+' + (sum.stars - sum.prevStars) + ' new star' + (sum.stars - sum.prevStars > 1 ? 's' : '') : '']
     .concat(sum.heroes.filter(function (h) { return h.lvlUp; }).map(function (h) { return D.HERO[h.cls].n + ' reached level ' + h.lvl; }))
     .concat(sum.items.length ? ['Found: ' + sum.items.map(function (i) { return D.ITEM_BY[i].n; }).join(', ')] : [])
     .concat(sum.unlocked.length ? ['New: ' + sum.unlocked.map(function (u) { return D.SCEN[u].n; }).join(', ')] : []).filter(Boolean).join(' · ');
   var exh = (G.done.res || []).some(function (r) { return r.exh; });
   $('rs').innerHTML = ''; showOnly('rs');
   GXSE.result({ won: won, noun: 'Scenario', kicker: (sc.pub ? 'Adventure ' + sc.pub : 'Scenario ' + sc.id) + ' · ' + sc.n, title: fin ? 'The light returns' : won ? null : 'Defeat', art: won ? 'var(--wd-end-win)' : 'var(--wd-end-lose)', theme: { acc: '#f0a040', go: '#f0a040' },
-    sub: won ? '' : (G.done.why || 'The dark wins this time.') + ' You keep your XP and gold.', stars: GXSE.rows(C.STARS, sum.got), reward: [{ n: xp, label: 'XP' }, { n: gold, label: 'gold' }], extra: ex,
+    sub: won ? '' : (G.done.why || 'The dark wins this time.') + ' You keep your XP and gold.', stars: GXSE.rows(C.noGoals(G.sc) ? C.STARS.slice(0, 2).concat({ text: 'A free star', how: 'Secret goals start with the fourth adventure' }) : C.STARS, sum.got), reward: [{ n: xp, label: 'XP' }, { n: gold, label: 'gold' }], extra: ex,
     progress: scenStrip(id, next.id || null), next: next, nextLabel: 'Next scenario', mapLabel: 'Campaign map',
     lastText: 'The last wick is lit and the Wickdeep sleeps again. Every scenario stays open to replay.',
     hint: won ? '' : exh ? 'A hero was exhausted: rest before your hand runs low, and keep the weakest hero out of reach.' : 'Push the goal sooner: every round the dark draws closer.',
