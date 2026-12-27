@@ -269,7 +269,6 @@ function aiPlanBest(forChars){if(UI.sim||AIPLANS<=1)return aiPlan(forChars);forC
     for(const [k,n] of [[8,2],[4,4],[2,8]]){for(const e of L.slice(0,k))if(!late(1))more(e,AISIMS*n);const T=L.splice(0,k).sort((a,b)=>b.v-a.v);L.unshift(...T)}
     best=L[0]}
   finally{UI.sim=0;AITABOO=[];UI.fx.length=Math.min(UI.fx.length,fxn);G=G0}
-  UI.worth=best?best.v:null;   // what the search expects of this day (ai-learn.js)
   if(best){G=JSON.parse(best.js);G.log=G.log.concat(G0.log)}else{G=JSON.parse(JSON.stringify(G0));aiPlan(forChars)}}
 // a question to a computer castaway: play every answer on to the next dawn a few times; null = no opinion (then the rules of thumb of aiChoose)
 var AIASK=6,AIASKMS=220;   // AIASKMS: most time for all the questions of a day

@@ -61,7 +61,7 @@ MSN.t2b=FMS({edges:[[0],['l','r']],size:[6,3],n:'Patched in a Hurry',d:'The frig
       nx=>{for(const x of secs())x.sh=0;let sect=M.cp?M.cp.sect:null;if(!M.cp){const f=rollN(ATK_FACES,1)[0];sect=f==='hit'||f==='crit'?'f':'a';lg(-1,`Old damage: rolls ${f}.`)}if(!sect)return nx();const x=sect==='f'?FR():mateOf(FR()),c={c:sect==='f'?'h_drive':'h_proj',up:true,r:0};x.dmg.push(c);lg(F0(),`The ${bowOrStern(x)} starts with ${DAMAGE[c.c].n}.`);critNow(x,c,true,nx)}],k)},
   plan(k){if(G.round<3&&FR().alive)FR().dial=0;k()},pickDial(s,go){return s===FR()&&G.round<3?stayPut(s,go,3):go(dialOf(s)[s.dial])},
   exit(s,p,q){return s===FR()&&outEdge(p,q)===1},flee(){mWin(0,'the frigate got away.')},check:mCripWin,hugeGoal:(s,p)=>runTo(s,p,1),
-  line:r=>r?'Cripple a section of the frigate.':G.round<3?`Engines back in round 3, now ${Math.max(1,G.round)}. Then leave over the edge ahead.`:'Fly the frigate off the edge ahead.'});
+  line:r=>r?'Cripple a section of the frigate.':G.round<3?`Engines back in round 3. This is round ${Math.max(1,G.round)}. Then leave over the edge ahead.`:'Fly the frigate off the edge ahead.'});
 on('bombAt',l=>msIs('t2b')?l.flatMap(s=>s.huge?[s,s]:[s]):l);
 
 // t3a: five relays feed the frigate
