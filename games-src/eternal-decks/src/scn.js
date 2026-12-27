@@ -103,6 +103,13 @@
     setup: function () { base({ ai: 1, f: function (g) { g.cur = 1; } }); EDUI.speed = 4; EDUI.runAI(); return new Promise(function (r) { setTimeout(r, 6000); }); },
     checks: [{ kind: 'fn', name: 'back to you', fn: function () { return (G().cur === 0 && G().turn >= 3) || G().over || 'turn ' + G().turn; } }] });
 
+  GXS.add({ id: 'ed-mate-ends', name: 'A teammate’s move ends the game', ask: 'Is the last move told, and does Go on lead to the result?', when: ready,
+    setup: function () { base({ players: 2, ai: 1, f: function (g) { g.cur = 1; g.bonus = []; g.river = [N(1), N(2), N(3), N(4)]; g.seats[1].hand = [N(6)]; g.seats[1].deck = []; g.rows.forEach(function (r) { r.closed = true; }); } }); EDUI.auto = false; EDUI.anim = true; EDUI.speed = 4; EDUI.runAI(); return new Promise(function (r) { setTimeout(r, 3000); }); },
+    checks: [{ kind: 'visible', sel: '.line [data-go]', name: 'Go on' }, { kind: 'play', name: 'the end window', snap: function () { return !!document.querySelector('.win.end'); }, steps: [{ sel: '.line [data-go]' }], idle: function () { return !!document.querySelector('.win.end'); }, verify: function (a, b) { return !a && b || 'no end window'; } }] });
+  GXS.add({ id: 'ed-dry', name: 'Wren has no card, I picked one', ask: 'Does the warning stay?', when: ready,
+    setup: function () { base({ players: 2, hand: [N(6, 'red'), N(2, 'blue')], f: function (g) { g.seats[1].hand = []; g.seats[1].deck = []; } }); EDUI.sel = [G().seats[0].hand[0].id]; EDUI.render(); },
+    checks: [{ kind: 'text', sel: '.line', re: /no card left. Give one/, name: 'the warning' }, { kind: 'text', sel: '.near .nb', re: /^Give/, name: 'Give is the first button' }] });
+
   // later chapters (STAGES.md)
   var K = function (c) { return { id: 'z' + (uid++), k: 's', c: [c] }; }, two = { players: 2 }, say = function (re) { return { kind: 'text', sel: '.line', re: re, name: 'the one line' }; };
   GXS.add({ id: 'ed-b-board', name: 'Ghost Quarter', ask: 'Do you see the Keys, the Stage card and the rule of the top row?', when: ready,
