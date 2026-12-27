@@ -547,7 +547,7 @@ var WHR = (function () {
       case 'upgrade': return 'Upgrade ' + actName(mv.a);
       case 'choose': return chooseName(mv.o);
       case 'tile': return 'Bonus tile: ' + chooseName(mv.o);
-      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + '' : ''); }
+      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return lc ? chooseName(lc) : 'Bonus ' + (mv.i + 1); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action' + plusX(mv);
       case 'slot': return (G.pend[G.pend.length - 1].cost ? 'Pay ' + G.pend[G.pend.length - 1].cost + ' money: ' : '') + 'Move ' + actName(mv.a) + ' to slot ' + mv.to;
