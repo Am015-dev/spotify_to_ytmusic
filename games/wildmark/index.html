@@ -6150,7 +6150,7 @@ function undoTake() { if (!UI.undo || !tutOK({ what: 'undo' })) return; G = UI.u
 // ---------------------------------------------------------------- pan and zoom
 function boardWH() { var b = $('#board'); return [b.clientWidth || 390, b.clientHeight || 500]; }
 // the part of the board that is free: the name of a rival's valley takes the top band, on a phone on its side the icons do
-function safeRect() { var wh = boardWH(), top = UI.view !== meSeat() ? 46 : innerWidth > innerHeight && innerWidth < 1000 ? $('.gx-bar').getBoundingClientRect().bottom + 4 : 8, r = wh[0] - 8; if (VK < 1) top += innerWidth < 1000 ? 12 : 44;   // 3D: room for what stands on the top row, and for Place above it
+function safeRect() { var wh = boardWH(), top = UI.view !== meSeat() ? 46 : innerWidth > innerHeight && innerWidth < 1000 ? $('.gx-bar').getBoundingClientRect().bottom + 4 : 8, r = wh[0] - 8; if (VK < 1) top += 12;   // 3D: room for what stands on the top row
   return { l: 8, t: top, r: r, b: Math.max(top + 120, wh[1] - 8), rw: r, zt: 1e9 }; }
 var HEX_MIN = 44;   // px across: faces read, a finger hits; past that the board pans and edge arrows point to spots outside
 // The camera holds still: a valley keeps its place and size as long as the whole valley and every open spot are in view. now = no glide; force = frame it afresh.
@@ -6262,7 +6262,7 @@ function drawMap() {
   $('#map').classList.toggle('dimtok', mine && G.stage === 'tok' && WM.tokSpots(env, G.hold.tok).length > 0);
   if (UI.tut && typeof tutDraw === 'function') tutDraw();   // the guided tutorial's glow survives map-only redraws
 }
-function mkTile(t, s, rot) { var w = s * SQ3, h = s * 2; return '<svg viewBox="' + (-w / 2 - 2) + ' ' + (-h / 2 - 2) + ' ' + (w + 4) + ' ' + (h + 4 + s * 0.2) + '" aria-hidden="true">' + terrainDefs() + tileSvg(t, 0, 0, s, t.t.length > 1 ? (rot == null ? 1 : rot) : 0) + '</svg>'; }
+function mkTile(t, s, rot) { var v = VALE && VALE.pic(t, s, rot); if (v) return v; var w = s * SQ3, h = s * 2; return '<svg viewBox="' + (-w / 2 - 2) + ' ' + (-h / 2 - 2) + ' ' + (w + 4) + ' ' + (h + 4 + s * 0.2) + '" aria-hidden="true">' + terrainDefs() + tileSvg(t, 0, 0, s, t.t.length > 1 ? (rot == null ? 1 : rot) : 0) + '</svg>'; }
 // pattern picture for an animal card: a small hex cluster showing a scoring shape, tokens drawn as on the map
 var PAT = {
   bear: [[0, 0, 'bear'], [1, 0, 'bear'], [-1, 1, 0], [0, 1, 0], [2, -1, 0], [1, -1, 0]],
@@ -6402,7 +6402,7 @@ UI.redraw = function () { if (G) render(); };
 function ringed(seat) { if (seat === meSeat()) return []; return (UI.aiRun ? G.cur === seat || G.last && G.last.seat === seat ? UI.ring : null : UI.last && UI.last.cells[seat]) || []; }
 // PC side panel: each rival's valley
 function rivSvg(seat, ring) {   // a rival's whole valley as one small SVG (new tile + animal ringed)
-  var env = G.seats[seat].env, out = '', x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, nx = UI.rivLay && UI.rivLay.seat === seat && !env[UI.rivLay.c] ? UI.rivLay.c : null;
+  var env = G.seats[seat].env, out = '', x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, nx = UI.rivLay && UI.rivLay.seat === seat && !env[UI.rivLay.c] ? UI.rivLay.c : null, v = VALE && innerWidth >= 1000 && VALE.rival(env, ring, nx); if (v) return v;   // on a phone the map on the tray is so small that the flat drawing reads better
   if (nx) { var pn = pix(nx); x0 = x1 = pn[0]; y0 = y1 = pn[1]; out += '<g data-c="' + nx + '"><polygon class="plot" points="' + poly(pn[0], pn[1], SZ - 1, [0, 1, 2, 3, 4, 5]) + '" fill="#fff6df" stroke="#1f5f8f" stroke-width="4"/></g>'; }
   Object.keys(env).sort(function (a, b) { return WM.pk(a)[1] - WM.pk(b)[1]; }).forEach(function (c) { var x = env[c], p = pix(c), nw = ring.indexOf(c) >= 0;
     x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
@@ -6535,7 +6535,7 @@ function showResult() {
   if (sg) { title = WM.scenName(G.scen) + (pass ? ' passed!' : ': not yet');  }
   if (G.solo && !sg && WM.soloWord(sc[0].total)) title += '. ' + WM.soloWord(sc[0].total) + '!';
   var camp = UI.mode === 'camp' && window.GXC && GXC.active(), good = camp ? campIsWon(G, camp) : (sg ? pass : G.winner === 0 || G.solo); if (camp && G.solo) title = sc[0].total + ' points: ' + (good ? 'goal reached!' : camp.goal.value + ' were needed');
-  rs.innerHTML = '<div class="rbox" data-art="' + (good ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + (sg ? scenHTML(sg) : '') + marginLine(sc) + standHTML(sc, me) + tickHTML() + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : (pass && G.scen < 35 && G.scen !== 15 ? '<button type="button" class="big" id="nextB">Next scenario</button>' : '') + '<button type="button" class="' + (pass && G.scen < 35 && G.scen !== 15 ? 'ab' : 'big') + '" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
+  rs.innerHTML = '<div class="rbox" data-art="' + (good ? 'result-win' : 'result-lose') + '"><h2 class="rbig">' + esc(title) + '</h2>' + (VALE ? VALE.finished() : '') + (sg ? scenHTML(sg) : '') + marginLine(sc) + standHTML(sc, me) + tickHTML() + quickLine() + (typeof coachFinalHTML === 'function' ? coachFinalHTML() : '') + whyLine(sc, me) + '<div class="rbtn">' + (camp ? '<button type="button" class="big" id="campCont">Continue</button>' : (pass && G.scen < 35 && G.scen !== 15 ? '<button type="button" class="big" id="nextB">Next scenario</button>' : '') + '<button type="button" class="' + (pass && G.scen < 35 && G.scen !== 15 ? 'ab' : 'big') + '" id="againB">Play again</button><button type="button" class="ab" id="titleB">Menu</button>') + '</div><details class="rdet"><summary>Details: how each point was won</summary>' + scoresHTML() + '</details></div>';
   try { if (!camp && window.GNS && GNS.result) GNS.result({ game: 'wildmark', mode: UI.mode === 'tutorial' || UI.mode === 'coach' ? 'tutorial' : G.solo ? 'solo' : 'vs', seats: G.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai || undefined }; }), winner: G.winner, scores: sc.map(function (x) { return x.total; }), turns: G.turns }); } catch (e) { }
   if (typeof coachEnd === 'function') coachEnd();
   fgEnd();
@@ -8229,7 +8229,7 @@ const BXP = (() => {
 (function () {
   if (new URLSearchParams(location.search).get('look') !== '3d') return;
   try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/valley3d.js?v=a195cb5a'; s.async = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = 'models/valley3d.js?v=c1240261'; s.async = true; document.head.appendChild(s);
 })();
 
 </script>
@@ -8279,7 +8279,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '9f2f2f8bfe64bfc18ab1fc591cd55188', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'd8882a2caff36b289cf17b8cb823a14b', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
