@@ -24,7 +24,7 @@ function showTitle() {
   var m = el('div', 'menu'); m.style.marginTop = '16px';
   var saved = loadGame(), camp = C.load(), fresh = !saved && !camp && !!window.WDROOMS && !WDROOMS.done();   // first visit: the first game is the lit button
   m.appendChild(btn(saved || camp ? 'Continue' : 'Play', fresh ? '' : 'go', function () { quickPlay(); }, 'playbtn0'));
-  m.appendChild(btn('First game: learn while you play', fresh ? 'go' : '', function () { WDROOMS.first(); }, 'learnbtn'));
+  m.appendChild(btn('First game: learn in 3 stages', fresh ? 'go' : '', function () { WDROOMS.first(); }, 'learnbtn'));
   if (camp) { var nc = btn('New campaign', 'quiet', function () { if (nc.dataset.sure) { showParty(); return; } nc.dataset.sure = 1; nc.textContent = 'Your campaign ends. Tap again'; }, 'newcampbtn'); m.appendChild(nc); }
   m.appendChild(btn('Boxes and cards', 'quiet', function () { BXP.open(); }, 'boxesbtn'));
   s.appendChild(m);
